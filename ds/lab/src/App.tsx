@@ -21,8 +21,8 @@ import { useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker } from '@micro/ds';
-import type { PeriodValue, MonthGridRange, PartyOption, FundOption } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader } from '@micro/ds';
+import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 import './app.css';
 
@@ -90,6 +90,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'date-picker', name: t('title.datePicker') },
   { id: 'party-picker', name: t('title.partyPicker') },
   { id: 'fund-picker', name: t('title.fundPicker') },
+  { id: 'photo-uploader', name: t('title.photoUploader') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -261,6 +262,15 @@ export function App() {
   const [manyFund, setManyFund] = useState<string | undefined>('cash');
   const [transferFrom] = useState<string | undefined>('cash');
   const [transferTo, setTransferTo] = useState<string | undefined>(undefined);
+  // 4.18 — PhotoUploader: §1.11-10's data (4 photos, one failed) with
+  // the first as the cover; picking from the device adds real tiles and
+  // the rejection rules live in the component.
+  const [photos, setPhotos] = useState<readonly PhotoItem[]>([
+    { value: 'p1', url: 'https://picsum.photos/seed/micro-1/300/300' },
+    { value: 'p2', url: 'https://picsum.photos/seed/micro-2/300/300' },
+    { value: 'p3', url: 'https://picsum.photos/seed/micro-3/300/300', state: 'failed' },
+    { value: 'p4', url: 'https://picsum.photos/seed/micro-4/300/300', state: 'uploading' },
+  ]);
   const monthItems: Record<string, number> = {
     '23/11/2026': 1,
     '24/11/2026': 2,
@@ -2123,6 +2133,24 @@ export function App() {
                 onChange={setTransferTo}
               />
             </div>
+          </div>
+        </section>
+
+        {/* ---- PhotoUploader (§1.11 + addendum §2.3): the display photos ---- */}
+        <section className="lab-section" id="photo-uploader">
+          <h2 className="lab-title">{t('lab.h.photoUploader')}<span className="lab-tech">{t('title.photoUploader')}</span></h2>
+          <p className="lab-note">{t('lab.photoUploaderHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.11-10's data: 4 photos (the cover first, one failed, one
+                uploading); the add tile opens the device picker; the more
+                menu carries the reorders and the delete's ConfirmSheet. */}
+            <PhotoUploader
+              label={t('lab.h.photoUploader')}
+              items={photos}
+              onChange={setPhotos}
+              data-ds-check="photo-uploader"
+            />
           </div>
         </section>
 

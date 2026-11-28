@@ -1,0 +1,235 @@
+/*
+ * PhotoUploader.css — BATCH2-SPECS §1.11 + ADDENDUM §2.3. The more and
+ * retry buttons ride IconButton's own anatomy, the cover badge
+ * StatusBadge's, the menu sheet Sheet's, the confirm ConfirmSheet's.
+ * This file owns only the grid and the tiles. Every value rides a token
+ * by name; no raw hex/px/ms (ds-raw-values).
+ */
+
+.mds-photo-uploader {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The 3-column grid with 8 (space) gaps (criterion 1); the tile is
+   square — side = (container − 16) ÷ 3 (م-ر2). */
+.mds-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--mds-space-8);
+}
+
+.mds-photo-tile {
+  aspect-ratio: 1;
+  border-radius: var(--mds-radius-md);
+  position: relative;
+}
+
+/* The add tile: surface-well, the camera icon 24, the word. */
+.mds-photo-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-space-8);
+  border: none;
+  background-color: var(--mds-color-surface-well);
+  color: var(--mds-color-text-primary);
+  font-family: inherit;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.mds-photo-add--pressed,
+.mds-photo-add:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-photo-add:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+.mds-photo-add:disabled {
+  cursor: default;
+}
+
+.mds-photo-add-icon {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-photo-add-label {
+  color: var(--mds-color-text-secondary);
+  /* 200%: the label breaks (§1.11-6), the tile stays square. */
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* The photo tile: the center-cropped image with the 1px inner edge. */
+.mds-photo-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--mds-radius-md);
+}
+
+.mds-photo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--mds-radius-md);
+  border: var(--mds-border-hairline) solid var(--mds-color-entity-image-edge);
+  box-sizing: border-box;
+}
+
+/* Uploading: the image pulses (motion.skeleton-pulse on opacity), no
+   buttons (§1.11-4). */
+.mds-photo-photo[data-state='uploading'] .mds-photo-image,
+.mds-photo-photo--uploading .mds-photo-image {
+  animation: mds-photo-pulse var(--mds-motion-skeleton-pulse-ms)
+    var(--mds-motion-skeleton-pulse-ease) infinite;
+}
+
+@keyframes mds-photo-pulse {
+  0% {
+    opacity: var(--mds-motion-skeleton-pulse-from);
+  }
+
+  50% {
+    opacity: var(--mds-motion-skeleton-pulse-to);
+  }
+
+  100% {
+    opacity: var(--mds-motion-skeleton-pulse-from);
+  }
+}
+
+/* Failed: the draft border in problem, the retry at the center
+   (§1.11-4). */
+.mds-photo-photo--failed .mds-photo-image {
+  border: var(--mds-border-draft) solid var(--mds-color-status-problem-fg);
+}
+
+.mds-photo-retry {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mds-photo-retry .mds-icon-button {
+  background-color: var(--mds-color-toast-bg);
+  color: var(--mds-color-on-dark);
+}
+
+.mds-photo-retry-icon {
+  color: var(--mds-color-on-dark);
+}
+
+/* The cover badge: bottom-start corner at 4 (§1.11-2). */
+.mds-photo-cover {
+  position: absolute;
+  inset-block-end: var(--mds-space-4);
+  inset-inline-start: var(--mds-space-4);
+  z-index: 1;
+}
+
+/* The more button: top-end corner on the 32 toast-bg circle; its touch
+   zone (48) extends beyond the tile (§1.11-2, criterion 2). */
+.mds-photo-more {
+  position: absolute;
+  inset-block-start: var(--mds-space-4);
+  inset-inline-end: var(--mds-space-4);
+  z-index: 1;
+}
+
+.mds-photo-more .mds-icon-button {
+  background-color: var(--mds-color-toast-bg);
+  color: var(--mds-color-on-dark);
+  /* The 32 circle inside the 48 touch zone. */
+  inline-size: var(--mds-space-32);
+  block-size: var(--mds-space-32);
+}
+
+.mds-photo-more-icon {
+  color: var(--mds-color-on-dark);
+}
+
+/* The drag lift: scale + the float elevation (§1.11-5, م-ر3). */
+.mds-photo-photo--dragging {
+  transform: scale(var(--mds-motion-drag-lift-scale));
+  box-shadow: var(--mds-elevation-float);
+  z-index: 2;
+  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+}
+
+/* The device picker's input: visually hidden, keyboard-bypassed. */
+.mds-photo-input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The rejection lines under the grid (§2.3). */
+.mds-photo-rejections {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--mds-layout-field-to-help);
+}
+
+.mds-photo-rejection {
+  color: var(--mds-color-status-problem-fg);
+}
+
+.mds-photo-error {
+  color: var(--mds-color-status-problem-fg);
+  margin-block-start: var(--mds-layout-field-to-help);
+}
+
+/* The menu rows (23.24 (7)). */
+.mds-photo-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.mds-photo-menu-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--mds-size-row-plain);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  box-sizing: border-box;
+  border: none;
+  background: none;
+  color: var(--mds-color-text-primary);
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: var(--mds-radius-xs);
+}
+
+.mds-photo-menu-row--pressed,
+.mds-photo-menu-row:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-photo-menu-row:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+.mds-photo-menu-row--danger .mds-photo-menu-label {
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* BRIEF 23.14: reduced motion — the pulse and the lift off. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-photo-image,
+  .mds-photo-photo--dragging {
+    animation: none;
+    transition: none;
+  }
+}
