@@ -389,6 +389,17 @@ def run(gate: Gate, target, args):
                         if center is None or base is None or not await_stable:
                             problems.append(f"<{el['tag']}> «{el['text']}» vanished from the page mid-scan")
                             continue
+                        # An element ALREADY disabled at rest is not
+                        # interactive: pointer events are suppressed on
+                        # disabled controls, so touch-silence is the
+                        # CORRECT 23.2 behavior — the disabled probe below
+                        # owns its styling. Press it anyway (a disabled
+                        # specimen must never open an overlay either), but
+                        # exempt it from the :active assertion only.
+                        press_exempt = page.evaluate(
+                            "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
+                            "if (!el && args.path) { el = document.querySelector(args.path); }"
+                            "return el ? el.disabled === true : false; }", arg)
                         page.mouse.move(center["x"], center["y"])
                         page.mouse.down()
                         # :active sampled WHILE HELD at three cumulative
@@ -408,7 +419,7 @@ def run(gate: Gate, target, args):
                             if active is not None and active != base:
                                 break
                         page.mouse.up()
-                        if active is None or active == base:
+                        if not press_exempt and (active is None or active == base):
                             problems.append(
                                 f"<{el['tag']}> «{el['text']}» shows no :active style change "
                                 "(23.2: الضغط يغيّر الخلفية/الشكل)")
@@ -444,63 +455,102 @@ def run(gate: Gate, target, args):
                                 page.wait_for_timeout(150)
                         # --- :disabled (native buttons only) ---
                         if el["tag"] == "button":
-                            page.evaluate(
+                            # An element ALREADY disabled at rest (a garden
+                            # specimen of the unavailable state — §3.6's
+                            # «غير متاح» slot) makes el.disabled = true a
+                            # no-op: base already equals the disabled style,
+                            # so the classic probe would flag an honest
+                            # component on scan timing. For those the honest
+                            # 23.2 measure is the disabled style against the
+                            # ENABLED style: temporarily enable, let it rest,
+                            # restore, compare. Identical = a silent disabled
+                            # style — a real violation, STRONGER than the
+                            # flapping no-op read it replaces (it now catches
+                            # always-disabled buttons with no :disabled
+                            # tokens at all).
+                            was_disabled = page.evaluate(
                                 "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
                                 "if (!el && args.path) { el = document.querySelector(args.path);"
                                 "if (el) el.setAttribute('data-ds-state-probe', String(args.i)); }"
-                                "if (el) el.disabled = true; }", arg)
-                            # same multi-sample honesty as :active: sample
-                            # while the disabled state persists, first at
-                            # 60ms then spread through ~500ms. The catalog
-                            # legitimately hosts infinite skeleton pulses
-                            # (23.10 loading state, by design) that never
-                            # settle, and a heavy page can restyle late —
-                            # a real disabled style PERSISTS, so any
-                            # differing sample counts; a silent restyle
-                            # differs at none of them.
-                            # One snapshot at 60ms — the proven-stable
-                            # cadence (284/284 clean across whole sessions):
-                            # multi-sample windows catch the lab's honest
-                            # specimen REMOUNT mid-window (a fresh enabled
-                            # twin replaces the disabled node) and fake
-                            # flapping violations that say nothing about
-                            # the component. The isolation (which runs
-                            # BEFORE this probe, closing what the press
-                            # opened) is what makes the single honest
-                            # window enough: the probe runs on a clean,
-                            # settled page.
-                            page.wait_for_timeout(60)
-                            disabled = page.evaluate(SNAPSHOT_JS, arg)
-                            if disabled is not None and disabled == base:
-                                # The specimen may have REMOUNTED between the
-                                # press and this snapshot (stage honest loop):
-                                # the resolver then hands a FRESH ENABLED twin
-                                # whose rest == base — a stage race, not a
-                                # component gap. One retry from a fresh base:
-                                # re-wait rest, re-snapshot base, re-disable.
-                                # Still silent = a REAL violation.
-                                fresh = page.evaluate(RESOLVE_JS, arg)
-                                if fresh:
-                                    page.wait_for_timeout(120)
-                                    base2 = page.evaluate(SNAPSHOT_JS, arg)
-                                    page.evaluate(
-                                        "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
-                                        "if (!el && args.path) { el = document.querySelector(args.path);"
-                                        "if (el) el.setAttribute('data-ds-state-probe', String(args.i)); }"
-                                        "if (el) el.disabled = true; }", arg)
-                                    page.wait_for_timeout(80)
-                                    disabled = page.evaluate(SNAPSHOT_JS, arg)
-                                    if disabled is not None and disabled != base2:
-                                        disabled = "changed"  # differs from the fresh rest
-                                    base = base2
-                            page.evaluate(
-                                "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
-                                "if (!el && args.path) { el = document.querySelector(args.path);"
-                                "if (el) el.setAttribute('data-ds-state-probe', String(args.i)); }"
-                                "if (el) el.disabled = false; }", arg)
-                            if disabled is None or disabled == base:
-                                problems.append(
-                                    f"<button> «{el['text']}» shows no :disabled style change (23.2)")
+                                "return el ? el.disabled === true : null; }", arg)
+                            if was_disabled:
+                                page.evaluate(
+                                    "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
+                                    "if (!el && args.path) { el = document.querySelector(args.path);"
+                                    "if (el) el.setAttribute('data-ds-state-probe', String(args.i)); }"
+                                    "if (el) el.disabled = false; }", arg)
+                                page.wait_for_timeout(80)
+                                enabled_rest = page.evaluate(SNAPSHOT_JS, arg)
+                                page.evaluate(
+                                    "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
+                                    "if (!el && args.path) { el = document.querySelector(args.path);"
+                                    "if (el) el.setAttribute('data-ds-state-probe', String(args.i)); }"
+                                    "if (el) el.disabled = true; }", arg)
+                                page.wait_for_timeout(60)
+                                disabled_now = page.evaluate(SNAPSHOT_JS, arg)
+                                # restore the specimen's intended state (it
+                                # WAS disabled at rest; leave it disabled)
+                                if enabled_rest is None or disabled_now is None or disabled_now == enabled_rest:
+                                    problems.append(
+                                        f"<button> «{el['text']}» shows no :disabled style change (23.2)")
+                            else:
+                                page.evaluate(
+                                    "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
+                                    "if (!el && args.path) { el = document.querySelector(args.path);"
+                                    "if (el) el.setAttribute('data-ds-state-probe', String(args.i)); }"
+                                    "if (el) el.disabled = true; }", arg)
+                                # same multi-sample honesty as :active: sample
+                                # while the disabled state persists, first at
+                                # 60ms then spread through ~500ms. The catalog
+                                # legitimately hosts infinite skeleton pulses
+                                # (23.10 loading state, by design) that never
+                                # settle, and a heavy page can restyle late —
+                                # a real disabled style PERSISTS, so any
+                                # differing sample counts; a silent restyle
+                                # differs at none of them.
+                                # One snapshot at 60ms — the proven-stable
+                                # cadence (284/284 clean across whole sessions):
+                                # multi-sample windows catch the lab's honest
+                                # specimen REMOUNT mid-window (a fresh enabled
+                                # twin replaces the disabled node) and fake
+                                # flapping violations that say nothing about
+                                # the component. The isolation (which runs
+                                # BEFORE this probe, closing what the press
+                                # opened) is what makes the single honest
+                                # window enough: the probe runs on a clean,
+                                # settled page.
+                                page.wait_for_timeout(60)
+                                disabled = page.evaluate(SNAPSHOT_JS, arg)
+                                if disabled is not None and disabled == base:
+                                    # The specimen may have REMOUNTED between the
+                                    # press and this snapshot (stage honest loop):
+                                    # the resolver then hands a FRESH ENABLED twin
+                                    # whose rest == base — a stage race, not a
+                                    # component gap. One retry from a fresh base:
+                                    # re-wait rest, re-snapshot base, re-disable.
+                                    # Still silent = a REAL violation.
+                                    fresh = page.evaluate(RESOLVE_JS, arg)
+                                    if fresh:
+                                        page.wait_for_timeout(120)
+                                        base2 = page.evaluate(SNAPSHOT_JS, arg)
+                                        page.evaluate(
+                                            "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
+                                            "if (!el && args.path) { el = document.querySelector(args.path);"
+                                            "if (el) el.setAttribute('data-ds-state-probe', String(args.i)); }"
+                                            "if (el) el.disabled = true; }", arg)
+                                        page.wait_for_timeout(80)
+                                        disabled = page.evaluate(SNAPSHOT_JS, arg)
+                                        if disabled is not None and disabled != base2:
+                                            disabled = "changed"  # differs from the fresh rest
+                                        base = base2
+                                page.evaluate(
+                                    "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
+                                    "if (!el && args.path) { el = document.querySelector(args.path);"
+                                    "if (el) el.setAttribute('data-ds-state-probe', String(args.i)); }"
+                                    "if (el) el.disabled = false; }", arg)
+                                if disabled is None or disabled == base:
+                                    problems.append(
+                                        f"<button> «{el['text']}» shows no :disabled style change (23.2)")
                         # live-lab hygiene: a press opens real sheets/toasts —
                         # restore the clean page before the next element
                         page.evaluate(CLEANUP_JS)

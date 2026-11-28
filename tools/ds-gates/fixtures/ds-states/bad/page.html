@@ -8,6 +8,12 @@
      :active IS styled, so ONLY the disabled half fails on this button. */
 #silent-disabled { color: #333333; }
 #silent-disabled:active { background: #999999; }
+/* VIOLATION 4: the always-disabled twin of VIOLATION 3 — the rest state
+     itself is disabled, so the classic probe's el.disabled=true is a no-op;
+     the already-disabled probe path (enabled-style vs disabled-style) must
+     catch it: identical = a silent disabled style. */
+#silent-disabled-rest { color: #333333; }
+#silent-disabled-rest:active { background: #999999; }
 #demo-dialog { position: fixed; inset: 0; background: rgba(0,0,0,.35);
   display: flex; align-items: flex-end; justify-content: center; }
 #demo-dialog[hidden] { display: none; }
@@ -18,6 +24,8 @@
 <button>زر صامت اللمس</button>
 <!-- VIOLATION 3: silent-disabled — see the CSS comment above. -->
 <button id="silent-disabled">صامت عند التعطيل</button>
+<!-- VIOLATION 4: the always-disabled silent button (disabled at rest). -->
+<button id="silent-disabled-rest" disabled>معطّل صامت دائمًا</button>
 <!-- VIOLATION 2: the opener's press opens a dialog that obeys neither
      Escape nor the backdrop — the gate must record «ورقة لا تُغلق». -->
 <button id="opener" onclick="document.getElementById('demo-dialog').hidden = false">يفتح ورقة لا تُغلق</button>
