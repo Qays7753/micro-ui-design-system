@@ -58,3 +58,121 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   transition: background-color calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale))
     var(--ds-motion-ease-micro);
 }
+
+/* === M4 — الأوراق (ح05–ح07) === */
+
+/* تعارض 3 — المكتبة تُركِّب الورقة فورًا بلا حركة دخول (Sheet.css لا قاعدة
+   دخول أصلًا) وتُغلق بمدة exit العامة 200 بمنحنى exit؛ الملحق يطلب دخولًا
+   lg 360 بـmicro (ح05) وخروجًا exit.lg 250 (ح06). التجاوز داخل نطاق الحركة
+   بلا تعديل ds/src: الدخول keyframes تُركَّب مع اللوحة والستار معًا، والخروج
+   يعاد تعريفه بقيم الملحق. عند النقل تدخل القواعد Sheet.css نفسه وتُحذف
+   من هنا (REPORT-MOTION «تعارض مع المكتبة»). */
+
+/* ح05 — فتح الورقة: اللوحة translateY(100%)→0 والستار opacity 0→1 معًا،
+   lg 360 بـmicro. بلا fill: تنتهي إلى transform:none فلا تتعارض مع سحب
+   الإصبع (inline transform) ولا مع حركة الإغلاق بعدها. والسحب أثناء الدخول
+   يلغيها (قاعدة .mds-sheet--dragging أدناه) — لا شيء يمنع اللمس 3.5-1. */
+@keyframes ds-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes ds-sheet-scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[data-ds-motion-tier] .mds-sheet .mds-sheet-panel {
+  animation: ds-sheet-in
+    calc(var(--ds-motion-duration-lg) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
+}
+
+[data-ds-motion-tier] .mds-sheet .mds-sheet-scrim {
+  animation: ds-sheet-scrim-in
+    calc(var(--ds-motion-duration-lg) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
+}
+
+/* الإصبع على منطقة القبض أثناء الدخول: الحركة تُلغى فورًا والورقة تتبعه. */
+[data-ds-motion-tier] .mds-sheet--dragging .mds-sheet-panel {
+  animation: none;
+}
+
+/* ح06 — إغلاق الورقة: exit.lg 250 بمنحنى exit (المكتبة exit العامة 200).
+   السائق ×0.75 (قاعدة 3.9) = 270 للدخول و187.5 للخروج (جدول الملحق يقرّبها
+   إلى 190). المدة نفسها للستار. */
+[data-ds-motion-tier] .mds-sheet--closing .mds-sheet-panel {
+  transition: transform
+    calc(var(--ds-motion-exit-lg) * var(--ds-motion-scale)) var(--ds-motion-ease-exit);
+}
+
+[data-ds-motion-tier] .mds-sheet--closing .mds-sheet-scrim {
+  transition: opacity
+    calc(var(--ds-motion-exit-lg) * var(--ds-motion-scale)) var(--ds-motion-ease-exit);
+}
+
+/* وضع السائق (ت3): مدد الأوراق ×0.75 من ح05/ح06. */
+[data-ds-motion-profile='driver'] .mds-sheet .mds-sheet-panel {
+  animation-duration: calc(
+    var(--ds-motion-duration-lg) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
+  );
+}
+
+[data-ds-motion-profile='driver'] .mds-sheet .mds-sheet-scrim {
+  animation-duration: calc(
+    var(--ds-motion-duration-lg) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
+  );
+}
+
+[data-ds-motion-profile='driver'] .mds-sheet--closing .mds-sheet-panel {
+  transition-duration: calc(
+    var(--ds-motion-exit-lg) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
+  );
+}
+
+[data-ds-motion-profile='driver'] .mds-sheet--closing .mds-sheet-scrim {
+  transition-duration: calc(
+    var(--ds-motion-exit-lg) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
+  );
+}
+
+/* تقليل الحركة (ح05/ح06 المستويات): الدخول بلا انزلاق — الورقة في مكانها
+   وتتلاشى xs 120، والإغلاق يخفت exit.xs 80. ملاحظة معلنة: عقد المكتبة
+   ينتظر transitionend على transform لاستدعاء onDismiss، فالتحويل يبقى
+   بمدة 80 هي نفسها — إزاحة 80ms لا تُدرَك ويخرج الحدث في وقته (تعارض 4). */
+@keyframes ds-sheet-in-reduced {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[data-ds-motion-reduced='true'] .mds-sheet .mds-sheet-panel {
+  animation: ds-sheet-in-reduced
+    calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
+}
+
+[data-ds-motion-reduced='true'] .mds-sheet .mds-sheet-scrim {
+  animation: ds-sheet-scrim-in
+    calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
+}
+
+[data-ds-motion-reduced='true'] .mds-sheet--closing .mds-sheet-panel {
+  transition: transform calc(var(--ds-motion-exit-xs) * var(--ds-motion-scale)) linear,
+    opacity calc(var(--ds-motion-exit-xs) * var(--ds-motion-scale)) linear;
+  opacity: 0;
+}
+
+[data-ds-motion-reduced='true'] .mds-sheet--closing .mds-sheet-scrim {
+  transition: opacity calc(var(--ds-motion-exit-xs) * var(--ds-motion-scale)) linear;
+  opacity: 0;
+}

@@ -774,3 +774,24 @@ button.sim-later--tap {
   font-size: var(--mds-type-caption-size);
   color: var(--mds-color-text-secondary);
 }
+/* ح12 — الشريط التجريبي فوق لوحة المفاتيح الوهمية: ثابت أسفل المختبر،
+   والتحويل نفسه من خطاف useKeyboardOffset (المدة والمنحنى في style منه). */
+.sim-motion-lab__kb-dock {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  padding: 0 var(--mds-layout-surface-padding-phone) var(--mds-layout-surface-padding-phone);
+}
+.sim-motion-lab__kb-bar {
+  background: var(--mds-color-surface);
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-sm);
+  color: var(--mds-color-text-primary);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  padding: var(--mds-layout-row-padding-inline);
+  text-align: center;
+  box-shadow: var(--mds-elevation-float);
+}

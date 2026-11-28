@@ -6,14 +6,17 @@
  * تفرض كل حالة: تقليل الحركة، وtier=light («خفيف»)، وprofile=driver
  * (وضع السائق نفسه)، وpaused. اتجاه الصفحة rtl ثابت.
  *
- * صفوف الحركات تنمو مع الوحدات: M1 يركّب الهيكل وصف المرجع (فتح ورقة
- * بحركة المكتبة الحالية — قبل تجاوز M4).
+ * صفوف الحركات تنمو مع الوحدات: M4 أوراق (ح05–ح07) ولوحة المفاتيح (ح12) —
+ * المختبر يشتغل على أوراق حقيقية من المكتبة والجسر M4، ومصدر لوحة
+ * مفاتيح وهمي للخطاف.
  */
 
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ClearIcon, IconButton, SegmentedControl, Sheet, Surface, Toggle } from '@micro/ds';
 import { setMotionPrefs, useMotionPrefs } from '../motionPrefs';
+import { SHEET_CLOSED_EVENT } from '../sheetMotionBridge';
 import { setSimulatedReduced } from '../reducedSim';
+import { fakeViewportSource, useKeyboardOffset } from '../useKeyboardOffset';
 import { MOTION } from '../tokens';
 import { useFrameStats } from '../useFrameStats';
 
@@ -27,11 +30,54 @@ export function MotionLab() {
   const prefs = useMotionPrefs();
   const { stats, start } = useFrameStats();
   const [demoOpen, setDemoOpen] = useState(false);
+  const [closedFired, setClosedFired] = useState(false);
+  const [kbOpen, setKbOpen] = useState(false);
+  const kbSource = useMemo(() => fakeViewportSource(), []);
+  const kb = useKeyboardOffset(kbSource);
+
+  // ح06 — الإشارة الحقيقية: الجسر يطلق الحدث لحظة transitionend للوحة.
+  useEffect(() => {
+    const onClosed = () => setClosedFired(true);
+    document.addEventListener(SHEET_CLOSED_EVENT, onClosed);
+    return () => document.removeEventListener(SHEET_CLOSED_EVENT, onClosed);
+  }, []);
 
   const runDemoSheet = () => {
-    // نافذة القياس: مدة الحركة المرجعية للورقة + هامش.
+    // نافذة القياس: مدة حركة الدخول (ح05: lg 360) + هامش.
     start(MOTION.duration.lg * prefs.labScale + 240);
+    setClosedFired(false);
     setDemoOpen(true);
+  };
+
+  // ح06 — شغّل: يفتح الورقة ثم يغلقها بعد اكتمال دخولها، فيُقاس الخروج
+  // (exit.lg 250) ويظهر badge onClosed لحظة transitionend الحقيقية.
+  const runCloseDemo = () => {
+    if (demoOpen) {
+      setClosedFired(false);
+      setDemoOpen(false);
+      return;
+    }
+    start((MOTION.duration.lg + MOTION.exit.lg) * prefs.labScale + 240);
+    setClosedFired(false);
+    setDemoOpen(true);
+    window.setTimeout(
+      () => setDemoOpen(false),
+      MOTION.duration.lg * prefs.labScale + 160,
+    );
+  };
+
+  // ح07 — شغّل: يفتح الورقة ويترك السحب للمالك من منطقة القبض.
+  const runDragDemo = () => {
+    start((MOTION.duration.lg + MOTION.gesture['release-max']) * prefs.labScale + 240);
+    setClosedFired(false);
+    setDemoOpen(true);
+  };
+
+  // ح12 — لوحة المفاتيح الوهمية: تنكّس ارتفاع المنظور البصري 800→500
+  // فتُحسب الإزاحة 300 ويصعد الشريط بها بمدة md 280 ميكرو.
+  const toggleKb = (v: boolean) => {
+    setKbOpen(v);
+    kbSource.set({ height: v ? 500 : 800 });
   };
 
   return (
@@ -77,9 +123,9 @@ export function MotionLab() {
         <Surface>
           <div className="sim-motion-lab__row" data-lab-motion="ref-sheet-open">
             <div className="sim-motion-lab__row-info">
-              <b>المرجع — فتح ورقة</b>
-              <span className="sim-motion-lab__meta">حركة المكتبة الحالية، قبل تجاوز M4</span>
-              <span className="sim-motion-lab__meta">المتوقع {ms(MOTION.duration.md)}</span>
+              <b>ح05 فتح الورقة — المرجع</b>
+              <span className="sim-motion-lab__meta">اللوحة والستار معًا — المتوقع lg {ms(MOTION.duration.lg)} بـmicro</span>
+              <span className="sim-motion-lab__meta">التركيز على العنوان بعد الحركة (ق2)</span>
             </div>
             <div className="sim-motion-lab__row-end">
               <span className="sim-motion-lab__stats" data-sim-frame-stats={stats.frames}>
@@ -90,16 +136,74 @@ export function MotionLab() {
               </button>
             </div>
           </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="sheet-close">
+            <div className="sim-motion-lab__row-info">
+              <b>ح06 إغلاق الورقة + onClosed</b>
+              <span className="sim-motion-lab__meta">المتوقع exit.lg {ms(MOTION.exit.lg)} بـexit — ثم الحدث (§3.4)</span>
+              <span className="sim-motion-lab__meta" data-lab-on-closed={closedFired ? 'yes' : 'no'}>
+                onClosed: {closedFired ? 'أُطلق بعد الحركة ✓' : 'لم يُطلق بعد'}
+              </span>
+            </div>
+            <div className="sim-motion-lab__row-end">
+              <span className="sim-motion-lab__stats" data-sim-frame-stats={stats.frames}>
+                {stats.frames} إطارًا · بطيء {stats.slow} · أطول {ms(stats.longestMs)} · {ms(stats.totalMs)}
+              </span>
+              <button type="button" className="sim-motion-lab__run" onClick={runCloseDemo}>
+                شغّل
+              </button>
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="sheet-drag">
+            <div className="sim-motion-lab__row-info">
+              <b>ح07 سحب الورقة</b>
+              <span className="sim-motion-lab__meta">اسحب من المقبض لأسفل وأفلت — قاعدة الإفلات §3.5 (4.55 × المتبقي ÷ السرعة، 160–420)</span>
+              <span className="sim-motion-lab__meta">30% أو 0.6px/ms تُغلق، وإلا ترجع — بمنحنى micro لا exit</span>
+            </div>
+            <div className="sim-motion-lab__row-end">
+              <span className="sim-motion-lab__stats" data-sim-frame-stats={stats.frames}>
+                {stats.frames} إطارًا · بطيء {stats.slow} · أطول {ms(stats.longestMs)} · {ms(stats.totalMs)}
+              </span>
+              <button type="button" className="sim-motion-lab__run" onClick={runDragDemo}>
+                شغّل
+              </button>
+            </div>
+          </div>
+        </Surface>
+
+        <Surface>
+          <div className="sim-motion-lab__row" data-lab-motion="keyboard-offset">
+            <div className="sim-motion-lab__row-info">
+              <b>ح12 ActionBar فوق لوحة المفاتيح</b>
+              <span className="sim-motion-lab__meta">translateY = −(النافذة − المنظور البصري − إزاحته) — المتوقع md {ms(MOTION.keyboard)} بـmicro</span>
+              <span className="sim-motion-lab__meta" data-lab-kb-offset={kb.offsetPx}>
+                الإزاحة الآن: {kb.offsetPx}px — الشريط التجريبي تحت هذا الصف
+              </span>
+            </div>
+            <div className="sim-motion-lab__row-end">
+              <Toggle label="لوحة مفاتيح وهمية" selected={kbOpen} onChange={toggleKb} />
+            </div>
+          </div>
         </Surface>
 
         <p className="sim-motion-lab__note">
-          صفوف ح01–ح40 تُضاف مع وحداتها (M3 وما بعدها)، وفحص الرمز مع M10.
+          باقي صفوف ح01–ح40 تُضاف مع وحداتها (M5 وما بعدها)، وفحص الرمز مع M10.
         </p>
+      </div>
+
+      {/* ح12 — الشريط التجريبي: ثابت أسفل المختبر، ويصعد بتحويل الخطاف. */}
+      <div className="sim-motion-lab__kb-dock">
+        <div className="sim-motion-lab__kb-bar" style={kb.style} data-lab-kb-bar={kbOpen ? 'up' : 'rest'}>
+          شريط فوق لوحة المفاتيح — ح12
+        </div>
       </div>
 
       {demoOpen ? (
         <Sheet label="ورقة التجربة" onDismiss={() => setDemoOpen(false)}>
-          <p>افتحت بحركة المكتبة — العدّاد فوق يسجّل إطاراتها.</p>
+          <p>ورقة حقيقية من المكتبة بحركة M4: الدخول lg 360 ميكرو، والإغلاق exit.lg 250، وonClosed بعد الحركة.</p>
+          <p>اسحبها من المقبض أو رأسها لأسفل وأفلت بسرعة فترى قاعدة الإفلات تكمل بسرعة إصبعك.</p>
+          <p>العدّاد فوق يسجّل إطارات الحركة الجارية.</p>
         </Sheet>
       ) : null}
     </div>

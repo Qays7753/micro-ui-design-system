@@ -78,7 +78,7 @@ describe('مختبر الحركة (§10)', () => {
     setMotionPrefs({ mode: 'addendum', reducedSim: false, labScale: 1, forcedPaused: false, labOpen: false });
   });
 
-  it('البنية: السرعة الأربع، ومفاتيح الفرض، وصف المرجع مع عدّاد الإطارات', () => {
+  it('البنية: السرعة الأربع، ومفاتيح الفرض، وصفوف M4 (ح05–ح07، ح12)', () => {
     render(<MotionLab />);
     expect(document.querySelector('[data-sim-motion-lab="open"]')).toBeTruthy();
     expect(screen.getByText('مختبر الحركة')).toBeTruthy();
@@ -87,7 +87,12 @@ describe('مختبر الحركة (§10)', () => {
     expect(screen.getByText('خفيف (tier=light)')).toBeTruthy();
     expect(screen.getByText('إيقاف مؤقت (paused)')).toBeTruthy();
     expect(document.querySelector('[data-lab-motion="ref-sheet-open"]')).toBeTruthy();
-    expect(screen.getByText('شغّل')).toBeTruthy();
+    expect(document.querySelector('[data-lab-motion="sheet-close"]')).toBeTruthy();
+    expect(document.querySelector('[data-lab-motion="sheet-drag"]')).toBeTruthy();
+    expect(document.querySelector('[data-lab-motion="keyboard-offset"]')).toBeTruthy();
+    expect(screen.getAllByText('شغّل').length).toBe(3);
+    expect(screen.getByText('لوحة مفاتيح وهمية')).toBeTruthy();
+    expect(document.querySelector('[data-lab-kb-bar="rest"]')).toBeTruthy();
   });
 
   it('صف المرجع يفتح ورقة حقيقية، وزر إغلاق المختبر يعيد labOpen إلى false', async () => {
@@ -98,7 +103,7 @@ describe('مختبر الحركة (§10)', () => {
         <LabOpenProbe />
       </>,
     );
-    fireEvent.click(screen.getByText('شغّل')); // زر خام للضغط (onClick)
+    fireEvent.click(document.querySelector('[data-lab-motion="ref-sheet-open"] .sim-motion-lab__run') as HTMLElement); // زر خام للضغط (onClick)
     await waitFor(() => expect(document.querySelector('.mds-sheet-panel')).toBeTruthy());
     // الإغلاق بزر X الذي يحمل اسم الورقة نفسه (واجهة المكتبة)
     await press(screen.getByRole('button', { name: 'ورقة التجربة' }));
@@ -114,5 +119,31 @@ describe('مختبر الحركة (§10)', () => {
     await press(screen.getByRole('button', { name: '0.5' }));
     await waitFor(() => expect(document.querySelector('[data-sim-lab-speed="0.5"]')).toBeTruthy());
     setMotionPrefs({ labScale: 1 });
+  });
+
+  it('ح12 — لوحة المفاتيح الوهمية تنكس المنظور فيصعد الشريط بمدة الخطاف', async () => {
+    render(<MotionLab />);
+    const bar = document.querySelector('[data-lab-kb-bar]') as HTMLElement;
+    expect(bar.getAttribute('data-lab-kb-bar')).toBe('rest');
+    expect(bar.style.transform).toBe('');
+    // Toggle = role="switch" input — لمسته عبر click (المفتاح input
+    // يستجيب للتغيير لا لمس المؤشر).
+    fireEvent.click(screen.getByRole('switch', { name: 'لوحة مفاتيح وهمية' }));
+    expect(bar.getAttribute('data-lab-kb-bar')).toBe('up');
+    expect(bar.style.transform).toBe('translateY(-300px)');
+    expect(bar.style.transition).toContain('var(--ds-motion-keyboard)');
+    const offset = document.querySelector('[data-lab-kb-offset]');
+    expect(offset?.getAttribute('data-lab-kb-offset')).toBe('300');
+    fireEvent.click(screen.getByRole('switch', { name: 'لوحة مفاتيح وهمية' }));
+    expect(bar.style.transform).toBe('');
+  });
+
+  it('ح06 — شغّل الإغلاق يفتح الورقة ثم يغلقها تلقائيًا بعد دخولها', async () => {
+    render(<MotionLab />);
+    fireEvent.click(document.querySelector('[data-lab-motion="sheet-close"] .sim-motion-lab__run') as HTMLElement);
+    await waitFor(() => expect(document.querySelector('.mds-sheet-panel')).toBeTruthy());
+    // بعد نافذة الدخول + الهامش (مؤقّت حقيقي ≈520ms): الورقة تُغلق —
+    // والمسار الحقيقي عبر transitionend مقاس على المحركين في الفحوص.
+    await waitFor(() => expect(document.querySelector('.mds-sheet-panel')).toBeFalsy(), { timeout: 2500 });
   });
 });

@@ -22,6 +22,7 @@ import { ScreenRouter } from './screens/ScreenRouter';
 import { SharedSheets } from './screens/Sheets';
 import { TASKS } from './tasks/tasks';
 import { installGhostClickGuard } from './shell/ghostClickGuard';
+import { installSheetMotionBridge } from './motion/sheetMotionBridge';
 import { MotionProvider } from './motion/MotionProvider';
 import { MotionLab } from './motion/lab/MotionLab';
 import { readSavedLight, saveTierLight, setMotionPrefs, useMotionPrefs } from './motion/motionPrefs';
@@ -171,6 +172,11 @@ export function App() {
   // while openers fire on pointerup) — see ghostClickGuard.ts and the
   // REPORT-SIM note; removed when the library fixes the scrim.
   useEffect(() => installGhostClickGuard(), []);
+
+  // M4 — جسر الأوراق: تركيز العنوان بعد حركة الدخول (ح05)، وحدث onClosed
+  // بعد حركة الإغلاق (ح06 §3.4)، وقاعدة الإفلات §3.5-3 على السحب (ح07) —
+  // يُحذف من المحاكاة حين ينتقل إلى Sheet في ds/src (سجل النقل).
+  useEffect(() => installSheetMotionBridge(), []);
 
   return (
     <SimProvider>

@@ -15,6 +15,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
+import { SHEET_CLOSED_EVENT } from './sheetMotionBridge';
 import { MOTION } from './tokens';
 
 export type OpenedMark = 'true' | 'fade' | undefined;
@@ -34,10 +35,26 @@ export function useOpenedMark(openSheetId: string | null) {
     }
     const closed = lastOpenRef.current;
     if (!closed) return undefined;
-    // حركة إغلاق الورقة (exit.lg 250) تجري أولًا؛ ثم يبدأ تلاشٍ العلامة.
+    // الاحتياط لبيئة بلا CSS (jsdom): مؤقّت بحركة الإغلاق (exit.lg 250).
+    // على المحركات الحقيقية يسبقه حدث onClosed الحقيقي أدناه فيُلغي أثره.
     const t = window.setTimeout(() => setFading(closed), MOTION.exit.lg);
     return () => window.clearTimeout(t);
   }, [openSheetId]);
+
+  // ح06 onClosed الحقيقي: حدث الجسر يُطلق لحظة transitionend للوحة — أي
+  // لحظة انتهاء حركة الإغلاق نفسها (§3.4: التلاشي يبدأ مع onClosed لا بعده).
+  // على المحركات الحقيقية يصل الحدث قبل تحديث الحالة (onDismiss في
+  // الموزّع نفسه)، فنبدأ التلاشي هنا ويعيد الاشتقاق أدناه الترتيب إن فُتحت
+  // ورقة أخرى في الأثناء. في jsdom الحدث لا يصل (لا تحويلات) فالمؤقت أعلاه
+  // هو المسار — الاختبارات الحالية خضراء على المسارين.
+  useEffect(() => {
+    const onClosed = () => {
+      const closed = lastOpenRef.current;
+      if (closed) setFading(closed);
+    };
+    document.addEventListener(SHEET_CLOSED_EVENT, onClosed);
+    return () => document.removeEventListener(SHEET_CLOSED_EVENT, onClosed);
+  }, []);
 
   // ما دامت ورقة مفتوحة فلا تلاشي ساريًا — مشتق لا حالة (بلا setState في effect).
   const effectiveFading = openSheetId !== null ? null : fading;
