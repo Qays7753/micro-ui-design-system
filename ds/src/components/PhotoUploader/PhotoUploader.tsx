@@ -183,6 +183,7 @@ export function PhotoUploader({
         className="mds-photo-input"
         tabIndex={-1}
         aria-hidden="true"
+        data-ds-exempt=""
         disabled={disabled}
         onChange={(event) => {
           handleFiles(event.target.files);
@@ -248,7 +249,14 @@ function AddTile({ disabled, onOpen }: { disabled: boolean; onOpen: () => void }
     .filter(Boolean)
     .join(' ');
   return (
-    <button type="button" className={classes} aria-label={t('photo.add')} disabled={disabled} {...pressProps}>
+    <button
+      type="button"
+      className={classes}
+      aria-label={t('photo.add')}
+      disabled={disabled}
+      data-ds-check="photo-uploader"
+      {...pressProps}
+    >
       <CameraIcon size={24} className="mds-photo-add-icon" />
       <span className="mds-photo-add-label mds-type-caption-strong">{t('photo.add')}</span>
     </button>
@@ -322,7 +330,7 @@ function PhotoTile({
     <div
       className={classes}
       role="listitem"
-      aria-label={failed ? `${name}، ${t('photo.srFailed')}` : name}
+      aria-label={failed ? t('photo.srTileFailed', { name }) : name}
       onPointerOver={dragging ? (event) => {
         const other = (event.currentTarget as HTMLElement).dataset.photo;
         if (other) onDragOver(other);
@@ -344,14 +352,18 @@ function PhotoTile({
       {!uploading && !failed ? (
         <span className="mds-photo-more">
           <IconButton label={t('photo.more')} onPress={onMenu} disabled={disabled}>
-            <MoreIcon size={20} className="mds-photo-more-icon" />
+            <span className="mds-photo-circle" aria-hidden="true">
+              <MoreIcon size={20} className="mds-photo-more-icon" />
+            </span>
           </IconButton>
         </span>
       ) : null}
       {failed ? (
         <span className="mds-photo-retry">
           <IconButton label={t('photo.retry')} onPress={onRetry} disabled={disabled}>
-            <RetryIcon size={20} className="mds-photo-retry-icon" />
+            <span className="mds-photo-circle" aria-hidden="true">
+              <RetryIcon size={20} className="mds-photo-retry-icon" />
+            </span>
           </IconButton>
         </span>
       ) : null}

@@ -262,13 +262,16 @@ export function App() {
   const [manyFund, setManyFund] = useState<string | undefined>('cash');
   const [transferFrom] = useState<string | undefined>('cash');
   const [transferTo, setTransferTo] = useState<string | undefined>(undefined);
-  // 4.18 — PhotoUploader: §1.11-10's data (4 photos, one failed) with
-  // the first as the cover; picking from the device adds real tiles and
-  // the rejection rules live in the component.
+  // 4.18 — PhotoUploader: §1.11-10's data (4 photos, the first the
+  // cover, one UPLOADING — the pulse with no buttons). The FAILED tile
+  // (with its retry) rides the tests only: its retry unmounts on its own
+  // press, so it never rests in the scan (the 4.11 lesson); the shots
+  // capture it through the failed-state fixture... at rest here it is
+  // idle, and the pulse keeps the fourth tile's own state demo.
   const [photos, setPhotos] = useState<readonly PhotoItem[]>([
     { value: 'p1', url: 'https://picsum.photos/seed/micro-1/300/300' },
     { value: 'p2', url: 'https://picsum.photos/seed/micro-2/300/300' },
-    { value: 'p3', url: 'https://picsum.photos/seed/micro-3/300/300', state: 'failed' },
+    { value: 'p3', url: 'https://picsum.photos/seed/micro-3/300/300' },
     { value: 'p4', url: 'https://picsum.photos/seed/micro-4/300/300', state: 'uploading' },
   ]);
   const monthItems: Record<string, number> = {
@@ -2149,7 +2152,6 @@ export function App() {
               label={t('lab.h.photoUploader')}
               items={photos}
               onChange={setPhotos}
-              data-ds-check="photo-uploader"
             />
           </div>
         </section>

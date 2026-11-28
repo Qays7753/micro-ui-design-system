@@ -52,6 +52,13 @@
 
 .mds-photo-add:disabled {
   cursor: default;
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-photo-add:disabled .mds-photo-add-icon,
+.mds-photo-add:disabled .mds-photo-add-label {
+  color: var(--mds-color-disabled-fg);
 }
 
 .mds-photo-add-icon {
@@ -118,15 +125,6 @@
   justify-content: center;
 }
 
-.mds-photo-retry .mds-icon-button {
-  background-color: var(--mds-color-toast-bg);
-  color: var(--mds-color-on-dark);
-}
-
-.mds-photo-retry-icon {
-  color: var(--mds-color-on-dark);
-}
-
 /* The cover badge: bottom-start corner at 4 (§1.11-2). */
 .mds-photo-cover {
   position: absolute;
@@ -144,16 +142,33 @@
   z-index: 1;
 }
 
-.mds-photo-more .mds-icon-button {
-  background-color: var(--mds-color-toast-bg);
-  color: var(--mds-color-on-dark);
-  /* The 32 circle inside the 48 touch zone. */
+/* The 32 toast-bg circle rides INSIDE the IconButton's own 48 touch
+   zone — the touch target extends beyond the tile (§1.11-2, criterion 2). */
+.mds-photo-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   inline-size: var(--mds-space-32);
   block-size: var(--mds-space-32);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-toast-bg);
 }
 
-.mds-photo-more-icon {
+.mds-photo-more-icon,
+.mds-photo-retry-icon {
   color: var(--mds-color-on-dark);
+}
+
+/* The native :disabled treatment reaches the circle too (23.2 — the
+   icon's own color rides the circle, not the IconButton). */
+.mds-photo-more .mds-icon-button:disabled .mds-photo-circle,
+.mds-photo-retry .mds-icon-button:disabled .mds-photo-circle {
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-photo-more .mds-icon-button:disabled .mds-photo-circle svg,
+.mds-photo-retry .mds-icon-button:disabled .mds-photo-circle svg {
+  color: var(--mds-color-disabled-fg);
 }
 
 /* The drag lift: scale + the float elevation (§1.11-5, م-ر3). */
@@ -167,10 +182,9 @@
 /* The device picker's input: visually hidden, keyboard-bypassed. */
 .mds-photo-input {
   position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
+  inline-size: var(--mds-border-hairline);
+  block-size: var(--mds-border-hairline);
   overflow: hidden;
-  clip-path: inset(50%);
   white-space: nowrap;
 }
 
@@ -228,6 +242,7 @@
 /* BRIEF 23.14: reduced motion — the pulse and the lift off. */
 @media (prefers-reduced-motion: reduce) {
   .mds-photo-image,
+  .mds-photo-photo--uploading .mds-photo-image,
   .mds-photo-photo--dragging {
     animation: none;
     transition: none;

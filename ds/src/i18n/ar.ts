@@ -346,6 +346,7 @@ export const ar = {
   'photo.srTileCover': { kind: 'screen-reader', text: 'صورة {index} من {total}، {cover}' },
   'photo.srUploading': { kind: 'screen-reader', text: 'تُرفع الصورة' },
   'photo.srFailed': { kind: 'screen-reader', text: 'لم تُرفع الصورة' },
+  'photo.srTileFailed': { kind: 'screen-reader', text: '{name}، لم تُرفع الصورة' },
   'photo.confirmTitle': { kind: 'title', text: 'حذف الصورة' },
   'photo.confirmCaption': { kind: 'help', text: 'لا يمكن التراجع عن الحذف.' },
   'title.photoUploader': { kind: 'title', text: 'رفع الصور' },
