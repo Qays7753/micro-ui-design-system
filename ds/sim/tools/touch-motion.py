@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""touch-motion.py — فحص لمس M1 (الأساس: الرموز وMotionProvider ومختبر
-الحركة وزر المقارنة) بلمس حقيقي hasTouch+isMobile على 390×844:
+"""touch-motion.py — فحص لمس M1 (الأساس) وM4 (الأوراق) بلمس حقيقي
+hasTouch+isMobile على 390×844:
  1. جذر الحركة يوضع بصفاته الأربع والمتغيرات (--ds-motion-scale=1).
  2. لمس مطوّل على النسخة يفتح لوحة المحاكاة وقسم «الحركة» كاملًا.
- 3. «مختبر الحركة» يفتح المختبر (§10): السرعة، مفاتيح الفرض، صف المرجع.
+ 3. «مختبر الحركة» يفتح المختبر (§10): السرعة، مفاتيح الفرض، صفوف M4.
  4. «شغّل» يفتح ورقة تجريبية وعدّاد الإطارات يسجل (>0 إطار) ثم يُغلق.
+    M4: ح05 دخول ds-sheet-in 360 ±16 والتركيز على العنوان بعد الحركة،
+    ح06 إغلاق 250 ±16 وonClosed بعده، ح07 الإفلات بقاعدة §3.5 (160–420
+    وmicro)، ح12 الشريط فوق لوحة المفاتيح الوهمية 280 ±16.
  5. «بدون» يضع html[data-sim-motion="off"] و«خفيف» يرفع tier=light،
     و«تقليل الحركة» يرفع data-ds-motion-reduced=true.
 Usage: uv run python ds/sim/tools/touch-motion.py <chromium|webkit> [url]
@@ -153,6 +156,18 @@ def main():
                              "تحكم السرعة ومفاتيح الفرض في المختبر"))
 
         # 4) شغّل → ورقة تجريبية + عدّاد إطارات > 0 → إغلاق
+        # ح05 — يُسجَّل دخول اللوحة من animationstart (المزود يبطّل
+        # الأنيميشن inline فور انتهائه فمنع قراءته لاحقًا).
+        page.evaluate("""(() => {
+          window.__anim = null;
+          document.addEventListener('animationstart', (e) => {
+            if (e.target.classList?.contains('mds-sheet-panel') && e.animationName === 'ds-sheet-in') {
+              const cs = getComputedStyle(e.target);
+              const v = cs.animationDuration;
+              window.__anim = { name: e.animationName, dur: v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000 };
+            }
+          }, true);
+        })()""")
         press('.sim-motion-lab [data-lab-motion="ref-sheet-open"] button:has-text("شغّل")', "شغّل المرجع")
         time.sleep(1.0)
         stats = page.evaluate("""(() => {
@@ -166,6 +181,114 @@ def main():
         results.append(check(page, frames > 0, "عدّاد الإطارات سجّل الحركة", f"frames={stats}"))
         panel_open = page.evaluate("Boolean(document.querySelector('.mds-sheet-panel'))")
         results.append(check(page, panel_open, "ورقة التجربة مفتوحة من المختبر"))
+
+        # ── M4 — الأوراق: ح05 الدخول والتركيز، ح06 الإغلاق وonClosed،
+        #    ح07 قاعدة الإفلات، ح12 لوحة المفاتيح ──
+        # ح05: اسم الحركة ومدتها من animationstart (lg 360 ×scale).
+        anim = page.evaluate("window.__anim")
+        results.append(check(page, anim is not None and anim["name"] == "ds-sheet-in"
+                             and abs(anim["dur"] - 360) <= 16,
+                             "ح05: دخول اللوحة ds-sheet-in بمدة lg 360 ±16", json.dumps(anim, ensure_ascii=False)))
+
+        # ح05 ق2: التركيز على العنوان بعد انتهاء الحركة لا قبلها.
+        time.sleep(0.5)
+        focus_in_title = page.evaluate("""(() => {
+          const t = document.querySelector('.mds-sheet-panel .mds-sheet-title');
+          return t && document.activeElement === t;
+        })()""")
+        results.append(check(page, bool(focus_in_title), "ح05 ق2: العنوان مركّز بعد انتهاء الحركة"))
+
+        # ح06: راقب اللوحة — عند class closing اقرأ transitionDuration،
+        # وسمّع sim-sheet-closed، وسجّل زمن النية وزمن الحدث.
+        page.evaluate("""(() => {
+          window.__m4 = { intentAt: 0, closedAt: 0, closed: 0, dur: null };
+          document.addEventListener('sim-sheet-closed', () => {
+            window.__m4.closed += 1;
+            window.__m4.closedAt = performance.now();
+          });
+          const obs = new MutationObserver(() => {
+            const p = document.querySelector('.mds-sheet--closing .mds-sheet-panel');
+            if (p && window.__m4.dur === null && window.__m4.intentAt > 0) {
+              window.__m4.dur = getComputedStyle(p).transitionDuration;
+            }
+          });
+          obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
+          window.__m4.intentAt = performance.now();
+        })()""")
+        page.touchscreen.tap(195, 150)
+        time.sleep(1.0)
+        m6 = page.evaluate("window.__m4")
+        dur_ms = -1
+        if isinstance(m6.get("dur"), str) and m6["dur"]:
+            v = m6["dur"].split(",")[0].strip()
+            dur_ms = float(v[:-2]) * 1000 if v.endswith("ms") else float(v[:-1]) * 1000
+        close_ms = (m6.get("closedAt") or 0) - (m6.get("intentAt") or 0)
+        results.append(check(page, m6.get("closed", 0) >= 1 and abs(dur_ms - 250) <= 16
+                             and abs(close_ms - 250) <= 90,
+                             "ح06: الإغلاق exit.lg 250 ±16 وonClosed بعد الحركة ±90",
+                             json.dumps({**m6, "dur_ms": dur_ms, "close_ms": close_ms}, ensure_ascii=False)))
+
+        # ح07: سحب الورقة باللمس والإفلات بقوة — inline transition بقاعدة
+        # §3.5-3 محصورة 160–420 بمنحنى micro (بسرعة الإصبع لا exit).
+        # الورقة أُغلقت في ح06 — تُفتح من صف المرجع من جديد.
+        press('.sim-motion-lab [data-lab-motion="ref-sheet-open"] button:has-text("شغّل")', "فتح الورقة من جديد للسحب (ح07)")
+        time.sleep(0.6)
+        page.evaluate("""(() => {
+          window.__m7 = { release: null };
+          document.addEventListener('pointerup', () => {
+            setTimeout(() => {
+              const p = document.querySelector('.mds-sheet-panel');
+              window.__m7.release = p ? p.style.transition : 'gone';
+            }, 40);
+          }, true);
+        })()""")
+        grab = page.locator(".mds-sheet-grab").first
+        grab.scroll_into_view_if_needed()
+        box = grab.bounding_box()
+        gx, gy = box["x"] + box["width"] / 2, box["y"] + 12
+        page.mouse.move(gx, gy)
+        page.mouse.down()
+        for i in range(1, 7):
+            page.mouse.move(gx, gy + i * 45)  # ≈270px بسرعة ≈1px/ms
+            time.sleep(0.016)
+        page.mouse.up()
+        time.sleep(0.25)
+        m7 = page.evaluate("window.__m7")
+        rel = m7.get("release") or ""
+        rel_ms = -1
+        import re as _re
+        mm = _re.search(r"transform (\d+)ms", rel)
+        if mm:
+            rel_ms = int(mm.group(1))
+        results.append(check(page, 160 <= rel_ms <= 420 and "var(--ds-motion-ease-micro)" in rel,
+                             "ح07: الإفلات بقاعدة §3.5 (160–420) وmicro لا exit",
+                             json.dumps({**m7, "rel_ms": rel_ms}, ensure_ascii=False)))
+        time.sleep(0.8)
+
+        # ح12: لوحة المفاتيح الوهمية في المختبر — الشريط يصعد 300 بمدة
+        # keyboard 280، وإرجاعها يزول التحويل.
+        press('.sim-motion-lab :text("لوحة مفاتيح وهمية")', "مفتاح لوحة المفاتيح الوهمية (ح12)")
+        time.sleep(0.6)
+        kb = page.evaluate("""(() => {
+          const bar = document.querySelector('[data-lab-kb-bar]');
+          if (!bar) return null;
+          const cs = getComputedStyle(bar);
+          const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+          return { state: bar.getAttribute('data-lab-kb-bar'),
+                   ty: cs.transform, dur: toMs(cs.transitionDuration),
+                   offset: document.querySelector('[data-lab-kb-offset]')?.getAttribute('data-lab-kb-offset') };
+        })()""")
+        results.append(check(page, kb is not None and kb["state"] == "up" and kb["offset"] == "300"
+                             and "-300" in str(kb["ty"]) and abs(kb["dur"] - 280) <= 16,
+                             "ح12: الشريط فوق لوحة المفاتيح translateY(-300) بمدة 280 ±16",
+                             json.dumps(kb, ensure_ascii=False)))
+        press('.sim-motion-lab :text("لوحة مفاتيح وهمية")', "إرجاع لوحة المفاتيح الوهمية")
+        kb2 = page.evaluate("""(() => {
+          const bar = document.querySelector('[data-lab-kb-bar]');
+          return bar ? bar.getAttribute('data-lab-kb-bar') : null;
+        })()""")
+        results.append(check(page, kb2 == "rest", "ح12: الإرجاع يعيد الشريط إلى rest"))
+
         # إغلاق الورقة بلمسة الخلفية
         page.touchscreen.tap(195, 150)
         time.sleep(0.7)

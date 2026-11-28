@@ -45,11 +45,16 @@ function inlineDragY(panel: HTMLElement): number {
 export function installSheetMotionBridge(): () => void {
   const doc = document;
 
-  /* (1) ح05 — التركيز على العنوان بعد انتهاء حركة الدخول. */
+  /* (1) ح05 — التركيز على العنوان بعد انتهاء حركة الدخول، وإبطال
+     الأنيميشن inline: بما أن قاعدة الدخول تعود كلما زالت
+     .mds-sheet--dragging (أو --closing)، فلا بد من إبطاله فور انتهائه
+     وإلا أعاد الدخول عند أول رفع إصبع فقفزت اللوحة بلا تحويل — ولا
+     transitionend فتعلق الورقة مغلقة. */
   const onAnimationEnd = (e: AnimationEvent) => {
     const t = e.target;
     if (!(t instanceof HTMLElement) || !t.classList.contains('mds-sheet-panel')) return;
     if (!ENTRY_ANIMATIONS.has(e.animationName)) return;
+    t.style.animation = 'none';
     const title = t.querySelector<HTMLElement>('.mds-sheet-title');
     if (!title) return;
     title.tabIndex = -1;
@@ -94,8 +99,9 @@ export function installSheetMotionBridge(): () => void {
     lastT = performance.now();
     sheetH = p.getBoundingClientRect().height;
     // لحظ الإصبع الورقة أثناء دخولها: الحركة تُلغى فورًا (3.5-1 لا شيء
-    // يمنع اللمس) — إن وصل الـinline قبل قاعدة .mds-sheet--dragging.
-    if (p.style.animationName) p.style.animation = 'none';
+    // يمنع اللمس) — والإبطال inline هنا يمنع كذلك «إعادة الدخول» عند
+    // رفع الإصبع (زوال --dragging يعيد قاعدة الدخول إن لم يُبطَل).
+    if (p.style.animationName !== 'none') p.style.animation = 'none';
   };
 
   const onPointerMove = (e: PointerEvent) => {
@@ -142,6 +148,21 @@ export function installSheetMotionBridge(): () => void {
   doc.addEventListener('pointerup', applyRelease, true);
   doc.addEventListener('pointercancel', applyRelease, true);
 
+  /* ح05 — إبطال الأنيميشن لحظة بداية الإغلاق مهما كان مُطلِقه (الستار،
+     زر الإغلاق، Escape): إن أُغلق أثناء نافذة الدخول فإن الأنيميشن
+     الجاري يطغى على inline transform حتى ينتهي فقفز اللوحة بلا تحويل
+     — ولا transitionend فتعلق الورقة. المراقب ميكروتاسك فيسبق rAF
+     الذي يكتب هدف التحويل. */
+  const closingObserver = new MutationObserver((muts) => {
+    for (const m of muts) {
+      const t = m.target;
+      if (!(t instanceof HTMLElement) || !t.classList.contains('mds-sheet--closing')) continue;
+      const panel = t.querySelector<HTMLElement>('.mds-sheet-panel');
+      if (panel && panel.style.animationName !== 'none') panel.style.animation = 'none';
+    }
+  });
+  closingObserver.observe(doc.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
+
   return () => {
     doc.removeEventListener('animationend', onAnimationEnd, true);
     doc.removeEventListener('transitionend', onTransitionEnd, true);
@@ -149,5 +170,6 @@ export function installSheetMotionBridge(): () => void {
     doc.removeEventListener('pointermove', onPointerMove, true);
     doc.removeEventListener('pointerup', applyRelease, true);
     doc.removeEventListener('pointercancel', applyRelease, true);
+    closingObserver.disconnect();
   };
 }
