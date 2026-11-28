@@ -108,3 +108,130 @@
 .mds-gallery-nav:disabled {
   color: var(--mds-color-disabled-fg);
 }
+
+/* --- The fullscreen viewer (ADDENDUM §1.2) --------------------------- */
+
+/* The layer: fullscreen at sheet-2. The background rides its own child
+   so the drag-down can fade it with the distance; the root itself stays
+   the fixed frame (ق4: layer.sheet-2). */
+.mds-gallery-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mds-layer-sheet-2);
+  display: flex;
+  flex-direction: column;
+  animation: mds-gallery-viewer-in var(--mds-motion-fade-ms) linear;
+}
+
+.mds-gallery-viewer--closing {
+  animation: mds-gallery-viewer-out var(--mds-motion-exit-ms)
+    var(--mds-motion-exit-ease) forwards;
+}
+
+@keyframes mds-gallery-viewer-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mds-gallery-viewer-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* toast-bg, full opacity, no transparency (§1.2 item 2). */
+.mds-gallery-viewer-bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--mds-color-toast-bg);
+}
+
+/* The top bar: safe-area top padding, context-bar height, the counter
+   at the start, the close button at the end. */
+.mds-gallery-viewer-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--mds-layout-sheet-padding);
+  padding-block-start: env(safe-area-inset-top);
+  block-size: var(--mds-size-context-bar);
+  box-sizing: content-box;
+  color: var(--mds-color-on-dark);
+  flex: none;
+  position: relative;
+}
+
+.mds-gallery-viewer-count {
+  color: var(--mds-color-on-dark);
+}
+
+.mds-gallery-viewer .mds-icon-button {
+  color: var(--mds-color-on-dark);
+}
+
+/* The stage: the photo centered at contain; the gestures own it
+   (touch-action none, §1.2 item 5). */
+.mds-gallery-viewer-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  touch-action: none;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.mds-gallery-viewer-photo {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  object-fit: contain;
+  transition: transform var(--mds-motion-standard-ms) var(--mds-motion-standard-ease);
+  will-change: transform;
+}
+
+/* The loading skeleton: the photo's frame pulses (motion.skeleton-pulse). */
+.mds-gallery-viewer-skeleton {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 75%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  animation: mds-skeleton-pulse var(--mds-motion-skeleton-pulse-ms)
+    var(--mds-motion-skeleton-pulse-ease) infinite;
+}
+
+/* The failed photo: the danger icon on-dark and the sentence. */
+.mds-gallery-viewer-failed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mds-space-8);
+  color: var(--mds-color-on-dark);
+}
+
+/* The bottom bar: safe-area bottom padding, the zoom buttons centered
+   with the chip gap. */
+.mds-gallery-viewer-bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-layout-chip-gap);
+  padding-block-end: env(safe-area-inset-bottom);
+  flex: none;
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-gallery-viewer,
+  .mds-gallery-viewer--closing {
+    animation: none;
+  }
+  .mds-gallery-viewer-photo {
+    transition: none;
+  }
+  .mds-gallery-viewer-skeleton {
+    animation: none;
+  }
+}

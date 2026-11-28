@@ -59,6 +59,19 @@ function GalleryGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <Gallery items={[{ value: FLOUR, caption: 'طحين' }]} value={0} />
       </div>
+      {/* The viewer mode (ADDENDUM §1.2): the app's own trigger opens it —
+          the press-on-a-photo wiring is the host's (the spec pins no
+          inline-press prop); the specimen lives in a lab-sheet-stage so
+          the press scan keeps its stage discipline. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['editor.photos'].text}</span>
+        <div className="lab-sheet-stage">
+          {viewer ? (
+            <Gallery items={four} value={idx} onChange={setIdx} mode="viewer" onDismiss={() => setViewer(false)} />
+          ) : (
+            <Button variant="secondary" size="sm" onPress={() => setViewer(true)}>{ar['editor.photos'].text}</Button>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

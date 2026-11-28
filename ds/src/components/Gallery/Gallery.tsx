@@ -1,25 +1,52 @@
 /**
- * Gallery — the listing detail's photos (BATCH2-SPECS §5.2).
+ * Gallery — the listing detail's photos (BATCH2-SPECS §5.2 + ADDENDUM
+ * §1.2, the fullscreen viewer mode).
  *
- * - A scroll-snap strip: each photo the container's width at 4:3, r-md;
- *   the dots (23.16) 8 under; a loading photo keeps its well + ratio
- *   then fades in (motion.fade).
- * - ONE photo: no dots, no scroll.
+ * INLINE (the strip): a scroll-snap strip — each photo the container's
+ * width at 4:3, r-md; the dots (23.16) 8 under; a loading photo keeps
+ * its well + ratio then fades in (motion.fade). ONE photo: no dots, no
+ * scroll.
  * - ق1: the dot count equals the photo count. ق2: the first photo is
  *   fully visible at scroll 0 (snap-start).
  * - Screen reader: the region carries roledescription «معرض»; each photo
  *   «صورة 2 من 4، <وصف العرض>»; the prev/next buttons are visually
  *   hidden but present for keyboard users.
+ *
+ * VIEWER (ADDENDUM §1.2): the fullscreen layer at sheet-2, toast-bg with
+ * NO transparency; the counter «2 / 4» and the close button in the top
+ * bar; zoom-out/zoom-in centered in the bottom bar. Zoom 1–4 (pinch,
+ * double-tap 1↔2 around the point, buttons ×/÷ the step with
+ * motion.standard); pan within bounds at zoom > 1; photo swipe at zoom 1;
+ * drag-down dismisses at motion.sheet-dismiss thresholds while the
+ * background fades with the distance; keyboard +/− zoom, arrows
+ * navigate, Esc closes (ق3) and the focus returns to the opener. ق4: the
+ * layer is sheet-2. A failed photo reads the danger icon and
+ * «لم تُحمَّل الصورة.».
  */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
+import { CloseIcon, DangerIcon, ZoomInIcon, ZoomOutIcon } from '../../icons';
+import { IconButton } from '../IconButton/index';
 import type { GalleryProps } from './Gallery.types';
 import './Gallery.css';
+
+/** The zoom window from the tokens (quality.viewer-zoom-*). */
+const ZOOM_MIN = 1;
+const ZOOM_MAX = 4;
+const ZOOM_STEP = 1.5;
+/** The double-tap toggle target (ADDENDUM §1.2 item 5). */
+const ZOOM_DOUBLE_TAP = 2;
+/** The pinch baseline: the distance when the second finger lands. */
+const PINCH_SLOP = 8;
+
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 export function Gallery({
   items,
   value,
   onChange,
+  mode = 'inline',
+  onDismiss,
   className,
   id,
   style,
@@ -53,6 +80,22 @@ export function Gallery({
     const next = current + dir;
     if (next >= 0 && next < items.length) onChange?.(next);
   };
+
+  if (mode === 'viewer') {
+    return (
+      <GalleryViewer
+        items={items}
+        current={current}
+        onChange={onChange}
+        onDismiss={onDismiss}
+        className={className}
+        id={id}
+        style={style}
+        ref={ref}
+        {...rest}
+      />
+    );
+  }
 
   return (
     <div
@@ -100,6 +143,248 @@ export function Gallery({
           </button>
         </>
       ) : null}
+    </div>
+  );
+}
+
+/** The photo status inside the viewer: loading → loaded | failed. */
+type PhotoStatus = 'loading' | 'loaded' | 'failed';
+
+function GalleryViewer({
+  items,
+  current,
+  onChange,
+  onDismiss,
+  className,
+  id,
+  style,
+  ref,
+  ...rest
+}: Omit<GalleryProps, 'value' | 'mode'> & { current: number }) {
+  const [zoom, setZoom] = useState(ZOOM_MIN);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [status, setStatus] = useState<PhotoStatus>('loading');
+  const [dragY, setDragY] = useState(0);
+  const [closing, setClosing] = useState(false);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef<Element | null>(null);
+  // The live gesture: pointers active on the stage right now.
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const pinchBase = useRef(0);
+  const pinchZoom = useRef(ZOOM_MIN);
+  const lastTap = useRef(0);
+  const dragStart = useRef<{ x: number; y: number; zoom: number; pan: { x: number; y: number }; t: number } | null>(null);
+
+  // Focus: the close button on open; the opener gets it back on close
+  // (ADDENDUM §1.2 item 7, ق3).
+  useEffect(() => {
+    restoreFocus.current = document.activeElement;
+    closeBtn.current?.focus();
+    return () => {
+      const el = restoreFocus.current;
+      if (el instanceof HTMLElement) el.focus();
+    };
+  }, []);
+
+  // Esc closes; +/− zoom; the arrows navigate (§1.2 item 5). In RTL the
+  // visually-forward arrow is Left.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        requestClose();
+      } else if (e.key === '+' || e.key === '=') {
+        zoomBy(ZOOM_STEP);
+      } else if (e.key === '-') {
+        zoomBy(1 / ZOOM_STEP);
+      } else if (e.key === 'ArrowLeft') {
+        go(1);
+      } else if (e.key === 'ArrowRight') {
+        go(-1);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [zoom, current]);
+
+  const go = (dir: 1 | -1) => {
+    if (zoom !== ZOOM_MIN) return; // pan owns the stage while zoomed
+    const next = current + dir;
+    if (next >= 0 && next < items.length) {
+      onChange?.(next);
+      setStatus('loading');
+    }
+  };
+
+  const zoomBy = (factor: number) => {
+    setZoom((z) => {
+      const next = clamp(z * factor, ZOOM_MIN, ZOOM_MAX);
+      if (next === ZOOM_MIN) setPan({ x: 0, y: 0 });
+      return next;
+    });
+  };
+
+  /** The honest close (و-2 item 30): the exit motion plays, THEN the app
+   *  unmounts via onDismiss. */
+  const requestClose = () => {
+    if (closing) return;
+    setClosing(true);
+    window.setTimeout(() => onDismiss?.(), 200);
+  };
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.current.size === 2) {
+      const [a, b] = Array.from(pointers.current.values());
+      pinchBase.current = Math.hypot(a.x - b.x, a.y - b.y);
+      pinchZoom.current = zoom;
+      dragStart.current = null;
+    } else {
+      dragStart.current = { x: e.clientX, y: e.clientY, zoom, pan, t: performance.now() };
+    }
+  };
+
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (!pointers.current.has(e.pointerId)) return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.current.size >= 2 && pinchBase.current > PINCH_SLOP) {
+      // The pinch: the ratio of the current distance to the baseline
+      // scales the zoom at pinch start (clamped to the window).
+      const [a, b] = Array.from(pointers.current.values());
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      setZoom(clamp((pinchZoom.current * dist) / pinchBase.current, ZOOM_MIN, ZOOM_MAX));
+      return;
+    }
+    const start = dragStart.current;
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (start.zoom > ZOOM_MIN) {
+      // Pan within bounds: a half-stage at zoom z is the slack the
+      // translate may not exceed (the image never leaves its frame).
+      const slackX = (start.zoom - 1) * 160;
+      const slackY = (start.zoom - 1) * 120;
+      setPan({ x: clamp(start.pan.x + dx, -slackX, slackX), y: clamp(start.pan.y + dy, -slackY, slackY) });
+      return;
+    }
+    if (Math.abs(dy) > Math.abs(dx)) {
+      // The drag-down dismiss candidate: the stage follows the finger
+      // and the background fades with the distance (§1.2 item 5).
+      setDragY(Math.max(0, dy));
+    }
+  };
+
+  const onPointerUp = (e: React.PointerEvent) => {
+    const had = pointers.current.delete(e.pointerId);
+    if (pointers.current.size > 0) return;
+    const start = dragStart.current;
+    dragStart.current = null;
+    if (!had || !start) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (start.zoom > ZOOM_MIN) return; // a pan, not a swipe
+    if (Math.abs(dy) > Math.abs(dx)) {
+      // The dismiss thresholds (motion.sheet-dismiss): 30% of a 780
+      // stage, or a fast flick downward (velocity ≥ 0.6px/ms).
+      const elapsed = Math.max(1, performance.now() - start.t);
+      const fast = dy > 0 && dy / elapsed >= 0.6;
+      if (dy > 0 && (dy > 234 || fast)) {
+        requestClose();
+      }
+      setDragY(0);
+      return;
+    }
+    if (Math.abs(dx) > 40) {
+      // RTL: dragging toward the START (right) reveals the NEXT photo.
+      go(dx > 0 ? 1 : -1);
+      return;
+    }
+    // A tap: the double-tap toggles 1↔2 around the point (§1.2 item 5).
+    const now = performance.now();
+    if (now - lastTap.current < 300) {
+      const next = zoom === ZOOM_MIN ? ZOOM_DOUBLE_TAP : ZOOM_MIN;
+      setZoom(next);
+      setPan(next === ZOOM_MIN ? { x: 0, y: 0 } : pan);
+      lastTap.current = 0;
+    } else {
+      lastTap.current = now;
+    }
+  };
+
+  const item = items[current];
+  const stageShift = dragY > 0 ? `translateY(${dragY}px)` : '';
+
+  return (
+    <div
+      ref={ref}
+      id={id}
+      style={style}
+      role="dialog"
+      aria-modal="true"
+      aria-label={t('editor.photos')}
+      className={[
+        'mds-gallery-viewer',
+        closing ? 'mds-gallery-viewer--closing' : '',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      data-ds-sheet-level="2"
+      data-ds-check="gallery-viewer"
+      {...rest}
+    >
+      <div className="mds-gallery-viewer-bg" aria-hidden="true" style={{ opacity: 1 - Math.min(dragY / 600, 0.8) }} />
+      <div className="mds-gallery-viewer-topbar">
+        <span className="mds-gallery-viewer-count mds-type-caption-strong">
+          {`${current + 1} / ${items.length}`}
+        </span>
+        <IconButton label={t('gallery.close')} onPress={requestClose} className="mds-gallery-viewer-close" ref={closeBtn}>
+          <CloseIcon size={20} />
+        </IconButton>
+      </div>
+      <div
+        className="mds-gallery-viewer-stage"
+        style={{ transform: stageShift }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+      >
+        {status === 'failed' ? (
+          <div className="mds-gallery-viewer-failed" role="alert">
+            <DangerIcon size={24} />
+            <span className="mds-type-caption">{t('gallery.loadFailed')}</span>
+          </div>
+        ) : (
+          <img
+            className="mds-gallery-viewer-photo"
+            src={item?.value}
+            alt={t('gallery.imageOf', { current: current + 1, total: items.length })
+              + (item?.caption ? `${t('sr.listSeparator')}${item.caption}` : '')}
+            style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}
+            onLoad={() => setStatus('loaded')}
+            onError={() => setStatus('failed')}
+          />
+        )}
+        {status === 'loading' ? <div className="mds-gallery-viewer-skeleton" aria-hidden="true" /> : null}
+      </div>
+      <div className="mds-gallery-viewer-bottombar">
+        <IconButton
+          label={t('gallery.zoomOut')}
+          disabled={zoom <= ZOOM_MIN}
+          onPress={() => zoomBy(1 / ZOOM_STEP)}
+        >
+          <ZoomOutIcon size={24} />
+        </IconButton>
+        <IconButton
+          label={t('gallery.zoomIn')}
+          disabled={zoom >= ZOOM_MAX}
+          onPress={() => zoomBy(ZOOM_STEP)}
+        >
+          <ZoomInIcon size={24} />
+        </IconButton>
+      </div>
     </div>
   );
 }

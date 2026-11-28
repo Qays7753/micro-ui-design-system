@@ -6,6 +6,18 @@
 /* Card chrome: the shared mds-card-shell (ObjectCard.css). */
 .mds-delivery-request-card:disabled {
   cursor: default;
+  /* 23.2: the disabled card reads the disabled word color on its shell
+     and border — the title/caption inherit from the shell (their type
+     classes set no color), the clock line follows explicitly; the mark
+     and the badge keep their own surfaces (the FundCard/DebtCard fix
+     pattern, measured: the root color/border did not move before). */
+  color: var(--mds-color-disabled-fg);
+  border-color: var(--mds-color-disabled-fg);
+}
+
+.mds-delivery-request-card:disabled .mds-delivery-request-card-time,
+.mds-delivery-request-card:disabled .mds-delivery-request-card-time-icon {
+  color: inherit;
 }
 
 /* First row: mark 44 → 12 → title+caption; the badge wraps UNDER the
