@@ -47,11 +47,12 @@
   animation: mds-voice-wave var(--mds-motion-quick-ms) var(--mds-motion-quick-ease) infinite alternate;
 }
 
-.mds-voice-wave-bar:nth-child(1) { animation-delay: 0ms; }
-.mds-voice-wave-bar:nth-child(2) { animation-delay: 80ms; }
-.mds-voice-wave-bar:nth-child(3) { animation-delay: 40ms; }
-.mds-voice-wave-bar:nth-child(4) { animation-delay: 120ms; }
-.mds-voice-wave-bar:nth-child(5) { animation-delay: 20ms; }
+/* The bars stagger (motion.stagger's own step — the token's scale). */
+.mds-voice-wave-bar:nth-child(1) { animation-delay: calc(var(--mds-motion-stagger-ms) * 0); }
+.mds-voice-wave-bar:nth-child(2) { animation-delay: calc(var(--mds-motion-stagger-ms) * 2); }
+.mds-voice-wave-bar:nth-child(3) { animation-delay: calc(var(--mds-motion-stagger-ms) * 1); }
+.mds-voice-wave-bar:nth-child(4) { animation-delay: calc(var(--mds-motion-stagger-ms) * 3); }
+.mds-voice-wave-bar:nth-child(5) { animation-delay: calc(var(--mds-motion-stagger-ms) * 0.5); }
 
 @keyframes mds-voice-wave {
   from { transform: scaleY(0.35); }

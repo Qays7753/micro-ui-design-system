@@ -275,9 +275,11 @@ export function App() {
     { value: 'p3', url: 'https://picsum.photos/seed/micro-3/300/300' },
     { value: 'p4', url: 'https://picsum.photos/seed/micro-4/300/300', state: 'uploading' },
   ]);
-  // 4.19 — VoiceInput: §1.12-10's data («كم بعت اليوم؟») as the reviewed
-  // transcript after a stop; the recording demo rides the press flow.
-  const [transcript, setTranscript] = useState<string | undefined>('كم بعت اليوم؟');
+  // 4.19 — VoiceInput: the garden rests with the mic ALONE (value
+  // undefined): a resting review area would unmount when the scan's mic
+  // press starts the recording (the 4.11 lesson); the review with
+  // §1.12-10's data «كم بعت اليوم؟» demos through the flow and the tests.
+  const [transcript, setTranscript] = useState<string | undefined>(undefined);
   const monthItems: Record<string, number> = {
     '23/11/2026': 1,
     '24/11/2026': 2,
