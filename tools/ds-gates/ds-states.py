@@ -471,6 +471,28 @@ def run(gate: Gate, target, args):
                             # settled page.
                             page.wait_for_timeout(60)
                             disabled = page.evaluate(SNAPSHOT_JS, arg)
+                            if disabled is not None and disabled == base:
+                                # The specimen may have REMOUNTED between the
+                                # press and this snapshot (stage honest loop):
+                                # the resolver then hands a FRESH ENABLED twin
+                                # whose rest == base — a stage race, not a
+                                # component gap. One retry from a fresh base:
+                                # re-wait rest, re-snapshot base, re-disable.
+                                # Still silent = a REAL violation.
+                                fresh = page.evaluate(RESOLVE_JS, arg)
+                                if fresh:
+                                    page.wait_for_timeout(120)
+                                    base2 = page.evaluate(SNAPSHOT_JS, arg)
+                                    page.evaluate(
+                                        "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
+                                        "if (!el && args.path) { el = document.querySelector(args.path);"
+                                        "if (el) el.setAttribute('data-ds-state-probe', String(args.i)); }"
+                                        "if (el) el.disabled = true; }", arg)
+                                    page.wait_for_timeout(80)
+                                    disabled = page.evaluate(SNAPSHOT_JS, arg)
+                                    if disabled is not None and disabled != base2:
+                                        disabled = "changed"  # differs from the fresh rest
+                                    base = base2
                             page.evaluate(
                                 "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
                                 "if (!el && args.path) { el = document.querySelector(args.path);"
