@@ -20,6 +20,7 @@ import type { ChipOption, SegmentOption } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, LaterMark, OwnerTabBar, projectView } from '../parts';
+import { SimEdgeBack } from '../../motion/edgeBack';
 import { SIM_TODAY, WEEK_START, WEEK_END } from '../../data';
 import { dateDisplay, time12 } from '../../format';
 import type { Order, OrderStatus } from '../../data/types';
@@ -96,6 +97,7 @@ export function OrdersScreen() {
   const selectedDay = weekCounts.find((d) => d.date === selected);
 
   return (
+    <SimEdgeBack>
     <div className="sim-screen" data-sim-screen-body="orders">
       <ContextBarShell backTo={state.ui.screen === 'ordersCalendar' ? 'الطلبات' : undefined} />
       <PageHeader
@@ -209,5 +211,6 @@ export function OrdersScreen() {
       </div>
       <OwnerTabBar />
     </div>
+    </SimEdgeBack>
   );
 }

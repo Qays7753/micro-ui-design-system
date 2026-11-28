@@ -7,9 +7,12 @@
  * تطبيق يبقى مثالًا لمبرمج Micro في ds/USAGE.md عند النقل.
  *
  * القاعدة 3.5-1: الشاشة الخارجة pointer-events:none — لا تعترض اللمس.
+ * الالتقاط بالنمط الموثق «adjusting state on prop change» — تعديل حالة
+ * وقت الرسم بلا مراجع، فيصير الرسم التالي يحمل الطبقتين معًا.
  */
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext } from 'react';
 import type { NavKind } from '../state/types';
 import { MOTION } from './tokens';
 
@@ -58,35 +61,27 @@ export function ScreenPresence({
   labScale: number;
   children: ReactNode;
 }) {
-  const firstRender = useRef(true);
-  const prevKey = useRef(screenKey);
-  const prevKind = useRef<NavKind>('tab');
+  const [prevKey, setPrevKey] = useState(screenKey);
+  const [navCount, setNavCount] = useState(0);
   const [leaving, setLeaving] = useState<{ key: string; kind: NavKind } | null>(null);
 
-  const isFirst = firstRender.current;
-  firstRender.current = false;
-
-  // تعديل حالة وقت الرسم بالنمط الموثق (React: adjusting state on prop
-  // change): عند تغيّر الشاشة تُسجَّل الشاشة السابقة هي «الخارجة» بمفتاحها.
-  if (prevKey.current !== screenKey) {
-    setLeaving({ key: prevKey.current, kind: prevKind.current });
+  // تعديل حالة وقت الرسم بالنمط الموثق: عند تغيّر الشاشة تسجَّل السابقة
+  // هي «الخارجة» بمفتاحها، والدخلة تأخذ سمتها في الرسم الأول لها.
+  if (prevKey !== screenKey) {
+    setPrevKey(screenKey);
+    setNavCount((c) => c + 1);
+    setLeaving({ key: prevKey, kind: navKind });
   }
-  // مراجع الرسم التالي — بعد الالتقاط دائمًا.
-  prevKey.current = screenKey;
-  prevKind.current = navKind;
 
   useEffect(() => {
     if (!leaving) return undefined;
-    if (!animated()) {
-      setLeaving(null);
-      return undefined;
-    }
-    // الإبطاء ×10 من المختبر يسري (نافذة الحذف بمدة الحركة ×scale + هامش).
-    const t = window.setTimeout(() => setLeaving(null), exitMs(leaving.kind) * labScale + 80);
+    // بيئة بلا حركات: لا شيء يُنتظر — مؤقّت صفر يحذفها بعد الرسم الحالي.
+    const ms = animated() ? exitMs(leaving.kind) * labScale + 80 : 0;
+    const t = window.setTimeout(() => setLeaving(null), ms);
     return () => window.clearTimeout(t);
   }, [leaving, labScale]);
 
-  const enterAttr = isFirst ? 'idle' : ENTER_ATTR[navKind];
+  const enterAttr = navCount === 0 ? 'idle' : ENTER_ATTR[navKind];
   return (
     <div className="sim-screen-host">
       {leaving ? (

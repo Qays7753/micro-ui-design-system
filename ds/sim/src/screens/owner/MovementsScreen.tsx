@@ -11,6 +11,7 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, moneyText } from '../parts';
 import { pluralAr } from '@micro/ds';
 import { dateDisplay } from '../../format';
+import { SimEdgeBack } from '../../motion/edgeBack';
 
 const TYPE_FILTERS: readonly ChipOption[] = [
   { value: 'in', label: 'داخل' },
@@ -48,6 +49,7 @@ export function MovementsScreen() {
   }, [state.movements, types, query]);
 
   return (
+    <SimEdgeBack>
     <div className="sim-screen" data-sim-screen-body="movements">
       <ContextBarShell backTo="المالية" />
       <PageHeader
@@ -55,7 +57,7 @@ export function MovementsScreen() {
         leading={
           <IconButton
             label="رجوع إلى المالية"
-            onPress={() => dispatch({ type: 'ui/navigate', screen: 'finance' })}
+            onPress={() => dispatch({ type: 'ui/back' })}
           >
             <BackIcon size={24} />
           </IconButton>
@@ -89,5 +91,6 @@ export function MovementsScreen() {
       ) : null}
       </div>
     </div>
+    </SimEdgeBack>
   );
 }

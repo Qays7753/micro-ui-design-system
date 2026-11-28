@@ -40,12 +40,16 @@ describe('M5 — screenPresence (ح08/ح10)', () => {
     expect(screen.getByTestId('probe').textContent).toBe('today:اليوم');
   });
 
-  it('تبديل تبويب في jsdom: الداخلة enter-tab والخارجة تُحذف فورًا فلا نصّ مكرر', () => {
+  it('تبديل تبويب في jsdom: الداخلة enter-tab والخارجة تُحذف فورًا فلا نصّ مكرر', async () => {
     const { rerender } = render(<Harness screenKey="today" navKind="tab" label="اليوم" />);
     act(() => {
       rerender(<Harness screenKey="finance" navKind="tab" label="المالية" />);
     });
     expect(document.querySelector('[data-ds-screen="enter-tab"]')).toBeTruthy();
+    // مؤقّت الصفر يحذف الطبقة الخارجة بعد الرسم — نبضة فتتحقق.
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 20));
+    });
     expect(document.querySelector('[data-ds-screen="exit-tab"]')).toBeNull();
     expect(screen.getAllByTestId('probe').length).toBe(1);
     expect(screen.getByTestId('probe').textContent).toBe('finance:المالية');
@@ -74,7 +78,7 @@ describe('M5 — screenPresence (ح08/ح10)', () => {
     vi.useRealTimers();
   });
 
-  it('forward يجيب enter-forward وback يجيب enter-back (السمات من نوع التنقل)', () => {
+  it('forward يجيب enter-forward وback يجيب enter-back (السمات من نوع التنقل)', async () => {
     const { rerender } = render(<Harness screenKey="finance" navKind="forward" label="أ" />);
     act(() => {
       rerender(<Harness screenKey="movements" navKind="forward" label="ب" />);
@@ -82,6 +86,9 @@ describe('M5 — screenPresence (ح08/ح10)', () => {
     expect(document.querySelector('[data-ds-screen="enter-forward"]')).toBeTruthy();
     act(() => {
       rerender(<Harness screenKey="finance" navKind="back" label="أ" />);
+    });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 20));
     });
     expect(document.querySelector('[data-ds-screen="enter-back"]')).toBeTruthy();
     expect(screen.getByTestId('probe').textContent).toBe('finance:أ');
