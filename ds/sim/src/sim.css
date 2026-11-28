@@ -64,6 +64,28 @@
   display: block;
   width: 100%;
 }
+/* M5 — طبقات انتقال الشاشات (screenPresence): الخارجة مطلقة فوق الصفحة
+   لا تعترض اللمس (3.5-1)، والداخلة في التدفق الطبيعي فالتمرير سليم. */
+.sim-screen-host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.sim-screen-layer {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.sim-screen-layer--leaving {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--mds-color-canvas);
+  overflow: hidden;
+}
 
 /* ── The tasks sheet (§5.4.2) ─────────────────────────────────────────── */
 

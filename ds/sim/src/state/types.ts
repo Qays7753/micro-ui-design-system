@@ -35,9 +35,16 @@ export type Screen =
   | 'reports' // البلاغات (المراجع)
   | 'drivers'; // السائقون (المراجع)
 
+/** HOW the current screen arrived (M5 ح08/ح10: forward أو تبويب). */
+export type NavKind = 'tab' | 'forward' | 'back';
+
 /** The transient UI slice — never persisted (the app opens at the role screen every time). */
 export interface UiState {
   screen: Screen;
+  /** M5 — how this screen arrived: تبويب (الافتراضي) أو forward (شاشة فرعية) أو back. */
+  navKind: NavKind;
+  /** M5 — الشاشة الفرعية تعرف الشاشة التي جاءت منها ليرجع إليها (ui/back وuseEdgeBack). */
+  prevScreen: Screen | null;
   /** The calendar's selected day (ر3.2). */
   selectedDate: string | null;
   /** The market listing whose details are open (ر5.1). */
@@ -198,7 +205,8 @@ export type SimAction =
   | { type: 'tabOrder/set'; order: 'a' | 'b' }
   | { type: 'toggles/set'; patch: Partial<SimToggles> }
   | { type: 'identity/set'; patch: Partial<IdentityOverrides> }
-  | { type: 'ui/navigate'; screen: Screen }
+  | { type: 'ui/navigate'; screen: Screen; kind?: 'tab' | 'forward' }
+  | { type: 'ui/back' }
   | { type: 'ui/selectDate'; date: string | null }
   | { type: 'ui/openListing'; id: string | null }
   | { type: 'ui/openSheet'; id: string | null }

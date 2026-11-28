@@ -49,7 +49,7 @@ export function MovementsScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="movements">
-      <ContextBarShell />
+      <ContextBarShell backTo="المالية" />
       <PageHeader
         label="الحركات"
         leading={

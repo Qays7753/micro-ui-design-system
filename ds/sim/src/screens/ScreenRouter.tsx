@@ -2,8 +2,12 @@
  * ScreenRouter — the §5.1 map's runtime: one component per screen key, by
  * the current role. SA7أ–SA7د carry the owner, driver, supplier and
  * reviewer screens; the guest's GuestShell wrap arrives with SA7هـ.
+ * M5: مفتاح الشاشة يُقرأ من سياق التثبيت إن وُجد — الطبقة الخارجة في
+ * screenPresence تثبّت الشاشة السابقة أثناء حركة خروجها.
  */
+
 import { useSim } from '../state/store';
+import { useScreenKey } from '../motion/screenPresence';
 import { DriverScreen } from './driver/DriverScreen';
 import { SupplierScreen } from './supplier/SupplierScreen';
 import { ReviewScreen, ReportsScreen, DriversScreen } from './reviewer/ReviewerScreens';
@@ -16,13 +20,14 @@ import { MarketScreen } from './market/MarketScreen';
 import { GuestMarket } from './market/GuestMarket';
 
 export function ScreenRouter() {
-  const { role, ui } = useSim();
+  const { role } = useSim();
+  const screen = useScreenKey(useSim().ui.screen);
 
   if (role === 'guest') {
     return <GuestMarket />;
   }
 
-  switch (ui.screen) {
+  switch (screen) {
     case 'driverOrders':
     case 'myJobs':
       return <DriverScreen />;

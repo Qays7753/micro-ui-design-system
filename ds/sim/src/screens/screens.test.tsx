@@ -24,6 +24,14 @@ async function press(el: Element) {
   });
 }
 
+/** M5 — تسوية الانتقال: الشاشة الخارجة تبقى مركّبةً نافذة خروجها
+    (tab.out 120 + هامش) فتُنتظر حتى تُحذف قبل الاستعلامات المفردة. */
+async function settleTransition() {
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 240));
+  });
+}
+
 function renderApp() {
   return render(
     <SimProvider>
@@ -96,6 +104,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await enterOwner();
     // Enter via the finance tile (the bento is pressable).
     await press(screen.getAllByText('المالية')[0]!);
+    await settleTransition();
     expect(screen.getByText('سجّل حركة')).toBeTruthy();
     expect(screen.getByText('في الصناديق الآن')).toBeTruthy();
     expect(screen.getByText(/أعلى من أمس/)).toBeTruthy();
@@ -116,12 +125,14 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // Navigate via the owner's TabBar (المالية · الطلبات · اليوم · التوصيل · السوق).
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
     await press(tab);
+    await settleTransition();
     expect(screen.getByText('طلب جديد')).toBeTruthy();
     // «الجارية» rows are REAL ObjectRows with the live orders.
     expect(screen.getByText(/مرايل عمل × 6/)).toBeTruthy();
     expect(screen.getByText('يحتاج مراجعة', { exact: false })).toBeTruthy();
     // The calendar behind the segment.
     await press(screen.getByText('التقويم'));
+    await settleTransition();
     expect(screen.getAllByText('يُركَّب لاحقًا: WeekStrip').length).toBe(1);
   });
 

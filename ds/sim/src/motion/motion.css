@@ -176,3 +176,184 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   transition: opacity calc(var(--ds-motion-exit-xs) * var(--ds-motion-scale)) linear;
   opacity: 0;
 }
+
+/* === M5 — الشاشات (ح08–ح11) === */
+
+/* ح08/ح10/ح09 — انتقالات الشاشات: صفات البيانات من §2.3 يضعها
+   screenPresence (جزء التطبيق — يبقى مثالًا عند النقل)، وCSS القواعد
+   انتقل إلى motion.css كما هو. الجديدة تدخل والخارجة تخرج؛ الخارجة
+   pointer-events:none (3.5-1) وfill forwards تمسك حالتها الأخيرة حتى
+   يحذفها screenPresence. */
+@keyframes ds-screen-in-forward {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes ds-screen-out-forward {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: translateX(calc(var(--ds-motion-screen-underlay-shift) * 100%));
+    opacity: var(--ds-motion-screen-underlay-opacity);
+  }
+}
+
+@keyframes ds-screen-in-tab {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ds-motion-tab-shift));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ds-screen-out-tab {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ds-screen-in-back {
+  from {
+    transform: translateX(calc(var(--ds-motion-screen-underlay-shift) * 100%));
+    opacity: var(--ds-motion-screen-underlay-opacity);
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes ds-screen-out-back {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes ds-screen-in-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ds-screen-out-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+[data-ds-motion-tier] [data-ds-screen='enter-forward'] {
+  animation: ds-screen-in-forward
+    calc(var(--ds-motion-screen-forward) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
+}
+
+[data-ds-motion-tier] [data-ds-screen='exit-forward'] {
+  animation: ds-screen-out-forward
+    calc(var(--ds-motion-screen-forward) * var(--ds-motion-scale)) var(--ds-motion-ease-micro)
+    forwards;
+}
+
+[data-ds-motion-tier] [data-ds-screen='enter-tab'] {
+  animation: ds-screen-in-tab
+    calc(var(--ds-motion-tab-in) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
+}
+
+[data-ds-motion-tier] [data-ds-screen='exit-tab'] {
+  animation: ds-screen-out-tab
+    calc(var(--ds-motion-tab-out) * var(--ds-motion-scale)) var(--ds-motion-ease-exit) forwards;
+}
+
+[data-ds-motion-tier] [data-ds-screen='enter-back'] {
+  animation: ds-screen-in-back
+    calc(var(--ds-motion-screen-back) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
+}
+
+[data-ds-motion-tier] [data-ds-screen='exit-back'] {
+  animation: ds-screen-out-back
+    calc(var(--ds-motion-screen-back) * var(--ds-motion-scale)) var(--ds-motion-ease-micro)
+    forwards;
+}
+
+/* وضع السائق (ت3): ×0.75. */
+[data-ds-motion-profile='driver'] [data-ds-screen='enter-forward'],
+[data-ds-motion-profile='driver'] [data-ds-screen='exit-forward'] {
+  animation-duration: calc(
+    var(--ds-motion-screen-forward) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
+  );
+}
+
+[data-ds-motion-profile='driver'] [data-ds-screen='enter-tab'] {
+  animation-duration: calc(
+    var(--ds-motion-tab-in) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
+  );
+}
+
+[data-ds-motion-profile='driver'] [data-ds-screen='exit-tab'] {
+  animation-duration: calc(
+    var(--ds-motion-tab-out) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
+  );
+}
+
+[data-ds-motion-profile='driver'] [data-ds-screen='enter-back'],
+[data-ds-motion-profile='driver'] [data-ds-screen='exit-back'] {
+  animation-duration: calc(
+    var(--ds-motion-screen-back) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
+  );
+}
+
+/* المستويات — ح08: الخفيف وتقليل الحركة تلاشٍ متقاطع xs 120 بلا انزلاق
+   (الأمام والرجوع)؛ ح10: تقليل الحركة الداخلة بلا انزياح. */
+[data-ds-motion-tier='light'] [data-ds-screen='enter-forward'],
+[data-ds-motion-reduced='true'] [data-ds-screen='enter-forward'],
+[data-ds-motion-tier='light'] [data-ds-screen='enter-back'],
+[data-ds-motion-reduced='true'] [data-ds-screen='enter-back'] {
+  animation: ds-screen-in-fade
+    calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
+}
+
+[data-ds-motion-tier='light'] [data-ds-screen='exit-forward'],
+[data-ds-motion-reduced='true'] [data-ds-screen='exit-forward'],
+[data-ds-motion-tier='light'] [data-ds-screen='exit-back'],
+[data-ds-motion-reduced='true'] [data-ds-screen='exit-back'] {
+  animation: ds-screen-out-fade
+    calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale)) var(--ds-motion-ease-micro)
+    forwards;
+}
+
+[data-ds-motion-reduced='true'] [data-ds-screen='enter-tab'] {
+  animation: ds-screen-in-fade
+    calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
+}
+
+/* ح11 — حد الأشرطة: المكتبة تظهر/تخفي الـborder نفسه فتغيّر التخطيط 1px
+   (تعارض 10)؛ النطاق يبقيه دائمًا شفافًا وينقل اللون فقط — xs 120 ميكرو
+   بلا تغيير تخطيط. عند النقل تدخل القاعدة ContextBar.css نفسها. */
+[data-ds-motion-tier] .mds-context-bar {
+  border-bottom: var(--mds-border-hairline) solid transparent;
+  transition: border-color calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+}
+
+[data-ds-motion-tier] .mds-context-bar--scrolled {
+  border-bottom-color: var(--mds-color-surface-edge);
+}

@@ -157,7 +157,7 @@ export function FinanceScreen() {
       <Section
         label="الحركات"
         caption={periodMovements.length}
-        onPress={() => dispatch({ type: 'ui/navigate', screen: 'movements' })}
+        onPress={() => dispatch({ type: 'ui/navigate', screen: 'movements', kind: 'forward' })}
       >
         <Surface>
           {visibleMovements.map((m) => (

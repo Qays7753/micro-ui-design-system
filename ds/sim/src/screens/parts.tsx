@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
   AskButton,
+  BackIcon,
   ChartIcon,
   ContextBar,
   IconButton,
@@ -95,9 +96,9 @@ const ROLE_CAPTIONS: Record<string, string> = {
 const LOCKED_HINT = 'هذا الدور يخدم مشروعًا واحدًا — التبديل من شاشة الأدوار';
 
 /** The shared ContextBar (§5.1: المشترك لكل الأدوار). */
-export function ContextBarShell() {
+export function ContextBarShell({ backTo }: { backTo?: string } = {}) {
   const dispatch = useSimDispatch();
-  const { notifications, project, role } = useSim();
+  const { notifications, project, role, ui } = useSim();
   const current = PROJECTS.find((p) => p.id === project) ?? PROJECTS[0]!;
   // The owner owns the switcher's projects; the other roles serve ONE
   // project with ONE role — the caret hides and the sheet stays closed (9.1).
@@ -127,16 +128,26 @@ export function ContextBarShell() {
       <ContextBar
         label="شريط السياق"
         leading={
-          <ProjectSwitcher
-            label={current.name}
-            caption={ROLE_CAPTIONS[role ?? 'owner'] ?? current.role}
-            locked={!isOwner}
-            onPress={
-              isOwner
-                ? () => dispatch({ type: 'ui/openSheet', id: 'project-switcher' })
-                : () => setLockedHint(true)
-            }
-          />
+          <>
+            {ui.prevScreen !== null && backTo ? (
+              <IconButton
+                label={`رجوع إلى ${backTo}`}
+                onPress={() => dispatch({ type: 'ui/back' })}
+              >
+                <BackIcon size={20} />
+              </IconButton>
+            ) : null}
+            <ProjectSwitcher
+              label={current.name}
+              caption={ROLE_CAPTIONS[role ?? 'owner'] ?? current.role}
+              locked={!isOwner}
+              onPress={
+                isOwner
+                  ? () => dispatch({ type: 'ui/openSheet', id: 'project-switcher' })
+                  : () => setLockedHint(true)
+              }
+            />
+          </>
         }
         trailing={
           <>

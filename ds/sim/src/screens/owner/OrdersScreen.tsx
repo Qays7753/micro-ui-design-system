@@ -97,7 +97,7 @@ export function OrdersScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="orders">
-      <ContextBarShell />
+      <ContextBarShell backTo={state.ui.screen === 'ordersCalendar' ? 'الطلبات' : undefined} />
       <PageHeader
         label="الطلبات"
         trailing={
@@ -110,7 +110,11 @@ export function OrdersScreen() {
         leading={SEGMENTS}
         value={state.ui.screen === 'ordersCalendar' ? 'calendar' : 'list'}
         onChange={(v) =>
-          dispatch({ type: 'ui/navigate', screen: v === 'calendar' ? 'ordersCalendar' : 'orders' })
+          dispatch(
+            v === 'calendar'
+              ? { type: 'ui/navigate', screen: 'ordersCalendar', kind: 'forward' }
+              : { type: 'ui/back' },
+          )
         }
         label="طريقة عرض الطلبات"
       />

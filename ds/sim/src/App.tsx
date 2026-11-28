@@ -23,6 +23,7 @@ import { SharedSheets } from './screens/Sheets';
 import { TASKS } from './tasks/tasks';
 import { installGhostClickGuard } from './shell/ghostClickGuard';
 import { installSheetMotionBridge } from './motion/sheetMotionBridge';
+import { ScreenPresence } from './motion/screenPresence';
 import { MotionProvider } from './motion/MotionProvider';
 import { MotionLab } from './motion/lab/MotionLab';
 import { readSavedLight, saveTierLight, setMotionPrefs, useMotionPrefs } from './motion/motionPrefs';
@@ -38,6 +39,7 @@ export const SIM_DATE = 'الجمعة 27/11/2026';
 function Shell() {
   const state = useSim();
   const dispatch = useSimDispatch();
+  const motion = useMotionPrefs();
   const [tasksOpen, setTasksOpen] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -107,7 +109,11 @@ function Shell() {
       >
         <SimBar onOpenTasks={openTasks} onOpenPanel={openPanel} />
         <main className="sim-shell-screen" data-sim-screen={state.ui.screen}>
-          <ScreenRouter />
+          {/* M5 — ح08/ح10/ح09: غلاف الانتقال يبقي الشاشة الخارجة أثناء
+              حركتها ويضع data-ds-screen على الطبقتين. */}
+          <ScreenPresence screenKey={state.ui.screen} navKind={state.ui.navKind} labScale={motion.labScale}>
+            <ScreenRouter />
+          </ScreenPresence>
         </main>
       </div>
       <SharedSheets />

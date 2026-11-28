@@ -434,8 +434,29 @@ export function reducer(state: SimState, action: SimAction): SimState {
       return { ...initialState(), role: null };
 
     // ── Navigation (transient; the file:// single build needs no router) ───
-    case 'ui/navigate':
-      return { ...state, ui: { ...state.ui, screen: action.screen } };
+    case 'ui/navigate': {
+      // M5 — kind يحمل طريقة الوصول للانتقال (ح08/ح10): الشاشة الفرعية
+      // تحفظ التي جاءت منها (prevScreen) ليصح الرجوع؛ التبويب يصفّرها.
+      const kind = action.kind ?? 'tab';
+      const sub = kind === 'forward' && state.ui.prevScreen === null;
+      return {
+        ...state,
+        ui: {
+          ...state.ui,
+          screen: action.screen,
+          navKind: kind,
+          prevScreen: sub ? state.ui.screen : null,
+        },
+      };
+    }
+    case 'ui/back': {
+      // M5 ح09 — الرجوع إلى الشاشة التي جاءت منها الشاشة الفرعية.
+      if (state.ui.prevScreen === null) return state;
+      return {
+        ...state,
+        ui: { ...state.ui, screen: state.ui.prevScreen, navKind: 'back', prevScreen: null },
+      };
+    }
     case 'ui/selectDate':
       return { ...state, ui: { ...state.ui, selectedDate: action.date } };
     case 'ui/openListing':
