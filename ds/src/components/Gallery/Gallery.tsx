@@ -186,28 +186,6 @@ function GalleryViewer({
     };
   }, []);
 
-  // Esc closes; +/− zoom; the arrows navigate (§1.2 item 5). In RTL the
-  // visually-forward arrow is Left.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        requestClose();
-      } else if (e.key === '+' || e.key === '=') {
-        zoomBy(ZOOM_STEP);
-      } else if (e.key === '-') {
-        zoomBy(1 / ZOOM_STEP);
-      } else if (e.key === 'ArrowLeft') {
-        go(1);
-      } else if (e.key === 'ArrowRight') {
-        go(-1);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [zoom, current]);
-
   const go = (dir: 1 | -1) => {
     if (zoom !== ZOOM_MIN) return; // pan owns the stage while zoomed
     const next = current + dir;
@@ -232,6 +210,28 @@ function GalleryViewer({
     setClosing(true);
     window.setTimeout(() => onDismiss?.(), 200);
   };
+
+  // Esc closes; +/− zoom; the arrows navigate (§1.2 item 5). In RTL the
+  // visually-forward arrow is Left.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        requestClose();
+      } else if (e.key === '+' || e.key === '=') {
+        zoomBy(ZOOM_STEP);
+      } else if (e.key === '-') {
+        zoomBy(1 / ZOOM_STEP);
+      } else if (e.key === 'ArrowLeft') {
+        go(1);
+      } else if (e.key === 'ArrowRight') {
+        go(-1);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [zoom, current]);
 
   const onPointerDown = (e: React.PointerEvent) => {
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });

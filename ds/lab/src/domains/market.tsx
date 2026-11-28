@@ -9,7 +9,7 @@
  */
 import { useState } from 'react';
 import {
-  AskButton, ContactBar, ContextBar, FilterChips, Gallery, ListingCard, ListingEditor,
+  AskButton, Button, ContactBar, ContextBar, FilterChips, Gallery, ListingCard, ListingEditor,
   ListingStatusBadge, NotificationsButton, PriceTierTable, ProjectSwitcher, ReportSheet,
   SearchField, Section, SupplierHeader, TabBar, TabBarTab,
   ar, t,
@@ -45,6 +45,7 @@ function ListingCardGarden() {
 
 function GalleryGarden() {
   const [idx, setIdx] = useState(0);
+  const [viewer, setViewer] = useState(false);
   const four = [
     { value: FLOUR, caption: 'طحين أبيض 50 كغ' },
     { value: SATIN, caption: 'طحين أبيض 50 كغ' },

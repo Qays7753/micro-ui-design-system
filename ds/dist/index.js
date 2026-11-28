@@ -8650,12 +8650,7 @@ function Ts({
   W(() => (A.current = document.activeElement, N.current?.focus(), () => {
     const C = A.current;
     C instanceof HTMLElement && C.focus();
-  }), []), W(() => {
-    const C = (H) => {
-      H.key === "Escape" ? (H.stopPropagation(), z()) : H.key === "+" || H.key === "=" ? q(Se) : H.key === "-" ? q(1 / Se) : H.key === "ArrowLeft" ? E(1) : H.key === "ArrowRight" && E(-1);
-    };
-    return window.addEventListener("keydown", C), () => window.removeEventListener("keydown", C);
-  }, [c, n]);
+  }), []);
   const E = (C) => {
     if (c !== X) return;
     const H = n + C;
@@ -8667,7 +8662,14 @@ function Ts({
     });
   }, z = () => {
     y || (v(!0), window.setTimeout(() => r?.(), 200));
-  }, Ae = (C) => {
+  };
+  W(() => {
+    const C = (H) => {
+      H.key === "Escape" ? (H.stopPropagation(), z()) : H.key === "+" || H.key === "=" ? q(Se) : H.key === "-" ? q(1 / Se) : H.key === "ArrowLeft" ? E(1) : H.key === "ArrowRight" && E(-1);
+    };
+    return window.addEventListener("keydown", C), () => window.removeEventListener("keydown", C);
+  }, [c, n]);
+  const Ae = (C) => {
     if (B.current.set(C.pointerId, { x: C.clientX, y: C.clientY }), B.current.size === 2) {
       const [H, Y] = Array.from(B.current.values());
       S.current = Math.hypot(H.x - Y.x, H.y - Y.y), D.current = c, V.current = null;
