@@ -168,6 +168,10 @@ export function useEdgeBack({ enabled, onBack, labScale = 1, baseMs = MOTION.scr
       lastX = e.clientX;
       lastT = performance.now();
       vx = 0;
+      // القبض على المؤشر: يتابع البتر المسار كلّه حتى لو خرج الإصبع من
+      // العنصر — الطبقة الحالية تنزاح فالنقطة تقع فوق الطبقة السابقة،
+      // وWebKit يصيبها بpointerup إن لا قبض (المكتبة نفسها تقبض في Sheet).
+      (el as HTMLElement).setPointerCapture?.(e.pointerId);
     };
 
     const onPointerMove = (e: PointerEvent) => {

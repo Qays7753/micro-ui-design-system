@@ -22,6 +22,13 @@ from playwright.sync_api import sync_playwright
 
 VIEW = {"width": 390, "height": 844}
 
+# أرقام الملحق (§8.1) للتحقق بالتسامح ±16 — لا قيم خام في الفحوص.
+MOTION_TAB_IN_MS = 200
+MOTION_TAB_OUT_MS = 120
+MOTION_SCREEN_FORWARD_MS = 280
+MOTION_SCREEN_BACK_MS = 200
+MOTION_XS_MS = 120
+
 
 def apply_webkit_env():
     installs = sorted(glob.glob(os.path.expanduser("~/.cache/ms-playwright/webkit-*")))
@@ -324,6 +331,142 @@ def main():
         time.sleep(0.5)
         results.append(check(page, page.locator("[data-sim-motion-lab='open']").count() == 0,
                              "المختبر يُغلق من زره"))
+
+        # ── M5 — الشاشات: ح10 التبويب، ح08 شاشة فرعية، ح09 السحب من
+        #    الحافة، ح11 حد الأشرطة ──
+        # ورقة المهام تُفتح آليًا بعد إنجاز مهمة (§5.4.2) — جلسة نظيفة
+        # كما في touch_day: مسح التخزين وإعادة دخول المالك، فلا مهمة
+        # منجزة تفتح ورقة أثناء فحوص M5.
+        page.evaluate("() => window.localStorage.clear()")
+        # خدمة PWA تخزّن البناء القديم — إلغاء التسجيل ومسح المخازن قبل
+        # الإعادة حتى يجري الفحص على البناء الحقيقي الحالي.
+        page.evaluate("async () => { try { const regs = await navigator.serviceWorker.getRegistrations(); for (const r of regs) await r.unregister(); const keys = await caches.keys(); for (const k of keys) await caches.delete(k); } catch {} }")
+        page.reload(wait_until="networkidle")
+        page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+        page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+        page.wait_for_selector(".mds-context-bar", timeout=6000)
+        time.sleep(0.4)
+        results.append(check(page, not page.evaluate("Boolean(document.querySelector('.mds-sheet'))"),
+                             "جلسة نظيفة: لا ورقة تعترض لمس الشاشات"))
+
+        def close_sheets():
+            # كل لمسة قد تُنجز مهمة فتفتح ورقة المهام آليًا — تُغلق بعد
+            # كل ضغطة في قسم M5 حتى لا تعترض اللمسات التالية.
+            for _ in range(3):
+                if not page.evaluate("Boolean(document.querySelector('.mds-sheet'))"):
+                    break
+                page.evaluate("(() => { const b = document.querySelector('.mds-sheet-close button'); if (b) b.click(); })()")
+                time.sleep(0.55)
+
+        def m5_press(sel, label):
+            press(sel, label)
+            close_sheets()
+        page.evaluate("""(() => {
+          window.__m5 = { starts: [] };
+          document.addEventListener('animationstart', (e) => {
+            const n = e.animationName || '';
+            if (!n.startsWith('ds-screen')) return;
+            const v = getComputedStyle(e.target).animationDuration;
+            window.__m5.starts.push({ n, dur: v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000 });
+          }, true);
+        })()""")
+
+        # ح10 — تبويب: المالية ← الطلبات (exit-tab 120 + enter-tab 200)
+        m5_press('.mds-tab-bar button:has-text("الطلبات")', "تبويب الطلبات (ح10)")
+        time.sleep(0.6)
+        m5 = page.evaluate("window.__m5.starts")
+        names = [s["n"] for s in m5]
+        in_tab = next((s for s in m5 if s["n"] == "ds-screen-in-tab"), None)
+        out_tab = next((s for s in m5 if s["n"] == "ds-screen-out-tab"), None)
+        results.append(check(page, "ds-screen-in-tab" in names and "ds-screen-out-tab" in names
+                             and in_tab and abs(in_tab["dur"] - MOTION_TAB_IN_MS) <= 16
+                             and out_tab and abs(out_tab["dur"] - MOTION_TAB_OUT_MS) <= 16,
+                             "ح10: تبديل التبويب دخول 200 ميكرو وخروج 120 exit",
+                             json.dumps(m5, ensure_ascii=False)))
+        # الصفة تبقى على الطبقة الداخلة بعد الحركة (لا تعاد)
+        results.append(check(page, page.evaluate("Boolean(document.querySelector('[data-ds-screen=\"enter-tab\"]'))"),
+                             "ح10: الطبقة الداخلة تحمل enter-tab"))
+        # الرجوع إلى المالية للشاشة الفرعية
+        m5_press('.mds-tab-bar button:has-text("المالية")', "تبويب المالية")
+        time.sleep(0.5)
+        page.evaluate("window.__m5.starts = []")
+
+        # ح08 — شاشة فرعية: قسم «الحركات» في المالية يدخل movements
+        m5_press('[data-sim-screen-body="finance"] .mds-section:has-text("الحركات") .mds-section-see-all',
+              "قسم الحركات → شاشة فرعية (ح08)")
+        time.sleep(0.6)
+        m5 = page.evaluate("window.__m5.starts")
+        names = [s["n"] for s in m5]
+        in_fwd = next((s for s in m5 if s["n"] == "ds-screen-in-forward"), None)
+        out_fwd = next((s for s in m5 if s["n"] == "ds-screen-out-forward"), None)
+        results.append(check(page, page.evaluate("Boolean(document.querySelector('[data-sim-screen-body=\"movements\"]'))")
+                             and in_fwd and abs(in_fwd["dur"] - MOTION_SCREEN_FORWARD_MS) <= 16
+                             and "ds-screen-out-forward" in names,
+                             "ح08: دخول الشاشة الفرعية 280 ميكرو والخارجة تحتها",
+                             json.dumps(m5, ensure_ascii=False)))
+
+        # ح09 — السحب من الحافة اليمنى يسارًا: إفلات بعد 35% → رجوع للمالية
+        layer = page.locator(".sim-edge-layer").first
+        layer.scroll_into_view_if_needed()
+        # الطبقة السابقة تركّب لحظة الانخراط — نرصدها أثناء السحب
+        page.evaluate("""(() => {
+          window.__m9 = { release: null, underlay: false };
+          new MutationObserver(() => {
+            if (document.querySelector('[data-sim-edge-underlay]')) window.__m9.underlay = true;
+          }).observe(document.body, { childList: true, subtree: true });
+          document.addEventListener('pointerup', () => setTimeout(() => {
+            const l = document.querySelector('.sim-edge-layer');
+            window.__m9.release = l ? l.style.transition : 'gone';
+          }, 40), true);
+        })()""")
+        gy = 420
+        page.mouse.move(380, gy)
+        page.mouse.down()
+        page.mouse.move(368, gy)  # slop 8 ثم انخراط
+        time.sleep(0.02)
+        for i in range(1, 6):
+            page.mouse.move(368 - i * 40, gy)  # 200px يسارًا ≥ 35% من 390
+            time.sleep(0.02)
+        mid_underlay = page.evaluate("Boolean(document.querySelector('[data-sim-edge-underlay]'))")
+        page.mouse.move(180, gy)
+        page.mouse.up()
+        time.sleep(0.25)
+        m9 = page.evaluate("window.__m9")
+        rel_ms = -1
+        mm = _re.search(r"transform (\d+)ms", m9.get("release") or "")
+        if mm:
+            rel_ms = int(mm.group(1))
+        results.append(check(page, bool(m9.get("underlay")) or mid_underlay,
+                             "ح09: الشاشة السابقة الحقيقية تظهر تحت السحب"))
+        results.append(check(page, 160 <= rel_ms <= 420 and "var(--ds-motion-ease-micro)" in (m9.get("release") or ""),
+                             "ح09: الإفلات بقاعدة §3.5 (160–420) وmicro",
+                             json.dumps({**m9, "rel_ms": rel_ms}, ensure_ascii=False)))
+        time.sleep(0.9)
+        results.append(check(page, page.evaluate("document.querySelector('main')?.getAttribute('data-sim-screen') === 'finance'"),
+                             "ح09: onBack بعد الحركة — عاد إلى المالية"))
+        in_back = next((s for s in page.evaluate("window.__m5.starts") if s["n"] == "ds-screen-in-back"), None)
+        results.append(check(page, in_back is not None and abs(in_back["dur"] - MOTION_SCREEN_BACK_MS) <= 16,
+                             "ح09: الشاشة الراجعة تدخل enter-back 200 ميكرو",
+                             json.dumps(in_back, ensure_ascii=False)))
+
+        # ح11 — حد الأشرطة: التمرير يظهر الحد بلا تغيير تخطيط وبمدة xs 120
+        bar = page.evaluate("""(() => {
+          const b = document.querySelector('.mds-context-bar');
+          if (!b) return null;
+          const cs = getComputedStyle(b);
+          const v = cs.transitionDuration;
+          return { dur: v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000,
+                   w: cs.borderBottomWidth };
+        })()""")
+        results.append(check(page, bar is not None and abs(bar["dur"] - MOTION_XS_MS) <= 16
+                             and bar["w"] == "1px",
+                             "ح11: حد الشريط دائمًا 1px وينتقل xs 120", json.dumps(bar, ensure_ascii=False)))
+        page.evaluate("window.scrollTo(0, 400)")
+        time.sleep(0.35)
+        results.append(check(page, page.evaluate("Boolean(document.querySelector('.mds-context-bar--scrolled'))"),
+                             "ح11: التمرير يظهر الحد (--scrolled)"))
+        page.evaluate("window.scrollTo(0, 0)")
+        time.sleep(0.35)
 
         if errors:
             print("\nPAGE ERRORS:", errors)
