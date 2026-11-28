@@ -592,6 +592,18 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "تاريخ البيع";
     };
+    readonly 'field.dueDate': {
+        readonly kind: "badge";
+        readonly text: "تاريخ الاستحقاق";
+    };
+    readonly 'field.party': {
+        readonly kind: "badge";
+        readonly text: "اختر العميل";
+    };
+    readonly 'field.supplierParty': {
+        readonly kind: "badge";
+        readonly text: "المورد";
+    };
     readonly 'title.dateQuickChips': {
         readonly kind: "title";
         readonly text: "التواريخ السريعة";
@@ -855,6 +867,126 @@ export declare const arBase: {
     readonly 'month.srCellCount': {
         readonly kind: "screen-reader";
         readonly text: "{name}، {counted}";
+    };
+    readonly 'datePicker.srName': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، {date}";
+    };
+    readonly 'party.roleClient': {
+        readonly kind: "badge";
+        readonly text: "عميلاً";
+    };
+    readonly 'party.roleSupplier': {
+        readonly kind: "badge";
+        readonly text: "مورداً";
+    };
+    readonly 'party.roleParty': {
+        readonly kind: "badge";
+        readonly text: "طرفاً";
+    };
+    readonly 'party.add': {
+        readonly kind: "badge";
+        readonly text: "أضف «{name}» {role} جديداً";
+    };
+    readonly 'party.srAdd': {
+        readonly kind: "screen-reader";
+        readonly text: "أضف {name} {role} جديداً";
+    };
+    readonly 'party.srName': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، {name}";
+    };
+    readonly 'party.srNone': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، لم يُختر";
+    };
+    readonly 'party.empty': {
+        readonly kind: "empty";
+        readonly text: "العملاء يظهرون هنا. اكتب اسماً لإضافته.";
+    };
+    readonly 'party.choose': {
+        readonly kind: "help";
+        readonly text: "اختر الطرف.";
+    };
+    readonly 'fund.from': {
+        readonly kind: "badge";
+        readonly text: "من:";
+    };
+    readonly 'fund.to': {
+        readonly kind: "badge";
+        readonly text: "إلى:";
+    };
+    readonly 'fund.srChip': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، الرصيد {balance}";
+    };
+    readonly 'fund.srChipDisabled': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، هذا صندوق المصدر";
+    };
+    readonly 'fund.choose': {
+        readonly kind: "help";
+        readonly text: "اختر الصندوق.";
+    };
+    readonly 'title.fundPicker': {
+        readonly kind: "title";
+        readonly text: "منتقي الصندوق";
+    };
+    readonly 'lab.h.fundPicker': {
+        readonly kind: "title";
+        readonly text: "اختيار الصندوق في الحركة";
+    };
+    readonly 'lab.fundPickerHint': {
+        readonly kind: "help";
+        readonly text: "الشكل يتبع عدد الصناديق: صف، أو رقائق، أو حقل.";
+    };
+    readonly 'fundLab.oneFund': {
+        readonly kind: "badge";
+        readonly text: "صندوق واحد";
+    };
+    readonly 'fundLab.chipsFund': {
+        readonly kind: "badge";
+        readonly text: "ثلاثة صناديق";
+    };
+    readonly 'fundLab.manyFunds': {
+        readonly kind: "badge";
+        readonly text: "خمسة صناديق";
+    };
+    readonly 'fundLab.transferPair': {
+        readonly kind: "badge";
+        readonly text: "زوج تحويل";
+    };
+    readonly 'fundLab.fromFund': {
+        readonly kind: "badge";
+        readonly text: "من الصندوق";
+    };
+    readonly 'fundLab.toFund': {
+        readonly kind: "badge";
+        readonly text: "إلى الصندوق";
+    };
+    readonly 'title.partyPicker': {
+        readonly kind: "title";
+        readonly text: "منتقي الطرف";
+    };
+    readonly 'lab.h.partyPicker': {
+        readonly kind: "title";
+        readonly text: "حقل اختيار الطرف";
+    };
+    readonly 'lab.partyPickerHint': {
+        readonly kind: "help";
+        readonly text: "الحقل يفتح ورقة البحث، والاختيار يغلقها.";
+    };
+    readonly 'title.datePicker': {
+        readonly kind: "title";
+        readonly text: "منتقي التاريخ";
+    };
+    readonly 'lab.h.datePicker': {
+        readonly kind: "title";
+        readonly text: "حقل تاريخ النموذج";
+    };
+    readonly 'lab.datePickerHint': {
+        readonly kind: "help";
+        readonly text: "التسمية تفتح ورقة الشهر، واختيار اليوم يغلقها.";
     };
     readonly 'title.monthGrid': {
         readonly kind: "title";
@@ -3274,6 +3406,590 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "زر إخفاء الأرقام";
     };
+    'title.textOverride': {
+        readonly kind: "title";
+        readonly text: "تجاوز النصوص";
+    };
+    'lab.h.textOverride': {
+        readonly kind: "title";
+        readonly text: "نصوص من التطبيق";
+    };
+    'lab.overrideHint': {
+        readonly kind: "help";
+        readonly text: "اضغط ليستبدل نص الزر، واضغط ثانية ليعود.";
+    };
+    'lab.overrideOn': {
+        readonly kind: "button";
+        readonly text: "فعّل التجاوز";
+    };
+    'lab.overrideOff': {
+        readonly kind: "button";
+        readonly text: "أعد نص المكتبة";
+    };
+    'lab.overrideTarget': {
+        readonly kind: "help";
+        readonly text: "الهدف الحي";
+    };
+    'lab.overrideReplacement': {
+        readonly kind: "button";
+        readonly text: "دبّر الحركة";
+    };
+    'keypad.srGroup': {
+        readonly kind: "screen-reader";
+        readonly text: "لوحة المبالغ";
+    };
+    'keypad.sr0': {
+        readonly kind: "screen-reader";
+        readonly text: "صفر";
+    };
+    'keypad.sr1': {
+        readonly kind: "screen-reader";
+        readonly text: "واحد";
+    };
+    'keypad.sr2': {
+        readonly kind: "screen-reader";
+        readonly text: "اثنان";
+    };
+    'keypad.sr3': {
+        readonly kind: "screen-reader";
+        readonly text: "ثلاثة";
+    };
+    'keypad.sr4': {
+        readonly kind: "screen-reader";
+        readonly text: "أربعة";
+    };
+    'keypad.sr5': {
+        readonly kind: "screen-reader";
+        readonly text: "خمسة";
+    };
+    'keypad.sr6': {
+        readonly kind: "screen-reader";
+        readonly text: "ستة";
+    };
+    'keypad.sr7': {
+        readonly kind: "screen-reader";
+        readonly text: "سبعة";
+    };
+    'keypad.sr8': {
+        readonly kind: "screen-reader";
+        readonly text: "ثمانية";
+    };
+    'keypad.sr9': {
+        readonly kind: "screen-reader";
+        readonly text: "تسعة";
+    };
+    'keypad.sr000': {
+        readonly kind: "screen-reader";
+        readonly text: "ثلاثة أصفار";
+    };
+    'keypad.srDecimal': {
+        readonly kind: "screen-reader";
+        readonly text: "فاصلة";
+    };
+    'keypad.srBackspace': {
+        readonly kind: "screen-reader";
+        readonly text: "احذف";
+    };
+    'title.keypad': {
+        readonly kind: "title";
+        readonly text: "لوحة المبالغ";
+    };
+    'lab.h.keypad': {
+        readonly kind: "title";
+        readonly text: "لوحة أرقام المبالغ";
+    };
+    'lab.keypadHint': {
+        readonly kind: "help";
+        readonly text: "اضغط المفاتيح يدخل المبلغ في الحقل أعلاه.";
+    };
+    'movementType.srGroup': {
+        readonly kind: "screen-reader";
+        readonly text: "نوع الحركة";
+    };
+    'movementType.choose': {
+        readonly kind: "help";
+        readonly text: "اختر نوع الحركة";
+    };
+    'title.movementTypeControl': {
+        readonly kind: "title";
+        readonly text: "نوع الحركة";
+    };
+    'lab.h.movementTypeControl': {
+        readonly kind: "title";
+        readonly text: "مبدّل نوع الحركة";
+    };
+    'lab.movementTypeHint': {
+        readonly kind: "help";
+        readonly text: "حاول الحفظ بلا اختيار يظهر خطأ الصياغة تحته.";
+    };
+    'quantity.increase': {
+        readonly kind: "screen-reader";
+        readonly text: "زيادة";
+    };
+    'quantity.decrease': {
+        readonly kind: "screen-reader";
+        readonly text: "إنقاص";
+    };
+    'field.quantity': {
+        readonly kind: "badge";
+        readonly text: "الكمية";
+    };
+    'title.quantityStepper': {
+        readonly kind: "title";
+        readonly text: "عداد الكمية";
+    };
+    'lab.h.quantityStepper': {
+        readonly kind: "title";
+        readonly text: "عداد كمية صحيحة";
+    };
+    'lab.quantityHint': {
+        readonly kind: "help";
+        readonly text: "اضغط مطولًا يتسارع العد، واكتب ما تشاء.";
+    };
+    'dateQuick.other': {
+        readonly kind: "button";
+        readonly text: "تاريخ آخر";
+    };
+    'dateQuick.choose': {
+        readonly kind: "help";
+        readonly text: "اختر التاريخ";
+    };
+    'dateQuick.chipName': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، {value}";
+    };
+    'field.saleDate': {
+        readonly kind: "badge";
+        readonly text: "تاريخ البيع";
+    };
+    'field.dueDate': {
+        readonly kind: "badge";
+        readonly text: "تاريخ الاستحقاق";
+    };
+    'field.party': {
+        readonly kind: "badge";
+        readonly text: "اختر العميل";
+    };
+    'field.supplierParty': {
+        readonly kind: "badge";
+        readonly text: "المورد";
+    };
+    'title.dateQuickChips': {
+        readonly kind: "title";
+        readonly text: "التواريخ السريعة";
+    };
+    'lab.h.dateQuickChips': {
+        readonly kind: "title";
+        readonly text: "رقائق تاريخ سريعة";
+    };
+    'lab.dateQuickHint': {
+        readonly kind: "help";
+        readonly text: "«تاريخ آخر» يفتح منتقي التطبيق حتى ورقة الشهر.";
+    };
+    'dateWord.today': {
+        readonly kind: "badge";
+        readonly text: "اليوم";
+    };
+    'dateWord.yesterday': {
+        readonly kind: "badge";
+        readonly text: "أمس";
+    };
+    'dateWord.tomorrow': {
+        readonly kind: "badge";
+        readonly text: "غداً";
+    };
+    'state.customRow': {
+        readonly kind: "badge";
+        readonly text: "تاريخ مخصص";
+    };
+    'time.am': {
+        readonly kind: "badge";
+        readonly text: "ص";
+    };
+    'time.pm': {
+        readonly kind: "badge";
+        readonly text: "م";
+    };
+    'time.amSpoken': {
+        readonly kind: "screen-reader";
+        readonly text: "صباحاً";
+    };
+    'time.pmSpoken': {
+        readonly kind: "screen-reader";
+        readonly text: "مساءً";
+    };
+    'time.periodGroup': {
+        readonly kind: "screen-reader";
+        readonly text: "الفترة";
+    };
+    'time.hour': {
+        readonly kind: "title";
+        readonly text: "الساعة";
+    };
+    'time.minutes': {
+        readonly kind: "title";
+        readonly text: "الدقائق";
+    };
+    'timePicker.apply': {
+        readonly kind: "button";
+        readonly text: "اعتمد الوقت";
+    };
+    'timePicker.choose': {
+        readonly kind: "help";
+        readonly text: "اختر الوقت";
+    };
+    'timePicker.srName': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، {time}";
+    };
+    'field.deliveryTime': {
+        readonly kind: "badge";
+        readonly text: "وقت التسليم";
+    };
+    'title.timePicker': {
+        readonly kind: "title";
+        readonly text: "منتقي الوقت";
+    };
+    'lab.h.timePicker': {
+        readonly kind: "title";
+        readonly text: "حقل موعد بلحظة";
+    };
+    'lab.timePickerHint': {
+        readonly kind: "help";
+        readonly text: "اضغط الحقل تفتح الورقة، واعتمد منها.";
+    };
+    'duration.hourOne': {
+        readonly kind: "badge";
+        readonly text: "ساعة";
+    };
+    'duration.hourTwo': {
+        readonly kind: "badge";
+        readonly text: "ساعتان";
+    };
+    'duration.hourFew': {
+        readonly kind: "badge";
+        readonly text: "ساعات";
+    };
+    'duration.hourMany': {
+        readonly kind: "badge";
+        readonly text: "ساعة";
+    };
+    'duration.minuteOne': {
+        readonly kind: "badge";
+        readonly text: "دقيقة";
+    };
+    'duration.minuteTwo': {
+        readonly kind: "badge";
+        readonly text: "دقيقتان";
+    };
+    'duration.minuteFew': {
+        readonly kind: "badge";
+        readonly text: "دقائق";
+    };
+    'duration.minuteMany': {
+        readonly kind: "badge";
+        readonly text: "دقيقة";
+    };
+    'duration.half': {
+        readonly kind: "badge";
+        readonly text: "ونصف";
+    };
+    'duration.and': {
+        readonly kind: "badge";
+        readonly text: "و";
+    };
+    'duration.common': {
+        readonly kind: "title";
+        readonly text: "مدد شائعة";
+    };
+    'duration.other': {
+        readonly kind: "badge";
+        readonly text: "مدة أخرى";
+    };
+    'durationPicker.apply': {
+        readonly kind: "button";
+        readonly text: "اعتمد المدة";
+    };
+    'durationPicker.srName': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، {duration}";
+    };
+    'field.duration': {
+        readonly kind: "badge";
+        readonly text: "المدة";
+    };
+    'title.durationPicker': {
+        readonly kind: "title";
+        readonly text: "منتقي المدة";
+    };
+    'lab.h.durationPicker': {
+        readonly kind: "title";
+        readonly text: "حقل مدة الموعد";
+    };
+    'lab.durationPickerHint': {
+        readonly kind: "help";
+        readonly text: "المدة تظهر بعد اختيار الوقت، وتُعتمد من الورقة.";
+    };
+    'period.day': {
+        readonly kind: "badge";
+        readonly text: "يوم";
+    };
+    'period.week': {
+        readonly kind: "badge";
+        readonly text: "أسبوع";
+    };
+    'period.month': {
+        readonly kind: "badge";
+        readonly text: "شهر";
+    };
+    'period.custom': {
+        readonly kind: "button";
+        readonly text: "فترة مخصصة";
+    };
+    'period.apply': {
+        readonly kind: "button";
+        readonly text: "اعرض الفترة";
+    };
+    'period.today': {
+        readonly kind: "button";
+        readonly text: "اليوم";
+    };
+    'period.thisWeek': {
+        readonly kind: "button";
+        readonly text: "هذا الأسبوع";
+    };
+    'period.thisMonth': {
+        readonly kind: "button";
+        readonly text: "هذا الشهر";
+    };
+    'period.sheetTitle': {
+        readonly kind: "title";
+        readonly text: "حجم الفترة";
+    };
+    'period.sizeGroup': {
+        readonly kind: "screen-reader";
+        readonly text: "حجم الفترة";
+    };
+    'period.srName': {
+        readonly kind: "screen-reader";
+        readonly text: "الفترة: {spoken}، غيّر الفترة";
+    };
+    'period.spokenTo': {
+        readonly kind: "screen-reader";
+        readonly text: "إلى";
+    };
+    'period.srDayPrev': {
+        readonly kind: "screen-reader";
+        readonly text: "اليوم السابق";
+    };
+    'period.srDayNext': {
+        readonly kind: "screen-reader";
+        readonly text: "اليوم التالي";
+    };
+    'period.srWeekPrev': {
+        readonly kind: "screen-reader";
+        readonly text: "الأسبوع السابق";
+    };
+    'period.srWeekNext': {
+        readonly kind: "screen-reader";
+        readonly text: "الأسبوع التالي";
+    };
+    'period.srMonthPrev': {
+        readonly kind: "screen-reader";
+        readonly text: "الشهر السابق";
+    };
+    'period.srMonthNext': {
+        readonly kind: "screen-reader";
+        readonly text: "الشهر التالي";
+    };
+    'period.srCustomPrev': {
+        readonly kind: "screen-reader";
+        readonly text: "الفترة السابقة";
+    };
+    'period.srCustomNext': {
+        readonly kind: "screen-reader";
+        readonly text: "الفترة التالية";
+    };
+    'title.periodSwitcher': {
+        readonly kind: "title";
+        readonly text: "مبدّل الفترة";
+    };
+    'lab.h.periodSwitcher': {
+        readonly kind: "title";
+        readonly text: "تنقّل الفترات";
+    };
+    'lab.periodSwitcherHint': {
+        readonly kind: "help";
+        readonly text: "السابق والتالي يتنقّلان، والتسمية تفتح ورقة الحجم.";
+    };
+    'month.srGrid': {
+        readonly kind: "screen-reader";
+        readonly text: "{month} {year}";
+    };
+    'month.srCell': {
+        readonly kind: "screen-reader";
+        readonly text: "{day} {month}، {weekday}";
+    };
+    'month.srCellToday': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، {today}";
+    };
+    'month.srCellCount': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، {counted}";
+    };
+    'datePicker.srName': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، {date}";
+    };
+    'party.roleClient': {
+        readonly kind: "badge";
+        readonly text: "عميلاً";
+    };
+    'party.roleSupplier': {
+        readonly kind: "badge";
+        readonly text: "مورداً";
+    };
+    'party.roleParty': {
+        readonly kind: "badge";
+        readonly text: "طرفاً";
+    };
+    'party.add': {
+        readonly kind: "badge";
+        readonly text: "أضف «{name}» {role} جديداً";
+    };
+    'party.srAdd': {
+        readonly kind: "screen-reader";
+        readonly text: "أضف {name} {role} جديداً";
+    };
+    'party.srName': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، {name}";
+    };
+    'party.srNone': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، لم يُختر";
+    };
+    'party.empty': {
+        readonly kind: "empty";
+        readonly text: "العملاء يظهرون هنا. اكتب اسماً لإضافته.";
+    };
+    'party.choose': {
+        readonly kind: "help";
+        readonly text: "اختر الطرف.";
+    };
+    'fund.from': {
+        readonly kind: "badge";
+        readonly text: "من:";
+    };
+    'fund.to': {
+        readonly kind: "badge";
+        readonly text: "إلى:";
+    };
+    'fund.srChip': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، الرصيد {balance}";
+    };
+    'fund.srChipDisabled': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، هذا صندوق المصدر";
+    };
+    'fund.choose': {
+        readonly kind: "help";
+        readonly text: "اختر الصندوق.";
+    };
+    'title.fundPicker': {
+        readonly kind: "title";
+        readonly text: "منتقي الصندوق";
+    };
+    'lab.h.fundPicker': {
+        readonly kind: "title";
+        readonly text: "اختيار الصندوق في الحركة";
+    };
+    'lab.fundPickerHint': {
+        readonly kind: "help";
+        readonly text: "الشكل يتبع عدد الصناديق: صف، أو رقائق، أو حقل.";
+    };
+    'fundLab.oneFund': {
+        readonly kind: "badge";
+        readonly text: "صندوق واحد";
+    };
+    'fundLab.chipsFund': {
+        readonly kind: "badge";
+        readonly text: "ثلاثة صناديق";
+    };
+    'fundLab.manyFunds': {
+        readonly kind: "badge";
+        readonly text: "خمسة صناديق";
+    };
+    'fundLab.transferPair': {
+        readonly kind: "badge";
+        readonly text: "زوج تحويل";
+    };
+    'fundLab.fromFund': {
+        readonly kind: "badge";
+        readonly text: "من الصندوق";
+    };
+    'fundLab.toFund': {
+        readonly kind: "badge";
+        readonly text: "إلى الصندوق";
+    };
+    'title.partyPicker': {
+        readonly kind: "title";
+        readonly text: "منتقي الطرف";
+    };
+    'lab.h.partyPicker': {
+        readonly kind: "title";
+        readonly text: "حقل اختيار الطرف";
+    };
+    'lab.partyPickerHint': {
+        readonly kind: "help";
+        readonly text: "الحقل يفتح ورقة البحث، والاختيار يغلقها.";
+    };
+    'title.datePicker': {
+        readonly kind: "title";
+        readonly text: "منتقي التاريخ";
+    };
+    'lab.h.datePicker': {
+        readonly kind: "title";
+        readonly text: "حقل تاريخ النموذج";
+    };
+    'lab.datePickerHint': {
+        readonly kind: "help";
+        readonly text: "التسمية تفتح ورقة الشهر، واختيار اليوم يغلقها.";
+    };
+    'title.monthGrid': {
+        readonly kind: "title";
+        readonly text: "شبكة الشهر";
+    };
+    'lab.h.monthGrid': {
+        readonly kind: "title";
+        readonly text: "تقويم الشهر";
+    };
+    'lab.monthGridHint': {
+        readonly kind: "help";
+        readonly text: "اختر يومًا، أو مدى في وضع المدى.";
+    };
+    'monthGrid.modeSingle': {
+        readonly kind: "badge";
+        readonly text: "اختيار يوم";
+    };
+    'monthGrid.modeRange': {
+        readonly kind: "badge";
+        readonly text: "اختيار مدى";
+    };
+    'monthGrid.modeView': {
+        readonly kind: "badge";
+        readonly text: "عرض فقط";
+    };
+    'lab.periodDayRow': {
+        readonly kind: "badge";
+        readonly text: "تنقّل يومي";
+    };
+    'lab.periodMonthOnlyRow': {
+        readonly kind: "badge";
+        readonly text: "شهر فقط";
+    };
     'lab.h.money': {
         readonly kind: "title";
         readonly text: "شكل المبلغ ووحدته";
@@ -4133,6 +4849,10 @@ export declare const ar: {
     'state.errorRow': {
         readonly kind: "badge";
         readonly text: "حالة الخطأ";
+    };
+    'state.fractionFull': {
+        readonly kind: "badge";
+        readonly text: "خانات كاملة";
     };
     'title.checkbox': {
         readonly kind: "title";

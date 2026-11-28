@@ -101,7 +101,7 @@
 .mds-listing-card-supplier {
   display: flex;
   align-items: center;
-  column-gap: var(--mds-space-8);
+  gap: var(--mds-space-8);
   min-width: 0;
 }
 
