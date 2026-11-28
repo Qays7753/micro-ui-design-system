@@ -21,6 +21,7 @@ import {
   pluralAr,
 } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
+import { ValueSwap } from '../../motion/valueSwap';
 import {
   ContextBarShell,
   LaterChip,
@@ -129,7 +130,9 @@ export function FinanceScreen() {
                 key={d.id}
                 label={d.party}
                 caption="دين متأخر"
-                value={<Money value={moneyText(d.remaining)} />}
+                value={
+                  <ValueSwap value={d.remaining}>{(v) => <Money value={moneyText(v ?? 0)} />}</ValueSwap>
+                }
                 leading={<EntityMark value={d.party} />}
                 trailing={<LaterChip name="DebtCard" />}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
@@ -145,7 +148,11 @@ export function FinanceScreen() {
               key={fund.id}
               label={fund.name}
               caption="الرصيد الآن"
-              value={<span className="sim-money"><Money value={moneyText(fundBalance(view.movements, fund.id))} /> د</span>}
+              value={
+                <ValueSwap value={fundBalance(view.movements, fund.id)}>
+                  {(v) => <span className="sim-money"><Money value={moneyText(v ?? 0)} /> د</span>}
+                </ValueSwap>
+              }
               leading={<EntityMark value={fund.name} />}
               trailing={<LaterChip name="FundCard" />}
               {...openedMark(`object:${fund.id}`)}

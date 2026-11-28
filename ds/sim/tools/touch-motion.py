@@ -468,6 +468,72 @@ def main():
         page.evaluate("window.scrollTo(0, 0)")
         time.sleep(0.35)
 
+        # ── M6 — الأرقام والإخفاء: ح17 تبدّل الرقم، ح18 شيم xs ──
+        # (من شاشة المالية: لوحة المحاكاة ثم المختبر)
+        version_el = page.locator("[data-sim-version]").first
+        version_el.dispatch_event("pointerdown")
+        time.sleep(0.7)
+        version_el.dispatch_event("pointerup")
+        time.sleep(0.8)
+        page.wait_for_selector(".sim-panel", timeout=5000)
+        press("[data-sim-open-motion-lab]", "المختبر لفحوص M6")
+        page.wait_for_selector("[data-sim-motion-lab='open']", timeout=5000)
+        page.evaluate("""(() => {
+          window.__m6 = { starts: [] };
+          document.addEventListener('animationstart', (e) => {
+            const n = e.animationName || '';
+            if (!n.startsWith('sim-value')) return;
+            const cs = getComputedStyle(e.target);
+            const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+            window.__m6.starts.push({ n, dur: toMs(cs.animationDuration), delay: toMs(cs.animationDelay) });
+          }, true);
+        })()""")
+        press('[data-lab-motion="value-swap"] [data-lab-value="up"]', "زد (ح17 زيادة)")
+        m6 = page.evaluate("window.__m6.starts")
+        in_up = next((x for x in m6 if x["n"] == "sim-value-in-up"), None)
+        out_up = next((x for x in m6 if x["n"] == "sim-value-out-up"), None)
+        results.append(check(page, "sim-value-in-up" in [x["n"] for x in m6]
+                             and "sim-value-out-up" in [x["n"] for x in m6]
+                             and in_up and abs(in_up["dur"] - 200) <= 16
+                             and abs(in_up["delay"] - 60) <= 16
+                             and out_up and abs(out_up["dur"] - 120) <= 16,
+                             "ح17: الزيادة — الجديد 200 ميكرو بعد 60 والقديم 120 exit",
+                             json.dumps(m6, ensure_ascii=False)))
+        results.append(check(page, page.evaluate("Boolean(document.querySelector('.sim-value-swap__flash'))"),
+                             "ح17: الإضاءة خلف الرقم أثناء الحركة"))
+        page.evaluate("window.__m6.starts = []")
+        press('[data-lab-motion="value-swap"] [data-lab-value="down"]', "أنقص (ح17 نقص)")
+        m6 = page.evaluate("window.__m6.starts")
+        names6 = [x["n"] for x in m6]
+        results.append(check(page, "sim-value-in-down" in names6 and "sim-value-out-down" in names6,
+                             "ح17: النقص يقلب الاتجاه", json.dumps(names6, ensure_ascii=False)))
+
+        # ح18 — إخفاء محلي: الشيم يجري xs 120 والارتفاع ثابت والقيمة تختفي
+        row_sel = "[data-lab-motion=\"amounts-visibility\"]"
+        row18 = page.evaluate("(() => { const r = document.querySelector('" + row_sel + "'); return r ? r.getBoundingClientRect().height : 0; })()")
+        press('[data-lab-motion="amounts-visibility"] :text("إخفاء محلي")', "مفتاح الإخفاء المحلي (ح18)")
+        time.sleep(0.4)
+        row18_after = page.evaluate("(() => { const r = document.querySelector('" + row_sel + "'); return r ? r.getBoundingClientRect().height : 0; })()")
+        demo = page.evaluate("""(() => {
+          const r = document.querySelector('[data-lab-motion="amounts-visibility"] [data-lab-visibility-money]');
+          if (!r) return null;
+          const mv = r.querySelector('.mds-money-visual');
+          const cs = mv ? getComputedStyle(mv) : null;
+          const toMs = (v) => v && v.endsWith('ms') ? parseFloat(v) : (v ? parseFloat(v) * 1000 : 0);
+          return { hiddenGlyph: r.textContent.includes('\\u2022\\u2022\\u2022\\u2022'), dur: toMs(cs ? cs.animationDuration : '') };
+        })()""")
+        results.append(check(page, row18 > 0 and abs(row18 - row18_after) <= 0.5,
+                             "ح18 ق1: ارتفاع الصف ثابت قبل وبعد الإخفاء (±0)",
+                             f"{row18} → {row18_after}"))
+        results.append(check(page, demo is not None and bool(demo["hiddenGlyph"]) and abs(demo["dur"] - 120) <= 16,
+                             "ح18: النقاط تظهر والشيم يجري xs 120 (quick 160 تحل محلها)",
+                             json.dumps(demo, ensure_ascii=False)))
+        # العودة: إغلاق المختبر واللوحة
+        press('.sim-motion-lab [aria-label="إغلاق مختبر الحركة"]', "إغلاق المختبر بعد M6")
+        time.sleep(0.4)
+        page.evaluate("(() => { const b = document.querySelector('.mds-sheet-close button'); if (b) b.click(); })()")
+        time.sleep(0.5)
+
         if errors:
             print("\nPAGE ERRORS:", errors)
             results.append(False)

@@ -357,3 +357,156 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 [data-ds-motion-tier] .mds-context-bar--scrolled {
   border-bottom-color: var(--mds-color-surface-edge);
 }
+
+
+/* === M6 — الأرقام والإخفاء (ح17/ح18) === */
+
+/* ح17 — تبدّل الرقم عبر ValueSwap (تعارض 4): الطبقة القديمة مطلقة من
+   نقطة البداية نفسها (العرض بعرض الجديد من أول إطار)، القديم يخرج
+   value.out 120 بـexit والجديد يدخل value.in 200 بـmicro بعد
+   value.overlap 60، والإضاءة value.flash 800 — والإشارة من اتجاه
+   التغيّر (زيادة: القديم يصعد والجديد من الأسفل، ونقص العكس). */
+@keyframes sim-value-out-up {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--ds-motion-value-shift)));
+  }
+}
+
+@keyframes sim-value-out-down {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(var(--ds-motion-value-shift));
+  }
+}
+
+@keyframes sim-value-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ds-motion-value-shift));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sim-value-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--ds-motion-value-shift)));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sim-value-flash {
+  from {
+    background-color: var(--mds-color-brand-selected-bg);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes sim-value-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sim-value-swap {
+  position: relative;
+  display: inline-flex;
+}
+
+.sim-value-swap__old {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.sim-value-swap__flash {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -4px;
+  border-radius: var(--mds-radius-2xs);
+  pointer-events: none;
+}
+
+[data-sim-value-swap='up'] .sim-value-swap__old {
+  animation: sim-value-out-up calc(var(--ds-motion-value-out) * var(--ds-motion-scale)) var(--ds-motion-ease-exit);
+}
+
+[data-sim-value-swap='up'] .sim-value-swap__new {
+  animation: sim-value-in-up calc(var(--ds-motion-value-in) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
+  animation-delay: calc(var(--ds-motion-value-overlap) * var(--ds-motion-scale));
+}
+
+[data-sim-value-swap='down'] .sim-value-swap__old {
+  animation: sim-value-out-down calc(var(--ds-motion-value-out) * var(--ds-motion-scale)) var(--ds-motion-ease-exit);
+}
+
+[data-sim-value-swap='down'] .sim-value-swap__new {
+  animation: sim-value-in-down calc(var(--ds-motion-value-in) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
+  animation-delay: calc(var(--ds-motion-value-overlap) * var(--ds-motion-scale));
+}
+
+[data-sim-value-swap] .sim-value-swap__flash {
+  animation: sim-value-flash calc(var(--ds-motion-value-flash) * var(--ds-motion-scale)) ease-out;
+  background-color: transparent;
+}
+
+/* الإضاءة على مرساة داكنة (رقم HeroSurface) بلون الرموز 8.3. */
+[data-sim-value-flash='anchor'] .sim-value-swap__flash {
+  animation-name: sim-value-flash-anchor;
+}
+
+@keyframes sim-value-flash-anchor {
+  from {
+    background-color: var(--ds-motion-value-flash-on-anchor);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+/* تقليل الحركة (ح17 المستويات): تلاشٍ متقاطع xs 120 بلا انزياح ولا إضاءة. */
+[data-ds-motion-reduced='true'] [data-sim-value-swap] .sim-value-swap__old,
+[data-ds-motion-reduced='true'] [data-sim-value-swap] .sim-value-swap__new {
+  animation: sim-value-fade calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+  animation-delay: 0s;
+  transform: none;
+}
+
+[data-ds-motion-reduced='true'] [data-sim-value-swap] .sim-value-swap__old {
+  animation-direction: reverse;
+}
+
+[data-ds-motion-reduced='true'] [data-sim-value-swap] .sim-value-swap__flash {
+  animation: none;
+}
+
+/* ح18 — إظهار المبالغ: خريطة 8.2 تحذف quick 160 وتحل محله xs 120 —
+   شيم المدة داخل نطاق الحركة (المنحنى شيمه تعارض 2 من M1)، فالتلاشي
+   المتقاطع للمكتبة يجري 120 ميكرو بلا انزياح ولا تغيير ارتفاع. عند
+   النقل: القيم تتحدث في tokens وتُحذف الشيم. */
+[data-ds-motion-tier] .mds-money-visual {
+  animation-duration: calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale));
+}

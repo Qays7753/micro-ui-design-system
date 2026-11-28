@@ -90,6 +90,10 @@ describe('مختبر الحركة (§10)', () => {
     expect(document.querySelector('[data-lab-motion="sheet-close"]')).toBeTruthy();
     expect(document.querySelector('[data-lab-motion="sheet-drag"]')).toBeTruthy();
     expect(document.querySelector('[data-lab-motion="keyboard-offset"]')).toBeTruthy();
+    expect(document.querySelector('[data-lab-motion="value-swap"]')).toBeTruthy();
+    expect(document.querySelector('[data-lab-motion="amounts-visibility"]')).toBeTruthy();
+    expect(screen.getAllByText('زد').length).toBe(1);
+    expect(screen.getAllByText('أنقص').length).toBe(1);
     expect(screen.getAllByText('شغّل').length).toBe(3);
     expect(screen.getByText('لوحة مفاتيح وهمية')).toBeTruthy();
     expect(document.querySelector('[data-lab-kb-bar="rest"]')).toBeTruthy();

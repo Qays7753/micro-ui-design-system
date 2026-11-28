@@ -12,15 +12,20 @@
  */
 
 import { useEffect, useMemo, useState } from 'react';
-import { ClearIcon, IconButton, SegmentedControl, Sheet, Surface, Toggle } from '@micro/ds';
+import { AmountVisibilityProvider, ClearIcon, IconButton, Money, SegmentedControl, Sheet, Surface, Toggle } from '@micro/ds';
 import { setMotionPrefs, useMotionPrefs } from '../motionPrefs';
 import { SHEET_CLOSED_EVENT } from '../sheetMotionBridge';
 import { setSimulatedReduced } from '../reducedSim';
 import { fakeViewportSource, useKeyboardOffset } from '../useKeyboardOffset';
+import { ValueSwap } from '../valueSwap';
 import { MOTION } from '../tokens';
 import { useFrameStats } from '../useFrameStats';
 
 const SCALES = [1, 0.5, 0.25, 0.1] as const;
+
+function moneyNum(v: number): string {
+  return String(v / 1000);
+}
 
 function ms(n: number): string {
   return n === 0 ? '—' : `${Math.round(n)}ms`;
@@ -32,6 +37,8 @@ export function MotionLab() {
   const [demoOpen, setDemoOpen] = useState(false);
   const [closedFired, setClosedFired] = useState(false);
   const [kbOpen, setKbOpen] = useState(false);
+  const [demoValue, setDemoValue] = useState(35000);
+  const [rowHidden, setRowHidden] = useState(false);
   const kbSource = useMemo(() => fakeViewportSource(), []);
   const kb = useKeyboardOffset(kbSource);
 
@@ -173,6 +180,41 @@ export function MotionLab() {
         </Surface>
 
         <Surface>
+          <div className="sim-motion-lab__row" data-lab-motion="value-swap">
+            <div className="sim-motion-lab__row-info">
+              <b>ح17 تبدّل الرقم</b>
+              <span className="sim-motion-lab__meta">القديم ±6 بـ120 exit والجديد بـ200 ميكرو بعد 60، والإضاءة 800 — الزيادة تصعد والنقص ينزل</span>
+              <span className="sim-motion-lab__meta sim-value-swap-demo">
+                <ValueSwap value={demoValue}>
+                  {(v) => <Money value={String((v ?? 0) / 1000)} />}
+                </ValueSwap>
+              </span>
+            </div>
+            <div className="sim-motion-lab__row-end">
+              <button type="button" className="sim-motion-lab__run" onClick={() => setDemoValue((v) => v + 5000)} data-lab-value="up">
+                زد
+              </button>
+              <button type="button" className="sim-motion-lab__run" onClick={() => setDemoValue((v) => v - 5000)} data-lab-value="down">
+                أنقص
+              </button>
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="amounts-visibility">
+            <div className="sim-motion-lab__row-info">
+              <b>ح18 إظهار المبالغ وإخفاؤها</b>
+              <span className="sim-motion-lab__meta">تلاشٍ متقاطع xs 120 ميكرو (شيم 8.2: quick 160 تحل محلها xs 120) بلا انزياح ولا تغيير ارتفاع</span>
+            </div>
+            <div className="sim-motion-lab__row-end">
+              <AmountVisibilityProvider hidden={rowHidden}>
+                <span data-lab-visibility-money style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                  <Money value={moneyNum(demoValue)} />
+                  <Toggle label="إخفاء محلي" selected={rowHidden} onChange={setRowHidden} />
+                </span>
+              </AmountVisibilityProvider>
+            </div>
+          </div>
+
           <div className="sim-motion-lab__row" data-lab-motion="keyboard-offset">
             <div className="sim-motion-lab__row-info">
               <b>ح12 ActionBar فوق لوحة المفاتيح</b>
@@ -188,7 +230,7 @@ export function MotionLab() {
         </Surface>
 
         <p className="sim-motion-lab__note">
-          باقي صفوف ح01–ح40 تُضاف مع وحداتها (M5 وما بعدها)، وفحص الرمز مع M10.
+          باقي صفوف ح01–ح40 تُضاف مع وحداتها (M7 وما بعدها)، وفحص الرمز مع M10.
         </p>
       </div>
 
