@@ -1,6 +1,13 @@
 <!doctype html>
 <html dir="rtl" lang="ar"><head><meta charset="utf-8">
 <style>button { width: 48px; height: 48px; background: #e0e0e0; border: none; }
+/* VIOLATION 3: author styles pin BOTH background and color, so the browser's
+     own UA :disabled restyle is fully overridden — disabled then computes
+     identical to rest. A real component that forgot its :disabled tokens
+     (the FundCard/DebtCard lesson: :disabled { cursor: default } only).
+     :active IS styled, so ONLY the disabled half fails on this button. */
+#silent-disabled { color: #333333; }
+#silent-disabled:active { background: #999999; }
 #demo-dialog { position: fixed; inset: 0; background: rgba(0,0,0,.35);
   display: flex; align-items: flex-end; justify-content: center; }
 #demo-dialog[hidden] { display: none; }
@@ -9,6 +16,8 @@
 </head><body>
 <!-- VIOLATION 1: a silent-touch button — no :active change (23.2). -->
 <button>زر صامت اللمس</button>
+<!-- VIOLATION 3: silent-disabled — see the CSS comment above. -->
+<button id="silent-disabled">صامت عند التعطيل</button>
 <!-- VIOLATION 2: the opener's press opens a dialog that obeys neither
      Escape nor the backdrop — the gate must record «ورقة لا تُغلق». -->
 <button id="opener" onclick="document.getElementById('demo-dialog').hidden = false">يفتح ورقة لا تُغلق</button>
