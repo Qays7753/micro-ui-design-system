@@ -21,7 +21,7 @@ import { useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 import './app.css';
@@ -91,6 +91,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'party-picker', name: t('title.partyPicker') },
   { id: 'fund-picker', name: t('title.fundPicker') },
   { id: 'photo-uploader', name: t('title.photoUploader') },
+  { id: 'voice-input', name: t('title.voiceInput') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -274,6 +275,9 @@ export function App() {
     { value: 'p3', url: 'https://picsum.photos/seed/micro-3/300/300' },
     { value: 'p4', url: 'https://picsum.photos/seed/micro-4/300/300', state: 'uploading' },
   ]);
+  // 4.19 — VoiceInput: §1.12-10's data («كم بعت اليوم؟») as the reviewed
+  // transcript after a stop; the recording demo rides the press flow.
+  const [transcript, setTranscript] = useState<string | undefined>('كم بعت اليوم؟');
   const monthItems: Record<string, number> = {
     '23/11/2026': 1,
     '24/11/2026': 2,
@@ -2152,6 +2156,20 @@ export function App() {
               label={t('lab.h.photoUploader')}
               items={photos}
               onChange={setPhotos}
+            />
+          </div>
+        </section>
+
+        {/* ---- VoiceInput (§1.12 + addendum §2.13): Ask's voice input ---- */}
+        <section className="lab-section" id="voice-input">
+          <h2 className="lab-title">{t('lab.h.voiceInput')}<span className="lab-tech">{t('title.voiceInput')}</span></h2>
+          <p className="lab-note">{t('lab.voiceInputHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            <VoiceInput
+              value={transcript}
+              onChange={setTranscript}
+              data-ds-check="voice-input"
             />
           </div>
         </section>

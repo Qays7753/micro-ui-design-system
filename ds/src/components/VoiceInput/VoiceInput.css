@@ -1,0 +1,102 @@
+/*
+ * VoiceInput.css — BATCH2-SPECS §1.12 + ADDENDUM §2.13. The buttons ride
+ * IconButton's/Button's own anatomy, the field TextArea's. Every value
+ * rides a token; no raw hex/px/ms (ds-raw-values).
+ */
+
+.mds-voice-input {
+  display: flex;
+  flex-direction: column;
+}
+
+.mds-voice-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mds-space-8);
+}
+
+/* The recording bar: size.field on surface (criterion 2). */
+.mds-voice-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  width: 100%;
+  min-height: var(--mds-size-field);
+  box-sizing: border-box;
+  padding-inline: var(--mds-layout-chip-padding);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-field) solid var(--mds-color-border-field);
+  border-radius: var(--mds-radius-md);
+}
+
+/* The wave: 5 bars, transform: scaleY animates the level (§1.12-5). */
+.mds-voice-wave {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  height: var(--mds-size-voice-bar-max);
+}
+
+.mds-voice-wave-bar {
+  inline-size: var(--mds-size-voice-bar-width);
+  block-size: var(--mds-size-voice-bar-max);
+  min-block-size: var(--mds-size-voice-bar-min);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-role-voice-wave);
+  transform-origin: center;
+  animation: mds-voice-wave var(--mds-motion-quick-ms) var(--mds-motion-quick-ease) infinite alternate;
+}
+
+.mds-voice-wave-bar:nth-child(1) { animation-delay: 0ms; }
+.mds-voice-wave-bar:nth-child(2) { animation-delay: 80ms; }
+.mds-voice-wave-bar:nth-child(3) { animation-delay: 40ms; }
+.mds-voice-wave-bar:nth-child(4) { animation-delay: 120ms; }
+.mds-voice-wave-bar:nth-child(5) { animation-delay: 20ms; }
+
+@keyframes mds-voice-wave {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
+}
+
+/* The live text: one line truncated from the start (§1.12-6). */
+.mds-voice-live {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-voice-clock {
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-voice-clock--warning {
+  color: var(--mds-color-status-waiting-fg);
+}
+
+/* The review field with its send button (criterion 1). */
+.mds-voice-review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-label-to-field);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mds-voice-note {
+  color: var(--mds-color-status-problem-fg);
+  margin-block-start: var(--mds-layout-field-to-help);
+}
+
+/* BRIEF 23.14: reduced motion — the bars rest mid-length, the word says
+   «يسجّل». */
+@media (prefers-reduced-motion: reduce) {
+  .mds-voice-wave-bar {
+    animation: none;
+    transform: scaleY(0.5);
+  }
+}

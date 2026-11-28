@@ -1020,6 +1020,10 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "لم تُرفع الصورة";
     };
+    readonly 'photo.srTileFailed': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، لم تُرفع الصورة";
+    };
     readonly 'photo.confirmTitle': {
         readonly kind: "title";
         readonly text: "حذف الصورة";
@@ -1039,6 +1043,66 @@ export declare const ar: {
     readonly 'lab.photoUploaderHint': {
         readonly kind: "help";
         readonly text: "أضف بلاطة، والقائمة من زر الخيارات.";
+    };
+    readonly 'voice.start': {
+        readonly kind: "button";
+        readonly text: "ابدأ التسجيل";
+    };
+    readonly 'voice.stop': {
+        readonly kind: "button";
+        readonly text: "أنهِ التسجيل";
+    };
+    readonly 'voice.send': {
+        readonly kind: "button";
+        readonly text: "أرسل";
+    };
+    readonly 'voice.review': {
+        readonly kind: "badge";
+        readonly text: "راجع النص";
+    };
+    readonly 'voice.recording': {
+        readonly kind: "badge";
+        readonly text: "يسجّل";
+    };
+    readonly 'voice.recordingWord': {
+        readonly kind: "badge";
+        readonly text: "يسجّل";
+    };
+    readonly 'voice.tenLeft': {
+        readonly kind: "help";
+        readonly text: "بقي 10 ثوانٍ";
+    };
+    readonly 'voice.endedAtMinute': {
+        readonly kind: "help";
+        readonly text: "انتهى التسجيل بعد دقيقة.";
+    };
+    readonly 'voice.heardNothing': {
+        readonly kind: "error";
+        readonly text: "لم يُسمع كلام. حاول مرة أخرى.";
+    };
+    readonly 'voice.permission': {
+        readonly kind: "error";
+        readonly text: "الميكروفون غير مسموح لـMicro. فعّله من إعدادات المتصفح.";
+    };
+    readonly 'voice.started': {
+        readonly kind: "screen-reader";
+        readonly text: "بدأ التسجيل";
+    };
+    readonly 'voice.ended': {
+        readonly kind: "screen-reader";
+        readonly text: "انتهى التسجيل. راجع النص قبل الإرسال.";
+    };
+    readonly 'title.voiceInput': {
+        readonly kind: "title";
+        readonly text: "الإدخال الصوتي";
+    };
+    readonly 'lab.h.voiceInput': {
+        readonly kind: "title";
+        readonly text: "تسجيل صوتي";
+    };
+    readonly 'lab.voiceInputHint': {
+        readonly kind: "help";
+        readonly text: "اضغط الميكروفون للتسجيل، ثم راجع النص.";
     };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
