@@ -259,7 +259,8 @@ export function App() {
   ];
   const [movementFund, setMovementFund] = useState<string | undefined>(undefined);
   const [manyFund, setManyFund] = useState<string | undefined>('cash');
-  const [transferFrom, setTransferFrom] = useState<string | undefined>('cash');
+  const [transferFrom] = useState<string | undefined>('cash');
+  const [transferTo, setTransferTo] = useState<string | undefined>(undefined);
   const monthItems: Record<string, number> = {
     '23/11/2026': 1,
     '24/11/2026': 2,
@@ -2099,24 +2100,27 @@ export function App() {
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('fundLab.transferPair')}</span>
-            {/* the transfer pair: two pickers; the second disables the
-                from-fund (criterion 2 — «هذا صندوق المصدر»). */}
+            {/* the transfer pair: «من» rides the ONE-fund row (a real
+                transfer leaves the cash drawer) and «إلى» the chips with
+                the SOURCE fund disabled (criterion 2 — «هذا صندوق
+                المصدر»). The pair stays STATIC during the scan: a live
+                from-picker would move the disabled chip onto a chip the
+                press scan collected as enabled (an honest no-op press). */}
             <div className="lab-garden">
               <FundPicker
                 label={t('fundLab.fromFund')}
-                items={fundItems}
+                items={[fundItems[0]]}
                 value={transferFrom}
                 direction="out"
-                onChange={setTransferFrom}
               />
               <FundPicker
                 label={t('fundLab.toFund')}
                 items={fundItems.map((fund) => (
-                  fund.value === transferFrom ? { ...fund, disabled: true } : fund
+                  fund.value === 'cash' ? { ...fund, disabled: true } : fund
                 ))}
-                value={movementFund}
+                value={transferTo}
                 direction="in"
-                onChange={setMovementFund}
+                onChange={setTransferTo}
               />
             </div>
           </div>

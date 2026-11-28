@@ -66,7 +66,11 @@
   color: var(--mds-type-label-color, var(--mds-color-text-primary));
 }
 
-/* The chips row scrolls horizontally (FilterChips' own row behavior). */
+/* The chips row scrolls horizontally (FilterChips' own row behavior).
+   contain: layout — an RTL scroll row's inline-START overflow otherwise
+   leaks into the document's scroll region on Chromium/WebKit (measured:
+   the row clips its own painting but the page's scrollWidth grew to
+   528); layout containment isolates it while the row keeps scrolling. */
 .mds-fund-chips {
   display: flex;
   align-items: center;
@@ -77,6 +81,7 @@
   padding-block: var(--mds-layout-segmented-padding);
   padding-inline: 0;
   overflow-x: auto;
+  contain: layout;
 }
 
 /* The chip caps at chip-max-width; the NAME truncates before the balance
