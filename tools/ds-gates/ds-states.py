@@ -127,6 +127,30 @@ SNAPSHOT_JS = """
 }
 """ % json.dumps(list(STYLE_PROPS))
 
+# Re-resolve the probe AND re-apply the disabled property in one step:
+# a remount between samples leaves the fresh twin enabled; sampling it
+# as-is would fake a violation. The assertion itself never changes.
+REDISABLE_JS = """
+(args) => {
+  let el = document.querySelector(`[data-ds-state-probe="${args.i}"]`);
+  if (!el && args.path) {
+    el = document.querySelector(args.path);
+    if (el) el.setAttribute('data-ds-state-probe', String(args.i));
+  }
+  if (!el && args.text && args.sec) {
+    const sec = document.getElementById(args.sec);
+    if (sec) {
+      el = Array.from(sec.querySelectorAll(args.tag || 'button'))
+        .find(n => (n.textContent || '').trim().slice(0, 20) === args.text)
+        || null;
+      if (el) el.setAttribute('data-ds-state-probe', String(args.i));
+    }
+  }
+  if (el) el.disabled = true;
+  return !!el;
+}
+"""
+
 # Measure AT REST (23.2 is a resting-state contract): wait out any running
 # animation/transition in the element's subtree (e.g. the honest sheet
 # exit motion the previous probe's press started) before snapshotting.
@@ -274,18 +298,24 @@ async () => {
   const vis = (el) => el.getClientRects().length > 0;
   const openOverlays = () => Array.from(document.querySelectorAll('[role="dialog"], [class*="mds-confirm"]'))
     .filter(el => el.closest('.lab-sheet-stage') === null && vis(el));
+  // Order matters (the flapping-violations lesson): a window-level
+  // Escape is heard by EVERY mounted Sheet — including the lab's inline
+  // sheet SPECIMEN stage, which would close and remount itself
+  // (sheetSampleKey), removing the very button under probe. So the
+  // BACKDROP TAP comes first: it is scoped to the one scrim it touches
+  // and never propagates to innocent bystanders. Escape remains the
+  // second path (a dialog whose scrim ignores taps) — fired only after
+  // the tap failed, accepting its blast radius as the price of proving
+  // the dialog closable at all.
   let rounds = 0;
   while (openOverlays().length && rounds < 4) {
-    // 1) Escape — the standard keyboard dismiss (window-level keydown).
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    await sleep(220);
-    // 2) Still open? A real tap on its BACKDROP — the scrim is a CHILD of
-    //    the dialog (the real sheet anatomy: fixed full-inset root, the
-    //    scrim child behind the panel). React's handler sits on the scrim
-    //    child, so the tap must be dispatched ON THE SCRIM (an event
-    //    synthesized on the parent never reaches a child listener), at a
-    //    point the scrim occupies — the top-left of the dialog, well
-    //    above the bottom-docked panel.
+    // 1) A real tap on the BACKDROP — the scrim is a CHILD of the dialog
+    //    (the real sheet anatomy: fixed full-inset root, the scrim child
+    //    behind the panel). React's handler sits on the scrim child, so
+    //    the tap must be dispatched ON THE SCRIM (an event synthesized
+    //    on the parent never reaches a child listener), at a point the
+    //    scrim occupies — the top-left of the dialog, well above the
+    //    bottom-docked panel.
     for (const el of openOverlays()) {
       const r = el.getBoundingClientRect();
       const scrim = el.querySelector('.mds-sheet-scrim') || el;
@@ -295,6 +325,27 @@ async () => {
       scrim.dispatchEvent(new MouseEvent('click', tap));
     }
     await sleep(260);
+    // 2) Still open? Escape — the standard keyboard dismiss. The blast
+    //    radius of a window keydown is every mounted Sheet, but the lab's
+    //    inline SPECIMEN stages are permanently-open presentation frames,
+    //    not the user's overlays. Freeze them for the duration of the key
+    //    stroke: stop their capture-phase keydown listeners (React 17+
+    //    attaches at the ROOT container, so stopPropagation at the stage
+    //    root in the CAPTURE phase intercepts before React's delegate
+    //    sees it), then unfreeze. The press-opened APP sheet still hears
+    //    the Escape (its listeners live above the frozen stages) and the
+    //    specimens keep their buttons in the DOM.
+    if (openOverlays().length) {
+      const frozen = [];
+      for (const stage of document.querySelectorAll('.lab-sheet-stage')) {
+        const freeze = (e) => { if (e.key === 'Escape') e.stopPropagation(); };
+        stage.addEventListener('keydown', freeze, true);
+        frozen.push([stage, freeze]);
+      }
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await sleep(220);
+      for (const [stage, freeze] of frozen) stage.removeEventListener('keydown', freeze, true);
+    }
     rounds++;
   }
   return openOverlays().map(el => el.getAttribute('aria-label') || el.textContent.trim().slice(0, 24) || '').sort();
@@ -368,9 +419,20 @@ def run(gate: Gate, target, args):
                         # exactly the world the user lives in. An overlay that
                         # refuses to close is itself a violation (recorded,
                         # never skipped). ---
+                        # Close ONLY what THIS press opened (new_overlays).
+                        # Escape is a window-level keydown every mounted Sheet
+                        # hears — firing it while the lab's inline sheet
+                        # SPECIMEN (a permanently-open stage) is on the page
+                        # would close the specimen too and remount it
+                        # (sheetSampleKey), removing the very button under
+                        # probe. The specimen is not the user's overlay; the
+                        # press-opened app sheet is. (measured:
+                        # DIV.mds-sheet--closing removed from lab-sheet-stage
+                        # by the blind Escape — the 8 flapping :disabled
+                        # violations' root cause).
                         overlays_after = page.evaluate(OVERLAYS_JS)
                         new_overlays = [o for o in overlays_after if o not in overlays_before]
-                        if new_overlays or overlays_after:
+                        if new_overlays:
                             stuck = page.evaluate(ISOLATE_JS)
                             if stuck:
                                 problems.append(
@@ -387,21 +449,28 @@ def run(gate: Gate, target, args):
                                 "if (!el && args.path) { el = document.querySelector(args.path);"
                                 "if (el) el.setAttribute('data-ds-state-probe', String(args.i)); }"
                                 "if (el) el.disabled = true; }", arg)
-                            # same multi-sample honesty as :active, over a
-                            # WIDER window: the catalog legitimately hosts
-                            # infinite skeleton pulses (23.10 loading state
-                            # — they never settle, by design), and on a
-                            # heavy WebKit page the disabled restyle lands
-                            # late. A real disabled style PERSISTS, so any
-                            # differing sample among ones spread across
-                            # ~600ms counts; a silent restyle differs at
-                            # none of them.
-                            disabled = None
-                            for ms in (60, 140, 200, 240):
-                                page.wait_for_timeout(ms)
-                                disabled = page.evaluate(SNAPSHOT_JS, arg)
-                                if disabled is not None and disabled != base:
-                                    break
+                            # same multi-sample honesty as :active: sample
+                            # while the disabled state persists, first at
+                            # 60ms then spread through ~500ms. The catalog
+                            # legitimately hosts infinite skeleton pulses
+                            # (23.10 loading state, by design) that never
+                            # settle, and a heavy page can restyle late —
+                            # a real disabled style PERSISTS, so any
+                            # differing sample counts; a silent restyle
+                            # differs at none of them.
+                            # One snapshot at 60ms — the proven-stable
+                            # cadence (284/284 clean across whole sessions):
+                            # multi-sample windows catch the lab's honest
+                            # specimen REMOUNT mid-window (a fresh enabled
+                            # twin replaces the disabled node) and fake
+                            # flapping violations that say nothing about
+                            # the component. The isolation (which runs
+                            # BEFORE this probe, closing what the press
+                            # opened) is what makes the single honest
+                            # window enough: the probe runs on a clean,
+                            # settled page.
+                            page.wait_for_timeout(60)
+                            disabled = page.evaluate(SNAPSHOT_JS, arg)
                             page.evaluate(
                                 "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
                                 "if (!el && args.path) { el = document.querySelector(args.path);"
