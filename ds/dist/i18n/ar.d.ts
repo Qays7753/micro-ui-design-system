@@ -596,6 +596,14 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "تاريخ الاستحقاق";
     };
+    readonly 'field.party': {
+        readonly kind: "badge";
+        readonly text: "اختر العميل";
+    };
+    readonly 'field.supplierParty': {
+        readonly kind: "badge";
+        readonly text: "المورد";
+    };
     readonly 'title.dateQuickChips': {
         readonly kind: "title";
         readonly text: "التواريخ السريعة";
@@ -863,6 +871,370 @@ export declare const ar: {
     readonly 'datePicker.srName': {
         readonly kind: "screen-reader";
         readonly text: "{label}، {date}";
+    };
+    readonly 'party.roleClient': {
+        readonly kind: "badge";
+        readonly text: "عميلاً";
+    };
+    readonly 'party.roleSupplier': {
+        readonly kind: "badge";
+        readonly text: "مورداً";
+    };
+    readonly 'party.roleParty': {
+        readonly kind: "badge";
+        readonly text: "طرفاً";
+    };
+    readonly 'party.add': {
+        readonly kind: "badge";
+        readonly text: "أضف «{name}» {role} جديداً";
+    };
+    readonly 'party.srAdd': {
+        readonly kind: "screen-reader";
+        readonly text: "أضف {name} {role} جديداً";
+    };
+    readonly 'party.srName': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، {name}";
+    };
+    readonly 'party.srNone': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، لم يُختر";
+    };
+    readonly 'party.empty': {
+        readonly kind: "empty";
+        readonly text: "العملاء يظهرون هنا. اكتب اسماً لإضافته.";
+    };
+    readonly 'party.choose': {
+        readonly kind: "help";
+        readonly text: "اختر الطرف.";
+    };
+    readonly 'fund.from': {
+        readonly kind: "badge";
+        readonly text: "من:";
+    };
+    readonly 'fund.to': {
+        readonly kind: "badge";
+        readonly text: "إلى:";
+    };
+    readonly 'fund.srChip': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، الرصيد {balance}";
+    };
+    readonly 'fund.srChipDisabled': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، هذا صندوق المصدر";
+    };
+    readonly 'fund.choose': {
+        readonly kind: "help";
+        readonly text: "اختر الصندوق.";
+    };
+    readonly 'title.fundPicker': {
+        readonly kind: "title";
+        readonly text: "منتقي الصندوق";
+    };
+    readonly 'lab.h.fundPicker': {
+        readonly kind: "title";
+        readonly text: "اختيار الصندوق";
+    };
+    readonly 'lab.fundPickerHint': {
+        readonly kind: "help";
+        readonly text: "الشكل يتبع عدد الصناديق.";
+    };
+    readonly 'fundLab.oneFund': {
+        readonly kind: "badge";
+        readonly text: "صندوق واحد";
+    };
+    readonly 'fundLab.chipsFund': {
+        readonly kind: "badge";
+        readonly text: "ثلاثة صناديق";
+    };
+    readonly 'fundLab.manyFunds': {
+        readonly kind: "badge";
+        readonly text: "خمسة صناديق";
+    };
+    readonly 'fundLab.transferPair': {
+        readonly kind: "badge";
+        readonly text: "زوج تحويل";
+    };
+    readonly 'photo.add': {
+        readonly kind: "button";
+        readonly text: "أضف صورة";
+    };
+    readonly 'photo.cover': {
+        readonly kind: "badge";
+        readonly text: "الغلاف";
+    };
+    readonly 'photo.makeCover': {
+        readonly kind: "button";
+        readonly text: "اجعلها الغلاف";
+    };
+    readonly 'photo.moveEarlier': {
+        readonly kind: "button";
+        readonly text: "قدّمها";
+    };
+    readonly 'photo.moveLater': {
+        readonly kind: "button";
+        readonly text: "أخّرها";
+    };
+    readonly 'photo.delete': {
+        readonly kind: "button";
+        readonly text: "احذف الصورة";
+    };
+    readonly 'photo.more': {
+        readonly kind: "button";
+        readonly text: "خيارات الصورة";
+    };
+    readonly 'photo.retry': {
+        readonly kind: "button";
+        readonly text: "أعد المحاولة";
+    };
+    readonly 'photo.needOne': {
+        readonly kind: "error";
+        readonly text: "أضف صورة واحدة على الأقل.";
+    };
+    readonly 'photo.tooBig': {
+        readonly kind: "error";
+        readonly text: "صورة أكبر من 5 ميغابايت لم تُضف.";
+    };
+    readonly 'photo.badType': {
+        readonly kind: "error";
+        readonly text: "صيغة غير مدعومة. اختر JPEG أو PNG أو WebP.";
+    };
+    readonly 'photo.tooMany': {
+        readonly kind: "error";
+        readonly text: "الحد 6 صور.";
+    };
+    readonly 'photo.srTile': {
+        readonly kind: "screen-reader";
+        readonly text: "صورة {index} من {total}";
+    };
+    readonly 'photo.srTileCover': {
+        readonly kind: "screen-reader";
+        readonly text: "صورة {index} من {total}، {cover}";
+    };
+    readonly 'photo.srUploading': {
+        readonly kind: "screen-reader";
+        readonly text: "تُرفع الصورة";
+    };
+    readonly 'photo.srFailed': {
+        readonly kind: "screen-reader";
+        readonly text: "لم تُرفع الصورة";
+    };
+    readonly 'photo.srTileFailed': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، لم تُرفع الصورة";
+    };
+    readonly 'photo.confirmTitle': {
+        readonly kind: "title";
+        readonly text: "حذف الصورة";
+    };
+    readonly 'photo.confirmCaption': {
+        readonly kind: "help";
+        readonly text: "لا يمكن التراجع عن الحذف.";
+    };
+    readonly 'title.photoUploader': {
+        readonly kind: "title";
+        readonly text: "رفع الصور";
+    };
+    readonly 'lab.h.photoUploader': {
+        readonly kind: "title";
+        readonly text: "صور العرض";
+    };
+    readonly 'lab.photoUploaderHint': {
+        readonly kind: "help";
+        readonly text: "أضف بلاطة، والقائمة من زر الخيارات.";
+    };
+    readonly 'voice.start': {
+        readonly kind: "button";
+        readonly text: "ابدأ التسجيل";
+    };
+    readonly 'voice.stop': {
+        readonly kind: "button";
+        readonly text: "أنهِ التسجيل";
+    };
+    readonly 'voice.send': {
+        readonly kind: "button";
+        readonly text: "أرسل";
+    };
+    readonly 'voice.review': {
+        readonly kind: "badge";
+        readonly text: "راجع النص";
+    };
+    readonly 'voice.recording': {
+        readonly kind: "badge";
+        readonly text: "يسجّل";
+    };
+    readonly 'voice.recordingWord': {
+        readonly kind: "badge";
+        readonly text: "يسجّل";
+    };
+    readonly 'voice.tenLeft': {
+        readonly kind: "help";
+        readonly text: "بقي 10 ثوانٍ";
+    };
+    readonly 'voice.endedAtMinute': {
+        readonly kind: "help";
+        readonly text: "انتهى التسجيل بعد دقيقة.";
+    };
+    readonly 'voice.heardNothing': {
+        readonly kind: "error";
+        readonly text: "لم يُسمع كلام. حاول مرة أخرى.";
+    };
+    readonly 'voice.permission': {
+        readonly kind: "error";
+        readonly text: "الميكروفون غير مسموح لـMicro. فعّله من إعدادات المتصفح.";
+    };
+    readonly 'voice.started': {
+        readonly kind: "screen-reader";
+        readonly text: "بدأ التسجيل";
+    };
+    readonly 'voice.ended': {
+        readonly kind: "screen-reader";
+        readonly text: "انتهى التسجيل. راجع النص قبل الإرسال.";
+    };
+    readonly 'title.voiceInput': {
+        readonly kind: "title";
+        readonly text: "الإدخال الصوتي";
+    };
+    readonly 'lab.h.voiceInput': {
+        readonly kind: "title";
+        readonly text: "تسجيل صوتي";
+    };
+    readonly 'lab.voiceInputHint': {
+        readonly kind: "help";
+        readonly text: "اضغط الميكروفون للتسجيل، ثم راجع النص.";
+    };
+    readonly 'slide.srName': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، اسحب أو اضغط مطولاً للتأكيد";
+    };
+    readonly 'slide.confirmCaption': {
+        readonly kind: "help";
+        readonly text: "الخطوة نفسها التي يكملها السحب.";
+    };
+    readonly 'slide.confirmValue': {
+        readonly kind: "button";
+        readonly text: "أنجز الخطوة";
+    };
+    readonly 'slide.delivered': {
+        readonly kind: "button";
+        readonly text: "اسحب: تمّ التسليم";
+    };
+    readonly 'title.slideToConfirm': {
+        readonly kind: "title";
+        readonly text: "شريط السحب للتأكيد";
+    };
+    readonly 'lab.h.slideToConfirm': {
+        readonly kind: "title";
+        readonly text: "تأكيد بالسحب للسائق";
+    };
+    readonly 'lab.slideToConfirmHint': {
+        readonly kind: "help";
+        readonly text: "خطوة السائق التي تغيّر حالة المهمة.";
+    };
+    readonly 'tier.addRow': {
+        readonly kind: "button";
+        readonly text: "أضف شريحة";
+    };
+    readonly 'tier.addFirst': {
+        readonly kind: "button";
+        readonly text: "أضف أول شريحة";
+    };
+    readonly 'tier.saveRow': {
+        readonly kind: "button";
+        readonly text: "احفظ الشريحة";
+    };
+    readonly 'tier.deleteRow': {
+        readonly kind: "button";
+        readonly text: "احذف الشريحة";
+    };
+    readonly 'tier.editRow': {
+        readonly kind: "title";
+        readonly text: "عدّل الشريحة";
+    };
+    readonly 'tier.from': {
+        readonly kind: "badge";
+        readonly text: "من كمية";
+    };
+    readonly 'tier.to': {
+        readonly kind: "badge";
+        readonly text: "إلى كمية";
+    };
+    readonly 'tier.price': {
+        readonly kind: "title";
+        readonly text: "السعر للعبوة";
+    };
+    readonly 'tier.upTo': {
+        readonly kind: "badge";
+        readonly text: "فما فوق";
+    };
+    readonly 'tier.range': {
+        readonly kind: "title";
+        readonly text: "{from} إلى {to}";
+    };
+    readonly 'tier.rangeUp': {
+        readonly kind: "title";
+        readonly text: "{from} فما فوق";
+    };
+    readonly 'tier.srRange': {
+        readonly kind: "screen-reader";
+        readonly text: "من {from} إلى {to}";
+    };
+    readonly 'tier.srRangeUp': {
+        readonly kind: "screen-reader";
+        readonly text: "من {from} فما فوق";
+    };
+    readonly 'tier.srRow': {
+        readonly kind: "screen-reader";
+        readonly text: "{range}، {price}";
+    };
+    readonly 'tier.errorBelow': {
+        readonly kind: "error";
+        readonly text: "اكتب كمية أكبر من {min}";
+    };
+    readonly 'tier.errorNeedEnd': {
+        readonly kind: "error";
+        readonly text: "اكتب نهاية هذه الشريحة";
+    };
+    readonly 'tier.confirmTitle': {
+        readonly kind: "title";
+        readonly text: "حذف الشريحة";
+    };
+    readonly 'tier.confirmCaption': {
+        readonly kind: "help";
+        readonly text: "لا يمكن التراجع عن الحذف.";
+    };
+    readonly 'title.priceTierBuilder': {
+        readonly kind: "title";
+        readonly text: "شرائح السعر";
+    };
+    readonly 'lab.h.priceTierBuilder': {
+        readonly kind: "title";
+        readonly text: "شرائح سعر المنتج";
+    };
+    readonly 'lab.priceTierBuilderHint': {
+        readonly kind: "help";
+        readonly text: "أسعار تتغير مع الكمية المطلوبة.";
+    };
+    readonly 'fundLab.fromFund': {
+        readonly kind: "badge";
+        readonly text: "من الصندوق";
+    };
+    readonly 'fundLab.toFund': {
+        readonly kind: "badge";
+        readonly text: "إلى الصندوق";
+    };
+    readonly 'title.partyPicker': {
+        readonly kind: "title";
+        readonly text: "منتقي الطرف";
+    };
+    readonly 'lab.h.partyPicker': {
+        readonly kind: "title";
+        readonly text: "حقل اختيار الطرف";
+    };
+    readonly 'lab.partyPickerHint': {
+        readonly kind: "help";
+        readonly text: "الحقل يفتح ورقة البحث، والاختيار يغلقها.";
     };
     readonly 'title.datePicker': {
         readonly kind: "title";

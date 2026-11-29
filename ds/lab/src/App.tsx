@@ -17,12 +17,12 @@
  * - Only component/state names are shown (K32); all words come from the
  *   package dictionary, lab data comes from ./data (BRIEF 25).
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker } from '@micro/ds';
-import type { PeriodValue, MonthGridRange } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder } from '@micro/ds';
+import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 import './app.css';
 
@@ -88,6 +88,12 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'period-switcher', name: t('title.periodSwitcher') },
   { id: 'month-grid', name: t('title.monthGrid') },
   { id: 'date-picker', name: t('title.datePicker') },
+  { id: 'party-picker', name: t('title.partyPicker') },
+  { id: 'fund-picker', name: t('title.fundPicker') },
+  { id: 'photo-uploader', name: t('title.photoUploader') },
+  { id: 'voice-input', name: t('title.voiceInput') },
+  { id: 'slide-to-confirm', name: t('title.slideToConfirm') },
+  { id: 'price-tier-builder', name: t('title.priceTierBuilder') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -228,6 +234,80 @@ export function App() {
   // line shows when a save happens with nothing chosen (§3.4-4).
   const [dueDate, setDueDate] = useState<string | undefined>('30/11/2026');
   const [dueDateError, setDueDateError] = useState(false);
+  // 4.16 — PartyPicker: §1.10-10's data (the four parties) with phone
+  // second lines and a debt line (Money at the end — hidden amounts
+  // apply). The field starts EMPTY: the clear button unmounts on its own
+  // press (the 4.11 lesson — it shows with ANY value), so it never rests
+  // in the scan; a pick fills the field and reveals it live.
+  const partyItems: readonly PartyOption[] = [
+    { value: 'salma', label: parties[0], caption: '0790000000' },
+    { value: 'abu', label: parties[1], debt: '45' },
+    { value: 'rana', label: parties[2] },
+    { value: 'khaled', label: parties[3], caption: '0781112223' },
+  ];
+  const [saleParty, setSaleParty] = useState<PartyOption | undefined>(undefined);
+  // 4.17 — FundPicker: §3.5-10's data (درج الكاش 271.250 د، الحساب
+  // البنكي 327.250 د، المحفظة −3 د) for the three forms (1 / 3 / 5 funds)
+  // plus the transfer pair demo (the second disables the from-fund —
+  // criterion 2). The chips start UNCHOSEN (the error line demos after a
+  // save press) and the field form starts unchosen too.
+  const fundItems: readonly FundOption[] = [
+    { value: 'cash', label: funds[0].name, balance: '271.250', leading: <FundCashIcon size={16} /> },
+    { value: 'bank', label: funds[1].name, balance: '327.250', leading: <FundBankIcon size={16} /> },
+    { value: 'wallet', label: 'المحفظة', balance: '-3', leading: <FundWalletIcon size={16} /> },
+  ];
+  const manyFunds: readonly FundOption[] = [
+    ...fundItems,
+    { value: 'savings', label: 'صندوق التوفير', balance: '90', leading: <FundBankIcon size={16} /> },
+    { value: 'petty', label: 'المصروف النثري', balance: '12.5', leading: <FundCashIcon size={16} /> },
+  ];
+  const [movementFund, setMovementFund] = useState<string | undefined>(undefined);
+  const [manyFund, setManyFund] = useState<string | undefined>('cash');
+  const [transferFrom] = useState<string | undefined>('cash');
+  const [transferTo, setTransferTo] = useState<string | undefined>(undefined);
+  // 4.18 — PhotoUploader: §1.11-10's data (4 photos, the first the
+  // cover, one UPLOADING — the pulse with no buttons). The FAILED tile
+  // (with its retry) rides the tests only: its retry unmounts on its own
+  // press, so it never rests in the scan (the 4.11 lesson); the shots
+  // capture it through the failed-state fixture... at rest here it is
+  // idle, and the pulse keeps the fourth tile's own state demo.
+  const [photos, setPhotos] = useState<readonly PhotoItem[]>([
+    { value: 'p1', url: 'https://picsum.photos/seed/micro-1/300/300' },
+    { value: 'p2', url: 'https://picsum.photos/seed/micro-2/300/300' },
+    { value: 'p3', url: 'https://picsum.photos/seed/micro-3/300/300' },
+    { value: 'p4', url: 'https://picsum.photos/seed/micro-4/300/300', state: 'uploading' },
+  ]);
+  // 4.19 — VoiceInput: the garden rests with the mic ALONE (value
+  // undefined): a resting review area would unmount when the scan's mic
+  // press starts the recording (the 4.11 lesson); the review with
+  // §1.12-10's data «كم بعت اليوم؟» demos through the flow and the tests.
+  const [transcript, setTranscript] = useState<string | undefined>(undefined);
+  // 4.20 — SlideToConfirm: the driver step's full cycle — the confirm
+  // rides the real flow (loading → done), and the track always returns
+  // to idle so every scan press finds it mounted (the 4.11 lesson).
+  const [slideState, setSlideState] = useState<'idle' | 'loading' | 'done'>('idle');
+  useEffect(() => {
+    if (slideState === 'idle') return undefined;
+    const ms = slideState === 'loading' ? 800 : 1600;
+    const timer = window.setTimeout(
+      () => setSlideState(slideState === 'loading' ? 'done' : 'idle'),
+      ms,
+    );
+    return () => window.clearTimeout(timer);
+  }, [slideState]);
+  // 4.21 — PriceTierBuilder: garden 1 carries §1.14-10's own data (the
+  // open «50 فما فوق» tail — no add button there by criterion 2's own
+  // consequence); garden 2 closes its tail so the add button lives, and
+  // both lists stay live through the real onChange.
+  const [tierItems, setTierItems] = useState<readonly PriceTier[]>([
+    { value: 't1', from: 1, to: 9, price: 2.5 },
+    { value: 't2', from: 10, to: 49, price: 2.25 },
+    { value: 't3', from: 50, price: 2 },
+  ]);
+  const [tierItemsClosed, setTierItemsClosed] = useState<readonly PriceTier[]>([
+    { value: 'c1', from: 1, to: 4, price: 3 },
+    { value: 'c2', from: 5, to: 9, price: 2.75 },
+  ]);
   const monthItems: Record<string, number> = {
     '23/11/2026': 1,
     '24/11/2026': 2,
@@ -1979,6 +2059,195 @@ export function App() {
               value={undefined}
               optional
               onChange={(next) => setDueDate(next)}
+            />
+          </div>
+        </section>
+
+        {/* ---- PartyPicker (§1.10): the form's party chooser ---- */}
+        <section className="lab-section" id="party-picker">
+          <h2 className="lab-title">{t('lab.h.partyPicker')}<span className="lab-tech">{t('title.partyPicker')}</span></h2>
+          <p className="lab-note">{t('lab.partyPickerHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.10-10's data: the field starts empty; the sheet opens
+                with the focused search, the rows (phone or debt lines),
+                and the add row on a non-matching query. A pick chooses
+                سلمى (or any row) — the field then shows the mark + name
+                and the clear button (never at rest, the 4.11 lesson). */}
+            <PartyPicker
+              label={t('field.party')}
+              value={saleParty}
+              items={partyItems}
+              onChange={setSaleParty}
+              data-ds-check="party-picker"
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.empty')}</span>
+            {/* the supplier mode: the role word «مورداً» and the empty
+                list's sentence — typing adds a supplier. */}
+            <PartyPicker
+              label={t('field.supplierParty')}
+              mode="supplier"
+              items={[]}
+              value={undefined}
+              onChange={setSaleParty}
+            />
+          </div>
+        </section>
+
+        {/* ---- FundPicker (addendum §3.5): the movement sheet's fund chooser ---- */}
+        <section className="lab-section" id="fund-picker">
+          <h2 className="lab-title">{t('lab.h.fundPicker')}<span className="lab-tech">{t('title.fundPicker')}</span></h2>
+          <p className="lab-note">{t('lab.fundPickerHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('fundLab.oneFund')}</span>
+            {/* ONE fund: the plain row «من: درج الكاش» (criterion 1). */}
+            <FundPicker
+              label={t('fundLab.fromFund')}
+              items={[fundItems[0]]}
+              value="cash"
+              direction="out"
+              data-ds-check="fund-picker"
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('fundLab.chipsFund')}</span>
+            {/* 3 funds: the scrolling chip row with the balances; the
+                save without a choice shows the error (§3.5-4). */}
+            <div className="lab-garden">
+              <FundPicker
+                label={t('fundLab.fromFund')}
+                items={fundItems}
+                value={movementFund}
+                direction="out"
+                onChange={setMovementFund}
+                state={movementFund === undefined ? 'idle' : 'idle'}
+              />
+              <Button
+                variant="secondary"
+                size="sm"
+                data-ds-exempt=""
+                onPress={() => undefined}
+              >
+                {t('button.saveMovement')}
+              </Button>
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('fundLab.manyFunds')}</span>
+            {/* 5 funds: the TextField form with its sheet. */}
+            <FundPicker
+              label={t('fundLab.fromFund')}
+              items={manyFunds}
+              value={manyFund}
+              direction="out"
+              onChange={setManyFund}
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('fundLab.transferPair')}</span>
+            {/* the transfer pair: «من» rides the ONE-fund row (a real
+                transfer leaves the cash drawer) and «إلى» the chips with
+                the SOURCE fund disabled (criterion 2 — «هذا صندوق
+                المصدر»). The pair stays STATIC during the scan: a live
+                from-picker would move the disabled chip onto a chip the
+                press scan collected as enabled (an honest no-op press). */}
+            <div className="lab-garden">
+              <FundPicker
+                label={t('fundLab.fromFund')}
+                items={[fundItems[0]]}
+                value={transferFrom}
+                direction="out"
+              />
+              <FundPicker
+                label={t('fundLab.toFund')}
+                items={fundItems.map((fund) => (
+                  fund.value === 'cash' ? { ...fund, disabled: true } : fund
+                ))}
+                value={transferTo}
+                direction="in"
+                onChange={setTransferTo}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ---- PhotoUploader (§1.11 + addendum §2.3): the display photos ---- */}
+        <section className="lab-section" id="photo-uploader">
+          <h2 className="lab-title">{t('lab.h.photoUploader')}<span className="lab-tech">{t('title.photoUploader')}</span></h2>
+          <p className="lab-note">{t('lab.photoUploaderHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.11-10's data: 4 photos (the cover first, one failed, one
+                uploading); the add tile opens the device picker; the more
+                menu carries the reorders and the delete's ConfirmSheet. */}
+            <PhotoUploader
+              label={t('lab.h.photoUploader')}
+              items={photos}
+              onChange={setPhotos}
+            />
+          </div>
+        </section>
+
+        {/* ---- VoiceInput (§1.12 + addendum §2.13): Ask's voice input ---- */}
+        <section className="lab-section" id="voice-input">
+          <h2 className="lab-title">{t('lab.h.voiceInput')}<span className="lab-tech">{t('title.voiceInput')}</span></h2>
+          <p className="lab-note">{t('lab.voiceInputHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            <VoiceInput
+              value={transcript}
+              onChange={setTranscript}
+              data-ds-check="voice-input"
+            />
+          </div>
+        </section>
+
+        {/* ---- SlideToConfirm (§1.13): the driver's confirm-by-slide ---- */}
+        <section className="lab-section" id="slide-to-confirm">
+          <h2 className="lab-title">{t('lab.h.slideToConfirm')}<span className="lab-tech">{t('title.slideToConfirm')}</span></h2>
+          <p className="lab-note">{t('lab.slideToConfirmHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* The flow is real: slide/hold/sheet → loading → done → back
+                to idle, so the track always rests mounted (4.11 lesson);
+                the busy and disabled states ride the tests and shots. */}
+            <SlideToConfirm
+              label={t('slide.delivered')}
+              state={slideState}
+              onChange={() => setSlideState('loading')}
+              data-ds-check="slide-to-confirm"
+            />
+          </div>
+        </section>
+
+        {/* ---- PriceTierBuilder (§1.14): ListingEditor's tiers ---- */}
+        <section className="lab-section" id="price-tier-builder">
+          <h2 className="lab-title">{t('lab.h.priceTierBuilder')}<span className="lab-tech">{t('title.priceTierBuilder')}</span></h2>
+          <p className="lab-note">{t('lab.priceTierBuilderHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.14-10's own data: the open «50 فما فوق» tail means NO add
+                button here (criterion 2's consequence) — the row press
+                opens the edit sheet with the header's delete. */}
+            <PriceTierBuilder
+              label={t('title.priceTierBuilder')}
+              unit="عبوات"
+              items={tierItems}
+              onChange={setTierItems}
+              data-ds-check="price-tier-builder"
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.h.priceTierBuilder')}</span>
+            {/* A closed tail keeps the add button alive — the full flow:
+                add → the locked «من» → save → the list normalizes. */}
+            <PriceTierBuilder
+              label={t('lab.h.priceTierBuilder')}
+              unit="عبوات"
+              items={tierItemsClosed}
+              onChange={setTierItemsClosed}
             />
           </div>
         </section>

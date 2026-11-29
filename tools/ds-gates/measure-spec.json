@@ -198,6 +198,41 @@
       "_note": "addendum §3.4: root = label 20 (type.label.line) + gap 8 (layout.label-to-field) + box 56 (size.field) — the shared TextField anatomy (the time-picker entry)"
     },
     {
+      "id": "party-picker",
+      "height": {
+        "px": 84
+      },
+      "_note": "§1.10: root = label 20 + gap 8 + box 56 — the shared TextField anatomy (the picker entries)"
+    },
+    {
+      "id": "fund-picker",
+      "height": {
+        "token": "size.row-plain"
+      },
+      "_note": "addendum §3.5: the ONE-fund plain row at size.row-plain (criterion 1's first form)"
+    },
+    {
+      "id": "photo-uploader",
+      "width": {
+        "px": 104
+      },
+      "_note": "§1.11-2: the square tile side = (container 328 − 16 gaps) ÷ 3 = 104 (م-ر2), measured at the catalog's 328 container"
+    },
+    {
+      "id": "slide-to-confirm",
+      "height": {
+        "token": "size.touch-driver"
+      },
+      "_note": "§1.13-2: the track's height is the driver touch size (the handle circle rides the same 56 inside it)"
+    },
+    {
+      "id": "price-tier-row",
+      "height": {
+        "token": "size.row-plain"
+      },
+      "_note": "§1.14-2: the tier row at size.row-plain (the builder's own row, data-ds-check on the first row — the PhotoUploader precedent)"
+    },
+    {
       "id": "hero",
       "height": {
         "px": 192
