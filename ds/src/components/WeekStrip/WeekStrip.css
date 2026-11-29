@@ -7,7 +7,13 @@
    7 equal cells of screen ÷ 7, height size.weekstrip-cell-56. */
 .mds-week-strip {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  /* Touch floor (23.2): a cell never drops under size.touch-min — the
+     tracks clamp to 48 and the strip scrolls when the screen is too
+     narrow (320: 7×48 = 336 > 320). VISUAL-REVIEW-B item 3: the manage
+     header used to occupy a grid column and squeezed the seven cells
+     to 36px. */
+  grid-template-columns: repeat(7, minmax(var(--mds-size-touch-min), 1fr));
+  overflow-x: auto;
   background-color: var(--mds-color-surface);
   border-block: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   padding: 0;
@@ -113,6 +119,10 @@
   min-block-size: var(--mds-size-touch-min);
   background-color: var(--mds-color-surface);
   padding-inline: var(--mds-space-4);
+  /* The header spans ALL seven tracks — as a plain grid child it used to
+     sit in the first column (243px) and push the day cells into six
+     36px tracks, one cell stranded beside it (VISUAL-REVIEW-B item 3). */
+  grid-column: 1 / -1;
 }
 
 .mds-week-strip-header-month {
