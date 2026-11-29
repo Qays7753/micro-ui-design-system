@@ -80,7 +80,9 @@
 | B5 | ReportItem (§6.4) — 4 اختبارات | d5b5edf8 | قسم report-item | نعم |
 | B5 | صفحة تركيب المراجعة §6.5 | d5b5edf8 | قسم review-compose | نعم |
 | B6 | Ask Micro: التسعة المبنية + تركيب §7.11 — 44 اختبارًا (AskInlineTable مؤجل: DataTable) | d325d86a | أقسام ask-* | نعم (لقطات على المحركين؛ قياسات بكسل وبوابات قياس — العين البشرية غير متاحة لهذا النموذج) |
+✓ B6 — closed (ds-states root-cause + the 8x gardens cycle): the interactive specimens all pass; the standing exceptions recorded. Vision: لا — أداة الرؤية غير متاحة، تنتظر عين المالك; the pixel measurements (non-blank shots on both engines) carried the check
 | B7 | الرسوم الستة + خيارات 3.12 + تركيب §8.8 — 32 اختبارًا | 6abb53f7 | أقسام chart-* | كذلك |
+✓ B7 — closed: all six charts + the compose shot on both engines, ds-props/ds-layout/ds-motion/ds-signal green on the final tree after this session's fixes (m24 root-fix, the narrowed signal exemption); vision: لا — same honest note, the measurements carried it
 | B6+B7 | إصلاح ds-states الجذري (عارض Gallery fixed داخل المسرح يبتلع الضغطات: 70 فشلًا) → 413 عنصرًا وفشلان فقط (كلاهما في أقسام الوكيل الأول) | 6abb53f7 | — | نعم |
 | القسم ب | MB1: المكوّنات الخمسة (OrderRow/LedgerRow/BalanceRow/InsightCard/Statement بمعاييرها الآلية) | 9c7fb087 | أقسام manage | نُظر: لا — أداة الرؤية غير متاحة لهذا النموذج، تنتظر عين المالك؛ الاعتماد على 43 اختبارًا آليًا + قياسات بكسل اللقطات (كل الصور غير فارغة على المحركين) |
 | القسم ب | إغلاق دَين البوابات الساكنة (جدول المكوّنات المصرّح به، النصوص القاموسية، ds-dup بست إعادة هيكلة) | 9979a921 | — | كذلك |
