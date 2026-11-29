@@ -21,7 +21,7 @@ import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 import './app.css';
@@ -94,6 +94,10 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'voice-input', name: t('title.voiceInput') },
   { id: 'slide-to-confirm', name: t('title.slideToConfirm') },
   { id: 'price-tier-builder', name: t('title.priceTierBuilder') },
+  { id: 'key-value-list', name: t('title.keyValueList') },
+  { id: 'data-table', name: t('title.dataTable') },
+  { id: 'disclosure', name: t('title.disclosure') },
+  { id: 'activity-log', name: t('title.activityLog') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -304,6 +308,9 @@ export function App() {
     { value: 't2', from: 10, to: 49, price: 2.25 },
     { value: 't3', from: 50, price: 2 },
   ]);
+  // 4.24 — Disclosure: the lab garden's own open state (the press rides
+  // the real onChange).
+  const [disclosureOpen, setDisclosureOpen] = useState(false);
   const [tierItemsClosed, setTierItemsClosed] = useState<readonly PriceTier[]>([
     { value: 'c1', from: 1, to: 4, price: 3 },
     { value: 'c2', from: 5, to: 9, price: 2.75 },
@@ -2249,6 +2256,138 @@ export function App() {
               items={tierItemsClosed}
               onChange={setTierItemsClosed}
             />
+          </div>
+        </section>
+
+        {/* ---- KeyValueList (§1.15): the fixed detail pairs ---- */}
+        <section className="lab-section" id="key-value-list">
+          <h2 className="lab-title">{t('lab.h.keyValueList')}<span className="lab-tech">{t('title.keyValueList')}</span></h2>
+          <p className="lab-note">{t('lab.keyValueListHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.15-10's data: the phone, the region, the longest name
+                (missing → «—»), and an amount through Money — the app
+                composes the Well (23.21's allow-list). */}
+            <Well>
+              <KeyValueList
+                items={[
+                  { label: 'الهاتف', value: '079 123 4567' },
+                  { label: 'المنطقة', value: 'طبربور' },
+                  { label: 'أطول اسم' },
+                  { label: 'المبلغ', value: <Money value="25" /> },
+                ]}
+                data-ds-check="key-value-list"
+              />
+            </Well>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.loading')}</span>
+            <Well>
+              <KeyValueList items={[]} state="loading" />
+            </Well>
+          </div>
+        </section>
+
+        {/* ---- DataTable (§1.16): the line-table table ---- */}
+        <section className="lab-section" id="data-table">
+          <h2 className="lab-title">{t('lab.h.dataTable')}<span className="lab-tech">{t('title.dataTable')}</span></h2>
+          <p className="lab-note">{t('lab.dataTableHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.16-10: the 1.14 tiers — the numbers are the app's cells,
+                the prices ride Money (23.22 hides them with the page). */}
+            <DataTable
+              label="شرائح السعر"
+              items={[
+                ['من كمية', 'إلى كمية', 'السعر'],
+                [1, 9, <Money key="t1" value="2.500" />],
+                [10, 49, <Money key="t2" value="2.250" />],
+                [50, undefined, <Money key="t3" value="2" />],
+              ]}
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.scrollRow')}</span>
+            {/* Wider than its container: the first column STICKS (23.16)
+                and its END hairline rides the scroll — six real columns in
+                a 288 box (320's content width) keep the glimpse visible. */}
+            <div style={{ maxWidth: '288px' }}>
+              <DataTable
+                label="بنود طلب 1175"
+                items={[
+                  ['الصنف', 'الطرف', 'الكمية', 'الوحدة', 'السعر', 'الإجمالي'],
+                  ['طحين أبيض 50 كغ', 'مخبز الأصيل', 12, 'كيس', <Money key="w1" value="27" />, <Money key="w2" value="324" />],
+                  ['سكر ناعم', 'مخبز الأصيل', 30, 'كيس', <Money key="w3" value="31.500" />, <Money key="w4" value="945" />],
+                  ['زيت دوار الشمس', 'مطعم النخيل', 6, 'كرتونة', <Money key="w5" value="42" />, <Money key="w6" value="252" />],
+                ]}
+              />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.loading')}</span>
+            <DataTable
+              label="شرائح السعر"
+              items={[['من كمية', 'إلى كمية', 'السعر']]}
+              state="loading"
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.empty')}</span>
+            <DataTable label="شرائح السعر" items={[['من كمية', 'إلى كمية', 'السعر']]} state="empty" />
+          </div>
+        </section>
+
+        {/* ---- Disclosure (§1.26): the secondary-content expander ---- */}
+        <section className="lab-section" id="disclosure">
+          <h2 className="lab-title">{t('lab.h.disclosure')}<span className="lab-tech">{t('title.disclosure')}</span></h2>
+          <p className="lab-note">{t('lab.disclosureHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.26-10: «السجل» with the count 32 — the header a NAME,
+                the content readable secondary lines. */}
+            <div style={{ maxWidth: '328px' }}>
+              <Disclosure
+                label="السجل"
+                caption="32"
+                selected={disclosureOpen}
+                onChange={setDisclosureOpen}
+              >
+                <p className="lab-note">حُذف البند من الطلب.</p>
+                <p className="lab-note">وصل عرض سعر جديد من عمر الزعبي.</p>
+                <p className="lab-note">ثمّت مهلة التسليم إلى غدًا.</p>
+              </Disclosure>
+            </div>
+          </div>
+        </section>
+
+        {/* ---- ActivityLog (§1.18): the object event log ---- */}
+        <section className="lab-section" id="activity-log">
+          <h2 className="lab-title">{t('lab.h.activityLog')}<span className="lab-tech">{t('title.activityLog')}</span></h2>
+          <p className="lab-note">{t('lab.activityLogHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.18-10's data: the offer with a real Money amount, the
+                creation, the driver's proposal — seven events so the
+                «السجل كاملاً» Disclosure carries two. */}
+            <div style={{ maxWidth: '328px' }}>
+              <ActivityLog
+                items={[
+                  { day: 'اليوم', text: <>عمر الزعبي أرسل عرض سعر <Money value="3" /></>, time: '9:40 ص' },
+                  { day: 'اليوم', text: 'أنت أنشأت الطلب', time: '9:15 ص' },
+                  { day: 'أمس', text: 'السائق اقترح إلغاء المهمة', time: '10:42 ص' },
+                  { day: 'أمس', text: 'سلمى الحوراني أكدت الطلب', time: '4:00 م' },
+                  { day: 'أمس', text: 'أنت عدّلت موعد التسليم', time: '12:30 م' },
+                  { day: 'الجمعة 27/11/2026', text: 'أنت أضفت بندًا للطلب', time: '11:05 ص' },
+                  { day: 'الجمعة 27/11/2026', text: 'الطلب نُقل إلى قيد التنفيذ', time: '2:00 م' },
+                ]}
+              />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.loading')}</span>
+            <div style={{ maxWidth: '328px' }}>
+              <ActivityLog items={[]} state="loading" />
+            </div>
           </div>
         </section>
 

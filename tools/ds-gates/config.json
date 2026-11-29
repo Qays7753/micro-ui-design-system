@@ -147,7 +147,9 @@
     "from",
     "to",
     "price",
-    "headerActions"
+    "headerActions",
+    "text",
+    "time"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -312,5 +314,9 @@
     "money": "Money",
     "controls": "AmountVisibilityToggle",
     "text-override": "Button"
+  },
+  "_unified_props_notes": {
+    "text": "ActivityLog's event line field (BATCH2-SPECS §1.18: the actor + the action — an item data field like from/to/price)",
+    "time": "ActivityLog's event time («10:42 ص» — an item data field)"
   }
 }

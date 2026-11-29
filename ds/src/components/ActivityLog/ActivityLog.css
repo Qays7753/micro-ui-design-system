@@ -1,0 +1,88 @@
+/*
+ * ActivityLog.css — BATCH2-SPECS §1.18. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The log: a vertical hairline at the START in surface-edge (§1.18-2)
+   with layout.row-gap between events; the content starts at the line +
+   the dot's half + the 12 gap (the ol's own padding-inline-start). */
+.mds-activity-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-gap);
+  margin: 0;
+  padding: 0;
+  padding-inline-start: calc(var(--mds-size-dot-unread) / 2 + var(--mds-space-12));
+  list-style: none;
+  border-inline-start: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+/* The event: the text body over the time caption (row-line-gap), the dot
+   hanging ON the line through the ol's own padding. §1.18-5: a NEW event
+   appears with motion.fade — the items are content-keyed so a prepended
+   event fades alone (the fade is what 23.14 reduces motion TO). */
+.mds-activity-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+  animation: mds-activity-fade var(--mds-motion-fade-ms) var(--mds-motion-quick-ease);
+}
+
+/* The dot: size.dot-unread in border-field ON the line (§1.18-2) — its
+   center rides the ol's border, and it sits centered on the first text
+   line's own height. */
+.mds-activity-dot {
+  position: absolute;
+  inset-inline-start: calc(-1 * (var(--mds-space-12) + var(--mds-size-dot-unread)));
+  inset-block-start: calc((var(--mds-type-body-line) - var(--mds-size-dot-unread)) / 2);
+  inline-size: var(--mds-size-dot-unread);
+  block-size: var(--mds-size-dot-unread);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-border-field);
+}
+
+.mds-activity-text {
+  color: var(--mds-color-text-primary);
+  text-align: start;
+  min-width: 0;
+  /* 200% (§1.18-6): the text breaks. */
+  overflow-wrap: break-word;
+}
+
+.mds-activity-time {
+  color: var(--mds-color-text-secondary);
+  text-align: start;
+}
+
+/* §1.18-2: the day header renders whenever the day changes. */
+.mds-activity-day {
+  color: var(--mds-color-text-primary);
+}
+
+/* The «السجل كاملاً» row inside the log: the ol's own padding already
+   clears the line and the dot, so the row drops its start padding and its
+   title reads flush with the event texts (the end padding keeps the
+   48px touch floor's side). */
+.mds-activity-more .mds-disclosure-head {
+  padding-inline-start: 0;
+}
+
+@keyframes mds-activity-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* 23.14: reduced motion stops the entry fade (the gate's discipline: only
+   transitions may keep the 150ms fade token; animations pause) — the
+   Money swap and the Skeleton pulse follow the same house rule. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-activity-item {
+    animation: none;
+  }
+}

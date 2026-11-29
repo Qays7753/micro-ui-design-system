@@ -1216,6 +1216,94 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "أسعار تتغير مع الكمية المطلوبة.";
     };
+    readonly 'title.keyValueList': {
+        readonly kind: "title";
+        readonly text: "قائمة المفتاح والقيمة";
+    };
+    readonly 'lab.h.keyValueList': {
+        readonly kind: "title";
+        readonly text: "تفاصيل داخل بئر";
+    };
+    readonly 'lab.keyValueListHint': {
+        readonly kind: "help";
+        readonly text: "تفاصيل ثابتة: هاتف وعنوان ومبلغ.";
+    };
+    readonly 'title.dataTable': {
+        readonly kind: "title";
+        readonly text: "جدول البيانات";
+    };
+    readonly 'lab.h.dataTable': {
+        readonly kind: "title";
+        readonly text: "شرائح بجدول";
+    };
+    readonly 'lab.dataTableHint': {
+        readonly kind: "help";
+        readonly text: "جدول ثابت: شرائح السعر، والعمود الأول يثبت.";
+    };
+    readonly 'title.disclosure': {
+        readonly kind: "title";
+        readonly text: "الموسّع";
+    };
+    readonly 'lab.h.disclosure': {
+        readonly kind: "title";
+        readonly text: "تفاصيل مخفية بزر";
+    };
+    readonly 'lab.disclosureHint': {
+        readonly kind: "help";
+        readonly text: "عنوان يوسّع محتوى ثانويًا ويطويه.";
+    };
+    readonly 'activity.fullLog': {
+        readonly kind: "title";
+        readonly text: "السجل كاملاً";
+    };
+    readonly 'title.activityLog': {
+        readonly kind: "title";
+        readonly text: "سجل الأحداث";
+    };
+    readonly 'lab.h.activityLog': {
+        readonly kind: "title";
+        readonly text: "سجل الكائن";
+    };
+    readonly 'lab.activityLogHint': {
+        readonly kind: "help";
+        readonly text: "أحدث خمسة أحداث، والباقي بالموسّع.";
+    };
+    readonly 'linked.section': {
+        readonly kind: "title";
+        readonly text: "مرتبط بـ";
+    };
+    readonly 'linked.add': {
+        readonly kind: "button";
+        readonly text: "اربط كائناً";
+    };
+    readonly 'linked.unlink': {
+        readonly kind: "button";
+        readonly text: "افصل الربط";
+    };
+    readonly 'linked.types': {
+        readonly kind: "title";
+        readonly text: "النوع";
+    };
+    readonly 'linked.nothing': {
+        readonly kind: "empty";
+        readonly text: "لا كائنات مطابقة.";
+    };
+    readonly 'linked.linked': {
+        readonly kind: "badge";
+        readonly text: "مرتبط";
+    };
+    readonly 'title.linkedObjects': {
+        readonly kind: "title";
+        readonly text: "الكائنات المرتبطة";
+    };
+    readonly 'lab.h.linkedObjects': {
+        readonly kind: "title";
+        readonly text: "ربط الكائنات";
+    };
+    readonly 'lab.linkedObjectsHint': {
+        readonly kind: "help";
+        readonly text: "رقائق داخل البطاقة، وصفوف وزر ربط بالورقة.";
+    };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";
