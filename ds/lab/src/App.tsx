@@ -21,8 +21,8 @@ import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm } from '@micro/ds';
-import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder } from '@micro/ds';
+import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 import './app.css';
 
@@ -93,6 +93,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'photo-uploader', name: t('title.photoUploader') },
   { id: 'voice-input', name: t('title.voiceInput') },
   { id: 'slide-to-confirm', name: t('title.slideToConfirm') },
+  { id: 'price-tier-builder', name: t('title.priceTierBuilder') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -294,6 +295,19 @@ export function App() {
     );
     return () => window.clearTimeout(timer);
   }, [slideState]);
+  // 4.21 — PriceTierBuilder: garden 1 carries §1.14-10's own data (the
+  // open «50 فما فوق» tail — no add button there by criterion 2's own
+  // consequence); garden 2 closes its tail so the add button lives, and
+  // both lists stay live through the real onChange.
+  const [tierItems, setTierItems] = useState<readonly PriceTier[]>([
+    { value: 't1', from: 1, to: 9, price: 2.5 },
+    { value: 't2', from: 10, to: 49, price: 2.25 },
+    { value: 't3', from: 50, price: 2 },
+  ]);
+  const [tierItemsClosed, setTierItemsClosed] = useState<readonly PriceTier[]>([
+    { value: 'c1', from: 1, to: 4, price: 3 },
+    { value: 'c2', from: 5, to: 9, price: 2.75 },
+  ]);
   const monthItems: Record<string, number> = {
     '23/11/2026': 1,
     '24/11/2026': 2,
@@ -2204,6 +2218,36 @@ export function App() {
               state={slideState}
               onChange={() => setSlideState('loading')}
               data-ds-check="slide-to-confirm"
+            />
+          </div>
+        </section>
+
+        {/* ---- PriceTierBuilder (§1.14): ListingEditor's tiers ---- */}
+        <section className="lab-section" id="price-tier-builder">
+          <h2 className="lab-title">{t('lab.h.priceTierBuilder')}<span className="lab-tech">{t('title.priceTierBuilder')}</span></h2>
+          <p className="lab-note">{t('lab.priceTierBuilderHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.14-10's own data: the open «50 فما فوق» tail means NO add
+                button here (criterion 2's consequence) — the row press
+                opens the edit sheet with the header's delete. */}
+            <PriceTierBuilder
+              label={t('title.priceTierBuilder')}
+              unit="عبوات"
+              items={tierItems}
+              onChange={setTierItems}
+              data-ds-check="price-tier-builder"
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.h.priceTierBuilder')}</span>
+            {/* A closed tail keeps the add button alive — the full flow:
+                add → the locked «من» → save → the list normalizes. */}
+            <PriceTierBuilder
+              label={t('lab.h.priceTierBuilder')}
+              unit="عبوات"
+              items={tierItemsClosed}
+              onChange={setTierItemsClosed}
             />
           </div>
         </section>

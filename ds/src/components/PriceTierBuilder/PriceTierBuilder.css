@@ -1,0 +1,102 @@
+/*
+ * PriceTierBuilder.css — BATCH2-SPECS §1.14. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-price-tier {
+  /* The add button sits under the surface (§1.14-2). */
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-surface-to-surface);
+}
+
+/* The tier row: size.row-plain, the range title at the start, the
+ * Money at the end (the row is a native button — the sheet's opener). */
+.mds-price-tier-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-4);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--mds-size-row-plain);
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  border: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-price-tier-row:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+/* 23.2: the press changes the row (the states gate presses it). */
+.mds-price-tier-row:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-price-tier-row-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: start;
+  color: var(--mds-color-text-primary);
+}
+
+/* 320 (§1.14-6): the range truncates, the price NEVER does. */
+.mds-price-tier-row .mds-money {
+  flex-shrink: 0;
+}
+
+.mds-price-tier-row:disabled {
+  cursor: default;
+}
+
+.mds-price-tier-row:disabled .mds-price-tier-row-text {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-price-tier-row:disabled .mds-money {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* The EMPTY list's one row: no range, the plus icon leads (§1.14-4). */
+.mds-price-tier-row--add-first {
+  justify-content: flex-start;
+}
+
+.mds-price-tier-row-icon {
+  display: inline-flex;
+  color: var(--mds-color-text-secondary);
+}
+
+/* Loading (§1.14-3 state): row skeletons rest the list — each row's
+ * own min-height carries the rhythm (rows in a surface have no gap). */
+.mds-price-tier-loading {
+  display: flex;
+  flex-direction: column;
+  padding: var(--mds-layout-row-padding-block) 0;
+}
+
+.mds-price-tier-skeleton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--mds-size-row-plain);
+  gap: var(--mds-space-4);
+}
+
+/* The edit sheet's stack: the fields directly on the form surface
+ * (1.7 ت7) — the spacing is the field-to-field rhythm. */
+.mds-price-tier-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-field-to-field);
+}
+
+/* Reduced motion: nothing of this component animates on its own (the
+ * add's motion.fade rides the Sheet's own entry). */

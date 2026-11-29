@@ -22,6 +22,12 @@ export interface SheetProps extends HTMLAttributes<HTMLDivElement> {
    *  tall (ت6). `detail` (default): canvas background with white surfaces,
    *  content height between 50% and 92%. */
   variant?: 'form' | 'detail';
+  /** An extra affordance in the sheet's HEADER, beside the close at the
+   *  inline end (BATCH2-SPECS §1.14: the tier editor's delete — the
+   *  title starts at the inline start, so a start-side slot would ride
+   *  over it). Sits OUTSIDE the drag zone like the close itself.
+   *  Purely additive: omitted entirely when not passed. */
+  headerActions?: ReactNode;
   /** The sheet body: surfaces, Metric, StatusTrack, LinkedObjects,
    *  ActivityLog, and ONE ActionBar at the bottom (23.24 Sheet row). */
   children?: ReactNode;

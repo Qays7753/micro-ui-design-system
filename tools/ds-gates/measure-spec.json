@@ -226,6 +226,13 @@
       "_note": "§1.13-2: the track's height is the driver touch size (the handle circle rides the same 56 inside it)"
     },
     {
+      "id": "price-tier-row",
+      "height": {
+        "token": "size.row-plain"
+      },
+      "_note": "§1.14-2: the tier row at size.row-plain (the builder's own row, data-ds-check on the first row — the PhotoUploader precedent)"
+    },
+    {
       "id": "hero",
       "height": {
         "px": 192
