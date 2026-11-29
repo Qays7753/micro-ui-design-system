@@ -38,10 +38,10 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     await enterReviewer();
     expect(screen.getAllByText('المراجعة').length).toBeGreaterThanOrEqual(2); // header + tab
     // §5.2.8: ع3 (5 hours) then ع8 (3 hours, first listing) then ع4-تعديل —
-    // جولة المستخدم: الصفوف حقيقية تفتح ورقة القرار، وعلامة ReviewQueueItem
-    // في نهاية كل صف.
+    // جولة المستخدم: الصفوف حقيقية تفتح ورقة القرار — م7: علامة
+    // ReviewQueueItem واحدة هادئة في القسم بدل علامة في كل صف.
     const queue = document.querySelectorAll('[data-sim-later="ReviewQueueItem"]');
-    expect(queue.length).toBe(3);
+    expect(queue.length).toBe(1);
     expect(screen.getByText('خبز صاج طازج — ربطة 10')).toBeTruthy();
     expect(screen.getByText('عرض جديد · 1.5 د · مخبز الأصيل للجملة · منذ 5 ساعات')).toBeTruthy();
     expect(screen.getByText('مقلوبة مجمدة — صينية 4 أشخاص')).toBeTruthy();

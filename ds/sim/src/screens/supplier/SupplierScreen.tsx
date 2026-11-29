@@ -9,7 +9,7 @@
 import { Button, EntityMark, ObjectRow, PageHeader, Section, SegmentedControl } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, LaterChip, moneyText } from '../parts';
+import { ContextBarShell, SectionLater, moneyText } from '../parts';
 import { MarketBody } from '../market/MarketScreen';
 import type { ListingStatus } from '../../data/types';
 
@@ -84,14 +84,16 @@ export function SupplierScreen() {
                     label={l.title}
                     caption={`${price} / ${l.minOrder}${l.since ? ` · ${l.since}` : ''}`}
                     leading={<EntityMark value={l.title} />}
-                    trailing={<LaterChip name="ListingStatusBadge" note={badge.label} />}
                     onPress={() => dispatch({ type: 'ui/openListing', id: l.id })}
                   />
-                  <span className="sim-later__note sim-supplier-row__why">{badge.note}</span>
+                  {/* م7 — حالة العرض كلمات بلا شِباد لكل صف؛ الشارة نفسها
+                      (ListingStatusBadge) علامة واحدة هادئة في القسم. */}
+                  <span className="sim-later__note sim-supplier-row__why">{badge.label} · {badge.note}</span>
                 </div>
               );
             })}
           </div>
+          <SectionLater name="ListingStatusBadge" />
           <div className="sim-later-inline" data-sim-later="ListingEditor">
             <span className="sim-later__name">يُركَّب لاحقًا: ListingEditor</span>
             <span className="sim-later__note">تعديل العرض من more داخل تفاصيله</span>

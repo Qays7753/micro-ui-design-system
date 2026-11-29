@@ -25,8 +25,8 @@ import { ValueSwap } from '../../motion/valueSwap';
 import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import {
   ContextBarShell,
-  LaterChip,
   QuickActionsRow,
+  SectionLater,
   WeekBars,
   moneyText,
   whenLine,
@@ -150,11 +150,11 @@ export function FinanceScreen() {
                   <ValueSwap value={d.remaining}>{(v) => <Money value={moneyText(v ?? 0)} />}</ValueSwap>
                 }
                 leading={<EntityMark value={d.party} />}
-                trailing={<LaterChip name="DebtCard" />}
                 landed={landedIds.includes(d.id)}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
               />
             ))}
+            <SectionLater name="DebtCard" />
           </Surface>
         </Section>
       ) : null}
@@ -171,12 +171,12 @@ export function FinanceScreen() {
                 </ValueSwap>
               }
               leading={<EntityMark value={fund.name} />}
-              trailing={<LaterChip name="FundCard" />}
               landed={landedIds.includes(fund.id)}
               {...openedMark(`object:${fund.id}`)}
               onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${fund.id}` })}
             />
           ))}
+          <SectionLater name="FundCard" />
         </Surface>
       </Section>
       <Section
@@ -191,12 +191,12 @@ export function FinanceScreen() {
               label={`${MOVEMENT_OP_WORDS[m.op]} · ${m.party ?? m.note ?? '—'}`}
               caption={`${m.id} · ${whenLine(m.date, m.time)}`}
               value={<Money value={moneyText(m.amount)} flow={m.type} />}
-              trailing={<LaterChip name={m.type === 'transfer' ? 'TransferRow' : 'MovementRow'} />}
               landed={landedIds.includes(m.id)}
               {...openedMark(`object:${m.id}`)}
               onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
             />
           ))}
+          <SectionLater name="MovementRow وTransferRow" />
         </Surface>
       </Section>
       <Section label="المستحقات والالتزامات">
@@ -212,11 +212,11 @@ export function FinanceScreen() {
               caption={`${d.side === 'forYou' ? 'لك' : 'عليك'} · ${d.settled ? 'سُدِّد' : d.overdue ? 'متأخر' : DEBT_KIND_WORDS[d.kind]}`}
               value={<Money value={moneyText(d.remaining)} />}
               leading={<EntityMark value={d.party} />}
-              trailing={<LaterChip name="DebtCard" />}
               landed={landedIds.includes(d.id)}
               onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
             />
           ))}
+          <SectionLater name="DebtCard" />
         </Surface>
       </Section>
       </div>

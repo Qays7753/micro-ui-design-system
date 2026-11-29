@@ -26,9 +26,9 @@ import {
 import { useSim, useSimDispatch } from '../../state/store';
 import {
   ContextBarShell,
-  LaterChip,
   LaterMark,
   QuoteExpiry,
+  SectionLater,
   QuickActionsRow,
   todayNeedsAfterManag,
   deliveryRunningCount,
@@ -119,10 +119,10 @@ export function TodayScreen() {
                 label={f.name}
                 caption="الرصيد الآن"
                 value={<Money value={moneyText(fundBalance(view.movements, f.id))} />}
-                trailing={<LaterChip name="FundCard" />}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${f.id}` })}
               />
             ))}
+            <SectionLater name="FundCard" />
           </Surface>
         </Section>
         {todayAndTomorrow.length ? (
@@ -134,10 +134,10 @@ export function TodayScreen() {
                   label={`${o.customer} · ${o.content}`}
                   caption={`طلب ${o.id} · ${o.time ? time12(o.time)! : o.dueDate ? o.dueDate.split('-').reverse().join('/') : '—'}`}
                   trailing={<StatusBadge tone={orderStatusOf(o) === 'overdue' ? 'problem' : 'info'} label="مجدول" />}
-                  leading={<LaterChip name="OrderRow" />}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                 />
               ))}
+              <SectionLater name="OrderRow" />
             </Surface>
           </Section>
         ) : null}
@@ -150,10 +150,10 @@ export function TodayScreen() {
                   label={`${o.customer} · ${o.content}`}
                   caption={`طلب ${o.id} · ${o.dueDate ? o.dueDate.split('-').reverse().join('/') : '—'}`}
                   trailing={<StatusBadge tone="problem" label="متأخر" />}
-                  leading={<LaterChip name="OrderRow" />}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                 />
               ))}
+              <SectionLater name="OrderRow" />
             </Surface>
           </Section>
         ) : null}
@@ -166,10 +166,10 @@ export function TodayScreen() {
                   label={d.party}
                   caption={`${DEBT_KIND_WORDS[d.kind]} · ${debtAgeWord(d.since)}`}
                   value={<Money value={moneyText(d.remaining)} />}
-                  leading={<LaterChip name="BalanceRow" />}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
                 />
               ))}
+              <SectionLater name="BalanceRow" />
             </Surface>
           </Section>
         ) : null}
@@ -182,10 +182,10 @@ export function TodayScreen() {
                   label={d.party}
                   caption={`${DEBT_KIND_WORDS[d.kind]} · ${debtAgeWord(d.since)}`}
                   value={<span className="sim-money">{moneyText(d.remaining)} د</span>}
-                  leading={<LaterChip name="BalanceRow" />}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
                 />
               ))}
+              <SectionLater name="BalanceRow" />
             </Surface>
           </Section>
         ) : null}
@@ -198,10 +198,10 @@ export function TodayScreen() {
                   label={d.party}
                   caption={`${DEBT_KIND_WORDS[d.kind]} · ${debtAgeWord(d.since)}`}
                   value={<Money value={moneyText(d.remaining)} />}
-                  leading={<LaterChip name="BalanceRow" />}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
                 />
               ))}
+              <SectionLater name="BalanceRow" />
             </Surface>
           </Section>
         ) : null}
@@ -214,10 +214,10 @@ export function TodayScreen() {
                   label={`${o.customer} · ${o.content}`}
                   caption={`طلب ${o.id} · أكمل: ${o.missing!.join(' و')}`}
                   trailing={<StatusBadge tone="waiting" label="مجدول" />}
-                  leading={<LaterChip name="OrderRow" />}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                 />
               ))}
+              <SectionLater name="OrderRow" />
             </Surface>
           </Section>
         ) : null}

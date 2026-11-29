@@ -66,13 +66,29 @@ export function LaterMark({ name, note, onPress }: { name: string; note?: ReactN
   );
 }
 
-/** The compact slot-sized marker (a badge's place at a row's end). */
+/** The compact slot-sized marker (a badge's place at a row's end).
+ *  م7 (تشخيص الهاتف 0.3.13): أُحصِر استخدامها — لا تعود داخل خانة أيقونة
+ *  الصف ولا عمود النهاية (كانت ~130px في خانة 20px تتداخل 36–95px مع نص
+ *  الصف، وكانت nowrap تسبب فيض 320). الأقسام تستعمل SectionLater بدلها. */
 export function LaterChip({ name, note }: { name: string; note?: string }) {
   return (
     <span className="sim-later-chip" data-sim-later={name}>
       <span className="sim-later-chip__name">يُركَّب لاحقًا: {name}</span>
       {note ? <span className="sim-later-chip__note">{note}</span> : null}
     </span>
+  );
+}
+
+/**
+ * م7 (تشخيص الهاتف 0.3.13) — العلامة الهادئة: علامة **واحدة صغيرة في
+ * القسم** بدل علامة في كل صف، والفراغ حولها موحد (ج3) — لا تدخل خانة
+ * أيقونة الصف ولا تتداخل مع نص ولا تسبب فيضًا أفقيًا على 320.
+ */
+export function SectionLater({ name }: { name: string }) {
+  return (
+    <div className="sim-later-quiet" data-sim-later={name}>
+      <span className="sim-later-quiet__name">يُركَّب لاحقًا: {name}</span>
+    </div>
   );
 }
 
@@ -331,7 +347,8 @@ export function QuickActionsRow({ onPress }: { onPress: (value: string) => void 
           </button>
         ))}
       </div>
-      <LaterChip name="QuickActions" />
+      {/* م7 — العلامة الهادئة تحت الصف العامل بدل الشيب بجانبه. */}
+      <SectionLater name="QuickActions" />
     </div>
   );
 }

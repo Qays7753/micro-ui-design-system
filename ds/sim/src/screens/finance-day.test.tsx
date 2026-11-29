@@ -110,8 +110,9 @@ describe('جولة المستخدم — المالية تعمل من أولها 
 
   test('ر2.3: تحصيل على د1 — المبلغ الأكبر يُرفض برسالة المواصفة، والصحيح يُحصّل', async () => {
     await ownerFinance();
-    // بطاقة سلمى في المستحقات والالتزامات: الصف الذي يحمل علامة DebtCard
-    const row = screen.getAllByText('سلمى الحوراني').find((el) => el.closest('button')?.querySelector('[data-sim-later="DebtCard"]'))!;
+    // بطاقة سلمى في المستحقات والالتزامات: صفها زر يفتح ورقة الكائن
+    // (م7: علامة DebtCard صارت هادئة في القسم لا في الصف).
+    const row = screen.getAllByText('سلمى الحوراني').find((el) => el.closest('button'))!;
     await press(row);
     expect(screen.getByText('الإجمالي')).toBeTruthy();
     await press(screen.getByText('تحصيل'));

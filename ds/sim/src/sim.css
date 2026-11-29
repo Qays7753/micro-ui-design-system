@@ -384,7 +384,9 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* The inline variant (a marker inside a Surface row / a form / a chart head). */
+/* The inline variant (a marker inside a Surface row / a form / a chart head).
+ *   ج3 (تشخيص الهاتف 0.3.13): الفراغ حولها موحد — حشوة متناظرة بلا خط
+ *   شِراش متقطع يبدو قسمًا فارغًا، والاسم بتسطير متقطع هادئ بدلاً منه. */
 .sim-later-inline {
   display: flex;
   flex-direction: column;
@@ -392,16 +394,17 @@ body {
   width: 100%;
   box-sizing: border-box;
   padding: var(--mds-space-8) var(--mds-layout-row-padding-inline);
-  border-block-start: var(--mds-border-hairline) dashed var(--mds-color-surface-edge);
-}
-
-.sim-later-inline:first-child {
-  border-block-start: none;
 }
 
 .sim-later-inline .sim-later__name,
 .sim-later-inline .sim-later__note {
   font-size: var(--mds-type-caption-size);
+}
+
+.sim-later-inline .sim-later__name {
+  text-decoration: 1px dashed underline;
+  text-decoration-color: var(--mds-color-surface-edge);
+  text-underline-offset: 3px;
 }
 
 /* The compact slot-sized marker (a badge's place at a row's end). */
@@ -425,6 +428,24 @@ body {
 }
 
 .sim-later-chip__name {
+  text-decoration: 1px dashed underline;
+  text-decoration-color: var(--mds-color-surface-edge);
+  text-underline-offset: 3px;
+}
+
+/* م7 — العلامة الهادئة في القسم: سطر واحد صغير بلون النص الثانوي وتسطير
+   متقطع، بحشوة موحدة توزعها على صفوف القسم (لا صندوق ولا فاصل)، وتلتف
+   لا تفيض على 320 ولا تتداخل مع أي نص. */
+.sim-later-quiet {
+  padding: var(--mds-space-8) var(--mds-layout-row-padding-inline);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.sim-later-quiet__name {
   text-decoration: 1px dashed underline;
   text-decoration-color: var(--mds-color-surface-edge);
   text-underline-offset: 3px;

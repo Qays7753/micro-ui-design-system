@@ -43,10 +43,11 @@ describe('SA7ج — the supplier screens (§5.1)', () => {
     expect(screen.getByText('طحين أبيض فاخر 50 كغ')).toBeTruthy();
     expect(screen.getByText('معمول تمر فاخر — علبة 24')).toBeTruthy();
     expect(screen.getAllByRole('button').filter((b) => /خبز صاج/.test(b.textContent ?? '')).length).toBe(1);
-    // The badge words at the rows' ends (the ListingStatusBadge's place).
-    expect(screen.getAllByText('قيد المراجعة').length).toBeGreaterThanOrEqual(2);
+    // م7: كلمات الحالة بقلم البيانات تحت كل صف (لا شِباد لكل صف)،
+    // والشارة ListingStatusBadge علامة واحدة هادئة في القسم.
+    expect(screen.getAllByText(/قيد المراجعة/).length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByText(/تعديل قيد المراجعة/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('يُركَّب لاحقًا: ListingStatusBadge').length).toBe(5);
+    expect(screen.getAllByText('يُركَّب لاحقًا: ListingStatusBadge').length).toBe(1);
     // The rejected listing carries its reason.
     expect(screen.getByText(/مرفوض · السبب: الصور غير واضحة/)).toBeTruthy();
     // No TabBar for the supplier.

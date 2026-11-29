@@ -8,7 +8,7 @@
  */
 import { EmptyState, EntityMark, ObjectRow, PageHeader, Section, StatusBadge } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, LaterChip } from '../parts';
+import { ContextBarShell, SectionLater } from '../parts';
 
 /** A queue item's line (§6.1: the title + the type · sender + the age). */
 function queueLine(title: string, type: string, sender: string, since: string): string {
@@ -51,10 +51,10 @@ export function ReviewScreen() {
                   label={item.line.split(' · ')[0]!}
                   caption={item.line.split(' · ').slice(1).join(' · ')}
                   leading={<EntityMark value={item.ref} />}
-                  trailing={<LaterChip name="ReviewQueueItem" />}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `decision:${item.ref}` })}
                 />
               ))}
+              <SectionLater name="ReviewQueueItem" />
             </div>
           </Section>
         ) : (
@@ -124,10 +124,10 @@ export function DriversScreen() {
                   label={item.line.split(' · ')[0]!}
                   caption={item.line.split(' · ').slice(1).join(' · ')}
                   leading={<EntityMark value={item.ref} />}
-                  trailing={<LaterChip name="ReviewQueueItem" />}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `driverDecision:${item.ref}` })}
                 />
               ))}
+              <SectionLater name="ReviewQueueItem" />
             </div>
           </Section>
         ) : (

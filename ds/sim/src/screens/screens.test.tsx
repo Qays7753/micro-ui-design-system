@@ -121,10 +121,11 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText(/من 21 حركة/)).toBeTruthy();
     // The draft row is a REAL ObjectRow (the map names it so).
     expect(screen.getByText('مسودة · طباعة ملصق أسعار')).toBeTruthy();
-    // The batch-2 cards are markers, never substitutes.
-    expect(screen.getAllByText('يُركَّب لاحقًا: FundCard').length).toBe(2); // أ4: صندوقان
-    expect(screen.getAllByText('يُركَّب لاحقًا: DebtCard').length).toBeGreaterThanOrEqual(4);
-    expect(screen.getAllByText(/يُركَّب لاحقًا: (MovementRow|TransferRow)/).length).toBe(5);
+    // The batch-2 cards are markers, never substitutes — م7: علامة واحدة
+    // هادئة في القسم بدل علامة في كل صف.
+    expect(screen.getAllByText('يُركَّب لاحقًا: FundCard').length).toBe(1);
+    expect(screen.getAllByText('يُركَّب لاحقًا: DebtCard').length).toBe(2);
+    expect(screen.getAllByText(/يُركَّب لاحقًا: MovementRow وTransferRow/).length).toBe(1);
     // «الكل» (the movements section's link) opens the movements sub-screen.
     await press(screen.getByText('الكل'));
     expect(screen.getByPlaceholderText('ابحث في الحركات')).toBeTruthy();
