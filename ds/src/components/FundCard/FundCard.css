@@ -97,6 +97,9 @@
   gap: var(--mds-space-12);
   overflow-x: auto;
   max-width: 100%;
+  /* The glimpse lands on card boundaries (VISUAL-REVIEW-B item 11): the
+     peek reads as a deliberate «more to the side», not a random crop. */
+  scroll-snap-type: x proximity;
   /* RTL left-overflow guard (K21): layout containment keeps the strip's
      leftward scrolled content out of the document's scroll area — the
      page never gains a horizontal scrollbar from the list (verified
@@ -107,4 +110,5 @@
 
 .mds-fund-card-list .mds-fund-card {
   flex-shrink: 0;
+  scroll-snap-align: start;
 }

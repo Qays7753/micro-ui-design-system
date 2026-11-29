@@ -310,7 +310,7 @@ export declare const tokens: {
         readonly "dot-gallery": 6;
         readonly "tile-height": 152;
         readonly "hero-min-height": 152;
-        readonly "horizontal-card-width": 280;
+        readonly "horizontal-card-width": 260;
         readonly "handle-width": 36;
         readonly "handle-height": 5;
         readonly "handle-offset": 8;

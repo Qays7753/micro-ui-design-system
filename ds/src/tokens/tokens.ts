@@ -346,7 +346,7 @@ export const tokens = {
     "dot-gallery": 6,
     "tile-height": 152,
     "hero-min-height": 152,
-    "horizontal-card-width": 280,
+    "horizontal-card-width": 260,
     "handle-width": 36,
     "handle-height": 5,
     "handle-offset": 8,

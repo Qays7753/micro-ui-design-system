@@ -299,7 +299,12 @@
   --mds-size-dot-gallery: 6px;
   --mds-size-tile-height: 152px;
   --mds-size-hero-min-height: 152px;
-  --mds-size-horizontal-card-width: 280px;
+  /* 260 (was 280, VISUAL-REVIEW-B item 11): in a 296px compose column the
+   280 card left a 4px sliver of the next card — it read as clipping, not
+   as a scroll glimpse. 260 leaves a 24px peek there (and 56 in the wider
+   sections): the next card shows enough of its rounded edge and content
+   to read as «there is more». */
+  --mds-size-horizontal-card-width: 260px;
   --mds-size-handle-width: 36px;
   --mds-size-handle-height: 5px;
   --mds-size-handle-offset: 8px;
