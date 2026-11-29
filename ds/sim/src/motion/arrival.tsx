@@ -42,14 +42,20 @@ export function SymbolArrival({ kind, getTargetRect, onArrivalEnd }: SymbolArriv
   const [joining, setJoining] = useState(false);
   const [gone, setGone] = useState(false);
   const layerRef = useRef<HTMLDivElement | null>(null);
-  const [reduced] = useState(
-    () =>
-      typeof document !== 'undefined' &&
-      document.documentElement.getAttribute('data-ds-motion-reduced') === 'true',
-  );
+  // §3.9 — المستويات: الخفيف وتقليل الحركة «تلاشي الطبقة xs فقط» —
+  // بلا انفصال ولا التئام ولا طيران. قراءة الصفة في التركيب (المزوّد
+  // يكتب الصفتين قبل أول رسم).
+  const [calm] = useState(() => {
+    if (typeof document === 'undefined') return false;
+    const root = document.documentElement;
+    return (
+      root.getAttribute('data-ds-motion-reduced') === 'true' ||
+      root.getAttribute('data-ds-motion-tier') === 'light'
+    );
+  });
 
   useEffect(() => {
-    if (reduced) {
+    if (calm) {
       // الخفيف وتقليل الحركة: الطبقة كلها xs 120 بلا أ/ب/ج.
       const t = window.setTimeout(() => {
         setGone(true);
@@ -96,7 +102,7 @@ export function SymbolArrival({ kind, getTargetRect, onArrivalEnd }: SymbolArriv
   const style: React.CSSProperties = {
     // الطبقة: layer.brand 80 — واللمس يمر من بداية الطيران (ق3).
     pointerEvents: flight ? 'none' : undefined,
-    ...(reduced
+    ...(calm
       ? { animation: 'ds-arrival-fade 120ms ease both' }
       : fading
         ? { transition: `opacity ${MOTION.brand['first-launch']['layer-fade']}ms var(--ds-motion-ease-micro, ease)`, opacity: 0 }
@@ -114,7 +120,7 @@ export function SymbolArrival({ kind, getTargetRect, onArrivalEnd }: SymbolArriv
         className="sim-arrival__symbol"
         data-sim-joining={joining && kind === 'first-launch' ? 'true' : undefined}
         style={
-          flight && !reduced
+          flight && !calm
             ? {
                 transform: `translate(${flight.dx}px, ${flight.dy}px) scale(${flight.s})`,
                 transition: `transform ${MOTION.brand['first-launch'].flight}ms var(--ds-motion-ease-micro, ease)`,

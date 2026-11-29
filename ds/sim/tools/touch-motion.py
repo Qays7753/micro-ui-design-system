@@ -1388,6 +1388,345 @@ def main():
         results.append(check(page, page.evaluate("Boolean(document.querySelector('[data-sim-screen-body=\"finance\"]'))"),
                              "ت6: popstate يرجع من الشاشة الفرعية إلى المالية"))
 
+        # ── M12 — المرور على المستويات (§3.9): جلسة نظيفة ثم فرض كل مستوى
+        #    (تقليل الحركة، الخفيف، السائق) بالقياس على الشاشات والمختبر،
+        #    ثم المرور على دوري المراجع والزائر ──
+        page.evaluate("() => window.localStorage.clear()")
+        page.evaluate("() => window.sessionStorage.clear()")
+        page.reload(wait_until="networkidle")
+        page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+        page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+        page.wait_for_selector(".mds-context-bar", timeout=6000)
+        time.sleep(1.2)
+
+        def close_m12_sheets():
+            # ورقة المهام تُفتح آليًا بعد إنجاز مهمة — نغلق أي ورقة قبل المتابعة
+            for _ in range(4):
+                if not page.evaluate("Boolean(document.querySelector('.mds-sheet'))"):
+                    return
+                cb = page.locator('.mds-sheet-close button').last
+                if cb.count():
+                    cb.dispatch_event("pointerdown")
+                    time.sleep(0.05)
+                    cb.dispatch_event("pointerup")
+                    time.sleep(0.6)
+                if not page.evaluate("Boolean(document.querySelector('.mds-sheet'))"):
+                    return
+                sy2 = page.evaluate("(() => { const all = [...document.querySelectorAll('.mds-sheet-panel')]; const p = all[all.length - 1]; return Math.max(12, Math.round(p.getBoundingClientRect().top) - 40); })()")
+                page.touchscreen.tap(195, sy2)
+                time.sleep(0.5)
+                if not page.evaluate("Boolean(document.querySelector('.mds-sheet'))"):
+                    return
+                page.keyboard.press("Escape")
+                time.sleep(0.4)
+
+        def open_lab_for_m12():
+            version_el = page.locator("[data-sim-version]").first
+            version_el.dispatch_event("pointerdown")
+            time.sleep(0.7)
+            version_el.dispatch_event("pointerup")
+            time.sleep(0.8)
+            page.wait_for_selector(".sim-panel", timeout=5000)
+            press("[data-sim-open-motion-lab]", "المختبر (M12)")
+            page.wait_for_selector("[data-sim-motion-lab='open']", timeout=5000)
+
+        def close_lab_for_m12():
+            press('.sim-motion-lab [aria-label="إغلاق مختبر الحركة"]', "إغلاق المختبر (M12)")
+            time.sleep(0.5)
+
+        # المرجع الكامل: متغير الضغط في المكتبة 0.96 (يستهلكه Button.css)
+        close_m12_sheets()
+        time.sleep(2.6)
+        close_m12_sheets()
+        press_var_full = page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--mds-motion-press-in-scale-button').trim()")
+        results.append(check(page, press_var_full not in ("", None) and abs(float(press_var_full) - 0.96) < 0.001,
+                             "M12 مرجع: الضغط الكامل يصغّر 0.96 (متغير المكتبة)", str(press_var_full)))
+
+        open_lab_for_m12()
+        # ── (أ) تقليل الحركة: يتقدم على كل مستوى ──
+        press('.sim-motion-lab :text("تقليل الحركة")', "فرض تقليل الحركة (M12)")
+        time.sleep(0.4)
+        results.append(check(page, page.evaluate("document.documentElement.getAttribute('data-ds-motion-reduced')") == "true",
+                             "M12: الفرض يرفع data-ds-motion-reduced"))
+        close_lab_for_m12()
+        close_m12_sheets()
+        time.sleep(1.0)
+
+        # الضغط: بلا تصغير — شيم المتغير تحت data-ds-motion-reduced
+        press_var_red = page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--mds-motion-press-in-scale-button').trim()")
+        results.append(check(page, press_var_red not in ("", None) and abs(float(press_var_red) - 1) < 0.001,
+                             "تقليل الحركة/الضغط: بلا تصغير — الخلفية واللون فقط (الشيم)", str(press_var_red)))
+
+        # التتابع: لا تتابع (أول زيارة للمالية في الجلسة)
+        page.evaluate("""(() => {
+          window.__m12stagger = [];
+          document.addEventListener('animationstart', (e) => {
+            if (e.animationName === 'ds-stagger-in') window.__m12stagger.push(e.animationName);
+          }, true);
+        })()""")
+        press('.mds-tab-bar button:has-text("المالية")', "المالية أول زيارة (تقليل الحركة)")
+        time.sleep(0.7)
+        close_m12_sheets()
+        results.append(check(page, page.evaluate("window.__m12stagger.length") == 0,
+                             "تقليل الحركة/التتابع: لا تتابع"))
+        # الورقة: تلاشٍ xs 120 (ورقة الإشعارات تحديدًا وعينة فورية)
+        close_m12_sheets()
+        bell = page.locator('[aria-label*="الإشعارات"]').first
+        bell.scroll_into_view_if_needed()
+        bell.tap()
+        page.wait_for_selector('.mds-sheet[aria-label="الإشعارات"]', timeout=5000)
+        sheet_red = page.evaluate("""(() => { const p = document.querySelector('.mds-sheet[aria-label="الإشعارات"] .mds-sheet-panel'); if (!p) return null; const cs = getComputedStyle(p); return { n: cs.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000) }; })()""")
+        results.append(check(page, sheet_red is not None and sheet_red["n"] == "ds-sheet-in-reduced" and abs(sheet_red["d"] - MOTION_XS_MS) <= 16,
+                             "تقليل الحركة/الورقة: تلاشٍ xs 120", json.dumps(sheet_red, ensure_ascii=False)))
+        close_m12_sheets()
+        # الشاشات: ds-screen-in-fade xs 120 (قراءة الطبقة الداخلة مباشرة)
+        press('.mds-tab-bar button:has-text("التوصيل")', "التوصيل (تقليل الحركة)")
+        time.sleep(0.04)
+        scr_red = page.evaluate("""(() => { const l = document.querySelector('[data-ds-screen="enter-tab"]'); if (!l) return null; const cs = getComputedStyle(l); return { n: cs.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000) }; })()""")
+        time.sleep(0.5)
+        results.append(check(page, scr_red is not None and scr_red["n"] == "ds-screen-in-fade" and abs(scr_red["d"] - MOTION_XS_MS) <= 16,
+                             "تقليل الحركة/الشاشات: تلاشٍ xs 120 (ds-screen-in-fade)", json.dumps(scr_red, ensure_ascii=False)))
+
+        # صفوف المختبر تحت تقليل الحركة
+        open_lab_for_m12()
+        # ح17: تلاشٍ xs بلا انزياح ولا إضاءة
+        press('[data-lab-motion="value-swap"] [data-lab-value="up"]', "زد (تقليل الحركة)")
+        time.sleep(0.12)
+        vs_red = page.evaluate("""(() => {
+          const old = document.querySelector('[data-sim-value-swap] .sim-value-swap__old');
+          const flash = document.querySelector('[data-sim-value-swap] .sim-value-swap__flash');
+          if (!old) return null;
+          const cs = getComputedStyle(old);
+          return { n: cs.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000), flash: flash ? getComputedStyle(flash).animationName : null };
+        })()""")
+        results.append(check(page, vs_red is not None and "fade" in vs_red["n"] and abs(vs_red["d"] - MOTION_XS_MS) <= 16 and vs_red["flash"] in (None, "none"),
+                             "تقليل الحركة/ح17: تلاشٍ xs بلا إضاءة", json.dumps(vs_red, ensure_ascii=False)))
+        # ح26: علامة ثابتة (landed.reduced)
+        press('[data-lab-motion="landed"] [data-lab-landed="frequent"]', "وصل هنا (تقليل الحركة)")
+        time.sleep(0.3)
+        land_red = page.evaluate("""(() => { const el = document.querySelector('.mds-object-row--landed'); if (!el) return null; const cs = getComputedStyle(el); return { a: cs.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000) }; })()""")
+        results.append(check(page, land_red is not None and (land_red["a"] == "none" or abs(land_red["d"] - 1000) <= 60),
+                             "تقليل الحركة/ح26: علامة ثابتة (landed.reduced)", json.dumps(land_red, ensure_ascii=False)))
+        # ح32/ح33: تلاشي الطبقة xs فقط (لمس مؤشرات مباشر وعينة عند ~70ms)
+        arr_btn = page.locator('[data-lab-motion="arrival"] [data-lab-arrival-handoff="yes"]').first
+        arr_btn.scroll_into_view_if_needed()
+        arr_btn.evaluate("el => el.click()")
+        time.sleep(0.08)
+        arr_red = page.evaluate("""(() => { const l = document.querySelector('[data-sim-arrival]'); if (!l) return null; const cs = getComputedStyle(l); return { a: cs.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000) }; })()""")
+        time.sleep(0.4)
+        results.append(check(page, arr_red is not None and arr_red["a"] == "ds-arrival-fade" and abs(arr_red["d"] - MOTION_XS_MS) <= 20,
+                             "تقليل الحركة/ح32-33: تلاشي الطبقة xs فقط", json.dumps(arr_red, ensure_ascii=False)))
+        # ح34: الرمز كاملاً بتلاشٍ sm — الأركان بلا حركة inline
+        press('[data-lab-motion="symbol"] [data-lab-symbol-run="yes"]', "أعد التجمّع (تقليل الحركة)")
+        time.sleep(0.15)
+        asm_red = page.evaluate("""(() => {
+          const svg = document.querySelector('[data-sim-symbol-motion="assemble"]');
+          if (!svg) return null;
+          const cs = getComputedStyle(svg);
+          const mod = svg.querySelector('.ds-m');
+          return { svgAnim: cs.animationName, svgDur: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000), cornerAnim: mod ? getComputedStyle(mod).animationName : null, cornerOpacity: mod ? getComputedStyle(mod).opacity : null };
+        })()""")
+        results.append(check(page, asm_red is not None and asm_red["svgAnim"] == "ds-fade-sm" and abs(asm_red["svgDur"] - MOTION_SM_MS) <= 16
+                             and asm_red["cornerAnim"] == "none" and float(asm_red["cornerOpacity"]) == 1,
+                             "تقليل الحركة/ح34: الرمز كاملاً بتلاشٍ sm", json.dumps(asm_red, ensure_ascii=False)))
+        # ح35: لا دوران — transform none والنبض 1400
+        press('[data-lab-motion="symbol"] [data-lab-think-toggle="yes"]', "ابدأ التفكير (تقليل الحركة)")
+        time.sleep(0.35)
+        think_red = page.evaluate("""(() => {
+          const svg = document.querySelector('[data-sim-symbol-thinking="true"]');
+          if (!svg) return null;
+          const cs = getComputedStyle(svg);
+          return { tf: cs.transform, a: cs.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000) };
+        })()""")
+        results.append(check(page, think_red is not None and think_red["tf"] in ("none", "matrix(1, 0, 0, 1, 0, 0)")
+                             and think_red["a"] == "sim-fade-in" and abs(think_red["d"] - 1400) <= 60,
+                             "تقليل الحركة/ح35: لا دوران — نبض 1400", json.dumps(think_red, ensure_ascii=False)))
+        press('[data-lab-motion="symbol"] [data-lab-think-toggle="yes"]', "أوقف التفكير (تقليل الحركة)")
+        time.sleep(0.3)
+        # ح36: انفصال ثابت 8 وحدات
+        press('[data-lab-motion="symbol"] [data-lab-listen-up="yes"]', "مستوى كامل (تقليل الحركة)")
+        time.sleep(0.3)
+        lis_red = page.evaluate("""(() => {
+          const svg = document.querySelector('[data-sim-symbol-motion="listen"]');
+          if (!svg) return null;
+          const mod = svg.querySelector('.ds-m');
+          const m = mod ? getComputedStyle(mod).transform : '';
+          const mm = m.match(/matrix\\(([^)]+)\\)/);
+          return { ty: mm ? Math.abs(parseFloat(mm[1].split(',')[5] ?? '0')) : 0 };
+        })()""")
+        results.append(check(page, lis_red is not None and abs(lis_red["ty"] - 8) <= 1,
+                             "تقليل الحركة/ح36: انفصال ثابت 8 وحدات", json.dumps(lis_red, ensure_ascii=False)))
+        # ح28: نبض Skeleton ثابت بشفافية 1 — والدوّار يدور (مؤشر انتظار ضروري)
+        press('[data-lab-motion="skeleton-gate"] [data-lab-skeleton-delay="400"] button:has-text("بيانات بعد 400")', "بيانات بعد 400 (تقليل الحركة)")
+        time.sleep(0.12)
+        skel_red = page.evaluate("""(() => { const sk = document.querySelector('.mds-skeleton'); if (!sk) return null; const cs = getComputedStyle(sk); return { a: cs.animationName, o: cs.opacity }; })()""")
+        results.append(check(page, skel_red is not None and skel_red["a"] == "none" and float(skel_red["o"]) == 1,
+                             "تقليل الحركة/ح28: الهيكل ثابت بشفافية 1", json.dumps(skel_red, ensure_ascii=False)))
+        press('.sim-motion-lab .sim-motion-lab__speed :text("600")', "مدة حفظ 600 (تقليل الحركة)")
+        sv_red_btn = page.locator('[data-lab-motion="save-button"] button:has-text("احفظ التجربة")')
+        sv_red_btn.scroll_into_view_if_needed()
+        sv_red_btn.tap()
+        time.sleep(0.5)
+        spin_red = page.evaluate("""(() => { const sp = document.querySelector('.mds-button-spinner'); if (!sp) return null; const cs = getComputedStyle(sp); return { a: cs.animationName }; })()""")
+        results.append(check(page, spin_red is not None and spin_red["a"] not in ("none", ""),
+                             "تقليل الحركة/spinner: يدور (مؤشر انتظار ضروري)", json.dumps(spin_red, ensure_ascii=False)))
+        time.sleep(1.0)
+        # إلغاء فرض تقليل الحركة
+        press('.sim-motion-lab :text("تقليل الحركة")', "إلغاء تقليل الحركة (M12)")
+        time.sleep(0.4)
+
+        # ── (ب) الخفيف: التتابع معاً بتلاشٍ sm والشاشات تلاشٍ والورقة كما هي ──
+        press('.sim-motion-lab :text("خفيف (tier=light)")', "فرض الخفيف (M12)")
+        time.sleep(0.4)
+        results.append(check(page, page.evaluate("document.documentElement.getAttribute('data-ds-motion-tier')") == "light",
+                             "M12: الفرض يرفع tier=light"))
+        close_lab_for_m12()
+        # التتابع: كل الأقسام معاً بتلاشٍ sm (أول زيارة للطلبات في الجلسة)
+        page.evaluate("""(() => {
+          window.__m12stagger2 = [];
+          document.addEventListener('animationstart', (e) => {
+            if (e.animationName === 'ds-stagger-in' || e.animationName === 'sim-fade-in') {
+              if (!e.target.closest('[data-sim-stagger-root]')) return;
+              const cs = getComputedStyle(e.target);
+              window.__m12stagger2.push({ n: e.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000), dl: Math.round(cs.animationDelay.endsWith('ms') ? parseFloat(cs.animationDelay) : parseFloat(cs.animationDelay) * 1000) });
+            }
+          }, true);
+        })()""")
+        close_m12_sheets()
+        press('.mds-tab-bar button:has-text("الطلبات")', "الطلبات أول زيارة (الخفيف)")
+        time.sleep(0.8)
+        close_m12_sheets()
+        stag_light = page.evaluate("window.__m12stagger2")
+        results.append(check(page, len(stag_light) >= 3 and all(x["dl"] == 0 for x in stag_light) and all(abs(x["d"] - MOTION_SM_MS) <= 16 for x in stag_light),
+                             "الخفيف/التتابع: كل الأقسام معاً (sim-fade-in sm 200) بتأخير 0", json.dumps(stag_light, ensure_ascii=False)))
+        # FLIP: لا قلب — الحذف بتلاشٍ فقط (سحب صف وحذفه)
+        drag_right('[data-sim-screen-body="orders"] .sim-swipe__row', 90, label="سحب صف (الخفيف)")
+        time.sleep(0.3)
+        del_btn = page.locator('button:has-text("حذف من المتتبّع")')
+        if del_btn.count():
+            del_btn.first.scroll_into_view_if_needed()
+            del_btn.first.tap()
+            time.sleep(0.4)
+            confirm = page.locator('.mds-sheet button:has-text("احذف من المتتبّع")')
+            if confirm.count():
+                confirm.first.tap()
+                time.sleep(0.1)
+                leave_light = page.evaluate("""(() => { const el = document.querySelector('[data-sim-presence="leaving"]'); if (!el) return null; const cs = getComputedStyle(el); return { n: cs.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000) }; })()""")
+                results.append(check(page, leave_light is not None and leave_light["n"] == "ds-presence-leave" and abs(leave_light["d"] - MOTION_XS_MS) <= 16,
+                                     "الخفيف/ح15: الخارج تلاشٍ xs", json.dumps(leave_light, ensure_ascii=False)))
+                time.sleep(0.18)
+                flip_light = page.evaluate("""(() => { const rows = [...document.querySelectorAll('[data-flip-key]')]; return rows.map(r => r.style.transform + '|' + r.style.transition).filter(x => x !== '|'); })()""")
+                results.append(check(page, len(flip_light) == 0,
+                                     "الخفيف/FLIP: تلاشٍ فقط — بلا قلب", json.dumps(flip_light, ensure_ascii=False)))
+        page.evaluate("window.scrollTo(0, 0)")
+        # الطبقة تحت الخفيف: تلاشٍ xs فقط
+        open_lab_for_m12()
+        arr_btn2 = page.locator('[data-lab-motion="arrival"] [data-lab-arrival-handoff="yes"]').first
+        arr_btn2.scroll_into_view_if_needed()
+        arr_btn2.evaluate("el => el.click()")
+        time.sleep(0.08)
+        arr_light = page.evaluate("""(() => { const l = document.querySelector('[data-sim-arrival]'); if (!l) return null; const cs = getComputedStyle(l); return { a: cs.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000) }; })()""")
+        time.sleep(0.4)
+        results.append(check(page, arr_light is not None and arr_light["a"] == "ds-arrival-fade" and abs(arr_light["d"] - MOTION_XS_MS) <= 20,
+                             "الخفيف/ح32-33: تلاشي الطبقة xs فقط", json.dumps(arr_light, ensure_ascii=False)))
+        # إلغاء الخفيف
+        press('.sim-motion-lab :text("خفيف (tier=light)")', "إلغاء الخفيف (M12)")
+        time.sleep(0.4)
+        close_lab_for_m12()
+
+        # ── (ج) السائق: المدد ×0.75 والتتابع لا ──
+        version_el = page.locator("[data-sim-version]").first
+        version_el.dispatch_event("pointerdown")
+        time.sleep(0.7)
+        version_el.dispatch_event("pointerup")
+        time.sleep(0.8)
+        page.wait_for_selector(".sim-panel", timeout=5000)
+        press('.sim-panel :text("وضع السائق")', "وضع السائق (M12)")
+        time.sleep(0.4)
+        close_m12_sheets()
+        page.reload(wait_until="networkidle")
+        page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+        page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+        page.wait_for_selector(".mds-context-bar", timeout=6000)
+        time.sleep(0.5)
+        prof = page.evaluate("document.documentElement.getAttribute('data-ds-motion-profile')")
+        results.append(check(page, prof == "driver", "M12: profile=driver من وضع السائق", str(prof)))
+        # الورقة: lg 270
+        close_m12_sheets()
+        bell = page.locator('[aria-label*="الإشعارات"]').first
+        bell.scroll_into_view_if_needed()
+        bell.tap()
+        page.wait_for_selector('.mds-sheet[aria-label="الإشعارات"]', timeout=5000)
+        sheet_drv = page.evaluate("""(() => { const p = document.querySelector('.mds-sheet[aria-label="الإشعارات"] .mds-sheet-panel'); if (!p) return null; const cs = getComputedStyle(p); return { n: cs.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000) }; })()""")
+        results.append(check(page, sheet_drv is not None and sheet_drv["n"] == "ds-sheet-in" and abs(sheet_drv["d"] - 270) <= 8,
+                             "السائق/الورقة: lg 270 (360×0.75)", json.dumps(sheet_drv, ensure_ascii=False)))
+        close_m12_sheets()
+        # الشاشات: 210
+        close_m12_sheets()
+        press('.mds-tab-bar button:has-text("الطلبات")', "الطلبات (السائق)")
+        time.sleep(0.04)
+        scr_drv = page.evaluate("""(() => { const l = document.querySelector('[data-ds-screen="enter-tab"]'); if (!l) return null; const cs = getComputedStyle(l); return Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000); })()""")
+        time.sleep(0.5)
+        results.append(check(page, scr_drv is not None and abs(scr_drv - 150) <= 8,
+                             "السائق/الشاشات: 150 (تبويب 200×0.75)", str(scr_drv)))
+        # التتابع: لا (أول زيارة للمالية في جلسة السائق)
+        page.evaluate("""(() => {
+          window.__m12stagger3 = [];
+          document.addEventListener('animationstart', (e) => {
+            if (e.animationName === 'ds-stagger-in') window.__m12stagger3.push(e.animationName);
+          }, true);
+        })()""")
+        close_m12_sheets()
+        press('.mds-tab-bar button:has-text("المالية")', "المالية (السائق)")
+        time.sleep(0.7)
+        close_m12_sheets()
+        results.append(check(page, page.evaluate("window.__m12stagger3.length") == 0,
+                             "السائق/التتابع: لا تتابع"))
+        # إلغاء وضع السائق
+        version_el = page.locator("[data-sim-version]").first
+        version_el.dispatch_event("pointerdown")
+        time.sleep(0.7)
+        version_el.dispatch_event("pointerup")
+        time.sleep(0.8)
+        page.wait_for_selector(".sim-panel", timeout=5000)
+        press('.sim-panel :text("وضع السائق")', "إلغاء وضع السائق (M12)")
+        time.sleep(0.3)
+        close_m12_sheets()
+
+        # ── (د) المراجع والزائر: الحركات تعمل على شاشتيهما ──
+        page.goto(url, wait_until="networkidle")
+        page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+        # الزائر: السوق → قصة عرض تفتح ورقة بحركتها
+        page.locator('[data-sim-role-screen] .mds-object-row:has-text("بلا حساب")').first.tap()
+        page.wait_for_selector("[data-sim-screen-body='market']", timeout=6000)
+        time.sleep(0.6)
+        close_m12_sheets()
+        # الزائر: زر «دخول تجريبي» (زر المكتبة) يستجيب للضغط فعليًا —
+        # النقرة تجري الدخول فيتغير مكان الزر (الضغط يعمل على شاشة الزائر)
+        guest_btn = page.locator('[data-sim-screen-body="market"] button:has-text("دخول تجريبي")').first
+        guest_btn.scroll_into_view_if_needed()
+        guest_btn.tap()
+        time.sleep(0.5)
+        guest_note = page.evaluate("(() => { const el = document.querySelector('[data-sim-later=GuestShell] .sim-later__note'); return el ? el.textContent : null; })()")
+        results.append(check(page, guest_note is not None and 'دخلت كمشترٍ' in guest_note,
+                             "الزائر: زر الدخول يستجيب للضغط (الدخول التجريبي يجري)", str(guest_note)))
+        close_m12_sheets()
+        # المراجع: شاشة المراجعة → ورقة القرار
+        page.goto(url, wait_until="networkidle")
+        page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+        page.locator('[data-sim-role-screen] .mds-object-row:has-text("مراجعة المنصة")').first.tap()
+        page.wait_for_selector(".mds-context-bar", timeout=6000)
+        time.sleep(0.6)
+        close_m12_sheets()
+        rev_row = page.locator('[data-sim-screen-body="review"] .mds-object-row').first
+        rev_row.scroll_into_view_if_needed()
+        rev_row.tap()
+        page.wait_for_selector('.mds-sheet', timeout=5000)
+        sheet_rev = page.evaluate("""(() => { const p = document.querySelector('.mds-sheet-panel'); if (!p) return null; const cs = getComputedStyle(p); return { n: cs.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000) }; })()""")
+        results.append(check(page, sheet_rev is not None and sheet_rev["n"] == "ds-sheet-in" and abs(sheet_rev["d"] - 360) <= 16,
+                             "المراجع: ورقة القرار بحركتها الكاملة", json.dumps(sheet_rev, ensure_ascii=False)))
+        close_m12_sheets()
+
         # ت6-ب — البوابة: في متصفح عادي (بلا standalone) الحافة معطلة
         ctx2 = browser.new_context(viewport=VIEW, has_touch=True, is_mobile=True,
                                    device_scale_factor=3, locale="ar")

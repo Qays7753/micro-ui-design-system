@@ -742,11 +742,15 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   animation-delay: calc(5 * var(--ds-motion-stagger-step) * var(--ds-motion-scale));
 }
 
-/* الخفيف والسائق: كلها معًا بلا انزياح (sm 200)؛ تقليل الحركة: بلا حركة. */
-[data-ds-motion-tier='light'] [data-sim-stagger-root='true'] > *,
-[data-ds-motion-profile='driver'] [data-sim-stagger-root='true'] > * {
+/* الخفيف: كلها معًا بلا انزياح (sm 200) — التأخير 0 يتغلب على nth-child
+   بـ:nth-child(n)؛ السائق: لا تتابع إطلاقًا (§3.9) عبر القاعدة أدناه. */
+[data-ds-motion-tier='light'] [data-sim-stagger-root='true'] > *:nth-child(n) {
   animation-name: sim-fade-in;
   animation-delay: 0s;
+}
+
+[data-ds-motion-profile='driver'] [data-sim-stagger-root='true'] > *:nth-child(n) {
+  animation: none;
 }
 
 [data-ds-motion-reduced='true'] [data-sim-stagger-root='true'] > * {
@@ -1157,3 +1161,34 @@ html[data-sim-motion='off'] [data-sim-ask-loading] .mds-ask-button svg,
 [data-ds-motion-tier='light'] [data-sim-ask-loading] .mds-ask-button svg {
   animation: none;
 }
+
+/* ── M12 — المستويات (§3.9) ─────────────────────────────────────────── */
+
+/* الضغط تحت تقليل الحركة: بلا تصغير — الخلفية واللون فقط (شيم متغيرات
+   المكتبة — القاعدة «تقليل الحركة يتقدم على كل مستوى»). */
+html[data-ds-motion-reduced='true'] {
+  --mds-motion-press-in-scale-surface: 1;
+  --mds-motion-press-in-scale-button: 1;
+}
+
+/* نبض Skeleton تحت تقليل الحركة: ثابت بشفافية 1 (قاعدة §3.9). */
+html[data-ds-motion-reduced='true'] .mds-skeleton {
+  animation: none;
+  opacity: 1;
+}
+
+/* ح34 — تقليل الحركة: التجمّع «الرمز كاملاً بتلاشٍ sm» — الأركان بلا
+   حركة (inline محروس بـreduced) والرمز كله يظهر بتلاشٍ sm. */
+@keyframes ds-fade-sm {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+[data-ds-motion-reduced='true'] .sim-micro-symbol[data-sim-symbol-motion='assemble'] {
+  animation: ds-fade-sm calc(var(--ds-motion-duration-sm) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+}
+

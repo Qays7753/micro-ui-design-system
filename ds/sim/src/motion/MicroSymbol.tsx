@@ -140,9 +140,16 @@ export function MicroSymbol({
     setSmoothed(next);
   }, [level, motion]);
 
+  // §3.9 — تقليل الحركة: قراءة الصفة في متن الرسم (المزوّد يكتبها قبل
+  // أول رسم) — الاستماع: انفصال ثابت 8 وحدات بلا تحويل حي.
+  const reduced = typeof document !== 'undefined'
+    && document.documentElement.getAttribute('data-ds-motion-reduced') === 'true';
   // ح36 — الإزاحة الحية على الجذر: كل وحدة translateY(−o) — النهاية عند
   // إيقاف التسجيل: الإزاحة → 0 في sm 200 (المستدعي يمرر level=0).
-  const listenOffset = motion === 'listen' ? Math.round(MOTION.brand['offset-max'] * smoothed) : 0;
+  // تقليل الحركة (§3.9): انفصال ثابت 8 وحدات بلا تنعيم ولا تحويل.
+  const listenOffset = motion === 'listen'
+    ? (reduced ? 8 : Math.round(MOTION.brand['offset-max'] * smoothed))
+    : 0;
 
   if (size < 20) {
     // §6.2-4 — لا حركة تحت 20px ولا مقاس أصغر.
@@ -156,8 +163,6 @@ export function MicroSymbol({
       </svg>
     );
   }
-
-  const reduced = typeof document !== 'undefined' && document.documentElement.getAttribute('data-ds-motion-reduced') === 'true';
 
   return (
     <svg
@@ -185,15 +190,15 @@ export function MicroSymbol({
               className="ds-m"
               style={{
                 // ح34 — الإزاحة 32→0 بتأخيرات الوحدة، أو ح36 الإزاحة الحية.
-                transform: assembleOn
+                transform: assembleOn && !reduced
                   ? 'translateY(-32px)'
                   : listenOffset
                     ? `translateY(${-listenOffset}px)`
                     : undefined,
-                opacity: assembleOn ? 0 : undefined,
+                opacity: assembleOn && !reduced ? 0 : undefined,
                 transition: assembleOn
                   ? undefined
-                  : motion === 'listen'
+                  : motion === 'listen' && !reduced
                     ? `transform ${MOTION.brand.listen.update}ms linear`
                     : undefined,
                 // ح34 — حركة الدخول CSS عند التجمّع (الإزاحة والشفافية).

@@ -21,6 +21,21 @@ export function useFlipRows(containerRef: RefObject<HTMLElement | null>): void {
   useLayoutEffect(() => {
     const el = containerRef.current;
     if (!el) return undefined;
+    // §3.9 — المستويات: الخفيف وتقليل الحركة «تلاشٍ فقط» — لا قلب FLIP
+    // (التلاشي يأتي من presence ح14/ح15 نفسه).
+    const root = document.documentElement;
+    if (
+      root.getAttribute('data-ds-motion-reduced') === 'true' ||
+      root.getAttribute('data-ds-motion-tier') === 'light'
+    ) {
+      const nowCalm = new Map<string, number>();
+      el.querySelectorAll<HTMLElement>('[data-flip-key]').forEach((n) => {
+        const k = n.getAttribute('data-flip-key');
+        if (k) nowCalm.set(k, n.getBoundingClientRect().top);
+      });
+      prev.current = nowCalm;
+      return undefined;
+    }
     const now = new Map<string, number>();
     const nodes = el.querySelectorAll<HTMLElement>('[data-flip-key]');
     nodes.forEach((n) => {
