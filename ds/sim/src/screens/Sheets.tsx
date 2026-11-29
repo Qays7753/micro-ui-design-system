@@ -14,7 +14,6 @@
 import {
   ActionBar,
   AmountField,
-  Skeleton,
   AmountsHiddenIcon,
   AmountsShownIcon,
   Button,
@@ -30,9 +29,10 @@ import {
   TextArea,
   TextField,
   Toggle,
+  VoiceInput,
 } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { FUNDS, PROJECTS, fundBalance } from '../data';
 import type { FundId, Listing } from '../data/types';
@@ -40,11 +40,60 @@ import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../stat
 import { LaterMark, moneyText, needsCard, todayNeedsYouList, whenLine } from './parts';
 import { SaveButton } from '../motion/saveButton';
 import { useExpandInPlace } from '../motion/expandInPlace';
+import { MicroSymbol } from '../motion/MicroSymbol';
 import { minutesSinceOpen } from '../clock';
-import { answerQuestion, askRoleOf, availableQuestions } from '../ask/ask';
-import type { AskResult } from '../ask/types';
+import { askRoleOf, availableQuestions } from '../ask/ask';
 import { DecisionSheet, DriverDecisionSheet } from './reviewer/ReviewerSheets';
 import { dateDisplay, parseTimeInput, time12 } from '../format';
+
+/** ت16 — الصوت (الملحق قسم 9): مستوى الميكروفون يُغذى كل 50ms أو أقل
+ *  (ح36: التنعيم τ=50/200 على الرمز) — مولّد مستوى مصطنع (محاكاة لا
+ *  ميكروفون حقيقي) يُقرأ في رد المؤقت لا في الرسم، والنص المصطلح يتجمع
+ *  كلمةً كلمة في VoiceInput. */
+const VOICE_TICK_MS = 50;
+
+export function AskVoiceRow() {
+  const [recording, setRecording] = useState(false);
+  const [level, setLevel] = useState(0);
+  const [transcript, setTranscript] = useState('');
+  const tick = useRef(0);
+  useEffect(() => {
+    if (!recording) return undefined;
+    const t = window.setInterval(() => {
+      tick.current += 1;
+      // مستوى متناوب محدد 0.9/0.2 — قابل للقياس (ت16: كل 50ms).
+      setLevel(tick.current % 2 === 0 ? 0.9 : 0.2);
+      if (tick.current % 6 === 0) {
+        setTranscript((prev) => {
+          const words = ['دخل', 'الأسبوع', 'أعلى', 'من', 'الأسبوع الماضي', 'بنسبة اثنين بالمئة'];
+          const next = words[prev.split(' ').filter(Boolean).length % words.length];
+          return prev ? `${prev} ${next}` : next;
+        });
+      }
+    }, VOICE_TICK_MS);
+    return () => window.clearInterval(t);
+  }, [recording]);
+  const stop = () => {
+    setRecording(false);
+    setLevel(0);
+  };
+  return (
+    <Surface>
+      <div className="sim-ask-voice" data-sim-voice={recording ? 'recording' : 'idle'} data-sim-voice-level={recording ? level : undefined}>
+        <MicroSymbol size={28} motion={recording ? 'listen' : 'none'} level={level} />
+        <VoiceInput value={transcript || undefined} state={recording ? 'loading' : 'idle'} supported={false} className="sim-ask-voice__input" />
+        <Button
+          size="sm"
+          variant={recording ? 'secondary' : 'primary'}
+          onPress={() => (recording ? stop() : setRecording(true))}
+        >
+          {recording ? 'أوقف الاستماع' : 'ابدأ الاستماع'}
+        </Button>
+        <span className="sim-form-help">محاكاة مستوى الميكروفون — الرمز يستمع بتنعيم ح36 (كل 50ms)</span>
+      </div>
+    </Surface>
+  );
+}
 
 /** The sheet's own body rhythm. */
 function SheetBody({ children }: { children: React.ReactNode }) {
@@ -61,22 +110,19 @@ export function AskSheet({ onDismiss }: { onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
   const [question, setQuestion] = useState('');
-  const [thinking, setThinking] = useState(false);
-  const [result, setResult] = useState<AskResult | null>(null);
   const [draftFund, setDraftFund] = useState<FundId | undefined>(undefined);
+  // ت17 — حالة الطلب في المخزن (لا محليًا): إغلاق اللوحة أثناء التفكير
+  // لا يلغي الطلب — AskWatcher يحسمه فتظهر نقطة غير المقروء على زر Ask.
+  const thinking = state.ui.askPending !== null;
+  const result = state.ui.askResult;
   const askQs = availableQuestions(askRoleOf(state));
   const hidden = state.amountsHidden;
 
   const ask = (text: string) => {
     const q = text.trim();
-    if (!q) return;
-    setThinking(true);
-    setResult(null);
-    // §5.3: AskThinking for sim.ask-delay, then the answer.
-    window.setTimeout(() => {
-      setThinking(false);
-      setResult(answerQuestion(state, q, new Date().getHours() * 60 + new Date().getMinutes()));
-    }, 1200);
+    if (!q || thinking) return;
+    // §5.3/ت17: AskThinking طوال الطلب (ASK_DELAY_MS) ثم الجواب.
+    dispatch({ type: 'ui/askSubmit', question: q });
   };
 
   const amountNode = (fils: number): React.ReactNode =>
@@ -93,7 +139,14 @@ export function AskSheet({ onDismiss }: { onDismiss: () => void }) {
           onChange={setQuestion}
         />
         <ActionBar label="اسأل" disabled={!question.trim() || thinking} onPress={() => ask(question)} />
-        {thinking ? <Skeleton variant="body" /> : null}
+        {/* ت17 — AskThinking بحالة التحميل طوال الطلب، والتسمية نص خطوة
+            حقيقية فقط (المحرك يحل من بيانات المشروع لا من خيال). */}
+        {thinking ? (
+          <div className="sim-ask-thinking" data-sim-ask-state="loading">
+            <LaterMark name="AskThinking" note="يحلّ من بيانات مشروعك الآن" />
+          </div>
+        ) : null}
+        <AskVoiceRow />
         {result?.status === 'limit' ? (
           <Surface>
             <div className="sim-ask-limit">

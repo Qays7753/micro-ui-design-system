@@ -976,3 +976,19 @@ button.sim-later--tap {
 .sim-answers { flex-direction: column; align-items: stretch; }
 .sim-answer-msg { padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline); background: var(--mds-color-surface); border-radius: var(--mds-radius-sm); }
 .sim-arrival-target { display: inline-flex; align-items: center; gap: var(--mds-space-8); padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline); background: var(--mds-color-brand-anchor); color: var(--mds-color-on-anchor); border-radius: var(--mds-radius-md); }
+
+/* ت16 — صف الاستماع في ورقة Ask: الرمز 28 + VoiceInput وزن البدء. */
+.sim-ask-voice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+.sim-ask-voice__input {
+  flex: 1;
+  min-width: 180px;
+}
+.sim-ask-thinking {
+  display: flex;
+  flex-direction: column;
+}

@@ -1132,3 +1132,28 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 [data-ds-motion-reduced='true'] .sim-answer-msg[data-sim-answer='new'] {
   animation-name: ds-fade-xs;
 }
+
+/* ── M11 — دليل التطبيق المضيف (الملحق قسم 9) ─────────────────────── */
+
+/* ت17 — AskButton والتفكير (جسر CSS): الطلب جارٍ واللوحة مغلقة — الرمز
+   يدور بخطوة ح35 (−90 كل 240 move + توقف 120 = دورة 360). الجسر يعبر
+   إغلاق اللوحة لأن الحالة في المخزن (ui.askPending). */
+[data-sim-ask-loading] .mds-ask-button svg {
+  animation: sim-ask-think calc(var(--ds-motion-duration-sm, 200ms) + 160ms) infinite;
+}
+@keyframes sim-ask-think {
+  0% {
+    rotate: 0deg;
+  }
+  66.67% {
+    rotate: -90deg;
+  }
+  100% {
+    rotate: -90deg;
+  }
+}
+html[data-ds-motion-reduced='true'] [data-sim-ask-loading] .mds-ask-button svg,
+html[data-sim-motion='off'] [data-sim-ask-loading] .mds-ask-button svg,
+[data-ds-motion-tier='light'] [data-sim-ask-loading] .mds-ask-button svg {
+  animation: none;
+}

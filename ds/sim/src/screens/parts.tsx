@@ -165,7 +165,12 @@ export function ContextBarShell({ backTo }: { backTo?: string } = {}) {
               label={unread ? `الإشعارات، ${unread} غير مقروءة` : 'الإشعارات'}
               onPress={() => dispatch({ type: 'ui/openSheet', id: 'notifications' })}
             />
-            <AskButton onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })} />
+            {/* ت17 — التفكير يعبر إغلاق اللوحة: الجسر يظهر التحميل على
+                الزر، ونقطة غير المقروء (4.2) بعد جواب وصل واللوحة مغلقة.
+                data-sim-ask-target: هدف طبقة الوصول ح32/ح33 (ت4). */}
+            <span className="sim-ask-anchor" data-sim-ask-target="" data-sim-ask-loading={ui.askPending ? '' : undefined}>
+              <AskButton selected={ui.askUnread} onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })} />
+            </span>
           </>
         }
         caption={scrolled}

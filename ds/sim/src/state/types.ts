@@ -18,6 +18,7 @@ import type {
   SimNotification,
   SimRole,
 } from '../data/types';
+import type { AskResult } from '../ask/types';
 
 /** A screen key (§5.1's map; navigation is plain internal state). */
 export type Screen =
@@ -62,6 +63,14 @@ export interface UiState {
   /** M8/ح16 — ما وصل والمستخدم بعيد عن الأعلى: محجوز حتى يضغط الشريط
    *  أو يعود للأعلى بنفسه (ت12). */
   heldNew: string[];
+  /** M11/ت17 — طلب Ask جارٍ: السؤال حتى يحسمه AskWatcher — يعبر إغلاق
+   *  اللوحة فتُظهر AskButton أن التفكير ما زال جاريًا (ت17). */
+  askPending: string | null;
+  /** M11/ت17 — جواب Ask الأخير (يُعرض في ورقة Ask). */
+  askResult: AskResult | null;
+  /** M11/4.2 — نقطة غير المقروء: جواب وصل واللوحة مغلقة؛ تُمسح عند فتح
+   *  ورقة Ask. النقطة الوحيدة على زر Ask (4.2). */
+  askUnread: boolean;
 }
 
 /** ح26 — صفوف تُضاء مرساةً واحدة بعد إغلاق ورقة الحفظ. */
@@ -231,6 +240,9 @@ export type SimAction =
   | { type: 'ui/land/end' } // ح26: onLandedEnd يطفئ الإضاءة
   | { type: 'ui/holdNew'; ids: string[] } // ح16: حجز الواصل بعيدًا عن الأعلى
   | { type: 'ui/releaseNew' } // ح16: إدراج المحجوز عند العودة للأعلى (ح14)
+  | { type: 'ui/askSubmit'; question: string } // ت17: بدء طلب Ask (يعبر إغلاق اللوحة)
+  | { type: 'ui/askAnswered'; result: AskResult } // ت17: جواب AskWatcher — ونقطة غير المقروء إن كانت اللوحة مغلقة
+  | { type: 'ui/askClear' } // ت17: مسح الجواب المعروض
   | { type: 'order/detrack'; id: string } // ح38: حذف من المتتبّع
   | { type: 'order/retrack'; id: string } // التراجع عن ح38
   | { type: 'task/start'; index: number }

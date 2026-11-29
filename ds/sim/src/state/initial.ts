@@ -6,7 +6,7 @@ import { DEBTS, DELIVERIES, DRIVERS, LISTINGS, MOVEMENTS, NOTIFICATIONS, ORDERS,
 import type { SimState, TasksState, UiState } from './types';
 
 export function initialUi(): UiState {
-  return { screen: 'today', navKind: 'tab', prevScreen: null, selectedDate: null, openListing: null, sheet: null, landPending: null, land: null, lastDetrack: null, heldNew: [] };
+  return { screen: 'today', navKind: 'tab', prevScreen: null, selectedDate: null, openListing: null, sheet: null, landPending: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false };
 }
 
 export function initialTasks(): TasksState {

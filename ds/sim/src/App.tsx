@@ -30,6 +30,7 @@ import { MotionLab } from './motion/lab/MotionLab';
 import { readSavedLight, saveTierLight, setMotionPrefs, useMotionPrefs } from './motion/motionPrefs';
 import { installReducedSim } from './motion/reducedSim';
 import { useScrollRestore } from './motion/scrollRestore';
+import { AskWatcher } from './motion/askWatcher';
 import { Splash } from './splash/Splash';
 
 // «تقليل الحركة» المحاكى يعاد توجيه استعلامه قبل أول رسم (main.tsx يستدعيها
@@ -122,6 +123,9 @@ function Shell() {
       <SharedSheets />
       {/* ح26 — مراقب الوصل: يفعّل الإضاءة عند onClosed ويطفئها عند onLandedEnd. */}
       <LandedWatcher />
+      {/* ت17 — مراقب Ask: يحسم الطلب بعد ASK_DELAY_MS فور أن يُقدّم —
+          إغلاق اللوحة أثناء التفكير لا يلغي الطلب. */}
+      <AskWatcher />
       {tasksOpen ? <TasksSheet onDismiss={closeTasks} /> : null}
       {panelOpen ? (
         <SimPanel onDismiss={closePanel} onOpenTasks={openTasks} onOpenLab={openLab} />

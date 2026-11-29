@@ -509,7 +509,26 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'ui/openListing':
       return { ...state, ui: { ...state.ui, openListing: action.id, sheet: null } };
     case 'ui/openSheet':
-      return { ...state, ui: { ...state.ui, sheet: action.id } };
+      // ت17/4.2 — فتح ورقة Ask يقرأ الجواب فيمحو نقطة غير المقروء.
+      return {
+        ...state,
+        ui: { ...state.ui, sheet: action.id, ...(action.id === 'ask' ? { askUnread: false } : {}) },
+      };
+    case 'ui/askSubmit':
+      return { ...state, ui: { ...state.ui, askPending: action.question, askResult: null } };
+    case 'ui/askAnswered':
+      // ت17/4.2 — الجواب وصل: نقطة غير المقروء إن كانت اللوحة مغلقة.
+      return {
+        ...state,
+        ui: {
+          ...state.ui,
+          askPending: null,
+          askResult: action.result,
+          askUnread: state.ui.sheet !== 'ask',
+        },
+      };
+    case 'ui/askClear':
+      return { ...state, ui: { ...state.ui, askResult: null } };
 
     // ── ح26 «وصل هنا» — المعلّق يُفعّل عند onClosed ويُطفأ عند onLandedEnd ──
     case 'ui/land/activate':
