@@ -1,0 +1,39 @@
+/*
+ * PermissionNotice.css — BATCH2-SPECS §1.22. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The Well of the anatomy (§1.22-2): the app guarantees the Surface
+   ancestor («أو على surface إن لم يكن داخل سطح» rides as the app's
+   composition rule — 23.21's allow-list discipline). */
+.mds-permission {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mds-space-8);
+  padding: var(--mds-layout-well-padding);
+  background-color: var(--mds-color-surface-well);
+  border-radius: var(--mds-radius-sm);
+  width: 100%;
+}
+
+/* The 20 locked icon in text-secondary (§1.22-2) — never a problem
+   color (criterion 1). The icon sits on the sentence's first line. */
+.mds-permission-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+/* The body sentence in text-secondary (§1.22-2) — plain text for the
+   screen reader, no announcement (§1.22-7). 200% (§1.22-6): breaks. */
+.mds-permission-sentence {
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-secondary);
+  text-align: start;
+  margin: 0;
+  overflow-wrap: break-word;
+}

@@ -1336,6 +1336,74 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "جملة وزر إعادة، أو شريط فوق بيانات سابقة.";
     };
+    readonly 'permissionNotice.sentence': {
+        readonly kind: "help";
+        readonly text: "هذا خارج صلاحياتك في هذا المشروع.";
+    };
+    readonly 'title.permissionNotice': {
+        readonly kind: "title";
+        readonly text: "إشعار الصلاحيات";
+    };
+    readonly 'lab.h.permissionNotice': {
+        readonly kind: "title";
+        readonly text: "محتوى خارج الصلاحية";
+    };
+    readonly 'lab.permissionNoticeHint': {
+        readonly kind: "help";
+        readonly text: "بئر بأيقونة مقفلة وجملة، بلا زر.";
+    };
+    readonly 'lab.permissionDriver': {
+        readonly kind: "help";
+        readonly text: "المالية خارج صلاحيات دورك.";
+    };
+    readonly 'title.objectSheet': {
+        readonly kind: "title";
+        readonly text: "تفاصيل الكائن";
+    };
+    readonly 'lab.h.objectSheet': {
+        readonly kind: "title";
+        readonly text: "ورقة الكائن";
+    };
+    readonly 'lab.objectSheetHint': {
+        readonly kind: "help";
+        readonly text: "الرأس والأجزاء والخطوة التالية بحالاتها.";
+    };
+    readonly 'lab.objectSheetMore': {
+        readonly kind: "button";
+        readonly text: "خيارات الكائن";
+    };
+    readonly 'lab.objectSheetNext': {
+        readonly kind: "button";
+        readonly text: "أكمل الطلب";
+    };
+    readonly 'lab.objectSheetEdit': {
+        readonly kind: "button";
+        readonly text: "تعديل الطلب";
+    };
+    readonly 'lab.objectSheetDelete': {
+        readonly kind: "button";
+        readonly text: "حذف الطلب";
+    };
+    readonly 'confirm.deleteOrderTitle': {
+        readonly kind: "title";
+        readonly text: "تحذف الطلب؟";
+    };
+    readonly 'toast.orderCompleted': {
+        readonly kind: "success";
+        readonly text: "اكتمل الطلب";
+    };
+    readonly 'toast.orderDeleted': {
+        readonly kind: "success";
+        readonly text: "حُذف الطلب";
+    };
+    readonly 'state.error': {
+        readonly kind: "badge";
+        readonly text: "خطأ";
+    };
+    readonly 'state.locked': {
+        readonly kind: "badge";
+        readonly text: "مقفل";
+    };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";
@@ -4845,6 +4913,74 @@ export declare const ar: {
     'lab.errorStateHint': {
         readonly kind: "help";
         readonly text: "جملة وزر إعادة، أو شريط فوق بيانات سابقة.";
+    };
+    'permissionNotice.sentence': {
+        readonly kind: "help";
+        readonly text: "هذا خارج صلاحياتك في هذا المشروع.";
+    };
+    'title.permissionNotice': {
+        readonly kind: "title";
+        readonly text: "إشعار الصلاحيات";
+    };
+    'lab.h.permissionNotice': {
+        readonly kind: "title";
+        readonly text: "محتوى خارج الصلاحية";
+    };
+    'lab.permissionNoticeHint': {
+        readonly kind: "help";
+        readonly text: "بئر بأيقونة مقفلة وجملة، بلا زر.";
+    };
+    'lab.permissionDriver': {
+        readonly kind: "help";
+        readonly text: "المالية خارج صلاحيات دورك.";
+    };
+    'title.objectSheet': {
+        readonly kind: "title";
+        readonly text: "تفاصيل الكائن";
+    };
+    'lab.h.objectSheet': {
+        readonly kind: "title";
+        readonly text: "ورقة الكائن";
+    };
+    'lab.objectSheetHint': {
+        readonly kind: "help";
+        readonly text: "الرأس والأجزاء والخطوة التالية بحالاتها.";
+    };
+    'lab.objectSheetMore': {
+        readonly kind: "button";
+        readonly text: "خيارات الكائن";
+    };
+    'lab.objectSheetNext': {
+        readonly kind: "button";
+        readonly text: "أكمل الطلب";
+    };
+    'lab.objectSheetEdit': {
+        readonly kind: "button";
+        readonly text: "تعديل الطلب";
+    };
+    'lab.objectSheetDelete': {
+        readonly kind: "button";
+        readonly text: "حذف الطلب";
+    };
+    'confirm.deleteOrderTitle': {
+        readonly kind: "title";
+        readonly text: "تحذف الطلب؟";
+    };
+    'toast.orderCompleted': {
+        readonly kind: "success";
+        readonly text: "اكتمل الطلب";
+    };
+    'toast.orderDeleted': {
+        readonly kind: "success";
+        readonly text: "حُذف الطلب";
+    };
+    'state.error': {
+        readonly kind: "badge";
+        readonly text: "خطأ";
+    };
+    'state.locked': {
+        readonly kind: "badge";
+        readonly text: "مقفل";
     };
     'fundLab.fromFund': {
         readonly kind: "badge";

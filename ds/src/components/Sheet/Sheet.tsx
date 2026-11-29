@@ -39,6 +39,7 @@ export function Sheet({
   label,
   variant = 'detail',
   children,
+  header,
   headerActions,
   onDismiss,
   className,
@@ -241,7 +242,11 @@ export function Sheet({
         >
           <span className="mds-sheet-handle" aria-hidden="true" />
           <header className="mds-sheet-header">
-            <h2 className="mds-sheet-title mds-type-title-section">{label}</h2>
+            {header !== undefined ? (
+              header
+            ) : (
+              <h2 className="mds-sheet-title mds-type-title-section">{label}</h2>
+            )}
           </header>
         </div>
         <div className="mds-sheet-close">
