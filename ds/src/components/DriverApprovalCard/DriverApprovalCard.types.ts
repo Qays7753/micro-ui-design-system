@@ -30,6 +30,10 @@ export interface DriverApprovalCardProps extends Omit<HTMLAttributes<HTMLDivElem
   leading?: ReactNode;
   /** 'sending' puts the bar's primary in the loading state (§6.3 item 4). */
   state?: 'idle' | 'sending';
+  /** Fires when the reject form is requested (the bar's text action) —
+   *  the app may remount its specimen instead of letting the content swap
+   *  (the lab's press-stable discipline; the swap stays the default). */
+  onRetry?: () => void;
   /** Fires when the sheet closes (drag, scrim, X — the honest close). */
   onDismiss: () => void;
   /** Fires with the decision the moment it is sent (§6.3 item 4). */

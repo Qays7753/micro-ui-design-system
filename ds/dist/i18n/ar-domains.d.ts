@@ -1100,6 +1100,18 @@ export declare const arDomains: {
         readonly kind: "badge";
         readonly text: "غير ذلك";
     };
+    readonly 'chart.all': {
+        readonly kind: "button";
+        readonly text: "الكل";
+    };
+    readonly 'chart.incomplete': {
+        readonly kind: "help";
+        readonly text: "بيانات غير مكتملة";
+    };
+    readonly 'chart.incompleteSr': {
+        readonly kind: "screen-reader";
+        readonly text: "بيانات غير مكتملة";
+    };
     readonly 'lab.h.chartBars': {
         readonly kind: "title";
         readonly text: "أعمدة مبيعات الأيام";

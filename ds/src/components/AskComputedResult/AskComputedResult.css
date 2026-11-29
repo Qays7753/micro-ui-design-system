@@ -30,6 +30,16 @@
   color: var(--mds-color-brand-anchor-pressed);
 }
 
+.mds-ask-computed-link:disabled {
+  color: var(--mds-color-disabled-fg);
+  text-decoration: none;
+  cursor: default;
+}
+
+.mds-ask-computed-link:disabled:active {
+  color: var(--mds-color-disabled-fg);
+}
+
 /* The way line inside the source sheet. */
 .mds-ask-computed-way {
   color: var(--mds-color-text-secondary);

@@ -48,6 +48,15 @@
   background-color: var(--mds-color-surface-pressed);
 }
 
+.mds-decision-card-check:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-decision-card-check:disabled:active {
+  background-color: transparent;
+}
+
 .mds-decision-card-check-icon {
   color: var(--mds-color-brand-anchor);
   display: inline-flex;

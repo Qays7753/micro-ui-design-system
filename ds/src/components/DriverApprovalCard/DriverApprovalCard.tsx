@@ -29,6 +29,7 @@ export function DriverApprovalCard({
   leading,
   state = 'idle',
   onDismiss,
+  onRetry,
   onChange,
   className,
   id,
@@ -83,7 +84,10 @@ export function DriverApprovalCard({
               onPress={approve}
               loading={state === 'sending'}
               caption={t('driverReview.reject')}
-              onRetry={() => setMode('reject')}
+              onRetry={() => {
+                onRetry?.();
+                setMode('reject');
+              }}
             />
           </div>
         ) : (

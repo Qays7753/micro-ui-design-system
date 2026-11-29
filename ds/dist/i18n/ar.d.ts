@@ -3158,6 +3158,18 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "غير ذلك";
     };
+    'chart.all': {
+        readonly kind: "button";
+        readonly text: "الكل";
+    };
+    'chart.incomplete': {
+        readonly kind: "help";
+        readonly text: "بيانات غير مكتملة";
+    };
+    'chart.incompleteSr': {
+        readonly kind: "screen-reader";
+        readonly text: "بيانات غير مكتملة";
+    };
     'lab.h.chartBars': {
         readonly kind: "title";
         readonly text: "أعمدة مبيعات الأيام";

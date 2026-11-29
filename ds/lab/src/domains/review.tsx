@@ -67,6 +67,10 @@ function DecisionCardGarden() {
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <div className="lab-sheet-stage">
+          {/* The reject trigger (the bar's text action) remounts the
+              specimen fresh in review mode — the reject form demos through
+              the shots and the unit tests (the 4.11 lesson: the mode swap
+              must not unmount the primary mid-scan). */}
           <DecisionCard
             key={sampleKey}
             items={{ checks: CHECKS, reasons: REASONS }}
@@ -77,6 +81,7 @@ function DecisionCardGarden() {
               </>
             }
             onDismiss={() => setSampleKey((k) => k + 1)}
+            onRetry={() => setSampleKey((k) => k + 1)}
             onChange={(decision) => setDecided(decision === 'approve' ? ar['review.approvedToast'].text : ar['review.rejectedToast'].text)}
           />
         </div>
@@ -101,6 +106,7 @@ function DriverApprovalCardGarden() {
             label="يزن القضاة"
             caption="الزرقاء"
             onDismiss={() => setSampleKey((k) => k + 1)}
+            onRetry={() => setSampleKey((k) => k + 1)}
             onChange={(decision) => setDecided(decision === 'approve' ? ar['driverReview.approvedToast'].text : ar['review.rejectedToast'].text)}
           />
         </div>

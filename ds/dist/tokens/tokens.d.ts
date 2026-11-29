@@ -318,6 +318,8 @@ export declare const tokens: {
         readonly "toast-tablet-max-width": 480;
         readonly "chart-height": 160;
         readonly "chart-label-height": 20;
+        readonly "incomplete-stroke": 1.5;
+        readonly swatch: 12;
         readonly "bar-max-width": 24;
         readonly "bar-width-ratio": 0.6;
         readonly "sparkline-height": 24;

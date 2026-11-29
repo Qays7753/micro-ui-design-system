@@ -1,0 +1,78 @@
+/*
+ * ChartRanked.css — BATCH2-SPECS §8.3 + MANAGE 3.12 item 2. Every value
+ * is a token reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-chart-ranked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+.mds-chart-ranked-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  min-inline-size: 0;
+}
+
+/* The name line: the FULL name (never clipped, ق1 — the line grows)
+   with the value at its end. */
+.mds-chart-ranked-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  min-inline-size: 0;
+}
+
+.mds-chart-ranked-name {
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+}
+
+.mds-chart-ranked-value {
+  color: var(--mds-color-text-primary);
+  flex: none;
+}
+
+.mds-chart-ranked-caption {
+  color: var(--mds-color-text-secondary);
+}
+
+/* The bar: 8 high, r-full, from the start; its length is the share of
+   the top (inline style). The first brand-anchor, the rest series. */
+.mds-chart-ranked-bar {
+  block-size: var(--mds-space-8);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-role-chart-series);
+  animation: mds-chart-ranked-grow var(--mds-motion-growth-ms) var(--mds-motion-growth-ease) both 1;
+  transform-origin: right;
+}
+
+.mds-chart-ranked-bar--first {
+  background-color: var(--mds-color-brand-anchor);
+}
+
+@keyframes mds-chart-ranked-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.mds-chart-ranked-all {
+  align-self: flex-start;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  color: var(--mds-color-brand-anchor);
+  text-decoration: underline;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-chart-ranked-bar {
+    animation: none;
+  }
+}

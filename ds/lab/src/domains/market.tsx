@@ -65,12 +65,16 @@ function GalleryGarden() {
           inline-press prop); the specimen lives in a lab-sheet-stage so
           the press scan keeps its stage discipline. */}
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['editor.photos'].text}</span>
+        {/* The app's OWN trigger stays mounted in its own row (the 4.11
+            lesson: its press must not unmount it) — the specimen stage
+            below carries the viewer itself. */}
+        <div className="lab-row">
+          <Button variant="secondary" size="sm" onPress={() => setViewer(true)}>{ar['editor.photos'].text}</Button>
+        </div>
         <div className="lab-sheet-stage">
           {viewer ? (
             <Gallery items={four} value={idx} onChange={setIdx} mode="viewer" onDismiss={() => setViewer(false)} />
-          ) : (
-            <Button variant="secondary" size="sm" onPress={() => setViewer(true)}>{ar['editor.photos'].text}</Button>
-          )}
+          ) : null}
         </div>
       </div>
     </div>

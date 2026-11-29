@@ -307,6 +307,10 @@
   --mds-size-toast-tablet-max-width: 480px;
   --mds-size-chart-height: 160px;
   --mds-size-chart-label-height: 20px;
+  /* MANAGE 3.12 (ن-ر8): the incomplete bar's outline stroke. */
+  --mds-size-incomplete-stroke: 1.5px;
+  /* §8.5/3.12 legends: the color swatch square. */
+  --mds-size-swatch: 12px;
   --mds-size-bar-max-width: 24px;
   --mds-size-bar-width-ratio: 0.6px;
   --mds-size-sparkline-height: 24px;

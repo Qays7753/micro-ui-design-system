@@ -1,0 +1,174 @@
+/*
+ * ChartBars.css — BATCH2-SPECS §8.1/8.2 + MANAGE 3.12. Every value is a
+ * token reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-chart-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+/* The plot: the full width, the chart's height; the slots share it
+   equally (the slot = the width ÷ count — 288÷n at 320). */
+.mds-chart-bars-plot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  block-size: var(--mds-size-chart-height);
+  min-inline-size: 0;
+  touch-action: none;
+}
+
+.mds-chart-bars-slot {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* The bar zone: anchored at the plot's bottom (or the zero line's
+   offset when negatives exist — inline style sets it). */
+.mds-chart-bars-barzone {
+  position: absolute;
+  inset-inline: 0;
+  block-size: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.mds-chart-bars-bar {
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: var(--mds-size-chart-bar-max);
+  margin-inline: auto;
+  border-radius: var(--mds-radius-2xs) var(--mds-radius-2xs) 0 0;
+  background-color: var(--mds-role-chart-series);
+  /* 8.0: the first appearance rides motion.growth staggered ONCE
+     (animation-iteration-count 1); updates never remount, so no
+     replay (ق-ر4). */
+  animation: mds-chart-bars-grow var(--mds-motion-growth-ms) var(--mds-motion-growth-ease)
+    both 1;
+  animation-delay: calc(var(--mds-chart-bars-index, 0) * var(--mds-motion-stagger-ms));
+  transform-origin: bottom;
+}
+
+.mds-chart-bars-slot:nth-child(1) .mds-chart-bars-bar { --mds-chart-bars-index: 0; }
+.mds-chart-bars-slot:nth-child(2) .mds-chart-bars-bar { --mds-chart-bars-index: 1; }
+.mds-chart-bars-slot:nth-child(3) .mds-chart-bars-bar { --mds-chart-bars-index: 2; }
+.mds-chart-bars-slot:nth-child(4) .mds-chart-bars-bar { --mds-chart-bars-index: 3; }
+.mds-chart-bars-slot:nth-child(5) .mds-chart-bars-bar { --mds-chart-bars-index: 4; }
+.mds-chart-bars-slot:nth-child(6) .mds-chart-bars-bar { --mds-chart-bars-index: 5; }
+
+@keyframes mds-chart-bars-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+/* The LATEST bar: chart-highlight (§8.1) — or highlight-negative when
+   the data carries negatives (§8.2). */
+.mds-chart-bars-bar--latest {
+  background-color: var(--mds-role-chart-highlight);
+}
+
+.mds-chart-bars-bar--latest-negative {
+  background-color: var(--mds-role-chart-highlight-negative);
+}
+
+/* §8.2: the negative bar — BELOW the zero line (the zone flips), in
+   status-problem-fg, rounded at its FAR end from zero. */
+.mds-chart-bars-bar--negative {
+  background-color: var(--mds-color-status-problem-fg);
+  border-radius: 0 0 var(--mds-radius-2xs) var(--mds-radius-2xs);
+  transform-origin: top;
+}
+
+/* MANAGE 3.12 (ن-خ28): the incomplete bar — NO fill, the outline alone
+   (size.incomplete-stroke, brand-data), the radii as-is. */
+.mds-chart-bars-bar--incomplete {
+  background-color: transparent;
+  border: var(--mds-size-incomplete-stroke) solid var(--mds-color-brand-data);
+  box-sizing: border-box;
+  animation: none;
+}
+
+/* 23.13: the bar under the finger — chart-scrub. */
+.mds-chart-bars-bar--scrub {
+  background-color: var(--mds-role-chart-scrub);
+}
+
+/* The touch badge (23.13): above the scrubbed bar. */
+.mds-chart-bars-badge {
+  position: absolute;
+  inset-block-start: var(--mds-space-8);
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* §8.2: the negative's written value — under the bar with «−». */
+.mds-chart-bars-negative-value {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  text-align: center;
+  color: var(--mds-color-text-secondary);
+}
+
+/* The zero line at its real position (inline style). */
+.mds-chart-bars-zero {
+  position: absolute;
+  inset-inline: 0;
+  block-size: 0;
+  border-block-start: var(--mds-border-hairline) solid var(--mds-role-chart-zero-line);
+}
+
+/* The axis label under the slot (3.12: first + last when they don't
+   fit — the component measures and hides the middle). */
+.mds-chart-bars-label {
+  position: absolute;
+  inset-block-end: calc(-1 * var(--mds-size-chart-label-height));
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  min-inline-size: 0;
+  text-align: center;
+}
+
+.mds-chart-bars-label-text {
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+}
+
+/* MANAGE 3.12: the incomplete legend — a stroked square 12 + 4 + the
+   caption; ONLY when an incomplete bar exists (ق2). */
+.mds-chart-bars-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin-block-start: var(--mds-size-chart-label-height);
+}
+
+.mds-chart-bars-legend-swatch {
+  inline-size: var(--mds-size-swatch);
+  block-size: var(--mds-size-swatch);
+  flex: none;
+  border: var(--mds-size-incomplete-stroke) solid var(--mds-color-brand-data);
+  border-radius: var(--mds-radius-2xs);
+  box-sizing: border-box;
+}
+
+.mds-chart-bars-legend-text {
+  color: var(--mds-color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-chart-bars-bar {
+    animation: none;
+  }
+}

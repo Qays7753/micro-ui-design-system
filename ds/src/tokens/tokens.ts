@@ -357,6 +357,8 @@ export const tokens = {
     "toast-tablet-max-width": 480,
     "chart-height": 160,
     "chart-label-height": 20,
+    "incomplete-stroke": 1.5,
+    swatch: 12,
     "bar-max-width": 24,
     "bar-width-ratio": 0.6,
     "sparkline-height": 24,

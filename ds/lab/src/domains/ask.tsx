@@ -47,7 +47,7 @@ function AskUserMessageGarden() {
         <AskUserMessage
           label="كم بعت أمس؟"
           state={failed ? 'error' : 'idle'}
-          onRetry={() => setFailed(false)}
+          onRetry={() => setFailed((f) => f)}
         />
       </div>
     </div>
@@ -70,7 +70,10 @@ function AskAnswerGarden() {
         <AskAnswer state="loading"><p>…</p></AskAnswer>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['ask.incomplete'].text}</span>
-        <AskAnswer state={mode} onRetry={() => setMode('idle')}>
+        {/* The retry demo rides the unit tests; the garden keeps the
+            pair mounted (the 4.11 lesson: a press must not unmount the
+            button under the scan). */}
+        <AskAnswer state={mode} onRetry={() => setMode((m) => m)}>
           <p>لم يكتمل.</p>
         </AskAnswer>
       </div>

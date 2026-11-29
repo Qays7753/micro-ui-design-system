@@ -1,0 +1,79 @@
+/*
+ * ChartStacked.css — BATCH2-SPECS §8.5. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* ONE bar, 24 high, r-sm; the parts share it with 4-wide surface gaps
+   (the flex gap IS the gap color: the bar's background shows through
+   as surface). */
+.mds-chart-stacked-bar {
+  display: flex;
+  gap: var(--mds-space-4);
+  block-size: var(--mds-space-24);
+  border-radius: var(--mds-radius-sm);
+  overflow: hidden;
+  background-color: var(--mds-color-surface);
+}
+
+.mds-chart-stacked-part {
+  block-size: 100%;
+  min-inline-size: 0;
+  animation: mds-chart-stacked-in var(--mds-motion-fade-ms) linear both 1;
+}
+
+/* The colors by rank (§8.5): 1 brand-anchor, 2 chart-series, 3
+   border-field, 4 («غير ذلك») track. */
+.mds-chart-stacked-part--1 { background-color: var(--mds-color-brand-anchor); }
+.mds-chart-stacked-part--2 { background-color: var(--mds-role-chart-series); }
+.mds-chart-stacked-part--3 { background-color: var(--mds-color-border-field); }
+.mds-chart-stacked-part--4 { background-color: var(--mds-color-track); }
+
+@keyframes mds-chart-stacked-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* The legend: a row per part — the 12 swatch (r-2xs) in its color, the
+   name, the value + percent at the end. */
+.mds-chart-stacked-legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-12);
+}
+
+.mds-chart-stacked-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-inline-size: 0;
+}
+
+.mds-chart-stacked-swatch {
+  inline-size: var(--mds-size-swatch);
+  block-size: var(--mds-size-swatch);
+  flex: none;
+  border-radius: var(--mds-radius-2xs);
+}
+
+.mds-chart-stacked-swatch--1 { background-color: var(--mds-color-brand-anchor); }
+.mds-chart-stacked-swatch--2 { background-color: var(--mds-role-chart-series); }
+.mds-chart-stacked-swatch--3 { background-color: var(--mds-color-border-field); }
+.mds-chart-stacked-swatch--4 { background-color: var(--mds-color-track); }
+
+.mds-chart-stacked-name {
+  color: var(--mds-color-text-primary);
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.mds-chart-stacked-value {
+  color: var(--mds-color-text-primary);
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-chart-stacked-part {
+    animation: none;
+  }
+}

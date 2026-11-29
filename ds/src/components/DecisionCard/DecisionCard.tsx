@@ -30,6 +30,7 @@ export function DecisionCard({
   preview,
   state = 'idle',
   onDismiss,
+  onRetry,
   onChange,
   className,
   id,
@@ -109,7 +110,10 @@ export function DecisionCard({
               loading={state === 'sending'}
               describedBy={allChecked ? undefined : reasonId}
               caption={t('review.reject')}
-              onRetry={() => setMode('reject')}
+              onRetry={() => {
+                onRetry?.();
+                setMode('reject');
+              }}
             />
           </div>
         ) : (

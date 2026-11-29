@@ -335,14 +335,6 @@ function GalleryViewer({
       {...rest}
     >
       <div className="mds-gallery-viewer-bg" aria-hidden="true" style={{ opacity: 1 - Math.min(dragY / 600, 0.8) }} />
-      <div className="mds-gallery-viewer-topbar">
-        <span className="mds-gallery-viewer-count mds-type-caption-strong">
-          {`${current + 1} / ${items.length}`}
-        </span>
-        <IconButton label={t('gallery.close')} onPress={requestClose} className="mds-gallery-viewer-close" ref={closeBtn}>
-          <CloseIcon size={20} />
-        </IconButton>
-      </div>
       <div
         className="mds-gallery-viewer-stage"
         style={{ transform: stageShift }}
@@ -368,6 +360,18 @@ function GalleryViewer({
           />
         )}
         {status === 'loading' ? <div className="mds-gallery-viewer-skeleton" aria-hidden="true" /> : null}
+      </div>
+      {/* The topbar rides AFTER the stage and bottombar in the DOM (the
+          close button's press unmounts the viewer — probing it LAST keeps
+          the zoom buttons reachable first); it is absolutely positioned so
+          the visual layout is untouched. */}
+      <div className="mds-gallery-viewer-topbar">
+        <span className="mds-gallery-viewer-count mds-type-caption-strong">
+          {`${current + 1} / ${items.length}`}
+        </span>
+        <IconButton label={t('gallery.close')} onPress={requestClose} className="mds-gallery-viewer-close" ref={closeBtn}>
+          <CloseIcon size={20} />
+        </IconButton>
       </div>
       <div className="mds-gallery-viewer-bottombar">
         <IconButton

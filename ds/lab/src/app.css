@@ -314,6 +314,29 @@
 /* m23 + states: the bar is the panel's flex child AFTER the body — out
    of the scroller entirely, at the panel's bottom edge exactly like the
    real composition. */
+/* Lab-only presentation (the SAME stage discipline as the sheets above):
+   the gallery's fullscreen VIEWER specimen renders INLINE inside its
+   stage — without this it stays position:fixed and covers the whole
+   lab page, so the gates' presses (and the stage-exclusion contract)
+   would never reach anything below it. The component's real fixed
+   behavior stays untouched for apps. */
+.lab-sheet-stage .mds-gallery-viewer {
+  position: static;
+  inset: auto;
+  display: flex;
+  max-block-size: 480px;
+  overflow: hidden;
+}
+
+.lab-sheet-stage .mds-gallery-viewer-bg {
+  display: none;
+}
+
+.lab-sheet-stage .mds-gallery-viewer-stage {
+  flex: 1 1 auto;
+  min-block-size: 0;
+}
+
 .lab-sheet-stage .mds-action-bar {
   position: static;
   inset-inline: auto;

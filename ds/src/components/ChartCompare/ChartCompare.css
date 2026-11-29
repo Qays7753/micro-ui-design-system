@@ -1,0 +1,132 @@
+/*
+ * ChartCompare.css — BATCH2-SPECS §8.7. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-chart-compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+/* The legend FIRST: two rows above the chart (§8.7). */
+.mds-chart-compare-legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+}
+
+.mds-chart-compare-legend-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+
+.mds-chart-compare-swatch {
+  inline-size: var(--mds-size-swatch);
+  block-size: var(--mds-size-swatch);
+  flex: none;
+  border-radius: var(--mds-radius-2xs);
+}
+
+.mds-chart-compare-swatch--current {
+  background-color: var(--mds-role-chart-series);
+}
+
+.mds-chart-compare-swatch--previous {
+  background-color: var(--mds-color-track);
+  border: var(--mds-border-hairline) solid var(--mds-color-border-field);
+  box-sizing: border-box;
+}
+
+.mds-chart-compare-legend-text {
+  color: var(--mds-color-text-secondary);
+}
+
+/* The plot: the chart's height; the slots share it. */
+.mds-chart-compare-plot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  block-size: var(--mds-size-chart-height);
+  touch-action: none;
+  margin-block-start: var(--mds-space-16);
+}
+
+.mds-chart-compare-slot {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The pair: the two bars side by side, anchored at the bottom. */
+.mds-chart-compare-pair {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--mds-space-4);
+  block-size: 100%;
+}
+
+.mds-chart-compare-bar {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  border-radius: var(--mds-radius-2xs) var(--mds-radius-2xs) 0 0;
+  animation: mds-chart-compare-grow var(--mds-motion-growth-ms) var(--mds-motion-growth-ease) both 1;
+  transform-origin: bottom;
+}
+
+/* The current: chart-series; the LATEST slot chart-highlight. */
+.mds-chart-compare-bar--current {
+  background-color: var(--mds-role-chart-series);
+}
+
+.mds-chart-compare-bar--latest {
+  background-color: var(--mds-role-chart-highlight);
+}
+
+/* The previous: track with the hairline border-field border. */
+.mds-chart-compare-bar--previous {
+  background-color: var(--mds-color-track);
+  border: var(--mds-border-hairline) solid var(--mds-color-border-field);
+  box-sizing: border-box;
+}
+
+.mds-chart-compare-bar--scrub {
+  background-color: var(--mds-role-chart-scrub);
+}
+
+@keyframes mds-chart-compare-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.mds-chart-compare-badge {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+}
+
+.mds-chart-compare-label {
+  position: absolute;
+  inset-block-end: calc(-1 * var(--mds-size-chart-label-height));
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.mds-chart-compare-label-text {
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-chart-compare-bar {
+    animation: none;
+  }
+}

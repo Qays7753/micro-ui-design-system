@@ -1,0 +1,181 @@
+/**
+ * charts.tsx — the B7 charts wing of the domains lab (plan B). Every
+ * example owns real state (the scrub demos through the gates; the
+ * presses toggle real state). Sections: the six chart components +
+ * the charts compose page (§8.8).
+ *
+ * The «جدول» toggle of §8.0 needs DataTable (an agent-1 phase-4
+ * piece) — «يُكمَّل بعد الدمج» (REPORT-B). Disclosure (§8.8's
+ * «توزيع الخارج») is likewise absent: the stacked chart rides a
+ * plain Surface in the compose.
+ */
+import {
+  AskAnswer, ChartBars, ChartCard, ChartCompare, ChartLine, ChartRanked, ChartStacked,
+  ContextBar, HeroSurface, Metric, Money, NotificationsButton, ProjectSwitcher, Surface, Tile,
+  ar, t,
+} from '@micro/ds';
+import type { DomainSection } from './index';
+
+const DAYS = [
+  { label: '23/11', value: 120 },
+  { label: '24/11', value: 200 },
+  { label: '25/11', value: 90 },
+  { label: '26/11', value: 310 },
+  { label: '27/11', value: 260 },
+  { label: '28/11', value: 180 },
+  { label: '29/11', value: 240 },
+];
+
+const NET_WEEKS = [
+  { label: 'أ 20', value: 40 },
+  { label: 'أ 21', value: 85 },
+  { label: 'أ 22', value: -35 },
+  { label: 'أ 23', value: 60 },
+  { label: 'أ 24', value: 95 },
+  { label: 'أ 25', value: 70 },
+];
+
+const INCOMPLETE_DAYS = [
+  { label: '23/11', value: 120 },
+  { label: '24/11', value: 200 },
+  { label: '25/11', value: 90, incomplete: true },
+  { label: '26/11', value: 310 },
+  { label: '27/11', value: 260 },
+  { label: '28/11', value: 180 },
+  { label: '29/11', value: 240 },
+];
+
+const TOP5 = [
+  { label: 'مخبز الأصيل للجملة', value: 1840 },
+  { label: 'مؤسسة الخطيب للأقمشة', value: 1220 },
+  { label: 'مطعم الديوان', value: 860 },
+  { label: 'صيدلية النهر', value: 540 },
+  { label: 'مكتبة الياسمين', value: 300 },
+];
+
+const YEAR = Array.from({ length: 12 }, (_, i) => ({
+  label: `${11 - i + 1}/202${6 - Math.floor(i / 12)}`.replace('/2026', '/2026'),
+  value: 900 + i * 120 + (i % 3) * 40,
+}));
+
+const MONTH_OUT = [
+  { label: 'مواد', value: 180, percent: 60 },
+  { label: 'توصيل', value: 75, percent: 25 },
+  { label: 'غير ذلك', value: 45, percent: 15 },
+];
+
+const TWO_WEEKS = [
+  { label: 'أحد', value: 120, previous: 90 },
+  { label: 'اثنين', value: 200, previous: 180 },
+  { label: 'ثلاثاء', value: 90, previous: 110 },
+  { label: 'أربعاء', value: 310, previous: 260 },
+  { label: 'خميس', value: 260, previous: 240 },
+  { label: 'جمعة', value: 180, previous: 160 },
+  { label: 'سبت', value: 240, previous: 210 },
+];
+
+function ChartBarsGarden() {
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <ChartCard label="مبيعات الأسبوع: 1,400 د، أعلى يوم الخميس" caption="مبيعات الأسبوع" onPress={() => {}}>
+          <ChartBars items={DAYS} />
+        </ChartCard>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['lab.h.chartNegative'].text}</span>
+        <ChartCard label="صافي 6 أسابيع: أسبوع خاسر واحد" caption="صافي الأسابيع" onPress={() => {}}>
+          <ChartBars items={NET_WEEKS} />
+        </ChartCard>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['chart.incomplete'].text}</span>
+        <ChartCard label="مبيعات الأسبوع (بيانات 25/11 غير مكتملة)" caption="مبيعات الأسبوع" onPress={() => {}}>
+          <ChartBars items={INCOMPLETE_DAYS} />
+        </ChartCard>
+      </div>
+    </div>
+  );
+}
+
+function ChartRankedGarden() {
+  return (
+    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+      <ChartCard label="أعلى 5 عملاء بالقيمة هذا الشهر" caption="أعلى العملاء" onPress={() => {}}>
+        <ChartRanked items={TOP5} onPress={() => {}} />
+      </ChartCard>
+    </div>
+  );
+}
+
+function ChartLineGarden() {
+  return (
+    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+      <ChartCard label="حركة سنة: من 900 د إلى أعلى، صاعدة غالبًا" caption="حركة السنة" onPress={() => {}}>
+        <ChartLine items={YEAR} />
+      </ChartCard>
+    </div>
+  );
+}
+
+function ChartStackedGarden() {
+  return (
+    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+      <ChartCard label="خارج الشهر: المواد 60% والتوصيل 25%" caption="توزيع الخارج" onPress={() => {}}>
+        <ChartStacked items={MONTH_OUT} />
+      </ChartCard>
+    </div>
+  );
+}
+
+function ChartCompareGarden() {
+  return (
+    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+      <ChartCard label="هذا الأسبوع أعلى من الماضي في 6 من 7 أيام" caption="مقارنة الأسبوعين" onPress={() => {}}>
+        <ChartCompare items={TWO_WEEKS} />
+      </ChartCard>
+    </div>
+  );
+}
+
+function ChartsCompose() {
+  // 8.8: finance (bars under HeroSurface, the stacked in a Surface —
+  // Disclosure «يُكمَّل بعد الدمج»), the Tile's own sparkline, and the
+  // Ask answer hosting a chart. Frozen like every compose page.
+  return (
+    <div className="lab-compose-screen" data-ds-check="charts-compose">
+      <ContextBar
+        label={t('sr.switchProject')}
+        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => {}} />}
+        trailing={<NotificationsButton value={3} onPress={() => {}} />}
+      />
+      <HeroSurface
+        label="الإجمالي"
+        value="1,280"
+        trailing="د"
+        direction={<span className="mds-type-caption-strong">+18%</span>}
+      />
+      <ChartCard label="مبيعات الأسبوع تحت البطل" caption="مبيعات الأسبوع">
+        <ChartBars items={DAYS} />
+      </ChartCard>
+      <Surface label="توزيع الخارج">
+        <ChartStacked items={MONTH_OUT} />
+      </Surface>
+      <Tile label="صافي اليوم" value={<Money value={240} size="lg" />} trailing="آخر قيمة" />
+      <AskAnswer>
+        <p>مبيعاتك هذا الأسبوع أعلى من الأسبوع الماضي.</p>
+        <ChartCard label="مقارنة الأسبوعين داخل الجواب">
+          <ChartCompare items={TWO_WEEKS} />
+        </ChartCard>
+      </AskAnswer>
+      <Metric label="مبيعات الأسبوع" value="1,280" trailing="د" />
+    </div>
+  );
+}
+
+export const chartSections: DomainSection[] = [
+  { id: 'chart-bars', name: t('lab.h.chartBars'), content: <ChartBarsGarden /> },
+  { id: 'chart-ranked', name: t('lab.h.chartRanked'), content: <ChartRankedGarden /> },
+  { id: 'chart-line', name: t('lab.h.chartLine'), content: <ChartLineGarden /> },
+  { id: 'chart-stacked', name: t('lab.h.chartStacked'), content: <ChartStackedGarden /> },
+  { id: 'chart-compare', name: t('lab.h.chartCompare'), content: <ChartCompareGarden /> },
+  { id: 'charts-compose', name: t('lab.h.chartsCompose'), content: <ChartsCompose /> },
+];

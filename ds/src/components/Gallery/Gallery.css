@@ -148,6 +148,10 @@
 /* The top bar: safe-area top padding, context-bar height, the counter
    at the start, the close button at the end. */
 .mds-gallery-viewer-topbar {
+  /* DOM order puts this bar after the stage/bottombar (the close button's
+     press unmounts the viewer — probing it LAST); order restores the
+     visual place at the top. */
+  order: -1;
   display: flex;
   align-items: center;
   justify-content: space-between;

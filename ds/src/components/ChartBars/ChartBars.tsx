@@ -1,0 +1,162 @@
+/**
+ * ChartBars — the vertical bars chart (BATCH2-SPECS §8.1 + §8.2 +
+ * MANAGE 3.12).
+ *
+ * - 2–12 slots (the slot = 288 ÷ count at 320; flex proportions in
+ *   CSS); the bar's height is its share of the range — geometry from
+ *   the values, like the sparkline's path (never a displayed number).
+ * - Negative values (§8.2): the zero line rides its real position, the
+ *   negative bar draws BELOW it in status-problem-fg with its far-end
+ *   rounded, and its written value under the bar with «−». The LATEST
+ *   bar carries chart-highlight-negative; no brand-signal anywhere
+ *   (ق1 of 8.2).
+ * - MANAGE 3.12: an incomplete bar has NO fill, an outline alone
+ *   (size.incomplete-stroke, brand-data) with the usual radii; the
+ *   legend (the stroked square + «بيانات غير مكتملة») shows ONLY when
+ *   an incomplete bar exists (ق2). Its screen reader reads «<الفترة>،
+ *   <القيمة>، بيانات غير مكتملة».
+ * - The touch scrub (23.13 / §8.0): a drag on the plot highlights the
+ *   bar under the finger (chart-scrub) with the value badge above it;
+ *   the release restores. The first appearance rides motion.growth
+ *   staggered once; updates after it are motion.fade (ق-ر4: no growth
+ *   replay on data change — no remount, CSS runs the growth once).
+ * - Screen reader: role="img" — its label arrives from the app through
+ *   aria-label (the summary sentence, §8.0 item قارئ الشاشة).
+ */
+import { useLayoutEffect, useRef, useState } from 'react';
+import { t } from '../../i18n/ar';
+import { Money } from '../Money/index';
+import type { ChartBarItem, ChartBarsProps } from './ChartBars.types';
+import './ChartBars.css';
+
+/** The slot's share of the plot height, as a percentage string. */
+function barHeight(value: number, min: number, max: number): string {
+  const span = Math.max(max - min, 1);
+  const h = Math.abs(value) / span;
+  return `${(h * 100).toFixed(2)}%`;
+}
+
+export function ChartBars({
+  items,
+  hidden = false,
+  className,
+  id,
+  style,
+  ref,
+  ...rest
+}: ChartBarsProps) {
+  const plot = useRef<HTMLDivElement>(null);
+  const [scrub, setScrub] = useState<number | null>(null);
+  const [labelMode, setLabelMode] = useState<'all' | 'ends'>('all');
+
+  const values = items.map((d) => d.value);
+  const min = Math.min(0, ...values);
+  const max = Math.max(0, ...values);
+  const span = Math.max(max - min, 1);
+  // The zero line's real offset from the plot's top (§8.2).
+  const zeroOffset = min < 0 ? `${((max - 0) / span) * 100}%` : '100%';
+  const anyNegative = min < 0;
+  const latest = items.length - 1;
+  const anyIncomplete = items.some((d) => d.incomplete);
+
+  // 3.12: a week label too long for its slot — only the FIRST and LAST
+  // labels stay; the rest arrive at the touch (the scrub badge).
+  useLayoutEffect(() => {
+    const el = plot.current;
+    if (!el || items.length < 2) return;
+    const slots = el.querySelectorAll<HTMLElement>('.mds-chart-bars-label');
+    if (slots.length < 3) return;
+    const slot = slots[1];
+    const text = slot.querySelector<HTMLElement>('.mds-chart-bars-label-text');
+    if (slot && text && text.scrollWidth > slot.clientWidth + 1) {
+      setLabelMode('ends');
+    }
+  }, [items]);
+
+  const scrubFrom = (clientX: number) => {
+    const el = plot.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const ratio = (clientX - r.left) / r.width;
+    const idx = Math.min(items.length - 1, Math.max(0, Math.floor(ratio * items.length)));
+    setScrub(idx);
+  };
+
+  const srName = items
+    .map((d) =>
+      [d.label, String(d.value), d.incomplete ? t('chart.incompleteSr') : '']
+        .filter(Boolean)
+        .join(t('sr.listSeparator')),
+    )
+    .join(t('sr.listSeparator'));
+
+  return (
+    <div
+      ref={ref}
+      id={id}
+      style={style}
+      className={['mds-chart-bars', className].filter(Boolean).join(' ')}
+      role="img"
+      aria-label={srName}
+      data-ds-check="chart-bars"
+      {...rest}
+    >
+      <div
+        ref={plot}
+        className="mds-chart-bars-plot"
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture?.(e.pointerId);
+          scrubFrom(e.clientX);
+        }}
+        onPointerMove={(e) => {
+          if (scrub !== null) scrubFrom(e.clientX);
+        }}
+        onPointerUp={() => setScrub(null)}
+        onPointerCancel={() => setScrub(null)}
+      >
+        {anyNegative ? (
+          <span className="mds-chart-bars-zero" style={{ insetBlockStart: zeroOffset }} aria-hidden="true" />
+        ) : null}
+        {items.map((d: ChartBarItem, i) => (
+          <span key={d.label} className="mds-chart-bars-slot" data-ds-scrub={scrub === i || undefined}>
+            <span className="mds-chart-bars-barzone" style={{ insetBlockEnd: anyNegative ? zeroOffset : '0%' }}>
+              <span
+                className={[
+                  'mds-chart-bars-bar',
+                  d.value < 0 ? 'mds-chart-bars-bar--negative' : '',
+                  i === latest ? (anyNegative ? 'mds-chart-bars-bar--latest-negative' : 'mds-chart-bars-bar--latest') : '',
+                  d.incomplete ? 'mds-chart-bars-bar--incomplete' : '',
+                  scrub === i ? 'mds-chart-bars-bar--scrub' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                style={{ blockSize: barHeight(d.value, min, max) }}
+              />
+            </span>
+            {scrub === i && !hidden ? (
+              <span className="mds-chart-bars-badge">
+                <Money value={Math.abs(d.value)} flow={d.value < 0 ? 'out' : 'in'} size="md" />
+              </span>
+            ) : null}
+            {d.value < 0 && !hidden ? (
+              <span className="mds-chart-bars-negative-value mds-type-caption">
+                −{Math.abs(d.value)}
+              </span>
+            ) : null}
+            <span className="mds-chart-bars-label">
+              {labelMode === 'ends' && i !== 0 && i !== latest ? null : (
+                <span className="mds-chart-bars-label-text mds-type-caption">{d.label}</span>
+              )}
+            </span>
+          </span>
+        ))}
+      </div>
+      {anyIncomplete ? (
+        <span className="mds-chart-bars-legend">
+          <span className="mds-chart-bars-legend-swatch" aria-hidden="true" />
+          <span className="mds-chart-bars-legend-text mds-type-caption">{t('chart.incomplete')}</span>
+        </span>
+      ) : null}
+    </div>
+  );
+}
