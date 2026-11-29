@@ -15,7 +15,11 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  block-size: var(--mds-size-chart-height);
+  /* m21: the plot owns its labels' height — they sit INSIDE its box
+     (never below it into the next section's space). */
+  block-size: calc(var(--mds-size-chart-height) - var(--mds-size-chart-label-height));
+  padding-block-end: var(--mds-size-chart-label-height);
+  box-sizing: content-box;
   min-inline-size: 0;
   touch-action: none;
 }
@@ -111,10 +115,11 @@
   z-index: 1;
 }
 
-/* §8.2: the negative's written value — under the bar with «−». */
+/* §8.2: the negative's written value — INSIDE the bar zone under the
+   zero line's bar (m21: never below the plot into the label row). */
 .mds-chart-bars-negative-value {
   position: absolute;
-  inset-block-end: 0;
+  inset-block-end: var(--mds-size-chart-label-height);
   inset-inline: 0;
   text-align: center;
   color: var(--mds-color-text-secondary);
@@ -132,7 +137,7 @@
    fit — the component measures and hides the middle). */
 .mds-chart-bars-label {
   position: absolute;
-  inset-block-end: calc(-1 * var(--mds-size-chart-label-height));
+  inset-block-end: 0;
   inset-inline: 0;
   display: flex;
   justify-content: center;

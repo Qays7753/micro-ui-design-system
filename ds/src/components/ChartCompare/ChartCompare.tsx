@@ -95,11 +95,11 @@ export function ChartCompare({
                 ]
                   .filter(Boolean)
                   .join(' ')}
-                style={{ blockSize: `${((d.value / max) * 100).toFixed(2)}%` }}
+                style={{ transform: `scaleY(${(d.value / max).toFixed(3)})` }}
               />
               <span
                 className="mds-chart-compare-bar mds-chart-compare-bar--previous"
-                style={{ blockSize: `${((d.previous / max) * 100).toFixed(2)}%` }}
+                style={{ transform: `scaleY(${(d.previous / max).toFixed(3)})` }}
               />
             </span>
             {scrub === i && !hidden ? (

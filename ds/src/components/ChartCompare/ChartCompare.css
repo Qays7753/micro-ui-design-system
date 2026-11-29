@@ -51,7 +51,10 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  block-size: var(--mds-size-chart-height);
+  /* m21: the plot owns its labels' height like the bars chart. */
+  block-size: calc(var(--mds-size-chart-height) - var(--mds-size-chart-label-height));
+  padding-block-end: var(--mds-size-chart-label-height);
+  box-sizing: content-box;
   touch-action: none;
   margin-block-start: var(--mds-space-16);
 }
@@ -67,6 +70,7 @@
 
 /* The pair: the two bars side by side, anchored at the bottom. */
 .mds-chart-compare-pair {
+  position: relative;
   display: flex;
   align-items: flex-end;
   gap: var(--mds-space-4);
@@ -80,12 +84,16 @@
 .mds-chart-compare-bar {
   flex: 1 1 0;
   min-inline-size: 0;
+  /* m24: EQUAL box heights on the one baseline row — the DATA rides
+     scaleY (the growth animation's own mechanism), so the boxes never
+     differ; the drawing keeps its proportions. */
+  block-size: 100%;
   border-radius: var(--mds-radius-2xs) var(--mds-radius-2xs) 0 0;
-  animation: mds-chart-compare-grow var(--mds-motion-growth-ms) var(--mds-motion-growth-ease) both 1;
   transform-origin: bottom;
 }
 
-/* The current: chart-series; the LATEST slot chart-highlight. */
+/* The current: chart-series; the LATEST slot chart-highlight. The two
+   absolute bars split the pair's width (m24's one baseline). */
 .mds-chart-compare-bar--current {
   background-color: var(--mds-role-chart-series);
 }
@@ -121,7 +129,7 @@
 
 .mds-chart-compare-label {
   position: absolute;
-  inset-block-end: calc(-1 * var(--mds-size-chart-label-height));
+  inset-block-end: 0;
   inset-inline: 0;
   display: flex;
   justify-content: center;
