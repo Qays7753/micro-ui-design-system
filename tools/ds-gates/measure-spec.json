@@ -219,6 +219,13 @@
       "_note": "§1.11-2: the square tile side = (container 328 − 16 gaps) ÷ 3 = 104 (م-ر2), measured at the catalog's 328 container"
     },
     {
+      "id": "slide-to-confirm",
+      "height": {
+        "token": "size.touch-driver"
+      },
+      "_note": "§1.13-2: the track's height is the driver touch size (the handle circle rides the same 56 inside it)"
+    },
+    {
       "id": "hero",
       "height": {
         "px": 192
