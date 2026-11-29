@@ -29,26 +29,22 @@ import { swipeTransitionStyle, useSwipeAction } from '../../motion/useSwipeActio
 import { focusNextInList } from '../../motion/focusNext';
 import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import { useToastExit } from '../../motion/toastMotion';
-import { SIM_TODAY, WEEK_START, WEEK_END } from '../../data';
+import { SIM_TODAY, WEEK_START, WEEK_END, orderStatusOf } from '../../data';
 import { dateDisplay, time12 } from '../../format';
 import type { Order, OrderStatus } from '../../data/types';
 
-/** The order-status badge words (§2.2.1). */
+/** The order-status badge words — مانج's five (§4.1) حرفيًا؛ د3: التمييز
+ *  بالنغمة والأيقونة والمكان والعمر. */
 const STATUS: Record<OrderStatus, { tone: 'neutral' | 'info' | 'waiting' | 'done' | 'problem'; label: string }> = {
-  draft: { tone: 'neutral', label: 'مسودة' },
-  tentative: { tone: 'info', label: 'اتفاق مبدئي' },
-  confirmed: { tone: 'info', label: 'مؤكد' },
-  inProgress: { tone: 'info', label: 'قيد التنفيذ' },
-  ready: { tone: 'waiting', label: 'جاهز' },
-  delivered: { tone: 'done', label: 'تم التسليم' },
-  settled: { tone: 'done', label: 'تمت التسوية' },
-  postponed: { tone: 'neutral', label: 'مؤجل' },
+  scheduled: { tone: 'info', label: 'مجدول' },
+  overdue: { tone: 'problem', label: 'متأخر' },
+  deliveredUnpaid: { tone: 'waiting', label: 'مُسلّم – بانتظار الدفع' },
+  completed: { tone: 'done', label: 'مكتمل' },
   cancelled: { tone: 'neutral', label: 'ملغى' },
-  needsReview: { tone: 'problem', label: 'يحتاج مراجعة' },
 };
 
-/** «يحتاجك» order: يحتاج مراجعة ← جاهز ← تم التسليم ← مسودة (§2.2.1). */
-const NEEDS_ORDER: readonly OrderStatus[] = ['needsReview', 'ready', 'delivered', 'draft'];
+/** «يحتاجك» order: يحتاج مراجعة ← بانتظار التحصيل ← بيانات غير مكتملة. */
+const NEEDS_ORDER = (o: Order): boolean => Boolean(o.needsReview) || orderStatusOf(o) === 'deliveredUnpaid' || (o.missing?.length ?? 0) > 0;
 
 const LIST_FILTERS: readonly ChipOption[] = [
   { value: 'all', label: 'الكل' },
@@ -63,12 +59,13 @@ const SEGMENTS: readonly SegmentOption[] = [
 ];
 
 function statusOf(o: Order) {
-  return STATUS[o.status];
+  return STATUS[orderStatusOf(o)];
 }
 
-/** «الجارية» statuses (§2.2.1's screen groups). */
-const RUNNING: readonly OrderStatus[] = ['tentative', 'confirmed', 'inProgress', 'postponed'];
-const LOG: readonly OrderStatus[] = ['settled', 'cancelled'];
+/** «الجارية» بمانج: كل ما لم يُسلّم ولم يُلغ (مجدول ومتأخر)، والسجل
+ *  مكتمل وملغى (§4.1). */
+const RUNNING: readonly OrderStatus[] = ['scheduled'];
+const LOG: readonly OrderStatus[] = ['completed', 'cancelled'];
 
 export function OrdersScreen() {
   const state = useSim();
@@ -89,11 +86,10 @@ export function OrdersScreen() {
 
   const orders = projectView(state).orders;
 
-  const needsList = NEEDS_ORDER.flatMap((status) =>
-    orders
-      .filter((o) => o.status === status)
-      .sort((a, b) => (a.dueDate ?? '9999').localeCompare(b.dueDate ?? '9999')),
-  ).slice(0, 3);
+  const needsList = orders
+    .filter(NEEDS_ORDER)
+    .sort((a, b) => (a.dueDate ?? '9999').localeCompare(b.dueDate ?? '9999'))
+    .slice(0, 3);
   const running = orders
     .filter((o) => RUNNING.includes(o.status))
     .sort((a, b) => (a.dueDate ?? '9999').localeCompare(b.dueDate ?? '9999'));

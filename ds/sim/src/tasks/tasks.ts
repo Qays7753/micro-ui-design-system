@@ -27,14 +27,14 @@ export interface TaskDef {
   condition: (state: SimState) => boolean;
 }
 
-const isIn = (s: SimState, o: { customer: string; price: number | null; dueDate: string | null; time: string | null; status: string }): boolean =>
+const isIn = (s: SimState, o: { customer: string; price: number | null; dueDate: string | null; time: string | null }): boolean =>
   s.orders.some(
     (x) =>
       x.customer === o.customer &&
       x.price === o.price &&
       x.dueDate === o.dueDate &&
       x.time === o.time &&
-      (x.status === o.status) &&
+      x.status === 'scheduled' && // أ2: كل طلب جديد يبدأ «مجدول»
       Number.parseInt(x.id, 10) > 1210,
   );
 
@@ -42,12 +42,12 @@ export const TASKS: readonly TaskDef[] = [
   {
     id: 'ر2.1',
     role: 'owner',
-    sentence: 'سجّل بيعاً بـ145.750 د دخل الحساب البنكي من سلمى الحوراني',
+    sentence: 'سجّل دفعة مقدمة بـ145.750 د دخلت حساب من سلمى الحوراني',
     startScreen: 'finance',
     steps: [
       '«سجّل حركة» ← «داخل»',
       'اكتب 145.750',
-      'الصندوق: الحساب البنكي',
+      'الصندوق: حساب',
       'ابحث «سلمى» واختر الصف',
       '«اليوم» ← «احفظ الحركة»',
     ],
@@ -59,36 +59,36 @@ export const TASKS: readonly TaskDef[] = [
     ],
     condition: (s) =>
       s.movements.some(
-        (m) => m.saved && m.type === 'in' && m.fund === 'bank' && m.amount === 145_750 && m.party === 'سلمى الحوراني' && m.date === '2026-11-27',
+        (m) => m.saved && m.type === 'in' && m.fund === 'account' && m.amount === 145_750 && m.party === 'سلمى الحوراني' && m.date === '2026-11-27',
       ),
   },
   {
     id: 'ر2.2',
     role: 'owner',
-    sentence: 'حوّل 45 د من درج الكاش إلى الحساب البنكي',
+    sentence: 'حوّل 45 د من نقد إلى حساب',
     startScreen: 'finance',
     steps: [
       '«سجّل حركة» ← «تحويل»',
-      'من: درج الكاش ← إلى: الحساب البنكي',
+      'من: نقد ← إلى: حساب',
       'اكتب 45 ← «احفظ الحركة»',
     ],
     expectedErrors: ['اختيار الصندوق نفسه مرتين: غير ممكن'],
     condition: (s) =>
-      s.movements.some((m) => m.saved && m.type === 'transfer' && m.from === 'cash' && m.to === 'bank' && m.amount === 45_000 && m.date === '2026-11-27'),
+      s.movements.some((m) => m.saved && m.type === 'transfer' && m.from === 'cash' && m.to === 'account' && m.amount === 45_000 && m.date === '2026-11-27'),
   },
   {
     id: 'ر2.3',
     role: 'owner',
-    sentence: 'سجّل دفعة 35 د من دين سلمى الحوراني',
+    sentence: 'حصّل 35 د من مستحق سلمى الحوراني',
     startScreen: 'finance',
-    steps: ['«الديون» ← بطاقة سلمى ← «سجّل دفعة»', '35 من درج الكاش ← «احفظ الدفعة»'],
+    steps: ['«المستحقات والالتزامات» ← بطاقة سلمى ← «تحصيل»', '35 من نقد ← «تحصيل»'],
     expectedErrors: ['مبلغ أكبر من المتبقي: «اكتب مبلغاً حتى 45 د»'],
     condition: (s) => s.debts.find((d) => d.id === 'د1')?.remaining === 10_000,
   },
   {
     id: 'ر2.4',
     role: 'owner',
-    sentence: 'أخفِ المبالغ قبل أن يرى الزبون الشاشة',
+    sentence: 'أخفِ المبالغ قبل أن يراها العميل',
     startScreen: 'finance',
     steps: ['HeroSurface ← زر الإخفاء'],
     condition: (s) => s.amountsHidden === true,
@@ -106,10 +106,9 @@ export const TASKS: readonly TaskDef[] = [
       'الوقت: «م» + «4» + «00» ← «اعتمد الوقت»',
       '«احفظ الطلب»',
     ],
-    expectedErrors: ['الحفظ بلا سعر: يُحفظ «مسودة» ويظهر في «يحتاجك» بالخطوة «أكمل السعر»'],
+    expectedErrors: ['الحفظ بلا سعر: يُحفظ ببيانات غير مكتملة ويظهر في «يحتاجك» بالخطوة «أكمل السعر»'],
     condition: (s) =>
-      isIn(s, { customer: 'سلمى الحوراني', price: 45_000, dueDate: '2026-11-28', time: '16:00', status: 'confirmed' }) ||
-      isIn(s, { customer: 'سلمى الحوراني', price: 45_000, dueDate: '2026-11-28', time: '16:00', status: 'tentative' }),
+      isIn(s, { customer: 'سلمى الحوراني', price: 45_000, dueDate: '2026-11-28', time: '16:00' }),
   },
   {
     id: 'ر3.2',
@@ -125,9 +124,9 @@ export const TASKS: readonly TaskDef[] = [
     role: 'owner',
     sentence: 'سلّم طلب 1175',
     startScreen: 'today',
-    steps: ['بطاقة 1175 (بلا زر)', 'الورقة ← «سجّل التسليم»'],
+    steps: ['بطاقة 1175 (بلا زر)', 'الورقة ← «تم التسليم»'],
     expectedErrors: ['ضغطتان سريعتان: تُسجَّل مرة واحدة'],
-    condition: (s) => s.orders.find((o) => o.id === '1175')?.status === 'delivered',
+    condition: (s) => s.orders.find((o) => o.id === '1175')?.status === 'deliveredUnpaid',
   },
   {
     id: 'ر4.1',

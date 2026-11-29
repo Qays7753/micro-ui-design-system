@@ -82,23 +82,23 @@ describe('SA4 · س1: كم دخل هذا الأسبوع؟', () => {
 });
 
 describe('SA4 · س2: كم في الصناديق الآن؟', () => {
-  it('answers 595.500 with the wallet-negative sentence and the three funds', () => {
+  it('answers 595.500 with the two boxes نقد and حساب', () => {
     const r = askOwner(S(), 'كم في الصناديق الآن؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(amountsOf(r.parts)).toEqual([595_500, 595_500, 271_250, 327_250, -3_000]);
+    expect(amountsOf(r.parts)).toEqual([595_500, 595_500, 271_250, 324_250]);
     const words = wordParts(r.parts).join(' ');
-    expect(words).toContain('المحفظة رصيدها سالب');
+    expect(words).toContain('في الصناديق');
   });
 });
 
 describe('SA4 · س3: مين عليه دين لي؟', () => {
-  it('answers 57.500 from two customers, Abu Mohammad overdue, navigates د2', () => {
+  it('answers 82.500 من 3 عملاء، أبو محمد متأخر، والجواب يتجول إلى د2', () => {
     const r = askOwner(S(), 'مين عليه دين لي؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(amountsOf(r.parts)).toEqual([57_500, 45_000, 12_500]);
-    expect(wordParts(r.parts).join(' ')).toContain('دين أبو محمد (بقالة النور) متأخر');
+    expect(amountsOf(r.parts)).toEqual([82_500, 45_000, 12_500, 25_000]);
+    expect(wordParts(r.parts).join(' ')).toContain('مستحق أبو محمد (بقالة النور) متأخر');
     expect(r.parts.find((p) => p.kind === 'nav')).toMatchObject({ kind: 'nav', target: 'د2' });
   });
 });
@@ -129,13 +129,13 @@ describe('SA4 · س5: وين طلب 1175؟', () => {
     const r = askOwner(S(), 'وين طلب 1175؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(wordParts(r.parts).join(' ')).toContain('طلب 1175 جاهز، وتسليمه اليوم 4:00 م');
+    expect(wordParts(r.parts).join(' ')).toContain('طلب 1175 مجدول، وتسليمه اليوم 4:00 م');
     expect(r.parts.find((p) => p.kind === 'nav')).toMatchObject({ target: '1175' });
   });
-  it('after delivering, the answer recomputes to تم التسليم', () => {
+  it('after delivering, the answer recomputes to مُسلّم – بانتظار الدفع', () => {
     const delivered = reducer(S(), { type: 'order/deliver', id: '1175' });
     const r = askOwner(delivered, 'وين طلب 1175؟');
-    expect((r as { parts: AskPart[] }).parts && wordParts((r as { parts: AskPart[] }).parts).join(' ')).toContain('تم التسليم');
+    expect((r as { parts: AskPart[] }).parts && wordParts((r as { parts: AskPart[] }).parts).join(' ')).toContain('مُسلّم – بانتظار الدفع');
   });
 });
 
@@ -147,7 +147,7 @@ describe('SA4 · س6 / س7: the Ask drafts', () => {
       kind: 'draft',
       type: 'out',
       amount: 7_000,
-      fund: 'درج الكاش',
+      fund: 'نقد',
       note: 'طباعة ملصق أسعار',
     });
     expect(wordParts(r.parts).join(' ')).toContain('هذه مسودة. راجعها واحفظها');
@@ -261,17 +261,17 @@ describe('SA4 · every later answer computes from the NEW data', () => {
       input: { type: 'in', fund: 'cash', amount: 25_000, party: 'رنا العبادي', note: 'بيع' },
     });
     const s2 = askOwner(changed, 'كم في الصناديق الآن؟');
-    expect(amountsOf((s2 as { parts: AskPart[] }).parts)).toEqual([620_500, 620_500, 296_250, 327_250, -3_000]);
+    expect(amountsOf((s2 as { parts: AskPart[] }).parts)).toEqual([620_500, 620_500, 296_250, 324_250]);
     const s8 = askOwner(changed, 'مين أكثر عميل دفع هالشهر؟');
     expect(amountsOf((s8 as { parts: AskPart[] }).parts)).toEqual([655_000, 655_000, 655_000, 242_500, 180_750]);
     expect((s8 as { parts: AskPart[] }).parts.find((p) => p.kind === 'computed')).toMatchObject({
       source: 'ح1، ح7، ح10، ح16، ح22',
     });
   });
-  it('after paying 35 of د1, س3 recomputes to 22.500 from one customer', () => {
+  it('after paying 35 of د1, س3 recomputes to 47.500 من 3 عملاء', () => {
     const changed = reducer(S(), { type: 'debt/pay', debtId: 'د1', amount: 35_000, fund: 'cash' });
     const r = askOwner(changed, 'مين عليه دين لي؟');
-    expect(amountsOf((r as { parts: AskPart[] }).parts)).toEqual([22_500, 10_000, 12_500]);
+    expect(amountsOf((r as { parts: AskPart[] }).parts)).toEqual([47_500, 10_000, 12_500, 25_000]);
     expect((r as { parts: AskPart[] }).parts.find((p) => p.kind === 'nav')).toMatchObject({ target: 'د2' });
   });
 });

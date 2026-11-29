@@ -93,11 +93,11 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getAllByText(/يُركَّب لاحقًا/).length).toBeGreaterThanOrEqual(3);
     expect(screen.getByText(/ت1 · عرض سعر ساري 3 د/)).toBeTruthy();
     expect(screen.getByText(/طلب 1203/)).toBeTruthy();
-    expect(screen.getByText(/د2 · دين أبو محمد/)).toBeTruthy();
-    // The fourth need (the negative wallet) waits in the «الكل» sheet.
-    expect(screen.queryByText(/المحفظة · رصيده سالب/)).toBeNull();
+    expect(screen.getByText(/أبو محمد \(بقالة النور\): 12.500 د · منذ يومين/)).toBeTruthy();
+    // The fourth need (1190 ببيانات غير مكتملة) waits in the «الكل» sheet.
+    expect(screen.queryByText(/طلب 1190 · تعديل فستان/)).toBeNull();
     await press(screen.getByText('الكل'));
-    expect(screen.getByText(/المحفظة · رصيده سالب/)).toBeTruthy();
+    expect(screen.getByText(/طلب 1190 · تعديل فستان/)).toBeTruthy();
   });
 
   test('المالية: the hero with the live total and diff, the draft row, the markers at the batch-2 places', async () => {
@@ -112,7 +112,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // The draft row is a REAL ObjectRow (the map names it so).
     expect(screen.getByText('مسودة · طباعة ملصق أسعار')).toBeTruthy();
     // The batch-2 cards are markers, never substitutes.
-    expect(screen.getAllByText('يُركَّب لاحقًا: FundCard').length).toBe(3);
+    expect(screen.getAllByText('يُركَّب لاحقًا: FundCard').length).toBe(2); // أ4: صندوقان
     expect(screen.getAllByText('يُركَّب لاحقًا: DebtCard').length).toBeGreaterThanOrEqual(4);
     expect(screen.getAllByText(/يُركَّب لاحقًا: (MovementRow|TransferRow)/).length).toBe(5);
     // «الكل» (the movements section's link) opens the movements sub-screen.
@@ -129,7 +129,8 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('طلب جديد')).toBeTruthy();
     // «الجارية» rows are REAL ObjectRows with the live orders.
     expect(screen.getByText(/مرايل عمل × 6/)).toBeTruthy();
-    expect(screen.getByText('يحتاج مراجعة', { exact: false })).toBeTruthy();
+    // بطاقة يحتاجك لطلب 1203 تحمل حالته مانج «مجدول» (العلم ليس حالة).
+    expect(screen.getByText(/طلب 1203 · خالد الزعبي · بدلة كاملة — سواريه · مجدول/)).toBeTruthy();
     // The calendar behind the segment.
     await press(screen.getByText('التقويم'));
     await settleTransition();
@@ -187,37 +188,41 @@ describe('SA7أ — the owner screens (§5.1)', () => {
         <Probe />
       </SimProvider>,
     );
-    expect(screen.getByTestId('titles').textContent).toBe('طلب 1175|درج الكاش|د2 · أبو محمد (بقالة النور)|ت3 · إلى الزرقاء، حي معصوم');
+    expect(screen.getByTestId('titles').textContent).toBe('طلب 1175|نقد|د2 · أبو محمد (بقالة النور)|ت3 · إلى الزرقاء، حي معصوم');
   });
 
-  test('the needs-you selectors: the §5.1 fixed order from the live data', () => {
-    // The static trial data order: ت1 (quote), 1203 (needsReview), د2 (debt),
-    // wallet (negative), 1175 (ready), 1172 (delivered), ت3 (proposal), draft.
+  test('the needs-you selectors: the fixed order from the live data (كلمات مانج)', () => {
+    // The static trial data order: ت1 (quote), 1203 (needsReview flag), د2
+    // (overdue receivable), حساب سالب (synthetic), 1190 (incomplete),
+    // 1172 (deliveredUnpaid), ت3 (proposal), draft.
     const state = {
       deliveries: [
         { id: 'ت1', status: 'quoteArrived', quotes: [{ amount: 3000, state: 'valid', time: '10:40' }] },
         { id: 'ت3', status: 'failed', issueClosed: false },
       ],
       orders: [
-        { id: '1203', project: 'yasmine', status: 'needsReview', content: 'بدلة كاملة', customer: 'خالد الزعبي' },
-        { id: '1175', project: 'yasmine', status: 'ready', content: 'فستان سهرة', customer: 'سلمى الحوراني' },
-        { id: '1172', project: 'yasmine', status: 'delivered', content: 'عباءة مطرزة', customer: 'سلمى الحوراني' },
+        { id: '1203', project: 'yasmine', status: 'scheduled', needsReview: true, content: 'بدلة كاملة', customer: 'خالد الزعبي' },
+        { id: '1190', project: 'yasmine', status: 'scheduled', missing: ['السعر'], content: 'تعديل فستان', customer: 'سلمى الحوراني' },
+        { id: '1172', project: 'yasmine', status: 'deliveredUnpaid', content: 'عباءة مطرزة', customer: 'سلمى الحوراني' },
       ],
       debts: [
-        { id: 'د2', party: 'أبو محمد (بقالة النور)', side: 'forYou', overdue: true, settled: false },
-        { id: 'د1', party: 'سلمى الحوراني', side: 'forYou', overdue: false, settled: false },
+        { id: 'د2', party: 'أبو محمد (بقالة النور)', side: 'forYou', overdue: true, settled: false, remaining: 12500, since: '2026-11-25' },
+        { id: 'د1', party: 'سلمى الحوراني', side: 'forYou', overdue: false, settled: false, since: '2026-11-20' },
       ],
       movements: [
-        { id: 'ح1', saved: true, type: 'in', amount: 450000, fund: 'bank', party: 'رنا', note: 'طقم' },
-        { id: 'ح9', saved: true, type: 'out', amount: 23000, fund: 'wallet', party: null, note: 'توصيل' },
+        { id: 'ح1', saved: true, type: 'in', amount: 450000, fund: 'account', party: 'رنا', note: 'طقم' },
+        { id: 'ح9', saved: true, type: 'out', amount: 460000, fund: 'account', party: null, note: 'توصيل' },
         { id: 'draft-1', saved: false, type: 'out', amount: 7000, fund: 'cash', party: null, note: 'طباعة' },
       ],
       listings: [],
     } as unknown as Parameters<typeof todayNeedsYouList>[0];
     const needs = todayNeedsYouList(state).map((n) => n.kind);
-    expect(needs).toEqual(['quote', 'needsReview', 'overdueDebt', 'negativeFund', 'ready', 'delivered', 'proposal', 'draft']);
+    expect(needs).toEqual(['quote', 'needsReview', 'overdueReceivable', 'negativeFund', 'incomplete', 'deliveredUnpaid', 'proposal', 'draft']);
+    // مانج P-10's س.overdue_receivable: «{name}: {amount} منذ {age}».
+    const line = todayNeedsYouList(state).find((n) => n.kind === 'overdueReceivable')!.line;
+    expect(line).toContain('أبو محمد (بقالة النور): 12.500 د · منذ يومين');
     const finance = financeNeedsYou(state).map((n) => n.kind);
-    expect(finance).toEqual(['draft', 'overdueDebt']);
+    expect(finance).toEqual(['draft', 'overdueReceivable']);
   });
 
   test('moneyText: the fils → Money-input string (the §5.2.3 reference values)', () => {

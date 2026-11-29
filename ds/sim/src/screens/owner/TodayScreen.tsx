@@ -40,10 +40,10 @@ function needsTarget(kind: ReturnType<typeof todayNeedsYouList>[number]['kind'],
     case 'proposal':
       return `object:${ref}`;
     case 'needsReview':
-    case 'ready':
-    case 'delivered':
+    case 'incomplete':
+    case 'deliveredUnpaid':
       return `object:${ref}`;
-    case 'overdueDebt':
+    case 'overdueReceivable':
       return `object:${ref}`;
     case 'negativeFund':
       return `object:${ref}`;

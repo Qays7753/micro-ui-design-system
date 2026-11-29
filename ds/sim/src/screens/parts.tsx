@@ -30,7 +30,7 @@ import {
   NavOrdersIcon,
   NavTodayIcon,
 } from '@micro/ds';
-import { PROJECTS, REEF, SIM_TODAY, FUNDS, fundBalance, totalBalance, visibleListings } from '../data';
+import { PROJECTS, REEF, SIM_TODAY, FUNDS, debtAgeWord, fundBalance, orderStatusOf, totalBalance, visibleListings } from '../data';
 import type { Debt, Delivery, Movement, Order } from '../data/types';
 import { dateDisplay, time12 } from '../format';
 import { useSim, useSimDispatch } from '../state/store';
@@ -270,13 +270,14 @@ export function projectView(s: SimState): ProjectView {
 // ── The live «يحتاجك» selectors (§5.1's fixed order, from the live state) ─
 
 export interface NeedsItem {
-  kind: 'quote' | 'needsReview' | 'overdueDebt' | 'negativeFund' | 'ready' | 'delivered' | 'proposal' | 'draft';
+  kind: 'quote' | 'needsReview' | 'overdueReceivable' | 'negativeFund' | 'incomplete' | 'deliveredUnpaid' | 'proposal' | 'draft';
   ref: string;
   /** The object's display line (e.g. «ت1 · عرض سعر ساري 3 د»). */
   line: string;
 }
 
-/** The «يحتاجك» of مشروع اليوم — §5.1's fixed order, live. */
+/** The «يحتاجك» of مشروع اليوم — §5.1's fixed order, live، بكلمات مانج:
+ *  المستحقات المتأخرة، وبيانات غير مكتملة، وطلبات بانتظار التحصيل (MC2). */
 export function todayNeedsYouList(s: SimState): NeedsItem[] {
   const view = projectView(s);
   const out: NeedsItem[] = [];
@@ -285,22 +286,22 @@ export function todayNeedsYouList(s: SimState): NeedsItem[] {
     const valid = quote.quotes.find((q) => q.state === 'valid');
     out.push({ kind: 'quote', ref: quote.id, line: `${quote.id} · عرض سعر ساري ${valid ? moneyText(valid.amount) : ''} د` });
   }
-  for (const o of view.orders.filter((o) => o.status === 'needsReview')) {
+  for (const o of view.orders.filter((o) => o.needsReview)) {
     out.push({ kind: 'needsReview', ref: o.id, line: `طلب ${o.id} · ${o.content}` });
   }
   for (const d of view.debts.filter((d) => d.side === 'forYou' && d.overdue && !d.settled)) {
-    out.push({ kind: 'overdueDebt', ref: d.id, line: `${d.id} · دين ${d.party} متأخر` });
+    out.push({ kind: 'overdueReceivable', ref: d.id, line: `${d.party}: ${moneyText(d.remaining)} د · ${debtAgeWord(d.since)}` });
   }
   for (const f of FUNDS) {
     if (fundBalance(view.movements, f.id) < 0) {
       out.push({ kind: 'negativeFund', ref: f.id, line: `${f.name} · رصيده سالب` });
     }
   }
-  for (const o of view.orders.filter((o) => o.status === 'ready')) {
-    out.push({ kind: 'ready', ref: o.id, line: `طلب ${o.id} · ${o.content}` });
+  for (const o of view.orders.filter((o) => o.missing?.length)) {
+    out.push({ kind: 'incomplete', ref: o.id, line: `طلب ${o.id} · ${o.content} · أكمل: ${o.missing!.join(' و')}` });
   }
-  for (const o of view.orders.filter((o) => o.status === 'delivered')) {
-    out.push({ kind: 'delivered', ref: o.id, line: `طلب ${o.id} · ${o.content}` });
+  for (const o of view.orders.filter((o) => orderStatusOf(o) === 'deliveredUnpaid')) {
+    out.push({ kind: 'deliveredUnpaid', ref: o.id, line: `طلب ${o.id} · ${o.content} · تحصيل` });
   }
   const proposal = view.deliveries.find((d) => d.status === 'failed' && !d.issueClosed);
   if (proposal) out.push({ kind: 'proposal', ref: proposal.id, line: `${proposal.id} · مقترح تعذّر ينتظر موافقتك` });
@@ -315,25 +316,25 @@ export function needsCard(kind: NeedsItem['kind']): string {
   switch (kind) {
     case 'quote':
       return 'QuoteCard';
-    case 'overdueDebt':
+    case 'overdueReceivable':
       return 'DebtCard';
     case 'negativeFund':
       return 'FundCard';
     case 'proposal':
       return 'IssueProposalCard';
     case 'needsReview':
-    case 'ready':
-    case 'delivered':
+    case 'incomplete':
+    case 'deliveredUnpaid':
       return 'OrderCard';
     case 'draft':
       return 'ObjectRow';
   }
 }
 
-/** The finance screen's «يحتاجك» (2.7 item 5): drafts then overdue debts. */
+/** The finance screen's «يحتاجك» (2.7 item 5): drafts then overdue receivables. */
 export function financeNeedsYou(s: SimState): NeedsItem[] {
   const drafts = todayNeedsYouList(s).filter((i) => i.kind === 'draft');
-  const overdue = todayNeedsYouList(s).filter((i) => i.kind === 'overdueDebt');
+  const overdue = todayNeedsYouList(s).filter((i) => i.kind === 'overdueReceivable');
   return [...drafts, ...overdue].slice(0, 3);
 }
 

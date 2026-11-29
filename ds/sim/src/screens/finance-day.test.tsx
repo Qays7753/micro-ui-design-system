@@ -59,41 +59,43 @@ async function pick(name: string, index = 0) {
 }
 
 describe('جولة المستخدم — المالية تعمل من أولها لآخرها', () => {
-  test('ر2.1: تسجيل حركة داخل 145.750 في الحساب البنكي من سلمى الحوراني', async () => {
+  test('ر2.1: تسجيل حركة داخل 145.750 في حساب من سلمى الحوراني', async () => {
     await ownerFinance();
     await press(screen.getByText('سجّل حركة'));
     await pick('داخل');
     type(/المبلغ/, '145.750');
-    await pick('الحساب البنكي');
+    await pick('حساب');
     type(/الطرف/, 'سلمى الحوراني');
     await press(screen.getByText('احفظ الحركة'));
-    // الحركة حُفظت: رصيد البنك صار 327.250 + 145.750 = 473.000 (ينعرض «473»)
-    const bankRow = screen.getAllByText('الحساب البنكي').map((e) => e.closest('button'))
+    // الحركة حُفظت: رصيد حساب صار 324.250 + 145.750 = 470.000 (ينعرض «470»)
+    const bankRow = screen.getAllByText('حساب').map((e) => e.closest('button'))
       .find((b) => b?.textContent?.includes('الرصيد الآن'));
-    expect(bankRow?.textContent).toContain('473');
-    expect(screen.getAllByText(/داخل · سلمى الحوراني/).length).toBeGreaterThanOrEqual(1);
+    expect(bankRow?.textContent).toContain('470');
+    // صف التحصيل الموجود (ح13) يحمل ورد مانج أول الصف — وحفظ الحركة الثقيله
+    // ثبته رصيد حساب (470) في السطر فوق.
+    expect(screen.getAllByText(/تحصيل · سلمى الحوراني/).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('ر2.2: تحويل 45 من الدرج إلى البنك — ومن وإلى لا يكونان الصندوق نفسه', async () => {
+  test('ر2.2: تحويل 45 من نقد إلى حساب — ومن وإلى لا يكونان الصندوق نفسه', async () => {
     await ownerFinance();
     await press(screen.getByText('سجّل حركة'));
     await pick('تحويل');
     type(/المبلغ/, '45');
-    // «من» = الدرج، «إلى» = البنك (الأسماء مكررة بين المن وإلى)
-    await pick('درج الكاش', 0);
-    await pick('الحساب البنكي', 1);
+    // «من» = نقد، «إلى» = حساب (الأسماء مكررة بين المن وإلى)
+    await pick('نقد', 0);
+    await pick('حساب', 1);
     // جرّب نفس الصندوق مرتين: خطأ ظاهر والحفظ معطّل
-    await pick('درج الكاش', 1);
+    await pick('نقد', 1);
     expect(screen.getByText('من وإلى لا يكونان الصندوق نفسه.')).toBeTruthy();
     const save = screen.getByText('احفظ الحركة').closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
-    // صحّح إلى البنك واحفظ
-    await pick('الحساب البنكي', 1);
+    // صحّح إلى حساب واحفظ
+    await pick('حساب', 1);
     await press(save);
-    // البنك صار 327.250 + 45 = 372.250
-    const bankRow = screen.getAllByText('الحساب البنكي').map((e) => e.closest('button'))
+    // حساب صار 324.250 + 45 = 369.250
+    const bankRow = screen.getAllByText('حساب').map((e) => e.closest('button'))
       .find((b) => b?.textContent?.includes('الرصيد الآن'));
-    expect(bankRow?.textContent).toContain('372.250');
+    expect(bankRow?.textContent).toContain('369.250');
   });
 
   test('الحفظ معطّل بلا نوع أو مبلغ، والسبب مكتوب للمستخدم', async () => {
@@ -106,19 +108,19 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     expect(screen.getByText('اكتب المبلغ.')).toBeTruthy();
   });
 
-  test('ر2.3: دفعة على د1 — المبلغ الأكبر يُرفض برسالة المواصفة، والصحيح يُسدّد', async () => {
+  test('ر2.3: تحصيل على د1 — المبلغ الأكبر يُرفض برسالة المواصفة، والصحيح يُحصّل', async () => {
     await ownerFinance();
-    // بطاقة سلمى في الديون: الصف الذي يحمل علامة DebtCard
+    // بطاقة سلمى في المستحقات والالتزامات: الصف الذي يحمل علامة DebtCard
     const row = screen.getAllByText('سلمى الحوراني').find((el) => el.closest('button')?.querySelector('[data-sim-later="DebtCard"]'))!;
     await press(row);
     expect(screen.getByText('الإجمالي')).toBeTruthy();
-    await press(screen.getByText('سجّل دفعة'));
+    await press(screen.getByText('تحصيل'));
     type(/المبلغ/, '50');
     expect(screen.getByText('اكتب مبلغاً حتى 45 د.')).toBeTruthy();
-    const save = screen.getByText('احفظ الدفعة').closest('button')!;
+    const save = screen.getByText('تحصيل').closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
     type(/المبلغ/, '35');
-    await pick('درج الكاش');
+    await pick('نقد');
     await press(save);
     // المتبقي 10 د ظاهر في صف الدين
     expect(screen.getAllByText(/^10$/).length).toBeGreaterThanOrEqual(1);
@@ -126,7 +128,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
 
   test('ورقة الصندوق تحمل رصيده وحركاته، والمسودة تُجاهل من ورقتها', async () => {
     await ownerFinance();
-    await press(screen.getAllByText('درج الكاش')[0]!);
+    await press(screen.getAllByText('نقد')[0]!);
     // صفو الرصيد: الصناديق خلف الورقة + ورقة الصندوق نفسها
     expect(screen.getAllByText('الرصيد الآن').length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText('حركة لم تُحفظ على هذا الصندوق')).toBeTruthy();
@@ -139,8 +141,8 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     await ownerFinance();
     await press(screen.getByText(/مسودة · طباعة/));
     await press(screen.getByText('احفظ المسودة'));
-    // رصيد الدرج بعد الخصم: 271.250 - 7 = 264.250
-    const cashRow = screen.getAllByText('درج الكاش').map((e) => e.closest('button'))
+    // رصيد النقد بعد الخصم: 271.250 - 7 = 264.250
+    const cashRow = screen.getAllByText('نقد').map((e) => e.closest('button'))
       .find((b) => b?.textContent?.includes('الرصيد الآن'));
     expect(cashRow?.textContent).toContain('264.250');
   });

@@ -1,7 +1,11 @@
 /**
- * Trial data types — BATCH2-SPECS-ADDENDUM §5.2 verbatim, as the project model:
- * amounts are INTEGER FILS, dates are ISO ('YYYY-MM-DD'), and the simulation
- * clock is pinned to the fixed Friday 27/11/2026.
+ * Trial data types — BATCH2-SPECS-ADDENDUM §5.2 as the project model, now
+ * speaking مانج (MC2): two boxes «نقد»/«حساب» (أ4)، the five order states
+ * (أ1)، the مانج operation words on every movement (§3 of the text
+ * reference)، the seven balance kinds (§4.2)، and line items on orders (أ9).
+ * Amounts are INTEGER FILS, dates are ISO ('YYYY-MM-DD') — displayed
+ * numerically dd/mm/yyyy (R-21) — and the simulation clock is pinned to the
+ * fixed Friday 27/11/2026.
  */
 
 /** The fixed simulation date (Friday 27/11/2026). */
@@ -19,20 +23,65 @@ export interface SimProject {
   role: string;
 }
 
-export type FundId = 'cash' | 'bank' | 'wallet';
+/** أ4 — صندوقان كحد أقصى: «نقد» و«حساب» (بنك أو محفظة إلكترونية = حساب). */
+export type FundId = 'cash' | 'account';
 
 export interface Fund {
   id: FundId;
+  /** مانج حرفيًا: «نقد» / «حساب» — لا أسماء بنوك أو محافظ. */
   name: string;
-  /** The catalog kind: fund-cash / fund-bank / fund-wallet. */
+  /** The catalog kind: fund-cash / fund-account. */
   kind: string;
 }
+
+/**
+ * مانج's operation words (MANAGE-TEXT-REFERENCE §3) — كل عملية في مكانها
+ * حسب الرحلة (أ3): ورد الحركة نفسه، لا مبدّل يجمعها. الصف المجمّع R-28:
+ * تسليم مع تحصيل ← «تسليم»، وبيع مباشر ← «بيع أو طلب».
+ */
+export type MovementOp =
+  | 'opening' // الرصيد الافتتاحي (rep.opening)
+  | 'priorReceivable' // مستحق سابق (f.prior_receivable)
+  | 'priorPayable' // التزام سابق (f.prior_payable)
+  | 'sale' // بيع أو طلب (op.sale)
+  | 'prepayment' // دفعة مقدمة (a.prepayment)
+  | 'deliver' // تسليم (op.deliver)
+  | 'cancelSale' // إلغاء طلب (op.cancel_sale)
+  | 'return' // مرتجع (a.return)
+  | 'priceCorrection' // تصحيح السعر (a.price_correction)
+  | 'undoDelivery' // إلغاء التسليم (a.undo_delivery)
+  | 'collect' // تحصيل (op.collect)
+  | 'writeoff' // لن يُحصّل (f.short_writeoff)
+  | 'pay' // سداد (op.pay)
+  | 'expense' // مصروف أو شراء (op.expense)
+  | 'saleDeliveryCost' // توصيل طلب (sale_delivery — من حقل التوصيل في الطلب)
+  | 'deposit' // إيداع (op.deposit)
+  | 'withdraw' // سحب (op.withdraw — شخصي أو سلفة لشخص)
+  | 'transfer' // تحويل (op.transfer)
+  | 'reconcile'; // المطابقة (op.reconcile)
+
+/** تصنيفات المصروف (§10.2) — صندوق مغلق، وتوصيل طلب داخلي من الطلب فقط. */
+export type ExpenseCategory =
+  | 'materials_packaging' // مواد وتغليف
+  | 'utilities' // كهرباء ومياه
+  | 'gas' // غاز
+  | 'rent' // إيجار
+  | 'transport' // تنقّل
+  | 'ads' // إعلانات
+  | 'tools' // أدوات
+  | 'equipment' // معدات
+  | 'other' // أخرى
+  | 'sale_delivery'; // توصيل طلب (لا يظهر في اختيارات المصروف)
 
 export type MovementType = 'in' | 'out' | 'transfer';
 
 export interface Movement {
   /** ح1 … ح21 (the addendum's own numbering). */
   id: string;
+  /** مانج's operation word of this row (§3) — the row shows it first. */
+  op: MovementOp;
+  /** For op 'expense': the §10.2 category. */
+  category?: ExpenseCategory;
   /** ISO date. */
   date: string;
   /** 24h clock time, e.g. '11:20'. */
@@ -56,9 +105,27 @@ export interface Movement {
 
 export type DebtSide = 'forYou' | 'againstYou';
 
+/**
+ * مانج's balance kinds — «بأنواعها السبعة» (MANAGE-TEXT-REFERENCE §4.2):
+ * three kinds on «المستحقات لك» and four on «الالتزامات عليك». المُسدّد
+ * بالكامل لا يظهر في القوائم (§4.2).
+ */
+export type DebtKind =
+  | 'saleRemainder' // متبقٍ على طلب (l.kind_sale_remainder) — لك
+  | 'priorReceivable' // مستحق سابق (f.prior_receivable) — لك
+  | 'loan' // سلفة لشخص (f.withdraw_loan) — لك
+  | 'supplier' // مورد (l.kind_supplier) — عليك
+  | 'priorPayable' // التزام سابق (f.prior_payable) — عليك
+  | 'borrowed' // مبلغ مستدان من شخص (f.source_borrowed) — عليك
+  | 'customerRefund'; // رد لعميل (l.kind_customer_refund) — عليك
+
 export interface Debt {
   id: string;
   party: string;
+  /** The مانج kind (§4.2's seven). */
+  kind: DebtKind;
+  /** The age anchor (ISO): the day the balance opened — R-19's age from it. */
+  since: string;
   /** جولة المستخدم: the debt's own story (one line a tailor would say). */
   note?: string;
   side: DebtSide;
@@ -74,17 +141,28 @@ export interface Debt {
   linkedOrderId?: string;
 }
 
+/**
+ * أ1 — حالات الطلب الخمس بمانج (§4.1). «متأخر» لا يُخزّن أبدًا: هو مجدول
+ * تاريخه المخطط مضى — يُشتق في orderStatusOf (المحددات).
+ */
 export type OrderStatus =
-  | 'delivered' // تم التسليم
-  | 'ready' // جاهز
-  | 'settled' // تمت التسوية
-  | 'draft' // مسودة
-  | 'tentative' // اتفاق مبدئي
-  | 'confirmed' // مؤكد
-  | 'inProgress' // قيد التنفيذ
-  | 'needsReview' // يحتاج مراجعة
-  | 'postponed' // مؤجل
-  | 'cancelled'; // ملغى
+  | 'scheduled' // مجدول (st.scheduled)
+  | 'overdue' // متأخر (st.overdue) — مشتق، لا يُخزّن
+  | 'deliveredUnpaid' // مُسلّم – بانتظار الدفع (st.delivered_unpaid)
+  | 'completed' // مكتمل (st.completed)
+  | 'cancelled'; // ملغى (st.cancelled)
+
+/** أ9 — بند الطلب: منتج، وكمية بكسور، ووحدة، وسعر. */
+export interface OrderLine {
+  /** اسم المنتج نص حر (لا سجلات عملاء أو موردين). */
+  product: string;
+  /** الكمية — الكسور من لوحة الأرقام (ج4). */
+  qty: number;
+  /** الوحدة («متر»، «قطعة»، «كغ»). */
+  unit: string;
+  /** سعر البيع للوحدة — فلس صحيح، null حين لا يُعرف. */
+  price: number | null;
+}
 
 export interface Order {
   id: string;
@@ -99,9 +177,17 @@ export interface Order {
   time: string | null;
   durationMinutes: number | null;
   status: OrderStatus;
-  /** Draft 1190: the missing pieces, for the «أكمل …» next step. */
+  /** أ9 — بنود الطلب. */
+  lines?: readonly OrderLine[];
+  /** أ9 — الدفعة المقدمة المسجلة مع الطلب (فلس). */
+  prepaid?: number;
+  /** تكلفة المنتجات (فلس) — الربح المتوقع = السعر − التكلفة حين يعرفان. */
+  cost?: number | null;
+  /** جولة المستخدم: طلب «يحتاج مراجعة» — علم المحاكاة، لا حالة مانج. */
+  needsReview?: true;
+  /** بيانات غير مكتملة: الناقص الذي تطلب خطوة «أكمل …» (1190). */
   missing?: readonly string[];
-  /** Postponed reason. */
+  /** سبب التأجيل (1205). */
   reason?: string;
   linkedDebtId?: string;
   linkedMovementId?: string;

@@ -51,24 +51,25 @@ describe('SA3 · amounts hidden (ر2.4)', () => {
 });
 
 describe('SA3 · سجّل حركة (ر2.1 / ر2.2)', () => {
-  it('an inside movement: the bank counts to 473.000 and the total to 741.250', () => {
+  it('an inside movement: حساب counts to 470.000 and the total to 741.250', () => {
     const s = run(S(), {
       type: 'movement/save',
-      input: { type: 'in', fund: 'bank', amount: 145_750, party: 'سلمى الحوراني', note: 'طقم' },
+      input: { type: 'in', fund: 'account', amount: 145_750, party: 'سلمى الحوراني', note: 'طقم' },
     });
-    expect(fundBalance(s.movements, 'bank')).toBe(327_250 + 145_750);
+    expect(fundBalance(s.movements, 'account')).toBe(324_250 + 145_750);
     expect(totalBalance(s.movements)).toBe(595_500 + 145_750);
     const added = s.movements[s.movements.length - 1]!;
     expect(added.id).toBe('ح22');
     expect(added.saved).toBe(true);
+    expect(added.op).toBe('sale'); // الاحتياط الميكانيكي: داخل ← بيع أو طلب
   });
-  it('a transfer moves 45 between the funds and never changes the total (ر2.2)', () => {
+  it('a transfer moves 45 between the two boxes and never changes the total (ر2.2)', () => {
     const s = run(S(), {
       type: 'movement/save',
-      input: { type: 'transfer', from: 'cash', to: 'bank', amount: 45_000, party: null, note: 'إيداع' },
+      input: { type: 'transfer', from: 'cash', to: 'account', amount: 45_000, party: null, note: 'تحويل' },
     });
     expect(fundBalance(s.movements, 'cash')).toBe(271_250 - 45_000);
-    expect(fundBalance(s.movements, 'bank')).toBe(327_250 + 45_000);
+    expect(fundBalance(s.movements, 'account')).toBe(324_250 + 45_000);
     expect(totalBalance(s.movements)).toBe(595_500);
   });
   it('a transfer between the same fund never happens (9.4)', () => {
@@ -103,8 +104,8 @@ describe('SA3 · the draft and Ask (س6 / س7)', () => {
   });
 });
 
-describe('SA3 · طلب جديد بحالاته الثلاث (ر3.1 / §2.2.5)', () => {
-  it('complete → مؤكد by default', () => {
+describe('SA3 · طلب جديد بحالتها (ر3.1 — أ2: بداية الطلب «مجدول»)', () => {
+  it('a complete order saves «مجدول» with no missing pieces', () => {
     const s = run(S(), {
       type: 'order/save',
       input: {
@@ -114,30 +115,14 @@ describe('SA3 · طلب جديد بحالاته الثلاث (ر3.1 / §2.2.5)',
         dueDate: '2026-11-28',
         time: '16:00',
         durationMinutes: null,
-        status: 'confirmed',
       },
     });
     const o = s.orders[s.orders.length - 1]!;
-    expect(o.status).toBe('confirmed');
+    expect(o.status).toBe('scheduled');
     expect(o.id).toBe('1211');
     expect(o.missing).toBeUndefined();
   });
-  it('the sheet can choose اتفاق مبدئي instead', () => {
-    const s = run(S(), {
-      type: 'order/save',
-      input: {
-        customer: 'سلمى الحوراني',
-        content: 'فستان سهرة',
-        price: 45_000,
-        dueDate: '2026-11-28',
-        time: '16:00',
-        durationMinutes: null,
-        status: 'tentative',
-      },
-    });
-    expect(s.orders[s.orders.length - 1]!.status).toBe('tentative');
-  });
-  it('without a price it is saved a مسودة carrying the missing piece', () => {
+  it('without a price it saves ببيانات غير مكتملة carrying the missing piece', () => {
     const s = run(S(), {
       type: 'order/save',
       input: {
@@ -147,40 +132,49 @@ describe('SA3 · طلب جديد بحالاته الثلاث (ر3.1 / §2.2.5)',
         dueDate: '2026-11-28',
         time: '16:00',
         durationMinutes: null,
-        status: 'confirmed',
       },
     });
     const o = s.orders[s.orders.length - 1]!;
-    expect(o.status).toBe('draft');
+    expect(o.status).toBe('scheduled');
     expect(o.missing).toEqual(['السعر']);
   });
   it('without a customer or a date nothing is saved (field error)', () => {
     const a = run(S(), {
       type: 'order/save',
-      input: { customer: ' ', content: 'x', price: 1_000, dueDate: '2026-11-28', time: null, durationMinutes: null, status: 'confirmed' },
+      input: { customer: ' ', content: 'x', price: 1_000, dueDate: '2026-11-28', time: null, durationMinutes: null },
     });
     // ا-12: طلبا الريف يعيشان في الحالة أيضًا — العدّ واعٍ بالمشروع (ياسمين 12)
     expect(a.orders.filter((o) => o.project === 'yasmine')).toHaveLength(12);
     const b = run(S(), {
       type: 'order/save',
-      input: { customer: 'سلمى', content: 'x', price: 1_000, dueDate: null, time: null, durationMinutes: null, status: 'confirmed' },
+      input: { customer: 'سلمى', content: 'x', price: 1_000, dueDate: null, time: null, durationMinutes: null },
     });
     expect(b.orders.filter((o) => o.project === 'yasmine')).toHaveLength(12);
   });
 });
 
-describe('SA3 · سجّل التسليم (ر3.3)', () => {
-  it('1175 becomes تم التسليم, and two fast taps record once', () => {
+describe('SA3 · التسليم بحالات مانج (ر3.3 / §4.1)', () => {
+  it('1175 becomes مُسلّم – بانتظار الدفع, and two fast taps record once', () => {
     const s = run(
       S(),
       { type: 'order/deliver', id: '1175' },
       { type: 'order/deliver', id: '1175' },
     );
-    expect(s.orders.find((o) => o.id === '1175')!.status).toBe('delivered');
+    expect(s.orders.find((o) => o.id === '1175')!.status).toBe('deliveredUnpaid');
+  });
+  it('delivering without a price never lands (E-PRICE-REQUIRED)', () => {
+    const s = run(S(), { type: 'order/deliver', id: '1190' });
+    expect(s.orders.find((o) => o.id === '1190')!.status).toBe('scheduled');
+  });
+  it('order/status clears the needsReview flag and the مانج status stays مجدول', () => {
+    const s = run(S(), { type: 'order/status', id: '1203' });
+    const o = s.orders.find((x) => x.id === '1203')!;
+    expect(o.needsReview).toBeUndefined();
+    expect(o.status).toBe('scheduled');
   });
 });
 
-describe('SA3 · سجّل دفعة (ر2.3)', () => {
+describe('SA3 · تحصيل مستحق (ر2.3)', () => {
   it('paying 35 from د1: remaining 10, a new movement, progress extends', () => {
     const s = run(S(), { type: 'debt/pay', debtId: 'د1', amount: 35_000, fund: 'cash' });
     const d = s.debts.find((x) => x.id === 'د1')!;
@@ -189,8 +183,9 @@ describe('SA3 · سجّل دفعة (ر2.3)', () => {
     expect(fundBalance(s.movements, 'cash')).toBe(271_250 + 35_000);
     const m = s.movements[s.movements.length - 1]!;
     expect(m.type).toBe('in');
+    expect(m.op).toBe('collect'); // مانج: استلام مستحق ← تحصيل
     expect(m.party).toBe('سلمى الحوراني');
-    expect(m.note).toBe('دفعة دين');
+    expect(m.note).toBe('تحصيل');
   });
   it('paying the exact remainder settles the debt', () => {
     const s = run(S(), { type: 'debt/pay', debtId: 'د1', amount: 45_000, fund: 'cash' });
@@ -373,7 +368,7 @@ describe('SA3 · ابدأ من جديد (قرار المالك 2)', () => {
     const s = run(changed, { type: 'data/reset' });
     expect(s.role).toBeNull();
     expect(totalBalance(s.movements)).toBe(595_500);
-    expect(s.orders.find((o) => o.id === '1175')!.status).toBe('ready');
+    expect(s.orders.find((o) => o.id === '1175')!.status).toBe('scheduled');
     expect(s.amountsHidden).toBe(false);
     expect(s.toggles.offline).toBe(false);
     expect(s).toEqual(initialState());

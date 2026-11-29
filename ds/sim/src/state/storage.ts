@@ -9,8 +9,11 @@
 import { initialState } from './initial';
 import type { SimState } from './types';
 
-/** The trial data version — bump when the §5.2 data shape changes. */
-export const DATA_VERSION = 1;
+/** The trial data version — bump when the §5.2 data shape changes.
+ *  v2 (MC2): صندوقان «نقد»/«حساب»، حالات الطلب الخمس، أنواع العمليات،
+ *  أنواع الرصيد السبعة وعمرها، وطلبات ببنود. لا سلسلة ترحيل من v1 —
+ *  أي لقطة قديمة تبدأ من بيانات التجربة الجديدة (السلوك الموثق تحت). */
+export const DATA_VERSION = 2;
 
 const PREFIX = 'micro-sim';
 

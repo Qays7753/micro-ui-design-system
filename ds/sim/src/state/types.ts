@@ -155,9 +155,13 @@ export interface SimState {
 }
 
 /** What a new movement's save carries (ر2.1/ر2.2 and the Ask drafts س6/س7).
- *  date: ISO; omitted = the simulation's today (the DateQuickChips default). */
+ *  date: ISO; omitted = the simulation's today (the DateQuickChips default).
+ *  op: مانج's operation word — omitted = the mechanical fallback (المحوّل
+ *  تحويل، والداخل بيع أو طلب، والخارج مصروف أو شراء) حتى تُعاد بناء الورقة
+ *  (MC3) بأختيارات مانج الحقيقية. */
 export interface MovementInput {
   type: Movement['type'];
+  op?: Movement['op'];
   fund?: FundId;
   from?: FundId;
   to?: FundId;
@@ -167,7 +171,8 @@ export interface MovementInput {
   date?: string;
 }
 
-/** What a new order's save carries (ر3.1 with §2.2.5's three states). */
+/** What a new order's save carries (ر3.1 — أ2: بداية الطلب «مجدول» دائمًا؛
+ *  بلا «مسودة» ولا «اتفاق مبدئي» في مانج، والناقص يُسجل بعلم missing). */
 export interface OrderInput {
   customer: string;
   content: string;
@@ -175,8 +180,6 @@ export interface OrderInput {
   dueDate: string | null;
   time: string | null;
   durationMinutes: number | null;
-  /** The sheet's own SegmentedControl: مؤكد (default) or اتفاق مبدئي (§2.2.5). */
-  status: 'confirmed' | 'tentative';
 }
 
 /** What a new delivery request carries (ر4.1). */
@@ -209,7 +212,7 @@ export type SimAction =
   | { type: 'draft/discard' }
   | { type: 'order/save'; input: OrderInput }
   | { type: 'order/deliver'; id: string }
-  | { type: 'order/status'; id: string; status: 'confirmed' } // جولة المستخدم: اعتماد «يحتاج مراجعة»
+  | { type: 'order/status'; id: string } // جولة المستخدم: اعتماد طلب «يحتاج مراجعة» — يرفع العلم فقط
   | { type: 'debt/pay'; debtId: string; amount: number; fund: FundId }
   | { type: 'delivery/create'; input: DeliveryInput }
   | { type: 'quote/submit'; deliveryId: string; amount: number }

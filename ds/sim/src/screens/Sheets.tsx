@@ -34,7 +34,7 @@ import {
 import type { SegmentOption } from '@micro/ds';
 import { useEffect, useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
-import { FUNDS, PROJECTS, fundBalance } from '../data';
+import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, PROJECTS, fundBalance, orderStatusOf } from '../data';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../state/types';
 import { LaterMark, moneyText, needsCard, todayNeedsYouList, whenLine } from './parts';
@@ -485,7 +485,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
 
   if (movement) {
     const isDraft = sticky.draft;
-    const kindLine = movement.type === 'transfer' ? `تحويل · ${FUNDS.find((f) => f.id === movement.from)?.name} ← ${FUNDS.find((f) => f.id === movement.to)?.name}` : `${movement.type === 'in' ? 'داخل' : 'خارج'} · ${FUNDS.find((f) => f.id === movement.fund)?.name}`;
+    const kindLine = movement.type === 'transfer' ? `${MOVEMENT_OP_WORDS[movement.op]} · ${FUNDS.find((f) => f.id === movement.from)?.name} ← ${FUNDS.find((f) => f.id === movement.to)?.name}` : `${MOVEMENT_OP_WORDS[movement.op]} · ${movement.type === 'in' ? 'داخل' : 'خارج'} · ${FUNDS.find((f) => f.id === movement.fund)?.name}`;
     return (
       <Sheet label={title} onDismiss={onDismiss}>
         <SheetBody>
@@ -496,7 +496,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
             <ObjectRow label={movement.note || '—'} caption={movement.note ? 'الوصف' : 'الوصف: —'} />
             {movement.linkedOrderId ? <ObjectRow label={`طلب ${movement.linkedOrderId}`} caption="مرتبط بـ" /> : null}
             {movement.linkedDeliveryId ? <ObjectRow label={movement.linkedDeliveryId} caption="مرتبط بتوصيل" /> : null}
-            {movement.linkedDebtId ? <ObjectRow label={movement.linkedDebtId} caption="مرتبط بدين" /> : null}
+            {movement.linkedDebtId ? <ObjectRow label={movement.linkedDebtId} caption="مرتبط بمستحق" /> : null}
           </Surface>
           {isDraft ? (
             <>
@@ -525,7 +525,8 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
           <LaterMark name="ObjectSheet" note="مكان ورقة الكائن الحقيقية" />
           <LaterMark name="DebtCard" note="بطاقة الدين الحقيقية تُركَّب هنا" />
           <Surface>
-            <ObjectRow label={debt.party} caption={debt.side === 'forYou' ? 'دين لك' : 'دين عليك'} leading={<EntityMark value={debt.party} />} />
+            <ObjectRow label={debt.party} caption={debt.side === 'forYou' ? 'مستحق لك' : 'التزام عليك'} leading={<EntityMark value={debt.party} />} />
+            <ObjectRow label={DEBT_KIND_WORDS[debt.kind]} caption="النوع" />
             <ObjectRow label="الإجمالي" value={<span className="sim-money">{moneyText(debt.total)} د</span>} />
             <ObjectRow label="المدفوع" value={<span className="sim-money">{moneyText(debt.paid)} د</span>} />
             <ObjectRow label="المتبقي" value={<span className="sim-money">{moneyText(debt.remaining)} د</span>} />
@@ -538,16 +539,16 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
             {debt.note ? <ObjectRow label={debt.note} caption="القصة" /> : null}
           </Surface>
           {settled ? (
-            <p className="sim-form-help">سُدّد بالكامل — لا دفعة عليه.</p>
+            <p className="sim-form-help">سُدّد بالكامل — لا تحصيل عليه.</p>
           ) : debt.side === 'forYou' ? (
             <>
               <ActionBar
-                label="سجّل دفعة"
+                label="تحصيل"
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `pay:${debt.id}` })}
               />
             </>
           ) : (
-            <p className="sim-form-help">دين عليك مورد — سجّل تسديدك من «سجّل حركة» ← خارج.</p>
+            <p className="sim-form-help">التزامك للمورد — سجّل سدادك من «سجّل حركة» ← خارج.</p>
           )}
         </SheetBody>
       </Sheet>
@@ -556,12 +557,14 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
 
   const order = state.orders.find((o) => o.id === refId);
   if (order) {
+    const viewStatus = orderStatusOf(order);
     const STATUS_WORDS: Record<string, string> = {
-      delivered: 'تم التسليم', ready: 'جاهز', settled: 'تمت التسوية', draft: 'مسودة',
-      tentative: 'اتفاق مبدئي', confirmed: 'مؤكد', inProgress: 'قيد التنفيذ',
-      needsReview: 'يحتاج مراجعة', postponed: 'مؤجل', cancelled: 'ملغى',
+      scheduled: 'مجدول', overdue: 'متأخر', deliveredUnpaid: 'مُسلّم – بانتظار الدفع',
+      completed: 'مكتمل', cancelled: 'ملغى',
     };
-    const deliverable = ['ready', 'confirmed', 'tentative', 'inProgress'].includes(order.status);
+    // مانج §4.1: التسليم من «مجدول» فقط وبسعر معروف (E-PRICE-REQUIRED)،
+    // و«تحصيل» في المُسلّم بانتظار الدفع فقط.
+    const deliverable = viewStatus === 'scheduled' && order.price !== null;
     return (
       <Sheet label={title} onDismiss={onDismiss}>
         <SheetBody>
@@ -575,18 +578,18 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
               value={<span>{order.dueDate ? `${dateDisplay(order.dueDate)}${order.time ? ` · ${time12(order.time)}` : ''}` : '—'}</span>}
             />
             {order.durationMinutes ? <ObjectRow label="المدة" value={<span>{`${order.durationMinutes} دقيقة`}</span>} /> : null}
-            <ObjectRow label="الحالة" value={<span>{STATUS_WORDS[order.status] ?? order.status}</span>} />
+            <ObjectRow label="الحالة" value={<span>{STATUS_WORDS[viewStatus] ?? viewStatus}</span>} />
             {order.reason ? <ObjectRow label={order.reason} caption="سبب التأجيل" /> : null}
-            {order.linkedDebtId ? <ObjectRow label={order.linkedDebtId} caption="مرتبط بدين" /> : null}
+            {order.linkedDebtId ? <ObjectRow label={order.linkedDebtId} caption="مرتبط بمستحق" /> : null}
             {order.linkedMovementId ? <ObjectRow label={`حركة ${order.linkedMovementId}`} caption="مرتبط بحركة" /> : null}
             {order.linkedDeliveryId ? <ObjectRow label={order.linkedDeliveryId} caption="مرتبط بتوصيل" /> : null}
           </Surface>
-          {order.status === 'needsReview' ? (
+          {order.needsReview ? (
             <>
               <ActionBar
                 label="اعتمد الطلب"
                 onPress={() => {
-                  dispatch({ type: 'order/status', id: order.id, status: 'confirmed' });
+                  dispatch({ type: 'order/status', id: order.id });
                   dispatch({ type: 'ui/openSheet', id: null });
                 }}
               />
@@ -594,15 +597,17 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
           ) : deliverable ? (
             <>
               <ActionBar
-                label="سجّل التسليم"
+                label="تم التسليم"
                 onPress={() => {
                   dispatch({ type: 'order/deliver', id: order.id });
                   dispatch({ type: 'ui/openSheet', id: null });
                 }}
               />
             </>
-          ) : order.status === 'draft' && order.missing?.length ? (
-            <p className="sim-form-help">{`مسودة — الناقص: ${order.missing.join(' و')}.`}</p>
+          ) : order.missing?.length ? (
+            <p className="sim-form-help">{`بيانات غير مكتملة — الناقص: ${order.missing.join(' و')}.`}</p>
+          ) : viewStatus === 'deliveredUnpaid' ? (
+            <p className="sim-form-help">بانتظار التحصيل — حصّل المتبقي من المستحقات.</p>
           ) : null}
         </SheetBody>
       </Sheet>
@@ -759,7 +764,7 @@ export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss:
   const complete = debt !== undefined && amount > 0 && !tooMuch && form.fund !== undefined;
   if (!debt) return null;
   return (
-    <Sheet label={`سجّل دفعة · ${debt.party}`} variant="form" onDismiss={onDismiss}>
+    <Sheet label={`تحصيل · ${debt.party}`} variant="form" onDismiss={onDismiss}>
       <SheetBody>
         <AmountField
           label="المبلغ"
@@ -780,7 +785,7 @@ export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss:
         />
         <SaveState saveState="draft" />
         <SaveButton
-          label="احفظ الدفعة"
+          label="تحصيل"
           disabled={!complete}
           save={() => {
             if (!complete || !form.fund) return;
@@ -1145,14 +1150,15 @@ export function MovementSheet({ onDismiss }: { onDismiss: () => void }) {
   );
 }
 
-/** The order form (§2.2.5's ورقة «طلب جديد») — جولة المستخدم: the form WORKS.
+/** The order form (مانج P-60's ورقة الطلب — أعادتها MC3) — جولة المستخدم: the form WORKS.
  *  The customer/date/time pickers are still markers; until they mount the
  *  sim offers TEMPORARY real inputs (a TextField for the customer, اليوم /
  *  غدًا / بعد غد chips for the date, a TextField parsing «4:00 م» for the
  *  time) — documented in REPORT-SIM as a temporary accommodation. Without a
- *  price the order saves as مسودة (§2.2.5 + ر3.1's expected error). */
+ *  price the order saves ببيانات غير مكتملة (أ2: بداية الطلب «مجدول» ولا
+ *  «مسودة» ولا «اتفاق مبدئي» في مانج). */
 export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
-  // ح39 — «إظهار المزيد»: الملاحظة والحالة الاختيارية تُطوى وتتوسع في
+  // ح39 — «إظهار المزيد»: الملاحظة الاختيارية تُطوى وتتوسع في
   // المكان بالقصّ (الاستعمال الحقيقي للأداة في المحاكاة).
   const expandRef = useRef<HTMLDivElement | null>(null);
   const expand = useExpandInPlace(expandRef);
@@ -1163,9 +1169,8 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
     price: string;
     dueDay: 'today' | 'tomorrow' | 'afterTomorrow' | null;
     time: string;
-    status: 'confirmed' | 'tentative';
     note: string;
-  }>({ customer: '', content: '', price: '', dueDay: null, time: '', status: 'confirmed', note: '' });
+  }>({ customer: '', content: '', price: '', dueDay: null, time: '', note: '' });
   const DUE_DAYS: readonly { value: 'today' | 'tomorrow' | 'afterTomorrow'; label: string; iso: string }[] = [
     { value: 'today', label: 'اليوم', iso: '2026-11-27' },
     { value: 'tomorrow', label: 'غدًا', iso: '2026-11-28' },
@@ -1177,18 +1182,14 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
   const missingDate = form.dueDay === null;
   const priceValue = form.price.trim() === '' ? null : Math.round(Number.parseFloat(form.price) * 1000);
   const priceInvalid = priceValue !== null && (!Number.isFinite(priceValue) || priceValue <= 0);
-  // ر3.1's expected error: بلا سعر يُحفظ «مسودة» — النقص لا يمنع الحفظ، بل يغيّر حالته.
+  // ر3.1's expected error: بلا سعر تُحفظ بيانات غير مكتملة — النقص لا يمنع الحفظ.
   const blocked = missingCustomer || missingDate || timeInvalid || priceInvalid;
-  const STATUS_SEGMENTS: readonly SegmentOption[] = [
-    { value: 'confirmed', label: 'مؤكد' },
-    { value: 'tentative', label: 'اتفاق مبدئي' },
-  ];
   const blockedReason = missingCustomer
     ? 'اكتب اسم العميل.'
     : missingDate
       ? 'اختر موعد التسليم.'
       : priceInvalid
-        ? 'اكتب سعرًا صحيحًا — أو اتركه فارغًا ليُحفظ مسودة.'
+        ? 'اكتب سعرًا صحيحًا — أو اتركه فارغًا ليُحفظ ببيانات غير مكتملة.'
         : null; // خطأ الوقت يظهر تحت حقل الوقت نفسه — لا تكرار
   return (
     <Sheet label="طلب جديد" variant="form" onDismiss={onDismiss}>
@@ -1243,15 +1244,6 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
             caption="اختياري"
             style={expand.contentStyle}
           />
-          <div style={expand.contentStyle}>
-            <SegmentedControl
-              leading={STATUS_SEGMENTS}
-              value={form.status}
-              onChange={(v) => setForm((f) => ({ ...f, status: v as 'confirmed' | 'tentative' }))}
-              disabled={blocked}
-              label="الحالة"
-            />
-          </div>
         </div>
         <button
           type="button"
@@ -1264,7 +1256,7 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
         </button>
         {blocked && blockedReason ? <p className="sim-form-help">{blockedReason}</p> : null}
         {!blocked && priceValue === null ? (
-          <p className="sim-form-help">بلا سعر يُحفظ «مسودة» ويظهر في «يحتاجك» بخطوة أكمل السعر.</p>
+          <p className="sim-form-help">بلا سعر تُحفظ بيانات الطلب غير مكتملة، ويظهر في «يحتاجك» بخطوة أكمل السعر.</p>
         ) : null}
         <SaveState saveState="draft" />
         <SaveButton
@@ -1281,7 +1273,6 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
               dueDate: iso,
               time: timeIso,
               durationMinutes: null,
-              status: form.status,
             };
             dispatch({ type: 'order/save', input });
           }}

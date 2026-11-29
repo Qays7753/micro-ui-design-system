@@ -84,9 +84,9 @@ describe('App (the SA6 shell)', () => {
     // in the touch audit: computed 200%), so this drives the REAL hydration
     // path: a stored identity with fontScale 200 comes back from the device.
     window.localStorage.setItem(
-      'micro-sim:v1',
+      'micro-sim:v2',
       JSON.stringify({
-        version: 1,
+        version: 2,
         state: { identity: { fontScale: 200 }, movements: [], orders: [], deliveries: [], listings: [], debts: [], drivers: [], notifications: [], reviewQueue: [], reportsQueue: [], driversQueue: [] },
       }),
     );

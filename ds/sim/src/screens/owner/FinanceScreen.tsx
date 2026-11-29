@@ -32,7 +32,7 @@ import {
   whenLine,
 } from '../parts';
 import { FINANCE_HERO } from '../../texts';
-import { FUNDS, fundBalance, incomeByDay, totalBalance, endOfDayBalances } from '../../data';
+import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, fundBalance, incomeByDay, totalBalance, endOfDayBalances, debtsSummary } from '../../data';
 import { projectView } from '../parts';
 import { useOpenedMark } from '../../motion/useOpenedMark';
 
@@ -64,9 +64,12 @@ export function FinanceScreen() {
   // The 8.1 chart's per-day income (الأحد 22 → الجمعة 27).
   const daily = incomeByDay(view.movements).map((d) => d.total);
 
-  // «يحتاجك» (2.7 item 5): drafts (real ObjectRow) + overdue debts, up to 3.
+  // «يحتاجك» (2.7 item 5): drafts (real ObjectRow) + overdue receivables, up to 3.
   const drafts = view.movements.filter((m) => !m.saved);
   const overdue = view.debts.filter((d) => d.side === 'forYou' && d.overdue && !d.settled);
+  // مانج s.receivables / s.payables — الأرقام حية من المحددات لا ثابتة.
+  const summary = debtsSummary(view.debts);
+  const summaryNote = `المستحقات لك ${moneyText(summary.forYou)} د من ${summary.forYouParties} عملاء، والالتزامات عليك ${moneyText(summary.againstYou)} د`;
 
   // The period's movements (this week), up to 5 rows.
   const periodMovements = view.movements
@@ -136,7 +139,7 @@ export function FinanceScreen() {
               <ObjectRow
                 key={d.id}
                 label={d.party}
-                caption="دين متأخر"
+                caption="مستحق متأخر"
                 value={
                   <ValueSwap value={d.remaining}>{(v) => <Money value={moneyText(v ?? 0)} />}</ValueSwap>
                 }
@@ -179,7 +182,7 @@ export function FinanceScreen() {
           {visibleMovements.map((m) => (
             <ObjectRow
               key={m.id}
-              label={`${m.type === 'in' ? 'داخل' : m.type === 'out' ? 'خارج' : 'تحويل'} · ${m.party ?? m.note ?? '—'}`}
+              label={`${MOVEMENT_OP_WORDS[m.op]} · ${m.party ?? m.note ?? '—'}`}
               caption={`${m.id} · ${whenLine(m.date, m.time)}`}
               value={<Money value={moneyText(m.amount)} flow={m.type} />}
               trailing={<LaterChip name={m.type === 'transfer' ? 'TransferRow' : 'MovementRow'} />}
@@ -190,17 +193,17 @@ export function FinanceScreen() {
           ))}
         </Surface>
       </Section>
-      <Section label="الديون">
+      <Section label="المستحقات والالتزامات">
         <Surface>
           <div className="sim-later-inline" data-sim-later="DebtSummary">
             <span className="sim-later__name">يُركَّب لاحقًا: DebtSummary</span>
-            <span className="sim-later__note">لك 57.500 د من عميلين، وعليك 1,280 د</span>
+            <span className="sim-later__note">{summaryNote}</span>
           </div>
           {view.debts.map((d) => (
             <ObjectRow
               key={d.id}
               label={d.party}
-              caption={`${d.side === 'forYou' ? 'لك' : 'عليك'} · ${d.settled ? 'سُدّد' : d.overdue ? 'متأخر' : 'المتبقي'}`}
+              caption={`${d.side === 'forYou' ? 'لك' : 'عليك'} · ${d.settled ? 'سُدِّد' : d.overdue ? 'متأخر' : DEBT_KIND_WORDS[d.kind]}`}
               value={<Money value={moneyText(d.remaining)} />}
               leading={<EntityMark value={d.party} />}
               trailing={<LaterChip name="DebtCard" />}

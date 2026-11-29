@@ -86,7 +86,7 @@ describe('جولة المستخدم — الطلبات تعمل من أولها 
     // السعر فارغ لا يمنع الحفظ — يُحفظ مسودة (ر3.1's expected error path)
     const saveBtn = screen.getByText('احفظ الطلب').closest('button')!;
     expect(saveBtn.hasAttribute('disabled')).toBe(false);
-    expect(screen.getByText(/بلا سعر يُحفظ «مسودة»/)).toBeTruthy();
+    expect(screen.getByText(/بلا سعر تُحفظ بيانات الطلب غير مكتملة/)).toBeTruthy();
     await press(saveBtn);
     // ح40: ✓ 300 + ثبات 200 فـonSaveShown يغلق الورقة، ثم حركة الإغلاق —
     // مؤقتات حقيقية في هذا الملف فالانتظار الحقيقي 1300.
@@ -97,38 +97,39 @@ describe('جولة المستخدم — الطلبات تعمل من أولها 
     expect(document.querySelector('.mds-sheet')).toBeNull();
   });
 
-  test('ر3.3: تسليم طلب 1175 من ورقته — حالته صارت «تم التسليم» ويظل في «يحتاجك» لحين التسوية', async () => {
+  test('ر3.3: تسليم طلب 1175 من ورقته — حالته صارت «مُسلّم – بانتظار الدفع» ويظل في «يحتاجك» لحين التحصيل', async () => {
     await ownerOrders();
-    // 1175 جاهز في «يحتاجك» (بطاقة OrderCard)
-    await clickEl(screen.getByText(/طلب 1175/));
-    expect(screen.getByText('سجّل التسليم')).toBeTruthy();
-    await press(screen.getByText('سجّل التسليم'));
-    // الورقة أُغلقت، وحالة البطاقة صارت «تم التسليم» — الطلب يظل في «يحتاجك»
-    // (تسويته المالية ما زالت على المالك)، و«السجل» لحين التسوية لا يعرضه
-    expect(screen.queryByText(/طلب 1175 · سلمى الحوراني · فستان سهرة — بتالة كتف · جاهز/)).toBeNull();
-    expect(screen.getAllByText(/طلب 1175 .* تم التسليم/).length).toBeGreaterThanOrEqual(1);
+    // 1175 مجدول في «الجارية» (صف ح38 باللمس — لا بطاقة تحتاجك بعد التعديل)
+    await press(screen.getByText(/طلب 1175/));
+    expect(screen.getByText('تم التسليم')).toBeTruthy();
+    await press(screen.getByText('تم التسليم'));
+    // الورقة أُغلقت، وحالة البطاقة صارت «مُسلّم – بانتظار الدفع» — الطلب يظل في «يحتاجك»
+    // (تحصيله ما زال على المالك)، و«السجل» لحين الاكتمال لا يعرضه
+    expect(screen.queryByText(/طلب 1175 · سلمى الحوراني · فستان سهرة — بتالة كتف · مجدول/)).toBeNull();
+    expect(screen.getAllByText(/طلب 1175 .* مُسلّم – بانتظار الدفع/).length).toBeGreaterThanOrEqual(1);
     // الرقائق تعمل الآن (كانت عالقة على «الكل»): «السجل» يخفي بطاقة يحتاجك —
     // 1175 لم تُسوَّ بعد فلا هي في السجل — والعودة إلى «الكل» تظهرها مجددًا
     await press(screen.getByText('السجل'));
     expect(screen.queryByText(/طلب 1175/)).toBeNull();
-    expect(screen.getAllByText(/تمت التسوية|ملغى/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/مكتمل|ملغى/).length).toBeGreaterThanOrEqual(1);
     await press(screen.getByText('السجل'));
     expect(screen.getAllByText(/1175/).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('اعتماد طلب «يحتاج مراجعة» (1203) يجعله مؤكدًا', async () => {
+  test('اعتماد طلب «يحتاج مراجعة» (1203) يرفع العلم ويبقى مجدولًا في الجارية', async () => {
     await ownerOrders();
-    await clickEl(screen.getByText(/طلب 1203/));
+    // 1203 في «يحتاجك» ببطاقته (onClick) — الأول في التطابق
+    await clickEl(screen.getAllByText(/طلب 1203/)[0]!);
     expect(screen.getByText('اعتمد الطلب')).toBeTruthy();
     await press(screen.getByText('اعتمد الطلب'));
-    // 1203 صار في «الجارية» بشارة «مؤكد»
+    // 1203 صار في «الجارية» بشارة «مجدول» (حالة مانج لا تتغير بالاعتماد)
     const row = screen.getAllByText(/خالد الزعبي · بدلة كاملة/)[0];
     expect(row).toBeTruthy();
   });
 
   test('ورقة الطلب تحمل بياناته كاملة (السعر، الموعد، الحالة، الارتباط)', async () => {
     await ownerOrders();
-    await clickEl(screen.getByText(/طلب 1175/));
+    await press(screen.getByText(/طلب 1175/));
     expect(screen.getByText('العميل')).toBeTruthy();
     expect(screen.getByText('السعر')).toBeTruthy();
     expect(screen.getByText('الموعد')).toBeTruthy();

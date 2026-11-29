@@ -5,8 +5,8 @@
  * never happens, an over-payment never lands, delivering twice is recorded
  * once, and accepting one quote retires the others (السؤال 12).
  */
-import { SIM_TODAY } from '../data';
-import type { Delivery, Listing, Movement, Order } from '../data/types';
+import { SIM_TODAY, orderPaid } from '../data';
+import type { Delivery, Listing, Movement, Order, OrderStatus } from '../data/types';
 import { initialState, initialTasks, initialUi } from './initial';
 import { TASKS } from '../tasks/tasks';
 import type { SimAction, SimState } from './types';
@@ -81,6 +81,10 @@ export function reducer(state: SimState, action: SimAction): SimState {
         date: input.date ?? SIM_TODAY,
         time: nowTime(),
         type: input.type,
+        // MC2 — ورد مانج للحركة: الورقة الحالية بلا اختيار عملية فالاحتياط
+        // الميكانيكي (تحويل / داخل ← بيع أو طلب / خارج ← مصروف أو شراء)،
+        // وتعيد ورقة MC3 بناء الاختيار بمفاتيح مانج.
+        op: input.op ?? (input.type === 'transfer' ? 'transfer' : input.type === 'in' ? 'sale' : 'expense'),
         fund: input.type === 'transfer' ? undefined : input.fund,
         from: input.type === 'transfer' ? input.from : undefined,
         to: input.type === 'transfer' ? input.to : undefined,
@@ -140,7 +144,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
         dueDate: input.dueDate,
         time: input.time,
         durationMinutes: input.durationMinutes,
-        status: missing.length > 0 ? 'draft' : input.status,
+        status: 'scheduled', // أ2: بداية الطلب «مجدول» دائمًا — الناقص بعلم missing
         ...(missing.length > 0 ? { missing } : {}),
       };
       return { ...state, orders: [...state.orders, order] };
@@ -166,23 +170,26 @@ export function reducer(state: SimState, action: SimAction): SimState {
       return { ...state, orders, ui: { ...state.ui, lastDetrack: null } };
     }
     case 'order/deliver': {
-      // ر3.3 — double fast taps are recorded once.
+      // ر3.3 — double fast taps are recorded once. §4.1: سُلّم وبقي مبلغ ←
+      // «مُسلّم – بانتظار الدفع»، وسُلّم ولا متبقٍ ← «مكتمل»؛ وبلا سعر لا
+      // تسليم (E-PRICE-REQUIRED).
       const order = state.orders.find((o) => o.id === action.id);
-      if (!order || order.status === 'delivered') return state;
+      if (!order || order.status !== 'scheduled' || order.price === null) return state;
+      const paid = orderPaid(order, state.movements);
+      const status: OrderStatus = paid >= order.price ? 'completed' : 'deliveredUnpaid';
       return {
         ...state,
-        orders: state.orders.map((o) => (o.id === action.id ? { ...o, status: 'delivered' } : o)),
+        orders: state.orders.map((o) => (o.id === action.id ? { ...o, status } : o)),
       };
     }
     case 'order/status': {
-      // جولة المستخدم: the owner's review of a «يحتاج مراجعة» order — the
-      // only status transition the journeys need; everything else rides the
-      // real cards in part B.
+      // جولة المستخدم: اعتماد طلب «يحتاج مراجعة» يرفع العلم فقط — حالة
+      // مانج تبقى «مجدول» (أ1: خمس حالات لا سادسة).
       const order = state.orders.find((o) => o.id === action.id);
-      if (!order || order.status !== 'needsReview') return state;
+      if (!order || !order.needsReview) return state;
       return {
         ...state,
-        orders: state.orders.map((o) => (o.id === action.id ? { ...o, status: action.status } : o)),
+        orders: state.orders.map((o) => (o.id === action.id ? { ...o, needsReview: undefined } : o)),
       };
     }
 
@@ -198,10 +205,11 @@ export function reducer(state: SimState, action: SimAction): SimState {
         date: SIM_TODAY,
         time: nowTime(),
         type: 'in',
+        op: 'collect', // مانج: استلام مبلغ مستحق ← «تحصيل» (op.collect)
         fund: action.fund,
         amount: action.amount,
         party: debt.party,
-        note: 'دفعة دين',
+        note: 'تحصيل',
         linkedDebtId: debt.id,
         ...(debt.linkedOrderId ? { linkedOrderId: debt.linkedOrderId } : {}),
         saved: true,

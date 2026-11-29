@@ -1,8 +1,9 @@
 /**
- * SA2 — the trial data (addendum §5.2) as the project model. The tests assert
- * the addendum's own arithmetic: every fund balance equals the exact sum of
- * its movements, the total is 595.500 د, the wallet is −3 د, and the
- * reference values the screens and Ask answers quote all hold.
+ * SA2 — the trial data (addendum §5.2) as the project model، الآن بمانج (MC2).
+ * The tests assert the addendum's own arithmetic على الصندوقين: كل رصيد
+ * = مجموع حركاته بالضبط، نقد 271.250 د كما في الملحق، وحساب 324.250 د
+ * (البنكي + المحفظة −3)، والإجمالي 595.500 د، وقيم §5.2.3 المرجعية كلها
+ * ثابتة لأن جدول الحركات لم يتغير.
  */
 import { describe, expect, it } from 'vitest';
 import {
@@ -15,14 +16,19 @@ import {
   FUNDS,
   LISTINGS,
   MOVEMENTS,
+  MOVEMENT_OP_WORDS,
   ORDERS,
   SIM_TODAY,
+  debtAgeWord,
   debtsSummary,
   endOfDayBalances,
   fundBalance,
   incomeBetween,
   incomeByDay,
   monthStats,
+  orderExpectedProfit,
+  orderPaid,
+  orderStatusOf,
   outBetween,
   partyIncomeTotals,
   totalBalance,
@@ -32,8 +38,7 @@ import { PREV_WEEK_END, PREV_WEEK_START, WEEK_END, WEEK_START } from './index';
 
 const FILS = {
   cash: 271_250,
-  bank: 327_250,
-  wallet: -3_000,
+  account: 324_250,
   total: 595_500,
   weekIn: 294_750,
   weekInCount: 7,
@@ -43,35 +48,42 @@ const FILS = {
   monthIn: 1_055_500,
   monthOut: 460_000,
   monthOutCount: 8,
-  forYou: 57_500,
-  againstYou: 1_280_000,
+  forYou: 82_500,
+  againstYou: 1_472_000,
 } as const;
 
-describe('SA2 · funds: balance = the exact sum of its movements', () => {
-  it('cash is 271.250 د', () => {
-    expect(FUNDS.find((f) => f.id === 'cash')!.name).toBe('درج الكاش');
+describe('SA2 · الصندوقان: الرصيد = المجموع الدقيق لحركاته (أ4)', () => {
+  it('نقد is 271.250 د — كما في الملحق §5.2.2 نفسه', () => {
+    expect(FUNDS.find((f) => f.id === 'cash')!.name).toBe('نقد');
     expect(fundBalance(MOVEMENTS, 'cash')).toBe(FILS.cash);
   });
-  it('bank is 327.250 د', () => {
-    expect(fundBalance(MOVEMENTS, 'bank')).toBe(FILS.bank);
+  it('حساب is 324.250 د — البنكي 327.250 + المحفظة −3 (المصطلحات: بنك أو محفظة إلكترونية = حساب)', () => {
+    expect(FUNDS.find((f) => f.id === 'account')!.name).toBe('حساب');
+    expect(fundBalance(MOVEMENTS, 'account')).toBe(FILS.account);
+    expect(FUNDS).toHaveLength(2); // أ4: صندوقان كحد أقصى
   });
-  it('wallet is −3 د (a negative fund)', () => {
-    expect(fundBalance(MOVEMENTS, 'wallet')).toBe(FILS.wallet);
-    expect(FILS.wallet).toBe(-3_000);
-  });
-  it('the transfer counts once out of cash and once into bank', () => {
+  it('the transfer counts once out of نقد and once into حساب', () => {
     const transfer = MOVEMENTS.find((m) => m.id === 'ح21')!;
     expect(transfer.type).toBe('transfer');
     const cashWith = fundBalance(MOVEMENTS, 'cash');
-    const bankWith = fundBalance(MOVEMENTS, 'bank');
+    const accountWith = fundBalance(MOVEMENTS, 'account');
     const movementsWithOutTransfer = MOVEMENTS.filter((m) => m.id !== 'ح21');
     expect(fundBalance(movementsWithOutTransfer, 'cash') - 45_000).toBe(cashWith);
-    expect(fundBalance(movementsWithOutTransfer, 'bank') + 45_000).toBe(bankWith);
+    expect(fundBalance(movementsWithOutTransfer, 'account') + 45_000).toBe(accountWith);
+  });
+  it('رصيد سالب ممكن، والقاعدة نفسها تحسبه (اختبار على بيانات مُركّبة)', () => {
+    // الحالة الصعبة (w.negative_box) تختبر على مجموع حركات سلبي — القاعدة
+    // نفسها (الأرصدة = مجموع الحركات) هي ما ينتج السالب.
+    const synthetic = [
+      { id: 'س1', op: 'sale', date: '2026-11-27', time: '09:00', type: 'in', fund: 'account', amount: 10_000, party: null, note: '', saved: true },
+      { id: 'س2', op: 'expense', date: '2026-11-27', time: '10:00', type: 'out', fund: 'account', amount: 15_000, party: null, note: '', saved: true },
+    ] as const;
+    expect(fundBalance(synthetic, 'account')).toBe(-5_000);
   });
 });
 
-describe('SA2 · the total and the fixed date', () => {
-  it('the total across the three funds is 595.500 د', () => {
+describe('SA2 · الإجمالي والتاريخ المثبت', () => {
+  it('the total across the two boxes is 595.500 د', () => {
     expect(totalBalance(MOVEMENTS)).toBe(FILS.total);
   });
   it('the simulation date is fixed at Friday 27/11/2026', () => {
@@ -150,29 +162,108 @@ describe('SA2 · §5.2.3 reference values', () => {
   });
 });
 
-describe('SA2 · debts summary', () => {
-  it('لك 57.500 د from two customers, عليك 1,280 د from one supplier', () => {
-    const s = debtsSummary(DEBTS);
-    expect(s.forYou).toBe(FILS.forYou);
-    expect(s.forYouParties).toBe(2);
-    expect(s.againstYou).toBe(FILS.againstYou);
-    expect(s.againstYouParties).toBe(1);
+describe('SA2 · أنواع العمليات على الصفوف (§3)', () => {
+  it('كل حركة تحمل ورد مانج، والصفوف المجمّعة كما في R-28', () => {
+    expect(MOVEMENTS.find((m) => m.id === 'ح1')!.op).toBe('deliver'); // تسليم طقم العرس كاملاً
+    expect(MOVEMENTS.find((m) => m.id === 'ح15')!.op).toBe('deliver'); // تسليم مع تحصيل ← تسليم
+    expect(MOVEMENTS.find((m) => m.id === 'ح5')!.op).toBe('prepayment');
+    expect(MOVEMENTS.find((m) => m.id === 'ح10')!.op).toBe('collect');
+    expect(MOVEMENTS.find((m) => m.id === 'ح13')!.op).toBe('collect');
+    expect(MOVEMENTS.find((m) => m.id === 'ح14')!.op).toBe('saleDeliveryCost');
+    expect(MOVEMENTS.find((m) => m.id === 'ح16')!.op).toBe('prepayment');
+    expect(MOVEMENTS.find((m) => m.id === 'ح19')!.op).toBe('prepayment');
+    expect(MOVEMENTS.find((m) => m.id === 'ح21')!.op).toBe('transfer');
+    expect(MOVEMENT_OP_WORDS.sale).toBe('بيع أو طلب');
+    expect(MOVEMENT_OP_WORDS.expense).toBe('مصروف أو شراء');
   });
-  it('د1: سلمى remaining 45, د2 overdue, د4 settled', () => {
-    expect(DEBTS.find((d) => d.id === 'د1')!.remaining).toBe(45_000);
-    expect(DEBTS.find((d) => d.id === 'د2')!.overdue).toBe(true);
-    expect(DEBTS.find((d) => d.id === 'د4')!.settled).toBe(true);
+  it('تصنيفات المصروف من §10.2 فقط، وتوصيل طلب من الطلب', () => {
+    expect(MOVEMENTS.find((m) => m.id === 'ح2')!.category).toBe('materials_packaging');
+    expect(MOVEMENTS.find((m) => m.id === 'ح4')!.category).toBe('utilities');
+    expect(MOVEMENTS.find((m) => m.id === 'ح12')!.category).toBe('tools');
+    expect(MOVEMENTS.find((m) => m.id === 'ح14')!.category).toBe('sale_delivery');
   });
 });
 
-describe('SA2 · orders and the week strip counts', () => {
-  it('12 workshop orders; 1190 is a draft missing price and date', () => {
+describe('SA2 · المستحقات والالتزامات بأنواعها السبعة وعمرها (أ5/ب7)', () => {
+  it('لك 82.500 د من 3 عملاء، وعليك 1,472 د من 4 أطراف', () => {
+    const s = debtsSummary(DEBTS);
+    expect(s.forYou).toBe(FILS.forYou);
+    expect(s.forYouParties).toBe(3);
+    expect(s.againstYou).toBe(FILS.againstYou);
+    expect(s.againstYouParties).toBe(4);
+  });
+  it('الأنواع السبعة كلها موجودة في البيانات', () => {
+    const kinds = new Set(DEBTS.map((d) => d.kind));
+    expect(kinds).toEqual(new Set(['saleRemainder', 'priorReceivable', 'loan', 'supplier', 'priorPayable', 'borrowed', 'customerRefund']));
+  });
+  it('د1: سلمى متبقٍ على طلب، د2 متأخر مستحق سابق، د4 سُدّد', () => {
+    expect(DEBTS.find((d) => d.id === 'د1')!.remaining).toBe(45_000);
+    expect(DEBTS.find((d) => d.id === 'د1')!.kind).toBe('saleRemainder');
+    expect(DEBTS.find((d) => d.id === 'د2')!.overdue).toBe(true);
+    expect(DEBTS.find((d) => d.id === 'د2')!.kind).toBe('priorReceivable');
+    expect(DEBTS.find((d) => d.id === 'د4')!.settled).toBe(true);
+  });
+  it('العمر بقواعد R-19 حرفيًا على بيانات التجربة', () => {
+    // د2 since 25/11 → يومان; د5 since 13/11 → 14 يومًا ← أسبوعين;
+    // د3 since 15/11 → 12 يومًا ← منذ 12 يوماً; د6 منذ 28/10 → 30 ← 4 أسابيع
+    expect(debtAgeWord('2026-11-25')).toBe('منذ يومين');
+    expect(debtAgeWord('2026-11-13')).toBe('منذ أسبوعين');
+    expect(debtAgeWord('2026-11-15')).toBe('منذ 12 يوماً');
+    expect(debtAgeWord('2026-10-28')).toBe('منذ 4 أسابيع');
+    // حواف R-19 كاملة على تواريخ مُركّبة:
+    expect(debtAgeWord('2026-11-27')).toBe('اليوم');
+    expect(debtAgeWord('2026-11-26')).toBe('منذ يوم');
+    expect(debtAgeWord('2026-11-20')).toBe('منذ 7 أيام');
+    expect(debtAgeWord('2026-10-02')).toBe('منذ شهر'); // 56 يومًا ← شهر
+    expect(debtAgeWord('2026-09-02')).toBe('منذ شهرين'); // 86 ← شهرين
+  });
+});
+
+describe('SA2 · المدفوع والربح المتوقع للطلبات (أ9)', () => {
+  it('المدفوع = الدفعة المقدمة + مجموع الحركات المرتبطة', () => {
+    const o1172 = ORDERS.find((o) => o.id === '1172')!;
+    expect(orderPaid(o1172, MOVEMENTS)).toBe(35_000); // ح13
+    const o1195 = ORDERS.find((o) => o.id === '1195')!;
+    expect(orderPaid(o1195, MOVEMENTS)).toBe(40_000); // ح19 الدفعة المقدمة
+    const o1186 = ORDERS.find((o) => o.id === '1186')!;
+    expect(orderPaid(o1186, MOVEMENTS)).toBe(85_000); // ح15 كاملاً
+  });
+  it('الربح المتوقع = السعر − التكلفة حين يعرفان', () => {
+    expect(orderExpectedProfit(ORDERS.find((o) => o.id === '1175')!)).toBe(20_000);
+    expect(orderExpectedProfit(ORDERS.find((o) => o.id === '1198')!)).toBe(15_000);
+    expect(orderExpectedProfit(ORDERS.find((o) => o.id === '1190')!)).toBeNull(); // لا سعر
+  });
+  it('الطلبات ببنود: منتج وكمية بكسور ووحدة وسعر', () => {
+    const o1207 = ORDERS.find((o) => o.id === '1207')!;
+    expect(o1207.lines![0]!.qty).toBe(12.5); // الكسور
+    expect(o1207.lines![0]!.unit).toBe('متر');
+    expect(o1207.prepaid).toBe(12_000); // دفعتها المقدمة (تُردّ — د8)
+    expect(ORDERS.find((o) => o.id === '1195')!.lines![0]!.price).toBe(35_000);
+  });
+});
+
+describe('SA2 · الطلبات بحالاتها الخمس (أ1/§4.1)', () => {
+  it('12 workshop order؛ 1190 مجدول ببيانات غير مكتملة', () => {
     expect(ORDERS.filter((o) => o.project === 'yasmine')).toHaveLength(12);
-    const draft = ORDERS.find((o) => o.id === '1190')!;
-    expect(draft.status).toBe('draft');
-    expect(draft.price).toBeNull();
-    expect(draft.dueDate).toBeNull();
-    expect(draft.missing).toEqual(['السعر', 'الموعد']);
+    const incomplete = ORDERS.find((o) => o.id === '1190')!;
+    expect(incomplete.status).toBe('scheduled');
+    expect(incomplete.price).toBeNull();
+    expect(incomplete.dueDate).toBeNull();
+    expect(incomplete.missing).toEqual(['السعر', 'الموعد']);
+  });
+  it('1172 مُسلّم – بانتظار الدفع، و1175 مجدول، و1180/1186 مكتملان، و1207 ملغى', () => {
+    expect(ORDERS.find((o) => o.id === '1172')!.status).toBe('deliveredUnpaid');
+    expect(ORDERS.find((o) => o.id === '1175')!.status).toBe('scheduled');
+    expect(ORDERS.find((o) => o.id === '1180')!.status).toBe('completed');
+    expect(ORDERS.find((o) => o.id === '1186')!.status).toBe('completed');
+    expect(ORDERS.find((o) => o.id === '1207')!.status).toBe('cancelled');
+  });
+  it('«متأخر» مشتق لا يُخزّن: مجدول تاريخه مضى', () => {
+    // لا يوجد في بيانات التجربة طلب متأخر — الاشتقاق يُختبر على حالة مُركّبة:
+    expect(orderStatusOf({ status: 'scheduled', dueDate: '2026-11-25' })).toBe('overdue');
+    expect(orderStatusOf({ status: 'scheduled', dueDate: '2026-11-28' })).toBe('scheduled');
+    expect(orderStatusOf({ status: 'deliveredUnpaid', dueDate: '2026-11-20' })).toBe('deliveredUnpaid');
+    expect(ORDERS.every((o) => o.status !== 'overdue')).toBe(true);
   });
   it('week items: Thu 26 one, Fri 27 two, Sat 28 two', () => {
     const byDate = (d: string) => ORDERS.filter((o) => o.project === 'yasmine' && o.dueDate === d);
@@ -239,16 +330,16 @@ describe('جولة المستخدم · the data is one coherent life across role
   it('the §5.1 buyer market stays 5 listings', () => {
     expect(visibleListings(LISTINGS).map((l) => l.id)).toEqual(['ع1', 'ع2', 'ع4', 'ع6', 'ع7']);
   });
-  it('the hard cases exist: a long name, a negative fund, a missing value, a big amount', () => {
+  it('the hard cases exist: a long name, a negative rule, a missing value, a big amount', () => {
     const long = 'مؤسسة الخطيب للأقمشة والأستك';
     expect(MOVEMENTS.some((m) => m.party === long)).toBe(true);
     expect(LISTINGS.some((l) => l.supplier === long)).toBe(true);
     expect(DEBTS.some((d) => d.party === long && d.side === 'againstYou')).toBe(true);
-    // سالب: المحفظة
-    expect(fundBalance(MOVEMENTS.filter((m) => m.saved), 'wallet')).toBe(-3000);
+    // السالب: القاعدة (الأرصدة = مجموع الحركات) تنتجه حين يكون المجموع سالبًا
+    // — بيانات التجربة صندوقان موجبان، فالصعب يُختبر على مجموع مُركّب (فوق).
     // مفقود «—»: طلب بلا سعر
     expect(ORDERS.some((o) => o.price === null)).toBe(true);
-    // كبير: 450 د (طقم العرس) و1,280 د (دين الخطيب)
+    // كبير: 450 د (طقم العرس) و1,280 د (فاتورة الخطيب)
     expect(MOVEMENTS.some((m) => m.amount === 450_000)).toBe(true);
     expect(DEBTS.some((d) => d.total === 1_280_000)).toBe(true);
   });

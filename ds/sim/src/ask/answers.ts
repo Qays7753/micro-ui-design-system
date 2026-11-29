@@ -34,7 +34,7 @@ function totalOf(s: SimStateLike): number {
 }
 
 /** One fund's live balance (fils) — a transfer leaves it and enters the other. */
-function fundOf(s: SimStateLike, id: 'cash' | 'bank' | 'wallet'): number {
+function fundOf(s: SimStateLike, id: 'cash' | 'account'): number {
   let bal = 0;
   for (const m of s.movements) {
     if (!m.saved) continue;
@@ -48,10 +48,13 @@ function fundOf(s: SimStateLike, id: 'cash' | 'bank' | 'wallet'): number {
   return bal;
 }
 
-/** Party-count grammar: عميل واحد / عميلين / N عملاء. */
+/** Party-count grammar: عميل واحد / عميلين / ثلاثة عملاء — بلا أرقام في
+ *  أجزاء الكلمات (23.22: المبالغ في أجزاء المبلغ وحدها؛ والعدد الملفوظ هنا
+ *  لا يصل رقمًا). */
 function partiesWord(n: number): string {
   if (n === 1) return 'عميل واحد';
   if (n === 2) return 'عميلين';
+  if (n === 3) return 'ثلاثة عملاء';
   return `${n} عملاء`;
 }
 
@@ -60,17 +63,12 @@ function openForYou(s: SimStateLike) {
   return s.debts.filter((d) => !d.settled && d.side === 'forYou');
 }
 
-/** The order's status word (§2.2.1). */
+/** The order's status word — مانج's five (§4.1) حرفيًا. */
 const STATUS_WORDS: Record<string, string> = {
-  delivered: 'تم التسليم',
-  ready: 'جاهز',
-  settled: 'تمت التسوية',
-  draft: 'مسودة',
-  tentative: 'اتفاق مبدئي',
-  confirmed: 'مؤكد',
-  inProgress: 'قيد التنفيذ',
-  needsReview: 'يحتاج مراجعة',
-  postponed: 'مؤجل',
+  scheduled: 'مجدول',
+  overdue: 'متأخر',
+  deliveredUnpaid: 'مُسلّم – بانتظار الدفع',
+  completed: 'مكتمل',
   cancelled: 'ملغى',
 };
 
@@ -129,24 +127,24 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     keys: ['صناديق'],
     build: (s) => {
       const total = totalOf(s);
-      const walletNegative = fundOf(s, 'wallet') < 0;
-      const funds = (['cash', 'bank', 'wallet'] as const).map((id) => [
-        cell(id === 'cash' ? 'درج الكاش' : id === 'bank' ? 'الحساب البنكي' : 'المحفظة'),
+      const accountNegative = fundOf(s, 'account') < 0;
+      const funds = (['cash', 'account'] as const).map((id) => [
+        cell(id === 'cash' ? 'نقد' : 'حساب'),
         cellAmount(fundOf(s, id)),
       ] as const);
       return [
         {
           kind: 'answer',
-          inline: walletNegative
-            ? [w('في الصناديق '), a(total), w(' د. المحفظة رصيدها سالب.')]
+          inline: accountNegative
+            ? [w('في الصناديق '), a(total), w(' د. الحساب رصيده سالب.')]
             : [w('في الصناديق '), a(total), w(' د.')],
         },
-        { kind: 'computed', fils: total, source: 'الصناديق الثلاثة' },
+        { kind: 'computed', fils: total, source: 'الصندوقان' },
         { kind: 'table', headers: ['الصندوق', 'الرصيد'], rows: funds },
       ];
     },
   },
-  // س3 — مين عليه دين لي؟
+  // س3 — مين عليه مستحق لي؟
   {
     role: 'owner',
     question: 'مين عليه دين لي؟',
@@ -157,12 +155,12 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
       const total = open.reduce((t, d) => t + d.remaining, 0);
       const inline: AskInlinePart[] =
         open.length === 0
-          ? [w('لا ديون لك عند أحد.')]
+          ? [w('لا مستحقات لك عند أحد.')]
           : [
-              w('لك '),
+              w('المستحقات لك '),
               a(total),
               w(` د عند ${partiesWord(open.length)}`),
-              ...overdue.slice(0, 1).flatMap((d) => [w(` دين ${d.party} متأخر.`)]),
+              ...overdue.slice(0, 1).flatMap((d) => [w(` مستحق ${d.party} متأخر.`)]),
             ];
       const rows = open.map((d) => [
         cell(d.party),
@@ -175,7 +173,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
       ];
       if (open.length > 0) {
         const nav = overdue[0] ?? open[0]!;
-        parts.push({ kind: 'nav', label: `دين ${nav.party}`, target: nav.id });
+        parts.push({ kind: 'nav', label: `مستحق ${nav.party}`, target: nav.id });
       }
       return parts;
     },
@@ -230,7 +228,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     keys: ['سجل', 'مصروف'],
     build: () => [
       { kind: 'answer', inline: [w('هذه مسودة. راجعها واحفظها.')] },
-      { kind: 'draft', type: 'out', amount: 7_000, fund: 'درج الكاش', party: null, note: 'طباعة ملصق أسعار' },
+      { kind: 'draft', type: 'out', amount: 7_000, fund: 'نقد', party: null, note: 'طباعة ملصق أسعار' },
     ],
   },
   // س7 — سجّل بيع 25 دينار لرنا العبادي

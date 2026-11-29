@@ -20,7 +20,7 @@ function run(...actions: SimAction[]): SimState {
 /** ر2.1's ending: the exact new movement saved (27/11, not the 19/11 one). */
 const R21 = run({
   type: 'movement/save',
-  input: { type: 'in', fund: 'bank', amount: 145_750, party: 'سلمى الحوراني', note: 'طقم' },
+  input: { type: 'in', fund: 'account', amount: 145_750, party: 'سلمى الحوراني', note: 'طقم' },
 });
 
 describe('SA5 · the 17 tasks are complete and ordered', () => {
@@ -62,14 +62,14 @@ describe('SA5 · every condition fails on the pristine state', () => {
 });
 
 describe('SA5 · each condition on its synthetic state', () => {
-  it('ر2.1: a new inside movement, bank, 145.750, سلمى, today', () => {
+  it('ر2.1: a new inside movement, حساب, 145.750, سلمى, today', () => {
     expect(TASKS[0]!.condition(R21)).toBe(true);
     // The journey's own trap: the 19/11 movement with the same values does not count.
     expect(
       TASKS[0]!.condition(
         run({
           type: 'movement/save',
-          input: { type: 'in', fund: 'bank', amount: 145_750, party: 'سلمى الحوراني', note: 'فستان خطوبة' },
+          input: { type: 'in', fund: 'account', amount: 145_750, party: 'سلمى الحوراني', note: 'فستان خطوبة' },
         }),
       ),
     ).toBe(true);
@@ -80,11 +80,11 @@ describe('SA5 · each condition on its synthetic state', () => {
       ),
     ).toBe(false);
   });
-  it('ر2.2: a NEW transfer cash → bank 45 (the original ح21 never counts)', () => {
-    const s = run({ type: 'movement/save', input: { type: 'transfer', from: 'cash', to: 'bank', amount: 45_000, party: null, note: 'إيداع' } });
+  it('ر2.2: a NEW transfer نقد → حساب 45 (the original ح21 never counts)', () => {
+    const s = run({ type: 'movement/save', input: { type: 'transfer', from: 'cash', to: 'account', amount: 45_000, party: null, note: 'تحويل' } });
     expect(TASKS[1]!.condition(s)).toBe(true);
     expect(
-      TASKS[1]!.condition(run({ type: 'movement/save', input: { type: 'transfer', from: 'bank', to: 'cash', amount: 45_000, party: null, note: 'x' } })),
+      TASKS[1]!.condition(run({ type: 'movement/save', input: { type: 'transfer', from: 'account', to: 'cash', amount: 45_000, party: null, note: 'x' } })),
     ).toBe(false);
     // The reverse direction alone never satisfies it either.
     expect(TASKS[1]!.condition(S())).toBe(false);
@@ -95,12 +95,11 @@ describe('SA5 · each condition on its synthetic state', () => {
   it('ر2.4: amounts hidden', () => {
     expect(TASKS[3]!.condition(run({ type: 'amountsHidden/set', hidden: true }))).toBe(true);
   });
-  it('ر3.1: the new order, مؤكد or اتفاق مبدئي', () => {
+  it('ر3.1: the new order saves «مجدول» (أ2 — لا حالات أخرى)', () => {
     const base = { customer: 'سلمى الحوراني', content: 'فستان سهرة', price: 45_000, dueDate: '2026-11-28', time: '16:00', durationMinutes: null };
-    expect(TASKS[4]!.condition(run({ type: 'order/save', input: { ...base, status: 'confirmed' } }))).toBe(true);
-    expect(TASKS[4]!.condition(run({ type: 'order/save', input: { ...base, status: 'tentative' } }))).toBe(true);
-    // Without a price it stays a draft → the condition does not hold.
-    expect(TASKS[4]!.condition(run({ type: 'order/save', input: { ...base, price: null, status: 'confirmed' } }))).toBe(false);
+    expect(TASKS[4]!.condition(run({ type: 'order/save', input: { ...base } }))).toBe(true);
+    // Without a price it stays ببيانات غير مكتملة → the condition does not hold (السعر مطلوب في isIn).
+    expect(TASKS[4]!.condition(run({ type: 'order/save', input: { ...base, price: null } }))).toBe(false);
     // The ORIGINAL 1175 (same values, dated 27/11) never satisfies it.
     expect(TASKS[4]!.condition(S())).toBe(false);
   });
@@ -109,7 +108,7 @@ describe('SA5 · each condition on its synthetic state', () => {
     expect(TASKS[5]!.condition(s)).toBe(true);
     expect(TASKS[5]!.condition(run({ type: 'ui/navigate', screen: 'ordersCalendar' }))).toBe(false);
   });
-  it('ر3.3: 1175 delivered', () => {
+  it('ر3.3: 1175 مُسلّم – بانتظار الدفع', () => {
     expect(TASKS[6]!.condition(run({ type: 'order/deliver', id: '1175' }))).toBe(true);
   });
   it('ر4.1: the new delivery to حي معصوم, عمر, today 4:00 م, awaiting quote', () => {
@@ -259,11 +258,11 @@ describe('SA5 · the progress label (§5.4.1)', () => {
   it('«3/17 · <جملة المهمة>» — the bar shows the done count with the current sentence', () => {
     let s = S();
     s = reducer(s, { type: 'task/start', index: 0 });
-    expect(taskBarLabel(TASKS, s.tasks.current, s.tasks.statuses)).toBe('0/17 · سجّل بيعاً بـ145.750 د دخل الحساب البنكي من سلمى الحوراني');
+    expect(taskBarLabel(TASKS, s.tasks.current, s.tasks.statuses)).toBe('0/17 · سجّل دفعة مقدمة بـ145.750 د دخلت حساب من سلمى الحوراني');
     s = reducer(s, { type: 'task/succeed' });
     s = reducer(s, { type: 'task/succeed', index: 1 });
     s = reducer(s, { type: 'task/start', index: 2 });
-    expect(taskBarLabel(TASKS, s.tasks.current, s.tasks.statuses)).toBe('2/17 · سجّل دفعة 35 د من دين سلمى الحوراني');
+    expect(taskBarLabel(TASKS, s.tasks.current, s.tasks.statuses)).toBe('2/17 · حصّل 35 د من مستحق سلمى الحوراني');
     expect(tasksProgress(s.tasks.statuses)).toBe(2);
   });
 });

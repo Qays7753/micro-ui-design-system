@@ -58,10 +58,10 @@ describe('جولة المستخدم — Ask يجيب من البيانات ال�
     expect(screen.getByText('اليوم · الداخل')).toBeTruthy();
   });
 
-  test('س3: الديون تجيب بأبو محمد المتأخر وصف يفتح الدين', async () => {
+  test('س3: المستحقات تجيب بأبو محمد المتأخر وصف يفتح المتبقٍ عليه', async () => {
     await openAsk('ورشة الياسمين للخياطة');
     await askQuestion('مين عليه دين لي؟');
-    expect(screen.getAllByText(/عند عميلين/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/عند ثلاثة عملاء/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/متأخر/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/أبو محمد/).length).toBeGreaterThanOrEqual(1);
   });

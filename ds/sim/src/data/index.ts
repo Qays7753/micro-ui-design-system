@@ -2,11 +2,13 @@
  * Trial data — the §5.2 model assembled, plus pure selectors over it.
  * The selectors are the single source of every computed number the screens
  * and the Ask answers show (SA4's test asserts they match the addendum).
+ * MC2: الأرصدة = مجموع الحركات (لا ثوابت رصيد)، ومشتق «متأخر» (§4.1)،
+ * وعمر المستحق بقواعد R-19، والمدفوع من الحركات المرتبطة.
  */
 import { DEBTS, FUNDS, MOVEMENTS, ORDERS, OTHER_PARTIES, PROJECTS, REEF } from './workspace';
 import { DELIVERIES, DRIVERS, QUOTE_EXPIRY_MINUTES } from './delivery';
 import { LISTINGS, NOTIFICATIONS, REVIEW_QUEUE, DRIVERS_QUEUE, REPORTS_QUEUE } from './market';
-import type { FundId, Listing, Movement, Order } from './types';
+import type { Debt, DebtKind, FundId, Listing, Movement, MovementOp, Order, OrderStatus } from './types';
 import { SIM_TODAY, WEEK_END, WEEK_START } from './types';
 
 export { PROJECTS, FUNDS, MOVEMENTS, DEBTS, ORDERS, REEF, DELIVERIES, DRIVERS, QUOTE_EXPIRY_MINUTES, LISTINGS, REVIEW_QUEUE, DRIVERS_QUEUE, REPORTS_QUEUE, NOTIFICATIONS, OTHER_PARTIES };
@@ -35,9 +37,98 @@ export function fundBalance(movements: readonly Movement[], fund: FundId): numbe
   return movements.reduce((sum, m) => sum + movementEffectOnFund(m, fund), 0);
 }
 
-/** The total across the three funds (§5.2.2: 595.500 د). */
+/** The total across the two boxes (أ4): نقد 271.250 د + حساب 324.250 د. */
 export function totalBalance(movements: readonly Movement[]): number {
   return FUNDS.reduce((sum, f) => sum + fundBalance(movements, f.id), 0);
+}
+
+/**
+ * §4.1 — حالة الطلب المعروضة من الخمس: «متأخر» لا يُخزّن أبدًا — هو مجدول
+ * تاريخه المخطط مضى (بمعزل اليوم المثبت للمحاكاة).
+ */
+export function orderStatusOf(o: Pick<Order, 'status' | 'dueDate'>, today: string = SIM_TODAY): OrderStatus {
+  if (o.status === 'scheduled' && o.dueDate && o.dueDate < today) return 'overdue';
+  return o.status;
+}
+
+/** أ9 — المدفوع على الطلب = الدفعة المقدمة + مجموع حركاته المرتبطة المحفوظة. */
+export function orderPaid(o: Pick<Order, 'id' | 'prepaid'>, movements: readonly Movement[]): number {
+  const linked = movements
+    .filter((m) => m.saved && m.linkedOrderId === o.id && m.type === 'in')
+    .reduce((s, m) => s + m.amount, 0);
+  return (o.prepaid ?? 0) + linked;
+}
+
+/** أ9 — الربح المتوقع حسب تكلفة منتجاتك (لا يدخل صافي الربح). */
+export function orderExpectedProfit(o: Pick<Order, 'price' | 'cost'>): number | null {
+  return o.price !== null && o.cost != null ? o.price - o.cost : null;
+}
+
+/** ورد نوع الرصيد حرفيًا (§4.2) — في بطاقة المستحق/الالتزام وفي فلاترها. */
+export const DEBT_KIND_WORDS: Record<DebtKind, string> = {
+  saleRemainder: 'متبقٍ على طلب',
+  priorReceivable: 'مستحق سابق',
+  loan: 'سلفة لشخص',
+  supplier: 'مورد',
+  priorPayable: 'التزام سابق',
+  borrowed: 'مبلغ مستدان من شخص',
+  customerRefund: 'رد لعميل',
+};
+
+/** ورد نوع العملية حرفيًا (§3) — أول ورد في صف الحركة. */
+export const MOVEMENT_OP_WORDS: Record<MovementOp, string> = {
+  opening: 'الرصيد الافتتاحي',
+  priorReceivable: 'مستحق سابق',
+  priorPayable: 'التزام سابق',
+  sale: 'بيع أو طلب',
+  prepayment: 'دفعة مقدمة',
+  deliver: 'تسليم',
+  cancelSale: 'إلغاء طلب',
+  return: 'مرتجع',
+  priceCorrection: 'تصحيح السعر',
+  undoDelivery: 'إلغاء التسليم',
+  collect: 'تحصيل',
+  writeoff: 'لن يُحصّل',
+  pay: 'سداد',
+  expense: 'مصروف أو شراء',
+  saleDeliveryCost: 'توصيل طلب',
+  deposit: 'إيداع',
+  withdraw: 'سحب',
+  transfer: 'تحويل',
+  reconcile: 'المطابقة',
+};
+
+/**
+ * ب7/R-19 — عمر المستحق بقواعد مانج حرفيًا: اليوم، منذ يوم، منذ يومين،
+ * منذ N أيام (3–10)، منذ N يوماً (11–13)، أسابيع 2+ من اليوم 14 (أسبوعين
+ * ثم N أسابيع)، وأشهر 1+ من اليوم 56 (شهر، شهرين، N أشهر، N شهراً).
+ */
+export function debtAgeWord(since: string, today: string = SIM_TODAY): string {
+  const days = Math.max(
+    0,
+    Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${since}T00:00:00Z`)) / 86_400_000),
+  );
+  if (days === 0) return 'اليوم';
+  if (days === 1) return 'منذ يوم';
+  if (days === 2) return 'منذ يومين';
+  if (days <= 10) return `منذ ${days} أيام`;
+  if (days <= 13) return `منذ ${days} يوماً`;
+  if (days <= 55) {
+    const weeks = Math.floor(days / 7);
+    return weeks === 2 ? 'منذ أسبوعين' : `منذ ${weeks} أسابيع`;
+  }
+  const months = Math.floor(days / 30);
+  if (months === 1) return 'منذ شهر';
+  if (months === 2) return 'منذ شهرين';
+  return months <= 10 ? `منذ ${months} أشهر` : `منذ ${months} شهراً`;
+}
+
+/** أ5 — مفتوح المستحقات/الالتزامات بأنواعها، والأقدم عمرًا أولًا. */
+export function openBalances(debts: readonly Debt[], side: Debt['side']): Array<Debt & { age: string }> {
+  return debts
+    .filter((d) => d.side === side && !d.settled)
+    .map((d) => ({ ...d, age: debtAgeWord(d.since) }))
+    .sort((a, b) => a.since.localeCompare(b.since));
 }
 
 /** Income (type 'in') between two ISO dates inclusive. */
@@ -154,11 +245,10 @@ export function visibleListings(listings: readonly Listing[]): Listing[] {
 export function todayNeedsYou(): { kind: string; ref: string; reason: string }[] {
   return [
     { kind: 'quote', ref: 'ت1', reason: 'عروض أسعار سارية' },
-    { kind: 'order', ref: '1203', reason: 'طلبات «يحتاج مراجعة»' },
-    { kind: 'debt', ref: 'د2', reason: 'ديون متأخرة' },
-    { kind: 'fund', ref: 'wallet', reason: 'صناديق برصيد سالب' },
-    { kind: 'order', ref: '1175', reason: 'طلبات «جاهز»' },
-    { kind: 'order', ref: '1172', reason: 'طلبات «تم التسليم»' },
+    { kind: 'needsReview', ref: '1203', reason: 'طلبات «يحتاج مراجعة»' },
+    { kind: 'overdueReceivable', ref: 'د2', reason: 'المستحقات المتأخرة' },
+    { kind: 'incomplete', ref: '1190', reason: 'بيانات غير مكتملة' },
+    { kind: 'deliveredUnpaid', ref: '1172', reason: 'طلبات بانتظار التحصيل' },
     { kind: 'proposal', ref: 'ت3', reason: 'مقترحات تعذّر' },
     { kind: 'draft', ref: 'draft-1', reason: 'مسودات' },
   ];

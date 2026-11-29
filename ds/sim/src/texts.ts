@@ -83,14 +83,17 @@ export const FINANCE_HERO = {
   counted: { zero: 'لا حركات', one: 'حركة واحدة', two: 'حركتان', few: 'حركات', many: 'حركة' },
 } as const;
 
-/** The needs-you reasons (§5.1 ترتيب «يحتاجك» في «مشروع اليوم»). */
+/** The needs-you reasons — MC2: كلمات مانج في مكانها (المستحقات المتأخرة
+ *  s.overdue_receivables، وبيانات غير مكتملة l.incomplete، وطلبات بانتظار
+ *  التحصيل من مُسلّم – بانتظار الدفع). عروض التوصيل والمقترحات تبقى على
+ *  كلماتها (ما ليس في مانج يبقى على المراجع السابقة). */
 export const NEEDS_YOU_REASONS = {
   quote: 'عروض أسعار سارية',
   needsReview: 'طلبات «يحتاج مراجعة»',
-  overdueDebt: 'ديون متأخرة',
+  overdueReceivable: 'المستحقات المتأخرة',
   negativeFund: 'صناديق برصيد سالب',
-  ready: 'طلبات «جاهز»',
-  delivered: 'طلبات «تم التسليم»',
+  incomplete: 'بيانات غير مكتملة',
+  deliveredUnpaid: 'طلبات بانتظار التحصيل',
   proposal: 'مقترحات تعذّر',
   draft: 'مسودات',
 } as const;
