@@ -97,9 +97,40 @@ export function AskVoiceRow() {
   );
 }
 
-/** The sheet's own body rhythm. */
+/** The sheet's own body rhythm. م2-أ (تشخيص الهاتف 0.3.13): الغلاف يلف كل
+ *  محتوى الأوراق فلا يطابق عقد حجز المكتبة «الابن المdirect»
+ *  (`.mds-sheet-body:has(> .mds-action-bar)`) — آخر نص في الورقة ظل تحت
+ *  زر الشريط (سجّل حركة 37px، طلب جديد 22px، Ask 16px). الحجز هنا داخل
+ *  الغلاف بارتفاع الشريط **الفعلي** (قياس حي بـResizeObserver يتبع كل
+ *  خط) — هذا تركيب التطبيق الصحيح، لا التفاف: عقد الابن المباشر الضيق
+ *  في المكتبة يبقى مسجلًا للوكيل الأول (DIAGNOSIS-PHONE الالتفاف 23). */
 function SheetBody({ children }: { children: React.ReactNode }) {
-  return <div className="sim-sheet__body">{children}</div>;
+  const ref = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    // آخر شريط في الورقة (غلاف SaveButton يركّب ActionBar داخل
+    // .sim-save-bar — فليس ابنًا مباشرًا دائمًا).
+    const bars = el.querySelectorAll<HTMLElement>('.mds-action-bar');
+    const bar = bars[bars.length - 1];
+    if (!bar) return undefined;
+    const set = () => el.style.setProperty('--sim-actionbar-h', `${bar.offsetHeight}px`);
+    set();
+    if (typeof ResizeObserver !== 'function') {
+      window.addEventListener('resize', set);
+      return () => {
+        window.removeEventListener('resize', set);
+        el.style.removeProperty('--sim-actionbar-h');
+      };
+    }
+    const ro = new ResizeObserver(set);
+    ro.observe(bar);
+    return () => {
+      ro.disconnect();
+      el.style.removeProperty('--sim-actionbar-h');
+    };
+  }, []);
+  return <div ref={ref} className="sim-sheet__body">{children}</div>;
 }
 
 /** جولة المستخدم: Ask works — SA4's engine answers from the LIVE data with

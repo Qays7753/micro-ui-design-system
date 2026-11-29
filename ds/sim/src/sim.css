@@ -456,6 +456,17 @@ body {
   gap: var(--mds-layout-field-to-field);
 }
 
+/* م2-أ — الحجز داخل غلاف الورقة بارتفاع الشريط **الفعلي** (القياس الحي
+   في SheetBody على آخر .mds-action-bar — غلاف SaveButton يلف شريطه بـ.sim-save-bar): آخر نص يبقى فوق الشريط
+   بعد نهاية التمرير. عقد المكتبة «الابن المباشر» يبقى مسجلًا للوكيل
+   الأول (الالتفاف 23 في DIAGNOSIS-PHONE). */
+.sim-sheet__body:has(.mds-action-bar) {
+  padding-block-end: calc(
+    var(--sim-actionbar-h, var(--mds-size-button) + 2 * var(--mds-layout-action-bar-padding-block))
+    + env(safe-area-inset-bottom) + var(--mds-layout-scroll-end-padding)
+  );
+}
+
 .sim-form-help {
   margin: 0;
   font-family: var(--mds-type-caption-font);
