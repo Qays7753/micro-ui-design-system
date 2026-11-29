@@ -402,6 +402,10 @@ export const ar = {
   'title.keyValueList': { kind: 'title', text: 'قائمة المفتاح والقيمة' },
   'lab.h.keyValueList': { kind: 'title', text: 'تفاصيل داخل بئر' },
   'lab.keyValueListHint': { kind: 'help', text: 'تفاصيل ثابتة: هاتف وعنوان ومبلغ.' },
+  // DataTable (§1.16).
+  'title.dataTable': { kind: 'title', text: 'جدول البيانات' },
+  'lab.h.dataTable': { kind: 'title', text: 'شرائح بجدول' },
+  'lab.dataTableHint': { kind: 'help', text: 'جدول ثابت: شرائح السعر، والعمود الأول يثبت.' },
   'fundLab.fromFund': { kind: 'badge', text: 'من الصندوق' },
   'fundLab.toFund': { kind: 'badge', text: 'إلى الصندوق' },
   'title.partyPicker': { kind: 'title', text: 'منتقي الطرف' },

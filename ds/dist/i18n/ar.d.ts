@@ -1228,6 +1228,18 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "تفاصيل ثابتة: هاتف وعنوان ومبلغ.";
     };
+    readonly 'title.dataTable': {
+        readonly kind: "title";
+        readonly text: "جدول البيانات";
+    };
+    readonly 'lab.h.dataTable': {
+        readonly kind: "title";
+        readonly text: "شرائح بجدول";
+    };
+    readonly 'lab.dataTableHint': {
+        readonly kind: "help";
+        readonly text: "جدول ثابت: شرائح السعر، والعمود الأول يثبت.";
+    };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";

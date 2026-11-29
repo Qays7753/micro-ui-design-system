@@ -21,7 +21,7 @@ import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 import './app.css';
@@ -95,6 +95,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'slide-to-confirm', name: t('title.slideToConfirm') },
   { id: 'price-tier-builder', name: t('title.priceTierBuilder') },
   { id: 'key-value-list', name: t('title.keyValueList') },
+  { id: 'data-table', name: t('title.dataTable') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -2279,6 +2280,55 @@ export function App() {
             <Well>
               <KeyValueList items={[]} state="loading" />
             </Well>
+          </div>
+        </section>
+
+        {/* ---- DataTable (§1.16): the line-table table ---- */}
+        <section className="lab-section" id="data-table">
+          <h2 className="lab-title">{t('lab.h.dataTable')}<span className="lab-tech">{t('title.dataTable')}</span></h2>
+          <p className="lab-note">{t('lab.dataTableHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.16-10: the 1.14 tiers — the numbers are the app's cells,
+                the prices ride Money (23.22 hides them with the page). */}
+            <DataTable
+              label="شرائح السعر"
+              items={[
+                ['من كمية', 'إلى كمية', 'السعر'],
+                [1, 9, <Money key="t1" value="2.500" />],
+                [10, 49, <Money key="t2" value="2.250" />],
+                [50, undefined, <Money key="t3" value="2" />],
+              ]}
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.scrollRow')}</span>
+            {/* Wider than its container: the first column STICKS (23.16)
+                and its END hairline rides the scroll — six real columns in
+                a 288 box (320's content width) keep the glimpse visible. */}
+            <div style={{ maxWidth: '288px' }}>
+              <DataTable
+                label="بنود طلب 1175"
+                items={[
+                  ['الصنف', 'الطرف', 'الكمية', 'الوحدة', 'السعر', 'الإجمالي'],
+                  ['طحين أبيض 50 كغ', 'مخبز الأصيل', 12, 'كيس', <Money key="w1" value="27" />, <Money key="w2" value="324" />],
+                  ['سكر ناعم', 'مخبز الأصيل', 30, 'كيس', <Money key="w3" value="31.500" />, <Money key="w4" value="945" />],
+                  ['زيت دوار الشمس', 'مطعم النخيل', 6, 'كرتونة', <Money key="w5" value="42" />, <Money key="w6" value="252" />],
+                ]}
+              />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.loading')}</span>
+            <DataTable
+              label="شرائح السعر"
+              items={[['من كمية', 'إلى كمية', 'السعر']]}
+              state="loading"
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.empty')}</span>
+            <DataTable label="شرائح السعر" items={[['من كمية', 'إلى كمية', 'السعر']]} state="empty" />
           </div>
         </section>
 
