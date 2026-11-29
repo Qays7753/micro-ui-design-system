@@ -4738,6 +4738,114 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "تفاصيل ثابتة: هاتف وعنوان ومبلغ.";
     };
+    'title.dataTable': {
+        readonly kind: "title";
+        readonly text: "جدول البيانات";
+    };
+    'lab.h.dataTable': {
+        readonly kind: "title";
+        readonly text: "شرائح بجدول";
+    };
+    'lab.dataTableHint': {
+        readonly kind: "help";
+        readonly text: "جدول ثابت: شرائح السعر، والعمود الأول يثبت.";
+    };
+    'title.disclosure': {
+        readonly kind: "title";
+        readonly text: "الموسّع";
+    };
+    'lab.h.disclosure': {
+        readonly kind: "title";
+        readonly text: "تفاصيل مخفية بزر";
+    };
+    'lab.disclosureHint': {
+        readonly kind: "help";
+        readonly text: "عنوان يوسّع محتوى ثانويًا ويطويه.";
+    };
+    'activity.fullLog': {
+        readonly kind: "title";
+        readonly text: "السجل كاملاً";
+    };
+    'title.activityLog': {
+        readonly kind: "title";
+        readonly text: "سجل الأحداث";
+    };
+    'lab.h.activityLog': {
+        readonly kind: "title";
+        readonly text: "سجل الكائن";
+    };
+    'lab.activityLogHint': {
+        readonly kind: "help";
+        readonly text: "أحدث خمسة أحداث، والباقي بالموسّع.";
+    };
+    'linked.section': {
+        readonly kind: "title";
+        readonly text: "مرتبط بـ";
+    };
+    'linked.add': {
+        readonly kind: "button";
+        readonly text: "اربط كائناً";
+    };
+    'linked.unlink': {
+        readonly kind: "button";
+        readonly text: "افصل الربط";
+    };
+    'linked.types': {
+        readonly kind: "title";
+        readonly text: "النوع";
+    };
+    'linked.nothing': {
+        readonly kind: "empty";
+        readonly text: "لا كائنات مطابقة.";
+    };
+    'linked.linked': {
+        readonly kind: "badge";
+        readonly text: "مرتبط";
+    };
+    'title.linkedObjects': {
+        readonly kind: "title";
+        readonly text: "الكائنات المرتبطة";
+    };
+    'lab.h.linkedObjects': {
+        readonly kind: "title";
+        readonly text: "ربط الكائنات";
+    };
+    'lab.linkedObjectsHint': {
+        readonly kind: "help";
+        readonly text: "رقائق داخل البطاقة، وصفوف وزر ربط بالورقة.";
+    };
+    'lab.linkedDetail': {
+        readonly kind: "title";
+        readonly text: "تفاصيل الكائن";
+    };
+    'errorState.offline': {
+        readonly kind: "error";
+        readonly text: "لم تُحمَّل الصفحة. الاتصال انقطع.";
+    };
+    'errorState.later': {
+        readonly kind: "error";
+        readonly text: "لم تُحمَّل الصفحة. حاول بعد قليل.";
+    };
+    'errorState.retry': {
+        readonly kind: "button";
+        readonly text: "أعد المحاولة";
+    };
+    'errorState.updateFailed': {
+        readonly kind: "error";
+        readonly text: "تعذّر التحديث";
+    };
+    'title.errorState': {
+        readonly kind: "title";
+        readonly text: "حالة الفشل";
+    };
+    'lab.h.errorState': {
+        readonly kind: "title";
+        readonly text: "فشل تحميل المحتوى";
+    };
+    'lab.errorStateHint': {
+        readonly kind: "help";
+        readonly text: "جملة وزر إعادة، أو شريط فوق بيانات سابقة.";
+    };
     'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";
