@@ -406,6 +406,10 @@ export const ar = {
   'title.dataTable': { kind: 'title', text: 'جدول البيانات' },
   'lab.h.dataTable': { kind: 'title', text: 'شرائح بجدول' },
   'lab.dataTableHint': { kind: 'help', text: 'جدول ثابت: شرائح السعر، والعمود الأول يثبت.' },
+  // Disclosure (§1.26).
+  'title.disclosure': { kind: 'title', text: 'الموسّع' },
+  'lab.h.disclosure': { kind: 'title', text: 'تفاصيل مخفية بزر' },
+  'lab.disclosureHint': { kind: 'help', text: 'عنوان يوسّع محتوى ثانويًا ويطويه.' },
   'fundLab.fromFund': { kind: 'badge', text: 'من الصندوق' },
   'fundLab.toFund': { kind: 'badge', text: 'إلى الصندوق' },
   'title.partyPicker': { kind: 'title', text: 'منتقي الطرف' },

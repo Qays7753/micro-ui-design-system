@@ -21,7 +21,7 @@ import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 import './app.css';
@@ -96,6 +96,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'price-tier-builder', name: t('title.priceTierBuilder') },
   { id: 'key-value-list', name: t('title.keyValueList') },
   { id: 'data-table', name: t('title.dataTable') },
+  { id: 'disclosure', name: t('title.disclosure') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -306,6 +307,9 @@ export function App() {
     { value: 't2', from: 10, to: 49, price: 2.25 },
     { value: 't3', from: 50, price: 2 },
   ]);
+  // 4.24 — Disclosure: the lab garden's own open state (the press rides
+  // the real onChange).
+  const [disclosureOpen, setDisclosureOpen] = useState(false);
   const [tierItemsClosed, setTierItemsClosed] = useState<readonly PriceTier[]>([
     { value: 'c1', from: 1, to: 4, price: 3 },
     { value: 'c2', from: 5, to: 9, price: 2.75 },
@@ -2329,6 +2333,29 @@ export function App() {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.empty')}</span>
             <DataTable label="شرائح السعر" items={[['من كمية', 'إلى كمية', 'السعر']]} state="empty" />
+          </div>
+        </section>
+
+        {/* ---- Disclosure (§1.26): the secondary-content expander ---- */}
+        <section className="lab-section" id="disclosure">
+          <h2 className="lab-title">{t('lab.h.disclosure')}<span className="lab-tech">{t('title.disclosure')}</span></h2>
+          <p className="lab-note">{t('lab.disclosureHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.26-10: «السجل» with the count 32 — the header a NAME,
+                the content readable secondary lines. */}
+            <div style={{ maxWidth: '328px' }}>
+              <Disclosure
+                label="السجل"
+                caption="32"
+                selected={disclosureOpen}
+                onChange={setDisclosureOpen}
+              >
+                <p className="lab-note">حُذف البند من الطلب.</p>
+                <p className="lab-note">وصل عرض سعر جديد من عمر الزعبي.</p>
+                <p className="lab-note">ثمّت مهلة التسليم إلى غدًا.</p>
+              </Disclosure>
+            </div>
           </div>
         </section>
 

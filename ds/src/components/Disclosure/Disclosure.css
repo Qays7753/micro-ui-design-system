@@ -1,0 +1,95 @@
+/*
+ * Disclosure.css — BATCH2-SPECS §1.26. Every value is a token reference; no
+ * raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-disclosure {
+  display: flex;
+  flex-direction: column;
+}
+
+/* §1.26-2: the header is a pressable size.row-plain row (23.2) with the
+   row inline padding — a native button. */
+.mds-disclosure-head {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--mds-size-row-plain);
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  border: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-disclosure-head:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+/* 23.2: the press changes the row (the states gate presses it). */
+.mds-disclosure-head:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-disclosure-title {
+  /* The button inherits the body's text-primary color; text-align rides
+   * the button default-override, min-width lets the title shrink inside
+   * the flex row, and break-word carries the 200% wrap (§1.26-6). */
+  text-align: start;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* §1.26-2: the optional count — caption-strong in text-secondary. */
+.mds-disclosure-count {
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+  color: var(--mds-color-text-secondary);
+  flex: none;
+}
+
+/* The expand icon at the END (§1.26-2), rotating 180° over motion.quick
+   (§1.26-5) — the only motion; the content itself rides motion.fade. */
+.mds-disclosure-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: auto;
+  color: var(--mds-color-text-secondary);
+  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+}
+
+.mds-disclosure--open .mds-disclosure-icon {
+  transform: rotate(180deg);
+}
+
+/* §1.26-2/5: the content sits directly under the header, riding its
+   container's padding — no padding of its own — and appears with
+   motion.fade, NO height animation. */
+.mds-disclosure-content {
+  animation: mds-disclosure-fade var(--mds-motion-fade-ms) var(--mds-motion-quick-ease);
+}
+
+@keyframes mds-disclosure-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* 23.14: reduced motion — the rotation stops (it cannot become a fade);
+   the content fade IS the fade reduced motion reduces everything to, so
+   it stays. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-disclosure-icon {
+    transition: none;
+  }
+}

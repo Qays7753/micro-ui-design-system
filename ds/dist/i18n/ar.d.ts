@@ -1240,6 +1240,18 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "جدول ثابت: شرائح السعر، والعمود الأول يثبت.";
     };
+    readonly 'title.disclosure': {
+        readonly kind: "title";
+        readonly text: "الموسّع";
+    };
+    readonly 'lab.h.disclosure': {
+        readonly kind: "title";
+        readonly text: "تفاصيل مخفية بزر";
+    };
+    readonly 'lab.disclosureHint': {
+        readonly kind: "help";
+        readonly text: "عنوان يوسّع محتوى ثانويًا ويطويه.";
+    };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";
