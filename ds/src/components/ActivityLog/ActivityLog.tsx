@@ -36,28 +36,31 @@ function Dot() {
 
 /** The event list's lis: day headers whenever the day changes. */
 function EventList({ events, keyPrefix }: { events: readonly ActivityItem[]; keyPrefix: string }) {
-  let lastDay: string | undefined;
+  // Precompute the header flags in a plain loop — the map callback below
+  // stays pure (the react-hooks/immutability rule).
+  const showDay: boolean[] = [];
+  let previous: string | undefined;
+  for (const event of events) {
+    showDay.push(event.day !== undefined && event.day !== previous);
+    previous = event.day;
+  }
   return (
     <>
-      {events.map((event, index) => {
-        const showDay = event.day !== undefined && event.day !== lastDay;
-        lastDay = event.day;
-        return (
-          <Fragment key={`${keyPrefix}-${index}-${event.day ?? ''}`}>
-            {showDay ? (
-              <li className="mds-activity-day mds-type-label-strong">{event.day}</li>
-            ) : null}
-            <li
-              className="mds-activity-item"
-              data-ds-check={index === 0 && keyPrefix === 'top' ? 'activity-item' : undefined}
-            >
-              <Dot />
-              <span className="mds-activity-text mds-type-body">{event.text}</span>
-              <span className="mds-activity-time mds-type-caption">{event.time}</span>
-            </li>
-          </Fragment>
-        );
-      })}
+      {events.map((event, index) => (
+        <Fragment key={`${keyPrefix}-${index}-${event.day ?? ''}`}>
+          {showDay[index] ? (
+            <li className="mds-activity-day mds-type-label-strong">{event.day}</li>
+          ) : null}
+          <li
+            className="mds-activity-item"
+            data-ds-check={index === 0 && keyPrefix === 'top' ? 'activity-item' : undefined}
+          >
+            <Dot />
+            <span className="mds-activity-text mds-type-body">{event.text}</span>
+            <span className="mds-activity-time mds-type-caption">{event.time}</span>
+          </li>
+        </Fragment>
+      ))}
     </>
   );
 }

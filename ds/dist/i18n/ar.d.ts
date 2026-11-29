@@ -1268,6 +1268,42 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "أحدث خمسة أحداث، والباقي بالموسّع.";
     };
+    readonly 'linked.section': {
+        readonly kind: "title";
+        readonly text: "مرتبط بـ";
+    };
+    readonly 'linked.add': {
+        readonly kind: "button";
+        readonly text: "اربط كائناً";
+    };
+    readonly 'linked.unlink': {
+        readonly kind: "button";
+        readonly text: "افصل الربط";
+    };
+    readonly 'linked.types': {
+        readonly kind: "title";
+        readonly text: "النوع";
+    };
+    readonly 'linked.nothing': {
+        readonly kind: "empty";
+        readonly text: "لا كائنات مطابقة.";
+    };
+    readonly 'linked.linked': {
+        readonly kind: "badge";
+        readonly text: "مرتبط";
+    };
+    readonly 'title.linkedObjects': {
+        readonly kind: "title";
+        readonly text: "الكائنات المرتبطة";
+    };
+    readonly 'lab.h.linkedObjects': {
+        readonly kind: "title";
+        readonly text: "ربط الكائنات";
+    };
+    readonly 'lab.linkedObjectsHint': {
+        readonly kind: "help";
+        readonly text: "رقائق داخل البطاقة، وصفوف وزر ربط بالورقة.";
+    };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";
