@@ -45,6 +45,8 @@ import { setSimulatedReduced } from '../reducedSim';
 import { fakeViewportSource, useKeyboardOffset } from '../useKeyboardOffset';
 import { ValueSwap } from '../valueSwap';
 import { useToastExit } from '../toastMotion';
+import { useScrollRestore } from '../scrollRestore';
+import { focusNextInList } from '../focusNext';
 import { MOTION } from '../tokens';
 import { useFrameStats } from '../useFrameStats';
 
@@ -539,6 +541,102 @@ function AnswerDemo() {
   );
 }
 
+/** ت9 — استعادة الموضع: صندوقا «شاشة» A/B في المختبر يشاركان الأداة نفسها
+ *  على حاوي محلي (مسار element) — غادر إلى B وعد إلى A: الموضع يعاد قبل
+ *  أول رسم بـappear=false، والقيمة المقروءة بعد التركيب هي الدليل. */
+const SCROLL_A = Array.from({ length: 24 }, (_, i) => `أ-${i + 1}`);
+const SCROLL_B = Array.from({ length: 8 }, (_, i) => `ب-${i + 1}`);
+
+function ScrollRestoreDemo() {
+  const [which, setWhich] = useState<'a' | 'b'>('a');
+  const boxRef = useRef<HTMLDivElement | null>(null);
+  useScrollRestore(`lab-scroll-${which}`, { element: () => boxRef.current });
+  const [restored, setRestored] = useState<number | null>(null);
+  // القياس بعد التركيب: ما استعادته الأداة فعلاً (وليست نواة).
+  useEffect(() => {
+    setRestored(boxRef.current?.scrollTop ?? 0);
+  }, [which]);
+  return (
+    <span data-lab-scroll={which}>
+      <div ref={boxRef} className="sim-lab-scrollbox" data-lab-scrollbox={which}>
+        {(which === 'a' ? SCROLL_A : SCROLL_B).map((label) => (
+          <div key={label} className="sim-lab-scrollbox__row">{label}</div>
+        ))}
+      </div>
+      <button
+        type="button"
+        className="sim-motion-lab__run"
+        data-lab-scroll-toggle="yes"
+        onClick={() => setWhich((w) => (w === 'a' ? 'b' : 'a'))}
+      >
+        غادر إلى الشاشة الأخرى وعُد (ت9)
+      </button>
+      <span className="sim-motion-lab__meta" data-lab-scroll-restored={restored ?? 0}>
+        الموضع بعد العودة: {restored ?? 0}px — المحفوظ للذاكرة لا للتخزين
+      </span>
+    </span>
+  );
+}
+
+/** ت20 — المراجِع: احسم صفاً فيخرج بح15 (leave 120 exit) وبعد
+ *  onPresenceEnd ينتقل التركيز إلى الصف التالي — المؤشر يظهر عليه. */
+function FocusNextDemo() {
+  const [items, setItems] = useState([{ id: 'w1' }, { id: 'w2' }, { id: 'w3' }]);
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const [focused, setFocused] = useState<string | null>(null);
+  const [leaveEnded, setLeaveEnded] = useState<string | null>(null);
+  const { held, presenceOf, onPresenceEnd } = usePresence(items, { onLeaveEnd: setLeaveEnded });
+  // وصول المرجع داخل تأثير فقط (react-hooks) — المؤشر بعد التركيز.
+  useEffect(() => {
+    if (!leaveEnded) return undefined;
+    const t = window.setTimeout(() => {
+      focusNextInList(listRef.current, leaveEnded);
+      setFocused(document.activeElement?.getAttribute('data-lab-focus-row') ?? null);
+      setLeaveEnded(null);
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, [leaveEnded]);
+  const resolve = (id: string) => {
+    setFocused(null);
+    setItems((prev) => prev.filter((i) => i.id !== id));
+  };
+  const reset = () => {
+    setFocused(null);
+    setItems([{ id: 'w1' }, { id: 'w2' }, { id: 'w3' }]);
+  };
+  return (
+    <span data-lab-focus={items.length}>
+      <div ref={listRef} className="sim-rows">
+        {held.map((i) => (
+          <div
+            key={i.id}
+            data-flip-key={i.id}
+            data-sim-presence={presenceOf(i.id)}
+            onAnimationEnd={(e) => {
+              if (presenceOf(i.id) === 'leaving' && e.target === e.currentTarget) onPresenceEnd(i.id);
+            }}
+          >
+            <button
+              type="button"
+              className="sim-motion-lab__run"
+              data-lab-focus-row={i.id}
+              onClick={() => resolve(i.id)}
+            >
+              احسم {i.id}
+            </button>
+          </div>
+        ))}
+      </div>
+      <span className="sim-motion-lab__meta" data-lab-focus-active={focused ?? 'none'}>
+        التركيز الآن: {focused ?? 'لا شيء'}
+      </span>
+      <button type="button" className="sim-motion-lab__run" data-lab-focus-reset="yes" onClick={reset}>
+        أعِد الثلاثة
+      </button>
+    </span>
+  );
+}
+
 export function MotionLab() {
   const prefs = useMotionPrefs();
   const { stats, start } = useFrameStats();
@@ -943,6 +1041,28 @@ export function MotionLab() {
             </div>
           </div>
         </Surface>
+
+      <Surface>
+        <div className="sim-motion-lab__row" data-lab-motion="scroll-restore">
+          <div className="sim-motion-lab__row-info">
+            <b>ت9 استعادة الموضع (قسم 9)</b>
+            <span className="sim-motion-lab__meta">
+              scrollTop في الذاكرة لكل مفتاح شاشة — يعاد في useLayoutEffect قبل أول رسم بـappear=false (وحدة جلسة، بلا تخزين على الجهاز؛ حالة الشاشة نفسها في المخزن)
+            </span>
+            <ScrollRestoreDemo />
+          </div>
+        </div>
+
+        <div className="sim-motion-lab__row" data-lab-motion="focus-next">
+          <div className="sim-motion-lab__row-info">
+            <b>ت20 المراجِع — التركيز على التالي (قسم 9)</b>
+            <span className="sim-motion-lab__meta">
+              بعد onPresenceEnd لعنصر حُسم (leave {ms(MOTION.presence.leave)} exit) التركيز على الصف التالي — على المحركين (الحدث أو احتياط المؤقت)
+            </span>
+            <FocusNextDemo />
+          </div>
+        </div>
+      </Surface>
 
       <Surface>
         <div className="sim-motion-lab__row" data-lab-motion="value-swap">

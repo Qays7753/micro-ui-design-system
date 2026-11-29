@@ -29,6 +29,7 @@ import { MotionProvider } from './motion/MotionProvider';
 import { MotionLab } from './motion/lab/MotionLab';
 import { readSavedLight, saveTierLight, setMotionPrefs, useMotionPrefs } from './motion/motionPrefs';
 import { installReducedSim } from './motion/reducedSim';
+import { useScrollRestore } from './motion/scrollRestore';
 import { Splash } from './splash/Splash';
 
 // «تقليل الحركة» المحاكى يعاد توجيه استعلامه قبل أول رسم (main.tsx يستدعيها
@@ -45,6 +46,11 @@ function Shell() {
   const [tasksOpen, setTasksOpen] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+
+  // ت9 — استعادة الموضع: scrollTop في الذاكرة لكل شاشة، ويعاد في
+  // useLayoutEffect قبل أول رسم بـappear=false (حالة الشاشة نفسها في
+  // المخزن أصلاً). التمرير على النافذة (حاوي واحد — ت7).
+  useScrollRestore(state.ui.screen);
 
   // ح27 — Toast بحركته: الدخول بشيم motion.css، والبقاء 3000، والخروج
   // 120 عبر طور الإغلاق من useToastExit ثم الإزالة (وفتح ورقة المهام).

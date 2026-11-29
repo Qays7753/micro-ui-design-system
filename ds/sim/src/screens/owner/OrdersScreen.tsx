@@ -26,6 +26,7 @@ import { SimEdgeBack } from '../../motion/edgeBack';
 import { useFlipRows } from '../../motion/flipRows';
 import { usePresence } from '../../motion/usePresence';
 import { swipeTransitionStyle, useSwipeAction } from '../../motion/useSwipeAction';
+import { focusNextInList } from '../../motion/focusNext';
 import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import { useToastExit } from '../../motion/toastMotion';
 import { SIM_TODAY, WEEK_START, WEEK_END } from '../../data';
@@ -100,9 +101,23 @@ export function OrdersScreen() {
 
   // M8 — ح14/ح15: القائمة الجارية تعيش داخل usePresence فالخارج يُلفح
   // 120 exit ثم يسقط، والداخل entering — والتراجع يعيد المكان نفسه.
-  const { held: heldRunning, presenceOf: runningPresence } = usePresence(running);
+  // ت20 — المراجِع: الخارج حُسم؛ بعد سقوطه من الرسم التركيز على الصف
+  // التالي في القائمة نفسها (على المحركين — الحدث أو احتياط المؤقت) —
+  // قائمة انتظار حالةً والتأثير يصل (وصول المرجع داخل تأثير فقط).
+  const [focusNextId, setFocusNextId] = useState<string | null>(null);
+  const { held: heldRunning, presenceOf: runningPresence, onPresenceEnd: runningPresenceEnd } = usePresence(running, {
+    onLeaveEnd: setFocusNextId,
+  });
   const runningRowsRef = useRef<HTMLDivElement | null>(null);
   useFlipRows(runningRowsRef);
+  useEffect(() => {
+    if (!focusNextId) return undefined;
+    const t = window.setTimeout(() => {
+      focusNextInList(runningRowsRef.current, focusNextId);
+      setFocusNextId(null);
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, [focusNextId]);
   // M8 — ح16: الواصل الجديد والمستخدم بعيد عن الأعلى يُحجز ويُدرج عند
   // الضغط على الشريط (أو العودة للأعلى بنفسه) بـح14 (ت12) — الممنوع:
   // إدراج العنصر في القائمة والمستخدم بعيد عن أعلاها.
@@ -270,6 +285,7 @@ export function OrdersScreen() {
                       setOpenId={setOpenSwipe}
                       onAction={() => setDetrackId(o.id)}
                       onOpen={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
+                      onPresenceEnd={() => runningPresenceEnd(o.id)}
                     />
                   ))}
               </div>
@@ -332,6 +348,7 @@ function SwipeOrderRow({
   setOpenId,
   onAction,
   onOpen,
+  onPresenceEnd,
 }: {
   order: Order;
   presence: 'entering' | 'present' | 'leaving' | undefined;
@@ -339,10 +356,19 @@ function SwipeOrderRow({
   setOpenId: (v: string | null) => void;
   onAction: () => void;
   onOpen: () => void;
+  /** نهاية حركة الخروج (ح15) — ت20 يبني عليها للتركيز على التالي. */
+  onPresenceEnd?: () => void;
 }) {
   const sw = useSwipeAction({ id: order.id, openId, setOpenId, onAction });
   return (
-    <div className="sim-swipe" data-sim-presence={presence} data-flip-key={order.id}>
+    <div
+      className="sim-swipe"
+      data-sim-presence={presence}
+      data-flip-key={order.id}
+      onAnimationEnd={(e) => {
+        if (presence === 'leaving' && e.target === e.currentTarget) onPresenceEnd?.();
+      }}
+    >
       <div
         className="sim-swipe__action"
         style={{ opacity: sw.actionOpacity, width: Math.round(sw.translateX) }}

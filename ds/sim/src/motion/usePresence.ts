@@ -25,7 +25,7 @@
  * Surface (تعارض 5) وتُحذف الأدوات من المحاكاة.
  */
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MOTION } from './tokens';
 
 export type PresenceState = 'entering' | 'present' | 'leaving';
@@ -56,7 +56,13 @@ export interface PresenceApi<T extends { id: string }> {
   enteringCount: number;
 }
 
-export function usePresence<T extends { id: string }>(items: T[]): PresenceApi<T> {
+export interface PresenceOpts {
+  /** ت20 — يُستدعى مرة لكل عنصر خارجٍ سقط من الرسم (على المحركين: بعد
+   *  animationend أو بعد احتياط المؤقت) — مكان وصل «التركيز على التالي». */
+  onLeaveEnd?: (id: string) => void;
+}
+
+export function usePresence<T extends { id: string }>(items: T[], opts?: PresenceOpts): PresenceApi<T> {
   const [snap, setSnap] = useState<{
     ids: string[];
     items: Map<string, T>;
@@ -95,16 +101,39 @@ export function usePresence<T extends { id: string }>(items: T[]): PresenceApi<T
     });
   }
 
-  const onPresenceEnd = useCallback((id: string) => {
-    setLive((prev) => {
-      const cur = prev.get(id);
-      if (!cur) return prev;
-      const next = new Map(prev);
-      if (cur.state === 'leaving') next.delete(id);
-      else next.set(id, { ...cur, state: 'present' });
-      return next;
-    });
+  // خيار ت20 ومرآة حالة live تُزامَنان في تأثير (لا كتابة مراجع أثناء
+  // الرسم — react-hooks)، وحارس تكرار كي لا يُطلق الخروج مرتين
+  // (الحدث + احتياط المؤقت). القراءة عبر المرايا تجري من ردود الأحداث
+  // والمؤقتات فقط — بعد الالتزام دائمًا.
+  const leaveEndRef = useRef(opts?.onLeaveEnd);
+  const liveRef = useRef<Map<string, LiveItem>>(live);
+  useEffect(() => {
+    leaveEndRef.current = opts?.onLeaveEnd;
+    liveRef.current = live;
+  });
+  const leaveFiredRef = useRef<Set<string>>(new Set());
+
+  const fireLeaveEnd = useCallback((id: string) => {
+    if (leaveFiredRef.current.has(id)) return;
+    leaveFiredRef.current.add(id);
+    leaveEndRef.current?.(id);
   }, []);
+
+  const onPresenceEnd = useCallback(
+    (id: string) => {
+      const wasLeaving = liveRef.current.get(id)?.state === 'leaving';
+      setLive((prev) => {
+        const cur = prev.get(id);
+        if (!cur) return prev;
+        const next = new Map(prev);
+        if (cur.state === 'leaving') next.delete(id);
+        else next.set(id, { ...cur, state: 'present' });
+        return next;
+      });
+      if (wasLeaving) fireLeaveEnd(id);
+    },
+    [fireLeaveEnd],
+  );
 
   // الاحتياط في بيئة بلا أحداث CSS: الخارج يسقط بعد leave، والداخل يصير
   // present بعد الدخول الكاملة — مؤقت واحد يُعاد مع كل تغيّر مفتاحي.
@@ -114,6 +143,7 @@ export function usePresence<T extends { id: string }>(items: T[]): PresenceApi<T
   useEffect(() => {
     if (!leavingKeys.length && !enteringKeys.length) return undefined;
     const t = window.setTimeout(() => {
+      const fellLeaving = leavingKeys.filter((k) => !leaveFiredRef.current.has(k));
       setLive((prev) => {
         const next = new Map(prev);
         leavingKeys.forEach((k) => next.delete(k));
@@ -123,6 +153,7 @@ export function usePresence<T extends { id: string }>(items: T[]): PresenceApi<T
         });
         return next;
       });
+      fellLeaving.forEach((k) => fireLeaveEnd(k));
     }, Math.max(PRESENCE_LEAVE_MS, PRESENCE_ENTER_TOTAL) + 60);
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps

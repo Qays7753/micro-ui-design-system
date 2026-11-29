@@ -3,6 +3,14 @@
  * untouched — only page structure, and every value is a token by name).
  */
 
+/* ت7 — الارتداد (الملحق قسم 9): لا ارتداد للتطبيق كله ولا سحب للتحديث.
+   التمرير في حاويٍ واحد للشاشة (النافذة — ت9 يقرأ منها) فالمنع هنا يغطي
+   html/body معًا، و`contain` الخاصة بحاوي المختبر عند 746. */
+html,
+body {
+  overscroll-behavior: none;
+}
+
 .sim-app {
   min-height: 100dvh;
   background-color: var(--mds-color-canvas);
@@ -757,6 +765,24 @@ button.sim-later--tap {
   gap: var(--mds-layout-row-gap);
   margin-bottom: var(--mds-layout-row-gap);
 }
+
+/* ت9 — صندوقا «الشاشة» A/B في صف المختبر: حاوي تمرير محلي تجري الأداة
+   عليه بمسار element (الشاشات الحقيقية تمرّر على النافذة). */
+.sim-lab-scrollbox {
+  height: 160px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  display: flex;
+  flex-direction: column;
+}
+.sim-lab-scrollbox__row {
+  padding: var(--mds-space-4) var(--mds-space-8);
+  border-bottom: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  flex-shrink: 0;
+}
+
 .sim-motion-lab__label {
   font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);
