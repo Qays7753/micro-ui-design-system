@@ -19,6 +19,7 @@ import {
   ContextBarShell,
   LaterMark,
   OwnerTabBar,
+  QuoteExpiry,
   deliveryRunningCount,
   marketCount,
   moneyText,
@@ -96,9 +97,23 @@ export function TodayScreen() {
         >
           {visibleNeeds.length ? (
             <div className="sim-cards">
-              {visibleNeeds.map((item) => (
-                <LaterMark key={item.ref} name={needsCard(item.kind)} note={item.line} onPress={() => dispatch({ type: 'ui/openSheet', id: needsTarget(item.kind, item.ref) })} />
-              ))}
+              {visibleNeeds.map((item) => {
+                // ت18/ح23 — شارة العرض الحية تحت بطاقة العرض (الطور لا عدّاد).
+                const quoteDelivery = item.kind === 'quote'
+                  ? view.deliveries.find((d) => d.id === item.ref)
+                  : null;
+                const validQuote = quoteDelivery?.quotes.find((q) => q.state === 'valid');
+                return (
+                  <div key={item.ref} className="sim-card-expiry">
+                    <LaterMark
+                      name={needsCard(item.kind)}
+                      note={item.line}
+                      onPress={() => dispatch({ type: 'ui/openSheet', id: needsTarget(item.kind, item.ref) })}
+                    />
+                    {item.kind === 'quote' ? <QuoteExpiry expiresInMinutes={validQuote?.expiresInMinutes} /> : null}
+                  </div>
+                );
+              })}
             </div>
           ) : null}
         </Section>

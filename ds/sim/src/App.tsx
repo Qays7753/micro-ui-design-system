@@ -31,6 +31,7 @@ import { readSavedLight, saveTierLight, setMotionPrefs, useMotionPrefs } from '.
 import { installReducedSim } from './motion/reducedSim';
 import { useScrollRestore } from './motion/scrollRestore';
 import { AskWatcher } from './motion/askWatcher';
+import { SymbolArrivalGate } from './motion/arrivalGate';
 import { Splash } from './splash/Splash';
 
 // «تقليل الحركة» المحاكى يعاد توجيه استعلامه قبل أول رسم (main.tsx يستدعيها
@@ -112,6 +113,10 @@ function Shell() {
         data-sim-font={state.identity.fontScale === 200 ? '200' : undefined}
       >
         <SimBar onOpenTasks={openTasks} onOpenPanel={openPanel} />
+        {/* ت4 — طبقة الوصول ح32/ح33: مرة واحدة لكل تحميل بارد حين أول شاشة
+            بـAskButton ظاهرة (شاشة الأدوار لا تمرر شيئًا)، first-launch
+            بعد التثبيت وhandoff بعده، والعودة من الخلفية لا تُركّب شيئًا. */}
+        <SymbolArrivalGate />
         <main className="sim-shell-screen" data-sim-screen={state.ui.screen}>
           {/* M5 — ح08/ح10/ح09: غلاف الانتقال يبقي الشاشة الخارجة أثناء
               حركتها ويضع data-ds-screen على الطبقتين. */}

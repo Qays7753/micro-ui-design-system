@@ -992,3 +992,17 @@ button.sim-later--tap {
   display: flex;
   flex-direction: column;
 }
+
+/* ت18/ح23 — الشارة الحية تحت بطاقة العرض الحقيقية (التوصيل واليوم):
+   الغلاف يحمل الطور والشارة/الحالة تحته بحركة motion.css (xs/exit.sm). */
+.sim-card-expiry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+}
+.sim-expiry__badge,
+.sim-expiry__state {
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  color: var(--mds-color-text-secondary);
+}

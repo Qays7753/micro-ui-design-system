@@ -17,7 +17,7 @@ import {
 import type { SimRole } from '../data/types';
 import { useSimDispatch } from '../state/store';
 import type { Screen } from '../state/types';
-import { SymbolMark } from './SymbolMark';
+import { MicroSymbol } from '../motion/MicroSymbol';
 import { VersionBadge } from './VersionBadge';
 
 /** §5.8: each role's FIRST screen. */
@@ -57,8 +57,11 @@ export function RoleScreen() {
   return (
     <div className="sim-role" data-sim-role-screen="">
       <main className="sim-role__body">
+        {/* ت19 — الترحيب يشغّل ح34 التجمّع (وحدات الأركان الأربعة بإزاحة
+            32 بتأخيرات 0/60/120/200 في 440 والإجمالي 640) — ت4 يمنع
+            طبقة الوصول هنا، والتجمّع مكانها على شاشة الترحيب. */}
         <div className="sim-role__mark">
-          <SymbolMark size={64} />
+          <MicroSymbol size={64} motion="assemble" />
         </div>
         <Surface>
           {ROWS.map((row) => (

@@ -6,7 +6,7 @@
  */
 import { Button, PageHeader, Section } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, LaterMark, OwnerTabBar, moneyText, projectView, whenLine } from '../parts';
+import { ContextBarShell, LaterMark, OwnerTabBar, QuoteExpiry, moneyText, projectView, whenLine } from '../parts';
 import { minutesSinceOpen } from '../../clock';
 
 export function DeliveryScreen() {
@@ -38,19 +38,16 @@ export function DeliveryScreen() {
           <div className="sim-cards">
             {needs.map((d) => {
               const valid = d.quotes.find((q) => q.state === 'valid');
-              const minutesLeft = valid?.expiresInMinutes ? Math.max(0, Math.round(valid.expiresInMinutes - minutesSinceOpen())) : 0;
-              const expiring = valid?.expiresInMinutes
-                ? minutesLeft >= 90
-                  ? `ينتهي بعد ساعتين تقريبًا`
-                  : `ينتهي بعد ${minutesLeft} دقيقة`
-                : null;
+              // ت18/ح23 — الشارة الحية من الطور لا عدّاد دقائق (الممنوع).
               return (
-                <LaterMark
-                  key={d.id}
-                  name="DeliveryRequestCard"
-                  note={`${d.id} · إلى ${d.to} · ${moneyText(valid?.amount ?? 0)} د${expiring ? ` · ${expiring}` : ''}`}
-                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
-                />
+                <div key={d.id} className="sim-card-expiry">
+                  <LaterMark
+                    name="DeliveryRequestCard"
+                    note={`${d.id} · إلى ${d.to} · ${moneyText(valid?.amount ?? 0)} د`}
+                    onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
+                  />
+                  <QuoteExpiry expiresInMinutes={valid?.expiresInMinutes} />
+                </div>
               );
             })}
           </div>

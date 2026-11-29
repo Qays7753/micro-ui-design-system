@@ -37,6 +37,8 @@ import { useSim, useSimDispatch } from '../state/store';
 import type { SimState } from '../state/types';
 import type { Screen } from '../state/types';
 import { useToastExit } from '../motion/toastMotion';
+import { useLiveExpiry } from '../motion/useLiveExpiry';
+import { SIM_OPENED_AT } from '../clock';
 import { TODAY_LINE } from '../texts';
 
 /** The internal marker at an unbuilt component's place (SA7's rule).
@@ -343,6 +345,29 @@ export function moneyText(fils: number): string {
   const frac = abs % 1000;
   if (frac === 0) return `${sign}${int}`;
   return `${sign}${int}.${String(frac).padStart(3, '0')}`;
+}
+
+/** ت18/ح23 — العرض الحي على بطاقة العرض الحقيقية: الغلاف يحمل الطور
+ *  (data-sim-expiry) والشارة/الحالة داخله بحركة xs/exit.sm من motion.css
+ *  — بلا عدّاد وبلا حساب دقائق في الرسم (القاعدة المقاسة في M9). الفحص
+ *  كل دقيقة محاذى وعند الظهور. */
+export function QuoteExpiry({ expiresInMinutes }: { expiresInMinutes?: number }) {
+  const expiresAt = expiresInMinutes ? SIM_OPENED_AT + expiresInMinutes * 60000 : null;
+  const live = useLiveExpiry(expiresAt ?? Number.MAX_SAFE_INTEGER - 10 ** 12);
+  if (!expiresAt) return null;
+  if (live.phase === 'plenty') return null;
+  if (live.phase === 'soon') {
+    return (
+      <span className="sim-expiry" data-sim-expiry="soon-in">
+        <span className="sim-expiry__badge">ينتهي قريباً</span>
+      </span>
+    );
+  }
+  return (
+    <span className="sim-expiry" data-sim-expiry="expired-in">
+      <span className="sim-expiry__state">انتهى</span>
+    </span>
+  );
 }
 
 /** A Money node (kept as the only way amounts are written). */
