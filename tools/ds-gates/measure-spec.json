@@ -252,6 +252,13 @@
         "px": 48
       },
       "_note": "§1.16-2's own arithmetic: cell padding 2×12 (row padding tokens) + the amount-row line 24 (numbers ride the shared amount-row quartet, BRIEF 5.3) = 48 — the NUMERIC row of the tier table (data-ds-check on the first data row); body text cells ride the body line 26 so a text-only row stands at 50 (measured), the 48 lands on the spec's numeric table"
+    },
+    {
+      "id": "activity-item",
+      "height": {
+        "px": 50
+      },
+      "_note": "§1.18-2's event block: body line 26 + row-line-gap 4 + caption line 20 = 50 (the dot hangs beside it on the line; the day headers ride their own label-strong line)"
     }
   ],
   "views": {

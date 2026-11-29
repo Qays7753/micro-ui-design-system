@@ -1252,6 +1252,22 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "عنوان يوسّع محتوى ثانويًا ويطويه.";
     };
+    readonly 'activity.fullLog': {
+        readonly kind: "title";
+        readonly text: "السجل كاملاً";
+    };
+    readonly 'title.activityLog': {
+        readonly kind: "title";
+        readonly text: "سجل الأحداث";
+    };
+    readonly 'lab.h.activityLog': {
+        readonly kind: "title";
+        readonly text: "سجل الكائن";
+    };
+    readonly 'lab.activityLogHint': {
+        readonly kind: "help";
+        readonly text: "أحدث خمسة أحداث، والباقي بالموسّع.";
+    };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";

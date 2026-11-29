@@ -410,6 +410,11 @@ export const ar = {
   'title.disclosure': { kind: 'title', text: 'الموسّع' },
   'lab.h.disclosure': { kind: 'title', text: 'تفاصيل مخفية بزر' },
   'lab.disclosureHint': { kind: 'help', text: 'عنوان يوسّع محتوى ثانويًا ويطويه.' },
+  // ActivityLog (§1.18).
+  'activity.fullLog': { kind: 'title', text: 'السجل كاملاً' },
+  'title.activityLog': { kind: 'title', text: 'سجل الأحداث' },
+  'lab.h.activityLog': { kind: 'title', text: 'سجل الكائن' },
+  'lab.activityLogHint': { kind: 'help', text: 'أحدث خمسة أحداث، والباقي بالموسّع.' },
   'fundLab.fromFund': { kind: 'badge', text: 'من الصندوق' },
   'fundLab.toFund': { kind: 'badge', text: 'إلى الصندوق' },
   'title.partyPicker': { kind: 'title', text: 'منتقي الطرف' },

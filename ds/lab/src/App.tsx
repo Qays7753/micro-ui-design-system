@@ -21,7 +21,7 @@ import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 import './app.css';
@@ -97,6 +97,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'key-value-list', name: t('title.keyValueList') },
   { id: 'data-table', name: t('title.dataTable') },
   { id: 'disclosure', name: t('title.disclosure') },
+  { id: 'activity-log', name: t('title.activityLog') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -2355,6 +2356,37 @@ export function App() {
                 <p className="lab-note">وصل عرض سعر جديد من عمر الزعبي.</p>
                 <p className="lab-note">ثمّت مهلة التسليم إلى غدًا.</p>
               </Disclosure>
+            </div>
+          </div>
+        </section>
+
+        {/* ---- ActivityLog (§1.18): the object event log ---- */}
+        <section className="lab-section" id="activity-log">
+          <h2 className="lab-title">{t('lab.h.activityLog')}<span className="lab-tech">{t('title.activityLog')}</span></h2>
+          <p className="lab-note">{t('lab.activityLogHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.18-10's data: the offer with a real Money amount, the
+                creation, the driver's proposal — seven events so the
+                «السجل كاملاً» Disclosure carries two. */}
+            <div style={{ maxWidth: '328px' }}>
+              <ActivityLog
+                items={[
+                  { day: 'اليوم', text: <>عمر الزعبي أرسل عرض سعر <Money value="3" /></>, time: '9:40 ص' },
+                  { day: 'اليوم', text: 'أنت أنشأت الطلب', time: '9:15 ص' },
+                  { day: 'أمس', text: 'السائق اقترح إلغاء المهمة', time: '10:42 ص' },
+                  { day: 'أمس', text: 'سلمى الحوراني أكدت الطلب', time: '4:00 م' },
+                  { day: 'أمس', text: 'أنت عدّلت موعد التسليم', time: '12:30 م' },
+                  { day: 'الجمعة 27/11/2026', text: 'أنت أضفت بندًا للطلب', time: '11:05 ص' },
+                  { day: 'الجمعة 27/11/2026', text: 'الطلب نُقل إلى قيد التنفيذ', time: '2:00 م' },
+                ]}
+              />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.loading')}</span>
+            <div style={{ maxWidth: '328px' }}>
+              <ActivityLog items={[]} state="loading" />
             </div>
           </div>
         </section>
