@@ -11,7 +11,7 @@
 import { useState } from 'react';
 import {
   AskAnswer, AskAboutThis, AskButton, AskComputedResult, AskContextChip, AskLimit, AskNavResult,
-  AskPanel, AskThinking, AskUserMessage, Button, ContextBar, Metric, Money, MovementRow,
+  AskPanel, AskUserMessage, Button, ContextBar, Metric, Money, MovementRow,
   NotificationsButton, ObjectCard, ProjectSwitcher, Surface, ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
@@ -130,9 +130,12 @@ function AskLimitGarden() {
 }
 
 function AskThinkingGarden() {
+  // VISUAL-REVIEW-B item 8: the app never shows AskThinking bare — it
+  // rides the answer bubble's loading state — so the specimen is the
+  // composed loading answer, not a 16px glyph floating on the gray.
   return (
     <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
-      <AskThinking />
+      <AskAnswer state="loading" />
     </div>
   );
 }
