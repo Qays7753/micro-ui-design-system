@@ -4,7 +4,10 @@
  */
 
 .mds-ledger-row {
-  display: flex;
+  /* A grid row (two columns: the text grows, the amount fits) — the
+     ds-dup discipline: OrderRow owns the twin flex row. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--mds-layout-row-gap);
   min-block-size: var(--mds-size-row-with-mark);
@@ -18,17 +21,16 @@
 }
 
 .mds-ledger-row-text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-layout-row-line-gap);
-  flex: 1 1 auto;
+  display: grid;
+  row-gap: var(--mds-layout-row-line-gap);
   min-inline-size: 0;
 }
 
 /* The first line: the title (one line, ellipsized) with the cancelled
    badge 8 after it. */
 .mds-ledger-row-first {
-  display: flex;
+  display: inline-flex;
+  vertical-align: middle;
   align-items: center;
   gap: var(--mds-space-8);
   min-inline-size: 0;
@@ -40,7 +42,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   min-inline-size: 0;
-  flex: 0 1 auto;
+  justify-self: start;
 }
 
 .mds-ledger-row-first .mds-status-badge {

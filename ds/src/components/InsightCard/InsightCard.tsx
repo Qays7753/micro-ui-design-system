@@ -50,7 +50,7 @@ export function InsightCard({
           role: 'button' as const,
           tabIndex: 0,
           'aria-expanded': expanded,
-          'aria-label': [title, sentence.map(textOf).join('')].filter(Boolean).join('، '),
+          'aria-label': [title, sentence.map(textOf).join('')].filter(Boolean).join(t('manage.arrowSr')),
           onClick: () => {
             onToggle?.();
             setInternal((v) => !v);

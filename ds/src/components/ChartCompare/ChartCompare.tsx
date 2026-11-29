@@ -43,8 +43,11 @@ export function ChartCompare({
   };
 
   const srName = items
-    .map((d) => `${d.label}: ${t('chart.thisWeek')} ${d.value}، ${t('chart.lastWeek')} ${d.previous}`)
-    .join('، ');
+    .map((d) => t('manage.compareSlot', {
+      label: d.label, current: t('chart.thisWeek'), value: String(d.value),
+      previous: t('chart.lastWeek'), prev: String(d.previous),
+    }))
+    .join(t('manage.arrowSr'));
 
   return (
     <div

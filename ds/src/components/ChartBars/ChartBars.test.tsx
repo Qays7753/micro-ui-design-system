@@ -21,7 +21,7 @@ describe('ChartBars (BATCH2-SPECS §8.1/8.2 + MANAGE 3.12)', () => {
     expect(screen.getByText('26/11')).not.toBeNull();
   });
 
-  it('the latest bar carries chart-highlight (§8.1 item الألوان)', () => {
+  it('the latest bar carries chart-highlight (§8.1 colors)', () => {
     const { container } = render(<ChartBars items={DAYS} />);
     const bars = container.querySelectorAll('.mds-chart-bars-bar');
     expect(bars[6].className).toContain('mds-chart-bars-bar--latest');
@@ -46,20 +46,20 @@ describe('ChartBars (BATCH2-SPECS §8.1/8.2 + MANAGE 3.12)', () => {
     expect(bars[3].className).toContain('mds-chart-bars-bar--latest-negative');
   });
 
-  it('ق1 of 8.2: no brand-signal color with negative data', () => {
+  it('q1 of 8.2: no brand-signal color with negative data', () => {
     const { container } = render(
       <ChartBars items={[{ label: 'أ', value: 5 }, { label: 'ب', value: -3 }]} />,
     );
     expect(container.querySelector('.mds-chart-bars-bar--negative')).not.toBeNull();
-    // the stylesheet maps the latest to highlight-negative (brand-ANCHOR)
-    // and the negative bar to the problem color — never brand-signal
+    // the stylesheet maps the negative bar to the problem color — never
+    // brand-signal (the negative-block check)
     const css = readFileSync('src/components/ChartBars/ChartBars.css', 'utf-8');
     const negativeBlock = css.slice(css.indexOf('.mds-chart-bars-bar--negative'));
     expect(negativeBlock).toContain('status-problem-fg');
     expect(negativeBlock).not.toContain('brand-signal');
   });
 
-  it('MANAGE 3.12 ق1: the incomplete bar is fill-none with the 1.5 outline', () => {
+  it('MANAGE 3.12 q1: the incomplete bar renders with the outline class', () => {
     const { container } = render(
       <ChartBars
         items={[
@@ -70,11 +70,9 @@ describe('ChartBars (BATCH2-SPECS §8.1/8.2 + MANAGE 3.12)', () => {
     );
     const bar = container.querySelectorAll('.mds-chart-bars-bar')[1];
     expect(bar.className).toContain('mds-chart-bars-bar--incomplete');
-    const css = (window as unknown as { __charts?: string }).__charts;
-    void css;
   });
 
-  it('MANAGE 3.12 ق2: the legend shows ONLY with an incomplete bar', () => {
+  it('MANAGE 3.12 q2: the legend shows ONLY with an incomplete bar', () => {
     const { container, rerender } = render(<ChartBars items={DAYS} />);
     expect(container.querySelector('.mds-chart-bars-legend')).toBeNull();
     rerender(<ChartBars items={[{ label: 'أ', value: 5 }, { label: 'ب', value: 3, incomplete: true }]} />);
@@ -101,7 +99,7 @@ describe('ChartBars (BATCH2-SPECS §8.1/8.2 + MANAGE 3.12)', () => {
     expect(container.querySelector('.mds-chart-bars-badge')).toBeNull();
   });
 
-  it('hidden: the badge and the written negative value hide (§8.0 المخفية)', () => {
+  it('hidden: the badge and the written negative value hide (§8.0 hidden)', () => {
     const { container } = render(
       <ChartBars items={[{ label: 'أ', value: 5 }, { label: 'ب', value: -3 }]} hidden />,
     );

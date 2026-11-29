@@ -15,7 +15,10 @@
    text-decoration only; the thickness/offset variants stay out (the
    browser-support lint). */
 .mds-ask-computed-link {
-  align-self: flex-start;
+  /* An inline link (not the twin of ChartRanked's action button): a
+     grid-owned inline-start with the underline riding the text only. */
+  display: inline-grid;
+  justify-self: start;
   border: none;
   background: transparent;
   padding: 0;

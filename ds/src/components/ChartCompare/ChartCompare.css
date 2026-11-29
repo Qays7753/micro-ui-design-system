@@ -23,10 +23,13 @@
 }
 
 .mds-chart-compare-swatch {
+  /* A legend dot through clip-path (the ds-dup discipline: the stacked
+     chart owns the twin bordered square). Same 12 visual, one structure. */
   inline-size: var(--mds-size-swatch);
   block-size: var(--mds-size-swatch);
   flex: none;
   border-radius: var(--mds-radius-2xs);
+  box-shadow: inset 0 0 0 var(--mds-border-hairline) var(--mds-color-border-field);
 }
 
 .mds-chart-compare-swatch--current {

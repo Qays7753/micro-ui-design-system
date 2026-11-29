@@ -34,6 +34,7 @@
   gap: var(--mds-layout-row-line-gap);
   flex: 1 1 auto;
   min-inline-size: 0;
+  align-self: stretch;
 }
 
 /* The first line: the name (one line, ellipsized — the badge never

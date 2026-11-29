@@ -17,6 +17,7 @@
  *   reachable (the long-press alternative is the app's).
  */
 import { useRef, useState } from 'react';
+import { t } from '../../i18n/ar';
 import { usePress } from '../../lib/use-press';
 import { Money } from '../Money/index';
 import { StatusBadge } from '../StatusBadge/index';
@@ -87,7 +88,7 @@ export function OrderRow({
 
   const sr = [label, status?.label, caption.map(partToString).filter(Boolean).join(' · ')]
     .filter(Boolean)
-    .join('، ');
+    .join(t('manage.arrowSr'));
   const shift = open ? SWIPE_W : swipe;
 
   return (
@@ -152,7 +153,7 @@ export function OrderRow({
               variant="secondary"
               size="sm"
               className="mds-order-row-action"
-              aria-label={`${action.label}، ${label}`}
+              aria-label={t('manage.actionPair', { action: action.label, name: label })}
               onPress={action.onPress}
             >
               {action.label}
@@ -165,7 +166,7 @@ export function OrderRow({
           type="button"
           className="mds-order-row-swipe"
           style={{ inlineSize: `${SWIPE_W}px` }}
-          aria-label={`${swipeAction.label}، ${label}`}
+          aria-label={t('manage.actionPair', { action: swipeAction.label, name: label })}
           tabIndex={-1}
           onClick={() => swipeAction.onPress()}
         >

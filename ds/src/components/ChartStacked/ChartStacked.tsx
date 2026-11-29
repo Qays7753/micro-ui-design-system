@@ -12,6 +12,7 @@
  * - Screen reader: role="img" named by the app's summary (§8.0); the
  *  legend rows stay readable text.
  */
+import { t } from '../../i18n/ar';
 import { Money } from '../Money/index';
 import type { ChartStackedPart, ChartStackedProps } from './ChartStacked.types';
 import './ChartStacked.css';
@@ -32,7 +33,7 @@ export function ChartStacked({
 
   const srName = parts
     .map((d) => `${d.label} ${d.percent}%`)
-    .join('، ');
+    .join(t('manage.arrowSr'));
 
   return (
     <div

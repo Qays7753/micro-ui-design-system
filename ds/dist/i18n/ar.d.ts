@@ -3335,7 +3335,7 @@ export declare const ar: {
         readonly text: "اليوم";
     };
     'manage.reversalOf': {
-        readonly kind: "badge";
+        readonly kind: "help";
         readonly text: "تلغي حركة {date}";
     };
     'manage.cancelledOn': {
@@ -3365,6 +3365,54 @@ export declare const ar: {
     'manage.stLate': {
         readonly kind: "badge";
         readonly text: "متأخر";
+    };
+    'manage.ageToday': {
+        readonly kind: "badge";
+        readonly text: "اليوم";
+    };
+    'manage.ageYesterday': {
+        readonly kind: "badge";
+        readonly text: "أمس";
+    };
+    'manage.ageTwoDays': {
+        readonly kind: "badge";
+        readonly text: "منذ يومين";
+    };
+    'manage.ageDays': {
+        readonly kind: "help";
+        readonly text: "منذ {days} أيام";
+    };
+    'manage.ageDaysAcc': {
+        readonly kind: "help";
+        readonly text: "منذ {days} يوماً";
+    };
+    'manage.ageBeforeTwoDays': {
+        readonly kind: "badge";
+        readonly text: "قبل يومين";
+    };
+    'manage.ageBeforeDays': {
+        readonly kind: "help";
+        readonly text: "قبل {days} أيام";
+    };
+    'manage.ageBeforeDaysAcc': {
+        readonly kind: "help";
+        readonly text: "قبل {days} يوماً";
+    };
+    'manage.gonePair': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، {gone}";
+    };
+    'manage.actionPair': {
+        readonly kind: "screen-reader";
+        readonly text: "{action}، {name}";
+    };
+    'manage.compareSlot': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}: {current} {value}، {previous} {prev}";
+    };
+    'manage.arrowSr': {
+        readonly kind: "screen-reader";
+        readonly text: "،";
     };
     'decision.title': {
         readonly kind: "title";

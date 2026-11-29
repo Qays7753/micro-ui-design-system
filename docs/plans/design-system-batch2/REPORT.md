@@ -188,6 +188,17 @@
 | 74 | `AskLimit` | 5.6 |
 | 75 | `AskThinking` | 5.6 |
 | 76 | `AskAboutThis` | 5.6 |
+| 77 | `ChartCard` | 5.7 |
+| 78 | `ChartBars` | 5.7 |
+| 79 | `ChartRanked` | 5.7 |
+| 80 | `ChartLine` | 5.7 |
+| 81 | `ChartStacked` | 5.7 |
+| 82 | `ChartCompare` | 5.7 |
+| 83 | `OrderRow` | ب (مانج) |
+| 84 | `LedgerRow` | ب (مانج) |
+| 85 | `BalanceRow` | ب (مانج) |
+| 86 | `InsightCard` | ب (مانج) |
+| 87 | `Statement` | ب (مانج) |
 
 ## المرحلة 3ب — الملحق 1.7
 

@@ -34,7 +34,7 @@ export function AskNavResult({
       style={style}
       role="link"
       tabIndex={gone ? -1 : 0}
-      aria-label={gone ? `${label}، ${t('ask.gone')}` : label}
+      aria-label={gone ? t('manage.gonePair', { label, gone: t('ask.gone') }) : label}
       className={[
         'mds-ask-nav-result',
         gone ? 'mds-ask-nav-result--gone' : '',

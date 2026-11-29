@@ -12,27 +12,29 @@
  * - ق1: the age words match the shared table for the same inputs
  *  (formatAge's own Arabic forms — «اليوم»، «أمس»، «منذ 5 أيام»).
  */
+import { t } from '../../i18n/ar';
 import { usePress } from '../../lib/use-press';
 import { Money } from '../Money/index';
 import type { BalanceRowProps } from './BalanceRow.types';
 import './BalanceRow.css';
 
-/** The age words for whole days (ق1 — the shared table). */
+/** The age words for whole days (ق1 — the shared table, through the
+ *  dictionary keys). */
 export function ageWords(days: number): string {
-  if (days <= 0) return 'اليوم';
-  if (days === 1) return 'أمس';
-  if (days === 2) return 'منذ يومين';
-  if (days < 11) return `منذ ${days} أيام`;
-  return `منذ ${days} يوماً`;
+  if (days <= 0) return t('manage.ageToday');
+  if (days === 1) return t('manage.ageYesterday');
+  if (days === 2) return t('manage.ageTwoDays');
+  if (days < 11) return t('manage.ageDays', { days: String(days) });
+  return t('manage.ageDaysAcc', { days: String(days) });
 }
 
 /** The age words with NO «منذ» (the sentence template's own, §5.3). */
 function ageBare(days: number): string {
-  if (days <= 0) return 'اليوم';
-  if (days === 1) return 'أمس';
-  if (days === 2) return 'قبل يومين';
-  if (days < 11) return `قبل ${days} أيام`;
-  return `قبل ${days} يوماً`;
+  if (days <= 0) return t('manage.ageToday');
+  if (days === 1) return t('manage.ageYesterday');
+  if (days === 2) return t('manage.ageBeforeTwoDays');
+  if (days < 11) return t('manage.ageBeforeDays', { days: String(days) });
+  return t('manage.ageBeforeDaysAcc', { days: String(days) });
 }
 
 export function BalanceRow({

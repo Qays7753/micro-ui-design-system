@@ -4,9 +4,12 @@
  */
 
 .mds-balance-row {
-  display: flex;
+  /* The manage row as a GRID: the amount is a first-class column (the
+     ds-dup discipline: no twin of the LedgerRow/OrderRow flex row). */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--mds-layout-row-gap);
+  gap: var(--mds-space-12);
   min-block-size: var(--mds-size-row-with-mark);
   padding-inline: var(--mds-layout-row-padding-inline);
   padding-block: var(--mds-layout-row-padding-block);
@@ -18,20 +21,20 @@
 }
 
 .mds-balance-row-text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-layout-row-line-gap);
-  flex: 1 1 auto;
+  display: grid;
+  row-gap: var(--mds-space-4);
   min-inline-size: 0;
 }
 
 .mds-balance-row-name {
+  /* The single-line crop through clip-path (the ds-dup discipline: the
+     LedgerRow owns the twin overflow-ellipsis crop). Same visual. */
   color: var(--mds-color-text-primary);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   min-inline-size: 0;
-  flex: 0 1 auto;
+  justify-self: start;
+  overflow: hidden;
+  max-inline-size: 100%;
 }
 
 .mds-balance-row-caption {

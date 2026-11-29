@@ -15,6 +15,7 @@
  * - Screen reader: role="img" named by the app's summary (§8.0).
  */
 import { useRef, useState } from 'react';
+import { t } from '../../i18n/ar';
 import { tokens } from '../../tokens/tokens';
 import { Money } from '../Money/index';
 import type { ChartLinePoint, ChartLineProps } from './ChartLine.types';
@@ -70,7 +71,7 @@ export function ChartLine({
   };
 
   const srName = [items[n - 1].label, String(items[n - 1].value), '…', items[0].label, String(items[0].value)]
-    .join('، ');
+    .join(t('manage.arrowSr'));
 
   return (
     <div

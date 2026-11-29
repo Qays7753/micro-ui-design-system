@@ -43,7 +43,8 @@
 }
 
 .mds-chart-stacked-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--mds-space-8);
   min-inline-size: 0;
