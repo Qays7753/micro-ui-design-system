@@ -144,7 +144,10 @@
     "unit",
     "permissionDenied",
     "supported",
-<<<<<<< HEAD
+    "from",
+    "to",
+    "price",
+    "headerActions",
     "accept",
     "action",
     "againstYou",
@@ -165,7 +168,6 @@
     "error",
     "evidence",
     "forYou",
-    "from",
     "hour",
     "image",
     "inList",
@@ -179,7 +181,6 @@
     "phone",
     "photos",
     "preview",
-    "price",
     "proposal",
     "quote",
     "readOnly",
@@ -195,19 +196,11 @@
     "text",
     "tiers",
     "time",
-    "to",
     "today",
     "total",
     "unavailable",
-    "unit",
     "unread",
     "onSend"
-=======
-    "from",
-    "to",
-    "price",
-    "headerActions"
->>>>>>> origin/design-system
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -232,11 +225,7 @@
     "backgroundColor",
     "textColor"
   ],
-<<<<<<< HEAD
-  "_props_note": "banned_props_types applies to component prop interfaces (*.types.ts and interface/type blocks in component .tsx) — BRIEF 23.18: no aliases (color for tone, type for variant) and no free design-value props. HTML attribute pass-through on real elements (e.g. type=\"button\") is not a component prop. flow/debt: Money's signed forms (BRIEF 8: داخل/خارج/تحويل، لك/عليك) — flow renamed from direction per BRIEF-ADDENDUM-1.6 و-1 item 31; direction REMAINS the Metric/HeroSurface diff-line node (BRIEF 23.8). placeholder: TextField format hint (23.24(10)). optional: TextField's optional-field mark (lesson rule 67: only optional fields carry «اختياري» after the label). || batch-2 3.3 (م-خ1..م-خ3): items/min/max/step/weekStart/mode/useSystemKeyboard — mode NOT kind (owner decision 1.3; kind stays banned in JSX). || 1.7 ت12 (3ب.4): landed — ObjectRow's one-shot arrival state after a save closes its sheet (motion.landed). || batch-2 4.13 (§1.27): start/end — PeriodValue's OWN date fields (the value carries الحجم والبداية, and the custom range its end), data fields of a value object, not design-value props. || batch-2 4.14 (§3.5): month/year/day/date — MonthGrid's own date fields (the displayed month and the CellDay record), data fields of value objects, not design-value props. || batch-2 4.17 (§3.5): balance — FundOption's own data field (the fund's balance rendered through Money), a value-object field, not a design-value prop. || batch-2 4.18 (§1.11): url — PhotoItem's own preview field (the file/object URL), a value-object field, not a design-value prop. || batch-2 4.19 (§1.12): permissionDenied/supported — VoiceInput's own capability states (the mic's permission and the browser's speech support), state flags, not design-value props. || B5 (§6.1–§6.4): age/unread — ReviewQueueItem's queue-age and unopened data fields; checks/reasons/preview/details/describedBy — DecisionCard/DriverApprovalCard's app-supplied lists and nodes (ActionBar's describedBy binds §6.2-7's aria-describedby). || 2026-11-29 vocabulary audit (agent-2): the 67 pre-existing props of the merged tree (rows/badge/hour/startMinutes/minutes/time/now/market/paid/... — the value-object and data fields of the shipped phase-1..4.19 components) joined the list at once: the tree at 4c1152f6 measured 67 ds-props violations despite its green claim; each is a data field of a shipped component, none is a design-value prop — agent-1 verifies their own at the final round. || B6 (§7.1): onSend — AskPanel's single send callback (the ONLY send path; no auto-send, ق1 of §7.10).",
-=======
-  "_props_note": "banned_props_types applies to component prop interfaces (*.types.ts and interface/type blocks in component .tsx) — BRIEF 23.18: no aliases (color for tone, type for variant) and no free design-value props. HTML attribute pass-through on real elements (e.g. type=\"button\") is not a component prop. flow/debt: Money's signed forms (BRIEF 8: داخل/خارج/تحويل، لك/عليك) — flow renamed from direction per BRIEF-ADDENDUM-1.6 و-1 item 31; direction REMAINS the Metric/HeroSurface diff-line node (BRIEF 23.8). placeholder: TextField format hint (23.24(10)). optional: TextField's optional-field mark (lesson rule 67: only optional fields carry «اختياري» after the label). || batch-2 3.3 (م-خ1..م-خ3): items/min/max/step/weekStart/mode/useSystemKeyboard — mode NOT kind (owner decision 1.3; kind stays banned in JSX). || 1.7 ت12 (3ب.4): landed — ObjectRow's one-shot arrival state after a save closes its sheet (motion.landed). || batch-2 4.13 (§1.27): start/end — PeriodValue's OWN date fields (the value carries الحجم والبداية, and the custom range its end), data fields of a value object, not design-value props. || batch-2 4.14 (§3.5): month/year/day/date — MonthGrid's own date fields (the displayed month and the CellDay record), data fields of value objects, not design-value props. || batch-2 4.17 (§3.5): balance — FundOption's own data field (the fund's balance rendered through Money), a value-object field, not a design-value prop. || batch-2 4.18 (§1.11): url — PhotoItem's own preview field (the file/object URL), a value-object field, not a design-value prop. || batch-2 4.19 (§1.12): permissionDenied/supported — VoiceInput's own capability states (the mic's permission and the browser's speech support), state flags, not design-value props. 'unit' joined at 4.21: PriceTierBuilder's range-unit word from the app (BATCH2-SPECS §1.14 data «عبوات»); MANAGE's LineItemRow (ن-خ18) reuses it later. 'from'/'to'/'price' joined at 4.21: PriceTier's quantity-range and price data fields (BATCH2-SPECS §1.14 — the app's tier list items). 'headerActions' joined at 4.21: Sheet's additive header-start slot (§1.14's in-header delete; never in the drag zone).",
->>>>>>> origin/design-system
+  "_props_note": "banned_props_types applies to component prop interfaces (*.types.ts and interface/type blocks in component .tsx) — BRIEF 23.18: no aliases (color for tone, type for variant) and no free design-value props. HTML attribute pass-through on real elements (e.g. type=\"button\") is not a component prop. flow/debt: Money's signed forms (BRIEF 8: داخل/خارج/تحويل، لك/عليك) — flow renamed from direction per BRIEF-ADDENDUM-1.6 و-1 item 31; direction REMAINS the Metric/HeroSurface diff-line node (BRIEF 23.8). placeholder: TextField format hint (23.24(10)). optional: TextField's optional-field mark (lesson rule 67: only optional fields carry «اختياري» after the label). || batch-2 3.3 (م-خ1..م-خ3): items/min/max/step/weekStart/mode/useSystemKeyboard — mode NOT kind (owner decision 1.3; kind stays banned in JSX). || 1.7 ت12 (3ب.4): landed — ObjectRow's one-shot arrival state after a save closes its sheet (motion.landed). || batch-2 4.13 (§1.27): start/end — PeriodValue's OWN date fields (the value carries الحجم والبداية, and the custom range its end), data fields of a value object, not design-value props. || batch-2 4.14 (§3.5): month/year/day/date — MonthGrid's own date fields (the displayed month and the CellDay record), data fields of value objects, not design-value props. || batch-2 4.17 (§3.5): balance — FundOption's own data field (the fund's balance rendered through Money), a value-object field, not a design-value prop. || batch-2 4.18 (§1.11): url — PhotoItem's own preview field (the file/object URL), a value-object field, not a design-value prop. || batch-2 4.19 (§1.12): permissionDenied/supported — VoiceInput's own capability states (the mic's permission and the browser's speech support), state flags, not design-value props. || B5 (§6.1–§6.4): age/unread — ReviewQueueItem's queue-age and unopened data fields; checks/reasons/preview/details/describedBy — DecisionCard/DriverApprovalCard's app-supplied lists and nodes (ActionBar's describedBy binds §6.2-7's aria-describedby). || 2026-11-29 vocabulary audit (agent-2): the 67 pre-existing props of the merged tree (rows/badge/hour/startMinutes/minutes/time/now/market/paid/... — the value-object and data fields of the shipped phase-1..4.19 components) joined the list at once: the tree at 4c1152f6 measured 67 ds-props violations despite its green claim; each is a data field of a shipped component, none is a design-value prop — agent-1 verifies their own at the final round. || B6 (§7.1): onSend — AskPanel's single send callback (the ONLY send path; no auto-send, ق1 of §7.10). || batch-2 4.19 (§1.12): permissionDenied/supported — VoiceInput's own capability states (the mic's permission and the browser's speech support), state flags, not design-value props. 'unit' joined at 4.21: PriceTierBuilder's range-unit word from the app (BATCH2-SPECS §1.14 data «عبوات»); MANAGE's LineItemRow (ن-خ18) reuses it later. 'from'/'to'/'price' joined at 4.21: PriceTier's quantity-range and price data fields (BATCH2-SPECS §1.14 — the app's tier list items). 'headerActions' joined at 4.21: Sheet's additive header-start slot (§1.14's in-header delete; never in the drag zone).",
   "copy": {
     "kinds": [
       "button",
