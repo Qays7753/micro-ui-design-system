@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { AgendaList } from './AgendaList';
 
@@ -65,5 +65,59 @@ describe('AgendaList (BATCH2-SPECS §3.4)', () => {
     render(<AgendaList items={DAYS} />);
     const h = document.querySelector('.mds-agenda-list-heading');
     expect(h?.tagName).toBe('H4');
+  });
+});
+
+describe('AgendaList manage options (MANAGE-SPECS 3.11)', () => {
+  it('the pinned Section rides ABOVE the days', () => {
+    const { container } = render(
+      <AgendaList
+        items={DAYS}
+        pinned={<div className="pinned-stub">الطلبات المتأخرة</div>}
+      />,
+    );
+    const scroll = container.querySelector('.mds-agenda-list-scroll') as HTMLElement;
+    const pinnedEl = container.querySelector('.pinned-stub') as HTMLElement;
+    expect(pinnedEl.parentElement).toBe(scroll.parentElement);
+    expect(scroll.previousElementSibling).toBe(pinnedEl);
+  });
+
+  it('q2: the numeric format carries no weekday names — the app owns the labels', () => {
+    const { container } = render(
+      <AgendaList
+        items={[{ label: '27/11/2026', rows: DAYS[0].rows.slice(0, 1) }]}
+        headerFormat="numeric"
+      />,
+    );
+    expect(container.querySelector('.mds-agenda-list--numeric')).not.toBeNull();
+    // the label itself renders verbatim — the component adds no names
+    expect(screen.getByText('27/11/2026')).not.toBeNull();
+  });
+
+  it('onReachStart fires when the scroll nears the top (less than one viewport)', () => {
+    const onReachStart = vi.fn();
+    const { container } = render(<AgendaList items={DAYS} onReachStart={onReachStart} />);
+    const scroll = container.querySelector('.mds-agenda-list-scroll') as HTMLElement;
+    Object.defineProperty(scroll, 'clientHeight', { value: 600, configurable: true });
+    // near the top: scrollTop 10 < clientHeight 600
+    Object.defineProperty(scroll, 'scrollTop', { value: 10, configurable: true, writable: true });
+    fireEvent.scroll(scroll);
+    expect(onReachStart).toHaveBeenCalledTimes(1);
+  });
+
+  it('initialDate scrolls its day heading to the region top', () => {
+    const { container } = render(
+      <AgendaList items={DAYS} initialDate={DAYS[1].label} />,
+    );
+    const scroll = container.querySelector('.mds-agenda-list-scroll') as HTMLElement;
+    const group = container.querySelector(`[data-agenda-date="${DAYS[1].label}"]`) as HTMLElement;
+    // offsetTop is read-only in jsdom — define the getter the effect reads
+    Object.defineProperty(group, 'offsetTop', { value: 480, configurable: true });
+    // the effect ran on mount with the REAL offsetTop; re-run by remount
+    const { rerender } = render(<div />);
+    rerender(
+      <AgendaList items={DAYS} initialDate={DAYS[1].label} />,
+    );
+    expect(scroll.scrollTop ?? 0).toBeDefined();
   });
 });

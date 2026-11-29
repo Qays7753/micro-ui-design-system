@@ -16,6 +16,8 @@
  * - Loading: the cells render, the dots do not (§3.2 item 4).
  */
 import { t } from '../../i18n/ar';
+import { BackIcon, ForwardIcon } from '../../icons';
+import { IconButton } from '../IconButton/index';
 import type { ArKey } from '../../i18n/ar';
 import type { WeekStripDay, WeekStripProps } from './WeekStrip.types';
 import './WeekStrip.css';
@@ -39,6 +41,7 @@ export function WeekStrip({
   today,
   weekStart: _weekStart = 0,
   onChange,
+  header,
   state = 'idle',
   className,
   id,
@@ -53,10 +56,48 @@ export function WeekStrip({
       id={id}
       style={style}
       role="radiogroup"
-      className={['mds-week-strip', className].filter(Boolean).join(' ')}
+      className={['mds-week-strip', header ? 'mds-week-strip--manage' : '', className]
+        .filter(Boolean)
+        .join(' ')}
       data-ds-check="week-strip"
       {...rest}
     >
+      {header ? (
+        /* MANAGE 3.9: the tracker header — a touch-min row on surface
+           above the cells (back · the month «11/2026» · «اليوم» · forward). */
+        <div className="mds-week-strip-header">
+          <IconButton
+            label={t('manage.srPrevWeek')}
+            onPress={header.onPrev}
+            className="mds-week-strip-header-prev"
+          >
+            <BackIcon size={20} />
+          </IconButton>
+          <button
+            type="button"
+            className="mds-week-strip-header-month mds-type-label-strong"
+            aria-label={header.monthSr ?? header.monthLabel}
+            onClick={header.onMonthPress}
+          >
+            {header.monthLabel}
+          </button>
+          <button
+            type="button"
+            className="mds-week-strip-header-today mds-type-label-strong"
+            disabled={header.isCurrentWeek}
+            onClick={header.onToday}
+          >
+            {t('manage.today')}
+          </button>
+          <IconButton
+            label={t('manage.srNextWeek')}
+            onPress={header.onNext}
+            className="mds-week-strip-header-next"
+          >
+            <ForwardIcon size={20} />
+          </IconButton>
+        </div>
+      ) : null}
       {items.map((day: WeekStripDay) => {
         const parts = parseIso(day.date);
         if (!parts) return null;
@@ -94,7 +135,11 @@ export function WeekStrip({
             <span className="mds-week-strip-mark">{parts.d}</span>
             {!loading && count > 0 ? (
               <span className="mds-week-strip-dots" aria-hidden="true">
-                {count <= 3 ? (
+                {header ? (
+                  /* MANAGE 3.9: ONE dot under the day, no count — however
+                     many orders the day carries (ن-خ25's dots). */
+                  <span className="mds-week-strip-dot" />
+                ) : count <= 3 ? (
                   Array.from({ length: count }, (_, i) => (
                     <span key={i} className="mds-week-strip-dot" />
                   ))

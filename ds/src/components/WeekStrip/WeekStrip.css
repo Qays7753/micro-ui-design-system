@@ -98,3 +98,46 @@
     transition: none;
   }
 }
+
+/* MANAGE 3.9 (ن-خ25): the tracker header — a touch-min row on surface
+   above the cells, inside the strip's own borders. */
+.mds-week-strip--manage {
+  padding-block-start: 0;
+}
+
+.mds-week-strip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-4);
+  min-block-size: var(--mds-size-touch-min);
+  background-color: var(--mds-color-surface);
+  padding-inline: var(--mds-space-4);
+}
+
+.mds-week-strip-header-month {
+  border: none;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  color: var(--mds-color-text-primary);
+  -webkit-tap-highlight-color: transparent;
+  min-block-size: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-8);
+}
+
+.mds-week-strip-header-today {
+  border: none;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  color: var(--mds-color-text-primary);
+  -webkit-tap-highlight-color: transparent;
+  min-block-size: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-8);
+}
+
+.mds-week-strip-header-today:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}

@@ -35,6 +35,19 @@ export interface AgendaDay {
 export interface AgendaListProps extends HTMLAttributes<HTMLDivElement> {
     /** The days, in order; empty days must not be passed (ق1). */
     items: readonly AgendaDay[];
+    /** MANAGE 3.11 (ن-خ26): legacy («اليوم · خميس 27/11», the current
+     *  behavior — the default) · numeric («27/11/2026», with «اليوم · »
+     *  before today's; NO weekday names). The app composes the labels. */
+    headerFormat?: 'legacy' | 'numeric';
+    /** MANAGE 3.11 (ن-خ27): a Section pinned ABOVE the days (like «الطلبات
+     *  المتأخرة») — the app's rows inside it. */
+    pinned?: React.ReactNode;
+    /** MANAGE 3.11: the list opens with this day's heading at the top of
+     *  the visible region (under pinned) — the scroll target. */
+    initialDate?: string;
+    /** MANAGE 3.11: fires when the scroll nears the top by less than one
+     *  viewport (the app prepends the earlier days). */
+    onReachStart?: () => void;
     /** Loading renders skeleton day groups (§0.2 item 1). */
     state?: DataState;
     /** React 19 ref-as-prop on the root element. */
