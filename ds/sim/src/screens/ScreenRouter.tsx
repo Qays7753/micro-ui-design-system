@@ -40,7 +40,7 @@ export function ScreenRouter() {
     case 'drivers':
       return <DriversScreen />;
     case 'market':
-      return role === 'supplier' ? <SupplierScreen /> : <MarketScreen tab={role === 'owner'} />;
+      return role === 'supplier' ? <SupplierScreen /> : <MarketScreen />;
     case 'today':
       return <TodayScreen />;
     case 'finance':

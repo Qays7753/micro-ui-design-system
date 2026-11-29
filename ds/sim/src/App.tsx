@@ -13,6 +13,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AmountVisibilityProvider, Toast } from '@micro/ds';
 import { SimBar } from './shell/SimBar';
 import { SimPanel } from './shell/SimPanel';
+import { SimTabBar } from './shell/SimTabBar';
 import { RoleScreen } from './shell/RoleScreen';
 import { TasksSheet } from './shell/TasksSheet';
 import { applyRootFontScale, identityStyle } from './shell/identityStyle';
@@ -125,6 +126,9 @@ function Shell() {
             <ScreenRouter />
           </ScreenPresence>
         </main>
+        {/* م6 — شريط التبويبات خارج الشاشات المتحركة (ح08): ثابت بلا انزلاق
+            في أي انتقال، والحجز بارتفاعه الفعلي (م2-ب) تحت. */}
+        <SimTabBar />
       </div>
       <SharedSheets />
       {/* ح26 — مراقب الوصل: يفعّل الإضاءة عند onClosed ويطفئها عند onLandedEnd. */}

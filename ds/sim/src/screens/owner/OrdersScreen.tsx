@@ -21,7 +21,7 @@ import {
 import type { ChipOption, SegmentOption } from '@micro/ds';
 import { useEffect, useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, LaterMark, OwnerTabBar, projectView } from '../parts';
+import { ContextBarShell, LaterMark, projectView } from '../parts';
 import { SimEdgeBack } from '../../motion/edgeBack';
 import { useFlipRows } from '../../motion/flipRows';
 import { usePresence } from '../../motion/usePresence';
@@ -296,7 +296,6 @@ export function OrdersScreen() {
         </>
       )}
       </div>
-      <OwnerTabBar />
       {detrackId ? (
         <ConfirmSheet
           label="حذف من المتتبّع؟"

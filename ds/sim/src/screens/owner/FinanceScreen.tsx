@@ -26,7 +26,6 @@ import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import {
   ContextBarShell,
   LaterChip,
-  OwnerTabBar,
   QuickActionsRow,
   WeekBars,
   moneyText,
@@ -221,7 +220,6 @@ export function FinanceScreen() {
         </Surface>
       </Section>
       </div>
-      <OwnerTabBar />
     </div>
   );
 }

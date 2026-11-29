@@ -28,7 +28,6 @@ import {
   ContextBarShell,
   LaterChip,
   LaterMark,
-  OwnerTabBar,
   QuoteExpiry,
   QuickActionsRow,
   todayNeedsAfterManag,
@@ -285,7 +284,6 @@ export function TodayScreen() {
           />
         </div>
       </div>
-      <OwnerTabBar />
     </div>
   );
 }

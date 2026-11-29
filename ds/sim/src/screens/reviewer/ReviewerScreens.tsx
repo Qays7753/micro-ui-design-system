@@ -8,7 +8,7 @@
  */
 import { EmptyState, EntityMark, ObjectRow, PageHeader, Section, StatusBadge } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, LaterChip, ReviewerTabBar } from '../parts';
+import { ContextBarShell, LaterChip } from '../parts';
 
 /** A queue item's line (§6.1: the title + the type · sender + the age). */
 function queueLine(title: string, type: string, sender: string, since: string): string {
@@ -61,7 +61,6 @@ export function ReviewScreen() {
           <EmptyState label="لا شيء ينتظر المراجعة." />
         )}
       </div>
-      <ReviewerTabBar />
     </div>
   );
 }
@@ -99,7 +98,6 @@ export function ReportsScreen() {
           <EmptyState label="لا بلاغات." />
         )}
       </div>
-      <ReviewerTabBar />
     </div>
   );
 }
@@ -136,7 +134,6 @@ export function DriversScreen() {
           <EmptyState label="لا طلبات اعتماد." />
         )}
       </div>
-      <ReviewerTabBar />
     </div>
   );
 }

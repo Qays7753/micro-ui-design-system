@@ -6,7 +6,7 @@
  */
 import { Button, PageHeader, Section } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, LaterMark, OwnerTabBar, QuoteExpiry, moneyText, projectView, whenLine } from '../parts';
+import { ContextBarShell, LaterMark, QuoteExpiry, moneyText, projectView, whenLine } from '../parts';
 import { minutesSinceOpen } from '../../clock';
 
 export function DeliveryScreen() {
@@ -74,7 +74,6 @@ export function DeliveryScreen() {
         </div>
       ) : null}
       </div>
-      <OwnerTabBar />
     </div>
   );
 }

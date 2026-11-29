@@ -318,14 +318,18 @@ body {
   padding-block: var(--mds-space-8) var(--mds-layout-scroll-end-padding);
 }
 
-/* The TabBar pins to the bottom while the body scrolls — the body must
-   reserve its height (64 + the safe area) so nothing hides under it. */
-.sim-screen .mds-tab-bar {
-  position: sticky;
+/* م6 — شريط التبويبات خارج الشاشات المتحركة (ح08): مضيف ثابت على مستوى
+   الهيكل لا يشارك في أي طبقة انتقال — الشريط لا ينزلق أبدًا. */
+.sim-tabbar-host {
+  position: fixed;
+  inset-inline: 0;
   bottom: 0;
+  z-index: var(--mds-layer-bars, 20);
 }
 
-.sim-screen__body:has(+ .mds-tab-bar) {
+/* الحجز (مؤقت بقيمة الرمز الثابتة — م2-ب يعوّضها بارتفاع الشريط الفعلي):
+   الشاشات ذات التبويبات تحجز ارتفاع الشريط + الساحة الآمنة أسفلها. */
+.sim-app--shell:has(> [data-sim-tabbar]) .sim-screen__body {
   padding-block-end: calc(
     var(--mds-size-tab-bar) + env(safe-area-inset-bottom) + var(--mds-space-16)
   );
