@@ -1,0 +1,193 @@
+import { fireEvent, render, cleanup } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { DebtIcon, NavDeliveryIcon, OrderIcon } from '../../icons';
+import { Money } from '../Money/index';
+import { StatusBadge } from '../StatusBadge/index';
+import { LinkedObjects } from './LinkedObjects';
+import { LinkedObjectsStates } from './LinkedObjects.states';
+import type { LinkedObject } from './LinkedObjects.types';
+
+const LINKED: LinkedObject[] = [
+  {
+    value: 'd1',
+    mode: 'delivery',
+    leading: <NavDeliveryIcon size={16} />,
+    label: 'توصيل · عرض سعر وصل',
+    trailing: <StatusBadge tone="waiting" label="بانتظارك" />,
+  },
+  {
+    value: 'debt1',
+    mode: 'debt',
+    leading: <DebtIcon size={16} />,
+    label: <>دين · لك <Money value="45" /></>,
+    trailing: <StatusBadge tone="info" label="مؤكد" />,
+  },
+];
+
+const TYPES = [
+  { value: 'movement', label: 'حركة' },
+  { value: 'debt', label: 'دين' },
+  { value: 'delivery', label: 'توصيل' },
+];
+
+const CANDIDATES: LinkedObject[] = [
+  { value: 'm1', mode: 'movement', leading: <OrderIcon size={16} />, label: 'حركة · دفعة نقدية' },
+  { value: 'm2', mode: 'movement', leading: <OrderIcon size={16} />, label: 'حركة · تحويل للصندوق' },
+  { value: 'debt2', mode: 'debt', leading: <DebtIcon size={16} />, label: 'دين · عليك 20' },
+  { value: 'd2', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · طلب مسار' },
+  { value: 'd3', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · مهمة ثانية' },
+  { value: 'd4', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · مهمة ثالثة' },
+];
+
+function pointerDown(el: Element) {
+  fireEvent.pointerDown(el, { pointerId: 1, clientX: 10, clientY: 10, button: 0 });
+}
+function pointerUp(el: Element) {
+  fireEvent.pointerUp(el, { pointerId: 1, clientX: 10, clientY: 10 });
+}
+
+describe('LinkedObjects (BATCH2-SPECS-ADDENDUM §3.6)', () => {
+  afterEach(() => cleanup());
+
+  it('sm: the chips row — role=list named «مرتبط بـ», chips role=link (§3.6-2/7)', () => {
+    const { container } = render(<LinkedObjects items={LINKED} />);
+    const list = container.querySelector('.mds-linked-scroll');
+    expect(list?.getAttribute('role')).toBe('list');
+    expect(list?.getAttribute('aria-label')).toBe('مرتبط بـ');
+    const chips = container.querySelectorAll('.mds-linked-chip');
+    expect(chips.length).toBe(2);
+    expect(chips[0].getAttribute('role')).toBe('link');
+    expect(chips[0].getAttribute('aria-label')).toBe('توصيل · عرض سعر وصل');
+    expect(chips[0].querySelector('.mds-linked-chip-icon svg')).not.toBeNull();
+    expect(LinkedObjectsStates).toContain('default');
+  });
+
+  it('sm: NO links — nothing renders at all (§3.6-4)', () => {
+    const { container } = render(<LinkedObjects items={[]} />);
+    expect(container.firstChild).toBeNull();
+  });
+
+  it('every chip OPENS its object — onPress with the item (criterion 2)', () => {
+    const onPress = vi.fn();
+    const { container } = render(<LinkedObjects items={LINKED} onPress={onPress} />);
+    const chip = container.querySelectorAll('.mds-linked-chip')[1];
+    pointerDown(chip);
+    pointerUp(chip);
+    expect(onPress).toHaveBeenCalledWith(LINKED[1]);
+  });
+
+  it('md: the «مرتبط بـ» Section with row-plain rows and the StatusBadge at the end (§3.6-2)', () => {
+    const { container } = render(<LinkedObjects items={LINKED} size="md" />);
+    expect(container.querySelector('.mds-section')?.textContent).toContain('مرتبط بـ');
+    const rows = container.querySelectorAll('.mds-linked-row');
+    expect(rows.length).toBe(2);
+    expect(rows[0].querySelector('.mds-linked-row-status .mds-status-badge')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'LinkedObjects.css'), 'utf8');
+    expect(css).toContain('min-height: var(--mds-size-row-plain)');
+  });
+
+  it('md: NO links — the button rides ALONE (§3.6-4)', () => {
+    const { container } = render(<LinkedObjects items={[]} size="md" />);
+    expect(container.querySelector('.mds-section')).toBeNull();
+    expect(container.querySelectorAll('.mds-linked-row').length).toBe(0);
+    const button = container.querySelector('button.mds-button');
+    expect(button).not.toBeNull();
+    expect(button?.textContent).toContain('اربط كائناً');
+  });
+
+  it('the link button is secondary with the link icon and NO «+» (§3.6-2, criterion 1)', () => {
+    const { container } = render(<LinkedObjects items={LINKED} size="md" />);
+    const button = container.querySelector('button.mds-button')!;
+    expect(button.textContent).not.toContain('+');
+    expect(button.querySelector('svg')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'LinkedObjects.css'), 'utf8');
+    expect(css).toContain('min-height: var(--mds-size-chip)');
+    expect(css).toContain('border: var(--mds-border-hairline) solid var(--mds-color-surface-edge)');
+    expect(css).toContain('border-radius: var(--mds-radius-full)');
+  });
+
+  it('the link sheet: types + candidates; a choice LINKS and closes (§3.6-2)', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <LinkedObjects items={LINKED} size="md" types={TYPES} linkable={CANDIDATES} onChange={onChange} />,
+    );
+    const button = container.querySelector('button.mds-button')!;
+    pointerDown(button);
+    pointerUp(button);
+    const sheet = container.querySelector('.mds-linked-sheet');
+    expect(sheet).not.toBeNull();
+    // The segments of the allowed types ride the SegmentedControl.
+    expect(sheet?.querySelectorAll('.mds-segmented-segment').length).toBe(3);
+    // The candidates list under the DEFAULT segment (movement — the first
+    // type): its two rows; the already-linked ones marked.
+    const candidates = sheet?.querySelectorAll('.mds-linked-candidate');
+    expect(candidates?.length).toBe(2);
+    // Choosing links: onChange with the appended item, the sheet closes.
+    pointerDown(candidates![1]);
+    pointerUp(candidates![1]);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    const next = onChange.mock.calls[0][0] as LinkedObject[];
+    expect(next.length).toBe(3);
+    expect(next[2].value).toBe('m2');
+    expect(container.querySelector('.mds-linked-sheet')).toBeNull();
+  });
+
+  it('the segment filters the candidates by mode; the search by text (§3.6-2)', () => {
+    const { container } = render(
+      <LinkedObjects items={LINKED} size="md" types={TYPES} linkable={CANDIDATES} />,
+    );
+    const button = container.querySelector('button.mds-button')!;
+    pointerDown(button);
+    pointerUp(button);
+    // Default segment = the first type (movement): 2 rows.
+    let rows = container.querySelectorAll('.mds-linked-candidate');
+    expect(rows.length).toBe(2);
+    // Switch to debt: 1 row.
+    const segments = container.querySelectorAll('.mds-segmented-segment');
+    pointerDown(segments[1]);
+    pointerUp(segments[1]);
+    rows = container.querySelectorAll('.mds-linked-candidate');
+    expect(rows.length).toBe(1);
+    expect(rows[0].textContent).toContain('دين');
+  });
+
+  it('a LONG PRESS on a linked row opens the actions menu; «افصل الربط» unlinks (§3.6-2)', () => {
+    vi.useFakeTimers();
+    try {
+      const onChange = vi.fn();
+      const { container } = render(
+        <LinkedObjects items={LINKED} size="md" onChange={onChange} />,
+      );
+      const row = container.querySelectorAll('.mds-linked-row')[0];
+      fireEvent.pointerDown(row, { pointerId: 1, clientX: 10, clientY: 10, button: 0 });
+      vi.advanceTimersByTime(520);
+      fireEvent.pointerUp(row, { pointerId: 1, clientX: 10, clientY: 10 });
+      const menuRow = container.querySelector('.mds-linked-menu-row');
+      expect(menuRow).not.toBeNull();
+      expect(menuRow?.textContent).toBe('افصل الربط');
+      const css = readFileSync(join(__dirname, 'LinkedObjects.css'), 'utf8');
+      expect(css).toContain('color: var(--mds-color-status-problem-fg)');
+      fireEvent.click(menuRow!);
+      expect(onChange).toHaveBeenCalledTimes(1);
+      const next = onChange.mock.calls[0][0] as LinkedObject[];
+      expect(next.length).toBe(1);
+      expect(next[0].value).toBe('debt1');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('amounts ride Money nodes inside the titles (§3.6-6)', () => {
+    const { container } = render(<LinkedObjects items={LINKED} />);
+    expect(container.querySelector('.mds-money')).not.toBeNull();
+  });
+
+  it('a new link appears with motion.fade; reduced motion stops it (§3.6-5, 23.14)', () => {
+    const css = readFileSync(join(__dirname, 'LinkedObjects.css'), 'utf8');
+    expect(css).toContain('mds-linked-fade');
+    expect(css).toContain('var(--mds-motion-fade-ms)');
+    expect(css).toContain('prefers-reduced-motion: reduce');
+  });
+});

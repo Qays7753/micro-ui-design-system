@@ -1,0 +1,107 @@
+/*
+ * DataTable.css — BATCH2-SPECS §1.16 + BRIEF 23.16. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The component root: nothing of its own — the table inside carries it. */
+.mds-data-table {
+  display: block;
+}
+
+/* §1.16-2: the table lives inside a Surface with ZERO padding, so the
+   line-table hairlines run edge to edge (the cells pad themselves). */
+.mds-surface.mds-data-table-surface {
+  padding: 0;
+}
+
+/* 23.16: wider than its container → horizontal scroll. The scrollbar rides
+   the hidden discipline of the system's horizontal scrollers.
+   position: relative isolates the table's overflow from the ROOT scroller
+   on the RTL page (measured on both engines: without it the wide table's
+   leftward overflow leaks 61px into documentElement.scrollWidth although
+   the scroller clips — the relative anchor keeps the page's own K21
+   overflow at zero; the sticky column still pins and the scroller still
+   scrolls on both engines). */
+.mds-data-table-scroll {
+  position: relative;
+  overflow-x: auto;
+  /* iOS Safari (16.4+, a target) ignores scrollbar-width — the WebKit rule
+     below hides the bar there; the FilterChips precedent. */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+.mds-data-table-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.mds-data-table-table {
+  /* separate + 0 spacing: each cell OWNS its hairlines, so the sticky
+     first column keeps its END hairline while the rest scrolls. */
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  text-align: start;
+}
+
+/* The header row: label-strong in text-secondary (§1.16-2), the hairline
+   below it line-table (§1.16-2). */
+.mds-data-table-head {
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  color: var(--mds-color-text-secondary);
+  text-align: start;
+  border-block-end: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+/* The cell: 12 block / 16 inline (§1.16-2) — a numeric row (amount-row
+   line 24) stands at 48. */
+.mds-data-table-cell {
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  color: var(--mds-color-text-primary);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+/* §1.16-2: hairlines BETWEEN data rows only — never below the last row
+   (23.19: no hairline riding the surface's own edge). The header's own
+   block-end hairline separates it from the first data row. */
+.mds-data-table-row + .mds-data-table-row .mds-data-table-cell {
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+/* §1.16-2 + BRIEF 5.3: the numeric column aligns to the END (left in LTR)
+   with the shared amount-row quartet (tabular digits ride the number's
+   own rule below) — the cell's own line height rides the amount-row line
+   so a numeric row stands at 24 + 2×12 = 48 (§1.16-2's arithmetic). */
+.mds-data-table-cell--numeric {
+  text-align: end;
+  line-height: var(--mds-type-amount-row-line);
+}
+
+.mds-data-table-number {
+  font-variant-numeric: var(--mds-font-numeric);
+}
+
+/* 23.16: the FIRST column sticks to the container's inline start on a
+   surface background while the table scrolls. */
+.mds-data-table-table th:first-child,
+.mds-data-table-table td:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  background-color: var(--mds-color-surface);
+  z-index: 1;
+}
+
+/* 23.16: the sticky column's END hairline (line-table) appears ONLY while
+   the table is scrolled — the component owns the scroller, so the signal
+   rides its own scroll state, not a prop. */
+.mds-data-table--scrolled .mds-data-table-table th:first-child,
+.mds-data-table--scrolled .mds-data-table-table td:first-child {
+  border-inline-end: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+/* The missing value «—» and the empty row: the quiet secondary tone. */
+.mds-data-table-cell--missing {
+  color: var(--mds-color-text-secondary);
+}

@@ -20,9 +20,9 @@
 import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList } from '@micro/ds';
-import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier } from '@micro/ds';
+import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState } from '@micro/ds';
+import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 /* Domains wing (plan B): one import, rendered as one block after the
    batch-1 sections (the sections join SECTIONS through domainSections). */
@@ -98,6 +98,11 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'slide-to-confirm', name: t('title.slideToConfirm') },
   { id: 'price-tier-builder', name: t('title.priceTierBuilder') },
   { id: 'key-value-list', name: t('title.keyValueList') },
+  { id: 'data-table', name: t('title.dataTable') },
+  { id: 'disclosure', name: t('title.disclosure') },
+  { id: 'activity-log', name: t('title.activityLog') },
+  { id: 'linked-objects', name: t('title.linkedObjects') },
+  { id: 'error-state', name: t('title.errorState') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -310,6 +315,42 @@ export function App() {
     { value: 't2', from: 10, to: 49, price: 2.25 },
     { value: 't3', from: 50, price: 2 },
   ]);
+  // 4.24 — Disclosure: the lab garden's own open state (the press rides
+  // the real onChange).
+  const [disclosureOpen, setDisclosureOpen] = useState(false);
+
+  // 4.26 — LinkedObjects: the §3.6-10 pair (طلب 1175 ↔ توصيل ت1، ودين سلمى)
+  // rides both forms; the chip press opens the lab's mini detail sheet, and
+  // the md garden links/unlinks through the real onChange.
+  const [linkedItems, setLinkedItems] = useState<readonly LinkedObject[]>([
+    { value: 'd1', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · عرض سعر وصل', trailing: <StatusBadge tone="waiting" label="بانتظارك" /> },
+    { value: 'debt1', mode: 'debt', leading: <DebtIcon size={16} />, label: <>دين · لك <Money value="45" /></>, trailing: <StatusBadge tone="info" label="مؤكد" /> },
+  ]);
+  const [linkedOpen, setLinkedOpen] = useState<LinkedObject | null>(null);
+
+  // 4.27 — ErrorState: the retry press really runs — the button spins,
+  // then the sentence alternates between the two dictionary forms. The two
+  // gardens carry SEPARATE busy flags so one's spin never disables the
+  // other's press (the lab-live gate presses them in sequence).
+  const [errorBusy, setErrorBusy] = useState(false);
+  const [errorRecovered, setErrorRecovered] = useState(false);
+  const [bannerBusy, setBannerBusy] = useState(false);
+  const [bannerStamp, setBannerStamp] = useState('آخر تحديث 10:42 ص');
+  // The retry REALLY recovers: the error block unmounts and the content
+  // row returns; pressing the row re-fails the fetch (the live cycle). The
+  // banner garden's retry advances the last-update stamp.
+  const retry = () => {
+    setErrorBusy(true);
+    window.setTimeout(() => {
+      setErrorBusy(false);
+      setErrorRecovered(true);
+    }, 400);
+  };
+  const retryBanner = () => {
+    setBannerStamp((stamp) => (stamp === 'آخر تحديث 10:42 ص' ? 'آخر تحديث 1:15 م' : 'آخر تحديث 10:42 ص'));
+    setBannerBusy(true);
+    window.setTimeout(() => setBannerBusy(false), 900);
+  };
   const [tierItemsClosed, setTierItemsClosed] = useState<readonly PriceTier[]>([
     { value: 'c1', from: 1, to: 4, price: 3 },
     { value: 'c2', from: 5, to: 9, price: 2.75 },
@@ -526,6 +567,11 @@ export function App() {
         </Sheet>
       ) : null}
       {toastText ? <Toast label={toastText} onDismiss={() => setToastText(null)} /> : null}
+      {linkedOpen ? (
+        <Sheet label={t('lab.linkedDetail')} onDismiss={() => setLinkedOpen(null)}>
+          <div className="lab-note">{linkedOpen.label}</div>
+        </Sheet>
+      ) : null}
     </>
   );
 
@@ -2284,6 +2330,189 @@ export function App() {
             <Well>
               <KeyValueList items={[]} state="loading" />
             </Well>
+          </div>
+        </section>
+
+        {/* ---- DataTable (§1.16): the line-table table ---- */}
+        <section className="lab-section" id="data-table">
+          <h2 className="lab-title">{t('lab.h.dataTable')}<span className="lab-tech">{t('title.dataTable')}</span></h2>
+          <p className="lab-note">{t('lab.dataTableHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.16-10: the 1.14 tiers — the numbers are the app's cells,
+                the prices ride Money (23.22 hides them with the page). */}
+            <DataTable
+              label="شرائح السعر"
+              items={[
+                ['من كمية', 'إلى كمية', 'السعر'],
+                [1, 9, <Money key="t1" value="2.500" />],
+                [10, 49, <Money key="t2" value="2.250" />],
+                [50, undefined, <Money key="t3" value="2" />],
+              ]}
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.scrollRow')}</span>
+            {/* Wider than its container: the first column STICKS (23.16)
+                and its END hairline rides the scroll — six real columns in
+                a 288 box (320's content width) keep the glimpse visible. */}
+            <div style={{ maxWidth: '288px' }}>
+              <DataTable
+                label="بنود طلب 1175"
+                items={[
+                  ['الصنف', 'الطرف', 'الكمية', 'الوحدة', 'السعر', 'الإجمالي'],
+                  ['طحين أبيض 50 كغ', 'مخبز الأصيل', 12, 'كيس', <Money key="w1" value="27" />, <Money key="w2" value="324" />],
+                  ['سكر ناعم', 'مخبز الأصيل', 30, 'كيس', <Money key="w3" value="31.500" />, <Money key="w4" value="945" />],
+                  ['زيت دوار الشمس', 'مطعم النخيل', 6, 'كرتونة', <Money key="w5" value="42" />, <Money key="w6" value="252" />],
+                ]}
+              />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.loading')}</span>
+            <DataTable
+              label="شرائح السعر"
+              items={[['من كمية', 'إلى كمية', 'السعر']]}
+              state="loading"
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.empty')}</span>
+            <DataTable label="شرائح السعر" items={[['من كمية', 'إلى كمية', 'السعر']]} state="empty" />
+          </div>
+        </section>
+
+        {/* ---- Disclosure (§1.26): the secondary-content expander ---- */}
+        <section className="lab-section" id="disclosure">
+          <h2 className="lab-title">{t('lab.h.disclosure')}<span className="lab-tech">{t('title.disclosure')}</span></h2>
+          <p className="lab-note">{t('lab.disclosureHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.26-10: «السجل» with the count 32 — the header a NAME,
+                the content readable secondary lines. */}
+            <div style={{ maxWidth: '328px' }}>
+              <Disclosure
+                label="السجل"
+                caption="32"
+                selected={disclosureOpen}
+                onChange={setDisclosureOpen}
+              >
+                <p className="lab-note">حُذف البند من الطلب.</p>
+                <p className="lab-note">وصل عرض سعر جديد من عمر الزعبي.</p>
+                <p className="lab-note">ثمّت مهلة التسليم إلى غدًا.</p>
+              </Disclosure>
+            </div>
+          </div>
+        </section>
+
+        {/* ---- ActivityLog (§1.18): the object event log ---- */}
+        <section className="lab-section" id="activity-log">
+          <h2 className="lab-title">{t('lab.h.activityLog')}<span className="lab-tech">{t('title.activityLog')}</span></h2>
+          <p className="lab-note">{t('lab.activityLogHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.18-10's data: the offer with a real Money amount, the
+                creation, the driver's proposal — seven events so the
+                «السجل كاملاً» Disclosure carries two. */}
+            <div style={{ maxWidth: '328px' }}>
+              <ActivityLog
+                items={[
+                  { day: 'اليوم', text: <>عمر الزعبي أرسل عرض سعر <Money value="3" /></>, time: '9:40 ص' },
+                  { day: 'اليوم', text: 'أنت أنشأت الطلب', time: '9:15 ص' },
+                  { day: 'أمس', text: 'السائق اقترح إلغاء المهمة', time: '10:42 ص' },
+                  { day: 'أمس', text: 'سلمى الحوراني أكدت الطلب', time: '4:00 م' },
+                  { day: 'أمس', text: 'أنت عدّلت موعد التسليم', time: '12:30 م' },
+                  { day: 'الجمعة 27/11/2026', text: 'أنت أضفت بندًا للطلب', time: '11:05 ص' },
+                  { day: 'الجمعة 27/11/2026', text: 'الطلب نُقل إلى قيد التنفيذ', time: '2:00 م' },
+                ]}
+              />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.loading')}</span>
+            <div style={{ maxWidth: '328px' }}>
+              <ActivityLog items={[]} state="loading" />
+            </div>
+          </div>
+        </section>
+
+        {/* ---- LinkedObjects (ADDENDUM §3.6): the linked objects ---- */}
+        <section className="lab-section" id="linked-objects">
+          <h2 className="lab-title">{t('lab.h.linkedObjects')}<span className="lab-tech">{t('title.linkedObjects')}</span></h2>
+          <p className="lab-note">{t('lab.linkedObjectsHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.scrollRow')}</span>
+            {/* The card form: the scrolling chips open their objects (the
+                lab's mini detail sheet plays layer.sheet-2). */}
+            <LinkedObjects items={linkedItems} onPress={(item) => setLinkedOpen(item)} />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* The sheet form: rows with their StatusBadges, the link
+                button, and the full link/unlink flows. */}
+            <LinkedObjects
+              size="md"
+              items={linkedItems}
+              onPress={(item) => setLinkedOpen(item)}
+              onChange={setLinkedItems}
+              types={[
+                { value: 'movement', label: 'حركة' },
+                { value: 'debt', label: 'دين' },
+                { value: 'delivery', label: 'توصيل' },
+              ]}
+              linkable={[
+                { value: 'm1', mode: 'movement', leading: <OrderIcon size={16} />, label: 'حركة · دفعة نقدية' },
+                { value: 'm2', mode: 'movement', leading: <OrderIcon size={16} />, label: 'حركة · تحويل للصندوق' },
+                { value: 'debt2', mode: 'debt', leading: <DebtIcon size={16} />, label: 'دين · عليك 20' },
+                { value: 'debt3', mode: 'debt', leading: <DebtIcon size={16} />, label: 'دين · لك 15' },
+                { value: 'd2', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · طلب مسار' },
+                { value: 'd3', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · مهمة ثانية' },
+                { value: 'd4', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · مهمة ثالثة' },
+              ]}
+            />
+          </div>
+        </section>
+
+        {/* ---- ErrorState (§1.21): the fetch-failure state ---- */}
+        <section className="lab-section" id="error-state">
+          <h2 className="lab-title">{t('lab.h.errorState')}<span className="lab-tech">{t('title.errorState')}</span></h2>
+          <p className="lab-note">{t('lab.errorStateHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            <div style={{ maxWidth: '328px' }}>
+              {errorRecovered ? (
+                <Surface>
+                  <ObjectRow
+                    label="طلب 1175"
+                    caption="سلمى الحوراني"
+                    trailing={<Money value="45" />}
+                    onPress={() => setErrorRecovered(false)}
+                  />
+                </Surface>
+              ) : (
+                <ErrorState
+                  label={t('errorState.offline')}
+                  leading={errorBusy ? <DangerIcon size={24} /> : undefined}
+                  state={errorBusy ? 'loading' : 'idle'}
+                  onRetry={retry}
+                />
+              )}
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('errorState.updateFailed')}</span>
+            {/* With previous data: the row STAYS and the neutral banner
+                rides above it (criterion 1). */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: '328px' }}>
+              <ErrorState caption={bannerStamp} state={bannerBusy ? 'loading' : 'idle'} onRetry={retryBanner} />
+              <Surface>
+                <ObjectRow
+                  label="طلب 1175"
+                  caption="سلمى الحوراني"
+                  trailing={<Money value="45" />}
+                />
+              </Surface>
+            </div>
           </div>
         </section>
 
