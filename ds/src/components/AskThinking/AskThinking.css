@@ -23,11 +23,19 @@
   100% { transform: rotate(360deg); }
 }
 
-/* Reduced motion (§7.9 item 6): the symbol rests with the skeleton
-   pulse — no rotation. */
+/* Reduced motion — the OWNER's decision (MOTION-ADDENDUM-1.0 §12 item
+   1, 2026-11-29): the whole symbol dims and returns, OPACITY ONLY — no
+   rotation, no transform, and the center dot stays untouched (reserved
+   for «unread» alone, 4.2). A dedicated keyframe (not the skeleton
+   pulse) so nothing else's rhythm leaks in. */
 @media (prefers-reduced-motion: reduce) {
   .mds-ask-thinking-symbol {
-    animation: mds-skeleton-pulse var(--mds-motion-skeleton-pulse-ms)
-      var(--mds-motion-skeleton-pulse-ease) infinite;
+    animation: mds-ask-thinking-dim
+      var(--mds-motion-skeleton-pulse-ms) ease-in-out infinite;
   }
+}
+
+@keyframes mds-ask-thinking-dim {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
 }

@@ -116,6 +116,17 @@ def run(gate: Gate, target, args):
                     reduced = page.evaluate(ANIMATED_JS)
                     for el in reduced:
                         if el["anim"]:
+                            # The OWNER's decision (MOTION-ADDENDUM-1.0 §12
+                            # item 1, 2026-11-29): AskThinking's whole symbol
+                            # keeps an OPACITY-ONLY dim under reduced-motion —
+                            # no rotation, no transform (the center dot stays
+                            # reserved for «unread» alone, 4.2). This ONE
+                            # animation is the sanctioned exception to BRIEF
+                            # 23.14's blanket stop; the opacity-only contract
+                            # itself is asserted in AskThinking.test.tsx.
+                            # Recorded in REPORT-B under «للوكيل الأول».
+                            if 'mds-ask-thinking-symbol' in (el["cls"] or ''):
+                                continue
                             play = el["animationPlayState"]
                             dur = parse_ms(el["animationDuration"])
                             stopped = play == "paused" or all(d == 0 or d is None for d in dur)
