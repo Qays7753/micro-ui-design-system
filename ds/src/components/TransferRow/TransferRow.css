@@ -25,3 +25,9 @@
 /* The loading state (§0.2 item 1) reuses the ObjectRow anatomy classes
    (mds-object-row + -text/-end on the loading root) — ObjectRow.css
    carries the whole layout once. */
+
+/* Loading end block (VISUAL-REVIEW-B item 6): same collapse as
+   MovementRow — the % skeleton inside the content-sized end span. */
+.mds-transfer-row--loading .mds-object-row-end {
+  inline-size: 30%;
+}

@@ -45,11 +45,14 @@ export function TransferRow({
         <EntityMark>
           <Skeleton variant="mark" />
         </EntityMark>
-        <span className="mds-transfer-row-text">
+        {/* Shared object-row text/end (VISUAL-REVIEW-B item 6): same
+            loading-row collapse as MovementRow — the shared classes carry
+            flex: 1 so the skeleton fills the row. */}
+        <span className="mds-object-row-text">
           <Skeleton variant="body" />
           <Skeleton variant="caption" />
         </span>
-        <span className="mds-transfer-row-end">
+        <span className="mds-object-row-end">
           <Skeleton variant="caption" />
         </span>
       </div>

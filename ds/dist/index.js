@@ -8662,11 +8662,11 @@ function yl({
   if (m === "loading")
     return /* @__PURE__ */ c("div", { className: "mds-movement-row mds-movement-row--loading mds-object-row", "aria-busy": "true", id: f, style: b, ref: k, children: [
       /* @__PURE__ */ e(W, { children: /* @__PURE__ */ e(T, { variant: "mark" }) }),
-      /* @__PURE__ */ c("span", { className: "mds-movement-row-text", children: [
+      /* @__PURE__ */ c("span", { className: "mds-object-row-text", children: [
         /* @__PURE__ */ e(T, { variant: "body" }),
         /* @__PURE__ */ e(T, { variant: "caption" })
       ] }),
-      /* @__PURE__ */ e("span", { className: "mds-movement-row-end", children: /* @__PURE__ */ e(T, { variant: "caption" }) })
+      /* @__PURE__ */ e("span", { className: "mds-object-row-end", children: /* @__PURE__ */ e(T, { variant: "caption" }) })
     ] });
   const N = [
     "mds-movement-row",
@@ -8736,11 +8736,11 @@ function wl({
   if (l === "loading")
     return /* @__PURE__ */ c("div", { className: "mds-transfer-row mds-transfer-row--loading mds-object-row", "aria-busy": "true", id: p, style: h, ref: f, children: [
       /* @__PURE__ */ e(W, { children: /* @__PURE__ */ e(T, { variant: "mark" }) }),
-      /* @__PURE__ */ c("span", { className: "mds-transfer-row-text", children: [
+      /* @__PURE__ */ c("span", { className: "mds-object-row-text", children: [
         /* @__PURE__ */ e(T, { variant: "body" }),
         /* @__PURE__ */ e(T, { variant: "caption" })
       ] }),
-      /* @__PURE__ */ e("span", { className: "mds-transfer-row-end", children: /* @__PURE__ */ e(T, { variant: "caption" }) })
+      /* @__PURE__ */ e("span", { className: "mds-object-row-end", children: /* @__PURE__ */ e(T, { variant: "caption" }) })
     ] });
   const v = [
     "mds-transfer-row",

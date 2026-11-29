@@ -56,11 +56,15 @@ export function MovementRow({
         <EntityMark>
           <Skeleton variant="mark" />
         </EntityMark>
-        <span className="mds-movement-row-text">
+        {/* The shared object-row text/end classes (VISUAL-REVIEW-B item 6):
+            the row's own -text/-end spans had no CSS, so with skeleton
+            children (no intrinsic width) the flex row collapsed them to
+            0px and the loading state rendered a lone 44px mark. */}
+        <span className="mds-object-row-text">
           <Skeleton variant="body" />
           <Skeleton variant="caption" />
         </span>
-        <span className="mds-movement-row-end">
+        <span className="mds-object-row-end">
           <Skeleton variant="caption" />
         </span>
       </div>

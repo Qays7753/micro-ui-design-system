@@ -11,3 +11,11 @@
 .mds-movement-row .mds-entity-mark {
   flex-shrink: 0;
 }
+
+/* Loading end block (VISUAL-REVIEW-B item 6): the % skeleton inside the
+   content-sized end span collapsed to 0 (only the 44 mark rendered).
+   The block sizes to the real amount shape (23.10) — a percentage of
+   the row, no raw px. */
+.mds-movement-row--loading .mds-object-row-end {
+  inline-size: 30%;
+}
