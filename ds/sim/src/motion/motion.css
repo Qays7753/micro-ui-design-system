@@ -1065,10 +1065,17 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   position: fixed;
   inset: 0;
   z-index: var(--ds-motion-layer-brand, 80);
-  background: var(--mds-color-canvas, #e8ecef);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* م1 — الخلفية عنصر مستقل تحت الرمز: ح32-ج «خلفية الطبقة opacity 1→0
+   من 640 إلى 840» — تلاشيها وحده، والرمز مرئي حتى يستقر على الهدف. */
+.sim-arrival__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--mds-color-canvas, #e8ecef);
 }
 
 .sim-arrival__symbol {

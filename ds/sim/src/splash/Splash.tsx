@@ -5,6 +5,7 @@
  */
 import { useEffect, useState } from 'react';
 import { MODULE_PATH, SYMBOL_MODULES } from '../symbol';
+import { captureArrivalStart } from '../motion/arrival';
 import './Splash.css';
 
 const SPLASH_MS = 600;
@@ -17,7 +18,12 @@ export function Splash({ onDone }: { onDone: () => void }) {
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hold = reduced ? REDUCED_MS : SPLASH_MS;
-    const t1 = window.setTimeout(() => setPhase('fade'), hold);
+    const t1 = window.setTimeout(() => {
+      // م1 — التقاط مستطيل رمز السبلاش قبل تلاشيه: طبقة الوصول (ح33)
+      // تنطلق من موضعه ومقاسه نفسهين — استمرار شاشة البدء بلا قفزة.
+      captureArrivalStart();
+      setPhase('fade');
+    }, hold);
     const t2 = window.setTimeout(onDone, hold + FADE_MS);
     return () => {
       window.clearTimeout(t1);

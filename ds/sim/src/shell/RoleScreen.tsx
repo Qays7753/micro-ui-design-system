@@ -18,6 +18,7 @@ import type { SimRole } from '../data/types';
 import { useSimDispatch } from '../state/store';
 import type { Screen } from '../state/types';
 import { MicroSymbol } from '../motion/MicroSymbol';
+import { captureArrivalStart } from '../motion/arrival';
 import { VersionBadge } from './VersionBadge';
 
 /** §5.8: each role's FIRST screen. */
@@ -50,6 +51,9 @@ export function RoleScreen() {
   const [confirmOpen, setConfirmOpen] = useState(false);
 
   const enter = (role: SimRole) => {
+    // م1 — التقاط مستطيل رمز شاشة الأدوار قبل تفكيكها: طبقة الوصول
+    // (ح32) تنطلق من موضعه ومقاسه نفسهين — استمرار شاشة البدء بلا قفزة.
+    captureArrivalStart();
     dispatch({ type: 'role/enter', role });
     dispatch({ type: 'ui/navigate', screen: FIRST_SCREEN[role] });
   };

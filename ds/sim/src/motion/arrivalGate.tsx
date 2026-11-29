@@ -57,7 +57,12 @@ export function SymbolArrivalGate() {
       getTargetRect={() => {
         const anchor = document.querySelector<HTMLElement>('[data-sim-ask-target]');
         const btn = anchor?.querySelector('button') ?? anchor;
-        return btn?.getBoundingClientRect() ?? null;
+        if (!btn) return null;
+        // ح32 الهدف — «مستطيل رمزه 28 (getBoundingClientRect)، أي
+        // s = 0.2917»: رمز الزر لا الزر كله، وإلا استقر الرمز على صندوق
+        // الزر بمقاس أكبر من رمزه.
+        const sym = btn.querySelector('svg') ?? btn;
+        return sym.getBoundingClientRect();
       }}
       onArrivalEnd={() => setEnded(true)}
     />

@@ -106,6 +106,17 @@ export const MOTION_EXTRAS = {
 export const MICRO_SYMBOL_SIZE = { sm: 28, lg: 96 } as const;
 
 /**
+ * م1 (تشخيص الهاتف 0.3.13) — ح32-ج: بداية الطيران بعد اكتمال الالتئام.
+ * مشتقة من الرموز لا قيمة خام: الانفصال + آخر تأخير انضمام (module-right)
+ * + مدة الانضمام = 240 + 160 + 240 = **640** — لا `flight` (360، وهي مدة
+ * الطيران نفسها) كما كان يقيس خطأً في السابق.
+ */
+export const BRAND_FLIGHT_START =
+  MOTION.brand['first-launch'].split.ms
+  + MOTION.brand['first-launch'].join.delay.right
+  + MOTION.brand['first-launch'].join.ms;
+
+/**
  * متغيرات CSS التي يضعها MotionProvider على جذره — كل مدة/تأخير/منحنى
  * في motion.css يُقرأ من متغير من هنا (`calc(<المدة> * var(--ds-motion-scale))`).
  */
