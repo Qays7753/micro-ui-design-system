@@ -57,7 +57,16 @@ export function ChartLine({
     .join(' L ')} L ${x(0).toFixed(2)},${(H - PAD).toFixed(2)} Z`;
 
   // Four labels at most, from the latest backwards.
-  const labelIdx = [n - 1, n - 1 - Math.round((n - 1) / 3), n - 1 - Math.round((2 * (n - 1)) / 3), 0]
+  // Four labels at most (§8.4), from the latest. With the edge labels now
+  // flush INSIDE the plot (VISUAL-REVIEW-B item 4) the outer pair of the
+  // four-label scheme collides on long series (12 months: 4px glyph
+  // overlap measured) — 8.0's own tight-axis fallback, stepped: three
+  // labels (last, middle, first) once the series runs long, four while
+  // the series stays short.
+  const mid = Math.round((n - 1) / 2);
+  const labelIdx = (n > 7
+    ? [n - 1, mid, 0]
+    : [n - 1, n - 1 - Math.round((n - 1) / 3), n - 1 - Math.round((2 * (n - 1)) / 3), 0])
     .filter((v) => v >= 0 && v < n)
     .filter((v, i, a) => a.indexOf(v) === i);
 
@@ -112,7 +121,22 @@ export function ChartLine({
         ) : null}
         <span className="mds-chart-line-labels">
           {labelIdx.map((i) => (
-            <span key={i} className="mds-chart-line-label mds-type-caption" style={{ insetInlineStart: `${(x(i) / W) * 100}%` }}>
+            <span
+              key={i}
+              className={[
+                'mds-chart-line-label',
+                'mds-type-caption',
+                i === 0 ? 'mds-chart-line-label--start' : '',
+                i === n - 1 ? 'mds-chart-line-label--end' : '',
+              ].filter(Boolean).join(' ')}
+              style={
+                i === 0
+                  ? { insetInlineStart: '0' }
+                  : i === n - 1
+                    ? { insetInlineStart: 'auto', insetInlineEnd: '0' }
+                    : { insetInlineStart: `${(x(i) / W) * 100}%` }
+              }
+            >
               {items[i].label}
             </span>
           ))}

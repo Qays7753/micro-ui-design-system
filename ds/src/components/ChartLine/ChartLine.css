@@ -83,6 +83,16 @@
   white-space: nowrap;
 }
 
+/* Edge labels align INSIDE the plot (VISUAL-REVIEW-B item 4): the
+   centered translate pushed half of the first/last label past the
+   section edge (-42px measured). The start label's start edge and the
+   end label's end edge sit flush with the plot; the middles keep the
+   centering. */
+.mds-chart-line-label--start,
+.mds-chart-line-label--end {
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mds-chart-line-stroke {
     animation: none;
