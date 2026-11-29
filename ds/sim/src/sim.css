@@ -290,8 +290,10 @@ body {
 /* ── The screens (SA7 · §5.1) ────────────────────────────────────────── */
 
 /* §5.4.1: the SIM bar takes the top safe area itself, so the ContextBar
-   below it must NOT take it again inside the simulation shell. */
-.sim-app--shell .mds-context-bar {
+   below it must NOT take it again — م4: القاعدة تسري فقط حين الشريط ظاهر
+   (مفتاح «إظهار شريط المطوّر»)؛ بلا شريط يأخذ شريط السياق ساحته الآمنة
+   كالمعتاد. */
+.sim-app--shell:has(.sim-bar) .mds-context-bar {
   padding-block-start: 0;
 }
 

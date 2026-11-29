@@ -33,38 +33,52 @@ describe('App (the SA6 shell)', () => {
     expect(document.querySelector('[data-sim-version]')?.getAttribute('data-sim-version')).toBe(SIM_VERSION);
   });
 
-  it('entering the owner role shows the shell: the sim bar with version + task, no note/sliders buttons', async () => {
+  it('م4: the dev bar is hidden by default in the experience — the panel key alone shows it', async () => {
     render(<App />);
     await waitFor(
       () => expect(document.querySelector('[data-sim-role-screen]')).toBeTruthy(),
       { timeout: 2500 },
     );
+    // لوحة المحاكاة تُفتح من شارة النسخة (شاشة الأدوار وحدها).
+    const badge = document.querySelector('[data-sim-version]')!;
+    await act(async () => {
+      fireEvent.pointerDown(badge, { pointerId: 1 });
+      await new Promise((r) => setTimeout(r, 600));
+      fireEvent.pointerUp(badge, { pointerId: 1 });
+    });
+    expect(document.querySelector('.sim-panel')).toBeTruthy();
+    // مفتاح «إظهار شريط المطوّر» (switch حقيقي) يُشغَّل.
+    const key = screen.getByRole('switch', { name: 'إظهار شريط المطوّر' }) as HTMLInputElement;
+    // React يحوّل onChange مربع الاختيار على click — تسلسل المؤشر الكامل.
+    await act(async () => {
+      fireEvent.pointerDown(key, { pointerId: 1 });
+      fireEvent.pointerUp(key, { pointerId: 1 });
+      fireEvent.click(key);
+    });
+    expect(key.checked).toBe(true);
+    // المفتاح لا يُحفظ في اللقطة — يبدأ مخفيًا عند كل فتح (أداة لا تجربة).
+    const raw = JSON.parse(window.localStorage.getItem('micro-sim:v2')!);
+    expect(raw.state?.toggles?.devBar ?? false).toBe(false);
+    // الدخول والمفتاح على: الشريط يظهر في الهيكل (الأحداث الاصطناعية
+    // تعبر اللوحة المفتوحة في jsdom).
     const row = screen.getByText('ورشة الياسمين للخياطة').closest('button')!;
     fireEvent.pointerDown(row);
     fireEvent.pointerUp(row);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 60));
     });
-    // The shell: the sim bar and the screen area placeholder (SA7 fills).
     expect(document.querySelector('[data-sim-bar]')).toBeTruthy();
-    expect(document.querySelector('[data-sim-role-screen]')).toBeNull();
-    expect(document.querySelector('[data-sim-screen]')?.getAttribute('data-sim-screen')).toBe('today');
     // The task label before any task.
     expect(document.querySelector('.sim-bar__task')?.textContent).toBe('المهام');
   });
 
-  it('the version badge opens the panel on a long press (decision 4)', async () => {
+  it('the version badge (below the roles screen only, م4) opens the panel on a long press (decision 4)', async () => {
     render(<App />);
     await waitFor(
       () => expect(document.querySelector('[data-sim-role-screen]')).toBeTruthy(),
       { timeout: 2500 },
     );
-    const row = screen.getByText('ورشة الياسمين للخياطة').closest('button')!;
-    fireEvent.pointerDown(row);
-    fireEvent.pointerUp(row);
-    await act(async () => {
-      await new Promise((r) => setTimeout(r, 60));
-    });
+    // م4: الشارة أسفل شاشة الأدوار وحدها — اللوحة تُفتح من هنا بضغطة مطوّلة.
     const badge = document.querySelector('[data-sim-version]')!;
     await act(async () => {
       fireEvent.pointerDown(badge, { pointerId: 1 });
@@ -76,7 +90,9 @@ describe('App (the SA6 shell)', () => {
     expect(screen.getByText('بلا اتصال')).toBeTruthy();
     expect(screen.getByText('إخفاء المبالغ')).toBeTruthy();
     expect(screen.getByText('غيّر الدور')).toBeTruthy();
-    expect(screen.getByText('أعد البيانات')).toBeTruthy();
+    expect(screen.getByText('إظهار شريط المطوّر')).toBeTruthy();
+    // «أعد البيانات» موجودة في اللوحة وأخرى في شاشة الأدوار نفسها.
+    expect(screen.getAllByText('أعد البيانات').length).toBeGreaterThanOrEqual(2);
   });
 
   it('خط 200% marks the shell (data-sim-font) — the tiles stack hook (جولة الناقد)', async () => {

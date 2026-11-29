@@ -72,6 +72,13 @@ export function SimPanel({
               selected={identity.fontScale === 200}
               onChange={(v) => dispatch({ type: 'identity/set', patch: { fontScale: v ? 200 : 100 } })}
             />
+            {/* م4 — شريط المطوّر مخفي افتراضيًا في التجربة؛ هذا المفتاح
+                وحده يظهره، ولا يُحفظ فيبدأ مخفيًا عند كل فتح. */}
+            <Toggle
+              label="إظهار شريط المطوّر"
+              selected={toggles.devBar}
+              onChange={(v) => dispatch({ type: 'toggles/set', patch: { devBar: v } })}
+            />
           </Surface>
         </Section>
 

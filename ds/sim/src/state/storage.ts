@@ -36,7 +36,10 @@ interface Snapshot {
 /** The stored envelope: { version, state } with the ephemeral slices stripped. */
 export function saveState(state: SimState): void {
   const { version: _version, role: _role, buyer: _buyer, ui: _ui, tasks: _tasks, ...rest } = state;
-  const snap: Snapshot = { version: DATA_VERSION, state: rest };
+  // م4 — شريط المطوّر أداة وليس جزءًا التجربة: لا يُحفظ — يبدأ مخفيًا عند
+  // كل فتح ويظهر فقط بمفتاح لوحة المحاكاة.
+  const toggles = { ...rest.toggles, devBar: false };
+  const snap: Snapshot = { version: DATA_VERSION, state: { ...rest, toggles } };
   window.localStorage.setItem(keyFor(DATA_VERSION), JSON.stringify(snap));
 }
 

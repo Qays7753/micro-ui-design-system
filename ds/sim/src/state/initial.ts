@@ -40,7 +40,7 @@ export function initialState(): SimState {
     driversQueue: DRIVERS_QUEUE.map((r) => ({ ...r })),
     notifications: NOTIFICATIONS.map((n) => ({ ...n })),
     tabOrder: 'b',
-    toggles: { offline: false, slow: false, saveError: false, driverMode: false, font200: false },
+    toggles: { offline: false, slow: false, saveError: false, driverMode: false, font200: false, devBar: false },
     identity: {
       brandAnchor: null,
       brandText: null,

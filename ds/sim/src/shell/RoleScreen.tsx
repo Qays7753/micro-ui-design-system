@@ -1,6 +1,7 @@
 /**
  * RoleScreen — أول شاشة (§5.8): on canvas, no ContextBar/TabBar, the top safe
- * area like the cover (§9.ب 4), NO sim bar. The symbol at 64 centered, then a
+ * area like the cover (§9.ب 4), NO sim bar. م4: شارة النسخة هنا فقط، ولوحة
+ * المحاكاة تفتح منها بضغطة مطوّلة (الشريط العلوي مخفي افتراضيًا في التجربة). The symbol at 64 centered, then a
  * Surface with the five role rows (title + second line ONLY — no explanation
  * text), «أعد البيانات» with its ConfirmSheet, and the version at the bottom.
  */
@@ -46,7 +47,7 @@ const ROWS: readonly RoleRow[] = [
   { mark: '', name: 'بلا حساب', role: 'guest', roleLabel: 'زائر', icon: true },
 ];
 
-export function RoleScreen() {
+export function RoleScreen({ onOpenPanel }: { onOpenPanel?: () => void } = {}) {
   const dispatch = useSimDispatch();
   const [confirmOpen, setConfirmOpen] = useState(false);
 
@@ -93,7 +94,9 @@ export function RoleScreen() {
         </Button>
       </main>
       <footer className="sim-role__footer">
-        <VersionBadge />
+        {/* م4 — رقم النسخة يبقى ظاهرًا صغيرًا أسفل شاشة الأدوار فقط، ولوحة
+            المحاكاة تفتح منه بضغطة مطوّلة. */}
+        <VersionBadge onLongPress={onOpenPanel} />
       </footer>
       {confirmOpen ? (
         <ConfirmSheet

@@ -105,6 +105,14 @@ export interface SimToggles {
   driverMode: boolean;
   /** خط 200% — root font scale 200% (bound to the identity panel's font scale). */
   font200: boolean;
+  /**
+   * م4 (تشخيص الهاتف 0.3.13 — قرار المالك): الشريط العلوي (التاريخ والنسخة
+   * والمهام) مخفي افتراضيًا في التجربة — يظهر فقط من لوحة المحاكاة بمفتاح
+   * «إظهار شريط المطوّر». رقم النسخة يبقى ظاهرًا صغيرًا أسفل شاشة الأدوار
+   * فقط ولوحة المحاكاة تفتح منه (ضغطة مطوّلة). الإعادة الافتراضية عند كل
+   * فتح — الأداة ليست جزءًا من التجربة.
+   */
+  devBar: boolean;
 }
 
 /** The identity panel's live overrides (§5.6) — applied in memory only. */

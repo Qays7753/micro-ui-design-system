@@ -103,7 +103,16 @@ function Shell() {
   const closePanel = useCallback(() => setPanelOpen(false), []);
 
   if (state.role === null) {
-    return <RoleScreen />;
+    // م4 — اللوحة تُفتح من شارة النسخة أسفل شاشة الأدوار (ضغطة مطوّلة):
+    // فتُعرض هنا أيضًا لا في الهيكل فقط.
+    return (
+      <>
+        <RoleScreen onOpenPanel={openPanel} />
+        {panelOpen ? (
+          <SimPanel onDismiss={closePanel} onOpenTasks={openTasks} onOpenLab={openLab} />
+        ) : null}
+      </>
+    );
   }
 
   return (
@@ -114,7 +123,10 @@ function Shell() {
         data-sim-app="ready"
         data-sim-font={state.identity.fontScale === 200 ? '200' : undefined}
       >
-        <SimBar onOpenTasks={openTasks} onOpenPanel={openPanel} />
+        {/* م4 — الشريط العلوي مخفي افتراضيًا في التجربة (قرار المالك):
+            يظهر فقط بمفتاح «إظهار شريط المطوّر» من لوحة المحاكاة — واللوحة
+            تُفتح من ضغطة مطوّلة على رقم النسخة أسفل شاشة الأدوار فقط. */}
+        {state.toggles.devBar ? <SimBar onOpenTasks={openTasks} onOpenPanel={openPanel} /> : null}
         {/* ت4 — طبقة الوصول ح32/ح33: مرة واحدة لكل تحميل بارد حين أول شاشة
             بـAskButton ظاهرة (شاشة الأدوار لا تمرر شيئًا)، first-launch
             بعد التثبيت وhandoff بعده، والعودة من الخلفية لا تُركّب شيئًا. */}
