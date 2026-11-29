@@ -8,11 +8,11 @@ import type { StatementSection } from './Statement.types';
 const INCOME: readonly StatementSection[] = [
   {
     rows: [
-      { kind: 'item', label: 'المبيعات', amount: { value: 1420 } },
-      { kind: 'item', label: 'المرتجعات والخصومات', amount: { value: -35 } },
-      { kind: 'subtotal', label: 'صافي المبيعات', amount: { value: 1385 } },
-      { kind: 'item', label: 'المصاريف', amount: { value: -1073 } },
-      { kind: 'total', label: 'صافي الربح', amount: { value: 312 } },
+      { mode: 'item', label: 'المبيعات', amount: { value: 1420 } },
+      { mode: 'item', label: 'المرتجعات والخصومات', amount: { value: -35 } },
+      { mode: 'subtotal', label: 'صافي المبيعات', amount: { value: 1385 } },
+      { mode: 'item', label: 'المصاريف', amount: { value: -1073 } },
+      { mode: 'total', label: 'صافي الربح', amount: { value: 312 } },
     ],
   },
 ];
@@ -53,14 +53,14 @@ describe('Statement (MANAGE-SPECS 2.11)', () => {
 
   it('the unknown amount renders the caption words, not a number', () => {
     render(
-      <Statement items={[{ rows: [{ kind: 'item', label: 'المبيعات', amount: { value: 0, unknown: true } }] }]} />,
+      <Statement items={[{ rows: [{ mode: 'item', label: 'المبيعات', amount: { value: 0, unknown: true } }] }]} />,
     );
     expect(screen.getByText(ar['manage.unknownBalance'].text)).not.toBeNull();
   });
 
   it('the note row: full-width caption, no amount', () => {
     const { container } = render(
-      <Statement items={[{ rows: [{ kind: 'note', label: 'بيانات غير مكتملة' }] }]} />,
+      <Statement items={[{ rows: [{ mode: 'note', label: 'بيانات غير مكتملة' }] }]} />,
     );
     expect(container.querySelector('.mds-statement-note')).not.toBeNull();
     expect(container.querySelector('.mds-statement-row-amount')).toBeNull();
@@ -85,7 +85,7 @@ describe('Statement (MANAGE-SPECS 2.11)', () => {
 
   it('indent 1 adds the start indent class', () => {
     const { container } = render(
-      <Statement items={[{ rows: [{ kind: 'item', label: 'أ', indent: 1, amount: { value: 5 } }] }]} />,
+      <Statement items={[{ rows: [{ mode: 'item', label: 'أ', indent: 1, amount: { value: 5 } }] }]} />,
     );
     expect(container.querySelector('.mds-statement-row--indent')).not.toBeNull();
   });

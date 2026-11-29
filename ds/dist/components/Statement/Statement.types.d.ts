@@ -6,8 +6,9 @@ import type { HTMLAttributes, Ref } from 'react';
 import type { MoneyInput } from '../../lib/format-money';
 /** One statement row. */
 export interface StatementRow {
-    /** item | subtotal | total | note — the row's own shape (2.11). */
-    readonly kind: 'item' | 'subtotal' | 'total' | 'note';
+    /** item | subtotal | total | note — the row's own shape (2.11; the
+     *  spec's «kind» rides `mode`, the owner's 1.3 rename). */
+    readonly mode: 'item' | 'subtotal' | 'total' | 'note';
     /** The row's label (the note's full-width caption text). */
     readonly label: string;
     /** The amount; `unknown: true` renders the l.unknown_balance words

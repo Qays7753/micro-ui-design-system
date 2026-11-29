@@ -7,8 +7,10 @@ import type { MoneyInput } from '../../lib/format-money';
 export interface BalanceRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'label'> {
     /** The name («سلمى الحوراني»). */
     label: string;
-    /** The kind's words («متبقٍ على طلب») — the app's. */
-    kind?: string;
+    /** The kind's words («متبقٍ على طلب») — the app's. Rides `caption`
+     *  (the spec's «kind» is the banned alias; the words are the row's
+     *  second-line caption). */
+    caption?: string;
     /** The remaining amount — no sign, no direction color (ق2). */
     amount: MoneyInput;
     /** The age in DAYS from the server — the row formats it through the

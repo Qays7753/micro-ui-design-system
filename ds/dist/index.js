@@ -11171,7 +11171,7 @@ function Di(e) {
 }
 function Ac({
   label: e,
-  kind: n,
+  caption: n,
   amount: a,
   ageDays: r,
   mode: s = "compact",
@@ -11362,15 +11362,15 @@ function Cc({
   );
 }
 function Ri({ row: e }) {
-  if (e.kind === "note")
+  if (e.mode === "note")
     return /* @__PURE__ */ t("span", { className: "mds-statement-note mds-type-caption", children: e.label });
-  const n = e.kind === "total";
+  const n = e.mode === "total";
   return /* @__PURE__ */ c(
     "span",
     {
       className: [
         "mds-statement-row",
-        `mds-statement-row--${e.kind}`,
+        `mds-statement-row--${e.mode}`,
         e.indent ? "mds-statement-row--indent" : ""
       ].filter(Boolean).join(" "),
       role: "row",
@@ -11380,7 +11380,7 @@ function Ri({ row: e }) {
           {
             className: [
               "mds-statement-row-label",
-              e.kind === "item" ? "mds-type-body" : n ? "mds-type-title-card" : "mds-type-body-strong"
+              e.mode === "item" ? "mds-type-body" : n ? "mds-type-title-card" : "mds-type-body-strong"
             ].filter(Boolean).join(" "),
             role: "rowheader",
             children: [

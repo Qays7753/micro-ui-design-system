@@ -93,19 +93,19 @@ export function Statement({
 }
 
 function StatementLine({ row }: { row: StatementRow }) {
-  if (row.kind === 'note') {
+  if (row.mode === 'note') {
     return (
       <span className="mds-statement-note mds-type-caption">{row.label}</span>
     );
   }
 
-  const isTotal = row.kind === 'total';
+  const isTotal = row.mode === 'total';
 
   return (
     <span
       className={[
         'mds-statement-row',
-        `mds-statement-row--${row.kind}`,
+        `mds-statement-row--${row.mode}`,
         row.indent ? 'mds-statement-row--indent' : '',
       ]
         .filter(Boolean)
@@ -115,7 +115,7 @@ function StatementLine({ row }: { row: StatementRow }) {
       <span
         className={[
           'mds-statement-row-label',
-          row.kind === 'item' ? 'mds-type-body' : isTotal ? 'mds-type-title-card' : 'mds-type-body-strong',
+          row.mode === 'item' ? 'mds-type-body' : isTotal ? 'mds-type-title-card' : 'mds-type-body-strong',
         ]
           .filter(Boolean)
           .join(' ')}

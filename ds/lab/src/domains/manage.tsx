@@ -90,7 +90,7 @@ function BalanceRowGarden() {
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">row</span>
         <Surface>
-          <BalanceRow label="سلمى الحوراني" kind="متبقٍ على طلب" amount={15} ageDays={5} />
+          <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">sentence</span>
@@ -141,11 +141,11 @@ function StatementGarden() {
           {
             title: 'قائمة الدخل',
             rows: [
-              { kind: 'item', label: 'المبيعات', amount: { value: 1420 } },
-              { kind: 'item', label: 'المرتجعات والخصومات', amount: { value: -35 } },
-              { kind: 'subtotal', label: 'صافي المبيعات', amount: { value: 1385 } },
-              { kind: 'item', label: 'المصاريف', amount: { value: -1073 } },
-              { kind: 'total', label: 'صافي الربح', amount: { value: 312 } },
+              { mode: 'item', label: 'المبيعات', amount: { value: 1420 } },
+              { mode: 'item', label: 'المرتجعات والخصومات', amount: { value: -35 } },
+              { mode: 'subtotal', label: 'صافي المبيعات', amount: { value: 1385 } },
+              { mode: 'item', label: 'المصاريف', amount: { value: -1073 } },
+              { mode: 'total', label: 'صافي الربح', amount: { value: 312 } },
             ],
           },
         ]}
@@ -204,8 +204,8 @@ function ManageFinanceCompose() {
         </ChartCard>
       </InsightCard>
       <Surface label="المستحقات والالتزامات">
-        <BalanceRow label="سلمى الحوراني" kind="متبقٍ على طلب" amount={15} ageDays={5} />
-        <BalanceRow label="مؤسسة الخطيب" kind="التزام مورد" amount={40} ageDays={2} />
+        <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} />
+        <BalanceRow label="مؤسسة الخطيب" caption="التزام مورد" amount={40} ageDays={2} />
       </Surface>
       <Surface label="الحركات">
         <LedgerRow label="بيع أو طلب" caption={['سلمى · نقد']} amount={{ value: 25, direction: 'in' }} />
@@ -216,9 +216,9 @@ function ManageFinanceCompose() {
           {
             title: 'قائمة الدخل',
             rows: [
-              { kind: 'item', label: 'المبيعات', amount: { value: 1420 } },
-              { kind: 'subtotal', label: 'صافي المبيعات', amount: { value: 1385 } },
-              { kind: 'total', label: 'صافي الربح', amount: { value: 312 } },
+              { mode: 'item', label: 'المبيعات', amount: { value: 1420 } },
+              { mode: 'subtotal', label: 'صافي المبيعات', amount: { value: 1385 } },
+              { mode: 'total', label: 'صافي الربح', amount: { value: 312 } },
             ],
           },
         ]}

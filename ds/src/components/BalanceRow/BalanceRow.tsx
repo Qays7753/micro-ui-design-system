@@ -39,7 +39,7 @@ function ageBare(days: number): string {
 
 export function BalanceRow({
   label,
-  kind,
+  caption,
   amount,
   ageDays,
   mode = 'compact',
@@ -88,8 +88,8 @@ export function BalanceRow({
       <span className="mds-balance-row-text">
         <span className="mds-balance-row-name mds-type-body-strong">{label}</span>
         <span className="mds-balance-row-caption mds-type-caption">
-          {kind}
-          {kind && ageDays !== undefined ? ' · ' : ''}
+          {caption}
+          {caption && ageDays !== undefined ? ' · ' : ''}
           {ageDays !== undefined ? ageWords(ageDays) : ''}
         </span>
       </span>

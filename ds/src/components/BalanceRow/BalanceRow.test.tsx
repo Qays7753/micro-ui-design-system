@@ -12,7 +12,7 @@ const press = (el: Element) => {
 describe('BalanceRow (MANAGE-SPECS 2.8)', () => {
   it('renders the row: name, kind · age caption, the amount', () => {
     render(
-      <BalanceRow label="سلمى الحوراني" kind="متبقٍ على طلب" amount={15} ageDays={5} />,
+      <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} />,
     );
     expect(screen.getByText('سلمى الحوراني')).not.toBeNull();
     expect(screen.getByText('متبقٍ على طلب · منذ 5 أيام')).not.toBeNull();
