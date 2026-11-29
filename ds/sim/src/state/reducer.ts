@@ -145,6 +145,26 @@ export function reducer(state: SimState, action: SimAction): SimState {
       };
       return { ...state, orders: [...state.orders, order] };
     }
+    case 'order/detrack': {
+      // ح38 — «حذف من المتتبّع»: يزيل الطلب من القائمة، ويحفظ الطلب
+      // وموضعه للتراجع (ح15 الخروج ثم ح14 الإعادة إلى المكان نفسه).
+      const idx = state.orders.findIndex((o) => o.id === action.id);
+      if (idx < 0) return state;
+      const removed = state.orders[idx]!;
+      return {
+        ...state,
+        orders: state.orders.filter((o) => o.id !== action.id),
+        ui: { ...state.ui, lastDetrack: { order: removed, index: idx } },
+      };
+    }
+    case 'order/retrack': {
+      // التراجع (ح27 «تراجع»): يعيد الطلب إلى فهرسه نفسه (ق2 ح15).
+      const last = state.ui.lastDetrack;
+      if (!last || last.order.id !== action.id) return state;
+      const orders = [...state.orders];
+      orders.splice(Math.min(last.index, orders.length), 0, last.order);
+      return { ...state, orders, ui: { ...state.ui, lastDetrack: null } };
+    }
     case 'order/deliver': {
       // ر3.3 — double fast taps are recorded once.
       const order = state.orders.find((o) => o.id === action.id);
@@ -496,6 +516,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
       return { ...state, ui: { ...state.ui, land: state.ui.landPending, landPending: null } };
     case 'ui/land/end':
       return { ...state, ui: { ...state.ui, land: null } };
+
+    // ── ح16 شريط «جديد» — الحجز عند البعد عن الأعلى والإدراج عند العودة ──
+    case 'ui/holdNew':
+      return { ...state, ui: { ...state.ui, heldNew: [...state.ui.heldNew, ...action.ids] } };
+    case 'ui/releaseNew':
+      return { ...state, ui: { ...state.ui, heldNew: [] } };
 
     // ── The 17 tasks (§5.4.2) ───────────────────────────────────────
     case 'task/start': {

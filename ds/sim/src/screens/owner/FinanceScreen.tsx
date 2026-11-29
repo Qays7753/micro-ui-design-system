@@ -22,6 +22,7 @@ import {
 } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ValueSwap } from '../../motion/valueSwap';
+import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import {
   ContextBarShell,
   LaterChip,
@@ -46,6 +47,9 @@ export function FinanceScreen() {
 
   // ح26 — صفوف «وصل هنا»: الإضاءة النشطة بعد onClosed (يراقبها LandedWatcher).
   const landedIds = state.ui.land?.ids ?? [];
+
+  // M8/ح13 — تتابع الأقسام أول زيارة للمالية في الجلسة فقط.
+  const stagger = useStaggerOnce('finance');
 
   // The hero's live numbers (§5.1 HeroSurface المالية) — the project's own.
   const total = totalBalance(view.movements);
@@ -108,7 +112,7 @@ export function FinanceScreen() {
         <span className="sim-later__name">يُركَّب لاحقًا: PeriodSwitcher</span>
         <span className="sim-later__note">أسبوع 22/11 – 28/11</span>
       </div>
-      <div className="sim-screen__body">
+      <div className="sim-screen__body" {...staggerRootAttrs(stagger)}>
       <WeekBars
         values={daily}
         label="دخل هذا الأسبوع"

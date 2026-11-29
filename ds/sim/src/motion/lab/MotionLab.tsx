@@ -28,6 +28,10 @@ import {
 } from '@micro/ds';
 import { setMotionPrefs, useMotionPrefs } from '../motionPrefs';
 import { landedTotalMs, useLandedTimer } from '../landed';
+import { useFlipRows } from '../flipRows';
+import { PRESENCE_ENTER_TOTAL, PRESENCE_LEAVE_MS, usePresence } from '../usePresence';
+import { swipeTransitionStyle, useSwipeAction } from '../useSwipeAction';
+import { staggerRootAttrs, useStaggerOnce } from '../stagger';
 import { SaveButton } from '../saveButton';
 import { SHEET_CLOSED_EVENT } from '../sheetMotionBridge';
 import { useSkeletonGate } from '../skeletonGate';
@@ -126,6 +130,110 @@ function GateRun({ delay }: { delay: number }) {
     <span data-lab-skeleton={phase} data-lab-skeleton-delay={delay}>
       {phase === 'skeleton' ? <Skeleton variant="body" /> : null}
       {phase === 'content' ? <span className="sim-skeleton-to-content">المحتوى وصل ✓</span> : null}
+    </span>
+  );
+}
+
+/* ح14/ح15 — قائمة تجريبية: أضف/احذف عنصرًا فترى الدخول والخروج وFLIP
+   لما بعدهم، والتراجع يعيد المحذوف في مكانه بدخول ح14. */
+function PresenceListDemo() {
+  const [rows, setRows] = useState<Array<{ id: string; label: string }>>([
+    { id: 'p1', label: 'صف 1 — يستقر' },
+    { id: 'p2', label: 'صف 2 — يستقر' },
+  ]);
+  const ref = useRef<HTMLDivElement | null>(null);
+  useFlipRows(ref);
+  const { held, presenceOf, leavingCount, enteringCount } = usePresence(rows);
+  const next = useRef(3);
+  const add = () => {
+    const id = `p${next.current++}`;
+    setRows((r) => [...r, { id, label: `صف ${id.slice(1)} — داخَل الآن` }]);
+  };
+  const remove = (id: string) => setRows((r) => r.filter((x) => x.id !== id));
+  return (
+    <span data-lab-presence data-lab-presence-leaving={leavingCount} data-lab-presence-entering={enteringCount}>
+      <div ref={ref} className="sim-motion-lab__presence-list">
+        {held.map((r) => (
+          <div
+            key={r.id}
+            data-flip-key={r.id}
+            data-sim-presence={presenceOf(r.id) ?? undefined}
+            className="sim-motion-lab__fake-row"
+          >
+            <span style={{ flex: 1 }}>{r.label}</span>
+            <button type="button" className="sim-motion-lab__run" onClick={() => remove(r.id)}>
+              احذف
+            </button>
+          </div>
+        ))}
+      </div>
+      <button type="button" className="sim-motion-lab__run" data-testid="presence-add" data-lab-presence-add="yes" onClick={add}>
+        أضف صفًا (ح14)
+      </button>
+    </span>
+  );
+}
+
+/* ح38 — صف قابل للسحب: اسحبه يمينًا (نحو البداية) فيكشف الزر، وأفلت
+   بقاعدة الإفلات — الضغط على الزر يفتح تأكيدًا في الورقة الفعلية. */
+function SwipeRowDemo() {
+  const [openId, setOpenId] = useState<string | null>(null);
+  const sw = useSwipeAction({
+    id: 'lab-row',
+    openId,
+    setOpenId,
+    onAction: () => {
+      window.setTimeout(() => setOpenId(null), 0);
+    },
+  });
+  return (
+    <span data-lab-swipe={sw.open ? 'open' : 'closed'} data-lab-swipe-dx={Math.round(sw.translateX)}>
+      <div className="sim-swipe">
+        <div
+          className="sim-swipe__action"
+          style={{ opacity: sw.actionOpacity, width: Math.round(sw.translateX) }}
+        >
+          <button type="button" className="sim-motion-lab__run" data-lab-swipe-action="yes" onClick={sw.actionPress} style={{ opacity: sw.actionOpacity }} disabled={sw.actionOpacity < 0.9}>
+            حذف من المتتبّع
+          </button>
+        </div>
+        <div
+          className="sim-swipe__row sim-motion-lab__fake-row"
+          data-flip-key="swipe-row"
+          style={{
+            transform: `translateX(${Math.round(sw.translateX)}px)`,
+            ...swipeTransitionStyle(sw.settle),
+          }}
+          onPointerDown={sw.onPointerDown}
+          onPointerMove={sw.onPointerMove}
+          onPointerUp={sw.onPointerUp}
+          onPointerCancel={sw.onPointerCancel}
+          data-lab-swipe-row="yes"
+        >
+          صف طلب — اسحبه يمينًا (ح38)
+        </div>
+      </div>
+    </span>
+  );
+}
+
+
+/* ح13 — تتابع الأقسام: إعادة تركيب بمفتاح فتتتابع الأقسام الأربعة من الأعلى
+   (أول زيارة في الجلسة للشاشة التجريبية)، والمرور الثاني بلا حركة (ق2). */
+function StaggerDemo() {
+  const [run, setRun] = useState(0);
+  const first = useStaggerOnce(`lab-stagger-${run}`);
+  return (
+    <span data-lab-stagger={first ? 'appear' : 'rest'}>
+      <div className="sim-motion-lab__stagger" {...staggerRootAttrs(first)} key={run}>
+        <div className="sim-motion-lab__fake-row">قسم تجريبي 1</div>
+        <div className="sim-motion-lab__fake-row">قسم تجريبي 2</div>
+        <div className="sim-motion-lab__fake-row">قسم تجريبي 3</div>
+        <div className="sim-motion-lab__fake-row">قسم تجريبي 4</div>
+      </div>
+      <button type="button" className="sim-motion-lab__run" data-lab-stagger-run="yes" onClick={() => setRun((v) => v + 1)}>
+        أعد التتابع (ح13)
+      </button>
     </span>
   );
 }
@@ -294,6 +402,40 @@ export function MotionLab() {
         </Surface>
 
         <Surface>
+          <div className="sim-motion-lab__row" data-lab-motion="stagger">
+            <div className="sim-motion-lab__row-info">
+              <b>ح13 تتابع الأقسام</b>
+              <span className="sim-motion-lab__meta">
+                الأقسام من الأعلى opacity وtranslateY(8) في {ms(MOTION.stagger.duration)} ميكرو، التأخير ترتيب × {ms(MOTION.stagger.step)} بحد 5 — مرة في الجلسة لكل شاشة (ق2)
+              </span>
+              <StaggerDemo />
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="presence">
+            <div className="sim-motion-lab__row-info">
+              <b>ح14/ح15 دخول عنصر وخروجه</b>
+              <span className="sim-motion-lab__meta">
+                الجديد opacity في {ms(MOTION.presence.enter)} ميكرو بعد {ms(MOTION.presence['enter-delay'])}، والخارج {ms(MOTION.presence.leave)} exit ثم ما بعده FLIP {ms(MOTION.presence.reflow)} بلا height
+              </span>
+              <span className="sim-motion-lab__meta">
+                الاحتياط بلا أحداث: enter {ms(PRESENCE_ENTER_TOTAL)} / leave {ms(PRESENCE_LEAVE_MS)} — والتراجع يعيد المكان نفسه
+              </span>
+              <PresenceListDemo />
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="swipe">
+            <div className="sim-motion-lab__row-info">
+              <b>ح38 السحب على صف الطلب (§6.1 مانج)</b>
+              <span className="sim-motion-lab__meta">
+                slop {MOTION.swipe.slop} ونسبة المحور {MOTION.swipe['axis-ratio']}، متابعة 1:1 حتى 96 ثم ×{MOTION.gesture['overdrag-factor']} بحد {MOTION.gesture['overdrag-max']}، الإفلات ≥ 48 أو {MOTION.swipe.velocity}px/ms بقاعدة §3.5 — صف واحد مفتوح
+              </span>
+              <span className="sim-motion-lab__meta">اسحب يمينًا بإصبعك ثم اضغط الزر المكشوف — والضغط على الصف المفتوح يغلقه</span>
+              <SwipeRowDemo />
+            </div>
+          </div>
+
           <div className="sim-motion-lab__row" data-lab-motion="send-save">
             <div className="sim-motion-lab__row-info">
               <b>ح24 «يُرسل…» + ح25 «حُفظ» و✓</b>

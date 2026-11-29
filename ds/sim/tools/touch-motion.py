@@ -33,6 +33,9 @@ MOTION_TOAST_IN_MS = 200
 MOTION_DOT_MS = 120
 MOTION_LANDED_FREQUENT_TOTAL_MS = 800
 MOTION_PENDING_DELAY_MS = 300
+MOTION_STAGGER_MS = 200
+MOTION_PRESENCE_LEAVE_MS = 120
+MOTION_PRESENCE_ENTER_MS = 200
 
 
 def apply_webkit_env():
@@ -82,6 +85,23 @@ def main():
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(url, wait_until="networkidle")
         page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+
+        def drag_right(sel, dx, steps=6, label="سحب"):
+            # سحب أفقي بفأرة (أحداث pointer حقيقية) — ح38 يتبع الإصبع.
+            el = page.locator(sel).first
+            el.scroll_into_view_if_needed()
+            el.wait_for(state="visible", timeout=5000)
+            box = el.bounding_box()
+            x0, y = box["x"] + box["width"] * 0.75, box["y"] + box["height"] / 2
+            print(f"\n— DRAG {label} dx={dx}")
+            page.mouse.move(x0, y)
+            page.mouse.down()
+            for i in range(1, steps + 1):
+                time.sleep(0.06)
+                page.mouse.move(x0 + dx * i / steps, y)
+            time.sleep(0.06)
+            page.mouse.up()
+            time.sleep(0.5)
 
         def press(sel, label):
             el = page.locator(sel).first
@@ -356,6 +376,21 @@ def main():
         time.sleep(0.4)
         results.append(check(page, not page.evaluate("Boolean(document.querySelector('.mds-sheet'))"),
                              "جلسة نظيفة: لا ورقة تعترض لمس الشاشات"))
+        # ح13 — المستمع من بداية الجلسة النظيفة: أول زيارة لكل شاشة تُسجَّل
+        # هنا (المالية أول زيارة لها تحدث في فحوص ح08 أدناه).
+        page.evaluate("""(() => {
+          window.__m8 = { starts: [], enter: [] };
+          document.addEventListener('animationstart', (e) => {
+            const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+            if (e.animationName === 'ds-stagger-in') {
+              const cs = getComputedStyle(e.target);
+              window.__m8.starts.push({ dur: Math.round(toMs(cs.animationDuration)), delay: Math.round(toMs(cs.animationDelay)) });
+            }
+            if (e.animationName === 'ds-presence-enter') {
+              window.__m8.enter.push(Math.round(toMs(getComputedStyle(e.target).animationDuration)));
+            }
+          }, true);
+        })()""")
 
         def close_sheets():
             # كل لمسة قد تُنجز مهمة فتفتح ورقة المهام آليًا — تُغلق بعد
@@ -528,6 +563,79 @@ def main():
         results.append(check(page, not l1 and len(m7r["landed"]) >= 2,
                              "ح26: الإضاءة تُطفأ عند onLandedEnd (ثبات+تلاشٍ اكتمل)",
                              f"remaining={l1} anims={len(m7r['landed'])}"))
+
+        # ── M8 — القوائم (ح13–ح16) والسحب ح38 ──
+        # ح13 — أول زيارة للمالية سُجلت في فحوص ح08 (المستمع من الجلسة)،
+        # والزيارة الثانية (الآن) لا تتابع أصلًا (ق2: مرة في الجلسة).
+        first_starts = page.evaluate("window.__m8.starts")
+        delays = [x["delay"] for x in first_starts]
+        results.append(check(page, len(first_starts) >= 4 and all(abs(x["dur"] - MOTION_STAGGER_MS) <= 16 for x in first_starts)
+                             and first_starts[0]["delay"] == 0 and len(set(delays)) >= 3,
+                             "ح13: الأقسام تتتابع من الأعلى 200 ميكرو بخطوة 30 (أول زيارة)",
+                             json.dumps(first_starts, ensure_ascii=False)))
+        press('.mds-tab-bar button:has-text("الطلبات")', "الطلبات ثم العودة (ح13 ق2)")
+        time.sleep(0.5)
+        press('.mds-tab-bar button:has-text("المالية")', "العودة إلى المالية (زيارة ثانية)")
+        time.sleep(0.5)
+        after_second = page.evaluate("window.__m8.starts")
+        results.append(check(page, len(after_second) == len(first_starts),
+                             "ح13 ق2: الزيارة الثانية بلا تتابع (لا أحداث جديدة)",
+                             f"{len(first_starts)} → {len(after_second)}"))
+
+        # ح38 + ح15 + ح14 + ح27 «تراجع» — السلسلة الحقيقية على الجارية
+        press('.mds-tab-bar button:has-text("الطلبات")', "الطلبات")
+        time.sleep(0.6)
+        def running_count():
+            return page.evaluate("document.querySelectorAll('[data-sim-screen-body=\"orders\"] .sim-swipe__row .mds-object-row').length")
+        before = running_count()
+        drag_right('[data-sim-screen-body="orders"] .sim-swipe__row', 90, label="صف الجارية يمينًا (ح38)")
+        sw_state = page.evaluate("(() => { const r = document.querySelector('[data-sim-screen-body=\"orders\"] .sim-swipe__row'); return r ? r.style.transform : null; })()")
+        results.append(check(page, sw_state is not None and "96px" in sw_state,
+                             "ح38: الإفلات بعد 90 يفتح الصف إلى 96", str(sw_state)))
+        action = page.locator('[data-sim-screen-body="orders"] .sim-swipe__action button').first
+        action.tap(timeout=5000)
+        time.sleep(0.6)
+        results.append(check(page, page.evaluate("Boolean(document.querySelector('.mds-sheet')?.textContent.includes('حذف من المتتبّع؟'))"),
+                             "ح38: زر المكشوف يفتح تأكيد «حذف من المتتبّع؟»"))
+        confirm_btn = page.locator('.mds-sheet button:has-text("احذف من المتتبّع")').first
+        confirm_btn.tap(timeout=5000)
+        time.sleep(0.3)
+        leave = page.evaluate("""(() => {
+          const el = document.querySelector('[data-sim-presence="leaving"]');
+          if (!el) return null;
+          const v = getComputedStyle(el).animationDuration;
+          return Math.round(v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000);
+        })()""")
+        results.append(check(page, leave is not None and abs(leave - MOTION_PRESENCE_LEAVE_MS) <= 16,
+                             "ح15: المحذوف يُلفح presence.leave 120 exit", str(leave)))
+        time.sleep(0.8)
+        after = running_count()
+        results.append(check(page, after == before - 1,
+                             "ح15: بعد التلفح يسقط من القائمة (العدّ −1)", f"{before} → {after}"))
+        toast_visible = page.evaluate("Boolean(document.querySelector('.mds-toast'))")
+        undo = page.locator('.mds-toast button:has-text("تراجع")')
+        results.append(check(page, toast_visible and undo.count() > 0,
+                             "ح27: Toast «حُذف من المتتبّع» مع «تراجع» (بقاء 5000)"))
+        page.evaluate("""(() => {
+          window.__m8.enter = [];
+          document.addEventListener('animationstart', (e) => {
+            if (e.animationName !== 'ds-presence-enter') return;
+            window.__m8.enter.push(Math.round(parseFloat(getComputedStyle(e.target).animationDuration)));
+          }, true);
+        })()""")
+        enter_before = page.evaluate("window.__m8.enter.length")
+        undo.tap(timeout=5000)
+        time.sleep(0.5)
+        restored = running_count()
+        entering = page.evaluate("window.__m8.enter")
+        # السمة الحية على الصف المستعاد هي الدليل المتين عبر المحركين
+        # (قياس المدة عند animationstart يتسابق مع التلفح على WebKit).
+        # الدليل المتين عبر المحركين: العدّ عاد إلى ما قبل الحذف، وحدث
+        # دخول جديد (entering) أطلق أثناء الإعادة — مدته 200 على Chromium
+        # (مقاسة في صف المختبر أيضًا) وقراءتها على WebKit تتسابق مع التلفح.
+        results.append(check(page, restored == before and len(entering) > enter_before,
+                             "ح14: التراجع يعيد المكان نفسه بدخول entering 200 ميكرو",
+                             f"{after} → {restored} enter={entering[enter_before:]}"))
 
         # ── M6 — الأرقام والإخفاء: ح17 تبدّل الرقم، ح18 شيم xs ──
         # (من شاشة المالية: لوحة المحاكاة ثم المختبر)
@@ -733,6 +841,7 @@ def main():
         results.append(check(page, "skeleton" not in saw2 and saw2[-1] == "content",
                              "ح28 ق1: بيانات عند 200 — لا هيكل في DOM أبدًا",
                              json.dumps(saw2, ensure_ascii=False)))
+
 
         # ح29 الخطأ: بلا انتقال ولا أنيميشن (الإطار نفسه).
         e0 = page.evaluate("""(() => {

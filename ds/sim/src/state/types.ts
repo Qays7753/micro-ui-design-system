@@ -57,6 +57,11 @@ export interface UiState {
   /** M7/ح26 — الإضاءة النشطة على الصفوف (فريكونت افتراضيًا) — تُطفأ عند
    *  onLandedEnd من LandedWatcher. */
   land: LandState | null;
+  /** M8/ح38 — آخر «حذف من المتتبّع»: الطلب وموضعه للتراجع (ح27 «تراجع»). */
+  lastDetrack: { order: Order; index: number } | null;
+  /** M8/ح16 — ما وصل والمستخدم بعيد عن الأعلى: محجوز حتى يضغط الشريط
+   *  أو يعود للأعلى بنفسه (ت12). */
+  heldNew: string[];
 }
 
 /** ح26 — صفوف تُضاء مرساةً واحدة بعد إغلاق ورقة الحفظ. */
@@ -224,6 +229,10 @@ export type SimAction =
   | { type: 'ui/openSheet'; id: string | null }
   | { type: 'ui/land/activate' } // ح26: LandedWatcher يفعّل المعلّق عند onClosed
   | { type: 'ui/land/end' } // ح26: onLandedEnd يطفئ الإضاءة
+  | { type: 'ui/holdNew'; ids: string[] } // ح16: حجز الواصل بعيدًا عن الأعلى
+  | { type: 'ui/releaseNew' } // ح16: إدراج المحجوز عند العودة للأعلى (ح14)
+  | { type: 'order/detrack'; id: string } // ح38: حذف من المتتبّع
+  | { type: 'order/retrack'; id: string } // التراجع عن ح38
   | { type: 'task/start'; index: number }
   | { type: 'task/skip'; index: number }
   | { type: 'task/succeed'; index?: number }

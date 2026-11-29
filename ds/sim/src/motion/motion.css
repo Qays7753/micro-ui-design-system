@@ -698,3 +698,127 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   transition: none !important;
   animation: none !important;
 }
+
+/* === M8 — القوائم (ح13–ح16) والسحب على صف الطلب (ح38، §6.1 مانج) === */
+
+/* ح13 — تتابع دخول الشاشة: الأقسام من الأعلى opacity 0→1 وtranslateY(8)→0
+   في stagger.duration 200 بـmicro، والتأخير ترتيب القسم × stagger.step 30
+   بحد 5 (150) — الجذر يُوضع من أداة useStaggerOnce (أول زيارة للشاشة في
+   الجلسة فقط). تعارض 6: Section بلا appear — عند النقل تدخل الخاصية
+   Section نفسه وتُحذف الأداة والقاعدة. */
+@keyframes ds-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ds-motion-stagger-shift));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-ds-motion-tier] [data-sim-stagger-root='true'] > * {
+  animation: ds-stagger-in calc(var(--ds-motion-stagger-duration) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+}
+
+[data-ds-motion-tier] [data-sim-stagger-root='true'] > *:nth-child(2) {
+  animation-delay: calc(var(--ds-motion-stagger-step) * var(--ds-motion-scale));
+}
+
+[data-ds-motion-tier] [data-sim-stagger-root='true'] > *:nth-child(3) {
+  animation-delay: calc(2 * var(--ds-motion-stagger-step) * var(--ds-motion-scale));
+}
+
+[data-ds-motion-tier] [data-sim-stagger-root='true'] > *:nth-child(4) {
+  animation-delay: calc(3 * var(--ds-motion-stagger-step) * var(--ds-motion-scale));
+}
+
+[data-ds-motion-tier] [data-sim-stagger-root='true'] > *:nth-child(5) {
+  animation-delay: calc(4 * var(--ds-motion-stagger-step) * var(--ds-motion-scale));
+}
+
+[data-ds-motion-tier] [data-sim-stagger-root='true'] > *:nth-child(n + 6) {
+  animation-delay: calc(5 * var(--ds-motion-stagger-step) * var(--ds-motion-scale));
+}
+
+/* الخفيف والسائق: كلها معًا بلا انزياح (sm 200)؛ تقليل الحركة: بلا حركة. */
+[data-ds-motion-tier='light'] [data-sim-stagger-root='true'] > *,
+[data-ds-motion-profile='driver'] [data-sim-stagger-root='true'] > * {
+  animation-name: sim-fade-in;
+  animation-delay: 0s;
+}
+
+[data-ds-motion-reduced='true'] [data-sim-stagger-root='true'] > * {
+  animation: none;
+}
+
+/* ح14/ح15 — دخول عنصر وخروجه: الجديد opacity 0→1 في presence.enter 200
+   بـmicro بعد enter-delay 80، والخارج opacity 1→0 في presence.leave 120
+   بـexit وpointer-events:none (3.5-1). ما بعده تحوّل FLIP من useFlipRows
+   (لا height). الخفيف وتقليل الحركة: الجديد xs بلا تأخير والخارج xs. */
+@keyframes ds-presence-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ds-presence-leave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+[data-ds-motion-tier] [data-sim-presence='entering'] {
+  animation: ds-presence-enter calc(var(--ds-motion-presence-enter) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+  animation-delay: calc(var(--ds-motion-presence-enter-delay) * var(--ds-motion-scale));
+}
+
+[data-ds-motion-tier] [data-sim-presence='leaving'] {
+  animation: ds-presence-leave calc(var(--ds-motion-presence-leave) * var(--ds-motion-scale))
+    var(--ds-motion-ease-exit);
+  pointer-events: none;
+}
+
+[data-ds-motion-tier='light'] [data-sim-presence='entering'],
+[data-ds-motion-reduced='true'] [data-sim-presence='entering'] {
+  animation-duration: calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale));
+  animation-delay: 0s;
+}
+
+[data-ds-motion-tier='light'] [data-sim-presence='leaving'],
+[data-ds-motion-reduced='true'] [data-sim-presence='leaving'] {
+  animation-duration: calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale));
+}
+
+/* ح38 — السحب على صف الطلب: حاوي الصف يكشف زر النهاية (اليسار في RTL)
+   بترجمة المحتوى 1:1 حتى 96؛ الزر بشفافية المسافة (style من الأداة)،
+   وإكمال الإفلات inline بقاعدة §3.5 بـmicro (style من الأداة كذلك —
+   درس M4: inline لا يُعاد تشغيله). */
+.sim-swipe {
+  position: relative;
+  overflow: hidden;
+}
+
+.sim-swipe__action {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: stretch;
+  /* الزر نفسه معطّل حتى يكتمل الكشف (disabled عند <0.9) — الحاوية تُسمح
+     باللمس فلا يحجب السحبُ الزرَ المكشوف (درس الفاشل أولًا). */
+}
+
+/* الزر يمتد من نهاية الصف بمسار السحب — الشفافية وحجمه في style. */
+.sim-swipe__row {
+  width: 100%;
+}
+

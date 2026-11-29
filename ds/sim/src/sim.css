@@ -855,3 +855,26 @@ button.sim-later--tap {
   padding: 0 var(--mds-layout-row-padding-inline);
   border-radius: var(--mds-radius-sm);
 }
+
+/* M8 — شريط «جديد» (ح16): لاصق تحت شريط السياق بمسافة 8 (layer.sticky)،
+   على أرضية canvas فيُطبَّق 1.7 ت3 — زر ثانوي sm بالحركة من motion.css. */
+.sim-new-bar {
+  position: sticky;
+  top: 8px;
+  z-index: var(--mds-layer-sticky, 3);
+  display: flex;
+  justify-content: center;
+  margin-block-end: var(--mds-layout-row-line-gap);
+}
+
+/* ح27 — زر «تراجع» داخل Toast: نص أبيض بلا خلفية، منطقة لمس 48. */
+.sim-toast-undo {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  padding: 0 var(--mds-layout-row-padding-inline);
+  min-height: 48px;
+  cursor: pointer;
+}

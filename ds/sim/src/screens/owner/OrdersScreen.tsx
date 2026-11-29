@@ -7,7 +7,9 @@
  * week's live per-day counts from §5.2.5.
  */
 import {
+  ConfirmSheet,
   FilterChips,
+  Toast,
   ObjectRow,
   PageHeader,
   Section,
@@ -17,10 +19,15 @@ import {
   EntityMark,
 } from '@micro/ds';
 import type { ChipOption, SegmentOption } from '@micro/ds';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, LaterMark, OwnerTabBar, projectView } from '../parts';
 import { SimEdgeBack } from '../../motion/edgeBack';
+import { useFlipRows } from '../../motion/flipRows';
+import { usePresence } from '../../motion/usePresence';
+import { swipeTransitionStyle, useSwipeAction } from '../../motion/useSwipeAction';
+import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
+import { useToastExit } from '../../motion/toastMotion';
 import { SIM_TODAY, WEEK_START, WEEK_END } from '../../data';
 import { dateDisplay, time12 } from '../../format';
 import type { Order, OrderStatus } from '../../data/types';
@@ -66,6 +73,18 @@ export function OrdersScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
   const [filter, setFilter] = useState('all');
+  // M8 — ح13: تتابع الأقسام أول زيارة للشاشة في الجلسة فقط.
+  const stagger = useStaggerOnce('orders');
+  // M8 — ح38: صف واحد مفتوح في الصفحة (الممنوع: أكثر من واحد).
+  const [openSwipe, setOpenSwipe] = useState<string | null>(null);
+  // M8 — ح38: تأكيد «حذف من المتتبّع».
+  const [detrackId, setDetrackId] = useState<string | null>(null);
+  // M8 — ح27 «تراجع»: Toast الحذف بتراجع (5000 كما في 23.12).
+  const [detrackToast, setDetrackToast] = useState<string | null>(null);
+  const toastExit = useToastExit(detrackToast !== null ? 5000 : Infinity);
+  // M8 — ح16: موضع التمرير للحجز (ما يصل والمستخدم بعيد عن الأعلى).
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const scrollTopRef = useRef(0);
 
   const orders = projectView(state).orders;
 
@@ -79,7 +98,40 @@ export function OrdersScreen() {
     .sort((a, b) => (a.dueDate ?? '9999').localeCompare(b.dueDate ?? '9999'));
   const log = orders.filter((o) => LOG.includes(o.status));
 
+  // M8 — ح14/ح15: القائمة الجارية تعيش داخل usePresence فالخارج يُلفح
+  // 120 exit ثم يسقط، والداخل entering — والتراجع يعيد المكان نفسه.
+  const { held: heldRunning, presenceOf: runningPresence } = usePresence(running);
+  const runningRowsRef = useRef<HTMLDivElement | null>(null);
+  useFlipRows(runningRowsRef);
+  // M8 — ح16: الواصل الجديد والمستخدم بعيد عن الأعلى يُحجز ويُدرج عند
+  // الضغط على الشريط (أو العودة للأعلى بنفسه) بـح14 (ت12) — الممنوع:
+  // إدراج العنصر في القائمة والمستخدم بعيد عن أعلاها.
+  const prevRunning = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    const ids = new Set(running.map((o) => o.id));
+    if (prevRunning.current === null) {
+      prevRunning.current = ids;
+      return;
+    }
+    const added = running.filter((o) => !prevRunning.current!.has(o.id));
+    prevRunning.current = ids;
+    if (!added.length) return;
+    if (scrollTopRef.current > 8) {
+      dispatch({ type: 'ui/holdNew', ids: added.map((o) => o.id) });
+    }
+  }, [running, dispatch]);
+
   const show = (group: 'needsYou' | 'running' | 'log') => filter === 'all' || filter === group;
+
+  // M8 — ح16: صف الجديد الاصق — نصوصه «طلب جديد» لواحد و«2 طلبات جديدة»
+  // لاثنين فأكثر (نمط الملحق)، والضغط يمرّر للأعلى ثم يُدرج بـح14.
+  const heldNew = state.ui.heldNew;
+  const releaseNew = () => {
+    const body = scrollRef.current;
+    const reduced = document.documentElement.getAttribute('data-ds-motion-reduced') === 'true';
+    body?.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    dispatch({ type: 'ui/releaseNew' });
+  };
 
   // The calendar's live week (§5.2.5): الخميس 1، الجمعة 2، السبت 2.
   const weekCounts = (() => {
@@ -120,7 +172,16 @@ export function OrdersScreen() {
         }
         label="طريقة عرض الطلبات"
       />
-      <div className="sim-screen__body">
+      <div
+        className="sim-screen__body"
+        ref={scrollRef}
+        onScroll={(e) => {
+          scrollTopRef.current = e.currentTarget.scrollTop;
+          // وصل المستخدم للأعلى بنفسه: إدراج المحجوز وإخفاء الشريط (ح16).
+          if (scrollTopRef.current <= 8 && state.ui.heldNew.length) dispatch({ type: 'ui/releaseNew' });
+        }}
+        {...(state.ui.screen === 'ordersCalendar' ? {} : staggerRootAttrs(stagger))}
+      >
       {state.ui.screen === 'ordersCalendar' ? (
         <>
           <div className="sim-later-inline" data-sim-later="PeriodSwitcher">
@@ -159,6 +220,17 @@ export function OrdersScreen() {
         </>
       ) : (
         <>
+          {heldNew.length ? (
+            <div className="sim-new-bar" data-sim-presence="entering" data-sim-new-bar={heldNew.length}>
+              <Button
+                size="sm"
+                variant="secondary"
+                onPress={releaseNew}
+              >
+                {heldNew.length === 1 ? 'طلب جديد' : `${heldNew.length} طلبات جديدة`}
+              </Button>
+            </div>
+          ) : null}
           <FilterChips
             leading={LIST_FILTERS}
             value={[filter]}
@@ -186,17 +258,20 @@ export function OrdersScreen() {
           ) : null}
           {show('running') && running.length ? (
             <Section label="الجارية" caption={running.length}>
-              <div className="sim-rows">
-                {running.map((o) => (
-                  <ObjectRow
-                    key={o.id}
-                    label={`${o.customer} · ${o.content}`}
-                    caption={`طلب ${o.id}${o.time ? ` · ${time12(o.time)}` : ''}${o.dueDate ? ` · ${dateDisplay(o.dueDate)}` : ''}`}
-                    leading={<EntityMark value={o.customer} />}
-                    trailing={<StatusBadge tone={statusOf(o).tone} label={statusOf(o).label} />}
-                    onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
-                  />
-                ))}
+              <div className="sim-rows" ref={runningRowsRef}>
+                {heldRunning
+                  .filter((o) => !heldNew.includes(o.id))
+                  .map((o) => (
+                    <SwipeOrderRow
+                      key={o.id}
+                      order={o}
+                      presence={runningPresence(o.id)}
+                      openId={openSwipe}
+                      setOpenId={setOpenSwipe}
+                      onAction={() => setDetrackId(o.id)}
+                      onOpen={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
+                    />
+                  ))}
               </div>
             </Section>
           ) : null}
@@ -210,7 +285,91 @@ export function OrdersScreen() {
       )}
       </div>
       <OwnerTabBar />
+      {detrackId ? (
+        <ConfirmSheet
+          label="حذف من المتتبّع؟"
+          caption={`طلب ${detrackId} سيُحذف من متتبّع الطلبات — لا يُحذف من الحسابات.`}
+          value="احذف من المتتبّع"
+          onPress={() => {
+            dispatch({ type: 'order/detrack', id: detrackId });
+            setDetrackId(null);
+            setDetrackToast(detrackId);
+          }}
+          onDismiss={() => setDetrackId(null)}
+        />
+      ) : null}
+      {detrackToast !== null && toastExit.visible ? (
+        <Toast
+          label="حُذف من المتتبّع"
+          onDismiss={toastExit.dismiss}
+          trailing={
+            <button
+              type="button"
+              className="sim-toast-undo"
+              onClick={() => {
+                dispatch({ type: 'order/retrack', id: detrackToast });
+                setDetrackToast(null);
+              }}
+            >
+              تراجع
+            </button>
+          }
+          className={toastExit.closing ? 'sim-toast--closing' : undefined}
+        />
+      ) : null}
     </div>
     </SimEdgeBack>
+  );
+}
+
+/** صف الجارية المحفوف بح38: السحب نحو البداية يكشف «حذف من المتتبّع»،
+ *  والإفلات بقاعدة §3.5، والضغط على الصف المفتوح يغلقه — وpresence
+ *  ح14/ح15 (entering/leaving) يُمرَّر للصف من usePresence. */
+function SwipeOrderRow({
+  order,
+  presence,
+  openId,
+  setOpenId,
+  onAction,
+  onOpen,
+}: {
+  order: Order;
+  presence: 'entering' | 'present' | 'leaving' | undefined;
+  openId: string | null;
+  setOpenId: (v: string | null) => void;
+  onAction: () => void;
+  onOpen: () => void;
+}) {
+  const sw = useSwipeAction({ id: order.id, openId, setOpenId, onAction });
+  return (
+    <div className="sim-swipe" data-sim-presence={presence} data-flip-key={order.id}>
+      <div
+        className="sim-swipe__action"
+        style={{ opacity: sw.actionOpacity, width: Math.round(sw.translateX) }}
+      >
+        <Button size="sm" variant="danger" onPress={sw.actionPress} disabled={sw.actionOpacity < 0.9}>
+          حذف من المتتبّع
+        </Button>
+      </div>
+      <div
+        className="sim-swipe__row"
+        style={{
+          transform: `translateX(${Math.round(sw.translateX)}px)`,
+          ...swipeTransitionStyle(sw.settle),
+        }}
+        onPointerDown={sw.onPointerDown}
+        onPointerMove={sw.onPointerMove}
+        onPointerUp={sw.onPointerUp}
+        onPointerCancel={sw.onPointerCancel}
+      >
+        <ObjectRow
+          label={`${order.customer} · ${order.content}`}
+          caption={`طلب ${order.id}${order.time ? ` · ${time12(order.time)}` : ''}${order.dueDate ? ` · ${dateDisplay(order.dueDate)}` : ''}`}
+          leading={<EntityMark value={order.customer} />}
+          trailing={<StatusBadge tone={statusOf(order).tone} label={statusOf(order).label} />}
+          onPress={() => sw.rowPress(onOpen)}
+        />
+      </div>
+    </div>
   );
 }
