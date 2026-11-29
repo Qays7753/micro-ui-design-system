@@ -4274,6 +4274,34 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "اضغط الميكروفون للتسجيل، ثم راجع النص.";
     };
+    'slide.srName': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، اسحب أو اضغط مطولاً للتأكيد";
+    };
+    'slide.confirmCaption': {
+        readonly kind: "help";
+        readonly text: "الخطوة نفسها التي يكملها السحب.";
+    };
+    'slide.confirmValue': {
+        readonly kind: "button";
+        readonly text: "أنجز الخطوة";
+    };
+    'slide.delivered': {
+        readonly kind: "button";
+        readonly text: "اسحب: تمّ التسليم";
+    };
+    'title.slideToConfirm': {
+        readonly kind: "title";
+        readonly text: "شريط السحب للتأكيد";
+    };
+    'lab.h.slideToConfirm': {
+        readonly kind: "title";
+        readonly text: "تأكيد بالسحب للسائق";
+    };
+    'lab.slideToConfirmHint': {
+        readonly kind: "help";
+        readonly text: "خطوة السائق التي تغيّر حالة المهمة.";
+    };
     'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";
