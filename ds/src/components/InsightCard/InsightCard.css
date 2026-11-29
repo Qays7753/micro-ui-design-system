@@ -17,6 +17,17 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* 23.2: the pressed surface — the whole card dims its pressed look. */
+.mds-insight-card-wrap:active .mds-insight-card {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-insight-card-wrap:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+  border-radius: var(--mds-radius-sm);
+}
+
 .mds-insight-card:focus-visible {
   outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: var(--mds-border-focus-ring-offset);

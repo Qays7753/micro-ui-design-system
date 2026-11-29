@@ -71,6 +71,10 @@
   align-items: flex-end;
   gap: var(--mds-space-4);
   block-size: 100%;
+  /* m24: the bars' own heights never stretch the row — they resolve
+     against the pair's fixed height (the slot's 100%), never the other
+     way around. */
+  align-content: flex-end;
 }
 
 .mds-chart-compare-bar {

@@ -143,6 +143,8 @@
 .mds-chart-bars-label-text {
   color: var(--mds-color-text-secondary);
   white-space: nowrap;
+  max-inline-size: 100%;
+  overflow: hidden;
 }
 
 /* MANAGE 3.12: the incomplete legend — a stroked square 12 + 4 + the

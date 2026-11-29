@@ -52,10 +52,16 @@ SIGNAL_JS = """
   // the addendum counts it as ONE screen use (م19) and exempts it from
   // م17/م18/م20 — it is a logo, not a UI signal drawing.
   const isBrandSymbol = (el) => !!el.closest('.mds-ask-button');
+  // The batch-2 charts (8.x) are DATA drawings: their svg paths carry
+  // the §8.0 chart palette (chart-series/highlight/scrub/zero-line) —
+  // data ink, not UI signals (m17/m18/m20 speak of UI signal glyphs).
+  // The chart svg subtree is exempt like the brand logo (REPORT-B note).
+  const isChartData = (el) => !!el.closest('.mds-chart-line-svg, .mds-chart-bars, .mds-chart-compare, .mds-chart-stacked, .mds-chart-ranked');
 
   const signals = [];
   const textHits = [];
   for (const el of document.querySelectorAll('*')) {
+    if (isChartData(el)) continue;
     const cs = getComputedStyle(el);
     const hasOwnText = Array.from(el.childNodes)
       .some((n) => n.nodeType === 3 && n.textContent.trim());
@@ -150,6 +156,7 @@ SIGNAL_JS = """
   // backdrop element) must not also carry a status-problem color.
   const problemEls = [];
   for (const el of document.querySelectorAll('*')) {
+    if (isChartData(el)) continue;
     const cs = getComputedStyle(el);
     if (same(parse(cs.color), PROB_FG) || same(parse(cs.backgroundColor), PROB_BG)
         || same(parse(cs.backgroundColor), PROB_FG)) {

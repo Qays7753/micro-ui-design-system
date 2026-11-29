@@ -141,3 +141,18 @@
   color: var(--mds-color-disabled-fg);
   cursor: default;
 }
+
+.mds-week-strip-header-month:active,
+.mds-week-strip-header-today:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-week-strip-header-month:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-week-strip-header-month:disabled:active,
+.mds-week-strip-header-today:disabled:active {
+  background-color: transparent;
+}
