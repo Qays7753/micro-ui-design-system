@@ -1,0 +1,222 @@
+/*
+ * SlideToConfirm.css — BATCH2-SPECS §1.13. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values). SVG
+ * unitless user-units (dash lengths, radii) are path geometry, not
+ * design values.
+ */
+
+/* The track: ONE button, driver-height, the full container width. */
+.mds-slide-confirm {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--mds-size-touch-driver);
+  border: none;
+  padding: 0;
+  margin: 0;
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-selected-bg);
+  cursor: pointer;
+  overflow: visible;
+  /* The drag rides pointer events on the handle; the track keeps the
+     page scroll alive (touch-action none would lock the whole row). */
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  font: inherit;
+}
+
+/* 23.2: the press changes the track (the states gate presses it). */
+.mds-slide-confirm:active {
+  background-color: var(--mds-color-brand-selected-pressed);
+}
+
+/* Focus ring: keyboard only (23.2, 23.3), the Button convention. */
+.mds-slide-confirm:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* The middle label: brand-text, fading as the handle progresses (the
+ * live opacity rides the JS progress; the busy classes hide it). */
+.mds-slide-confirm-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--mds-size-touch-driver);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--mds-color-brand-text);
+  transition: opacity var(--mds-motion-standard-ms) var(--mds-motion-standard-ease);
+}
+
+.mds-slide-confirm--loading .mds-slide-confirm-label,
+.mds-slide-confirm--done .mds-slide-confirm-label {
+  opacity: 0;
+}
+
+/* The handle circle at the inline start. ONE mechanism moves it — the
+ * measured JS transform — so the confirm's completion, the sheet's
+ * confirm, and the return all animate on the same axis. The slide
+ * itself (return/completion) animates on the handle's transform; a
+ * drag follows the finger with no transition (--dragging). */
+.mds-slide-confirm-handle {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  translate: 0 -50%;
+  box-sizing: border-box;
+  inline-size: var(--mds-size-touch-driver);
+  block-size: var(--mds-size-touch-driver);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+  touch-action: none;
+  will-change: transform;
+  transition: transform var(--mds-motion-standard-ms) var(--mds-motion-standard-ease);
+}
+
+.mds-slide-confirm--dragging .mds-slide-confirm-handle {
+  transition: none;
+}
+
+/* 23.2: pressing the handle darkens it (its own :active ride). */
+.mds-slide-confirm:active .mds-slide-confirm-handle {
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+.mds-slide-confirm-icon {
+  display: inline-flex;
+}
+
+/* The hold's ring: on the handle's own rim, filling over hold-confirm
+ * (the alternative confirm, §1.13-5). SVG geometry below is user-units. */
+.mds-slide-confirm-ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mds-slide-confirm-ring circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 163.36;
+  stroke-dashoffset: 163.36;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: mds-slide-ring-fill var(--mds-motion-hold-confirm-ms) linear forwards;
+}
+
+@keyframes mds-slide-ring-fill {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Loading: the handle pins at the end (the JS transform) with the
+ * 20/2 spinner in on-anchor (23.24 (1) — the Button's spinner). */
+.mds-slide-confirm-spinner {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--mds-size-spinner);
+  height: var(--mds-size-spinner);
+  box-sizing: border-box;
+  border: var(--mds-size-spinner-stroke) solid transparent;
+  border-radius: var(--mds-radius-full);
+  /* 75% of the ring colored (motion.spinner-arc). */
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  border-bottom-color: currentColor;
+  animation: mds-slide-spin var(--mds-motion-spinner-ms) var(--mds-motion-spinner-ease) infinite;
+}
+
+@keyframes mds-slide-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Done: ✓ draws itself (check-draw — 677, like SaveState). */
+.mds-slide-confirm-check {
+  display: inline-flex;
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-slide-confirm-check path {
+  stroke: currentColor;
+  stroke-width: 20;
+  stroke-dasharray: 500;
+  fill: currentColor;
+  fill-opacity: 0;
+  animation: mds-slide-check-draw var(--mds-motion-check-draw-ms) var(--mds-motion-check-draw-ease) forwards;
+}
+
+@keyframes mds-slide-check-draw {
+  0% {
+    stroke-dashoffset: 500;
+    fill-opacity: 0;
+  }
+
+  60% {
+    fill-opacity: 0;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+}
+
+/* Disabled (23.2): the track rests gray, the handle gray, no cursor. */
+.mds-slide-confirm:disabled {
+  cursor: default;
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-slide-confirm:disabled .mds-slide-confirm-handle {
+  background-color: var(--mds-color-disabled-fg);
+}
+
+.mds-slide-confirm:disabled .mds-slide-confirm-label {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* Reduced motion: the hold's ring rests full, the spinner rests its
+ * arc, the check rests drawn (the confirm itself never waits). */
+@media (prefers-reduced-motion: reduce) {
+  .mds-slide-confirm-ring circle {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .mds-slide-confirm-spinner {
+    animation: none;
+  }
+
+  .mds-slide-confirm-check path {
+    animation: none;
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+
+  .mds-slide-confirm-handle {
+    transition: none;
+  }
+
+  .mds-slide-confirm-label {
+    transition: opacity 0s;
+  }
+}

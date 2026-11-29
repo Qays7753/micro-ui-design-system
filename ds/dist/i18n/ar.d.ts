@@ -1104,6 +1104,34 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "اضغط الميكروفون للتسجيل، ثم راجع النص.";
     };
+    readonly 'slide.srName': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، اسحب أو اضغط مطولاً للتأكيد";
+    };
+    readonly 'slide.confirmCaption': {
+        readonly kind: "help";
+        readonly text: "الخطوة نفسها التي يكملها السحب.";
+    };
+    readonly 'slide.confirmValue': {
+        readonly kind: "button";
+        readonly text: "أنجز الخطوة";
+    };
+    readonly 'slide.delivered': {
+        readonly kind: "button";
+        readonly text: "اسحب: تمّ التسليم";
+    };
+    readonly 'title.slideToConfirm': {
+        readonly kind: "title";
+        readonly text: "شريط السحب للتأكيد";
+    };
+    readonly 'lab.h.slideToConfirm': {
+        readonly kind: "title";
+        readonly text: "تأكيد بالسحب للسائق";
+    };
+    readonly 'lab.slideToConfirmHint': {
+        readonly kind: "help";
+        readonly text: "خطوة السائق التي تغيّر حالة المهمة.";
+    };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";

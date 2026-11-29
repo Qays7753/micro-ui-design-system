@@ -17,11 +17,11 @@
  * - Only component/state names are shown (K32); all words come from the
  *   package dictionary, lab data comes from ./data (BRIEF 25).
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 /* Domains wing (plan B): one import, rendered as one block after the
@@ -95,6 +95,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'fund-picker', name: t('title.fundPicker') },
   { id: 'photo-uploader', name: t('title.photoUploader') },
   { id: 'voice-input', name: t('title.voiceInput') },
+  { id: 'slide-to-confirm', name: t('title.slideToConfirm') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -285,6 +286,19 @@ export function App() {
   // press starts the recording (the 4.11 lesson); the review with
   // §1.12-10's data «كم بعت اليوم؟» demos through the flow and the tests.
   const [transcript, setTranscript] = useState<string | undefined>(undefined);
+  // 4.20 — SlideToConfirm: the driver step's full cycle — the confirm
+  // rides the real flow (loading → done), and the track always returns
+  // to idle so every scan press finds it mounted (the 4.11 lesson).
+  const [slideState, setSlideState] = useState<'idle' | 'loading' | 'done'>('idle');
+  useEffect(() => {
+    if (slideState === 'idle') return undefined;
+    const ms = slideState === 'loading' ? 800 : 1600;
+    const timer = window.setTimeout(
+      () => setSlideState(slideState === 'loading' ? 'done' : 'idle'),
+      ms,
+    );
+    return () => window.clearTimeout(timer);
+  }, [slideState]);
   const monthItems: Record<string, number> = {
     '23/11/2026': 1,
     '24/11/2026': 2,
@@ -2177,6 +2191,24 @@ export function App() {
               value={transcript}
               onChange={setTranscript}
               data-ds-check="voice-input"
+            />
+          </div>
+        </section>
+
+        {/* ---- SlideToConfirm (§1.13): the driver's confirm-by-slide ---- */}
+        <section className="lab-section" id="slide-to-confirm">
+          <h2 className="lab-title">{t('lab.h.slideToConfirm')}<span className="lab-tech">{t('title.slideToConfirm')}</span></h2>
+          <p className="lab-note">{t('lab.slideToConfirmHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* The flow is real: slide/hold/sheet → loading → done → back
+                to idle, so the track always rests mounted (4.11 lesson);
+                the busy and disabled states ride the tests and shots. */}
+            <SlideToConfirm
+              label={t('slide.delivered')}
+              state={slideState}
+              onChange={() => setSlideState('loading')}
+              data-ds-check="slide-to-confirm"
             />
           </div>
         </section>
