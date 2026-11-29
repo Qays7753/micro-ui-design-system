@@ -107,7 +107,7 @@ function AgendaListGarden() {
         <AgendaList
           items={[
             {
-              label: 'اليوم · خميس 27/11',
+              label: 'اليوم · الجمعة 27/11',
               rows: [
                 { label: 'خالد الزعبي', caption: 'تفصيل قميص', time: '11:05 ص', tone: 'done', onPress: () => setOpen('خالد') },
                 { label: 'سلمى الحوراني', caption: 'جلسة قياس', time: '11:00 ص', onPress: () => setOpen('سلمى') },
