@@ -91,7 +91,10 @@ export function FinanceScreen() {
           </Button>
         }
       />
-      {/* C-07 بأ7/د1 — صف الأزرار السريعة في المالية أيضاً، تحت العنوان ويصعد مع الصفحة. */}
+      {/* C-07 بأ7/د1 — صف الأزرار السريعة في المالية أيضاً، تحت العنوان ويصعد مع الصفحة.
+          م5 — الهيرو والأزرار السريعة وعلامة الدور **داخل جسم الشاشة** بهوامشه
+          (16) كما في مختبر المكتبة — كانت خارج الجسم فتالمت للحواف (0→390). */}
+      <div className="sim-screen__body" {...staggerRootAttrs(stagger)}>
       <QuickActionsRow onPress={quick} />
       <HeroSurface
         label={FINANCE_HERO.label}
@@ -120,7 +123,6 @@ export function FinanceScreen() {
         <span className="sim-later__name">يُركَّب لاحقًا: PeriodSwitcher</span>
         <span className="sim-later__note">أسبوع 22/11 – 28/11</span>
       </div>
-      <div className="sim-screen__body" {...staggerRootAttrs(stagger)}>
       <WeekBars
         values={daily}
         label="دخل هذا الأسبوع"
