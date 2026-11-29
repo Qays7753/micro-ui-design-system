@@ -28,6 +28,11 @@ MOTION_TAB_OUT_MS = 120
 MOTION_SCREEN_FORWARD_MS = 280
 MOTION_SCREEN_BACK_MS = 200
 MOTION_XS_MS = 120
+MOTION_CHECK_DRAW_MS = 300
+MOTION_TOAST_IN_MS = 200
+MOTION_DOT_MS = 120
+MOTION_LANDED_FREQUENT_TOTAL_MS = 800
+MOTION_PENDING_DELAY_MS = 300
 
 
 def apply_webkit_env():
@@ -338,6 +343,9 @@ def main():
         # كما في touch_day: مسح التخزين وإعادة دخول المالك، فلا مهمة
         # منجزة تفتح ورقة أثناء فحوص M5.
         page.evaluate("() => window.localStorage.clear()")
+        # ذكرى tier الخفيف تعيش في sessionStorage (ت1 §4.2) — الجلسة النظيفة
+        # تمسحها كي يبدأ القياس auto فحقيقيًا (يقرر على أول ورقة في هذه الجولة).
+        page.evaluate("() => window.sessionStorage.clear()")
         # خدمة PWA تخزّن البناء القديم — إلغاء التسجيل ومسح المخازن قبل
         # الإعادة حتى يجري الفحص على البناء الحقيقي الحالي.
         page.evaluate("async () => { try { const regs = await navigator.serviceWorker.getRegistrations(); for (const r of regs) await r.unregister(); const keys = await caches.keys(); for (const k of keys) await caches.delete(k); } catch {} }")
@@ -468,6 +476,59 @@ def main():
         page.evaluate("window.scrollTo(0, 0)")
         time.sleep(0.35)
 
+        # ── M7-ب — سلسلة الحفظ الحقيقية على ورقة المسودة: احفظ المسودة →
+        # ✓ داخل الزر (ح40) → onSaveShown يغلق الورقة → ح06 → onClosed →
+        # ح26 إضاءة الصف المتأثر (ت11 الجديد) — وبلا Toast إطلاقًا (§6.2-4).
+        page.evaluate("""(() => {
+          window.__m7r = { landed: [], toastSeen: false, closeAt: null, pressAt: null };
+          document.addEventListener('animationstart', (e) => {
+            if ((e.animationName || '').startsWith('sim-landed')) window.__m7r.landed.push({ n: e.animationName, dur: getComputedStyle(e.target).animationDuration });
+          }, true);
+          new MutationObserver(() => {
+            if (document.querySelector('.mds-toast')) window.__m7r.toastSeen = true;
+          }).observe(document.body, { childList: true, subtree: true });
+        })()""")
+        draft_row = page.locator('[data-sim-screen-body="finance"] .mds-object-row:has-text("مسودة")').first
+        draft_row.scroll_into_view_if_needed()
+        draft_row.tap(timeout=5000)
+        time.sleep(0.6)
+        results.append(check(page, page.evaluate("Boolean(document.querySelector('.mds-sheet')?.textContent.includes('احفظ المسودة'))"),
+                             "M7-ب: ورقة المسودة مفتوحة بغلاف SaveButton"))
+        page.evaluate("window.__m7r.pressAt = performance.now()")
+        save_btn = page.locator('.mds-sheet .sim-save-bar button:has-text("احفظ المسودة")').first
+        save_btn.tap(timeout=5000)
+        # انتظار الإغلاق الكامل: ✓ 300 + ثبات 200 + خروج 250 ≈ 750+
+        closed = False
+        for _ in range(24):
+            time.sleep(0.1)
+            if not page.evaluate("Boolean(document.querySelector('.mds-sheet'))"):
+                closed = True
+                page.evaluate("window.__m7r.closeAt = performance.now()")
+                break
+        m7r = page.evaluate("window.__m7r")
+        close_ms = int(m7r["closeAt"] - m7r["pressAt"]) if (m7r["closeAt"] and m7r["pressAt"]) else -1
+        results.append(check(page, closed and close_ms >= 700 and not m7r["toastSeen"],
+                             "M7-ب/ح40: الورقة تُغلق عند onSaveShown (≈750) وبلا Toast بعد الحفظ",
+                             f"closed={closed} closeMs={close_ms} toast={m7r['toastSeen']}"))
+        # الإضاءة تجيء بعد onClosed — على المحرك البطيء نستطلع حتى 1.4s.
+        l0 = None
+        for _ in range(14):
+            time.sleep(0.1)
+            l0 = page.evaluate("""(() => {
+              const row = document.querySelector('.mds-object-row--landed');
+              return row ? { text: row.textContent.slice(0, 24), root: document.documentElement.getAttribute('data-sim-landed') } : null;
+            })()""")
+            if l0:
+                break
+        results.append(check(page, l0 is not None and l0.get("root") == "frequent",
+                             "ح26/ت11: بعد onClosed يُضاء الصف المتأثر بالحفظ (فريكونت)",
+                             json.dumps(l0, ensure_ascii=False)))
+        time.sleep(1.1)
+        l1 = page.evaluate("(() => Boolean(document.querySelector('.mds-object-row--landed')))")
+        results.append(check(page, not l1 and len(m7r["landed"]) >= 2,
+                             "ح26: الإضاءة تُطفأ عند onLandedEnd (ثبات+تلاشٍ اكتمل)",
+                             f"remaining={l1} anims={len(m7r['landed'])}"))
+
         # ── M6 — الأرقام والإخفاء: ح17 تبدّل الرقم، ح18 شيم xs ──
         # (من شاشة المالية: لوحة المحاكاة ثم المختبر)
         version_el = page.locator("[data-sim-version]").first
@@ -528,6 +589,175 @@ def main():
         results.append(check(page, demo is not None and bool(demo["hiddenGlyph"]) and abs(demo["dur"] - 120) <= 16,
                              "ح18: النقاط تظهر والشيم يجري xs 120 (quick 160 تحل محلها)",
                              json.dumps(demo, ensure_ascii=False)))
+        # ── M7 — الحالات (ح24–ح29، ح31) والحفظ داخل الزر (ح40، §6.1 مانج) ──
+        # ح40 فوري: الضغط → saved بلا «يُرسل…» أصلًا (انتقال مبكر ح24)، ✓
+        # تُكشف 300 ease-out، وonSaveShown عند 500 من saved — بلا Toast
+        # ولا «حُفظ» ظاهر (§6.2-4: الإعلان في منطقة مخفية فقط).
+        page.evaluate("""(() => {
+          window.__m7 = { starts: [], savedAt: null, shownAt: null };
+          document.addEventListener('animationstart', (e) => {
+            const n = e.animationName || '';
+            if (!n.startsWith('sim-save') && !n.startsWith('sim-landed') && !n.startsWith('sim-toast')) return;
+            const cs = getComputedStyle(e.target);
+            const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+            window.__m7.starts.push({ n, dur: Math.round(toMs(cs.animationDuration)), ease: cs.animationTimingFunction });
+          }, true);
+          const bar = document.querySelector('[data-lab-motion="save-button"] .sim-save-bar');
+          if (bar) new MutationObserver(() => {
+            if (bar.getAttribute('data-sim-save') === 'saved' && window.__m7.savedAt === null) window.__m7.savedAt = performance.now();
+          }).observe(bar, { attributes: true, attributeFilter: ['data-sim-save'] });
+          const badge = document.querySelector('[data-lab-save-shown]');
+          if (badge) new MutationObserver(() => {
+            if (badge.getAttribute('data-lab-save-shown') !== 'لم بعد' && window.__m7.shownAt === null) window.__m7.shownAt = performance.now();
+          }).observe(badge, { attributes: true, attributeFilter: ['data-lab-save-shown'] });
+        })()""")
+        btn40 = page.locator('[data-lab-motion="save-button"] button:has-text("احفظ التجربة")').first
+        btn40.scroll_into_view_if_needed()
+        btn40.tap(timeout=5000)
+        print("\n— PRESS ح40 فوري: احفظ التجربة")
+        time.sleep(0.55)
+        m7 = page.evaluate("""(() => {
+          const bar = document.querySelector('[data-lab-motion="save-button"] .sim-save-bar');
+          const cs = bar ? getComputedStyle(bar.querySelector('.sim-save-check')) : null;
+          return { save: bar ? bar.getAttribute('data-sim-save') : null,
+                   sendShown: bar ? bar.getAttribute('data-sim-send-shown') : null,
+                   toasts: document.querySelectorAll('.mds-toast').length,
+                   checkClip: cs ? cs.clipPath : null,
+                   draw: window.__m7.starts.find((s) => s.n === 'sim-save-draw') || null,
+                   gap: (window.__m7.savedAt && window.__m7.shownAt) ? Math.round(window.__m7.shownAt - window.__m7.savedAt) : null };
+        })()""")
+        results.append(check(page, m7["save"] == "saved" and m7["sendShown"] == "false"
+                             and m7["draw"] and abs(m7["draw"]["dur"] - MOTION_CHECK_DRAW_MS) <= 16
+                             and m7["gap"] is not None and abs(m7["gap"] - 500) <= 40,
+                             "ح40 ق1/ق2: فوري بلا «يُرسل…»، ✓ بقصّ 300، وonSaveShown عند 500 من saved",
+                             json.dumps(m7, ensure_ascii=False)))
+        results.append(check(page, m7["toasts"] == 0 and "inset(0px" in (m7["checkClip"] or ""),
+                             "ح40 §6.2-4: بلا Toast وبلا نص «حُفظ» ظاهر — ✓ كاملة بالقصّ",
+                             f"toasts={m7['toasts']} clip={m7['checkClip']}"))
+        # العودة إلى idle بعد onSaveShown+exit.lg (resetOnShown للمختبر).
+        time.sleep(0.7)
+        m7r2 = page.evaluate("(() => document.querySelector('[data-lab-motion=\"save-button\"] .sim-save-bar')?.getAttribute('data-sim-save'))()")
+        results.append(check(page, m7r2 == "idle", "ح40: العودة إلى idle بعد الإغلاق (جولة تالية ممكنة)", str(m7r2)))
+
+        # ح40 بطيء (600): «يُرسل…» عند 300 فقط (تسمية↔دوّار) ثم ✓ عند الوصول.
+        seg600 = page.locator('[data-lab-motion="save-button"] .mds-segmented button:has-text("600")').first
+        seg600.scroll_into_view_if_needed()
+        seg600.tap(timeout=5000)
+        time.sleep(0.4)
+        print("\n— PRESS اختر حفظ 600 (ح40)")
+        btn40b = page.locator('[data-lab-motion="save-button"] button:has-text("احفظ التجربة")').first
+        btn40b.tap(timeout=5000)
+        print("\n— PRESS ح40 بطيء: احفظ التجربة")
+        time.sleep(0.45)
+        m7s = page.evaluate("""(() => {
+          const bar = document.querySelector('[data-lab-motion="save-button"] .sim-save-bar');
+          const btn = bar ? bar.querySelector('.mds-action-bar-primary') : null;
+          const label = btn ? btn.querySelector('.mds-button-label') : null;
+          const spin = btn ? btn.querySelector('.mds-button-spinner') : null;
+          return { sendShown: bar ? bar.getAttribute('data-sim-send-shown') : null,
+                   busy: btn ? btn.getAttribute('aria-busy') : null,
+                   labelOpacity: label ? getComputedStyle(label).opacity : null,
+                   spinner: spin !== null };
+        })()""")
+        results.append(check(page, m7s["sendShown"] == "true" and m7s["busy"] == "true"
+                             and float(m7s["labelOpacity"]) < 0.05 and m7s["spinner"],
+                             "ح40 sending: عند 300 التسمية تخفت والدوّار يظهر وaria-busy فوري",
+                             json.dumps(m7s, ensure_ascii=False)))
+        time.sleep(1.6)
+        m7b = page.evaluate("(() => { const b = document.querySelector('[data-lab-motion=\"save-button\"] .sim-save-bar'); const d = document.querySelector('[data-lab-save-shown]'); return { save: b ? b.getAttribute('data-sim-save') : null, badge: d ? d.getAttribute('data-lab-save-shown') : null, toasts: document.querySelectorAll('.mds-toast').length }; })()")
+        results.append(check(page, m7b["save"] == "idle" and "أُطلق" in m7b["badge"] and m7b["toasts"] == 0,
+                             "ح40: البطيء أكمل دورته — onSaveShown ثم عودة idle وبلا Toast",
+                             json.dumps(m7b, ensure_ascii=False)))
+
+        # ح26 «وصل هنا»: فريكونت ثبات 200 + تلاشٍ 600 بلون brand-selected-pressed
+        # وonLandedEnd عند 800 (ت11: بعد onSaveShown ثم onClosed — المختبر يقيس الحركة).
+        page.evaluate("window.__m7.starts = []")
+        press('[data-lab-motion="landed"] [data-lab-landed="frequent"]', "أضئ فريكونت (ح26)")
+        time.sleep(0.25)
+        l0 = page.evaluate("""(() => {
+          const row = document.querySelector('[data-lab-motion="landed"] .mds-object-row--landed');
+          if (!row) return null;
+          const cs = getComputedStyle(row);
+          return { cls: row.className.includes('mds-object-row--landed'),
+                   anims: cs.animationName, bgs: cs.backgroundColor };
+        })()""")
+        time.sleep(0.9)
+        l1 = page.evaluate("(() => { const b = document.querySelector('[data-lab-landed-end]'); return b ? b.getAttribute('data-lab-landed-end') : null; })()")
+        l2 = page.evaluate("(() => Boolean(document.querySelector('[data-lab-motion=\"landed\"] .mds-object-row--landed')))")
+        results.append(check(page, l0 is not None and "sim-landed-hold" in l0["anims"] and "sim-landed-fade" in l0["anims"],
+                             "ح26: الإضاءة ثبات ثم تلاشٍ من الرموز (تعارض 12)",
+                             json.dumps(l0, ensure_ascii=False)))
+        results.append(check(page, l1 is not None and "800" in l1 and not l2,
+                             "ح26: onLandedEnd عند 800 فريكونت والخاصية تعود false",
+                             f"{l1} / remaining={l2}"))
+
+        # ح27 Toast: دخول 200 ميكرو بانزياح 16، البقاء 3000، الخروج 120 —
+        # ثم الإزالة (لا بعد حفظ هنا: الاستعمال المسموح فقط §6.2-4).
+        page.evaluate("window.__m7.starts = []")
+        press('[data-lab-motion="toast"] [data-lab-toast-run="yes"]', "أظهر Toast (ح27)")
+        time.sleep(0.3)
+        t0 = page.evaluate("""(() => {
+          const t = document.querySelector('.mds-toast');
+          if (!t) return null;
+          const cs = getComputedStyle(t);
+          const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+          return { dur: Math.round(toMs(cs.animationDuration)), name: cs.animationName };
+        })()""")
+        time.sleep(3.4)
+        t1 = page.evaluate("(() => Boolean(document.querySelector('.mds-toast')))")
+        results.append(check(page, t0 is not None and t0["name"] == "sim-toast-in" and abs(t0["dur"] - MOTION_TOAST_IN_MS) <= 16,
+                             "ح27: الدخول toast.in 200 ميكرو بانزياح 16 (تعارض 13)",
+                             json.dumps(t0, ensure_ascii=False)))
+        results.append(check(page, not t1, "ح27: البقاء 3000 ثم الخروج والإزالة", f"remaining={t1}"))
+
+        # ح28 البوابة: بيانات بعد 400 → لا شيء حتى 300 ثم هيكل من 300 إلى 800
+        # على الأقل؛ وبعد 200 → محتوى بلا هيكل أبدًا (ق1).
+        # الجولة تركيب جديد (GateRun) — نمسح الطور بسرعة كي نرى المسار كله.
+        press('[data-lab-motion="skeleton-gate"] [data-lab-skeleton-delay="400"] button:has-text("بيانات بعد 400")', "ح28: بيانات بعد 400")
+        saw4 = []
+        for _ in range(18):
+            ph = page.evaluate("(() => { const el = document.querySelector('[data-lab-skeleton-delay=\"400\"] [data-lab-skeleton]'); return el ? el.getAttribute('data-lab-skeleton') : null; })()")
+            if not saw4 or saw4[-1] != ph:
+                saw4.append(ph)
+            time.sleep(0.08)
+        results.append(check(page, "skeleton" in saw4 and saw4[-1] == "content",
+                             "ح28 ق2: هيكل من 300 إلى 800 على الأقل ثم المحتوى (المسح يبدأ عند 350+ فلا يرى hidden)",
+                             json.dumps(saw4, ensure_ascii=False)))
+        press('[data-lab-motion="skeleton-gate"] [data-lab-skeleton-delay="200"] button:has-text("بيانات بعد 200")', "ح28: بيانات بعد 200")
+        saw2 = []
+        for _ in range(18):
+            ph = page.evaluate("(() => { const el = document.querySelector('[data-lab-skeleton-delay=\"200\"] [data-lab-skeleton]'); return el ? el.getAttribute('data-lab-skeleton') : null; })()")
+            if not saw2 or saw2[-1] != ph:
+                saw2.append(ph)
+            time.sleep(0.08)
+        results.append(check(page, "skeleton" not in saw2 and saw2[-1] == "content",
+                             "ح28 ق1: بيانات عند 200 — لا هيكل في DOM أبدًا",
+                             json.dumps(saw2, ensure_ascii=False)))
+
+        # ح29 الخطأ: بلا انتقال ولا أنيميشن (الإطار نفسه).
+        e0 = page.evaluate("""(() => {
+          const el = document.querySelector('[data-lab-error-line]');
+          if (!el) return null;
+          const cs = getComputedStyle(el);
+          return { t: cs.transitionDuration, a: cs.animationName };
+        })()""")
+        results.append(check(page, e0 is not None and e0["t"] in ("0s", "0.00001s") and e0["a"] == "none",
+                             "ح29 ق1: الخطأ بلا transition ولا animation",
+                             json.dumps(e0, ensure_ascii=False)))
+
+        # ح31 النقطة: opacity فقط بمدة dot 120 — بلا transform.
+        d0 = page.evaluate("""(() => {
+          const dot = document.querySelector('[data-lab-motion="unread-dot"] .mds-notifications-dot');
+          if (!dot) return null;
+          const cs = getComputedStyle(dot);
+          const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+          return { dur: Math.round(toMs(cs.transitionDuration)), prop: cs.transitionProperty, tf: cs.transform };
+        })()""")
+        results.append(check(page, d0 is not None and abs(d0["dur"] - MOTION_DOT_MS) <= 16
+                             and "opacity" in d0["prop"] and d0["tf"] == "none",
+                             "ح31 ق1: النقطة opacity 120 ميكرو بلا transform",
+                             json.dumps(d0, ensure_ascii=False)))
+
         # العودة: إغلاق المختبر واللوحة
         press('.sim-motion-lab [aria-label="إغلاق مختبر الحركة"]', "إغلاق المختبر بعد M6")
         time.sleep(0.4)

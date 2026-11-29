@@ -98,31 +98,34 @@ function ToastDemo({ onGone }: { onGone: () => void }) {
 }
 
 /** ح28 — بوابة الهيكل: بيانات بعد 200 (لا هيكل أبدًا) أو بعد 400 (هيكل
- *  من 300 إلى 800 على الأقل) — الطور معروض بجانبها. */
+ *  من 300 إلى 800 على الأقل) — الطور معروض بجانبها. كل جولة تركيبٌ جديد
+ *  (المفتاح) فساعة البوابة تبدأ من الضغط لا من فتح المختبر. */
 function SkeletonGateDemo({ delay }: { delay: number }) {
-  const [ready, setReady] = useState(false);
   const [runId, setRunId] = useState(0);
+  return (
+    <span className="sim-motion-lab__skeleton-demo" data-lab-skeleton-delay={delay}>
+      {runId > 0 ? <GateRun key={runId} delay={delay} /> : null}
+      <button type="button" className="sim-motion-lab__run" onClick={() => setRunId((v) => v + 1)}>
+        {delay === 200 ? 'بيانات بعد 200' : 'بيانات بعد 400'}
+      </button>
+    </span>
+  );
+}
+
+function GateRun({ delay }: { delay: number }) {
+  const [ready, setReady] = useState(false);
   const timer = useRef<number | null>(null);
   useEffect(() => {
-    // الجولة تُشغَّل من الضغط (runId) — التأثير يجدول الوصول فقط.
-    if (runId === 0) return undefined;
     timer.current = window.setTimeout(() => setReady(true), delay);
     return () => {
       if (timer.current !== null) window.clearTimeout(timer.current);
     };
-  }, [runId, delay]);
+  }, [delay]);
   const phase = useSkeletonGate(ready);
-  const run = () => {
-    setReady(false);
-    setRunId((v) => v + 1);
-  };
   return (
-    <span className="sim-motion-lab__skeleton-demo" data-lab-skeleton={phase} data-lab-skeleton-delay={delay}>
+    <span data-lab-skeleton={phase} data-lab-skeleton-delay={delay}>
       {phase === 'skeleton' ? <Skeleton variant="body" /> : null}
       {phase === 'content' ? <span className="sim-skeleton-to-content">المحتوى وصل ✓</span> : null}
-      <button type="button" className="sim-motion-lab__run" onClick={run}>
-        {delay === 200 ? 'بيانات بعد 200' : 'بيانات بعد 400'}
-      </button>
     </span>
   );
 }
@@ -421,6 +424,7 @@ export function MotionLab() {
                     : new Promise<void>((resolve) => window.setTimeout(resolve, 600))
                 }
                 onSaveShown={() => setSaveShown('أُطلق بعد 500 من saved ✓')}
+                resetOnShown
               />
             </div>
           </div>

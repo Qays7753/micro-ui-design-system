@@ -68,6 +68,7 @@ describe('ح40 — SaveButton', () => {
     expect(bar.getAttribute('data-sim-send-shown')).toBe('false');
     // ✓ داخل الزر، والإعلان بأدب في منطقة الحالة المخفية.
     expect(bar.querySelector('.sim-save-check')).not.toBeNull();
+    expect(bar.querySelector('.mds-button-spinner')).toBeNull();
     expect(bar.querySelector('[role="status"]')?.textContent).toBe('حُفظ');
     act(() => {
       vi.advanceTimersByTime(500);
@@ -128,7 +129,7 @@ describe('ح40 — SaveButton', () => {
     expect(bar.getAttribute('data-sim-save')).toBe('failed');
     expect(bar.getAttribute('data-sim-send-shown')).toBe('false');
     expect(failed).toHaveLength(1);
-    expect((button as HTMLButtonElement).disabled).toBe(true);
+    expect((button as HTMLButtonElement).disabled).toBe(false);
   });
 
   it('الخطأ المتزامن في save يُمسك ولا يكسر المكوّن', () => {

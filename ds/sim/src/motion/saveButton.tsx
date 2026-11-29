@@ -38,11 +38,6 @@ export interface SaveButtonProps {
   label: string;
   /** يُعطَّل مع بقية الأسباب (النموذج ناقص مثلًا) — الحالة نفسها تعطّل الضغط. */
   disabled?: boolean;
-  /** الثانوي النصي الاختياري (يُمرَّر إلى ActionBar كما هو). */
-  caption?: string;
-  onRetry?: () => void;
-  /** إشارة التمرير لحد الشريط (23.16) — الورقة تملكها، والافتراضي true. */
-  leading?: boolean;
   /**
    * الحفظ نفسه — يُستدعى لحظة الضغط (بلا حفظ متفائل: القائمة لا تُدرج
    * شيئًا قبل تأكيده — §6.2-1). ما يعود منه (متزامن أو Promise) هو تأكيد
@@ -53,6 +48,12 @@ export interface SaveButtonProps {
   onSaveShown: () => void;
   /** الفشل: التسمية تعود فورًا والخطأ في مكانه (4.7 يعرضه التطبيق). */
   onFailed?: (error: unknown) => void;
+  /**
+   * عودة إلى idle بعد onSaveShown (للمختبر والجولات المتكررة — المحاكاة
+   * تُنزع الورقة عند الإغلاق فلا تحتاجه). الإزاحة بحركة الإغلاق exit.lg
+   * كي لا يختفي ✓ أثناء انسدال الورقة لو أُبقي عليها.
+   */
+  resetOnShown?: boolean;
   className?: string;
 }
 
@@ -69,12 +70,10 @@ const SHOWN_AT = MOTION['check-draw'] + MOTION['save-hold'];
 export function SaveButton({
   label,
   disabled = false,
-  caption,
-  onRetry,
-  leading = true,
   save,
   onSaveShown,
   onFailed,
+  resetOnShown = false,
   className,
 }: SaveButtonProps) {
   const [phase, setPhase] = useState<SavePhase>('idle');
@@ -88,7 +87,9 @@ export function SaveButton({
     return () => {
       alive.current = false;
       if (sendTimer.current !== null) window.clearTimeout(sendTimer.current);
-      if (shownTimer.current !== null) window.clearTimeout(shownTimer.current);
+      // مؤقت onSaveShown **ينجو من الإزالة**: تغيّر البيانات بعد الحفظ (المسودة
+      // صارت محفوظة فنزع قسم الحفظ من الورقة) يجب ألا يمنع إغلاق الورقة عند
+      // onSaveShown — الحدث خارج رد الفعل فلا setState هنا أصلًا.
     };
   }, []);
 
@@ -100,17 +101,26 @@ export function SaveButton({
   };
 
   const onDone = useCallback(() => {
-    if (!alive.current) return;
     clearSendTimer();
-    // الانتقال المبكر (ح24): وصل saved قبل 300 → لا «يُرسل…» في DOM أصلًا.
-    setSendShown(false);
-    setPhase('saved');
+    // الحالات البصرية فقط تُقيد بالحياة — إن نُزع الزر بتغيّر البيانات فالوقت
+    // الظاهر (✓) فات، لكن الإغلاق عند onSaveShown يجب أن يحدث أصلًا.
+    if (alive.current) {
+      // الانتقال المبكر (ح24): وصل saved قبل 300 → لا «يُرسل…» في DOM أصلًا.
+      setSendShown(false);
+      setPhase('saved');
+    }
     if (shownTimer.current !== null) window.clearTimeout(shownTimer.current);
     shownTimer.current = window.setTimeout(() => {
-      if (!alive.current) return;
+      // onSaveShown خارج React — يعمل حتى لو نُزع الزر بتغيّر البيانات.
       onSaveShown();
+      if (resetOnShown && alive.current) {
+        // عودة إلى idle بعد أن تُنزع الورقة (exit.lg) — لا وميض عودة.
+        window.setTimeout(() => {
+          if (alive.current) setPhase('idle');
+        }, MOTION.exit.lg);
+      }
     }, SHOWN_AT);
-  }, [onSaveShown]);
+  }, [onSaveShown, resetOnShown]);
 
   const fail = useCallback(
     (error: unknown) => {
@@ -141,7 +151,10 @@ export function SaveButton({
     p.then(onDone, fail);
   }, [phase, disabled, save, onDone, fail]);
 
-  const busy = phase === 'sending' || phase === 'saved';
+  // تعارض 14: زر المكتبة يُنزع الدوّار فورًا عند إزالة loading — فالخروج
+  // exit.xs للدوّار غير ممكن من الغلاف؛ ✓ تحل محله في الإطار نفسه.
+  // عند النقل تدخل الحالة Button نفسه فالخروج ممكن.
+  const busy = phase === 'sending';
 
   return (
     <div
@@ -151,12 +164,9 @@ export function SaveButton({
     >
       <ActionBar
         label={label}
-        disabled={disabled || phase === 'failed'}
+        disabled={disabled || phase === 'saved'}
         loading={busy}
         onPress={press}
-        caption={caption}
-        onRetry={onRetry}
-        leading={leading}
         trailing={
           <span className="sim-save-check" aria-hidden="true">
             <SelectedIcon size={20} />

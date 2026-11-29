@@ -204,7 +204,7 @@ export function AskSheet({ onDismiss }: { onDismiss: () => void }) {
                           },
                         });
                       }}
-                      onSaveShown={() => dispatch({ type: 'ui/openSheet', id: null })}
+                      onSaveShown={() => requestSheetClose(dispatch)}
                     />
                   </Surface>
                 );
@@ -390,15 +390,47 @@ export function objectTitle(ref: string, state: SimState): string {
  *  (balance + its movements), order and delivery (SU2/SU3 fill those kinds).
  *  The ObjectSheet component itself stays a marker — its place rides the
  *  sheet as a marker chip so part B mounts the real component here. */
+/**
+ * ح40/ح06 — الإغلاق المتحرك عند onSaveShown: مدخل الطلب الوحيد لإغلاق
+ * متحرك في المكتبة هو زر الإغلاق نفسه (requestDismiss داخلي — تعارض 15:
+ * Sheet بلا API برمجي). الضغط عليه يشغّل ح06 (exit 250) ثم onDismiss
+ * الذي يفك الورقة، فيصل حدث onClosed (الجسر) وتبدأ الإضاءة بعده (ت11).
+ * عند النقل: Sheet تقدّم close() برمجيًا ويُحذف هذا الجسر.
+ */
+function requestSheetClose(dispatch: (a: { type: 'ui/openSheet'; id: null }) => void) {
+  // الستار مدخله onClick={requestDismiss} — نقرة صناعية عليه تشغّل الإغلاق
+  // المتحرك نفسه (ح06: exit 250 ثم onDismiss)، والحارس الشبحي يمرر النقرات
+  // الصناعية أصلاً (بلا لمس سابق — «keyboard/synthetic click»).
+  const scrim = document.querySelector('.mds-sheet .mds-sheet-scrim');
+  if (scrim) {
+    scrim.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    // احتياط «لا ورقة يتيمة» (روح ضمان المكتبة): محرك بلا أحداث تحويل
+    // (jsdom) يبقى في طور الإغلاق إلى الأبد — بعد 400 (خروج 250 + هامش)
+    // إن بقيت الورقة فالإزالة المباشرة. على المحركين الحقيقيين الخروج
+    // ينهي الورقة قبل ذلك فالاحتياط أثره لا شيء.
+    window.setTimeout(() => {
+      if (document.querySelector('.mds-sheet')) dispatch({ type: 'ui/openSheet', id: null });
+    }, 400);
+    return;
+  }
+  dispatch({ type: 'ui/openSheet', id: null });
+}
+
 export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; refId: string; onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
+  // ح40 — حالة الفتح تُثبّت عند أول رسم للورقة (تنغلق عند onSaveShown بعد
+  // ~750 فلا يظهر تقلّب): المسودة تبقى بقسم حفظها كي يُرى ✓ داخل الزر.
+  const [sticky] = useState(() => ({
+    draft: state.movements.find((m) => m.id === refId)?.saved === false,
+    payable: state.debts.find((d) => d.id === refId)?.settled === false,
+  }));
   const movement = state.movements.find((m) => m.id === refId);
   const debt = state.debts.find((d) => d.id === refId);
   const fund = FUNDS.find((f) => f.id === refId);
 
   if (movement) {
-    const isDraft = !movement.saved;
+    const isDraft = sticky.draft;
     const kindLine = movement.type === 'transfer' ? `تحويل · ${FUNDS.find((f) => f.id === movement.from)?.name} ← ${FUNDS.find((f) => f.id === movement.to)?.name}` : `${movement.type === 'in' ? 'داخل' : 'خارج'} · ${FUNDS.find((f) => f.id === movement.fund)?.name}`;
     return (
       <Sheet label={title} onDismiss={onDismiss}>
@@ -418,7 +450,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
               <SaveButton
                 label="احفظ المسودة"
                 save={() => dispatch({ type: 'draft/save' })}
-                onSaveShown={() => dispatch({ type: 'ui/openSheet', id: null })}
+                onSaveShown={() => requestSheetClose(dispatch)}
               />
               <div className="sim-sheet__gap" />
               <Button variant="text" onPress={() => { dispatch({ type: 'draft/discard' }); dispatch({ type: 'ui/openSheet', id: null }); }}>
@@ -432,7 +464,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
   }
 
   if (debt) {
-    const settled = debt.settled;
+    const settled = !sticky.payable && debt.settled;
     return (
       <Sheet label={title} onDismiss={onDismiss}>
         <SheetBody>
@@ -655,7 +687,7 @@ export function EditListingSheet({ listingId, onDismiss }: { listingId: string; 
             if (!ok) return;
             dispatch({ type: 'listing/edit', listingId: listing.id, price: fils });
           }}
-          onSaveShown={() => dispatch({ type: 'ui/openSheet', id: null })}
+          onSaveShown={() => requestSheetClose(dispatch)}
         />
       </SheetBody>
     </Sheet>
@@ -700,7 +732,7 @@ export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss:
             if (!complete || !form.fund) return;
             dispatch({ type: 'debt/pay', debtId: debt.id, amount, fund: form.fund });
           }}
-          onSaveShown={() => dispatch({ type: 'ui/openSheet', id: null })}
+          onSaveShown={() => requestSheetClose(dispatch)}
         />
       </SheetBody>
     </Sheet>
@@ -1052,7 +1084,7 @@ export function MovementSheet({ onDismiss }: { onDismiss: () => void }) {
             };
             dispatch({ type: 'movement/save', input });
           }}
-          onSaveShown={() => dispatch({ type: 'ui/openSheet', id: null })}
+          onSaveShown={() => requestSheetClose(dispatch)}
         />
       </SheetBody>
     </Sheet>
@@ -1181,7 +1213,7 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
             };
             dispatch({ type: 'order/save', input });
           }}
-          onSaveShown={() => dispatch({ type: 'ui/openSheet', id: null })}
+          onSaveShown={() => requestSheetClose(dispatch)}
         />
       </SheetBody>
     </Sheet>
@@ -1427,7 +1459,9 @@ export function SharedSheets() {
   }
   if (sheet.startsWith('object:')) {
     const refId = sheet.slice('object:'.length);
-    return <ObjectSheetShell title={objectTitle(refId, state)} refId={refId} onDismiss={close} />;
+    // المفتاح يعيد التركيب عند تبديل الكائن — تثبيت ح40 (حالة الفتح) يُحسب
+    // من الكائن المفتوح فعلًا لا من الورقة السابقة.
+    return <ObjectSheetShell key={refId} title={objectTitle(refId, state)} refId={refId} onDismiss={close} />;
   }
   return null;
 }

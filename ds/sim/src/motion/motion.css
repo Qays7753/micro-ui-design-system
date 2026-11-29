@@ -533,15 +533,10 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   opacity: 0;
 }
 
-/* saved: خروج ما ظهر (دوّار أو تسمية مبكرة) بـexit.xs 80. */
+/* saved: خروج التسمية المبكرة بـexit.xs 80 (الدوّار يُنزع فورًا — تعارض 14:
+   زر المكتبة لا يتركه يخرج، و✓ تحل محله في الإطار نفسه؛ عند النقل يختم). */
 .sim-save-bar[data-sim-save='saved'] .mds-action-bar-primary .mds-button-label {
   transition-duration: calc(var(--ds-motion-exit-xs) * var(--ds-motion-scale));
-}
-
-.sim-save-bar[data-sim-save='saved'] .mds-button-spinner {
-  opacity: 0;
-  transition: opacity calc(var(--ds-motion-exit-xs) * var(--ds-motion-scale))
-    var(--ds-motion-ease-exit);
 }
 
 /* sending بعد 300: الدوّار يظهر بتلاشٍ duration.xs (ح40: كلاهما xs). */
