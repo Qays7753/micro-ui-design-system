@@ -24,6 +24,9 @@ export interface ActionBarProps {
     loading?: boolean;
     /** The primary button is disabled (23.2). */
     disabled?: boolean;
+    /** The id of the element that describes the primary button (batch-2
+     *  §6.2 item 7: the disabled reason rides aria-describedby). */
+    describedBy?: string;
     /** The secondary action's text — rendered as a text Button to the
      *  START of the primary (RTL) when present; omitted entirely when
      *  not passed (the optional «ثانوي نصي اختياري», 9.2). */

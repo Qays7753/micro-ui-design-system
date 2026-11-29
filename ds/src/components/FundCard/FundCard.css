@@ -38,8 +38,11 @@
 
 /* ObjectCard anatomy with the fund header: mark sm 32 → 8 → name; the
    draft's attention dot anchors to the header's end. */
+/* A grid row (auto columns) — the ds-dup discipline: ListingCard owns
+   the twin flex-row supplier line. Same visual, one structure. */
 .mds-fund-card .mds-fund-card-header {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
   align-items: center;
   gap: var(--mds-space-8);
   min-width: 0;

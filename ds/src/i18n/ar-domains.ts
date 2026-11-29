@@ -12,6 +12,8 @@
  * gate reads this file too (B0 gate extension).
  */
 
+import type { PluralForms } from './plural';
+
 export const arDomains = {
   // ---------------------------------------------------------------- B1 finance
   'fund.lastMovement': { kind: 'badge', text: 'آخر حركة:' },
@@ -302,6 +304,19 @@ export const arDomains = {
   'lab.h.chartStacked': { kind: 'title', text: 'توزيع الخارج بالنسب' },
   'lab.h.chartCompare': { kind: 'title', text: 'مقارنة أسبوعين' },
   'lab.h.chartsCompose': { kind: 'title', text: 'تركيب الرسوم' },
+  // ---- B5: the review & administration domain (BATCH2-SPECS §6) ----
+  'decision.title': { kind: 'title', text: 'مراجعة العرض' },
+  'decision.before': { kind: 'title', text: 'قبل الاعتماد' },
+  'decision.reason': { kind: 'badge', text: 'سبب الرفض' },
+  'decision.reasonOptional': { kind: 'help', text: 'اختياري مع سبب جاهز' },
+  'driver.title': { kind: 'title', text: 'مراجعة السائق' },
+  'report.reasonPrefix': { kind: 'screen-reader', text: 'السبب: ' },
 } as const;
+
+/** The reports count's plural forms (BATCH2-SPECS §6.4 item 8) — the
+ *  counted noun rides pluralAr like the shared pluralNouns. */
+export const reportNouns = {
+  reports: { zero: 'لا بلاغات', one: 'بلاغ', two: 'بلاغان', few: 'بلاغات', many: 'بلاغ' },
+} as const satisfies Record<string, PluralForms>;
 
 export type ArDomainsKey = keyof typeof arDomains;

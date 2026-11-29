@@ -30,7 +30,7 @@ User request
 python3 "$PDF_SKILL_DIR/scripts/pdf.py" env.check
 ```
 
-Reports availability but does **not** auto-install. 
+Reports availability but does **not** auto-install.
 
 Entry point: `python3 "$PDF_SKILL_DIR/scripts/pdf.py" <group>.<action> [options]`
 

@@ -118,21 +118,21 @@ const DECORATIVE_LINE_DETECTION = `
 (function detectOverlaps(minGapPx) {
   // Collect all elements
   const allElements = document.querySelectorAll('*');
-  
+
   const textElements = [];
   const lineElements = [];
-  
+
   // Classify elements
   for (const el of allElements) {
     const rect = el.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) continue;
-    
+
     const tag = el.tagName.toLowerCase();
     const style = getComputedStyle(el);
-    
+
     // Skip invisible elements
     if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
-    
+
     // Detect decorative lines
     const isHR = tag === 'hr';
     const isThinH = rect.height <= 5 && rect.width > 20;  // thin horizontal line
@@ -141,7 +141,7 @@ const DECORATIVE_LINE_DETECTION = `
     const aspectV = rect.height / rect.width;
     const isWideRatio = aspectH > 15 && rect.height <= 8;  // very wide, very thin
     const isTallRatio = aspectV > 15 && rect.width <= 8;   // very tall, very thin
-    
+
     // Check if element has only border (no text content, no background image)
     const hasOnlyBorder = (
       el.textContent.trim() === '' &&
@@ -150,7 +150,7 @@ const DECORATIVE_LINE_DETECTION = `
        style.borderLeftWidth !== '0px' || style.borderRightWidth !== '0px')
     );
     const isBorderLine = hasOnlyBorder && (rect.height <= 8 || rect.width <= 8);
-    
+
     if (isHR || isThinH || isThinV || isWideRatio || isTallRatio || isBorderLine) {
       lineElements.push({
         tag: tag,
@@ -160,15 +160,15 @@ const DECORATIVE_LINE_DETECTION = `
       });
       continue;
     }
-    
+
     // Detect text elements (has direct text content or is a heading/paragraph)
     const textTags = ['h1','h2','h3','h4','h5','h6','p','span','a','li','td','th','label','summary'];
     const hasDirectText = Array.from(el.childNodes).some(n => n.nodeType === 3 && n.textContent.trim());
-    
+
     if (textTags.includes(tag) || hasDirectText) {
       // Skip if this is inside a decorative element
       if (rect.height < 3) continue;
-      
+
       // Determine layer: Layer 1 = background decoration (low opacity, low z-index)
       // Layer 3 = foreground text (normal opacity, higher z-index)
       const opacity = parseFloat(style.opacity);
@@ -176,7 +176,7 @@ const DECORATIVE_LINE_DETECTION = `
       const parentOpacity = el.parentElement ? parseFloat(getComputedStyle(el.parentElement).opacity) : 1;
       const effectiveOpacity = opacity * parentOpacity;
       const isPointerNone = style.pointerEvents === 'none';
-      
+
       // Parse color alpha from rgba(r, g, b, a) using string split (regex unreliable in evaluate)
       let colorAlpha = 1;
       const colorStr = style.color;
@@ -188,7 +188,7 @@ const DECORATIVE_LINE_DETECTION = `
         }
       }
       const visualOpacity = effectiveOpacity * colorAlpha;
-      
+
       // Layer 1 heuristic: very low visual opacity (CSS opacity * color alpha)
       // These are watermarks, sidebar decoration text, etc.
       const isLayer1 = (
@@ -196,7 +196,7 @@ const DECORATIVE_LINE_DETECTION = `
         (zIndex <= 1 && visualOpacity <= 0.15) ||
         (isPointerNone && visualOpacity <= 0.20)
       );
-      
+
       textElements.push({
         tag: tag,
         class: el.className || '',
@@ -208,32 +208,32 @@ const DECORATIVE_LINE_DETECTION = `
       });
     }
   }
-  
+
   // De-duplicate: if a parent and child text element both overlap the same line,
   // only keep the more specific (smaller) one to avoid duplicate reports.
   // Sort text elements by area (smallest first) so we can skip parents.
   textElements.sort((a, b) => (a.rect.width * a.rect.height) - (b.rect.width * b.rect.height));
-  
+
   // Check overlaps between text elements and line elements
   const overlaps = [];
   const reportedPairs = new Set(); // track "lineIndex:textContent" to deduplicate
-  
+
   for (const text of textElements) {
     for (const line of lineElements) {
       const tr = text.rect;
       const lr = line.rect;
-      
+
       if (line.type === 'horizontal') {
         // Check vertical overlap/proximity
         const textTop = tr.y;
         const textBottom = tr.y + tr.height;
         const lineTop = lr.y;
         const lineBottom = lr.y + lr.height;
-        
+
         // Check horizontal overlap (they must share some X range)
         const xOverlap = !(tr.x + tr.width < lr.x || lr.x + lr.width < tr.x);
         if (!xOverlap) continue;
-        
+
         // Calculate vertical gap
         let vGap;
         if (lineTop >= textBottom) {
@@ -243,7 +243,7 @@ const DECORATIVE_LINE_DETECTION = `
         } else {
           vGap = 0;  // overlapping
         }
-        
+
         if (vGap < minGapPx) {
           // De-dup: same line region, only report the smallest (most specific) text element
           const lineKey = 'h:' + Math.round(lr.x) + ',' + Math.round(lr.y);
@@ -269,11 +269,11 @@ const DECORATIVE_LINE_DETECTION = `
         const textRight = tr.x + tr.width;
         const lineLeft = lr.x;
         const lineRight = lr.x + lr.width;
-        
+
         // Check vertical overlap (they must share some Y range)
         const yOverlap = !(tr.y + tr.height < lr.y || lr.y + lr.height < tr.y);
         if (!yOverlap) continue;
-        
+
         // Calculate horizontal gap
         let hGap;
         if (lineLeft >= textRight) {
@@ -283,7 +283,7 @@ const DECORATIVE_LINE_DETECTION = `
         } else {
           hGap = 0;
         }
-        
+
         if (hGap < minGapPx) {
           const lineKey = 'v:' + Math.round(lr.x) + ',' + Math.round(lr.y);
           if (!reportedPairs.has(lineKey)) {
@@ -305,7 +305,7 @@ const DECORATIVE_LINE_DETECTION = `
       }
     }
   }
-  
+
   return {
     textElements: textElements.length,
     textElements_by_layer: {
@@ -329,24 +329,24 @@ const TEXT_ZONE_DETECTION = `
   const allElements = document.querySelectorAll('*');
   const layer3Blocks = [];
   const layer1Count = { value: 0 };
-  
+
   const textTags = ['h1','h2','h3','h4','h5','h6','p','span','a','li','td','th','label','summary','div'];
-  
+
   for (const el of allElements) {
     const rect = el.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) continue;
-    
+
     const tag = el.tagName.toLowerCase();
     const style = getComputedStyle(el);
-    
+
     if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
-    
+
     // Must have direct text content
     const hasDirectText = Array.from(el.childNodes).some(n => n.nodeType === 3 && n.textContent.trim());
     if (!textTags.includes(tag) && !hasDirectText) continue;
     if (!el.textContent.trim()) continue;
     if (rect.height < 5) continue;
-    
+
     // Compute effective opacity (walk up to find multiplicative opacity)
     const opacity = parseFloat(style.opacity);
     let parentEl = el.parentElement;
@@ -357,7 +357,7 @@ const TEXT_ZONE_DETECTION = `
       parentEl = parentEl.parentElement;
     }
     const effectiveOpacity = opacity * parentOpacity;
-    
+
     // Parse color alpha from rgba(r, g, b, a) using string split
     let colorAlpha = 1;
     const colorStr = style.color;
@@ -369,10 +369,10 @@ const TEXT_ZONE_DETECTION = `
       }
     }
     const visualOpacity = effectiveOpacity * colorAlpha;
-    
+
     const zIndex = parseInt(style.zIndex, 10) || 0;
     const isPointerNone = style.pointerEvents === 'none';
-    
+
     // Layer 1 detection: watermark / sidebar decoration
     // Uses visualOpacity (CSS opacity * color alpha) to catch both patterns:
     //   - opacity: 0.03 (CSS property)
@@ -382,16 +382,16 @@ const TEXT_ZONE_DETECTION = `
       (zIndex <= 1 && visualOpacity <= 0.15) ||
       (isPointerNone && visualOpacity <= 0.20)
     );
-    
+
     if (isLayer1) {
       layer1Count.value++;
       continue; // Skip Layer 1 entirely
     }
-    
+
     // Also skip decorative lines (thin elements) — they're handled by Pass 1
     const isThin = (rect.height <= 5 && rect.width > 20) || (rect.width <= 5 && rect.height > 20);
     if (isThin) continue;
-    
+
     layer3Blocks.push({
       tag: tag,
       class: el.className || '',
@@ -402,13 +402,13 @@ const TEXT_ZONE_DETECTION = `
       area: rect.width * rect.height,
     });
   }
-  
+
   // De-duplicate: keep only the most specific (smallest area) text block
   // when a parent and child both contain the same text region.
   // Sort by area ascending, then for each block, remove any larger block
   // that fully contains it.
   layer3Blocks.sort((a, b) => a.area - b.area);
-  
+
   const filtered = [];
   for (const block of layer3Blocks) {
     // Check if this block is a parent container of an already-added smaller block
@@ -424,28 +424,28 @@ const TEXT_ZONE_DETECTION = `
       filtered.push(block);
     }
   }
-  
+
   // Check pairwise overlaps among Layer 3 blocks
   const overlaps = [];
   const reported = new Set();
-  
+
   for (let i = 0; i < filtered.length; i++) {
     for (let j = i + 1; j < filtered.length; j++) {
       const a = filtered[i];
       const b = filtered[j];
       const ar = a.rect;
       const br = b.rect;
-      
+
       // Check X-axis overlap (they must share horizontal range)
       const xOverlap = !(ar.x + ar.width < br.x || br.x + br.width < ar.x);
       if (!xOverlap) continue;
-      
+
       // Calculate Y-axis gap
       const aTop = ar.y;
       const aBottom = ar.y + ar.height;
       const bTop = br.y;
       const bBottom = br.y + br.height;
-      
+
       let yGap;
       if (bTop >= aBottom) {
         yGap = bTop - aBottom;
@@ -454,7 +454,7 @@ const TEXT_ZONE_DETECTION = `
       } else {
         yGap = -Math.min(aBottom - bTop, bBottom - aTop); // negative = overlapping
       }
-      
+
       // Only flag if blocks actually overlap (yGap < 0) or touch (yGap == 0)
       // We use 0 as threshold, NOT minGapPx — because tight spacing between
       // Kicker and Hero Title is intentional design (gap may be only 8-15px).
@@ -463,7 +463,7 @@ const TEXT_ZONE_DETECTION = `
         const key = a.text.substring(0, 20) + ':' + b.text.substring(0, 20);
         if (reported.has(key)) continue;
         reported.add(key);
-        
+
         overlaps.push({
           a: { tag: a.tag, class: a.class, text: a.text, rect: ar, opacity: a.opacity },
           b: { tag: b.tag, class: b.class, text: b.text, rect: br, opacity: b.opacity },
@@ -474,7 +474,7 @@ const TEXT_ZONE_DETECTION = `
       }
     }
   }
-  
+
   return {
     layer3Count: filtered.length,
     layer1Count: layer1Count.value,

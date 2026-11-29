@@ -116,7 +116,7 @@ When users provide structured information (company name + report name/type), the
 3. If user explicitly labels "title" and "subtitle" → title → Hero Title, subtitle → Kicker
 4. **Never use report type names (e.g. "Annual Report", "White Paper") as Hero Title's largest text** - report type is always Kicker-level decorative text
 
-### The Summary Block Rule (Anti-Void Iron Rule) 
+### The Summary Block Rule (Anti-Void Iron Rule)
 
 > Every cover MUST include a Summary/Description text block. If the user provides no summary, the system MUST auto-generate one.
 
@@ -360,7 +360,7 @@ CJK text is exempt. Mixed CJK+Latin strings: uppercase only the Latin portions. 
 
 ---
 
-## S3.4 - Hard Width Boundary Enforcement 
+## S3.4 - Hard Width Boundary Enforcement
 
 **Every drawer/zone has a maximum width. Text MUST respect this width exactly.** Use CSS `max-width` on text containers.
 
@@ -368,13 +368,13 @@ Vertical growth (more lines) is acceptable. Horizontal overflow is a **critical 
 
 ---
 
-## S3.5 - Mandatory Summary Auto-Generation 
+## S3.5 - Mandatory Summary Auto-Generation
 
 **If the user provides only a title and no description/summary, auto-generate a 2-4 line placeholder.** A title-only cover looks barren. The Summary drawer physically fills mid-page void.
 
 ---
 
-## S3.6 - Background Watermark Full-Display Enforcement 
+## S3.6 - Background Watermark Full-Display Enforcement
 
 **All watermark text in Layer 1 must be 100% within the visible page area. Cropping is strictly forbidden.**
 
@@ -982,4 +982,3 @@ See → `typesetting/cover-backgrounds.md` - complete specification with modules
 - **Recipe C (Stable & Authoritative)**: Angle slash + bottom bleed text - heavy, authoritative
 
 **Background layer is OPTIONAL.** Not every cover needs one. Template 01 already defines its own Layer 1 background - use the recipes only when a template's built-in background is insufficient.
-

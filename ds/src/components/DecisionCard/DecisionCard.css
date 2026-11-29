@@ -1,0 +1,68 @@
+/*
+ * DecisionCard.css — BATCH2-SPECS §6.2. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The listing preview at the container's width, section-spaced from the
+   checks below. */
+.mds-decision-card-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+.mds-decision-card-review,
+.mds-decision-card-reject {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-to-section);
+  animation: mds-decision-card-swap var(--mds-motion-fade-ms) linear;
+}
+
+@keyframes mds-decision-card-swap {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* A check row: row-plain height, one line, the selected icon at the
+   END (§6.2 item 2). */
+.mds-decision-card-check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  min-block-size: var(--mds-size-row-plain);
+  inline-size: 100%;
+  padding-inline: var(--mds-layout-surface-padding-phone);
+  box-sizing: border-box;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: var(--mds-color-text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  text-align: start;
+}
+
+.mds-decision-card-check:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-decision-card-check-icon {
+  color: var(--mds-color-brand-anchor);
+  display: inline-flex;
+  flex: none;
+}
+
+/* The disabled reason line above the bar (§6.2 item 2). */
+.mds-decision-card-reason {
+  color: var(--mds-color-text-secondary);
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-decision-card-review,
+  .mds-decision-card-reject {
+    animation: none;
+  }
+}

@@ -271,20 +271,20 @@ else
         SKIPPED=0
         FAILED=0
         info "Downloading $TOTAL fonts from CDN..."
-        
+
         while IFS= read -r rel_path || [ -n "$rel_path" ]; do
             [ -z "$rel_path" ] && continue
             fname="$(basename "$rel_path")"
-            
+
             if [ -f "$USER_FONT_DIR/$fname" ]; then
                 SKIPPED=$((SKIPPED + 1))
                 continue
             fi
-            
+
             # URL-encode special chars (brackets)
             encoded=$(echo "$rel_path" | sed 's/\[/%5B/g; s/\]/%5D/g; s/ /%20/g')
             url="$FONT_CDN_BASE/$encoded"
-            
+
             if curl -fSL --connect-timeout 15 --retry 2 -o "$USER_FONT_DIR/$fname" "$url" 2>/dev/null; then
                 INSTALLED=$((INSTALLED + 1))
             else
@@ -293,11 +293,11 @@ else
                 rm -f "$USER_FONT_DIR/$fname" 2>/dev/null
             fi
         done < "$FONT_LIST"
-        
+
         if [ "$PLATFORM" = "linux" ] && [ $INSTALLED -gt 0 ]; then
             fc-cache -f "$USER_FONT_DIR" 2>/dev/null
         fi
-        
+
         if [ $FAILED -eq 0 ]; then
             touch "$MARKER"
             ok "Fonts: $INSTALLED newly installed, $SKIPPED already present (target: $USER_FONT_DIR)"

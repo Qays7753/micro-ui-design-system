@@ -25,4 +25,3 @@
 /* The loading state (§0.2 item 1) reuses the ObjectRow anatomy classes
    (mds-object-row + -text/-end on the loading root) — ObjectRow.css
    carries the whole layout once. */
-

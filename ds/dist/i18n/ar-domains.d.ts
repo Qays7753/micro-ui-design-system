@@ -1116,5 +1116,40 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "تركيب الرسوم";
     };
+    readonly 'decision.title': {
+        readonly kind: "title";
+        readonly text: "مراجعة العرض";
+    };
+    readonly 'decision.before': {
+        readonly kind: "title";
+        readonly text: "قبل الاعتماد";
+    };
+    readonly 'decision.reason': {
+        readonly kind: "badge";
+        readonly text: "سبب الرفض";
+    };
+    readonly 'decision.reasonOptional': {
+        readonly kind: "help";
+        readonly text: "اختياري مع سبب جاهز";
+    };
+    readonly 'driver.title': {
+        readonly kind: "title";
+        readonly text: "مراجعة السائق";
+    };
+    readonly 'report.reasonPrefix': {
+        readonly kind: "screen-reader";
+        readonly text: "السبب: ";
+    };
+};
+/** The reports count's plural forms (BATCH2-SPECS §6.4 item 8) — the
+ *  counted noun rides pluralAr like the shared pluralNouns. */
+export declare const reportNouns: {
+    readonly reports: {
+        readonly zero: "لا بلاغات";
+        readonly one: "بلاغ";
+        readonly two: "بلاغان";
+        readonly few: "بلاغات";
+        readonly many: "بلاغ";
+    };
 };
 export type ArDomainsKey = keyof typeof arDomains;

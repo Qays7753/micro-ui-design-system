@@ -3146,6 +3146,30 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "تركيب الرسوم";
     };
+    'decision.title': {
+        readonly kind: "title";
+        readonly text: "مراجعة العرض";
+    };
+    'decision.before': {
+        readonly kind: "title";
+        readonly text: "قبل الاعتماد";
+    };
+    'decision.reason': {
+        readonly kind: "badge";
+        readonly text: "سبب الرفض";
+    };
+    'decision.reasonOptional': {
+        readonly kind: "help";
+        readonly text: "اختياري مع سبب جاهز";
+    };
+    'driver.title': {
+        readonly kind: "title";
+        readonly text: "مراجعة السائق";
+    };
+    'report.reasonPrefix': {
+        readonly kind: "screen-reader";
+        readonly text: "السبب: ";
+    };
     'button.saveMovement': {
         readonly kind: "button";
         readonly text: "احفظ الحركة";

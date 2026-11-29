@@ -224,4 +224,3 @@ doc.build(story)
 - [ ] **⚠️ Minimum font size 12px (9pt)** - no text smaller than this anywhere
 - [ ] **Line breaks are language-aware** - no mid-word English breaks, no CJK punctuation orphans, no date range splits
 - [ ] **Page fill ≥85%** - no large blank area at bottom. If sparse, increase spacing/leading/font size adaptively
-

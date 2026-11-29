@@ -256,19 +256,19 @@ if (Test-Path $Marker) {
         $Total = $lines.Count
         $Installed = 0; $Skipped = 0; $Failed = 0
         Write-Info "Downloading $Total fonts from CDN..."
-        
+
         foreach ($relPath in $lines) {
             $fname = Split-Path $relPath -Leaf
             $dest = Join-Path $UserFontDir $fname
-            
+
             if (Test-Path $dest) {
                 $Skipped++
                 continue
             }
-            
+
             $encoded = $relPath -replace '\[','%5B' -replace '\]','%5D' -replace ' ','%20'
             $url = "$FontCdnBase/$encoded"
-            
+
             try {
                 Invoke-WebRequest -Uri $url -OutFile $dest -TimeoutSec 30 -ErrorAction Stop
                 $regPath = "HKCU:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts"
@@ -280,7 +280,7 @@ if (Test-Path $Marker) {
                 Remove-Item $dest -Force -ErrorAction SilentlyContinue
             }
         }
-        
+
         if ($Failed -eq 0) {
             New-Item -ItemType File -Path $Marker -Force | Out-Null
             Write-Ok "Fonts: $Installed newly installed, $Skipped already present (target: $UserFontDir)"
