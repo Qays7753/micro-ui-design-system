@@ -433,6 +433,17 @@ export function WeekBars({ values, label, ariaLabel }: WeekBarsProps) {
   const [table, setTable] = useState(false);
   const [scrub, setScrub] = useState<number | null>(null);
   const max = Math.max(...values, 1);
+  // م3 — القصّ الأفقي (مواصفة §8.0: «السحب يبرز العنصر تحت الإصبع
+  // وشارة القيمة» — قصّ أفقي): خريطة x→عمود، والعنصر يلتقط المؤشر فتستمر
+  // السحبة الأفقية ولو خرجت عن الرسم. `touch-action: pan-y` في sim.css
+  // يسلّم العمودي للمتصفح فيمرر الصفحة، والإلغاء (pointercancel) يصفّر
+  // القصّ — لا قفل للتمرير تحت الإصبع.
+  const scrubAt = (el: HTMLElement, clientX: number) => {
+    const rect = el.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const cell = rect.width / values.length;
+    setScrub(Math.min(values.length - 1, Math.max(0, Math.floor((rect.width - x) / cell))));
+  };
   return (
     <Surface>
       <div className="sim-chart">
@@ -455,19 +466,12 @@ export function WeekBars({ values, label, ariaLabel }: WeekBarsProps) {
             role="img"
             aria-label={ariaLabel}
             onPointerDown={(e) => {
-              const el = e.currentTarget;
-              const rect = el.getBoundingClientRect();
-              const x = e.clientX - rect.left;
-              const cell = rect.width / values.length;
-              setScrub(Math.min(values.length - 1, Math.max(0, Math.floor((rect.width - x) / cell))));
+              e.currentTarget.setPointerCapture?.(e.pointerId);
+              scrubAt(e.currentTarget, e.clientX);
             }}
             onPointerMove={(e) => {
               if (e.buttons === 0) return;
-              const el = e.currentTarget;
-              const rect = el.getBoundingClientRect();
-              const x = e.clientX - rect.left;
-              const cell = rect.width / values.length;
-              setScrub(Math.min(values.length - 1, Math.max(0, Math.floor((rect.width - x) / cell))));
+              scrubAt(e.currentTarget, e.clientX);
             }}
             onPointerUp={() => setScrub(null)}
             onPointerCancel={() => setScrub(null)}

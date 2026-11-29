@@ -540,7 +540,11 @@ body {
   gap: var(--mds-space-8);
   height: var(--mds-size-chart-height);
   direction: rtl; /* الأحد at the start (right) */
-  touch-action: none;
+  /* م3 (تشخيص الهاتف 0.3.13): كانت `none` فقفلت التمرير العمودي تحت
+     الإصبع (سحبة فوق الرسم delta 0). المواصفة §8.0 تطلب القصّ الأفقي
+     بشار القيمة ولا تطلب قفل العمودي — pan-y يمرر الصفحة عموديًا ويترك
+     الأفقي للقصّ (المتعقب في WeekBars). */
+  touch-action: pan-y;
 }
 
 .sim-bars__cell {
