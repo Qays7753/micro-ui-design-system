@@ -1308,6 +1308,34 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "تفاصيل الكائن";
     };
+    readonly 'errorState.offline': {
+        readonly kind: "error";
+        readonly text: "لم تُحمَّل الصفحة. الاتصال انقطع.";
+    };
+    readonly 'errorState.later': {
+        readonly kind: "error";
+        readonly text: "لم تُحمَّل الصفحة. حاول بعد قليل.";
+    };
+    readonly 'errorState.retry': {
+        readonly kind: "button";
+        readonly text: "أعد المحاولة";
+    };
+    readonly 'errorState.updateFailed': {
+        readonly kind: "error";
+        readonly text: "تعذّر التحديث";
+    };
+    readonly 'title.errorState': {
+        readonly kind: "title";
+        readonly text: "حالة الفشل";
+    };
+    readonly 'lab.h.errorState': {
+        readonly kind: "title";
+        readonly text: "فشل تحميل المحتوى";
+    };
+    readonly 'lab.errorStateHint': {
+        readonly kind: "help";
+        readonly text: "جملة وزر إعادة، أو شريط فوق بيانات سابقة.";
+    };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";

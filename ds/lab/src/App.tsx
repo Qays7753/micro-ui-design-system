@@ -20,8 +20,8 @@
 import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog } from '@micro/ds';
+import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 import './app.css';
@@ -99,6 +99,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'disclosure', name: t('title.disclosure') },
   { id: 'activity-log', name: t('title.activityLog') },
   { id: 'linked-objects', name: t('title.linkedObjects') },
+  { id: 'error-state', name: t('title.errorState') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -321,6 +322,30 @@ export function App() {
     { value: 'debt1', mode: 'debt', leading: <DebtIcon size={16} />, label: <>دين · لك <Money value="45" /></>, trailing: <StatusBadge tone="info" label="مؤكد" /> },
   ]);
   const [linkedOpen, setLinkedOpen] = useState<LinkedObject | null>(null);
+
+  // 4.27 — ErrorState: the retry press really runs — the button spins,
+  // then the sentence alternates between the two dictionary forms. The two
+  // gardens carry SEPARATE busy flags so one's spin never disables the
+  // other's press (the lab-live gate presses them in sequence).
+  const [errorBusy, setErrorBusy] = useState(false);
+  const [errorRecovered, setErrorRecovered] = useState(false);
+  const [bannerBusy, setBannerBusy] = useState(false);
+  const [bannerStamp, setBannerStamp] = useState('آخر تحديث 10:42 ص');
+  // The retry REALLY recovers: the error block unmounts and the content
+  // row returns; pressing the row re-fails the fetch (the live cycle). The
+  // banner garden's retry advances the last-update stamp.
+  const retry = () => {
+    setErrorBusy(true);
+    window.setTimeout(() => {
+      setErrorBusy(false);
+      setErrorRecovered(true);
+    }, 400);
+  };
+  const retryBanner = () => {
+    setBannerStamp((stamp) => (stamp === 'آخر تحديث 10:42 ص' ? 'آخر تحديث 1:15 م' : 'آخر تحديث 10:42 ص'));
+    setBannerBusy(true);
+    window.setTimeout(() => setBannerBusy(false), 900);
+  };
   const [tierItemsClosed, setTierItemsClosed] = useState<readonly PriceTier[]>([
     { value: 'c1', from: 1, to: 4, price: 3 },
     { value: 'c2', from: 5, to: 9, price: 2.75 },
@@ -2440,6 +2465,49 @@ export function App() {
                 { value: 'd4', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · مهمة ثالثة' },
               ]}
             />
+          </div>
+        </section>
+
+        {/* ---- ErrorState (§1.21): the fetch-failure state ---- */}
+        <section className="lab-section" id="error-state">
+          <h2 className="lab-title">{t('lab.h.errorState')}<span className="lab-tech">{t('title.errorState')}</span></h2>
+          <p className="lab-note">{t('lab.errorStateHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            <div style={{ maxWidth: '328px' }}>
+              {errorRecovered ? (
+                <Surface>
+                  <ObjectRow
+                    label="طلب 1175"
+                    caption="سلمى الحوراني"
+                    trailing={<Money value="45" />}
+                    onPress={() => setErrorRecovered(false)}
+                  />
+                </Surface>
+              ) : (
+                <ErrorState
+                  label={t('errorState.offline')}
+                  leading={errorBusy ? <DangerIcon size={24} /> : undefined}
+                  state={errorBusy ? 'loading' : 'idle'}
+                  onRetry={retry}
+                />
+              )}
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('errorState.updateFailed')}</span>
+            {/* With previous data: the row STAYS and the neutral banner
+                rides above it (criterion 1). */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: '328px' }}>
+              <ErrorState caption={bannerStamp} state={bannerBusy ? 'loading' : 'idle'} onRetry={retryBanner} />
+              <Surface>
+                <ObjectRow
+                  label="طلب 1175"
+                  caption="سلمى الحوراني"
+                  trailing={<Money value="45" />}
+                />
+              </Surface>
+            </div>
           </div>
         </section>
 
