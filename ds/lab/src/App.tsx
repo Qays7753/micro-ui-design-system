@@ -20,9 +20,9 @@
 import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog } from '@micro/ds';
-import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier } from '@micro/ds';
+import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 import './app.css';
 
@@ -98,6 +98,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'data-table', name: t('title.dataTable') },
   { id: 'disclosure', name: t('title.disclosure') },
   { id: 'activity-log', name: t('title.activityLog') },
+  { id: 'linked-objects', name: t('title.linkedObjects') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -311,6 +312,15 @@ export function App() {
   // 4.24 — Disclosure: the lab garden's own open state (the press rides
   // the real onChange).
   const [disclosureOpen, setDisclosureOpen] = useState(false);
+
+  // 4.26 — LinkedObjects: the §3.6-10 pair (طلب 1175 ↔ توصيل ت1، ودين سلمى)
+  // rides both forms; the chip press opens the lab's mini detail sheet, and
+  // the md garden links/unlinks through the real onChange.
+  const [linkedItems, setLinkedItems] = useState<readonly LinkedObject[]>([
+    { value: 'd1', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · عرض سعر وصل', trailing: <StatusBadge tone="waiting" label="بانتظارك" /> },
+    { value: 'debt1', mode: 'debt', leading: <DebtIcon size={16} />, label: <>دين · لك <Money value="45" /></>, trailing: <StatusBadge tone="info" label="مؤكد" /> },
+  ]);
+  const [linkedOpen, setLinkedOpen] = useState<LinkedObject | null>(null);
   const [tierItemsClosed, setTierItemsClosed] = useState<readonly PriceTier[]>([
     { value: 'c1', from: 1, to: 4, price: 3 },
     { value: 'c2', from: 5, to: 9, price: 2.75 },
@@ -527,6 +537,11 @@ export function App() {
         </Sheet>
       ) : null}
       {toastText ? <Toast label={toastText} onDismiss={() => setToastText(null)} /> : null}
+      {linkedOpen ? (
+        <Sheet label={t('lab.linkedDetail')} onDismiss={() => setLinkedOpen(null)}>
+          <div className="lab-note">{linkedOpen.label}</div>
+        </Sheet>
+      ) : null}
     </>
   );
 
@@ -2388,6 +2403,43 @@ export function App() {
             <div style={{ maxWidth: '328px' }}>
               <ActivityLog items={[]} state="loading" />
             </div>
+          </div>
+        </section>
+
+        {/* ---- LinkedObjects (ADDENDUM §3.6): the linked objects ---- */}
+        <section className="lab-section" id="linked-objects">
+          <h2 className="lab-title">{t('lab.h.linkedObjects')}<span className="lab-tech">{t('title.linkedObjects')}</span></h2>
+          <p className="lab-note">{t('lab.linkedObjectsHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.scrollRow')}</span>
+            {/* The card form: the scrolling chips open their objects (the
+                lab's mini detail sheet plays layer.sheet-2). */}
+            <LinkedObjects items={linkedItems} onPress={(item) => setLinkedOpen(item)} />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* The sheet form: rows with their StatusBadges, the link
+                button, and the full link/unlink flows. */}
+            <LinkedObjects
+              size="md"
+              items={linkedItems}
+              onPress={(item) => setLinkedOpen(item)}
+              onChange={setLinkedItems}
+              types={[
+                { value: 'movement', label: 'حركة' },
+                { value: 'debt', label: 'دين' },
+                { value: 'delivery', label: 'توصيل' },
+              ]}
+              linkable={[
+                { value: 'm1', mode: 'movement', leading: <OrderIcon size={16} />, label: 'حركة · دفعة نقدية' },
+                { value: 'm2', mode: 'movement', leading: <OrderIcon size={16} />, label: 'حركة · تحويل للصندوق' },
+                { value: 'debt2', mode: 'debt', leading: <DebtIcon size={16} />, label: 'دين · عليك 20' },
+                { value: 'debt3', mode: 'debt', leading: <DebtIcon size={16} />, label: 'دين · لك 15' },
+                { value: 'd2', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · طلب مسار' },
+                { value: 'd3', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · مهمة ثانية' },
+                { value: 'd4', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · مهمة ثالثة' },
+              ]}
+            />
           </div>
         </section>
 

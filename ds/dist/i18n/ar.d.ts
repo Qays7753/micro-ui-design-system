@@ -1304,6 +1304,10 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "رقائق داخل البطاقة، وصفوف وزر ربط بالورقة.";
     };
+    readonly 'lab.linkedDetail': {
+        readonly kind: "title";
+        readonly text: "تفاصيل الكائن";
+    };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";

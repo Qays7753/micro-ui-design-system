@@ -259,6 +259,13 @@
         "px": 50
       },
       "_note": "§1.18-2's event block: body line 26 + row-line-gap 4 + caption line 20 = 50 (the dot hangs beside it on the line; the day headers ride their own label-strong line)"
+    },
+    {
+      "id": "linked-chip",
+      "height": {
+        "token": "size.chip"
+      },
+      "_note": "§3.6-2: the linked chip rides size.chip (40 visual) inside its 48 touch row (the FilterChips 40-in-48 pattern); data-ds-check rides the first chip of the sm row"
     }
   ],
   "views": {

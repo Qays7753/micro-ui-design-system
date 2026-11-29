@@ -149,7 +149,9 @@
     "price",
     "headerActions",
     "text",
-    "time"
+    "time",
+    "types",
+    "linkable"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -317,6 +319,8 @@
   },
   "_unified_props_notes": {
     "text": "ActivityLog's event line field (BATCH2-SPECS §1.18: the actor + the action — an item data field like from/to/price)",
-    "time": "ActivityLog's event time («10:42 ص» — an item data field)"
+    "time": "ActivityLog's event time («10:42 ص» — an item data field)",
+    "types": "LinkedObjects' allowed-kind segments for the link sheet (ADDENDUM §3.6-2: كما يمررها التطبيق)",
+    "linkable": "LinkedObjects' candidate objects for the link sheet (the app passes them — nothing lives in the library)"
   }
 }
