@@ -4422,6 +4422,94 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "خطوة السائق التي تغيّر حالة المهمة.";
     };
+    'tier.addRow': {
+        readonly kind: "button";
+        readonly text: "أضف شريحة";
+    };
+    'tier.addFirst': {
+        readonly kind: "button";
+        readonly text: "أضف أول شريحة";
+    };
+    'tier.saveRow': {
+        readonly kind: "button";
+        readonly text: "احفظ الشريحة";
+    };
+    'tier.deleteRow': {
+        readonly kind: "button";
+        readonly text: "احذف الشريحة";
+    };
+    'tier.editRow': {
+        readonly kind: "title";
+        readonly text: "عدّل الشريحة";
+    };
+    'tier.price': {
+        readonly kind: "title";
+        readonly text: "السعر للعبوة";
+    };
+    'tier.upTo': {
+        readonly kind: "badge";
+        readonly text: "فما فوق";
+    };
+    'tier.range': {
+        readonly kind: "title";
+        readonly text: "{from} إلى {to}";
+    };
+    'tier.rangeUp': {
+        readonly kind: "title";
+        readonly text: "{from} فما فوق";
+    };
+    'tier.srRange': {
+        readonly kind: "screen-reader";
+        readonly text: "من {from} إلى {to}";
+    };
+    'tier.srRangeUp': {
+        readonly kind: "screen-reader";
+        readonly text: "من {from} فما فوق";
+    };
+    'tier.srRow': {
+        readonly kind: "screen-reader";
+        readonly text: "{range}، {price}";
+    };
+    'tier.errorBelow': {
+        readonly kind: "error";
+        readonly text: "اكتب كمية أكبر من {min}";
+    };
+    'tier.errorNeedEnd': {
+        readonly kind: "error";
+        readonly text: "اكتب نهاية هذه الشريحة";
+    };
+    'tier.confirmTitle': {
+        readonly kind: "title";
+        readonly text: "حذف الشريحة";
+    };
+    'tier.confirmCaption': {
+        readonly kind: "help";
+        readonly text: "لا يمكن التراجع عن الحذف.";
+    };
+    'title.priceTierBuilder': {
+        readonly kind: "title";
+        readonly text: "شرائح السعر";
+    };
+    'lab.h.priceTierBuilder': {
+        readonly kind: "title";
+        readonly text: "شرائح سعر المنتج";
+    };
+    'lab.priceTierBuilderHint': {
+        readonly kind: "help";
+        readonly text: "أسعار تتغير مع الكمية المطلوبة.";
+    };
+    'title.keyValueList': {
+        readonly kind: "title";
+        readonly text: "قائمة المفتاح والقيمة";
+    };
+    'lab.h.keyValueList': {
+        readonly kind: "title";
+        readonly text: "تفاصيل داخل بئر";
+    };
+    'lab.keyValueListHint': {
+        readonly kind: "help";
+        readonly text: "تفاصيل ثابتة: هاتف وعنوان ومبلغ.";
+    };
     'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";

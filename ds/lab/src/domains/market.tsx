@@ -19,9 +19,9 @@ import type { DomainSection } from './index';
 const FLOUR = 'https://picsum.photos/seed/flour/288/216';
 const SATIN = 'https://picsum.photos/seed/satin/288/216';
 const TIERS = [
-  { from: 1, to: 10, price: 2.5 },
-  { from: 11, to: 50, price: 2.25 },
-  { from: 51, price: 2 },
+  { value: 't1', from: 1, to: 10, price: 2.5 },
+  { value: 't2', from: 11, to: 50, price: 2.25 },
+  { value: 't3', from: 51, price: 2 },
 ];
 
 function ListingCardGarden() {
