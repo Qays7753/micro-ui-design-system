@@ -1,0 +1,93 @@
+/**
+ * KeyValueList.tsx — the fixed detail pairs (BATCH2-SPECS §1.15).
+ *
+ * - Each pair stacks VERTICALLY: the term `caption` in text-secondary,
+ *   layout.row-line-gap, then the value `body` in text-primary; between
+ *   pairs layout.row-gap. The app composes the Well around the list
+ *   (Well's 23.21 allow-list names this component as a child).
+ * - String values render with dir="auto" (text, phones, and dates all
+ *   resolve correctly); node values render composed (Money, isolated
+ *   spans). A missing value renders «—» (BRIEF 8 — never a zero).
+ * - Loading rests the pairs on skeletons (caption + body lines).
+ * - Screen reader (§1.15-7): a real description list — dl, dt, dd.
+ * - Motion: none (§1.15-5). 200%: the value breaks without a line
+ *   ceiling (it is the content). 320: the well's width.
+ */
+import { Skeleton } from '../Skeleton/index';
+import type { KeyValueItem, KeyValueListProps } from './KeyValueList.types';
+import './KeyValueList.css';
+
+const MISSING = '—';
+const SKELETON_PAIRS = 3;
+
+function Value({ item }: { item: KeyValueItem }) {
+  if (item.value === undefined || item.value === null || item.value === '') {
+    // BRIEF 8: the missing value is «—», never a zero.
+    return <dd className="mds-key-value-value mds-type-body mds-key-value-value--missing">{MISSING}</dd>;
+  }
+  if (typeof item.value === 'string' || typeof item.value === 'number') {
+    // §1.15-2: the TEXT rides dir="auto" inside a bdi — the block keeps
+    // the container's start alignment (a left-hugging phone broke the
+    // value column), while the digits' own order stays LTR.
+    return (
+      <dd className="mds-key-value-value mds-type-body">
+        <bdi dir="auto">{item.value}</bdi>
+      </dd>
+    );
+  }
+  return <dd className="mds-key-value-value mds-type-body">{item.value}</dd>;
+}
+
+export function KeyValueList({
+  items,
+  state = 'idle',
+  className,
+  id,
+  style,
+  ref,
+  ...rest
+}: KeyValueListProps) {
+  const classes = [
+    'mds-key-value',
+    /* The state modifier rides the non-idle states only (its CSS rules
+     * are real; idle is the unmodified base — the registry's rule). */
+    state !== 'idle' ? `mds-key-value--${state}` : '',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return (
+    <dl
+      ref={ref}
+      id={id}
+      style={style}
+      className={classes}
+      aria-busy={state === 'loading' || undefined}
+      data-ds-check="key-value-list"
+      {...rest}
+    >
+      {state === 'loading'
+        ? Array.from({ length: SKELETON_PAIRS }, (_, index) => (
+            <div key={index} className="mds-key-value-pair">
+              <dt className="mds-key-value-term mds-type-caption" aria-hidden="true">
+                <Skeleton variant="caption" />
+              </dt>
+              <dd className="mds-key-value-value mds-type-body" aria-hidden="true">
+                <Skeleton variant="body" />
+              </dd>
+            </div>
+          ))
+        : items.map((item, index) => (
+            <div
+              key={item.label}
+              className="mds-key-value-pair"
+              data-ds-check={index === 0 ? 'key-value-pair' : undefined}
+            >
+              <dt className="mds-key-value-term mds-type-caption">{item.label}</dt>
+              <Value item={item} />
+            </div>
+          ))}
+    </dl>
+  );
+}

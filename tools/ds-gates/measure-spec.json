@@ -226,6 +226,20 @@
       "_note": "§1.13-2: the track's height is the driver touch size (the handle circle rides the same 56 inside it)"
     },
     {
+      "id": "price-tier-row",
+      "height": {
+        "token": "size.row-plain"
+      },
+      "_note": "§1.14-2: the tier row at size.row-plain (the builder's own row, data-ds-check on the first row — the PhotoUploader precedent)"
+    },
+    {
+      "id": "key-value-pair",
+      "height": {
+        "px": 50
+      },
+      "_note": "§1.15-2's rhythm: caption line 20 + row-line-gap 4 + body line 26 (type.body-line 1.625rem) = 50 per pair (criterion 2's spacing, verified as the pair's own height)"
+    },
+    {
       "id": "hero",
       "height": {
         "px": 192

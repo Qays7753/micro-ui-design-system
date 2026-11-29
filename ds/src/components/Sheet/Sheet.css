@@ -164,3 +164,14 @@
     transition: none;
   }
 }
+
+/* headerActions (batch-2 §1.14): the extra header affordance beside the
+ * CLOSE at the inline end (the title starts at the inline start — a
+ * start-side slot would ride over it): the same top, the same escape
+ * from the drag zone, one touch-width apart. */
+.mds-sheet-actions {
+  position: absolute;
+  top: calc(var(--mds-size-handle-offset) + var(--mds-size-handle-height) + var(--mds-space-4));
+  inset-inline-end: calc(var(--mds-layout-sheet-padding) + var(--mds-size-touch-min) + var(--mds-space-4));
+  z-index: 1;
+}
