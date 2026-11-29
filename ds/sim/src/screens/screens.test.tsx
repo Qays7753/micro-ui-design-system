@@ -75,12 +75,12 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     }
   });
 
-  test('مشروع اليوم: the date line, «يحتاجك» up to 3 in the fixed order, the 4 tiles with the live numbers', async () => {
+  test('مشروعي الآن: the date line, «يحتاجك» up to 3 in the fixed order, the 4 tiles with the live numbers', async () => {
     await enterOwner();
-    expect(screen.getAllByText('مشروع اليوم').length).toBeGreaterThanOrEqual(2); // header + center tab (ب)
+    expect(screen.getAllByText('مشروعي الآن').length).toBeGreaterThanOrEqual(2); // header + center tab (ب)
     expect(screen.getByText(/الجمعة 27\/11\/2026/)).toBeTruthy();
-    // The tiles' live numbers (§5.1 البلاطات).
-    expect(screen.getByText('595.500')).toBeTruthy();
+    // The tiles' live numbers + مانج s.balance caption (رصيدك 595.500).
+    expect(screen.getAllByText('595.500').length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText('في الصناديق الآن')).toBeTruthy();
     // The tile's «التالي» follows the device clock (س4's rule): 11:00 ص
     // before it, 4:00 م between the two, and the fallback afterwards.
@@ -89,15 +89,25 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText(`اليوم · التالي ${next}`)).toBeTruthy();
     expect(screen.getByText('جارية')).toBeTruthy();
     expect(screen.getByText('عروض')).toBeTruthy();
-    // «يحتاجك» shows the first 3 of §5.1's fixed order: ت1، طلب 1203، د2.
+    // «يحتاجك» shows the first 3 of the fixed order: ت1، طلب 1203، 1190.
     expect(screen.getAllByText(/يُركَّب لاحقًا/).length).toBeGreaterThanOrEqual(3);
     expect(screen.getByText(/ت1 · عرض سعر ساري 3 د/)).toBeTruthy();
     expect(screen.getByText(/طلب 1203/)).toBeTruthy();
-    expect(screen.getByText(/أبو محمد \(بقالة النور\): 12.500 د · منذ يومين/)).toBeTruthy();
-    // The fourth need (1190 ببيانات غير مكتملة) waits in the «الكل» sheet.
-    expect(screen.queryByText(/طلب 1190 · تعديل فستان/)).toBeNull();
+    // د2 في قسم مانج «المستحقات المتأخرة» بنوعه وعمره (R-19).
+    expect(screen.getByText('المستحقات المتأخرة')).toBeTruthy();
+    expect(screen.getAllByText(/أبو محمد \(بقالة النور\)/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/مستحق سابق · منذ يومين/).length).toBeGreaterThanOrEqual(1);
+    // القسمان مانج: رصيدك بالصندوقين، وطلبات اليوم والغد.
+    expect(screen.getByText('نقد')).toBeTruthy();
+    expect(screen.getByText('حساب')).toBeTruthy();
+    expect(screen.getByText('طلبات اليوم والغد')).toBeTruthy();
+    // المستحقات لك والالتزامات عليك بعناوينهما المبالغة (أ5).
+    expect(screen.getByText(/المستحقات لك 82.500 د/)).toBeTruthy();
+    expect(screen.getByText(/الالتزامات عليك 1,472 د/)).toBeTruthy();
+    // «الطلبات المتأخرة» فارغة فقسمها اختفى كله بلا EmptyState (مانج 3.6).
+    expect(screen.queryByText('الطلبات المتأخرة')).toBeNull();
     await press(screen.getByText('الكل'));
-    expect(screen.getByText(/طلب 1190 · تعديل فستان/)).toBeTruthy();
+    expect(screen.getByText(/طلب 1172 .* تحصيل/)).toBeTruthy();
   });
 
   test('المالية: the hero with the live total and diff, the draft row, the markers at the batch-2 places', async () => {
@@ -170,7 +180,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('إخفاء المبالغ')).toBeTruthy();
     await press(screen.getByText('حلويات بيت الريف'));
     await waitFor(() => {
-      expect(screen.getByText(/170/)).toBeTruthy(); // حلويات بيت الريف's cash box on the tile
+      expect(screen.getAllByText(/170/).length).toBeGreaterThanOrEqual(1); // حلويات بيت الريف: نقد 170
     });
   });
 

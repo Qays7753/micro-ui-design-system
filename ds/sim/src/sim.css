@@ -1006,3 +1006,44 @@ button.sim-later--tap {
   font-size: var(--mds-type-label-size);
   color: var(--mds-color-text-secondary);
 }
+
+/* ── MC3 — صف الأزرار السريعة (C-07 بأ7/د1): يتمرر أفقيًا بلا حد للعدد،
+   تحت العنوان، ويصعد مع الصفحة (غير ثابت) — والمفتاح ثانوي على canvas
+   (1.7 ت3): خلفية surface وحد hairline بلون surface-edge. ── */
+
+.sim-quick-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8, 8px);
+  padding-block: var(--mds-space-4, 4px);
+}
+
+.sim-quick {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap, 8px);
+  min-height: var(--mds-size-touch-min);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.sim-quick::-webkit-scrollbar {
+  display: none;
+}
+
+.sim-quick__key {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: var(--mds-size-touch-min);
+  padding-inline: var(--mds-layout-chip-padding, 14px);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+}

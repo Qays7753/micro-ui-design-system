@@ -1,78 +1,95 @@
 /**
- * TodayScreen — «مشروع اليوم» (§5.1 / 10.2 (1)): the header + date, then
- * «الآن» (the nearest item after the device clock today — hidden when none),
- * then «يحتاجك» (up to 3 in §5.1's fixed order, each at its card's place —
- * the cards are batch-2 and unbuilt, so their places carry the internal
- * marker), and the 4 Bento tiles with the live §5.2 numbers.
+ * TodayScreen — «مشروعي الآن» (أ8/s.now، P-10 بتركيب 4.13): تنبيهات
+ * InlineBanner بالترتيب، ثم صف الأزرار السريعة (C-07 بأ7/د1 تحت العنوان
+ * ويصعد مع الصفحة)، ثم أقسام مانج compact («رصيدك»، «طلبات اليوم والغد»،
+ * «الطلبات المتأخرة»، «المستحقات المتأخرة»، «المستحقات لك»، «الالتزامات
+ * عليك») — والقسم مانج الفارغ يختفي كله بلا EmptyState (مانج 3.6) — ثم
+ * أقسام التوصيل والسوق بمكوناتها الحالية («يحتاجك» لجانب التوصيل)، والبلاطات.
+ * المكوّنات مانج غير المركّبة (OrderRow وBalanceRow وFundCard وQuickActions
+ * وInsightCard) مواضعها موسومة «يُركَّب لاحقًا» ولا يُبتدع بدلها.
  */
 import {
+  InlineBanner,
+  Money,
   NavDeliveryIcon,
   NavFinanceIcon,
   NavMarketIcon,
   NavOrdersIcon,
   PageHeader,
   Section,
+  StatusBadge,
+  Surface,
+  ObjectRow,
   Tile,
+  useAmountVisibility,
 } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import {
   ContextBarShell,
+  LaterChip,
   LaterMark,
   OwnerTabBar,
   QuoteExpiry,
+  QuickActionsRow,
+  todayNeedsAfterManag,
   deliveryRunningCount,
   marketCount,
   moneyText,
-  projectView,
   needsCard,
   ordersTodayTile,
-  todayNeedsYouList,
+  projectView,
 } from '../parts';
-import { SIM_TODAY, endOfDayBalances, totalBalance } from '../../data';
+import { DEBT_KIND_WORDS, FUNDS, SIM_TODAY, debtAgeWord, endOfDayBalances, fundBalance, orderStatusOf, totalBalance } from '../../data';
 import { time12 } from '../../format';
-import { TODAY_LINE } from '../../texts';
+import { NOW_SECTIONS, SCREEN_NAMES, TODAY_LINE } from '../../texts';
 
-/** The needs-you card's tap destination: the object's own sheet (§5.1:
- *  «البطاقة ← ObjectSheet الكائن»). */
-function needsTarget(kind: ReturnType<typeof todayNeedsYouList>[number]['kind'], ref: string): string {
-  switch (kind) {
-    case 'quote':
-    case 'proposal':
-      return `object:${ref}`;
-    case 'needsReview':
-    case 'incomplete':
-    case 'deliveredUnpaid':
-      return `object:${ref}`;
-    case 'overdueReceivable':
-      return `object:${ref}`;
-    case 'negativeFund':
-      return `object:${ref}`;
-    case 'draft':
-      return `object:${ref}`;
-  }
+/** غد اليوم المثبت — «طلبات اليوم والغد» تنظر إلى اليوم وغده فقط. */
+function tomorrowIso(today: string): string {
+  const d = new Date(`${today}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
+/** R-20 — فلس → نص عرض بفواصل الآلاف و3 منازل عند الكسر (لعناوين الأقسام). */
+function displayFils(fils: number): string {
+  const abs = Math.abs(fils);
+  const int = Math.floor(abs / 1000);
+  const frac = abs % 1000;
+  const intStr = int.toLocaleString('en-US');
+  return frac === 0 ? intStr : `${intStr}.${String(frac).padStart(3, '0')}`;
 }
 
 export function TodayScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
+  // ب5/د5 — إخفاء المبالغ يسري على كل رقم مالي في الشاشة (23.22):
+  // الصفوف بـMoney، وعناوين الأقسام المبالغة بـ•••• حين يُخفى.
+  const { hidden } = useAmountVisibility();
+  const amountWord = (fils: number): string => (hidden ? '••••' : displayFils(fils));
 
-  // «الآن»: the nearest order of today after the device clock (س4's rule).
-  const now = new Date();
-  const nowMinutes = now.getHours() * 60 + now.getMinutes();
-  const todays = projectView(state).orders
-    .filter((o) => o.project === 'yasmine' && o.dueDate === SIM_TODAY && o.time)
-    .sort((a, b) => (a.time ?? '').localeCompare(b.time ?? ''));
-  const nearest = todays.find((o) => {
-    const [h, m] = (o.time ?? '').split(':').map((x) => Number.parseInt(x, 10));
-    return Number.isFinite(h) && h * 60 + (m || 0) >= nowMinutes;
-  });
-
-  const needs = todayNeedsYouList(state);
   const view = projectView(state);
+  const viewOrders = view.orders;
+
+  // الأزرار السريعة تفتح ورقة الحركة بمفتاح العملية (C-07 بأ7).
+  const quick = (value: string) => dispatch({ type: 'ui/openSheet', id: `movement:${value}` });
+
+  // القسم مانج الفارغ يختفي كله (مانج 3.6) — فالأقسام تُبنى من بيانات حية.
+  const todayAndTomorrow = viewOrders
+    .filter((o) => orderStatusOf(o) === 'scheduled' && (o.dueDate === SIM_TODAY || o.dueDate === tomorrowIso(SIM_TODAY)))
+    .sort((a, b) => (a.dueDate + (a.time ?? '')).localeCompare(b.dueDate + (b.time ?? '')));
+  const overdueOrders = viewOrders.filter((o) => orderStatusOf(o) === 'overdue');
+  const openReceivables = view.debts.filter((d) => d.side === 'forYou' && !d.settled);
+  const overdueReceivables = openReceivables.filter((d) => d.overdue);
+  const openPayables = view.debts.filter((d) => d.side === 'againstYou' && !d.settled);
+
+  // بيانات غير مكتملة (1190): تحتاجك بما يخص الطلبات الناقصة.
+  const incomplete = viewOrders.filter((o) => o.missing?.length);
+
+  // «يحتاجك» لجانب التوصيل وحده (العرض الساري ومقترح التعذّر).
+  const needs = todayNeedsAfterManag(state);
   const visibleNeeds = needs.slice(0, 3);
 
-  // The tiles' live numbers (§5.1 البلاطات).
-  const spark = endOfDayBalances(view.movements).slice(-7).map((d) => d.balance / 1000);
+  // البلاطات الحية (§5.1).
   const ordersTile = ordersTodayTile(state);
   const deliveriesTile = deliveryRunningCount(state);
   const hasQuote = view.deliveries.some((d) => d.status === 'quoteArrived');
@@ -80,14 +97,129 @@ export function TodayScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="today">
       <ContextBarShell />
-      <PageHeader label="مشروع اليوم" />
+      <PageHeader label={SCREEN_NAMES.today} />
       <div className="sim-screen__body">
         <p className="sim-screen__date"> {TODAY_LINE} </p>
-        {nearest ? (
-          <Section label="الآن">
-            <div className="sim-cards">
-              <LaterMark name="OrderCard" note={`طلب ${nearest.id} · ${nearest.customer} · ${time12(nearest.time)}`} onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${nearest.id}` })} />
-            </div>
+        {view.movements.some((m) => m.saved) && FUNDS.some((f) => fundBalance(view.movements, f.id) < 0) ? (
+          <InlineBanner
+            tone="info"
+            label={NOW_SECTIONS.negativeBanner}
+            trailing={
+              <button type="button" className="sim-toast-undo" onClick={() => dispatch({ type: 'ui/openSheet', id: 'recon' })}>
+                {NOW_SECTIONS.startRecon}
+              </button>
+            }
+          />
+        ) : null}
+        <QuickActionsRow onPress={quick} />
+        <Section label={NOW_SECTIONS.balance} caption={amountWord(totalBalance(view.movements))}>
+          <Surface>
+            {FUNDS.map((f) => (
+              <ObjectRow
+                key={f.id}
+                label={f.name}
+                caption="الرصيد الآن"
+                value={<Money value={moneyText(fundBalance(view.movements, f.id))} />}
+                trailing={<LaterChip name="FundCard" />}
+                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${f.id}` })}
+              />
+            ))}
+          </Surface>
+        </Section>
+        {todayAndTomorrow.length ? (
+          <Section label={NOW_SECTIONS.todayOrders} caption={todayAndTomorrow.length}>
+            <Surface>
+              {todayAndTomorrow.map((o) => (
+                <ObjectRow
+                  key={o.id}
+                  label={`${o.customer} · ${o.content}`}
+                  caption={`طلب ${o.id} · ${o.time ? time12(o.time)! : o.dueDate ? o.dueDate.split('-').reverse().join('/') : '—'}`}
+                  trailing={<StatusBadge tone={orderStatusOf(o) === 'overdue' ? 'problem' : 'info'} label="مجدول" />}
+                  leading={<LaterChip name="OrderRow" />}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
+                />
+              ))}
+            </Surface>
+          </Section>
+        ) : null}
+        {overdueOrders.length ? (
+          <Section label={NOW_SECTIONS.overdueOrders} caption={overdueOrders.length}>
+            <Surface>
+              {overdueOrders.map((o) => (
+                <ObjectRow
+                  key={o.id}
+                  label={`${o.customer} · ${o.content}`}
+                  caption={`طلب ${o.id} · ${o.dueDate ? o.dueDate.split('-').reverse().join('/') : '—'}`}
+                  trailing={<StatusBadge tone="problem" label="متأخر" />}
+                  leading={<LaterChip name="OrderRow" />}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
+                />
+              ))}
+            </Surface>
+          </Section>
+        ) : null}
+        {overdueReceivables.length ? (
+          <Section label={NOW_SECTIONS.overdueReceivables} caption={overdueReceivables.length}>
+            <Surface>
+              {overdueReceivables.map((d) => (
+                <ObjectRow
+                  key={d.id}
+                  label={d.party}
+                  caption={`${DEBT_KIND_WORDS[d.kind]} · ${debtAgeWord(d.since)}`}
+                  value={<Money value={moneyText(d.remaining)} />}
+                  leading={<LaterChip name="BalanceRow" />}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
+                />
+              ))}
+            </Surface>
+          </Section>
+        ) : null}
+        {openReceivables.length ? (
+          <Section label={NOW_SECTIONS.receivables(amountWord(openReceivables.reduce((s, d) => s + d.remaining, 0)))} caption={openReceivables.length}>
+            <Surface>
+              {openReceivables.map((d) => (
+                <ObjectRow
+                  key={d.id}
+                  label={d.party}
+                  caption={`${DEBT_KIND_WORDS[d.kind]} · ${debtAgeWord(d.since)}`}
+                  value={<span className="sim-money">{moneyText(d.remaining)} د</span>}
+                  leading={<LaterChip name="BalanceRow" />}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
+                />
+              ))}
+            </Surface>
+          </Section>
+        ) : null}
+        {openPayables.length ? (
+          <Section label={NOW_SECTIONS.payables(amountWord(openPayables.reduce((s, d) => s + d.remaining, 0)))} caption={openPayables.length}>
+            <Surface>
+              {openPayables.map((d) => (
+                <ObjectRow
+                  key={d.id}
+                  label={d.party}
+                  caption={`${DEBT_KIND_WORDS[d.kind]} · ${debtAgeWord(d.since)}`}
+                  value={<Money value={moneyText(d.remaining)} />}
+                  leading={<LaterChip name="BalanceRow" />}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
+                />
+              ))}
+            </Surface>
+          </Section>
+        ) : null}
+        {incomplete.length ? (
+          <Section label="بيانات غير مكتملة" caption={incomplete.length}>
+            <Surface>
+              {incomplete.map((o) => (
+                <ObjectRow
+                  key={o.id}
+                  label={`${o.customer} · ${o.content}`}
+                  caption={`طلب ${o.id} · أكمل: ${o.missing!.join(' و')}`}
+                  trailing={<StatusBadge tone="waiting" label="مجدول" />}
+                  leading={<LaterChip name="OrderRow" />}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
+                />
+              ))}
+            </Surface>
           </Section>
         ) : null}
         <Section
@@ -108,7 +240,7 @@ export function TodayScreen() {
                     <LaterMark
                       name={needsCard(item.kind)}
                       note={item.line}
-                      onPress={() => dispatch({ type: 'ui/openSheet', id: needsTarget(item.kind, item.ref) })}
+                      onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${item.ref}` })}
                     />
                     {item.kind === 'quote' ? <QuoteExpiry expiresInMinutes={validQuote?.expiresInMinutes} /> : null}
                   </div>
@@ -124,7 +256,7 @@ export function TodayScreen() {
             leading={<NavFinanceIcon size={20} />}
             value={moneyText(totalBalance(view.movements))}
             trailing="في الصناديق الآن"
-            draft={spark}
+            draft={endOfDayBalances(view.movements).slice(-7).map((d) => d.balance / 1000)}
             onPress={() => dispatch({ type: 'ui/navigate', screen: 'finance' })}
           />
           <Tile

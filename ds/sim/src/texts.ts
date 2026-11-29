@@ -8,9 +8,10 @@
  * (≤ 3 words), success is past passive — 24.1.
  */
 
-/** §5.1 screen names (the §5.1 tables verbatim). */
+/** §5.1 screen names (the §5.1 tables verbatim) — MC2/MC3: الشاشة الأولى
+ *  «مشروعي الآن» بأ8 وس.now (والرئيسية ممنوعة كاسم تبويب §7). */
 export const SCREEN_NAMES = {
-  today: 'مشروع اليوم',
+  today: 'مشروعي الآن',
   finance: 'المالية',
   orders: 'الطلبات',
   ordersCalendar: 'الطلبات — التقويم',
@@ -41,17 +42,41 @@ export const SECTIONS = {
   market: 'السوق',
 } as const;
 
-/** Sheet titles (the §5.1 actions' destinations). */
+/** Sheet titles (the §5.1 actions' destinations + MC3's «عملية جديدة»). */
 export const SHEETS = {
   project: 'تبديل المشروع',
   notifications: 'الإشعارات',
   ask: 'Ask Micro',
   needsYouAll: 'كل ما يحتاجك',
   movement: 'سجّل حركة',
+  newOperation: 'عملية جديدة',
   newOrder: 'طلب جديد',
   newDelivery: 'اطلب توصيلاً',
   newListing: 'عرض جديد',
   report: 'أبلغ عن العرض',
+} as const;
+
+/**
+ * MC3 — الأزرار السريعة الأربعة (C-07) بنفس الترتيب دائمًا، وتسمياتها
+ * القصيرة في الصف وكلماتها الكاملة في ورقة «عملية جديدة» (أ7/د1).
+ */
+export const QUICK_ACTIONS = [
+  { value: 'sale', label: 'بيع أو طلب', fullLabel: 'بيع أو طلب', op: 'sale', type: 'in' },
+  { value: 'collect_pay', label: 'تحصيل أو سداد', fullLabel: 'تحصيل أو سداد', op: 'collect', type: 'in' },
+  { value: 'expense', label: 'مصروف أو شراء', fullLabel: 'مصروف أو شراء', op: 'expense', type: 'out' },
+  { value: 'owner', label: 'إيداع أو سحب', fullLabel: 'إيداع أو سحب شخصي', op: 'deposit', type: 'in' },
+] as const;
+
+/** أقسام «مشروعي الآن» بمانج (P-10 / 4.13) — كلمات العناوين حرفيًا. */
+export const NOW_SECTIONS = {
+  balance: 'رصيدك',
+  todayOrders: 'طلبات اليوم والغد',
+  overdueOrders: 'الطلبات المتأخرة',
+  overdueReceivables: 'المستحقات المتأخرة',
+  receivables: (amount: string) => `المستحقات لك ${amount} د`,
+  payables: (amount: string) => `الالتزامات عليك ${amount} د`,
+  negativeBanner: 'أصبح رصيدك بالسالب، قد تكون هناك عملية غير مسجّلة',
+  startRecon: 'ابدأ المطابقة',
 } as const;
 
 /** The fixed simulation date line under the اليوم header (10.2 (1)). */

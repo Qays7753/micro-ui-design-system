@@ -27,6 +27,7 @@ import {
   ContextBarShell,
   LaterChip,
   OwnerTabBar,
+  QuickActionsRow,
   WeekBars,
   moneyText,
   whenLine,
@@ -67,6 +68,8 @@ export function FinanceScreen() {
   // «يحتاجك» (2.7 item 5): drafts (real ObjectRow) + overdue receivables, up to 3.
   const drafts = view.movements.filter((m) => !m.saved);
   const overdue = view.debts.filter((d) => d.side === 'forYou' && d.overdue && !d.settled);
+  // الأزرار السريعة تفتح ورقة الحركة بمفتاح العملية (C-07 بأ7).
+  const quick = (value: string) => dispatch({ type: 'ui/openSheet', id: `movement:${value}` });
   // مانج s.receivables / s.payables — الأرقام حية من المحددات لا ثابتة.
   const summary = debtsSummary(view.debts);
   const summaryNote = `المستحقات لك ${moneyText(summary.forYou)} د من ${summary.forYouParties} عملاء، والالتزامات عليك ${moneyText(summary.againstYou)} د`;
@@ -88,6 +91,8 @@ export function FinanceScreen() {
           </Button>
         }
       />
+      {/* C-07 بأ7/د1 — صف الأزرار السريعة في المالية أيضاً، تحت العنوان ويصعد مع الصفحة. */}
+      <QuickActionsRow onPress={quick} />
       <HeroSurface
         label={FINANCE_HERO.label}
         value={moneyText(total)}

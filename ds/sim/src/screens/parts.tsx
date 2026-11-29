@@ -39,7 +39,7 @@ import type { Screen } from '../state/types';
 import { useToastExit } from '../motion/toastMotion';
 import { useLiveExpiry } from '../motion/useLiveExpiry';
 import { SIM_OPENED_AT } from '../clock';
-import { TODAY_LINE } from '../texts';
+import { QUICK_ACTIONS, TODAY_LINE } from '../texts';
 
 /** The internal marker at an unbuilt component's place (SA7's rule).
  *  جولة المستخدم: an optional onPress makes the card's place tappable to the
@@ -191,7 +191,7 @@ export function OwnerTabBar() {
   const items: Array<{ key: Screen; label: string; icon: ReactNode }> = [
     { key: 'finance', label: 'المالية', icon: <NavFinanceIcon size={24} /> },
     { key: 'orders', label: 'الطلبات', icon: <NavOrdersIcon size={24} /> },
-    { key: 'today', label: tabOrder === 'a' ? 'اليوم' : 'مشروع اليوم', icon: <NavTodayIcon size={24} /> },
+    { key: 'today', label: tabOrder === 'a' ? 'اليوم' : 'مشروعي الآن', icon: <NavTodayIcon size={24} /> },
     { key: 'delivery', label: 'التوصيل', icon: <NavDeliveryIcon size={24} /> },
     { key: 'market', label: 'السوق', icon: <NavMarketIcon size={24} /> },
   ];
@@ -309,6 +309,39 @@ export function todayNeedsYouList(s: SimState): NeedsItem[] {
     out.push({ kind: 'draft', ref: m.id, line: `مسودة ${m.type === 'out' ? 'خارج' : m.type === 'in' ? 'داخل' : 'تحويل'} ${moneyText(m.amount)} د · ${m.note}` });
   }
   return out;
+}
+
+/** MC3 — صف الأزرار السريعة (C-07 بأ7/د1): يتمرر أفقيًا بلا حد للعدد،
+ *  تحت العنوان، ويصعد مع الصفحة (غير ثابت)، بتسميات قصيرة — ومكوّن
+ *  QuickActions من المكتبة (MA4) يُركَّب لاحقًا فمكانه موسوم بجانب الصف
+ *  العامل، لا بدله. */
+export function QuickActionsRow({ onPress }: { onPress: (value: string) => void }) {
+  return (
+    <div className="sim-quick-wrap">
+      <div className="sim-quick" role="group" aria-label="العمليات السريعة">
+        {QUICK_ACTIONS.map((a) => (
+          <button
+            key={a.value}
+            type="button"
+            className="sim-quick__key"
+            data-sim-quick-key={a.value}
+            onClick={() => onPress(a.value)}
+          >
+            {a.label}
+          </button>
+        ))}
+      </div>
+      <LaterChip name="QuickActions" />
+    </div>
+  );
+}
+
+/** MC3 — «يحتاجك» في «مشروعي الآن»: كل الأنواع ما عدا ما صار له قسم مانج
+ *  خاص (المستحقات المتأخرة لها قسمها، والسالب له بطاقته) — بقيت الرحلات:
+ *  العرض الساري، ويحتاج مراجعة، وبيانات غير مكتملة، وبانتظار التحصيل،
+ *  ومقترح التعذّر، والمسودة. */
+export function todayNeedsAfterManag(s: SimState): NeedsItem[] {
+  return todayNeedsYouList(s).filter((i) => i.kind !== 'overdueReceivable' && i.kind !== 'negativeFund');
 }
 
 /** The needs of a needs-item row's card component (the map's name). */

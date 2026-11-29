@@ -35,6 +35,8 @@ import type { SegmentOption } from '@micro/ds';
 import { useEffect, useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, PROJECTS, fundBalance, orderStatusOf } from '../data';
+import type { Movement } from '../data/types';
+import { QUICK_ACTIONS } from '../texts';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../state/types';
 import { LaterMark, moneyText, needsCard, todayNeedsYouList, whenLine } from './parts';
@@ -999,13 +1001,41 @@ export function NewListingSheet({ onDismiss }: { onDismiss: () => void }) {
   );
 }
 
+/** MC3 — ورقة «عملية جديدة» (4.2): قائمة مفاتيح العمليات الأربعة نفسها
+ *  وترتيبها في الصف (C-07)؛ الضغط على عنصر يفتح ورقة الحركة بالمفتاح
+ *  المعروض — بلا ورقة ثانية في DOM (ق1)، وإغلاق النموذج يعود إلى القسم. */
+export function NewOperationSheet({ onDismiss }: { onDismiss: () => void }) {
+  const dispatch = useSimDispatch();
+  return (
+    <Sheet label="عملية جديدة" onDismiss={onDismiss}>
+      <SheetBody>
+        <LaterMark name="QuickActions" note="layout=list في ورقة 4.2 — العناصر نفسها وترتيب C-07" />
+        <Surface>
+          {QUICK_ACTIONS.map((a) => (
+            <ObjectRow
+              key={a.value}
+              label={a.fullLabel}
+              caption="عملية مانج"
+              onPress={() => {
+                // ورقة النموذج تحل مكان الورقة الاختيارية (ورقة واحدة في DOM).
+                dispatch({ type: 'ui/openSheet', id: `movement:${a.value}` });
+              }}
+            />
+          ))}
+        </Surface>
+      </SheetBody>
+    </Sheet>
+  );
+}
+
 /** The movement form (2.7's ورقة «سجّل حركة») — جولة المستخدم: the form now
  *  WORKS end to end. The batch-2 controls that own type/fund/date are still
  *  markers, so until they mount the sim offers TEMPORARY real controls
  *  (built SegmentedControl rows) under each marker — documented in
  *  REPORT-SIM as a temporary accommodation; the save stays disabled with its
- *  reason until the form is complete. */
-export function MovementSheet({ onDismiss }: { onDismiss: () => void }) {
+ *  reason until the form is complete. MC3: الأزرار السريعة و«عملية جديدة»
+ *  تفتحها بمفتاح العملية (preset) فيصير النوع وورد مانج جاهزين. */
+export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; preset?: { op: Movement['op']; type: 'in' | 'out' } }) {
   const dispatch = useSimDispatch();
   const [form, setForm] = useState<{
     type: MovementInput['type'] | undefined;
@@ -1016,7 +1046,7 @@ export function MovementSheet({ onDismiss }: { onDismiss: () => void }) {
     party: string;
     note: string;
     day: 'today' | 'yesterday';
-  }>({ type: undefined, fund: undefined, from: undefined, to: undefined, amount: '', party: '', note: '', day: 'today' });
+  }>({ type: preset?.type, fund: undefined, from: undefined, to: undefined, amount: '', party: '', note: '', day: 'today' });
   const amountOk = Number.parseFloat(form.amount) > 0;
   const transferReady = form.type !== 'transfer' || (form.from !== undefined && form.to !== undefined && form.from !== form.to);
   const sameFund = form.type === 'transfer' && form.from !== undefined && form.to !== undefined && form.from === form.to;
@@ -1133,6 +1163,7 @@ export function MovementSheet({ onDismiss }: { onDismiss: () => void }) {
             if (!complete || !form.type) return;
             const input: MovementInput = {
               type: form.type,
+              ...(preset ? { op: preset.op } : {}),
               fund: form.type === 'transfer' ? undefined : form.fund,
               from: form.type === 'transfer' ? form.from : undefined,
               to: form.type === 'transfer' ? form.to : undefined,
@@ -1490,7 +1521,25 @@ export function SharedSheets() {
   if (sheet === 'project-switcher') return <ProjectSheet onDismiss={close} />;
   if (sheet === 'source') return <SourceSheet onDismiss={close} />;
   if (sheet === 'needsYouAll') return <NeedsYouAllSheet onDismiss={close} />;
+  if (sheet === 'newOperation') return <NewOperationSheet onDismiss={close} />;
+  if (sheet === 'recon') {
+    // MC3 — زر «ابدأ المطابقة» من بطاقة الرصيد السالب: مسار المطابقة (P-50
+    // –P-53) كله يُركّب لاحقًا فمكانه ورقة موسومة، لا بدل مبتدع.
+    return (
+      <Sheet label="المطابقة" onDismiss={close}>
+        <SheetBody>
+          <LaterMark name="recon-flow" note="مسار المطابقة P-50–P-53 يُركّب لاحقًا" />
+        </SheetBody>
+      </Sheet>
+    );
+  }
   if (sheet === 'movement') return <MovementSheet onDismiss={close} />;
+  if (sheet.startsWith('movement:')) {
+    // MC3 — الأزرار السريعة و«عملية جديدة» تفتح ورقة الحركة بمفتاح العملية:
+    // النوع وورد مانج جاهزان، والمستخدم يكمل الصندوق والمبلغ والطرف.
+    const action = QUICK_ACTIONS.find((a) => a.value === sheet.slice('movement:'.length));
+    if (action) return <MovementSheet onDismiss={close} preset={{ op: action.op, type: action.type }} />;
+  }
   if (sheet === 'newOrder') return <NewOrderSheet onDismiss={close} />;
   if (sheet === 'newListing') return <NewListingSheet onDismiss={close} />;
   if (sheet === 'newDelivery') return <NewDeliverySheet onDismiss={close} />;

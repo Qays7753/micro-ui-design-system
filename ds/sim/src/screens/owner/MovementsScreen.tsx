@@ -4,7 +4,7 @@
  * fixed time sections with live sums, and every row at its MovementRow /
  * TransferRow place (batch-2, unbuilt — the internal marker).
  */
-import { BackIcon, FilterChips, IconButton, PageHeader, Section, SearchField } from '@micro/ds';
+import { BackIcon, Button, FilterChips, IconButton, PageHeader, Section, SearchField } from '@micro/ds';
 import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -61,6 +61,11 @@ export function MovementsScreen() {
           >
             <BackIcon size={24} />
           </IconButton>
+        }
+        trailing={
+          <Button size="sm" variant="primary" onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOperation' })}>
+            عملية جديدة
+          </Button>
         }
       />
       <div className="sim-screen__body">
