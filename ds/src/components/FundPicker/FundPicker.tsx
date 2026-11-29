@@ -210,6 +210,7 @@ function FundChip({
       aria-checked={selected}
       aria-label={name}
       disabled={disabled || fund.disabled}
+      data-ds-exempt=""
       {...pressProps}
     >
       <span className="mds-fund-chip-icon" aria-hidden="true">{fund.leading}</span>

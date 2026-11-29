@@ -934,11 +934,183 @@ export declare const arBase: {
     };
     readonly 'lab.h.fundPicker': {
         readonly kind: "title";
-        readonly text: "اختيار الصندوق في الحركة";
+        readonly text: "اختيار الصندوق";
     };
     readonly 'lab.fundPickerHint': {
         readonly kind: "help";
-        readonly text: "الشكل يتبع عدد الصناديق: صف، أو رقائق، أو حقل.";
+        readonly text: "الشكل يتبع عدد الصناديق.";
+    };
+    readonly 'fundLab.oneFund': {
+        readonly kind: "badge";
+        readonly text: "صندوق واحد";
+    };
+    readonly 'fundLab.chipsFund': {
+        readonly kind: "badge";
+        readonly text: "ثلاثة صناديق";
+    };
+    readonly 'fundLab.manyFunds': {
+        readonly kind: "badge";
+        readonly text: "خمسة صناديق";
+    };
+    readonly 'fundLab.transferPair': {
+        readonly kind: "badge";
+        readonly text: "زوج تحويل";
+    };
+    readonly 'photo.add': {
+        readonly kind: "button";
+        readonly text: "أضف صورة";
+    };
+    readonly 'photo.cover': {
+        readonly kind: "badge";
+        readonly text: "الغلاف";
+    };
+    readonly 'photo.makeCover': {
+        readonly kind: "button";
+        readonly text: "اجعلها الغلاف";
+    };
+    readonly 'photo.moveEarlier': {
+        readonly kind: "button";
+        readonly text: "قدّمها";
+    };
+    readonly 'photo.moveLater': {
+        readonly kind: "button";
+        readonly text: "أخّرها";
+    };
+    readonly 'photo.delete': {
+        readonly kind: "button";
+        readonly text: "احذف الصورة";
+    };
+    readonly 'photo.more': {
+        readonly kind: "button";
+        readonly text: "خيارات الصورة";
+    };
+    readonly 'photo.retry': {
+        readonly kind: "button";
+        readonly text: "أعد المحاولة";
+    };
+    readonly 'photo.needOne': {
+        readonly kind: "error";
+        readonly text: "أضف صورة واحدة على الأقل.";
+    };
+    readonly 'photo.tooBig': {
+        readonly kind: "error";
+        readonly text: "صورة أكبر من 5 ميغابايت لم تُضف.";
+    };
+    readonly 'photo.badType': {
+        readonly kind: "error";
+        readonly text: "صيغة غير مدعومة. اختر JPEG أو PNG أو WebP.";
+    };
+    readonly 'photo.tooMany': {
+        readonly kind: "error";
+        readonly text: "الحد 6 صور.";
+    };
+    readonly 'photo.srTile': {
+        readonly kind: "screen-reader";
+        readonly text: "صورة {index} من {total}";
+    };
+    readonly 'photo.srTileCover': {
+        readonly kind: "screen-reader";
+        readonly text: "صورة {index} من {total}، {cover}";
+    };
+    readonly 'photo.srUploading': {
+        readonly kind: "screen-reader";
+        readonly text: "تُرفع الصورة";
+    };
+    readonly 'photo.srFailed': {
+        readonly kind: "screen-reader";
+        readonly text: "لم تُرفع الصورة";
+    };
+    readonly 'photo.srTileFailed': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، لم تُرفع الصورة";
+    };
+    readonly 'photo.confirmTitle': {
+        readonly kind: "title";
+        readonly text: "حذف الصورة";
+    };
+    readonly 'photo.confirmCaption': {
+        readonly kind: "help";
+        readonly text: "لا يمكن التراجع عن الحذف.";
+    };
+    readonly 'title.photoUploader': {
+        readonly kind: "title";
+        readonly text: "رفع الصور";
+    };
+    readonly 'lab.h.photoUploader': {
+        readonly kind: "title";
+        readonly text: "صور العرض";
+    };
+    readonly 'lab.photoUploaderHint': {
+        readonly kind: "help";
+        readonly text: "أضف بلاطة، والقائمة من زر الخيارات.";
+    };
+    readonly 'voice.start': {
+        readonly kind: "button";
+        readonly text: "ابدأ التسجيل";
+    };
+    readonly 'voice.stop': {
+        readonly kind: "button";
+        readonly text: "أنهِ التسجيل";
+    };
+    readonly 'voice.send': {
+        readonly kind: "button";
+        readonly text: "أرسل";
+    };
+    readonly 'voice.review': {
+        readonly kind: "badge";
+        readonly text: "راجع النص";
+    };
+    readonly 'voice.recording': {
+        readonly kind: "badge";
+        readonly text: "يسجّل";
+    };
+    readonly 'voice.recordingWord': {
+        readonly kind: "badge";
+        readonly text: "يسجّل";
+    };
+    readonly 'voice.tenLeft': {
+        readonly kind: "help";
+        readonly text: "بقي 10 ثوانٍ";
+    };
+    readonly 'voice.endedAtMinute': {
+        readonly kind: "help";
+        readonly text: "انتهى التسجيل بعد دقيقة.";
+    };
+    readonly 'voice.heardNothing': {
+        readonly kind: "error";
+        readonly text: "لم يُسمع كلام. حاول مرة أخرى.";
+    };
+    readonly 'voice.permission': {
+        readonly kind: "error";
+        readonly text: "الميكروفون غير مسموح لـMicro. فعّله من إعدادات المتصفح.";
+    };
+    readonly 'voice.started': {
+        readonly kind: "screen-reader";
+        readonly text: "بدأ التسجيل";
+    };
+    readonly 'voice.ended': {
+        readonly kind: "screen-reader";
+        readonly text: "انتهى التسجيل. راجع النص قبل الإرسال.";
+    };
+    readonly 'title.voiceInput': {
+        readonly kind: "title";
+        readonly text: "الإدخال الصوتي";
+    };
+    readonly 'lab.h.voiceInput': {
+        readonly kind: "title";
+        readonly text: "تسجيل صوتي";
+    };
+    readonly 'lab.voiceInputHint': {
+        readonly kind: "help";
+        readonly text: "اضغط الميكروفون للتسجيل، ثم راجع النص.";
+    };
+    readonly 'fundLab.fromFund': {
+        readonly kind: "badge";
+        readonly text: "من الصندوق";
+    };
+    readonly 'fundLab.toFund': {
+        readonly kind: "badge";
+        readonly text: "إلى الصندوق";
     };
     readonly 'fundLab.oneFund': {
         readonly kind: "badge";

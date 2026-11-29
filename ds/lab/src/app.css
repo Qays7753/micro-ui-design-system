@@ -69,6 +69,15 @@
   padding-inline: var(--mds-layout-screen-margin-phone);
 }
 
+/* 4.17 — a lab garden stacks its fields with a real gap: the chips
+   row's internal 4px padding alone left a 4px touch gap to the garden's
+   button (m22). */
+.lab-garden {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
 /* 4.14 — the month grid strip runs FULL-BLEED (edge to edge, its own
    layout.month-grid-margin = 0): undo the lab's screen padding so the
    strip sits exactly as a phone screen places it. */

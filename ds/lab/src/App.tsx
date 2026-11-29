@@ -21,8 +21,8 @@ import { useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker } from '@micro/ds';
-import type { PeriodValue, MonthGridRange, PartyOption, FundOption } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput } from '@micro/ds';
+import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 /* Domains wing (plan B): one import, rendered as one block after the
    batch-1 sections (the sections join SECTIONS through domainSections). */
@@ -93,6 +93,8 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'date-picker', name: t('title.datePicker') },
   { id: 'party-picker', name: t('title.partyPicker') },
   { id: 'fund-picker', name: t('title.fundPicker') },
+  { id: 'photo-uploader', name: t('title.photoUploader') },
+  { id: 'voice-input', name: t('title.voiceInput') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -264,7 +266,25 @@ export function App() {
   ];
   const [movementFund, setMovementFund] = useState<string | undefined>(undefined);
   const [manyFund, setManyFund] = useState<string | undefined>('cash');
-  const [transferFrom, setTransferFrom] = useState<string | undefined>('cash');
+  const [transferFrom] = useState<string | undefined>('cash');
+  const [transferTo, setTransferTo] = useState<string | undefined>(undefined);
+  // 4.18 — PhotoUploader: §1.11-10's data (4 photos, the first the
+  // cover, one UPLOADING — the pulse with no buttons). The FAILED tile
+  // (with its retry) rides the tests only: its retry unmounts on its own
+  // press, so it never rests in the scan (the 4.11 lesson); the shots
+  // capture it through the failed-state fixture... at rest here it is
+  // idle, and the pulse keeps the fourth tile's own state demo.
+  const [photos, setPhotos] = useState<readonly PhotoItem[]>([
+    { value: 'p1', url: 'https://picsum.photos/seed/micro-1/300/300' },
+    { value: 'p2', url: 'https://picsum.photos/seed/micro-2/300/300' },
+    { value: 'p3', url: 'https://picsum.photos/seed/micro-3/300/300' },
+    { value: 'p4', url: 'https://picsum.photos/seed/micro-4/300/300', state: 'uploading' },
+  ]);
+  // 4.19 — VoiceInput: the garden rests with the mic ALONE (value
+  // undefined): a resting review area would unmount when the scan's mic
+  // press starts the recording (the 4.11 lesson); the review with
+  // §1.12-10's data «كم بعت اليوم؟» demos through the flow and the tests.
+  const [transcript, setTranscript] = useState<string | undefined>(undefined);
   const monthItems: Record<string, number> = {
     '23/11/2026': 1,
     '24/11/2026': 2,
@@ -2104,26 +2124,60 @@ export function App() {
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('fundLab.transferPair')}</span>
-            {/* the transfer pair: two pickers; the second disables the
-                from-fund (criterion 2 — «هذا صندوق المصدر»). */}
+            {/* the transfer pair: «من» rides the ONE-fund row (a real
+                transfer leaves the cash drawer) and «إلى» the chips with
+                the SOURCE fund disabled (criterion 2 — «هذا صندوق
+                المصدر»). The pair stays STATIC during the scan: a live
+                from-picker would move the disabled chip onto a chip the
+                press scan collected as enabled (an honest no-op press). */}
             <div className="lab-garden">
               <FundPicker
                 label={t('fundLab.fromFund')}
-                items={fundItems}
+                items={[fundItems[0]]}
                 value={transferFrom}
                 direction="out"
-                onChange={setTransferFrom}
               />
               <FundPicker
                 label={t('fundLab.toFund')}
                 items={fundItems.map((fund) => (
-                  fund.value === transferFrom ? { ...fund, disabled: true } : fund
+                  fund.value === 'cash' ? { ...fund, disabled: true } : fund
                 ))}
-                value={movementFund}
+                value={transferTo}
                 direction="in"
-                onChange={setMovementFund}
+                onChange={setTransferTo}
               />
             </div>
+          </div>
+        </section>
+
+        {/* ---- PhotoUploader (§1.11 + addendum §2.3): the display photos ---- */}
+        <section className="lab-section" id="photo-uploader">
+          <h2 className="lab-title">{t('lab.h.photoUploader')}<span className="lab-tech">{t('title.photoUploader')}</span></h2>
+          <p className="lab-note">{t('lab.photoUploaderHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.11-10's data: 4 photos (the cover first, one failed, one
+                uploading); the add tile opens the device picker; the more
+                menu carries the reorders and the delete's ConfirmSheet. */}
+            <PhotoUploader
+              label={t('lab.h.photoUploader')}
+              items={photos}
+              onChange={setPhotos}
+            />
+          </div>
+        </section>
+
+        {/* ---- VoiceInput (§1.12 + addendum §2.13): Ask's voice input ---- */}
+        <section className="lab-section" id="voice-input">
+          <h2 className="lab-title">{t('lab.h.voiceInput')}<span className="lab-tech">{t('title.voiceInput')}</span></h2>
+          <p className="lab-note">{t('lab.voiceInputHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            <VoiceInput
+              value={transcript}
+              onChange={setTranscript}
+              data-ds-check="voice-input"
+            />
           </div>
         </section>
 
