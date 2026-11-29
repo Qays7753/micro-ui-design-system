@@ -17,7 +17,11 @@
 }
 
 .mds-debt-summary-col {
-  flex: 1 1 0;
+  /* flex-basis auto (was 0 — VISUAL-REVIEW-B item 20): a zero basis kept
+     both cols at 50% even when the 200% zoom made their money wider than
+     the half, painting past the edge; with a content basis the
+     container's own flex-wrap stacks them when they stop fitting. */
+  flex: 1 1 auto;
   /* A number that cannot fit its 50% share forces the columns to wrap to
      rows (§2.5 ق1: no number ever clips) — fit-content floors the column
      so the wrap, never the clip, resolves the overflow. */

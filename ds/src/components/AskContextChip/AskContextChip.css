@@ -19,8 +19,7 @@
 
 .mds-ask-context-chip-text {
   color: var(--mds-color-text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-inline-size: 0;
+  /* VISUAL-REVIEW-B item 20: nowrap truncated 302px of the context at
+     the 200% zoom — the sentence wraps instead; at the default size it
+     still sits on one line. */
 }

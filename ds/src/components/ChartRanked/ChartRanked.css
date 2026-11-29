@@ -24,6 +24,11 @@
   justify-content: space-between;
   gap: var(--mds-space-8);
   min-inline-size: 0;
+  /* VISUAL-REVIEW-B item 20: at the 200% zoom the whole name + value no
+     longer fit one line — 8.3 ق1 forbids clipping the name, so the line
+     grows DOWNWARD: the value wraps under it (nothing wraps at the
+     default size where they always fit). */
+  flex-wrap: wrap;
 }
 
 .mds-chart-ranked-name {

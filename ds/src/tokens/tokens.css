@@ -216,7 +216,10 @@
   --mds-layout-scroll-peek-min: 24px;
   --mds-layout-scroll-end-padding: 16px;
   --mds-layout-photo-columns: 3px;
-  --mds-layout-timeline-hours: 48px;
+  /* 3rem (was 48px — VISUAL-REVIEW-B item 20): the gutter holds text
+     (the hour captions), so it scales with the root font — 48px at the
+     16px root, doubled at the 200% zoom. Same value at 100%. */
+  --mds-layout-timeline-hours: 3rem;
 
   /* Corner radii (BRIEF 5.4). */
   --mds-radius-2xs: 4px;

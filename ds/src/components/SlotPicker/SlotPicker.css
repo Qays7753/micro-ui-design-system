@@ -20,11 +20,21 @@
   color: var(--mds-color-text-primary);
 }
 
-/* The 3-column equal grid (§3.6 item 2): (288 − 16) ÷ 3 = 90 on 320;
-   two columns at 200% (the media query below). */
+/* The 3-column grid (§3.6 item 2): three equal tracks at the default
+   size — auto-fit on the chip content packs as many whole chips as fit,
+   so the grid keeps the spec's two-column shape at the 200% zoom (the
+   doubled chips leave room for exactly two tracks) and never clips at
+   any zoom. The old rem media query never fired: media-query rem units
+   resolve against the INITIAL root font (16px), not the runtime one the
+   lab's 200% key doubles — verified: 11.25rem stayed 180px while the
+   chips measured 138px wide in 96px tracks. */
 .mds-slot-picker-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* auto-fit on the chip content (was repeat(3, 1fr) — VISUAL-REVIEW-B
+     item 20): the fixed three tracks squeezed the 200% chips to 96px
+     while the buttons needed 138, painting outside; auto-fit sizes the
+     tracks to the widest chip and packs as many as fit (three at 100%). */
+  grid-template-columns: repeat(auto-fit, minmax(max-content, 1fr));
   gap: var(--mds-layout-chip-gap);
 }
 
@@ -70,14 +80,9 @@
   cursor: default;
 }
 
-/* 200% text (§3.6 item 6): two columns. rem-based media tracks the root
-   font the lab's 200% key doubles, so the doubled chips at a phone
-   viewport fall into this range and the grid drops to 2 columns. */
-@media (max-width: 11.25rem) {
-  .mds-slot-picker-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
+/* §3.6 item 6's two-column zoom shape is delivered by the auto-fit
+   tracks above (the media query this comment replaced never fired —
+   media-query rem reads the initial 16px root, not the runtime zoom). */
 
 @media (prefers-reduced-motion: reduce) {
   .mds-slot-picker-slot {

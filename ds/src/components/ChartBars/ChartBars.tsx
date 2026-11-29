@@ -48,6 +48,8 @@ export function ChartBars({
   const plot = useRef<HTMLDivElement>(null);
   const [scrub, setScrub] = useState<number | null>(null);
   const [labelMode, setLabelMode] = useState<'all' | 'ends'>('all');
+  // The 8.0 re-check, callable from the touch path too («والباقي عند اللمس»).
+  const recheckLabels = useRef<() => void>(() => {});
 
   const values = items.map((d) => d.value);
   const min = Math.min(0, ...values);
@@ -60,7 +62,10 @@ export function ChartBars({
   const anyIncomplete = items.some((d) => d.incomplete);
 
   // 3.12: a week label too long for its slot — only the FIRST and LAST
-  // labels stay; the rest arrive at the touch (the scrub badge).
+  // labels stay; the rest arrive at the touch (the scrub badge). The
+  // check re-runs on resize (VISUAL-REVIEW-B item 20): the mount-time
+  // check alone missed a root-font change applied after mount (the lab's
+  // 200% wave measured all seven labels still clipping).
   useLayoutEffect(() => {
     const el = plot.current;
     if (!el || items.length < 2) return;
@@ -68,12 +73,27 @@ export function ChartBars({
     if (slots.length < 3) return;
     const slot = slots[1];
     const text = slot.querySelector<HTMLElement>('.mds-chart-bars-label-text');
-    if (slot && text && text.scrollWidth > slot.clientWidth + 1) {
-      setLabelMode('ends');
-    }
+    const check = () => {
+      if (!slot || !text) return;
+      setLabelMode(text.scrollWidth > slot.clientWidth + 1 ? 'ends' : 'all');
+    };
+    recheckLabels.current = check;
+    check();
+    if (typeof ResizeObserver === 'undefined' || !slot || !text) return; // jsdom / detached
+    // Watch the TEXT box (its caption line height doubles with the root
+    // font) AND the document's inline style: a post-mount zoom leaves the
+    // plot's box unchanged, and the lab and the app both zoom by setting
+    // documentElement.style.fontSize — the mutation is the reliable
+    // trigger, the text box covers layout-driven reflows.
+    const ro = new ResizeObserver(check);
+    ro.observe(text);
+    const mo = new MutationObserver(check);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+    return () => { ro.disconnect(); mo.disconnect(); };
   }, [items]);
 
   const scrubFrom = (clientX: number) => {
+    recheckLabels.current();
     const el = plot.current;
     if (!el) return;
     const r = el.getBoundingClientRect();

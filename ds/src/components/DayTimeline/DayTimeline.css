@@ -159,7 +159,11 @@
 .mds-day-timeline-moment-chip {
   display: inline-flex;
   align-items: center;
-  height: var(--mds-size-chip);
+  /* VISUAL-REVIEW-B item 20: a fixed height with nowrap truncated the
+     moment sentence at the 200% zoom (67px measured); the chip grows to
+     its text (min-height) and wraps — the same one-line pill at the
+     default size. */
+  min-height: var(--mds-size-chip);
   padding-inline: var(--mds-space-8);
   border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-surface-well);
@@ -167,9 +171,6 @@
   font-size: var(--mds-type-label-size);
   line-height: var(--mds-type-label-line);
   color: var(--mds-color-text-primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   max-width: 100%;
 }
 
