@@ -67,10 +67,10 @@ function WeekStripGarden() {
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <WeekStrip items={WEEK} value={picked} today="2026-11-27" onChange={setPicked} />
+        <WeekStrip className="mds-week-strip--contained" items={WEEK} value={picked} today="2026-11-27" onChange={setPicked} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
-        <WeekStrip items={WEEK} state="loading" />
+        <WeekStrip className="mds-week-strip--contained" items={WEEK} state="loading" />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.selected')}: {picked}</span></div>
     </div>

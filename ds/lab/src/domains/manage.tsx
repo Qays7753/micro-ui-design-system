@@ -161,6 +161,7 @@ function ManageOptionsGarden() {
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">WeekStrip · header</span>
         <WeekStrip
+          className="mds-week-strip--contained"
           items={DAYS}
           value="2026-11-27"
           header={{

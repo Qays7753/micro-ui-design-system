@@ -105,6 +105,18 @@
   }
 }
 
+/* Contained (VISUAL-REVIEW-B item 10): an additive variant for framed
+   contexts — the lab catalog sections inset the strip 16px and the
+   full-bleed margins poked out of the section frame. The app default
+   stays full-bleed; contained spans its container, and the base
+   minmax(touch-min, 1fr) + overflow-x keeps the 48 floor (328: 7×48
+   = 336 > 328 scrolls by 8). */
+.mds-week-strip--contained {
+  inline-size: 100%;
+  margin-inline: 0;
+  max-inline-size: 100%;
+}
+
 /* MANAGE 3.9 (ن-خ25): the tracker header — a touch-min row on surface
    above the cells, inside the strip's own borders. */
 .mds-week-strip--manage {
