@@ -36,6 +36,7 @@ import { dateDisplay, time12 } from '../format';
 import { useSim, useSimDispatch } from '../state/store';
 import type { SimState } from '../state/types';
 import type { Screen } from '../state/types';
+import { useToastExit } from '../motion/toastMotion';
 import { TODAY_LINE } from '../texts';
 
 /** The internal marker at an unbuilt component's place (SA7's rule).
@@ -94,6 +95,14 @@ const ROLE_CAPTIONS: Record<string, string> = {
  * a built-in locked affordance is a library suggestion (ملاحظات للجولة
  * النهائية). */
 const LOCKED_HINT = 'هذا الدور يخدم مشروعًا واحدًا — التبديل من شاشة الأدوار';
+
+/** ح27 — تلميح المحتوى المقفول: يبقى حتى لمسته، والخروج بحركته (exit 120)
+ *  عبر طور الإغلاق ثم الإزالة — بلا مؤقت بقاء (ms=Infinity يلغي المؤقت). */
+function LockedHintToast() {
+  const t = useToastExit(Number.POSITIVE_INFINITY);
+  if (!t.visible) return null;
+  return <Toast label={LOCKED_HINT} onDismiss={t.dismiss} className={t.closing ? 'sim-toast--closing' : undefined} />;
+}
 
 /** The shared ContextBar (§5.1: المشترك لكل الأدوار). */
 export function ContextBarShell({ backTo }: { backTo?: string } = {}) {
@@ -161,7 +170,9 @@ export function ContextBarShell({ backTo }: { backTo?: string } = {}) {
         }
         caption={scrolled}
       />
-      {lockedHint ? <Toast label={LOCKED_HINT} onDismiss={() => setLockedHint(false)} /> : null}
+      {/* ح27 — تلميح المقفول: بلا مؤقّت بقاء (يُخفى باللمس)، والخروج
+          بحركته exit 120 عبر طور الإغلاق. */}
+      {lockedHint ? <LockedHintToast /> : null}
     </>
   );
 }

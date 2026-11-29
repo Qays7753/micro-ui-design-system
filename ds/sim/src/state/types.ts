@@ -51,6 +51,18 @@ export interface UiState {
   openListing: string | null;
   /** The open object/form sheet id, or null. */
   sheet: string | null;
+  /** M7/ح26 — الوصل المعلّق: الحفظ يسجّله، وLandedWatcher يفعّله لحظة
+   *  onClosed (ت11 الجديد: بعد onSaveShown ثم إغلاق الورقة). */
+  landPending: LandState | null;
+  /** M7/ح26 — الإضاءة النشطة على الصفوف (فريكونت افتراضيًا) — تُطفأ عند
+   *  onLandedEnd من LandedWatcher. */
+  land: LandState | null;
+}
+
+/** ح26 — صفوف تُضاء مرساةً واحدة بعد إغلاق ورقة الحفظ. */
+export interface LandState {
+  ids: string[];
+  kind: 'frequent' | 'rare';
 }
 
 /** One task's session record (§5.4.2: يُسجّل في الذاكرة: الزمن والضغطات والأخطاء). */
@@ -210,6 +222,8 @@ export type SimAction =
   | { type: 'ui/selectDate'; date: string | null }
   | { type: 'ui/openListing'; id: string | null }
   | { type: 'ui/openSheet'; id: string | null }
+  | { type: 'ui/land/activate' } // ح26: LandedWatcher يفعّل المعلّق عند onClosed
+  | { type: 'ui/land/end' } // ح26: onLandedEnd يطفئ الإضاءة
   | { type: 'task/start'; index: number }
   | { type: 'task/skip'; index: number }
   | { type: 'task/succeed'; index?: number }

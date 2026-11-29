@@ -38,6 +38,7 @@ import { FUNDS, PROJECTS, fundBalance } from '../data';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../state/types';
 import { LaterMark, moneyText, needsCard, todayNeedsYouList, whenLine } from './parts';
+import { SaveButton } from '../motion/saveButton';
 import { minutesSinceOpen } from '../clock';
 import { answerQuestion, askRoleOf, availableQuestions } from '../ask/ask';
 import type { AskResult } from '../ask/types';
@@ -186,10 +187,10 @@ export function AskSheet({ onDismiss }: { onDismiss: () => void }) {
                         />
                       </>
                     ) : null}
-                    <ActionBar
+                    <SaveButton
                       label="احفظ المسودة"
                       disabled={part.fund === null && draftFund === undefined}
-                      onPress={() => {
+                      save={() => {
                         const fund = part.fund === null ? draftFund : (FUNDS.find((f) => f.name === part.fund)?.id ?? undefined);
                         if (part.fund === null && !fund) return;
                         dispatch({
@@ -202,8 +203,8 @@ export function AskSheet({ onDismiss }: { onDismiss: () => void }) {
                             note: part.note,
                           },
                         });
-                        dispatch({ type: 'ui/openSheet', id: null });
                       }}
+                      onSaveShown={() => dispatch({ type: 'ui/openSheet', id: null })}
                     />
                   </Surface>
                 );
@@ -414,12 +415,10 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
           {isDraft ? (
             <>
               <p className="sim-form-help">مسودة لم تُحفظ — لا تدخل في أي رصيد.</p>
-              <ActionBar
+              <SaveButton
                 label="احفظ المسودة"
-                onPress={() => {
-                  dispatch({ type: 'draft/save' });
-                  dispatch({ type: 'ui/openSheet', id: null });
-                }}
+                save={() => dispatch({ type: 'draft/save' })}
+                onSaveShown={() => dispatch({ type: 'ui/openSheet', id: null })}
               />
               <div className="sim-sheet__gap" />
               <Button variant="text" onPress={() => { dispatch({ type: 'draft/discard' }); dispatch({ type: 'ui/openSheet', id: null }); }}>
@@ -649,14 +648,14 @@ export function EditListingSheet({ listingId, onDismiss }: { listingId: string; 
           <ObjectRow label="المنشور الآن" value={<span className="sim-money">{`${moneyText(listing.price ?? 0)} د`}</span>} />
         </Surface>
         <AmountField label="السعر الجديد" value={price} onChange={setPrice} caption="بالدينار" />
-        <ActionBar
+        <SaveButton
           label="أرسل التعديل"
           disabled={!ok}
-          onPress={() => {
+          save={() => {
             if (!ok) return;
             dispatch({ type: 'listing/edit', listingId: listing.id, price: fils });
-            dispatch({ type: 'ui/openSheet', id: null });
           }}
+          onSaveShown={() => dispatch({ type: 'ui/openSheet', id: null })}
         />
       </SheetBody>
     </Sheet>
@@ -694,14 +693,14 @@ export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss:
           label="الصندوق"
         />
         <SaveState saveState="draft" />
-        <ActionBar
+        <SaveButton
           label="احفظ الدفعة"
           disabled={!complete}
-          onPress={() => {
+          save={() => {
             if (!complete || !form.fund) return;
             dispatch({ type: 'debt/pay', debtId: debt.id, amount, fund: form.fund });
-            dispatch({ type: 'ui/openSheet', id: null });
           }}
+          onSaveShown={() => dispatch({ type: 'ui/openSheet', id: null })}
         />
       </SheetBody>
     </Sheet>
@@ -1036,10 +1035,10 @@ export function MovementSheet({ onDismiss }: { onDismiss: () => void }) {
                     : 'اختر الصندوق.'}
           </p>
         ) : null}
-        <ActionBar
+        <SaveButton
           label="احفظ الحركة"
           disabled={!complete}
-          onPress={() => {
+          save={() => {
             if (!complete || !form.type) return;
             const input: MovementInput = {
               type: form.type,
@@ -1052,8 +1051,8 @@ export function MovementSheet({ onDismiss }: { onDismiss: () => void }) {
               date: form.day === 'yesterday' ? '2026-11-26' : undefined,
             };
             dispatch({ type: 'movement/save', input });
-            dispatch({ type: 'ui/openSheet', id: null });
           }}
+          onSaveShown={() => dispatch({ type: 'ui/openSheet', id: null })}
         />
       </SheetBody>
     </Sheet>
@@ -1164,10 +1163,10 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
           <p className="sim-form-help">بلا سعر يُحفظ «مسودة» ويظهر في «يحتاجك» بخطوة أكمل السعر.</p>
         ) : null}
         <SaveState saveState="draft" />
-        <ActionBar
+        <SaveButton
           label="احفظ الطلب"
           disabled={blocked || timeInvalid}
-          onPress={() => {
+          save={() => {
             if (blocked || timeInvalid) return;
             const iso = DUE_DAYS.find((d) => d.value === form.dueDay)?.iso;
             if (!iso) return;
@@ -1181,8 +1180,8 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
               status: form.status,
             };
             dispatch({ type: 'order/save', input });
-            dispatch({ type: 'ui/openSheet', id: null });
           }}
+          onSaveShown={() => dispatch({ type: 'ui/openSheet', id: null })}
         />
       </SheetBody>
     </Sheet>

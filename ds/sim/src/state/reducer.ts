@@ -89,7 +89,19 @@ export function reducer(state: SimState, action: SimAction): SimState {
         note: input.note,
         saved: true,
       };
-      return { ...state, movements: [...state.movements, m] };
+      return {
+        ...state,
+        movements: [...state.movements, m],
+        // ح26/ت11: الوصل المعلّق — يفعّله LandedWatcher بعد إغلاق ورقة الحفظ.
+        // الصف الجديد + الصندوق (أو الجهتان في التحويل) هي ما أثّر عليه الحفظ.
+        ui: {
+          ...state.ui,
+          landPending: {
+            ids: [m.id, ...(m.type === 'transfer' ? [m.from!, m.to!] : [m.fund!])].filter((v): v is string => Boolean(v)),
+            kind: 'frequent',
+          },
+        },
+      };
     }
     case 'draft/save': {
       // Promoting the unsaved draft (س6: after saving the AskDraftCard the
@@ -97,7 +109,14 @@ export function reducer(state: SimState, action: SimAction): SimState {
       const draft = state.movements.find((m) => !m.saved);
       if (!draft) return state;
       const promoted: Movement = { ...draft, id: nextMovementId(state.movements), saved: true };
-      return { ...state, movements: [...state.movements.filter((m) => m.id !== draft.id), promoted] };
+      return {
+        ...state,
+        movements: [...state.movements.filter((m) => m.id !== draft.id), promoted],
+        ui: {
+          ...state.ui,
+          landPending: { ids: [promoted.id, promoted.fund].filter((v): v is string => Boolean(v)), kind: 'frequent' },
+        },
+      };
     }
     case 'draft/discard': {
       const draft = state.movements.find((m) => !m.saved);
@@ -181,6 +200,14 @@ export function reducer(state: SimState, action: SimAction): SimState {
               }
             : d,
         ),
+        // ح26/ت11: الدفعة تُضاء على صف الدين وصندوقها وحركتها بعد الإغلاق.
+        ui: {
+          ...state.ui,
+          landPending: {
+            ids: [debt.id, movement.id, action.fund].filter((v): v is string => Boolean(v)),
+            kind: 'frequent',
+          },
+        },
       };
     }
 
@@ -463,6 +490,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
       return { ...state, ui: { ...state.ui, openListing: action.id, sheet: null } };
     case 'ui/openSheet':
       return { ...state, ui: { ...state.ui, sheet: action.id } };
+
+    // ── ح26 «وصل هنا» — المعلّق يُفعّل عند onClosed ويُطفأ عند onLandedEnd ──
+    case 'ui/land/activate':
+      return { ...state, ui: { ...state.ui, land: state.ui.landPending, landPending: null } };
+    case 'ui/land/end':
+      return { ...state, ui: { ...state.ui, land: null } };
 
     // ── The 17 tasks (§5.4.2) ───────────────────────────────────────
     case 'task/start': {

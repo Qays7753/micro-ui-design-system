@@ -11,13 +11,30 @@
  * مفاتيح وهمي للخطاف.
  */
 
-import { useEffect, useMemo, useState } from 'react';
-import { AmountVisibilityProvider, ClearIcon, IconButton, Money, SegmentedControl, Sheet, Surface, Toggle } from '@micro/ds';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AmountVisibilityProvider,
+  ClearIcon,
+  IconButton,
+  Money,
+  NotificationsButton,
+  SaveState,
+  SegmentedControl,
+  Sheet,
+  Skeleton,
+  Surface,
+  Toast,
+  Toggle,
+} from '@micro/ds';
 import { setMotionPrefs, useMotionPrefs } from '../motionPrefs';
+import { landedTotalMs, useLandedTimer } from '../landed';
+import { SaveButton } from '../saveButton';
 import { SHEET_CLOSED_EVENT } from '../sheetMotionBridge';
+import { useSkeletonGate } from '../skeletonGate';
 import { setSimulatedReduced } from '../reducedSim';
 import { fakeViewportSource, useKeyboardOffset } from '../useKeyboardOffset';
 import { ValueSwap } from '../valueSwap';
+import { useToastExit } from '../toastMotion';
 import { MOTION } from '../tokens';
 import { useFrameStats } from '../useFrameStats';
 
@@ -31,6 +48,85 @@ function ms(n: number): string {
   return n === 0 ? '—' : `${Math.round(n)}ms`;
 }
 
+/* === عروض M7 — كل عرض مكوّن محلي صغير يشغّل الحركة بقيمها === */
+
+/** ح24/ح25 — «يُرسل…» ثم «حُفظ» و✓: حفظ وهمي بمدة قابلة للاختيار —
+ *  أقل من 300 لا يظهر «يُرسل…» أصلًا (انتقال مبكر)، وأكثر يظهره عند 300
+ *  (مهلة ح24 نفسها التي يستعملها الزر في ح40). */
+function SaveStateDemo({ delay }: { delay: number }) {
+  const [state, setState] = useState<'draft' | 'sending' | 'saved'>('draft');
+  const timer = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (timer.current !== null) window.clearTimeout(timer.current);
+    },
+    [],
+  );
+  const run = () => {
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    setState('sending');
+    timer.current = window.setTimeout(() => setState('saved'), delay);
+  };
+  return (
+    <span className="sim-motion-lab__save-demo" data-lab-save-state={state} data-lab-save-delay={delay}>
+      <SaveState saveState={state} />
+      <button type="button" className="sim-motion-lab__run" onClick={run}>
+        {delay === 0 ? 'احفظ — فوري' : `احفظ — ${delay}ms`}
+      </button>
+    </span>
+  );
+}
+
+/** ح27 — Toast بالدخول والخروج المقاسين: يظهر 3000 ثم يخرج 120 (أو
+ *  «إخفاء» يدويًا يبدأ الخروج نفسه). */
+function ToastDemo({ onGone }: { onGone: () => void }) {
+  const t = useToastExit();
+  useEffect(() => {
+    if (!t.visible) onGone();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [t.visible]);
+  if (!t.visible) return null;
+  return (
+    <span data-lab-toast={t.closing ? 'closing' : 'in'}>
+      <Toast
+        label="إشعار تجريبي — ح27"
+        onDismiss={t.dismiss}
+        className={t.closing ? 'sim-toast--closing' : undefined}
+      />
+    </span>
+  );
+}
+
+/** ح28 — بوابة الهيكل: بيانات بعد 200 (لا هيكل أبدًا) أو بعد 400 (هيكل
+ *  من 300 إلى 800 على الأقل) — الطور معروض بجانبها. */
+function SkeletonGateDemo({ delay }: { delay: number }) {
+  const [ready, setReady] = useState(false);
+  const [runId, setRunId] = useState(0);
+  const timer = useRef<number | null>(null);
+  useEffect(() => {
+    // الجولة تُشغَّل من الضغط (runId) — التأثير يجدول الوصول فقط.
+    if (runId === 0) return undefined;
+    timer.current = window.setTimeout(() => setReady(true), delay);
+    return () => {
+      if (timer.current !== null) window.clearTimeout(timer.current);
+    };
+  }, [runId, delay]);
+  const phase = useSkeletonGate(ready);
+  const run = () => {
+    setReady(false);
+    setRunId((v) => v + 1);
+  };
+  return (
+    <span className="sim-motion-lab__skeleton-demo" data-lab-skeleton={phase} data-lab-skeleton-delay={delay}>
+      {phase === 'skeleton' ? <Skeleton variant="body" /> : null}
+      {phase === 'content' ? <span className="sim-skeleton-to-content">المحتوى وصل ✓</span> : null}
+      <button type="button" className="sim-motion-lab__run" onClick={run}>
+        {delay === 200 ? 'بيانات بعد 200' : 'بيانات بعد 400'}
+      </button>
+    </span>
+  );
+}
+
 export function MotionLab() {
   const prefs = useMotionPrefs();
   const { stats, start } = useFrameStats();
@@ -41,6 +137,21 @@ export function MotionLab() {
   const [rowHidden, setRowHidden] = useState(false);
   const kbSource = useMemo(() => fakeViewportSource(), []);
   const kb = useKeyboardOffset(kbSource);
+
+  /* M7 — حالة العروض: وصل هنا (ح26)، وToast (ح27)، والحفظ داخل الزر (ح40). */
+  const [landedKind, setLandedKind] = useState<'frequent' | 'rare' | null>(null);
+  const [landedEnd, setLandedEnd] = useState('—');
+  useLandedTimer(
+    landedKind !== null,
+    landedKind ?? 'frequent',
+    () => {
+      setLandedEnd(`onLandedEnd عند ${ms(landedTotalMs(landedKind ?? 'frequent', false))} ✓`);
+      setLandedKind(null);
+    },
+  );
+  const [toastShown, setToastShown] = useState(false);
+  const [saveShown, setSaveShown] = useState('لم بعد');
+  const [saveDelay, setSaveDelay] = useState<'0' | '600'>('0');
 
   // ح06 — الإشارة الحقيقية: الجسر يطلق الحدث لحظة transitionend للوحة.
   useEffect(() => {
@@ -180,7 +291,143 @@ export function MotionLab() {
         </Surface>
 
         <Surface>
-          <div className="sim-motion-lab__row" data-lab-motion="value-swap">
+          <div className="sim-motion-lab__row" data-lab-motion="send-save">
+            <div className="sim-motion-lab__row-info">
+              <b>ح24 «يُرسل…» + ح25 «حُفظ» و✓</b>
+              <span className="sim-motion-lab__meta">
+                مهلة pending-delay {ms(MOTION['pending-delay'])}: أقل منها بلا «يُرسل…» أصلًا (انتقال مبكر)، وأكثر يظهرها عند 300 — والحفظ المتفائل مُلغى (§6.2-1)
+              </span>
+              <span className="sim-motion-lab__meta">✓ تُكشف check-draw {ms(MOTION['check-draw'])} — السائق يبقيها حتى أول تفاعل</span>
+              <SaveStateDemo delay={0} />
+              <SaveStateDemo delay={600} />
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="landed">
+            <div className="sim-motion-lab__row-info">
+              <b>ح26 «وصل هنا»</b>
+              <span className="sim-motion-lab__meta">
+                فريكونت ثبات {ms(MOTION.landed.frequent.hold)} + تلاشٍ {ms(MOTION.landed.frequent.fade)} · رير {ms(MOTION.landed.rare.hold)} + {ms(MOTION.landed.rare.fade)} — بلون brand-selected-pressed (تعارض 12)
+              </span>
+              <span className="sim-motion-lab__meta" data-lab-landed-end={landedEnd}>
+                {landedEnd} — تبدأ بعد onSaveShown ثم onClosed (ت11 الجديد)
+              </span>
+              <button
+                type="button"
+                className="sim-motion-lab__run"
+                data-lab-landed="frequent"
+                onClick={() => {
+                  setLandedEnd('…');
+                  setLandedKind('frequent');
+                }}
+              >
+                أضئ فريكونت
+              </button>
+              <button
+                type="button"
+                className="sim-motion-lab__run"
+                data-lab-landed="rare"
+                onClick={() => {
+                  setLandedEnd('…');
+                  setLandedKind('rare');
+                }}
+              >
+                أضئ رير
+              </button>
+            </div>
+            <div className="sim-motion-lab__row-end">
+              <div className="sim-motion-lab__landed-row" data-sim-landed={landedKind ?? 'none'}>
+                <span className={landedKind !== null ? 'mds-object-row mds-object-row--landed sim-motion-lab__fake-row' : 'mds-object-row sim-motion-lab__fake-row'}>
+                  صف تجريبي يُضاء
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="toast">
+            <div className="sim-motion-lab__row-info">
+              <b>ح27 Toast</b>
+              <span className="sim-motion-lab__meta">
+                دخول {ms(MOTION.toast.in)} ميكرو بانزياح {MOTION.toast.shift} وخروج {ms(MOTION.toast.out)} exit — البقاء {ms(MOTION.toast.ms)}؛ بعد الحفظ محذوف (§6.2-4)
+              </span>
+              <button
+                type="button"
+                className="sim-motion-lab__run"
+                data-lab-toast-run="yes"
+                onClick={() => setToastShown(true)}
+              >
+                أظهر
+              </button>
+              {toastShown ? <ToastDemo onGone={() => setToastShown(false)} /> : null}
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="skeleton-gate">
+            <div className="sim-motion-lab__row-info">
+              <b>ح28 التحميل</b>
+              <span className="sim-motion-lab__meta">
+                لا شيء قبل {ms(MOTION.skeleton['show-after'])} — بعده هيكل نبضه {ms(MOTION.skeleton.pulse)} يبقى {ms(MOTION.skeleton['min-visible'])} على الأقل، والمحتوى يحل محله {ms(MOTION.skeleton['to-content'])}
+              </span>
+              <SkeletonGateDemo delay={200} />
+              <SkeletonGateDemo delay={400} />
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="error-static">
+            <div className="sim-motion-lab__row-info">
+              <b>ح29 الخطأ</b>
+              <span className="sim-motion-lab__meta">بلا حركة: الحد والنص والأيقونة في الإطار نفسه (ق1: لا transition ولا animation)</span>
+              <p className="sim-form-help sim-form-help--error" data-lab-error-line="yes">
+                اكتب مبلغًا حتى 45 د.
+              </p>
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="unread-dot">
+            <div className="sim-motion-lab__row-info">
+              <b>ح31 نقاط غير المقروء</b>
+              <span className="sim-motion-lab__meta">opacity فقط في dot {ms(MOTION.dot)} ميكرو — بلا نبض ولا transform (ق1)</span>
+            </div>
+            <div className="sim-motion-lab__row-end">
+              <NotificationsButton value={3} label="الإشعارات، 3 غير مقروءة" onPress={() => undefined} />
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="save-button">
+            <div className="sim-motion-lab__row-info">
+              <b>ح40 الحفظ داخل الزر (§6.1 مانج)</b>
+              <span className="sim-motion-lab__meta">
+                مهلة {ms(MOTION['pending-delay'])} ثم تسمية↔دوّار، و✓ بقصّ {ms(MOTION['check-draw'])} وثبات save-hold {ms(MOTION['save-hold'])} فـonSaveShown عند 500 من saved — **بلا Toast ولا «حُفظ» ظاهر**
+              </span>
+              <span className="sim-motion-lab__meta" data-lab-save-shown={saveShown}>
+                onSaveShown: {saveShown}
+              </span>
+              <div className="sim-motion-lab__speed">
+                <SegmentedControl
+                  label="مدة الحفظ الوهمي"
+                  leading={[
+                    { value: '0', label: 'فوري' },
+                    { value: '600', label: '600' },
+                  ]}
+                  value={saveDelay}
+                  onChange={(v) => setSaveDelay(v as '0' | '600')}
+                />
+              </div>
+              <SaveButton
+                label="احفظ التجربة"
+                save={() =>
+                  saveDelay === '0'
+                    ? Promise.resolve()
+                    : new Promise<void>((resolve) => window.setTimeout(resolve, 600))
+                }
+                onSaveShown={() => setSaveShown('أُطلق بعد 500 من saved ✓')}
+              />
+            </div>
+          </div>
+        </Surface>
+
+      <Surface>
+        <div className="sim-motion-lab__row" data-lab-motion="value-swap">
             <div className="sim-motion-lab__row-info">
               <b>ح17 تبدّل الرقم</b>
               <span className="sim-motion-lab__meta">القديم ±6 بـ120 exit والجديد بـ200 ميكرو بعد 60، والإضاءة 800 — الزيادة تصعد والنقص ينزل</span>
@@ -230,7 +477,7 @@ export function MotionLab() {
         </Surface>
 
         <p className="sim-motion-lab__note">
-          باقي صفوف ح01–ح40 تُضاف مع وحداتها (M7 وما بعدها)، وفحص الرمز مع M10.
+          باقي صفوف ح13–ح16 وح38 (القوائم M8) و ح19–ح23 وح39 (البيانات M9) وح32–ح37 والرمز (M10) تُضاف مع وحداتها.
         </p>
       </div>
 

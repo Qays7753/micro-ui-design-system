@@ -835,3 +835,23 @@ button.sim-later--tap {
   text-align: center;
   box-shadow: var(--mds-elevation-float);
 }
+
+/* M7 — عروض المختبر: أزواج الحفظ (ح24/ح25)، وToast (ح27)، وبوابة الهيكل
+   (ح28)، وصف الإضاءة (ح26) — ترتيب عمودي بسيط داخل الصف. */
+.sim-motion-lab__save-demo,
+.sim-motion-lab__skeleton-demo {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-line-gap);
+  margin-block-start: var(--mds-layout-row-line-gap);
+}
+.sim-motion-lab__landed-row {
+  min-height: var(--mds-size-row-plain);
+}
+.sim-motion-lab__fake-row {
+  display: flex;
+  align-items: center;
+  min-height: var(--mds-size-row-plain);
+  padding: 0 var(--mds-layout-row-padding-inline);
+  border-radius: var(--mds-radius-sm);
+}

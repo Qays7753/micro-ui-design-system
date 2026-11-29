@@ -510,3 +510,196 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 [data-ds-motion-tier] .mds-money-visual {
   animation-duration: calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale));
 }
+
+/* === M7 — الحالات (ح24–ح29، ح31) والحفظ داخل الزر (ح40، §6.1 مانج) === */
+
+/* ح40 — الحفظ داخل الزر (تعارض 11): ActionBar للمكتبة بلا saveState —
+   غلاف SaveButton يركّبه ويدير الحالة بالصفات على .sim-save-bar.
+   التسمية تخرج/تعود بـopacity (تحتفظ بمساحتها فالعرض ثابت ±0.5)،
+   والدوّار يظهر بعد مهلة 300 من الزر نفسه (ح24 انتقلت مهلته إلى هنا)،
+   و✓ مطلقة فوق الزر تُكشف بالقصّ. عند النقل تدخل الحالة Button نفسه. */
+.sim-save-bar .mds-action-bar-primary {
+  position: relative;
+}
+
+.sim-save-bar .mds-action-bar-primary .mds-button-label {
+  transition: opacity calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+}
+
+/* sending بعد 300: التسمية opacity 1→0 (والدوّار يظهر بالشيم أدناه). */
+.sim-save-bar[data-sim-send-shown='true'] .mds-action-bar-primary .mds-button-label,
+.sim-save-bar[data-sim-save='saved'] .mds-action-bar-primary .mds-button-label {
+  opacity: 0;
+}
+
+/* saved: خروج ما ظهر (دوّار أو تسمية مبكرة) بـexit.xs 80. */
+.sim-save-bar[data-sim-save='saved'] .mds-action-bar-primary .mds-button-label {
+  transition-duration: calc(var(--ds-motion-exit-xs) * var(--ds-motion-scale));
+}
+
+.sim-save-bar[data-sim-save='saved'] .mds-button-spinner {
+  opacity: 0;
+  transition: opacity calc(var(--ds-motion-exit-xs) * var(--ds-motion-scale))
+    var(--ds-motion-ease-exit);
+}
+
+/* sending بعد 300: الدوّار يظهر بتلاشٍ duration.xs (ح40: كلاهما xs). */
+.sim-save-bar[data-sim-send-shown='true'] .mds-button-spinner {
+  animation: sim-fade-in calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+}
+
+/* failed: التسمية تعود فورًا بلا حركة (ح29 — لا انتقال على الخطأ). */
+.sim-save-bar[data-sim-save='failed'] .mds-action-bar-primary .mds-button-label {
+  opacity: 1;
+  transition: none;
+}
+
+@keyframes sim-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ✓ الحفظ: تُكشف من اليسار إلى اليمين (اتجاه الرسم، لا يُعكس — خريطة RTL)
+   في check-draw 300 بـease-out. تقليل الحركة: كاملة فورًا (§6.2-7). */
+.sim-save-check {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  clip-path: inset(0 100% 0 0);
+  color: var(--mds-color-on-anchor);
+}
+
+.sim-save-bar[data-sim-save='saved'] .sim-save-check {
+  animation: sim-save-draw calc(var(--ds-motion-check-draw) * var(--ds-motion-scale)) ease-out
+    forwards;
+}
+
+@keyframes sim-save-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+[data-ds-motion-reduced='true'] .sim-save-bar[data-sim-save='saved'] .sim-save-check {
+  animation: none;
+  clip-path: inset(0 0 0 0);
+}
+
+/* منطقة الإعلان المخفية لقارئ الشاشة (ق3 ح40 — «حُفظ» مرة واحدة بأدب). */
+.sim-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ح26 — شيم «وصل هنا»: المكتبة (1.7 ت12) تُضاء بـbrand-selected-bg وتلاشٍ
+   1200 واحد؛ الملحق: brand-selected-pressed بثبات ثم تلاشٍ — فريكونت
+   200+600 ورير 400+800 وتقليل الحركة 1000+150 (تعارض 12). حركتان
+   متتاليتان من الرموز بلا نسب خام. عند النقل تتحدث ObjectRow.css نفسها. */
+@keyframes sim-landed-hold {
+  from {
+    background-color: var(--mds-color-brand-selected-pressed);
+  }
+  to {
+    background-color: var(--mds-color-brand-selected-pressed);
+  }
+}
+
+@keyframes sim-landed-fade {
+  from {
+    background-color: var(--mds-color-brand-selected-pressed);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+[data-ds-motion-tier] .mds-object-row--landed {
+  animation: sim-landed-hold calc(var(--ds-motion-landed-frequent-hold) * var(--ds-motion-scale))
+      linear both,
+    sim-landed-fade calc(var(--ds-motion-landed-frequent-fade) * var(--ds-motion-scale))
+      ease-out calc(var(--ds-motion-landed-frequent-hold) * var(--ds-motion-scale)) both;
+}
+
+[data-ds-motion-tier][data-sim-landed='rare'] .mds-object-row--landed {
+  animation: sim-landed-hold calc(var(--ds-motion-landed-rare-hold) * var(--ds-motion-scale))
+      linear both,
+    sim-landed-fade calc(var(--ds-motion-landed-rare-fade) * var(--ds-motion-scale)) ease-out
+      calc(var(--ds-motion-landed-rare-hold) * var(--ds-motion-scale)) both;
+}
+
+[data-ds-motion-reduced='true'] .mds-object-row--landed {
+  animation: sim-landed-hold
+      calc(var(--ds-motion-landed-reduced-hold) * var(--ds-motion-scale)) linear both,
+    sim-landed-fade calc(var(--ds-motion-landed-reduced-fade) * var(--ds-motion-scale)) ease-out
+      calc(var(--ds-motion-landed-reduced-hold) * var(--ds-motion-scale)) both;
+}
+
+/* ح27 — Toast: الدخول opacity + translateY(16) في toast.in 200 ميكرو
+   (تعارض 13: المكتبة بلا حركة أصلًا)، والخروج بـtoast.out 120 exit عبر
+   صنف طور الإغلاق من useToastExit. تقليل الحركة: بلا انزياح. */
+[data-ds-motion-tier] .mds-toast {
+  animation: sim-toast-in calc(var(--ds-motion-toast-in) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+}
+
+@keyframes sim-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--ds-motion-toast-shift) * -1px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sim-toast--closing {
+  opacity: 0;
+  transition: opacity calc(var(--ds-motion-toast-out) * var(--ds-motion-scale))
+    var(--ds-motion-ease-exit);
+}
+
+[data-ds-motion-reduced='true'] .mds-toast {
+  animation-name: sim-fade-in;
+}
+
+/* ح31 — نقاط غير المقروء: الظهور والاختفاء opacity فقط في dot 120 ميكرو
+   بلا transform (شيم إن كانت النقطة بلا انتقال). عند النقل تدخل
+   NotificationsButton.css نفسها. */
+[data-ds-motion-tier] .mds-notifications-dot {
+  transition: opacity calc(var(--ds-motion-dot) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+}
+
+/* ح28 — بوابة الهيكل: الصنف التنازلي على الحاوي (المحتوى يحل محل الهيكل
+   بتلاشٍ to-content 200 ميكرو). */
+.sim-skeleton-to-content {
+  animation: sim-fade-in calc(var(--ds-motion-skeleton-to-content) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+}
+
+/* ح29 — الخطأ: بلا حركة إطلاقًا (الحد والنص والأيقونة في الإطار نفسه).
+   القاعدة صريحة على أسطر خطأ النماذج في المحاكاة؛ الاختبار الآلي يقيس
+   غياب transition. عند النقل: تأكيد في motion.css للمكتبة. */
+.sim-form-help--error,
+.sim-form-help--error * {
+  transition: none !important;
+  animation: none !important;
+}

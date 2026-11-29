@@ -88,6 +88,8 @@ describe('جولة المستخدم — Ask يجيب من البيانات ال�
     expect(screen.getByText(/هذه مسودة/)).toBeTruthy();
     expect(screen.getByText(/خارج · طباعة/)).toBeTruthy();
     await press(screen.getByText('احفظ المسودة'));
+    // ح40: ✓ 300 + ثبات 200 فـonSaveShown يغلق الورقة، ثم حركة الإغلاق.
+    await vi.advanceTimersByTimeAsync(1200);
     // الورقة أُغلقت والحركة دخلت البيانات (رصيد الدرج 271.250 − 7 = 264.250)
     expect(document.querySelector('.mds-sheet')).toBeNull();
   });

@@ -4,7 +4,7 @@
  * migration steps exist in part A), and «ابدأ من جديد» clears the storage.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { initialState } from './initial';
+import { initialState, initialTasks, initialUi } from './initial';
 import { reducer } from './reducer';
 import { DATA_VERSION, loadState, resetStorage, saveState, storedVersions } from './storage';
 import type { SimAction } from './types';
@@ -39,8 +39,9 @@ describe('SA3 · storage: what the experimenter records is saved on the device',
     const loaded = loadState();
     expect(loaded).not.toBeNull();
     // The recorded data returns; the ROLE resets — the role screen opens at
-    // every app open (§5.8). ui and tasks are ephemeral too.
-    expect(loaded).toEqual({ ...recorded, role: null, buyer: false });
+    // every app open (§5.8). ui and tasks are ephemeral too — والحالة
+    // المعلّقة للوصل (M7/ح26) تجريبية لا تُخزَّن.
+    expect(loaded).toEqual({ ...recorded, role: null, buyer: false, ui: initialUi(), tasks: initialTasks() });
     expect(loaded!.amountsHidden).toBe(true);
     expect(loaded!.toggles.offline).toBe(true);
     expect(loaded!.tabOrder).toBe('a');

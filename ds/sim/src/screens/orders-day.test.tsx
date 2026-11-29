@@ -88,6 +88,11 @@ describe('جولة المستخدم — الطلبات تعمل من أولها 
     expect(saveBtn.hasAttribute('disabled')).toBe(false);
     expect(screen.getByText(/بلا سعر يُحفظ «مسودة»/)).toBeTruthy();
     await press(saveBtn);
+    // ح40: ✓ 300 + ثبات 200 فـonSaveShown يغلق الورقة، ثم حركة الإغلاق —
+    // مؤقتات حقيقية في هذا الملف فالانتظار الحقيقي 1300.
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 1300));
+    });
     // الحفظ تم: ورقة «طلب جديد» أُغلقت (المسودة رابعة في ترتيب «يحتاجك» فتظهر عبر «الكل» لا هنا)
     expect(document.querySelector('.mds-sheet')).toBeNull();
   });

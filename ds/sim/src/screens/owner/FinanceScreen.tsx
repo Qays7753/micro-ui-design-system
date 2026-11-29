@@ -44,6 +44,9 @@ export function FinanceScreen() {
   // ح04 — الصف المفتوح يبقى معلّمًا حتى onClosed ثم يتلاشى 600 ميكرو.
   const openedMark = useOpenedMark(state.ui.sheet);
 
+  // ح26 — صفوف «وصل هنا»: الإضاءة النشطة بعد onClosed (يراقبها LandedWatcher).
+  const landedIds = state.ui.land?.ids ?? [];
+
   // The hero's live numbers (§5.1 HeroSurface المالية) — the project's own.
   const total = totalBalance(view.movements);
   const savedCount = view.movements.filter((m) => m.saved).length;
@@ -135,6 +138,7 @@ export function FinanceScreen() {
                 }
                 leading={<EntityMark value={d.party} />}
                 trailing={<LaterChip name="DebtCard" />}
+                landed={landedIds.includes(d.id)}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
               />
             ))}
@@ -155,6 +159,7 @@ export function FinanceScreen() {
               }
               leading={<EntityMark value={fund.name} />}
               trailing={<LaterChip name="FundCard" />}
+              landed={landedIds.includes(fund.id)}
               {...openedMark(`object:${fund.id}`)}
               onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${fund.id}` })}
             />
@@ -174,6 +179,7 @@ export function FinanceScreen() {
               caption={`${m.id} · ${whenLine(m.date, m.time)}`}
               value={<Money value={moneyText(m.amount)} flow={m.type} />}
               trailing={<LaterChip name={m.type === 'transfer' ? 'TransferRow' : 'MovementRow'} />}
+              landed={landedIds.includes(m.id)}
               {...openedMark(`object:${m.id}`)}
               onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
             />
@@ -194,6 +200,7 @@ export function FinanceScreen() {
               value={<Money value={moneyText(d.remaining)} />}
               leading={<EntityMark value={d.party} />}
               trailing={<LaterChip name="DebtCard" />}
+              landed={landedIds.includes(d.id)}
               onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
             />
           ))}

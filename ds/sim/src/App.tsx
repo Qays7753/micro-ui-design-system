@@ -11,7 +11,6 @@
  */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AmountVisibilityProvider, Toast } from '@micro/ds';
-import { Splash } from './splash/Splash';
 import { SimBar } from './shell/SimBar';
 import { SimPanel } from './shell/SimPanel';
 import { RoleScreen } from './shell/RoleScreen';
@@ -23,11 +22,14 @@ import { SharedSheets } from './screens/Sheets';
 import { TASKS } from './tasks/tasks';
 import { installGhostClickGuard } from './shell/ghostClickGuard';
 import { installSheetMotionBridge } from './motion/sheetMotionBridge';
+import { LandedWatcher } from './motion/LandedWatcher';
+import { useToastExit } from './motion/toastMotion';
 import { ScreenPresence } from './motion/screenPresence';
 import { MotionProvider } from './motion/MotionProvider';
 import { MotionLab } from './motion/lab/MotionLab';
 import { readSavedLight, saveTierLight, setMotionPrefs, useMotionPrefs } from './motion/motionPrefs';
 import { installReducedSim } from './motion/reducedSim';
+import { Splash } from './splash/Splash';
 
 // «تقليل الحركة» المحاكى يعاد توجيه استعلامه قبل أول رسم (main.tsx يستدعيها
 // أيضًا — الاستدعاء هنا ضمانة للمسارات البديلة كالاختبارات).
@@ -43,6 +45,9 @@ function Shell() {
   const [tasksOpen, setTasksOpen] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+
+  // ح27 — Toast بحركته: الدخول بشيم motion.css، والبقاء 3000، والخروج
+  // 120 عبر طور الإغلاق من useToastExit ثم الإزالة (وفتح ورقة المهام).
 
   // §5.6: the font scale rides the root font-size (every type is rem).
   useEffect(() => {
@@ -69,22 +74,14 @@ function Shell() {
 
   // «بدّل إلى المالك» moves ر4.4 forward without data changes — the owner
   // sees the issue proposal card on his screen (SA7's اليوم screen).
-  const toastTimer = useRef<number | null>(null);
+  // §5.4.2: after the toast ends (ح27: الدخول 200 والخروج 120 — أُنجزت
+  // المهمة ليست Toast حفظ — الحفظ بلا Toast §6.2-4)، ورقة المهام تفتح
+  // بالمهمة التالية.
   const tasksCurrent = state.tasks.current;
-  useEffect(() => {
-    if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
-    if (toast !== null) {
-      toastTimer.current = window.setTimeout(() => {
-        setToast(null);
-        // §5.4.2: after the toast ends, the tasks sheet opens with the next
-        // task as «الحالية».
-        if (tasksCurrent !== null) setTasksOpen(true);
-      }, 3000);
-    }
-    return () => {
-      if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
-    };
-  }, [toast, tasksCurrent]);
+  const toastGone = useCallback(() => {
+    setToast(null);
+    if (tasksCurrent !== null) setTasksOpen(true);
+  }, [tasksCurrent]);
 
   const openPanel = useCallback(() => setPanelOpen(true), []);
   const openTasks = useCallback(() => setTasksOpen(true), []);
@@ -117,13 +114,30 @@ function Shell() {
         </main>
       </div>
       <SharedSheets />
+      {/* ح26 — مراقب الوصل: يفعّل الإضاءة عند onClosed ويطفئها عند onLandedEnd. */}
+      <LandedWatcher />
       {tasksOpen ? <TasksSheet onDismiss={closeTasks} /> : null}
       {panelOpen ? (
         <SimPanel onDismiss={closePanel} onOpenTasks={openTasks} onOpenLab={openLab} />
       ) : null}
-      {toast !== null ? <Toast label={toast} onDismiss={() => setToast(null)} /> : null}
+      {toast !== null ? <TaskToast label={toast} onGone={toastGone} /> : null}
     </AmountVisibilityProvider>
   );
+}
+
+/** ح27 — غلاف Toast للمهام: البقاء 3000 ثم طور الإغلاق (الخروج 120) ثم
+ *  الإزالة — onGone يُطلق بعد اكتمال الخروج. */
+function TaskToast({ label, onGone }: { label: string; onGone: () => void }) {
+  const t = useToastExit();
+  const goneRef = useRef(onGone);
+  useEffect(() => {
+    goneRef.current = onGone;
+  }, [onGone]);
+  useEffect(() => {
+    if (!t.visible) goneRef.current();
+  }, [t.visible]);
+  if (!t.visible) return null;
+  return <Toast label={label} className={t.closing ? 'sim-toast--closing' : undefined} />;
 }
 
 /**
