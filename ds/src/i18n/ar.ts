@@ -602,6 +602,7 @@ export const arBase = {
   'lab.variant.navigate': { kind: 'badge', text: 'تنقل' },
   'lab.variant.code': { kind: 'badge', text: 'رمز' },
   'lab.variant.owner': { kind: 'badge', text: 'مالك' },
+  'state.short': { kind: 'badge', text: 'قصيرة' },
   'state.disabled': { kind: 'badge', text: 'معطّل' },
   'state.longest': { kind: 'badge', text: 'أطول قيمة' },
   'state.sizes': { kind: 'badge', text: 'المقاسات' },

@@ -25,9 +25,18 @@ const SOURCE = {
 };
 
 function AskContextChipGarden() {
+  // VISUAL-REVIEW-B item 9: a context chip is a pill — it hugs its
+  // content. The full-width row stretched it to 328px of mostly empty
+  // bar; a plain lab-row (align-items: center) lets it take its content
+  // width like it does in the app's panel header.
   return (
-    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-      <AskContextChip label="المالية · ورشة الياسمين للخياطة · مالك" />
+    <div>
+      <div className="lab-row"><span className="lab-label">{t('state.normal')}</span>
+        <AskContextChip label="المالية · ورشة الياسمين للخياطة · مالك" />
+      </div>
+      <div className="lab-row"><span className="lab-label">{t('state.short')}</span>
+        <AskContextChip label="المالية" />
+      </div>
     </div>
   );
 }
