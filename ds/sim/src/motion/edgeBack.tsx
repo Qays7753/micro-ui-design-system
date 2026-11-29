@@ -7,7 +7,7 @@
  * الغلاف يصير مثال ds/USAGE.md (ت6) للمضيف الذي يملك شاشة سابقة مثبتة.
  */
 
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ScreenRouter } from '../screens/ScreenRouter';
 import { useSim, useSimDispatch } from '../state/store';
 import { PinnedScreenContext } from './screenPresence';
@@ -18,7 +18,15 @@ export function SimEdgeBack({ children }: { children: ReactNode }) {
   const { ui } = useSim();
   const dispatch = useSimDispatch();
   const motion = useMotionPrefs();
-  const enabled = ui.prevScreen !== null;
+  // ت6 — useEdgeBack مفعّل فقط حين display-mode: standalone على iOS؛
+  // على أندرويد رجوع النظام وحده (جسر التاريخ يغلق عبر popstate).
+  const [standalone] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      (window.matchMedia('(display-mode: standalone)').matches ||
+        (window.navigator as { standalone?: boolean }).standalone === true),
+  );
+  const enabled = standalone && ui.prevScreen !== null;
   const { currentRef, previousRef, active } = useEdgeBack({
     enabled,
     onBack: () => dispatch({ type: 'ui/back' }),

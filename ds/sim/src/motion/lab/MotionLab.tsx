@@ -584,13 +584,15 @@ function FocusNextDemo() {
   const [items, setItems] = useState([{ id: 'w1' }, { id: 'w2' }, { id: 'w3' }]);
   const listRef = useRef<HTMLDivElement | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
-  const [leaveEnded, setLeaveEnded] = useState<string | null>(null);
-  const { held, presenceOf, onPresenceEnd } = usePresence(items, { onLeaveEnd: setLeaveEnded });
+  const [leaveEnded, setLeaveEnded] = useState<{ id: string; index: number } | null>(null);
+  const { held, presenceOf, onPresenceEnd } = usePresence(items, {
+    onLeaveEnd: (id, index) => setLeaveEnded({ id, index }),
+  });
   // وصول المرجع داخل تأثير فقط (react-hooks) — المؤشر بعد التركيز.
   useEffect(() => {
     if (!leaveEnded) return undefined;
     const t = window.setTimeout(() => {
-      focusNextInList(listRef.current, leaveEnded);
+      focusNextInList(listRef.current, leaveEnded.id, 'data-flip-key', leaveEnded.index);
       setFocused(document.activeElement?.getAttribute('data-lab-focus-row') ?? null);
       setLeaveEnded(null);
     }, 0);

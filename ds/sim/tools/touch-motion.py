@@ -91,6 +91,19 @@ def main():
         browser = bt.launch(**({"args": ["--force-device-scale-factor=3"]} if engine == "chromium" else {}))
         ctx = browser.new_context(viewport=VIEW, has_touch=True, is_mobile=True,
                                   device_scale_factor=3, locale="ar")
+        # ت6 — الجلسة الأساسية تحاكي الـPWA المثبّت (display-mode: standalone
+        # على iOS) — كي يعمل ح09/ح08 على الحافة كما على هاتف المالك، وت6-ب
+        # (سياق ثانٍ أسفله) يفحص البوابة معطلةً في متصفح عادي.
+        ctx.add_init_script("""(() => {
+          const orig = window.matchMedia && window.matchMedia.bind(window);
+          if (!orig) return;
+          window.matchMedia = (q) => q === '(display-mode: standalone)'
+            ? { matches: true, media: q, onchange: null,
+                addEventListener() {}, removeEventListener() {},
+                addListener() {}, removeListener() {}, dispatchEvent() { return false; } }
+            : orig(q);
+          try { Object.defineProperty(window.navigator, 'standalone', { get: () => true, configurable: true }); } catch {}
+        })()""")
         page = ctx.new_page()
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
@@ -609,14 +622,26 @@ def main():
         results.append(check(page, page.evaluate("Boolean(document.querySelector('.mds-sheet')?.textContent.includes('حذف من المتتبّع؟'))"),
                              "ح38: زر المكشوف يفتح تأكيد «حذف من المتتبّع؟»"))
         confirm_btn = page.locator('.mds-sheet button:has-text("احذف من المتتبّع")').first
+        # قياس التلفح من animationstart (قبل النقر) — الصف يسقط عند
+        # animationend الآن (المسار الحقيقي لـonPresenceEnd الذي بُني لت20)،
+        # فالعينة بعد النقر لا تجده بعد 120ms.
+        page.evaluate("""(() => {
+          window.__m8leave = [];
+          document.addEventListener('animationstart', (e) => {
+            if (e.animationName !== 'ds-presence-leave') return;
+            window.__m8leave.push(Math.round(parseFloat(getComputedStyle(e.target).animationDuration)));
+          }, true);
+        })()""")
         confirm_btn.tap(timeout=5000)
-        time.sleep(0.3)
-        leave = page.evaluate("""(() => {
+        time.sleep(0.08)
+        live_leave = page.evaluate("""(() => {
           const el = document.querySelector('[data-sim-presence="leaving"]');
           if (!el) return null;
           const v = getComputedStyle(el).animationDuration;
           return Math.round(v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000);
         })()""")
+        time.sleep(0.5)
+        leave = page.evaluate("window.__m8leave.find((v) => v > 0) ?? null") or live_leave
         results.append(check(page, leave is not None and abs(leave - MOTION_PRESENCE_LEAVE_MS) <= 16,
                              "ح15: المحذوف يُلفح presence.leave 120 exit", str(leave)))
         time.sleep(0.8)
@@ -1086,7 +1111,7 @@ def main():
         results.append(check(page, l0 is not None and 31 <= l0["ty"] <= 33,
                              "ح36 ق2: level=1 يعطي إزاحة 32 ±1 بعد التنعيم", json.dumps(l0, ensure_ascii=False)))
         press('[data-lab-motion="symbol"] [data-lab-listen-down="yes"]', "ح36: صمت")
-        time.sleep(0.4)
+        time.sleep(1.2)
         l1 = page.evaluate("""(() => {
           const svg = document.querySelector('[data-sim-symbol-motion="listen"]');
           if (!svg) return null;
@@ -1132,6 +1157,254 @@ def main():
         time.sleep(0.4)
         page.evaluate("(() => { const b = document.querySelector('.mds-sheet-close button'); if (b) b.click(); })()")
         time.sleep(0.5)
+
+        # ── M11 — دليل التطبيق المضيف (القسم 9): ت4/ت19/ت9/ت16/ت17/ت18/
+        #    ت20/ت6/ت7/ت5 — جلسة نظيفة أخيرة ليعمل علم first-launch ──
+        page.evaluate("() => window.localStorage.clear()")
+        page.evaluate("() => window.sessionStorage.clear()")
+        page.reload(wait_until="networkidle")
+        page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+
+        # ت19 — رمز الترحيب يجمع ح34، وت4 — لا طبقة وصول على شاشة الأدوار
+        results.append(check(page, page.evaluate("Boolean(document.querySelector('[data-sim-role-screen] [data-sim-symbol-motion=\"assemble\"]'))"),
+                             "ت19: رمز الترحيب بحركة التجمّع ح34"))
+        results.append(check(page, not page.evaluate("Boolean(document.querySelector('[data-sim-arrival]'))"),
+                             "ت4: شاشة الأدوار بلا طبقة وصول"))
+
+        # دخول المالك — أول شاشة بـAskButton: طبقة الوصول first-launch (ح32)
+        page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+        page.wait_for_selector(".mds-context-bar", timeout=6000)
+        time.sleep(0.2)
+        kind1 = page.evaluate("document.querySelector('[data-sim-arrival]')?.getAttribute('data-sim-arrival') ?? null")
+        results.append(check(page, kind1 == "first-launch",
+                             "ت4/ح32: الطبقة first-launch على أول شاشة بـAskButton", str(kind1)))
+        time.sleep(1.2)
+        results.append(check(page, not page.evaluate("Boolean(document.querySelector('[data-sim-arrival]'))"),
+                             "ح32: الطبقة تُحذف عند onArrivalEnd (الإجمالي ~1000)"))
+        # العودة من الخلفية (visibilitychange) لا تُركّب شيئًا — ت4
+        page.evaluate("""(() => {
+          Object.defineProperty(document, 'visibilityState', { get: () => 'hidden', configurable: true });
+          document.dispatchEvent(new Event('visibilitychange'));
+          Object.defineProperty(document, 'visibilityState', { get: () => 'visible', configurable: true });
+          document.dispatchEvent(new Event('visibilitychange'));
+        })()""")
+        time.sleep(0.3)
+        results.append(check(page, not page.evaluate("Boolean(document.querySelector('[data-sim-arrival]'))"),
+                             "ت4: العودة من الخلفية/bfcache لا تُركّب الطبقة"))
+
+        # handoff (ح33): تحميل بارد بعده — الدور لا يُحفظ (المخزن يسقطه
+        # عمدًا) فنعود عبر شاشة الأدوار (بلا طبقة — ت4) ثم يدخل المالك
+        # فتُركّب الطبقة بحمولتها handoff.
+        page.reload(wait_until="networkidle")
+        page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+        time.sleep(0.25)
+        results.append(check(page, not page.evaluate("Boolean(document.querySelector('[data-sim-arrival]'))"),
+                             "ت4: التحميل البارد يبدأ من شاشة الأدوار بلا طبقة"))
+        page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+        page.wait_for_selector(".mds-context-bar", timeout=8000)
+        time.sleep(0.25)
+        kind2 = page.evaluate("document.querySelector('[data-sim-arrival]')?.getAttribute('data-sim-arrival') ?? null")
+        results.append(check(page, kind2 == "handoff", "ت4/ح33: التحميل البارد بعده handoff", str(kind2)))
+        time.sleep(0.6)
+
+        # ت7 — الارتداد: html/body بلا overscroll
+        ob = page.evaluate("getComputedStyle(document.documentElement).overscrollBehavior + '/' + getComputedStyle(document.body).overscrollBehavior")
+        results.append(check(page, ob == "none/none", "ت7: html/body overscroll-behavior none", ob))
+
+        # ت5 — شاشات البدء الثابتة والmanifest: الروابط والألوان (SA0)
+        startup = page.evaluate("document.querySelectorAll('link[rel=\"apple-touch-startup-image\"]').length")
+        manifest = page.evaluate("""async () => {
+          const link = document.querySelector('link[rel="manifest"]');
+          if (!link) return null;
+          const r = await fetch(link.href);
+          if (!r.ok) return null;
+          const m = await r.json();
+          return { bg: m.background_color, theme: m.theme_color, display: m.display };
+        }""")
+        results.append(check(page, startup >= 8 and manifest is not None and manifest.get("bg") == "#E8ECEF" and manifest.get("theme") == "#E8ECEF" and manifest.get("display") == "standalone",
+                             "ت5: شاشات بدء ثابتة + manifest #E8ECEF وstandalone",
+                             f"links={startup} manifest={json.dumps(manifest, ensure_ascii=False)}"))
+
+        # ت9 — استعادة الموضع: المالية تنزل 260 ثم تبويب وعودة فيُستعاد قبل الرسم
+        press('.mds-tab-bar button:has-text("المالية")', "المالية (ت9)")
+        time.sleep(0.6)
+        page.evaluate("window.scrollTo(0, 260)")
+        time.sleep(0.35)
+        sc_before = page.evaluate("window.scrollY")
+        press('.mds-tab-bar button:has-text("الطلبات")', "تبويب الطلبات (ت9)")
+        time.sleep(0.6)
+        press('.mds-tab-bar button:has-text("المالية")', "عودة المالية (ت9)")
+        time.sleep(0.6)
+        sc_after = page.evaluate("window.scrollY")
+        results.append(check(page, sc_before > 100 and abs(sc_after - sc_before) <= 8,
+                             "ت9: الموضع يعاد قبل الرسم عند العودة", f"{sc_before} → {sc_after}"))
+        page.evaluate("window.scrollTo(0, 0)")
+        time.sleep(0.2)
+
+        # ت18 — شارة العرض الحية على بطاقة التوصيل: المكان موجود وطور plenty بلا شارة ولا عدّاد
+        press('.mds-tab-bar button:has-text("التوصيل")', "التوصيل (ت18)")
+        time.sleep(0.6)
+        results.append(check(page, page.evaluate("Boolean(document.querySelector('[data-sim-screen-body=\"delivery\"] .sim-card-expiry [data-sim-later=\"DeliveryRequestCard\"]'))"),
+                             "ت18: بطاقة العرض تحمل مكان الشارة الحية"))
+        results.append(check(page, not page.evaluate("Boolean(document.querySelector('[data-sim-screen-body=\"delivery\"] [data-sim-expiry]'))"),
+                             "ح23: الطور plenty بلا شارة — ولا عدّاد دقائق"))
+
+        # ت17 — الطلب يعبر إغلاق اللوحة: اسأل ثم أغلق فورًا
+        ask_btn = page.locator('[aria-label="Ask Micro"]').first
+        ask_btn.scroll_into_view_if_needed()
+        ask_btn.tap()
+        page.wait_for_selector('.mds-sheet input', timeout=5000)
+        page.fill('.mds-sheet input[placeholder*="مثال"]', 'كم دخل هذا الأسبوع؟')
+        press('.mds-sheet button:has-text("اسأل")', "اسأل (ت17)")
+        time.sleep(0.25)
+        results.append(check(page, page.evaluate("Boolean(document.querySelector('[data-sim-ask-state=\"loading\"]'))"),
+                             "ت17: AskThinking بحالة loading وتسمية خطوة حقيقية"))
+        # إغلاق اللوحة فورًا بنقرة الستار الحقيقية — الطلب ما زال جاريًا
+        sheet_top = page.evaluate("(() => { const p = document.querySelector('.mds-sheet-panel'); return Math.max(12, Math.round(p.getBoundingClientRect().top) - 40); })()")
+        page.touchscreen.tap(195, sheet_top)
+        time.sleep(0.3)
+        results.append(check(page, page.evaluate("Boolean(document.querySelector('[data-sim-ask-loading]'))"),
+                             "ت17: زر Ask يواصل إظهار التفكير بعد إغلاق اللوحة (الجسر)"))
+        time.sleep(1.15)
+        results.append(check(page, not page.evaluate("Boolean(document.querySelector('[data-sim-ask-loading]'))"),
+                             "ت17: الجواب وصل (المخزن) والجسر زال"))
+        results.append(check(page, page.evaluate("Boolean(document.querySelector('.mds-ask-dot'))"),
+                             "4.2: نقطة غير المقروء على زر Ask بعد جواب واللوحة مغلقة"))
+
+        # إغلاق أي ورقة فتحت آليًا (إنجاز س1 يفتح ورقة المهام بعد الـToast)
+        for _ in range(3):
+            if not page.evaluate("Boolean(document.querySelector('.mds-sheet'))"):
+                break
+            sy = page.evaluate("(() => { const all = [...document.querySelectorAll('.mds-sheet-panel')]; const p = all[all.length - 1]; return Math.max(12, Math.round(p.getBoundingClientRect().top) - 40); })()")
+            page.touchscreen.tap(195, sy)
+            time.sleep(0.5)
+            page.keyboard.press("Escape")
+            time.sleep(0.4)
+        results.append(check(page, not page.evaluate("Boolean(document.querySelector('.mds-sheet'))"),
+                             "M11: لا ورقة تعترض فحوص ت16/ت20"))
+
+        # ت16 — الاستماع: مستوى كل 50ms (تناوب 0.2/0.9 قابل للقياس) —
+        # المحدد بالبادئة لأن التسمية صارت «غير مقروء» مع النقطة (4.2)
+        ask_btn = page.locator('[aria-label^="Ask Micro"]').first
+        ask_btn.scroll_into_view_if_needed()
+        ask_btn.tap()
+        page.wait_for_selector('[data-sim-voice]', timeout=5000)
+        press('button:has-text("ابدأ الاستماع")', "ابدأ الاستماع (ت16)")
+        # القياس: خلال 400ms تظهر القيمتان معًا (0.2 و0.9) — فالتغذية أسرع
+        # من 200ms؛ والمدة 50ms بالضبط مقاسة بالاختبار الوحدة (m11b) —
+        # عيّنات الجدار المتباعدة تتسابق مع طور التكة فلا تُكتفى بها.
+        lv_seen = page.evaluate("""async () => {
+          const row = document.querySelector('[data-sim-voice]');
+          const vals = new Set();
+          const t0 = performance.now();
+          while (performance.now() - t0 < 400) {
+            const v = row.getAttribute('data-sim-voice-level');
+            if (v) vals.add(v);
+            await new Promise((r) => setTimeout(r, 20));
+          }
+          return [...vals];
+        }""")
+        results.append(check(page, page.evaluate("document.querySelector('[data-sim-voice]')?.getAttribute('data-sim-voice')") == 'recording'
+                             and '0.2' in lv_seen and '0.9' in lv_seen,
+                             "ت16: المستوى يُغذى بالتناوب (كل 50ms — المدة مقاسة بالاختبار الوحدة)",
+                             json.dumps(lv_seen, ensure_ascii=False)))
+        press('button:has-text("أوقف الاستماع")', "أوقف الاستماع (ت16)")
+        time.sleep(0.2)
+        results.append(check(page, page.evaluate("document.querySelector('[data-sim-voice]')?.getAttribute('data-sim-voice')") == 'idle',
+                             "ت16: الإيقاف يقف فورًا (لا حلقة زمن)"))
+        time.sleep(0.2)
+        results.append(check(page, not page.evaluate("Boolean(document.querySelector('.mds-ask-dot'))"),
+                             "4.2: فتح اللوحة يقرأ الجواب فيمحو النقطة"))
+        sheet_top2 = page.evaluate("(() => { const p = document.querySelector('.mds-sheet-panel'); return Math.max(12, Math.round(p.getBoundingClientRect().top) - 40); })()")
+        page.touchscreen.tap(195, sheet_top2)
+        time.sleep(0.5)
+
+        # ت20 — المراجِع في المختبر: احسم صفًا فينتقل التركيز إلى التالي
+        version_el = page.locator("[data-sim-version]").first
+        version_el.dispatch_event("pointerdown")
+        time.sleep(0.7)
+        version_el.dispatch_event("pointerup")
+        time.sleep(0.8)
+        page.wait_for_selector(".sim-panel", timeout=5000)
+        press("[data-sim-open-motion-lab]", "المختبر لفحوص M11")
+        page.wait_for_selector("[data-sim-motion-lab='open']", timeout=5000)
+        focus_row = page.locator('[data-lab-motion="focus-next"] [data-lab-focus-row="w1"]')
+        focus_row.scroll_into_view_if_needed()
+        focus_row.tap()
+        time.sleep(0.45)
+        focused = page.evaluate("document.querySelector('[data-lab-focus-active]')?.getAttribute('data-lab-focus-active')")
+        results.append(check(page, focused == "w2", "ت20: بعد onPresenceEnd التركيز على الصف التالي", str(focused)))
+        press('[data-lab-motion="focus-next"] [data-lab-focus-reset="yes"]', "أعد الثلاثة (ت20)")
+        time.sleep(0.4)
+
+        # ت9 في المختبر — صندوقا A/B: غادر وعُد فيُستعاد الموضع قبل الرسم
+        box = page.locator('[data-lab-motion="scroll-restore"] .sim-lab-scrollbox')
+        box.scroll_into_view_if_needed()
+        box.evaluate("el => { el.scrollTop = 130; }")
+        time.sleep(0.15)
+        press('[data-lab-motion="scroll-restore"] [data-lab-scroll-toggle="yes"]', "غادر إلى ب (ت9)")
+        time.sleep(0.3)
+        press('[data-lab-motion="scroll-restore"] [data-lab-scroll-toggle="yes"]', "عد إلى أ (ت9)")
+        time.sleep(0.3)
+        r9 = page.evaluate("(() => ({ st: document.querySelector('[data-lab-scrollbox=\"a\"]')?.scrollTop, shown: document.querySelector('[data-lab-scroll-restored]')?.getAttribute('data-lab-scroll-restored') }))()")
+        results.append(check(page, r9 is not None and abs((r9.get("st") or 0) - 130) <= 8 and abs(int(r9.get("shown") or 0) - 130) <= 8,
+                             "ت9 (المختبر): العودة تعيد الموضع قبل الرسم", json.dumps(r9, ensure_ascii=False)))
+
+        # إغلاق المختبر واللوحة
+        press('.sim-motion-lab [aria-label="إغلاق مختبر الحركة"]', "إغلاق المختبر بعد M11")
+        time.sleep(0.4)
+        page.evaluate("(() => { const b = document.querySelector('.mds-sheet-close button'); if (b) b.click(); })()")
+        time.sleep(0.5)
+
+        # ت6 — popstate: الورقة العليا أولًا ثم الشاشة الفرعية (goto نظيف)
+        page.goto(url, wait_until="networkidle")
+        page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+        page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+        page.wait_for_selector(".mds-context-bar", timeout=6000)
+        time.sleep(0.5)
+        bell = page.locator('[aria-label*="الإشعارات"]').first
+        bell.scroll_into_view_if_needed()
+        bell.tap()
+        page.wait_for_selector('.mds-sheet', timeout=5000)
+        time.sleep(0.3)
+        page.go_back()
+        time.sleep(0.9)
+        t6s = page.evaluate("""(() => ({
+          sheet: Boolean(document.querySelector('.mds-sheet')),
+          screen: document.querySelector('[data-sim-screen]')?.getAttribute('data-sim-screen') ?? null,
+          hist: JSON.stringify(window.history.state),
+        }))()""")
+        results.append(check(page, not t6s["sheet"] and t6s["screen"] == "today",
+                             "ت6: popstate يغلق الورقة العليا ويبقى على الشاشة", json.dumps(t6s, ensure_ascii=False)))
+        # شاشة فرعية: المالية → الحركات ثم popstate يرجع للمالية
+        press('.mds-tab-bar button:has-text("المالية")', "المالية (ت6)")
+        time.sleep(0.5)
+        page.locator('[data-sim-screen-body="finance"] .mds-section:has-text("الحركات") .mds-section-see-all').first.tap()
+        time.sleep(0.6)
+        results.append(check(page, page.evaluate("Boolean(document.querySelector('[data-sim-screen-body=\"movements\"]'))"),
+                             "ت6: شاشة فرعية مدخلها في التاريخ"))
+        page.go_back()
+        time.sleep(0.7)
+        results.append(check(page, page.evaluate("Boolean(document.querySelector('[data-sim-screen-body=\"finance\"]'))"),
+                             "ت6: popstate يرجع من الشاشة الفرعية إلى المالية"))
+
+        # ت6-ب — البوابة: في متصفح عادي (بلا standalone) الحافة معطلة
+        ctx2 = browser.new_context(viewport=VIEW, has_touch=True, is_mobile=True,
+                                   device_scale_factor=3, locale="ar")
+        page2 = ctx2.new_page()
+        page2.goto(url, wait_until="networkidle")
+        page2.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+        page2.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+        page2.wait_for_selector(".mds-context-bar", timeout=6000)
+        page2.locator('.mds-tab-bar button:has-text("المالية")').first.tap()
+        time.sleep(0.5)
+        page2.locator('[data-sim-screen-body="finance"] .mds-section:has-text("الحركات") .mds-section-see-all').first.tap()
+        time.sleep(0.6)
+        layer_off = page2.evaluate("(() => { const l = document.querySelector('.sim-edge-layer'); return l ? l.hasAttribute('data-sim-edge-layer') : null; })()")
+        results.append(check(page2, layer_off is False,
+                             "ت6-ب: خارج standalone حافة الرجوع معطلة (display-mode browser)",
+                             f"attr={layer_off}"))
+        ctx2.close()
 
         if errors:
             print("\nPAGE ERRORS:", errors)

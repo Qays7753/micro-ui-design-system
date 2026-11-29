@@ -104,16 +104,16 @@ export function OrdersScreen() {
   // ت20 — المراجِع: الخارج حُسم؛ بعد سقوطه من الرسم التركيز على الصف
   // التالي في القائمة نفسها (على المحركين — الحدث أو احتياط المؤقت) —
   // قائمة انتظار حالةً والتأثير يصل (وصول المرجع داخل تأثير فقط).
-  const [focusNextId, setFocusNextId] = useState<string | null>(null);
+  const [focusNextId, setFocusNextId] = useState<{ id: string; index: number } | null>(null);
   const { held: heldRunning, presenceOf: runningPresence, onPresenceEnd: runningPresenceEnd } = usePresence(running, {
-    onLeaveEnd: setFocusNextId,
+    onLeaveEnd: (id, index) => setFocusNextId({ id, index }),
   });
   const runningRowsRef = useRef<HTMLDivElement | null>(null);
   useFlipRows(runningRowsRef);
   useEffect(() => {
     if (!focusNextId) return undefined;
     const t = window.setTimeout(() => {
-      focusNextInList(runningRowsRef.current, focusNextId);
+      focusNextInList(runningRowsRef.current, focusNextId.id, 'data-flip-key', focusNextId.index);
       setFocusNextId(null);
     }, 0);
     return () => window.clearTimeout(t);

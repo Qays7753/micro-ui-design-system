@@ -58,8 +58,9 @@ export interface PresenceApi<T extends { id: string }> {
 
 export interface PresenceOpts {
   /** ت20 — يُستدعى مرة لكل عنصر خارجٍ سقط من الرسم (على المحركين: بعد
-   *  animationend أو بعد احتياط المؤقت) — مكان وصل «التركيز على التالي». */
-  onLeaveEnd?: (id: string) => void;
+   *  animationend أو بعد احتياط المؤقت) بموضعه السابق في القائمة — مكان
+   *  وصل «التركيز على التالي». */
+  onLeaveEnd?: (id: string, index: number) => void;
 }
 
 export function usePresence<T extends { id: string }>(items: T[], opts?: PresenceOpts): PresenceApi<T> {
@@ -116,7 +117,9 @@ export function usePresence<T extends { id: string }>(items: T[], opts?: Presenc
   const fireLeaveEnd = useCallback((id: string) => {
     if (leaveFiredRef.current.has(id)) return;
     leaveFiredRef.current.add(id);
-    leaveEndRef.current?.(id);
+    // موضع الخارج السابق (لحسوم التركيز على التالي بعد سقوطه من الرسم).
+    const idx = liveRef.current.get(id)?.index ?? 0;
+    leaveEndRef.current?.(id, idx);
   }, []);
 
   const onPresenceEnd = useCallback(

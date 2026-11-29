@@ -31,6 +31,7 @@ import { readSavedLight, saveTierLight, setMotionPrefs, useMotionPrefs } from '.
 import { installReducedSim } from './motion/reducedSim';
 import { useScrollRestore } from './motion/scrollRestore';
 import { AskWatcher } from './motion/askWatcher';
+import { HistoryBridge } from './motion/historyBridge';
 import { SymbolArrivalGate } from './motion/arrivalGate';
 import { Splash } from './splash/Splash';
 
@@ -128,6 +129,9 @@ function Shell() {
       <SharedSheets />
       {/* ح26 — مراقب الوصل: يفعّل الإضاءة عند onClosed ويطفئها عند onLandedEnd. */}
       <LandedWatcher />
+      {/* ت6 — جسر التاريخ: كل ورقة وشاشة فرعية مدخل، وpopstate يغلق
+          الورقة العليا أولًا ثم يرجع من الشاشة. */}
+      <HistoryBridge />
       {/* ت17 — مراقب Ask: يحسم الطلب بعد ASK_DELAY_MS فور أن يُقدّم —
           إغلاق اللوحة أثناء التفكير لا يلغي الطلب. */}
       <AskWatcher />
