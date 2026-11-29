@@ -1424,6 +1424,38 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "وضع الشريط";
     };
+    readonly 'lockedDetails.sentence': {
+        readonly kind: "help";
+        readonly text: "سجّل الدخول لرؤية السعر وطرق التواصل.";
+    };
+    readonly 'lockedDetails.srFull': {
+        readonly kind: "screen-reader";
+        readonly text: "السعر وطرق التواصل تظهر بعد تسجيل الدخول";
+    };
+    readonly 'lockedDetails.srCompact': {
+        readonly kind: "screen-reader";
+        readonly text: "السعر يظهر بعد تسجيل الدخول";
+    };
+    readonly 'title.lockedDetails': {
+        readonly kind: "title";
+        readonly text: "التفاصيل المقفلة";
+    };
+    readonly 'lab.h.lockedDetails': {
+        readonly kind: "title";
+        readonly text: "محتوى الزائر المقفل";
+    };
+    readonly 'lab.lockedDetailsHint': {
+        readonly kind: "help";
+        readonly text: "أشكال ثابتة وجملة وزر دخول، أو سطر وأيقونة.";
+    };
+    readonly 'state.compact': {
+        readonly kind: "badge";
+        readonly text: "مختصر";
+    };
+    readonly 'lockedDetails.sheetTitle': {
+        readonly kind: "title";
+        readonly text: "تفاصيل العرض";
+    };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";

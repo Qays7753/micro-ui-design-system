@@ -1,0 +1,100 @@
+/*
+ * LockedDetails.css — BATCH2-SPECS §1.20. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-locked {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* §1.20-2, the full form (in the details): the notice rides ABOVE the
+   ghost shapes — the locked icon 20 in text-secondary, 8, the body
+   sentence in text-primary, then the empty-state gap, then the
+   GoogleSignInSlot. */
+.mds-locked-over {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-space-8);
+  width: 100%;
+}
+
+.mds-locked-icon {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-locked-sentence {
+  margin: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+  text-align: start;
+  overflow-wrap: break-word;
+}
+
+/* The slot rides the empty-state gap under the sentence (§1.20-2) and
+   the full mode's own width cap. */
+.mds-locked-slot {
+  margin-top: calc(var(--mds-layout-empty-state-gap) - var(--mds-space-8));
+  width: 100%;
+  max-width: var(--mds-size-google-button-max);
+}
+
+/* The ghost shapes (§1.20-2): rectangles in the skeleton color shaped
+   like what will appear — STATIC, no pulse (the skeleton here is not a
+   loading state, criterion 2). Under the notice at the block's own
+   rhythm. */
+.mds-locked-shapes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-gap);
+  margin-top: var(--mds-layout-empty-state-gap);
+  width: 100%;
+}
+
+.mds-locked-shape {
+  display: block;
+  background-color: var(--mds-color-skeleton);
+}
+
+/* The price line: the spec's own 160×32 (the hero skeleton's pair). */
+.mds-locked-shape--price {
+  width: var(--mds-size-skeleton-hero-160);
+  height: var(--mds-size-skeleton-hero-32);
+  border-radius: var(--mds-radius-sm);
+}
+
+/* The three table rows: row-plain ghosts — a line of body height with
+   the row's own rhythm between them. */
+.mds-locked-shape--row {
+  height: var(--mds-size-row-plain);
+  border-radius: var(--mds-radius-sm);
+}
+
+/* The two contact buttons: button-height ghosts side by side. */
+.mds-locked-buttons {
+  display: flex;
+  gap: var(--mds-space-8);
+  width: 100%;
+}
+
+.mds-locked-shape--button {
+  flex: 1 1 0;
+  min-width: var(--mds-size-button-min-width);
+  height: var(--mds-size-button);
+  border-radius: var(--mds-radius-md);
+}
+
+/* §1.20-2, the compact form (in ListingCard): the price-line shape and
+   the locked icon 16 only — no sentence, no button. */
+.mds-locked--sm {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--mds-space-8);
+  width: auto;
+}
