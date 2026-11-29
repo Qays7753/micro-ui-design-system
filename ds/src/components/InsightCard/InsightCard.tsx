@@ -77,7 +77,11 @@ export function InsightCard({
       {...rest}
     >
     <Surface
-      className={['mds-insight-card', `mds-insight-card--${expandable}`]
+      className={[
+        'mds-insight-card',
+        `mds-insight-card--${expandable}`,
+        expandable !== 'none' ? 'mds-surface--pressable' : '',
+      ]
         .filter(Boolean)
         .join(' ')}
     >

@@ -13,13 +13,7 @@
 /* The interactive variants own the press zone (the whole surface). */
 .mds-insight-card--inline,
 .mds-insight-card--navigate {
-  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-}
-
-/* 23.2: the pressed surface — the whole card dims its pressed look. */
-.mds-insight-card-wrap:active .mds-insight-card {
-  background-color: var(--mds-color-surface-pressed);
 }
 
 .mds-insight-card-wrap:focus-visible {

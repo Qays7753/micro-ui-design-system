@@ -183,23 +183,28 @@ function ManageFinanceCompose() {
   // MB4: «مالية مانج» from my own components — «مشروعي الآن»'s wings
   // (the receivables, the orders), the ledger rows, the InsightCard
   // dashboard, and the Statement. What needs agent-1's phase-4 pieces
-  // stays deferred («يُكمَّل بعد الدمج»).
+  // stays deferred («يُكمَّل بعد الدمج»). Every interactive element owns
+  // REAL state (lab-live: no inert presses).
+  const [tab, setTab] = useState(1);
+  const [expanded, setExpanded] = useState(false);
+  const [notes, setNotes] = useState(0);
   return (
     <div className="lab-compose-screen" data-ds-check="manage-compose">
       <ContextBar
         label={t('sr.switchProject')}
-        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => {}} />}
-        trailing={<NotificationsButton value={3} onPress={() => {}} />}
+        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => setNotes((n) => n + 1)} />}
+        trailing={<NotificationsButton value={3} onPress={() => setNotes((n) => n + 1)} />}
       />
-      <PageHeader label="المالية" />
+      <PageHeader label={notes > 0 ? `المالية · ${notes}` : 'المالية'} />
       <InsightCard
         title="صافي الربح"
         note="حسب تكلفة منتجاتك"
         sentence={['صافي ربحك ', { money: 312 }, ' د']}
         lines={[{ parts: ['منها معدات بقيمة ', { money: 90 }, ' د'] }]}
         expandable="inline"
+        onToggle={() => setExpanded((v) => !v)}
       >
-        <ChartCard label="مبيعات الأسبوع" caption="مبيعات الأسبوع">
+        <ChartCard label={expanded ? 'مبيعات الأسبوع — موسّع' : 'مبيعات الأسبوع'} caption="مبيعات الأسبوع">
           <ChartBars items={[{ label: 'أ', value: 2 }, { label: 'ب', value: 3 }]} />
         </ChartCard>
       </InsightCard>
@@ -223,17 +228,17 @@ function ManageFinanceCompose() {
           },
         ]}
       />
-      <TabBar value={1} onChange={() => {}}>
-        <TabBarTab label="مشروعي الآن" onPress={() => {}} />
-        <TabBarTab label="المالية" onPress={() => {}} selected />
-        <TabBarTab label="الطلبات" onPress={() => {}} />
+      <TabBar value={tab} onChange={setTab}>
+        <TabBarTab label="مشروعي الآن" onPress={() => setTab(0)} selected={tab === 0} />
+        <TabBarTab label="المالية" onPress={() => setTab(1)} selected={tab === 1} />
+        <TabBarTab label="الطلبات" onPress={() => setTab(2)} selected={tab === 2} />
       </TabBar>
       <div className="lab-row lab-row--full">
         <StatusBadge tone="neutral" label={ar['manage.stCancelled'].text} />
         <Money value={1280} />
       </div>
       <div className="lab-row lab-row--full">
-        <Button variant="secondary" size="sm" onPress={() => {}}>{ar['manage.aDeliver'].text}</Button>
+        <Button variant="secondary" size="sm" onPress={() => setNotes((n) => n + 1)}>{ar['manage.aDeliver'].text}</Button>
       </div>
     </div>
   );
