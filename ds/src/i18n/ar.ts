@@ -434,6 +434,14 @@ export const ar = {
   'title.errorState': { kind: 'title', text: 'حالة الفشل' },
   'lab.h.errorState': { kind: 'title', text: 'فشل تحميل المحتوى' },
   'lab.errorStateHint': { kind: 'help', text: 'جملة وزر إعادة، أو شريط فوق بيانات سابقة.' },
+  // PermissionNotice (§1.22) — the spec's own sentence verbatim (with the
+  // full stop), distinct from banner.permission (InlineBanner's shorter
+  // form without it).
+  'permissionNotice.sentence': { kind: 'help', text: 'هذا خارج صلاحياتك في هذا المشروع.' },
+  'title.permissionNotice': { kind: 'title', text: 'إشعار الصلاحيات' },
+  'lab.h.permissionNotice': { kind: 'title', text: 'محتوى خارج الصلاحية' },
+  'lab.permissionNoticeHint': { kind: 'help', text: 'بئر بأيقونة مقفلة وجملة، بلا زر.' },
+  'lab.permissionDriver': { kind: 'help', text: 'المالية خارج صلاحيات دورك.' },
   'fundLab.fromFund': { kind: 'badge', text: 'من الصندوق' },
   'fundLab.toFund': { kind: 'badge', text: 'إلى الصندوق' },
   'title.partyPicker': { kind: 'title', text: 'منتقي الطرف' },

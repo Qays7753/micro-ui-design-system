@@ -1336,6 +1336,26 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "جملة وزر إعادة، أو شريط فوق بيانات سابقة.";
     };
+    readonly 'permissionNotice.sentence': {
+        readonly kind: "help";
+        readonly text: "هذا خارج صلاحياتك في هذا المشروع.";
+    };
+    readonly 'title.permissionNotice': {
+        readonly kind: "title";
+        readonly text: "إشعار الصلاحيات";
+    };
+    readonly 'lab.h.permissionNotice': {
+        readonly kind: "title";
+        readonly text: "محتوى خارج الصلاحية";
+    };
+    readonly 'lab.permissionNoticeHint': {
+        readonly kind: "help";
+        readonly text: "بئر بأيقونة مقفلة وجملة، بلا زر.";
+    };
+    readonly 'lab.permissionDriver': {
+        readonly kind: "help";
+        readonly text: "المالية خارج صلاحيات دورك.";
+    };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";

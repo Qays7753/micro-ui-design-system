@@ -42,6 +42,7 @@ export * from './components/Disclosure';
 export * from './components/ActivityLog';
 export * from './components/LinkedObjects';
 export * from './components/ErrorState';
+export * from './components/PermissionNotice';
 export * from './lib/format-time';
 export * from './lib/format-duration';
 export * from './lib/format-period';
