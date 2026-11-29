@@ -398,6 +398,10 @@ export const ar = {
   'title.priceTierBuilder': { kind: 'title', text: 'شرائح السعر' },
   'lab.h.priceTierBuilder': { kind: 'title', text: 'شرائح سعر المنتج' },
   'lab.priceTierBuilderHint': { kind: 'help', text: 'أسعار تتغير مع الكمية المطلوبة.' },
+  // KeyValueList (§1.15).
+  'title.keyValueList': { kind: 'title', text: 'قائمة المفتاح والقيمة' },
+  'lab.h.keyValueList': { kind: 'title', text: 'تفاصيل داخل بئر' },
+  'lab.keyValueListHint': { kind: 'help', text: 'تفاصيل ثابتة: هاتف وعنوان ومبلغ.' },
   'fundLab.fromFund': { kind: 'badge', text: 'من الصندوق' },
   'fundLab.toFund': { kind: 'badge', text: 'إلى الصندوق' },
   'title.partyPicker': { kind: 'title', text: 'منتقي الطرف' },

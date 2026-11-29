@@ -35,6 +35,7 @@ export * from './components/PhotoUploader';
 export * from './components/VoiceInput';
 export * from './components/SlideToConfirm';
 export * from './components/PriceTierBuilder';
+export * from './components/KeyValueList';
 export * from './lib/format-time';
 export * from './lib/format-duration';
 export * from './lib/format-period';

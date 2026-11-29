@@ -1216,6 +1216,18 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "أسعار تتغير مع الكمية المطلوبة.";
     };
+    readonly 'title.keyValueList': {
+        readonly kind: "title";
+        readonly text: "قائمة المفتاح والقيمة";
+    };
+    readonly 'lab.h.keyValueList': {
+        readonly kind: "title";
+        readonly text: "تفاصيل داخل بئر";
+    };
+    readonly 'lab.keyValueListHint': {
+        readonly kind: "help";
+        readonly text: "تفاصيل ثابتة: هاتف وعنوان ومبلغ.";
+    };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";

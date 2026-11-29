@@ -21,7 +21,7 @@ import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 import './app.css';
@@ -94,6 +94,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'voice-input', name: t('title.voiceInput') },
   { id: 'slide-to-confirm', name: t('title.slideToConfirm') },
   { id: 'price-tier-builder', name: t('title.priceTierBuilder') },
+  { id: 'key-value-list', name: t('title.keyValueList') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -2249,6 +2250,35 @@ export function App() {
               items={tierItemsClosed}
               onChange={setTierItemsClosed}
             />
+          </div>
+        </section>
+
+        {/* ---- KeyValueList (§1.15): the fixed detail pairs ---- */}
+        <section className="lab-section" id="key-value-list">
+          <h2 className="lab-title">{t('lab.h.keyValueList')}<span className="lab-tech">{t('title.keyValueList')}</span></h2>
+          <p className="lab-note">{t('lab.keyValueListHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.15-10's data: the phone, the region, the longest name
+                (missing → «—»), and an amount through Money — the app
+                composes the Well (23.21's allow-list). */}
+            <Well>
+              <KeyValueList
+                items={[
+                  { label: 'الهاتف', value: '079 123 4567' },
+                  { label: 'المنطقة', value: 'طبربور' },
+                  { label: 'أطول اسم' },
+                  { label: 'المبلغ', value: <Money value="25" /> },
+                ]}
+                data-ds-check="key-value-list"
+              />
+            </Well>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.loading')}</span>
+            <Well>
+              <KeyValueList items={[]} state="loading" />
+            </Well>
           </div>
         </section>
 

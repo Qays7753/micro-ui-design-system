@@ -1,0 +1,50 @@
+/*
+ * KeyValueList.css — BATCH2-SPECS §1.15. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The description list: pairs separated by layout.row-gap. */
+.mds-key-value {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-gap);
+  margin: 0;
+}
+
+/* Each pair stacks VERTICALLY: the term, row-line-gap, the value. */
+.mds-key-value-pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+}
+
+.mds-key-value-term {
+  color: var(--mds-color-text-secondary);
+  text-align: start;
+}
+
+.mds-key-value-value {
+  color: var(--mds-color-text-primary);
+  text-align: start;
+  min-width: 0;
+  /* 200% (§1.15-6): the value breaks without a line ceiling — it IS
+     the content. */
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+/* The missing value «—» (BRIEF 8): the quiet secondary tone. */
+.mds-key-value-value--missing {
+  color: var(--mds-color-text-secondary);
+}
+
+/* Loading (§1.15-4): the pairs rest on skeleton lines. */
+.mds-key-value--loading .mds-key-value-term,
+.mds-key-value--loading .mds-key-value-value {
+  color: transparent;
+}
+
+.mds-key-value dt,
+.mds-key-value dd {
+  margin: 0;
+}

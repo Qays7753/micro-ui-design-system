@@ -1,0 +1,3 @@
+import type { KeyValueListProps } from './KeyValueList.types';
+import './KeyValueList.css';
+export declare function KeyValueList({ items, state, className, id, style, ref, ...rest }: KeyValueListProps): import("react").JSX.Element;
