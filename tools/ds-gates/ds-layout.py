@@ -230,7 +230,11 @@ LAYOUT_JS = """
     }
     for (const [key, members] of groups) {
       if (members.length < 2) continue;
-      const hs = members.map((m) => m.getBoundingClientRect().height);
+      // m24 measures the LAYOUT height (offsetHeight — untransformed):
+      // a data drawing (ChartCompare's bars) carries its DATA on scaleY,
+      // so the boxes are equal and only the transform differs — the
+      // rendered rect would measure the data, not the row's geometry.
+      const hs = members.map((m) => m.offsetHeight || m.getBoundingClientRect().height);
       const spread = Math.max(...hs) - Math.min(...hs);
       if (spread > 0.5) {
         const sig = members.map(desc).join('|');
