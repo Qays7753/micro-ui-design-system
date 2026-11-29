@@ -266,6 +266,20 @@
         "token": "size.chip"
       },
       "_note": "§3.6-2: the linked chip rides size.chip (40 visual) inside its 48 touch row (the FilterChips 40-in-48 pattern); data-ds-check rides the first chip of the sm row"
+    },
+    {
+      "id": "google-slot",
+      "height": {
+        "token": "size.touch-min"
+      },
+      "_note": "§1.25-2: the container's own row — size.touch-min (48) with the 40 button centered vertically; the lab garden loads in the loading state so the row is exactly 48"
+    },
+    {
+      "id": "google-slot-skeleton",
+      "height": {
+        "token": "size.google-button"
+      },
+      "_note": "§1.25-4: the loading skeleton rests at the BUTTON's own shape — size.google-button tall (40), full radius; BOTH gardens (md at the container's 328, sm at the standard-button approximation calc 40x5=200) carry the marker, so the shared invariant is the height — the widths are asserted in the unit tests"
     }
   ],
   "views": {

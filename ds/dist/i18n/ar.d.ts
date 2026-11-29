@@ -1404,6 +1404,26 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "مقفل";
     };
+    readonly 'googleSlot.error': {
+        readonly kind: "error";
+        readonly text: "لم يتم الدخول. حاول مرة أخرى.";
+    };
+    readonly 'title.googleSlot': {
+        readonly kind: "title";
+        readonly text: "خانة دخول Google";
+    };
+    readonly 'lab.h.googleSlot': {
+        readonly kind: "title";
+        readonly text: "دخول Google";
+    };
+    readonly 'lab.googleSlotHint': {
+        readonly kind: "help";
+        readonly text: "حاوية زر Google وحدها، وهيكل ثم سطر خطأ.";
+    };
+    readonly 'lab.googleSlotBar': {
+        readonly kind: "badge";
+        readonly text: "وضع الشريط";
+    };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";

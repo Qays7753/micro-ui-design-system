@@ -455,6 +455,12 @@ export const ar = {
   'toast.orderDeleted': { kind: 'success', text: 'حُذف الطلب' },
   'state.error': { kind: 'badge', text: 'خطأ' },
   'state.locked': { kind: 'badge', text: 'مقفل' },
+  // GoogleSignInSlot (§1.25).
+  'googleSlot.error': { kind: 'error', text: 'لم يتم الدخول. حاول مرة أخرى.' },
+  'title.googleSlot': { kind: 'title', text: 'خانة دخول Google' },
+  'lab.h.googleSlot': { kind: 'title', text: 'دخول Google' },
+  'lab.googleSlotHint': { kind: 'help', text: 'حاوية زر Google وحدها، وهيكل ثم سطر خطأ.' },
+  'lab.googleSlotBar': { kind: 'badge', text: 'وضع الشريط' },
   'fundLab.fromFund': { kind: 'badge', text: 'من الصندوق' },
   'fundLab.toFund': { kind: 'badge', text: 'إلى الصندوق' },
   'title.partyPicker': { kind: 'title', text: 'منتقي الطرف' },
