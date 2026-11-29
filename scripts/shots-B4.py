@@ -33,8 +33,9 @@ for engine in ('chromium', 'webkit'):
             el.scroll_into_view_if_needed()
             page.wait_for_timeout(250)
             el.screenshot(path=str(OUT / f'B4-{sec}-{engine}.png'))
-        # The gallery's fullscreen viewer: press the first image.
-        page.locator('#gallery img').first.click()
+        # The gallery's fullscreen viewer: the app's own trigger (the
+        # photos Button — the spec pins no inline-press prop).
+        page.locator('#gallery button', has_text='الصور').first.click()
         page.wait_for_timeout(700)
         page.screenshot(path=str(OUT / f'B4-gallery-viewer-{engine}.png'))
         page.keyboard.press('Escape')
