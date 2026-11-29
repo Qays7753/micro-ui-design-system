@@ -1026,3 +1026,109 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   animation: ds-chart-fade calc(var(--ds-motion-duration-sm) * var(--ds-motion-scale))
     var(--ds-motion-ease-micro);
 }
+
+/* === M10 — الرمز (MicroSymbol §6) وح34 التجمّع وح35 التفكير === */
+
+/* ح34 — التجمّع: لكل وحدة الإزاحة 32→0 وopacity 0→1 يكتمل عند 40% من
+   مدتها (440 ميكرو) بتأخيرات left 0 / top 60 / bottom 120 / right 200 —
+   الإجمالي 640 ثم onMotionEnd من المكوّن. تقليل الحركة: الرمز كامل
+   opacity 0→1 في sm 200 ثم onMotionEnd (المكوّن يعالجها بحركة CSS). */
+@keyframes ds-symbol-assemble {
+  from {
+    transform: translateY(-32px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ح35 — التفكير: الدوران على svg نفسه (خطوة −90 بـmove من المكوّن عبر
+   transition) — تقليل الحركة: لا دوران والرمز نبضه 1400 (قاعدة §3.9). */
+[data-ds-motion-reduced='true'] .sim-micro-symbol[data-sim-symbol-thinking='true'] {
+  animation: sim-fade-in calc(var(--mds-motion-skeleton-pulse-ms, 1400) * 1)
+    var(--mds-motion-skeleton-ease, ease-in-out) infinite alternate;
+  transform: none !important;
+}
+
+/* === ح32/ح33 — طبقة الوصول (layer.brand) + ح37 الجواب === */
+
+.sim-arrival {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ds-motion-layer-brand, 80);
+  background: var(--mds-color-canvas, #e8ecef);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sim-arrival__symbol {
+  /* الرمز بمقاس 96 في وسط الشاشة — ثم يطير إلى الهدف (style من الأداة). */
+  width: var(--ds-motion-splash-symbol, 96px);
+  height: var(--ds-motion-splash-symbol, 96px);
+}
+
+@keyframes ds-arrival-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ح32 — الانفصال والالتئام على وحدات طبقة الوصول: الإزاحة 0→16 ثم
+   16→0 بتأخيرات left 0 / top 40 / bottom 80 / right 160. */
+.sim-arrival[data-sim-arrival='first-launch'] .ds-m {
+  animation: ds-arrival-split 240ms var(--ds-motion-ease-move, ease) both;
+}
+
+@keyframes ds-arrival-split {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-16px);
+  }
+}
+
+.sim-arrival[data-sim-arrival='first-launch'] .sim-arrival__symbol[data-sim-joining='true'] .ds-m {
+  animation: ds-arrival-join 240ms var(--ds-motion-ease-micro, ease) both;
+  animation-delay: var(--ds-m-delay, 0ms);
+}
+
+@keyframes ds-arrival-join {
+  from {
+    transform: translateY(-16px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ح37 — الجواب والمسودة: رسالة جديدة opacity + translateY(8)→0 في sm 200
+   بـmicro — **بلا حركة على النص** (ق1: لا animation على عناصر النص). */
+@keyframes ds-answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ds-motion-tab-shift, 8px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-ds-motion-tier] .sim-answer-msg[data-sim-answer='new'] {
+  animation: ds-answer-in calc(var(--ds-motion-duration-sm) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+}
+
+[data-ds-motion-reduced='true'] .sim-answer-msg[data-sim-answer='new'] {
+  animation-name: ds-fade-xs;
+}

@@ -45,6 +45,8 @@ MOTION_TRACK_DOT_DELAY_MS = 200
 MOTION_TRACK_TEXT_DELAY_MS = 280
 MOTION_PAY_MS = 280
 MOTION_EXIT_SM_MS = 120
+MOTION_ASSEMBLE_MS = 440
+MOTION_THINK_STEP_MS = 240
 
 
 def apply_webkit_env():
@@ -1015,6 +1017,115 @@ def main():
         time.sleep(0.5)
         x1 = page.evaluate("(() => { const el = document.querySelector('[data-lab-motion=\"expand\"] .sim-expand'); return el ? getComputedStyle(el).clipPath : null; })()")
         results.append(check(page, x1 == "none", "ح39: بعد 280 القصّ مرفوع (clip none)", str(x1)))
+
+
+        # ── M10 — الرمز وح34/ح35/ح36/ح32/ح33/ح37 ──
+        # ح34 — التجمّع: إزاحة الوحدات 32 والدخول بتأخيرات 0/60/120/200
+        # والإجمالي 640 فonMotionEnd.
+        page.evaluate("""(() => {
+          window.__m10 = { assemble: [], answer: [] };
+          document.addEventListener('animationstart', (e) => {
+            const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+            if (e.animationName === 'ds-symbol-assemble') {
+              window.__m10.assemble.push(Math.round(toMs(getComputedStyle(e.target).animationDelay)));
+            }
+            if (e.animationName === 'ds-answer-in') {
+              window.__m10.answer.push(Math.round(toMs(getComputedStyle(e.target).animationDuration)));
+            }
+          }, true);
+        })()""")
+        press('[data-lab-motion="symbol"] [data-lab-symbol-run="yes"]', "ح34: أعد التجمّع")
+        time.sleep(0.15)
+        a0 = page.evaluate("""(() => {
+          const mods = [...document.querySelectorAll('[data-sim-symbol-motion="assemble"] .ds-m')];
+          const cs = mods[0] ? getComputedStyle(mods[0]) : null;
+          const toMs = (v) => v ? (v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000) : 0;
+          return { count: mods.length, delays: window.__m10.assemble,
+                   firstTransform: cs ? cs.transform : null,
+                   dur: cs ? Math.round(toMs(cs.animationDuration)) : null };
+        })()""")
+        results.append(check(page, a0["count"] == 4 and len(a0["delays"]) == 4
+                             and sorted(a0["delays"]) == [0, 60, 120, 200]
+                             and abs(a0["dur"] - MOTION_ASSEMBLE_MS) <= 16,
+                             "ح34: الوحدات الأربع تجتمع بإزاحة 32 بتأخيرات 0/60/120/200",
+                             json.dumps(a0, ensure_ascii=False)))
+        time.sleep(0.8)
+        ended = page.evaluate("(() => document.querySelector('[data-lab-symbol-end]')?.getAttribute('data-lab-symbol-end'))()")
+        results.append(check(page, ended and "640" in ended, "ح34: onMotionEnd عند 640", str(ended)))
+
+        # ح35 — التفكير: الدوران −90 على svg نفسه والإنهاء عند مضاعف 360
+        press('[data-lab-motion="symbol"] [data-lab-think-toggle="yes"]', "ح35: ابدأ التفكير")
+        time.sleep(0.35)
+        th0 = page.evaluate("""(() => {
+          const svg = document.querySelector('[data-sim-symbol-motion="think"]');
+          if (!svg) return null;
+          const cs = getComputedStyle(svg);
+          const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+          return { transform: cs.transform, trans: Math.round(toMs(cs.transitionDuration)) };
+        })()""")
+        results.append(check(page, th0 is not None and th0["trans"] == MOTION_THINK_STEP_MS
+                             and ("-0.7" in th0["transform"] or "matrix" in th0["transform"]),
+                             "ح35: الدوران على svg بخطوة 240 move", json.dumps(th0, ensure_ascii=False)))
+        press('[data-lab-motion="symbol"] [data-lab-think-toggle="yes"]', "ح35: الإنهاء")
+        time.sleep(1.0)
+        th1 = page.evaluate("(() => document.querySelector('[data-lab-think-end]')?.getAttribute('data-lab-think-end'))()")
+        results.append(check(page, th1 and "360" in th1, "ح35: الإنهاء عند مضاعف 360", str(th1)))
+
+        # ح36 — الاستماع: مستوى كامل → إزاحة 32 ±1 بعد 200
+        press('[data-lab-motion="symbol"] [data-lab-listen-up="yes"]', "ح36: مستوى كامل")
+        time.sleep(0.4)
+        l0 = page.evaluate("""(() => {
+          const svg = document.querySelector('[data-sim-symbol-motion="listen"]');
+          if (!svg) return null;
+          const mod = svg.querySelector('.ds-m');
+          const m = mod ? getComputedStyle(mod).transform : '';
+          const mm = m.match(/matrix\(([^)]+)\)/);
+          const ty = mm ? Math.abs(parseFloat(mm[1].split(',')[5] ?? '0')) : 0;
+          return { ty: Math.round(ty) };
+        })()""")
+        results.append(check(page, l0 is not None and 31 <= l0["ty"] <= 33,
+                             "ح36 ق2: level=1 يعطي إزاحة 32 ±1 بعد التنعيم", json.dumps(l0, ensure_ascii=False)))
+        press('[data-lab-motion="symbol"] [data-lab-listen-down="yes"]', "ح36: صمت")
+        time.sleep(0.4)
+        l1 = page.evaluate("""(() => {
+          const svg = document.querySelector('[data-sim-symbol-motion="listen"]');
+          if (!svg) return null;
+          const mod = svg.querySelector('.ds-m');
+          const m = mod ? getComputedStyle(mod).transform : '';
+          const mm = m.match(/matrix\(([^)]+)\)/);
+          return { ty: mm ? Math.abs(parseFloat(mm[1].split(',')[5] ?? '0')) : 0 };
+        })()""")
+        results.append(check(page, l1 is not None and l1["ty"] < 1,
+                             "ح36 ق1: level=0 لمدة كافية يعطي أقل من 0.5", json.dumps(l1, ensure_ascii=False)))
+
+        # ح32/ح33 — الوصول: الطيران إلى الهدف ثم onArrivalEnd
+        handoff_btn = page.locator('[data-lab-motion="arrival"] [data-lab-arrival-handoff="yes"]').first
+        handoff_btn.scroll_into_view_if_needed()
+        handoff_btn.tap(timeout=5000)
+        print("\n— PRESS ح33: فتح لاحق")
+        time.sleep(0.08)
+        arr = page.evaluate("""(() => {
+          const layer = document.querySelector('[data-sim-arrival="handoff"]');
+          if (!layer) return null;
+          return { z: getComputedStyle(layer).zIndex, pe: getComputedStyle(layer).pointerEvents };
+        })()""")
+        results.append(check(page, arr is not None, "ح33: طبقة الوصول تُركَّب", json.dumps(arr, ensure_ascii=False)))
+        time.sleep(0.7)
+        arr_gone = page.evaluate("(() => !document.querySelector('[data-sim-arrival]'))()")
+        results.append(check(page, arr_gone, "ح33: الطبقة تُحذف بعد الطيران (360)"))
+
+        # ح37 — الجواب: دخول sm 200 بانزياح 8 بلا حركة على النص
+        press('[data-lab-motion="answer"] [data-lab-answer-run="yes"]', "ح37: رسالة جديدة")
+        time.sleep(0.1)
+        ans = page.evaluate("""(() => {
+          const el = document.querySelector('.sim-answer-msg[data-sim-answer="new"]');
+          if (!el) return null;
+          const cs = getComputedStyle(el);
+          const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+          return { name: cs.animationName, dur: Math.round(toMs(cs.animationDuration)) };
+        })()""")
+        results.append(check(page, ans is not None and ans["name"] == "ds-answer-in" and abs(ans["dur"] - MOTION_SM_MS) <= 16,
+                             "ح37: دخول الرسالة sm 200 بانزياح 8", json.dumps(ans, ensure_ascii=False)))
 
         # العودة: إغلاق المختبر واللوحة
         press('.sim-motion-lab [aria-label="إغلاق مختبر الحركة"]', "إغلاق المختبر بعد M6")

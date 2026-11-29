@@ -928,3 +928,25 @@ button.sim-later--tap {
   padding: 0;
   cursor: pointer;
 }
+
+/* M10 — فحص الرمز (§10.4): شبكة 192 مع حدود الإزاحة 32، وصفوف التفكير
+   والاستماع والهدف التجريبي للوصول. */
+.sim-symbol-grid__canvas {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 192px;
+  height: 192px;
+  background:
+    linear-gradient(to right, transparent 95px, var(--mds-color-surface-edge) 95px, var(--mds-color-surface-edge) 97px, transparent 97px),
+    linear-gradient(to bottom, transparent 95px, var(--mds-color-surface-edge) 95px, var(--mds-color-surface-edge) 97px, transparent 97px);
+}
+.sim-symbol-grid__bounds {
+  position: absolute;
+  border: 1px dashed var(--mds-color-brand-signal);
+  border-radius: 8px;
+}
+.sim-think-row, .sim-listen-row, .sim-answers { display: flex; gap: var(--mds-space-8); align-items: center; }
+.sim-answers { flex-direction: column; align-items: stretch; }
+.sim-answer-msg { padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline); background: var(--mds-color-surface); border-radius: var(--mds-radius-sm); }
+.sim-arrival-target { display: inline-flex; align-items: center; gap: var(--mds-space-8); padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline); background: var(--mds-color-brand-anchor); color: var(--mds-color-on-anchor); border-radius: var(--mds-radius-md); }

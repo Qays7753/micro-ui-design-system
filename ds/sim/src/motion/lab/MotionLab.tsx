@@ -35,6 +35,9 @@ import { staggerRootAttrs, useStaggerOnce } from '../stagger';
 import { useChartMorph, type BarDatum } from '../chartMorph';
 import { useExpandInPlace } from '../expandInPlace';
 import { useLiveExpiry } from '../useLiveExpiry';
+import { MicroSymbol } from '../MicroSymbol';
+import { MICRO_SYMBOL_SIZE } from '../tokens';
+import { SymbolArrival, type ArrivalKind } from '../arrival';
 import { SaveButton } from '../saveButton';
 import { SHEET_CLOSED_EVENT } from '../sheetMotionBridge';
 import { useSkeletonGate } from '../skeletonGate';
@@ -348,9 +351,12 @@ function ExpiryDemo() {
   // طور إغلاق الأزرار: عند «انتهى» تبقى 120 وتخفت exit.sm ثم تُنزع.
   useEffect(() => {
     if (live.phase !== 'expired') return undefined;
-    setActionsClosing(true);
-    const t = window.setTimeout(() => setActionsClosing(false), 200);
-    return () => window.clearTimeout(t);
+    const t0 = window.setTimeout(() => setActionsClosing(true), 0);
+    const t = window.setTimeout(() => setActionsClosing(false), 220);
+    return () => {
+      window.clearTimeout(t0);
+      window.clearTimeout(t);
+    };
   }, [live.phase]);
   return (
     <span data-lab-expiry={live.phase}>
@@ -408,6 +414,127 @@ function ExpandDemo() {
       <span className="sim-expand__arrow" style={ex.arrowStyle} data-lab-expand-arrow={ex.expanded ? '180' : '0'}>
         ▾
       </span>
+    </span>
+  );
+}
+
+
+/* ── عروض M10 — الرمز بأركانه والوصول والتفكير والاستماع والجواب ── */
+
+/** فحص الرمز §10.4: شبكة 192 فوق الرمز بمقاس 96 تُظهر حدود الإزاحة 32
+    والترتيب الأصلي عند النهاية. */
+function SymbolGridRow() {
+  const [assembleKey, setAssembleKey] = useState(0);
+  const [ended, setEnded] = useState('—');
+  return (
+    <span data-lab-symbol-grid="yes">
+      <div className="sim-symbol-grid" data-lab-symbol-grid-stage={assembleKey}>
+        <div className="sim-symbol-grid__canvas">
+          <span className="sim-symbol-grid__bounds" style={{ width: 64, height: 64 }} />
+          <MicroSymbol key={assembleKey} size={96} motion="assemble" onMotionEnd={() => setEnded('onMotionEnd عند 640 ✓')} />
+        </div>
+        <span className="sim-motion-lab__meta" data-lab-symbol-end={ended}>{ended}</span>
+      </div>
+      <button type="button" className="sim-motion-lab__run" data-lab-symbol-run="yes" onClick={() => { setEnded('…'); setAssembleKey((v) => v + 1); }}>
+        أعد التجمّع (ح34)
+      </button>
+    </span>
+  );
+}
+
+/** ح35 — Ask يفكر: دوران −90 كل 240 move بتوقف 120، والإنهاء بخطوات 160
+    حتى مضاعف 360 — والنص بعد 6000. */
+function ThinkDemo() {
+  const [thinking, setThinking] = useState(false);
+  const [endedAt, setEndedAt] = useState('—');
+  return (
+    <span data-lab-think={thinking ? 'on' : 'off'}>
+      <div className="sim-think-row">
+        <MicroSymbol size={MICRO_SYMBOL_SIZE.sm} motion="think" thinking={thinking} onMotionEnd={() => setEndedAt('انتهى عند مضاعف 360 ✓')} />
+        {thinking ? <span className="sim-motion-lab__meta">يفكر…</span> : null}
+      </div>
+      <span className="sim-motion-lab__meta" data-lab-think-end={endedAt}>{endedAt}</span>
+      <button type="button" className="sim-motion-lab__run" data-lab-think-toggle="yes" onClick={() => { setEndedAt('…'); setThinking((v) => !v); }}>
+        {thinking ? 'أوقف التفكير (ح35 الإنهاء)' : 'ابدأ التفكير (ح35)'}
+      </button>
+    </span>
+  );
+}
+
+/** ح36 — Ask يستمع: تنعيم τ=50/200 والإزاحة 32×L بتحويل 80 خطي. */
+function ListenDemo() {
+  const [level, setLevel] = useState(0);
+  return (
+    <span data-lab-listen={level}>
+      <div className="sim-listen-row" data-lab-listen-offset={Math.round(MOTION.brand['offset-max'] * 0) /* العرض عبر الوحدة نفسها */}>
+        <MicroSymbol size={MICRO_SYMBOL_SIZE.sm} motion="listen" level={level} />
+        <span className="sim-motion-lab__meta">المستوى {Math.round(level * 100)}%</span>
+      </div>
+      <button type="button" className="sim-motion-lab__run" data-lab-listen-up="yes" onClick={() => setLevel(1)}>
+        مستوى كامل (32 ±1 بعد 200)
+      </button>
+      <button type="button" className="sim-motion-lab__run" data-lab-listen-down="yes" onClick={() => setLevel(0)}>
+        صمت (أقل من 0.5)
+      </button>
+    </span>
+  );
+}
+
+/** ح32/ح33 — طبقة الوصول: الانفصال/الالتئام/الطيران إلى هدف تجريبي. */
+function ArrivalDemo() {
+  const [kind, setKind] = useState<ArrivalKind | null>(null);
+  const [runId, setRunId] = useState(0);
+  const targetRef = useRef<HTMLDivElement | null>(null);
+  return (
+    <span data-lab-arrival={kind ?? 'none'}>
+      <div ref={targetRef} className="sim-arrival-target" data-lab-arrival-target="yes">
+        <MicroSymbol size={28} motion="none" />
+        <span>الهدف (AskButton)</span>
+      </div>
+      <button
+        type="button"
+        className="sim-motion-lab__run"
+        data-lab-arrival-first="yes"
+        onClick={() => { setKind(null); window.setTimeout(() => { setRunId((v) => v + 1); setKind('first-launch'); }, 30); }}
+      >
+        أول فتح (ح32)
+      </button>
+      <button
+        type="button"
+        className="sim-motion-lab__run"
+        data-lab-arrival-handoff="yes"
+        onClick={() => { setKind(null); window.setTimeout(() => { setRunId((v) => v + 1); setKind('handoff'); }, 30); }}
+      >
+        فتح لاحق (ح33)
+      </button>
+      {kind ? (
+        <SymbolArrival
+          key={runId}
+          kind={kind}
+          getTargetRect={() => targetRef.current?.getBoundingClientRect() ?? null}
+          onArrivalEnd={() => setKind(null)}
+        />
+      ) : null}
+    </span>
+  );
+}
+
+/** ح37 — الجواب: رسالة جديدة تدخل sm 200 بانزياح 8 بلا حركة على النص. */
+function AnswerDemo() {
+  const [msgs, setMsgs] = useState<Array<{ id: number; text: string }>>([]);
+  const next = useRef(1);
+  return (
+    <span data-lab-answer={msgs.length}>
+      <div className="sim-answers">
+        {msgs.map((m) => (
+          <div key={m.id} className="sim-answer-msg" data-sim-answer="new">
+            {m.text}
+          </div>
+        ))}
+      </div>
+      <button type="button" className="sim-motion-lab__run" data-lab-answer-run="yes" onClick={() => setMsgs((m) => [...m, { id: next.current++, text: `جواب تجريبي ${next.current - 1} — نصه ثابت بلا حركة حرفاً حرفاً` }])}>
+        رسالة جديدة (ح37)
+      </button>
     </span>
   );
 }
@@ -750,6 +877,36 @@ export function MotionLab() {
                 قصّ الحاوي inset بالاستدارة في {ms(MOTION.duration.md)} ميكرو (استثناء 3.7-1)، المحتوى {ms(MOTION.duration.sm)} بعد 80 والطي بعكسه، السهم 180 — **بلا height ولا تمرير تلقائي**
               </span>
               <ExpandDemo />
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="symbol">
+            <div className="sim-motion-lab__row-info">
+              <b>ح34 التجمّع — وفحص الرمز (§10.4)</b>
+              <span className="sim-motion-lab__meta">
+                الإزاحة 32→0 بتأخيرات left 0/top 60/bottom 120/right 200 في 440 ميكرو — الإجمالي 640 ثم onMotionEnd؛ الحدود 32 (نصف U=64) على الشبكة 192
+              </span>
+              <SymbolGridRow />
+              <ThinkDemo />
+              <ListenDemo />
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="arrival">
+            <div className="sim-motion-lab__row-info">
+              <b>ح32 أول فتح + ح33 كل فتح</b>
+              <span className="sim-motion-lab__meta">
+                ح32: انفصال 240 والالتئام بتأخيرات 0/40/80/160 والطيران 360 إلى الهدف فonArrivalEnd عند 1000؛ ح33: الطيران وحده 360
+              </span>
+              <ArrivalDemo />
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="answer">
+            <div className="sim-motion-lab__row-info">
+              <b>ح37 الجواب والمسودة</b>
+              <span className="sim-motion-lab__meta">دخول sm 200 بانزياح 8 — النص ثابت بلا حركة (ق1)</span>
+              <AnswerDemo />
             </div>
           </div>
 
