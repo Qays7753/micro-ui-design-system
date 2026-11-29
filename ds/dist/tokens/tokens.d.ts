@@ -195,6 +195,7 @@ export declare const tokens: {
         readonly "row-padding-block": 12;
         readonly "row-gap": 12;
         readonly "row-line-gap": 4;
+        readonly "statement-indent": 16;
         readonly "hero-padding-phone": 20;
         readonly "hero-padding-tablet": 24;
         readonly "well-padding": 12;
@@ -318,6 +319,9 @@ export declare const tokens: {
         readonly "toast-tablet-max-width": 480;
         readonly "chart-height": 160;
         readonly "chart-label-height": 20;
+        readonly "row-action-max": 120;
+        readonly "swipe-action": 96;
+        readonly "statement-row": 40;
         readonly "incomplete-stroke": 1.5;
         readonly swatch: 12;
         readonly "bar-max-width": 24;

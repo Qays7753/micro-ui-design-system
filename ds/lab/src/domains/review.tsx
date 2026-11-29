@@ -11,7 +11,7 @@
 import { useState } from 'react';
 import {
   ContextBar, DecisionCard, DriverApprovalCard, EmptyState, ListingCard, NotificationsButton,
-  PriceTierTable, ProjectSwitcher, ReportItem, ReviewQueueItem, Surface, TabBar, TabBarTab,
+  KeyValueList, PriceTierTable, ProjectSwitcher, ReportItem, ReviewQueueItem, Surface, TabBar, TabBarTab,
   ar, t,
 } from '@micro/ds';
 import { PageHeader } from '@micro/ds';
@@ -98,13 +98,23 @@ function DriverApprovalCardGarden() {
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <div className="lab-sheet-stage">
-          {/* KeyValueList (the driver's data rows) is a phase-4 piece —
-              the details slot stays empty: «يُكمَّل بعد الدمج». */}
+          {/* 4.22 landed: the driver's data rows ride the app's
+              KeyValueList inside the details slot (the driver's own
+              words: the region, the phone, the vehicle). */}
           <DriverApprovalCard
             key={sampleKey}
             items={{ reasons: ['معلومات غير مكتملة', 'منطقة بعيدة'] }}
             label="يزن القضاة"
             caption="الزرقاء"
+            details={
+              <KeyValueList
+                items={[
+                  { label: 'المنطقة', value: 'الزرقاء — الرمثا' },
+                  { label: 'الهاتف', value: '0791234567' },
+                  { label: 'المركبة', value: 'هيونداي أكسنت، أبيض' },
+                ]}
+              />
+            }
             onDismiss={() => setSampleKey((k) => k + 1)}
             onRetry={() => setSampleKey((k) => k + 1)}
             onChange={(decision) => setDecided(decision === 'approve' ? ar['driverReview.approvedToast'].text : ar['review.rejectedToast'].text)}

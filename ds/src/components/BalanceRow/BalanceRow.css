@@ -1,0 +1,56 @@
+/*
+ * BalanceRow.css — MANAGE-SPECS 2.8. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-balance-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-gap);
+  min-block-size: var(--mds-size-row-with-mark);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  padding-block: var(--mds-layout-row-padding-block);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-balance-row--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-balance-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.mds-balance-row-name {
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-inline-size: 0;
+  flex: 0 1 auto;
+}
+
+.mds-balance-row-caption {
+  color: var(--mds-color-text-secondary);
+  min-inline-size: 0;
+}
+
+.mds-balance-row-amount {
+  flex: none;
+  color: var(--mds-color-text-primary);
+}
+
+/* The sentence layout: a row-plain body line (ق3: 56 high at 100%). */
+.mds-balance-row--sentence {
+  min-block-size: var(--mds-size-row-plain);
+  align-items: center;
+}
+
+.mds-balance-row-sentence {
+  color: var(--mds-color-text-primary);
+  min-inline-size: 0;
+}

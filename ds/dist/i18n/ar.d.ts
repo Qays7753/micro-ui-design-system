@@ -3294,6 +3294,78 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "تركيب الرسوم";
     };
+    'manage.unknownBalance': {
+        readonly kind: "badge";
+        readonly text: "غير معروف";
+    };
+    'manage.emptyPeriod': {
+        readonly kind: "empty";
+        readonly text: "لا بيانات لهذه الفترة.";
+    };
+    'manage.srTotal': {
+        readonly kind: "screen-reader";
+        readonly text: "المجموع";
+    };
+    'manage.srExpand': {
+        readonly kind: "screen-reader";
+        readonly text: "توسيع";
+    };
+    'manage.srCollapse': {
+        readonly kind: "screen-reader";
+        readonly text: "طي";
+    };
+    'manage.srHasOrders': {
+        readonly kind: "screen-reader";
+        readonly text: "فيه طلبات";
+    };
+    'manage.srPrevWeek': {
+        readonly kind: "screen-reader";
+        readonly text: "الأسبوع السابق";
+    };
+    'manage.srNextWeek': {
+        readonly kind: "screen-reader";
+        readonly text: "الأسبوع التالي";
+    };
+    'manage.srMonth': {
+        readonly kind: "screen-reader";
+        readonly text: "الشهر";
+    };
+    'manage.today': {
+        readonly kind: "button";
+        readonly text: "اليوم";
+    };
+    'manage.reversalOf': {
+        readonly kind: "badge";
+        readonly text: "تلغي حركة {date}";
+    };
+    'manage.cancelledOn': {
+        readonly kind: "badge";
+        readonly text: "أُلغيت {date}";
+    };
+    'manage.aDeliver': {
+        readonly kind: "button";
+        readonly text: "تم التسليم";
+    };
+    'manage.aCollectNow': {
+        readonly kind: "button";
+        readonly text: "حصّل الآن";
+    };
+    'manage.aHideTracker': {
+        readonly kind: "button";
+        readonly text: "إخفاء من المتتبّع";
+    };
+    'manage.stCancelled': {
+        readonly kind: "badge";
+        readonly text: "ملغى";
+    };
+    'manage.stScheduled': {
+        readonly kind: "badge";
+        readonly text: "مجدول";
+    };
+    'manage.stLate': {
+        readonly kind: "badge";
+        readonly text: "متأخر";
+    };
     'decision.title': {
         readonly kind: "title";
         readonly text: "مراجعة العرض";

@@ -179,6 +179,7 @@
   --mds-layout-row-padding-block: 12px;
   --mds-layout-row-gap: 12px;
   --mds-layout-row-line-gap: 4px;
+  --mds-layout-statement-indent: 16px;
   --mds-layout-hero-padding-phone: 20px;
   --mds-layout-hero-padding-tablet: 24px;
   --mds-layout-well-padding: 12px;
@@ -309,6 +310,11 @@
   --mds-size-chart-label-height: 20px;
   /* MANAGE 3.12 (ن-ر8): the incomplete bar's outline stroke. */
   --mds-size-incomplete-stroke: 1.5px;
+  /* MANAGE 2.6/2.11 (ن-ر2..ن-ر5): the row action's max width, the swipe
+     reveal, the statement row, and the statement indent. */
+  --mds-size-row-action-max: 120px;
+  --mds-size-swipe-action: 96px;
+  --mds-size-statement-row: 40px;
   /* §8.5/3.12 legends: the color swatch square. */
   --mds-size-swatch: 12px;
   --mds-size-bar-max-width: 24px;

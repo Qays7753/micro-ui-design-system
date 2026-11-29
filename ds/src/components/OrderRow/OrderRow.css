@@ -1,0 +1,125 @@
+/*
+ * OrderRow.css — MANAGE-SPECS 2.6. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-order-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--mds-size-row-with-mark);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  padding-block: var(--mds-layout-row-padding-block);
+  overflow: hidden;
+  background-color: var(--mds-color-surface);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-order-row-content {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-gap);
+  inline-size: 100%;
+  min-inline-size: 0;
+  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+}
+
+.mds-order-row--pressed .mds-order-row-content {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-order-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+/* The first line: the name (one line, ellipsized — the badge never
+   clips) then 8 then the badge. */
+.mds-order-row-first {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-inline-size: 0;
+}
+
+.mds-order-row-name {
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-inline-size: 0;
+  flex: 0 1 auto;
+}
+
+.mds-order-row-first .mds-status-badge {
+  flex: none;
+}
+
+.mds-order-row-caption {
+  color: var(--mds-color-text-secondary);
+  min-inline-size: 0;
+}
+
+.mds-order-row-caption-part {
+  display: inline;
+}
+
+/* The trailing action: secondary sm, max 120 wide, one line. */
+.mds-order-row-action {
+  flex: none;
+  max-inline-size: var(--mds-size-row-action-max);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ح38: the revealed swipe button — the track-colored 96 at the row's
+   END; the icon 20 over the caption-strong label, two lines max. */
+.mds-order-row-swipe {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-space-4);
+  padding-inline: var(--mds-space-12);
+  border: none;
+  background-color: var(--mds-color-track);
+  color: var(--mds-color-text-primary);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-order-row-swipe-icon {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-body-size);
+  line-height: 1;
+}
+
+.mds-order-row-swipe-label {
+  color: var(--mds-color-text-primary);
+  text-align: center;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-order-row-content {
+    transition: none;
+  }
+}
+
+/* The isolating wrapper: takes the row's flex sizing, isolates the
+   action's press events (q1). */
+.mds-order-row-action-wrap {
+  flex: none;
+  display: inline-flex;
+  max-inline-size: var(--mds-size-row-action-max);
+}

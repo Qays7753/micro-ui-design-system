@@ -1,0 +1,194 @@
+/**
+ * OrderRow — the manage order row (MANAGE-SPECS 2.6, C-09).
+ *
+ * - The row at row-with-mark WITHOUT an EntityMark (ق2: the names are
+ *   free text): the first line the name body-strong (one line,
+ *   ellipsized) then 8 then the StatusBadge (never clipped — the name
+ *   yields first); the second line the caption parts « · »-separated
+ *   with Money in the text's own color; the END carries the optional
+ *   secondary action (max 120, one line).
+ * - ق1: pressing the ACTION never fires the row's onPress.
+ * - ح38: the swipe (tracker only — the app passes swipeAction) drags
+ *   the content 1:1 toward the START revealing the 96-wide track
+ *   button at the row's END; releasing ≥ 48 (or the velocity) opens
+ *   it, otherwise it closes. One row open at a time per page.
+ * - Screen reader: the row reads «<الاسم>، <الحالة>، <السطر
+ *   الثاني>»; the action reads «<تسميته>، <الاسم>»; the swipe is not
+ *   reachable (the long-press alternative is the app's).
+ */
+import { useRef, useState } from 'react';
+import { usePress } from '../../lib/use-press';
+import { Money } from '../Money/index';
+import { StatusBadge } from '../StatusBadge/index';
+import { Button } from '../Button/index';
+import type { OrderCaptionPart, OrderRowProps } from './OrderRow.types';
+import './OrderRow.css';
+
+/** The swipe's token constants (ح38): the 96 reveal and the 0.5 ratio. */
+const SWIPE_W = 96;
+const SWIPE_OPEN_RATIO = 0.5;
+
+export function OrderRow({
+  label,
+  caption,
+  status,
+  action,
+  swipeAction,
+  mode = 'compact',
+  onPress,
+  className,
+  id,
+  style,
+  ref,
+  ...rest
+}: OrderRowProps) {
+  const { isPressed, pressProps } = usePress({ onPress: () => onPress?.(), disabled: false });
+  const [swipe, setSwipe] = useState(0);
+  const [open, setOpen] = useState(false);
+  const startX = useRef<number | null>(null);
+  const startY = useRef<number | null>(null);
+  const dragging = useRef(false);
+
+  // ح38's capture: horizontal only when |dx| ≥ 1.5 × |dy| past the slop.
+  const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!swipeAction) return;
+    startX.current = e.clientX;
+    startY.current = e.clientY;
+    dragging.current = false;
+  };
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (startX.current === null || startY.current === null) return;
+    const dx = startX.current - e.clientX; // RTL: toward the START
+    const dy = e.clientY - startY.current;
+    if (!dragging.current && Math.abs(dx) > 8 && Math.abs(dx) >= 1.5 * Math.abs(dy)) {
+      dragging.current = true;
+      try {
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+      } catch {
+        /* jsdom: no capture — the drag rides the move events. */
+      }
+    }
+    if (dragging.current) {
+      const base = open ? SWIPE_W : 0;
+      setSwipe(Math.max(0, Math.min(SWIPE_W, base + dx)));
+    }
+  };
+  const onUp = (_e?: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragging.current) {
+      startX.current = null;
+      return;
+    }
+    dragging.current = false;
+    startX.current = null;
+    // ≥ 48 (the 0.5 ratio) opens; otherwise it closes.
+    setOpen(swipe >= SWIPE_W * SWIPE_OPEN_RATIO);
+    setSwipe(0);
+  };
+
+  const sr = [label, status?.label, caption.map(partToString).filter(Boolean).join(' · ')]
+    .filter(Boolean)
+    .join('، ');
+  const shift = open ? SWIPE_W : swipe;
+
+  return (
+    <div
+      ref={ref}
+      id={id}
+      style={style}
+      className={['mds-order-row', isPressed ? 'mds-order-row--pressed' : '', className]
+        .filter(Boolean)
+        .join(' ')}
+      data-ds-check="order-row"
+      {...rest}
+    >
+      <div
+        className="mds-order-row-content"
+        style={{ transform: `translateX(${shift}px)` }}
+        onPointerDown={(e) => {
+          onDown(e);
+          pressProps.onPointerDown(e);
+        }}
+        onPointerMove={(e) => {
+          onMove(e);
+          pressProps.onPointerMove(e);
+        }}
+        onPointerUp={(e) => {
+          onUp(e);
+          pressProps.onPointerUp(e);
+        }}
+        onPointerCancel={(e) => {
+          onUp(e);
+          pressProps.onPointerCancel(e);
+        }}
+      >
+        <span className="mds-order-row-text">
+          <span className="mds-order-row-first">
+            <span className="mds-order-row-name mds-type-body-strong">{label}</span>
+            {status ? (
+              <StatusBadge tone={status.tone} label={status.label} icon={status.icon} />
+            ) : null}
+          </span>
+          <span className="mds-order-row-caption mds-type-caption">
+            {caption.map((part, i) => (
+              <span key={i} className="mds-order-row-caption-part">
+                {i > 0 ? <span aria-hidden="true"> · </span> : null}
+                {partToNode(part, mode)}
+              </span>
+            ))}
+          </span>
+        </span>
+        {action ? (
+          /* An ISOLATING wrapper (q1, 2.6 item 5): the action's own
+             press events stop HERE, never reaching the row's pressProps
+             above it — the action never fires the row's onPress. */
+          <span
+            className="mds-order-row-action-wrap"
+            onClick={(e) => e.stopPropagation()}
+            onPointerDown={(e) => e.stopPropagation()}
+            onPointerUp={(e) => e.stopPropagation()}
+            onPointerCancel={(e) => e.stopPropagation()}
+          >
+            <Button
+              variant="secondary"
+              size="sm"
+              className="mds-order-row-action"
+              aria-label={`${action.label}، ${label}`}
+              onPress={action.onPress}
+            >
+              {action.label}
+            </Button>
+          </span>
+        ) : null}
+      </div>
+      {swipeAction ? (
+        <button
+          type="button"
+          className="mds-order-row-swipe"
+          style={{ inlineSize: `${SWIPE_W}px` }}
+          aria-label={`${swipeAction.label}، ${label}`}
+          tabIndex={-1}
+          onClick={() => swipeAction.onPress()}
+        >
+          <span className="mds-order-row-swipe-icon" aria-hidden="true">✕</span>
+          <span className="mds-order-row-swipe-label mds-type-caption-strong">{swipeAction.label}</span>
+        </button>
+      ) : null}
+      <span className="mds-visually-hidden">{sr}</span>
+    </div>
+  );
+}
+
+/** One caption part as a node (ن-خ5). */
+function partToNode(part: string | OrderCaptionPart, mode: 'compact' | 'detailed'): React.ReactNode {
+  if (typeof part === 'string') return part;
+  return (
+    <>
+      {part.label ? `${part.label} ` : ''}
+      <Money value={part.money} size="md" state={mode === 'detailed' ? 'idle' : undefined} />
+    </>
+  );
+}
+
+function partToString(part: string | OrderCaptionPart): string {
+  return typeof part === 'string' ? part : part.label ?? '';
+}

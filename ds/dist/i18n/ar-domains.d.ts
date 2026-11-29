@@ -1140,6 +1140,78 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "تركيب الرسوم";
     };
+    readonly 'manage.unknownBalance': {
+        readonly kind: "badge";
+        readonly text: "غير معروف";
+    };
+    readonly 'manage.emptyPeriod': {
+        readonly kind: "empty";
+        readonly text: "لا بيانات لهذه الفترة.";
+    };
+    readonly 'manage.srTotal': {
+        readonly kind: "screen-reader";
+        readonly text: "المجموع";
+    };
+    readonly 'manage.srExpand': {
+        readonly kind: "screen-reader";
+        readonly text: "توسيع";
+    };
+    readonly 'manage.srCollapse': {
+        readonly kind: "screen-reader";
+        readonly text: "طي";
+    };
+    readonly 'manage.srHasOrders': {
+        readonly kind: "screen-reader";
+        readonly text: "فيه طلبات";
+    };
+    readonly 'manage.srPrevWeek': {
+        readonly kind: "screen-reader";
+        readonly text: "الأسبوع السابق";
+    };
+    readonly 'manage.srNextWeek': {
+        readonly kind: "screen-reader";
+        readonly text: "الأسبوع التالي";
+    };
+    readonly 'manage.srMonth': {
+        readonly kind: "screen-reader";
+        readonly text: "الشهر";
+    };
+    readonly 'manage.today': {
+        readonly kind: "button";
+        readonly text: "اليوم";
+    };
+    readonly 'manage.reversalOf': {
+        readonly kind: "badge";
+        readonly text: "تلغي حركة {date}";
+    };
+    readonly 'manage.cancelledOn': {
+        readonly kind: "badge";
+        readonly text: "أُلغيت {date}";
+    };
+    readonly 'manage.aDeliver': {
+        readonly kind: "button";
+        readonly text: "تم التسليم";
+    };
+    readonly 'manage.aCollectNow': {
+        readonly kind: "button";
+        readonly text: "حصّل الآن";
+    };
+    readonly 'manage.aHideTracker': {
+        readonly kind: "button";
+        readonly text: "إخفاء من المتتبّع";
+    };
+    readonly 'manage.stCancelled': {
+        readonly kind: "badge";
+        readonly text: "ملغى";
+    };
+    readonly 'manage.stScheduled': {
+        readonly kind: "badge";
+        readonly text: "مجدول";
+    };
+    readonly 'manage.stLate': {
+        readonly kind: "badge";
+        readonly text: "متأخر";
+    };
     readonly 'decision.title': {
         readonly kind: "title";
         readonly text: "مراجعة العرض";
