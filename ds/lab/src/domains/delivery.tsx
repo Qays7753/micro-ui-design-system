@@ -157,10 +157,10 @@ function EvidenceSlotGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['evidence.photoTaken'].text}</span>
         <EvidenceSlot mode="photo" value="https://picsum.photos/seed/delivery/288/216" />
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">code</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.code')}</span>
         <EvidenceSlot mode="code" value={code} error={ar['evidence.codeError'].text} />
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">owner</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.owner')}</span>
         <EvidenceSlot mode="owner" action={<Button variant="secondary" size="sm">{ar['evidence.confirm'].text}</Button>} />
       </div>
     </div>

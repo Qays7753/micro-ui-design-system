@@ -595,6 +595,13 @@ export const arBase = {
   'state.loading': { kind: 'badge', text: 'تحميل' },
   'state.empty': { kind: 'badge', text: 'فراغ' },
   'state.normal': { kind: 'badge', text: 'عادي' },
+  /* VISUAL-REVIEW-B item 7: the variant labels were raw English strings
+     in the gardens — now dictionary keys like every other lab label. */
+  'lab.variant.row': { kind: 'badge', text: 'صف' },
+  'lab.variant.sentence': { kind: 'badge', text: 'جملة' },
+  'lab.variant.navigate': { kind: 'badge', text: 'تنقل' },
+  'lab.variant.code': { kind: 'badge', text: 'رمز' },
+  'lab.variant.owner': { kind: 'badge', text: 'مالك' },
   'state.disabled': { kind: 'badge', text: 'معطّل' },
   'state.longest': { kind: 'badge', text: 'أطول قيمة' },
   'state.sizes': { kind: 'badge', text: 'المقاسات' },

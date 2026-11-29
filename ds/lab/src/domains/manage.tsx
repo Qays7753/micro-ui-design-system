@@ -88,12 +88,12 @@ function LedgerRowGarden() {
 function BalanceRowGarden() {
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">row</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.row')}</span>
         <Surface>
           <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} />
         </Surface>
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">sentence</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.sentence')}</span>
         <Surface>
           <BalanceRow label="سلمى الحوراني" amount={15} ageDays={5} layout="sentence" />
         </Surface>
@@ -120,7 +120,7 @@ function InsightCardGarden() {
           <ChartBars items={[{ label: 'أ', value: 2 }, { label: 'ب', value: 3 }]} />
         </InsightCard>
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">navigate</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.navigate')}</span>
         <InsightCard
           title="الأعلى ربحاً"
           sentence={['قمة الأرباح ', { money: 400 }, ' د']}

@@ -1960,6 +1960,26 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "عادي";
     };
+    readonly 'lab.variant.row': {
+        readonly kind: "badge";
+        readonly text: "صف";
+    };
+    readonly 'lab.variant.sentence': {
+        readonly kind: "badge";
+        readonly text: "جملة";
+    };
+    readonly 'lab.variant.navigate': {
+        readonly kind: "badge";
+        readonly text: "تنقل";
+    };
+    readonly 'lab.variant.code': {
+        readonly kind: "badge";
+        readonly text: "رمز";
+    };
+    readonly 'lab.variant.owner': {
+        readonly kind: "badge";
+        readonly text: "مالك";
+    };
     readonly 'state.disabled': {
         readonly kind: "badge";
         readonly text: "معطّل";
@@ -5533,6 +5553,26 @@ export declare const ar: {
     'state.normal': {
         readonly kind: "badge";
         readonly text: "عادي";
+    };
+    'lab.variant.row': {
+        readonly kind: "badge";
+        readonly text: "صف";
+    };
+    'lab.variant.sentence': {
+        readonly kind: "badge";
+        readonly text: "جملة";
+    };
+    'lab.variant.navigate': {
+        readonly kind: "badge";
+        readonly text: "تنقل";
+    };
+    'lab.variant.code': {
+        readonly kind: "badge";
+        readonly text: "رمز";
+    };
+    'lab.variant.owner': {
+        readonly kind: "badge";
+        readonly text: "مالك";
     };
     'state.disabled': {
         readonly kind: "badge";
