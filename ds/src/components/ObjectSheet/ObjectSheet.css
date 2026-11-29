@@ -1,0 +1,91 @@
+/*
+ * ObjectSheet.css — BATCH2-SPECS §1.19. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* §1.19-5 + BRIEF 12: the sheet's panel fades in at motion.fade — the
+   documented fallback that kills the jump when the connected morph is
+   unavailable (no opener mark, reduced motion, or no Web Animations
+   API). The connected morph itself rides the header mark through the
+   Web Animations API in the component (transform-only). */
+.mds-object-sheet .mds-sheet-panel {
+  animation: mds-object-fade var(--mds-motion-fade-ms) var(--mds-motion-quick-ease);
+}
+
+@keyframes mds-object-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* 23.14 as the gate enforces it: the entry fade stops under reduced
+   motion (the animations-pause rule of every previous unit). */
+@media (prefers-reduced-motion: reduce) {
+  .mds-object-sheet .mds-sheet-panel {
+    animation: none;
+  }
+}
+
+/* The object header (§1.19-2 part 1) rides Sheet's grab-zone header
+   through the additive `header` slot, in the spec's own sequence: the
+   mark 64 at the start, 12, the `title-section` title (سطران: clamped
+   to two lines with an ellipsis, FULL width — the close/actions corner
+   ends above it), then the meta row — the `number-lg` figure with the
+   StatusBadge after it. */
+.mds-object-header {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-space-12);
+}
+
+/* The mark (the app's EntityMark size="lg" = 64) sits at the start of
+   its own row — the close/actions corner lives at the row's end, far
+   from the mark, so no clearance is needed. */
+.mds-object-header-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+
+/* سطران: the title clamps to its two lines with an ellipsis. */
+.mds-object-header-title {
+  margin: 0;
+  color: var(--mds-color-text-primary);
+  text-align: start;
+  align-self: stretch;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* The meta row (§1.19-2 part 1): the figure then the badge. */
+.mds-object-header-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+
+/* The loading header's skeleton column (§1.19-4) — the mark skeleton
+   then the title and figure lines under it. */
+.mds-object-header--loading .mds-object-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-gap);
+  width: 100%;
+}
+
+.mds-object-skeleton-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-gap);
+  width: 100%;
+}

@@ -28,6 +28,13 @@ export interface SheetProps extends HTMLAttributes<HTMLDivElement> {
    *  over it). Sits OUTSIDE the drag zone like the close itself.
    *  Purely additive: omitted entirely when not passed. */
   headerActions?: ReactNode;
+  /** A structured header rendered INSIDE the grab zone in place of the
+   *  bare title line (BATCH2-SPECS §1.19: ObjectSheet's object header —
+   *  the mark 64, the two-line title, the value and the badge — while
+   *  the close and `headerActions` keep their absolute corners).
+   *  Purely additive: omitted → the plain `<h2>` title exactly as
+   *  before. The dialog's `aria-label` still carries `label`. */
+  header?: ReactNode;
   /** The sheet body: surfaces, Metric, StatusTrack, LinkedObjects,
    *  ActivityLog, and ONE ActionBar at the bottom (23.24 Sheet row). */
   children?: ReactNode;

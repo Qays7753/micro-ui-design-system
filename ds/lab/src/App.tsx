@@ -20,8 +20,8 @@
 import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice } from '@micro/ds';
+import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, MoreIcon, NoteIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 import './app.css';
@@ -101,6 +101,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'linked-objects', name: t('title.linkedObjects') },
   { id: 'error-state', name: t('title.errorState') },
   { id: 'permission-notice', name: t('title.permissionNotice') },
+  { id: 'object-sheet', name: t('title.objectSheet') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -347,6 +348,22 @@ export function App() {
     setBannerBusy(true);
     window.setTimeout(() => setBannerBusy(false), 900);
   };
+  // 4.29 — ObjectSheet: the row press opens the full anatomy (the row's
+  // own EntityMark is the shared element of the connected morph); the
+  // state keys open the loading/error/locked forms. The error's retry
+  // REALLY refetches: the sheet rests its loading skeletons, then the
+  // anatomy returns.
+  const [objectSheetState, setObjectSheetState] = useState<'idle' | 'loading' | 'error' | 'locked'>('idle');
+  const [objectSheetOpen, setObjectSheetOpen] = useState(false);
+  const [objectActionsOpen, setObjectActionsOpen] = useState(false);
+  const openObjectSheet = (state: 'idle' | 'loading' | 'error' | 'locked') => {
+    setObjectSheetState(state);
+    setObjectSheetOpen(true);
+  };
+  const retryObjectSheet = () => {
+    setObjectSheetState('loading');
+    window.setTimeout(() => setObjectSheetState('idle'), 600);
+  };
   const [tierItemsClosed, setTierItemsClosed] = useState<readonly PriceTier[]>([
     { value: 'c1', from: 1, to: 4, price: 3 },
     { value: 'c2', from: 5, to: 9, price: 2.75 },
@@ -566,6 +583,93 @@ export function App() {
       {linkedOpen ? (
         <Sheet label={t('lab.linkedDetail')} onDismiss={() => setLinkedOpen(null)}>
           <div className="lab-note">{linkedOpen.label}</div>
+        </Sheet>
+      ) : null}
+      {objectSheetOpen ? (
+        /* 4.29 — §1.19's own anatomy with §1.19-10's data (order 1175 for
+            سلمى الحوراني): the structured header, the linked objects, the
+            two information surfaces, the activity log, and ONE ActionBar.
+            StatusTrack joins at the branch merge (built on design-system-b
+            per the plan). The state keys open the loading/error/locked
+            forms; the error's retry recovers into this anatomy. */
+        <ObjectSheet
+          label="طلب 1175 لسلمى الحوراني"
+          leading={<EntityMark size="lg" value="سلمى الحوراني" />}
+          value={<Money value="45" size="lg" />}
+          trailing={<StatusBadge tone="waiting" label="مجدول" />}
+          state={objectSheetState}
+          onRetry={retryObjectSheet}
+          headerActions={
+            <IconButton label={t('lab.objectSheetMore')} onPress={() => setObjectActionsOpen(true)}>
+              <MoreIcon />
+            </IconButton>
+          }
+          onDismiss={() => setObjectSheetOpen(false)}
+        >
+          <LinkedObjects size="md" items={linkedItems} onPress={(item) => setLinkedOpen(item)} onChange={setLinkedItems} />
+          <Surface>
+            <KeyValueList
+              items={[
+                { label: 'العميل', value: 'سلمى الحوراني' },
+                { label: 'التسليم', value: 'اليوم 4:00 م' },
+                { label: 'الهاتف', value: '079 123 4567' },
+                { label: 'المنطقة', value: 'طبربور' },
+              ]}
+            />
+          </Surface>
+          <Surface>
+            <KeyValueList
+              items={[
+                { label: 'الدفعة المقدمة', value: <Money value="10" /> },
+                { label: 'طريقة الدفع', value: 'نقد' },
+              ]}
+            />
+          </Surface>
+          <ActivityLog
+            items={[
+              { day: 'اليوم', text: <>عمر الزعبي أرسل عرض سعر <Money value="3" /></>, time: '9:40 ص' },
+              { day: 'اليوم', text: 'أنت أنشأت الطلب', time: '9:15 ص' },
+              { day: 'أمس', text: 'سلمى الحوراني أكدت الطلب', time: '4:00 م' },
+              { day: 'أمس', text: 'أنت عدّلت موعد التسليم', time: '12:30 م' },
+              { day: 'الجمعة 27/11/2026', text: 'أنت أضفت بندًا للطلب', time: '11:05 ص' },
+            ]}
+          />
+          <ActionBar
+            label={t('lab.objectSheetNext')}
+            onPress={() => {
+              setObjectSheetOpen(false);
+              setToastText(t('toast.orderCompleted'));
+            }}
+          />
+        </ObjectSheet>
+      ) : null}
+      {objectActionsOpen ? (
+        /* 23.24(7) — the more button's actions menu: a content-height
+            sheet of 56 rows; the destructive action in status-problem-fg.
+            The delete routes through ConfirmSheet (12.أ) after closing
+            the object sheet, so the stack never exceeds two. */
+        <Sheet label={t('lab.objectSheetMore')} onDismiss={() => setObjectActionsOpen(false)}>
+          <div className="lab-object-menu" role="menu">
+            <ObjectRow
+              leading={<NoteIcon size={20} />}
+              label={t('lab.objectSheetEdit')}
+              onPress={() => {
+                setObjectActionsOpen(false);
+                setObjectSheetOpen(false);
+                setToastText(t('lab.objectSheetEdit'));
+              }}
+            />
+            <ObjectRow
+              leading={<TrashIcon size={20} />}
+              label={t('lab.objectSheetDelete')}
+              className="lab-object-menu-delete"
+              onPress={() => {
+                setObjectActionsOpen(false);
+                setObjectSheetOpen(false);
+                setConfirmOpen(true);
+              }}
+            />
+          </div>
         </Sheet>
       ) : null}
     </>
@@ -2529,6 +2633,35 @@ export function App() {
             <Surface>
               <PermissionNotice label={t('lab.permissionDriver')} />
             </Surface>
+          </div>
+        </section>
+
+        {/* ---- ObjectSheet (§1.19): the object details sheet ---- */}
+        <section className="lab-section" id="object-sheet">
+          <h2 className="lab-title">{t('lab.h.objectSheet')}<span className="lab-tech">{t('title.objectSheet')}</span></h2>
+          <p className="lab-note">{t('lab.objectSheetHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.19-10's data: the row carries its own EntityMark — the
+                shared element of the connected morph into the header. */}
+            <Surface>
+              <ObjectRow
+                leading="سلمى الحوراني"
+                label="طلب 1175"
+                caption="سلمى الحوراني"
+                value={<Money value="45" />}
+                trailing={<StatusBadge tone="waiting" label="مجدول" />}
+                onPress={() => openObjectSheet('idle')}
+              />
+            </Surface>
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('state.loading')}</span>
+            <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => openObjectSheet('loading')}>{t('state.loading')}</Button>
+            <span className="lab-label">{t('state.error')}</span>
+            <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => openObjectSheet('error')}>{t('state.error')}</Button>
+            <span className="lab-label">{t('state.locked')}</span>
+            <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => openObjectSheet('locked')}>{t('state.locked')}</Button>
           </div>
         </section>
 

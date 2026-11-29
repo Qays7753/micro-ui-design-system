@@ -1356,6 +1356,54 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "المالية خارج صلاحيات دورك.";
     };
+    readonly 'title.objectSheet': {
+        readonly kind: "title";
+        readonly text: "تفاصيل الكائن";
+    };
+    readonly 'lab.h.objectSheet': {
+        readonly kind: "title";
+        readonly text: "ورقة الكائن";
+    };
+    readonly 'lab.objectSheetHint': {
+        readonly kind: "help";
+        readonly text: "الرأس والأجزاء والخطوة التالية بحالاتها.";
+    };
+    readonly 'lab.objectSheetMore': {
+        readonly kind: "button";
+        readonly text: "خيارات الكائن";
+    };
+    readonly 'lab.objectSheetNext': {
+        readonly kind: "button";
+        readonly text: "أكمل الطلب";
+    };
+    readonly 'lab.objectSheetEdit': {
+        readonly kind: "button";
+        readonly text: "تعديل الطلب";
+    };
+    readonly 'lab.objectSheetDelete': {
+        readonly kind: "button";
+        readonly text: "حذف الطلب";
+    };
+    readonly 'confirm.deleteOrderTitle': {
+        readonly kind: "title";
+        readonly text: "تحذف الطلب؟";
+    };
+    readonly 'toast.orderCompleted': {
+        readonly kind: "success";
+        readonly text: "اكتمل الطلب";
+    };
+    readonly 'toast.orderDeleted': {
+        readonly kind: "success";
+        readonly text: "حُذف الطلب";
+    };
+    readonly 'state.error': {
+        readonly kind: "badge";
+        readonly text: "خطأ";
+    };
+    readonly 'state.locked': {
+        readonly kind: "badge";
+        readonly text: "مقفل";
+    };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";
