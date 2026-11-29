@@ -32,6 +32,9 @@ import { useFlipRows } from '../flipRows';
 import { PRESENCE_ENTER_TOTAL, PRESENCE_LEAVE_MS, usePresence } from '../usePresence';
 import { swipeTransitionStyle, useSwipeAction } from '../useSwipeAction';
 import { staggerRootAttrs, useStaggerOnce } from '../stagger';
+import { useChartMorph, type BarDatum } from '../chartMorph';
+import { useExpandInPlace } from '../expandInPlace';
+import { useLiveExpiry } from '../useLiveExpiry';
 import { SaveButton } from '../saveButton';
 import { SHEET_CLOSED_EVENT } from '../sheetMotionBridge';
 import { useSkeletonGate } from '../skeletonGate';
@@ -234,6 +237,177 @@ function StaggerDemo() {
       <button type="button" className="sim-motion-lab__run" data-lab-stagger-run="yes" onClick={() => setRun((v) => v + 1)}>
         أعد التتابع (ح13)
       </button>
+    </span>
+  );
+}
+
+
+/* ── عروض M9 — الرسوم والمسار والدفع والوقت الحي والتوسيع في المكان ── */
+
+const WEEK_A: BarDatum[] = [
+  { key: 'd1', value: 40 }, { key: 'd2', value: 65 }, { key: 'd3', value: 30 },
+  { key: 'd4', value: 80 }, { key: 'd5', value: 55 },
+];
+const WEEK_B: BarDatum[] = [
+  { key: 'd1', value: 70 }, { key: 'd2', value: 20 }, { key: 'd3', value: 60 },
+  { key: 'd4', value: 45 }, { key: 'd5', value: 90 },
+];
+const WEEK_LONG: BarDatum[] = [
+  { key: 'd1', value: 40 }, { key: 'd2', value: 65 }, { key: 'd3', value: 30 },
+  { key: 'd4', value: 80 }, { key: 'd5', value: 55 }, { key: 'd6', value: 35 }, { key: 'd7', value: 60 },
+];
+
+/** ح19/ح20 — رسم أعمدة تجريبي بأداة useChartMorph. */
+function ChartDemo() {
+  const chart = useChartMorph(WEEK_A);
+  return (
+    <span data-lab-chart={chart.phase} data-lab-chart-labels={chart.labelsHidden ? 'hidden' : 'shown'}>
+      <div
+        className="sim-chart"
+        data-sim-chart={chart.phase === 'idle' ? undefined : chart.phase}
+        data-sim-chart-fade={chart.fadeContainer ? 'true' : undefined}
+      >
+        <div className="sim-chart__bars">
+          {chart.bars.map((b) => (
+            <div key={b.key} className="sim-chart__bar-wrap" data-flip-key={b.key}>
+              <div
+                className="sim-chart__bar"
+                data-sim-morph={b.scaleYFrom !== null ? 'from' : b.zeroReveal ? 'zero-in' : b.zeroHide ? 'zero-out' : undefined}
+                style={(b.scaleYFrom !== null
+                  ? ({ '--sim-chart-from': String(b.scaleYFrom), height: `${b.value}%` } as React.CSSProperties)
+                  : { height: `${b.value}%` }) as React.CSSProperties}
+              />
+            </div>
+          ))}
+        </div>
+        <div className="sim-chart__labels" data-sim-labels={chart.labelsHidden ? 'hidden' : chart.phase === 'morphing' ? 'in' : undefined}>
+          <span>القيم المكتوبة تخفى أثناء morph وتعود بعد 280</span>
+        </div>
+      </div>
+      <button type="button" className="sim-motion-lab__run" data-testid="lab-chart-appear" data-lab-chart-appear="yes" onClick={chart.appear}>
+        شغّل الظهور (ح19)
+      </button>
+      <button type="button" className="sim-motion-lab__run" data-lab-chart-morph="yes" onClick={() => chart.morph(WEEK_B)}>
+        بدّل البيانات (ح20)
+      </button>
+      <button type="button" className="sim-motion-lab__run" data-lab-chart-diff="yes" onClick={() => chart.morph(WEEK_LONG)}>
+        عدد مختلف (تلاشٍ sm)
+      </button>
+    </span>
+  );
+}
+
+/** ح21 — المسار: زر التقدّم يشغّل الامتلاء والنقطة والنص بأوقات الملحق. */
+function TrackDemo() {
+  const [advance, setAdvance] = useState(0);
+  return (
+    <span data-lab-track={advance === 0 ? 'idle' : 'advancing'} data-sim-track={advance === 0 ? undefined : 'advancing'}>
+      <div className="sim-track">
+        <div className="sim-track__line">
+          <div className="sim-track__fill" style={{ width: advance ? '100%' : '40%' }} />
+          <div className="sim-track__dot" style={{ insetInlineStart: advance ? 'calc(100% - 12px)' : '40%' }} />
+        </div>
+        <div className="sim-track__text">{advance ? 'الخطوة التالية: التسليم' : 'الحالية: التحضير'}</div>
+      </div>
+      <button type="button" className="sim-motion-lab__run" data-lab-track-run="yes" onClick={() => setAdvance((v) => v + 1)}>
+        قدّم المسار (ح21)
+      </button>
+    </span>
+  );
+}
+
+/** ح22 — نسبة الدفع: الشريط scaleX من النسبة القديمة إلى الجديدة. */
+function PayDemo() {
+  const [paid, setPaid] = useState(30);
+  return (
+    <span data-lab-pay={paid} data-sim-pay={paid === 30 ? undefined : 'advancing'}>
+      <div className="sim-pay">
+        <div className="sim-pay__bar">
+          <div className="sim-pay__fill" style={{ width: `${paid}%` }} />
+        </div>
+        <span className="sim-pay__label">المدفوع {paid}%</span>
+      </div>
+      <button type="button" className="sim-motion-lab__run" data-lab-pay-run="yes" onClick={() => setPaid((v) => (v === 30 ? 70 : 30))}>
+        غيّر المدفوع (ح22)
+      </button>
+    </span>
+  );
+}
+
+/** ح23 — الوقت الحي: فحص كل دقيقة محاذى + عند الظهور — بلا عدّاد. */
+function ExpiryDemo() {
+  const [mode, setMode] = useState<'plenty' | 'soon' | 'expired'>('soon');
+  const [actionsClosing, setActionsClosing] = useState(false);
+  // الساعة تُقرأ في رد الضغط (لا في الرسم — react-hooks/purity) وتُخزَّن.
+  const [expiresAt, setExpiresAt] = useState<number | null>(null);
+  const applyMode = (m: 'plenty' | 'soon' | 'expired') => {
+    setExpiresAt(Date.now() + (m === 'plenty' ? 5 * 60 * 60 * 1000 : m === 'soon' ? 40 * 60 * 1000 : -1000));
+  };
+  // البداية: «قريبًا» تُطبَّق من أول تفاعل؛ قبلها يظهر الطور Plenty الافتراضي.
+  const live = useLiveExpiry(expiresAt ?? Number.MAX_SAFE_INTEGER - 10 ** 12);
+  // طور إغلاق الأزرار: عند «انتهى» تبقى 120 وتخفت exit.sm ثم تُنزع.
+  useEffect(() => {
+    if (live.phase !== 'expired') return undefined;
+    setActionsClosing(true);
+    const t = window.setTimeout(() => setActionsClosing(false), 200);
+    return () => window.clearTimeout(t);
+  }, [live.phase]);
+  return (
+    <span data-lab-expiry={live.phase}>
+      <div
+        className="sim-expiry"
+        data-sim-expiry={live.phase === 'plenty' ? undefined : `${live.phase}-in`}
+      >
+        <span className="sim-expiry__line">ينتهي 1:00 م</span>
+        {live.phase === 'soon' ? <span className="sim-expiry__badge">ينتهي قريباً</span> : null}
+        {live.phase === 'expired' ? <span className="sim-expiry__state">انتهى</span> : null}
+        {live.phase !== 'expired' || actionsClosing ? (
+          <span className="sim-expiry__actions">
+            <button type="button" className="sim-motion-lab__run">أبقِ العرض</button>
+          </span>
+        ) : null}
+      </div>
+      <button type="button" className="sim-motion-lab__run" data-lab-expiry-recheck="yes" onClick={live.recheck}>
+        فحص الآن (ح23)
+      </button>
+      <span className="sim-motion-lab__meta">الفحص التالي بعد {Math.round(live.nextTickInMs / 1000)} ثانية — محاذى لبداية الدقيقة</span>
+      <button
+        type="button"
+        className="sim-motion-lab__run"
+        data-lab-expiry-mode="expired"
+        onClick={() => {
+          const next = mode === 'expired' ? 'soon' : 'expired';
+          setMode(next);
+          applyMode(next);
+        }}
+      >
+        مرّر الوقت (منتهي↔قريب)
+      </button>
+    </span>
+  );
+}
+
+/** ح39 — التوسيع والطي في المكان: قصّ الحاوي + FLIP ما بعده (في المختبر
+   على عنصر مستقل — والاستعمال الحقيقي «إظهار المزيد» في نموذج الطلب). */
+function ExpandDemo() {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const ex = useExpandInPlace(ref);
+  return (
+    <span data-lab-expand={ex.expanded ? 'open' : 'closed'}>
+      <div className="sim-expand" ref={ref} style={ex.clipStyle}>
+        <div className="sim-motion-lab__fake-row">المشروع: ورشة الياسمين للخياطة</div>
+        {ex.expanded ? (
+          <div className="sim-motion-lab__fake-row" style={ex.contentStyle}>
+            البيانات: أرباح الشهر ومجاميع الصناديق ومستحقات الأسبوع
+          </div>
+        ) : null}
+      </div>
+      <button type="button" className="sim-motion-lab__run" data-lab-expand-run="yes" onClick={ex.toggle}>
+        {ex.expanded ? 'أطوِ (ح39)' : 'إظهار المزيد (ح39)'}
+      </button>
+      <span className="sim-expand__arrow" style={ex.arrowStyle} data-lab-expand-arrow={ex.expanded ? '180' : '0'}>
+        ▾
+      </span>
     </span>
   );
 }
@@ -535,6 +709,47 @@ export function MotionLab() {
             </div>
             <div className="sim-motion-lab__row-end">
               <NotificationsButton value={3} label="الإشعارات، 3 غير مقروءة" onPress={() => undefined} />
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="chart">
+            <div className="sim-motion-lab__row-info">
+              <b>ح19 الظهور + ح20 تغيّر البيانات</b>
+              <span className="sim-motion-lab__meta">
+                الظهور opacity في {ms(MOTION.chart.appear)} بلا نمو (الممنوع)؛ التغيّر scaleY(القديم÷الجديد)→1 في {ms(MOTION.chart.morph)} move والأصل خط الصفر، والقيم بعد {ms(MOTION.chart.morph)}؛ عدد مختلف = تلاشٍ sm
+              </span>
+              <ChartDemo />
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="track-pay">
+            <div className="sim-motion-lab__row-info">
+              <b>ح21 المسار + ح22 نسبة الدفع</b>
+              <span className="sim-motion-lab__meta">
+                الامتلاء {ms(MOTION.track.fill)} من اليمين، النقطة {ms(MOTION.track.dot)} بعد {ms(MOTION.track['dot-delay'])}، النص {ms(MOTION.track.text)} بعد {ms(MOTION.track['text-delay'])} — والشريط {ms(MOTION.duration.md)} بأصل اليمين
+              </span>
+              <TrackDemo />
+              <PayDemo />
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="expiry">
+            <div className="sim-motion-lab__row-info">
+              <b>ح23 الوقت الحي</b>
+              <span className="sim-motion-lab__meta">
+                فحص كل {ms(MOTION.time.tick)} محاذى لبداية الدقيقة + عند الظهور — الشارة xs والحالة xs والأزرار exit.sm — **بلا عدّاد**
+              </span>
+              <ExpiryDemo />
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="expand">
+            <div className="sim-motion-lab__row-info">
+              <b>ح39 التوسيع والطي في المكان (§6.1 مانج)</b>
+              <span className="sim-motion-lab__meta">
+                قصّ الحاوي inset بالاستدارة في {ms(MOTION.duration.md)} ميكرو (استثناء 3.7-1)، المحتوى {ms(MOTION.duration.sm)} بعد 80 والطي بعكسه، السهم 180 — **بلا height ولا تمرير تلقائي**
+              </span>
+              <ExpandDemo />
             </div>
           </div>
 

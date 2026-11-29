@@ -822,3 +822,207 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   width: 100%;
 }
 
+
+/* === M9 — البيانات (ح19–ح23) والتوسيع في المكان (ح39، §6.1 مانج) === */
+
+/* ح19 — ظهور الرسم: الرسم كله opacity 0→1 في chart.appear 200 بـmicro
+   بلا نمو ولا scaleY من الصفر (الممنوع). تقليل الحركة xs. */
+@keyframes ds-chart-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[data-ds-motion-tier] [data-sim-chart='appearing'] {
+  animation: ds-chart-appear calc(var(--ds-motion-chart-appear) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+}
+
+[data-ds-motion-reduced='true'] [data-sim-chart='appearing'] {
+  animation-duration: calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale));
+}
+
+/* ح20 — تغيّر بيانات الرسم (أعمدة): العمود scaleY(القديم÷الجديد)→1 بأصل
+   خط الصفر (تحت في RTL كما في الرسم العمودي)، والقيم opacity 0 حتى بعد
+   morph ثم labels-in 120. عمود 0→غير0 يظهر بتلاشٍ والعكس يختفي. الحاوي
+   في طور morphing بعدد مختلف: تلاشٍ متقاطع sm. */
+@keyframes ds-chart-morph {
+  from {
+    transform: scaleY(var(--sim-chart-from, 1));
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+[data-ds-motion-tier] [data-sim-chart='morphing'] .sim-chart__bar[data-sim-morph='from'] {
+  transform-origin: bottom;
+  animation: ds-chart-morph calc(var(--ds-motion-chart-morph) * var(--ds-motion-scale))
+    var(--ds-motion-ease-move);
+}
+
+@keyframes ds-chart-labels-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[data-ds-motion-tier] [data-sim-chart='morphing'] .sim-chart__labels[data-sim-labels='hidden'] {
+  opacity: 0;
+}
+
+[data-ds-motion-tier] [data-sim-chart='morphing'] .sim-chart__labels[data-sim-labels='in'] {
+  animation: ds-chart-labels-in calc(var(--ds-motion-chart-labels-in) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+}
+
+@keyframes ds-chart-zero-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[data-ds-motion-tier] .sim-chart__bar[data-sim-morph='zero-in'] {
+  animation: ds-chart-zero-in calc(var(--ds-motion-chart-morph) * var(--ds-motion-scale))
+    var(--ds-motion-ease-move);
+}
+
+@keyframes ds-chart-zero-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+[data-ds-motion-tier] .sim-chart__bar[data-sim-morph='zero-out'] {
+  animation: ds-chart-zero-out calc(var(--ds-motion-chart-morph) * var(--ds-motion-scale))
+    var(--ds-motion-ease-move);
+}
+
+[data-ds-motion-tier='light'] [data-sim-chart='morphing'] .sim-chart__bar[data-sim-morph='from'],
+[data-ds-motion-reduced='true'] [data-sim-chart='morphing'] .sim-chart__bar[data-sim-morph='from'] {
+  animation: sim-fade-in calc(var(--ds-motion-duration-sm) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+}
+
+/* ح21 — تقدّم المسار: الامتلاء scaleX(0→1) بأصل بداية السطر (اليمين في
+   RTL — transform-origin: right)، النقطة scale(0.6→1) بعد 200، النص
+   تلاشٍ بعد 280. الرجوع/الإلغاء: تلاشٍ متقاطع sm للمكوّن كله. */
+@keyframes ds-track-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+[data-ds-motion-tier] [data-sim-track='advancing'] .sim-track__fill {
+  transform-origin: right;
+  animation: ds-track-fill calc(var(--ds-motion-track-fill) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+}
+
+@keyframes ds-track-dot {
+  from {
+    transform: scale(var(--ds-motion-track-dot-from-scale));
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+[data-ds-motion-tier] [data-sim-track='advancing'] .sim-track__dot {
+  animation: ds-track-dot calc(var(--ds-motion-track-dot) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+  animation-delay: calc(var(--ds-motion-track-dot-delay) * var(--ds-motion-scale));
+}
+
+[data-ds-motion-tier] [data-sim-track='advancing'] .sim-track__text {
+  animation: ds-chart-labels-in calc(var(--ds-motion-track-text) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+  animation-delay: calc(var(--ds-motion-track-text-delay) * var(--ds-motion-scale));
+}
+
+[data-ds-motion-reduced='true'] [data-sim-track='advancing'] .sim-track__fill,
+[data-ds-motion-reduced='true'] [data-sim-track='advancing'] .sim-track__dot,
+[data-ds-motion-reduced='true'] [data-sim-track='advancing'] .sim-track__text {
+  animation-duration: calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale));
+  animation-delay: 0s;
+}
+
+/* ح22 — تغيّر نسبة الدفع: الشريط scaleX(النسبة القديمة÷الجديدة)→1 بأصل
+   اليمين — والأرقام بـح17. */
+[data-ds-motion-tier] [data-sim-pay='advancing'] .sim-pay__fill {
+  transform-origin: right;
+  animation: ds-track-fill calc(var(--ds-motion-duration-md) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+}
+
+/* ح23 — الوقت الحي: الشارة xs والأزرار exit.sm (الفحص محاذى لبداية
+   الدقيقة من الأداة) — بلا عدّاد. */
+@keyframes ds-fade-xs {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[data-ds-motion-tier] [data-sim-expiry='soon-in'] .sim-expiry__badge,
+[data-ds-motion-tier] [data-sim-expiry='expired-in'] .sim-expiry__state {
+  animation: ds-fade-xs calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+}
+
+@keyframes ds-exit-sm {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+[data-ds-motion-tier] [data-sim-expiry='expired-in'] .sim-expiry__actions {
+  animation: ds-exit-sm calc(var(--ds-motion-exit-sm) * var(--ds-motion-scale)) var(--ds-motion-ease-exit)
+    forwards;
+}
+
+/* ح39 — التوسيع والطي في المكان: القصّ والسهم والأكشاف كلها من الأداة
+   (inline) — استثناء الملحق 3.7 (1): clip-path inset مسموح على حاويات
+   ح39، ويُضاف كقاعدة صريحة هنا ليقبلها الفحص. */
+.sim-expand {
+  overflow: hidden;
+}
+
+.sim-expand__arrow {
+  display: inline-flex;
+}
+
+/* ح20 — عدد الخانات مختلف: الرسم كله تلاشٍ متقاطع sm 200 (الحاوي). */
+@keyframes ds-chart-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[data-ds-motion-tier] [data-sim-chart='morphing'][data-sim-chart-fade='true'] {
+  animation: ds-chart-fade calc(var(--ds-motion-duration-sm) * var(--ds-motion-scale))
+    var(--ds-motion-ease-micro);
+}

@@ -36,6 +36,15 @@ MOTION_PENDING_DELAY_MS = 300
 MOTION_STAGGER_MS = 200
 MOTION_PRESENCE_LEAVE_MS = 120
 MOTION_PRESENCE_ENTER_MS = 200
+MOTION_CHART_APPEAR_MS = 200
+MOTION_CHART_MORPH_MS = 280
+MOTION_SM_MS = 200
+MOTION_TRACK_FILL_MS = 280
+MOTION_TRACK_DOT_MS = 160
+MOTION_TRACK_DOT_DELAY_MS = 200
+MOTION_TRACK_TEXT_DELAY_MS = 280
+MOTION_PAY_MS = 280
+MOTION_EXIT_SM_MS = 120
 
 
 def apply_webkit_env():
@@ -866,6 +875,146 @@ def main():
                              and "opacity" in d0["prop"] and d0["tf"] == "none",
                              "ح31 ق1: النقطة opacity 120 ميكرو بلا transform",
                              json.dumps(d0, ensure_ascii=False)))
+
+
+        # ── M9 — البيانات (ح19–ح23) والتوسيع ح39 ──
+        # المختبر ما زال مفتوحًا من فحوص M7/M8 — الصفوف الجديدة هنا.
+        chart_appear_btn = page.locator('[data-lab-motion="chart"] [data-testid="lab-chart-appear"]').first
+        chart_appear_btn.scroll_into_view_if_needed()
+        chart_appear_btn.tap(timeout=5000)
+        print("\n— PRESS ح19: الظهور")
+        time.sleep(0.06)
+        c0 = page.evaluate("""(() => {
+          const el = document.querySelector('[data-sim-chart="appearing"]');
+          if (!el) return null;
+          const cs = getComputedStyle(el);
+          const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+          return { dur: Math.round(toMs(cs.animationDuration)), name: cs.animationName };
+        })()""")
+        results.append(check(page, c0 is not None and c0["name"] == "ds-chart-appear" and abs(c0["dur"] - MOTION_CHART_APPEAR_MS) <= 16,
+                             "ح19: الظهور opacity 200 ميكرو بلا نمو", json.dumps(c0, ensure_ascii=False)))
+        time.sleep(0.3)
+        morph_btn = page.locator('[data-lab-motion="chart"] [data-lab-chart-morph="yes"]').first
+        morph_btn.scroll_into_view_if_needed()
+        morph_btn.tap(timeout=5000)
+        print("\n— PRESS ح20: نفس العدد")
+        time.sleep(0.08)
+        c1 = page.evaluate("""(() => {
+          const bar = document.querySelector('.sim-chart__bar[data-sim-morph="from"]');
+          if (!bar) return null;
+          const cs = getComputedStyle(bar);
+          const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+          return { name: cs.animationName, dur: Math.round(toMs(cs.animationDuration)),
+                   origin: cs.transformOrigin, labels: document.querySelector('.sim-chart__labels')?.getAttribute('data-sim-labels') };
+        })()""")
+        tier_now = page.evaluate("(() => document.documentElement.getAttribute('data-ds-motion-tier'))()")
+        bar_h = page.evaluate("(() => { const b = document.querySelector('.sim-chart__bar[data-sim-morph=\"from\"]'); return b ? b.offsetHeight : 0; })()")
+        origin_y = float((c1["origin"] or "0 0").split(" ")[1].replace("px", "")) if c1 and c1["origin"] else 0
+        # ح20 بالمستوى: كامل = scaleY بأصل خط الصفر 280؛ خفيف/متقلص = تلاشٍ sm
+        # (كلاهما صحيح بالجدول — القياس يطابق مستوى الجلسة على المحرك).
+        ok_full = c1 is not None and c1["name"] == "ds-chart-morph" and abs(c1["dur"] - MOTION_CHART_MORPH_MS) <= 16 and abs(origin_y - bar_h) <= 1.5
+        ok_light = c1 is not None and c1["name"] == "sim-fade-in" and abs(c1["dur"] - MOTION_SM_MS) <= 16
+        results.append(check(page, ok_full or ok_light,
+                             f"ح20: التغيّر بالمستوى ({tier_now}) — scaleY 280 أو تلاشٍ sm والقيم مخفية",
+                             json.dumps({**c1, "bar_h": bar_h, "tier": tier_now}, ensure_ascii=False)))
+        time.sleep(0.5)
+        labels_back = page.evaluate("(() => document.querySelector('.sim-chart__labels')?.getAttribute('data-sim-labels'))()")
+        results.append(check(page, labels_back != "hidden", "ح20: القيم تعود بعد 280+120", str(labels_back)))
+        diff_btn = page.locator('[data-lab-motion="chart"] [data-lab-chart-diff="yes"]').first
+        diff_btn.tap(timeout=5000)
+        print("\n— PRESS ح20: عدد مختلف")
+        time.sleep(0.08)
+        c2 = page.evaluate("(() => { const el = document.querySelector('[data-sim-chart-fade=\"true\"]'); if (!el) return null; const cs = getComputedStyle(el); const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000; return { name: cs.animationName, dur: Math.round(toMs(cs.animationDuration)) }; })()")
+        results.append(check(page, c2 is not None and c2["name"] == "ds-chart-fade" and abs(c2["dur"] - MOTION_SM_MS) <= 16,
+                             "ح20: عدد مختلف — تلاشٍ متقاطع sm 200 للحاوي", json.dumps(c2, ensure_ascii=False)))
+        time.sleep(0.5)
+
+        press('[data-lab-motion="track-pay"] [data-lab-track-run="yes"]', "ح21: قدّم المسار")
+        time.sleep(0.15)
+        t0 = page.evaluate("""(() => {
+          const fill = document.querySelector('.sim-track__fill');
+          const dot = document.querySelector('.sim-track__dot');
+          const text = document.querySelector('.sim-track__text');
+          const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+          const cs = fill ? getComputedStyle(fill) : null;
+          const cds = dot ? getComputedStyle(dot) : null;
+          const cts = text ? getComputedStyle(text) : null;
+          return { fill: cs ? { name: cs.animationName, dur: Math.round(toMs(cs.animationDuration)), origin: cs.transformOrigin } : null,
+                   dot: cds ? { dur: Math.round(toMs(cds.animationDuration)), delay: Math.round(toMs(cds.animationDelay)) } : null,
+                   text: cts ? { dur: Math.round(toMs(cts.animationDuration)), delay: Math.round(toMs(cts.animationDelay)) } : null };
+        })()""")
+        def origin_is_right(origin: str, width: int) -> bool:
+            x = (origin or "").split(" ")[0].replace("px", "")
+            try:
+                return abs(float(x) - width) <= width * 0.1
+            except ValueError:
+                return "right" in (origin or "")
+        fill_w = page.evaluate("(() => { const f = document.querySelector('.sim-track__fill'); return f ? f.getBoundingClientRect().width : 0; })()")
+        results.append(check(page, t0["fill"] is not None and t0["fill"]["name"] == "ds-track-fill"
+                             and abs(t0["fill"]["dur"] - MOTION_TRACK_FILL_MS) <= 16 and origin_is_right(t0["fill"]["origin"], fill_w),
+                             "ح21: الامتلاء 280 من اليمين (RTL)", json.dumps(t0, ensure_ascii=False)))
+        results.append(check(page, t0["dot"] and abs(t0["dot"]["dur"] - MOTION_TRACK_DOT_MS) <= 16
+                             and abs(t0["dot"]["delay"] - MOTION_TRACK_DOT_DELAY_MS) <= 16
+                             and t0["text"] and abs(t0["text"]["delay"] - MOTION_TRACK_TEXT_DELAY_MS) <= 16,
+                             "ح21: النقطة 160 بعد 200 والنص 160 بعد 280", json.dumps(t0, ensure_ascii=False)))
+        press('[data-lab-motion="track-pay"] [data-lab-pay-run="yes"]', "ح22: غيّر المدفوع")
+        time.sleep(0.15)
+        p0 = page.evaluate("""(() => {
+          const fill = document.querySelector('[data-sim-pay="advancing"] .sim-pay__fill');
+          if (!fill) return null;
+          const cs = getComputedStyle(fill);
+          const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+          return { name: cs.animationName, dur: Math.round(toMs(cs.animationDuration)), origin: cs.transformOrigin };
+        })()""")
+        pay_w = page.evaluate("(() => { const f = document.querySelector('[data-sim-pay=\"advancing\"] .sim-pay__fill'); return f ? f.getBoundingClientRect().width : 0; })()")
+        results.append(check(page, p0 is not None and p0["name"] == "ds-track-fill" and abs(p0["dur"] - MOTION_PAY_MS) <= 16
+                             and origin_is_right(p0["origin"], pay_w),
+                             "ح22: الشريط scaleX 280 بأصل اليمين", json.dumps(p0, ensure_ascii=False)))
+
+        # ح23 — بلا عدّاد: الفحص يدوي/محاذى، والشارة xs والأزرار exit.sm
+        mode_btn = page.locator('[data-lab-motion="expiry"] [data-lab-expiry-mode="expired"]').first
+        mode_btn.scroll_into_view_if_needed()
+        mode_btn.tap(timeout=5000)
+        print("\n— PRESS ح23: مرّر الوقت")
+        time.sleep(0.1)
+        e0 = page.evaluate("""(() => {
+          const wrap = document.querySelector('[data-sim-expiry="expired-in"]');
+          if (!wrap) return null;
+          const state = wrap.querySelector('.sim-expiry__state');
+          const actions = wrap.querySelector('.sim-expiry__actions');
+          const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+          return { stateDur: state ? Math.round(toMs(getComputedStyle(state).animationDuration)) : null,
+                   actName: actions ? getComputedStyle(actions).animationName : null,
+                   actDur: actions ? Math.round(toMs(getComputedStyle(actions).animationDuration)) : null };
+        })()""")
+        results.append(check(page, e0 is not None and abs(e0["stateDur"] - MOTION_XS_MS) <= 16
+                             and e0["actName"] == "ds-exit-sm" and abs(e0["actDur"] - MOTION_EXIT_SM_MS) <= 16,
+                             "ح23: الحالة xs والأزرار exit.sm 120 (بلا عدّاد)", json.dumps(e0, ensure_ascii=False)))
+        tick_aligned = page.evaluate("(() => document.querySelector('[data-lab-motion=\"expiry\"]')?.textContent.includes('محاذى لبداية الدقيقة'))()")
+        results.append(check(page, tick_aligned, "ح23: الفحص التالي محاذى لبداية الدقيقة"))
+
+        # ح39 — التوسيع: قصّ بالفرق والسهم 180 وبلا height
+        expand_btn = page.locator('[data-lab-motion="expand"] [data-lab-expand-run="yes"]').first
+        expand_btn.scroll_into_view_if_needed()
+        expand_btn.tap(timeout=5000)
+        print("\n— PRESS ح39: إظهار المزيد")
+        time.sleep(0.1)
+        x0 = page.evaluate("""(() => {
+          const el = document.querySelector('[data-lab-motion="expand"] .sim-expand');
+          const arrow = document.querySelector('[data-lab-expand-arrow]');
+          if (!el) return null;
+          const cs = getComputedStyle(el);
+          const acs = arrow ? getComputedStyle(arrow) : null;
+          return { clip: cs.clipPath, trans: cs.transitionDuration, arrow: acs ? acs.transform : null,
+                   heightAnim: cs.transitionProperty.includes('height') };
+        })()""")
+        results.append(check(page, x0 is not None and x0["clip"] and x0["clip"].startswith("inset(") and x0["arrow"] != "none"
+                             and not x0["heightAnim"],
+                             "ح39: قصّ inset والسهم يدور وبلا height (ق1)",
+                             json.dumps(x0, ensure_ascii=False)))
+        time.sleep(0.5)
+        x1 = page.evaluate("(() => { const el = document.querySelector('[data-lab-motion=\"expand\"] .sim-expand'); return el ? getComputedStyle(el).clipPath : null; })()")
+        results.append(check(page, x1 == "none", "ح39: بعد 280 القصّ مرفوع (clip none)", str(x1)))
 
         # العودة: إغلاق المختبر واللوحة
         press('.sim-motion-lab [aria-label="إغلاق مختبر الحركة"]', "إغلاق المختبر بعد M6")

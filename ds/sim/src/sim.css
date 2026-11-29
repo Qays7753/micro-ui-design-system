@@ -878,3 +878,53 @@ button.sim-later--tap {
   min-height: 48px;
   cursor: pointer;
 }
+
+/* M9 — الرسم التجريبي في المختبر (أعمدة بأصل خط الصفر) والمسار والدفع
+   والانتهاء — أحجام موضعية للمختبر فقط. */
+.sim-chart__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--mds-space-8);
+  height: 96px;
+}
+.sim-chart__bar-wrap {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+.sim-chart__bar {
+  width: 100%;
+  min-height: 2px;
+  background: var(--mds-color-brand-anchor);
+  border-radius: var(--mds-radius-2xs) var(--mds-radius-2xs) 0 0;
+}
+.sim-chart__labels { margin-block-start: var(--mds-space-8); }
+.sim-track__line {
+  position: relative;
+  height: 4px;
+  background: var(--mds-color-surface-well);
+  border-radius: 2px;
+}
+.sim-track__fill { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--mds-color-brand-anchor); border-radius: 2px; }
+.sim-track__dot { position: absolute; top: -4px; width: 12px; height: 12px; background: var(--mds-color-brand-anchor); border-radius: 50%; }
+.sim-track__text { margin-block-start: var(--mds-space-8); }
+.sim-pay__bar { position: relative; height: 8px; background: var(--mds-color-surface-well); border-radius: 4px; }
+.sim-pay__fill { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--mds-color-brand-anchor); border-radius: 4px; }
+.sim-expiry { display: flex; gap: var(--mds-space-8); align-items: center; flex-wrap: wrap; }
+
+/* ح39 — زر «إظهار المزيد» في نماذج المحاكاة: صف نصي بلمس 48 والسهم
+   يدور بأداة expandInPlace. */
+.sim-expand__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  background: none;
+  border: none;
+  color: var(--mds-color-brand-anchor);
+  font: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  min-height: 48px;
+  padding: 0;
+  cursor: pointer;
+}

@@ -32,13 +32,14 @@ import {
   Toggle,
 } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { FUNDS, PROJECTS, fundBalance } from '../data';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../state/types';
 import { LaterMark, moneyText, needsCard, todayNeedsYouList, whenLine } from './parts';
 import { SaveButton } from '../motion/saveButton';
+import { useExpandInPlace } from '../motion/expandInPlace';
 import { minutesSinceOpen } from '../clock';
 import { answerQuestion, askRoleOf, availableQuestions } from '../ask/ask';
 import type { AskResult } from '../ask/types';
@@ -1098,6 +1099,10 @@ export function MovementSheet({ onDismiss }: { onDismiss: () => void }) {
  *  time) — documented in REPORT-SIM as a temporary accommodation. Without a
  *  price the order saves as مسودة (§2.2.5 + ر3.1's expected error). */
 export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
+  // ح39 — «إظهار المزيد»: الملاحظة والحالة الاختيارية تُطوى وتتوسع في
+  // المكان بالقصّ (الاستعمال الحقيقي للأداة في المحاكاة).
+  const expandRef = useRef<HTMLDivElement | null>(null);
+  const expand = useExpandInPlace(expandRef);
   const dispatch = useSimDispatch();
   const [form, setForm] = useState<{
     customer: string;
@@ -1177,19 +1182,33 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
           caption="اختياري"
         />
         {timeInvalid ? <p className="sim-form-help sim-form-help--error">اكتب الوقت مثل 4:00 م أو 16:00.</p> : null}
-        <TextArea
-          label="ملاحظة"
-          value={form.note}
-          onChange={(note) => setForm((f) => ({ ...f, note }))}
-          caption="اختياري"
-        />
-        <SegmentedControl
-          leading={STATUS_SEGMENTS}
-          value={form.status}
-          onChange={(v) => setForm((f) => ({ ...f, status: v as 'confirmed' | 'tentative' }))}
-          disabled={blocked}
-          label="الحالة"
-        />
+        <div className="sim-expand" ref={expandRef} style={expand.clipStyle} data-sim-expand={expand.expanded ? 'open' : 'closed'}>
+          <TextArea
+            label="ملاحظة"
+            value={form.note}
+            onChange={(note) => setForm((f) => ({ ...f, note }))}
+            caption="اختياري"
+            style={expand.contentStyle}
+          />
+          <div style={expand.contentStyle}>
+            <SegmentedControl
+              leading={STATUS_SEGMENTS}
+              value={form.status}
+              onChange={(v) => setForm((f) => ({ ...f, status: v as 'confirmed' | 'tentative' }))}
+              disabled={blocked}
+              label="الحالة"
+            />
+          </div>
+        </div>
+        <button
+          type="button"
+          className="sim-expand__toggle"
+          data-sim-expand-toggle={expand.expanded ? 'open' : 'closed'}
+          onClick={expand.toggle}
+        >
+          <span className="sim-expand__arrow" style={expand.arrowStyle} aria-hidden="true">▾</span>
+          {expand.expanded ? 'أطوِ' : 'إظهار المزيد'}
+        </button>
         {blocked && blockedReason ? <p className="sim-form-help">{blockedReason}</p> : null}
         {!blocked && priceValue === null ? (
           <p className="sim-form-help">بلا سعر يُحفظ «مسودة» ويظهر في «يحتاجك» بخطوة أكمل السعر.</p>
