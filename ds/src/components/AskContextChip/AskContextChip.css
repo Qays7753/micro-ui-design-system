@@ -1,0 +1,26 @@
+/*
+ * AskContextChip.css — BATCH2-SPECS §7.2. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* Not interactive (ق1): a plain element, chip height, r-full,
+   surface-well, the chip padding; one line, clipped. */
+.mds-ask-context-chip {
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--mds-size-chip);
+  max-inline-size: 100%;
+  padding-inline: var(--mds-layout-chip-padding);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface-well);
+  color: var(--mds-color-text-secondary);
+  min-inline-size: 0;
+}
+
+.mds-ask-context-chip-text {
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-inline-size: 0;
+}

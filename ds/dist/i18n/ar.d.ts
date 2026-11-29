@@ -3066,6 +3066,18 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "أرسل";
     };
+    'ask.close': {
+        readonly kind: "button";
+        readonly text: "أغلق Ask Micro";
+    };
+    'ask.offline': {
+        readonly kind: "error";
+        readonly text: "الاتصال انقطع.";
+    };
+    'ask.thinkingSr': {
+        readonly kind: "screen-reader";
+        readonly text: "يعمل Micro على الجواب";
+    };
     'sr.howCalculated': {
         readonly kind: "screen-reader";
         readonly text: "كيف حُسبت {label}";

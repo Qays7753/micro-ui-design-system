@@ -1,0 +1,36 @@
+/*
+ * AskComputedResult.css — BATCH2-SPECS §7.5. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The Surface with the surface-edge border (on the panel's white
+   background): the metric then 8 then the source link. */
+.mds-ask-computed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+/* The source link: caption-strong underlined (23.24 (9)) — plain
+   text-decoration only; the thickness/offset variants stay out (the
+   browser-support lint). */
+.mds-ask-computed-link {
+  align-self: flex-start;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  color: var(--mds-color-brand-anchor);
+  text-decoration: underline;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-ask-computed-link:active {
+  color: var(--mds-color-brand-anchor-pressed);
+}
+
+/* The way line inside the source sheet. */
+.mds-ask-computed-way {
+  color: var(--mds-color-text-secondary);
+}

@@ -1,0 +1,217 @@
+/**
+ * ask.tsx — the B6 Ask Micro wing of the domains lab (plan B). Every
+ * example owns real state or rides a lab-sheet-stage (the press-stable
+ * discipline). Sections: the nine built Ask components + the ask
+ * compose page (§7.11).
+ *
+ * AskInlineTable composes DataTable (1.16) — an agent-1 phase-4 piece
+ * not on this branch: its place stays empty and is listed in REPORT-B
+ * under «يُكمَّل بعد الدمج».
+ */
+import { useState } from 'react';
+import {
+  AskAnswer, AskAboutThis, AskButton, AskComputedResult, AskContextChip, AskLimit, AskNavResult,
+  AskPanel, AskThinking, AskUserMessage, Button, ContextBar, Metric, Money, MovementRow,
+  NotificationsButton, ObjectCard, ProjectSwitcher, Surface, ar, t,
+} from '@micro/ds';
+import type { DomainSection } from './index';
+
+const SOURCE = {
+  caption: 'مجموع حركات «داخل» من 23/11 إلى 29/11',
+  rows: [
+    <MovementRow label="طحين أبيض 50 كغ" caption="مبيعات" direction="in" value="320" />,
+    <MovementRow label="قماش ساتان" caption="مبيعات" direction="in" value="960" />,
+  ],
+};
+
+function AskContextChipGarden() {
+  return (
+    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+      <AskContextChip label="المالية · ورشة الياسمين للخياطة · مالك" />
+    </div>
+  );
+}
+
+function AskUserMessageGarden() {
+  // Every example owns real state: the resend clears the error.
+  const [failed, setFailed] = useState(true);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['ask.contextPrefix'].text.replace('{context}', 'صوتي')}</span>
+        <AskUserMessage label="كم بعت اليوم؟" voice />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['ask.notSent'].text}</span>
+        <AskUserMessage
+          label="كم بعت أمس؟"
+          state={failed ? 'error' : 'idle'}
+          onRetry={() => setFailed(false)}
+        />
+      </div>
+    </div>
+  );
+}
+
+function AskAnswerGarden() {
+  // The retry returns the answer (the honest state pair).
+  const [mode, setMode] = useState<'idle' | 'error'>('error');
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <AskAnswer>
+          <p>
+            بعت هذا الأسبوع <Money value={1280} /> من 32 حركة. أعلى يوم كان الخميس.
+          </p>
+        </AskAnswer>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
+        <AskAnswer state="loading"><p>…</p></AskAnswer>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['ask.incomplete'].text}</span>
+        <AskAnswer state={mode} onRetry={() => setMode('idle')}>
+          <p>لم يكتمل.</p>
+        </AskAnswer>
+      </div>
+    </div>
+  );
+}
+
+function AskComputedResultGarden() {
+  // The source sheet's open/close rides the link's own press.
+  return (
+    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+      <AskComputedResult label="مبيعات الأسبوع" value="1,280" trailing="د" items={SOURCE} />
+    </div>
+  );
+}
+
+function AskNavResultGarden() {
+  // The object opens: the card's own garden shows the sheet's opening
+  // through the app press (the frozen example stays for the compose).
+  const [opened, setOpened] = useState<string | null>(null);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <AskNavResult
+          label="طلب 1175"
+          onPress={() => setOpened(opened === null ? 'طلب 1175' : null)}
+        >
+          {/* The card in its PASSIVE form (no press of its own — the
+              non-nested composition). */}
+          <ObjectCard label="طلب 1175" caption="سلمى الحوراني · فستان سهرة × 2" value={45} />
+        </AskNavResult>
+        {opened ? <span className="lab-label">{opened}</span> : null}
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['ask.gone'].text}</span>
+        <AskNavResult label="طلب 1178" gone>
+          <ObjectCard label="طلب 1178" caption="أبو محمد · طقم صلاة" value={30} />
+        </AskNavResult>
+      </div>
+    </div>
+  );
+}
+
+function AskLimitGarden() {
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <AskLimit label={ar['ask.limitPermission'].text} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['ask.limitData'].text}</span>
+        <AskLimit label={ar['ask.limitData'].text} />
+      </div>
+    </div>
+  );
+}
+
+function AskThinkingGarden() {
+  return (
+    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
+      <AskThinking />
+    </div>
+  );
+}
+
+function AskAboutThisGarden() {
+  // The press opens the panel sample below (a real state change).
+  const [hint, setHint] = useState(false);
+  return (
+    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+      {/* On a Metric OUTSIDE HeroSurface (§7.10 item 1). */}
+      <Metric label="مبيعات الأسبوع" value="1,280" trailing="د" />
+      <AskAboutThis
+        label="مبيعات الأسبوع"
+        value="ما الذي غيّر مبيعات هذا الأسبوع؟"
+        onPress={() => setHint((h) => !h)}
+      />
+      {hint ? <span className="lab-label">{ar['ask.title'].text}</span> : null}
+    </div>
+  );
+}
+
+function AskPanelGarden() {
+  // The honest close loop: the X press plays the exit, then the app
+  // removes and remounts the sample at once.
+  const [sampleKey, setSampleKey] = useState(0);
+  const [sent, setSent] = useState<string | null>(null);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <div className="lab-sheet-stage">
+          <AskPanel
+            key={sampleKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            onDismiss={() => setSampleKey((k) => k + 1)}
+            onSend={(v) => setSent(v)}
+          >
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+            <AskAnswer>
+              <p>
+                بعت هذا الأسبوع <Money value={1280} /> من 32 حركة. أعلى يوم كان الخميس.
+              </p>
+              <AskComputedResult label="مبيعات الأسبوع" value="1,280" trailing="د" items={SOURCE} />
+            </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      {sent ? <div className="lab-row lab-row--full"><span className="lab-label">{sent}</span></div> : null}
+    </div>
+  );
+}
+
+function AskCompose() {
+  // Frozen like every compose page: the AskButton and the panel's wing.
+  return (
+    <div className="lab-compose-screen" data-ds-check="ask-compose">
+      <ContextBar
+        label={t('sr.switchProject')}
+        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => {}} />}
+        trailing={<><NotificationsButton value={3} onPress={() => {}} /><AskButton onPress={() => {}} /></>}
+      />
+      <Surface>
+        <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+        <AskAnswer>
+          <p>بعت كثيرًا.</p>
+        </AskAnswer>
+      </Surface>
+      <div className="lab-row lab-row--full">
+        <Button variant="secondary" size="sm" onPress={() => {}}>{ar['ask.title'].text}</Button>
+      </div>
+    </div>
+  );
+}
+
+export const askSections: DomainSection[] = [
+  { id: 'ask-context-chip', name: t('lab.h.askContextChip'), content: <AskContextChipGarden /> },
+  { id: 'ask-user-message', name: t('lab.h.askUserMessage'), content: <AskUserMessageGarden /> },
+  { id: 'ask-answer', name: t('lab.h.askAnswer'), content: <AskAnswerGarden /> },
+  { id: 'ask-computed-result', name: t('lab.h.askComputedResult'), content: <AskComputedResultGarden /> },
+  { id: 'ask-nav-result', name: t('lab.h.askNavResult'), content: <AskNavResultGarden /> },
+  { id: 'ask-limit', name: t('lab.h.askLimit'), content: <AskLimitGarden /> },
+  { id: 'ask-thinking', name: t('lab.h.askThinking'), content: <AskThinkingGarden /> },
+  { id: 'ask-about-this', name: t('lab.h.askAboutThis'), content: <AskAboutThisGarden /> },
+  { id: 'ask-panel', name: t('lab.h.askPanel'), content: <AskPanelGarden /> },
+  { id: 'ask-compose', name: t('lab.h.askCompose'), content: <AskCompose /> },
+];

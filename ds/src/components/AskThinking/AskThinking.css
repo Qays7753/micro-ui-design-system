@@ -1,0 +1,33 @@
+/*
+ * AskThinking.css — BATCH2-SPECS §7.9. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-ask-thinking {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* The quarter-turn steps (ق2: transform ONLY). */
+.mds-ask-thinking-symbol {
+  display: inline-flex;
+  animation: mds-ask-thinking-step
+    var(--mds-motion-ask-think-step-ms) steps(1, end) infinite;
+}
+
+@keyframes mds-ask-thinking-step {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(90deg); }
+  50% { transform: rotate(180deg); }
+  75% { transform: rotate(270deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Reduced motion (§7.9 item 6): the symbol rests with the skeleton
+   pulse — no rotation. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-thinking-symbol {
+    animation: mds-skeleton-pulse var(--mds-motion-skeleton-pulse-ms)
+      var(--mds-motion-skeleton-pulse-ease) infinite;
+  }
+}

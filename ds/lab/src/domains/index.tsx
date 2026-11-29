@@ -26,6 +26,7 @@ import { ordersSections } from './orders';
 import { deliverySections } from './delivery';
 import { marketSections } from './market';
 import { reviewSections } from './review';
+import { askSections } from './ask';
 
 export const domainSections: DomainSection[] = [
   ...financeSections,
@@ -33,12 +34,15 @@ export const domainSections: DomainSection[] = [
   ...deliverySections,
   ...marketSections,
   ...reviewSections,
+  ...askSections,
   // B1 finance — filled by finance.tsx
   // B2 orders & appointments — filled by orders.tsx
   // B3 delivery — filled by delivery.tsx
   // B4 market — filled by market.tsx
   // B5 review & admin — filled by review.tsx
+  // B6 Ask Micro — filled by ask.tsx
   // B5 review & admin — filled by review.tsx
+  // B6 Ask Micro — filled by ask.tsx
   // B6 Ask Micro — filled by ask.tsx
   // B7 charts — filled by charts.tsx
 ];

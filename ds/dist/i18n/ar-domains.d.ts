@@ -1008,6 +1008,18 @@ export declare const arDomains: {
         readonly kind: "screen-reader";
         readonly text: "أرسل";
     };
+    readonly 'ask.close': {
+        readonly kind: "button";
+        readonly text: "أغلق Ask Micro";
+    };
+    readonly 'ask.offline': {
+        readonly kind: "error";
+        readonly text: "الاتصال انقطع.";
+    };
+    readonly 'ask.thinkingSr': {
+        readonly kind: "screen-reader";
+        readonly text: "يعمل Micro على الجواب";
+    };
     readonly 'sr.howCalculated': {
         readonly kind: "screen-reader";
         readonly text: "كيف حُسبت {label}";
