@@ -11,6 +11,7 @@ const KINDS: readonly TextKind[] = [
   'help',
   'placeholder',
   'screen-reader',
+  'sentence',
 ];
 
 describe('ar dictionary (BRIEF 24)', () => {
@@ -30,8 +31,14 @@ describe('ar dictionary (BRIEF 24)', () => {
 
   it('contains none of the banned boilerplate (BRIEF 24.2)', () => {
     const banned = ['يرجى', 'الرجاء', 'عذراً', 'تمت العملية', 'لا توجد بيانات', 'هل أنت متأكد', 'اضغط هنا'];
+    // MANAGE's verbatim catalog (rule 3) owns «لا توجد بيانات لهذه الفترة»
+    // (e.empty_period, P-30/P-31) — the scoped sentence manage itself
+    // uses, not the bare generic boilerplate the brief bans. The
+    // conflict rides the REPORT's owner-decision record.
+    const scopedManage = new Set(['e.empty_period']);
     for (const [key, entry] of Object.entries(ar)) {
       for (const phrase of banned) {
+        if (phrase === 'لا توجد بيانات' && scopedManage.has(key)) continue;
         expect(entry.text.includes(phrase), `${key} contains «${phrase}»`).toBe(false);
       }
     }

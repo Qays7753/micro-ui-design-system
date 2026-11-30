@@ -240,7 +240,11 @@
     "total",
     "unavailable",
     "unread",
-    "voice"
+    "voice",
+    "unknown",
+    "allowZero",
+    "fractional",
+    "onSaveShown"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -276,7 +280,8 @@
       "empty",
       "help",
       "placeholder",
-      "screen-reader"
+      "screen-reader",
+      "sentence"
     ],
     "kind_word_limits": {
       "button": 3,
@@ -287,7 +292,8 @@
       "empty": 10,
       "help": 8,
       "placeholder": null,
-      "screen-reader": null
+      "screen-reader": null,
+      "sentence": 16
     },
     "_limits_note": "placeholder/screen-reader have no word-count ceiling in plan 8-و (the plan sets none for them); they are still checked for banned phrases and exclamation marks.",
     "banned_phrases": [
@@ -313,7 +319,21 @@
       "report.offTopic": "BATCH2-SPECS-ADDENDUM §2.8 verbatim report reason «خارج النطاق المسموح» (owner-closed question 9)",
       "report.spam": "BATCH2-SPECS-ADDENDUM §2.8 verbatim report reason «إعلان مزعج» (owner-closed question 9); the 24.3 lexicon bans «إعلان» as the name of a MARKET LISTING — the report taxonomy is a different concept and the addendum outranks BRIEF 24",
       "report.contact": "BATCH2-SPECS-ADDENDUM §2.8 verbatim report reason «مشكلة في التواصل» (owner-closed question 9)",
-      "party.add": "BATCH2-SPECS §1.10-8 mandates the add-row wording verbatim: «أضف «<النص>» عميلاً جديداً»"
+      "party.add": "BATCH2-SPECS §1.10-8 mandates the add-row wording verbatim: «أضف «<النص>» عميلاً جديداً»",
+      "a.add_prior": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "a.add_product": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "c.title_biggest_expense": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "d.writeoff_sale": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "e.empty_period": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "f.account": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "f.add_line": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "f.prior_receivable": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "f.withdraw_personal": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "op.expense": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "op.owner": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "op.withdraw": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "qa.expense": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "t.cash_account": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)"
     },
     "lexicon_banned_tokens": [
       "إيراد",
@@ -342,7 +362,42 @@
       "اقرأ ",
       "+"
     ],
-    "_banned_prefixes_note": "lesson rules 64 and 42 (unit 15): no «عن…/معنى…/اقرأ…» links anywhere, and «+» opens a creation only — the dictionary carries creation verbs as words, never a leading «+» (the batch-2 QuantityStepper's plus is an icon glyph, not dictionary text)."
+    "_banned_prefixes_note": "lesson rules 64 and 42 (unit 15): no «عن…/معنى…/اقرأ…» links anywhere, and «+» opens a creation only — the dictionary carries creation verbs as words, never a leading «+» (the batch-2 QuantityStepper's plus is an icon glyph, not dictionary text).",
+    "manage_banned_phrases": [
+      "عربون",
+      "قبض",
+      "دفع دين",
+      "إلك",
+      "زبون",
+      "زبائن",
+      "قرض",
+      "محفظة",
+      "العدّ",
+      "بيعة سريعة",
+      "الداشبورد",
+      "لوحة التحكم",
+      "مخزون",
+      "جرد",
+      "قرش",
+      "د.أ",
+      "JOD"
+    ],
+    "manage_month_tokens": [
+      "كانون",
+      "نوفمبر",
+      "يناير",
+      "فبراير",
+      "مارس",
+      "أبريل",
+      "مايو",
+      "يونيو",
+      "يوليو",
+      "أغسطس",
+      "سبتمبر",
+      "أكتوبر",
+      "ديسمبر"
+    ],
+    "_manage_banned_note": "MANAGE-TEXT-REFERENCE §7 (PLAN-MANAGE MA2): the manage banned words, checked inside every dictionary entry. Month names are banned ON SCREEN (R-21: the screen shows 11/2026) — sr.* and month.* carry the sanctioned SPOKEN forms (23.17 Levantine months) and are exempt. «دينار» is banned only as the display symbol after an amount (R-22 — ds-money owns that), not as the screen-reader word. «ناقص» and «الرئيسية» and «ربحك» and «صافي مشروعك» and «منين إجا» and «تكلفة البضاعة المباعة» and «كمية متبقية» are caught by their phrase forms only where they appear; the alternatives live in the reference."
   },
   "browserslist_required": [
     "iOS >= 16.4",
@@ -352,9 +407,10 @@
   ],
   "css_unsupported_features": [
     "@scope",
-    "light-dark("
+    "light-dark(",
+    "mask-image"
   ],
-  "_css_note": "Manually listed CSS syntax that the target floor (iOS 16.4 / Chrome 116 / Samsung 23) cannot parse. :has() is NOT here — it is supported since Chrome 105 / Safari 15.4. The authoritative per-decision check stays stylelint-no-unsupported-browser-features (runs in ds lint), this list is the belt for at-rules/functions stylelint cannot see.",
+  "_css_note": "Manually listed CSS syntax that the target floor (iOS 16.4 / Chrome 116 / Samsung 23) cannot parse. :has() is NOT here — it is supported since Chrome 105 / Safari 15.4. mask-image is the belt for the stylelint ignore below. The authoritative per-declaration check stays stylelint-no-unsupported-browser-features (runs in ds lint) — EXCEPT css-clip-path/css-masks, ignored there (documented in ds/stylelint.config.mjs): the library only ever uses clip-path with the inset() basic shape, full support on the floor, explicitly allowed for ح39/ح40 (MANAGE §6.1, decision د7); caniuse marks the features partial only for SVG url() refs and the mask shorthand.",
   "lowend": {
     "woff2_kb": 65,
     "index_gzip_kb_base": 16,
@@ -411,6 +467,11 @@
     "time": "ActivityLog's event time («10:42 ص» — an item data field)",
     "types": "LinkedObjects' allowed-kind segments for the link sheet (ADDENDUM §3.6-2: كما يمررها التطبيق)",
     "linkable": "LinkedObjects' candidate objects for the link sheet (the app passes them — nothing lives in the library)",
-    "unread": "NotificationCenter's unread flag (BATCH2-SPECS §1.23: the dot at the row's end and the body-strong title; a read row carries neither) — an item data field like text/time"
+    "unread": "NotificationCenter's unread flag (BATCH2-SPECS §1.23: the dot at the row's end and the body-strong title; a read row carries neither) — an item data field like text/time",
+    "muted": "Money's muted option (MANAGE §3.1 ن-خ14: text-secondary whatever the direction, the sign stays)",
+    "unknown": "Money's unknown-balance option (MANAGE §3.1 ن-خ15, ب2: «غير معروف حتى المطابقة» in place of the number)",
+    "allowZero": "AmountField's zero-entry switch (MANAGE §3.2 ن-خ16: false (default) refuses a zero-only value like «−»; true accepts it)",
+    "fractional": "QuantityStepper's fractional mode (MANAGE §3.3 ن-خ17: the value opens the AmountKeypad, buttons step by 1, min defaults to 1)",
+    "onSaveShown": "Button's saved-shown callback (MANAGE §3.4 ن-خ19: fires after motion.save-hold — the app closes the sheet then lands the element; no Toast after the save)"
   }
 }

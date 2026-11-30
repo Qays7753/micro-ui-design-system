@@ -26,6 +26,9 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
+import { AmountKeypad } from '../AmountKeypad/index';
+import type { KeypadKey } from '../AmountKeypad/index';
+import { Sheet } from '../Sheet/index';
 import { MinusIcon } from '../../icons';
 import { PlusIcon } from '../../icons';
 import { usePress } from '../../lib/use-press';
@@ -40,9 +43,11 @@ export function QuantityStepper({
   label,
   value,
   onChange,
-  min = 0,
+  min,
   max,
   step = 1,
+  fractional = false,
+  unit,
   disabled = false,
   className,
   id,
@@ -50,10 +55,46 @@ export function QuantityStepper({
   ref,
   ...rest
 }: QuantityStepperProps) {
+  // MANAGE §3.3: min defaults to 1 WITH fractional (the manage list 1.2),
+  // 0 without it — the integer default untouched.
+  const effMin = min ?? (fractional ? 1 : 0);
   /** The app owns the value; nothing passed = the lower bound (§1.6-4). */
-  const current = value ?? min;
-  const minusDisabled = disabled || current <= min;
+  const current = value ?? effMin;
+  // Fractional: «−» disabled when (value − 1) < min (§3.3) — 1.5 with
+  // min 1 is the floor. Integer: the standing rule (current ≤ min) —
+  // the same predicate for integers (current − 1 < min ≡ current ≤ min).
+  const minusDisabled = disabled || (fractional ? current - 1 < effMin : current <= effMin);
   const plusDisabled = disabled || (max !== undefined && current >= max);
+  /** The value for display: no trailing zeros — 2.5, never 2.500 (the
+   *  quantity is not money, §3.3). */
+  const displayValue = (): string => {
+    if (!fractional) return String(current);
+    return String(parseFloat(current.toFixed(3)));
+  };
+  /** The keypad sheet of the fractional mode (the value press opens it). */
+  const [keypadOpen, setKeypadOpen] = useState(false);
+  /** The keypad's own STRING draft — the dot must PERSIST between keys
+   *  (a numeric round-trip would eat it: '2.' parses back to 2). */
+  const [keypadDraft, setKeypadDraft] = useState<string | null>(null);
+  /** Apply one keypad key to the draft (≤3 fraction digits), reporting
+   *  every parsable step to the app. */
+  const applyKey = (key: KeypadKey) => {
+    const draftValue = keypadDraft ?? String(parseFloat(current.toFixed(3)));
+    let next: string;
+    if (key === 'backspace') {
+      // drops the last CHARACTER of the displayed value.
+      next = draftValue.slice(0, -1);
+    } else {
+      next = draftValue + key;
+      const parts = next.split('.');
+      if (parts.length > 2 || (parts[1] !== undefined && parts[1].length > 3)) return;
+    }
+    setKeypadDraft(next);
+    const parsed = Number.parseFloat(next);
+    if (!Number.isFinite(parsed)) return;
+    if (parsed < effMin || (max !== undefined && parsed > max)) return;
+    onChange?.(parseFloat(parsed.toFixed(3)));
+  };
 
   /** The typing draft lives only while the field is focused; the displayed
    * value is derived, so an out-of-range draft returns to the bound on
@@ -77,11 +118,14 @@ export function QuantityStepper({
   const doStep = useCallback(
     (direction: 1 | -1) => {
       setDraft(null);
-      const next = (valueRef.current ?? min) + direction * step;
-      if (next < min || (max !== undefined && next > max)) return;
-      onChange?.(next);
+      const base = valueRef.current ?? effMin;
+      const next = fractional
+        ? base + direction
+        : base + direction * step;
+      if (next < effMin || (max !== undefined && next > max)) return;
+      onChange?.(Number.isInteger(next) ? next : Number(next.toFixed(3)));
     },
-    [min, max, step, onChange],
+    [effMin, max, step, onChange, fractional],
   );
   useEffect(() => {
     stepRef.current = doStep;
@@ -121,35 +165,57 @@ export function QuantityStepper({
         startRepeat={() => startRepeat(-1)}
         stopRepeat={stopRepeat}
       />
-      <input
-        type="text"
-        className="mds-quantity-stepper-input mds-type-amount-row"
-        inputMode="numeric"
-        aria-label={label}
-        value={shown}
-        disabled={disabled}
-        onFocus={() => setDraft(String(current))}
-        onChange={(event) => {
-          const raw = event.currentTarget.value;
-          setDraft(raw);
-          const parsed = Number.parseInt(raw, 10);
-          if (Number.isFinite(parsed) && parsed >= min && (max === undefined || parsed <= max)) {
-            onChange?.(parsed);
-          }
-        }}
-        onBlur={() => {
-          const parsed = Number.parseInt(draft ?? '', 10);
-          const bounded = Number.isFinite(parsed)
-            ? Math.min(Math.max(parsed, min), max ?? Number.MAX_SAFE_INTEGER)
-            : current;
-          // a typed value returns to the bound AND snaps to the step grid
-          // (§1.6-5 + the step contract)
-          const snapped = Math.round(bounded / step) * step;
-          const settled = Math.min(Math.max(snapped, min), max ?? Number.MAX_SAFE_INTEGER);
-          if (settled !== current) onChange?.(settled);
-          setDraft(null);
-        }}
-      />
+      {fractional ? (
+        // MANAGE §3.3 ن-خ17: the value opens the keypad (decimal point,
+        // ≤3 places) — no direct typing. The announced value carries the
+        // unit («2.5 كغ», §3.3-3).
+        <span className="mds-quantity-stepper-valuebox">
+          <button
+            type="button"
+            className="mds-quantity-stepper-value mds-type-amount-row"
+            disabled={disabled}
+            aria-label={unit ? `${label} ${displayValue()} ${unit}` : `${label} ${displayValue()}`}
+            data-ds-check="quantity-value"
+            onClick={() => setKeypadOpen(true)}
+          >
+            {displayValue()}
+          </button>
+          {unit ? <span className="mds-quantity-stepper-unit mds-type-body">{unit}</span> : null}
+        </span>
+      ) : (
+        <>
+          <input
+            type="text"
+            className="mds-quantity-stepper-input mds-type-amount-row"
+            inputMode="numeric"
+            aria-label={label}
+            value={shown}
+            disabled={disabled}
+            onFocus={() => setDraft(String(current))}
+            onChange={(event) => {
+              const raw = event.currentTarget.value;
+              setDraft(raw);
+              const parsed = Number.parseInt(raw, 10);
+              if (Number.isFinite(parsed) && parsed >= effMin && (max === undefined || parsed <= max)) {
+                onChange?.(parsed);
+              }
+            }}
+            onBlur={() => {
+              const parsed = Number.parseInt(draft ?? '', 10);
+              const bounded = Number.isFinite(parsed)
+                ? Math.min(Math.max(parsed, effMin), max ?? Number.MAX_SAFE_INTEGER)
+                : current;
+              // a typed value returns to the bound AND snaps to the step grid
+              // (§1.6-5 + the step contract)
+              const snapped = Math.round(bounded / step) * step;
+              const settled = Math.min(Math.max(snapped, effMin), max ?? Number.MAX_SAFE_INTEGER);
+              if (settled !== current) onChange?.(settled);
+              setDraft(null);
+            }}
+          />
+          {unit ? <span className="mds-quantity-stepper-unit mds-type-body">{unit}</span> : null}
+        </>
+      )}
       <StepButton
         icon={<PlusIcon size={20} />}
         name={t('quantity.increase')}
@@ -158,6 +224,27 @@ export function QuantityStepper({
         startRepeat={() => startRepeat(1)}
         stopRepeat={stopRepeat}
       />
+      {fractional && keypadOpen ? (
+        /* §3.3: the keypad in a sheet — the live-sheets registry stacks it
+            at layer.sheet-2 automatically when the stepper rides a sheet. */
+        <Sheet
+          label={label}
+          variant="form"
+          onDismiss={() => {
+            setKeypadOpen(false);
+            setKeypadDraft(null);
+          }}
+        >
+          <AmountKeypad
+            value={keypadDraft ?? String(parseFloat(current.toFixed(3)))}
+            onChange={applyKey}
+            onLongPress={() => {
+              setKeypadDraft(null);
+              onChange?.(effMin);
+            }}
+          />
+        </Sheet>
+      ) : null}
     </div>
   );
 }

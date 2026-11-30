@@ -67,6 +67,7 @@ export declare const tokens: {
         readonly "voice-wave": "brand-signal";
         readonly placeholder: "text-secondary";
         readonly "theme-color": "canvas";
+        readonly "money-in": "status-done-fg";
     };
     readonly font: {
         readonly display: "'Rubik', 'IBM Plex Sans Arabic', sans-serif";
@@ -470,6 +471,12 @@ export declare const tokens: {
         };
         readonly "hold-confirm": {
             readonly ms: 600;
+        };
+        readonly "save-hold": {
+            readonly ms: 200;
+        };
+        readonly "save-hold-reduced": {
+            readonly ms: 500;
         };
     };
     readonly breakpoint: {

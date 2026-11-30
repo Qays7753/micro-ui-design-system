@@ -95,3 +95,54 @@
 .mds-quantity-stepper--disabled {
   cursor: default;
 }
+
+/* MANAGE §3.3 ن-خ18: the unit after the value — 4 away (the amount-unit
+   gap rhythm), body in text-secondary, inside the LTR isolation with the
+   number («2.5 كغ»). */
+.mds-quantity-stepper-unit {
+  flex: none;
+  color: var(--mds-color-text-secondary);
+}
+
+/* The value + its unit ride ONE flex child of the group (the group's own
+   8 gap separates the pair from the buttons; inside the pair the unit
+   sits 4 away — the amount-unit gap rhythm). */
+.mds-quantity-stepper-valuebox {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--mds-layout-amount-unit-gap);
+}
+
+/* §3.3 ن-خ17: the fractional value button — the number's own type, the
+   field's own touch floor, no field chrome (it opens the keypad). */
+.mds-quantity-stepper-value {
+  /* م3: the touch floor is BOTH axes — the value opens the keypad. */
+  min-inline-size: var(--mds-size-touch-min);
+  min-height: var(--mds-size-touch-min);
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+}
+
+/* The value's own 23.2 treatments (the gate's scan presses it too):
+   pressed = surface-pressed like the step buttons; disabled dims. */
+.mds-quantity-stepper-value:active,
+.mds-quantity-stepper-value[data-pressed],
+.mds-quantity-stepper-value--pressed {
+  background-color: var(--mds-color-surface-pressed);
+  border-radius: var(--mds-radius-sm);
+}
+
+.mds-quantity-stepper-value:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+.mds-quantity-stepper-value:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
