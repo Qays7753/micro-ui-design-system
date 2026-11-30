@@ -8,6 +8,7 @@
   display: grid;
   gap: var(--mds-space-8);
   width: 100%;
+  position: relative;
 }
 
 /* The snap strip: each photo the container's width at 4:3, r-md. */
@@ -93,9 +94,6 @@
    targets, each on its own edge (m21) and on top of the stack, under no
    overlay (m23). The words stay for assistive tech, clipped and
    colorless to the eye. */
-.mds-gallery {
-  position: relative;
-}
 .mds-gallery-nav {
   position: absolute;
   /* m23: never under an overlay — the strip's item links (anchors) paint

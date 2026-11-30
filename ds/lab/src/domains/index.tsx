@@ -29,6 +29,7 @@ import { reviewSections } from './review';
 import { askSections } from './ask';
 import { chartSections } from './charts';
 import { manageSections } from './manage';
+import { mb5Sections } from './mb5';
 
 export const domainSections: DomainSection[] = [
   ...financeSections,
@@ -39,6 +40,7 @@ export const domainSections: DomainSection[] = [
   ...askSections,
   ...chartSections,
   ...manageSections,
+  ...mb5Sections,
   // B1 finance — filled by finance.tsx
   // B2 orders & appointments — filled by orders.tsx
   // B3 delivery — filled by delivery.tsx

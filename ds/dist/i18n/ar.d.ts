@@ -236,6 +236,14 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "أمس 5:10 م";
     };
+    readonly 'notify.earlier': {
+        readonly kind: "title";
+        readonly text: "سابقاً";
+    };
+    readonly 'notify.empty': {
+        readonly kind: "empty";
+        readonly text: "الإشعارات تظهر هنا.";
+    };
     readonly 'ask.placeholder': {
         readonly kind: "placeholder";
         readonly text: "اسأل Micro";
@@ -1448,6 +1456,42 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "أشكال ثابتة وجملة وزر دخول، أو سطر وأيقونة.";
     };
+    readonly 'title.notificationCenter': {
+        readonly kind: "title";
+        readonly text: "مركز الإشعارات";
+    };
+    readonly 'lab.h.notificationCenter': {
+        readonly kind: "title";
+        readonly text: "ورقة الإشعارات";
+    };
+    readonly 'lab.notificationCenterHint': {
+        readonly kind: "help";
+        readonly text: "الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.";
+    };
+    readonly 'title.guestShell': {
+        readonly kind: "title";
+        readonly text: "هيكل الزائر";
+    };
+    readonly 'lab.h.guestShell': {
+        readonly kind: "title";
+        readonly text: "شاشة الزائر";
+    };
+    readonly 'lab.guestShellHint': {
+        readonly kind: "help";
+        readonly text: "شريط الزائر: الرمز وحده، وحد مع التمرير.";
+    };
+    readonly 'lab.marketSearch': {
+        readonly kind: "placeholder";
+        readonly text: "ابحث في السوق";
+    };
+    readonly 'lab.marketCategories': {
+        readonly kind: "badge";
+        readonly text: "فئات السوق";
+    };
+    readonly 'toast.signInToSee': {
+        readonly kind: "help";
+        readonly text: "سجّل الدخول لرؤية السعر وطرق التواصل.";
+    };
     readonly 'state.compact': {
         readonly kind: "badge";
         readonly text: "مختصر";
@@ -2111,6 +2155,10 @@ export declare const arBase: {
     readonly 'sr.ask': {
         readonly kind: "screen-reader";
         readonly text: "Ask Micro";
+    };
+    readonly 'sr.unread': {
+        readonly kind: "screen-reader";
+        readonly text: "غير مقروء";
     };
     readonly 'sr.close': {
         readonly kind: "screen-reader";
@@ -3690,6 +3738,250 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "السبب: ";
     };
+    's.quick_actions': {
+        readonly kind: "screen-reader";
+        readonly text: "عمليات سريعة";
+    };
+    'sr.suggestions': {
+        readonly kind: "screen-reader";
+        readonly text: "{n} اقتراحات";
+    };
+    'sr.expand': {
+        readonly kind: "screen-reader";
+        readonly text: "توسيع";
+    };
+    'sr.collapse': {
+        readonly kind: "screen-reader";
+        readonly text: "طي";
+    };
+    'sr.read_only': {
+        readonly kind: "screen-reader";
+        readonly text: "للقراءة فقط";
+    };
+    'sr.prev_month': {
+        readonly kind: "screen-reader";
+        readonly text: "الشهر السابق";
+    };
+    'sr.next_month': {
+        readonly kind: "screen-reader";
+        readonly text: "الشهر التالي";
+    };
+    't.date_today': {
+        readonly kind: "help";
+        readonly text: "التاريخ: اليوم";
+    };
+    't.date_value': {
+        readonly kind: "help";
+        readonly text: "التاريخ: {date}";
+    };
+    'sr.month.1': {
+        readonly kind: "screen-reader";
+        readonly text: "كانون الثاني";
+    };
+    'sr.month.2': {
+        readonly kind: "screen-reader";
+        readonly text: "شباط";
+    };
+    'sr.month.3': {
+        readonly kind: "screen-reader";
+        readonly text: "آذار";
+    };
+    'sr.month.4': {
+        readonly kind: "screen-reader";
+        readonly text: "نيسان";
+    };
+    'sr.month.5': {
+        readonly kind: "screen-reader";
+        readonly text: "أيار";
+    };
+    'sr.month.6': {
+        readonly kind: "screen-reader";
+        readonly text: "حزيران";
+    };
+    'sr.month.7': {
+        readonly kind: "screen-reader";
+        readonly text: "تموز";
+    };
+    'sr.month.8': {
+        readonly kind: "screen-reader";
+        readonly text: "آب";
+    };
+    'sr.month.9': {
+        readonly kind: "screen-reader";
+        readonly text: "أيلول";
+    };
+    'sr.month.10': {
+        readonly kind: "screen-reader";
+        readonly text: "تشرين الأول";
+    };
+    'sr.month.11': {
+        readonly kind: "screen-reader";
+        readonly text: "تشرين الثاني";
+    };
+    'sr.month.12': {
+        readonly kind: "screen-reader";
+        readonly text: "كانون الأول";
+    };
+    'manage.qaSale': {
+        readonly kind: "button";
+        readonly text: "بيع";
+    };
+    'manage.qaCollectPay': {
+        readonly kind: "button";
+        readonly text: "تحصيل وسداد";
+    };
+    'manage.qaExpense': {
+        readonly kind: "button";
+        readonly text: "مصروف";
+    };
+    'manage.qaOwner': {
+        readonly kind: "button";
+        readonly text: "إيداع وسحب";
+    };
+    'manage.opSale': {
+        readonly kind: "help";
+        readonly text: "بيع أو طلب";
+    };
+    'manage.opCollectPay': {
+        readonly kind: "help";
+        readonly text: "تحصيل وسداد";
+    };
+    'manage.opExpense': {
+        readonly kind: "help";
+        readonly text: "مصروف أو شراء";
+    };
+    'manage.opOwner': {
+        readonly kind: "help";
+        readonly text: "إيداع وسحب";
+    };
+    'manage.aNewOperation': {
+        readonly kind: "button";
+        readonly text: "عملية جديدة";
+    };
+    'lab.h.quickActions': {
+        readonly kind: "title";
+        readonly text: "الأزرار السريعة";
+    };
+    'lab.h.qaList': {
+        readonly kind: "title";
+        readonly text: "قائمة الورقة";
+    };
+    'manage.fCategory': {
+        readonly kind: "help";
+        readonly text: "التصنيف";
+    };
+    'manage.catMaterials': {
+        readonly kind: "help";
+        readonly text: "مواد وتغليف";
+    };
+    'manage.catUtilities': {
+        readonly kind: "help";
+        readonly text: "كهرباء ومياه";
+    };
+    'manage.catGas': {
+        readonly kind: "help";
+        readonly text: "غاز";
+    };
+    'manage.catRent': {
+        readonly kind: "help";
+        readonly text: "إيجار";
+    };
+    'manage.catTransport': {
+        readonly kind: "help";
+        readonly text: "تنقّل";
+    };
+    'manage.catAds': {
+        readonly kind: "help";
+        readonly text: "إعلانات";
+    };
+    'manage.catTools': {
+        readonly kind: "help";
+        readonly text: "أدوات";
+    };
+    'manage.catEquipment': {
+        readonly kind: "help";
+        readonly text: "معدات";
+    };
+    'manage.catOther': {
+        readonly kind: "help";
+        readonly text: "أخرى";
+    };
+    'manage.fCustomer': {
+        readonly kind: "help";
+        readonly text: "العميل";
+    };
+    'manage.fSupplier': {
+        readonly kind: "help";
+        readonly text: "المورد";
+    };
+    'manage.fName': {
+        readonly kind: "help";
+        readonly text: "الاسم";
+    };
+    'manage.errNameRequired': {
+        readonly kind: "error";
+        readonly text: "الاسم مطلوب.";
+    };
+    'manage.shortRemaining': {
+        readonly kind: "help";
+        readonly text: "بقي {amount}";
+    };
+    'manage.fDate': {
+        readonly kind: "help";
+        readonly text: "التاريخ";
+    };
+    'manage.errFutureDate': {
+        readonly kind: "error";
+        readonly text: "لا يمكن اختيار تاريخ في المستقبل.";
+    };
+    'manage.linesTitle': {
+        readonly kind: "title";
+        readonly text: "البنود";
+    };
+    'manage.qtyUnitPiece': {
+        readonly kind: "help";
+        readonly text: "قطعة";
+    };
+    'manage.qtyUnitMeter': {
+        readonly kind: "help";
+        readonly text: "م";
+    };
+    'manage.qtyUnitKg': {
+        readonly kind: "help";
+        readonly text: "كغ";
+    };
+    'manage.aEdit': {
+        readonly kind: "button";
+        readonly text: "تعديل";
+    };
+    'manage.errQty': {
+        readonly kind: "error";
+        readonly text: "الكمية غير صالحة.";
+    };
+    'manage.rCancelled': {
+        readonly kind: "button";
+        readonly text: "أُلغي";
+    };
+    'manage.rStillOpen': {
+        readonly kind: "button";
+        readonly text: "ما زال قائماً";
+    };
+    'manage.rSettled': {
+        readonly kind: "help";
+        readonly text: "ما زال قائماً";
+    };
+    'manage.savedResult': {
+        readonly kind: "help";
+        readonly text: "ما زال قائماً";
+    };
+    'manage.sending': {
+        readonly kind: "help";
+        readonly text: "جارٍ الحفظ…";
+    };
+    'manage.failedSave': {
+        readonly kind: "error";
+        readonly text: "تعذّر الحفظ. حاول مرة أخرى.";
+    };
     'button.saveMovement': {
         readonly kind: "button";
         readonly text: "احفظ الحركة";
@@ -3897,6 +4189,14 @@ export declare const ar: {
     'notif.timeYesterday': {
         readonly kind: "help";
         readonly text: "أمس 5:10 م";
+    };
+    'notify.earlier': {
+        readonly kind: "title";
+        readonly text: "سابقاً";
+    };
+    'notify.empty': {
+        readonly kind: "empty";
+        readonly text: "الإشعارات تظهر هنا.";
     };
     'ask.placeholder': {
         readonly kind: "placeholder";
@@ -5101,6 +5401,42 @@ export declare const ar: {
     'lab.lockedDetailsHint': {
         readonly kind: "help";
         readonly text: "أشكال ثابتة وجملة وزر دخول، أو سطر وأيقونة.";
+    };
+    'title.notificationCenter': {
+        readonly kind: "title";
+        readonly text: "مركز الإشعارات";
+    };
+    'lab.h.notificationCenter': {
+        readonly kind: "title";
+        readonly text: "ورقة الإشعارات";
+    };
+    'lab.notificationCenterHint': {
+        readonly kind: "help";
+        readonly text: "الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.";
+    };
+    'title.guestShell': {
+        readonly kind: "title";
+        readonly text: "هيكل الزائر";
+    };
+    'lab.h.guestShell': {
+        readonly kind: "title";
+        readonly text: "شاشة الزائر";
+    };
+    'lab.guestShellHint': {
+        readonly kind: "help";
+        readonly text: "شريط الزائر: الرمز وحده، وحد مع التمرير.";
+    };
+    'lab.marketSearch': {
+        readonly kind: "placeholder";
+        readonly text: "ابحث في السوق";
+    };
+    'lab.marketCategories': {
+        readonly kind: "badge";
+        readonly text: "فئات السوق";
+    };
+    'toast.signInToSee': {
+        readonly kind: "help";
+        readonly text: "سجّل الدخول لرؤية السعر وطرق التواصل.";
     };
     'state.compact': {
         readonly kind: "badge";

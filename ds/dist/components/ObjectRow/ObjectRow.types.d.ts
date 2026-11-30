@@ -23,8 +23,12 @@ export interface ObjectRowProps {
     leading?: ReactNode;
     /** The mark's verification tone when it carries one (23.24(4)). */
     tone?: 'done' | 'waiting';
-    /** The title: body-strong 16/24 text-primary, one line, ellipsized. */
-    label: string;
+    /** The title: body-strong 16/24 text-primary, one line, ellipsized. A
+     *  plain string always; a ReactNode rides it only for a line whose
+     *  AMOUNTS hide with the page (batch-2 §1.23: the notification line —
+     *  Money nodes inside, the ActivityLog text precedent; a string stays
+     *  a string for every other row). */
+    label: string | ReactNode;
     /** The second line: caption 13/20 text-secondary, one line; must NOT
      *  repeat the title (23.4). Omit for a one-line row (still 72 — the
      *  mark starts it — text centered vertically, و-1 هـ1). */

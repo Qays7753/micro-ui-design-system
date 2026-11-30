@@ -1,0 +1,128 @@
+/* QuickActions — MANAGE-COMPONENTS-SPECS §2.1.
+   The row bleeds to the screen edges and scrolls with the page; the
+   chips ride the touch floor of 48; nothing is fixed or sticky. */
+
+/* The row: bleeds past the column padding to both edges (negative
+   margins), scroll-padding restored inside. Plain flow — no fixed,
+   no sticky, no snap, no arrows (ق2, §2.1 item 5). */
+.mds-quick-actions-scroller {
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  min-height: var(--mds-size-touch-min);
+}
+
+/* iOS Safari ignores scrollbar-width — the WebKit rule hides it too. */
+.mds-quick-actions-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.mds-quick-actions-chips {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap);
+  width: max-content;
+}
+
+/* The chip: 48 high (touch floor), content width, capped at 200 with
+   «…» (23.20); the 1.7-ت3 secondary look on canvas: surface fill +
+   hairline surface-edge. Content: icon 20 brand-text, 8 gap, one-line
+   label-strong. */
+.mds-quick-actions-chip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--mds-layout-button-icon-gap);
+  min-height: var(--mds-size-touch-min);
+  max-width: var(--mds-size-chip-max-width);
+  padding-inline: var(--mds-layout-chip-padding);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-quick-actions-chip-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--mds-color-brand-text);
+}
+
+.mds-quick-actions-chip-label {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 200%: the chip grows WITH the text, never below 48, still one line —
+   the scroller absorbs the width (§2.1 item 6). */
+.mds-quick-actions-chip:active,
+.mds-quick-actions-chip[data-pressed] {
+  transform: scale(var(--mds-motion-press-in-scale-button));
+}
+
+.mds-quick-actions-chip--disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-quick-actions-chip--disabled .mds-quick-actions-chip-icon {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* The list: a Surface of row-plain rows (§2.1 item 2) — icon 24
+   brand-text, row-gap, full label body-strong, nothing at the end. */
+.mds-quick-actions-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mds-quick-actions-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-gap);
+  width: 100%;
+  min-height: var(--mds-size-row-plain);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  background: none;
+  border: none;
+  text-align: start;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-quick-actions-row:active,
+.mds-quick-actions-row[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-quick-actions-row-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--mds-color-brand-text);
+}
+
+.mds-quick-actions-row-label {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+  /* 200%: the full label wraps (§2.1 item 6). */
+  overflow-wrap: anywhere;
+}
+
+.mds-quick-actions-row--disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-quick-actions-row--disabled .mds-quick-actions-row-icon {
+  color: var(--mds-color-disabled-fg);
+}

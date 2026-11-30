@@ -84,3 +84,5 @@ export * from './components/EmptyState';
 export * from './components/Skeleton';
 /* Domains (plan B, stage 5) — agent-2 components, one linking line (PLAN-B). */
 export * from './domains';
+
+export * from './components/QuickActions';

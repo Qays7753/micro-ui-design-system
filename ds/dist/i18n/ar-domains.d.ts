@@ -1284,6 +1284,250 @@ export declare const arDomains: {
         readonly kind: "screen-reader";
         readonly text: "السبب: ";
     };
+    readonly 's.quick_actions': {
+        readonly kind: "screen-reader";
+        readonly text: "عمليات سريعة";
+    };
+    readonly 'sr.suggestions': {
+        readonly kind: "screen-reader";
+        readonly text: "{n} اقتراحات";
+    };
+    readonly 'sr.expand': {
+        readonly kind: "screen-reader";
+        readonly text: "توسيع";
+    };
+    readonly 'sr.collapse': {
+        readonly kind: "screen-reader";
+        readonly text: "طي";
+    };
+    readonly 'sr.read_only': {
+        readonly kind: "screen-reader";
+        readonly text: "للقراءة فقط";
+    };
+    readonly 'sr.prev_month': {
+        readonly kind: "screen-reader";
+        readonly text: "الشهر السابق";
+    };
+    readonly 'sr.next_month': {
+        readonly kind: "screen-reader";
+        readonly text: "الشهر التالي";
+    };
+    readonly 't.date_today': {
+        readonly kind: "help";
+        readonly text: "التاريخ: اليوم";
+    };
+    readonly 't.date_value': {
+        readonly kind: "help";
+        readonly text: "التاريخ: {date}";
+    };
+    readonly 'sr.month.1': {
+        readonly kind: "screen-reader";
+        readonly text: "كانون الثاني";
+    };
+    readonly 'sr.month.2': {
+        readonly kind: "screen-reader";
+        readonly text: "شباط";
+    };
+    readonly 'sr.month.3': {
+        readonly kind: "screen-reader";
+        readonly text: "آذار";
+    };
+    readonly 'sr.month.4': {
+        readonly kind: "screen-reader";
+        readonly text: "نيسان";
+    };
+    readonly 'sr.month.5': {
+        readonly kind: "screen-reader";
+        readonly text: "أيار";
+    };
+    readonly 'sr.month.6': {
+        readonly kind: "screen-reader";
+        readonly text: "حزيران";
+    };
+    readonly 'sr.month.7': {
+        readonly kind: "screen-reader";
+        readonly text: "تموز";
+    };
+    readonly 'sr.month.8': {
+        readonly kind: "screen-reader";
+        readonly text: "آب";
+    };
+    readonly 'sr.month.9': {
+        readonly kind: "screen-reader";
+        readonly text: "أيلول";
+    };
+    readonly 'sr.month.10': {
+        readonly kind: "screen-reader";
+        readonly text: "تشرين الأول";
+    };
+    readonly 'sr.month.11': {
+        readonly kind: "screen-reader";
+        readonly text: "تشرين الثاني";
+    };
+    readonly 'sr.month.12': {
+        readonly kind: "screen-reader";
+        readonly text: "كانون الأول";
+    };
+    readonly 'manage.qaSale': {
+        readonly kind: "button";
+        readonly text: "بيع";
+    };
+    readonly 'manage.qaCollectPay': {
+        readonly kind: "button";
+        readonly text: "تحصيل وسداد";
+    };
+    readonly 'manage.qaExpense': {
+        readonly kind: "button";
+        readonly text: "مصروف";
+    };
+    readonly 'manage.qaOwner': {
+        readonly kind: "button";
+        readonly text: "إيداع وسحب";
+    };
+    readonly 'manage.opSale': {
+        readonly kind: "help";
+        readonly text: "بيع أو طلب";
+    };
+    readonly 'manage.opCollectPay': {
+        readonly kind: "help";
+        readonly text: "تحصيل وسداد";
+    };
+    readonly 'manage.opExpense': {
+        readonly kind: "help";
+        readonly text: "مصروف أو شراء";
+    };
+    readonly 'manage.opOwner': {
+        readonly kind: "help";
+        readonly text: "إيداع وسحب";
+    };
+    readonly 'manage.aNewOperation': {
+        readonly kind: "button";
+        readonly text: "عملية جديدة";
+    };
+    readonly 'lab.h.quickActions': {
+        readonly kind: "title";
+        readonly text: "الأزرار السريعة";
+    };
+    readonly 'lab.h.qaList': {
+        readonly kind: "title";
+        readonly text: "قائمة الورقة";
+    };
+    readonly 'manage.fCategory': {
+        readonly kind: "help";
+        readonly text: "التصنيف";
+    };
+    readonly 'manage.catMaterials': {
+        readonly kind: "help";
+        readonly text: "مواد وتغليف";
+    };
+    readonly 'manage.catUtilities': {
+        readonly kind: "help";
+        readonly text: "كهرباء ومياه";
+    };
+    readonly 'manage.catGas': {
+        readonly kind: "help";
+        readonly text: "غاز";
+    };
+    readonly 'manage.catRent': {
+        readonly kind: "help";
+        readonly text: "إيجار";
+    };
+    readonly 'manage.catTransport': {
+        readonly kind: "help";
+        readonly text: "تنقّل";
+    };
+    readonly 'manage.catAds': {
+        readonly kind: "help";
+        readonly text: "إعلانات";
+    };
+    readonly 'manage.catTools': {
+        readonly kind: "help";
+        readonly text: "أدوات";
+    };
+    readonly 'manage.catEquipment': {
+        readonly kind: "help";
+        readonly text: "معدات";
+    };
+    readonly 'manage.catOther': {
+        readonly kind: "help";
+        readonly text: "أخرى";
+    };
+    readonly 'manage.fCustomer': {
+        readonly kind: "help";
+        readonly text: "العميل";
+    };
+    readonly 'manage.fSupplier': {
+        readonly kind: "help";
+        readonly text: "المورد";
+    };
+    readonly 'manage.fName': {
+        readonly kind: "help";
+        readonly text: "الاسم";
+    };
+    readonly 'manage.errNameRequired': {
+        readonly kind: "error";
+        readonly text: "الاسم مطلوب.";
+    };
+    readonly 'manage.shortRemaining': {
+        readonly kind: "help";
+        readonly text: "بقي {amount}";
+    };
+    readonly 'manage.fDate': {
+        readonly kind: "help";
+        readonly text: "التاريخ";
+    };
+    readonly 'manage.errFutureDate': {
+        readonly kind: "error";
+        readonly text: "لا يمكن اختيار تاريخ في المستقبل.";
+    };
+    readonly 'manage.linesTitle': {
+        readonly kind: "title";
+        readonly text: "البنود";
+    };
+    readonly 'manage.qtyUnitPiece': {
+        readonly kind: "help";
+        readonly text: "قطعة";
+    };
+    readonly 'manage.qtyUnitMeter': {
+        readonly kind: "help";
+        readonly text: "م";
+    };
+    readonly 'manage.qtyUnitKg': {
+        readonly kind: "help";
+        readonly text: "كغ";
+    };
+    readonly 'manage.aEdit': {
+        readonly kind: "button";
+        readonly text: "تعديل";
+    };
+    readonly 'manage.errQty': {
+        readonly kind: "error";
+        readonly text: "الكمية غير صالحة.";
+    };
+    readonly 'manage.rCancelled': {
+        readonly kind: "button";
+        readonly text: "أُلغي";
+    };
+    readonly 'manage.rStillOpen': {
+        readonly kind: "button";
+        readonly text: "ما زال قائماً";
+    };
+    readonly 'manage.rSettled': {
+        readonly kind: "help";
+        readonly text: "ما زال قائماً";
+    };
+    readonly 'manage.savedResult': {
+        readonly kind: "help";
+        readonly text: "ما زال قائماً";
+    };
+    readonly 'manage.sending': {
+        readonly kind: "help";
+        readonly text: "جارٍ الحفظ…";
+    };
+    readonly 'manage.failedSave': {
+        readonly kind: "error";
+        readonly text: "تعذّر الحفظ. حاول مرة أخرى.";
+    };
 };
 /** The reports count's plural forms (BATCH2-SPECS §6.4 item 8) — the
  *  counted noun rides pluralAr like the shared pluralNouns. */
