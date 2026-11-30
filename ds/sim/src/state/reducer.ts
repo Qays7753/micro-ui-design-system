@@ -518,6 +518,8 @@ export function reducer(state: SimState, action: SimAction): SimState {
         ui: { ...state.ui, screen: state.ui.prevScreen, navKind: 'back', prevScreen: null },
       };
     }
+    case 'ui/askPrefill':
+      return { ...state, ui: { ...state.ui, askPrefill: action.question } };
     case 'ui/selectDate':
       return { ...state, ui: { ...state.ui, selectedDate: action.date } };
     case 'ui/ordersView':

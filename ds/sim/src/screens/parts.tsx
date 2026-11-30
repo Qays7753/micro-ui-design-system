@@ -9,9 +9,11 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
+  AskAboutThis,
   BackIcon,
   ChartIcon,
   ContextBar,
+  DataTable,
   IconButton,
   Money,
   NotificationsButton,
@@ -464,6 +466,8 @@ export interface WeekBarsProps {
   label: string;
   /** The chart's accessible name (8.0: the summary sentence). */
   ariaLabel: string;
+  /** يفتح لوحة Ask بالسؤال المعدّ من AskAboutThis. */
+  onAskAbout: (metric: string) => void;
 }
 
 /**
@@ -473,7 +477,7 @@ export interface WeekBarsProps {
  * table toggle swaps to the DataTable marker (unbuilt). Hidden amounts: the
  * bars stay, no value is written anywhere (8.0).
  */
-export function WeekBars({ values, label, ariaLabel }: WeekBarsProps) {
+export function WeekBars({ values, label, ariaLabel, onAskAbout }: WeekBarsProps) {
   const [table, setTable] = useState(false);
   const [scrub, setScrub] = useState<number | null>(null);
   const max = Math.max(...values, 1);
@@ -494,7 +498,12 @@ export function WeekBars({ values, label, ariaLabel }: WeekBarsProps) {
         <div className="sim-chart__head">
           <h3 className="sim-chart__title">{label}</h3>
           <span className="sim-chart__tools">
-            <LaterMark name="AskAboutThis" />
+            {/* AskAboutThis الحقيقي: السؤال المعدّ يصل حقل Ask بلا إرسال (ق1). */}
+            <AskAboutThis
+              label={label}
+              value={`ما مصدر ${label}؟`}
+              onPress={() => onAskAbout(label)}
+            />
             <IconButton label={table ? 'رسم' : 'جدول'} onPress={() => setTable((v) => !v)}>
               {table ? <ChartIcon size={20} /> : <TableIcon size={20} />}
             </IconButton>
@@ -502,7 +511,14 @@ export function WeekBars({ values, label, ariaLabel }: WeekBarsProps) {
         </div>
         {table ? (
           <div className="sim-chart__table">
-            <LaterMark name="DataTable" note="الجدول البديل بنفس البيانات" />
+            {/* DataTable الحقيقية: الجدول البديل بنفس بيانات الرسم. */}
+            <DataTable
+              label={`جدول ${label}`}
+              items={[
+                ['اليوم', 'الدخل'] as const,
+                ...values.map((v, i) => [DAY_LABELS[i] ?? String(i + 1), `${moneyText(v)} د`] as const),
+              ]}
+            />
           </div>
         ) : (
           <div

@@ -75,6 +75,9 @@ export interface UiState {
   /** M11/4.2 — نقطة غير المقروء: جواب وصل واللوحة مغلقة؛ تُمسح عند فتح
    *  ورقة Ask. النقطة الوحيدة على زر Ask (4.2). */
   askUnread: boolean;
+  /** §7.10 — السؤال المعدّ من AskAboutThis: يصل حقل Ask قابلًا للتحرير
+   *  بلا إرسال (ق1) — يُمسح بعد أول قراءة للورقة. */
+  askPrefill: string | null;
   /** ح41 (ملحق 1.1) — الدعوة مسلّحة على «مشروعي الآن» الآن: AskButton
    *  ينتظر هدوء 3000 ثم يلعب مرة واحدة. يُسلَّح بواسطة InviteGate عند
    *  الدخول، وينقشع عند onInviteEnd. عابر — لا يُحفظ. */
@@ -280,6 +283,7 @@ export type SimAction =
   | { type: 'ui/back' }
   | { type: 'ui/selectDate'; date: string | null }
   | { type: 'ui/ordersView'; view: 'list' | 'calendar' } // بند 1: طريقة عرض نفس الشاشة
+  | { type: 'ui/askPrefill'; question: string | null } // §7.10: السؤال المعدّ من AskAboutThis
   | { type: 'ui/openListing'; id: string | null }
   | { type: 'ui/openSheet'; id: string | null }
   | { type: 'ui/land/activate' } // ح26: LandedWatcher يفعّل المعلّق عند onClosed

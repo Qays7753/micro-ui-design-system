@@ -179,7 +179,13 @@ function SheetBody({ children }: { children: React.ReactNode }) {
 export function AskSheet({ onDismiss }: { onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const [question, setQuestion] = useState('');
+  // §7.10: السؤال المعدّ من AskAboutThis يصل الحقل قابلًا للتحرير بلا
+  //  إرسال — يُقرأ مرة واحدة ثم يُمسح من الحالة.
+  const [question, setQuestion] = useState(() => {
+    const prefill = state.ui.askPrefill;
+    if (prefill) dispatch({ type: 'ui/askPrefill', question: null });
+    return prefill ?? '';
+  });
   // سؤال المستخدم المعروض (AskUserMessage) — من آخر إرسال حي.
   const [lastQuestion, setLastQuestion] = useState('');
   // مفتاح اللوحة: ضغط سؤال جاهز يعيد تركيب AskPanel بقيمته (حقولها

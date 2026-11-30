@@ -174,6 +174,11 @@ export function FinanceScreen() {
         values={daily}
         label="دخل هذا الأسبوع"
         ariaLabel="رسم دخل هذا الأسبوع اليومي من الأحد إلى الجمعة"
+        onAskAbout={(metric) => {
+          // AskAboutThis: اللوحة تفتح بالسؤال المعدّ في حقلها (ق1 بلا إرسال).
+          dispatch({ type: 'ui/askPrefill', question: `ما مصدر ${metric}؟` });
+          dispatch({ type: 'ui/openSheet', id: 'ask' });
+        }}
       />
       {drafts.length || overdue.length ? (
         <Section label="يحتاجك" caption={drafts.length + overdue.length || undefined}>

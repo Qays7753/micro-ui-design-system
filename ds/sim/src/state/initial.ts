@@ -7,7 +7,8 @@ import type { SimState, TasksState, UiState } from './types';
 import { todayISO } from './clock';
 
 export function initialUi(): UiState {
-  return { screen: 'today', navKind: 'tab', prevScreen: null, selectedDate: null, ordersView: 'list', openListing: null, sheet: null, landPending: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false, inviteArmed: false };
+  return { screen: 'today', navKind: 'tab', prevScreen: null, selectedDate: null, ordersView: 'list', openListing: null, sheet: null, landPending: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false,
+    askPrefill: null, inviteArmed: false };
 }
 
 export function initialTasks(): TasksState {
