@@ -32,10 +32,12 @@
   font-size: var(--mds-type-body-size);
   line-height: var(--mds-type-body-line);
   color: var(--mds-color-text-primary);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+  /* OWNER AMENDMENT (fix round 2, amending §4.7's «2 lines max»): the
+     two-line clamp + hidden overflow CUTS a longer address the moment
+     the root font grows (200% wave) — the address now wraps fully at
+     any scale, no line is ever clipped. At the base font the sample
+     addresses still occupy their two lines, so the base visual is
+     unchanged. */
 }
 
 .mds-location-slot-link {
