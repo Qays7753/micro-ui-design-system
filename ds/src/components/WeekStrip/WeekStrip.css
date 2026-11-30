@@ -178,3 +178,15 @@
 .mds-week-strip-header-today:disabled:active {
   background-color: transparent;
 }
+
+/* VISUAL-REVIEW-B round 2 (eye check): at 200% the day name (micro ×2)
+   is wider than its 48px cell and bled onto the neighbor — the names
+   literally overlapped. The name now clips inside its own cell so no
+   two words ever collide; the full name stays on the aria-label. The
+   TASTE of the compact treatment (clip vs a smaller size vs hiding the
+   name) is recorded for the owner under «يحتاج قرار المالك». */
+.mds-week-strip-name {
+  display: block;
+  overflow: hidden;
+  max-inline-size: 100%;
+}
