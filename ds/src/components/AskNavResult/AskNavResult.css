@@ -1,0 +1,47 @@
+/*
+ * AskNavResult.css — BATCH2-SPECS §7.7. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-ask-nav-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.mds-ask-nav-result:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+.mds-ask-nav-result--pressed .mds-ask-nav-result-card {
+  transform: scale(0.98);
+}
+
+/* The deleted object: the card dims to text-secondary (§7.7 item 4). */
+.mds-ask-nav-result--gone {
+  color: var(--mds-color-text-secondary);
+  cursor: default;
+}
+
+.mds-ask-nav-result--gone .mds-ask-nav-result-card {
+  color: var(--mds-color-text-secondary);
+  opacity: 0.6;
+}
+
+.mds-ask-nav-result-gone {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-ask-nav-result-card {
+  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-nav-result-card {
+    transition: none;
+  }
+}

@@ -1,0 +1,66 @@
+/*
+ * AskPanel.css — BATCH2-SPECS §7.1. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The panel's own column: header / conversation / writing area. */
+.mds-ask-panel {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100%;
+}
+
+/* Header: the chip at the start, the close button at the end. */
+.mds-ask-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  padding: var(--mds-layout-sheet-padding);
+  padding-block-end: 0;
+}
+
+.mds-ask-panel-close {
+  flex: none;
+}
+
+/* The conversation: scrolls alone, contained (§7.1 item 2). */
+.mds-ask-panel-conversation {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-to-section);
+  padding-inline: var(--mds-layout-sheet-padding);
+  min-block-size: 0;
+}
+
+/* The writing area: the hairline top border in surface-edge (23.16). */
+.mds-ask-panel-writing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  padding-block: var(--mds-layout-toast-padding-block);
+  padding-inline: var(--mds-layout-sheet-padding);
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+/* The composed field: 1 → 4 lines, the growth capped by the line
+   height token (no JS px math — the token owns the type's rhythm).
+   No `resize` property: the iOS Safari support lint — the field's
+   growth is content-driven and capped. */
+.mds-ask-panel-field {
+  inline-size: 100%;
+  box-sizing: border-box;
+  min-block-size: calc(var(--mds-type-body-line) + var(--mds-space-16));
+  max-block-size: calc(4 * var(--mds-type-body-line));
+  overflow-y: auto;
+}
+
+.mds-ask-panel-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--mds-space-8);
+}

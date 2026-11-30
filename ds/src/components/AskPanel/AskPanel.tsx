@@ -1,0 +1,120 @@
+/**
+ * AskPanel — the Ask Micro panel (BATCH2-SPECS §7.1).
+ *
+ * - Sheet 92% (the phone): surface background (ق1). The header: the
+ *   handle (Sheet's own) + a row of AskContextChip at the start and
+ *   the close IconButton at the end.
+ * - The conversation scrolls (overscroll contained): the app's message
+ *   nodes as children, section-spaced between question and answer.
+ * - The writing area at the panel's bottom: the hairline top border in
+ *   surface-edge, the composed field (no visible label, named «اسأل
+ *   Micro», 1–4 lines, enterkeyhint=send — ق2; composed directly like
+ *   TimePicker's field because TextArea's enterkeyhint is FIXED
+ *   «enter» per §1.2-8) with the mic (VoiceInput) at the end while the
+ *   field is EMPTY, the send IconButton when it has text. The send is
+ *   the ONLY send (no auto-send, no suggestions on the first open —
+ *   ق4).
+ * - Offline: the InlineBanner atop the conversation and the send
+ *   disabled.
+ * - Screen reader: the dialog «Ask Micro»; the focus lands in the
+ *   field on the first open.
+ */
+import { useEffect, useRef, useState } from 'react';
+import { t } from '../../i18n/ar';
+import { CloseIcon, SendIcon } from '../../icons';
+import { AskContextChip } from '../AskContextChip/index';
+import { IconButton } from '../IconButton/index';
+import { InlineBanner } from '../InlineBanner/index';
+import { Sheet } from '../Sheet/index';
+import { VoiceInput } from '../VoiceInput/index';
+import type { AskPanelProps } from './AskPanel.types';
+import './AskPanel.css';
+
+export function AskPanel({
+  label,
+  value,
+  state = 'idle',
+  children,
+  onChange,
+  onSend,
+  onDismiss,
+  className,
+  id,
+  style,
+  ref,
+  ...rest
+}: AskPanelProps) {
+  const [text, setText] = useState(value ?? '');
+  const field = useRef<HTMLTextAreaElement>(null);
+
+  // The first open: the focus lands in the field (§7.1 item 4).
+  useEffect(() => {
+    field.current?.focus();
+  }, []);
+
+  const set = (v: string) => {
+    setText(v);
+    onChange?.(v);
+  };
+
+  const send = () => {
+    if (!text.trim() || state === 'offline') return;
+    onSend?.(text);
+    setText('');
+    onChange?.('');
+  };
+
+  return (
+    <Sheet
+      label={t('ask.title')}
+      onDismiss={onDismiss}
+      className={className}
+      id={id}
+      style={style}
+      ref={ref}
+      data-ds-check="ask-panel"
+      {...rest}
+    >
+      <div className="mds-ask-panel">
+        <div className="mds-ask-panel-header">
+          <AskContextChip label={label} />
+          <IconButton label={t('ask.close')} onPress={onDismiss} className="mds-ask-panel-close">
+            <CloseIcon size={20} />
+          </IconButton>
+        </div>
+        <div className="mds-ask-panel-conversation">
+          {state === 'offline' ? (
+            <InlineBanner tone="offline" label={t('ask.offline')} />
+          ) : null}
+          {children}
+        </div>
+        <div className="mds-ask-panel-writing">
+          <textarea
+            ref={field}
+            className="mds-ask-panel-field mds-text-field-input mds-type-body"
+            aria-label={t('ask.askMicro')}
+            placeholder={t('ask.askMicro')}
+            value={text}
+            enterKeyHint="send"
+            rows={1}
+            onChange={(e) => set(e.target.value)}
+          />
+          <div className="mds-ask-panel-actions">
+            {text.trim() === '' ? (
+              <VoiceInput value={undefined} onChange={set} />
+            ) : (
+              <IconButton
+                label={t('ask.send')}
+                onPress={send}
+                disabled={state === 'offline'}
+                className="mds-ask-panel-send"
+              >
+                <SendIcon size={24} />
+              </IconButton>
+            )}
+          </div>
+        </div>
+      </div>
+    </Sheet>
+  );
+}

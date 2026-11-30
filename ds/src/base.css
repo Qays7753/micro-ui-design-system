@@ -41,6 +41,25 @@ button,
 /* The number-lg type quartet (BRIEF 23.8/23.6): shared by Money--lg and
    HeroSurface's long-number drop so component CSS keeps no duplicated
    type blocks (ds-dup). */
+.mds-media-fill {
+  /* The shared 4:3 photo fill: absolute, all edges, cover crop — used by
+     the listing figure and the evidence photo (ds-dup: one owner). */
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.mds-truncate {
+  /* The one-line ellipsis quartet — shared on purpose (ds-dup: one owner
+     in base.css next to the .mds-type-* utilities). */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
 .mds-number-lg {
   font-family: var(--mds-type-number-lg-font);
   font-size: var(--mds-type-number-lg-size);
@@ -50,6 +69,12 @@ button,
 
 /* The caption type trio (BRIEF 23.x): shared by Tile, ObjectRow and
    ObjectCard second lines (ds-dup). */
+.mds-type-micro {
+  font-family: var(--mds-type-micro-font);
+  font-size: var(--mds-type-micro-size);
+  line-height: var(--mds-type-micro-line);
+}
+
 .mds-type-caption {
   font-family: var(--mds-type-caption-font);
   font-size: var(--mds-type-caption-size);

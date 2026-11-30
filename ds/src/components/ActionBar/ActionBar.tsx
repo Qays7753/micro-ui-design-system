@@ -26,6 +26,7 @@ export function ActionBar({
   onPress,
   loading = false,
   disabled = false,
+  describedBy,
   caption,
   onRetry,
   leading = true,
@@ -75,6 +76,7 @@ export function ActionBar({
         onPress={onPress}
         loading={loading}
         disabled={disabled}
+        aria-describedby={describedBy}
         leading={trailing}
         className="mds-action-bar-primary"
       >

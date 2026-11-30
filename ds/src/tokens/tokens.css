@@ -179,6 +179,7 @@
   --mds-layout-row-padding-block: 12px;
   --mds-layout-row-gap: 12px;
   --mds-layout-row-line-gap: 4px;
+  --mds-layout-statement-indent: 16px;
   --mds-layout-hero-padding-phone: 20px;
   --mds-layout-hero-padding-tablet: 24px;
   --mds-layout-well-padding: 12px;
@@ -215,7 +216,10 @@
   --mds-layout-scroll-peek-min: 24px;
   --mds-layout-scroll-end-padding: 16px;
   --mds-layout-photo-columns: 3px;
-  --mds-layout-timeline-hours: 48px;
+  /* 3rem (was 48px — VISUAL-REVIEW-B item 20): the gutter holds text
+     (the hour captions), so it scales with the root font — 48px at the
+     16px root, doubled at the 200% zoom. Same value at 100%. */
+  --mds-layout-timeline-hours: 3rem;
 
   /* Corner radii (BRIEF 5.4). */
   --mds-radius-2xs: 4px;
@@ -272,6 +276,7 @@
   --mds-size-search: 52px;
   --mds-size-chip: 40px;
   --mds-size-chip-max-width: 200px;
+  --mds-size-choice-cell: 72px; /* ن-ر1 (MANAGE-COMPONENTS-SPECS §8.1): the ChoiceGrid cell */
   --mds-size-segmented: 48px;
   --mds-size-segment-min-width: 72px;
   --mds-size-context-bar: 56px;
@@ -298,7 +303,12 @@
   --mds-size-dot-gallery: 6px;
   --mds-size-tile-height: 152px;
   --mds-size-hero-min-height: 152px;
-  --mds-size-horizontal-card-width: 280px;
+  /* 260 (was 280, VISUAL-REVIEW-B item 11): in a 296px compose column the
+   280 card left a 4px sliver of the next card — it read as clipping, not
+   as a scroll glimpse. 260 leaves a 24px peek there (and 56 in the wider
+   sections): the next card shows enough of its rounded edge and content
+   to read as «there is more». */
+  --mds-size-horizontal-card-width: 260px;
   --mds-size-handle-width: 36px;
   --mds-size-handle-height: 5px;
   --mds-size-handle-offset: 8px;
@@ -307,6 +317,15 @@
   --mds-size-toast-tablet-max-width: 480px;
   --mds-size-chart-height: 160px;
   --mds-size-chart-label-height: 20px;
+  /* MANAGE 3.12 (ن-ر8): the incomplete bar's outline stroke. */
+  --mds-size-incomplete-stroke: 1.5px;
+  /* MANAGE 2.6/2.11 (ن-ر2..ن-ر5): the row action's max width, the swipe
+     reveal, the statement row, and the statement indent. */
+  --mds-size-row-action-max: 120px;
+  --mds-size-swipe-action: 96px;
+  --mds-size-statement-row: 40px;
+  /* §8.5/3.12 legends: the color swatch square. */
+  --mds-size-swatch: 12px;
   --mds-size-bar-max-width: 24px;
   --mds-size-bar-width-ratio: 0.6px;
   --mds-size-sparkline-height: 24px;

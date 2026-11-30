@@ -40,6 +40,7 @@ const DEFAULT_LABEL_KEYS: Record<Tone, ArKey> = {
 export function StatusBadge({
   tone,
   label,
+  icon,
   className,
   id,
   style,
@@ -56,7 +57,9 @@ export function StatusBadge({
       {/* key remounts the content on a tone change so the quick cross-fade
           of 23.14 replays (BRIEF: تغيّر حالة الشارة — تلاشٍ متقاطع). */}
       <span className="mds-status-badge-content" key={tone}>
-        {Icon ? <Icon size={14} /> : null}
+        {/* MANAGE 3.7: the app-supplied icon (the neutral tone's clock)
+            wins over the tone's own glyph. */}
+        {icon ? <span className="mds-status-badge-icon">{icon}</span> : Icon ? <Icon size={14} /> : null}
         <span className="mds-status-badge-label">{label ?? t(DEFAULT_LABEL_KEYS[tone])}</span>
       </span>
     </span>

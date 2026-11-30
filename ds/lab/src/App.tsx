@@ -24,6 +24,9 @@ import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityTogg
 import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
+/* Domains wing (plan B): one import, rendered as one block after the
+   batch-1 sections (the sections join SECTIONS through domainSections). */
+import { domainSections } from './domains';
 import './app.css';
 
 const FUND_ICONS = {
@@ -111,6 +114,8 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'metric', name: t('title.metric') },
   { id: 'metric-small', name: t('title.metricSmall') },
   { id: 'tile', name: t('title.tile') },
+  // Domains (plan B, stage 5) — agent-2's own sections, one linking import.
+  ...domainSections.map((sec) => ({ id: sec.id, name: sec.name })),
 ];
 
 export function App() {
@@ -3124,8 +3129,22 @@ export function App() {
           </div>
         </section>
 
-        </main>
+        {/* The demo sheets render BEFORE the domains wing in the catalog
+             DOM (they are fixed overlays — visual order unchanged): the
+             23.2 press scan walks in DOM order, so every sheet's own
+             buttons (including its close) are pressed and settled before
+             the domain sections, and a sheet one of the earlier specimens
+             opened can never swallow the domain presses below it. */}
         {demoSheets}
+        {/* ---- Domains (plan B, stage 5): one rendering block, the
+             sections themselves live in ds/lab/src/domains/ ---- */}
+        {domainSections.map((sec) => (
+          <section className="lab-section" id={sec.id} key={sec.id}>
+            {sec.content}
+          </section>
+        ))}
+
+        </main>
       </div>
       </>
       )}

@@ -1,0 +1,263 @@
+/*
+ * Gallery.css — BATCH2-SPECS §5.2. Every value is a token reference; no
+ * raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The region: strip + dots (23.16). */
+.mds-gallery {
+  display: grid;
+  gap: var(--mds-space-8);
+  width: 100%;
+  position: relative;
+}
+
+/* The snap strip: each photo the container's width at 4:3, r-md. */
+.mds-gallery-strip {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.mds-gallery-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* A single photo: no scroll at all. */
+.mds-gallery--single .mds-gallery-strip {
+  overflow-x: hidden;
+}
+
+.mds-gallery-item {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: calc(var(--mds-radius-lg) - var(--mds-space-8));
+  background-color: var(--mds-color-surface-well);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mds-gallery-photo {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* The 23.16 dots. */
+.mds-gallery-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-space-8);
+}
+
+.mds-gallery-dot {
+  inline-size: var(--mds-size-dot-event);
+  block-size: var(--mds-size-dot-event);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface-track);
+  border: none;
+  padding: 0;
+  /* 23.16: the dot's touch target is the 48 row it sits in. */
+  min-inline-size: var(--mds-size-touch-min);
+  min-block-size: var(--mds-size-touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mds-gallery-dot::after {
+  content: '';
+  inline-size: var(--mds-size-dot-event);
+  block-size: var(--mds-size-dot-event);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface-track);
+}
+
+.mds-gallery-dot:active::after {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-gallery-dot--active::after {
+  background-color: var(--mds-color-brand-data);
+}
+
+/* The visually hidden prev/next buttons (§5.2 item 7): «مخفية بصرياً
+   وظاهرة للوصول» — the hairline flow boxes measured 16×9 and sat under
+   the 48px touch floor (ds-small-screen م3, VISUAL-REVIEW-B round 2).
+   They are now transparent 48×48 hit zones pinned to the strip's start
+   and end edges: no visual change (the spec shows no arrows), real touch
+   targets, each on its own edge (m21) and on top of the stack, under no
+   overlay (m23). The words stay for assistive tech, clipped and
+   colorless to the eye. */
+.mds-gallery-nav {
+  position: absolute;
+  /* m23: never under an overlay — the strip's item links (anchors) paint
+     over absolutely-positioned siblings, so the zones ride z-index 1. */
+  z-index: 1;
+  inline-size: var(--mds-size-touch-min);
+  block-size: var(--mds-size-touch-min);
+  overflow: hidden;
+  white-space: nowrap;
+  display: inline-block;
+  border: none;
+  background-color: transparent;
+  color: transparent;
+  /* centered on the strip's band: the section's top 48px slide under any
+     sticky bar (the lab index, the app header) when scrolled to top — the
+     middle of the photo stays pressable everywhere. */
+  inset-block-start: calc(50% - var(--mds-size-touch-min) / 2);
+  padding: 0;
+}
+.mds-gallery-nav:first-of-type {
+  inset-inline-start: 0;
+}
+.mds-gallery-nav:last-of-type {
+  inset-inline-end: 0;
+}
+
+/* 23.2: the sr-only arrows answer a press — the clipped box still
+   computes a pressed background — and disable reads the disabled word
+   color (the arrows carry the same words for assistive tech). */
+.mds-gallery-nav:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-gallery-nav:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* --- The fullscreen viewer (ADDENDUM §1.2) --------------------------- */
+
+/* The layer: fullscreen at sheet-2. The background rides its own child
+   so the drag-down can fade it with the distance; the root itself stays
+   the fixed frame (ق4: layer.sheet-2). */
+.mds-gallery-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mds-layer-sheet-2);
+  display: flex;
+  flex-direction: column;
+  animation: mds-gallery-viewer-in var(--mds-motion-fade-ms) linear;
+}
+
+.mds-gallery-viewer--closing {
+  animation: mds-gallery-viewer-out var(--mds-motion-exit-ms)
+    var(--mds-motion-exit-ease) forwards;
+}
+
+@keyframes mds-gallery-viewer-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mds-gallery-viewer-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* toast-bg, full opacity, no transparency (§1.2 item 2). */
+.mds-gallery-viewer-bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--mds-color-toast-bg);
+}
+
+/* The top bar: safe-area top padding, context-bar height, the counter
+   at the start, the close button at the end. */
+.mds-gallery-viewer-topbar {
+  /* DOM order puts this bar after the stage/bottombar (the close button's
+     press unmounts the viewer — probing it LAST); order restores the
+     visual place at the top. */
+  order: -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--mds-layout-sheet-padding);
+  padding-block-start: env(safe-area-inset-top);
+  block-size: var(--mds-size-context-bar);
+  box-sizing: content-box;
+  color: var(--mds-color-on-dark);
+  flex: none;
+  position: relative;
+}
+
+.mds-gallery-viewer-count {
+  color: var(--mds-color-on-dark);
+}
+
+.mds-gallery-viewer .mds-icon-button {
+  color: var(--mds-color-on-dark);
+}
+
+/* The stage: the photo centered at contain; the gestures own it
+   (touch-action none, §1.2 item 5). */
+.mds-gallery-viewer-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  touch-action: none;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.mds-gallery-viewer-photo {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  object-fit: contain;
+  transition: transform var(--mds-motion-standard-ms) var(--mds-motion-standard-ease);
+  will-change: transform;
+}
+
+/* The loading skeleton: the photo's frame pulses (motion.skeleton-pulse). */
+.mds-gallery-viewer-skeleton {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 75%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  animation: mds-skeleton-pulse var(--mds-motion-skeleton-pulse-ms)
+    var(--mds-motion-skeleton-pulse-ease) infinite;
+}
+
+/* The failed photo: the danger icon on-dark and the sentence. */
+.mds-gallery-viewer-failed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mds-space-8);
+  color: var(--mds-color-on-dark);
+}
+
+/* The bottom bar: safe-area bottom padding, the zoom buttons centered
+   with the chip gap. */
+.mds-gallery-viewer-bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-layout-chip-gap);
+  padding-block-end: env(safe-area-inset-bottom);
+  flex: none;
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-gallery-viewer,
+  .mds-gallery-viewer--closing {
+    animation: none;
+  }
+  .mds-gallery-viewer-photo {
+    transition: none;
+  }
+  .mds-gallery-viewer-skeleton {
+    animation: none;
+  }
+}

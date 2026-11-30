@@ -79,3 +79,11 @@
   background-color: var(--mds-color-status-neutral-bg);
   color: var(--mds-color-status-neutral-fg);
 }
+
+/* MANAGE 3.7: the app-supplied icon inside the badge (16 — the neutral
+   tone's clock glyph rides at the badge's own rhythm). */
+.mds-status-badge-icon {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}

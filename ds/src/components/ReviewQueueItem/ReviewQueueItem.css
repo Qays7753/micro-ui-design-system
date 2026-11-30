@@ -1,0 +1,25 @@
+/*
+ * ReviewQueueItem.css — BATCH2-SPECS §6.1. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The end column: the age caption in text-secondary, the unread dot at
+   its side (size.dot-unread, the notifications pattern). */
+.mds-review-queue-item-end {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  flex: none;
+}
+
+.mds-review-queue-item-age {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-review-queue-item-dot {
+  inline-size: var(--mds-size-dot-unread);
+  block-size: var(--mds-size-dot-unread);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-role-dot-unread);
+  flex: none;
+}

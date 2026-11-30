@@ -1,0 +1,28 @@
+/*
+ * AskLimit.css — BATCH2-SPECS §7.8. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-ask-limit {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mds-space-8);
+  color: var(--mds-color-text-secondary);
+  animation: mds-ask-limit-in var(--mds-motion-fade-ms) linear;
+}
+
+@keyframes mds-ask-limit-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.mds-ask-limit-icon,
+.mds-ask-limit-text {
+  color: var(--mds-color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-limit {
+    animation: none;
+  }
+}

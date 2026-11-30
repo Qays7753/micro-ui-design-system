@@ -1,0 +1,83 @@
+/*
+ * Statement.css — MANAGE-SPECS 2.11. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-statement {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-surface-to-surface);
+}
+
+.mds-statement-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.mds-statement-title {
+  color: var(--mds-color-text-primary);
+  margin-block-end: var(--mds-space-8);
+}
+
+/* The rows: item 40/8, subtotal 40/8 (hairline line-table above), total
+   48/12 (hairline border-field above) — the table's own rhythm. */
+.mds-statement-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  min-block-size: var(--mds-size-statement-row);
+  padding-block: var(--mds-space-8);
+  min-inline-size: 0;
+}
+
+/* q1: the lines ONLY above subtotal and total — then 4. */
+.mds-statement-row--subtotal {
+  border-block-start: var(--mds-border-hairline) solid var(--mds-role-line-table);
+  margin-block-start: var(--mds-space-4);
+}
+
+.mds-statement-row--total {
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-border-field);
+  margin-block-start: var(--mds-space-4);
+  min-block-size: calc(var(--mds-size-statement-row) + var(--mds-space-8));
+  padding-block: var(--mds-space-12);
+}
+
+/* indent 1 — the start indent. */
+.mds-statement-row--indent {
+  padding-inline-start: var(--mds-layout-statement-indent);
+}
+
+.mds-statement-row-label {
+  color: var(--mds-color-text-primary);
+  min-inline-size: 0;
+  flex: 1 1 auto;
+}
+
+/* The amount: END-aligned on the money edge, alone 50% max (200%). */
+.mds-statement-row-amount {
+  flex: none;
+  max-inline-size: 50%;
+  color: var(--mds-color-text-primary);
+  text-align: end;
+}
+
+.mds-statement-unknown {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-statement-note {
+  color: var(--mds-color-text-secondary);
+  inline-size: 100%;
+}
+
+.mds-statement-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+.mds-statement-empty {
+  color: var(--mds-color-text-secondary);
+}

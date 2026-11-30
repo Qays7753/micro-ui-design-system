@@ -1,0 +1,60 @@
+import { readFileSync } from 'node:fs';
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { ChartRanked } from './ChartRanked';
+
+const TOP5 = [
+  { label: 'مخبز الأصيل للجملة', value: 1840 },
+  { label: 'مؤسسة الخطيب للأقمشة', value: 1220 },
+  { label: 'مطعم الديوان', value: 860 },
+  { label: 'صيدلية النهر', value: 540 },
+  { label: 'مكتبة الياسمين', value: 300 },
+];
+
+describe('ChartRanked (BATCH2-SPECS §8.3 + MANAGE 3.12)', () => {
+  it('renders the name lines with the values; the first bar is brand-anchor', () => {
+    const { container } = render(<ChartRanked items={TOP5} />);
+    expect(screen.getByText('مخبز الأصيل للجملة')).not.toBeNull();
+    expect(container.querySelectorAll('.mds-chart-ranked-bar').length).toBe(5);
+    expect(container.querySelectorAll('.mds-chart-ranked-bar--first').length).toBe(1);
+  });
+
+  it('ق1: the name never clips (no ellipsis, the line grows)', () => {
+    const { container } = render(<ChartRanked items={TOP5} />);
+    const name = container.querySelector('.mds-chart-ranked-name') as HTMLElement;
+    expect(name.textContent).toBe('مخبز الأصيل للجملة');
+    // jsdom loads no stylesheet — the no-clip contract rides the CSS
+    // text itself: nowrap WITHOUT any overflow/text-overflow rule.
+    const css = readFileSync('src/components/ChartRanked/ChartRanked.css', 'utf-8');
+    const nameBlock = css.slice(css.indexOf('.mds-chart-ranked-name'), css.indexOf('}', css.indexOf('.mds-chart-ranked-name')));
+    expect(nameBlock).toContain('white-space: nowrap');
+    expect(nameBlock).not.toContain('overflow');
+    expect(nameBlock).not.toContain('text-overflow');
+  });
+
+  it('MANAGE 3.12: the optional second caption line rides its row', () => {
+    render(
+      <ChartRanked
+        items={[{ label: 'قماش ساتان', value: 960, caption: '0.900 د للوحدة' }, { label: 'آخر', value: 100 }]}
+      />,
+    );
+    expect(screen.getByText('0.900 د للوحدة')).not.toBeNull();
+  });
+
+  it('five at most: the rest renders the «الكل» action', () => {
+    const { container } = render(
+      <ChartRanked
+        items={[...TOP5, { label: 'سادس', value: 90 }, { label: 'سابع', value: 80 }]}
+        onPress={() => {}}
+      />,
+    );
+    expect(container.querySelectorAll('.mds-chart-ranked-bar').length).toBe(5);
+    expect(screen.getByText('الكل')).not.toBeNull();
+  });
+
+  it('hidden: the written values leave, the bars stay (§8.0 المخفية)', () => {
+    const { container } = render(<ChartRanked items={TOP5} hidden />);
+    expect(container.querySelector('.mds-chart-ranked-value')).toBeNull();
+    expect(container.querySelectorAll('.mds-chart-ranked-bar').length).toBe(5);
+  });
+});

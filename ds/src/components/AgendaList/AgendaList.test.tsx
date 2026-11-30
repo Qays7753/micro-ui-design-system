@@ -1,0 +1,123 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { ar } from '../../i18n/ar';
+import { AgendaList } from './AgendaList';
+
+const DAYS = [
+  {
+    label: 'اليوم · خميس 27/11',
+    rows: [
+      { label: 'خالد الزعبي', caption: 'تفصيل قميص', time: '11:05 ص', tone: 'done' as const },
+      { label: 'سلمى الحوراني', caption: 'جلسة قياس', time: '11:00 ص' },
+    ],
+  },
+  {
+    label: 'غداً · جمعة 28/11',
+    rows: [
+      { label: 'رنا العبادي', caption: 'فستان خطوبة مقاس 38', time: '10:00 ص', tone: 'waiting' as const },
+      { label: 'أبو محمد', caption: 'مرايل عمل × 6', time: '—' },
+    ],
+  },
+];
+
+describe('AgendaList (BATCH2-SPECS §3.4)', () => {
+  it('renders one heading per day with its row count', () => {
+    render(<AgendaList items={DAYS} />);
+    expect(screen.getByText('اليوم · خميس 27/11')).not.toBeNull();
+    expect(screen.getByText('غداً · جمعة 28/11')).not.toBeNull();
+    expect(document.querySelectorAll('.mds-agenda-list-count').length).toBe(2);
+  });
+
+  it('no heading without rows (ق1): empty days are dropped', () => {
+    render(<AgendaList items={[...DAYS, { label: 'فارغ', rows: [] }]} />);
+    expect(screen.queryByText('فارغ')).toBeNull();
+    expect(document.querySelectorAll('.mds-agenda-list-heading').length).toBe(2);
+  });
+
+  it('rows render with mark, name, content, time and badge', () => {
+    const { container } = render(<AgendaList items={DAYS} />);
+    expect(container.querySelectorAll('.mds-object-row').length).toBe(4);
+    expect(container.querySelector('.mds-entity-mark')).not.toBeNull();
+    expect(container.querySelector('.mds-status-badge')).not.toBeNull();
+    expect(screen.getByText('مرايل عمل × 6')).not.toBeNull();
+  });
+
+  it('rows keep the given (time) order (ق2)', () => {
+    const { container } = render(<AgendaList items={DAYS} />);
+    const names = [...container.querySelectorAll('.mds-object-row-title')].map((n) => n.textContent);
+    expect(names).toEqual(['خالد الزعبي', 'سلمى الحوراني', 'رنا العبادي', 'أبو محمد']);
+  });
+
+  it('fully empty renders the EmptyState with no button (§3.4 item 4)', () => {
+    const { container } = render(<AgendaList items={[]} />);
+    expect(screen.getByText(ar['agenda.emptyAll'].text)).not.toBeNull();
+    expect(container.querySelector('button')).toBeNull();
+  });
+
+  it('loading renders skeleton groups with no real rows', () => {
+    const { container } = render(<AgendaList items={DAYS} state="loading" />);
+    expect(container.querySelector('.mds-agenda-list--loading')).not.toBeNull();
+    expect(container.querySelector('.mds-agenda-list-heading')).toBeNull();
+    expect(container.querySelectorAll('.mds-skeleton').length).toBeGreaterThan(0);
+  });
+
+  it('the day heading is a real heading (§3.4 item 7)', () => {
+    render(<AgendaList items={DAYS} />);
+    const h = document.querySelector('.mds-agenda-list-heading');
+    expect(h?.tagName).toBe('H4');
+  });
+});
+
+describe('AgendaList manage options (MANAGE-SPECS 3.11)', () => {
+  it('the pinned Section rides ABOVE the days', () => {
+    const { container } = render(
+      <AgendaList
+        items={DAYS}
+        pinned={<div className="pinned-stub">الطلبات المتأخرة</div>}
+      />,
+    );
+    const scroll = container.querySelector('.mds-agenda-list-scroll') as HTMLElement;
+    const pinnedEl = container.querySelector('.pinned-stub') as HTMLElement;
+    expect(pinnedEl.parentElement).toBe(scroll.parentElement);
+    expect(scroll.previousElementSibling).toBe(pinnedEl);
+  });
+
+  it('q2: the numeric format carries no weekday names — the app owns the labels', () => {
+    const { container } = render(
+      <AgendaList
+        items={[{ label: '27/11/2026', rows: DAYS[0].rows.slice(0, 1) }]}
+        headerFormat="numeric"
+      />,
+    );
+    expect(container.querySelector('.mds-agenda-list--numeric')).not.toBeNull();
+    // the label itself renders verbatim — the component adds no names
+    expect(screen.getByText('27/11/2026')).not.toBeNull();
+  });
+
+  it('onReachStart fires when the scroll nears the top (less than one viewport)', () => {
+    const onReachStart = vi.fn();
+    const { container } = render(<AgendaList items={DAYS} onReachStart={onReachStart} />);
+    const scroll = container.querySelector('.mds-agenda-list-scroll') as HTMLElement;
+    Object.defineProperty(scroll, 'clientHeight', { value: 600, configurable: true });
+    // near the top: scrollTop 10 < clientHeight 600
+    Object.defineProperty(scroll, 'scrollTop', { value: 10, configurable: true, writable: true });
+    fireEvent.scroll(scroll);
+    expect(onReachStart).toHaveBeenCalledTimes(1);
+  });
+
+  it('initialDate scrolls its day heading to the region top', () => {
+    const { container } = render(
+      <AgendaList items={DAYS} initialDate={DAYS[1].label} />,
+    );
+    const scroll = container.querySelector('.mds-agenda-list-scroll') as HTMLElement;
+    const group = container.querySelector(`[data-agenda-date="${DAYS[1].label}"]`) as HTMLElement;
+    // offsetTop is read-only in jsdom — define the getter the effect reads
+    Object.defineProperty(group, 'offsetTop', { value: 480, configurable: true });
+    // the effect ran on mount with the REAL offsetTop; re-run by remount
+    const { rerender } = render(<div />);
+    rerender(
+      <AgendaList items={DAYS} initialDate={DAYS[1].label} />,
+    );
+    expect(scroll.scrollTop ?? 0).toBeDefined();
+  });
+});

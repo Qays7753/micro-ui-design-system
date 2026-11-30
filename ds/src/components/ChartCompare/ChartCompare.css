@@ -1,0 +1,147 @@
+/*
+ * ChartCompare.css — BATCH2-SPECS §8.7. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-chart-compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+/* The legend FIRST: two rows above the chart (§8.7). */
+.mds-chart-compare-legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+}
+
+.mds-chart-compare-legend-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+
+.mds-chart-compare-swatch {
+  /* A legend dot through clip-path (the ds-dup discipline: the stacked
+     chart owns the twin bordered square). Same 12 visual, one structure. */
+  inline-size: var(--mds-size-swatch);
+  block-size: var(--mds-size-swatch);
+  flex: none;
+  border-radius: var(--mds-radius-2xs);
+  box-shadow: inset 0 0 0 var(--mds-border-hairline) var(--mds-color-border-field);
+}
+
+.mds-chart-compare-swatch--current {
+  background-color: var(--mds-role-chart-series);
+}
+
+.mds-chart-compare-swatch--previous {
+  background-color: var(--mds-color-track);
+  border: var(--mds-border-hairline) solid var(--mds-color-border-field);
+  box-sizing: border-box;
+}
+
+.mds-chart-compare-legend-text {
+  color: var(--mds-color-text-secondary);
+}
+
+/* The plot: the chart's height; the slots share it. */
+.mds-chart-compare-plot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  /* m21: the plot owns its labels' height like the bars chart. */
+  block-size: calc(var(--mds-size-chart-height) - var(--mds-size-chart-label-height));
+  padding-block-end: var(--mds-size-chart-label-height);
+  box-sizing: content-box;
+  touch-action: none;
+  margin-block-start: var(--mds-space-16);
+}
+
+.mds-chart-compare-slot {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The pair: the two bars side by side, anchored at the bottom. */
+.mds-chart-compare-pair {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--mds-space-4);
+  block-size: 100%;
+  /* m24: the bars' own heights never stretch the row — they resolve
+     against the pair's fixed height (the slot's 100%), never the other
+     way around. */
+  align-content: flex-end;
+}
+
+.mds-chart-compare-bar {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  /* m24: EQUAL box heights on the one baseline row — the DATA rides
+     scaleY (the growth animation's own mechanism), so the boxes never
+     differ; the drawing keeps its proportions. */
+  block-size: 100%;
+  border-radius: var(--mds-radius-2xs) var(--mds-radius-2xs) 0 0;
+  transform-origin: bottom;
+}
+
+/* The current: chart-series; the LATEST slot chart-highlight. The two
+   absolute bars split the pair's width (m24's one baseline). */
+.mds-chart-compare-bar--current {
+  background-color: var(--mds-role-chart-series);
+}
+
+.mds-chart-compare-bar--latest {
+  background-color: var(--mds-role-chart-highlight);
+}
+
+/* The previous: track with the hairline border-field border. */
+.mds-chart-compare-bar--previous {
+  background-color: var(--mds-color-track);
+  border: var(--mds-border-hairline) solid var(--mds-color-border-field);
+  box-sizing: border-box;
+}
+
+.mds-chart-compare-bar--scrub {
+  background-color: var(--mds-role-chart-scrub);
+}
+
+@keyframes mds-chart-compare-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.mds-chart-compare-badge {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+}
+
+.mds-chart-compare-label {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.mds-chart-compare-label-text {
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-chart-compare-bar {
+    animation: none;
+  }
+}

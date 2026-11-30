@@ -1,0 +1,101 @@
+/**
+ * BalanceRow — the manage receivable/payable row (MANAGE-SPECS 2.8).
+ *
+ * - `layout="row"`: the 72 row with NO mark — the first line the name
+ *   body-strong (ellipsized) with the remaining Money amount-row at
+ *   the END (no sign, no color, ق2); the second line the caption
+ *   «<النوع> · <العمر>».
+ * - `layout="sentence"`: the row-plain body line from the manage
+ *   template «{name}: {amount} {age}» — the age word WITHOUT the
+ *   duplicated «منذ» (the spec's §5.3 proposal, pending the manage
+ *   key: the component composes the parts itself, one «منذ» total).
+ * - ق1: the age words match the shared table for the same inputs
+ *  (formatAge's own Arabic forms — «اليوم»، «أمس»، «منذ 5 أيام»).
+ */
+import { t } from '../../i18n/ar';
+import { usePress } from '../../lib/use-press';
+import { Money } from '../Money/index';
+import type { BalanceRowProps } from './BalanceRow.types';
+import './BalanceRow.css';
+
+/** The age words for whole days (ق1 — the shared table, through the
+ *  dictionary keys). */
+export function ageWords(days: number): string {
+  if (days <= 0) return t('manage.ageToday');
+  if (days === 1) return t('manage.ageYesterday');
+  if (days === 2) return t('manage.ageTwoDays');
+  if (days < 11) return t('manage.ageDays', { days: String(days) });
+  return t('manage.ageDaysAcc', { days: String(days) });
+}
+
+/** The age words with NO «منذ» (the sentence template's own, §5.3). */
+function ageBare(days: number): string {
+  if (days <= 0) return t('manage.ageToday');
+  if (days === 1) return t('manage.ageYesterday');
+  if (days === 2) return t('manage.ageBeforeTwoDays');
+  if (days < 11) return t('manage.ageBeforeDays', { days: String(days) });
+  return t('manage.ageBeforeDaysAcc', { days: String(days) });
+}
+
+export function BalanceRow({
+  label,
+  caption,
+  amount,
+  ageDays,
+  mode = 'compact',
+  layout = 'row',
+  onPress,
+  className,
+  id,
+  style,
+  ref,
+  ...rest
+}: BalanceRowProps) {
+  const { isPressed, pressProps } = usePress({ onPress: () => onPress?.(), disabled: false });
+
+  if (layout === 'sentence') {
+    return (
+      <div
+        ref={ref}
+        id={id}
+        style={style}
+        className={['mds-balance-row', 'mds-balance-row--sentence', isPressed ? 'mds-balance-row--pressed' : '', className]
+          .filter(Boolean)
+          .join(' ')}
+        data-ds-check="balance-row"
+        {...rest}
+        {...pressProps}
+      >
+        <span className="mds-balance-row-sentence mds-type-body">
+          {label}: <Money value={amount} /> {ageDays !== undefined ? ageBare(ageDays) : ''}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      ref={ref}
+      id={id}
+      style={style}
+      className={['mds-balance-row', isPressed ? 'mds-balance-row--pressed' : '', className]
+        .filter(Boolean)
+        .join(' ')}
+      data-ds-check="balance-row"
+      {...rest}
+      {...pressProps}
+    >
+      <span className="mds-balance-row-text">
+        <span className="mds-balance-row-name mds-type-body-strong">{label}</span>
+        <span className="mds-balance-row-caption mds-type-caption">
+          {caption}
+          {caption && ageDays !== undefined ? ' · ' : ''}
+          {ageDays !== undefined ? ageWords(ageDays) : ''}
+        </span>
+      </span>
+      <span className="mds-balance-row-amount mds-type-amount-row">
+        <Money value={amount} size={mode === 'detailed' ? 'lg' : 'md'} />
+      </span>
+    </div>
+  );
+}

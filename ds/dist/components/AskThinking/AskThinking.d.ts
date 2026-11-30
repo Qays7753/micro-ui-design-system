@@ -1,0 +1,3 @@
+import type { AskThinkingProps } from './AskThinking.types';
+import './AskThinking.css';
+export declare function AskThinking({ ref }: AskThinkingProps): import("react").JSX.Element;

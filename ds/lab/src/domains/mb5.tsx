@@ -1,0 +1,134 @@
+/**
+ * mb5.tsx — the six MB5 manage components' lab sections, one per commit
+ * (PLAN-MANAGE MB5: QuickActions, ChoiceGrid, NameField, DateLine,
+ * LineItemRow, ReviewCard — MANAGE-COMPONENTS-SPECS §2.1-2.5, §2.9).
+ *
+ * Every interactive example owns real state (no onChange={() => {}}), all
+ * words ride the ar-domains dictionary (no English in the lab), and the
+ * specimens follow the known fix list: no overflowing min-widths, 48
+ * touch floors, wrap-not-clip at 200%, no horizontal overflow at 320.
+ */
+import { useState } from 'react';
+import {
+  CatAdsIcon, CatEquipmentIcon, CatGasIcon, CatMaterialsIcon, CatOtherIcon,
+  CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, ChoiceGrid,
+  DateLine, NameField, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon,
+  OpSaleIcon, QuickActions, t,
+} from '@micro/ds';
+import type { DomainSection } from './index';
+
+function QuickActionsGarden() {
+  const [last, setLast] = useState('');
+  const items = [
+    { value: 'sale', label: t('manage.qaSale'), fullLabel: t('manage.opSale'), icon: <OpSaleIcon /> },
+    { value: 'collect', label: t('manage.qaCollectPay'), fullLabel: t('manage.opCollectPay'), icon: <OpCollectPayIcon /> },
+    { value: 'expense', label: t('manage.qaExpense'), fullLabel: t('manage.opExpense'), icon: <OpExpenseIcon /> },
+    { value: 'owner', label: t('manage.qaOwner'), fullLabel: t('manage.opOwner'), icon: <OpOwnerIcon /> },
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <QuickActions items={items} onPress={setLast} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
+        <QuickActions items={items.map((it, i) => ({ ...it, disabled: i % 2 === 1 }))} onPress={setLast} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
+        <QuickActions items={[]} onPress={setLast} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.h.qaList')}</span>
+        <QuickActions items={items} layout="list" onPress={setLast} />
+      </div>
+      {last ? <div className="lab-row lab-row--full"><span className="lab-label">{last}</span></div> : null}
+    </div>
+  );
+}
+
+function ChoiceGridGarden() {
+  const [cat, setCat] = useState<string | null>(null);
+  // §2.2 item 10: the category→icon binding is the app's job; the lab
+  // demonstrates it with the §8.2 marks.
+  const cats = [
+    { value: 'materials', label: t('manage.catMaterials'), icon: <CatMaterialsIcon /> },
+    { value: 'utilities', label: t('manage.catUtilities'), icon: <CatUtilitiesIcon /> },
+    { value: 'gas', label: t('manage.catGas'), icon: <CatGasIcon /> },
+    { value: 'rent', label: t('manage.catRent'), icon: <CatRentIcon /> },
+    { value: 'transport', label: t('manage.catTransport'), icon: <CatTransportIcon /> },
+    { value: 'ads', label: t('manage.catAds'), icon: <CatAdsIcon /> },
+    { value: 'tools', label: t('manage.catTools'), icon: <CatToolsIcon /> },
+    { value: 'equipment', label: t('manage.catEquipment'), icon: <CatEquipmentIcon /> },
+    { value: 'other', label: t('manage.catOther'), icon: <CatOtherIcon /> },
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <ChoiceGrid label={t('manage.fCategory')} items={cats} value={cat} onChange={setCat} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
+        <ChoiceGrid label={t('manage.fCategory')} items={cats.slice(0, 3)} value="gas" onChange={() => {}} error={t('manage.errNameRequired')} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
+        <ChoiceGrid label={t('manage.fCategory')} items={cats.slice(0, 3)} value="rent" onChange={() => {}} disabled />
+      </div>
+      {cat ? <div className="lab-row lab-row--full"><span className="lab-label">{cat}</span></div> : null}
+    </div>
+  );
+}
+
+function NameFieldGarden() {
+  const [name, setName] = useState('');
+  const [picked, setPicked] = useState('');
+  // §2.3 item 10: the app's own data, in the app's order.
+  const suggestions = [
+    { value: 'سلمى الحوراني', caption: 'بقي 25.000 د' },
+    { value: 'سامر عودة', caption: 'بقي 4.500 د' },
+    { value: 'أحمد الخطيب' },
+    { value: 'سلمى وباء' },
+    { value: 'ورشة الياسمين', caption: 'مورد' },
+    { value: 'سلمانية للقماش' },
+    { value: 'أسماء للتجارة' },
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <NameField label={t('manage.fCustomer')} value={name} onChange={setName} suggestions={suggestions} onSelect={setPicked} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
+        <NameField label={t('manage.fSupplier')} value="" onChange={() => {}} suggestions={suggestions.slice(0, 2)} error={t('manage.errNameRequired')} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
+        <NameField label={t('manage.fName')} value="سلمى الحوراني" onChange={() => {}} suggestions={suggestions} disabled />
+      </div>
+      {picked ? <div className="lab-row lab-row--full"><span className="lab-label">{picked}</span></div> : null}
+    </div>
+  );
+}
+
+function DateLineGarden() {
+  const [day, setDay] = useState('2026-11-27');
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <DateLine value={day} today="2026-11-27" onChange={setDay} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
+        <DateLine value="2026-11-20" today="2026-11-27" onChange={() => {}} disabled />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
+        <DateLine value="2026-11-20" today="2026-11-27" onChange={() => {}} error={t('manage.errFutureDate')} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
+        <DateLine value="2026-11-27" today="2026-11-27" onChange={() => {}} hidden />
+      </div>
+    </div>
+  );
+}
+
+export const mb5Sections: DomainSection[] = [
+  { id: 'quick-actions', name: t('lab.h.quickActions'), content: <QuickActionsGarden /> },
+  { id: 'choice-grid', name: t('lab.h.choiceGrid'), content: <ChoiceGridGarden /> },
+  { id: 'name-field', name: t('lab.h.nameField'), content: <NameFieldGarden /> },
+  { id: 'date-line', name: t('lab.h.dateLine'), content: <DateLineGarden /> },
+  // MB5 units land here one per commit: date-line,
+  // line-item-row, review-card (PLAN-MANAGE MB5 order).
+];

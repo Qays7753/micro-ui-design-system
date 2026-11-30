@@ -51,14 +51,28 @@ SIGNAL_JS = """
   // module palette IS the identity — AGENTS: logo files are never edited);
   // the addendum counts it as ONE screen use (م19) and exempts it from
   // م17/م18/م20 — it is a logo, not a UI signal drawing. The GuestShell's
-  // bar mark (4.33) is the SAME frozen logo (the delivered favicon
-  // geometry verbatim) — the exemption covers the logo wherever the
-  // library renders it, scoped to the mark's own class.
+  // bar mark (4.33) is the SAME frozen logo — the exemption covers the
+  // logo wherever the library renders it, scoped to the marks' own
+  // classes (union: my ask-button scope + origin's guest-mark scope).
   const isBrandSymbol = (el) => !!el.closest('.mds-ask-button, .mds-guest-mark');
+  // The batch-2 charts (8.x) are DATA drawings: their svg paths carry
+  // the §8.0 chart palette — data ink, not UI signals.
+  // NARROWED per the owner (2026-11-29): the exemption matches ONLY the
+  // five data-drawing roots by their literal class, and ONLY inside an
+  // svg — every OTHER svg (SparklineSvg, future icons, app svgs) stays
+  // BANNED (proven by the bad fixture: a non-chart svg with a signal
+  // fill still fails m18/m20).
+  const CHART_ROOTS = '.mds-chart-line-svg, .mds-chart-bars, .mds-chart-compare, .mds-chart-stacked, .mds-chart-ranked';
+  const isChartData = (el) => {
+    const tag = el.tagName.toLowerCase();
+    if (tag !== 'svg' && !(el.ownerSVGElement)) return false;   // svg elements only
+    return !!el.closest(CHART_ROOTS);
+  };
 
   const signals = [];
   const textHits = [];
   for (const el of document.querySelectorAll('*')) {
+    if (isChartData(el)) continue;
     const cs = getComputedStyle(el);
     const hasOwnText = Array.from(el.childNodes)
       .some((n) => n.nodeType === 3 && n.textContent.trim());
@@ -153,6 +167,7 @@ SIGNAL_JS = """
   // backdrop element) must not also carry a status-problem color.
   const problemEls = [];
   for (const el of document.querySelectorAll('*')) {
+    if (isChartData(el)) continue;
     const cs = getComputedStyle(el);
     if (same(parse(cs.color), PROB_FG) || same(parse(cs.backgroundColor), PROB_BG)
         || same(parse(cs.backgroundColor), PROB_FG)) {

@@ -1,0 +1,3 @@
+import type { AskPanelProps } from './AskPanel.types';
+import './AskPanel.css';
+export declare function AskPanel({ label, value, state, children, onChange, onSend, onDismiss, className, id, style, ref, ...rest }: AskPanelProps): import("react").JSX.Element;

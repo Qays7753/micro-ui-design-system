@@ -88,7 +88,13 @@ COLLECT_JS = """
 (sel) => Array.from(document.querySelectorAll(sel)).map((el, i) => {
   const style = getComputedStyle(el);
   const disabled = el.disabled === true || el.getAttribute('aria-disabled') === 'true';
-  const exempt = el.closest('[data-ds-exempt="view-toggle"]') !== null;
+  // Navigation links (tel:/mailto:/https:) hand the press to an external
+  // handler the page cannot observe — their inertness in-page is BY
+  // DESIGN, the same principle as the on-key group. Hash links (#…) stay
+  // in scope: their press changes the page.
+  const href = el.getAttribute && el.getAttribute('href');
+  const navLink = el.tagName === 'A' && href && /^[a-z][a-z0-9+.-]*:/i.test(href);
+  const exempt = el.closest('[data-ds-exempt="view-toggle"]') !== null || navLink;
   // Already-active elements: pressing them is a no-op BY DESIGN (the
   // selected segment, the checked switch, the current tab, the lab's own
   // on-key) — their group is proven by the non-active siblings.

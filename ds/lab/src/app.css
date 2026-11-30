@@ -282,6 +282,66 @@
 
 .lab-sheet-stage .mds-sheet-panel {
   max-width: none;
+  /* m23 + ds-states: the inline specimen behaves like the REAL sheet's
+     panel — a flex column whose BODY alone scrolls and the bar rides
+     BELOW the scroll flow as the panel's own last child (the real
+     composition pins the bar to the sheet's bottom edge, 23.15's
+     sheet-owned layer). Content can never pass beneath the bar at ANY
+     scroll offset — its press targets stay clear everywhere — and no
+     two specimens' bars can ever collide. The component's own
+     screen-fixed behavior stays untouched for apps. */
+  block-size: 480px;
+  max-block-size: 480px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.lab-sheet-stage .mds-sheet-body {
+  /* the scroll lives HERE and only here: the flex child that grows */
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Lab-only: the specimen's honest close flow (exit motion THEN remount)
+   is compressed — the remount is immediate on dismiss, so the next
+   press scan never races a mid-flight enter transition. The component's
+   real exit behavior is untouched for apps. */
+.lab-sheet-stage .mds-sheet--closing .mds-sheet-panel {
+  transition: none;
+}
+
+/* m23 + states: the bar is the panel's flex child AFTER the body — out
+   of the scroller entirely, at the panel's bottom edge exactly like the
+   real composition. */
+/* Lab-only presentation (the SAME stage discipline as the sheets above):
+   the gallery's fullscreen VIEWER specimen renders INLINE inside its
+   stage — without this it stays position:fixed and covers the whole
+   lab page, so the gates' presses (and the stage-exclusion contract)
+   would never reach anything below it. The component's real fixed
+   behavior stays untouched for apps. */
+.lab-sheet-stage .mds-gallery-viewer {
+  position: static;
+  inset: auto;
+  display: flex;
+  max-block-size: 480px;
+  overflow: hidden;
+}
+
+.lab-sheet-stage .mds-gallery-viewer-bg {
+  display: none;
+}
+
+.lab-sheet-stage .mds-gallery-viewer-stage {
+  flex: 1 1 auto;
+  min-block-size: 0;
+}
+
+.lab-sheet-stage .mds-action-bar {
+  position: static;
+  inset-inline: auto;
+  z-index: auto;
+  flex: 0 0 auto;
 }
 
 /* The NARROW sheet specimen (the Surface overflow fix proof): a 240px
@@ -383,10 +443,16 @@
    Sticky at the top; no prose. */
 .lab-index {
   /* One 48px row that scrolls sideways inside its own strip — the sticky
-     bar stays ~one touch-target tall and never shadows page presses. */
+     bar stays ~one touch-target tall. ds-lab-live round 2: Playwright's
+     auto-scroll lands every section-top element UNDER this bar, and the
+     bar's background swallowed the trusted presses (54 inert across the
+     catalog). pointer-events none on the bar with auto on its links lets
+     the empty strip pass presses through to the page while the jump
+     links keep working — the bar never shadows page presses, for real. */
   position: sticky;
   top: 0;
   z-index: var(--mds-layer-bars);
+  pointer-events: none;
   display: flex;
   flex-wrap: nowrap;
   gap: var(--mds-space-4);
@@ -397,6 +463,7 @@
 }
 
 .lab-index a {
+  pointer-events: auto;
   /* Interactive: 48 touch floor (م3) + press + keyboard focus (23.2). */
   display: inline-flex;
   align-items: center;

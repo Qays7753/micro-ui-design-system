@@ -1,0 +1,162 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { ar } from '../../i18n/ar';
+import { Gallery } from './Gallery';
+
+/** A press = pointerdown+up (use-press) and click (onClick buttons). */
+const press = (el: Element) => {
+  fireEvent.pointerDown(el, { button: 0, pointerType: 'touch', pointerId: 1, clientX: 0, clientY: 0 });
+  fireEvent.pointerUp(el, { button: 0, pointerType: 'touch', pointerId: 1, clientX: 0, clientY: 0 });
+  fireEvent.click(el, { button: 0 });
+};
+
+const FOUR = [
+  { value: 'a.jpg', caption: 'طحين' },
+  { value: 'b.jpg', caption: 'طحين' },
+  { value: 'c.jpg', caption: 'طحين' },
+  { value: 'd.jpg', caption: 'طحين' },
+];
+
+describe('Gallery (BATCH2-SPECS §5.2)', () => {
+  it('dots count equals photos count (ق1)', () => {
+    const { container } = render(<Gallery items={FOUR} value={0} />);
+    expect(container.querySelectorAll('.mds-gallery-dot').length).toBe(4);
+  });
+
+  it('single photo: no dots, no nav', () => {
+    const { container } = render(<Gallery items={[{ value: 'a.jpg' }]} value={0} />);
+    expect(container.querySelector('.mds-gallery-dots')).toBeNull();
+    expect(container.querySelector('.mds-gallery-nav')).toBeNull();
+  });
+
+  it('the region carries the roledescription (§5.2 item 7)', () => {
+    render(<Gallery items={FOUR} value={0} />);
+    expect(screen.getByRole('region').getAttribute('aria-roledescription')).toBe(ar['sr.galleryRegion'].text);
+  });
+
+  it('each photo reads «صورة n من m» + the alt word', () => {
+    render(<Gallery items={FOUR} value={0} />);
+    const first = screen.getAllByRole('img')[0];
+    expect(first.getAttribute('aria-label')).toContain('صورة 1 من 4');
+    expect(first.getAttribute('aria-label')).toContain('طحين');
+  });
+
+  it('the hidden prev/next buttons exist for keyboard users', () => {
+    const { container } = render(<Gallery items={FOUR} value={1} onChange={() => {}} />);
+    expect(container.querySelectorAll('.mds-gallery-nav').length).toBe(2);
+  });
+});
+
+describe('Gallery viewer (ADDENDUM §1.2)', () => {
+  it('the dialog is named «الصور» and rides the sheet-2 layer (ق4)', () => {
+    render(<Gallery items={FOUR} value={1} mode="viewer" onDismiss={() => {}} />);
+    const dlg = screen.getByRole('dialog');
+    expect(dlg.getAttribute('aria-label')).toBe(ar['editor.photos'].text);
+    expect(dlg.getAttribute('data-ds-sheet-level')).toBe('2');
+  });
+
+  it('the counter reads «2 / 4» and the close button names itself', () => {
+    render(<Gallery items={FOUR} value={1} mode="viewer" onDismiss={() => {}} />);
+    expect(screen.getByText('2 / 4')).not.toBeNull();
+    expect(screen.getByRole('button', { name: ar['gallery.close'].text })).not.toBeNull();
+  });
+
+  it('the photo reads «صورة n من m» + the alt word', () => {
+    render(<Gallery items={FOUR} value={2} mode="viewer" onDismiss={() => {}} />);
+    const img = screen.getByRole('img');
+    expect(img.getAttribute('alt')).toContain('صورة 3 من 4');
+    expect(img.getAttribute('alt')).toContain('طحين');
+  });
+
+  it('zoom never leaves the 1–4 window (ق1)', () => {
+    render(<Gallery items={FOUR} value={0} mode="viewer" onDismiss={() => {}} />);
+    const zoomIn = screen.getByRole('button', { name: ar['gallery.zoomIn'].text });
+    const zoomOut = screen.getByRole('button', { name: ar['gallery.zoomOut'].text });
+    // zoom-out is disabled at the floor (quality.viewer-zoom-min)
+    expect(zoomOut.hasAttribute('disabled')).toBe(true);
+    // in ×1.5: 1 → 1.5 → 2.25 → 3.375 → 4 (the ceiling clamps, the button disables)
+    press(zoomIn); press(zoomIn); press(zoomIn); press(zoomIn);
+    expect(zoomIn.hasAttribute('disabled')).toBe(true);
+    // out ÷1.5: 4 → 2.67 → 1.78 → 1.19 → 1 (the floor clamps, the button disables)
+    press(zoomOut); press(zoomOut); press(zoomOut); press(zoomOut);
+    expect(zoomOut.hasAttribute('disabled')).toBe(true);
+  });
+
+  it('a horizontal drag at zoom 2 pans, it does not change the photo (ق2)', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <Gallery items={FOUR} value={0} mode="viewer" onChange={onChange} onDismiss={() => {}} />,
+    );
+    // zoom to 2 (double-tap toggle), then a horizontal drag on the stage
+    const stage = container.querySelector('.mds-gallery-viewer-stage') as HTMLElement;
+    fireEvent.pointerDown(stage, { pointerId: 1, clientX: 180, clientY: 300 });
+    fireEvent.pointerUp(stage, { pointerId: 1, clientX: 180, clientY: 300 });
+    fireEvent.pointerDown(stage, { pointerId: 1, clientX: 180, clientY: 300 });
+    fireEvent.pointerUp(stage, { pointerId: 1, clientX: 180, clientY: 300 });
+    // zoomed now (2): the horizontal drag is a pan
+    fireEvent.pointerDown(stage, { pointerId: 1, clientX: 180, clientY: 300 });
+    fireEvent.pointerMove(stage, { pointerId: 1, clientX: 120, clientY: 300 });
+    fireEvent.pointerUp(stage, { pointerId: 1, clientX: 120, clientY: 300 });
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('at zoom 1 a horizontal drag changes the photo', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <Gallery items={FOUR} value={1} mode="viewer" onChange={onChange} onDismiss={() => {}} />,
+    );
+    const stage = container.querySelector('.mds-gallery-viewer-stage') as HTMLElement;
+    // RTL: a drag toward the start (right) reveals the NEXT photo
+    fireEvent.pointerDown(stage, { pointerId: 1, clientX: 180, clientY: 300 });
+    fireEvent.pointerMove(stage, { pointerId: 1, clientX: 260, clientY: 300 });
+    fireEvent.pointerUp(stage, { pointerId: 1, clientX: 260, clientY: 300 });
+    expect(onChange).toHaveBeenCalledWith(2);
+  });
+
+  it('Esc closes (ق3) and the focus returns to the opener', async () => {
+    const opener = document.createElement('button');
+    document.body.appendChild(opener);
+    opener.focus();
+    const onDismiss = vi.fn();
+    const { unmount } = render(<Gallery items={FOUR} value={0} mode="viewer" onDismiss={onDismiss} />);
+    // the close button takes the focus on open (§1.2 item 7)
+    const close = screen.getByRole('button', { name: ar['gallery.close'].text });
+    expect(document.activeElement).toBe(close);
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
+    // the app unmounts the viewer; the opener's focus is restored
+    unmount();
+    expect(document.activeElement).toBe(opener);
+    opener.remove();
+  });
+
+  it('a failed photo reads the danger icon and the sentence', () => {
+    const { container } = render(<Gallery items={[{ value: 'broken.jpg' }]} value={0} mode="viewer" onDismiss={() => {}} />);
+    const img = screen.getByRole('img');
+    fireEvent(img, new Event('error'));
+    expect(screen.getByRole('alert').textContent).toBe(ar['gallery.loadFailed'].text);
+    expect(container.querySelector('.mds-gallery-viewer-failed svg')).not.toBeNull();
+  });
+
+  it('the drag-down past the threshold dismisses', async () => {
+    const onDismiss = vi.fn();
+    const { container } = render(<Gallery items={FOUR} value={0} mode="viewer" onDismiss={onDismiss} />);
+    const stage = container.querySelector('.mds-gallery-viewer-stage') as HTMLElement;
+    fireEvent.pointerDown(stage, { pointerId: 1, clientX: 180, clientY: 100 });
+    fireEvent.pointerMove(stage, { pointerId: 1, clientX: 180, clientY: 500 });
+    fireEvent.pointerUp(stage, { pointerId: 1, clientX: 180, clientY: 500 });
+    await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
+  });
+
+  it('the keyboard zooms and navigates', () => {
+    const onChange = vi.fn();
+    render(<Gallery items={FOUR} value={1} mode="viewer" onChange={onChange} onDismiss={() => {}} />);
+    // RTL: the visually-forward arrow (Left) navigates at zoom 1
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    expect(onChange).toHaveBeenCalledWith(2);
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenCalledWith(0);
+    fireEvent.keyDown(window, { key: '+' });
+    expect(screen.getByRole('button', { name: ar['gallery.zoomOut'].text }).hasAttribute('disabled')).toBe(false);
+  });
+});

@@ -1,0 +1,11 @@
+/*
+ * ReportItem.css — BATCH2-SPECS §6.4. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The counted reports at the row's end: tabular amount-row already;
+   the waiting badge rides the end column's second line (ObjectRow). */
+.mds-report-item-count {
+  color: var(--mds-color-text-primary);
+  font-variant-numeric: tabular-nums;
+}

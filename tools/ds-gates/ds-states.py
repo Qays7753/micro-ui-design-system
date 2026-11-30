@@ -475,18 +475,11 @@ def run(gate: Gate, target, args):
                                 "return el ? el.disabled === true : null; }", arg)
                             if was_disabled:
                                 # The enabled twin must lose the DISABLED
-                                # CLASS too, not just the pseudo: the
-                                # library renders disabled styling through
-                                # BOTH (``--disabled`` class + ``:disabled``
-                                # pseudo — the React pattern), so a bare
-                                # DOM ``el.disabled = false`` leaves the
-                                # class pinning the disabled style and the
-                                # probe would read identical snapshots (the
-                                # amount-keypad dot lesson, measured: color
-                                # stayed disabled-fg with disabled=false).
-                                # Stripping the class measures exactly what
-                                # React would render for the enabled twin;
-                                # restoring it keeps the specimen honest.
+                                # CLASS too, not just the pseudo (union:
+                                # origin's measured class-stripping probe —
+                                # a bare disabled=false leaves the class
+                                # pinning the disabled style, the
+                                # amount-keypad dot lesson).
                                 page.evaluate(
                                     "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
                                     "if (!el && args.path) { el = document.querySelector(args.path);"
