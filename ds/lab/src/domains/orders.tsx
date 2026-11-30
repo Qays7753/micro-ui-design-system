@@ -154,6 +154,7 @@ function SlotPickerGarden() {
 }
 
 function OrdersCompose() {
+  const [calNote, setCalNote] = useState('');
   const [view, setView] = useState<'list' | 'calendar'>('calendar');
   const [chips, setChips] = useState<string[]>(['all']);
   const [picked, setPicked] = useState('2026-11-27');
@@ -208,10 +209,11 @@ function OrdersCompose() {
           <DayTimeline
             now={11 * 60 + 10}
             items={[
-              { hour: 10, minutes: 90, label: 'رنا العبادي', time: '10:00 ص – 11:30 ص', tone: 'waiting' },
-              { hour: 16, label: 'سلمى الحوراني', time: '4:00 م' },
+              { hour: 10, minutes: 90, label: 'رنا العبادي', time: '10:00 ص – 11:30 ص', tone: 'waiting', onPress: () => setCalNote('رنا العبادي') },
+              { hour: 16, label: 'سلمى الحوراني', time: '4:00 م', onPress: () => setCalNote('سلمى الحوراني') },
             ]}
           />
+          {calNote ? <div role="status"><span className="lab-label">{`فُتح: ${calNote}`}</span></div> : null}
         </>
       )}
       <TabBar>

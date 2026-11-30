@@ -277,6 +277,7 @@ function ManageFinanceCompose() {
             value={cat}
             onChange={setCat}
           />
+          <div role="status"><span className="lab-label">{cat ? `فئة المصروف: ${cat}` : 'لا فئة مختارة'}</span></div>
         </div>
       </Surface>
       <Surface label="نموذج بيع">
@@ -322,9 +323,7 @@ function ManageFinanceCompose() {
           />
         </div>
       </Surface>
-      {qaMsg ? (
-        <div className="lab-row lab-row--full"><span className="lab-label">{qaMsg}</span></div>
-      ) : null}
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{qaMsg ? `اختيار سريع: ${qaMsg}` : 'لم يُختر بعد'}</span></div>
       <TabBar value={tab} onChange={setTab}>
         <TabBarTab label="مشروعي الآن" onPress={() => setTab(0)} selected={tab === 0} />
         <TabBarTab label="المالية" onPress={() => setTab(1)} selected={tab === 1} />

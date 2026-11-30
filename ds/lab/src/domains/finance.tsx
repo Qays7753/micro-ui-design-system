@@ -159,7 +159,7 @@ function PaymentProgressGarden() {
         <AmountVisibilityProvider hidden><PaymentProgress value={35} total={80} /></AmountVisibilityProvider>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['button.recordPayment'].text}</span>
-        <button type="button" className="lab-key" onClick={() => setPaid(Math.min(paid + 5, 80))}>{ar['button.recordPayment'].text}</button>
+        <button type="button" className="lab-key" onClick={() => setPaid((v) => (v >= 80 ? 35 : Math.min(v + 5, 80)))}>{ar['button.recordPayment'].text}</button>
       </div>
     </div>
   );

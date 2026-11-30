@@ -11717,24 +11717,27 @@ function gm({
   ref: m,
   ...h
 }) {
-  const p = Z(null), u = Math.max(0, Math.min(n ?? 0, t.length - 1)), f = t.length <= 1;
+  const p = Z(null), u = Math.max(0, Math.min(n ?? 0, t.length - 1)), f = t.length <= 1, g = Z(!1);
   W(() => {
-    const b = p.current;
-    if (!b) return;
-    const x = b.children[u];
-    if (x && typeof b.scrollTo == "function") {
-      const N = b.children[0].offsetLeft;
-      b.scrollTo({ left: x.offsetLeft - N, behavior: "smooth" });
+    const x = p.current;
+    if (!x) return;
+    const N = x.children[u];
+    if (N && typeof x.scrollTo == "function") {
+      g.current = !0;
+      const y = x.children[0].offsetLeft;
+      x.scrollTo({ left: N.offsetLeft - y, behavior: "smooth" }), window.setTimeout(() => {
+        g.current = !1;
+      }, 420);
     }
   }, [u]);
-  const g = () => {
-    const b = p.current;
-    if (!b || !a) return;
-    const x = Math.round(Math.abs(b.scrollLeft) / Math.max(b.clientWidth, 1));
-    x !== u && x >= 0 && x < t.length && a(x);
-  }, k = (b) => {
-    const x = t.length, N = ((u + b) % x + x) % x;
-    a?.(N);
+  const k = () => {
+    const x = p.current;
+    if (!x || !a || g.current) return;
+    const N = Math.round(Math.abs(x.scrollLeft) / Math.max(x.clientWidth, 1));
+    N !== u && N >= 0 && N < t.length && a(N);
+  }, b = (x) => {
+    const N = t.length, y = ((u + x) % N + N) % N;
+    a?.(y);
   };
   return r === "viewer" ? /* @__PURE__ */ e(
     wd,
@@ -11761,26 +11764,26 @@ function gm({
       "data-ds-check": "gallery",
       ...h,
       children: [
-        /* @__PURE__ */ e("div", { className: "mds-gallery-strip", ref: p, onScroll: f ? void 0 : g, children: t.map((b, x) => /* @__PURE__ */ e(
+        /* @__PURE__ */ e("div", { className: "mds-gallery-strip", ref: p, onScroll: f ? void 0 : k, children: t.map((x, N) => /* @__PURE__ */ e(
           "div",
           {
             className: "mds-gallery-item",
             role: "img",
-            "aria-label": d("gallery.imageOf", { current: x + 1, total: t.length }) + (b.caption ? `${d("sr.listSeparator")}${b.caption}` : ""),
-            children: /* @__PURE__ */ e("img", { className: "mds-gallery-photo", src: b.value, alt: "", "aria-hidden": "true", loading: "lazy" })
+            "aria-label": d("gallery.imageOf", { current: N + 1, total: t.length }) + (x.caption ? `${d("sr.listSeparator")}${x.caption}` : ""),
+            children: /* @__PURE__ */ e("img", { className: "mds-gallery-photo", src: x.value, alt: "", "aria-hidden": "true", loading: "lazy" })
           },
-          `${b.value}-${x}`
+          `${x.value}-${N}`
         )) }),
         f ? null : /* @__PURE__ */ c(U, { children: [
-          /* @__PURE__ */ e("div", { className: "mds-gallery-dots", "aria-hidden": "true", children: t.map((b, x) => /* @__PURE__ */ e(
+          /* @__PURE__ */ e("div", { className: "mds-gallery-dots", "aria-hidden": "true", children: t.map((x, N) => /* @__PURE__ */ e(
             "span",
             {
-              className: ["mds-gallery-dot", x === u ? "mds-gallery-dot--active" : ""].filter(Boolean).join(" ")
+              className: ["mds-gallery-dot", N === u ? "mds-gallery-dot--active" : ""].filter(Boolean).join(" ")
             },
-            `${b.value}-dot-${x}`
+            `${x.value}-dot-${N}`
           )) }),
-          /* @__PURE__ */ e("button", { type: "button", className: "mds-gallery-nav", onClick: () => k(-1), children: d("gallery.prev") }),
-          /* @__PURE__ */ e("button", { type: "button", className: "mds-gallery-nav", onClick: () => k(1), children: d("gallery.next") })
+          /* @__PURE__ */ e("button", { type: "button", className: "mds-gallery-nav", onClick: () => b(-1), children: d("gallery.prev") }),
+          /* @__PURE__ */ e("button", { type: "button", className: "mds-gallery-nav", onClick: () => b(1), children: d("gallery.next") })
         ] })
       ]
     }
