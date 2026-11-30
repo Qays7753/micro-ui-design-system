@@ -122,6 +122,9 @@ function Shell() {
         style={identityStyle(state.identity)}
         data-sim-app="ready"
         data-sim-font={state.identity.fontScale === 200 ? '200' : undefined}
+        /* أداء (0.3.14): صفة الجذر بدل `:has(.sim-bar)` في sim.css —
+           الشريط يعرف حالته المالك (المفتاح نفسه) فتُكتب هنا بلا مسح شجرة. */
+        data-sim-dev-bar={state.toggles.devBar ? '' : undefined}
       >
         {/* م4 — الشريط العلوي مخفي افتراضيًا في التجربة (قرار المالك):
             يظهر فقط بمفتاح «إظهار شريط المطوّر» من لوحة المحاكاة — واللوحة

@@ -292,8 +292,12 @@ body {
 /* §5.4.1: the SIM bar takes the top safe area itself, so the ContextBar
    below it must NOT take it again — م4: القاعدة تسري فقط حين الشريط ظاهر
    (مفتاح «إظهار شريط المطوّر»)؛ بلا شريط يأخذ شريط السياق ساحته الآمنة
-   كالمعتاد. */
-.sim-app--shell:has(.sim-bar) .mds-context-bar {
+   كالمعتاد.
+   الأداء (جولة الإصلاح 0.3.14): الصفة على الجذر بدل `:has(.sim-bar)` —
+   `:has()` على جذري الهيكل يجعل WebKit يعيد مطابقة القاعدة على الشجرة
+   كلها عند كل تغيّر فيها (إطارات بطيئة مقيسة في جولة اللمس)، والصفة
+   تعتمد على كتابة واحدة يعرفها المركّب نفسه بلا مسح شجرة. */
+.sim-app--shell[data-sim-dev-bar] .mds-context-bar {
   padding-block-start: 0;
 }
 
@@ -336,7 +340,7 @@ body {
    بـResizeObserver ويكتب `--sim-tabbar-h` على الجذر ما دام مركّبًا،
    فيتبع 100% و200% وكل دور، ويُنظف عند التفكيك (الشاشات بلا شريط
    تعود إلى `scroll-end-padding` وحدها). */
-.sim-app--shell:has(> [data-sim-tabbar]) .sim-screen__body {
+.sim-app--shell[data-sim-tabbar-live] .sim-screen__body {
   padding-block-end: calc(
     var(--sim-tabbar-h, var(--mds-size-tab-bar)) + env(safe-area-inset-bottom) + var(--mds-space-16)
   );
@@ -483,7 +487,7 @@ body {
    في SheetBody على آخر .mds-action-bar — غلاف SaveButton يلف شريطه بـ.sim-save-bar): آخر نص يبقى فوق الشريط
    بعد نهاية التمرير. عقد المكتبة «الابن المباشر» يبقى مسجلًا للوكيل
    الأول (الالتفاف 23 في DIAGNOSIS-PHONE). */
-.sim-sheet__body:has(.mds-action-bar) {
+.sim-sheet__body[data-sim-actionbar] {
   padding-block-end: calc(
     var(--sim-actionbar-h, var(--mds-size-button) + 2 * var(--mds-layout-action-bar-padding-block))
     + env(safe-area-inset-bottom) + var(--mds-layout-scroll-end-padding)

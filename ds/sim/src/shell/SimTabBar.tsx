@@ -28,19 +28,29 @@ function TabBarHost({ children }: { children: ReactNode }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
+    // أداء (0.3.14): صفة على جذر الهيكل بدل `:has(> [data-sim-tabbar])` في
+    // sim.css — WebKit يعيد مطابقة `:has()` على الشجرة كلها عند كل تغيّر،
+    // والصفة كتابة واحدة عند التركيب وتنظيف عند التفكيك بلا مسح.
+    const host = el.closest('.sim-app');
+    host?.setAttribute('data-sim-tabbar-live', '');
     const set = () => document.documentElement.style.setProperty('--sim-tabbar-h', `${el.offsetHeight}px`);
     set();
     // jsdom (الجناح) بلا ResizeObserver — يكفي القياس الأول + حدث تغيّر
     // المنظر؛ المتصفح يراقب الشريط نفسه فالخط 200% ولفّ التسميات يُقاس.
     if (typeof ResizeObserver !== 'function') {
       window.addEventListener('resize', set);
-      return () => window.removeEventListener('resize', set);
+      return () => {
+        window.removeEventListener('resize', set);
+        document.documentElement.style.removeProperty('--sim-tabbar-h');
+        host?.removeAttribute('data-sim-tabbar-live');
+      };
     }
     const ro = new ResizeObserver(set);
     ro.observe(el);
     return () => {
       ro.disconnect();
       document.documentElement.style.removeProperty('--sim-tabbar-h');
+      host?.removeAttribute('data-sim-tabbar-live');
     };
   }, []);
   return (

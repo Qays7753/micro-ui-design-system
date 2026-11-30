@@ -113,7 +113,15 @@ function SheetBody({ children }: { children: React.ReactNode }) {
     // .sim-save-bar — فليس ابنًا مباشرًا دائمًا).
     const bars = el.querySelectorAll<HTMLElement>('.mds-action-bar');
     const bar = bars[bars.length - 1];
-    if (!bar) return undefined;
+    if (!bar) {
+      el.removeAttribute('data-sim-actionbar');
+      return undefined;
+    }
+    // أداء (0.3.14): صفة على الغلاف نفسه بدل `:has(.mds-action-bar)` في
+    // sim.css — غلاف الورقة يُركَّب ويُفكّ كثيرًا و`:has()` يجعل WebKit
+    // يمسح شجرة الورقة عند كل تغيّر فيها؛ الصفة كتابة واحدة يعرفها
+    // القياس الحي نفسه.
+    el.setAttribute('data-sim-actionbar', '');
     const set = () => el.style.setProperty('--sim-actionbar-h', `${bar.offsetHeight}px`);
     set();
     if (typeof ResizeObserver !== 'function') {
@@ -121,6 +129,7 @@ function SheetBody({ children }: { children: React.ReactNode }) {
       return () => {
         window.removeEventListener('resize', set);
         el.style.removeProperty('--sim-actionbar-h');
+        el.removeAttribute('data-sim-actionbar');
       };
     }
     const ro = new ResizeObserver(set);
@@ -128,6 +137,7 @@ function SheetBody({ children }: { children: React.ReactNode }) {
     return () => {
       ro.disconnect();
       el.style.removeProperty('--sim-actionbar-h');
+      el.removeAttribute('data-sim-actionbar');
     };
   }, []);
   return <div ref={ref} className="sim-sheet__body">{children}</div>;
