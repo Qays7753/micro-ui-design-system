@@ -50,8 +50,11 @@ SIGNAL_JS = """
   // The Micro symbol inside the Ask button is the frozen brand logo (its
   // module palette IS the identity — AGENTS: logo files are never edited);
   // the addendum counts it as ONE screen use (م19) and exempts it from
-  // م17/م18/م20 — it is a logo, not a UI signal drawing.
-  const isBrandSymbol = (el) => !!el.closest('.mds-ask-button');
+  // م17/م18/م20 — it is a logo, not a UI signal drawing. The GuestShell's
+  // bar mark (4.33) is the SAME frozen logo (the delivered favicon
+  // geometry verbatim) — the exemption covers the logo wherever the
+  // library renders it, scoped to the mark's own class.
+  const isBrandSymbol = (el) => !!el.closest('.mds-ask-button, .mds-guest-mark');
 
   const signals = [];
   const textHits = [];

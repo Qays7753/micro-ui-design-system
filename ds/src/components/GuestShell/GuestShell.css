@@ -1,0 +1,71 @@
+/*
+ * GuestShell.css — BATCH2-SPECS §1.24. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The shell fills its host's screen container (the app gives it the
+   viewport — 100dvh — and the lab garden a bounded stage): a flex
+   column whose content takes the rest and scrolls INSIDE, so the bar
+   stays over the content at all times (the phone-app model). */
+.mds-guest-shell {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  overflow: hidden;
+}
+
+/* §1.24-2: the top bar — size.context-bar + the top safe area,
+   canvas background, the mark at the start, the slot at the end. */
+.mds-guest-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  flex: none;
+  min-height: var(--mds-size-context-bar);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  /* 27.3: the safe area rides the top padding (notches). */
+  padding-block-start: env(safe-area-inset-top);
+  background-color: var(--mds-color-canvas);
+}
+
+/* 23.16: the bottom hairline appears ONLY while content scrolled
+   under the bar (the shell's own passive scroll listener). */
+.mds-guest-bar--scrolled {
+  border-bottom: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+/* The brand mark: the SYMBOL alone at 28 — the brand rule's call
+   (docs/brand/reference/README.md: the full lockup needs ≥144 width;
+   size.logo-lockup 28 gives the Arabic lockup ≈90 — below the
+   absolute minimum, so the lockup is forbidden at the bar's height).
+   The brand asset never scales with the text (§1.24-6: 200% fixed). */
+.mds-guest-mark {
+  flex: none;
+  inline-size: var(--mds-size-logo-lockup);
+  block-size: var(--mds-size-logo-lockup);
+}
+
+/* The slot rides the bar's end; its own row keeps the 48 touch
+   floor. The slot's own root is width:100% (the FULL form's
+   contract — the button rides its container's width); in the bar's
+   narrow strip it rests at its OWN width instead (the sm skeleton's
+   200): fit-content through the box → container → skeleton chain. */
+.mds-guest-bar .mds-google-slot {
+  flex: none;
+  inline-size: fit-content;
+}
+
+/* The content: everything the app composed (10.2(8)'s pattern)
+   scrolls INSIDE the shell under the bar — overscroll contained so
+   the drag never pulls the page under the shell. */
+.mds-guest-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* The content's own screen rhythm — the app's sections keep their
+     own block gaps; the bottom padding carries the last row clear of
+     the viewport edge. */
+  padding-block-end: var(--mds-layout-scroll-end-padding);
+}

@@ -476,6 +476,13 @@ export const ar = {
   'title.notificationCenter': { kind: 'title', text: 'مركز الإشعارات' },
   'lab.h.notificationCenter': { kind: 'title', text: 'ورقة الإشعارات' },
   'lab.notificationCenterHint': { kind: 'help', text: 'الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.' },
+  // GuestShell (§1.24) — the lab garden.
+  'title.guestShell': { kind: 'title', text: 'هيكل الزائر' },
+  'lab.h.guestShell': { kind: 'title', text: 'شاشة الزائر' },
+  'lab.guestShellHint': { kind: 'help', text: 'شريط الزائر: الرمز وحده، وحد مع التمرير.' },
+  'lab.marketSearch': { kind: 'placeholder', text: 'ابحث في السوق' },
+  'lab.marketCategories': { kind: 'badge', text: 'فئات السوق' },
+  'toast.signInToSee': { kind: 'help', text: 'سجّل الدخول لرؤية السعر وطرق التواصل.' },
   'state.compact': { kind: 'badge', text: 'مختصر' },
   'lockedDetails.sheetTitle': { kind: 'title', text: 'تفاصيل العرض' },
   'fundLab.fromFund': { kind: 'badge', text: 'من الصندوق' },

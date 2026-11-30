@@ -21,9 +21,9 @@ import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, MoreIcon, NoteIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem } from '@micro/ds';
-import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
+import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
 import './app.css';
 
 const FUND_ICONS = {
@@ -105,6 +105,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'google-sign-in-slot', name: t('title.googleSlot') },
   { id: 'locked-details', name: t('title.lockedDetails') },
   { id: 'notification-center', name: t('title.notificationCenter') },
+  { id: 'guest-shell', name: t('title.guestShell') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -233,6 +234,14 @@ export function App() {
     },
   ]);
   const notifUnread = notifItems.filter((n) => n.unread === true).length;
+  // 4.33 — GuestShell: the visitor's market screen (10.2(9)). The
+  // public listing rows (§1.20-10's own data — the supplier stays
+  // visible, the price rides the compact LockedDetails); the search
+  // and the category chips are the visitor's own.
+  const [guestQuery, setGuestQuery] = useState('');
+  const [guestCategory, setGuestCategory] = useState<readonly string[]>([]);
+  const guestCategories = ['مخبوزات', 'ألبان', 'تنظيف'];
+  const marketListings = ['طحين أبيض 50 كغ', 'خبز عربي 10 أرغفة', 'سميد ناعم 25 كغ'];
   const [askOpen, setAskOpen] = useState(false);
   const [askText, setAskText] = useState('');
   const [sourceOpen, setSourceOpen] = useState(false);
@@ -2838,6 +2847,47 @@ export function App() {
             <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => { setNotifState('loading'); setNotifOpen(true); }}>{t('state.loading')}</Button>
             <span className="lab-label">{t('state.empty')}</span>
             <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => { setNotifState('empty'); setNotifOpen(true); }}>{t('state.empty')}</Button>
+          </div>
+        </section>
+
+        {/* ---- GuestShell (§1.24): the visitor's shell ---- */}
+        <section className="lab-section" id="guest-shell">
+          <h2 className="lab-title">{t('lab.h.guestShell')}<span className="lab-tech">{t('title.guestShell')}</span></h2>
+          <p className="lab-note">{t('lab.guestShellHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* The visitor's market screen (10.2(9) = 10.2(8) inside the
+                shell): the search, the category chips, and the public
+                listing rows — the price area carries LockedDetails
+                (compact) for the unsigned visitor. The bar: the SYMBOL
+                alone at 28 (the brand rule — the full lockup is
+                forbidden below 144 width) and Google's own bar slot.
+                NO TabBar, no Ask, no bell. Scroll the content and the
+                bar's hairline appears (23.16). */}
+            <div className="lab-guest-stage">
+              <GuestShell data-ds-check="guest-shell">
+                <div className="lab-guest-gutter">
+                  <SearchField label={t('lab.marketSearch')} value={guestQuery} onChange={setGuestQuery} />
+                  <FilterChips
+                    label={t('lab.marketCategories')}
+                    leading={guestCategories.map((c) => ({ value: c, label: c }))}
+                    value={guestCategory}
+                    onChange={(next) => setGuestCategory(next.slice(-1))}
+                  />
+                  <Surface>
+                    {marketListings.map((listing) => (
+                      <ObjectRow
+                        key={listing}
+                        label={listing}
+                        caption={suppliers[1]}
+                        value={<LockedDetails size="sm" />}
+                        onPress={() => setToastText(t('toast.signInToSee'))}
+                      />
+                    ))}
+                  </Surface>
+                </div>
+              </GuestShell>
+            </div>
           </div>
         </section>
 
