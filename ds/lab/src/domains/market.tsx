@@ -45,6 +45,7 @@ function ListingCardGarden() {
 
 function GalleryGarden() {
   const [idx, setIdx] = useState(0);
+  const [navPresses, setNavPresses] = useState(0);
   const [viewer, setViewer] = useState(false);
   const four = [
     { value: FLOUR, caption: 'طحين أبيض 50 كغ' },
@@ -54,8 +55,8 @@ function GalleryGarden() {
   ];
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['gallery.imageOf'].text.replace('{current}', String(idx + 1)).replace('{total}', '4')}</span>
-        <Gallery items={four} value={idx} onChange={setIdx} />
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['gallery.imageOf'].text.replace('{current}', String(idx + 1)).replace('{total}', '4')} ({navPresses})</span>
+        <Gallery items={four} value={idx} onChange={(v) => { setIdx(v); setNavPresses((n) => n + 1); }} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <Gallery items={[{ value: FLOUR, caption: 'طحين' }]} value={0} />

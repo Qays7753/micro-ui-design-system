@@ -79,22 +79,23 @@ function WeekStripGarden() {
 
 function DayTimelineGarden() {
   const [opened, setOpen] = useState('');
+  const [presses, setPresses] = useState(0);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <DayTimeline
           now={11 * 60 + 10}
           items={[
-            { hour: 10, minutes: 90, label: 'رنا العبادي', time: '10:00 ص – 11:30 ص', tone: 'waiting', onPress: () => setOpen('رنا') },
-            { hour: 11, minutes: 60, label: 'قياس ثانٍ', time: '11:30 – 12:30', tone: 'info', onPress: () => setOpen('ثانٍ') },
-            { hour: 16, label: 'سلمى الحوراني', time: '4:00 م', onPress: () => setOpen('سلمى') },
+            { hour: 10, minutes: 90, label: 'رنا العبادي', time: '10:00 ص – 11:30 ص', tone: 'waiting', onPress: () => { setOpen('رنا'); setPresses((n) => n + 1); } },
+            { hour: 11, minutes: 60, label: 'قياس ثانٍ', time: '11:30 – 12:30', tone: 'info', onPress: () => { setOpen('ثانٍ'); setPresses((n) => n + 1); } },
+            { hour: 16, label: 'سلمى الحوراني', time: '4:00 م', onPress: () => { setOpen('سلمى'); setPresses((n) => n + 1); } },
           ]}
         />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
         <DayTimeline items={[]} />
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.opened')}: {opened}</span></div>
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{t('state.opened')}: {opened} ({presses})</span></div>
     </div>
   );
 }
@@ -110,13 +111,13 @@ function AgendaListGarden() {
               label: 'اليوم · الجمعة 27/11',
               rows: [
                 { label: 'خالد الزعبي', caption: 'تفصيل قميص', time: '11:05 ص', tone: 'done', onPress: () => setOpen('خالد') },
-                { label: 'سلمى الحوراني', caption: 'جلسة قياس', time: '11:00 ص', onPress: () => setOpen('سلمى') },
+                { label: 'سلمى الحوراني', caption: 'جلسة قياس', time: '11:00 ص', onPress: () => { setOpen('سلمى'); setPresses((n) => n + 1); } },
               ],
             },
             {
               label: 'غداً · جمعة 28/11',
               rows: [
-                { label: 'رنا العبادي', caption: 'فستان خطوبة مقاس 38', time: '10:00 ص', tone: 'waiting', onPress: () => setOpen('رنا') },
+                { label: 'رنا العبادي', caption: 'فستان خطوبة مقاس 38', time: '10:00 ص', tone: 'waiting', onPress: () => { setOpen('رنا'); setPresses((n) => n + 1); } },
                 { label: 'أبو محمد (بقالة النور)', caption: 'مرايل عمل × 6', time: '—', onPress: () => setOpen('أبو محمد') },
               ],
             },
@@ -126,7 +127,7 @@ function AgendaListGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
         <AgendaList items={[]} />
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.opened')}: {opened}</span></div>
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{t('state.opened')}: {opened} ({presses})</span></div>
     </div>
   );
 }
@@ -155,6 +156,7 @@ function SlotPickerGarden() {
 
 function OrdersCompose() {
   const [calNote, setCalNote] = useState('');
+  const [calPresses, setCalPresses] = useState(0);
   const [view, setView] = useState<'list' | 'calendar'>('calendar');
   const [chips, setChips] = useState<string[]>(['all']);
   const [picked, setPicked] = useState('2026-11-27');
@@ -209,11 +211,11 @@ function OrdersCompose() {
           <DayTimeline
             now={11 * 60 + 10}
             items={[
-              { hour: 10, minutes: 90, label: 'رنا العبادي', time: '10:00 ص – 11:30 ص', tone: 'waiting', onPress: () => setCalNote('رنا العبادي') },
-              { hour: 16, label: 'سلمى الحوراني', time: '4:00 م', onPress: () => setCalNote('سلمى الحوراني') },
+              { hour: 10, minutes: 90, label: 'رنا العبادي', time: '10:00 ص – 11:30 ص', tone: 'waiting', onPress: () => { setCalNote('رنا العبادي'); setCalPresses((n) => n + 1); }} },
+              { hour: 16, label: 'سلمى الحوراني', time: '4:00 م', onPress: () => { setCalNote('سلمى الحوراني'); setCalPresses((n) => n + 1); }} },
             ]}
           />
-          {calNote ? <div role="status"><span className="lab-label">{`فُتح: ${calNote}`}</span></div> : null}
+          <div role="status"><span className="lab-label">{calNote ? `فُتح: ${calNote} (${calPresses})` : 'لا موعد مفتوح'}</span></div>
         </>
       )}
       <TabBar>

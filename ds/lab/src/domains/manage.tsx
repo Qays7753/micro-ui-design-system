@@ -204,7 +204,9 @@ function ManageFinanceCompose() {
   // MB5 journeys: the quick-operation row, the expense category, the sale
   // form's name/date/lines, and the return-after-interruption review.
   const [qaMsg, setQaMsg] = useState('');
+  const [presses, setPresses] = useState(0);
   const [cat, setCat] = useState<string | null>(null);
+  const [catPresses, setCatPresses] = useState(0);
   const [customer, setCustomer] = useState('');
   const [saleDay, setSaleDay] = useState('2026-11-27');
   const [lineQty, setLineQty] = useState(1);
@@ -227,7 +229,7 @@ function ManageFinanceCompose() {
           { value: 'expense', label: ar['manage.qaExpense'].text, fullLabel: ar['manage.opExpense'].text, icon: <OpExpenseIcon /> },
           { value: 'owner', label: ar['manage.qaOwner'].text, fullLabel: ar['manage.opOwner'].text, icon: <OpOwnerIcon /> },
         ]}
-        onPress={(v) => setQaMsg(v)}
+        onPress={(v) => { setQaMsg(v); setPresses((n) => n + 1); }}
       />
       <InsightCard
         title="صافي الربح"
@@ -275,9 +277,9 @@ function ManageFinanceCompose() {
               { value: 'other', label: ar['manage.catOther'].text },
             ]}
             value={cat}
-            onChange={setCat}
+            onChange={(v) => { setCat(v); setCatPresses((n) => n + 1); }}
           />
-          <div role="status"><span className="lab-label">{cat ? `فئة المصروف: ${cat}` : 'لا فئة مختارة'}</span></div>
+          <div role="status"><span className="lab-label">{cat ? `فئة المصروف: ${cat} (${catPresses})` : 'لا فئة مختارة'}</span></div>
         </div>
       </Surface>
       <Surface label="نموذج بيع">
@@ -323,7 +325,7 @@ function ManageFinanceCompose() {
           />
         </div>
       </Surface>
-      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{qaMsg ? `اختيار سريع: ${qaMsg}` : 'لم يُختر بعد'}</span></div>
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{qaMsg ? `اختيار سريع: ${qaMsg} (${presses})` : 'لم يُختر بعد'}</span></div>
       <TabBar value={tab} onChange={setTab}>
         <TabBarTab label="مشروعي الآن" onPress={() => setTab(0)} selected={tab === 0} />
         <TabBarTab label="المالية" onPress={() => setTab(1)} selected={tab === 1} />

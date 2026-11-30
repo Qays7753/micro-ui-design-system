@@ -110,7 +110,7 @@ function DebtCardGarden() {
           caption="يستحق 30/11/2026"
           paid={paid}
           total={80}
-          action={<Button variant="secondary" size="sm" onPress={() => setPaid(Math.min(paid + 5, 80))}>{ar['button.recordPayment'].text}</Button>}
+          action={<Button variant="secondary" size="sm" onPress={() => setPaid((v) => (v >= 80 ? 35 : Math.min(v + 5, 80)))}>{ar['button.recordPayment'].text}</Button>}
         />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['debt.againstYou'].text}</span>
@@ -216,7 +216,7 @@ function FinanceCompose() {
             caption="يستحق 30/11/2026"
             paid={paid}
             total={80}
-            action={<Button variant="secondary" size="sm" onPress={() => setPaid(Math.min(paid + 5, 80))}>{ar['button.recordPayment'].text}</Button>}
+            action={<Button variant="secondary" size="sm" onPress={() => setPaid((v) => (v >= 80 ? 35 : Math.min(v + 5, 80)))}>{ar['button.recordPayment'].text}</Button>}
           />
           <DebtCard label="أبو محمد (بقالة النور)" value="12.500" debt="owed-to-you" caption="يستحق 25/11/2026" tone="overdue" paid={0} total="12.500" />
         </div>
