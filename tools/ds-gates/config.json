@@ -240,7 +240,7 @@
     "total",
     "unavailable",
     "unread",
-    "voice",
+    "voice"
   ],
   "banned_props_jsx": [
     "onLongTap",

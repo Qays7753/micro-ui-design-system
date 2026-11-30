@@ -583,7 +583,7 @@
   "tools/component-consumption-contract-check.py": "837c2a563eabe1e5f13688d05b45eb3d9df80a4cba4dabfd883bbdfde279cf47",
   "tools/device-lab-check.py": "388af3b54f8e2f25283de5d2b74b53b6d2061f7c0847ad4dd3a3effc8cd0fe79",
   "tools/ds-gates/common.py": "11b2e9afe534d4149898ef7e63e1e5a90ec7da65827648d0818dfcf85e608654",
-  "tools/ds-gates/config.json": "0d5682d102b94ba40b6f9278a32d8a089b1c2bfb4d4bb9c55cf826a592131125",
+  "tools/ds-gates/config.json": "fb0e3d6afc330c86dc72b308ca0c49ea24a842317ab8fa37a585c36c89fcfe61",
   "tools/ds-gates/ds-a11y.py": "269cc274ee93f45192e9338fd1be93d23bf5428c8b1efd01a224b95d986ecd71",
   "tools/ds-gates/ds-banned.py": "0a23a55b30c33532bcbe735a8c1e058382ca8ba098889f9770fe6303b7f720b3",
   "tools/ds-gates/ds-bidi.py": "86f77e037eed4286265f35f16810c8f9bcf4aa9a4af6cf9f7b74bda0fc01ef1f",
