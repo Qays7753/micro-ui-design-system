@@ -191,7 +191,7 @@ export function NameField({
       ) : null}
       {listOpen ? (
         <div className="mds-name-field-list" id={listId} role="listbox" aria-label={label}>
-          <span className="mds-name-field-sr" aria-live="polite">
+          <span className="mds-visually-hidden" aria-live="polite">
             {t('sr.suggestions', { n: rows.length })}
           </span>
           {rows.map((s, i) => (

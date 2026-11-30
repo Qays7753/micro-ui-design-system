@@ -15,6 +15,12 @@ import {
   TabBar, TabBarTab, WeekStrip, ar, t,
 } from '@micro/ds';
 import { PageHeader } from '@micro/ds';
+/* MB5: the six new manage components land on this page at their journey
+   positions (PLAN-MANAGE MB5: the row under the header in «مشروعي الآن»
+   and المالية, the category in the expense form, the name and the date in
+   the forms, the lines in the sale form, the review on the return). */
+import { ChoiceGrid, DateLine, LineItemRow, NameField, QuickActions, ReviewCard } from '@micro/ds';
+import { OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon } from '@micro/ds';
 import type { DomainSection } from './index';
 
 const DAYS = [
@@ -195,6 +201,15 @@ function ManageFinanceCompose() {
   const [tab, setTab] = useState(1);
   const [expanded, setExpanded] = useState(false);
   const [notes, setNotes] = useState(0);
+  // MB5 journeys: the quick-operation row, the expense category, the sale
+  // form's name/date/lines, and the return-after-interruption review.
+  const [qaMsg, setQaMsg] = useState('');
+  const [cat, setCat] = useState<string | null>(null);
+  const [customer, setCustomer] = useState('');
+  const [saleDay, setSaleDay] = useState('2026-11-27');
+  const [lineQty, setLineQty] = useState(1);
+  const [reviewValue, setReviewValue] = useState<string | null>(null);
+  const [reviewState, setReviewState] = useState<'idle' | 'sending' | 'failed'>('idle');
   return (
     <div className="lab-compose-screen" data-ds-check="manage-compose">
       <ContextBar
@@ -203,6 +218,17 @@ function ManageFinanceCompose() {
         trailing={<NotificationsButton value={3} onPress={() => setNotes((n) => n + 1)} />}
       />
       <PageHeader label={notes > 0 ? `المالية · ${notes}` : 'المالية'} />
+      {/* MB5 §2.1: the quick-actions row rides under the header (the owner's
+         decision: the row alone in «مشروعي الآن» والمالية). */}
+      <QuickActions
+        items={[
+          { value: 'sale', label: ar['manage.qaSale'].text, fullLabel: ar['manage.opSale'].text, icon: <OpSaleIcon /> },
+          { value: 'collect', label: ar['manage.qaCollectPay'].text, fullLabel: ar['manage.opCollectPay'].text, icon: <OpCollectPayIcon /> },
+          { value: 'expense', label: ar['manage.qaExpense'].text, fullLabel: ar['manage.opExpense'].text, icon: <OpExpenseIcon /> },
+          { value: 'owner', label: ar['manage.qaOwner'].text, fullLabel: ar['manage.opOwner'].text, icon: <OpOwnerIcon /> },
+        ]}
+        onPress={(v) => setQaMsg(v)}
+      />
       <InsightCard
         title="صافي الربح"
         note="حسب تكلفة منتجاتك"
@@ -235,6 +261,69 @@ function ManageFinanceCompose() {
           },
         ]}
       />
+      {/* MB5 journeys: the expense form (the category grid) and the sale
+         form (the name, the date, the lines) ride the page's forms zone. */}
+      <Surface label="نموذج مصروف">
+        <div style={{ padding: '12px 16px' }}>
+          <ChoiceGrid
+            label={ar['manage.fCategory'].text}
+            items={[
+              { value: 'materials', label: ar['manage.catMaterials'].text },
+              { value: 'utilities', label: ar['manage.catUtilities'].text },
+              { value: 'gas', label: ar['manage.catGas'].text },
+              { value: 'rent', label: ar['manage.catRent'].text },
+              { value: 'other', label: ar['manage.catOther'].text },
+            ]}
+            value={cat}
+            onChange={setCat}
+          />
+        </div>
+      </Surface>
+      <Surface label="نموذج بيع">
+        <div style={{ padding: '12px 16px' }}>
+          <NameField label={ar['manage.fCustomer'].text} value={customer} onChange={setCustomer} suggestions={[{ value: 'سلمى الحوراني' }, { value: 'سامر عودة' }, { value: 'أحمد الخطيب' }]} />
+          <div style={{ height: 12 }} />
+          <DateLine value={saleDay} today="2026-11-27" onChange={setSaleDay} />
+          <div style={{ height: 12 }} />
+          <Surface>
+            <LineItemRow
+              label="فستان سهرة"
+              quantity={lineQty}
+              unit={ar['manage.qtyUnitPiece'].text}
+              caption="25 د"
+              onQuantityChange={setLineQty}
+              onEdit={() => setQaMsg(ar['manage.aEdit'].text)}
+            />
+          </Surface>
+        </div>
+      </Surface>
+      {/* MB5 §2.9: the return-after-interruption review (P-12). */}
+      <Surface label="العودة بعد الانقطاع">
+        <div style={{ padding: '12px 16px' }}>
+          <ReviewCard
+            label="أبو محمد · طقم صلاة"
+            caption="مراجعة حالة الطلب"
+            amount={{ value: 18 }}
+            choices={[
+              { value: 'delivered', label: ar['manage.aDeliver'].text },
+              { value: 'cancelled', label: ar['manage.stCancelled'].text },
+              { value: 'open', label: ar['manage.rStillOpen'].text },
+            ]}
+            value={reviewValue}
+            resultLabel={reviewValue === 'open' ? ar['manage.rStillOpen'].text : reviewValue === 'cancelled' ? ar['manage.stCancelled'].text : reviewValue === 'delivered' ? ar['manage.aDeliver'].text : undefined}
+            saveState={reviewState}
+            onChoose={(v) => {
+              setReviewValue(v);
+              setReviewState('sending');
+              setTimeout(() => setReviewState('idle'), 1200);
+            }}
+            onReopen={() => { setReviewValue(null); setReviewState('idle'); }}
+          />
+        </div>
+      </Surface>
+      {qaMsg ? (
+        <div className="lab-row lab-row--full"><span className="lab-label">{qaMsg}</span></div>
+      ) : null}
       <TabBar value={tab} onChange={setTab}>
         <TabBarTab label="مشروعي الآن" onPress={() => setTab(0)} selected={tab === 0} />
         <TabBarTab label="المالية" onPress={() => setTab(1)} selected={tab === 1} />

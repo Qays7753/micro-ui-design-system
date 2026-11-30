@@ -1,0 +1,118 @@
+/* ReviewCard — MANAGE-COMPONENTS-SPECS §2.9.
+   Equal-weight buttons, no badges, no warning colors, no counter. */
+
+.mds-review-card-surface {
+  container-type: inline-size;
+}
+
+.mds-review-card-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--mds-space-8);
+}
+
+.mds-review-card-title {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+  color: var(--mds-color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.mds-review-card-amount {
+  margin-inline-start: auto;
+}
+
+.mds-review-card-caption {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+  margin-block-start: var(--mds-space-4);
+}
+
+/* The button row: equal widths, 8 between, no primary — the grid gives
+   the equality ±1px for free (ق1). */
+.mds-review-card-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-layout-row-gap);
+}
+
+.mds-review-card-buttons:has(> :nth-child(2)):not(:has(> :nth-child(3))) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mds-review-card-button {
+  width: 100%;
+  /* 320: (256 − 16) ÷ 3 = 80 — the label wraps to two lines and the
+     button grows with it (§2.9 item 6). */
+  white-space: normal;
+}
+
+.mds-review-card-button > * {
+  overflow-wrap: anywhere;
+}
+
+/* 200%: a label past two lines turns the row into one full-width
+   column with 8 between (§2.9 item 6). */
+@container (max-width: var(--mds-size-review-card-1col-max)) {
+  .mds-review-card-buttons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The failed state: the ready error under the row, caption-strong in
+   status-problem-fg — no warning badge, per the spec. */
+.mds-review-card-error {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin-block-start: var(--mds-layout-field-to-help);
+  color: var(--mds-color-status-problem-fg);
+}
+
+.mds-review-card-error span {
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+}
+
+/* The collapsed row: row-plain (56, ق3 measured) inside the surface —
+   the title body in text-secondary, the result caption-strong in
+   text-primary at the end. */
+.mds-review-card-collapsed {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-height: var(--mds-size-row-plain);
+}
+
+.mds-review-card-collapsed--pressable:active,
+.mds-review-card-collapsed--pressable[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+  border-radius: var(--mds-radius-md);
+}
+
+.mds-review-card-collapsed-label {
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.mds-review-card-collapsed-result {
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+  color: var(--mds-color-text-primary);
+  margin-inline-start: auto;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+

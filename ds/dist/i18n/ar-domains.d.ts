@@ -1424,6 +1424,14 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "سطر التاريخ";
     };
+    readonly 'lab.h.lineItemRow': {
+        readonly kind: "title";
+        readonly text: "بند في النموذج";
+    };
+    readonly 'lab.h.reviewCard': {
+        readonly kind: "title";
+        readonly text: "بطاقة مراجعة";
+    };
     readonly 'manage.fCategory': {
         readonly kind: "help";
         readonly text: "التصنيف";
@@ -1512,6 +1520,10 @@ export declare const arDomains: {
         readonly kind: "button";
         readonly text: "تعديل";
     };
+    readonly 'lineItem.quantity': {
+        readonly kind: "screen-reader";
+        readonly text: "الكمية";
+    };
     readonly 'manage.errQty': {
         readonly kind: "error";
         readonly text: "الكمية غير صالحة.";
@@ -1525,12 +1537,8 @@ export declare const arDomains: {
         readonly text: "ما زال قائماً";
     };
     readonly 'manage.rSettled': {
-        readonly kind: "help";
-        readonly text: "ما زال قائماً";
-    };
-    readonly 'manage.savedResult': {
-        readonly kind: "help";
-        readonly text: "ما زال قائماً";
+        readonly kind: "button";
+        readonly text: "سُدّد";
     };
     readonly 'manage.sending': {
         readonly kind: "help";
