@@ -85,17 +85,35 @@
   background-color: var(--mds-color-brand-data);
 }
 
-/* The visually hidden prev/next buttons (§5.2 item 7): hairline boxes in
-   the FLOW after the dots — invisible, keyboard-reachable, and never
-   under any overlay (m23) nor overlapping each other (m21). */
-.mds-gallery-nav {
+/* The visually hidden prev/next buttons (§5.2 item 7): «مخفية بصرياً
+   وظاهرة للوصول» — the hairline flow boxes measured 16×9 and sat under
+   the 48px touch floor (ds-small-screen م3, VISUAL-REVIEW-B round 2).
+   They are now transparent 48×48 hit zones pinned to the strip's start
+   and end edges: no visual change (the spec shows no arrows), real touch
+   targets, each on its own edge (m21) and on top of the stack, under no
+   overlay (m23). The words stay for assistive tech, clipped and
+   colorless to the eye. */
+.mds-gallery {
   position: relative;
-  inline-size: var(--mds-border-hairline);
-  block-size: var(--mds-border-hairline);
-  margin: calc(-1 * var(--mds-border-hairline)) 0 0 calc(-1 * var(--mds-border-hairline));
+}
+.mds-gallery-nav {
+  position: absolute;
+  inline-size: var(--mds-size-touch-min);
+  block-size: var(--mds-size-touch-min);
   overflow: hidden;
   white-space: nowrap;
   display: inline-block;
+  border: none;
+  background-color: transparent;
+  color: transparent;
+  inset-block-start: 0;
+  padding: 0;
+}
+.mds-gallery-nav:first-of-type {
+  inset-inline-start: 0;
+}
+.mds-gallery-nav:last-of-type {
+  inset-inline-end: 0;
 }
 
 /* 23.2: the sr-only arrows answer a press — the clipped box still
