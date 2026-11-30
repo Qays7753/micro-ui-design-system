@@ -29,10 +29,11 @@ describe('ListingCard (BATCH2-SPECS §5.1)', () => {
     expect(container.textContent).not.toContain('234');
   });
 
-  it('no image: supplier mark in the figure', () => {
+  it('no image: camera glyph in the well (owner decision amending §5.1), the supplier mark in its own line', () => {
     const { container } = render(<ListingCard label="أ" supplier="مخبز" />);
     expect(container.querySelector('.mds-listing-card-photo')).toBeNull();
-    expect(container.querySelectorAll('.mds-entity-mark').length).toBeGreaterThanOrEqual(2);
+    expect(container.querySelector('.mds-listing-card-figure-empty')).not.toBeNull();
+    expect(container.querySelectorAll('.mds-entity-mark').length).toBe(1);
   });
 
   it('loading: skeleton, no real text', () => {

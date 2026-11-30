@@ -3,7 +3,10 @@
  *
  * - The 4:3 figure is reserved before load (ق1); photos crop center with
  *   the entity-image-edge inset; a small image centers on the well; none:
- *   the supplier's EntityMark 44.
+ *   the camera glyph in text-secondary centered on the well — an OWNER
+ *   DECISION (REPORT-B fix round 2) amending §5.1's «EntityMark 44» well
+ *   (the reviewer read the lone letter as an empty box; the supplier
+ *   keeps its own mark in the line below, so nothing is lost).
  * - Title body-strong 2 lines; the amount-row price (tiers say «من»);
  *   unavailable: a NEUTRAL badge replaces the price (no badge otherwise);
  *   visitor: LockedDetails — ق3: no number anywhere in the page.
@@ -14,6 +17,7 @@
 import { t, getMoneyTexts } from '../../i18n/ar';
 import { formatMoney } from '../../lib/format-money';
 import { usePress } from '../../lib/use-press';
+import { CameraIcon } from '../../icons/CameraIcon';
 import { EntityMark } from '../EntityMark/index';
 import { Skeleton } from '../Skeleton/index';
 import { StatusBadge } from '../StatusBadge/index';
@@ -87,7 +91,7 @@ export function ListingCard({
             loading="lazy"
           />
         ) : (
-          <EntityMark value={supplier} />
+          <CameraIcon size={24} className="mds-listing-card-figure-empty" aria-hidden="true" />
         )}
       </span>
       <span className="mds-listing-card-body">

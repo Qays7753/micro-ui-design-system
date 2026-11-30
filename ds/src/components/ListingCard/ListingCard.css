@@ -44,6 +44,14 @@
   padding: var(--mds-size-entity-image-edge);
 }
 
+/* Owner decision (REPORT-B fix round 2, amending §5.1): the no-photo
+   well carries the camera glyph in text-secondary instead of the
+   supplier's letter — the letter read as an empty box; the supplier
+   keeps its own mark in the line below. */
+.mds-listing-card-figure-empty {
+  color: var(--mds-color-text-secondary);
+}
+
 
 /* A small image centers on the well (not cropped to fill). */
 .mds-listing-card-photo--small {
