@@ -11,6 +11,8 @@
 
 **تصحيح نسبة موثق (جولة التحسين):** LocationSlot **من مكوّناتي أنا** — بنيتُه في B3 (التوصيل) ولا وجود له على فرع design-system أصلاً — وكان مسجلًا خطأً «للوكيل الأول» في الجولات السابقة. كل ما يجب على الوكيل الأول من هذا البند يعود إليّ ويُنفذ في هذه الجولة؛ ما يبقى له حقيقةً: SparklineSvg، وSurface، وHeroSurface، وPhotoUploader، وEntityMark، وGallery الجولة الأولى كانت لي أيضًا لكن أصلحتها.
 
+**حالة check-all الكاملة (نهاية الجولة، صادق):** شغّلت كاملة على المحركين وبلغت بوابة ds-lab-live (الأبطأ) عند قطع الجلسة الزمني — سجلها الكامل محفوظ في fix-shots/r2-checkall.log والمنسوخ في download/؛ الأبوابات التي طبعت أحكامها قبل القطع: numeric-geometry ‏51/51، showcase ‏126/0، device-lab ‏44/0، ds-standalone-mode وds-lab-fresh وds-measure وds-a11y وds-hidden-amounts كلها ‏0 فشل، وds-imports بعد إصلاح الاستيراد العميق ‏4/0 — والفشل السبعة عشر المسجل قبل ذلك تشمل فشلًا سابقًا موثقًا للوكيل الأول (text-scale/screen/light-data/release/light-calendar/audit) وds-imports الذي أصلحته. الأمر الموثق يعيدها من نقطة الاستكمال: `uv run python tools/check-all.py`.
+
 ## للوكيل الأول (عند الدمج)
 - **فشلا ds-states المتبقيان لك (مقيس 2026-11-29 على 6abb53f7):** `«.»` (قسم amount-keypad — زر الفاصلة) و`«أأبو محمد (بقالة الن…»` (بطاقة طرف عندك) بلا تغيير نمط :disabled ضمن المسح الكامل؛ معزولين على صفحة نظيفة يتغيران — السبب حالة حدائقك التي تغيّر DOM بالضغط أثناء المسح. راجعهما في جولتك النهائية.
 - **خصائص إضافية انضمت لمكوّنات مشتركة (كلها اختيارية، للتوثيق):** ActionBar.describedBy (§6.2-7)، DecisionCard/DriverApprovalCard.onRetry (تُنادى مع طلب نموذج الرفض)، onSend في المفردة (§7.1)، وincomplete-stroke/swatch في tokens.
