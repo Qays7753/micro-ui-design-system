@@ -261,6 +261,8 @@ export function App() {
   // 4.7 — the AmountKeypad demo: the field above, the pad below (its keys
   // APPLY to the value; the long backspace press clears it — §1.4).
   const [keypadValue, setKeypadValue] = useState('');
+  // MA3.3 — the fractional quantity's state (2.5 كغ).
+  const [qtyValue, setQtyValue] = useState(2.5);
   // MA3.2 — the manage amount field's own state (the refusal keeps the
   // old value; the error shows the app's wording).
   const [manageAmount, setManageAmount] = useState('25');
@@ -2157,6 +2159,19 @@ export function App() {
             <span className="mds-visually-hidden" aria-live="polite">
               {quantityDemo}
             </span>
+          </div>
+                  <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.fractionalQty')}</span>
+            {/* MA3.3 (§3.3): the fractional quantity with its unit —
+                the value press opens the keypad, the buttons step by 1,
+                and «−» rests at min 1. */}
+            <QuantityStepper
+              label={t('f.quantity')}
+              value={qtyValue}
+              onChange={setQtyValue}
+              fractional
+              unit={t('lab.kgUnit')}
+            />
           </div>
         </section>
 
