@@ -68,13 +68,16 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     await pick('حساب');
     type(/الطرف/, 'سلمى الحوراني');
     await press(screen.getByText('احفظ الحركة'));
-    // الحركة حُفظت: رصيد حساب صار 324.250 + 145.750 = 470.000 (ينعرض «470»)
-    const bankRow = screen.getAllByText('حساب').map((e) => e.closest('button'))
-      .find((b) => b?.textContent?.includes('الرصيد الآن'));
-    expect(bankRow?.textContent).toContain('470');
-    // صف التحصيل الموجود (ح13) يحمل ورد مانج أول الصف — وحفظ الحركة الثقيله
-    // ثبته رصيد حساب (470) في السطر فوق.
-    expect(screen.getAllByText(/تحصيل · سلمى الحوراني/).length).toBeGreaterThanOrEqual(1);
+    // الحركة حُفظت: رصيد حساب صار 324.250 + 145.750 = 470.000 — رصيد بطاقة
+    //  FundCard الحقيقية (Money lg في البطاقة، لا سطر «الرصيد الآن»)
+    const bankCard = [...document.querySelectorAll('.mds-fund-card')]
+      .find((el) => el.textContent?.includes('حساب'));
+    expect(bankCard?.textContent).toContain('470');
+    // صف التحصيل الموجود (ح13): MovementRow الحقيقي — الطرف أولًا ثم ورد
+    //  مانج في سطره الثاني («تحصيل · حساب»).
+    const collectRow = [...document.querySelectorAll('.mds-movement-row')]
+      .find((el) => el.textContent?.includes('سلمى الحوراني') && el.textContent?.includes('تحصيل'));
+    expect(collectRow).toBeTruthy();
   });
 
   test('ر2.2: تحويل 45 من نقد إلى حساب — ومن وإلى لا يكونان الصندوق نفسه', async () => {
@@ -95,10 +98,10 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     // صحّح إلى حساب واحفظ
     await pick('حساب', 1);
     await press(save);
-    // حساب صار 324.250 + 45 = 369.250
-    const bankRow = screen.getAllByText('حساب').map((e) => e.closest('button'))
-      .find((b) => b?.textContent?.includes('الرصيد الآن'));
-    expect(bankRow?.textContent).toContain('369.250');
+    // حساب صار 324.250 + 45 = 369.250 — بطاقة FundCard الحقيقية
+    const bankCard = [...document.querySelectorAll('.mds-fund-card')]
+      .find((el) => el.textContent?.includes('حساب'));
+    expect(bankCard?.textContent).toContain('369.25');
   });
 
   test('الحفظ معطّل بلا نوع أو مبلغ، والسبب مكتوب للمستخدم', async () => {
@@ -117,9 +120,10 @@ describe('جولة المستخدم — المالية تعمل من أولها 
 
   test('ر2.3: تحصيل على د1 — المبلغ الأكبر يُرفض برسالة المواصفة، والصحيح يُحصّل', async () => {
     await ownerFinance();
-    // بطاقة سلمى في المستحقات والالتزامات: صفها زر يفتح ورقة الكائن
-    // (م7: علامة DebtCard صارت هادئة في القسم لا في الصف).
-    const row = screen.getAllByText('سلمى الحوراني').find((el) => el.closest('button'))!;
+    // بطاقة د1 في المستحقات والالتزامات: DebtCard الحقيقية زر يفتح ورقة
+    //  الكائن — نعينها بـ«يستحق» (اسم سلمى تكرره صف الحركة ح5)
+    const row = screen.getAllByText('سلمى الحوراني').map((el) => el.closest('button'))
+      .find((b) => b?.textContent?.includes('يستحق'))!;
     await press(row);
     expect(screen.getByText('الإجمالي')).toBeTruthy();
     await press(screen.getByText('تحصيل'));
@@ -137,8 +141,8 @@ describe('جولة المستخدم — المالية تعمل من أولها 
   test('ورقة الصندوق تحمل رصيده وحركاته، والمسودة تُجاهل من ورقتها', async () => {
     await ownerFinance();
     await press(screen.getAllByText('نقد')[0]!);
-    // صفو الرصيد: الصناديق خلف الورقة + ورقة الصندوق نفسها
-    expect(screen.getAllByText('الرصيد الآن').length).toBeGreaterThanOrEqual(2);
+    // ورقة الصندوق تحمل رصيده (القسم خلفها FundCard الحقيقية بلا سطر رصيد)
+    expect(screen.getAllByText('الرصيد الآن').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('حركة لم تُحفظ على هذا الصندوق')).toBeTruthy();
     await press(screen.getByText(/مسودة 7 د/));
     await press(screen.getByText('تجاهل المسودة'));
@@ -149,10 +153,10 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     await ownerFinance();
     await press(screen.getByText(/مسودة · طباعة/));
     await press(screen.getByText('احفظ المسودة'));
-    // رصيد النقد بعد الخصم: 271.250 - 7 = 264.250
-    const cashRow = screen.getAllByText('نقد').map((e) => e.closest('button'))
-      .find((b) => b?.textContent?.includes('الرصيد الآن'));
-    expect(cashRow?.textContent).toContain('264.250');
+    // رصيد النقد بعد الخصم: 271.250 - 7 = 264.250 في FundCard الحقيقية
+    const cashCard = [...document.querySelectorAll('.mds-fund-card')]
+      .find((el) => el.textContent?.includes('نقد'));
+    expect(cashCard?.textContent).toContain('264.25');
   });
 
   test('بطاقات «يحتاجك» في اليوم تفتح ورقة الكائن (§5.1)', async () => {

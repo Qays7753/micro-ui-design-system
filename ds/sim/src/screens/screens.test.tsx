@@ -88,10 +88,11 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText(`اليوم · التالي ${next}`)).toBeTruthy();
     expect(screen.getByText('جارية')).toBeTruthy();
     expect(screen.getByText('عروض')).toBeTruthy();
-    // «يحتاجك» shows the first 3 of the fixed order: ت1، طلب 1203، 1190.
-    expect(screen.getAllByText(/يُركَّب لاحقًا/).length).toBeGreaterThanOrEqual(3);
-    expect(screen.getByText(/ت1 · عرض سعر ساري 3 د/)).toBeTruthy();
-    expect(screen.getByText(/طلب 1203/)).toBeTruthy();
+    // «يحتاجك» shows the first 3 of the fixed order — بالبطاقات الحقيقية
+    //  الآن: QuoteCard ت1، وOrderCard لطلب 1203، وOrderCard لطلب 1190.
+    expect(screen.getByText(/ت1 · عرض سعر ساري/)).toBeTruthy();
+    expect(screen.getAllByText(/طلب 1203/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/طلب 1190/).length).toBeGreaterThanOrEqual(1);
     // د2 في قسم مانج «المستحقات المتأخرة» بنوعه وعمره (R-19).
     expect(screen.getByText('المستحقات المتأخرة')).toBeTruthy();
     expect(screen.getAllByText(/أبو محمد \(بقالة النور\)/).length).toBeGreaterThanOrEqual(1);
@@ -121,11 +122,11 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText(/من 21 حركة/)).toBeTruthy();
     // The draft row is a REAL ObjectRow (the map names it so).
     expect(screen.getByText('مسودة · طباعة ملصق أسعار')).toBeTruthy();
-    // The batch-2 cards are markers, never substitutes — م7: علامة واحدة
-    // هادئة في القسم بدل علامة في كل صف.
-    expect(document.querySelectorAll('[data-sim-later="FundCard"]').length).toBe(1);
-    expect(document.querySelectorAll('[data-sim-later="DebtCard"]').length).toBe(2);
-    expect(document.querySelectorAll('[data-sim-later="MovementRow وTransferRow"]').length).toBe(1);
+    // المرحلة 3 — البطاقات صارت مكوّنات المكتبة الحقيقية في القسم:
+    // FundCard ×2، وDebtCard للمستحقات، وMovementRow/TransferRow للحركات.
+    expect(document.querySelectorAll('.mds-fund-card').length).toBe(2);
+    expect(document.querySelectorAll('.mds-debt-card').length).toBeGreaterThanOrEqual(2);
+    expect(document.querySelector('.mds-movement-row, .mds-transfer-row')).toBeTruthy();
     // «الكل» (the movements section's link) opens the movements sub-screen.
     await press(screen.getByText('الكل'));
     expect(screen.getByPlaceholderText('ابحث في الحركات')).toBeTruthy();

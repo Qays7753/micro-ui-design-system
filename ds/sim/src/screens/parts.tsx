@@ -15,7 +15,12 @@ import {
   IconButton,
   Money,
   NotificationsButton,
+  OpCollectPayIcon,
+  OpExpenseIcon,
+  OpOwnerIcon,
+  OpSaleIcon,
   ProjectSwitcher,
+  QuickActions,
   Surface,
   TabBar,
   TabBarTab,
@@ -348,29 +353,30 @@ export function todayNeedsYouList(s: SimState): NeedsItem[] {
   return out;
 }
 
-/** MC3 — صف الأزرار السريعة (C-07 بأ7/د1): يتمرر أفقيًا بلا حد للعدد،
- *  تحت العنوان، ويصعد مع الصفحة (غير ثابت)، بتسميات قصيرة — ومكوّن
- *  QuickActions من المكتبة (MA4) يُركَّب لاحقًا فمكانه موسوم بجانب الصف
- *  العامل، لا بدله. */
+/** MC3 — صف الأزرار السريعة (C-07 بأ7/د1): مكوّن QuickActions الحقيقي
+ *  (MB5) — تحت العنوان ويصعد مع الصفحة (غير ثابت)، بتسمياته القصيرة
+ *  وأيقوناته المربوطة، والضغط يفتح ورقة الحركة بمفتاح العملية. */
 export function QuickActionsRow({ onPress }: { onPress: (value: string) => void }) {
   return (
-    <div className="sim-quick-wrap">
-      <div className="sim-quick" role="group" aria-label="العمليات السريعة">
-        {QUICK_ACTIONS.map((a) => (
-          <button
-            key={a.value}
-            type="button"
-            className="sim-quick__key"
-            data-sim-quick-key={a.value}
-            onClick={() => onPress(a.value)}
-          >
-            {a.label}
-          </button>
-        ))}
-      </div>
-      {/* م7 — العلامة الهادئة تحت الصف العامل بدل الشيب بجانبه. */}
-      <SectionLater name="QuickActions" />
-    </div>
+    <QuickActions
+      label="العمليات السريعة"
+      items={QUICK_ACTIONS.map((a) => ({
+        value: a.value,
+        label: a.label,
+        fullLabel: a.fullLabel,
+        icon:
+          a.value === 'sale' ? (
+            <OpSaleIcon />
+          ) : a.value === 'collect_pay' ? (
+            <OpCollectPayIcon />
+          ) : a.value === 'expense' ? (
+            <OpExpenseIcon />
+          ) : (
+            <OpOwnerIcon />
+          ),
+      }))}
+      onPress={onPress}
+    />
   );
 }
 
