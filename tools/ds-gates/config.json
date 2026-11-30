@@ -189,7 +189,8 @@
       "empty",
       "help",
       "placeholder",
-      "screen-reader"
+      "screen-reader",
+      "sentence"
     ],
     "kind_word_limits": {
       "button": 3,
@@ -200,7 +201,8 @@
       "empty": 10,
       "help": 8,
       "placeholder": null,
-      "screen-reader": null
+      "screen-reader": null,
+      "sentence": 16
     },
     "_limits_note": "placeholder/screen-reader have no word-count ceiling in plan 8-و (the plan sets none for them); they are still checked for banned phrases and exclamation marks.",
     "banned_phrases": [
@@ -226,7 +228,21 @@
       "report.offTopic": "BATCH2-SPECS-ADDENDUM §2.8 verbatim report reason «خارج النطاق المسموح» (owner-closed question 9)",
       "report.spam": "BATCH2-SPECS-ADDENDUM §2.8 verbatim report reason «إعلان مزعج» (owner-closed question 9); the 24.3 lexicon bans «إعلان» as the name of a MARKET LISTING — the report taxonomy is a different concept and the addendum outranks BRIEF 24",
       "report.contact": "BATCH2-SPECS-ADDENDUM §2.8 verbatim report reason «مشكلة في التواصل» (owner-closed question 9)",
-      "party.add": "BATCH2-SPECS §1.10-8 mandates the add-row wording verbatim: «أضف «<النص>» عميلاً جديداً»"
+      "party.add": "BATCH2-SPECS §1.10-8 mandates the add-row wording verbatim: «أضف «<النص>» عميلاً جديداً»",
+      "a.add_prior": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "a.add_product": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "c.title_biggest_expense": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "d.writeoff_sale": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "e.empty_period": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "f.account": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "f.add_line": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "f.prior_receivable": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "f.withdraw_personal": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "op.expense": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "op.owner": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "op.withdraw": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "qa.expense": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
+      "t.cash_account": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)"
     },
     "lexicon_banned_tokens": [
       "إيراد",
@@ -255,7 +271,42 @@
       "اقرأ ",
       "+"
     ],
-    "_banned_prefixes_note": "lesson rules 64 and 42 (unit 15): no «عن…/معنى…/اقرأ…» links anywhere, and «+» opens a creation only — the dictionary carries creation verbs as words, never a leading «+» (the batch-2 QuantityStepper's plus is an icon glyph, not dictionary text)."
+    "_banned_prefixes_note": "lesson rules 64 and 42 (unit 15): no «عن…/معنى…/اقرأ…» links anywhere, and «+» opens a creation only — the dictionary carries creation verbs as words, never a leading «+» (the batch-2 QuantityStepper's plus is an icon glyph, not dictionary text).",
+    "manage_banned_phrases": [
+      "عربون",
+      "قبض",
+      "دفع دين",
+      "إلك",
+      "زبون",
+      "زبائن",
+      "قرض",
+      "محفظة",
+      "العدّ",
+      "بيعة سريعة",
+      "الداشبورد",
+      "لوحة التحكم",
+      "مخزون",
+      "جرد",
+      "قرش",
+      "د.أ",
+      "JOD"
+    ],
+    "manage_month_tokens": [
+      "كانون",
+      "نوفمبر",
+      "يناير",
+      "فبراير",
+      "مارس",
+      "أبريل",
+      "مايو",
+      "يونيو",
+      "يوليو",
+      "أغسطس",
+      "سبتمبر",
+      "أكتوبر",
+      "ديسمبر"
+    ],
+    "_manage_banned_note": "MANAGE-TEXT-REFERENCE §7 (PLAN-MANAGE MA2): the manage banned words, checked inside every dictionary entry. Month names are banned ON SCREEN (R-21: the screen shows 11/2026) — sr.* and month.* carry the sanctioned SPOKEN forms (23.17 Levantine months) and are exempt. «دينار» is banned only as the display symbol after an amount (R-22 — ds-money owns that), not as the screen-reader word. «ناقص» and «الرئيسية» and «ربحك» and «صافي مشروعك» and «منين إجا» and «تكلفة البضاعة المباعة» and «كمية متبقية» are caught by their phrase forms only where they appear; the alternatives live in the reference."
   },
   "browserslist_required": [
     "iOS >= 16.4",

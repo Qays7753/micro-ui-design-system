@@ -32,6 +32,8 @@ BANNED_PHRASES = COPY["banned_phrases"]
 BANNED_PREFIXES = COPY.get("banned_prefixes", [])
 BANNED_BUTTONS = COPY["banned_button_words"]
 LEXICON_BANNED = COPY["lexicon_banned_tokens"]
+MANAGE_BANNED = COPY.get("manage_banned_phrases", [])
+MANAGE_MONTHS = COPY.get("manage_month_tokens", [])
 EXCLAMATION = COPY["exclamation"]
 
 ENTRY_RX = re.compile(r"'([A-Za-z0-9_.-]+)':\s*\{\s*kind:\s*'([a-z-]+)'\s*,\s*text:\s*'((?:[^'\\]|\\.)*)'\s*\}")
@@ -63,8 +65,24 @@ def check_text(key, kind, text):
     override = COPY.get("brief_verbatim_overrides", {}).get(key)
     if limit is not None and words > limit and not override:
         problems.append(f"kind '{kind}' allows {limit} words, entry has {words}: «{text}»")
-    for phrase in BANNED_PHRASES:
+    # MANAGE's banned words (MANAGE-TEXT-REFERENCE §7, PLAN-MANAGE MA2):
+    # checked in EVERY entry — manage's own catalog must stay clean of
+    # them, and so must the rest of the library. Month names are an
+    # on-screen ban (R-21): sr.* and month.* carry the sanctioned
+    # spoken forms and stay exempt.
+    for phrase in MANAGE_BANNED:
         if phrase in text:
+            problems.append(f"manage-banned «{phrase}» in «{text[:32]}» (§7)")
+    if not (key.startswith("sr.") or key.startswith("month.")):
+        for month in MANAGE_MONTHS:
+            if month in text:
+                problems.append(f"month name «{month}» on screen (R-21): «{text[:32]}»")
+    for phrase in BANNED_PHRASES:
+        if phrase in text and not override:
+            # the override waives ALL heuristic limits for its key (the
+            # documented semantics of brief_verbatim_overrides — the same
+            # waiver the lexicon check applies); the ABSOLUTE rules
+            # (exclamation marks, three dots) never yield.
             problems.append(f"banned phrase «{phrase}» (BRIEF 24.2)")
     if kind == "button" and text in BANNED_BUTTONS:
         problems.append(f"generic one-word button «{text}» (BRIEF 24.2)")
