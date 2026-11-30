@@ -12,8 +12,8 @@ import { useState } from 'react';
 import {
   CatAdsIcon, CatEquipmentIcon, CatGasIcon, CatMaterialsIcon, CatOtherIcon,
   CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, ChoiceGrid,
-  NameField, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon,
-  QuickActions, t,
+  DateLine, NameField, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon,
+  OpSaleIcon, QuickActions, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
 
@@ -104,10 +104,31 @@ function NameFieldGarden() {
   );
 }
 
+function DateLineGarden() {
+  const [day, setDay] = useState('2026-11-27');
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <DateLine value={day} today="2026-11-27" onChange={setDay} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
+        <DateLine value="2026-11-20" today="2026-11-27" onChange={() => {}} disabled />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
+        <DateLine value="2026-11-20" today="2026-11-27" onChange={() => {}} error={t('manage.errFutureDate')} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
+        <DateLine value="2026-11-27" today="2026-11-27" onChange={() => {}} hidden />
+      </div>
+    </div>
+  );
+}
+
 export const mb5Sections: DomainSection[] = [
   { id: 'quick-actions', name: t('lab.h.quickActions'), content: <QuickActionsGarden /> },
   { id: 'choice-grid', name: t('lab.h.choiceGrid'), content: <ChoiceGridGarden /> },
   { id: 'name-field', name: t('lab.h.nameField'), content: <NameFieldGarden /> },
+  { id: 'date-line', name: t('lab.h.dateLine'), content: <DateLineGarden /> },
   // MB5 units land here one per commit: date-line,
   // line-item-row, review-card (PLAN-MANAGE MB5 order).
 ];

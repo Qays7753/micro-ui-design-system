@@ -1420,6 +1420,10 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "اسم بحفر اقتراحات";
     };
+    readonly 'lab.h.dateLine': {
+        readonly kind: "title";
+        readonly text: "سطر التاريخ";
+    };
     readonly 'manage.fCategory': {
         readonly kind: "help";
         readonly text: "التصنيف";

@@ -388,6 +388,7 @@ export const arDomains = {
   'lab.h.qaList': { kind: 'title', text: 'قائمة الورقة' },
   'lab.h.choiceGrid': { kind: 'title', text: 'شبكة التصنيف' },
   'lab.h.nameField': { kind: 'title', text: 'اسم بحفر اقتراحات' },
+  'lab.h.dateLine': { kind: 'title', text: 'سطر التاريخ' },
 
   'manage.fCategory': { kind: 'help', text: 'التصنيف' },
   'manage.catMaterials': { kind: 'help', text: 'مواد وتغليف' },

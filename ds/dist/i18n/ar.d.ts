@@ -3874,6 +3874,10 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "اسم بحفر اقتراحات";
     };
+    'lab.h.dateLine': {
+        readonly kind: "title";
+        readonly text: "سطر التاريخ";
+    };
     'manage.fCategory': {
         readonly kind: "help";
         readonly text: "التصنيف";

@@ -1,0 +1,79 @@
+/* DateLine — MANAGE-COMPONENTS-SPECS §2.4.
+   The collapsed row rides row-plain; the grid folds directly under the
+   row at the sheet's full width. */
+
+.mds-date-line-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  width: 100%;
+  min-height: var(--mds-size-row-plain);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  background: none;
+  border: none;
+  text-align: start;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-date-line-row:active,
+.mds-date-line-row[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-date-line-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-date-line-text {
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.mds-date-line-chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--mds-color-text-secondary);
+  transform: rotate(0deg);
+  /* ح39's dedicated tokens land with the motion addendum; the rotate
+     rides the press duration until then (recorded in REPORT-B). */
+  transition: transform var(--mds-motion-press-in-ms) var(--mds-motion-press-in-ease);
+}
+
+.mds-date-line-chevron--open {
+  transform: rotate(180deg);
+}
+
+.mds-date-line-row--disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-date-line-row--disabled .mds-date-line-icon,
+.mds-date-line-row--disabled .mds-date-line-chevron {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-date-line-grid {
+  margin-block-start: 0;
+}
+
+/* The error line: under the row (field-to-help), the bold caption in
+   status-problem-fg (C-08). */
+.mds-date-line-error {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin-block-start: var(--mds-layout-field-to-help);
+  color: var(--mds-color-status-problem-fg);
+}
+
+.mds-date-line-error span {
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+}
