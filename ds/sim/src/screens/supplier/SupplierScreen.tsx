@@ -9,7 +9,7 @@
 import { Button, EntityMark, ObjectRow, PageHeader, Section, SegmentedControl } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, SectionLater, moneyText } from '../parts';
+import { ContextBarShell, SectionLater, moneyText, LaterComp } from '../parts';
 import { MarketBody } from '../market/MarketScreen';
 import type { ListingStatus } from '../../data/types';
 
@@ -95,7 +95,7 @@ export function SupplierScreen() {
           </div>
           <SectionLater name="ListingStatusBadge" />
           <div className="sim-later-inline" data-sim-later="ListingEditor">
-            <span className="sim-later__name">يُركَّب لاحقًا: ListingEditor</span>
+            <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="ListingEditor" /></span>
             <span className="sim-later__note">تعديل العرض من more داخل تفاصيله</span>
           </div>
         </Section>

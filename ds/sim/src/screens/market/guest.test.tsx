@@ -33,7 +33,7 @@ async function enterGuest() {
 describe('SA7هـ — the visitor market (§5.1)', () => {
   test('the market shows 5 listings with the prices LOCKED for the visitor', async () => {
     await enterGuest();
-    expect(screen.getAllByText('يُركَّب لاحقًا: ListingCard').length).toBe(5);
+    expect(document.querySelectorAll('[data-sim-later="ListingCard"]').length).toBe(5);
     // 10.2 (9): no price anywhere in the page for the visitor.
     expect(screen.getAllByText('السعر مقفل — يُركَّب لاحقًا: LockedDetails').length).toBe(5);
     expect(screen.queryByText('22 د / كيسان')).toBeNull();
@@ -45,8 +45,8 @@ describe('SA7هـ — the visitor market (§5.1)', () => {
     expect(screen.queryByRole('tablist')).toBeNull();
     // The shell's marker states it (م1 §1.24).
     expect(screen.getByText(/بلا TabBar ولا AskButton قبل الدخول/)).toBeTruthy();
-    expect(screen.getByText('يُركَّب لاحقًا: GuestShell')).toBeTruthy();
-    expect(screen.getByText('يُركَّب لاحقًا: GoogleSignInSlot')).toBeTruthy();
+    expect(document.querySelector('[data-sim-later="GuestShell"]')).toBeTruthy();
+    expect(document.querySelector('[data-sim-later="GoogleSignInSlot"]')).toBeTruthy();
     // ر5.1's demo sign-in: a REAL secondary button rides the slot (جولة
     // الناقد — the journey was a dead end without it).
     expect(screen.getByRole('button', { name: 'دخول تجريبي' })).toBeTruthy();

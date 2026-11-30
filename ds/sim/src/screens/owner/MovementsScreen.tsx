@@ -8,7 +8,7 @@ import { BackIcon, Button, FilterChips, IconButton, PageHeader, Section, SearchF
 import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, moneyText } from '../parts';
+import { ContextBarShell, moneyText, LaterComp } from '../parts';
 import { pluralAr } from '@micro/ds';
 import { dateDisplay } from '../../format';
 import { SimEdgeBack } from '../../motion/edgeBack';
@@ -86,7 +86,7 @@ export function MovementsScreen() {
             <div className="sim-rows">
               {group.list.map((m) => (
                 <div key={m.id} className="sim-later-inline" data-sim-later={m.type === 'transfer' ? 'TransferRow' : 'MovementRow'}>
-                  <span className="sim-later__name">يُركَّب لاحقًا: {m.type === 'transfer' ? 'TransferRow' : 'MovementRow'}</span>
+                  <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name={m.type === 'transfer' ? 'TransferRow' : 'MovementRow'} /></span>
                   <span className="sim-later__note">{`${m.id} · ${m.type === 'in' ? 'داخل' : m.type === 'out' ? 'خارج' : 'تحويل'} · ${m.party ?? m.note} · ${moneyText(m.amount)} د`}</span>
                 </div>
               ))}

@@ -54,7 +54,7 @@ describe('SA7ب — the driver screens (§5.1)', () => {
     await press(screen.getByText('مهامي'));
     expect(screen.getByText(/ت3 · ورشة الياسمين · إلى الزرقاء، حي معصوم/)).toBeTruthy();
     expect(screen.getByText(/الإثبات المطلوب: صورة/)).toBeTruthy();
-    expect(screen.getByText('يُركَّب لاحقًا: Disclosure')).toBeTruthy();
+    expect(document.querySelector('[data-sim-later="Disclosure"]')).toBeTruthy();
     expect(screen.getByText(/«السجل»: ت2 تمّ/)).toBeTruthy();
   });
 

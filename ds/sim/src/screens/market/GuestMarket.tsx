@@ -1,3 +1,4 @@
+import { LaterComp } from '../parts';
 /**
  * GuestMarket — the visitor's market (§5.1 الزائر / م1 §5.8 / 10.2 (9)): the
  * GuestShell's place carries its marker (its own top bar — the Arabic lockup
@@ -18,7 +19,7 @@ export function GuestMarket() {
   return (
     <div className="sim-screen sim-screen--guest" data-sim-screen-body="market">
       <div className="sim-later" data-sim-later="GuestShell">
-        <span className="sim-later__name">يُركَّب لاحقًا: GuestShell</span>
+        <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="GuestShell" /></span>
         <span className="sim-later__note">
           {buyer
             ? 'دخلت كمشترٍ مسجّل بلا مشروع — نهاية الشريط الجرس وAsk، والأسعار والتواصل ظاهرة'
@@ -26,7 +27,7 @@ export function GuestMarket() {
         </span>
       </div>
       <div className="sim-later-inline" data-sim-later="GoogleSignInSlot">
-        <span className="sim-later__name">يُركَّب لاحقًا: GoogleSignInSlot</span>
+        <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="GoogleSignInSlot" /></span>
         <span className="sim-later__note">
           {buyer ? 'دخل الزائر (دخول تجريبي)' : 'داخله زر ثانوي «دخول تجريبي» — ليس زر Google ولا يحاكي شكله (ر5.1)'}
         </span>

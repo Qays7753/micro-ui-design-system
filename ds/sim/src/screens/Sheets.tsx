@@ -39,7 +39,7 @@ import type { Movement } from '../data/types';
 import { QUICK_ACTIONS } from '../texts';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../state/types';
-import { LaterMark, moneyText, needsCard, todayNeedsYouList, whenLine } from './parts';
+import { LaterMark, moneyText, needsCard, todayNeedsYouList, whenLine, LaterComp } from './parts';
 import { SaveButton } from '../motion/saveButton';
 import { useExpandInPlace } from '../motion/expandInPlace';
 import { MicroSymbol } from '../motion/MicroSymbol';
@@ -457,7 +457,7 @@ export function NeedsYouAllSheet({ onDismiss }: { onDismiss: () => void }) {
         <Surface>
           {needs.map((item: ReturnType<typeof todayNeedsYouList>[number]) => (
             <div key={item.ref + item.kind} className="sim-later-inline" data-sim-later={needsCard(item.kind)}>
-              <span className="sim-later__name">يُركَّب لاحقًا: {needsCard(item.kind)}</span>
+              <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name={needsCard(item.kind)} /></span>
               <span className="sim-later__note">{item.line}</span>
             </div>
           ))}
@@ -591,7 +591,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
               />
             </>
           ) : (
-            <p className="sim-form-help">التزامك للمورد — سجّل سدادك من «سجّل حركة» ← خارج.</p>
+            <p className="sim-form-help">التزامك للمورد — سجّل سدادك من الأزرار السريعة ← خارج.</p>
           )}
         </SheetBody>
       </Sheet>
@@ -817,7 +817,7 @@ export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss:
         />
         {tooMuch ? <p className="sim-form-help sim-form-help--error">{`اكتب مبلغاً حتى ${moneyText(debt.remaining)} د.`}</p> : null}
         <div className="sim-later-inline" data-sim-later="FundPicker">
-          <span className="sim-later__name">يُركَّب لاحقًا: FundPicker</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="FundPicker" /></span>
           <span className="sim-later__note">بديل مؤقت هنا حتى يُركَّب</span>
         </div>
         <SegmentedControl
@@ -850,11 +850,11 @@ export function ListingSheet({ listing, onDismiss }: { listing: Listing; onDismi
     <Sheet label={listing.title} onDismiss={onDismiss}>
       <SheetBody>
         <div className="sim-later-inline" data-sim-later="Gallery">
-          <span className="sim-later__name">يُركَّب لاحقًا: Gallery</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="Gallery" /></span>
           <span className="sim-later__note">{`${listing.imageCount} صور`}</span>
         </div>
         <div className="sim-later-inline" data-sim-later="PriceTierTable">
-          <span className="sim-later__name">يُركَّب لاحقًا: PriceTierTable</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PriceTierTable" /></span>
           <span className="sim-later__note">
             {listing.tiers
               ? listing.tiers.map((t) => `${t.min}${t.max ? `–${t.max}` : ' فما فوق'}: ${moneyText(t.price)}`).join('، ')
@@ -862,11 +862,11 @@ export function ListingSheet({ listing, onDismiss }: { listing: Listing; onDismi
           </span>
         </div>
         <div className="sim-later-inline" data-sim-later="SupplierHeader">
-          <span className="sim-later__name">يُركَّب لاحقًا: SupplierHeader</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="SupplierHeader" /></span>
           <span className="sim-later__note">{`${listing.supplier} · ${listing.governorate}`}</span>
         </div>
         <div className="sim-later-inline" data-sim-later="ContactBar">
-          <span className="sim-later__name">يُركَّب لاحقًا: ContactBar</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="ContactBar" /></span>
           <span className="sim-later__note">التواصل مع المورد</span>
         </div>
         {ownApproved ? (
@@ -951,7 +951,7 @@ export function NewListingSheet({ onDismiss }: { onDismiss: () => void }) {
     <Sheet label="عرض جديد" variant="form" onDismiss={onDismiss}>
       <SheetBody>
         <div className="sim-later-inline" data-sim-later="PhotoUploader">
-          <span className="sim-later__name">يُركَّب لاحقًا: PhotoUploader</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PhotoUploader" /></span>
           <span className="sim-later__note">الصور — بلا صورة: خطأ الإرسال</span>
         </div>
         <TextField
@@ -977,7 +977,7 @@ export function NewListingSheet({ onDismiss }: { onDismiss: () => void }) {
         {form.tiers ? (
           <>
             <div className="sim-later-inline" data-sim-later="PriceTierBuilder">
-              <span className="sim-later__name">يُركَّب لاحقًا: PriceTierBuilder</span>
+              <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PriceTierBuilder" /></span>
               <span className="sim-later__note">بديل مؤقت: ثلاث شرائح ثابتة الحدود وأسعارها حقيقية (ر5.2)</span>
             </div>
             <AmountField label="الشريحة 1 (1–9)" value={form.tierPrices[0]!} onChange={(v) => setForm((f) => ({ ...f, tierPrices: [v, f.tierPrices[1]!, f.tierPrices[2]!] }))} />
@@ -997,7 +997,7 @@ export function NewListingSheet({ onDismiss }: { onDismiss: () => void }) {
           onChange={(available) => setForm((f) => ({ ...f, available }))}
         />
         <div className="sim-later-inline" data-sim-later="PhotoUploader">
-          <span className="sim-later__name">يُركَّب لاحقًا: PhotoUploader</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PhotoUploader" /></span>
           <span className="sim-later__note">بديل مؤقت: تأكيد إرفاق الصور (صورتان تجريبيتان)</span>
         </div>
         <Toggle
@@ -1101,7 +1101,7 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
     <Sheet label="سجّل حركة" variant="form" onDismiss={onDismiss}>
       <SheetBody>
         <div className="sim-later-inline" data-sim-later="MovementTypeControl">
-          <span className="sim-later__name">يُركَّب لاحقًا: MovementTypeControl</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="MovementTypeControl" /></span>
           <span className="sim-later__note">بديل مؤقت هنا حتى يُركَّب — الاختيار حقيقي</span>
         </div>
         <SegmentedControl
@@ -1120,12 +1120,12 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
           onChange={(amount) => setForm((f) => ({ ...f, amount }))}
         />
         <div className="sim-later-inline" data-sim-later="AmountKeypad">
-          <span className="sim-later__name">يُركَّب لاحقًا: AmountKeypad</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="AmountKeypad" /></span>
         </div>
         {form.type === 'transfer' ? (
           <>
             <div className="sim-later-inline" data-sim-later="FundPicker">
-              <span className="sim-later__name">يُركَّب لاحقًا: FundPicker</span>
+              <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="FundPicker" /></span>
               <span className="sim-later__note">بديل مؤقت — من وإلى</span>
             </div>
             <SegmentedControl
@@ -1145,7 +1145,7 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
         ) : (
           <>
             <div className="sim-later-inline" data-sim-later="FundPicker">
-              <span className="sim-later__name">يُركَّب لاحقًا: FundPicker</span>
+              <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="FundPicker" /></span>
               <span className="sim-later__note">بديل مؤقت هنا حتى يُركَّب</span>
             </div>
             <SegmentedControl
@@ -1157,7 +1157,7 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
           </>
         )}
         <div className="sim-later-inline" data-sim-later="PartyPicker">
-          <span className="sim-later__name">يُركَّب لاحقًا: PartyPicker</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PartyPicker" /></span>
           <span className="sim-later__note">بديل مؤقت: كتابة الاسم مباشرة</span>
         </div>
         <TextField
@@ -1168,7 +1168,7 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
           caption="اختياري"
         />
         <div className="sim-later-inline" data-sim-later="DateQuickChips">
-          <span className="sim-later__name">يُركَّب لاحقًا: DateQuickChips</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="DateQuickChips" /></span>
           <span className="sim-later__note">بديل مؤقت: اليوم أو أمس</span>
         </div>
         <SegmentedControl
@@ -1267,7 +1267,7 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
     <Sheet label="طلب جديد" variant="form" onDismiss={onDismiss}>
       <SheetBody>
         <div className="sim-later-inline" data-sim-later="PartyPicker">
-          <span className="sim-later__name">يُركَّب لاحقًا: PartyPicker</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PartyPicker" /></span>
           <span className="sim-later__note">بديل مؤقت: كتابة الاسم مباشرة</span>
         </div>
         <TextField
@@ -1287,7 +1287,7 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
           onChange={(price) => setForm((f) => ({ ...f, price }))}
         />
         <div className="sim-later-inline" data-sim-later="DatePicker">
-          <span className="sim-later__name">يُركَّب لاحقًا: DatePicker</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="DatePicker" /></span>
           <span className="sim-later__note">بديل مؤقت: اليوم / غدًا / بعد غد</span>
         </div>
         <SegmentedControl
@@ -1297,7 +1297,7 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
           label="موعد التسليم"
         />
         <div className="sim-later-inline" data-sim-later="TimePicker">
-          <span className="sim-later__name">يُركَّب لاحقًا: TimePicker</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="TimePicker" /></span>
           <span className="sim-later__note">بديل مؤقت: كتابة الوقت</span>
         </div>
         <TextField
@@ -1381,13 +1381,13 @@ export function NewDeliverySheet({ onDismiss }: { onDismiss: () => void }) {
     <Sheet label="اطلب توصيلاً" variant="form" onDismiss={onDismiss}>
       <SheetBody>
         <div className="sim-later-inline" data-sim-later="LocationSlot">
-          <span className="sim-later__name">يُركَّب لاحقًا: LocationSlot</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="LocationSlot" /></span>
           <span className="sim-later__note">بديل مؤقت: كتابة المنطتين مباشرة</span>
         </div>
         <TextField label="من" placeholder="مثال: طبربور" value={form.from} onChange={(from) => setForm((f) => ({ ...f, from }))} />
         <TextField label="إلى" placeholder="مثال: الزرقاء، حي معصوم" value={form.to} onChange={(to) => setForm((f) => ({ ...f, to }))} />
         <div className="sim-later-inline" data-sim-later="DateQuickChips">
-          <span className="sim-later__name">يُركَّب لاحقًا: DateQuickChips</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="DateQuickChips" /></span>
           <span className="sim-later__note">بديل مؤقت: اليوم / غدًا</span>
         </div>
         <SegmentedControl
@@ -1400,7 +1400,7 @@ export function NewDeliverySheet({ onDismiss }: { onDismiss: () => void }) {
           label="اليوم"
         />
         <div className="sim-later-inline" data-sim-later="TimePicker">
-          <span className="sim-later__name">يُركَّب لاحقًا: TimePicker</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="TimePicker" /></span>
           <span className="sim-later__note">بديل مؤقت: كتابة الوقت</span>
         </div>
         <TextField label="الوقت" placeholder="مثال: 4:00 م أو 16:00" value={form.time} onChange={(time) => setForm((f) => ({ ...f, time }))} caption="اختياري" />
@@ -1412,7 +1412,7 @@ export function NewDeliverySheet({ onDismiss }: { onDismiss: () => void }) {
           caption="اختياري"
         />
         <div className="sim-later-inline" data-sim-later="PartyPicker">
-          <span className="sim-later__name">يُركَّب لاحقًا: PartyPicker</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PartyPicker" /></span>
           <span className="sim-later__note">بديل مؤقت: السائقون المعتمدون</span>
         </div>
         <SegmentedControl
@@ -1461,7 +1461,7 @@ function DriverQuoteForm({ deliveryId }: { deliveryId: string }) {
   return (
     <>
       <div className="sim-later-inline" data-sim-later="QuoteForm">
-        <span className="sim-later__name">يُركَّب لاحقًا: نموذج العرض داخل DriverJobCard</span>
+        <span className="sim-later__name">يُركَّب لاحقًا: نموذج العرض داخل <LaterComp name="DriverJobCard" /></span>
         <span className="sim-later__note">بديل مؤقت — السعر حقيقي ويُستبدل العرض السابق</span>
       </div>
       <AmountField label="سعرك" value={amount} onChange={setAmount} caption="بالدينار" />
@@ -1487,7 +1487,7 @@ function DriverCompleteForm({ deliveryId }: { deliveryId: string }) {
   return (
     <>
       <div className="sim-later-inline" data-sim-later="PhotoUploader">
-        <span className="sim-later__name">يُركَّب لاحقًا: PhotoUploader</span>
+        <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PhotoUploader" /></span>
         <span className="sim-later__note">بديل مؤقت: تأكيد رفع صورة الإثبات</span>
       </div>
       <Toggle label="صورة الإثبات أُرفقت (مؤقت حتى يُركَّب رافع الصور)" selected={photo} onChange={setPhoto} />

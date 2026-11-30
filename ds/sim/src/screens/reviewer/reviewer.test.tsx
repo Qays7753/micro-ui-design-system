@@ -76,7 +76,7 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     await press(screen.getByText('يزن القضاة'));
     expect(screen.getByText('الهاتف')).toBeTruthy();
     expect(screen.getByText('المركبة واللوحة')).toBeTruthy();
-    expect(screen.getByText('يُركَّب لاحقًا: DriverApprovalCard')).toBeTruthy();
+    expect(document.querySelector('[data-sim-later="DriverApprovalCard"]')).toBeTruthy();
     expect(screen.getByText('اعتمد السائق')).toBeTruthy();
   });
 
@@ -84,6 +84,6 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     await enterReviewer();
     await press(screen.getByRole('button', { name: 'الإشعارات' }));
     expect(screen.getByText('الإشعارات تظهر هنا.')).toBeTruthy();
-    expect(screen.queryByText('يُركَّب لاحقًا: NotificationCenter')).toBeNull();
+    expect(document.querySelector('[data-sim-later="NotificationCenter"]')).toBeNull();
   });
 });

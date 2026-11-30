@@ -1,5 +1,6 @@
 /**
- * FinanceScreen — «المالية» (م1 §2.7): the header + «سجّل حركة», the hero
+ * FinanceScreen — «المالية» (م1 §2.7): the header (no operation button —
+ * ملاحظات المالك 0.3.14: the quick actions are the only entry here), the hero
  * with the live total / diff / source (real HeroSurface, live §5.2 numbers),
  * the PeriodSwitcher's PLACE (unbuilt marker), the real 8.1 weekly bars, the
  * needs-you draft row (a real ObjectRow — the map names it so), and the
@@ -7,7 +8,6 @@
  * their places carry the internal marker, never an invented substitute.
  */
 import {
-  Button,
   DeltaDownIcon,
   DeltaUpIcon,
   DraftIcon,
@@ -25,6 +25,7 @@ import { ValueSwap } from '../../motion/valueSwap';
 import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import {
   ContextBarShell,
+  LaterComp,
   QuickActionsRow,
   SectionLater,
   WeekBars,
@@ -82,17 +83,13 @@ export function FinanceScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="finance">
       <ContextBarShell />
-      <PageHeader
-        label="المالية"
-        trailing={
-          <Button size="sm" variant="primary" onPress={() => dispatch({ type: 'ui/openSheet', id: 'movement' })}>
-            سجّل حركة
-          </Button>
-        }
-      />
+      <PageHeader label="المالية" />
       {/* C-07 بأ7/د1 — صف الأزرار السريعة في المالية أيضاً، تحت العنوان ويصعد مع الصفحة.
           م5 — الهيرو والأزرار السريعة وعلامة الدور **داخل جسم الشاشة** بهوامشه
-          (16) كما في مختبر المكتبة — كانت خارج الجسم فتالمت للحواف (0→390). */}
+          (16) كما في مختبر المكتبة — كانت خارج الجسم فتالمت للحواف (0→390).
+          ملاحظات المالك 0.3.14 — قرار الأزرار: الأزرار السريعة في «مشروعي الآن»
+          والمالية فقط **بلا زر عملية فيهما**، وزر «عملية جديدة» في الأقسام
+          الأخرى فقط (الحركات) — فأُزيل «سجّل حركة» من ترويسة المالية. */}
       <div className="sim-screen__body" {...staggerRootAttrs(stagger)}>
       <QuickActionsRow onPress={quick} />
       <HeroSurface
@@ -119,7 +116,7 @@ export function FinanceScreen() {
         onChange={(visible) => dispatch({ type: 'amountsHidden/set', hidden: !visible })}
       />
       <div className="sim-later-inline sim-period" data-sim-later="PeriodSwitcher">
-        <span className="sim-later__name">يُركَّب لاحقًا: PeriodSwitcher</span>
+        <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PeriodSwitcher" /></span>
         <span className="sim-later__note">أسبوع 22/11 – 28/11</span>
       </div>
       <WeekBars
@@ -167,7 +164,10 @@ export function FinanceScreen() {
               caption="الرصيد الآن"
               value={
                 <ValueSwap value={fundBalance(view.movements, fund.id)}>
-                  {(v) => <span className="sim-money"><Money value={moneyText(v ?? 0)} /> د</span>}
+                  {/* ملاحظات المالك 0.3.14 «د د»: وحدة «د» تأتي من Money نفسه
+                      (نتيجة formatMoney) — والدالّة الثانية كانت من قالب المحاكاة
+                      الذي يضيف «د» بعد المُنسَّق. القالب أُزيل. */}
+                  {(v) => <Money value={moneyText(v ?? 0)} />}
                 </ValueSwap>
               }
               leading={<EntityMark value={fund.name} />}
@@ -202,7 +202,7 @@ export function FinanceScreen() {
       <Section label="المستحقات والالتزامات">
         <Surface>
           <div className="sim-later-inline" data-sim-later="DebtSummary">
-            <span className="sim-later__name">يُركَّب لاحقًا: DebtSummary</span>
+            <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="DebtSummary" /></span>
             <span className="sim-later__note">{summaryNote}</span>
           </div>
           {view.debts.map((d) => (

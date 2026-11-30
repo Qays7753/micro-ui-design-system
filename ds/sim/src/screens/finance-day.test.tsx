@@ -61,7 +61,8 @@ async function pick(name: string, index = 0) {
 describe('جولة المستخدم — المالية تعمل من أولها لآخرها', () => {
   test('ر2.1: تسجيل حركة داخل 145.750 في حساب من سلمى الحوراني', async () => {
     await ownerFinance();
-    await press(screen.getByText('سجّل حركة'));
+    // ملاحظات المالك 0.3.14 — بلا «سجّل حركة» في المالية: الداخل من الأزرار السريعة.
+    await clickEl(screen.getByText('بيع أو طلب'));
     await pick('داخل');
     type(/المبلغ/, '145.750');
     await pick('حساب');
@@ -78,7 +79,9 @@ describe('جولة المستخدم — المالية تعمل من أولها 
 
   test('ر2.2: تحويل 45 من نقد إلى حساب — ومن وإلى لا يكونان الصندوق نفسه', async () => {
     await ownerFinance();
-    await press(screen.getByText('سجّل حركة'));
+    // ملاحظات المالك 0.3.14 — التحويل ليس مفتاحًا سريعًا: المفتاح يفتح
+    // الورقة (preset داخل) ثم «تحويل» من نوع الحركة داخلها.
+    await clickEl(screen.getByText('بيع أو طلب'));
     await pick('تحويل');
     type(/المبلغ/, '45');
     // «من» = نقد، «إلى» = حساب (الأسماء مكررة بين المن وإلى)
@@ -100,12 +103,16 @@ describe('جولة المستخدم — المالية تعمل من أولها 
 
   test('الحفظ معطّل بلا نوع أو مبلغ، والسبب مكتوب للمستخدم', async () => {
     await ownerFinance();
-    await press(screen.getByText('سجّل حركة'));
+    // ملاحظات المالك 0.3.14 — الورقة تفتح من الأزرار السريعة (preset داخل
+    // ونوعه جاهز)، فالسبب المكتوب أولًا هو المبلغ؛ وتحويل النوع إلى «تحويل»
+    // يجعل السبب «اختر من وإلى».
+    await clickEl(screen.getByText('بيع أو طلب'));
     const save = screen.getByText('احفظ الحركة').closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
-    expect(screen.getByText('اختر النوع.')).toBeTruthy();
-    await pick('داخل');
     expect(screen.getByText('اكتب المبلغ.')).toBeTruthy();
+    await pick('تحويل');
+    type(/المبلغ/, '45');
+    expect(screen.getByText('اختر من وإلى.')).toBeTruthy();
   });
 
   test('ر2.3: تحصيل على د1 — المبلغ الأكبر يُرفض برسالة المواصفة، والصحيح يُحصّل', async () => {

@@ -44,11 +44,18 @@ import { QUICK_ACTIONS, TODAY_LINE } from '../texts';
 /** The internal marker at an unbuilt component's place (SA7's rule).
  *  جولة المستخدم: an optional onPress makes the card's place tappable to the
  *  object's own sheet (§5.1 «البطاقة ← ObjectSheet الكائن») — the marker
- *  stays the marker, but it is no longer a dead end. */
+ *  stays the marker, but it is no longer a dead end.
+ *  ملاحظات المالك 0.3.14 «حرف ملتصق»: الاسم اللاتيني كان يلتصق بـ«لاحقًا:»
+ *  في سياق RTL (المسافة الوحيدة ~3px عند 13px) — الاسم الآن جزيرة LTR
+ *  معزولة (bdi) بهامش بادئ يفصل الوصلة بصريًا. */
+export function LaterComp({ name }: { name: string }) {
+  return <bdi dir="ltr" className="sim-later__comp">{name}</bdi>;
+}
+
 export function LaterMark({ name, note, onPress }: { name: string; note?: ReactNode; onPress?: () => void }) {
   const body = (
     <>
-      <span className="sim-later__name">يُركَّب لاحقًا: {name}</span>
+      <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name={name} /></span>
       {note ? <span className="sim-later__note">{note}</span> : null}
     </>
   );
@@ -73,7 +80,7 @@ export function LaterMark({ name, note, onPress }: { name: string; note?: ReactN
 export function LaterChip({ name, note }: { name: string; note?: string }) {
   return (
     <span className="sim-later-chip" data-sim-later={name}>
-      <span className="sim-later-chip__name">يُركَّب لاحقًا: {name}</span>
+      <span className="sim-later-chip__name">يُركَّب لاحقًا: <LaterComp name={name} /></span>
       {note ? <span className="sim-later-chip__note">{note}</span> : null}
     </span>
   );
@@ -87,7 +94,7 @@ export function LaterChip({ name, note }: { name: string; note?: string }) {
 export function SectionLater({ name }: { name: string }) {
   return (
     <div className="sim-later-quiet" data-sim-later={name}>
-      <span className="sim-later-quiet__name">يُركَّب لاحقًا: {name}</span>
+      <span className="sim-later-quiet__name">يُركَّب لاحقًا: <LaterComp name={name} /></span>
     </div>
   );
 }

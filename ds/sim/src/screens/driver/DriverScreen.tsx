@@ -12,7 +12,7 @@
 import { PageHeader, SegmentedControl } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, LaterMark, moneyText, whenLine } from '../parts';
+import { ContextBarShell, LaterMark, moneyText, whenLine, LaterComp } from '../parts';
 import { time12 } from '../../format';
 import type { Delivery } from '../../data/types';
 
@@ -86,7 +86,7 @@ export function DriverScreen() {
             </div>
             {done.length ? (
               <div className="sim-later-inline" data-sim-later="Disclosure">
-                <span className="sim-later__name">يُركَّب لاحقًا: Disclosure</span>
+                <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="Disclosure" /></span>
                 <span className="sim-later__note">
                   {`«السجل»: ${done.map((d) => `${d.id} تمّ ${time12(d.time) ?? ''}`).join('، ')}`}
                 </span>

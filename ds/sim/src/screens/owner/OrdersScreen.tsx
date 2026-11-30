@@ -21,7 +21,7 @@ import {
 import type { ChipOption, SegmentOption } from '@micro/ds';
 import { useEffect, useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, LaterMark, projectView } from '../parts';
+import { ContextBarShell, LaterMark, projectView, LaterComp } from '../parts';
 import { SimEdgeBack } from '../../motion/edgeBack';
 import { useFlipRows } from '../../motion/flipRows';
 import { usePresence } from '../../motion/usePresence';
@@ -196,11 +196,11 @@ export function OrdersScreen() {
       {state.ui.screen === 'ordersCalendar' ? (
         <>
           <div className="sim-later-inline" data-sim-later="PeriodSwitcher">
-            <span className="sim-later__name">يُركَّب لاحقًا: PeriodSwitcher</span>
+            <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PeriodSwitcher" /></span>
             <span className="sim-later__note">أسبوع {dateDisplay(WEEK_START)} – {dateDisplay(WEEK_END)}</span>
           </div>
           <div className="sim-later-inline" data-sim-later="WeekStrip">
-            <span className="sim-later__name">يُركَّب لاحقًا: WeekStrip</span>
+            <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="WeekStrip" /></span>
             <span className="sim-later__note">
               {weekCounts
                 .filter((d) => d.orders.length)
@@ -210,7 +210,7 @@ export function OrdersScreen() {
           </div>
           {selectedDay && selectedDay.orders.some((o) => o.durationMinutes) ? (
             <div className="sim-later-inline" data-sim-later="DayTimeline">
-              <span className="sim-later__name">يُركَّب لاحقًا: DayTimeline</span>
+              <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="DayTimeline" /></span>
               <span className="sim-later__note">
                 {`يوم ${dateDisplay(selectedDay.date)} · فيه موعدًا بمدة: ${selectedDay.orders
                   .filter((o) => o.durationMinutes)
@@ -220,7 +220,7 @@ export function OrdersScreen() {
             </div>
           ) : (
             <div className="sim-later-inline" data-sim-later="AgendaList">
-              <span className="sim-later__name">يُركَّب لاحقًا: AgendaList</span>
+              <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="AgendaList" /></span>
               <span className="sim-later__note">
                 {selectedDay && selectedDay.orders.length
                   ? `يوم ${dateDisplay(selectedDay.date)}: ${selectedDay.orders.map((o) => o.id).join('، ')}`
@@ -290,7 +290,7 @@ export function OrdersScreen() {
           ) : null}
           {show('log') && log.length ? (
             <div className="sim-later-inline" data-sim-later="Disclosure">
-              <span className="sim-later__name">يُركَّب لاحقًا: Disclosure</span>
+              <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="Disclosure" /></span>
               <span className="sim-later__note">{`«السجل»: ${log.map((o) => `طلب ${o.id} ${statusOf(o).label}`).join('، ')}`}</span>
             </div>
           ) : null}

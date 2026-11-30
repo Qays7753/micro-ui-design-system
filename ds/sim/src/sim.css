@@ -387,6 +387,14 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* ملاحظات المالك 0.3.14 «حرف ملتصق»: الاسم اللاتيني جزيرة LTR معزولة
+   (<bdi>) — المسافة الوحيدة بين «لاحقًا:» والاسم كانت ~3px عند 13px فقرأت
+   ملتصقة. الهامش البادئ (جهة العربية في RTL) يفصل الوصلة بصريًا. */
+.sim-later__comp {
+  margin-inline-start: 4px;
+  unicode-bidi: isolate;
+}
+
 .sim-later__note {
   font-family: var(--mds-type-caption-font);
   font-size: var(--mds-type-caption-size);

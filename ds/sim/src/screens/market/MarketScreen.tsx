@@ -2,7 +2,7 @@ import { FilterChips, PageHeader, SearchField } from '@micro/ds';
 import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, moneyText } from '../parts';
+import { ContextBarShell, moneyText, LaterComp } from '../parts';
 import { MARKET_SEARCH } from '../../texts';
 
 /** The market's search + chips + grid (the shared body of every variant). */
@@ -48,7 +48,7 @@ export function MarketBody({ locked = false }: { locked?: boolean }) {
                 onClick={() => dispatch({ type: 'ui/openListing', id: l.id })}
               >
                 <span className="sim-later sim-later--card" data-sim-later="ListingCard">
-                  <span className="sim-later__name">يُركَّب لاحقًا: ListingCard</span>
+                  <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="ListingCard" /></span>
                   <span className="sim-later__note">{l.title}</span>
                   <span className="sim-later__note">
                     {locked

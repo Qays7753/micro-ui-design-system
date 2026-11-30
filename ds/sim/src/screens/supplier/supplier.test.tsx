@@ -47,7 +47,7 @@ describe('SA7ج — the supplier screens (§5.1)', () => {
     // والشارة ListingStatusBadge علامة واحدة هادئة في القسم.
     expect(screen.getAllByText(/قيد المراجعة/).length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByText(/تعديل قيد المراجعة/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('يُركَّب لاحقًا: ListingStatusBadge').length).toBe(1);
+    expect(document.querySelectorAll('[data-sim-later="ListingStatusBadge"]').length).toBe(1);
     // The rejected listing carries its reason.
     expect(screen.getByText(/مرفوض · السبب: الصور غير واضحة/)).toBeTruthy();
     // No TabBar for the supplier.
@@ -62,14 +62,14 @@ describe('SA7ج — the supplier screens (§5.1)', () => {
     expect(screen.getByText('متوفر')).toBeTruthy();
     expect(screen.getByText('أرسل للمراجعة')).toBeTruthy();
     // The batch-2 parts carry the marker.
-    expect(screen.getAllByText('يُركَّب لاحقًا: PhotoUploader').length).toBe(2); // المعرض + النموذج (صور ع1 وع…) — جولة المستخدم
+    expect(document.querySelectorAll('[data-sim-later="PhotoUploader"]').length).toBe(2); // المعرض + النموذج (صور ع1 وع…) — جولة المستخدم
   });
 
   test('«السوق» segment: the shared market body with the supplier segments', async () => {
     await enterSupplier();
     await press(screen.getByText('السوق'));
     // The 5 visible listings of the shared market.
-    expect(screen.getAllByText('يُركَّب لاحقًا: ListingCard').length).toBe(5);
+    expect(document.querySelectorAll('[data-sim-later="ListingCard"]').length).toBe(5);
     expect(screen.getByPlaceholderText('ابحث في السوق')).toBeTruthy();
     // The segments stay for the way back to عروضي.
     await press(screen.getByText('عروضي'));

@@ -115,7 +115,8 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // Enter via the finance tile (the bento is pressable).
     await press(screen.getAllByText('المالية')[0]!);
     await settleTransition();
-    expect(screen.getByText('سجّل حركة')).toBeTruthy();
+    // ملاحظات المالك 0.3.14 — المالية بلا زر عملية؛ الأزرار السريعة هي المدخل.
+    expect(screen.getByText('بيع أو طلب')).toBeTruthy();
     expect(screen.getByText('في الصناديق الآن')).toBeTruthy();
     expect(screen.getByText(/أعلى من أمس/)).toBeTruthy();
     expect(screen.getByText(/من 21 حركة/)).toBeTruthy();
@@ -123,9 +124,9 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('مسودة · طباعة ملصق أسعار')).toBeTruthy();
     // The batch-2 cards are markers, never substitutes — م7: علامة واحدة
     // هادئة في القسم بدل علامة في كل صف.
-    expect(screen.getAllByText('يُركَّب لاحقًا: FundCard').length).toBe(1);
-    expect(screen.getAllByText('يُركَّب لاحقًا: DebtCard').length).toBe(2);
-    expect(screen.getAllByText(/يُركَّب لاحقًا: MovementRow وTransferRow/).length).toBe(1);
+    expect(document.querySelectorAll('[data-sim-later="FundCard"]').length).toBe(1);
+    expect(document.querySelectorAll('[data-sim-later="DebtCard"]').length).toBe(2);
+    expect(document.querySelectorAll('[data-sim-later="MovementRow وTransferRow"]').length).toBe(1);
     // «الكل» (the movements section's link) opens the movements sub-screen.
     await press(screen.getByText('الكل'));
     expect(screen.getByPlaceholderText('ابحث في الحركات')).toBeTruthy();
@@ -145,7 +146,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // The calendar behind the segment.
     await press(screen.getByText('التقويم'));
     await settleTransition();
-    expect(screen.getAllByText('يُركَّب لاحقًا: WeekStrip').length).toBe(1);
+    expect(document.querySelectorAll('[data-sim-later="WeekStrip"]').length).toBe(1);
   });
 
   test('التوصيل: the sections with the live ت1 quote and السجل', async () => {
@@ -162,14 +163,14 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!;
     await press(tab);
     // §5.2.7: the market shows exactly 5 listings.
-    const cells = screen.getAllByText('يُركَّب لاحقًا: ListingCard');
+    const cells = document.querySelectorAll('[data-sim-later="ListingCard"]');
     expect(cells.length).toBe(5);
     expect(screen.getByText('طحين أبيض فاخر 50 كغ')).toBeTruthy();
     // The search narrows the grid.
     const field = screen.getByPlaceholderText('ابحث في السوق');
     fireEvent.change(field, { target: { value: 'خيوط' } });
     await waitFor(() => {
-      expect(screen.getAllByText('يُركَّب لاحقًا: ListingCard').length).toBe(1);
+      expect(document.querySelectorAll('[data-sim-later="ListingCard"]').length).toBe(1);
     });
   });
 

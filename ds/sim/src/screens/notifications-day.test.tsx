@@ -61,6 +61,6 @@ describe('جولة المستخدم — الجرس يقرأ', () => {
     await press(screen.getByText('مراجعة المنصة'));
     await press(screen.getByRole('button', { name: 'الإشعارات' }));
     expect(screen.getByText('الإشعارات تظهر هنا.')).toBeTruthy();
-    expect(screen.queryByText('يُركَّب لاحقًا: NotificationCenter')).toBeNull();
+    expect(document.querySelector('[data-sim-later="NotificationCenter"]')).toBeNull();
   });
 });

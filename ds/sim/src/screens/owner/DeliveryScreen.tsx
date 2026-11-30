@@ -6,7 +6,7 @@
  */
 import { Button, PageHeader, Section } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, LaterMark, QuoteExpiry, moneyText, projectView, whenLine } from '../parts';
+import { ContextBarShell, LaterMark, QuoteExpiry, moneyText, projectView, whenLine, LaterComp } from '../parts';
 import { minutesSinceOpen } from '../../clock';
 
 export function DeliveryScreen() {
@@ -69,7 +69,7 @@ export function DeliveryScreen() {
       ) : null}
       {done.length ? (
         <div className="sim-later-inline" data-sim-later="Disclosure">
-          <span className="sim-later__name">يُركَّب لاحقًا: Disclosure</span>
+          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="Disclosure" /></span>
           <span className="sim-later__note">{`«السجل»: ${done.map((d) => `${d.id} تمّ ${whenLine(d.date, d.time)}`).join('، ')}`}</span>
         </div>
       ) : null}

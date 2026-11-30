@@ -47,7 +47,7 @@ export const SCREEN_SPECS: readonly ScreenSpec[] = [
     roles: ['owner'],
     pattern: 'م1 §2.7',
     parts: [
-      { component: 'PageHeader', note: '«المالية» + «سجّل حركة» (أساسي مضغوط)' },
+      { component: 'PageHeader', note: '«المالية» — بلا زر عملية (ملاحظات المالك 0.3.14: الأزرار السريعة هنا فقط، و«عملية جديدة» في الحركات)' },
       { component: 'HeroSurface', note: '«في الصناديق الآن» 595.500 د + الفرق + «من 21 حركة» + الخط الصغير' },
       { component: 'PeriodSwitcher', later: true, note: 'أسبوع' },
       { component: 'Surface + رسم 8.1', note: 'الداخل لكل يوم (الأحد 22 → الجمعة 27)' },
