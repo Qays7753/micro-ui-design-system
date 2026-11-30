@@ -14,13 +14,24 @@
 import {
   ActionBar,
   AmountField,
+  AskAnswer,
+  AskComputedResult,
+  AskLimit,
+  AskNavResult,
+  AskPanel,
+  AskThinking,
+  AskUserMessage,
   AmountsHiddenIcon,
   AmountsShownIcon,
   Button,
   DraftIcon,
   EmptyState,
   EntityMark,
+  Money,
+  NotificationCenter,
   ObjectRow,
+  ObjectSheet,
+  StatusBadge,
   SaveState,
   SelectedIcon,
   SegmentedControl,
@@ -36,7 +47,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, PROJECTS, fundBalance, orderStatusOf } from '../data';
 import type { Movement } from '../data/types';
-import { QUICK_ACTIONS } from '../texts';
+import { QUICK_ACTIONS, SCREEN_NAMES } from '../texts';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../state/types';
 import { LaterMark, moneyText, needsCard, todayNeedsYouList, whenLine, LaterComp } from './parts';
@@ -154,6 +165,11 @@ export function AskSheet({ onDismiss }: { onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
   const [question, setQuestion] = useState('');
+  // سؤال المستخدم المعروض (AskUserMessage) — من آخر إرسال حي.
+  const [lastQuestion, setLastQuestion] = useState('');
+  // مفتاح اللوحة: ضغط سؤال جاهز يعيد تركيب AskPanel بقيمته (حقولها
+  //  غير متحكم بها من الخارج — التعارض مسجّل للوكيل الأول).
+  const [panelKey, setPanelKey] = useState(0);
   const [draftFund, setDraftFund] = useState<FundId | undefined>(undefined);
   // ح41 (ملحق 1.1 §3): فتح Ask يسجّل يومه لأهلية الدعوة (7 أيام و3 أيام)
   // — وأول فتح ينطوي تسمية «اسأل» (§2-3: «يحفظ أنه حدث»).
@@ -166,11 +182,16 @@ export function AskSheet({ onDismiss }: { onDismiss: () => void }) {
   const result = state.ui.askResult;
   const askQs = availableQuestions(askRoleOf(state));
   const hidden = state.amountsHidden;
+  // رقاقة السياق (§7.2): الشاشة · المشروع · الدور — من الحالة الحية.
+    // كلمات الأدوار (كلمات مبدّل المشروع نفسها في ContextBarShell).
+  const roleWord: Record<string, string> = { owner: 'مالك', driver: 'سائق', supplier: 'مورد', reviewer: 'مراجعة المنصة', guest: 'زائر' };
+  const contextLabel = `${SCREEN_NAMES[state.ui.screen as keyof typeof SCREEN_NAMES] ?? 'المشروع'} · ${PROJECTS.find((pr) => pr.id === state.project)?.name ?? ''} · ${roleWord[state.role ?? 'owner'] ?? 'مالك'}`;
 
   const ask = (text: string) => {
     const q = text.trim();
     if (!q || thinking) return;
     // §5.3/ت17: AskThinking طوال الطلب (ASK_DELAY_MS) ثم الجواب.
+    setLastQuestion(q);
     dispatch({ type: 'ui/askSubmit', question: q });
   };
 
@@ -178,152 +199,149 @@ export function AskSheet({ onDismiss }: { onDismiss: () => void }) {
     hidden ? <span className="sim-money">—</span> : <span className="sim-money">{`${moneyText(fils)} د`}</span>;
 
   return (
-    <Sheet label="Ask Micro" onDismiss={onDismiss}>
-      <SheetBody>
-        <LaterMark name="AskPanel" note="بديل مؤقت: حقل السؤال والأجوبة من محرك SA4 الحي — لوحة Ask الحقيقية تُركَّب في الجزء ب" />
-        <TextField
-          label="اسأل عن مشروعك"
-          placeholder="مثال: كم دخل هذا الأسبوع؟"
-          value={question}
-          onChange={setQuestion}
-        />
-        <ActionBar label="اسأل" disabled={!question.trim() || thinking} onPress={() => ask(question)} />
-        {/* ت17 — AskThinking بحالة التحميل طوال الطلب، والتسمية نص خطوة
-            حقيقية فقط (المحرك يحل من بيانات المشروع لا من خيال). */}
-        {thinking ? (
-          <div className="sim-ask-thinking" data-sim-ask-state="loading">
-            <LaterMark name="AskThinking" note="يحلّ من بيانات مشروعك الآن" />
-          </div>
-        ) : null}
-        <AskVoiceRow />
-        {result?.status === 'limit' ? (
-          <Surface>
-            <div className="sim-ask-limit">
-              <LaterMark name="AskLimit" />
-              <p className="sim-form-help">{result.text}</p>
-            </div>
-          </Surface>
-        ) : null}
-        {result?.status === 'unknown' ? (
-          <Surface>
-            <p className="sim-form-help">{result.text}</p>
-            <p className="sim-form-help">الأسئلة المتاحة لدورك — الضغط يكتبها في الحقل:</p>
-            {result.available.map((q) => (
-              <ObjectRow key={q.question} label={q.question} onPress={() => setQuestion(q.question)} />
-            ))}
-          </Surface>
-        ) : null}
-        {result?.status === 'answer' ? (
-          <>
-            {result.parts.map((part, i) => {
-              if (part.kind === 'answer') {
-                return (
-                  <Surface key={i}>
-                    <LaterMark name="AskAnswer" />
-                    <p className="sim-ask-sentence">
-                      {part.inline.map((piece, j) =>
-                        piece.t === 'word' ? (
-                          <span key={j}>{piece.text}</span>
-                        ) : piece.t === 'amount' ? (
-                          <bdi key={j} dir="ltr">{hidden ? '—' : moneyText(piece.fils)} د</bdi>
-                        ) : (
-                          <bdi key={j} dir="ltr">{piece.signed > 0 ? `+${piece.signed}` : piece.signed}%</bdi>
-                        ),
-                      )}
-                    </p>
-                  </Surface>
-                );
-              }
-              if (part.kind === 'computed') {
-                return (
-                  <Surface key={i}>
-                    <LaterMark name="AskComputedResult" />
-                    <div className="sim-ask-computed">
-                      {amountNode(part.fils)}
-                      <span className="sim-ask-source">{part.source}</span>
-                    </div>
-                  </Surface>
-                );
-              }
-              if (part.kind === 'table') {
-                return (
-                  <Surface key={i}>
-                    <LaterMark name="AskInlineTable" />
-                    <ObjectRow label={part.headers.join(' · ')} caption="الجدول" />
-                    {part.rows.map((row, r) => (
-                      <ObjectRow
-                        key={r}
-                        label={'text' in row[0]! ? row[0].text : ''}
-                        value={row[1] ? ('amount' in row[1] ? amountNode(row[1].amount) : <span>{row[1].text}</span>) : undefined}
-                      />
-                    ))}
-                  </Surface>
-                );
-              }
-              if (part.kind === 'nav') {
-                return (
-                  <Surface key={i}>
-                    <LaterMark name="AskNavResult" />
-                    <ObjectRow
-                      label={part.label}
-                      caption="اضغط لفتح الكائن"
-                      onPress={() => {
-                        dispatch({ type: 'ui/openSheet', id: `object:${part.target}` });
-                      }}
-                    />
-                  </Surface>
-                );
-              }
-              if (part.kind === 'draft') {
-                return (
-                  <Surface key={i}>
-                    <LaterMark name="AskDraftCard" />
-                    <ObjectRow label={`${part.type === 'in' ? 'داخل' : 'خارج'} · ${part.note || '—'}`} caption={part.party ?? '—'} value={amountNode(part.amount)} />
-                    {part.fund === null ? (
-                      <>
-                        <p className="sim-form-help">الصندوق فارغ — اختر الصندوق ثم احفظ.</p>
-                        <SegmentedControl
-                          leading={FUNDS.map((f) => ({ value: f.id, label: f.name }))}
-                          value={draftFund ?? ''}
-                          onChange={(v) => setDraftFund(v as FundId)}
-                          label="الصندوق"
-                        />
-                      </>
-                    ) : null}
-                    <SaveButton
-                      label="احفظ المسودة"
-                      disabled={part.fund === null && draftFund === undefined}
-                      save={() => {
-                        const fund = part.fund === null ? draftFund : (FUNDS.find((f) => f.name === part.fund)?.id ?? undefined);
-                        if (part.fund === null && !fund) return;
-                        dispatch({
-                          type: 'movement/save',
-                          input: {
-                            type: part.type,
-                            fund: fund as FundId | undefined,
-                            amount: part.amount,
-                            party: part.party,
-                            note: part.note,
-                          },
-                        });
-                      }}
-                      onSaveShown={() => requestSheetClose(dispatch)}
-                    />
-                  </Surface>
-                );
-              }
-              return null;
-            })}
-          </>
-        ) : null}
-        <p className="sim-form-help">أسئلة جاهزة لدورك — الضغط يكتبها في الحقل:</p>
-        <Surface>
-          {askQs.map((q) => (
-            <ObjectRow key={q.question} label={q.question} onPress={() => setQuestion(q.question)} />
+    <AskPanel
+      key={panelKey}
+      label={contextLabel}
+      value={question}
+      state={state.toggles.offline ? 'offline' : 'idle'}
+      onChange={setQuestion}
+      onSend={ask}
+      onDismiss={onDismiss}
+    >
+      {/* المحادثة الحية: سؤال المستخدم، ثم التفكير، ثم الجواب بمكوّناته. */}
+      {lastQuestion ? <AskUserMessage label={lastQuestion} /> : null}
+      {thinking ? <AskThinking /> : null}
+      {result?.status === 'limit' ? <AskLimit label={result.text} /> : null}
+      {result?.status === 'unknown' ? (
+        <AskAnswer>
+          <p className="sim-form-help">{result.text}</p>
+          <p className="sim-form-help">الأسئلة المتاحة لدورك — الضغط يكتبها في الحقل:</p>
+          {result.available.map((q) => (
+            <ObjectRow
+              key={q.question}
+              label={q.question}
+              onPress={() => {
+                setQuestion(q.question);
+                setPanelKey((k) => k + 1);
+              }}
+            />
           ))}
-        </Surface>
-      </SheetBody>
-    </Sheet>
+        </AskAnswer>
+      ) : null}
+      {result?.status === 'answer' ? (
+        <AskAnswer>
+          {result.parts.map((part, i) => {
+            if (part.kind === 'answer') {
+              return (
+                <p key={i} className="sim-ask-sentence">
+                  {part.inline.map((piece, j) =>
+                    piece.t === 'word' ? (
+                      <span key={j}>{piece.text}</span>
+                    ) : piece.t === 'amount' ? (
+                      <bdi key={j} dir="ltr">{hidden ? '—' : moneyText(piece.fils)} د</bdi>
+                    ) : (
+                      <bdi key={j} dir="ltr">{piece.signed > 0 ? `+${piece.signed}` : piece.signed}%</bdi>
+                    ),
+                  )}
+                </p>
+              );
+            }
+            if (part.kind === 'computed') {
+              return (
+                <AskComputedResult
+                  key={i}
+                  label="النتيجة"
+                  value={hidden ? '—' : moneyText(part.fils)}
+                  trailing="د"
+                  items={{ caption: part.source, rows: [] }}
+                />
+              );
+            }
+            if (part.kind === 'table') {
+              return (
+                <div key={i} className="sim-ask-table">
+                  {/* ترويسة الجدول المضمّن (AskInlineTable غير مبني — الجدول
+                      يركب صفوف المكتبة الحقيقية داخل AskAnswer). */}
+                  <ObjectRow label={part.headers.join(' · ')} />
+                  {part.rows.map((row, r) => (
+                    <ObjectRow
+                      key={r}
+                      label={'text' in row[0]! ? row[0].text : ''}
+                      value={row[1] ? ('amount' in row[1] ? amountNode(row[1].amount) : <span>{row[1].text}</span>) : undefined}
+                    />
+                  ))}
+                </div>
+              );
+            }
+            if (part.kind === 'nav') {
+              return (
+                <AskNavResult
+                  key={i}
+                  label={part.label}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${part.target}` })}
+                >
+                  <span className="sim-form-help">اضغط لفتح الكائن</span>
+                </AskNavResult>
+              );
+            }
+            if (part.kind === 'draft') {
+              return (
+                <div key={i}>
+                  {/* AskDraftCard غير مبني في المكتبة — علامته تبقى فوق التحكم
+                      الحقيقي بالمسودة (قاعدة لا بدل مبتدع). */}
+                  <LaterMark name="AskDraftCard" />
+                  <ObjectRow label={`${part.type === 'in' ? 'داخل' : 'خارج'} · ${part.note || '—'}`} caption={part.party ?? '—'} value={amountNode(part.amount)} />
+                  {part.fund === null ? (
+                    <>
+                      <p className="sim-form-help">الصندوق فارغ — اختر الصندوق ثم احفظ.</p>
+                      <SegmentedControl
+                        leading={FUNDS.map((f) => ({ value: f.id, label: f.name }))}
+                        value={draftFund ?? ''}
+                        onChange={(v) => setDraftFund(v as FundId)}
+                        label="الصندوق"
+                      />
+                    </>
+                  ) : null}
+                  <SaveButton
+                    label="احفظ المسودة"
+                    disabled={part.fund === null && draftFund === undefined}
+                    save={() => {
+                      const fund = part.fund === null ? draftFund : (FUNDS.find((f) => f.name === part.fund)?.id ?? undefined);
+                      if (part.fund === null && !fund) return;
+                      dispatch({
+                        type: 'movement/save',
+                        input: {
+                          type: part.type,
+                          fund: fund as FundId | undefined,
+                          amount: part.amount,
+                          party: part.party,
+                          note: part.note,
+                        },
+                      });
+                    }}
+                    onSaveShown={() => requestSheetClose(dispatch)}
+                  />
+                </div>
+              );
+            }
+            return null;
+          })}
+        </AskAnswer>
+      ) : null}
+      <p className="sim-form-help">أسئلة جاهزة لدورك — الضغط يكتبها في الحقل:</p>
+      <Surface>
+        {askQs.map((q) => (
+          <ObjectRow
+            key={q.question}
+            label={q.question}
+            onPress={() => {
+              setQuestion(q.question);
+              setPanelKey((k) => k + 1);
+            }}
+          />
+        ))}
+      </Surface>
+    </AskPanel>
   );
 }
 
@@ -362,37 +380,35 @@ export function NotificationsSheet({ onDismiss }: { onDismiss: () => void }) {
   return (
     <Sheet label="الإشعارات" onDismiss={onDismiss}>
       <SheetBody>
-        {items.length ? (
-          <>
-          <LaterMark name="NotificationCenter" note="قائمة الإشعارات الحقيقية تُركَّب هنا" />
-          <Surface>
-            {items.map((n, i) => (
-              <ObjectRow
-                key={`${n.key}-${n.object}-${i}`}
-                label={objectLine(n)}
-                caption={n.time}
-                leading={n.read ? undefined : <span className="sim-unread-dot" aria-hidden="true" />}
-                onPress={() => {
-                  dispatch({ type: 'notification/read', key: n.key, object: n.object });
-                  const target = n.object.startsWith('ت')
-                    ? `object:${n.object}`
-                    : n.object.startsWith('ع')
-                      ? 'open-listing'
-                      : null;
-                  if (target === 'open-listing') {
-                    dispatch({ type: 'ui/openSheet', id: null });
-                    dispatch({ type: 'ui/openListing', id: n.object });
-                  } else if (target) {
-                    dispatch({ type: 'ui/openSheet', id: target });
-                  }
-                }}
-              />
-            ))}
-          </Surface>
-          </>
-        ) : (
-          <EmptyState label="الإشعارات تظهر هنا." />
-        )}
+        {/* NotificationCenter الحقيقية: العناصر بمجموعاتها وعلامة غير المقروء،
+            والضغط يقرأ ويفتح الكائن (§1.23). */}
+        <NotificationCenter
+          items={items.map((n, i) => ({
+            value: `${n.key}-${n.object}-${i}`,
+            label: objectLine(n),
+            time: n.time,
+            group: 'اليوم',
+            unread: !n.read,
+          }))}
+          state={items.length ? 'idle' : 'empty'}
+          onDismiss={onDismiss}
+          onPress={(item) => {
+            const n = items[Number(item.value.split('-').at(-1))] ?? items[0];
+            if (!n) return;
+            dispatch({ type: 'notification/read', key: n.key, object: n.object });
+            const target = n.object.startsWith('ت')
+              ? `object:${n.object}`
+              : n.object.startsWith('ع')
+                ? 'open-listing'
+                : null;
+            if (target === 'open-listing') {
+              dispatch({ type: 'ui/openSheet', id: null });
+              dispatch({ type: 'ui/openListing', id: n.object });
+            } else if (target) {
+              dispatch({ type: 'ui/openSheet', id: target });
+            }
+          }}
+        />
       </SheetBody>
     </Sheet>
   );
@@ -536,9 +552,14 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
     const isDraft = sticky.draft;
     const kindLine = movement.type === 'transfer' ? `${MOVEMENT_OP_WORDS[movement.op]} · ${FUNDS.find((f) => f.id === movement.from)?.name} ← ${FUNDS.find((f) => f.id === movement.to)?.name}` : `${MOVEMENT_OP_WORDS[movement.op]} · ${movement.type === 'in' ? 'داخل' : 'خارج'} · ${FUNDS.find((f) => f.id === movement.fund)?.name}`;
     return (
-      <Sheet label={title} onDismiss={onDismiss}>
+      <ObjectSheet
+        label={title}
+        leading={<EntityMark size="lg"><DraftIcon size={28} /></EntityMark>}
+        value={<Money size="lg" value={moneyText(movement.amount)} flow={movement.type} />}
+        trailing={isDraft ? <StatusBadge tone="waiting" label="مسودة" /> : undefined}
+        onDismiss={onDismiss}
+      >
         <SheetBody>
-          <LaterMark name="ObjectSheet" note="مكان ورقة الكائن الحقيقية" />
           <Surface>
             <ObjectRow label={kindLine} caption={`التاريخ · ${whenLine(movement.date, movement.time)}`} value={<span className="sim-money">{moneyText(movement.amount)} د</span>} />
             <ObjectRow label={movement.party ?? '—'} caption={movement.party ? 'الطرف' : 'الطرف: —'} />
@@ -562,17 +583,21 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
             </>
           ) : null}
         </SheetBody>
-      </Sheet>
+      </ObjectSheet>
     );
   }
 
   if (debt) {
     const settled = !sticky.payable && debt.settled;
     return (
-      <Sheet label={title} onDismiss={onDismiss}>
+      <ObjectSheet
+        label={title}
+        leading={<EntityMark size="lg" value={debt.party} />}
+        value={<Money size="lg" value={moneyText(debt.remaining)} debt={debt.side} />}
+        trailing={settled ? <StatusBadge tone="done" label="سُدّد" /> : debt.overdue ? <StatusBadge tone="problem" label="متأخر" /> : undefined}
+        onDismiss={onDismiss}
+      >
         <SheetBody>
-          <LaterMark name="ObjectSheet" note="مكان ورقة الكائن الحقيقية" />
-          <LaterMark name="DebtCard" note="بطاقة الدين الحقيقية تُركَّب هنا" />
           <Surface>
             <ObjectRow label={debt.party} caption={debt.side === 'forYou' ? 'مستحق لك' : 'التزام عليك'} leading={<EntityMark value={debt.party} />} />
             <ObjectRow label={DEBT_KIND_WORDS[debt.kind]} caption="النوع" />
@@ -600,7 +625,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
             <p className="sim-form-help">التزامك للمورد — سجّل سدادك من الأزرار السريعة ← خارج.</p>
           )}
         </SheetBody>
-      </Sheet>
+      </ObjectSheet>
     );
   }
 
@@ -615,9 +640,14 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
     // و«تحصيل» في المُسلّم بانتظار الدفع فقط.
     const deliverable = viewStatus === 'scheduled' && order.price !== null;
     return (
-      <Sheet label={title} onDismiss={onDismiss}>
+      <ObjectSheet
+        label={title}
+        leading={<EntityMark size="lg" value={order.customer} />}
+        value={order.price !== null ? <Money size="lg" value={moneyText(order.price)} /> : undefined}
+        trailing={<StatusBadge tone={viewStatus === 'overdue' ? 'problem' : viewStatus === 'deliveredUnpaid' ? 'waiting' : viewStatus === 'completed' ? 'done' : viewStatus === 'cancelled' ? 'neutral' : 'info'} label={STATUS_WORDS[viewStatus] ?? viewStatus} />}
+        onDismiss={onDismiss}
+      >
         <SheetBody>
-          <LaterMark name="ObjectSheet" note="مكان ورقة الكائن الحقيقية" />
           <Surface>
             <ObjectRow label={order.customer} caption="العميل" leading={<EntityMark value={order.customer} />} />
             <ObjectRow label={order.content || '—'} caption={order.content ? 'المحتوى' : 'المحتوى: —'} />
@@ -659,7 +689,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
             <p className="sim-form-help">بانتظار التحصيل — حصّل المتبقي من المستحقات.</p>
           ) : null}
         </SheetBody>
-      </Sheet>
+      </ObjectSheet>
     );
   }
 
@@ -673,9 +703,14 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
       accepted: 'مقبول', inProgress: 'قيد التنفيذ', done: 'تمّ', failed: 'تعذّر',
     };
     return (
-      <Sheet label={title} onDismiss={onDismiss}>
+      <ObjectSheet
+        label={title}
+        leading={<EntityMark size="lg" value={delivery.owner} />}
+        value={valid ? <Money size="lg" value={moneyText(valid.amount)} /> : undefined}
+        trailing={<StatusBadge tone={delivery.status === 'failed' ? 'problem' : delivery.status === 'done' ? 'done' : 'info'} label={STAGE_WORDS[delivery.status] ?? delivery.status} />}
+        onDismiss={onDismiss}
+      >
         <SheetBody>
-          <LaterMark name="ObjectSheet" note="مكان ورقة الكائن الحقيقية" />
           <Surface>
             <ObjectRow label={delivery.owner} caption="المالك" leading={<EntityMark value={delivery.owner} />} />
             <ObjectRow label={`${delivery.from} ← ${delivery.to}`} caption="من ← إلى" />
@@ -730,7 +765,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
             </>
           ) : null}
         </SheetBody>
-      </Sheet>
+      </ObjectSheet>
     );
   }
 
@@ -738,10 +773,14 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
     const draft = state.movements.find((m) => !m.saved && (m.fund === fund.id || m.from === fund.id));
     const fundMovements = state.movements.filter((m) => m.saved && (m.fund === fund.id || m.from === fund.id || m.to === fund.id)).slice(-6).reverse();
     return (
-      <Sheet label={title} onDismiss={onDismiss}>
+      <ObjectSheet
+        label={title}
+        leading={<EntityMark size="lg" value={fund.name} />}
+        value={<Money size="lg" value={moneyText(fundBalance(state.movements, fund.id))} />}
+        trailing={draft ? <StatusBadge tone="waiting" label="مسودة" /> : undefined}
+        onDismiss={onDismiss}
+      >
         <SheetBody>
-          <LaterMark name="ObjectSheet" note="مكان ورقة الكائن الحقيقية" />
-          <LaterMark name="FundCard" note="بطاقة الصندوق الحقيقية تُركَّب هنا" />
           <Surface>
             <ObjectRow label="الرصيد الآن" value={<span className="sim-money">{moneyText(fundBalance(state.movements, fund.id))} د</span>} />
             {draft ? <ObjectRow label={`مسودة ${moneyText(draft.amount)} د`} caption="حركة لم تُحفظ على هذا الصندوق" leading={<DraftIcon size={24} />} onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${draft.id}` })} /> : null}
@@ -756,16 +795,16 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
             ))}
           </Surface>
         </SheetBody>
-      </Sheet>
+      </ObjectSheet>
     );
   }
 
   return (
-    <Sheet label={title} onDismiss={onDismiss}>
+    <ObjectSheet label={title} onDismiss={onDismiss}>
       <SheetBody>
-        <LaterMark name="ObjectSheet" note={title} />
+        <EmptyState label="لا تفاصيل لهذا الكائن في هذه النسخة." />
       </SheetBody>
-    </Sheet>
+    </ObjectSheet>
   );
 }
 

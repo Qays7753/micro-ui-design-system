@@ -25,8 +25,9 @@ async function press(el: Element) {
   });
 }
 
-function type(label: RegExp, value: string) {
-  fireEvent.change(screen.getByLabelText(label) as HTMLInputElement, { target: { value } });
+function type(label: RegExp, value: string, selector?: string) {
+  const field = screen.getByLabelText(label, selector ? { selector } : {}) as HTMLInputElement;
+  fireEvent.change(field, { target: { value } });
 }
 
 async function openAsk(row: string) {
@@ -40,8 +41,8 @@ async function openAsk(row: string) {
 }
 
 async function askQuestion(q: string) {
-  type(/اسأل عن مشروعك/, q);
-  await press(screen.getByText('اسأل'));
+  type(/اسأل Micro/, q, 'textarea');
+  await press(screen.getByRole('button', { name: 'أرسل' }));
   // §5.3: the AskThinking delay (1200ms) then the answer.
   await act(async () => {
     await vi.advanceTimersByTimeAsync(1300);
@@ -54,8 +55,11 @@ describe('جولة المستخدم — Ask يجيب من البيانات ال�
     await askQuestion('كم دخل هذا الأسبوع؟');
     expect(screen.getAllByText(/دخل هذا الأسبوع/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/294\.750/).length).toBeGreaterThanOrEqual(1);
+    // AskComputedResult الحقيقي: المصدر خلف «كيف حُسبت؟» في ورقة ثانية
+    //  (رابط onClick — نقرة توافقية، لا لمس usePress)
+    fireEvent.click(screen.getByRole('button', { name: /كيف حُسبت/ }));
+    await act(async () => { await vi.advanceTimersByTimeAsync(60); });
     expect(screen.getByText('7 حركات «داخل» من 22/11 إلى 27/11')).toBeTruthy();
-    expect(screen.getByText('اليوم · الداخل')).toBeTruthy();
   });
 
   test('س3: المستحقات تجيب بأبو محمد المتأخر وصف يفتح المتبقٍ عليه', async () => {
@@ -78,7 +82,8 @@ describe('جولة المستخدم — Ask يجيب من البيانات ال�
     expect(screen.getAllByText('لا أعرف جواب هذا السؤال في هذه النسخة.').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('كم دخل هذا الأسبوع؟').length).toBeGreaterThanOrEqual(1);
     await press(screen.getAllByText('كم دخل هذا الأسبوع؟').at(-1)!);
-    const field = screen.getByLabelText(/اسأل عن مشروعك/) as HTMLInputElement;
+    // اللوحة أعيد تركيبها بالسؤال المكتوب في حقلها (AskPanel بقيمة أولية)
+    const field = screen.getByLabelText(/اسأل Micro/, { selector: 'textarea' }) as HTMLInputElement;
     expect(field.value).toBe('كم دخل هذا الأسبوع؟');
   });
 

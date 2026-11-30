@@ -34,7 +34,8 @@ describe('جولة المستخدم — الجرس يقرأ', () => {
     expect(screen.getByText('ت1: عرض السعر ينتهي قريبًا')).toBeTruthy();
     expect(screen.getByText('ت2: نتيجة حجز التوصيل')).toBeTruthy();
     // النقاط للغير مقروءة (3)
-    expect(document.querySelectorAll('.sim-unread-dot').length).toBe(3);
+    // نقطة غير المقروء من NotificationCenter الحقيقية
+    expect(document.querySelectorAll('.mds-notification-dot').length).toBe(3);
     // الضغط على إشعار ت1 يفتح ورقة ت1 ويقرأه
     await press(screen.getByText('ت1: وصل عرض سعر 3 د'));
     expect(document.querySelector('.mds-sheet')?.getAttribute('aria-label')).toContain('ت1');
