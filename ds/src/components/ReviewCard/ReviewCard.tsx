@@ -72,7 +72,7 @@ export function ReviewCard({
           >
             <span className="mds-review-card-collapsed-label">{label}</span>
             <span className="mds-review-card-collapsed-result">{resultLabel}</span>
-            <span className="mds-review-card-sr" aria-live="polite">
+            <span className="mds-visually-hidden" aria-live="polite">
               {`${label}، ${resultLabel ?? ''}`}
             </span>
           </div>

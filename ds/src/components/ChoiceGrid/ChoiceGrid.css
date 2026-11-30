@@ -15,7 +15,7 @@
 /* 200% / narrow sheets: when the cell would drop under 88 wide the grid
    becomes two columns (§2.2 item 6). The container query reads the GRID's
    own width, so it holds wherever the grid lands (form column, sheet). */
-@container (max-width: 279px) {
+@container (max-width: var(--mds-size-choice-grid-2col-max)) {
   .mds-choice-grid-cells {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

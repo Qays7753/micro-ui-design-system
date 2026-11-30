@@ -65,15 +65,6 @@
   padding-block: var(--mds-space-4);
 }
 
-.mds-name-field-sr {
-  /* The polite count announcement — visually hidden, readable. */
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 
 .mds-name-field-row {
   display: flex;

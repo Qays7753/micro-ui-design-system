@@ -13328,7 +13328,7 @@ function d0({
           /* @__PURE__ */ e("span", { children: s })
         ] }) : null,
         M ? /* @__PURE__ */ c("div", { className: "mds-name-field-list", id: h, role: "listbox", "aria-label": t, children: [
-          /* @__PURE__ */ e("span", { className: "mds-name-field-sr", "aria-live": "polite", children: l("sr.suggestions", { n: S.length }) }),
+          /* @__PURE__ */ e("span", { className: "mds-visually-hidden", "aria-live": "polite", children: l("sr.suggestions", { n: S.length }) }),
           S.map((B, P) => /* @__PURE__ */ e(
             Vl,
             {
@@ -13534,7 +13534,7 @@ function u0({
           children: [
             /* @__PURE__ */ e("span", { className: "mds-review-card-collapsed-label", children: t }),
             /* @__PURE__ */ e("span", { className: "mds-review-card-collapsed-result", children: i }),
-            /* @__PURE__ */ e("span", { className: "mds-review-card-sr", "aria-live": "polite", children: `${t}، ${i ?? ""}` })
+            /* @__PURE__ */ e("span", { className: "mds-visually-hidden", "aria-live": "polite", children: `${t}، ${i ?? ""}` })
           ]
         }
       ) : /* @__PURE__ */ c(O, { children: [

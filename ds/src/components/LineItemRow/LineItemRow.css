@@ -54,7 +54,7 @@
 }
 
 .mds-line-item-row-editor .mds-quantity-stepper {
-  width: 160px;
+  width: var(--mds-size-line-item-stepper);
   max-width: 100%;
   min-width: 0;
 }

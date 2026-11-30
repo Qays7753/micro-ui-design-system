@@ -277,6 +277,9 @@
   --mds-size-chip: 40px;
   --mds-size-chip-max-width: 200px;
   --mds-size-choice-cell: 72px; /* ن-ر1 (MANAGE-COMPONENTS-SPECS §8.1): the ChoiceGrid cell */
+  --mds-size-choice-grid-2col-max: 279px; /* the 2-col switch: 88×3 + the two 8 gaps − 1 (§2.2 item 6) */
+  --mds-size-line-item-stepper: 160px; /* §2.5 item 6: «المُعدِّل 160» */
+  --mds-size-review-card-1col-max: 239px; /* the single-column switch under the 2-line-label threshold (§2.9 item 6) */
   --mds-size-segmented: 48px;
   --mds-size-segment-min-width: 72px;
   --mds-size-context-bar: 56px;

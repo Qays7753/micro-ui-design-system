@@ -58,7 +58,7 @@
 
 /* 200%: a label past two lines turns the row into one full-width
    column with 8 between (§2.9 item 6). */
-@container (max-width: 239px) {
+@container (max-width: var(--mds-size-review-card-1col-max)) {
   .mds-review-card-buttons {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -116,12 +116,3 @@
   overflow-wrap: anywhere;
 }
 
-/* The polite «العنوان، النتيجة» announcement — visually hidden. */
-.mds-review-card-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
