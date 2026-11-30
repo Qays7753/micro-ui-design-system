@@ -21,8 +21,8 @@ import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, MoreIcon, NoteIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails } from '@micro/ds';
-import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter } from '@micro/ds';
+import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 import './app.css';
 
@@ -104,6 +104,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'object-sheet', name: t('title.objectSheet') },
   { id: 'google-sign-in-slot', name: t('title.googleSlot') },
   { id: 'locked-details', name: t('title.lockedDetails') },
+  { id: 'notification-center', name: t('title.notificationCenter') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -167,6 +168,71 @@ export function App() {
   // 2.1 demo sheets: every pressable in the lab opens its real sample.
   const [projectOpen, setProjectOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  // 4.32 — NotificationCenter: the REAL center replaces the 2.1أ mock.
+  // The bell's value derives from the same items (ق2: the count in the
+  // bell's name equals the dots); a press marks the item read in the
+  // lab's own state AND the component owns the visual transition. The
+  // payment line carries a real Money node — it hides with the page
+  // (§1.23-6).
+  const [notifState, setNotifState] = useState<'idle' | 'loading' | 'empty'>('idle');
+  const [notifItems, setNotifItems] = useState<readonly NotificationItem[]>([
+    {
+      value: 'quote-1',
+      label: t('notif.quoteArrived'),
+      leading: drivers[0],
+      time: t('notif.timeAgo'),
+      mode: 'today',
+      unread: true,
+    },
+    {
+      value: 'order-1203',
+      label: t('notif.orderToday'),
+      leading: parties[0],
+      time: t('notif.timeToday'),
+      mode: 'today',
+    },
+    {
+      value: 'payment-7',
+      label: (
+        <>
+          دفعة <Money value="30" /> من رنا العبادي
+        </>
+      ),
+      leading: parties[2],
+      time: t('notif.timeYesterday'),
+      mode: 'earlier',
+      unread: true,
+    },
+    {
+      value: 'quote-2',
+      label: t('sr.quoteArrived', { name: parties[3] }),
+      leading: parties[3],
+      time: t('notif.timeAgo'),
+      mode: 'today',
+    },
+    {
+      value: 'order-1198',
+      label: 'طلب 1198 جاهز للتسليم',
+      leading: parties[1],
+      time: '10:02 ص',
+      mode: 'today',
+    },
+    {
+      value: 'payment-6',
+      label: 'وصلت دفعة من أبو محمد (بقالة النور)',
+      leading: parties[1],
+      time: 'أمس 9:30 ص',
+      mode: 'earlier',
+    },
+    {
+      value: 'order-1175',
+      label: 'طلب 1175 أكد الموعد',
+      leading: parties[0],
+      time: 'أمس 1:20 م',
+      mode: 'earlier',
+    },
+  ]);
+  const notifUnread = notifItems.filter((n) => n.unread === true).length;
   const [askOpen, setAskOpen] = useState(false);
   const [askText, setAskText] = useState('');
   const [sourceOpen, setSourceOpen] = useState(false);
@@ -468,29 +534,25 @@ export function App() {
         </Sheet>
       ) : null}
       {notifOpen ? (
-        <Sheet label={t('sheet.notificationsTitle')} onDismiss={() => setNotifOpen(false)}>
-          <Surface>
-            <ObjectRow
-              leading={drivers[0]}
-              label={t('notif.quoteArrived')}
-              caption={t('notif.timeAgo')}
-              trailing={<StatusBadge tone="waiting" />}
-              onPress={() => setNotifOpen(false)}
-            />
-            <ObjectRow
-              leading={parties[0]}
-              label={t('notif.orderToday')}
-              caption={t('notif.timeToday')}
-              onPress={() => setNotifOpen(false)}
-            />
-            <ObjectRow
-              leading={parties[2]}
-              label={t('notif.paymentIn')}
-              caption={t('notif.timeYesterday')}
-              onPress={() => setNotifOpen(false)}
-            />
-          </Surface>
-        </Sheet>
+        /* 4.32 — the REAL NotificationCenter (the 2.1أ mock is gone):
+            the fixed 92% frame, the pinned groups, the dot that
+            extinguishes. A press opens the object as sheet-2 (the
+            center stays under it) and marks the item read in the lab's
+            own state so the bell's count stays true (ق2). */
+        <NotificationCenter
+          items={notifItems}
+          state={notifState}
+          onPress={(item) => {
+            setNotifItems((cur) =>
+              cur.map((n) => (n.value === item.value ? { ...n, unread: false } : n)),
+            );
+            openObjectSheet('idle');
+          }}
+          onDismiss={() => {
+            setNotifOpen(false);
+            setNotifState('idle');
+          }}
+        />
       ) : null}
       {askOpen ? (
         <Sheet label={t('sheet.askTitle')} onDismiss={() => setAskOpen(false)}>
@@ -775,7 +837,7 @@ export function App() {
               }
               trailing={
                 <>
-                  <NotificationsButton value={3} onPress={() => setNotifOpen(true)} />
+                  <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
                   <AskButton onPress={() => setAskOpen(true)} />
                 </>
               }
@@ -1689,7 +1751,7 @@ export function App() {
                 }
                 trailing={
                   <>
-                    <NotificationsButton value={3} onPress={() => setNotifOpen(true)} />
+                    <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
                     <AskButton onPress={() => setAskOpen(true)} />
                   </>
                 }
@@ -1708,7 +1770,7 @@ export function App() {
                 }
                 trailing={
                   <>
-                    <NotificationsButton onPress={() => setNotifOpen(true)} />
+                    <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
                     <AskButton selected onPress={() => setAskOpen(true)} />
                   </>
                 }
@@ -1746,11 +1808,11 @@ export function App() {
           <h2 className="lab-title">{t('lab.h.notificationsButton')}<span className="lab-tech">{t('title.notificationsButton')}</span></h2>
           <div className="lab-row">
             <span className="lab-label">{t('state.noUnread')}</span>
-            <NotificationsButton onPress={() => setNotifOpen(true)} data-ds-check="notifications-button" />
+            <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} data-ds-check="notifications-button" />
           </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.unread')}</span>
-            <NotificationsButton value={3} onPress={() => setNotifOpen(true)} />
+            <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
           </div>
         </section>
 
@@ -2747,6 +2809,35 @@ export function App() {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.compact')}</span>
             <LockedDetails size="sm" />
+          </div>
+        </section>
+
+        {/* ---- NotificationCenter (§1.23): the notifications sheet ---- */}
+        <section className="lab-section" id="notification-center">
+          <h2 className="lab-title">{t('lab.h.notificationCenter')}<span className="lab-tech">{t('title.notificationCenter')}</span></h2>
+          <p className="lab-note">{t('lab.notificationCenterHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* The bell above opens the real center (its value derives
+                from the same items — ق2). The state keys open the
+                loading skeletons and the empty sentence; a row press
+                opens the object as sheet-2 and marks it read — the dot
+                extinguishes and the bell's count drops. */}
+            <Surface>
+              <ObjectRow
+                leading={drivers[0]}
+                label={t('notif.quoteArrived')}
+                trailing={t('notif.timeAgo')}
+                onPress={() => { setNotifState('idle'); setNotifOpen(true); }}
+                data-ds-check="notification-row-opener"
+              />
+            </Surface>
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('state.loading')}</span>
+            <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => { setNotifState('loading'); setNotifOpen(true); }}>{t('state.loading')}</Button>
+            <span className="lab-label">{t('state.empty')}</span>
+            <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => { setNotifState('empty'); setNotifOpen(true); }}>{t('state.empty')}</Button>
           </div>
         </section>
 

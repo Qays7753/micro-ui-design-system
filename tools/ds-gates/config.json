@@ -152,7 +152,8 @@
     "text",
     "time",
     "types",
-    "linkable"
+    "linkable",
+    "unread"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -322,6 +323,7 @@
     "text": "ActivityLog's event line field (BATCH2-SPECS §1.18: the actor + the action — an item data field like from/to/price)",
     "time": "ActivityLog's event time («10:42 ص» — an item data field)",
     "types": "LinkedObjects' allowed-kind segments for the link sheet (ADDENDUM §3.6-2: كما يمررها التطبيق)",
-    "linkable": "LinkedObjects' candidate objects for the link sheet (the app passes them — nothing lives in the library)"
+    "linkable": "LinkedObjects' candidate objects for the link sheet (the app passes them — nothing lives in the library)",
+    "unread": "NotificationCenter's unread flag (BATCH2-SPECS §1.23: the dot at the row's end and the body-strong title; a read row carries neither) — an item data field like text/time"
   }
 }

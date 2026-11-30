@@ -101,6 +101,10 @@ export const ar = {
   'notif.timeAgo': { kind: 'help', text: 'قبل 5 دقائق' },
   'notif.timeToday': { kind: 'badge', text: '9:15 ص' },
   'notif.timeYesterday': { kind: 'help', text: 'أمس 5:10 م' },
+  // NotificationCenter (BATCH2-SPECS §1.23): the «سابقاً» group title
+  // and the empty sheet's one sentence (§1.23-8: اليوم، سابقاً).
+  'notify.earlier': { kind: 'title', text: 'سابقاً' },
+  'notify.empty': { kind: 'empty', text: 'الإشعارات تظهر هنا.' },
   'ask.placeholder': { kind: 'placeholder', text: 'اسأل Micro' },
   'ask.amountLabel': { kind: 'badge', text: 'السؤال' },
   'button.askSend': { kind: 'button', text: 'أرسل' },
@@ -468,6 +472,10 @@ export const ar = {
   'title.lockedDetails': { kind: 'title', text: 'التفاصيل المقفلة' },
   'lab.h.lockedDetails': { kind: 'title', text: 'محتوى الزائر المقفل' },
   'lab.lockedDetailsHint': { kind: 'help', text: 'أشكال ثابتة وجملة وزر دخول، أو سطر وأيقونة.' },
+  // NotificationCenter (§1.23) — the lab garden.
+  'title.notificationCenter': { kind: 'title', text: 'مركز الإشعارات' },
+  'lab.h.notificationCenter': { kind: 'title', text: 'ورقة الإشعارات' },
+  'lab.notificationCenterHint': { kind: 'help', text: 'الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.' },
   'state.compact': { kind: 'badge', text: 'مختصر' },
   'lockedDetails.sheetTitle': { kind: 'title', text: 'تفاصيل العرض' },
   'fundLab.fromFund': { kind: 'badge', text: 'من الصندوق' },
@@ -632,6 +640,7 @@ export const ar = {
   'sr.quoteArrived': { kind: 'screen-reader', text: 'وصل عرض سعر من {name}' },
   'sr.searchResults': { kind: 'screen-reader', text: '{counted}' },
   'sr.ask': { kind: 'screen-reader', text: 'Ask Micro' },
+  'sr.unread': { kind: 'screen-reader', text: 'غير مقروء' },
   'sr.close': { kind: 'screen-reader', text: 'إغلاق' },
   'sr.back': { kind: 'screen-reader', text: 'رجوع' },
   'sr.more': { kind: 'screen-reader', text: 'المزيد' },
