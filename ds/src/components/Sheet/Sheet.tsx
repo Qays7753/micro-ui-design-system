@@ -197,6 +197,7 @@ export function Sheet({
   const classes = [
     'mds-sheet',
     variant === 'form' ? 'mds-sheet--form' : '',
+    variant === 'full' ? 'mds-sheet--full' : '',
     level === 2 ? 'mds-sheet--stacked' : '',
     dragging ? 'mds-sheet--dragging' : '',
     closing ? 'mds-sheet--closing' : '',

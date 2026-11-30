@@ -50,18 +50,18 @@ SIGNAL_JS = """
   // The Micro symbol inside the Ask button is the frozen brand logo (its
   // module palette IS the identity — AGENTS: logo files are never edited);
   // the addendum counts it as ONE screen use (م19) and exempts it from
-  // م17/م18/م20 — it is a logo, not a UI signal drawing.
-  const isBrandSymbol = (el) => !!el.closest('.mds-ask-button');
+  // م17/م18/م20 — it is a logo, not a UI signal drawing. The GuestShell's
+  // bar mark (4.33) is the SAME frozen logo — the exemption covers the
+  // logo wherever the library renders it, scoped to the marks' own
+  // classes (union: my ask-button scope + origin's guest-mark scope).
+  const isBrandSymbol = (el) => !!el.closest('.mds-ask-button, .mds-guest-mark');
   // The batch-2 charts (8.x) are DATA drawings: their svg paths carry
-  // the §8.0 chart palette (chart-series/highlight/scrub/zero-line) —
-  // data ink, not UI signals (m17/m18/m20 speak of UI signal glyphs).
+  // the §8.0 chart palette — data ink, not UI signals.
   // NARROWED per the owner (2026-11-29): the exemption matches ONLY the
   // five data-drawing roots by their literal class, and ONLY inside an
-  // svg (path/circle/rect/line/polygon/polyline/g) — every OTHER svg
-  // (SparklineSvg, future icons, app svgs) stays BANNED. The narrowing
-  // is proven by a bad fixture in tools/ds-gates/fixtures/ (see
-  // ds-signal-fixture-* tests): a non-chart svg with a signal fill
-  // still fails m18/m20. Recorded in REPORT-B under «للوكيل الأول».
+  // svg — every OTHER svg (SparklineSvg, future icons, app svgs) stays
+  // BANNED (proven by the bad fixture: a non-chart svg with a signal
+  // fill still fails m18/m20).
   const CHART_ROOTS = '.mds-chart-line-svg, .mds-chart-bars, .mds-chart-compare, .mds-chart-stacked, .mds-chart-ranked';
   const isChartData = (el) => {
     const tag = el.tagName.toLowerCase();

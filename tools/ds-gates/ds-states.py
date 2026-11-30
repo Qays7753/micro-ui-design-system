@@ -474,18 +474,29 @@ def run(gate: Gate, target, args):
                                 "if (el) el.setAttribute('data-ds-state-probe', String(args.i)); }"
                                 "return el ? el.disabled === true : null; }", arg)
                             if was_disabled:
+                                # The enabled twin must lose the DISABLED
+                                # CLASS too, not just the pseudo (union:
+                                # origin's measured class-stripping probe —
+                                # a bare disabled=false leaves the class
+                                # pinning the disabled style, the
+                                # amount-keypad dot lesson).
                                 page.evaluate(
                                     "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
                                     "if (!el && args.path) { el = document.querySelector(args.path);"
                                     "if (el) el.setAttribute('data-ds-state-probe', String(args.i)); }"
-                                    "if (el) el.disabled = false; }", arg)
+                                    "if (el) { el.dataset.mdsDisabledClasses ="
+                                    "(el.className.match(/\\S*--disabled/g) || []).join(' ');"
+                                    "el.className = el.className.replace(/\\S*--disabled/g, '').replace(/\\s+/g, ' ').trim();"
+                                    "el.disabled = false; } }", arg)
                                 page.wait_for_timeout(80)
                                 enabled_rest = page.evaluate(SNAPSHOT_JS, arg)
                                 page.evaluate(
                                     "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
                                     "if (!el && args.path) { el = document.querySelector(args.path);"
                                     "if (el) el.setAttribute('data-ds-state-probe', String(args.i)); }"
-                                    "if (el) el.disabled = true; }", arg)
+                                    "if (el) { if (el.dataset.mdsDisabledClasses)"
+                                    "el.className = (el.className + ' ' + el.dataset.mdsDisabledClasses).replace(/\\s+/g, ' ').trim();"
+                                    "el.disabled = true; } }", arg)
                                 page.wait_for_timeout(60)
                                 disabled_now = page.evaluate(SNAPSHOT_JS, arg)
                                 # restore the specimen's intended state (it

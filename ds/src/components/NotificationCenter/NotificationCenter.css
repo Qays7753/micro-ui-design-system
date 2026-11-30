@@ -1,0 +1,118 @@
+/*
+ * NotificationCenter.css — BATCH2-SPECS §1.23 + 23.24(5). Every value is
+ * a token reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The pinned group title (23.24(5)): canvas background FULL-BLEED over
+   the sheet body's own gutters (the negative inline margins carry it
+   past the body's padding, the matching padding brings the title back
+   to the content edge) so the surfaces scrolling under it never peek
+   at the sides; label-strong title with the group's count in
+   amount-row at the end. z-index keeps it over the later surfaces
+   (the later group's own header wins the hand-off — later DOM). */
+.mds-notification-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  margin-inline: calc(-1 * var(--mds-layout-sheet-padding));
+  padding-inline: var(--mds-layout-sheet-padding);
+  background-color: var(--mds-color-canvas);
+}
+
+/* 23.24(5): the 1px surface-edge bottom border appears ONLY while the
+   title is pinned — the passive scroll listener toggles the class. */
+.mds-notification-head--stuck {
+  border-bottom: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+.mds-notification-head-title {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-notification-head-count {
+  color: var(--mds-color-text-secondary);
+  font-variant-numeric: var(--mds-font-numeric);
+}
+
+/* The skeleton head of the loading state: the title's own bar. */
+.mds-notification-head--skeleton {
+  display: block;
+}
+
+/* The group section: the head rides directly above its surface; the
+   sheet body's own surface-to-surface rhythm separates the groups. */
+.mds-notification-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+}
+
+/* The end column carries the dot ALONE (8px) — top-aligned so its line
+   shares the title's own baseline (23.4: the title and the value on
+   one baseline; the row's own centering would drop the dot below the
+   title line against the two-line text column). */
+.mds-notification-center .mds-object-row-end {
+  align-self: flex-start;
+}
+
+/* The unread dot (§1.23-2, 23.24(2)): size.dot-unread in brand-anchor
+   with its dot-unread-ring ring of the surface it sits on, riding the
+   row's end column first line. It extinguishes with motion.quick (the
+   opacity exit; reduced motion drops it at once — the component skips
+   the fade and the element leaves). */
+.mds-notification-dot {
+  display: inline-block;
+  inline-size: var(--mds-size-dot-unread);
+  block-size: var(--mds-size-dot-unread);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-anchor);
+  box-shadow: 0 0 0 var(--mds-size-dot-unread-ring) var(--mds-color-surface);
+  transition: opacity var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+}
+
+.mds-notification-dot--out {
+  opacity: 0;
+}
+
+/* The READ row's title drops to the body WEIGHT (§1.23-2): the weight
+   is the whole difference — the family and the size are already the
+   body's own, and the LINE stays the row's 24 (the body quartet's own
+   26 line belongs to running paragraphs, not to the row's two-line
+   rhythm — keeping it would grow the row to 74). Scoped to the
+   composed row's title only. */
+.mds-notification-row--read .mds-object-row-title {
+  font-weight: var(--mds-type-body-weight);
+}
+
+/* The loading state's skeleton rows: the mark, the two text lines and
+   the end bar — the content's own shapes at the row's own rhythm. */
+.mds-notification-skel-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-gap);
+  min-height: var(--mds-size-row-with-mark);
+}
+
+.mds-notification-skel-lines {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+}
+
+.mds-notification-skel-time {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-notification-dot {
+    transition: none;
+  }
+}
