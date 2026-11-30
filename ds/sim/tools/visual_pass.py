@@ -162,7 +162,13 @@ def walk(w: Walker):
     time.sleep(0.4)
     if w.scale == 200:
         # The REAL app path: the panel's «خط 200%» toggle (state-driven,
-        # persists in localStorage — a one-off style write gets wiped).
+        # persists in localStorage) — واللوحة تُفتح من شارة النسخة أسفل
+        # شاشة الأدوار فقط (م4): إعادة تحميل → شاشة الأدوار → ضغطة مطوّلة
+        # على الشارة → التبديل → إغلاق → دخول المالك بخط 200%.
+        page.reload(wait_until="networkidle")
+        page.wait_for_selector("[data-sim-role-screen]", timeout=15000)
+        page.wait_for_selector("[data-sim-splash]", state="detached", timeout=15000)
+        time.sleep(0.3)
         page.locator("[data-sim-version]").first.click(delay=700)
         page.wait_for_selector('.mds-sheet label.mds-toggle:has-text("خط 200%")', timeout=6000)
         page.locator('.mds-sheet label.mds-toggle:has-text("خط 200%")').first.tap()
@@ -170,8 +176,12 @@ def walk(w: Walker):
         y = page.evaluate(
             "(() => { const p = document.querySelector('.mds-sheet-panel'); return Math.max(12, Math.round(p.getBoundingClientRect().top) - 40); })()"
         )
-        page.touchscreen.tap(195, y)
+        vw = page.evaluate("() => document.documentElement.clientWidth")
+        page.touchscreen.tap(vw / 2, y)
         time.sleep(0.6)
+        page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+        page.wait_for_selector('[data-sim-screen-body="today"]', timeout=8000)
+        time.sleep(0.4)
     w.shot("owner-today", bottom=True)
     w.tap('.mds-tab-bar button:has-text("المالية")')
     w.shot("owner-finance", bottom=True)
@@ -189,7 +199,9 @@ def walk(w: Walker):
     w.shot("owner-market", bottom=True)
     # Sheets: the movement form and the project switcher.
     w.tap('.mds-tab-bar button:has-text("المالية")')
-    w.tap('button:has-text("سجّل حركة")')
+    # بند 4 (قرار المالك): لا زر «سجّل حركة» في الترويسة — ورقة الحركة تُفتح
+    # من الزر السريع الأول (QuickActions الحقيقية MB5).
+    w.tap('.mds-quick-actions-chip >> nth=0')
     time.sleep(0.4)
     w.shot("owner-sheet-movement")
     w.tap('.mds-sheet-close button')
@@ -281,6 +293,10 @@ def montage(outdir, engine, scale, cells, out_name, cols=4, cw=250, ch=540):
 def main():
     engine = sys.argv[1]
     outdir = sys.argv[2]
+    # العرض الافتراضي 390 (المرجع) — و360/320 لجولة التحقق (أمر المالك):
+    # uv run python visual_pass.py <engine> <outdir> [width] [height]
+    width = int(sys.argv[3]) if len(sys.argv) > 3 else VIEW["width"]
+    height = int(sys.argv[4]) if len(sys.argv) > 4 else VIEW["height"]
     pathlib.Path(outdir).mkdir(parents=True, exist_ok=True)
     if engine == "webkit":
         apply_webkit_env()
@@ -289,7 +305,7 @@ def main():
     with sync_playwright() as pw:
         bt = pw.chromium if engine == "chromium" else pw.webkit
         browser = bt.launch(**({"args": ["--force-device-scale-factor=3"]} if engine == "chromium" else {}))
-        ctx = browser.new_context(viewport=VIEW, has_touch=True, is_mobile=True,
+        ctx = browser.new_context(viewport={"width": width, "height": height}, has_touch=True, is_mobile=True,
                                   device_scale_factor=3, locale="ar")
         page = ctx.new_page()
         errors = []
