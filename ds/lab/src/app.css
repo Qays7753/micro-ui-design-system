@@ -623,3 +623,31 @@
   line-height: var(--mds-type-caption-line);
   color: var(--mds-color-text-secondary);
 }
+
+/* The MA3.7 order-rows badge garden: three plain rows — the neutral
+   «مجدول» calendar in every row, «متأخر» waiting between them. */
+.lab-badge-garden {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  width: 100%;
+}
+
+.lab-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  padding-inline: var(--mds-layout-surface-padding-phone);
+  min-height: var(--mds-size-row-plain);
+  border-radius: var(--mds-radius-md);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+.lab-badge-name {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+  color: var(--mds-color-text-primary);
+}

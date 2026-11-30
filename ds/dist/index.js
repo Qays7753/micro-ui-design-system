@@ -1311,6 +1311,8 @@ const sn = {
   "title.notificationCenter": { kind: "title", text: "مركز الإشعارات" },
   "lab.h.notificationCenter": { kind: "title", text: "ورقة الإشعارات" },
   "lab.notificationCenterHint": { kind: "help", text: "الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة." },
+  // MANAGE §3.7 (MA3.7) — the order-row badges' lab garden.
+  "lab.orderRows": { kind: "badge", text: "صفوف الطلبات" },
   // MANAGE §3.6 (MA3.6) — the alert cards' lab garden: the reminder line's
   // fixed words (the template r.prompt carries Money nodes inside, so the
   // lab composes the prefix/suffix around them — the words themselves are
@@ -6575,15 +6577,16 @@ const Vo = [
 function pr({
   tone: e,
   label: n,
-  className: a,
-  id: i,
-  style: r,
-  ref: s,
-  ...o
+  icon: a,
+  className: i,
+  id: r,
+  style: s,
+  ref: o,
+  ...d
 }) {
-  const d = e === "neutral" ? null : ur[e], l = ["mds-status-badge", `mds-status-badge--${e}`, a].filter(Boolean).join(" ");
-  return /* @__PURE__ */ t("span", { ref: s, id: i, style: r, className: l, ...o, children: /* @__PURE__ */ h("span", { className: "mds-status-badge-content", children: [
-    d ? /* @__PURE__ */ t(d, { size: 14 }) : null,
+  const l = e === "neutral" ? null : ur[e], m = a !== void 0 ? a : l ? /* @__PURE__ */ t(l, { size: 14 }) : null, p = ["mds-status-badge", `mds-status-badge--${e}`, i].filter(Boolean).join(" ");
+  return /* @__PURE__ */ t("span", { ref: o, id: r, style: s, className: p, ...d, children: /* @__PURE__ */ h("span", { className: "mds-status-badge-content", children: [
+    m,
     /* @__PURE__ */ t("span", { className: "mds-status-badge-label", children: n ?? c(hr[e]) })
   ] }, e) });
 }
@@ -6593,7 +6596,8 @@ const Io = [
   "done",
   "waiting",
   "problem",
-  "longLabel"
+  "longLabel",
+  "neutralIcon"
 ], fr = 5 * 1024 * 1024, gr = "image/jpeg,image/png,image/webp", br = ["image/jpeg", "image/png", "image/webp"], kr = {
   "photo.tooBig": "photo.tooBig",
   "photo.badType": "photo.badType",
@@ -7894,7 +7898,7 @@ function zr({
 }) {
   const p = Or[e];
   let u = i;
-  i && i.length > 2 && (process.env.NODE_ENV !== "production" && console.warn("InlineBanner: at most two actions render (MANAGE §3.6 ن-خ22) — the rest are cut."), u = i.slice(0, 2));
+  i && i.length > 2 && (process.env.NODE_ENV !== "production" && console.warn("InlineBanner: at most two actions render (MANAGE 3.6) — the rest are cut."), u = i.slice(0, 2));
   const f = [
     "mds-inline-banner",
     `mds-inline-banner--${e}`,

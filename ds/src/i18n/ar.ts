@@ -804,6 +804,8 @@ export const ar = {
   'title.notificationCenter': { kind: 'title', text: 'مركز الإشعارات' },
   'lab.h.notificationCenter': { kind: 'title', text: 'ورقة الإشعارات' },
   'lab.notificationCenterHint': { kind: 'help', text: 'الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.' },
+  // MANAGE §3.7 (MA3.7) — the order-row badges' lab garden.
+  'lab.orderRows': { kind: 'badge', text: 'صفوف الطلبات' },
   // MANAGE §3.6 (MA3.6) — the alert cards' lab garden: the reminder line's
   // fixed words (the template r.prompt carries Money nodes inside, so the
   // lab composes the prefix/suffix around them — the words themselves are

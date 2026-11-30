@@ -2740,6 +2740,10 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.";
     };
+    readonly 'lab.orderRows': {
+        readonly kind: "badge";
+        readonly text: "صفوف الطلبات";
+    };
     readonly 'lab.alertCards': {
         readonly kind: "badge";
         readonly text: "بطاقات مانج";

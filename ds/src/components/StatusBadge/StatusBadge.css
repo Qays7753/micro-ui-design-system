@@ -79,3 +79,12 @@
   background-color: var(--mds-color-status-neutral-bg);
   color: var(--mds-color-status-neutral-fg);
 }
+
+/* MANAGE §3.7 (ن-خ23): a passed icon rides in the tone's own slot — the
+   badge's box enforces the 14 icon size whatever icon arrives (the tone
+   icons carry it already; a passed node takes it from here). */
+.mds-status-badge svg {
+  width: var(--mds-size-icon-14);
+  height: var(--mds-size-icon-14);
+  flex: 0 0 auto;
+}
