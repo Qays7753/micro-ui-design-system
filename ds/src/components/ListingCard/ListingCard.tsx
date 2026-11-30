@@ -17,7 +17,7 @@
 import { t, getMoneyTexts } from '../../i18n/ar';
 import { formatMoney } from '../../lib/format-money';
 import { usePress } from '../../lib/use-press';
-import { CameraIcon } from '../../icons/CameraIcon';
+import { CameraIcon } from '../../icons';
 import { EntityMark } from '../EntityMark/index';
 import { Skeleton } from '../Skeleton/index';
 import { StatusBadge } from '../StatusBadge/index';
