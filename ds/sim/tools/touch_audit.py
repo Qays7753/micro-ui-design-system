@@ -363,7 +363,10 @@ def main():
 
             a.tap('.mds-context-bar [aria-label*="اسأل Micro"]', "زر Ask")
             s = a.wait_sheet()
-            a.record("اليوم", "زر Ask", f"ورقة «{s['label'] if s else '—'}» + علامة AskPanel", s and a.has("يُركَّب لاحقًا: AskPanel"))
+            # AskPanel صار حقيقيًا (المجموعة د): اللوحة الحقيقية بحقل السؤال
+            # (textarea) داخل الورقة — لا علامة «يُركَّب لاحقًا».
+            panel = a.count(".mds-ask-panel textarea")
+            a.record("اليوم", "زر Ask", f"ورقة «{s['label'] if s else '—'}» + AskPanel الحقيقي بحقل سؤال ({panel})", bool(s and s["label"] == "Ask Micro" and panel >= 1))
             a.close_by_scrim("إغلاق Ask")
 
             # SimBar: the tasks button opens the tasks sheet (no current task
@@ -422,13 +425,15 @@ def main():
             # «مشروعي الآن» (أ8/4.13): البلاطات لم تبقَ في الشاشة — الأزرار
             # السريعة تفتح أوراق الحركة، وقسم «رصيدك» بصفّي الصندوقين (أ4:
             # «نقد» و«حساب» لا ثلاثة)، والتنقّل للشاشات عبر التبويبات فوق.
-            a.tap('.sim-quick__key >> nth=0', "الزر السريع الأول")
+            # QuickActions الحقيقية (MB5): رقاقات mds-quick-actions-chip.
+            a.tap('.mds-quick-actions-chip >> nth=0', "الزر السريع الأول")
             s = a.wait_sheet()
             a.record("مشروعي الآن", "الزر السريع", f"ورقة الحركة «{s['label'] if s else '—'}»", s is not None)
             a.close_by_scrim("إغلاق ورقة الزر السريع")
-            funds_now = page.locator('.mds-section:has-text("رصيدك") .mds-object-row').count()
+            # FundCard الحقيقية (MB5): الصفوف بطاقات mds-fund-card.
+            funds_now = page.locator('.mds-section:has-text("رصيدك") .mds-fund-card').count()
             a.record("مشروعي الآن", "قسم «رصيدك»", f"صفّا الصندوقين ({funds_now})", funds_now == 2)
-            a.tap('.mds-section:has-text("رصيدك") .mds-object-row >> nth=0', "صف الصندوق الأول")
+            a.tap('.mds-section:has-text("رصيدك") .mds-fund-card >> nth=0', "صف الصندوق الأول")
             s = a.wait_sheet()
             a.record("مشروعي الآن", "صف الصندوق", f"ورقة الكائن «{s['label'] if s else '—'}»", s is not None)
             a.close_by_scrim("إغلاق ورقة الصندوق")
@@ -443,7 +448,7 @@ def main():
             a.tap('.mds-tab-bar button:has-text("المالية")', "تبويب المالية")
             no_op_btn = page.locator('button:has-text("سجّل حركة")').count()
             a.record("المالية", "لا زر «سجّل حركة» في الترويسة (بند 4)", f"أزرار العملية في المالية ({no_op_btn})", no_op_btn == 0)
-            a.tap('.sim-quick__key >> nth=0', "الزر السريع الأول (المالية)")
+            a.tap('.mds-quick-actions-chip >> nth=0', "الزر السريع الأول (المالية)")
             s = a.wait_sheet()
             a.record("المالية", "الزر السريع ← ورقة الحركة", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "سجّل حركة")
             a.shot("owner-movement-form")
@@ -464,7 +469,8 @@ def main():
             a.tap('.mds-section:has-text("الحركات") .mds-section-see-all', "«الكل» في «الحركات» (مجددًا)")
             a.fill('input[type="search"]', "دفعة")
             time.sleep(0.3)
-            rows_q = a.count(".sim-later-inline[data-sim-later]")
+            # MovementRow/TransferRow الحقيقية (MB5): كل صف يحمل mds-object-row.
+            rows_q = a.count(".sim-rows .mds-object-row")
             a.record("الحركات", "البحث «دفعة»", f"الصفوف بعد البحث {rows_q}", rows_q > 0)
             a.fill('input[type="search"]', "")
             a.tap('.mds-filter-chips button:has-text("داخل"), button:has-text("داخل")', "رقاقة «داخل»")
@@ -501,9 +507,12 @@ def main():
                 a.body() == "orders" and lst >= 1,
             )
             a.tap('button:has-text("السجل")', "شريحة فلتر «السجل»")
-            a.record("الطلبات", "شريحة «السجل»", f"سطر السجل ظهر ({a.has('«السجل»: ط')})", a.has("«السجل»: ط"))
+            # «السجل» صار Disclosure حقيقيًا بصفوف OrderRow المكتملة والملغاة
+            # — لا سطر نصي ««السجل»: ط…» القديم.
+            log_rows = a.count('.sim-view-layer[data-sim-orders-view="list"]:not(.sim-view-layer--leaving) .sim-rows .mds-order-row')
+            a.record("الطلبات", "شريحة «السجل»", f"صفوف السجل الحقيقية ظهرت ({log_rows})", log_rows > 0)
             a.tap('button:has-text("الكل")', "شريحة «الكل»")
-            a.tap(".sim-rows .mds-object-row >> nth=0", "صف طلب «الجارية»")
+            a.tap(".sim-rows .mds-order-row >> nth=0", "صف طلب «الجارية»")
             s = a.wait_sheet()
             a.record("الطلبات", "صف طلب «الجارية»", f"ورقة الكائن «{s['label'] if s else '—'}»", s and "طلب" in (s["label"] or ""))
             a.close_by_scrim("إغلاق ورقة الطلب")
@@ -519,10 +528,10 @@ def main():
             a.tap('.mds-tab-bar button:has-text("السوق")', "تبويب السوق")
             a.fill('input[type="search"]', "طحين")
             time.sleep(0.4)
-            cells = a.count(".sim-market-cell")
+            cells = a.count(".sim-market-grid .mds-listing-card")
             a.record("السوق", "البحث «طحين»", f"{cells} بطاقات بعد البحث", 0 < cells < 5)
             a.fill('input[type="search"]', "")
-            a.tap('.sim-market-cell >> nth=0', "بطاقة العرض الأولى")
+            a.tap('.sim-market-grid .mds-listing-card >> nth=0', "بطاقة العرض الأولى")
             s = a.wait_sheet()
             a.record("السوق", "بطاقة العرض", f"ورقة التفاصيل «{s['label'] if s else '—'}»", s is not None)
             a.shot("owner-listing-sheet")
@@ -637,21 +646,24 @@ def main():
             time.sleep(0.4)
             no_chrome = page.evaluate("(() => ({ ctx: !!document.querySelector('.mds-context-bar'), tabs: !!document.querySelector('.mds-tab-bar') }))()")
             a.record("سوق الزائر", "البنية قبل الدخول", f"لا ContextBar ولا TabBar ({no_chrome})", not no_chrome["ctx"] and not no_chrome["tabs"])
-            cells = a.count(".sim-market-cell")
+            cells = a.count(".sim-market-grid .mds-listing-card")
             a.record("سوق الزائر", "شبكة العروض", f"{cells} بطاقات مقفلة السعر", cells == 5)
-            locked = a.has("السعر مقفل")
-            a.record("سوق الزائر", "السعر مقفل", f"ملاحظة LockedDetails ظاهرة ({locked})", locked)
+            # ق3 في ListingCard الحقيقية: الزائر يرى «••••» بلا رقم، والقفل
+            # يحمل aria «السعر يظهر بعد تسجيل الدخول» — LockedDetails هنا
+            # داخل البطاقة بصيغة الأربع نقاط لا شكل السعر.
+            locks = page.evaluate("(() => [...document.querySelectorAll('.sim-market-grid .mds-listing-card')].filter((c) => c.textContent.includes('••••')).length)()")
+            a.record("سوق الزائر", "قفل السعر", f"كل بطاقة تُظهر •••• بلا رقم ({locks})", locks == 5)
             # THE DEAD BUTTON CHECK: «دخول تجريبي» must exist and flip the state.
             btn = page.locator('button:has-text("دخول تجريبي")')
             btn_count = btn.count()
             if btn_count:
                 btn.first.tap()
                 time.sleep(0.5)
-                buyer = a.has("دخلت كمشترٍ مسجّل") or not a.has("السعر مقفل")
+                buyer = a.has("دخلت كمشترٍ مسجّل") or page.evaluate("(() => [...document.querySelectorAll('.sim-market-grid .mds-listing-card')].filter((c) => c.textContent.includes('••••')).length)()") == 0
                 a.record("سوق الزائر", "«دخول تجريبي»", f"قلب السوق إلى مشترٍ ({buyer})", buyer)
             else:
                 a.record("سوق الزائر", "«دخول تجريبي»", "الزر غير موجود — مسار الزائر ميت", False)
-            a.tap(".sim-market-cell >> nth=0", "بطاقة عرض (كزائر)")
+            a.tap(".sim-market-grid .mds-listing-card >> nth=0", "بطاقة عرض (كزائر)")
             s = a.wait_sheet()
             a.record("سوق الزائر", "بطاقة العرض", f"ورقة التفاصيل تفتح ({s['label'] if s else '—'})", s is not None)
             a.close_by_scrim("إغلاق")

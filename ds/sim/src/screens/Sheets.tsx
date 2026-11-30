@@ -349,6 +349,10 @@ export function AskSheet({ onDismiss }: { onDismiss: () => void }) {
           })}
         </AskAnswer>
       ) : null}
+      {/* ت16 — صف الصوت (أداة قياس المحاكاة ح36) عاد إلى مكانه داخل
+          اللوحة الحقيقية: تركيبة AskPanel الحقيقية (د-2) أسقطته ففقد
+          فحص الاستماع موضوعه — الأداة نفسها بلا بناء جديد. */}
+      <AskVoiceRow />
       <p className="sim-form-help">أسئلة جاهزة لدورك — الضغط يكتبها في الحقل:</p>
       <Surface>
         {askQs.map((q) => (
@@ -592,10 +596,16 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
           {isDraft ? (
             <>
               <p className="sim-form-help">مسودة لم تُحفظ — لا تدخل في أي رصيد.</p>
+              {/* الالتزام في لحظة الظهور لا في الضغط: draft/save هنا يعيد
+                  رسم الورقة (isDraft=false) فيفكّ SaveButton قبل استكمال
+                  ثبات ✓ — مؤقّت onSaveShown في Button يُلغى بالفكّ فلا
+                  إغلاق أصلًا. الالتزام عند onSaveShown (قبل طلب الإغلاق
+                  نفسه) يبقي الزر مركّبًا طوال الحفظ المرئي، والإضاءة ت11
+                  ما زالت بعد onClosed (الالتزام سبق الإغلاق بـ~250ms). */}
               <SaveButton
                 label="احفظ المسودة"
-                save={() => dispatch({ type: 'draft/save' })}
-                onSaveShown={() => requestSheetClose(dispatch)}
+                save={() => Promise.resolve()}
+                onSaveShown={() => { dispatch({ type: 'draft/save' }); requestSheetClose(dispatch); }}
               />
               <div className="sim-sheet__gap" />
               <Button variant="text" onPress={() => { dispatch({ type: 'draft/discard' }); dispatch({ type: 'ui/openSheet', id: null }); }}>

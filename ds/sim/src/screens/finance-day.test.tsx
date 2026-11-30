@@ -183,6 +183,10 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     await ownerFinance();
     await press(screen.getByText(/مسودة · طباعة/));
     await press(screen.getByText('احفظ المسودة'));
+    // الالتزام في لحظة الظهور (onSaveShown بعد ثبات ✓ 500) — لا في الضغط:
+    // إعادة رسم الورقة عند الضغط تفكّ SaveButton فيلغي مؤقّت الظهور فلا
+    // إغلاق أصلًا (جولة التحقق 0.3.17). الجولة الحقيقية تنتظر الإغلاق.
+    await act(async () => { await new Promise((r) => setTimeout(r, 800)); });
     // رصيد النقد بعد الخصم: 271.250 - 7 = 264.250 في FundCard الحقيقية
     const cashCard = [...document.querySelectorAll('.mds-fund-card')]
       .find((el) => el.textContent?.includes('نقد'));

@@ -243,7 +243,16 @@ export function SymbolArrival({ kind, host = 'ask', getTargetRect, onArrivalEnd 
     ...(androidEnter ? { 'data-sim-arrival-android': '' } : {}),
   };
   return (
-    <div ref={layerRef} className="sim-arrival" {...dataAttrs} aria-hidden="true">
+    <div
+      ref={layerRef}
+      className="sim-arrival"
+      {...dataAttrs}
+      /* الخفيف وتقليل الحركة: الطبقة كلها تلاشٍ xs (استُعيد من M12 —
+         تركيبة الملحق 1.1 أسقطت النمط السطري فصارت الطبقة تختفي قافزة
+         بلا تلاشٍ عند 140). */
+      style={calm ? { animation: 'ds-arrival-fade 120ms ease both' } : undefined}
+      aria-hidden="true"
+    >
       {/* الخلفية عنصر مستقل تحت الشعار: تلاشيها وحده لا يلمس الشعار. */}
       <div
         className="sim-arrival__bg"

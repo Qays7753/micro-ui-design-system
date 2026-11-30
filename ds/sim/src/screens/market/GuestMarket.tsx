@@ -20,7 +20,7 @@ export function GuestMarket() {
         (بلا سكربت Google في المحاكاة فتبقى سكيلتون — زر الدخول التجريبي
         من المحاكاة يركب تحتها حتى يجيء الدخول الحقيقي)، والمحتوى يتمرر
         داخله — بلا TabBar ولا AskButton قبل الدخول. */
-    <GuestShell className="sim-screen sim-screen--guest">
+    <GuestShell className="sim-screen sim-screen--guest" data-sim-screen-body="market">
       {!buyer ? (
         <div className="sim-guest-login">
           <Button variant="secondary" onPress={() => dispatch({ type: 'role/guestLogin' })}>

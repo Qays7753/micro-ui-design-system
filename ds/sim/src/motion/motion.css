@@ -647,6 +647,18 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   }
 }
 
+/* الإطار المفقود لقاعدة الخفيف (سطر «الخفيف: كلها معًا») — بلا انزياح:
+   تلاشٍ فقط 0→1، والمدة sm 200 والتأخير 0 من القاعدة نفسها (جولة
+   التحقق 0.3.17: القاعدة كانت تشير لإطارات غير موجودة فلا حركة أصلًا). */
+@keyframes sim-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 [data-ds-motion-tier] [data-sim-stagger-root='true'] > * {
   animation: ds-stagger-in calc(var(--ds-motion-stagger-duration) * var(--ds-motion-scale))
     var(--ds-motion-ease-micro);
