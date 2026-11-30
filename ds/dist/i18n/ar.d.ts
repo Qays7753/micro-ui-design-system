@@ -2740,6 +2740,18 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.";
     };
+    readonly 'lab.fullSheetOverlay': {
+        readonly kind: "badge";
+        readonly text: "بملء الشاشة";
+    };
+    readonly 'lab.fullSheetAnatomy': {
+        readonly kind: "badge";
+        readonly text: "تشريح الرأس";
+    };
+    readonly 'lab.fullSheetHint': {
+        readonly kind: "help";
+        readonly text: "«رجوع» أول زر في الرأس، والشاشة كلها للورقة.";
+    };
     readonly 'lab.sheetNarrow': {
         readonly kind: "badge";
         readonly text: "ورقة ضيقة";

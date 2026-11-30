@@ -131,6 +131,22 @@ export function App() {
   const [tab, setTab] = useState(2);
   const [tabDemo, setTabDemo] = useState(0);
   const [sheetOpen, setSheetOpen] = useState(false);
+  // MA3.5 (MANAGE §3.5): the manage form sheet at FULL size — opened by the
+  // press in the sheet section it owns the whole window (everything else
+  // goes inert, focus lands on the title, «رجوع» closes), and the stage
+  // specimen presents the same anatomy inline for measurement. The save
+  // rides the ActionBar's own loading cycle (a real pending phase — the
+  // response closes the sheet).
+  const [fullSheetOpen, setFullSheetOpen] = useState(false);
+  const [fullSheetStageKey, setFullSheetStageKey] = useState(0);
+  const [fullSheetSaving, setFullSheetSaving] = useState(false);
+  const saveFullSheet = () => {
+    setFullSheetSaving(true);
+    window.setTimeout(() => {
+      setFullSheetSaving(false);
+      setFullSheetOpen(false);
+    }, 600);
+  };
   // ت11 + ت12 demo (compose): the movement sheet's save runs a REAL pending
   // phase — the button's spinner and «يُرسل…» wait out motion.pending-delay
   // (nothing flashes for the first 300ms), the response lands at 600ms, the
@@ -677,6 +693,25 @@ export function App() {
             loading={saving}
             leading
           />
+        </Sheet>
+      ) : null}
+      {fullSheetOpen ? (
+        /* MA3.5 (MANAGE §3.5): the manage form sheet at FULL size — the
+           real fixed overlay: 100% of the window, everything outside inert
+           (ق2), focus on the title, «رجوع» first in the context-bar header
+           (ق3), fields directly on the surface (ت7), and ONE ActionBar as
+           the body's direct child — reserved at the bottom (ح12 rides the
+           bar's own viewport pin). The save is a real pending phase. */
+        <Sheet size="full" label={t('op.expense')} onDismiss={() => setFullSheetOpen(false)}>
+          <AmountField label={t('f.amount')} />
+          <TextField label={t('f.note')} />
+          <DateQuickChips
+            label={t('field.saleDate')}
+            items={quickDates}
+            value={movementSheetDate}
+            onChange={setMovementSheetDate}
+          />
+          <ActionBar label={t('a.save')} onPress={saveFullSheet} loading={fullSheetSaving} leading />
         </Sheet>
       ) : null}
       {toastText ? <Toast label={toastText} onDismiss={() => setToastText(null)} /> : null}
@@ -1590,6 +1625,43 @@ export function App() {
                     trailing={t('row.sampleTime')}
                   />
                 </Surface>
+              </Sheet>
+            </div>
+          </div>
+          {/* MA3.5 (MANAGE §3.5): the fullscreen manage form — the REAL
+              overlay, opened by the press: 100% of the window, «رجوع»
+              first in the context-bar header, everything else inert,
+              focus on the title, the ActionBar direct child reserved at
+              the bottom, and a REAL save pending phase that closes it. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.fullSheetOverlay')}</span>
+            <Button variant="secondary" onPress={() => setFullSheetOpen(true)} data-ds-check="full-sheet-opener">
+              {t('op.expense')}
+            </Button>
+          </div>
+          {/* The same anatomy presented INLINE for measurement (the stage
+              hosts the sheet statically: the position guard keeps the page
+              interactive — no inert outside a real fixed overlay). The
+              back button and the save REALLY work: both close/remount the
+              stage's own specimen. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.fullSheetAnatomy')}</span>
+            <div className="lab-sheet-stage lab-sheet-stage--full" data-ds-check="full-sheet-stage">
+              <Sheet
+                key={fullSheetStageKey}
+                size="full"
+                label={t('op.expense')}
+                onDismiss={() => setFullSheetStageKey(k => k + 1)}
+              >
+                <AmountField label={t('f.amount')} />
+                <TextField label={t('f.note')} />
+                <DateQuickChips
+                  label={t('field.saleDate')}
+                  items={quickDates}
+                  value={movementSheetDate}
+                  onChange={setMovementSheetDate}
+                />
+                <ActionBar label={t('a.save')} onPress={() => setFullSheetStageKey(k => k + 1)} leading />
               </Sheet>
             </div>
           </div>

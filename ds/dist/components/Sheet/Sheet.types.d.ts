@@ -24,6 +24,21 @@ export interface SheetProps extends HTMLAttributes<HTMLDivElement> {
      *  white surfaces) at a FIXED 92% height; NotificationCenter rides it
      *  (AskPanel rides `form`). Purely additive: the default is untouched. */
     variant?: 'form' | 'detail' | 'full';
+    /** MANAGE §3.5 (ن-خ20, PLAN-MANAGE MA3.5): the fullscreen form sheet —
+     *  `auto` (default) is the current behavior exactly; `full` makes the
+     *  sheet own the whole window: 100% height with `env(safe-area-inset-top)`
+     *  above its header, the top corner radius flat, NO handle and NO
+     *  drag-to-close, a context-bar header (size.context-bar) whose FIRST
+     *  button is «رجوع» (a.back, Button variant="text" with the back icon)
+     *  followed by the truncated label-strong title, the surface background
+     *  with fields directly on it (1.7 ت7), the body's direct-child ActionBar
+     *  reserved at the bottom (ح12 rides ActionBar's own viewport pin), and
+     *  everything outside the sheet inert while it is the fixed overlay that
+     *  owns the screen (ق2: the TabBar leaves the accessibility tree) — with
+     *  focus landing on the title in the first frame after the open (§3.5-4)
+     *  and returning to the opener on close. Purely additive: without it the
+     *  sheet behaves exactly as before. */
+    size?: 'auto' | 'full';
     /** An extra affordance in the sheet's HEADER, beside the close at the
      *  inline end (BATCH2-SPECS §1.14: the tier editor's delete — the
      *  title starts at the inline start, so a start-side slot would ride

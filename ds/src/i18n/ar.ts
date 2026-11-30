@@ -804,6 +804,10 @@ export const ar = {
   'title.notificationCenter': { kind: 'title', text: 'مركز الإشعارات' },
   'lab.h.notificationCenter': { kind: 'title', text: 'ورقة الإشعارات' },
   'lab.notificationCenterHint': { kind: 'help', text: 'الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.' },
+  // MANAGE §3.5 (MA3.5) — the fullscreen form sheet's lab garden.
+  'lab.fullSheetOverlay': { kind: 'badge', text: 'بملء الشاشة' },
+  'lab.fullSheetAnatomy': { kind: 'badge', text: 'تشريح الرأس' },
+  'lab.fullSheetHint': { kind: 'help', text: '«رجوع» أول زر في الرأس، والشاشة كلها للورقة.' },
   // GuestShell (§1.24) — the lab garden.
   'lab.sheetNarrow': { kind: 'badge', text: 'ورقة ضيقة' },
   'title.guestShell': { kind: 'title', text: 'هيكل الزائر' },
