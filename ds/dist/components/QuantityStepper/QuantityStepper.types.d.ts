@@ -1,13 +1,21 @@
 /**
  * QuantityStepper.types.ts — props of the quantity stepper (BATCH2-SPECS
- * §1.6, 23.18).
+ * §1.6, 23.18 + MANAGE §3.3, PLAN-MANAGE MA3).
  *
- * Integer quantities ONLY (piece counts, packages): NOT for money
- * (AmountField) and NOT for fractional quantities. A dir="ltr" group —
- * minus at the left, the number in the middle, plus at the right — because
- * the stepper reads as a number line. The long press repeats the step every
- * motion.response-max-ms (§1.6-5); the field accepts typing and an
- * out-of-range value returns to the bound on blur.
+ * Integer quantities by default (piece counts, packages): NOT for money
+ * (AmountField). A dir="ltr" group — minus at the left, the number in the
+ * middle, plus at the right — because the stepper reads as a number line.
+ * The long press repeats the step every motion.response-max-ms (§1.6-5);
+ * the field accepts typing and an out-of-range value returns to the bound
+ * on blur.
+ *
+ * MANAGE's additions (§3.3, additive): `fractional` (ن-خ17) — quantities
+ * with fractions (2.5 كغ): pressing the value opens the AmountKeypad with
+ * the decimal point (up to 3 places) instead of direct typing, the buttons
+ * step by 1 ALWAYS (2.5 + 1 = 3.5), «−» disables when (value − 1) < min,
+ * and min defaults to 1 (the manage components list 1.2); and `unit`
+ * (ن-خ18) — the unit text after the value, 4 away, body in
+ * text-secondary, inside the isolation with the number («2.5 كغ»).
  */
 import type { Ref } from 'react';
 export interface QuantityStepperProps {
@@ -25,6 +33,15 @@ export interface QuantityStepperProps {
      * DurationPicker sheet rides 15 (ADDENDUM §3.3: «بخطوة 15 دقيقة»). A
      * typed value snaps to the step grid on blur. */
     step?: number;
+    /** MANAGE §3.1 ن-خ17: fractional quantities — the value opens the
+     *  AmountKeypad (decimal point, ≤3 places) instead of typing; the
+     *  buttons step by 1 always; min defaults to 1. Without it the integer
+     *  behaviour is EXACTLY as before (criterion 3). */
+    fractional?: boolean;
+    /** MANAGE §3.3 ن-خ18: the unit after the value («كغ»), 4 away, body in
+     *  text-secondary, inside the isolation with the number («2.5 كغ»);
+     *  the value announces with it. */
+    unit?: string;
     /** Disables the whole group (23.2). */
     disabled?: boolean;
     /** React 19 ref-as-prop on the group root. */

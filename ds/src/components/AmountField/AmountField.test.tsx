@@ -1,5 +1,5 @@
-import { render } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { normalizeAmount } from '../../lib/normalize-amount';
@@ -58,5 +58,53 @@ describe('AmountField (ADDENDUM §1.3)', () => {
     // the component never reads the hidden context — the writer's digits stay
     const css = readFileSync(join(__dirname, 'AmountField.tsx'), 'utf8');
     expect(css).not.toContain('useAmountVisibility');
+  });
+});
+
+describe('AmountField MANAGE (MANAGE-COMPONENTS-SPECS §3.2, PLAN-MANAGE MA3)', () => {
+  afterEach(() => cleanup());
+
+  it('criterion 1: pasting «−5» is refused entirely — the value stays empty (ق1)', () => {
+    const onChange = vi.fn();
+    const { container } = render(<AmountField label="المبلغ" onChange={onChange} />);
+    const input = container.querySelector('input') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: '−5' } });
+    fireEvent.change(input, { target: { value: '-5' } });
+    expect(onChange).not.toHaveBeenCalled();
+    // a partial sign inside a larger entry is refused too.
+    fireEvent.change(input, { target: { value: '12-3' } });
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('criterion 2: blur renders the detailed form — «2.5» → «2.500» (ق2)', () => {
+    const { container } = render(<AmountField label="المبلغ" value="2.5" />);
+    const input = container.querySelector('input') as HTMLInputElement;
+    fireEvent.blur(input);
+    expect(input.value).toBe('2.500');
+  });
+
+  it('criterion 3: the fourth fraction digit is refused (ق3)', () => {
+    const onChange = vi.fn();
+    const { container } = render(<AmountField label="المبلغ" onChange={onChange} />);
+    const input = container.querySelector('input') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: '1.2345' } });
+    expect(onChange).toHaveBeenLastCalledWith('1.234');
+  });
+
+  it('allowZero=false refuses a zero-only entry; true accepts it (ن-خ16)', () => {
+    const onChange = vi.fn();
+    const { container } = render(<AmountField label="المبلغ" onChange={onChange} />);
+    const input = container.querySelector('input') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: '0' } });
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.change(input, { target: { value: '0.000' } });
+    expect(onChange).not.toHaveBeenCalled();
+    const { container: c2 } = render(<AmountField label="المبلغ" onChange={onChange} allowZero />);
+    const input2 = c2.querySelector('input') as HTMLInputElement;
+    fireEvent.change(input2, { target: { value: '0' } });
+    expect(onChange).toHaveBeenLastCalledWith('0');
+    // zero with a fraction is NOT zero — always accepted.
+    fireEvent.change(input, { target: { value: '0.5' } });
+    expect(onChange).toHaveBeenLastCalledWith('0.5');
   });
 });

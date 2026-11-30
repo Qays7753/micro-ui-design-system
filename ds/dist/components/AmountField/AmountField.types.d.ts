@@ -30,6 +30,11 @@ export interface AmountFieldProps {
     useSystemKeyboard?: boolean;
     /** A draft flag: the field unchanged, the badge rides the form's SaveState (§1.3-4). */
     draft?: boolean;
+    /** MANAGE §3.2 ن-خ16: false (the default) refuses a zero-only value
+     *  the same way «−» is refused — the app's error state carries the
+     *  wording («اكتب مبلغاً أكبر من صفر»); true accepts zero as a valid
+     *  entry. */
+    allowZero?: boolean;
     /** React 19 ref-as-prop on the input element. */
     ref?: Ref<HTMLInputElement>;
     /** Standard pass-throughs. */

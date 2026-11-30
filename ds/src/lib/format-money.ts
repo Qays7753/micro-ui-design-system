@@ -43,6 +43,10 @@ export interface MoneyAriaTexts {
   readonly againstYou: string;
   /** Aria phrase for hidden amounts, e.g. المبلغ مخفي */
   readonly hidden: string;
+  /** The in-flow word for the screen reader, e.g. داخل (MANAGE §3.1-3) */
+  readonly inWord: string;
+  /** The out-flow word for the screen reader, e.g. خارج (MANAGE §3.1-3) */
+  readonly outWord: string;
   /** Aria phrase for missing values, e.g. القيمة غير متوفرة */
   readonly missing: string;
   /** Four U+2022 bullets for hidden display (BRIEF 23.22) */
@@ -63,6 +67,11 @@ export interface MoneyFormatOptions {
   readonly debt?: DebtSide;
   /** Hidden amounts: bullets + unit, no sign, no fils (BRIEF 23.22). */
   readonly hidden?: boolean;
+  /** MANAGE's two money modes (PLAN-MANAGE MA3, spec §3.1 ن-خ12):
+   *  `compact` is the brief's own behaviour and the default — fils shown
+   *  only when non-zero; `detailed` shows 3 decimals ALWAYS («1,250.000»).
+   *  The unit stays OUT of the assembled number (Money draws it). */
+  readonly mode?: 'compact' | 'detailed';
   /** Required for display and aria strings. */
   readonly texts: MoneyAriaTexts;
 }
@@ -112,13 +121,17 @@ function groupInteger(digits: string): string {
 }
 
 /** Format the magnitude in fils into [intGrouped, fracWithDot]. */
-function formatMagnitude(fils: bigint): { int: string; frac: string } {
+function formatMagnitude(fils: bigint, mode: 'compact' | 'detailed' = 'compact'): { int: string; frac: string } {
   const base = 10n ** BigInt(FRACTION_DIGITS);
   const intFils = fils / base;
   const fracFils = fils % base;
   return {
     int: groupInteger(intFils.toString()),
-    frac: fracFils === 0n ? '' : `.${fracFils.toString().padStart(FRACTION_DIGITS, '0')}`,
+    // detailed: 3 decimals ALWAYS («1,250.000» — spec §3.1 ن-خ12);
+    // compact (default): only when non-zero (the brief's own rule).
+    frac: mode === 'detailed' || fracFils !== 0n
+      ? `.${fracFils.toString().padStart(FRACTION_DIGITS, '0')}`
+      : '',
   };
 }
 
@@ -181,7 +194,7 @@ export function formatMoney(input: MoneyInput, opts: MoneyFormatOptions): MoneyR
   }
 
   const { negative, fils } = parseFils(input);
-  const magnitude = formatMagnitude(fils);
+  const magnitude = formatMagnitude(fils, opts.mode);
   const debtWord =
     opts.debt === 'forYou' ? texts.forYou : opts.debt === 'againstYou' ? texts.againstYou : '';
   const sign: '' | '+' | '−' = debtWord
@@ -204,6 +217,13 @@ export function formatMoney(input: MoneyInput, opts: MoneyFormatOptions): MoneyR
   let aria: string;
   if (debtWord) {
     aria = `${debtWord} ${amountWords(fils, texts)}`;
+  } else if (opts.flow === 'in') {
+    // MANAGE §3.1-3: the in-flow announces its word — «داخل 35 دينار».
+    aria = `${texts.inWord} ${amountWords(fils, texts)}`;
+  } else if (opts.flow === 'out') {
+    // MANAGE §3.1-3: «خارج 35 دينار» — the flow word carries the
+    // direction; «سالب» belongs to the value's OWN negative sign only.
+    aria = `${texts.outWord} ${amountWords(fils, texts)}`;
   } else if (sign === MINUS) {
     aria = `${texts.minus} ${amountWords(fils, texts)}`;
   } else {

@@ -73,7 +73,8 @@ export const tokens = {
     "hero-sparkline": "brand-signal",
     "voice-wave": "brand-signal",
     "placeholder": "text-secondary",
-    "theme-color": "canvas"
+    "theme-color": "canvas",
+    "money-in": "status-done-fg"
   },
   "font": {
     "display": "'Rubik', 'IBM Plex Sans Arabic', sans-serif",
@@ -530,6 +531,12 @@ export const tokens = {
     },
     "hold-confirm": {
       "ms": 600
+    },
+    "save-hold": {
+      "ms": 200
+    },
+    "save-hold-reduced": {
+      "ms": 500
     }
   },
   "breakpoint": {

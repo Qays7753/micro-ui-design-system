@@ -40,6 +40,10 @@ export interface MoneyAriaTexts {
     readonly againstYou: string;
     /** Aria phrase for hidden amounts, e.g. المبلغ مخفي */
     readonly hidden: string;
+    /** The in-flow word for the screen reader, e.g. داخل (MANAGE §3.1-3) */
+    readonly inWord: string;
+    /** The out-flow word for the screen reader, e.g. خارج (MANAGE §3.1-3) */
+    readonly outWord: string;
     /** Aria phrase for missing values, e.g. القيمة غير متوفرة */
     readonly missing: string;
     /** Four U+2022 bullets for hidden display (BRIEF 23.22) */
@@ -58,6 +62,11 @@ export interface MoneyFormatOptions {
     readonly debt?: DebtSide;
     /** Hidden amounts: bullets + unit, no sign, no fils (BRIEF 23.22). */
     readonly hidden?: boolean;
+    /** MANAGE's two money modes (PLAN-MANAGE MA3, spec §3.1 ن-خ12):
+     *  `compact` is the brief's own behaviour and the default — fils shown
+     *  only when non-zero; `detailed` shows 3 decimals ALWAYS («1,250.000»).
+     *  The unit stays OUT of the assembled number (Money draws it). */
+    readonly mode?: 'compact' | 'detailed';
     /** Required for display and aria strings. */
     readonly texts: MoneyAriaTexts;
 }

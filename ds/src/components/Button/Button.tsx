@@ -19,7 +19,11 @@
  *   are immediate, only the VISUAL indicator waits).
  */
 import { usePress } from '../../lib/use-press';
+import { useEffect, useRef } from 'react';
 import { usePendingDelay } from '../../lib/use-pending-delay';
+import { SelectedIcon } from '../../icons';
+import { t } from '../../i18n/ar';
+import { tokens } from '../../tokens/tokens';
 import type { ButtonProps } from './Button.types';
 import './Button.css';
 
@@ -28,6 +32,8 @@ export function Button({
   mode = 'surface',
   size = 'md',
   loading = false,
+  saveState = 'idle',
+  onSaveShown,
   leading,
   trailing,
   onPress,
@@ -40,20 +46,45 @@ export function Button({
   children,
   ...rest
 }: ButtonProps) {
+  // MANAGE §3.4: the save lifecycle's sending rides the SAME pending
+  // delay as loading (ت11: the spinner waits; the press-disable and
+  // aria-busy are immediate) — and its early transition is the delay's
+  // own short-circuit: a saved arriving before 300 never spins.
+  const sending = saveState === 'sending';
+  const busy = loading || sending;
   const { isPressed, pressProps } = usePress({
     onPress,
     onLongPress,
-    disabled: disabled || loading,
+    disabled: disabled || busy,
   });
-  // ت11: the spinner waits for motion.pending-delay; the press-disabled and
-  // aria-busy ride the raw loading flag (semantics are immediate).
-  const showSpinner = usePendingDelay(loading);
+  const showSpinner = usePendingDelay(busy);
+  const saved = saveState === 'saved';
+  // ح25: onSaveShown fires once the saved state has HELD for the
+  // save-hold token (save-hold-reduced under reduced motion — the check
+  // lands instantly there, so the hold carries the perception).
+  const onSaveShownRef = useRef(onSaveShown);
+  useEffect(() => {
+    onSaveShownRef.current = onSaveShown;
+  }, [onSaveShown]);
+  useEffect(() => {
+    if (!saved) return;
+    const reduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ms = reduced
+      ? tokens.motion['save-hold-reduced'].ms
+      : tokens.motion['save-hold'].ms;
+    const timer = setTimeout(() => onSaveShownRef.current?.(), ms);
+    return () => clearTimeout(timer);
+  }, [saved]);
   const classes = [
     'mds-button',
     `mds-button--${variant}`,
     `mds-button--${size}`,
     mode === 'canvas' ? 'mds-button--on-canvas' : '',
     isPressed ? 'mds-button--pressed' : '',
+    sending ? 'mds-button--saving' : '',
+    saved ? 'mds-button--saved' : '',
     className,
   ]
     .filter(Boolean)
@@ -69,15 +100,36 @@ export function Button({
       type="button"
       className={classes}
       disabled={disabled}
-      aria-busy={loading || undefined}
+      aria-busy={busy || undefined}
     >
-      {showSpinner ? (
+      {showSpinner && !sending ? (
         <span className="mds-button-spinner" aria-hidden="true" />
       ) : leading ? (
         <span className="mds-button-icon">{leading}</span>
       ) : null}
       <span className="mds-button-label">{children}</span>
       {trailing ? <span className="mds-button-icon">{trailing}</span> : null}
+      {sending && showSpinner ? (
+        /* ح24: the spinner replaces the LABEL — the label keeps its box
+            (hidden) so the width never moves (criterion 1). */
+        <span className="mds-button-savefx" aria-hidden="true">
+          <span className="mds-button-spinner" />
+        </span>
+      ) : null}
+      {saved ? (
+        /* ح25: ✓ (the selected icon 20 Bold, the button's own text color)
+            revealed by the check-draw clip — left to right, never
+            mirrored; reduced motion lands it complete. The polite
+            announcement rides sr.saved. */
+        <>
+          <span className="mds-button-savefx" aria-hidden="true">
+            <SelectedIcon size={20} className="mds-button-check" />
+          </span>
+          <span className="mds-visually-hidden" role="status">
+            {t('sr.saved')}
+          </span>
+        </>
+      ) : null}
     </button>
   );
 }

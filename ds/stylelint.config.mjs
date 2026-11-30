@@ -4,7 +4,17 @@ export default {
   rules: {
     // Feature support is checked against the browserslist query in package.json
     // (plan section 2 / K17). Anything unsupported on the target floor fails.
-    'plugin/no-unsupported-browser-features': [true, { severity: 'error' }],
+    // ignored: css-clip-path / css-masks — the library uses clip-path ONLY
+    // with the inset() basic shape (ح39 containers, ح40 the ✓ draw — both
+    // explicitly allowed: MANAGE §6.1 exception + owner decision د7). inset()
+    // is FULL support on the floor (iOS 16.4+ / Chrome 116+ / Samsung 23+);
+    // caniuse marks both features "partial" only for SVG url() references and
+    // the mask shorthand, which the library never uses. Real mask-* usage
+    // stays watched by review: nothing in ds/src declares a mask today.
+    'plugin/no-unsupported-browser-features': [true, {
+      severity: 'error',
+      ignore: ['css-clip-path', 'css-masks'],
+    }],
     'color-no-invalid-hex': true,
     'block-no-empty': true,
     'comment-no-empty': true,

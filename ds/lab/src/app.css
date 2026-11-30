@@ -352,6 +352,35 @@
   max-width: 240px;
 }
 
+/* The FULLSCREEN form sheet specimen (MA3.5, MANAGE §3.5): a bounded
+   phone frame — height 420 so the panel's 100% resolves inside the
+   stage — presenting the context-bar anatomy inline for measurement.
+   The sheet rides statically here (the stage's own override above), so
+   the component's position guard keeps the page interactive: the inert
+   background belongs to the REAL fixed overlay (the opener specimen
+   above). The bar goes static like the lab-bar-stage pattern. */
+.lab-sheet-stage--full {
+  height: 420px;
+  overflow: hidden;
+}
+
+/* The sheet's 100% must resolve through the (static) root against the
+   stage's own 420 — without this the panel takes its content height and
+   overflows the clipped frame (measured: panel 561 in a 420 stage). */
+.lab-sheet-stage--full .mds-sheet {
+  height: 100%;
+}
+
+/* The bar presents its real pin INSIDE the frame: absolute at the
+   panel's bottom edge (the panel is the component's own positioning
+   context), exactly where the component's fixed bar overlays the body
+   in apps — and the body's own :has reservation keeps the last field
+   clear of it (the lab-bar-stage precedent keeps specimens
+   measurable). */
+.lab-sheet-stage--full .mds-action-bar {
+  position: absolute;
+}
+
 /* ---- ActionBar specimen stage (S7 unit 3): same mini-frame pattern as
    the sheet stage above — the FIXED bar (position: fixed, safe-area,
    layer.bars) would swallow every gate press below it on the long lab

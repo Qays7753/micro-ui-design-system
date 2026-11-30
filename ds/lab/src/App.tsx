@@ -136,6 +136,22 @@ export function App() {
   const [tab, setTab] = useState(2);
   const [tabDemo, setTabDemo] = useState(0);
   const [sheetOpen, setSheetOpen] = useState(false);
+  // MA3.5 (MANAGE §3.5): the manage form sheet at FULL size — opened by the
+  // press in the sheet section it owns the whole window (everything else
+  // goes inert, focus lands on the title, «رجوع» closes), and the stage
+  // specimen presents the same anatomy inline for measurement. The save
+  // rides the ActionBar's own loading cycle (a real pending phase — the
+  // response closes the sheet).
+  const [fullSheetOpen, setFullSheetOpen] = useState(false);
+  const [fullSheetStageKey, setFullSheetStageKey] = useState(0);
+  const [fullSheetSaving, setFullSheetSaving] = useState(false);
+  const saveFullSheet = () => {
+    setFullSheetSaving(true);
+    window.setTimeout(() => {
+      setFullSheetSaving(false);
+      setFullSheetOpen(false);
+    }, 600);
+  };
   // ت11 + ت12 demo (compose): the movement sheet's save runs a REAL pending
   // phase — the button's spinner and «يُرسل…» wait out motion.pending-delay
   // (nothing flashes for the first 300ms), the response lands at 600ms, the
@@ -266,6 +282,15 @@ export function App() {
   // 4.7 — the AmountKeypad demo: the field above, the pad below (its keys
   // APPLY to the value; the long backspace press clears it — §1.4).
   const [keypadValue, setKeypadValue] = useState('');
+  // MA3.4 — the save lifecycle's state on the demo button.
+  const [saveCycle, setSaveCycle] = useState<'idle' | 'sending' | 'saved' | 'failed'>('idle');
+  // MA3.3 — the fractional quantity's state (10.5 كغ — a wholesale
+  // market quantity; the value changes stay legible to the press scan).
+  const [qtyValue, setQtyValue] = useState(10.5);
+  // MA3.2 — the manage amount field's own state (the refusal keeps the
+  // old value; the error shows the app's wording).
+  const [manageAmount, setManageAmount] = useState('25');
+  const [manageAmountError, setManageAmountError] = useState(false);
   // 4.8 — MovementTypeControl: the lab garden (§1.5-10: «خارج» selected) and
   // the save-error demo (a save with nothing chosen shows the line under the
   // control, §1.5-4). The movement SHEET integration rides its own state so
@@ -673,6 +698,25 @@ export function App() {
             loading={saving}
             leading
           />
+        </Sheet>
+      ) : null}
+      {fullSheetOpen ? (
+        /* MA3.5 (MANAGE §3.5): the manage form sheet at FULL size — the
+           real fixed overlay: 100% of the window, everything outside inert
+           (ق2), focus on the title, «رجوع» first in the context-bar header
+           (ق3), fields directly on the surface (ت7), and ONE ActionBar as
+           the body's direct child — reserved at the bottom (ح12 rides the
+           bar's own viewport pin). The save is a real pending phase. */
+        <Sheet size="full" label={t('op.expense')} onDismiss={() => setFullSheetOpen(false)}>
+          <AmountField label={t('f.amount')} />
+          <TextField label={t('f.note')} />
+          <DateQuickChips
+            label={t('field.saleDate')}
+            items={quickDates}
+            value={movementSheetDate}
+            onChange={setMovementSheetDate}
+          />
+          <ActionBar label={t('a.save')} onPress={saveFullSheet} loading={fullSheetSaving} leading />
         </Sheet>
       ) : null}
       {toastText ? <Toast label={toastText} onDismiss={() => setToastText(null)} /> : null}
@@ -1088,6 +1132,27 @@ export function App() {
             <span className="lab-label">{t('state.debt')}</span>
             <Money value={amounts[2]} debt="forYou" data-ds-check="money-md" />
             <Money value={amounts[2]} debt="againstYou" />
+          </div>
+          {/* MA3 (§3.1) — the manage options: the two modes (ب1), the
+              direction with its colors (د4: in green, out plain), muted,
+              and the unknown balance (ب2). Manage's own data. */}
+          <div className="lab-row">
+            <span className="lab-label">{t('lab.modeDetailed')}</span>
+            <Money value="1250" mode="detailed" data-ds-check="money-detailed" />
+            <span className="lab-label">{t('lab.modeCompact')}</span>
+            <Money value="1250" mode="compact" data-ds-check="money-compact" />
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('op.collect')}</span>
+            <Money value="350" direction="in" data-ds-check="money-in" />
+            <span className="lab-label">{t('op.pay')}</span>
+            <Money value="120" direction="out" data-ds-check="money-out" />
+            <span className="lab-label">{t('lab.muted')}</span>
+            <Money value="350" direction="in" muted />
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('lab.balance')}</span>
+            <Money value={null} unknown data-ds-check="money-unknown" />
           </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.hidden')}</span>
@@ -1568,6 +1633,43 @@ export function App() {
               </Sheet>
             </div>
           </div>
+          {/* MA3.5 (MANAGE §3.5): the fullscreen manage form — the REAL
+              overlay, opened by the press: 100% of the window, «رجوع»
+              first in the context-bar header, everything else inert,
+              focus on the title, the ActionBar direct child reserved at
+              the bottom, and a REAL save pending phase that closes it. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.fullSheetOverlay')}</span>
+            <Button variant="secondary" onPress={() => setFullSheetOpen(true)} data-ds-check="full-sheet-opener">
+              {t('op.expense')}
+            </Button>
+          </div>
+          {/* The same anatomy presented INLINE for measurement (the stage
+              hosts the sheet statically: the position guard keeps the page
+              interactive — no inert outside a real fixed overlay). The
+              back button and the save REALLY work: both close/remount the
+              stage's own specimen. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.fullSheetAnatomy')}</span>
+            <div className="lab-sheet-stage lab-sheet-stage--full" data-ds-check="full-sheet-stage">
+              <Sheet
+                key={fullSheetStageKey}
+                size="full"
+                label={t('op.expense')}
+                onDismiss={() => setFullSheetStageKey(k => k + 1)}
+              >
+                <AmountField label={t('f.amount')} />
+                <TextField label={t('f.note')} />
+                <DateQuickChips
+                  label={t('field.saleDate')}
+                  items={quickDates}
+                  value={movementSheetDate}
+                  onChange={setMovementSheetDate}
+                />
+                <ActionBar label={t('a.save')} onPress={() => setFullSheetStageKey(k => k + 1)} leading />
+              </Sheet>
+            </div>
+          </div>
         </section>
 
         {/* ---- ActionBar (BRIEF 9.2 + 23.16 + 27.3/27.4): fixed bottom bar ---- */}
@@ -1707,6 +1809,25 @@ export function App() {
           <div className="lab-row">
             <span className="lab-label">{t('badge.problem')}</span>
             <SaveState saveState="failed" />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.saveCycle')}</span>
+            {/* MA3.4 (§3.4 ح24/ح25): the save lifecycle on the primary
+                button — sending (spinner after 300, label's box kept),
+                saved (✓ check-draw + «حُفظ» politely + onSaveShown after
+                the 200 hold), failed (label back at once). The cycle key
+                walks the four states; a real save closes the sheet here. */}
+            <Button
+              saveState={saveCycle}
+              onSaveShown={() => setSaveCycle('idle')}
+              onPress={() => {
+                setSaveCycle('sending');
+                window.setTimeout(() => setSaveCycle('saved'), 450);
+              }}
+            >
+              {t('button.saveMovement')}
+            </Button>
+            <Button variant="text" size="sm" data-ds-exempt="" onPress={() => setSaveCycle('failed')}>{t('state.error')}</Button>
           </div>
         </section>
 
@@ -2036,6 +2157,26 @@ export function App() {
               useSystemKeyboard={false}
               data-ds-check="keypad-field"
             />
+            {/* MA3.2 (§3.2): the manage field — «−» refused at typing and
+                pasting, the fourth fraction digit refused, the blur
+                display in the detailed form («25.000»), and zero refused
+                (allowZero=false) — the app's error carries the wording. */}
+            <AmountField
+              label={t('field.amount')}
+              value={manageAmount}
+              onChange={setManageAmount}
+              state={manageAmountError ? 'error' : 'idle'}
+              caption={manageAmountError ? t('amount.biggerThanZero') : undefined}
+              data-ds-check="manage-amount-field"
+            />
+            <Button
+              variant="text"
+              size="sm"
+              data-ds-exempt=""
+              onPress={() => setManageAmountError((e) => !e)}
+            >
+              {manageAmountError ? t('state.normal') : t('state.error')}
+            </Button>
           </div>
           <div className="lab-row lab-row--full">
             <AmountKeypad
@@ -2117,6 +2258,19 @@ export function App() {
             <span className="mds-visually-hidden" aria-live="polite">
               {quantityDemo}
             </span>
+          </div>
+                  <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.fractionalQty')}</span>
+            {/* MA3.3 (§3.3): the fractional quantity with its unit —
+                the value press opens the keypad, the buttons step by 1,
+                and «−» rests at min 1. */}
+            <QuantityStepper
+              label={t('f.quantity')}
+              value={qtyValue}
+              onChange={setQtyValue}
+              fractional
+              unit={t('lab.kgUnit')}
+            />
           </div>
         </section>
 
