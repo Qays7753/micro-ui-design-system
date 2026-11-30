@@ -48,17 +48,13 @@ class Audit:
 
     # ── actions ──────────────────────────────────────────────────────────
     def tap(self, sel, label):
-        # ح08/ح10 — الانتقالات تنزلق (280/200) فالعنصر يتحرك لحظة اللمس:
-        # انتظار قصير يجعل لمسة الاستقرار تمر بعد نهاية الحركة. وأثناء
-        # الانتقال تعيش طبقتان (الخارجة مثبّتة والداخلة) — اللمس يُوجّه
-        # إلى الطبقة الحية لا نسخة الطبقة الخارجة.
         time.sleep(0.45)
         scoped = f".sim-screen-layer:not(.sim-screen-layer--leaving) {sel}"
         el = self.page.locator(scoped).first
         if el.count() == 0:
             el = self.page.locator(sel).first
         try:
-            el.scroll_into_view_if_needed()
+            el.scroll_into_view_if_needed(timeout=4000)
         except Exception:
             dbg_js = (
                 "(() => ({"
@@ -73,8 +69,27 @@ class Audit:
             dbg = self.page.evaluate(dbg_js)
             print(f"!! tap[{label}] failed - {json.dumps(dbg, ensure_ascii=False)}")
             raise
-        el.wait_for(state="visible", timeout=5000)
-        el.tap(timeout=5000)
+        try:
+            el.wait_for(state="visible", timeout=8000)
+        except Exception:
+            dbg = self.page.evaluate(
+                "(() => ({"
+                " screen: document.querySelector('[data-sim-screen]')?.getAttribute('data-sim-screen'),"
+                " sheets: [...document.querySelectorAll('.mds-sheet')].map((s) => s.getAttribute('aria-label')),"
+                " }))()"
+            )
+            print(f"!! tap[{label}] not visible - {json.dumps(dbg, ensure_ascii=False)}")
+            raise
+        try:
+            el.tap(timeout=8000)
+        except Exception:
+            # المحرك الأبطأ قد يفشل انتظار الثبات (العنصر يتحرك في حلقة
+            # رسم) — اللمسة بإحداثيات مركز العنصر الحقيقي كما يفعل الإصبع.
+            box = el.bounding_box(timeout=4000)
+            if not box:
+                raise
+            print(f"!! tap[{label}] unstable — لمسة إحداثيات")
+            self.page.touchscreen.tap(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
         time.sleep(0.15)
 
     def tap_xy(self, x, y, label):
@@ -164,11 +179,17 @@ class Audit:
         time.sleep(0.45)
 
         def tap_point():
+            # النقطة من مستطيل الستار نفسه (يغطي المنظر كله): قمة الستار +30
+            # تبقى على الستار دائمًا — قمة اللوقة −40 قد تقع عند ورقة شبه
+            # كاملة على حافة يبتلعها النظام (لوحظ على WebKit).
             return self.page.evaluate(
                 """(() => {
                   const sheets = document.querySelectorAll('.mds-sheet');
-                  const top = sheets[sheets.length - 1]?.querySelector('.mds-sheet-panel');
-                  const p = top ?? document.querySelector('.mds-sheet-panel');
+                  const top = sheets[sheets.length - 1];
+                  const scrim = top?.querySelector('.mds-sheet-scrim');
+                  if (scrim) { const r = scrim.getBoundingClientRect();
+                    return Math.max(12, Math.round(r.top) + 30); }
+                  const p = document.querySelector('.mds-sheet-panel');
                   const topv = p ? p.getBoundingClientRect().top : 300;
                   return Math.max(12, Math.round(topv) - 40);
                 })()"""
@@ -492,6 +513,7 @@ def main():
             a.tap(".mds-project-switcher", "مبدّل المشروع (قبل إعادة الفتح)")
             a.tap('.mds-sheet .mds-object-row:has-text("حلويات بيت الريف")', "اختيار الريف")
             a.wait_no_sheet()
+            close_any_sheet(page)  # ضمان: لا ورقة متبقية تعترض اللمسة التالية (لوحظ على WebKit)
             a.tap(".mds-project-switcher", "مبدّل المشروع")
             a.tap('.mds-sheet .mds-object-row:has-text("إخفاء المبالغ")', "إخفاء المبالغ (قبل إعادة الفتح)")
             a.close_by_scrim("إغلاق الورقة")

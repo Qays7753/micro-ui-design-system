@@ -75,6 +75,52 @@ def check(page, cond, label, detail=""):
     return cond
 
 
+def ensure_full_tier(page, attempts=6):
+    """القياس الآلي (§4.2) يجري على أول ورقة في التحميل البارد — على WebKit
+    بGL برمجي يقيس بطيئًا فيحفظ tier الخفيف فتخفق كل فحوص الحركة الكاملة.
+    الحلقة تفتح ورقة «أعد البيانات» وتقرأ الجذر: إن لم يكن full مسح مفتاح
+    tier الخفيف وإعادة تحميل حتى يقاس على صفحة دافئة (نمط الجولة الشاملة)."""
+    for _ in range(attempts):
+        page.wait_for_selector("[data-sim-role-screen]", timeout=15000)
+        time.sleep(1.2)
+        b = page.evaluate("""(() => { const e = [...document.querySelectorAll('button')].find((e) => e.textContent.includes('أعد البيانات')); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()""")
+        page.touchscreen.tap(b["x"], b["y"])
+        page.wait_for_selector(".mds-sheet-panel", timeout=8000)
+        time.sleep(1.4)
+        tier = page.evaluate("() => document.documentElement.getAttribute('data-ds-motion-tier')")
+        c = page.evaluate("""(() => { const e = document.querySelector('.mds-sheet .mds-sheet-close button'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()""")
+        if c:
+            page.touchscreen.tap(c["x"], c["y"]); time.sleep(0.9)
+        if tier == "full":
+            return True
+        page.evaluate("() => window.sessionStorage.removeItem('ds-motion-tier-light')")
+        page.reload(wait_until="networkidle"); time.sleep(0.6)
+    print("!! تثبيت جلسة كاملة الحركة فشل — الفحوص تكمل على tier المقاس")
+    return False
+
+
+def enable_dev_bar(page):
+    """م4 — الشريط العلوي مخفي افتراضيًا في التجربة: الضغطة المطوّلة على
+    شارة النسخة أسفل شاشة الأدوار تفتح لوحة المحاكاة، ومفتاح «إظهار شريط
+    المطوّر» يُظهر الشريط (وشارته فيه) قبل دخول الدور — تنظيف التخزين
+    وإعادة التحميل يسقطانه فتُعاد التمكين بعد كل جلسة."""
+    badge = page.locator("[data-sim-version]").first
+    badge.scroll_into_view_if_needed()
+    badge.wait_for(state="visible", timeout=8000)
+    time.sleep(0.3)
+    badge.dispatch_event("pointerdown")
+    time.sleep(0.7)
+    badge.dispatch_event("pointerup")
+    time.sleep(0.8)
+    page.wait_for_selector(".sim-panel", timeout=8000)
+    time.sleep(0.4)
+    key = page.evaluate("""(() => { const t = [...document.querySelectorAll('.mds-toggle')].find((e) => e.textContent.includes('إظهار شريط المطوّر')); const i = t && t.querySelector('input'); if (!i) return null; const r = i.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()""")
+    page.touchscreen.tap(key["x"], key["y"])
+    time.sleep(0.4)
+    page.locator(".sim-panel .mds-sheet-close button").first.tap(timeout=8000)
+    time.sleep(1.0)
+
+
 async def _noop():
     return None
 
@@ -152,7 +198,9 @@ def main():
                              and a["reduced"] == "false" and a["profile"] == "standard",
                              "جذر الحركة بصفاته الافتراضية", json.dumps(a, ensure_ascii=False)))
 
-        # الدخول: دور المالك
+        # الدخول: دور المالك — جلسة كاملة الحركة أولًا ثم الشريط من اللوحة (م4)
+        ensure_full_tier(page)
+        enable_dev_bar(page)
         press('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")', "دور المالك")
         page.wait_for_selector(".mds-context-bar", timeout=5000)
 
@@ -395,6 +443,8 @@ def main():
         page.evaluate("async () => { try { const regs = await navigator.serviceWorker.getRegistrations(); for (const r of regs) await r.unregister(); const keys = await caches.keys(); for (const k of keys) await caches.delete(k); } catch {} }")
         page.reload(wait_until="networkidle")
         page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+        ensure_full_tier(page)
+        enable_dev_bar(page)
         page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
         page.wait_for_selector(".mds-context-bar", timeout=6000)
         time.sleep(0.4)
@@ -1172,10 +1222,22 @@ def main():
                              "ت4: شاشة الأدوار بلا طبقة وصول"))
 
         # دخول المالك — أول شاشة بـAskButton: طبقة الوصول first-launch (ح32)
+        # (التنظيف مسح tier المحفوظ — جلسة كاملة قبل أن تقاس ورقة اللوحة)
+        ensure_full_tier(page)
+        enable_dev_bar(page)
+        # مراقب الإدراج يثبت قبل اللمسة: الطبقة الزائلة (140ms تحت tier
+        # خفيف قيس، ~1000 كاملة) تُقرأ لحظة إدراجها مهما قصر عمرها.
+        page.evaluate("""(() => {
+          window.__arr = null;
+          const grab = () => { const el = document.querySelector('[data-sim-arrival]');
+            if (el && !window.__arr) window.__arr = el.getAttribute('data-sim-arrival'); };
+          grab();
+          new MutationObserver(grab).observe(document.documentElement, { childList: true, subtree: true });
+        })()""")
         page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
         page.wait_for_selector(".mds-context-bar", timeout=6000)
         time.sleep(0.2)
-        kind1 = page.evaluate("document.querySelector('[data-sim-arrival]')?.getAttribute('data-sim-arrival') ?? null")
+        kind1 = page.evaluate("() => window.__arr ?? document.querySelector('[data-sim-arrival]')?.getAttribute('data-sim-arrival') ?? null")
         results.append(check(page, kind1 == "first-launch",
                              "ت4/ح32: الطبقة first-launch على أول شاشة بـAskButton", str(kind1)))
         time.sleep(1.2)
@@ -1200,10 +1262,19 @@ def main():
         time.sleep(0.25)
         results.append(check(page, not page.evaluate("Boolean(document.querySelector('[data-sim-arrival]'))"),
                              "ت4: التحميل البارد يبدأ من شاشة الأدوار بلا طبقة"))
+        # م4 — إعادة التحميل أسقطت الشريط (لا يُحفظ عمدًا): تمكين قبل الدخول
+        enable_dev_bar(page)
+        page.evaluate("""(() => {
+          window.__arr = null;
+          const grab = () => { const el = document.querySelector('[data-sim-arrival]');
+            if (el && !window.__arr) window.__arr = el.getAttribute('data-sim-arrival'); };
+          grab();
+          new MutationObserver(grab).observe(document.documentElement, { childList: true, subtree: true });
+        })()""")
         page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
         page.wait_for_selector(".mds-context-bar", timeout=8000)
         time.sleep(0.25)
-        kind2 = page.evaluate("document.querySelector('[data-sim-arrival]')?.getAttribute('data-sim-arrival') ?? null")
+        kind2 = page.evaluate("() => window.__arr ?? document.querySelector('[data-sim-arrival]')?.getAttribute('data-sim-arrival') ?? null")
         results.append(check(page, kind2 == "handoff", "ت4/ح33: التحميل البارد بعده handoff", str(kind2)))
         time.sleep(0.6)
 
@@ -1646,6 +1717,8 @@ def main():
         close_m12_sheets()
         page.reload(wait_until="networkidle")
         page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+        # م4 — إعادة التحميل أسقطت الشريط (لا يُحفظ عمدًا): تمكين قبل الدخول
+        enable_dev_bar(page)
         page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
         page.wait_for_selector(".mds-context-bar", timeout=6000)
         time.sleep(0.5)
