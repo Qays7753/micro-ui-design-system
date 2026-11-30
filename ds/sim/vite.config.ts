@@ -33,8 +33,10 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'Micro',
-        short_name: 'Micro',
+        // ملحق الحركة 1.1 §1.2 (أندرويد): name = «مايكرو» — عربي دائمًا
+        // لا حسب لغة الجهاز، والرمز وحده أيقونة بالقناع، والألوان canvas.
+        name: 'مايكرو',
+        short_name: 'مايكرو',
         // 5.9: the sim version is non-standard, so it rides the description —
         // imported from src/version.ts so the badge and the manifest can
         // never disagree about which build is on the phone.
