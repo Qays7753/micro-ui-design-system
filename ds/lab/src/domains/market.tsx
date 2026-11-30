@@ -164,6 +164,14 @@ function ListingEditorGarden() {
   );
 }
 
+function MarketSearch() {
+  // ds-lab-live round 2: the specimen used onChange={() => {}} — a fill
+  // reset to the frozen value and the gate read the field inert. Real
+  // state, like every other specimen (lab-live: no inert presses).
+  const [q, setQ] = useState('');
+  return <SearchField label={t('nav.market')} value={q} onChange={setQ} />;
+}
+
 function MarketCompose() {
   // Frozen like every compose page: both wings stacked, no view swaps.
   return (
