@@ -131,21 +131,26 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByPlaceholderText('ابحث في الحركات')).toBeTruthy();
   });
 
-  test('الطلبات: the segments, the «الجارية» real rows, «يحتاجك» markers, the calendar switch', async () => {
+  test('الطلبات: the segments, the «الجارية» real OrderRows, «يحتاجك» real OrderCards, the calendar switch', async () => {
     await enterOwner();
     // Navigate via the owner's TabBar (المالية · الطلبات · اليوم · التوصيل · السوق).
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
     await press(tab);
     await settleTransition();
     expect(screen.getByText('طلب جديد')).toBeTruthy();
-    // «الجارية» rows are REAL ObjectRows with the live orders.
-    expect(screen.getByText(/مرايل عمل × 6/)).toBeTruthy();
-    // بطاقة يحتاجك لطلب 1203 تحمل حالته مانج «مجدول» (العلم ليس حالة).
-    expect(screen.getByText(/طلب 1203 · خالد الزعبي · بدلة كاملة — سواريه · مجدول/)).toBeTruthy();
-    // The calendar behind the segment.
+    // «الجارية» rows are the REAL OrderRow: the caption carries the content
+    //  and the order id (the SR line repeats the text — getAllByText).
+    expect(screen.getAllByText(/مرايل عمل × 6/).length).toBeGreaterThanOrEqual(1);
+    // بطاقة يحتاجك الحقيقية لطلب 1203: الاسم والمحتوى وشارة «يحتاج مراجعة»
+    // (الاسم نفسه تكرره صفوف الجارية — getAllByText)
+    expect(screen.getAllByText('خالد الزعبي').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/بدلة كاملة/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('يحتاج مراجعة')).toBeTruthy();
+    // The calendar behind the segment: PeriodSwitcher وWeekStrip الحقيقية.
     await press(screen.getByText('التقويم'));
     await settleTransition();
-    expect(document.querySelectorAll('[data-sim-later="WeekStrip"]').length).toBe(1);
+    expect(document.querySelector('.mds-period-switcher')).toBeTruthy();
+    expect(document.querySelector('.mds-week-strip')).toBeTruthy();
   });
 
   test('التوصيل: the sections with the live ت1 quote and السجل', async () => {

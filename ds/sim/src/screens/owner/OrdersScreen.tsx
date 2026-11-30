@@ -5,42 +5,53 @@
  * (ح10 بلا انزياح — بلا انزلاق ولا إزاحة)، ولا زر رجوع في التقويم، ورجوع
  * أندرويد يعود من التقويم إلى القائمة (ت6 — جسر التاريخ في historyBridge).
  *
- * القائمة: رقاقات الفلتر الحقيقية، أماكن «يحتاجك» (OrderCard)، صفوف
- * «الجارية» (ObjectRow حقيقي)، و«السجل» (Disclosure). التقويم: أماكن
- * PeriodSwitcher / WeekStrip / DayTimeline / AgendaList بعدّاد الأسبوع الحي.
+ * تركيب المكوّنات الحقيقية (المرحلة 3):
+ * - «يحتاجك»: OrderCard الحقيقية — الاسم والمحتوى والسعر (Money) وسطر
+ *   الموعد وشارة الحالة بكلمات المحاكاة نفسها، والضغط يفتح ورقة الكائن.
+ * - «الجارية»: OrderRow الحقيقي — والسحب ح38 سحب المكتبة نفسه
+ *   (swipeAction)، وح38 «صف مفتوح واحد في الصفحة» تنسيق المكتبة لا يوفّره
+ *   (سحبها مفتوح داخل الصف لا منسّق) — مُسجّل للوكيل الأول في
+ *   DIAGNOSIS-PHONE.md ولا يُتحايل عليه هنا.
+ * - «السجل»: Disclosure الحقيقي بصفوف OrderRow المكتملة والملغاة.
+ * - التقويم: PeriodSwitcher وWeekStrip وDayTimeline وAgendaList الحقيقية
+ *   فوق عدّاد الأسبوع الحي.
  */
 import {
+  AgendaList,
   ConfirmSheet,
+  DayTimeline,
+  Disclosure,
   FilterChips,
+  OrderCard,
+  OrderRow,
+  PeriodSwitcher,
   Toast,
-  ObjectRow,
   PageHeader,
   Section,
   SegmentedControl,
   StatusBadge,
   Button,
-  EntityMark,
+  WeekStrip,
 } from '@micro/ds';
-import type { ChipOption, SegmentOption } from '@micro/ds';
+import type { AgendaDay, ChipOption, SegmentOption, Tone } from '@micro/ds';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, LaterMark, projectView, LaterComp } from '../parts';
+import { ContextBarShell, moneyText, projectView } from '../parts';
 import { useMotionPrefs } from '../../motion/motionPrefs';
 import { MOTION } from '../../motion/tokens';
 import { SimEdgeBack } from '../../motion/edgeBack';
 import { useFlipRows } from '../../motion/flipRows';
 import { usePresence } from '../../motion/usePresence';
-import { swipeTransitionStyle, useSwipeAction } from '../../motion/useSwipeAction';
 import { focusNextInList } from '../../motion/focusNext';
 import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import { useToastExit } from '../../motion/toastMotion';
-import { SIM_TODAY, WEEK_START, WEEK_END, orderStatusOf } from '../../data';
+import { SIM_TODAY, WEEK_START, orderStatusOf } from '../../data';
 import { dateDisplay, time12 } from '../../format';
 import type { Order, OrderStatus } from '../../data/types';
 
 /** The order-status badge words — مانج's five (§4.1) حرفيًا؛ د3: التمييز
  *  بالنغمة والأيقونة والمكان والعمر. */
-const STATUS: Record<OrderStatus, { tone: 'neutral' | 'info' | 'waiting' | 'done' | 'problem'; label: string }> = {
+const STATUS: Record<OrderStatus, { tone: Tone; label: string }> = {
   scheduled: { tone: 'info', label: 'مجدول' },
   overdue: { tone: 'problem', label: 'متأخر' },
   deliveredUnpaid: { tone: 'waiting', label: 'مُسلّم – بانتظار الدفع' },
@@ -65,6 +76,39 @@ const SEGMENTS: readonly SegmentOption[] = [
 
 function statusOf(o: Order) {
   return STATUS[orderStatusOf(o)];
+}
+
+/** ISO 'YYYY-MM-DD' → 'D/M/YYYY' (PeriodSwitcher's date words). */
+function isoToDmy(iso: string): string {
+  const [y, m, d] = iso.split('-');
+  return `${Number(d)}/${Number(m)}/${y}`;
+}
+
+/** 'D/M/YYYY' → ISO 'YYYY-MM-DD' (PeriodSwitcher reports DD/MM/YYYY). */
+function dmyToIso(dmy: string): string {
+  const [d, m, y] = dmy.split('/');
+  return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+}
+
+/** أيام الأسبوع بأسماء مانج القصيرة (أجندة 3.11: «اليوم · خميس 27/11»). */
+const WEEKDAY_SHORT = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+
+function weekdayOf(iso: string): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return WEEKDAY_SHORT[d.getUTCDay()]!;
+}
+
+/** سطر الموعد لبطاقة يحتاجك (OrderCard.time — الصياغة من المحاكاة). */
+function appointmentLine(o: Order): string {
+  const t = time12(o.time);
+  if (o.dueDate === SIM_TODAY) return t ? `التسليم اليوم ${t}` : 'التسليم اليوم';
+  const tomorrow = new Date(`${SIM_TODAY}T00:00:00Z`);
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  if (o.dueDate === tomorrow.toISOString().slice(0, 10)) return t ? `التسليم غداً ${t}` : 'التسليم غداً';
+  const d = dateDisplay(o.dueDate);
+  if (d && t) return `التسليم ${d} · ${t}`;
+  if (d) return `التسليم ${d}`;
+  return t ? `التسليم ${t}` : '';
 }
 
 /** بند 1 — تلاشٍ بين طريقتي العرض على نفس الشاشة (ح10 بلا انزياح):
@@ -128,9 +172,8 @@ export function OrdersScreen() {
   const [filter, setFilter] = useState('all');
   // M8 — ح13: تتابع الأقسام أول زيارة للشاشة في الجلسة فقط.
   const stagger = useStaggerOnce('orders');
-  // M8 — ح38: صف واحد مفتوح في الصفحة (الممنوع: أكثر من واحد).
-  const [openSwipe, setOpenSwipe] = useState<string | null>(null);
-  // M8 — ح38: تأكيد «حذف من المتتبّع».
+  // M8 — ح38: تأكيد «حذف من المتتبّع» (السحب نفسه سحب OrderRow الحقيقي
+  //  الآن — والمفتوح الواحد في الصفحة تنسيق المكتبة المُسجَّل للوكيل الأول).
   const [detrackId, setDetrackId] = useState<string | null>(null);
   // M8 — ح27 «تراجع»: Toast الحذف بتراجع (5000 كما في 23.12).
   const [detrackToast, setDetrackToast] = useState<string | null>(null);
@@ -138,6 +181,12 @@ export function OrdersScreen() {
   // M8 — ح16: موضع التمرير للحجز (ما يصل والمستخدم بعيد عن الأعلى).
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const scrollTopRef = useRef(0);
+
+  // التقويم الحقيقي: الأسبوع الظاهر يبدأ أسبوع البيانات المثبت ويُطوَى
+  //  بPeriodSwitcher (التنسيق الشبكي على المكتبة نفسها).
+  const [weekStartIso, setWeekStartIso] = useState(WEEK_START);
+  // «السجل» Disclosure الحقيقي: مفتوح افتراضيًا ليظهر السجل كقسم عامل.
+  const [logOpen, setLogOpen] = useState(true);
 
   const orders = projectView(state).orders;
 
@@ -151,7 +200,7 @@ export function OrdersScreen() {
   const log = orders.filter((o) => LOG.includes(o.status));
 
   // M8 — ح14/ح15: القائمة الجارية تعيش داخل usePresence فالخارج يُلفح
-  // 120 exit ثم يسقط، والداخل entering — والتراجع يعيد المكان نفسه.
+  //  120 exit ثم يسقط، والداخل entering — والتراجع يعيد المكان نفسه.
   // ت20 — المراجِع: الخارج حُسم؛ بعد سقوطه من الرسم التركيز على الصف
   // التالي في القائمة نفسها (على المحركين — الحدث أو احتياط المؤقت) —
   // قائمة انتظار حالةً والتأثير يصل (وصول المرجع داخل تأثير فقط).
@@ -190,7 +239,7 @@ export function OrdersScreen() {
   const show = (group: 'needsYou' | 'running' | 'log') => filter === 'all' || filter === group;
 
   // M8 — ح16: صف الجديد الاصق — نصوصه «طلب جديد» لواحد و«2 طلبات جديدة»
-  // لاثنين فأكثر (نمط الملحق)، والضغط يمرّر للأعلى ثم يُدرج بـح14.
+  //  لاثنين فأكثر (نمط الملحق)، والضغط يمرّر للأعلى ثم يُدرج بـح14.
   const heldNew = state.ui.heldNew;
   const releaseNew = () => {
     const body = scrollRef.current;
@@ -199,10 +248,11 @@ export function OrdersScreen() {
     dispatch({ type: 'ui/releaseNew' });
   };
 
-  // The calendar's live week (§5.2.5): الخميس 1، الجمعة 2، السبت 2.
+  // التقويم الحقيقي — أيام الأسبوع الظاهر وعدّادها الحي (§5.2.5):
+  //  الخميس 1، الجمعة 2، السبت 2 في أسبوع البيانات المثبت.
   const weekCounts = (() => {
     const days: Array<{ date: string; orders: Order[] }> = [];
-    const start = new Date(`${WEEK_START}T00:00:00`);
+    const start = new Date(`${weekStartIso}T00:00:00`);
     for (let i = 0; i < 7; i++) {
       const d = new Date(start);
       d.setDate(start.getDate() + i);
@@ -213,6 +263,42 @@ export function OrdersScreen() {
   })();
   const selected = state.ui.selectedDate ?? SIM_TODAY;
   const selectedDay = weekCounts.find((d) => d.date === selected);
+  const selectedDayOrders = selectedDay?.orders ?? orders.filter((o) => o.dueDate === selected);
+
+  // DayTimeline الحقيقي: مواعيد اليوم المحدد ذات المدة — الساعة من الوقت
+  //  الفعلي، والآن خط الساعة الحي. بلا مواعيد مدة: لا خط زمن اليوم.
+  const nowMinutes = new Date().getHours() * 60 + new Date().getMinutes();
+  const timelineItems = selectedDayOrders
+    .filter((o) => o.time && o.durationMinutes)
+    .map((o) => {
+      const [h, m] = (o.time ?? '').split(':').map((x) => Number.parseInt(x, 10));
+      return {
+        hour: Number.isFinite(h) ? h : 8,
+        startMinutes: Number.isFinite(m) ? m : 0,
+        minutes: o.durationMinutes ?? undefined,
+        label: o.customer,
+        time: time12(o.time) ?? undefined,
+        tone: statusOf(o).tone === 'info' ? 'info' : statusOf(o).tone,
+        onPress: () => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` }),
+      };
+    });
+
+  // AgendaList الحقيقية: أيام الأسبوع الظاهر غير الفارغة فقط (ق1)،
+  //  بعناوين مانج القديمة «اليوم · خميس 27/11» وصفوفها بوقتها وشارتها.
+  const agendaDays: readonly AgendaDay[] = weekCounts
+    .filter((d) => d.orders.length)
+    .map((d) => ({
+      label: `${d.date === SIM_TODAY ? 'اليوم · ' : ''}${weekdayOf(d.date)} ${dateDisplay(d.date)?.split('/').slice(0, 2).join('/')}`,
+      rows: d.orders
+        .sort((a, b) => (a.time ?? '').localeCompare(b.time ?? ''))
+        .map((o) => ({
+          label: o.customer,
+          caption: `${o.content} · طلب ${o.id}`,
+          time: time12(o.time) ?? o.dueDate?.split('-').reverse().slice(0, 2).join('/') ?? '—',
+          tone: statusOf(o).tone,
+          onPress: () => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` }),
+        })),
+    }));
 
   return (
     <SimEdgeBack>
@@ -251,39 +337,26 @@ export function OrdersScreen() {
         bodies={{
           calendar: (
             <>
-          <div className="sim-later-inline" data-sim-later="PeriodSwitcher">
-            <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PeriodSwitcher" /></span>
-            <span className="sim-later__note">أسبوع {dateDisplay(WEEK_START)} – {dateDisplay(WEEK_END)}</span>
-          </div>
-          <div className="sim-later-inline" data-sim-later="WeekStrip">
-            <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="WeekStrip" /></span>
-            <span className="sim-later__note">
-              {weekCounts
-                .filter((d) => d.orders.length)
-                .map((d) => `${dateDisplay(d.date)}: ${d.orders.length}`)
-                .join(' · ')}
-            </span>
-          </div>
-          {selectedDay && selectedDay.orders.some((o) => o.durationMinutes) ? (
-            <div className="sim-later-inline" data-sim-later="DayTimeline">
-              <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="DayTimeline" /></span>
-              <span className="sim-later__note">
-                {`يوم ${dateDisplay(selectedDay.date)} · فيه موعدًا بمدة: ${selectedDay.orders
-                  .filter((o) => o.durationMinutes)
-                  .map((o) => `طلب ${o.id} ${time12(o.time)} · ${o.durationMinutes} دقيقة`)
-                  .join('، ')}`}
-              </span>
-            </div>
-          ) : (
-            <div className="sim-later-inline" data-sim-later="AgendaList">
-              <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="AgendaList" /></span>
-              <span className="sim-later__note">
-                {selectedDay && selectedDay.orders.length
-                  ? `يوم ${dateDisplay(selectedDay.date)}: ${selectedDay.orders.map((o) => o.id).join('، ')}`
-                  : 'لا عناصر في اليوم المحدد'}
-              </span>
-            </div>
-          )}
+          <PeriodSwitcher
+            value={{ size: 'week', start: isoToDmy(weekStartIso) }}
+            items={['week']}
+            weekStart={0}
+            max="31/12/2027"
+            onChange={(v) => setWeekStartIso(dmyToIso(v.start))}
+          />
+          <WeekStrip
+            items={weekCounts.map((d) => ({ date: d.date, items: d.orders.length }))}
+            value={selected}
+            today={SIM_TODAY}
+            weekStart={0}
+            onChange={(date) => dispatch({ type: 'ui/selectDate', date })}
+          />
+          {timelineItems.length ? (
+            <DayTimeline items={timelineItems} min={8} max={20} now={nowMinutes} />
+          ) : null}
+          {agendaDays.length ? (
+            <AgendaList items={agendaDays} initialDate={selected} headerFormat="legacy" />
+          ) : null}
             </>
           ),
           list: (
@@ -319,9 +392,28 @@ export function OrdersScreen() {
           {show('needsYou') && needsList.length ? (
             <Section label="يحتاجك" caption={needsList.length}>
               <div className="sim-cards">
-                {needsList.map((o) => (
-                  <LaterMark key={o.id} name="OrderCard" note={`طلب ${o.id} · ${o.customer} · ${o.content} · ${statusOf(o).label}`} onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })} />
-                ))}
+                {needsList.map((o) => {
+                  const st = statusOf(o);
+                  // الشارة بكلمات المحاكاة مانج نفسها (اللغة كلمات التطبيق):
+                  // العلم «يحتاج مراجعة» و«بيانات غير مكتملة» يعوّضان شارة
+                  // الحالة (د2: العلم ليس حالة) — والبقية شارة الحالة نفسها.
+                  const badge = o.needsReview
+                    ? <StatusBadge tone="waiting" label="يحتاج مراجعة" />
+                    : o.missing?.length
+                      ? <StatusBadge tone="waiting" label="بيانات غير مكتملة" />
+                      : <StatusBadge tone={st.tone} label={st.label} />;
+                  return (
+                    <OrderCard
+                      key={o.id}
+                      label={o.customer}
+                      caption={`${o.content} · طلب ${o.id}`}
+                      value={o.price === null ? undefined : moneyText(o.price)}
+                      time={appointmentLine(o)}
+                      badge={badge}
+                      onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
+                    />
+                  );
+                })}
               </div>
             </Section>
           ) : null}
@@ -331,12 +423,10 @@ export function OrdersScreen() {
                 {heldRunning
                   .filter((o) => !heldNew.includes(o.id))
                   .map((o) => (
-                    <SwipeOrderRow
+                    <RunningOrderRow
                       key={o.id}
                       order={o}
                       presence={runningPresence(o.id)}
-                      openId={openSwipe}
-                      setOpenId={setOpenSwipe}
                       onAction={() => setDetrackId(o.id)}
                       onOpen={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                       onPresenceEnd={() => runningPresenceEnd(o.id)}
@@ -346,10 +436,25 @@ export function OrdersScreen() {
             </Section>
           ) : null}
           {show('log') && log.length ? (
-            <div className="sim-later-inline" data-sim-later="Disclosure">
-              <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="Disclosure" /></span>
-              <span className="sim-later__note">{`«السجل»: ${log.map((o) => `طلب ${o.id} ${statusOf(o).label}`).join('، ')}`}</span>
-            </div>
+            <Disclosure
+              label="السجل"
+              caption={String(log.length)}
+              selected={logOpen}
+              onChange={setLogOpen}
+            >
+              <div className="sim-rows">
+                {log.map((o) => (
+                  <OrderRow
+                    key={o.id}
+                    mode="detailed"
+                    label={`${o.customer} · ${o.content}`}
+                    caption={[`طلب ${o.id}`, o.dueDate ? dateDisplay(o.dueDate) ?? '' : '', o.time ? time12(o.time) ?? '' : ''].filter(Boolean)}
+                    status={{ label: statusOf(o).label, tone: statusOf(o).tone }}
+                    onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
+                  />
+                ))}
+              </div>
+            </Disclosure>
           ) : null}
             </>
           ),
@@ -393,64 +498,48 @@ export function OrdersScreen() {
   );
 }
 
-/** صف الجارية المحفوف بح38: السحب نحو البداية يكشف «حذف من المتتبّع»،
- *  والإفلات بقاعدة §3.5، والضغط على الصف المفتوح يغلقه — وpresence
- *  ح14/ح15 (entering/leaving) يُمرَّر للصف من usePresence. */
-function SwipeOrderRow({
+/** صف الجارية المحفوف بح38: سحب OrderRow الحقيقي (swipeAction) يكشف
+ *  «إخفاء من المتتبّع» في نهاية الصف، والفعل يفتح تأكيد المحاكاة —
+ *  وpresence ح14/ح15 (entering/leaving) يُمرَّر للصف من usePresence.
+ *  «صف مفتوح واحد في الصفحة» غير منسّق في سحب المكتبة الأصلي — مسجَّل
+ *  للوكيل الأول (DIAGNOSIS-PHONE.md) ولا يُتحايل عليه هنا. */
+function RunningOrderRow({
   order,
   presence,
-  openId,
-  setOpenId,
   onAction,
   onOpen,
   onPresenceEnd,
 }: {
   order: Order;
   presence: 'entering' | 'present' | 'leaving' | undefined;
-  openId: string | null;
-  setOpenId: (v: string | null) => void;
   onAction: () => void;
   onOpen: () => void;
   /** نهاية حركة الخروج (ح15) — ت20 يبني عليها للتركيز على التالي. */
   onPresenceEnd?: () => void;
 }) {
-  const sw = useSwipeAction({ id: order.id, openId, setOpenId, onAction });
+  const st = statusOf(order);
   return (
     <div
-      className="sim-swipe"
+      className="sim-orow"
       data-sim-presence={presence}
       data-flip-key={order.id}
       onAnimationEnd={(e) => {
         if (presence === 'leaving' && e.target === e.currentTarget) onPresenceEnd?.();
       }}
     >
-      <div
-        className="sim-swipe__action"
-        style={{ opacity: sw.actionOpacity, width: Math.round(sw.translateX) }}
-      >
-        <Button size="sm" variant="danger" onPress={sw.actionPress} disabled={sw.actionOpacity < 0.9}>
-          حذف من المتتبّع
-        </Button>
-      </div>
-      <div
-        className="sim-swipe__row"
-        style={{
-          transform: `translateX(${Math.round(sw.translateX)}px)`,
-          ...swipeTransitionStyle(sw.settle),
-        }}
-        onPointerDown={sw.onPointerDown}
-        onPointerMove={sw.onPointerMove}
-        onPointerUp={sw.onPointerUp}
-        onPointerCancel={sw.onPointerCancel}
-      >
-        <ObjectRow
-          label={`${order.customer} · ${order.content}`}
-          caption={`طلب ${order.id}${order.time ? ` · ${time12(order.time)}` : ''}${order.dueDate ? ` · ${dateDisplay(order.dueDate)}` : ''}`}
-          leading={<EntityMark value={order.customer} />}
-          trailing={<StatusBadge tone={statusOf(order).tone} label={statusOf(order).label} />}
-          onPress={() => sw.rowPress(onOpen)}
-        />
-      </div>
+      <OrderRow
+        mode="detailed"
+        label={order.customer}
+        caption={[
+          order.content,
+          `طلب ${order.id}`,
+          order.time ? time12(order.time) ?? '' : '',
+          order.dueDate ? dateDisplay(order.dueDate) ?? '' : '',
+        ].filter(Boolean)}
+        status={{ label: st.label, tone: st.tone }}
+        swipeAction={{ label: 'إخفاء من المتتبّع', onPress: onAction }}
+        onPress={onOpen}
+      />
     </div>
   );
 }

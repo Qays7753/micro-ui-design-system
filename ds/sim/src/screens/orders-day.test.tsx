@@ -21,14 +21,6 @@ async function press(el: Element) {
   });
 }
 
-/** The marker cards ride onClick — a real touch's compatibility click. */
-async function clickEl(el: Element) {
-  fireEvent.click(el);
-  await act(async () => {
-    await new Promise((r) => setTimeout(r, 60));
-  });
-}
-
 function type(label: RegExp, value: string) {
   const field = screen.getByLabelText(label) as HTMLInputElement;
   fireEvent.change(field, { target: { value } });
@@ -50,9 +42,12 @@ test('بند 1: التقويم طريقة عرض لنفس الشاشة — ال�
   await ownerOrders();
   await press(screen.getByText('التقويم'));
   await act(async () => { await new Promise((r) => setTimeout(r, 320)); });
-  // العرض صار التقويم: أماكن التقويم ظاهرة تحت المبدّل (نفس الشاشة)
+  // العرض صار التقويم: أماكن التقويم الحقيقية تحت المبدّل (نفس الشاشة)
   expect(document.querySelector('[data-sim-orders-view="calendar"]')).toBeTruthy();
-  expect(screen.getByText(/أسبوع 22\/11\/2026 – 28\/11\/2026/)).toBeTruthy();
+  // PeriodSwitcher الحقيقي بأسبوع البيانات المثبت، وWeekStrip الحقيقية تحته
+  expect(document.querySelector('.mds-period-switcher')).toBeTruthy();
+  expect(screen.getByText('22/11 – 28/11')).toBeTruthy();
+  expect(document.querySelectorAll('.mds-week-strip [data-ds-check="week-strip"] button, .mds-week-strip button').length).toBeGreaterThanOrEqual(7);
   // لا زر رجوع في التقويم (الشاشة نفسها لا سابق لها — ت6)
   expect(screen.queryByRole('button', { name: 'رجوع إلى الطلبات' })).toBeNull();
   // تبويب «الطلبات» ما يزال منتحلًا في الشريط (نفس الشاشة)
@@ -77,8 +72,9 @@ test('بند 1: التقويم طريقة عرض لنفس الشاشة — ال�
     await press(screen.getByText('غدًا'));
     type(/الوقت/, '4:00 م');
     await press(screen.getByText('احفظ الطلب'));
-    // الطلب الجديد في «الجارية»: العميل أولًا ثم المحتوى
-    expect(screen.getAllByText(/سلمى الحوراني · فستان سهرة/).length).toBeGreaterThanOrEqual(1);
+    // الطلب الجديد في «الجارية» بصف OrderRow الحقيقي: الاسم والمحتوى سطران
+    expect(screen.getAllByText('سلمى الحوراني').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/فستان سهرة · طلب/).length).toBeGreaterThanOrEqual(1);
   });
 
   test('الوقت يُطبَّع: «16:00» و«4:00 م» يصيران 16:00، والخطأ له رسالة', async () => {
@@ -121,37 +117,42 @@ test('بند 1: التقويم طريقة عرض لنفس الشاشة — ال�
 
   test('ر3.3: تسليم طلب 1175 من ورقته — حالته صارت «مُسلّم – بانتظار الدفع» ويظل في «يحتاجك» لحين التحصيل', async () => {
     await ownerOrders();
-    // 1175 مجدول في «الجارية» (صف ح38 باللمس — لا بطاقة تحتاجك بعد التعديل)
-    await press(screen.getByText(/طلب 1175/));
+    // 1175 مجدول في «الجارية» بصف OrderRow الحقيقي (السطر الثاني يحمل المعرف)
+    await press(screen.getAllByText(/طلب 1175/)[0]!);
     expect(screen.getByText('تم التسليم')).toBeTruthy();
     await press(screen.getByText('تم التسليم'));
-    // الورقة أُغلقت، وحالة البطاقة صارت «مُسلّم – بانتظار الدفع» — الطلب يظل في «يحتاجك»
-    // (تحصيله ما زال على المالك)، و«السجل» لحين الاكتمال لا يعرضه
-    expect(screen.queryByText(/طلب 1175 · سلمى الحوراني · فستان سهرة — بتالة كتف · مجدول/)).toBeNull();
-    expect(screen.getAllByText(/طلب 1175 .* مُسلّم – بانتظار الدفع/).length).toBeGreaterThanOrEqual(1);
+    // الورقة أُغلقت، وبطاقة OrderCard الحقيقية في «يحتاجك» تحمل شارة الحالة
+    // (الطلب يظل في «يحتاجك» لحين التحصيل)، و«السجل» لحين الاكتمال لا يعرضه
+    expect(screen.queryByText(/فستان سهرة — بتالة كتف · مجدول/)).toBeNull();
+    expect(screen.getAllByText('مُسلّم – بانتظار الدفع').length).toBeGreaterThanOrEqual(1);
     // الرقائق تعمل الآن (كانت عالقة على «الكل»): «السجل» يخفي بطاقة يحتاجك —
     // 1175 لم تُسوَّ بعد فلا هي في السجل — والعودة إلى «الكل» تظهرها مجددًا
-    await press(screen.getByText('السجل'));
+    // (رقاقة الفلتر تحديداً — «السجل» صار أيضاً ترويسة Disclosure الحقيقية)
+    const logChip = () =>
+      [...document.querySelectorAll('button.mds-filter-chip')].find(
+        (c) => c.querySelector('.mds-filter-chip-label')?.textContent === 'السجل',
+      )!;
+    await press(logChip());
     expect(screen.queryByText(/طلب 1175/)).toBeNull();
+    // السجل Disclosure الحقيقي: صفوفه المكتملة والملغاة ظاهرة
     expect(screen.getAllByText(/مكتمل|ملغى/).length).toBeGreaterThanOrEqual(1);
-    await press(screen.getByText('السجل'));
+    await press(logChip());
     expect(screen.getAllByText(/1175/).length).toBeGreaterThanOrEqual(1);
   });
 
   test('اعتماد طلب «يحتاج مراجعة» (1203) يرفع العلم ويبقى مجدولًا في الجارية', async () => {
     await ownerOrders();
-    // 1203 في «يحتاجك» ببطاقته (onClick) — الأول في التطابق
-    await clickEl(screen.getAllByText(/طلب 1203/)[0]!);
+    // 1203 في «يحتاجك» ببطاقة OrderCard الحقيقية — الضغط يفتح ورقته
+    await press(screen.getAllByText(/طلب 1203/)[0]!);
     expect(screen.getByText('اعتمد الطلب')).toBeTruthy();
     await press(screen.getByText('اعتمد الطلب'));
-    // 1203 صار في «الجارية» بشارة «مجدول» (حالة مانج لا تتغير بالاعتماد)
-    const row = screen.getAllByText(/خالد الزعبي · بدلة كاملة/)[0];
-    expect(row).toBeTruthy();
+    // 1203 صار في «الجارية» بصف OrderRow الحقيقي بشارته «مجدول»
+    expect(screen.getAllByText(/خالد الزعبي/).length).toBeGreaterThanOrEqual(1);
   });
 
   test('ورقة الطلب تحمل بياناته كاملة (السعر، الموعد، الحالة، الارتباط)', async () => {
     await ownerOrders();
-    await press(screen.getByText(/طلب 1175/));
+    await press(screen.getAllByText(/طلب 1175/)[0]!);
     expect(screen.getByText('العميل')).toBeTruthy();
     expect(screen.getByText('السعر')).toBeTruthy();
     expect(screen.getByText('الموعد')).toBeTruthy();
