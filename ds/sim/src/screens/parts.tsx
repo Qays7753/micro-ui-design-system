@@ -219,7 +219,8 @@ export function OwnerTabBar() {
     { key: 'market', label: 'السوق', icon: <NavMarketIcon size={24} /> },
   ];
   const order = tabOrder === 'a' ? [items[2]!, items[0]!, items[1]!, items[3]!, items[4]!] : items;
-  const index = order.findIndex((i) => i.key === ui.screen || (ui.screen === 'ordersCalendar' && i.key === 'orders'));
+  // بند 1 — القائمة والتقويم طريقتا عرض لنفس شاشة الطلبات: ui.screen يبقى orders.
+  const index = order.findIndex((i) => i.key === ui.screen);
   return (
     <TabBar
       value={index < 0 ? 2 : index}

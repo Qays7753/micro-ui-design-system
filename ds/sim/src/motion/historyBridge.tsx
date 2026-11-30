@@ -26,8 +26,11 @@ export function HistoryBridge() {
   const prevSheetRef = useRef<string | null>(state.ui.sheet);
   const prevListingRef = useRef<string | null>(state.ui.openListing);
   const prevFwdRef = useRef<string | null>(state.ui.prevScreen);
+  // بند 1 — طريقة عرض الطلبات تدخل التاريخ أيضًا (ت6): التقويم مدخل،
+  // والقائمة تعود به. رجوع أندرويد من التقويم يعود إلى القائمة لا يخرج.
+  const prevOrdersViewRef = useRef<'list' | 'calendar'>(state.ui.ordersView);
 
-  // ت6 — popstate: الورقة العليا أولًا، ثم قصة العرض، ثم الشاشة.
+  // ت6 — popstate: الورقة العليا أولًا، ثم قصة العرض، ثم الشاشة، ثم التقويم.
   useEffect(() => {
     const onPop = () => {
       if (ignorePopRef.current > 0) {
@@ -48,6 +51,11 @@ export function HistoryBridge() {
       if (s.ui.prevScreen !== null) {
         closedByPopRef.current = true;
         dispatch({ type: 'ui/back' });
+        return;
+      }
+      if (s.ui.ordersView === 'calendar') {
+        closedByPopRef.current = true;
+        dispatch({ type: 'ui/ordersView', view: 'list' });
       }
     };
     window.addEventListener('popstate', onPop);
@@ -109,6 +117,24 @@ export function HistoryBridge() {
     ignorePopRef.current += 1;
     window.history.back();
   }, [state.ui.prevScreen]);
+
+  // بند 1 — طريقة عرض الطلبات: التقويم يدفع، والقائمة تعود (نفس التوازن).
+  useEffect(() => {
+    const view = state.ui.ordersView;
+    const prev = prevOrdersViewRef.current;
+    prevOrdersViewRef.current = view;
+    if (prev === view) return;
+    if (view === 'calendar') {
+      window.history.pushState({ simOrdersView: 1 }, '');
+      return;
+    }
+    if (closedByPopRef.current) {
+      closedByPopRef.current = false;
+      return;
+    }
+    ignorePopRef.current += 1;
+    window.history.back();
+  }, [state.ui.ordersView]);
 
   return null;
 }

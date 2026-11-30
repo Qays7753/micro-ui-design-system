@@ -47,15 +47,14 @@ async function enterOwner() {
 }
 
 describe('SA7أ — the owner screens (§5.1)', () => {
-  test('the §5.1 map covers every screen key with its pattern', async () => {
+  test('the §5.1 map covers every screen key with its pattern (بند 1: التقويم طريقة عرض داخل الطلبات لا شاشة)', async () => {
     const { SCREEN_SPECS, laterParts } = await import('./map');
-    expect(SCREEN_SPECS.length).toBeGreaterThanOrEqual(13);
+    expect(SCREEN_SPECS.length).toBeGreaterThanOrEqual(12);
     const keys = SCREEN_SPECS.map((s) => s.key);
     for (const key of [
       'today',
       'finance',
       'orders',
-      'ordersCalendar',
       'movements',
       'delivery',
       'driverOrders',

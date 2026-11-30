@@ -76,30 +76,24 @@ export const SCREEN_SPECS: readonly ScreenSpec[] = [
   },
   {
     key: 'orders',
-    name: 'الطلبات — القائمة',
+    name: 'الطلبات',
     roles: ['owner'],
     pattern: '2.2.5',
     parts: [
-      { component: 'PageHeader', note: '«الطلبات» + «طلب جديد» (أساسي مضغوط)' },
-      { component: 'SegmentedControl', note: '«القائمة» / «التقويم»' },
+      // بند 1 (ملاحظات المالك 0.3.14): «القائمة» و«التقويم» طريقتا عرض لنفس
+      // الشاشة لا شاشتان — العنوان والمبدّل وشريط التبويبات ثابتة عبر
+      // الطريقتين، والمحتوى تحت المبدّل يتبدل بتلاشٍ (ح10 بلا انزياح).
+      { component: 'PageHeader', note: '«الطلبات» + «طلب جديد» (أساسي مضغوط) — ثابتة عبر طريقتي العرض' },
+      { component: 'SegmentedControl', note: '«القائمة» / «التقويم» — ثابت عبر طريقتي العرض' },
       { component: 'FilterChips', note: 'الحالات (القائمة)' },
       { component: 'OrderCard', later: true, note: '«يحتاجك»: يحتاج مراجعة ← جاهز ← تم التسليم ← مسودة' },
       { component: 'ObjectRow', note: '«الجارية»: صفوف بعلامة العميل والمحتوى والموعد والشارة' },
       { component: 'Disclosure', later: true, note: '«السجل»: تمت التسوية وملغى' },
-    ],
-  },
-  {
-    key: 'ordersCalendar',
-    name: 'الطلبات — التقويم',
-    roles: ['owner'],
-    pattern: '2.2.5',
-    parts: [
-      { component: 'PageHeader', note: '«الطلبات» + «طلب جديد» (أساسي مضغوط)' },
-      { component: 'SegmentedControl', note: '«القائمة» / «التقويم»' },
-      { component: 'PeriodSwitcher', later: true, note: 'أسبوع: 22/11 – 28/11' },
-      { component: 'WeekStrip', later: true, note: 'الأسبوع بنقاط عنصره (الخميس 1، الجمعة 2، السبت 2)' },
-      { component: 'DayTimeline', later: true, note: 'يوم فيه موعد بمدة (28/11 طلب 1192: 10:00 ص · 30 دقيقة)' },
-      { component: 'AgendaList', later: true, note: 'بقية الأيام' },
+      // طريقة عرض «التقويم» (نفس الشاشة تحت المبدّل):
+      { component: 'PeriodSwitcher', later: true, note: 'التقويم: أسبوع 22/11 – 28/11' },
+      { component: 'WeekStrip', later: true, note: 'التقويم: الأسبوع بنقاط عنصره (الخميس 1، الجمعة 2، السبت 2)' },
+      { component: 'DayTimeline', later: true, note: 'التقويم: يوم فيه موعد بمدة (28/11 طلب 1192: 10:00 ص · 30 دقيقة)' },
+      { component: 'AgendaList', later: true, note: 'التقويم: بقية الأيام' },
     ],
   },
   {

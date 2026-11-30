@@ -48,7 +48,8 @@ export function ScreenRouter() {
     case 'movements':
       return <MovementsScreen />;
     case 'orders':
-    case 'ordersCalendar':
+      // بند 1 (ملاحظات المالك 0.3.14): القائمة والتقويم طريقتا عرض لنفس
+      // الشاشة داخل OrdersScreen — ordersCalendar لم يعد شاشة.
       return <OrdersScreen />;
     case 'delivery':
       return <DeliveryScreen />;

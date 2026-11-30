@@ -17,8 +17,9 @@ import { useSim } from '../state/store';
 import { OwnerTabBar, ReviewerTabBar } from '../screens/parts';
 import type { Screen } from '../state/types';
 
-/** شاشات المالك ذات التبويبات (§5.1) — الحركات شاشة فرعية بلا شريط. */
-const OWNER_TABS: readonly Screen[] = ['today', 'finance', 'orders', 'ordersCalendar', 'delivery', 'market'];
+/** شاشات المالك ذات التبويبات (§5.1) — الحركات شاشة فرعية بلا شريط.
+ *  بند 1: التقويم طريقة عرض داخل «الطلبات» — ليست شاشة. */
+const OWNER_TABS: readonly Screen[] = ['today', 'finance', 'orders', 'delivery', 'market'];
 /** شاشات المراجع ذات التبويبات. */
 const REVIEWER_TABS: readonly Screen[] = ['review', 'reports', 'drivers'];
 

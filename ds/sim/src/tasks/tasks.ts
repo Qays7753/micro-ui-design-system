@@ -121,7 +121,8 @@ export const TASKS: readonly TaskDef[] = [
     startScreen: 'orders',
     steps: ['«التقويم» ← اضغط يوم الغد'],
     expectedErrors: ['يوم بلا عناصر: EmptyState بلا زر'],
-    condition: (s) => s.ui.screen === 'ordersCalendar' && s.ui.selectedDate === '2026-11-28',
+    // بند 1: التقويم طريقة عرض داخل شاشة الطلبات نفسها.
+    condition: (s) => s.ui.screen === 'orders' && s.ui.ordersView === 'calendar' && s.ui.selectedDate === '2026-11-28',
   },
   {
     id: 'ر3.3',

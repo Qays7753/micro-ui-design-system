@@ -492,8 +492,11 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'ui/navigate': {
       // M5 — kind يحمل طريقة الوصول للانتقال (ح08/ح10): الشاشة الفرعية
       // تحفظ التي جاءت منها (prevScreen) ليصح الرجوع؛ التبويب يصفّرها.
+      // بند 1 (ملاحظات المالك 0.3.14): مغادرة شاشة الطلبات تعيد طريقة
+      // العرض إلى «القائمة» — وجسر التاريخ يوازن مدخل التقويم.
       const kind = action.kind ?? 'tab';
       const sub = kind === 'forward' && state.ui.prevScreen === null;
+      const leavingOrders = state.ui.screen === 'orders' && action.screen !== 'orders';
       return {
         ...state,
         ui: {
@@ -501,6 +504,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
           screen: action.screen,
           navKind: kind,
           prevScreen: sub ? state.ui.screen : null,
+          ordersView: leavingOrders ? 'list' : state.ui.ordersView,
         },
       };
     }
@@ -514,6 +518,10 @@ export function reducer(state: SimState, action: SimAction): SimState {
     }
     case 'ui/selectDate':
       return { ...state, ui: { ...state.ui, selectedDate: action.date } };
+    case 'ui/ordersView':
+      // بند 1 — تبديل طريقة العرض على نفس الشاشة (بلا انتقال شاشة).
+      if (state.ui.ordersView === action.view) return state;
+      return { ...state, ui: { ...state.ui, ordersView: action.view } };
     case 'ui/openListing':
       return { ...state, ui: { ...state.ui, openListing: action.id, sheet: null } };
     case 'ui/openSheet':

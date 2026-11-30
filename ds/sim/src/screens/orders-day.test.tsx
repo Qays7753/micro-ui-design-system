@@ -46,6 +46,28 @@ async function ownerOrders() {
 }
 
 describe('جولة المستخدم — الطلبات تعمل من أولها لآخرها', () => {
+test('بند 1: التقويم طريقة عرض لنفس الشاشة — الترويسة والمبدّل ثابتان، ولا رجوع، ورجوع أندرويد يعود للقائمة', async () => {
+  await ownerOrders();
+  await press(screen.getByText('التقويم'));
+  await act(async () => { await new Promise((r) => setTimeout(r, 320)); });
+  // العرض صار التقويم: أماكن التقويم ظاهرة تحت المبدّل (نفس الشاشة)
+  expect(document.querySelector('[data-sim-orders-view="calendar"]')).toBeTruthy();
+  expect(screen.getByText(/أسبوع 22\/11\/2026 – 28\/11\/2026/)).toBeTruthy();
+  // لا زر رجوع في التقويم (الشاشة نفسها لا سابق لها — ت6)
+  expect(screen.queryByRole('button', { name: 'رجوع إلى الطلبات' })).toBeNull();
+  // تبويب «الطلبات» ما يزال منتحلًا في الشريط (نفس الشاشة)
+  const ordersTab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
+  expect(ordersTab.getAttribute('aria-current')).toBe('page');
+  // رجوع أندرويد (popstate) يعود إلى القائمة لا يخرج من الشاشة
+  await act(async () => {
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    await new Promise((r) => setTimeout(r, 320));
+  });
+  expect(document.querySelector('[data-sim-orders-view="list"]')).toBeTruthy();
+  // الرقاقات (القائمة) عادت — نفس الشاشة بلا انزلاق
+  expect(screen.getByText('الكل')).toBeTruthy();
+});
+
   test('ر3.1: طلب جديد لسلمى 45 د غدًا 4:00 م بحالة مؤكد', async () => {
     await ownerOrders();
     await press(screen.getByText('طلب جديد'));

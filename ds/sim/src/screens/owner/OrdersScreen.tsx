@@ -1,10 +1,13 @@
 /**
- * OrdersScreen — «الطلبات» (§2.2.5): the list and the calendar behind the
- * SegmentedControl. The list: the filter chips (real), the «يحتاجك» cards'
- * places (OrderCard — batch-2 markers), the «الجارية» rows (real ObjectRow —
- * the map names them so), and «السجل» (Disclosure marker). The calendar:
- * the PeriodSwitcher / WeekStrip / DayTimeline / AgendaList places, with the
- * week's live per-day counts from §5.2.5.
+ * OrdersScreen — «الطلبات» (§2.2.5) — بند 1 (ملاحظات المالك 0.3.14):
+ * «القائمة» و«التقويم» **طريقتا عرض لنفس الشاشة** لا شاشتان: العنوان
+ * والمبدّل وشريط التبويبات ثابتة، والمحتوى تحت المبدّل يتبدل بتلاشٍ فقط
+ * (ح10 بلا انزياح — بلا انزلاق ولا إزاحة)، ولا زر رجوع في التقويم، ورجوع
+ * أندرويد يعود من التقويم إلى القائمة (ت6 — جسر التاريخ في historyBridge).
+ *
+ * القائمة: رقاقات الفلتر الحقيقية، أماكن «يحتاجك» (OrderCard)، صفوف
+ * «الجارية» (ObjectRow حقيقي)، و«السجل» (Disclosure). التقويم: أماكن
+ * PeriodSwitcher / WeekStrip / DayTimeline / AgendaList بعدّاد الأسبوع الحي.
  */
 import {
   ConfirmSheet,
@@ -19,9 +22,11 @@ import {
   EntityMark,
 } from '@micro/ds';
 import type { ChipOption, SegmentOption } from '@micro/ds';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, LaterMark, projectView, LaterComp } from '../parts';
+import { useMotionPrefs } from '../../motion/motionPrefs';
+import { MOTION } from '../../motion/tokens';
 import { SimEdgeBack } from '../../motion/edgeBack';
 import { useFlipRows } from '../../motion/flipRows';
 import { usePresence } from '../../motion/usePresence';
@@ -60,6 +65,56 @@ const SEGMENTS: readonly SegmentOption[] = [
 
 function statusOf(o: Order) {
   return STATUS[orderStatusOf(o)];
+}
+
+/** بند 1 — تلاشٍ بين طريقتي العرض على نفس الشاشة (ح10 بلا انزياح):
+ *  الخارجة opacity 1→0 في tab.out 120 بـexit، والداخلة 0→1 في tab.in 200
+ *  بـmicro، معًا وبلا translateY — والخارجة pointer-events:none (قاعدة 3.5-1).
+ *  الطبقة الخارجة تثبّت نص الشاشة السابق كما في screenPresence. */
+function OrdersViewFade({ activeKey, bodies }: {
+  activeKey: 'list' | 'calendar';
+  bodies: Record<'list' | 'calendar', ReactNode>;
+}) {
+  const [shown, setShown] = useState(activeKey);
+  const [navCount, setNavCount] = useState(0);
+  const [leavingKey, setLeavingKey] = useState<'list' | 'calendar' | null>(null);
+  const labScale = useMotionPrefs().labScale;
+
+  // تعديل حالة وقت الرسم بالنمط الموثق (screenPresence نفسه).
+  if (shown !== activeKey) {
+    setLeavingKey(shown);
+    setShown(activeKey);
+    setNavCount((c) => c + 1);
+  }
+
+  useEffect(() => {
+    if (!leavingKey) return undefined;
+    const ms = typeof window.AnimationEvent === 'function' ? MOTION.tab.out * labScale + 80 : 0;
+    const t = window.setTimeout(() => setLeavingKey(null), ms);
+    return () => window.clearTimeout(t);
+  }, [leavingKey, navCount, labScale]);
+
+  return (
+    <div className="sim-view-host">
+      {leavingKey ? (
+        <div
+          className="sim-view-layer sim-view-layer--leaving"
+          data-ds-view="exit"
+          data-sim-orders-view={leavingKey}
+          aria-hidden="true"
+        >
+          {bodies[leavingKey]}
+        </div>
+      ) : null}
+      <div
+        className="sim-view-layer"
+        data-ds-view={navCount === 0 ? 'idle' : 'enter'}
+        data-sim-orders-view={activeKey}
+      >
+        {bodies[activeKey]}
+      </div>
+    </div>
+  );
 }
 
 /** «الجارية» بمانج: كل ما لم يُسلّم ولم يُلغ (مجدول ومتأخر)، والسجل
@@ -162,7 +217,7 @@ export function OrdersScreen() {
   return (
     <SimEdgeBack>
     <div className="sim-screen" data-sim-screen-body="orders">
-      <ContextBarShell backTo={state.ui.screen === 'ordersCalendar' ? 'الطلبات' : undefined} />
+      <ContextBarShell />
       <PageHeader
         label="الطلبات"
         trailing={
@@ -173,13 +228,11 @@ export function OrdersScreen() {
       />
       <SegmentedControl
         leading={SEGMENTS}
-        value={state.ui.screen === 'ordersCalendar' ? 'calendar' : 'list'}
+        value={state.ui.ordersView}
         onChange={(v) =>
-          dispatch(
-            v === 'calendar'
-              ? { type: 'ui/navigate', screen: 'ordersCalendar', kind: 'forward' }
-              : { type: 'ui/back' },
-          )
+          // بند 1 — نفس الشاشة: التبديل يغيّر طريقة العرض فقط (تلاشٍ بلا
+          // انزلاق ولا انتقال شاشة)، ورجوع أندرويد يوازنه جسر التاريخ.
+          dispatch({ type: 'ui/ordersView', view: v as 'list' | 'calendar' })
         }
         label="طريقة عرض الطلبات"
       />
@@ -191,10 +244,13 @@ export function OrdersScreen() {
           // وصل المستخدم للأعلى بنفسه: إدراج المحجوز وإخفاء الشريط (ح16).
           if (scrollTopRef.current <= 8 && state.ui.heldNew.length) dispatch({ type: 'ui/releaseNew' });
         }}
-        {...(state.ui.screen === 'ordersCalendar' ? {} : staggerRootAttrs(stagger))}
+        {...(state.ui.ordersView === 'list' ? staggerRootAttrs(stagger) : {})}
       >
-      {state.ui.screen === 'ordersCalendar' ? (
-        <>
+      <OrdersViewFade
+        activeKey={state.ui.ordersView}
+        bodies={{
+          calendar: (
+            <>
           <div className="sim-later-inline" data-sim-later="PeriodSwitcher">
             <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PeriodSwitcher" /></span>
             <span className="sim-later__note">أسبوع {dateDisplay(WEEK_START)} – {dateDisplay(WEEK_END)}</span>
@@ -228,9 +284,10 @@ export function OrdersScreen() {
               </span>
             </div>
           )}
-        </>
-      ) : (
-        <>
+            </>
+          ),
+          list: (
+            <>
           {heldNew.length ? (
             <div className="sim-new-bar" data-sim-presence="entering" data-sim-new-bar={heldNew.length}>
               <Button
@@ -294,8 +351,10 @@ export function OrdersScreen() {
               <span className="sim-later__note">{`«السجل»: ${log.map((o) => `طلب ${o.id} ${statusOf(o).label}`).join('، ')}`}</span>
             </div>
           ) : null}
-        </>
-      )}
+            </>
+          ),
+        }}
+        />
       </div>
       {detrackId ? (
         <ConfirmSheet

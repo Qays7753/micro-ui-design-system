@@ -14,7 +14,6 @@ export const SCREEN_NAMES = {
   today: 'مشروعي الآن',
   finance: 'المالية',
   orders: 'الطلبات',
-  ordersCalendar: 'الطلبات — التقويم',
   delivery: 'التوصيل',
   driverOrders: 'التوصيل — الطلبات',
   myJobs: 'التوصيل — مهامي',

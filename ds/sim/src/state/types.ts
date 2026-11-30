@@ -24,8 +24,7 @@ import type { AskResult } from '../ask/types';
 export type Screen =
   | 'today' // مشروع اليوم
   | 'finance' // المالية
-  | 'orders' // الطلبات — القائمة
-  | 'ordersCalendar' // الطلبات — التقويم
+  | 'orders' // الطلبات — القائمة والتقويم طريقتا عرض لنفس الشاشة (بند 1)
   | 'movements' // الحركات — المجموعة الكاملة (10.2 (3))، شاشة فرعية من المالية
   | 'delivery' // التوصيل
   | 'driverOrders' // التوصيل — جزء «الطلبات» (السائق)
@@ -48,6 +47,11 @@ export interface UiState {
   prevScreen: Screen | null;
   /** The calendar's selected day (ر3.2). */
   selectedDate: string | null;
+  /** ملاحظات المالك 0.3.14 (بند 1) — «القائمة» و«التقويم» طريقتا عرض لنفس
+   *  شاشة الطلبات لا شاشتان: العنوان والمبدّل وشريط التبويبات ثابتة، والمحتوى
+   *  تحت المبدّل يتبدل بتلاشٍ فقط (ح10 بلا انزياح — بلا انزلاق ولا إزاحة).
+   *  لا زر رجوع في التقويم، ورجوع أندرويد يعود من التقويم إلى القائمة (ت6). */
+  ordersView: 'list' | 'calendar';
   /** The market listing whose details are open (ر5.1). */
   openListing: string | null;
   /** The open object/form sheet id, or null. */
@@ -245,6 +249,7 @@ export type SimAction =
   | { type: 'ui/navigate'; screen: Screen; kind?: 'tab' | 'forward' }
   | { type: 'ui/back' }
   | { type: 'ui/selectDate'; date: string | null }
+  | { type: 'ui/ordersView'; view: 'list' | 'calendar' } // بند 1: طريقة عرض نفس الشاشة
   | { type: 'ui/openListing'; id: string | null }
   | { type: 'ui/openSheet'; id: string | null }
   | { type: 'ui/land/activate' } // ح26: LandedWatcher يفعّل المعلّق عند onClosed

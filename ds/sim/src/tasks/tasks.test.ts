@@ -103,10 +103,10 @@ describe('SA5 · each condition on its synthetic state', () => {
     // The ORIGINAL 1175 (same values, dated 27/11) never satisfies it.
     expect(TASKS[4]!.condition(S())).toBe(false);
   });
-  it('ر3.2: the calendar open with 28/11 selected', () => {
-    const s = run({ type: 'ui/navigate', screen: 'ordersCalendar' }, { type: 'ui/selectDate', date: '2026-11-28' });
+  it('ر3.2: the calendar open with 28/11 selected (بند 1: التقويم طريقة عرض في شاشة الطلبات)', () => {
+    const s = run({ type: 'ui/navigate', screen: 'orders' }, { type: 'ui/ordersView', view: 'calendar' }, { type: 'ui/selectDate', date: '2026-11-28' });
     expect(TASKS[5]!.condition(s)).toBe(true);
-    expect(TASKS[5]!.condition(run({ type: 'ui/navigate', screen: 'ordersCalendar' }))).toBe(false);
+    expect(TASKS[5]!.condition(run({ type: 'ui/navigate', screen: 'orders' }, { type: 'ui/ordersView', view: 'calendar' }))).toBe(false);
   });
   it('ر3.3: 1175 مُسلّم – بانتظار الدفع', () => {
     expect(TASKS[6]!.condition(run({ type: 'order/deliver', id: '1175' }))).toBe(true);

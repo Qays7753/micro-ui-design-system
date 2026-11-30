@@ -1122,6 +1122,49 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   }
 }
 
+/* === بند 1 (ملاحظات المالك 0.3.14) — تلاشٍ بين طريقتي عرض الطلبات ===
+   «القائمة» و«التقويم» طريقتا عرض لنفس الشاشة: العنوان والمبدّل وشريط
+   التبويبات ثابتة، والمحتوى تحت المبدّل يتبدل بتلاشٍ ح10 **بلا انزياح**
+   (بلا انزلاق ولا إزاحة): الخارجة tab.out 120 بـexit، والداخلة tab.in 200
+   بـmicro، معًا. الخارجة pointer-events:none (قاعدة 3.5-1). */
+
+.sim-view-host {
+  position: relative;
+}
+
+.sim-view-layer--leaving {
+  pointer-events: none;
+}
+
+[data-ds-motion-tier] .sim-view-layer--leaving[data-ds-view='exit'] {
+  animation: ds-view-out
+    calc(var(--ds-motion-tab-out) * var(--ds-motion-scale)) var(--ds-motion-ease-exit)
+    forwards;
+}
+
+[data-ds-motion-tier] .sim-view-layer[data-ds-view='enter'] {
+  animation: ds-view-in
+    calc(var(--ds-motion-tab-in) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
+}
+
+@keyframes ds-view-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ds-view-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* ح37 — الجواب والمسودة: رسالة جديدة opacity + translateY(8)→0 في sm 200
    بـmicro — **بلا حركة على النص** (ق1: لا animation على عناصر النص). */
 @keyframes ds-answer-in {
