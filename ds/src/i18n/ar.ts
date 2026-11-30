@@ -804,6 +804,13 @@ export const ar = {
   'title.notificationCenter': { kind: 'title', text: 'مركز الإشعارات' },
   'lab.h.notificationCenter': { kind: 'title', text: 'ورقة الإشعارات' },
   'lab.notificationCenterHint': { kind: 'help', text: 'الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.' },
+  // MANAGE §3.6 (MA3.6) — the alert cards' lab garden: the reminder line's
+  // fixed words (the template r.prompt carries Money nodes inside, so the
+  // lab composes the prefix/suffix around them — the words themselves are
+  // r.prompt's own, verbatim).
+  'lab.alertCards': { kind: 'badge', text: 'بطاقات مانج' },
+  'r.prompt_prefix': { kind: 'sentence', text: 'رصيدك المسجَّل' },
+  'r.prompt_suffix': { kind: 'sentence', text: 'هل يطابق الموجود فعلاً؟' },
   // MANAGE §3.5 (MA3.5) — the fullscreen form sheet's lab garden.
   'lab.fullSheetOverlay': { kind: 'badge', text: 'بملء الشاشة' },
   'lab.fullSheetAnatomy': { kind: 'badge', text: 'تشريح الرأس' },
