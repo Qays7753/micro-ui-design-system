@@ -49,12 +49,14 @@
   display: inline-flex;
   align-items: center;
   gap: var(--mds-space-4);
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
 }
 
 .mds-line-item-row-editor .mds-quantity-stepper {
   width: 160px;
-  max-width: 160px;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .mds-line-item-row-editor .mds-quantity-stepper-input {

@@ -15,6 +15,7 @@
 /* The input: the TextField look — 56, r-md, hairline; the error state
    rides the field-problem border. */
 .mds-name-field-input {
+  box-sizing: border-box;
   width: 100%;
   min-height: var(--mds-size-field);
   border-radius: var(--mds-radius-md);
