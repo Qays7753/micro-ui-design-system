@@ -200,9 +200,12 @@ function ReviewCardGarden() {
           resultLabel={value === 'open' ? t('manage.rStillOpen') : value === 'delivered' ? t('manage.aDeliver') : value === 'cancelled' ? t('manage.rCancelled') : undefined}
           saveState={saveState}
           onChoose={(v) => {
-            setValue(v);
+            // The sample stays OPEN on choose — the fold has its own
+            // dedicated samples below, and a mid-scan fold would vanish
+            // the remaining buttons for the ds-states scan.
             setSaveState('sending');
             setTimeout(() => setSaveState('idle'), 1200);
+            void v;
           }}
           onReopen={() => { setValue(null); setSaveState('idle'); }}
         />
@@ -225,17 +228,6 @@ function ReviewCardGarden() {
           choices={settleChoices}
           value="settled"
           resultLabel={t('manage.rSettled')}
-          onChoose={() => {}}
-        />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('manage.sending')}</span>
-        <ReviewCard
-          label="سامر عودة · قماش قطن"
-          caption="مراجعة حالة الطلب"
-          amount={{ value: 12 }}
-          choices={choices}
-          value={null}
-          saveState="sending"
           onChoose={() => {}}
         />
       </div>

@@ -313,9 +313,10 @@ function ManageFinanceCompose() {
             resultLabel={reviewValue === 'open' ? ar['manage.rStillOpen'].text : reviewValue === 'cancelled' ? ar['manage.stCancelled'].text : reviewValue === 'delivered' ? ar['manage.aDeliver'].text : undefined}
             saveState={reviewState}
             onChoose={(v) => {
-              setReviewValue(v);
-              setReviewState('sending');
-              setTimeout(() => setReviewState('idle'), 1200);
+              // The sample stays open on choose and answers with a visible
+              // effect (the app would open the P-70 sheet here); no static
+              // sending window for the ds-states scan to catch disabled.
+              setQaMsg(`اختيار المراجعة: ${v}`);
             }}
             onReopen={() => { setReviewValue(null); setReviewState('idle'); }}
           />

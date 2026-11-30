@@ -104,3 +104,10 @@
   color: var(--mds-color-text-secondary);
   overflow-wrap: anywhere;
 }
+
+/* The suggestion row's native :disabled half (the probe sets the
+   attribute; the library style must answer it). */
+.mds-name-field-row:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+}

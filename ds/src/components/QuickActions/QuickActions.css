@@ -126,3 +126,20 @@
 .mds-quick-actions-row--disabled .mds-quick-actions-row-icon {
   color: var(--mds-color-disabled-fg);
 }
+
+/* The native :disabled half — the probe (and the platform) set the
+   attribute directly, so the muted style must ride the pseudo too. */
+.mds-quick-actions-chip:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+}
+.mds-quick-actions-chip:disabled .mds-quick-actions-chip-icon {
+  color: var(--mds-color-disabled-fg);
+}
+.mds-quick-actions-row:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+}
+.mds-quick-actions-row:disabled .mds-quick-actions-chip-icon {
+  color: var(--mds-color-disabled-fg);
+}

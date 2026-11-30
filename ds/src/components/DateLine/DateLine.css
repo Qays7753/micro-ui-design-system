@@ -77,3 +77,9 @@
   line-height: var(--mds-type-caption-strong-line);
   font-weight: var(--mds-type-caption-strong-weight);
 }
+
+/* The native :disabled half — the attribute may arrive without the class. */
+.mds-date-line-row:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+}
