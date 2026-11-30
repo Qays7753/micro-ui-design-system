@@ -33,8 +33,8 @@ async function clickEl(el: Element) {
   });
 }
 
-function type(label: RegExp, value: string) {
-  const field = screen.getByLabelText(label) as HTMLInputElement;
+function type(label: RegExp, value: string, selector?: string) {
+  const field = screen.getByLabelText(label, selector ? { selector } : {}) as HTMLInputElement;
   fireEvent.change(field, { target: { value } });
 }
 
@@ -52,10 +52,29 @@ async function ownerFinance() {
 
 /** A SegmentedControl segment press: the first button with that exact name
  *  (the caller passes an index when من/إلى duplicate the names). */
+/** كل أزرار الورقة المفتوحة (الخلفية خلف الورقة تحمل أسماء متشابهة —
+    مثل بطاقات الصناديق — فالبحث محصور في الورقة). */
+function sheetButtons(name: RegExp): HTMLElement[] {
+  // كل الأوراق المفتوحة (المتداخلة فوق بعضها بترتيب DOM لا يضمن الأعلى).
+  return [...document.querySelectorAll('.mds-sheet')].flatMap(
+    (sheet) =>
+      [...sheet.querySelectorAll<HTMLElement>('[role="button"], button, [role="option"]')].filter(
+        (b) => (b.getAttribute('aria-label') ?? b.textContent ?? '').match(name) !== null,
+      ),
+  );
+}
+
 async function pick(name: string, index = 0) {
-  const el = screen.getAllByRole('button', { name }).filter((b) => b.classList.contains('mds-segment'))[index]
-    ?? screen.getAllByRole('button', { name })[index]!;
+  // متحكم النوع الحقيقي: أجزاؤه أزرار داخل الورقة.
+  const el = sheetButtons(new RegExp(`^${name}$`))[index]!;
   await press(el);
+}
+
+/** اختيار صندوق من FundPicker الحقيقي: صندوقان فيجّان فالنمط رقاقات
+    (radiogroup بأسماء بالأرصدة) — نعين بالنمط وموضع الحقل داخل الورقة. */
+async function pickFund(name: RegExp, occurrence = 0) {
+  await press(sheetButtons(name)[occurrence]!);
+  await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
 }
 
 describe('جولة المستخدم — المالية تعمل من أولها لآخرها', () => {
@@ -65,8 +84,18 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     await clickEl(screen.getByText('بيع أو طلب'));
     await pick('داخل');
     type(/المبلغ/, '145.750');
-    await pick('حساب');
-    type(/الطرف/, 'سلمى الحوراني');
+    // FundPicker الحقيقي: صندوقان رقاقات بأسماء بالأرصدة — رقاقة «حساب»
+    await pickFund(/^حساب/);
+    // PartyPicker الحقيقي: الحقل ← الورقة ← كتابة الاسم ← صف الإضافة
+    await press(sheetButtons(/^الطرف/)[0]!);
+    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+    // ورقة الطرف: حقل البحث بعنوان «الطرف» — سلمى من الأطراف المعروفين
+    //  فصفها يظهر مباشرة (والضغط يختارها ويغلق الورقة)
+    type(/الطرف/, 'سلمى الحوراني', 'input');
+    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+    // نص الصف يبدأ بعلامة الحرف (س) قبل الاسم — النمط بلا مرساة
+    await press(sheetButtons(/سلمى الحوراني/)[0]!);
+    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
     await press(screen.getByText('احفظ الحركة'));
     // الحركة حُفظت: رصيد حساب صار 324.250 + 145.750 = 470.000 — رصيد بطاقة
     //  FundCard الحقيقية (Money lg في البطاقة، لا سطر «الرصيد الآن»)
@@ -87,16 +116,17 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     await clickEl(screen.getByText('بيع أو طلب'));
     await pick('تحويل');
     type(/المبلغ/, '45');
-    // «من» = نقد، «إلى» = حساب (الأسماء مكررة بين المن وإلى)
-    await pick('نقد', 0);
-    await pick('حساب', 1);
-    // جرّب نفس الصندوق مرتين: خطأ ظاهر والحفظ معطّل
-    await pick('نقد', 1);
+    // FundPicker الحقيقيان: «من» = نقد (الرقاقة الأولى) ثم «إلى» = حساب
+    //  (الرقاقة الثانية — الأسماء مكررة بين المجموعتين فنعين بالموضع)
+    await pickFund(/^نقد/, 0);
+    await pickFund(/^حساب/, 1);
+    // جرّب الصندوق نفسه في «إلى»: خطأ ظاهر والحفظ معطّل
+    await pickFund(/^نقد/, 1);
     expect(screen.getByText('من وإلى لا يكونان الصندوق نفسه.')).toBeTruthy();
     const save = screen.getByText('احفظ الحركة').closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
-    // صحّح إلى حساب واحفظ
-    await pick('حساب', 1);
+    // صحّح «إلى» إلى حساب واحفظ
+    await pickFund(/^حساب/, 1);
     await press(save);
     // حساب صار 324.250 + 45 = 369.250 — بطاقة FundCard الحقيقية
     const bankCard = [...document.querySelectorAll('.mds-fund-card')]

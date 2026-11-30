@@ -513,81 +513,11 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 
 /* === M7 — الحالات (ح24–ح29، ح31) والحفظ داخل الزر (ح40، §6.1 مانج) === */
 
-/* ح40 — الحفظ داخل الزر (تعارض 11): ActionBar للمكتبة بلا saveState —
-   غلاف SaveButton يركّبه ويدير الحالة بالصفات على .sim-save-bar.
-   التسمية تخرج/تعود بـopacity (تحتفظ بمساحتها فالعرض ثابت ±0.5)،
-   والدوّار يظهر بعد مهلة 300 من الزر نفسه (ح24 انتقلت مهلته إلى هنا)،
-   و✓ مطلقة فوق الزر تُكشف بالقصّ. عند النقل تدخل الحالة Button نفسه. */
-.sim-save-bar .mds-action-bar-primary {
-  position: relative;
-}
-
-.sim-save-bar .mds-action-bar-primary .mds-button-label {
-  transition: opacity calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale))
-    var(--ds-motion-ease-micro);
-}
-
-/* sending بعد 300: التسمية opacity 1→0 (والدوّار يظهر بالشيم أدناه). */
-.sim-save-bar[data-sim-send-shown='true'] .mds-action-bar-primary .mds-button-label,
-.sim-save-bar[data-sim-save='saved'] .mds-action-bar-primary .mds-button-label {
-  opacity: 0;
-}
-
-/* saved: خروج التسمية المبكرة بـexit.xs 80 (الدوّار يُنزع فورًا — تعارض 14:
-   زر المكتبة لا يتركه يخرج، و✓ تحل محله في الإطار نفسه؛ عند النقل يختم). */
-.sim-save-bar[data-sim-save='saved'] .mds-action-bar-primary .mds-button-label {
-  transition-duration: calc(var(--ds-motion-exit-xs) * var(--ds-motion-scale));
-}
-
-/* sending بعد 300: الدوّار يظهر بتلاشٍ duration.xs (ح40: كلاهما xs). */
-.sim-save-bar[data-sim-send-shown='true'] .mds-button-spinner {
-  animation: sim-fade-in calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale))
-    var(--ds-motion-ease-micro);
-}
-
-/* failed: التسمية تعود فورًا بلا حركة (ح29 — لا انتقال على الخطأ). */
-.sim-save-bar[data-sim-save='failed'] .mds-action-bar-primary .mds-button-label {
-  opacity: 1;
-  transition: none;
-}
-
-@keyframes sim-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* ✓ الحفظ: تُكشف من اليسار إلى اليمين (اتجاه الرسم، لا يُعكس — خريطة RTL)
-   في check-draw 300 بـease-out. تقليل الحركة: كاملة فورًا (§6.2-7). */
-.sim-save-check {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  clip-path: inset(0 100% 0 0);
-  color: var(--mds-color-on-anchor);
-}
-
-.sim-save-bar[data-sim-save='saved'] .sim-save-check {
-  animation: sim-save-draw calc(var(--ds-motion-check-draw) * var(--ds-motion-scale)) ease-out
-    forwards;
-}
-
-@keyframes sim-save-draw {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-[data-ds-motion-reduced='true'] .sim-save-bar[data-sim-save='saved'] .sim-save-check {
-  animation: none;
-  clip-path: inset(0 0 0 0);
+/* ح40 — الحفظ داخل الزر انتقل إلى Button الحقيقي (MA3.4 ن-خ19):
+   الحالة والقصّ والإعلان في المكتبة نفسها — بلا شيم. الزر يمتد بعرض
+   النموذج كما كان الشريط. */
+.sim-save-btn {
+  inline-size: 100%;
 }
 
 /* منطقة الإعلان المخفية لقارئ الشاشة (ق3 ح40 — «حُفظ» مرة واحدة بأدب). */

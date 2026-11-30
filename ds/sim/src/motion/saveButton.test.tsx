@@ -1,12 +1,8 @@
 /**
- * اختبارات ح40 — الحفظ داخل الزر (SaveButton، §6.1 مانج):
- *  - الانتقال المبكر (ح24): حفظٌ يعود قبل 300 لا يظهر «يُرسل…» أصلًا،
- *    و✓ تُكشف وonSaveShown عند 500 من saved (ق1).
- *  - الحفظ البطيء: «يُرسل…»/الدوّار عند 300 (data-sim-send-shown)،
- *    وonSaveShown عند 500 من saved لا من الضغط.
- *  - الفشل: التسمية تعود فورًا (ح29) وonFailed يُستدعى.
- *  - ق3: «حُفظ» في منطقة aria-live بأدب — وبلا نص ظاهر (§6.2-4).
- *  - ✓ مطلقة داخل الزر (العرض لا يحركها) والتسمية تخفت بـopacity.
+ * اختبارات ح40 — الحفظ داخل الزر (SaveButton بعد المرحلة 3): الغلاف آلة
+ * حالة رفيعة فوق حفظ Button الحقيقي (MA3.4 ن-خ19) — سلوك الحالة نفسه
+ * (مهلة 300، القصّ، الإعلان «حُفظ»، save-hold) في المكتبة وتُختبر هناك؛
+ * هنا تُختبر التركيبة: الضغط → sending → النتيجة → onSaveShown/failed.
  */
 import { act, fireEvent, render } from '@testing-library/react';
 import { createRef, type RefObject } from 'react';
@@ -52,101 +48,70 @@ function Harness({
   );
 }
 
-describe('ح40 — SaveButton', () => {
-  it('الانتقال المبكر: حفظ لحظي لا يظهر «يُرسل…» وonSaveShown عند 500 من saved', async () => {
+describe('ح40 — SaveButton على حفظ Button الحقيقي', () => {
+  it('الانتقال المبكر: حفظٌ لحظي يمرّ إلى ✓ وonSaveShown بعد save-hold من المكتبة', async () => {
     const { getByRole, getByTestId } = render(<Harness save={() => Promise.resolve()} />);
     const button = getByRole('button', { name: 'احفظ' });
     pressSave(getByRole);
-    const bar = button.closest('.sim-save-bar') as HTMLElement;
-    expect(bar.getAttribute('data-sim-save')).toBe('sending');
-    expect(bar.getAttribute('data-sim-send-shown')).toBe('false');
-    // saved وصل في microtask فورًا — المؤقت الملغى لا يظهر «يُرسل…» بعده.
-    await act(async () => {
-      await Promise.resolve();
-    });
-    expect(bar.getAttribute('data-sim-save')).toBe('saved');
-    expect(bar.getAttribute('data-sim-send-shown')).toBe('false');
-    // ✓ داخل الزر، والإعلان بأدب في منطقة الحالة المخفية.
-    expect(bar.querySelector('.sim-save-check')).not.toBeNull();
-    expect(bar.querySelector('.mds-button-spinner')).toBeNull();
-    expect(bar.querySelector('[role="status"]')?.textContent).toBe('حُفظ');
-    act(() => {
-      vi.advanceTimersByTime(500);
-    });
-    expect(getByTestId('log').textContent).toBe('shown;');
-    // يبقى في saved حتى يزيله التطبيق عند الإغلاق — لا عودة تُوَمّض.
-    expect(bar.getAttribute('data-sim-save')).toBe('saved');
-  });
-
-  it('الحفظ البطيء: «يُرسل…» عند 300 فقط، وonSaveShown عند 500 من saved', async () => {
-    let resolveSave: () => void = () => undefined;
-    const { getByRole, getByTestId } = render(
-      <Harness
-        save={() =>
-          new Promise<void>((resolve) => {
-            resolveSave = resolve;
-          })
-        }
-      />,
-    );
-    const button = getByRole('button', { name: 'احفظ' });
-    pressSave(getByRole);
-    const bar = button.closest('.sim-save-bar') as HTMLElement;
-    // قبل المهلة: لا شيء مرئي (ق2 ح24).
-    act(() => {
-      vi.advanceTimersByTime(250);
-    });
-    expect(bar.getAttribute('data-sim-send-shown')).toBe('false');
-    // عند 300: ظهرت، والزر busy فوريًا من المكتبة (aria-busy).
-    act(() => {
-      vi.advanceTimersByTime(50);
-    });
-    expect(bar.getAttribute('data-sim-send-shown')).toBe('true');
+    // الضغط يمنع فورًا (aria-busy من الزر نفسه) قبل وصول النتيجة.
     expect(button.getAttribute('aria-busy')).toBe('true');
-    resolveSave();
     await act(async () => {
       await Promise.resolve();
     });
-    expect(bar.getAttribute('data-sim-save')).toBe('saved');
+    // saved: ✓ داخل الزر والإعلان بأدب في منطقة الحالة المخفية.
+    expect(button.querySelector('.mds-button-check')).not.toBeNull();
+    expect(button.querySelector('[role="status"]')?.textContent).toBe('حُفظ');
     act(() => {
-      vi.advanceTimersByTime(500);
+      vi.advanceTimersByTime(300);
     });
     expect(getByTestId('log').textContent).toBe('shown;');
   });
 
-  it('الفشل: التسمية تعود فورًا (ح29) وonFailed يُستدعى والزر يتوقف', async () => {
+  it('الحفظ البطيء: يبقى sending حتى يحلّ الوعود ثم ✓ وonSaveShown', async () => {
+    let resolve!: () => void;
+    const { getByRole, getByTestId } = render(
+      <Harness save={() => new Promise<void>((r) => { resolve = r; })} />,
+    );
+    const button = getByRole('button', { name: 'احفظ' });
+    pressSave(getByRole);
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(button.querySelector('.mds-button-check')).toBeNull();
+    await act(async () => {
+      resolve();
+      await Promise.resolve();
+    });
+    expect(button.querySelector('.mds-button-check')).not.toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(getByTestId('log').textContent).toBe('shown;');
+  });
+
+  it('الفشل: التسمية تعود فورًا (ح29) وonFailed يُستدعى', async () => {
     const failed: unknown[] = [];
     const { getByRole } = render(
-      <Harness save={() => Promise.reject(new Error('انقطع الاتصال'))} onFailed={(e) => failed.push(e)} />,
+      <Harness save={() => Promise.reject(new Error('offline'))} onFailed={(e) => failed.push(e)} />,
     );
     const button = getByRole('button', { name: 'احفظ' });
     pressSave(getByRole);
     await act(async () => {
       await Promise.resolve();
-      await Promise.resolve();
     });
-    const bar = button.closest('.sim-save-bar') as HTMLElement;
-    expect(bar.getAttribute('data-sim-save')).toBe('failed');
-    expect(bar.getAttribute('data-sim-send-shown')).toBe('false');
-    expect(failed).toHaveLength(1);
-    expect((button as HTMLButtonElement).disabled).toBe(false);
+    expect(button.getAttribute('aria-busy')).toBeNull();
+    expect(failed.length).toBe(1);
   });
 
-  it('الخطأ المتزامن في save يُمسك ولا يكسر المكوّن', () => {
+  it('الخطأ المتزامن في save يُمسك ولا يكسر المكوّن', async () => {
     const failed: unknown[] = [];
     const { getByRole } = render(
-      <Harness save={() => { throw new Error('فورًا'); }} onFailed={(e) => failed.push(e)} />,
+      <Harness save={() => { throw new Error('boom'); }} onFailed={(e) => failed.push(e)} />,
     );
+    const button = getByRole('button', { name: 'احفظ' });
     pressSave(getByRole);
-    const bar = getByRole('button', { name: 'احفظ' }).closest('.sim-save-bar') as HTMLElement;
-    expect(bar.getAttribute('data-sim-save')).toBe('failed');
-    expect(failed).toHaveLength(1);
-  });
-
-  it('معطّل مسبقًا لا يبدأ الحفظ', () => {
-    const save = vi.fn();
-    const { getByRole } = render(<SaveButton label="احفظ" disabled save={save} onSaveShown={() => undefined} />);
-    pressSave(getByRole);
-    expect(save).not.toHaveBeenCalled();
+    expect(button.getAttribute('aria-busy')).toBeNull();
+    expect(failed.length).toBe(1);
   });
 });

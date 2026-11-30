@@ -21,16 +21,26 @@ import {
   AskPanel,
   AskThinking,
   AskUserMessage,
+  AmountKeypad,
   AmountsHiddenIcon,
   AmountsShownIcon,
   Button,
   DraftIcon,
   EmptyState,
+  DateQuickChips,
   EntityMark,
+  FundPicker,
   Money,
+  MovementTypeControl,
+  PartyPicker,
   NotificationCenter,
   ObjectRow,
   ObjectSheet,
+  OpCollectPayIcon,
+  OpExpenseIcon,
+  OpOwnerIcon,
+  OpSaleIcon,
+  QuickActions,
   ReportSheet,
   StatusBadge,
   SaveState,
@@ -46,7 +56,7 @@ import {
 import type { SegmentOption } from '@micro/ds';
 import { useEffect, useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
-import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, PROJECTS, fundBalance, orderStatusOf } from '../data';
+import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, OTHER_PARTIES, PROJECTS, SIM_TODAY, fundBalance, orderStatusOf } from '../data';
 import type { Movement } from '../data/types';
 import { QUICK_ACTIONS, SCREEN_NAMES } from '../texts';
 import type { FundId, Listing } from '../data/types';
@@ -1073,6 +1083,11 @@ export function NewListingSheet({ onDismiss }: { onDismiss: () => void }) {
   );
 }
 
+/** ISO 'YYYY-MM-DD' → 'DD/MM/YYYY' (رقاقات التاريخ تتعامل به). */
+function dmyOf(iso: string): string {
+  return `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
+}
+
 /** MC3 — ورقة «عملية جديدة» (4.2): قائمة مفاتيح العمليات الأربعة نفسها
  *  وترتيبها في الصف (C-07)؛ الضغط على عنصر يفتح ورقة الحركة بالمفتاح
  *  المعروض — بلا ورقة ثانية في DOM (ق1)، وإغلاق النموذج يعود إلى القسم. */
@@ -1081,20 +1096,28 @@ export function NewOperationSheet({ onDismiss }: { onDismiss: () => void }) {
   return (
     <Sheet label="عملية جديدة" onDismiss={onDismiss}>
       <SheetBody>
-        <LaterMark name="QuickActions" note="layout=list في ورقة 4.2 — العناصر نفسها وترتيب C-07" />
-        <Surface>
-          {QUICK_ACTIONS.map((a) => (
-            <ObjectRow
-              key={a.value}
-              label={a.fullLabel}
-              caption="عملية مانج"
-              onPress={() => {
-                // ورقة النموذج تحل مكان الورقة الاختيارية (ورقة واحدة في DOM).
-                dispatch({ type: 'ui/openSheet', id: `movement:${a.value}` });
-              }}
-            />
-          ))}
-        </Surface>
+        {/* QuickActions الحقيقية بlayout=list: العناصر نفسها وترتيب C-07
+            (ورقة واحدة في DOM — الاختيار يفتح ورقة النموذج). */}
+        <QuickActions
+          layout="list"
+          label="عملية جديدة"
+          items={QUICK_ACTIONS.map((a) => ({
+            value: a.value,
+            label: a.label,
+            fullLabel: a.fullLabel,
+            icon:
+              a.value === 'sale' ? (
+                <OpSaleIcon />
+              ) : a.value === 'collect_pay' ? (
+                <OpCollectPayIcon />
+              ) : a.value === 'expense' ? (
+                <OpExpenseIcon />
+              ) : (
+                <OpOwnerIcon />
+              ),
+          }))}
+          onPress={(value) => dispatch({ type: 'ui/openSheet', id: `movement:${value}` })}
+        />
       </SheetBody>
     </Sheet>
   );
@@ -1109,6 +1132,7 @@ export function NewOperationSheet({ onDismiss }: { onDismiss: () => void }) {
  *  تفتحها بمفتاح العملية (preset) فيصير النوع وورد مانج جاهزين. */
 export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; preset?: { op: Movement['op']; type: 'in' | 'out' } }) {
   const dispatch = useSimDispatch();
+  const state = useSim();
   const [form, setForm] = useState<{
     type: MovementInput['type'] | undefined;
     fund: FundId | undefined;
@@ -1117,96 +1141,118 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
     amount: string;
     party: string;
     note: string;
-    day: 'today' | 'yesterday';
-  }>({ type: preset?.type, fund: undefined, from: undefined, to: undefined, amount: '', party: '', note: '', day: 'today' });
+    /** التاريخ DD/MM/YYYY (رقاقة اليوم/أمس تعيده). */
+    day: string;
+  }>({ type: preset?.type, fund: undefined, from: undefined, to: undefined, amount: '', party: '', note: '', day: dmyOf(SIM_TODAY) });
+  // خطأ «اختر النوع» عند المحاولة والحفظ بلا نوع (§1.5-4).
+  const [touchedType, setTouchedType] = useState(false);
   const amountOk = Number.parseFloat(form.amount) > 0;
   const transferReady = form.type !== 'transfer' || (form.from !== undefined && form.to !== undefined && form.from !== form.to);
   const sameFund = form.type === 'transfer' && form.from !== undefined && form.to !== undefined && form.from === form.to;
   const complete = form.type !== undefined && amountOk && transferReady && (form.type === 'transfer' || form.fund !== undefined);
-  const fundSegments: readonly SegmentOption[] = FUNDS.map((f) => ({ value: f.id, label: f.name }));
-  const daySegments: readonly SegmentOption[] = [
-    { value: 'today', label: 'اليوم' },
-    { value: 'yesterday', label: 'أمس' },
+  // خيارات FundPicker: الصندوقان بأرصدتهما الحية (Money يخفيها بالمخفي).
+  const fundOptions = FUNDS.map((f) => ({
+    value: f.id,
+    label: f.name,
+    balance: moneyText(fundBalance(state.movements, f.id)),
+  }));
+  // خيارات PartyPicker: الأطراف المعروفون من بيانات المحاكاة.
+  const partyOptions = [
+    ...Object.values(OTHER_PARTIES),
+    ...new Set(state.movements.filter((m) => m.party).map((m) => m.party!)),
+    ...new Set(state.debts.map((d) => d.party)),
+  ].map((p) => ({ value: p, label: p }));
+  // رقاقات التاريخ DD/MM/YYYY (اليوم المثبت للمحاكاة).
+  const yesterdayIso = (() => {
+    const d = new Date(`${SIM_TODAY}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() - 1);
+    return d.toISOString().slice(0, 10);
+  })();
+  const daySegments = [
+    { value: dmyOf(SIM_TODAY), label: 'اليوم' },
+    { value: dmyOf(yesterdayIso), label: 'أمس' },
   ];
   return (
     <Sheet label="سجّل حركة" variant="form" onDismiss={onDismiss}>
       <SheetBody>
-        <div className="sim-later-inline" data-sim-later="MovementTypeControl">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="MovementTypeControl" /></span>
-          <span className="sim-later__note">بديل مؤقت هنا حتى يُركَّب — الاختيار حقيقي</span>
-        </div>
-        <SegmentedControl
-          leading={[
-            { value: 'in', label: 'داخل' },
-            { value: 'out', label: 'خارج' },
-            { value: 'transfer', label: 'تحويل' },
-          ]}
-          value={form.type ?? ''}
-          onChange={(v) => setForm((f) => ({ ...f, type: v as MovementInput['type'] }))}
-          label="النوع"
+        {/* MovementTypeControl الحقيقي (§1.5): ثلاثة أجزاء بحالتها. */}
+        <MovementTypeControl
+          value={form.type}
+          onChange={(v) => { setTouchedType(true); setForm((f) => ({ ...f, type: v as MovementInput['type'] })); }}
+          state={touchedType && !form.type ? 'error' : 'idle'}
         />
         <AmountField
           label="المبلغ"
           value={form.amount}
           onChange={(amount) => setForm((f) => ({ ...f, amount }))}
         />
-        <div className="sim-later-inline" data-sim-later="AmountKeypad">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="AmountKeypad" /></span>
-        </div>
+        {/* AmountKeypad الحقيقي (§1.4): المفاتيح تُطبَّق من التطبيق على
+            قيمة الحقل — النقطة مرة، وثلاث كسور، والمسح الطويل يمسح الكل. */}
+        <AmountKeypad
+          value={form.amount}
+          onChange={(key) =>
+            setForm((f) => {
+              if (key === 'backspace') return { ...f, amount: f.amount.slice(0, -1) };
+              if (key === '.') return f.amount.includes('.') ? f : { ...f, amount: f.amount === '' ? '0.' : f.amount + '.' };
+              if (key === '000') {
+                const frac = f.amount.split('.')[1] ?? '';
+                if (f.amount.includes('.') && frac.length + 3 > 3) return f;
+                return { ...f, amount: f.amount + '000' };
+              }
+              const frac = f.amount.split('.')[1] ?? '';
+              if (f.amount.includes('.') && frac.length + 1 > 3) return f;
+              return { ...f, amount: f.amount + key };
+            })
+          }
+          onLongPress={() => setForm((f) => ({ ...f, amount: '' }))}
+        />
         {form.type === 'transfer' ? (
           <>
-            <div className="sim-later-inline" data-sim-later="FundPicker">
-              <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="FundPicker" /></span>
-              <span className="sim-later__note">بديل مؤقت — من وإلى</span>
-            </div>
-            <SegmentedControl
-              leading={fundSegments}
-              value={form.from ?? ''}
-              onChange={(v) => setForm((f) => ({ ...f, from: v as FundId }))}
+            {/* FundPicker الحقيقيان (§3.5): من/إلى بأرصدتهما، والخطأ
+                المباشر عند تشابه الصندوقين. */}
+            <FundPicker
               label="من"
+              direction="transfer"
+              items={fundOptions}
+              value={form.from}
+              state={sameFund ? 'error' : 'idle'}
+              onChange={(v) => setForm((f) => ({ ...f, from: v as FundId }))}
             />
-            <SegmentedControl
-              leading={fundSegments}
-              value={form.to ?? ''}
-              onChange={(v) => setForm((f) => ({ ...f, to: v as FundId }))}
+            <FundPicker
               label="إلى"
+              direction="transfer"
+              items={fundOptions}
+              value={form.to}
+              state={sameFund ? 'error' : 'idle'}
+              onChange={(v) => setForm((f) => ({ ...f, to: v as FundId }))}
             />
             {sameFund ? <p className="sim-form-help sim-form-help--error">من وإلى لا يكونان الصندوق نفسه.</p> : null}
           </>
         ) : (
-          <>
-            <div className="sim-later-inline" data-sim-later="FundPicker">
-              <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="FundPicker" /></span>
-              <span className="sim-later__note">بديل مؤقت هنا حتى يُركَّب</span>
-            </div>
-            <SegmentedControl
-              leading={fundSegments}
-              value={form.fund ?? ''}
-              onChange={(v) => setForm((f) => ({ ...f, fund: v as FundId }))}
-              label="الصندوق"
-            />
-          </>
+          <FundPicker
+            label="الصندوق"
+            direction={form.type === 'out' ? 'out' : 'in'}
+            items={fundOptions}
+            value={form.fund}
+            onChange={(v) => setForm((f) => ({ ...f, fund: v as FundId }))}
+          />
         )}
-        <div className="sim-later-inline" data-sim-later="PartyPicker">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PartyPicker" /></span>
-          <span className="sim-later__note">بديل مؤقت: كتابة الاسم مباشرة</span>
-        </div>
-        <TextField
+        {/* PartyPicker الحقيقي (§1.10): الأطراف المعروفون من بيانات
+            المشروع، وصف الإضافة يقبل طرفًا جديدًا، والمسح يفرّغ الحقل. */}
+        <PartyPicker
           label="الطرف"
-          placeholder="مثال: سلمى الحوراني"
-          value={form.party}
-          onChange={(party) => setForm((f) => ({ ...f, party }))}
-          caption="اختياري"
+          mode="party"
+          items={partyOptions}
+          value={form.party ? { value: form.party, label: form.party } : undefined}
+          onChange={(p) => setForm((f) => ({ ...f, party: p?.label ?? '' }))}
         />
-        <div className="sim-later-inline" data-sim-later="DateQuickChips">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="DateQuickChips" /></span>
-          <span className="sim-later__note">بديل مؤقت: اليوم أو أمس</span>
-        </div>
-        <SegmentedControl
-          leading={daySegments}
-          value={form.day}
-          onChange={(v) => setForm((f) => ({ ...f, day: v as 'today' | 'yesterday' }))}
+        {/* DateQuickChips الحقيقي (§1.8): رقاقات اليوم وأمس بقيمهما،
+            واليوم المثبت للمحاكاة هو مرجعهما. */}
+        <DateQuickChips
           label="التاريخ"
+          items={daySegments}
+          value={form.day}
+          onChange={(v) => setForm((f) => ({ ...f, day: v }))}
         />
         <TextArea
           label="ملاحظة"
