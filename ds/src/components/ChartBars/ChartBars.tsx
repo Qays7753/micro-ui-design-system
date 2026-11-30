@@ -71,25 +71,40 @@ export function ChartBars({
     if (!el || items.length < 2) return;
     const slots = el.querySelectorAll<HTMLElement>('.mds-chart-bars-label');
     if (slots.length < 3) return;
-    const slot = slots[1];
-    const text = slot.querySelector<HTMLElement>('.mds-chart-bars-label-text');
+    // check() re-queries from the LIVE plot ref every time: the garden
+    // re-renders between mount and a later zoom, and a captured node goes
+    // detached (its scrollWidth collapses) — the old capture measured a
+    // dead tree and the state never moved (VISUAL-REVIEW-B item 20's
+    // recorded mystery — this re-query is the fix).
     const check = () => {
+      const live = plot.current;
+      if (!live) return;
+      const liveSlots = live.querySelectorAll<HTMLElement>('.mds-chart-bars-label');
+      // Measure the FIRST slot: it keeps its text in both modes — in ends
+      // mode the middle slots empty out, and measuring one of them could
+      // never restore 'all' when the zoom returns (the one-way trap this
+      // state sat in). The slots share one width, so slot[0] answers for
+      // the row.
+      const slot = liveSlots[0];
+      const text = slot?.querySelector<HTMLElement>('.mds-chart-bars-label-text');
       if (!slot || !text) return;
       setLabelMode(text.scrollWidth > slot.clientWidth + 1 ? 'ends' : 'all');
     };
     recheckLabels.current = check;
     check();
-    if (typeof ResizeObserver === 'undefined' || !slot || !text) return; // jsdom / detached
+    if (typeof ResizeObserver === 'undefined') return; // jsdom
     // Watch the TEXT box (its caption line height doubles with the root
     // font) AND the document's inline style: a post-mount zoom leaves the
     // plot's box unchanged, and the lab and the app both zoom by setting
     // documentElement.style.fontSize — the mutation is the reliable
     // trigger, the text box covers layout-driven reflows.
-    const ro = new ResizeObserver(check);
-    ro.observe(text);
+    if (typeof MutationObserver === 'undefined') return; // jsdom
+    // The lab and the app both zoom by setting documentElement.style
+    // .fontSize — that mutation is the reliable trigger, and check()
+    // re-queries the live plot, so no captured node can go stale.
     const mo = new MutationObserver(check);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
-    return () => { ro.disconnect(); mo.disconnect(); };
+    return () => mo.disconnect();
   }, [items]);
 
   const scrubFrom = (clientX: number) => {

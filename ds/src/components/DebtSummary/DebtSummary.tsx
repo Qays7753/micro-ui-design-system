@@ -12,6 +12,7 @@
  * - Screen reader: «لك 45 دينار من عميل واحد. عليك 1,280 دينار من مورد
  *   واحد.» — each column reads its own sentence (§2.5 item 7).
  */
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { t, getMoneyTexts } from '../../i18n/ar';
 import { formatMoney } from '../../lib/format-money';
 import { Money } from '../Money/index';
@@ -24,19 +25,26 @@ function Column({
   counted,
   value,
   loading,
+  compact,
+  colRef,
 }: {
   label: string;
   counted: string;
   value: DebtSummaryColumn['value'];
   loading: boolean;
+  compact: boolean;
+  colRef: (el: HTMLSpanElement | null) => void;
 }) {
   return (
-    <span className="mds-debt-summary-col">
+    <span ref={colRef} className="mds-debt-summary-col">
       <span className="mds-debt-summary-label mds-type-label">{label}</span>
       {loading ? (
         <Skeleton variant="hero" />
       ) : (
-        <Money value={value} size="lg" />
+        /* Owner decision (REPORT-B, fix round 2): a number that cannot fit
+           the card drops ONE size step (money-lg → money-md) — the digits
+           themselves never break (§2.5 ق1). */
+        <Money value={value} size={compact ? 'md' : 'lg'} />
       )}
       {loading ? <Skeleton variant="caption" /> : (
         <span className="mds-debt-summary-count mds-type-caption">{counted}</span>
@@ -56,6 +64,68 @@ export function DebtSummary({
   ...rest
 }: DebtSummaryProps) {
   const loading = state === 'loading';
+  const [compact, setCompact] = useState<[boolean, boolean]>([false, false]);
+  const colRefs = useRef<(HTMLSpanElement | null)[]>([null, null]);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const key = useRef('');
+  const passes = useRef(0);
+  const measureRef = useRef<() => void>(() => {});
+
+  // The overflow signal is the COLUMN wider than the CARD: the col's
+  // fit-content floor makes it exactly as wide as its number, so a col
+  // wider than the card means the number cannot fit (§2.5 ق1). The
+  // measurement re-queries the live refs every pass — the captured-node
+  // trap that froze the chart-bars re-check (VISUAL-REVIEW-B item 20).
+  // Compaction is STICKY between key changes (font or card width): a
+  // measure that finds md fitting must not upsize back into an overflow.
+  const measure = useCallback(() => {
+    const card = rootRef.current;
+    if (!card || loading) return;
+    const font = getComputedStyle(document.documentElement).fontSize;
+    const now = `${font}|${Math.round(card.clientWidth)}`;
+    const changed = now !== key.current;
+    key.current = now;
+    if (changed) {
+      passes.current = 0;
+      setCompact([false, false]);
+      if (passes.current < 4) {
+        passes.current += 1;
+        requestAnimationFrame(() => measureRef.current());
+      }
+      return;
+    }
+    let any = false;
+    const next: [boolean, boolean] = [false, false];
+    colRefs.current.forEach((col, i) => {
+      if (col && col.getBoundingClientRect().width > card.clientWidth + 1) {
+        next[i] = true;
+        any = true;
+      }
+    });
+    setCompact((prev) => {
+      const merged: [boolean, boolean] = [prev[0] || next[0], prev[1] || next[1]];
+      return merged[0] === prev[0] && merged[1] === prev[1] ? prev : merged;
+    });
+    if (any && passes.current < 4) {
+      passes.current += 1;
+      requestAnimationFrame(() => measureRef.current());
+    } else {
+      passes.current = 0;
+    }
+  }, [loading]);
+  // The ref assignment lives in an effect (not render) per react-hooks/refs;
+  // the rAF and mutation callbacks read the latest measure through it.
+  useLayoutEffect(() => {
+    measureRef.current = measure;
+  }, [measure]);
+
+  useLayoutEffect(() => {
+    measure();
+    if (typeof MutationObserver === 'undefined') return; // jsdom
+    const mo = new MutationObserver(() => measureRef.current());
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+    return () => mo.disconnect();
+  }, [measure]);
 
   const forYouAria = [
     t('debt.forYou'),
@@ -70,7 +140,11 @@ export function DebtSummary({
 
   return (
     <div
-      ref={ref}
+      ref={(el) => {
+        rootRef.current = el;
+        if (typeof ref === 'function') ref(el);
+        else if (ref && typeof ref === 'object') (ref as { current: HTMLDivElement | null }).current = el;
+      }}
       id={id}
       style={style}
       className={['mds-debt-summary', loading ? 'mds-debt-summary--loading' : '', className]
@@ -81,8 +155,22 @@ export function DebtSummary({
       data-ds-check="debt-summary"
       {...rest}
     >
-      <Column label={t('debt.forYou')} counted={forYou.counted} value={forYou.value} loading={loading} />
-      <Column label={t('debt.againstYou')} counted={againstYou.counted} value={againstYou.value} loading={loading} />
+      <Column
+        label={t('debt.forYou')}
+        counted={forYou.counted}
+        value={forYou.value}
+        loading={loading}
+        compact={compact[0]}
+        colRef={(el) => { colRefs.current[0] = el; }}
+      />
+      <Column
+        label={t('debt.againstYou')}
+        counted={againstYou.counted}
+        value={againstYou.value}
+        loading={loading}
+        compact={compact[1]}
+        colRef={(el) => { colRefs.current[1] = el; }}
+      />
     </div>
   );
 }

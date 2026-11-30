@@ -1980,6 +1980,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "مالك";
     };
+    readonly 'state.short': {
+        readonly kind: "badge";
+        readonly text: "قصيرة";
+    };
     readonly 'state.disabled': {
         readonly kind: "badge";
         readonly text: "معطّل";
@@ -5573,6 +5577,10 @@ export declare const ar: {
     'lab.variant.owner': {
         readonly kind: "badge";
         readonly text: "مالك";
+    };
+    'state.short': {
+        readonly kind: "badge";
+        readonly text: "قصيرة";
     };
     'state.disabled': {
         readonly kind: "badge";
