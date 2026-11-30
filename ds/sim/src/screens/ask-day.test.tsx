@@ -36,7 +36,7 @@ async function openAsk(row: string) {
     </SimProvider>,
   );
   await press(screen.getByText(row));
-  await press(screen.getAllByRole('button', { name: 'Ask Micro' })[0]!);
+  await press(screen.getAllByRole('button', { name: 'اسأل Micro' })[0]!);
 }
 
 async function askQuestion(q: string) {
@@ -105,7 +105,7 @@ describe('جولة المستخدم — Ask يجيب من البيانات ال�
     // أخفِ المبالغ من مبدّل المشروع
     await press(screen.getAllByRole('button', { name: /ورشة الياسمين/ })[0]!);
     await press(screen.getByText('إخفاء المبالغ'));
-    await press(screen.getAllByRole('button', { name: 'Ask Micro' })[0]!);
+    await press(screen.getAllByRole('button', { name: 'اسأل Micro' })[0]!);
     await askQuestion('كم في الصناديق الآن؟');
     expect(screen.queryByText(/595\.500/)).toBeNull();
     expect(screen.getAllByText('—').length).toBeGreaterThanOrEqual(1);

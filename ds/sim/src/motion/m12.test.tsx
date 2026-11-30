@@ -9,6 +9,7 @@ import { act, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MicroSymbol } from './MicroSymbol';
 import { SymbolArrivalGate, arrivalKindForLaunch } from './arrivalGate';
+import { SimProvider } from '../state/store';
 import { useFlipRows } from './flipRows';
 import { useRef } from 'react';
 
@@ -66,7 +67,11 @@ describe('الخفيف — طبقة الوصول (§3.9)', () => {
   it('tier=light: الطبقة تلاشٍ xs فقط وتنتهي عند ~140 بلا طيران', () => {
     window.localStorage.setItem('micro-sim:arrived', '1'); // handoff
     document.documentElement.setAttribute('data-ds-motion-tier', 'light');
-    const a = render(<SymbolArrivalGate />);
+    const a = render(
+      <SimProvider>
+        <SymbolArrivalGate />
+      </SimProvider>,
+    );
     act(() => {
       vi.advanceTimersByTime(10);
     });
@@ -81,9 +86,9 @@ describe('الخفيف — طبقة الوصول (§3.9)', () => {
   });
 
   it('الإقلاع بعد light محفوظ: handoff كما هو — والعلم لا يتأثر بالمستوى', () => {
-    expect(arrivalKindForLaunch()).toBe('first-launch');
+    expect(arrivalKindForLaunch(false)).toBe('first-launch');
     document.documentElement.setAttribute('data-ds-motion-tier', 'light');
-    expect(arrivalKindForLaunch()).toBe('handoff');
+    expect(arrivalKindForLaunch(false)).toBe('handoff');
   });
 });
 

@@ -9,7 +9,6 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
-  AskButton,
   BackIcon,
   ChartIcon,
   ContextBar,
@@ -40,6 +39,10 @@ import { useToastExit } from '../motion/toastMotion';
 import { useLiveExpiry } from '../motion/useLiveExpiry';
 import { SIM_OPENED_AT } from '../clock';
 import { QUICK_ACTIONS, TODAY_LINE } from '../texts';
+// AskButton المعدّل (ملحق 1.1 §2/§3) — نموذج بنفس الأسماء والخصائص حتى
+// يدخل المكتبة (ds/src لا يُعدّل من المحاكاة — DIAGNOSIS-PHONE للوكيل الأول).
+import { AskButton } from '../motion/askButton';
+import { todayISO } from '../state/clock';
 
 /** The internal marker at an unbuilt component's place (SA7's rule).
  *  جولة المستخدم: an optional onPress makes the card's place tappable to the
@@ -132,7 +135,7 @@ function LockedHintToast() {
 /** The shared ContextBar (§5.1: المشترك لكل الأدوار). */
 export function ContextBarShell({ backTo }: { backTo?: string } = {}) {
   const dispatch = useSimDispatch();
-  const { notifications, project, role, ui } = useSim();
+  const { notifications, project, role, ui, toggles, askLabelUsed } = useSim();
   const current = PROJECTS.find((p) => p.id === project) ?? PROJECTS[0]!;
   // The owner owns the switcher's projects; the other roles serve ONE
   // project with ONE role — the caret hides and the sheet stays closed (9.1).
@@ -192,9 +195,19 @@ export function ContextBarShell({ backTo }: { backTo?: string } = {}) {
             />
             {/* ت17 — التفكير يعبر إغلاق اللوحة: الجسر يظهر التحميل على
                 الزر، ونقطة غير المقروء (4.2) بعد جواب وصل واللوحة مغلقة.
-                data-sim-ask-target: هدف طبقة الوصول ح32/ح33 (ت4). */}
+                data-sim-ask-target: هدف طبقة الوصول ح32/ح33 (ت4).
+                ملحق 1.1: البلاطة 40 والتسمية «اسأل» (showLabel — تنطوي
+                بعد أول فتح Ask، ووضع التقييم يبقيها دائمًا)، و ح41
+                الدعوة بسلح InviteGate (الأهلية عند التقييم مُخطّاة). */}
             <span className="sim-ask-anchor" data-sim-ask-target="" data-sim-ask-loading={ui.askPending ? '' : undefined}>
-              <AskButton selected={ui.askUnread} onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })} />
+              <AskButton
+                selected={ui.askUnread}
+                onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+                showLabel={toggles.evaluation || !askLabelUsed}
+                invite={ui.inviteArmed}
+                inviteAllowed={() => ui.sheet === null && ui.askPending === null}
+                onInviteEnd={() => dispatch({ type: 'invite/end', day: todayISO() })}
+              />
             </span>
           </>
         }

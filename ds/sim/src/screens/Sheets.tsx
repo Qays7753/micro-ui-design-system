@@ -44,6 +44,7 @@ import { SaveButton } from '../motion/saveButton';
 import { useExpandInPlace } from '../motion/expandInPlace';
 import { MicroSymbol } from '../motion/MicroSymbol';
 import { minutesSinceOpen } from '../clock';
+import { todayISO } from '../state/clock';
 import { askRoleOf, availableQuestions } from '../ask/ask';
 import { DecisionSheet, DriverDecisionSheet } from './reviewer/ReviewerSheets';
 import { dateDisplay, parseTimeInput, time12 } from '../format';
@@ -154,6 +155,11 @@ export function AskSheet({ onDismiss }: { onDismiss: () => void }) {
   const dispatch = useSimDispatch();
   const [question, setQuestion] = useState('');
   const [draftFund, setDraftFund] = useState<FundId | undefined>(undefined);
+  // ح41 (ملحق 1.1 §3): فتح Ask يسجّل يومه لأهلية الدعوة (7 أيام و3 أيام)
+  // — وأول فتح ينطوي تسمية «اسأل» (§2-3: «يحفظ أنه حدث»).
+  useEffect(() => {
+    dispatch({ type: 'ask/openedDay', day: todayISO() });
+  }, [dispatch]);
   // ت17 — حالة الطلب في المخزن (لا محليًا): إغلاق اللوحة أثناء التفكير
   // لا يلغي الطلب — AskWatcher يحسمه فتظهر نقطة غير المقروء على زر Ask.
   const thinking = state.ui.askPending !== null;

@@ -75,6 +75,10 @@ export interface UiState {
   /** M11/4.2 — نقطة غير المقروء: جواب وصل واللوحة مغلقة؛ تُمسح عند فتح
    *  ورقة Ask. النقطة الوحيدة على زر Ask (4.2). */
   askUnread: boolean;
+  /** ح41 (ملحق 1.1) — الدعوة مسلّحة على «مشروعي الآن» الآن: AskButton
+   *  ينتظر هدوء 3000 ثم يلعب مرة واحدة. يُسلَّح بواسطة InviteGate عند
+   *  الدخول، وينقشع عند onInviteEnd. عابر — لا يُحفظ. */
+  inviteArmed: boolean;
 }
 
 /** ح26 — صفوف تُضاء مرساةً واحدة بعد إغلاق ورقة الحفظ. */
@@ -117,6 +121,15 @@ export interface SimToggles {
    * فتح — الأداة ليست جزءًا من التجربة.
    */
   devBar: boolean;
+  /**
+   * ملحق الحركة 1.1 — «وضع التقييم: أظهر حركات الهوية في كل فتح»
+   * (طلب المالك، البند 9): مفعّل افتراضيًا — ح32 بالشعار الكامل في كل
+   * فتح، و ح41 في كل دخول لـ«مشروعي الآن» بعد 3000ms هدوء بتخطي الأهلية،
+   * وتسمية «اسأل» دائمًا. بإطفائه: القواعد الحقيقية للملحق (ح32 أول فتح
+   * فقط و ح33 بعده، و أهلية ح41 كاملة). أداة المحاكاة وحدها — لا يمس
+   * ما ينتقل إلى المكتبة.
+   */
+  evaluation: boolean;
 }
 
 /** The identity panel's live overrides (§5.6) — applied in memory only. */
@@ -164,6 +177,19 @@ export interface SimState {
   ui: UiState;
   /** Ephemeral — the 17 tasks' session (§5.4.2). */
   tasks: TasksState;
+  /* ── ح41 (ملحق الحركة 1.1 §3) — سجلّ الأهلية (يُحفظ على الجهاز) ──
+     اليوم هنا تاريخ الجهاز المحلي (يوم الخادم في التطبيق الحقيقي)،
+     والمحاكاة تختبر الأهلية بساعة مصطنعة على دوال نقية (ق5). */
+  /** يوم التثبيت (أول تشغيل) — ح41: «ليس يوم التثبيت». */
+  installDay: string | null;
+  /** أيام فتح Ask المختلفة — ح41: «لم يُفتح Ask في الأيام السبعة الماضية»
+   *  و«فُتح Ask في أقل من 3 أيام مختلفة». */
+  askOpenDays: string[];
+  /** آخر يوم لُعبت فيه الدعوة — ح41: «مرة واحدة في اليوم كحد أقصى». */
+  lastInviteDay: string | null;
+  /** AskButton (ملحق 1.1 §2): showLabel=true حتى أول فتح لـAskPanel ثم
+   *  false إلى الأبد — «يحفظ أنه حدث». */
+  askLabelUsed: boolean;
 }
 
 /** What a new movement's save carries (ر2.1/ر2.2 and the Ask drafts س6/س7).
@@ -259,6 +285,10 @@ export type SimAction =
   | { type: 'ui/askSubmit'; question: string } // ت17: بدء طلب Ask (يعبر إغلاق اللوحة)
   | { type: 'ui/askAnswered'; result: AskResult } // ت17: جواب AskWatcher — ونقطة غير المقروء إن كانت اللوحة مغلقة
   | { type: 'ui/askClear' } // ت17: مسح الجواب المعروض
+  | { type: 'ask/openedDay'; day: string } // ح41: فتح Ask يسجّل يومه (أهلية: 7 أيام و3 أيام)
+  | { type: 'ask/labelUsed' } // ملحق 1.1 §2: أول فتح لـAskPanel — «اسأل» تنطوي إلى الأبد
+  | { type: 'invite/arm' } // ح41: InviteGate يسلّح الدعوة عند دخول «مشروعي الآن»
+  | { type: 'invite/end'; day: string } // ح41: onInviteEnd — آخر يوم للدعوة (مرة في اليوم)
   | { type: 'order/detrack'; id: string } // ح38: حذف من المتتبّع
   | { type: 'order/retrack'; id: string } // التراجع عن ح38
   | { type: 'task/start'; index: number }

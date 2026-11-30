@@ -98,14 +98,30 @@ describe('رموز الحركة 8.1', () => {
 
   it('حركات الرمز brand', () => {
     expect(MOTION.brand['offset-max']).toBe(32);
+    // ملحق الحركة 1.1 — ح32/ح33 المعدّلتان و ح41 (§4 الرموز الجديدة).
     expect(MOTION.brand['first-launch']).toEqual({
+      'enter-android': 120,
       split: { ms: 240, offset: 16, ease: 'move' },
       join: { ms: 240, delay: { left: 0, top: 40, bottom: 80, right: 160 } },
+      'wordmark-out': 120,
       flight: 360,
       'layer-fade': 200,
+      'tile-in': 120,
+      'tile-in-at': 880,
+      'label-in-at': 1000,
       total: 1000,
     });
-    expect(MOTION.brand.handoff).toEqual({ flight: 360, 'layer-fade': 200 });
+    expect(MOTION.brand.handoff).toEqual({ flight: 360, 'layer-fade': 200, total: 360 });
+    expect(MOTION.brand.invite).toEqual({
+      idle: 3000,
+      'max-wait': 20000,
+      turn: -360,
+      ms: 1200,
+      'signal-extra': 80,
+      offset: 24,
+      'open-at': 0.35,
+      'close-at': 0.65,
+    });
     expect(MOTION.brand.assemble).toEqual({
       ms: 440,
       offset: 32,
@@ -148,7 +164,11 @@ describe('رموز الحركة 8.1', () => {
   });
 
   it('رموز 8.3', () => {
-    expect(MOTION_EXTRAS['size.splash-symbol']).toBe(96);
+    // ملحق 1.1 §4 — splash-symbol 96 يُحذف ويحل محله splash-lockup 240،
+    // ومعهما مقاسا بلاطة Ask (40 ورمزها 24).
+    expect(MOTION_EXTRAS['size.splash-lockup']).toBe(240);
+    expect(MOTION_EXTRAS['size.ask-button']).toBe(40);
+    expect(MOTION_EXTRAS['size.ask-button-symbol']).toBe(24);
     expect(MOTION_EXTRAS['size.micro-symbol']).toEqual({ sm: 28, lg: 96 });
     expect(MICRO_SYMBOL_SIZE).toEqual({ sm: 28, lg: 96 });
     expect(MOTION_EXTRAS['layer.brand']).toBe(80);

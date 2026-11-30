@@ -62,14 +62,37 @@ export const MOTION = {
   keyboard: 280,
   brand: {
     'offset-max': 32,
+    /* ملحق الحركة 1.1 §1.3/§1.4/§4 — ح32/ح33 المعدّلتان: الشعار العربي
+       الكامل 240×75 في وسط الشاشة. الدخول أندرويد 120 قبل المرحلة أ
+       (iPhone بلا دخول — الطبقة تطابق صورة البدء)، وخروج الاسم
+       `wordmark-out` 120 بلا حركة، وبلاطة Ask تدخل `tile-in` 120 عند 880،
+       وتسمية «اسأل» بعد 1000. ح33: المرحلة ج وحدها. */
     'first-launch': {
+      'enter-android': 120,
       split: { ms: 240, offset: 16, ease: 'move' },
       join: { ms: 240, delay: { left: 0, top: 40, bottom: 80, right: 160 } },
+      'wordmark-out': 120,
       flight: 360,
       'layer-fade': 200,
+      'tile-in': 120,
+      'tile-in-at': 880,
+      'label-in-at': 1000,
       total: 1000,
     },
-    handoff: { flight: 360, 'layer-fade': 200 },
+    handoff: { flight: 360, 'layer-fade': 200, total: 360 },
+    /* ملحق 1.1 §3 — ح41 الدعوة: الهدوء 3000، والحد 20000، واللفة −360،
+       واللفة 1200 والإشارة 80 أخيرة (التراكوتا تلتئم آخراً)، والإزاحة 24
+       وحدة، والتفتّح 35% والتلتئام 65%. */
+    invite: {
+      idle: 3000,
+      'max-wait': 20000,
+      turn: -360,
+      ms: 1200,
+      'signal-extra': 80,
+      offset: 24,
+      'open-at': 0.35,
+      'close-at': 0.65,
+    },
     assemble: {
       ms: 440,
       offset: 32,
@@ -96,7 +119,13 @@ export const MOTION_SYMBOL_U = 64;
 
 /** 8.3 — رموز أخرى تضيفها طبقة الحركة. */
 export const MOTION_EXTRAS = {
-  'size.splash-symbol': 96,
+  /* ملحق 1.1 §4 — `size.splash-symbol` 96 **يُحذف** ويحل محله
+     `size.splash-lockup` 240 (الشعار العربي الكامل)، ومعهما مقاسا زر Ask
+     الجديدان (البلاطة 40 ورمزها 24 — و`size.ask-symbol` 28 يبقى
+     لـ`AskThinking` و`VoiceInput`). */
+  'size.splash-lockup': 240,
+  'size.ask-button': 40,
+  'size.ask-button-symbol': 24,
   'size.micro-symbol': { sm: 28, lg: 96 },
   'layer.brand': 80,
   'color.value-flash-on-anchor': 'rgb(255 255 255 / 14%)',
@@ -224,10 +253,23 @@ export function motionCssVars(scale: number): Record<string, string> {
     '--ds-motion-swipe-axis-ratio': String(MOTION.swipe['axis-ratio']),
     '--ds-motion-swipe-open-ratio': String(MOTION.swipe['open-ratio']),
     '--ds-motion-swipe-velocity': String(MOTION.swipe.velocity),
-    '--ds-motion-splash-symbol': `${MOTION_EXTRAS['size.splash-symbol']}px`,
+    '--ds-motion-splash-lockup': `${MOTION_EXTRAS['size.splash-lockup']}px`,
+    '--ds-motion-ask-button': `${MOTION_EXTRAS['size.ask-button']}px`,
+    '--ds-motion-ask-button-symbol': `${MOTION_EXTRAS['size.ask-button-symbol']}px`,
     '--ds-motion-micro-symbol-sm': `${MICRO_SYMBOL_SIZE.sm}px`,
     '--ds-motion-micro-symbol-lg': `${MICRO_SYMBOL_SIZE.lg}px`,
     '--ds-motion-layer-brand': String(MOTION_EXTRAS['layer.brand']),
+    '--ds-motion-brand-first-launch-enter-android': `${MOTION.brand['first-launch']['enter-android']}ms`,
+    '--ds-motion-brand-wordmark-out': `${MOTION.brand['first-launch']['wordmark-out']}ms`,
+    '--ds-motion-brand-tile-in': `${MOTION.brand['first-launch']['tile-in']}ms`,
+    '--ds-motion-brand-tile-in-at': `${MOTION.brand['first-launch']['tile-in-at']}ms`,
+    '--ds-motion-brand-label-in-at': `${MOTION.brand['first-launch']['label-in-at']}ms`,
+    '--ds-motion-brand-handoff-total': `${MOTION.brand.handoff.total}ms`,
+    '--ds-motion-invite-idle': `${MOTION.brand.invite.idle}ms`,
+    '--ds-motion-invite-max-wait': `${MOTION.brand.invite['max-wait']}ms`,
+    '--ds-motion-invite-ms': `${MOTION.brand.invite.ms}ms`,
+    '--ds-motion-invite-signal-extra': `${MOTION.brand.invite['signal-extra']}ms`,
+    '--ds-motion-invite-offset': String(MOTION.brand.invite.offset),
     '--ds-motion-value-flash-on-anchor': MOTION_EXTRAS['color.value-flash-on-anchor'],
     '--ds-motion-driver-factor': String(MOTION['driver-factor']),
     '--ds-motion-tier-slow-frame': `${MOTION.tier['slow-frame']}ms`,

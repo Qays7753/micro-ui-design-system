@@ -546,6 +546,24 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'ui/askClear':
       return { ...state, ui: { ...state.ui, askResult: null } };
 
+    // ── ح41 (ملحق الحركة 1.1) — سجلّ الأهلية وسلاح الدعوة ──
+    case 'ask/openedDay':
+      // فتح Ask يسجّل يومه إن كان جديًدا (7 أيام بعد آخر فتح، وأقل من
+      // 3 أيام مختلفة) — والأول يسجّل أيضًا انطواء تسمية «اسأل» (§2-3).
+      if (state.askOpenDays.includes(action.day)) return state;
+      return { ...state, askOpenDays: [...state.askOpenDays, action.day], askLabelUsed: true };
+    case 'ask/labelUsed':
+      if (state.askLabelUsed) return state;
+      return { ...state, askLabelUsed: true };
+    case 'invite/arm':
+      // InviteGate يسلّح عند دخول «مشروعي الآن» (وضع التقييم: كل دخول —
+      // والقواعد الحقيقية: يفحص الأهلية قبل السلاح).
+      if (state.ui.inviteArmed) return state;
+      return { ...state, ui: { ...state.ui, inviteArmed: true } };
+    case 'invite/end':
+      // onInviteEnd (لُعبت أو أُلغيت) — «مرة واحدة في اليوم كحد أقصى».
+      return { ...state, lastInviteDay: action.day, ui: { ...state.ui, inviteArmed: false } };
+
     // ── ح26 «وصل هنا» — المعلّق يُفعّل عند onClosed ويُطفأ عند onLandedEnd ──
     case 'ui/land/activate':
       return { ...state, ui: { ...state.ui, land: state.ui.landPending, landPending: null } };

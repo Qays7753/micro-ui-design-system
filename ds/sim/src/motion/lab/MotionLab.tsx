@@ -38,6 +38,7 @@ import { useLiveExpiry } from '../useLiveExpiry';
 import { MicroSymbol } from '../MicroSymbol';
 import { MICRO_SYMBOL_SIZE } from '../tokens';
 import { SymbolArrival, type ArrivalKind } from '../arrival';
+import { AskButton } from '../askButton';
 import { SaveButton } from '../saveButton';
 import { SHEET_CLOSED_EVENT } from '../sheetMotionBridge';
 import { useSkeletonGate } from '../skeletonGate';
@@ -482,7 +483,9 @@ function ListenDemo() {
   );
 }
 
-/** ح32/ح33 — طبقة الوصول: الانفصال/الالتئام/الطيران إلى هدف تجريبي. */
+/** ح32/ح33 المعدّلتان (ملحق 1.1) — طبقة الوصول بالشعار العربي الكامل
+    (240×75): الانفصال/الالتئام/خروج الاسم/طيران الرمز إلى بلاطة AskButton
+    المعدَّلة (رمزها 24). */
 function ArrivalDemo() {
   const [kind, setKind] = useState<ArrivalKind | null>(null);
   const [runId, setRunId] = useState(0);
@@ -490,8 +493,8 @@ function ArrivalDemo() {
   return (
     <span data-lab-arrival={kind ?? 'none'}>
       <div ref={targetRef} className="sim-arrival-target" data-lab-arrival-target="yes">
-        <MicroSymbol size={28} motion="none" />
-        <span>الهدف (AskButton)</span>
+        <AskButton showLabel />
+        <span>الهدف (AskButton 1.1)</span>
       </div>
       <button
         type="button"
@@ -499,7 +502,7 @@ function ArrivalDemo() {
         data-lab-arrival-first="yes"
         onClick={() => { setKind(null); window.setTimeout(() => { setRunId((v) => v + 1); setKind('first-launch'); }, 30); }}
       >
-        أول فتح (ح32)
+        أول فتح (ح32 — الشعار الكامل)
       </button>
       <button
         type="button"
@@ -513,10 +516,62 @@ function ArrivalDemo() {
         <SymbolArrival
           key={runId}
           kind={kind}
-          getTargetRect={() => targetRef.current?.getBoundingClientRect() ?? null}
+          host="ask"
+          getTargetRect={() =>
+            targetRef.current?.querySelector('svg')?.getBoundingClientRect() ?? null}
           onArrivalEnd={() => setKind(null)}
         />
       ) : null}
+    </span>
+  );
+}
+
+/** ح41 الدعوة (ملحق 1.1 §3) — AskButton بسلح الدعوة، وزر يحاكي تفاعلًا
+    (pointerdown في الصفحة) لاختبار انتظار الهدوء: أي تفاعل يعيد العدّ،
+    وبعد 3000 هدوء تلعب 1280 ثم onInviteEnd(true)؛ وبعد 20000 بلا هدوء
+    onInviteEnd(false). */
+function InviteDemo() {
+  const [armed, setArmed] = useState(false);
+  const [runId, setRunId] = useState(0);
+  const [end, setEnd] = useState('—');
+  return (
+    <span data-lab-invite={armed ? 'armed' : 'off'} data-lab-invite-end={end}>
+      <AskButton
+        key={runId}
+        showLabel
+        invite={armed}
+        inviteAllowed={() => true}
+        onInviteEnd={(played) => setEnd(played ? 'لُعبت onInviteEnd(true)' : 'أُلغيت onInviteEnd(false)')}
+      />
+      <span className="sim-motion-lab__meta">الحالة: {end}</span>
+      <button
+        type="button"
+        className="sim-motion-lab__run"
+        data-lab-invite-arm="yes"
+        onClick={() => { setEnd('…'); setRunId((v) => v + 1); setArmed(true); }}
+      >
+        سلّح الدعوة (انتظر 3000 هدوء)
+      </button>
+      <button
+        type="button"
+        className="sim-motion-lab__run"
+        data-lab-invite-interact="yes"
+        onClick={() => {
+          // زر يحاكي تفاعلًا في الصفحة — يعيد عدّ الهدوء (ق1).
+          const Ev = typeof PointerEvent === 'function' ? PointerEvent : Event;
+          window.dispatchEvent(new Ev('pointerdown', { bubbles: true }));
+        }}
+      >
+        حاكي تفاعلًا (يعيد العدّ)
+      </button>
+      <button
+        type="button"
+        className="sim-motion-lab__run"
+        data-lab-invite-disarm="yes"
+        onClick={() => { setArmed(false); setEnd('—'); }}
+      >
+        أطفئ السلاح
+      </button>
     </span>
   );
 }
@@ -994,11 +1049,21 @@ export function MotionLab() {
 
           <div className="sim-motion-lab__row" data-lab-motion="arrival">
             <div className="sim-motion-lab__row-info">
-              <b>ح32 أول فتح + ح33 كل فتح</b>
+              <b>ح32 أول فتح + ح33 كل فتح (ملحق 1.1 — الشعار العربي الكامل)</b>
               <span className="sim-motion-lab__meta">
-                ح32: انفصال 240 والالتئام بتأخيرات 0/40/80/160 والطيران 360 إلى الهدف فonArrivalEnd عند 1000؛ ح33: الطيران وحده 360
+                ح32: دخول أندرويد 120 ثم انفصال 240 والالتئام بتأخيرات 0/40/80/160 وخروج الاسم 120 بلا حركة والطيران 360 (42.35→24) إلى بلاطة Ask فonArrivalEnd عند 1000 (أندرويد 1120)؛ ح33: المرحلة ج وحدها 360 (أندرويد 480). ق1: الإطار 0 = توأم صورة البدء
               </span>
               <ArrivalDemo />
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="invite">
+            <div className="sim-motion-lab__row-info">
+              <b>ح41 الدعوة (ملحق 1.1 §3)</b>
+              <span className="sim-motion-lab__meta">
+                هدوء 3000 بلا pointerdown/scroll/keydown (أي تفاعل يعيد العدّ) ثم لفة −360 في 1200 move والوحدات تتباعد 24 ثم تلتئم (التراكوتا آخراً 1280) وonInviteEnd(true) عند 4280 من آخر تفاعل؛ بلا هدوء حتى 20000 فonInviteEnd(false). تقليل الحركة: خلفية البلاطة تتلوّن مرة
+              </span>
+              <InviteDemo />
             </div>
           </div>
 

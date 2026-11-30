@@ -26,22 +26,29 @@ afterEach(() => {
 
 describe('ت4 — بوابة الوصول ح32/ح33', () => {
   it('أول إقلاع: first-launch والعلم يُسجَّل، والثاني: handoff', () => {
-    expect(arrivalKindForLaunch()).toBe('first-launch');
+    expect(arrivalKindForLaunch(false)).toBe('first-launch');
     expect(window.localStorage.getItem('micro-sim:arrived')).toBe('1');
-    expect(arrivalKindForLaunch()).toBe('handoff');
-    expect(arrivalKindForLaunch()).toBe('handoff');
+    expect(arrivalKindForLaunch(false)).toBe('handoff');
+    expect(arrivalKindForLaunch(false)).toBe('handoff');
   });
 
   it('الطبقة تُركَّب بحمولتها وتُحذف عند onArrivalEnd (الإجمالي 1000 لح32)', () => {
-    const a = render(<SymbolArrivalGate />);
+    // jsdom بلا iPhone في UA — أندرويد الشبيه: الدخول 120 قبل المرحلة أ
+    // (ملحق 1.1) فالإجمالي 1120 والنهاية عند 1160 (المجموع +40).
+    const a = render(
+      <SimProvider>
+        <SymbolArrivalGate />
+      </SimProvider>,
+    );
     // القراءة في تأثير — تكة أولى.
     act(() => {
       vi.advanceTimersByTime(10);
     });
     const layer = a.container.querySelector('[data-sim-arrival]');
     expect(layer?.getAttribute('data-sim-arrival')).toBe('first-launch');
+    expect(layer?.getAttribute('data-sim-arrival-android')).toBe('');
     act(() => {
-      vi.advanceTimersByTime(1040);
+      vi.advanceTimersByTime(1200);
     });
     expect(a.container.querySelector('[data-sim-arrival]')).toBeNull();
     a.unmount();
@@ -49,13 +56,18 @@ describe('ت4 — بوابة الوصول ح32/ح33', () => {
 
   it('handoff: الطبقة بحمولته وتنتهي عند 360 (الطيران وحده)', () => {
     window.localStorage.setItem('micro-sim:arrived', '1');
-    const a = render(<SymbolArrivalGate />);
+    const a = render(
+      <SimProvider>
+        <SymbolArrivalGate evaluationOverride={false} />
+      </SimProvider>,
+    );
     act(() => {
       vi.advanceTimersByTime(10);
     });
     expect(a.container.querySelector('[data-sim-arrival]')?.getAttribute('data-sim-arrival')).toBe('handoff');
+    // أندرويد: الدخول 120 قبل المرحلة ج — الإجمالي 480 والنهاية 520.
     act(() => {
-      vi.advanceTimersByTime(400);
+      vi.advanceTimersByTime(560);
     });
     expect(a.container.querySelector('[data-sim-arrival]')).toBeNull();
     a.unmount();

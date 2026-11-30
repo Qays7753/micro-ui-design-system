@@ -1,8 +1,8 @@
 /*
- * Splash styles — canvas fullscreen; the four modules slide in along their own
- * radius (motion.splash 600ms) then the whole mark fades out
- * (motion.fade 150ms). Reduced motion: the modules sit still. All values are
- * the tokens by name (--mds-*), no raw design values.
+ * Splash styles — canvas fullscreen; the full Arabic lockup (240×75, the
+ * startup-image twin — MOTION-ADDENDUM-1.1 §1.2) holds, then the whole
+ * screen fades out (motion.fade 150ms). Reduced motion: the lockup sits
+ * still. All values are the tokens by name (--mds-*), no raw design values.
  */
 .sim-splash {
   position: fixed;
@@ -14,26 +14,8 @@
   background-color: var(--mds-color-canvas);
 }
 
-.sim-splash__mark {
-  display: block;
-}
-
-.sim-splash__module {
-  animation: sim-splash-gather var(--mds-motion-splash-ms) var(--mds-motion-emphasized-ease) both;
-}
-
 .sim-splash--fade {
   animation: sim-splash-fade var(--mds-motion-fade-ms) ease both;
-}
-
-@keyframes sim-splash-gather {
-  from {
-    transform: translate(0, -28px);
-  }
-
-  to {
-    transform: translate(0, 0);
-  }
 }
 
 @keyframes sim-splash-fade {
@@ -43,12 +25,5 @@
 
   to {
     opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sim-splash__module {
-    animation: none;
-    transform: none;
   }
 }

@@ -82,6 +82,21 @@ export function SimPanel({
           </Surface>
         </Section>
 
+        {/* ملحق الحركة 1.1 — وضع التقييم (أمر المالك، البند 9): حركات
+            الهوية في كل فتح. الإعداد يُحفظ على الجهاز والافتراضي مفعّل. */}
+        <Section label="وضع التقييم">
+          <Surface>
+            <Toggle
+              label="أظهر حركات الهوية في كل فتح"
+              selected={toggles.evaluation}
+              onChange={(v) => dispatch({ type: 'toggles/set', patch: { evaluation: v } })}
+            />
+            <p className="sim-panel__note">
+              مفعّلًا: شاشة البدء بالشعار الكامل في كل فتح، ودعوة Ask في كل دخول «مشروعي الآن» بعد 3 ثوانٍ هدوء، وتسمية «اسأل» دائمًا. مطفأً: القواعد الحقيقية (أول فتح فقط، والدعوة بأهليتها).
+            </p>
+          </Surface>
+        </Section>
+
         <Section label="الحركة">
           <Surface>
             <Radio
@@ -109,7 +124,7 @@ export function SimPanel({
             />
             <button type="button" className="sim-panel__row" onClick={onOpenLab} data-sim-open-motion-lab>
               <span>مختبر الحركة</span>
-              <span className="sim-panel__row-end">ح01–ح40</span>
+              <span className="sim-panel__row-end">ح01–ح41</span>
             </button>
           </Surface>
         </Section>

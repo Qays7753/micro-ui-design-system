@@ -32,6 +32,7 @@ import { readSavedLight, saveTierLight, setMotionPrefs, useMotionPrefs } from '.
 import { installReducedSim } from './motion/reducedSim';
 import { useScrollRestore } from './motion/scrollRestore';
 import { AskWatcher } from './motion/askWatcher';
+import { InviteGate } from './motion/inviteGate';
 import { HistoryBridge } from './motion/historyBridge';
 import { SymbolArrivalGate } from './motion/arrivalGate';
 import { Splash } from './splash/Splash';
@@ -154,6 +155,9 @@ function Shell() {
       {/* ت17 — مراقب Ask: يحسم الطلب بعد ASK_DELAY_MS فور أن يُقدّم —
           إغلاق اللوحة أثناء التفكير لا يلغي الطلب. */}
       <AskWatcher />
+      {/* ح41 (ملحق 1.1 §3) — سلاح الدعوة عند دخول «مشروعي الآن»:
+          وضع التقييم يسلّح في كل دخول، والأهلية الحقيقية بإطفائه. */}
+      <InviteGate />
       {tasksOpen ? <TasksSheet onDismiss={closeTasks} /> : null}
       {panelOpen ? (
         <SimPanel onDismiss={closePanel} onOpenTasks={openTasks} onOpenLab={openLab} />

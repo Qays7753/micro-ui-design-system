@@ -5,45 +5,51 @@
  * arrival لأحد (ت4)، والترحيب يشغّل ح34 التجمّع على رمزها.
  *
  * النوع (ت4): `first-launch` في أول إقلاع بعد التثبيت (علم في التخزين
- * يُسجَّل عند القراءة الأولى)، و`handoff` في كل تحميل بارد بعده. العودة
- * من الخلفية أو bfcache لا تُركّب شيئًا — البوابة تُركَّب عند الإقلاع
- * ولا يعيد تركيبها visibilitychange.
+ * يُسجَّل عند القراءة الأولى)، و`handoff` في كل تحميل بارد بعده.
+ * **وضع التقييم (ملحق 1.1 — أمر المالك):** حين يكون مفعّلًا ح32 بفقرة
+ * «الشعار الكامل» تُركَّب في **كل** فتح — والعلم يُكتب كعادته كي يعود
+ * السلوك الحقيقي بإطفائه.
  *
- * الهدف: مستطيل رمز AskButton (data-sim-ask-target — المرساة في
- * ContextBarShell) — يُقاس لحظة الطيران لا عند التركيب، فالهدف قد يتحرك.
+ * المضيف: شعار الزائر (`data-sim-guest-logo`) في دور الزائر/المشتري —
+ * الشعار كله يطير كجسم واحد (ملحق 1.1 §1.3 «الزائر»)؛ وبقية الأدوار
+ * رمز AskButton (`data-sim-ask-target`).
+ *
  * الخفيف وتقليل الحركة: الطبقة كلها تلاشٍ xs (داخل SymbolArrival نفسها).
  */
 
 import { useEffect, useState } from 'react';
-import { SymbolArrival, type ArrivalKind } from './arrival';
+import { SymbolArrival, type ArrivalHost, type ArrivalKind } from './arrival';
+import { useSim } from '../state/store';
 
 const ARRIVAL_FLAG = 'micro-sim:arrived';
 
-/** نوع وصول هذا الإقلاع (ت4) — يُقرأ في تأثير لا في الرسم (النقاء). */
-export function arrivalKindForLaunch(): ArrivalKind {
+/** نوع وصول هذا الإقلاع (ت4) — يُقرأ في تأثير لا في الرسم (النقاء).
+ *  العلم يُكتب حتى تحت وضع التقييم (ح32 كل فتح) كي يعود السلوك الحقيقي
+ *  (ح33) بمطفائه. */
+export function arrivalKindForLaunch(evaluation: boolean): ArrivalKind {
   try {
-    if (window.localStorage.getItem(ARRIVAL_FLAG)) return 'handoff';
-    window.localStorage.setItem(ARRIVAL_FLAG, '1');
-    return 'first-launch';
+    const seen = window.localStorage.getItem(ARRIVAL_FLAG);
+    if (!seen) window.localStorage.setItem(ARRIVAL_FLAG, '1');
+    if (evaluation) return 'first-launch'; // وضع التقييم: ح32 في كل فتح
+    return seen ? 'handoff' : 'first-launch';
   } catch {
     // التخزين ممنوع (وضع خاص) — التحميل يُعامل handoff.
     return 'handoff';
   }
 }
 
-export function SymbolArrivalGate() {
+export function SymbolArrivalGate({ evaluationOverride }: { evaluationOverride?: boolean } = {}) {
+  const { role, buyer, toggles } = useSim();
   // القراءة كسولة في التركيب (كذاكرى light في App) — الكتابة في تأثير
   // مرة واحدة، فلا setState متزامن داخل تأثير ولا أثر جانبي في الرسم.
-  const [kind] = useState<ArrivalKind>(() => {
-    try {
-      return window.localStorage.getItem(ARRIVAL_FLAG) ? 'handoff' : 'first-launch';
-    } catch {
-      return 'handoff';
-    }
-  });
+  // evaluationOverride: للمختبر والاختبارات (التطبيق يقرأ المفتاح).
+  const [kind] = useState<ArrivalKind>(() =>
+    arrivalKindForLaunch(evaluationOverride ?? toggles.evaluation),
+  );
+  const host: ArrivalHost = role === 'guest' || buyer ? 'guest' : 'ask';
   const [ended, setEnded] = useState(false);
   useEffect(() => {
-    // ت4 — العلم يُسجَّل عند أول إقلاع بعد التثبيت.
+    // ت4 — العلم يُسجَّل عند أول إقلاع بعد التثبيت (بغضّ وضع التقييم).
     try {
       if (!window.localStorage.getItem(ARRIVAL_FLAG)) window.localStorage.setItem(ARRIVAL_FLAG, '1');
     } catch {
@@ -54,13 +60,20 @@ export function SymbolArrivalGate() {
   return (
     <SymbolArrival
       kind={kind}
+      host={host}
       getTargetRect={() => {
+        if (host === 'guest') {
+          // صندوق الشعار في GuestShell — «يُركَّب لاحقًا»: بلا هدف حتى
+          // يصل الغلاف، فيخفت الشعار كله مع الطبقة (بلا طيران).
+          const logo = document.querySelector<HTMLElement>('[data-sim-guest-logo]');
+          return logo?.getBoundingClientRect() ?? null;
+        }
         const anchor = document.querySelector<HTMLElement>('[data-sim-ask-target]');
         const btn = anchor?.querySelector('button') ?? anchor;
         if (!btn) return null;
-        // ح32 الهدف — «مستطيل رمزه 28 (getBoundingClientRect)، أي
-        // s = 0.2917»: رمز الزر لا الزر كله، وإلا استقر الرمز على صندوق
-        // الزر بمقاس أكبر من رمزه.
+        // ح32 الهدف — «مستطيل رمزه (getBoundingClientRect)» بلاطة 1.1:
+        // رمز الزر لا الزر كله، وإلا استقر الرمز على صندوق البلاطة
+        // بمقاس أكبر من رمزه (scale = عرض الهدف ÷ 42.35).
         const sym = btn.querySelector('svg') ?? btn;
         return sym.getBoundingClientRect();
       }}

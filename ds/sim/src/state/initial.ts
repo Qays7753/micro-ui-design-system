@@ -4,9 +4,10 @@
  */
 import { DEBTS, DELIVERIES, DRIVERS, LISTINGS, MOVEMENTS, NOTIFICATIONS, ORDERS, REEF, DRIVERS_QUEUE, REPORTS_QUEUE, REVIEW_QUEUE } from '../data';
 import type { SimState, TasksState, UiState } from './types';
+import { todayISO } from './clock';
 
 export function initialUi(): UiState {
-  return { screen: 'today', navKind: 'tab', prevScreen: null, selectedDate: null, ordersView: 'list', openListing: null, sheet: null, landPending: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false };
+  return { screen: 'today', navKind: 'tab', prevScreen: null, selectedDate: null, ordersView: 'list', openListing: null, sheet: null, landPending: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false, inviteArmed: false };
 }
 
 export function initialTasks(): TasksState {
@@ -40,7 +41,9 @@ export function initialState(): SimState {
     driversQueue: DRIVERS_QUEUE.map((r) => ({ ...r })),
     notifications: NOTIFICATIONS.map((n) => ({ ...n })),
     tabOrder: 'b',
-    toggles: { offline: false, slow: false, saveError: false, driverMode: false, font200: false, devBar: false },
+    // وضع التقييم (ملحق الحركة 1.1 — أمر المالك، البند 9): حركات الهوية في
+    // كل فتح — الافتراضي مفعّل، والقواعد الحقيقية بإطفائه.
+    toggles: { offline: false, slow: false, saveError: false, driverMode: false, font200: false, devBar: false, evaluation: true },
     identity: {
       brandAnchor: null,
       brandText: null,
@@ -53,5 +56,11 @@ export function initialState(): SimState {
     },
     ui: initialUi(),
     tasks: initialTasks(),
+    // ح41 (ملحق 1.1 §3) — سجلّ الأهلية: التثبيت اليوم عند أول تشغيل،
+    // واللقطات المحفوظة تحفظها عبرها (hydrate يملأ الناقص من الأساس).
+    installDay: todayISO(),
+    askOpenDays: [],
+    lastInviteDay: null,
+    askLabelUsed: false,
   };
 }
