@@ -1,0 +1,69 @@
+/*
+ * ErrorState.css — BATCH2-SPECS §1.21. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The standalone block: EmptyState's own shape (1.7 ت9 — the surface with
+   start-aligned content; the spec's «centered like EmptyState» rides the
+   LIVE EmptyState, which ت9 made start-aligned). */
+.mds-error {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-layout-empty-state-gap);
+  background-color: var(--mds-color-surface);
+  border-radius: var(--mds-radius-lg);
+  padding: var(--mds-space-16);
+  width: 100%;
+  animation: mds-error-fade var(--mds-motion-fade-ms) var(--mds-motion-quick-ease);
+}
+
+/* The banner mode rides InlineBanner's own chrome — only the fade. */
+.mds-error:has(> .mds-inline-banner) {
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0;
+}
+
+/* The 24 offline/danger icon in text-secondary (§1.21-2) — NEVER a danger
+   color (criterion 2). */
+.mds-error-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-error-sentence {
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+  text-align: start;
+  margin: 0;
+  /* 200% (§1.21-6): the sentence breaks; 320: the content max 280. */
+  max-width: var(--mds-layout-empty-state-content-max);
+  overflow-wrap: break-word;
+}
+
+.mds-error-action {
+  display: inline-flex;
+  max-width: var(--mds-layout-empty-state-content-max);
+}
+
+@keyframes mds-error-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* 23.14: reduced motion stops the entry fade (the animations-pause rule). */
+@media (prefers-reduced-motion: reduce) {
+  .mds-error {
+    animation: none;
+  }
+}

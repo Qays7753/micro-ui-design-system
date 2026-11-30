@@ -5,7 +5,15 @@
 
 .mds-surface {
   box-sizing: border-box;
-  min-width: var(--mds-size-surface-min-width);
+  /* 23.20's floor (size.surface-min-width 320) CAPPED by the container:
+     min() never exceeds 100% of the containing block, so a surface
+     inside a narrow container (a 240–280px sheet body — the
+     VISUAL-REVIEW-B items 1-2 breakage: AskComputedResult,
+     DecisionCard, DriverApprovalCard pushed off-screen by up to 60px,
+     and part of the lab's horizontal scroll) rests AT the container's
+     width instead of overflowing it. Where the container allows it
+     the floor still applies — the normal screens are unchanged. */
+  min-width: min(var(--mds-size-surface-min-width), 100%);
   padding: var(--mds-layout-surface-padding-phone);
   background-color: var(--mds-color-surface);
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);

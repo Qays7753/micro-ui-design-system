@@ -427,7 +427,8 @@ export const tokens = {
     "dot-event": 6,
     "textarea-max-lines": 6,
     "ask-input-max-lines": 4,
-    "checkbox": 20
+    "checkbox": 20,
+    "google-button-max": 400
   },
   "motion": {
     "press-in": {

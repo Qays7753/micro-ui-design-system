@@ -1,0 +1,226 @@
+/*
+ * LinkedObjects.css — BATCH2-SPECS-ADDENDUM §3.6 + BRIEF 23.16. Every value
+ * is a token reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-linked {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- sm: the card's scrolling chips row (23.16) ---- */
+
+.mds-linked-scroll {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap);
+  box-sizing: border-box;
+  min-height: var(--mds-size-touch-min);
+  padding-block: var(--mds-layout-segmented-padding);
+  overflow-x: auto;
+  /* iOS Safari (16.4+, a target) ignores scrollbar-width — the WebKit rule
+     below hides the bar there; the FilterChips precedent. */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+.mds-linked-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* The last chip keeps the 16 end padding (23.16). */
+.mds-linked-scroll .mds-linked-chip:last-child {
+  margin-inline-end: var(--mds-layout-chip-padding);
+}
+
+/* The chip: size.chip tall, a hairline surface-edge border, r-full, the
+   16 type icon, 8, then the short title (§3.6-2). */
+.mds-linked-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap);
+  flex: none;
+  min-height: var(--mds-size-chip);
+  max-width: var(--mds-size-chip-max-width);
+  padding-inline: var(--mds-layout-chip-padding);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-linked-chip:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+/* 23.2: the press changes the chip. */
+.mds-linked-chip--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-linked-chip:disabled {
+  color: var(--mds-color-disabled-fg);
+  border-color: var(--mds-color-surface-edge);
+}
+
+.mds-linked-chip-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-linked-chip-label {
+  color: var(--mds-color-text-primary);
+  line-height: var(--mds-type-label-line);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* §3.6-2: the NAME truncates before whatever follows (23.20 chips). */
+  min-width: 0;
+}
+
+/* ---- md: the sheet's section rows ---- */
+
+.mds-linked-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--mds-size-row-plain);
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-linked-row:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+.mds-linked-row--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-linked-row-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--mds-color-text-secondary);
+  flex: none;
+}
+
+.mds-linked-row-label {
+  color: var(--mds-color-text-primary);
+  text-align: start;
+  min-width: 0;
+  overflow-wrap: break-word;
+  /* The StatusBadge at the end never truncates (§3.6-2). */
+  flex: 1 1 auto;
+}
+
+.mds-linked-row-status {
+  flex: none;
+}
+
+/* §3.6-5: a NEW link appears with motion.fade — content-keyed rows so the
+   settled ones do not re-fade. */
+.mds-linked-chip,
+.mds-linked-row {
+  animation: mds-linked-fade var(--mds-motion-fade-ms) var(--mds-motion-quick-ease);
+}
+
+@keyframes mds-linked-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* The link button rides under the section (§3.6-2) inside its 48-high
+   touch row — the sm button's visual is 44 (23.3). */
+.mds-linked-add {
+  display: flex;
+  align-items: center;
+  min-height: var(--mds-size-touch-min);
+  margin-block-start: var(--mds-layout-surface-to-surface);
+}
+
+.mds-linked-add:only-child {
+  margin-block-start: 0;
+}
+
+/* The link sheet's own stack: segments → search → rows. */
+.mds-linked-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-field-to-field);
+}
+
+.mds-linked-candidates {
+  display: flex;
+  flex-direction: column;
+}
+
+.mds-linked-candidate--linked {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-linked-candidate--linked .mds-linked-row-icon,
+.mds-linked-candidate--linked .mds-linked-row-label {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-linked-candidate-mark {
+  color: var(--mds-color-text-secondary);
+  flex: none;
+}
+
+.mds-linked-empty {
+  color: var(--mds-color-text-secondary);
+  text-align: start;
+  margin: 0;
+}
+
+/* The actions menu (23.24(7)): a content-height sheet, 56 rows, the
+   destructive action in status-problem-fg. */
+.mds-linked-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.mds-linked-menu-row {
+  display: flex;
+  align-items: center;
+  min-height: var(--mds-size-row-plain);
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  border: none;
+  background: none;
+  color: var(--mds-color-status-problem-fg);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-linked-menu-row:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-linked-menu-row:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+/* 23.14: reduced motion stops the entry fade (the animations-pause rule). */
+@media (prefers-reduced-motion: reduce) {
+  .mds-linked-chip,
+  .mds-linked-row {
+    animation: none;
+  }
+}

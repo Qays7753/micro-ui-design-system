@@ -61,6 +61,21 @@ describe('EntityMark (BRIEF 23.5, 23.24(4))', () => {
     expect(container.querySelector('.mds-entity-mark-initial')).toBeNull();
   });
 
+  it('the badge is CONTAINED inside the mark — never past its edge (owner order 2026-11-30)', () => {
+    const css = readFileSync(join(__dirname, 'EntityMark.css'), 'utf8');
+    const block = css.split('.mds-entity-mark-badge')[1]?.split('}')[0] ?? '';
+    // Positioned INSIDE the corner: zero offsets, no negative hang.
+    expect(block).toContain('bottom: 0');
+    expect(block).toContain('inset-inline-start: 0');
+    expect(block).not.toContain('calc(-1');
+  });
+
+  it('the separator thread: a hairline surface ring around the badge (owner decision 2026-11-30)', () => {
+    const css = readFileSync(join(__dirname, 'EntityMark.css'), 'utf8');
+    const block = css.split('.mds-entity-mark-badge')[1]?.split('}')[0] ?? '';
+    expect(block).toContain('box-shadow: 0 0 0 var(--mds-border-hairline) var(--mds-color-surface)');
+  });
+
   it('adds the approved badge only for done and waiting tones (23.24(4))', () => {
     const approved = render(<EntityMark value={PERSON} tone="done" />);
     expect(approved.container.querySelector('.mds-entity-mark-badge')).not.toBeNull();

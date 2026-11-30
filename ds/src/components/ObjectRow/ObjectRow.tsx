@@ -90,7 +90,11 @@ export function ObjectRow({
            icon 20 in text-secondary — no 44 mark box, a row-plain height. */
         <span className="mds-object-row-icon" aria-hidden="true">{leading}</span>
       ) : (
-        <EntityMark size="md" tone={tone} value={typeof leading === 'string' ? leading : label} />
+        <EntityMark
+          size="md"
+          tone={tone}
+          value={typeof leading === 'string' ? leading : typeof label === 'string' ? label : undefined}
+        />
       )}
       <span className="mds-object-row-text">
         <span className="mds-object-row-title mds-type-body-strong">{label}</span>

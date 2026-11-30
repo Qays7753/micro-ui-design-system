@@ -20,10 +20,10 @@
 import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog } from '@micro/ds';
-import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier } from '@micro/ds';
-import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
+import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, MoreIcon, NoteIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell } from '@micro/ds';
+import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem } from '@micro/ds';
+import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
 import './app.css';
 
 const FUND_ICONS = {
@@ -98,6 +98,14 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'data-table', name: t('title.dataTable') },
   { id: 'disclosure', name: t('title.disclosure') },
   { id: 'activity-log', name: t('title.activityLog') },
+  { id: 'linked-objects', name: t('title.linkedObjects') },
+  { id: 'error-state', name: t('title.errorState') },
+  { id: 'permission-notice', name: t('title.permissionNotice') },
+  { id: 'object-sheet', name: t('title.objectSheet') },
+  { id: 'google-sign-in-slot', name: t('title.googleSlot') },
+  { id: 'locked-details', name: t('title.lockedDetails') },
+  { id: 'notification-center', name: t('title.notificationCenter') },
+  { id: 'guest-shell', name: t('title.guestShell') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -161,6 +169,79 @@ export function App() {
   // 2.1 demo sheets: every pressable in the lab opens its real sample.
   const [projectOpen, setProjectOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  // 4.32 — NotificationCenter: the REAL center replaces the 2.1أ mock.
+  // The bell's value derives from the same items (ق2: the count in the
+  // bell's name equals the dots); a press marks the item read in the
+  // lab's own state AND the component owns the visual transition. The
+  // payment line carries a real Money node — it hides with the page
+  // (§1.23-6).
+  const [notifState, setNotifState] = useState<'idle' | 'loading' | 'empty'>('idle');
+  const [notifItems, setNotifItems] = useState<readonly NotificationItem[]>([
+    {
+      value: 'quote-1',
+      label: t('notif.quoteArrived'),
+      leading: drivers[0],
+      time: t('notif.timeAgo'),
+      mode: 'today',
+      unread: true,
+    },
+    {
+      value: 'order-1203',
+      label: t('notif.orderToday'),
+      leading: parties[0],
+      time: t('notif.timeToday'),
+      mode: 'today',
+    },
+    {
+      value: 'payment-7',
+      label: (
+        <>
+          دفعة <Money value="30" /> من رنا العبادي
+        </>
+      ),
+      leading: parties[2],
+      time: t('notif.timeYesterday'),
+      mode: 'earlier',
+      unread: true,
+    },
+    {
+      value: 'quote-2',
+      label: t('sr.quoteArrived', { name: parties[3] }),
+      leading: parties[3],
+      time: t('notif.timeAgo'),
+      mode: 'today',
+    },
+    {
+      value: 'order-1198',
+      label: 'طلب 1198 جاهز للتسليم',
+      leading: parties[1],
+      time: '10:02 ص',
+      mode: 'today',
+    },
+    {
+      value: 'payment-6',
+      label: 'وصلت دفعة من أبو محمد (بقالة النور)',
+      leading: parties[1],
+      time: 'أمس 9:30 ص',
+      mode: 'earlier',
+    },
+    {
+      value: 'order-1175',
+      label: 'طلب 1175 أكد الموعد',
+      leading: parties[0],
+      time: 'أمس 1:20 م',
+      mode: 'earlier',
+    },
+  ]);
+  const notifUnread = notifItems.filter((n) => n.unread === true).length;
+  // 4.33 — GuestShell: the visitor's market screen (10.2(9)). The
+  // public listing rows (§1.20-10's own data — the supplier stays
+  // visible, the price rides the compact LockedDetails); the search
+  // and the category chips are the visitor's own.
+  const [guestQuery, setGuestQuery] = useState('');
+  const [guestCategory, setGuestCategory] = useState<readonly string[]>([]);
+  const guestCategories = ['مخبوزات', 'ألبان', 'تنظيف'];
+  const marketListings = ['طحين أبيض 50 كغ', 'خبز عربي 10 أرغفة', 'سميد ناعم 25 كغ'];
   const [askOpen, setAskOpen] = useState(false);
   const [askText, setAskText] = useState('');
   const [sourceOpen, setSourceOpen] = useState(false);
@@ -311,6 +392,73 @@ export function App() {
   // 4.24 — Disclosure: the lab garden's own open state (the press rides
   // the real onChange).
   const [disclosureOpen, setDisclosureOpen] = useState(false);
+
+  // 4.26 — LinkedObjects: the §3.6-10 pair (طلب 1175 ↔ توصيل ت1، ودين سلمى)
+  // rides both forms; the chip press opens the lab's mini detail sheet, and
+  // the md garden links/unlinks through the real onChange.
+  const [linkedItems, setLinkedItems] = useState<readonly LinkedObject[]>([
+    { value: 'd1', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · عرض سعر وصل', trailing: <StatusBadge tone="waiting" label="بانتظارك" /> },
+    { value: 'debt1', mode: 'debt', leading: <DebtIcon size={16} />, label: <>دين · لك <Money value="45" /></>, trailing: <StatusBadge tone="info" label="مؤكد" /> },
+  ]);
+  const [linkedOpen, setLinkedOpen] = useState<LinkedObject | null>(null);
+
+  // 4.27 — ErrorState: the retry press really runs — the button spins,
+  // then the sentence alternates between the two dictionary forms. The two
+  // gardens carry SEPARATE busy flags so one's spin never disables the
+  // other's press (the lab-live gate presses them in sequence).
+  const [errorBusy, setErrorBusy] = useState(false);
+  const [errorRecovered, setErrorRecovered] = useState(false);
+  const [bannerBusy, setBannerBusy] = useState(false);
+  const [bannerStamp, setBannerStamp] = useState('آخر تحديث 10:42 ص');
+  // The retry REALLY recovers: the error block unmounts and the content
+  // row returns; pressing the row re-fails the fetch (the live cycle). The
+  // banner garden's retry advances the last-update stamp.
+  const retry = () => {
+    setErrorBusy(true);
+    window.setTimeout(() => {
+      setErrorBusy(false);
+      setErrorRecovered(true);
+    }, 400);
+  };
+  const retryBanner = () => {
+    setBannerStamp((stamp) => (stamp === 'آخر تحديث 10:42 ص' ? 'آخر تحديث 1:15 م' : 'آخر تحديث 10:42 ص'));
+    setBannerBusy(true);
+    window.setTimeout(() => setBannerBusy(false), 900);
+  };
+  // 4.29 — ObjectSheet: the row press opens the full anatomy (the row's
+  // own EntityMark is the shared element of the connected morph); the
+  // state keys open the loading/error/locked forms. The error's retry
+  // REALLY refetches: the sheet rests its loading skeletons, then the
+  // anatomy returns.
+  const [objectSheetState, setObjectSheetState] = useState<'idle' | 'loading' | 'error' | 'locked'>('idle');
+  const [objectSheetOpen, setObjectSheetOpen] = useState(false);
+  const [objectActionsOpen, setObjectActionsOpen] = useState(false);
+  const openObjectSheet = (state: 'idle' | 'loading' | 'error' | 'locked') => {
+    setObjectSheetState(state);
+    setObjectSheetOpen(true);
+  };
+  const retryObjectSheet = () => {
+    setObjectSheetState('loading');
+    window.setTimeout(() => setObjectSheetState('idle'), 600);
+  };
+  // 4.30 — GoogleSignInSlot: the lab has NO network (and no Google
+  // client id), so the button never draws — the honest lab states are
+  // the spec's own: the loading skeleton (which rests exactly as the
+  // spec describes it), the busy guard, and the error line with its
+  // live retry. The full/bar forms both show; the cycle key walks the
+  // states a real app walks.
+  // 4.31 — LockedDetails: the visitor taps the listing row and the
+  // details sheet opens — the public parts stay, and LockedDetails (md)
+  // stands where the price, the tiers, and the contact will appear.
+  const [lockedOpen, setLockedOpen] = useState(false);
+  const [googleState, setGoogleState] = useState<'loading' | 'idle' | 'busy' | 'error'>('loading');
+  const cycleGoogle = () => {
+    setGoogleState((cur) => (cur === 'loading' ? 'idle' : cur === 'idle' ? 'busy' : cur === 'busy' ? 'error' : 'loading'));
+  };
+  const retryGoogle = () => {
+    setGoogleState('busy');
+    window.setTimeout(() => setGoogleState('idle'), 700);
+  };
   const [tierItemsClosed, setTierItemsClosed] = useState<readonly PriceTier[]>([
     { value: 'c1', from: 1, to: 4, price: 3 },
     { value: 'c2', from: 5, to: 9, price: 2.75 },
@@ -395,29 +543,25 @@ export function App() {
         </Sheet>
       ) : null}
       {notifOpen ? (
-        <Sheet label={t('sheet.notificationsTitle')} onDismiss={() => setNotifOpen(false)}>
-          <Surface>
-            <ObjectRow
-              leading={drivers[0]}
-              label={t('notif.quoteArrived')}
-              caption={t('notif.timeAgo')}
-              trailing={<StatusBadge tone="waiting" />}
-              onPress={() => setNotifOpen(false)}
-            />
-            <ObjectRow
-              leading={parties[0]}
-              label={t('notif.orderToday')}
-              caption={t('notif.timeToday')}
-              onPress={() => setNotifOpen(false)}
-            />
-            <ObjectRow
-              leading={parties[2]}
-              label={t('notif.paymentIn')}
-              caption={t('notif.timeYesterday')}
-              onPress={() => setNotifOpen(false)}
-            />
-          </Surface>
-        </Sheet>
+        /* 4.32 — the REAL NotificationCenter (the 2.1أ mock is gone):
+            the fixed 92% frame, the pinned groups, the dot that
+            extinguishes. A press opens the object as sheet-2 (the
+            center stays under it) and marks the item read in the lab's
+            own state so the bell's count stays true (ق2). */
+        <NotificationCenter
+          items={notifItems}
+          state={notifState}
+          onPress={(item) => {
+            setNotifItems((cur) =>
+              cur.map((n) => (n.value === item.value ? { ...n, unread: false } : n)),
+            );
+            openObjectSheet('idle');
+          }}
+          onDismiss={() => {
+            setNotifOpen(false);
+            setNotifState('idle');
+          }}
+        />
       ) : null}
       {askOpen ? (
         <Sheet label={t('sheet.askTitle')} onDismiss={() => setAskOpen(false)}>
@@ -527,6 +671,117 @@ export function App() {
         </Sheet>
       ) : null}
       {toastText ? <Toast label={toastText} onDismiss={() => setToastText(null)} /> : null}
+      {linkedOpen ? (
+        <Sheet label={t('lab.linkedDetail')} onDismiss={() => setLinkedOpen(null)}>
+          <div className="lab-note">{linkedOpen.label}</div>
+        </Sheet>
+      ) : null}
+      {objectSheetOpen ? (
+        /* 4.29 — §1.19's own anatomy with §1.19-10's data (order 1175 for
+            سلمى الحوراني): the structured header, the linked objects, the
+            two information surfaces, the activity log, and ONE ActionBar.
+            StatusTrack joins at the branch merge (built on design-system-b
+            per the plan). The state keys open the loading/error/locked
+            forms; the error's retry recovers into this anatomy. */
+        <ObjectSheet
+          label="طلب 1175 لسلمى الحوراني"
+          leading={<EntityMark size="lg" value="سلمى الحوراني" />}
+          value={<Money value="45" size="lg" />}
+          trailing={<StatusBadge tone="waiting" label="مجدول" />}
+          state={objectSheetState}
+          onRetry={retryObjectSheet}
+          headerActions={
+            <IconButton label={t('lab.objectSheetMore')} onPress={() => setObjectActionsOpen(true)}>
+              <MoreIcon />
+            </IconButton>
+          }
+          onDismiss={() => setObjectSheetOpen(false)}
+        >
+          <LinkedObjects size="md" items={linkedItems} onPress={(item) => setLinkedOpen(item)} onChange={setLinkedItems} />
+          <Surface>
+            <KeyValueList
+              items={[
+                { label: 'العميل', value: 'سلمى الحوراني' },
+                { label: 'التسليم', value: 'اليوم 4:00 م' },
+                { label: 'الهاتف', value: '079 123 4567' },
+                { label: 'المنطقة', value: 'طبربور' },
+              ]}
+            />
+          </Surface>
+          <Surface>
+            <KeyValueList
+              items={[
+                { label: 'الدفعة المقدمة', value: <Money value="10" /> },
+                { label: 'طريقة الدفع', value: 'نقد' },
+              ]}
+            />
+          </Surface>
+          <ActivityLog
+            items={[
+              { day: 'اليوم', text: <>عمر الزعبي أرسل عرض سعر <Money value="3" /></>, time: '9:40 ص' },
+              { day: 'اليوم', text: 'أنت أنشأت الطلب', time: '9:15 ص' },
+              { day: 'أمس', text: 'سلمى الحوراني أكدت الطلب', time: '4:00 م' },
+              { day: 'أمس', text: 'أنت عدّلت موعد التسليم', time: '12:30 م' },
+              { day: 'الجمعة 27/11/2026', text: 'أنت أضفت بندًا للطلب', time: '11:05 ص' },
+            ]}
+          />
+          <ActionBar
+            label={t('lab.objectSheetNext')}
+            onPress={() => {
+              setObjectSheetOpen(false);
+              setToastText(t('toast.orderCompleted'));
+            }}
+          />
+        </ObjectSheet>
+      ) : null}
+      {lockedOpen ? (
+        /* 4.31 — §1.20-10's data: the visitor's view of «طحين أبيض 50
+            كغ» from مخبز الأصيل — the public supplier line stays, and the
+            locked block stands in the price/tiers/contact's place (the
+            gallery joins with its own unit in 5.4). */
+        <Sheet label={t('lockedDetails.sheetTitle')} onDismiss={() => setLockedOpen(false)}>
+          <Surface>
+            <KeyValueList
+              items={[
+                { label: 'المورد', value: 'مخبز الأصيل' },
+                { label: 'المنتج', value: 'طحين أبيض 50 كغ' },
+              ]}
+            />
+          </Surface>
+          <Surface>
+            <LockedDetails />
+          </Surface>
+        </Sheet>
+      ) : null}
+      {objectActionsOpen ? (
+        /* 23.24(7) — the more button's actions menu: a content-height
+            sheet of 56 rows; the destructive action in status-problem-fg.
+            The delete routes through ConfirmSheet (12.أ) after closing
+            the object sheet, so the stack never exceeds two. */
+        <Sheet label={t('lab.objectSheetMore')} onDismiss={() => setObjectActionsOpen(false)}>
+          <div className="lab-object-menu" role="menu">
+            <ObjectRow
+              leading={<NoteIcon size={20} />}
+              label={t('lab.objectSheetEdit')}
+              onPress={() => {
+                setObjectActionsOpen(false);
+                setObjectSheetOpen(false);
+                setToastText(t('lab.objectSheetEdit'));
+              }}
+            />
+            <ObjectRow
+              leading={<TrashIcon size={20} />}
+              label={t('lab.objectSheetDelete')}
+              className="lab-object-menu-delete"
+              onPress={() => {
+                setObjectActionsOpen(false);
+                setObjectSheetOpen(false);
+                setConfirmOpen(true);
+              }}
+            />
+          </div>
+        </Sheet>
+      ) : null}
     </>
   );
 
@@ -591,7 +846,7 @@ export function App() {
               }
               trailing={
                 <>
-                  <NotificationsButton value={3} onPress={() => setNotifOpen(true)} />
+                  <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
                   <AskButton onPress={() => setAskOpen(true)} />
                 </>
               }
@@ -1283,6 +1538,31 @@ export function App() {
               </Sheet>
             </div>
           </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.sheetNarrow')}</span>
+            {/* The overflow proof (VISUAL-REVIEW-B items 1-2): a 240px
+                sheet body — narrower than size.surface-min-width — and
+                the Surface inside rests AT the container's width
+                (min(320, 100%)); the old uncapped floor pushed it 80px
+                past the body. */}
+            <div className="lab-sheet-stage lab-sheet-stage--narrow">
+              <Sheet label={t('sheet.sampleTitle')} onDismiss={() => setSheetSampleKey(k => k + 1)}>
+                {/* The proof is the SURFACE's geometry (m25 + the probe),
+                    not the row's press: the row rides PASSIVE (no onPress
+                    → a div) so the press scan never probes it — the
+                    interactive form of the same row is the default
+                    specimen right above. */}
+                <Surface label={t('nav.today')}>
+                  <ObjectRow
+                    label={t('row.sampleTitle')}
+                    caption={t('row.sampleCaption')}
+                    value="980"
+                    trailing={t('row.sampleTime')}
+                  />
+                </Surface>
+              </Sheet>
+            </div>
+          </div>
         </section>
 
         {/* ---- ActionBar (BRIEF 9.2 + 23.16 + 27.3/27.4): fixed bottom bar ---- */}
@@ -1505,7 +1785,7 @@ export function App() {
                 }
                 trailing={
                   <>
-                    <NotificationsButton value={3} onPress={() => setNotifOpen(true)} />
+                    <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
                     <AskButton onPress={() => setAskOpen(true)} />
                   </>
                 }
@@ -1524,7 +1804,7 @@ export function App() {
                 }
                 trailing={
                   <>
-                    <NotificationsButton onPress={() => setNotifOpen(true)} />
+                    <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
                     <AskButton selected onPress={() => setAskOpen(true)} />
                   </>
                 }
@@ -1562,11 +1842,11 @@ export function App() {
           <h2 className="lab-title">{t('lab.h.notificationsButton')}<span className="lab-tech">{t('title.notificationsButton')}</span></h2>
           <div className="lab-row">
             <span className="lab-label">{t('state.noUnread')}</span>
-            <NotificationsButton onPress={() => setNotifOpen(true)} data-ds-check="notifications-button" />
+            <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} data-ds-check="notifications-button" />
           </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.unread')}</span>
-            <NotificationsButton value={3} onPress={() => setNotifOpen(true)} />
+            <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
           </div>
         </section>
 
@@ -2387,6 +2667,251 @@ export function App() {
             <span className="lab-label">{t('state.loading')}</span>
             <div style={{ maxWidth: '328px' }}>
               <ActivityLog items={[]} state="loading" />
+            </div>
+          </div>
+        </section>
+
+        {/* ---- LinkedObjects (ADDENDUM §3.6): the linked objects ---- */}
+        <section className="lab-section" id="linked-objects">
+          <h2 className="lab-title">{t('lab.h.linkedObjects')}<span className="lab-tech">{t('title.linkedObjects')}</span></h2>
+          <p className="lab-note">{t('lab.linkedObjectsHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.scrollRow')}</span>
+            {/* The card form: the scrolling chips open their objects (the
+                lab's mini detail sheet plays layer.sheet-2). */}
+            <LinkedObjects items={linkedItems} onPress={(item) => setLinkedOpen(item)} />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* The sheet form: rows with their StatusBadges, the link
+                button, and the full link/unlink flows. */}
+            <LinkedObjects
+              size="md"
+              items={linkedItems}
+              onPress={(item) => setLinkedOpen(item)}
+              onChange={setLinkedItems}
+              types={[
+                { value: 'movement', label: 'حركة' },
+                { value: 'debt', label: 'دين' },
+                { value: 'delivery', label: 'توصيل' },
+              ]}
+              linkable={[
+                { value: 'm1', mode: 'movement', leading: <OrderIcon size={16} />, label: 'حركة · دفعة نقدية' },
+                { value: 'm2', mode: 'movement', leading: <OrderIcon size={16} />, label: 'حركة · تحويل للصندوق' },
+                { value: 'debt2', mode: 'debt', leading: <DebtIcon size={16} />, label: 'دين · عليك 20' },
+                { value: 'debt3', mode: 'debt', leading: <DebtIcon size={16} />, label: 'دين · لك 15' },
+                { value: 'd2', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · طلب مسار' },
+                { value: 'd3', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · مهمة ثانية' },
+                { value: 'd4', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · مهمة ثالثة' },
+              ]}
+            />
+          </div>
+        </section>
+
+        {/* ---- ErrorState (§1.21): the fetch-failure state ---- */}
+        <section className="lab-section" id="error-state">
+          <h2 className="lab-title">{t('lab.h.errorState')}<span className="lab-tech">{t('title.errorState')}</span></h2>
+          <p className="lab-note">{t('lab.errorStateHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            <div style={{ maxWidth: '328px' }}>
+              {errorRecovered ? (
+                <Surface>
+                  <ObjectRow
+                    label="طلب 1175"
+                    caption="سلمى الحوراني"
+                    trailing={<Money value="45" />}
+                    onPress={() => setErrorRecovered(false)}
+                  />
+                </Surface>
+              ) : (
+                <ErrorState
+                  label={t('errorState.offline')}
+                  leading={errorBusy ? <DangerIcon size={24} /> : undefined}
+                  state={errorBusy ? 'loading' : 'idle'}
+                  onRetry={retry}
+                />
+              )}
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('errorState.updateFailed')}</span>
+            {/* With previous data: the row STAYS and the neutral banner
+                rides above it (criterion 1). */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: '328px' }}>
+              <ErrorState caption={bannerStamp} state={bannerBusy ? 'loading' : 'idle'} onRetry={retryBanner} />
+              <Surface>
+                <ObjectRow
+                  label="طلب 1175"
+                  caption="سلمى الحوراني"
+                  trailing={<Money value="45" />}
+                />
+              </Surface>
+            </div>
+          </div>
+        </section>
+
+        {/* ---- PermissionNotice (§1.22): the permission notice ---- */}
+        <section className="lab-section" id="permission-notice">
+          <h2 className="lab-title">{t('lab.h.permissionNotice')}<span className="lab-tech">{t('title.permissionNotice')}</span></h2>
+          <p className="lab-note">{t('lab.permissionNoticeHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* The Well of the anatomy rides inside a Surface (23.21) —
+                §1.22-10's own data: a driver opening Finance. */}
+            <Surface>
+              <PermissionNotice />
+            </Surface>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('role.driver')}</span>
+            <Surface>
+              <PermissionNotice label={t('lab.permissionDriver')} />
+            </Surface>
+          </div>
+        </section>
+
+        {/* ---- ObjectSheet (§1.19): the object details sheet ---- */}
+        <section className="lab-section" id="object-sheet">
+          <h2 className="lab-title">{t('lab.h.objectSheet')}<span className="lab-tech">{t('title.objectSheet')}</span></h2>
+          <p className="lab-note">{t('lab.objectSheetHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.19-10's data: the row carries its own EntityMark — the
+                shared element of the connected morph into the header. */}
+            <Surface>
+              <ObjectRow
+                leading="سلمى الحوراني"
+                label="طلب 1175"
+                caption="سلمى الحوراني"
+                value={<Money value="45" />}
+                trailing={<StatusBadge tone="waiting" label="مجدول" />}
+                onPress={() => openObjectSheet('idle')}
+              />
+            </Surface>
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('state.loading')}</span>
+            <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => openObjectSheet('loading')}>{t('state.loading')}</Button>
+            <span className="lab-label">{t('state.error')}</span>
+            <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => openObjectSheet('error')}>{t('state.error')}</Button>
+            <span className="lab-label">{t('state.locked')}</span>
+            <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => openObjectSheet('locked')}>{t('state.locked')}</Button>
+          </div>
+        </section>
+
+        {/* ---- GoogleSignInSlot (§1.25): Google's own button container ---- */}
+        <section className="lab-section" id="google-sign-in-slot">
+          <h2 className="lab-title">{t('lab.h.googleSlot')}<span className="lab-tech">{t('title.googleSlot')}</span></h2>
+          <p className="lab-note">{t('lab.googleSlotHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* The md (full) form — the state key walks loading → idle →
+                busy → error; the retry REALLY runs (busy, then the button
+                state returns). The lab has no network, so Google never
+                draws — the skeleton is the honest idleless view. */}
+            <div style={{ maxWidth: '328px', width: '100%' }}>
+              <GoogleSignInSlot state={googleState} onRetry={retryGoogle} />
+            </div>
+            <Button variant="text" size="sm" data-ds-exempt="" onPress={cycleGoogle}>{t('state.loading')}</Button>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.googleSlotBar')}</span>
+            {/* The sm (bar) form as GuestShell's top bar will carry it. */}
+            <GoogleSignInSlot size="sm" state={googleState} />
+          </div>
+        </section>
+
+        {/* ---- LockedDetails (§1.20): the visitor's locked content ---- */}
+        <section className="lab-section" id="locked-details">
+          <h2 className="lab-title">{t('lab.h.lockedDetails')}<span className="lab-tech">{t('title.lockedDetails')}</span></h2>
+          <p className="lab-note">{t('lab.lockedDetailsHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.20-10's data: the «طحين أبيض 50 كغ» listing from
+                مخبز الأصيل — shown as the card the visitor taps. The full
+                form carries the ghosts (static), the sentence, and the
+                Google slot. */}
+            <Surface>
+              <ObjectRow
+                label="طحين أبيض 50 كغ"
+                caption="مخبز الأصيل"
+                onPress={() => setLockedOpen(true)}
+              />
+            </Surface>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.compact')}</span>
+            <LockedDetails size="sm" />
+          </div>
+        </section>
+
+        {/* ---- NotificationCenter (§1.23): the notifications sheet ---- */}
+        <section className="lab-section" id="notification-center">
+          <h2 className="lab-title">{t('lab.h.notificationCenter')}<span className="lab-tech">{t('title.notificationCenter')}</span></h2>
+          <p className="lab-note">{t('lab.notificationCenterHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* The bell above opens the real center (its value derives
+                from the same items — ق2). The state keys open the
+                loading skeletons and the empty sentence; a row press
+                opens the object as sheet-2 and marks it read — the dot
+                extinguishes and the bell's count drops. */}
+            <Surface>
+              <ObjectRow
+                leading={drivers[0]}
+                label={t('notif.quoteArrived')}
+                trailing={t('notif.timeAgo')}
+                onPress={() => { setNotifState('idle'); setNotifOpen(true); }}
+                data-ds-check="notification-row-opener"
+              />
+            </Surface>
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('state.loading')}</span>
+            <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => { setNotifState('loading'); setNotifOpen(true); }}>{t('state.loading')}</Button>
+            <span className="lab-label">{t('state.empty')}</span>
+            <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => { setNotifState('empty'); setNotifOpen(true); }}>{t('state.empty')}</Button>
+          </div>
+        </section>
+
+        {/* ---- GuestShell (§1.24): the visitor's shell ---- */}
+        <section className="lab-section" id="guest-shell">
+          <h2 className="lab-title">{t('lab.h.guestShell')}<span className="lab-tech">{t('title.guestShell')}</span></h2>
+          <p className="lab-note">{t('lab.guestShellHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* The visitor's market screen (10.2(9) = 10.2(8) inside the
+                shell): the search, the category chips, and the public
+                listing rows — the price area carries LockedDetails
+                (compact) for the unsigned visitor. The bar: the SYMBOL
+                alone at 28 (the brand rule — the full lockup is
+                forbidden below 144 width) and Google's own bar slot.
+                NO TabBar, no Ask, no bell. Scroll the content and the
+                bar's hairline appears (23.16). */}
+            <div className="lab-guest-stage">
+              <GuestShell data-ds-check="guest-shell">
+                <div className="lab-guest-gutter">
+                  <SearchField label={t('lab.marketSearch')} value={guestQuery} onChange={setGuestQuery} />
+                  <FilterChips
+                    label={t('lab.marketCategories')}
+                    leading={guestCategories.map((c) => ({ value: c, label: c }))}
+                    value={guestCategory}
+                    onChange={(next) => setGuestCategory(next.slice(-1))}
+                  />
+                  <Surface>
+                    {marketListings.map((listing) => (
+                      <ObjectRow
+                        key={listing}
+                        label={listing}
+                        caption={suppliers[1]}
+                        value={<LockedDetails size="sm" />}
+                        onPress={() => setToastText(t('toast.signInToSee'))}
+                      />
+                    ))}
+                  </Surface>
+                </div>
+              </GuestShell>
             </div>
           </div>
         </section>

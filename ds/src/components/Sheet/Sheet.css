@@ -54,6 +54,14 @@
   background-color: var(--mds-color-surface);
 }
 
+/* The full sheet (batch-2 §1.23, ت6's list): the DETAIL anatomy — canvas
+   with white surfaces — at a FIXED 92% height. NotificationCenter rides
+   it: its pinned group titles and surfaces need the tall body; the empty
+   state rests inside the same fixed frame. */
+.mds-sheet--full .mds-sheet-panel {
+  height: 92%;
+}
+
 .mds-sheet--dragging .mds-sheet-panel {
   /* The drag is 1:1 and interruptible: no transition while the finger
      is down (23.11). */
