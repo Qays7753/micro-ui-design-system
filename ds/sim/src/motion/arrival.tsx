@@ -195,9 +195,11 @@ export function SymbolArrival({ kind, host = 'ask', getTargetRect, onArrivalEnd 
     at(flightStart, () => {
       const target = getTargetRect();
       const layer = layerRef.current;
-      if (target && layer) {
-        const box = layer.getBoundingClientRect();
-        const lockup = layer.querySelector<HTMLElement>('[data-sim-lockup]');
+      // مرجع الانعكاس: صندوق الشعار نفسه (أصل viewBox داخل الطبقة —
+      // الطبقة ملء الشاشة عند (0،0) أما الصندوق 240×75 في وسطها).
+      const lockup = layer?.querySelector<HTMLElement>('[data-sim-lockup]');
+      const box = lockup?.getBoundingClientRect();
+      if (target && layer && box) {
         if (host === 'guest') {
           // الشعار كله يطير كجسم واحد (الاسم لا يختفي).
           if (lockup) lockup.style.transform = lockupFlightTransform(target);

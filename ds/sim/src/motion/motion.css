@@ -1126,6 +1126,12 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   overflow: visible;
 }
 
+/* مجموعة الرمز الطائرة: الأصل (0،0) — تحويل الأداة مكتمل بنفسه والأصل
+   الصفري يحيّد آلية transform-origin (مرجع viewBox يزاح الرمز). */
+.sim-arrival #ar-symbol-position {
+  transform-origin: 0 0;
+}
+
 /* الزائر: الشعار كله يطير كجسم واحد — انتقال التحويل على غلاف الصندوق
    (flight 360 بـmicro، التحويل نفسه من الأداة). */
 .sim-arrival[data-sim-arrival-host='guest'] .sim-arrival__lockup {
@@ -1155,36 +1161,46 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   --ds-join-delay: var(--ds-motion-brand-join-delay-left, 0ms);
 }
 
+/* الدوران عن (96،96) مكتوب داخل التحويل نفسه (translate rotate translate)
+   — transform-origin على مجموعات SVG المتحركة يُحلّ بمرجع viewBox في
+   Chromium فيزاح الوحدات مقاس رمز كامل؛ المحصّل هنا يطابق صفة الملف
+   rotate(θ 96 96) حرفيًا والإزاحة المحلية بعدها (أسلوب .ds-m §6.1-4). */
 .sim-arrival[data-sim-arrival='first-launch'] #module-top,
 .sim-arrival[data-sim-arrival='first-launch'] #module-right,
 .sim-arrival[data-sim-arrival='first-launch'] #module-bottom,
 .sim-arrival[data-sim-arrival='first-launch'] #module-left {
-  transform-origin: 96px 96px;
+  transform-origin: 0 0;
   animation-name: ds-lockup-split, ds-lockup-join;
   animation-duration: var(--ds-motion-brand-split-ms, 240ms), var(--ds-motion-brand-join-ms, 240ms);
   animation-timing-function: var(--ds-motion-ease-move, ease), var(--ds-motion-ease-micro, ease);
-  animation-fill-mode: both, both;
+  /* forwards لا both: «both» يُعيد قيمة from أثناء التأخير — فتقفز
+     الوحدات إلى (−16) من الإطار الأول قبل أن يبدأ الانفصال. forwards
+     يترك الوحدات طبيعية أثناء التأخير، والانفصال يملأ (−16) حتى يأخذ
+     الالتئام منها بعد تأخيره. */
+  animation-fill-mode: forwards, forwards;
   animation-delay: var(--ds-arrival-enter-shift, 0ms),
     calc(var(--ds-motion-brand-split-ms, 240ms) + var(--ds-join-delay) + var(--ds-arrival-enter-shift, 0ms));
 }
 
 @keyframes ds-lockup-split {
   from {
-    transform: rotate(var(--ds-rot, 0deg)) translateY(0);
+    transform: translate(96px, 96px) rotate(var(--ds-rot, 0deg)) translate(-96px, -96px) translateY(0);
   }
 
   to {
-    transform: rotate(var(--ds-rot, 0deg)) translateY(calc(var(--ds-motion-brand-split-offset, 16) * -1px));
+    transform: translate(96px, 96px) rotate(var(--ds-rot, 0deg)) translate(-96px, -96px)
+      translateY(calc(var(--ds-motion-brand-split-offset, 16) * -1px));
   }
 }
 
 @keyframes ds-lockup-join {
   from {
-    transform: rotate(var(--ds-rot, 0deg)) translateY(calc(var(--ds-motion-brand-split-offset, 16) * -1px));
+    transform: translate(96px, 96px) rotate(var(--ds-rot, 0deg)) translate(-96px, -96px)
+      translateY(calc(var(--ds-motion-brand-split-offset, 16) * -1px));
   }
 
   to {
-    transform: rotate(var(--ds-rot, 0deg)) translateY(0);
+    transform: translate(96px, 96px) rotate(var(--ds-rot, 0deg)) translate(-96px, -96px) translateY(0);
   }
 }
 
@@ -1336,7 +1352,7 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   height: var(--ds-motion-ask-button, 40px);
   min-width: var(--ds-motion-ask-button, 40px);
   margin: 4px; /* منطقة اللمس 48 = البلاطة 40 + هامش 2×4 */
-  padding-inline: 8px 12px;
+  padding-inline: 0;
   border: 1px solid var(--mds-color-surface-edge, #d5dde0);
   border-radius: var(--mds-radius-md, 12px);
   background-color: var(--mds-color-surface, #fff);
@@ -1351,6 +1367,12 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   width: var(--ds-motion-ask-button-symbol, 24px);
   height: var(--ds-motion-ask-button-symbol, 24px);
   flex: none;
+}
+
+/* الموسّع (showLabel): كبسولة بحشوة البداية 8 والنهاية 12 (§2-2) —
+   والبلاطة الرمزية بلا حشوة فتكون 40×40 بالضبط (ق1 §2). */
+.sim-ask-tile-btn[data-sim-ask-labeled] {
+  padding-inline: 8px 12px;
 }
 
 .sim-ask-tile-btn:active,

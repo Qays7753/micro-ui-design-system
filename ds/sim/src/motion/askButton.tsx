@@ -296,6 +296,7 @@ export function AskButton({
         ref={btnRef}
         type="button"
         className="sim-ask-tile-btn"
+        data-sim-ask-labeled={label ? '' : undefined}
         aria-label={
           selected
             ? `${ASK_TEXTS['ask.button_name']}، ${ASK_TEXTS['ask.unread']}`

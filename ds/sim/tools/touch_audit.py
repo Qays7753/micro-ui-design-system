@@ -361,7 +361,7 @@ def main():
             a.record("اليوم", "الجرس", f"ورقة الإشعارات: {unread}", s and s["label"] == "الإشعارات")
             a.close_by_scrim("إغلاق الإشعارات")
 
-            a.tap('.mds-context-bar [aria-label*="Ask"]', "زر Ask")
+            a.tap('.mds-context-bar [aria-label*="اسأل Micro"]', "زر Ask")
             s = a.wait_sheet()
             a.record("اليوم", "زر Ask", f"ورقة «{s['label'] if s else '—'}» + علامة AskPanel", s and a.has("يُركَّب لاحقًا: AskPanel"))
             a.close_by_scrim("إغلاق Ask")
@@ -438,11 +438,14 @@ def main():
             a.record("اليوم", "ترويسة «يحتاجك» (الكل)", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "كل ما يحتاجك")
             a.close_by_scrim("إغلاق كل ما يحتاجك")
 
-            # المالية.
+            # المالية — بند 4 (قرار المالك): أزرار سريعة بلا زر عملية،
+            # والزر السريع يفتح ورقة الحركة بمفتاحها.
             a.tap('.mds-tab-bar button:has-text("المالية")', "تبويب المالية")
-            a.tap('button:has-text("سجّل حركة")', "زر «سجّل حركة»")
+            no_op_btn = page.locator('button:has-text("سجّل حركة")').count()
+            a.record("المالية", "لا زر «سجّل حركة» في الترويسة (بند 4)", f"أزرار العملية في المالية ({no_op_btn})", no_op_btn == 0)
+            a.tap('.sim-quick__key >> nth=0', "الزر السريع الأول (المالية)")
             s = a.wait_sheet()
-            a.record("المالية", "«سجّل حركة»", f"ورقة «{s['label'] if s else '—'}» بحقولها", s and s["label"] == "سجّل حركة")
+            a.record("المالية", "الزر السريع ← ورقة الحركة", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "سجّل حركة")
             a.shot("owner-movement-form")
             # The AmountField really types.
             a.fill('.mds-sheet input[inputmode="decimal"]', "45")
@@ -573,7 +576,7 @@ def main():
             s = a.wait_sheet()
             a.record("التوصيل", "الجرس", f"ورقة الإشعارات: {a.first_text('.mds-sheet .mds-sheet-body')}", s and s["label"] == "الإشعارات")
             a.close_by_scrim("إغلاق")
-            a.tap('.mds-context-bar [aria-label*="Ask"]', "زر Ask")
+            a.tap('.mds-context-bar [aria-label*="اسأل Micro"]', "زر Ask")
             s = a.wait_sheet()
             a.record("التوصيل", "زر Ask", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "Ask Micro")
             a.close_by_scrim("إغلاق")
