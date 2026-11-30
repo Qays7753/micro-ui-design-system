@@ -321,9 +321,10 @@
   ],
   "css_unsupported_features": [
     "@scope",
-    "light-dark("
+    "light-dark(",
+    "mask-image"
   ],
-  "_css_note": "Manually listed CSS syntax that the target floor (iOS 16.4 / Chrome 116 / Samsung 23) cannot parse. :has() is NOT here — it is supported since Chrome 105 / Safari 15.4. The authoritative per-decision check stays stylelint-no-unsupported-browser-features (runs in ds lint), this list is the belt for at-rules/functions stylelint cannot see.",
+  "_css_note": "Manually listed CSS syntax that the target floor (iOS 16.4 / Chrome 116 / Samsung 23) cannot parse. :has() is NOT here — it is supported since Chrome 105 / Safari 15.4. mask-image is the belt for the stylelint ignore below. The authoritative per-declaration check stays stylelint-no-unsupported-browser-features (runs in ds lint) — EXCEPT css-clip-path/css-masks, ignored there (documented in ds/stylelint.config.mjs): the library only ever uses clip-path with the inset() basic shape, full support on the floor, explicitly allowed for ح39/ح40 (MANAGE §6.1, decision د7); caniuse marks the features partial only for SVG url() refs and the mask shorthand.",
   "lowend": {
     "woff2_kb": 65,
     "index_gzip_kb_base": 16,

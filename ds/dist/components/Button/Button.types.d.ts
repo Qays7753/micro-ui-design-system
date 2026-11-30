@@ -25,6 +25,21 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
      *  aria-busy on (23.3, 23.24(1)); the caller swaps the label to the
      *  ongoing verb form («يحفظ…»). */
     loading?: boolean;
+    /** MANAGE §3.4 (ح24/ح25, PLAN-MANAGE MA3) — the save lifecycle on the
+     *  primary button, under the unified 23.18 name: `sending` replaces the
+     *  LABEL with the spinner after motion.pending-delay (width fixed, the
+     *  label keeps its box invisible); `saved` replaces it with ✓ (the
+     *  selected icon 20 Bold in the button's own text color) revealed by
+     *  the check-draw clip (left to right, never mirrored), announces
+     *  «حُفظ» politely, and fires onSaveShown after motion.save-hold
+     *  (save-hold-reduced under reduced motion); `failed` returns the label
+     *  immediately with no motion. A `saved` arriving before the pending
+     *  delay never shows the spinner (the early transition). */
+    saveState?: 'idle' | 'sending' | 'saved' | 'failed';
+    /** MANAGE §3.4 ن-خ19: fires once the saved state has held for
+     *  motion.save-hold — the app closes the sheet, then lands the element
+     *  (no Toast after the save, manage 5.3). */
+    onSaveShown?: () => void;
     /** One leading icon (20, at the start) — most buttons have none (23.3). */
     leading?: ReactNode;
     /** One trailing direction icon (20, at the end) (23.3). */

@@ -22,7 +22,7 @@
  * and the fixed lexicon of 24.3.
  */
 import type { MoneyAriaTexts } from '../lib/format-money';
-export type TextKind = 'button' | 'title' | 'badge' | 'success' | 'error' | 'empty' | 'help' | 'placeholder' | 'screen-reader';
+export type TextKind = 'button' | 'title' | 'badge' | 'success' | 'error' | 'empty' | 'help' | 'placeholder' | 'screen-reader' | 'sentence';
 export interface TextEntry {
     readonly kind: TextKind;
     readonly text: string;
@@ -235,6 +235,14 @@ export declare const ar: {
     readonly 'notif.timeYesterday': {
         readonly kind: "help";
         readonly text: "أمس 5:10 م";
+    };
+    readonly 'notify.earlier': {
+        readonly kind: "title";
+        readonly text: "سابقاً";
+    };
+    readonly 'notify.empty': {
+        readonly kind: "empty";
+        readonly text: "الإشعارات تظهر هنا.";
     };
     readonly 'ask.placeholder': {
         readonly kind: "placeholder";
@@ -1448,6 +1456,1318 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "أشكال ثابتة وجملة وزر دخول، أو سطر وأيقونة.";
     };
+    readonly 'a.today': {
+        readonly kind: "title";
+        readonly text: "اليوم";
+    };
+    readonly 'l.age_day1': {
+        readonly kind: "help";
+        readonly text: "منذ يوم";
+    };
+    readonly 'l.age_day2': {
+        readonly kind: "help";
+        readonly text: "منذ يومين";
+    };
+    readonly 'l.age_days': {
+        readonly kind: "help";
+        readonly text: "منذ {n} أيام";
+    };
+    readonly 'l.age_days_many': {
+        readonly kind: "help";
+        readonly text: "منذ {n} يوماً";
+    };
+    readonly 'l.age_week2': {
+        readonly kind: "help";
+        readonly text: "منذ أسبوعين";
+    };
+    readonly 'l.age_weeks': {
+        readonly kind: "help";
+        readonly text: "منذ {n} أسابيع";
+    };
+    readonly 'l.age_month1': {
+        readonly kind: "help";
+        readonly text: "منذ شهر";
+    };
+    readonly 'l.age_month2': {
+        readonly kind: "help";
+        readonly text: "منذ شهرين";
+    };
+    readonly 'l.age_months': {
+        readonly kind: "help";
+        readonly text: "منذ {n} أشهر";
+    };
+    readonly 'l.age_months_many': {
+        readonly kind: "help";
+        readonly text: "منذ {n} شهراً";
+    };
+    readonly 'lab.modeDetailed': {
+        readonly kind: "badge";
+        readonly text: "تفصيلي";
+    };
+    readonly 'lab.modeCompact': {
+        readonly kind: "badge";
+        readonly text: "مختصر";
+    };
+    readonly 'lab.muted': {
+        readonly kind: "badge";
+        readonly text: "مكتوم";
+    };
+    readonly 'lab.balance': {
+        readonly kind: "badge";
+        readonly text: "الرصيد";
+    };
+    readonly 'lab.fractionalQty': {
+        readonly kind: "badge";
+        readonly text: "كمية كسرية";
+    };
+    readonly 'lab.saveCycle': {
+        readonly kind: "badge";
+        readonly text: "دورة الحفظ";
+    };
+    readonly 'lab.kgUnit': {
+        readonly kind: "badge";
+        readonly text: "كغ";
+    };
+    readonly 'a.add_box': {
+        readonly kind: "badge";
+        readonly text: "إضافة صندوق";
+    };
+    readonly 'a.add_component': {
+        readonly kind: "badge";
+        readonly text: "إضافة مكوّن";
+    };
+    readonly 'a.add_prior': {
+        readonly kind: "title";
+        readonly text: "إضافة مستحق سابق";
+    };
+    readonly 'a.add_prior_payable': {
+        readonly kind: "title";
+        readonly text: "إضافة التزام سابق";
+    };
+    readonly 'a.add_product': {
+        readonly kind: "badge";
+        readonly text: "إضافة منتج";
+    };
+    readonly 'a.add_to_tracker': {
+        readonly kind: "help";
+        readonly text: "إضافة إلى متتبّع الطلبات";
+    };
+    readonly 'a.archive': {
+        readonly kind: "badge";
+        readonly text: "أرشفة";
+    };
+    readonly 'a.back': {
+        readonly kind: "badge";
+        readonly text: "رجوع";
+    };
+    readonly 'a.cancel': {
+        readonly kind: "badge";
+        readonly text: "إلغاء";
+    };
+    readonly 'a.collect_now': {
+        readonly kind: "badge";
+        readonly text: "تحصيل";
+    };
+    readonly 'a.confirm': {
+        readonly kind: "badge";
+        readonly text: "تأكيد";
+    };
+    readonly 'a.delete_line': {
+        readonly kind: "badge";
+        readonly text: "حذف البند";
+    };
+    readonly 'a.deliver': {
+        readonly kind: "badge";
+        readonly text: "تم التسليم";
+    };
+    readonly 'a.deliver_now': {
+        readonly kind: "title";
+        readonly text: "حفظ وتم التسليم";
+    };
+    readonly 'a.edit': {
+        readonly kind: "badge";
+        readonly text: "تعديل";
+    };
+    readonly 'a.hide_tracker': {
+        readonly kind: "title";
+        readonly text: "حذف من المتتبّع";
+    };
+    readonly 'a.later': {
+        readonly kind: "badge";
+        readonly text: "لاحقاً";
+    };
+    readonly 'a.merge': {
+        readonly kind: "badge";
+        readonly text: "دمج الصندوقين";
+    };
+    readonly 'a.new_operation': {
+        readonly kind: "button";
+        readonly text: "عملية جديدة";
+    };
+    readonly 'a.next': {
+        readonly kind: "badge";
+        readonly text: "التالي";
+    };
+    readonly 'a.ok': {
+        readonly kind: "badge";
+        readonly text: "حسناً";
+    };
+    readonly 'a.open_sale': {
+        readonly kind: "badge";
+        readonly text: "فتح الطلب";
+    };
+    readonly 'a.prepayment': {
+        readonly kind: "badge";
+        readonly text: "دفعة مقدمة";
+    };
+    readonly 'a.price_correction': {
+        readonly kind: "badge";
+        readonly text: "تصحيح السعر";
+    };
+    readonly 'a.return': {
+        readonly kind: "badge";
+        readonly text: "مرتجع";
+    };
+    readonly 'a.save': {
+        readonly kind: "badge";
+        readonly text: "حفظ";
+    };
+    readonly 'a.save_only': {
+        readonly kind: "badge";
+        readonly text: "حفظ فقط";
+    };
+    readonly 'a.show_more': {
+        readonly kind: "badge";
+        readonly text: "إظهار المزيد";
+    };
+    readonly 'a.split': {
+        readonly kind: "badge";
+        readonly text: "فصل الصندوقين";
+    };
+    readonly 'a.start': {
+        readonly kind: "badge";
+        readonly text: "ابدأ";
+    };
+    readonly 'a.start_recon': {
+        readonly kind: "badge";
+        readonly text: "ابدأ المطابقة";
+    };
+    readonly 'a.tomorrow': {
+        readonly kind: "badge";
+        readonly text: "غداً";
+    };
+    readonly 'a.unarchive': {
+        readonly kind: "badge";
+        readonly text: "إلغاء الأرشفة";
+    };
+    readonly 'a.undo_delivery': {
+        readonly kind: "badge";
+        readonly text: "إلغاء التسليم";
+    };
+    readonly 'a.view_all': {
+        readonly kind: "badge";
+        readonly text: "عرض الكل";
+    };
+    readonly ads: {
+        readonly kind: "badge";
+        readonly text: "إعلانات";
+    };
+    readonly 'c.biggest_expense': {
+        readonly kind: "help";
+        readonly text: "{category}: {amount} من أصل {total}";
+    };
+    readonly 'c.empty': {
+        readonly kind: "help";
+        readonly text: "سجّل أول عملية بيع، وستظهر مؤشراتك هنا";
+    };
+    readonly 'c.equipment': {
+        readonly kind: "help";
+        readonly text: "منها معدات بقيمة {amount}";
+    };
+    readonly 'c.materials_alert': {
+        readonly kind: "error";
+        readonly text: "مشتريات المواد في هذه الفترة {amount}، وقد تكفي لفترات قادمة";
+    };
+    readonly 'c.networth': {
+        readonly kind: "help";
+        readonly text: "إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك {amount}";
+    };
+    readonly 'c.networth_unknown': {
+        readonly kind: "help";
+        readonly text: "صافي قيمة المشروع: غير معروف حتى المطابقة";
+    };
+    readonly 'c.profit': {
+        readonly kind: "title";
+        readonly text: "صافي ربحك {amount}";
+    };
+    readonly 'c.ratio': {
+        readonly kind: "error";
+        readonly text: "من كل 10 دنانير مبيعات يتبقى لك {x} ربحاً. سحوباتك الشخصية {w}";
+    };
+    readonly 'c.title_biggest_expense': {
+        readonly kind: "title";
+        readonly text: "أكبر بند مصروف";
+    };
+    readonly 'c.title_ratio': {
+        readonly kind: "badge";
+        readonly text: "الربح والسحوبات";
+    };
+    readonly 'c.title_top_profit': {
+        readonly kind: "badge";
+        readonly text: "الأعلى ربحاً";
+    };
+    readonly 'c.title_top_sales': {
+        readonly kind: "badge";
+        readonly text: "الأعلى مبيعاً";
+    };
+    readonly 'c.top_profit': {
+        readonly kind: "error";
+        readonly text: "{product}: {amount} ربح متوقع ({per_unit} للوحدة) — حسب تكلفة منتجاتك";
+    };
+    readonly 'c.top_sales': {
+        readonly kind: "help";
+        readonly text: "{product}: {amount} ({qty} {unit})";
+    };
+    readonly 'c.withdrawals_only': {
+        readonly kind: "title";
+        readonly text: "سحوباتك الشخصية {w}";
+    };
+    readonly 'cal.weekday.0': {
+        readonly kind: "badge";
+        readonly text: "أحد";
+    };
+    readonly 'cal.weekday.1': {
+        readonly kind: "badge";
+        readonly text: "اثنين";
+    };
+    readonly 'cal.weekday.2': {
+        readonly kind: "badge";
+        readonly text: "ثلاثاء";
+    };
+    readonly 'cal.weekday.3': {
+        readonly kind: "badge";
+        readonly text: "أربعاء";
+    };
+    readonly 'cal.weekday.4': {
+        readonly kind: "badge";
+        readonly text: "خميس";
+    };
+    readonly 'cal.weekday.5': {
+        readonly kind: "badge";
+        readonly text: "جمعة";
+    };
+    readonly 'cal.weekday.6': {
+        readonly kind: "badge";
+        readonly text: "سبت";
+    };
+    readonly 'd.archive_product': {
+        readonly kind: "help";
+        readonly text: "سيختفي المنتج من الاقتراحات. الطلبات السابقة لا تتأثر.";
+    };
+    readonly 'd.cancel_op': {
+        readonly kind: "sentence";
+        readonly text: "سيتم إلغاء هذه الحركة بحركة عكسية، وتبقى ظاهرة في السجل.";
+    };
+    readonly 'd.cancel_sale': {
+        readonly kind: "badge";
+        readonly text: "سيُلغى الطلب.";
+    };
+    readonly 'd.hide_tracker': {
+        readonly kind: "sentence";
+        readonly text: "سيُخفى الطلب من المتتبّع، وتبقى حركاته المالية كما هي.";
+    };
+    readonly 'd.merge': {
+        readonly kind: "help";
+        readonly text: "سيصبح رصيد النقد {amount}.";
+    };
+    readonly 'd.price_hint': {
+        readonly kind: "help";
+        readonly text: "لتسجيل خصم، استخدم «لن يُحصَّل» أو «مرتجع»";
+    };
+    readonly 'd.recon_done': {
+        readonly kind: "badge";
+        readonly text: "اكتملت المطابقة";
+    };
+    readonly 'd.recon_later': {
+        readonly kind: "badge";
+        readonly text: "لاحقاً";
+    };
+    readonly 'd.short_remaining': {
+        readonly kind: "badge";
+        readonly text: "بقي {amount}";
+    };
+    readonly 'd.undo_delivery': {
+        readonly kind: "sentence";
+        readonly text: "سيُلغى الإيراد ويعود الطلب «مجدولاً»، وتتحول المبالغ المحصَّلة إلى دفعات مقدمة. لن يتغير رصيد الصندوق.";
+    };
+    readonly 'd.writeoff_loan': {
+        readonly kind: "help";
+        readonly text: "سيُحتسب {amount} سحباً شخصياً.";
+    };
+    readonly 'd.writeoff_prior': {
+        readonly kind: "help";
+        readonly text: "سيُخصم {amount} من الرصيد الافتتاحي.";
+    };
+    readonly 'd.writeoff_sale': {
+        readonly kind: "help";
+        readonly text: "سيُخصم {amount} من إيراد الطلب.";
+    };
+    readonly 'e.empty_activity': {
+        readonly kind: "error";
+        readonly text: "لا توجد حركات في هذه الفترة";
+    };
+    readonly 'e.empty_orders_day': {
+        readonly kind: "error";
+        readonly text: "لا توجد طلبات في هذا اليوم";
+    };
+    readonly 'e.empty_payables': {
+        readonly kind: "error";
+        readonly text: "لا توجد التزامات عليك";
+    };
+    readonly 'e.empty_period': {
+        readonly kind: "error";
+        readonly text: "لا توجد بيانات لهذه الفترة";
+    };
+    readonly 'e.empty_products': {
+        readonly kind: "error";
+        readonly text: "لا توجد منتجات بعد. أضف منتجاً ليُقترح عليك عند البيع";
+    };
+    readonly 'e.empty_receivables': {
+        readonly kind: "error";
+        readonly text: "لا توجد مستحقات لك";
+    };
+    readonly 'e.empty_search': {
+        readonly kind: "error";
+        readonly text: "لا توجد نتائج";
+    };
+    readonly 'e.empty_tracker': {
+        readonly kind: "error";
+        readonly text: "لا توجد طلبات في المتتبّع";
+    };
+    readonly equipment: {
+        readonly kind: "badge";
+        readonly text: "معدات";
+    };
+    readonly 'f.account': {
+        readonly kind: "badge";
+        readonly text: "حساب";
+    };
+    readonly 'f.actual_date': {
+        readonly kind: "title";
+        readonly text: "تاريخ التسليم الفعلي";
+    };
+    readonly 'f.add_line': {
+        readonly kind: "badge";
+        readonly text: "إضافة منتج";
+    };
+    readonly 'f.amount': {
+        readonly kind: "badge";
+        readonly text: "المبلغ";
+    };
+    readonly 'f.box': {
+        readonly kind: "badge";
+        readonly text: "الصندوق";
+    };
+    readonly 'f.cash': {
+        readonly kind: "badge";
+        readonly text: "نقد";
+    };
+    readonly 'f.category': {
+        readonly kind: "badge";
+        readonly text: "التصنيف";
+    };
+    readonly 'f.component_cost': {
+        readonly kind: "badge";
+        readonly text: "التكلفة";
+    };
+    readonly 'f.component_name': {
+        readonly kind: "badge";
+        readonly text: "المكوّن";
+    };
+    readonly 'f.customer': {
+        readonly kind: "badge";
+        readonly text: "اسم العميل";
+    };
+    readonly 'f.delivery_cost': {
+        readonly kind: "badge";
+        readonly text: "تكلفة التوصيل";
+    };
+    readonly 'f.final_price': {
+        readonly kind: "badge";
+        readonly text: "السعر النهائي";
+    };
+    readonly 'f.keep_amount': {
+        readonly kind: "help";
+        readonly text: "كم المبلغ الذي ستحتفظ به؟";
+    };
+    readonly 'f.lines': {
+        readonly kind: "badge";
+        readonly text: "البنود";
+    };
+    readonly 'f.name': {
+        readonly kind: "badge";
+        readonly text: "الاسم";
+    };
+    readonly 'f.no': {
+        readonly kind: "badge";
+        readonly text: "لا";
+    };
+    readonly 'f.note': {
+        readonly kind: "badge";
+        readonly text: "ملاحظة";
+    };
+    readonly 'f.paid_amount': {
+        readonly kind: "badge";
+        readonly text: "المبلغ المدفوع";
+    };
+    readonly 'f.pay_credit': {
+        readonly kind: "badge";
+        readonly text: "آجل";
+    };
+    readonly 'f.pay_full': {
+        readonly kind: "badge";
+        readonly text: "مدفوع بالكامل";
+    };
+    readonly 'f.pay_partial': {
+        readonly kind: "badge";
+        readonly text: "مدفوع جزئياً";
+    };
+    readonly 'f.personal_money': {
+        readonly kind: "title";
+        readonly text: "من مالي الشخصي";
+    };
+    readonly 'f.planned_date': {
+        readonly kind: "title";
+        readonly text: "تاريخ التسليم المخطط";
+    };
+    readonly 'f.prepayment_full': {
+        readonly kind: "badge";
+        readonly text: "المبلغ كاملاً";
+    };
+    readonly 'f.prepayment_part': {
+        readonly kind: "badge";
+        readonly text: "جزء";
+    };
+    readonly 'f.prepayment_q': {
+        readonly kind: "title";
+        readonly text: "هل استلمت دفعة؟";
+    };
+    readonly 'f.prior_payable': {
+        readonly kind: "badge";
+        readonly text: "التزام سابق";
+    };
+    readonly 'f.prior_receivable': {
+        readonly kind: "badge";
+        readonly text: "مستحق سابق";
+    };
+    readonly 'f.quantity': {
+        readonly kind: "badge";
+        readonly text: "الكمية";
+    };
+    readonly 'f.refund_later': {
+        readonly kind: "badge";
+        readonly text: "لاحقاً";
+    };
+    readonly 'f.refund_now': {
+        readonly kind: "badge";
+        readonly text: "رددته الآن";
+    };
+    readonly 'f.registered': {
+        readonly kind: "badge";
+        readonly text: "تاريخ التسجيل";
+    };
+    readonly 'f.sale_delivery': {
+        readonly kind: "help";
+        readonly text: "تكلفة التوصيل التي دفعتها";
+    };
+    readonly 'f.short_remain': {
+        readonly kind: "badge";
+        readonly text: "يبقى مستحقاً";
+    };
+    readonly 'f.short_writeoff': {
+        readonly kind: "badge";
+        readonly text: "لن يُحصَّل";
+    };
+    readonly 'f.source_borrowed': {
+        readonly kind: "help";
+        readonly text: "مبلغ مستدان من شخص";
+    };
+    readonly 'f.source_personal': {
+        readonly kind: "title";
+        readonly text: "من مالي الشخصي";
+    };
+    readonly 'f.supplier': {
+        readonly kind: "badge";
+        readonly text: "اسم المورد";
+    };
+    readonly 'f.track': {
+        readonly kind: "help";
+        readonly text: "إضافة إلى متتبّع الطلبات";
+    };
+    readonly 'f.unit_cost': {
+        readonly kind: "badge";
+        readonly text: "تكلفة الوحدة";
+    };
+    readonly 'f.unit_label': {
+        readonly kind: "badge";
+        readonly text: "الوحدة";
+    };
+    readonly 'f.unit_price': {
+        readonly kind: "title";
+        readonly text: "سعر البيع للوحدة";
+    };
+    readonly 'f.withdraw_loan': {
+        readonly kind: "badge";
+        readonly text: "سلفة لشخص";
+    };
+    readonly 'f.withdraw_personal': {
+        readonly kind: "badge";
+        readonly text: "سحب شخصي";
+    };
+    readonly gas: {
+        readonly kind: "badge";
+        readonly text: "غاز";
+    };
+    readonly 'l.archived': {
+        readonly kind: "badge";
+        readonly text: "مؤرشفة";
+    };
+    readonly 'l.cancelled_on': {
+        readonly kind: "badge";
+        readonly text: "أُلغيت {date}";
+    };
+    readonly 'l.cancelled_op': {
+        readonly kind: "badge";
+        readonly text: "ملغاة";
+    };
+    readonly 'l.currency': {
+        readonly kind: "badge";
+        readonly text: "د";
+    };
+    readonly 'l.delivery_part': {
+        readonly kind: "title";
+        readonly text: "منها توصيل {amount}";
+    };
+    readonly 'l.edited': {
+        readonly kind: "badge";
+        readonly text: "معدَّلة";
+    };
+    readonly 'l.expected_profit': {
+        readonly kind: "badge";
+        readonly text: "ربح متوقع";
+    };
+    readonly 'l.incomplete': {
+        readonly kind: "title";
+        readonly text: "بيانات غير مكتملة";
+    };
+    readonly 'l.kind_customer_refund': {
+        readonly kind: "badge";
+        readonly text: "رد لعميل";
+    };
+    readonly 'l.kind_sale_remainder': {
+        readonly kind: "title";
+        readonly text: "متبقٍ على طلب";
+    };
+    readonly 'l.kind_supplier': {
+        readonly kind: "badge";
+        readonly text: "مورد";
+    };
+    readonly 'l.last_edit': {
+        readonly kind: "title";
+        readonly text: "آخر تعديل {date}";
+    };
+    readonly 'l.line_only_this': {
+        readonly kind: "help";
+        readonly text: "التعديل لهذا الطلب فقط";
+    };
+    readonly 'l.no_name': {
+        readonly kind: "badge";
+        readonly text: "بدون اسم";
+    };
+    readonly 'l.paid_of': {
+        readonly kind: "help";
+        readonly text: "المدفوع {X} من {Y}";
+    };
+    readonly 'l.paid_only': {
+        readonly kind: "badge";
+        readonly text: "المدفوع {X}";
+    };
+    readonly 'l.previous_versions': {
+        readonly kind: "badge";
+        readonly text: "النسخ السابقة";
+    };
+    readonly 'l.prior_no_profit': {
+        readonly kind: "help";
+        readonly text: "لا يؤثر على ربح الفترة";
+    };
+    readonly 'l.reversal_of': {
+        readonly kind: "title";
+        readonly text: "تلغي حركة {date}";
+    };
+    readonly 'l.unit_cost_unknown': {
+        readonly kind: "badge";
+        readonly text: "غير معروفة";
+    };
+    readonly 'l.unknown_balance': {
+        readonly kind: "help";
+        readonly text: "غير معروف حتى المطابقة";
+    };
+    readonly materials_packaging: {
+        readonly kind: "badge";
+        readonly text: "مواد وتغليف";
+    };
+    readonly 'op.cancel_sale': {
+        readonly kind: "badge";
+        readonly text: "إلغاء طلب";
+    };
+    readonly 'op.collect': {
+        readonly kind: "badge";
+        readonly text: "تحصيل";
+    };
+    readonly 'op.collect_pay': {
+        readonly kind: "title";
+        readonly text: "تحصيل أو سداد";
+    };
+    readonly 'op.deliver': {
+        readonly kind: "badge";
+        readonly text: "تسليم";
+    };
+    readonly 'op.deposit': {
+        readonly kind: "badge";
+        readonly text: "إيداع";
+    };
+    readonly 'op.expense': {
+        readonly kind: "title";
+        readonly text: "مصروف أو شراء";
+    };
+    readonly 'op.owner': {
+        readonly kind: "help";
+        readonly text: "إيداع أو سحب شخصي";
+    };
+    readonly 'op.pay': {
+        readonly kind: "badge";
+        readonly text: "سداد";
+    };
+    readonly 'op.reconcile': {
+        readonly kind: "badge";
+        readonly text: "المطابقة";
+    };
+    readonly 'op.sale': {
+        readonly kind: "title";
+        readonly text: "بيع أو طلب";
+    };
+    readonly 'op.transfer': {
+        readonly kind: "badge";
+        readonly text: "تحويل";
+    };
+    readonly 'op.withdraw': {
+        readonly kind: "badge";
+        readonly text: "سحب";
+    };
+    readonly other: {
+        readonly kind: "badge";
+        readonly text: "أخرى";
+    };
+    readonly 'qa.collect_pay': {
+        readonly kind: "button";
+        readonly text: "تحصيل وسداد";
+    };
+    readonly 'qa.expense': {
+        readonly kind: "button";
+        readonly text: "مصروف";
+    };
+    readonly 'qa.owner': {
+        readonly kind: "button";
+        readonly text: "إيداع وسحب";
+    };
+    readonly 'qa.sale': {
+        readonly kind: "button";
+        readonly text: "بيع";
+    };
+    readonly 'r.absence_intro': {
+        readonly kind: "error";
+        readonly text: "مرّ {days} يوماً على آخر تسجيل. لنبدأ من وضعك الحالي.";
+    };
+    readonly 'r.all_places': {
+        readonly kind: "help";
+        readonly text: "هل راجعت كل أماكن المال؟";
+    };
+    readonly 'r.cancelled': {
+        readonly kind: "badge";
+        readonly text: "أُلغي";
+    };
+    readonly 'r.diff_less': {
+        readonly kind: "title";
+        readonly text: "يوجد نقص {amount}";
+    };
+    readonly 'r.diff_more': {
+        readonly kind: "title";
+        readonly text: "توجد زيادة {amount}";
+    };
+    readonly 'r.finish': {
+        readonly kind: "badge";
+        readonly text: "إنهاء";
+    };
+    readonly 'r.found': {
+        readonly kind: "badge";
+        readonly text: "الموجود";
+    };
+    readonly 'r.less.expense': {
+        readonly kind: "help";
+        readonly text: "هل دفعت مصروفاً لم تسجّله؟";
+    };
+    readonly 'r.less.lend': {
+        readonly kind: "help";
+        readonly text: "هل أعطيت سلفة لأحد؟";
+    };
+    readonly 'r.less.pay': {
+        readonly kind: "title";
+        readonly text: "هل سددت التزاماً؟";
+    };
+    readonly 'r.less.withdraw': {
+        readonly kind: "help";
+        readonly text: "هل سحبت مبلغاً لنفسك؟";
+    };
+    readonly 'r.match': {
+        readonly kind: "badge";
+        readonly text: "مطابق";
+    };
+    readonly 'r.mismatch': {
+        readonly kind: "help";
+        readonly text: "غير مطابق: الموجود ___";
+    };
+    readonly 'r.mismatch_short': {
+        readonly kind: "badge";
+        readonly text: "غير مطابق";
+    };
+    readonly 'r.more.borrow': {
+        readonly kind: "help";
+        readonly text: "هل استدنت مبلغاً من أحد؟";
+    };
+    readonly 'r.more.collect': {
+        readonly kind: "help";
+        readonly text: "هل حصّلت مبلغاً من أحد؟";
+    };
+    readonly 'r.more.deposit': {
+        readonly kind: "help";
+        readonly text: "هل أودعت من مالك الشخصي؟";
+    };
+    readonly 'r.more.sale': {
+        readonly kind: "help";
+        readonly text: "هل بعت شيئاً لم تسجّله؟";
+    };
+    readonly 'r.prompt': {
+        readonly kind: "help";
+        readonly text: "رصيدك المسجَّل {total} ({breakdown}). هل يطابق الموجود فعلاً؟";
+    };
+    readonly 'r.prompt_single': {
+        readonly kind: "help";
+        readonly text: "رصيدك المسجَّل {total}. هل يطابق الموجود فعلاً؟";
+    };
+    readonly 'r.recorded': {
+        readonly kind: "badge";
+        readonly text: "المسجَّل";
+    };
+    readonly 'r.settled': {
+        readonly kind: "title";
+        readonly text: "حُصِّل أو سُدِّد";
+    };
+    readonly 'r.still_open': {
+        readonly kind: "title";
+        readonly text: "ما زال قائماً";
+    };
+    readonly 'r.unexplained_less': {
+        readonly kind: "help";
+        readonly text: "يوجد نقص {amount} غير مفسَّر";
+    };
+    readonly 'r.unexplained_more': {
+        readonly kind: "help";
+        readonly text: "توجد زيادة {amount} غير مفسَّرة";
+    };
+    readonly rent: {
+        readonly kind: "badge";
+        readonly text: "إيجار";
+    };
+    readonly 'rep.deposits': {
+        readonly kind: "badge";
+        readonly text: "الإيداعات الشخصية";
+    };
+    readonly 'rep.expenses': {
+        readonly kind: "badge";
+        readonly text: "المصاريف";
+    };
+    readonly 'rep.expenses_by_category': {
+        readonly kind: "title";
+        readonly text: "المصاريف حسب التصنيف";
+    };
+    readonly 'rep.have': {
+        readonly kind: "badge";
+        readonly text: "ما لديك";
+    };
+    readonly 'rep.income': {
+        readonly kind: "badge";
+        readonly text: "قائمة الدخل";
+    };
+    readonly 'rep.income_open': {
+        readonly kind: "badge";
+        readonly text: "قائمة الدخل";
+    };
+    readonly 'rep.net_profit': {
+        readonly kind: "badge";
+        readonly text: "صافي الربح";
+    };
+    readonly 'rep.net_sales': {
+        readonly kind: "badge";
+        readonly text: "صافي المبيعات";
+    };
+    readonly 'rep.networth': {
+        readonly kind: "title";
+        readonly text: "صافي قيمة المشروع";
+    };
+    readonly 'rep.opening': {
+        readonly kind: "badge";
+        readonly text: "الرصيد الافتتاحي";
+    };
+    readonly 'rep.owe': {
+        readonly kind: "badge";
+        readonly text: "ما عليك";
+    };
+    readonly 'rep.position': {
+        readonly kind: "badge";
+        readonly text: "المركز المالي";
+    };
+    readonly 'rep.profit_since': {
+        readonly kind: "help";
+        readonly text: "صافي الربح منذ البداية";
+    };
+    readonly 'rep.returns': {
+        readonly kind: "badge";
+        readonly text: "المرتجعات والخصومات";
+    };
+    readonly 'rep.sales': {
+        readonly kind: "badge";
+        readonly text: "المبيعات";
+    };
+    readonly 'rep.sources': {
+        readonly kind: "title";
+        readonly text: "مصادر صافي القيمة";
+    };
+    readonly 'rep.unexplained': {
+        readonly kind: "title";
+        readonly text: "الفرق غير المفسَّر";
+    };
+    readonly 'rep.withdrawals': {
+        readonly kind: "badge";
+        readonly text: "السحوبات الشخصية";
+    };
+    readonly 's.activity': {
+        readonly kind: "badge";
+        readonly text: "الحركات";
+    };
+    readonly 's.balance': {
+        readonly kind: "badge";
+        readonly text: "رصيدك {amount}";
+    };
+    readonly 's.balance_unknown': {
+        readonly kind: "help";
+        readonly text: "رصيدك غير معروف حتى المطابقة";
+    };
+    readonly 's.balances': {
+        readonly kind: "badge";
+        readonly text: "المستحقات والالتزامات";
+    };
+    readonly 's.boxes': {
+        readonly kind: "badge";
+        readonly text: "الصناديق";
+    };
+    readonly 's.dashboard': {
+        readonly kind: "badge";
+        readonly text: "لوحة المؤشرات";
+    };
+    readonly 's.now': {
+        readonly kind: "badge";
+        readonly text: "مشروعي الآن";
+    };
+    readonly 's.overdue_orders': {
+        readonly kind: "badge";
+        readonly text: "الطلبات المتأخرة";
+    };
+    readonly 's.overdue_receivable': {
+        readonly kind: "help";
+        readonly text: "{name}: {amount} منذ {age}";
+    };
+    readonly 's.overdue_receivables': {
+        readonly kind: "badge";
+        readonly text: "المستحقات المتأخرة";
+    };
+    readonly 's.payables': {
+        readonly kind: "error";
+        readonly text: "الالتزامات عليك {amount} (منها {pre} دفعات مقدمة لطلبات قادمة)";
+    };
+    readonly 's.payables_no_pre': {
+        readonly kind: "title";
+        readonly text: "الالتزامات عليك {amount}";
+    };
+    readonly 's.products': {
+        readonly kind: "badge";
+        readonly text: "منتجاتي";
+    };
+    readonly 's.quick_actions': {
+        readonly kind: "badge";
+        readonly text: "عمليات سريعة";
+    };
+    readonly 's.receivables': {
+        readonly kind: "title";
+        readonly text: "المستحقات لك {amount}";
+    };
+    readonly 's.sale_history': {
+        readonly kind: "badge";
+        readonly text: "السجل المالي";
+    };
+    readonly 's.today_orders': {
+        readonly kind: "title";
+        readonly text: "طلبات اليوم والغد";
+    };
+    readonly 's.tracker': {
+        readonly kind: "badge";
+        readonly text: "متتبّع الطلبات";
+    };
+    readonly sale_delivery: {
+        readonly kind: "badge";
+        readonly text: "توصيل طلب";
+    };
+    readonly 'sr.and': {
+        readonly kind: "screen-reader";
+        readonly text: "و";
+    };
+    readonly 'sr.collapse': {
+        readonly kind: "screen-reader";
+        readonly text: "طي";
+    };
+    readonly 'sr.dinar': {
+        readonly kind: "screen-reader";
+        readonly text: "دينار";
+    };
+    readonly 'sr.dinars': {
+        readonly kind: "screen-reader";
+        readonly text: "دنانير (للأعداد 3–10)";
+    };
+    readonly 'sr.expand': {
+        readonly kind: "screen-reader";
+        readonly text: "توسيع";
+    };
+    readonly 'sr.fils': {
+        readonly kind: "screen-reader";
+        readonly text: "فلس";
+    };
+    readonly 'sr.has_orders': {
+        readonly kind: "screen-reader";
+        readonly text: "فيه طلبات";
+    };
+    readonly 'sr.hidden_amount': {
+        readonly kind: "screen-reader";
+        readonly text: "المبلغ مخفي";
+    };
+    readonly 'sr.in': {
+        readonly kind: "screen-reader";
+        readonly text: "داخل";
+    };
+    readonly 'sr.minus': {
+        readonly kind: "screen-reader";
+        readonly text: "سالب";
+    };
+    readonly 'sr.month.1': {
+        readonly kind: "screen-reader";
+        readonly text: "كانون الثاني";
+    };
+    readonly 'sr.month.10': {
+        readonly kind: "screen-reader";
+        readonly text: "تشرين الأول";
+    };
+    readonly 'sr.month.11': {
+        readonly kind: "screen-reader";
+        readonly text: "تشرين الثاني";
+    };
+    readonly 'sr.month.12': {
+        readonly kind: "screen-reader";
+        readonly text: "كانون الأول";
+    };
+    readonly 'sr.month.2': {
+        readonly kind: "screen-reader";
+        readonly text: "شباط";
+    };
+    readonly 'sr.month.3': {
+        readonly kind: "screen-reader";
+        readonly text: "آذار";
+    };
+    readonly 'sr.month.4': {
+        readonly kind: "screen-reader";
+        readonly text: "نيسان";
+    };
+    readonly 'sr.month.5': {
+        readonly kind: "screen-reader";
+        readonly text: "أيار";
+    };
+    readonly 'sr.month.6': {
+        readonly kind: "screen-reader";
+        readonly text: "حزيران";
+    };
+    readonly 'sr.month.7': {
+        readonly kind: "screen-reader";
+        readonly text: "تموز";
+    };
+    readonly 'sr.month.8': {
+        readonly kind: "screen-reader";
+        readonly text: "آب";
+    };
+    readonly 'sr.month.9': {
+        readonly kind: "screen-reader";
+        readonly text: "أيلول";
+    };
+    readonly 'sr.next_month': {
+        readonly kind: "screen-reader";
+        readonly text: "الشهر التالي";
+    };
+    readonly 'sr.next_week': {
+        readonly kind: "screen-reader";
+        readonly text: "الأسبوع التالي";
+    };
+    readonly 'sr.out': {
+        readonly kind: "screen-reader";
+        readonly text: "خارج";
+    };
+    readonly 'sr.prev_month': {
+        readonly kind: "screen-reader";
+        readonly text: "الشهر السابق";
+    };
+    readonly 'sr.prev_week': {
+        readonly kind: "screen-reader";
+        readonly text: "الأسبوع السابق";
+    };
+    readonly 'sr.read_only': {
+        readonly kind: "screen-reader";
+        readonly text: "للقراءة فقط";
+    };
+    readonly 'sr.saved': {
+        readonly kind: "screen-reader";
+        readonly text: "حُفظ";
+    };
+    readonly 'sr.suggestions': {
+        readonly kind: "screen-reader";
+        readonly text: "{n} اقتراحات";
+    };
+    readonly 'sr.total': {
+        readonly kind: "screen-reader";
+        readonly text: "المجموع";
+    };
+    readonly 'sr.weekday.0': {
+        readonly kind: "screen-reader";
+        readonly text: "الأحد";
+    };
+    readonly 'sr.weekday.1': {
+        readonly kind: "screen-reader";
+        readonly text: "الاثنين";
+    };
+    readonly 'sr.weekday.2': {
+        readonly kind: "screen-reader";
+        readonly text: "الثلاثاء";
+    };
+    readonly 'sr.weekday.3': {
+        readonly kind: "screen-reader";
+        readonly text: "الأربعاء";
+    };
+    readonly 'sr.weekday.4': {
+        readonly kind: "screen-reader";
+        readonly text: "الخميس";
+    };
+    readonly 'sr.weekday.5': {
+        readonly kind: "screen-reader";
+        readonly text: "الجمعة";
+    };
+    readonly 'sr.weekday.6': {
+        readonly kind: "screen-reader";
+        readonly text: "السبت";
+    };
+    readonly 'st.cancelled': {
+        readonly kind: "badge";
+        readonly text: "ملغى";
+    };
+    readonly 'st.completed': {
+        readonly kind: "badge";
+        readonly text: "مكتمل";
+    };
+    readonly 'st.delivered_unpaid': {
+        readonly kind: "help";
+        readonly text: "مُسلَّم – بانتظار الدفع";
+    };
+    readonly 'st.overdue': {
+        readonly kind: "badge";
+        readonly text: "متأخر";
+    };
+    readonly 'st.scheduled': {
+        readonly kind: "badge";
+        readonly text: "مجدول";
+    };
+    readonly 't.all': {
+        readonly kind: "badge";
+        readonly text: "الكل";
+    };
+    readonly 't.archived_section': {
+        readonly kind: "badge";
+        readonly text: "المنتجات المؤرشفة";
+    };
+    readonly 't.boxes_q': {
+        readonly kind: "title";
+        readonly text: "كم صندوقاً تستخدم؟";
+    };
+    readonly 't.calendar': {
+        readonly kind: "badge";
+        readonly text: "تقويم";
+    };
+    readonly 't.cash_account': {
+        readonly kind: "title";
+        readonly text: "نقد + حساب";
+    };
+    readonly 't.cash_only': {
+        readonly kind: "badge";
+        readonly text: "نقد فقط";
+    };
+    readonly 't.collected_now': {
+        readonly kind: "help";
+        readonly text: "هل حصّلت مبلغاً الآن؟";
+    };
+    readonly 't.date_today': {
+        readonly kind: "badge";
+        readonly text: "التاريخ: اليوم";
+    };
+    readonly 't.date_value': {
+        readonly kind: "badge";
+        readonly text: "التاريخ: {date}";
+    };
+    readonly 't.description': {
+        readonly kind: "badge";
+        readonly text: "وصف نصي";
+    };
+    readonly 't.filter_period': {
+        readonly kind: "badge";
+        readonly text: "الفترة";
+    };
+    readonly 't.filter_type': {
+        readonly kind: "badge";
+        readonly text: "النوع";
+    };
+    readonly 't.from_to': {
+        readonly kind: "help";
+        readonly text: "من {from} إلى {to}";
+    };
+    readonly 't.line_search': {
+        readonly kind: "help";
+        readonly text: "اسم المنتج أو الوصف";
+    };
+    readonly 't.list': {
+        readonly kind: "badge";
+        readonly text: "قائمة";
+    };
+    readonly 't.new_order': {
+        readonly kind: "badge";
+        readonly text: "طلب جديد";
+    };
+    readonly 't.prepayments_group': {
+        readonly kind: "help";
+        readonly text: "الدفعات المقدمة لطلبات قادمة";
+    };
+    readonly 't.project_name': {
+        readonly kind: "badge";
+        readonly text: "اسم المشروع";
+    };
+    readonly 't.search': {
+        readonly kind: "badge";
+        readonly text: "بحث بالاسم";
+    };
+    readonly 't.settings': {
+        readonly kind: "badge";
+        readonly text: "الإعدادات";
+    };
+    readonly 't.since_unit': {
+        readonly kind: "badge";
+        readonly text: "للوحدة";
+    };
+    readonly 't.split_amount': {
+        readonly kind: "badge";
+        readonly text: "مبلغ الحساب";
+    };
+    readonly 't.unknown_hint': {
+        readonly kind: "help";
+        readonly text: "يمكنك تحديده لاحقاً من المطابقة";
+    };
+    readonly 't.unknown_now': {
+        readonly kind: "title";
+        readonly text: "لا أعرف الآن";
+    };
+    readonly 'tab.finance': {
+        readonly kind: "badge";
+        readonly text: "المالية";
+    };
+    readonly 'tab.orders': {
+        readonly kind: "badge";
+        readonly text: "الطلبات";
+    };
+    readonly tools: {
+        readonly kind: "badge";
+        readonly text: "أدوات";
+    };
+    readonly transport: {
+        readonly kind: "badge";
+        readonly text: "تنقّل";
+    };
+    readonly utilities: {
+        readonly kind: "badge";
+        readonly text: "كهرباء ومياه";
+    };
+    readonly 'w.negative_box': {
+        readonly kind: "error";
+        readonly text: "أصبح رصيدك بالسالب، قد تكون هناك عملية غير مسجّلة";
+    };
+    readonly 'title.notificationCenter': {
+        readonly kind: "title";
+        readonly text: "مركز الإشعارات";
+    };
+    readonly 'lab.h.notificationCenter': {
+        readonly kind: "title";
+        readonly text: "ورقة الإشعارات";
+    };
+    readonly 'lab.notificationCenterHint': {
+        readonly kind: "help";
+        readonly text: "الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.";
+    };
+    readonly 'lab.sheetNarrow': {
+        readonly kind: "badge";
+        readonly text: "ورقة ضيقة";
+    };
+    readonly 'title.guestShell': {
+        readonly kind: "title";
+        readonly text: "هيكل الزائر";
+    };
+    readonly 'lab.h.guestShell': {
+        readonly kind: "title";
+        readonly text: "شاشة الزائر";
+    };
+    readonly 'lab.guestShellHint': {
+        readonly kind: "help";
+        readonly text: "شريط الزائر: الرمز وحده، وحد مع التمرير.";
+    };
+    readonly 'lab.marketSearch': {
+        readonly kind: "placeholder";
+        readonly text: "ابحث في السوق";
+    };
+    readonly 'lab.marketCategories': {
+        readonly kind: "badge";
+        readonly text: "فئات السوق";
+    };
+    readonly 'toast.signInToSee': {
+        readonly kind: "help";
+        readonly text: "سجّل الدخول لرؤية السعر وطرق التواصل.";
+    };
     readonly 'state.compact': {
         readonly kind: "badge";
         readonly text: "مختصر";
@@ -1691,6 +3011,10 @@ export declare const ar: {
     readonly 'field.amount': {
         readonly kind: "badge";
         readonly text: "المبلغ";
+    };
+    readonly 'amount.biggerThanZero': {
+        readonly kind: "error";
+        readonly text: "اكتب مبلغاً أكبر من صفر";
     };
     readonly 'field.optional': {
         readonly kind: "badge";
@@ -2087,6 +3411,10 @@ export declare const ar: {
     readonly 'sr.ask': {
         readonly kind: "screen-reader";
         readonly text: "Ask Micro";
+    };
+    readonly 'sr.unread': {
+        readonly kind: "screen-reader";
+        readonly text: "غير مقروء";
     };
     readonly 'sr.close': {
         readonly kind: "screen-reader";

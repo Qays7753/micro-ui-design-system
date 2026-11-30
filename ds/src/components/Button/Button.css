@@ -198,12 +198,9 @@
 
 /* MANAGE §3.4 (ح24/ح25, PLAN-MANAGE MA3) — the save lifecycle. The
    overlay centers the spinner/✓ over the label's KEPT box (the label
-   hides without leaving the flow), so the width never moves between the
-   four states (criterion 1). */
-.mds-button {
-  position: relative;
-}
-
+   hides without leaving the flow — visibility, never display), so the
+   width never moves between the four states (criterion 1); the panel is
+   the base .mds-button's own position: relative above. */
 .mds-button--saving .mds-button-label,
 .mds-button--saved .mds-button-label {
   visibility: hidden;

@@ -9,4 +9,5 @@ export { useVisualViewport, type VisualViewportState, } from './use-visual-viewp
 export { usePendingDelay } from './use-pending-delay';
 export { useCountUp } from './use-count-up';
 export { LayersProvider, useOpenSheetCount, useSheetLayer, type LayersProviderProps, type SheetLayerInfo, } from './layers';
+export { formatManageMoney, formatManageDate, formatManagePeriod, formatManageAge, manageAgeText, type ManageAge, type ManageAgeKey, type ManageMoneyMode, type ManagePeriodKind, } from './format-manage';
 export type { ButtonVariant, DataState, Density, Size } from './types';

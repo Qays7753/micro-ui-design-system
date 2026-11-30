@@ -45,6 +45,8 @@ export * from './components/PermissionNotice';
 export * from './components/ObjectSheet';
 export * from './components/GoogleSignInSlot';
 export * from './components/LockedDetails';
+export * from './components/NotificationCenter';
+export * from './components/GuestShell';
 export * from './lib/format-time';
 export * from './lib/format-duration';
 export * from './lib/format-period';
