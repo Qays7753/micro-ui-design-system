@@ -9,8 +9,12 @@
  * - An object (fund, movement, order) takes its type icon as children; the
  *   icon renders at 24 in text-primary on entity-bg (23.5).
  * - tone="done"/"waiting" add the small verification badge of 23.24(4): an
- *   18 white circle with the Fill 14 icon, at the bottom-start corner,
- *   overlapping the mark by the badge-overlap token.
+ *   18 white circle with the Fill 14 icon, at the bottom-start corner —
+ *   CONTAINED inside the mark's corner (the owner's order 2026-11-30,
+ *   VISUAL-REVIEW-B item 12: the badge never exits the avatar's edge, so
+ *   never its container's) with a hairline surface separator thread
+ *   around it (the owner's decision 2026-11-30: the badge reads as a
+ *   badge, never a dark dot merging with the avatar's content).
  * - variant="canvas" (1.7 §3.1): the mark riding the canvas (ContextBar's
  *   switcher) takes entity-bg-canvas — the sheet-gray entity-bg would read
  *   1.02:1 against the canvas floor.

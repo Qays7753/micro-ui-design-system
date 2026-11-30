@@ -23,6 +23,11 @@ Four automatic criteria on BOTH engines and BOTH views:
        tolerance ±0.5px). Bar rows are excluded — the ActionBar's
        secondary+primary pair differs by design (23.20's width table).
 
+  م25  a surface never overflows its container (VISUAL-REVIEW-B items
+       1-2): every visible .mds-surface's layout width ≤ the client
+       width of its nearest clipping ancestor (scroller/clipper; else
+       the page) — the 240-280px sheet-body breakage class.
+
 The touch-gap minimum comes from tokens.json (layout.touch-gap-min);
 component roots derive from ds/src/components/*; nothing is hardcoded.
 """
@@ -245,7 +250,33 @@ LAYOUT_JS = """
     }
   }
 
-  return { overlap, gaps, covered, heightIssues };
+  // ---------- م25: a surface never overflows its container ----------
+  // VISUAL-REVIEW-B items 1-2: the global min-width pushed surfaces
+  // out of 240–280px sheet bodies (AskComputedResult,
+  // DecisionCard, DriverApprovalCard — content off-screen by up to
+  // 60px, and part of the lab's horizontal scroll). The contract:
+  // every visible .mds-surface's LAYOUT width may not exceed the
+  // client width of its nearest clipping ancestor (the container it
+  // must fit inside — a scroller or a clipper; without one, the
+  // page). Position-independent by design: a legitimately scrolled
+  // carousel card still fits (its width ≤ the scroller), while a
+  // 320px floor inside a 280px body is caught wherever it sits.
+  const surfaceOverflow = [];
+  for (const el of document.querySelectorAll('.mds-surface')) {
+    if (!visible(el)) continue;
+    let clipper = null;
+    for (let node = el.parentElement; node && node !== document.body; node = node.parentElement) {
+      const cs = getComputedStyle(node);
+      if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') { clipper = node; break; }
+    }
+    const limit = clipper ? clipper.clientWidth : document.documentElement.clientWidth;
+    if (el.offsetWidth > limit + 0.5) {
+      surfaceOverflow.push(desc(el) + ' ' + Math.round(el.offsetWidth) + 'px > '
+        + Math.round(limit) + 'px container' + (clipper ? '' : ' (page)'));
+    }
+  }
+
+  return { overlap, gaps, covered, heightIssues, surfaceOverflow };
 }
 """
 
@@ -310,6 +341,9 @@ def run(gate: Gate, target, args):
                     if r["heightIssues"]:
                         problems.append(f"m24: {len(r['heightIssues'])} uneven same-type rows: "
                                         + "; ".join(r["heightIssues"][:5]))
+                    if r["surfaceOverflow"]:
+                        problems.append(f"m25: {len(r['surfaceOverflow'])} surface(s) overflowing their container: "
+                                        + "; ".join(r["surfaceOverflow"][:5]))
             except Exception as exc:
                 problems.append(f"browser error: {exc!r}")
             check_id = f"ds-layout/geometry/{engine}"

@@ -57,13 +57,17 @@
   color: var(--mds-color-text-primary);
 }
 
-/* The verification badge of 23.24(4): a white 18 circle forming a 2-token
-   ring around the Fill 14 icon, at the bottom-start corner, overlapping the
-   mark by the badge-overlap token. */
+/* The verification badge of 23.24(4): an 18 white circle forming a 2-token
+   ring around the Fill 14 icon, at the bottom-start corner. CONTAINED
+   (the owner's order 2026-11-30, VISUAL-REVIEW-B item 12): the badge
+   sits INSIDE the mark's corner — it never exits the avatar's edge, so
+   it can never exit the container either (SupplierHeader's badge used
+   to poke 4px past the section edge, touching the screen edge). The
+   mark's own box stays exactly 32/44/64 (the measure contracts). */
 .mds-entity-mark-badge {
   position: absolute;
-  bottom: calc(-1 * var(--mds-size-entity-badge-overlap));
-  inset-inline-start: calc(-1 * var(--mds-size-entity-badge-overlap));
+  bottom: 0;
+  inset-inline-start: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -72,6 +76,11 @@
   border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-surface);
   color: var(--mds-color-entity-fg);
+  /* The owner's separator thread (decision 2026-11-30): a hairline
+     surface ring around the badge separates it from the avatar's fill
+     and its content — the badge reads as a badge, never a dark dot
+     merging with the avatar's initial or icon. */
+  box-shadow: 0 0 0 var(--mds-border-hairline) var(--mds-color-surface);
 }
 
 /* 1.7 §3.1: the mark on the canvas floor (ContextBar) — entity-bg-canvas;

@@ -1543,6 +1543,31 @@ export function App() {
               </Sheet>
             </div>
           </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.sheetNarrow')}</span>
+            {/* The overflow proof (VISUAL-REVIEW-B items 1-2): a 240px
+                sheet body — narrower than size.surface-min-width — and
+                the Surface inside rests AT the container's width
+                (min(320, 100%)); the old uncapped floor pushed it 80px
+                past the body. */}
+            <div className="lab-sheet-stage lab-sheet-stage--narrow">
+              <Sheet label={t('sheet.sampleTitle')} onDismiss={() => setSheetSampleKey(k => k + 1)}>
+                {/* The proof is the SURFACE's geometry (m25 + the probe),
+                    not the row's press: the row rides PASSIVE (no onPress
+                    → a div) so the press scan never probes it — the
+                    interactive form of the same row is the default
+                    specimen right above. */}
+                <Surface label={t('nav.today')}>
+                  <ObjectRow
+                    label={t('row.sampleTitle')}
+                    caption={t('row.sampleCaption')}
+                    value="980"
+                    trailing={t('row.sampleTime')}
+                  />
+                </Surface>
+              </Sheet>
+            </div>
+          </div>
         </section>
 
         {/* ---- ActionBar (BRIEF 9.2 + 23.16 + 27.3/27.4): fixed bottom bar ---- */}
