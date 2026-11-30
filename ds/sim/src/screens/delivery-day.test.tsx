@@ -28,8 +28,8 @@ async function clickEl(el: Element) {
   });
 }
 
-function type(label: RegExp, value: string) {
-  const field = screen.getByLabelText(label) as HTMLInputElement;
+function type(label: RegExp, value: string, selector?: string) {
+  const field = screen.getByLabelText(label, selector ? { selector } : {}) as HTMLInputElement;
   fireEvent.change(field, { target: { value } });
 }
 
@@ -51,7 +51,8 @@ async function ownerDelivery() {
 describe('جولة المستخدم — التوصيل يعمل من أولها لآخرها', () => {
   test('ر4.2: المالك يقبل عرض عمر 3 د على ت1 — تصير «مقبول»', async () => {
     await ownerDelivery();
-    await clickEl(screen.getByText(/عرض سعر ساري|DeliveryRequestCard/).closest('button') ?? screen.getByText(/DeliveryRequestCard/));
+    // DeliveryRequestCard الحقيقية — ضغطها يفتح ورقة ت1
+    await press(document.querySelector('.mds-delivery-request-card')!);
     expect(screen.getByText('اقبل العرض')).toBeTruthy();
     await press(screen.getByText('اقبل العرض'));
     // الحالة صارت مقبول: ت1 غادر «يحتاجك»
@@ -60,7 +61,7 @@ describe('جولة المستخدم — التوصيل يعمل من أولها 
 
   test('الورقة تحمل ت1 كاملة: المالك، من←إلى، العروض الثلاثة بحالاتها', async () => {
     await ownerDelivery();
-    await clickEl(screen.getByText(/DeliveryRequestCard/));
+    await press(document.querySelector('.mds-delivery-request-card')!);
     expect(screen.getByText('المالك')).toBeTruthy();
     expect(screen.getByText('المرحلة')).toBeTruthy();
     // العروض: 3.500 مستبدل + 3 ساري
@@ -76,10 +77,12 @@ describe('جولة المستخدم — التوصيل يعمل من أولها 
     // الحفظ معطّل حتى اكتمال الحقول
     const save = screen.getByText('أرسل الطلب').closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
-    type(/من/, 'طبربور');
-    type(/إلى/, 'الزرقاء، حي معصوم');
-    type(/الوقت/, '4:00 م');
-    type(/الوصف/, 'كرتونتين قماش');
+    // حقول الورقة داخل مدخلاتها (بطاقة التوصيل الحقيقية خلف الورقة تحمل
+    //  «من طبربور» في aria-labelها فنحصر الحقول في المدخلات)
+    type(/من/, 'طبربور', 'input, textarea');
+    type(/إلى/, 'الزرقاء، حي معصوم', 'input, textarea');
+    type(/الوقت/, '4:00 م', 'input, textarea');
+    type(/الوصف/, 'كرتونتين قماش', 'input, textarea');
     // السائق: عمر الزعبي (المعتمد وحده يظهر)
     await press(screen.getByText('عمر الزعبي'));
     expect(save.hasAttribute('disabled')).toBe(false);

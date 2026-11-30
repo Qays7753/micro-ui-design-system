@@ -38,12 +38,14 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     await enterReviewer();
     expect(screen.getAllByText('المراجعة').length).toBeGreaterThanOrEqual(2); // header + tab
     // §5.2.8: ع3 (5 hours) then ع8 (3 hours, first listing) then ع4-تعديل —
-    // جولة المستخدم: الصفوف حقيقية تفتح ورقة القرار — م7: علامة
-    // ReviewQueueItem واحدة هادئة في القسم بدل علامة في كل صف.
-    const queue = document.querySelectorAll('[data-sim-later="ReviewQueueItem"]');
-    expect(queue.length).toBe(1);
+    // المرحلة 3: الصفوف ReviewQueueItem الحقيقية تفتح ورقة القرار.
+    const queue = document.querySelectorAll('.mds-review-queue-item');
+    expect(queue.length).toBe(3);
     expect(screen.getByText('خبز صاج طازج — ربطة 10')).toBeTruthy();
-    expect(screen.getByText('عرض جديد · 1.5 د · مخبز الأصيل للجملة · منذ 5 ساعات')).toBeTruthy();
+    // السطر الثاني مقسوم: caption «عرض جديد · 1.5 د · مخبز الأصيل للجملة»
+    //  والعمر نهاية الصف «منذ 5 ساعات» (ReviewQueueItem الحقيقي)
+    expect(screen.getByText('عرض جديد · 1.5 د · مخبز الأصيل للجملة')).toBeTruthy();
+    expect(screen.getByText(/منذ 5 ساعات/)).toBeTruthy();
     expect(screen.getByText('مقلوبة مجمدة — صينية 4 أشخاص')).toBeTruthy();
     expect(screen.getByText('كعك بالسمسم — كيس 1 كغ')).toBeTruthy();
     await press(screen.getByText('خبز صاج طازج — ربطة 10'));
@@ -72,7 +74,9 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'السائقون')!;
     await press(tab);
     expect(screen.getByText('يزن القضاة')).toBeTruthy();
-    expect(screen.getByText(/بانتظار الاعتماد · منذ يومين/)).toBeTruthy();
+    // ReviewQueueItem الحقيقي: العمر نهاية الصف بـ«منذ» مسبقة من المكتبة
+    expect(screen.getByText('بانتظار الاعتماد')).toBeTruthy();
+    expect(screen.getByText(/منذ يومين/)).toBeTruthy();
     await press(screen.getByText('يزن القضاة'));
     expect(screen.getByText('الهاتف')).toBeTruthy();
     expect(screen.getByText('المركبة واللوحة')).toBeTruthy();

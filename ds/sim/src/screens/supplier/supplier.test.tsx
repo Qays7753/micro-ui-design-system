@@ -43,13 +43,12 @@ describe('SA7ج — the supplier screens (§5.1)', () => {
     expect(screen.getByText('طحين أبيض فاخر 50 كغ')).toBeTruthy();
     expect(screen.getByText('معمول تمر فاخر — علبة 24')).toBeTruthy();
     expect(screen.getAllByRole('button').filter((b) => /خبز صاج/.test(b.textContent ?? '')).length).toBe(1);
-    // م7: كلمات الحالة بقلم البيانات تحت كل صف (لا شِباد لكل صف)،
-    // والشارة ListingStatusBadge علامة واحدة هادئة في القسم.
+    // المرحلة 3: الشارة ListingStatusBadge الحقيقية في كل صف بكلمات
+    //  قاموس المكتبة، والسبب الإلزامي مع المرفوض.
+    expect(document.querySelectorAll('.mds-listing-status').length).toBe(5);
     expect(screen.getAllByText(/قيد المراجعة/).length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText(/تعديل قيد المراجعة/).length).toBeGreaterThanOrEqual(1);
-    expect(document.querySelectorAll('[data-sim-later="ListingStatusBadge"]').length).toBe(1);
-    // The rejected listing carries its reason.
-    expect(screen.getByText(/مرفوض · السبب: الصور غير واضحة/)).toBeTruthy();
+    expect(screen.getAllByText(/مرفوض/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('الصور غير واضحة')).toBeTruthy();
     // No TabBar for the supplier.
     expect(screen.queryByRole('tablist')).toBeNull();
   });
@@ -69,7 +68,7 @@ describe('SA7ج — the supplier screens (§5.1)', () => {
     await enterSupplier();
     await press(screen.getByText('السوق'));
     // The 5 visible listings of the shared market.
-    expect(document.querySelectorAll('[data-sim-later="ListingCard"]').length).toBe(5);
+    expect(document.querySelectorAll('.mds-listing-card').length).toBe(5);
     expect(screen.getByPlaceholderText('ابحث في السوق')).toBeTruthy();
     // The segments stay for the way back to عروضي.
     await press(screen.getByText('عروضي'));

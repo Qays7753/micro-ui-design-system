@@ -6,9 +6,9 @@
  * internal marker with its live queue data; the TabBar carries the three
  * tabs.
  */
-import { EmptyState, EntityMark, ObjectRow, PageHeader, Section, StatusBadge } from '@micro/ds';
+import { EmptyState, EntityMark, PageHeader, ReportItem, ReviewQueueItem, Section } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, SectionLater } from '../parts';
+import { ContextBarShell } from '../parts';
 
 /** A queue item's line (§6.1: the title + the type · sender + the age). */
 function queueLine(title: string, type: string, sender: string, since: string): string {
@@ -46,15 +46,16 @@ export function ReviewScreen() {
           <Section label="طابور المراجعة" caption={items.length}>
             <div className="sim-rows">
               {items.map((item) => (
-                <ObjectRow
+                <ReviewQueueItem
                   key={item.ref + item.since}
                   label={item.line.split(' · ')[0]!}
-                  caption={item.line.split(' · ').slice(1).join(' · ')}
+                  caption={item.line.split(' · ').slice(1, -1).join(' · ')}
+                  age={item.line.split(' · ').at(-1)}
+                  unread
                   leading={<EntityMark value={item.ref} />}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `decision:${item.ref}` })}
                 />
               ))}
-              <SectionLater name="ReviewQueueItem" />
             </div>
           </Section>
         ) : (
@@ -83,12 +84,12 @@ export function ReportsScreen() {
           <Section label="العروض المبلَّغ عنها" caption={items.length}>
             <div className="sim-rows">
               {items.map((item) => (
-                <ObjectRow
+                <ReportItem
                   key={item.ref}
                   label={item.line.split(' · ')[0]!}
-                  caption={item.line.split(' · ').slice(1).join(' · ')}
+                  caption={item.line.split(' · ')[1] ?? ''}
+                  value={3}
                   leading={<EntityMark value={item.ref} />}
-                  trailing={<StatusBadge tone="waiting" label="3 بلاغات" />}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `reports:${item.ref}` })}
                 />
               ))}
@@ -119,15 +120,16 @@ export function DriversScreen() {
           <Section label="طلبات الاعتماد" caption={items.length}>
             <div className="sim-rows">
               {items.map((item) => (
-                <ObjectRow
+                <ReviewQueueItem
                   key={item.ref}
                   label={item.line.split(' · ')[0]!}
-                  caption={item.line.split(' · ').slice(1).join(' · ')}
+                  caption={item.line.split(' · ')[1] ?? ''}
+                  age={item.line.split(' · ').at(-1)}
+                  unread
                   leading={<EntityMark value={item.ref} />}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `driverDecision:${item.ref}` })}
                 />
               ))}
-              <SectionLater name="ReviewQueueItem" />
             </div>
           </Section>
         ) : (

@@ -6,10 +6,10 @@
  * ListingEditor form sheet. «السوق» reuses the shared market screen without
  * the owner's TabBar.
  */
-import { Button, EntityMark, ObjectRow, PageHeader, Section, SegmentedControl } from '@micro/ds';
+import { Button, EntityMark, ListingStatusBadge, ObjectRow, PageHeader, Section, SegmentedControl } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, SectionLater, moneyText, LaterComp } from '../parts';
+import { ContextBarShell, moneyText } from '../parts';
 import { MarketBody } from '../market/MarketScreen';
 import type { ListingStatus } from '../../data/types';
 
@@ -86,16 +86,23 @@ export function SupplierScreen() {
                     leading={<EntityMark value={l.title} />}
                     onPress={() => dispatch({ type: 'ui/openListing', id: l.id })}
                   />
-                  {/* م7 — حالة العرض كلمات بلا شِباد لكل صف؛ الشارة نفسها
-                      (ListingStatusBadge) علامة واحدة هادئة في القسم. */}
-                  <span className="sim-later__note sim-supplier-row__why">{badge.label} · {badge.note}</span>
+                  {/* ListingStatusBadge الحقيقية: حالة الإشراف بنغمتها،
+                      وسبب الرفض سطرها الإلزامي، وملاحظة التعديل تظل نصية. */}
+                  <span className="sim-supplier-row__why">
+                    <ListingStatusBadge
+                      tone={l.status === 'approved' ? 'done' : l.status === 'rejected' ? 'rejected' : 'waiting'}
+                      caption={l.status === 'rejected' ? l.rejectReason : undefined}
+                    />
+                    {l.status === 'approvedWithEdit' ? <span className="sim-later__note">{badge.note}</span> : null}
+                  </span>
                 </div>
               );
             })}
           </div>
-          <SectionLater name="ListingStatusBadge" />
+          {/* محرر العرض الحقيقي يركب من more داخل تفاصيله — الإجراء
+              من ورقة التفاصيل الحالية والنموذج يتبعها. */}
           <div className="sim-later-inline" data-sim-later="ListingEditor">
-            <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="ListingEditor" /></span>
+            <span className="sim-later__name">يُركَّب لاحقًا: <bdi dir="ltr" className="sim-later__comp">ListingEditor</bdi></span>
             <span className="sim-later__note">تعديل العرض من more داخل تفاصيله</span>
           </div>
         </Section>

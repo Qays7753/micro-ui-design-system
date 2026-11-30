@@ -87,14 +87,20 @@ describe('جولة المستخدم — المورد ينشر ويعدّل', () 
     );
     await press(screen.getByText('ورشة الياسمين للخياطة'));
     await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
-    fireEvent.click(screen.getAllByText('قماش ساتان أبيض — لفّة 25 م')[0]!); // بطاقة السوق onClick
-    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+    // بطاقة السوق الحقيقية (usePress) — لمس حقيقي يفتح التفاصيل
+    await press(screen.getAllByText('قماش ساتان أبيض — لفّة 25 م')[0]!);
     await press(screen.getByText('أبلغ عن العرض'));
+    // ReportSheet الحقيقية: الإرسال معطّل بلا سبب والخطأ ظاهر (بصياغة القاموس)
     const send = screen.getByText('أرسل البلاغ').closest('button')!;
-    expect(send.hasAttribute('disabled')).toBe(true);
-    expect(screen.getByText('اختر سبب البلاغ.')).toBeTruthy();
-    await press(screen.getByText('معلومات مضللة'));
+    // بلا سبب: الإرسال محروس داخليًا — خطأ «اختر سبب البلاغ» يظهر بعده
     await press(send);
+    expect(screen.getByText('اختر سبب البلاغ')).toBeTruthy();
+    // أسباب ReportSheet أزرار onClick — نقرة توافقية تختار السبب
+    fireEvent.click(screen.getByText('معلومات مضللة'));
+    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+    await press(send);
+    // حركة الإغلاق الحقيقية (exit) ثم الإزالة — ننتظرها
+    await act(async () => { await new Promise((r) => setTimeout(r, 320)); });
     expect(document.querySelector('.mds-sheet')).toBeNull();
   });
 });

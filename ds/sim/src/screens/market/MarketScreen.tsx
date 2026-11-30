@@ -1,8 +1,8 @@
-import { FilterChips, PageHeader, SearchField } from '@micro/ds';
+import { FilterChips, ListingCard, PageHeader, SearchField } from '@micro/ds';
 import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, moneyText, LaterComp } from '../parts';
+import { ContextBarShell, moneyText } from '../parts';
 import { MARKET_SEARCH } from '../../texts';
 
 /** The market's search + chips + grid (the shared body of every variant). */
@@ -41,28 +41,20 @@ export function MarketBody({ locked = false }: { locked?: boolean }) {
         {visible.length ? (
           <div className="sim-market-grid" role="list">
             {visible.map((l) => (
-              <button
+              /* ListingCard الحقيقية: السعر بشرائطه أو المفرد، والمورد،
+                  والصورة (بلا صور في المحاكاة فعلامة المورد)، وقفل الزائر
+                  LockedDetails sm في مكان السعر، والضغط يفتح التفاصيل. */
+              <ListingCard
                 key={l.id}
-                type="button"
-                className="sim-market-cell"
-                onClick={() => dispatch({ type: 'ui/openListing', id: l.id })}
-              >
-                <span className="sim-later sim-later--card" data-sim-later="ListingCard">
-                  <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="ListingCard" /></span>
-                  <span className="sim-later__note">{l.title}</span>
-                  <span className="sim-later__note">
-                    {locked
-                      ? 'السعر مقفل — يُركَّب لاحقًا: LockedDetails'
-                      : l.tiers
-                        ? `من ${moneyText(l.tiers[0]?.price ?? 0)} د / ${l.minOrder}`
-                        : l.price !== null
-                          ? `${moneyText(l.price)} د / ${l.minOrder}`
-                          : '—'}
-                    {!locked && l.availability === 'temporarilyUnavailable' ? ' · غير متوفر' : ''}
-                  </span>
-                  <span className="sim-later__note">{l.supplier}</span>
-                </span>
-              </button>
+                label={l.title}
+                value={locked || l.price === null ? undefined : l.tiers ? moneyText(l.tiers[0]?.price ?? 0) : moneyText(l.price)}
+                caption={l.minOrder}
+                tone={l.tiers ? 'tiers' : 'flat'}
+                supplier={l.supplier}
+                locked={locked}
+                unavailable={!locked && l.availability === 'temporarilyUnavailable'}
+                onPress={() => dispatch({ type: 'ui/openListing', id: l.id })}
+              />
             ))}
           </div>
         ) : null}

@@ -31,6 +31,7 @@ import {
   NotificationCenter,
   ObjectRow,
   ObjectSheet,
+  ReportSheet,
   StatusBadge,
   SaveState,
   SelectedIcon,
@@ -945,34 +946,19 @@ export function ListingSheet({ listing, onDismiss }: { listing: Listing; onDismi
  *  report really lands on the listing for the reviewer's queue. */
 export function ReportSheetShell({ listing, onDismiss }: { listing: Listing; onDismiss: () => void }) {
   const dispatch = useSimDispatch();
-  const [reason, setReason] = useState<string | null>(null);
+  // ReportSheet الحقيقية: أسباب §5.2.7 من التطبيق، والإرسال يبلّغ عرضًا
+  //  حقيقيًا فيطابق طابور المراجعة (ر5.3).
   return (
-    <Sheet label="أبلغ عن العرض" onDismiss={onDismiss}>
-      <SheetBody>
-        <LaterMark name="ReportSheet" note="بديل مؤقت: أسباب §5.2.7 كصفوف اختيار" />
-        <Surface>
-          {['معلومات مضللة', 'إعلان مزعج', 'مخالف لقواعد السوق'].map((r) => (
-            <ObjectRow
-              key={r}
-              label={r}
-              trailing={reason === r ? <SelectedIcon size={20} /> : undefined}
-              onPress={() => setReason(r)}
-            />
-          ))}
-        </Surface>
-        <SaveState saveState={reason ? 'draft' : 'failed'} />
-        {!reason ? <p className="sim-form-help">اختر سبب البلاغ.</p> : null}
-        <ActionBar
-          label="أرسل البلاغ"
-          disabled={!reason}
-          onPress={() => {
-            if (!reason) return;
-            dispatch({ type: 'listing/report', listingId: listing.id, reason });
-            dispatch({ type: 'ui/openSheet', id: null });
-          }}
-        />
-      </SheetBody>
-    </Sheet>
+    <ReportSheet
+      items={['معلومات مضللة', 'إعلان مزعج', 'مخالف لقواعد السوق']}
+      onDismiss={onDismiss}
+      onChange={(index) => {
+        const reasons = ['معلومات مضللة', 'إعلان مزعج', 'مخالف لقواعد السوق'];
+        dispatch({ type: 'listing/report', listingId: listing.id, reason: reasons[index] ?? 'معلومات مضللة' });
+        // الورقة الحقيقية لا تُغلق نفسها — الإغلاق من التطبيق بعد الإرسال.
+        dispatch({ type: 'ui/openSheet', id: null });
+      }}
+    />
   );
 }
 

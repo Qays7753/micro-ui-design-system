@@ -4,10 +4,19 @@
  * the «الجارية» DriverJobCard place (ت3), and «السجل» (Disclosure marker).
  * The live quote expiry follows the simulation clock (sim.quote-expiry-minutes).
  */
-import { Button, PageHeader, Section } from '@micro/ds';
+import { Button, DeliveryRequestCard, Disclosure, DriverJobCard, ObjectRow, PageHeader, Section, StatusBadge } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, LaterMark, QuoteExpiry, moneyText, projectView, whenLine, LaterComp } from '../parts';
+import { ContextBarShell, QuoteExpiry, moneyText, projectView, whenLine } from '../parts';
 import { minutesSinceOpen } from '../../clock';
+import { useState } from 'react';
+
+/** مراحل التوصيل بأسمائها (JobTrack) — من بيانات المحاكاة. */
+const STAGES = ['أُنشئ', 'بانتظار عرض السعر', 'عرض سعر وصل', 'مقبول', 'قيد التنفيذ', 'تمّ'];
+/** رقم المرحلة الحالية من حالة التوصيل. */
+function stageIndex(status: string): number {
+  const order = ['created', 'awaitingQuote', 'quoteArrived', 'accepted', 'inProgress', 'done'];
+  return Math.max(0, order.indexOf(status));
+}
 
 export function DeliveryScreen() {
   const state = useSim();
@@ -41,9 +50,14 @@ export function DeliveryScreen() {
               // ت18/ح23 — الشارة الحية من الطور لا عدّاد دقائق (الممنوع).
               return (
                 <div key={d.id} className="sim-card-expiry">
-                  <LaterMark
-                    name="DeliveryRequestCard"
-                    note={`${d.id} · إلى ${d.to} · ${moneyText(valid?.amount ?? 0)} د`}
+                  {/* DeliveryRequestCard الحقيقية: الزر الوحيد يفتح ورقة
+                      الكائن حيث القبول (§4.2-2). */}
+                  <DeliveryRequestCard
+                    label={d.to}
+                    caption={`${d.id} · من ${d.from}${d.linkedOrderId ? ` · طلب ${d.linkedOrderId}` : ''}`}
+                    time={`${whenLine(d.date, d.time)} · ${moneyText(valid?.amount ?? 0)} د`}
+                    tone="waiting"
+                    badge={<StatusBadge tone="waiting" label="عرض سعر ينتظرك" />}
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
                   />
                   <QuoteExpiry expiresInMinutes={valid?.expiresInMinutes} />
@@ -57,24 +71,58 @@ export function DeliveryScreen() {
         <Section label="الجارية" caption={running.length}>
           <div className="sim-cards">
             {running.map((d) => (
-              <LaterMark
+              <OwnerJobCard
                 key={d.id}
-                name="DriverJobCard"
-                note={`${d.id} · إلى ${d.to} · ${d.status === 'awaitingQuote' ? 'بانتظار عرض السعر' : d.status === 'accepted' ? 'مقبول — بانتظار بدء السائق' : 'قيد التنفيذ'}`}
-                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
+                id={d.id}
+                delivery={d}
+                onOpen={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
               />
             ))}
           </div>
         </Section>
       ) : null}
       {done.length ? (
-        <div className="sim-later-inline" data-sim-later="Disclosure">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="Disclosure" /></span>
-          <span className="sim-later__note">{`«السجل»: ${done.map((d) => `${d.id} تمّ ${whenLine(d.date, d.time)}`).join('، ')}`}</span>
-        </div>
+        <DeliveryLog done={done} onOpen={(id) => dispatch({ type: 'ui/openSheet', id: `object:${id}` })} />
       ) : null}
       </div>
     </div>
+  );
+}
+
+/** بطاقة الجارية للمالك: DriverJobCard الحقيقية بمراحل JobTrack، ووضع
+ *  المالك يقرأ فقط (stage='awaiting-owner' بلا إجراء داخل البطاقة —
+ *  الأفعال في ورقة الكائن). */
+function OwnerJobCard({ id, delivery, onOpen }: {
+  id: string;
+  delivery: { from: string; to: string; owner: string; status: string; driver: string | null };
+  onOpen: () => void;
+}) {
+  return (
+    <DriverJobCard
+      label={`${id} · إلى ${delivery.to}`}
+      origin={delivery.from}
+      destination={delivery.to}
+      owner={delivery.owner}
+      phone=""
+      items={STAGES.map((label, i) => ({ label, tone: i <= stageIndex(delivery.status) ? 'done' : undefined }))}
+      value={stageIndex(delivery.status)}
+      stage="awaiting-owner"
+      onClick={onOpen}
+    />
+  );
+}
+
+/** «السجل» ت2: Disclosure الحقيقي بصفوف ObjectRow المكتملة. */
+function DeliveryLog({ done, onOpen }: { done: readonly { id: string; date: string; time: string | null; to: string }[]; onOpen: (id: string) => void }) {
+  const [open, setOpen] = useState(true);
+  return (
+    <Disclosure label="السجل" caption={String(done.length)} selected={open} onChange={setOpen}>
+      <div className="sim-rows">
+        {done.map((d) => (
+          <ObjectRow key={d.id} label={`${d.id} · إلى ${d.to} · تمّ ${whenLine(d.date, d.time)}`} onPress={() => onOpen(d.id)} />
+        ))}
+      </div>
+    </Disclosure>
   );
 }
 

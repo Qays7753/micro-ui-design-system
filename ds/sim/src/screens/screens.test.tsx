@@ -159,8 +159,13 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
     await press(tab);
     expect(screen.getByText('اطلب توصيلاً')).toBeTruthy();
-    expect(screen.getByText(/ت1 · إلى مرج الحمام · 3 د/)).toBeTruthy();
-    expect(screen.getByText(/ت3 · إلى الزرقاء، حي معصوم · قيد التنفيذ/)).toBeTruthy();
+    // بطاقة التوصيل الحقيقية: «إلى مرج الحمام» وعروضها في ملاحظتها،
+    //  وبطاقة الجارية DriverJobCard الحقيقية لت3
+    expect(screen.getByText(/إلى مرج الحمام/)).toBeTruthy();
+    expect(screen.getAllByText(/ت1 · من طبربور/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/ت3 · إلى الزرقاء، حي معصوم/)).toBeTruthy();
+    expect(document.querySelector('.mds-delivery-request-card')).toBeTruthy();
+    expect(document.querySelector('.mds-driver-job')).toBeTruthy();
   });
 
   test('السوق: the 5 visible listings in the grid, the search narrows it', async () => {
@@ -168,14 +173,14 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!;
     await press(tab);
     // §5.2.7: the market shows exactly 5 listings.
-    const cells = document.querySelectorAll('[data-sim-later="ListingCard"]');
+    const cells = document.querySelectorAll('.mds-listing-card');
     expect(cells.length).toBe(5);
     expect(screen.getByText('طحين أبيض فاخر 50 كغ')).toBeTruthy();
     // The search narrows the grid.
     const field = screen.getByPlaceholderText('ابحث في السوق');
     fireEvent.change(field, { target: { value: 'خيوط' } });
     await waitFor(() => {
-      expect(document.querySelectorAll('[data-sim-later="ListingCard"]').length).toBe(1);
+      expect(document.querySelectorAll('.mds-listing-card').length).toBe(1);
     });
   });
 
