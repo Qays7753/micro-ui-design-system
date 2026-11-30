@@ -150,13 +150,17 @@ function EvidenceSlotGarden() {
   // keep their DOM (stable keys), so the scan's handles stay valid.
   const [photo, setPhoto] = useState('');
   const [code, setCode] = useState('12');
+  // The taken-photo specimen rides its own state too: its «أعد الالتقاط»
+  // press now really clears back to the empty well (round 2: the fixed
+  // value made the redo a no-op).
+  const [taken, setTaken] = useState('https://picsum.photos/seed/delivery/288/216');
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['evidence.title'].text} — photo</span>
         <EvidenceSlot mode="photo" value={photo} onChange={(v) => setPhoto(v)} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['evidence.photoTaken'].text}</span>
-        <EvidenceSlot mode="photo" value="https://picsum.photos/seed/delivery/288/216" />
+        <EvidenceSlot mode="photo" value={taken} onChange={(v) => setTaken(v)} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.code')}</span>
         <EvidenceSlot mode="code" value={code} onChange={(v) => setCode(v)} error={ar['evidence.codeError'].text} />
@@ -187,7 +191,10 @@ function LocationSlotGarden() {
 function DriverJobCardGarden() {
   // Frozen stages: the four action areas render as four separate cards so
   // the scan sees every state without any press mutating the DOM.
-  const [price] = useState('');
+  // ds-lab-live round 2: the quote amount was frozen state with no
+  // setter — the fill had nowhere to land and the gate read the field
+  // inert. Real state now.
+  const [price, setPrice] = useState('');
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.driver')}</span>
@@ -200,7 +207,7 @@ function DriverJobCardGarden() {
           items={STAGES}
           value={1}
           stage="quoting"
-          quote={<AmountField label={ar['job.priceLabel'].text} value={price} />}
+          quote={<AmountField label={ar['job.priceLabel'].text} value={price} onChange={setPrice} />}
           action={<Button variant="primary">{ar['job.sendQuote'].text}</Button>}
         />
       </div>

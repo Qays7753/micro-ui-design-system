@@ -174,7 +174,7 @@ function MarketCompose() {
         trailing={<><NotificationsButton value={3} onPress={() => {}} /><AskButton onPress={() => {}} /></>}
       />
       <h2 className="mds-type-title-section" style={{ margin: 0 }}>{t('nav.market')}</h2>
-      <SearchField label={t('nav.market')} value="" onChange={() => {}} />
+      <MarketSearch />
       <FilterChips label={t('nav.market')} leading={[
         { value: 'جملة', label: 'جملة' },
         { value: 'أقمشة', label: 'أقمشة' },
