@@ -3866,6 +3866,10 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "قائمة الورقة";
     };
+    'lab.h.choiceGrid': {
+        readonly kind: "title";
+        readonly text: "شبكة التصنيف";
+    };
     'manage.fCategory': {
         readonly kind: "help";
         readonly text: "التصنيف";

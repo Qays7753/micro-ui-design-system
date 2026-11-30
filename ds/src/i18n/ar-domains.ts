@@ -386,6 +386,7 @@ export const arDomains = {
   'manage.aNewOperation': { kind: 'button', text: 'عملية جديدة' },
   'lab.h.quickActions': { kind: 'title', text: 'الأزرار السريعة' },
   'lab.h.qaList': { kind: 'title', text: 'قائمة الورقة' },
+  'lab.h.choiceGrid': { kind: 'title', text: 'شبكة التصنيف' },
 
   'manage.fCategory': { kind: 'help', text: 'التصنيف' },
   'manage.catMaterials': { kind: 'help', text: 'مواد وتغليف' },

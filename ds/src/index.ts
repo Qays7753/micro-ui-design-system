@@ -86,3 +86,4 @@ export * from './components/Skeleton';
 export * from './domains';
 
 export * from './components/QuickActions';
+export * from './components/ChoiceGrid';

@@ -1,0 +1,127 @@
+/* ChoiceGrid — MANAGE-COMPONENTS-SPECS §2.2.
+   Three equal columns with 8 gaps; the cells ride size.choice-cell (72)
+   and collapse to two columns when a cell would drop under 88 wide. */
+
+.mds-choice-grid-frame {
+  container-type: inline-size;
+}
+
+.mds-choice-grid-cells {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--mds-space-8);
+}
+
+/* 200% / narrow sheets: when the cell would drop under 88 wide the grid
+   becomes two columns (§2.2 item 6). The container query reads the GRID's
+   own width, so it holds wherever the grid lands (form column, sheet). */
+@container (max-width: 279px) {
+  .mds-choice-grid-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The cell: min 72 high (ن-ر1), r-md, surface fill + hairline edge; the
+   content centered vertically: icon 24 text-secondary, 4, the label on
+   at most two lines. */
+.mds-choice-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-space-4);
+  min-height: var(--mds-size-choice-cell);
+  padding-block: var(--mds-space-8);
+  padding-inline: var(--mds-space-4);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-choice-cell-icon {
+  display: inline-flex;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-choice-cell-label {
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  text-align: center;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  /* 200%: the label grows to three lines instead of clipping (§2.2 item 6) —
+     the clamp is a base-scale cap, the zoom wave lifts it. */
+}
+
+/* 200%: the two-line clamp is a base-scale cap — at the zoom wave the
+   cell grows and the label keeps its natural wrap (no cut: §0.2 item 8). */
+
+/* The selected cell: brand-selected-bg, the 2px field-focus border in
+   brand-text, the icon brand-text, the label label-strong — and the ✓
+   at the top END corner offset 6, the non-color cue (ق3). */
+.mds-choice-cell--selected {
+  background-color: var(--mds-color-brand-selected-bg);
+  border: var(--mds-border-field-focus) solid var(--mds-color-brand-text);
+}
+
+.mds-choice-cell--selected .mds-choice-cell-icon {
+  color: var(--mds-color-brand-text);
+}
+
+.mds-choice-cell--selected .mds-choice-cell-label {
+  font-family: var(--mds-type-label-strong-font);
+  font-weight: var(--mds-type-label-strong-weight);
+}
+
+.mds-choice-cell-check {
+  position: absolute;
+  inset-block-start: var(--mds-space-8);
+  inset-inline-end: var(--mds-space-8);
+  display: none;
+  color: var(--mds-color-brand-text);
+  line-height: 0;
+}
+
+.mds-choice-cell--selected .mds-choice-cell-check {
+  display: block;
+}
+
+/* The press: the shared press-in scale (ح01). */
+.mds-choice-cell:active,
+.mds-choice-cell[data-pressed] {
+  transform: scale(var(--mds-motion-press-in-scale-surface));
+}
+
+/* The disabled grid: every cell disabled-bg with disabled-fg. */
+.mds-choice-grid--disabled .mds-choice-cell {
+  background-color: var(--mds-color-disabled-bg);
+  border-color: var(--mds-color-surface-edge);
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-choice-grid--disabled .mds-choice-cell-icon {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* The error line: under the grid at field-to-help, the bold caption in
+   status-problem-fg (C-08) with the 16 bold error icon. */
+.mds-choice-grid-error {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin-block-start: var(--mds-layout-field-to-help);
+  color: var(--mds-color-status-problem-fg);
+}
+
+.mds-choice-grid-error span {
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+}

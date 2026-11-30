@@ -9,7 +9,11 @@
  * touch floors, wrap-not-clip at 200%, no horizontal overflow at 320.
  */
 import { useState } from 'react';
-import { OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon, QuickActions, t } from '@micro/ds';
+import {
+  CatAdsIcon, CatEquipmentIcon, CatGasIcon, CatMaterialsIcon, CatOtherIcon,
+  CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, ChoiceGrid,
+  OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon, QuickActions, t,
+} from '@micro/ds';
 import type { DomainSection } from './index';
 
 function QuickActionsGarden() {
@@ -39,8 +43,40 @@ function QuickActionsGarden() {
   );
 }
 
+function ChoiceGridGarden() {
+  const [cat, setCat] = useState<string | null>(null);
+  // §2.2 item 10: the category→icon binding is the app's job; the lab
+  // demonstrates it with the §8.2 marks.
+  const cats = [
+    { value: 'materials', label: t('manage.catMaterials'), icon: <CatMaterialsIcon /> },
+    { value: 'utilities', label: t('manage.catUtilities'), icon: <CatUtilitiesIcon /> },
+    { value: 'gas', label: t('manage.catGas'), icon: <CatGasIcon /> },
+    { value: 'rent', label: t('manage.catRent'), icon: <CatRentIcon /> },
+    { value: 'transport', label: t('manage.catTransport'), icon: <CatTransportIcon /> },
+    { value: 'ads', label: t('manage.catAds'), icon: <CatAdsIcon /> },
+    { value: 'tools', label: t('manage.catTools'), icon: <CatToolsIcon /> },
+    { value: 'equipment', label: t('manage.catEquipment'), icon: <CatEquipmentIcon /> },
+    { value: 'other', label: t('manage.catOther'), icon: <CatOtherIcon /> },
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <ChoiceGrid label={t('manage.fCategory')} items={cats} value={cat} onChange={setCat} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
+        <ChoiceGrid label={t('manage.fCategory')} items={cats.slice(0, 3)} value="gas" onChange={() => {}} error={t('manage.errNameRequired')} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
+        <ChoiceGrid label={t('manage.fCategory')} items={cats.slice(0, 3)} value="rent" onChange={() => {}} disabled />
+      </div>
+      {cat ? <div className="lab-row lab-row--full"><span className="lab-label">{cat}</span></div> : null}
+    </div>
+  );
+}
+
 export const mb5Sections: DomainSection[] = [
   { id: 'quick-actions', name: t('lab.h.quickActions'), content: <QuickActionsGarden /> },
-  // MB5 units land here one per commit: choice-grid, name-field, date-line,
+  { id: 'choice-grid', name: t('lab.h.choiceGrid'), content: <ChoiceGridGarden /> },
+  // MB5 units land here one per commit: name-field, date-line,
   // line-item-row, review-card (PLAN-MANAGE MB5 order).
 ];

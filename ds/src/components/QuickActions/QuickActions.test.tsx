@@ -34,14 +34,18 @@ describe('QuickActions', () => {
   it('row press reports the value; a disabled chip presses nothing', () => {
     const onPress = vi.fn();
     render(<QuickActions items={ITEMS} onPress={onPress} />);
-    // usePress listens to pointer events, not click (BRIEF 23.2 press model).
-    fireEvent.pointerDown(screen.getByRole('button', { name: 'بيع أو طلب' }));
-    fireEvent.pointerUp(screen.getByRole('button', { name: 'بيع أو طلب' }));
+    // The activation rides the native click (one path for touch, Space
+    // and Enter); usePress paints the pressed state without firing.
+    fireEvent.click(screen.getByRole('button', { name: 'بيع أو طلب' }));
     expect(onPress).toHaveBeenCalledWith('sale');
     onPress.mockClear();
-    fireEvent.pointerDown(screen.getByRole('button', { name: 'إيداع وسحب' }));
-    fireEvent.pointerUp(screen.getByRole('button', { name: 'إيداع وسحب' }));
+    fireEvent.click(screen.getByRole('button', { name: 'إيداع وسحب' }));
     expect(onPress).not.toHaveBeenCalled();
+    // Keyboard: Space/Enter dispatch a click on a focused button — the
+    // same single path.
+    fireEvent.keyDown(screen.getByRole('button', { name: 'بيع أو طلب' }), { key: ' ' });
+    fireEvent.click(screen.getByRole('button', { name: 'بيع أو طلب' }));
+    expect(onPress).toHaveBeenCalledTimes(1);
   });
 
   it('empty items render nothing at all (§2.1 item 4)', () => {

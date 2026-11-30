@@ -1412,6 +1412,10 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "قائمة الورقة";
     };
+    readonly 'lab.h.choiceGrid': {
+        readonly kind: "title";
+        readonly text: "شبكة التصنيف";
+    };
     readonly 'manage.fCategory': {
         readonly kind: "help";
         readonly text: "التصنيف";
