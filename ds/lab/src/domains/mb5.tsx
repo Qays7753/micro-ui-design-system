@@ -28,24 +28,25 @@ function QuickActionsGarden() {
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <QuickActions items={items} onPress={setLast} />
+        <QuickActions items={items} onPress={(v) => setLast(`اختيار سريع: ${v}`)} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
-        <QuickActions items={items.map((it, i) => ({ ...it, disabled: i % 2 === 1 }))} onPress={setLast} />
+        <QuickActions items={items.map((it, i) => ({ ...it, disabled: i % 2 === 1 }))} onPress={(v) => setLast(`اختيار سريع: ${v}`)} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
-        <QuickActions items={[]} onPress={setLast} />
+        <QuickActions items={[]} onPress={(v) => setLast(`اختيار سريع: ${v}`)} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.h.qaList')}</span>
-        <QuickActions items={items} layout="list" onPress={setLast} />
+        <QuickActions items={items} layout="list" onPress={(v) => setLast(`اختيار سريع: ${v}`)} />
       </div>
-      {last ? <div className="lab-row lab-row--full"><span className="lab-label">{last}</span></div> : null}
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{last}</span></div>
     </div>
   );
 }
 
 function ChoiceGridGarden() {
   const [cat, setCat] = useState<string | null>(null);
+  const [hint, setHint] = useState('');
   // §2.2 item 10: the category→icon binding is the app's job; the lab
   // demonstrates it with the §8.2 marks.
   const cats = [
@@ -65,12 +66,12 @@ function ChoiceGridGarden() {
         <ChoiceGrid label={t('manage.fCategory')} items={cats} value={cat} onChange={setCat} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
-        <ChoiceGrid label={t('manage.fCategory')} items={cats.slice(0, 3)} value="gas" onChange={() => {}} error={t('manage.errNameRequired')} />
+        <ChoiceGrid label={t('manage.fCategory')} items={cats.slice(0, 3)} value="gas" onChange={(v) => setHint(`اختيار الخطأ: ${v}`)} error={t('manage.errNameRequired')} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
-        <ChoiceGrid label={t('manage.fCategory')} items={cats.slice(0, 3)} value="rent" onChange={() => {}} disabled />
+        <ChoiceGrid label={t('manage.fCategory')} items={cats.slice(0, 3)} value="rent" onChange={(v) => setHint(`اختيار المعطّل: ${v}`)} disabled />
       </div>
-      {cat ? <div className="lab-row lab-row--full"><span className="lab-label">{cat}</span></div> : null}
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{cat ? `الاختيار: ${cat}` : hint}</span></div>
     </div>
   );
 }

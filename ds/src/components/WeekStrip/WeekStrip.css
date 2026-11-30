@@ -54,6 +54,14 @@
   background-color: var(--mds-color-surface-pressed);
 }
 
+.mds-week-strip-day:disabled {
+  /* The library's disabled pair (23.2) — the loading cells and any
+     app-disabled day. */
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
 
 /* The date circle: day-mark 36; the ring rides OUTSIDE it (today). */
 .mds-week-strip-mark {

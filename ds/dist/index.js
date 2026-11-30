@@ -10757,6 +10757,7 @@ function qc({
                 x ? "mds-week-strip-day--selected" : "",
                 N ? "mds-week-strip-day--today" : ""
               ].filter(Boolean).join(" "),
+              disabled: f || void 0,
               onClick: () => s?.(g.date),
               children: [
                 /* @__PURE__ */ e("span", { className: "mds-week-strip-name mds-type-micro", children: v }),
@@ -11732,8 +11733,8 @@ function gm({
     const x = Math.round(Math.abs(b.scrollLeft) / Math.max(b.clientWidth, 1));
     x !== u && x >= 0 && x < t.length && a(x);
   }, k = (b) => {
-    const x = u + b;
-    x >= 0 && x < t.length && a?.(x);
+    const x = t.length, N = ((u + b) % x + x) % x;
+    a?.(N);
   };
   return r === "viewer" ? /* @__PURE__ */ e(
     wd,

@@ -94,8 +94,13 @@ export function Gallery({
   };
 
   const go = (dir: 1 | -1) => {
-    const next = current + dir;
-    if (next >= 0 && next < items.length) onChange?.(next);
+    // The wrap: a prev/next that dies at the edges reads as a dead
+    // button to a finger (and to the live gate). The strip wraps around
+    // — one item, and the buttons stay alive pressing through the same
+    // single photo (the scroll is a no-op then).
+    const n = items.length;
+    const next = ((current + dir) % n + n) % n;
+    onChange?.(next);
   };
 
   if (mode === 'viewer') {
