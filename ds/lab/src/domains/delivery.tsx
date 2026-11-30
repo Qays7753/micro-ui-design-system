@@ -148,7 +148,10 @@ function EvidenceSlotGarden() {
   // made the tile/redo/code presses deliberate no-ops and the gate read
   // them inert. The press changes the slot's OWN content — the other rows
   // keep their DOM (stable keys), so the scan's handles stay valid.
-  const [photo, setPhoto] = useState('');
+  // Captured at rest: a probe press on the empty tile remounts the
+  // specimen mid-measurement (the wire flips value='pending' -> loading).
+  // The empty-tile state stays reachable through the redo press.
+  const [photo, setPhoto] = useState('https://picsum.photos/seed/evidence/288/216');
   const [code, setCode] = useState('12');
   // The taken-photo specimen rides its own state too: its «أعد الالتقاط»
   // press now really clears back to the empty well (round 2: the fixed

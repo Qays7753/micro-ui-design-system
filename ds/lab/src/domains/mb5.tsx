@@ -179,6 +179,7 @@ function LineItemRowGarden() {
 function ReviewCardGarden() {
   const [value, setValue] = useState<string | null>(null);
   const [saveState, setSaveState] = useState<'idle' | 'sending' | 'failed'>('idle');
+  const [hint, setHint] = useState<string | null>(null);
   const choices = [
     { value: 'delivered', label: t('manage.aDeliver') },
     { value: 'cancelled', label: t('manage.rCancelled') },
@@ -200,15 +201,14 @@ function ReviewCardGarden() {
           resultLabel={value === 'open' ? t('manage.rStillOpen') : value === 'delivered' ? t('manage.aDeliver') : value === 'cancelled' ? t('manage.rCancelled') : undefined}
           saveState={saveState}
           onChoose={(v) => {
-            // The sample stays OPEN on choose — the fold has its own
-            // dedicated samples below, and a mid-scan fold would vanish
-            // the remaining buttons for the ds-states scan.
-            setSaveState('sending');
-            setTimeout(() => setSaveState('idle'), 1200);
-            void v;
+            // The sample stays OPEN and answers with a STABLE visible hint:
+            // no transient sending window (it raced the ds-states probe's
+            // inverted disabled-path measurement) and no mid-scan fold.
+            setHint(`اختيار المراجعة: ${v}`);
           }}
-          onReopen={() => { setValue(null); setSaveState('idle'); }}
+          onReopen={() => { setValue(null); setSaveState('idle'); setHint(null); }}
         />
+        {hint ? <div className="lab-label" role="status">{hint}</div> : null}
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
         <ReviewCard
@@ -218,7 +218,7 @@ function ReviewCardGarden() {
           choices={choices.slice(0, 2)}
           value={null}
           saveState="failed"
-          onChoose={() => {}}
+          onChoose={(v) => { setHint(`اختيار المراجعة: ${v}`); }}
         />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
