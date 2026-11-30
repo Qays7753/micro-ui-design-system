@@ -246,15 +246,16 @@ export function OrdersScreen() {
             leading={LIST_FILTERS}
             value={[filter]}
             onChange={(v) => {
-              // FilterChips toggles ADDITIVELY (multi-select): with «الكل»
-              // selected, tapping «يحتاجك» produced ['all','needsYou'] and
-              // v[0] kept the filter on 'all' FOREVER — the owner taps the
-              // chip and nothing ever moves (جولة المستخدم، Pixel 7).
-              // The orders filter is single-select with «الكل» as the reset:
-              // the newest non-all choice wins, an empty toggle returns to
+              // FilterChips toggles ADDITIVELY over the CONTROLLED value
+              // [filter] — the emitted array is always [previous, tapped]
+              // (or [] when the active chip is deselected). The first fix
+              // (جولة المستخدم 50d9cc3) stripped 'all' from v, which made
+              // tapping «الكل» a NO-OP: v became ['needsYou'] and the old
+              // filter won forever — real touch, جولة الإصلاح 0.3.14.
+              // Single-select with «الكل» as the reset: the LAST emitted
+              // value wins, whatever it is; an empty toggle returns to
               // «الكل».
-              const chosen = v.filter((x) => x !== 'all');
-              setFilter(chosen[chosen.length - 1] ?? 'all');
+              setFilter(v.length ? v[v.length - 1] : 'all');
             }}
             label="حالات الطلبات"
           />

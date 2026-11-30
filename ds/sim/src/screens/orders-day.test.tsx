@@ -166,6 +166,29 @@ describe('جولة المستخدم — الطلبات تعمل من أولها 
     expect(sections()).toContain('الجارية');
   });
 
+  test('رقاقة «الكل» نفسها تعيد الكل من أي فلتر (كانت عالقة على «يحتاجك» — جولة الإصلاح 0.3.14)', async () => {
+    await ownerOrders();
+    const chipLabel = (t: string) =>
+      [...document.querySelectorAll('button.mds-filter-chip')].find(
+        (c) => c.querySelector('.mds-filter-chip-label')?.textContent === t,
+      );
+    const sections = () =>
+      [...document.querySelectorAll('.mds-section')].map(
+        (s) => s.querySelector('.mds-section-title')?.textContent ?? '',
+      );
+    await press(chipLabel('يحتاجك')!);
+    expect(chipLabel('يحتاجك')!.getAttribute('aria-pressed')).toBe('true');
+    expect(sections()).not.toContain('الجارية');
+    // لمسة «الكل» مباشرة من «يحتاجك»: FilterChips يرسل ['needsYou','all']
+    // — الإصلاح الأول كان يصفّي 'all' فيبقى «يحتاجك» للأبد (اللمسة لا
+    // تفعل شيئًا). الآن الأخير المرسَل يفوز مهما كان.
+    await press(chipLabel('الكل')!);
+    expect(chipLabel('الكل')!.getAttribute('aria-pressed')).toBe('true');
+    expect(chipLabel('يحتاجك')!.getAttribute('aria-pressed')).toBe('false');
+    expect(sections()).toContain('الجارية');
+    expect(sections()).toContain('يحتاجك');
+  });
+
   test('ا-12: طلبا حلويات بيت الريف يظهران بعد التبديل وطلبا ياسمين يختفيان', async () => {
     // كانا عاشقين في ثابت REEF.orders ولا يقرأهما أحد — شاشة الطلبات بعد
     // التبديل كانت فارغة رغم أن البيانات موجودة (جولة المستخدم، لمس حقيقي).
