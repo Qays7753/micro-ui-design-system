@@ -11,7 +11,7 @@
 .mds-chart-line-plot {
   position: relative;
   block-size: var(--mds-size-chart-height);
-  touch-action: none;
+  touch-action: pan-y; /* م3: vertical scroll passes; the horizontal drag alone reads the value */
   min-inline-size: 0;
 }
 

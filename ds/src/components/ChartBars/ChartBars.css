@@ -21,7 +21,7 @@
   padding-block-end: var(--mds-size-chart-label-height);
   box-sizing: content-box;
   min-inline-size: 0;
-  touch-action: none;
+  touch-action: pan-y; /* م3: vertical scroll passes; the horizontal drag alone reads the value */
 }
 
 .mds-chart-bars-slot {

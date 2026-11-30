@@ -91,6 +91,28 @@ describe('OrderRow (MANAGE-SPECS 2.6)', () => {
     void rerender;
   });
 
+  it('ح38: opening one row closes the other open row (one open per page, library-side)', () => {
+    const { container } = render(
+      <>
+        <OrderRow label="أ" caption={['ب']} swipeAction={{ label: 'إخفاء من المتتبّع', onPress: () => {} }} />
+        <OrderRow label="ج" caption={['د']} swipeAction={{ label: 'إخفاء من المتتبّع', onPress: () => {} }} />
+      </>,
+    );
+    const contents = Array.from(container.querySelectorAll('.mds-order-row-content')) as HTMLElement[];
+    // Open the first row (a 50px horizontal drag past the 0.5 ratio).
+    fireEvent.pointerDown(contents[0], { clientX: 100, clientY: 100, pointerId: 1 });
+    fireEvent.pointerMove(contents[0], { clientX: 50, clientY: 102, pointerId: 1 });
+    fireEvent.pointerUp(contents[0], { pointerId: 1 });
+    expect(contents[0].style.transform).toContain('96');
+    expect(contents[1].style.transform).not.toContain('96');
+    // Now open the second: the first must close (no two open rows).
+    fireEvent.pointerDown(contents[1], { clientX: 100, clientY: 100, pointerId: 2 });
+    fireEvent.pointerMove(contents[1], { clientX: 50, clientY: 102, pointerId: 2 });
+    fireEvent.pointerUp(contents[1], { pointerId: 2 });
+    expect(contents[1].style.transform).toContain('96');
+    expect(contents[0].style.transform).not.toContain('96');
+  });
+
   it('no action: the text column takes the full width', () => {
     const { container } = render(<OrderRow label="أ" caption={['ب']} />);
     expect(container.querySelector('.mds-order-row-action')).toBeNull();

@@ -45,7 +45,20 @@ export function AskPanel({
   ...rest
 }: AskPanelProps) {
   const [text, setText] = useState(value ?? '');
+  const lastProp = useRef(value ?? '');
   const field = useRef<HTMLTextAreaElement>(null);
+
+  // Semi-controlled (§5.3 «الأسئلة الجاهزة تُكتب في الحقل»): the app writes
+  // a ready question by changing `value` — the field follows. Manual
+  // typing never fights it: the prop only wins when the app actually
+  // CHANGES it (an echoed onChange comes back as the last-seen prop).
+  useEffect(() => {
+    const v = value ?? '';
+    if (v !== lastProp.current) {
+      lastProp.current = v;
+      setText(v);
+    }
+  }, [value]);
 
   // The first open: the focus lands in the field (§7.1 item 4).
   useEffect(() => {
@@ -53,6 +66,7 @@ export function AskPanel({
   }, []);
 
   const set = (v: string) => {
+    lastProp.current = v;
     setText(v);
     onChange?.(v);
   };
@@ -61,6 +75,7 @@ export function AskPanel({
     if (!text.trim() || state === 'offline') return;
     onSend?.(text);
     setText('');
+    lastProp.current = '';
     onChange?.('');
   };
 
