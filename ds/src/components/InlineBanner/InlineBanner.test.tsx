@@ -1,5 +1,5 @@
-import { render, cleanup } from '@testing-library/react';
-import { describe, expect, it, afterEach } from 'vitest';
+import { render, cleanup, fireEvent } from '@testing-library/react';
+import { describe, expect, it, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ar } from '../../i18n/ar';
@@ -45,5 +45,109 @@ describe('InlineBanner (BRIEF 517, 658, 23.23, 1649)', () => {
   it('icon renders at 20 (23.23)', () => {
     const css = readFileSync(join(__dirname, 'InlineBanner.css'), 'utf8');
     expect(css).toContain('var(--mds-size-icon-20)');
+  });
+});
+
+describe('InlineBanner placement + actions (MANAGE §3.6 — PLAN-MANAGE MA3.6)', () => {
+  it('ق1: inline is NOT position: sticky — a surface in the page flow', () => {
+    const css = readFileSync(join(__dirname, 'InlineBanner.css'), 'utf8');
+    expect(css).toContain('.mds-inline-banner--inline');
+    expect(css).toMatch(/\.mds-inline-banner--inline\s*\{[^}]*position: static/s);
+    // the Surface anatomy: white surface + hairline surface-edge border
+    expect(css).toContain('border: var(--mds-border-hairline) solid var(--mds-color-surface-edge)');
+    expect(css).toContain('border-radius: var(--mds-radius-lg)');
+    expect(css).toContain('padding: var(--mds-layout-surface-padding-phone)');
+    // the inline text rides body (§3.6: «والنص body»)
+    expect(css).toContain('.mds-inline-banner--inline .mds-inline-banner-text');
+    expect(css).toContain('var(--mds-type-body-size)');
+  });
+
+  it('ق2: no more than two action buttons, however many pass', () => {
+    const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { container } = render(
+      <InlineBanner
+        tone="info"
+        label="نص"
+        placement="inline"
+        actions={[
+          { label: 'ابدأ' },
+          { label: 'لاحقاً' },
+          { label: 'ثالث' },
+        ]}
+      />,
+    );
+    const buttons = container.querySelectorAll('.mds-inline-banner-actions button');
+    expect(buttons.length).toBe(2);
+    expect(spy).toHaveBeenCalledTimes(1);
+    spy.mockRestore();
+  });
+
+  it('ق3: the first action is secondary sm, the second is ALWAYS text', () => {
+    const { container } = render(
+      <InlineBanner
+        tone="waiting"
+        label="نص"
+        placement="inline"
+        actions={[{ label: 'ابدأ المطابقة', onPress: () => {} }, { label: 'لاحقاً' }]}
+      />,
+    );
+    const buttons = container.querySelectorAll('.mds-inline-banner-actions button');
+    expect(buttons[0].className).toContain('mds-button--secondary');
+    expect(buttons[0].className).toContain('mds-button--sm');
+    expect(buttons[1].className).toContain('mds-button--text');
+    expect(buttons[1].className).not.toContain('mds-button--secondary');
+  });
+
+  it('the actions ride under the text, from the start, a row-gap below (ن-خ22)', () => {
+    const css = readFileSync(join(__dirname, 'InlineBanner.css'), 'utf8');
+    expect(css).toContain('.mds-inline-banner-actions');
+    expect(css).toContain('gap: var(--mds-layout-row-gap)');
+    expect(css).toContain('.mds-inline-banner-row');
+  });
+
+  it('the action press really fires', () => {
+    const onPress = vi.fn();
+    const { container } = render(
+      <InlineBanner tone="info" label="نص" actions={[{ label: 'ابدأ', onPress }]} />,
+    );
+    const button = container.querySelector('.mds-inline-banner-actions button') as HTMLElement;
+    fireEvent.pointerDown(button);
+    fireEvent.pointerUp(button);
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('the waiting tone: the Clock icon (the waiting tone own drawing) + the waiting pair', () => {
+    const { container } = render(<InlineBanner tone="waiting" label="نص" />);
+    expect(container.querySelector('.mds-inline-banner--waiting')).not.toBeNull();
+    expect(container.querySelector('svg')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'InlineBanner.css'), 'utf8');
+    expect(css).toContain('.mds-inline-banner--waiting');
+    expect(css).toContain('var(--mds-color-status-waiting-bg)');
+  });
+
+  it('the neutral tone carries NO icon (23.23 tone-neutral — the StatusBadge precedent)', () => {
+    const { container } = render(<InlineBanner tone="neutral" label="نص" />);
+    expect(container.querySelector('.mds-inline-banner--neutral')).not.toBeNull();
+    expect(container.querySelector('svg')).toBeNull();
+    expect(container.querySelector('.mds-inline-banner-text')?.textContent).toBe('نص');
+  });
+
+  it('the inline tone icon carries the tone on the white surface', () => {
+    const css = readFileSync(join(__dirname, 'InlineBanner.css'), 'utf8');
+    expect(css).toContain('.mds-inline-banner--inline.mds-inline-banner--info svg');
+    expect(css).toContain('var(--mds-color-status-info-fg)');
+    expect(css).toContain('.mds-inline-banner--inline.mds-inline-banner--waiting svg');
+    expect(css).toContain('var(--mds-color-status-waiting-fg)');
+  });
+
+  it('without the new options the DOM is exactly the pre-§3.6 shape', () => {
+    const { container } = render(<InlineBanner tone="offline" label="نص" />);
+    const banner = container.querySelector('.mds-inline-banner') as HTMLElement;
+    expect(banner.className).not.toContain('mds-inline-banner--inline');
+    expect(banner.className).not.toContain('mds-inline-banner--actions');
+    expect(banner.children.length).toBe(2); // icon + text, no row/actions wrappers
+    expect(banner.firstElementChild?.tagName).toBe('svg');
+    expect(InlineBannerStates).toContain('inline');
+    expect(InlineBannerStates).toContain('withActions');
   });
 });

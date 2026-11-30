@@ -2740,6 +2740,22 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.";
     };
+    readonly 'lab.orderRows': {
+        readonly kind: "badge";
+        readonly text: "صفوف الطلبات";
+    };
+    readonly 'lab.alertCards': {
+        readonly kind: "badge";
+        readonly text: "بطاقات مانج";
+    };
+    readonly 'r.prompt_prefix': {
+        readonly kind: "sentence";
+        readonly text: "رصيدك المسجَّل";
+    };
+    readonly 'r.prompt_suffix': {
+        readonly kind: "sentence";
+        readonly text: "هل يطابق الموجود فعلاً؟";
+    };
     readonly 'lab.fullSheetOverlay': {
         readonly kind: "badge";
         readonly text: "بملء الشاشة";

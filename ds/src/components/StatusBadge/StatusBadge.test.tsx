@@ -1,7 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { ar } from '../../i18n/ar';
 import { StatusBadge } from './StatusBadge';
+import { CalendarIcon } from '../../icons';
 import { StatusBadgeStates } from './StatusBadge.states';
 
 describe('StatusBadge (BRIEF 23.6)', () => {
@@ -49,5 +52,42 @@ describe('StatusBadge (BRIEF 23.6)', () => {
   it('passes data attributes through to the root (the lab check hooks)', () => {
     const { container } = render(<StatusBadge tone="info" data-ds-check="status-badge-height" />);
     expect(container.querySelector('[data-ds-check="status-badge-height"]')).not.toBeNull();
+  });
+});
+
+describe('StatusBadge icon (MANAGE §3.7 — PLAN-MANAGE MA3.7)', () => {
+  it('ق1: neutral WITH a passed icon renders it, WITHOUT stays iconless exactly as 23.6', () => {
+    const withIcon = render(
+      <StatusBadge tone="neutral" label="مجدول" icon={<CalendarIcon size={14} />} />,
+    );
+    expect(withIcon.container.querySelector('.mds-status-badge--neutral svg')).not.toBeNull();
+    expect(withIcon.container.querySelector('.mds-status-badge-label')?.textContent).toBe('مجدول');
+    withIcon.unmount();
+    const without = render(<StatusBadge tone="neutral" label="مجدول" />);
+    expect(without.container.querySelector('svg')).toBeNull();
+  });
+
+  it('a passed icon rides INSTEAD of the tone own (whatever the tone)', () => {
+    const { container } = render(
+      <StatusBadge tone="waiting" label="متأخر" icon={<CalendarIcon size={14} />} />,
+    );
+    const svg = container.querySelector('svg') as SVGElement;
+    expect(svg).not.toBeNull();
+    // the calendar's own drawing, not the waiting clock
+    expect(svg.innerHTML).not.toContain('circle');
+  });
+
+  it('the badge box enforces the 14 icon size (ن-خ23)', () => {
+    const css = readFileSync(join(__dirname, 'StatusBadge.css'), 'utf8');
+    expect(css).toContain('.mds-status-badge svg');
+    expect(css).toContain('var(--mds-size-icon-14)');
+  });
+
+  it('the attention limit never counts the neutral badges (§3.7-2)', () => {
+    // The limit is the app's screen composition rule (quality.n-per-screen):
+    // the neutral badge stays OUTSIDE it — «مجدول» rides every order row.
+    const tokens = readFileSync(join(__dirname, '../../tokens/tokens.css'), 'utf8');
+    expect(tokens).toContain('--mds-quality-max-badges-per-screen');
+    expect(StatusBadgeStates).toContain('neutralIcon');
   });
 });

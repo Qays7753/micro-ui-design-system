@@ -4,6 +4,9 @@
  *
  * The badge appears only when the state needs attention or differs from the
  * expected one (23.6) — the lab renders all five tones and the truncation.
+ * MANAGE §3.7: the neutral badge may carry a passed icon (ن-خ23) — «مجدول»
+ * rides a neutral calendar in every order row, outside the 6-badge
+ * attention limit (the limit never counts the neutral ones).
  */
-export declare const StatusBadgeStates: readonly ["neutral", "info", "done", "waiting", "problem", "longLabel"];
+export declare const StatusBadgeStates: readonly ["neutral", "info", "done", "waiting", "problem", "longLabel", "neutralIcon"];
 export type StatusBadgeStateId = (typeof StatusBadgeStates)[number];

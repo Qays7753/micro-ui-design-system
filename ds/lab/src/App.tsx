@@ -20,7 +20,7 @@
 import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, MoreIcon, NoteIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, MoreIcon, NoteIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
@@ -1211,6 +1211,26 @@ export function App() {
             <span className="lab-label">{t('state.longest')}</span>
             <StatusBadge tone="waiting" label={edgeCases.longestName} />
           </div>
+          {/* MA3.7 (MANAGE §3.7): the manage order rows — «مجدول» rides a
+              NEUTRAL calendar in EVERY row (outside the 6-badge attention
+              limit — the limit never counts the neutral ones) and «متأخر»
+              is the waiting clock: the pair distinguished by the grayscale
+              (the icon's shape), criterion 2's eye check. */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-order-badges">
+            <span className="lab-label">{t('lab.orderRows')}</span>
+            <div className="lab-badge-garden">
+              {['سلمى الحوراني', 'عمر الزعبي', 'خالد المصري'].map((name, i) => (
+                <span className="lab-badge-row" key={name}>
+                  <span className="lab-badge-name">{name}</span>
+                  {i === 1 ? (
+                    <StatusBadge tone="waiting" label={t('st.overdue')} />
+                  ) : (
+                    <StatusBadge tone="neutral" label={t('st.scheduled')} icon={<CalendarIcon size={14} />} />
+                  )}
+                </span>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* ---- EntityMark (BRIEF 23.5 + 23.24(4)) ---- */}
@@ -1660,13 +1680,21 @@ export function App() {
               >
                 <AmountField label={t('f.amount')} />
                 <TextField label={t('f.note')} />
-                <DateQuickChips
-                  label={t('field.saleDate')}
-                  items={quickDates}
-                  value={movementSheetDate}
-                  onChange={setMovementSheetDate}
-                />
-                <ActionBar label={t('a.save')} onPress={() => setFullSheetStageKey(k => k + 1)} leading />
+                {/* The stage's proof is the ANATOMY (the header, the
+                    fields directly on the surface, the reserved bar) —
+                    the DateQuickChips are NOT here: their «تاريخ آخر»
+                    chip opens an internal sheet INSIDE the stage that
+                    the scans' stage-excluded close flow never closes,
+                    and it covers the bar below (the narrow-row lesson:
+                    a stage specimen's presses must never wreck the
+                    specimens after it). The full form with the date
+                    chips rides in the REAL overlay above — its internal
+                    sheet is page-level and closes the user's way. */}
+                {/* The stage's save shows the toast (a synchronous
+                    remount of its own sheet races the ds-states :active
+                    probe — the REAL save-close behavior rides in the
+                    overlay specimen above). */}
+                <ActionBar label={t('a.save')} onPress={() => setToastText(t('toast.movementSaved'))} leading />
               </Sheet>
             </div>
           </div>
@@ -1770,6 +1798,48 @@ export function App() {
             <span className="lab-label">{t('button.reviewAndSave')}</span>
             <div className="lab-banner-stage">
               <InlineBanner tone="info" label={t('banner.backOnline')} trailing={<Button variant="secondary" size="sm" data-ds-exempt="" onClick={() => setToastText(t('toast.movementSaved'))}>{t('button.reviewAndSave')}</Button>} />
+            </div>
+          </div>
+          {/* MA3.6 (MANAGE §3.6): the manage alert cards — inline
+              placement, the app's own three in their order, with manage
+              words and data. The actions REALLY work (the toast is the
+              lab's own acknowledgment of the press). */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-alert-cards">
+            <span className="lab-label">{t('lab.alertCards')}</span>
+            <div className="lab-banner-stage">
+              {/* العودة بعد الانقطاع — info، و«ابدأ» */}
+              <InlineBanner
+                tone="info"
+                placement="inline"
+                label={t('r.absence_intro', { days: 3 })}
+                actions={[{ label: t('a.start'), onPress: () => setToastText(t('a.start')) }]}
+              />
+            </div>
+            <div className="lab-banner-stage">
+              {/* الرصيد السالب — waiting، و«ابدأ المطابقة» */}
+              <InlineBanner
+                tone="waiting"
+                placement="inline"
+                label={t('w.negative_box')}
+                actions={[{ label: t('a.start_recon'), onPress: () => setToastText(t('a.start_recon')) }]}
+              />
+            </div>
+            <div className="lab-banner-stage">
+              {/* تذكير المطابقة — neutral، والمبالغ داخله Money compact،
+                  وزرّاه «ابدأ المطابقة» ثم «لاحقاً» */}
+              <InlineBanner
+                tone="neutral"
+                placement="inline"
+                label={
+                  <>
+                    {t('r.prompt_prefix')} <Money value="1,250" /> ({t('f.cash')} <Money value="1,000" /> · {t('f.account')} <Money value="250" />). {t('r.prompt_suffix')}
+                  </>
+                }
+                actions={[
+                  { label: t('a.start_recon'), onPress: () => setToastText(t('a.start_recon')) },
+                  { label: t('a.later'), onPress: () => setToastText(t('a.later')) },
+                ]}
+              />
             </div>
           </div>
         </section>
