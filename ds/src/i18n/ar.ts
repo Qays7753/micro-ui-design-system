@@ -477,6 +477,7 @@ export const ar = {
   'lab.h.notificationCenter': { kind: 'title', text: 'ورقة الإشعارات' },
   'lab.notificationCenterHint': { kind: 'help', text: 'الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.' },
   // GuestShell (§1.24) — the lab garden.
+  'lab.sheetNarrow': { kind: 'badge', text: 'ورقة ضيقة' },
   'title.guestShell': { kind: 'title', text: 'هيكل الزائر' },
   'lab.h.guestShell': { kind: 'title', text: 'شاشة الزائر' },
   'lab.guestShellHint': { kind: 'help', text: 'شريط الزائر: الرمز وحده، وحد مع التمرير.' },

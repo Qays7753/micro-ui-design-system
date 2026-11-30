@@ -284,6 +284,14 @@
   max-width: none;
 }
 
+/* The NARROW sheet specimen (the Surface overflow fix proof): a 240px
+   stage — narrower than size.surface-min-width — so the Surface inside
+   the sheet's body proves it rests AT the container's width (m25's
+   live case; the old uncapped floor overflowed by 80px here). */
+.lab-sheet-stage--narrow {
+  max-width: 240px;
+}
+
 /* ---- ActionBar specimen stage (S7 unit 3): same mini-frame pattern as
    the sheet stage above — the FIXED bar (position: fixed, safe-area,
    layer.bars) would swallow every gate press below it on the long lab

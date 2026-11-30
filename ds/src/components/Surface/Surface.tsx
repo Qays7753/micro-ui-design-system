@@ -11,7 +11,10 @@
  * - Not interactive by itself; a pressable Surface is the app's choice and
  *   gets the 23.2 press (scale .98 + surface-pressed) through the CSS
  *   classes the lab applies. The base component stays a plain container.
- * - Min content width 320 (23.20: size.surface-min-width).
+ * - Min content width 320 CAPPED by the container (23.20:
+ *   size.surface-min-width through min(…, 100%)) — a surface inside a
+ *   narrow container (a 240–280px sheet body) rests at the container's
+ *   width instead of overflowing it (VISUAL-REVIEW-B items 1-2).
  */
 import type { SurfaceProps } from './Surface.types';
 import './Surface.css';
