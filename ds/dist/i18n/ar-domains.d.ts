@@ -1424,6 +1424,10 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "سطر التاريخ";
     };
+    readonly 'lab.h.lineItemRow': {
+        readonly kind: "title";
+        readonly text: "بند في النموذج";
+    };
     readonly 'manage.fCategory': {
         readonly kind: "help";
         readonly text: "التصنيف";
@@ -1511,6 +1515,10 @@ export declare const arDomains: {
     readonly 'manage.aEdit': {
         readonly kind: "button";
         readonly text: "تعديل";
+    };
+    readonly 'lineItem.quantity': {
+        readonly kind: "screen-reader";
+        readonly text: "الكمية";
     };
     readonly 'manage.errQty': {
         readonly kind: "error";

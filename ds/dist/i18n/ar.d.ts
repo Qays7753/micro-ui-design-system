@@ -1468,6 +1468,10 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.";
     };
+    readonly 'lab.sheetNarrow': {
+        readonly kind: "badge";
+        readonly text: "ورقة ضيقة";
+    };
     readonly 'title.guestShell': {
         readonly kind: "title";
         readonly text: "هيكل الزائر";
@@ -3878,6 +3882,10 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "سطر التاريخ";
     };
+    'lab.h.lineItemRow': {
+        readonly kind: "title";
+        readonly text: "بند في النموذج";
+    };
     'manage.fCategory': {
         readonly kind: "help";
         readonly text: "التصنيف";
@@ -3965,6 +3973,10 @@ export declare const ar: {
     'manage.aEdit': {
         readonly kind: "button";
         readonly text: "تعديل";
+    };
+    'lineItem.quantity': {
+        readonly kind: "screen-reader";
+        readonly text: "الكمية";
     };
     'manage.errQty': {
         readonly kind: "error";
@@ -5425,6 +5437,10 @@ export declare const ar: {
     'lab.notificationCenterHint': {
         readonly kind: "help";
         readonly text: "الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.";
+    };
+    'lab.sheetNarrow': {
+        readonly kind: "badge";
+        readonly text: "ورقة ضيقة";
     };
     'title.guestShell': {
         readonly kind: "title";

@@ -12,8 +12,8 @@ import { useState } from 'react';
 import {
   CatAdsIcon, CatEquipmentIcon, CatGasIcon, CatMaterialsIcon, CatOtherIcon,
   CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, ChoiceGrid,
-  DateLine, NameField, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon,
-  OpSaleIcon, QuickActions, t,
+  DateLine, LineItemRow, NameField, OpCollectPayIcon, OpExpenseIcon,
+  OpOwnerIcon, OpSaleIcon, QuickActions, Surface, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
 
@@ -124,11 +124,64 @@ function DateLineGarden() {
   );
 }
 
+function LineItemRowGarden() {
+  const [qty, setQty] = useState(1);
+  const [qty2, setQty2] = useState(2);
+  const [msg, setMsg] = useState('');
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <Surface>
+          <LineItemRow
+            label="فستان سهرة"
+            quantity={qty}
+            unit={t('manage.qtyUnitPiece')}
+            caption="25 د"
+            onQuantityChange={setQty}
+            onEdit={() => setMsg(t('manage.aEdit'))}
+          />
+          <LineItemRow
+            label="قماش ساتان"
+            quantity={qty2}
+            unit={t('manage.qtyUnitMeter')}
+            onQuantityChange={setQty2}
+            onEdit={() => setMsg(t('manage.aEdit'))}
+          />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
+        <Surface>
+          <LineItemRow
+            label="فستان سهرة"
+            quantity={2}
+            unit={t('manage.qtyUnitPiece')}
+            locked
+            onLockedPress={() => setMsg('E-LINES-LOCKED')}
+          />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
+        <Surface>
+          <LineItemRow
+            label="قماش ساتان"
+            quantity={0}
+            unit={t('manage.qtyUnitMeter')}
+            onQuantityChange={() => {}}
+            error={t('manage.errQty')}
+          />
+        </Surface>
+      </div>
+      {msg ? <div className="lab-row lab-row--full"><span className="lab-label">{msg}</span></div> : null}
+    </div>
+  );
+}
+
 export const mb5Sections: DomainSection[] = [
   { id: 'quick-actions', name: t('lab.h.quickActions'), content: <QuickActionsGarden /> },
   { id: 'choice-grid', name: t('lab.h.choiceGrid'), content: <ChoiceGridGarden /> },
   { id: 'name-field', name: t('lab.h.nameField'), content: <NameFieldGarden /> },
   { id: 'date-line', name: t('lab.h.dateLine'), content: <DateLineGarden /> },
+  { id: 'line-item-row', name: t('lab.h.lineItemRow'), content: <LineItemRowGarden /> },
   // MB5 units land here one per commit: date-line,
   // line-item-row, review-card (PLAN-MANAGE MB5 order).
 ];

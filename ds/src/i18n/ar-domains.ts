@@ -389,6 +389,7 @@ export const arDomains = {
   'lab.h.choiceGrid': { kind: 'title', text: 'شبكة التصنيف' },
   'lab.h.nameField': { kind: 'title', text: 'اسم بحفر اقتراحات' },
   'lab.h.dateLine': { kind: 'title', text: 'سطر التاريخ' },
+  'lab.h.lineItemRow': { kind: 'title', text: 'بند في النموذج' },
 
   'manage.fCategory': { kind: 'help', text: 'التصنيف' },
   'manage.catMaterials': { kind: 'help', text: 'مواد وتغليف' },
@@ -412,6 +413,8 @@ export const arDomains = {
   'manage.qtyUnitMeter': { kind: 'help', text: 'م' },
   'manage.qtyUnitKg': { kind: 'help', text: 'كغ' },
   'manage.aEdit': { kind: 'button', text: 'تعديل' },
+  'lineItem.quantity': { kind: 'screen-reader', text: 'الكمية' },
+
   'manage.errQty': { kind: 'error', text: 'الكمية غير صالحة.' },
   'manage.rCancelled': { kind: 'button', text: 'أُلغي' },
   'manage.rStillOpen': { kind: 'button', text: 'ما زال قائماً' },
