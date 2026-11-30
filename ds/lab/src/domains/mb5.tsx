@@ -12,7 +12,8 @@ import { useState } from 'react';
 import {
   CatAdsIcon, CatEquipmentIcon, CatGasIcon, CatMaterialsIcon, CatOtherIcon,
   CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, ChoiceGrid,
-  OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon, QuickActions, t,
+  NameField, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon,
+  QuickActions, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
 
@@ -74,9 +75,39 @@ function ChoiceGridGarden() {
   );
 }
 
+function NameFieldGarden() {
+  const [name, setName] = useState('');
+  const [picked, setPicked] = useState('');
+  // §2.3 item 10: the app's own data, in the app's order.
+  const suggestions = [
+    { value: 'سلمى الحوراني', caption: 'بقي 25.000 د' },
+    { value: 'سامر عودة', caption: 'بقي 4.500 د' },
+    { value: 'أحمد الخطيب' },
+    { value: 'سلمى وباء' },
+    { value: 'ورشة الياسمين', caption: 'مورد' },
+    { value: 'سلمانية للقماش' },
+    { value: 'أسماء للتجارة' },
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <NameField label={t('manage.fCustomer')} value={name} onChange={setName} suggestions={suggestions} onSelect={setPicked} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
+        <NameField label={t('manage.fSupplier')} value="" onChange={() => {}} suggestions={suggestions.slice(0, 2)} error={t('manage.errNameRequired')} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
+        <NameField label={t('manage.fName')} value="سلمى الحوراني" onChange={() => {}} suggestions={suggestions} disabled />
+      </div>
+      {picked ? <div className="lab-row lab-row--full"><span className="lab-label">{picked}</span></div> : null}
+    </div>
+  );
+}
+
 export const mb5Sections: DomainSection[] = [
   { id: 'quick-actions', name: t('lab.h.quickActions'), content: <QuickActionsGarden /> },
   { id: 'choice-grid', name: t('lab.h.choiceGrid'), content: <ChoiceGridGarden /> },
-  // MB5 units land here one per commit: name-field, date-line,
+  { id: 'name-field', name: t('lab.h.nameField'), content: <NameFieldGarden /> },
+  // MB5 units land here one per commit: date-line,
   // line-item-row, review-card (PLAN-MANAGE MB5 order).
 ];

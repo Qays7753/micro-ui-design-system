@@ -1416,6 +1416,10 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "شبكة التصنيف";
     };
+    readonly 'lab.h.nameField': {
+        readonly kind: "title";
+        readonly text: "اسم بحفر اقتراحات";
+    };
     readonly 'manage.fCategory': {
         readonly kind: "help";
         readonly text: "التصنيف";

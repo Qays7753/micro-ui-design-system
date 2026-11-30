@@ -87,3 +87,4 @@ export * from './domains';
 
 export * from './components/QuickActions';
 export * from './components/ChoiceGrid';
+export * from './components/NameField';

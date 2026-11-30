@@ -3870,6 +3870,10 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "شبكة التصنيف";
     };
+    'lab.h.nameField': {
+        readonly kind: "title";
+        readonly text: "اسم بحفر اقتراحات";
+    };
     'manage.fCategory': {
         readonly kind: "help";
         readonly text: "التصنيف";
