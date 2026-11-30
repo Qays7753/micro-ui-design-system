@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
-import { getMoneyTexts,} from '../../i18n/ar';
+import { getMoneyTexts } from '../../i18n/ar';
 import { Money } from './Money';
 import { MoneyStates } from './Money.states';
 
@@ -197,5 +197,85 @@ describe('Money.states (BRIEF 9.0)', () => {
     expect(MoneyStates).toContain('loading');
     expect(MoneyStates).toContain('disabled');
     expect(MoneyStates).toContain('longest');
+  });
+});
+
+describe('Money MANAGE options (MANAGE-COMPONENTS-SPECS §3.1, PLAN-MANAGE MA3)', () => {
+  afterEach(() => cleanup());
+
+  it('criterion 3: detailed renders 0 as «0.000 د» (ق3)', () => {
+    const { container } = render(<Money value="0" mode="detailed" />);
+    expect(container.querySelector('.mds-money-integer')?.textContent).toBe('0');
+    expect(container.querySelector('.mds-money-fraction')?.textContent).toBe('.000');
+    expect(container.querySelector('.mds-money-unit')?.textContent).toBe('د');
+  });
+
+  it('compact stays the brief behaviour: 0 carries no fraction', () => {
+    const { container } = render(<Money value="0" />);
+    expect(container.querySelector('.mds-money-fraction')).toBeNull();
+    const { container: c2 } = render(<Money value="12.35" mode="compact" />);
+    expect(c2.querySelector('.mds-money-fraction')?.textContent).toBe('.350');
+  });
+
+  it('direction: in renders + in the money-in class, out renders − plain (د4)', () => {
+    const { container: cIn } = render(<Money value="35" direction="in" />);
+    expect(cIn.querySelector('.mds-money-integer')?.textContent).toBe('+35');
+    expect(cIn.querySelector('.mds-money--in')).not.toBeNull();
+    const { container: cOut } = render(<Money value="35" direction="out" />);
+    expect(cOut.querySelector('.mds-money-integer')?.textContent).toBe('−35');
+    expect(cOut.querySelector('.mds-money--in')).toBeNull();
+    // The screen reader says داخل/خارج (§3.1-3).
+    expect(cIn.querySelector('.mds-visually-hidden')?.textContent).toContain('داخل');
+    expect(cOut.querySelector('.mds-visually-hidden')?.textContent).toContain('خارج');
+  });
+
+  it('a negative value with a direction renders WITHOUT it (the ≥0 constraint)', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { container } = render(<Money value="-35" direction="in" />);
+    expect(container.querySelector('.mds-money-integer')?.textContent).toBe('−35');
+    expect(container.querySelector('.mds-money--in')).toBeNull();
+    expect(warn).toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  it('muted keeps the sign, rests the color (ن-خ14)', () => {
+    const { container } = render(<Money value="35" direction="in" muted />);
+    expect(container.querySelector('.mds-money-integer')?.textContent).toBe('+35');
+    expect(container.querySelector('.mds-money--muted')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
+    expect(css).toContain('.mds-money--muted {\n  color: var(--mds-color-text-secondary)');
+  });
+
+  it('criterion 1: the priority table — hidden > unknown > missing > value', () => {
+    // unknown beats missing: value={null} unknown renders the sentence.
+    const { container: cUnknown } = render(<Money value={null} unknown />);
+    expect(cUnknown.querySelector('.mds-money-unknown-text')?.textContent).toBe('غير معروف حتى المطابقة');
+    expect(cUnknown.querySelector('.mds-money-missing')).toBeNull();
+    // a value with unknown renders the sentence, not the number.
+    const { container: cValue } = render(<Money value="45" unknown />);
+    expect(cValue.querySelector('.mds-money-unknown-text')).not.toBeNull();
+    expect(cValue.querySelector('.mds-money-value')).toBeNull();
+    // hidden beats unknown: under the hidden context the bullets own the slot.
+    const { container: cHidden } = render(
+      <AmountVisibilityProvider hidden>
+        <Money value="45" unknown />
+      </AmountVisibilityProvider>,
+    );
+    expect(cHidden.querySelector('.mds-money-unknown-text')).toBeNull();
+    expect(cHidden.textContent).toContain('••••');
+    // plain missing stays «—».
+    const { container: cMissing } = render(<Money value={null} />);
+    expect(cMissing.querySelector('.mds-money-missing')).not.toBeNull();
+  });
+
+  it('criterion 2: the in-green never rides the hero (ق2) — scoped away in CSS', () => {
+    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
+    expect(css).toContain('.mds-hero-surface .mds-money--in {');
+    expect(css).toContain('color: inherit');
+    expect(css).toContain('.mds-hero-surface .mds-money-unknown-text {');
+    expect(css).toContain('var(--mds-color-on-anchor-secondary)');
+    // The token itself exists (ن-ر6 = status-done-fg).
+    const tokens = readFileSync(join(__dirname, '../../tokens/tokens.css'), 'utf8');
+    expect(tokens).toContain('--mds-role-money-in: var(--mds-color-status-done-fg)');
   });
 });

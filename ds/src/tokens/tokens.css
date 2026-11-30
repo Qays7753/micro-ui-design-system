@@ -71,6 +71,7 @@
   --mds-role-voice-wave: var(--mds-color-brand-signal);
   --mds-role-placeholder: var(--mds-color-text-secondary);
   --mds-role-theme-color: var(--mds-color-canvas);
+  --mds-role-money-in: var(--mds-color-status-done-fg);
 
   /* Font stacks and font rules (BRIEF 5.3). */
   --mds-font-display: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;

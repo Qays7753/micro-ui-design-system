@@ -487,6 +487,11 @@ export const ar = {
   'l.age_month2': { kind: 'help', text: 'منذ شهرين' },
   'l.age_months': { kind: 'help', text: 'منذ {n} أشهر' },
   'l.age_months_many': { kind: 'help', text: 'منذ {n} شهراً' },
+  // MA3 lab labels (the manage options' garden).
+  'lab.modeDetailed': { kind: 'badge', text: 'تفصيلي' },
+  'lab.modeCompact': { kind: 'badge', text: 'مختصر' },
+  'lab.muted': { kind: 'badge', text: 'مكتوم' },
+  'lab.balance': { kind: 'badge', text: 'الرصيد' },
   // MANAGE (PLAN-MANAGE MA2): the full text catalog — every key of
   // MANAGE-TEXT-REFERENCE (§1-5) plus the spec §5 new keys, verbatim,
   // through the ONE mechanism (rule 3: this dictionary + t() +
@@ -1149,6 +1154,8 @@ export function getMoneyTexts(): MoneyAriaTexts {
     againstYou: t('money.againstYou'),
     hidden: t('money.ariaHidden'),
     missing: t('money.ariaMissing'),
+    inWord: t('sr.in'),
+    outWord: t('sr.out'),
     hiddenGlyph: t('money.hiddenGlyph'),
     missingGlyph: t('money.missing'),
   };

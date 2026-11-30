@@ -73,7 +73,8 @@ export const tokens = {
     "hero-sparkline": "brand-signal",
     "voice-wave": "brand-signal",
     "placeholder": "text-secondary",
-    "theme-color": "canvas"
+    "theme-color": "canvas",
+    "money-in": "status-done-fg"
   },
   "font": {
     "display": "'Rubik', 'IBM Plex Sans Arabic', sans-serif",

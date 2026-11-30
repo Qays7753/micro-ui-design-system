@@ -153,7 +153,9 @@
     "time",
     "types",
     "linkable",
-    "unread"
+    "unread",
+    "muted",
+    "unknown"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -375,6 +377,8 @@
     "time": "ActivityLog's event time («10:42 ص» — an item data field)",
     "types": "LinkedObjects' allowed-kind segments for the link sheet (ADDENDUM §3.6-2: كما يمررها التطبيق)",
     "linkable": "LinkedObjects' candidate objects for the link sheet (the app passes them — nothing lives in the library)",
-    "unread": "NotificationCenter's unread flag (BATCH2-SPECS §1.23: the dot at the row's end and the body-strong title; a read row carries neither) — an item data field like text/time"
+    "unread": "NotificationCenter's unread flag (BATCH2-SPECS §1.23: the dot at the row's end and the body-strong title; a read row carries neither) — an item data field like text/time",
+    "muted": "Money's muted option (MANAGE §3.1 ن-خ14: text-secondary whatever the direction, the sign stays)",
+    "unknown": "Money's unknown-balance option (MANAGE §3.1 ن-خ15, ب2: «غير معروف حتى المطابقة» in place of the number)"
   }
 }

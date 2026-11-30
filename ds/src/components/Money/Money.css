@@ -28,8 +28,42 @@
   font-weight: var(--mds-type-number-lg-weight);
 }
 
-.mds-money--disabled {
+.mds-money.mds-money--disabled {
   color: var(--mds-color-disabled-fg);
+}
+
+/* MANAGE §3.1 (PLAN-MANAGE MA3) — the money direction's colors (د4):
+   in rides role.money-in (ن-ر6 = status-done-fg, 6.57:1 on surface);
+   out keeps text-primary (an outgoing amount is never red). */
+.mds-money.mds-money--in {
+  color: var(--mds-role-money-in);
+}
+
+/* §3.1 ن-خ14: muted rests the color at text-secondary whatever the
+   direction — the sign itself stays. */
+.mds-money.mds-money--muted {
+  color: var(--mds-color-text-secondary);
+}
+
+/* §3.1 ق2: the green never reads on the hero's brand-anchor — inside
+   HeroSurface the in-direction's color yields to the context's own. */
+.mds-hero-surface .mds-money--in {
+  color: inherit;
+}
+
+/* §3.1 ن-خ15 (ب2): the unknown-balance sentence rides in place of the
+   number and unit — text-secondary, its context's own type capped at
+   title-card (the hero's display-hero would dwarf a sentence). */
+.mds-money-unknown-text {
+  color: var(--mds-color-text-secondary);
+  font-size: min(1em, var(--mds-type-title-card-size));
+}
+
+/* §3.1: inside HeroSurface the unknown sentence takes the hero's own
+   secondary color (on-anchor-secondary) — white-ish, readable on the
+   anchor. */
+.mds-hero-surface .mds-money-unknown-text {
+  color: var(--mds-color-on-anchor-secondary);
 }
 
 /* The visual part swaps shown/hidden with the quick cross-fade (BRIEF 23.22);

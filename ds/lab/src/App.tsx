@@ -1084,6 +1084,27 @@ export function App() {
             <Money value={amounts[2]} debt="forYou" data-ds-check="money-md" />
             <Money value={amounts[2]} debt="againstYou" />
           </div>
+          {/* MA3 (§3.1) — the manage options: the two modes (ب1), the
+              direction with its colors (د4: in green, out plain), muted,
+              and the unknown balance (ب2). Manage's own data. */}
+          <div className="lab-row">
+            <span className="lab-label">{t('lab.modeDetailed')}</span>
+            <Money value="1250" mode="detailed" data-ds-check="money-detailed" />
+            <span className="lab-label">{t('lab.modeCompact')}</span>
+            <Money value="1250" mode="compact" data-ds-check="money-compact" />
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('op.collect')}</span>
+            <Money value="350" direction="in" data-ds-check="money-in" />
+            <span className="lab-label">{t('op.pay')}</span>
+            <Money value="120" direction="out" data-ds-check="money-out" />
+            <span className="lab-label">{t('lab.muted')}</span>
+            <Money value="350" direction="in" muted />
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('lab.balance')}</span>
+            <Money value={null} unknown data-ds-check="money-unknown" />
+          </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.hidden')}</span>
             <AmountVisibilityProvider hidden>
