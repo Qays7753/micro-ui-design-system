@@ -155,15 +155,21 @@ function StatementGarden() {
 }
 
 function ManageOptionsGarden() {
-  // WeekStrip's manage header (3.9): the app's own handlers.
+  // WeekStrip's manage header (3.9): the app's own handlers. Real day
+  // state (ds-lab-live round 2): the specimen was mounted with a frozen
+  // value and NO onChange, so every cell press was a deliberate no-op
+  // and the gate read all seven cells inert — the day now rides real
+  // state like every other specimen (lab-live: no inert presses).
   const [jumped, setJumped] = useState<string | null>(null);
+  const [day, setDay] = useState('2026-11-27');
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">WeekStrip · header</span>
         <WeekStrip
           className="mds-week-strip--contained"
           items={DAYS}
-          value="2026-11-27"
+          value={day}
+          onChange={setDay}
           header={{
             monthLabel: '11/2026',
             monthSr: 'تشرين الثاني 2026',
