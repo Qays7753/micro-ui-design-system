@@ -472,6 +472,20 @@ export const ar = {
   'title.lockedDetails': { kind: 'title', text: 'التفاصيل المقفلة' },
   'lab.h.lockedDetails': { kind: 'title', text: 'محتوى الزائر المقفل' },
   'lab.lockedDetailsHint': { kind: 'help', text: 'أشكال ثابتة وجملة وزر دخول، أو سطر وأيقونة.' },
+  // MANAGE (PLAN-MANAGE MA1): R-19's age words (§1.1 — formatManageAge
+  // returns the key, t() renders it; texts verbatim from
+  // MANAGE-TEXT-REFERENCE C-11).
+  'a.today': { kind: 'title', text: 'اليوم' },
+  'l.age_day1': { kind: 'help', text: 'منذ يوم' },
+  'l.age_day2': { kind: 'help', text: 'منذ يومين' },
+  'l.age_days': { kind: 'help', text: 'منذ {n} أيام' },
+  'l.age_days_many': { kind: 'help', text: 'منذ {n} يوماً' },
+  'l.age_week2': { kind: 'help', text: 'منذ أسبوعين' },
+  'l.age_weeks': { kind: 'help', text: 'منذ {n} أسابيع' },
+  'l.age_month1': { kind: 'help', text: 'منذ شهر' },
+  'l.age_month2': { kind: 'help', text: 'منذ شهرين' },
+  'l.age_months': { kind: 'help', text: 'منذ {n} أشهر' },
+  'l.age_months_many': { kind: 'help', text: 'منذ {n} شهراً' },
   // NotificationCenter (§1.23) — the lab garden.
   'title.notificationCenter': { kind: 'title', text: 'مركز الإشعارات' },
   'lab.h.notificationCenter': { kind: 'title', text: 'ورقة الإشعارات' },
