@@ -68,6 +68,13 @@ class Audit:
             )
             dbg = self.page.evaluate(dbg_js)
             print(f"!! tap[{label}] failed - {json.dumps(dbg, ensure_ascii=False)}")
+            # صفوف الجارية داخل حركات قلب/دخول لا تستقر للتمرير — لمسة
+            # الإحداثيات الحقيقية مباشرة (نفس ما يفعل الإصبع).
+            box = el.bounding_box(timeout=4000)
+            if box:
+                self.page.touchscreen.tap(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+                time.sleep(0.3)
+                return
             raise
         try:
             el.wait_for(state="visible", timeout=8000)
@@ -457,11 +464,9 @@ def main():
             rows_q = a.count(".sim-later-inline[data-sim-later]")
             a.record("الحركات", "البحث «دفعة»", f"الصفوف بعد البحث {rows_q}", rows_q > 0)
             a.fill('input[type="search"]', "")
-            chip = page.locator('.mds-filter-chips button:has-text("داخل"), button:has-text("داخل")').first
-            chip.tap()
-            time.sleep(0.3)
+            a.tap('.mds-filter-chips button:has-text("داخل"), button:has-text("داخل")', "رقاقة «داخل»")
             a.record("الحركات", "فلتر «داخل»", f"الشاشة حية ({a.body()})", a.body() == "movements")
-            chip.tap()  # off again
+            a.tap('.mds-filter-chips button:has-text("داخل"), button:has-text("داخل")', "رقاقة «داخل» (إيقاف)")
             a.tap('[aria-label="رجوع إلى المالية"]', "رجوع")
 
             # الطلبات.
@@ -477,8 +482,7 @@ def main():
             a.tap('button:has-text("السجل")', "شريحة فلتر «السجل»")
             a.record("الطلبات", "شريحة «السجل»", f"سطر السجل ظهر ({a.has('«السجل»: ط')})", a.has("«السجل»: ط"))
             a.tap('button:has-text("الكل")', "شريحة «الكل»")
-            row = page.locator(".sim-rows .mds-object-row").first
-            row.tap()
+            a.tap(".sim-rows .mds-object-row >> nth=0", "صف طلب «الجارية»")
             s = a.wait_sheet()
             a.record("الطلبات", "صف طلب «الجارية»", f"ورقة الكائن «{s['label'] if s else '—'}»", s and "طلب" in (s["label"] or ""))
             a.close_by_scrim("إغلاق ورقة الطلب")
