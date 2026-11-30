@@ -390,6 +390,7 @@ export const arDomains = {
   'lab.h.nameField': { kind: 'title', text: 'اسم بحفر اقتراحات' },
   'lab.h.dateLine': { kind: 'title', text: 'سطر التاريخ' },
   'lab.h.lineItemRow': { kind: 'title', text: 'بند في النموذج' },
+  'lab.h.reviewCard': { kind: 'title', text: 'بطاقة مراجعة' },
 
   'manage.fCategory': { kind: 'help', text: 'التصنيف' },
   'manage.catMaterials': { kind: 'help', text: 'مواد وتغليف' },
@@ -418,8 +419,7 @@ export const arDomains = {
   'manage.errQty': { kind: 'error', text: 'الكمية غير صالحة.' },
   'manage.rCancelled': { kind: 'button', text: 'أُلغي' },
   'manage.rStillOpen': { kind: 'button', text: 'ما زال قائماً' },
-  'manage.rSettled': { kind: 'help', text: 'ما زال قائماً' },
-  'manage.savedResult': { kind: 'help', text: 'ما زال قائماً' },
+  'manage.rSettled': { kind: 'button', text: 'سُدّد' },
   'manage.sending': { kind: 'help', text: 'جارٍ الحفظ…' },
   'manage.failedSave': { kind: 'error', text: 'تعذّر الحفظ. حاول مرة أخرى.' },
 } as const;

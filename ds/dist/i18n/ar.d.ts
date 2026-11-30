@@ -3886,6 +3886,10 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "بند في النموذج";
     };
+    'lab.h.reviewCard': {
+        readonly kind: "title";
+        readonly text: "بطاقة مراجعة";
+    };
     'manage.fCategory': {
         readonly kind: "help";
         readonly text: "التصنيف";
@@ -3991,12 +3995,8 @@ export declare const ar: {
         readonly text: "ما زال قائماً";
     };
     'manage.rSettled': {
-        readonly kind: "help";
-        readonly text: "ما زال قائماً";
-    };
-    'manage.savedResult': {
-        readonly kind: "help";
-        readonly text: "ما زال قائماً";
+        readonly kind: "button";
+        readonly text: "سُدّد";
     };
     'manage.sending': {
         readonly kind: "help";

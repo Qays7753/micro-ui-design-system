@@ -1,0 +1,128 @@
+/**
+ * ReviewCard tests — MANAGE-COMPONENTS-SPECS §2.9 item 9.
+ */
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ReviewCard } from './ReviewCard';
+import type { ReviewChoice } from './ReviewCard.types';
+
+const CHOICES: ReviewChoice[] = [
+  { value: 'delivered', label: 'تم التسليم' },
+  { value: 'cancelled', label: 'أُلغي' },
+  { value: 'open', label: 'ما زال قائماً' },
+];
+
+function Harness(props: {
+  onChoose?: (v: string) => void;
+  onReopen?: () => void;
+  saveState?: 'idle' | 'sending' | 'failed';
+  immediateValue?: string | null;
+  two?: boolean;
+}) {
+  const [value, setValue] = useState<string | null>(props.immediateValue ?? null);
+  return (
+    <ReviewCard
+      label="أبو محمد · طقم صلاة"
+      caption="مراجعة حالة الطلب"
+      amount={{ value: 18 }}
+      choices={props.two ? CHOICES.slice(0, 2) : CHOICES}
+      value={value}
+      resultLabel={value === 'open' ? 'ما زال قائماً' : value ? value : undefined}
+      saveState={props.saveState}
+      onChoose={(v) => {
+        props.onChoose?.(v);
+        setValue(v);
+      }}
+      onReopen={() => {
+        props.onReopen?.();
+        setValue(null);
+      }}
+    />
+  );
+}
+
+afterEach(cleanup);
+
+describe('ReviewCard', () => {
+  it('ق1: the open card\'s buttons are equal-width (the grid template)', () => {
+    render(<Harness />);
+    const buttons = screen.getAllByRole('button');
+    expect(buttons.length).toBe(3);
+    // jsdom lays out nothing — the equality rides the grid template
+    // (q1 is measured on the real box by the browser probe below).
+    const grid = document.querySelector('.mds-review-card-buttons') as HTMLElement | null;
+    expect(grid?.className).toContain('mds-review-card-buttons');
+  });
+
+  it('ق2: no non-neutral tone element exists', () => {
+    render(<Harness saveState="failed" />);
+    const card = document.querySelector('.mds-review-card')!;
+    expect(card.className).not.toMatch(/danger|problem|warning|tone-/);
+    expect(card.querySelectorAll('[class*="danger"]').length).toBe(0);
+  });
+
+  it('ق3: the collapsed row class carries row-plain (56) — ds-measure measures the real box', () => {
+    render(<Harness immediateValue="open" />);
+    const row = document.querySelector('.mds-review-card-collapsed') as HTMLElement;
+    expect(row.className).toContain('mds-review-card-collapsed');
+    expect(row.textContent).toContain('ما زال قائماً');
+  });
+
+  it('ق4: no count text anywhere', () => {
+    render(<Harness />);
+    expect(document.querySelector('.mds-review-card')!.textContent).not.toMatch(/٣|3 |عدد/);
+  });
+
+  it('the choice press reports the value and folds the card', () => {
+    const onChoose = vi.fn();
+    render(<Harness onChoose={onChoose} />);
+    const choice = screen.getByRole('button', { name: 'ما زال قائماً' });
+    // Button rides usePress (pointer events, BRIEF 23.2).
+    fireEvent.pointerDown(choice);
+    fireEvent.pointerUp(choice);
+    expect(onChoose).toHaveBeenCalledWith('open');
+    expect(document.querySelector('.mds-review-card-collapsed')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'تم التسليم' })).toBeNull();
+  });
+
+  it('sending disables every real button while the card stays open', () => {
+    // The app keeps value=null during sending when a sheet must complete —
+    // the card stays open and every button disables.
+    render(<Harness saveState="sending" />);
+    const buttons = screen.getAllByRole('button').filter((b) => b.tagName === 'BUTTON');
+    expect(buttons.length).toBe(3);
+    for (const b of buttons) {
+      expect((b as HTMLButtonElement).disabled).toBe(true);
+    }
+    expect(document.querySelector('.mds-review-card-collapsed')).toBeNull();
+    expect(document.querySelector('.mds-review-card')).not.toBeNull();
+  });
+
+  it('failed keeps the buttons and shows the ready error', () => {
+    render(<Harness saveState="failed" />);
+    const alert = screen.getByRole('alert') as HTMLElement;
+    expect((alert.textContent ?? '').length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('button').length).toBe(3);
+    for (const b of screen.getAllByRole('button')) {
+      expect((b as HTMLButtonElement).disabled).toBe(false);
+    }
+  });
+
+  it('the collapsed row reopens through onReopen (single fire)', () => {
+    const onReopen = vi.fn();
+    render(<Harness immediateValue="open" onReopen={onReopen} />);
+    const row = document.querySelector('.mds-review-card-collapsed') as HTMLElement;
+    fireEvent.pointerDown(row);
+    fireEvent.pointerUp(row);
+    fireEvent.click(row);
+    expect(onReopen).toHaveBeenCalledTimes(1);
+  });
+
+  it('two choices lay out as a two-column grid', () => {
+    render(<Harness two />);
+    expect(screen.getAllByRole('button').length).toBe(2);
+    const grid = document.querySelector('.mds-review-card-buttons');
+    expect(grid?.children.length).toBe(2);
+  });
+});

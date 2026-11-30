@@ -13,7 +13,7 @@ import {
   CatAdsIcon, CatEquipmentIcon, CatGasIcon, CatMaterialsIcon, CatOtherIcon,
   CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, ChoiceGrid,
   DateLine, LineItemRow, NameField, OpCollectPayIcon, OpExpenseIcon,
-  OpOwnerIcon, OpSaleIcon, QuickActions, Surface, t,
+  OpOwnerIcon, OpSaleIcon, QuickActions, ReviewCard, Surface, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
 
@@ -176,12 +176,80 @@ function LineItemRowGarden() {
   );
 }
 
+function ReviewCardGarden() {
+  const [value, setValue] = useState<string | null>(null);
+  const [saveState, setSaveState] = useState<'idle' | 'sending' | 'failed'>('idle');
+  const choices = [
+    { value: 'delivered', label: t('manage.aDeliver') },
+    { value: 'cancelled', label: t('manage.rCancelled') },
+    { value: 'open', label: t('manage.rStillOpen') },
+  ];
+  const settleChoices = [
+    { value: 'settled', label: t('manage.rSettled') },
+    { value: 'open', label: t('manage.rStillOpen') },
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <ReviewCard
+          label="أبو محمد · طقم صلاة"
+          caption="مراجعة حالة الطلب"
+          amount={{ value: 18 }}
+          choices={choices}
+          value={value}
+          resultLabel={value === 'open' ? t('manage.rStillOpen') : value === 'delivered' ? t('manage.aDeliver') : value === 'cancelled' ? t('manage.rCancelled') : undefined}
+          saveState={saveState}
+          onChoose={(v) => {
+            setValue(v);
+            setSaveState('sending');
+            setTimeout(() => setSaveState('idle'), 1200);
+          }}
+          onReopen={() => { setValue(null); setSaveState('idle'); }}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
+        <ReviewCard
+          label="أبو محمد · طقم صلاة"
+          caption="مراجعة حالة الطلب"
+          amount={{ value: 18 }}
+          choices={choices.slice(0, 2)}
+          value={null}
+          saveState="failed"
+          onChoose={() => {}}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
+        <ReviewCard
+          label="سلمى الحوراني · فستان سهرة"
+          caption="مراجعة مستحق"
+          choices={settleChoices}
+          value="settled"
+          resultLabel={t('manage.rSettled')}
+          onChoose={() => {}}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('manage.sending')}</span>
+        <ReviewCard
+          label="سامر عودة · قماش قطن"
+          caption="مراجعة حالة الطلب"
+          amount={{ value: 12 }}
+          choices={choices}
+          value={null}
+          saveState="sending"
+          onChoose={() => {}}
+        />
+      </div>
+    </div>
+  );
+}
+
 export const mb5Sections: DomainSection[] = [
   { id: 'quick-actions', name: t('lab.h.quickActions'), content: <QuickActionsGarden /> },
   { id: 'choice-grid', name: t('lab.h.choiceGrid'), content: <ChoiceGridGarden /> },
   { id: 'name-field', name: t('lab.h.nameField'), content: <NameFieldGarden /> },
   { id: 'date-line', name: t('lab.h.dateLine'), content: <DateLineGarden /> },
   { id: 'line-item-row', name: t('lab.h.lineItemRow'), content: <LineItemRowGarden /> },
+  { id: 'review-card', name: t('lab.h.reviewCard'), content: <ReviewCardGarden /> },
   // MB5 units land here one per commit: date-line,
   // line-item-row, review-card (PLAN-MANAGE MB5 order).
 ];
