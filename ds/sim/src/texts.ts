@@ -59,6 +59,19 @@ export const SHEETS = {
  * MC3 — الأزرار السريعة الأربعة (C-07) بنفس الترتيب دائمًا، وتسمياتها
  * القصيرة في الصف وكلماتها الكاملة في ورقة «عملية جديدة» (أ7/د1).
  */
+/** تصنيفات المصروف (§10.2) بكلماتها — صندوق مغلق بلا «توصيل طلب». */
+export const EXPENSE_CATEGORIES = [
+  { value: 'materials_packaging', label: 'مواد وتغليف' },
+  { value: 'utilities', label: 'كهرباء ومياه' },
+  { value: 'gas', label: 'غاز' },
+  { value: 'rent', label: 'إيجار' },
+  { value: 'transport', label: 'تنقّل' },
+  { value: 'ads', label: 'إعلانات' },
+  { value: 'tools', label: 'أدوات' },
+  { value: 'equipment', label: 'معدات' },
+  { value: 'other', label: 'أخرى' },
+];
+
 export const QUICK_ACTIONS = [
   { value: 'sale', label: 'بيع أو طلب', fullLabel: 'بيع أو طلب', op: 'sale', type: 'in' },
   { value: 'collect_pay', label: 'تحصيل أو سداد', fullLabel: 'تحصيل أو سداد', op: 'collect', type: 'in' },

@@ -85,6 +85,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
         // الميكانيكي (تحويل / داخل ← بيع أو طلب / خارج ← مصروف أو شراء)،
         // وتعيد ورقة MC3 بناء الاختيار بمفاتيح مانج.
         op: input.op ?? (input.type === 'transfer' ? 'transfer' : input.type === 'in' ? 'sale' : 'expense'),
+        category: input.type === 'out' ? input.category : undefined,
         fund: input.type === 'transfer' ? undefined : input.fund,
         from: input.type === 'transfer' ? input.from : undefined,
         to: input.type === 'transfer' ? input.to : undefined,
@@ -144,6 +145,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
         dueDate: input.dueDate,
         time: input.time,
         durationMinutes: input.durationMinutes,
+        ...(input.lines?.length ? { lines: input.lines } : {}),
         status: 'scheduled', // أ2: بداية الطلب «مجدول» دائمًا — الناقص بعلم missing
         ...(missing.length > 0 ? { missing } : {}),
       };

@@ -27,11 +27,14 @@ import {
   Button,
   DraftIcon,
   EmptyState,
-  DateQuickChips,
+  ChoiceGrid,
+  DateLine,
   EntityMark,
   FundPicker,
+  LineItemRow,
   Money,
   MovementTypeControl,
+  NameField,
   PartyPicker,
   NotificationCenter,
   ObjectRow,
@@ -42,6 +45,7 @@ import {
   OpSaleIcon,
   QuickActions,
   ReportSheet,
+  ReviewCard,
   StatusBadge,
   SaveState,
   SelectedIcon,
@@ -58,7 +62,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, OTHER_PARTIES, PROJECTS, SIM_TODAY, fundBalance, orderStatusOf } from '../data';
 import type { Movement } from '../data/types';
-import { QUICK_ACTIONS, SCREEN_NAMES } from '../texts';
+import { EXPENSE_CATEGORIES, QUICK_ACTIONS, SCREEN_NAMES } from '../texts';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../state/types';
 import { LaterMark, moneyText, needsCard, todayNeedsYouList, whenLine, LaterComp } from './parts';
@@ -975,6 +979,7 @@ export function ReportSheetShell({ listing, onDismiss }: { listing: Listing; onD
 /** The listing form (م1 §5.6's ListingEditor) — built fields real. */
 export function NewListingSheet({ onDismiss }: { onDismiss: () => void }) {
   const dispatch = useSimDispatch();
+  const state = useSim();
   const [form, setForm] = useState<{
     title: string;
     unit: string;
@@ -995,10 +1000,15 @@ export function NewListingSheet({ onDismiss }: { onDismiss: () => void }) {
           <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PhotoUploader" /></span>
           <span className="sim-later__note">الصور — بلا صورة: خطأ الإرسال</span>
         </div>
-        <TextField
+        {/* NameField الحقيقي (مانج 2.3): أي نص يُقبل (ق4) ومقترحات
+            المورد من عروضه نفسها. */}
+        <NameField
           label="اسم العرض"
           value={form.title}
           onChange={(title) => setForm((f) => ({ ...f, title }))}
+          suggestions={state.listings
+            .filter((l) => l.supplier === 'مخبز الأصيل للجملة')
+            .map((l) => ({ value: l.title }))}
         />
         <TextField
           label="العبوة"
@@ -1083,19 +1093,33 @@ export function NewListingSheet({ onDismiss }: { onDismiss: () => void }) {
   );
 }
 
-/** ISO 'YYYY-MM-DD' → 'DD/MM/YYYY' (رقاقات التاريخ تتعامل به). */
-function dmyOf(iso: string): string {
-  return `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
-}
-
 /** MC3 — ورقة «عملية جديدة» (4.2): قائمة مفاتيح العمليات الأربعة نفسها
  *  وترتيبها في الصف (C-07)؛ الضغط على عنصر يفتح ورقة الحركة بالمفتاح
  *  المعروض — بلا ورقة ثانية في DOM (ق1)، وإغلاق النموذج يعود إلى القسم. */
 export function NewOperationSheet({ onDismiss }: { onDismiss: () => void }) {
   const dispatch = useSimDispatch();
+  const state = useSim();
+  // المرتجع بعد المقاطعة (P-12): مسودة حركة لم تُحفظ — ReviewCard
+  //  المطوية بنتيجتها، وفتحها يعيد ورقة المسودة (حفظها أو تجاهلها).
+  const draft = state.movements.find((m) => !m.saved);
   return (
     <Sheet label="عملية جديدة" onDismiss={onDismiss}>
       <SheetBody>
+        {draft ? (
+          <ReviewCard
+            label={`مسودة ${draft.type === 'in' ? 'داخل' : draft.type === 'out' ? 'خارج' : 'تحويل'} · ${draft.note || 'بلا وصف'}`}
+            caption="حركة لم تُحفظ — لا تدخل في أي رصيد"
+            amount={{ value: draft.amount / 1000 }}
+            choices={[
+              { value: 'open', label: 'أكمل المسودة' },
+              { value: 'discard', label: 'تجاهل المسودة' },
+            ]}
+            onChoose={(v) => {
+              if (v === 'open') dispatch({ type: 'ui/openSheet', id: `object:${draft.id}` });
+              else dispatch({ type: 'draft/discard' });
+            }}
+          />
+        ) : null}
         {/* QuickActions الحقيقية بlayout=list: العناصر نفسها وترتيب C-07
             (ورقة واحدة في DOM — الاختيار يفتح ورقة النموذج). */}
         <QuickActions
@@ -1135,15 +1159,17 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
   const state = useSim();
   const [form, setForm] = useState<{
     type: MovementInput['type'] | undefined;
+    /** مانج §10.2: تصنيف المصروف من ChoiceGrid. */
+    category: string | null;
     fund: FundId | undefined;
     from: FundId | undefined;
     to: FundId | undefined;
     amount: string;
     party: string;
     note: string;
-    /** التاريخ DD/MM/YYYY (رقاقة اليوم/أمس تعيده). */
+    /** التاريخ ISO (DateLine تعيده). */
     day: string;
-  }>({ type: preset?.type, fund: undefined, from: undefined, to: undefined, amount: '', party: '', note: '', day: dmyOf(SIM_TODAY) });
+  }>({ type: preset?.type, category: null, fund: undefined, from: undefined, to: undefined, amount: '', party: '', note: '', day: SIM_TODAY });
   // خطأ «اختر النوع» عند المحاولة والحفظ بلا نوع (§1.5-4).
   const [touchedType, setTouchedType] = useState(false);
   const amountOk = Number.parseFloat(form.amount) > 0;
@@ -1162,16 +1188,6 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
     ...new Set(state.movements.filter((m) => m.party).map((m) => m.party!)),
     ...new Set(state.debts.map((d) => d.party)),
   ].map((p) => ({ value: p, label: p }));
-  // رقاقات التاريخ DD/MM/YYYY (اليوم المثبت للمحاكاة).
-  const yesterdayIso = (() => {
-    const d = new Date(`${SIM_TODAY}T00:00:00Z`);
-    d.setUTCDate(d.getUTCDate() - 1);
-    return d.toISOString().slice(0, 10);
-  })();
-  const daySegments = [
-    { value: dmyOf(SIM_TODAY), label: 'اليوم' },
-    { value: dmyOf(yesterdayIso), label: 'أمس' },
-  ];
   return (
     <Sheet label="سجّل حركة" variant="form" onDismiss={onDismiss}>
       <SheetBody>
@@ -1246,12 +1262,21 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
           value={form.party ? { value: form.party, label: form.party } : undefined}
           onChange={(p) => setForm((f) => ({ ...f, party: p?.label ?? '' }))}
         />
-        {/* DateQuickChips الحقيقي (§1.8): رقاقات اليوم وأمس بقيمهما،
-            واليوم المثبت للمحاكاة هو مرجعهما. */}
-        <DateQuickChips
-          label="التاريخ"
-          items={daySegments}
+        {/* التصنيف مانج (§10.2): ChoiceGrid الحقيقية في رحلة المصروف
+            فقط — صندوق مغلق بلا «توصيل طلب» (داخلي من الطلب). */}
+        {form.type === 'out' ? (
+          <ChoiceGrid
+            label="تصنيف المصروف"
+            items={EXPENSE_CATEGORIES}
+            value={form.category}
+            onChange={(v) => setForm((f) => ({ ...f, category: v }))}
+          />
+        ) : null}
+        {/* DateLine الحقيقية (مانج 2.4): «التاريخ: اليوم» وفتح شبكة
+            الشهر المقفولة عند اليوم المثبت للمحاكاة. */}
+        <DateLine
           value={form.day}
+          today={SIM_TODAY}
           onChange={(v) => setForm((f) => ({ ...f, day: v }))}
         />
         <TextArea
@@ -1281,6 +1306,7 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
             if (!complete || !form.type) return;
             const input: MovementInput = {
               type: form.type,
+              ...(form.type === 'out' && form.category ? { category: form.category as MovementInput['category'] } : {}),
               ...(preset ? { op: preset.op } : {}),
               fund: form.type === 'transfer' ? undefined : form.fund,
               from: form.type === 'transfer' ? form.from : undefined,
@@ -1288,7 +1314,7 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
               amount: Math.round(Number.parseFloat(form.amount) * 1000),
               party: form.party.trim() || null,
               note: form.note,
-              date: form.day === 'yesterday' ? '2026-11-26' : undefined,
+              date: form.day !== SIM_TODAY ? form.day : undefined,
             };
             dispatch({ type: 'movement/save', input });
           }}
@@ -1319,7 +1345,9 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
     dueDay: 'today' | 'tomorrow' | 'afterTomorrow' | null;
     time: string;
     note: string;
-  }>({ customer: '', content: '', price: '', dueDay: null, time: '', note: '' });
+    /** أ9: بنود الطلب — من LineItemRow (المنتج والكمية والسعر). */
+    lines: readonly { product: string; qty: number; unit: string; price: number }[];
+  }>({ customer: '', content: '', price: '', dueDay: null, time: '', note: '', lines: [] });
   const DUE_DAYS: readonly { value: 'today' | 'tomorrow' | 'afterTomorrow'; label: string; iso: string }[] = [
     { value: 'today', label: 'اليوم', iso: '2026-11-27' },
     { value: 'tomorrow', label: 'غدًا', iso: '2026-11-28' },
@@ -1407,6 +1435,36 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
         {!blocked && priceValue === null ? (
           <p className="sim-form-help">بلا سعر تُحفظ بيانات الطلب غير مكتملة، ويظهر في «يحتاجك» بخطوة أكمل السعر.</p>
         ) : null}
+        {/* أ9 — بنود الطلب: LineItemRow الحقيقية (السحب والتعديل من
+            ورقة P-62 لاحقًا؛ هنا الكمية بالعدّاد والسعر في نهايتها). */}
+        {form.lines.length ? (
+          <Surface label="البنود">
+            {form.lines.map((line, i) => (
+              <LineItemRow
+                key={i}
+                label={line.product || 'بند'}
+                quantity={line.qty}
+                onQuantityChange={(qty) =>
+                  setForm((f) => ({ ...f, lines: f.lines.map((l, j) => (j === i ? { ...l, qty } : l)) }))
+                }
+                unit={line.unit || 'قطعة'}
+                caption={line.price ? `${moneyText(line.price)} د` : undefined}
+                onEdit={() => setForm((f) => ({ ...f, lines: f.lines.filter((_, j) => j !== i) }))}
+              />
+            ))}
+          </Surface>
+        ) : null}
+        <Button
+          variant="text"
+          onPress={() =>
+            setForm((f) => ({
+              ...f,
+              lines: [...f.lines, { product: f.content || 'بند', qty: 1, unit: 'قطعة', price: f.price ? Math.round(Number.parseFloat(f.price) * 1000) : 0 }],
+            }))
+          }
+        >
+          أضف بندًا
+        </Button>
         <SaveState saveState="draft" />
         <SaveButton
           label="احفظ الطلب"
@@ -1422,6 +1480,7 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
               dueDate: iso,
               time: timeIso,
               durationMinutes: null,
+              ...(form.lines.length ? { lines: form.lines } : {}),
             };
             dispatch({ type: 'order/save', input });
           }}

@@ -200,6 +200,8 @@ export interface SimState {
 export interface MovementInput {
   type: Movement['type'];
   op?: Movement['op'];
+  /** مانج §10.2: تصنيف المصروف من ChoiceGrid (اختياري). */
+  category?: Movement['category'];
   fund?: FundId;
   from?: FundId;
   to?: FundId;
@@ -218,6 +220,8 @@ export interface OrderInput {
   dueDate: string | null;
   time: string | null;
   durationMinutes: number | null;
+  /** أ9: بنود الطلب (من LineItemRow في النموذج) — اختيارية. */
+  lines?: readonly { product: string; qty: number; unit: string; price: number }[];
 }
 
 /** What a new delivery request carries (ر4.1). */
