@@ -40,6 +40,7 @@ export function AmountField({
   style,
   ref,
   useSystemKeyboard = true,
+  allowZero = false,
   ...rest
 }: AmountFieldProps) {
   const [focused, setFocused] = useState(false);
@@ -54,11 +55,30 @@ export function AmountField({
     .join(' ');
 
   // §1.3-5: raw digits while focused; on blur the Money grouping without
-  // the unit («1,280.500», ADDENDUM §1.4 — always 3 fraction digits when
-  // present, none when zero).
+  // the unit — MANAGE §3.2 (ق2): ALWAYS 3 fraction digits («2.5» → «2.500»)
+  // through formatMoney's detailed mode; on focus it returns to the raw
+  // digits (§1.3-5).
   const display = focused || value === ''
     ? value
-    : formatMoney(value, { texts: getMoneyTexts() }).int + (value.includes('.') ? formatMoney(value, { texts: getMoneyTexts() }).frac : '');
+    : formatMoney(value, { mode: 'detailed', texts: getMoneyTexts() }).int
+      + formatMoney(value, { mode: 'detailed', texts: getMoneyTexts() }).frac;
+
+  // MANAGE §3.2: «−» is refused at typing AND pasting — a raw value
+  // carrying a negative sign refuses the whole change (ق1: pasting «−5»
+  // leaves the value empty), never partially stripping it. And with
+  // allowZero=false (the default, ن-خ16) a zero-only value is refused
+  // the same way — the app's error state carries the wording
+  // («اكتب مبلغاً أكبر من صفر», §1.3-4).
+  const isZeroOnly = (normalized: string): boolean => {
+    if (normalized === '' || !/^[0.]+$/.test(normalized)) return false;
+    return !allowZero;
+  };
+  const handleChange = (raw: string) => {
+    if (raw.includes('-') || raw.includes('−')) return;
+    const normalized = normalizeAmount(raw);
+    if (isZeroOnly(normalized)) return;
+    onChange?.(normalized);
+  };
 
   return (
     <div id={id} style={style} className={classes} {...rest}>
@@ -84,7 +104,7 @@ export function AmountField({
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           data-long={display.length > 13 ? 'true' : undefined}
-          onChange={(e) => onChange?.(normalizeAmount(e.target.value))}
+          onChange={(e) => handleChange(e.target.value)}
         />
         <span className="mds-amount-field-unit">{getMoneyTexts().unit}</span>
       </div>

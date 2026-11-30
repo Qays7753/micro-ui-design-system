@@ -261,6 +261,10 @@ export function App() {
   // 4.7 — the AmountKeypad demo: the field above, the pad below (its keys
   // APPLY to the value; the long backspace press clears it — §1.4).
   const [keypadValue, setKeypadValue] = useState('');
+  // MA3.2 — the manage amount field's own state (the refusal keeps the
+  // old value; the error shows the app's wording).
+  const [manageAmount, setManageAmount] = useState('25');
+  const [manageAmountError, setManageAmountError] = useState(false);
   // 4.8 — MovementTypeControl: the lab garden (§1.5-10: «خارج» selected) and
   // the save-error demo (a save with nothing chosen shows the line under the
   // control, §1.5-4). The movement SHEET integration rides its own state so
@@ -2052,6 +2056,26 @@ export function App() {
               useSystemKeyboard={false}
               data-ds-check="keypad-field"
             />
+            {/* MA3.2 (§3.2): the manage field — «−» refused at typing and
+                pasting, the fourth fraction digit refused, the blur
+                display in the detailed form («25.000»), and zero refused
+                (allowZero=false) — the app's error carries the wording. */}
+            <AmountField
+              label={t('field.amount')}
+              value={manageAmount}
+              onChange={setManageAmount}
+              state={manageAmountError ? 'error' : 'idle'}
+              caption={manageAmountError ? t('amount.biggerThanZero') : undefined}
+              data-ds-check="manage-amount-field"
+            />
+            <Button
+              variant="text"
+              size="sm"
+              data-ds-exempt=""
+              onPress={() => setManageAmountError((e) => !e)}
+            >
+              {manageAmountError ? t('state.normal') : t('state.error')}
+            </Button>
           </div>
           <div className="lab-row lab-row--full">
             <AmountKeypad
