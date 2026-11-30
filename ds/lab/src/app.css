@@ -413,10 +413,16 @@
    Sticky at the top; no prose. */
 .lab-index {
   /* One 48px row that scrolls sideways inside its own strip — the sticky
-     bar stays ~one touch-target tall and never shadows page presses. */
+     bar stays ~one touch-target tall. ds-lab-live round 2: Playwright's
+     auto-scroll lands every section-top element UNDER this bar, and the
+     bar's background swallowed the trusted presses (54 inert across the
+     catalog). pointer-events none on the bar with auto on its links lets
+     the empty strip pass presses through to the page while the jump
+     links keep working — the bar never shadows page presses, for real. */
   position: sticky;
   top: 0;
   z-index: var(--mds-layer-bars);
+  pointer-events: none;
   display: flex;
   flex-wrap: nowrap;
   gap: var(--mds-space-4);
@@ -427,6 +433,7 @@
 }
 
 .lab-index a {
+  pointer-events: auto;
   /* Interactive: 48 touch floor (م3) + press + keyboard focus (23.2). */
   display: inline-flex;
   align-items: center;

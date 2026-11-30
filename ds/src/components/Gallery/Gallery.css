@@ -98,6 +98,9 @@
 }
 .mds-gallery-nav {
   position: absolute;
+  /* m23: never under an overlay — the strip's item links (anchors) paint
+     over absolutely-positioned siblings, so the zones ride z-index 1. */
+  z-index: 1;
   inline-size: var(--mds-size-touch-min);
   block-size: var(--mds-size-touch-min);
   overflow: hidden;
@@ -106,7 +109,10 @@
   border: none;
   background-color: transparent;
   color: transparent;
-  inset-block-start: 0;
+  /* centered on the strip's band: the section's top 48px slide under any
+     sticky bar (the lab index, the app header) when scrolled to top — the
+     middle of the photo stays pressable everywhere. */
+  inset-block-start: calc(50% - var(--mds-size-touch-min) / 2);
   padding: 0;
 }
 .mds-gallery-nav:first-of-type {

@@ -144,21 +144,22 @@ function ContactBarGarden() {
 }
 
 function EvidenceSlotGarden() {
-  // Presses must not re-render the scan: photo/code stay frozen; the
-  // error shows on the fixed wrong code so the error state is still
-  // exhibited.
-  const [photo] = useState('');
-  const [code] = useState('12');
+  // Real state with real handlers (ds-lab-live round 2): the frozen state
+  // made the tile/redo/code presses deliberate no-ops and the gate read
+  // them inert. The press changes the slot's OWN content — the other rows
+  // keep their DOM (stable keys), so the scan's handles stay valid.
+  const [photo, setPhoto] = useState('');
+  const [code, setCode] = useState('12');
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['evidence.title'].text} — photo</span>
-        <EvidenceSlot mode="photo" value={photo} />
+        <EvidenceSlot mode="photo" value={photo} onChange={(v) => setPhoto(v)} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['evidence.photoTaken'].text}</span>
         <EvidenceSlot mode="photo" value="https://picsum.photos/seed/delivery/288/216" />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.code')}</span>
-        <EvidenceSlot mode="code" value={code} error={ar['evidence.codeError'].text} />
+        <EvidenceSlot mode="code" value={code} onChange={(v) => setCode(v)} error={ar['evidence.codeError'].text} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.owner')}</span>
         <EvidenceSlot mode="owner" action={<Button variant="secondary" size="sm">{ar['evidence.confirm'].text}</Button>} />

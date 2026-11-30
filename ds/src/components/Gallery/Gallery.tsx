@@ -63,16 +63,33 @@ export function Gallery({
     if (!strip) return;
     const target = strip.children[current] as HTMLElement | undefined;
     // jsdom has no scrollTo — the guard keeps unit tests honest while
-    // browsers keep the smooth snap sync.
+    // browsers keep the smooth snap sync. RTL: offsetLeft grows leftward
+    // from the right edge, so the target scrollLeft is NEGATIVE —
+    // offsetLeft + width − scrollWidth — and a raw LTR offsetLeft pinned
+    // the strip at its 0 end, whose onScroll then yanked the controlled
+    // state back (a press appeared dead).
     if (target && typeof strip.scrollTo === 'function') {
-      strip.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
+      // Delta from the FIRST child: both offsets share one offsetParent,
+      // so the sign carries the direction by itself (RTL lays items
+      // leftward → negative) and no coordinate system is mixed. The old
+      // raw offsetLeft read a foreign origin and smooth-scrolled the
+      // strip to its far end at mount, whose onScroll then yanked the
+      // controlled state to the last image.
+      const base = strip.children[0].offsetLeft;
+      strip.scrollTo({ left: target.offsetLeft - base, behavior: 'smooth' });
     }
   }, [current]);
 
   const onScroll = () => {
     const strip = stripRef.current;
     if (!strip || !onChange) return;
-    const idx = Math.round(strip.scrollLeft / Math.max(strip.clientWidth, 1));
+    // RTL scrollLeft runs NEGATIVE (0 → -(max)) in Chromium and WebKit —
+    // the raw value read -1 for the second image and the scroll-sync
+    // effect reported it back, yanking the controlled state to 0 right
+    // after every go() press (the press appeared dead). The magnitude is
+    // the same in both directions, so abs() reads the index correctly in
+    // RTL and LTR alike.
+    const idx = Math.round(Math.abs(strip.scrollLeft) / Math.max(strip.clientWidth, 1));
     if (idx !== current && idx >= 0 && idx < items.length) onChange(idx);
   };
 

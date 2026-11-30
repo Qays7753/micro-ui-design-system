@@ -16,12 +16,18 @@
    browser-support lint). */
 .mds-ask-computed-link {
   /* An inline link (not the twin of ChartRanked's action button): a
-     grid-owned inline-start with the underline riding the text only. */
+     grid-owned inline-start with the underline riding the text only.
+     ds-small-screen م3 (fix round 2): the text box measured 26px tall —
+     the touch floor rides padding-block with a cancelling negative
+     margin, so the hit area reaches 48 while the visual sits exactly
+     where the inline link sat. */
   display: inline-grid;
   justify-self: start;
   border: none;
   background: transparent;
-  padding: 0;
+  padding-block: var(--mds-space-12);
+  margin-block: calc(-1 * var(--mds-space-12));
+  padding-inline: 0;
   font: inherit;
   cursor: pointer;
   color: var(--mds-color-brand-anchor);
