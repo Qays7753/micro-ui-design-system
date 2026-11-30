@@ -75,7 +75,7 @@ export function Gallery({
       // raw offsetLeft read a foreign origin and smooth-scrolled the
       // strip to its far end at mount, whose onScroll then yanked the
       // controlled state to the last image.
-      const base = strip.children[0].offsetLeft;
+      const base = (strip.children[0] as HTMLElement).offsetLeft;
       strip.scrollTo({ left: target.offsetLeft - base, behavior: 'smooth' });
     }
   }, [current]);
