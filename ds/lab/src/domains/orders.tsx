@@ -211,8 +211,8 @@ function OrdersCompose() {
           <DayTimeline
             now={11 * 60 + 10}
             items={[
-              { hour: 10, minutes: 90, label: 'رنا العبادي', time: '10:00 ص – 11:30 ص', tone: 'waiting', onPress: () => { setCalNote('رنا العبادي'); setCalPresses((n) => n + 1); }} },
-              { hour: 16, label: 'سلمى الحوراني', time: '4:00 م', onPress: () => { setCalNote('سلمى الحوراني'); setCalPresses((n) => n + 1); }} },
+              { hour: 10, minutes: 90, label: 'رنا العبادي', time: '10:00 ص – 11:30 ص', tone: 'waiting', onPress: () => { setCalNote('رنا العبادي'); setCalPresses((n) => n + 1); } },
+              { hour: 16, label: 'سلمى الحوراني', time: '4:00 م', onPress: () => { setCalNote('سلمى الحوراني'); setCalPresses((n) => n + 1); } },
             ]}
           />
           <div role="status"><span className="lab-label">{calNote ? `فُتح: ${calNote} (${calPresses})` : 'لا موعد مفتوح'}</span></div>
