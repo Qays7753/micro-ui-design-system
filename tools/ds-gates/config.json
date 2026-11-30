@@ -157,7 +157,8 @@
     "muted",
     "unknown",
     "allowZero",
-    "fractional"
+    "fractional",
+    "onSaveShown"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -383,6 +384,7 @@
     "muted": "Money's muted option (MANAGE §3.1 ن-خ14: text-secondary whatever the direction, the sign stays)",
     "unknown": "Money's unknown-balance option (MANAGE §3.1 ن-خ15, ب2: «غير معروف حتى المطابقة» in place of the number)",
     "allowZero": "AmountField's zero-entry switch (MANAGE §3.2 ن-خ16: false (default) refuses a zero-only value like «−»; true accepts it)",
-    "fractional": "QuantityStepper's fractional mode (MANAGE §3.3 ن-خ17: the value opens the AmountKeypad, buttons step by 1, min defaults to 1)"
+    "fractional": "QuantityStepper's fractional mode (MANAGE §3.3 ن-خ17: the value opens the AmountKeypad, buttons step by 1, min defaults to 1)",
+    "onSaveShown": "Button's saved-shown callback (MANAGE §3.4 ن-خ19: fires after motion.save-hold — the app closes the sheet then lands the element; no Toast after the save)"
   }
 }

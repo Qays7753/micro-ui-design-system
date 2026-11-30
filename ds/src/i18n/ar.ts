@@ -493,6 +493,7 @@ export const ar = {
   'lab.muted': { kind: 'badge', text: 'مكتوم' },
   'lab.balance': { kind: 'badge', text: 'الرصيد' },
   'lab.fractionalQty': { kind: 'badge', text: 'كمية كسرية' },
+  'lab.saveCycle': { kind: 'badge', text: 'دورة الحفظ' },
   'lab.kgUnit': { kind: 'badge', text: 'كغ' },
   // MANAGE (PLAN-MANAGE MA2): the full text catalog — every key of
   // MANAGE-TEXT-REFERENCE (§1-5) plus the spec §5 new keys, verbatim,

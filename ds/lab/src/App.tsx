@@ -261,8 +261,11 @@ export function App() {
   // 4.7 — the AmountKeypad demo: the field above, the pad below (its keys
   // APPLY to the value; the long backspace press clears it — §1.4).
   const [keypadValue, setKeypadValue] = useState('');
-  // MA3.3 — the fractional quantity's state (2.5 كغ).
-  const [qtyValue, setQtyValue] = useState(2.5);
+  // MA3.4 — the save lifecycle's state on the demo button.
+  const [saveCycle, setSaveCycle] = useState<'idle' | 'sending' | 'saved' | 'failed'>('idle');
+  // MA3.3 — the fractional quantity's state (10.5 كغ — a wholesale
+  // market quantity; the value changes stay legible to the press scan).
+  const [qtyValue, setQtyValue] = useState(10.5);
   // MA3.2 — the manage amount field's own state (the refusal keeps the
   // old value; the error shows the app's wording).
   const [manageAmount, setManageAmount] = useState('25');
@@ -1729,6 +1732,25 @@ export function App() {
           <div className="lab-row">
             <span className="lab-label">{t('badge.problem')}</span>
             <SaveState saveState="failed" />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.saveCycle')}</span>
+            {/* MA3.4 (§3.4 ح24/ح25): the save lifecycle on the primary
+                button — sending (spinner after 300, label's box kept),
+                saved (✓ check-draw + «حُفظ» politely + onSaveShown after
+                the 200 hold), failed (label back at once). The cycle key
+                walks the four states; a real save closes the sheet here. */}
+            <Button
+              saveState={saveCycle}
+              onSaveShown={() => setSaveCycle('idle')}
+              onPress={() => {
+                setSaveCycle('sending');
+                window.setTimeout(() => setSaveCycle('saved'), 450);
+              }}
+            >
+              {t('button.saveMovement')}
+            </Button>
+            <Button variant="text" size="sm" data-ds-exempt="" onPress={() => setSaveCycle('failed')}>{t('state.error')}</Button>
           </div>
         </section>
 

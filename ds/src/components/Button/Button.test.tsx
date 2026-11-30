@@ -1,4 +1,4 @@
-import { act, render, screen, fireEvent } from '@testing-library/react';
+import { act, cleanup, render, screen, fireEvent } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { readFileSync } from 'node:fs';
@@ -121,5 +121,96 @@ describe('Button (BRIEF 9.3, 23.2, 23.3)', () => {
     expect(css).toContain('var(--mds-color-surface-edge)');
     const { container } = render(<Button variant="secondary" mode="canvas">{LABEL}</Button>);
     expect(container.querySelector('.mds-button--on-canvas')).not.toBeNull();
+  });
+});
+
+describe('Button MANAGE saveState (MANAGE-COMPONENTS-SPECS §3.4, PLAN-MANAGE MA3)', () => {
+  afterEach(() => cleanup());
+
+  it('criterion 1: the label keeps its box in every state — the width never moves', () => {
+    // The label span stays in the flow (visibility, never display) while
+    // the spinner/✓ overlay centers over it.
+    const states = ['idle', 'sending', 'saved', 'failed'] as const;
+    for (const state of states) {
+      const { container } = render(
+        <Button saveState={state} onPress={() => {}}>احفظ الحركة</Button>,
+      );
+      const label = container.querySelector('.mds-button-label') as HTMLElement;
+      expect(label, state).not.toBeNull();
+      expect(label.textContent).toBe('احفظ الحركة');
+    }
+    const css = readFileSync(join(__dirname, 'Button.css'), 'utf8');
+    expect(css).toContain('visibility: hidden');
+    expect(css).not.toContain('display: none');
+  });
+
+  it('criterion 3: a saved arriving before the pending delay never shows the spinner (ق3)', () => {
+    vi.useFakeTimers();
+    const { container, rerender } = render(
+      <Button saveState="sending" onPress={() => {}}>احفظ الحركة</Button>,
+    );
+    // 250ms in — before the 300ms delay: no spinner yet...
+    act(() => vi.advanceTimersByTime(250));
+    expect(container.querySelector('.mds-button-savefx .mds-button-spinner')).toBeNull();
+    // ...and saved lands: the check, never the spinner.
+    rerender(<Button saveState="saved" onPress={() => {}}>احفظ الحركة</Button>);
+    act(() => vi.advanceTimersByTime(50));
+    expect(container.querySelector('.mds-button-spinner')).toBeNull();
+    expect(container.querySelector('.mds-button-check')).not.toBeNull();
+    vi.useRealTimers();
+  });
+
+  it('sending past the delay replaces the label with the spinner (ح24)', () => {
+    vi.useFakeTimers();
+    const { container } = render(
+      <Button saveState="sending" onPress={() => {}}>احفظ الحركة</Button>,
+    );
+    act(() => vi.advanceTimersByTime(350));
+    expect(container.querySelector('.mds-button-savefx .mds-button-spinner')).not.toBeNull();
+    expect(container.getAttribute('aria-busy') ?? container.querySelector('button')?.getAttribute('aria-busy')).toBe('true');
+    vi.useRealTimers();
+  });
+
+  it('criterion 2: onSaveShown at pending 300 + hold 200 = 500 ±16 from saved (ق2)', () => {
+    vi.useFakeTimers();
+    const onSaveShown = vi.fn();
+    const { rerender } = render(
+      <Button saveState="sending" onSaveShown={onSaveShown} onPress={() => {}}>احفظ الحركة</Button>,
+    );
+    act(() => vi.advanceTimersByTime(300));
+    rerender(
+      <Button saveState="saved" onSaveShown={onSaveShown} onPress={() => {}}>احفظ الحركة</Button>,
+    );
+    expect(onSaveShown).not.toHaveBeenCalled();
+    // The hold is 200 from the saved landing (300 into the sending) —
+    // not yet at 200 − 16.
+    act(() => vi.advanceTimersByTime(184));
+    expect(onSaveShown).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(32));
+    expect(onSaveShown).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
+
+  it('saved announces «حُفظ» politely and draws the check left-to-right (ح25)', () => {
+    const { container } = render(
+      <Button saveState="saved" onPress={() => {}}>احفظ الحركة</Button>,
+    );
+    const status = container.querySelector('[role="status"]');
+    expect(status?.textContent).toBe('حُفظ');
+    expect(status?.className).toContain('mds-visually-hidden');
+    const css = readFileSync(join(__dirname, 'Button.css'), 'utf8');
+    expect(css).toContain('clip-path: inset(0 100% 0 0)');
+    expect(css).toContain('var(--mds-motion-check-draw-ms)');
+    // Reduced motion lands it complete (ح25).
+    const reduced = css.split('@media (prefers-reduced-motion: reduce)')[1] ?? '';
+    expect(reduced).toContain('.mds-button-check');
+  });
+
+  it('failed returns the label immediately, no motion (§3.4)', () => {
+    const { container } = render(
+      <Button saveState="failed" onPress={() => {}}>احفظ الحركة</Button>,
+    );
+    expect(container.querySelector('.mds-button-savefx')).toBeNull();
+    expect(container.querySelector('.mds-button-label')?.textContent).toBe('احفظ الحركة');
   });
 });

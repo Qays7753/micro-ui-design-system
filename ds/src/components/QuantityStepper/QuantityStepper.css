@@ -127,3 +127,22 @@
   text-align: center;
 }
 
+/* The value's own 23.2 treatments (the gate's scan presses it too):
+   pressed = surface-pressed like the step buttons; disabled dims. */
+.mds-quantity-stepper-value:active,
+.mds-quantity-stepper-value[data-pressed],
+.mds-quantity-stepper-value--pressed {
+  background-color: var(--mds-color-surface-pressed);
+  border-radius: var(--mds-radius-sm);
+}
+
+.mds-quantity-stepper-value:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+.mds-quantity-stepper-value:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+

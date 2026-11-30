@@ -419,6 +419,8 @@
   --mds-motion-drag-lift-scale: 1.04;
   --mds-motion-drag-lift-elevation: float;
   --mds-motion-hold-confirm-ms: 600ms;
+  --mds-motion-save-hold-ms: 200ms;
+  --mds-motion-save-hold-reduced-ms: 500ms;
 
   /* Breakpoints (BRIEF 7) — unitless px values, used from tokens.ts. */
   --mds-breakpoint-phone-min: 360;

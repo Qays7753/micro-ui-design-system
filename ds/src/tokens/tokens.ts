@@ -525,6 +525,12 @@ export const tokens = {
     },
     "hold-confirm": {
       "ms": 600
+    },
+    "save-hold": {
+      "ms": 200
+    },
+    "save-hold-reduced": {
+      "ms": 500
     }
   },
   "breakpoint": {

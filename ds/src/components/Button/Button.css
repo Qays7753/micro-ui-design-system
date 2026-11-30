@@ -195,3 +195,52 @@
     animation: none;
   }
 }
+
+/* MANAGE §3.4 (ح24/ح25, PLAN-MANAGE MA3) — the save lifecycle. The
+   overlay centers the spinner/✓ over the label's KEPT box (the label
+   hides without leaving the flow), so the width never moves between the
+   four states (criterion 1). */
+.mds-button {
+  position: relative;
+}
+
+.mds-button--saving .mds-button-label,
+.mds-button--saved .mds-button-label {
+  visibility: hidden;
+}
+
+.mds-button-savefx {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* ح25: the ✓ reveals left-to-right (the drawing direction of a check —
+   never mirrored in RTL; the clip insets are physical). */
+.mds-button-check {
+  animation: mds-button-check-draw var(--mds-motion-check-draw-ms)
+    var(--mds-motion-check-draw-ease) 1 both;
+}
+
+@keyframes mds-button-check-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* ح25: the check lands COMPLETE at once; the save-hold token carries
+     the perception (save-hold-reduced). */
+  .mds-button-check {
+    animation: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
