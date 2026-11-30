@@ -1404,6 +1404,58 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "مقفل";
     };
+    readonly 'googleSlot.error': {
+        readonly kind: "error";
+        readonly text: "لم يتم الدخول. حاول مرة أخرى.";
+    };
+    readonly 'title.googleSlot': {
+        readonly kind: "title";
+        readonly text: "خانة دخول Google";
+    };
+    readonly 'lab.h.googleSlot': {
+        readonly kind: "title";
+        readonly text: "دخول Google";
+    };
+    readonly 'lab.googleSlotHint': {
+        readonly kind: "help";
+        readonly text: "حاوية زر Google وحدها، وهيكل ثم سطر خطأ.";
+    };
+    readonly 'lab.googleSlotBar': {
+        readonly kind: "badge";
+        readonly text: "وضع الشريط";
+    };
+    readonly 'lockedDetails.sentence': {
+        readonly kind: "help";
+        readonly text: "سجّل الدخول لرؤية السعر وطرق التواصل.";
+    };
+    readonly 'lockedDetails.srFull': {
+        readonly kind: "screen-reader";
+        readonly text: "السعر وطرق التواصل تظهر بعد تسجيل الدخول";
+    };
+    readonly 'lockedDetails.srCompact': {
+        readonly kind: "screen-reader";
+        readonly text: "السعر يظهر بعد تسجيل الدخول";
+    };
+    readonly 'title.lockedDetails': {
+        readonly kind: "title";
+        readonly text: "التفاصيل المقفلة";
+    };
+    readonly 'lab.h.lockedDetails': {
+        readonly kind: "title";
+        readonly text: "محتوى الزائر المقفل";
+    };
+    readonly 'lab.lockedDetailsHint': {
+        readonly kind: "help";
+        readonly text: "أشكال ثابتة وجملة وزر دخول، أو سطر وأيقونة.";
+    };
+    readonly 'state.compact': {
+        readonly kind: "badge";
+        readonly text: "مختصر";
+    };
+    readonly 'lockedDetails.sheetTitle': {
+        readonly kind: "title";
+        readonly text: "تفاصيل العرض";
+    };
     readonly 'fundLab.fromFund': {
         readonly kind: "badge";
         readonly text: "من الصندوق";
@@ -5005,6 +5057,58 @@ export declare const ar: {
     'state.locked': {
         readonly kind: "badge";
         readonly text: "مقفل";
+    };
+    'googleSlot.error': {
+        readonly kind: "error";
+        readonly text: "لم يتم الدخول. حاول مرة أخرى.";
+    };
+    'title.googleSlot': {
+        readonly kind: "title";
+        readonly text: "خانة دخول Google";
+    };
+    'lab.h.googleSlot': {
+        readonly kind: "title";
+        readonly text: "دخول Google";
+    };
+    'lab.googleSlotHint': {
+        readonly kind: "help";
+        readonly text: "حاوية زر Google وحدها، وهيكل ثم سطر خطأ.";
+    };
+    'lab.googleSlotBar': {
+        readonly kind: "badge";
+        readonly text: "وضع الشريط";
+    };
+    'lockedDetails.sentence': {
+        readonly kind: "help";
+        readonly text: "سجّل الدخول لرؤية السعر وطرق التواصل.";
+    };
+    'lockedDetails.srFull': {
+        readonly kind: "screen-reader";
+        readonly text: "السعر وطرق التواصل تظهر بعد تسجيل الدخول";
+    };
+    'lockedDetails.srCompact': {
+        readonly kind: "screen-reader";
+        readonly text: "السعر يظهر بعد تسجيل الدخول";
+    };
+    'title.lockedDetails': {
+        readonly kind: "title";
+        readonly text: "التفاصيل المقفلة";
+    };
+    'lab.h.lockedDetails': {
+        readonly kind: "title";
+        readonly text: "محتوى الزائر المقفل";
+    };
+    'lab.lockedDetailsHint': {
+        readonly kind: "help";
+        readonly text: "أشكال ثابتة وجملة وزر دخول، أو سطر وأيقونة.";
+    };
+    'state.compact': {
+        readonly kind: "badge";
+        readonly text: "مختصر";
+    };
+    'lockedDetails.sheetTitle': {
+        readonly kind: "title";
+        readonly text: "تفاصيل العرض";
     };
     'fundLab.fromFund': {
         readonly kind: "badge";

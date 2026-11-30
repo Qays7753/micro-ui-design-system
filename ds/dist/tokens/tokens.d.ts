@@ -374,6 +374,7 @@ export declare const tokens: {
         readonly "textarea-max-lines": 6;
         readonly "ask-input-max-lines": 4;
         readonly checkbox: 20;
+        readonly "google-button-max": 400;
     };
     readonly motion: {
         readonly "press-in": {

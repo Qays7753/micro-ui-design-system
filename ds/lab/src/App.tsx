@@ -21,7 +21,7 @@ import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, MoreIcon, NoteIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet } from '@micro/ds';
+import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects } from './data';
 /* Domains wing (plan B): one import, rendered as one block after the
@@ -105,6 +105,8 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'error-state', name: t('title.errorState') },
   { id: 'permission-notice', name: t('title.permissionNotice') },
   { id: 'object-sheet', name: t('title.objectSheet') },
+  { id: 'google-sign-in-slot', name: t('title.googleSlot') },
+  { id: 'locked-details', name: t('title.lockedDetails') },
   { id: 'object-row', name: t('title.objectRow') },
   { id: 'object-card', name: t('title.objectCard') },
   { id: 'metric', name: t('title.metric') },
@@ -368,6 +370,24 @@ export function App() {
   const retryObjectSheet = () => {
     setObjectSheetState('loading');
     window.setTimeout(() => setObjectSheetState('idle'), 600);
+  };
+  // 4.30 — GoogleSignInSlot: the lab has NO network (and no Google
+  // client id), so the button never draws — the honest lab states are
+  // the spec's own: the loading skeleton (which rests exactly as the
+  // spec describes it), the busy guard, and the error line with its
+  // live retry. The full/bar forms both show; the cycle key walks the
+  // states a real app walks.
+  // 4.31 — LockedDetails: the visitor taps the listing row and the
+  // details sheet opens — the public parts stay, and LockedDetails (md)
+  // stands where the price, the tiers, and the contact will appear.
+  const [lockedOpen, setLockedOpen] = useState(false);
+  const [googleState, setGoogleState] = useState<'loading' | 'idle' | 'busy' | 'error'>('loading');
+  const cycleGoogle = () => {
+    setGoogleState((cur) => (cur === 'loading' ? 'idle' : cur === 'idle' ? 'busy' : cur === 'busy' ? 'error' : 'loading'));
+  };
+  const retryGoogle = () => {
+    setGoogleState('busy');
+    window.setTimeout(() => setGoogleState('idle'), 700);
   };
   const [tierItemsClosed, setTierItemsClosed] = useState<readonly PriceTier[]>([
     { value: 'c1', from: 1, to: 4, price: 3 },
@@ -647,6 +667,25 @@ export function App() {
             }}
           />
         </ObjectSheet>
+      ) : null}
+      {lockedOpen ? (
+        /* 4.31 — §1.20-10's data: the visitor's view of «طحين أبيض 50
+            كغ» from مخبز الأصيل — the public supplier line stays, and the
+            locked block stands in the price/tiers/contact's place (the
+            gallery joins with its own unit in 5.4). */
+        <Sheet label={t('lockedDetails.sheetTitle')} onDismiss={() => setLockedOpen(false)}>
+          <Surface>
+            <KeyValueList
+              items={[
+                { label: 'المورد', value: 'مخبز الأصيل' },
+                { label: 'المنتج', value: 'طحين أبيض 50 كغ' },
+              ]}
+            />
+          </Surface>
+          <Surface>
+            <LockedDetails />
+          </Surface>
+        </Sheet>
       ) : null}
       {objectActionsOpen ? (
         /* 23.24(7) — the more button's actions menu: a content-height
@@ -2667,6 +2706,52 @@ export function App() {
             <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => openObjectSheet('error')}>{t('state.error')}</Button>
             <span className="lab-label">{t('state.locked')}</span>
             <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => openObjectSheet('locked')}>{t('state.locked')}</Button>
+          </div>
+        </section>
+
+        {/* ---- GoogleSignInSlot (§1.25): Google's own button container ---- */}
+        <section className="lab-section" id="google-sign-in-slot">
+          <h2 className="lab-title">{t('lab.h.googleSlot')}<span className="lab-tech">{t('title.googleSlot')}</span></h2>
+          <p className="lab-note">{t('lab.googleSlotHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* The md (full) form — the state key walks loading → idle →
+                busy → error; the retry REALLY runs (busy, then the button
+                state returns). The lab has no network, so Google never
+                draws — the skeleton is the honest idleless view. */}
+            <div style={{ maxWidth: '328px', width: '100%' }}>
+              <GoogleSignInSlot state={googleState} onRetry={retryGoogle} />
+            </div>
+            <Button variant="text" size="sm" data-ds-exempt="" onPress={cycleGoogle}>{t('state.loading')}</Button>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.googleSlotBar')}</span>
+            {/* The sm (bar) form as GuestShell's top bar will carry it. */}
+            <GoogleSignInSlot size="sm" state={googleState} />
+          </div>
+        </section>
+
+        {/* ---- LockedDetails (§1.20): the visitor's locked content ---- */}
+        <section className="lab-section" id="locked-details">
+          <h2 className="lab-title">{t('lab.h.lockedDetails')}<span className="lab-tech">{t('title.lockedDetails')}</span></h2>
+          <p className="lab-note">{t('lab.lockedDetailsHint')}</p>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* §1.20-10's data: the «طحين أبيض 50 كغ» listing from
+                مخبز الأصيل — shown as the card the visitor taps. The full
+                form carries the ghosts (static), the sentence, and the
+                Google slot. */}
+            <Surface>
+              <ObjectRow
+                label="طحين أبيض 50 كغ"
+                caption="مخبز الأصيل"
+                onPress={() => setLockedOpen(true)}
+              />
+            </Surface>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.compact')}</span>
+            <LockedDetails size="sm" />
           </div>
         </section>
 

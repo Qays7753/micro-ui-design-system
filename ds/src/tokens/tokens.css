@@ -379,6 +379,7 @@
   --mds-size-textarea-max-lines: 6px;
   --mds-size-ask-input-max-lines: 4px;
   --mds-size-checkbox: 20px;
+  --mds-size-google-button-max: 400px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-press-in-ms: 80ms;

@@ -1,0 +1,124 @@
+/*
+ * GoogleSignInSlot.css — BATCH2-SPECS §1.25. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-google-slot {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* The container's own row: size.touch-min tall, the button (40)
+   centered vertically (§1.25-2). */
+.mds-google-slot-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--mds-size-touch-min);
+}
+
+/* The full mode (md): the button rides the container's width up to
+   Google's own 400 limit, centered (§1.25-2). */
+.mds-google-slot--md .mds-google-slot-box {
+  max-width: var(--mds-size-google-button-max);
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* The container Google renders into — NOTHING visual of ours rides
+   inside it beyond the skeleton (criterion 1). */
+.mds-google-slot-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--mds-size-google-button);
+}
+
+/* §1.25-4, the loading skeleton: the button's own shape — a
+   size.google-button-tall full-radius rectangle in the skeleton
+   color, pulsing with the token's own pulse motion (23.10's pulse —
+   no shimmer). The sm width approximates Google's standard large
+   signin button; the md width rides the container (up to the 400
+   limit). */
+.mds-google-slot-skeleton {
+  display: block;
+  height: var(--mds-size-google-button);
+  width: 100%;
+  background-color: var(--mds-color-skeleton);
+  border-radius: var(--mds-radius-full);
+  animation: mds-google-slot-pulse var(--mds-motion-skeleton-pulse-ms)
+    var(--mds-motion-skeleton-pulse-ease) infinite;
+}
+
+.mds-google-slot--sm .mds-google-slot-skeleton {
+  width: calc(var(--mds-size-google-button) * 5);
+}
+
+@keyframes mds-google-slot-pulse {
+  0% {
+    opacity: var(--mds-motion-skeleton-pulse-from);
+  }
+
+  50% {
+    opacity: var(--mds-motion-skeleton-pulse-to);
+  }
+
+  100% {
+    opacity: var(--mds-motion-skeleton-pulse-from);
+  }
+}
+
+/* §1.25-4, busy: the transparent layer over the button that blocks the
+   second press while the sign-in request runs (criterion 3). */
+.mds-google-slot-guard {
+  position: absolute;
+  inset: 0;
+  background-color: transparent;
+  cursor: progress;
+}
+
+/* §1.25-4, the error line: under the container at field-to-help, the
+   caption in status-problem-fg with the field-error icon — announced
+   immediately (role=alert in the component). */
+.mds-google-slot-error {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin-top: var(--mds-layout-field-to-help);
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-status-problem-fg);
+  text-align: start;
+}
+
+.mds-google-slot-error--button {
+  cursor: pointer;
+}
+
+/* Press (23.2): the retry line's press reads as a soft block. */
+.mds-google-slot-error--button:active {
+  background-color: var(--mds-color-surface-pressed);
+  border-radius: var(--mds-radius-sm);
+}
+
+.mds-google-slot-error--button:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* 23.10's discipline under reduced motion: the pulse rests. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-google-slot-skeleton {
+    animation: none;
+  }
+}
