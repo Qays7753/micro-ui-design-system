@@ -475,10 +475,28 @@ def main():
             s = a.wait_sheet()
             a.record("الطلبات", "«طلب جديد»", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "طلب جديد")
             a.close_by_scrim("إغلاق طلب جديد")
+            # بند 1 — «القائمة» و«التقويم» طريقتا عرض لنفس الشاشة: لا انتقال
+            # شاشة، والعنوان والمبدّل والشريط ثابتة، ولا زر رجوع في التقويم.
             a.tap('.mds-segmented button:has-text("التقويم")', "جزء التقويم")
-            a.record("الطلبات", "جزء «التقويم»", f"الشاشة {a.body()}", a.body() == "ordersCalendar")
+            cal = a.count('.sim-view-layer[data-sim-orders-view="calendar"]:not(.sim-view-layer--leaving)')
+            no_back = a.count('[aria-label="رجوع إلى الطلبات"]')
+            tab_cur = page.evaluate(
+                "(() => { const b = [...document.querySelectorAll('.mds-tab-bar button')].find((x) => x.textContent === 'الطلبات'); return b ? b.getAttribute('aria-current') : null; })()"
+            )
+            a.record(
+                "الطلبات",
+                "جزء «التقويم»",
+                f"الشاشة {a.body()} · عرض التقويم ظاهر ({cal}) · بلا رجوع ({no_back}) · التبويب منتحل ({tab_cur})",
+                a.body() == "orders" and cal >= 1 and no_back == 0 and tab_cur == "page",
+            )
             a.tap('.mds-segmented button:has-text("القائمة")', "جزء القائمة")
-            a.record("الطلبات", "جزء «القائمة»", f"الشاشة {a.body()}", a.body() == "orders")
+            lst = a.count('.sim-view-layer[data-sim-orders-view="list"]:not(.sim-view-layer--leaving)')
+            a.record(
+                "الطلبات",
+                "جزء «القائمة»",
+                f"الشاشة {a.body()} · عرض القائمة ظاهر ({lst})",
+                a.body() == "orders" and lst >= 1,
+            )
             a.tap('button:has-text("السجل")', "شريحة فلتر «السجل»")
             a.record("الطلبات", "شريحة «السجل»", f"سطر السجل ظهر ({a.has('«السجل»: ط')})", a.has("«السجل»: ط"))
             a.tap('button:has-text("الكل")', "شريحة «الكل»")
