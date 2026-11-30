@@ -48,8 +48,31 @@ class Audit:
 
     # ── actions ──────────────────────────────────────────────────────────
     def tap(self, sel, label):
-        el = self.page.locator(sel).first
-        el.scroll_into_view_if_needed()
+        # ح08/ح10 — الانتقالات تنزلق (280/200) فالعنصر يتحرك لحظة اللمس:
+        # انتظار قصير يجعل لمسة الاستقرار تمر بعد نهاية الحركة. وأثناء
+        # الانتقال تعيش طبقتان (الخارجة مثبّتة والداخلة) — اللمس يُوجّه
+        # إلى الطبقة الحية لا نسخة الطبقة الخارجة.
+        time.sleep(0.45)
+        scoped = f".sim-screen-layer:not(.sim-screen-layer--leaving) {sel}"
+        el = self.page.locator(scoped).first
+        if el.count() == 0:
+            el = self.page.locator(sel).first
+        try:
+            el.scroll_into_view_if_needed()
+        except Exception:
+            dbg_js = (
+                "(() => ({"
+                " screen: document.querySelector('[data-sim-screen]')?.getAttribute('data-sim-screen'),"
+                " body: document.querySelector('[data-sim-screen-body]')?.getAttribute('data-sim-screen-body'),"
+                " layers: [...document.querySelectorAll('.sim-screen-layer')].map((l) => l.getAttribute('data-ds-screen')),"
+                " sheets: [...document.querySelectorAll('.mds-sheet')].map((s) => s.getAttribute('aria-label')),"
+                " tabbar: document.querySelectorAll('.mds-tab-bar button').length,"
+                " seg: [...document.querySelectorAll('.mds-segmented button')].map((b) => b.textContent)"
+                " }))()"
+            )
+            dbg = self.page.evaluate(dbg_js)
+            print(f"!! tap[{label}] failed - {json.dumps(dbg, ensure_ascii=False)}")
+            raise
         el.wait_for(state="visible", timeout=5000)
         el.tap(timeout=5000)
         time.sleep(0.15)
@@ -59,7 +82,10 @@ class Audit:
         time.sleep(0.15)
 
     def long_press(self, sel, label, hold=700):
-        el = self.page.locator(sel).first
+        scoped = f".sim-screen-layer:not(.sim-screen-layer--leaving) {sel}"
+        el = self.page.locator(scoped).first
+        if el.count() == 0:
+            el = self.page.locator(sel).first
         el.scroll_into_view_if_needed()
         el.wait_for(state="visible", timeout=5000)
         el.click(delay=hold)  # pointerdown + hold + pointerup → long-press fires
@@ -130,16 +156,29 @@ class Audit:
 
     def close_by_scrim(self, label):
         # Tap the VISIBLE scrim: above the panel's own top edge (the panel
-        # height varies with content and font scale).
-        y = self.page.evaluate(
-            """(() => {
-              const p = document.querySelector('.mds-sheet-panel');
-              const top = p ? p.getBoundingClientRect().top : 300;
-              return Math.max(12, Math.round(top) - 40);
-            })()"""
-        )
-        self.page.touchscreen.tap(195, y)
-        time.sleep(0.15)
+        # height varies with content and font scale). جولة الإصلاح 0.3.14:
+        # اللمسة أثناء حركة دخول الورقة (270) تصيب اللوقة المتحرك فلا تغلق
+        # — ننتظر استقرار اللوقة قبل اشتقاق النقطة، وإن بقيت الورقة مفتوحة
+        # نعيد الاشتقاق واللمسة مرة واحدة على ورقة مستقرة (اللمسة الثانية
+        # بعد الإغلاق الناجح تفتح شيئًا خلف الستار — لا تُلمس).
+        time.sleep(0.45)
+
+        def tap_point():
+            return self.page.evaluate(
+                """(() => {
+                  const sheets = document.querySelectorAll('.mds-sheet');
+                  const top = sheets[sheets.length - 1]?.querySelector('.mds-sheet-panel');
+                  const p = top ?? document.querySelector('.mds-sheet-panel');
+                  const topv = p ? p.getBoundingClientRect().top : 300;
+                  return Math.max(12, Math.round(topv) - 40);
+                })()"""
+            )
+
+        self.page.touchscreen.tap(195, tap_point())
+        time.sleep(0.4)
+        if not self.wait_no_sheet():
+            self.page.touchscreen.tap(195, tap_point())
+            time.sleep(0.3)
         return self.wait_no_sheet()
 
     def summary(self):
@@ -166,6 +205,76 @@ def open_sim_panel(a: Audit):
     return a.wait_sheet()
 
 
+def close_any_sheet(page, settle_ms=700):
+    """إغلاق أي ورقة مفتوحة بلمسة ستار حقيقية على الورقة العليا."""
+    if not page.evaluate("() => (document.querySelector('.mds-sheet') ? true : false)"):
+        return False
+    page.wait_for_timeout(450)
+    pt = page.evaluate(
+        """(() => {
+          const sheets = document.querySelectorAll('.mds-sheet');
+          const top = sheets[sheets.length - 1];
+          const scrim = top && top.querySelector('.mds-sheet-scrim');
+          if (scrim) { const r = scrim.getBoundingClientRect();
+            return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + 30) }; }
+          return null;
+        })()"""
+    )
+    if pt:
+        page.touchscreen.tap(pt["x"], pt["y"])
+        page.wait_for_timeout(settle_ms)
+    return True
+
+
+def enable_dev_bar(page, attempts=6):
+    """م4 — الشريط العلوي مخفي افتراضيًا في التجربة: الجولة تفعّله قبل الدخول
+    — ضغطة مطوّلة على شارة النسخة أسفل شاشة الأدوار تفتح لوحة المحاكاة،
+    ومفتاح «إظهار شريط المطوّر» يظهر الشريط. وقبلها تُثبّت جلسة كاملة
+    الحركة (tier=full) عبر فتح ورقة «أعد البيانات» وإغلاقها — القرار
+    اتُّخذ على الصفحة الباردة فلِزْ نقص مفتاح الـtier ونعيد التحميل حتى
+    تقاس الجلسة على صفحة دافئة."""
+    for _ in range(attempts):
+        page.wait_for_selector("[data-sim-role-screen]", timeout=15000)
+        time.sleep(1.2)
+        b = page.evaluate("""(() => { const e = [...document.querySelectorAll('button')].find((e) => e.textContent.includes('أعد البيانات')); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()""")
+        page.touchscreen.tap(b["x"], b["y"])
+        page.wait_for_selector(".mds-sheet-panel", timeout=8000)
+        time.sleep(1.4)
+        tier = page.evaluate("() => document.documentElement.getAttribute('data-ds-motion-tier')")
+        c = page.evaluate("""(() => { const e = document.querySelector('.mds-sheet .mds-sheet-close button'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()""")
+        if c:
+            page.touchscreen.tap(c["x"], c["y"]); time.sleep(0.9)
+        if tier == "full":
+            break
+        page.evaluate("() => window.sessionStorage.removeItem('ds-motion-tier-light')")
+        page.reload(wait_until="networkidle"); time.sleep(0.6)
+    else:
+        print("!! تثبيت جلسة كاملة الحركة فشل — الجولة تكمل على tier المقاس")
+    badge = page.locator("[data-sim-version]").first
+    badge.scroll_into_view_if_needed(); badge.wait_for(state="visible", timeout=8000); time.sleep(0.3)
+    page.evaluate("""(() => { const b = document.querySelector('[data-sim-version]'); const r = b.getBoundingClientRect(); window.__vpt = { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()""")
+    pt = page.evaluate("window.__vpt")
+    page.mouse.move(pt["x"], pt["y"]); page.mouse.down(); time.sleep(0.7); page.mouse.up()
+    page.wait_for_selector(".sim-panel", timeout=8000); time.sleep(0.4)
+    key = page.evaluate("""(() => { const t = [...document.querySelectorAll('.mds-toggle')].find((e) => e.textContent.includes('إظهار شريط المطوّر')); const i = t && t.querySelector('input'); if (!i) return null; const r = i.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()""")
+    page.touchscreen.tap(key["x"], key["y"]); time.sleep(0.4)
+    page.locator(".sim-panel .mds-sheet-close button").first.tap(timeout=8000); time.sleep(1.0)
+
+
+def enter_owner_with_devbar(page, row_text="ورشة الياسمين"):
+    """دخول المالك بالشريط مفعّلًا (م4): تنظيف، تحميل، تثبيت الجلسة
+    الكاملة وتمكين الشريط من اللوحة، ثم لمس صف المالك — وتهدئة توست
+    المهام (3s) الذي قد يفتح ورقته آليًا بعد الدخول."""
+    page.evaluate("() => window.localStorage.clear()")
+    page.reload(wait_until="networkidle")
+    page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+    enable_dev_bar(page)
+    page.locator(f'[data-sim-role-screen] .mds-object-row:has-text("{row_text}")').first.tap()
+    page.wait_for_selector(".mds-context-bar", timeout=8000)
+    time.sleep(3.9)
+    close_any_sheet(page)
+
+
 def main():
     engine = sys.argv[1] if len(sys.argv) > 1 else "chromium"
     only = None
@@ -184,13 +293,18 @@ def main():
         console_errors = []
         page.on("pageerror", lambda e: console_errors.append(str(e)))
         page.goto(URL, wait_until="networkidle")
+        # جولة الإصلاح 0.3.14 — تنظيف service worker في بداية الجلسة: SW
+        # باقٍ من جولة سابقة يخدم بناءً قديمًا فتفحص الأدوات البناء الخطأ —
+        # ننزع كل التسجيلات وكل الكاش ثم نعيد التحميل نظيفًا.
+        page.evaluate("async () => { try { const regs = await navigator.serviceWorker.getRegistrations(); for (const r of regs) await r.unregister(); const keys = await caches.keys(); for (const k of keys) await caches.delete(k); } catch {} }")
+        page.reload(wait_until="networkidle")
         a = Audit(page, engine)
 
         # ═══ المالك ═══════════════════════════════════════════════════════
         if only in (None, "owner"):
-            enter_role(page, "ورشة الياسمين")
+            enter_owner_with_devbar(page)
             a.record("اختيار الدور", "صف «ورشة الياسمين للخياطة» (مالك)",
-                     f"دخل اليوم ({a.body()})", a.body() == "today")
+                     f"دخل «مشروعي الآن» ({a.body()})", a.body() == "today")
 
             # ContextBar: the three shared openers.
             a.tap(".mds-project-switcher", "مبدّل المشروع")
@@ -263,24 +377,33 @@ def main():
             # that ends the owner run; instead close the panel and continue.
             a.close_by_scrim("إغلاق اللوحة")
 
-            # TabBar round trip.
-            for lbl, body in [("المالية", "finance"), ("الطلبات", "orders"), ("اليوم", "today"), ("التوصيل", "delivery"), ("السوق", "market"), ("اليوم", "today")]:
-                a.tap(f'.mds-tab-bar button:has-text("{lbl}")', f"تبويب {lbl}")
+            # TabBar round trip — «مشروعي الآن» هي تبويب اليوم بأ8، والتسمية
+            # القديمة «اليوم» تبقى بخط السائق فالمحدد يقبل الاثنتين.
+            today_tab = '.mds-tab-bar button:has-text("مشروعي الآن"), .mds-tab-bar button:has-text("اليوم")'
+            for sel, lbl, body in [
+                ('.mds-tab-bar button:has-text("المالية")', "المالية", "finance"),
+                ('.mds-tab-bar button:has-text("الطلبات")', "الطلبات", "orders"),
+                (today_tab, "مشروعي الآن", "today"),
+                ('.mds-tab-bar button:has-text("التوصيل")', "التوصيل", "delivery"),
+                ('.mds-tab-bar button:has-text("السوق")', "السوق", "market"),
+                (today_tab, "مشروعي الآن (عودة)", "today"),
+            ]:
+                a.tap(sel, f"تبويب {lbl}")
                 a.record("شريط التبويبات", f"تبويب {lbl}", f"الشاشة {a.body()}", a.body() == body)
 
-            # اليوم's tiles and «يحتاجك».
-            a.tap('.mds-tile-grid .mds-tile:has-text("المالية")', "بلاطة المالية")
-            a.record("اليوم", "بلاطة المالية", f"الشاشة {a.body()}", a.body() == "finance")
-            a.tap(f'.mds-tab-bar button:has-text("اليوم")', "عودة لليوم")
-            a.tap('.mds-tile-grid .mds-tile:has-text("الطلبات")', "بلاطة الطلبات")
-            a.record("اليوم", "بلاطة الطلبات", f"الشاشة {a.body()}", a.body() == "orders")
-            a.tap(f'.mds-tab-bar button:has-text("اليوم")', "عودة لليوم")
-            a.tap('.mds-tile-grid .mds-tile:has-text("التوصيل")', "بلاطة التوصيل")
-            a.record("اليوم", "بلاطة التوصيل", f"الشاشة {a.body()}", a.body() == "delivery")
-            a.tap(f'.mds-tab-bar button:has-text("اليوم")', "عودة لليوم")
-            a.tap('.mds-tile-grid .mds-tile:has-text("السوق")', "بلاطة السوق")
-            a.record("اليوم", "بلاطة السوق", f"الشاشة {a.body()}", a.body() == "market")
-            a.tap(f'.mds-tab-bar button:has-text("اليوم")', "عودة لليوم")
+            # «مشروعي الآن» (أ8/4.13): البلاطات لم تبقَ في الشاشة — الأزرار
+            # السريعة تفتح أوراق الحركة، وقسم «رصيدك» بصفّي الصندوقين (أ4:
+            # «نقد» و«حساب» لا ثلاثة)، والتنقّل للشاشات عبر التبويبات فوق.
+            a.tap('.sim-quick__key >> nth=0', "الزر السريع الأول")
+            s = a.wait_sheet()
+            a.record("مشروعي الآن", "الزر السريع", f"ورقة الحركة «{s['label'] if s else '—'}»", s is not None)
+            a.close_by_scrim("إغلاق ورقة الزر السريع")
+            funds_now = page.locator('.mds-section:has-text("رصيدك") .mds-object-row').count()
+            a.record("مشروعي الآن", "قسم «رصيدك»", f"صفّا الصندوقين ({funds_now})", funds_now == 2)
+            a.tap('.mds-section:has-text("رصيدك") .mds-object-row >> nth=0', "صف الصندوق الأول")
+            s = a.wait_sheet()
+            a.record("مشروعي الآن", "صف الصندوق", f"ورقة الكائن «{s['label'] if s else '—'}»", s is not None)
+            a.close_by_scrim("إغلاق ورقة الصندوق")
 
             a.tap('.mds-section:has-text("يحتاجك") .mds-section-see-all', "«الكل» في «يحتاجك»")
             s = a.wait_sheet()
@@ -299,7 +422,7 @@ def main():
             a.tap('.mds-hero-source', "«مصدر الرقم» في البطل")
             s = a.wait_sheet()
             funds_rows = a.count(".mds-sheet .mds-object-row")
-            a.record("المالية", "«مصدر الرقم» (البطل)", f"ورقة «{s['label'] if s else '—'}» بثلاثة صفوف صندوق ({funds_rows})", s and s["label"] == "مصدر الرقم" and funds_rows == 3)
+            a.record("المالية", "«مصدر الرقم» (البطل)", f"ورقة «{s['label'] if s else '—'}» بصفّي الصندوقين ({funds_rows})", s and s["label"] == "مصدر الرقم" and funds_rows == 2)
             a.close_by_scrim("إغلاق المصدر")
             a.tap('.mds-section:has-text("الحركات") .mds-section-see-all', "«الكل» في «الحركات»")
             a.record("المالية", "ترويسة «الحركات»", f"الشاشة {a.body()}", a.body() == "movements")
@@ -444,8 +567,8 @@ def main():
         if only in (None, "reviewer"):
             enter_role(page, "مراجعة المنصة")
             a.record("اختيار الدور", "صف «مراجعة المنصة» (مراجع)", f"دخل {a.body()}", a.body() == "review")
-            items = a.count(".sim-review-item")
-            a.record("المراجعة", "طابور المراجعة", f"{items} عناصر (ع3، ع8، ع4)", items == 3)
+            items = a.count(".sim-rows .mds-object-row")
+            a.record("المراجعة", "طابور المراجعة", f"{items} صفوف حقيقية (ع3، ع8، ع4)", items == 3)
             a.tap('.mds-tab-bar button:has-text("البلاغات")', "تبويب البلاغات")
             a.record("المراجعة", "تبويب «البلاغات»", f"الشاشة {a.body()} مع البلاغ ({a.has('السبب الأكثر تكرارًا')})", a.body() == "reports" and a.has("السبب الأكثر تكرارًا"))
             a.tap('.mds-tab-bar button:has-text("السائقون")', "تبويب السائقون")
@@ -489,15 +612,21 @@ def main():
 
         # ═══ تغيير الدور من اللوحة + «ابدأ من جديد» ═══════════════════════
         if only is None:
-            # From the current role, open the panel and «غيّر الدور».
+            # م4 — اللوحة من شارة النسخة أسفل شاشة الأدوار فقط: إعادة الفتح
+            # تعيد شاشة الأدوار (§5.8) فيجد البدج، ثم «غيّر الدور» من اللوحة.
+            page.reload(wait_until="networkidle")
+            page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+            time.sleep(0.6)
             s = open_sim_panel(a)
             if s:
                 a.tap('.mds-sheet .sim-panel__row:has-text("غيّر الدور")', "«غيّر الدور» من اللوحة")
-                time.sleep(0.5)
+                time.sleep(0.9)
+                close_any_sheet(page)
                 on_role = a.count("[data-sim-role-screen]")
                 a.record("لوحة المحاكاة", "«غيّر الدور»", f"شاشة الأدوار فُتحت ({on_role})", on_role == 1)
-                # «أعد البيانات» ConfirmSheet: cancel via «رجوع».
-                a.tap('[data-sim-role-screen] button:has-text("أعد البيانات")', "«أعد البيانات»")
+                # «أعد البيانات» ConfirmSheet: cancel via «رجوع» — الزر في
+                # ترويسة شاشة الأدوار خارج العنصر الموسوم فيُلمس عالميًا.
+                a.tap('button:has-text("أعد البيانات")', "«أعد البيانات»")
                 s2 = a.wait_sheet()
                 a.record("شاشة الأدوار", "«أعد البيانات»", f"ورقة تأكيد «{s2['label'] if s2 else '—'}»", s2 is not None)
                 a.tap('.mds-sheet button:has-text("رجوع")', "«رجوع» في ورقة التأكيد")
