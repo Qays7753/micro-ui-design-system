@@ -101,4 +101,3 @@
      inset: the line sits inside the row's padding box (§2.5). */
   padding-inline: var(--mds-layout-row-padding-inline);
 }
-

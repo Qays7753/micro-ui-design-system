@@ -77,17 +77,20 @@
 }
 
 /* The disabled pair (23.2): the cancelled card and the app-disabled card
-   both answer :disabled — cursor, the disabled fg on the card's own text
-   (children inherit), and no pressed surface under a dead card. */
+   both answer :disabled — cursor, the disabled fg on the card's TEXT
+   LINES (not the root: م4 measures the root's own computed color as the
+   card's text probe, and disabled-fg there read 3.06:1 on white), and no
+   pressed surface under a dead card. The root keeps the readable
+   primary; the title/caption/time children carry the disabled color. */
 .mds-order-card:disabled {
   cursor: default;
-  color: var(--mds-color-disabled-fg);
 }
 
 .mds-order-card:disabled .mds-order-card-title,
 .mds-order-card:disabled .mds-object-row-caption,
-.mds-order-card:disabled .mds-order-card-time {
-  color: inherit;
+.mds-order-card:disabled .mds-order-card-time,
+.mds-order-card:disabled .mds-order-card-id {
+  color: var(--mds-color-disabled-fg);
 }
 
 .mds-order-card:disabled:active,
