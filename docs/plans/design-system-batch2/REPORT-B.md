@@ -129,6 +129,24 @@
 
 
 
+## جولة من محادثة الوكيل الأول (2026-12-01، إغلاق البوابات الساكنة فوق 6746a2aa)
+
+**ما أخذته من origin:** كل شيء — نسختي المحلية من design-system-b (worktree الجلسة الملغاة) فقدها ساندبوكس مُعاد التدوير قبل هذه الجولة؛ شجرة عملها غير المرفوعة ضاعت بلا commit، والناجي الوحيد منها `scripts/check-lab-opens.py` (نسختي من فحص فتح المختبر) ولم يُدخل الشجرة — ds-lab-open تغني عنه ولا بوابتين لغرض واحد. الفرع انطلق من origin/design-system-b عند **6746a2aa** نفسه: دمج fast-forward، صفر تعارض، وصفر بوابتين مكررتين.
+
+**ما أصلحته (السبع الساكنة + ds-lab-open، كلها الآن صفر على المحركين؛ 1084 اختبارًا، typecheck وlint والبناءات وmanifest خضراء):**
+1. **ds-dup (5 توائم → 0):** أصناف مشتركة جديدة في base.css — `mds-field-error-row` (صف سطر الخطأ C-08: flex/center/gap-4/field-to-help/problem-fg)، `mds-type-caption-strong`، `mds-type-body` — وحدائق الخطأ الخمس (ChoiceGrid/DateLine/NameField/ReviewCard/LineItemRow) وأزواج label-strong (DayTimeline/QuickActions مع `mds-truncate` الموجود) وثنائية body (qtytext/row-value) كلها تركب المشترك وتحتفظ بخاصها وحده (LineItemRow بحشوة صفه فقط).
+2. **ds-registry (16 فشلًا → 0):** (أ) قسم **chart-card** جديد في المختبر (أربع عينات: idle بثلاثة أعمدة، loading، empty، ونمط «أقل من نقطتين» بMetricSmall — §8.0) بمفتاح lab.h.chartCard؛ (ب) known_classes صارت تقبل بادئات أصناف القوالب النصية (`mds-ask-answer--${state}` يترك بادئته حرفية في المصدر) فذالت «المرسومة يدويًا» الست (ask-answer--idle/loading/error، ask-limit--neutral، chart-card--idle، insight-card-line--neutral)؛ (ج) معرّفات التركيب التسعة (ask/charts/delivery/finance/market/orders/review-compose + manage-compose + manage-options) انضمت registry_exceptions بنماطك الموثق (finance-compose → FundCard، orders-compose → OrderCard) — الفرع extra كان لا يُبلغ أبدًا لأن ChartCard المفقود كان يشغل فرع missing.
+3. **ds-copy (16 → 0):** الفواصل الحرفية «،» في DateLine وLineItemRow وReviewCard صارت `t('sr.listSeparator')`؛ طيّات تطبيع NameField (أ إ آ→ا، ة→ه، ى→ي) صارت \u-escapes (بيانات محارف لا نص واجهة — نمط تجريد التشكيل في الملف نفسه)؛ فحص manage-banned صار يحترم brief_verbatim_overrides (fund.walletName = «إلا كنوع صندوق» في BRIEF 66/1488)؛ وعوارض qa.expense/op.expense أُعيدت بجانب manage.qaExpense/manage.opExpense (القاموسان يحملان المفتاحين معًا).
+4. **ds-props (11 → 0):** خصائص مانج الإحدى عشرة المسماة في المواصفات §2.2–§2.9 (quantity/onQuantityChange/onEdit/onLockedPress، suggestions/onSelect، fullLabel، choices/resultLabel/onChoose/onReopen) انضمت نهاية unified_props وموثقة في _props_note.
+5. **ds-imports (6 → 0):** الاستيرادات العميقة الست صارت فهارس المجلدات (DateLine→MonthGrid، LineItemRow→IconButton+QuantityStepper، QuickActions→Surface، ReviewCard→Money+Button).
+6. **ds-structure (6 → 0):** ستّية MB5 انضافت لجدول الدفعة الثانية المغلق (الصفوف 88–93 «ب (مانج)» بمرجع بنائها في REPORT-B).
+7. **ds-money (21 لكل محرك → 0):** سعر ListingCard وخانة السعر في PriceTierTable يركبان `Money` (و-2 البند 8 حرفيًا — «من 2.500 د / عبوة» في 9.9 هو مثال التصحيح نفسه) وأسعار السوق تبقى ظاهرة عند إخفاء مبالغ المشروع (AmountVisibilityProvider hidden={false})؛ `label` في ChartCard تقبل عقدة فأخذت ملخصا chart-bars/chart-line محتويين مبلغًا عبر Money؛ `caption` في LineItemRow تقبل عقدة فصار سعر الوحدة Money في موقعي المختبر. القياس بعد الإصلاح: السعر mds-number-lg ‏28px بفجوة الوحدة 4px (التوكن)، وخلايا td الثلاث تحمل Money، والمجموعتان في chartSummary وlineCaption داخل mds-money.
+8. **ds-states (مشتركة — تعديل بوابة فقط، لا تشغيلًا للعينة):** هوية العنصر صارت **الاسم المقروء** (aria-label أولًا ثم النص) في الجمع وفي مسارات إعادة الحل الخمسة — أزرار الأيقونة بلا نص صارت قابلة للحل بعد إعادة التركيب الصادقة؛ و`--slice START:END` نافذة تشخيص فوق القائمة المجموعة (حكم البوابة يحمل الشريحة دائمًا فلا تُقرأ جزئيةً كاملة). `--prove` أخضر بالاتجاهين بعد التعديلين.
+9. **البند (ب) مغلق باختبار:** اختبار أسماء EvidenceSlot — كلا الزرين (التقاط/إعادة الالتقاط) يحمل اسمه القابل للقراءة من القاموس (getByRole بالاسم) — لا بذاكرة الفحص.
+10. **ds-lab-open: PASS على المحركين** بعد كل ما سبق — القسم الجديد chart-card يفتح ويرسم.
+
+**ما لم يُفحص:** ds-states وds-lab-live الكاملتان (لك إتمامهما بتعليمات الجولة)؛ والعين البصرية على العينات الست التي طرأ عليها تغيير مقصود (سعر ListingCard — number-lg نفسه لكن بفجوة التوكن الآن، خانة سعر PriceTierTable — طباعة amount-row الآن، ملخصا الرسم المحتويان Money، وسعرا الوحدة في LineItemRow) — القياسات مكتوبة في البند 7، والنظر بالعين لك في جولتك أو في جولة الدمج البصري. مكوناتك الأخرى كلها كما تركتها عند 6746a2aa.
+
 ## الجولة الثانية (قرارات المالك) — سجل التنفيذ والفحوص
 
 - **التنفيذ:** القرار 5 (تصغير الرقم درجة) + القرار 4 (CameraIcon في البئر — تعديل §5.1) نُفذا وارتفعا (f3ec6def، 349397c2)؛ القرار 1 معتمد كما طُبق؛ القرار 3 مسجل للوكيل الأول؛ القرار 2 حلّ بنفسه (f3ec6def: إعادة الاستعلام الحي + قراءة الخانة الأولى — الرحلة 27→12→27 قياسًا).

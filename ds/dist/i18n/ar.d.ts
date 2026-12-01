@@ -4874,6 +4874,10 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "بيانات غير مكتملة";
     };
+    'lab.h.chartCard': {
+        readonly kind: "title";
+        readonly text: "غلاف الرسم المشترك";
+    };
     'lab.h.chartBars': {
         readonly kind: "title";
         readonly text: "أعمدة مبيعات الأيام";

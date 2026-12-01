@@ -23,8 +23,8 @@
  *   «<العنوان>، <النتيجة>» announcement rides aria-live polite; no count.
  */
 import { t } from '../../i18n/ar';
-import { Money } from '../Money/Money';
-import { Button } from '../Button/Button';
+import { Money } from '../Money/index';
+import { Button } from '../Button/index';
 import { FieldErrorIcon } from '../../icons';
 import { usePress } from '../../lib/use-press';
 import type { ReviewCardProps } from './ReviewCard.types';
@@ -65,7 +65,7 @@ export function ReviewCard({
               onReopen ? 'mds-review-card-collapsed--pressable' : '',
             ].join(' ')}
             role={onReopen ? 'button' : undefined}
-            aria-label={`${label}، ${resultLabel ?? ''}`}
+            aria-label={[label, resultLabel].filter(Boolean).join(t('sr.listSeparator'))}
             aria-disabled={!onReopen || undefined}
             {...(onReopen ? pressProps : {})}
             onClick={onReopen}
@@ -73,7 +73,7 @@ export function ReviewCard({
             <span className="mds-review-card-collapsed-label">{label}</span>
             <span className="mds-review-card-collapsed-result">{resultLabel}</span>
             <span className="mds-visually-hidden" aria-live="polite">
-              {`${label}، ${resultLabel ?? ''}`}
+              {[label, resultLabel].filter(Boolean).join(t('sr.listSeparator'))}
             </span>
           </div>
         ) : (
@@ -106,9 +106,9 @@ export function ReviewCard({
               })}
             </div>
             {saveState === 'failed' ? (
-              <div className="mds-review-card-error" role="alert">
+              <div className="mds-review-card-error mds-field-error-row" role="alert">
                 <FieldErrorIcon size={16} weight="bold" />
-                <span>{t('manage.failedSave')}</span>
+                <span className="mds-type-caption-strong">{t('manage.failedSave')}</span>
               </div>
             ) : null}
           </>

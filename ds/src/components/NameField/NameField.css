@@ -38,21 +38,8 @@
 }
 
 /* The error line: under the field (field-to-help), the bold caption in
-   status-problem-fg (C-08). */
-.mds-name-field-error {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-4);
-  margin-block-start: var(--mds-layout-field-to-help);
-  color: var(--mds-color-status-problem-fg);
-}
-
-.mds-name-field-error span {
-  font-family: var(--mds-type-caption-strong-font);
-  font-size: var(--mds-type-caption-strong-size);
-  line-height: var(--mds-type-caption-strong-line);
-  font-weight: var(--mds-type-caption-strong-weight);
-}
+   status-problem-fg (C-08) — the shared mds-field-error-row +
+   mds-type-caption-strong (base.css) own the pattern. */
 
 /* The list: in-flow (static), a Surface look with r-md and the vertical
    padding 4; at most five row-plain rows. NO absolute, NO fixed (ق2). */
@@ -85,9 +72,7 @@
 }
 
 .mds-name-field-row-value {
-  font-family: var(--mds-type-body-font);
-  font-size: var(--mds-type-body-size);
-  line-height: var(--mds-type-body-line);
+  /* the body rhythm rides the shared mds-type-body class (base.css) */
   overflow-wrap: anywhere;
 }
 

@@ -110,21 +110,9 @@
 }
 
 /* The error line: under the grid at field-to-help, the bold caption in
-   status-problem-fg (C-08) with the 16 bold error icon. */
-.mds-choice-grid-error {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-4);
-  margin-block-start: var(--mds-layout-field-to-help);
-  color: var(--mds-color-status-problem-fg);
-}
-
-.mds-choice-grid-error span {
-  font-family: var(--mds-type-caption-strong-font);
-  font-size: var(--mds-type-caption-strong-size);
-  line-height: var(--mds-type-caption-strong-line);
-  font-weight: var(--mds-type-caption-strong-weight);
-}
+   status-problem-fg (C-08) with the 16 bold error icon — the shared
+   mds-field-error-row + mds-type-caption-strong (base.css) own the
+   pattern; this file adds nothing on top. */
 
 /* The native :disabled half — the attribute may arrive without the
    --disabled class (the probe sets it directly, 23.2). */

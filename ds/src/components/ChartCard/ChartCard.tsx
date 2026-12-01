@@ -47,7 +47,9 @@ export function ChartCard({
     >
       <span className="mds-chart-card-head">
         <span className="mds-chart-card-summary mds-type-title-card">{label}</span>
-        {onPress ? <AskAboutThis label={caption ?? label} onPress={onPress} /> : null}
+        {onPress ? (
+          <AskAboutThis label={caption ?? (typeof label === 'string' ? label : '')} onPress={onPress} />
+        ) : null}
       </span>
       <span className="mds-chart-card-body">
         {state === 'loading' ? (

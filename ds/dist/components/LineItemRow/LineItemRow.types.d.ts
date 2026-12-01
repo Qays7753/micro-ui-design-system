@@ -7,6 +7,7 @@
  * to the first agent's MA3 — until it merges the integer QuantityStepper
  * ships and the fractional case rides «يُكمَّل بعد الدمج» (REPORT-B).
  */
+import type { ReactNode } from 'react';
 export interface LineItemRowProps {
     /** The line description («فستان سهرة») — one line, clipped with «…». */
     label: string;
@@ -15,8 +16,9 @@ export interface LineItemRowProps {
     onQuantityChange?: (value: number) => void;
     /** The unit word the app supplies («قطعة»، «م»، «كغ»). */
     unit?: string;
-    /** The optional end caption from the app (the unit price). */
-    caption?: string;
+    /** The optional end caption from the app (the unit price) — a string,
+     *  or a Money node: و-2 item 8 lets the amount ride Money here. */
+    caption?: ReactNode;
     /** Row press OR the edit icon — the app opens the P-62 sheet. */
     onEdit?: () => void;
     /** The locked variant: no input, the whole press → onLockedPress. */

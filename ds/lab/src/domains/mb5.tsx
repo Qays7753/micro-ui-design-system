@@ -12,7 +12,7 @@ import { useState } from 'react';
 import {
   CatAdsIcon, CatEquipmentIcon, CatGasIcon, CatMaterialsIcon, CatOtherIcon,
   CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, ChoiceGrid,
-  DateLine, LineItemRow, NameField, OpCollectPayIcon, OpExpenseIcon,
+  DateLine, LineItemRow, Money, NameField, OpCollectPayIcon, OpExpenseIcon,
   OpOwnerIcon, OpSaleIcon, QuickActions, ReviewCard, Surface, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
@@ -142,7 +142,7 @@ function LineItemRowGarden() {
             label="فستان سهرة"
             quantity={qty}
             unit={t('manage.qtyUnitPiece')}
-            caption="25 د"
+            caption={<Money value="25" />}
             onQuantityChange={setQty}
             onEdit={() => setMsg(t('manage.aEdit'))}
           />

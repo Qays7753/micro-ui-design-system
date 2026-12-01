@@ -170,7 +170,7 @@ export function DayTimeline({
                         }}
                         onClick={() => item.onPress?.()}
                       >
-                        <span className="mds-day-timeline-block-title">{item.label}</span>
+                        <span className="mds-day-timeline-block-title mds-type-label-strong mds-truncate">{item.label}</span>
                         <span className="mds-day-timeline-block-time">{item.time}</span>
                       </button>
                     );

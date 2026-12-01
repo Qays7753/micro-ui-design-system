@@ -19,7 +19,7 @@
 import { useState } from 'react';
 import { t } from '../../i18n/ar';
 import { CalendarIcon, ExpandIcon, FieldErrorIcon } from '../../icons';
-import { MonthGrid } from '../MonthGrid/MonthGrid';
+import { MonthGrid } from '../MonthGrid/index';
 import { formatDateParts } from '../../lib/format-period';
 
 /** The component's contract is ISO (§2.4); the library's date strings are
@@ -80,7 +80,7 @@ export function DateLine({
         type="button"
         className={['mds-date-line-row', disabled ? 'mds-date-line-row--disabled' : ''].join(' ')}
         aria-expanded={open}
-        aria-label={`${text}، ${inWords}`}
+        aria-label={[text, inWords].filter(Boolean).join(t('sr.listSeparator'))}
         disabled={disabled}
         onClick={() => !disabled && setOpen((o) => !o)}
       >
@@ -96,9 +96,9 @@ export function DateLine({
         </span>
       </button>
       {error ? (
-        <div className="mds-date-line-error" role="alert">
+        <div className="mds-date-line-error mds-field-error-row" role="alert">
           <FieldErrorIcon size={16} weight="bold" />
-          <span>{error}</span>
+          <span className="mds-type-caption-strong">{error}</span>
         </div>
       ) : null}
       {open ? (

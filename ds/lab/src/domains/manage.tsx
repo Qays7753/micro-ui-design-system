@@ -293,7 +293,7 @@ function ManageFinanceCompose() {
               label="فستان سهرة"
               quantity={lineQty}
               unit={ar['manage.qtyUnitPiece'].text}
-              caption="25 د"
+              caption={<Money value="25" />}
               onQuantityChange={setLineQty}
               onEdit={() => setQaMsg(ar['manage.aEdit'].text)}
             />

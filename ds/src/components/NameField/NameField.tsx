@@ -31,9 +31,9 @@ import './NameField.css';
 function normalize(text: string): string {
   return text
     .replace(/[\u064B-\u0650\u0670]/g, '')
-    .replace(/[أإآ]/g, 'ا')
-    .replace(/ة/g, 'ه')
-    .replace(/ى/g, 'ي');
+    .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+    .replace(/\u0629/g, '\u0647')
+    .replace(/\u0649/g, '\u064A');
 }
 
 /** Contains-match with the source index of the first match, honoring the
@@ -46,7 +46,7 @@ function findMatch(label: string, query: string): number {
   for (let i = 0; i < label.length; i++) {
     const ch = label[i];
     if (/[\u064B-\u0650\u0670]/.test(ch)) continue;
-    const folded = ch.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+    const folded = ch.replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0629/g, '\u0647').replace(/\u0649/g, '\u064A');
     for (const c of folded) {
       norm += c;
       map.push(i);
@@ -94,7 +94,7 @@ function SuggestionRow({
       onMouseEnter={onHover}
       onClick={onPick}
     >
-      <span className="mds-name-field-row-value">{body}</span>
+      <span className="mds-name-field-row-value mds-type-body">{body}</span>
       {suggestion.caption ? (
         <span className="mds-name-field-row-caption">{suggestion.caption}</span>
       ) : null}
@@ -184,9 +184,9 @@ export function NameField({
         onKeyDown={onKeyDown}
       />
       {error ? (
-        <div className="mds-name-field-error" role="alert">
+        <div className="mds-name-field-error mds-field-error-row" role="alert">
           <FieldErrorIcon size={16} weight="bold" />
-          <span>{error}</span>
+          <span className="mds-type-caption-strong">{error}</span>
         </div>
       ) : null}
       {listOpen ? (

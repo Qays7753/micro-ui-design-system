@@ -303,6 +303,7 @@ export const arDomains = {
   'chart.all': { kind: 'button', text: 'الكل' },
   'chart.incomplete': { kind: 'help', text: 'بيانات غير مكتملة' },
   'chart.incompleteSr': { kind: 'screen-reader', text: 'بيانات غير مكتملة' },
+  'lab.h.chartCard': { kind: 'title', text: 'غلاف الرسم المشترك' },
   'lab.h.chartBars': { kind: 'title', text: 'أعمدة مبيعات الأيام' },
   'lab.h.chartNegative': { kind: 'title', text: 'أعمدة فيها خسارة' },
   'lab.h.chartRanked': { kind: 'title', text: 'أعلى العملاء بالقيمة' },

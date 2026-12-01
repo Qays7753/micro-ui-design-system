@@ -66,20 +66,7 @@
 
 /* The failed state: the ready error under the row, caption-strong in
    status-problem-fg — no warning badge, per the spec. */
-.mds-review-card-error {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-4);
-  margin-block-start: var(--mds-layout-field-to-help);
-  color: var(--mds-color-status-problem-fg);
-}
 
-.mds-review-card-error span {
-  font-family: var(--mds-type-caption-strong-font);
-  font-size: var(--mds-type-caption-strong-size);
-  line-height: var(--mds-type-caption-strong-line);
-  font-weight: var(--mds-type-caption-strong-weight);
-}
 
 /* The collapsed row: row-plain (56, ق3 measured) inside the surface —
    the title body in text-secondary, the result caption-strong in

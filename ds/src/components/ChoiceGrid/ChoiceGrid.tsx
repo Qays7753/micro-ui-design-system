@@ -120,9 +120,9 @@ export function ChoiceGrid({
         </div>
       </div>
       {error ? (
-        <div className="mds-choice-grid-error" role="alert">
+        <div className="mds-choice-grid-error mds-field-error-row" role="alert">
           <FieldErrorIcon size={16} weight="bold" />
-          <span>{error}</span>
+          <span className="mds-type-caption-strong">{error}</span>
         </div>
       ) : null}
     </div>

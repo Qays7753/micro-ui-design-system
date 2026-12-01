@@ -15,6 +15,8 @@
  * - Market prices are not project amounts: hidden mode leaves them.
  */
 import { t, getMoneyTexts } from '../../i18n/ar';
+import { AmountVisibilityProvider } from '../../lib/amount-visibility';
+import { Money } from '../Money/index';
 import { formatMoney } from '../../lib/format-money';
 import { usePress } from '../../lib/use-press';
 import { CameraIcon } from '../../icons';
@@ -105,7 +107,12 @@ export function ListingCard({
         ) : value !== undefined ? (
           <span className="mds-listing-card-price">
             {tone === 'tiers' ? <span className="mds-listing-card-unit">{t('listing.from')}</span> : null}
-            <span className="mds-number-lg">{formatMoney(value, { texts: getMoneyTexts() }).display}</span>
+            {/* و-2 item 8: every amount rides Money — and market prices are
+                NOT project amounts (9.9), so the provider reset keeps them
+                visible when the app hides project amounts (23.22). */}
+            <AmountVisibilityProvider hidden={false}>
+              <Money value={value} size="lg" />
+            </AmountVisibilityProvider>
             {caption ? <span className="mds-listing-card-unit">{t('listing.perUnit', { unit: caption })}</span> : null}
           </span>
         ) : null}

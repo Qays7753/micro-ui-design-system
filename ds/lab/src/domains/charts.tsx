@@ -12,7 +12,8 @@
 import { useState } from 'react';
 import {
   AskAnswer, ChartBars, ChartCard, ChartCompare, ChartLine, ChartRanked, ChartStacked,
-  ContextBar, HeroSurface, Metric, Money, NotificationsButton, ProjectSwitcher, Surface, Tile,
+  ContextBar, HeroSurface, Metric, MetricSmall, Money, NotificationsButton, ProjectSwitcher,
+  Surface, Tile,
   ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
@@ -75,11 +76,38 @@ const TWO_WEEKS = [
   { label: 'سبت', value: 240, previous: 210 },
 ];
 
+function ChartCardGarden() {
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <ChartCard label={<>مبيعات ثلاثة أيام: <Money value="700" /></>} caption="مبيعات الأيام">
+          <ChartBars items={DAYS.slice(0, 3)} />
+        </ChartCard>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
+        <ChartCard label="مبيعات الأسبوع" caption="مبيعات الأسبوع" state="loading">
+          <ChartBars items={DAYS} />
+        </ChartCard>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
+        <ChartCard label="مبيعات الأسبوع" caption="مبيعات الأسبوع" state="empty">
+          <ChartBars items={DAYS} />
+        </ChartCard>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">أقل من نقطتين (§8.0)</span>
+        <ChartCard label={<>مبلغ وحيد: <Money value="640" /></>} caption="المبلغ">
+          <MetricSmall label="المبلغ" value="640" trailing="د" />
+        </ChartCard>
+      </div>
+    </div>
+  );
+}
+
 function ChartBarsGarden() {
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <ChartCard label="مبيعات الأسبوع: 1,400 د، أعلى يوم الخميس" caption="مبيعات الأسبوع" onPress={() => {}}>
+        <ChartCard label={<>مبيعات الأسبوع: <Money value="1,400" />، أعلى يوم الخميس</>} caption="مبيعات الأسبوع" onPress={() => {}}>
           <ChartBars items={DAYS} />
         </ChartCard>
       </div>
@@ -110,7 +138,7 @@ function ChartRankedGarden() {
 function ChartLineGarden() {
   return (
     <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-      <ChartCard label="حركة سنة: من 900 د إلى أعلى، صاعدة غالبًا" caption="حركة السنة" onPress={() => {}}>
+      <ChartCard label={<>حركة سنة: من <Money value="900" /> إلى أعلى، صاعدة غالبًا</>} caption="حركة السنة" onPress={() => {}}>
         <ChartLine items={YEAR} />
       </ChartCard>
     </div>
@@ -178,6 +206,7 @@ function ChartsCompose() {
 }
 
 export const chartSections: DomainSection[] = [
+  { id: 'chart-card', name: t('lab.h.chartCard'), content: <ChartCardGarden /> },
   { id: 'chart-bars', name: t('lab.h.chartBars'), content: <ChartBarsGarden /> },
   { id: 'chart-ranked', name: t('lab.h.chartRanked'), content: <ChartRankedGarden /> },
   { id: 'chart-line', name: t('lab.h.chartLine'), content: <ChartLineGarden /> },

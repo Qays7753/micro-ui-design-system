@@ -22,8 +22,8 @@
  */
 import { t } from '../../i18n/ar';
 import { EditIcon, FieldErrorIcon } from '../../icons';
-import { IconButton } from '../IconButton/IconButton';
-import { QuantityStepper } from '../QuantityStepper/QuantityStepper';
+import { IconButton } from '../IconButton/index';
+import { QuantityStepper } from '../QuantityStepper/index';
 import { usePress } from '../../lib/use-press';
 import type { LineItemRowProps } from './LineItemRow.types';
 import './LineItemRow.css';
@@ -70,7 +70,7 @@ export function LineItemRow({
           {!locked && onEdit ? (
             <span className="mds-line-item-row-edit" onPointerDown={stopPointer} onClick={stopPointer}>
               <IconButton
-                label={`${t('manage.aEdit')}، ${label}`}
+                label={[t('manage.aEdit'), label].filter(Boolean).join(t('sr.listSeparator'))}
                 onPress={onEdit}
                 density="large"
               >
@@ -81,8 +81,10 @@ export function LineItemRow({
         </div>
         <div className="mds-line-item-row-line2">
           {locked ? (
-            <span className="mds-line-item-row-qtytext">
-              {`${label}، ${t('lineItem.quantity')} ${srQuantity}، ${t('sr.read_only')}`}
+            <span className="mds-line-item-row-qtytext mds-type-body">
+              {[label, `${t('lineItem.quantity')} ${srQuantity}`, t('sr.read_only')]
+                .filter(Boolean)
+                .join(t('sr.listSeparator'))}
             </span>
           ) : (
             <span className="mds-line-item-row-editor" onPointerDown={stopPointer} onClick={stopPointer}>
@@ -100,9 +102,9 @@ export function LineItemRow({
         </div>
       </div>
       {error ? (
-        <div className="mds-line-item-row-error" role="alert">
+        <div className="mds-line-item-row-error mds-field-error-row" role="alert">
           <FieldErrorIcon size={16} weight="bold" />
-          <span>{error}</span>
+          <span className="mds-type-caption-strong">{error}</span>
         </div>
       ) : null}
     </div>
