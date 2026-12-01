@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ar } from '../../i18n/ar';
 import { IconButton } from '../IconButton/index';
-import { BackIcon } from '../../icons';
+import { Button } from '../Button/index';
+import { BackIcon, PlusIcon } from '../../icons';
 import { PageHeader } from './PageHeader';
 import { PageHeaderStates } from './PageHeader.states';
 
@@ -102,5 +103,34 @@ describe('PageHeader (BRIEF 9.1, 23.16, 23.20)', () => {
     );
     expect(container.querySelector('.mds-page-header-end')).not.toBeNull();
     expect(PageHeaderStates).toContain('withTrailing');
+  });
+
+  it('MANAGE §3.13: the «عملية جديدة» creation button rides the title line\'s end', () => {
+    // the manage pattern, exactly as the app composes it (§3.13-1): the
+    // existing end place (1.7 ت1) — NOT a new option — carrying a
+    // secondary sm Button on canvas (ت3: surface fill + hairline edge),
+    // the plus icon 20 at the start, the a.new_operation label.
+    const { container } = render(
+      <PageHeader
+        label={ar['nav.orders'].text}
+        trailing={
+          <Button variant="secondary" size="sm" mode="canvas" onPress={() => undefined}>
+            <PlusIcon />
+            {ar['a.new_operation'].text}
+          </Button>
+        }
+      />,
+    );
+    // the button lives in the header's end slot, named from the catalog
+    const end = container.querySelector('.mds-page-header-end') as HTMLElement;
+    expect(end).not.toBeNull();
+    const button = end.querySelector('button') as HTMLElement;
+    expect(button.textContent).toContain(ar['a.new_operation'].text);
+    expect(button.querySelector('svg')).not.toBeNull();
+    expect(button.className).toContain('mds-button--secondary');
+    expect(button.className).toContain('mds-button--sm');
+    // the title line keeps its anatomy: the title, then the end slot
+    const title = container.querySelector('.mds-page-header-title') as HTMLElement;
+    expect(title.textContent).toBe(ar['nav.orders'].text);
   });
 });
