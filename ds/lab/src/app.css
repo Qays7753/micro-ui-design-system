@@ -309,6 +309,19 @@
    overflows the clipped frame (measured: panel 561 in a 420 stage). */
 .lab-sheet-stage--full .mds-sheet {
   height: 100%;
+  block-size: 100%;
+  max-block-size: 100%;
+}
+
+/* The merge's sheet-stage panel rule (block-size: 480px, the flex
+   specimen anatomy from the second agent's m23 round) must not reach
+   THIS stage: the --full frame is 420 and the panel fills the SHEET
+   (100%), or it escapes 60px above the frame's clip and the header's
+   «رجوع» falls out of hit-testing (reproduced and fixed on the merged
+   tree itself — the ds-states «رجوع» [sheet] :active violation). */
+.lab-sheet-stage--full .mds-sheet-panel {
+  block-size: 100%;
+  max-block-size: 100%;
 }
 
 /* The bar presents its real pin INSIDE the frame: absolute at the

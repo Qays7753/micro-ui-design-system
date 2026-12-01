@@ -3748,6 +3748,10 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "كشف الحقل";
     };
+    readonly 'state.manageForm': {
+        readonly kind: "badge";
+        readonly text: "نموذج مانج";
+    };
     readonly 'state.fractionFull': {
         readonly kind: "badge";
         readonly text: "خانات كاملة";
