@@ -33,6 +33,16 @@ export function SegmentedControl({
   ref,
   ...rest
 }: SegmentedControlProps) {
+  // MANAGE §3.8 (criterion 2): the control REFUSES more than 4 segments —
+  // a warning in development, and only the first four ever render.
+  let shown = leading;
+  if (leading.length > 4) {
+    if (process.env.NODE_ENV !== 'production') {
+      // eslint-disable-next-line no-console -- the spec's own dev warning (§3.8 ق2)
+      console.warn('SegmentedControl: at most four segments render (MANAGE 3.8) — the rest are cut. Long or field-revealing choices belong to Radio.');
+    }
+    shown = leading.slice(0, 4);
+  }
   return (
     <div
       ref={ref}
@@ -43,7 +53,7 @@ export function SegmentedControl({
       aria-label={label}
       {...rest}
     >
-      {leading.map((segment) => (
+      {shown.map((segment) => (
         <Segment
           key={segment.value}
           segment={segment}

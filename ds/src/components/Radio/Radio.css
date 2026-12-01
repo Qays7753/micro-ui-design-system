@@ -111,3 +111,60 @@
     transition: none;
   }
 }
+
+/* ---- MANAGE §3.8 (ن-خ24) — the reveal ---- */
+
+/* Each option: the row label + the reveal underneath it. */
+.mds-radio-item {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The reveal's start inset: 36 from the row's start edge — the row's own
+   inline padding plus the circle's width (the spec's literal 36, in
+   tokens). The sweep is a MOUNT animation over grid-template-rows
+   0fr → 1fr — NOT height and never max-height (ح39's ban): the following
+   rows slide with the layout itself, the content fades in motion.quick
+   after the reveal-delay token (80). The element exists only while
+   selected (ق1), so the entrance
+   IS the animation — no open state to manage. */
+.mds-radio-reveal {
+  display: grid;
+  padding-inline: calc(var(--mds-layout-row-padding-inline) + var(--mds-size-checkbox));
+  padding-block-end: var(--mds-layout-row-line-gap);
+  animation: mds-radio-reveal-open var(--mds-motion-standard-ms) var(--mds-motion-standard-ease) both;
+}
+
+@keyframes mds-radio-reveal-open {
+  from {
+    grid-template-rows: 0fr;
+  }
+
+  to {
+    grid-template-rows: 1fr;
+  }
+}
+
+.mds-radio-reveal-content {
+  overflow: hidden;
+  min-height: 0;
+  animation: mds-radio-reveal-fade var(--mds-motion-quick-ms) var(--mds-motion-quick-ease) var(--mds-motion-reveal-delay-ms) both;
+}
+
+@keyframes mds-radio-reveal-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The light/reduced levels (ح39): the layout lands instantly — the
+     content's own fade is the only motion left. */
+  .mds-radio-reveal {
+    animation: none;
+  }
+}

@@ -5,5 +5,5 @@
  * the nothing-chosen submit state. The availability triple (§2.5) rides the
  * lab garden.
  */
-export declare const RadioStates: readonly ["default", "selected", "pressed", "focused", "disabled", "error"];
+export declare const RadioStates: readonly ["default", "selected", "pressed", "focused", "disabled", "error", "revealed"];
 export type RadioStateId = (typeof RadioStates)[number];

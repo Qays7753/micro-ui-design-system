@@ -269,6 +269,11 @@ export function App() {
   const [cbB, setCbB] = useState(false);
   const [cbC, setCbC] = useState(false);
   const [avail, setAvail] = useState('available');
+  // MA3.8: the manage payment question's live choice — «جزء» reveals
+  // AmountField under its row (ن-خ24).
+  const [paymentPick, setPaymentPick] = useState<string>('full');
+  // MA3.8: the manage box pick — «نقد» · «حساب».
+  const [boxPick, setBoxPick] = useState('cash');
   const [toggleDemo, setToggleDemo] = useState(true);
   const [toggleDemo2, setToggleDemo2] = useState(false);
   const [searchDemo, setSearchDemo] = useState('');
@@ -1378,6 +1383,21 @@ export function App() {
               onChange={setSegment3}
             />
           </div>
+          {/* MA3.8 (MANAGE §3.8): the manage box pick — the two-box
+              segmented control (cash · account), the selection rule's own
+              example for short non-revealing choices. */}
+          <div className="lab-row" data-ds-check="manage-box-segmented">
+            <span className="lab-label">{t('f.box')}</span>
+            <SegmentedControl
+              label={t('f.box')}
+              leading={[
+                { value: 'cash', label: t('f.cash') },
+                { value: 'account', label: t('f.account') },
+              ]}
+              value={boxPick}
+              onChange={setBoxPick}
+            />
+          </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.fourSegments')}</span>
             <SegmentedControl
@@ -2119,6 +2139,23 @@ export function App() {
                 { value: 'b', label: parties[1], disabled: true },
               ]}
               state="error"
+            />
+          </div>
+          {/* MA3.8 (MANAGE §3.8): the manage payment question — a choice
+              that REVEALS a field belongs to Radio, not the segments:
+              «جزء» reveals AmountField under its row (ن-خ24), really
+              wired: choosing it shows the field, choosing anything else
+              removes it. */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-payment-radio">
+            <span className="lab-label">{t('state.fieldReveal')}</span>
+            <Radio
+              label={t('f.prepayment_q')}
+              items={[
+                { value: 'full', label: t('f.prepayment_full') },
+                { value: 'part', label: t('f.prepayment_part'), reveal: <AmountField label={t('f.amount')} allowZero /> },
+              ]}
+              value={paymentPick}
+              onChange={setPaymentPick}
             />
           </div>
         </section>

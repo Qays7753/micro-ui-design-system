@@ -471,6 +471,9 @@ export const tokens = {
       "ms": 300,
       "ease": "ease-out"
     },
+    "reveal-delay": {
+      "ms": 80
+    },
     "growth": {
       "ms": 400,
       "ease": "ease-out",

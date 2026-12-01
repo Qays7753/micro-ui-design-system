@@ -5,7 +5,7 @@
  * NOT for instant settings (Toggle) and NOT for many options (a picker
  * sheet). The WHOLE row is the press zone; arrow keys walk the options.
  */
-import type { Ref } from 'react';
+import type { ReactNode, Ref } from 'react';
 import type { DataState } from '../../lib/types';
 
 export interface RadioOption {
@@ -17,6 +17,15 @@ export interface RadioOption {
   caption?: string;
   /** Disables this option alone. */
   disabled?: boolean;
+  /** MANAGE §3.8 (ن-خ24): an element shown under the row WHEN ITS ITEM IS
+   *  SELECTED, inset 36 from the start (the row's own inline padding plus
+   *  the circle's width) — AmountField under «جزء» (the manage payment
+   *  question). In the DOM ONLY while its item is the chosen one
+   *  (criterion 1); rides in with the in-place growth sweep (ح39: the
+   *  grid-rows sweep — never height, never max-height — the following
+   *  rows slide with the layout, the content fades in motion.quick after
+   *  80, reduced motion lands the layout instantly with the fade). */
+  reveal?: ReactNode;
 }
 
 export interface RadioProps {

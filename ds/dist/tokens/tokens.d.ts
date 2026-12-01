@@ -411,6 +411,9 @@ export declare const tokens: {
             readonly ms: 300;
             readonly ease: "ease-out";
         };
+        readonly "reveal-delay": {
+            readonly ms: 80;
+        };
         readonly growth: {
             readonly ms: 400;
             readonly ease: "ease-out";
