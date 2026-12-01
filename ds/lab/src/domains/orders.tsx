@@ -102,6 +102,7 @@ function DayTimelineGarden() {
 
 function AgendaListGarden() {
   const [opened, setOpen] = useState('');
+  const [presses, setPresses] = useState(0);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>

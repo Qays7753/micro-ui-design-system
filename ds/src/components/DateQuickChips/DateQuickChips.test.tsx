@@ -8,6 +8,15 @@ afterEach(() => {
   cleanup();
 });
 
+/** The spec's fixed clock: الجمعة 27/11/2026 — the QUICK items and the
+ * month sheet's «تاريخ آخر» expectations (تشرين الثاني 2026) sit in it.
+ * Without the pin the sheet anchors on the REAL today and every month
+ * after 11/2026 fails (the clock drifted past the spec's data). */
+function pinToday(): void {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date(2026, 10, 27, 12, 0, 0));
+}
+
 const QUICK: DateQuickChipOption[] = [
   { value: '27/11/2026', label: 'اليوم' },
   { value: '26/11/2026', label: 'أمس' },
@@ -69,6 +78,7 @@ describe('DateQuickChips (BATCH2-SPECS §1.8)', () => {
   });
 
   it('«تاريخ آخر» with no custom date opens THE composition month sheet (§3.4-2)', () => {
+    pinToday();
     const onChange = vi.fn();
     render(<DateQuickChips label="تاريخ البيع" items={QUICK} onChange={onChange} />);
     press(screen.getByRole('radio', { name: ar['dateQuick.other'].text }));
@@ -83,6 +93,7 @@ describe('DateQuickChips (BATCH2-SPECS §1.8)', () => {
   });
 
   it('the sheet the chip opens respects the chips min and max (§1.8-3)', () => {
+    pinToday();
     render(<DateQuickChips label="تاريخ البيع" items={QUICK} min="27/11/2026" />);
     press(screen.getByRole('radio', { name: ar['dateQuick.other'].text }));
     const before = screen.getByRole('button', { name: /26 تشرين الثاني، خميس/ }) as HTMLButtonElement;
