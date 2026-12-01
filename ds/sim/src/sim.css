@@ -301,6 +301,139 @@ body {
   padding-bottom: calc(env(safe-area-inset-bottom) + var(--mds-space-16));
 }
 
+/* ── «ما الجديد» — زر شاشة الأدوار وسجلّ التحديثات (0.3.19) ─────────────
+    الزر تحت قائمة الأدوار في وسط الصفحة: واضح بلون من ألوان الهوية ولا
+    يزاحم اختيار الدور، وعليه علامة «جديد» صغيرة بلون الإشارة من الرموز
+    حين وصل تحديث لم يفتحه المالك بعد (حفظ على الجهاز). */
+
+.sim-role__meta {
+  display: flex;
+  justify-content: center;
+}
+
+.sim-whatsnew__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: var(--mds-space-8);
+  padding-inline: var(--mds-space-8);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-signal);
+  color: var(--mds-color-on-anchor);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: 600;
+}
+
+/* سجلّ التحديثات داخل الورقة — الأحدث أولًا، ولكل نسخة فقراتها الأربع. */
+.sim-whatsnew {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-to-section);
+}
+
+.sim-whatsnew__entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-16);
+  padding: var(--mds-space-16);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-surface-well);
+}
+
+.sim-whatsnew__head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+
+.sim-whatsnew__version {
+  margin: 0;
+}
+
+.sim-whatsnew__chip {
+  padding-inline: var(--mds-space-8);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-anchor);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: 600;
+}
+
+.sim-whatsnew__date {
+  margin-inline-start: auto;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-whatsnew__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+.sim-whatsnew__section-title {
+  margin: 0;
+  color: var(--mds-color-brand-text);
+}
+
+.sim-whatsnew__list {
+  margin: 0;
+  padding-inline-start: var(--mds-space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+}
+
+/* «جرّبه هنا» — كل صف: دور ثم الشاشة والزر بالضبط. */
+.sim-whatsnew__try {
+  margin: 0;
+  padding-inline-start: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+.sim-whatsnew__try-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-whatsnew__role {
+  flex: none;
+  padding-inline: var(--mds-space-8);
+  border-radius: var(--mds-radius-full);
+  border: 1px solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-surface);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: 600;
+  color: var(--mds-color-brand-anchor);
+}
+
+.sim-whatsnew__where {
+  min-width: 0;
+}
+
+
 /* ── The screens (SA7 · §5.1) ────────────────────────────────────────── */
 
 /* §5.4.1: the SIM bar takes the top safe area itself, so the ContextBar

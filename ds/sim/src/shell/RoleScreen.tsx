@@ -3,7 +3,8 @@
  * area like the cover (§9.ب 4), NO sim bar. م4: شارة النسخة هنا فقط، ولوحة
  * المحاكاة تفتح منها بضغطة مطوّلة (الشريط العلوي مخفي افتراضيًا في التجربة). The symbol at 64 centered, then a
  * Surface with the five role rows (title + second line ONLY — no explanation
- * text), «أعد البيانات» with its ConfirmSheet, and the version at the bottom.
+ * text), «ما الجديد» (0.3.19: سجلّ التحديثات بعلامة «جديد» لما لم يُفتح)،
+ * «أعد البيانات» with its ConfirmSheet, and the version at the bottom.
  */
 import { useState } from 'react';
 import {
@@ -20,6 +21,8 @@ import { useSimDispatch } from '../state/store';
 import type { Screen } from '../state/types';
 import { MicroSymbol } from '../motion/MicroSymbol';
 import { VersionBadge } from './VersionBadge';
+import { WhatsNewSheet } from './WhatsNewSheet';
+import { hasUnseenWhatsNew } from '../whatsNew';
 
 /** §5.8: each role's FIRST screen. */
 const FIRST_SCREEN: Record<SimRole, Screen> = {
@@ -49,6 +52,11 @@ const ROWS: readonly RoleRow[] = [
 export function RoleScreen({ onOpenPanel }: { onOpenPanel?: () => void } = {}) {
   const dispatch = useSimDispatch();
   const [confirmOpen, setConfirmOpen] = useState(false);
+  // «ما الجديد» (طلب المالك، 0.3.19): زر بلون من ألوان الهوية تحت قائمة
+  //  الأدوار — لا يزاحم اختيار الدور، وعليه علامة «جديد» صغيرة إن وصل
+  //  تحديث لم يفتحه المالك بعد (حفظ على الجهاز، مسموح في المحاكاة).
+  const [whatsOpen, setWhatsOpen] = useState(false);
+  const [whatsUnseen, setWhatsUnseen] = useState(() => hasUnseenWhatsNew());
 
   const enter = (role: SimRole) => {
     // ملحق الحركة 1.1 (§1.3 ق1): إطار طبقة الوصول الأول = توأم صورة البدء
@@ -87,6 +95,22 @@ export function RoleScreen({ onOpenPanel }: { onOpenPanel?: () => void } = {}) {
             />
           ))}
         </Surface>
+        <div className="sim-role__meta" data-sim-whatsnew-open="">
+          <Button
+            variant="secondary"
+            trailing={
+              whatsUnseen ? <span className="sim-whatsnew__badge">جديد</span> : undefined
+            }
+            onPress={() => {
+              // العلامة تنطفئ بفتح الصفحة (markWhatsNewSeen داخل الورقة) —
+              //  هنا نخفيها فورًا كي لا تبقى ظاهرة أثناء حركة فتح الورقة.
+              setWhatsUnseen(false);
+              setWhatsOpen(true);
+            }}
+          >
+            ما الجديد
+          </Button>
+        </div>
         <Button variant="text" onPress={() => setConfirmOpen(true)}>
           أعد البيانات
         </Button>
@@ -108,6 +132,7 @@ export function RoleScreen({ onOpenPanel }: { onOpenPanel?: () => void } = {}) {
           onDismiss={() => setConfirmOpen(false)}
         />
       ) : null}
+      {whatsOpen ? <WhatsNewSheet onDismiss={() => setWhatsOpen(false)} /> : null}
     </div>
   );
 }
