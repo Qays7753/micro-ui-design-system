@@ -3658,8 +3658,13 @@ export function App() {
               <ObjectRow label="درج الكاش الرئيسي؟" caption={t('row.sampleCaption')} onPress={() => setToastText(t('r.all_places'))} />
               <ObjectRow label="خزنة المنزل؟" caption={t('row.sampleCaption')} onPress={() => setToastText(t('r.all_places'))} />
               <span className="lab-note">{t('r.all_places')}</span>
-              <ActionBar label={t('r.finish')} onPress={() => setMangReconDone(true)} leading />
             </Surface>
+            {/* the finish bar rides the lab's bar stage — an ActionBar is
+                position: fixed and would float over the whole catalog
+                (the lab-bar-stage pattern makes it static in its frame) */}
+            <div className="lab-bar-stage">
+              <ActionBar label={t('r.finish')} onPress={() => setMangReconDone(true)} leading />
+            </div>
           </div>
 
           {/* 4.10 — المنتجات: القائمة (السطر الثاني سعران عبر Money) والمؤرشفة
