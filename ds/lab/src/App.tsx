@@ -45,10 +45,13 @@ function ManagePending({ component, note, onPress }: {
   note?: string;
   onPress?: () => void;
 }) {
+  /* m24 (ds-layout): the icon and the wrapping label are DIFFERENT types —
+   * role classes keep the gate's first-class grouping from pairing a 20px
+   * glyph span with the 80px wrapped label span of a long note. */
   const body = (
     <>
-      <span aria-hidden="true">⏳</span>
-      <span>يُكمَّل بعد الدمج — {component} (مبني على design-system-b، الوكيل الثاني){note ? ` — ${note}` : ''}</span>
+      <span className="lab-pending-icon" aria-hidden="true">⏳</span>
+      <span className="lab-pending-text">يُكمَّل بعد الدمج — {component} (مبني على design-system-b، الوكيل الثاني){note ? ` — ${note}` : ''}</span>
     </>
   );
   if (onPress) {

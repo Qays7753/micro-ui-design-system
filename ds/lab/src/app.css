@@ -690,6 +690,17 @@
   line-height: 20px;
 }
 
+/* m24 role classes (see App.tsx): the 20px glyph never shares a height band
+   with the wrapped label — the icon keeps its own box, the label wraps. */
+.lab-pending-icon {
+  flex: 0 0 auto;
+  line-height: 20px;
+}
+
+.lab-pending-text {
+  min-width: 0;
+}
+
 button.lab-pending {
   width: 100%;
   min-height: 48px;
