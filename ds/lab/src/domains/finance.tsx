@@ -175,6 +175,9 @@ function FinanceCompose() {
      label never flipped and the amounts never hid; both signatures
      stayed flat and the gate read the press inert). */
   const [heroHidden, setHeroHidden] = useState(false);
+  // The compose's fund cards answer their press (the lab-live lesson:
+  // an unwired card read inert — 327.250's bank card on webkit).
+  const [fundOpened, setFundOpened] = useState('');
   return (
     <AmountVisibilityProvider hidden={heroHidden}>
     <div className="lab-compose-screen" data-ds-check="finance-compose">
@@ -202,10 +205,11 @@ function FinanceCompose() {
         </Surface>
       </Section>
       <Section label={t('title.funds')} caption={3}>
+        <div role="status" aria-live="polite"><span className="lab-label">{fundOpened ? fundOpened : '—'}</span></div>
         <div className="mds-fund-card-list">
-          <FundCard label={CASH} variant="cash" value="271.250" caption={<>{ar['fund.lastMovement'].text} <Money value="12.500" flow="in" /> · اليوم</>} draft />
-          <FundCard label={BANK} variant="bank" value="327.250" caption={<>{ar['fund.lastMovement'].text} <Money value="18.500" flow="out" /> · اليوم</>} />
-          <FundCard label={WALLET} variant="wallet" value={-3} caption={<>{ar['fund.lastMovement'].text} <Money value={3} flow="out" /></>} />
+          <FundCard label={CASH} variant="cash" value="271.250" caption={<>{ar['fund.lastMovement'].text} <Money value="12.500" flow="in" /> · اليوم</>} draft onPress={() => setFundOpened(CASH)} />
+          <FundCard label={BANK} variant="bank" value="327.250" caption={<>{ar['fund.lastMovement'].text} <Money value="18.500" flow="out" /> · اليوم</>} onPress={() => setFundOpened(BANK)} />
+          <FundCard label={WALLET} variant="wallet" value={-3} caption={<>{ar['fund.lastMovement'].text} <Money value={3} flow="out" /></>} onPress={() => setFundOpened(WALLET)} />
         </div>
       </Section>
       <Section label={t('title.movements')} caption={5}>

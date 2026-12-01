@@ -26,6 +26,7 @@ probe-path resolution), so a sheet's own buttons can never close it for the
 scan — isolation after every press is the only honest ordering.
 """
 import json
+import os
 from pathlib import Path
 
 from common import CONFIG, Gate, gate_main, browser_session, DEFAULT_CONTEXT, LocalServer, resolve_page_target, wait_lab_ready
@@ -600,6 +601,16 @@ def run(gate: Gate, target, args):
                                 if disabled is None or disabled == base:
                                     problems.append(
                                         f"<button> «{el['text']}» shows no :disabled style change (23.2)")
+                                    if os.environ.get("DS_STATES_DEBUG"):
+                                        print(f"DBG disabled «{el['text']}» i={el['i']} sec={el['sec']}", flush=True)
+                                        print(f"  base    = {base}", flush=True)
+                                        print(f"  disable = {disabled}", flush=True)
+                                        # the resolver's current target, live:
+                                        live = page.evaluate(
+                                            "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
+                                            "if (!el && args.path) { el = document.querySelector(args.path); }"
+                                            "return el ? el.getAttribute('aria-label') + '/' + (el.disabled ? 'dis' : 'en') + '/' + el.closest('section[id]')?.id : null; }", arg)
+                                        print(f"  live    = {live}", flush=True)
                         # live-lab hygiene: a press opens real sheets/toasts —
                         # restore the clean page before the next element
                         page.evaluate(CLEANUP_JS)
