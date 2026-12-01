@@ -161,13 +161,18 @@ function EvidenceSlotGarden() {
   const TAKEN_A = 'https://picsum.photos/seed/delivery/288/216';
   const TAKEN_B = 'https://picsum.photos/seed/delivery2/288/216';
   const [taken, setTaken] = useState(TAKEN_A);
+  // The visible trace of the retake (the gallery's own counter pattern):
+  // the img swap alone changes no text, no label, no class — the press
+  // stays real but invisible to the page signatures.
+  const [retakes, setRetakes] = useState(0);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['evidence.title'].text} — photo</span>
         <EvidenceSlot mode="photo" value={photo} onChange={(v) => setPhoto(v)} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['evidence.photoTaken'].text}</span>
-        <EvidenceSlot mode="photo" value={taken} onChange={(v) => setTaken(v === '' ? TAKEN_A : v === TAKEN_A ? TAKEN_B : TAKEN_A)} />
+        <EvidenceSlot mode="photo" value={taken} onChange={(v) => { setTaken(v === '' ? (taken === TAKEN_A ? TAKEN_B : TAKEN_A) : v); if (v === '') setRetakes((n) => n + 1); }} />
+        <span className="lab-label">({retakes})</span>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.code')}</span>
         <EvidenceSlot mode="code" value={code} onChange={(v) => setCode(v)} error={ar['evidence.codeError'].text} />
