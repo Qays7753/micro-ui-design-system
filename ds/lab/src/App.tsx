@@ -268,6 +268,14 @@ export function App() {
   const [cbA, setCbA] = useState(true);
   const [cbB, setCbB] = useState(false);
   const [cbC, setCbC] = useState(false);
+  // MA3.14 — the manage form's two checkboxes: «إضافة إلى متتبّع الطلبات»
+  // (f.track, P-60) checked, and «من مالي الشخصي» (C-03's single box)
+  // unchecked by default — both Checkbox, never Toggle (the form rule).
+  const [trackPick, setTrackPick] = useState(true);
+  const [personalPick, setPersonalPick] = useState(false);
+  // MA3.14 — the form's own save cycle (the rule's context: a form
+  // saved by a button).
+  const [formSave, setFormSave] = useState<'idle' | 'sending' | 'saved'>('idle');
   const [avail, setAvail] = useState('available');
   // MA3.8: the manage payment question's live choice — «جزء» reveals
   // AmountField under its row (ن-خ24).
@@ -2126,6 +2134,32 @@ export function App() {
             <span className="lab-label">{t('state.errorRow')}</span>
             <Surface>
               <Checkbox label={t('kv.phone')} selected={cbC} onChange={setCbC} state="error" />
+            </Surface>
+          </div>
+          {/* MA3.14 (MANAGE §3.14): the manage form rule — inside a form
+              saved by a button it is Checkbox, NEVER Toggle. The two
+              manage cases on one real form: «إضافة إلى متتبّع الطلبات»
+              (f.track, P-60) checked, and «من مالي الشخصي» (C-03's
+              single box) unchecked by default; the primary «حفظ» rides
+              the MA3.4 lifecycle for the context itself (ActionBar
+              carries it in the real form sheet 4.1 — there it is the
+              sheet's own fixed bar). */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-form-checkbox">
+            <span className="lab-label">{t('state.manageForm')}</span>
+            <Surface>
+              <Checkbox label={t('f.track')} selected={trackPick} onChange={setTrackPick} />
+              <Checkbox label={t('f.personal_money')} selected={personalPick} onChange={setPersonalPick} />
+              <Button
+                className="lab-form-save"
+                saveState={formSave}
+                onSaveShown={() => setFormSave('idle')}
+                onPress={() => {
+                  setFormSave('sending');
+                  window.setTimeout(() => setFormSave('saved'), 450);
+                }}
+              >
+                {t('a.save')}
+              </Button>
             </Surface>
           </div>
         </section>

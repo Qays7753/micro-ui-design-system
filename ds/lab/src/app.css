@@ -651,3 +651,10 @@
   font-weight: var(--mds-type-body-strong-weight);
   color: var(--mds-color-text-primary);
 }
+
+/* MA3.14 — the manage form sample's primary save: full-width inside the
+   Surface, the form-sheet's own bar shape (ActionBar carries it in the
+   real sheet 4.1; the lab row keeps the specimen inline). */
+.lab-form-save {
+  width: 100%;
+}

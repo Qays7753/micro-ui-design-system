@@ -1076,6 +1076,7 @@ export const ar = {
   'lab.h.checkbox': { kind: 'title', text: 'بنود تُشَرّ مستقلة' },
   'state.errorRow': { kind: 'badge', text: 'حالة الخطأ' },
   'state.fieldReveal': { kind: 'badge', text: 'كشف الحقل' },
+  'state.manageForm': { kind: 'badge', text: 'نموذج مانج' },
   'state.fractionFull': { kind: 'badge', text: 'خانات كاملة' },
   'title.checkbox': { kind: 'title', text: 'مربع الاختيار' },
 
