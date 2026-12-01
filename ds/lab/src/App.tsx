@@ -143,7 +143,15 @@ export function App() {
   // rides the ActionBar's own loading cycle (a real pending phase — the
   // response closes the sheet).
   const [fullSheetOpen, setFullSheetOpen] = useState(false);
+  // The real overlay's fields carry real values too (the same lab-live
+  // rule: a fill that cannot land reads the field inert).
+  const [fullSheetAmount, setFullSheetAmount] = useState('');
+  const [fullSheetNote, setFullSheetNote] = useState('');
   const [fullSheetStageKey, setFullSheetStageKey] = useState(0);
+  // The stage's fields carry REAL local values (lab-live: a fill that
+  // cannot land reads the field inert). The anatomy proof is untouched.
+  const [fullSheetStageAmount, setFullSheetStageAmount] = useState('');
+  const [fullSheetStageNote, setFullSheetStageNote] = useState('');
   const [fullSheetSaving, setFullSheetSaving] = useState(false);
   const saveFullSheet = () => {
     setFullSheetSaving(true);
@@ -708,8 +716,8 @@ export function App() {
            the body's direct child — reserved at the bottom (ح12 rides the
            bar's own viewport pin). The save is a real pending phase. */
         <Sheet size="full" label={t('op.expense')} onDismiss={() => setFullSheetOpen(false)}>
-          <AmountField label={t('f.amount')} />
-          <TextField label={t('f.note')} />
+          <AmountField label={t('f.amount')} value={fullSheetAmount} onChange={setFullSheetAmount} />
+          <TextField label={t('f.note')} value={fullSheetNote} onChange={setFullSheetNote} />
           <DateQuickChips
             label={t('field.saleDate')}
             items={quickDates}
@@ -1676,8 +1684,8 @@ export function App() {
                 label={t('op.expense')}
                 onDismiss={() => setFullSheetStageKey(k => k + 1)}
               >
-                <AmountField label={t('f.amount')} />
-                <TextField label={t('f.note')} />
+                <AmountField label={t('f.amount')} value={fullSheetStageAmount} onChange={setFullSheetStageAmount} />
+                <TextField label={t('f.note')} value={fullSheetStageNote} onChange={setFullSheetStageNote} />
                 {/* The stage's proof is the ANATOMY (the header, the
                     fields directly on the surface, the reserved bar) —
                     the DateQuickChips are NOT here: their «تاريخ آخر»

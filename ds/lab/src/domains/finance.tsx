@@ -169,7 +169,14 @@ function PaymentProgressGarden() {
 
 function FinanceCompose() {
   const [paid, setPaid] = useState(35);
+  /* The hero's embedded toggle rides a REAL local hidden state (the
+     lab-live lesson: the compose screens sat under the app's master
+     provider, so the hero's onChange moved garden state only — the
+     label never flipped and the amounts never hid; both signatures
+     stayed flat and the gate read the press inert). */
+  const [heroHidden, setHeroHidden] = useState(false);
   return (
+    <AmountVisibilityProvider hidden={heroHidden}>
     <div className="lab-compose-screen" data-ds-check="finance-compose">
       <ContextBar
         label={t('sr.switchProject')}
@@ -184,9 +191,9 @@ function FinanceCompose() {
         trailing={ar['money.unit'].text}
         debt={t('metric.sourceFrom', { counted: '7 حركات' })}
         onDismiss={() => setPaid(paid)}
-        onChange={(visible) => setPaid(visible ? 35 : 40)}
+        onChange={(visible) => { setPaid(visible ? 35 : 40); setHeroHidden(!visible); }}
       />
-      <div role="status"><span className="lab-label">{paid === 40 ? 'مبالغ البطل مخفية' : 'مبالغ البطل ظاهرة'}</span></div>
+      <div role="status"><span className="lab-label">{heroHidden ? 'مبالغ البطل مخفية' : 'مبالغ البطل ظاهرة'}</span></div>
       {/* AmountVisibilityToggle inside the hero rides the lab master switch
           (23.22): the compose strip carries the real one. */}
       <Section label={t('title.needsYou')} caption={1}>
@@ -232,6 +239,7 @@ function FinanceCompose() {
         <TabBarTab label={t('nav.market')} onPress={() => undefined} />
       </TabBar>
     </div>
+    </AmountVisibilityProvider>
   );
 }
 

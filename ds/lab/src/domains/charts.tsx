@@ -11,7 +11,7 @@
  */
 import { useState } from 'react';
 import {
-  AskAnswer, ChartBars, ChartCard, ChartCompare, ChartLine, ChartRanked, ChartStacked,
+  AmountVisibilityProvider, AskAnswer, ChartBars, ChartCard, ChartCompare, ChartLine, ChartRanked, ChartStacked,
   ContextBar, HeroSurface, Metric, MetricSmall, Money, NotificationsButton, ProjectSwitcher,
   Surface, Tile,
   ar, t,
@@ -169,10 +169,13 @@ function ChartsCompose() {
   // 8.8: finance (bars under HeroSurface, the stacked in a Surface —
   // Disclosure «يُكمَّل بعد الدمج»), the Tile's own sparkline, and the
   // Ask answer hosting a chart. The hero's embedded visibility toggle is
-  // WIRED (the lab-live lesson: a pressed toggle with no onChange is a
-  // dead button) — the press answers in the row below the hero.
+  // WIRED through a REAL local provider (the lab-live lesson: the
+  // composes sat under the app's master provider — the onChange moved
+  // garden state only, the label never flipped, both signatures flat,
+  // the gate read the press inert).
   const [heroHidden, setHeroHidden] = useState(false);
   return (
+    <AmountVisibilityProvider hidden={heroHidden}>
     <div className="lab-compose-screen" data-ds-check="charts-compose">
       <ContextBar
         label={t('sr.switchProject')}
@@ -187,6 +190,7 @@ function ChartsCompose() {
         onChange={(visible) => setHeroHidden(!visible)}
       />
       <div role="status"><span className="lab-label">{heroHidden ? 'المبالغ مخفية من البطل' : 'مبالغ البطل ظاهرة'}</span></div>
+      {/* the provider closes before this screen's end */}
       <ChartCard label="مبيعات الأسبوع تحت البطل" caption="مبيعات الأسبوع">
         <ChartBars items={DAYS} />
       </ChartCard>
@@ -202,6 +206,7 @@ function ChartsCompose() {
       </AskAnswer>
       <Metric label="مبيعات الأسبوع" value="1,280" trailing="د" />
     </div>
+    </AmountVisibilityProvider>
   );
 }
 
