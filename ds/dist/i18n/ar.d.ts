@@ -2860,6 +2860,10 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "عرض فقط";
     };
+    readonly 'state.monthTitle': {
+        readonly kind: "badge";
+        readonly text: "عنوان الشهر";
+    };
     readonly 'lab.periodDayRow': {
         readonly kind: "badge";
         readonly text: "تنقّل يومي";

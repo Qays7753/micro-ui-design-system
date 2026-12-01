@@ -841,6 +841,7 @@ export const ar = {
   'monthGrid.modeSingle': { kind: 'badge', text: 'اختيار يوم' },
   'monthGrid.modeRange': { kind: 'badge', text: 'اختيار مدى' },
   'monthGrid.modeView': { kind: 'badge', text: 'عرض فقط' },
+  'state.monthTitle': { kind: 'badge', text: 'عنوان الشهر' },
   'lab.periodDayRow': { kind: 'badge', text: 'تنقّل يومي' },
   'lab.periodMonthOnlyRow': { kind: 'badge', text: 'شهر فقط' },
   'lab.h.money': { kind: 'title', text: 'شكل المبلغ ووحدته' },

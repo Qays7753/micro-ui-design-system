@@ -344,6 +344,15 @@ export function App() {
   // proof); the view garden shows the no-buttons anatomy.
   const [monthDay, setMonthDay] = useState<string | undefined>('30/11/2026');
   const [monthRange, setMonthRange] = useState<MonthGridRange | undefined>({ start: '02/11/2026', end: '05/11/2026' });
+  // MA3.10 — the month title garden: where the title appears it reads
+  // the formatPeriod month form («11/2026»-shaped, MANAGE §3.10) and the
+  // NAME stays with the screen reader. It starts at the CURRENT month
+  // (the 4.13 convention): at rest the jump button «هذا الشهر» never
+  // exists — it mounts only after a live step away and unmounts on its
+  // own press, so the states scan never meets it. The arrows really step
+  // the month and the grid follows; the November payment dots show when
+  // the garden walks back to them.
+  const [monthTitlePeriod, setMonthTitlePeriod] = useState<PeriodValue>({ size: 'month', start: thisMonth });
   // 4.15 — DatePicker: §3.4-10's data («30/11/2026» chosen at rest) plus
   // an empty garden whose pick demos the field's own sheet; the error
   // line shows when a save happens with nothing chosen (§3.4-4).
@@ -2556,6 +2565,28 @@ export function App() {
               month="12/2026"
               mode="view"
               items={{ '05/12/2026': 2, '20/12/2026': 3 }}
+            />
+          </div>
+          {/* MA3.10 (MANAGE §3.10): the month title where it appears —
+              the formatPeriod month form «11/2026» (label-strong, the
+              month-only switcher's own anatomy: the static label is NOT a
+              button), the NAME for the screen reader only (ق1: no month
+              name in the visible text). The manage month-review shape: a
+              view-mode grid under the title, the arrows really step the
+              month and the grid follows — the November dots are the
+              section's own payment days. */}
+          <div className="lab-row lab-row--full" data-ds-check="month-title">
+            <span className="lab-label">{t('state.monthTitle')}</span>
+            <PeriodSwitcher
+              items={['month']}
+              value={monthTitlePeriod}
+              onChange={setMonthTitlePeriod}
+            />
+            <MonthGrid
+              className="lab-month-full"
+              month={monthTitlePeriod.start.slice(3)}
+              mode="view"
+              items={monthItems}
             />
           </div>
         </section>
