@@ -128,8 +128,11 @@ function DateLineGarden() {
 }
 
 function LineItemRowGarden() {
-  const [qty, setQty] = useState(1);
-  const [qty2, setQty2] = useState(2);
+  // The lab-live lesson (REPORT-B item 4): the FIRST sample started at 1 —
+  // one «−» press to the floor and every retry after read inert. The
+  // specimens start ABOVE the floor so both stepper directions stay live.
+  const [qty, setQty] = useState(3);
+  const [qty2, setQty2] = useState(4);
   const [msg, setMsg] = useState('');
   return (
     <div>

@@ -9,6 +9,7 @@
  * «توزيع الخارج») is likewise absent: the stacked chart rides a
  * plain Surface in the compose.
  */
+import { useState } from 'react';
 import {
   AskAnswer, ChartBars, ChartCard, ChartCompare, ChartLine, ChartRanked, ChartStacked,
   ContextBar, HeroSurface, Metric, Money, NotificationsButton, ProjectSwitcher, Surface, Tile,
@@ -139,7 +140,10 @@ function ChartCompareGarden() {
 function ChartsCompose() {
   // 8.8: finance (bars under HeroSurface, the stacked in a Surface —
   // Disclosure «يُكمَّل بعد الدمج»), the Tile's own sparkline, and the
-  // Ask answer hosting a chart. Frozen like every compose page.
+  // Ask answer hosting a chart. The hero's embedded visibility toggle is
+  // WIRED (the lab-live lesson: a pressed toggle with no onChange is a
+  // dead button) — the press answers in the row below the hero.
+  const [heroHidden, setHeroHidden] = useState(false);
   return (
     <div className="lab-compose-screen" data-ds-check="charts-compose">
       <ContextBar
@@ -152,7 +156,9 @@ function ChartsCompose() {
         value="1,280"
         trailing="د"
         direction={<span className="mds-type-caption-strong">+18%</span>}
+        onChange={(visible) => setHeroHidden(!visible)}
       />
+      <div role="status"><span className="lab-label">{heroHidden ? 'المبالغ مخفية من البطل' : 'مبالغ البطل ظاهرة'}</span></div>
       <ChartCard label="مبيعات الأسبوع تحت البطل" caption="مبيعات الأسبوع">
         <ChartBars items={DAYS} />
       </ChartCard>

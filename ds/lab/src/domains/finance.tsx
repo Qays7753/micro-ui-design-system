@@ -182,7 +182,9 @@ function FinanceCompose() {
         trailing={ar['money.unit'].text}
         debt={t('metric.sourceFrom', { counted: '7 حركات' })}
         onDismiss={() => setPaid(paid)}
+        onChange={(visible) => setPaid(visible ? 35 : 40)}
       />
+      <div role="status"><span className="lab-label">{paid === 40 ? 'مبالغ البطل مخفية' : 'مبالغ البطل ظاهرة'}</span></div>
       {/* AmountVisibilityToggle inside the hero rides the lab master switch
           (23.22): the compose strip carries the real one. */}
       <Section label={t('title.needsYou')} caption={1}>
