@@ -67,6 +67,20 @@ describe('TabBar (BRIEF 9.1, 23.16, 23.17)', () => {
     expect(css).toContain('max-width: var(--mds-size-tab-item-max-width)');
   });
 
+  it('DIAGNOSIS-PHONE #14: the bar carries its own width immunity (max-width 100vw); the labels\' 200% ellipsis (ج2) stays untouched', () => {
+    // The 0.3.19 narrow-display diagnosis: inside an expanding host the
+    // bar measured 402px on a 360 window — width: 100% follows the
+    // containing block. The belt caps the bar at the VISUAL viewport
+    // (100vw) whatever the host does. The labels' own truncation is the
+    // recorded final-round design question and is NOT changed here.
+    // Browser proof (the 402px host reproduction): scripts/verify-diag13-14.py.
+    const css = readFileSync(join(__dirname, 'TabBar.css'), 'utf8');
+    expect(css).toContain('max-width: 100vw');
+    const labelBlock = css.split('.mds-tab-label {')[1]?.split('}')[0] ?? '';
+    expect(labelBlock).toContain('white-space: nowrap');
+    expect(labelBlock).toContain('text-overflow: ellipsis');
+  });
+
   it('tabs are equal width (flex 1 1 0) per 23.20', () => {
     const css = readFileSync(join(__dirname, 'TabBar.css'), 'utf8');
     expect(css).toContain('flex: 1 1 0');

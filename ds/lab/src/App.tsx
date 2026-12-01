@@ -3276,6 +3276,22 @@ export function App() {
             </Surface>
           </div>
           <div className="lab-row lab-row--full">
+            <span className="lab-label">أطول تعليق — عيّنة 200%</span>
+            <Surface>
+              {/* DIAGNOSIS-PHONE #13: the caption WRAPS when it cannot fit
+                  (200%) instead of pushing the row past the screen — the
+                  verify script (scripts/verify-diag13-14.py) proves zero
+                  overflow and no clipping on this exact specimen at 200%
+                  on both engines. */}
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption="توريد مواد ومعدات للمطبخ الرئيسي · طلب 1178 · 9:40 ص"
+                trailing={t('row.sampleTime')}
+                onPress={() => setObjectOpen(true)}
+              />
+            </Surface>
+          </div>
+          <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.landed')}</span>
             <Surface>
               {/* 1.7 ت12: press replays the landing — the save closed its

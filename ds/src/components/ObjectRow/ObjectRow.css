@@ -43,9 +43,23 @@
 .mds-object-row-caption {
   /* type trio shared via .mds-type-caption (base.css, ds-dup) */
   color: var(--mds-color-text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* DIAGNOSIS-PHONE #13 (the 0.3.19 narrow-display round): the caption
+     WRAPS instead of clinging to one line. The old nowrap+ellipsis could
+     never engage inside real compositions — the row's intrinsic width
+     carried the full 200% caption line (387-402px on a 360/320 screen)
+     out past the viewport, and the caption was cut at the SCREEN edge
+     with no «…» at all. At 100% captions fit one line (23.4's anatomy
+     unchanged); at 200% the caption breaks to a second line and the row
+     grows in height — the same documented 200% story as Button's label
+     (23.20: «بخط 200% تنكسر لسطرين ويزيد الارتفاع») and the batch
+     text-scale rule (no clipping at 200%). The TITLE keeps its
+     documented one-line ellipsis (23.4: «يُقص بـ«…»»). overflow-wrap:
+     anywhere is the word-level half of the same promise: a squeezed text
+     column (the end column never shrinks, 23.4 item 5) breaks even a
+     single over-wide word instead of spilling it past the row — the same
+     safety LineItemRow's quantity text carries. */
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* The end column: width by content, NEVER truncated (23.4 item 5). */
