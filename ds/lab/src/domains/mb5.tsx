@@ -133,6 +133,9 @@ function LineItemRowGarden() {
   // specimens start ABOVE the floor so both stepper directions stay live.
   const [qty, setQty] = useState(3);
   const [qty2, setQty2] = useState(4);
+  // the ERROR row's quantity is real state too (lab-live: onChange={() => {}}
+  // made its minus a deliberate no-op).
+  const [errQty, setErrQty] = useState(5);
   const [msg, setMsg] = useState('');
   return (
     <div>
@@ -170,9 +173,9 @@ function LineItemRowGarden() {
         <Surface>
           <LineItemRow
             label="قماش ساتان"
-            quantity={0}
+            quantity={errQty}
             unit={t('manage.qtyUnitMeter')}
-            onQuantityChange={() => {}}
+            onQuantityChange={setErrQty}
             error={t('manage.errQty')}
           />
         </Surface>

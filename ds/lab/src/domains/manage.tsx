@@ -209,7 +209,9 @@ function ManageFinanceCompose() {
   const [catPresses, setCatPresses] = useState(0);
   const [customer, setCustomer] = useState('');
   const [saleDay, setSaleDay] = useState('2026-11-27');
-  const [lineQty, setLineQty] = useState(1);
+  // Above the stepper's floor (the lab-live lesson): at 1 the second
+  // minus press parks the value at 0 and every retry reads inert.
+  const [lineQty, setLineQty] = useState(3);
   const [reviewValue, setReviewValue] = useState<string | null>(null);
   const [reviewState, setReviewState] = useState<'idle' | 'sending' | 'failed'>('idle');
   return (
