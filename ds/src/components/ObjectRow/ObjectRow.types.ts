@@ -30,10 +30,14 @@ export interface ObjectRowProps {
    *  Money nodes inside, the ActivityLog text precedent; a string stays
    *  a string for every other row). */
   label: string | ReactNode;
-  /** The second line: caption 13/20 text-secondary, one line; must NOT
-   *  repeat the title (23.4). Omit for a one-line row (still 72 — the
-   *  mark starts it — text centered vertically, و-1 هـ1). */
-  caption?: string;
+  /** The second line: caption 13/20 text-secondary; must NOT repeat the
+   *  title (23.4). A string, or a node when the line carries amounts:
+   *  و-2 item 8 lets an amount ride Money inside a sentence (the products
+   *  row's «سعر البيع للوحدة <Money> · تكلفة الوحدة <Money>», 4.10). At
+   *  100% it fits one line; at 200% it WRAPS (DIAGNOSIS-PHONE #13). Omit
+   *  for a one-line row (still 72 — the mark starts it — text centered
+   *  vertically, و-1 هـ1). */
+  caption?: string | ReactNode;
   /** The end value: amount-row 16/24/600 tabular; never truncated. A
    *  FINANCIAL value arrives as a <Money> node (md size, batch-2 1.2);
    *  a plain string stays text (non-financial numbers). */

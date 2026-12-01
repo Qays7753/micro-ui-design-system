@@ -1424,6 +1424,7 @@ const sn = {
   "state.withCount": { kind: "badge", text: "مع عدد" },
   "state.emptySection": { kind: "badge", text: "فارغ" },
   "title.tile": { kind: "title", text: "البلاطات" },
+  "title.manageCompose": { kind: "title", text: "تركيب مانج" },
   "state.grid4": { kind: "badge", text: "شبكة 2×2" },
   "title.hero": { kind: "title", text: "السطح البطل" },
   "title.actionBar": { kind: "title", text: "شريط الإجراءات" },
@@ -5043,40 +5044,44 @@ function Le({
   label: e,
   onPress: n,
   loading: a = !1,
-  disabled: i = !1,
-  caption: r,
-  onRetry: s,
-  leading: o = !0,
-  trailing: d,
-  className: l,
-  id: u,
-  style: p,
-  ref: c,
-  ...f
+  saveState: i,
+  onSaveShown: r,
+  disabled: s = !1,
+  caption: o,
+  onRetry: d,
+  leading: l = !0,
+  trailing: u,
+  className: p,
+  id: c,
+  style: f,
+  ref: g,
+  ...b
 }) {
-  const g = xn(), b = g.keyboardHeight > 0 ? {
-    bottom: `calc(${g.keyboardHeight}px + env(safe-area-inset-bottom))`
-  } : void 0, k = ["mds-action-bar", o ? "mds-action-bar--more" : "", l].filter(Boolean).join(" ");
+  const k = xn(), w = k.keyboardHeight > 0 ? {
+    bottom: `calc(${k.keyboardHeight}px + env(safe-area-inset-bottom))`
+  } : void 0, y = ["mds-action-bar", l ? "mds-action-bar--more" : "", p].filter(Boolean).join(" ");
   return /* @__PURE__ */ h(
     "div",
     {
-      ref: c,
-      id: u,
-      style: { ...b, ...p },
-      className: k,
+      ref: g,
+      id: c,
+      style: { ...w, ...f },
+      className: y,
       role: "group",
       "aria-label": e,
-      ...f,
+      ...b,
       children: [
-        r ? /* @__PURE__ */ t(de, { variant: "text", onPress: s, className: "mds-action-bar-secondary", children: r }) : null,
+        o ? /* @__PURE__ */ t(de, { variant: "text", onPress: d, className: "mds-action-bar-secondary", children: o }) : null,
         /* @__PURE__ */ t(
           de,
           {
             variant: "primary",
             onPress: n,
             loading: a,
-            disabled: i,
-            leading: d,
+            saveState: i,
+            onSaveShown: r,
+            disabled: s,
+            leading: u,
             className: "mds-action-bar-primary",
             children: e
           }

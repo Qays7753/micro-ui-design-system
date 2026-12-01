@@ -22,6 +22,12 @@ export interface ActionBarProps {
     onPress: () => void;
     /** The primary button is loading (aria-busy + spinner, 23.24(1)). */
     loading?: boolean;
+    /** The primary button's save lifecycle (MANAGE §3.4 ح40 — the form
+     *  sheet's «حفظ» per 4.1): forwarded to the Button; the host app closes
+     *  the sheet in onSaveShown (4.1: no Toast, landed on the opener). */
+    saveState?: 'idle' | 'sending' | 'saved' | 'failed';
+    /** Button's saved-shown callback (§3.4 ن-خ19) — forwarded. */
+    onSaveShown?: () => void;
     /** The primary button is disabled (23.2). */
     disabled?: boolean;
     /** The secondary action's text — rendered as a text Button to the

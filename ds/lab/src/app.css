@@ -671,3 +671,68 @@
 .lab-form-save {
   width: 100%;
 }
+
+/* MA5 (PLAN-MANAGE): the «يُكمَّل بعد الدمج» slot — an MB5 component's
+   PLACE in the manage composition, marked not faked (the MA4 ruling: the
+   six moved to design-system-b; their positions stay visible here).
+   The pressable variant is a real button (the lab-live contract + the
+   ds-states press probe both demand :active/:disabled styling). */
+.lab-pending {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px dashed var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-canvas);
+  color: var(--mds-color-text-secondary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+button.lab-pending {
+  width: 100%;
+  min-height: 48px;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button.lab-pending:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+button.lab-pending:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+/* 4.10's component rows: one horizontal line at 100%; at 200% the row
+   flips to a column (the spec's own tight-space behavior, expressed in
+   rem so it engages exactly when the root font doubles — the SlotPicker
+   precedent). */
+.lab-component-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.lab-component-row > * {
+  min-width: 0;
+}
+
+.lab-component-row .lab-component-cost {
+  flex: 0 0 120px;
+}
+
+@media (max-width: 12rem) {
+  .lab-component-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lab-component-row .lab-component-cost {
+    flex-basis: auto;
+  }
+}

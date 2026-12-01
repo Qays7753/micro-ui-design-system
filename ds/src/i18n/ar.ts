@@ -914,6 +914,7 @@ export const ar = {
   'state.withCount': { kind: 'badge', text: 'مع عدد' },
   'state.emptySection': { kind: 'badge', text: 'فارغ' },
   'title.tile': { kind: 'title', text: 'البلاطات' },
+  'title.manageCompose': { kind: 'title', text: 'تركيب مانج' },
   'state.grid4': { kind: 'badge', text: 'شبكة 2×2' },
   'title.hero': { kind: 'title', text: 'السطح البطل' },
   'title.actionBar': { kind: 'title', text: 'شريط الإجراءات' },

@@ -25,6 +25,8 @@ export function ActionBar({
   label,
   onPress,
   loading = false,
+  saveState,
+  onSaveShown,
   disabled = false,
   caption,
   onRetry,
@@ -74,6 +76,8 @@ export function ActionBar({
         variant="primary"
         onPress={onPress}
         loading={loading}
+        saveState={saveState}
+        onSaveShown={onSaveShown}
         disabled={disabled}
         leading={trailing}
         className="mds-action-bar-primary"

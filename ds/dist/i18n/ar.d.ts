@@ -3152,6 +3152,10 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "البلاطات";
     };
+    readonly 'title.manageCompose': {
+        readonly kind: "title";
+        readonly text: "تركيب مانج";
+    };
     readonly 'state.grid4': {
         readonly kind: "badge";
         readonly text: "شبكة 2×2";

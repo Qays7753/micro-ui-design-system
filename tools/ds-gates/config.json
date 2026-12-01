@@ -372,13 +372,14 @@
     ]
   },
   "registry_exceptions": {
-    "_note": "unit 15 (lesson rule 76): catalog section ids whose kebab-case does not match the component folder name; text-override (3ج.1) demos the i18n override mechanism through Button specimens",
+    "_note": "unit 15 (lesson rule 76): catalog section ids whose kebab-case does not match the component folder name; text-override (3ج.1) demos the i18n override mechanism through Button specimens || manage-compose: MA5's manage composition page (PLAN-MANAGE §4.1-4.12) — a domain ASSEMBLY page like REPORT-B's compose sections, mapped to its primary component (the form Sheet)",
     "entity": "EntityMark",
     "hero": "HeroSurface",
     "badge": "StatusBadge",
     "money": "Money",
     "controls": "AmountVisibilityToggle",
-    "text-override": "Button"
+    "text-override": "Button",
+    "manage-compose": "Sheet"
   },
   "_unified_props_notes": {
     "text": "ActivityLog's event line field (BATCH2-SPECS §1.18: the actor + the action — an item data field like from/to/price)",
