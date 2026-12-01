@@ -65,7 +65,7 @@ function ChoiceGridGarden() {
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <ChoiceGrid label={t('manage.fCategory')} items={cats} value={cat} onChange={setCat} />
+        <ChoiceGrid label={t('manage.fCategory')} items={cats} value={cat} onChange={(v) => { setCat(v); setPresses((n) => n + 1); }} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
         <ChoiceGrid label={t('manage.fCategory')} items={cats.slice(0, 3)} value="gas" onChange={(v) => { setHint(`اختيار الخطأ: ${v}`); setPresses((n) => n + 1); }} error={t('manage.errNameRequired')} />
@@ -177,7 +177,7 @@ function LineItemRowGarden() {
           />
         </Surface>
       </div>
-      {msg ? <div className="lab-row lab-row--full"><span className="lab-label">{msg}</span></div> : null}
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{msg ? `${msg} — ` : ''}الكميات: {qty} / {qty2}</span></div>
     </div>
   );
 }

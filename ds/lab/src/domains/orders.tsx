@@ -64,15 +64,19 @@ function OrderCardGarden() {
 
 function WeekStripGarden() {
   const [picked, setPicked] = useState('2026-11-27');
+  // The live gate's retry presses the SAME cell twice: the first press
+  // selects it, the second writes the same value — no visible move. The
+  // count in the status row gives every press its own trace.
+  const [presses, setPresses] = useState(0);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <WeekStrip className="mds-week-strip--contained" items={WEEK} value={picked} today="2026-11-27" onChange={setPicked} />
+        <WeekStrip className="mds-week-strip--contained" items={WEEK} value={picked} today="2026-11-27" onChange={(v) => { setPicked(v); setPresses((n) => n + 1); }} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
         <WeekStrip className="mds-week-strip--contained" items={WEEK} state="loading" />
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.selected')}: {picked}</span></div>
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{t('state.selected')}: {picked} ({presses})</span></div>
     </div>
   );
 }
@@ -208,7 +212,7 @@ function OrdersCompose() {
       ) : (
         <>
           {/* PeriodSwitcher (stage 4) غير موجود بعد — موضعه يُكمَّل بعد الدمج */}
-          <WeekStrip items={WEEK} value={picked} today="2026-11-27" onChange={setPicked} />
+          <WeekStrip items={WEEK} value={picked} today="2026-11-27" onChange={(v) => { setPicked(v); setCalPresses((n) => n + 1); }} />
           <DayTimeline
             now={11 * 60 + 10}
             items={[

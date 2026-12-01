@@ -74,18 +74,19 @@ function TransferRowGarden() {
 
 function FundCardGarden() {
   const [opened, setOpened] = useState('');
+  const [fundPresses, setFundPresses] = useState(0);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.fundTypes')}</span>
         <div className="mds-fund-card-list">
-          <FundCard label={CASH} variant="cash" value="1,280" caption={<>{ar['fund.lastMovement'].text} <Money value={85} flow="in" /> · أمس</>} onPress={() => setOpened(CASH)} />
-          <FundCard label={BANK} variant="bank" value="12,450.125" caption={<>{ar['fund.lastMovement'].text} <Money value="18.500" flow="out" /> · اليوم</>} onPress={() => setOpened(BANK)} />
-          <FundCard label={WALLET} variant="wallet" value={0} caption={<>{ar['fund.lastMovement'].text} <Money value={23} flow="out" /></>} onPress={() => setOpened(WALLET)} />
+          <FundCard label={CASH} variant="cash" value="1,280" caption={<>{ar['fund.lastMovement'].text} <Money value={85} flow="in" /> · أمس</>} onPress={() => { setFundPresses((n) => n + 1); setOpened(CASH); }} />
+          <FundCard label={BANK} variant="bank" value="12,450.125" caption={<>{ar['fund.lastMovement'].text} <Money value="18.500" flow="out" /> · اليوم</>} onPress={() => { setFundPresses((n) => n + 1); setOpened(BANK); }} />
+          <FundCard label={WALLET} variant="wallet" value={0} caption={<>{ar['fund.lastMovement'].text} <Money value={23} flow="out" /></>} onPress={() => { setFundPresses((n) => n + 1); setOpened(WALLET); }} />
         </div>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['state.draft'].text}</span>
         <div className="mds-fund-card-list">
-          <FundCard label={CASH} variant="cash" value="271.250" caption={<>{ar['fund.lastMovement'].text} <Money value="12.500" flow="in" /> · اليوم</>} draft onPress={() => setOpened(CASH)} />
+          <FundCard label={CASH} variant="cash" value="271.250" caption={<>{ar['fund.lastMovement'].text} <Money value="12.500" flow="in" /> · اليوم</>} draft onPress={() => { setFundPresses((n) => n + 1); setOpened(CASH); }} />
         </div>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.negativeBalance')}</span>
@@ -93,7 +94,7 @@ function FundCardGarden() {
           <FundCard label={WALLET} variant="wallet" value={-3} caption={<>{ar['fund.lastMovement'].text} <Money value={3} flow="out" /></>} />
         </div>
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.opened')} {opened}</span></div>
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{t('state.opened')} {opened} ({fundPresses})</span></div>
     </div>
   );
 }
@@ -161,6 +162,7 @@ function PaymentProgressGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['button.recordPayment'].text}</span>
         <button type="button" className="lab-key" onClick={() => setPaid((v) => (v >= 80 ? 35 : Math.min(v + 5, 80)))}>{ar['button.recordPayment'].text}</button>
       </div>
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">المدفوع: {paid}</span></div>
     </div>
   );
 }
