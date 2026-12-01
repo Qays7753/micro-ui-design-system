@@ -54,7 +54,11 @@ export function OrderCard({
   ...rest
 }: OrderCardProps) {
   const loading = state === 'loading';
-  const { isPressed, pressProps } = usePress({ onPress, disabled: loading });
+  /* Cancelled (§3.1 item 2): the card is read-only — no press, no next
+     step. The native disabled carries the state so the 23.2 disabled pair
+     (:disabled) answers, and usePress does not arm a dead card. */
+  const dead = loading || cancelled;
+  const { isPressed, pressProps } = usePress({ onPress, disabled: dead });
 
   if (loading) {
     return (
@@ -101,6 +105,7 @@ export function OrderCard({
       className={classes}
       aria-label={ariaLabel}
       data-ds-check="order-card"
+      disabled={dead || undefined}
       {...pressProps}
       {...rest}
     >

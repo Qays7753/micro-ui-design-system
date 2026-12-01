@@ -865,11 +865,11 @@ export function App() {
                 <Money value="1,245.750" data-ds-check="amount-hidden" />
               </AmountVisibilityProvider>
             </span>
-            <button type="button" className={scale === 100 ? 'lab-key lab-key--on' : 'lab-key'} data-ds-exempt="view-toggle" onClick={() => applyScale(100)}>{t('lab.scale100')}</button>
-            <button type="button" className={scale === 200 ? 'lab-key lab-key--on' : 'lab-key'} data-ds-exempt="view-toggle" onClick={() => applyScale(200)}>{t('lab.scale200')}</button>
-            <button type="button" className={pageState === 'loading' ? 'lab-key lab-key--on' : 'lab-key'} data-ds-exempt="view-toggle" onClick={() => setPageState('loading')}>{t('state.loading')}</button>
-            <button type="button" className={pageState === 'empty' ? 'lab-key lab-key--on' : 'lab-key'} data-ds-exempt="view-toggle" onClick={() => setPageState('empty')}>{t('state.empty')}</button>
-            <button type="button" className={pageState === 'normal' ? 'lab-key lab-key--on' : 'lab-key'} data-ds-exempt="view-toggle" onClick={() => setPageState('normal')}>{t('state.normal')}</button>
+            <button type="button" className={scale === 100 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => applyScale(100)}>{t('lab.scale100')}</button>
+            <button type="button" className={scale === 200 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => applyScale(200)}>{t('lab.scale200')}</button>
+            <button type="button" className={pageState === 'loading' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setPageState('loading')}>{t('state.loading')}</button>
+            <button type="button" className={pageState === 'empty' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setPageState('empty')}>{t('state.empty')}</button>
+            <button type="button" className={pageState === 'normal' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setPageState('normal')}>{t('state.normal')}</button>
 
     </>
   );
@@ -907,7 +907,7 @@ export function App() {
             <div className="lab-compose-head">
               <PageHeader
                 label={t('nav.todayLong')}
-                trailing={<AmountVisibilityToggle data-ds-exempt="view-toggle" onChange={(visible) => setHidden(!visible)} />}
+                trailing={<AmountVisibilityToggle onChange={(visible) => setHidden(!visible)} />}
               />
               <p className="lab-compose-date">{t('today.date')}</p>
             </div>
@@ -927,7 +927,7 @@ export function App() {
                    button — the movement-sheet entry of the ت11/ت12 demo. */
                 <EmptyState
                   label={t('empty.movements')}
-                  trailing={<Button variant="secondary" size="sm" data-ds-exempt="view-toggle" onClick={() => setSheetOpen(true)}>{t('button.recordMovement')}</Button>}
+                  trailing={<Button variant="secondary" size="sm" onClick={() => setSheetOpen(true)}>{t('button.recordMovement')}</Button>}
                 />
               ) : (
               <>
@@ -964,7 +964,6 @@ export function App() {
                     caption={t('row.sampleCaption')}
                     value={<Money value="1,250" />}
                     trailing={<StatusBadge tone="waiting" data-ds-check="status-badge-height" />}
-                    data-ds-exempt="view-toggle"
                     onPress={() => setConfirmOpen(true)}
                   />
                   <ObjectRow
@@ -1086,7 +1085,6 @@ export function App() {
               <Button
                 variant="secondary"
                 size="sm"
-                data-ds-exempt="view-toggle"
                 onPress={() => {
                   if (textOverridden) {
                     resetTextOverrides();
