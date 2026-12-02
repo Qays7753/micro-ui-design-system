@@ -502,7 +502,8 @@
   overflow-x: auto;
 }
 
-.lab-index a {
+.lab-index a,
+.lab-index button {
   pointer-events: auto;
   /* Interactive: 48 touch floor (م3) + press + keyboard focus (23.2). */
   display: inline-flex;

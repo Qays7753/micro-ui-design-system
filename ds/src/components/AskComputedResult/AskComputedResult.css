@@ -26,7 +26,10 @@
   border: none;
   background: transparent;
   padding-block: var(--mds-space-12);
-  margin-block: calc(-1 * var(--mds-space-12));
+  /* m21: the padded hit box reached 2.5px into the Metric spans above —
+     the top margin cancels 8px less than the top padding, dropping the
+     box clear of them while the hit area stays 50px (≥ م3's 48). */
+  margin-block: calc(-1 * var(--mds-space-12) + var(--mds-space-8)) calc(-1 * var(--mds-space-12));
   padding-inline: 0;
   font: inherit;
   cursor: pointer;

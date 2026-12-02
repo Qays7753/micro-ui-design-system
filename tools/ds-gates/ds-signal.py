@@ -53,8 +53,11 @@ SIGNAL_JS = """
   // م17/م18/م20 — it is a logo, not a UI signal drawing. The GuestShell's
   // bar mark (4.33) is the SAME frozen logo — the exemption covers the
   // logo wherever the library renders it, scoped to the marks' own
-  // classes (union: my ask-button scope + origin's guest-mark scope).
-  const isBrandSymbol = (el) => !!el.closest('.mds-ask-button, .mds-guest-mark');
+  // classes (union: my ask-button scope + origin's guest-mark scope +
+  // the B6/MB5 wings' own marks: AskAnswer's answer-symbol, AskThinking's
+  // thinking-symbol, AskAboutThis's icon chip — all render the frozen
+  // AskSymbolIcon and nothing else, so the scope stays tight).
+  const isBrandSymbol = (el) => !!el.closest('.mds-ask-button, .mds-guest-mark, .mds-ask-answer-symbol, .mds-ask-thinking-symbol, .mds-ask-about-this');
   // The batch-2 charts (8.x) are DATA drawings: their svg paths carry
   // the §8.0 chart palette — data ink, not UI signals.
   // NARROWED per the owner (2026-11-29): the exemption matches ONLY the

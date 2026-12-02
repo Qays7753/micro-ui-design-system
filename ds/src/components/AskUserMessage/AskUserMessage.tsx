@@ -54,7 +54,10 @@ export function AskUserMessage({
       {state === 'error' ? (
         <span className="mds-ask-user-message-error">
           <span className="mds-ask-user-message-error-text mds-type-caption">{t('ask.notSent')}</span>
-          <Button variant="text" size="sm" onPress={onRetry}>
+          {/* The error row is the 48 touch zone (its own min-block-size);
+              the sm text button's visual stays 44 (23.3) — the documented
+              exemption pattern of Button sm inside its 48 row. */}
+          <Button variant="text" size="sm" data-ds-exempt="" onPress={onRetry}>
             {t('ask.resend')}
           </Button>
         </span>

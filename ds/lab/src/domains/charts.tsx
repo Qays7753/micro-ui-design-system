@@ -56,7 +56,11 @@ const TOP5 = [
 ];
 
 const YEAR = Array.from({ length: 12 }, (_, i) => ({
-  label: `${11 - i + 1}/202${6 - Math.floor(i / 12)}`.replace('/2026', '/2026'),
+  /* A real chronological year ending at the current month (12/2026):
+     i=0 → 1/2026 (the oldest, which the RTL axis places at the right) …
+     i=11 → 12/2026 (the latest, at the left — ChartLine's «الأحدث يسار»).
+     The old generator ran 12/2026→1/2026, an impossible chronology. */
+  label: `${i + 1}/2026`,
   value: 900 + i * 120 + (i % 3) * 40,
 }));
 

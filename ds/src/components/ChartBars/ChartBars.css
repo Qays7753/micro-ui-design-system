@@ -34,20 +34,24 @@
   justify-content: flex-start;
 }
 
-/* The bar zone: anchored at the plot's bottom (or the zero line's
-   offset when negatives exist — inline style sets it). */
+/* The bar zone: the FULL slot, so a bar's % block-size and % block inset
+   both resolve against the slot (= the plot) and the bars keep the true
+   value proportions. The bars position themselves inside it (inline
+   styles): positives stand on the zero line (insetBlockEnd =
+   calc(100% − zeroOffset)) or the plot bottom (0% without negatives);
+   negatives hang from the zero line (insetBlockStart = zeroOffset). */
 .mds-chart-bars-barzone {
   position: absolute;
-  inset-inline: 0;
-  block-size: 50%;
+  inset: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
 }
 
 .mds-chart-bars-bar {
+  position: absolute;
+  inset-inline: 0;
   inline-size: 100%;
-  block-size: 100%;
   max-inline-size: var(--mds-size-chart-bar-max);
   margin-inline: auto;
   border-radius: var(--mds-radius-2xs) var(--mds-radius-2xs) 0 0;
@@ -83,7 +87,8 @@
   background-color: var(--mds-role-chart-highlight-negative);
 }
 
-/* §8.2: the negative bar — BELOW the zero line (the zone flips), in
+/* §8.2: the negative bar — hangs BELOW the zero line (inline
+   insetBlockStart = zeroOffset places its top edge on the line), in
    status-problem-fg, rounded at its FAR end from zero. */
 .mds-chart-bars-bar--negative {
   background-color: var(--mds-color-status-problem-fg);

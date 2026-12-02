@@ -69,8 +69,11 @@ function GalleryGarden() {
         {/* The app's OWN trigger stays mounted in its own row (the 4.11
             lesson: its press must not unmount it) — the specimen stage
             below carries the viewer itself. */}
-        <div className="lab-row">
-          <Button variant="secondary" size="sm" onPress={() => setViewer(true)}>{ar['editor.photos'].text}</Button>
+        <div className="lab-touch-row">
+          {/* sm visual is 44 inside a 48 container zone (23.3): the touch
+              row is the zone, so the instance is ds-exempt with this
+              documented reason — the floor stays 48 everywhere else. */}
+          <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => setViewer(true)}>{ar['editor.photos'].text}</Button>
         </div>
         <div className="lab-sheet-stage">
           {viewer ? (

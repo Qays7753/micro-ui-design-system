@@ -48,6 +48,14 @@
   transform: rotate(180deg);
 }
 
+/* BRIEF 23.14 (reduced motion): the 80ms press rotate never survives
+   prefers-reduced-motion — ds-motion allows only 0 or the fade token. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-date-line-chevron {
+    transition: none;
+  }
+}
+
 .mds-date-line-row--disabled {
   color: var(--mds-color-disabled-fg);
 }

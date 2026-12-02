@@ -154,27 +154,59 @@ export function ChartBars({
         ) : null}
         {items.map((d: ChartBarItem, i) => (
           <span key={d.label} className="mds-chart-bars-slot" data-ds-scrub={scrub === i || undefined}>
-            <span className="mds-chart-bars-barzone" style={{ insetBlockEnd: anyNegative ? zeroOffset : '0%' }}>
-              <span
-                className={[
-                  'mds-chart-bars-bar',
-                  d.value < 0 ? 'mds-chart-bars-bar--negative' : '',
-                  i === latest ? (anyNegative ? 'mds-chart-bars-bar--latest-negative' : 'mds-chart-bars-bar--latest') : '',
-                  d.incomplete ? 'mds-chart-bars-bar--incomplete' : '',
-                  scrub === i ? 'mds-chart-bars-bar--scrub' : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-                style={{ blockSize: barHeight(d.value, min, max) }}
-              />
-            </span>
+            {d.value < 0 ? (
+              /* §8.2: the negative bar hangs FROM the zero line downward —
+                 its zone starts at the zero line (insetBlockStart =
+                 zeroOffset) and spans to the plot bottom; the bar grows
+                 from the zone's top (transform-origin: top). The zone is
+                 the full slot, so barHeight's % resolves against the slot
+                 and the proportions match the positive bars. */
+              <span className="mds-chart-bars-barzone">
+                <span
+                  className={[
+                    'mds-chart-bars-bar',
+                    'mds-chart-bars-bar--negative',
+                    i === latest ? 'mds-chart-bars-bar--latest-negative' : '',
+                    scrub === i ? 'mds-chart-bars-bar--scrub' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  style={{ blockSize: barHeight(d.value, min, max), insetBlockStart: zeroOffset }}
+                />
+              </span>
+            ) : (
+              /* §8.2: positive bars stand ON the zero line when negatives
+                 exist — the zone's bottom edge sits at (100% − zeroOffset)
+                 from the slot bottom, i.e. exactly at the zero line. The
+                 old code passed zeroOffset itself, which lifted the bars
+                 (73%) above the line (27%) by the whole positive area. */
+              <span className="mds-chart-bars-barzone">
+                <span
+                  className={[
+                    'mds-chart-bars-bar',
+                    i === latest ? (anyNegative ? 'mds-chart-bars-bar--latest-negative' : 'mds-chart-bars-bar--latest') : '',
+                    d.incomplete ? 'mds-chart-bars-bar--incomplete' : '',
+                    scrub === i ? 'mds-chart-bars-bar--scrub' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  style={{
+                    blockSize: barHeight(d.value, min, max),
+                    insetBlockEnd: anyNegative ? `calc(100% - ${zeroOffset})` : '0%',
+                  }}
+                />
+              </span>
+            )}
             {scrub === i && !hidden ? (
               <span className="mds-chart-bars-badge">
                 <Money value={Math.abs(d.value)} flow={d.value < 0 ? 'out' : 'in'} size="md" />
               </span>
             ) : null}
             {d.value < 0 && !hidden ? (
-              <span className="mds-chart-bars-negative-value mds-type-caption">
+              <span
+                className="mds-chart-bars-negative-value mds-type-caption"
+                style={{ insetBlockEnd: `calc(100% - ${zeroOffset} + var(--mds-space-4))` }}
+              >
                 −{Math.abs(d.value)}
               </span>
             ) : null}
