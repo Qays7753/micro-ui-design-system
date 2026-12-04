@@ -12677,7 +12677,7 @@ function Vm({
           a ? /* @__PURE__ */ e("span", { className: "mds-ask-user-message-voice", "aria-hidden": "true", children: /* @__PURE__ */ e(kn, { size: 16 }) }) : null,
           t
         ] }) }),
-        n === "error" ? /* @__PURE__ */ c("span", { className: "mds-ask-user-message-error", children: [
+        n === "error" ? /* @__PURE__ */ c("span", { className: "mds-error-row", children: [
           /* @__PURE__ */ e("span", { className: "mds-ask-user-message-error-text mds-type-caption", children: d("ask.notSent") }),
           /* @__PURE__ */ e(ie, { variant: "text", size: "sm", "data-ds-exempt": "", onPress: r, children: d("ask.resend") })
         ] }) : null
@@ -12726,7 +12726,7 @@ function Em({
       children: n === "loading" ? /* @__PURE__ */ e(Md, {}) : /* @__PURE__ */ c(U, { children: [
         /* @__PURE__ */ e("span", { className: "mds-ask-answer-first", children: /* @__PURE__ */ e("span", { className: "mds-ask-answer-symbol", "aria-hidden": "true", children: /* @__PURE__ */ e(rt, { size: 16 }) }) }),
         /* @__PURE__ */ e("span", { id: m, className: "mds-ask-answer-body", children: t }),
-        n === "error" ? /* @__PURE__ */ c("span", { className: "mds-ask-answer-error", children: [
+        n === "error" ? /* @__PURE__ */ c("span", { className: "mds-error-row", children: [
           /* @__PURE__ */ e("span", { className: "mds-ask-answer-error-text mds-type-caption", children: d("ask.incomplete") }),
           /* @__PURE__ */ e(ie, { variant: "text", size: "sm", "data-ds-exempt": "", onPress: a, children: d("ask.retry") })
         ] }) : null

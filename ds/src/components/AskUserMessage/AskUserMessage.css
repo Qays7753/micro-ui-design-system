@@ -35,15 +35,7 @@
   margin-inline-end: var(--mds-space-8);
 }
 
-.mds-ask-user-message-error {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--mds-space-4);
-  /* The row is the resend's 48 touch zone (23.3): the sm text button's
-     visual stays 44 inside it. */
-  min-block-size: var(--mds-size-touch-min);
-}
-
+/* The resend row itself is the shared .mds-error-row (ds/src/error-row.css). */
 .mds-ask-user-message-error-text {
   color: var(--mds-color-status-problem-fg);
 }
