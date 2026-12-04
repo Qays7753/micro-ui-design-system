@@ -95,6 +95,7 @@ export function ReviewCard({
                     key={choice.value}
                     variant="secondary"
                     size="sm"
+                    data-ds-exempt=""
                     className="mds-review-card-button"
                     loading={chosen || undefined}
                     disabled={sending || undefined}

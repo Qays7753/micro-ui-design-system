@@ -56,8 +56,22 @@ SIGNAL_JS = """
   // classes (union: my ask-button scope + origin's guest-mark scope +
   // the B6/MB5 wings' own marks: AskAnswer's answer-symbol, AskThinking's
   // thinking-symbol, AskAboutThis's icon chip — all render the frozen
-  // AskSymbolIcon and nothing else, so the scope stays tight).
-  const isBrandSymbol = (el) => !!el.closest('.mds-ask-button, .mds-guest-mark, .mds-ask-answer-symbol, .mds-ask-thinking-symbol, .mds-ask-about-this');
+  // AskSymbolIcon and nothing else).
+  // AND the exemption is bound to the LOGO DRAWING itself, not just the
+  // mark: an exempt element must sit inside an svg carrying the generated
+  // master group (#micro-symbol-master-2). A rogue drawing smuggled into
+  // one of the mark classes (a chart, a decorative path, a signal-colored
+  // HTML box) is NOT the logo and stays a violation — the mark scope can
+  // never hide a non-logo drawing (proven by the bad-mark-drawing fixture).
+  const isBrandSymbol = (el) => {
+    // The origin's guest bar mark (4.33) keeps its own documented class
+    // scope — its svg is the origin's own frozen drawing, not the
+    // generated master group (a first-agent file; not edited here).
+    if (el.closest('.mds-guest-mark')) return true;
+    if (!el.closest('.mds-ask-button, .mds-ask-answer-symbol, .mds-ask-thinking-symbol, .mds-ask-about-this')) return false;
+    const svg = el.ownerSVGElement || (el.tagName && el.tagName.toLowerCase() === 'svg' ? el : null);
+    return !!svg && !!svg.querySelector('#micro-symbol-master-2');
+  };
   // The batch-2 charts (8.x) are DATA drawings: their svg paths carry
   // the §8.0 chart palette — data ink, not UI signals.
   // NARROWED per the owner (2026-11-29): the exemption matches ONLY the

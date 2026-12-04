@@ -39,6 +39,11 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--mds-space-8);
   margin-block-start: var(--mds-layout-row-gap);
+  /* The row is the choices' 48 touch zone (23.3), and m24 wants the
+     siblings EQUAL: stretch (the grid default) grows every button to the
+     row's height, so a wrapped two-line label lifts all three together
+     instead of leaving one 60 box beside two 44 boxes. */
+  min-block-size: var(--mds-size-touch-min);
 }
 
 .mds-review-card-buttons:has(> :nth-child(2)):not(:has(> :nth-child(3))) {

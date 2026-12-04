@@ -61,7 +61,10 @@
 
 .mds-line-item-row-editor .mds-quantity-stepper-input {
   width: 100%;
-  min-width: 0;
+  /* m3: the touch floor is BOTH axes — the editor column (160) fits
+     3x48 + gaps, so the old min-width:0 squeeze below 48 was never
+     needed and left the number field 46px wide. */
+  min-width: var(--mds-size-touch-min);
 }
 
 .mds-line-item-row-unit {

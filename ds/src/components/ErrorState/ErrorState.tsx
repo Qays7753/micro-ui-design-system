@@ -96,8 +96,12 @@ export function ErrorState({
       <p className="mds-error-sentence">{label ?? t('errorState.offline')}</p>
       {onRetry ? (
         <div className="mds-error-action">
+          {/* The error block (icon + sentence + action) is the retry's 48
+              touch zone (23.3); the documented Button-sm exemption pattern
+              rides here too so no transient demo state can strip it. */}
           <Button
             variant="secondary"
+            data-ds-exempt=""
             leading={<RetryIcon size={20} />}
             loading={state === 'loading'}
             onPress={onRetry}

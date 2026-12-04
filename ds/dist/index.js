@@ -8785,6 +8785,7 @@ function Gi({
           ie,
           {
             variant: "secondary",
+            "data-ds-exempt": "",
             leading: /* @__PURE__ */ e(hn, { size: 20 }),
             loading: s === "loading",
             onPress: r,
@@ -12727,7 +12728,7 @@ function Em({
         /* @__PURE__ */ e("span", { id: m, className: "mds-ask-answer-body", children: t }),
         n === "error" ? /* @__PURE__ */ c("span", { className: "mds-ask-answer-error", children: [
           /* @__PURE__ */ e("span", { className: "mds-ask-answer-error-text mds-type-caption", children: d("ask.incomplete") }),
-          /* @__PURE__ */ e(ie, { variant: "text", size: "sm", onPress: a, children: d("ask.retry") })
+          /* @__PURE__ */ e(ie, { variant: "text", size: "sm", "data-ds-exempt": "", onPress: a, children: d("ask.retry") })
         ] }) : null
       ] })
     }
@@ -13389,6 +13390,7 @@ function o0({
                       ie,
                       {
                         variant: "secondary",
+                        "data-ds-exempt": "",
                         size: "sm",
                         className: "mds-order-row-action",
                         "aria-label": d("manage.actionPair", { action: r.label, name: t }),
@@ -14236,6 +14238,7 @@ function S0({
             {
               variant: "secondary",
               size: "sm",
+              "data-ds-exempt": "",
               className: "mds-review-card-button",
               loading: N || void 0,
               disabled: b || void 0,

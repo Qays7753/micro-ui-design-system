@@ -163,6 +163,8 @@
   cursor: pointer;
   color: var(--mds-color-text-primary);
   -webkit-tap-highlight-color: transparent;
+  /* m3: the floor is both axes — the chip measured 45px wide at 360. */
+  min-inline-size: var(--mds-size-touch-min);
   min-block-size: var(--mds-size-touch-min);
   padding-inline: var(--mds-space-8);
 }

@@ -171,8 +171,12 @@ export function OrderRow({
             onPointerUp={(e) => e.stopPropagation()}
             onPointerCancel={(e) => e.stopPropagation()}
           >
+            {/* The row is the action's 48 touch zone (23.3): the sm
+                secondary button's visual stays 44 — the documented
+                exemption pattern of Button sm inside its 48 row. */}
             <Button
               variant="secondary"
+              data-ds-exempt=""
               size="sm"
               className="mds-order-row-action"
               aria-label={t('manage.actionPair', { action: action.label, name: label })}
