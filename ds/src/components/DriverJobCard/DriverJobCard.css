@@ -10,6 +10,12 @@
   padding: var(--mds-layout-surface-padding-phone);
   background-color: var(--mds-color-surface);
   border-radius: var(--mds-radius-xl);
+  /* Driver density: the custom property the interactive rules below ride.
+     The MB5 round referenced it from the rules but never defined it here —
+     the unresolved var() voided the declaration (invalid at computed-value
+     time, winning the cascade slot over LocationSlot's own 48 floor) and
+     the maps link collapsed to its 22px text line (ds-small-screen m3). */
+  --mds-driver-target: var(--mds-size-touch-driver);
 }
 
 .mds-driver-job-title {
@@ -24,7 +30,7 @@
    custom property rides the root block above). */
 
 .mds-driver-job .mds-location-slot-link {
-  min-height: var(--mds-driver-target);
+  min-height: var(--mds-driver-target, var(--mds-size-touch-driver));
   align-items: center;
 }
 

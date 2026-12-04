@@ -5,10 +5,13 @@
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
 
 export interface ChartCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** The summary sentence (`title-card`, two lines max) — the chart's
-   *  name for the screen reader too (§8.0: the chart is role="img"
-   *  named by its summary). */
-  label: string;
+  /** The summary sentence (`title-card`, two lines max) — a string, or a
+   *  node when the sentence carries an amount: و-2 item 8 allows an
+   *  amount inside a sentence exactly when it rides Money, so «مبيعات
+   *  الأسبوع: <Money value="1,400" />، أعلى يوم الخميس» is the compliant
+   *  form. A NODE label with an Ask trigger needs `caption` (the string
+   *  fallback for the AskAboutThis name). */
+  label: string | ReactNode;
   /** The chart body — one of the chart components (8.1–8.7). */
   children?: ReactNode;
   /** idle | loading (the skeleton of size.chart-height) | empty («لا

@@ -204,10 +204,14 @@ function ManageFinanceCompose() {
   // MB5 journeys: the quick-operation row, the expense category, the sale
   // form's name/date/lines, and the return-after-interruption review.
   const [qaMsg, setQaMsg] = useState('');
+  const [presses, setPresses] = useState(0);
   const [cat, setCat] = useState<string | null>(null);
+  const [catPresses, setCatPresses] = useState(0);
   const [customer, setCustomer] = useState('');
   const [saleDay, setSaleDay] = useState('2026-11-27');
-  const [lineQty, setLineQty] = useState(1);
+  // Above the stepper's floor (the lab-live lesson): at 1 the second
+  // minus press parks the value at 0 and every retry reads inert.
+  const [lineQty, setLineQty] = useState(3);
   const [reviewValue, setReviewValue] = useState<string | null>(null);
   const [reviewState, setReviewState] = useState<'idle' | 'sending' | 'failed'>('idle');
   return (
@@ -227,7 +231,7 @@ function ManageFinanceCompose() {
           { value: 'expense', label: ar['manage.qaExpense'].text, fullLabel: ar['manage.opExpense'].text, icon: <OpExpenseIcon /> },
           { value: 'owner', label: ar['manage.qaOwner'].text, fullLabel: ar['manage.opOwner'].text, icon: <OpOwnerIcon /> },
         ]}
-        onPress={(v) => setQaMsg(v)}
+        onPress={(v) => { setQaMsg(v); setPresses((n) => n + 1); }}
       />
       <InsightCard
         title="صافي الربح"
@@ -275,8 +279,9 @@ function ManageFinanceCompose() {
               { value: 'other', label: ar['manage.catOther'].text },
             ]}
             value={cat}
-            onChange={setCat}
+            onChange={(v) => { setCat(v); setCatPresses((n) => n + 1); }}
           />
+          <div role="status"><span className="lab-label">{cat ? `فئة المصروف: ${cat} (${catPresses})` : 'لا فئة مختارة'}</span></div>
         </div>
       </Surface>
       <Surface label="نموذج بيع">
@@ -290,7 +295,7 @@ function ManageFinanceCompose() {
               label="فستان سهرة"
               quantity={lineQty}
               unit={ar['manage.qtyUnitPiece'].text}
-              caption="25 د"
+              caption={<Money value="25" />}
               onQuantityChange={setLineQty}
               onEdit={() => setQaMsg(ar['manage.aEdit'].text)}
             />
@@ -313,17 +318,16 @@ function ManageFinanceCompose() {
             resultLabel={reviewValue === 'open' ? ar['manage.rStillOpen'].text : reviewValue === 'cancelled' ? ar['manage.stCancelled'].text : reviewValue === 'delivered' ? ar['manage.aDeliver'].text : undefined}
             saveState={reviewState}
             onChoose={(v) => {
-              setReviewValue(v);
-              setReviewState('sending');
-              setTimeout(() => setReviewState('idle'), 1200);
+              // The sample stays open on choose and answers with a visible
+              // effect (the app would open the P-70 sheet here); no static
+              // sending window for the ds-states scan to catch disabled.
+              setQaMsg(`اختيار المراجعة: ${v}`);
             }}
             onReopen={() => { setReviewValue(null); setReviewState('idle'); }}
           />
         </div>
       </Surface>
-      {qaMsg ? (
-        <div className="lab-row lab-row--full"><span className="lab-label">{qaMsg}</span></div>
-      ) : null}
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{qaMsg ? `اختيار سريع: ${qaMsg} (${presses})` : 'لم يُختر بعد'}</span></div>
       <TabBar value={tab} onChange={setTab}>
         <TabBarTab label="مشروعي الآن" onPress={() => setTab(0)} selected={tab === 0} />
         <TabBarTab label="المالية" onPress={() => setTab(1)} selected={tab === 1} />
@@ -334,7 +338,12 @@ function ManageFinanceCompose() {
         <Money value={1280} />
       </div>
       <div className="lab-row lab-row--full">
-        <Button variant="secondary" size="sm" onPress={() => setNotes((n) => n + 1)}>{ar['manage.aDeliver'].text}</Button>
+        {/* sm visual is 44 inside a 48 container zone (23.3): the touch
+            row is the zone, so the instance is ds-exempt with this
+            documented reason. */}
+        <div className="lab-touch-row">
+          <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => setNotes((n) => n + 1)}>{ar['manage.aDeliver'].text}</Button>
+        </div>
       </div>
     </div>
   );

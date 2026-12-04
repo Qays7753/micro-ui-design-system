@@ -8,8 +8,8 @@
  *   numbers in the page at all (ق1).
  * - Screen reader: the table is named «شرائح السعر» (caption).
  */
-import { t, getMoneyTexts } from '../../i18n/ar';
-import { formatMoney } from '../../lib/format-money';
+import { t } from '../../i18n/ar';
+import { Money } from '../Money/index';
 import type { PriceTierTableProps } from './PriceTierTable.types';
 import './PriceTierTable.css';
 
@@ -64,7 +64,7 @@ export function PriceTierTable({
             <tr key={`${tier.from}-${i}`}>
               <td>{tier.from}</td>
               <td>{last || tier.to === undefined ? t('tier.andAbove') : tier.to}</td>
-              <td>{formatMoney(tier.price, { texts: getMoneyTexts() }).display}</td>
+              <td><Money value={tier.price} /></td>
             </tr>
           );
         })}

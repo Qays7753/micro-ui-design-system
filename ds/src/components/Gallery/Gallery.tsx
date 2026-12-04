@@ -57,6 +57,13 @@ export function Gallery({
   const current = Math.max(0, Math.min(value ?? 0, items.length - 1));
   const single = items.length <= 1;
 
+  // A programmatic scroll (the nav buttons, the value follow) must not
+  // report its OWN intermediate positions as user scrolls — the onScroll
+  // reader rounded a mid-flight RTL position to a wrong index and yanked
+  // the controlled value back (a nav press looked dead: it fired, moved,
+  // and got reverted within the same settle).
+  const programmatic = useRef(false);
+
   // Keep the strip in sync with the controlled value (and report scroll).
   useEffect(() => {
     const strip = stripRef.current;
@@ -69,6 +76,7 @@ export function Gallery({
     // the strip at its 0 end, whose onScroll then yanked the controlled
     // state back (a press appeared dead).
     if (target && typeof strip.scrollTo === 'function') {
+      programmatic.current = true;
       // Delta from the FIRST child: both offsets share one offsetParent,
       // so the sign carries the direction by itself (RTL lays items
       // leftward → negative) and no coordinate system is mixed. The old
@@ -77,12 +85,18 @@ export function Gallery({
       // controlled state to the last image.
       const base = (strip.children[0] as HTMLElement).offsetLeft;
       strip.scrollTo({ left: target.offsetLeft - base, behavior: 'smooth' });
+      // The smooth settle fires scrolls for a while; hand control back to
+      // the user's own scroll once the flight lands (snap settles ~350ms).
+      window.setTimeout(() => { programmatic.current = false; }, 420);
     }
   }, [current]);
 
   const onScroll = () => {
     const strip = stripRef.current;
     if (!strip || !onChange) return;
+    // Our own programmatic flight: its intermediate positions are not the
+    // user's voice (see the comment at `programmatic`).
+    if (programmatic.current) return;
     // RTL scrollLeft runs NEGATIVE (0 → -(max)) in Chromium and WebKit —
     // the raw value read -1 for the second image and the scroll-sync
     // effect reported it back, yanking the controlled state to 0 right
@@ -94,8 +108,13 @@ export function Gallery({
   };
 
   const go = (dir: 1 | -1) => {
-    const next = current + dir;
-    if (next >= 0 && next < items.length) onChange?.(next);
+    // The wrap: a prev/next that dies at the edges reads as a dead
+    // button to a finger (and to the live gate). The strip wraps around
+    // — one item, and the buttons stay alive pressing through the same
+    // single photo (the scroll is a no-op then).
+    const n = items.length;
+    const next = ((current + dir) % n + n) % n;
+    onChange?.(next);
   };
 
   if (mode === 'viewer') {

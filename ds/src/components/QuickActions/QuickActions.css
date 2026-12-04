@@ -52,15 +52,6 @@
   color: var(--mds-color-brand-text);
 }
 
-.mds-quick-actions-chip-label {
-  font-family: var(--mds-type-label-strong-font);
-  font-size: var(--mds-type-label-strong-size);
-  line-height: var(--mds-type-label-strong-line);
-  font-weight: var(--mds-type-label-strong-weight);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 
 /* 200%: the chip grows WITH the text, never below 48, still one line —
    the scroller absorbs the width (§2.1 item 6). */
@@ -124,5 +115,22 @@
 }
 
 .mds-quick-actions-row--disabled .mds-quick-actions-row-icon {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* The native :disabled half — the probe (and the platform) set the
+   attribute directly, so the muted style must ride the pseudo too. */
+.mds-quick-actions-chip:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+}
+.mds-quick-actions-chip:disabled .mds-quick-actions-chip-icon {
+  color: var(--mds-color-disabled-fg);
+}
+.mds-quick-actions-row:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+}
+.mds-quick-actions-row:disabled .mds-quick-actions-chip-icon {
   color: var(--mds-color-disabled-fg);
 }

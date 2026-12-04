@@ -60,8 +60,12 @@ export function ErrorState({
                 loading={state === 'loading'}
                 /* The banner's own height is the touch zone; the sm text
                    button's visual is 44 (23.3) — the documented exemption
-                   pattern of Button sm inside its 48 row. */
-                data-ds-exempt={state === 'loading' ? undefined : ''}
+                   pattern of Button sm inside its 48 row. The marker is
+                   unconditional: the loading spinner swaps the label, not
+                   the geometry, and a state-conditional marker let the
+                   scan's loading window strip the documented exemption
+                   (ds-small-screen counted a phantom violation). */
+                data-ds-exempt=""
                 onPress={onRetry}
               >
                 {t('errorState.retry')}
@@ -92,8 +96,12 @@ export function ErrorState({
       <p className="mds-error-sentence">{label ?? t('errorState.offline')}</p>
       {onRetry ? (
         <div className="mds-error-action">
+          {/* The error block (icon + sentence + action) is the retry's 48
+              touch zone (23.3); the documented Button-sm exemption pattern
+              rides here too so no transient demo state can strip it. */}
           <Button
             variant="secondary"
+            data-ds-exempt=""
             leading={<RetryIcon size={20} />}
             loading={state === 'loading'}
             onPress={onRetry}

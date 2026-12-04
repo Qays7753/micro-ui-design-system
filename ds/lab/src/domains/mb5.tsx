@@ -12,13 +12,14 @@ import { useState } from 'react';
 import {
   CatAdsIcon, CatEquipmentIcon, CatGasIcon, CatMaterialsIcon, CatOtherIcon,
   CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, ChoiceGrid,
-  DateLine, LineItemRow, NameField, OpCollectPayIcon, OpExpenseIcon,
+  DateLine, LineItemRow, Money, NameField, OpCollectPayIcon, OpExpenseIcon,
   OpOwnerIcon, OpSaleIcon, QuickActions, ReviewCard, Surface, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
 
 function QuickActionsGarden() {
   const [last, setLast] = useState('');
+  const [presses, setPresses] = useState(0);
   const items = [
     { value: 'sale', label: t('manage.qaSale'), fullLabel: t('manage.opSale'), icon: <OpSaleIcon /> },
     { value: 'collect', label: t('manage.qaCollectPay'), fullLabel: t('manage.opCollectPay'), icon: <OpCollectPayIcon /> },
@@ -28,24 +29,26 @@ function QuickActionsGarden() {
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <QuickActions items={items} onPress={setLast} />
+        <QuickActions items={items} onPress={(v) => { setLast(`اختيار سريع: ${v}`); setPresses((n) => n + 1); }} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
-        <QuickActions items={items.map((it, i) => ({ ...it, disabled: i % 2 === 1 }))} onPress={setLast} />
+        <QuickActions items={items.map((it, i) => ({ ...it, disabled: i % 2 === 1 }))} onPress={(v) => { setLast(`اختيار سريع: ${v}`); setPresses((n) => n + 1); }} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
-        <QuickActions items={[]} onPress={setLast} />
+        <QuickActions items={[]} onPress={(v) => { setLast(`اختيار سريع: ${v}`); setPresses((n) => n + 1); }} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.h.qaList')}</span>
-        <QuickActions items={items} layout="list" onPress={setLast} />
+        <QuickActions items={items} layout="list" onPress={(v) => { setLast(`اختيار سريع: ${v}`); setPresses((n) => n + 1); }} />
       </div>
-      {last ? <div className="lab-row lab-row--full"><span className="lab-label">{last}</span></div> : null}
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{last ? `${last} (${presses})` : 'لم يُختر بعد'}</span></div>
     </div>
   );
 }
 
 function ChoiceGridGarden() {
   const [cat, setCat] = useState<string | null>(null);
+  const [hint, setHint] = useState('');
+  const [presses, setPresses] = useState(0);
   // §2.2 item 10: the category→icon binding is the app's job; the lab
   // demonstrates it with the §8.2 marks.
   const cats = [
@@ -62,15 +65,15 @@ function ChoiceGridGarden() {
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <ChoiceGrid label={t('manage.fCategory')} items={cats} value={cat} onChange={setCat} />
+        <ChoiceGrid label={t('manage.fCategory')} items={cats} value={cat} onChange={(v) => { setCat(v); setPresses((n) => n + 1); }} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
-        <ChoiceGrid label={t('manage.fCategory')} items={cats.slice(0, 3)} value="gas" onChange={() => {}} error={t('manage.errNameRequired')} />
+        <ChoiceGrid label={t('manage.fCategory')} items={cats.slice(0, 3)} value="gas" onChange={(v) => { setHint(`اختيار الخطأ: ${v}`); setPresses((n) => n + 1); }} error={t('manage.errNameRequired')} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
-        <ChoiceGrid label={t('manage.fCategory')} items={cats.slice(0, 3)} value="rent" onChange={() => {}} disabled />
+        <ChoiceGrid label={t('manage.fCategory')} items={cats.slice(0, 3)} value="rent" onChange={(v) => { setHint(`اختيار المعطّل: ${v}`); setPresses((n) => n + 1); }} disabled />
       </div>
-      {cat ? <div className="lab-row lab-row--full"><span className="lab-label">{cat}</span></div> : null}
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{(cat || hint) ? `${cat || hint} (${presses})` : 'لا اختيار'}</span></div>
     </div>
   );
 }
@@ -125,8 +128,14 @@ function DateLineGarden() {
 }
 
 function LineItemRowGarden() {
-  const [qty, setQty] = useState(1);
-  const [qty2, setQty2] = useState(2);
+  // The lab-live lesson (REPORT-B item 4): the FIRST sample started at 1 —
+  // one «−» press to the floor and every retry after read inert. The
+  // specimens start ABOVE the floor so both stepper directions stay live.
+  const [qty, setQty] = useState(3);
+  const [qty2, setQty2] = useState(4);
+  // the ERROR row's quantity is real state too (lab-live: onChange={() => {}}
+  // made its minus a deliberate no-op).
+  const [errQty, setErrQty] = useState(5);
   const [msg, setMsg] = useState('');
   return (
     <div>
@@ -136,7 +145,7 @@ function LineItemRowGarden() {
             label="فستان سهرة"
             quantity={qty}
             unit={t('manage.qtyUnitPiece')}
-            caption="25 د"
+            caption={<Money value="25" />}
             onQuantityChange={setQty}
             onEdit={() => setMsg(t('manage.aEdit'))}
           />
@@ -164,14 +173,14 @@ function LineItemRowGarden() {
         <Surface>
           <LineItemRow
             label="قماش ساتان"
-            quantity={0}
+            quantity={errQty}
             unit={t('manage.qtyUnitMeter')}
-            onQuantityChange={() => {}}
+            onQuantityChange={setErrQty}
             error={t('manage.errQty')}
           />
         </Surface>
       </div>
-      {msg ? <div className="lab-row lab-row--full"><span className="lab-label">{msg}</span></div> : null}
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{msg ? `${msg} — ` : ''}الكميات: {qty} / {qty2}</span></div>
     </div>
   );
 }
@@ -179,6 +188,7 @@ function LineItemRowGarden() {
 function ReviewCardGarden() {
   const [value, setValue] = useState<string | null>(null);
   const [saveState, setSaveState] = useState<'idle' | 'sending' | 'failed'>('idle');
+  const [hint, setHint] = useState<string | null>(null);
   const choices = [
     { value: 'delivered', label: t('manage.aDeliver') },
     { value: 'cancelled', label: t('manage.rCancelled') },
@@ -200,12 +210,14 @@ function ReviewCardGarden() {
           resultLabel={value === 'open' ? t('manage.rStillOpen') : value === 'delivered' ? t('manage.aDeliver') : value === 'cancelled' ? t('manage.rCancelled') : undefined}
           saveState={saveState}
           onChoose={(v) => {
-            setValue(v);
-            setSaveState('sending');
-            setTimeout(() => setSaveState('idle'), 1200);
+            // The sample stays OPEN and answers with a STABLE visible hint:
+            // no transient sending window (it raced the ds-states probe's
+            // inverted disabled-path measurement) and no mid-scan fold.
+            setHint(`اختيار المراجعة: ${v}`);
           }}
-          onReopen={() => { setValue(null); setSaveState('idle'); }}
+          onReopen={() => { setValue(null); setSaveState('idle'); setHint(null); }}
         />
+        {hint ? <div className="lab-label" role="status">{hint}</div> : null}
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
         <ReviewCard
@@ -215,7 +227,7 @@ function ReviewCardGarden() {
           choices={choices.slice(0, 2)}
           value={null}
           saveState="failed"
-          onChoose={() => {}}
+          onChoose={(v) => { setHint(`اختيار المراجعة: ${v}`); }}
         />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.disabled')}</span>
@@ -225,17 +237,6 @@ function ReviewCardGarden() {
           choices={settleChoices}
           value="settled"
           resultLabel={t('manage.rSettled')}
-          onChoose={() => {}}
-        />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('manage.sending')}</span>
-        <ReviewCard
-          label="سامر عودة · قماش قطن"
-          caption="مراجعة حالة الطلب"
-          amount={{ value: 12 }}
-          choices={choices}
-          value={null}
-          saveState="sending"
           onChoose={() => {}}
         />
       </div>

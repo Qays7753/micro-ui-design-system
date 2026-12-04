@@ -9,9 +9,11 @@
  * «توزيع الخارج») is likewise absent: the stacked chart rides a
  * plain Surface in the compose.
  */
+import { useState } from 'react';
 import {
-  AskAnswer, ChartBars, ChartCard, ChartCompare, ChartLine, ChartRanked, ChartStacked,
-  ContextBar, HeroSurface, Metric, Money, NotificationsButton, ProjectSwitcher, Surface, Tile,
+  AmountVisibilityProvider, AskAnswer, ChartBars, ChartCard, ChartCompare, ChartLine, ChartRanked, ChartStacked,
+  ContextBar, HeroSurface, Metric, MetricSmall, Money, NotificationsButton, ProjectSwitcher,
+  Surface, Tile,
   ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
@@ -54,7 +56,11 @@ const TOP5 = [
 ];
 
 const YEAR = Array.from({ length: 12 }, (_, i) => ({
-  label: `${11 - i + 1}/202${6 - Math.floor(i / 12)}`.replace('/2026', '/2026'),
+  /* A real chronological year ending at the current month (12/2026):
+     i=0 → 1/2026 (the oldest, which the RTL axis places at the right) …
+     i=11 → 12/2026 (the latest, at the left — ChartLine's «الأحدث يسار»).
+     The old generator ran 12/2026→1/2026, an impossible chronology. */
+  label: `${i + 1}/2026`,
   value: 900 + i * 120 + (i % 3) * 40,
 }));
 
@@ -74,11 +80,38 @@ const TWO_WEEKS = [
   { label: 'سبت', value: 240, previous: 210 },
 ];
 
+function ChartCardGarden() {
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <ChartCard label={<>مبيعات ثلاثة أيام: <Money value="700" /></>} caption="مبيعات الأيام">
+          <ChartBars items={DAYS.slice(0, 3)} />
+        </ChartCard>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
+        <ChartCard label="مبيعات الأسبوع" caption="مبيعات الأسبوع" state="loading">
+          <ChartBars items={DAYS} />
+        </ChartCard>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
+        <ChartCard label="مبيعات الأسبوع" caption="مبيعات الأسبوع" state="empty">
+          <ChartBars items={DAYS} />
+        </ChartCard>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">أقل من نقطتين (§8.0)</span>
+        <ChartCard label={<>مبلغ وحيد: <Money value="640" /></>} caption="المبلغ">
+          <MetricSmall label="المبلغ" value="640" trailing="د" />
+        </ChartCard>
+      </div>
+    </div>
+  );
+}
+
 function ChartBarsGarden() {
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <ChartCard label="مبيعات الأسبوع: 1,400 د، أعلى يوم الخميس" caption="مبيعات الأسبوع" onPress={() => {}}>
+        <ChartCard label={<>مبيعات الأسبوع: <Money value="1,400" />، أعلى يوم الخميس</>} caption="مبيعات الأسبوع" onPress={() => {}}>
           <ChartBars items={DAYS} />
         </ChartCard>
       </div>
@@ -109,7 +142,7 @@ function ChartRankedGarden() {
 function ChartLineGarden() {
   return (
     <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-      <ChartCard label="حركة سنة: من 900 د إلى أعلى، صاعدة غالبًا" caption="حركة السنة" onPress={() => {}}>
+      <ChartCard label={<>حركة سنة: من <Money value="900" /> إلى أعلى، صاعدة غالبًا</>} caption="حركة السنة" onPress={() => {}}>
         <ChartLine items={YEAR} />
       </ChartCard>
     </div>
@@ -139,8 +172,14 @@ function ChartCompareGarden() {
 function ChartsCompose() {
   // 8.8: finance (bars under HeroSurface, the stacked in a Surface —
   // Disclosure «يُكمَّل بعد الدمج»), the Tile's own sparkline, and the
-  // Ask answer hosting a chart. Frozen like every compose page.
+  // Ask answer hosting a chart. The hero's embedded visibility toggle is
+  // WIRED through a REAL local provider (the lab-live lesson: the
+  // composes sat under the app's master provider — the onChange moved
+  // garden state only, the label never flipped, both signatures flat,
+  // the gate read the press inert).
+  const [heroHidden, setHeroHidden] = useState(false);
   return (
+    <AmountVisibilityProvider hidden={heroHidden}>
     <div className="lab-compose-screen" data-ds-check="charts-compose">
       <ContextBar
         label={t('sr.switchProject')}
@@ -152,7 +191,10 @@ function ChartsCompose() {
         value="1,280"
         trailing="د"
         direction={<span className="mds-type-caption-strong">+18%</span>}
+        onChange={(visible) => setHeroHidden(!visible)}
       />
+      <div role="status"><span className="lab-label">{heroHidden ? 'المبالغ مخفية من البطل' : 'مبالغ البطل ظاهرة'}</span></div>
+      {/* the provider closes before this screen's end */}
       <ChartCard label="مبيعات الأسبوع تحت البطل" caption="مبيعات الأسبوع">
         <ChartBars items={DAYS} />
       </ChartCard>
@@ -168,10 +210,12 @@ function ChartsCompose() {
       </AskAnswer>
       <Metric label="مبيعات الأسبوع" value="1,280" trailing="د" />
     </div>
+    </AmountVisibilityProvider>
   );
 }
 
 export const chartSections: DomainSection[] = [
+  { id: 'chart-card', name: t('lab.h.chartCard'), content: <ChartCardGarden /> },
   { id: 'chart-bars', name: t('lab.h.chartBars'), content: <ChartBarsGarden /> },
   { id: 'chart-ranked', name: t('lab.h.chartRanked'), content: <ChartRankedGarden /> },
   { id: 'chart-line', name: t('lab.h.chartLine'), content: <ChartLineGarden /> },

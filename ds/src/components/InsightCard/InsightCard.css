@@ -105,3 +105,10 @@
     transition: none;
   }
 }
+
+/* The inline variant's role=button lives on the wrap — the pressed paint
+   rides the SAME element the probe (and the finger) touches. */
+.mds-insight-card-wrap[role="button"]:active {
+  background-color: var(--mds-color-surface-pressed);
+  border-radius: var(--mds-radius-md);
+}

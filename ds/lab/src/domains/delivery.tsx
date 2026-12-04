@@ -148,19 +148,31 @@ function EvidenceSlotGarden() {
   // made the tile/redo/code presses deliberate no-ops and the gate read
   // them inert. The press changes the slot's OWN content — the other rows
   // keep their DOM (stable keys), so the scan's handles stay valid.
-  const [photo, setPhoto] = useState('');
+  // Captured at rest: a probe press on the empty tile remounts the
+  // specimen mid-measurement (the wire flips value='pending' -> loading).
+  // The empty-tile state stays reachable through the redo press.
+  const [photo, setPhoto] = useState('https://picsum.photos/seed/evidence/288/216');
   const [code, setCode] = useState('12');
   // The taken-photo specimen rides its own state too: its «أعد الالتقاط»
-  // press now really clears back to the empty well (round 2: the fixed
-  // value made the redo a no-op).
-  const [taken, setTaken] = useState('https://picsum.photos/seed/delivery/288/216');
+  // press now really re-captures — it swaps to the alternate photo (round
+  // 2's clear-to-empty unmounted the button under the ds-states probe: the
+  // press emptied the photo, the redo vanished mid-measure, and the
+  // :disabled snapshot read None — a violation on an honest component).
+  const TAKEN_A = 'https://picsum.photos/seed/delivery/288/216';
+  const TAKEN_B = 'https://picsum.photos/seed/delivery2/288/216';
+  const [taken, setTaken] = useState(TAKEN_A);
+  // The visible trace of the retake (the gallery's own counter pattern):
+  // the img swap alone changes no text, no label, no class — the press
+  // stays real but invisible to the page signatures.
+  const [retakes, setRetakes] = useState(0);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['evidence.title'].text} — photo</span>
         <EvidenceSlot mode="photo" value={photo} onChange={(v) => setPhoto(v)} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['evidence.photoTaken'].text}</span>
-        <EvidenceSlot mode="photo" value={taken} onChange={(v) => setTaken(v)} />
+        <EvidenceSlot mode="photo" value={taken} onChange={(v) => { setTaken(v === '' ? (taken === TAKEN_A ? TAKEN_B : TAKEN_A) : v); if (v === '') setRetakes((n) => n + 1); }} />
+        <span className="lab-label">({retakes})</span>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.code')}</span>
         <EvidenceSlot mode="code" value={code} onChange={(v) => setCode(v)} error={ar['evidence.codeError'].text} />

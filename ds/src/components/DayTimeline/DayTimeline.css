@@ -114,15 +114,6 @@
   color: var(--mds-color-disabled-fg);
 }
 
-.mds-day-timeline-block-title {
-  font-family: var(--mds-type-label-strong-font);
-  font-size: var(--mds-type-label-strong-size);
-  line-height: var(--mds-type-label-strong-line);
-  font-weight: var(--mds-type-label-strong-weight);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 
 .mds-day-timeline-block-time {
   font-family: var(--mds-type-caption-font);

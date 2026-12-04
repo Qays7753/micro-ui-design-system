@@ -173,7 +173,15 @@ export function App() {
   // rides the ActionBar's own loading cycle (a real pending phase — the
   // response closes the sheet).
   const [fullSheetOpen, setFullSheetOpen] = useState(false);
+  // The real overlay's fields carry real values too (the same lab-live
+  // rule: a fill that cannot land reads the field inert).
+  const [fullSheetAmount, setFullSheetAmount] = useState('');
+  const [fullSheetNote, setFullSheetNote] = useState('');
   const [fullSheetStageKey, setFullSheetStageKey] = useState(0);
+  // The stage's fields carry REAL local values (lab-live: a fill that
+  // cannot land reads the field inert). The anatomy proof is untouched.
+  const [fullSheetStageAmount, setFullSheetStageAmount] = useState('');
+  const [fullSheetStageNote, setFullSheetStageNote] = useState('');
   const [fullSheetSaving, setFullSheetSaving] = useState(false);
   const saveFullSheet = () => {
     setFullSheetSaving(true);
@@ -791,8 +799,8 @@ export function App() {
            the body's direct child — reserved at the bottom (ح12 rides the
            bar's own viewport pin). The save is a real pending phase. */
         <Sheet size="full" label={t('op.expense')} onDismiss={() => setFullSheetOpen(false)}>
-          <AmountField label={t('f.amount')} />
-          <TextField label={t('f.note')} />
+          <AmountField label={t('f.amount')} value={fullSheetAmount} onChange={setFullSheetAmount} />
+          <TextField label={t('f.note')} value={fullSheetNote} onChange={setFullSheetNote} />
           <DateQuickChips
             label={t('field.saleDate')}
             items={quickDates}
@@ -948,11 +956,11 @@ export function App() {
                 <Money value="1,245.750" data-ds-check="amount-hidden" />
               </AmountVisibilityProvider>
             </span>
-            <button type="button" className={scale === 100 ? 'lab-key lab-key--on' : 'lab-key'} data-ds-exempt="view-toggle" onClick={() => applyScale(100)}>{t('lab.scale100')}</button>
-            <button type="button" className={scale === 200 ? 'lab-key lab-key--on' : 'lab-key'} data-ds-exempt="view-toggle" onClick={() => applyScale(200)}>{t('lab.scale200')}</button>
-            <button type="button" className={pageState === 'loading' ? 'lab-key lab-key--on' : 'lab-key'} data-ds-exempt="view-toggle" onClick={() => setPageState('loading')}>{t('state.loading')}</button>
-            <button type="button" className={pageState === 'empty' ? 'lab-key lab-key--on' : 'lab-key'} data-ds-exempt="view-toggle" onClick={() => setPageState('empty')}>{t('state.empty')}</button>
-            <button type="button" className={pageState === 'normal' ? 'lab-key lab-key--on' : 'lab-key'} data-ds-exempt="view-toggle" onClick={() => setPageState('normal')}>{t('state.normal')}</button>
+            <button type="button" className={scale === 100 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => applyScale(100)}>{t('lab.scale100')}</button>
+            <button type="button" className={scale === 200 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => applyScale(200)}>{t('lab.scale200')}</button>
+            <button type="button" className={pageState === 'loading' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setPageState('loading')}>{t('state.loading')}</button>
+            <button type="button" className={pageState === 'empty' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setPageState('empty')}>{t('state.empty')}</button>
+            <button type="button" className={pageState === 'normal' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setPageState('normal')}>{t('state.normal')}</button>
 
     </>
   );
@@ -990,7 +998,7 @@ export function App() {
             <div className="lab-compose-head">
               <PageHeader
                 label={t('nav.todayLong')}
-                trailing={<AmountVisibilityToggle data-ds-exempt="view-toggle" onChange={(visible) => setHidden(!visible)} />}
+                trailing={<AmountVisibilityToggle onChange={(visible) => setHidden(!visible)} />}
               />
               <p className="lab-compose-date">{t('today.date')}</p>
             </div>
@@ -1010,7 +1018,7 @@ export function App() {
                    button — the movement-sheet entry of the ت11/ت12 demo. */
                 <EmptyState
                   label={t('empty.movements')}
-                  trailing={<Button variant="secondary" size="sm" data-ds-exempt="view-toggle" onClick={() => setSheetOpen(true)}>{t('button.recordMovement')}</Button>}
+                  trailing={<Button variant="secondary" size="sm" onClick={() => setSheetOpen(true)}>{t('button.recordMovement')}</Button>}
                 />
               ) : (
               <>
@@ -1047,7 +1055,6 @@ export function App() {
                     caption={t('row.sampleCaption')}
                     value={<Money value="1,250" />}
                     trailing={<StatusBadge tone="waiting" data-ds-check="status-badge-height" />}
-                    data-ds-exempt="view-toggle"
                     onPress={() => setConfirmOpen(true)}
                   />
                   <ObjectRow
@@ -1166,10 +1173,14 @@ export function App() {
             <h2 className="lab-title">{t('lab.h.textOverride')}<span className="lab-tech">overrideTexts</span></h2>
             <div className="lab-row">
               <span className="lab-label">{t('lab.overrideHint')}</span>
+              <div className="lab-touch-row">
               <Button
                 variant="secondary"
                 size="sm"
-                data-ds-exempt="view-toggle"
+                /* sm visual is 44 inside a 48 container zone (23.3): the
+                   touch row is the zone, so the instance is ds-exempt with
+                   this documented reason. */
+                data-ds-exempt=""
                 onPress={() => {
                   if (textOverridden) {
                     resetTextOverrides();
@@ -1182,6 +1193,7 @@ export function App() {
               >
                 {textOverridden ? t('lab.overrideOff') : t('lab.overrideOn')}
               </Button>
+              </div>
             </div>
             <div className="lab-row">
               <span className="lab-label">{t('lab.overrideTarget')}</span>
@@ -1776,8 +1788,8 @@ export function App() {
                 label={t('op.expense')}
                 onDismiss={() => setFullSheetStageKey(k => k + 1)}
               >
-                <AmountField label={t('f.amount')} />
-                <TextField label={t('f.note')} />
+                <AmountField label={t('f.amount')} value={fullSheetStageAmount} onChange={setFullSheetStageAmount} />
+                <TextField label={t('f.note')} value={fullSheetStageNote} onChange={setFullSheetStageNote} />
                 {/* The stage's proof is the ANATOMY (the header, the
                     fields directly on the surface, the reserved bar) —
                     the DateQuickChips are NOT here: their «تاريخ آخر»

@@ -76,6 +76,32 @@
   color: var(--mds-color-text-secondary);
 }
 
+/* The disabled pair (23.2): the cancelled card and the app-disabled card
+   both answer :disabled — cursor, the disabled SURFACE on the root (23.2's
+   style change must land on the button's own box; the five measured props
+   are background/color/border/opacity/transform and cursor is not one of
+   them — the root's text color stays readable primary because م4 measures
+   the root's own computed color as the card's text probe and disabled-fg
+   there read 3.06:1, under 4.5), the disabled fg on the card's TEXT LINES
+   (the title/caption/time children carry it), and no pressed surface under
+   a dead card. */
+.mds-order-card:disabled {
+  cursor: default;
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-order-card:disabled .mds-order-card-title,
+.mds-order-card:disabled .mds-object-row-caption,
+.mds-order-card:disabled .mds-order-card-time,
+.mds-order-card:disabled .mds-order-card-id {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-order-card:disabled:active,
+.mds-order-card:disabled[data-pressed] {
+  background-color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mds-order-card {
     transition: none;

@@ -59,7 +59,10 @@ export function AskAnswer({
           {state === 'error' ? (
             <span className="mds-ask-answer-error">
               <span className="mds-ask-answer-error-text mds-type-caption">{t('ask.incomplete')}</span>
-              <Button variant="text" size="sm" onPress={onRetry}>
+              {/* The error row is the retry's 48 touch zone (23.3); the sm
+                  text button's visual stays 44 — the documented exemption
+                  pattern of Button sm inside its 48 row. */}
+              <Button variant="text" size="sm" data-ds-exempt="" onPress={onRetry}>
                 {t('ask.retry')}
               </Button>
             </span>

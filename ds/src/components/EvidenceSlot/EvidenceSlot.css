@@ -45,7 +45,10 @@
 }
 
 .mds-evidence-slot-tile:disabled {
-  background-color: var(--mds-color-surface);
+  /* The library's disabled pattern: disabled-bg + disabled-fg. The
+     surface fallback here was a no-op — the resting tile IS surface, so
+     the probe (and the eye) saw no change at all (23.2). */
+  background-color: var(--mds-color-disabled-bg);
   color: var(--mds-color-disabled-fg);
   cursor: default;
 }

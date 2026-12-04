@@ -4890,6 +4890,10 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "بيانات غير مكتملة";
     };
+    'lab.h.chartCard': {
+        readonly kind: "title";
+        readonly text: "غلاف الرسم المشترك";
+    };
     'lab.h.chartBars': {
         readonly kind: "title";
         readonly text: "أعمدة مبيعات الأيام";
@@ -7945,6 +7949,34 @@ export declare const ar: {
     'lab.notificationCenterHint': {
         readonly kind: "help";
         readonly text: "الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.";
+    };
+    'lab.orderRows': {
+        readonly kind: "badge";
+        readonly text: "صفوف الطلبات";
+    };
+    'lab.alertCards': {
+        readonly kind: "badge";
+        readonly text: "بطاقات مانج";
+    };
+    'r.prompt_prefix': {
+        readonly kind: "sentence";
+        readonly text: "رصيدك المسجَّل";
+    };
+    'r.prompt_suffix': {
+        readonly kind: "sentence";
+        readonly text: "هل يطابق الموجود فعلاً؟";
+    };
+    'lab.fullSheetOverlay': {
+        readonly kind: "badge";
+        readonly text: "بملء الشاشة";
+    };
+    'lab.fullSheetAnatomy': {
+        readonly kind: "badge";
+        readonly text: "تشريح الرأس";
+    };
+    'lab.fullSheetHint': {
+        readonly kind: "help";
+        readonly text: "«رجوع» أول زر في الرأس، والشاشة كلها للورقة.";
     };
     'lab.sheetNarrow': {
         readonly kind: "badge";

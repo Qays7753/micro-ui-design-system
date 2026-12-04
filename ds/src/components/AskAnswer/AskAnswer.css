@@ -44,6 +44,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--mds-space-4);
+  /* The row is the retry's 48 touch zone (23.3): the sm text button's
+     visual stays 44 inside it. */
+  min-block-size: var(--mds-size-touch-min);
 }
 
 .mds-ask-answer-error-text {

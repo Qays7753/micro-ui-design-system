@@ -364,6 +364,17 @@
   overflow: hidden;
 }
 
+/* m26 (ds-states, measured): the stage's 420 met a 480 panel under the
+   sheet root's align-items:flex-end — the panel's TOP escaped 58px above
+   the frame and the row label above covered the sheet's «رجوع» header
+   button (elementFromPoint read the label, not the button; the press
+   never reached it). flex-start anchors the panel's head INSIDE the
+   frame — the anatomy stays identical (the 480 panel scrolls its body;
+   the escaped tail clips at the frame's own edge like every stage). */
+.lab-sheet-stage--full .mds-sheet {
+  align-items: flex-start;
+}
+
 /* The sheet's 100% must resolve through the (static) root against the
    stage's own 420 — without this the panel takes its content height and
    overflows the clipped frame (measured: panel 561 in a 420 stage). */
@@ -504,7 +515,8 @@
   overflow-x: auto;
 }
 
-.lab-index a {
+.lab-index a,
+.lab-index button {
   pointer-events: auto;
   /* Interactive: 48 touch floor (م3) + press + keyboard focus (23.2). */
   display: inline-flex;

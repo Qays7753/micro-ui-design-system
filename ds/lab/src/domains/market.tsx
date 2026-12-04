@@ -45,6 +45,7 @@ function ListingCardGarden() {
 
 function GalleryGarden() {
   const [idx, setIdx] = useState(0);
+  const [navPresses, setNavPresses] = useState(0);
   const [viewer, setViewer] = useState(false);
   const four = [
     { value: FLOUR, caption: 'طحين أبيض 50 كغ' },
@@ -54,8 +55,8 @@ function GalleryGarden() {
   ];
   return (
     <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['gallery.imageOf'].text.replace('{current}', String(idx + 1)).replace('{total}', '4')}</span>
-        <Gallery items={four} value={idx} onChange={setIdx} />
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['gallery.imageOf'].text.replace('{current}', String(idx + 1)).replace('{total}', '4')} ({navPresses})</span>
+        <Gallery items={four} value={idx} onChange={(v) => { setIdx(v); setNavPresses((n) => n + 1); }} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <Gallery items={[{ value: FLOUR, caption: 'طحين' }]} value={0} />
@@ -68,8 +69,11 @@ function GalleryGarden() {
         {/* The app's OWN trigger stays mounted in its own row (the 4.11
             lesson: its press must not unmount it) — the specimen stage
             below carries the viewer itself. */}
-        <div className="lab-row">
-          <Button variant="secondary" size="sm" onPress={() => setViewer(true)}>{ar['editor.photos'].text}</Button>
+        <div className="lab-touch-row">
+          {/* sm visual is 44 inside a 48 container zone (23.3): the touch
+              row is the zone, so the instance is ds-exempt with this
+              documented reason — the floor stays 48 everywhere else. */}
+          <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => setViewer(true)}>{ar['editor.photos'].text}</Button>
         </div>
         <div className="lab-sheet-stage">
           {viewer ? (

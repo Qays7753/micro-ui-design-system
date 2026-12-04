@@ -69,9 +69,12 @@ def check_text(key, kind, text):
     # checked in EVERY entry — manage's own catalog must stay clean of
     # them, and so must the rest of the library. Month names are an
     # on-screen ban (R-21): sr.* and month.* carry the sanctioned
-    # spoken forms and stay exempt.
+    # spoken forms and stay exempt. A brief_verbatim_overrides entry
+    # waives this check for its key the same way it waives the lexicon
+    # and banned-phrase heuristics: the brief itself carves documented
+    # exceptions (fund.walletName — BRIEF 66/1488's «إلا كنوع صندوق»).
     for phrase in MANAGE_BANNED:
-        if phrase in text:
+        if phrase in text and not override:
             problems.append(f"manage-banned «{phrase}» in «{text[:32]}» (§7)")
     if not (key.startswith("sr.") or key.startswith("month.")):
         for month in MANAGE_MONTHS:

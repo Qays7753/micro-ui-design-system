@@ -34,9 +34,16 @@ from common import CONFIG, ROOT, Gate, gate_main, browser_session, DEFAULT_CONTE
 ROOTS_JS = """
 (args) => {
   const bad = new Set();
+  // A library class built by template literal (`mds-ask-answer--${state}` in
+  // the component source) leaves only its PREFIX in the source text; the
+  // rendered variant (mds-ask-answer--idle) is still library-defined, so a
+  // known entry ENDING in "--" accepts every continuation of that prefix.
+  const prefixes = args.known.filter((k) => k.endsWith('--'));
   for (const el of document.querySelectorAll('[class*="mds-"]')) {
     for (const c of (el.getAttribute('class') || '').split(/\\s+/)) {
-      if (c.startsWith('mds-') && !args.known.includes(c)) bad.add(c);
+      if (!c.startsWith('mds-') || args.known.includes(c)) continue;
+      if (prefixes.some((p) => c.startsWith(p))) continue;
+      bad.add(c);
     }
   }
   return Array.from(bad);
@@ -46,7 +53,9 @@ ROOTS_JS = """
 
 def known_classes(target):
     """Every mds-* class the LIBRARY defines (components CSS), or the fixture's
-    documented known list."""
+    documented known list. A template-literal class construction in a
+    component (`mds-x--${state}`) contributes its PREFIX (mds-x--); ROOTS_JS
+    accepts any rendered continuation of such a prefix as library-defined."""
     base = Path(target)
     comp_dir = base / "ds" / "src" / "components"
     classes = set()

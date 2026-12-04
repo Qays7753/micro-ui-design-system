@@ -73,18 +73,20 @@
 }
 
 /* The current label sits UNDER its dot (label-strong); past ones micro.
-   m24: every label BOX is the same fixed line height (micro-line) with
-   the text centered inside, so all sibling steps measure identical — at
-   the default size. VISUAL-REVIEW-B item 20: a fixed height with nowrap
-   truncated the labels at the 200% zoom; the box now grows to the text
-   (min-block-size) and the text wraps — identical one-line boxes at 100%,
-   reflowed steps when the zoom needs the room. */
+   m24: every label BOX floors at the label-strong line — the TALLEST of
+   the two label styles — with the text centered inside, so all sibling
+   steps measure identical (the micro floor let the current/problem
+   steps' stronger line outrun the done steps' box: 28 vs 32).
+   VISUAL-REVIEW-B item 20: a fixed height with nowrap truncated the
+   labels at the 200% zoom; the box still grows to the text (min-block-
+   size) and the text wraps — identical one-line boxes at 100%, reflowed
+   steps when the zoom needs the room. */
 .mds-status-track-label {
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  min-block-size: var(--mds-type-micro-line);
+  min-block-size: var(--mds-type-label-strong-line);
   font-family: var(--mds-type-label-strong-font);
   font-size: var(--mds-type-label-strong-size);
   line-height: var(--mds-type-label-strong-line);

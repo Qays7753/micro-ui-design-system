@@ -26,6 +26,7 @@ probe-path resolution), so a sheet's own buttons can never close it for the
 scan — isolation after every press is the only honest ordering.
 """
 import json
+import os
 from pathlib import Path
 
 from common import CONFIG, Gate, gate_main, browser_session, DEFAULT_CONTEXT, LocalServer, resolve_page_target, wait_lab_ready
@@ -69,7 +70,12 @@ BASE_JS = """
     const r = el.getBoundingClientRect();
     const sec = el.closest('section[id]');
     return {i, path: pathOf(el), tag: el.tagName.toLowerCase(), x: r.x + r.width / 2, y: r.y + r.height / 2,
-            w: r.width, h: r.height, text: (el.textContent || '').trim().slice(0, 20),
+            w: r.width, h: r.height,
+            // Element identity = the READABLE NAME (aria-label first, the
+            // visible text second): an icon-only button carries its name in
+            // aria-label alone, so a text-only identity left it unresolvable
+            // after an honest remount. The fallbacks below match THIS name.
+            text: (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 32),
             sec: sec ? sec.id : ''};
   })
 }
@@ -85,13 +91,14 @@ RESOLVE_JS = """
     if (el) el.setAttribute('data-ds-state-probe', String(args.i));
   }
   if (!el && args.text && args.sec) {
-    // honest-remount fallback: same visible text, same section — the
-    // specimen rebuilt its tree (mode switch, key remount) and both the
-    // probe tag and the structural path moved; identity never did.
+    // honest-remount fallback: same readable name (aria-label first, then
+    // the visible text), same section — the specimen rebuilt its tree
+    // (mode switch, key remount) and both the probe tag and the structural
+    // path moved; identity never did.
     const sec = document.getElementById(args.sec);
     if (sec) {
       el = Array.from(sec.querySelectorAll(args.tag || 'button'))
-        .find(n => (n.textContent || '').trim().slice(0, 20) === args.text)
+        .find(n => (n.getAttribute('aria-label') || n.textContent || '').trim().slice(0, 32) === args.text)
         || null;
       if (el) el.setAttribute('data-ds-state-probe', String(args.i));
     }
@@ -108,13 +115,14 @@ SNAPSHOT_JS = """
     if (el) el.setAttribute('data-ds-state-probe', String(args.i));
   }
   if (!el && args.text && args.sec) {
-    // honest-remount fallback: same visible text, same section — the
-    // specimen rebuilt its tree (mode switch, key remount) and both the
-    // probe tag and the structural path moved; identity never did.
+    // honest-remount fallback: same readable name (aria-label first, then
+    // the visible text), same section — the specimen rebuilt its tree
+    // (mode switch, key remount) and both the probe tag and the structural
+    // path moved; identity never did.
     const sec = document.getElementById(args.sec);
     if (sec) {
       el = Array.from(sec.querySelectorAll(args.tag || 'button'))
-        .find(n => (n.textContent || '').trim().slice(0, 20) === args.text)
+        .find(n => (n.getAttribute('aria-label') || n.textContent || '').trim().slice(0, 32) === args.text)
         || null;
       if (el) el.setAttribute('data-ds-state-probe', String(args.i));
     }
@@ -141,7 +149,7 @@ REDISABLE_JS = """
     const sec = document.getElementById(args.sec);
     if (sec) {
       el = Array.from(sec.querySelectorAll(args.tag || 'button'))
-        .find(n => (n.textContent || '').trim().slice(0, 20) === args.text)
+        .find(n => (n.getAttribute('aria-label') || n.textContent || '').trim().slice(0, 32) === args.text)
         || null;
       if (el) el.setAttribute('data-ds-state-probe', String(args.i));
     }
@@ -162,13 +170,14 @@ async (args) => {
     if (el) el.setAttribute('data-ds-state-probe', String(args.i));
   }
   if (!el && args.text && args.sec) {
-    // honest-remount fallback: same visible text, same section — the
-    // specimen rebuilt its tree (mode switch, key remount) and both the
-    // probe tag and the structural path moved; identity never did.
+    // honest-remount fallback: same readable name (aria-label first, then
+    // the visible text), same section — the specimen rebuilt its tree
+    // (mode switch, key remount) and both the probe tag and the structural
+    // path moved; identity never did.
     const sec = document.getElementById(args.sec);
     if (sec) {
       el = Array.from(sec.querySelectorAll(args.tag || 'button'))
-        .find(n => (n.textContent || '').trim().slice(0, 20) === args.text)
+        .find(n => (n.getAttribute('aria-label') || n.textContent || '').trim().slice(0, 32) === args.text)
         || null;
       if (el) el.setAttribute('data-ds-state-probe', String(args.i));
     }
@@ -206,13 +215,14 @@ CENTER_JS = """
     if (el) el.setAttribute('data-ds-state-probe', String(args.i));
   }
   if (!el && args.text && args.sec) {
-    // honest-remount fallback: same visible text, same section — the
-    // specimen rebuilt its tree (mode switch, key remount) and both the
-    // probe tag and the structural path moved; identity never did.
+    // honest-remount fallback: same readable name (aria-label first, then
+    // the visible text), same section — the specimen rebuilt its tree
+    // (mode switch, key remount) and both the probe tag and the structural
+    // path moved; identity never did.
     const sec = document.getElementById(args.sec);
     if (sec) {
       el = Array.from(sec.querySelectorAll(args.tag || 'button'))
-        .find(n => (n.textContent || '').trim().slice(0, 20) === args.text)
+        .find(n => (n.getAttribute('aria-label') || n.textContent || '').trim().slice(0, 32) === args.text)
         || null;
       if (el) el.setAttribute('data-ds-state-probe', String(args.i));
     }
@@ -353,6 +363,26 @@ async () => {
 """
 
 
+def _parse_slice(spec):
+    """--slice START:END (0-based, either side optional) -> (start, end).
+
+    A diagnosis aid for bisecting large pages: probe only part of the
+    collected element list. The verdict line says "slice" so a partial run
+    is never mistaken for the full gate.
+    """
+    if ":" not in spec:
+        raise SystemExit("--slice expects START:END (0-based, either side optional), e.g. 0:40 or 40:")
+    start_s, _, end_s = spec.partition(":")
+    try:
+        start = int(start_s) if start_s.strip() else None
+        end = int(end_s) if end_s.strip() else None
+    except ValueError:
+        raise SystemExit("--slice expects integers: START:END, e.g. 0:40") from None
+    if (start is not None and start < 0) or (end is not None and end < 0):
+        raise SystemExit("--slice indices are 0-based and non-negative")
+    return start, end
+
+
 def run(gate: Gate, target, args):
     kind, resolved = resolve_page_target(target)
     if kind == "na":
@@ -376,6 +406,15 @@ def run(gate: Gate, target, args):
                     page.wait_for_timeout(150)
                     elements = page.evaluate(BASE_JS)
                     n_elements = len(elements)
+                    # --slice: a diagnosis window over the collected list —
+                    # the gate says so in its verdict, never silently.
+                    slice_spec = getattr(args, "slice", None)
+                    if slice_spec:
+                        s, e = _parse_slice(slice_spec)
+                        elements = elements[s:e]
+                        gate.ok(f"ds-states/slice/{engine}",
+                                f"--slice {slice_spec}: probing {len(elements)} of {n_elements} collected elements "
+                                "(a partial diagnosis window, NOT the full gate verdict)")
                     for el in elements:
                         arg = {"i": el["i"], "path": el["path"], "text": el["text"], "sec": el["sec"], "tag": el["tag"]}
                         # Per-press isolation precondition: the overlay set
@@ -562,18 +601,30 @@ def run(gate: Gate, target, args):
                                 if disabled is None or disabled == base:
                                     problems.append(
                                         f"<button> «{el['text']}» shows no :disabled style change (23.2)")
+                                    if os.environ.get("DS_STATES_DEBUG"):
+                                        print(f"DBG disabled «{el['text']}» i={el['i']} sec={el['sec']}", flush=True)
+                                        print(f"  base    = {base}", flush=True)
+                                        print(f"  disable = {disabled}", flush=True)
+                                        # the resolver's current target, live:
+                                        live = page.evaluate(
+                                            "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
+                                            "if (!el && args.path) { el = document.querySelector(args.path); }"
+                                            "return el ? el.getAttribute('aria-label') + '/' + (el.disabled ? 'dis' : 'en') + '/' + el.closest('section[id]')?.id : null; }", arg)
+                                        print(f"  live    = {live}", flush=True)
                         # live-lab hygiene: a press opens real sheets/toasts —
                         # restore the clean page before the next element
                         page.evaluate(CLEANUP_JS)
             except Exception as exc:
                 problems.append(f"browser error: {exc!r}")
             if problems:
-                gate.fail(f"ds-states/interaction/{engine}", f"{n_elements} interactive elements, {len(problems)} violations")
+                gate.fail(f"ds-states/interaction/{engine}", f"{n_elements} interactive elements, {len(problems)} violations"
+                          + (f" [slice {getattr(args, 'slice', None)}]" if getattr(args, "slice", None) else ""))
                 for p in problems[:15]:
                     gate.fail(f"ds-states/violation/{engine}", p)
             else:
                 gate.ok(f"ds-states/interaction/{engine}",
-                        f"{n_elements} interactive elements, every :active and :disabled differs from rest")
+                        f"{n_elements} interactive elements, every :active and :disabled differs from rest"
+                        + (f" [slice {getattr(args, 'slice', None)}: {len(elements)} probed]" if getattr(args, "slice", None) else ""))
 
         # --- exempt-scope fixture: proves the press scan's exclusion is
         # scoped to the view-toggle token ONLY. A bare data-ds-exempt=""
@@ -605,4 +656,8 @@ def run(gate: Gate, target, args):
 
 
 if __name__ == "__main__":
-    raise SystemExit(gate_main("ds-states", run))
+    def _extra_args(parser):
+        parser.add_argument("--slice", metavar="START:END",
+                            help="probe only elements [START:END) of the collected list — a diagnosis "
+                                 "window for bisecting large pages; the verdict line carries the slice")
+    raise SystemExit(gate_main("ds-states", run, _extra_args))

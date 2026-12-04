@@ -129,6 +129,11 @@ export function WeekStrip({
             ]
               .filter(Boolean)
               .join(' ')}
+            /* Loading is non-interactive (23.10): the radiogroup mid-load
+               takes no selection — a pressed day under loading was a dead
+               button (no wire, no visual answer) to a finger and the live
+               gate alike. */
+            disabled={loading || undefined}
             onClick={() => onChange?.(day.date)}
           >
             <span className="mds-week-strip-name mds-type-micro">{dayName}</span>

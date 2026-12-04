@@ -16,7 +16,7 @@
  *   الثاني>»; the action reads «<تسميته>، <الاسم>»; the swipe is not
  *   reachable (the long-press alternative is the app's).
  */
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { usePress } from '../../lib/use-press';
 import { Money } from '../Money/index';
@@ -28,6 +28,12 @@ import './OrderRow.css';
 /** The swipe's token constants (ح38): the 96 reveal and the 0.5 ratio. */
 const SWIPE_W = 96;
 const SWIPE_OPEN_RATIO = 0.5;
+
+/** ح38's «one row open at a time per page» — a LIBRARY-side shared
+ * registry: every mounted row registers its closer here, and a row that
+ * opens asks all the others to close. No provider, no app work: the
+ * coordination holds wherever rows render, including tests and gardens. */
+const rowClosers = new Set<() => void>();
 
 export function OrderRow({
   label,
@@ -46,6 +52,15 @@ export function OrderRow({
   const { isPressed, pressProps } = usePress({ onPress: () => onPress?.(), disabled: false });
   const [swipe, setSwipe] = useState(0);
   const [open, setOpen] = useState(false);
+  const closeRef = useRef<() => void>(() => setOpen(false));
+  useEffect(() => {
+    const close = () => setOpen(false);
+    closeRef.current = close;
+    rowClosers.add(close);
+    return () => {
+      rowClosers.delete(close);
+    };
+  }, []);
   const startX = useRef<number | null>(null);
   const startY = useRef<number | null>(null);
   const dragging = useRef(false);
@@ -81,8 +96,15 @@ export function OrderRow({
     }
     dragging.current = false;
     startX.current = null;
-    // ≥ 48 (the 0.5 ratio) opens; otherwise it closes.
-    setOpen(swipe >= SWIPE_W * SWIPE_OPEN_RATIO);
+    // ≥ 48 (the 0.5 ratio) opens; otherwise it closes. Opening claims the
+    // page's single open slot: every other mounted row closes first (ح38).
+    const willOpen = swipe >= SWIPE_W * SWIPE_OPEN_RATIO;
+    if (willOpen && !open) {
+      for (const close of rowClosers) {
+        if (close !== closeRef.current) close();
+      }
+    }
+    setOpen(willOpen);
     setSwipe(0);
   };
 
@@ -149,8 +171,12 @@ export function OrderRow({
             onPointerUp={(e) => e.stopPropagation()}
             onPointerCancel={(e) => e.stopPropagation()}
           >
+            {/* The row is the action's 48 touch zone (23.3): the sm
+                secondary button's visual stays 44 — the documented
+                exemption pattern of Button sm inside its 48 row. */}
             <Button
               variant="secondary"
+              data-ds-exempt=""
               size="sm"
               className="mds-order-row-action"
               aria-label={t('manage.actionPair', { action: action.label, name: label })}

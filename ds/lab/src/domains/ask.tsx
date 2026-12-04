@@ -212,7 +212,12 @@ function AskCompose() {
         </AskAnswer>
       </Surface>
       <div className="lab-row lab-row--full">
-        <Button variant="secondary" size="sm" onPress={() => {}}>{ar['ask.title'].text}</Button>
+        {/* sm visual is 44 inside a 48 container zone (23.3): the touch row
+            is the zone, so the instance is ds-exempt with this documented
+            reason — the ds-small-screen floor stays 48 everywhere else. */}
+        <div className="lab-touch-row">
+          <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => {}}>{ar['ask.title'].text}</Button>
+        </div>
       </div>
     </div>
   );

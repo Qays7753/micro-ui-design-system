@@ -48,6 +48,14 @@
   transform: rotate(180deg);
 }
 
+/* BRIEF 23.14 (reduced motion): the 80ms press rotate never survives
+   prefers-reduced-motion — ds-motion allows only 0 or the fade token. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-date-line-chevron {
+    transition: none;
+  }
+}
+
 .mds-date-line-row--disabled {
   color: var(--mds-color-disabled-fg);
 }
@@ -62,18 +70,11 @@
 }
 
 /* The error line: under the row (field-to-help), the bold caption in
-   status-problem-fg (C-08). */
-.mds-date-line-error {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-4);
-  margin-block-start: var(--mds-layout-field-to-help);
-  color: var(--mds-color-status-problem-fg);
-}
+   status-problem-fg (C-08) — the shared mds-field-error-row +
+   mds-type-caption-strong (base.css) own the pattern. */
 
-.mds-date-line-error span {
-  font-family: var(--mds-type-caption-strong-font);
-  font-size: var(--mds-type-caption-strong-size);
-  line-height: var(--mds-type-caption-strong-line);
-  font-weight: var(--mds-type-caption-strong-weight);
+/* The native :disabled half — the attribute may arrive without the class. */
+.mds-date-line-row:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
 }

@@ -61,7 +61,10 @@
 
 .mds-line-item-row-editor .mds-quantity-stepper-input {
   width: 100%;
-  min-width: 0;
+  /* m3: the touch floor is BOTH axes — the editor column (160) fits
+     3x48 + gaps, so the old min-width:0 squeeze below 48 was never
+     needed and left the number field 46px wide. */
+  min-width: var(--mds-size-touch-min);
 }
 
 .mds-line-item-row-unit {
@@ -83,33 +86,21 @@
 }
 
 /* The locked variant: no icon, no editor — the whole line reads in
-   text-secondary and the press reports once. */
+   text-secondary and the press reports once. The qtytext's body rhythm
+   rides the shared mds-type-body class (base.css). */
 .mds-line-item-row--locked .mds-line-item-row-label,
 .mds-line-item-row-qtytext {
   color: var(--mds-color-text-secondary);
 }
 
 .mds-line-item-row-qtytext {
-  font-family: var(--mds-type-body-font);
-  font-size: var(--mds-type-body-size);
-  line-height: var(--mds-type-body-line);
   overflow-wrap: anywhere;
 }
 
 /* The error line: under the row (field-to-help), the bold caption in
    status-problem-fg (C-08). */
 .mds-line-item-row-error {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-4);
+  /* the shared C-08 error row (mds-field-error-row) + this row's own
+     inset: the line sits inside the row's padding box (§2.5). */
   padding-inline: var(--mds-layout-row-padding-inline);
-  margin-block-start: var(--mds-layout-field-to-help);
-  color: var(--mds-color-status-problem-fg);
-}
-
-.mds-line-item-row-error span {
-  font-family: var(--mds-type-caption-strong-font);
-  font-size: var(--mds-type-caption-strong-size);
-  line-height: var(--mds-type-caption-strong-line);
-  font-weight: var(--mds-type-caption-strong-weight);
 }

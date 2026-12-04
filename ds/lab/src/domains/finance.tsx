@@ -74,18 +74,19 @@ function TransferRowGarden() {
 
 function FundCardGarden() {
   const [opened, setOpened] = useState('');
+  const [fundPresses, setFundPresses] = useState(0);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.fundTypes')}</span>
         <div className="mds-fund-card-list">
-          <FundCard label={CASH} variant="cash" value="1,280" caption={<>{ar['fund.lastMovement'].text} <Money value={85} flow="in" /> · أمس</>} onPress={() => setOpened(CASH)} />
-          <FundCard label={BANK} variant="bank" value="12,450.125" caption={<>{ar['fund.lastMovement'].text} <Money value="18.500" flow="out" /> · اليوم</>} onPress={() => setOpened(BANK)} />
-          <FundCard label={WALLET} variant="wallet" value={0} caption={<>{ar['fund.lastMovement'].text} <Money value={23} flow="out" /></>} onPress={() => setOpened(WALLET)} />
+          <FundCard label={CASH} variant="cash" value="1,280" caption={<>{ar['fund.lastMovement'].text} <Money value={85} flow="in" /> · أمس</>} onPress={() => { setFundPresses((n) => n + 1); setOpened(CASH); }} />
+          <FundCard label={BANK} variant="bank" value="12,450.125" caption={<>{ar['fund.lastMovement'].text} <Money value="18.500" flow="out" /> · اليوم</>} onPress={() => { setFundPresses((n) => n + 1); setOpened(BANK); }} />
+          <FundCard label={WALLET} variant="wallet" value={0} caption={<>{ar['fund.lastMovement'].text} <Money value={23} flow="out" /></>} onPress={() => { setFundPresses((n) => n + 1); setOpened(WALLET); }} />
         </div>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['state.draft'].text}</span>
         <div className="mds-fund-card-list">
-          <FundCard label={CASH} variant="cash" value="271.250" caption={<>{ar['fund.lastMovement'].text} <Money value="12.500" flow="in" /> · اليوم</>} draft onPress={() => setOpened(CASH)} />
+          <FundCard label={CASH} variant="cash" value="271.250" caption={<>{ar['fund.lastMovement'].text} <Money value="12.500" flow="in" /> · اليوم</>} draft onPress={() => { setFundPresses((n) => n + 1); setOpened(CASH); }} />
         </div>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.negativeBalance')}</span>
@@ -93,7 +94,7 @@ function FundCardGarden() {
           <FundCard label={WALLET} variant="wallet" value={-3} caption={<>{ar['fund.lastMovement'].text} <Money value={3} flow="out" /></>} />
         </div>
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.opened')} {opened}</span></div>
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">{t('state.opened')} {opened} ({fundPresses})</span></div>
     </div>
   );
 }
@@ -110,7 +111,7 @@ function DebtCardGarden() {
           caption="يستحق 30/11/2026"
           paid={paid}
           total={80}
-          action={<Button variant="secondary" size="sm" onPress={() => setPaid(Math.min(paid + 5, 80))}>{ar['button.recordPayment'].text}</Button>}
+          action={<Button variant="secondary" size="sm" onPress={() => setPaid((v) => (v >= 80 ? 35 : Math.min(v + 5, 80)))}>{ar['button.recordPayment'].text}</Button>}
         />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['debt.againstYou'].text}</span>
@@ -159,15 +160,26 @@ function PaymentProgressGarden() {
         <AmountVisibilityProvider hidden><PaymentProgress value={35} total={80} /></AmountVisibilityProvider>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['button.recordPayment'].text}</span>
-        <button type="button" className="lab-key" onClick={() => setPaid(Math.min(paid + 5, 80))}>{ar['button.recordPayment'].text}</button>
+        <button type="button" className="lab-key" onClick={() => setPaid((v) => (v >= 80 ? 35 : Math.min(v + 5, 80)))}>{ar['button.recordPayment'].text}</button>
       </div>
+      <div className="lab-row lab-row--full" role="status"><span className="lab-label">المدفوع: {paid}</span></div>
     </div>
   );
 }
 
 function FinanceCompose() {
   const [paid, setPaid] = useState(35);
+  /* The hero's embedded toggle rides a REAL local hidden state (the
+     lab-live lesson: the compose screens sat under the app's master
+     provider, so the hero's onChange moved garden state only — the
+     label never flipped and the amounts never hid; both signatures
+     stayed flat and the gate read the press inert). */
+  const [heroHidden, setHeroHidden] = useState(false);
+  // The compose's fund cards answer their press (the lab-live lesson:
+  // an unwired card read inert — 327.250's bank card on webkit).
+  const [fundOpened, setFundOpened] = useState('');
   return (
+    <AmountVisibilityProvider hidden={heroHidden}>
     <div className="lab-compose-screen" data-ds-check="finance-compose">
       <ContextBar
         label={t('sr.switchProject')}
@@ -182,7 +194,9 @@ function FinanceCompose() {
         trailing={ar['money.unit'].text}
         debt={t('metric.sourceFrom', { counted: '7 حركات' })}
         onDismiss={() => setPaid(paid)}
+        onChange={(visible) => { setPaid(visible ? 35 : 40); setHeroHidden(!visible); }}
       />
+      <div role="status"><span className="lab-label">{heroHidden ? 'مبالغ البطل مخفية' : 'مبالغ البطل ظاهرة'}</span></div>
       {/* AmountVisibilityToggle inside the hero rides the lab master switch
           (23.22): the compose strip carries the real one. */}
       <Section label={t('title.needsYou')} caption={1}>
@@ -191,10 +205,11 @@ function FinanceCompose() {
         </Surface>
       </Section>
       <Section label={t('title.funds')} caption={3}>
+        <div role="status" aria-live="polite"><span className="lab-label">{fundOpened ? fundOpened : '—'}</span></div>
         <div className="mds-fund-card-list">
-          <FundCard label={CASH} variant="cash" value="271.250" caption={<>{ar['fund.lastMovement'].text} <Money value="12.500" flow="in" /> · اليوم</>} draft />
-          <FundCard label={BANK} variant="bank" value="327.250" caption={<>{ar['fund.lastMovement'].text} <Money value="18.500" flow="out" /> · اليوم</>} />
-          <FundCard label={WALLET} variant="wallet" value={-3} caption={<>{ar['fund.lastMovement'].text} <Money value={3} flow="out" /></>} />
+          <FundCard label={CASH} variant="cash" value="271.250" caption={<>{ar['fund.lastMovement'].text} <Money value="12.500" flow="in" /> · اليوم</>} draft onPress={() => setFundOpened(CASH)} />
+          <FundCard label={BANK} variant="bank" value="327.250" caption={<>{ar['fund.lastMovement'].text} <Money value="18.500" flow="out" /> · اليوم</>} onPress={() => setFundOpened(BANK)} />
+          <FundCard label={WALLET} variant="wallet" value={-3} caption={<>{ar['fund.lastMovement'].text} <Money value={3} flow="out" /></>} onPress={() => setFundOpened(WALLET)} />
         </div>
       </Section>
       <Section label={t('title.movements')} caption={5}>
@@ -216,7 +231,7 @@ function FinanceCompose() {
             caption="يستحق 30/11/2026"
             paid={paid}
             total={80}
-            action={<Button variant="secondary" size="sm" onPress={() => setPaid(Math.min(paid + 5, 80))}>{ar['button.recordPayment'].text}</Button>}
+            action={<Button variant="secondary" size="sm" onPress={() => setPaid((v) => (v >= 80 ? 35 : Math.min(v + 5, 80)))}>{ar['button.recordPayment'].text}</Button>}
           />
           <DebtCard label="أبو محمد (بقالة النور)" value="12.500" debt="owed-to-you" caption="يستحق 25/11/2026" tone="overdue" paid={0} total="12.500" />
         </div>
@@ -228,6 +243,7 @@ function FinanceCompose() {
         <TabBarTab label={t('nav.market')} onPress={() => undefined} />
       </TabBar>
     </div>
+    </AmountVisibilityProvider>
   );
 }
 

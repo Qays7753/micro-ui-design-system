@@ -69,4 +69,23 @@ describe('AskPanel (BATCH2-SPECS §7.1)', () => {
     expect(screen.getByText('كم بعت هذا الأسبوع؟')).not.toBeNull();
     expect(screen.getByText('بعت كثيرًا.')).not.toBeNull();
   });
+
+  it('§5.3: an externally changed value writes the ready question into the field; manual typing survives an unchanged prop', () => {
+    const onChange = vi.fn();
+    const { container, rerender } = render(
+      <AskPanel label="المالية" value="ما الذي غيّر مبيعات هذا الأسبوع؟" onDismiss={() => {}} onChange={onChange} />,
+    );
+    const field = container.querySelector('textarea') as HTMLTextAreaElement;
+    expect(field.value).toBe('ما الذي غيّر مبيعات هذا الأسبوع؟');
+    // The app writes a ready question by changing the prop — the field follows.
+    rerender(<AskPanel label="المالية" value="كم ربحت هالشهر؟" onDismiss={() => {}} onChange={onChange} />);
+    expect(field.value).toBe('كم ربحت هالشهر؟');
+    // Manual typing works and reports upward.
+    fireEvent.change(field, { target: { value: 'وأنا أكتب بيدي' } });
+    expect(field.value).toBe('وأنا أكتب بيدي');
+    expect(onChange).toHaveBeenLastCalledWith('وأنا أكتب بيدي');
+    // An UNCHANGED prop (an echo, or no change at all) never clobbers the typing.
+    rerender(<AskPanel label="المالية" value="كم ربحت هالشهر؟" onDismiss={() => {}} onChange={onChange} />);
+    expect(field.value).toBe('وأنا أكتب بيدي');
+  });
 });

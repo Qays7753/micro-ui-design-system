@@ -21,9 +21,6 @@ export interface StatusBadgeProps extends HTMLAttributes<HTMLSpanElement> {
     icon?: ReactNode;
     /** Badge word (≤ 2 words, plan 8-و); defaults to the dictionary word for the tone. */
     label?: string;
-    /** MANAGE 3.7: an optional icon with the tone (the neutral tone's
-     *  clock — «مجدول»/«متأخر»). Omitted = the tone's own glyph behavior. */
-    icon?: ReactNode;
     /** React 19 ref-as-prop on the root span. */
     ref?: Ref<HTMLSpanElement>;
 }

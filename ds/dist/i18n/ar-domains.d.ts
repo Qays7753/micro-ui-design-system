@@ -1112,6 +1112,10 @@ export declare const arDomains: {
         readonly kind: "screen-reader";
         readonly text: "بيانات غير مكتملة";
     };
+    readonly 'lab.h.chartCard': {
+        readonly kind: "title";
+        readonly text: "غلاف الرسم المشترك";
+    };
     readonly 'lab.h.chartBars': {
         readonly kind: "title";
         readonly text: "أعمدة مبيعات الأيام";

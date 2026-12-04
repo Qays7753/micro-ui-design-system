@@ -52,13 +52,28 @@ SIG_JS = """
   const vis = (el) => el && el.getClientRects().length > 0;
   const toastEls = Array.from(document.querySelectorAll('.mds-toast'))
     .filter(el => el.closest('.lab-toast-stage') === null && vis(el));
+  // textFp: a 31-bit rolling hash of the main text. textLen alone is
+  // BLIND to equal-length changes (a counter «(1)»→«(3)», a digit swap,
+  // a same-length label flip) — the gallery's «صورة 1 من 4 (0)» presses
+  // fired, moved the counter, and still read inert because the length
+  // never moved. The fingerprint catches ANY character change; a pure
+  // length-only reader would keep missing it.
+  let textFp = 0;
+  const main = document.querySelector('.lab-main, .lab-compose');
+  if (main) {
+    const txt = main.textContent || '';
+    for (let k = 0; k < txt.length; k++) {
+      textFp = (textFp * 31 + txt.charCodeAt(k)) | 0;
+    }
+  }
   const page = {
     sheets: Array.from(document.querySelectorAll('.mds-sheet, [class*="mds-confirm"]'))
       .filter(el => el.closest('.lab-sheet-stage') === null && vis(el)).length,
     toasts: toastEls.length,
     toastText: (toastEls[0]?.textContent || '').slice(0, 40),
     hash: location.hash,
-    textLen: (document.querySelector('.lab-main, .lab-compose')?.textContent || '').length,
+    textLen: (main?.textContent || '').length,
+    textFp,
   };
   return page;
 }
@@ -159,7 +174,7 @@ async () => {
 """
 
 SIG_KEYS = ["cls", "checked", "expanded", "selected", "current", "label", "value"]
-PAGE_KEYS = ["sheets", "toasts", "toastText", "hash", "textLen"]
+PAGE_KEYS = ["sheets", "toasts", "toastText", "hash", "textLen", "textFp"]
 
 
 def wait_toast_gone(page, max_ms=4200):

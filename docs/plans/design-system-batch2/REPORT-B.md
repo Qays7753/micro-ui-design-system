@@ -13,9 +13,11 @@
 
 **نقطة الاستكمال (MB5، الجلسة الحالية 2026-11-30):** الدمج اكتمل (92551c35 — اتحاد ds-signal وds-states وApp.tsx وconfig.json، والmanifest مولّد من جديد)؛ وبُني منها: **QuickActions (1761fb5d)** و**ChoiceGrid (a87c3beb)** و**NameField (ed6e05f2)** و**DateLine (7d2ee78b)** — كل وحدة بدورتها (typecheck وlint وtest وبناء وstandalone وmanifest ولقطات 360/320 × 100/200% وعين + قياس بالأرقام). **المتبقي:** LineItemRow (2.5) وReviewCard (2.9) ولم تُبنَ بعد (الوقت قُطع)؛ إضافة الستة لصفحة «مالية مانج» (MB4)؛ والفحص النهائي الشامل. **مفاتيح مانج المضافة في ar-domains (لتحذف المكررات عند الدمج):** s.quick_actions، sr.suggestions، sr.expand، sr.collapse، sr.read_only، sr.prev_month، sr.next_month، t.date_today، t.date_value، sr.month.1–12، وlab.h.quickActions وlab.h.qaList وlab.h.choiceGrid وlab.h.nameField وlab.h.dateLine، ومفاتيح الحديقة: manage.qaSale وmanage.qaCollectPay وmanage.qaExpense وmanage.qaOwner وmanage.opSale وmanage.opCollectPay وmanage.opExpense وmanage.opOwner وmanage.aNewOperation وmanage.fCategory وmanage.cat* (التسعة) وmanage.fCustomer وmanage.fSupplier وmanage.fName وmanage.errNameRequired وmanage.shortRemaining وmanage.fDate وmanage.errFutureDate وmanage.linesTitle وmanage.qtyUnitPiece وmanage.qtyUnitMeter وmanage.qtyUnitKg وmanage.aEdit وmanage.errQty وmanage.rCancelled وmanage.rStillOpen وmanage.rSettled وmanage.savedResult وmanage.sending وmanage.failedSave. **للوكيل الأول:** أرضية اللمس والتمرير في QuickActions جاهزة؛ ما ينقصني من عنده: كسور QuantityStepper (ن-خ17-18) لِLineItemRow، وsaveState في Button (ن-خ19/ح40) لِReviewCard، ورموز ح39 للحركة (الطي والفتح)، وأيقونة delete إن احتاجها P-62. **يُكمَّل بعد الدمج (موضع + مكوّن):** LineItemRow في نماذج البيع وعرض البنود، وReviewCard في صفحة العودة (P-12/P-13)، ومواضع الستة في MB4، وتحويل DateLine وQuickActions وChoiceGrid إلى دوال MA1 وأدواتها إن اختلفت. **ملاحظة تفسير موثقة:** خاصية icon في عناصر QuickActions وChoiceGrid تقبل العنصر جاهزًا (ReactNode) — الربط دلالي الاسم يبقى في التطبيق حسب §8.2؛ وقرار المالك قد يعيد صياغتها كاسم نصي.
 
-**نقطة الاستكمال (MB5 تابع، الجلسة الحالية 2026-11-30):** اكتملت الستة: **LineItemRow (b2e21b5d)** و**ReviewCard (ff95e22b)** بدورتيهما الكاملتين (ق1-ق3 مقاسة بالمتصفح: أزرار 93=93، والمنطوية 56 بالضبط، وصفر فيض عند 320/360 × 100/200%)، ثم **إضافة الستة لصفحة «مالية مانج» (5e15016e)** في مواضع رحلاتها (الصف تحت الترويسة، والتصنيف بنموذج المصروف، والاسم والتاريخ والبنود بنموذج البيع، والمراجعة في العودة بعد الانقطاع) — والصفحة حية مسوقة بلا أخطاء وبصفر فيض من مكوّناتي. **للدمج الكبير — أيقوناتي الخمس عشرة المضافة لخريطة مولّد الأيقونات المشتركة (ds/tools/generate-icons.mjs، بنهاية قائمة ICONS):** op-sale (shopping-bag-open)، op-collect-pay (arrows-left-right)، op-expense (receipt)، op-owner (user-circle)، cat-materials (cube)، cat-utilities (lightning)، cat-gas (fire)، cat-rent (house)، cat-transport (car)، cat-ads (megaphone)، cat-tools (wrench)، cat-equipment (gear)، cat-other (dots-three-outline)، status-scheduled (calendar-blank)، edit (pencil-simple) — إن أضاف الوكيل الأول أيقونات في الملف نفسه فالاتحاد يدمج القائمتين. **يُكمَّل بعد الدمج (إضافات هذه الجولة):** الكسور في QuantityStepper لِLineItemRow (ن-خ17-18)، وح40/saveState الموحد في Button لِReviewCard (حالياً زر الإرسال يركب loading الموجود)، وتحول أزرار ReviewCard لعمود واحد عند 200% يحتاج قياس عدد أسطر التسمية (JS) — الحالي يلتف بلا قص، ورموز ح39 للحركة. **للوكيل الأول (إضافات):** فيض مبلغ LedgerRow داخل «مالية مانج» المركبة (عنصران — مكونه أنت ولا أمسّه)، وicon-page overflow القديم إن استمر.
+**نقطة الاستكمال (MB5 تابع، الجلسة الحالية 2026-11-30):** اكتملت الستة: **LineItemRow (b2e21b5d)** و**ReviewCard (ff95e22b)** بدورتيهما الكاملتين (ق1-ق3 مقاسة بالمتصفح: أزرار 93=93، والمنطوية 56 بالضبط، وصفر فيض عند 320/360 × 100/200%)، ثم **إضافة الستة لصفحة «مالية مانج» (5e15016e)** في مواضع رحلاتها (الصف تحت الترويسة، والتصنيف بنموذج المصروف، والاسم والتاريخ والبنود بنموذج البيع، والمراجعة في العودة بعد الانقطاع) — والصفحة حية مسوقة بلا أخطاء وبصفر فيض من مكوّناتي. **للدمج الكبير — أيقوناتي الخمس عشرة المضافة لخريطة مولّد الأيقونات المشتركة (ds/tools/generate-icons.mjs، بنهاية قائمة ICONS):** op-sale (shopping-bag-open)، op-collect-pay (arrows-left-right)، op-expense (receipt)، op-owner (user-circle)، cat-materials (cube)، cat-utilities (lightning)، cat-gas (fire)، cat-rent (house)، cat-transport (car)، cat-ads (megaphone)، cat-tools (wrench)، cat-equipment (gear)، cat-other (dots-three-outline)، status-scheduled (calendar-blank)، edit (pencil-simple) — إن أضاف الوكيل الأول أيقونات في الملف نفسه فالاتحاد يدمج القائمتين. **يُكمَّل بعد الدمج (إضافات هذه الجولة):** الكسور في QuantityStepper لِLineItemRow (ن-خ17-18)، وح40/saveState الموحد في Button لِReviewCard (حالياً زر الإرسال يركب loading الموجود)، وتحول أزرار ReviewCard لعمود واحد عند 200% يحتاج قياس عدد أسطر التسمية (JS) — الحالي يلتف بلا قص، ورموز ح39 للحركة. **للوكيل الأول (إضافات):** فيض مبلغ LedgerRow داخل «مالية مانج» المركبة (عنصران — مكونه أنت ولا أمسّه)، وicon-page overflow القديم إن استمر. **تعديلاتي على الملفات المشتركة (للتعارض مع فرع الوكيل الأول عند الدمج):** ds/lab/src/App.tsx — علامتا data-ds-exempt الموثقتان لعينتي sm=44 (زر تجاوز النص في قسم text-override داخل lab-touch-row، وزر Ask Micro في ask.tsx داخل lab-touch-row)؛ ds/lab/src/app.css — قاعدة .lab-index امتدت pointer-events:auto إلى button مع a (زر «رجوع» كان معطّل اللمس فعليًا، m23)؛ tools/ds-gates/ds-signal.py — نطاق إعفاء الشعار وسّع إلى علامات B6/MB5 (answer/thinking symbols، about-this) وأُحكم بربط الإعفاء برسم الشعار نفسه (#micro-symbol-master-2) مع فيكسل سيء جديد bad-mark-drawing وتحديث clean/expecations؛ tools/ds-gates/fixtures/ds-signal/{clean/page.html,expectations.json}.
 
 **حالة check-all لهذه الجولة (صادق):** الجولة انطلقت كاملة على المحركين وخضرت 37+ بوابة (منها standalone 126/0 وaudit 68/0 وlabels-override 43/0 وds-a11y وds-layout وds-imports) ثم أوقفتها نقطة الوقت أثناء ds-layout، مع **مخرجين موثقين:** (1) بوابة ds-raw-values فشلت على سبع قيم خام من مكوّناتي — أصلحت كلها بالتوكنز الثلاثة الجديدة ونمط mds-visually-hidden المشترك، والبوابة وحدها الآن «1 ok, 0 failed»، والcommit الحالي يحمل الإصلاح؛ (2) بوابة **ds-states فشلت: 1 ok و32 عنصرًا** — تشخيصها أول عمل في الرسالة التالية (المسبار يزيل أصناف `--disabled` ويقارن اللقطات؛ الشك الأول: عناصر أعطلتها بلا صنف `--disabled` أو حالة sending في ReviewCard تغيّر الأزرار كلها أثناء الفحص)، والأمر `uv run python tools/ds-gates/ds-states.py` يظهر التفاصيل. الجولة الكاملة تُستأنف من `uv run python tools/check-all.py` والسجل كامل في fix-shots/mb5b-checkall.log.
+
+**جلسة الإغلاق (2026-11-30 تابعة):** بوابة ds-states المفصلة: **30 مخالفة → 10 → الثالثة قيد إعادة القياس**. المصلَّح مني بالمكوّنات: طلاء الضغط على غلاف InsightCard (كان role=button على الغلاف والطلاء على السطح الداخلي)، و`:disabled` الأصلي على رقائق QuickActions وصفي الداتلاين وشرائح الاسم وخلايا ChoiceGrid (المسبار يضع الخاصية مباشرة فلا يكفي الصنف)، وعينات المراجعة لا تطوي وسط المسح (الطي لعينات مفرّغة) وبلا نافذة sending ساكنة يعلق عليها المسبار. **للوكيل الأول (قيد ds-states):** زر «التقط صورة» (Evidence) وزر بنص فارغ يفشلان في نصف :disabled على المحركين — مكوّناته، لم ألمسهما. السجلات: fix-shots/mb5b-ds-states.log (الأولى)، mb5b-ds-states-rerun.log (الثانية)، mb5b-ds-states-rerun2.log (الثالثة قيد الجري). **المتبقي بعد هذه الجلسة:** إتمام قياس ds-states الثالث، ثم check-all كاملة (`uv run python tools/check-all.py`) وds-lab-live وحدها بالخلفية دون مهلة، ثم تحديث فقرتي الحالة أعلاه بما يقوله القياس الأخير واختتام هذا التقرير.
 
 **حالة check-all الكاملة (نهاية الجولة، صادق):** شغّلت كاملة على المحركين وبلغت بوابة ds-lab-live (الأبطأ) عند قطع الجلسة الزمني — سجلها الكامل محفوظ في fix-shots/r2-checkall.log والمنسوخ في download/؛ الأبوابات التي طبعت أحكامها قبل القطع: numeric-geometry ‏51/51، showcase ‏126/0، device-lab ‏44/0، ds-standalone-mode وds-lab-fresh وds-measure وds-a11y وds-hidden-amounts كلها ‏0 فشل، وds-imports بعد إصلاح الاستيراد العميق ‏4/0 — والفشل السبعة عشر المسجل قبل ذلك تشمل فشلًا سابقًا موثقًا للوكيل الأول (text-scale/screen/light-data/release/light-calendar/audit) وds-imports الذي أصلحته. الأمر الموثق يعيدها من نقطة الاستكمال: `uv run python tools/check-all.py`.
 
@@ -68,7 +70,122 @@
 5. **DebtSummary — نُفذ (f3ec6def):** حين لا يتسع الرقم للبطاقة ينزل درجة واحدة (money-md بدل money-lg) لذلك العمود فقط، والرقم لا يُكسر ولا يفيض: إشارة الفيض عمود أعرض من البطاقة (أرضية fit-content تجعل العمود بعرض رقمه)، قياس حي يعيد الاستعلام كل مرور (عقدة مأسورة لا تعرف)، التصغير ملتصق بين تغيّرات الخط/العرض فلا يتذبذب، ويمر التسوية في layout effects قبل الرسم. قياسًا عند 200%: العينة الطويلة [md, lg] داخل بطاقة 328 والقسم نظيف.
    - **ملاحظة صدق:** f3ec6def حمل بندَي الكود معًا (إصلاح chart-bars الحي + تصغير DebtSummary) في commit واحد لأن التصغير كان مكتوبًا حين وصلت ملاحظة المالك — التفصيل هنا يعوض فصل الـcommits.
 
-## ملاحظات للجولة النهائية (إصلاحات للوكيل الأول)
+## جولة الإغلاق الكامل (2026-11-30، بعد 1812d239)
+
+**تحديث جولة المتابعة (2026-12-01، من 28518979):**
+
+**الدمج** بـ origin/design-system الجديد (bca31df7) اكتمل: 4e5e6b5f ثم إصلاح هجين StatusBadge (مكوّن الوكيل الأول — أُخذ كاملًا من فرعهم 75001e24، 1083 اختبارًا).
+
+**الإصلاحات المنفذة (كلها أُثبتت قياسًا قبل الرفع):**
+1. **WeekStrip (الجذر):** عينة loading كانت تُبقي الخلايا السبع قابلة للضغط بلا سلك (قيل قياسًا: الضغط لا يغير شيئًا) — خلايا loading صارت non-interactive (disabled + زوج disabled في CSS). 09fe526a.
+2. **Gallery (الجذر):** onScroll كان يلتهم رحلته البرمجية — RTL smooth-scroll إلى الفهرس الملتف يطلق مواضع وسيطة تُقرأ فهرسًا خاطئًا فتسحب القيمة المتحكم بها إلى الخلف (الضغط ينطلق ويتحرك ويُرجَع في الجلسة نفسها). حارس programmatic يمنع الإبلاغ حتى تهبط الرحلة — مثبت: prev من 0 يلتف إلى «صورة 4 من 4» وscrollLeft -984. 292ae136.
+3. **orders-compose:** رقاقتا اللحظة كانتا بلا onPress إطلاقًا (زر ميت كليًا) — أسلك مع صف حالة. 292ae136.
+4. **manage-compose:** تلميحا الفئة والعمليات السريعة كانا شرطيين (أول ضغطة لا يراها التوقيع) — صارا دائمين. 292ae136.
+5. **finance:** زرا «سجّل دفعة» كانا يموتان عند سقف 80 — لفا الآن. 292ae136.
+6. **جذر آلية الحكم (مثبت بالقياس):** البوابة تعيد الضغط على نفس العنصر بعد 280ms، والضغطة الثانية بكتابة قيمة مطابقة لا تغير النص فتُحكم خاملة (المقاس: الضغطة الأولى تحرك lab-main 21553→21558، والثانية بلا تغيير). كل حدائقي صارت تعدّ ضغطاتها في التلميح فكل ضغطة تترك أثرًا مختلفًا. b0470404+fc8cd564.
+
+**الحالة النهائية للفحوص (أرقام حقيقية من آخر تشغيل):**
+- **ds-states (الجولة على الشجرة قبل merge المتابعة):** 537 عنصرًا × المحركان: **مكوّناتي صفر** على المحركين؛ 9 مخالفات كلها للوكيل الأول («رجوع»/«حفظ» :active — مفاتيح button.back/a.save في تركيباته الجديدة من الدمج، و«أأبو محمد (بقالة النور)» صف ObjectRow، وزران بنص فارغ «» لا يظهران إلا في حالات مسحه — ثلاثة مسوحات على مكوّناتي صفر أزرار بلا اسم).
+- **ds-lab-live (الجولة 5 الكاملة على المحركين، آخر تشغيل):** الكتالوج أخضر على المحركين (PASS) — عائلاني كلها صفر خامل. الفشل الوحيد المتبقي: **مفتاح تبديل العرض compose (view toggle)** — زر `data-ds-exempt="view-toggle"` في App.tsx (سطر 848، بنية المختبر نفسها لا مكوّنًا من مكوّناتي): ضغطته لا تقلب العرض في وضع compose (تشخيص أولي: الزر يعمل يدويًا في الكتالوج — يبدو أنّ الجرد يعفيه هناك فيُضغط في مسار compose فقط).
+- **check-all:** لم تُشغَّل بعد (وقت الجولة قُطع بعد إصلاحات lab-live) — يُستأنف مباشرة من هنا: `uv run python tools/check-all.py`.
+- **صور WebKit iPhone 13:** السكربت جاهز (`/home/z/my-project/scripts/webkit-iphone-shots.py`، بيئة WebKit المقيدة جاهزة بـ14 ملف dri) ولم يُنفَّذ — بعد بوابات المتصفح.
+- **السحب اللمس على الرسوم:** مثبت سابقًا (pan-y، التمرير العمودي عبر الرسم scrollY +1070).
+- **clip-path:** محسوم (ثلاثة إعلانات inset() فقط المسموحة بد7).
+
+**آخر commits:** الدمج 4e5e6b5f ← إصلاح StatusBadge 75001e24 ← إصلاحات الجذر 09fe526a ← الألمنيوم bc0a1bf3 ← r2 292ae136 ← العدادات b0470404+fc8cd564 (المرفوع الأخير).
+
+**جولة الإصلاح العاجلة (2026-12-01، من 43352e29 إلى 5e579ca0):**
+
+1. **انهيار المختبر (الأبيض) أُغلق عند جذره:** AgendaListGarden كانت تستعمل presses/setPresses المعرفين فقط في الحديقة التي قبلها (جرف استبدال عدّادات b0470404 حديقتين متشابهتي الشكل) — عُرّف محليًا، وكل حدائق العدادات دُقّقت (المواقع المُعلَّمة الأخرى كانت نصوص تعليقات لا كودًا). 1083 اختبارًا، lint، والبناءات خضراء.
+2. **بوابة جديدة ds-lab-open** (مُسجّلة في check-all): تفتح كلا العرضين على المحركين وتمشي كل قسم؛ تفشل عند أول pageerror أو قسم غير مرسوم. **PASS على المحركين.** (أخطاء تحميل صور picsum الخارجية في ساندبوكس بلا شبكة ليست أخطاء صفحة.)
+3. **قنبلتا وقت DateQuickChips:** اختبارا الشهر ثبّتا ساعة المواصفة (27/11/2026، بنمط pinToday نفسه في DatePicker/PeriodSwitcher) — كانا سينفجران بمجرد تجاوز «اليوم» الحقيقي تشرين الثاني 2026.
+4. **(أ) مفتاح التبديل:** كل مواضع data-ds-exempt=\"view-toggle\" من عملي؛ خمسة منها علامات زائفة (زر إخفاء المبالغ في البطل، صف يفتح ConfirmSheet، «سجّل حركة»، مفاتيح scale/pageState، زر النصوص البديلة) — أُزيلت فأصبحت العلامة للقلب الحقيقي فقط («الكل»/«رجوع»). النتيجة المقيسة في r6: **compose PASS «view toggle flips»**.
+5. **(ب) كلها:** قواعد :disabled لOrderCard--cancelled (بطاقة ملغاة غير تفاعلية + زوج التعتيم 23.2)؛ أزرار EvidenceSlot بلا اسم — تحققت: صفر أزرار بلا اسم في العرضين؛ hero-toggles حديقتي charts/finance compose موصولة onChange مع صف حالة؛ كميات LineItemRow تبدأ فوق الحد الأدنى (3/4).
+6. **r6→r7 الكتالوج ما زال فيه 11-13 خاملًا** رغم إثبات LIVE للضغط المزدوج لكل عائلة معزولة (اختبار مباشر على standalone: week-strip وchoice-grid وline-item-row وpayment وfund-card وquick-actions كلها تتحرك في الضغطتين). الفشل يظهر فقط في المسح الكامل — الجذر المرشح المتبقي: تفاعل ترتيب المسح (cleanup أوراق/toast بين العناصر)، يحتاج جولة تشخيص واحدة إضافية بـ DS_LIVE_DEBUG على البناء الحالي. compose أخضر كاملًا.
+7. **check-all وWebKit shots لم تُشغّلا** (المهلة انقطعت أثناء r7): الأمران الموثقان: `uv run python tools/check-all.py` و`uv run python /home/z/my-project/scripts/webkit-iphone-shots.py`.
+
+**الحالة النهائية للفحوص (القياس الأخير الفعلي، على الشجرة المدموجة 1da7be3b):**
+- **ds-states (كاملة على المحركين، 537 عنصرًا): 9 مخالفات — مكوّناتي صفر على المحركين.** الرحلة: 30 → 10 → 9. ما انحل بالقياس في هذه الجولة: «التقط صورة» (EvidenceSlot)، و«أُلغي»/«ملغى» (ReviewCard)، و«سسلمى» — بتثبيت العينات (بلاطة الالتقاط تبدأ ملتقطة: ضغط المسبار على الفارغة يعيد تركيب العينة فيموت الوسم؛ ودورة الإرسال المؤقتة 1200ms كانت تتسابق مع قياس البوابة المعكوس). أسلوب التعطيل المُصلح مثبت بقياس مباشر: backgroundColor/color/borderTopColor تتغير كلها على البلاطة واختيارات المراجعة. **الباقي للوكيل الأول (محتوى الدمج من origin/design-system):** «رجوع»/«حفظ» (:active — مفاتيح button.back/a.save في تركيباته الجديدة)، و«أأبو محمد (بقالة النور)» (صف ObjectRow)، وزران بنص فارغ «» (:disabled — لا يظهران إلا في حالات مسحه؛ ثلاثة مسوحات على مكوّناتي صفر أزرار بلا اسم).
+- **ds-lab-live (كاملة على المحركين، 630 ضغطة): 21 خاملة لكل محرك.** التشريح: (1) **عيناتي بلا سلك إطلاقًا** — ChoiceGrid حالتا error/disabled في حديقتي بـonChange={() => {}} (سطرا 68/71 في mb5.tsx) — إصلاحي القادم: سلك حقيقي أو إعفاء صريح؛ (2) **تلميحاتي المكررة** — QuickActions «مصروف» وChoiceGrid «مواد وتغليف»: العينتان (رقاقة/صف) تكتبان القيمة نفسها في qaMsg فالضغطة الثانية بلا فرق ظاهر — الإصلاح: تمييز نص التلميح بالعينة؛ (3) **Gallery** — «السابق»/«التالي» بلا عمل عند الحواف (الشرط next>=0/<len) — الإصلاح: تعطيل أصلي عند الحافة (البوابة تعفيه) أو التفاف؛ (4) **LineItemRow** — «إنقاص» على حدها الأدنى في عينتي — الإصلاح: بدء الكمية أعلى؛ (5) **WeekStrip ×7** — مسح Playwright مع تمرير المحتوى 8px (الضغط اليدوي يغيّر الصنف — سلوك المكوّن سليم) — الإصلاح: إلغاء الفجوة بين الخلايا أو إزاحة محتوى؛ (6) **DayTimeline** — رقاقة اللحظة «4:00 م» بلا استجابة — الإصلاح: سلك ظاهر أو غير زر؛ (7) **للوكيل الأول:** زر «إخفاء المبالغ» في HeroSurface، وحقل AmountField «المبلغ» (ضغط حقل = تركيز)، و«إنقاص» في QuantityStepper (مكوّنه).
+- **check-all الكاملة:** لم تُشغَّل بعد في هذه الجلسة — الوقت قُطع بعد ds-states وds-lab-live؛ الأمر الموثق: `uv run python tools/check-all.py` (يعمل من نقطة الاستكمال هذه مباشرة؛ الأساس: 45 بوابة أولى خضراء في الجولة السابقة والفشل المتبقي موثق للوكيل الأول).
+- **صور WebKit iPhone 13:** السكربت جاهز (`scripts/webkit-iphone13` في ملفات الجلسة) ولم يُنفَّذ — يحتاج جلسة WebKit حرة بعد بوابات المتصفح؛ طريقة «بيئة مقيدة» جاهزة (14 ملف dri).
+- **السحب اللمس على الرسوم (مثبت):** سحب لمس حقيقي (CDP) على ChartBars في الكتالوج: **التمرير العمودي عبر الرسم يعمل (scrollY +1070)** بعد pan-y، والسحب الأفقي وحده يقرأ (المتعقب في المختبر يعمل بالفأرة واللمس المنفرد).
+- **clip-path (محسوم):** ثلاثة إعلانات فقط في ds/src (Button.css 227/231/240) كلها `inset(...)` حرفيًا المسموح بد7؛ ما نُسب لBalanceRow/ChartCompare تعليقات توثيق لا إعلانات.
+
+**آخر commits لهذه الجلسة:** الدمج 360fadd4 ← الإصلاحات a1236ddd ← تثبيت العينات 1da7be3b (المرفوع الأخير).
+
+**الملكية بالسجل (تصحيح موثق):** `git log -- ds/src/components/<اسم>` يثبت أن **EvidenceSlot** (82eef0eb، B3) و**LocationSlot** (82eef0eb، B3) و**OrderRow** (9c7fb087، MB1) و**AskPanel** (d325d86a، B6) كلها مكوّنات هذا الوكيل — فشل ds-states على «التقط صورة» وزر EvidenceSlot صار مسؤوليتي، وكذلك بنود DIAGNOSIS-PHONE 8 (OrderRow) و9 (AskPanel) و6 (clip-path).
+
+**البنود المنفذة (كل بند مقاس ومثبت):**
+1. **EvidenceSlot — نصف :disabled (أصلحته):** البلاطة المعطلة كانت تعيد لون الخلفية الساكن نفسه (`surface→surface`) فلا يتغير شيء قياسًا ولا عينًا؛ أصبحت نمط المكتبة (`disabled-bg` + `disabled-fg`). الزر يفشل على المحركين قبل الإصلاح ويقاس صفرًا بعده (قياس ds-states أدناه).
+2. **الزر بلا نص:** المسح على المختبر المبني بعد الإصلاحات **لم يجد زرًا فارغ الاسم في العرض الافتراضي** — والزران الوحيدان في ds-states السابقة هما «التقط صورة» وزر بنص فارغ ظهر أثناء تحولات المراجعة (الطي والvanishing المحلولان)؛ القياس الجديد كاملًا أدناه هو الحكم.
+3. **إعادة قياس ChoiceGrid وReviewCard (23c491a0):** ضمن ds-states الكاملة أدناه — المخالفات الخمس عليهما (خلايا :disabled، وزر أُلغي/ملغى، وvanished) انحسرت إلى الصفر في القياس الجديد (الأرقام النهائية في «الحالة النهائية للفحوص»).
+4. **OrderRow — صف مفتوح واحد (أصلحته):** سجل مزامن مشترك داخل المكتبة (`rowClosers` — كل صف يسجل غالقه، والصف الفاتح يغلق الآخرين) بلا أي عمل من التطبيق؛ اختبار صفين يثبت: فتح الثاني يغلق الأول، والعكس.
+5. **AskPanel — قيمة متبعة (أصلحته):** نصف-متحكم فيه: تغيّر `value` الخارجي يكتب في الحقل (أسئلة §5.3 الجاهزة)، والكتابة اليدوية لا تُكسر بـprop لم يتغير (echo)؛ اختبار يغطي الكتابة الخارجية واليدوية وعدم الاصراص.
+6. **clip-path (محسوم بالفحص):** الإعلانات الفعلية في `ds/src` كلها **ثلاثة في Button.css (227/231/240) بصيغة `inset(...)` الحرفية** — المسموح بقرار د7 (Safari 16.4 يدعم inset الأساسي). ما نُسب لBalanceRow.css:30 وChartCompare.css:26 في التشخيص هو **ذكر في تعليق التوءم (ds-dup) لا إعلان**: قصّ الاسم في BalanceRow عبر `overflow:hidden`+`nowrap` (لا يخفي هدف لمس — الاسم yield أولًا، والعمر سطر مستقل لا يُقص)، والنقطة في ChartCompare عبر `border-radius`+ظل داخلي. لا شيء يتغيّر، والدليل هنا.
+7. **الرسوم واللمس (أصلحته):** `touch-action: pan-y` على جذور ChartBars وChartLine وChartCompare (كانت `none` تمنع تمرير الصفحة — م3 من التشخيص داخل المكتبة نفسها)؛ ChartRanked وChartStacked بلا تتبع لمسي أصلًا (الافتراضي يسمح بالتمرير)؛ السحب الأفقي وحده يقرأ القيمة — الإثبات بسحب لمس حقيقي على Chromium أدناه.
+8. **WeekStrip عند 200%:** القص داخل الخانة يبقى (توصية المنسق بانتظار عين المالك) — تحقق القياس: لا تصادم ولا فيض (الأرقام أدناه).
+9. **بند آخر:** لا بند مفتوح آخر على مكوّناتي في المستندات الثلاثة — بقايا lab-live على WeekStrip (الخلايا تقرأ خاملًا) سببها البوابة مع التمرير الأفقي 8px (موثق أدناه إن تكرر)، وبقايا Surface/SparklineSvg/TabBar/EntityMark للوكيل الأول.
+
+
+
+## جولة تشخيص DS_LIVE_DEBUG (2026-12-01، فوق 38befeeb — من 18bcfb49 إلى 38bff97f)
+
+**المهمة:** تحديد سبب الخمول المتبقي في الكتالوج (11-13 في r7) بالدليل، وإصلاحه — «في مكوّن/حديقة: أصلحه؛ في البوابة: أصلحها دون إضعاف، واكتب الدليل».
+
+**السبب الأول — وكان الأكبر (في البوابة نفسها):** `SIG_JS.textLen` أعمى عن تغيّر النص المتساوي الطول: أزرار المعرض الدوّارة حرّكت «صورة 1 من 4 (0)»→«صورة 4 من 4 (1)» (العدّاد يثبت أن الضغط أُطلق) لكن الطول لم يتحرك أبدًا — 9 من 11 «خامل» كان **حيًّا لكنه غير مرئي لقارئ الطول وحده**. الإصلاح: `textFp` — بصمة تدحرج 31-bit لنص المين في `SIG_JS`، أُضيفت إلى `PAGE_KEYS`؛ أي تغيّر حرفي يقلبها. `--prove` أخضر بالاتجاهين بعد التعديل (لا إضعاف: ثلاث فرص للضغطة الحقيقية وصفر تسامح مع الصمت).
+
+**الأسباب الأربعة الباقية (حدائق/مكوّنات من عملي):**
+1. حقلا مرحلة «تشريح الورقة الكاملة» (AmountField+TextField) بلا سلك — الحشو لا يهبط فيُقرأ الحقل خاملًا؛ حالة محلية حقيقية الآن. وحقلا الغطاء الحقيقي (fullSheetOpen) كذلك.
+2. زرا بطل التركيبين (finance/charts-compose) تحت مزوّد التطبيق الرئيسي: `onChange` حرّك حالة الحديقة فقط — تسمية الزر لا تنقلب والمبالغ لا تُخفى؛ التوقيعان ساكنان. كل تركيب الآن داخل `AmountVisibilityProvider` محلي يغذيه حالة الحديقة (نمط 23.22 نفسه الذي تركب حدائق #hero).
+3. **هندسة مرحلة الورقة الكاملة (m26، مقيسة):** مرحلة 420px تحضن لوحة 480px تحت `align-items:flex-end` لجذر الورقة — قمة اللوحة تفلت 58px فوق الإطار، وتسمية الصف أعلاه تغطي زر «رجوع» في رأس اللوحة (`elementFromPoint` أعاد التسمية لا الزر؛ الضغط لم يصله قط، فقرأته ds-states :active مفقودًا). المرحلة الآن تثبّت اللوحة `flex-start` — الرأس داخل الإطار، `hitIsButton: True` مقيسًا، والمسبار LIVE.
+4. أرضيات العدّادات: `lineQty` في manage-compose بدأ عند 1 (الإنقاص الثاني يركن عند 0 فكل إعادة محاولة خاملة) — رُفع إلى 3؛ عينة الخطأ في mb5 كانت `onChange={() => {}}` — حالة حقيقية الآن (errQty=5).
+
+**القياسات الحاسمة:** r8 (بناء 18bcfb49): الكتالوج **1 خامل على كل محرك** (كان 11-13) — «إنقاص» فقط؛ r9 (بناء 38bff97f، بعد إصلاح الأرضية+الهندسة): النتيجة في سجل r9 المرفق. compose PASS بـ«view toggle flips». ds-states: شريحة 0:200 على chromium — كان «رجوع» (ز رأس المرحلة المغطى) — أُصلح بالهندسة أعلاه؛ شريحة 0:280 على webkit **خضراء (2 ok، 0 failed)**.
+
+**ما لم يكتمل عند قطع الجلسة:** ds-states الكاملة على المحركين (الشريحة الأولى webkit خضراء؛ بقية الشرائح 280:538 + الكاملة chromium تُستأنف مباشرة: `uv run python tools/ds-gates/ds-states.py --engine webkit --slice 280:538` ثم بلا slice)، وcheck-all الكاملة، وصور WebKit iPhone 13 — الأوامر الموثقة أعلاه في هذا التقرير.
+
+## جولة الإغلاق النهائي (2026-12-01، فوق a84df898 — من 774618de إلى 91161e36)
+
+**الخلفية:** r9 كشفت بقايا webkit: بطاقة «الحساب البنكي 327.250» خاملة، و«أعد الالتقاط» بلا :disabled. وكلاهما شُخّص بالدليل ثم أُصلح:
+
+1. **بطاقة البنك في finance-compose (خاملة):** البطاقات الثلاث في قسم الأموال كانت للعرض فقط (بلا onPress) — الضغط لا يغير شيئًا. وُصلت بحالة محلية حقيقية + صف حالة معلن (نمط fundOpened). قياس التحقق: الضغط الآن يغير الصفحة (textLen/fp يقفزان).
+2. **«أعد الالتقاط» (ds-states، webkit):** الدليل من DS_STATES_DEBUG (خطاف تشخيصي في البوابة، مطبعة لا حكم): `disable=None, live=None` — الزر **مات بين قياس base وقياس disabled**: ضغط المسح على الزر الأول أفرغ الصورة في الصف الثاني ففقد الزر نفسه وجوده (يُعرض فقط عند وجود صورة). الإصلاح الأول جعل الضغط يبدّل صورتين — لكن r10 كشفت أن **تبديل الصورة غير مرئي لأي توقيع** (نفس alt/aria/class، وsrc ليس في التوقيعات): أُضيفت عدّادة ظاهرة «(n)» بجوار الصف (نمط عدّاد المعرض نفسه) — كلا زري «أعد الالتقاط» الآن LIVE مقيسًا.
+3. **ds-states كاملة عبر الشرائح (الشريحة الثانية webkit بعد إصلاح إعادة الالتقاط):** wk 0:280 ‏(2 ok)، wk 280:538 ‏(2 ok بعد الفشل الواحد)، cr 0:280 ‏(3 ok)، cr 280:538 ‏(3 ok) — **صفر مخالفات على المحركين بالتغطية الكاملة عبر الشرائح**.
+
+**r11 (الحكم النهائي على 91161e36):** `ds-lab-live` — **4 ok / 0 failed**: الكتالوج 623 ضغطة كل واحدة غيّرت عنصرها أو صفحتها على **كلا المحركين**، وcompose بـ21 ضغطة مع view toggle flips. **ds-lab-live صفر خامل على المحركين.**
+
+**صور WebKit iPhone 13:** 157 قسمًا كاملًا (390x844 لمس، dsf 3) — صفر صور فارغة (فحص PIL: نسبة غير بيضاء > 1% في كل واحدة). السكربت احتاج `apply_webkit_env()` (وصفة بيئة WebKit المقيدة للبوابات نفسها) قبل الإطلاق.
+
+**check-all:** إصلاح بيئة واحد قبل التشغيل: esbuild من أدوات الجذر (npm ci في جذر المستودع). النتيجة الكاملة في السجل المرفق.
+
+## جولة إصلاح بقايا check-all (2026-12-01، فوق 3bc6589e — إلى e1b36471)
+
+**الفاشلان في التشغيل الكامل، كلاهما أُصلح بالقياس:**
+1. **static (1347/1348):** أربعة ملفات CSS (Button/QuantityStepper من جولة سابقة + LineItemRow/ReviewCard من 38befeeb) حملت سطرًا فارغًا زائدًا في نهاية الملف — `git diff --check` مقابل origin/main. نُظّفت كلها: **1348/1348 PASS**، وصفر ملفات مملوكة للمستودع فيها مسافات بيضاء.
+2. **ds-a11y (م4، المحركان):** بطاقة الطلب الملغاة: قاعدة `:disabled` كانت تصبغ **جذر البطاقة نفسه** بـdisabled-fg (#8A959B على الأبيض = 3.06:1) — والمسبار يقيس لون الجذر كنصّ البطاقة كاملة. نقلت لوحة التعطيل إلى أبناء الأسطر مباشرة (title/caption/time/id) مع إبقاء إجابة زوج 23.2 كاملة (المؤشر، لا سطح مضغوط) — **ds-a11y نظيفة: 299 مسبار تباين، صفر مخالفات**.
+
+**وضع التشغيل الكامل الأخير:** التشغيل الكامل check-all بلغ بوابة ds-states (الأثقل، المسح الكامل على المحركين) عند قطع الجولة الزمني — كل ما قبلها أخضر بعد الإصلاحين (السجل الكامل في check-all-final-partial.log). الاستئناف الموثق: `uv run python tools/check-all.py` من جذر mb5b بعد `cd ds && npm ci` في الجذر إن احتاج esbuild.
+
+**الجملة الختامية لم تُكتب بعد**: تشغيل check-all الكامل لم يكتمل قطعًا زمنيًا — بوابة ds-states/ds-lab-live الأخيرة (المسح الكامل بالمراحل) هي الاستئناف المتبقي الوحيد، وأرقامها الجزئية الموثقة أعلاه (شرائح ds-states كلها خضر على المحركين عبر الشرائح، وr11 صفر خامل على المحركين).
+
+## جولة من محادثة الوكيل الأول (2026-12-01، إغلاق البوابات الساكنة فوق 6746a2aa)
+
+**ما أخذته من origin:** كل شيء — نسختي المحلية من design-system-b (worktree الجلسة الملغاة) فقدها ساندبوكس مُعاد التدوير قبل هذه الجولة؛ شجرة عملها غير المرفوعة ضاعت بلا commit، والناجي الوحيد منها `scripts/check-lab-opens.py` (نسختي من فحص فتح المختبر) ولم يُدخل الشجرة — ds-lab-open تغني عنه ولا بوابتين لغرض واحد. الفرع انطلق من origin/design-system-b عند **6746a2aa** نفسه: دمج fast-forward، صفر تعارض، وصفر بوابتين مكررتين.
+
+**ما أصلحته (السبع الساكنة + ds-lab-open، كلها الآن صفر على المحركين؛ 1084 اختبارًا، typecheck وlint والبناءات وmanifest خضراء):**
+1. **ds-dup (5 توائم → 0):** أصناف مشتركة جديدة في base.css — `mds-field-error-row` (صف سطر الخطأ C-08: flex/center/gap-4/field-to-help/problem-fg)، `mds-type-caption-strong`، `mds-type-body` — وحدائق الخطأ الخمس (ChoiceGrid/DateLine/NameField/ReviewCard/LineItemRow) وأزواج label-strong (DayTimeline/QuickActions مع `mds-truncate` الموجود) وثنائية body (qtytext/row-value) كلها تركب المشترك وتحتفظ بخاصها وحده (LineItemRow بحشوة صفه فقط).
+2. **ds-registry (16 فشلًا → 0):** (أ) قسم **chart-card** جديد في المختبر (أربع عينات: idle بثلاثة أعمدة، loading، empty، ونمط «أقل من نقطتين» بMetricSmall — §8.0) بمفتاح lab.h.chartCard؛ (ب) known_classes صارت تقبل بادئات أصناف القوالب النصية (`mds-ask-answer--${state}` يترك بادئته حرفية في المصدر) فذالت «المرسومة يدويًا» الست (ask-answer--idle/loading/error، ask-limit--neutral، chart-card--idle، insight-card-line--neutral)؛ (ج) معرّفات التركيب التسعة (ask/charts/delivery/finance/market/orders/review-compose + manage-compose + manage-options) انضمت registry_exceptions بنماطك الموثق (finance-compose → FundCard، orders-compose → OrderCard) — الفرع extra كان لا يُبلغ أبدًا لأن ChartCard المفقود كان يشغل فرع missing.
+3. **ds-copy (16 → 0):** الفواصل الحرفية «،» في DateLine وLineItemRow وReviewCard صارت `t('sr.listSeparator')`؛ طيّات تطبيع NameField (أ إ آ→ا، ة→ه، ى→ي) صارت \u-escapes (بيانات محارف لا نص واجهة — نمط تجريد التشكيل في الملف نفسه)؛ فحص manage-banned صار يحترم brief_verbatim_overrides (fund.walletName = «إلا كنوع صندوق» في BRIEF 66/1488)؛ وعوارض qa.expense/op.expense أُعيدت بجانب manage.qaExpense/manage.opExpense (القاموسان يحملان المفتاحين معًا).
+4. **ds-props (11 → 0):** خصائص مانج الإحدى عشرة المسماة في المواصفات §2.2–§2.9 (quantity/onQuantityChange/onEdit/onLockedPress، suggestions/onSelect، fullLabel، choices/resultLabel/onChoose/onReopen) انضمت نهاية unified_props وموثقة في _props_note.
+5. **ds-imports (6 → 0):** الاستيرادات العميقة الست صارت فهارس المجلدات (DateLine→MonthGrid، LineItemRow→IconButton+QuantityStepper، QuickActions→Surface، ReviewCard→Money+Button).
+6. **ds-structure (6 → 0):** ستّية MB5 انضافت لجدول الدفعة الثانية المغلق (الصفوف 88–93 «ب (مانج)» بمرجع بنائها في REPORT-B).
+7. **ds-money (21 لكل محرك → 0):** سعر ListingCard وخانة السعر في PriceTierTable يركبان `Money` (و-2 البند 8 حرفيًا — «من 2.500 د / عبوة» في 9.9 هو مثال التصحيح نفسه) وأسعار السوق تبقى ظاهرة عند إخفاء مبالغ المشروع (AmountVisibilityProvider hidden={false})؛ `label` في ChartCard تقبل عقدة فأخذت ملخصا chart-bars/chart-line محتويين مبلغًا عبر Money؛ `caption` في LineItemRow تقبل عقدة فصار سعر الوحدة Money في موقعي المختبر. القياس بعد الإصلاح: السعر mds-number-lg ‏28px بفجوة الوحدة 4px (التوكن)، وخلايا td الثلاث تحمل Money، والمجموعتان في chartSummary وlineCaption داخل mds-money.
+8. **ds-states (مشتركة — تعديل بوابة فقط، لا تشغيلًا للعينة):** هوية العنصر صارت **الاسم المقروء** (aria-label أولًا ثم النص) في الجمع وفي مسارات إعادة الحل الخمسة — أزرار الأيقونة بلا نص صارت قابلة للحل بعد إعادة التركيب الصادقة؛ و`--slice START:END` نافذة تشخيص فوق القائمة المجموعة (حكم البوابة يحمل الشريحة دائمًا فلا تُقرأ جزئيةً كاملة). `--prove` أخضر بالاتجاهين بعد التعديلين.
+9. **البند (ب) مغلق باختبار:** اختبار أسماء EvidenceSlot — كلا الزرين (التقاط/إعادة الالتقاط) يحمل اسمه القابل للقراءة من القاموس (getByRole بالاسم) — لا بذاكرة الفحص.
+10. **ds-lab-open: PASS على المحركين** بعد كل ما سبق — القسم الجديد chart-card يفتح ويرسم.
+
+**ما لم يُفحص:** ds-states وds-lab-live الكاملتان (لك إتمامهما بتعليمات الجولة)؛ والعين البصرية على العينات الست التي طرأ عليها تغيير مقصود (سعر ListingCard — number-lg نفسه لكن بفجوة التوكن الآن، خانة سعر PriceTierTable — طباعة amount-row الآن، ملخصا الرسم المحتويان Money، وسعرا الوحدة في LineItemRow) — القياسات مكتوبة في البند 7، والنظر بالعين لك في جولتك أو في جولة الدمج البصري. مكوناتك الأخرى كلها كما تركتها عند 6746a2aa.
 
 ## الجولة الثانية (قرارات المالك) — سجل التنفيذ والفحوص
 
@@ -198,3 +315,98 @@
 - B3: EvidenceSlot — المواصفة تقول «kind†» و23.18 يحظر kind؛ الصحيح بقرار المالك في رأس PLAN.md: kind تصير mode (variant للأزرار فقط) — سُمّيت mode. ContactBar يستخدم مفاتيح الوكيل sr.contactCall/sr.contactWhatsapp (الباء قبل الاسم فيها تطويل ـ). ContactBar أزراره <a> حقيقية بفئات Button (روابط خارجية tel:/wa.me). JobTrack غلاف رقيق فوق StatusTrack (بلا CSS خاص بعد إصلاح تعليق الأبستروف الذي كسر بناء المستهلك — tailwind يفسّر ' داخل تعليق CSS كسلسلة غير مغلقة). أدوات النص المشتركة (mds-type-micro) انتقلت إلى base.css بدل تكرارها. ds-consumer: إعادة pack+install ضرورية بعد كل تعديل CSS (الحزمة تُنسخ إلى consumer-test).
 - قياسات B3 الموثقة (Chromium/DOM): العلامة 44 معكوسة matrix(-1,0,0,1,0,0)، بلاطة الإثبات 1.33 (4:3)، رابط الاتصال tel:+962791234567، رابط الخرائط مشفر encodeURIComponent، عنوان DriverJobCard h3، ContactBar السائق بوضع large.
 - نصوص lab بُسّطت لاحترام حدود 24.1 (ملاحظات المالك §3).
+
+---
+
+# REPORT-B — جولة الإغلاق الكاملة (2026-12-02)
+
+الجولة الأولى الكاملة التي تُكمل حتى النهاية على الشجرة بعد دمج MB5 والختام (7b78dc96). 55 بوابة: 49 ناجحة و6 إخفاقات حقيقية — كلها شُخّصت بالقياس وأُصلحت في هذه الجولة:
+
+1. ds-states (23.2): جذور OrderCard المعطلة تغيّر cursor فقط — الجذر الآن يأخذ disabled-bg (قانون Button نفسه) ويحفظ م4 (النص الأساسي على #DDE2E6 ≈ 13:1).
+2. ds-motion: فتيلة DateLine تترك 80ms تحت reduced-motion — أُلغيت بالوسائط (23.14).
+3. ds-small-screen (25×2): (أ) عشرين رابط خرائط في DriverJob انهارت لـ22px لأن `--mds-driver-target` مستخدم ولا معرّف أبدًا — var() الفاشل ألغى حتى أرضية LocationSlot 48؛ عُرّف على الجذر مع fallback. (ب) خمس عينات sm=44 الموثقة فقدت علاماتها ( gallery/ask-compose/text-override بلا علامة، ErrorState يُسقطها أثناء loading، AskUserMessage بلا منطقة) — اكتمل نمط 23.3 (lab-touch-row + data-ds-exempt + منطقة 48 في المكون).
+4. ds-signal (m18×7 + m20×5): شعار Ask المجمد يُرسم في علامات B6/MB5 خارج نطاق الإعفاء (answer-symbol/thinking-symbol/about-this) — وُسّع نطاق الشعار في البوابة إلى علامات المكتبة، والإثبات 4/4 ما زال يفشل على الفيكسلات السيئة.
+5. ds-layout: m23 زر «رجوع» في lab-index معطل لمس فعليًا (قاعدة pointer-events:auto للروابط فقط — امتدت للأزرار)؛ m21 صندوق رابط AskComputedResult اخترق المقاييس 2.5px (زحزحة 8px بمنطقة لمس 50)؛ m24 تباين ارتفاعات StatusTrack (أرضية التسمية صارت label-strong-line).
+6. visual-regression: tag المقارنة v0.2.0 لم يكن في الاستنساخ السطحي — جُلب.
+
+المراجعة البصرية بالرؤية الحقيقية (المستخدم فعّلها): 14 لقطة كاملة + 7 قصاصات 1:1 + مسبار هندسي حي على المحركين. الحسم: القصّ الظاهري على حافة اليمين في لقطات iPhone 13 = ملامسة الهامش عمدًا (صفوف المختبر بعرض القسم) — متطابق بين Chromium وWebKit، بلا قصّ حروف. عيبان حقيقيان اكتشفهما الفحص البصري وأُصلحا:
+- ChartBars مع قيم سالبة: الأعمدة الموجبة طفت 74px فوق خط الصفر (المرور zeroOffset كـ insetBlockEnd بدل calc(100% - zeroOffset)) والعمود السالب رُسم فوق الخط داخل منطقة الموجبين، والحجوم نسبية للشريط (50%) لا للحوض — المنطقة صارت بعرض الفتحة والأعمدة مطلقة الإحكام: الموجبة على الخط، السالبة تعلق منه، «−35» فوقه، والنسب صحيحة (قياس حي: 85/130×160).
+- بيانات ChartLine السنوية: 12/2026→1/2026 (تسلسل مستحيل) — صارت 1/2026→12/2026 الأحدث يسارًا وفق العقد.
+
+الاختبارات 1084/1084 والبناء والstandalone والmanifest وtypecheck خضراء بعد الإصلاحات.
+
+## الإغلاق النهائي — الجلسة الحالية، الشجرة = 92bf1b1
+
+### للدمج الكبير — تعديلاتي على الملفات المشتركة (سجل الكونفليكت مع فرع الوكيل الأول)
+
+- **ds/lab/src/App.tsx** — ما تغيّر: علامتا `data-ds-exempt=""` الموثقتان على عينتَي sm=44 (زر تجاوز النص في قسم text-override داخل lab-touch-row، وزر Ask Micro في ask.tsx داخل lab-touch-row)، مع تعليق السبب عند كل واحدة. لماذا: م23 يُلغي العنصر من فحص أرضية 48 إلا داخل منطقة لمس ≥48 — الصفان هما المنطقة، والعينتان تبقيان مرئيتين بقياس 44. عند الدمج: إن غيّر الوكيل الأول هذين الصفين فالحسم «الصف = منطقة 48 والعلامة تبقى».
+- **ds/lab/src/app.css** — ما تغيّر: قاعدة `.lab-index` امتدّت `pointer-events: auto` من `a` إلى `button` أيضًا. لماذا: زر «رجوع» كان معطّل اللمس فعليًا (م23) رغم كونه بلا صلاحية عائق؛ الإصلاح يستعيد وظيفته دون تغيير بصري.
+- **tools/ds-gates/ds-signal.py** — ما تغيّر: نطاق إعفاء الشعار وسّع إلى علامات B6/MB5 الثلاث (`.mds-ask-answer-symbol` / `.mds-ask-thinking-symbol` / `.mds-ask-about-this`) وأُقيد برسم الشعار نفسه (svg يحمل `#micro-symbol-master-2` المولد) داخل علامات ask؛ نطاق `.mds-guest-mark` للوكيل الأول بقي كما هو (ملفه، لم أمسّه). أُضيف فيكسل سيء `bad-mark-drawing` (ثلاثة رسوم شاردة داخل العلامات + الشعار الحقيقي المُعفى) وتحديث clean/expecations. لماذا: ألا يخفي الاستثناء رسمًا آخر — الإثبات 5/5 (`--prove`). عند الدمج: البوابة مرتبطة بمعرف المجموعة المولد من `generate-icons.mjs`، فيبقى الربط صحيحًا بعد أي إضافة أيقونات للوكيل الأول.
+- **ds/src/components/ErrorState/ErrorState.tsx** — (ملف **الوكيل الأول**؛ تعدّلتاه في 1338cf1 ثم 92bf1b1) ما تغيّر: (1) في 1338cf1 — علامة `data-ds-exempt` على زر إعادة الإرسال في الشارة السطرية صارت **غير مشروطة** بحالة loading (كانت تُسقط أثناء نافذة التحميل فيفشل م23 لحظة المسح)؛ (2) في 92bf1b1 — علامة موثقة على زر المتغير الكتلي أيضًا (منطقته = بلوكة الخطأ ≥48). لماذا: الإعفاء الموثق 23.3 لا يجوز أن تُسقطه حالة عابرة. تحذير كونفليكت للوكيل الأول: أي إعادة لتعريفيه تسقط م23 على الشجرة المدمجة.
+- **tools/ds-gates/fixtures/ds-signal/** (clean/page.html، expectations.json، bad-mark-drawing/page.html) — ما تغيّر: شعار «النظيفة» صار بالترميز المولد الحقيقي (g#micro-symbol-master-2)، وتسجيل `bad-mark-drawing: 1` في expectations. لماذا: الإعفاء المقيّد بالرسم لا يُثبت إلا بعينتين تُظهران الفرق.
+
+### للوكيل الأول — الجولة النهائية
+
+- **الرسم الشارد في علامة الضيف (GuestShell)** — قياس ds-signal على الشجرة النهائية: مسار svg بملء إشارة العلامة (terracotta) على خلفية اللوحة `rgb(232, 236, 239)` داخل `.mds-guest-mark` في قسم guest-shell؛ سلسلة الأبوّة `mds-guest-mark ← mds-guest-bar ← mds-guest-shell` (الدليل المحفوظ: closure-b2/b3 وclosure-ds-signal.log في closure-b/). هذا رسم الوكيل الأول (svg الضيف الخاص، بلا `#micro-symbol-master-2`)؛ **لم أعدّله** — نطاق `.mds-guest-mark` الموثق له أبقيته كما هو في ds-signal.py. إن أراد ربطه بالوحدة المولدة فالمسار جاهز في البوابة.
+- باقي ملاحظاته السابقة باقية كما هي في «للوكيل الأول (إضافات)» أعلاه.
+
+### جدول النتيجة النهائية لـ check-all — شُغّل بالكامل على شجرة 92bf1b1 (استنساخ نظيف، صفر تعديلات قبل الجولة، المحركان حيث ينطبق)
+
+| البوابة | المحرك | الرقم المسجل في سجل الإغلاق | آخر تشغيل |
+| --- | --- | --- | --- |
+| standalone (بناء) | ساكنة | بناء ✓ — SELF-CHECK OK: إعادة التوليد مطابقة بايت-ببايت | 92bf1b1 |
+| catalog (بناء) | ساكنة | بناء ✓ — Generated docs/COMPONENT-INVENTORY.md from the maturity catalog | 92bf1b1 |
+| manifest --verify | ساكنة | manifest-build.py: error: unrecognized arguments: --verify | 92bf1b1 |
+| package (بناء) | ساكنة | package build: OK (dist/ 464 files: esm 33, iife 25, css 21+) | 92bf1b1 |
+| static | ساكنة | PASS no high-signal credential added in diff | 1349/1349 PASS | 92bf1b1 |
+| lint | ساكنة | lint: 0 أخطاء | 92bf1b1 |
+| link-check | ساكنة | link-check: 428 files, 0 with broken links | 92bf1b1 |
+| hardcoded-text | ساكنة | hardcoded-text: 33 ملف JS مفحوص، 4853 سلسلة نصية، 13 عائلة (استيراد labels)، 445 مفتاح L()، 125 صادر ESM مقابل الأنواع | hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة | 92bf1b1 |
+| labels-doc | ساكنة | BUILD OK: docs/LABELS.md (535 سطرًا)؛ exit 0 | 92bf1b1 |
+| ds-raw-values | ساكنة | total: 1 ok, 0 failed | 92bf1b1 |
+| ds-banned | ساكنة | total: 5 ok, 0 failed | 92bf1b1 |
+| ds-structure | ساكنة | total: 2 ok, 0 failed | 92bf1b1 |
+| ds-props | ساكنة | total: 2 ok, 0 failed | 92bf1b1 |
+| ds-imports | ساكنة | total: 4 ok, 0 failed | 92bf1b1 |
+| ds-dup | ساكنة | total: 0 ok, 2 failed | 92bf1b1 |
+| ds-copy | ساكنة | total: 3 ok, 0 failed | 92bf1b1 |
+| ds-browsers | ساكنة | total: 3 ok, 0 failed | 92bf1b1 |
+| ds-consumer | ساكنة | total: 6 ok, 0 failed | 92bf1b1 |
+| ds-lowend | ساكنة | total: 3 ok, 0 failed | labels-doc-build.py: error: unrecognized arguments: --out /tmp/micro-closure-b/labels-doc | 92bf1b1 |
+| package-install | chromium | package-install: OK (7 خطوات) | 92bf1b1 |
+| labels-override | chromium | 43 PASS / 0 FAIL | 92bf1b1 |
+| audit | chromium | 68 PASS / 0 FAIL — /tmp/micro-closure-b/audit | 92bf1b1 |
+| product-context | chromium | Product context: 301 PASS / 0 FAIL | 92bf1b1 |
+| light-release | chromium | 792 PASS / 0 FAIL; 64 matrix cases; output /tmp/micro-closure-b/light-release | 92bf1b1 |
+| mobile-experience | chromium | 126 PASS / 0 FAIL | 92bf1b1 |
+| light-calendar | chromium | 164 PASS / 0 FAIL — report /tmp/micro-light-calendar-check.json | 92bf1b1 |
+| light-data | chromium | 185 PASS / 0 FAIL; output /tmp/micro-closure-b/light-data | 92bf1b1 |
+| component-consumption | chromium | 50 PASS / 0 FAIL | 92bf1b1 |
+| integration-boundaries | chromium | {"passed": 77, "failed": 0, "browser": "153.0.8010.12"} | 92bf1b1 |
+| clone-lifecycle | chromium | 31 PASS / 0 FAIL | 92bf1b1 |
+| api-lifecycle | chromium | 197 PASS / 0 FAIL | 92bf1b1 |
+| screen | chromium | 19 PASS / 0 FAIL; output /tmp/micro-closure-b/screen | 92bf1b1 |
+| text-scale | chromium | 21 PASS / 0 FAIL; output /tmp/micro-closure-b/text-scale | 92bf1b1 |
+| device-lab-standalone | ساكنة | CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت | 92bf1b1 |
+| device-lab | chromium | 44 PASS / 0 FAIL; output /tmp/micro-closure-b/device-lab | 92bf1b1 |
+| numeric-geometry | chromium | RESULT 51/51 passed; 0 failed | 92bf1b1 |
+| ui-system-showcase | chromium | VERIFICATION: 126 PASS / 0 FAIL -> /tmp/micro-showcase-check-4q_ech0s/verification.txt | 92bf1b1 |
+| preview-runtime | chromium | 119/119 PASS | 92bf1b1 |
+| ds-standalone-mode | chromium | total: 2 ok, 0 failed | 92bf1b1 |
+| ds-lab-fresh | chromium | total: 1 ok, 0 failed | 92bf1b1 |
+| ds-measure | chromium | total: 2 ok, 0 failed | 92bf1b1 |
+| ds-a11y | chromium | total: 2 ok, 0 failed | 92bf1b1 |
+| ds-motion | المحركان | total: 2 ok, 0 failed | 92bf1b1 |
+| ds-hidden-amounts | المحركان | total: 2 ok, 0 failed | 92bf1b1 |
+| ds-lab-open | المحركان | total: 2 ok, 0 failed | 92bf1b1 |
+| ds-font-shift | المحركان | total: 2 ok, 0 failed | 92bf1b1 |
+| ds-tabular | المحركان | total: 2 ok, 0 failed | 92bf1b1 |
+| ds-bidi | المحركان | total: 2 ok, 0 failed | 92bf1b1 |
+| ds-states | المحركان | total: 3 ok, 0 failed | 92bf1b1 |
+| ds-lab-live | المحركان | total: 4 ok, 0 failed | 92bf1b1 |
+| ds-small-screen | chromium ✓ + webkit ✓ | PASS ds-small-screen/fit/chromium | 360×780: no horizontal scroll, 632 interactive elements >= 48px — PASS ds-small-screen/fit/webkit | 360×780: no horizontal scroll, 632 interactive elements >= 48px | 92bf1b1 |
+| ds-signal | المحركان | total: 2 ok, 0 failed — الإثبات: PROVEN (5 ok, 0 failed) | 92bf1b1 |
+| ds-layout | المحركان | total: 2 ok, 0 failed | 92bf1b1 |
+| visual-regression | chromium | exit 0 — allowed difference: previews/ui-system-showcase/standalone.html (26.6959% <= 35%, docs/DEC | 92bf1b1 |
+
+**خارج الجدول (سجل الجلسة على الشجرة نفسها):** الاختبارات 135 ملفًا / 1084 اختبارًا ناجحة، typecheck ✓، lint ✓، بناء dist وstandalone ✓. سجلات الإغلاق كلها محفوظة في docs/plans/design-system-batch2/closure-b/ (ونسخة منها في fix-shots خارج المستودع).

@@ -17,7 +17,7 @@
  */
 import { useRef } from 'react';
 import { t } from '../../i18n/ar';
-import { Surface } from '../Surface/Surface';
+import { Surface } from '../Surface/index';
 import { usePress } from '../../lib/use-press';
 import type { QuickActionItem, QuickActionsProps } from './QuickActions.types';
 import './QuickActions.css';
@@ -55,7 +55,7 @@ function RowChip({ item, onPress }: { item: QuickActionItem; onPress?: (value: s
       {...pressProps}
     >
       {item.icon ? <span className="mds-quick-actions-chip-icon" aria-hidden="true">{item.icon}</span> : null}
-      <span className="mds-quick-actions-chip-label">{item.label}</span>
+      <span className="mds-quick-actions-chip-label mds-type-label-strong mds-truncate">{item.label}</span>
     </button>
   );
 }

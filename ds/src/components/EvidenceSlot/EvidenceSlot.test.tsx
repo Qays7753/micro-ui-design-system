@@ -46,6 +46,19 @@ describe('EvidenceSlot (BATCH2-SPECS §4.6)', () => {
     expect(screen.getByText(ar['evidence.entered'].text)).not.toBeNull();
   });
 
+  it('both controls carry their readable names from the dictionary (ب-item: zero unnamed buttons)', () => {
+    // The phone-diag's unnamed-button finding stays closed by TEST, not by
+    // memory: the empty tile's take-photo button and the captured photo's
+    // redo button must each carry their dictionary name as the accessible
+    // name (aria-label) — a nameless icon button is a screen-reader hole.
+    const before = render(<EvidenceSlot mode="photo" />);
+    expect(before.getByRole('button', { name: ar['evidence.takePhoto'].text })).not.toBeNull();
+    before.unmount();
+    const after = render(<EvidenceSlot mode="photo" value="https://x/y.jpg" />);
+    expect(after.getByRole('button', { name: ar['evidence.retake'].text })).not.toBeNull();
+    after.unmount();
+  });
+
   it('the aria reads title, kind and state (§4.6 item 7)', () => {
     render(<EvidenceSlot mode="photo" />);
     const label = screen.getByRole('group').getAttribute('aria-label') ?? '';

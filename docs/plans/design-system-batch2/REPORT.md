@@ -310,6 +310,14 @@
 | 85 | `BalanceRow` | ب (مانج) |
 | 86 | `InsightCard` | ب (مانج) |
 | 87 | `Statement` | ب (مانج) |
+| 88 | `QuickActions` | ب (مانج) |
+| 89 | `ChoiceGrid` | ب (مانج) |
+| 90 | `NameField` | ب (مانج) |
+| 91 | `DateLine` | ب (مانج) |
+| 92 | `LineItemRow` | ب (مانج) |
+| 93 | `ReviewCard` | ب (مانج) |
+
+> الصفوف 88–93 هي ستّية MB5 (MANAGE-COMPONENTS-SPECS §2.2–§2.9): بناها الوكيل الثاني بدوراتها الموثقة في REPORT-B (QuickActions 1761fb5d، ChoiceGrid a87c3beb، NameField ed6e05f2، DateLine 7d2ee78b، ثم LineItemRow وReviewCard). أُضيفت هنا في جولة الوكيل الأول (إغلاق البوابات الساكنة) — كانت مبنية في الشجرة ولم تكن في هذا الجدول، فبوابة ds-structure تعلّمها من هنا حصرًا.
 
 ## المرحلة 3ب — الملحق 1.7
 
