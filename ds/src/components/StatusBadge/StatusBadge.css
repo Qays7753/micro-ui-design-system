@@ -80,10 +80,11 @@
   color: var(--mds-color-status-neutral-fg);
 }
 
-/* MANAGE 3.7: the app-supplied icon inside the badge (16 — the neutral
-   tone's clock glyph rides at the badge's own rhythm). */
-.mds-status-badge-icon {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
+/* MANAGE §3.7 (ن-خ23): a passed icon rides in the tone's own slot — the
+   badge's box enforces the 14 icon size whatever icon arrives (the tone
+   icons carry it already; a passed node takes it from here). */
+.mds-status-badge svg {
+  width: var(--mds-size-icon-14);
+  height: var(--mds-size-icon-14);
+  flex: 0 0 auto;
 }

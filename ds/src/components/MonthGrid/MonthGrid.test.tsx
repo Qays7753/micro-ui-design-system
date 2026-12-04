@@ -212,3 +212,37 @@ describe('MonthGrid (BATCH2-SPECS §3.5)', () => {
     expect(ar['month.srCellCount'].text).toBe('{name}، {counted}');
   });
 });
+
+describe('MonthGrid month title (MANAGE §3.10)', () => {
+  /** The twelve Levantine month names — the screen reader's words only. */
+  const MONTH_NAMES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    .map((m) => ar[`month.${m}` as keyof typeof ar].text as string);
+
+  it('ق1: NO month name in the visible text — numbers and day names only', () => {
+    pinToday();
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="single" items={{ '27/11/2026': 3 }} />,
+    );
+    const grid = container.querySelector('.mds-month-grid') as HTMLElement;
+    const visible = grid.textContent ?? '';
+    for (const name of MONTH_NAMES) {
+      expect(visible.includes(name)).toBe(false);
+    }
+  });
+
+  it('the NAME is the grid\'s OWN aria-label — the screen reader\'s word (§3.10)', () => {
+    pinToday();
+    const { container } = render(<MonthGrid month={NOVEMBER} mode="view" />);
+    const grid = container.querySelector('.mds-month-grid') as HTMLElement;
+    // the visible text carries no name (ق1) while the accessible name does
+    expect(grid.textContent ?? '').not.toContain('تشرين الثاني');
+    expect(grid.getAttribute('aria-label')).toBe('تشرين الثاني 2026');
+  });
+
+  it('the month title form where it shows is MM/YYYY (data-month)', () => {
+    pinToday();
+    const { container } = render(<MonthGrid month={NOVEMBER} mode="view" />);
+    const grid = container.querySelector('.mds-month-grid') as HTMLElement;
+    expect(grid.dataset.month).toBe('11/2026');
+  });
+});

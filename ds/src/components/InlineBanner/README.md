@@ -38,3 +38,9 @@ import { InlineBanner, Button, t } from '@micro/ds';
   trailing={<Button variant="secondary" size="sm">{t('button.reviewAndSave')}</Button>}
 />
 ```
+
+## مانج (§3.6)
+
+- **`placement="inline"` (ن-خ21):** البطاقة سطح في تدفق الصفحة (بطاقات تنبيه «مشروعي الآن») — ليست مثبتة أبدًا (ق1)، بهيئة Surface: خلفية `surface` وحد `border.hairline` بلون `surface-edge` واستدارة Surface وحشيته، وأيقونة النغمة 20 في البداية تحمل النغمة فوق السطح الأبيض، والنص `body`.
+- **`actions` (ن-خ22):** حتى زرين تحت النص من البداية بفجوة `layout.row-gap`: الأول `Button variant="secondary" size="sm"` والثاني نصي دائمًا (ق3). أكثر من زرين يُقصّ مع تحذير تطوير (ق2).
+- **النغمات:** `waiting` (ساعة 20 Regular — رسم نغمة الانتظار نفسه — مع زوج الانتظار) و`neutral` (بلا أيقونة كسابقة StatusBadge المحايدة — بطاقة تذكير المطابقة). والمبلغ داخل النص يركب `Money` (compact) — `label` يقبل العقدة لذلك.

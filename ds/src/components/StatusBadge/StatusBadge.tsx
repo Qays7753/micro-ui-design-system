@@ -47,7 +47,11 @@ export function StatusBadge({
   ref,
   ...rest
 }: StatusBadgeProps) {
-  const Icon = tone === 'neutral' ? null : TONE_ICONS[tone];
+  // MANAGE §3.7 (ن-خ23): a passed icon rides INSTEAD of the tone's own —
+  // and is accepted with the NEUTRAL tone too (criterion 1: neutral with
+  // an icon renders it, without one it stays iconless exactly as 23.6).
+  const ToneIcon = tone === 'neutral' ? null : TONE_ICONS[tone];
+  const iconNode = icon !== undefined ? icon : ToneIcon ? <ToneIcon size={14} /> : null;
   const classes = ['mds-status-badge', `mds-status-badge--${tone}`, className]
     .filter(Boolean)
     .join(' ');
@@ -57,9 +61,7 @@ export function StatusBadge({
       {/* key remounts the content on a tone change so the quick cross-fade
           of 23.14 replays (BRIEF: تغيّر حالة الشارة — تلاشٍ متقاطع). */}
       <span className="mds-status-badge-content" key={tone}>
-        {/* MANAGE 3.7: the app-supplied icon (the neutral tone's clock)
-            wins over the tone's own glyph. */}
-        {icon ? <span className="mds-status-badge-icon">{icon}</span> : Icon ? <Icon size={14} /> : null}
+        {iconNode}
         <span className="mds-status-badge-label">{label ?? t(DEFAULT_LABEL_KEYS[tone])}</span>
       </span>
     </span>

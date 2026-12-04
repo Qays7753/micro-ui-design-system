@@ -408,6 +408,7 @@
   /* motion.count.on-first-load = false — not emitted as CSS vars (boolean; see tokens.ts). */
   --mds-motion-check-draw-ms: 300ms;
   --mds-motion-check-draw-ease: ease-out;
+  --mds-motion-reveal-delay-ms: 80ms;
   --mds-motion-growth-ms: 400ms;
   --mds-motion-growth-ease: ease-out;
   /* motion.growth.once = true — not emitted as CSS vars (boolean; see tokens.ts). */

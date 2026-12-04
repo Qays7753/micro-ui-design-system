@@ -1,25 +1,38 @@
 /**
  * InlineBanner — the network / permissions / info strip (BRIEF 517,
- * 658, 23.23, 23.17, 1649).
+ * 658, 23.23, 23.17, 1649) + the manage alert cards (MANAGE §3.6).
  *
  * Icon + text on the light tone pair — never a fully-colored surface.
  * Sticks to the top of the content (517). Polite role=status (23.17).
+ *
+ * placement="inline" (MANAGE §3.6 ن-خ21): a Surface in the page flow —
+ * the alert cards of «مشروعي الآن» — with up to two actions under the
+ * text (ن-خ22): the first secondary sm, the second text.
  */
+import { ClockIcon } from '../../icons';
 import { InfoIcon } from '../../icons';
 import { LockedIcon } from '../../icons';
 import { OfflineIcon } from '../../icons';
-import type { InlineBannerProps } from './InlineBanner.types';
+import { Button } from '../Button/index';
+import type { InlineBannerAction, InlineBannerProps, InlineBannerTone } from './InlineBanner.types';
 import './InlineBanner.css';
 
-const ICONS = {
+const ICONS: Partial<Record<InlineBannerTone, typeof OfflineIcon>> = {
   offline: OfflineIcon,
   locked: LockedIcon,
   info: InfoIcon,
-} as const;
+  // The waiting tone's own drawing (23.23's tone-waiting = Clock) at the
+  // banner's Regular 20 register.
+  waiting: ClockIcon,
+  // neutral carries no icon (23.23's tone-neutral — the StatusBadge
+  // precedent): the reminder card's text starts the card.
+};
 
 export function InlineBanner({
   tone,
   label,
+  placement = 'pinned',
+  actions,
   trailing,
   className,
   id,
@@ -29,20 +42,83 @@ export function InlineBanner({
 }: InlineBannerProps) {
   const Icon = ICONS[tone];
 
+  // ن-خ22: at most TWO actions — more warns in development and is cut
+  // (criterion 2: never more than two buttons).
+  let shown: InlineBannerAction[] | undefined = actions;
+  if (actions && actions.length > 2) {
+    if (process.env.NODE_ENV !== 'production') {
+      // eslint-disable-next-line no-console -- the spec's own dev warning (§3.6 ن-خ22)
+      console.warn('InlineBanner: at most two actions render (MANAGE 3.6) — the rest are cut.');
+    }
+    shown = actions.slice(0, 2);
+  }
+
+  const classes = [
+    'mds-inline-banner',
+    `mds-inline-banner--${tone}`,
+    placement === 'inline' ? 'mds-inline-banner--inline' : '',
+    shown && shown.length > 0 ? 'mds-inline-banner--actions' : '',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const iconNode = Icon ? <Icon /> : null;
+  const textNode = <span className="mds-inline-banner-text">{label}</span>;
+
+  if (!shown || shown.length === 0) {
+    // The exact pre-§3.6 DOM: icon, text, trailing as direct children.
+    return (
+      <div
+        ref={ref}
+        id={id}
+        style={style}
+        className={classes}
+        role="status"
+        {...rest}
+      >
+        {iconNode}
+        {textNode}
+        {trailing ? <span className="mds-inline-banner-action">{trailing}</span> : null}
+      </div>
+    );
+  }
+
+  // With actions the banner gains the actions block UNDER the text
+  // (ن-خ22): the icon+text ride their own row, then the buttons from the
+  // start a layout.row-gap below.
   return (
     <div
       ref={ref}
       id={id}
       style={style}
-      className={['mds-inline-banner', `mds-inline-banner--${tone}`, className]
-        .filter(Boolean)
-        .join(' ')}
+      className={classes}
       role="status"
       {...rest}
     >
-      <Icon />
-      <span className="mds-inline-banner-text">{label}</span>
-      {trailing ? <span className="mds-inline-banner-action">{trailing}</span> : null}
+      <div className="mds-inline-banner-row">
+        {iconNode}
+        {textNode}
+        {trailing ? <span className="mds-inline-banner-action">{trailing}</span> : null}
+      </div>
+      <div className="mds-inline-banner-actions">
+        {shown.map((action, i) => (
+          <Button
+            key={action.label}
+            // ن-خ22: the FIRST is secondary sm; every one after it is a
+            // text button (criterion 3: the second is ALWAYS text).
+            variant={i === 0 ? 'secondary' : 'text'}
+            size="sm"
+            onPress={action.onPress}
+            /* The 44 sm visual inside the actions row — the documented
+               exemption pattern of Button sm (23.3): the row the button
+               sits in is the touch context. */
+            data-ds-exempt=""
+          >
+            {action.label}
+          </Button>
+        ))}
+      </div>
     </div>
   );
 }

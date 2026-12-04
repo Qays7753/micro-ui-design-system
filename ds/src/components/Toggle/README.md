@@ -26,3 +26,7 @@ import { Toggle } from '@micro/ds';
 
 <Toggle label="إخفاء المبالغ" selected={hidden} onChange={setHidden} />
 ```
+
+## مانج (§3.14)
+
+- **قاعدة الاستعمال:** لا `Toggle` في نموذج يُحفظ بزر — `Toggle` للإعداد الفوري فقط (الملحق 1.7). لا تغيير على المكوّن نفسه.

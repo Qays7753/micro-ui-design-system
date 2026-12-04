@@ -20,7 +20,7 @@
 import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, MoreIcon, NoteIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
@@ -38,6 +38,35 @@ const FUND_ICONS = {
 /** Apply a keypad key to a raw amount value (the host app's job — the pad
  * only emits). Mirrors the pad's own disabling rules: one dot, three
  * fraction digits (BRIEF 8). */
+/** MA5 (PLAN-MANAGE §4.1–4.12): the «يُكمَّل بعد الدمج» slot — an MB5
+ *  component's PLACE in the manage composition, marked not faked (the MA4
+ *  ruling: the six moved to design-system-b, the second agent's; their
+ *  POSITIONS stay visible here). The pressable variant is a real button so
+ *  the flow behind the place still runs live (the lab-live contract). */
+function ManagePending({ component, note, onPress }: {
+  component: string;
+  note?: string;
+  onPress?: () => void;
+}) {
+  /* m24 (ds-layout): the icon and the wrapping label are DIFFERENT types —
+   * role classes keep the gate's first-class grouping from pairing a 20px
+   * glyph span with the 80px wrapped label span of a long note. */
+  const body = (
+    <>
+      <span className="lab-pending-icon" aria-hidden="true">⏳</span>
+      <span className="lab-pending-text">يُكمَّل بعد الدمج — {component} (مبني على design-system-b، الوكيل الثاني){note ? ` — ${note}` : ''}</span>
+    </>
+  );
+  if (onPress) {
+    return (
+      <button type="button" className="lab-pending" onClick={onPress}>
+        {body}
+      </button>
+    );
+  }
+  return <div className="lab-pending">{body}</div>;
+}
+
 function applyKeypadKey(value: string, key: KeypadKey): string {
   if (key === 'backspace') return value.slice(0, -1);
   const next = value + key;
@@ -116,6 +145,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'tile', name: t('title.tile') },
   // Domains (plan B, stage 5) — agent-2's own sections, one linking import.
   ...domainSections.map((sec) => ({ id: sec.id, name: sec.name })),
+  { id: 'manage-compose', name: t('title.manageCompose') },
 ];
 
 export function App() {
@@ -136,6 +166,22 @@ export function App() {
   const [tab, setTab] = useState(2);
   const [tabDemo, setTabDemo] = useState(0);
   const [sheetOpen, setSheetOpen] = useState(false);
+  // MA3.5 (MANAGE §3.5): the manage form sheet at FULL size — opened by the
+  // press in the sheet section it owns the whole window (everything else
+  // goes inert, focus lands on the title, «رجوع» closes), and the stage
+  // specimen presents the same anatomy inline for measurement. The save
+  // rides the ActionBar's own loading cycle (a real pending phase — the
+  // response closes the sheet).
+  const [fullSheetOpen, setFullSheetOpen] = useState(false);
+  const [fullSheetStageKey, setFullSheetStageKey] = useState(0);
+  const [fullSheetSaving, setFullSheetSaving] = useState(false);
+  const saveFullSheet = () => {
+    setFullSheetSaving(true);
+    window.setTimeout(() => {
+      setFullSheetSaving(false);
+      setFullSheetOpen(false);
+    }, 600);
+  };
   // ت11 + ت12 demo (compose): the movement sheet's save runs a REAL pending
   // phase — the button's spinner and «يُرسل…» wait out motion.pending-delay
   // (nothing flashes for the first 300ms), the response lands at 600ms, the
@@ -257,7 +303,20 @@ export function App() {
   const [cbA, setCbA] = useState(true);
   const [cbB, setCbB] = useState(false);
   const [cbC, setCbC] = useState(false);
+  // MA3.14 — the manage form's two checkboxes: «إضافة إلى متتبّع الطلبات»
+  // (f.track, P-60) checked, and «من مالي الشخصي» (C-03's single box)
+  // unchecked by default — both Checkbox, never Toggle (the form rule).
+  const [trackPick, setTrackPick] = useState(true);
+  const [personalPick, setPersonalPick] = useState(false);
+  // MA3.14 — the form's own save cycle (the rule's context: a form
+  // saved by a button).
+  const [formSave, setFormSave] = useState<'idle' | 'sending' | 'saved'>('idle');
   const [avail, setAvail] = useState('available');
+  // MA3.8: the manage payment question's live choice — «جزء» reveals
+  // AmountField under its row (ن-خ24).
+  const [paymentPick, setPaymentPick] = useState<string>('full');
+  // MA3.8: the manage box pick — «نقد» · «حساب».
+  const [boxPick, setBoxPick] = useState('cash');
   const [toggleDemo, setToggleDemo] = useState(true);
   const [toggleDemo2, setToggleDemo2] = useState(false);
   const [searchDemo, setSearchDemo] = useState('');
@@ -328,6 +387,15 @@ export function App() {
   // proof); the view garden shows the no-buttons anatomy.
   const [monthDay, setMonthDay] = useState<string | undefined>('30/11/2026');
   const [monthRange, setMonthRange] = useState<MonthGridRange | undefined>({ start: '02/11/2026', end: '05/11/2026' });
+  // MA3.10 — the month title garden: where the title appears it reads
+  // the formatPeriod month form («11/2026»-shaped, MANAGE §3.10) and the
+  // NAME stays with the screen reader. It starts at the CURRENT month
+  // (the 4.13 convention): at rest the jump button «هذا الشهر» never
+  // exists — it mounts only after a live step away and unmounts on its
+  // own press, so the states scan never meets it. The arrows really step
+  // the month and the grid follows; the November payment dots show when
+  // the garden walks back to them.
+  const [monthTitlePeriod, setMonthTitlePeriod] = useState<PeriodValue>({ size: 'month', start: thisMonth });
   // 4.15 — DatePicker: §3.4-10's data («30/11/2026» chosen at rest) plus
   // an empty garden whose pick demos the field's own sheet; the error
   // line shows when a save happens with nothing chosen (§3.4-4).
@@ -493,6 +561,37 @@ export function App() {
     { value: '26/11/2026', label: t('dateWord.yesterday') },
     { value: '28/11/2026', label: t('dateWord.tomorrow') },
   ];
+// MA5 (PLAN-MANAGE §4.1–4.12): the manage composition page's state — every
+  // flow runs live (the lab-live contract) and the six MB5 components' places
+  // carry the «يُكمَّل بعد الدمج» mark (the MA4 ruling).
+  const [mangFormOpen, setMangFormOpen] = useState(false);
+  const [mangFormSave, setMangFormSave] = useState<'idle' | 'sending' | 'saved' | 'failed'>('idle');
+  const [mangFormLanded, setMangFormLanded] = useState(false);
+  const [mangMoreShown, setMangMoreShown] = useState(false);
+  const [mangBox, setMangBox] = useState('cash');
+  const [mangPaySource, setMangPaySource] = useState('cash');
+  const [mangPersonal, setMangPersonal] = useState(false);
+  const [mangNewOpOpen, setMangNewOpOpen] = useState(false);
+  const [mangConfirmOpen, setMangConfirmOpen] = useState(false);
+  const [mangRecon, setMangRecon] = useState<string | undefined>(undefined);
+  const [mangReconDone, setMangReconDone] = useState(false);
+  const [mangProductsOpen, setMangProductsOpen] = useState(false);
+  const [mangArchived, setMangArchived] = useState(false);
+  const [mangComponents, setMangComponents] = useState<{ name: string; cost: string }[]>([
+    { name: 'قماش ساتان', cost: '8' },
+    { name: 'بطانة قطنية', cost: '3.250' },
+  ]);
+  const [mangLineOpen, setMangLineOpen] = useState(false);
+  const [mangQty, setMangQty] = useState(2);
+  const [mangDate, setMangDate] = useState('27/11/2026');
+  const openMangForm = () => {
+    setMangNewOpOpen(false);
+    setMangFormOpen(true);
+    setMangMoreShown(false);
+    setMangFormSave('idle');
+    setMangFormLanded(false);
+  };
+
   // Every interactive lab sample stays LIVE (owner note §1 / ds-lab-live):
   // the error and long samples keep their point (the error contract, the
   // long-number drop) while remaining editable.
@@ -682,6 +781,25 @@ export function App() {
             loading={saving}
             leading
           />
+        </Sheet>
+      ) : null}
+      {fullSheetOpen ? (
+        /* MA3.5 (MANAGE §3.5): the manage form sheet at FULL size — the
+           real fixed overlay: 100% of the window, everything outside inert
+           (ق2), focus on the title, «رجوع» first in the context-bar header
+           (ق3), fields directly on the surface (ت7), and ONE ActionBar as
+           the body's direct child — reserved at the bottom (ح12 rides the
+           bar's own viewport pin). The save is a real pending phase. */
+        <Sheet size="full" label={t('op.expense')} onDismiss={() => setFullSheetOpen(false)}>
+          <AmountField label={t('f.amount')} />
+          <TextField label={t('f.note')} />
+          <DateQuickChips
+            label={t('field.saleDate')}
+            items={quickDates}
+            value={movementSheetDate}
+            onChange={setMovementSheetDate}
+          />
+          <ActionBar label={t('a.save')} onPress={saveFullSheet} loading={fullSheetSaving} leading />
         </Sheet>
       ) : null}
       {toastText ? <Toast label={toastText} onDismiss={() => setToastText(null)} /> : null}
@@ -1176,6 +1294,26 @@ export function App() {
             <span className="lab-label">{t('state.longest')}</span>
             <StatusBadge tone="waiting" label={edgeCases.longestName} />
           </div>
+          {/* MA3.7 (MANAGE §3.7): the manage order rows — «مجدول» rides a
+              NEUTRAL calendar in EVERY row (outside the 6-badge attention
+              limit — the limit never counts the neutral ones) and «متأخر»
+              is the waiting clock: the pair distinguished by the grayscale
+              (the icon's shape), criterion 2's eye check. */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-order-badges">
+            <span className="lab-label">{t('lab.orderRows')}</span>
+            <div className="lab-badge-garden">
+              {['سلمى الحوراني', 'عمر الزعبي', 'خالد المصري'].map((name, i) => (
+                <span className="lab-badge-row" key={name}>
+                  <span className="lab-badge-name">{name}</span>
+                  {i === 1 ? (
+                    <StatusBadge tone="waiting" label={t('st.overdue')} />
+                  ) : (
+                    <StatusBadge tone="neutral" label={t('st.scheduled')} icon={<CalendarIcon size={14} />} />
+                  )}
+                </span>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* ---- EntityMark (BRIEF 23.5 + 23.24(4)) ---- */}
@@ -1326,6 +1464,21 @@ export function App() {
               ]}
               value={segment3}
               onChange={setSegment3}
+            />
+          </div>
+          {/* MA3.8 (MANAGE §3.8): the manage box pick — the two-box
+              segmented control (cash · account), the selection rule's own
+              example for short non-revealing choices. */}
+          <div className="lab-row" data-ds-check="manage-box-segmented">
+            <span className="lab-label">{t('f.box')}</span>
+            <SegmentedControl
+              label={t('f.box')}
+              leading={[
+                { value: 'cash', label: t('f.cash') },
+                { value: 'account', label: t('f.account') },
+              ]}
+              value={boxPick}
+              onChange={setBoxPick}
             />
           </div>
           <div className="lab-row">
@@ -1598,6 +1751,51 @@ export function App() {
               </Sheet>
             </div>
           </div>
+          {/* MA3.5 (MANAGE §3.5): the fullscreen manage form — the REAL
+              overlay, opened by the press: 100% of the window, «رجوع»
+              first in the context-bar header, everything else inert,
+              focus on the title, the ActionBar direct child reserved at
+              the bottom, and a REAL save pending phase that closes it. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.fullSheetOverlay')}</span>
+            <Button variant="secondary" onPress={() => setFullSheetOpen(true)} data-ds-check="full-sheet-opener">
+              {t('op.expense')}
+            </Button>
+          </div>
+          {/* The same anatomy presented INLINE for measurement (the stage
+              hosts the sheet statically: the position guard keeps the page
+              interactive — no inert outside a real fixed overlay). The
+              back button and the save REALLY work: both close/remount the
+              stage's own specimen. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.fullSheetAnatomy')}</span>
+            <div className="lab-sheet-stage lab-sheet-stage--full" data-ds-check="full-sheet-stage">
+              <Sheet
+                key={fullSheetStageKey}
+                size="full"
+                label={t('op.expense')}
+                onDismiss={() => setFullSheetStageKey(k => k + 1)}
+              >
+                <AmountField label={t('f.amount')} />
+                <TextField label={t('f.note')} />
+                {/* The stage's proof is the ANATOMY (the header, the
+                    fields directly on the surface, the reserved bar) —
+                    the DateQuickChips are NOT here: their «تاريخ آخر»
+                    chip opens an internal sheet INSIDE the stage that
+                    the scans' stage-excluded close flow never closes,
+                    and it covers the bar below (the narrow-row lesson:
+                    a stage specimen's presses must never wreck the
+                    specimens after it). The full form with the date
+                    chips rides in the REAL overlay above — its internal
+                    sheet is page-level and closes the user's way. */}
+                {/* The stage's save shows the toast (a synchronous
+                    remount of its own sheet races the ds-states :active
+                    probe — the REAL save-close behavior rides in the
+                    overlay specimen above). */}
+                <ActionBar label={t('a.save')} onPress={() => setToastText(t('toast.movementSaved'))} leading />
+              </Sheet>
+            </div>
+          </div>
         </section>
 
         {/* ---- ActionBar (BRIEF 9.2 + 23.16 + 27.3/27.4): fixed bottom bar ---- */}
@@ -1700,6 +1898,48 @@ export function App() {
               <InlineBanner tone="info" label={t('banner.backOnline')} trailing={<Button variant="secondary" size="sm" data-ds-exempt="" onClick={() => setToastText(t('toast.movementSaved'))}>{t('button.reviewAndSave')}</Button>} />
             </div>
           </div>
+          {/* MA3.6 (MANAGE §3.6): the manage alert cards — inline
+              placement, the app's own three in their order, with manage
+              words and data. The actions REALLY work (the toast is the
+              lab's own acknowledgment of the press). */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-alert-cards">
+            <span className="lab-label">{t('lab.alertCards')}</span>
+            <div className="lab-banner-stage">
+              {/* العودة بعد الانقطاع — info، و«ابدأ» */}
+              <InlineBanner
+                tone="info"
+                placement="inline"
+                label={t('r.absence_intro', { days: 3 })}
+                actions={[{ label: t('a.start'), onPress: () => setToastText(t('a.start')) }]}
+              />
+            </div>
+            <div className="lab-banner-stage">
+              {/* الرصيد السالب — waiting، و«ابدأ المطابقة» */}
+              <InlineBanner
+                tone="waiting"
+                placement="inline"
+                label={t('w.negative_box')}
+                actions={[{ label: t('a.start_recon'), onPress: () => setToastText(t('a.start_recon')) }]}
+              />
+            </div>
+            <div className="lab-banner-stage">
+              {/* تذكير المطابقة — neutral، والمبالغ داخله Money compact،
+                  وزرّاه «ابدأ المطابقة» ثم «لاحقاً» */}
+              <InlineBanner
+                tone="neutral"
+                placement="inline"
+                label={
+                  <>
+                    {t('r.prompt_prefix')} <Money value="1,250" /> ({t('f.cash')} <Money value="1,000" /> · {t('f.account')} <Money value="250" />). {t('r.prompt_suffix')}
+                  </>
+                }
+                actions={[
+                  { label: t('a.start_recon'), onPress: () => setToastText(t('a.start_recon')) },
+                  { label: t('a.later'), onPress: () => setToastText(t('a.later')) },
+                ]}
+              />
+            </div>
+          </div>
         </section>
 
         {/* ---- Toast (BRIEF 23.12 + 23.17): fixed above the bars ---- */}
@@ -1765,7 +2005,15 @@ export function App() {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.mainScreens')}</span>
             <div className="lab-bar-stage" data-ds-check="page-header">
-              <PageHeader label={t('title.movements')} trailing={<Button variant="secondary" size="sm" data-ds-exempt="" onClick={() => setToastText(t('button.new'))}>{t('button.new')}</Button>} />
+              {/* MA3.13 (MANAGE §3.13): the creation action in the title
+                  line's end — the manage «عملية جديدة» button: secondary
+                  sm on canvas (ت3: surface fill + hairline edge), the plus
+                  icon 20 at the start, the a.new_operation label. It rides
+                  every manage section except «مشروعي الآن» and المالية
+                  (the app's screen rule); the press is live (a toast) —
+                  the 4.2 «عملية جديدة» sheet lands with QuickActions
+                  (the second agent's), a documented post-merge interim. */}
+              <PageHeader label={t('nav.orders')} trailing={<Button variant="secondary" size="sm" mode="canvas" data-ds-exempt="" onClick={() => setToastText(t('a.new_operation'))}><PlusIcon />{t('a.new_operation')}</Button>} />
             </div>
           </div>
           <div className="lab-row lab-row--full">
@@ -1954,6 +2202,32 @@ export function App() {
               <Checkbox label={t('kv.phone')} selected={cbC} onChange={setCbC} state="error" />
             </Surface>
           </div>
+          {/* MA3.14 (MANAGE §3.14): the manage form rule — inside a form
+              saved by a button it is Checkbox, NEVER Toggle. The two
+              manage cases on one real form: «إضافة إلى متتبّع الطلبات»
+              (f.track, P-60) checked, and «من مالي الشخصي» (C-03's
+              single box) unchecked by default; the primary «حفظ» rides
+              the MA3.4 lifecycle for the context itself (ActionBar
+              carries it in the real form sheet 4.1 — there it is the
+              sheet's own fixed bar). */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-form-checkbox">
+            <span className="lab-label">{t('state.manageForm')}</span>
+            <Surface>
+              <Checkbox label={t('f.track')} selected={trackPick} onChange={setTrackPick} />
+              <Checkbox label={t('f.personal_money')} selected={personalPick} onChange={setPersonalPick} />
+              <Button
+                className="lab-form-save"
+                saveState={formSave}
+                onSaveShown={() => setFormSave('idle')}
+                onPress={() => {
+                  setFormSave('sending');
+                  window.setTimeout(() => setFormSave('saved'), 450);
+                }}
+              >
+                {t('a.save')}
+              </Button>
+            </Surface>
+          </div>
         </section>
 
         {/* ---- Radio (ADDENDUM §3.2): single choice, long labels ---- */}
@@ -1982,6 +2256,23 @@ export function App() {
                 { value: 'b', label: parties[1], disabled: true },
               ]}
               state="error"
+            />
+          </div>
+          {/* MA3.8 (MANAGE §3.8): the manage payment question — a choice
+              that REVEALS a field belongs to Radio, not the segments:
+              «جزء» reveals AmountField under its row (ن-خ24), really
+              wired: choosing it shows the field, choosing anything else
+              removes it. */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-payment-radio">
+            <span className="lab-label">{t('state.fieldReveal')}</span>
+            <Radio
+              label={t('f.prepayment_q')}
+              items={[
+                { value: 'full', label: t('f.prepayment_full') },
+                { value: 'part', label: t('f.prepayment_part'), reveal: <AmountField label={t('f.amount')} allowZero /> },
+              ]}
+              value={paymentPick}
+              onChange={setPaymentPick}
             />
           </div>
         </section>
@@ -2382,6 +2673,28 @@ export function App() {
               month="12/2026"
               mode="view"
               items={{ '05/12/2026': 2, '20/12/2026': 3 }}
+            />
+          </div>
+          {/* MA3.10 (MANAGE §3.10): the month title where it appears —
+              the formatPeriod month form «11/2026» (label-strong, the
+              month-only switcher's own anatomy: the static label is NOT a
+              button), the NAME for the screen reader only (ق1: no month
+              name in the visible text). The manage month-review shape: a
+              view-mode grid under the title, the arrows really step the
+              month and the grid follows — the November dots are the
+              section's own payment days. */}
+          <div className="lab-row lab-row--full" data-ds-check="month-title">
+            <span className="lab-label">{t('state.monthTitle')}</span>
+            <PeriodSwitcher
+              items={['month']}
+              value={monthTitlePeriod}
+              onChange={setMonthTitlePeriod}
+            />
+            <MonthGrid
+              className="lab-month-full"
+              month={monthTitlePeriod.start.slice(3)}
+              mode="view"
+              items={monthItems}
             />
           </div>
         </section>
@@ -3029,6 +3342,22 @@ export function App() {
             </Surface>
           </div>
           <div className="lab-row lab-row--full">
+            <span className="lab-label">أطول تعليق — عيّنة 200%</span>
+            <Surface>
+              {/* DIAGNOSIS-PHONE #13: the caption WRAPS when it cannot fit
+                  (200%) instead of pushing the row past the screen — the
+                  verify script (scripts/verify-diag13-14.py) proves zero
+                  overflow and no clipping on this exact specimen at 200%
+                  on both engines. */}
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption="توريد مواد ومعدات للمطبخ الرئيسي · طلب 1178 · 9:40 ص"
+                trailing={t('row.sampleTime')}
+                onPress={() => setObjectOpen(true)}
+              />
+            </Surface>
+          </div>
+          <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.landed')}</span>
             <Surface>
               {/* 1.7 ت12: press replays the landing — the save closed its
@@ -3210,6 +3539,310 @@ export function App() {
             </div>
           </div>
         </section>
+{/* ---- MA5 (PLAN-MANAGE): تركيب مانج — §4.1–4.12 من مكوّنات المرحلة 0–4 ---- */}
+        <section className="lab-section" id="manage-compose">
+          <h2 className="lab-title">{t('title.manageCompose')}<span className="lab-tech">MANAGE §4.1–4.12</span></h2>
+
+          {/* 4.1 — ورقة النموذج: الحفظ بدورة ح40 داخل الزر، ثم الإغلاق
+              والهبوط على الصف الفاتح (بلا Toast إطلاقًا — ق1). */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-form-sheet">
+            <span className="lab-label">4.1 ورقة النموذج</span>
+            <Surface>
+              <ObjectRow
+                label={t('op.expense')}
+                caption={mangFormLanded ? `${t('saveState.saved')} · ${t('row.sampleTime')}` : t('row.sampleCaption')}
+                landed={mangFormLanded}
+                onPress={openMangForm}
+              />
+            </Surface>
+          </div>
+
+          {/* 4.2 — ورقة «عملية جديدة»: الصف بأربعة عناصر — مكان QuickActions
+              (الوكيل الثاني) محفوظًا، والضغط على أي عنصر يفتح ورقة النموذج
+              فوقها فعليًا (تُزال ورقة الاختيار من تحتها). */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-new-operation">
+            <span className="lab-label">4.2 ورقة «عملية جديدة»</span>
+            <Surface>
+              <Button variant="secondary" onPress={() => setMangNewOpOpen(true)}>{t('a.new_operation')}</Button>
+            </Surface>
+          </div>
+
+          {/* 4.3 — النافذة: ConfirmSheet كما هو — «تأكيد» أساسي ثم «رجوع» نصي. */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-confirm-window">
+            <span className="lab-label">4.3 النافذة</span>
+            <Surface>
+              <Button variant="secondary" onPress={() => setMangConfirmOpen(true)}>{t('d.cancel_op')}</Button>
+            </Surface>
+          </div>
+
+          {/* 4.5 + 4.6 — اختيار الصندوق ومصدر الدفع (صندوقان). */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-box-and-source">
+            <span className="lab-label">4.5 و4.6 الصندوق ومصدر الدفع</span>
+            <Surface>
+              <SegmentedControl
+                label={t('f.box')}
+                leading={[
+                  { value: 'cash', label: t('f.cash') },
+                  { value: 'account', label: t('f.account') },
+                ]}
+                value={mangBox}
+                onChange={setMangBox}
+              />
+              <Checkbox label={t('f.personal_money')} selected={mangPersonal} onChange={setMangPersonal} />
+              <SegmentedControl
+                label="مصدر الدفع"
+                leading={[
+                  { value: 'cash', label: t('f.cash') },
+                  { value: 'account', label: t('f.account') },
+                  { value: 'personal', label: t('f.personal_money') },
+                ]}
+                value={mangPaySource}
+                onChange={setMangPaySource}
+              />
+            </Surface>
+          </div>
+
+          {/* 4.7 — رسالة الخطأ للنموذج كله: بانر problem مثبت أعلى المحتوى،
+              والمدخلات تبقى (صفوف LedgerRow للحركات المطلوب تعديلها —
+              مكانها محفوظ للوكيل الثاني). */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-form-error">
+            <span className="lab-label">4.7 رسالة الخطأ</span>
+            <div className="lab-banner-stage">
+              <InlineBanner tone="offline" label={t('banner.offline')} />
+              <Surface>
+                <ManagePending component="LedgerRow — الحركات المطلوب تعديلها (E-CORRECTION-BREAKS-BALANCES)" />
+              </Surface>
+            </div>
+          </div>
+
+          {/* 4.8 — تاريخ التسليم المخطط: DateQuickChips (اليوم/غداً) بلا حد
+              للمستقبل؛ الخيار الثالث يفتح DatePicker عند التطبيق. */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-planned-date">
+            <span className="lab-label">4.8 تاريخ التسليم المخطط</span>
+            <Surface>
+              <DateQuickChips
+                label={t('f.planned_date')}
+                items={[
+                  { value: '27/11/2026', label: t('a.today') },
+                  { value: '28/11/2026', label: t('a.tomorrow') },
+                ]}
+                value={mangDate}
+                onChange={setMangDate}
+              />
+            </Surface>
+          </div>
+
+          {/* 4.9 — المطابقة: صف الصندوق (المسجَّل + سؤالا مطابق/غير مطابق مع
+              كشف «الموجود»)، ورأس الفرق الذي يتبدل بالسؤال، وقائمة الأسئلة،
+              و«إنهاء» ثم نافذة النتيجة. */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-reconciliation">
+            <span className="lab-label">4.9 المطابقة</span>
+            <Surface>
+              <span className="lab-name">{t('f.cash')}</span>
+              <Well>
+                <KeyValueList items={[{ label: t('r.recorded'), value: <Money value="271.250" mode="detailed" /> }]} />
+              </Well>
+              <Radio
+                label={t('f.box')}
+                items={[
+                  { value: 'match', label: t('r.match') },
+                  { value: 'mismatch', label: t('r.mismatch_short'), reveal: <AmountField label={t('r.found')} allowZero /> },
+                ]}
+                value={mangRecon}
+                onChange={setMangRecon}
+              />
+            </Surface>
+            <Surface>
+              <span className="lab-name">{t('f.cash')}</span>
+              <span className="lab-note">
+                {mangRecon === 'mismatch' ? (
+                  <>{t('r.diff_less').split('{amount}')[0]}<Money value="3.500" mode="detailed" /></>
+                ) : (
+                  t('r.match')
+                )}
+              </span>
+            </Surface>
+            <Surface>
+              <ObjectRow label="درج الكاش الرئيسي؟" caption={t('row.sampleCaption')} onPress={() => setToastText(t('r.all_places'))} />
+              <ObjectRow label="خزنة المنزل؟" caption={t('row.sampleCaption')} onPress={() => setToastText(t('r.all_places'))} />
+              <span className="lab-note">{t('r.all_places')}</span>
+            </Surface>
+            {/* the finish bar rides the lab's bar stage — an ActionBar is
+                position: fixed and would float over the whole catalog
+                (the lab-bar-stage pattern makes it static in its frame) */}
+            <div className="lab-bar-stage">
+              <ActionBar label={t('r.finish')} onPress={() => setMangReconDone(true)} leading />
+            </div>
+          </div>
+
+          {/* 4.10 — المنتجات: القائمة (السطر الثاني سعران عبر Money) والمؤرشفة
+              داخل Disclosure، والمحرر ورقة كاملة بمكوّناته (السطر عمودي عند
+              200%). */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-products">
+            <span className="lab-label">4.10 المنتجات</span>
+            <Section label={t('s.products')} caption={3}>
+              <Surface>
+                <ObjectRow
+                  label="قميص رسمي"
+                  caption={<>{t('f.unit_price')} <Money value="35" /> · {t('f.unit_cost')} <Money value="4" /></>}
+                  onPress={() => setMangProductsOpen(true)}
+                />
+                <ObjectRow
+                  label="قماش ساتان، لفّة"
+                  caption={<>{t('f.unit_price')} <Money value="12.500" /> · {t('f.unit_cost')} <Money value="8" /></>}
+                  onPress={() => setMangProductsOpen(true)}
+                />
+                <Disclosure label={t('t.archived_section')} caption="1" selected={mangArchived} onChange={setMangArchived}>
+                  <ObjectRow
+                    label="ستائر محل"
+                    caption={<>{t('f.unit_price')} <Money value="4.800" /> · {t('f.unit_cost')} <Money value="3" /></>}
+                    onPress={() => setMangProductsOpen(true)}
+                  />
+                </Disclosure>
+              </Surface>
+            </Section>
+          </div>
+
+          {/* 4.11 — تعديل البند: الوصف (NameField — مكان الوكيل الثاني)،
+              والكمية الكسرية بوحدتها، والسعر، والتعديل لهذا الطلب فقط،
+              و«حذف البند» الخطر. */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-line-editor">
+            <span className="lab-label">4.11 تعديل البند</span>
+            <Surface>
+              <Button variant="secondary" onPress={() => setMangLineOpen(true)}>{t('a.edit')}</Button>
+            </Surface>
+          </div>
+
+          {/* 4.12 — مؤشر المدفوع (قالب l.paid_of والمبلغان Money) والربح
+              المتوقع في KeyValueList. */}
+          <div className="lab-row lab-row--full" data-ds-check="manage-paid-gauge">
+            <span className="lab-label">4.12 مؤشر المدفوع والربح المتوقع</span>
+            <Surface>
+              {(() => {
+                const [pre, rest] = t('l.paid_of').split('{X}');
+                const [mid] = rest.split('{Y}');
+                return (
+                  <ObjectRow
+                    label={parties[0]}
+                    caption={<>{pre}<Money value="45" />{mid}<Money value="120" /></>}
+                    trailing={t('row.sampleTime')}
+                  />
+                );
+              })()}
+              <Well>
+                <KeyValueList items={[{ label: t('l.expected_profit'), value: <Money value="75" /> }]} />
+              </Well>
+            </Surface>
+          </div>
+
+          {/* --- الأوراق (4.1 و4.2 و4.11) ونافذتا (4.3 و4.9) --- */}
+          {mangFormOpen ? (
+            <Sheet size="full" label={t('op.expense')} onDismiss={() => setMangFormOpen(false)}>
+              <AmountField label={t('f.amount')} />
+              <TextField label={t('f.customer')} placeholder={parties[0]} />
+              <SegmentedControl
+                label={t('f.box')}
+                leading={[
+                  { value: 'cash', label: t('f.cash') },
+                  { value: 'account', label: t('f.account') },
+                ]}
+                value={mangBox}
+                onChange={setMangBox}
+              />
+              <ManagePending component="DateLine — تاريخ السطر" />
+              {mangMoreShown ? (
+                <>
+                  <TextField label={t('f.note')} />
+                  <TextField label={t('kv.phone')} placeholder={t('placeholder.phone')} />
+                </>
+              ) : (
+                <Button variant="text" onPress={() => setMangMoreShown(true)}>
+                  <ExpandIcon size={20} /> {t('a.show_more')}
+                </Button>
+              )}
+              <SaveState saveState={mangFormSave === 'sending' ? 'sending' : mangFormSave === 'saved' ? 'saved' : 'draft'} />
+              <ActionBar
+                label={t('a.save')}
+                saveState={mangFormSave}
+                onSaveShown={() => {
+                  setMangFormOpen(false);
+                  setMangFormLanded(true);
+                  setMangFormSave('idle');
+                }}
+                onPress={() => {
+                  setMangFormSave('sending');
+                  window.setTimeout(() => setMangFormSave('saved'), 450);
+                }}
+                leading
+              />
+            </Sheet>
+          ) : null}
+          {mangNewOpOpen ? (
+            <Sheet size="auto" label={t('a.new_operation')} onDismiss={() => setMangNewOpOpen(false)}>
+              {[t('qa.sale'), t('qa.collect_pay'), t('qa.expense'), t('qa.owner')].map((label) => (
+                <ManagePending key={label} component={`QuickActions — ${label}`} onPress={openMangForm} />
+              ))}
+            </Sheet>
+          ) : null}
+          {mangConfirmOpen ? (
+            <ConfirmSheet
+              label={t('d.cancel_op')}
+              caption={t('d.cancel_op')}
+              value={t('a.confirm')}
+              onPress={() => setMangConfirmOpen(false)}
+              onDismiss={() => setMangConfirmOpen(false)}
+            />
+          ) : null}
+          {mangReconDone ? (
+            <ConfirmSheet
+              label={t('d.recon_done')}
+              caption={t('r.all_places')}
+              value={t('a.ok')}
+              onPress={() => setMangReconDone(false)}
+              onDismiss={() => setMangReconDone(false)}
+            />
+          ) : null}
+          {mangProductsOpen ? (
+            <Sheet size="full" label={t('s.products')} onDismiss={() => setMangProductsOpen(false)}>
+              <TextField label={t('f.name')} defaultValue="قميص رسمي" />
+              <AmountField label={t('f.unit_price')} />
+              <TextField label={t('f.unit_label')} defaultValue="قطعة" />
+              <span className="lab-name">{t('f.component_name')}</span>
+              {mangComponents.map((c, i) => (
+                <div key={`${c.name}-${i}`} className="lab-component-row">
+                  <TextField label={t('f.component_name')} defaultValue={c.name} />
+                  <AmountField label={t('f.component_cost')} className="lab-component-cost" />
+                  <IconButton
+                    label={`${t('a.delete_line')}، ${c.name}`}
+                    onPress={() => setMangComponents((cs) => cs.filter((_, j) => j !== i))}
+                  >
+                    <TrashIcon size={20} />
+                  </IconButton>
+                </div>
+              ))}
+              <Button variant="text" onPress={() => setMangComponents((cs) => [...cs, { name: 'مكوّن جديد', cost: '1' }])}>
+                <PlusIcon size={20} /> {t('a.add_component')}
+              </Button>
+              <ActionBar
+                label={t('a.save')}
+                caption={t('t.archived_section')}
+                onRetry={() => setMangConfirmOpen(true)}
+                onPress={() => setMangProductsOpen(false)}
+                leading
+              />
+            </Sheet>
+          ) : null}
+          {mangLineOpen ? (
+            <Sheet size="full" label={t('a.edit')} onDismiss={() => setMangLineOpen(false)}>
+              <ManagePending component="NameField — اسم المنتج أو الوصف" note={t('t.line_search')} />
+              <QuantityStepper label={t('f.quantity')} value={mangQty} onChange={setMangQty} fractional unit="م" />
+              <AmountField label={t('f.unit_price')} />
+              <span className="lab-note">{t('l.line_only_this')}</span>
+              <Button variant="danger" onPress={() => setMangLineOpen(false)}>{t('a.delete_line')}</Button>
+            </Sheet>
+          ) : null}
+        </section>
+
 
         {/* The demo sheets render BEFORE the domains wing in the catalog
              DOM (they are fixed overlays — visual order unchanged): the

@@ -214,3 +214,85 @@ describe('Button MANAGE saveState (MANAGE-COMPONENTS-SPECS §3.4, PLAN-MANAGE MA
     expect(container.querySelector('.mds-button-label')?.textContent).toBe('احفظ الحركة');
   });
 });
+
+describe('Button saveState determinism (the third agent\'s timing request — DIAGNOSIS-PHONE «للوكيل الأول» 7)', () => {
+  afterEach(() => cleanup());
+
+  it('a saved landing before the FIRST frame never mounts the spinner', () => {
+    // sending → saved inside one act: the pending-delay timer never
+    // fires, and no commit in between can carry the spinner. The FINAL
+    // tree is asserted (not mid-flight frames) — the order React and
+    // the fake timers flush same-tick updates is exactly what must NOT
+    // matter (the sim\'s flaky sequences all asserted mid-flight trees).
+    vi.useFakeTimers();
+    const { container, rerender } = render(
+      <Button saveState="sending" onPress={() => {}}>{LABEL}</Button>,
+    );
+    act(() => {
+      rerender(<Button saveState="saved" onPress={() => {}}>{LABEL}</Button>);
+    });
+    expect(container.querySelector('.mds-button-spinner')).toBeNull();
+    expect(container.querySelector('.mds-button-check')).not.toBeNull();
+    // nothing retro-mounts after the delay window passes, either
+    act(() => vi.advanceTimersByTime(1000));
+    expect(container.querySelector('.mds-button-spinner')).toBeNull();
+    expect(container.querySelector('.mds-button-check')).not.toBeNull();
+  });
+
+  it('failed cancels the pending-delay timer — no spinner ever lands after it', () => {
+    vi.useFakeTimers();
+    const { container, rerender } = render(
+      <Button saveState="sending" onPress={() => {}}>{LABEL}</Button>,
+    );
+    // 200ms in: the show timer is armed but has not fired…
+    act(() => vi.advanceTimersByTime(200));
+    expect(container.querySelector('.mds-button-spinner')).toBeNull();
+    // …failed lands: the label returns, and the armed timer is GONE.
+    rerender(<Button saveState="failed" onPress={() => {}}>{LABEL}</Button>);
+    act(() => vi.advanceTimersByTime(2000));
+    expect(container.querySelector('.mds-button-spinner')).toBeNull();
+    expect(container.querySelector('.mds-button-savefx')).toBeNull();
+    expect(container.querySelector('.mds-button-label')?.textContent).toBe(LABEL);
+  });
+
+  it('a very late saved (the spinner long showing) swaps to the check; onSaveShown stays 200 from the LANDING', () => {
+    vi.useFakeTimers();
+    const onSaveShown = vi.fn();
+    const { container, rerender } = render(
+      <Button saveState="sending" onSaveShown={onSaveShown} onPress={() => {}}>{LABEL}</Button>,
+    );
+    // five seconds of pending: the spinner has long since replaced the label.
+    act(() => vi.advanceTimersByTime(5000));
+    expect(container.querySelector('.mds-button-savefx .mds-button-spinner')).not.toBeNull();
+    // the response finally lands: the spinner goes, the check arrives…
+    rerender(<Button saveState="saved" onSaveShown={onSaveShown} onPress={() => {}}>{LABEL}</Button>);
+    expect(container.querySelector('.mds-button-spinner')).toBeNull();
+    expect(container.querySelector('.mds-button-check')).not.toBeNull();
+    // …and the hold is 200 from THIS landing (not from the sending start).
+    expect(onSaveShown).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(184));
+    expect(onSaveShown).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(32));
+    expect(onSaveShown).toHaveBeenCalledTimes(1);
+  });
+
+  it('the exact boundary is deterministic: saved landing at the delay\'s own tick never leaves a spinner', () => {
+    // 300ms is the delay\'s own tick: whether the armed commit or the
+    // saved rerender flushes first is up to the scheduler — the FINAL
+    // committed tree must be identical either way (no spinner, the
+    // check present, the label\'s box intact).
+    vi.useFakeTimers();
+    const { container, rerender } = render(
+      <Button saveState="sending" onPress={() => {}}>{LABEL}</Button>,
+    );
+    act(() => {
+      vi.advanceTimersByTime(300);
+      rerender(<Button saveState="saved" onPress={() => {}}>{LABEL}</Button>);
+    });
+    expect(container.querySelector('.mds-button-spinner')).toBeNull();
+    expect(container.querySelector('.mds-button-check')).not.toBeNull();
+    act(() => vi.advanceTimersByTime(1000));
+    expect(container.querySelector('.mds-button-spinner')).toBeNull();
+    expect(container.querySelector('.mds-button-check')).not.toBeNull();
+  });
+});

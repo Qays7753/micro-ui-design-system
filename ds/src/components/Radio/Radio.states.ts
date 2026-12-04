@@ -12,6 +12,7 @@ export const RadioStates = [
   'focused',
   'disabled',
   'error',
+  'revealed',
 ] as const;
 
 export type RadioStateId = (typeof RadioStates)[number];

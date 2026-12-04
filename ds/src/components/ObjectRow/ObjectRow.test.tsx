@@ -24,6 +24,23 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     expect(ObjectRowStates).toContain('default');
   });
 
+  it('DIAGNOSIS-PHONE #13: the caption wraps (never pushes the row out) while the title keeps its documented ellipsis', () => {
+    // The 0.3.19 narrow-display diagnosis: a nowrap caption could never
+    // ellipsize inside real compositions — its min-content carried the
+    // whole 200% line (387-402px) past the screen edge with no «…». The
+    // contract: the CAPTION wraps (min-content = one word), the TITLE
+    // keeps 23.4's one-line «…». The browser proof lives in
+    // scripts/verify-diag13-14.py (both engines, 200%).
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    const captionBlock = css.split('.mds-object-row-caption {')[1]?.split('}')[0] ?? '';
+    expect(captionBlock).toContain('white-space: normal');
+    expect(captionBlock).toContain('overflow-wrap: anywhere');
+    expect(captionBlock).not.toContain('white-space: nowrap');
+    const titleBlock = css.split('.mds-object-row-title {')[1]?.split('}')[0] ?? '';
+    expect(titleBlock).toContain('white-space: nowrap');
+    expect(titleBlock).toContain('text-overflow: ellipsis');
+  });
+
   it('renders a passive div when no onPress is given (no fake buttons)', () => {
     const { container } = render(<ObjectRow label={TITLE} caption={CAPTION} value="1,250" />);
     expect(container.querySelector('button')).toBeNull();

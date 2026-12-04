@@ -25,6 +25,8 @@ export function ActionBar({
   label,
   onPress,
   loading = false,
+  saveState,
+  onSaveShown,
   disabled = false,
   describedBy,
   caption,
@@ -75,6 +77,8 @@ export function ActionBar({
         variant="primary"
         onPress={onPress}
         loading={loading}
+        saveState={saveState}
+        onSaveShown={onSaveShown}
         disabled={disabled}
         aria-describedby={describedBy}
         leading={trailing}

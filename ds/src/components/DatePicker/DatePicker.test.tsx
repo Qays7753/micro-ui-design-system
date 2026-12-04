@@ -150,4 +150,48 @@ describe('MonthSheet (the shared sheet — ADDENDUM §3.4-2)', () => {
     expect(screen.getByRole('grid', { name: 'تشرين الثاني 2026' })).not.toBeNull();
     expect(screen.getByRole('button', { name: ar['period.srMonthPrev'].text })).not.toBeNull();
   });
+
+  it('MANAGE §3.10: the visible month title is the MM/YYYY form, never the name', () => {
+    pinToday();
+    render(
+      <MonthSheet
+        label={ar['dateQuick.other'].text}
+        value="27/11/2026"
+        onChange={() => undefined}
+        onDismiss={() => undefined}
+      />,
+    );
+    // where the title shows it reads «11/2026» (formatPeriod month)…
+    expect(screen.getByText('11/2026')).not.toBeNull();
+    // …and the Levantine name stays out of the VISIBLE text (ق1). The
+    // spoken form still lives for the screen reader — in the polite live
+    // region (§1.27-7) and the grid's aria-label — so the walk skips
+    // visually-hidden nodes rather than the raw textContent.
+    const sheet = document.querySelector('.mds-sheet') as HTMLElement;
+    expect(sheet).not.toBeNull();
+    const visible = visibleText(sheet);
+    for (let m = 1; m <= 12; m++) {
+      expect(visible.includes((ar as Record<string, { text: string }>)[`month.${m}`].text)).toBe(false);
+    }
+  });
 });
+
+/** The sheet's VISIBLE text — every text node NOT inside a
+ *  visually-hidden (or aria-hidden) ancestor. */
+function visibleText(root: HTMLElement): string {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      for (let el = node.parentElement; el && el !== root.parentElement; el = el.parentElement) {
+        if (el.classList.contains('mds-visually-hidden') || el.getAttribute('aria-hidden') === 'true') {
+          return NodeFilter.FILTER_REJECT;
+        }
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    },
+  });
+  let out = '';
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    out += (node.textContent ?? '') + ' ';
+  }
+  return out;
+}

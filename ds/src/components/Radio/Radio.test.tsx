@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ar } from '../../i18n/ar';
 import { Radio } from './Radio';
+import { AmountField } from '../AmountField/index';
 import { RadioStates } from './Radio.states';
 
 describe('Radio (ADDENDUM §3.2)', () => {
@@ -56,5 +57,58 @@ describe('Radio (ADDENDUM §3.2)', () => {
     );
     const inputs = container.querySelectorAll('input[type="radio"]');
     for (const input of Array.from(inputs)) expect((input as HTMLInputElement).disabled).toBe(true);
+  });
+});
+
+
+describe('Radio reveal (MANAGE §3.8 — PLAN-MANAGE MA3.8)', () => {
+  const payItems = [
+    { value: 'full', label: 'المبلغ كاملاً' },
+    { value: 'part', label: 'جزء', reveal: <AmountField label="المبلغ" /> },
+    { value: 'none', label: 'لا شيء' },
+  ];
+
+  it('ق1: the reveal is in the DOM ONLY while its item is selected', () => {
+    const { container, rerender } = render(
+      <Radio label="هل استلمت دفعة؟" items={payItems} value="full" onChange={() => {}} />,
+    );
+    expect(container.querySelector('.mds-radio-reveal')).toBeNull();
+    rerender(<Radio label="هل استلمت دفعة؟" items={payItems} value="part" onChange={() => {}} />);
+    expect(container.querySelector('.mds-radio-reveal')).not.toBeNull();
+    expect(container.querySelector('.mds-radio-reveal .mds-amount-field')).not.toBeNull();
+    rerender(<Radio label="هل استلمت دفعة؟" items={payItems} value="none" onChange={() => {}} />);
+    expect(container.querySelector('.mds-radio-reveal')).toBeNull();
+  });
+
+  it('the reveal rides OUTSIDE the label (a field press must not toggle the radio)', () => {
+    const { container } = render(
+      <Radio label="هل استلمت دفعة؟" items={payItems} value="part" onChange={() => {}} />,
+    );
+    const reveal = container.querySelector('.mds-radio-reveal') as HTMLElement;
+    expect(reveal.closest('label')).toBeNull();
+  });
+
+  it('the reveal start inset is 36 in tokens (the row padding + the circle)', () => {
+    const css = readFileSync(join(__dirname, 'Radio.css'), 'utf8');
+    expect(css).toContain('padding-inline: calc(var(--mds-layout-row-padding-inline) + var(--mds-size-checkbox))');
+  });
+
+  it('ح39: the sweep animates grid-template-rows — never height, never max-height', () => {
+    const css = readFileSync(join(__dirname, 'Radio.css'), 'utf8');
+    expect(css).toContain('grid-template-rows: 0fr');
+    expect(css).toContain('grid-template-rows: 1fr');
+    expect(css).not.toContain('max-height:');
+    const transitionless = css.includes('transition: grid-template-rows');
+    expect(transitionless).toBe(false);
+  });
+
+  it('the selection really moves (the row press still works with a reveal present)', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <Radio label="هل استلمت دفعة؟" items={payItems} value="full" onChange={onChange} />,
+    );
+    const part = container.querySelectorAll('input[type="radio"]')[1] as HTMLInputElement;
+    part.click();
+    expect(onChange).toHaveBeenCalledWith('part');
   });
 });

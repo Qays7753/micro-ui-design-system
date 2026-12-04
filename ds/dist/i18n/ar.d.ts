@@ -2740,6 +2740,34 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.";
     };
+    readonly 'lab.orderRows': {
+        readonly kind: "badge";
+        readonly text: "صفوف الطلبات";
+    };
+    readonly 'lab.alertCards': {
+        readonly kind: "badge";
+        readonly text: "بطاقات مانج";
+    };
+    readonly 'r.prompt_prefix': {
+        readonly kind: "sentence";
+        readonly text: "رصيدك المسجَّل";
+    };
+    readonly 'r.prompt_suffix': {
+        readonly kind: "sentence";
+        readonly text: "هل يطابق الموجود فعلاً؟";
+    };
+    readonly 'lab.fullSheetOverlay': {
+        readonly kind: "badge";
+        readonly text: "بملء الشاشة";
+    };
+    readonly 'lab.fullSheetAnatomy': {
+        readonly kind: "badge";
+        readonly text: "تشريح الرأس";
+    };
+    readonly 'lab.fullSheetHint': {
+        readonly kind: "help";
+        readonly text: "«رجوع» أول زر في الرأس، والشاشة كلها للورقة.";
+    };
     readonly 'lab.sheetNarrow': {
         readonly kind: "badge";
         readonly text: "ورقة ضيقة";
@@ -2831,6 +2859,10 @@ export declare const arBase: {
     readonly 'monthGrid.modeView': {
         readonly kind: "badge";
         readonly text: "عرض فقط";
+    };
+    readonly 'state.monthTitle': {
+        readonly kind: "badge";
+        readonly text: "عنوان الشهر";
     };
     readonly 'lab.periodDayRow': {
         readonly kind: "badge";
@@ -3119,6 +3151,10 @@ export declare const arBase: {
     readonly 'title.tile': {
         readonly kind: "title";
         readonly text: "البلاطات";
+    };
+    readonly 'title.manageCompose': {
+        readonly kind: "title";
+        readonly text: "تركيب مانج";
     };
     readonly 'state.grid4': {
         readonly kind: "badge";
@@ -3735,6 +3771,14 @@ export declare const arBase: {
     readonly 'state.errorRow': {
         readonly kind: "badge";
         readonly text: "حالة الخطأ";
+    };
+    readonly 'state.fieldReveal': {
+        readonly kind: "badge";
+        readonly text: "كشف الحقل";
+    };
+    readonly 'state.manageForm': {
+        readonly kind: "badge";
+        readonly text: "نموذج مانج";
     };
     readonly 'state.fractionFull': {
         readonly kind: "badge";

@@ -114,3 +114,25 @@ describe('SegmentedControl (BRIEF 9.1, 23.2, 23.20)', () => {
     expect(container.querySelector('[data-ds-check="segmented-control"]')).not.toBeNull();
   });
 });
+
+
+describe('SegmentedControl refusal (MANAGE §3.8 — PLAN-MANAGE MA3.8)', () => {
+  it('ق2: more than four segments is refused — four render, the rest cut, dev warning', () => {
+    const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const many = [
+      { value: 'a', label: 'أول' },
+      { value: 'b', label: 'ثانٍ' },
+      { value: 'c', label: 'ثالث' },
+      { value: 'd', label: 'رابع' },
+      { value: 'e', label: 'خامس' },
+      { value: 'f', label: 'سادس' },
+    ];
+    const { container } = render(
+      <SegmentedControl leading={many} value="a" onChange={() => {}} label="المجموعة" />,
+    );
+    const segments = container.querySelectorAll('.mds-segmented button');
+    expect(segments.length).toBe(4);
+    expect(spy).toHaveBeenCalledTimes(1);
+    spy.mockRestore();
+  });
+});

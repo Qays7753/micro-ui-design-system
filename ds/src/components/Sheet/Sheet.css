@@ -62,6 +62,66 @@
   height: 92%;
 }
 
+/* MANAGE §3.5 (ن-خ20): the FULLSCREEN FORM sheet — 100% of the window.
+   The top pair goes FLAT (fullscreen, no rounded crown), the safe area
+   rides above the header, and the surface background carries the fields
+   DIRECTLY (1.7 ت7 — the form anatomy). The t6 height pair does not
+   apply: nothing is taller than the window. */
+.mds-sheet--size-full .mds-sheet-panel {
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  padding-block-start: env(safe-area-inset-top);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  background-color: var(--mds-color-surface);
+}
+
+/* §3.5-2: the context-bar header — size.context-bar tall, the «رجوع»
+   text button at the inline start, then the label-strong title with the
+   rest of the row (the context-bar's own phone margin, 23.16). */
+.mds-sheet-contextbar {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  height: var(--mds-size-context-bar);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  background-color: var(--mds-color-surface);
+  flex: 0 0 auto;
+}
+
+/* 23.16 (the system's own rule for top bars, the GuestShell and
+   NotificationCenter precedent): the bottom hairline appears ONLY while
+   content scrolls under the header. */
+.mds-sheet-contextbar--scrolled {
+  border-bottom: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+/* The title takes the rest of the row and truncates (§3.5-2). */
+.mds-sheet-title-full {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mds-color-text-primary);
+}
+
+/* The back button never shrinks out (23.20's own rule for the bar's
+   start side). */
+.mds-sheet-contextbar .mds-sheet-back {
+  flex: 0 0 auto;
+}
+
+/* §3.5: the full sheet's body — the same scroll containment and the
+   direct-child ActionBar reservation (the ت6/ت7 contract). The body
+   itself keeps the sheet padding; the ActionBar rides the panel's
+   bottom edge. */
+.mds-sheet--size-full .mds-sheet-body {
+  padding-block-start: var(--mds-layout-sheet-padding);
+}
+
 .mds-sheet--dragging .mds-sheet-panel {
   /* The drag is 1:1 and interruptible: no transition while the finger
      is down (23.11). */

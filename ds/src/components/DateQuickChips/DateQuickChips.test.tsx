@@ -6,7 +6,17 @@ import type { DateQuickChipOption } from './DateQuickChips.types';
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
 });
+
+/** The spec's fixed clock: الجمعة 27/11/2026 — the MonthSheet opens on
+ *  the CURRENT month when no value is chosen (§3.4-4), so the tests that
+ *  open it pin the clock: the suite must pass on any real-world day
+ *  (the 2026-12-01 midnight catch). */
+function pinToday(): void {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date(2026, 10, 27, 12, 0, 0));
+}
 
 const QUICK: DateQuickChipOption[] = [
   { value: '27/11/2026', label: 'اليوم' },
@@ -69,6 +79,7 @@ describe('DateQuickChips (BATCH2-SPECS §1.8)', () => {
   });
 
   it('«تاريخ آخر» with no custom date opens THE composition month sheet (§3.4-2)', () => {
+    pinToday();
     const onChange = vi.fn();
     render(<DateQuickChips label="تاريخ البيع" items={QUICK} onChange={onChange} />);
     press(screen.getByRole('radio', { name: ar['dateQuick.other'].text }));
@@ -83,6 +94,7 @@ describe('DateQuickChips (BATCH2-SPECS §1.8)', () => {
   });
 
   it('the sheet the chip opens respects the chips min and max (§1.8-3)', () => {
+    pinToday();
     render(<DateQuickChips label="تاريخ البيع" items={QUICK} min="27/11/2026" />);
     press(screen.getByRole('radio', { name: ar['dateQuick.other'].text }));
     const before = screen.getByRole('button', { name: /26 تشرين الثاني، خميس/ }) as HTMLButtonElement;

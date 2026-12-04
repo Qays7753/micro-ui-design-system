@@ -51,3 +51,30 @@ describe('Checkbox (ADDENDUM §3.1)', () => {
     expect(container.querySelector('.mds-checkbox--disabled')).not.toBeNull();
   });
 });
+
+describe('Checkbox in manage forms (MANAGE §3.14)', () => {
+  it('the manage form rule rides Checkbox — f.track checked, f.personal_money unchecked by default', () => {
+    // §3.14: inside a form saved by a button it is Checkbox, NEVER
+    // Toggle. No change on the component — this pins the usage rule's
+    // two manage cases at the component's own level (the real form
+    // sheet is composition 4.1).
+    const { container } = render(
+      <form onSubmit={() => undefined}>
+        <Checkbox label={ar['f.track'].text} selected onChange={() => undefined} />
+        <Checkbox label={ar['f.personal_money'].text} selected={false} onChange={() => undefined} />
+      </form>,
+    );
+    const boxes = Array.from(
+      container.querySelectorAll('input[type="checkbox"]'),
+    ) as HTMLInputElement[];
+    expect(boxes).toHaveLength(2);
+    // «إضافة إلى متتبّع الطلبات» rides checked…
+    expect(boxes[0].labels?.[0]?.textContent).toContain(ar['f.track'].text);
+    expect(boxes[0].checked).toBe(true);
+    // …and «من مالي الشخصي» (the single-box C-03 case) unchecked by default
+    expect(boxes[1].labels?.[0]?.textContent).toContain(ar['f.personal_money'].text);
+    expect(boxes[1].checked).toBe(false);
+    // no toggle switch anywhere in the form
+    expect(container.querySelector('.mds-toggle')).toBeNull();
+  });
+});

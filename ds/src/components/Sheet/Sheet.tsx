@@ -25,19 +25,29 @@
  * - Layers: layer.sheet(40) over layer.scrim(30); `stacked` renders at
  *   layer.sheet-2(60) over layer.scrim-2(50). Max two stacked (23.15) —
  *   enforced by the app's own flow; the component provides the levels.
+ * - size="full" (MANAGE §3.5, ن-خ20): the fullscreen form sheet — 100% of
+ *   the window, the safe area above its context-bar header whose first
+ *   button is «رجوع» then the truncated label-strong title, no handle and
+ *   no drag-to-close, surface background with fields directly on it (ت7),
+ *   the direct-child ActionBar reserved at the bottom, everything outside
+ *   inert while the fixed overlay owns the screen, focus on the title in
+ *   the first frame after the open and back to the opener on close.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CloseIcon } from '../../icons';
+import { BackIcon, CloseIcon } from '../../icons';
+import { t } from '../../i18n/ar';
 
 /** Live-mounted sheet registry: render order decides the layer level. */
 const liveSheets = new Set<symbol>();
 import { IconButton } from '../IconButton/index';
+import { Button } from '../Button/index';
 import type { SheetProps } from './Sheet.types';
 import './Sheet.css';
 
 export function Sheet({
   label,
   variant = 'detail',
+  size = 'auto',
   children,
   header,
   headerActions,
@@ -48,10 +58,13 @@ export function Sheet({
   ref,
   ...rest
 }: SheetProps) {
+  const full = size === 'full';
   const sheetRef = useRef<HTMLDivElement | null>(null);
+  const titleRef = useRef<HTMLHeadingElement | null>(null);
   const [dragY, setDragY] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [closing, setClosing] = useState(false);
+  const [barScrolled, setBarScrolled] = useState(false);
   const velocity = useRef(0);
   const lastY = useRef(0);
   const lastT = useRef(0);
@@ -71,6 +84,15 @@ export function Sheet({
     openerRef.current?.focus?.();
     onDismissRef.current();
   }, []);
+
+  // The fullscreen form sheet owns the whole screen (§3.5): the opener is
+  // the element focused BEFORE the sheet mounted (focus moves to the
+  // title right after), and requestDismiss must not overwrite it with the
+  // in-sheet active element the way the auto sheet records its own.
+  const fullOpener = useCallback(() => {
+    if (!full) return;
+    openerRef.current = (document.activeElement as HTMLElement | null) ?? null;
+  }, [full]);
 
   // 23.15: the stacking level from live render order — the second live
   // sheet takes sheet-2(60) over scrim-2(50); a third never mounts (the
@@ -103,7 +125,7 @@ export function Sheet({
    *  cancels instead (23.11 interruptible). */
   const requestDismiss = useCallback(() => {
     if (closing) return;
-    openerRef.current = (document.activeElement as HTMLElement | null) ?? null;
+    if (!full) openerRef.current = (document.activeElement as HTMLElement | null) ?? null;
     setClosing(true);
     // Next frame so the closing transition class is committed before the
     // target transform is written (a plain rAF; jsdom falls back to a
@@ -131,7 +153,7 @@ export function Sheet({
       };
       panel.addEventListener('transitionend', done);
     });
-  }, [closing, finishDismiss]);
+  }, [closing, finishDismiss, full]);
 
   const onPointerMove = (e: React.PointerEvent) => {
     if (!dragging) return;
@@ -194,10 +216,76 @@ export function Sheet({
     return () => window.removeEventListener('keydown', onKey);
   }, [requestDismiss]);
 
+  // 23.16 (the system's rule for top bars): the full header's hairline
+  // appears ONLY while the body's content scrolls under it — a passive
+  // listener on the sheet's own scrollable body (the GuestShell and
+  // NotificationCenter precedent).
+  useEffect(() => {
+    if (!full) return;
+    const body = sheetRef.current?.querySelector('.mds-sheet-body');
+    if (!body) return;
+    const onScroll = () => setBarScrolled((body as HTMLElement).scrollTop > 0);
+    body.addEventListener('scroll', onScroll, { passive: true });
+    return () => body.removeEventListener('scroll', onScroll);
+  }, [full]);
+
+  // §3.5-4: focus lands on the TITLE in the first frame after the open.
+  // The library's open is the mount itself — the panel carries no entrance
+  // transition (23.11's interruptible drag needs the panel at rest at 0),
+  // so the first frame IS the open's end (ح05). Reduced motion lands the
+  // same frame; jsdom falls back to the scheduling timeout.
+  useEffect(() => {
+    if (!full) return;
+    fullOpener();
+    const schedule: (cb: () => void) => number = typeof requestAnimationFrame === 'function'
+      ? (cb) => requestAnimationFrame(() => cb())
+      : (cb) => setTimeout(cb, 0) as unknown as number;
+    const cancel = typeof cancelAnimationFrame === 'function'
+      ? (id: number) => cancelAnimationFrame(id)
+      : (id: number) => clearTimeout(id as unknown as ReturnType<typeof setTimeout>);
+    const id = schedule(() => titleRef.current?.focus());
+    return () => cancel(id);
+    // The size axis never changes mid-mount in the manage flows; the
+    // effect is the open's own (a remount is a new open).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // §3.5 ق2: while the FULL sheet is the fixed overlay that owns the
+  // screen, everything outside it leaves the interaction and
+  // accessibility trees (inert) — the TabBar under the sheet included.
+  // Only the real fixed overlay does this: a re-hosted static
+  // presentation (the lab's specimen stage) shows the anatomy without
+  // taking the page hostage. The walk covers every sibling on the
+  // parent chain up to the document root — the sheet's own ancestors
+  // stay active, their other subtrees do not. Restored on unmount.
+  useEffect(() => {
+    if (!full) return;
+    const root = sheetRef.current;
+    if (!root || typeof window === 'undefined' || typeof document === 'undefined') return;
+    if (getComputedStyle(root).position !== 'fixed') return;
+    const inerted: HTMLElement[] = [];
+    let node: HTMLElement | null = root.parentElement;
+    while (node) {
+      for (const sibling of Array.from(node.parentElement?.children ?? [])) {
+        if (sibling === node) continue;
+        if (sibling instanceof HTMLElement && !sibling.contains(root)) {
+          sibling.setAttribute('inert', '');
+          inerted.push(sibling);
+        }
+      }
+      node = node.parentElement;
+    }
+    return () => {
+      for (const el of inerted) el.removeAttribute('inert');
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const classes = [
     'mds-sheet',
     variant === 'form' ? 'mds-sheet--form' : '',
     variant === 'full' ? 'mds-sheet--full' : '',
+    full ? 'mds-sheet--size-full' : '',
     level === 2 ? 'mds-sheet--stacked' : '',
     dragging ? 'mds-sheet--dragging' : '',
     closing ? 'mds-sheet--closing' : '',
@@ -231,33 +319,55 @@ export function Sheet({
         className="mds-sheet-panel"
         style={dragY ? { transform: `translateY(${dragY}px)` } : undefined}
       >
-        <div
-          className="mds-sheet-grab"
-          onPointerDown={(e) => {
-            dragOrigin.current = e.clientY - dragY;
-            onPointerDown(e);
-          }}
-          onPointerMove={onPointerMove}
-          onPointerUp={endDrag}
-          onPointerCancel={endDrag}
-        >
-          <span className="mds-sheet-handle" aria-hidden="true" />
-          <header className="mds-sheet-header">
-            {header !== undefined ? (
-              header
-            ) : (
-              <h2 className="mds-sheet-title mds-type-title-section">{label}</h2>
-            )}
+        {full ? (
+          /* §3.5: the context-bar header — «رجوع» FIRST (a text button
+             with the back icon; «رجوع» = close), then the truncated
+             label-strong title. No handle, no drag zone, no corner
+             close (ق3: the header's first button is «رجوع»). */
+          <header className={barScrolled ? 'mds-sheet-contextbar mds-sheet-contextbar--scrolled' : 'mds-sheet-contextbar'}>
+            <Button variant="text" className="mds-sheet-back" onPress={requestDismiss}>
+              <BackIcon />
+              {t('a.back')}
+            </Button>
+            <h2
+              ref={titleRef}
+              className="mds-sheet-title-full mds-type-label-strong"
+              tabIndex={-1}
+            >
+              {label}
+            </h2>
           </header>
-        </div>
-        <div className="mds-sheet-close">
-          <IconButton label={label} onPress={requestDismiss}>
-            <CloseIcon />
-          </IconButton>
-        </div>
-        {headerActions ? (
-          <div className="mds-sheet-actions">{headerActions}</div>
-        ) : null}
+        ) : (
+          <>
+            <div
+              className="mds-sheet-grab"
+              onPointerDown={(e) => {
+                dragOrigin.current = e.clientY - dragY;
+                onPointerDown(e);
+              }}
+              onPointerMove={onPointerMove}
+              onPointerUp={endDrag}
+              onPointerCancel={endDrag}
+            >
+              <span className="mds-sheet-handle" aria-hidden="true" />
+              <header className="mds-sheet-header">
+                {header !== undefined ? (
+                  header
+                ) : (
+                  <h2 className="mds-sheet-title mds-type-title-section">{label}</h2>
+                )}
+              </header>
+            </div>
+            <div className="mds-sheet-close">
+              <IconButton label={label} onPress={requestDismiss}>
+                <CloseIcon />
+              </IconButton>
+            </div>
+            {headerActions ? (
+              <div className="mds-sheet-actions">{headerActions}</div>
+            ) : null}
+          </>
+        )}
         <div className="mds-sheet-body">{children}</div>
       </div>
     </div>

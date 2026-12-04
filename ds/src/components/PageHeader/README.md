@@ -33,3 +33,8 @@ import { PageHeader, IconButton, BackIcon, t } from '@micro/ds';
   caption={isScrolled}
 />
 ```
+
+## مانج (§3.13)
+
+- **زر «عملية جديدة» في نهاية سطر العنوان:** استعمال للمكان الموجود في 1.7 ت1 وت3 — **لا خيار جديد**. `Button` ‏`variant="secondary"` ‏`size="sm"` ‏`mode="canvas"` (خلفية `surface` بحد، لأنه على `canvas`)، وأيقونة `plus` 20 في البداية، والتسمية `t("a.new_operation")`.
+- **(تطبيق):** يظهر في كل الأقسام **عدا** «مشروعي الآن» والمالية، ويفتح ورقة «عملية جديدة» (4.2 — تُركَّب بـ`QuickActions`، وتُكمَّل بعد الدمج).

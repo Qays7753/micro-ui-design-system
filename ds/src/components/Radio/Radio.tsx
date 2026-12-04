@@ -46,25 +46,36 @@ export function Radio({
         {items.map((item) => {
           const selected = item.value === value;
           return (
-            <label key={item.value} className="mds-control-row mds-radio-row">
-              <input
-                type="radio"
-                className="mds-radio-input mds-sr-input"
-                name={groupName}
-                checked={selected}
-                disabled={disabled || item.disabled}
-                onChange={() => onChange?.(item.value)}
-              />
-              <span className="mds-radio-circle" aria-hidden="true">
-                <span className="mds-radio-dot" />
-              </span>
-              <span className="mds-radio-text mds-control-text">
-                <span className="mds-radio-row-label mds-type-body">{item.label}</span>
-                {item.caption ? (
-                  <span className="mds-radio-caption mds-type-caption">{item.caption}</span>
-                ) : null}
-              </span>
-            </label>
+            <div key={item.value} className="mds-radio-item">
+              <label className="mds-control-row mds-radio-row">
+                <input
+                  type="radio"
+                  className="mds-radio-input mds-sr-input"
+                  name={groupName}
+                  checked={selected}
+                  disabled={disabled || item.disabled}
+                  onChange={() => onChange?.(item.value)}
+                />
+                <span className="mds-radio-circle" aria-hidden="true">
+                  <span className="mds-radio-dot" />
+                </span>
+                <span className="mds-radio-text mds-control-text">
+                  <span className="mds-radio-row-label mds-type-body">{item.label}</span>
+                  {item.caption ? (
+                    <span className="mds-radio-caption mds-type-caption">{item.caption}</span>
+                  ) : null}
+                </span>
+              </label>
+              {/* ن-خ24: the reveal is OUTSIDE the label element (a field
+                  inside a label would toggle the radio on its own press)
+                  and IN THE DOM ONLY while its item is the chosen one
+                  (criterion 1); its entrance IS the mount animation. */}
+              {selected && item.reveal !== undefined ? (
+                <div className="mds-radio-reveal">
+                  <div className="mds-radio-reveal-content">{item.reveal}</div>
+                </div>
+              ) : null}
+            </div>
           );
         })}
       </div>

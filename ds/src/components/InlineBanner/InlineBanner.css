@@ -56,3 +56,86 @@
   background-color: var(--mds-color-status-info-bg);
   color: var(--mds-color-status-info-fg);
 }
+
+/* ---- MANAGE §3.6 ---- */
+
+/* ن-خ21: the INLINE placement — a Surface in the page flow (the alert
+   cards of «مشروعي الآن»): never sticky (criterion 1: not position:
+   sticky), the Surface anatomy — surface background, hairline
+   surface-edge border, radius-lg, the surface's own phone padding — and
+   the tone carried by its icon (the surface itself stays white). */
+.mds-inline-banner--inline {
+  position: static;
+  z-index: auto;
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  padding: var(--mds-layout-surface-padding-phone);
+  color: var(--mds-color-text-primary);
+  box-shadow: none;
+}
+
+/* The inline card's text rides body (the pinned strip keeps its label
+   type — §3.6: «والنص body»). */
+.mds-inline-banner--inline .mds-inline-banner-text {
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  font-weight: var(--mds-type-body-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* §3.6: the tone's ICON carries the tone on the white surface. */
+.mds-inline-banner--inline svg {
+  color: var(--mds-color-status-neutral-fg);
+}
+
+.mds-inline-banner--inline.mds-inline-banner--info svg {
+  color: var(--mds-color-status-info-fg);
+}
+
+.mds-inline-banner--inline.mds-inline-banner--waiting svg {
+  color: var(--mds-color-status-waiting-fg);
+}
+
+.mds-inline-banner--inline.mds-inline-banner--offline svg {
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* The pinned strips keep their full tone pairs — only the inline card
+   whitens its surface. The manage tone keys (waiting, neutral) carry
+   their own pairs for the pinned register. */
+.mds-inline-banner--waiting {
+  background-color: var(--mds-color-status-waiting-bg);
+  color: var(--mds-color-status-waiting-fg);
+}
+
+.mds-inline-banner--neutral {
+  background-color: var(--mds-color-status-neutral-bg);
+  color: var(--mds-color-status-neutral-fg);
+}
+
+/* With actions (ن-خ22): the icon+text ride one row (top-aligned — the
+   body text may wrap to two lines), and the buttons sit under it from
+   the start a layout.row-gap below — in both placements. */
+.mds-inline-banner--actions {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-layout-row-gap);
+}
+
+.mds-inline-banner-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--mds-space-8);
+}
+
+.mds-inline-banner-row svg {
+  flex: 0 0 auto;
+}
+
+.mds-inline-banner-actions {
+  display: flex;
+  gap: var(--mds-space-8);
+}

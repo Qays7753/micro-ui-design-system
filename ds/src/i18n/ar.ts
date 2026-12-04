@@ -805,6 +805,19 @@ export const arBase = {
   'title.notificationCenter': { kind: 'title', text: 'مركز الإشعارات' },
   'lab.h.notificationCenter': { kind: 'title', text: 'ورقة الإشعارات' },
   'lab.notificationCenterHint': { kind: 'help', text: 'الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.' },
+  // MANAGE §3.7 (MA3.7) — the order-row badges' lab garden.
+  'lab.orderRows': { kind: 'badge', text: 'صفوف الطلبات' },
+  // MANAGE §3.6 (MA3.6) — the alert cards' lab garden: the reminder line's
+  // fixed words (the template r.prompt carries Money nodes inside, so the
+  // lab composes the prefix/suffix around them — the words themselves are
+  // r.prompt's own, verbatim).
+  'lab.alertCards': { kind: 'badge', text: 'بطاقات مانج' },
+  'r.prompt_prefix': { kind: 'sentence', text: 'رصيدك المسجَّل' },
+  'r.prompt_suffix': { kind: 'sentence', text: 'هل يطابق الموجود فعلاً؟' },
+  // MANAGE §3.5 (MA3.5) — the fullscreen form sheet's lab garden.
+  'lab.fullSheetOverlay': { kind: 'badge', text: 'بملء الشاشة' },
+  'lab.fullSheetAnatomy': { kind: 'badge', text: 'تشريح الرأس' },
+  'lab.fullSheetHint': { kind: 'help', text: '«رجوع» أول زر في الرأس، والشاشة كلها للورقة.' },
   // GuestShell (§1.24) — the lab garden.
   'lab.sheetNarrow': { kind: 'badge', text: 'ورقة ضيقة' },
   'title.guestShell': { kind: 'title', text: 'هيكل الزائر' },
@@ -829,6 +842,7 @@ export const arBase = {
   'monthGrid.modeSingle': { kind: 'badge', text: 'اختيار يوم' },
   'monthGrid.modeRange': { kind: 'badge', text: 'اختيار مدى' },
   'monthGrid.modeView': { kind: 'badge', text: 'عرض فقط' },
+  'state.monthTitle': { kind: 'badge', text: 'عنوان الشهر' },
   'lab.periodDayRow': { kind: 'badge', text: 'تنقّل يومي' },
   'lab.periodMonthOnlyRow': { kind: 'badge', text: 'شهر فقط' },
   'lab.h.money': { kind: 'title', text: 'شكل المبلغ ووحدته' },
@@ -901,6 +915,7 @@ export const arBase = {
   'state.withCount': { kind: 'badge', text: 'مع عدد' },
   'state.emptySection': { kind: 'badge', text: 'فارغ' },
   'title.tile': { kind: 'title', text: 'البلاطات' },
+  'title.manageCompose': { kind: 'title', text: 'تركيب مانج' },
   'state.grid4': { kind: 'badge', text: 'شبكة 2×2' },
   'title.hero': { kind: 'title', text: 'السطح البطل' },
   'title.actionBar': { kind: 'title', text: 'شريط الإجراءات' },
@@ -1070,6 +1085,8 @@ export const arBase = {
   'title.searchField': { kind: 'title', text: 'حقل البحث' },
   'lab.h.checkbox': { kind: 'title', text: 'بنود تُشَرّ مستقلة' },
   'state.errorRow': { kind: 'badge', text: 'حالة الخطأ' },
+  'state.fieldReveal': { kind: 'badge', text: 'كشف الحقل' },
+  'state.manageForm': { kind: 'badge', text: 'نموذج مانج' },
   'state.fractionFull': { kind: 'badge', text: 'خانات كاملة' },
   'title.checkbox': { kind: 'title', text: 'مربع الاختيار' },
 

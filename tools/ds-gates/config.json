@@ -244,7 +244,11 @@
     "unknown",
     "allowZero",
     "fractional",
-    "onSaveShown"
+    "onSaveShown",
+    "placement",
+    "actions",
+    "icon",
+    "reveal"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -454,13 +458,14 @@
     ]
   },
   "registry_exceptions": {
-    "_note": "unit 15 (lesson rule 76): catalog section ids whose kebab-case does not match the component folder name; text-override (3ج.1) demos the i18n override mechanism through Button specimens",
+    "_note": "unit 15 (lesson rule 76): catalog section ids whose kebab-case does not match the component folder name; text-override (3ج.1) demos the i18n override mechanism through Button specimens || manage-compose: MA5's manage composition page (PLAN-MANAGE §4.1-4.12) — a domain ASSEMBLY page like REPORT-B's compose sections, mapped to its primary component (the form Sheet)",
     "entity": "EntityMark",
     "hero": "HeroSurface",
     "badge": "StatusBadge",
     "money": "Money",
     "controls": "AmountVisibilityToggle",
-    "text-override": "Button"
+    "text-override": "Button",
+    "manage-compose": "Sheet"
   },
   "_unified_props_notes": {
     "text": "ActivityLog's event line field (BATCH2-SPECS §1.18: the actor + the action — an item data field like from/to/price)",
@@ -472,6 +477,10 @@
     "unknown": "Money's unknown-balance option (MANAGE §3.1 ن-خ15, ب2: «غير معروف حتى المطابقة» in place of the number)",
     "allowZero": "AmountField's zero-entry switch (MANAGE §3.2 ن-خ16: false (default) refuses a zero-only value like «−»; true accepts it)",
     "fractional": "QuantityStepper's fractional mode (MANAGE §3.3 ن-خ17: the value opens the AmountKeypad, buttons step by 1, min defaults to 1)",
+    "placement": "InlineBanner's placement option (MANAGE §3.6 ن-خ21: pinned (default) keeps the sticky strip; inline makes it a surface in the page flow — the manage alert cards)",
+    "actions": "InlineBanner's action buttons (MANAGE §3.6 ن-خ22: up to two under the text — the first secondary sm, the second always text)",
+    "icon": "StatusBadge's passed icon (MANAGE §3.7 ن-خ23: rides instead of the tone's own, accepted with the neutral tone too — «مجدول»'s neutral calendar)",
+    "reveal": "Radio's per-option reveal (MANAGE §3.8 ن-خ24: an element — AmountField under «جزء» — shown under the row while it is the chosen one, 36 in from the start)",
     "onSaveShown": "Button's saved-shown callback (MANAGE §3.4 ن-خ19: fires after motion.save-hold — the app closes the sheet then lands the element; no Toast after the save)"
   }
 }
