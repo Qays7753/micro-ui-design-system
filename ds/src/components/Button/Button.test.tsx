@@ -1,5 +1,6 @@
 import { act, cleanup, render, screen, fireEvent } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { StrictMode } from 'react';
 import { ar } from '../../i18n/ar';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -171,7 +172,7 @@ describe('Button MANAGE saveState (MANAGE-COMPONENTS-SPECS §3.4, PLAN-MANAGE MA
     vi.useRealTimers();
   });
 
-  it('criterion 2: onSaveShown at pending 300 + hold 200 = 500 ±16 from saved (ق2)', () => {
+  it('criterion 2: onSaveShown at check-draw 300 + hold 200 = 500 ±16 from saved (ق2 §6.1)', () => {
     vi.useFakeTimers();
     const onSaveShown = vi.fn();
     const { rerender } = render(
@@ -182,9 +183,11 @@ describe('Button MANAGE saveState (MANAGE-COMPONENTS-SPECS §3.4, PLAN-MANAGE MA
       <Button saveState="saved" onSaveShown={onSaveShown} onPress={() => {}}>احفظ الحركة</Button>,
     );
     expect(onSaveShown).not.toHaveBeenCalled();
-    // The hold is 200 from the saved landing (300 into the sending) —
-    // not yet at 200 − 16.
-    act(() => vi.advanceTimersByTime(184));
+    // §6.1's own order (DIAGNOSIS #11, resolved by the spec): the check
+    // draws COMPLETE first (300), then the hold carries the perception
+    // (200) — the shot lands at 500 from the saved ARRIVAL, so the sheet
+    // never leaves while the ✓ is still mid-draw. 500 − 16 not yet.
+    act(() => vi.advanceTimersByTime(484));
     expect(onSaveShown).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(32));
     expect(onSaveShown).toHaveBeenCalledTimes(1);
@@ -255,7 +258,7 @@ describe('Button saveState determinism (the third agent\'s timing request — DI
     expect(container.querySelector('.mds-button-label')?.textContent).toBe(LABEL);
   });
 
-  it('a very late saved (the spinner long showing) swaps to the check; onSaveShown stays 200 from the LANDING', () => {
+  it('a very late saved (the spinner long showing) swaps to the check; onSaveShown stays 500 from the LANDING', () => {
     vi.useFakeTimers();
     const onSaveShown = vi.fn();
     const { container, rerender } = render(
@@ -268,12 +271,57 @@ describe('Button saveState determinism (the third agent\'s timing request — DI
     rerender(<Button saveState="saved" onSaveShown={onSaveShown} onPress={() => {}}>{LABEL}</Button>);
     expect(container.querySelector('.mds-button-spinner')).toBeNull();
     expect(container.querySelector('.mds-button-check')).not.toBeNull();
-    // …and the hold is 200 from THIS landing (not from the sending start).
+    // …and the shot is 500 from THIS landing (not from the sending start) —
+    // the draw completes first, then the hold carries it (§6.1).
     expect(onSaveShown).not.toHaveBeenCalled();
-    act(() => vi.advanceTimersByTime(184));
+    act(() => vi.advanceTimersByTime(484));
     expect(onSaveShown).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(32));
     expect(onSaveShown).toHaveBeenCalledTimes(1);
+  });
+
+  it('DIAGNOSIS #12: the show shot survives the button\'s unmount — a screen that rebuilds its content in response to the save does not orphan the sheet\'s close commitment', () => {
+    vi.useFakeTimers();
+    const onSaveShown = vi.fn();
+    const { unmount } = render(
+      <Button saveState="saved" onSaveShown={onSaveShown} onPress={() => {}}>{LABEL}</Button>,
+    );
+    // The save landed, the sheet rebuilt its content and DETACHED the
+    // button mid-hold (the sim's draft-sheet story: the old effect's
+    // unmount cleanup used to cancel the shot — the close never fired).
+    unmount();
+    act(() => vi.advanceTimersByTime(484));
+    expect(onSaveShown).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(32));
+    expect(onSaveShown).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
+
+  it('DIAGNOSIS #7: a FAILED save superseding the gesture cancels the pending shot — onSaveShown never announces a failed save', () => {
+    vi.useFakeTimers();
+    const onSaveShown = vi.fn();
+    const { rerender } = render(
+      <Button saveState="saved" onSaveShown={onSaveShown} onPress={() => {}}>{LABEL}</Button>,
+    );
+    act(() => vi.advanceTimersByTime(200));
+    // the gesture is superseded by a failure before the draw completes…
+    rerender(<Button saveState="failed" onPress={() => {}}>{LABEL}</Button>);
+    act(() => vi.advanceTimersByTime(5000));
+    expect(onSaveShown).not.toHaveBeenCalled();
+    vi.useRealTimers();
+  });
+
+  it('a StrictMode double effect never double-fires the shot (one shot per landed gesture)', () => {
+    vi.useFakeTimers();
+    const onSaveShown = vi.fn();
+    render(
+      <StrictMode>
+        <Button saveState="saved" onSaveShown={onSaveShown} onPress={() => {}}>{LABEL}</Button>
+      </StrictMode>,
+    );
+    act(() => vi.advanceTimersByTime(2000));
+    expect(onSaveShown).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
   });
 
   it('the exact boundary is deterministic: saved landing at the delay\'s own tick never leaves a spinner', () => {

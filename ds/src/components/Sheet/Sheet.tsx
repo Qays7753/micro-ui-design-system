@@ -25,13 +25,26 @@
  * - Layers: layer.sheet(40) over layer.scrim(30); `stacked` renders at
  *   layer.sheet-2(60) over layer.scrim-2(50). Max two stacked (23.15) —
  *   enforced by the app's own flow; the component provides the levels.
+ *   A single Escape answers the TOP sheet alone (REPORT-B's recorded
+ *   defect: the window listener used to close every mounted sheet at
+ *   once — 23.15's stacked order now decides who answers).
  * - size="full" (MANAGE §3.5, ن-خ20): the fullscreen form sheet — 100% of
  *   the window, the safe area above its context-bar header whose first
  *   button is «رجوع» then the truncated label-strong title, no handle and
  *   no drag-to-close, surface background with fields directly on it (ت7),
- *   the direct-child ActionBar reserved at the bottom, everything outside
- *   inert while the fixed overlay owns the screen, focus on the title in
- *   the first frame after the open and back to the opener on close.
+ *   the ActionBar reserved at the bottom (any descendant of the body —
+ *   the direct-child-only reservation was DIAGNOSIS-PHONE #1's defect:
+ *   any wrapper around the content silently dropped the reservation),
+ *   everything outside inert while the fixed overlay owns the screen,
+ *   focus on the title in the first frame after the open and back to
+ *   the opener on close.
+ * - Programmatic close + completion signal (DIAGNOSIS-PHONE #4): the
+ *   node's `close()` plays the same exit motion a pointer close plays,
+ *   and `onClosed` fires the moment the exit has completed (fallback
+ *   timer included — a sheet never orphans, #21's reduce-motion hang
+ *   closed with the any-property settle). The scrim closes on the
+ *   finger's own pointer pair (#1's ghost click: a touch that opened
+ *   the sheet can never close it).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BackIcon, CloseIcon } from '../../icons';
@@ -41,7 +54,7 @@ import { t } from '../../i18n/ar';
 const liveSheets = new Set<symbol>();
 import { IconButton } from '../IconButton/index';
 import { Button } from '../Button/index';
-import type { SheetProps } from './Sheet.types';
+import type { SheetHandle, SheetProps } from './Sheet.types';
 import './Sheet.css';
 
 export function Sheet({
@@ -52,6 +65,7 @@ export function Sheet({
   header,
   headerActions,
   onDismiss,
+  onClosed,
   className,
   id,
   style,
@@ -77,12 +91,22 @@ export function Sheet({
   useEffect(() => {
     onDismissRef.current = onDismiss;
   }, [onDismiss]);
+  // The latest onClosed (the exit-motion-complete signal), read through
+  // a ref by the long-lived settle callback that must never hold a stale
+  // closure.
+  const onClosedRef = useRef(onClosed);
+  useEffect(() => {
+    onClosedRef.current = onClosed;
+  }, [onClosed]);
 
-  /** Finishes the close: return focus to the opener (23.17), then hand
-   *  the removal to the app. */
+  /** Finishes the close: return focus to the opener (23.17), hand the
+   *  removal to the app, then signal the motion's completion (onClosed —
+   *  DIAGNOSIS #4: consumers key their follow-up on the gone-from-screen
+   *  moment instead of re-inventing transitionend listeners). */
   const finishDismiss = useCallback(() => {
     openerRef.current?.focus?.();
     onDismissRef.current();
+    onClosedRef.current?.();
   }, []);
 
   // The fullscreen form sheet owns the whole screen (§3.5): the opener is
@@ -122,7 +146,8 @@ export function Sheet({
   /** The dismiss entry point for every close path (و-2 item 30): start
    *  the exit motion, then onDismiss — the app unmounts afterwards. A
    *  second request while closing is a no-op; the grab-zone pointerdown
-   *  cancels instead (23.11 interruptible). */
+   *  cancels instead (23.11 interruptible). The programmatic close()
+   *  rides the same path. */
   const requestDismiss = useCallback(() => {
     if (closing) return;
     if (!full) openerRef.current = (document.activeElement as HTMLElement | null) ?? null;
@@ -146,14 +171,43 @@ export function Sheet({
         finishDismiss();
         return;
       }
-      const done = (e: TransitionEvent) => {
-        if (e.propertyName !== 'transform') return;
-        panel.removeEventListener('transitionend', done);
+      // DIAGNOSIS-PHONE #21 (the reduced-motion orphan): the exit may be
+      // opacity-only while a transition still runs — waiting for
+      // transitionend on 'transform' ALONE hangs the sheet closed-
+      // forever. The close settles on ANY property's transitionend on the
+      // PANEL itself (inner bubbling ignored), and a parsed-duration
+      // fallback timer guarantees the settle even when events are
+      // swallowed (hidden tab, engine quirks) — a sheet never orphans.
+      const list = String(duration).split(',');
+      let ms = 0;
+      for (const part of list) {
+        const v = parseFloat(part);
+        if (!Number.isNaN(v)) ms = Math.max(ms, part.includes('ms') ? v : v * 1000);
+      }
+      let settled = false;
+      const settle = () => {
+        if (settled) return;
+        settled = true;
+        panel.removeEventListener('transitionend', onEnd);
+        clearTimeout(fallback);
         finishDismiss();
       };
-      panel.addEventListener('transitionend', done);
+      const onEnd = (e: TransitionEvent) => {
+        if (e.target !== panel) return;
+        settle();
+      };
+      const fallback = setTimeout(settle, Math.ceil(ms * 1.25) + 40);
+      panel.addEventListener('transitionend', onEnd);
     });
   }, [closing, finishDismiss, full]);
+
+  // The always-current requestDismiss for the node-mounted close()
+  // handle (defined AFTER requestDismiss itself — the ref write lives in
+  // an effect, never during render).
+  const requestDismissRef = useRef<() => void>(() => {});
+  useEffect(() => {
+    requestDismissRef.current = requestDismiss;
+  }, [requestDismiss]);
 
   const onPointerMove = (e: React.PointerEvent) => {
     if (!dragging) return;
@@ -210,11 +264,23 @@ export function Sheet({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') requestDismiss();
+      if (e.key !== 'Escape') return;
+      // REPORT-B (the Sheet Escape defect): a window-level keydown was
+      // heard by EVERY mounted Sheet — one Escape closed them all at
+      // once. 23.15's own order: the TOP sheet alone answers — the
+      // last-mounted live sheet (Set order is mount order), the sheet
+      // under it stays put. The lab's specimen stages are permanently-
+      // open presentation frames; the app's real overlays are what the
+      // registry holds, and the gate's stage freeze keeps its specimens
+      // out of the answer anyway.
+      let top: symbol | null = null;
+      for (const s of liveSheets) top = s;
+      if (top !== token) return;
+      requestDismiss();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [requestDismiss]);
+  }, [requestDismiss, token]);
 
   // 23.16 (the system's rule for top bars): the full header's hairline
   // appears ONLY while the body's content scrolls under it — a passive
@@ -281,6 +347,26 @@ export function Sheet({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The scrim closes on the FINGER'S OWN EVENT (DIAGNOSIS-PHONE's sheet
+  // workaround #1 — the final-round item أ): a real tap on the backdrop
+  // pairs pointerdown/up on the scrim itself. The GHOST click — the
+  // synthesized trailing click of the very tap that OPENED the sheet (its
+  // pointerdown happened on the opener, before this sheet mounted) —
+  // arrives with no scrim pointer pair of its own and is ignored: a touch
+  // that opens a sheet can never close it. The plain click path survives
+  // only for environments that never deliver pointer events at all
+  // (jsdom) — detected by a live document-capture witness, not by feature
+  // sniffing (a constructor may exist while nobody dispatches).
+  const scrimPointer = useRef<number | null>(null);
+  const pointerEventsLive = useRef(false);
+  useEffect(() => {
+    const mark = () => {
+      pointerEventsLive.current = true;
+    };
+    document.addEventListener('pointerdown', mark, true);
+    return () => document.removeEventListener('pointerdown', mark, true);
+  }, []);
+
   const classes = [
     'mds-sheet',
     variant === 'form' ? 'mds-sheet--form' : '',
@@ -298,8 +384,16 @@ export function Sheet({
     <div
       ref={(node) => {
         sheetRef.current = node;
-        if (typeof ref === 'function') ref(node);
-        else if (ref) (ref as { current: HTMLDivElement | null }).current = node;
+        // The imperative handle (DIAGNOSIS-PHONE #4): close() rides the
+        // node — the programmatic close plays the SAME exit motion a
+        // pointer close does (onDismiss then onClosed). Attached once per
+        // node; reads the always-current requestDismiss through its ref.
+        if (node) (node as SheetHandle).close = () => requestDismissRef.current();
+        // The node (handle attached) satisfies both ref flavors — the
+        // plain DOM ref of forwarding hosts and the SheetHandle ref of
+        // hosts that call close().
+        if (typeof ref === 'function') ref(node as SheetHandle);
+        else if (ref) (ref as { current: HTMLDivElement | SheetHandle | null }).current = node;
       }}
       id={id}
       style={style}
@@ -312,8 +406,27 @@ export function Sheet({
     >
       <div
         className="mds-sheet-scrim"
-        onClick={() => requestDismiss()}
         aria-hidden="true"
+        onPointerDown={(e) => {
+          scrimPointer.current = e.pointerId;
+        }}
+        onPointerUp={(e) => {
+          if (scrimPointer.current !== e.pointerId) return;
+          scrimPointer.current = null;
+          requestDismiss();
+        }}
+        onPointerCancel={() => {
+          scrimPointer.current = null;
+        }}
+        onClick={() => {
+          // The ghost-click guard: real taps closed above on their own
+          // pointer pair (the click that trails them is a no-op); a click
+          // with no scrim pointer pair (the tap-that-opened-it ghost) is
+          // ignored outright — the click path survives only in
+          // pointer-less environments (the live witness never fired).
+          if (pointerEventsLive.current) return;
+          requestDismiss();
+        }}
       />
       <div
         className="mds-sheet-panel"

@@ -112,6 +112,7 @@
     "onLongPress",
     "onChange",
     "onDismiss",
+    "onClosed",
     "onRetry",
     "className",
     "children",
@@ -503,6 +504,7 @@
     "actions": "InlineBanner's action buttons (MANAGE §3.6 ن-خ22: up to two under the text — the first secondary sm, the second always text)",
     "icon": "StatusBadge's passed icon (MANAGE §3.7 ن-خ23: rides instead of the tone's own, accepted with the neutral tone too — «مجدول»'s neutral calendar)",
     "reveal": "Radio's per-option reveal (MANAGE §3.8 ن-خ24: an element — AmountField under «جزء» — shown under the row while it is the chosen one, 36 in from the start)",
-    "onSaveShown": "Button's saved-shown callback (MANAGE §3.4 ن-خ19: fires after motion.save-hold — the app closes the sheet then lands the element; no Toast after the save)"
+    "onSaveShown": "Button's saved-shown callback (MANAGE §3.4 ن-خ19: fires after motion.save-hold — the app closes the sheet then lands the element; no Toast after the save)",
+    "onClosed": "Sheet's exit-motion-complete signal (DIAGNOSIS-PHONE #4 / ح40: fires right after onDismiss once the exit has settled — any-property transitionend or the fallback timer; the programmatic close() rides the node's ref)"
   }
 }

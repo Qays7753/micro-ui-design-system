@@ -610,6 +610,10 @@ export function App() {
   // (here, the lab) removes the sheet — remounted fresh at once so the
   // sample stays for review and the press scan (23.2) keeps hitting it.
   const [sheetSampleKey, setSheetSampleKey] = useState(0);
+  // The wrapped-bar sheet specimen (DIAGNOSIS-PHONE #1's evidence): the
+  // sim's composition — content AND bar inside one wrapper. Remounts on
+  // its own dismiss like the default specimen above it.
+  const [wrappedSheetKey, setWrappedSheetKey] = useState(0);
   // The Toast garden's «تراجع» replays the sample so the press always has a
   // visible effect (the enter motion) — the exit+remount loop of 23.12.
   const [toastUndoKey, setToastUndoKey] = useState(0);
@@ -1753,13 +1757,44 @@ export function App() {
                     interactive form of the same row is the default
                     specimen right above. */}
                 <Surface label={t('nav.today')}>
+                  {/* label + value only: the stage is 240px — BELOW the
+                      design's own 320 floor on purpose (the Surface cap is
+                      the proof) — a caption there would wrap to a letter
+                      stack that reads as a defect while proving nothing
+                      extra (m25's Surface geometry is the specimen's
+                      subject, the row is passive). */}
                   <ObjectRow
-                    label={t('row.sampleTitle')}
-                    caption={t('row.sampleCaption')}
+                    label={t('nav.today')}
                     value="980"
-                    trailing={t('row.sampleTime')}
                   />
                 </Surface>
+              </Sheet>
+            </div>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">ورقة بشريط ملفوف — عقد أي سلف</span>
+            {/* DIAGNOSIS-PHONE #1's evidence specimen (the sim's own
+                composition): ALL the body's content — the ActionBar
+                included — sits inside ONE wrapper. The old
+                direct-child-only reservation dropped silently here (the
+                sim's .sim-sheet__body story: the last text rode under the
+                bar by 37px); the any-descendant rule reserves under the
+                wrapper — the verify script measures the body's reserved
+                padding and the last row against the bar's top on both
+                engines (content sized to rest clear of the bar: m21 reads
+                at-rest geometry, and a longer scrollable body would park
+                its tail behind the stage bar by design — the scrolled
+                clearance rides the reservation itself). The bar presents
+                its real pin INSIDE the frame like the --full stage. */}
+            <div className="lab-sheet-stage lab-sheet-stage--wrapped" data-ds-check="sheet-wrapped-bar">
+              <Sheet key={wrappedSheetKey} label={t('sheet.sampleTitle')} onDismiss={() => setWrappedSheetKey(k => k + 1)}>
+                <div className="lab-sheet-wrapped-body">
+                  <Surface label={t('nav.today')}>
+                    <ObjectRow label={t('row.sampleTitle')} caption={t('row.sampleCaption')} value="980" trailing={t('row.sampleTime')} />
+                    <ObjectRow label={t('row.sampleTitle')} caption={t('row.sampleCaption')} value="1,245.750" trailing={t('row.sampleTime')} />
+                  </Surface>
+                  <ActionBar label={t('a.save')} onPress={() => setToastText(t('toast.movementSaved'))} leading />
+                </div>
               </Sheet>
             </div>
           </div>
@@ -3365,6 +3400,26 @@ export function App() {
                 label={t('row.sampleTitle')}
                 caption="توريد مواد ومعدات للمطبخ الرئيسي · طلب 1178 · 9:40 ص"
                 trailing={t('row.sampleTime')}
+                onPress={() => setObjectOpen(true)}
+              />
+            </Surface>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">أطول سطر نهاية — عيّنة 200%</span>
+            <Surface>
+              {/* DIAGNOSIS-PHONE #2's library decision (the #13 precedent
+                  extended to the end column's secondary line): a LONG
+                  trailing secondary text WRAPS under width pressure (320 /
+                  200% font) instead of pushing the row past the viewport —
+                  nothing gains an ellipsis (23.4 item 5 preserved), and the
+                  money VALUE above keeps its nowrap discipline. The verify
+                  script proves zero row overflow on this specimen at 200%
+                  on both engines. */}
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                value={<Money value="1,245.750" />}
+                trailing="قبل التسوية بمصروف النقل المشترك · آخر تحديث 9:40 ص"
                 onPress={() => setObjectOpen(true)}
               />
             </Surface>

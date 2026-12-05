@@ -57,14 +57,34 @@ export interface SheetProps extends HTMLAttributes<HTMLDivElement> {
    *  ActivityLog, and ONE ActionBar at the bottom (23.24 Sheet row). */
   children?: ReactNode;
   /** Fires when the sheet asks to close: scrim press, close button, drag
-   *  past threshold, Escape. Mount the sheet to open it; unmount to
-   *  close (23.18 has no `open` prop — the caller owns mounting). */
+   *  past threshold, Escape, or the imperative `close()` on the ref.
+   *  Mount the sheet to open it; unmount to close (23.18 has no `open`
+   *  prop — the caller owns mounting). */
   onDismiss: () => void;
+  /** Fires when the sheet's exit motion has COMPLETED — right after
+   *  onDismiss, at the same commit (reduced motion included, and even
+   *  when a transition event is swallowed: the fallback timer settles
+   * it). DIAGNOSIS-PHONE's sheet workaround #4 (the sim's motion
+   * bridge deleted): consumers that need the sheet gone-from-screen
+   * before their own follow-up (§3.4's «وصل هنا» ordering, the save's
+   * landed effect) key on this instead of re-inventing transitionend
+   * listeners. Purely additive: nothing fires it when it is absent. */
+  onClosed?: () => void;
 
-  /** React 19 ref-as-prop on the root element. */
-  ref?: Ref<HTMLDivElement>;
+  /** React 19 ref-as-prop on the root element. The node also carries the
+   *  imperative handle: `close()` starts the SAME exit motion a pointer
+   *  close plays (the programmatic close — DIAGNOSIS-PHONE #4). Hosts
+   *  that forward a plain root `Ref<HTMLDivElement>` (NotificationCenter,
+   *  ObjectSheet) keep compiling unchanged; a host that wants the handle
+   *  types its own ref `Ref<SheetHandle>`. */
+  ref?: Ref<HTMLDivElement> | Ref<SheetHandle>;
   /** Standard pass-throughs. */
   className?: string;
   id?: string;
   style?: React.CSSProperties;
 }
+
+/** The sheet root node as the app receives it on the ref: a plain
+ *  HTMLDivElement plus the imperative `close()` (starts the exit motion;
+ *  onDismiss then onClosed fire as every close path). */
+export type SheetHandle = HTMLDivElement & { close: () => void };
