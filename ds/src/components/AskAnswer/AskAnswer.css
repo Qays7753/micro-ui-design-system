@@ -1,0 +1,46 @@
+/*
+ * AskAnswer.css — BATCH2-SPECS §7.4. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* ق1: NO background, NO border — the conversation's full width. */
+.mds-ask-answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-gap);
+  color: var(--mds-color-text-primary);
+  background-color: transparent;
+  border: none;
+}
+
+/* The first line: the symbol 16 → 8 → the text's start. */
+.mds-ask-answer-first {
+  display: flex;
+  align-items: flex-start;
+  margin-block-end: calc(-1 * var(--mds-space-8));
+  block-size: var(--mds-size-ask-symbol-inline);
+}
+
+.mds-ask-answer-symbol {
+  display: inline-flex;
+  color: var(--mds-color-text-primary);
+}
+
+/* The body: paragraphs 12 apart (§7.4 item 2) — children space
+   themselves; Money stays LTR-isolated on its own. */
+.mds-ask-answer-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+  color: var(--mds-color-text-primary);
+  min-inline-size: 0;
+}
+
+.mds-ask-answer-body > p {
+  margin: 0;
+}
+
+/* The retry row itself is the shared .mds-error-row (ds/src/error-row.css). */
+.mds-ask-answer-error-text {
+  color: var(--mds-color-status-problem-fg);
+}

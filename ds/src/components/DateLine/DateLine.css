@@ -1,0 +1,80 @@
+/* DateLine — MANAGE-COMPONENTS-SPECS §2.4.
+   The collapsed row rides row-plain; the grid folds directly under the
+   row at the sheet's full width. */
+
+.mds-date-line-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  width: 100%;
+  min-height: var(--mds-size-row-plain);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  background: none;
+  border: none;
+  text-align: start;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-date-line-row:active,
+.mds-date-line-row[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-date-line-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-date-line-text {
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.mds-date-line-chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--mds-color-text-secondary);
+  transform: rotate(0deg);
+  /* ح39's dedicated tokens land with the motion addendum; the rotate
+     rides the press duration until then (recorded in REPORT-B). */
+  transition: transform var(--mds-motion-press-in-ms) var(--mds-motion-press-in-ease);
+}
+
+.mds-date-line-chevron--open {
+  transform: rotate(180deg);
+}
+
+/* BRIEF 23.14 (reduced motion): the 80ms press rotate never survives
+   prefers-reduced-motion — ds-motion allows only 0 or the fade token. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-date-line-chevron {
+    transition: none;
+  }
+}
+
+.mds-date-line-row--disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-date-line-row--disabled .mds-date-line-icon,
+.mds-date-line-row--disabled .mds-date-line-chevron {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-date-line-grid {
+  margin-block-start: 0;
+}
+
+/* The error line: under the row (field-to-help), the bold caption in
+   status-problem-fg (C-08) — the shared mds-field-error-row +
+   mds-type-caption-strong (base.css) own the pattern. */
+
+/* The native :disabled half — the attribute may arrive without the class. */
+.mds-date-line-row:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+}

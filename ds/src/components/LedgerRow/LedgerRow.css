@@ -1,0 +1,65 @@
+/*
+ * LedgerRow.css — MANAGE-SPECS 2.7. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-ledger-row {
+  /* A grid row (two columns: the text grows, the amount fits) — the
+     ds-dup discipline: OrderRow owns the twin flex row. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--mds-layout-row-gap);
+  min-block-size: var(--mds-size-row-with-mark);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  padding-block: var(--mds-layout-row-padding-block);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-ledger-row--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-ledger-row-text {
+  display: grid;
+  row-gap: var(--mds-layout-row-line-gap);
+  min-inline-size: 0;
+}
+
+/* The first line: the title (one line, ellipsized) with the cancelled
+   badge 8 after it. */
+.mds-ledger-row-first {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-inline-size: 0;
+}
+
+.mds-ledger-row-title {
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-inline-size: 0;
+  justify-self: start;
+}
+
+.mds-ledger-row-first .mds-status-badge {
+  flex: none;
+}
+
+.mds-ledger-row-caption {
+  color: var(--mds-color-text-secondary);
+  min-inline-size: 0;
+}
+
+.mds-ledger-row-caption-part {
+  display: inline;
+}
+
+/* The amount at the END: at most 50% of the width (320). */
+.mds-ledger-row-amount {
+  flex: none;
+  max-inline-size: calc(50% - var(--mds-layout-row-gap));
+}

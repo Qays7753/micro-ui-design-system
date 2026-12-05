@@ -52,13 +52,28 @@ SIG_JS = """
   const vis = (el) => el && el.getClientRects().length > 0;
   const toastEls = Array.from(document.querySelectorAll('.mds-toast'))
     .filter(el => el.closest('.lab-toast-stage') === null && vis(el));
+  // textFp: a 31-bit rolling hash of the main text. textLen alone is
+  // BLIND to equal-length changes (a counter «(1)»→«(3)», a digit swap,
+  // a same-length label flip) — the gallery's «صورة 1 من 4 (0)» presses
+  // fired, moved the counter, and still read inert because the length
+  // never moved. The fingerprint catches ANY character change; a pure
+  // length-only reader would keep missing it.
+  let textFp = 0;
+  const main = document.querySelector('.lab-main, .lab-compose');
+  if (main) {
+    const txt = main.textContent || '';
+    for (let k = 0; k < txt.length; k++) {
+      textFp = (textFp * 31 + txt.charCodeAt(k)) | 0;
+    }
+  }
   const page = {
     sheets: Array.from(document.querySelectorAll('.mds-sheet, [class*="mds-confirm"]'))
       .filter(el => el.closest('.lab-sheet-stage') === null && vis(el)).length,
     toasts: toastEls.length,
     toastText: (toastEls[0]?.textContent || '').slice(0, 40),
     hash: location.hash,
-    textLen: (document.querySelector('.lab-main, .lab-compose')?.textContent || '').length,
+    textLen: (main?.textContent || '').length,
+    textFp,
   };
   return page;
 }
@@ -88,7 +103,13 @@ COLLECT_JS = """
 (sel) => Array.from(document.querySelectorAll(sel)).map((el, i) => {
   const style = getComputedStyle(el);
   const disabled = el.disabled === true || el.getAttribute('aria-disabled') === 'true';
-  const exempt = el.closest('[data-ds-exempt="view-toggle"]') !== null;
+  // Navigation links (tel:/mailto:/https:) hand the press to an external
+  // handler the page cannot observe — their inertness in-page is BY
+  // DESIGN, the same principle as the on-key group. Hash links (#…) stay
+  // in scope: their press changes the page.
+  const href = el.getAttribute && el.getAttribute('href');
+  const navLink = el.tagName === 'A' && href && /^[a-z][a-z0-9+.-]*:/i.test(href);
+  const exempt = el.closest('[data-ds-exempt="view-toggle"]') !== null || navLink;
   // Already-active elements: pressing them is a no-op BY DESIGN (the
   // selected segment, the checked switch, the current tab, the lab's own
   // on-key) — their group is proven by the non-active siblings.
@@ -153,7 +174,7 @@ async () => {
 """
 
 SIG_KEYS = ["cls", "checked", "expanded", "selected", "current", "label", "value"]
-PAGE_KEYS = ["sheets", "toasts", "toastText", "hash", "textLen"]
+PAGE_KEYS = ["sheets", "toasts", "toastText", "hash", "textLen", "textFp"]
 
 
 def wait_toast_gone(page, max_ms=4200):

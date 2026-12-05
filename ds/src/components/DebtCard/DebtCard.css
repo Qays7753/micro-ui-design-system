@@ -1,0 +1,65 @@
+/*
+ * DebtCard.css — BATCH2-SPECS §2.4. Every value is a token reference; no
+ * raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* Card chrome: the shared mds-card-shell (ObjectCard.css). */
+.mds-debt-card:disabled {
+  cursor: default;
+  /* 23.2: the disabled card reads the disabled word color on its shell
+     and border — the inner texts inherit (the children set no own
+     color; the shared card-shell texts follow the shell). */
+  color: var(--mds-color-disabled-fg);
+  border-color: var(--mds-color-disabled-fg);
+}
+
+/* First row: mark 44 → 12 → the text column; the remaining amount anchors
+   to the row's end (baseline with the name). At 200%/320 the amount wraps
+   UNDER the name when it does not fit (§2.4 item 6) — flex-wrap. */
+.mds-debt-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-space-12);
+  row-gap: var(--mds-space-8);
+}
+
+.mds-debt-card-head .mds-entity-mark {
+  flex-shrink: 0;
+}
+
+.mds-debt-card-id {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+  flex: 1;
+  min-width: 0;
+  align-items: flex-start;
+}
+
+.mds-debt-card-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--mds-layout-row-line-gap);
+}
+
+/* Progress and the action follow at 12 gaps. */
+.mds-debt-card-progress {
+  margin-top: var(--mds-space-12);
+}
+
+.mds-debt-card-action {
+  margin-top: var(--mds-space-12);
+  align-self: flex-start;
+  /* The sm Button's 48px touch zone (23.3): the slot reserves it so the
+     44-visual button never shrinks the target below the minimum. */
+  min-height: var(--mds-size-touch-min);
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-debt-card {
+    transition: none;
+  }
+}

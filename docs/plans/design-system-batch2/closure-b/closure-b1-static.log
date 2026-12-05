@@ -1,0 +1,31 @@
+=== tools/light-static-check.py
+PASS no high-signal credential added in diff
+1349/1349 PASS
+=== tools/link-check.py
+link-check: 428 files, 0 with broken links
+=== tools/hardcoded-text-check.py
+hardcoded-text: 33 ملف JS مفحوص، 4853 سلسلة نصية، 13 عائلة (استيراد labels)، 445 مفتاح L()، 125 صادر ESM مقابل الأنواع
+hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة
+=== lint
+lint: 0 أخطاء
+=== ds-raw-values
+total: 1 ok, 0 failed
+=== ds-banned
+total: 5 ok, 0 failed
+=== ds-structure
+total: 2 ok, 0 failed
+=== ds-props
+total: 2 ok, 0 failed
+=== ds-imports
+total: 4 ok, 0 failed
+=== ds-dup
+total: 0 ok, 2 failed
+=== ds-copy
+total: 3 ok, 0 failed
+=== ds-browsers
+total: 3 ok, 0 failed
+=== ds-consumer
+total: 6 ok, 0 failed
+=== ds-lowend
+total: 3 ok, 0 failed
+labels-doc-build.py: error: unrecognized arguments: --out /tmp/micro-closure-b/labels-doc

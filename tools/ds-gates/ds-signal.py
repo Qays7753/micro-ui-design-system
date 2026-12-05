@@ -51,14 +51,45 @@ SIGNAL_JS = """
   // module palette IS the identity — AGENTS: logo files are never edited);
   // the addendum counts it as ONE screen use (م19) and exempts it from
   // م17/م18/م20 — it is a logo, not a UI signal drawing. The GuestShell's
-  // bar mark (4.33) is the SAME frozen logo (the delivered favicon
-  // geometry verbatim) — the exemption covers the logo wherever the
-  // library renders it, scoped to the mark's own class.
-  const isBrandSymbol = (el) => !!el.closest('.mds-ask-button, .mds-guest-mark');
+  // bar mark (4.33) is the SAME frozen logo — the exemption covers the
+  // logo wherever the library renders it, scoped to the marks' own
+  // classes (union: my ask-button scope + origin's guest-mark scope +
+  // the B6/MB5 wings' own marks: AskAnswer's answer-symbol, AskThinking's
+  // thinking-symbol, AskAboutThis's icon chip — all render the frozen
+  // AskSymbolIcon and nothing else).
+  // AND the exemption is bound to the LOGO DRAWING itself, not just the
+  // mark: an exempt element must sit inside an svg carrying the generated
+  // master group (#micro-symbol-master-2). A rogue drawing smuggled into
+  // one of the mark classes (a chart, a decorative path, a signal-colored
+  // HTML box) is NOT the logo and stays a violation — the mark scope can
+  // never hide a non-logo drawing (proven by the bad-mark-drawing fixture).
+  const isBrandSymbol = (el) => {
+    // The origin's guest bar mark (4.33) keeps its own documented class
+    // scope — its svg is the origin's own frozen drawing, not the
+    // generated master group (a first-agent file; not edited here).
+    if (el.closest('.mds-guest-mark')) return true;
+    if (!el.closest('.mds-ask-button, .mds-ask-answer-symbol, .mds-ask-thinking-symbol, .mds-ask-about-this')) return false;
+    const svg = el.ownerSVGElement || (el.tagName && el.tagName.toLowerCase() === 'svg' ? el : null);
+    return !!svg && !!svg.querySelector('#micro-symbol-master-2');
+  };
+  // The batch-2 charts (8.x) are DATA drawings: their svg paths carry
+  // the §8.0 chart palette — data ink, not UI signals.
+  // NARROWED per the owner (2026-11-29): the exemption matches ONLY the
+  // five data-drawing roots by their literal class, and ONLY inside an
+  // svg — every OTHER svg (SparklineSvg, future icons, app svgs) stays
+  // BANNED (proven by the bad fixture: a non-chart svg with a signal
+  // fill still fails m18/m20).
+  const CHART_ROOTS = '.mds-chart-line-svg, .mds-chart-bars, .mds-chart-compare, .mds-chart-stacked, .mds-chart-ranked';
+  const isChartData = (el) => {
+    const tag = el.tagName.toLowerCase();
+    if (tag !== 'svg' && !(el.ownerSVGElement)) return false;   // svg elements only
+    return !!el.closest(CHART_ROOTS);
+  };
 
   const signals = [];
   const textHits = [];
   for (const el of document.querySelectorAll('*')) {
+    if (isChartData(el)) continue;
     const cs = getComputedStyle(el);
     const hasOwnText = Array.from(el.childNodes)
       .some((n) => n.nodeType === 3 && n.textContent.trim());
@@ -153,6 +184,7 @@ SIGNAL_JS = """
   // backdrop element) must not also carry a status-problem color.
   const problemEls = [];
   for (const el of document.querySelectorAll('*')) {
+    if (isChartData(el)) continue;
     const cs = getComputedStyle(el);
     if (same(parse(cs.color), PROB_FG) || same(parse(cs.backgroundColor), PROB_BG)
         || same(parse(cs.backgroundColor), PROB_FG)) {

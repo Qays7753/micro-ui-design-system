@@ -1,0 +1,47 @@
+/*
+ * AskUserMessage.css — BATCH2-SPECS §7.3. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* Starts at the START; the conversation's width minus 40 (ق1). */
+.mds-ask-user-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-space-4);
+  max-inline-size: calc(100% - var(--mds-space-40));
+  animation: mds-ask-user-message-in var(--mds-motion-fade-ms) linear;
+}
+
+@keyframes mds-ask-user-message-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.mds-ask-user-message-well {
+  border-radius: var(--mds-radius-md);
+  max-inline-size: 100%;
+}
+
+.mds-ask-user-message-text {
+  color: var(--mds-color-text-primary);
+  display: inline;
+}
+
+.mds-ask-user-message-voice {
+  display: inline-flex;
+  vertical-align: middle;
+  color: var(--mds-color-text-secondary);
+  margin-inline-end: var(--mds-space-8);
+}
+
+/* The resend row itself is the shared .mds-error-row (ds/src/error-row.css). */
+.mds-ask-user-message-error-text {
+  color: var(--mds-color-status-problem-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-user-message {
+    animation: none;
+  }
+}

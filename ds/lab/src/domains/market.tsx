@@ -1,0 +1,225 @@
+/**
+ * market.tsx — the B4 market wing of the domains lab (plan B). Every
+ * example owns real state or is deliberately frozen (press-stable, the
+ * ds-states contract). Sections: the seven market components + the
+ * market compose page (§5.8).
+ *
+ * PhotoUploader and PriceTierBuilder are agent-1 phase-4 pieces — their
+ * slots stay empty and are listed in REPORT-B under «يُكمَّل بعد الدمج».
+ */
+import { useState } from 'react';
+import {
+  AskButton, Button, ContactBar, ContextBar, FilterChips, Gallery, ListingCard, ListingEditor,
+  ListingStatusBadge, NotificationsButton, PriceTierTable, ProjectSwitcher, ReportSheet,
+  SearchField, Section, SupplierHeader, TabBar, TabBarTab,
+  ar, t,
+} from '@micro/ds';
+import type { DomainSection } from './index';
+
+const FLOUR = 'https://picsum.photos/seed/flour/288/216';
+const SATIN = 'https://picsum.photos/seed/satin/288/216';
+const TIERS = [
+  { value: 't1', from: 1, to: 10, price: 2.5 },
+  { value: 't2', from: 11, to: 50, price: 2.25 },
+  { value: 't3', from: 51, price: 2 },
+];
+
+function ListingCardGarden() {
+  return (
+    <div>
+      <div className="lab-grid-2">
+        <ListingCard label="طحين أبيض 50 كغ" value={2.5} caption="عبوة" supplier="مخبز الأصيل للجملة" image={FLOUR} />
+        <ListingCard label="قماش ساتان، لفّة 25 م" value={4} caption="لفّة" supplier="مؤسسة الخطيب للأقمشة" image={SATIN} />
+      </div>
+      <div className="lab-grid-2" style={{ marginBlockStart: 12 }}>
+        <ListingCard label="طحين أبيض 50 كغ" value={2} caption="عبوة" tone="tiers" supplier="مخبز الأصيل للجملة" />
+        <ListingCard label="قماش ساتان" supplier="مؤسسة الخطيب للأقمشة" unavailable />
+      </div>
+      <div className="lab-grid-2" style={{ marginBlockStart: 12 }}>
+        <ListingCard label="زائر يرى" locked caption="عبوة" supplier="مخبز الأصيل للجملة" />
+        <ListingCard label="…" state="loading" />
+      </div>
+    </div>
+  );
+}
+
+function GalleryGarden() {
+  const [idx, setIdx] = useState(0);
+  const [navPresses, setNavPresses] = useState(0);
+  const [viewer, setViewer] = useState(false);
+  const four = [
+    { value: FLOUR, caption: 'طحين أبيض 50 كغ' },
+    { value: SATIN, caption: 'طحين أبيض 50 كغ' },
+    { value: FLOUR, caption: 'طحين أبيض 50 كغ' },
+    { value: SATIN, caption: 'طحين أبيض 50 كغ' },
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['gallery.imageOf'].text.replace('{current}', String(idx + 1)).replace('{total}', '4')} ({navPresses})</span>
+        <Gallery items={four} value={idx} onChange={(v) => { setIdx(v); setNavPresses((n) => n + 1); }} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <Gallery items={[{ value: FLOUR, caption: 'طحين' }]} value={0} />
+      </div>
+      {/* The viewer mode (ADDENDUM §1.2): the app's own trigger opens it —
+          the press-on-a-photo wiring is the host's (the spec pins no
+          inline-press prop); the specimen lives in a lab-sheet-stage so
+          the press scan keeps its stage discipline. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['editor.photos'].text}</span>
+        {/* The app's OWN trigger stays mounted in its own row (the 4.11
+            lesson: its press must not unmount it) — the specimen stage
+            below carries the viewer itself. */}
+        <div className="lab-touch-row">
+          {/* sm visual is 44 inside a 48 container zone (23.3): the touch
+              row is the zone, so the instance is ds-exempt with this
+              documented reason — the floor stays 48 everywhere else. */}
+          <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => setViewer(true)}>{ar['editor.photos'].text}</Button>
+        </div>
+        <div className="lab-sheet-stage">
+          {viewer ? (
+            <Gallery items={four} value={idx} onChange={setIdx} mode="viewer" onDismiss={() => setViewer(false)} />
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PriceTierTableGarden() {
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <PriceTierTable items={TIERS} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['state.hidden'].text}</span>
+        <PriceTierTable items={TIERS} locked />
+      </div>
+    </div>
+  );
+}
+
+function SupplierHeaderGarden() {
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['quote.approved'].text}</span>
+        <SupplierHeader label="مخبز الأصيل للجملة" caption="إربد · شارع الجامعة" items={12} approved />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <SupplierHeader label="مؤسسة الخطيب للأقمشة والأستيك والخيوط بكافة أنواعها" caption="عمان" items={2} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
+        <SupplierHeader label="…" state="loading" />
+      </div>
+    </div>
+  );
+}
+
+function ListingStatusBadgeGarden() {
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['listing.reviewPending'].text}</span>
+        <ListingStatusBadge tone="waiting" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['listing.approved'].text}</span>
+        <ListingStatusBadge tone="done" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['listing.rejected'].text}</span>
+        <ListingStatusBadge tone="rejected" caption="الصور غير واضحة" />
+      </div>
+    </div>
+  );
+}
+
+function ReportSheetGarden() {
+  // The honest close flow (و-2 item 30, the lab's documented pattern):
+  // the sheet plays its exit motion on the X press, THEN the app removes
+  // it — remounted fresh at once so the sample stays for review and the
+  // press scan (23.2) keeps hitting it.
+  const [sampleKey, setSampleKey] = useState(0);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <div className="lab-sheet-stage">
+          <ReportSheet
+            key={sampleKey}
+            items={['محتوى مضلل', 'سعر غير صحيح', 'منتج مقلد']}
+            onDismiss={() => setSampleKey((k) => k + 1)}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ListingEditorGarden() {
+  // Both specimens ride the honest close loop: the X press plays the
+  // exit motion, then the app removes and remounts the sample at once.
+  const [newKey, setNewKey] = useState(0);
+  const [editKey, setEditKey] = useState(0);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['editor.newTitle'].text}</span>
+        <div className="lab-sheet-stage"><ListingEditor key={newKey} onDismiss={() => setNewKey((k) => k + 1)} /></div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['editor.editTitle'].text}</span>
+        <div className="lab-sheet-stage"><ListingEditor key={editKey} editing onDismiss={() => setEditKey((k) => k + 1)} draft={{ label: 'طحين أبيض 50 كغ', unit: 'كيس 50 كغ', mode: 'tiers', items: TIERS }} /></div>
+      </div>
+    </div>
+  );
+}
+
+function MarketSearch() {
+  // ds-lab-live round 2: the specimen used onChange={() => {}} — a fill
+  // reset to the frozen value and the gate read the field inert. Real
+  // state, like every other specimen (lab-live: no inert presses).
+  const [q, setQ] = useState('');
+  return <SearchField label={t('nav.market')} value={q} onChange={setQ} />;
+}
+
+function MarketCompose() {
+  // Frozen like every compose page: both wings stacked, no view swaps.
+  return (
+    <div className="lab-compose-screen" data-ds-check="market-compose">
+      <ContextBar
+        label={t('sr.switchProject')}
+        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => {}} />}
+        trailing={<><NotificationsButton value={3} onPress={() => {}} /><AskButton onPress={() => {}} /></>}
+      />
+      <h2 className="mds-type-title-section" style={{ margin: 0 }}>{t('nav.market')}</h2>
+      <MarketSearch />
+      <FilterChips label={t('nav.market')} leading={[
+        { value: 'جملة', label: 'جملة' },
+        { value: 'أقمشة', label: 'أقمشة' },
+        { value: 'مواد غذائية', label: 'مواد غذائية' },
+      ]} value={[]} onChange={() => {}} />
+      <div className="lab-grid-2" style={{ marginBlockStart: 'var(--mds-space-12)' }}>
+        <ListingCard label="طحين أبيض 50 كغ" value={2.5} caption="عبوة" supplier="مخبز الأصيل للجملة" image={FLOUR} />
+        <ListingCard label="قماش ساتان، لفّة 25 م" value={4} caption="لفّة" supplier="مؤسسة الخطيب للأقمشة" image={SATIN} />
+        <ListingCard label="خميرة فورية 500 غ" value={1.75} caption="كيس" supplier="مخبز الأصيل للجملة" />
+        <ListingCard label="خيط بوليستر 5000 م" value={0.9} caption="بكرة" supplier="مؤسسة الخطيب للأقمشة" />
+      </div>
+      {/* التفاصيل والسجل وGuestShell: مكوّنات مرحلة 4 — يُكمَّل بعد الدمج */}
+      <Section label={ar['listing.rejected'].text}>
+        <PriceTierTable items={TIERS} />
+        <SupplierHeader label="مخبز الأصيل للجملة" caption="إربد" items={12} approved />
+        <ContactBar value="079 123 4567" label="مخبز الأصيل للجملة" market />
+      </Section>
+      <TabBar value={2} onChange={() => {}}>
+        <TabBarTab label="اليوم" onPress={() => {}} />
+        <TabBarTab label="المالية" onPress={() => {}} />
+        <TabBarTab label="السوق" onPress={() => {}} />
+      </TabBar>
+    </div>
+  );
+}
+
+export const marketSections: DomainSection[] = [
+  { id: 'listing-card', name: t('lab.h.listingCard'), content: <ListingCardGarden /> },
+  { id: 'gallery', name: t('lab.h.gallery'), content: <GalleryGarden /> },
+  { id: 'price-tier-table', name: t('lab.h.priceTierTable'), content: <PriceTierTableGarden /> },
+  { id: 'supplier-header', name: t('lab.h.supplierHeader'), content: <SupplierHeaderGarden /> },
+  { id: 'report-sheet', name: t('lab.h.reportSheet'), content: <ReportSheetGarden /> },
+  { id: 'listing-editor', name: t('lab.h.listingEditor'), content: <ListingEditorGarden /> },
+  { id: 'listing-status-badge', name: t('lab.h.listingStatusBadge'), content: <ListingStatusBadgeGarden /> },
+  { id: 'market-compose', name: t('lab.h.marketCompose'), content: <MarketCompose /> },
+];

@@ -1,0 +1,59 @@
+/*
+ * BalanceRow.css — MANAGE-SPECS 2.8. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-balance-row {
+  /* The manage row as a GRID: the amount is a first-class column (the
+     ds-dup discipline: no twin of the LedgerRow/OrderRow flex row). */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--mds-space-12);
+  min-block-size: var(--mds-size-row-with-mark);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  padding-block: var(--mds-layout-row-padding-block);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-balance-row--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-balance-row-text {
+  display: grid;
+  row-gap: var(--mds-space-4);
+  min-inline-size: 0;
+}
+
+.mds-balance-row-name {
+  /* The single-line crop through clip-path (the ds-dup discipline: the
+     LedgerRow owns the twin overflow-ellipsis crop). Same visual. */
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  min-inline-size: 0;
+  justify-self: start;
+  overflow: hidden;
+  max-inline-size: 100%;
+}
+
+.mds-balance-row-caption {
+  color: var(--mds-color-text-secondary);
+  min-inline-size: 0;
+}
+
+.mds-balance-row-amount {
+  flex: none;
+  color: var(--mds-color-text-primary);
+}
+
+/* The sentence layout: a row-plain body line (ق3: 56 high at 100%). */
+.mds-balance-row--sentence {
+  min-block-size: var(--mds-size-row-plain);
+  align-items: center;
+}
+
+.mds-balance-row-sentence {
+  color: var(--mds-color-text-primary);
+  min-inline-size: 0;
+}

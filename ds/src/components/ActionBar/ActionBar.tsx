@@ -28,6 +28,7 @@ export function ActionBar({
   saveState,
   onSaveShown,
   disabled = false,
+  describedBy,
   caption,
   onRetry,
   leading = true,
@@ -79,6 +80,7 @@ export function ActionBar({
         saveState={saveState}
         onSaveShown={onSaveShown}
         disabled={disabled}
+        aria-describedby={describedBy}
         leading={trailing}
         className="mds-action-bar-primary"
       >

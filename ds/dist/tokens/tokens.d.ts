@@ -196,6 +196,7 @@ export declare const tokens: {
         readonly "row-padding-block": 12;
         readonly "row-gap": 12;
         readonly "row-line-gap": 4;
+        readonly "statement-indent": 16;
         readonly "hero-padding-phone": 20;
         readonly "hero-padding-tablet": 24;
         readonly "well-padding": 12;
@@ -310,7 +311,7 @@ export declare const tokens: {
         readonly "dot-gallery": 6;
         readonly "tile-height": 152;
         readonly "hero-min-height": 152;
-        readonly "horizontal-card-width": 280;
+        readonly "horizontal-card-width": 260;
         readonly "handle-width": 36;
         readonly "handle-height": 5;
         readonly "handle-offset": 8;
@@ -319,6 +320,11 @@ export declare const tokens: {
         readonly "toast-tablet-max-width": 480;
         readonly "chart-height": 160;
         readonly "chart-label-height": 20;
+        readonly "row-action-max": 120;
+        readonly "swipe-action": 96;
+        readonly "statement-row": 40;
+        readonly "incomplete-stroke": 1.5;
+        readonly swatch: 12;
         readonly "bar-max-width": 24;
         readonly "bar-width-ratio": 0.6;
         readonly "sparkline-height": 24;

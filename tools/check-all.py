@@ -117,6 +117,11 @@ def build_gates(quick, out, skip_visual):
         ("ds-motion", PY + ["tools/ds-gates/ds-motion.py"]),
         ("ds-hidden-amounts", PY + ["tools/ds-gates/ds-hidden-amounts.py"]),
         ("ds-lab-live", PY + ["tools/ds-gates/ds-lab-live.py"]),
+        # the white-lab regression (a garden using an undefined counter)
+        # passed every unit test and every press gate — the page threw at
+        # mount. This one opens both views on both engines and walks every
+        # section, failing on the first page error or unpainted section.
+        ("ds-lab-open", PY + ["tools/ds-gates/ds-lab-open.py"]),
         ("ds-font-shift", PY + ["tools/ds-gates/ds-font-shift.py"]),
         ("ds-tabular", PY + ["tools/ds-gates/ds-tabular.py"]),
         ("ds-bidi", PY + ["tools/ds-gates/ds-bidi.py"]),

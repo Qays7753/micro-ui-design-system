@@ -1,0 +1,202 @@
+/*
+ * WeekStrip.css — BATCH2-SPECS §3.2. Every value is a token reference; no
+ * raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* Full-width surface strip with top/bottom hairlines only (و-2 item 26):
+   7 equal cells of screen ÷ 7, height size.weekstrip-cell-56. */
+.mds-week-strip {
+  display: grid;
+  /* Touch floor (23.2): a cell never drops under size.touch-min — the
+     tracks clamp to 48 and the strip scrolls when the screen is too
+     narrow (320: 7×48 = 336 > 320). VISUAL-REVIEW-B item 3: the manage
+     header used to occupy a grid column and squeezed the seven cells
+     to 36px. */
+  grid-template-columns: repeat(7, minmax(var(--mds-size-touch-min), 1fr));
+  overflow-x: auto;
+  background-color: var(--mds-color-surface);
+  border-block: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  padding: 0;
+  margin: 0;
+  /* Full-bleed (و-2 البند 26): the strip spans the SCREEN width, not the
+     16-margin content, so each cell = 360 ÷ 7 ≥ size.touch-min (ق1). */
+  inline-size: 100vw;
+  margin-inline: calc(50% - 50vw);
+  max-inline-size: 100vw;
+  box-sizing: border-box;
+}
+
+.mds-week-strip-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-space-4);
+  min-height: var(--mds-size-weekstrip-cell-56);
+  padding: var(--mds-space-8) 0;
+  background: transparent;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mds-week-strip-day:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-width));
+  border-radius: var(--mds-radius-2xs);
+}
+
+.mds-week-strip-day[aria-disabled='true'] {
+  cursor: default;
+}
+
+.mds-week-strip-day:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-week-strip-day:disabled {
+  /* The library's disabled pair (23.2) — the loading cells and any
+     app-disabled day. */
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+
+/* The date circle: day-mark 36; the ring rides OUTSIDE it (today). */
+.mds-week-strip-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mds-size-day-mark);
+  height: var(--mds-size-day-mark);
+  border-radius: var(--mds-radius-full);
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+  color: var(--mds-color-text-primary);
+  transition: background-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
+    color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+}
+
+.mds-week-strip-day--today .mds-week-strip-mark {
+  box-shadow: 0 0 0 var(--mds-border-track-line) var(--mds-role-today-ring);
+}
+
+/* Selected: the circle fills brand-anchor, the number goes on-anchor;
+   today's ring stays when the selected day IS today (§3.2 item 2). */
+.mds-week-strip-day--selected .mds-week-strip-mark {
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+/* The item dots: up to 3 of dot-event 6, 2 apart; 4+ renders the count. */
+.mds-week-strip-dots {
+  display: inline-flex;
+  gap: var(--mds-space-4);
+  align-items: center;
+  min-height: var(--mds-size-dot-event);
+}
+
+.mds-week-strip-dot {
+  width: var(--mds-size-dot-event);
+  height: var(--mds-size-dot-event);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-text-secondary);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-week-strip-mark {
+    transition: none;
+  }
+}
+
+/* Contained (VISUAL-REVIEW-B item 10): an additive variant for framed
+   contexts — the lab catalog sections inset the strip 16px and the
+   full-bleed margins poked out of the section frame. The app default
+   stays full-bleed; contained spans its container, and the base
+   minmax(touch-min, 1fr) + overflow-x keeps the 48 floor (328: 7×48
+   = 336 > 328 scrolls by 8). */
+.mds-week-strip--contained {
+  inline-size: 100%;
+  margin-inline: 0;
+  max-inline-size: 100%;
+}
+
+/* MANAGE 3.9 (ن-خ25): the tracker header — a touch-min row on surface
+   above the cells, inside the strip's own borders. */
+.mds-week-strip--manage {
+  padding-block-start: 0;
+}
+
+.mds-week-strip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-4);
+  min-block-size: var(--mds-size-touch-min);
+  background-color: var(--mds-color-surface);
+  padding-inline: var(--mds-space-4);
+  /* The header spans ALL seven tracks — as a plain grid child it used to
+     sit in the first column (243px) and push the day cells into six
+     36px tracks, one cell stranded beside it (VISUAL-REVIEW-B item 3). */
+  grid-column: 1 / -1;
+}
+
+.mds-week-strip-header-month {
+  border: none;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  color: var(--mds-color-text-primary);
+  -webkit-tap-highlight-color: transparent;
+  min-block-size: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-8);
+}
+
+.mds-week-strip-header-today {
+  border: none;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  color: var(--mds-color-text-primary);
+  -webkit-tap-highlight-color: transparent;
+  /* m3: the floor is both axes — the chip measured 45px wide at 360. */
+  min-inline-size: var(--mds-size-touch-min);
+  min-block-size: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-8);
+}
+
+.mds-week-strip-header-today:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-week-strip-header-month:active,
+.mds-week-strip-header-today:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-week-strip-header-month:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-week-strip-header-month:disabled:active,
+.mds-week-strip-header-today:disabled:active {
+  background-color: transparent;
+}
+
+/* VISUAL-REVIEW-B round 2 (eye check): at 200% the day name (micro ×2)
+   is wider than its 48px cell and bled onto the neighbor — the names
+   literally overlapped. The name now clips inside its own cell so no
+   two words ever collide; the full name stays on the aria-label. The
+   TASTE of the compact treatment (clip vs a smaller size vs hiding the
+   name) is recorded for the owner under «يحتاج قرار المالك». */
+.mds-week-strip-name {
+  display: block;
+  overflow: hidden;
+  max-inline-size: 100%;
+}

@@ -25,6 +25,7 @@
 /** Copy kinds understood by the ds-copy gate (plan section 8-و). */
 import type { PluralForms } from './plural';
 import type { MoneyAriaTexts } from '../lib/format-money';
+import { arDomains } from './ar-domains';
 
 export type TextKind =
   | 'button'
@@ -43,7 +44,7 @@ export interface TextEntry {
   readonly text: string;
 }
 
-export const ar = {
+export const arBase = {
   // --- Buttons and links (BRIEF 24.1: verb + object, ≤ 3 words) ---
   'button.saveMovement': { kind: 'button', text: 'احفظ الحركة' },
   'button.acceptQuote': { kind: 'button', text: 'اقبل العرض' },
@@ -969,6 +970,14 @@ export const ar = {
   'state.loading': { kind: 'badge', text: 'تحميل' },
   'state.empty': { kind: 'badge', text: 'فراغ' },
   'state.normal': { kind: 'badge', text: 'عادي' },
+  /* VISUAL-REVIEW-B item 7: the variant labels were raw English strings
+     in the gardens — now dictionary keys like every other lab label. */
+  'lab.variant.row': { kind: 'badge', text: 'صف' },
+  'lab.variant.sentence': { kind: 'badge', text: 'جملة' },
+  'lab.variant.navigate': { kind: 'badge', text: 'تنقل' },
+  'lab.variant.code': { kind: 'badge', text: 'رمز' },
+  'lab.variant.owner': { kind: 'badge', text: 'مالك' },
+  'state.short': { kind: 'badge', text: 'قصيرة' },
   'state.disabled': { kind: 'badge', text: 'معطّل' },
   'state.longest': { kind: 'badge', text: 'أطول قيمة' },
   'state.sizes': { kind: 'badge', text: 'المقاسات' },
@@ -1081,9 +1090,17 @@ export const ar = {
   'state.fractionFull': { kind: 'badge', text: 'خانات كاملة' },
   'title.checkbox': { kind: 'title', text: 'مربع الاختيار' },
 
+// --- Domains (plan B, stage 5): ar-domains.ts, one linking line (PLAN-B) ---
+
 // ---------------------------------------------------------------------------
 
 } as const;
+
+/* The domain dictionary (seven domains, agent-2 private file) joins `ar`
+   here — one linking line; its keys become ArKey members and the copy
+   override mechanism (3ج) sees them like any batch-1 key. */
+
+export const ar = { ...arBase, ...arDomains };
 
 export type ArKey = keyof typeof ar;
 

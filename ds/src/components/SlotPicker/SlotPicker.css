@@ -1,0 +1,91 @@
+/*
+ * SlotPicker.css — BATCH2-SPECS §3.6. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-slot-picker {
+  display: flex;
+  flex-direction: column;
+  /* group-to-group gap per §3.6 item 2; inline-size for the fill */
+  gap: var(--mds-layout-group-to-group);
+  inline-size: 100%;
+}
+
+/* The group heading: label-strong (§3.6 item 2). */
+.mds-slot-picker-group-label {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* The 3-column grid (§3.6 item 2): three equal tracks at the default
+   size — auto-fit on the chip content packs as many whole chips as fit,
+   so the grid keeps the spec's two-column shape at the 200% zoom (the
+   doubled chips leave room for exactly two tracks) and never clips at
+   any zoom. The old rem media query never fired: media-query rem units
+   resolve against the INITIAL root font (16px), not the runtime one the
+   lab's 200% key doubles — verified: 11.25rem stayed 180px while the
+   chips measured 138px wide in 96px tracks. */
+.mds-slot-picker-grid {
+  display: grid;
+  /* auto-fit on the chip content (was repeat(3, 1fr) — VISUAL-REVIEW-B
+     item 20): the fixed three tracks squeezed the 200% chips to 96px
+     while the buttons needed 138, painting outside; auto-fit sizes the
+     tracks to the widest chip and packs as many as fit (three at 100%). */
+  grid-template-columns: repeat(auto-fit, minmax(max-content, 1fr));
+  gap: var(--mds-layout-chip-gap);
+}
+
+.mds-slot-picker-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-8);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  font-variant-numeric: var(--mds-font-numeric);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
+    border-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+}
+
+.mds-slot-picker-slot:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+.mds-slot-picker-slot[aria-checked='true'] {
+  background-color: var(--mds-color-brand-anchor);
+  border-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-slot-picker-slot:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-slot-picker-slot:disabled {
+  color: var(--mds-color-disabled-fg);
+  border-color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+/* §3.6 item 6's two-column zoom shape is delivered by the auto-fit
+   tracks above (the media query this comment replaced never fired —
+   media-query rem reads the initial 16px root, not the runtime zoom). */
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-slot-picker-slot {
+    transition: none;
+  }
+}

@@ -1,0 +1,24 @@
+=== ds-motion
+PASS ds-motion/tokens/chromium | 569 animated elements, 18 token durations; reduce stops everything or fades
+PASS ds-motion/tokens/webkit | 570 animated elements, 18 token durations; reduce stops everything or fades
+total: 2 ok, 0 failed
+=== ds-hidden-amounts
+PASS ds-hidden-amounts/hidden/chromium | 4 hidden amounts: •••• + د, zero digit leaks
+PASS ds-hidden-amounts/hidden/webkit | 4 hidden amounts: •••• + د, zero digit leaks
+total: 2 ok, 0 failed
+=== ds-lab-open
+PASS ds-lab-open/chromium | both views opened clean, every section painted
+PASS ds-lab-open/webkit | both views opened clean, every section painted
+total: 2 ok, 0 failed
+=== ds-font-shift
+PASS ds-font-shift/shift/chromium | font swap shift 0.00px <= 2px across 30 markers
+PASS ds-font-shift/shift/webkit | font swap shift 0.00px <= 2px across 30 markers
+total: 2 ok, 0 failed
+=== ds-tabular
+PASS ds-tabular/numbers/chromium | 2 tabular elements, widths equal, tabular-nums applied
+PASS ds-tabular/numbers/webkit | 2 tabular elements, widths equal, tabular-nums applied
+total: 2 ok, 0 failed
+=== ds-bidi
+PASS ds-bidi/numeric-order/chromium | 5 marked elements, 14 numeric runs: visual order == logical, sign before first digit, fils after the whole
+PASS ds-bidi/numeric-order/webkit | 5 marked elements, 14 numeric runs: visual order == logical, sign before first digit, fils after the whole
+total: 2 ok, 0 failed

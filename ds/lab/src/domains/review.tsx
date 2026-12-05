@@ -1,0 +1,182 @@
+/**
+ * review.tsx — the B5 review & administration wing of the domains lab
+ * (plan B). Every example owns real state or rides a lab-sheet-stage
+ * (the press-stable discipline). Sections: the four review components
+ * + the review compose page (§6.5).
+ *
+ * KeyValueList is an agent-1 phase-4 piece — the DriverApprovalCard's
+ * data slot stays empty here and is listed in REPORT-B under
+ * «يُكمَّل بعد الدمج».
+ */
+import { useState } from 'react';
+import {
+  ContextBar, DecisionCard, DriverApprovalCard, EmptyState, ListingCard, NotificationsButton,
+  KeyValueList, PriceTierTable, ProjectSwitcher, ReportItem, ReviewQueueItem, Surface, TabBar, TabBarTab,
+  ar, t,
+} from '@micro/ds';
+import { PageHeader } from '@micro/ds';
+import type { DomainSection } from './index';
+
+const FLOUR = 'https://picsum.photos/seed/flour/288/216';
+const TIERS = [
+  { value: 't1', from: 1, to: 10, price: 2.5 },
+  { value: 't2', from: 11, to: 50, price: 2.25 },
+  { value: 't3', from: 51, price: 2 },
+];
+const CHECKS = ['الصور مطابقة للمنتج', 'السعر منطقي', 'لا محتوى مضللًا'];
+const REASONS = ['سعر غير صحيح', 'محتوى مضلل', 'منتج مقلد'];
+
+function ReviewQueueItemGarden() {
+  // ق1: the queue's order is the app's — the OLDEST first (the garden
+  // demonstrates the contract with three live ages).
+  const [opened, setOpened] = useState<string | null>(null);
+  const queue = [
+    { label: 'طحين أبيض 50 كغ', caption: 'عرض جديد · مخبز الأصيل للجملة', age: '3 ساعات', unread: true },
+    { label: 'قماش ساتان، لفّة 25 م', caption: 'تعديل عرض · مؤسسة الخطيب للأقمشة', age: 'ساعة', unread: true },
+    { label: 'يزن القضاة', caption: 'سائق جديد · الزرقاء', age: '10 دقائق', unread: false },
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <Surface>
+          {queue.map((item) => (
+            <ReviewQueueItem
+              key={item.label}
+              label={item.label}
+              caption={item.caption}
+              age={item.age}
+              unread={opened !== item.label && item.unread}
+              onPress={() => setOpened(item.label)}
+            />
+          ))}
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
+        <EmptyState label={ar['review.emptyQueue'].text} />
+      </div>
+    </div>
+  );
+}
+
+function DecisionCardGarden() {
+  // The honest close loop: the X press plays the exit motion, then the
+  // app removes and remounts the sample at once.
+  const [sampleKey, setSampleKey] = useState(0);
+  const [decided, setDecided] = useState<string | null>(null);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <div className="lab-sheet-stage">
+          {/* The reject trigger (the bar's text action) remounts the
+              specimen fresh in review mode — the reject form demos through
+              the shots and the unit tests (the 4.11 lesson: the mode swap
+              must not unmount the primary mid-scan). */}
+          <DecisionCard
+            key={sampleKey}
+            items={{ checks: CHECKS, reasons: REASONS }}
+            preview={
+              <>
+                <ListingCard label="طحين أبيض 50 كغ" value={2.5} caption="عبوة" supplier="مخبز الأصيل للجملة" image={FLOUR} />
+                <PriceTierTable items={TIERS} />
+              </>
+            }
+            onDismiss={() => setSampleKey((k) => k + 1)}
+            onRetry={() => setSampleKey((k) => k + 1)}
+            onChange={(decision) => setDecided(decision === 'approve' ? ar['review.approvedToast'].text : ar['review.rejectedToast'].text)}
+          />
+        </div>
+      </div>
+      {decided ? <div className="lab-row lab-row--full"><span className="lab-label">{decided}</span></div> : null}
+    </div>
+  );
+}
+
+function DriverApprovalCardGarden() {
+  const [sampleKey, setSampleKey] = useState(0);
+  const [decided, setDecided] = useState<string | null>(null);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        <div className="lab-sheet-stage">
+          {/* 4.22 landed: the driver's data rows ride the app's
+              KeyValueList inside the details slot (the driver's own
+              words: the region, the phone, the vehicle). */}
+          <DriverApprovalCard
+            key={sampleKey}
+            items={{ reasons: ['معلومات غير مكتملة', 'منطقة بعيدة'] }}
+            label="يزن القضاة"
+            caption="الزرقاء"
+            details={
+              <KeyValueList
+                items={[
+                  { label: 'المنطقة', value: 'الزرقاء — الرمثا' },
+                  { label: 'الهاتف', value: '0791234567' },
+                  { label: 'المركبة', value: 'هيونداي أكسنت، أبيض' },
+                ]}
+              />
+            }
+            onDismiss={() => setSampleKey((k) => k + 1)}
+            onRetry={() => setSampleKey((k) => k + 1)}
+            onChange={(decision) => setDecided(decision === 'approve' ? ar['driverReview.approvedToast'].text : ar['review.rejectedToast'].text)}
+          />
+        </div>
+      </div>
+      {decided ? <div className="lab-row lab-row--full"><span className="lab-label">{decided}</span></div> : null}
+    </div>
+  );
+}
+
+function ReportItemGarden() {
+  const reports = [
+    { label: 'قماش ساتان، لفّة 25 م', caption: 'سعر مضلل', value: 3 },
+    { label: 'حلويات فاخرة 500 غ', caption: 'منتج مقلد', value: 2 },
+    { label: 'مكسرات مشكلة، كيلو', caption: 'محتوى مضلل', value: 1 },
+  ];
+  return (
+    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+      <Surface>
+        {reports.map((report) => (
+          <ReportItem
+            key={report.label}
+            label={report.label}
+            caption={report.caption}
+            value={report.value}
+            onPress={() => {}}
+          />
+        ))}
+      </Surface>
+    </div>
+  );
+}
+
+function ReviewCompose() {
+  // Frozen like every compose page: both wings stacked, no view swaps.
+  return (
+    <div className="lab-compose-screen" data-ds-check="review-compose">
+      <ContextBar
+        label={t('sr.switchProject')}
+        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => {}} />}
+        trailing={<><NotificationsButton value={3} onPress={() => {}} /></>}
+      />
+      <PageHeader label="المراجعة" />
+      <Surface>
+        <ReviewQueueItem label="طحين أبيض 50 كغ" caption="عرض جديد · مخبز الأصيل للجملة" age="3 ساعات" unread onPress={() => {}} />
+        <ReviewQueueItem label="قماش ساتان، لفّة 25 م" caption="تعديل عرض · مؤسسة الخطيب للأقمشة" age="ساعة" unread onPress={() => {}} />
+        <ReportItem label="حلويات فاخرة 500 غ" caption="منتج مقلد" value={2} onPress={() => {}} />
+      </Surface>
+      <TabBar value={0} onChange={() => {}}>
+        <TabBarTab label="المراجعة" onPress={() => {}} selected />
+        <TabBarTab label="البلاغات" onPress={() => {}} />
+        <TabBarTab label="السائقون" onPress={() => {}} />
+      </TabBar>
+    </div>
+  );
+}
+
+export const reviewSections: DomainSection[] = [
+  { id: 'review-queue-item', name: t('lab.h.reviewQueueItem'), content: <ReviewQueueItemGarden /> },
+  { id: 'decision-card', name: t('lab.h.decisionCard'), content: <DecisionCardGarden /> },
+  { id: 'driver-approval-card', name: t('lab.h.driverApprovalCard'), content: <DriverApprovalCardGarden /> },
+  { id: 'report-item', name: t('lab.h.reportItem'), content: <ReportItemGarden /> },
+  { id: 'review-compose', name: t('lab.h.reviewCompose'), content: <ReviewCompose /> },
+];

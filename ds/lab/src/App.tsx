@@ -24,6 +24,9 @@ import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityTogg
 import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
+/* Domains wing (plan B): one import, rendered as one block after the
+   batch-1 sections (the sections join SECTIONS through domainSections). */
+import { domainSections } from './domains';
 import './app.css';
 
 const FUND_ICONS = {
@@ -140,7 +143,18 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'metric', name: t('title.metric') },
   { id: 'metric-small', name: t('title.metricSmall') },
   { id: 'tile', name: t('title.tile') },
-  { id: 'manage-compose', name: t('title.manageCompose') },
+  // MA5's page is the MANAGE §4.1–4.12 composition («تركيب مانج» — the
+  // operations wing: the new-operation sheet, the confirm window, the box
+  // and payment source, the form error, the planned date, the
+  // reconciliation). Its id was 'manage-compose' before the big merge;
+  // renamed to 'manage-operations' because agent-2's domains wing (plan B,
+  // stage 5) already carries 'manage-compose' («تركيب مالية مانج» — the
+  // finance tab composition) with its documented data-ds-check marker and
+  // registry exception (manage-compose: Statement). The union keeps BOTH
+  // pages; the ids split so each keeps its own navigation anchor.
+  { id: 'manage-operations', name: t('title.manageCompose') },
+  // Domains (plan B, stage 5) — agent-2's own sections, one linking import.
+  ...domainSections.map((sec) => ({ id: sec.id, name: sec.name })),
 ];
 
 export function App() {
@@ -168,7 +182,15 @@ export function App() {
   // rides the ActionBar's own loading cycle (a real pending phase — the
   // response closes the sheet).
   const [fullSheetOpen, setFullSheetOpen] = useState(false);
+  // The real overlay's fields carry real values too (the same lab-live
+  // rule: a fill that cannot land reads the field inert).
+  const [fullSheetAmount, setFullSheetAmount] = useState('');
+  const [fullSheetNote, setFullSheetNote] = useState('');
   const [fullSheetStageKey, setFullSheetStageKey] = useState(0);
+  // The stage's fields carry REAL local values (lab-live: a fill that
+  // cannot land reads the field inert). The anatomy proof is untouched.
+  const [fullSheetStageAmount, setFullSheetStageAmount] = useState('');
+  const [fullSheetStageNote, setFullSheetStageNote] = useState('');
   const [fullSheetSaving, setFullSheetSaving] = useState(false);
   const saveFullSheet = () => {
     setFullSheetSaving(true);
@@ -790,8 +812,8 @@ export function App() {
            the body's direct child — reserved at the bottom (ح12 rides the
            bar's own viewport pin). The save is a real pending phase. */
         <Sheet size="full" label={t('op.expense')} onDismiss={() => setFullSheetOpen(false)}>
-          <AmountField label={t('f.amount')} />
-          <TextField label={t('f.note')} />
+          <AmountField label={t('f.amount')} value={fullSheetAmount} onChange={setFullSheetAmount} />
+          <TextField label={t('f.note')} value={fullSheetNote} onChange={setFullSheetNote} />
           <DateQuickChips
             label={t('field.saleDate')}
             items={quickDates}
@@ -947,11 +969,11 @@ export function App() {
                 <Money value="1,245.750" data-ds-check="amount-hidden" />
               </AmountVisibilityProvider>
             </span>
-            <button type="button" className={scale === 100 ? 'lab-key lab-key--on' : 'lab-key'} data-ds-exempt="view-toggle" onClick={() => applyScale(100)}>{t('lab.scale100')}</button>
-            <button type="button" className={scale === 200 ? 'lab-key lab-key--on' : 'lab-key'} data-ds-exempt="view-toggle" onClick={() => applyScale(200)}>{t('lab.scale200')}</button>
-            <button type="button" className={pageState === 'loading' ? 'lab-key lab-key--on' : 'lab-key'} data-ds-exempt="view-toggle" onClick={() => setPageState('loading')}>{t('state.loading')}</button>
-            <button type="button" className={pageState === 'empty' ? 'lab-key lab-key--on' : 'lab-key'} data-ds-exempt="view-toggle" onClick={() => setPageState('empty')}>{t('state.empty')}</button>
-            <button type="button" className={pageState === 'normal' ? 'lab-key lab-key--on' : 'lab-key'} data-ds-exempt="view-toggle" onClick={() => setPageState('normal')}>{t('state.normal')}</button>
+            <button type="button" className={scale === 100 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => applyScale(100)}>{t('lab.scale100')}</button>
+            <button type="button" className={scale === 200 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => applyScale(200)}>{t('lab.scale200')}</button>
+            <button type="button" className={pageState === 'loading' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setPageState('loading')}>{t('state.loading')}</button>
+            <button type="button" className={pageState === 'empty' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setPageState('empty')}>{t('state.empty')}</button>
+            <button type="button" className={pageState === 'normal' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setPageState('normal')}>{t('state.normal')}</button>
 
     </>
   );
@@ -989,7 +1011,7 @@ export function App() {
             <div className="lab-compose-head">
               <PageHeader
                 label={t('nav.todayLong')}
-                trailing={<AmountVisibilityToggle data-ds-exempt="view-toggle" onChange={(visible) => setHidden(!visible)} />}
+                trailing={<AmountVisibilityToggle onChange={(visible) => setHidden(!visible)} />}
               />
               <p className="lab-compose-date">{t('today.date')}</p>
             </div>
@@ -1009,7 +1031,7 @@ export function App() {
                    button — the movement-sheet entry of the ت11/ت12 demo. */
                 <EmptyState
                   label={t('empty.movements')}
-                  trailing={<Button variant="secondary" size="sm" data-ds-exempt="view-toggle" onClick={() => setSheetOpen(true)}>{t('button.recordMovement')}</Button>}
+                  trailing={<Button variant="secondary" size="sm" onClick={() => setSheetOpen(true)}>{t('button.recordMovement')}</Button>}
                 />
               ) : (
               <>
@@ -1046,7 +1068,6 @@ export function App() {
                     caption={t('row.sampleCaption')}
                     value={<Money value="1,250" />}
                     trailing={<StatusBadge tone="waiting" data-ds-check="status-badge-height" />}
-                    data-ds-exempt="view-toggle"
                     onPress={() => setConfirmOpen(true)}
                   />
                   <ObjectRow
@@ -1165,10 +1186,14 @@ export function App() {
             <h2 className="lab-title">{t('lab.h.textOverride')}<span className="lab-tech">overrideTexts</span></h2>
             <div className="lab-row">
               <span className="lab-label">{t('lab.overrideHint')}</span>
+              <div className="lab-touch-row">
               <Button
                 variant="secondary"
                 size="sm"
-                data-ds-exempt="view-toggle"
+                /* sm visual is 44 inside a 48 container zone (23.3): the
+                   touch row is the zone, so the instance is ds-exempt with
+                   this documented reason. */
+                data-ds-exempt=""
                 onPress={() => {
                   if (textOverridden) {
                     resetTextOverrides();
@@ -1181,6 +1206,7 @@ export function App() {
               >
                 {textOverridden ? t('lab.overrideOff') : t('lab.overrideOn')}
               </Button>
+              </div>
             </div>
             <div className="lab-row">
               <span className="lab-label">{t('lab.overrideTarget')}</span>
@@ -1806,8 +1832,8 @@ export function App() {
                 label={t('op.expense')}
                 onDismiss={() => setFullSheetStageKey(k => k + 1)}
               >
-                <AmountField label={t('f.amount')} />
-                <TextField label={t('f.note')} />
+                <AmountField label={t('f.amount')} value={fullSheetStageAmount} onChange={setFullSheetStageAmount} />
+                <TextField label={t('f.note')} value={fullSheetStageNote} onChange={setFullSheetStageNote} />
                 {/* The stage's proof is the ANATOMY (the header, the
                     fields directly on the surface, the reserved bar) —
                     the DateQuickChips are NOT here: their «تاريخ آخر»
@@ -3590,7 +3616,7 @@ export function App() {
           </div>
         </section>
 {/* ---- MA5 (PLAN-MANAGE): تركيب مانج — §4.1–4.12 من مكوّنات المرحلة 0–4 ---- */}
-        <section className="lab-section" id="manage-compose">
+        <section className="lab-section" id="manage-operations">
           <h2 className="lab-title">{t('title.manageCompose')}<span className="lab-tech">MANAGE §4.1–4.12</span></h2>
 
           {/* 4.1 — ورقة النموذج: الحفظ بدورة ح40 داخل الزر، ثم الإغلاق
@@ -3894,8 +3920,22 @@ export function App() {
         </section>
 
 
-        </main>
+        {/* The demo sheets render BEFORE the domains wing in the catalog
+             DOM (they are fixed overlays — visual order unchanged): the
+             23.2 press scan walks in DOM order, so every sheet's own
+             buttons (including its close) are pressed and settled before
+             the domain sections, and a sheet one of the earlier specimens
+             opened can never swallow the domain presses below it. */}
         {demoSheets}
+        {/* ---- Domains (plan B, stage 5): one rendering block, the
+             sections themselves live in ds/lab/src/domains/ ---- */}
+        {domainSections.map((sec) => (
+          <section className="lab-section" id={sec.id} key={sec.id}>
+            {sec.content}
+          </section>
+        ))}
+
+        </main>
       </div>
       </>
       )}

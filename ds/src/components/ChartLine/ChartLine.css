@@ -1,0 +1,100 @@
+/*
+ * ChartLine.css — BATCH2-SPECS §8.4. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-chart-line {
+  display: flex;
+  flex-direction: column;
+}
+
+.mds-chart-line-plot {
+  position: relative;
+  block-size: var(--mds-size-chart-height);
+  touch-action: pan-y; /* م3: vertical scroll passes; the horizontal drag alone reads the value */
+  min-inline-size: 0;
+}
+
+.mds-chart-line-svg {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+/* The area beneath the line: chart-series at the spec's opacity. */
+.mds-chart-line-area {
+  fill: var(--mds-role-chart-series);
+  fill-opacity: calc(var(--mds-size-chart-area-opacity) / 1);
+  stroke: none;
+}
+
+/* The line: border.signal-line width in chart-series. */
+.mds-chart-line-stroke {
+  fill: none;
+  stroke: var(--mds-role-chart-series);
+  stroke-width: var(--mds-border-signal-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  animation: mds-chart-line-in var(--mds-motion-fade-ms) linear both 1;
+}
+
+/* The last point: dot-signal in chart-highlight (§8.4). */
+.mds-chart-line-dot {
+  fill: var(--mds-role-chart-highlight);
+  stroke: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.mds-chart-line-scrub-dot {
+  fill: var(--mds-role-chart-scrub);
+  stroke: none;
+  vector-effect: non-scaling-stroke;
+}
+
+@keyframes mds-chart-line-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* The touch badge above the scrubbed point (23.13). */
+.mds-chart-line-badge {
+  position: absolute;
+  inset-block-start: 0;
+  transform: translateX(-50%);
+  background-color: var(--mds-color-surface);
+  border-radius: var(--mds-radius-xs);
+  padding: var(--mds-space-4);
+  z-index: 1;
+}
+
+/* The x labels: four at most, from the latest (the start side). */
+.mds-chart-line-labels {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 100%;
+  block-size: var(--mds-size-chart-label-height);
+}
+
+.mds-chart-line-label {
+  position: absolute;
+  transform: translateX(-50%);
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+}
+
+/* Edge labels align INSIDE the plot (VISUAL-REVIEW-B item 4): the
+   centered translate pushed half of the first/last label past the
+   section edge (-42px measured). The start label's start edge and the
+   end label's end edge sit flush with the plot; the middles keep the
+   centering. */
+.mds-chart-line-label--start,
+.mds-chart-line-label--end {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-chart-line-stroke {
+    animation: none;
+  }
+}

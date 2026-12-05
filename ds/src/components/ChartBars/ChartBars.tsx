@@ -1,0 +1,229 @@
+/**
+ * ChartBars — the vertical bars chart (BATCH2-SPECS §8.1 + §8.2 +
+ * MANAGE 3.12).
+ *
+ * - 2–12 slots (the slot = 288 ÷ count at 320; flex proportions in
+ *   CSS); the bar's height is its share of the range — geometry from
+ *   the values, like the sparkline's path (never a displayed number).
+ * - Negative values (§8.2): the zero line rides its real position, the
+ *   negative bar draws BELOW it in status-problem-fg with its far-end
+ *   rounded, and its written value under the bar with «−». The LATEST
+ *   bar carries chart-highlight-negative; no brand-signal anywhere
+ *   (ق1 of 8.2).
+ * - MANAGE 3.12: an incomplete bar has NO fill, an outline alone
+ *   (size.incomplete-stroke, brand-data) with the usual radii; the
+ *   legend (the stroked square + «بيانات غير مكتملة») shows ONLY when
+ *   an incomplete bar exists (ق2). Its screen reader reads «<الفترة>،
+ *   <القيمة>، بيانات غير مكتملة».
+ * - The touch scrub (23.13 / §8.0): a drag on the plot highlights the
+ *   bar under the finger (chart-scrub) with the value badge above it;
+ *   the release restores. The first appearance rides motion.growth
+ *   staggered once; updates after it are motion.fade (ق-ر4: no growth
+ *   replay on data change — no remount, CSS runs the growth once).
+ * - Screen reader: role="img" — its label arrives from the app through
+ *   aria-label (the summary sentence, §8.0 item قارئ الشاشة).
+ */
+import { useLayoutEffect, useRef, useState } from 'react';
+import { t } from '../../i18n/ar';
+import { Money } from '../Money/index';
+import type { ChartBarItem, ChartBarsProps } from './ChartBars.types';
+import './ChartBars.css';
+
+/** The slot's share of the plot height, as a percentage string. */
+function barHeight(value: number, min: number, max: number): string {
+  const span = Math.max(max - min, 1);
+  const h = Math.abs(value) / span;
+  return `${(h * 100).toFixed(2)}%`;
+}
+
+export function ChartBars({
+  items,
+  hidden = false,
+  className,
+  id,
+  style,
+  ref,
+  ...rest
+}: ChartBarsProps) {
+  const plot = useRef<HTMLDivElement>(null);
+  const [scrub, setScrub] = useState<number | null>(null);
+  const [labelMode, setLabelMode] = useState<'all' | 'ends'>('all');
+  // The 8.0 re-check, callable from the touch path too («والباقي عند اللمس»).
+  const recheckLabels = useRef<() => void>(() => {});
+
+  const values = items.map((d) => d.value);
+  const min = Math.min(0, ...values);
+  const max = Math.max(0, ...values);
+  const span = Math.max(max - min, 1);
+  // The zero line's real offset from the plot's top (§8.2).
+  const zeroOffset = min < 0 ? `${((max - 0) / span) * 100}%` : '100%';
+  const anyNegative = min < 0;
+  const latest = items.length - 1;
+  const anyIncomplete = items.some((d) => d.incomplete);
+
+  // 3.12: a week label too long for its slot — only the FIRST and LAST
+  // labels stay; the rest arrive at the touch (the scrub badge). The
+  // check re-runs on resize (VISUAL-REVIEW-B item 20): the mount-time
+  // check alone missed a root-font change applied after mount (the lab's
+  // 200% wave measured all seven labels still clipping).
+  useLayoutEffect(() => {
+    const el = plot.current;
+    if (!el || items.length < 2) return;
+    const slots = el.querySelectorAll<HTMLElement>('.mds-chart-bars-label');
+    if (slots.length < 3) return;
+    // check() re-queries from the LIVE plot ref every time: the garden
+    // re-renders between mount and a later zoom, and a captured node goes
+    // detached (its scrollWidth collapses) — the old capture measured a
+    // dead tree and the state never moved (VISUAL-REVIEW-B item 20's
+    // recorded mystery — this re-query is the fix).
+    const check = () => {
+      const live = plot.current;
+      if (!live) return;
+      const liveSlots = live.querySelectorAll<HTMLElement>('.mds-chart-bars-label');
+      // Measure the FIRST slot: it keeps its text in both modes — in ends
+      // mode the middle slots empty out, and measuring one of them could
+      // never restore 'all' when the zoom returns (the one-way trap this
+      // state sat in). The slots share one width, so slot[0] answers for
+      // the row.
+      const slot = liveSlots[0];
+      const text = slot?.querySelector<HTMLElement>('.mds-chart-bars-label-text');
+      if (!slot || !text) return;
+      setLabelMode(text.scrollWidth > slot.clientWidth + 1 ? 'ends' : 'all');
+    };
+    recheckLabels.current = check;
+    check();
+    if (typeof ResizeObserver === 'undefined') return; // jsdom
+    // Watch the TEXT box (its caption line height doubles with the root
+    // font) AND the document's inline style: a post-mount zoom leaves the
+    // plot's box unchanged, and the lab and the app both zoom by setting
+    // documentElement.style.fontSize — the mutation is the reliable
+    // trigger, the text box covers layout-driven reflows.
+    if (typeof MutationObserver === 'undefined') return; // jsdom
+    // The lab and the app both zoom by setting documentElement.style
+    // .fontSize — that mutation is the reliable trigger, and check()
+    // re-queries the live plot, so no captured node can go stale.
+    const mo = new MutationObserver(check);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+    return () => mo.disconnect();
+  }, [items]);
+
+  const scrubFrom = (clientX: number) => {
+    recheckLabels.current();
+    const el = plot.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const ratio = (clientX - r.left) / r.width;
+    const idx = Math.min(items.length - 1, Math.max(0, Math.floor(ratio * items.length)));
+    setScrub(idx);
+  };
+
+  const srName = items
+    .map((d) =>
+      [d.label, String(d.value), d.incomplete ? t('chart.incompleteSr') : '']
+        .filter(Boolean)
+        .join(t('sr.listSeparator')),
+    )
+    .join(t('sr.listSeparator'));
+
+  return (
+    <div
+      ref={ref}
+      id={id}
+      style={style}
+      className={['mds-chart-bars', className].filter(Boolean).join(' ')}
+      role="img"
+      aria-label={srName}
+      data-ds-check="chart-bars"
+      {...rest}
+    >
+      <div
+        ref={plot}
+        className="mds-chart-bars-plot"
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture?.(e.pointerId);
+          scrubFrom(e.clientX);
+        }}
+        onPointerMove={(e) => {
+          if (scrub !== null) scrubFrom(e.clientX);
+        }}
+        onPointerUp={() => setScrub(null)}
+        onPointerCancel={() => setScrub(null)}
+      >
+        {anyNegative ? (
+          <span className="mds-chart-bars-zero" style={{ insetBlockStart: zeroOffset }} aria-hidden="true" />
+        ) : null}
+        {items.map((d: ChartBarItem, i) => (
+          <span key={d.label} className="mds-chart-bars-slot" data-ds-scrub={scrub === i || undefined}>
+            {d.value < 0 ? (
+              /* §8.2: the negative bar hangs FROM the zero line downward —
+                 its zone starts at the zero line (insetBlockStart =
+                 zeroOffset) and spans to the plot bottom; the bar grows
+                 from the zone's top (transform-origin: top). The zone is
+                 the full slot, so barHeight's % resolves against the slot
+                 and the proportions match the positive bars. */
+              <span className="mds-chart-bars-barzone">
+                <span
+                  className={[
+                    'mds-chart-bars-bar',
+                    'mds-chart-bars-bar--negative',
+                    i === latest ? 'mds-chart-bars-bar--latest-negative' : '',
+                    scrub === i ? 'mds-chart-bars-bar--scrub' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  style={{ blockSize: barHeight(d.value, min, max), insetBlockStart: zeroOffset }}
+                />
+              </span>
+            ) : (
+              /* §8.2: positive bars stand ON the zero line when negatives
+                 exist — the zone's bottom edge sits at (100% − zeroOffset)
+                 from the slot bottom, i.e. exactly at the zero line. The
+                 old code passed zeroOffset itself, which lifted the bars
+                 (73%) above the line (27%) by the whole positive area. */
+              <span className="mds-chart-bars-barzone">
+                <span
+                  className={[
+                    'mds-chart-bars-bar',
+                    i === latest ? (anyNegative ? 'mds-chart-bars-bar--latest-negative' : 'mds-chart-bars-bar--latest') : '',
+                    d.incomplete ? 'mds-chart-bars-bar--incomplete' : '',
+                    scrub === i ? 'mds-chart-bars-bar--scrub' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  style={{
+                    blockSize: barHeight(d.value, min, max),
+                    insetBlockEnd: anyNegative ? `calc(100% - ${zeroOffset})` : '0%',
+                  }}
+                />
+              </span>
+            )}
+            {scrub === i && !hidden ? (
+              <span className="mds-chart-bars-badge">
+                <Money value={Math.abs(d.value)} flow={d.value < 0 ? 'out' : 'in'} size="md" />
+              </span>
+            ) : null}
+            {d.value < 0 && !hidden ? (
+              <span
+                className="mds-chart-bars-negative-value mds-type-caption"
+                style={{ insetBlockEnd: `calc(100% - ${zeroOffset} + var(--mds-space-4))` }}
+              >
+                −{Math.abs(d.value)}
+              </span>
+            ) : null}
+            <span className="mds-chart-bars-label">
+              {labelMode === 'ends' && i !== 0 && i !== latest ? null : (
+                <span className="mds-chart-bars-label-text mds-type-caption">{d.label}</span>
+              )}
+            </span>
+          </span>
+        ))}
+      </div>
+      {anyIncomplete ? (
+        <span className="mds-chart-bars-legend">
+          <span className="mds-chart-bars-legend-swatch" aria-hidden="true" />
+          <span className="mds-chart-bars-legend-text mds-type-caption">{t('chart.incomplete')}</span>
+        </span>
+      ) : null}
+    </div>
+  );
+}

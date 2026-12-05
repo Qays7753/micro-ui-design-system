@@ -1,0 +1,34 @@
+/**
+ * AskPanel.types.ts — props of the Ask Micro panel (BATCH2-SPECS §7.1).
+ */
+import type { HTMLAttributes, ReactNode, Ref } from 'react';
+
+export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'value'> {
+  /** The context words the header chip carries («المالية · ورشة الياسمين · مالك»). */
+  label: string;
+  /** The prepared question (from AskAboutThis) — lands in the field
+   *  EDITABLE, never sent (ق1 of §7.10). */
+  value?: string;
+  /** idle | offline — offline shows the connection banner and disables
+   *  the send (§7.1 item 4). */
+  state?: 'idle' | 'offline';
+  /** The conversation: AskUserMessage / AskThinking / AskAnswer /
+   *  AskLimit nodes — the app composes them. */
+  children?: ReactNode;
+  /** Reports the field's text as it changes. */
+  onChange?: (value: string) => void;
+  /** The send press («أرسل») — the ONLY send path (no auto-send). */
+  onSend?: (value: string) => void;
+  /** Fires when the panel closes (drag, scrim, X — the honest close). */
+  onDismiss: () => void;
+  /** Fires when the sheet's exit motion has completed — Sheet's own
+   *  contract (bfb3b71a on design-system, arrives with the big merge).
+   *  Declared here with the SAME signature `onClosed?: () => void` so the
+   *  type reaches the consumer through AskPanel today; at runtime it
+   *  already flowed to Sheet through {...rest}. Consumed in AskPanel.tsx
+   *  (kept out of the rest-spread) and wired `onClosed={onClosed}` at
+   *  the merge. Diagnosis item 15. */
+  onClosed?: () => void;
+  /** React 19 ref-as-prop on the sheet's root. */
+  ref?: Ref<HTMLDivElement>;
+}

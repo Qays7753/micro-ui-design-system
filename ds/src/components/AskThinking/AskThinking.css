@@ -1,0 +1,41 @@
+/*
+ * AskThinking.css — BATCH2-SPECS §7.9. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-ask-thinking {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* The quarter-turn steps (ق2: transform ONLY). */
+.mds-ask-thinking-symbol {
+  display: inline-flex;
+  animation: mds-ask-thinking-step
+    var(--mds-motion-ask-think-step-ms) steps(1, end) infinite;
+}
+
+@keyframes mds-ask-thinking-step {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(90deg); }
+  50% { transform: rotate(180deg); }
+  75% { transform: rotate(270deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Reduced motion — the OWNER's decision (MOTION-ADDENDUM-1.0 §12 item
+   1, 2026-11-29): the whole symbol dims and returns, OPACITY ONLY — no
+   rotation, no transform, and the center dot stays untouched (reserved
+   for «unread» alone, 4.2). A dedicated keyframe (not the skeleton
+   pulse) so nothing else's rhythm leaks in. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-thinking-symbol {
+    animation: mds-ask-thinking-dim
+      var(--mds-motion-skeleton-pulse-ms) ease-in-out infinite;
+  }
+}
+
+@keyframes mds-ask-thinking-dim {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}

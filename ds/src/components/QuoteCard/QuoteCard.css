@@ -1,0 +1,67 @@
+/*
+ * QuoteCard.css — BATCH2-SPECS §4.2. Every value is a token reference; no
+ * raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* Card chrome: the shared mds-card-shell (ObjectCard.css) — non-button
+   root: the accept/reject buttons own the interactions. */
+.mds-quote-card {
+  text-align: start;
+}
+
+.mds-quote-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-space-8) var(--mds-space-12);
+}
+
+.mds-quote-card-head .mds-entity-mark {
+  flex-shrink: 0;
+}
+
+
+/* The price + outcome sentence block. */
+.mds-quote-card-price {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  margin-block-start: var(--mds-space-12);
+}
+
+.mds-quote-card-result {
+  color: var(--mds-color-text-secondary);
+}
+
+/* The two buttons: chip-gap between; 2-up on one row, two rows at 200%
+   (§4.2 item 6). */
+.mds-quote-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-layout-chip-gap);
+  margin-block-start: var(--mds-space-12);
+  /* The 48 touch floor (م3) reaches the REAL button inside the slot span
+     (44 visual, 23.3): the span passes height, the button's min-block-size
+     carries the target. */
+  align-items: stretch;
+}
+
+.mds-quote-card-actions > * {
+  display: flex;
+  align-items: stretch;
+}
+
+.mds-quote-card-actions > * > * {
+  min-block-size: var(--mds-size-touch-min);
+}
+
+/* Rejected (§4.2 item 4): everything secondary, no buttons. */
+.mds-quote-card--rejected .mds-quote-card-title,
+.mds-quote-card--rejected .mds-quote-card-caption,
+.mds-quote-card--rejected .mds-quote-card-result {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-quote-card--rejected .mds-money .mds-money-visual {
+  color: var(--mds-color-text-secondary);
+}

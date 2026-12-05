@@ -9,10 +9,12 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-/** The spec's fixed clock: الجمعة 27/11/2026 — the MonthSheet opens on
- *  the CURRENT month when no value is chosen (§3.4-4), so the tests that
- *  open it pin the clock: the suite must pass on any real-world day
- *  (the 2026-12-01 midnight catch). */
+/** The spec's fixed clock: الجمعة 27/11/2026 — the QUICK items and the
+ * month sheet's «تاريخ آخر» expectations (تشرين الثاني 2026) sit in it,
+ * the MonthSheet opens on the CURRENT month when no value is chosen
+ * (§3.4-4), and the suite must pass on any real-world day (the
+ * 2026-12-01 midnight catch and the clock drifting past the spec's
+ * data). */
 function pinToday(): void {
   vi.useFakeTimers();
   vi.setSystemTime(new Date(2026, 10, 27, 12, 0, 0));

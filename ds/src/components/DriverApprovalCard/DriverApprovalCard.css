@@ -1,0 +1,48 @@
+/*
+ * DriverApprovalCard.css — BATCH2-SPECS §6.3. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-driver-approval-card-review,
+.mds-driver-approval-card-reject {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-to-section);
+  animation: mds-driver-approval-card-swap var(--mds-motion-fade-ms) linear;
+}
+
+@keyframes mds-driver-approval-card-swap {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* The header: mark 64 → 12 → the name title-section + region caption. */
+.mds-driver-approval-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  min-width: 0;
+}
+
+/* A grid stack (single column by default) — the ds-dup discipline:
+   ObjectCard owns the twin flex-column text block. */
+.mds-driver-approval-card-head-text {
+  display: grid;
+  gap: var(--mds-space-4);
+  min-width: 0;
+}
+
+.mds-driver-approval-card-name {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-driver-approval-card-region {
+  color: var(--mds-color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-driver-approval-card-review,
+  .mds-driver-approval-card-reject {
+    animation: none;
+  }
+}

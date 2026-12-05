@@ -1,0 +1,114 @@
+/*
+ * InsightCard.css — MANAGE-SPECS 2.10. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-insight-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  cursor: default;
+}
+
+/* The interactive variants own the press zone (the whole surface). */
+.mds-insight-card--inline,
+.mds-insight-card--navigate {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-insight-card-wrap:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+  border-radius: var(--mds-radius-sm);
+}
+
+.mds-insight-card:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* The header: the title label with the 20 indicator at the END. */
+.mds-insight-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  min-inline-size: 0;
+}
+
+.mds-insight-card-title {
+  color: var(--mds-color-text-secondary);
+  min-inline-size: 0;
+}
+
+.mds-insight-card-indicator {
+  color: var(--mds-color-text-secondary);
+  display: inline-flex;
+  flex: none;
+  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+}
+
+/* The inline indicator rotates open (ح39's arrow). */
+.mds-insight-card-indicator--open {
+  transform: rotate(180deg);
+}
+
+.mds-insight-card-note {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-insight-card-sentence {
+  color: var(--mds-color-text-primary);
+  margin-block-start: var(--mds-space-4);
+}
+
+.mds-insight-card-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+/* The sub-lines: 8 after the sentence, 4 between them. */
+.mds-insight-card-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  margin-block-start: var(--mds-space-8);
+}
+
+.mds-insight-card-line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-insight-card-line--waiting {
+  color: var(--mds-color-status-waiting-fg);
+}
+
+.mds-insight-card-line-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+/* The expanded content: 16 after the lines (ح39's rhythm). */
+.mds-insight-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-16);
+  margin-block-start: var(--mds-space-16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-insight-card-indicator {
+    transition: none;
+  }
+}
+
+/* The inline variant's role=button lives on the wrap — the pressed paint
+   rides the SAME element the probe (and the finger) touches. */
+.mds-insight-card-wrap[role="button"]:active {
+  background-color: var(--mds-color-surface-pressed);
+  border-radius: var(--mds-radius-md);
+}
