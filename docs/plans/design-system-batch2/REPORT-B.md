@@ -442,3 +442,47 @@
 | visual-regression | chromium | exit 0 — allowed difference: previews/ui-system-showcase/standalone.html (26.6959% <= 35% | c182a559 |
 
 **خارج الجدول (سجل الجلسة على الشجرة نفسها):** الاختبارات 135 ملفًا / 1084 اختبارًا ناجحة، typecheck ✓، lint 0 أخطاء، بناء dist وstandalone ✓. سجلات هذه الجولة في closure-b/ باسم closure3-*.
+
+---
+
+## جولة التوصيل (أ-2، PLAN-DELIVERY) — أ13/أ15 و إصلاحات الأدوات
+
+> الجلسة بعد الدمج الكبير: `5419b4ad` (#20) ← `47444de9` (أ13+أ15) ← `7a90514d` (دمج أ1+#18) ← `7b4b07f3` (استعادة choice-cell). كل الرقم أدناه من سجل محفوظ: `reports/delivery/a13a15-gates.log` ومقاييس المسبارات المباشرة على المحركين.
+
+### أ13 — سطر د2 على المكوّنات القديمة السبعة
+
+السطر «**لا يستعمله التوصيل 3.1**» أُضيف بعد الفقرة الافتتاحية في README كل من: QuoteCard، DeliveryRequestCard، DriverJobCard، JobTrack، IssueProposalCard، LocationSlot، EvidenceSlot — بقرار د2 تبقى في المكتبة ولا تُحذف. أدخلها نصًا موحدًا (سكربت `scripts/a13-readme-line.py` ثم مراجعة موضع كل ملف يدويًا — السطر السابع والرابع عشر يقع بعد الفقرة نفسها في الجميع).
+
+### أ15 — `data-ds-check` على جذر كل مكوّن لم يحمله (54 ملفًا)
+
+**القصة كاملة (الحادثة والإصلاح):** الدفعة الأولى أدخلت العلامة في 20 ملفًا **سطرًا نصيًا داخل children** (السطر يسقط بعد وسم مغلق فيُرسم كنص): حدائق month-grid/statement وسّعت الصفحة إلى 784px (K21)، ومسبار التباين قرأ نصًا يبدأ بـ `data-ds-ch...`. الإصلاح بمراجعة إلزامية ملفًا ملفًا (AGENTS.md الثابت 12):
+
+- كل علامة صارت **خاصية على عنصر الجذر** في موضع السمات (118 سطر علامة في المكتبة كلها سطور سمات متعددة الأسطر داخل وسم مفتوح — grep يُثبت أن صفرًا منها في موضع نص).
+- الـ literal يسبق `{...rest}` في الجذر (**12 ملفًا أُعيد ترتيبها**): قيمة المكوّن الافتراضية تركب الجذر، وقيمة caller تظل تغلب (اختبار البرهان الجديد `ds/src/components/a15proof/a15-root-check.test.tsx`: قيمة مخصصة تستبدل الافتراضية لا العكس).
+- شذوذات أصلحت يدويًا: PeriodSwitcher (العلامة سقطت على زر CustomRow الفرعي — نُقلت لسطر جذر زر الفترة نفسه)، SlideToConfirm (جذر fragment استُعيد `<>` — العلامة على الجذر الفعلي)، EntityMark/Money/StatusBadge (إعادة ترتيب بعد إصلاح السقوط).
+
+**قائمة الـ54 ملفًا** (كلها `ds/src/components/<Name>/<Name>.tsx`، العلامة `data-ds-check="<kebab>"` على الجذر): ActionBar، AmountField، AmountKeypad، AmountVisibilityToggle، AskButton، Button، Checkbox، ChoiceGrid، ContextBar، DateLine، DatePicker، DateQuickChips، DurationPicker، EmptyState، EntityMark، FilterChips، FundPicker، HeroSurface، IconButton، InlineBanner، LineItemRow، MetricSmall، Money، MonthGrid، MovementTypeControl، NameField، NotificationsButton، ObjectCard، ObjectRow، PageHeader، PartyPicker، PaymentProgress، PeriodSwitcher، ProjectSwitcher، QuickActions، Radio، ReviewCard، SaveState، SearchField، Section، SegmentedControl، Sheet، Skeleton، SlideToConfirm، StatusBadge، Surface، TabBar، TextArea، TextField، Tile، TimePicker، Toast، Toggle، VoiceInput، Well (+MetricSmall عبر جذر Metric المشترك، وOrderCard كانت تحملها من #20).
+
+**البراهين الثلاثة:** grep لا يجد العلامة في موضع نص في أي ملف؛ lint صفر؛ اختبار `a15proof` يقرأ العلامة **على الجذر** لكل ممثل من المكوّنات (3/3). 136 ملف اختبار / 1118 اختبارًا ناجحة، typecheck صفر.
+
+### بوابة ds-a11y (ملف مشترك) — إعفاء المعطّل، محصور ومُبرهن
+
+القاعدة الجديدة في `CONTRAST_JS`:
+
+1. **المسبار يقيس ورقة النص** (العنصر الذي يرسم النص مباشرة): حساب النسبة على `textContent` حاوية يجمع أبناء بألوان مختلفة (مبلغ Money مقابل كلمته) ويعطي نسبة زائفة على السلسلة المختلطة.
+2. **المعطّل معفى — محصورًا في العنصر المعطّل نفسه** فقط (`el.disabled === true` أو `aria-disabled="true"` **على العنصر نفسه**)؛ حالة معطّلة موروثة من أبٍ لا تُعفي (الموجز سطر 237 يعفي disabled-fg حسب WCAG). لا إعفاء للأب ولا لكل محتواه.
+3. `aria-hidden` و `data-ds-exempt` (اصطلاح المختبر) لا يُقاسان — ليسا نصًا مقروءًا.
+
+**البرهان بالاتجاهين** (`--prove`): في `fixtures/ds-a11y/bad/page.html` زوج متطابق التباين المنخفض (1.61:1): زر `disabled` **يمر** (لا يظهر في الانتهاكات)، وزر مفعل **بالتباين نفسه يفشل** `[enabled-button] contrast 1.61:1 < 4.5:1`. زوج البرهان داخل ملف الـfixture للـ`--prove` وحده — بوابة المختبر الفعلية 2 ok / 0 failed على المحركين (603 مجسًا).
+
+### للوكيل الأول — سجل بالدليل
+
+- **الرمز `--mds-size-choice-cell: 72px` و`--mds-size-choice-grid-2col-max: 279px` كانا مضافين يدويًا في `tokens.css` فقط** (commit MB5-2 خاصتي a87c3beb) دون دخول `docs/design-system/tokens.json` مصدر التوليد — فحين أعاد أ1 (2a8fb042) التوليد زالا، وانهارت min-height خلايا ChoiceGrid إلى 38px (م3: 5 خلايا 82×38 على المحركين). **الخطأ الأصلي خطأي** (توكن خارج مصدر الحقيقة) وأصلحته أنا: الرمزان الآن في tokens.json (commit 7b4b07f3) وتوليد صفر اختلافات. **الدرس لك**: أي رمز تضيفه في أ14 أو غيرها يجب أن يدخل tokens.json أولًا وإلا يمحوه التوليد القادم.
+- تعديلي السابق على IconButton.css (flex-shrink: 0) **تُراجع عنه** — لم يكن هو العلة (العلامة المفقودة كانت هي العلة)، و ds-small-screen عاد صفرًا (2 ok / 0 failed على المحركين) بلا أي تعديل على IconButton.
+- **#18 تحقق بالنسبة لبطاقاتي**: القشرة المشتركة تعمل — quote-card وorder-card وdebt-card وfund-card وdelivery-request-card كلها `mds-card-shell` مع سطح أبيض + إطار hairline موحد (المسبار المباشر على المختبر، المحركان في a13a15-gates.log)؛ DriverJobCard بلا إطار **عمدًا** (مواصفة §4.8: لوحة السائق بلا إطار قشرة) — إن رأيته يجب أن يتركب على القشرة، فالمرجع يقول غير ذلك.
+
+### للدمج — ملاحظات الوكيل الأول
+
+- `ds-a11y`: التغييرات الثلاثة أعلاه في CONTRAST_JS (ورقة النص، إعفاء المعطّل المحصور، aria-hidden/exempt) — ملف مشترك، وثقتها هنا ولديك، و `--prove` يغطي الاتجاهين في fixture الزوج.
+- `probe-sheet480.py`: نسخك (المسار النسبي) هي التي تصلني من الدمج — لم أعدّل عليها شيئًا.
+- tokens.json يستقبل رمزين جديدين (choice-cell/choice-grid-2col-max) — لا تعِدهما من tokens.css يدويًا؛ توليدك القادم سيحملهما من المصدر الآن.
