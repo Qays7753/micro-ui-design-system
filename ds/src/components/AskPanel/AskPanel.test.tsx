@@ -88,4 +88,22 @@ describe('AskPanel (BATCH2-SPECS §7.1)', () => {
     rerender(<AskPanel label="المالية" value="كم ربحت هالشهر؟" onDismiss={() => {}} onChange={onChange} />);
     expect(field.value).toBe('وأنا أكتب بيدي');
   });
+
+  it('diagnosis 15: onClosed is accepted in the types and never leaks onto the DOM (it stays off {...rest} until the merge wires Sheet)', () => {
+    // The prop is a declared AskPanelProps member: TypeScript accepts it on
+    // the host (it did NOT before item 15 — the consumer had to spread it
+    // through a loose object). Consumed in the component, so it never rides
+    // {...rest} down to Sheet/DOM while my Sheet has no onClosed yet.
+    const onClosed = vi.fn();
+    const { container, rerender } = render(
+      <AskPanel label="المالية" onDismiss={() => {}} onClosed={onClosed} />,
+    );
+    expect(screen.getByRole('dialog')).not.toBeNull();
+    expect(onClosed).not.toHaveBeenCalled();
+    // Not on the sheet root, not anywhere in the DOM — it is held for the merge.
+    expect(container.innerHTML).not.toContain('onclosed');
+    // Passing it again re-renders cleanly (a stable optional prop).
+    rerender(<AskPanel label="المالية" onDismiss={() => {}} onClosed={onClosed} />);
+    expect(screen.getByRole('dialog')).not.toBeNull();
+  });
 });

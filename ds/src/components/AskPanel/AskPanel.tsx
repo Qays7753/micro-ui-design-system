@@ -38,6 +38,7 @@ export function AskPanel({
   onChange,
   onSend,
   onDismiss,
+  onClosed,
   className,
   id,
   style,
@@ -89,6 +90,10 @@ export function AskPanel({
       ref={ref}
       data-ds-check="ask-panel"
       {...rest}
+      // onClosed is consumed here (declared in AskPanelProps, item 15) but
+      // NOT forwarded yet: my Sheet has no onClosed until the big merge
+      // brings bfb3b71a. It is intentionally kept OUT of {...rest} so it
+      // never lands on the DOM; the merge wires it as onClosed={onClosed}.
     >
       <div className="mds-ask-panel">
         <div className="mds-ask-panel-header">

@@ -112,6 +112,7 @@
     "onLongPress",
     "onChange",
     "onDismiss",
+    "onClosed",
     "onRetry",
     "className",
     "children",
@@ -503,6 +504,7 @@
     "placement": "InlineBanner's placement option (MANAGE §3.6 ن-خ21: pinned (default) keeps the sticky strip; inline makes it a surface in the page flow — the manage alert cards)",
     "actions": "InlineBanner's action buttons (MANAGE §3.6 ن-خ22: up to two under the text — the first secondary sm, the second always text)",
     "icon": "StatusBadge's passed icon (MANAGE §3.7 ن-خ23: rides instead of the tone's own, accepted with the neutral tone too — «مجدول»'s neutral calendar)",
-    "onSaveShown": "Button's saved-shown callback (MANAGE §3.4 ن-خ19: fires after motion.save-hold — the app closes the sheet then lands the element; no Toast after the save)"
+    "onSaveShown": "Button's saved-shown callback (MANAGE §3.4 ن-خ19: fires after motion.save-hold — the app closes the sheet then lands the element; no Toast after the save)",
+    "onClosed": "Sheet's exit-motion-complete signal (declared on AskPanel with the same signature — diagnosis item 15; the Sheet contract itself arrives with the big merge, bfb3b71a on design-system: fires right after onDismiss once the exit has settled)"
   }
 }
