@@ -67,11 +67,9 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     ] as const) {
       expect(keys).toContain(key);
     }
-    // The unbuilt batch-2 parts carry the marker (SA.end's list feeds on it).
-    const later = laterParts().map((p) => p.component);
-    for (const name of ['OrderCard', 'FundCard', 'MovementRow', 'WeekStrip', 'ListingCard', 'DecisionCard', 'GuestShell']) {
-      expect(later).toContain(name);
-    }
+    // التركيب النهائي: لا شاشة تحمل علامة «يُركَّب لاحقًا» بعد — القائمة
+    // فارغة (الباقي في الأوراق: AskDraftCard وrecon-flow فقط).
+    expect(laterParts()).toEqual([]);
   });
 
   test('مشروعي الآن: the date line, «يحتاجك» up to 3 in the fixed order, the 4 tiles with the live numbers', async () => {
