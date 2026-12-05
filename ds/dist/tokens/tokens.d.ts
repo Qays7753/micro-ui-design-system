@@ -452,6 +452,9 @@ export declare const tokens: {
             readonly "drag-ratio": 0.3;
             readonly "velocity-px-per-ms": 0.6;
         };
+        readonly "sheet-open-settle": {
+            readonly ms: 350;
+        };
         readonly "press-cancel-px": 8;
         readonly "response-max-ms": 100;
         readonly "pending-delay": 300;

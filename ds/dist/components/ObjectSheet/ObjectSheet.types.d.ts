@@ -36,6 +36,14 @@ export interface ObjectSheetProps extends Omit<HTMLAttributes<HTMLDivElement>, '
     headerActions?: ReactNode;
     /** Fires when the sheet asks to close (Sheet's own contract). */
     onDismiss: () => void;
+    /** Fires when the composed Sheet's exit motion has COMPLETED — right
+     *  after onDismiss, at the same commit (DIAGNOSIS-PHONE #15: the
+     *  property reached Sheet at runtime all along through the
+     *  rest-forwarding, but it was undeclared here so TypeScript rejected
+     *  it on the host while accepting it on Sheet directly — now declared
+     *  and passed explicitly to the composed Sheet). Purely additive:
+     *  nothing fires it when absent. */
+    onClosed?: () => void;
     /** The parts after the header (§1.19-2 parts 2–6): StatusTrack,
      *  LinkedObjects, the information Surfaces (KeyValueList inside,
      *  max 2 before the log), ActivityLog — and ONE ActionBar (the next
