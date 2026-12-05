@@ -62,13 +62,28 @@
   overflow-wrap: anywhere;
 }
 
-/* The end column: width by content, NEVER truncated (23.4 item 5). */
+/* The end column: width by content, NEVER truncated (23.4 item 5) —
+   the VALUE's own line is the floor. DIAGNOSIS-PHONE #2's decision: the
+   column's flex BASIS is capped at half the row (max-inline-size: 50%)
+   so a long secondary trailing line can never claim more than half the
+   row and starve the title's column to zero (the uncapped basis of a
+   650px one-line trailing collapsed the main column to 0px — the title
+   vanished and the caption stacked 36 lines); under width pressure the
+   column may SHRINK toward its own floor — the money number never
+   breaks (its nowrap line IS the minimum, so 23.4 item 5's "never
+   truncated" holds for the value exactly as before) — while the
+   secondary trailing line wraps inside whatever space remains
+   (word-scale min-content kills the push past the viewport — the #13
+   caption precedent, now for the end column). At normal widths real
+   end columns (value + time) sit far below half the row: the cap binds
+   only the pathological line the diagnosis warned about. */
 .mds-object-row-end {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: var(--mds-layout-row-line-gap);
-  flex-shrink: 0;
+  flex-shrink: 1;
+  max-inline-size: 50%;
 }
 
 .mds-object-row-value {
@@ -83,7 +98,17 @@
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
   color: var(--mds-color-text-secondary);
-  white-space: nowrap;
+  /* DIAGNOSIS-PHONE #2's library decision (the #13 precedent extended
+     to the end column's secondary line): the trailing time/secondary text
+     WRAPS under width pressure (320 / 200% font) instead of pushing the
+     row past the viewport — the word-level min-content is the mechanism
+     that kills the push. 23.4 item 5's "never truncated" is PRESERVED:
+     nothing gains an ellipsis, the line simply breaks like the caption's
+     own 200% story; the VALUE above it keeps the money discipline
+     (nowrap — the number never breaks, the documented horizontal-scroll
+     contract carries a number wider than the screen). */
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Press (23.2 + 1.7 ت13): the row inset — surface-pressed with the

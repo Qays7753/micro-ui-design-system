@@ -1,9 +1,10 @@
-import { render, fireEvent, waitFor, cleanup } from '@testing-library/react';
+import { render, fireEvent, waitFor, cleanup, act } from '@testing-library/react';
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ar } from '../../i18n/ar';
 import { Sheet } from './Sheet';
+import type { SheetHandle } from './Sheet.types';
 import { SheetStates } from './Sheet.states';
 
 const TITLE = ar['sheet.sampleTitle'].text;
@@ -41,7 +42,10 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
     expect(css).toContain('min-height: 50%');
     expect(css).toContain('max-height: 92%');
     // ت6: the sheet's ActionBar never covers a field — the body clears it
-    expect(css).toContain(':has(> .mds-action-bar)');
+    // (DIAGNOSIS #1: ANY descendant of the body, not the direct child
+    // alone — a wrapper around the content must not drop the reservation)
+    expect(css).toContain(':has(.mds-action-bar)');
+    expect(css).not.toContain(':has(> .mds-action-bar)');
     expect(css).toContain('var(--mds-layout-scroll-end-padding)');
     // ت6: between two surfaces the surface-to-surface rhythm
     expect(css).toContain('var(--mds-layout-surface-to-surface)');
@@ -186,6 +190,108 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
   it('uses no brand-signal-text (owner terracotta decision)', () => {
     const css = readFileSync(join(__dirname, 'Sheet.css'), 'utf8');
     expect(css).not.toContain('brand-signal-text');
+  });
+
+  it('REPORT-B (the Escape defect): a single Escape answers the TOP sheet alone — the sheet under it stays', async () => {
+    const bottomDismiss = vi.fn();
+    const topDismiss = vi.fn();
+    render(<Sheet label={TITLE} onDismiss={bottomDismiss} />);
+    // the second-mounted sheet is the live top (23.15's stacked order)
+    const second = render(<Sheet label={TITLE} onDismiss={topDismiss} />);
+    await waitFor(() => {
+      expect(second.container.querySelector('[data-ds-sheet-level="2"]')).not.toBeNull();
+    });
+    fireEvent.keyDown(window, { key: 'Escape' });
+    // exactly the top one asked to close — the bottom sheet heard nothing
+    await waitFor(() => expect(topDismiss).toHaveBeenCalledTimes(1));
+    expect(bottomDismiss).not.toHaveBeenCalled();
+    // the upper one unmounts — the bottom sheet becomes the live top,
+    // so the NEXT Escape is now hers alone.
+    second.unmount();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => expect(bottomDismiss).toHaveBeenCalledTimes(1));
+  });
+
+  it('the ghost click (the trailing click of the tap that OPENED the sheet) never closes it — a real pointer tap does (DIAGNOSIS #1)', async () => {
+    // The environment delivers pointer events (the opener tap's
+    // pointerdown was witnessed at the document level)…
+    document.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    const onDismiss = vi.fn();
+    const { container } = render(<Sheet label={TITLE} onDismiss={onDismiss} />);
+    const scrim = container.querySelector('.mds-sheet-scrim') as HTMLElement;
+    // …so the synthesized click that trails the opening tap arrives with
+    // no pointer pair of its own on the scrim — ignored.
+    fireEvent.click(scrim);
+    expect(onDismiss).not.toHaveBeenCalled();
+    // a REAL tap on the backdrop pairs pointerdown/up on the scrim —
+    // the finger's own event closes it.
+    fireEvent.pointerDown(scrim, { pointerId: 4 });
+    fireEvent.pointerUp(scrim, { pointerId: 4 });
+    await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
+  });
+
+  it('DIAGNOSIS #4: the node\'s close() is the programmatic close — same exit, onDismiss then onClosed', async () => {
+    const onDismiss = vi.fn();
+    const onClosed = vi.fn();
+    const { container } = render(
+      <Sheet label={TITLE} onDismiss={onDismiss} onClosed={onClosed} />,
+    );
+    const node = container.querySelector('.mds-sheet') as SheetHandle;
+    expect(typeof node.close).toBe('function');
+    node.close();
+    await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
+    // the exit-motion-complete signal fires with the same commit, right
+    // AFTER the removal handoff.
+    expect(onClosed).toHaveBeenCalledTimes(1);
+    expect(onDismiss.mock.invocationCallOrder[0]).toBeLessThan(
+      onClosed.mock.invocationCallOrder[0],
+    );
+  });
+
+  it('DIAGNOSIS #21: the exit settles on ANY property\'s transitionend — an opacity-only close never hangs the sheet', async () => {
+    const onDismiss = vi.fn();
+    const { container } = render(<Sheet label={TITLE} onDismiss={onDismiss} />);
+    const panel = container.querySelector('.mds-sheet-panel') as HTMLElement;
+    const real = getComputedStyle(panel);
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue(
+      { ...real, transitionDuration: '0.2s' } as CSSStyleDeclaration,
+    );
+    fireEvent.click(container.querySelector('.mds-sheet-scrim') as HTMLElement);
+    // under reduced motion the exit is opacity-only: the event that ends
+    // the transition carries 'opacity', NOT 'transform' — the old
+    // transform-only listener hung the sheet closed-forever.
+    panel.dispatchEvent(new TransitionEvent('transitionend', { propertyName: 'opacity' }));
+    await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
+    vi.mocked(window.getComputedStyle).mockRestore();
+  });
+
+  it('DIAGNOSIS #21 fallback: even with the transitionend event swallowed, the parsed-duration timer settles the close', async () => {
+    vi.useFakeTimers();
+    const onDismiss = vi.fn();
+    const onClosed = vi.fn();
+    const { container } = render(
+      <Sheet label={TITLE} onDismiss={onDismiss} onClosed={onClosed} />,
+    );
+    const panel = container.querySelector('.mds-sheet-panel') as HTMLElement;
+    const real = getComputedStyle(panel);
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue(
+      { ...real, transitionDuration: '0.2s' } as CSSStyleDeclaration,
+    );
+    fireEvent.click(container.querySelector('.mds-sheet-scrim') as HTMLElement);
+    // no transitionend ever arrives (hidden tab / engine quirk) — the
+    // parsed-duration fallback timer is the guarantee (200 × 1.25 + 40
+    // = 290ms from the scheduled close).
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    expect(onDismiss).not.toHaveBeenCalled();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(600);
+    });
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+    expect(onClosed).toHaveBeenCalledTimes(1);
+    vi.mocked(window.getComputedStyle).mockRestore();
+    vi.useRealTimers();
   });
 });
 

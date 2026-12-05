@@ -17,6 +17,14 @@
  *   that resolves inside 300ms never flashes an indicator — the state
  *   jumps straight to its result; aria-busy and the disabled-while-loading
  *   are immediate, only the VISUAL indicator waits).
+ * - Save (MANAGE §3.4): onSaveShown lands at motion.check-draw +
+ *   motion.save-hold (300 + 200 = 500) from the saved arrival — §6.1's
+ *   own order: the check draws COMPLETE, then the hold carries the
+ *   perception; reduced motion holds save-hold-reduced alone (the check
+ *   lands complete). The show shot is the SAVE GESTURE'S, not the
+ *   instance's: a screen that rebuilds its content in response to the
+ *   save (unmounting the button mid-hold) does NOT cancel it — the
+ *   close commitment still fires once; a FAILED save cancels it.
  */
 import { usePress } from '../../lib/use-press';
 import { useEffect, useRef } from 'react';
@@ -59,24 +67,64 @@ export function Button({
   });
   const showSpinner = usePendingDelay(busy);
   const saved = saveState === 'saved';
-  // ح25: onSaveShown fires once the saved state has HELD for the
-  // save-hold token (save-hold-reduced under reduced motion — the check
-  // lands instantly there, so the hold carries the perception).
   const onSaveShownRef = useRef(onSaveShown);
   useEffect(() => {
     onSaveShownRef.current = onSaveShown;
   }, [onSaveShown]);
+
+  // ح40 §6.1 (DIAGNOSIS-PHONE #11, resolved by the SPEC — the reason
+  // written here): §6.1's order is the check drawing COMPLETE first
+  // (motion.check-draw 300), and ONLY THEN the save hold
+  // (motion.save-hold 200) — onSaveShown lands at 500 from the saved
+  // arrival (the sim's own §6.1 wrapper measured 501/504 on this exact
+  // contract), so the owner always sees the whole ✓ before the sheet
+  // starts leaving; the library's old 200-from-landing fired the close
+  // while the check was still mid-draw and the sheet's unmount cut the
+  // draw in half. Under reduced motion the check lands complete in the
+  // first frame, so the hold alone carries the perception —
+  // motion.save-hold-reduced (500) single-phase.
+  //
+  // The shot belongs to the SAVE GESTURE, not to the mounted instance
+  // (DIAGNOSIS-PHONE #12): a screen that rebuilds its content in
+  // response to the save itself detaches the button before the hold
+  // completes — the shot STILL fires once (the sheet's close
+  // commitment is never orphaned by an unmount), a StrictMode remount
+  // never schedules a second shot for the same landed gesture, and a
+  // FAILED save superseding the gesture cancels the pending shot (#7's
+  // documented sequence). README documents the contract and the
+  // warning.
+  const shotRef = useRef<{ timer: number | null; fired: boolean }>({ timer: null, fired: true });
   useEffect(() => {
     if (!saved) return;
+    // One shot per landed saved: a re-effect for the same landed
+    // gesture (StrictMode's double run) never schedules a second —
+    // the surviving shot owns the gesture.
+    if (shotRef.current.timer !== null && !shotRef.current.fired) return;
     const reduced =
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const ms = reduced
+    const holdMs = reduced
       ? tokens.motion['save-hold-reduced'].ms
       : tokens.motion['save-hold'].ms;
-    const timer = setTimeout(() => onSaveShownRef.current?.(), ms);
-    return () => clearTimeout(timer);
+    const ms = reduced ? holdMs : tokens.motion['check-draw'].ms + holdMs;
+    const shot: { timer: number | null; fired: boolean } = { timer: null, fired: false };
+    shot.timer = window.setTimeout(() => {
+      shot.fired = true;
+      shotRef.current = { timer: null, fired: true };
+      onSaveShownRef.current?.();
+    }, ms);
+    shotRef.current = shot;
+    // Deliberately NO unmount cleanup — the gesture's shot outlives the
+    // instance (#12); a failed save cancels it in its own effect below.
   }, [saved]);
+  useEffect(() => {
+    // #7's failed sequence: a failure superseding the gesture cancels
+    // the pending shot — no ✓ ever announces a failed save.
+    if (saveState === 'failed' && shotRef.current.timer !== null && !shotRef.current.fired) {
+      window.clearTimeout(shotRef.current.timer);
+      shotRef.current = { timer: null, fired: true };
+    }
+  }, [saveState]);
   const classes = [
     'mds-button',
     `mds-button--${variant}`,

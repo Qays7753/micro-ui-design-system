@@ -212,9 +212,13 @@
 /* ت6: the sheet's ActionBar rides at the panel's bottom edge (its own
    fixed layer inside the sheet's stacking context) — the LAST content
    stays clear of it by scroll-end-padding, so the bar never covers a
-   field. Direct child only: the form sheet puts the bar directly in the
-   body (ت7 drops the inner Surface). */
-.mds-sheet-body:has(> .mds-action-bar) {
+   field. ANY descendant of the body (DIAGNOSIS-PHONE #1's defect: the
+   direct-child-only match dropped the reservation silently whenever a
+   wrapper hosted the content — the sim's .sim-sheet__body composition,
+   a save-flow wrapper, a «يُركَّب لاحقًا» slot); the direct child is
+   merely the simple case of the same rule. The form sheet still puts
+   the bar directly in the body (ت7 drops the inner Surface). */
+.mds-sheet-body:has(.mds-action-bar) {
   padding-block-end: calc(
     var(--mds-size-button) + 2 * var(--mds-layout-action-bar-padding-block) +
     env(safe-area-inset-bottom) + var(--mds-layout-scroll-end-padding)

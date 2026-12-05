@@ -292,6 +292,40 @@
   max-width: 240px;
 }
 
+/* The WRAPPED-bar sheet specimen (DIAGNOSIS-PHONE #1): a bounded phone
+   frame — 680 tall so the DETAIL panel's own 50% floor (340) leaves the
+   whole specimen content resting clear of the bar at the STAGE's static
+   presentation (a shorter frame parks the surface's tail behind the
+   stage bar — m21's at-rest reading). Hosting the SIM's own
+   composition: all the body's content (the ActionBar included) inside
+   ONE wrapper (.lab-sheet-wrapped-body). The old direct-child-only
+   reservation dropped silently here; the any-descendant rule reserves
+   under the wrapper — the body's padding-block-end is the reservation,
+   and the bar presents its real pin INSIDE the frame exactly like the
+   --full stage above (the panel is the component's own positioning
+   context). */
+.lab-sheet-stage--wrapped {
+  height: 680px;
+  overflow: hidden;
+}
+
+.lab-sheet-stage--wrapped .mds-sheet {
+  height: 100%;
+  block-size: 100%;
+  max-block-size: 100%;
+}
+
+.lab-sheet-stage--wrapped .mds-action-bar {
+  position: absolute;
+}
+
+/* The wrapper itself: a plain block — exactly the sim's .sim-sheet__body
+   anatomy the diagnosis measured against (no styling of its own; it
+   exists ONLY to break the old direct-child match). */
+.lab-sheet-wrapped-body {
+  display: block;
+}
+
 /* The FULLSCREEN form sheet specimen (MA3.5, MANAGE §3.5): a bounded
    phone frame — height 420 so the panel's 100% resolves inside the
    stage — presenting the context-bar anatomy inline for measurement.

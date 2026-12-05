@@ -41,6 +41,37 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     expect(titleBlock).toContain('text-overflow: ellipsis');
   });
 
+  it('DIAGNOSIS-PHONE #2: the end column\'s secondary line wraps under pressure (23.4 item 5 intact — nothing truncates), the money value keeps nowrap', () => {
+    // The library decision recorded in the diagnosis: long REAL text in
+    // the end column would re-overflow 320 screens again — the trailing
+    // secondary line joins the caption\'s own wrap story (min-content =
+    // one word kills the push), while the VALUE above keeps the money
+    // discipline (the number never breaks — the documented
+    // horizontal-scroll contract carries a wider number). The browser
+    // proof (both engines, 200%, zero row overflow) lives in the
+    // closure round\'s verify script.
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    const timeBlock = css.split('.mds-object-row-time {')[1]?.split('}')[0] ?? '';
+    expect(timeBlock).toContain('white-space: normal');
+    expect(timeBlock).toContain('overflow-wrap: anywhere');
+    expect(timeBlock).not.toContain('white-space: nowrap');
+    const valueBlock = css.split('.mds-object-row-value {')[1]?.split('}')[0] ?? '';
+    expect(valueBlock).toContain('white-space: nowrap');
+    const endBlock = css.split('.mds-object-row-end {')[1]?.split('}')[0] ?? '';
+    // the decision's mechanism: the column's basis is capped at half the
+    // row (a long secondary line's uncapped basis starved the title's
+    // column to 0px — the title vanished, the caption stacked 36 lines),
+    // it may shrink (the old flex-shrink: 0 forbade it, so the wrap could
+    // never engage — the trailing rode 579px over a 360 screen), floored
+    // by the value's own nowrap line (the number never breaks — 23.4 item
+    // 5 intact for the value).
+    expect(endBlock).toContain('flex-shrink: 1');
+    expect(endBlock).toContain('max-inline-size: 50%');
+    expect(endBlock).not.toContain('flex-shrink: 0');
+    expect(endBlock).not.toContain('min-inline-size: 0');
+    expect(endBlock).not.toContain('min-width: 0');
+  });
+
   it('renders a passive div when no onPress is given (no fake buttons)', () => {
     const { container } = render(<ObjectRow label={TITLE} caption={CAPTION} value="1,250" />);
     expect(container.querySelector('button')).toBeNull();
