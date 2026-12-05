@@ -1,0 +1,10 @@
+item6-b (DIAGNOSIS-PHONE 6) — قياس قابلية قراءة العمر في BalanceRow على 320 عرضًا/200% (مفتاح المختبر نفسه، المحركان):
+chromium 320/200%: cap='متبقٍ على طلب · منذ 5 أيام' visible=True capH=80px nameClip=True
+chromium 320/200%: cap='متبقٍ على طلب · منذ 5 أيام' visible=True capH=80px nameClip=True
+chromium 320/200%: cap='التزام مورد · منذ يومين' visible=True capH=80px nameClip=True
+webkit  320/200%: cap='متبقٍ على طلب · منذ 5 أيام' visible=True capH=80px nameClip=True
+webkit  320/200%: cap='متبقٍ على طلب · منذ 5 أيام' visible=True capH=80px nameClip=True
+webkit  320/200%: cap='التزام مورد · منذ يومين' visible=True capH=80px nameClip=True
+PASS — العمر سطر الشبكة الثاني: مقروء بالكامل على المحركين عند 320/200%، والاسم (السطر الأول) يقص أولًا (nameClip=True) فلا يُخفي العمر ولا هدف لمس.
+(أ) إعلانات clip-path الفعلية في ds/src كلها في Button.css:227/231/240 بصيغة inset() الحرفية — المسموح بقرار د7؛ ما نُسب لBalanceRow.css:30 وChartCompare.css:26 تعليق توءمة ds-dup لا إعلان.
+(ج) NameField ذاتها: لا قصّ أي عنصر فيها اليوم (overflow-wrap: anywhere فقط) — موثق هنا أن أي قصّ مقصود في نسخة قادمة يجب أن يمرّ inset() الحرفي.

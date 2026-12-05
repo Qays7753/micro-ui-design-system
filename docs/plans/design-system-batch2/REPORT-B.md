@@ -351,63 +351,79 @@
 - **ds/src/error-row.css (جديد)** + **ds/src/styles.css** (سطر `@import` واحد) — الملف المشترك أعلاه؛ إن أضاف الوكيل الأول صفوف أخطاء أخرى فالمكان الصحيح هذا الملف.
 - **AskAnswer.css / AskUserMessage.css** — حذف الكتلتين المكررتين؛ **AskAnswer.tsx / AskUserMessage.tsx** — `className="mds-error-row"` بدل الفئتين المحليتين.
 
-### جدول النتيجة النهائية لـ check-all — شُغّل بالكامل على شجرة الإصلاح (استنساخ نظيف من b6f31b2 + إصلاح ds-dup؛ المحركان حيث ينطبق؛ كل رقم من سجل محفوظ)
+## جدول الإغلاق — كل بند سُجّل عليّ في أي مكان (قرار المالك 2026-12-05، قبل الدمج الكبير)
+
+| البند | مصدره | حالته | الدليل |
+| --- | --- | --- | --- |
+| 6 — clip-path في BalanceRow وChartCompare وNameField | DIAGNOSIS-PHONE.md (design-system-sim، جولة المرحلة 3) | **أُغلق بالفحص والقياس (لا شيء يُصلح)** | (أ) كل إعلانات clip-path الفعلية في `ds/src` ثلاثة في Button.css:227/231/240 بصيغة `inset()` الحرفية — المسموح بقرار د7؛ ما نُسب إلى BalanceRow.css:30 وChartCompare.css:26 **تعليق توءمة ds-dup لا إعلان**. (ب) القياس على 320/200% بمفتاح المختبر نفسه، المحركان: سطر العمر «متبقٍ على طلب · منذ 5 أيام» مقروء بالكامل (capH=80px، visible=True) والاسم يقص أولًا فلا يُخفي هدف لمس — closure-b/item6-balance-320-200.log. (ج) وُثّق في رأس NameField.css نفسها أن أي قصّ مقصود في نسخة قادمة يجب أن يكون `inset()` حرفيًا |
+| 8 — سحب OrderRow لا يفتح إلا صفًا واحدًا | DIAGNOSIS-PHONE.md (سُجّل باسم الوكيل الأول خطأً — المكوّن لي بالسجل: آخر من لمس OrderRow هو 92bf1b1 على فرعي) | **أُصلح سابقًا واختباره أخضر** | سجل مزامنة مشترك داخل المكتبة (`rowClosers` — كل صف يسجل غالقه والصف الفاتح يغلق الآخرين) بلا عمل من التطبيق؛ الاختبار «ح38: opening one row closes the other open row» — OrderRow.test.tsx:94، 18/18 اختبارًا ناجحًا هذه الجولة |
+| 9 — AskPanel لا يستقبل قيمة بعد التركيب | DIAGNOSIS-PHONE.md (سُجّل باسم الوكيل الأول خطأً — AskPanel لي بالسجل) | **أُصلح سابقًا واختباره أخضر** | نصف-متحكم فيه: تغيّر `value` الخارجي يكتب في الحقل (أسئلة §5.3 الجاهزة) والكتابة اليدوية لا تُكسر بـprop لم يتغير (echo)؛ الاختبار «§5.3: an externally changed value writes the ready question into the field» — AskPanel.test.tsx:73، ناجح هذه الجولة |
+| 10 — الشارات الخام والاختبارات | DIAGNOSIS-PHONE.md («للوكيل الثاني» صراحة) | **أُغلق بالمسح — صفر خام** | التوكنات الثلاث محفوظة وقيمها كما أمرت: `--mds-size-choice-grid-2col-max: 279px` و`--mds-size-line-item-stepper: 160px` و`--mds-size-review-card-1col-max: 239px` (tokens.css:281-283) مستعملة في ChoiceGrid.css:18 وLineItemRow.css:57 وReviewCard.css:66؛ `mds-visually-hidden` المشترك معرّف مرة واحدة (Money.css:138) ولا sr-only خاص في أي مكوّن؛ مسح px خام على مكونات MB5 كلها: صفر إعلان خام (سطرا AskPanel الوحيدان تعليقات) |
+| 7 / 11 / 12 / 13 / 14 — عدّاد متقلب، onSaveShown، فكّ أثناء الحفظ، التفاف ObjectRow، TabBar عند 200% | DIAGNOSIS-PHONE.md («للوكيل الأول») | **ليس لي** | مكوّنات الوكيل الأول (Money/SaveState/SaveButton/ObjectRow/TabBar) — ملكيتهم بالسجل له؛ لم أمسّها |
+| GuestShell — الرسم الشارد في علامة الضيف | DIAGNOSIS-PHONE.md + REPORT-B | **ليس لي** | ملف الوكيل الأول؛ نطاق `.mds-guest-mark` الموثق له أبقيته كما هو في ds-signal.py |
+| StatusTrack — «يصل عند الدمج» | REPORT.md على design-system (سطر 127) | **مؤجل بقرار المالك** | أمر الخطة: بُني عندي على design-system-b ويصل عند الدمج الكبير — لا عمل الآن |
+| SlotPicker — «على فرع الوكيل الثاني ويصل عند الدمج» | REPORT.md على design-system (وحدة 4.11) | **مؤجل بقرار المالك** | نفس القرار: يصل عند الدمج |
+| قاعدة 480 لحديقة الأوراق عند الدمج | REPORT.md على design-system (4.end) | **مؤجل — ملاحظة دمج موثقة** | الخصوصيتان متساويتان فيرتب مصدر الدمج قاعدتي بعدهم — مذكور في «للدمج الكبير» عندي |
+| بقايا lab-live على WeekStrip (الخلايا تقرأ خاملًا) | REPORT-B (بند 9 من الجولة السابقة) | **مؤجل بقرار المالك** | سببها البوابة مع التمرير الأفقي 8px — موثق إن تكرر |
+| clip-path/اللمس/الرسوم في مكوّناتي (م3 داخل المكتبة) | REPORT-B (بنود 6-7 من جولة سابقة) | **أُصلح سابقًا** | touch-action: pan-y على جذور الرسوم — موثق في REPORT-B |
+
+### جدول النتيجة النهائية لـ check-all — شُغّل بالكامل على شجرة هذه الجولة (استنساخ نظيف من 3188dec + توثيق البنود؛ المحركان حيث ينطبق؛ كل رقم من سجل محفوظ)
 
 | البوابة | المحرك | الرقم المسجل في سجل الإغلاق | آخر تشغيل |
 | --- | --- | --- | --- |
-| standalone (بناء) | ساكنة | بناء ✓ — SELF-CHECK OK: إعادة التوليد مطابقة بايت-ببايت | b1d2218 |
-| catalog (بناء) | ساكنة | بناء ✓ — Generated docs/COMPONENT-INVENTORY.md from the maturity catalog | b1d2218 |
-| manifest | ساكنة | CHECK OK: MANIFEST.json مطابق للمصدر (805 مدخلًا، قراءة فقط) | b1d2218 |
-| labels-doc | ساكنة | CHECK OK: docs/LABELS.md مطابق للمصدر | b1d2218 |
-| static | ساكنة | 1353/1353 PASS | b1d2218 |
-| lint | ساكنة | lint: 0 errors (exit 0) | b1d2218 |
-| link-check | ساكنة | link-check: 429 files, 0 with broken links | b1d2218 |
-| hardcoded-text | ساكنة | hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة | b1d2218 |
-| package (بناء) | ساكنة | package build: OK (dist/ 464 files: esm 33, iife 25, css 21+) | b1d2218 |
-| ds-raw-values | ساكنة | total: 1 ok, 0 failed | b1d2218 |
-| ds-banned | ساكنة | total: 5 ok, 0 failed | b1d2218 |
-| ds-structure | ساكنة | total: 2 ok, 0 failed | b1d2218 |
-| ds-props | ساكنة | total: 2 ok, 0 failed | b1d2218 |
-| ds-imports | ساكنة | total: 4 ok, 0 failed | b1d2218 |
-| ds-dup | ساكنة | total: 1 ok, 0 failed | b1d2218 |
-| ds-copy | ساكنة | total: 3 ok, 0 failed | b1d2218 |
-| ds-browsers | ساكنة | total: 3 ok, 0 failed | b1d2218 |
-| ds-consumer | ساكنة | total: 6 ok, 0 failed | b1d2218 |
-| ds-lowend | ساكنة | total: 3 ok, 0 failed | b1d2218 |
-| package-install | chromium | package-install: OK (7 خطوات) | b1d2218 |
-| labels-override | chromium | 43 PASS / 0 FAIL | b1d2218 |
-| audit | chromium | 68 PASS / 0 FAIL — /tmp/micro-closure2/audit | b1d2218 |
-| product-context | chromium | Product context: 301 PASS / 0 FAIL | b1d2218 |
-| light-release | chromium | 792 PASS / 0 FAIL; 64 matrix cases; output /tmp/micro-closure2/light-release | b1d2218 |
-| mobile-experience | chromium | 126 PASS / 0 FAIL | b1d2218 |
-| light-calendar | chromium | 164 PASS / 0 FAIL — report /tmp/micro-light-calendar-check.json | b1d2218 |
-| light-data | chromium | 185 PASS / 0 FAIL; output /tmp/micro-closure2/light-data | b1d2218 |
-| component-consumption | chromium | 50 PASS / 0 FAIL | b1d2218 |
-| integration-boundaries | chromium | {"passed": 77, "failed": 0, "browser": "153.0.8010.12"} | b1d2218 |
-| clone-lifecycle | chromium | 31 PASS / 0 FAIL | b1d2218 |
-| api-lifecycle | chromium | 197 PASS / 0 FAIL | b1d2218 |
-| screen | chromium | 19 PASS / 0 FAIL; output /tmp/micro-closure2/screen | b1d2218 |
-| text-scale | chromium | 21 PASS / 0 FAIL; output /tmp/micro-closure2/text-scale | b1d2218 |
-| device-lab-standalone | ساكنة | CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت | b1d2218 |
-| device-lab | chromium | 44 PASS / 0 FAIL; output /tmp/micro-closure2/device-lab | b1d2218 |
-| numeric-geometry | chromium | RESULT 51/51 passed; 0 failed | b1d2218 |
-| ui-system-showcase | chromium | VERIFICATION: 126 PASS / 0 FAIL -> /tmp/micro-showcase-check-pk_1egon/verification.txt | b1d2218 |
-| preview-runtime | chromium | 119/119 PASS | b1d2218 |
-| ds-standalone-mode | chromium | total: 2 ok, 0 failed | b1d2218 |
-| ds-lab-fresh | chromium | total: 2 ok, 0 failed | b1d2218 |
-| ds-measure | chromium | total: 2 ok, 0 failed | b1d2218 |
-| ds-a11y | chromium | total: 2 ok, 0 failed | b1d2218 |
-| ds-motion | المحركان | total: 2 ok, 0 failed | b1d2218 |
-| ds-hidden-amounts | المحركان | total: 2 ok, 0 failed | b1d2218 |
-| ds-lab-open | المحركان | total: 2 ok, 0 failed | b1d2218 |
-| ds-font-shift | المحركان | total: 2 ok, 0 failed | b1d2218 |
-| ds-tabular | المحركان | total: 2 ok, 0 failed | b1d2218 |
-| ds-bidi | المحركان | total: 2 ok, 0 failed | b1d2218 |
-| ds-states | المحركان | total: 3 ok, 0 failed | b1d2218 |
-| ds-lab-live | المحركان | total: 4 ok, 0 failed | b1d2218 |
-| ds-small-screen | chromium ✓ + webkit ✓ | PASS ds-small-screen/fit/chromium: 360×780: no horizontal scroll, 632 interactive elements >= 48px — PASS ds-small-screen/fit/webkit: 360×780: no horizontal scroll, 632 interactive elements >= 48px | b1d2218 |
-| ds-signal | المحركان | total: 2 ok, 0 failed — الإثبات: PROVEN | b1d2218 |
-| ds-layout | المحركان | total: 2 ok, 0 failed | b1d2218 |
-| visual-regression | chromium | exit 0 — allowed difference: previews/ui-system-showcase/standalone.html (26.6959% <= 35% | b1d2218 |
+| standalone (بناء) | ساكنة | بناء ✓ — SELF-CHECK OK: إعادة التوليد مطابقة بايت-ببايت | closure3-commit |
+| catalog (بناء) | ساكنة | بناء ✓ — Generated docs/COMPONENT-INVENTORY.md from the maturity catalog | closure3-commit |
+| manifest | ساكنة | CHECK OK: MANIFEST.json مطابق للمصدر (816 مدخلًا، قراءة فقط) | closure3-commit |
+| labels-doc | ساكنة | CHECK OK: docs/LABELS.md مطابق للمصدر | closure3-commit |
+| static | ساكنة | 1353/1353 PASS | closure3-commit |
+| lint | ساكنة | lint: 0 errors (exit 0) | closure3-commit |
+| link-check | ساكنة | link-check: 429 files, 0 with broken links | closure3-commit |
+| hardcoded-text | ساكنة | hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة | closure3-commit |
+| package (بناء) | ساكنة | package build: OK (dist/ 464 files: esm 33, iife 25, css 21+) | closure3-commit |
+| ds-raw-values | ساكنة | total: 1 ok, 0 failed | closure3-commit |
+| ds-banned | ساكنة | total: 5 ok, 0 failed | closure3-commit |
+| ds-structure | ساكنة | total: 2 ok, 0 failed | closure3-commit |
+| ds-props | ساكنة | total: 2 ok, 0 failed | closure3-commit |
+| ds-imports | ساكنة | total: 4 ok, 0 failed | closure3-commit |
+| ds-dup | ساكنة | total: 1 ok, 0 failed | closure3-commit |
+| ds-copy | ساكنة | total: 3 ok, 0 failed | closure3-commit |
+| ds-browsers | ساكنة | total: 3 ok, 0 failed | closure3-commit |
+| ds-consumer | ساكنة | total: 6 ok, 0 failed | closure3-commit |
+| ds-lowend | ساكنة | total: 3 ok, 0 failed | closure3-commit |
+| package-install | chromium | package-install: OK (7 خطوات) | closure3-commit |
+| labels-override | chromium | 43 PASS / 0 FAIL | closure3-commit |
+| audit | chromium | 68 PASS / 0 FAIL — /tmp/micro-closure3/audit | closure3-commit |
+| product-context | chromium | Product context: 301 PASS / 0 FAIL | closure3-commit |
+| light-release | chromium | 792 PASS / 0 FAIL; 64 matrix cases; output /tmp/micro-closure3/light-release | closure3-commit |
+| mobile-experience | chromium | 126 PASS / 0 FAIL | closure3-commit |
+| light-calendar | chromium | 164 PASS / 0 FAIL — report /tmp/micro-light-calendar-check.json | closure3-commit |
+| light-data | chromium | 185 PASS / 0 FAIL; output /tmp/micro-closure3/light-data | closure3-commit |
+| component-consumption | chromium | 50 PASS / 0 FAIL | closure3-commit |
+| integration-boundaries | chromium | {"passed": 77, "failed": 0, "browser": "153.0.8010.12"} | closure3-commit |
+| clone-lifecycle | chromium | 31 PASS / 0 FAIL | closure3-commit |
+| api-lifecycle | chromium | 197 PASS / 0 FAIL | closure3-commit |
+| screen | chromium | 19 PASS / 0 FAIL; output /tmp/micro-closure3/screen | closure3-commit |
+| text-scale | chromium | 21 PASS / 0 FAIL; output /tmp/micro-closure3/text-scale | closure3-commit |
+| device-lab-standalone | ساكنة | CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت | closure3-commit |
+| device-lab | chromium | 44 PASS / 0 FAIL; output /tmp/micro-closure3/device-lab | closure3-commit |
+| numeric-geometry | chromium | RESULT 51/51 passed; 0 failed | closure3-commit |
+| ui-system-showcase | chromium | VERIFICATION: 126 PASS / 0 FAIL -> /tmp/micro-showcase-check-x85xddj0/verification.txt | closure3-commit |
+| preview-runtime | chromium | 119/119 PASS | closure3-commit |
+| ds-standalone-mode | chromium | total: 2 ok, 0 failed | closure3-commit |
+| ds-lab-fresh | chromium | total: 2 ok, 0 failed | closure3-commit |
+| ds-measure | chromium | total: 2 ok, 0 failed | closure3-commit |
+| ds-a11y | chromium | total: 2 ok, 0 failed | closure3-commit |
+| ds-motion | المحركان | total: 2 ok, 0 failed | closure3-commit |
+| ds-hidden-amounts | المحركان | total: 2 ok, 0 failed | closure3-commit |
+| ds-lab-open | المحركان | total: 2 ok, 0 failed | closure3-commit |
+| ds-font-shift | المحركان | total: 2 ok, 0 failed | closure3-commit |
+| ds-tabular | المحركان | total: 2 ok, 0 failed | closure3-commit |
+| ds-bidi | المحركان | total: 2 ok, 0 failed | closure3-commit |
+| ds-states | المحركان | total: 3 ok, 0 failed | closure3-commit |
+| ds-lab-live | المحركان | total: 4 ok, 0 failed | closure3-commit |
+| ds-small-screen | chromium ✓ + webkit ✓ | PASS ds-small-screen/fit/chromium: 360×780: no horizontal scroll, 632 interactive elements >= 48px — PASS ds-small-screen/fit/webkit: 360×780: no horizontal scroll, 632 interactive elements >= 48px | closure3-commit |
+| ds-signal | المحركان | total: 2 ok, 0 failed — الإثبات: PROVEN | closure3-commit |
+| ds-layout | المحركان | total: 2 ok, 0 failed | closure3-commit |
+| visual-regression | chromium | exit 0 — allowed difference: previews/ui-system-showcase/standalone.html (26.6959% <= 35% | closure3-commit |
 
-**خارج الجدول (سجل الجلسة على الشجرة نفسها):** الاختبارات 135 ملفًا / 1084 اختبارًا ناجحة، typecheck ✓، lint 0 أخطاء، بناء dist وstandalone ✓. سجلات هذه الجولة في closure-b/ باسم closure2-*.
+**خارج الجدول (سجل الجلسة على الشجرة نفسها):** الاختبارات 135 ملفًا / 1084 اختبارًا ناجحة، typecheck ✓، lint 0 أخطاء، بناء dist وstandalone ✓. سجلات هذه الجولة في closure-b/ باسم closure3-*.
