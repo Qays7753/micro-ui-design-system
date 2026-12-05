@@ -141,6 +141,8 @@ export function FinanceScreen() {
       <div className="sim-screen__body" {...staggerRootAttrs(stagger)}>
       <QuickActionsRow onPress={quick} />
       <HeroSurface
+        data-section-kind="now"
+        data-primary=""
         label={FINANCE_HERO.label}
         value={moneyText(total)}
         trailing="د"
@@ -181,7 +183,7 @@ export function FinanceScreen() {
         }}
       />
       {drafts.length || overdue.length ? (
-        <Section label="يحتاجك" caption={drafts.length + overdue.length || undefined}>
+        <Section label="يحتاجك" caption={drafts.length + overdue.length || undefined} data-section-kind="needs-you">
           <Surface>
             {drafts.map((m) => (
               <ObjectRow
@@ -210,7 +212,7 @@ export function FinanceScreen() {
           </Surface>
         </Section>
       ) : null}
-      <Section label="الصناديق">
+      <Section label="الصناديق" data-section-kind="data">
         <Surface>
           {FUNDS.map((fund) => (
             <FundCard
@@ -229,6 +231,7 @@ export function FinanceScreen() {
       </Section>
       <Section
         label="الحركات"
+        data-section-kind="history"
         caption={periodMovements.length}
         onPress={() => dispatch({ type: 'ui/navigate', screen: 'movements', kind: 'forward' })}
       >
@@ -262,7 +265,7 @@ export function FinanceScreen() {
           )}
         </Surface>
       </Section>
-      <Section label="المستحقات والالتزامات">
+      <Section label="المستحقات والالتزامات" data-section-kind="data">
         <Surface>
           <DebtSummary
             forYou={{ value: moneyText(summary.forYou), counted: pluralAr(summary.forYouParties, { zero: 'لا عملاء', one: 'من عميل واحد', two: 'من عميلين', few: `من ${summary.forYouParties} عملاء`, many: `من ${summary.forYouParties} عميل` }) }}

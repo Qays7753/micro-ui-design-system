@@ -390,7 +390,7 @@ export function OrdersScreen() {
             label="حالات الطلبات"
           />
           {show('needsYou') && needsList.length ? (
-            <Section label="يحتاجك" caption={needsList.length}>
+            <Section label="يحتاجك" caption={needsList.length} data-section-kind="needs-you">
               <div className="sim-cards">
                 {needsList.map((o) => {
                   const st = statusOf(o);
@@ -418,7 +418,7 @@ export function OrdersScreen() {
             </Section>
           ) : null}
           {show('running') && running.length ? (
-            <Section label="الجارية" caption={running.length}>
+            <Section label="الجارية" caption={running.length} data-section-kind="now" data-primary="">
               <div className="sim-rows" ref={runningRowsRef}>
                 {heldRunning
                   .filter((o) => !heldNew.includes(o.id))

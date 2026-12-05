@@ -1,0 +1,5430 @@
+{
+ "engine": "webkit",
+ "when": "2026-12-05 17:33",
+ "label": "قبل",
+ "modes": [
+  "360f100",
+  "320f100",
+  "360f200",
+  "320f200"
+ ],
+ "roles": [
+  "owner",
+  "driver",
+  "supplier",
+  "reviewer",
+  "guest"
+ ],
+ "states": [
+  "normal",
+  "hidden"
+ ],
+ "totalViolations": 3306,
+ "byRule": {
+  "ف-خ2": 968,
+  "ف-ح4": 776,
+  "ف-م6": 352,
+  "ف-ح8": 320,
+  "ف-ح7": 282,
+  "ف-ت6": 168,
+  "ف-ل5": 168,
+  "ف-ب7": 120,
+  "ف-ب4": 56,
+  "ف-ت4": 32,
+  "ف-ب1": 32,
+  "ف-ت5": 16,
+  "ف-ل3": 8,
+  "ف-ب3": 8
+ },
+ "results": [
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "today",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['now', 'data', 'needs-you', 'data', 'data', 'data', 'needs-you']"
+    },
+    {
+     "rule": "ف-ب4",
+     "count": 7,
+     "detail": "7 أقسام > 6"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: رصيدك"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: طلبات اليوم والغد"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: المستحقات لك 82.500 د"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الالتزامات عليك 1,472 د"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: بيانات غير مكتملة"
+    },
+    {
+     "rule": "ف-ت5",
+     "count": 2,
+     "detail": "صفوف متكررة بين قسمين"
+    },
+    {
+     "rule": "ف-ب1",
+     "count": 2,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 3,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-quote-card', 'mds-card-shell mds-order-card', 'mds-card-shell mds-order-card']"
+    },
+    {
+     "rule": "ف-ل3",
+     "count": 1,
+     "detail": "لا سطح ملوّن في أول شاشة"
+    },
+    {
+     "rule": "ف-ل5",
+     "count": 7,
+     "detail": "7 شارة > 6"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 11,
+     "detail": "11 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': 'الجمعة 27/11/2026', 'cls': 'sim-screen__date'}, {'t': '595.500', 'cls': 'mds-section-count'}, {'t': '271', 'cls': 'mds-money-integer'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.001705,
+    "outRatio": 0.000411
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "finance",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'data', 'history', 'data']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الحركات"
+    },
+    {
+     "rule": "ف-ب1",
+     "count": 1,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 9,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-debt-card', 'mds-card-shell mds-debt-card', 'mds-card-shell mds-debt-card', 'mds-ca"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 8,
+     "detail": "8 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28, 40]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 13,
+     "detail": "13 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '595', 'cls': 'mds-hero-value-whole'}, {'t': '.500', 'cls': 'mds-hero-value-cents'}, {'t': '5% أعلى من أمس', 'cls': ''}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 3,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 62.21875, 'h': 20, 'label': 'من 21 حركة', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.252076,
+    "outRatio": 0.002778
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "orders",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'now']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الجارية"
+    },
+    {
+     "rule": "ف-ب3",
+     "count": 1,
+     "detail": "أقسام فوق 5 صفًا"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 3,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-order-card', 'mds-card-shell mds-order-card', 'mds-card-shell mds-order-card']"
+    },
+    {
+     "rule": "ف-ل5",
+     "count": 14,
+     "detail": "14 شارة > 6"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-edge-layer; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 12,
+     "detail": "12 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '3', 'cls': 'mds-section-count'}, {'t': 'عباءة مطرزة — خيط ذهبي · طلب 1172', 'cls': 'mds-object-row-caption mds-type-caption'}, {'t': '80', 'cl"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 8,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 92.328125, 'h': 44, 'label': 'طلب جديد', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.050697,
+    "outRatio": 0.033328
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "delivery",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'now']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الجارية"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 8,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}, {'t': 'ت1 · من طبربور · طلب 1175', 'cls': 'mds-type-caption'}, {'t': '27/11/2026 · 4:00 م · 3 د', 'cls': ''}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 102.28125, 'h': 44, 'label': 'اطلب توصيلاً', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.035503,
+    "outRatio": 0.014115
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "market",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 10,
+     "detail": "[{'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-listing-card-title'}, {'t': '22', 'cls': 'mds-money-integer'}, {'t': 'بسكويت شاي — كرتونة 12 قطعة', 'cls': "
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 5,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 81.953125, 'h': 40, 'label': 'مواد خام', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.002384,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "movements",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 27/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 26/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 25/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 23/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 22/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 21/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 20/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 19/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 18/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 17/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 15/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 14/11/2026"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-edge-layer; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '27/11/2026', 'cls': 'mds-section-title mds-type-title-section'}, {'t': '4 حركات', 'cls': 'mds-section-count'}, {'t': '+12', 'cls': 'mds-money-"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 6,
+     "detail": "[{'w': 31.453125, 'h': 48, 'label': 'رجوع إلى المالية', 'visible': True}, {'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.017602,
+    "outRatio": 0.017602
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "today",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['now', 'data', 'needs-you', 'data', 'data', 'data', 'needs-you']"
+    },
+    {
+     "rule": "ف-ب4",
+     "count": 7,
+     "detail": "7 أقسام > 6"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: رصيدك"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: طلبات اليوم والغد"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: المستحقات لك 82.500 د"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الالتزامات عليك 1,472 د"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: بيانات غير مكتملة"
+    },
+    {
+     "rule": "ف-ت5",
+     "count": 2,
+     "detail": "صفوف متكررة بين قسمين"
+    },
+    {
+     "rule": "ف-ب1",
+     "count": 2,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 3,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-quote-card', 'mds-card-shell mds-order-card', 'mds-card-shell mds-order-card']"
+    },
+    {
+     "rule": "ف-ل3",
+     "count": 1,
+     "detail": "لا سطح ملوّن في أول شاشة"
+    },
+    {
+     "rule": "ف-ل5",
+     "count": 7,
+     "detail": "7 شارة > 6"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 11,
+     "detail": "11 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': 'الجمعة 27/11/2026', 'cls': 'sim-screen__date'}, {'t': '595.500', 'cls': 'mds-section-count'}, {'t': '271', 'cls': 'mds-money-integer'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.001657,
+    "outRatio": 0.000432
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "finance",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'data', 'history', 'data']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الحركات"
+    },
+    {
+     "rule": "ف-ب1",
+     "count": 1,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 9,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-debt-card', 'mds-card-shell mds-debt-card', 'mds-card-shell mds-debt-card', 'mds-ca"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 8,
+     "detail": "8 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28, 40]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 13,
+     "detail": "13 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '595', 'cls': 'mds-hero-value-whole'}, {'t': '.500', 'cls': 'mds-hero-value-cents'}, {'t': '5% أعلى من أمس', 'cls': ''}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 3,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 62.21875, 'h': 20, 'label': 'من 21 حركة', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.252076,
+    "outRatio": 0.002778
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "orders",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'now']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الجارية"
+    },
+    {
+     "rule": "ف-ب3",
+     "count": 1,
+     "detail": "أقسام فوق 5 صفًا"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 3,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-order-card', 'mds-card-shell mds-order-card', 'mds-card-shell mds-order-card']"
+    },
+    {
+     "rule": "ف-ل5",
+     "count": 14,
+     "detail": "14 شارة > 6"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-edge-layer; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 12,
+     "detail": "12 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '3', 'cls': 'mds-section-count'}, {'t': 'عباءة مطرزة — خيط ذهبي · طلب 1172', 'cls': 'mds-object-row-caption mds-type-caption'}, {'t': '80', 'cl"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 8,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 92.328125, 'h': 44, 'label': 'طلب جديد', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.050697,
+    "outRatio": 0.033328
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "delivery",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'now']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الجارية"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 8,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}, {'t': 'ت1 · من طبربور · طلب 1175', 'cls': 'mds-type-caption'}, {'t': '27/11/2026 · 4:00 م · 3 د', 'cls': ''}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 102.28125, 'h': 44, 'label': 'اطلب توصيلاً', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.035503,
+    "outRatio": 0.014115
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "market",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 10,
+     "detail": "[{'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-listing-card-title'}, {'t': '22', 'cls': 'mds-money-integer'}, {'t': 'بسكويت شاي — كرتونة 12 قطعة', 'cls': "
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 5,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 81.953125, 'h': 40, 'label': 'مواد خام', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.002384,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "movements",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 27/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 26/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 25/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 23/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 22/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 21/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 20/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 19/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 18/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 17/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 15/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 14/11/2026"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-edge-layer; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '27/11/2026', 'cls': 'mds-section-title mds-type-title-section'}, {'t': '4 حركات', 'cls': 'mds-section-count'}, {'t': '+12', 'cls': 'mds-money-"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 6,
+     "detail": "[{'w': 31.453125, 'h': 48, 'label': 'رجوع إلى المالية', 'visible': True}, {'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.017602,
+    "outRatio": 0.017602
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "driver",
+   "screen": "myJobs",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ب1",
+     "count": 1,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 11,
+     "detail": "11 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 1,
+     "detail": "[{'t': 'عرضك 3 د بانتظار قرار المالك', 'cls': 'mds-object-row-title mds-type-body-stron'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 3,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 174, 'h': 40, 'label': 'الطلبات', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.013712,
+    "outRatio": 0.000775
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "driver",
+   "screen": "myJobs",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ب1",
+     "count": 1,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 11,
+     "detail": "11 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 1,
+     "detail": "[{'t': 'عرضك 3 د بانتظار قرار المالك', 'cls': 'mds-object-row-title mds-type-body-stron'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 3,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 174, 'h': 40, 'label': 'الطلبات', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.013381,
+    "outRatio": 0.000683
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "supplier",
+   "screen": "myListings",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: عروضي"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '5', 'cls': 'mds-section-count'}, {'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': '22 د / كيسان', 'cls'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 4,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 95.203125, 'h': 44, 'label': 'عرض جديد', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.013727,
+    "outRatio": 0.000775
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "supplier",
+   "screen": "myListings",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: عروضي"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '5', 'cls': 'mds-section-count'}, {'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': '22 د / كيسان', 'cls'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 4,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 95.203125, 'h': 44, 'label': 'عرض جديد', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.014142,
+    "outRatio": 0.000865
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "reviewer",
+   "screen": "review",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 9,
+     "detail": "[{'t': '3', 'cls': 'mds-section-count'}, {'t': 'خبز صاج طازج — ربطة 10', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': 'عرض جديد · 1.5 د ·"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.013584,
+    "outRatio": 0.000729
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "reviewer",
+   "screen": "reports",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 3,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}, {'t': 'قماش ساتان أبيض — لفّة 25 م', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': '3 بلاغات', 'c"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.008285,
+    "outRatio": 0.007094
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "reviewer",
+   "screen": "drivers",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 1,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.003629,
+    "outRatio": 0.002252
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "reviewer",
+   "screen": "review",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 9,
+     "detail": "[{'t': '3', 'cls': 'mds-section-count'}, {'t': 'خبز صاج طازج — ربطة 10', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': 'عرض جديد · 1.5 د ·"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.014366,
+    "outRatio": 0.000874
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "reviewer",
+   "screen": "reports",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 3,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}, {'t': 'قماش ساتان أبيض — لفّة 25 م', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': '3 بلاغات', 'c"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.008285,
+    "outRatio": 0.007094
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "reviewer",
+   "screen": "drivers",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 1,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.003629,
+    "outRatio": 0.002252
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "guest",
+   "screen": "market",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 2,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 5,
+     "detail": "[{'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-listing-card-title'}, {'t': 'بسكويت شاي — كرتونة 12 قطعة', 'cls': 'mds-listing-card-title'}, {'t': 'كعك بال"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 4,
+     "detail": "[{'w': 81.953125, 'h': 40, 'label': 'مواد خام', 'visible': True}, {'w': 80.5, 'h': 40, 'label': 'مخبوزات', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.015975,
+    "outRatio": 0.001267
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "guest",
+   "screen": "market",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 2,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 5,
+     "detail": "[{'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-listing-card-title'}, {'t': 'بسكويت شاي — كرتونة 12 قطعة', 'cls': 'mds-listing-card-title'}, {'t': 'كعك بال"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 4,
+     "detail": "[{'w': 81.953125, 'h': 40, 'label': 'مواد خام', 'visible': True}, {'w': 80.5, 'h': 40, 'label': 'مخبوزات', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.005691,
+    "outRatio": 0.00045
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "today",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['now', 'data', 'needs-you', 'data', 'data', 'data', 'needs-you']"
+    },
+    {
+     "rule": "ف-ب4",
+     "count": 7,
+     "detail": "7 أقسام > 6"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: رصيدك"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: طلبات اليوم والغد"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: المستحقات لك 82.500 د"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الالتزامات عليك 1,472 د"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: بيانات غير مكتملة"
+    },
+    {
+     "rule": "ف-ت5",
+     "count": 2,
+     "detail": "صفوف متكررة بين قسمين"
+    },
+    {
+     "rule": "ف-ب1",
+     "count": 2,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 3,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-quote-card', 'mds-card-shell mds-order-card', 'mds-card-shell mds-order-card']"
+    },
+    {
+     "rule": "ف-ل3",
+     "count": 1,
+     "detail": "لا سطح ملوّن في أول شاشة"
+    },
+    {
+     "rule": "ف-ل5",
+     "count": 7,
+     "detail": "7 شارة > 6"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 11,
+     "detail": "11 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': 'الجمعة 27/11/2026', 'cls': 'sim-screen__date'}, {'t': '595.500', 'cls': 'mds-section-count'}, {'t': '271', 'cls': 'mds-money-integer'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.001987,
+    "outRatio": 0.000505
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "finance",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'data', 'history', 'data']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الحركات"
+    },
+    {
+     "rule": "ف-ب1",
+     "count": 1,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 9,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-debt-card', 'mds-card-shell mds-debt-card', 'mds-card-shell mds-debt-card', 'mds-ca"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 8,
+     "detail": "8 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28, 40]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 13,
+     "detail": "13 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '595', 'cls': 'mds-hero-value-whole'}, {'t': '.500', 'cls': 'mds-hero-value-cents'}, {'t': '5% أعلى من أمس', 'cls': ''}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 5,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 62.21875, 'h': 20, 'label': 'من 21 حركة', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.247026,
+    "outRatio": 0.002787
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "orders",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'now']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الجارية"
+    },
+    {
+     "rule": "ف-ب3",
+     "count": 1,
+     "detail": "أقسام فوق 5 صفًا"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 3,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-order-card', 'mds-card-shell mds-order-card', 'mds-card-shell mds-order-card']"
+    },
+    {
+     "rule": "ف-ل5",
+     "count": 14,
+     "detail": "14 شارة > 6"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-edge-layer; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 12,
+     "detail": "12 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '3', 'cls': 'mds-section-count'}, {'t': 'عباءة مطرزة — خيط ذهبي · طلب 1172', 'cls': 'mds-object-row-caption mds-type-caption'}, {'t': '80', 'cl"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 8,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 92.328125, 'h': 44, 'label': 'طلب جديد', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.056195,
+    "outRatio": 0.037494
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "delivery",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'now']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الجارية"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 8,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}, {'t': 'ت1 · من طبربور · طلب 1175', 'cls': 'mds-type-caption'}, {'t': '27/11/2026 · 4:00 م · 3 د', 'cls': ''}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 102.28125, 'h': 44, 'label': 'اطلب توصيلاً', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.039942,
+    "outRatio": 0.015879
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "market",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 10,
+     "detail": "[{'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-listing-card-title'}, {'t': '22', 'cls': 'mds-money-integer'}, {'t': 'بسكويت شاي — كرتونة 12 قطعة', 'cls': "
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 5,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 81.953125, 'h': 40, 'label': 'مواد خام', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.002683,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "movements",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 27/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 26/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 25/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 23/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 22/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 21/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 20/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 19/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 18/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 17/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 15/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 14/11/2026"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-edge-layer; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '27/11/2026', 'cls': 'mds-section-title mds-type-title-section'}, {'t': '4 حركات', 'cls': 'mds-section-count'}, {'t': '+12', 'cls': 'mds-money-"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 6,
+     "detail": "[{'w': 31.640625, 'h': 48, 'label': 'رجوع إلى المالية', 'visible': True}, {'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.015525,
+    "outRatio": 0.015525
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "today",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['now', 'data', 'needs-you', 'data', 'data', 'data', 'needs-you']"
+    },
+    {
+     "rule": "ف-ب4",
+     "count": 7,
+     "detail": "7 أقسام > 6"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: رصيدك"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: طلبات اليوم والغد"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: المستحقات لك 82.500 د"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الالتزامات عليك 1,472 د"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: بيانات غير مكتملة"
+    },
+    {
+     "rule": "ف-ت5",
+     "count": 2,
+     "detail": "صفوف متكررة بين قسمين"
+    },
+    {
+     "rule": "ف-ب1",
+     "count": 2,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 3,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-quote-card', 'mds-card-shell mds-order-card', 'mds-card-shell mds-order-card']"
+    },
+    {
+     "rule": "ف-ل3",
+     "count": 1,
+     "detail": "لا سطح ملوّن في أول شاشة"
+    },
+    {
+     "rule": "ف-ل5",
+     "count": 7,
+     "detail": "7 شارة > 6"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 11,
+     "detail": "11 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': 'الجمعة 27/11/2026', 'cls': 'sim-screen__date'}, {'t': '595.500', 'cls': 'mds-section-count'}, {'t': '271', 'cls': 'mds-money-integer'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.001899,
+    "outRatio": 0.000483
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "finance",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'data', 'history', 'data']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الحركات"
+    },
+    {
+     "rule": "ف-ب1",
+     "count": 1,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 9,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-debt-card', 'mds-card-shell mds-debt-card', 'mds-card-shell mds-debt-card', 'mds-ca"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 8,
+     "detail": "8 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28, 40]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 13,
+     "detail": "13 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '595', 'cls': 'mds-hero-value-whole'}, {'t': '.500', 'cls': 'mds-hero-value-cents'}, {'t': '5% أعلى من أمس', 'cls': ''}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 5,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 62.21875, 'h': 20, 'label': 'من 21 حركة', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.247026,
+    "outRatio": 0.002787
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "orders",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'now']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الجارية"
+    },
+    {
+     "rule": "ف-ب3",
+     "count": 1,
+     "detail": "أقسام فوق 5 صفًا"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 3,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-order-card', 'mds-card-shell mds-order-card', 'mds-card-shell mds-order-card']"
+    },
+    {
+     "rule": "ف-ل5",
+     "count": 14,
+     "detail": "14 شارة > 6"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-edge-layer; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 12,
+     "detail": "12 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '3', 'cls': 'mds-section-count'}, {'t': 'عباءة مطرزة — خيط ذهبي · طلب 1172', 'cls': 'mds-object-row-caption mds-type-caption'}, {'t': '80', 'cl"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 8,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 92.328125, 'h': 44, 'label': 'طلب جديد', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.056195,
+    "outRatio": 0.037494
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "delivery",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'now']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الجارية"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 8,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}, {'t': 'ت1 · من طبربور · طلب 1175', 'cls': 'mds-type-caption'}, {'t': '27/11/2026 · 4:00 م · 3 د', 'cls': ''}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 102.28125, 'h': 44, 'label': 'اطلب توصيلاً', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.039942,
+    "outRatio": 0.015879
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "market",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 10,
+     "detail": "[{'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-listing-card-title'}, {'t': '22', 'cls': 'mds-money-integer'}, {'t': 'بسكويت شاي — كرتونة 12 قطعة', 'cls': "
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 5,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 81.953125, 'h': 40, 'label': 'مواد خام', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.002683,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "movements",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 27/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 26/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 25/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 23/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 22/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 21/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 20/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 19/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 18/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 17/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 15/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 14/11/2026"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-edge-layer; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '27/11/2026', 'cls': 'mds-section-title mds-type-title-section'}, {'t': '4 حركات', 'cls': 'mds-section-count'}, {'t': '+12', 'cls': 'mds-money-"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 6,
+     "detail": "[{'w': 31.640625, 'h': 48, 'label': 'رجوع إلى المالية', 'visible': True}, {'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.015525,
+    "outRatio": 0.015525
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "driver",
+   "screen": "myJobs",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ب1",
+     "count": 1,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 11,
+     "detail": "11 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 1,
+     "detail": "[{'t': 'عرضك 3 د بانتظار قرار المالك', 'cls': 'mds-object-row-title mds-type-body-stron'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 3,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 154, 'h': 40, 'label': 'الطلبات', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.015246,
+    "outRatio": 0.000813
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "driver",
+   "screen": "myJobs",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ب1",
+     "count": 1,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 11,
+     "detail": "11 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 1,
+     "detail": "[{'t': 'عرضك 3 د بانتظار قرار المالك', 'cls': 'mds-object-row-title mds-type-body-stron'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 3,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 154, 'h': 40, 'label': 'الطلبات', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.015276,
+    "outRatio": 0.000815
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "supplier",
+   "screen": "myListings",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: عروضي"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '5', 'cls': 'mds-section-count'}, {'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': '22 د / كيسان', 'cls'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 4,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 95.203125, 'h': 44, 'label': 'عرض جديد', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.016173,
+    "outRatio": 0.001006
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "supplier",
+   "screen": "myListings",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: عروضي"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '5', 'cls': 'mds-section-count'}, {'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': '22 د / كيسان', 'cls'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 4,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 95.203125, 'h': 44, 'label': 'عرض جديد', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.016486,
+    "outRatio": 0.001074
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "reviewer",
+   "screen": "review",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 9,
+     "detail": "[{'t': '3', 'cls': 'mds-section-count'}, {'t': 'خبز صاج طازج — ربطة 10', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': 'عرض جديد · 1.5 د ·"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.016602,
+    "outRatio": 0.001083
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "reviewer",
+   "screen": "reports",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 3,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}, {'t': 'قماش ساتان أبيض — لفّة 25 م', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': '3 بلاغات', 'c"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.009322,
+    "outRatio": 0.007981
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "reviewer",
+   "screen": "drivers",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 1,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.004084,
+    "outRatio": 0.002534
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "reviewer",
+   "screen": "review",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 9,
+     "detail": "[{'t': '3', 'cls': 'mds-section-count'}, {'t': 'خبز صاج طازج — ربطة 10', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': 'عرض جديد · 1.5 د ·"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.01559,
+    "outRatio": 0.000892
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "reviewer",
+   "screen": "reports",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 3,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}, {'t': 'قماش ساتان أبيض — لفّة 25 م', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': '3 بلاغات', 'c"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.009322,
+    "outRatio": 0.007981
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "reviewer",
+   "screen": "drivers",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 1,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.004084,
+    "outRatio": 0.002534
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "guest",
+   "screen": "market",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 2,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 5,
+     "detail": "[{'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-listing-card-title'}, {'t': 'بسكويت شاي — كرتونة 12 قطعة', 'cls': 'mds-listing-card-title'}, {'t': 'كعك بال"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 4,
+     "detail": "[{'w': 81.953125, 'h': 40, 'label': 'مواد خام', 'visible': True}, {'w': 80.5, 'h': 40, 'label': 'مخبوزات', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.00809,
+    "outRatio": 0.000654
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "guest",
+   "screen": "market",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 2,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 5,
+     "detail": "[{'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-listing-card-title'}, {'t': 'بسكويت شاي — كرتونة 12 قطعة', 'cls': 'mds-listing-card-title'}, {'t': 'كعك بال"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 4,
+     "detail": "[{'w': 81.953125, 'h': 40, 'label': 'مواد خام', 'visible': True}, {'w': 80.5, 'h': 40, 'label': 'مخبوزات', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.003165,
+    "outRatio": 0.000251
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "today",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['now', 'data', 'needs-you', 'data', 'data', 'data', 'needs-you']"
+    },
+    {
+     "rule": "ف-ب4",
+     "count": 7,
+     "detail": "7 أقسام > 6"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: رصيدك"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: طلبات اليوم والغد"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: المستحقات لك 82.500 د"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الالتزامات عليك 1,472 د"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: بيانات غير مكتملة"
+    },
+    {
+     "rule": "ف-ت5",
+     "count": 2,
+     "detail": "صفوف متكررة بين قسمين"
+    },
+    {
+     "rule": "ف-ب1",
+     "count": 2,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 3,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-quote-card', 'mds-card-shell mds-order-card', 'mds-card-shell mds-order-card']"
+    },
+    {
+     "rule": "ف-ل3",
+     "count": 1,
+     "detail": "لا سطح ملوّن في أول شاشة"
+    },
+    {
+     "rule": "ف-ل5",
+     "count": 7,
+     "detail": "7 شارة > 6"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 11,
+     "detail": "11 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': 'الجمعة 27/11/2026', 'cls': 'sim-screen__date'}, {'t': '595.500', 'cls': 'mds-section-count'}, {'t': '271', 'cls': 'mds-money-integer'}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 111, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'a': 'mds-order-row-caption-part', 'b': 'mds-tab-label', 'ox': 2, 'oy': 15}, {'a': 'mds-order-row-caption-part', 'b': 'mds-tab-label', 'ox': 2, 'oy': 15}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.001644,
+    "outRatio": 0.000405
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "finance",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'data', 'history', 'data']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الحركات"
+    },
+    {
+     "rule": "ف-ب1",
+     "count": 1,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 9,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-debt-card', 'mds-card-shell mds-debt-card', 'mds-card-shell mds-debt-card', 'mds-ca"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 8,
+     "detail": "8 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28, 40]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 13,
+     "detail": "13 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '595', 'cls': 'mds-hero-value-whole'}, {'t': '.500', 'cls': 'mds-hero-value-cents'}, {'t': '5% أعلى من أمس', 'cls': ''}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 5,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 111, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 3,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 62.21875, 'h': 20, 'label': 'من 21 حركة', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.252076,
+    "outRatio": 0.002778
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "orders",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'now']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الجارية"
+    },
+    {
+     "rule": "ف-ب3",
+     "count": 1,
+     "detail": "أقسام فوق 5 صفًا"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 3,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-order-card', 'mds-card-shell mds-order-card', 'mds-card-shell mds-order-card']"
+    },
+    {
+     "rule": "ف-ل5",
+     "count": 14,
+     "detail": "14 شارة > 6"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-edge-layer; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 12,
+     "detail": "12 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '3', 'cls': 'mds-section-count'}, {'t': 'عباءة مطرزة — خيط ذهبي · طلب 1172', 'cls': 'mds-object-row-caption mds-type-caption'}, {'t': '80', 'cl"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 3,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 111, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 10,
+     "detail": "[{'a': 'mds-order-row-caption-part', 'b': 'mds-order-row-swipe-label mds-type-capti', 'ox': 12, 'oy': 19}, {'a': 'mds-order-row-caption-part', 'b': 'mds-order-r"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 8,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 92.328125, 'h': 44, 'label': 'طلب جديد', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.050697,
+    "outRatio": 0.033328
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "delivery",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'now']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الجارية"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 8,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}, {'t': 'ت1 · من طبربور · طلب 1175', 'cls': 'mds-type-caption'}, {'t': '27/11/2026 · 4:00 م · 3 د', 'cls': ''}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 111, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 5,
+     "detail": "[{'a': 'mds-driver-job-title', 'b': 'mds-tab-label', 'ox': 19, 'oy': 14}, {'a': 'mds-driver-job-title', 'b': 'mds-tab-label', 'ox': 36, 'oy': 14}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 102.28125, 'h': 44, 'label': 'اطلب توصيلاً', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.035503,
+    "outRatio": 0.014115
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "market",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 10,
+     "detail": "[{'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-listing-card-title'}, {'t': '22', 'cls': 'mds-money-integer'}, {'t': 'بسكويت شاي — كرتونة 12 قطعة', 'cls': "
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 6,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 111, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 5,
+     "detail": "[{'a': 'mds-entity-mark-initial', 'b': 'mds-tab-label', 'ox': 8, 'oy': 4}, {'a': 'mds-listing-card-supplier-name mds-type-', 'b': 'mds-tab-label', 'ox': 36, 'oy"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 5,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 81.953125, 'h': 40, 'label': 'مواد خام', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.002384,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "movements",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 27/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 26/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 25/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 23/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 22/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 21/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 20/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 19/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 18/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 17/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 15/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 14/11/2026"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-edge-layer; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '27/11/2026', 'cls': 'mds-section-title mds-type-title-section'}, {'t': '4 حركات', 'cls': 'mds-section-count'}, {'t': '+12', 'cls': 'mds-money-"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 9,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 71, 'text': 'ورشة الياسمين للخياطة'}, {'c"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 6,
+     "detail": "[{'w': 31.453125, 'h': 48, 'label': 'رجوع إلى المالية', 'visible': True}, {'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.017602,
+    "outRatio": 0.017602
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "today",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['now', 'data', 'needs-you', 'data', 'data', 'data', 'needs-you']"
+    },
+    {
+     "rule": "ف-ب4",
+     "count": 7,
+     "detail": "7 أقسام > 6"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: رصيدك"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: طلبات اليوم والغد"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: المستحقات لك 82.500 د"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الالتزامات عليك 1,472 د"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: بيانات غير مكتملة"
+    },
+    {
+     "rule": "ف-ت5",
+     "count": 2,
+     "detail": "صفوف متكررة بين قسمين"
+    },
+    {
+     "rule": "ف-ب1",
+     "count": 2,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 3,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-quote-card', 'mds-card-shell mds-order-card', 'mds-card-shell mds-order-card']"
+    },
+    {
+     "rule": "ف-ل3",
+     "count": 1,
+     "detail": "لا سطح ملوّن في أول شاشة"
+    },
+    {
+     "rule": "ف-ل5",
+     "count": 7,
+     "detail": "7 شارة > 6"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 11,
+     "detail": "11 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': 'الجمعة 27/11/2026', 'cls': 'sim-screen__date'}, {'t': '595.500', 'cls': 'mds-section-count'}, {'t': '271', 'cls': 'mds-money-integer'}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 111, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'a': 'mds-order-row-caption-part', 'b': 'mds-tab-label', 'ox': 2, 'oy': 15}, {'a': 'mds-order-row-caption-part', 'b': 'mds-tab-label', 'ox': 2, 'oy': 15}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.001733,
+    "outRatio": 0.000434
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "finance",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'data', 'history', 'data']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الحركات"
+    },
+    {
+     "rule": "ف-ب1",
+     "count": 1,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 9,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-debt-card', 'mds-card-shell mds-debt-card', 'mds-card-shell mds-debt-card', 'mds-ca"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 8,
+     "detail": "8 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28, 40]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 13,
+     "detail": "13 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '595', 'cls': 'mds-hero-value-whole'}, {'t': '.500', 'cls': 'mds-hero-value-cents'}, {'t': '5% أعلى من أمس', 'cls': ''}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 5,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 111, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 3,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 62.21875, 'h': 20, 'label': 'من 21 حركة', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.252076,
+    "outRatio": 0.002778
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "orders",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'now']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الجارية"
+    },
+    {
+     "rule": "ف-ب3",
+     "count": 1,
+     "detail": "أقسام فوق 5 صفًا"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 3,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-order-card', 'mds-card-shell mds-order-card', 'mds-card-shell mds-order-card']"
+    },
+    {
+     "rule": "ف-ل5",
+     "count": 14,
+     "detail": "14 شارة > 6"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-edge-layer; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 12,
+     "detail": "12 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '3', 'cls': 'mds-section-count'}, {'t': 'عباءة مطرزة — خيط ذهبي · طلب 1172', 'cls': 'mds-object-row-caption mds-type-caption'}, {'t': '80', 'cl"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 3,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 111, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 10,
+     "detail": "[{'a': 'mds-order-row-caption-part', 'b': 'mds-order-row-swipe-label mds-type-capti', 'ox': 12, 'oy': 19}, {'a': 'mds-order-row-caption-part', 'b': 'mds-order-r"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 8,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 92.328125, 'h': 44, 'label': 'طلب جديد', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.050697,
+    "outRatio": 0.033328
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "delivery",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'now']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الجارية"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 8,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}, {'t': 'ت1 · من طبربور · طلب 1175', 'cls': 'mds-type-caption'}, {'t': '27/11/2026 · 4:00 م · 3 د', 'cls': ''}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 111, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 5,
+     "detail": "[{'a': 'mds-driver-job-title', 'b': 'mds-tab-label', 'ox': 19, 'oy': 14}, {'a': 'mds-driver-job-title', 'b': 'mds-tab-label', 'ox': 36, 'oy': 14}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 102.28125, 'h': 44, 'label': 'اطلب توصيلاً', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.035503,
+    "outRatio": 0.014115
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "market",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 10,
+     "detail": "[{'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-listing-card-title'}, {'t': '22', 'cls': 'mds-money-integer'}, {'t': 'بسكويت شاي — كرتونة 12 قطعة', 'cls': "
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 6,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 111, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 5,
+     "detail": "[{'a': 'mds-entity-mark-initial', 'b': 'mds-tab-label', 'ox': 8, 'oy': 4}, {'a': 'mds-listing-card-supplier-name mds-type-', 'b': 'mds-tab-label', 'ox': 36, 'oy"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 5,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 81.953125, 'h': 40, 'label': 'مواد خام', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.002384,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "movements",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 27/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 26/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 25/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 23/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 22/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 21/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 20/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 19/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 18/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 17/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 15/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 14/11/2026"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-edge-layer; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '27/11/2026', 'cls': 'mds-section-title mds-type-title-section'}, {'t': '4 حركات', 'cls': 'mds-section-count'}, {'t': '+12', 'cls': 'mds-money-"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 9,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 71, 'text': 'ورشة الياسمين للخياطة'}, {'c"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 6,
+     "detail": "[{'w': 31.453125, 'h': 48, 'label': 'رجوع إلى المالية', 'visible': True}, {'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.017602,
+    "outRatio": 0.017602
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "driver",
+   "screen": "myJobs",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ب1",
+     "count": 1,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 11,
+     "detail": "11 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 1,
+     "detail": "[{'t': 'عرضك 3 د بانتظار قرار المالك', 'cls': 'mds-object-row-title mds-type-body-stron'}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 135, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 3,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 174, 'h': 40, 'label': 'الطلبات', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.013155,
+    "outRatio": 0.000618
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "driver",
+   "screen": "myJobs",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ب1",
+     "count": 1,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 11,
+     "detail": "11 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 1,
+     "detail": "[{'t': 'عرضك 3 د بانتظار قرار المالك', 'cls': 'mds-object-row-title mds-type-body-stron'}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 135, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 3,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 174, 'h': 40, 'label': 'الطلبات', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.013157,
+    "outRatio": 0.000618
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "supplier",
+   "screen": "myListings",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: عروضي"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '5', 'cls': 'mds-section-count'}, {'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': '22 د / كيسان', 'cls'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 135, 'text': 'ورشة الياسمين للخياطة'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 4,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 95.203125, 'h': 44, 'label': 'عرض جديد', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.013854,
+    "outRatio": 0.000795
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "supplier",
+   "screen": "myListings",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: عروضي"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '5', 'cls': 'mds-section-count'}, {'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': '22 د / كيسان', 'cls'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 135, 'text': 'ورشة الياسمين للخياطة'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 4,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 95.203125, 'h': 44, 'label': 'عرض جديد', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.014223,
+    "outRatio": 0.000866
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "reviewer",
+   "screen": "review",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 9,
+     "detail": "[{'t': '3', 'cls': 'mds-section-count'}, {'t': 'خبز صاج طازج — ربطة 10', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': 'عرض جديد · 1.5 د ·"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 4,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 135, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.013802,
+    "outRatio": 0.000755
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "reviewer",
+   "screen": "reports",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 3,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}, {'t': 'قماش ساتان أبيض — لفّة 25 م', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': '3 بلاغات', 'c"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 135, 'text': 'ورشة الياسمين للخياطة'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.008285,
+    "outRatio": 0.007094
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "reviewer",
+   "screen": "drivers",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 1,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 135, 'text': 'ورشة الياسمين للخياطة'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.003629,
+    "outRatio": 0.002252
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "reviewer",
+   "screen": "review",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 9,
+     "detail": "[{'t': '3', 'cls': 'mds-section-count'}, {'t': 'خبز صاج طازج — ربطة 10', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': 'عرض جديد · 1.5 د ·"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 4,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 135, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.013646,
+    "outRatio": 0.000738
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "reviewer",
+   "screen": "reports",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 3,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}, {'t': 'قماش ساتان أبيض — لفّة 25 م', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': '3 بلاغات', 'c"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 135, 'text': 'ورشة الياسمين للخياطة'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.008285,
+    "outRatio": 0.007094
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "reviewer",
+   "screen": "drivers",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 1,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 135, 'text': 'ورشة الياسمين للخياطة'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 81.0625, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.003629,
+    "outRatio": 0.002252
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "guest",
+   "screen": "market",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 2,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 5,
+     "detail": "[{'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-listing-card-title'}, {'t': 'بسكويت شاي — كرتونة 12 قطعة', 'cls': 'mds-listing-card-title'}, {'t': 'كعك بال"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 5,
+     "detail": "[{'cls': 'mds-listing-card-supplier-name mds-type-caption mds-truncate', 'comp': 'listing-card-supplier-name', 'scrollW': 96, 'clientW': 94, 'text': 'مخبز الأصي"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 4,
+     "detail": "[{'w': 81.953125, 'h': 40, 'label': 'مواد خام', 'visible': True}, {'w': 80.5, 'h': 40, 'label': 'مخبوزات', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.015975,
+    "outRatio": 0.001267
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "guest",
+   "screen": "market",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 2,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 5,
+     "detail": "[{'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-listing-card-title'}, {'t': 'بسكويت شاي — كرتونة 12 قطعة', 'cls': 'mds-listing-card-title'}, {'t': 'كعك بال"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 5,
+     "detail": "[{'cls': 'mds-listing-card-supplier-name mds-type-caption mds-truncate', 'comp': 'listing-card-supplier-name', 'scrollW': 96, 'clientW': 94, 'text': 'مخبز الأصي"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 4,
+     "detail": "[{'w': 81.953125, 'h': 40, 'label': 'مواد خام', 'visible': True}, {'w': 80.5, 'h': 40, 'label': 'مخبوزات', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.005423,
+    "outRatio": 0.000439
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "today",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['now', 'data', 'needs-you', 'data', 'data', 'data', 'needs-you']"
+    },
+    {
+     "rule": "ف-ب4",
+     "count": 7,
+     "detail": "7 أقسام > 6"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: رصيدك"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: طلبات اليوم والغد"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: المستحقات لك 82.500 د"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الالتزامات عليك 1,472 د"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: بيانات غير مكتملة"
+    },
+    {
+     "rule": "ف-ت5",
+     "count": 2,
+     "detail": "صفوف متكررة بين قسمين"
+    },
+    {
+     "rule": "ف-ب1",
+     "count": 2,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 3,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-quote-card', 'mds-card-shell mds-order-card', 'mds-card-shell mds-order-card']"
+    },
+    {
+     "rule": "ف-ل3",
+     "count": 1,
+     "detail": "لا سطح ملوّن في أول شاشة"
+    },
+    {
+     "rule": "ف-ل5",
+     "count": 7,
+     "detail": "7 شارة > 6"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 11,
+     "detail": "11 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': 'الجمعة 27/11/2026', 'cls': 'sim-screen__date'}, {'t': '595.500', 'cls': 'mds-section-count'}, {'t': '271', 'cls': 'mds-money-integer'}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 112, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'a': 'mds-order-row-name mds-type-body-strong', 'b': 'mds-tab-label', 'ox': 47, 'oy': 16}, {'a': 'mds-status-badge-label', 'b': 'mds-tab-label', 'ox': 23, 'oy"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.001954,
+    "outRatio": 0.000489
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "finance",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'data', 'history', 'data']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الحركات"
+    },
+    {
+     "rule": "ف-ب1",
+     "count": 1,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 9,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-debt-card', 'mds-card-shell mds-debt-card', 'mds-card-shell mds-debt-card', 'mds-ca"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 8,
+     "detail": "8 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28, 40]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 13,
+     "detail": "13 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '595', 'cls': 'mds-hero-value-whole'}, {'t': '.500', 'cls': 'mds-hero-value-cents'}, {'t': '5% أعلى من أمس', 'cls': ''}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 9,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 112, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 5,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 62.21875, 'h': 20, 'label': 'من 21 حركة', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.247026,
+    "outRatio": 0.002787
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "orders",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'now']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الجارية"
+    },
+    {
+     "rule": "ف-ب3",
+     "count": 1,
+     "detail": "أقسام فوق 5 صفًا"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 3,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-order-card', 'mds-card-shell mds-order-card', 'mds-card-shell mds-order-card']"
+    },
+    {
+     "rule": "ف-ل5",
+     "count": 14,
+     "detail": "14 شارة > 6"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-edge-layer; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 12,
+     "detail": "12 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '3', 'cls': 'mds-section-count'}, {'t': 'عباءة مطرزة — خيط ذهبي · طلب 1172', 'cls': 'mds-object-row-caption mds-type-caption'}, {'t': '80', 'cl"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 3,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 112, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 24,
+     "detail": "[{'a': 'mds-order-row-caption-part', 'b': 'mds-order-row-swipe-label mds-type-capti', 'ox': 4, 'oy': 19}, {'a': 'mds-order-row-caption-part', 'b': 'mds-order-ro"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 8,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 92.328125, 'h': 44, 'label': 'طلب جديد', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.056195,
+    "outRatio": 0.037494
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "delivery",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'now']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الجارية"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 8,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}, {'t': 'ت1 · من طبربور · طلب 1175', 'cls': 'mds-type-caption'}, {'t': '27/11/2026 · 4:00 م · 3 د', 'cls': ''}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 112, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 102.28125, 'h': 44, 'label': 'اطلب توصيلاً', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.039942,
+    "outRatio": 0.015879
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "market",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 10,
+     "detail": "[{'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-listing-card-title'}, {'t': '22', 'cls': 'mds-money-integer'}, {'t': 'بسكويت شاي — كرتونة 12 قطعة', 'cls': "
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 6,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 112, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 5,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 81.953125, 'h': 40, 'label': 'مواد خام', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.002683,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "movements",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 27/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 26/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 25/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 23/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 22/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 21/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 20/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 19/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 18/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 17/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 15/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 14/11/2026"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-edge-layer; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '27/11/2026', 'cls': 'mds-section-title mds-type-title-section'}, {'t': '4 حركات', 'cls': 'mds-section-count'}, {'t': '+12', 'cls': 'mds-money-"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 15,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 72, 'text': 'ورشة الياسمين للخياطة'}, {'c"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 6,
+     "detail": "[{'w': 31.640625, 'h': 48, 'label': 'رجوع إلى المالية', 'visible': True}, {'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.015525,
+    "outRatio": 0.015525
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "today",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['now', 'data', 'needs-you', 'data', 'data', 'data', 'needs-you']"
+    },
+    {
+     "rule": "ف-ب4",
+     "count": 7,
+     "detail": "7 أقسام > 6"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: رصيدك"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: طلبات اليوم والغد"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: المستحقات لك 82.500 د"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الالتزامات عليك 1,472 د"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: بيانات غير مكتملة"
+    },
+    {
+     "rule": "ف-ت5",
+     "count": 2,
+     "detail": "صفوف متكررة بين قسمين"
+    },
+    {
+     "rule": "ف-ب1",
+     "count": 2,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 3,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-quote-card', 'mds-card-shell mds-order-card', 'mds-card-shell mds-order-card']"
+    },
+    {
+     "rule": "ف-ل3",
+     "count": 1,
+     "detail": "لا سطح ملوّن في أول شاشة"
+    },
+    {
+     "rule": "ف-ل5",
+     "count": 7,
+     "detail": "7 شارة > 6"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 11,
+     "detail": "11 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': 'الجمعة 27/11/2026', 'cls': 'sim-screen__date'}, {'t': '595.500', 'cls': 'mds-section-count'}, {'t': '271', 'cls': 'mds-money-integer'}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 112, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'a': 'mds-order-row-name mds-type-body-strong', 'b': 'mds-tab-label', 'ox': 47, 'oy': 16}, {'a': 'mds-status-badge-label', 'b': 'mds-tab-label', 'ox': 23, 'oy"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.001904,
+    "outRatio": 0.000485
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "finance",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'data', 'history', 'data']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الحركات"
+    },
+    {
+     "rule": "ف-ب1",
+     "count": 1,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 9,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-debt-card', 'mds-card-shell mds-debt-card', 'mds-card-shell mds-debt-card', 'mds-ca"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 8,
+     "detail": "8 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28, 40]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 13,
+     "detail": "13 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '595', 'cls': 'mds-hero-value-whole'}, {'t': '.500', 'cls': 'mds-hero-value-cents'}, {'t': '5% أعلى من أمس', 'cls': ''}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 9,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 112, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 5,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 62.21875, 'h': 20, 'label': 'من 21 حركة', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.247026,
+    "outRatio": 0.002787
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "orders",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'now']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الجارية"
+    },
+    {
+     "rule": "ف-ب3",
+     "count": 1,
+     "detail": "أقسام فوق 5 صفًا"
+    },
+    {
+     "rule": "ف-ب7",
+     "count": 3,
+     "detail": "بطاقات بلا سطح: ['mds-card-shell mds-order-card', 'mds-card-shell mds-order-card', 'mds-card-shell mds-order-card']"
+    },
+    {
+     "rule": "ف-ل5",
+     "count": 14,
+     "detail": "14 شارة > 6"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-edge-layer; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 12,
+     "detail": "12 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '3', 'cls': 'mds-section-count'}, {'t': 'عباءة مطرزة — خيط ذهبي · طلب 1172', 'cls': 'mds-object-row-caption mds-type-caption'}, {'t': '80', 'cl"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 3,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 112, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 24,
+     "detail": "[{'a': 'mds-order-row-caption-part', 'b': 'mds-order-row-swipe-label mds-type-capti', 'ox': 4, 'oy': 19}, {'a': 'mds-order-row-caption-part', 'b': 'mds-order-ro"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 8,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 92.328125, 'h': 44, 'label': 'طلب جديد', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.056195,
+    "outRatio": 0.037494
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "delivery",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت4",
+     "count": 1,
+     "detail": "الترتيب خارج الرُتبة: ['needs-you', 'now']"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: الجارية"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 8,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}, {'t': 'ت1 · من طبربور · طلب 1175', 'cls': 'mds-type-caption'}, {'t': '27/11/2026 · 4:00 م · 3 د', 'cls': ''}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 112, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 102.28125, 'h': 44, 'label': 'اطلب توصيلاً', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.039942,
+    "outRatio": 0.015879
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "market",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 10,
+     "detail": "[{'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-listing-card-title'}, {'t': '22', 'cls': 'mds-money-integer'}, {'t': 'بسكويت شاي — كرتونة 12 قطعة', 'cls': "
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 6,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 112, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 5,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 81.953125, 'h': 40, 'label': 'مواد خام', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.002683,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "movements",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 27/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 26/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 25/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 23/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 22/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 21/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 20/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 19/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 18/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 17/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 15/11/2026"
+    },
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: 14/11/2026"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-edge-layer; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '27/11/2026', 'cls': 'mds-section-title mds-type-title-section'}, {'t': '4 حركات', 'cls': 'mds-section-count'}, {'t': '+12', 'cls': 'mds-money-"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 15,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 72, 'text': 'ورشة الياسمين للخياطة'}, {'c"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 6,
+     "detail": "[{'w': 31.640625, 'h': 48, 'label': 'رجوع إلى المالية', 'visible': True}, {'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.015525,
+    "outRatio": 0.015525
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "driver",
+   "screen": "myJobs",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ب1",
+     "count": 1,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 11,
+     "detail": "11 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 1,
+     "detail": "[{'t': 'عرضك 3 د بانتظار قرار المالك', 'cls': 'mds-object-row-title mds-type-body-stron'}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 136, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 3,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 154, 'h': 40, 'label': 'الطلبات', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.014998,
+    "outRatio": 0.00076
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "driver",
+   "screen": "myJobs",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ب1",
+     "count": 1,
+     "detail": "سطح فيه صف واحد قابل للضغط"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 11,
+     "detail": "11 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 1,
+     "detail": "[{'t': 'عرضك 3 د بانتظار قرار المالك', 'cls': 'mds-object-row-title mds-type-body-stron'}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 136, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 3,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 154, 'h': 40, 'label': 'الطلبات', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.015139,
+    "outRatio": 0.000802
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "supplier",
+   "screen": "myListings",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: عروضي"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '5', 'cls': 'mds-section-count'}, {'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': '22 د / كيسان', 'cls'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 136, 'text': 'ورشة الياسمين للخياطة'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 4,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 95.203125, 'h': 44, 'label': 'عرض جديد', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.015207,
+    "outRatio": 0.000813
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "supplier",
+   "screen": "myListings",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ت6",
+     "count": 1,
+     "detail": "عدد بخلفية ملوّنة خارج «يحتاجك»: عروضي"
+    },
+    {
+     "rule": "ف-م6",
+     "count": 5,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 12,
+     "detail": "[{'t': '5', 'cls': 'mds-section-count'}, {'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': '22 د / كيسان', 'cls'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 136, 'text': 'ورشة الياسمين للخياطة'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 4,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}, {'w': 95.203125, 'h': 44, 'label': 'عرض جديد', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.01636,
+    "outRatio": 0.001074
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "reviewer",
+   "screen": "review",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 9,
+     "detail": "[{'t': '3', 'cls': 'mds-section-count'}, {'t': 'خبز صاج طازج — ربطة 10', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': 'عرض جديد · 1.5 د ·"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 4,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 136, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.016602,
+    "outRatio": 0.001083
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "reviewer",
+   "screen": "reports",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 3,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}, {'t': 'قماش ساتان أبيض — لفّة 25 م', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': '3 بلاغات', 'c"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 136, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.009322,
+    "outRatio": 0.007981
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "reviewer",
+   "screen": "drivers",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 1,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 136, 'text': 'ورشة الياسمين للخياطة'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.004084,
+    "outRatio": 0.002534
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "reviewer",
+   "screen": "review",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 4,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 9,
+     "detail": "[{'t': '3', 'cls': 'mds-section-count'}, {'t': 'خبز صاج طازج — ربطة 10', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': 'عرض جديد · 1.5 د ·"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 4,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 136, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.015399,
+    "outRatio": 0.00084
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "reviewer",
+   "screen": "reports",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 3,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}, {'t': 'قماش ساتان أبيض — لفّة 25 م', 'cls': 'mds-object-row-title mds-type-body-stron'}, {'t': '3 بلاغات', 'c"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 136, 'text': 'ورشة الياسمين للخياطة'}, {'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.009322,
+    "outRatio": 0.007981
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "reviewer",
+   "screen": "drivers",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 3,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.mds-context-bar; HEADER.mds-page-header"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 7,
+     "detail": "7 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28]"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 1,
+     "detail": "[{'t': '1', 'cls': 'mds-section-count'}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-project-switcher-name mds-type-body-strong', 'comp': 'project-switcher-name', 'scrollW': 143, 'clientW': 136, 'text': 'ورشة الياسمين للخياطة'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 40, 'h': 40, 'label': 'اسأل Micro', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.004084,
+    "outRatio": 0.002534
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "guest",
+   "screen": "market",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 2,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 5,
+     "detail": "[{'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-listing-card-title'}, {'t': 'بسكويت شاي — كرتونة 12 قطعة', 'cls': 'mds-listing-card-title'}, {'t': 'كعك بال"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 5,
+     "detail": "[{'cls': 'mds-listing-card-supplier-name mds-type-caption mds-truncate', 'comp': 'listing-card-supplier-name', 'scrollW': 96, 'clientW': 74, 'text': 'مخبز الأصي"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 4,
+     "detail": "[{'w': 81.953125, 'h': 40, 'label': 'مواد خام', 'visible': True}, {'w': 80.5, 'h': 40, 'label': 'مخبوزات', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.010854,
+    "outRatio": 0.000841
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "guest",
+   "screen": "market",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-م6",
+     "count": 2,
+     "detail": "عناصر تلامس الحافة: DIV.sim-app; DIV.sim-arrival__bg"
+    },
+    {
+     "rule": "ف-ح4",
+     "count": 5,
+     "detail": "[{'t': 'طحين أبيض فاخر 50 كغ', 'cls': 'mds-listing-card-title'}, {'t': 'بسكويت شاي — كرتونة 12 قطعة', 'cls': 'mds-listing-card-title'}, {'t': 'كعك بال"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 5,
+     "detail": "[{'cls': 'mds-listing-card-supplier-name mds-type-caption mds-truncate', 'comp': 'listing-card-supplier-name', 'scrollW': 96, 'clientW': 74, 'text': 'مخبز الأصي"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 4,
+     "detail": "[{'w': 81.953125, 'h': 40, 'label': 'مواد خام', 'visible': True}, {'w': 80.5, 'h': 40, 'label': 'مخبوزات', 'visible': True}]"
+    }
+   ],
+   "waiting": [
+    "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
+    "ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد"
+   ],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.008492,
+    "outRatio": 0.000669
+   }
+  }
+ ],
+ "calibration": {}
+}

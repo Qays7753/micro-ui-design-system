@@ -43,7 +43,7 @@ export function DeliveryScreen() {
       />
       <div className="sim-screen__body">
       {needs.length ? (
-        <Section label="يحتاجك" caption={needs.length}>
+        <Section label="يحتاجك" caption={needs.length} data-section-kind="needs-you">
           <div className="sim-cards">
             {needs.map((d) => {
               const valid = d.quotes.find((q) => q.state === 'valid');
@@ -68,7 +68,7 @@ export function DeliveryScreen() {
         </Section>
       ) : null}
       {running.length ? (
-        <Section label="الجارية" caption={running.length}>
+        <Section label="الجارية" caption={running.length} data-section-kind="now" data-primary="">
           <div className="sim-cards">
             {running.map((d) => (
               <OwnerJobCard

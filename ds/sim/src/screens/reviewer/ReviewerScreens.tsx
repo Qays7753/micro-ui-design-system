@@ -43,7 +43,7 @@ export function ReviewScreen() {
       <PageHeader label="المراجعة" />
       <div className="sim-screen__body">
         {items.length ? (
-          <Section label="طابور المراجعة" caption={items.length}>
+          <Section label="طابور المراجعة" caption={items.length} data-section-kind="needs-you" data-primary="">
             <div className="sim-rows">
               {items.map((item) => (
                 <ReviewQueueItem
@@ -81,7 +81,7 @@ export function ReportsScreen() {
       <PageHeader label="البلاغات" />
       <div className="sim-screen__body">
         {items.length ? (
-          <Section label="العروض المبلَّغ عنها" caption={items.length}>
+          <Section label="العروض المبلَّغ عنها" caption={items.length} data-section-kind="needs-you">
             <div className="sim-rows">
               {items.map((item) => (
                 <ReportItem
@@ -117,7 +117,7 @@ export function DriversScreen() {
       <PageHeader label="السائقون" />
       <div className="sim-screen__body">
         {items.length ? (
-          <Section label="طلبات الاعتماد" caption={items.length}>
+          <Section label="طلبات الاعتماد" caption={items.length} data-section-kind="needs-you">
             <div className="sim-rows">
               {items.map((item) => (
                 <ReviewQueueItem

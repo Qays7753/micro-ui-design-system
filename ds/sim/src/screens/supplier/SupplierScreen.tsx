@@ -71,7 +71,7 @@ export function SupplierScreen() {
         label="أجزاء السوق"
       />
       <div className="sim-screen__body">
-        <Section label="عروضي" caption={mine.length}>
+        <Section label="عروضي" caption={mine.length} data-section-kind="now" data-primary="">
           <div className="sim-rows">
             {mine.map((l) => {
               const badge = STATUS[l.status];

@@ -82,6 +82,7 @@ export function MovementsScreen() {
           <Section
             key={group.date}
             label={dateDisplay(group.date) ?? group.date}
+            data-section-kind="history"
             caption={pluralAr(group.list.length, COUNTED)}
           >
             <div className="sim-rows">

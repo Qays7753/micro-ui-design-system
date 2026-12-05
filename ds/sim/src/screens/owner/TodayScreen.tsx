@@ -135,7 +135,7 @@ export function TodayScreen() {
           />
         ) : null}
         <QuickActionsRow onPress={quick} />
-        <Section label={NOW_SECTIONS.balance} caption={amountWord(totalBalance(view.movements))}>
+        <Section label={NOW_SECTIONS.balance} caption={amountWord(totalBalance(view.movements))} data-section-kind="now" data-primary="">
           <Surface>
             {FUNDS.map((f) => (
               <FundCard
@@ -148,7 +148,7 @@ export function TodayScreen() {
           </Surface>
         </Section>
         {todayAndTomorrow.length ? (
-          <Section label={NOW_SECTIONS.todayOrders} caption={todayAndTomorrow.length}>
+          <Section label={NOW_SECTIONS.todayOrders} caption={todayAndTomorrow.length} data-section-kind="data">
             <Surface>
               {todayAndTomorrow.map((o) => (
                 <OrderRow
@@ -164,7 +164,7 @@ export function TodayScreen() {
           </Section>
         ) : null}
         {overdueOrders.length ? (
-          <Section label={NOW_SECTIONS.overdueOrders} caption={overdueOrders.length}>
+          <Section label={NOW_SECTIONS.overdueOrders} caption={overdueOrders.length} data-section-kind="needs-you">
             <Surface>
               {overdueOrders.map((o) => (
                 <OrderRow
@@ -180,7 +180,7 @@ export function TodayScreen() {
           </Section>
         ) : null}
         {overdueReceivables.length ? (
-          <Section label={NOW_SECTIONS.overdueReceivables} caption={overdueReceivables.length}>
+          <Section label={NOW_SECTIONS.overdueReceivables} caption={overdueReceivables.length} data-section-kind="needs-you">
             <Surface>
               {overdueReceivables.map((d) => (
                 <BalanceRow
@@ -195,7 +195,7 @@ export function TodayScreen() {
           </Section>
         ) : null}
         {openReceivables.length ? (
-          <Section label={NOW_SECTIONS.receivables(amountWord(openReceivables.reduce((s, d) => s + d.remaining, 0)))} caption={openReceivables.length}>
+          <Section label={NOW_SECTIONS.receivables(amountWord(openReceivables.reduce((s, d) => s + d.remaining, 0)))} caption={openReceivables.length} data-section-kind="data">
             <Surface>
               {openReceivables.map((d) => (
                 <BalanceRow
@@ -210,7 +210,7 @@ export function TodayScreen() {
           </Section>
         ) : null}
         {openPayables.length ? (
-          <Section label={NOW_SECTIONS.payables(amountWord(openPayables.reduce((s, d) => s + d.remaining, 0)))} caption={openPayables.length}>
+          <Section label={NOW_SECTIONS.payables(amountWord(openPayables.reduce((s, d) => s + d.remaining, 0)))} caption={openPayables.length} data-section-kind="data">
             <Surface>
               {openPayables.map((d) => (
                 <BalanceRow
@@ -225,7 +225,7 @@ export function TodayScreen() {
           </Section>
         ) : null}
         {incomplete.length ? (
-          <Section label="بيانات غير مكتملة" caption={incomplete.length}>
+          <Section label="بيانات غير مكتملة" caption={incomplete.length} data-section-kind="data">
             <Surface>
               {incomplete.map((o) => (
                 <OrderRow
@@ -242,6 +242,7 @@ export function TodayScreen() {
         ) : null}
         <Section
           label="يحتاجك"
+          data-section-kind="needs-you"
           caption={needs.length || undefined}
           onPress={() => dispatch({ type: 'ui/openSheet', id: 'needsYouAll' })}
         >
