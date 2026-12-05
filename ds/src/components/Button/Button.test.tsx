@@ -110,6 +110,20 @@ describe('Button (BRIEF 9.3, 23.2, 23.3)', () => {
     expect(container.querySelector('[data-ds-check="button-md"]')).not.toBeNull();
   });
 
+  it('أ15: the root carries the component default, the caller value replaces it (post-fix proof)', () => {
+    // The أ15 mark rides the ROOT as an attribute (literal BEFORE {...rest}):
+    // the default renders on the root element, and a caller-passed value
+    // replaces it — never the other way around, and never as a text child.
+    const plain = render(<Button>{LABEL}</Button>).container;
+    expect(plain.querySelector('[data-ds-check="button"]')).not.toBeNull();
+    expect(plain.textContent).not.toContain('data-ds-check');
+
+    const custom = render(<Button data-ds-check="button-md">{LABEL}</Button>).container;
+    expect(custom.querySelector('[data-ds-check="button-md"]')).not.toBeNull();
+    expect(custom.querySelector('[data-ds-check="button"]')).toBeNull();
+    expect(custom.textContent).not.toContain('data-ds-check');
+  });
+
   it('exposes its state list for the lab and the gates (BRIEF 9.0)', () => {
     expect(ButtonStates).toContain('loading');
     expect(ButtonStates).toContain('pressed');

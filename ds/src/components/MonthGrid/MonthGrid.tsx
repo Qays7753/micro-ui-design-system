@@ -171,6 +171,7 @@ export function MonthGrid({
       className={classes}
       role="grid"
       aria-label={gridName}
+      data-ds-check="month-grid"
       data-month={`${String(anchor.month).padStart(2, '0')}/${anchor.year}`}
       onKeyDown={mode === 'view' ? undefined : (event) => walkArrows(event)}
       {...rest}
@@ -279,7 +280,7 @@ function DayCell({
   );
 
   return (
-    <span className="mds-month-cell" role="gridcell" aria-selected={selected || rangeStart || rangeEnd || inRange ? true : undefined} data-ds-check="month-grid">
+    <span className="mds-month-cell" role="gridcell" aria-selected={selected || rangeStart || rangeEnd || inRange ? true : undefined}>
       {mode === 'view' ? (
         <span className="mds-month-cell-static" data-day={day.date}>
           {mark}

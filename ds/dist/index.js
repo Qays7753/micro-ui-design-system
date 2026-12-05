@@ -5846,6 +5846,7 @@ function Vn({
       className: v,
       role: "grid",
       "aria-label": S,
+      "data-ds-check": "month-grid",
       "data-month": `${String(k.month).padStart(2, "0")}/${k.year}`,
       onKeyDown: l === "view" ? void 0 : (M) => Ks(M),
       ...g,
@@ -5906,7 +5907,7 @@ function Us({
     i >= 2 ? /* @__PURE__ */ e("span", { className: "mds-month-dot" }) : null,
     i >= 3 ? /* @__PURE__ */ e("span", { className: "mds-month-dot" }) : null
   ] }), N = /* @__PURE__ */ e("span", { className: "mds-month-mark", children: /* @__PURE__ */ e("span", { className: "mds-month-mark-number mds-type-body", children: t.day }) });
-  return /* @__PURE__ */ e("span", { className: "mds-month-cell", role: "gridcell", "aria-selected": n || a || r || s ? !0 : void 0, "data-ds-check": "month-grid", children: m === "view" ? /* @__PURE__ */ c("span", { className: "mds-month-cell-static", "data-day": t.date, children: [
+  return /* @__PURE__ */ e("span", { className: "mds-month-cell", role: "gridcell", "aria-selected": n || a || r || s ? !0 : void 0, children: m === "view" ? /* @__PURE__ */ c("span", { className: "mds-month-cell-static", "data-day": t.date, children: [
     N,
     x
   ] }) : /* @__PURE__ */ c(

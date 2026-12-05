@@ -1435,7 +1435,7 @@ export function App() {
               <BackIcon />
             </IconButton>
           </div>
-          <div className="lab-row lab-row--full" data-ds-check="delivery-icons">
+          <div className="lab-row lab-row--full" data-ds-check="delivery-icons" data-ds-exempt="">
             <span className="lab-label">{t('state.deliveryIcons')}</span>
             {/* أ1 (spec 3.1 §2.4): the four delivery icons at their documented
                 weights and sizes — favorite (heart) regular/fill 20 and fill 24

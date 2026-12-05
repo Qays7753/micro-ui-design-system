@@ -215,6 +215,11 @@ LAYOUT_JS = """
   for (const parent of document.querySelectorAll('*')) {
     if (!visible(parent)) continue;
     if (insideAny(parent, BARS)) continue;
+    // The lab's own data-ds-exempt convention (galleries of documented
+    // DIFFERENT sizes — أ1's delivery-icons garden) marks intentional
+    // same-row height variety; m24 measures rhythm rows, not specimen
+    // galleries. Same convention the other probes already honor.
+    if (parent.closest('[data-ds-exempt]')) continue;
     const kids = Array.from(parent.children).filter(visible);
     if (kids.length < 2) continue;
     // one horizontal band: the children's y-ranges overlap pairwise centers
