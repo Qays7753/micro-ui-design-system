@@ -14,6 +14,7 @@
   --color-canvas: var(--mds-color-canvas);
   --color-surface: var(--mds-color-surface);
   --color-surface-edge: var(--mds-color-surface-edge);
+  --color-surface-focus-edge: var(--mds-color-surface-focus-edge);
   --color-surface-well: var(--mds-color-surface-well);
   --color-surface-pressed: var(--mds-color-surface-pressed);
   --color-track: var(--mds-color-track);

@@ -4,6 +4,7 @@ import { render, fireEvent } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ar, getMoneyTexts,} from '../../i18n/ar';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
+import { tokens } from '../../tokens/tokens';
 import { HeroSurface } from './HeroSurface';
 import { HeroSurfaceStates } from './HeroSurface.states';
 
@@ -90,6 +91,23 @@ describe('HeroSurface (BRIEF 1.5, 23.8 + 1.7 ت2)', () => {
   it('uses no brand-signal-text anywhere (owner terracotta decision)', () => {
     const css = readFileSync(join(__dirname, 'HeroSurface.css'), 'utf8');
     expect(css).not.toContain('brand-signal-text');
+  });
+
+  it('the small line is on-anchor-secondary and the ONE now point is brand-signal at size.chart-now-point (ق4, أ14)', () => {
+    const css = readFileSync(join(__dirname, 'HeroSurface.css'), 'utf8');
+    // the line: role.hero-sparkline (its token value resolved on-anchor-secondary)
+    const lineRule = css.match(/\.mds-hero-sparkline-line\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(lineRule).toContain('stroke: var(--mds-role-hero-sparkline)');
+    // the dot: role.chart-now-point (brand-signal) — NOT the line's role
+    const dotRule = css.match(/\.mds-hero-sparkline-dot\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(dotRule).toContain('stroke: var(--mds-role-chart-now-point)');
+    expect(dotRule).not.toContain('var(--mds-role-hero-sparkline)');
+    // the dot's diameter rides size.chart-now-point through the svg strokeWidth
+    const { container } = render(
+      <HeroSurface label={LABEL} value="1,245.750" draft={[9.1, 8.4, 9.6, 8.8, 10.1, 9.4, 11.2]} />,
+    );
+    const dot = container.querySelector('path.mds-hero-sparkline-dot') as SVGPathElement;
+    expect(dot.getAttribute('stroke-width')).toBe(String(tokens.size['chart-now-point']));
   });
 
   it('renders the small line LAST, full width, at hero-sparkline-height (1.7 ت2.4)', () => {

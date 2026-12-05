@@ -245,8 +245,10 @@
 
 /* 6. The optional small line (23.25, 1.7 ت2.4): 16 under the one line, the
    CONTENT's full width, height hero-sparkline-height 32; stroke
-   signal-line in hero-sparkline with a dot-signal endpoint — the line and
-   its dot are ONE terracotta use (و-2 item 2). With hidden amounts the
+   signal-line in hero-sparkline (on-anchor-secondary — ق4 of
+   VISUAL-REVIEW-1.0) with the ONE «now» endpoint in role.chart-now-point
+   (brand-signal) at size.chart-now-point — terracotta means «now», and
+   nothing else in the drawing spends it. With hidden amounts the
    slot stays, empty (يبقى بلا قيم — 23.22 + 1.7 ت10). */
 .mds-hero-sparkline {
   display: block;
@@ -268,12 +270,16 @@
 }
 
 /* The endpoint dot (1.7 ت2.4 full-width mode): a zero-length round-capped
-   path — its STROKE is the dot (the diameter rides the stroke-width
+   path — its STROKE is the dot (the diameter rides the strokeWidth
    attribute from the token), so it stays a perfect circle under the
-   stretch where a circle would distort into an ellipse. */
+   stretch where a circle would distort into an ellipse.
+   ق4 (VISUAL-REVIEW-1.0, أ14): the line is on-anchor-secondary
+   (role.hero-sparkline) and the ONE «now» point is brand-signal
+   (role.chart-now-point) at size.chart-now-point — terracotta keeps its
+   fixed meaning, «now», and nothing else in the drawing spends it. */
 .mds-hero-sparkline-dot {
   fill: none;
-  stroke: var(--mds-role-hero-sparkline);
+  stroke: var(--mds-role-chart-now-point);
 }
 
 /* RTL (the system's first direction): the series mirrors so the LATEST

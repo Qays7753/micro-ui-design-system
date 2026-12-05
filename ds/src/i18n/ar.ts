@@ -916,6 +916,7 @@ export const arBase = {
   'state.waitingCount': { kind: 'badge', text: 'عدد بانتظارك' },
   'state.markLeadNode': { kind: 'badge', text: 'علامة قائمة' },
   'state.deliveryIcons': { kind: 'badge', text: 'أيقونات التوصيل' },
+  'state.focusSurface': { kind: 'badge', text: 'سطح التركيز' },
   'state.emptySection': { kind: 'badge', text: 'فارغ' },
   'title.tile': { kind: 'title', text: 'البلاطات' },
   'title.manageCompose': { kind: 'title', text: 'تركيب مانج' },

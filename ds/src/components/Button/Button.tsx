@@ -130,6 +130,7 @@ export function Button({
     `mds-button--${variant}`,
     `mds-button--${size}`,
     mode === 'canvas' ? 'mds-button--on-canvas' : '',
+    mode === 'focus' ? 'mds-button--on-focus' : '',
     isPressed ? 'mds-button--pressed' : '',
     sending ? 'mds-button--saving' : '',
     saved ? 'mds-button--saved' : '',

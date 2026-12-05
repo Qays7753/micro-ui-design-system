@@ -1638,6 +1638,30 @@ export function App() {
               </div>
             </Surface>
           </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.focusSurface')}</span>
+            {/* أ14 (ق1/ج2 from VISUAL-REVIEW-1.0): the focus surface — ONE
+                per screen, on the top needs-you/now section. Inside it the
+                secondary Button rides mode="focus" (surface background +
+                hairline surface-edge) and the EntityMark takes
+                entity-bg-canvas automatically (its own descendant rule).
+                The press works (lab-live contract): a toast answers. */}
+            <Surface focus data-ds-check="focus-surface">
+              <div className="lab-row-entity">
+                <EntityMark value={parties[0]} />
+                <span className="lab-name">{t('empty.movements')}</span>
+              </div>
+              <Button
+                variant="secondary"
+                size="sm"
+                mode="focus"
+                data-ds-exempt=""
+                onClick={() => setToastText(t('toast.movementSaved'))}
+              >
+                {t('button.recordPayment')}
+              </Button>
+            </Surface>
+          </div>
         </section>
 
         {/* ---- Well (BRIEF 9.2, 23.1(1)): the inset inside a Surface ---- */}

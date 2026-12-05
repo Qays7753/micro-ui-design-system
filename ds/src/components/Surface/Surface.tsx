@@ -23,6 +23,7 @@ export function Surface({
   children,
   label,
   trailing,
+  focus = false,
   density = 'regular',
   className,
   id,
@@ -32,6 +33,7 @@ export function Surface({
 }: SurfaceProps) {
   const classes = [
     'mds-surface',
+    focus ? 'mds-surface--focus' : '',
     density === 'list' ? 'mds-surface--list' : '',
     className,
   ]

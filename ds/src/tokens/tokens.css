@@ -11,6 +11,7 @@
   --mds-color-canvas: #E8ECEF;
   --mds-color-surface: #FFFFFF;
   --mds-color-surface-edge: #D5DCE0;
+  --mds-color-surface-focus-edge: #B5CFD4;
   --mds-color-surface-well: #E8ECEF;
   --mds-color-surface-pressed: #EEF1F3;
   --mds-color-track: #DDE2E6;
@@ -67,11 +68,14 @@
   --mds-role-today-ring: var(--mds-color-brand-signal);
   --mds-role-now-line: var(--mds-color-brand-signal);
   --mds-role-sparkline-endpoint: var(--mds-color-brand-signal);
-  --mds-role-hero-sparkline: var(--mds-color-brand-signal);
+  --mds-role-hero-sparkline: var(--mds-color-on-anchor-secondary);
   --mds-role-voice-wave: var(--mds-color-brand-signal);
   --mds-role-placeholder: var(--mds-color-text-secondary);
   --mds-role-theme-color: var(--mds-color-canvas);
   --mds-role-money-in: var(--mds-color-status-done-fg);
+  --mds-role-surface-focus: var(--mds-color-brand-selected-bg);
+  --mds-role-surface-focus-pressed: var(--mds-color-brand-selected-pressed);
+  --mds-role-chart-now-point: var(--mds-color-brand-signal);
 
   /* Font stacks and font rules (BRIEF 5.3). */
   --mds-font-display: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;
@@ -288,6 +292,7 @@
   --mds-size-row-with-mark: 72px;
   --mds-size-row-plain: 56px;
   --mds-size-dot-signal: 6px;
+  --mds-size-chart-now-point: 6px;
   --mds-size-row-text-min-width: 96px;
   --mds-size-badge: 24px;
   --mds-size-badge-max-width: 160px;
@@ -351,6 +356,10 @@
   --mds-size-tab-item-max-width: 120px;
   --mds-size-entity-badge: 18px;
   --mds-size-entity-badge-overlap: 4px;
+  --mds-size-choice-cell: 72px;
+  --mds-size-choice-grid-2col-max: 279px;
+  --mds-size-line-item-stepper: 160px;
+  --mds-size-review-card-1col-max: 239px;
   --mds-size-rating-star: 32px;
   --mds-size-title-max-lines: 2px;
   --mds-size-toast-max-lines: 2px;

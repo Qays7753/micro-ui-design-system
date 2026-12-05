@@ -1,0 +1,21 @@
+{
+  "focusSurface": {
+    "backgroundColor": "rgb(230, 239, 241)",
+    "borderTopColor": "rgb(181, 207, 212)",
+    "borderTopWidth": "1px"
+  },
+  "focusButton": {
+    "backgroundColor": "rgb(255, 255, 255)",
+    "borderTopColor": "rgb(213, 220, 224)",
+    "borderTopWidth": "1px"
+  },
+  "focusMark": {
+    "backgroundColor": "rgb(255, 255, 255)"
+  },
+  "sparkline": {
+    "lineStroke": "rgb(168, 196, 201)",
+    "lineStrokeWidth": "2px",
+    "dotStroke": "rgb(217, 119, 87)",
+    "dotStrokeWidth": "6"
+  }
+}

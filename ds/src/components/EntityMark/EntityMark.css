@@ -88,3 +88,14 @@
 .mds-entity-mark--canvas {
   background-color: var(--mds-color-entity-bg-canvas);
 }
+
+/* أ14 (VISUAL-REVIEW-1.0 ق1/ج2): a mark inside a FOCUS surface (Surface
+   focus, role.surface-focus = brand-selected-bg) takes entity-bg-canvas —
+   entity-bg is ~1:1 against brand-selected-bg and reads as nothing there.
+   The badge's own surface ring stays as is (the surface circle reads on
+   the selected background). A component-side adaptation: the composition
+   needs nothing — whatever depth the mark rides at inside the focus
+   surface. */
+.mds-surface--focus .mds-entity-mark {
+  background-color: var(--mds-color-entity-bg-canvas);
+}

@@ -13,11 +13,15 @@ import type { ButtonVariant, Size } from '../../lib/types';
 export type ButtonSize = Extract<Size, 'md' | 'sm'>;
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onPress' | 'onLongPress'> {
     /** Visual weight: primary · secondary · text · danger (23.18). */
-    /** WHERE the button rides (1.7 ت3): `surface` (default — on a white
-     *  surface/card) or `canvas` — a SECONDARY on the canvas floor takes the
-     *  surface background + a hairline surface-edge border, because
-     *  brand-selected-bg is 1.02:1 against canvas and reads as nothing. */
-    mode?: 'surface' | 'canvas';
+    /** WHERE the button rides (1.7 ت3 + VISUAL-REVIEW-1.0 ق1/ج2, unit أ14):
+     *  `surface` (default — on a white surface/card); `canvas` — a SECONDARY
+     *  on the canvas floor takes the surface background + a hairline
+     *  surface-edge border, because brand-selected-bg is 1.02:1 against
+     *  canvas and reads as nothing; `focus` — a SECONDARY on the FOCUS
+     *  surface (Surface focus, role.surface-focus) takes the same surface
+     *  background + surface-edge border treatment (ج2: «الزر الثانوي يصير
+     *  خلفية surface + حد surface-edge، كما في ت3»). */
+    mode?: 'surface' | 'canvas' | 'focus';
     variant?: ButtonVariant;
     /** md (default, 52) · sm (44 inside the 48 touch zone) (23.3). */
     size?: ButtonSize;

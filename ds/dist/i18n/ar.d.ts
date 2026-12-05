@@ -3156,6 +3156,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "أيقونات التوصيل";
     };
+    readonly 'state.focusSurface': {
+        readonly kind: "badge";
+        readonly text: "سطح التركيز";
+    };
     readonly 'state.emptySection': {
         readonly kind: "badge";
         readonly text: "فارغ";
@@ -8377,6 +8381,10 @@ export declare const ar: {
     'state.deliveryIcons': {
         readonly kind: "badge";
         readonly text: "أيقونات التوصيل";
+    };
+    'state.focusSurface': {
+        readonly kind: "badge";
+        readonly text: "سطح التركيز";
     };
     'state.emptySection': {
         readonly kind: "badge";

@@ -65,6 +65,16 @@
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
 }
 
+/* أ14 (VISUAL-REVIEW-1.0 ق1/ج2): a SECONDARY on the FOCUS surface (Surface
+   focus, role.surface-focus = brand-selected-bg) takes the SAME treatment
+   as ت3 — the surface background + a hairline surface-edge border —
+   because brand-selected-bg on itself is invisible (the composition
+   passes mode="focus"). Presses to surface-pressed like the canvas one. */
+.mds-button--secondary.mds-button--on-focus {
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
 .mds-button--text {
   background-color: transparent;
   color: var(--mds-color-brand-text);
@@ -90,6 +100,13 @@
    background is the surface, not brand-selected-bg). */
 .mds-button--secondary.mds-button--on-canvas:active,
 .mds-button--secondary.mds-button--on-canvas[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* أ14: the focus-riding secondary presses to surface-pressed too — its
+   resting background is the surface, not brand-selected-bg. */
+.mds-button--secondary.mds-button--on-focus:active,
+.mds-button--secondary.mds-button--on-focus[data-pressed] {
   background-color: var(--mds-color-surface-pressed);
 }
 

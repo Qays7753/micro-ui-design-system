@@ -37,6 +37,13 @@ describe('EntityMark (BRIEF 23.5, 23.24(4))', () => {
     expect(container.querySelector('.mds-entity-mark--canvas')).not.toBeNull();
   });
 
+  it('a mark inside a FOCUS surface takes entity-bg-canvas automatically (أ14, ق1/ج2)', () => {
+    const css = readFileSync(join(__dirname, 'EntityMark.css'), 'utf8');
+    // entity-bg is ~1:1 against brand-selected-bg (role.surface-focus) — the
+    // descendant rule carries the mark on ANY depth inside the focus surface.
+    expect(css).toMatch(/\.mds-surface--focus \.mds-entity-mark\s*\{[^}]*--mds-color-entity-bg-canvas/);
+  });
+
   it('keeps the first word letter for a multi-word name', () => {
     const { container } = render(<EntityMark value={TWO_WORDS} />);
     expect(container.querySelector('.mds-entity-mark-initial')?.textContent).toBe(SINGLE.slice(0, 1));

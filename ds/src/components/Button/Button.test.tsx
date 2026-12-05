@@ -123,6 +123,22 @@ describe('Button (BRIEF 9.3, 23.2, 23.3)', () => {
     const { container } = render(<Button variant="secondary" mode="canvas">{LABEL}</Button>);
     expect(container.querySelector('.mds-button--on-canvas')).not.toBeNull();
   });
+
+  it('a secondary on the FOCUS surface takes the same surface + hairline treatment (أ14, ق1/ج2)', () => {
+    const css = readFileSync(join(__dirname, 'Button.css'), 'utf8');
+    expect(css).toContain('.mds-button--secondary.mds-button--on-focus');
+    const focusRule = css.match(/\.mds-button--secondary\.mds-button--on-focus\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(focusRule).toContain('background-color: var(--mds-color-surface)');
+    expect(focusRule).toContain('var(--mds-color-surface-edge)');
+    // presses to surface-pressed (its resting background is the surface)
+    expect(css).toMatch(/\.mds-button--secondary\.mds-button--on-focus:active,\s*\.mds-button--secondary\.mds-button--on-focus\[data-pressed\]\s*\{[^}]*--mds-color-surface-pressed/);
+    const { container } = render(<Button variant="secondary" mode="focus">{LABEL}</Button>);
+    expect(container.querySelector('.mds-button--on-focus')).not.toBeNull();
+    // mode="focus" rides the class on ANY variant (the button reports where
+    // it rides) — but the CSS rule styles the SECONDARY only: a primary on
+    // the focus surface keeps brand-anchor (ق1: one hero surface + one
+    // focus surface + one primary button per screen, each its own color).
+  });
 });
 
 describe('Button MANAGE saveState (MANAGE-COMPONENTS-SPECS §3.4, PLAN-MANAGE MA3)', () => {

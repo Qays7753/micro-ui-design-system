@@ -5,6 +5,7 @@ const he = {
     canvas: "#E8ECEF",
     surface: "#FFFFFF",
     "surface-edge": "#D5DCE0",
+    "surface-focus-edge": "#B5CFD4",
     "surface-well": "#E8ECEF",
     "surface-pressed": "#EEF1F3",
     track: "#DDE2E6",
@@ -61,11 +62,14 @@ const he = {
     "today-ring": "brand-signal",
     "now-line": "brand-signal",
     "sparkline-endpoint": "brand-signal",
-    "hero-sparkline": "brand-signal",
+    "hero-sparkline": "on-anchor-secondary",
     "voice-wave": "brand-signal",
     placeholder: "text-secondary",
     "theme-color": "canvas",
-    "money-in": "status-done-fg"
+    "money-in": "status-done-fg",
+    "surface-focus": "brand-selected-bg",
+    "surface-focus-pressed": "brand-selected-pressed",
+    "chart-now-point": "brand-signal"
   },
   font: {
     display: "'Rubik', 'IBM Plex Sans Arabic', sans-serif",
@@ -322,6 +326,7 @@ const he = {
     "row-with-mark": 72,
     "row-plain": 56,
     "dot-signal": 6,
+    "chart-now-point": 6,
     "row-text-min-width": 96,
     badge: 24,
     "badge-max-width": 160,
@@ -405,6 +410,10 @@ const he = {
     "tab-item-max-width": 120,
     "entity-badge": 18,
     "entity-badge-overlap": 4,
+    "choice-cell": 72,
+    "choice-grid-2col-max": 279,
+    "line-item-stepper": 160,
+    "review-card-1col-max": 239,
     "rating-star": 32,
     "title-max-lines": 2,
     "toast-max-lines": 2,
@@ -1846,6 +1855,7 @@ const ta = {
   "state.waitingCount": { kind: "badge", text: "عدد بانتظارك" },
   "state.markLeadNode": { kind: "badge", text: "علامة قائمة" },
   "state.deliveryIcons": { kind: "badge", text: "أيقونات التوصيل" },
+  "state.focusSurface": { kind: "badge", text: "سطح التركيز" },
   "state.emptySection": { kind: "badge", text: "فارغ" },
   "title.tile": { kind: "title", text: "البلاطات" },
   "title.manageCompose": { kind: "title", text: "تركيب مانج" },
@@ -5133,6 +5143,7 @@ function de({
     `mds-button--${t}`,
     `mds-button--${a}`,
     n === "canvas" ? "mds-button--on-canvas" : "",
+    n === "focus" ? "mds-button--on-focus" : "",
     v ? "mds-button--pressed" : "",
     N ? "mds-button--saving" : "",
     M ? "mds-button--saved" : "",
@@ -7994,19 +8005,21 @@ function re({
   children: t,
   label: n,
   trailing: a,
-  density: r = "regular",
-  className: s,
-  id: i,
-  style: l,
-  ref: o,
-  ...m
+  focus: r = !1,
+  density: s = "regular",
+  className: i,
+  id: l,
+  style: o,
+  ref: m,
+  ...h
 }) {
-  const h = [
+  const p = [
     "mds-surface",
-    r === "list" ? "mds-surface--list" : "",
-    s
+    r ? "mds-surface--focus" : "",
+    s === "list" ? "mds-surface--list" : "",
+    i
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("div", { ref: o, id: i, style: l, className: h, ...m, children: [
+  return /* @__PURE__ */ c("div", { ref: m, id: l, style: o, className: p, ...h, children: [
     n || a ? /* @__PURE__ */ c("div", { className: "mds-surface-header", children: [
       n ? /* @__PURE__ */ e("h3", { className: "mds-surface-title", children: n }) : null,
       a ? /* @__PURE__ */ e("div", { className: "mds-surface-action", children: a }) : null
@@ -8019,7 +8032,8 @@ const Xo = [
   "withHeader",
   "withAction",
   "pressed",
-  "list"
+  "list",
+  "focus"
 ];
 function Ee({
   label: t,
@@ -9595,27 +9609,28 @@ function Qn({
   dotClassName: a,
   hidden: r = !1,
   height: s,
-  fullWidth: i = !1
+  fullWidth: i = !1,
+  dotSize: l
 }) {
-  const l = s ?? he.size["sparkline-height"], o = !r && t.length >= 1 ? gd(t, l) : null;
+  const o = s ?? he.size["sparkline-height"], m = !r && t.length >= 1 ? gd(t, o) : null;
   return /* @__PURE__ */ c(
     "svg",
     {
-      viewBox: `0 0 ${ot} ${l}`,
+      viewBox: `0 0 ${ot} ${o}`,
       width: i ? "100%" : ot,
-      height: l,
+      height: o,
       preserveAspectRatio: i ? "none" : void 0,
       focusable: "false",
       children: [
-        o && t.length >= 2 ? /* @__PURE__ */ e(
+        m && t.length >= 2 ? /* @__PURE__ */ e(
           "polyline",
           {
             className: n,
-            points: o.points,
+            points: m.points,
             vectorEffect: i ? "non-scaling-stroke" : void 0
           }
         ) : null,
-        o ? i ? (
+        m ? i ? (
           /* The stretched dot: a zero-length path with a round cap and a
              non-scaling stroke keeps its token diameter and its circle shape
              under any preserveAspectRatio="none" stretch. */
@@ -9623,14 +9638,14 @@ function Qn({
             "path",
             {
               className: a,
-              d: `M ${o.endX.toFixed(2)} ${o.endY.toFixed(2)} L ${o.endX.toFixed(2)} ${o.endY.toFixed(2)}`,
-              strokeWidth: he.size["dot-signal"],
+              d: `M ${m.endX.toFixed(2)} ${m.endY.toFixed(2)} L ${m.endX.toFixed(2)} ${m.endY.toFixed(2)}`,
+              strokeWidth: l ?? he.size["dot-signal"],
               strokeLinecap: "round",
               vectorEffect: "non-scaling-stroke",
               fill: "none"
             }
           )
-        ) : /* @__PURE__ */ e("circle", { className: a, cx: o.endX, cy: o.endY, r: Gn }) : null
+        ) : /* @__PURE__ */ e("circle", { className: a, cx: m.endX, cy: m.endY, r: Gn }) : null
       ]
     }
   );
@@ -9723,7 +9738,8 @@ function xd({ values: t }) {
       height: he.size["hero-sparkline-height"],
       fullWidth: !0,
       lineClassName: "mds-hero-sparkline-line",
-      dotClassName: "mds-hero-sparkline-dot"
+      dotClassName: "mds-hero-sparkline-dot",
+      dotSize: he.size["chart-now-point"]
     }
   ) });
 }

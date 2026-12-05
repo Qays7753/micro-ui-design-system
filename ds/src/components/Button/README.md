@@ -7,7 +7,7 @@
 | الخاصية | القيم | ملاحظات |
 |---|---|---|
 | `variant` | `primary` · `secondary` · `text` · `danger` | الخطر أحمر نصي؛ يمتلئ داخل `ConfirmSheet` فقط (S7) |
-| `mode` | `surface` · `canvas` | أين يركب الزر (1.7 ت3): الثانوي على `canvas` يأخذ خلفية `surface` وحد `hairline` لأن `brand-selected-bg` على الأرضية 1.02:1 |
+| `mode` | `surface` · `canvas` · `focus` | أين يركب الزر (1.7 ت3 + ق1/ج2 من VISUAL-REVIEW-1.0): الثانوي على `canvas` يأخذ خلفية `surface` وحد `hairline` لأن `brand-selected-bg` على الأرضية 1.02:1؛ والثانوي على **سطح التركيز** (`mode="focus"`) المعالجة نفسها لأن الخلفية هناك `role.surface-focus` = `brand-selected-bg` نفسها |
 | `size` | `md` (52) · `sm` (44 داخل منطقة لمس 48) | استدارتان 16 و12، حشوتان 20 و16 |
 | `loading` | `true` / `false` | spinner 20 مكان الأيقونة، العرض ثابت، `aria-busy`؛ التسمية بصيغة الفعل الجاري من التطبيق |
 | `saveState` | `idle` · `sending` · `saved` · `failed` | دورة الحفظ (MANAGE §3.4 ن-خ19): `sending` ينتظر `motion.pending-delay` قبل الدوّار (ت11)، `saved` يرسم ✓ بمقصّ `check-draw`، `failed` يعيد التسمية |
