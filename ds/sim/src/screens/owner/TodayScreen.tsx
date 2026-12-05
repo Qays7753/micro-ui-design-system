@@ -37,7 +37,7 @@ import {
   projectView,
 } from '../parts';
 import { DEBT_KIND_WORDS, FUNDS, SIM_TODAY, debtAgeWord, fundBalance, orderStatusOf, totalBalance } from '../../data';
-import { arDigits, time12 } from '../../format';
+import { dateDisplay, time12 } from '../../format';
 import { NOW_SECTIONS, SCREEN_NAMES, TODAY_LINE } from '../../texts';
 
 /** كلمات الحالات الخمس كما في شاشة الطلبات (§4.1). */
@@ -46,14 +46,14 @@ const STATUS_WORDS: Record<string, string> = {
   completed: 'مكتمل', cancelled: 'ملغى',
 };
 
-/** سطر الموعد لبطاقة يحتاجك (نفس صياغة شاشة الطلبات) — بأرقام عربية. */
+/** سطر الموعد لبطاقة يحتاجك (نفس صياغة شاشة الطلبات) — أرقام غربية DD/MM/YYYY (ف-ح4). */
 function appointmentLine(o: { dueDate: string | null; time: string | null }): string {
   const t = o.time ? time12(o.time) : null;
   if (o.dueDate === SIM_TODAY) return t ? `التسليم اليوم ${t}` : 'التسليم اليوم';
   const tomorrow = new Date(`${SIM_TODAY}T00:00:00Z`);
   tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
   if (o.dueDate === tomorrow.toISOString().slice(0, 10)) return t ? `التسليم غداً ${t}` : 'التسليم غداً';
-  const d = o.dueDate ? arDigits(o.dueDate.split('-').reverse().join('/')) : null;
+  const d = o.dueDate ? dateDisplay(o.dueDate) : null;
   if (d && t) return `التسليم ${d} · ${t}`;
   if (d) return `التسليم ${d}`;
   return t ? `التسليم ${t}` : '';
@@ -109,7 +109,7 @@ export function TodayScreen() {
       <ContextBarShell />
       <PageHeader label={SCREEN_NAMES.today} />
       <div className="sim-screen__body sim-screen__body--with-quickbar">
-        <p className="sim-screen__date">{arDigitsDateLine()}</p>
+        <p className="sim-screen__date">{TODAY_LINE}</p>
         {view.movements.some((m) => m.saved) && FUNDS.some((f) => fundBalance(view.movements, f.id) < 0) ? (
           <InlineBanner
             tone="info"
@@ -257,7 +257,7 @@ export function TodayScreen() {
                       key={o.id}
                       mode="compact"
                       label={o.customer}
-                      caption={[o.content, `طلب ${o.id}`, o.dueDate ? arDigits(o.dueDate.split('-').reverse().join('/')) : '—'].filter(Boolean)}
+                      caption={[o.content, `طلب ${o.id}`, o.dueDate ? dateDisplay(o.dueDate)! : '—'].filter(Boolean)}
                       status={{ label: 'متأخر', tone: 'waiting' }}
                       onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                     />
@@ -268,7 +268,7 @@ export function TodayScreen() {
                 <OrderRow
                   mode="compact"
                   label={overdueOrders[0]!.customer}
-                  caption={[overdueOrders[0]!.content, `طلب ${overdueOrders[0]!.id}`, overdueOrders[0]!.dueDate ? arDigits(overdueOrders[0]!.dueDate.split('-').reverse().join('/')) : '—'].filter(Boolean)}
+                  caption={[overdueOrders[0]!.content, `طلب ${overdueOrders[0]!.id}`, overdueOrders[0]!.dueDate ? dateDisplay(overdueOrders[0]!.dueDate)! : '—'].filter(Boolean)}
                   status={{ label: 'متأخر', tone: 'waiting' }}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${overdueOrders[0]!.id}` })}
                 />
@@ -320,7 +320,7 @@ export function TodayScreen() {
                       key={o.id}
                       mode="compact"
                       label={o.customer}
-                      caption={[o.content, `طلب ${o.id}`, o.time ? time12(o.time)! : o.dueDate ? arDigits(o.dueDate.split('-').reverse().join('/')) : '—'].filter(Boolean)}
+                      caption={[o.content, `طلب ${o.id}`, o.time ? time12(o.time)! : o.dueDate ? dateDisplay(o.dueDate)! : '—'].filter(Boolean)}
                       status={{ label: 'مجدول', tone: 'neutral' }}
                       onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                     />
@@ -356,11 +356,4 @@ function pluralCount(n: number): string {
   if (n === 2) return 'من عميلين';
   if (n <= 10) return `من ${n} عملاء`;
   return `من ${n} عميل`;
-}
-
-/** سطر التاريخ بأرقام عربية-هندية (ف-ح4) على صيغة DD/MM/YYYY. */
-function arDigitsDateLine(): string {
-  const m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(TODAY_LINE);
-  if (!m) return TODAY_LINE;
-  return TODAY_LINE.replace(m[0], arDigits(m[0]));
 }

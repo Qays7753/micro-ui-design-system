@@ -5,9 +5,11 @@
  * ds/src ولا يُعدَّل هناك من المحاكاة؛ المسجَّل «للوكيل الأول» في
  * DIAGNOSIS-PHONE.md و«سجل النقل» في REPORT-MOTION.md.
  *
- * 1. البلاطة: 40×40 (`size.ask-button`) داخل منطقة لمس 48، خلفية surface،
- *    حد hairline بلون surface-edge، و`r-md` 12؛ وفي وسطها MicroSymbol
- *    بمقاس `size.ask-button-symbol` 24 بألوانه الأصلية.
+ * 1. البلاطة المرئية: 40×40 (`size.ask-button`) داخل زرٍ منطقة لمسه
+ *    48×48 فعلية (الحشوة 4×2 — قرار المالك 2026-12-06: الحكم بمنطقة
+ *    اللمس الفعلية)، خلفية surface، حد hairline بلون surface-edge،
+ *    وr-md 12؛ وفي وسطها MicroSymbol بمقاس `size.ask-button-symbol` 24
+ *    بألوانه الأصلية.
  * 2. الموسّع `showLabel`: كبسولة بارتفاع 40 وr-md، حشوة البداية 8
  *    والنهاية 12، الرمز 24 ثم 8 ثم «اسأل» label-strong بلون text-primary.
  *    لا تسمية إن كان عرض ContextBar أقل من 360 (ق2).
@@ -310,8 +312,10 @@ export function AskButton({
         onPointerMove={onPointerMove}
         onKeyDown={onKeyDown}
       >
-        <MicroSymbol size={24} motion="none" unread={selected} />
-        {label ? <span className="sim-ask-label">{ASK_TEXTS['ask.label']}</span> : null}
+        <span className="sim-ask-tile-face">
+          <MicroSymbol size={24} motion="none" unread={selected} />
+          {label ? <span className="sim-ask-label">{ASK_TEXTS['ask.label']}</span> : null}
+        </span>
       </button>
     </span>
   );

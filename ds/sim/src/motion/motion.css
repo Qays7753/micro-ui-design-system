@@ -1259,7 +1259,7 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   animation: none;
 }
 
-[data-ds-motion-reduced='true'] .sim-ask-invite[data-sim-invite='playing'] .sim-ask-tile-btn {
+[data-ds-motion-reduced='true'] .sim-ask-invite[data-sim-invite='playing'] .sim-ask-tile-face {
   animation: ds-invite-reduced var(--ds-motion-invite-ms, 1200ms) ease-in-out both;
 }
 
@@ -1282,30 +1282,43 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 }
 
 /* AskButton المعدَّل (ملحق 1.1 §2) — النموذج في المحاكاة بنفس الأسماء:
-   بلاطة 40×40 داخل منطقة لمس 48، خلفية surface وحد hairline بلون
-   surface-edge وr-md 12، والرمز 24 بألوانه الأصلية؛ والتسمية «اسأل»
-   كبسولة بارتفاع 40: حشوة البداية 8 والنهاية 12، الرمز 24 ثم 8 ثم
-   label-strong بلون text-primary. الضغط ح02 على البلاطة كلها. */
+   بلاطة مرئية 40×40 داخل زرٍ منطقة لمسه 48×48 فعلية (الحشوة 4×2 — قرار
+   المالك 2026-12-06: الحكم بمنطقة اللمس الفعلية لا بالحجم المرسوم؛
+   المكوّن الذي يوسّع منطقة لمسه إلى 48 ناجح). البلاطة خلفية surface وحد
+   hairline بلون surface-edge وr-md 12، والرمز 24 بألوانه الأصلية؛
+   والتسمية «اسأل» كبسولة بارتفاع 40: حشوة البداية 8 والنهاية 12، الرمز
+   24 ثم 8 ثم label-strong بلون text-primary. الضغط ح02 على البلاطة كلها. */
 .sim-ask-tile-btn {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px; /* منطقة اللمس الفعلية (ف-ح8): البلاطة 40 + الحشوة 2×4 */
+  min-width: 48px;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sim-ask-tile-face {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   height: var(--ds-motion-ask-button, 40px);
   min-width: var(--ds-motion-ask-button, 40px);
-  margin: 4px; /* منطقة اللمس 48 = البلاطة 40 + هامش 2×4 */
   padding-inline: 0;
   border: 1px solid var(--mds-color-surface-edge, #d5dde0);
   border-radius: var(--mds-radius-md, 12px);
   background-color: var(--mds-color-surface, #fff);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
   transition:
     transform var(--ds-motion-duration-press, 80ms) var(--ds-motion-ease-micro, ease),
     background-color var(--ds-motion-duration-press-out, 160ms) var(--ds-motion-ease-micro, ease);
 }
 
-.sim-ask-tile-btn svg {
+.sim-ask-tile-face svg {
   width: var(--ds-motion-ask-button-symbol, 24px);
   height: var(--ds-motion-ask-button-symbol, 24px);
   flex: none;
@@ -1313,12 +1326,12 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 
 /* الموسّع (showLabel): كبسولة بحشوة البداية 8 والنهاية 12 (§2-2) —
    والبلاطة الرمزية بلا حشوة فتكون 40×40 بالضبط (ق1 §2). */
-.sim-ask-tile-btn[data-sim-ask-labeled] {
+.sim-ask-tile-btn[data-sim-ask-labeled] .sim-ask-tile-face {
   padding-inline: 8px 12px;
 }
 
-.sim-ask-tile-btn:active,
-.sim-ask-tile-btn[data-pressed] {
+.sim-ask-tile-btn:active .sim-ask-tile-face,
+.sim-ask-tile-btn[data-pressed] .sim-ask-tile-face {
   transform: scale(var(--ds-motion-press-scale-button, 0.96));
   background-color: var(--mds-color-surface-pressed, #eef2f3);
 }

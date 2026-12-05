@@ -81,7 +81,7 @@ function statusOf(o: Order) {
 /** ISO 'YYYY-MM-DD' → 'D/M/YYYY' (PeriodSwitcher's date words). */
 function isoToDmy(iso: string): string {
   const [y, m, d] = iso.split('-');
-  return `${Number(d)}/${Number(m)}/${y}`;
+  return `${d}/${m}/${y}`; // DD/MM/YYYY بأرقام غربية (ف-ح4)
 }
 
 /** 'D/M/YYYY' → ISO 'YYYY-MM-DD' (PeriodSwitcher reports DD/MM/YYYY). */

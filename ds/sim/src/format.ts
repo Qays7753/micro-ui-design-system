@@ -27,19 +27,14 @@ export function time12(time: string | null | undefined): string | null {
   return `${h}:${String(m).padStart(2, '0')} ${period}`;
 }
 
-/** ISO 'YYYY-MM-DD' → 'D/M/YYYY'. */
+/** ISO 'YYYY-MM-DD' → 'DD/MM/YYYY' (ف-ح4: صيغة كاملة بأرقام غربية 0–9).
+ * الأجزاء لا تُبطَّن بـ Number() كي تبقى الصيغة DD (لا D) — الموجز §8:
+ * «الأرقام: 0 إلى 9 الغربية فقط، في كل مكان»، وف-ح4 حدها 0 حروف
+ * U+0660–U+0669 (ممنوعة لا مطلوبة). */
 export function dateDisplay(iso: string | null | undefined): string | null {
   if (!iso) return null;
   const [y, m, d] = iso.split('-');
-  return `${Number(d)}/${Number(m)}/${y}`;
-}
-
-/** ف-ح4: تحويل الأرقام اللاتينية في نص العرض إلى العربية-الهندية
- *  (U+0660–U+0669) — تُستعمل للسطور التي تصوغ التواريخ والتعداد خارج
- *  مكوّنات المال (المال مسألة المكتبة: format-money مسجّل للوكيل الأول). */
-const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'] as const;
-export function arDigits(s: string): string {
-  return s.replace(/[0-9]/g, (ch) => AR_DIGITS[Number(ch)]);
+  return `${d}/${m}/${y}`;
 }
 
 /** جولة المستخدم: the temporary time input for the order form until the

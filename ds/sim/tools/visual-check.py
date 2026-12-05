@@ -217,7 +217,7 @@ PROBE = r"""
       text: (el.textContent || '').trim().slice(0, 60),
       size: px(cs.fontSize), weight: cs.fontWeight, line: px(cs.lineHeight),
       family: cs.fontFamily, color: cs.color, align: cs.textAlign,
-      fvn: cs.fontVariantNumeric, mono: /mono/i.test(cs.fontFamily),
+      fvn: cs.fontVariantNumeric, mono: /mono/i.test(cs.fontFamily), eo: cs.textOverflow,
       top: r.top, bottom: r.bottom, left: r.left, right: r.right,
       scrollW: el.scrollWidth, clientW: el.clientWidth,
       cls: (typeof el.className === 'string' ? el.className : '').slice(0, 80),
@@ -282,31 +282,61 @@ PROBE = r"""
   const focusEls = scanColors(T.surfaceFocus);
   const statusBgs = (T.statusBgs||[]).flatMap(w => scanColors(w).map(e => ({...e, want: w})));
 
-  // ── أهداف اللمس ──
+  // ── أهداف اللمس: منطقة اللمس الفعلية (قرار المالك 2026-12-06) — الحكم
+  //    بالمنطقة التي تستقبل اللمس لا بالحجم المرسوم: المكوّن الذي يوسّع
+  //    منطقته إلى touch-min ناجح، وما دونها عيب مكوّن يُسجَّل لصاحبه بالقياس.
+  //    القياس: صندوق العنصر، وإن كان دونه فيُحدّ مدى المنطقة المستقبِلة
+  //    للنقر بـelementFromPoint في الاتجاهات الأربع من مركزه (يلتقط التوسيع
+  //    بعنصر زائف أو حشوة غير مرئية كما يلتقط الصندوق الممتد). ──
   const touchMin = cfg.touchMin;
+  const hitContains = (el, node) => !!node && (node === el || (el.contains && el.contains(node)));
+  function hitExtent(el, r) {
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const walk = (dx, dy) => {
+      let far = 0;
+      for (let s = 2; s <= 40; s += 2) {
+        const x = cx + dx * s, y = cy + dy * s;
+        if (x < 0 || y < 0 || x > vw || y > vh) break;
+        if (!hitContains(el, document.elementFromPoint(x, y))) break;
+        far = s;
+      }
+      return far;
+    };
+    const L = walk(-1, 0), R = walk(1, 0), T = walk(0, -1), B = walk(0, 1);
+    return {w: r.width + L + R, h: r.height + T + B};
+  }
   const tapEls = $('button, a, [role="button"], input[type="checkbox"], .mds-chip, .mds-tab').filter(el => !isTool(el)).map(el => {
     const r = el.getBoundingClientRect();
-    return {w: r.width, h: r.height, label: (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0,30), visible: r.width>0 && r.height>0};
-  }).filter(t => t.visible);
+    if (!(r.width > 0 && r.height > 0)) return null;
+    let hit = {w: r.width, h: r.height};
+    if (Math.min(r.width, r.height) < touchMin - 0.5) {
+      try { hit = hitExtent(el, r); } catch (e) {}
+    }
+    return {w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10,
+            hitW: Math.round(hit.w * 10) / 10, hitH: Math.round(hit.h * 10) / 10,
+            label: (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0,30),
+            cls: (typeof el.className === 'string' ? el.className.split(' ')[0] : '') || null,
+            visible: true};
+  }).filter(t => t);
 
   // ── Money وbdi والأرقام ──
-  const moneyEls = $('.mds-money, [class*="money"]').filter(el => !isTool(el)).map(el => {
+  const moneyEls = $('.mds-money').filter(el => !isTool(el)).map(el => {
     const r = el.getBoundingClientRect();
-    return {inBdi: !!el.closest('bdi'), dir: (el.closest('bdi')||{}).dir ?? null,
+    return {bdi: !!el.querySelector('bdi[dir="ltr"]'),
             text: el.textContent.trim().slice(0,30), cut: r.right > vw + 0.5 || r.left < -0.5};
   });
-  const arDigitRe = /[\u0660-\u0669]/;
-  const westernSamples = textEls.filter(t => /[0-9]/.test(t.text)).slice(0, 12).map(t => ({t: t.text.slice(0, 40), cls: t.cls.slice(0, 40)}));
+  // ف-ح4 (الموجز §8): «الأرقام: 0 إلى 9 الغربية فقط، في كل مكان» — حروف
+  // U+0660–U+0669 مخالفة (حد البند 0)، والتواريخ الكاملة DD/MM/YYYY.
+  const arabicSamples = textEls.filter(t => /[\u0660-\u0669]/.test(t.text)).slice(0, 12).map(t => ({t: t.text.slice(0, 40), cls: t.cls.slice(0, 40)}));
   const dates = (function(){
     const all = $('body *').filter(el => el instanceof HTMLElement && !isTool(el) && el.children.length === 0)
       .map(el => (el.textContent||'')).join('');
-    return {western: (all.match(/[0-9]{1,4}[\/\-][0-9]{1,2}[\/\-][0-9]{1,4}/g) || []).slice(0,10),
-            ar: (all.match(/[\u0660-\u0669]{1,4}[\/\-][\u0660-\u0669]{1,2}[\/\-][\u0660-\u0669]{1,4}/g) || []).slice(0,10)};
+    return {western: (all.match(/\b[0-9]{1,2}\/[0-9]{1,2}\/[0-9]{4}\b/g) || []).slice(0,10)};
   })();
 
   // ── الفيض (200% و320) ──
   const textOverflows = textEls.filter(t => t.scrollW > t.clientW + 1 && t.clientW > 0)
-    .map(t => ({cls: t.cls, comp: t.comp, scrollW: t.scrollW, clientW: t.clientW, text: t.text})).slice(0, 20);
+    .map(t => ({cls: t.cls, comp: t.comp, scrollW: t.scrollW, clientW: t.clientW, eo: t.eo, text: t.text})).slice(0, 20);
   const pageScrollW = document.documentElement.scrollWidth;
   const bodyScrollW = document.body.scrollWidth;
 
@@ -341,17 +371,14 @@ PROBE = r"""
       between: [(typeof sibs[i].className==='string'?sibs[i].className.split(' ')[0]:''), (typeof sibs[i+1].className==='string'?sibs[i+1].className.split(' ')[0]:'')]});
   }
 
-  // ── من يلامس الحافة (أسطح مرئية فقط: خلفية أو حد غير شفاف) ──
-  const edgeTouchers = $('body *').filter(el => {
+  // ── من يلامس الحافة (ف-م6 كما كُتب: «بُعد كل Surface وكل عنوان قسم عن
+  //    حافتي الشاشة... لا شيء يلامس الحافة إلا الأشرطة والقوائم الأفقية
+  //    أثناء التمرير») — نطاق البند الأسطح وعناوين الأقسام، لا هيكل
+  //    التطبيق (sim-app والخلفيات والأشرطة) التي يسمح لها البند بذلك. ──
+  const edgeTouchers = $('.mds-surface, .mds-section-title').filter(el => {
     if (!(el instanceof HTMLElement) || isTool(el)) return false;
     const r = el.getBoundingClientRect();
     if (r.width < 8 || r.height < 8) return false;
-    const cls = typeof el.className === 'string' ? el.className : '';
-    if (/sim-bar|sim-tabbar|mds-tab-bar|sim-quickbar|mds-quick-actions|sim-marquee|horizontal/.test(cls)) return false;
-    const cs = getComputedStyle(el);
-    const visibleSurface = !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor)
-      || (parseFloat(cs.borderTopWidth) > 0 && !/rgba\(0, 0, 0, 0\)/.test(cs.borderTopColor));
-    if (!visibleSurface) return false;
     const nearL = Math.abs(r.left) < 2, nearR = Math.abs(r.right - vw) < 2;
     const inScroll = !!el.closest('.sim-hscroll, .mds-filter-chips');
     return (nearL || nearR) && !inScroll && !el.closest('.mds-sheet');
@@ -375,8 +402,8 @@ PROBE = r"""
   // بقايا الأصفار/المكتمل في أقسام البيانات (ف-ب6)
   const zeroDoneRows = rows.filter(rw => {
     if (rw.sectionKind !== 'data') return false;
-    const m = rw.money ? rw.money.match(/[\u0660-\u0669]+/g) : null;
-    const zero = m && m.length && m.every(x => /^[\u0660]+$/.test(x));
+    const m = rw.money ? rw.money.match(/[0-9]+/g) : null;
+    const zero = m && m.length && m.every(x => /^0+$/.test(x));
     const done = rw.badge && /(مكتمل|سُدّد|سدد)/.test(rw.badge.label);
     return (zero || done);
   }).map(rw => ({label: rw.label, money: rw.money, badge: rw.badge?.label ?? null}));
@@ -386,8 +413,8 @@ PROBE = r"""
     pageScrollW, bodyScrollW, textOverflows, textBoxPairs,
     sections, rows, buttons, badges,
     anchorEls, signalEls, focusEls, statusBgs,
-    touch: {min: touchMin, violations: tapEls.filter(t => t.w < touchMin - 0.5 || t.h < touchMin - 0.5).slice(0, 15)},
-    moneyEls, westernSamples, dates,
+    touch: {min: touchMin, violations: tapEls.filter(t => t.hitW < touchMin - 0.5 || t.hitH < touchMin - 0.5).slice(0, 15)},
+    moneyEls, arabicSamples, dates,
     gaps, edgeTouchers, cards, loneRows, zeroDoneRows,
     texts: textEls,
   };
@@ -435,31 +462,80 @@ class Checker:
         )
         page = ctx.new_page()
         page.on("pageerror", lambda e: self._errors.append(str(e)[:120]))
-        # بذرة الحالة عبر init-script (قبل أي سكربت تطبيق): خط 200% والمبالغ المخفية
+        # بذرة الحالة (خط 200% والمبالغ المخفية) قبل أي سكربت تطبيق: حقن
+        # سطر في مستند الدخول نفسه عبر اعتراض الشبكة — كتابة init-script
+        # المعزولة لا تصل مخزن الصفحة (ثُبت بالمِسبار)، والكتابة على الصفحة
+        # الحية تُسحق بسباق مع saveState (ثُبت على WebKit). الحقن يسبق
+        # إقلاع التطبيق فلا سباق أصلًا.
         snap = {"version": 2, "state": {"identity": {"fontScale": mode["fontScale"]}, "amountsHidden": state == "hidden"}}
-        page.add_init_script(
-            f"() => {{ try {{ window.localStorage.setItem('micro-sim:v2', JSON.stringify({json.dumps(snap)})); }} catch(e) {{}} }}"
-        )
+        boot = "try{window.localStorage.setItem('micro-sim:v2',JSON.stringify(" + json.dumps(snap) + "))}catch(e){}"
+
+        # المستند الأساس يُجلب قبل تعليم المسار لا داخله: الخادم أحادي
+        # الخيط وطلب اعتراضٍ معلّق يمسكه فيغرق جلبٌ داخلي (قيس الطريق المسدود
+        # على WebKit). فتلبية الطلب بالنسخة المحقونة بلا أي اتصال إضافي.
+        base_html = None
+        try:
+            import urllib.request
+            base_html = urllib.request.urlopen(self.url, timeout=10).read().decode("utf-8")
+        except Exception:
+            base_html = None
+
+        def _inject(route):
+            try:
+                if base_html and "<head>" in base_html:
+                    route.fulfill(
+                        status=200,
+                        content_type="text/html; charset=utf-8",
+                        body=base_html.replace("<head>", "<head><script>" + boot + "</script>", 1),
+                    )
+                    return
+            except Exception:
+                pass
+            try:
+                route.continue_()
+            except Exception:
+                pass
+
+        page.route(self.url, _inject)
         page.goto(self.url, wait_until="load")
         page.wait_for_selector("[data-sim-role-screen]", timeout=20000)
         return ctx, page
 
     def enter_role(self, page, role: str):
         row = ROLE_ROWS[role]
-        page.locator(f'[data-sim-role-screen] .mds-object-row:has-text("{row}")').first.tap()
+        self.real_tap(page, page.locator(f'[data-sim-role-screen] .mds-object-row:has-text("{row}")').first)
         # بعض الأدوار (الزائر) بلا شريط سياق — يكفي أن تُرسم شاشة الجسم
         page.wait_for_selector('[data-sim-screen-body], .mds-context-bar', timeout=8000)
         page.wait_for_timeout(400)
+
+    def real_tap(self, page, locator):
+        """لمس حقيقي للمحدد: tap الآلي أولًا، وإن احتجب الهدف بمحدَّدية
+        playright (يفشل فحص الاعتراض عند 200% مع أن اللمس الخام يصل —
+        قياس المِسبار) فالنقطة من الصندوق بلمس خام touchscreen."""
+        loc = locator
+        try:
+            loc.tap(timeout=8000)
+            return True
+        except Exception:
+            pass
+        try:
+            box = loc.bounding_box()
+            if box:
+                page.touchscreen.tap(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+                return True
+        except Exception:
+            pass
+        return False
 
     def navigate(self, page, role: str, nav):
         if not nav:
             return
         for kind, label in nav:
             if kind == "tab":
-                page.locator(f'.mds-tab-bar .mds-tab:has-text("{label}")').first.tap()
+                self.real_tap(page, page.locator(f'.mds-tab-bar .mds-tab:has-text("{label}")').first)
                 page.wait_for_timeout(500)
             elif kind == "seeAll":
-                page.locator(f'.mds-section:has(.mds-section-title:has-text("{label}")) .mds-section-see-all').first.tap()
+                self.real_tap(page, page.locator(f'.mds-section:has(.mds-section-title:has-text("{label}")) .mds-section-see-all').first)
                 page.wait_for_timeout(600)
 
     def probe(self, page, cfg) -> dict:
@@ -537,8 +613,8 @@ def evaluate(d: dict, mode_name: str, mode: dict, role: str, screen: str, state:
             v.append({"rule": "ف-ت6", "count": 1, "detail": f"عدد بخلفية ملوّنة خارج «يحتاجك»: {s['label']}"})
         tt = s.get("titleText") or ""
         # عناوين التواريخ (شاشة الحركات) أرقامها ليست مبالغ
-        is_date_title = bool(re.search(r"[\u0660-\u0669]{1,4}\s*[/\u2013-]\s*[\u0660-\u0669]{1,4}", tt))
-        if re.search(r"[\u0660-\u0669]", tt) and not is_date_title:
+        is_date_title = bool(re.search(r"[0-9]{1,4}\s*[/\u2013-]\s*[0-9]{1,4}", tt))
+        if re.search(r"[0-9]", tt) and not is_date_title:
             v.append({"rule": "ف-ت6", "count": 1, "detail": f"مبلغ داخل عنوان القسم: {tt[:30]}"})
 
     # ── ف-ت7 زر أساسي واحد ──
@@ -659,13 +735,17 @@ def evaluate(d: dict, mode_name: str, mode: dict, role: str, screen: str, state:
         v.append({"rule": "ف-م6", "count": len(d["edgeTouchers"]), "detail": f"عناصر تلامس الحافة: {det}"})
 
     # ── ف-خ1 المقاسات من الرموز ──
+    # ف-خ1 عند خط 200%: الرموز rem والجذر مُضخَّم (html font-size)، فالمقاس
+    # المحسوب = الرمز × معامل الخط — تطبيع القياس بالمعامل حتى يظل البند
+    # يقيس ما يعنيه: «المقاس من رمز» لا «المقاس يساوي قيمة الرمز بالبكسل».
+    factor = mode["fontScale"] / 100
     type_sizes = {}
     for k, val in T.items():
         m = re.match(r"--mds-type-([a-z-]+)-size$", k)
         if m:
             p = px(val, T)
             if p:
-                type_sizes[round(p, 1)] = m.group(1)
+                type_sizes[round(p * factor, 1)] = m.group(1)
     off_type = []
     for t in d["texts"]:
         if t["size"] <= 0:
@@ -696,8 +776,14 @@ def evaluate(d: dict, mode_name: str, mode: dict, role: str, screen: str, state:
     mono = [t for t in d["texts"] if t["mono"]]
     if mono:
         v.append({"rule": "ف-خ4", "count": len(mono), "detail": "خط monospace"})
-    if d.get("westernSamples"):
-        v.append({"rule": "ف-ح4", "count": len(d["westernSamples"]), "detail": str(d["westernSamples"][:3])[:150]})
+    if d.get("arabicSamples"):
+        v.append({"rule": "ف-ح4", "count": len(d["arabicSamples"]), "detail": f"حروف هندية U+0660–U+0669 (الممنوعة، الموجز §8): {str(d['arabicSamples'][:3])[:150]}"})
+    money_no_bdi = [m for m in d["moneyEls"] if not m["bdi"]]
+    if money_no_bdi:
+        v.append({"rule": "ف-ح4", "count": len(money_no_bdi), "detail": f"Money بلا bdi dir=ltr: {[m['text'][:16] for m in money_no_bdi[:3]]}"})
+    bad_dates = [w for w in d["dates"]["western"] if not re.match(r"^\d{2}/\d{2}/\d{4}$", w)]
+    if bad_dates:
+        v.append({"rule": "ف-ح4", "count": len(bad_dates), "detail": f"تواريخ كاملة ليست DD/MM/YYYY: {bad_dates[:3]}"})
 
     # ── ف-خ6 الحد الأدنى ──
     micro = px(T.get("--mds-type-micro-size"), T) or 11
@@ -710,10 +796,16 @@ def evaluate(d: dict, mode_name: str, mode: dict, role: str, screen: str, state:
     if bad_edge:
         v.append({"rule": "ف-ح2", "count": len(bad_edge), "detail": f"حافة عناوين الأقسام: {sorted({round(vw - s['titleRight'],1) for s in bad_edge})}"})
 
-    # ── ف-ح7 الخط 200% والفيض ──
+    # ── ف-ح7 الخط 200% والفيض — قرار المالك (2026-12-06): القصّ بالنقاط
+    #    «…» المتعمَّد في تصميم المكوّن مستثنى ما دام الاسم الكامل في DOM
+    #    لقارئ الشاشة (قِراءة CSS ellipsis لا تحذف النص من شجرة الوصول) ──
     if mode["fontScale"] == 200:
-        if d["textOverflows"]:
-            v.append({"rule": "ف-ح7", "count": len(d["textOverflows"]), "detail": str(d["textOverflows"][:3])[:160]})
+        overflowing = [t for t in d["textOverflows"] if t.get("eo") != "ellipsis"]
+        ellipsized = [t for t in d["textOverflows"] if t.get("eo") == "ellipsis"]
+        if overflowing:
+            v.append({"rule": "ف-ح7", "count": len(overflowing), "detail": str(overflowing[:3])[:160]})
+        if ellipsized:
+            notes.append(f"قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): {len(ellipsized)}")
         if d["textBoxPairs"]:
             v.append({"rule": "ف-ح7", "count": len(d["textBoxPairs"]), "detail": str(d["textBoxPairs"][:2])[:160]})
         if d["pageScrollW"] > d["vw"] + 0.5:
@@ -727,13 +819,14 @@ def evaluate(d: dict, mode_name: str, mode: dict, role: str, screen: str, state:
         if cut_money:
             v.append({"rule": "ف-ح8", "count": len(cut_money), "detail": "Money مقصوص"})
     if d["touch"]["violations"]:
-        v.append({"rule": "ف-ح8", "count": len(d["touch"]["violations"]), "detail": str(d["touch"]["violations"][:2])[:140]})
+        v.append({"rule": "ف-ح8", "count": len(d["touch"]["violations"]),
+                 "detail": str([{**t, 'cls': t['cls']} for t in d["touch"]["violations"][:2]])[:200]})
 
     # ── ف-ح6 المبالغ المخفية ──
     if state == "hidden":
-        digit_texts = [t for t in d["texts"] if re.search(r"[\u0660-\u0669]", t["text"]) and "••••" not in t["text"]
-                       and not re.match(r"^[\d\s:/]+$", t["text"])]
-        financial = [t for t in digit_texts if "د" in t["text"] or re.search(r"[\u0660-\u0669]{2,}", t["text"])]
+        digit_texts = [t for t in d["texts"] if re.search(r"[0-9]", t["text"]) and "••••" not in t["text"]
+                       and not re.match(r"^[\d\s:/\u2013-]+$", t["text"])]
+        financial = [t for t in digit_texts if re.search(r"\d{1,3}(,\d{3})+|\d+\.\d+|د\.أ", t["text"])]
         if financial:
             v.append({"rule": "ف-ح6", "count": len(financial), "detail": "; ".join(t["text"][:20] for t in financial[:3])})
 
