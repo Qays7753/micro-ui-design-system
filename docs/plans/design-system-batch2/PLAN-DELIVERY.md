@@ -45,6 +45,8 @@
 | أ3 | `Money` و`formatMoney`: `trimZeros` | 2.3.2 |
 | أ4 | `EntityMark` `src`، و`PhotoUploader` `single` | 2.3.4، 2.3.5 |
 | أ12 | README: تصحيح استدارات README في `EntityMark` و`Button` إلى قيم الملحق 1.7 (الرموز نفسها صحيحة) | — |
+| أ14 | **من `VISUAL-REVIEW-1.0.md` (ق1 وق4):** الرموز `role.surface-focus` و`color.surface-focus-edge` و`role.surface-focus-pressed` و`quality.max-hub-sections`، وخاصية `focus` في `Surface`، والزر الثانوي و`EntityMark` على سطح التركيز، وخط الرسم في `HeroSurface` (`role.hero-sparkline` = `on-anchor-secondary`، ونقطة `role.chart-now-point` بحجم `size.chart-now-point`). وتعديل قاعدة اللون في وثائق المكوّنات المعنية | ج في VISUAL-REVIEW |
+| أ15 | `data-ds-check` على جذر كل مكوّن من مكوّناته لم يحمله بعد (طلب VISUAL-REVIEW أ، «قبل الفحص» 1) | أ في VISUAL-REVIEW |
 
 ### أ-2. الوكيل الثاني — على `design-system-b`
 
@@ -60,6 +62,7 @@
 | أ10 | `NextActionCard`، ومعه قسم الاقتراح | 2.1.3، 2.2.6 |
 | أ11 | صفحة «التوصيل» في المختبر: تركيب الدليل، وصفحة الحجز عند الطرفين، وقائمة «عملي»، من المكوّنات وحدها. **بعد دمج وحدات الوكيل الأول** (أ2 إلى أ4) | — |
 | أ13 | README: سطر د2 على المكوّنات القديمة السبعة (كلها من بنائه، B3) | — |
+| أ15 | `data-ds-check` على جذر كل مكوّن من مكوّناته لم يحمله بعد (طلب VISUAL-REVIEW أ، «قبل الفحص» 1) | أ في VISUAL-REVIEW |
 
 ### أ.end
 
