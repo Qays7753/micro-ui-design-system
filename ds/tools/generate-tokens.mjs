@@ -271,8 +271,10 @@ export function getToken<P extends TokenPath>(path: P): TokenValue<P> {
 /** Spacing scale values (BRIEF 7): 4 | 8 | 12 | 16 | 20 | 24 | 32 | 40 | 56. */
 export type Space = (typeof tokens.space)[number];
 
-/** Icon sizes (BRIEF 5.5) plus the ask-symbol sizes (tokens.size.ask-symbol). */
-export type IconSize = (typeof tokens.size.icon)[number] | (typeof tokens.size)['ask-symbol'];
+/** Icon sizes (BRIEF 5.5) plus the ask-symbol sizes (tokens.size.ask-symbol)
+ *  and the one-place rating star (tokens.size.rating-star, spec 2.4 —
+ *  outside the size.icon scale intentionally). */
+export type IconSize = (typeof tokens.size.icon)[number] | (typeof tokens.size)['ask-symbol'] | (typeof tokens.size)['rating-star'];
 
 /** EntityMark sizes (BRIEF 5.4 / 23.5). */
 export type EntityMarkSize = (typeof tokens.size.entity)[number];

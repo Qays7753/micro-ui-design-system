@@ -3152,6 +3152,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "علامة قائمة";
     };
+    readonly 'state.deliveryIcons': {
+        readonly kind: "badge";
+        readonly text: "أيقونات التوصيل";
+    };
     readonly 'state.emptySection': {
         readonly kind: "badge";
         readonly text: "فارغ";
@@ -8369,6 +8373,10 @@ export declare const ar: {
     'state.markLeadNode': {
         readonly kind: "badge";
         readonly text: "علامة قائمة";
+    };
+    'state.deliveryIcons': {
+        readonly kind: "badge";
+        readonly text: "أيقونات التوصيل";
     };
     'state.emptySection': {
         readonly kind: "badge";
