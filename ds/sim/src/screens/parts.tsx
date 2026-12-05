@@ -429,11 +429,13 @@ export function moneyText(fils: number): string {
 
 /** صورة المحاكاة (SVG بيانات 4:3) — تملأ عناصر الإثبات والصور الحقيقية
  *  (EvidenceSlot وPhotoUploader وGallery) بلا ملفات: المحاكاة بلا كاميرا
- *  وبلا صور حقيقية، فالصورة نفسها بيانات محاكاة كبقية الأسماء والأرقام. */
-export function simPhotoDataUrl(): string {
+ *  وبلا صور حقيقية، فالصورة نفسها بيانات محاكاة كبقية الأسماء والأرقام؛
+ *  البذرة تلوّن الصور المتعددة فلا تتطابق كلها. */
+export function simPhotoDataUrl(seed = 0): string {
+  const bg = ['#2E3A46', '#3D3446', '#2E463A'][Math.abs(seed) % 3];
   const svg =
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img">' +
-    '<rect width="400" height="300" fill="#2E3A46"/>' +
+    `<rect width="400" height="300" fill="${bg}"/>` +
     '<circle cx="200" cy="132" r="44" fill="#F4F6F8"/>' +
     '<rect x="140" y="200" width="120" height="26" rx="13" fill="#F4F6F8"/>' +
     '</svg>';

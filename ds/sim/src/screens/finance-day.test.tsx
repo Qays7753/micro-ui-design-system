@@ -162,7 +162,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     const save = screen.getByText('تحصيل').closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
     type(/المبلغ/, '35');
-    await pick('نقد');
+    await pickFund(/^نقد/);
     await press(save);
     // المتبقي 10 د ظاهر في صف الدين
     expect(screen.getAllByText(/^10$/).length).toBeGreaterThanOrEqual(1);

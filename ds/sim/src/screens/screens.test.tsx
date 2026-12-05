@@ -107,7 +107,12 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // «الطلبات المتأخرة» فارغة فقسمها اختفى كله بلا EmptyState (مانج 3.6).
     expect(screen.queryByText('الطلبات المتأخرة')).toBeNull();
     await press(screen.getByText('الكل'));
-    expect(screen.getByText(/طلب 1172 .* تحصيل/)).toBeTruthy();
+    // ورقة «كل ما يحتاجك» ببطاقاتها الحقيقية: 1172 (بانتظار التحصيل)
+    // بOrderCard وشارة «مُسلّم – بانتظار الدفع».
+    expect(screen.getAllByText(/طلب 1172/).length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector('.mds-order-card')).toBeTruthy();
+    expect(screen.getAllByText('مُسلّم – بانتظار الدفع').length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector('[data-sim-later]')).toBeNull();
   });
 
   test('المالية: the hero with the live total and diff, the draft row, the markers at the batch-2 places', async () => {

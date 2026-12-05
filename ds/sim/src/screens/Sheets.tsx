@@ -25,16 +25,22 @@ import {
   AmountsHiddenIcon,
   AmountsShownIcon,
   Button,
+  ContactBar,
+  DebtCard,
   DraftIcon,
   EmptyState,
   ChoiceGrid,
   DateLine,
   EntityMark,
+  FundCard,
   FundPicker,
+  Gallery,
+  IssueProposalCard,
   LineItemRow,
   ListingEditor,
   Money,
   MovementTypeControl,
+  OrderCard,
   PartyPicker,
   NotificationCenter,
   ObjectRow,
@@ -45,7 +51,9 @@ import {
   OpSaleIcon,
   PhotoUploader,
   PriceTierBuilder,
+  PriceTierTable,
   QuickActions,
+  QuoteCard,
   ReportSheet,
   ReviewCard,
   StatusBadge,
@@ -53,6 +61,7 @@ import {
   SelectedIcon,
   SegmentedControl,
   Sheet,
+  SupplierHeader,
   Surface,
   TextArea,
   TextField,
@@ -68,7 +77,7 @@ import type { Movement } from '../data/types';
 import { EXPENSE_CATEGORIES, QUICK_ACTIONS, SCREEN_NAMES } from '../texts';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../state/types';
-import { LaterMark, moneyText, needsCard, todayNeedsYouList, whenLine, LaterComp } from './parts';
+import { LaterMark, LaterComp, moneyText, simPhotoDataUrl, todayNeedsYouList, whenLine } from './parts';
 import { SaveButton } from '../motion/saveButton';
 import { useExpandInPlace } from '../motion/expandInPlace';
 import { MicroSymbol } from '../motion/MicroSymbol';
@@ -497,23 +506,110 @@ export function SourceSheet({ onDismiss }: { onDismiss: () => void }) {
   );
 }
 
-/** «كل ما يحتاجك» (§5.1: «الكل» ← ورقة بكل عناصر «يحتاجك»). */
+/** «كل ما يحتاجك» (§5.1: «الكل» ← ورقة بكل عناصر «يحتاجك») — كل عنصر
+ *  ببطاقته الحقيقية (نفس خريطة needsCard): العرض QuoteCard، والدين
+ *  المتأخر DebtCard، والصندوق السالب FundCard، ومقترح التعذّر
+ *  IssueProposalCard، والطلبات OrderCard بشاراتها، والمسودة ObjectRow. */
 export function NeedsYouAllSheet({ onDismiss }: { onDismiss: () => void }) {
   const state = useSim();
   const needs = todayNeedsYouList(state);
   return (
     <Sheet label="كل ما يحتاجك" onDismiss={onDismiss}>
       <SheetBody>
-        <Surface>
+        <div className="sim-cards">
           {needs.map((item: ReturnType<typeof todayNeedsYouList>[number]) => (
-            <div key={item.ref + item.kind} className="sim-later-inline" data-sim-later={needsCard(item.kind)}>
-              <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name={needsCard(item.kind)} /></span>
-              <span className="sim-later__note">{item.line}</span>
-            </div>
+            <NeedsYouCard key={item.ref + item.kind} item={item} />
           ))}
-        </Surface>
+        </div>
       </SheetBody>
     </Sheet>
+  );
+}
+
+/** بطاقة عنصر «يحتاجك» الحقيقية حسب نوعه (نفس بطاقات «مشروعي الآن»). */
+function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[number] }) {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const open = () => dispatch({ type: 'ui/openSheet', id: `object:${item.ref}` });
+  if (item.kind === 'quote') {
+    const quoteDelivery = state.deliveries.find((d) => d.id === item.ref);
+    const valid = quoteDelivery?.quotes.find((q) => q.state === 'valid');
+    return (
+      <button type="button" className="sim-card-tap" onClick={open} aria-label={`${quoteDelivery?.driver ?? 'سائق'}، ${item.ref}، عرض سعر ساري`}>
+        <QuoteCard
+          label={quoteDelivery?.driver ?? 'سائق'}
+          caption={`${item.ref} · عرض سعر ساري`}
+          value={valid ? moneyText(valid.amount) : '—'}
+        />
+      </button>
+    );
+  }
+  if (item.kind === 'overdueReceivable') {
+    const d = state.debts.find((x) => x.id === item.ref);
+    if (!d) return null;
+    return (
+      <DebtCard
+        label={d.party}
+        value={moneyText(d.remaining)}
+        debt={d.side === 'forYou' ? 'owed-to-you' : 'you-owe'}
+        caption={d.dueDate ? `يستحق ${dateDisplay(d.dueDate)}` : undefined}
+        paid={moneyText(d.paid)}
+        total={moneyText(d.total)}
+        tone="overdue"
+        onPress={open}
+      />
+    );
+  }
+  if (item.kind === 'negativeFund') {
+    const fund = FUNDS.find((f) => f.id === item.ref);
+    if (!fund) return null;
+    return (
+      <FundCard
+        label={fund.name}
+        value={moneyText(fundBalance(state.movements, fund.id))}
+        onPress={open}
+      />
+    );
+  }
+  if (item.kind === 'proposal') {
+    return (
+      <IssueProposalCard
+        items={[{ key: 'الحالة', value: `${item.ref} · مقترح تعذّر ينتظر موافقتك` }]}
+        audience="owner"
+        accept={
+          <Button size="sm" variant="secondary" onPress={() => dispatch({ type: 'issue/resolve', deliveryId: item.ref, approve: true })}>
+            وافق
+          </Button>
+        }
+        reject={
+          <Button size="sm" variant="text" onPress={() => dispatch({ type: 'issue/resolve', deliveryId: item.ref, approve: false })}>
+            ارفض
+          </Button>
+        }
+      />
+    );
+  }
+  if (item.kind === 'draft') {
+    return <ObjectRow label={item.line} onPress={open} />;
+  }
+  // needsReview / incomplete / deliveredUnpaid — OrderCard بشارة حالتها.
+  const o = state.orders.find((x) => x.id === item.ref);
+  return (
+    <OrderCard
+      label={o?.customer ?? item.line}
+      caption={`${o?.content ?? ''} · طلب ${item.ref}`}
+      value={o?.price !== null && o?.price !== undefined ? moneyText(o.price) : undefined}
+      badge={
+        item.kind === 'needsReview' ? (
+          <StatusBadge tone="waiting" label="يحتاج مراجعة" />
+        ) : item.kind === 'incomplete' ? (
+          <StatusBadge tone="waiting" label="بيانات غير مكتملة" />
+        ) : (
+          <StatusBadge tone="waiting" label="مُسلّم – بانتظار الدفع" />
+        )
+      }
+      onPress={open}
+    />
   );
 }
 
@@ -889,7 +985,9 @@ export function EditListingSheet({ listingId, onDismiss }: { listingId: string; 
   );
 }
 
-/** ورقة الدفعة (ر2.3): amount + fund + the «اكتب مبلغاً حتى … د» error. */
+/** ورقة الدفعة (ر2.3): amount + fund + the «اكتب مبلغاً حتى … د» error —
+ *  الصندوق بـFundPicker الحقيقي (كورقة الحركة نفسها: خيارات بأرصدتها
+ *  الحية). */
 export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
@@ -909,15 +1007,16 @@ export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss:
           caption={`المتبقي ${moneyText(debt.remaining)} د`}
         />
         {tooMuch ? <p className="sim-form-help sim-form-help--error">{`اكتب مبلغاً حتى ${moneyText(debt.remaining)} د.`}</p> : null}
-        <div className="sim-later-inline" data-sim-later="FundPicker">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="FundPicker" /></span>
-          <span className="sim-later__note">بديل مؤقت هنا حتى يُركَّب</span>
-        </div>
-        <SegmentedControl
-          leading={FUNDS.map((f) => ({ value: f.id, label: f.name }))}
-          value={form.fund ?? ''}
-          onChange={(v) => setForm((f) => ({ ...f, fund: v as FundId }))}
+        <FundPicker
           label="الصندوق"
+          direction="in"
+          items={FUNDS.map((f) => ({
+            value: f.id,
+            label: f.name,
+            balance: moneyText(fundBalance(state.movements, f.id)),
+          }))}
+          value={form.fund}
+          onChange={(v) => setForm((f) => ({ ...f, fund: v as FundId }))}
         />
         <SaveState saveState="draft" />
         <SaveButton
@@ -934,34 +1033,39 @@ export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss:
   );
 }
 
-/** A listing's details sheet (§5.8): the Gallery/price/supplier/contact places. */
+/** A listing's details sheet (§5.8): Gallery الحقيقية (صور المحاكاة
+ *  بعددها — بلا ملفات)، وPriceTierTable الحقيقية (مقفلة للزائر)،
+ *  وSupplierHeader وContactBar الحقيقيتان (رقم المورد ليس في بيانات
+ *  المحاكاة فالشريط بأزراره بلا رقم؛ للزائر مقفول ق2). */
 export function ListingSheet({ listing, onDismiss }: { listing: Listing; onDismiss: () => void }) {
   const dispatch = useSimDispatch();
   const state = useSim();
+  const locked = state.role === 'guest' && !state.buyer;
   const ownApproved = state.role === 'supplier' && listing.supplier === 'مخبز الأصيل للجملة' && listing.status === 'approved';
+  const supplierListings = state.listings.filter((l) => l.supplier === listing.supplier);
   return (
     <Sheet label={listing.title} onDismiss={onDismiss}>
       <SheetBody>
-        <div className="sim-later-inline" data-sim-later="Gallery">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="Gallery" /></span>
-          <span className="sim-later__note">{`${listing.imageCount} صور`}</span>
-        </div>
-        <div className="sim-later-inline" data-sim-later="PriceTierTable">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PriceTierTable" /></span>
-          <span className="sim-later__note">
-            {listing.tiers
-              ? listing.tiers.map((t) => `${t.min}${t.max ? `–${t.max}` : ' فما فوق'}: ${moneyText(t.price)}`).join('، ')
-              : `${moneyText(listing.price ?? 0)} د / ${listing.minOrder}`}
-          </span>
-        </div>
-        <div className="sim-later-inline" data-sim-later="SupplierHeader">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="SupplierHeader" /></span>
-          <span className="sim-later__note">{`${listing.supplier} · ${listing.governorate}`}</span>
-        </div>
-        <div className="sim-later-inline" data-sim-later="ContactBar">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="ContactBar" /></span>
-          <span className="sim-later__note">التواصل مع المورد</span>
-        </div>
+        <Gallery
+          items={Array.from({ length: listing.imageCount }, (_, i) => ({
+            value: simPhotoDataUrl(i),
+            caption: listing.title,
+          }))}
+        />
+        <PriceTierTable
+          items={
+            listing.tiers
+              ? listing.tiers.map((t) => ({ from: t.min, to: t.max ?? undefined, price: moneyText(t.price) }))
+              : [{ from: 1, price: moneyText(listing.price ?? 0) }]
+          }
+          locked={locked}
+        />
+        <SupplierHeader
+          label={listing.supplier}
+          caption={listing.governorate}
+          items={supplierListings.length}
+        />
+        <ContactBar value="" label={listing.supplier} market locked={locked} />
         {ownApproved ? (
           <ObjectRow
             label="عدّل العرض"
