@@ -140,7 +140,12 @@ def main():
         # ت6 — الجلسة الأساسية تحاكي الـPWA المثبّت (display-mode: standalone
         # على iOS) — كي يعمل ح09/ح08 على الحافة كما على هاتف المالك، وت6-ب
         # (سياق ثانٍ أسفله) يفحص البوابة معطلةً في متصفح عادي.
-        ctx.add_init_script("""(() => {
+        # التصحيح (06/12/2026): init-script المعزول في playwright 1.57 لا يصل
+        # عالم الصفحة (مِسبار: matchMedia المُرقَّع فيه لا يُرى في main world —
+        # فحص PWA كان يعمل متصفحًا عاديًا بلا أن ينتبه أحد)، فالرقعة تُحقن في
+        # مستند الدخول نفسه عبر اعتراض المسار — قبل أي سكربت تطبيق.
+        page = ctx.new_page()
+        boot = """(() => {
           const orig = window.matchMedia && window.matchMedia.bind(window);
           if (!orig) return;
           window.matchMedia = (q) => q === '(display-mode: standalone)'
@@ -149,8 +154,31 @@ def main():
                 addListener() {}, removeListener() {}, dispatchEvent() { return false; } }
             : orig(q);
           try { Object.defineProperty(window.navigator, 'standalone', { get: () => true, configurable: true }); } catch {}
-        })()""")
-        page = ctx.new_page()
+        })();"""
+        base_html = None
+        try:
+            import urllib.request
+            base_html = urllib.request.urlopen(url, timeout=10).read().decode("utf-8")
+        except Exception:
+            base_html = None
+
+        def _inject(route):
+            try:
+                if base_html and "<head>" in base_html:
+                    route.fulfill(
+                        status=200,
+                        content_type="text/html; charset=utf-8",
+                        body=base_html.replace("<head>", "<head><script>" + boot + "</script>", 1),
+                    )
+                    return
+            except Exception:
+                pass
+            try:
+                route.continue_()
+            except Exception:
+                pass
+
+        page.route(url, _inject)
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(url, wait_until="networkidle")
@@ -462,9 +490,12 @@ def main():
           window.__m8 = { starts: [], enter: [] };
           document.addEventListener('animationstart', (e) => {
             const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
-            if (e.animationName === 'ds-stagger-in') {
+            // ح13 بالمستوى (نمط ح20): الكامل ds-stagger-in والخفيف sim-fade-in
+            // داخل جذور التتابع فقط (كلاهما بتأخير 0 في الخفيف §3.9).
+            if (e.animationName === 'ds-stagger-in' ||
+                (e.animationName === 'sim-fade-in' && e.target.closest('[data-sim-stagger-root]'))) {
               const cs = getComputedStyle(e.target);
-              window.__m8.starts.push({ dur: Math.round(toMs(cs.animationDuration)), delay: Math.round(toMs(cs.animationDelay)) });
+              window.__m8.starts.push({ name: e.animationName, dur: Math.round(toMs(cs.animationDuration)), delay: Math.round(toMs(cs.animationDelay)) });
             }
             if (e.animationName === 'ds-presence-enter') {
               window.__m8.enter.push(Math.round(toMs(getComputedStyle(e.target).animationDuration)));
@@ -686,11 +717,15 @@ def main():
         tier13 = page.evaluate("() => document.documentElement.getAttribute('data-ds-motion-tier')")
         if tier13 == "light":
             # جلسة الخفيف: الأقسام (جسم الطلبات/المالية) كلها معًا sim-fade-in
-            # بتأخير 0 — لا تتابع انزياحي (§3.9).
-            ok13 = len(first_starts) >= 1 and all(abs(x["dur"] - MOTION_SM_MS) <= 16 for x in first_starts) and all(x["delay"] == 0 for x in first_starts)
+            # بتأخير 0 — لا تتابع انزياحي (§3.9). (على WebKit بGL برمجي قد
+            # يثبت الخفيف رغم حلقة التثبيت — فالقياس يطابق مستوى الجلسة.)
+            light_starts = [x for x in first_starts if x.get("name") == "sim-fade-in"]
+            ok13 = len(light_starts) >= 1 and all(abs(x["dur"] - MOTION_SM_MS) <= 16 for x in light_starts) and all(x["delay"] == 0 for x in light_starts)
             msg13 = "ح13: أول زيارة — جلسة الخفيف الكل معًا sim-fade-in sm بتأخير 0 (§3.9)"
         else:
-            ok13 = len(first_starts) >= 4 and all(abs(x["dur"] - MOTION_STAGGER_MS) <= 16 for x in first_starts) and first_starts[0]["delay"] == 0 and len(set(delays)) >= 3
+            full_starts = [x for x in first_starts if x.get("name", "ds-stagger-in") == "ds-stagger-in"]
+            full_delays = [x["delay"] for x in full_starts]
+            ok13 = len(full_starts) >= 4 and all(abs(x["dur"] - MOTION_STAGGER_MS) <= 16 for x in full_starts) and full_starts[0]["delay"] == 0 and len(set(full_delays)) >= 3
             msg13 = "ح13: الأقسام تتتابع من الأعلى 200 ميكرو بخطوة 30 (أول زيارة)"
         results.append(check(page, ok13, msg13,
                              json.dumps(first_starts, ensure_ascii=False)))

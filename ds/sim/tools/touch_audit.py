@@ -430,13 +430,15 @@ def main():
             s = a.wait_sheet()
             a.record("مشروعي الآن", "الزر السريع", f"ورقة الحركة «{s['label'] if s else '—'}»", s is not None)
             a.close_by_scrim("إغلاق ورقة الزر السريع")
-            # FundCard الحقيقية (MB5): الصفوف بطاقات mds-fund-card.
-            funds_now = page.locator('.mds-section:has-text("رصيدك") .mds-fund-card').count()
-            a.record("مشروعي الآن", "قسم «رصيدك»", f"صفّا الصندوقين ({funds_now})", funds_now == 2)
-            a.tap('.mds-section:has-text("رصيدك") .mds-fund-card >> nth=0', "صف الصندوق الأول")
-            s = a.wait_sheet()
-            a.record("مشروعي الآن", "صف الصندوق", f"ورقة الكائن «{s['label'] if s else '—'}»", s is not None)
-            a.close_by_scrim("إغلاق ورقة الصندوق")
+            # و-1 (قرارات المالك 2026-12-05): قسم «رصيدك» برقم واحد
+            # number-lg وسطر نقد·حساب وصفّي المستحقات والالتزامات — بلا
+            # بطاقات صندوق (حُذفت مع البلاطات ق2)؛ الصف ينقّل إلى المالية.
+            balance_rows = page.locator('.mds-section:has-text("رصيدك") .mds-balance-row').count()
+            a.record("مشروعي الآن", "قسم «رصيدك»", f"صفّا المستحقات والالتزامات ({balance_rows})", balance_rows == 2)
+            a.tap('.mds-section:has-text("رصيدك") .mds-balance-row >> nth=0', "صف المستحقات")
+            time.sleep(0.6)
+            a.record("مشروعي الآن", "صف المستحقات", f"التنقل إلى «{a.body()}»", a.body() == "finance")
+            a.tap('.mds-tab-bar button:has-text("مشروعي الآن")', "عودة إلى اليوم")
 
             a.tap('.mds-section:has-text("يحتاجك") .mds-section-see-all', "«الكل» في «يحتاجك»")
             s = a.wait_sheet()
