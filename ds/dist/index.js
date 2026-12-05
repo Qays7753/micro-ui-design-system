@@ -315,6 +315,8 @@ const he = {
     search: 52,
     chip: 40,
     "chip-max-width": 200,
+    "choice-cell": 72,
+    "choice-grid-2col-max": 279,
     segmented: 48,
     "segment-min-width": 72,
     "context-bar": 56,

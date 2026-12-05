@@ -297,6 +297,8 @@ export declare const tokens: {
         readonly search: 52;
         readonly chip: 40;
         readonly "chip-max-width": 200;
+        readonly "choice-cell": 72;
+        readonly "choice-grid-2col-max": 279;
         readonly segmented: 48;
         readonly "segment-min-width": 72;
         readonly "context-bar": 56;

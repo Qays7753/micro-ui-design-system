@@ -281,6 +281,8 @@
   --mds-size-search: 52px;
   --mds-size-chip: 40px;
   --mds-size-chip-max-width: 200px;
+  --mds-size-choice-cell: 72px;
+  --mds-size-choice-grid-2col-max: 279px;
   --mds-size-segmented: 48px;
   --mds-size-segment-min-width: 72px;
   --mds-size-context-bar: 56px;
