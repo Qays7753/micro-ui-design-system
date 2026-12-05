@@ -335,78 +335,95 @@
 
 الاختبارات 1084/1084 والبناء والstandalone والmanifest وtypecheck خضراء بعد الإصلاحات.
 
-## الإغلاق النهائي — الجلسة الحالية، الشجرة = 92bf1b1
 
-### للدمج الكبير — تعديلاتي على الملفات المشتركة (سجل الكونفليكت مع فرع الوكيل الأول)
+## الإغلاق النهائي — جولة ds-dup، الشجرة = b1d2218
 
-- **ds/lab/src/App.tsx** — ما تغيّر: علامتا `data-ds-exempt=""` الموثقتان على عينتَي sm=44 (زر تجاوز النص في قسم text-override داخل lab-touch-row، وزر Ask Micro في ask.tsx داخل lab-touch-row)، مع تعليق السبب عند كل واحدة. لماذا: م23 يُلغي العنصر من فحص أرضية 48 إلا داخل منطقة لمس ≥48 — الصفان هما المنطقة، والعينتان تبقيان مرئيتين بقياس 44. عند الدمج: إن غيّر الوكيل الأول هذين الصفين فالحسم «الصف = منطقة 48 والعلامة تبقى».
-- **ds/lab/src/app.css** — ما تغيّر: قاعدة `.lab-index` امتدّت `pointer-events: auto` من `a` إلى `button` أيضًا. لماذا: زر «رجوع» كان معطّل اللمس فعليًا (م23) رغم كونه بلا صلاحية عائق؛ الإصلاح يستعيد وظيفته دون تغيير بصري.
-- **tools/ds-gates/ds-signal.py** — ما تغيّر: نطاق إعفاء الشعار وسّع إلى علامات B6/MB5 الثلاث (`.mds-ask-answer-symbol` / `.mds-ask-thinking-symbol` / `.mds-ask-about-this`) وأُقيد برسم الشعار نفسه (svg يحمل `#micro-symbol-master-2` المولد) داخل علامات ask؛ نطاق `.mds-guest-mark` للوكيل الأول بقي كما هو (ملفه، لم أمسّه). أُضيف فيكسل سيء `bad-mark-drawing` (ثلاثة رسوم شاردة داخل العلامات + الشعار الحقيقي المُعفى) وتحديث clean/expecations. لماذا: ألا يخفي الاستثناء رسمًا آخر — الإثبات 5/5 (`--prove`). عند الدمج: البوابة مرتبطة بمعرف المجموعة المولد من `generate-icons.mjs`، فيبقى الربط صحيحًا بعد أي إضافة أيقونات للوكيل الأول.
-- **ds/src/components/ErrorState/ErrorState.tsx** — (ملف **الوكيل الأول**؛ تعدّلتاه في 1338cf1 ثم 92bf1b1) ما تغيّر: (1) في 1338cf1 — علامة `data-ds-exempt` على زر إعادة الإرسال في الشارة السطرية صارت **غير مشروطة** بحالة loading (كانت تُسقط أثناء نافذة التحميل فيفشل م23 لحظة المسح)؛ (2) في 92bf1b1 — علامة موثقة على زر المتغير الكتلي أيضًا (منطقته = بلوكة الخطأ ≥48). لماذا: الإعفاء الموثق 23.3 لا يجوز أن تُسقطه حالة عابرة. تحذير كونفليكت للوكيل الأول: أي إعادة لتعريفيه تسقط م23 على الشجرة المدمجة.
-- **tools/ds-gates/fixtures/ds-signal/** (clean/page.html، expectations.json، bad-mark-drawing/page.html) — ما تغيّر: شعار «النظيفة» صار بالترميز المولد الحقيقي (g#micro-symbol-master-2)، وتسجيل `bad-mark-drawing: 1` في expectations. لماذا: الإعفاء المقيّد بالرسم لا يُثبت إلا بعينتين تُظهران الفرق.
+### سبب الجولة
 
-### للوكيل الأول — الجولة النهائية
+قراءة المالك لجدول الجولة السابقة كشفت ثلاث ثقوب في تقاطعي للسجلات: فشل ds-dup الحقيقي (0 ok, 2 failed) خبأه أخذ السطر الأخير فقط، وأمرا manifest/labels-doc شُغّلا بأعلام خاطئة فطبعا «unrecognized arguments». هذه الجولة أصلحت الثلاثة.
 
-- **الرسم الشارد في علامة الضيف (GuestShell)** — قياس ds-signal على الشجرة النهائية: مسار svg بملء إشارة العلامة (terracotta) على خلفية اللوحة `rgb(232, 236, 239)` داخل `.mds-guest-mark` في قسم guest-shell؛ سلسلة الأبوّة `mds-guest-mark ← mds-guest-bar ← mds-guest-shell` (الدليل المحفوظ: closure-b2/b3 وclosure-ds-signal.log في closure-b/). هذا رسم الوكيل الأول (svg الضيف الخاص، بلا `#micro-symbol-master-2`)؛ **لم أعدّله** — نطاق `.mds-guest-mark` الموثق له أبقيته كما هو في ds-signal.py. إن أراد ربطه بالوحدة المولدة فالمسار جاهز في البوابة.
-- باقي ملاحظاته السابقة باقية كما هي في «للوكيل الأول (إضافات)» أعلاه.
+### الإصلاح — ds-dup (BRIEF 26-16: صنف مشترك، لا نسخ)
 
-### جدول النتيجة النهائية لـ check-all — شُغّل بالكامل على شجرة 92bf1b1 (استنساخ نظيف، صفر تعديلات قبل الجولة، المحركان حيث ينطبق)
+الكتلتان المكررتان: `AskAnswer.css:43` و`AskUserMessage.css:38` — صف retry/resend نفسه بأربع تعريفات (`display: inline-flex; align-items: center; gap: var(--mds-space-4); min-block-size: var(--mds-size-touch-min)`). الحل كما تشترط البوابة: صنف مشترك واحد **`.mds-error-row`** في `ds/src/error-row.css` (مكتبة، يُستورد عبر `styles.css`)، والمكوّنان يستعملانه؛ كتلتا النسخ حُذفتا وبقيت `-error-text` الخاصة بكل مكوّن. مسّ الإصلاح CSS ومكوّنين وأعاد بناء dist/standalone — لذلك أُعيدت كل البوابات لا المتأثرة فقط.
+
+### للدمج الكبير — إضافة هذه الجولة
+
+- **ds/src/error-row.css (جديد)** + **ds/src/styles.css** (سطر `@import` واحد) — الملف المشترك أعلاه؛ إن أضاف الوكيل الأول صفوف أخطاء أخرى فالمكان الصحيح هذا الملف.
+- **AskAnswer.css / AskUserMessage.css** — حذف الكتلتين المكررتين؛ **AskAnswer.tsx / AskUserMessage.tsx** — `className="mds-error-row"` بدل الفئتين المحليتين.
+
+## جدول الإغلاق — كل بند سُجّل عليّ في أي مكان (قرار المالك 2026-12-05، قبل الدمج الكبير)
+
+| البند | مصدره | حالته | الدليل |
+| --- | --- | --- | --- |
+| 6 — clip-path في BalanceRow وChartCompare وNameField | DIAGNOSIS-PHONE.md (design-system-sim، جولة المرحلة 3) | **أُغلق بالفحص والقياس (لا شيء يُصلح)** | (أ) كل إعلانات clip-path الفعلية في `ds/src` ثلاثة في Button.css:227/231/240 بصيغة `inset()` الحرفية — المسموح بقرار د7؛ ما نُسب إلى BalanceRow.css:30 وChartCompare.css:26 **تعليق توءمة ds-dup لا إعلان**. (ب) القياس على 320/200% بمفتاح المختبر نفسه، المحركان: سطر العمر «متبقٍ على طلب · منذ 5 أيام» مقروء بالكامل (capH=80px، visible=True) والاسم يقص أولًا فلا يُخفي هدف لمس — closure-b/item6-balance-320-200.log. (ج) وُثّق في رأس NameField.css نفسها أن أي قصّ مقصود في نسخة قادمة يجب أن يكون `inset()` حرفيًا |
+| 8 — سحب OrderRow لا يفتح إلا صفًا واحدًا | DIAGNOSIS-PHONE.md (سُجّل باسم الوكيل الأول خطأً — المكوّن لي بالسجل: آخر من لمس OrderRow هو 92bf1b1 على فرعي) | **أُصلح سابقًا واختباره أخضر** | سجل مزامنة مشترك داخل المكتبة (`rowClosers` — كل صف يسجل غالقه والصف الفاتح يغلق الآخرين) بلا عمل من التطبيق؛ الاختبار «ح38: opening one row closes the other open row» — OrderRow.test.tsx:94، 18/18 اختبارًا ناجحًا هذه الجولة |
+| 9 — AskPanel لا يستقبل قيمة بعد التركيب | DIAGNOSIS-PHONE.md (سُجّل باسم الوكيل الأول خطأً — AskPanel لي بالسجل) | **أُصلح سابقًا واختباره أخضر** | نصف-متحكم فيه: تغيّر `value` الخارجي يكتب في الحقل (أسئلة §5.3 الجاهزة) والكتابة اليدوية لا تُكسر بـprop لم يتغير (echo)؛ الاختبار «§5.3: an externally changed value writes the ready question into the field» — AskPanel.test.tsx:73، ناجح هذه الجولة |
+| 10 — الشارات الخام والاختبارات | DIAGNOSIS-PHONE.md («للوكيل الثاني» صراحة) | **أُغلق بالمسح — صفر خام** | التوكنات الثلاث محفوظة وقيمها كما أمرت: `--mds-size-choice-grid-2col-max: 279px` و`--mds-size-line-item-stepper: 160px` و`--mds-size-review-card-1col-max: 239px` (tokens.css:281-283) مستعملة في ChoiceGrid.css:18 وLineItemRow.css:57 وReviewCard.css:66؛ `mds-visually-hidden` المشترك معرّف مرة واحدة (Money.css:138) ولا sr-only خاص في أي مكوّن؛ مسح px خام على مكونات MB5 كلها: صفر إعلان خام (سطرا AskPanel الوحيدان تعليقات) |
+| 7 / 11 / 12 / 13 / 14 — عدّاد متقلب، onSaveShown، فكّ أثناء الحفظ، التفاف ObjectRow، TabBar عند 200% | DIAGNOSIS-PHONE.md («للوكيل الأول») | **ليس لي** | مكوّنات الوكيل الأول (Money/SaveState/SaveButton/ObjectRow/TabBar) — ملكيتهم بالسجل له؛ لم أمسّها |
+| GuestShell — الرسم الشارد في علامة الضيف | DIAGNOSIS-PHONE.md + REPORT-B | **ليس لي** | ملف الوكيل الأول؛ نطاق `.mds-guest-mark` الموثق له أبقيته كما هو في ds-signal.py |
+| StatusTrack — «يصل عند الدمج» | REPORT.md على design-system (سطر 127) | **مؤجل بقرار المالك** | أمر الخطة: بُني عندي على design-system-b ويصل عند الدمج الكبير — لا عمل الآن |
+| SlotPicker — «على فرع الوكيل الثاني ويصل عند الدمج» | REPORT.md على design-system (وحدة 4.11) | **مؤجل بقرار المالك** | نفس القرار: يصل عند الدمج |
+| قاعدة 480 لحديقة الأوراق عند الدمج | REPORT.md على design-system (4.end) | **مؤجل — ملاحظة دمج موثقة** | الخصوصيتان متساويتان فيرتب مصدر الدمج قاعدتي بعدهم — مذكور في «للدمج الكبير» عندي |
+| بقايا lab-live على WeekStrip (الخلايا تقرأ خاملًا) | REPORT-B (بند 9 من الجولة السابقة) | **مؤجل بقرار المالك** | سببها البوابة مع التمرير الأفقي 8px — موثق إن تكرر |
+| clip-path/اللمس/الرسوم في مكوّناتي (م3 داخل المكتبة) | REPORT-B (بنود 6-7 من جولة سابقة) | **أُصلح سابقًا** | touch-action: pan-y على جذور الرسوم — موثق في REPORT-B |
+
+### جدول النتيجة النهائية لـ check-all — شُغّل بالكامل على شجرة هذه الجولة (استنساخ نظيف من 3188dec + توثيق البنود؛ المحركان حيث ينطبق؛ كل رقم من سجل محفوظ)
 
 | البوابة | المحرك | الرقم المسجل في سجل الإغلاق | آخر تشغيل |
 | --- | --- | --- | --- |
-| standalone (بناء) | ساكنة | بناء ✓ — SELF-CHECK OK: إعادة التوليد مطابقة بايت-ببايت | 92bf1b1 |
-| catalog (بناء) | ساكنة | بناء ✓ — Generated docs/COMPONENT-INVENTORY.md from the maturity catalog | 92bf1b1 |
-| manifest --verify | ساكنة | manifest-build.py: error: unrecognized arguments: --verify | 92bf1b1 |
-| package (بناء) | ساكنة | package build: OK (dist/ 464 files: esm 33, iife 25, css 21+) | 92bf1b1 |
-| static | ساكنة | PASS no high-signal credential added in diff | 1349/1349 PASS | 92bf1b1 |
-| lint | ساكنة | lint: 0 أخطاء | 92bf1b1 |
-| link-check | ساكنة | link-check: 428 files, 0 with broken links | 92bf1b1 |
-| hardcoded-text | ساكنة | hardcoded-text: 33 ملف JS مفحوص، 4853 سلسلة نصية، 13 عائلة (استيراد labels)، 445 مفتاح L()، 125 صادر ESM مقابل الأنواع | hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة | 92bf1b1 |
-| labels-doc | ساكنة | BUILD OK: docs/LABELS.md (535 سطرًا)؛ exit 0 | 92bf1b1 |
-| ds-raw-values | ساكنة | total: 1 ok, 0 failed | 92bf1b1 |
-| ds-banned | ساكنة | total: 5 ok, 0 failed | 92bf1b1 |
-| ds-structure | ساكنة | total: 2 ok, 0 failed | 92bf1b1 |
-| ds-props | ساكنة | total: 2 ok, 0 failed | 92bf1b1 |
-| ds-imports | ساكنة | total: 4 ok, 0 failed | 92bf1b1 |
-| ds-dup | ساكنة | total: 0 ok, 2 failed | 92bf1b1 |
-| ds-copy | ساكنة | total: 3 ok, 0 failed | 92bf1b1 |
-| ds-browsers | ساكنة | total: 3 ok, 0 failed | 92bf1b1 |
-| ds-consumer | ساكنة | total: 6 ok, 0 failed | 92bf1b1 |
-| ds-lowend | ساكنة | total: 3 ok, 0 failed | labels-doc-build.py: error: unrecognized arguments: --out /tmp/micro-closure-b/labels-doc | 92bf1b1 |
-| package-install | chromium | package-install: OK (7 خطوات) | 92bf1b1 |
-| labels-override | chromium | 43 PASS / 0 FAIL | 92bf1b1 |
-| audit | chromium | 68 PASS / 0 FAIL — /tmp/micro-closure-b/audit | 92bf1b1 |
-| product-context | chromium | Product context: 301 PASS / 0 FAIL | 92bf1b1 |
-| light-release | chromium | 792 PASS / 0 FAIL; 64 matrix cases; output /tmp/micro-closure-b/light-release | 92bf1b1 |
-| mobile-experience | chromium | 126 PASS / 0 FAIL | 92bf1b1 |
-| light-calendar | chromium | 164 PASS / 0 FAIL — report /tmp/micro-light-calendar-check.json | 92bf1b1 |
-| light-data | chromium | 185 PASS / 0 FAIL; output /tmp/micro-closure-b/light-data | 92bf1b1 |
-| component-consumption | chromium | 50 PASS / 0 FAIL | 92bf1b1 |
-| integration-boundaries | chromium | {"passed": 77, "failed": 0, "browser": "153.0.8010.12"} | 92bf1b1 |
-| clone-lifecycle | chromium | 31 PASS / 0 FAIL | 92bf1b1 |
-| api-lifecycle | chromium | 197 PASS / 0 FAIL | 92bf1b1 |
-| screen | chromium | 19 PASS / 0 FAIL; output /tmp/micro-closure-b/screen | 92bf1b1 |
-| text-scale | chromium | 21 PASS / 0 FAIL; output /tmp/micro-closure-b/text-scale | 92bf1b1 |
-| device-lab-standalone | ساكنة | CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت | 92bf1b1 |
-| device-lab | chromium | 44 PASS / 0 FAIL; output /tmp/micro-closure-b/device-lab | 92bf1b1 |
-| numeric-geometry | chromium | RESULT 51/51 passed; 0 failed | 92bf1b1 |
-| ui-system-showcase | chromium | VERIFICATION: 126 PASS / 0 FAIL -> /tmp/micro-showcase-check-4q_ech0s/verification.txt | 92bf1b1 |
-| preview-runtime | chromium | 119/119 PASS | 92bf1b1 |
-| ds-standalone-mode | chromium | total: 2 ok, 0 failed | 92bf1b1 |
-| ds-lab-fresh | chromium | total: 1 ok, 0 failed | 92bf1b1 |
-| ds-measure | chromium | total: 2 ok, 0 failed | 92bf1b1 |
-| ds-a11y | chromium | total: 2 ok, 0 failed | 92bf1b1 |
-| ds-motion | المحركان | total: 2 ok, 0 failed | 92bf1b1 |
-| ds-hidden-amounts | المحركان | total: 2 ok, 0 failed | 92bf1b1 |
-| ds-lab-open | المحركان | total: 2 ok, 0 failed | 92bf1b1 |
-| ds-font-shift | المحركان | total: 2 ok, 0 failed | 92bf1b1 |
-| ds-tabular | المحركان | total: 2 ok, 0 failed | 92bf1b1 |
-| ds-bidi | المحركان | total: 2 ok, 0 failed | 92bf1b1 |
-| ds-states | المحركان | total: 3 ok, 0 failed | 92bf1b1 |
-| ds-lab-live | المحركان | total: 4 ok, 0 failed | 92bf1b1 |
-| ds-small-screen | chromium ✓ + webkit ✓ | PASS ds-small-screen/fit/chromium | 360×780: no horizontal scroll, 632 interactive elements >= 48px — PASS ds-small-screen/fit/webkit | 360×780: no horizontal scroll, 632 interactive elements >= 48px | 92bf1b1 |
-| ds-signal | المحركان | total: 2 ok, 0 failed — الإثبات: PROVEN (5 ok, 0 failed) | 92bf1b1 |
-| ds-layout | المحركان | total: 2 ok, 0 failed | 92bf1b1 |
-| visual-regression | chromium | exit 0 — allowed difference: previews/ui-system-showcase/standalone.html (26.6959% <= 35%, docs/DEC | 92bf1b1 |
+| standalone (بناء) | ساكنة | بناء ✓ — SELF-CHECK OK: إعادة التوليد مطابقة بايت-ببايت | c182a559 |
+| catalog (بناء) | ساكنة | بناء ✓ — Generated docs/COMPONENT-INVENTORY.md from the maturity catalog | c182a559 |
+| manifest | ساكنة | CHECK OK: MANIFEST.json مطابق للمصدر (816 مدخلًا، قراءة فقط) | c182a559 |
+| labels-doc | ساكنة | CHECK OK: docs/LABELS.md مطابق للمصدر | c182a559 |
+| static | ساكنة | 1353/1353 PASS | c182a559 |
+| lint | ساكنة | lint: 0 errors (exit 0) | c182a559 |
+| link-check | ساكنة | link-check: 429 files, 0 with broken links | c182a559 |
+| hardcoded-text | ساكنة | hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة | c182a559 |
+| package (بناء) | ساكنة | package build: OK (dist/ 464 files: esm 33, iife 25, css 21+) | c182a559 |
+| ds-raw-values | ساكنة | total: 1 ok, 0 failed | c182a559 |
+| ds-banned | ساكنة | total: 5 ok, 0 failed | c182a559 |
+| ds-structure | ساكنة | total: 2 ok, 0 failed | c182a559 |
+| ds-props | ساكنة | total: 2 ok, 0 failed | c182a559 |
+| ds-imports | ساكنة | total: 4 ok, 0 failed | c182a559 |
+| ds-dup | ساكنة | total: 1 ok, 0 failed | c182a559 |
+| ds-copy | ساكنة | total: 3 ok, 0 failed | c182a559 |
+| ds-browsers | ساكنة | total: 3 ok, 0 failed | c182a559 |
+| ds-consumer | ساكنة | total: 6 ok, 0 failed | c182a559 |
+| ds-lowend | ساكنة | total: 3 ok, 0 failed | c182a559 |
+| package-install | chromium | package-install: OK (7 خطوات) | c182a559 |
+| labels-override | chromium | 43 PASS / 0 FAIL | c182a559 |
+| audit | chromium | 68 PASS / 0 FAIL — /tmp/micro-closure3/audit | c182a559 |
+| product-context | chromium | Product context: 301 PASS / 0 FAIL | c182a559 |
+| light-release | chromium | 792 PASS / 0 FAIL; 64 matrix cases; output /tmp/micro-closure3/light-release | c182a559 |
+| mobile-experience | chromium | 126 PASS / 0 FAIL | c182a559 |
+| light-calendar | chromium | 164 PASS / 0 FAIL — report /tmp/micro-light-calendar-check.json | c182a559 |
+| light-data | chromium | 185 PASS / 0 FAIL; output /tmp/micro-closure3/light-data | c182a559 |
+| component-consumption | chromium | 50 PASS / 0 FAIL | c182a559 |
+| integration-boundaries | chromium | {"passed": 77, "failed": 0, "browser": "153.0.8010.12"} | c182a559 |
+| clone-lifecycle | chromium | 31 PASS / 0 FAIL | c182a559 |
+| api-lifecycle | chromium | 197 PASS / 0 FAIL | c182a559 |
+| screen | chromium | 19 PASS / 0 FAIL; output /tmp/micro-closure3/screen | c182a559 |
+| text-scale | chromium | 21 PASS / 0 FAIL; output /tmp/micro-closure3/text-scale | c182a559 |
+| device-lab-standalone | ساكنة | CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت | c182a559 |
+| device-lab | chromium | 44 PASS / 0 FAIL; output /tmp/micro-closure3/device-lab | c182a559 |
+| numeric-geometry | chromium | RESULT 51/51 passed; 0 failed | c182a559 |
+| ui-system-showcase | chromium | VERIFICATION: 126 PASS / 0 FAIL -> /tmp/micro-showcase-check-x85xddj0/verification.txt | c182a559 |
+| preview-runtime | chromium | 119/119 PASS | c182a559 |
+| ds-standalone-mode | chromium | total: 2 ok, 0 failed | c182a559 |
+| ds-lab-fresh | chromium | total: 2 ok, 0 failed | c182a559 |
+| ds-measure | chromium | total: 2 ok, 0 failed | c182a559 |
+| ds-a11y | chromium | total: 2 ok, 0 failed | c182a559 |
+| ds-motion | المحركان | total: 2 ok, 0 failed | c182a559 |
+| ds-hidden-amounts | المحركان | total: 2 ok, 0 failed | c182a559 |
+| ds-lab-open | المحركان | total: 2 ok, 0 failed | c182a559 |
+| ds-font-shift | المحركان | total: 2 ok, 0 failed | c182a559 |
+| ds-tabular | المحركان | total: 2 ok, 0 failed | c182a559 |
+| ds-bidi | المحركان | total: 2 ok, 0 failed | c182a559 |
+| ds-states | المحركان | total: 3 ok, 0 failed | c182a559 |
+| ds-lab-live | المحركان | total: 4 ok, 0 failed | c182a559 |
+| ds-small-screen | chromium ✓ + webkit ✓ | PASS ds-small-screen/fit/chromium: 360×780: no horizontal scroll, 632 interactive elements >= 48px — PASS ds-small-screen/fit/webkit: 360×780: no horizontal scroll, 632 interactive elements >= 48px | c182a559 |
+| ds-signal | المحركان | total: 2 ok, 0 failed — الإثبات: PROVEN | c182a559 |
+| ds-layout | المحركان | total: 2 ok, 0 failed | c182a559 |
+| visual-regression | chromium | exit 0 — allowed difference: previews/ui-system-showcase/standalone.html (26.6959% <= 35% | c182a559 |
 
-**خارج الجدول (سجل الجلسة على الشجرة نفسها):** الاختبارات 135 ملفًا / 1084 اختبارًا ناجحة، typecheck ✓، lint ✓، بناء dist وstandalone ✓. سجلات الإغلاق كلها محفوظة في docs/plans/design-system-batch2/closure-b/ (ونسخة منها في fix-shots خارج المستودع).
+**خارج الجدول (سجل الجلسة على الشجرة نفسها):** الاختبارات 135 ملفًا / 1084 اختبارًا ناجحة، typecheck ✓، lint 0 أخطاء، بناء dist وstandalone ✓. سجلات هذه الجولة في closure-b/ باسم closure3-*.

@@ -52,7 +52,7 @@ export function AskUserMessage({
         </span>
       </Well>
       {state === 'error' ? (
-        <span className="mds-ask-user-message-error">
+        <span className="mds-error-row">
           <span className="mds-ask-user-message-error-text mds-type-caption">{t('ask.notSent')}</span>
           {/* The error row is the 48 touch zone (its own min-block-size);
               the sm text button's visual stays 44 (23.3) — the documented

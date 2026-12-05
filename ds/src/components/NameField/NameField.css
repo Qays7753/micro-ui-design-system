@@ -1,7 +1,11 @@
 /* NameField — MANAGE-COMPONENTS-SPECS §2.3.
    The suggestion list lives INSIDE the form flow: a plain block under the
    input that pushes what's under it — never a floating layer (ق2), so the
-   keyboard never covers the choices. */
+   keyboard never covers the choices.
+   No element here is cropped today (the fields wrap with overflow-wrap:
+   anywhere). If a future version crops any element, the crop must be the
+   literal inset() clip-path form only — decision د7 (documented for the
+   phone diagnosis item 6, closure-b/item6-balance-320-200.log). */
 
 .mds-name-field-label {
   font-family: var(--mds-type-label-font);
