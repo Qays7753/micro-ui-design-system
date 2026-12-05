@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { readFileSync } from 'node:fs';
@@ -35,6 +35,13 @@ describe('EntityMark (BRIEF 23.5, 23.24(4))', () => {
     expect(css).toContain('var(--mds-color-entity-bg-canvas)');
     const { container } = render(<EntityMark variant="canvas" value={SINGLE} />);
     expect(container.querySelector('.mds-entity-mark--canvas')).not.toBeNull();
+  });
+
+  it('a mark inside a FOCUS surface takes entity-bg-canvas automatically (أ14, ق1/ج2)', () => {
+    const css = readFileSync(join(__dirname, 'EntityMark.css'), 'utf8');
+    // entity-bg is ~1:1 against brand-selected-bg (role.surface-focus) — the
+    // descendant rule carries the mark on ANY depth inside the focus surface.
+    expect(css).toMatch(/\.mds-surface--focus \.mds-entity-mark\s*\{[^}]*--mds-color-entity-bg-canvas/);
   });
 
   it('keeps the first word letter for a multi-word name', () => {
@@ -102,5 +109,75 @@ describe('EntityMark (BRIEF 23.5, 23.24(4))', () => {
   it('falls back to no letter when the name is empty', () => {
     const { container } = render(<EntityMark value="" />);
     expect(container.querySelector('.mds-entity-mark-initial')).toBeNull();
+  });
+
+  // ---- أ4 (spec 3.1 §2.3.4): the src photo ----
+
+  it('src rides an img with the center crop + inner edge (أ4, 2.3.4)', () => {
+    const css = readFileSync(join(__dirname, 'EntityMark.css'), 'utf8');
+    const block = css.split('.mds-entity-mark-image')[1]?.split('}')[0] ?? '';
+    expect(block).toContain('object-fit: cover');
+    expect(block).toContain('object-position: center');
+    expect(block).toContain('var(--mds-border-hairline) solid var(--mds-color-entity-image-edge)');
+    const { container } = render(<EntityMark value={PERSON} src="https://example.test/p.jpg" />);
+    const img = container.querySelector<HTMLImageElement>('.mds-entity-mark-image');
+    expect(img).not.toBeNull();
+    expect(img?.getAttribute('src')).toBe('https://example.test/p.jpg');
+    // presentational: the mark stays aria-hidden, the img carries no alt text
+    expect(img?.getAttribute('alt')).toBe('');
+    // while the photo rides, the letter does NOT
+    expect(container.querySelector('.mds-entity-mark-initial')).toBeNull();
+  });
+
+  it('a failed load drops the img and the letter rides exactly as before (أ4)', () => {
+    const { container } = render(<EntityMark value={PERSON} src="https://example.test/missing.jpg" />);
+    const img = container.querySelector<HTMLImageElement>('.mds-entity-mark-image');
+    expect(img).not.toBeNull();
+    fireEvent(img!, new Event('error'));
+    expect(container.querySelector('.mds-entity-mark-image')).toBeNull();
+    expect(container.querySelector('.mds-entity-mark-initial')?.textContent).toBe(
+      Array.from(PERSON)[0],
+    );
+  });
+
+  it('a load settles the photo and a src change restarts as loading (أ4)', () => {
+    const { container, rerender } = render(
+      <EntityMark value={PERSON} src="https://example.test/a.jpg" />,
+    );
+    fireEvent(container.querySelector('.mds-entity-mark-image')!, new Event('load'));
+    // a new src resets to loading — the img swaps its own source
+    rerender(<EntityMark value={PERSON} src="https://example.test/b.jpg" />);
+    expect(container.querySelector('.mds-entity-mark-image')?.getAttribute('src')).toBe(
+      'https://example.test/b.jpg',
+    );
+    expect(container.querySelector('.mds-entity-mark-initial')).toBeNull();
+  });
+
+  it('the badge still rides over a photo mark (أ4 — the badge paints above)', () => {
+    const { container } = render(
+      <EntityMark value={PERSON} src="https://example.test/p.jpg" tone="done" />,
+    );
+    expect(container.querySelector('.mds-entity-mark-image')).not.toBeNull();
+    expect(container.querySelector('.mds-entity-mark-badge')).not.toBeNull();
+    // the failed photo keeps the badge too — the letter and the badge together
+    const failed = render(<EntityMark value={PERSON} src="bad" tone="waiting" />);
+    fireEvent(failed.container.querySelector('.mds-entity-mark-image')!, new Event('error'));
+    expect(failed.container.querySelector('.mds-entity-mark-badge')).not.toBeNull();
+    expect(failed.container.querySelector('.mds-entity-mark-initial')).not.toBeNull();
+  });
+
+  it('children (the object icon) rest hidden while a photo rides (أ4 priority: src)', () => {
+    const { container } = render(
+      <EntityMark value={PERSON} src="https://example.test/p.jpg">
+        <svg data-testid="fund-icon" />
+      </EntityMark>,
+    );
+    expect(container.querySelector('.mds-entity-mark-image')).not.toBeNull();
+    expect(container.querySelector('[data-testid="fund-icon"]')).toBeNull();
+  });
+
+  it('withImage joined the states list (أ4)', () => {
+    expect(EntityMarkStates).toContain('withImage');
+    expect(EntityMarkStates).not.toContain('withImageRule');
   });
 });

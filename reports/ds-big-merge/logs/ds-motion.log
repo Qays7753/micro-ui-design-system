@@ -1,0 +1,12 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-motion.py
+[exit 0 after 7.4s]
+
+--- stdout ---
+PASS ds-motion/tokens/chromium | 605 animated elements, 19 token durations; reduce stops everything or fades
+PASS ds-motion/tokens/webkit | 605 animated elements, 19 token durations; reduce stops everything or fades
+total: 2 ok, 0 failed
+
+--- stderr ---
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+

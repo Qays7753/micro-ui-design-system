@@ -14,6 +14,14 @@ import type { ReactNode, Ref } from 'react';
 export interface SurfaceProps {
     /** The surface's content — rows, wells, metrics, one chart (23.21). */
     children?: ReactNode;
+    /** VISUAL-REVIEW-1.0 ق1 (ج2): the focus surface — ONE per screen, on the
+     *  top `needs-you`/`now` section of a hub screen. Background rides
+     *  role.surface-focus (brand-selected-bg), the hairline border rides
+     *  color.surface-focus-edge (#B5CFD4 — brand-selected-bg is 1.02:1
+     *  against canvas, the edge makes it read); its pressed state rides
+     *  role.surface-focus-pressed. Never on data lists, history, creation
+     *  sheets, tiles or the empty surface. */
+    focus?: boolean;
     /** Optional header title (`title-card` 18/26/600). */
     label?: string;
     /** Optional header action — one secondary/text button max (23.21). */

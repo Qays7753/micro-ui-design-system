@@ -1,0 +1,51 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/labels-override-check.py --out /tmp/ds-big-merge-out/labels-override
+[exit 0 after 5.0s]
+
+--- stdout ---
+PASS access-gateway: init بlabels يغيّر النص الظاهر فعلًا 
+PASS access-gateway: عزل النسخ — الثانية بالافتراضي 
+PASS access-gateway: setLabels يغيّر الافتراضي العام 
+PASS account-settings: init بlabels يغيّر النص الظاهر فعلًا 
+PASS account-settings: عزل النسخ — الثانية بالافتراضي 
+PASS account-settings: setLabels يغيّر الافتراضي العام 
+PASS carousel: init بlabels يغيّر النص الظاهر فعلًا 
+PASS carousel: عزل النسخ — الثانية بالافتراضي 
+PASS carousel: setLabels يغيّر الافتراضي العام 
+PASS data: init بlabels يغيّر النص الظاهر فعلًا 
+PASS data: عزل النسخ — الثانية بالافتراضي 
+PASS data: setLabels يغيّر الافتراضي العام 
+PASS info-strip: init بlabels يغيّر النص الظاهر فعلًا 
+PASS info-strip: عزل النسخ — الثانية بالافتراضي 
+PASS info-strip: setLabels يغيّر الافتراضي العام 
+PASS messages: الطبقة تغيّر نص الكونسول 
+PASS messages: عزل النسخ — الكونسول بالافتراضي 
+PASS messages: setLabels يغيّر الافتراضي العام 
+PASS navigation: الطبقة تغيّر نص الكونسول 
+PASS navigation: عزل النسخ — الكونسول بالافتراضي 
+PASS navigation: setLabels يغيّر الافتراضي العام 
+PASS order-schedule: init بlabels يغيّر النص الظاهر فعلًا 
+PASS order-schedule: عزل النسخ — الثانية بالافتراضي 
+PASS order-schedule: setLabels يغيّر الافتراضي العام 
+PASS organization: init بlabels يغيّر النص الظاهر فعلًا 
+PASS organization: عزل النسخ — الثانية بالافتراضي 
+PASS organization: setLabels يغيّر الافتراضي العام 
+PASS selection: init بlabels يغيّر النص الظاهر فعلًا 
+PASS selection: عزل النسخ — الثانية بالافتراضي 
+PASS selection: قراءة الحدث تحل طبقة المثيل 
+PASS selection: setLabels يغيّر الافتراضي العام 
+PASS product-context: init بlabels يغيّر النص الظاهر فعلًا 
+PASS product-context: عزل النسخ — الثانية بالافتراضي 
+PASS product-context: setLabels يغيّر الافتراضي العام 
+PASS metric-comparison: init بlabels يغيّر النص الظاهر فعلًا 
+PASS metric-comparison: عزل النسخ — الثانية بالافتراضي 
+PASS metric-comparison: setLabels يغيّر الافتراضي العام 
+PASS product/context: applyInstanceLabels عبر السجل المشترك 
+PASS product/market: applyInstanceLabels عبر السجل المشترك 
+PASS product/delivery: applyInstanceLabels عبر السجل المشترك 
+PASS product/review: applyInstanceLabels عبر السجل المشترك 
+PASS product/manage: applyInstanceLabels عبر السجل المشترك 
+PASS product/assistant: applyInstanceLabels عبر السجل المشترك 
+43 PASS / 0 FAIL
+
+--- stderr ---
+(empty)

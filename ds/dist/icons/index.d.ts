@@ -165,5 +165,13 @@ export { SlidersIcon } from './SlidersIcon';
 export type { SlidersIconProps } from './SlidersIcon';
 export { PauseIcon } from './PauseIcon';
 export type { PauseIconProps } from './PauseIcon';
+export { FavoriteIcon } from './FavoriteIcon';
+export type { FavoriteIconProps } from './FavoriteIcon';
+export { RatingIcon } from './RatingIcon';
+export type { RatingIconProps } from './RatingIcon';
+export { CopyIcon } from './CopyIcon';
+export type { CopyIconProps } from './CopyIcon';
+export { RouteIcon } from './RouteIcon';
+export type { RouteIconProps } from './RouteIcon';
 /** Semantic names that flip horizontally in RTL (BRIEF 23.23 + 5.5 transfer). */
 export declare const RTL_FLIP_ICONS: readonly string[];

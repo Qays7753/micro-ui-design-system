@@ -19,7 +19,8 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
     onLongPress?: () => void;
     /** Disabled look: icon in disabled-fg (23.2). */
     disabled?: boolean;
-    /** regular = 48 circle; large = driver mode 56 (23.18, BRIEF 7). */
+    /** regular = 48 circle; large = driver mode 56 (23.18, BRIEF 7). Reads the
+     *  screen's DensityProvider (أ2, 2.3.3); an explicit prop wins. */
     density?: Density;
     /** React 19 ref-as-prop on the button element. */
     ref?: Ref<HTMLButtonElement>;

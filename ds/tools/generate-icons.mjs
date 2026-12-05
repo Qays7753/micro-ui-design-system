@@ -129,6 +129,12 @@ const ICONS = [
   { semantic: 'note', phosphor: 'note-pencil', weights: ['regular'], size: 24, flip: false },
   { semantic: 'sliders', phosphor: 'sliders-horizontal', weights: ['regular'], size: 24, flip: false },
   { semantic: 'pause', phosphor: 'pause', weights: ['bold'], size: 14, flip: false },
+  // --- micro-delivery 3.1 §2.4 (unit أ1: the four delivery icons; the
+  //     nine §2.4 symbols joined tokens.json) ---
+  { semantic: 'favorite', phosphor: 'heart', weights: ['regular', 'fill'], size: 20, flip: false },
+  { semantic: 'rating', phosphor: 'star', weights: ['fill', 'bold', 'regular'], size: 14, flip: false },
+  { semantic: 'copy', phosphor: 'copy', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'route', phosphor: 'path', weights: ['bold'], size: 14, flip: false },
 ];
 
 const RTL_FLIP_ICONS = ICONS.filter((i) => i.flip).map((i) => i.semantic);
@@ -215,7 +221,7 @@ function iconComponent(icon) {
     ? `['mds-icon', 'mds-icon-flip', className]`
     : `['mds-icon', className]`;
   return `${HEADER}// Semantic: ${icon.semantic} · Phosphor: ${icon.phosphor} · weights: ${icon.weights.join(' | ')}.
-// Default size ${icon.size} (BRIEF 23.23). ${flipNote}
+// Default size ${icon.size} (BRIEF 23.23; the delivery icons: 3.1 §2.4). ${flipNote}
 import type { SVGProps } from 'react';
 import type { IconSize } from '../tokens/tokens';
 

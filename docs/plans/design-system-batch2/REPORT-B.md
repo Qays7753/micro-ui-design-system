@@ -350,11 +350,13 @@
 
 - **ds/src/error-row.css (جديد)** + **ds/src/styles.css** (سطر `@import` واحد) — الملف المشترك أعلاه؛ إن أضاف الوكيل الأول صفوف أخطاء أخرى فالمكان الصحيح هذا الملف.
 - **AskAnswer.css / AskUserMessage.css** — حذف الكتلتين المكررتين؛ **AskAnswer.tsx / AskUserMessage.tsx** — `className="mds-error-row"` بدل الفئتين المحليتين.
+- **AskPanel + onClosed (بند 15 من تشخيص الهاتف)** — `onClosed?: () => void` معلنة الآن في AskPanel.types.ts **بالصيغة نفسها** التي وصلت بها Sheet على design-system (bfb3b71a) ويستهلكها AskPanel.tsx خارج `{...rest}` (فلا تصل إلى DOM). **عند الدمج**: سلك `onClosed={onClosed}` صراحة على `<Sheet>` في AskPanel.tsx (مكان التعليق الموثق هناك) — إشارة الخروج تصل من Sheet نفسها ولا يحتاج أي شيء آخر؛ الاختبار الجديد (Accepted-in-types/never-on-DOM) يبقى صحيحًا بعده سلوكًا.
 
 ## جدول الإغلاق — كل بند سُجّل عليّ في أي مكان (قرار المالك 2026-12-05، قبل الدمج الكبير)
 
 | البند | مصدره | حالته | الدليل |
 | --- | --- | --- | --- |
+| 15 — AskPanel لا يعلن onClosed (تصل عبر rest-forwarding فعلًا بلا نوع للمستهلك) | DIAGNOSIS-PHONE.md (design-system-sim؛ سُجّل باسم الوكيل الأول خطأً — AskPanel لي بالسجل d325d86a؛ ObjectSheet **ليس لي** لم يُمَسّ) | **أُصلح (إعلان صرف بلا سلوك جديد)** | `onClosed?: () => void` معلنة في AskPanel.types.ts **بالصيغة نفسها** التي على Sheet في design-system (bfb3b71a — الإشارة عندهم لا عندي)؛ تستهلك في AskPanel.tsx خارج `{...rest}` فلا تصل DOM قبل الدمج؛ الاختبار الجديد «accepted in the types and never leaks onto the DOM» (AskPanel.test.tsx) أخضر 9/9؛ سلكها عند الدمج موثق في «للدمج الكبير» أعلاه |
 | 6 — clip-path في BalanceRow وChartCompare وNameField | DIAGNOSIS-PHONE.md (design-system-sim، جولة المرحلة 3) | **أُغلق بالفحص والقياس (لا شيء يُصلح)** | (أ) كل إعلانات clip-path الفعلية في `ds/src` ثلاثة في Button.css:227/231/240 بصيغة `inset()` الحرفية — المسموح بقرار د7؛ ما نُسب إلى BalanceRow.css:30 وChartCompare.css:26 **تعليق توءمة ds-dup لا إعلان**. (ب) القياس على 320/200% بمفتاح المختبر نفسه، المحركان: سطر العمر «متبقٍ على طلب · منذ 5 أيام» مقروء بالكامل (capH=80px، visible=True) والاسم يقص أولًا فلا يُخفي هدف لمس — closure-b/item6-balance-320-200.log. (ج) وُثّق في رأس NameField.css نفسها أن أي قصّ مقصود في نسخة قادمة يجب أن يكون `inset()` حرفيًا |
 | 8 — سحب OrderRow لا يفتح إلا صفًا واحدًا | DIAGNOSIS-PHONE.md (سُجّل باسم الوكيل الأول خطأً — المكوّن لي بالسجل: آخر من لمس OrderRow هو 92bf1b1 على فرعي) | **أُصلح سابقًا واختباره أخضر** | سجل مزامنة مشترك داخل المكتبة (`rowClosers` — كل صف يسجل غالقه والصف الفاتح يغلق الآخرين) بلا عمل من التطبيق؛ الاختبار «ح38: opening one row closes the other open row» — OrderRow.test.tsx:94، 18/18 اختبارًا ناجحًا هذه الجولة |
 | 9 — AskPanel لا يستقبل قيمة بعد التركيب | DIAGNOSIS-PHONE.md (سُجّل باسم الوكيل الأول خطأً — AskPanel لي بالسجل) | **أُصلح سابقًا واختباره أخضر** | نصف-متحكم فيه: تغيّر `value` الخارجي يكتب في الحقل (أسئلة §5.3 الجاهزة) والكتابة اليدوية لا تُكسر بـprop لم يتغير (echo)؛ الاختبار «§5.3: an externally changed value writes the ready question into the field» — AskPanel.test.tsx:73، ناجح هذه الجولة |
@@ -367,7 +369,20 @@
 | بقايا lab-live على WeekStrip (الخلايا تقرأ خاملًا) | REPORT-B (بند 9 من الجولة السابقة) | **مؤجل بقرار المالك** | سببها البوابة مع التمرير الأفقي 8px — موثق إن تكرر |
 | clip-path/اللمس/الرسوم في مكوّناتي (م3 داخل المكتبة) | REPORT-B (بنود 6-7 من جولة سابقة) | **أُصلح سابقًا** | touch-action: pan-y على جذور الرسوم — موثق في REPORT-B |
 
-### جدول النتيجة النهائية لـ check-all — شُغّل بالكامل على شجرة هذه الجولة (استنساخ نظيف من 3188dec + توثيق البنود؛ المحركان حيث ينطبق؛ كل رقم من سجل محفوظ)
+### جدول النتيجة النهائية لـ check-all — شجرة جولة الإغلاق 3 (9f0d7d8) **+ بند 15 (هذه الجولة)**: البوابات المتأثرة بالبند أعيدت كلها على المحركين (سجلات closure-b/closure15-*)؛ الجدول الكامل للجولة السابقة يلي كما هو
+
+**بند 15 — إعادة البوابات المتأثرة (المحركان، سجلات closure15-*):**
+
+| البوابة | المحرك | الرقم | الدليل |
+| --- | --- | --- | --- |
+| ds-props | ساكنة | total: 2 ok, 0 failed + PROVEN (يفشل على عينته السيئة) | closure15-gates.log |
+| ds-consumer | المحركان | total: 6 ok, 0 failed (k13/k14 على chromium وwebkit معًا) | closure15-consumer.log |
+| ds-lab-live (تفتح AskPanel) | المحركان | total: 4 ok, 0 failed | closure15-lab-live.log |
+| الساكنة الباقية (raw-values/banned/structure/imports/dup/copy/browsers/lowend/standalone-mode/measure/a11y/lab-fresh) | ساكنة | 12 بوابة، كلها 0 failed | closure15-static.log |
+| الاختبارات | — | 135 ملفًا / **1085 اختبارًا** (الجديد: onClosed لا يصل DOM) كلها ناجحة | سجل الجلسة |
+| typecheck + lint + بناء dist/standalone | — | كلها ✓ | سجل الجلسة |
+
+### جدول النتيجة النهائية لـ check-all — شُغّل بالكامل على شجرة جولة الإغلاق 3 (استنساخ نظيف من 3188dec + توثيق البنود؛ المحركان حيث ينطبق؛ كل رقم من سجل محفوظ)
 
 | البوابة | المحرك | الرقم المسجل في سجل الإغلاق | آخر تشغيل |
 | --- | --- | --- | --- |

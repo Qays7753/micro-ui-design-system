@@ -20,10 +20,17 @@
 import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
+/* أ4 — inline data-URI SVG portraits for the EntityMark src and the driver
+   photo specimens (offline-loadable on both engines; see the driverPhotos
+   note below). */
+const ENTITY_PHOTO_SM = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 fill=%27%23c96f4a%27/%3E%3Ccircle cx=%2748%27 cy=%2736%27 r=%2714%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 96h96V63c-16-8-32-8-48-4s-32-6-48-4z%27 fill=%27%238a5a42%27/%3E%3C/svg%3E';
+const ENTITY_PHOTO_MD = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 fill=%27%234a8a7a%27/%3E%3Ccircle cx=%2748%27 cy=%2736%27 r=%2714%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 96h96V63c-16-8-32-8-48-4s-32-6-48-4z%27 fill=%27%232f5a4e%27/%3E%3C/svg%3E';
+const ENTITY_PHOTO_LG = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 fill=%27%235a6a9e%27/%3E%3Ccircle cx=%2748%27 cy=%2736%27 r=%2714%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 96h96V63c-16-8-32-8-48-4s-32-6-48-4z%27 fill=%27%2339466b%27/%3E%3C/svg%3E';
+const DRIVER_PHOTO = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 320 400%27%3E%3Crect width=%27320%27 height=%27400%27 fill=%27%237a9e9f%27/%3E%3Ccircle cx=%27160%27 cy=%27152%27 r=%2760%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 400h320V264c-54-32-106-32-160-16s-106-24-160-16z%27 fill=%27%234a6a6b%27/%3E%3C/svg%3E';
 /* Domains wing (plan B): one import, rendered as one block after the
    batch-1 sections (the sections join SECTIONS through domainSections). */
 import { domainSections } from './domains';
@@ -143,9 +150,18 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'metric', name: t('title.metric') },
   { id: 'metric-small', name: t('title.metricSmall') },
   { id: 'tile', name: t('title.tile') },
+  // MA5's page is the MANAGE §4.1–4.12 composition («تركيب مانج» — the
+  // operations wing: the new-operation sheet, the confirm window, the box
+  // and payment source, the form error, the planned date, the
+  // reconciliation). Its id was 'manage-compose' before the big merge;
+  // renamed to 'manage-operations' because agent-2's domains wing (plan B,
+  // stage 5) already carries 'manage-compose' («تركيب مالية مانج» — the
+  // finance tab composition) with its documented data-ds-check marker and
+  // registry exception (manage-compose: Statement). The union keeps BOTH
+  // pages; the ids split so each keeps its own navigation anchor.
+  { id: 'manage-operations', name: t('title.manageCompose') },
   // Domains (plan B, stage 5) — agent-2's own sections, one linking import.
   ...domainSections.map((sec) => ({ id: sec.id, name: sec.name })),
-  { id: 'manage-compose', name: t('title.manageCompose') },
 ];
 
 export function App() {
@@ -451,6 +467,15 @@ export function App() {
     { value: 'p2', url: 'https://picsum.photos/seed/micro-2/300/300' },
     { value: 'p3', url: 'https://picsum.photos/seed/micro-3/300/300' },
     { value: 'p4', url: 'https://picsum.photos/seed/micro-4/300/300', state: 'uploading' },
+  ]);
+  // أ4 — the driver's single photo (spec 3.1 §2.3.5): the resting specimen
+  // rides the 4:5 portrait photo; the empty add tile + the two buttons demo
+  // through the second specimen below (the change button opens the picker).
+  // Inline data-URI SVG portraits everywhere in أ4's lab specimens: they load
+  // offline on BOTH engines (the lab's picsum photos ride the network and
+  // WebKit's external fetch stalls in sandboxed runs).
+  const [driverPhotos, setDriverPhotos] = useState<readonly PhotoItem[]>([
+    { value: 'driver-photo', url: DRIVER_PHOTO },
   ]);
   // 4.19 — VoiceInput: the garden rests with the mic ALONE (value
   // undefined): a resting review area would unmount when the scan's mic
@@ -1241,6 +1266,17 @@ export function App() {
             <span className="lab-label">{t('lab.modeCompact')}</span>
             <Money value="1250" mode="compact" data-ds-check="money-compact" />
           </div>
+          <div className="lab-row" data-ds-check="money-trim">
+            <span className="lab-label">{t('lab.trimZeros')}</span>
+            {/* أ3 (spec 2.3.2): trimZeros — the fraction sheds its trailing
+                zeros (3.500 → 3.5، 0.750 → 0.75، 2.125 stays), never rounds;
+                the default compact row beside it keeps its «.350». */}
+            <Money value="3.500" trimZeros />
+            <Money value="0.750" trimZeros />
+            <Money value="2.125" trimZeros />
+            <span className="lab-label">{t('lab.modeCompact')}</span>
+            <Money value="12.350" />
+          </div>
           <div className="lab-row">
             <span className="lab-label">{t('op.collect')}</span>
             <Money value="350" direction="in" data-ds-check="money-in" />
@@ -1366,6 +1402,33 @@ export function App() {
               <span className="lab-name">{drivers[1]}</span>
             </span>
           </div>
+          <div className="lab-row" data-ds-check="entity-mark-image">
+            <span className="lab-label">{t('state.withImage')}</span>
+            {/* أ4 (spec 3.1 §2.3.4): the photo mark — a center crop with the
+                inner entity-image-edge edge at every size; a broken URL falls
+                back to the letter exactly as the spec orders (the second
+                specimen's src 404s by design). */}
+            <span className="lab-entity">
+              <EntityMark size="sm" src={ENTITY_PHOTO_SM} data-ds-check="entity-image-sm" />
+              <span className="lab-name">{drivers[0]}</span>
+            </span>
+            <span className="lab-entity">
+              <EntityMark size="md" src={ENTITY_PHOTO_MD} data-ds-check="entity-image-md" />
+              <span className="lab-name">{drivers[1]}</span>
+            </span>
+            <span className="lab-entity">
+              <EntityMark size="lg" src={ENTITY_PHOTO_LG} data-ds-check="entity-image-lg" />
+              <span className="lab-name">{drivers[1]}</span>
+            </span>
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('state.imageFallback')}</span>
+            {/* the failed-load letter: the src 404s, the letter rides back */}
+            <span className="lab-entity">
+              <EntityMark size="md" src="/no-such-photo.jpg" value={drivers[0]} data-ds-check="entity-image-fallback" />
+              <span className="lab-name">{drivers[0]}</span>
+            </span>
+          </div>
         </section>
 
         {/* ---- Button (BRIEF 9.3, 23.2, 23.3) ---- */}
@@ -1409,6 +1472,42 @@ export function App() {
             <span className="lab-label">{t('state.withIcon')}</span>
             <Button leading={<RetryIcon />} onClick={() => setToastText(t('button.retry'))}>{t('button.retry')}</Button>
           </div>
+          <div className="lab-row lab-row--full" data-ds-check="button-density">
+            <span className="lab-label">{t('state.driverDensity')}</span>
+            {/* أ2 (spec 2.3.3): the driver density — md+large rides 56
+                (size.touch-driver), sm+large rides 48 visual
+                (size.button-compact-large, its 56 touch from the row);
+                the font never grows. The right half is the same pair under
+                the DensityProvider (the screen's context — what the driver
+                interface root will carry); every press answers (lab-live).
+                Each button sits in an equal-56 lab-density-slot so m24's
+                same-type-siblings rule holds at the slot — the sm's 48
+                stays visible, centered inside its 56 cell. */}
+            <div className="lab-touch-row" style={{ gap: 'var(--mds-layout-touch-gap-driver)' }}>
+              <span className="lab-density-slot">
+                <Button density="large" onClick={() => setToastText(t('toast.movementSaved'))}>
+                  {t('button.recordMovement')}
+                </Button>
+              </span>
+              <span className="lab-density-slot">
+                <Button size="sm" density="large" variant="secondary" onClick={() => setToastText(t('button.all'))}>
+                  {t('button.all')}
+                </Button>
+              </span>
+            </div>
+            <div className="lab-touch-row" style={{ gap: 'var(--mds-layout-touch-gap-driver)' }}>
+              <DensityProvider density="large">
+                <span className="lab-density-slot">
+                  <Button onClick={() => setToastText(t('toast.quoteAccepted'))}>{t('button.acceptQuote')}</Button>
+                </span>
+                <span className="lab-density-slot">
+                  <Button size="sm" variant="secondary" onClick={() => setToastText(t('button.back'))}>
+                    {t('button.back')}
+                  </Button>
+                </span>
+              </DensityProvider>
+            </div>
+          </div>
         </section>
 
         {/* ---- IconButton (BRIEF 23.2, 23.3): circular 48, named ---- */}
@@ -1425,6 +1524,28 @@ export function App() {
             <IconButton label={t('button.back')} onPress={() => setToastText(t('button.back'))} density="large">
               <BackIcon />
             </IconButton>
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="delivery-icons">
+            <span className="lab-label">{t('state.deliveryIcons')}</span>
+            {/* أ1 (spec 3.1 §2.4): the four delivery icons at their documented
+                weights and sizes — favorite (heart) regular/fill 20 and fill 24
+                (the ContextBar size), rating (star) fill/bold 14 and fill 24,
+                copy regular 24, route (path) bold 14, and the rating's 32.
+                Presentational, no press. Every icon sits in an equal-32
+                lab-icon-slot (size.rating-star — the tray's tallest
+                specimen), so m24's same-type-siblings rule holds at the
+                slot while each icon keeps its own geometry inside it. */}
+            <div className="lab-icon-tray">
+              <span className="lab-icon-slot"><FavoriteIcon size={20} /></span>
+              <span className="lab-icon-slot"><FavoriteIcon size={20} weight="fill" /></span>
+              <span className="lab-icon-slot"><FavoriteIcon size={24} weight="fill" /></span>
+              <span className="lab-icon-slot"><RatingIcon size={14} /></span>
+              <span className="lab-icon-slot"><RatingIcon size={14} weight="bold" /></span>
+              <span className="lab-icon-slot"><RatingIcon size={24} /></span>
+              <span className="lab-icon-slot"><CopyIcon /></span>
+              <span className="lab-icon-slot"><RouteIcon /></span>
+              <span className="lab-icon-slot"><RatingIcon size={32} /></span>
+            </div>
           </div>
         </section>
 
@@ -1611,6 +1732,30 @@ export function App() {
               </div>
             </Surface>
           </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.focusSurface')}</span>
+            {/* أ14 (ق1/ج2 from VISUAL-REVIEW-1.0): the focus surface — ONE
+                per screen, on the top needs-you/now section. Inside it the
+                secondary Button rides mode="focus" (surface background +
+                hairline surface-edge) and the EntityMark takes
+                entity-bg-canvas automatically (its own descendant rule).
+                The press works (lab-live contract): a toast answers. */}
+            <Surface focus data-ds-check="focus-surface">
+              <div className="lab-row-entity">
+                <EntityMark value={parties[0]} />
+                <span className="lab-name">{t('empty.movements')}</span>
+              </div>
+              <Button
+                variant="secondary"
+                size="sm"
+                mode="focus"
+                data-ds-exempt=""
+                onClick={() => setToastText(t('toast.movementSaved'))}
+              >
+                {t('button.recordPayment')}
+              </Button>
+            </Surface>
+          </div>
         </section>
 
         {/* ---- Well (BRIEF 9.2, 23.1(1)): the inset inside a Surface ---- */}
@@ -1642,6 +1787,23 @@ export function App() {
                   <div className="lab-row-entity">
                     <span className="lab-name">{parties[1]}</span>
                     <Money value={amounts[1]} />
+                  </div>
+                </Well>
+              </Surface>
+            </Section>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.waitingCount')}</span>
+            {/* DIAGNOSIS-PHONE #19 (ر-05/ف-ت6): the count is NEUTRAL by
+                default — caption-strong in text-secondary, no badge. The
+                waiting tone is OPT-IN where the composition means «يحتاجك»:
+                countTone="waiting" restores the badge anatomy, here only. */}
+            <Section label={t('title.needsYou')} caption={3} countTone="waiting" onPress={() => setAllOpen(true)}>
+              <Surface>
+                <Well>
+                  <div className="lab-row-entity">
+                    <span className="lab-name">{parties[2]}</span>
+                    <Money value={amounts[2]} />
                   </div>
                 </Well>
               </Surface>
@@ -2922,6 +3084,34 @@ export function App() {
               onChange={setPhotos}
             />
           </div>
+          <div className="lab-row lab-row--full" data-ds-check="photo-single">
+            <span className="lab-label">{t('state.single')}</span>
+            {/* أ4 (spec 3.1 §2.3.5): the driver's single photo — the 4:5 tile
+                160 wide. The empty specimen carries the add tile with the two
+                buttons under it («صوّر الآن» with capture=user, «اختر من
+                الهاتف»); the resting specimen carries the photo with the one
+                «غيّر الصورة». The uploading/failed/rejection states ride the
+                tests (the 4.11 lesson: a resting retry/ pulse unmounts the
+                demo when the scan presses it). */}
+            <PhotoUploader
+              label={t('photo.srSingle')}
+              items={driverPhotos}
+              onChange={setDriverPhotos}
+              single
+              data-ds-check="photo-single-photo"
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.empty')}</span>
+            {/* the empty single tile: the add tile + the two buttons */}
+            <PhotoUploader
+              label={t('photo.srSingle')}
+              items={[]}
+              onChange={() => undefined}
+              single
+              data-ds-check="photo-single-empty"
+            />
+          </div>
         </section>
 
         {/* ---- VoiceInput (§1.12 + addendum §2.13): Ask's voice input ---- */}
@@ -3389,6 +3579,23 @@ export function App() {
             </Surface>
           </div>
           <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.markLeadNode')}</span>
+            <Surface>
+              {/* DIAGNOSIS-PHONE #21 (the roles screen / project switcher):
+                  the sim's exact specimen — an EntityMark NODE as `leading`.
+                  The icon slot is content-sized (min 20), so the 44 mark
+                  keeps layout.row-gap to the name instead of overflowing
+                  into the title column. Press opens the same object sheet
+                  (the lab-live contract: every interactive works). */}
+              <ObjectRow
+                label={projects[0] ?? t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leading={<EntityMark value={projects[0] ?? t('row.sampleTitle')} />}
+                onPress={() => setObjectOpen(true)}
+              />
+            </Surface>
+          </div>
+          <div className="lab-row lab-row--full">
             <span className="lab-label">أطول تعليق — عيّنة 200%</span>
             <Surface>
               {/* DIAGNOSIS-PHONE #13: the caption WRAPS when it cannot fit
@@ -3607,7 +3814,7 @@ export function App() {
           </div>
         </section>
 {/* ---- MA5 (PLAN-MANAGE): تركيب مانج — §4.1–4.12 من مكوّنات المرحلة 0–4 ---- */}
-        <section className="lab-section" id="manage-compose">
+        <section className="lab-section" id="manage-operations">
           <h2 className="lab-title">{t('title.manageCompose')}<span className="lab-tech">MANAGE §4.1–4.12</span></h2>
 
           {/* 4.1 — ورقة النموذج: الحفظ بدورة ح40 داخل الزر، ثم الإغلاق

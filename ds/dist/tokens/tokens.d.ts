@@ -7,6 +7,7 @@ export declare const tokens: {
         readonly canvas: "#E8ECEF";
         readonly surface: "#FFFFFF";
         readonly "surface-edge": "#D5DCE0";
+        readonly "surface-focus-edge": "#B5CFD4";
         readonly "surface-well": "#E8ECEF";
         readonly "surface-pressed": "#EEF1F3";
         readonly track: "#DDE2E6";
@@ -63,11 +64,14 @@ export declare const tokens: {
         readonly "today-ring": "brand-signal";
         readonly "now-line": "brand-signal";
         readonly "sparkline-endpoint": "brand-signal";
-        readonly "hero-sparkline": "brand-signal";
+        readonly "hero-sparkline": "on-anchor-secondary";
         readonly "voice-wave": "brand-signal";
         readonly placeholder: "text-secondary";
         readonly "theme-color": "canvas";
         readonly "money-in": "status-done-fg";
+        readonly "surface-focus": "brand-selected-bg";
+        readonly "surface-focus-pressed": "brand-selected-pressed";
+        readonly "chart-now-point": "brand-signal";
     };
     readonly font: {
         readonly display: "'Rubik', 'IBM Plex Sans Arabic', sans-serif";
@@ -182,6 +186,7 @@ export declare const tokens: {
                 readonly "32": 14;
                 readonly "44": 18;
                 readonly "64": 26;
+                readonly photo: 40;
             };
         };
     };
@@ -196,11 +201,11 @@ export declare const tokens: {
         readonly "row-padding-block": 12;
         readonly "row-gap": 12;
         readonly "row-line-gap": 4;
-        readonly "statement-indent": 16;
         readonly "hero-padding-phone": 20;
         readonly "hero-padding-tablet": 24;
         readonly "well-padding": 12;
         readonly "tile-padding": 16;
+        readonly "card-media-padding": 12;
         readonly "sheet-padding": 20;
         readonly "section-title-to-surface": 12;
         readonly "surface-to-surface": 12;
@@ -222,6 +227,7 @@ export declare const tokens: {
         readonly "chip-padding": 16;
         readonly "chip-gap": 8;
         readonly "touch-gap-min": 8;
+        readonly "touch-gap-driver": 12;
         readonly "month-grid-margin": 0;
         readonly "action-bar-padding-inline": 16;
         readonly "action-bar-padding-block": 12;
@@ -230,10 +236,13 @@ export declare const tokens: {
         readonly "empty-state-gap": 16;
         readonly "empty-state-content-max": 280;
         readonly "pressed-row-inset": 8;
+        readonly "overlay-inset": 4;
         readonly "scroll-peek-min": 24;
+        readonly "route-stop-gap": 20;
         readonly "scroll-end-padding": 16;
         readonly "photo-columns": 3;
         readonly "timeline-hours": 48;
+        readonly "statement-indent": 16;
     };
     readonly radius: {
         readonly "2xs": 4;
@@ -283,8 +292,10 @@ export declare const tokens: {
         readonly "touch-driver": 56;
         readonly button: 52;
         readonly "button-compact": 44;
+        readonly "button-compact-large": 48;
         readonly "button-min-width": 96;
         readonly "icon-button": 48;
+        readonly "overlay-button": 32;
         readonly field: 56;
         readonly "amount-field": 72;
         readonly search: 52;
@@ -297,6 +308,7 @@ export declare const tokens: {
         readonly "row-with-mark": 72;
         readonly "row-plain": 56;
         readonly "dot-signal": 6;
+        readonly "chart-now-point": 6;
         readonly "row-text-min-width": 96;
         readonly badge: 24;
         readonly "badge-max-width": 160;
@@ -320,11 +332,6 @@ export declare const tokens: {
         readonly "toast-tablet-max-width": 480;
         readonly "chart-height": 160;
         readonly "chart-label-height": 20;
-        readonly "row-action-max": 120;
-        readonly "swipe-action": 96;
-        readonly "statement-row": 40;
-        readonly "incomplete-stroke": 1.5;
-        readonly swatch: 12;
         readonly "bar-max-width": 24;
         readonly "bar-width-ratio": 0.6;
         readonly "sparkline-height": 24;
@@ -345,6 +352,8 @@ export declare const tokens: {
         readonly "content-width-phone": readonly [328, 398];
         readonly "lab-viewport": readonly [360, 780];
         readonly "surface-min-width": 320;
+        readonly "profile-photo-max": 320;
+        readonly "driver-photo-tile": 160;
         readonly "row-min-width": 288;
         readonly "row-trailing-max-ratio": 0.5;
         readonly "tile-min-width": 158;
@@ -354,6 +363,11 @@ export declare const tokens: {
         readonly "tab-item-max-width": 120;
         readonly "entity-badge": 18;
         readonly "entity-badge-overlap": 4;
+        readonly "choice-cell": 72;
+        readonly "choice-grid-2col-max": 279;
+        readonly "line-item-stepper": 160;
+        readonly "review-card-1col-max": 239;
+        readonly "rating-star": 32;
         readonly "title-max-lines": 2;
         readonly "toast-max-lines": 2;
         readonly "max-segments": 4;
@@ -375,6 +389,11 @@ export declare const tokens: {
         readonly "textarea-max-lines": 6;
         readonly "ask-input-max-lines": 4;
         readonly checkbox: 20;
+        readonly "incomplete-stroke": 1.5;
+        readonly swatch: 12;
+        readonly "row-action-max": 120;
+        readonly "swipe-action": 96;
+        readonly "statement-row": 40;
         readonly "google-button-max": 400;
     };
     readonly motion: {
@@ -458,6 +477,9 @@ export declare const tokens: {
             readonly "drag-ratio": 0.3;
             readonly "velocity-px-per-ms": 0.6;
         };
+        readonly "sheet-open-settle": {
+            readonly ms: 350;
+        };
         readonly "press-cancel-px": 8;
         readonly "response-max-ms": 100;
         readonly "pending-delay": 300;
@@ -522,8 +544,10 @@ type TokenValueAt<T, P extends string> = P extends `${infer Head}.${infer Rest}`
 export declare function getToken<P extends TokenPath>(path: P): TokenValue<P>;
 /** Spacing scale values (BRIEF 7): 4 | 8 | 12 | 16 | 20 | 24 | 32 | 40 | 56. */
 export type Space = (typeof tokens.space)[number];
-/** Icon sizes (BRIEF 5.5) plus the ask-symbol sizes (tokens.size.ask-symbol). */
-export type IconSize = (typeof tokens.size.icon)[number] | (typeof tokens.size)['ask-symbol'];
+/** Icon sizes (BRIEF 5.5) plus the ask-symbol sizes (tokens.size.ask-symbol)
+ *  and the one-place rating star (tokens.size.rating-star, spec 2.4 —
+ *  outside the size.icon scale intentionally). */
+export type IconSize = (typeof tokens.size.icon)[number] | (typeof tokens.size)['ask-symbol'] | (typeof tokens.size)['rating-star'];
 /** EntityMark sizes (BRIEF 5.4 / 23.5). */
 export type EntityMarkSize = (typeof tokens.size.entity)[number];
 /**

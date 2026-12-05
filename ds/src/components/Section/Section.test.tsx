@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
@@ -28,7 +30,37 @@ describe('Section (BRIEF 9.2, 23.24(16), owner decision 2026-11-25)', () => {
     );
     const count = container.querySelector('.mds-section-count');
     expect(count?.textContent).toBe('12');
+    // NEUTRAL by default (ر-05/ف-ت6, DIAGNOSIS-PHONE #19): the caption-strong
+    // number carries no badge anatomy class at rest.
+    expect(count?.className).toBe('mds-section-count');
     expect(SectionStates).toContain('withCount');
+  });
+
+  it('the count is NEUTRAL by default — caption-strong in text-secondary, no badge anatomy (ر-05/ف-ت6, DIAGNOSIS-PHONE #19)', () => {
+    const css = readFileSync(join(__dirname, 'Section.css'), 'utf8');
+    // the neutral rule: the caption-strong quartet + text-secondary, and NO
+    // background-color / padding / border-radius on the base class
+    expect(css).toContain('.mds-section-count {');
+    expect(css).toMatch(/\.mds-section-count\s*\{[^}]*--mds-type-caption-strong-font/);
+    expect(css).toMatch(/\.mds-section-count\s*\{[^}]*--mds-color-text-secondary/);
+    const base = css.match(/\.mds-section-count\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(base).not.toContain('background-color');
+    expect(base).not.toContain('min-height');
+    expect(base).not.toContain('border-radius');
+    // the waiting anatomy is OPT-IN — it lives on the modifier, not the base
+    expect(css).toContain('.mds-section-count--waiting');
+    expect(css).toMatch(/\.mds-section-count--waiting\s*\{[^}]*--mds-color-status-waiting-bg/);
+  });
+
+  it('countTone="waiting" opts into the waiting badge anatomy where the composition means «يحتاجك»', () => {
+    const { container } = render(
+      <Section label={TITLE} caption={3} countTone="waiting">
+        <p>{BODY}</p>
+      </Section>,
+    );
+    const count = container.querySelector('.mds-section-count');
+    expect(count?.className).toBe('mds-section-count mds-section-count--waiting');
+    expect(SectionStates).toContain('waitingCount');
   });
 
   it('keeps the count a SEPARATE sibling the component decorates with nothing (rule 14: no brackets, no separator dot)', () => {

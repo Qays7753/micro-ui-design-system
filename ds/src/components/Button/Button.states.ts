@@ -19,6 +19,7 @@ export const ButtonStates = [
   'loading',
   'sm',
   'withIcon',
+  'large',
 ] as const;
 
 export type ButtonStateId = (typeof ButtonStates)[number];

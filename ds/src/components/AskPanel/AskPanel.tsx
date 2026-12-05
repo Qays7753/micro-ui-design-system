@@ -38,6 +38,7 @@ export function AskPanel({
   onChange,
   onSend,
   onDismiss,
+  onClosed,
   className,
   id,
   style,
@@ -83,6 +84,7 @@ export function AskPanel({
     <Sheet
       label={t('ask.title')}
       onDismiss={onDismiss}
+      onClosed={onClosed}
       className={className}
       id={id}
       style={style}

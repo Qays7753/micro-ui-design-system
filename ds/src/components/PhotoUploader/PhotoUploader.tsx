@@ -36,6 +36,7 @@ import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { CameraIcon, MoreIcon, RetryIcon } from '../../icons';
 import { usePress } from '../../lib/use-press';
+import { Button } from '../Button/index';
 import { ConfirmSheet } from '../ConfirmSheet/index';
 import { IconButton } from '../IconButton/index';
 import { Sheet } from '../Sheet/index';
@@ -59,6 +60,7 @@ export function PhotoUploader({
   label,
   items,
   max = 6,
+  single = false,
   onChange,
   disabled = false,
   state = 'idle',
@@ -73,6 +75,8 @@ export function PhotoUploader({
   const [confirmFor, setConfirmFor] = useState<string | undefined>(undefined);
   const [dragging, setDragging] = useState<string | undefined>(undefined);
   const input = useRef<HTMLInputElement | null>(null);
+  // أ4 (2.3.5): the front camera's own input — capture=user.
+  const cameraInput = useRef<HTMLInputElement | null>(null);
   const classes = ['mds-photo-uploader', disabled ? 'mds-photo-uploader--disabled' : '', className]
     .filter(Boolean)
     .join(' ');
@@ -82,7 +86,8 @@ export function PhotoUploader({
   const [announcement, setAnnouncement] = useState('');
 
   /** The picked files: validated (§2.3), the good ones reported, each
-   *  reason shown once per cause. */
+   *  reason shown once per cause. In `single` (أ4, 2.3.5) the FIRST good
+   *  file REPLACES the list — the one tile; `max` never applies. */
   const handleFiles = (files: FileList | null): void => {
     if (!files || files.length === 0) return;
     const reasons: string[] = [];
@@ -96,7 +101,7 @@ export function PhotoUploader({
         if (!reasons.includes('photo.badType')) reasons.push('photo.badType');
         continue;
       }
-      if (items.length + added.length >= max) {
+      if (!single && items.length + added.length >= max) {
         if (!reasons.includes('photo.tooMany')) reasons.push('photo.tooMany');
         continue;
       }
@@ -106,7 +111,7 @@ export function PhotoUploader({
       setRejections(reasons.filter((r) => r !== 'photo.tooMany' || added.length === 0));
       announce.current = t('photo.srUploading');
       setAnnouncement(announce.current);
-      onChange?.([...items, ...added]);
+      onChange?.(single ? [added[0]] : [...items, ...added]);
       if (reasons.length > 0) {
         // the reasons that still apply (a partial add keeps the tooMany note)
         setRejections(reasons);
@@ -126,6 +131,114 @@ export function PhotoUploader({
   };
 
   const menuTarget = items.find((item) => item.value === menuFor);
+
+  // ---- أ4 (spec 3.1 §2.3.5): the driver's single photo ----
+  // One 4:5 tile 160 wide; under it the two secondary sm buttons (or the
+  // one «غيّر الصورة» after a photo rests). Upload/failure/rejection ride
+  // the grid's own rules; the DriverCard-preview composition is the app's.
+  if (single) {
+    const item = items[0];
+    const resting = item && item.state !== 'uploading' && item.state !== 'failed';
+    return (
+      <div ref={ref} id={id} style={style} className={classes} {...rest}>
+        <div className="mds-photo-single">
+          {item ? (
+            <PhotoTile
+              item={item}
+              index={0}
+              total={1}
+              disabled={disabled}
+              dragging={false}
+              single
+              onMenu={() => setMenuFor(item.value)}
+              onRetry={() => onChange?.(
+                items.map((one) => (one.value === item.value ? { ...one, state: 'uploading' as const } : one)),
+              )}
+              onDragStart={() => undefined}
+              onDragOver={() => undefined}
+              onDragEnd={() => undefined}
+            />
+          ) : (
+            <AddTile disabled={disabled} onOpen={() => input.current?.click()} single />
+          )}
+          {resting ? (
+            <div className="mds-photo-single-actions">
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={disabled}
+                data-ds-exempt={disabled ? undefined : ''}
+                onPress={() => input.current?.click()}
+              >
+                {t('photo.changePhoto')}
+              </Button>
+            </div>
+          ) : !item ? (
+            <div className="mds-photo-single-actions">
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={disabled}
+                data-ds-exempt={disabled ? undefined : ''}
+                onPress={() => cameraInput.current?.click()}
+              >
+                {t('photo.shootNow')}
+              </Button>
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={disabled}
+                data-ds-exempt={disabled ? undefined : ''}
+                onPress={() => input.current?.click()}
+              >
+                {t('photo.pickFromPhone')}
+              </Button>
+            </div>
+          ) : null}
+        </div>
+        {rejections.length > 0 ? (
+          <div className="mds-photo-rejections">
+            {rejections.map((key) => (
+              <span key={key} className="mds-photo-rejection mds-type-caption">{t(REJECTION_KEYS[key])}</span>
+            ))}
+          </div>
+        ) : null}
+        {state === 'error' && items.length === 0 ? (
+          <span className="mds-photo-error mds-type-caption">{t('photo.needOne')}</span>
+        ) : null}
+        <span className="mds-visually-hidden" aria-live="polite">{announcement}</span>
+        <input
+          ref={input}
+          type="file"
+          accept={ACCEPT}
+          className="mds-photo-input"
+          tabIndex={-1}
+          aria-hidden="true"
+          data-ds-exempt=""
+          disabled={disabled}
+          onChange={(event) => {
+            handleFiles(event.target.files);
+            event.target.value = '';
+          }}
+        />
+        <input
+          ref={cameraInput}
+          type="file"
+          accept={ACCEPT}
+          capture="user"
+          className="mds-photo-input mds-photo-input--camera"
+          tabIndex={-1}
+          aria-hidden="true"
+          data-ds-exempt=""
+          disabled={disabled}
+          onChange={(event) => {
+            handleFiles(event.target.files);
+            event.target.value = '';
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
     <div ref={ref} id={id} style={style} className={classes} {...rest}>
@@ -238,12 +351,14 @@ function menuTargetIndex(target: PhotoItem, items: readonly PhotoItem[]): number
   return items.findIndex((one) => one.value === target.value);
 }
 
-/** The add tile: surface-well, the camera icon and the word. */
-function AddTile({ disabled, onOpen }: { disabled: boolean; onOpen: () => void }) {
+/** The add tile: surface-well, the camera icon and the word. In `single`
+ *  (أ4, 2.3.5) the tile is the 4:5 driver tile (160 wide). */
+function AddTile({ disabled, onOpen, single }: { disabled: boolean; onOpen: () => void; single?: boolean }) {
   const { isPressed, pressProps } = usePress({ onPress: onOpen, disabled });
   const classes = [
     'mds-photo-tile',
     'mds-photo-add',
+    single ? 'mds-photo-tile--single' : '',
     isPressed ? 'mds-photo-add--pressed' : '',
   ]
     .filter(Boolean)
@@ -254,7 +369,7 @@ function AddTile({ disabled, onOpen }: { disabled: boolean; onOpen: () => void }
       className={classes}
       aria-label={t('photo.add')}
       disabled={disabled}
-      data-ds-check="photo-uploader"
+      data-ds-check={single ? 'photo-single-add' : 'photo-uploader'}
       {...pressProps}
     >
       <CameraIcon size={24} className="mds-photo-add-icon" />
@@ -264,13 +379,15 @@ function AddTile({ disabled, onOpen }: { disabled: boolean; onOpen: () => void }
 }
 
 /** One photo tile: the image, the cover badge, the more button, the
- *  upload pulse and the failed retry. */
+ *  upload pulse and the failed retry. In `single` (أ4, 2.3.5) the tile
+ *  is the 4:5 driver tile: no cover badge, no more button, no drag. */
 function PhotoTile({
   item,
   index,
   total,
   disabled,
   dragging,
+  single,
   onMenu,
   onRetry,
   onDragStart,
@@ -282,25 +399,29 @@ function PhotoTile({
   total: number;
   disabled: boolean;
   dragging: boolean;
+  single?: boolean;
   onMenu: () => void;
   onRetry: () => void;
   onDragStart: () => void;
   onDragOver: (other: string) => void;
   onDragEnd: () => void;
 }) {
-  const cover = index === 0;
+  const cover = index === 0 && !single;
   const uploading = item.state === 'uploading';
   const failed = item.state === 'failed';
-  const name = cover
-    ? t('photo.srTileCover', { index: index + 1, total, cover: t('photo.cover') })
-    : t('photo.srTile', { index: index + 1, total });
+  const name = single
+    ? t('photo.srSingle')
+    : cover
+      ? t('photo.srTileCover', { index: index + 1, total, cover: t('photo.cover') })
+      : t('photo.srTile', { index: index + 1, total });
   const { pressProps } = usePress({
     onPress: () => undefined,
-    onLongPress: onDragStart,
+    onLongPress: single ? undefined : onDragStart,
     disabled: disabled || uploading,
   });
   const classes = [
     'mds-photo-tile',
+    single ? 'mds-photo-tile--single' : '',
     'mds-photo-photo',
     uploading ? 'mds-photo-photo--uploading' : '',
     failed ? 'mds-photo-photo--failed' : '',
@@ -329,9 +450,9 @@ function PhotoTile({
   return (
     <div
       className={classes}
-      role="listitem"
+      role={single ? undefined : 'listitem'}
       aria-label={failed ? t('photo.srTileFailed', { name }) : name}
-      onPointerOver={dragging ? (event) => {
+      onPointerOver={!single && dragging ? (event) => {
         const other = (event.currentTarget as HTMLElement).dataset.photo;
         if (other) onDragOver(other);
       } : undefined}
@@ -349,7 +470,7 @@ function PhotoTile({
           <StatusBadge tone="neutral" label={t('photo.cover')} />
         </span>
       ) : null}
-      {!uploading && !failed ? (
+      {!uploading && !failed && !single ? (
         <span className="mds-photo-more">
           <IconButton label={t('photo.more')} onPress={onMenu} disabled={disabled}>
             <span className="mds-photo-circle" aria-hidden="true">

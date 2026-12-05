@@ -4,6 +4,7 @@
  */
 export { formatMoney, type DebtSide, type MoneyAriaTexts, type MoneyFlow, type MoneyFormatOptions, type MoneyInput, type MoneyResult, } from './format-money';
 export { AmountVisibilityProvider, useAmountVisibility, type AmountVisibility, type AmountVisibilityContextValue, type AmountVisibilityProviderProps, } from './amount-visibility';
+export { DensityProvider, useDensity, type DensityContextValue, type DensityProviderProps, } from './density';
 export { usePress, LONG_PRESS_MS, type PressProps, type UsePressOptions, type UsePressResult, } from './use-press';
 export { useVisualViewport, type VisualViewportState, } from './use-visual-viewport';
 export { usePendingDelay } from './use-pending-delay';

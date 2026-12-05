@@ -198,7 +198,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: var(--mds-size-icon-20);
-  block-size: var(--mds-size-icon-20);
+  /* DIAGNOSIS-PHONE #21 (the roles screen): the slot is a MINIMUM, never a
+     fixed box. The ت4 icon is 20 so the auto box is exactly 20 (unchanged);
+     a LARGER node — the project-switcher row passes an EntityMark 44 —
+     sized its own content here, so the fixed 20 clipped the box and let
+     the mark overflow −26.5px INTO the name column while the row's own
+     layout.row-gap stayed a dead letter. min-inline-size/min-block-size
+     keep the empty-slot floor at 20 while the content sizes the box, so
+     the flex gap between the mark and the text column is REAL again —
+     whatever the node, the mark-to-name distance is layout.row-gap. */
+  min-inline-size: var(--mds-size-icon-20);
+  min-block-size: var(--mds-size-icon-20);
   color: var(--mds-color-text-secondary);
 }

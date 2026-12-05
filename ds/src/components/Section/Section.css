@@ -26,12 +26,25 @@
   color: var(--mds-color-text-primary);
 }
 
-/* The count: a NUMBER BADGE in the «ينتظر» tone (10.2(1): «وعنوانه معه
-   شارة عدد بلون «ينتظر»», 1.7 خ2 — it was a gray caption-strong number
-   before), 8 after the title (23.24(16)) — the 8 comes from the header's
-   own gap. The badge anatomy rides the badge tokens (size/padding/radius)
-   with the micro row; the waiting pair is the tone. */
+/* The count (ر-05/ف-ت6 of VISUAL-REVIEW-1.0, DIAGNOSIS-PHONE #19): the
+   DEFAULT is the neutral caption-strong number in text-secondary — no
+   background, no badge anatomy («العدد ليس شارة ملوّنة»: بلا خلفية إلا في
+   needs-you). The waiting tone (the badge anatomy with the waiting pair)
+   rides ONLY the explicit countTone="waiting" the composition passes where
+   its section means «this awaits you» («يحتاجك») — 8 after the title
+   (23.24(16)) comes from the header's own gap. */
 .mds-section-count {
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+  color: var(--mds-color-text-secondary);
+}
+
+/* The waiting count (countTone="waiting"): the badge anatomy rides the
+   badge tokens (size/padding/radius) with the micro row, and the waiting
+   pair is the tone — exactly the pre-fix styling, now opt-in only. */
+.mds-section-count--waiting {
   display: inline-flex;
   align-items: center;
   min-height: var(--mds-size-badge);

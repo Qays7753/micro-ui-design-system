@@ -1,5 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { DensityProvider } from '../../lib/density';
 import { IconButton } from './IconButton';
 import { IconButtonStates } from './IconButton.states';
 
@@ -51,6 +52,25 @@ describe('IconButton (BRIEF 23.2, 23.3)', () => {
     );
     expect(container.querySelector('.mds-icon-button--large')).not.toBeNull();
     expect(IconButtonStates).toContain('large');
+  });
+
+  it('reads the DensityProvider; an explicit prop wins (أ2, 2.3.3)', () => {
+    const fromContext = render(
+      <DensityProvider density="large">
+        <IconButton label={LABEL}>
+          <svg />
+        </IconButton>
+      </DensityProvider>,
+    );
+    expect(fromContext.container.querySelector('.mds-icon-button--large')).not.toBeNull();
+    const explicitWins = render(
+      <DensityProvider density="large">
+        <IconButton label={LABEL} density="regular">
+          <svg />
+        </IconButton>
+      </DensityProvider>,
+    );
+    expect(explicitWins.container.querySelector('.mds-icon-button--large')).toBeNull();
   });
 
   it('passes data attributes through to the button (the lab check hooks)', () => {

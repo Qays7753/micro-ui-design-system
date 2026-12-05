@@ -217,6 +217,23 @@ describe('Money MANAGE options (MANAGE-COMPONENTS-SPECS §3.1, PLAN-MANAGE MA3)'
     expect(c2.querySelector('.mds-money-fraction')?.textContent).toBe('.350');
   });
 
+  it('trimZeros (spec 2.3.2, أ3): the fraction sheds its trailing zeros, never rounds', () => {
+    const { container } = render(<Money value="3.500" mode="compact" trimZeros />);
+    expect(container.querySelector('.mds-money-fraction')?.textContent).toBe('.5');
+    const { container: c2 } = render(<Money value="0.750" mode="compact" trimZeros />);
+    expect(c2.querySelector('.mds-money-fraction')?.textContent).toBe('.75');
+    const { container: c3 } = render(<Money value="2.125" mode="compact" trimZeros />);
+    expect(c3.querySelector('.mds-money-fraction')?.textContent).toBe('.125');
+    // an integer stays bare; the default keeps «.350»
+    const { container: c4 } = render(<Money value="4" mode="compact" trimZeros />);
+    expect(c4.querySelector('.mds-money-fraction')).toBeNull();
+    const { container: c5 } = render(<Money value="12.35" mode="compact" />);
+    expect(c5.querySelector('.mds-money-fraction')?.textContent).toBe('.350');
+    // the aria keeps the full words
+    const { container: c6 } = render(<Money value="3.500" mode="compact" trimZeros />);
+    expect(c6.querySelector('.mds-visually-hidden')?.textContent).toBe('3 دينار و500 فلس');
+  });
+
   it('direction: in renders + in the money-in class, out renders − plain (د4)', () => {
     const { container: cIn } = render(<Money value="35" direction="in" />);
     expect(cIn.querySelector('.mds-money-integer')?.textContent).toBe('+35');

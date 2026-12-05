@@ -21,6 +21,14 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
   onSend?: (value: string) => void;
   /** Fires when the panel closes (drag, scrim, X — the honest close). */
   onDismiss: () => void;
+  /** Fires when the sheet's exit motion has completed — Sheet's own
+   *  contract (bfb3b71a on design-system, arrives with the big merge).
+   *  Declared here with the SAME signature `onClosed?: () => void` so the
+   *  type reaches the consumer through AskPanel today; at runtime it
+   *  already flowed to Sheet through {...rest}. Consumed in AskPanel.tsx
+   *  (kept out of the rest-spread) and wired `onClosed={onClosed}` at
+   *  the merge. Diagnosis item 15. */
+  onClosed?: () => void;
   /** React 19 ref-as-prop on the sheet's root. */
   ref?: Ref<HTMLDivElement>;
 }

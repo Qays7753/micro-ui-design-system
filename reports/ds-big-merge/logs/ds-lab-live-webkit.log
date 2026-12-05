@@ -1,0 +1,5 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-lab-live/catalog/webkit | 653 presses, every one changed its element or the page, view toggle flips
+PASS ds-lab-live/compose/webkit | 21 presses, every one changed its element or the page, view toggle flips
+total: 2 ok, 0 failed

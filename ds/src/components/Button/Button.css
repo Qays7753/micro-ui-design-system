@@ -24,7 +24,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* md: 52 high, radius 16, padding 20, min-width 96 (23.3). */
+/* md: 52 high, radius 12 (radius.md, 1.7), padding 20, min-width 96 (23.3). */
 .mds-button--md {
   min-height: var(--mds-size-button);
   min-width: var(--mds-size-button-min-width);
@@ -45,6 +45,19 @@
   font-weight: var(--mds-type-label-strong-weight);
 }
 
+/* أ2 (spec 2.3.3): the driver density — md+large rides size.touch-driver
+   (56); sm+large rides size.button-compact-large (48, its 56 touch from
+   the container row like sm's 48 from its own). The font never grows
+   (zoom for the finger, not the eye); the padding, radius and icon stay
+   the size's own. */
+.mds-button--md.mds-button--large {
+  min-height: var(--mds-size-touch-driver);
+}
+
+.mds-button--sm.mds-button--large {
+  min-height: var(--mds-size-button-compact-large);
+}
+
 /* ---- Variants (9.3): filled primary/secondary, text and danger on transparent ---- */
 .mds-button--primary {
   background-color: var(--mds-color-brand-anchor);
@@ -61,6 +74,16 @@
    1.02:1 against canvas and reads as no button at all. On a surface it
    stays brand-selected-bg. */
 .mds-button--secondary.mds-button--on-canvas {
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+/* أ14 (VISUAL-REVIEW-1.0 ق1/ج2): a SECONDARY on the FOCUS surface (Surface
+   focus, role.surface-focus = brand-selected-bg) takes the SAME treatment
+   as ت3 — the surface background + a hairline surface-edge border —
+   because brand-selected-bg on itself is invisible (the composition
+   passes mode="focus"). Presses to surface-pressed like the canvas one. */
+.mds-button--secondary.mds-button--on-focus {
   background-color: var(--mds-color-surface);
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
 }
@@ -90,6 +113,13 @@
    background is the surface, not brand-selected-bg). */
 .mds-button--secondary.mds-button--on-canvas:active,
 .mds-button--secondary.mds-button--on-canvas[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* أ14: the focus-riding secondary presses to surface-pressed too — its
+   resting background is the surface, not brand-selected-bg. */
+.mds-button--secondary.mds-button--on-focus:active,
+.mds-button--secondary.mds-button--on-focus[data-pressed] {
   background-color: var(--mds-color-surface-pressed);
 }
 

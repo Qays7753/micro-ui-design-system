@@ -22,5 +22,10 @@ export interface SparklineSvgProps {
     /** Stretch to the container's full width (the hero's full-content-width
      *  line, 1.7 ت2.4). */
     fullWidth?: boolean;
+    /** The stretched dot's diameter in px (the strokeWidth of the
+     *  zero-length round-capped path): the hero passes
+     *  size.chart-now-point (ق4 of VISUAL-REVIEW-1.0 — the one «now» point
+     *  at its own size); the default stays the tile's dot-signal. */
+    dotSize?: number;
 }
-export declare function SparklineSvg({ values, lineClassName, dotClassName, hidden, height, fullWidth, }: SparklineSvgProps): import("react").JSX.Element;
+export declare function SparklineSvg({ values, lineClassName, dotClassName, hidden, height, fullWidth, dotSize, }: SparklineSvgProps): import("react").JSX.Element;

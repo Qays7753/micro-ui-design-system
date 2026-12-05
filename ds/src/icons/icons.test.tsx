@@ -110,4 +110,32 @@ describe('generated icons (BRIEF 23.23)', () => {
     const regular = render(<Icons.NavFinanceIcon />);
     expect(regular.container.querySelectorAll('path').length).toBeGreaterThan(0);
   });
+
+  it('exports the four delivery icons of spec 3.1 §2.4 (unit أ1) at their documented weights and sizes', () => {
+    // favorite (Heart): Regular/Fill at 20 (DriverCard) and 24 (ContextBar).
+    const Favorite = Icons.FavoriteIcon;
+    expect(render(<Favorite />).container.querySelector('svg')?.getAttribute('width')).toBe('20');
+    expect(render(<Favorite weight="fill" />).container.querySelector('svg')?.getAttribute('width')).toBe('20');
+    expect(render(<Favorite size={24} weight="fill" />).container.querySelector('svg')?.getAttribute('width')).toBe('24');
+    // rating (Star): Fill/Bold at 14, Fill at 24, and the input mode at
+    // size.rating-star 32 — outside the icon scale on purpose (2.4).
+    const Rating = Icons.RatingIcon;
+    expect(render(<Rating />).container.querySelector('svg')?.getAttribute('width')).toBe('14');
+    expect(render(<Rating weight="bold" />).container.querySelector('svg')?.getAttribute('width')).toBe('14');
+    expect(render(<Rating size={24} />).container.querySelector('svg')?.getAttribute('width')).toBe('24');
+    const star32 = render(<Rating size={32} />);
+    expect(star32.container.querySelector('svg')?.getAttribute('width')).toBe('32');
+    expect(star32.container.querySelector('svg')?.getAttribute('height')).toBe('32');
+    // copy (Copy): Regular 24.
+    expect(render(<Icons.CopyIcon />).container.querySelector('svg')?.getAttribute('width')).toBe('24');
+    // route (Path): Bold 14.
+    const route = render(<Icons.RouteIcon />);
+    expect(route.container.querySelector('svg')?.getAttribute('width')).toBe('14');
+    // none of the four is directional — never flipped (2.4).
+    for (const name of ['FavoriteIcon', 'RatingIcon', 'CopyIcon', 'RouteIcon']) {
+      const Component = byName[name] as ComponentType;
+      const { container } = render(<Component />);
+      expect(container.querySelector('svg')?.classList.contains('mds-icon-flip'), name).toBe(false);
+    }
+  });
 });

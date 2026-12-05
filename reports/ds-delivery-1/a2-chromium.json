@@ -1,0 +1,22 @@
+[
+  {
+    "classes": "mds-button mds-button--primary mds-button--md mds-button--large",
+    "height": 56,
+    "fontSize": "16px"
+  },
+  {
+    "classes": "mds-button mds-button--secondary mds-button--sm mds-button--large",
+    "height": 48,
+    "fontSize": "14px"
+  },
+  {
+    "classes": "mds-button mds-button--primary mds-button--md mds-button--large",
+    "height": 56,
+    "fontSize": "16px"
+  },
+  {
+    "classes": "mds-button mds-button--secondary mds-button--sm mds-button--large",
+    "height": 48,
+    "fontSize": "14px"
+  }
+]

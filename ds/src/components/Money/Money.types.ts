@@ -43,6 +43,11 @@ export interface MoneyProps extends HTMLAttributes<HTMLSpanElement> {
    *  behaviour — fils only when non-zero; `detailed` = 3 decimals
    *  ALWAYS («1,250.000»). */
   mode?: 'compact' | 'detailed';
+  /** Spec 3.1 §2.3.2 (unit أ3): with `compact` the fraction sheds its
+   *  trailing zeros — 3.500 renders «3.5 د»، 0.750 → «0.75 د»، 2.125 stays;
+   *  NEVER rounds. `detailed` untouched; default false (compact without
+   *  it stays «12.350 د»). The screen-reader words keep the full fils. */
+  trimZeros?: boolean;
   /** MANAGE §3.1 ن-خ13 (د4): the money direction with its colors —
    *  `in` renders «+» in role.money-in (ن-ر6, the status-done green),
    *  `out` renders «−» in text-primary (the ordinary color — an

@@ -1,0 +1,36 @@
+{
+  "chromium": {
+    "pageDx": 0,
+    "sections": [
+      {
+        "id": "month-grid",
+        "dx": 16
+      },
+      {
+        "id": "quick-actions",
+        "dx": 16
+      }
+    ]
+  },
+  "chromium-compose": {
+    "pageDx": 0,
+    "sections": []
+  },
+  "webkit": {
+    "pageDx": 0,
+    "sections": [
+      {
+        "id": "month-grid",
+        "dx": 16
+      },
+      {
+        "id": "quick-actions",
+        "dx": 16
+      }
+    ]
+  },
+  "webkit-compose": {
+    "pageDx": 0,
+    "sections": []
+  }
+}
