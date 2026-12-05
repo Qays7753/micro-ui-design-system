@@ -10,9 +10,10 @@
  * «الشعار الكامل» تُركَّب في **كل** فتح — والعلم يُكتب كعادته كي يعود
  * السلوك الحقيقي بإطفائه.
  *
- * المضيف: شعار الزائر (`data-sim-guest-logo`) في دور الزائر/المشتري —
- * الشعار كله يطير كجسم واحد (ملحق 1.1 §1.3 «الزائر»)؛ وبقية الأدوار
- * رمز AskButton (`data-sim-ask-target`).
+ * المضيف: شريط الزائر العلوي (GuestShell الحقيقي): هدف الطيران علامته
+ * (`data-ds-check="guest-mark"` — سمة المكتبة نفسها) أو أيّ هدف يعلّمه
+ * التطبيق بـ`data-sim-guest-logo`؛ وبقية الأدوار رمز AskButton
+ * (`data-sim-ask-target`).
  *
  * الخفيف وتقليل الحركة: الطبقة كلها تلاشٍ xs (داخل SymbolArrival نفسها).
  */
@@ -63,9 +64,11 @@ export function SymbolArrivalGate({ evaluationOverride }: { evaluationOverride?:
       host={host}
       getTargetRect={() => {
         if (host === 'guest') {
-          // صندوق الشعار في GuestShell — «يُركَّب لاحقًا»: بلا هدف حتى
-          // يصل الغلاف، فيخفت الشعار كله مع الطبقة (بلا طيران).
-          const logo = document.querySelector<HTMLElement>('[data-sim-guest-logo]');
+          // GuestShell الحقيقي مركّب في سوق الزائر — علامة الشريط العلوي
+          // هدف الطيران (سمة المكتبة `data-ds-check="guest-mark"`؛ وسمة
+          // التطبيق `data-sim-guest-logo` تسبقها إن وُجدت). إن لم يوجد
+          // الغلاف بعد (تحميل بارد خارج رحلة الزائر) يخفت الشعار مع الطبقة.
+          const logo = document.querySelector<HTMLElement>('[data-sim-guest-logo], [data-ds-check="guest-mark"]');
           return logo?.getBoundingClientRect() ?? null;
         }
         const anchor = document.querySelector<HTMLElement>('[data-sim-ask-target]');
