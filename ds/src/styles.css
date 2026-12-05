@@ -1,11 +1,14 @@
 /**
  * styles.css — the single CSS entry of @micro/ds (plan D4).
  * Import order: base defaults, token variables, fonts (which override the
- * two font stacks with metric-matched fallbacks), icon rules. Component CSS
- * files join here from S3 onward.
+ * two font stacks with metric-matched fallbacks), icon rules, then the two
+ * shared classes (error-row, card-shell — the latter from DIAGNOSIS-PHONE
+ * #18: the card shell must never ride a component module again). Component
+ * CSS files join here from S3 onward.
  */
 @import './base.css';
 @import './tokens/tokens.css';
 @import './fonts/fonts.css';
 @import './icons/icons.css';
 @import './error-row.css';
+@import './card-shell.css';

@@ -1,0 +1,39 @@
+{
+  "cards": {
+    "mds-quote-card": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderTopWidth": "1px",
+      "borderTopStyle": "solid"
+    },
+    "mds-order-card": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderTopWidth": "1px",
+      "borderTopStyle": "solid"
+    },
+    "mds-debt-card": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderTopWidth": "1px",
+      "borderTopStyle": "solid"
+    },
+    "mds-fund-card": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderTopWidth": "1px",
+      "borderTopStyle": "solid"
+    }
+  },
+  "sectionCounts": {
+    "neutral": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(91, 102, 108)",
+      "className": "mds-section-count"
+    },
+    "waiting": {
+      "backgroundColor": "rgb(255, 243, 214)",
+      "className": "mds-section-count mds-section-count--waiting"
+    }
+  },
+  "iconRow": {
+    "slotW": 44,
+    "markLeftToTitleRight": 12
+  }
+}

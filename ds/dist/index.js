@@ -1834,6 +1834,8 @@ const ta = {
   "title.well": { kind: "title", text: "الحاوي الغائر" },
   "title.section": { kind: "title", text: "القسم" },
   "state.withCount": { kind: "badge", text: "مع عدد" },
+  "state.waitingCount": { kind: "badge", text: "عدد بانتظارك" },
+  "state.markLeadNode": { kind: "badge", text: "علامة قائمة" },
   "state.emptySection": { kind: "badge", text: "فارغ" },
   "title.tile": { kind: "title", text: "البلاطات" },
   "title.manageCompose": { kind: "title", text: "تركيب مانج" },
@@ -8429,26 +8431,27 @@ const ec = [
 function zn({
   label: t,
   caption: n,
-  onPress: a,
-  children: r,
-  className: s,
-  id: i,
-  style: l,
-  ref: o,
-  ...m
+  countTone: a = "neutral",
+  onPress: r,
+  children: s,
+  className: i,
+  id: l,
+  style: o,
+  ref: m,
+  ...h
 }) {
-  const h = r == null, { isPressed: p, pressProps: u } = L({ onPress: () => a?.(), disabled: h }), g = !h && a !== void 0, f = ["mds-section", s].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("section", { ref: o, id: i, style: l, className: f, ...m, children: [
+  const p = s == null, { isPressed: u, pressProps: g } = L({ onPress: () => r?.(), disabled: p }), f = !p && r !== void 0, k = ["mds-section", i].filter(Boolean).join(" "), b = ["mds-section-count", a === "waiting" ? "mds-section-count--waiting" : ""].filter(Boolean).join(" ");
+  return /* @__PURE__ */ c("section", { ref: m, id: l, style: o, className: k, ...h, children: [
     /* @__PURE__ */ c("header", { className: "mds-section-header", children: [
       /* @__PURE__ */ e("h2", { className: "mds-section-title mds-type-title-section", children: t }),
-      n !== void 0 ? /* @__PURE__ */ e("span", { className: "mds-section-count", children: n }) : null,
-      g ? /* @__PURE__ */ c(
+      n !== void 0 ? /* @__PURE__ */ e("span", { className: b, children: n }) : null,
+      f ? /* @__PURE__ */ c(
         "button",
         {
           type: "button",
-          className: ["mds-section-see-all", p ? "mds-section-see-all--pressed" : ""].filter(Boolean).join(" "),
+          className: ["mds-section-see-all", u ? "mds-section-see-all--pressed" : ""].filter(Boolean).join(" "),
           "data-ds-exempt": "",
-          ...u,
+          ...g,
           children: [
             /* @__PURE__ */ e("span", { className: "mds-section-see-all-label", children: d("button.all") }),
             /* @__PURE__ */ e(Ze, { size: 16, className: "mds-section-see-all-icon" })
@@ -8456,12 +8459,13 @@ function zn({
         }
       ) : null
     ] }),
-    r
+    s
   ] });
 }
 const tc = [
   "default",
   "withCount",
+  "waitingCount",
   "withSeeAll",
   "empty"
 ];

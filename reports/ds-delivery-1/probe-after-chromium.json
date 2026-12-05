@@ -1,0 +1,75 @@
+{
+  "cards": {
+    "mds-quote-card": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderTopWidth": "1px",
+      "borderTopStyle": "solid",
+      "borderTopColor": "rgb(213, 220, 224)"
+    },
+    "mds-order-card": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderTopWidth": "1px",
+      "borderTopStyle": "solid",
+      "borderTopColor": "rgb(213, 220, 224)"
+    },
+    "mds-debt-card": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderTopWidth": "1px",
+      "borderTopStyle": "solid",
+      "borderTopColor": "rgb(213, 220, 224)"
+    },
+    "mds-fund-card": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderTopWidth": "1px",
+      "borderTopStyle": "solid",
+      "borderTopColor": "rgb(213, 220, 224)"
+    }
+  },
+  "sectionCount": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "color": "rgb(91, 102, 108)",
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "className": "mds-section-count"
+  },
+  "iconRow": {
+    "rowRect": {
+      "left": 460,
+      "right": 820,
+      "top": 526,
+      "w": 360,
+      "h": 72
+    },
+    "slotRect": {
+      "left": 760,
+      "right": 804,
+      "top": 540,
+      "w": 44,
+      "h": 44
+    },
+    "markRect": {
+      "left": 760,
+      "right": 804,
+      "top": 540,
+      "w": 44,
+      "h": 44
+    },
+    "textRect": {
+      "left": 477,
+      "right": 747,
+      "top": 33,
+      "w": 270,
+      "h": 48
+    },
+    "titleRect": {
+      "left": 476,
+      "right": 748,
+      "top": 538,
+      "w": 272,
+      "h": 24
+    },
+    "markLeftToTitleRight": 12,
+    "slotLeftToTextRight": 13
+  },
+  "dir": "rtl"
+}

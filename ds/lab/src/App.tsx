@@ -1657,6 +1657,23 @@ export function App() {
             </Section>
           </div>
           <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.waitingCount')}</span>
+            {/* DIAGNOSIS-PHONE #19 (ر-05/ف-ت6): the count is NEUTRAL by
+                default — caption-strong in text-secondary, no badge. The
+                waiting tone is OPT-IN where the composition means «يحتاجك»:
+                countTone="waiting" restores the badge anatomy, here only. */}
+            <Section label={t('title.needsYou')} caption={3} countTone="waiting" onPress={() => setAllOpen(true)}>
+              <Surface>
+                <Well>
+                  <div className="lab-row-entity">
+                    <span className="lab-name">{parties[2]}</span>
+                    <Money value={amounts[2]} />
+                  </div>
+                </Well>
+              </Surface>
+            </Section>
+          </div>
+          <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.emptySection')}</span>
             <Section label={t('title.needsYou')} onPress={() => setAllOpen(true)} />
           </div>
@@ -3395,6 +3412,23 @@ export function App() {
                 />
                 <ObjectRow label={t('row.sampleTitle')} value="980" onPress={() => setObjectOpen(true)} />
               </div>
+            </Surface>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.markLeadNode')}</span>
+            <Surface>
+              {/* DIAGNOSIS-PHONE #21 (the roles screen / project switcher):
+                  the sim's exact specimen — an EntityMark NODE as `leading`.
+                  The icon slot is content-sized (min 20), so the 44 mark
+                  keeps layout.row-gap to the name instead of overflowing
+                  into the title column. Press opens the same object sheet
+                  (the lab-live contract: every interactive works). */}
+              <ObjectRow
+                label={projects[0] ?? t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leading={<EntityMark value={projects[0] ?? t('row.sampleTitle')} />}
+                onPress={() => setObjectOpen(true)}
+              />
             </Surface>
           </div>
           <div className="lab-row lab-row--full">
