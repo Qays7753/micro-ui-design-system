@@ -34,6 +34,14 @@ export function dateDisplay(iso: string | null | undefined): string | null {
   return `${Number(d)}/${Number(m)}/${y}`;
 }
 
+/** ف-ح4: تحويل الأرقام اللاتينية في نص العرض إلى العربية-الهندية
+ *  (U+0660–U+0669) — تُستعمل للسطور التي تصوغ التواريخ والتعداد خارج
+ *  مكوّنات المال (المال مسألة المكتبة: format-money مسجّل للوكيل الأول). */
+const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'] as const;
+export function arDigits(s: string): string {
+  return s.replace(/[0-9]/g, (ch) => AR_DIGITS[Number(ch)]);
+}
+
 /** جولة المستخدم: the temporary time input for the order form until the
  *  real TimePicker mounts — accepts «16:00» (24h) or «4:00 م»/«4:00 ص»
  *  (12h with the period). Returns the ISO 'HH:MM' or null when unparseable

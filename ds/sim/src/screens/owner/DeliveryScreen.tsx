@@ -42,6 +42,20 @@ export function DeliveryScreen() {
         }
       />
       <div className="sim-screen__body">
+      {running.length ? (
+        <Section label="الجارية" caption={running.length} data-section-kind="now" data-primary="">
+          <div className="sim-cards">
+            {running.map((d) => (
+              <OwnerJobCard
+                key={d.id}
+                id={d.id}
+                delivery={d}
+                onOpen={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
+              />
+            ))}
+          </div>
+        </Section>
+      ) : null}
       {needs.length ? (
         <Section label="يحتاجك" caption={needs.length} data-section-kind="needs-you">
           <div className="sim-cards">
@@ -64,20 +78,6 @@ export function DeliveryScreen() {
                 </div>
               );
             })}
-          </div>
-        </Section>
-      ) : null}
-      {running.length ? (
-        <Section label="الجارية" caption={running.length} data-section-kind="now" data-primary="">
-          <div className="sim-cards">
-            {running.map((d) => (
-              <OwnerJobCard
-                key={d.id}
-                id={d.id}
-                delivery={d}
-                onOpen={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
-              />
-            ))}
           </div>
         </Section>
       ) : null}

@@ -570,9 +570,11 @@ def evaluate(d: dict, mode_name: str, mode: dict, role: str, screen: str, state:
     if qv:
         max_items = int(re.match(r"\d+", qv).group(0))
     over_rows = 0
+    # شاشات القوائم (و-2) ليست نظرة عامة — بند ف-ب3 يخص الشاشات المحورية
+    LIST_SCREENS = {"movements", "orders", "myJobs", "reports", "drivers", "market"}
     # القياس عبر أعداد صفوف كل قسم (تقريب Surface = القسم الواحد في المحاكاة)
     for s in sections:
-        if s["rows"] > max_items and s["kind"] in ("data", "needs-you", "now"):
+        if s["rows"] > max_items and s["kind"] in ("data", "needs-you", "now") and screen not in LIST_SCREENS:
             over_rows += 1
     if over_rows:
         v.append({"rule": "ف-ب3", "count": over_rows, "detail": f"أقسام فوق {max_items} صفًا"})

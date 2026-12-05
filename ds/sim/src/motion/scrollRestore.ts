@@ -23,6 +23,14 @@ export function scrollPositionOf(key: string): number | undefined {
   return memory.get(key);
 }
 
+/** ر-17: الضغط على التبويب النشط يعيد إلى الأعلى — والموضع المحفوظ
+ *  للشاشة نفسها يُصفَّر حتى لا تعود بالموضع القديم عند العودة لاحقًا. */
+export function scrollToTopOf(key: string): void {
+  memory.set(key, 0);
+  const el = (document.scrollingElement as HTMLElement | null) ?? document.documentElement;
+  if (el) el.scrollTop = 0;
+}
+
 function scroller(el?: HTMLElement | null): HTMLElement | null {
   if (el) return el;
   return (document.scrollingElement as HTMLElement | null) ?? document.documentElement;
@@ -40,9 +48,15 @@ export function useScrollRestore(
   useLayoutEffect(() => {
     const el = scroller(opts?.element?.());
     const saved = memory.get(key);
-    if (saved !== undefined && el) {
-      // قبل أول رسم: الموضع يعاد فورًا — بلا حركة دخول مرتبطة (appear=false).
-      el.scrollTop = saved;
+    if (el) {
+      if (saved !== undefined) {
+        // قبل أول رسم: الموضع يعاد فورًا — بلا حركة دخول مرتبطة (appear=false).
+        el.scrollTop = saved;
+      } else {
+        // ف-ح9: التبويب الذي يُفتح أول مرة يبدأ من صفر — لا يرث موضع
+        // الشاشة السابقة من حاوي التمرير نفسه.
+        el.scrollTop = 0;
+      }
     }
     return () => {
       // عند مغادرة المفتاح: آخر موضع يُحفظ في الذاكرة. الترتيب مضبوط:

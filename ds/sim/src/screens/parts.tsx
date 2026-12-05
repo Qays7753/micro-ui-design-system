@@ -7,6 +7,7 @@
  * a library Surface, not a library component).
  */
 import { useEffect, useState } from 'react';
+import { scrollToTopOf } from '../motion/scrollRestore';
 import type { ReactNode } from 'react';
 import {
   AskAboutThis,
@@ -241,6 +242,11 @@ export function OwnerTabBar() {
   const order = tabOrder === 'a' ? [items[2]!, items[0]!, items[1]!, items[3]!, items[4]!] : items;
   // بند 1 — القائمة والتقويم طريقتا عرض لنفس شاشة الطلبات: ui.screen يبقى orders.
   const index = order.findIndex((i) => i.key === ui.screen);
+  // ر-17: الضغط على التبويب النشط يعيد إلى الأعلى (ويمسح موضع الشاشة).
+  const active = (key: Screen) => () => {
+    if (key === ui.screen) scrollToTopOf(key);
+    else dispatch({ type: 'ui/navigate', screen: key });
+  };
   return (
     <TabBar
       value={index < 0 ? 2 : index}
@@ -252,7 +258,7 @@ export function OwnerTabBar() {
           label={item.label}
           leading={item.icon}
           selected={i === (index < 0 ? 2 : index)}
-          onPress={() => dispatch({ type: 'ui/navigate', screen: item.key })}
+          onPress={active(item.key)}
         />
       ))}
     </TabBar>
@@ -269,6 +275,11 @@ export function ReviewerTabBar() {
     { key: 'drivers', label: 'السائقون' },
   ];
   const index = Math.max(0, items.findIndex((i) => i.key === ui.screen));
+  // ر-17: الضغط على التبويب النشط يعيد إلى الأعلى.
+  const active = (key: Screen) => () => {
+    if (key === ui.screen) scrollToTopOf(key);
+    else dispatch({ type: 'ui/navigate', screen: key });
+  };
   return (
     <TabBar value={index} onChange={(i) => dispatch({ type: 'ui/navigate', screen: items[i]!.key })}>
       {items.map((item, i) => (
@@ -276,7 +287,7 @@ export function ReviewerTabBar() {
           key={item.key}
           label={item.label}
           selected={i === index}
-          onPress={() => dispatch({ type: 'ui/navigate', screen: item.key })}
+          onPress={active(item.key)}
         />
       ))}
     </TabBar>

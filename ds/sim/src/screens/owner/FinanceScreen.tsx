@@ -138,8 +138,11 @@ export function FinanceScreen() {
           ملاحظات المالك 0.3.14 — قرار الأزرار: الأزرار السريعة في «مشروعي الآن»
           والمالية فقط **بلا زر عملية فيهما**، وزر «عملية جديدة» في الأقسام
           الأخرى فقط (الحركات) — فأُزيل «سجّل حركة» من ترويسة المالية. */}
-      <div className="sim-screen__body" {...staggerRootAttrs(stagger)}>
-      <QuickActionsRow onPress={quick} />
+      {/* C-07 / ر-13: الشريط السريع ثابت أسفل الشاشة في المالية أيضاً */}
+      <div className="sim-quickbar" data-sim-quickbar="">
+        <QuickActionsRow onPress={quick} />
+      </div>
+      <div className="sim-screen__body sim-screen__body--with-quickbar" {...staggerRootAttrs(stagger)}>
       <HeroSurface
         data-section-kind="now"
         data-primary=""
@@ -229,6 +232,30 @@ export function FinanceScreen() {
           ))}
         </Surface>
       </Section>
+      <Section label="المستحقات والالتزامات" data-section-kind="data">
+        <Surface>
+          <DebtSummary
+            forYou={{ value: moneyText(summary.forYou), counted: pluralAr(summary.forYouParties, { zero: 'لا عملاء', one: 'من عميل واحد', two: 'من عميلين', few: `من ${summary.forYouParties} عملاء`, many: `من ${summary.forYouParties} عميل` }) }}
+            againstYou={{ value: moneyText(summary.againstYou), counted: pluralAr(summary.againstYouParties, { zero: 'لا موردين', one: 'من مورد واحد', two: 'من موردين', few: `من ${summary.againstYouParties} موردين`, many: `من ${summary.againstYouParties} مورد` }) }}
+          />
+          {/* ف-ب6/ر-11: المُسدَّد خارج النظرة العامة — سجله في ورقة الكائن والحركات */}
+          {view.debts.filter((d) => !d.settled).map((d) => (
+            <DebtCard
+              key={d.id}
+              label={d.party}
+              debt={d.side === 'forYou' ? 'owed-to-you' : 'you-owe'}
+              value={moneyText(d.remaining)}
+              caption={`${DEBT_KIND_WORDS[d.kind]}${d.dueDate ? ` · يستحق ${dateDisplay(d.dueDate)}` : ''}`}
+              paid={moneyText(d.paid)}
+              total={moneyText(d.total)}
+              tone={d.settled ? 'done' : d.overdue ? 'overdue' : undefined}
+              className={landedIds.includes(d.id) ? 'mds-object-row--landed' : undefined}
+              {...openedMark(`object:${d.id}`)}
+              onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
+            />
+          ))}
+        </Surface>
+      </Section>
       <Section
         label="الحركات"
         data-section-kind="history"
@@ -265,29 +292,7 @@ export function FinanceScreen() {
           )}
         </Surface>
       </Section>
-      <Section label="المستحقات والالتزامات" data-section-kind="data">
-        <Surface>
-          <DebtSummary
-            forYou={{ value: moneyText(summary.forYou), counted: pluralAr(summary.forYouParties, { zero: 'لا عملاء', one: 'من عميل واحد', two: 'من عميلين', few: `من ${summary.forYouParties} عملاء`, many: `من ${summary.forYouParties} عميل` }) }}
-            againstYou={{ value: moneyText(summary.againstYou), counted: pluralAr(summary.againstYouParties, { zero: 'لا موردين', one: 'من مورد واحد', two: 'من موردين', few: `من ${summary.againstYouParties} موردين`, many: `من ${summary.againstYouParties} مورد` }) }}
-          />
-          {view.debts.map((d) => (
-            <DebtCard
-              key={d.id}
-              label={d.party}
-              debt={d.side === 'forYou' ? 'owed-to-you' : 'you-owe'}
-              value={moneyText(d.remaining)}
-              caption={`${DEBT_KIND_WORDS[d.kind]}${d.dueDate ? ` · يستحق ${dateDisplay(d.dueDate)}` : ''}`}
-              paid={moneyText(d.paid)}
-              total={moneyText(d.total)}
-              tone={d.settled ? 'done' : d.overdue ? 'overdue' : undefined}
-              className={landedIds.includes(d.id) ? 'mds-object-row--landed' : undefined}
-              {...openedMark(`object:${d.id}`)}
-              onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
-            />
-          ))}
-        </Surface>
-      </Section>
+
       </div>
     </div>
   );

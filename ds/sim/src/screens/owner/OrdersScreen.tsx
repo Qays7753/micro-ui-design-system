@@ -389,6 +389,24 @@ export function OrdersScreen() {
             }}
             label="حالات الطلبات"
           />
+          {show('running') && running.length ? (
+            <Section label="الجارية" caption={running.length} data-section-kind="now" data-primary="">
+              <div className="sim-rows" ref={runningRowsRef}>
+                {heldRunning
+                  .filter((o) => !heldNew.includes(o.id))
+                  .map((o) => (
+                    <RunningOrderRow
+                      key={o.id}
+                      order={o}
+                      presence={runningPresence(o.id)}
+                      onAction={() => setDetrackId(o.id)}
+                      onOpen={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
+                      onPresenceEnd={() => runningPresenceEnd(o.id)}
+                    />
+                  ))}
+              </div>
+            </Section>
+          ) : null}
           {show('needsYou') && needsList.length ? (
             <Section label="يحتاجك" caption={needsList.length} data-section-kind="needs-you">
               <div className="sim-cards">
@@ -414,24 +432,6 @@ export function OrdersScreen() {
                     />
                   );
                 })}
-              </div>
-            </Section>
-          ) : null}
-          {show('running') && running.length ? (
-            <Section label="الجارية" caption={running.length} data-section-kind="now" data-primary="">
-              <div className="sim-rows" ref={runningRowsRef}>
-                {heldRunning
-                  .filter((o) => !heldNew.includes(o.id))
-                  .map((o) => (
-                    <RunningOrderRow
-                      key={o.id}
-                      order={o}
-                      presence={runningPresence(o.id)}
-                      onAction={() => setDetrackId(o.id)}
-                      onOpen={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
-                      onPresenceEnd={() => runningPresenceEnd(o.id)}
-                    />
-                  ))}
               </div>
             </Section>
           ) : null}

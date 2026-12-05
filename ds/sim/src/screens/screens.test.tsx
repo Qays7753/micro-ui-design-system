@@ -72,39 +72,41 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(laterParts()).toEqual([]);
   });
 
-  test('مشروعي الآن: the date line, «يحتاجك» up to 3 in the fixed order, the 4 tiles with the live numbers', async () => {
+  test('مشروعي الآن (و-1 بعد قرارات المالك): التاريخ، ورصيدك بالمقياس، و«يحتاجك» حتى 3 بترتيبه، وبلا بلاطات (ق2)، والمتأخرة قبل اليوم والغد (ق3)', async () => {
     await enterOwner();
     expect(screen.getAllByText('مشروعي الآن').length).toBeGreaterThanOrEqual(2); // header + center tab (ب)
-    expect(screen.getByText(/الجمعة 27\/11\/2026/)).toBeTruthy();
-    // The tiles' live numbers + مانج s.balance caption (رصيدك 595.500).
-    expect(screen.getAllByText('595.500').length).toBeGreaterThanOrEqual(2);
-    expect(screen.getByText('في الصناديق الآن')).toBeTruthy();
-    // The tile's «التالي» follows the device clock (س4's rule): 11:00 ص
-    // before it, 4:00 م between the two, and the fallback afterwards.
-    const hour = new Date().getHours();
-    const next = hour < 11 ? '11:00 ص' : hour < 16 ? '4:00 م' : '11:00 ص';
-    expect(screen.getByText(`اليوم · التالي ${next}`)).toBeTruthy();
-    expect(screen.getByText('جارية')).toBeTruthy();
-    expect(screen.getByText('عروض')).toBeTruthy();
-    // «يحتاجك» shows the first 3 of the fixed order — بالبطاقات الحقيقية
-    //  الآن: QuoteCard ت1، وOrderCard لطلب 1203، وOrderCard لطلب 1190.
+    expect(screen.getByText(/الجمعة ٢٧\/١١\/٢٠٢٦/)).toBeTruthy(); // ف-ح4: أرقام عربية-هندية
+    // رصيدك (و-1): المقياس number-lg بالكلي، وسطر نقد·حساب عبر Money،
+    // وصفّا المستحقات والالتزامات — بلا مبالغ في العناوين (ف-ت6).
+    // المقياس يفصل الكسور («595» أبيض + «.500» ثانوي 23.8) — نتحقق من الجزأين.
+    expect(screen.getAllByText(/^595$/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/\.500$/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('إجمالي الصناديق')).toBeTruthy();
+    expect(screen.getByText('نقد')).toBeTruthy();
+    expect(screen.getByText('حساب')).toBeTruthy();
+    expect(screen.getByText('المستحقات لك')).toBeTruthy();
+    expect(screen.getByText('الالتزامات عليك')).toBeTruthy();
+    expect(screen.queryByText(/المستحقات لك 82\.500/)).toBeNull(); // ف-ت6
+    // ق2: البلاطات محذوفة من هذه الشاشة — لا آثار لها.
+    expect(screen.queryByText('في الصناديق الآن')).toBeNull();
+    expect(screen.queryByText('عروض')).toBeNull();
+    // «يحتاجك» حتى 3 بالترتيب الثابت — بالبطاقات الحقيقية:
+    // QuoteCard ت1 (بزر القبول الثانوي §4.2-2)، وOrderCard لطلب 1203، و1190.
     expect(screen.getByText(/ت1 · عرض سعر ساري/)).toBeTruthy();
     expect(screen.getAllByText(/طلب 1203/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/طلب 1190/).length).toBeGreaterThanOrEqual(1);
-    // د2 في قسم مانج «المستحقات المتأخرة» بنوعه وعمره (R-19).
+    // ق3 + ف-ت4: المتأخرة قبل «طلبات اليوم والغد»، والطلب المتأخر معلَّم.
+    const body = document.querySelector('[data-sim-screen-body="today"]')!;
+    const kinds = [...body.querySelectorAll('[data-section-kind]')].map((el) => el.getAttribute('data-section-kind') ?? '');
+    const rank = { now: 0, 'needs-you': 1, data: 2, history: 3 } as Record<string, number>;
+    const seq = kinds.filter((k) => k in rank).map((k) => rank[k]!);
+    expect(seq).toEqual([...seq].sort((a, b) => a - b)); // ف-ت4
     expect(screen.getByText('المستحقات المتأخرة')).toBeTruthy();
     expect(screen.getAllByText(/أبو محمد \(بقالة النور\)/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/مستحق سابق · منذ يومين/).length).toBeGreaterThanOrEqual(1);
-    // القسمان مانج: رصيدك بالصندوقين، وطلبات اليوم والغد.
-    expect(screen.getByText('نقد')).toBeTruthy();
-    expect(screen.getByText('حساب')).toBeTruthy();
     expect(screen.getByText('طلبات اليوم والغد')).toBeTruthy();
-    // المستحقات لك والالتزامات عليك بعناوينهما المبالغة (أ5).
-    expect(screen.getByText(/المستحقات لك 82.500 د/)).toBeTruthy();
-    expect(screen.getByText(/الالتزامات عليك 1,472 د/)).toBeTruthy();
-    // «الطلبات المتأخرة» فارغة فقسمها اختفى كله بلا EmptyState (مانج 3.6).
-    expect(screen.queryByText('الطلبات المتأخرة')).toBeNull();
-    await press(screen.getByText('الكل'));
+    // «الطلبات المتأخرة» (الطلبات لا المستحقات) — بها طلب متأخر إن وجد.
+    await press(screen.getAllByText('الكل')[0]!);
     // ورقة «كل ما يحتاجك» ببطاقاتها الحقيقية: 1172 (بانتظار التحصيل)
     // بOrderCard وشارة «مُسلّم – بانتظار الدفع».
     expect(screen.getAllByText(/طلب 1172/).length).toBeGreaterThanOrEqual(1);

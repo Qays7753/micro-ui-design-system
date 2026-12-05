@@ -311,6 +311,7 @@ body {
   justify-content: center;
 }
 
+/* ف-ل4 (المراجعة 1.0): التراكوتا للعلامة فقط — شارة «جديد» محايدة */
 .sim-whatsnew__badge {
   display: inline-flex;
   align-items: center;
@@ -318,8 +319,9 @@ body {
   margin-inline-start: var(--mds-space-8);
   padding-inline: var(--mds-space-8);
   border-radius: var(--mds-radius-full);
-  background-color: var(--mds-color-brand-signal);
-  color: var(--mds-color-on-anchor);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  color: var(--mds-color-text-secondary);
   font-family: var(--mds-type-caption-font);
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
@@ -1245,4 +1247,37 @@ button.sim-later--tap {
   font-weight: var(--mds-type-label-strong-weight);
   color: var(--mds-color-text-primary);
   white-space: nowrap;
+}
+
+/* ── المراجعة البصرية 1.0 (2026-12-05) — قرارات المالك ق2/ق3 وC-07 ── */
+
+/* C-07 / ر-13: شريط العمليات السريعة ثابت أسفل الشاشة، فوق شريط التبويب
+   (بطبقة layer.bars) — في «مشروعي الآن» و«المالية» فقط. الشريط نفسه
+   مكوّن المكتبة QuickActions؛ هذا غلاف التثبيت لا تجاوز لأنماطه. */
+.sim-quickbar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(var(--mds-size-tab-bar, 64px) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--mds-layer-bars);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  pointer-events: none;
+}
+
+.sim-quickbar > * {
+  pointer-events: auto;
+}
+
+/* جسم الشاشة التي تحتها شريط سريع ثابت: حشوة نهاية التمرير تحسب الشريط */
+.sim-screen__body--with-quickbar {
+  padding-block-end: calc(var(--mds-layout-scroll-end-padding, 16px) + 72px);
+}
+
+/* سطر نقد·حساب في «رصيدك» (و-1): caption واحد بMoney */
+.sim-balance-line {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-weight);
+  color: var(--mds-color-text-secondary);
 }

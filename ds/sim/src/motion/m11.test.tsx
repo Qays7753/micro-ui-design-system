@@ -59,7 +59,9 @@ describe('ت9 — useScrollRestore', () => {
       a.rerender(<Probe which="two" />);
     });
     expect(scrollPositionOf('one')).toBe(240);
-    expect(document.documentElement.scrollTop).toBe(240);
+    // ف-ح9/ر-17 (المراجعة البصرية 1.0): الشاشة الجديدة تبدأ من صفر —
+    // لا ترث موضع الشاشة السابقة من حاوي التمرير نفسه.
+    expect(document.documentElement.scrollTop).toBe(0);
     expect(scrollPositionOf('two')).toBeUndefined();
     a.unmount();
   });
