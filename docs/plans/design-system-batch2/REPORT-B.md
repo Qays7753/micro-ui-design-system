@@ -371,59 +371,59 @@
 
 | البوابة | المحرك | الرقم المسجل في سجل الإغلاق | آخر تشغيل |
 | --- | --- | --- | --- |
-| standalone (بناء) | ساكنة | بناء ✓ — SELF-CHECK OK: إعادة التوليد مطابقة بايت-ببايت | closure3-commit |
-| catalog (بناء) | ساكنة | بناء ✓ — Generated docs/COMPONENT-INVENTORY.md from the maturity catalog | closure3-commit |
-| manifest | ساكنة | CHECK OK: MANIFEST.json مطابق للمصدر (816 مدخلًا، قراءة فقط) | closure3-commit |
-| labels-doc | ساكنة | CHECK OK: docs/LABELS.md مطابق للمصدر | closure3-commit |
-| static | ساكنة | 1353/1353 PASS | closure3-commit |
-| lint | ساكنة | lint: 0 errors (exit 0) | closure3-commit |
-| link-check | ساكنة | link-check: 429 files, 0 with broken links | closure3-commit |
-| hardcoded-text | ساكنة | hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة | closure3-commit |
-| package (بناء) | ساكنة | package build: OK (dist/ 464 files: esm 33, iife 25, css 21+) | closure3-commit |
-| ds-raw-values | ساكنة | total: 1 ok, 0 failed | closure3-commit |
-| ds-banned | ساكنة | total: 5 ok, 0 failed | closure3-commit |
-| ds-structure | ساكنة | total: 2 ok, 0 failed | closure3-commit |
-| ds-props | ساكنة | total: 2 ok, 0 failed | closure3-commit |
-| ds-imports | ساكنة | total: 4 ok, 0 failed | closure3-commit |
-| ds-dup | ساكنة | total: 1 ok, 0 failed | closure3-commit |
-| ds-copy | ساكنة | total: 3 ok, 0 failed | closure3-commit |
-| ds-browsers | ساكنة | total: 3 ok, 0 failed | closure3-commit |
-| ds-consumer | ساكنة | total: 6 ok, 0 failed | closure3-commit |
-| ds-lowend | ساكنة | total: 3 ok, 0 failed | closure3-commit |
-| package-install | chromium | package-install: OK (7 خطوات) | closure3-commit |
-| labels-override | chromium | 43 PASS / 0 FAIL | closure3-commit |
-| audit | chromium | 68 PASS / 0 FAIL — /tmp/micro-closure3/audit | closure3-commit |
-| product-context | chromium | Product context: 301 PASS / 0 FAIL | closure3-commit |
-| light-release | chromium | 792 PASS / 0 FAIL; 64 matrix cases; output /tmp/micro-closure3/light-release | closure3-commit |
-| mobile-experience | chromium | 126 PASS / 0 FAIL | closure3-commit |
-| light-calendar | chromium | 164 PASS / 0 FAIL — report /tmp/micro-light-calendar-check.json | closure3-commit |
-| light-data | chromium | 185 PASS / 0 FAIL; output /tmp/micro-closure3/light-data | closure3-commit |
-| component-consumption | chromium | 50 PASS / 0 FAIL | closure3-commit |
-| integration-boundaries | chromium | {"passed": 77, "failed": 0, "browser": "153.0.8010.12"} | closure3-commit |
-| clone-lifecycle | chromium | 31 PASS / 0 FAIL | closure3-commit |
-| api-lifecycle | chromium | 197 PASS / 0 FAIL | closure3-commit |
-| screen | chromium | 19 PASS / 0 FAIL; output /tmp/micro-closure3/screen | closure3-commit |
-| text-scale | chromium | 21 PASS / 0 FAIL; output /tmp/micro-closure3/text-scale | closure3-commit |
-| device-lab-standalone | ساكنة | CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت | closure3-commit |
-| device-lab | chromium | 44 PASS / 0 FAIL; output /tmp/micro-closure3/device-lab | closure3-commit |
-| numeric-geometry | chromium | RESULT 51/51 passed; 0 failed | closure3-commit |
-| ui-system-showcase | chromium | VERIFICATION: 126 PASS / 0 FAIL -> /tmp/micro-showcase-check-x85xddj0/verification.txt | closure3-commit |
-| preview-runtime | chromium | 119/119 PASS | closure3-commit |
-| ds-standalone-mode | chromium | total: 2 ok, 0 failed | closure3-commit |
-| ds-lab-fresh | chromium | total: 2 ok, 0 failed | closure3-commit |
-| ds-measure | chromium | total: 2 ok, 0 failed | closure3-commit |
-| ds-a11y | chromium | total: 2 ok, 0 failed | closure3-commit |
-| ds-motion | المحركان | total: 2 ok, 0 failed | closure3-commit |
-| ds-hidden-amounts | المحركان | total: 2 ok, 0 failed | closure3-commit |
-| ds-lab-open | المحركان | total: 2 ok, 0 failed | closure3-commit |
-| ds-font-shift | المحركان | total: 2 ok, 0 failed | closure3-commit |
-| ds-tabular | المحركان | total: 2 ok, 0 failed | closure3-commit |
-| ds-bidi | المحركان | total: 2 ok, 0 failed | closure3-commit |
-| ds-states | المحركان | total: 3 ok, 0 failed | closure3-commit |
-| ds-lab-live | المحركان | total: 4 ok, 0 failed | closure3-commit |
-| ds-small-screen | chromium ✓ + webkit ✓ | PASS ds-small-screen/fit/chromium: 360×780: no horizontal scroll, 632 interactive elements >= 48px — PASS ds-small-screen/fit/webkit: 360×780: no horizontal scroll, 632 interactive elements >= 48px | closure3-commit |
-| ds-signal | المحركان | total: 2 ok, 0 failed — الإثبات: PROVEN | closure3-commit |
-| ds-layout | المحركان | total: 2 ok, 0 failed | closure3-commit |
-| visual-regression | chromium | exit 0 — allowed difference: previews/ui-system-showcase/standalone.html (26.6959% <= 35% | closure3-commit |
+| standalone (بناء) | ساكنة | بناء ✓ — SELF-CHECK OK: إعادة التوليد مطابقة بايت-ببايت | c182a559 |
+| catalog (بناء) | ساكنة | بناء ✓ — Generated docs/COMPONENT-INVENTORY.md from the maturity catalog | c182a559 |
+| manifest | ساكنة | CHECK OK: MANIFEST.json مطابق للمصدر (816 مدخلًا، قراءة فقط) | c182a559 |
+| labels-doc | ساكنة | CHECK OK: docs/LABELS.md مطابق للمصدر | c182a559 |
+| static | ساكنة | 1353/1353 PASS | c182a559 |
+| lint | ساكنة | lint: 0 errors (exit 0) | c182a559 |
+| link-check | ساكنة | link-check: 429 files, 0 with broken links | c182a559 |
+| hardcoded-text | ساكنة | hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة | c182a559 |
+| package (بناء) | ساكنة | package build: OK (dist/ 464 files: esm 33, iife 25, css 21+) | c182a559 |
+| ds-raw-values | ساكنة | total: 1 ok, 0 failed | c182a559 |
+| ds-banned | ساكنة | total: 5 ok, 0 failed | c182a559 |
+| ds-structure | ساكنة | total: 2 ok, 0 failed | c182a559 |
+| ds-props | ساكنة | total: 2 ok, 0 failed | c182a559 |
+| ds-imports | ساكنة | total: 4 ok, 0 failed | c182a559 |
+| ds-dup | ساكنة | total: 1 ok, 0 failed | c182a559 |
+| ds-copy | ساكنة | total: 3 ok, 0 failed | c182a559 |
+| ds-browsers | ساكنة | total: 3 ok, 0 failed | c182a559 |
+| ds-consumer | ساكنة | total: 6 ok, 0 failed | c182a559 |
+| ds-lowend | ساكنة | total: 3 ok, 0 failed | c182a559 |
+| package-install | chromium | package-install: OK (7 خطوات) | c182a559 |
+| labels-override | chromium | 43 PASS / 0 FAIL | c182a559 |
+| audit | chromium | 68 PASS / 0 FAIL — /tmp/micro-closure3/audit | c182a559 |
+| product-context | chromium | Product context: 301 PASS / 0 FAIL | c182a559 |
+| light-release | chromium | 792 PASS / 0 FAIL; 64 matrix cases; output /tmp/micro-closure3/light-release | c182a559 |
+| mobile-experience | chromium | 126 PASS / 0 FAIL | c182a559 |
+| light-calendar | chromium | 164 PASS / 0 FAIL — report /tmp/micro-light-calendar-check.json | c182a559 |
+| light-data | chromium | 185 PASS / 0 FAIL; output /tmp/micro-closure3/light-data | c182a559 |
+| component-consumption | chromium | 50 PASS / 0 FAIL | c182a559 |
+| integration-boundaries | chromium | {"passed": 77, "failed": 0, "browser": "153.0.8010.12"} | c182a559 |
+| clone-lifecycle | chromium | 31 PASS / 0 FAIL | c182a559 |
+| api-lifecycle | chromium | 197 PASS / 0 FAIL | c182a559 |
+| screen | chromium | 19 PASS / 0 FAIL; output /tmp/micro-closure3/screen | c182a559 |
+| text-scale | chromium | 21 PASS / 0 FAIL; output /tmp/micro-closure3/text-scale | c182a559 |
+| device-lab-standalone | ساكنة | CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت | c182a559 |
+| device-lab | chromium | 44 PASS / 0 FAIL; output /tmp/micro-closure3/device-lab | c182a559 |
+| numeric-geometry | chromium | RESULT 51/51 passed; 0 failed | c182a559 |
+| ui-system-showcase | chromium | VERIFICATION: 126 PASS / 0 FAIL -> /tmp/micro-showcase-check-x85xddj0/verification.txt | c182a559 |
+| preview-runtime | chromium | 119/119 PASS | c182a559 |
+| ds-standalone-mode | chromium | total: 2 ok, 0 failed | c182a559 |
+| ds-lab-fresh | chromium | total: 2 ok, 0 failed | c182a559 |
+| ds-measure | chromium | total: 2 ok, 0 failed | c182a559 |
+| ds-a11y | chromium | total: 2 ok, 0 failed | c182a559 |
+| ds-motion | المحركان | total: 2 ok, 0 failed | c182a559 |
+| ds-hidden-amounts | المحركان | total: 2 ok, 0 failed | c182a559 |
+| ds-lab-open | المحركان | total: 2 ok, 0 failed | c182a559 |
+| ds-font-shift | المحركان | total: 2 ok, 0 failed | c182a559 |
+| ds-tabular | المحركان | total: 2 ok, 0 failed | c182a559 |
+| ds-bidi | المحركان | total: 2 ok, 0 failed | c182a559 |
+| ds-states | المحركان | total: 3 ok, 0 failed | c182a559 |
+| ds-lab-live | المحركان | total: 4 ok, 0 failed | c182a559 |
+| ds-small-screen | chromium ✓ + webkit ✓ | PASS ds-small-screen/fit/chromium: 360×780: no horizontal scroll, 632 interactive elements >= 48px — PASS ds-small-screen/fit/webkit: 360×780: no horizontal scroll, 632 interactive elements >= 48px | c182a559 |
+| ds-signal | المحركان | total: 2 ok, 0 failed — الإثبات: PROVEN | c182a559 |
+| ds-layout | المحركان | total: 2 ok, 0 failed | c182a559 |
+| visual-regression | chromium | exit 0 — allowed difference: previews/ui-system-showcase/standalone.html (26.6959% <= 35% | c182a559 |
 
 **خارج الجدول (سجل الجلسة على الشجرة نفسها):** الاختبارات 135 ملفًا / 1084 اختبارًا ناجحة، typecheck ✓، lint 0 أخطاء، بناء dist وstandalone ✓. سجلات هذه الجولة في closure-b/ باسم closure3-*.
