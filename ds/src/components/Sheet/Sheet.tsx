@@ -44,7 +44,14 @@
  *   timer included — a sheet never orphans, #21's reduce-motion hang
  *   closed with the any-property settle). The scrim closes on the
  *   finger's own pointer pair (#1's ghost click: a touch that opened
- *   the sheet can never close it).
+ *   the sheet can never close it) — the witness that decides whether a
+ *   bare click is a ghost lives at MODULE level (#17: the per-instance
+ *   witness missed the opening tap's own pointerdown and let its ghost
+ *   click close the sheet it just opened). And the scrim ignores
+ *   dismissal for motion.sheet-open-settle after the open (#16, the
+ *   owner's decision): the second tap of two fast taps on the opener —
+ *   its pointer pair lands on the newborn scrim — cannot close the
+ *   sheet the first tap opened.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BackIcon, CloseIcon } from '../../icons';
@@ -52,6 +59,29 @@ import { t } from '../../i18n/ar';
 
 /** Live-mounted sheet registry: render order decides the layer level. */
 const liveSheets = new Set<symbol>();
+
+/** Ghost-click witness (DIAGNOSIS-PHONE #17): whether this page EVER
+ *  delivered a pointerdown — a property of the PAGE, not of any one
+ *  sheet. Like liveSheets it lives at MODULE level and is armed at
+ *  module load, so it has already seen the pointerdown of the very tap
+ *  that OPENS the first sheet — that pointerdown lands on the opener,
+ *  BEFORE any sheet mounts. The bfb3b71a witness was armed per
+ *  instance at the sheet's own mount: it missed the opening tap, the
+ *  tap's synthesized trailing click retargeted onto the newborn scrim
+ *  ~16ms later found the page "pointer-less" and closed the sheet its
+ *  own tap had just opened — the exact opposite of the announced
+ *  contract. With the witness at module level that first ghost click
+ *  is ignored like every later one. */
+const pointerEventsLive = { seen: false };
+if (typeof document !== 'undefined') {
+  document.addEventListener(
+    'pointerdown',
+    () => {
+      pointerEventsLive.seen = true;
+    },
+    true,
+  );
+}
 import { IconButton } from '../IconButton/index';
 import { Button } from '../Button/index';
 import type { SheetHandle, SheetProps } from './Sheet.types';
@@ -355,16 +385,37 @@ export function Sheet({
   // arrives with no scrim pointer pair of its own and is ignored: a touch
   // that opens a sheet can never close it. The plain click path survives
   // only for environments that never deliver pointer events at all
-  // (jsdom) — detected by a live document-capture witness, not by feature
-  // sniffing (a constructor may exist while nobody dispatches).
+  // (jsdom) — detected by the MODULE-level live witness (#17: the witness
+  // armed per-instance at mount missed the opening tap's pointerdown and
+  // the tap's own ghost click closed the sheet it had just opened), not by
+  // feature sniffing (a constructor may exist while nobody dispatches).
   const scrimPointer = useRef<number | null>(null);
-  const pointerEventsLive = useRef(false);
+  // DIAGNOSIS #16 (the owner's decision): the newborn sheet's settle
+  // window — the scrim ignores dismissal for motion.sheet-open-settle
+  // after the open, so the second tap of two fast taps on the opener
+  // (its pointer pair lands on the scrim that now covers the opener)
+  // cannot close the sheet the first tap opened. The duration is a
+  // motion token read from the computed style (tokens.json →
+  // --mds-motion-sheet-open-settle-ms); an environment without the
+  // library CSS computes nothing and the window is simply off — 0,
+  // never a raw duration in the source.
+  const openedAtRef = useRef(0);
+  const quietMsRef = useRef(0);
   useEffect(() => {
-    const mark = () => {
-      pointerEventsLive.current = true;
-    };
-    document.addEventListener('pointerdown', mark, true);
-    return () => document.removeEventListener('pointerdown', mark, true);
+    openedAtRef.current = performance.now();
+    if (typeof document === 'undefined') return;
+    // Optional-call: some test environments stub getComputedStyle with a
+    // bare object that carries no getPropertyValue — the token reads as
+    // absent and the window is off, exactly like a page without the CSS.
+    // The computed value may arrive as '350ms' or normalized to seconds
+    // by the bundler's minifier ('.35s') — parse with the unit, like the
+    // exit duration does.
+    const raw =
+      getComputedStyle(document.documentElement).getPropertyValue?.(
+        '--mds-motion-sheet-open-settle-ms',
+      ) ?? '';
+    const v = parseFloat(raw);
+    quietMsRef.current = Number.isNaN(v) ? 0 : raw.includes('ms') ? v : v * 1000;
   }, []);
 
   const classes = [
@@ -413,6 +464,10 @@ export function Sheet({
         onPointerUp={(e) => {
           if (scrimPointer.current !== e.pointerId) return;
           scrimPointer.current = null;
+          // #16: inside the newborn sheet's settle window the scrim
+          // ignores even the finger's own pair — the fast second tap on
+          // the opener lands here.
+          if (performance.now() - openedAtRef.current < quietMsRef.current) return;
           requestDismiss();
         }}
         onPointerCancel={() => {
@@ -424,7 +479,11 @@ export function Sheet({
           // with no scrim pointer pair (the tap-that-opened-it ghost) is
           // ignored outright — the click path survives only in
           // pointer-less environments (the live witness never fired).
-          if (pointerEventsLive.current) return;
+          if (pointerEventsLive.seen) return;
+          // #16's settle window rides this path too — a page without
+          // pointer events (jsdom) computes no token, so the window is 0
+          // there and this is untouched.
+          if (performance.now() - openedAtRef.current < quietMsRef.current) return;
           requestDismiss();
         }}
       />

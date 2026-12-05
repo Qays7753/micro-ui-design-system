@@ -24,12 +24,20 @@ The four measured contracts (both engines — Chromium + WebKit):
    and NO other drawing element (rect/circle/ellipse/polygon/image) —
    nothing stray inside or outside the mark's box.
 
-4. The scrim's ghost-click guard + the real-pointer close (DIAGNOSIS #1,
-   runtime, real touch): tap an object-row opener WITH THE FINGER → the
-   ObjectSheet opens and STAYS OPEN (the trailing synthesized click of
-   the opening tap is ignored — a touch that opens a sheet can never
-   close it); then a REAL tap on the scrim closes it (the finger's own
-   pointer pair); a re-open then Escape closes the top sheet alone.
+4. The scrim's ghost-click guard + the real-pointer close (DIAGNOSIS
+   #1 + #17, runtime, real touch): tap an opener that rides at the TOP
+   of the screen — just under the catalog's sticky header, so the tap
+   point falls inside the scrim band (a middle-of-screen opener drops
+   its ghost click on the panel and proves nothing; the bfb3b71a proof
+   was lucky in its position) — WITH THE FINGER → the ObjectSheet opens
+   and STAYS OPEN after settle (the trailing synthesized click of the
+   opening tap lands on the scrim itself and is ignored by the
+   MODULE-level witness: a touch that opens a sheet can never close
+   it). Then #16 (the owner's decision): a fast SECOND tap on the same
+   opener — its pointer pair lands on the newborn scrim inside the
+   settle window (motion.sheet-open-settle) — is ignored too; past the
+   window the same tap closes it (the finger's own pair); a re-open
+   then Escape closes the top sheet alone.
 
 Zero violations = exit 0.
 """
@@ -233,32 +241,67 @@ def check(engine, problems):
             tpage.goto(base + "/standalone.html?view=catalog&tools=1", wait_until="load", timeout=30000)
             wait_lab_ready(tpage)
             REAL_SHEET = "() => !!Array.from(document.querySelectorAll('.mds-sheet')).find((s) => !s.closest('.lab-sheet-stage'))"
-            # the opener: a real row in the object-row section (onPress → ObjectSheet)
+            # #17's own scope: the opener rides at the TOP of the screen —
+            # parked just under the catalog's sticky header — so the opening
+            # tap's point falls inside the scrim band (a middle-of-screen
+            # opener drops its ghost click on the panel and proves nothing:
+            # the bfb3b71a proof was lucky in its position).
             opener = tpage.locator('#object-row [data-ds-check="object-row"] .mds-object-row').first
             opener.scroll_into_view_if_needed(timeout=8000)
-            opener.tap(timeout=8000)
-            tpage.wait_for_timeout(700)  # the trailing synthesized click has landed by now
+            opener.evaluate("el => { const r = el.getBoundingClientRect(); window.scrollBy(0, r.top - 60); }")
+            tpage.wait_for_timeout(150)
+            box = opener.bounding_box()
+            tap_x = round(box['x'] + box['width'] / 2)
+            tap_y = round(box['y'] + box['height'] / 2)
+            # the opening tap (a real finger): the sheet mounts between its
+            # pointerdown and its synthesized trailing click
+            tpage.touchscreen.tap(tap_x, tap_y)
+            tpage.wait_for_timeout(150)
             open_after_ghost = tpage.evaluate(REAL_SHEET)
             if not open_after_ghost:
-                problems.append(f"{tag} the ghost click closed the sheet right after the opening tap (the guard failed)")
-            # a REAL tap on the scrim closes it (the finger's own pair) — the
-            # real overlay's scrim is the LAST one in the DOM (stages' are
-            # display:none); tap the EXPOSED band above the bottom-docked
-            # panel (the scrim's center sits under the panel).
-            tpage.locator('.mds-sheet-scrim').last.tap(timeout=8000, position={"x": 180, "y": 12})
+                problems.append(f"{tag} the ghost click closed the sheet right after the opening tap (the module witness failed)")
+            # the tap point must really sit on the scrim band — the ghost
+            # click's own target — measured, not assumed
+            where = tpage.evaluate(
+                """(p) => {
+                  const el = document.elementFromPoint(p.x, p.y);
+                  const sheet = Array.from(document.querySelectorAll('.mds-sheet')).find((s) => !s.closest('.lab-sheet-stage'));
+                  const panel = sheet ? sheet.querySelector('.mds-sheet-panel').getBoundingClientRect() : null;
+                  return { cls: el ? String(el.className) : '', panelTop: panel ? panel.top : null };
+                }""",
+                {"x": tap_x, "y": tap_y},
+            )
+            if 'mds-sheet-scrim' not in (where.get('cls') or ''):
+                problems.append(f"{tag} the opener's tap point ({tap_x},{tap_y}) does not sit on the scrim band ({where.get('cls')}) — the proof's own scope is unmet")
+            if where.get('panelTop') is not None and tap_y >= where['panelTop'] - 4:
+                problems.append(f"{tag} the tap point y={tap_y} is inside the panel (top {where['panelTop']}) — the ghost would land on the panel, not the scrim")
+            # #16 (the owner's decision): a fast SECOND tap on the same opener
+            # — its pointer pair lands on the newborn scrim inside the settle
+            # window (motion.sheet-open-settle) — is ignored
+            tpage.touchscreen.tap(tap_x, tap_y)
+            tpage.wait_for_timeout(120)
+            open_after_second_tap = tpage.evaluate(REAL_SHEET)
+            if not open_after_second_tap:
+                problems.append(f"{tag} the fast second tap on the opener closed the newborn sheet (the settle window failed)")
+            # past the settle window the same tap closes it (the finger's own
+            # event — the scrim's own contract)
+            tpage.wait_for_timeout(650)
+            tpage.touchscreen.tap(tap_x, tap_y)
             tpage.wait_for_timeout(700)
             closed_by_pointer = not tpage.evaluate(REAL_SHEET)
             if not closed_by_pointer:
-                problems.append(f"{tag} a real pointer tap on the scrim did not close the sheet")
+                problems.append(f"{tag} a real pointer tap on the scrim did not close the sheet after the settle window")
             # re-open, then Escape closes the top sheet
-            opener.tap(timeout=8000)
+            tpage.touchscreen.tap(tap_x, tap_y)
             tpage.wait_for_timeout(500)
             tpage.keyboard.press("Escape")
             tpage.wait_for_timeout(700)
             closed_by_escape = not tpage.evaluate(REAL_SHEET)
             if not closed_by_escape:
                 problems.append(f"{tag} Escape did not close the top sheet")
-            print(f"{tag} runtime: ghostIgnored={open_after_ghost} pointerClosed={closed_by_pointer} escapeClosed={closed_by_escape}")
+            print(f"{tag} runtime: ghostIgnored={open_after_ghost} secondTapIgnored={open_after_second_tap} "
+                  f"pointerClosed={closed_by_pointer} escapeClosed={closed_by_escape} "
+                  f"(tap y={tap_y} on the scrim band, panelTop={where.get('panelTop')})")
     finally:
         srv.stop()
 
@@ -274,8 +317,10 @@ def main():
         return 1
     print("PASS — closure round: the reservation rides through the wrapper (last row clears the bar), "
           "the long trailing wraps at 200% with the value nowrap intact, the guest mark is the four "
-          "delivered modules verbatim (nothing stray), and the ghost click never closes the sheet a "
-          "touch opened — a real pointer tap and Escape both close it (both engines).")
+          "delivered modules verbatim (nothing stray), the ghost click of a TOP-of-screen opener — "
+          "landing on the scrim itself — never closes the sheet it opened, a fast second tap on the "
+          "opener is held off by the newborn sheet's settle window (motion.sheet-open-settle), and a "
+          "real pointer tap and Escape both close it (both engines).")
     return 0
 
 

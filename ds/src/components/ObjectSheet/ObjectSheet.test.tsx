@@ -157,6 +157,22 @@ describe('ObjectSheet (BATCH2-SPECS §1.19)', () => {
     await waitFor(() => expect(onDismiss).toHaveBeenCalled());
   });
 
+  it('DIAGNOSIS #15: onClosed is declared on the host and rides the sheet\'s exit — onDismiss first, then onClosed (TypeScript accepts it on ObjectSheet, not only on Sheet)', async () => {
+    const onDismiss = vi.fn();
+    const onClosed = vi.fn();
+    render(
+      <ObjectSheet label="طلب 1175" onDismiss={onDismiss} onClosed={onClosed} />,
+    );
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => {
+      expect(onDismiss).toHaveBeenCalledTimes(1);
+      expect(onClosed).toHaveBeenCalledTimes(1);
+    });
+    expect(onDismiss.mock.invocationCallOrder[0]).toBeLessThan(
+      onClosed.mock.invocationCallOrder[0],
+    );
+  });
+
   it('the meta row and the title clamp are token-styled (سطران)', () => {
     const css = readFileSync(join(__dirname, 'ObjectSheet.css'), 'utf8');
     expect(css).toContain('-webkit-line-clamp: 2');
