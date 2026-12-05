@@ -5,7 +5,7 @@
  * the panel itself carries no product role (data-sim-panel).
  */
 import { useState } from 'react';
-import { Button, ConfirmSheet, Radio, Section, Sheet, StatusBadge, Surface, Toggle } from '@micro/ds';
+import { Button, ConfirmSheet, Disclosure, Radio, Section, Sheet, StatusBadge, Surface, Toggle } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
 import { tasksProgress } from '../tasks/tasks';
 import { setMotionPrefs, useMotionPrefs } from '../motion/motionPrefs';
@@ -26,6 +26,9 @@ export function SimPanel({
   const motion = useMotionPrefs();
   const dispatch = useSimDispatch();
   const [confirmOpen, setConfirmOpen] = useState(false);
+  // «الهوية» تُطوى بالـDisclosure الحقيقي (§5.7 بند 3) — مفتوحة افتراضيًا
+  // كقسم عامل في اللوحة.
+  const [identityOpen, setIdentityOpen] = useState(true);
 
   return (
     <>
@@ -129,11 +132,11 @@ export function SimPanel({
           </Surface>
         </Section>
 
-        <Section label="الهوية">
+        <Disclosure label="الهوية" selected={identityOpen} onChange={setIdentityOpen}>
           <div className="sim-panel__identity">
             <IdentitySection />
           </div>
-        </Section>
+        </Disclosure>
 
         <Section label="التبويبات">
           <Radio

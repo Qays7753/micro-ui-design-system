@@ -1,10 +1,10 @@
 /**
  * SupplierScreen — «عروضي» (م1 §5.8): the SegmentedControl «عروضي» /
  * «السوق» under the header (no TabBar), the supplier's own listings as REAL
- * ObjectRows (the map names them so) with the ListingStatusBadge's place as
- * a compact marker at each row's end (batch-2), and «عرض جديد» opening the
- * ListingEditor form sheet. «السوق» reuses the shared market screen without
- * the owner's TabBar.
+ * ObjectRows with the real ListingStatusBadge at each row's end, and
+ * «عرض جديد» opening the REAL ListingEditor sheet (with the real
+ * PhotoUploader and PriceTierBuilder inside it). «السوق» reuses the shared
+ * market screen without the owner's TabBar.
  */
 import { Button, EntityMark, ListingStatusBadge, ObjectRow, PageHeader, Section, SegmentedControl } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
@@ -99,12 +99,9 @@ export function SupplierScreen() {
               );
             })}
           </div>
-          {/* محرر العرض الحقيقي يركب من more داخل تفاصيله — الإجراء
-              من ورقة التفاصيل الحالية والنموذج يتبعها. */}
-          <div className="sim-later-inline" data-sim-later="ListingEditor">
-            <span className="sim-later__name">يُركَّب لاحقًا: <bdi dir="ltr" className="sim-later__comp">ListingEditor</bdi></span>
-            <span className="sim-later__note">تعديل العرض من more داخل تفاصيله</span>
-          </div>
+          {/* المحرر الحقيقي (م1 §5.6) يُركَّب من «عدّل العرض» داخل ورقة
+              تفاصيل العرض نفسه (editListing) — وبطاقة «عرض جديد» في
+              الترويسة تفتح إنشاءه الكامل. */}
         </Section>
       </div>
     </div>

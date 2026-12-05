@@ -53,15 +53,25 @@ describe('SA7ج — the supplier screens (§5.1)', () => {
     expect(screen.queryByRole('tablist')).toBeNull();
   });
 
-  test('«عرض جديد» opens the ListingEditor form with its real fields', async () => {
+  test('«عرض جديد» opens the REAL ListingEditor with the real PhotoUploader inside', async () => {
     await enterSupplier();
     await press(screen.getByText('عرض جديد'));
+    // المحرر الحقيقي (م1 §5.6): حقوله ومفاتيحه.
     expect(screen.getByText('اسم العرض')).toBeTruthy();
     expect(screen.getByText('العبوة')).toBeTruthy();
     expect(screen.getByText('متوفر')).toBeTruthy();
     expect(screen.getByText('أرسل للمراجعة')).toBeTruthy();
-    // The batch-2 parts carry the marker.
-    expect(document.querySelectorAll('[data-sim-later="PhotoUploader"]').length).toBe(2); // المعرض + النموذج (صور ع1 وع…) — جولة المستخدم
+    // الرافع الحقيقي داخل المحرر: بلاطة الإضافة (بلا علامات).
+    expect(document.querySelectorAll('.mds-photo-uploader').length).toBe(1);
+    expect(screen.getByText('أضف صورة')).toBeTruthy();
+    expect(document.querySelector('[data-sim-later]')).toBeNull();
+    // بلا صورة: المحرر يصادق اسمه وعبوته وسعره أولًا (معطّل بلاها)، وبعد
+    // امتلائها يصل الإرسال إلى بوابة الصور — خطأ الرافع نفسه (ق2).
+    fireEvent.change(screen.getByLabelText(/اسم العرض/) as HTMLInputElement, { target: { value: 'طحين أسمر' } });
+    fireEvent.change(screen.getByLabelText(/العبوة/) as HTMLInputElement, { target: { value: 'كيس' } });
+    fireEvent.change(screen.getByLabelText(/السعر للعبوة/) as HTMLInputElement, { target: { value: '2' } });
+    await press(screen.getByText('أرسل للمراجعة'));
+    expect(screen.getByText('أضف صورة واحدة على الأقل.')).toBeTruthy();
   });
 
   test('«السوق» segment: the shared market body with the supplier segments', async () => {

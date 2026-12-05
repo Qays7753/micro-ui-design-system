@@ -1,10 +1,8 @@
 /**
- * IdentitySection — لوحة الهوية الحية (§5.6), the Disclosure «الهوية» inside
- * the sim panel (§5.7 item 3). The Disclosure component itself is a batch-2
- * component still unbuilt on design-system, so its place carries the internal
- * marker and the content stays open (part B folds it into the real
- * Disclosure). Contrast bounds per §5.6, applied live through CSS variables
- * in memory only.
+ * IdentitySection — لوحة الهوية الحية (§5.6), folded inside the REAL
+ * Disclosure «الهوية» (§5.7 item 3 — the component exists now, so the
+ * marker is gone and the panel folds with it). Contrast bounds per §5.6,
+ * applied live through CSS variables in memory only.
  */
 import { useCallback, useState } from 'react';
 import { Button, SegmentedControl, TextField, tokens } from '@micro/ds';
@@ -112,9 +110,6 @@ export function IdentitySection() {
 
   return (
     <div className="sim-identity">
-      <p className="sim-identity__placeholder" data-sim-later="Disclosure">
-        يُركَّب لاحقًا: Disclosure (طيّ «الهوية»)
-      </p>
       {specs.map((spec) => {
         const applied = identity[spec.key] ?? spec.default;
         const draft = drafts[spec.key];

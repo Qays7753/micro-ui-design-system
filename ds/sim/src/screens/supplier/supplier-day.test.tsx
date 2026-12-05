@@ -20,7 +20,7 @@ async function press(el: Element) {
   });
 }
 
-function type(label: RegExp, value: string) {
+function type(label: RegExp | string, value: string) {
   const field = screen.getByLabelText(label) as HTMLInputElement;
   fireEvent.change(field, { target: { value } });
 }
@@ -35,46 +35,53 @@ async function supplier() {
 }
 
 describe('جولة المستخدم — المورد ينشر ويعدّل', () => {
-  test('ر5.2: عرض جديد بثلاث شرائح يذهب قيد المراجعة — وبلا صورة الزر معطّل بسببه', async () => {
+  test('ر5.2: عرض جديد بشرائحه وصورته يذهب قيد المراجعة', async () => {
     await supplier();
     await press(screen.getByText('عرض جديد'));
-    const send = screen.getByText('أرسل للمراجعة').closest('button')!;
-    expect(send.hasAttribute('disabled')).toBe(true);
-    expect(screen.getByText('أضف صورة أولاً.')).toBeTruthy();
+    // المحرر الحقيقي: حقوله بمعجمه، والصور برافعها، والشرائح بمنشئها.
     type(/اسم العرض/, 'طحين أسمر 25 كغ');
     type(/العبوة/, 'كيس');
     await press(screen.getByText('شرائح'));
-    // الصور: التبديل المؤقت — حقل مخفي ينقر نقرة أصلية مرتين (الأولى يبتلعها المتتبع)
-    // مفتاح الصور: انقر حتى يثبت (jsdom قد يبتلع أول نقرة بمتتبّع القيم)
-    const swByLabel = () => screen.getByText(/الصور أُرفقت/).closest('label')?.querySelector('input') as HTMLInputElement;
-    swByLabel().click();
-    await act(async () => { await new Promise((r) => setTimeout(r, 40)); });
-    if (!swByLabel().checked) {
-      swByLabel().click();
-      await act(async () => { await new Promise((r) => setTimeout(r, 40)); });
-    }
-    expect(swByLabel().checked).toBe(true);
-    type(/الشريحة 1/, '2');
-    type(/الشريحة 2/, '1.750');
-    type(/الشريحة 3/, '1.5');
-    expect(send.hasAttribute('disabled')).toBe(false);
-    await press(send);
+    // أول شريحة 1–9 بسعرها — ورقة المنشئ نفسها تصادقها (بلاطة الإضافة
+    // زر onClick عادي — نقرة حقيقية).
+    fireEvent.click(screen.getByText('أضف أول شريحة'));
+    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+    type(/السعر للعبوة/, '2');
+    type('إلى', '9');
+    await press(screen.getByText('احفظ الشريحة'));
+    // الثانية 10–49 (زر الإضافة مكوّن Button — لمس usePress).
+    await press(screen.getByText('أضف شريحة'));
+    type(/السعر للعبوة/, '1.750');
+    type('إلى', '49');
+    await press(screen.getByText('احفظ الشريحة'));
+    // الثالثة «50 فما فوق» — بلا نهاية.
+    await press(screen.getByText('أضف شريحة'));
+    type(/السعر للعبوة/, '1.5');
+    await press(screen.getByText('احفظ الشريحة'));
+    // الصور: الرافع الحقيقي — ملف حقيقي عبر مدخله (createObjectURL معلّق
+    // في jsdom فنعلّقه هنا فقط).
+    window.URL.createObjectURL = () => 'blob:sim';
+    const input = document.querySelector('.mds-photo-input') as HTMLInputElement;
+    fireEvent.change(input, { target: { files: [new File(['x'], 'photo.png', { type: 'image/png' })] } });
+    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+    await press(screen.getByText('أرسل للمراجعة'));
     // العرض الجديد في «عروضي» بشارة قيد المراجعة
     expect(screen.getByText('طحين أسمر 25 كغ')).toBeTruthy();
     expect(screen.getAllByText(/قيد المراجعة/).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('تعديل سعر عرض منشور — المنشور مقابل الجديد، والتعديل للمراجعة', async () => {
+  test('تعديل سعر عرض منشور — المحرر الحقيقي معبأ والتعديل للمراجعة', async () => {
     await supplier();
     // افتح ع1 (معتمد) ثم «عدّل العرض»
     await press(screen.getAllByText('طحين أبيض فاخر 50 كغ')[0]!);
     await press(screen.getByText('عدّل العرض'));
-    expect(screen.getByText('المنشور الآن')).toBeTruthy();
-    const send = screen.getByText('أرسل التعديل').closest('button')!;
-    expect(send.hasAttribute('disabled')).toBe(true);
-    type(/السعر الجديد/, '23');
-    expect(send.hasAttribute('disabled')).toBe(false);
-    await press(send);
+    // المحرر الحقيقي بوضع التعديل: الاسم والعبوة والسعر الحالية معبأة
+    // (والصور الحالية بعددها داخل الرافع الحقيقي).
+    expect((screen.getByLabelText(/اسم العرض/) as HTMLInputElement).value).toBe('طحين أبيض فاخر 50 كغ');
+    expect((screen.getByLabelText(/السعر للعبوة/) as HTMLInputElement).value).toContain('22');
+    expect(document.querySelectorAll('.mds-photo-tile').length).toBeGreaterThanOrEqual(5); // 4 صور + بلاطة الإضافة
+    type(/السعر للعبوة/, '23');
+    await press(screen.getByText('أرسل التعديل'));
     // ع1 صار «تعديل قيد المراجعة»
     expect(screen.getAllByText(/تعديل قيد المراجعة/).length).toBeGreaterThanOrEqual(2);
   });

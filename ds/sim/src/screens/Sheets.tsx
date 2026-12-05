@@ -32,9 +32,9 @@ import {
   EntityMark,
   FundPicker,
   LineItemRow,
+  ListingEditor,
   Money,
   MovementTypeControl,
-  NameField,
   PartyPicker,
   NotificationCenter,
   ObjectRow,
@@ -43,6 +43,8 @@ import {
   OpExpenseIcon,
   OpOwnerIcon,
   OpSaleIcon,
+  PhotoUploader,
+  PriceTierBuilder,
   QuickActions,
   ReportSheet,
   ReviewCard,
@@ -58,6 +60,7 @@ import {
   VoiceInput,
 } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
+import type { PhotoItem, PriceTier as BuilderTier, ListingEditorDraft } from '@micro/ds';
 import { useEffect, useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, OTHER_PARTIES, PROJECTS, SIM_TODAY, fundBalance, orderStatusOf } from '../data';
@@ -839,36 +842,50 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
   );
 }
 
-/** جولة المستخدم: the supplier's price edit (the ListingEditor's temporary
- *  core until the real editor mounts): the new price goes to the review
- *  queue exactly like ع4's baked-in edit. */
+/** جولة المستخدم: «عدّل العرض» — المحرر الحقيقي (م1 §5.6) بوضع التعديل:
+ *  الصور بمكوّنها الحقيقي (صور العرض الحالية بلا عناوين في المحاكاة —
+ *  تعديلها يبقى محليًا؛ مخفّض المحاكاة يحفظ السعر فقط كما في الجولة
+ *  السابقة)، والسعر المعدَّل يذهب للمراجعة كع4 تمامًا (listing/edit). */
 export function EditListingSheet({ listingId, onDismiss }: { listingId: string; onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
   const listing = state.listings.find((l) => l.id === listingId);
-  const [price, setPrice] = useState('');
-  const fils = Math.round(Number.parseFloat(price) * 1000);
-  const ok = listing !== undefined && Number.isFinite(fils) && fils > 0 && fils !== listing.price;
+  // الصور الحالية بعددها (بلا عناوين — المحاكاة بلا صور حقيقية)، وحالتها
+  // محلية في الورقة.
+  const [photos, setPhotos] = useState<readonly PhotoItem[]>(() =>
+    listing
+      ? Array.from({ length: listing.imageCount }, (_, i): PhotoItem => ({ value: `photo-${listing.id}-${i}` }))
+      : [],
+  );
   if (!listing) return null;
   return (
-    <Sheet label={`عدّل العرض · ${listing.title}`} variant="form" onDismiss={onDismiss}>
-      <SheetBody>
-        <LaterMark name="ListingEditor" note="بديل مؤقت: تعديل السعر فقط — المحرر الكامل يُركَّب في الجزء ب" />
-        <Surface>
-          <ObjectRow label="المنشور الآن" value={<span className="sim-money">{`${moneyText(listing.price ?? 0)} د`}</span>} />
-        </Surface>
-        <AmountField label="السعر الجديد" value={price} onChange={setPrice} caption="بالدينار" />
-        <SaveButton
-          label="أرسل التعديل"
-          disabled={!ok}
-          save={() => {
-            if (!ok) return;
-            dispatch({ type: 'listing/edit', listingId: listing.id, price: fils });
-          }}
-          onSaveShown={() => requestSheetClose(dispatch)}
+    <ListingEditor
+      editing
+      draft={{
+        label: listing.title,
+        unit: listing.minOrder,
+        price: moneyText(listing.price ?? 0),
+        mode: 'single',
+        items: [],
+      }}
+      onDismiss={onDismiss}
+      onChange={(draft: ListingEditorDraft) => {
+        // ق2 — بلا صورة أصلًا: خطأ الرافع نفسه ولا إرسال.
+        if (photos.length === 0) return;
+        const price = Math.round(Number(draft.price ?? 0) * 1000);
+        if (!Number.isFinite(price) || price <= 0) return;
+        dispatch({ type: 'listing/edit', listingId: listing.id, price });
+        dispatch({ type: 'ui/openSheet', id: null });
+      }}
+      photos={
+        <PhotoUploader
+          label={`صور ${listing.title}`}
+          items={photos}
+          onChange={(items) => setPhotos(items.map((p) => ({ ...p, state: 'idle' })))}
         />
-      </SheetBody>
-    </Sheet>
+      }
+      save={<SaveState saveState="draft" />}
+    />
   );
 }
 
@@ -992,120 +1009,66 @@ export function ReportSheetShell({ listing, onDismiss }: { listing: Listing; onD
   );
 }
 
-/** The listing form (م1 §5.6's ListingEditor) — built fields real. */
+/** ورقة «عرض جديد» — المحرر الحقيقي نفسه (م1 §5.6): الصور برافعها الحقيقي
+ *  (مدخل الملف يعمل على الجهاز — على الهاتف تُضاف صور حقيقية)، والشرائح
+ *  بمنشئها الحقيقي (يضيف صفوفه بأسعارها المصادَقة داخله)، والتطبيق
+ *  يبني الإرسال: بلا صورة خطأ الرافع نفسه (ق2) ولا إرسال. */
 export function NewListingSheet({ onDismiss }: { onDismiss: () => void }) {
   const dispatch = useSimDispatch();
-  const state = useSim();
-  const [form, setForm] = useState<{
-    title: string;
-    unit: string;
-    price: string;
-    tiers: ReadonlyArray<{ min: number; max: number | null; price: number }> | null;
-    tierPrices: [string, string, string];
-    available: boolean;
-    description: string;
-    imageCount: number;
-  }>({ title: '', unit: '', price: '', tiers: null, tierPrices: ['', '', ''], available: true, description: '', imageCount: 0 });
-  // جولة المستخدم: «إرسال بلا صورة» خطأ المواصفة — الزر معطّل بسببه حتى
-  // يؤكد الصور (بديل مؤقت موسوم إلى PhotoUploader).
-  const complete = form.title.trim() !== '' && form.unit.trim() !== '' && form.imageCount > 0 && (form.tiers === null || form.tierPrices.every((t) => Number.parseFloat(t) > 0));
+  // الصور بيد التطبيق — الرافع الحقيقي يبلّغ الإضافات والحذف والترتيب.
+  const [photos, setPhotos] = useState<readonly PhotoItem[]>([]);
+  const [photoError, setPhotoError] = useState<'idle' | 'error'>('idle');
+  // الشرائح بيد التطبيق — المنشئ الحقيقي يطبّع الحدود ويصادق سعر كل صف.
+  const [tiers, setTiers] = useState<readonly BuilderTier[]>([]);
+  const tiersReady = tiers.length > 0 && tiers.every((t) => Number(t.price) > 0);
   return (
-    <Sheet label="عرض جديد" variant="form" onDismiss={onDismiss}>
-      <SheetBody>
-        <div className="sim-later-inline" data-sim-later="PhotoUploader">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PhotoUploader" /></span>
-          <span className="sim-later__note">الصور — بلا صورة: خطأ الإرسال</span>
-        </div>
-        {/* NameField الحقيقي (مانج 2.3): أي نص يُقبل (ق4) ومقترحات
-            المورد من عروضه نفسها. */}
-        <NameField
-          label="اسم العرض"
-          value={form.title}
-          onChange={(title) => setForm((f) => ({ ...f, title }))}
-          suggestions={state.listings
-            .filter((l) => l.supplier === 'مخبز الأصيل للجملة')
-            .map((l) => ({ value: l.title }))}
-        />
-        <TextField
-          label="العبوة"
-          placeholder="كرتونة 12 قطعة"
-          value={form.unit}
-          onChange={(unit) => setForm((f) => ({ ...f, unit }))}
-        />
-        <SegmentedControl
-          leading={[
-            { value: 'single', label: 'سعر واحد' },
-            { value: 'tiers', label: 'شرائح' },
-          ]}
-          value={form.tiers ? 'tiers' : 'single'}
-          onChange={(v) => setForm((f) => ({ ...f, tiers: v === 'tiers' ? [{ min: 1, max: null, price: 0 }] : null }))}
-          label="طريقة السعر"
-        />
-        {form.tiers ? (
-          <>
-            <div className="sim-later-inline" data-sim-later="PriceTierBuilder">
-              <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PriceTierBuilder" /></span>
-              <span className="sim-later__note">بديل مؤقت: ثلاث شرائح ثابتة الحدود وأسعارها حقيقية (ر5.2)</span>
-            </div>
-            <AmountField label="الشريحة 1 (1–9)" value={form.tierPrices[0]!} onChange={(v) => setForm((f) => ({ ...f, tierPrices: [v, f.tierPrices[1]!, f.tierPrices[2]!] }))} />
-            <AmountField label="الشريحة 2 (10–49)" value={form.tierPrices[1]!} onChange={(v) => setForm((f) => ({ ...f, tierPrices: [f.tierPrices[0]!, v, f.tierPrices[2]!] }))} />
-            <AmountField label="الشريحة 3 (50 فما فوق)" value={form.tierPrices[2]!} onChange={(v) => setForm((f) => ({ ...f, tierPrices: [f.tierPrices[0]!, f.tierPrices[1]!, v] }))} />
-          </>
-        ) : (
-          <AmountField
-            label="السعر للعبوة"
-            value={form.price}
-            onChange={(price) => setForm((f) => ({ ...f, price }))}
-          />
-        )}
-        <Toggle
-          label="متوفر"
-          selected={form.available}
-          onChange={(available) => setForm((f) => ({ ...f, available }))}
-        />
-        <div className="sim-later-inline" data-sim-later="PhotoUploader">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PhotoUploader" /></span>
-          <span className="sim-later__note">بديل مؤقت: تأكيد إرفاق الصور (صورتان تجريبيتان)</span>
-        </div>
-        <Toggle
-          label="الصور أُرفقت (مؤقت حتى يُركَّب رافع الصور)"
-          selected={form.imageCount > 0}
-          onChange={(v) => setForm((f) => ({ ...f, imageCount: v ? 2 : 0 }))}
-        />
-        <TextArea
-          label="الوصف"
-          value={form.description}
-          onChange={(description) => setForm((f) => ({ ...f, description }))}
-          caption="اختياري"
-        />
-        <SaveState saveState="draft" />
-        {!complete ? <p className="sim-form-help">{form.imageCount === 0 ? 'أضف صورة أولاً.' : !form.title.trim() ? 'اكتب اسم العرض.' : !form.unit.trim() ? 'اكتب العبوة.' : 'أكمل أسعار الشرائح الثلاث.'}</p> : null}
-        <ActionBar
-          label="أرسل للمراجعة"
-          disabled={!complete}
-          onPress={() => {
-            if (!complete) return;
-            dispatch({
-              type: 'listing/create',
-              input: {
-                title: form.title,
-                unit: form.unit,
-                imageCount: form.imageCount,
-                tiers:
-                  form.tiers === null
-                    ? [{ min: 1, max: null, price: Math.round(Number.parseFloat(form.price) * 1000) }]
-                    : [
-                        { min: 1, max: 9, price: Math.round(Number.parseFloat(form.tierPrices[0]!) * 1000) },
-                        { min: 10, max: 49, price: Math.round(Number.parseFloat(form.tierPrices[1]!) * 1000) },
-                        { min: 50, max: null, price: Math.round(Number.parseFloat(form.tierPrices[2]!) * 1000) },
-                      ],
-              },
-            });
-            dispatch({ type: 'ui/openSheet', id: null });
+    <ListingEditor
+      editing={false}
+      draft={{ items: tiers }}
+      onDismiss={onDismiss}
+      onChange={(draft: ListingEditorDraft) => {
+        // ق2 — بلا صورة: خطأ الرافع نفسه ولا إرسال.
+        if (photos.length === 0) {
+          setPhotoError('error');
+          return;
+        }
+        // شرائح بلا صف كامل: سطر التطبيق تحت المنشئ ظاهر — لا إرسال.
+        if (draft.mode === 'tiers' && !tiersReady) return;
+        const single = Math.round(Number(draft.price ?? 0) * 1000);
+        if (draft.mode === 'single' && (!Number.isFinite(single) || single <= 0)) return;
+        dispatch({
+          type: 'listing/create',
+          input: {
+            title: draft.label ?? '',
+            unit: draft.unit ?? '',
+            imageCount: photos.length,
+            tiers:
+              draft.mode === 'single'
+                ? [{ min: 1, max: null, price: single }]
+                : tiers.map((t) => ({ min: t.from, max: t.to ?? null, price: Math.round(Number(t.price) * 1000) })),
+          },
+        });
+        dispatch({ type: 'ui/openSheet', id: null });
+      }}
+      photos={
+        <PhotoUploader
+          label="صور العرض"
+          items={photos}
+          state={photoError}
+          onChange={(items) => {
+            setPhotoError('idle');
+            setPhotos(items.map((p) => ({ ...p, state: 'idle' })));
           }}
         />
-      </SheetBody>
-    </Sheet>
+      }
+      tiers={
+        <>
+          <PriceTierBuilder label="شرائح السعر" unit="عبوة" items={tiers} onChange={(items) => setTiers(items)} />
+          {!tiersReady ? <p className="sim-form-help">أضف شريحة واحدة على الأقل بسعرها.</p> : null}
+        </>
+      }
+      save={<SaveState saveState="draft" />}
+    />
   );
 }
 
