@@ -2,6 +2,7 @@ import { act, cleanup, render, screen, fireEvent } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StrictMode } from 'react';
 import { ar } from '../../i18n/ar';
+import { DensityProvider } from '../../lib/density';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Button } from './Button';
@@ -35,6 +36,37 @@ describe('Button (BRIEF 9.3, 23.2, 23.3)', () => {
   it('supports the sm size with the compact classes (23.3)', () => {
     const { container } = render(<Button size="sm">{LABEL}</Button>);
     expect(container.querySelector('.mds-button--sm')).not.toBeNull();
+  });
+
+  it('density="large" rides the driver heights (أ2, 2.3.3): md 56, sm 48', () => {
+    const css = readFileSync(join(__dirname, 'Button.css'), 'utf8');
+    expect(css).toMatch(/\.mds-button--md\.mds-button--large\s*\{[^}]*--mds-size-touch-driver/);
+    expect(css).toMatch(/\.mds-button--sm\.mds-button--large\s*\{[^}]*--mds-size-button-compact-large/);
+    // the font never grows: no font-size rule rides the density modifiers
+    const largeBlock = css.match(/\.mds-button--md\.mds-button--large\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(largeBlock).not.toContain('font-size');
+    const mdLarge = render(<Button density="large">{LABEL}</Button>);
+    expect(mdLarge.container.querySelector('.mds-button--md.mds-button--large')).not.toBeNull();
+    const smLarge = render(<Button size="sm" density="large">{LABEL}</Button>);
+    expect(smLarge.container.querySelector('.mds-button--sm.mds-button--large')).not.toBeNull();
+    // regular default: no large class
+    const plain = render(<Button>{LABEL}</Button>);
+    expect(plain.container.querySelector('.mds-button--large')).toBeNull();
+  });
+
+  it('reads the DensityProvider; an explicit prop wins (أ2, 2.3.3)', () => {
+    const fromContext = render(
+      <DensityProvider density="large">
+        <Button>{LABEL}</Button>
+      </DensityProvider>,
+    );
+    expect(fromContext.container.querySelector('.mds-button--large')).not.toBeNull();
+    const explicitWins = render(
+      <DensityProvider density="large">
+        <Button density="regular">{LABEL}</Button>
+      </DensityProvider>,
+    );
+    expect(explicitWins.container.querySelector('.mds-button--large')).toBeNull();
   });
 
   it('fires onPress on click and supports onLongPress wiring', () => {

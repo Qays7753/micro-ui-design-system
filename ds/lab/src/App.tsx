@@ -20,7 +20,7 @@
 import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
@@ -1417,6 +1417,31 @@ export function App() {
           <div className="lab-row">
             <span className="lab-label">{t('state.withIcon')}</span>
             <Button leading={<RetryIcon />} onClick={() => setToastText(t('button.retry'))}>{t('button.retry')}</Button>
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="button-density">
+            <span className="lab-label">{t('state.driverDensity')}</span>
+            {/* أ2 (spec 2.3.3): the driver density — md+large rides 56
+                (size.touch-driver), sm+large rides 48 visual
+                (size.button-compact-large, its 56 touch from the row);
+                the font never grows. The right half is the same pair under
+                the DensityProvider (the screen's context — what the driver
+                interface root will carry); every press answers (lab-live). */}
+            <div className="lab-touch-row" style={{ gap: 'var(--mds-layout-touch-gap-driver)' }}>
+              <Button density="large" onClick={() => setToastText(t('toast.movementSaved'))}>
+                {t('button.recordMovement')}
+              </Button>
+              <Button size="sm" density="large" variant="secondary" onClick={() => setToastText(t('button.all'))}>
+                {t('button.all')}
+              </Button>
+            </div>
+            <div className="lab-touch-row" style={{ gap: 'var(--mds-layout-touch-gap-driver)' }}>
+              <DensityProvider density="large">
+                <Button onClick={() => setToastText(t('toast.quoteAccepted'))}>{t('button.acceptQuote')}</Button>
+                <Button size="sm" variant="secondary" onClick={() => setToastText(t('button.back'))}>
+                  {t('button.back')}
+                </Button>
+              </DensityProvider>
+            </div>
           </div>
         </section>
 

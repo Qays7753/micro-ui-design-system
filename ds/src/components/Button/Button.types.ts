@@ -8,7 +8,7 @@
  * (BRIEF 24: verb + object, ≤ 3 words). Free design-value props are banned.
  */
 import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
-import type { ButtonVariant, Size } from '../../lib/types';
+import type { ButtonVariant, Density, Size } from '../../lib/types';
 
 /** md = 52 with radius 16; sm = 44 visual inside a 48 touch zone (23.3). */
 export type ButtonSize = Extract<Size, 'md' | 'sm'>;
@@ -28,6 +28,12 @@ export interface ButtonProps
   variant?: ButtonVariant;
   /** md (default, 52) · sm (44 inside the 48 touch zone) (23.3). */
   size?: ButtonSize;
+  /** أ2 (spec 2.3.3): the driver density — md+large rides size.touch-driver
+   *  (56), sm+large rides size.button-compact-large (48, its 56 touch from
+   *  the container row like sm's 48). The font never grows (zoom for the
+   *  finger, not the eye); every other state is unchanged at the new
+   *  height. Reads the screen's DensityProvider; an explicit prop wins. */
+  density?: Density;
   /** True while the action runs: spinner 20 replaces the icon, width fixed,
    *  aria-busy on (23.3, 23.24(1)); the caller swaps the label to the
    *  ongoing verb form («يحفظ…»). */

@@ -29,6 +29,7 @@
 import { usePress } from '../../lib/use-press';
 import { useEffect, useRef } from 'react';
 import { usePendingDelay } from '../../lib/use-pending-delay';
+import { useDensity } from '../../lib/density';
 import { SelectedIcon } from '../../icons';
 import { t } from '../../i18n/ar';
 import { tokens } from '../../tokens/tokens';
@@ -39,6 +40,7 @@ export function Button({
   variant = 'primary',
   mode = 'surface',
   size = 'md',
+  density,
   loading = false,
   saveState = 'idle',
   onSaveShown,
@@ -125,10 +127,16 @@ export function Button({
       shotRef.current = { timer: null, fired: true };
     }
   }, [saveState]);
+  // أ2 (2.3.3): density is the screen's context — the DensityProvider
+  // under the driver interface root carries `large`; an explicit prop
+  // wins (the same axis IconButton/ContactBar already carry as props).
+  const screenDensity = useDensity().density;
+  const effectiveDensity = density ?? screenDensity;
   const classes = [
     'mds-button',
     `mds-button--${variant}`,
     `mds-button--${size}`,
+    effectiveDensity === 'large' ? 'mds-button--large' : '',
     mode === 'canvas' ? 'mds-button--on-canvas' : '',
     mode === 'focus' ? 'mds-button--on-focus' : '',
     isPressed ? 'mds-button--pressed' : '',

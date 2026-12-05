@@ -45,6 +45,19 @@
   font-weight: var(--mds-type-label-strong-weight);
 }
 
+/* أ2 (spec 2.3.3): the driver density — md+large rides size.touch-driver
+   (56); sm+large rides size.button-compact-large (48, its 56 touch from
+   the container row like sm's 48 from its own). The font never grows
+   (zoom for the finger, not the eye); the padding, radius and icon stay
+   the size's own. */
+.mds-button--md.mds-button--large {
+  min-height: var(--mds-size-touch-driver);
+}
+
+.mds-button--sm.mds-button--large {
+  min-height: var(--mds-size-button-compact-large);
+}
+
 /* ---- Variants (9.3): filled primary/secondary, text and danger on transparent ---- */
 .mds-button--primary {
   background-color: var(--mds-color-brand-anchor);
