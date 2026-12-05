@@ -9,7 +9,7 @@
  */
 import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 import type { ButtonVariant, Density, Size } from '../../lib/types';
-/** md = 52 with radius 16; sm = 44 visual inside a 48 touch zone (23.3). */
+/** md = 52 with radius 12 (radius.md, 1.7); sm = 44 visual inside a 48 touch zone (23.3). */
 export type ButtonSize = Extract<Size, 'md' | 'sm'>;
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onPress' | 'onLongPress'> {
     /** Visual weight: primary · secondary · text · danger (23.18). */

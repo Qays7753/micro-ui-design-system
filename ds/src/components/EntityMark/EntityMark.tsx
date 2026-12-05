@@ -1,7 +1,7 @@
 /**
  * EntityMark — the rounded entity square (BRIEF 9.3, 23.5, 23.24(4)).
  *
- * - Sizes 32/44/64, radii 10/14/20, one neutral pair: entity-bg behind
+ * - Sizes 32/44/64, radii 8/10/14 (1.7), one neutral pair: entity-bg behind
  *   entity-fg (7.45:1). No circular avatars, no per-name colors (23.5).
  * - Person/project without a photo: ONE letter — the first letter of the
  *   first name in its isolated form, at entity-initial 14/18/26 (23.5 bans

@@ -24,7 +24,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* md: 52 high, radius 16, padding 20, min-width 96 (23.3). */
+/* md: 52 high, radius 12 (radius.md, 1.7), padding 20, min-width 96 (23.3). */
 .mds-button--md {
   min-height: var(--mds-size-button);
   min-width: var(--mds-size-button-min-width);

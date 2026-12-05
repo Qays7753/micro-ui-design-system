@@ -4,7 +4,7 @@
  * - Variants: primary (brand-anchor, white text), secondary
  *   (brand-selected-bg, brand-anchor text), text (brand-text), danger
  *   (status-problem-fg text — it fills inside ConfirmSheet only, 9.3).
- * - md = 52 high, radius 16, padding-inline 20, min-width 96; sm = 44 high
+ * - md = 52 high, radius 12 (radius.md, 1.7), padding-inline 20, min-width 96; sm = 44 high
  *   with radius 12 and compact padding — the 48 touch zone comes from the
  *   container row it sits in (23.3: ارتفاع 44 داخل منطقة لمس 48).
  * - Press: background swap + scale(.96) on primary/secondary, surface-pressed

@@ -12,7 +12,7 @@ import type { Ref } from 'react';
 import type { Size } from '../../lib/types';
 import type { Tone } from '../../tokens/tokens';
 export interface EntityMarkProps extends HTMLAttributes<HTMLSpanElement> {
-    /** sm = 32, md = 44, lg = 64 with radii 10/14/20 (23.18 EntityMark subset). */
+    /** sm = 32, md = 44, lg = 64 with radii 8/10/14 (23.18 EntityMark subset, 1.7). */
     size?: Size;
     /** The name; the mark renders its first letter in its isolated form (23.5). */
     value?: string;
