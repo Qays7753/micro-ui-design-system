@@ -123,9 +123,11 @@ export function OrderCard({
       </span>
       {time || tone || badge ? (
         <span className="mds-order-card-time">
-          <span className="mds-order-card-time-icon" aria-hidden="true">
-            <ClockIcon size={16} />
-          </span>
+          {time ? (
+            <span className="mds-order-card-time-icon" aria-hidden="true">
+              <ClockIcon size={16} />
+            </span>
+          ) : null}
           <span>{time}</span>
           {badge ? <span className="mds-order-card-time-badge">{badge}</span> : tone ? (
             <span className="mds-order-card-time-badge">

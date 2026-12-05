@@ -28,6 +28,23 @@ describe('OrderCard (BATCH2-SPECS §3.1)', () => {
     expect(buttons[0].className).not.toContain('primary');
   });
 
+  it('#20: the clock icon follows the time TEXT — a badge-only card (يحتاجك «بيانات غير مكتملة») renders no orphan clock (ر-16 «لا يُرسم الفراغ»)', () => {
+    const { container } = render(
+      <OrderCard label="سلمى الحوراني" caption="فستان سهرة × 2" value={45} tone="done" />,
+    );
+    // The badge line exists (tone present)…
+    expect(container.querySelector('.mds-order-card-time')).not.toBeNull();
+    expect(container.querySelector('.mds-status-badge')).not.toBeNull();
+    // …but the clock icon does NOT: no time text, no icon (ر-16). The svg
+    // present inside the time line is the tone's own StatusBadge icon
+    // (width 14), never the clock (ClockIcon renders at width 16 here).
+    expect(container.querySelector('.mds-order-card-time-icon')).toBeNull();
+    const clock = Array.from(container.querySelectorAll('.mds-order-card-time svg')).find(
+      (s) => s.getAttribute('width') === '16',
+    );
+    expect(clock).toBeUndefined();
+  });
+
   it('no button inside the card link tree (ق2): the action is a sibling slot', () => {
     const { container } = render(
       <OrderCard label="أ" value={5}
