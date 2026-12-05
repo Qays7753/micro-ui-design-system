@@ -48,6 +48,7 @@ export function ObjectSheet({
   onRetry,
   headerActions,
   onDismiss,
+  onClosed,
   children,
   className,
   id,
@@ -110,6 +111,7 @@ export function ObjectSheet({
       <Sheet
         label={label}
         onDismiss={onDismiss}
+        onClosed={onClosed}
         className={classes}
         id={id}
         style={style}
@@ -128,6 +130,7 @@ export function ObjectSheet({
       <Sheet
         label={label}
         onDismiss={onDismiss}
+        onClosed={onClosed}
         className={classes}
         id={id}
         style={style}
@@ -184,6 +187,7 @@ export function ObjectSheet({
       header={header}
       headerActions={headerActions}
       onDismiss={onDismiss}
+      onClosed={onClosed}
       className={classes}
       id={id}
       style={style}

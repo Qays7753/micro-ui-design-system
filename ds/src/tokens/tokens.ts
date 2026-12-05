@@ -512,6 +512,9 @@ export const tokens = {
       "drag-ratio": 0.3,
       "velocity-px-per-ms": 0.6
     },
+    "sheet-open-settle": {
+      "ms": 350
+    },
     "press-cancel-px": 8,
     "response-max-ms": 100,
     "pending-delay": 300,

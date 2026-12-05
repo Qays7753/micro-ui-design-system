@@ -87,8 +87,14 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
   it('a second dismiss request while closing is a no-op (the exit runs once)', async () => {
     const onDismiss = vi.fn();
     const { container } = render(<Sheet label={TITLE} onDismiss={onDismiss} />);
-    fireEvent.click(container.querySelector('.mds-sheet-scrim') as HTMLElement);
-    fireEvent.click(container.querySelector('.mds-sheet-scrim') as HTMLElement);
+    const scrim = container.querySelector('.mds-sheet-scrim') as HTMLElement;
+    // real taps on the scrim — their own pointer pairs — request the
+    // dismiss (the bare-click path is the ghost guard's, not the real
+    // close path, once this page has seen pointer events).
+    fireEvent.pointerDown(scrim, { pointerId: 1 });
+    fireEvent.pointerUp(scrim, { pointerId: 1 });
+    fireEvent.pointerDown(scrim, { pointerId: 2 });
+    fireEvent.pointerUp(scrim, { pointerId: 2 });
     fireEvent.keyDown(window, { key: 'Escape' });
     await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
     expect(onDismiss).toHaveBeenCalledTimes(1);
@@ -159,10 +165,12 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
   it('plays the exit motion then dismisses, and a touch cancels the close (addendum item 30, 23.11)', async () => {
     const onDismiss = vi.fn();
     const { container } = render(<Sheet label={TITLE} onDismiss={onDismiss} />);
+    const scrim = container.querySelector('.mds-sheet-scrim') as HTMLElement;
     const panel = container.querySelector('.mds-sheet-panel') as HTMLElement;
     const real = getComputedStyle(panel);
     vi.spyOn(window, 'getComputedStyle').mockReturnValue({ ...real, transitionDuration: '0.2s' } as CSSStyleDeclaration);
-    fireEvent.click(container.querySelector('.mds-sheet-scrim') as HTMLElement);
+    fireEvent.pointerDown(scrim, { pointerId: 8 });
+    fireEvent.pointerUp(scrim, { pointerId: 8 });
     // the closing class is on, the target transform is written, the
     // dismiss has NOT fired yet — the exit is playing
     expect(container.querySelector('.mds-sheet--closing')).not.toBeNull();
@@ -176,10 +184,12 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
     // a new touch on the grab zone cancels the close where the panel is
     const onDismiss2 = vi.fn();
     const second = render(<Sheet label={TITLE} onDismiss={onDismiss2} />);
+    const scrim2 = second.container.querySelector('.mds-sheet-scrim') as HTMLElement;
     const panel2 = second.container.querySelector('.mds-sheet-panel') as HTMLElement;
     const real2 = getComputedStyle(panel2);
     vi.spyOn(window, 'getComputedStyle').mockReturnValue({ ...real2, transitionDuration: '0.2s' } as CSSStyleDeclaration);
-    fireEvent.click(second.container.querySelector('.mds-sheet-scrim') as HTMLElement);
+    fireEvent.pointerDown(scrim2, { pointerId: 8 });
+    fireEvent.pointerUp(scrim2, { pointerId: 8 });
     const grab2 = second.container.querySelector('.mds-sheet-grab') as HTMLElement;
     fireEvent.pointerDown(grab2, { clientY: 400, pointerId: 9 });
     expect(second.container.querySelector('.mds-sheet--closing')).toBeNull();
@@ -212,22 +222,76 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
     await waitFor(() => expect(bottomDismiss).toHaveBeenCalledTimes(1));
   });
 
-  it('the ghost click (the trailing click of the tap that OPENED the sheet) never closes it — a real pointer tap does (DIAGNOSIS #1)', async () => {
-    // The environment delivers pointer events (the opener tap's
-    // pointerdown was witnessed at the document level)…
-    document.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  it('the ghost click (the trailing click of the tap that OPENED the sheet) never closes it — a real pointer tap does (DIAGNOSIS #1 + #17, asserted after settle)', async () => {
     const onDismiss = vi.fn();
+    // The opener tap: its pointerdown/up happen on the OPENER, BEFORE
+    // the sheet mounts (onPress mounts it on pointerup) — the
+    // module-level witness, armed at module load, has already seen that
+    // pointerdown. The bfb3b71a witness armed per-instance at the
+    // sheet's own mount never did, and this very first ghost click then
+    // closed the sheet its own tap had just opened (#17).
+    document.dispatchEvent(new Event('pointerdown', { bubbles: true }));
     const { container } = render(<Sheet label={TITLE} onDismiss={onDismiss} />);
     const scrim = container.querySelector('.mds-sheet-scrim') as HTMLElement;
-    // …so the synthesized click that trails the opening tap arrives with
-    // no pointer pair of its own on the scrim — ignored.
+    // …so the synthesized click that trails the opening tap arrives
+    // with no pointer pair of its own on the scrim — ignored.
     fireEvent.click(scrim);
+    // Asserted AFTER settle, never synchronously: the old test asserted
+    // before rAF and stayed green while the sheet was dying (the third
+    // agent's literal reproduction — pointerdown before mount, click,
+    // settle 80ms, onDismiss fired once).
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 80));
+    });
     expect(onDismiss).not.toHaveBeenCalled();
+    expect(container.querySelector('.mds-sheet--closing')).toBeNull();
     // a REAL tap on the backdrop pairs pointerdown/up on the scrim —
     // the finger's own event closes it.
     fireEvent.pointerDown(scrim, { pointerId: 4 });
     fireEvent.pointerUp(scrim, { pointerId: 4 });
     await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
+  });
+
+  it('DIAGNOSIS #16 (the owner\'s decision): a fast second tap on the opener — landing on the newborn scrim inside the settle window — is ignored; after the window the scrim closes on its own pair', async () => {
+    const onDismiss = vi.fn();
+    // The window's duration is a motion token (tokens.json → the
+    // computed --mds-motion-sheet-open-settle-ms). jsdom computes no
+    // custom properties, so serve the token exactly as a browser with
+    // the library CSS does — for the document root only.
+    const realGCS = window.getComputedStyle;
+    const spy = vi.spyOn(window, 'getComputedStyle').mockImplementation(
+      ((el: Element) => {
+        const style = realGCS(el);
+        if (el !== document.documentElement) return style;
+        return {
+          getPropertyValue: (name: string) =>
+            name === '--mds-motion-sheet-open-settle-ms'
+              ? '350ms'
+              : style.getPropertyValue(name),
+        } as unknown as CSSStyleDeclaration;
+      }) as typeof window.getComputedStyle,
+    );
+    const { container } = render(<Sheet label={TITLE} onDismiss={onDismiss} />);
+    const scrim = container.querySelector('.mds-sheet-scrim') as HTMLElement;
+    // Two fast taps on the opener: the sheet opened between them, so
+    // the second tap's own pointer pair lands ON the scrim — inside the
+    // settle window it is ignored and the newborn sheet stays.
+    fireEvent.pointerDown(scrim, { pointerId: 2 });
+    fireEvent.pointerUp(scrim, { pointerId: 2 });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 100));
+    });
+    expect(onDismiss).not.toHaveBeenCalled();
+    expect(container.querySelector('.mds-sheet--closing')).toBeNull();
+    // past the settle window the same pair closes it — the scrim's own
+    // contract.
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
+    fireEvent.pointerDown(scrim, { pointerId: 3 });
+    fireEvent.pointerUp(scrim, { pointerId: 3 });
+    await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
+    spy.mockRestore();
   });
 
   it('DIAGNOSIS #4: the node\'s close() is the programmatic close — same exit, onDismiss then onClosed', async () => {
@@ -251,12 +315,14 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
   it('DIAGNOSIS #21: the exit settles on ANY property\'s transitionend — an opacity-only close never hangs the sheet', async () => {
     const onDismiss = vi.fn();
     const { container } = render(<Sheet label={TITLE} onDismiss={onDismiss} />);
+    const scrim = container.querySelector('.mds-sheet-scrim') as HTMLElement;
     const panel = container.querySelector('.mds-sheet-panel') as HTMLElement;
     const real = getComputedStyle(panel);
     vi.spyOn(window, 'getComputedStyle').mockReturnValue(
       { ...real, transitionDuration: '0.2s' } as CSSStyleDeclaration,
     );
-    fireEvent.click(container.querySelector('.mds-sheet-scrim') as HTMLElement);
+    fireEvent.pointerDown(scrim, { pointerId: 5 });
+    fireEvent.pointerUp(scrim, { pointerId: 5 });
     // under reduced motion the exit is opacity-only: the event that ends
     // the transition carries 'opacity', NOT 'transform' — the old
     // transform-only listener hung the sheet closed-forever.
@@ -272,12 +338,14 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
     const { container } = render(
       <Sheet label={TITLE} onDismiss={onDismiss} onClosed={onClosed} />,
     );
+    const scrim = container.querySelector('.mds-sheet-scrim') as HTMLElement;
     const panel = container.querySelector('.mds-sheet-panel') as HTMLElement;
     const real = getComputedStyle(panel);
     vi.spyOn(window, 'getComputedStyle').mockReturnValue(
       { ...real, transitionDuration: '0.2s' } as CSSStyleDeclaration,
     );
-    fireEvent.click(container.querySelector('.mds-sheet-scrim') as HTMLElement);
+    fireEvent.pointerDown(scrim, { pointerId: 6 });
+    fireEvent.pointerUp(scrim, { pointerId: 6 });
     // no transitionend ever arrives (hidden tab / engine quirk) — the
     // parsed-duration fallback timer is the guarantee (200 × 1.25 + 40
     // = 290ms from the scheduled close).

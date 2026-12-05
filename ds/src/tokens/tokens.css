@@ -409,6 +409,7 @@
   --mds-motion-toast-enter-shift: 16px;
   --mds-motion-sheet-dismiss-drag-ratio: 0.3;
   --mds-motion-sheet-dismiss-velocity-px-per-ms: 0.6;
+  --mds-motion-sheet-open-settle-ms: 350ms;
   --mds-motion-press-cancel-px: 8px;
   --mds-motion-response-max-ms: 100ms;
   --mds-motion-pending-delay: 300;
