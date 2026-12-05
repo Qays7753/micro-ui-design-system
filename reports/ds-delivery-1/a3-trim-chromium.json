@@ -1,0 +1,178 @@
+{
+  "360-100": {
+    "sample": {
+      "rootFontSize": "16px",
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "moneys": [
+        {
+          "text": "3.5د3 دينار و500 فلس",
+          "fraction": ".5",
+          "aria": "3 دينار و500 فلس",
+          "height": 24,
+          "right": -16
+        },
+        {
+          "text": "0.75د0 دينار و750 فلس",
+          "fraction": ".75",
+          "aria": "0 دينار و750 فلس",
+          "height": 24,
+          "right": -65
+        },
+        {
+          "text": "2.125د2 دينار و125 فلس",
+          "fraction": ".125",
+          "aria": "2 دينار و125 فلس",
+          "height": 24,
+          "right": -124
+        },
+        {
+          "text": "12.350د12 دينار و350 فلس",
+          "fraction": ".350",
+          "aria": "12 دينار و350 فلس",
+          "height": 24,
+          "right": -16
+        }
+      ],
+      "defaultCompact": {
+        "fraction": null,
+        "text": "1,250د1250 دينار"
+      }
+    },
+    "problems": []
+  },
+  "360-200": {
+    "sample": {
+      "rootFontSize": "32px",
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "moneys": [
+        {
+          "text": "3.5د3 دينار و500 فلس",
+          "fraction": ".5",
+          "aria": "3 دينار و500 فلس",
+          "height": 48,
+          "right": -16
+        },
+        {
+          "text": "0.75د0 دينار و750 فلس",
+          "fraction": ".75",
+          "aria": "0 دينار و750 فلس",
+          "height": 48,
+          "right": -96
+        },
+        {
+          "text": "2.125د2 دينار و125 فلس",
+          "fraction": ".125",
+          "aria": "2 دينار و125 فلس",
+          "height": 48,
+          "right": -195
+        },
+        {
+          "text": "12.350د12 دينار و350 فلس",
+          "fraction": ".350",
+          "aria": "12 دينار و350 فلس",
+          "height": 48,
+          "right": -16
+        }
+      ],
+      "defaultCompact": {
+        "fraction": null,
+        "text": "1,250د1250 دينار"
+      }
+    },
+    "problems": []
+  },
+  "320-100": {
+    "sample": {
+      "rootFontSize": "16px",
+      "viewport": {
+        "w": 320,
+        "h": 780
+      },
+      "moneys": [
+        {
+          "text": "3.5د3 دينار و500 فلس",
+          "fraction": ".5",
+          "aria": "3 دينار و500 فلس",
+          "height": 24,
+          "right": -16
+        },
+        {
+          "text": "0.75د0 دينار و750 فلس",
+          "fraction": ".75",
+          "aria": "0 دينار و750 فلس",
+          "height": 24,
+          "right": -65
+        },
+        {
+          "text": "2.125د2 دينار و125 فلس",
+          "fraction": ".125",
+          "aria": "2 دينار و125 فلس",
+          "height": 24,
+          "right": -124
+        },
+        {
+          "text": "12.350د12 دينار و350 فلس",
+          "fraction": ".350",
+          "aria": "12 دينار و350 فلس",
+          "height": 24,
+          "right": -16
+        }
+      ],
+      "defaultCompact": {
+        "fraction": null,
+        "text": "1,250د1250 دينار"
+      }
+    },
+    "problems": []
+  },
+  "320-200": {
+    "sample": {
+      "rootFontSize": "32px",
+      "viewport": {
+        "w": 320,
+        "h": 780
+      },
+      "moneys": [
+        {
+          "text": "3.5د3 دينار و500 فلس",
+          "fraction": ".5",
+          "aria": "3 دينار و500 فلس",
+          "height": 48,
+          "right": -16
+        },
+        {
+          "text": "0.75د0 دينار و750 فلس",
+          "fraction": ".75",
+          "aria": "0 دينار و750 فلس",
+          "height": 48,
+          "right": -96
+        },
+        {
+          "text": "2.125د2 دينار و125 فلس",
+          "fraction": ".125",
+          "aria": "2 دينار و125 فلس",
+          "height": 48,
+          "right": -195
+        },
+        {
+          "text": "12.350د12 دينار و350 فلس",
+          "fraction": ".350",
+          "aria": "12 دينار و350 فلس",
+          "height": 48,
+          "right": -16
+        }
+      ],
+      "defaultCompact": {
+        "fraction": null,
+        "text": "1,250د1250 دينار"
+      }
+    },
+    "problems": []
+  }
+}

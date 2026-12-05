@@ -19,6 +19,7 @@ export const MoneyStates = [
   'disabled',
   'longest',
   'sizes',
+  'trimZeros',
 ] as const;
 
 export type MoneyStateId = (typeof MoneyStates)[number];

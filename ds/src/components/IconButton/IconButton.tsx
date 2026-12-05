@@ -34,7 +34,9 @@ export function IconButton({
   const { isPressed, pressProps } = usePress({ onPress, onLongPress, disabled });
   // أ2 (2.3.3): density is the screen's context — the DensityProvider under
   // the driver interface root carries `large`; an explicit prop wins.
-  const effectiveDensity = density ?? useDensity().density;
+  // (the hook runs unconditionally — the prop only overrides its result.)
+  const { density: contextDensity } = useDensity();
+  const effectiveDensity = density ?? contextDensity;
   const classes = [
     'mds-icon-button',
     effectiveDensity === 'large' ? 'mds-icon-button--large' : '',

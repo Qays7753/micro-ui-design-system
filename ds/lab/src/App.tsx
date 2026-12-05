@@ -1250,6 +1250,17 @@ export function App() {
             <span className="lab-label">{t('lab.modeCompact')}</span>
             <Money value="1250" mode="compact" data-ds-check="money-compact" />
           </div>
+          <div className="lab-row" data-ds-check="money-trim">
+            <span className="lab-label">{t('lab.trimZeros')}</span>
+            {/* أ3 (spec 2.3.2): trimZeros — the fraction sheds its trailing
+                zeros (3.500 → 3.5، 0.750 → 0.75، 2.125 stays), never rounds;
+                the default compact row beside it keeps its «.350». */}
+            <Money value="3.500" trimZeros />
+            <Money value="0.750" trimZeros />
+            <Money value="2.125" trimZeros />
+            <span className="lab-label">{t('lab.modeCompact')}</span>
+            <Money value="12.350" />
+          </div>
           <div className="lab-row">
             <span className="lab-label">{t('op.collect')}</span>
             <Money value="350" direction="in" data-ds-check="money-in" />
@@ -1425,21 +1436,32 @@ export function App() {
                 (size.button-compact-large, its 56 touch from the row);
                 the font never grows. The right half is the same pair under
                 the DensityProvider (the screen's context — what the driver
-                interface root will carry); every press answers (lab-live). */}
+                interface root will carry); every press answers (lab-live).
+                Each button sits in an equal-56 lab-density-slot so m24's
+                same-type-siblings rule holds at the slot — the sm's 48
+                stays visible, centered inside its 56 cell. */}
             <div className="lab-touch-row" style={{ gap: 'var(--mds-layout-touch-gap-driver)' }}>
-              <Button density="large" onClick={() => setToastText(t('toast.movementSaved'))}>
-                {t('button.recordMovement')}
-              </Button>
-              <Button size="sm" density="large" variant="secondary" onClick={() => setToastText(t('button.all'))}>
-                {t('button.all')}
-              </Button>
+              <span className="lab-density-slot">
+                <Button density="large" onClick={() => setToastText(t('toast.movementSaved'))}>
+                  {t('button.recordMovement')}
+                </Button>
+              </span>
+              <span className="lab-density-slot">
+                <Button size="sm" density="large" variant="secondary" onClick={() => setToastText(t('button.all'))}>
+                  {t('button.all')}
+                </Button>
+              </span>
             </div>
             <div className="lab-touch-row" style={{ gap: 'var(--mds-layout-touch-gap-driver)' }}>
               <DensityProvider density="large">
-                <Button onClick={() => setToastText(t('toast.quoteAccepted'))}>{t('button.acceptQuote')}</Button>
-                <Button size="sm" variant="secondary" onClick={() => setToastText(t('button.back'))}>
-                  {t('button.back')}
-                </Button>
+                <span className="lab-density-slot">
+                  <Button onClick={() => setToastText(t('toast.quoteAccepted'))}>{t('button.acceptQuote')}</Button>
+                </span>
+                <span className="lab-density-slot">
+                  <Button size="sm" variant="secondary" onClick={() => setToastText(t('button.back'))}>
+                    {t('button.back')}
+                  </Button>
+                </span>
               </DensityProvider>
             </div>
           </div>
@@ -1465,17 +1487,21 @@ export function App() {
             {/* أ1 (spec 3.1 §2.4): the four delivery icons at their documented
                 weights and sizes — favorite (heart) regular/fill 20 and fill 24
                 (the ContextBar size), rating (star) fill/bold 14 and fill 24,
-                copy regular 24, route (path) bold 14. Presentational, no press. */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', color: 'var(--mds-color-text-secondary)' }}>
-              <FavoriteIcon size={20} />
-              <FavoriteIcon size={20} weight="fill" />
-              <FavoriteIcon size={24} weight="fill" />
-              <RatingIcon size={14} />
-              <RatingIcon size={14} weight="bold" />
-              <RatingIcon size={24} />
-              <CopyIcon />
-              <RouteIcon />
-              <RatingIcon size={32} />
+                copy regular 24, route (path) bold 14, and the rating's 32.
+                Presentational, no press. Every icon sits in an equal-32
+                lab-icon-slot (size.rating-star — the tray's tallest
+                specimen), so m24's same-type-siblings rule holds at the
+                slot while each icon keeps its own geometry inside it. */}
+            <div className="lab-icon-tray">
+              <span className="lab-icon-slot"><FavoriteIcon size={20} /></span>
+              <span className="lab-icon-slot"><FavoriteIcon size={20} weight="fill" /></span>
+              <span className="lab-icon-slot"><FavoriteIcon size={24} weight="fill" /></span>
+              <span className="lab-icon-slot"><RatingIcon size={14} /></span>
+              <span className="lab-icon-slot"><RatingIcon size={14} weight="bold" /></span>
+              <span className="lab-icon-slot"><RatingIcon size={24} /></span>
+              <span className="lab-icon-slot"><CopyIcon /></span>
+              <span className="lab-icon-slot"><RouteIcon /></span>
+              <span className="lab-icon-slot"><RatingIcon size={32} /></span>
             </div>
           </div>
         </section>

@@ -72,6 +72,12 @@ export interface MoneyFormatOptions {
    *  only when non-zero; `detailed` shows 3 decimals ALWAYS («1,250.000»).
    *  The unit stays OUT of the assembled number (Money draws it). */
   readonly mode?: 'compact' | 'detailed';
+  /** Spec 3.1 §2.3.2 (unit أ3): with `compact`, the fraction sheds its
+   *  trailing zeros — 3.500 → «3.5», 0.750 → «0.75», 2.125 stays «2.125».
+   *  NEVER rounds (the displayed value is the stored value); `detailed`
+   *  is untouched (3 decimals always); default false — compact without it
+   *  stays «12.350». The screen-reader words keep the full fils. */
+  readonly trimZeros?: boolean;
   /** Required for display and aria strings. */
   readonly texts: MoneyAriaTexts;
 }
@@ -121,18 +127,22 @@ function groupInteger(digits: string): string {
 }
 
 /** Format the magnitude in fils into [intGrouped, fracWithDot]. */
-function formatMagnitude(fils: bigint, mode: 'compact' | 'detailed' = 'compact'): { int: string; frac: string } {
+function formatMagnitude(fils: bigint, mode: 'compact' | 'detailed' = 'compact', trimZeros = false): { int: string; frac: string } {
   const base = 10n ** BigInt(FRACTION_DIGITS);
   const intFils = fils / base;
   const fracFils = fils % base;
-  return {
-    int: groupInteger(intFils.toString()),
-    // detailed: 3 decimals ALWAYS («1,250.000» — spec §3.1 ن-خ12);
-    // compact (default): only when non-zero (the brief's own rule).
-    frac: mode === 'detailed' || fracFils !== 0n
-      ? `.${fracFils.toString().padStart(FRACTION_DIGITS, '0')}`
-      : '',
-  };
+  // detailed: 3 decimals ALWAYS («1,250.000» — spec §3.1 ن-خ12);
+  // compact (default): only when non-zero (the brief's own rule);
+  // trimZeros (spec 2.3.2, أ3): with compact the fraction sheds its
+  // trailing zeros — 3.500 → 3.5, 0.750 → 0.75, 2.125 stays — NEVER
+  // rounding: the displayed value IS the stored value. detailed is
+  // untouched by trimZeros (3 decimals always).
+  let frac = '';
+  if (mode === 'detailed' || fracFils !== 0n) {
+    const digits = fracFils.toString().padStart(FRACTION_DIGITS, '0');
+    frac = `.${mode === 'detailed' || !trimZeros ? digits : digits.replace(/0+$/, '')}`;
+  }
+  return { int: groupInteger(intFils.toString()), frac };
 }
 
 /** Amount in words for the screen reader, e.g. «12 دينار و500 فلس». */
@@ -194,7 +204,7 @@ export function formatMoney(input: MoneyInput, opts: MoneyFormatOptions): MoneyR
   }
 
   const { negative, fils } = parseFils(input);
-  const magnitude = formatMagnitude(fils, opts.mode);
+  const magnitude = formatMagnitude(fils, opts.mode, opts.trimZeros ?? false);
   const debtWord =
     opts.debt === 'forYou' ? texts.forYou : opts.debt === 'againstYou' ? texts.againstYou : '';
   const sign: '' | '+' | '−' = debtWord

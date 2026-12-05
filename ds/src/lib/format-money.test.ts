@@ -89,4 +89,44 @@ describe('formatMoney', () => {
     const b = formatMoney('12.500', { flow: 'out', texts });
     expect(a).toEqual(b);
   });
+
+  it('trimZeros (spec 2.3.2, أ3): compact sheds the fraction\'s trailing zeros — the automatic cases', () => {
+    const texts = getMoneyTexts();
+    // ق (آلي): (3.5, compact, trimZeros) → «3.5»
+    expect(formatMoney(3.5, { mode: 'compact', trimZeros: true, texts }).display).toBe('3.5 د');
+    // (0.75, compact, trimZeros) → «0.75»
+    expect(formatMoney(0.75, { mode: 'compact', trimZeros: true, texts }).display).toBe('0.75 د');
+    // (4, compact, trimZeros) → «4» — an integer stays bare
+    expect(formatMoney(4, { mode: 'compact', trimZeros: true, texts }).display).toBe('4 د');
+    expect(formatMoney(46, { mode: 'compact', trimZeros: true, texts }).display).toBe('46 د');
+    // (1250.1, compact, trimZeros) → «1,250.1»
+    expect(formatMoney(1250.1, { mode: 'compact', trimZeros: true, texts }).display).toBe('1,250.1 د');
+    // 2.125 keeps every digit — NEVER rounds
+    expect(formatMoney('2.125', { mode: 'compact', trimZeros: true, texts }).display).toBe('2.125 د');
+  });
+
+  it('trimZeros NEVER rounds — the displayed value is the stored value', () => {
+    const texts = getMoneyTexts();
+    // 2.125 must never become 2.13 (rounding); 0.020 → 0.02, 1.120 → 1.12
+    expect(formatMoney('0.020', { mode: 'compact', trimZeros: true, texts }).display).toBe('0.02 د');
+    expect(formatMoney('1.120', { mode: 'compact', trimZeros: true, texts }).display).toBe('1.12 د');
+    expect(formatMoney('2.125', { mode: 'compact', trimZeros: true, texts }).frac).toBe('.125');
+  });
+
+  it('trimZeros leaves detailed untouched (3 decimals always) and defaults off (compact unchanged)', () => {
+    const texts = getMoneyTexts();
+    // detailed + trimZeros: still 3 decimals
+    expect(formatMoney('3.500', { mode: 'detailed', trimZeros: true, texts }).display).toBe('3.500 د');
+    // default (no trimZeros): compact stays «12.350»
+    expect(formatMoney('12.350', { texts }).display).toBe('12.350 د');
+    expect(formatMoney('12.350', { mode: 'compact', texts }).display).toBe('12.350 د');
+  });
+
+  it('trimZeros keeps the screen-reader words at the full fils (display-only trim)', () => {
+    const texts = getMoneyTexts();
+    const trimmed = formatMoney('3.500', { mode: 'compact', trimZeros: true, texts });
+    expect(trimmed.display).toBe('3.5 د');
+    expect(trimmed.aria).toBe('3 دينار و500 فلس');
+    expect(trimmed.frac).toBe('.5');
+  });
 });

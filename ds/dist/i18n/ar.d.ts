@@ -1508,6 +1508,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "مختصر";
     };
+    readonly 'lab.trimZeros': {
+        readonly kind: "badge";
+        readonly text: "حذف الأصفار";
+    };
     readonly 'lab.muted': {
         readonly kind: "badge";
         readonly text: "مكتوم";
@@ -6821,6 +6825,10 @@ export declare const ar: {
     'lab.modeCompact': {
         readonly kind: "badge";
         readonly text: "مختصر";
+    };
+    'lab.trimZeros': {
+        readonly kind: "badge";
+        readonly text: "حذف الأصفار";
     };
     'lab.muted': {
         readonly kind: "badge";
