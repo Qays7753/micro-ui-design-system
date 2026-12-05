@@ -45,22 +45,20 @@ describe('جولة المستخدم — المراجع يبتّ في كل شيء
     const approve = screen.getByText('اعتمد العرض').closest('button')!;
     expect(approve.hasAttribute('disabled')).toBe(true);
     expect(screen.getByText('أشّر على كل البنود أولاً.')).toBeTruthy();
-    // البنود السبعة — الضغط على صف كل بند (الlabel يحمل الحقل المخفي)
-    // النقرة الأولى على ورقة مفتوحة حديثًا يبتلعها متتبّع القيم في jsdom —
-    // تسخين ثم الأنقرات الحقيقية عبر element.click()
+    // DecisionCard الحقيقي: بنوده السبعة + سطر اتصال التحقق صفوف checkbox
+    // (زر role=checkbox) — النقرة الأولى على ورقة مفتوحة حديثًا يبتلعها
+    // متتبّع القيم في jsdom، فنسخّن أول بند ثم ننقر الكل.
     const { VERIFY_ITEMS } = await import('../../data/review');
-    const warm = screen.getByText(VERIFY_ITEMS[0]!).closest('label')?.querySelector('input') as HTMLInputElement;
-    warm.click();
+    fireEvent.click(screen.getByText(VERIFY_ITEMS[0]!).closest('button')!);
     await act(async () => { await new Promise((r) => setTimeout(r, 30)); });
     for (const item of VERIFY_ITEMS) {
-      const input = screen.getByText(item).closest('label')?.querySelector('input') as HTMLInputElement;
-      input.click();
+      fireEvent.click(screen.getByText(item).closest('button')!);
       await act(async () => { await new Promise((r) => setTimeout(r, 30)); });
     }
     // أعِد الاستعلام بعد كل إعادة رسم (عقدة React قد تُستبدل)
     const approve2 = screen.getByText('اعتمد العرض').closest('button')!;
     expect(approve2.hasAttribute('disabled')).toBe(true); // الاتصال لم يُؤشَّر بعد
-    (screen.getByRole('switch', { hidden: true }) as HTMLInputElement).click();
+    fireEvent.click(screen.getByText('أجريت اتصال التحقق').closest('button')!);
     await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
     const approve3 = screen.getByText('اعتمد العرض').closest('button')!;
     expect(approve3.hasAttribute('disabled')).toBe(false);

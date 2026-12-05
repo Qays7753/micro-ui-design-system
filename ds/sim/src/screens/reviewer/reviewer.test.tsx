@@ -49,11 +49,12 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     expect(screen.getByText('مقلوبة مجمدة — صينية 4 أشخاص')).toBeTruthy();
     expect(screen.getByText('كعك بالسمسم — كيس 1 كغ')).toBeTruthy();
     await press(screen.getByText('خبز صاج طازج — ربطة 10'));
-    // ورقة القرار: بنود التحقق السبعة + اتصال + اعتمد/ارفض
+    // ورقة القرار الحقيقية (DecisionCard): بنود التحقق + اتصال + اعتمد/ارفض
     expect(screen.getByText('أجريت اتصال التحقق')).toBeTruthy();
     expect(screen.getByText('اعتمد العرض')).toBeTruthy();
     expect(screen.getByText('ارفض العرض')).toBeTruthy();
-    expect(screen.getByText('مكان المكوّن الحقيقي')).toBeTruthy();
+    expect(document.querySelector('[data-ds-check="decision-card"]')).toBeTruthy();
+    expect(document.querySelector('[data-sim-later]')).toBeNull();
   });
 
   test('البلاغات: ع6 with its most-common reason — the row opens أبقِ/أوقف', async () => {
@@ -78,9 +79,10 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     expect(screen.getByText('بانتظار الاعتماد')).toBeTruthy();
     expect(screen.getByText(/منذ يومين/)).toBeTruthy();
     await press(screen.getByText('يزن القضاة'));
+    // DriverApprovalCard الحقيقية: بياناته ومرفقاته داخلها.
     expect(screen.getByText('الهاتف')).toBeTruthy();
     expect(screen.getByText('المركبة واللوحة')).toBeTruthy();
-    expect(document.querySelector('[data-sim-later="DriverApprovalCard"]')).toBeTruthy();
+    expect(document.querySelector('[data-ds-check="driver-approval-card"]')).toBeTruthy();
     expect(screen.getByText('اعتمد السائق')).toBeTruthy();
   });
 
