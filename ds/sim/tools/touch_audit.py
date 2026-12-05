@@ -590,9 +590,11 @@ def main():
             a.record("التوصيل", "زر Ask", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "Ask Micro")
             a.close_by_scrim("إغلاق")
             a.tap('.mds-segmented button:has-text("مهامي")', "جزء «مهامي»")
-            a.record("التوصيل", "جزء «مهامي»", f"الشاشة {a.body()} مع ت3", a.body() == "myJobs" and a.has("ت3"))
+            # الوحدة 1 — بطاقة DriverJobCard الحقيقية: عنوانها «إلى <المنطقة>»
+            # (بلا معرّف على البطاقة — السجل والإشعارات يحملان المعرف).
+            a.record("التوصيل", "جزء «مهامي»", f"الشاشة {a.body()} ببطاقة ت3 الحقيقية", a.body() == "myJobs" and a.has("إلى الزرقاء، حي معصوم") and a.has("اسحب: تمّ التسليم"))
             a.tap('.mds-segmented button:has-text("الطلبات")', "جزء «الطلبات»")
-            a.record("التوصيل", "جزء «الطلبات»", f"الشاشة {a.body()} مع ت4 وت1", a.body() == "driverOrders" and a.has("ت4") and a.has("ت1"))
+            a.record("التوصيل", "جزء «الطلبات»", f"الشاشة {a.body()} ببطاقتي ت4 وت1", a.body() == "driverOrders" and a.has("إلى إربد، شارع الجامعة") and a.has("إلى مرج الحمام"))
             a.shot("driver-orders")
 
         # ═══ المورد ═══════════════════════════════════════════════════════
