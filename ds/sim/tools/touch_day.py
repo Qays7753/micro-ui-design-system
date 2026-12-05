@@ -392,7 +392,7 @@ def owner_day(a: Day):
         a.note(f"الجرس: {s['label']}")
         a.close_sheet()
     # ← Ask
-    a.tap('.mds-context-bar [aria-label*="Ask"]', "زر Ask")
+    a.tap('.mds-context-bar [aria-label*="اسأل"]', "زر Ask")
     s = a.wait_sheet()
     if s:
         a.shot("ask")
@@ -457,7 +457,7 @@ def driver_day(a: Day):
     if s:
         a.shot("bell")
         a.close_sheet()
-    a.tap('.mds-context-bar [aria-label*="Ask"]', "زر Ask")
+    a.tap('.mds-context-bar [aria-label*="اسأل"]', "زر Ask")
     s = a.wait_sheet()
     if s:
         a.shot("ask")

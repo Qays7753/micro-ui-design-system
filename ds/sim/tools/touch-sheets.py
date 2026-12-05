@@ -46,10 +46,35 @@ def apply_webkit_env():
 
 
 SHEET_JS = """(() => {
-  const s = document.querySelector('.mds-sheet');
+  const sheets = document.querySelectorAll('.mds-sheet');
+  const s = sheets.length ? sheets[sheets.length - 1] : null;
   if (!s) return { open: false };
   return { open: true, label: s.getAttribute('aria-label'),
            closing: s.className.includes('mds-sheet--closing') };
+})()"""
+
+# The scrim point for the close tap: the topmost sheet's scrim has a
+# visible strip ABOVE its panel (bottom-half sheets: the whole top;
+# full 92% sheets: 0..67). elementFromPoint-verified so the tap lands
+# on the topmost sheet's own scrim, not on its panel or an overlay.
+SCRIM_POINT_JS = """(() => {
+  const sheets = [...document.querySelectorAll('.mds-sheet')];
+  const top = sheets.length ? sheets[sheets.length - 1] : null;
+  if (!top) return null;
+  const scrim = top.querySelector('.mds-sheet-scrim');
+  if (!scrim) return null;
+  const r = scrim.getBoundingClientRect();
+  const panel = top.querySelector('.mds-sheet-panel');
+  const pr = panel ? panel.getBoundingClientRect() : null;
+  const x = 195;
+  for (const y of [pr ? pr.top - 15 : 150, 30, 8, r.top + 8]) {
+    if (y < 5 || y > 840) continue;
+    const el = document.elementFromPoint(x, y);
+    if (el && el.closest('.mds-sheet') === top &&
+        (el === scrim || el.closest('.mds-sheet-scrim') === scrim))
+      return { x, y };
+  }
+  return { x, y: 8 };
 })()"""
 
 
@@ -102,7 +127,7 @@ def main():
         openers = [
             (".mds-context-bar .mds-project-switcher", "مبدّل المشروع"),
             ('.mds-context-bar [aria-label*="الإشعارات"]', "الجرس"),
-            ('.mds-context-bar [aria-label*="Ask"]', "زر Ask"),
+            ('.mds-context-bar [aria-label*="اسأل"]', "زر Ask"),
         ]
         for sel, label in openers:
             tap(sel, f"يفتح {label}")
@@ -112,9 +137,11 @@ def main():
             results.append(check(page, st400["open"] and st1000["open"] and not st1000["closing"],
                                  f"{label}: يفتح ويبقى مفتوحًا بعد 1s",
                                  json.dumps(st1000, ensure_ascii=False)))
-            # The user closes it: a real tap on the visible scrim (above
-            # the panel — the scrim's element center sits behind it).
-            page.touchscreen.tap(195, 150)
+            # The user closes it: a real tap on the visible scrim of the
+            # TOPMOST sheet (elementFromPoint-verified — full sheets have
+            # only a thin strip above their 92% panel).
+            pt = page.evaluate(SCRIM_POINT_JS)
+            page.touchscreen.tap(pt["x"], pt["y"])
             results.append(check(page, wait_closed(), f"{label}: يُغلق بلمسة الخلفية"))
             time.sleep(0.4)
 

@@ -386,40 +386,38 @@ export function NotificationsSheet({ onDismiss }: { onDismiss: () => void }) {
     }
     return n.object ? `${n.object}: ${phrase}` : phrase;
   };
+  // تركيبة صحيحة: مركز الإشعارات من المكتبة **هو بنفسه** مضيف ورقة
+  // (variant="full" ورقةه الخاصة) — كان ملفّ المحاكاة القديم يغلفه بورقة
+  // أخرى من يوم ما كان علامة «يُركَّب لاحقًا»، فأصبحت نقرة الجرس تفتح
+  // ورقتين متراكبتين بعد التركيب. لا مضيف داخل مضيف.
   return (
-    <Sheet label="الإشعارات" onDismiss={onDismiss}>
-      <SheetBody>
-        {/* NotificationCenter الحقيقية: العناصر بمجموعاتها وعلامة غير المقروء،
-            والضغط يقرأ ويفتح الكائن (§1.23). */}
-        <NotificationCenter
-          items={items.map((n, i) => ({
-            value: `${n.key}-${n.object}-${i}`,
-            label: objectLine(n),
-            time: n.time,
-            group: 'اليوم',
-            unread: !n.read,
-          }))}
-          state={items.length ? 'idle' : 'empty'}
-          onDismiss={onDismiss}
-          onPress={(item) => {
-            const n = items[Number(item.value.split('-').at(-1))] ?? items[0];
-            if (!n) return;
-            dispatch({ type: 'notification/read', key: n.key, object: n.object });
-            const target = n.object.startsWith('ت')
-              ? `object:${n.object}`
-              : n.object.startsWith('ع')
-                ? 'open-listing'
-                : null;
-            if (target === 'open-listing') {
-              dispatch({ type: 'ui/openSheet', id: null });
-              dispatch({ type: 'ui/openListing', id: n.object });
-            } else if (target) {
-              dispatch({ type: 'ui/openSheet', id: target });
-            }
-          }}
-        />
-      </SheetBody>
-    </Sheet>
+    <NotificationCenter
+      items={items.map((n, i) => ({
+        value: `${n.key}-${n.object}-${i}`,
+        label: objectLine(n),
+        time: n.time,
+        group: 'اليوم',
+        unread: !n.read,
+      }))}
+      state={items.length ? 'idle' : 'empty'}
+      onDismiss={onDismiss}
+      onPress={(item) => {
+        const n = items[Number(item.value.split('-').at(-1))] ?? items[0];
+        if (!n) return;
+        dispatch({ type: 'notification/read', key: n.key, object: n.object });
+        const target = n.object.startsWith('ت')
+          ? `object:${n.object}`
+          : n.object.startsWith('ع')
+            ? 'open-listing'
+            : null;
+        if (target === 'open-listing') {
+          dispatch({ type: 'ui/openSheet', id: null });
+          dispatch({ type: 'ui/openListing', id: n.object });
+        } else if (target) {
+          dispatch({ type: 'ui/openSheet', id: target });
+        }
+      }}
+    />
   );
 }
 
