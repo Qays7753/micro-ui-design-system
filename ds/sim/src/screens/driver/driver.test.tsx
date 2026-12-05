@@ -1,7 +1,9 @@
 /**
  * SA7ب — the driver's screens (§5.1 السائق): no TabBar, the SegmentedControl
- * «الطلبات» / «مهامي» switches the two parts, and every DriverJobCard place
- * carries the internal marker with the live job data.
+ * «الطلبات» / «مهامي» switches the two parts, and every job rides the REAL
+ * DriverJobCard (§4.8) — ت4 the card's own quote form (AmountField + its
+ * one primary), ت1 the awaiting-owner area, ت3 the EvidenceSlot +
+ * SlideToConfirm, and «السجل» the real Disclosure with the done rows.
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, test } from 'vitest';
@@ -34,28 +36,53 @@ async function enterDriver() {
 }
 
 describe('SA7ب — the driver screens (§5.1)', () => {
-  test('الطلبات: ت4 awaits HIS quote and ت1 awaits the owner decision', async () => {
+  test('الطلبات: ت4 awaits HIS quote and ت1 awaits the owner decision — real DriverJobCards', async () => {
     await enterDriver();
     expect(screen.getByText('التوصيل')).toBeTruthy();
     expect(screen.getByText('الطلبات')).toBeTruthy();
     expect(screen.getByText('مهامي')).toBeTruthy();
     // No TabBar for the driver (9.1: عنصران فقط).
     expect(screen.queryByRole('tablist')).toBeNull();
-    // ت4: awaiting his quote (the quote form rides the real card in part B).
-    expect(screen.getByText(/ت4 · صالون لمسة · إلى إربد، شارع الجامعة/)).toBeTruthy();
-    expect(screen.getByText(/بانتظار عرضك/)).toBeTruthy();
-    // ت1: his quote awaits the owner.
-    expect(screen.getByText(/ت1 · ورشة الياسمين · إلى مرج الحمام/)).toBeTruthy();
-    expect(screen.getByText(/عرضك 3 د بانتظار قرار المالك/)).toBeTruthy();
+    // ت4: the real card — the spec's title «إلى <المنطقة>", both
+    // LocationSlots, the ContactBar, and the card's own quote form (ر4.1)
+    // with its ONE primary.
+    expect(screen.getByText('إلى إربد، شارع الجامعة')).toBeTruthy();
+    // JobTrack: both cards carry the stages row (ق1: exactly one current).
+    expect(screen.getAllByText('بانتظار عرض السعر').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText('اتصل').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('سعرك')).toBeTruthy();
+    expect(screen.getByText('أرسل العرض')).toBeTruthy();
+    // ت1: his quote awaits the owner — the awaiting-owner area with the
+    // real StatusBadge, and the JobTrack at «عرض سعر وصل».
+    expect(screen.getByText('إلى مرج الحمام')).toBeTruthy();
+    expect(screen.getByText('عرضك 3 د بانتظار قرار المالك')).toBeTruthy();
+    expect(screen.getAllByText('بانتظار قرار المالك').length).toBeGreaterThanOrEqual(1);
+    // Both jobs are the real component (§4.8) — no marker anywhere.
+    expect(document.querySelectorAll('.mds-driver-job').length).toBe(2);
+    expect(document.querySelector('[data-sim-later]')).toBeNull();
   });
 
-  test('مهامي: ت3 in progress with the photo evidence + السجل (ت2)', async () => {
+  test('مهامي: ت3 in progress with the EvidenceSlot + slide, and السجل the real Disclosure (ت2)', async () => {
     await enterDriver();
     await press(screen.getByText('مهامي'));
-    expect(screen.getByText(/ت3 · ورشة الياسمين · إلى الزرقاء، حي معصوم/)).toBeTruthy();
-    expect(screen.getByText(/الإثبات المطلوب: صورة/)).toBeTruthy();
-    expect(document.querySelector('[data-sim-later="Disclosure"]')).toBeTruthy();
-    expect(screen.getByText(/«السجل»: ت2 تمّ/)).toBeTruthy();
+    // ت3: the real card with the EvidenceSlot (the photo proof) and the
+    // slide-to-confirm (disabled until the photo is captured).
+    expect(screen.getByText('إلى الزرقاء، حي معصوم')).toBeTruthy();
+    expect(screen.getByText('إثبات التسليم')).toBeTruthy();
+    expect(document.querySelector('.mds-evidence-slot')).toBeTruthy();
+    expect(document.querySelector('.mds-slide-confirm')).toBeTruthy();
+    // The slide stays disabled until the photo is captured (ر4.3) — the
+    // capture tile is a plain onClick button (not the pointer press path).
+    expect(document.querySelector('.mds-slide-confirm--disabled')).toBeTruthy();
+    fireEvent.click(screen.getByText('التقط صورة'));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 60));
+    });
+    expect(document.querySelector('.mds-slide-confirm--disabled')).toBeNull();
+    // «السجل» is the REAL Disclosure with the done row (ت2).
+    expect(document.querySelector('.mds-disclosure')).toBeTruthy();
+    expect(screen.getByText('السجل')).toBeTruthy();
+    expect(screen.getByText(/ت2 · إلى الزرقاء، حي معصوم · تمّ/)).toBeTruthy();
   });
 
   test('the driver ContextBar: the locked switcher (سائق، بلا سهم) and his unread bell', async () => {
@@ -74,6 +101,6 @@ describe('SA7ب — the driver screens (§5.1)', () => {
     await press(screen.getByText('مهامي'));
     // Back to الطلبات through the segment.
     await press(screen.getByText('الطلبات'));
-    expect(screen.getByText(/ت4 · صالون لمسة · إلى إربد، شارع الجامعة/)).toBeTruthy();
+    expect(screen.getByText('إلى إربد، شارع الجامعة')).toBeTruthy();
   });
 });

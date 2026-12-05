@@ -427,6 +427,19 @@ export function moneyText(fils: number): string {
   return `${sign}${int}.${String(frac).padStart(3, '0')}`;
 }
 
+/** صورة المحاكاة (SVG بيانات 4:3) — تملأ عناصر الإثبات والصور الحقيقية
+ *  (EvidenceSlot وPhotoUploader وGallery) بلا ملفات: المحاكاة بلا كاميرا
+ *  وبلا صور حقيقية، فالصورة نفسها بيانات محاكاة كبقية الأسماء والأرقام. */
+export function simPhotoDataUrl(): string {
+  const svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img">' +
+    '<rect width="400" height="300" fill="#2E3A46"/>' +
+    '<circle cx="200" cy="132" r="44" fill="#F4F6F8"/>' +
+    '<rect x="140" y="200" width="120" height="26" rx="13" fill="#F4F6F8"/>' +
+    '</svg>';
+  return `data:image/svg+xml;charset=utf-8,${svg}`;
+}
+
 /** ت18/ح23 — العرض الحي على بطاقة العرض الحقيقية: الغلاف يحمل الطور
  *  (data-sim-expiry) والشارة/الحالة داخله بحركة xs/exit.sm من motion.css
  *  — بلا عدّاد وبلا حساب دقائق في الرسم (القاعدة المقاسة في M9). الفحص

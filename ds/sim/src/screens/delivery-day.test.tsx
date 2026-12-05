@@ -94,7 +94,7 @@ describe('جولة المستخدم — التوصيل يعمل من أولها 
 
   test('السائق يعطي سعره على ت4 — «سعرك» + «أرسل العرض»', async () => {
     await enterRole('عمر الزعبي');
-    await clickEl(screen.getByText(/ت4 · صالون لمسة/));
+    // البطاقة الحقيقية تحمل نموذج العرض نفسه (ر4.1) — بلا ورقة.
     expect(screen.getByText('سعرك')).toBeTruthy();
     const save = screen.getByText('أرسل العرض').closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
@@ -104,29 +104,26 @@ describe('جولة المستخدم — التوصيل يعمل من أولها 
     expect(screen.getAllByText(/بانتظار قرار المالك/).length).toBeGreaterThanOrEqual(2);
   });
 
-  test('ر4.3: السائق يسلّم ت3 بصورة الإثبات — والزر معطّل حتى الصورة بسببه', async () => {
+  test('ر4.3: السائق يسلّم ت3 بصورة الإثبات — والسحب معطّل حتى الصورة بسببه', async () => {
     await enterRole('عمر الزعبي');
-    // مهامي
+    // مهامي — البطاقة الحقيقية: بطاقة الالتقاط + السحب (§4.8).
     await press(screen.getByText('مهامي'));
-    await clickEl(screen.getByText(/ت3 · ورشة الياسمين/));
-    const done = screen.getByText('تمّ التسليم').closest('button')!;
-    expect(done.hasAttribute('disabled')).toBe(true);
-    expect(screen.getByText('أضف صورة الإثبات أولاً.')).toBeTruthy();
-
-    // الـToggle مفتاح حقيقي (input role=switch) — نقرة حقيقية
-    fireEvent.click(screen.getByRole('switch'));
-    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
-    expect(done.hasAttribute('disabled')).toBe(false);
-    await press(done);
-    // الورقة أُغلقت وت3 صارت «تمّ» في «السجل» إلى جانب ت2
-    expect(document.querySelector('.mds-sheet')).toBeNull();
-    expect(screen.getByText(/ت3 تمّ/)).toBeTruthy();
+    const slide = document.querySelector('.mds-slide-confirm') as HTMLButtonElement;
+    expect(slide.disabled).toBe(true);
+    // بطاقة الالتقاط زر onClick عادي — نقرة حقيقية تلتقط صورة المحاكاة.
+    await clickEl(screen.getByText('التقط صورة'));
+    expect(slide.disabled).toBe(false);
+    // تفعيل السحب (المعيار 3): النقرة تفتح ورقة التأكيد — «أنجز الخطوة».
+    await clickEl(slide);
+    await press(screen.getByText('أنجز الخطوة'));
+    // ت3 صارت «تمّ» في «السجل» إلى جانب ت2
+    expect(screen.getByText(/ت3 · إلى الزرقاء، حي معصوم · تمّ/)).toBeTruthy();
   });
 
   test('ر4.4: التعذّر — سبب وإجراء ثم «بدّل إلى المالك» فالموافقة', async () => {
     await enterRole('عمر الزعبي');
     await press(screen.getByText('مهامي'));
-    await clickEl(screen.getByText(/ت3 · ورشة الياسمين/));
+    // ر4.4 — مخرج التعذّر زر نصي من التطبيق تحت البطاقة الجارية.
     await press(screen.getByText('لم أستطع التسليم'));
     const send = screen.getByText('أرسل للمالك').closest('button')!;
     expect(send.hasAttribute('disabled')).toBe(true);
