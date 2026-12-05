@@ -1,0 +1,7 @@
+$ git diff --check
+[exit 0 after 0.1s]
+
+--- stdout ---
+(empty)
+--- stderr ---
+(empty)

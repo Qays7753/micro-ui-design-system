@@ -1,0 +1,11 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-browsers.py
+[exit 0 after 0.1s]
+
+--- stdout ---
+PASS ds-browsers/browserslist | browserslist matches the plan floor: ['iOS >= 16.4', 'Chrome >= 116', 'ChromeAndroid >= 116', 'Samsung >= 23']
+PASS ds-browsers/vite-targets | esbuild/css targets derive from the package browserslist query
+PASS ds-browsers/css-syntax | 130 css files scanned; ['@scope', 'light-dark(', 'mask-image'] absent (per-decision support: ds lint stylelint)
+total: 3 ok, 0 failed
+
+--- stderr ---
+(empty)

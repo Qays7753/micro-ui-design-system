@@ -1,0 +1,11 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-lab-open.py
+[exit 0 after 37.5s]
+
+--- stdout ---
+PASS ds-lab-open/chromium | both views opened clean, every section painted
+PASS ds-lab-open/webkit | both views opened clean, every section painted
+total: 2 ok, 0 failed
+
+--- stderr ---
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+

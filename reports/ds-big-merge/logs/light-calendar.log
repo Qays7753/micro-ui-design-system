@@ -1,0 +1,172 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/light-calendar-check.py
+[exit 0 after 7.1s]
+
+--- stdout ---
+PASS 288px root/320px viewport/rtl: month-grid layout with compact=true
+PASS 288px/rtl: complete October grid with muted adjacent-month days
+PASS 288px/rtl: selected date initially October 31 in the grid
+PASS 288px/rtl: day targets meet the documented compact (h>=48, w>=24) contract
+PASS 288px/rtl: component and document have no horizontal overflow
+PASS 288px/rtl: command controls keep 48px targets (segments 40px inside the 48px track)
+PASS 288px root/320px viewport/ltr: month-grid layout with compact=true
+PASS 288px/ltr: complete October grid with muted adjacent-month days
+PASS 288px/ltr: selected date initially October 31 in the grid
+PASS 288px/ltr: day targets meet the documented compact (h>=48, w>=24) contract
+PASS 288px/ltr: component and document have no horizontal overflow
+PASS 288px/ltr: command controls keep 48px targets (segments 40px inside the 48px track)
+PASS 328px root/360px viewport/rtl: month-grid layout with compact=true
+PASS 328px/rtl: complete October grid with muted adjacent-month days
+PASS 328px/rtl: selected date initially October 31 in the grid
+PASS 328px/rtl: day targets meet the documented compact (h>=48, w>=24) contract
+PASS 328px/rtl: component and document have no horizontal overflow
+PASS 328px/rtl: command controls keep 48px targets (segments 40px inside the 48px track)
+PASS 328px root/360px viewport/ltr: month-grid layout with compact=true
+PASS 328px/ltr: complete October grid with muted adjacent-month days
+PASS 328px/ltr: selected date initially October 31 in the grid
+PASS 328px/ltr: day targets meet the documented compact (h>=48, w>=24) contract
+PASS 328px/ltr: component and document have no horizontal overflow
+PASS 328px/ltr: command controls keep 48px targets (segments 40px inside the 48px track)
+PASS 358px root/390px viewport/rtl: month-grid layout with compact=true
+PASS 358px/rtl: complete October grid with muted adjacent-month days
+PASS 358px/rtl: selected date initially October 31 in the grid
+PASS 358px/rtl: day targets meet the documented compact (h>=48, w>=24) contract
+PASS 358px/rtl: component and document have no horizontal overflow
+PASS 358px/rtl: command controls keep 48px targets (segments 40px inside the 48px track)
+PASS 358px root/390px viewport/ltr: month-grid layout with compact=true
+PASS 358px/ltr: complete October grid with muted adjacent-month days
+PASS 358px/ltr: selected date initially October 31 in the grid
+PASS 358px/ltr: day targets meet the documented compact (h>=48, w>=24) contract
+PASS 358px/ltr: component and document have no horizontal overflow
+PASS 358px/ltr: command controls keep 48px targets (segments 40px inside the 48px track)
+PASS 398px root/430px viewport/rtl: month-grid layout with compact=false
+PASS 398px/rtl: complete October grid with muted adjacent-month days
+PASS 398px/rtl: selected date initially October 31 in the grid
+PASS 398px/rtl: day targets meet the documented wide (48x48) contract
+PASS 398px/rtl: component and document have no horizontal overflow
+PASS 398px/rtl: command controls keep 48px targets (segments 40px inside the 48px track)
+PASS 398px root/430px viewport/ltr: month-grid layout with compact=false
+PASS 398px/ltr: complete October grid with muted adjacent-month days
+PASS 398px/ltr: selected date initially October 31 in the grid
+PASS 398px/ltr: day targets meet the documented wide (48x48) contract
+PASS 398px/ltr: component and document have no horizontal overflow
+PASS 398px/ltr: command controls keep 48px targets (segments 40px inside the 48px track)
+PASS 2026-10-25 anatomy: no counter chip inside month cells (dots-only system)
+PASS day with three status types renders exactly three semantic dots
+PASS dots sit directly below their own day number (fixed tight gap)
+PASS indicator-to-next-row distance exceeds the own-number gap (fixed anatomy separation)
+PASS unified view segment renders day/week/month as tabs with month selected
+PASS adjacent-month day is muted: disabled number color and 0.4 dot opacity
+PASS day segment composes view=calendar with cal-view=day
+PASS week segment composes view=calendar with cal-view=week (real week state)
+PASS week bar carries the selected week's numeric range (Oct 31 week is Sunday-first 25–31/10/2026)
+PASS week grid holds the selected day and the events region below
+PASS next-week selects +7 days and emits day-select once (week follows selection)
+PASS prev-week returns to the Oct 31 week with another announced selection
+PASS clicking the week row's Sunday (logical first day) selects it with a numeric title
+PASS month segment returns to the full month grid of the selected month
+PASS muted leading September day is present and selectable in October view
+PASS clicking the muted out-month day selects it and follows it into its month
+PASS month header = numeric month / year (10 / 2026; month 18px/600 primary, year 18px/400 secondary, picker chevron)
+PASS today = 1px divider-strong chip ring + semibold number (chip-level marks)
+PASS selected day = brand-tint chip with brand-ink number; the cell itself never fills
+PASS selected + today = selected style plus weight 600 with no ring
+PASS picker opens as a real local dialog and receives focus
+PASS year step changes picker year without changing selection
+PASS month choice updates displayed month only and returns focus to title
+PASS browsing January 2027 without a selected day shows the honest browsing panel
+PASS Escape closes local picker and restores focus
+PASS picker Back action closes and restores focus
+PASS 2027-02: Gregorian month contains 28 days
+PASS 2028-02: Gregorian month contains 29 days
+PASS 2027-04: Gregorian month contains 30 days
+PASS 2027-03: Gregorian month contains 31 days
+PASS December-to-January month arrow changes displayed month without selecting
+PASS compact initial state: October grid complete, selected day events region shown
+PASS prev-month from October: heading, grid and events region describe September coherently
+PASS add request in a browsed month without selection emits date:null honestly
+PASS next-month returns to October and restores the selected day events region
+PASS selecting a day in the displayed month updates selection and emits once
+PASS date selection after browsing another month selects, emits, and leaves browsing state
+PASS add request with a selected day emits that day
+PASS compact grid RTL ArrowLeft moves focus without selecting
+PASS compact grid focus crossing the month boundary updates month and focus only
+PASS compact grid Enter selects the focused day and emits once
+PASS live resize to wide flips compact flag and keeps the focused date element
+PASS live resize back to compact keeps focus and selection without re-render
+PASS compact picker reaches December 2026 with 31 days and honest browsing panel
+PASS compact December-to-January arrow crosses the year boundary coherently
+PASS loading state remains outside calendar and is announced
+PASS error and consumer retry callback are available
+PASS empty list keeps truthful empty state and add action
+PASS one and many order data are preserved in counts, rows, and summarized statuses
+PASS one-order day count and status remain visible
+PASS RTL grid ArrowLeft moves focus one day without selecting
+PASS grid Enter selects once and emits the existing day-select event
+PASS LTR grid ArrowLeft moves focus to previous day
+PASS month view: events region below the grid with title, count, add and rows
+PASS order card is an accordion trigger: aria-expanded/aria-controls to a unique in-row region; actions hidden before opening
+PASS order card keeps the refinement anatomy on the row surface (76px+, 1fr/20px, radius-lg, 1px border, no shadow, 20px chevron)
+PASS tapping the whole order card expands it in place and emits order-open once
+PASS expanded region shows the numeric details (title/date/time/status) with in-row edit/delete at 48px targets
+PASS clicking edit/delete inside the expanded row emits their events without collapsing the row
+PASS tapping the expanded trigger collapses it honestly
+PASS no floating add control and no bottom-sheet layer exist in this flow
+PASS today's events region uses the اليوم wording (Events today equivalent)
+PASS empty selected day keeps an honest empty state with the add action in region
+PASS week view derives its row from the selected date (Oct 22 week, Sunday-first)
+PASS week RTL ArrowLeft steps the selection one day and emits once
+PASS week ArrowDown steps the selection one week (+7) and emits once
+PASS week ArrowUp steps the selection one week back (-7) and emits once
+PASS week Home selects the first (Sunday) day of the shown week
+PASS week End selects the last (Saturday) day of the shown week
+PASS today button in week view jumps to today's week with an announced selection
+PASS day view keeps the day bar with prev/next and hides اليوم when selected is today
+PASS next-day in day view announces the new selected day and reveals اليوم
+PASS LTR week view renders the selected week with the events region
+PASS LTR week ArrowLeft steps the selection to the previous day
+PASS events region add button emits add-request with the selected day
+PASS week view has no horizontal overflow at wide root
+PASS loading keeps the view selector usable above the status box
+PASS error keeps the view selector usable and retry reachable
+PASS picker opens with aria-expanded and dialog role
+PASS focus leaving the component closes the picker honestly with updated aria-expanded
+PASS destroy removes all contract attributes and content
+PASS example title names the actual compact month presentation
+PASS example title follows explicit day mode
+PASS example title follows explicit week mode
+PASS example week demo initializes in the week presentation
+PASS example day demo initializes in the day presentation
+PASS example title follows explicit list mode
+PASS rtl: Sunday-first weekday header in both directions (أحد..سبت logical order)
+PASS rtl: weekday header columns align exactly with grid date columns
+PASS rtl: calendar card surface with a single restrained border (radius-lg, no shadow)
+PASS rtl: owner B: day grid has 1px/60% dividers; header and legend stay borderless
+PASS rtl: month header is numeric month / year (10 / 2026)
+PASS rtl: day-cell accessible name is the full numeric date + count
+PASS rtl: no Arabic or English month names anywhere (visible or accessible)
+PASS ltr: Sunday-first weekday header in both directions (أحد..سبت logical order)
+PASS ltr: weekday header columns align exactly with grid date columns
+PASS ltr: calendar card surface with a single restrained border (radius-lg, no shadow)
+PASS ltr: owner B: day grid has 1px/60% dividers; header and legend stay borderless
+PASS ltr: month header is numeric month / year (10 / 2026)
+PASS ltr: day-cell accessible name is the full numeric date + count
+PASS ltr: no Arabic or English month names anywhere (visible or accessible)
+PASS mode toggle renders beside the viewseg with truthful label and aria-pressed=false in calendar mode
+PASS mode toggle switches to the real list surface (viewseg/calbar gone, grouped sections, same orders)
+PASS list mode rows are the same accordion triggers (expansion works)
+PASS switching expansion to another order closes the first (single-open, order-open per open)
+PASS keyboard Enter on the trigger collapses exactly like pointer activation
+PASS mode toggle returns to calendar mode preserving the selection and the segmented control
+PASS empty list keeps the honest empty state with the mode toggle still reachable
+PASS 2 orders: expansion stays inline inside the clicked row (no detached global box, single-open)
+PASS 2 orders: no horizontal overflow with one row expanded
+PASS 20 orders: expansion stays inline inside the clicked row (no detached global box, single-open)
+PASS 20 orders: no horizontal overflow with one row expanded
+PASS 100 orders: expansion stays inline inside the clicked row (no detached global box, single-open)
+PASS 100 orders: no horizontal overflow with one row expanded
+PASS long Arabic title ellipsizes on the face (time/chevron intact) and shows in full inside the panel
+PASS no browser, console, or resource errors
+164 PASS / 0 FAIL — report /tmp/micro-light-calendar-check.json
+
+--- stderr ---
+(empty)

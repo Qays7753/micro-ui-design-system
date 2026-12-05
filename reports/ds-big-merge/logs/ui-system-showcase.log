@@ -1,0 +1,8 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ui-system-showcase-check.py
+[exit 0 after 74.0s]
+
+--- stdout ---
+VERIFICATION: 126 PASS / 0 FAIL -> /tmp/micro-showcase-check-c95h6vkk/verification.txt
+
+--- stderr ---
+(empty)

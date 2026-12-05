@@ -3,11 +3,20 @@
  * no raw hex/px/ms in this file (ds-raw-values).
  */
 
+/* A grid row (two columns: the text grows, the amount fits) — the ds-dup
+   discipline: OrderRow owns the twin flex row. The amount's 50% cap lives
+   in the TRACK as fit-content(): a percentage max-inline-size on the
+   grid ITEM of an auto track is cyclic (the track sizes the item that
+   sizes the track), and Chromium resolves it to garbage — the amount cell
+   measured 9px/14px while the Money inside painted 42px/52px (the «LedgerRow
+   amount overflow» the second agent recorded for agent 1 in their finance
+   compose page), while WebKit tolerated the cycle at 41px/50px.
+   fit-content(calc(50% - gap)) hugs the amount's content and never exceeds
+   half the row, identically on both engines (post-fix probe: chromium
+   42px/52px = webkit 41px/50px, zero cell overflow, text column intact). */
 .mds-ledger-row {
-  /* A grid row (two columns: the text grows, the amount fits) — the
-     ds-dup discipline: OrderRow owns the twin flex row. */
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) fit-content(calc(50% - var(--mds-layout-row-gap)));
   align-items: center;
   gap: var(--mds-layout-row-gap);
   min-block-size: var(--mds-size-row-with-mark);
@@ -58,8 +67,8 @@
   display: inline;
 }
 
-/* The amount at the END: at most 50% of the width (320). */
-.mds-ledger-row-amount {
-  flex: none;
-  max-inline-size: calc(50% - var(--mds-layout-row-gap));
-}
+/* The amount at the END: its cap is the track's fit-content() above —
+   the old max-inline-size on this item was the cyclic percentage that
+   broke Chromium's track sizing (see the row rule's comment). The item
+   itself carries no sizing rule: auto-placement in column 2 and the
+   track's fit-content() own its geometry. */

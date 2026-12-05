@@ -1,0 +1,43 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/light-release-check.py --review-scope --out /tmp/ds-big-merge-out/release
+[exit 0 after 4.0s]
+
+--- stdout ---
+PASS 360-rtl-ar-type1-dpr1: pinned Light rendering, real source view and fixture language
+PASS 360-rtl-ar-type1-dpr1: visible real components with clean Overview and no horizontal page overflow
+PASS calendar-328-rtl-ar-type1-dpr1: root width, adaptive layout, selected/displayed dates and actual host text
+PASS calendar-328-rtl-ar-type1-dpr1: no page/root horizontal overflow and all targets meet the documented geometry contract
+PASS calendar-328-rtl-ar-type1-dpr1: host-provided empty state is exposed without stale rows
+PASS calendar-328-rtl-ar-type1-dpr1: single long Arabic/English host order remains intact and selected
+PASS calendar-328-rtl-ar-type1-dpr1: multiple orders preserve all five source rows and truthful day count
+PASS calendar-328-rtl-ar-type1-dpr1: real loading/error/retry states remain accessible
+PASS calendar-328-rtl-ar-type1-dpr1: month/year picker opens with real focus, 48px month targets and no overflow
+PASS calendar-328-rtl-ar-type1-dpr1: picker changes displayed month only, preserves the selected date, and the day panel stays honest
+PASS calendar-328-rtl-ar-type1-dpr1: Escape closes the picker and restores trigger focus
+PASS rebuilt standalone starts on the clean mobile app preview with real embedded components
+PASS direct State Lab route keeps its tools and selects the active navigation link
+PASS State Lab control changes persist as actual direction, width, fixture, filter and diagnostics
+PASS State Lab segmented controls retain the contracted expanded 48px touch hitbox
+PASS deep link #state-lab exposes State Lab and brings its real target into view
+PASS deep link #brand-proof exposes State Lab and brings its real target into view
+PASS deep link #sc-fields exposes State Lab and brings its real target into view
+PASS deep link #sc-ocal exposes State Lab and brings its real target into view
+PASS field fixture starts normal with one host-associated message node
+PASS field error is visible once, invalid, described and preserves the value
+PASS field success replaces error in the same single visible node and clears invalid
+PASS field clear removes state/message without clearing the user value
+PASS field input returns to normal while retaining the newly typed value
+PASS FIELD-001: actual focused error input retains a visible non-stacked focus boundary
+PASS FIELD-002: repeated error uses one referenced message, never duplicates
+PASS FIELD-003: exactly three applicable step/reveal targets are at least 48px with 24px icons
+PASS FIELD-003 focus boundary and icon target #sc-field-qty [data-step='up']
+PASS FIELD-003 focus boundary and icon target #sc-field-qty [data-step='down']
+PASS FIELD-003 focus boundary and icon target #sc-gateway-root [data-access-reveal]
+PASS logo v2 SHA-256 file set and contents match the identity baseline
+PASS Light-only stylesheet wraps existing legacy token definitions in a nonmatching gate unchanged
+PASS brand accent remains official and distinct semantically from the data channel
+PASS original Petrol token is unchanged from the identity baseline
+PASS no browser script, console, or network errors
+35 PASS / 0 FAIL; 1 matrix cases; output /tmp/ds-big-merge-out/release
+
+--- stderr ---
+(empty)

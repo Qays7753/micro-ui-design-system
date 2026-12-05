@@ -1,0 +1,11 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-bidi.py
+[exit 0 after 3.9s]
+
+--- stdout ---
+PASS ds-bidi/numeric-order/chromium | 5 marked elements, 14 numeric runs: visual order == logical, sign before first digit, fils after the whole
+PASS ds-bidi/numeric-order/webkit | 5 marked elements, 14 numeric runs: visual order == logical, sign before first digit, fils after the whole
+total: 2 ok, 0 failed
+
+--- stderr ---
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+

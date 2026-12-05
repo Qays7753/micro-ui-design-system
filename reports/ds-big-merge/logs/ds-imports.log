@@ -1,0 +1,12 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-imports.py
+[exit 0 after 0.5s]
+
+--- stdout ---
+PASS ds-imports/legacy | zero imports from components/ shared/ previews/
+PASS ds-imports/self-contained | every relative import stays inside ds/
+PASS ds-imports/react-dom | no react-dom in component files
+PASS ds-imports/deep | icons and fonts via their indexes, components via folder indexes
+total: 4 ok, 0 failed
+
+--- stderr ---
+(empty)
