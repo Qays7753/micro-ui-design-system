@@ -17,6 +17,12 @@ export interface EntityMarkProps extends HTMLAttributes<HTMLSpanElement> {
   size?: Size;
   /** The name; the mark renders its first letter in its isolated form (23.5). */
   value?: string;
+  /** Spec 3.1 §2.3.4 (unit أ4): the photo URL — the mark becomes the
+   *  photo itself: a CENTER crop filling the whole square with the inner
+   *  hairline `entity-image-edge` edge (23.5). While it loads the mark
+   *  keeps `entity-bg`; if the load FAILS (or no src at all) the letter
+   *  rides exactly as before. Radii and sizes are the same ones. */
+  src?: string;
   /** Optional verification badge: done → approved ✓, waiting → pending clock (23.24(4)). */
   /** Where the mark rides: `surface` (default, entity-bg) or `canvas`
    *  (entity-bg-canvas — the ContextBar switcher, 1.7 §3.1). */

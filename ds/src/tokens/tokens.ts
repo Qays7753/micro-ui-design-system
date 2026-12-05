@@ -410,6 +410,7 @@ export const tokens = {
     ],
     "surface-min-width": 320,
     "profile-photo-max": 320,
+    "driver-photo-tile": 160,
     "row-min-width": 288,
     "row-trailing-max-ratio": 0.5,
     "tile-min-width": 158,

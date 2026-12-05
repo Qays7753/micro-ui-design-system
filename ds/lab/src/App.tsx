@@ -24,6 +24,13 @@ import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityTogg
 import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
+/* أ4 — inline data-URI SVG portraits for the EntityMark src and the driver
+   photo specimens (offline-loadable on both engines; see the driverPhotos
+   note below). */
+const ENTITY_PHOTO_SM = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 fill=%27%23c96f4a%27/%3E%3Ccircle cx=%2748%27 cy=%2736%27 r=%2714%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 96h96V63c-16-8-32-8-48-4s-32-6-48-4z%27 fill=%27%238a5a42%27/%3E%3C/svg%3E';
+const ENTITY_PHOTO_MD = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 fill=%27%234a8a7a%27/%3E%3Ccircle cx=%2748%27 cy=%2736%27 r=%2714%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 96h96V63c-16-8-32-8-48-4s-32-6-48-4z%27 fill=%27%232f5a4e%27/%3E%3C/svg%3E';
+const ENTITY_PHOTO_LG = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 fill=%27%235a6a9e%27/%3E%3Ccircle cx=%2748%27 cy=%2736%27 r=%2714%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 96h96V63c-16-8-32-8-48-4s-32-6-48-4z%27 fill=%27%2339466b%27/%3E%3C/svg%3E';
+const DRIVER_PHOTO = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 320 400%27%3E%3Crect width=%27320%27 height=%27400%27 fill=%27%237a9e9f%27/%3E%3Ccircle cx=%27160%27 cy=%27152%27 r=%2760%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 400h320V264c-54-32-106-32-160-16s-106-24-160-16z%27 fill=%27%234a6a6b%27/%3E%3C/svg%3E';
 /* Domains wing (plan B): one import, rendered as one block after the
    batch-1 sections (the sections join SECTIONS through domainSections). */
 import { domainSections } from './domains';
@@ -460,6 +467,15 @@ export function App() {
     { value: 'p2', url: 'https://picsum.photos/seed/micro-2/300/300' },
     { value: 'p3', url: 'https://picsum.photos/seed/micro-3/300/300' },
     { value: 'p4', url: 'https://picsum.photos/seed/micro-4/300/300', state: 'uploading' },
+  ]);
+  // أ4 — the driver's single photo (spec 3.1 §2.3.5): the resting specimen
+  // rides the 4:5 portrait photo; the empty add tile + the two buttons demo
+  // through the second specimen below (the change button opens the picker).
+  // Inline data-URI SVG portraits everywhere in أ4's lab specimens: they load
+  // offline on BOTH engines (the lab's picsum photos ride the network and
+  // WebKit's external fetch stalls in sandboxed runs).
+  const [driverPhotos, setDriverPhotos] = useState<readonly PhotoItem[]>([
+    { value: 'driver-photo', url: DRIVER_PHOTO },
   ]);
   // 4.19 — VoiceInput: the garden rests with the mic ALONE (value
   // undefined): a resting review area would unmount when the scan's mic
@@ -1384,6 +1400,33 @@ export function App() {
             <span className="lab-entity">
               <EntityMark size="md" value={drivers[1]} tone="waiting" />
               <span className="lab-name">{drivers[1]}</span>
+            </span>
+          </div>
+          <div className="lab-row" data-ds-check="entity-mark-image">
+            <span className="lab-label">{t('state.withImage')}</span>
+            {/* أ4 (spec 3.1 §2.3.4): the photo mark — a center crop with the
+                inner entity-image-edge edge at every size; a broken URL falls
+                back to the letter exactly as the spec orders (the second
+                specimen's src 404s by design). */}
+            <span className="lab-entity">
+              <EntityMark size="sm" src={ENTITY_PHOTO_SM} data-ds-check="entity-image-sm" />
+              <span className="lab-name">{drivers[0]}</span>
+            </span>
+            <span className="lab-entity">
+              <EntityMark size="md" src={ENTITY_PHOTO_MD} data-ds-check="entity-image-md" />
+              <span className="lab-name">{drivers[1]}</span>
+            </span>
+            <span className="lab-entity">
+              <EntityMark size="lg" src={ENTITY_PHOTO_LG} data-ds-check="entity-image-lg" />
+              <span className="lab-name">{drivers[1]}</span>
+            </span>
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('state.imageFallback')}</span>
+            {/* the failed-load letter: the src 404s, the letter rides back */}
+            <span className="lab-entity">
+              <EntityMark size="md" src="/no-such-photo.jpg" value={drivers[0]} data-ds-check="entity-image-fallback" />
+              <span className="lab-name">{drivers[0]}</span>
             </span>
           </div>
         </section>
@@ -3039,6 +3082,34 @@ export function App() {
               label={t('lab.h.photoUploader')}
               items={photos}
               onChange={setPhotos}
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="photo-single">
+            <span className="lab-label">{t('state.single')}</span>
+            {/* أ4 (spec 3.1 §2.3.5): the driver's single photo — the 4:5 tile
+                160 wide. The empty specimen carries the add tile with the two
+                buttons under it («صوّر الآن» with capture=user, «اختر من
+                الهاتف»); the resting specimen carries the photo with the one
+                «غيّر الصورة». The uploading/failed/rejection states ride the
+                tests (the 4.11 lesson: a resting retry/ pulse unmounts the
+                demo when the scan presses it). */}
+            <PhotoUploader
+              label={t('photo.srSingle')}
+              items={driverPhotos}
+              onChange={setDriverPhotos}
+              single
+              data-ds-check="photo-single-photo"
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.empty')}</span>
+            {/* the empty single tile: the add tile + the two buttons */}
+            <PhotoUploader
+              label={t('photo.srSingle')}
+              items={[]}
+              onChange={() => undefined}
+              single
+              data-ds-check="photo-single-empty"
             />
           </div>
         </section>

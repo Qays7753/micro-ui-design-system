@@ -25,6 +25,17 @@ export interface PhotoUploaderProps extends Omit<HTMLAttributes<HTMLDivElement>,
     items: readonly PhotoItem[];
     /** The most photos (ADDENDUM §2.3: 6 — the add tile hides at max). */
     max?: number;
+    /** Spec 3.1 §2.3.5 (unit أ4): the DRIVER's single photo. ONE 4:5 tile
+     *  160 wide (size.driver-photo-tile) in the add tile's own shape
+     *  (surface-well, radius.md, camera 24, «أضف صورة»); under it 12: two
+     *  secondary sm buttons — «صوّر الآن» (the FRONT camera, capture=user)
+     *  and «اختر من الهاتف». After the upload ONE button «غيّر الصورة»
+     *  replaces them. Upload pulses, failure shows the draft border + the
+     *  centered retry, rejections show under the tile — all exactly the
+     *  grid's own rules. The DriverCard-preview composition that follows a
+     *  successful upload (the photo + the name) belongs to the app's screen,
+     *  not the library. */
+    single?: boolean;
     /** Reports the changed list: adds, deletes, reorders (menu or drag),
      *  the cover change, and retries. */
     onChange?: (items: readonly PhotoItem[]) => void;

@@ -353,6 +353,7 @@ export declare const tokens: {
         readonly "lab-viewport": readonly [360, 780];
         readonly "surface-min-width": 320;
         readonly "profile-photo-max": 320;
+        readonly "driver-photo-tile": 160;
         readonly "row-min-width": 288;
         readonly "row-trailing-max-ratio": 0.5;
         readonly "tile-min-width": 158;
