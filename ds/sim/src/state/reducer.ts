@@ -569,7 +569,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
       return { ...state, lastInviteDay: action.day, ui: { ...state.ui, inviteArmed: false } };
 
     // ── ح26 «وصل هنا» — المعلّق يُفعّل عند onClosed ويُطفأ عند onLandedEnd ──
+    // 2026-12-05 (الدمج الأخير): أوراق الحفظ صارت تفعّل المعلّق من خاصية
+    // onClosed للمكوّن (bfb3b71a) بلا شرط، والمؤقت الاحتياطي في LandedWatcher
+    // قد يليها — فالحارس هنا: لا معلّق فلا تفعيل (ولا إطفاء إضاءة جارية
+    // بإغلاق ورقة بلا حفظ).
     case 'ui/land/activate':
+      if (state.ui.landPending === null) return state;
       return { ...state, ui: { ...state.ui, land: state.ui.landPending, landPending: null } };
     case 'ui/land/end':
       return { ...state, ui: { ...state.ui, land: null } };

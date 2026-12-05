@@ -40,7 +40,6 @@ import { MICRO_SYMBOL_SIZE } from '../tokens';
 import { SymbolArrival, type ArrivalKind } from '../arrival';
 import { AskButton } from '../askButton';
 import { SaveButton } from '../saveButton';
-import { SHEET_CLOSED_EVENT } from '../sheetMotionBridge';
 import { useSkeletonGate } from '../skeletonGate';
 import { setSimulatedReduced } from '../reducedSim';
 import { fakeViewportSource, useKeyboardOffset } from '../useKeyboardOffset';
@@ -720,12 +719,6 @@ export function MotionLab() {
   const [saveShown, setSaveShown] = useState('لم بعد');
   const [saveDelay, setSaveDelay] = useState<'0' | '600'>('0');
 
-  // ح06 — الإشارة الحقيقية: الجسر يطلق الحدث لحظة transitionend للوحة.
-  useEffect(() => {
-    const onClosed = () => setClosedFired(true);
-    document.addEventListener(SHEET_CLOSED_EVENT, onClosed);
-    return () => document.removeEventListener(SHEET_CLOSED_EVENT, onClosed);
-  }, []);
 
   const runDemoSheet = () => {
     // نافذة القياس: مدة حركة الدخول (ح05: lg 360) + هامش.
@@ -734,8 +727,9 @@ export function MotionLab() {
     setDemoOpen(true);
   };
 
-  // ح06 — شغّل: يفتح الورقة ثم يغلقها بعد اكتمال دخولها، فيُقاس الخروج
-  // (exit.lg 250) ويظهر badge onClosed لحظة transitionend الحقيقية.
+  // ح06 — شغّل: يفتح الورقة ثم يفكّها بعد اكتمال دخولها للجولة التالية؛
+  // الخروج المقيس (exit.lg 250) هو إغلاق المكتبة نفسه (الستار/زر
+  // الإغلاق/Escape) وbadge onClosed يقرأ خاصية المكتبة الحقيقية.
   const runCloseDemo = () => {
     if (demoOpen) {
       setClosedFired(false);
@@ -1194,7 +1188,14 @@ export function MotionLab() {
       </div>
 
       {demoOpen ? (
-        <Sheet label="ورقة التجربة" onDismiss={() => setDemoOpen(false)}>
+        <Sheet
+          label="ورقة التجربة"
+          onDismiss={() => setDemoOpen(false)}
+          // ح06 — الإشارة الحقيقية صارت من المكوّن نفسه (bfb3b71a):
+          // onClosed يُطلق عند اكتمال الخروج في كل مسارات الإغلاق،
+          // وbadge المختبر يقرأه مباشرة (لا جسر ولا transitionend).
+          onClosed={() => setClosedFired(true)}
+        >
           <p>ورقة حقيقية من المكتبة بحركة M4: الدخول lg 360 ميكرو، والإغلاق exit.lg 250، وonClosed بعد الحركة.</p>
           <p>اسحبها من المقبض أو رأسها لأسفل وأفلت بسرعة فترى قاعدة الإفلات تكمل بسرعة إصبعك.</p>
           <p>العدّاد فوق يسجّل إطارات الحركة الجارية.</p>

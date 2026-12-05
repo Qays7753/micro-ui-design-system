@@ -6,11 +6,13 @@
  * 1. ح05 التركيز بعد الحركة: `animationend` لدخول اللوحة (ds-sheet-in أو
  *    النسخة المخفّضة ds-sheet-in-reduced) → التركيز على عنوان الورقة —
  *    قبول ح05 ق2: بعد انتهاء الحركة لا قبلها.
- * 2. ح06 إشارة onClosed: `transitionend` على تحويل لوحة قُرر إغلاقها
- *    (.mds-sheet--closing) → حدث `sim-sheet-closed` على المستند — الإشارة
- *    الحقيقية لترتيب §3.4 (إغلاق الورقة، ثم «وصل هنا» وتبدّل الأرقام، ثم
- *    Toast). المكتبة تستدعي onDismiss في اللحظة نفسها؛ الحدث لطبقة الحركة
- *    وللمستهلكين الذين لا يملكون الخاصية (useOpenedMark مثلًا).
+ * 2. ح06 إشارة onClosed — **انتقلت إلى المكتبة** (bfb3b71a: خاصية
+ *    onClosed على Sheet نفسها بضمان «لا ورقة يتيمة» داخليًا: settle على
+ *    أي خاصية + مؤقت احتياطي داخل المكوّن): مستهلكو §3.4 يقرأون
+ *    الخاصية على ورقتهم بدل إعادة اختراع مستمعي transitionend — فحُذف
+ *    حدث `sim-sheet-closed` وما كان يسمعه (LandedWatcher وuseOpenedMark
+ *    والمختبر) صار يقرأ إشارة المكتبة أو رمز الخروج الموثّق (سجل النقل
+ *    في REPORT-MOTION).
  * 3. ح07 قاعدة الإفلات §3.5-3: تتبّع السحب على المستند (capture فلا يعيق
  *    المكوّن)، وعند الإفلات تُحسب المدة بقاعدة `releaseDuration` (4.55 ×
  *    المتبقي ÷ السرعة، محصورة 160–420، وتحت الأرضية الأساسية × النسبة
@@ -19,16 +21,12 @@
  *    للإغلاق والرجوع معًا. الـinline يُنظَّف عند transitionend حتى لا
  *    يعلق على مسار إغلاق لاحق بلا سحب.
  *
- * عند النقل إلى ds/src: (1) يصير تركيز Sheet بعد الدخول، و(2) خاصية
- * `onClosed` من §2.2، و(3) يدخل Sheet.tsx نفسه — ويُحذف هذا الجسر كله
- * من المحاكاة (سجل النقل).
+ * الباقي هنا (ح05 وح07) بلا مقابل في المكتبة بعد — عند نقلها يُحذف هذا
+ * الجسر كله من المحاكاة (سجل النقل).
  */
 
 import { currentTranslateY, releaseDuration } from './motionMath';
 import { MOTION } from './tokens';
-
-/** الحدث الذي يُطلق على المستند لحظة انتهاء حركة إغلاق ورقة (ح06 onClosed). */
-export const SHEET_CLOSED_EVENT = 'sim-sheet-closed';
 
 /** أسماء حركات الدخول التي تعدها motion.css (الملفقة والمخفّضة). */
 const ENTRY_ANIMATIONS = new Set(['ds-sheet-in', 'ds-sheet-in-reduced']);
@@ -61,19 +59,15 @@ export function installSheetMotionBridge(): () => void {
     title.focus({ preventScroll: true });
   };
 
-  /* (2) ح06 — إشارة onClosed بعد حركة الإغلاق، ونظف inline قاعدة الإفلات. */
+  /* (ح07) — نظّف inline قاعدة الإفلات عند انتهاء أي تحويل (الرجوع
+     والإغلاق معًا) حتى لا يعلق على إغلاق لاحق من زر الإغلاق بلا سحب —
+     إشارة الإغلاق نفسها (onClosed) صارت من المكوّن (bfb3b71a) فلا حدث
+     هنا أصلًا. */
   const onTransitionEnd = (e: TransitionEvent) => {
     const t = e.target;
     if (!(t instanceof HTMLElement) || !t.classList.contains('mds-sheet-panel')) return;
     if (e.propertyName !== 'transform') return;
-    // نظّف inline قاعدة الإفلات في المسارين (الرجوع والإغلاق) — لا يعلق
-    // على إغلاق لاحق من زر الإغلاق بلا سحب.
     t.style.removeProperty('transition');
-    const closing = t.closest('.mds-sheet--closing');
-    if (!closing) return;
-    const sheet = closing.classList.contains('mds-sheet') ? closing : t.closest('.mds-sheet');
-    const label = sheet?.getAttribute('aria-label') ?? null;
-    doc.dispatchEvent(new CustomEvent(SHEET_CLOSED_EVENT, { bubbles: true, detail: { label } }));
   };
 
   /* (3) ح07 — قاعدة الإفلات §3.5-3 أثناء سحب الورقة. */

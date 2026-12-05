@@ -49,7 +49,7 @@ function Harness({
 }
 
 describe('ح40 — SaveButton على حفظ Button الحقيقي', () => {
-  it('الانتقال المبكر: حفظٌ لحظي يمرّ إلى ✓ وonSaveShown بعد save-hold من المكتبة', async () => {
+  it('الانتقال المبكر: حفظٌ لحظي يمرّ إلى ✓ وonSaveShown عند 500 من saved (§6.1 الجديدة)', async () => {
     const { getByRole, getByTestId } = render(<Harness save={() => Promise.resolve()} />);
     const button = getByRole('button', { name: 'احفظ' });
     pressSave(getByRole);
@@ -61,8 +61,15 @@ describe('ح40 — SaveButton على حفظ Button الحقيقي', () => {
     // saved: ✓ داخل الزر والإعلان بأدب في منطقة الحالة المخفية.
     expect(button.querySelector('.mds-button-check')).not.toBeNull();
     expect(button.querySelector('[role="status"]')?.textContent).toBe('حُفظ');
+    // عقد المكتبة الجديد (bfb3b71a — §6.1): القصّ 300 يكتمل أولًا، فالظهور
+    // لا يقع قبله — عند 290 (داخل القصّ) لم يُطلق بعد.
     act(() => {
-      vi.advanceTimersByTime(300);
+      vi.advanceTimersByTime(290);
+    });
+    expect(getByTestId('log').textContent).toBe('');
+    // ثم ثبات save-hold 200 — الظهور عند 500 من هبوط saved.
+    act(() => {
+      vi.advanceTimersByTime(210);
     });
     expect(getByTestId('log').textContent).toBe('shown;');
   });
@@ -84,8 +91,9 @@ describe('ح40 — SaveButton على حفظ Button الحقيقي', () => {
       await Promise.resolve();
     });
     expect(button.querySelector('.mds-button-check')).not.toBeNull();
+    // 500 من هبوط saved (قصّ 300 + ثبات 200 — §6.1 كما نفذتها المكتبة).
     act(() => {
-      vi.advanceTimersByTime(300);
+      vi.advanceTimersByTime(500);
     });
     expect(getByTestId('log').textContent).toBe('shown;');
   });

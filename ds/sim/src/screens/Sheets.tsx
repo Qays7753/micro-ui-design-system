@@ -139,50 +139,15 @@ export function AskVoiceRow() {
   );
 }
 
-/** The sheet's own body rhythm. م2-أ (تشخيص الهاتف 0.3.13): الغلاف يلف كل
- *  محتوى الأوراق فلا يطابق عقد حجز المكتبة «الابن المdirect»
- *  (`.mds-sheet-body:has(> .mds-action-bar)`) — آخر نص في الورقة ظل تحت
- *  زر الشريط (سجّل حركة 37px، طلب جديد 22px، Ask 16px). الحجز هنا داخل
- *  الغلاف بارتفاع الشريط **الفعلي** (قياس حي بـResizeObserver يتبع كل
- *  خط) — هذا تركيب التطبيق الصحيح، لا التفاف: عقد الابن المباشر الضيق
- *  في المكتبة يبقى مسجلًا للوكيل الأول (DIAGNOSIS-PHONE الالتفاف 23). */
+/** The sheet's own body rhythm. م2-أ: كان هذا الغلاف يقيس ارتفاع آخر
+ * .mds-action-bar بـResizeObserver ويحجز بنفسه لأن عقد المكتبة القديم
+ * «الابن المباشر فقط» أسقط الحجز خلف الغلاف — عمّمته المكتبة إلى أي سلف
+ * (bfb3b71a: `.mds-sheet-body:has(.mds-action-bar)`) فصار الحجز من
+ * المكتبة نفسها وحُذف القياس والقاعدة الصفية من المحاكاة (DIAGNOSIS
+ * #1 مغلقة)؛ بقي الغلاف لإيقاع النموذج (field-to-field) فقط.
+ */
 function SheetBody({ children }: { children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    // آخر شريط في الورقة (غلاف SaveButton يركّب ActionBar داخل
-    // .sim-save-bar — فليس ابنًا مباشرًا دائمًا).
-    const bars = el.querySelectorAll<HTMLElement>('.mds-action-bar');
-    const bar = bars[bars.length - 1];
-    if (!bar) {
-      el.removeAttribute('data-sim-actionbar');
-      return undefined;
-    }
-    // أداء (0.3.14): صفة على الغلاف نفسه بدل `:has(.mds-action-bar)` في
-    // sim.css — غلاف الورقة يُركَّب ويُفكّ كثيرًا و`:has()` يجعل WebKit
-    // يمسح شجرة الورقة عند كل تغيّر فيها؛ الصفة كتابة واحدة يعرفها
-    // القياس الحي نفسه.
-    el.setAttribute('data-sim-actionbar', '');
-    const set = () => el.style.setProperty('--sim-actionbar-h', `${bar.offsetHeight}px`);
-    set();
-    if (typeof ResizeObserver !== 'function') {
-      window.addEventListener('resize', set);
-      return () => {
-        window.removeEventListener('resize', set);
-        el.style.removeProperty('--sim-actionbar-h');
-        el.removeAttribute('data-sim-actionbar');
-      };
-    }
-    const ro = new ResizeObserver(set);
-    ro.observe(bar);
-    return () => {
-      ro.disconnect();
-      el.style.removeProperty('--sim-actionbar-h');
-      el.removeAttribute('data-sim-actionbar');
-    };
-  }, []);
-  return <div ref={ref} className="sim-sheet__body">{children}</div>;
+  return <div className="sim-sheet__body">{children}</div>;
 }
 
 /** جولة المستخدم: Ask works — SA4's engine answers from the LIVE data with
@@ -243,6 +208,10 @@ export function AskSheet({ onDismiss }: { onDismiss: () => void }) {
       onChange={setQuestion}
       onSend={ask}
       onDismiss={onDismiss}
+      // ح26 — مسودة Ask تُحفظ داخل هذه الورقة فتمرر onClosed (يصل Sheet عبر
+      // ما تنقله AskPanel في rest — الخاصية غير معلنة على المضيف بعد؛
+      // مسجلة للوكيل الأول في DIAGNOSIS) لتفعيل الوصل المعلّق عند الخروج.
+      {...landedOnClosed(dispatch)}
     >
       {/* المحادثة الحية: سؤال المستخدم، ثم التفكير، ثم الجواب بمكوّناته. */}
       {lastQuestion ? <AskUserMessage label={lastQuestion} /> : null}
@@ -355,7 +324,7 @@ export function AskSheet({ onDismiss }: { onDismiss: () => void }) {
                         },
                       });
                     }}
-                    onSaveShown={() => requestSheetClose(dispatch)}
+                    closeSheetOnShown
                   />
                 </div>
               );
@@ -636,30 +605,14 @@ export function objectTitle(ref: string, state: SimState): string {
  *  (balance + its movements), order and delivery (SU2/SU3 fill those kinds).
  *  The ObjectSheet component itself stays a marker — its place rides the
  *  sheet as a marker chip so part B mounts the real component here. */
-/**
- * ح40/ح06 — الإغلاق المتحرك عند onSaveShown: مدخل الطلب الوحيد لإغلاق
- * متحرك في المكتبة هو زر الإغلاق نفسه (requestDismiss داخلي — تعارض 15:
- * Sheet بلا API برمجي). الضغط عليه يشغّل ح06 (exit 250) ثم onDismiss
- * الذي يفك الورقة، فيصل حدث onClosed (الجسر) وتبدأ الإضاءة بعده (ت11).
- * عند النقل: Sheet تقدّم close() برمجيًا ويُحذف هذا الجسر.
+/** ح26 — خصائص onClosed لأوراق الحفظ عبر المضيفين: ObjectSheet و
+ *  AskPanel ينقلان ما لا يعلنانه من الخصائص إلى Sheet نفسها
+ *  (rest-forwarding — نمط تركيبهما الموثق)، فتصل خاصية المكوّن الجديدة
+ *  (bfb3b71a) بلا وسيط آخر. إعلان onClosed على المضيفين مسجّل للوكيل
+ *  الأول (DIAGNOSIS جولة الدمج الأخير) — حتى يُعلن يمرّ من هنا.
  */
-function requestSheetClose(dispatch: (a: { type: 'ui/openSheet'; id: null }) => void) {
-  // الستار مدخله onClick={requestDismiss} — نقرة صناعية عليه تشغّل الإغلاق
-  // المتحرك نفسه (ح06: exit 250 ثم onDismiss)، والحارس الشبحي يمرر النقرات
-  // الصناعية أصلاً (بلا لمس سابق — «keyboard/synthetic click»).
-  const scrim = document.querySelector('.mds-sheet .mds-sheet-scrim');
-  if (scrim) {
-    scrim.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    // احتياط «لا ورقة يتيمة» (روح ضمان المكتبة): محرك بلا أحداث تحويل
-    // (jsdom) يبقى في طور الإغلاق إلى الأبد — بعد 400 (خروج 250 + هامش)
-    // إن بقيت الورقة فالإزالة المباشرة. على المحركين الحقيقيين الخروج
-    // ينهي الورقة قبل ذلك فالاحتياط أثره لا شيء.
-    window.setTimeout(() => {
-      if (document.querySelector('.mds-sheet')) dispatch({ type: 'ui/openSheet', id: null });
-    }, 400);
-    return;
-  }
-  dispatch({ type: 'ui/openSheet', id: null });
+function landedOnClosed(dispatch: (a: { type: 'ui/land/activate' }) => void) {
+  return { onClosed: () => dispatch({ type: 'ui/land/activate' }) };
 }
 
 export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; refId: string; onDismiss: () => void }) {
@@ -685,6 +638,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
         value={<Money size="lg" value={moneyText(movement.amount)} flow={movement.type} />}
         trailing={isDraft ? <StatusBadge tone="waiting" label="مسودة" /> : undefined}
         onDismiss={onDismiss}
+        {...landedOnClosed(dispatch)}
       >
         <SheetBody>
           <Surface>
@@ -698,16 +652,20 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
           {isDraft ? (
             <>
               <p className="sim-form-help">مسودة لم تُحفظ — لا تدخل في أي رصيد.</p>
-              {/* الالتزام في لحظة الظهور لا في الضغط: draft/save هنا يعيد
-                  رسم الورقة (isDraft=false) فيفكّ SaveButton قبل استكمال
-                  ثبات ✓ — مؤقّت onSaveShown في Button يُلغى بالفكّ فلا
-                  إغلاق أصلًا. الالتزام عند onSaveShown (قبل طلب الإغلاق
-                  نفسه) يبقي الزر مركّبًا طوال الحفظ المرئي، والإضاءة ت11
-                  ما زالت بعد onClosed (الالتزام سبق الإغلاق بـ~250ms). */}
+              {/* الالتزام في لحظة الظهور لا في الضغط — تصميم §6.2-1
+                  (القائمة لا تُدرج شيئًا قبل رؤية المالك ✓): مؤقّت الظهور
+                  في المكتبة الجديدة يبقى حيًا حتى لو فُكّ الزر (bfb3b71a —
+                  الالتزام هنا بقي خيارًا صادقًا لا التحايل القديم على
+                  الإلغاء بالفك). الإضاءة ت11 تُفعَّل عند onClosed من
+                  المكوّن (objectSheetOnClosed أدناه → landedOnClosed). */}
               <SaveButton
                 label="احفظ المسودة"
                 save={() => Promise.resolve()}
-                onSaveShown={() => { dispatch({ type: 'draft/save' }); requestSheetClose(dispatch); }}
+                // الالتزام عند الظهور (§6.2-1: لا إدراج قبل رؤية ✓) —
+                // والإغلاق بمرساة SaveButton نفسها (closeSheetOnShown على
+                // الورقة الحاضنة، لا النقر الصناعي القديم على الستار).
+                onSaveShown={() => { dispatch({ type: 'draft/save' }); }}
+                closeSheetOnShown
               />
               <div className="sim-sheet__gap" />
               <Button variant="text" onPress={() => { dispatch({ type: 'draft/discard' }); dispatch({ type: 'ui/openSheet', id: null }); }}>
@@ -1001,7 +959,13 @@ export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss:
   const complete = debt !== undefined && amount > 0 && !tooMuch && form.fund !== undefined;
   if (!debt) return null;
   return (
-    <Sheet label={`تحصيل · ${debt.party}`} variant="form" onDismiss={onDismiss}>
+    <Sheet
+      label={`تحصيل · ${debt.party}`}
+      variant="form"
+      onDismiss={onDismiss}
+      // ح26 — مثل ورقة الحركة: onClosed من المكوّن يفعّل الوصل المعلّق.
+      onClosed={() => dispatch({ type: 'ui/land/activate' })}
+    >
       <SheetBody>
         <AmountField
           label="المبلغ"
@@ -1029,7 +993,7 @@ export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss:
             if (!complete || !form.fund) return;
             dispatch({ type: 'debt/pay', debtId: debt.id, amount, fund: form.fund });
           }}
-          onSaveShown={() => requestSheetClose(dispatch)}
+          closeSheetOnShown
         />
       </SheetBody>
     </Sheet>
@@ -1275,7 +1239,14 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
     ...new Set(state.debts.map((d) => d.party)),
   ].map((p) => ({ value: p, label: p }));
   return (
-    <Sheet label="سجّل حركة" variant="form" onDismiss={onDismiss}>
+    <Sheet
+      label="سجّل حركة"
+      variant="form"
+      onDismiss={onDismiss}
+      // ح26 — إشارة اكتمال الخروج من المكوّن نفسه (bfb3b71a): ورقة الحفظ
+      // تفعّل الوصل المعلّق لحظة خروجها (ت11) — الموزّع يتجاهله بلا معلّق.
+      onClosed={() => dispatch({ type: 'ui/land/activate' })}
+    >
       <SheetBody>
         {/* MovementTypeControl الحقيقي (§1.5): ثلاثة أجزاء بحالتها. */}
         <MovementTypeControl
@@ -1404,7 +1375,7 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
             };
             dispatch({ type: 'movement/save', input });
           }}
-          onSaveShown={() => requestSheetClose(dispatch)}
+          closeSheetOnShown
         />
       </SheetBody>
     </Sheet>
@@ -1551,7 +1522,7 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
             };
             dispatch({ type: 'order/save', input });
           }}
-          onSaveShown={() => requestSheetClose(dispatch)}
+          closeSheetOnShown
         />
       </SheetBody>
     </Sheet>

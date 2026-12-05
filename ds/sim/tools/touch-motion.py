@@ -303,13 +303,19 @@ def main():
         results.append(check(page, bool(focus_in_title), "ح05 ق2: العنوان مركّز بعد انتهاء الحركة"))
 
         # ح06: راقب اللوحة — عند class closing اقرأ transitionDuration،
-        # وسمّع sim-sheet-closed، وسجّل زمن النية وزمن الحدث.
+        # وسمّع مسبار المختبر (data-lab-on-closed يرسمه onClosed الحقيقي
+        # من خاصية Sheet الجديدة bfb3b71a — حدث sim-sheet-closed للجسر
+        # حُذف مع الجسر نفسه)، وسجّل زمن النية وزمن الحدث.
         page.evaluate("""(() => {
           window.__m4 = { intentAt: 0, closedAt: 0, closed: 0, dur: null };
-          document.addEventListener('sim-sheet-closed', () => {
-            window.__m4.closed += 1;
-            window.__m4.closedAt = performance.now();
+          const probe = document.querySelector('[data-lab-on-closed]');
+          const probeObs = new MutationObserver(() => {
+            if (probe && probe.getAttribute('data-lab-on-closed') === 'yes') {
+              window.__m4.closed += 1;
+              if (!window.__m4.closedAt) window.__m4.closedAt = performance.now();
+            }
           });
+          if (probe) probeObs.observe(probe, { attributes: true, attributeFilter: ['data-lab-on-closed'] });
           const obs = new MutationObserver(() => {
             const p = document.querySelector('.mds-sheet--closing .mds-sheet-panel');
             if (p && window.__m4.dur === null && window.__m4.intentAt > 0) {
@@ -623,7 +629,9 @@ def main():
         # الزر نفسه (.sim-save-btn + mds-button--saved) لا غلاف .sim-save-bar.
         save_btn = page.locator('.mds-sheet button.sim-save-btn:has-text("احفظ المسودة")').first
         save_btn.tap(timeout=5000)
-        # انتظار الإغلاق الكامل: ✓ 300 + ثبات 200 + خروج 250 ≈ 750+
+        # انتظار الإغلاق الكامل: عقد §6.1 الجديد (bfb3b71a) — القصّ 300
+        # يكتمل ثم ثبات 200 فـonSaveShown عند 500 من هبوط saved، ثم خروج
+        # 250 عبر close() البرمجي ≈ 750 من الضغط (+ هوامش المحرك البطيء).
         closed = False
         for _ in range(24):
             time.sleep(0.1)
@@ -633,8 +641,8 @@ def main():
                 break
         m7r = page.evaluate("window.__m7r")
         close_ms = int(m7r["closeAt"] - m7r["pressAt"]) if (m7r["closeAt"] and m7r["pressAt"]) else -1
-        results.append(check(page, closed and 380 <= close_ms <= 800 and not m7r["toastSeen"],
-                             "M7-ب/ح40: الورقة تُغلق عند onSaveShown (ثبات 200 من هبوط saved + خروج 250 ≈ 500 من الضغط) وبلا Toast",
+        results.append(check(page, closed and 600 <= close_ms <= 1100 and not m7r["toastSeen"],
+                             "M7-ب/ح40: الورقة تُغلق عند onSaveShown (500 من هبوط saved §6.1 + خروج 250 ≈ 750 من الضغط) وبلا Toast",
                              f"closed={closed} closeMs={close_ms} toast={m7r['toastSeen']}"))
         # الإضاءة تجيء بعد onClosed — على المحرك البطيء نستطلع حتى 1.4s.
         l0 = None
@@ -850,9 +858,9 @@ def main():
         btn40.scroll_into_view_if_needed()
         btn40.tap(timeout=5000)
         print("\n— PRESS ح40 فوري: احفظ التجربة")
-        # عينة الحالة أثناء الحفظ: shown = هبوط saved + ثبات 200 (عقد
-        # MA3.4 ق2) وresetOnShown يعيد idle لحظتها — العينة عند ~0.15s
-        # تلتقط saved والقصّ وهو يجري، والمراقبون يسجلون gap وdraw.
+        # عينة الحالة أثناء الحفظ: shown = هبوط saved + 500 (قصّ 300 ثم
+        # ثبات 200 — §6.1 الجديدة bfb3b71a) وresetOnShown يعيد idle لحظتها —
+        # العينة عند ~0.15s تلتقط saved والقصّ وهو يجري، والمراقبون gap وdraw.
         time.sleep(0.15)
         m7_mid = page.evaluate("""(() => {
           const btn = document.querySelector('[data-lab-motion="save-button"] .sim-save-btn');
@@ -871,8 +879,8 @@ def main():
         })()""")
         results.append(check(page, m7_mid["save"] == "saved" and m7_mid["sendShown"] == "false"
                              and m7["draw"] and abs(m7["draw"]["dur"] - MOTION_CHECK_DRAW_MS) <= 16
-                             and m7["gap"] is not None and abs(m7["gap"] - 200) <= 40,
-                             "ح40 ق1/ق2: فوري بلا «يُرسل…»، ✓ بقصّ 300، وonSaveShown عند ثبات 200 من هبوط saved (عقد MA3.4)",
+                             and m7["gap"] is not None and abs(m7["gap"] - 500) <= 60,
+                             "ح40 ق1/ق2: فوري بلا «يُرسل…»، ✓ بقصّ 300، وonSaveShown عند 500 من هبوط saved (قصّ 300 + ثبات 200 — §6.1 كما نفذتها bfb3b71a)",
                              json.dumps({**m7, **m7_mid}, ensure_ascii=False)))
         results.append(check(page, m7["toasts"] == 0 and "inset(" in (m7_mid["checkClip"] or ""),
                              "ح40 §6.2-4: بلا Toast وبلا نص «حُفظ» ظاهر — ✓ تُكشف بالقصّ",

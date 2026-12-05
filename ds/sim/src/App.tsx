@@ -21,7 +21,6 @@ import { SimProvider, useSim, useSimDispatch } from './state/store';
 import { ScreenRouter } from './screens/ScreenRouter';
 import { SharedSheets } from './screens/Sheets';
 import { TASKS } from './tasks/tasks';
-import { installGhostClickGuard } from './shell/ghostClickGuard';
 import { installSheetMotionBridge } from './motion/sheetMotionBridge';
 import { LandedWatcher } from './motion/LandedWatcher';
 import { useToastExit } from './motion/toastMotion';
@@ -229,15 +228,11 @@ export function App() {
   const [splashDone, setSplashDone] = useState(false);
   const onSplashDone = useCallback(() => setSplashDone(true), []);
 
-  // TEMPORARY sim-only guard for the touch ghost click that closed every
-  // sheet the instant it opened (library Sheet closes its scrim on click
-  // while openers fire on pointerup) — see ghostClickGuard.ts and the
-  // REPORT-SIM note; removed when the library fixes the scrim.
-  useEffect(() => installGhostClickGuard(), []);
-
-  // M4 — جسر الأوراق: تركيز العنوان بعد حركة الدخول (ح05)، وحدث onClosed
-  // بعد حركة الإغلاق (ح06 §3.4)، وقاعدة الإفلات §3.5-3 على السحب (ح07) —
-  // يُحذف من المحاكاة حين ينتقل إلى Sheet في ds/src (سجل النقل).
+  // M4 — جسر الأوراق: تركيز العنوان بعد حركة الدخول (ح05)، ونظيف قاعدة
+  // الإفلات §3.5-3 على السحب (ح07) — إشارة onClosed (ح06) انتقلت إلى
+  // المكتبة (bfb3b71a) فصار لكل ورقة خاصيتها، وحارس اللمسة الشبحية
+  // (ghostClickGuard) حُذف كله: الستار الآن يغلق على زوج المؤشر نفسه
+  // والنقر الشبحي يتجاهله المكتبة.
   useEffect(() => installSheetMotionBridge(), []);
 
   return (

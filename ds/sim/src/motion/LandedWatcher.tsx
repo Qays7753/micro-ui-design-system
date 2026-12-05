@@ -1,9 +1,16 @@
 /**
  * motion/LandedWatcher.tsx — ح26 «وصل هنا» (الترتيب الجديد §6.2-5 ت11):
- * الحفظ يسجّل `ui.landPending` في الموزّع، وهذا المراقب (جزء تطبيق —
- * يبقى مثالًا عند النقل) يفعّله **لحظة onClosed** (حدث الجسر M6 بعد
- * حركة إغلاق الورقة — لا مع الحفظ ولا مع بدء الإغلاق)، ثم يطفئه عند
- * `onLandedEnd` (ثبات + تلاشٍ من الرموز عبر useLandedTimer).
+ * الحفظ يسجّل `ui.landPending` في الموزّع، والتفعيل صار من أوراق الحفظ
+ * نفسها عبر خاصية `onClosed` الجديدة في مكتبة Sheet (bfb3b71a — إشارة
+ * «اكتمل خروج الورقة» من المكوّن، بعدما كان الجسر يعيد اختراع
+ * transitionend) — تفعّل `ui/land/activate` لحظة اكتمال الخروج، لا مع
+ * الحفظ ولا مع بدء الإغلاق.
+ *
+ * هذا المراقب (جزء تطبيق — يبقى مثالًا عند النقل) يحتفظ بالمؤقت
+ * الاحتياطي وحده: مسارات تفكّ الورقة بلا خروج المكتبة (popstate يزيحها
+ * من التاريخ فورًا، وjsdom يغلق لحظيًا بلا تحويلات) — على مسارات
+ * المكتبة نفسها يسبقها onClosed فيلغي أثره (التنشيط مرة واحدة لأن
+ * landPending يصير null).
  *
  * وصف `data-sim-landed` على الجذر يجعل المختبر والصفوف يقرآن النوع
  * (فريكونت افتراضيًا ورير للمختبر) — الشيم في motion.css تستعمله.
@@ -11,8 +18,8 @@
 
 import { useEffect } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
-import { SHEET_CLOSED_EVENT } from './sheetMotionBridge';
 import { useLandedTimer } from './landed';
+import { MOTION } from './tokens';
 
 export function LandedWatcher() {
   const state = useSim();
@@ -20,19 +27,13 @@ export function LandedWatcher() {
   const pending = state.ui.landPending;
   const active = state.ui.land;
 
-  // onClosed: الورقة أُغلقت فعلًا (transitionend للتحويل) — يبدأ الوصل هنا.
+  // احتياط المسارات بلا خروج مكتبة (popstate/jsdom): مؤقت بحركة الإغلاق
+  // exit.lg نفسها؛ على مسارات المكتبة يسبقه onClosed من الورقة الحاملة
+  // للحفظ (حركة، دفعة، مسودة) فيكون التنشيط الأول، والثاني أثره لا شيء.
   useEffect(() => {
     if (pending === null) return undefined;
-    const onClosed = () => dispatch({ type: 'ui/land/activate' });
-    document.addEventListener(SHEET_CLOSED_EVENT, onClosed);
-    // احتياط بيئة بلا CSS (jsdom): لا تحويلات فلا حدث — مؤقت بحركة
-    // الإغلاق exit.lg نفسه (على المحركات الحقيقية الحدث يسبقه فيُلغى أثره
-    // بالتنشيط الأول، والتنشيط مرة واحدة لأن landPending يصير null).
-    const t = window.setTimeout(onClosed, 250);
-    return () => {
-      document.removeEventListener(SHEET_CLOSED_EVENT, onClosed);
-      window.clearTimeout(t);
-    };
+    const t = window.setTimeout(() => dispatch({ type: 'ui/land/activate' }), MOTION.exit.lg);
+    return () => window.clearTimeout(t);
   }, [pending, dispatch]);
 
   // onLandedEnd: الثبات والتلاشي اكتملا — الخاصية تعود false (ت11).

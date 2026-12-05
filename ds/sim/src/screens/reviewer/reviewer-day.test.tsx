@@ -46,11 +46,11 @@ describe('جولة المستخدم — المراجع يبتّ في كل شيء
     expect(approve.hasAttribute('disabled')).toBe(true);
     expect(screen.getByText('أشّر على كل البنود أولاً.')).toBeTruthy();
     // DecisionCard الحقيقي: بنوده السبعة + سطر اتصال التحقق صفوف checkbox
-    // (زر role=checkbox) — النقرة الأولى على ورقة مفتوحة حديثًا يبتلعها
-    // متتبّع القيم في jsdom، فنسخّن أول بند ثم ننقر الكل.
+    // (زر role=checkbox). نقرات بند واحدة تكفي الآن: حارس اللمسة الشبحية
+    // القديم (الذي ابتلع أول نقرة داخل الورقة بعد أي pointerdown خارجها)
+    // حُذف مع انتقال حراسته إلى المكتبة (bfb3b71a — زوج مؤشر الستار
+    // نفسه، لا يمسّ نقرات المحتوى) فلا تسخين أول بند بعد اليوم.
     const { VERIFY_ITEMS } = await import('../../data/review');
-    fireEvent.click(screen.getByText(VERIFY_ITEMS[0]!).closest('button')!);
-    await act(async () => { await new Promise((r) => setTimeout(r, 30)); });
     for (const item of VERIFY_ITEMS) {
       fireEvent.click(screen.getByText(item).closest('button')!);
       await act(async () => { await new Promise((r) => setTimeout(r, 30)); });

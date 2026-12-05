@@ -2,8 +2,8 @@
  * اختبارات جسر الأوراق (M4) — على Sheet حقيقية من المكتبة، والجسر مركَّب:
  *  - ح05: التركيز على العنوان بعد animationend الدخول، لا قبله ولا
  *    لحركة دخول غريبة، وفي النسخة المخفّضة كذلك.
- *  - ح06: الحدث sim-sheet-closed يُطلق بعد transitionend للتحويل على لوحة
- *    closing بتفاصيل اسم الورقة، وبلا إغلاق لا حدث، والinline يُنظَّف.
+ *  - ح06: انتقل إلى المكوّن نفسه (bfb3b71a — خاصية onClosed) فلا حدث
+ *    هنا أصلًا؛ بقي نظيف inline قاعدة الإفلات عند transitionend (ح07).
  *  - ح07: قاعدة الإفلات §3.5-3 — inline transition يوضع على اللوحة عند
  *    الإفلات قبل حركة المكوّن (محصورة 160–420)، والرجوع بحدّه الأدنى،
  *    والـinline يُنظَّف عند transitionend، والمكوّن نفسه ما زال يقرر.
@@ -11,7 +11,7 @@
 import { act, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Sheet } from '@micro/ds';
-import { SHEET_CLOSED_EVENT, installSheetMotionBridge } from './sheetMotionBridge';
+import { installSheetMotionBridge } from './sheetMotionBridge';
 import { MOTION } from './tokens';
 
 function DemoSheet() {
@@ -96,44 +96,22 @@ describe('جسر الأوراق (M4)', () => {
     second.unmount();
   });
 
-  it('ح06 — transitionend للتحويل على لوحة closing يطلق الحدث باسم الورقة', () => {
-    const events: string[] = [];
-    const onClosed = (e: Event) => {
-      events.push((e as CustomEvent<{ label: string | null }>).detail?.label ?? '');
-    };
-    document.addEventListener(SHEET_CLOSED_EVENT, onClosed);
-    render(<DemoSheet />);
-    const sheet = document.querySelector('.mds-sheet') as HTMLElement;
-    sheet.classList.add('mds-sheet--closing');
-    const panel = sheet.querySelector('.mds-sheet-panel') as HTMLElement;
-    act(() => {
-      panel.dispatchEvent(new TransitionEvent('transitionend', { propertyName: 'transform', bubbles: true }));
-    });
-    document.removeEventListener(SHEET_CLOSED_EVENT, onClosed);
-    expect(events).toEqual(['ورقة التجربة']);
-  });
-
-  it('ح06 — تحويل آخر أو لوحة بلا إغلاق لا يطلقان الحدث، والinline يُنظَّف في المسارين', () => {
-    const events: string[] = [];
-    const onClosed = () => events.push('x');
-    document.addEventListener(SHEET_CLOSED_EVENT, onClosed);
+  it('ح07 — transitionend يحرر inline قاعدة الإفلات بلا أي حدث (لا جسر إغلاق)', () => {
     render(<DemoSheet />);
     const sheet = document.querySelector('.mds-sheet') as HTMLElement;
     const panel = sheet.querySelector('.mds-sheet-panel') as HTMLElement;
     panel.style.transition = 'transform 420ms var(--ds-motion-ease-micro)';
-    // بلا closing + تحويل transform: نظف inline بلا حدث.
+    // تحويل transform (رجوعًا كان أو إغلاقًا): نظف الـinline حتى لا يعلق.
     act(() => {
       panel.dispatchEvent(new TransitionEvent('transitionend', { propertyName: 'transform', bubbles: true }));
     });
-    expect(events).toEqual([]);
     expect(panel.style.transition).toBe('');
-    // closing + opacity: لا حدث.
-    sheet.classList.add('mds-sheet--closing');
+    // opacity (تلاشٍ): لا تحرير — قاعدة الإفلات تخص التحويل وحده.
+    panel.style.transition = 'transform 420ms var(--ds-motion-ease-micro)';
     act(() => {
       panel.dispatchEvent(new TransitionEvent('transitionend', { propertyName: 'opacity', bubbles: true }));
     });
-    expect(events).toEqual([]);
-    document.removeEventListener(SHEET_CLOSED_EVENT, onClosed);
+    expect(panel.style.transition).not.toBe('');
   });
 
   it('ح07 — إفلات سريع بعيد: المدة تحصر في release-max 420 بمنحنى micro', async () => {
