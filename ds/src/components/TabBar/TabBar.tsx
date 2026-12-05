@@ -78,6 +78,7 @@ export function TabBar({
 
   return (
     <div
+      data-ds-check="tab-bar"
       ref={ref}
       id={id}
       style={style}

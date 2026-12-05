@@ -32,7 +32,7 @@ export function PageHeader({
     .join(' ');
 
   return (
-    <header ref={ref} id={id} style={style} className={classes} {...rest}>
+    <header ref={ref} id={id} style={style} className={classes} data-ds-check="page-header" {...rest}>
       {leading}
       <h1 className="mds-page-header-title">{label}</h1>
       {trailing ? <div className="mds-page-header-end">{trailing}</div> : null}

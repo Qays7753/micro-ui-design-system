@@ -312,6 +312,7 @@ function SlotChip({
     .join(' ');
   return (
     <button
+      data-ds-check="time-picker"
       type="button"
       role="radio"
       className={classes}

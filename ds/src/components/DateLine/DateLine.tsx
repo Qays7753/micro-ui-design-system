@@ -67,6 +67,7 @@ export function DateLine({
   const inWords = parts ? `${parts.day} ${monthWord} ${parts.year}` : value;
   return (
     <div
+      data-ds-check="date-line"
       ref={ref}
       id={id}
       style={style}

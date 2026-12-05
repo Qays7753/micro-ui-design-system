@@ -65,7 +65,7 @@ export function FundPicker({
     .join(' ');
 
   return (
-    <div ref={ref} id={id} style={style} className={classes} data-count={items.length} {...rest}>
+    <div ref={ref} id={id} style={style} className={classes} data-count={items.length} data-ds-check="fund-picker" {...rest}>
       {items.length === 1 ? (
         <SingleFundRow fund={items[0]} direction={direction} disabled={disabled} onOpen={() => setSheetOpen(true)} />
       ) : items.length <= 4 ? (

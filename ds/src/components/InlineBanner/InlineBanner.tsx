@@ -70,6 +70,7 @@ export function InlineBanner({
     // The exact pre-§3.6 DOM: icon, text, trailing as direct children.
     return (
       <div
+        data-ds-check="inline-banner"
         ref={ref}
         id={id}
         style={style}

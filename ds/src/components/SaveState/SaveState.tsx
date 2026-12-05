@@ -63,6 +63,7 @@ export function SaveState({
 
   return (
     <span
+      data-ds-check="save-state"
       ref={ref}
       id={id}
       style={style}

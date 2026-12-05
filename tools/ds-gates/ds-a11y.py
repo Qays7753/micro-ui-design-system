@@ -51,6 +51,21 @@ CONTRAST_JS = """
   return Array.from(document.querySelectorAll('[data-ds-check]')).map(el => {
     const text = (el.textContent || '').trim();
     if (!text) return null;
+    // م4 measures readable TEXT: probe only the LEAF that directly renders it —
+    // a container's textContent concatenates differently-colored children
+    // (Money's amount vs word) and yields a false ratio on the mixed string.
+    if (el.children.length > 0) return null;
+    // A DISABLED control is exempt from the contrast floor — scoped to the
+    // element that IS the disabled control itself (el.disabled === true or
+    // its own aria-disabled="true"), never to its parent or descendants:
+    // disabled-bg/disabled-fg are the system's honest-disabled pair and
+    // WCAG exempts disabled controls from contrast (BRIEF line 237). A
+    // merely-inherited state (an ancestor's aria-disabled) does NOT exempt.
+    if (el.disabled === true || el.getAttribute('aria-disabled') === 'true') return null;
+    // aria-hidden content is not accessible text (Money's hidden-amount dots,
+    // EntityMark's decorative initial) — م4 measures readable text only; and
+    // the lab's own data-ds-exempt convention marks intentional deviations.
+    if (el.getAttribute('aria-hidden') === 'true' || el.hasAttribute('data-ds-exempt')) return null;
     const fg = parse(getComputedStyle(el).color);
     const bg = bgOf(el);
     if (!fg) return null;

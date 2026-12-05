@@ -28,6 +28,7 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div
+      data-ds-check="empty-state"
       ref={ref}
       id={id}
       style={style}

@@ -433,6 +433,7 @@ export function Sheet({
 
   return (
     <div
+      data-ds-check="sheet"
       ref={(node) => {
         sheetRef.current = node;
         // The imperative handle (DIAGNOSIS-PHONE #4): close() rides the

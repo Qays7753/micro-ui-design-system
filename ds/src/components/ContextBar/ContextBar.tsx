@@ -35,6 +35,7 @@ export function ContextBar({
 
   return (
     <div
+      data-ds-check="context-bar"
       ref={ref}
       id={id}
       style={style}

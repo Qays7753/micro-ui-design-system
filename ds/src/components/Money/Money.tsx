@@ -97,7 +97,7 @@ export function Money({
   }
 
   return (
-    <span ref={ref} id={id} style={style} className={classes} {...rest}>
+    <span ref={ref} id={id} style={style} className={classes} data-ds-check="money" {...rest}>
       {/* key remounts the visual part on every shown/hidden swap so the
           quick cross-fade of 23.22 replays (outgoing fades, incoming draws). */}
       <span className="mds-money-visual" key={hidden ? 'hidden' : 'shown'} aria-hidden="true">

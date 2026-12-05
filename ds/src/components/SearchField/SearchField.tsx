@@ -71,6 +71,7 @@ function IconButtonClear({ onClear }: { onClear: () => void }) {
   const { isPressed, pressProps } = usePress({ onPress: onClear });
   return (
     <button
+      data-ds-check="search-field"
       type="button"
       className={['mds-search-field-clear', isPressed ? 'mds-search-field-clear--pressed' : '']
         .filter(Boolean)

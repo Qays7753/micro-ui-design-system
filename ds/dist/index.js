@@ -4297,7 +4297,7 @@ function U({
   return O(() => {
     if (y !== "in" || !f || typeof f == "function") return;
     f.current?.closest(".mds-hero-surface") && process.env.NODE_ENV !== "production" && console.warn("Money: direction=in is ignored on HeroSurface - the green does not read on brand-anchor (spec 3.1, criterion 2).");
-  }, [y, f]), m === "loading" ? /* @__PURE__ */ e("span", { ref: f, id: u, style: g, className: A, "aria-busy": "true", ...k, children: /* @__PURE__ */ e("span", { className: "mds-money-skeleton", "aria-hidden": "true" }) }) : /* @__PURE__ */ c("span", { ref: f, id: u, style: g, className: A, ...k, children: [
+  }, [y, f]), m === "loading" ? /* @__PURE__ */ e("span", { ref: f, id: u, style: g, className: A, "aria-busy": "true", ...k, children: /* @__PURE__ */ e("span", { className: "mds-money-skeleton", "aria-hidden": "true" }) }) : /* @__PURE__ */ c("span", { ref: f, id: u, style: g, className: A, "data-ds-check": "money", ...k, children: [
     /* @__PURE__ */ c("span", { className: "mds-money-visual", "aria-hidden": "true", children: [
       S.debtWord ? /* @__PURE__ */ e("span", { className: "mds-money-debt", children: S.debtWord }) : null,
       !x && l ? /* @__PURE__ */ e("span", { className: "mds-money-unknown-text", children: d("l.unknown_balance") }) : S.missing ? /* @__PURE__ */ e("span", { className: "mds-money-missing", children: Q().missingGlyph }) : /* @__PURE__ */ c(z, { children: [
@@ -4346,6 +4346,7 @@ function Ms({
   return /* @__PURE__ */ e(
     "button",
     {
+      "data-ds-check": "amount-visibility-toggle",
       ref: l,
       id: s,
       style: i,
@@ -4391,7 +4392,7 @@ function to({
     i === "error" ? "mds-checkbox--error" : "",
     l
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("label", { ref: h, id: o, style: m, className: g, ...u, children: [
+  return /* @__PURE__ */ c("label", { ref: h, id: o, style: m, className: g, "data-ds-check": "checkbox", ...u, children: [
     /* @__PURE__ */ e(
       "input",
       {
@@ -4443,7 +4444,7 @@ function ao({
     /* @__PURE__ */ e("span", { className: "mds-radio-label mds-type-label", children: t }),
     /* @__PURE__ */ e("div", { className: "mds-radio-surface", role: "radiogroup", "aria-label": t, children: n.map((f) => {
       const k = f.value === a;
-      return /* @__PURE__ */ c("div", { className: "mds-radio-item", children: [
+      return /* @__PURE__ */ c("div", { className: "mds-radio-item", "data-ds-check": "radio", children: [
         /* @__PURE__ */ c("label", { className: "mds-control-row mds-radio-row", children: [
           /* @__PURE__ */ e(
             "input",
@@ -4497,7 +4498,7 @@ function js({
     s ? "mds-toggle--disabled" : "",
     i
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("label", { ref: m, id: l, style: o, className: p, ...h, children: [
+  return /* @__PURE__ */ c("label", { ref: m, id: l, style: o, className: p, "data-ds-check": "toggle", ...h, children: [
     /* @__PURE__ */ e(
       "input",
       {
@@ -4572,6 +4573,7 @@ function Cs({ onClear: t }) {
   return /* @__PURE__ */ e(
     "button",
     {
+      "data-ds-check": "search-field",
       type: "button",
       className: ["mds-search-field-clear", n ? "mds-search-field-clear--pressed" : ""].filter(Boolean).join(" "),
       "data-ds-exempt": "",
@@ -4609,7 +4611,7 @@ function ze({
     l ? "mds-text-area--disabled mds-field--disabled" : "",
     m
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("div", { id: h, style: p, className: b, ...g, children: [
+  return /* @__PURE__ */ c("div", { id: h, style: p, className: b, "data-ds-check": "text-area", ...g, children: [
     /* @__PURE__ */ c("label", { className: "mds-text-area-label mds-type-label", htmlFor: h ?? f, children: [
       t,
       o ? /* @__PURE__ */ e("span", { className: "mds-text-area-optional mds-type-caption", children: d("field.optional") }) : null
@@ -4698,7 +4700,7 @@ function Tn({
     const A = $s(S);
     y(A) || r?.(A);
   };
-  return /* @__PURE__ */ c("div", { id: m, style: h, className: x, ...f, children: [
+  return /* @__PURE__ */ c("div", { id: m, style: h, className: x, "data-ds-check": "amount-field", ...f, children: [
     /* @__PURE__ */ e("span", { className: "mds-amount-field-label mds-type-label", children: t }),
     /* @__PURE__ */ c("div", { className: "mds-amount-field-box", children: [
       /* @__PURE__ */ e(
@@ -4759,6 +4761,7 @@ function fe({ value: t, label: n, style: a, disabled: r, onPress: s }) {
   return /* @__PURE__ */ e(
     "button",
     {
+      "data-ds-check": "amount-keypad",
       type: "button",
       className: o,
       style: a,
@@ -4914,6 +4917,7 @@ function _s({
   return /* @__PURE__ */ e(
     "button",
     {
+      "data-ds-check": "movement-type-control",
       type: "button",
       role: "radio",
       className: o,
@@ -4964,6 +4968,7 @@ function te({
   return /* @__PURE__ */ e(
     "button",
     {
+      "data-ds-check": "icon-button",
       ref: m,
       id: l,
       style: o,
@@ -5034,6 +5039,7 @@ function de({
   return /* @__PURE__ */ c(
     "button",
     {
+      "data-ds-check": "button",
       ref: k,
       id: g,
       style: f,
@@ -5229,6 +5235,7 @@ function X({
   return /* @__PURE__ */ c(
     "div",
     {
+      "data-ds-check": "sheet",
       ref: (F) => {
         k.current = F, F && (F.close = () => E.current()), typeof u == "function" ? u(F) : u && (u.current = F);
       },
@@ -5790,7 +5797,7 @@ function Os({
     i >= 2 ? /* @__PURE__ */ e("span", { className: "mds-month-dot" }) : null,
     i >= 3 ? /* @__PURE__ */ e("span", { className: "mds-month-dot" }) : null
   ] }), N = /* @__PURE__ */ e("span", { className: "mds-month-mark", children: /* @__PURE__ */ e("span", { className: "mds-month-mark-number mds-type-body", children: t.day }) });
-  return /* @__PURE__ */ e("span", { className: "mds-month-cell", role: "gridcell", "aria-selected": n || a || r || s ? !0 : void 0, children: m === "view" ? /* @__PURE__ */ c("span", { className: "mds-month-cell-static", "data-day": t.date, children: [
+  return /* @__PURE__ */ e("span", { className: "mds-month-cell", role: "gridcell", "aria-selected": n || a || r || s ? !0 : void 0, "data-ds-check": "month-grid", children: m === "view" ? /* @__PURE__ */ c("span", { className: "mds-month-cell-static", "data-day": t.date, children: [
     N,
     x
   ] }) : /* @__PURE__ */ c(
@@ -5884,6 +5891,7 @@ function we({
   return /* @__PURE__ */ c(
     "div",
     {
+      "data-ds-check": "action-bar",
       ref: k,
       id: g,
       style: { ...N, ...f },
@@ -5972,6 +5980,7 @@ function Gs({
   return /* @__PURE__ */ c(
     "button",
     {
+      "data-ds-check": "segmented-control",
       type: "button",
       className: l,
       "aria-pressed": n === !0,
@@ -6112,7 +6121,7 @@ function ei({ armed: t, onArm: n }) {
     t ? "mds-period-custom--armed" : "",
     a ? "mds-period-custom--pressed" : ""
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ e("button", { type: "button", className: s, "aria-pressed": t, ...r, children: /* @__PURE__ */ e("span", { className: "mds-period-custom-text mds-type-body-strong", children: d("period.custom") }) });
+  return /* @__PURE__ */ e("button", { type: "button", className: s, "aria-pressed": t, "data-ds-check": "period-switcher", ...r, children: /* @__PURE__ */ e("span", { className: "mds-period-custom-text mds-type-body-strong", children: d("period.custom") }) });
 }
 function ti(t) {
   return t === "day" ? "period.day" : t === "week" ? "period.week" : t === "month" ? "period.month" : "period.custom";
@@ -6182,7 +6191,7 @@ function yo({
     l ? "mds-date-field--disabled" : "",
     m
   ].filter(Boolean).join(" "), x = n !== void 0 ? _n({ size: "day", start: n }, 0).spoken : void 0, N = x !== void 0 ? d("datePicker.srName", { label: t, date: x }) : t;
-  return /* @__PURE__ */ c("span", { ref: u, id: h, style: p, className: b, ...g, children: [
+  return /* @__PURE__ */ c("span", { ref: u, id: h, style: p, className: b, "data-ds-check": "date-picker", ...g, children: [
     /* @__PURE__ */ e("span", { className: "mds-date-field-label mds-type-label", children: t }),
     /* @__PURE__ */ e(
       ri,
@@ -6291,6 +6300,7 @@ function wo({
   return /* @__PURE__ */ c(
     "div",
     {
+      "data-ds-check": "date-quick-chips",
       ref: u,
       id: h,
       style: p,
@@ -6610,6 +6620,7 @@ function mi({
   return /* @__PURE__ */ e(
     "button",
     {
+      "data-ds-check": "time-picker",
       type: "button",
       role: "radio",
       className: i,
@@ -6661,7 +6672,7 @@ function Bo({
     l ? "mds-duration-field--disabled" : "",
     o
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("span", { ref: p, id: m, style: h, className: k, ...u, children: [
+  return /* @__PURE__ */ c("span", { ref: p, id: m, style: h, className: k, "data-ds-check": "duration-picker", ...u, children: [
     /* @__PURE__ */ e("span", { className: "mds-duration-field-label mds-type-label", children: t }),
     /* @__PURE__ */ e(
       fi,
@@ -6813,6 +6824,7 @@ function Ue({
   return /* @__PURE__ */ c(
     "div",
     {
+      "data-ds-check": "empty-state",
       ref: i,
       id: r,
       style: s,
@@ -6852,7 +6864,7 @@ function ne({
     n === "canvas" ? "mds-entity-mark--canvas" : "",
     i
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("span", { ref: m, id: l, style: o, className: g, "aria-hidden": "true", ...h, children: [
+  return /* @__PURE__ */ c("span", { ref: m, id: l, style: o, className: g, "aria-hidden": "true", "data-ds-check": "entity-mark", ...h, children: [
     s ?? (u ? /* @__PURE__ */ e("span", { className: "mds-entity-mark-initial", children: u }) : null),
     p ? /* @__PURE__ */ e("span", { className: "mds-entity-mark-badge", children: /* @__PURE__ */ e(p, { size: 14 }) }) : null
   ] });
@@ -6896,6 +6908,7 @@ function Ae({
   return /* @__PURE__ */ c(
     x ? "button" : "div",
     {
+      "data-ds-check": "object-row",
       ref: g,
       id: p,
       style: u,
@@ -6953,6 +6966,7 @@ function T({
   return /* @__PURE__ */ e(
     "span",
     {
+      "data-ds-check": "skeleton",
       ref: s,
       id: a,
       style: r,
@@ -7134,6 +7148,7 @@ function Si({
   return /* @__PURE__ */ c(
     "button",
     {
+      "data-ds-check": "party-picker",
       type: "button",
       className: i,
       "aria-label": m,
@@ -7178,7 +7193,7 @@ function Lo({
     i ? "mds-fund-picker--disabled" : "",
     o
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("div", { ref: p, id: m, style: h, className: k, "data-count": n.length, ...u, children: [
+  return /* @__PURE__ */ c("div", { ref: p, id: m, style: h, className: k, "data-count": n.length, "data-ds-check": "fund-picker", ...u, children: [
     n.length === 1 ? /* @__PURE__ */ e(Ai, { fund: n[0], direction: r, disabled: i, onOpen: () => f(!0) }) : n.length <= 4 ? /* @__PURE__ */ e(
       Pi,
       {
@@ -7423,7 +7438,7 @@ function ce({
   ...o
 }) {
   const m = t === "neutral" ? null : Ci[t], h = a !== void 0 ? a : m ? /* @__PURE__ */ e(m, { size: 14 }) : null, p = ["mds-status-badge", `mds-status-badge--${t}`, r].filter(Boolean).join(" ");
-  return /* @__PURE__ */ e("span", { ref: l, id: s, style: i, className: p, ...o, children: /* @__PURE__ */ c("span", { className: "mds-status-badge-content", children: [
+  return /* @__PURE__ */ e("span", { ref: l, id: s, style: i, className: p, "data-ds-check": "status-badge", ...o, children: /* @__PURE__ */ c("span", { className: "mds-status-badge-content", children: [
     h,
     /* @__PURE__ */ e("span", { className: "mds-status-badge-label", children: n ?? d(Ti[t]) })
   ] }, t) });
@@ -7690,7 +7705,7 @@ function Fi({
   }, P = () => {
     g(!1), (t === void 0 || t === "") && x(!1), M(d("voice.ended"));
   }, C = `${Math.floor(f / 60)}:${String(f % 60).padStart(2, "0")}`, H = f >= Di;
-  return /* @__PURE__ */ c("div", { ref: h, id: o, style: m, className: S, ...p, children: [
+  return /* @__PURE__ */ c("div", { ref: h, id: o, style: m, className: S, "data-ds-check": "voice-input", ...p, children: [
     u ? /* @__PURE__ */ c("div", { className: "mds-voice-bar", role: "status", "aria-label": d("voice.recording"), children: [
       /* @__PURE__ */ e("span", { className: "mds-voice-wave", "aria-hidden": "true", children: Vi.map((B, Z) => /* @__PURE__ */ e("span", { className: "mds-voice-wave-bar", style: { height: "var(--mds-size-voice-bar-max)" }, "data-level": B }, Z)) }),
       /* @__PURE__ */ e("span", { className: "mds-voice-live mds-type-body", children: d("voice.recordingWord") }),
@@ -7899,7 +7914,7 @@ function re({
     r === "list" ? "mds-surface--list" : "",
     s
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("div", { ref: o, id: i, style: l, className: h, ...m, children: [
+  return /* @__PURE__ */ c("div", { ref: o, id: i, style: l, className: h, "data-ds-check": "surface", ...m, children: [
     n || a ? /* @__PURE__ */ c("div", { className: "mds-surface-header", children: [
       n ? /* @__PURE__ */ e("h3", { className: "mds-surface-title", children: n }) : null,
       a ? /* @__PURE__ */ e("div", { className: "mds-surface-action", children: a }) : null
@@ -7936,7 +7951,7 @@ function Ee({
     l ? "mds-text-field--disabled mds-field--disabled" : "",
     m
   ].filter(Boolean).join(" "), k = h ? `${h}-input` : void 0;
-  return /* @__PURE__ */ c("span", { ref: u, id: h, style: p, className: f, ...g, children: [
+  return /* @__PURE__ */ c("span", { ref: u, id: h, style: p, className: f, "data-ds-check": "text-field", ...g, children: [
     /* @__PURE__ */ c("label", { className: "mds-text-field-label mds-type-label", htmlFor: k, children: [
       t,
       o ? /* @__PURE__ */ e("span", { className: "mds-text-field-optional mds-type-caption", children: d("field.optional") }) : null
@@ -8438,7 +8453,7 @@ function zn({
   ...m
 }) {
   const h = r == null, { isPressed: p, pressProps: u } = L({ onPress: () => a?.(), disabled: h }), g = !h && a !== void 0, f = ["mds-section", s].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("section", { ref: o, id: i, style: l, className: f, ...m, children: [
+  return /* @__PURE__ */ c("section", { ref: o, id: i, style: l, className: f, "data-ds-check": "section", ...m, children: [
     /* @__PURE__ */ c("header", { className: "mds-section-header", children: [
       /* @__PURE__ */ e("h2", { className: "mds-section-title mds-type-title-section", children: t }),
       n !== void 0 ? /* @__PURE__ */ e("span", { className: "mds-section-count", children: n }) : null,
@@ -8747,6 +8762,7 @@ function Wn({
   return !u || u.length === 0 ? /* @__PURE__ */ c(
     "div",
     {
+      "data-ds-check": "inline-banner",
       ref: m,
       id: l,
       style: o,
@@ -9404,6 +9420,7 @@ function Yn({
   return /* @__PURE__ */ e(
     "div",
     {
+      "data-ds-check": "filter-chips",
       ref: m,
       id: l,
       style: o,
@@ -9463,6 +9480,7 @@ function lt({ children: t, className: n, id: a, style: r, ref: s, ...i }) {
   return /* @__PURE__ */ e(
     "div",
     {
+      "data-ds-check": "well",
       ref: s,
       id: a,
       style: r,
@@ -9553,6 +9571,7 @@ function kc({
   return /* @__PURE__ */ c(
     "button",
     {
+      "data-ds-check": "tile",
       ref: f,
       id: u,
       style: g,
@@ -9599,7 +9618,7 @@ function hd(t) {
 }
 function pd({ value: t }) {
   const { hidden: n } = xe(), r = t === void 0 ? Q().missingGlyph : n ? Q().hiddenGlyph : null, { whole: s, cents: i } = hd(t ?? Q().missingGlyph), o = (t ?? "").length > 9 ? "mds-hero-value--lg mds-number-lg" : "mds-hero-value--hero mds-type-display-hero";
-  return /* @__PURE__ */ e("span", { className: `mds-hero-value ${o}`, children: /* @__PURE__ */ e("bdi", { dir: "ltr", children: r !== null ? /* @__PURE__ */ e("span", { className: "mds-hero-value-glyph", children: r }) : /* @__PURE__ */ c(z, { children: [
+  return /* @__PURE__ */ e("span", { className: `mds-hero-value ${o}`, "data-ds-check": "hero-surface", children: /* @__PURE__ */ e("bdi", { dir: "ltr", children: r !== null ? /* @__PURE__ */ e("span", { className: "mds-hero-value-glyph", children: r }) : /* @__PURE__ */ c(z, { children: [
     /* @__PURE__ */ e("span", { className: "mds-hero-value-whole", children: s }),
     i ? /* @__PURE__ */ e("span", { className: "mds-hero-value-cents", children: i }) : null
   ] }) }) });
@@ -9701,7 +9720,7 @@ function Nc({
     N ? "" : "mds-object-card--passive",
     p
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("div", { ref: f, id: u, style: g, className: ["mds-object-card-wrap", h ? "mds-object-card-wrap--disabled" : "", p].filter(Boolean).join(" "), ...k, children: [
+  return /* @__PURE__ */ c("div", { ref: f, id: u, style: g, className: ["mds-object-card-wrap", h ? "mds-object-card-wrap--disabled" : "", p].filter(Boolean).join(" "), ...k, "data-ds-check": "object-card", children: [
     /* @__PURE__ */ c(
       v,
       {
@@ -9837,6 +9856,7 @@ function Pc({
   return /* @__PURE__ */ c(
     "button",
     {
+      "data-ds-check": "ask-button",
       ref: l,
       id: s,
       style: i,
@@ -9878,6 +9898,7 @@ function Mc({
   return /* @__PURE__ */ c(
     "button",
     {
+      "data-ds-check": "notifications-button",
       ref: l,
       id: s,
       style: i,
@@ -9918,6 +9939,7 @@ function Cc({
   return /* @__PURE__ */ c(
     "button",
     {
+      "data-ds-check": "project-switcher",
       ref: o,
       id: i,
       style: l,
@@ -9963,6 +9985,7 @@ function Hc({
   return /* @__PURE__ */ c(
     "div",
     {
+      "data-ds-check": "context-bar",
       ref: o,
       id: i,
       style: l,
@@ -10034,6 +10057,7 @@ function Lc({
   return /* @__PURE__ */ e(
     "div",
     {
+      "data-ds-check": "tab-bar",
       ref: l,
       id: s,
       style: i,
@@ -10079,7 +10103,7 @@ function Ic({
     a && n ? "mds-page-header--collapsed" : "",
     s
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("header", { ref: o, id: i, style: l, className: h, ...m, children: [
+  return /* @__PURE__ */ c("header", { ref: o, id: i, style: l, className: h, "data-ds-check": "page-header", ...m, children: [
     n,
     /* @__PURE__ */ e("h1", { className: "mds-page-header-title", children: t }),
     r ? /* @__PURE__ */ e("div", { className: "mds-page-header-end", children: r }) : null
@@ -10114,6 +10138,7 @@ function Vc({
   return /* @__PURE__ */ c(
     "span",
     {
+      "data-ds-check": "save-state",
       ref: s,
       id: a,
       style: r,
@@ -10158,6 +10183,7 @@ function Rc({
   return /* @__PURE__ */ c(
     "div",
     {
+      "data-ds-check": "toast",
       ref: l,
       id: s,
       style: i,
@@ -10418,6 +10444,7 @@ function yd({
   return /* @__PURE__ */ e(
     "div",
     {
+      "data-ds-check": "payment-progress",
       ref: l,
       id: s,
       style: i,
@@ -10723,7 +10750,7 @@ function em({
           a !== void 0 ? /* @__PURE__ */ e("span", { className: "mds-type-amount-row", children: /* @__PURE__ */ e(U, { value: a }) }) : null
         ] }),
         r || s || i ? /* @__PURE__ */ c("span", { className: "mds-order-card-time", children: [
-          /* @__PURE__ */ e("span", { className: "mds-order-card-time-icon", "aria-hidden": "true", children: /* @__PURE__ */ e(pt, { size: 16 }) }),
+          r ? /* @__PURE__ */ e("span", { className: "mds-order-card-time-icon", "aria-hidden": "true", children: /* @__PURE__ */ e(pt, { size: 16 }) }) : null,
           /* @__PURE__ */ e("span", { children: r }),
           i ? /* @__PURE__ */ e("span", { className: "mds-order-card-time-badge", children: i }) : s ? /* @__PURE__ */ e("span", { className: "mds-order-card-time-badge", children: /* @__PURE__ */ e(ce, { tone: s }) }) : null
         ] }) : null,
@@ -13879,6 +13906,7 @@ function Tu({
   ) : /* @__PURE__ */ e(
     "div",
     {
+      "data-ds-check": "quick-actions",
       ref: o,
       id: i,
       style: l,
@@ -13908,6 +13936,7 @@ function nl({
   return /* @__PURE__ */ c(
     "button",
     {
+      "data-ds-check": "choice-grid",
       type: "button",
       role: "radio",
       "aria-checked": n,
@@ -14058,6 +14087,7 @@ function $u({
   return /* @__PURE__ */ c(
     "div",
     {
+      "data-ds-check": "name-field",
       ref: p,
       id: m,
       style: h,
@@ -14141,6 +14171,7 @@ function Zu({
   return /* @__PURE__ */ c(
     "div",
     {
+      "data-ds-check": "date-line",
       ref: h,
       id: o,
       style: m,
@@ -14218,6 +14249,7 @@ function Lu({
   return /* @__PURE__ */ c(
     "div",
     {
+      "data-ds-check": "line-item-row",
       ref: g,
       id: p,
       style: u,
@@ -14315,6 +14347,7 @@ function _u({
           return /* @__PURE__ */ e(
             de,
             {
+              "data-ds-check": "review-card",
               variant: "secondary",
               size: "sm",
               "data-ds-exempt": "",

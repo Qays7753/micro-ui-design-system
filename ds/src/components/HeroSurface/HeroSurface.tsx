@@ -63,7 +63,7 @@ function HeroValue({ value }: { value?: string }) {
   const long = (value ?? '').length > 9;
   const sizeClass = long ? 'mds-hero-value--lg mds-number-lg' : 'mds-hero-value--hero mds-type-display-hero';
   return (
-    <span className={`mds-hero-value ${sizeClass}`}>
+    <span className={`mds-hero-value ${sizeClass}`} data-ds-check="hero-surface">
       {/* LTR isolation like Money: the full number keeps its logical
           digit order in the RTL line (A1 — «1,245.750» never reads
           «750.1,245»). */}

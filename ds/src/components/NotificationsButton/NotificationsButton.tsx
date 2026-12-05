@@ -45,6 +45,7 @@ export function NotificationsButton({
 
   return (
     <button
+      data-ds-check="notifications-button"
       ref={ref}
       id={id}
       style={style}

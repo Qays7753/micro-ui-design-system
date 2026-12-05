@@ -55,6 +55,7 @@ export function LineItemRow({
   const srQuantity = unit ? `${quantity} ${unit}` : `${quantity}`;
   return (
     <div
+      data-ds-check="line-item-row"
       ref={ref}
       id={id}
       style={style}

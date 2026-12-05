@@ -46,7 +46,7 @@ export function TextField({
   const inputId = id ? `${id}-input` : undefined;
 
   return (
-    <span ref={ref} id={id} style={style} className={classes} {...rest}>
+    <span ref={ref} id={id} style={style} className={classes} data-ds-check="text-field" {...rest}>
       <label className="mds-text-field-label mds-type-label" htmlFor={inputId}>
         {label}
         {/* Rule 67: optional fields ALONE carry the mark, one uniform shape:

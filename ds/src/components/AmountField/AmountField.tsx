@@ -81,7 +81,7 @@ export function AmountField({
   };
 
   return (
-    <div id={id} style={style} className={classes} {...rest}>
+    <div id={id} style={style} className={classes} data-ds-check="amount-field" {...rest}>
       <span className="mds-amount-field-label mds-type-label">{label}</span>
       <div className="mds-amount-field-box">
         <input

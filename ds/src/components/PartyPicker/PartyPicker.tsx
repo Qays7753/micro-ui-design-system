@@ -311,6 +311,7 @@ function AddRow({
   const srName = t('party.srAdd', { name, role: t(roleKey) });
   return (
     <button
+      data-ds-check="party-picker"
       type="button"
       className={classes}
       aria-label={srName}

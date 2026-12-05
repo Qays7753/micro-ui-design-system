@@ -59,7 +59,7 @@ export function DurationPicker({
     .join(' ');
 
   return (
-    <span ref={ref} id={id} style={style} className={classes} {...rest}>
+    <span ref={ref} id={id} style={style} className={classes} data-ds-check="duration-picker" {...rest}>
       <span className="mds-duration-field-label mds-type-label">{label}</span>
       <DurationFieldButton
         label={label}

@@ -279,7 +279,7 @@ function DayCell({
   );
 
   return (
-    <span className="mds-month-cell" role="gridcell" aria-selected={selected || rangeStart || rangeEnd || inRange ? true : undefined}>
+    <span className="mds-month-cell" role="gridcell" aria-selected={selected || rangeStart || rangeEnd || inRange ? true : undefined} data-ds-check="month-grid">
       {mode === 'view' ? (
         <span className="mds-month-cell-static" data-day={day.date}>
           {mark}

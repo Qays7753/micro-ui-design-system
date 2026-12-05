@@ -40,6 +40,7 @@ export function AmountVisibilityToggle({
 
   return (
     <button
+      data-ds-check="amount-visibility-toggle"
       ref={ref}
       id={id}
       style={style}

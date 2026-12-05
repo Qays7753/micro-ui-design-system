@@ -152,6 +152,7 @@ export function NameField({
   };
   return (
     <div
+      data-ds-check="name-field"
       ref={ref}
       id={id}
       style={style}

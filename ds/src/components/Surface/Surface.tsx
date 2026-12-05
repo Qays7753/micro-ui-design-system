@@ -39,7 +39,7 @@ export function Surface({
     .join(' ');
 
   return (
-    <div ref={ref} id={id} style={style} className={classes} {...rest}>
+    <div ref={ref} id={id} style={style} className={classes} data-ds-check="surface" {...rest}>
       {label || trailing ? (
         <div className="mds-surface-header">
           {label ? <h3 className="mds-surface-title">{label}</h3> : null}

@@ -92,6 +92,7 @@ export function ReviewCard({
                 const chosen = sending && choice.value === value;
                 return (
                   <Button
+                    data-ds-check="review-card"
                     key={choice.value}
                     variant="secondary"
                     size="sm"

@@ -13,6 +13,7 @@ import './Well.css';
 export function Well({ children, className, id, style, ref, ...rest }: WellProps) {
   return (
     <div
+      data-ds-check="well"
       ref={ref}
       id={id}
       style={style}

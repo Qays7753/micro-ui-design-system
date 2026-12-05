@@ -38,6 +38,7 @@ export function ProjectSwitcher({
 
   return (
     <button
+      data-ds-check="project-switcher"
       ref={ref}
       id={id}
       style={style}

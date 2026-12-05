@@ -35,7 +35,7 @@ export function Section({
   const classes = ['mds-section', className].filter(Boolean).join(' ');
 
   return (
-    <section ref={ref} id={id} style={style} className={classes} {...rest}>
+    <section ref={ref} id={id} style={style} className={classes} data-ds-check="section" {...rest}>
       <header className="mds-section-header">
         <h2 className="mds-section-title mds-type-title-section">{label}</h2>
         {caption !== undefined ? (

@@ -53,6 +53,7 @@ export function Toast({
 
   return (
     <div
+      data-ds-check="toast"
       ref={ref}
       id={id}
       style={style}
