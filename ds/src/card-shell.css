@@ -1,0 +1,44 @@
+/**
+ * card-shell.css — the shared card shell of the list cards (batch-2
+ * §2.3/2.4/3.1): QuoteCard, OrderCard, DebtCard, FundCard (and
+ * DeliveryRequestCard) compose this chrome instead of duplicating it —
+ * one definition.
+ *
+ * DIAGNOSIS-PHONE #18 (the third agent's phone round, 2026-12-05): the
+ * shell lived in ObjectCard/ObjectCard.css alone, so a bundle that does
+ * not use ObjectCard dropped its module — and with it the shell CSS — and
+ * every card listed above rendered with no surface and no hairline border
+ * (measured on the live simulation: background rgba(0,0,0,0), border 0).
+ * The owner's fix decision: the shell rides the styles entry exactly like
+ * error-row.css (the other shared class), imported unconditionally by
+ * ds/src/styles.css, so every consumer of @micro/ds carries it whatever
+ * components its bundler tree-shakes away.
+ */
+
+/* The shared card shell (batch-2 §2.3/2.4/3.1): the domain cards
+   compose this chrome instead of duplicating it — one definition. */
+.mds-card-shell {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--mds-layout-surface-padding-phone);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-xl);
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  transition: transform var(--mds-motion-press-in-ms) var(--mds-motion-press-in-ease);
+}
+
+.mds-card-shell--pressed {
+  transform: scale(0.98);
+  background-color: var(--mds-color-surface-pressed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-card-shell {
+    transition: none;
+  }
+}

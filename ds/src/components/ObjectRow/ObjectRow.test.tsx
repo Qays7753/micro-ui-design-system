@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
+import { EntityMark } from '../EntityMark/index';
 import { StatusBadge } from '../StatusBadge/index';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -124,6 +125,28 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     );
     expect(container.querySelector('.mds-object-row-icon')).not.toBeNull();
     expect(container.querySelector('.mds-entity-mark')).toBeNull();
+  });
+
+  it('the icon slot is a MINIMUM, never a fixed box — a larger leading node keeps layout.row-gap to the name (DIAGNOSIS-PHONE #21)', () => {
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    // the roles-screen defect: the fixed inline-size 20 clipped the slot so a
+    // 44 EntityMark overflowed into the name column (−26.5px) while the
+    // row's own gap stayed a dead letter. The slot is now content-sized
+    // with a 20 floor — the flex gap between ANY leading node and the text
+    // column is layout.row-gap again.
+    const slot = css.match(/\.mds-object-row-icon\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(slot).toContain('min-inline-size: var(--mds-size-icon-20)');
+    expect(slot).toContain('min-block-size: var(--mds-size-icon-20)');
+    // no FIXED inline-size/block-size declaration remains (the old clipper)
+    expect(slot).not.toMatch(/^\s*inline-size:/m);
+    expect(slot).not.toMatch(/^\s*block-size:/m);
+    // the row's own gap is the token the diagnosis demands
+    expect(css).toContain('gap: var(--mds-layout-row-gap)');
+    // the sim's exact specimen (ProjectSheet): an EntityMark NODE as leading
+    const { container } = render(
+      <ObjectRow label={TITLE} leading={<EntityMark value={TITLE} />} onPress={() => {}} />,
+    );
+    expect(container.querySelector('.mds-object-row-icon .mds-entity-mark')).not.toBeNull();
   });
 
   it('hides the end column entirely when both value and trailing are absent', () => {

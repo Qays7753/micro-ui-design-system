@@ -4,7 +4,9 @@
  * - Header: `title-section` title, then the count `caption-strong` in
  *   text-secondary 8 away, and at the line's end «الكل» `label-strong` in
  *   brand-text with the forward icon. All three share ONE baseline
- *   (align-items: baseline). The «الكل» is a 48 touch zone.
+ *   (align-items: baseline). The «الكل» is a 48 touch zone. The count is
+ *   NEUTRAL by default (ر-05/ف-ت6, DIAGNOSIS-PHONE #19); the waiting tone
+ *   is opt-in via countTone for the «يحتاجك» composition only.
  * - «الكل» never renders for an empty section (owner decision
  *   2026-11-25): a "see everything" link with nothing to see is noise.
  * - Spacing: header → surface 12 (layout.section-title-to-surface);
@@ -20,6 +22,7 @@ import './Section.css';
 export function Section({
   label,
   caption,
+  countTone = 'neutral',
   onPress,
   children,
   className,
@@ -33,13 +36,16 @@ export function Section({
   // Owner decision 2026-11-25: no «الكل» for an empty section.
   const showSeeAll = !empty && onPress !== undefined;
   const classes = ['mds-section', className].filter(Boolean).join(' ');
+  const countClasses = ['mds-section-count', countTone === 'waiting' ? 'mds-section-count--waiting' : '']
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <section ref={ref} id={id} style={style} className={classes} data-ds-check="section" {...rest}>
       <header className="mds-section-header">
         <h2 className="mds-section-title mds-type-title-section">{label}</h2>
         {caption !== undefined ? (
-          <span className="mds-section-count">{caption}</span>
+          <span className={countClasses}>{caption}</span>
         ) : null}
         {showSeeAll ? (
           <button

@@ -3144,6 +3144,18 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "مع عدد";
     };
+    readonly 'state.waitingCount': {
+        readonly kind: "badge";
+        readonly text: "عدد بانتظارك";
+    };
+    readonly 'state.markLeadNode': {
+        readonly kind: "badge";
+        readonly text: "علامة قائمة";
+    };
+    readonly 'state.deliveryIcons': {
+        readonly kind: "badge";
+        readonly text: "أيقونات التوصيل";
+    };
     readonly 'state.emptySection': {
         readonly kind: "badge";
         readonly text: "فارغ";
@@ -8353,6 +8365,18 @@ export declare const ar: {
     'state.withCount': {
         readonly kind: "badge";
         readonly text: "مع عدد";
+    };
+    'state.waitingCount': {
+        readonly kind: "badge";
+        readonly text: "عدد بانتظارك";
+    };
+    'state.markLeadNode': {
+        readonly kind: "badge";
+        readonly text: "علامة قائمة";
+    };
+    'state.deliveryIcons': {
+        readonly kind: "badge";
+        readonly text: "أيقونات التوصيل";
     };
     'state.emptySection': {
         readonly kind: "badge";

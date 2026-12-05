@@ -20,7 +20,7 @@
 import { useEffect, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
@@ -1435,6 +1435,24 @@ export function App() {
               <BackIcon />
             </IconButton>
           </div>
+          <div className="lab-row lab-row--full" data-ds-check="delivery-icons">
+            <span className="lab-label">{t('state.deliveryIcons')}</span>
+            {/* أ1 (spec 3.1 §2.4): the four delivery icons at their documented
+                weights and sizes — favorite (heart) regular/fill 20 and fill 24
+                (the ContextBar size), rating (star) fill/bold 14 and fill 24,
+                copy regular 24, route (path) bold 14. Presentational, no press. */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', color: 'var(--mds-color-text-secondary)' }}>
+              <FavoriteIcon size={20} />
+              <FavoriteIcon size={20} weight="fill" />
+              <FavoriteIcon size={24} weight="fill" />
+              <RatingIcon size={14} />
+              <RatingIcon size={14} weight="bold" />
+              <RatingIcon size={24} />
+              <CopyIcon />
+              <RouteIcon />
+              <RatingIcon size={32} />
+            </div>
+          </div>
         </section>
 
         {/* ---- TextField (BRIEF 9.3, 23.24(10)) ---- */}
@@ -1651,6 +1669,23 @@ export function App() {
                   <div className="lab-row-entity">
                     <span className="lab-name">{parties[1]}</span>
                     <Money value={amounts[1]} />
+                  </div>
+                </Well>
+              </Surface>
+            </Section>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.waitingCount')}</span>
+            {/* DIAGNOSIS-PHONE #19 (ر-05/ف-ت6): the count is NEUTRAL by
+                default — caption-strong in text-secondary, no badge. The
+                waiting tone is OPT-IN where the composition means «يحتاجك»:
+                countTone="waiting" restores the badge anatomy, here only. */}
+            <Section label={t('title.needsYou')} caption={3} countTone="waiting" onPress={() => setAllOpen(true)}>
+              <Surface>
+                <Well>
+                  <div className="lab-row-entity">
+                    <span className="lab-name">{parties[2]}</span>
+                    <Money value={amounts[2]} />
                   </div>
                 </Well>
               </Surface>
@@ -3395,6 +3430,23 @@ export function App() {
                 />
                 <ObjectRow label={t('row.sampleTitle')} value="980" onPress={() => setObjectOpen(true)} />
               </div>
+            </Surface>
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.markLeadNode')}</span>
+            <Surface>
+              {/* DIAGNOSIS-PHONE #21 (the roles screen / project switcher):
+                  the sim's exact specimen — an EntityMark NODE as `leading`.
+                  The icon slot is content-sized (min 20), so the 44 mark
+                  keeps layout.row-gap to the name instead of overflowing
+                  into the title column. Press opens the same object sheet
+                  (the lab-live contract: every interactive works). */}
+              <ObjectRow
+                label={projects[0] ?? t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leading={<EntityMark value={projects[0] ?? t('row.sampleTitle')} />}
+                onPress={() => setObjectOpen(true)}
+              />
             </Surface>
           </div>
           <div className="lab-row lab-row--full">

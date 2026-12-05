@@ -16,10 +16,29 @@ What it measures on the MERGED tree, both engines:
      sheet — press accepted, not swallowed by the label above it).
 """
 import json
+import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2] if (Path(__file__).resolve().parent.name == 'ds-gates') else Path('/home/z/my-project/ds-work')
+
+def _repo_root() -> Path:
+    """The repo root, resolved portably (no machine-absolute path —
+    ds-banned/machine-paths): in-place run (tools/ds-gates/) uses the file's
+    own tree; a copied probe (another checkout) walks up from the CWD, and
+    DS_PROBE_ROOT overrides everything."""
+    here = Path(__file__).resolve()
+    if here.parent.name == 'ds-gates':
+        return here.parents[2]
+    env = os.environ.get('DS_PROBE_ROOT')
+    if env:
+        return Path(env)
+    for cand in [Path.cwd(), *Path.cwd().parents]:
+        if (cand / 'tools' / 'ds-gates' / 'common.py').is_file():
+            return cand
+    raise SystemExit('probe-sheet480: run from the repository root, or set DS_PROBE_ROOT')
+
+
+ROOT = _repo_root()
 sys.path.insert(0, str(ROOT / 'tools' / 'ds-gates'))
 
 from common import LocalServer, browser_session, DEFAULT_CONTEXT  # noqa: E402
