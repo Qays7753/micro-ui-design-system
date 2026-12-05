@@ -21,8 +21,15 @@ async function press(el: Element) {
   });
 }
 
-function type(label: RegExp, value: string) {
-  const field = screen.getByLabelText(label) as HTMLInputElement;
+
+/** صف حزب داخل ورقة منتقي العميل المفتوحة (الخلفية خلفها تكرر الأسماء). */
+function partyRow(name: RegExp): HTMLElement {
+  return [...document.querySelectorAll<HTMLElement>('.mds-party-sheet button')]
+    .find((b) => name.test(b.textContent ?? ''))!;
+}
+
+function type(label: RegExp, value: string, selector?: string) {
+  const field = screen.getByLabelText(label, selector ? { selector } : {}) as HTMLInputElement;
   fireEvent.change(field, { target: { value } });
 }
 
@@ -66,30 +73,46 @@ test('بند 1: التقويم طريقة عرض لنفس الشاشة — ال�
   test('ر3.1: طلب جديد لسلمى 45 د غدًا 4:00 م بحالة مؤكد', async () => {
     await ownerOrders();
     await press(screen.getByText('طلب جديد'));
-    type(/العميل/, 'سلمى الحوراني');
+    // العميل — PartyPicker الحقيقي: حقل العميل ← سلمى من العملاء المعروفين.
+    await press(screen.getByRole('button', { name: /^العميل/ }));
+    await press(partyRow(/سلمى الحوراني/));
     type(/المحتوى/, 'فستان سهرة');
     type(/السعر/, '45');
-    await press(screen.getByText('غدًا'));
-    type(/الوقت/, '4:00 م');
+    // الموعد — DatePicker الحقيقي: غدًا 28 من شبكة الشهر.
+    await press(screen.getByRole('button', { name: 'موعد التسليم' }));
+    await press(screen.getByText('28').closest('button')!);
+    // الوقت — TimePicker الحقيقي: 4:00 م (م ← 4 ← 00 ← اعتمد).
+    await press(screen.getByRole('button', { name: 'وقت التسليم' }));
+    await press(screen.getByText('م').closest('button')!);
+    await press(screen.getByText('4').closest('button')!);
+    await press(screen.getByText('00').closest('button')!);
+    await press(screen.getByText('اعتمد الوقت'));
     await press(screen.getByText('احفظ الطلب'));
     // الطلب الجديد في «الجارية» بصف OrderRow الحقيقي: الاسم والمحتوى سطران
     expect(screen.getAllByText('سلمى الحوراني').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/فستان سهرة · طلب/).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('الوقت يُطبَّع: «16:00» و«4:00 م» يصيران 16:00، والخطأ له رسالة', async () => {
+  test('الوقت منتقي لا كتابة: م + 4 + 00 تصير 16:00، ولا خطأ وقت ممكن', async () => {
     await ownerOrders();
     await press(screen.getByText('طلب جديد'));
-    type(/العميل/, 'ندى الشوابكه');
+    await press(screen.getByRole('button', { name: /^العميل/ }));
+    // ليست من العملاء المعروفين — اكتبها في بحث الورقة واختر صف الإضافة.
+    type(/العميل/, 'ندى الشوابكه', 'input');
+    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+    await press(partyRow(/ندى الشوابكه/));
     type(/السعر/, '30');
-    await press(screen.getByText('غدًا'));
-    type(/الوقت/, '16:00');
-    // لا رسالة خطأ
+    await press(screen.getByRole('button', { name: 'موعد التسليم' }));
+    await press(screen.getByText('28').closest('button')!);
+    // م + 4 + 00 — لا نص حر فلا خطأ وقت أصلاً (منتقي لا كتابة حرة).
+    await press(screen.getByRole('button', { name: 'وقت التسليم' }));
+    await press(screen.getByText('م').closest('button')!);
+    await press(screen.getByText('4').closest('button')!);
+    await press(screen.getByText('00').closest('button')!);
+    await press(screen.getByText('اعتمد الوقت'));
     expect(screen.queryByText('اكتب الوقت مثل 4:00 م أو 16:00.')).toBeNull();
-    type(/الوقت/, 'خمسة');
-    expect(screen.getByText('اكتب الوقت مثل 4:00 م أو 16:00.')).toBeTruthy();
     const save = screen.getByText('احفظ الطلب').closest('button')!;
-    expect(save.hasAttribute('disabled')).toBe(true);
+    expect(save.hasAttribute('disabled')).toBe(false);
   });
 
   test('الحفظ معطّل بلا عميل أو موعد، والسبب مكتوب', async () => {
@@ -98,9 +121,13 @@ test('بند 1: التقويم طريقة عرض لنفس الشاشة — ال�
     const save = screen.getByText('احفظ الطلب').closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
     expect(screen.getByText('اكتب اسم العميل.')).toBeTruthy();
-    type(/العميل/, 'خالد الزعبي');
+    // العميل — منتقي العميل الحقيقي: خالد من العملاء المعروفين.
+    await press(screen.getByRole('button', { name: /^العميل/ }));
+    await press(partyRow(/خالد الزعبي/));
     expect(screen.getByText('اختر موعد التسليم.')).toBeTruthy();
-    await press(screen.getByText('اليوم'));
+    // الموعد — شبكة الشهر: اليوم 27 نفسه.
+    await press(screen.getByRole('button', { name: 'موعد التسليم' }));
+    await press(screen.getByText('27').closest('button')!);
     // السعر فارغ لا يمنع الحفظ — يُحفظ مسودة (ر3.1's expected error path)
     const saveBtn = screen.getByText('احفظ الطلب').closest('button')!;
     expect(saveBtn.hasAttribute('disabled')).toBe(false);

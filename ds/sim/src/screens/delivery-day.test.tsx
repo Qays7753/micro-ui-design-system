@@ -77,14 +77,20 @@ describe('جولة المستخدم — التوصيل يعمل من أولها 
     // الحفظ معطّل حتى اكتمال الحقول
     const save = screen.getByText('أرسل الطلب').closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
-    // حقول الورقة داخل مدخلاتها (بطاقة التوصيل الحقيقية خلف الورقة تحمل
-    //  «من طبربور» في aria-labelها فنحصر الحقول في المدخلات)
+    // حقلا من/إلى حقلا نص (مواصفة §4.10 نفسها) — بطاقة التوصيل الحقيقية
+    //  خلف الورقة تحمل «من طبربور» في aria-labelها فنحصر الحقول في المدخلات
     type(/من/, 'طبربور', 'input, textarea');
     type(/إلى/, 'الزرقاء، حي معصوم', 'input, textarea');
-    type(/الوقت/, '4:00 م', 'input, textarea');
+    // الوقت — TimePicker الحقيقي: 4:00 م (م ← 4 ← 00 ← اعتمد).
+    await press(screen.getByRole('button', { name: 'وقت التوصيل' }));
+    await press(screen.getByText('م').closest('button')!);
+    await press(screen.getByText('4').closest('button')!);
+    await press(screen.getByText('00').closest('button')!);
+    await press(screen.getByText('اعتمد الوقت'));
     type(/الوصف/, 'كرتونتين قماش', 'input, textarea');
-    // السائق: عمر الزعبي (المعتمد وحده يظهر)
-    await press(screen.getByText('عمر الزعبي'));
+    // السائق — PartyPicker الحقيقي: عمر الزعبي (المعتمد وحده يظهر)
+    await press(screen.getByRole('button', { name: /^السائق/ }));
+    await press(screen.getByText('عمر الزعبي').closest('button')!);
     expect(save.hasAttribute('disabled')).toBe(false);
     await press(save);
     // الورقة أُغلقت: الطلب أُنشئ (بانتظار عرض سعر في الجارية)

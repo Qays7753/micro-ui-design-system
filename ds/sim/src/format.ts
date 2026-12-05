@@ -60,3 +60,20 @@ export function parseTimeInput(raw: string): string | null {
   }
   return `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
 }
+
+/** Minutes since midnight → ISO 'HH:MM' (TimePicker's field → the form input). */
+export function minutesToClock(minutes: number): string {
+  return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+}
+
+/** Padded 'DD/MM/YYYY' → ISO 'YYYY-MM-DD' (the date fields' value → the input). */
+export function displayToIso(display: string): string {
+  const [d, m, y] = display.split('/');
+  return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
+/** ISO 'YYYY-MM-DD' → padded 'DD/MM/YYYY' (the pickers' min/max display form). */
+export function isoToDisplay(iso: string): string {
+  const [y, m, d] = iso.split('-');
+  return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
+}

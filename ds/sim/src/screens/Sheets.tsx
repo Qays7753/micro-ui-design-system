@@ -26,12 +26,15 @@ import {
   AmountsShownIcon,
   Button,
   ContactBar,
+  DateQuickChips,
+  DatePicker,
   DebtCard,
   DraftIcon,
   EmptyState,
   ChoiceGrid,
   DateLine,
   EntityMark,
+  EvidenceSlot,
   FundCard,
   FundPicker,
   Gallery,
@@ -65,7 +68,7 @@ import {
   Surface,
   TextArea,
   TextField,
-  Toggle,
+  TimePicker,
   VoiceInput,
 } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
@@ -77,7 +80,7 @@ import type { Movement } from '../data/types';
 import { EXPENSE_CATEGORIES, QUICK_ACTIONS, SCREEN_NAMES } from '../texts';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../state/types';
-import { LaterMark, LaterComp, moneyText, simPhotoDataUrl, todayNeedsYouList, whenLine } from './parts';
+import { LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList, whenLine } from './parts';
 import { SaveButton } from '../motion/saveButton';
 import { useExpandInPlace } from '../motion/expandInPlace';
 import { MicroSymbol } from '../motion/MicroSymbol';
@@ -85,7 +88,7 @@ import { minutesSinceOpen } from '../clock';
 import { todayISO } from '../state/clock';
 import { askRoleOf, availableQuestions } from '../ask/ask';
 import { DecisionSheet, DriverDecisionSheet } from './reviewer/ReviewerSheets';
-import { dateDisplay, parseTimeInput, time12 } from '../format';
+import { dateDisplay, minutesToClock, displayToIso, isoToDisplay, time12 } from '../format';
 
 /** ت16 — الصوت (الملحق قسم 9): مستوى الميكروفون يُغذى كل 50ms أو أقل
  *  (ح36: التنعيم τ=50/200 على الرمز) — مولّد مستوى مصطنع (محاكاة لا
@@ -1408,61 +1411,55 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
   );
 }
 
-/** The order form (مانج P-60's ورقة الطلب — أعادتها MC3) — جولة المستخدم: the form WORKS.
- *  The customer/date/time pickers are still markers; until they mount the
- *  sim offers TEMPORARY real inputs (a TextField for the customer, اليوم /
- *  غدًا / بعد غد chips for the date, a TextField parsing «4:00 م» for the
- *  time) — documented in REPORT-SIM as a temporary accommodation. Without a
- *  price the order saves ببيانات غير مكتملة (أ2: بداية الطلب «مجدول» ولا
- *  «مسودة» ولا «اتفاق مبدئي» في مانج). */
+/** The order form (مانج P-60's ورقة الطلب — أعادتها MC3) — جولة المستخدم:
+ *  the form WORKS with the REAL pickers: العميل بـPartyPicker (وضع العميل:
+ *  العملاء المعروفون من بيانات المحاكاة + صف الإضافة)، والموعد بـDatePicker
+ *  (يوم من شبكة الشهر — أقرب يوم قابل للاختيار اليوم نفسه)، والوقت
+ *  بـTimePicker (ساعة ودقائق وص/م في ورقته). بلا سعر تُحفظ بيانات غير
+ *  مكتملة (أ2: بداية الطلب «مجدول»). */
 export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
   // ح39 — «إظهار المزيد»: الملاحظة الاختيارية تُطوى وتتوسع في
   // المكان بالقصّ (الاستعمال الحقيقي للأداة في المحاكاة).
   const expandRef = useRef<HTMLDivElement | null>(null);
   const expand = useExpandInPlace(expandRef);
   const dispatch = useSimDispatch();
+  const state = useSim();
   const [form, setForm] = useState<{
     customer: string;
     content: string;
     price: string;
-    dueDay: 'today' | 'tomorrow' | 'afterTomorrow' | null;
-    time: string;
+    /** DD/MM/YYYY — صيغة حقل التاريخ (الشبكة تعيده هكذا). */
+    dueDate: string | undefined;
+    /** دقائق من منتصف الليل — صيغة حقل الوقت. */
+    minutes: number | undefined;
     note: string;
     /** أ9: بنود الطلب — من LineItemRow (المنتج والكمية والسعر). */
     lines: readonly { product: string; qty: number; unit: string; price: number }[];
-  }>({ customer: '', content: '', price: '', dueDay: null, time: '', note: '', lines: [] });
-  const DUE_DAYS: readonly { value: 'today' | 'tomorrow' | 'afterTomorrow'; label: string; iso: string }[] = [
-    { value: 'today', label: 'اليوم', iso: '2026-11-27' },
-    { value: 'tomorrow', label: 'غدًا', iso: '2026-11-28' },
-    { value: 'afterTomorrow', label: 'بعد غد', iso: '2026-11-29' },
-  ];
-  const timeIso = form.time.trim() ? parseTimeInput(form.time) : null;
-  const timeInvalid = form.time.trim() !== '' && timeIso === null;
+  }>({ customer: '', content: '', price: '', dueDate: undefined, minutes: undefined, note: '', lines: [] });
+  const customerOptions = [...new Set(state.orders.map((o) => o.customer))].map((c) => ({ value: c, label: c }));
+  const timeIso = form.minutes !== undefined ? minutesToClock(form.minutes) : null;
   const missingCustomer = !form.customer.trim();
-  const missingDate = form.dueDay === null;
+  const missingDate = form.dueDate === undefined;
   const priceValue = form.price.trim() === '' ? null : Math.round(Number.parseFloat(form.price) * 1000);
   const priceInvalid = priceValue !== null && (!Number.isFinite(priceValue) || priceValue <= 0);
   // ر3.1's expected error: بلا سعر تُحفظ بيانات غير مكتملة — النقص لا يمنع الحفظ.
-  const blocked = missingCustomer || missingDate || timeInvalid || priceInvalid;
+  const blocked = missingCustomer || missingDate || priceInvalid;
   const blockedReason = missingCustomer
     ? 'اكتب اسم العميل.'
     : missingDate
       ? 'اختر موعد التسليم.'
       : priceInvalid
         ? 'اكتب سعرًا صحيحًا — أو اتركه فارغًا ليُحفظ ببيانات غير مكتملة.'
-        : null; // خطأ الوقت يظهر تحت حقل الوقت نفسه — لا تكرار
+        : null;
   return (
     <Sheet label="طلب جديد" variant="form" onDismiss={onDismiss}>
       <SheetBody>
-        <div className="sim-later-inline" data-sim-later="PartyPicker">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PartyPicker" /></span>
-          <span className="sim-later__note">بديل مؤقت: كتابة الاسم مباشرة</span>
-        </div>
-        <TextField
+        <PartyPicker
           label="العميل"
-          placeholder="مثال: سلمى الحوراني"
-          value={form.customer}
-          onChange={(customer) => setForm((f) => ({ ...f, customer }))}
+          mode="client"
+          items={customerOptions}
+          value={form.customer ? { value: form.customer, label: form.customer } : undefined}
+          onChange={(p) => setForm((f) => ({ ...f, customer: p?.label ?? '' }))}
         />
         <TextArea
           label="المحتوى"
@@ -1474,28 +1471,17 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
           value={form.price}
           onChange={(price) => setForm((f) => ({ ...f, price }))}
         />
-        <div className="sim-later-inline" data-sim-later="DatePicker">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="DatePicker" /></span>
-          <span className="sim-later__note">بديل مؤقت: اليوم / غدًا / بعد غد</span>
-        </div>
-        <SegmentedControl
-          leading={DUE_DAYS.map((d) => ({ value: d.value, label: d.label }))}
-          value={form.dueDay ?? ''}
-          onChange={(v) => setForm((f) => ({ ...f, dueDay: v as 'today' | 'tomorrow' | 'afterTomorrow' }))}
+        <DatePicker
           label="موعد التسليم"
+          value={form.dueDate}
+          min={isoToDisplay(SIM_TODAY)}
+          onChange={(v) => setForm((f) => ({ ...f, dueDate: v }))}
         />
-        <div className="sim-later-inline" data-sim-later="TimePicker">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="TimePicker" /></span>
-          <span className="sim-later__note">بديل مؤقت: كتابة الوقت</span>
-        </div>
-        <TextField
-          label="الوقت"
-          placeholder="مثال: 4:00 م أو 16:00"
-          value={form.time}
-          onChange={(time) => setForm((f) => ({ ...f, time }))}
-          caption="اختياري"
+        <TimePicker
+          label="وقت التسليم"
+          value={form.minutes}
+          onChange={(v) => setForm((f) => ({ ...f, minutes: v }))}
         />
-        {timeInvalid ? <p className="sim-form-help sim-form-help--error">اكتب الوقت مثل 4:00 م أو 16:00.</p> : null}
         <div className="sim-expand" ref={expandRef} style={expand.clipStyle} data-sim-expand={expand.expanded ? 'open' : 'closed'}>
           <TextArea
             label="ملاحظة"
@@ -1551,16 +1537,14 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
         <SaveState saveState="draft" />
         <SaveButton
           label="احفظ الطلب"
-          disabled={blocked || timeInvalid}
+          disabled={blocked}
           save={() => {
-            if (blocked || timeInvalid) return;
-            const iso = DUE_DAYS.find((d) => d.value === form.dueDay)?.iso;
-            if (!iso) return;
+            if (blocked || !form.dueDate) return;
             const input: OrderInput = {
               customer: form.customer.trim(),
               content: form.content,
               price: priceValue,
-              dueDate: iso,
+              dueDate: displayToIso(form.dueDate),
               time: timeIso,
               durationMinutes: null,
               ...(form.lines.length ? { lines: form.lines } : {}),
@@ -1575,70 +1559,65 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
 }
 
 /** The delivery form (م1 §4.10's ورقة «اطلب توصيلاً») — جولة المستخدم: the
- *  form WORKS. The location/date/time/driver pickers are still markers; the
- *  sim offers TEMPORARY real inputs (from/to TextFields with the known
- *  areas' placeholders, اليوم/غدًا chips, a time TextField parsing «4:00 م»،
- *  and a driver SegmentedControl over the APPROVED drivers only) — the
- *  temporary accommodation is documented in REPORT-SIM. */
+ *  form WORKS with its real parts: من/إلى حقلا نص (مواصفة §4.10 نفسها —
+ *  «LocationSlot «من» و«إلى» (حقلا نص)»)، واليوم بـDateQuickChips الحقيقية
+ *  (اليوم/غدًا + «تاريخ آخر» من شبكة الشهر)، والوقت بـTimePicker الحقيقي،
+ *  والسائق بـPartyPicker (السائقون المعتمدون — مواصفة §4.10 «بوضع
+ *  السائقين المعتمدين»). */
 export function NewDeliverySheet({ onDismiss }: { onDismiss: () => void }) {
   const dispatch = useSimDispatch();
   const state = useSim();
   const [form, setForm] = useState<{
     from: string;
     to: string;
-    day: 'today' | 'tomorrow';
-    time: string;
+    /** DD/MM/YYYY — صيغة رقائق التاريخ. */
+    day: string;
+    /** دقائق من منتصف الليل — صيغة حقل الوقت. */
+    minutes: number | undefined;
     description: string;
     driver: string | null;
-  }>({ from: '', to: '', day: 'today', time: '', description: '', driver: null });
+  }>({ from: '', to: '', day: isoToDisplay(SIM_TODAY), minutes: undefined, description: '', driver: null });
   const approvedDrivers = state.drivers.filter((d) => d.status === 'approved');
-  const timeIso = form.time.trim() ? parseTimeInput(form.time) : null;
-  const timeInvalid = form.time.trim() !== '' && timeIso === null;
+  const driverOptions = approvedDrivers.map((d) => ({ value: d.id, label: d.name, caption: d.phone }));
+  // غد اليوم المثبت — رقاقة «غدًا» (DD/MM/YYYY).
+  const tomorrowIso = (() => {
+    const d = new Date(`${SIM_TODAY}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + 1);
+    return d.toISOString().slice(0, 10);
+  })();
   const complete =
-    form.from.trim() !== '' && form.to.trim() !== '' && form.driver !== null && !timeInvalid;
+    form.from.trim() !== '' && form.to.trim() !== '' && form.driver !== null;
   return (
     <Sheet label="اطلب توصيلاً" variant="form" onDismiss={onDismiss}>
       <SheetBody>
-        <div className="sim-later-inline" data-sim-later="LocationSlot">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="LocationSlot" /></span>
-          <span className="sim-later__note">بديل مؤقت: كتابة المنطتين مباشرة</span>
-        </div>
         <TextField label="من" placeholder="مثال: طبربور" value={form.from} onChange={(from) => setForm((f) => ({ ...f, from }))} />
         <TextField label="إلى" placeholder="مثال: الزرقاء، حي معصوم" value={form.to} onChange={(to) => setForm((f) => ({ ...f, to }))} />
-        <div className="sim-later-inline" data-sim-later="DateQuickChips">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="DateQuickChips" /></span>
-          <span className="sim-later__note">بديل مؤقت: اليوم / غدًا</span>
-        </div>
-        <SegmentedControl
-          leading={[
-            { value: 'today', label: 'اليوم' },
-            { value: 'tomorrow', label: 'غدًا' },
-          ]}
-          value={form.day}
-          onChange={(v) => setForm((f) => ({ ...f, day: v as 'today' | 'tomorrow' }))}
+        <DateQuickChips
           label="اليوم"
+          items={[
+            { value: isoToDisplay(SIM_TODAY), label: 'اليوم' },
+            { value: isoToDisplay(tomorrowIso), label: 'غدًا' },
+          ]}
+          min={isoToDisplay(SIM_TODAY)}
+          value={form.day}
+          onChange={(v) => setForm((f) => ({ ...f, day: v }))}
         />
-        <div className="sim-later-inline" data-sim-later="TimePicker">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="TimePicker" /></span>
-          <span className="sim-later__note">بديل مؤقت: كتابة الوقت</span>
-        </div>
-        <TextField label="الوقت" placeholder="مثال: 4:00 م أو 16:00" value={form.time} onChange={(time) => setForm((f) => ({ ...f, time }))} caption="اختياري" />
-        {timeInvalid ? <p className="sim-form-help sim-form-help--error">اكتب الوقت مثل 4:00 م أو 16:00.</p> : null}
+        <TimePicker
+          label="وقت التوصيل"
+          value={form.minutes}
+          onChange={(v) => setForm((f) => ({ ...f, minutes: v }))}
+        />
         <TextArea
           label="الوصف"
           value={form.description}
           onChange={(description) => setForm((f) => ({ ...f, description }))}
           caption="اختياري"
         />
-        <div className="sim-later-inline" data-sim-later="PartyPicker">
-          <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PartyPicker" /></span>
-          <span className="sim-later__note">بديل مؤقت: السائقون المعتمدون</span>
-        </div>
-        <SegmentedControl
-          leading={approvedDrivers.map((d) => ({ value: d.id, label: d.name }))}
-          value={form.driver ?? ''}
-          onChange={(v) => setForm((f) => ({ ...f, driver: approvedDrivers.find((d) => d.id === v)?.name ?? null }))}
+        <PartyPicker
           label="السائق"
+          items={driverOptions}
+          value={form.driver ? { value: form.driver, label: form.driver } : undefined}
+          onChange={(p) => setForm((f) => ({ ...f, driver: p?.label ?? null }))}
         />
         <SaveState saveState="draft" />
         {!complete ? (
@@ -1651,12 +1630,11 @@ export function NewDeliverySheet({ onDismiss }: { onDismiss: () => void }) {
           disabled={!complete}
           onPress={() => {
             if (!complete || !form.driver) return;
-            const iso = form.day === 'tomorrow' ? '2026-11-28' : '2026-11-27';
             const input: DeliveryInput = {
               from: form.from.trim(),
               to: form.to.trim(),
-              date: iso,
-              time: timeIso,
+              date: displayToIso(form.day),
+              time: form.minutes !== undefined ? minutesToClock(form.minutes) : null,
               content: form.description,
               driver: form.driver,
             };
@@ -1669,9 +1647,10 @@ export function NewDeliverySheet({ onDismiss }: { onDismiss: () => void }) {
   );
 }
 
-/** جولة المستخدم: the driver's quote form inside ت4's sheet (ر4.1's engine —
- *  the real DriverJobCard mounts its own in part B; this is the sim's
- *  temporary form with the marker riding it). */
+/** جولة المستخدم: the driver's quote form inside ت4's sheet — البطاقة
+ *  الحقيقية على شاشة السائق تحمل النموذج نفسه (الوحدة 1)، وهذه نسخة
+ *  الورقة بحقوله الحقيقية (المكون من الوحدة 1 أيضًا يفتح الورقة من
+ *  البطاقة فتظل طريقًا ثانيًا للنموذج ذاته). */
 function DriverQuoteForm({ deliveryId }: { deliveryId: string }) {
   const dispatch = useSimDispatch();
   const [amount, setAmount] = useState('');
@@ -1679,10 +1658,6 @@ function DriverQuoteForm({ deliveryId }: { deliveryId: string }) {
   const ok = Number.isFinite(fils) && fils > 0;
   return (
     <>
-      <div className="sim-later-inline" data-sim-later="QuoteForm">
-        <span className="sim-later__name">يُركَّب لاحقًا: نموذج العرض داخل <LaterComp name="DriverJobCard" /></span>
-        <span className="sim-later__note">بديل مؤقت — السعر حقيقي ويُستبدل العرض السابق</span>
-      </div>
       <AmountField label="سعرك" value={amount} onChange={setAmount} caption="بالدينار" />
       <ActionBar
         label="أرسل العرض"
@@ -1697,19 +1672,21 @@ function DriverQuoteForm({ deliveryId }: { deliveryId: string }) {
   );
 }
 
-/** جولة المستخدم: the driver's completion on ت3 — the photo is a temporary
- *  toggle until PhotoUploader mounts (ر4.3: without it the button is
- *  disabled with its reason; SlideToConfirm rides the real card in part B). */
+/** جولة المستخدم: the driver's completion on ت3 — الإثبات ببطاقة
+ *  الالتقاط الحقيقية (EvidenceSlot §4.6 — التعذير/السحب الحقيقيان على
+ *  البطاقة نفسها في شاشة السائق؛ هنا زر الإتمام معطّل حتى الصورة
+ *  كبطاقة البطاقة نفسها). */
 function DriverCompleteForm({ deliveryId }: { deliveryId: string }) {
   const dispatch = useSimDispatch();
-  const [photo, setPhoto] = useState(false);
+  // الصورة في المحاكاة (SVG بيانات) — الكاميرا الحقيقية خارج المحاكاة.
+  const [photo, setPhoto] = useState<string | undefined>(undefined);
   return (
     <>
-      <div className="sim-later-inline" data-sim-later="PhotoUploader">
-        <span className="sim-later__name">يُركَّب لاحقًا: <LaterComp name="PhotoUploader" /></span>
-        <span className="sim-later__note">بديل مؤقت: تأكيد رفع صورة الإثبات</span>
-      </div>
-      <Toggle label="صورة الإثبات أُرفقت (مؤقت حتى يُركَّب رافع الصور)" selected={photo} onChange={setPhoto} />
+      <EvidenceSlot
+        mode="photo"
+        value={photo}
+        onChange={(v) => setPhoto(v ? simPhotoDataUrl() : undefined)}
+      />
       <ActionBar
         label="تمّ التسليم"
         disabled={!photo}
