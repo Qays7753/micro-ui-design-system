@@ -13,17 +13,14 @@
 import {
   BalanceRow,
   Button,
-  InlineBanner,
   IssueProposalCard,
   MetricSmall,
   Money,
   ObjectRow,
-  OrderCard,
   OrderRow,
   PageHeader,
   QuoteCard,
   Section,
-  StatusBadge,
   Surface,
   useAmountVisibility,
 } from '@micro/ds';
@@ -97,6 +94,12 @@ export function TodayScreen() {
   const needs = todayNeedsAfterManag(state);
   const visibleNeeds = needs.slice(0, 3);
 
+  // و-1/أ14: بطاقة الموقف (الرصيد السالب) هي سطح التركيز حين تُرى —
+  // وإلا فأول قسمَي المتأخرة يأخذه (سطح تركيز واحد في الشاشة، ف-ل2).
+  const situation = view.movements.some((m) => m.saved)
+    && FUNDS.some((f) => fundBalance(view.movements, f.id) < 0);
+  const focusFirstOverdue = !situation;
+
   // ق2 — البلاطات حُذفت من هذه الشاشة؛ تكرارها للرصيد وعدد الطلبات كان
   // يطيل الشاشة ويمحو التسلسل البصري (ف-ت2/ف-ب4).
 
@@ -110,16 +113,21 @@ export function TodayScreen() {
       <PageHeader label={SCREEN_NAMES.today} />
       <div className="sim-screen__body sim-screen__body--with-quickbar">
         <p className="sim-screen__date">{TODAY_LINE}</p>
-        {view.movements.some((m) => m.saved) && FUNDS.some((f) => fundBalance(view.movements, f.id) < 0) ? (
-          <InlineBanner
-            tone="info"
-            label={NOW_SECTIONS.negativeBanner}
-            trailing={
-              <button type="button" className="sim-toast-undo" onClick={() => dispatch({ type: 'ui/openSheet', id: 'recon' })}>
-                {NOW_SECTIONS.startRecon}
-              </button>
-            }
-          />
+        {/* و-1: بطاقة الموقف الوحيدة إن وُجدت — Surface focus: جملة body +
+            زر ثانوي (mode=focus داخل سطح التركيز، أ14) — هي سطح تركيز
+            الشاشة حين تُرى، فلا يأخذه قسم المتأخرة تحتها. */}
+        {situation ? (
+          <Surface focus className="sim-situation-card">
+            <p className="sim-situation-line">{NOW_SECTIONS.negativeBanner}</p>
+            <Button
+              size="sm"
+              variant="secondary"
+              mode="focus"
+              onPress={() => dispatch({ type: 'ui/openSheet', id: 'recon' })}
+            >
+              {NOW_SECTIONS.startRecon}
+            </Button>
+          </Surface>
         ) : null}
         {/* و-1: «رصيدك» سطح واحد — الرقم الكبير ثم سطر النقد والحساب ثم
             صفّا المستحقات والالتزامات (الصف الصفري يُخفى ر11/ف-ب6). */}
@@ -161,8 +169,12 @@ export function TodayScreen() {
             caption={needs.length}
             onPress={() => dispatch({ type: 'ui/openSheet', id: 'needsYouAll' })}
           >
+            {/* 3د/ر-09: بطاقتا الفعل (العرض بمقبله والمقترح بأزراره) بطاقتان
+                مبررتان (ف-ب2) — والبقية صفوف داخل سطح واحد: بين الطلبين 24
+                (حشوتا الصف) مقابل 4 داخل الطلب (ف-م5 ≤ 0.5) — والسعر
+                والموعد في ورقة الكائن عند الضغط. */}
             <div className="sim-cards">
-              {visibleNeeds.map((item) => {
+              {visibleNeeds.filter((item) => item.kind === 'quote' || item.kind === 'proposal').map((item) => {
                 // ت18/ح23 — شارة العرض الحية تحت بطاقة العرض (الطور لا عدّاد).
                 const quoteDelivery = item.kind === 'quote'
                   ? view.deliveries.find((d) => d.id === item.ref)
@@ -216,25 +228,6 @@ export function TodayScreen() {
                       }
                     />
                   );
-                } else if (item.kind === 'draft') {
-                  card = <ObjectRow label={item.line} onPress={open} />;
-                } else {
-                  const o = viewOrders.find((x) => x.id === item.ref);
-                  const st = o ? STATUS_WORDS[orderStatusOf(o)] : 'مجدول';
-                  card = (
-                    <OrderCard
-                      label={o?.customer ?? item.line}
-                      caption={`${o?.content ?? ''} · طلب ${item.ref}`}
-                      value={o?.price !== null && o?.price !== undefined ? moneyText(o.price) : undefined}
-                      time={o ? appointmentLine(o) : undefined}
-                      badge={item.kind === 'needsReview'
-                        ? <StatusBadge tone="waiting" label="يحتاج مراجعة" />
-                        : item.kind === 'incomplete'
-                          ? <StatusBadge tone="waiting" label="بيانات غير مكتملة" />
-                          : <StatusBadge tone={item.kind === 'deliveredUnpaid' ? 'waiting' : 'info'} label={item.kind === 'deliveredUnpaid' ? 'مُسلّم – بانتظار الدفع' : st} />}
-                      onPress={open}
-                    />
-                  );
                 }
                 return (
                   <div key={item.ref} className="sim-card-expiry">
@@ -244,14 +237,45 @@ export function TodayScreen() {
                 );
               })}
             </div>
+            {/* الصفوف: المسودات والعناصر الناقصة — سطح واحد (ف-م5). */}
+            {visibleNeeds.some((item) => item.kind !== 'quote' && item.kind !== 'proposal') ? (
+              <Surface>
+                {visibleNeeds.filter((item) => item.kind !== 'quote' && item.kind !== 'proposal').map((item) => {
+                  const open = () => dispatch({ type: 'ui/openSheet', id: `object:${item.ref}` });
+                  if (item.kind === 'draft' || item.kind === 'negativeFund') {
+                    return <ObjectRow key={item.ref} label={item.line} onPress={open} />;
+                  }
+                  const o = viewOrders.find((x) => x.id === item.ref);
+                  const badge = item.kind === 'needsReview'
+                    ? { label: 'يحتاج مراجعة', tone: 'waiting' as const }
+                    : item.kind === 'incomplete'
+                      ? { label: 'بيانات غير مكتملة', tone: 'waiting' as const }
+                      : item.kind === 'deliveredUnpaid'
+                        ? { label: 'مُسلّم – بانتظار الدفع', tone: 'waiting' as const }
+                        : { label: o ? STATUS_WORDS[orderStatusOf(o)] ?? 'مجدول' : 'مجدول', tone: 'neutral' as const };
+                  return (
+                    <OrderRow
+                      key={item.ref}
+                      mode="compact"
+                      label={o?.customer ?? item.line}
+                      caption={[o?.content ?? item.line.split(' · ')[0] ?? '', `طلب ${item.ref}`, o ? appointmentLine(o) : ''].filter(Boolean)}
+                      status={badge}
+                      onPress={open}
+                    />
+                  );
+                })}
+              </Surface>
+            ) : null}
           </Section>
         ) : null}
         {overdueOrders.length ? (
           <Section label={NOW_SECTIONS.overdueOrders} caption={overdueOrders.length} data-section-kind="needs-you">
+            {/* و-1/أ14: أول قسمَي المتأخرة يأخذ سطح التركيز إن لم تكن
+                بطاقة موقف فوقه (سطح واحد في الشاشة، ف-ل2). */}
             <RowsOrBare
               count={Math.min(overdueOrders.length, 3)}
               surface={
-                <Surface>
+                <Surface focus={focusFirstOverdue}>
                   {overdueOrders.slice(0, 3).map((o) => (
                     <OrderRow
                       key={o.id}
@@ -281,7 +305,7 @@ export function TodayScreen() {
             <RowsOrBare
               count={Math.min(overdueReceivables.length, 3)}
               surface={
-                <Surface>
+                <Surface focus={focusFirstOverdue && !overdueOrders.length}>
                   {overdueReceivables.slice(0, 3).map((d) => (
                     <BalanceRow
                       key={d.id}

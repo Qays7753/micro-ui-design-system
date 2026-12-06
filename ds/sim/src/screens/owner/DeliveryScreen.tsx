@@ -4,7 +4,7 @@
  * the «الجارية» DriverJobCard place (ت3), and «السجل» (Disclosure marker).
  * The live quote expiry follows the simulation clock (sim.quote-expiry-minutes).
  */
-import { Button, DeliveryRequestCard, Disclosure, DriverJobCard, ObjectRow, PageHeader, Section, StatusBadge } from '@micro/ds';
+import { Button, DeliveryRequestCard, Disclosure, DriverJobCard, ObjectRow, PageHeader, Section, StatusBadge, Surface } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, QuoteExpiry, moneyText, projectView, whenLine } from '../parts';
 import { minutesSinceOpen } from '../../clock';
@@ -44,16 +44,20 @@ export function DeliveryScreen() {
       <div className="sim-screen__body">
       {running.length ? (
         <Section label="الجارية" caption={running.length} data-section-kind="now" data-primary="">
-          <div className="sim-cards">
-            {running.map((d) => (
-              <OwnerJobCard
-                key={d.id}
-                id={d.id}
-                delivery={d}
-                onOpen={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
-              />
-            ))}
-          </div>
+          {/* أ14/ق1: سطح التركيز الواحد على قسم now العلوي — البطاقات
+              داخله (ج-2 تسمح أعلى «التوصيل») وسطح واحد فقط (ف-ل2). */}
+          <Surface focus>
+            <div className="sim-cards">
+              {running.map((d) => (
+                <OwnerJobCard
+                  key={d.id}
+                  id={d.id}
+                  delivery={d}
+                  onOpen={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
+                />
+              ))}
+            </div>
+          </Surface>
         </Section>
       ) : null}
       {needs.length ? (

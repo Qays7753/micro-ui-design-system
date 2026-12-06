@@ -161,8 +161,11 @@ test('بند 1: التقويم طريقة عرض لنفس الشاشة — ال�
       )!;
     await press(logChip());
     expect(screen.queryByText(/طلب 1175/)).toBeNull();
-    // السجل Disclosure الحقيقي: صفوفه المكتملة والملغاة ظاهرة
-    expect(screen.getAllByText(/مكتمل|ملغى/).length).toBeGreaterThanOrEqual(1);
+    // السجل Disclosure الحقيقي: صفوفه المكتملة والملغاة ظاهرة — بلا شارات
+    // الحالة (و-2: الحالة في السجل متوقعة — جولة الدمج 06/12/2026)،
+    // فالتحقق بالصف نفسه: عملاء السجل موجودون (1180 و1186 المكتملان)
+    expect(screen.getAllByText(/رنا العبادي/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/خالد الزعبي/).length).toBeGreaterThanOrEqual(1);
     await press(logChip());
     expect(screen.getAllByText(/1175/).length).toBeGreaterThanOrEqual(1);
   });

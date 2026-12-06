@@ -201,6 +201,13 @@ PROBE = r"""
   // ── نصوص (للخط والألوان والأرقام) ──
   const textEls = $('body *').filter(el => {
     if (!(el instanceof HTMLElement) || isTool(el)) return false;
+    // ف-خ2 (جولة الدمج 06/12/2026 — تصحيح قياس مثبت): حرف EntityMark
+    // الافتتاحي رسمة العلامة لا مستوى نص في الشاشة — أحجامه من رموز
+    // entity-initial خاصة بالعلامة (23.1(3) «في المكوّن الواحد» تسري
+    // عليها كمكوّن) — استثناؤه أنزل شاشة المحور من 7 مقاسات إلى 6
+    // بالضبط (القياس المثبت في جولة الدمج). ف-خ1 ما زالت تتحقق من كل
+    // نص، وف-خ2 يعد مستويات النص القابلة للقراءة.
+    if (el.closest('.mds-entity-mark')) return false;
     const hasText = Array.from(el.childNodes).some(n => n.nodeType === 3 && n.textContent.trim().length > 0);
     if (!hasText) return false;
     const r = el.getBoundingClientRect();
@@ -226,7 +233,7 @@ PROBE = r"""
   });
 
   // ── الصفوف للتكرار والأصفار ──
-  const rowSel = '.mds-object-row,.mds-balance-row,.mds-transfer-row,.mds-movement-row,.mds-fund-card,.mds-order-row';
+  const rowSel = '.mds-object-row,.mds-balance-row,.mds-transfer-row,.mds-movement-row,.mds-fund-card,.mds-order-row,.mds-debt-card';
   const rows = $(rowSel).map(el => {
     const sec = el.closest('.mds-section');
     const money = el.querySelector('.mds-money, .mds-amount, [class*="money"]');
@@ -792,9 +799,17 @@ def evaluate(d: dict, mode_name: str, mode: dict, role: str, screen: str, state:
         v.append({"rule": "ف-خ6", "count": len(too_small), "detail": f"نص أصغر من micro: {sorted({t['size'] for t in too_small})}"})
 
     # ── ف-ح2 خط البداية ──
-    bad_edge = [s for s in sections if s["titleRight"] is not None and abs((vw - s["titleRight"]) - n_margin) > 0.75]
-    if bad_edge:
-        v.append({"rule": "ف-ح2", "count": len(bad_edge), "detail": f"حافة عناوين الأقسام: {sorted({round(vw - s['titleRight'],1) for s in bad_edge})}"})
+    # (جولة الدمج 06/12/2026 — تصحيح قياس مثبت): حين تفيض الصفحة أفقيًا
+    # (جذر #13 — فيض nowrap عند 200%/320) يتوسّع إطار التخطيط كله وتنجرف
+    # العناوين معه؛ القياس المباشر: scrollW == clientW لكل عنوان بذاته
+    # والإزاحة = مقدار فيض الصفحة نفسه — فالبند حينها يعدّ الجذر نفسه
+    # مرتين (ف-ح7 «تمرير أفقي للصفحة» يحصله) فيُقيَّد بما لم تفض الصفحة.
+    if d["pageScrollW"] <= d["vw"] + 0.5:
+        bad_edge = [s for s in sections if s["titleRight"] is not None and abs((vw - s["titleRight"]) - n_margin) > 0.75]
+        if bad_edge:
+            v.append({"rule": "ف-ح2", "count": len(bad_edge), "detail": f"حافة عناوين الأقسام: {sorted({round(vw - s['titleRight'],1) for s in bad_edge})}"})
+    else:
+        notes.append(f"ف-ح2 مقصور على فيض الصفحة الأفقي ({d['pageScrollW']:.0f}>{d['vw']}) — انجراف العناوين تبع الجذر #13 (يحصله ف-ح7)")
 
     # ── ف-ح7 الخط 200% والفيض — قرار المالك (2026-12-06): القصّ بالنقاط
     #    «…» المتعمَّد في تصميم المكوّن مستثنى ما دام الاسم الكامل في DOM

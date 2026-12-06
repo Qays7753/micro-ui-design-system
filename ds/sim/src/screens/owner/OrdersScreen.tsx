@@ -5,14 +5,16 @@
  * (ح10 بلا انزياح — بلا انزلاق ولا إزاحة)، ولا زر رجوع في التقويم، ورجوع
  * أندرويد يعود من التقويم إلى القائمة (ت6 — جسر التاريخ في historyBridge).
  *
- * تركيب المكوّنات الحقيقية (المرحلة 3):
- * - «يحتاجك»: OrderCard الحقيقية — الاسم والمحتوى والسعر (Money) وسطر
- *   الموعد وشارة الحالة بكلمات المحاكاة نفسها، والضغط يفتح ورقة الكائن.
- * - «الجارية»: OrderRow الحقيقي — والسحب ح38 سحب المكتبة نفسه
- *   (swipeAction)، وح38 «صف مفتوح واحد في الصفحة» تنسيق المكتبة لا يوفّره
- *   (سحبها مفتوح داخل الصف لا منسّق) — مُسجّل للوكيل الأول في
- *   DIAGNOSIS-PHONE.md ولا يُتحايل عليه هنا.
- * - «السجل»: Disclosure الحقيقي بصفوف OrderRow المكتملة والملغاة.
+ * تركيب المكوّنات الحقيقية (المرحلة 3) — جولة الدمج والصفوف (06/12/2026):
+ * - «يحتاجك»: صفوف OrderRow داخل سطح واحد (ر-09/ف-م5: المسافة بين
+ *   الطلبين 24 ثابتة مقابل 4 داخل الطلب — قرار المالك 3د) — الشارات
+ *   تبقى (حالات تنتظر المستخدم تختلف عن المتوقع و-2).
+ * - «الجارية»: OrderRow الحقيقي داخل Surface focus (أ14/ق1 — سطح
+ *   التركيز الواحد على قسم now العلوي) — والسحب ح38 سحب المكتبة نفسه
+ *   (swipeAction) بلاطه المحاكاة المُسجّل (#27 للوكيل الثاني — لوح
+ *   السحب يرسم فوق النص المغلق دائمًا بقياس معزول بلا CSS محاكاة).
+ * - «السجل»: صفوف OrderRow داخل سطح واحد بلا شارات الحالة (الحالة
+ *   في السجل متوقعة و-2 — و3ج: صفوف داخل سطح واحد بفواصل الإيقاع).
  * - التقويم: PeriodSwitcher وWeekStrip وDayTimeline وAgendaList الحقيقية
  *   فوق عدّاد الأسبوع الحي.
  */
@@ -22,21 +24,20 @@ import {
   DayTimeline,
   Disclosure,
   FilterChips,
-  OrderCard,
   OrderRow,
   PeriodSwitcher,
+  Surface,
   Toast,
   PageHeader,
   Section,
   SegmentedControl,
-  StatusBadge,
   Button,
   WeekStrip,
 } from '@micro/ds';
 import type { AgendaDay, ChipOption, SegmentOption, Tone } from '@micro/ds';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, moneyText, projectView } from '../parts';
+import { ContextBarShell, projectView } from '../parts';
 import { useMotionPrefs } from '../../motion/motionPrefs';
 import { MOTION } from '../../motion/tokens';
 import { SimEdgeBack } from '../../motion/edgeBack';
@@ -391,48 +392,54 @@ export function OrdersScreen() {
           />
           {show('running') && running.length ? (
             <Section label="الجارية" caption={running.length} data-section-kind="now" data-primary="">
-              <div className="sim-rows" ref={runningRowsRef}>
-                {heldRunning
-                  .filter((o) => !heldNew.includes(o.id))
-                  .map((o) => (
-                    <RunningOrderRow
-                      key={o.id}
-                      order={o}
-                      presence={runningPresence(o.id)}
-                      onAction={() => setDetrackId(o.id)}
-                      onOpen={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
-                      onPresenceEnd={() => runningPresenceEnd(o.id)}
-                    />
-                  ))}
-              </div>
+              {/* أ14/ق1: سطح التركيز الواحد للشاشة على قسم now العلوي —
+                  الصفوف داخله والإيقاع يفصل (ر-09: صفوف داخل سطح واحد).
+                  بادج الحالة حُذف من الصفوف (و-2: الحالة هنا متوقعة —
+                  «الجارية» مجدولة بطبيعتها فلا شارة لكل صف، ف-ل5). */}
+              <Surface focus>
+                <div className="sim-rows" ref={runningRowsRef}>
+                  {heldRunning
+                    .filter((o) => !heldNew.includes(o.id))
+                    .map((o) => (
+                      <RunningOrderRow
+                        key={o.id}
+                        order={o}
+                        presence={runningPresence(o.id)}
+                        onAction={() => setDetrackId(o.id)}
+                        onOpen={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
+                        onPresenceEnd={() => runningPresenceEnd(o.id)}
+                      />
+                    ))}
+                </div>
+              </Surface>
             </Section>
           ) : null}
           {show('needsYou') && needsList.length ? (
             <Section label="يحتاجك" caption={needsList.length} data-section-kind="needs-you">
-              <div className="sim-cards">
+              {/* 3د/ر-09: طلبات يحتاجك صفوف داخل سطح واحد — بين الطلبين
+                  24 (حشوتا الصف) مقابل 4 داخل الطلب (ف-م5 ✓)؛ الشارة
+                  تبقى لأنها الحالة التي تنتظر المستخدم (تختلف عن المتوقع).
+                  السعر والموعد في ورقة الكائن عند الضغط — الصف يحمل
+                  التسمية والمحتوى والرقم فقط. */}
+              <Surface>
                 {needsList.map((o) => {
-                  const st = statusOf(o);
-                  // الشارة بكلمات المحاكاة مانج نفسها (اللغة كلمات التطبيق):
-                  // العلم «يحتاج مراجعة» و«بيانات غير مكتملة» يعوّضان شارة
-                  // الحالة (د2: العلم ليس حالة) — والبقية شارة الحالة نفسها.
                   const badge = o.needsReview
-                    ? <StatusBadge tone="waiting" label="يحتاج مراجعة" />
+                    ? { label: 'يحتاج مراجعة', tone: 'waiting' as Tone }
                     : o.missing?.length
-                      ? <StatusBadge tone="waiting" label="بيانات غير مكتملة" />
-                      : <StatusBadge tone={st.tone} label={st.label} />;
+                      ? { label: 'بيانات غير مكتملة', tone: 'waiting' as Tone }
+                      : { label: statusOf(o).label, tone: statusOf(o).tone };
                   return (
-                    <OrderCard
+                    <OrderRow
                       key={o.id}
+                      mode="compact"
                       label={o.customer}
-                      caption={`${o.content} · طلب ${o.id}`}
-                      value={o.price === null ? undefined : moneyText(o.price)}
-                      time={appointmentLine(o)}
-                      badge={badge}
+                      caption={[o.content, `طلب ${o.id}`, appointmentLine(o) || '']}
+                      status={badge}
                       onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                     />
                   );
                 })}
-              </div>
+              </Surface>
             </Section>
           ) : null}
           {show('log') && log.length ? (
@@ -442,18 +449,22 @@ export function OrdersScreen() {
               selected={logOpen}
               onChange={setLogOpen}
             >
-              <div className="sim-rows">
-                {log.map((o) => (
-                  <OrderRow
-                    key={o.id}
-                    mode="detailed"
-                    label={`${o.customer} · ${o.content}`}
-                    caption={[`طلب ${o.id}`, o.dueDate ? dateDisplay(o.dueDate) ?? '' : '', o.time ? time12(o.time) ?? '' : ''].filter(Boolean)}
-                    status={{ label: statusOf(o).label, tone: statusOf(o).tone }}
-                    onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
-                  />
-                ))}
-              </div>
+              {/* 3ج/ر-09: السجل صفوف داخل سطح واحد بفواصل الإيقاع — لا
+                  بطاقة لكل صف. بلا شارات: «مكتمل/ملغى» حالتان متوقعتان
+                  في السجل (و-2) — الحالة يقرأها من يفتح الورقة. */}
+              <Surface>
+                <div className="sim-rows">
+                  {log.map((o) => (
+                    <OrderRow
+                      key={o.id}
+                      mode="detailed"
+                      label={`${o.customer} · ${o.content}`}
+                      caption={[`طلب ${o.id}`, o.dueDate ? dateDisplay(o.dueDate) ?? '' : '', o.time ? time12(o.time) ?? '' : ''].filter(Boolean)}
+                      onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
+                    />
+                  ))}
+                </div>
+              </Surface>
             </Disclosure>
           ) : null}
             </>
@@ -501,8 +512,10 @@ export function OrdersScreen() {
 /** صف الجارية المحفوف بح38: سحب OrderRow الحقيقي (swipeAction) يكشف
  *  «إخفاء من المتتبّع» في نهاية الصف، والفعل يفتح تأكيد المحاكاة —
  *  وpresence ح14/ح15 (entering/leaving) يُمرَّر للصف من usePresence.
- *  «صف مفتوح واحد في الصفحة» غير منسّق في سحب المكتبة الأصلي — مسجَّل
- *  للوكيل الأول (DIAGNOSIS-PHONE.md) ولا يُتحايل عليه هنا. */
+ *  «صف مفتوح واحد في الصفحة» منسّق في سحب المكتبة (a1236ddd) — وبطاقة
+ *  السحب المرئية فوق الصف المغلق عيب OrderRow مسجّل (#27 للوكيل الثاني
+ *  بالقياس المعزول بلا CSS محاكاة) ولا يُتحايل عليه هنا. الشارة حُذفت
+ *  من الصف: «الجارية» مجدولة بطبيعتها — الحالة متوقعة فلا شارة (و-2/ف-ل5). */
 function RunningOrderRow({
   order,
   presence,
@@ -517,7 +530,6 @@ function RunningOrderRow({
   /** نهاية حركة الخروج (ح15) — ت20 يبني عليها للتركيز على التالي. */
   onPresenceEnd?: () => void;
 }) {
-  const st = statusOf(order);
   return (
     <div
       className="sim-orow"
@@ -536,7 +548,6 @@ function RunningOrderRow({
           order.time ? time12(order.time) ?? '' : '',
           order.dueDate ? dateDisplay(order.dueDate) ?? '' : '',
         ].filter(Boolean)}
-        status={{ label: st.label, tone: st.tone }}
         swipeAction={{ label: 'إخفاء من المتتبّع', onPress: onAction }}
         onPress={onOpen}
       />

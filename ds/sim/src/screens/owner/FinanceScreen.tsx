@@ -8,6 +8,7 @@
  * DebtSummary + DebtCard — كلها مكوّنات المكتبة الحقيقية الآن (المرحلة 3).
  */
 import {
+  BalanceRow,
   DebtCard,
   DebtSummary,
   DeltaDownIcon,
@@ -187,7 +188,11 @@ export function FinanceScreen() {
       />
       {drafts.length || overdue.length ? (
         <Section label="يحتاجك" caption={drafts.length + overdue.length || undefined} data-section-kind="needs-you">
-          <Surface>
+          {/* أ14/ق1: سطح التركيز الواحد للشاشة — قسم needs-you بعد البطل
+              (البطل سطح brand-anchor وحده، ف-ل1). ر-02: ديون المتأخرة
+              تُرى في مكان واحد — سطر ملخص هنا يفتح أولها، وصفوفها في
+              «المستحقات والالتزامات» أدناه (نمط سطر الرصيد في و-1). */}
+          <Surface focus>
             {drafts.map((m) => (
               <ObjectRow
                 key={m.id}
@@ -199,19 +204,14 @@ export function FinanceScreen() {
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
               />
             ))}
-            {overdue.map((d) => (
-              <DebtCard
-                key={d.id}
-                label={d.party}
-                debt={d.side === 'forYou' ? 'owed-to-you' : 'you-owe'}
-                value={moneyText(d.remaining)}
-                caption={d.dueDate ? `يستحق ${dateDisplay(d.dueDate)}` : undefined}
-                tone="overdue"
-                className={landedIds.includes(d.id) ? 'mds-object-row--landed' : undefined}
-                {...openedMark(`object:${d.id}`)}
-                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
+            {overdue.length ? (
+              <BalanceRow
+                label="المستحقات المتأخرة"
+                caption={pluralAr(overdue.length, { zero: 'لا عملاء', one: 'من عميل واحد', two: 'من عميلين', few: `من ${overdue.length} عملاء`, many: `من ${overdue.length} عميل` })}
+                amount={moneyText(overdue.reduce((sum, d) => sum + d.remaining, 0))}
+                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${overdue[0]!.id}` })}
               />
-            ))}
+            ) : null}
           </Surface>
         </Section>
       ) : null}

@@ -6,7 +6,7 @@
  * PhotoUploader and PriceTierBuilder inside it). «السوق» reuses the shared
  * market screen without the owner's TabBar.
  */
-import { Button, EntityMark, ListingStatusBadge, ObjectRow, PageHeader, Section, SegmentedControl } from '@micro/ds';
+import { Button, EntityMark, ListingStatusBadge, ObjectRow, PageHeader, Section, SegmentedControl, Surface, useAmountVisibility } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, moneyText } from '../parts';
@@ -18,18 +18,22 @@ const SEGMENTS: readonly SegmentOption[] = [
   { value: 'market', label: 'السوق' },
 ];
 
-/** The ListingStatusBadge word+tone per status (م1 §5.7). */
+/** The ListingStatusBadge word+tone per status (م1 §5.7). ملاحظة التعديل
+ * تحمل المبلغين نصًا، فتُبنى عند الرسم لتتبع إخفاء المبالغ (ف-ح6). */
 const STATUS: Record<ListingStatus, { label: string; note: string }> = {
   approved: { label: 'معتمد', note: 'معتمد' },
   underReview: { label: 'قيد المراجعة', note: 'قيد المراجعة' },
   rejected: { label: 'مرفوض', note: 'مرفوض · السبب: الصور غير واضحة' },
-  approvedWithEdit: { label: 'تعديل قيد المراجعة', note: 'تعديل قيد المراجعة (المنشور 3 د والمعدّل 2.750 د)' },
+  approvedWithEdit: { label: 'تعديل قيد المراجعة', note: 'تعديل قيد المراجعة' },
 };
 
 export function SupplierScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
   const part = state.ui.screen === 'market' ? 'market' : 'myListings';
+  // ف-ح6: إخفاء المبالغ يسري على أرقام سطور العروض النصية أيضًا (23.22).
+  const { hidden } = useAmountVisibility();
+  const hideText = (t: string): string => (hidden ? '••••' : t);
 
   // §5.2.7: his own listings — ع1 ع2 ع3 ع4 ع5.
   const mine = state.listings.filter((l) => l.supplier === 'مخبز الأصيل للجملة');
@@ -72,33 +76,41 @@ export function SupplierScreen() {
       />
       <div className="sim-screen__body">
         <Section label="عروضي" caption={mine.length} data-section-kind="now" data-primary="">
-          <div className="sim-rows">
-            {mine.map((l) => {
-              const badge = STATUS[l.status];
-              const price = l.tiers
-                ? `${l.tiers.length} شرائح من ${moneyText(l.tiers[0]?.price ?? 0)} د`
-                : `${moneyText(l.price ?? 0)} د`;
-              return (
-                <div key={l.id} className="sim-supplier-row">
-                  <ObjectRow
-                    label={l.title}
-                    caption={`${price} / ${l.minOrder}${l.since ? ` · ${l.since}` : ''}`}
-                    leading={<EntityMark value={l.title} />}
-                    onPress={() => dispatch({ type: 'ui/openListing', id: l.id })}
-                  />
-                  {/* ListingStatusBadge الحقيقية: حالة الإشراف بنغمتها،
-                      وسبب الرفض سطرها الإلزامي، وملاحظة التعديل تظل نصية. */}
-                  <span className="sim-supplier-row__why">
-                    <ListingStatusBadge
-                      tone={l.status === 'approved' ? 'done' : l.status === 'rejected' ? 'rejected' : 'waiting'}
-                      caption={l.status === 'rejected' ? l.rejectReason : undefined}
+          {/* أ14/ق1: سطح التركيز الواحد للشاشة المحورية على قسم now —
+              الصفوف داخله (ر-09). ف-ح6: أسعار السطور تتبع الإخفاء. */}
+          <Surface focus>
+            <div className="sim-rows">
+              {mine.map((l) => {
+                const badge = STATUS[l.status];
+                const price = l.tiers
+                  ? hideText(`${l.tiers.length} شرائح من ${moneyText(l.tiers[0]?.price ?? 0)} د`)
+                  : hideText(`${moneyText(l.price ?? 0)} د`);
+                return (
+                  <div key={l.id} className="sim-supplier-row">
+                    <ObjectRow
+                      label={l.title}
+                      caption={`${price} / ${l.minOrder}${l.since ? ` · ${l.since}` : ''}`}
+                      leading={<EntityMark value={l.title} />}
+                      onPress={() => dispatch({ type: 'ui/openListing', id: l.id })}
                     />
-                    {l.status === 'approvedWithEdit' ? <span className="sim-later__note">{badge.note}</span> : null}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
+                    {/* ListingStatusBadge الحقيقية: حالة الإشراف بنغمتها،
+                        وسبب الرفض سطرها الإلزامي، وملاحظة التعديل تظل نصية. */}
+                    <span className="sim-supplier-row__why">
+                      <ListingStatusBadge
+                        tone={l.status === 'approved' ? 'done' : l.status === 'rejected' ? 'rejected' : 'waiting'}
+                        caption={l.status === 'rejected' ? l.rejectReason : undefined}
+                      />
+                      {l.status === 'approvedWithEdit' ? (
+                      <span className="sim-later__note">
+                        {`${badge.note} (المنشور ${hideText(moneyText(l.price!))} د والمعدّل ${hideText(moneyText(l.editedPrice ?? 0))} د)`}
+                      </span>
+                    ) : null}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </Surface>
           {/* المحرر الحقيقي (م1 §5.6) يُركَّب من «عدّل العرض» داخل ورقة
               تفاصيل العرض نفسه (editListing) — وبطاقة «عرض جديد» في
               الترويسة تفتح إنشاءه الكامل. */}

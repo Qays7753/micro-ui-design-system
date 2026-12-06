@@ -19,6 +19,7 @@ import {
   EvidenceSlot,
   ObjectRow,
   PageHeader,
+  Section,
   SegmentedControl,
   SlideToConfirm,
   StatusBadge,
@@ -127,21 +128,19 @@ function DriverJob({ d }: { d: Delivery }) {
 
   // awaiting-owner — عرضه/مقترحه بانتظار المالك: مكوّنات حقيقية فقط
   // (ObjectRow + StatusBadge) — البطاقة تعرض الحالة، لا زرًّا له.
+  // ف-ب1/ر-09: الصف الوحيد بلا سطح — يُرى مباشرة فوق سطح البطاقة نفسها
+  // (سطحان بصف واحد كانا مخالفة «الصف لا يأخذ بطاقة وحده»).
   const proposal = failed && d.issueClosed ? (
-    <Surface>
-      <ObjectRow
-        label="تعذّر — قرار المالك على المقترح"
-        trailing={<StatusBadge tone="waiting" label="بانتظار قرار المالك" />}
-      />
-    </Surface>
+    <ObjectRow
+      label="تعذّر — قرار المالك على المقترح"
+      trailing={<StatusBadge tone="waiting" label="بانتظار قرار المالك" />}
+    />
   ) : (
-    <Surface>
-      <ObjectRow
-        label={`عرضك ${moneyText(hisQuote)} د بانتظار قرار المالك`}
-        caption={superseded && !valid ? 'العرض السابق مستبدل' : undefined}
-        trailing={<StatusBadge tone="waiting" label="بانتظار قرار المالك" />}
-      />
-    </Surface>
+    <ObjectRow
+      label={`عرضك ${moneyText(hisQuote)} د بانتظار قرار المالك`}
+      caption={superseded && !valid ? 'العرض السابق مستبدل' : undefined}
+      trailing={<StatusBadge tone="waiting" label="بانتظار قرار المالك" />}
+    />
   );
 
   return (
@@ -199,24 +198,31 @@ export function DriverScreen() {
           </div>
         ) : (
           <>
-            <div className="sim-cards">
-              {running.map((d) => (
-                <div key={d.id} className="sim-job-mount">
-                  <DriverJob d={d} />
-                  {/* ر4.4 — مخرج التعذّر لكل مهمة جارية: زر نصي من التطبيق
-                      تحت البطاقة (البطاقة نفسها بيد السحب وحدها — ق2)،
-                      والمتعذّر المسجَّل يحمل الزر داخل بطاقته (blocked). */}
-                  {d.status !== 'failed' ? (
-                    <Button
-                      variant="text"
-                      onPress={() => dispatch({ type: 'ui/openSheet', id: `issue:${d.id}` })}
-                    >
-                      لم أستطع التسليم
-                    </Button>
-                  ) : null}
+            {/* أ14/ق1: سطح التركيز الواحد للشاشة المحورية على قسم now
+                (المهام الجارية للسائق) — بطاقات المهام داخله، وسطح واحد
+                فقط في الشاشة (ف-ل2). */}
+            <Section label="الجارية" caption={running.length} data-section-kind="now" data-primary="">
+              <Surface focus>
+                <div className="sim-cards">
+                  {running.map((d) => (
+                    <div key={d.id} className="sim-job-mount">
+                      <DriverJob d={d} />
+                      {/* ر4.4 — مخرج التعذّر لكل مهمة جارية: زر نصي من التطبيق
+                          تحت البطاقة (البطاقة نفسها بيد السحب وحدها — ق2)،
+                          والمتعذّر المسجَّل يحمل الزر داخل بطاقته (blocked). */}
+                      {d.status !== 'failed' ? (
+                        <Button
+                          variant="text"
+                          onPress={() => dispatch({ type: 'ui/openSheet', id: `issue:${d.id}` })}
+                        >
+                          لم أستطع التسليم
+                        </Button>
+                      ) : null}
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </Surface>
+            </Section>
             {done.length ? (
               <Disclosure label="السجل" caption={String(done.length)} selected={logOpen} onChange={setLogOpen}>
                 <div className="sim-rows">

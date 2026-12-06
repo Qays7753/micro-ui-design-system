@@ -6,7 +6,7 @@
  * internal marker with its live queue data; the TabBar carries the three
  * tabs.
  */
-import { EmptyState, EntityMark, PageHeader, ReportItem, ReviewQueueItem, Section } from '@micro/ds';
+import { EmptyState, EntityMark, PageHeader, ReportItem, ReviewQueueItem, Section, Surface, useAmountVisibility } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
 
@@ -18,6 +18,9 @@ function queueLine(title: string, type: string, sender: string, since: string): 
 export function ReviewScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
+  // ف-ح6: إخفاء المبالغ يسري على أرقام السطور النصية أيضًا (23.22) —
+  // السعر في سطر الطابور يُبدَّل بالنقاط حين تُخفى المبالغ.
+  const { hidden } = useAmountVisibility();
   const items = state.reviewQueue.map((r) => {
     if (r.kind === 'driver') {
       const driver = state.drivers.find((d) => d.id === r.ref);
@@ -25,11 +28,12 @@ export function ReviewScreen() {
     }
     const listing = state.listings.find((l) => l.id === r.ref);
     const kind = r.kind === 'listingEdit' ? 'تعديل عرض' : 'عرض جديد';
-    const price = listing?.tiers
+    const priceText = listing?.tiers
       ? `${listing.tiers.length} شرائح`
       : listing?.editedPrice
         ? `المعدّل ${listing.editedPrice / 1000} د`
         : `${(listing?.price ?? 0) / 1000} د`;
+    const price = hidden ? '••••' : priceText;
     return {
       ref: r.ref,
       since: r.since,
@@ -44,19 +48,23 @@ export function ReviewScreen() {
       <div className="sim-screen__body">
         {items.length ? (
           <Section label="طابور المراجعة" caption={items.length} data-section-kind="needs-you" data-primary="">
-            <div className="sim-rows">
-              {items.map((item) => (
-                <ReviewQueueItem
-                  key={item.ref + item.since}
-                  label={item.line.split(' · ')[0]!}
-                  caption={item.line.split(' · ').slice(1, -1).join(' · ')}
-                  age={item.line.split(' · ').at(-1)}
-                  unread
-                  leading={<EntityMark value={item.ref} />}
-                  onPress={() => dispatch({ type: 'ui/openSheet', id: `decision:${item.ref}` })}
-                />
-              ))}
-            </div>
+            {/* أ14/ق1: سطح التركيز الواحد للشاشة المحورية على قسم
+                needs-you العلوي — الصفوف داخله (ر-09). */}
+            <Surface focus>
+              <div className="sim-rows">
+                {items.map((item) => (
+                  <ReviewQueueItem
+                    key={item.ref + item.since}
+                    label={item.line.split(' · ')[0]!}
+                    caption={item.line.split(' · ').slice(1, -1).join(' · ')}
+                    age={item.line.split(' · ').at(-1)}
+                    unread
+                    leading={<EntityMark value={item.ref} />}
+                    onPress={() => dispatch({ type: 'ui/openSheet', id: `decision:${item.ref}` })}
+                  />
+                ))}
+              </div>
+            </Surface>
           </Section>
         ) : (
           <EmptyState label="لا شيء ينتظر المراجعة." />
