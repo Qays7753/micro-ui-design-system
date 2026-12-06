@@ -69,7 +69,7 @@ function OrderRowGarden() {
         <Surface>
           <OrderRow
             label="عمر الزعبي"
-            caption={['الجلب 11:30 ص · ', { label: '', money: 25 }, ' · 20931']}
+            caption={['الجلب 11:30 ص', { label: '', money: 25 }, '20931']}
             route={{ from: 'ماركا', to: 'الرصيفة' }}
           />
         </Surface>
@@ -88,7 +88,7 @@ function OrderRowGarden() {
         <Surface>
           <OrderRow
             label="عمر الزعبي"
-            caption={['الجلب 11:30 ص · ', { label: '', money: 25 }, ' · 20931']}
+            caption={['الجلب 11:30 ص', { label: '', money: 25 }, '20931']}
             route={{ from: 'ماركا', to: 'الرصيفة' }}
             attention
             status={{ label: 'مؤكد', tone: 'waiting' }}

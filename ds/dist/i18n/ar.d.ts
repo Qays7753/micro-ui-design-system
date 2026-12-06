@@ -4651,19 +4651,19 @@ export declare const ar: {
         readonly text: "تفاصيل الحجز";
     };
     'delivery.fFrom': {
-        readonly kind: "badge";
+        readonly kind: "button";
         readonly text: "من: أي محافظة";
     };
     'delivery.fTo': {
-        readonly kind: "badge";
+        readonly kind: "button";
         readonly text: "إلى: أي محافظة";
     };
     'delivery.fToday': {
-        readonly kind: "badge";
+        readonly kind: "button";
         readonly text: "اليوم: أي يوم";
     };
     'delivery.fCar': {
-        readonly kind: "badge";
+        readonly kind: "button";
         readonly text: "السيارة: أي نوع";
     };
     'delivery.fFavorites': {

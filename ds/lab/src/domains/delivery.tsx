@@ -627,7 +627,7 @@ function DeliveryCompose() {
             {/* the BookingRow itself (2.2.12): OrderRow + route + attention. */}
             <OrderRow
               label="عمر الزعبي"
-              caption={['الجلب 11:30 ص · ', { label: '', money: 25 }, ' · 20931']}
+              caption={['الجلب 11:30 ص', { label: '', money: 25 }, '20931']}
               route={{ from: 'ماركا', to: 'الرصيفة' }}
               attention
               status={{ label: 'مؤكد', tone: 'waiting' }}

@@ -821,19 +821,19 @@ export declare const arDomains: {
         readonly text: "تفاصيل الحجز";
     };
     readonly 'delivery.fFrom': {
-        readonly kind: "badge";
+        readonly kind: "button";
         readonly text: "من: أي محافظة";
     };
     readonly 'delivery.fTo': {
-        readonly kind: "badge";
+        readonly kind: "button";
         readonly text: "إلى: أي محافظة";
     };
     readonly 'delivery.fToday': {
-        readonly kind: "badge";
+        readonly kind: "button";
         readonly text: "اليوم: أي يوم";
     };
     readonly 'delivery.fCar': {
-        readonly kind: "badge";
+        readonly kind: "button";
         readonly text: "السيارة: أي نوع";
     };
     readonly 'delivery.fFavorites': {
