@@ -55,6 +55,7 @@ export * from './components/ChartLine';
 export * from './components/ChartStacked';
 export * from './components/ChartCompare';
 export * from './components/OrderRow';
+export * from './components/RatingStars';
 export * from './components/LedgerRow';
 export * from './components/BalanceRow';
 export * from './components/InsightCard';

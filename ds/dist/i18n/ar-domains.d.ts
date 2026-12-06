@@ -464,6 +464,58 @@ export declare const arDomains: {
         readonly kind: "help";
         readonly text: "أ6: الصف الكامل (2.2.12)";
     };
+    readonly 'rating.groupName': {
+        readonly kind: "screen-reader";
+        readonly text: "التقييم";
+    };
+    readonly 'rating.starOf': {
+        readonly kind: "screen-reader";
+        readonly text: "{value} من 5، {label}";
+    };
+    readonly 'rating.displayOf': {
+        readonly kind: "screen-reader";
+        readonly text: "{value} من 5";
+    };
+    readonly 'rating.w1': {
+        readonly kind: "help";
+        readonly text: "سيئ جداً";
+    };
+    readonly 'rating.w2': {
+        readonly kind: "help";
+        readonly text: "سيئ";
+    };
+    readonly 'rating.w3': {
+        readonly kind: "help";
+        readonly text: "جيد";
+    };
+    readonly 'rating.w4': {
+        readonly kind: "help";
+        readonly text: "جيد جداً";
+    };
+    readonly 'rating.w5': {
+        readonly kind: "help";
+        readonly text: "ممتاز";
+    };
+    readonly 'rating.a7Title': {
+        readonly kind: "title";
+        readonly text: "النجوم — التقييم (أ7)";
+    };
+    readonly 'rating.a7Input': {
+        readonly kind: "help";
+        readonly text: "أ7: إدخال بلا قيمة";
+    };
+    readonly 'rating.a7Input2': {
+        readonly kind: "help";
+        readonly text: "أ7: إدخال قيمة 4";
+    };
+    readonly 'rating.a7Display': {
+        readonly kind: "help";
+        readonly text: "أ7: عرض 4";
+    };
+    readonly 'rating.a7DisplayZero': {
+        readonly kind: "help";
+        readonly text: "أ7: عرض بلا قيمة";
+    };
     readonly 'evidence.title': {
         readonly kind: "title";
         readonly text: "إثبات التسليم";

@@ -4294,6 +4294,58 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "أ6: الصف الكامل (2.2.12)";
     };
+    'rating.groupName': {
+        readonly kind: "screen-reader";
+        readonly text: "التقييم";
+    };
+    'rating.starOf': {
+        readonly kind: "screen-reader";
+        readonly text: "{value} من 5، {label}";
+    };
+    'rating.displayOf': {
+        readonly kind: "screen-reader";
+        readonly text: "{value} من 5";
+    };
+    'rating.w1': {
+        readonly kind: "help";
+        readonly text: "سيئ جداً";
+    };
+    'rating.w2': {
+        readonly kind: "help";
+        readonly text: "سيئ";
+    };
+    'rating.w3': {
+        readonly kind: "help";
+        readonly text: "جيد";
+    };
+    'rating.w4': {
+        readonly kind: "help";
+        readonly text: "جيد جداً";
+    };
+    'rating.w5': {
+        readonly kind: "help";
+        readonly text: "ممتاز";
+    };
+    'rating.a7Title': {
+        readonly kind: "title";
+        readonly text: "النجوم — التقييم (أ7)";
+    };
+    'rating.a7Input': {
+        readonly kind: "help";
+        readonly text: "أ7: إدخال بلا قيمة";
+    };
+    'rating.a7Input2': {
+        readonly kind: "help";
+        readonly text: "أ7: إدخال قيمة 4";
+    };
+    'rating.a7Display': {
+        readonly kind: "help";
+        readonly text: "أ7: عرض 4";
+    };
+    'rating.a7DisplayZero': {
+        readonly kind: "help";
+        readonly text: "أ7: عرض بلا قيمة";
+    };
     'evidence.title': {
         readonly kind: "title";
         readonly text: "إثبات التسليم";

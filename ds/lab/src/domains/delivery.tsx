@@ -10,6 +10,7 @@
  */
 import { useState } from 'react';
 import {
+  RatingStars,
   AmountField, AskButton, Button, ContactBar, ContextBar, DeliveryRequestCard, DriverApprovalStatus,
   DriverJobCard, EvidenceSlot, IssueProposalCard, JobTrack, LocationSlot, NotificationsButton,
   ProjectSwitcher, QuoteCard, Section, SegmentedControl, StatusTrack,
@@ -158,6 +159,27 @@ function ContactBarGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5NoCall'].text}</span>
         <ContactBar value={PHONE} label="عمر الزعبي" canCall={false} showNumber />
       </div>
+    </div>
+  );
+}
+
+function RatingStarsGarden() {
+  const [val, setVal] = useState(0);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['rating.a7Input'].text}</span>
+        <RatingStars mode="input" value={val} onChange={(v) => setVal(v)} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['rating.a7Input2'].text}</span>
+        <RatingStars mode="input" value={4} onChange={() => {}} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['rating.a7Display'].text}</span>
+        <RatingStars mode="display" value={4} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['rating.a7DisplayZero'].text}</span>
+        <RatingStars mode="display" value={0} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{val ? `${val}` : '—'}</span></div>
     </div>
   );
 }
@@ -385,6 +407,7 @@ export const deliverySections: DomainSection[] = [
   { id: 'job-track', name: t('lab.h.jobTrack'), content: <JobTrackGarden /> },
   { id: 'issue-proposal-card', name: t('lab.h.issueProposalCard'), content: <IssueProposalCardGarden /> },
   { id: 'contact-bar', name: t('lab.h.contactBar'), content: <ContactBarGarden /> },
+  { id: 'rating-stars', name: ar['rating.a7Title'].text, content: <RatingStarsGarden /> },
   { id: 'evidence-slot', name: t('lab.h.evidenceSlot'), content: <EvidenceSlotGarden /> },
   { id: 'location-slot', name: t('lab.h.locationSlot'), content: <LocationSlotGarden /> },
   { id: 'driver-job-card', name: t('lab.h.driverJobCard'), content: <DriverJobCardGarden /> },
