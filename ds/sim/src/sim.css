@@ -1306,26 +1306,10 @@ button.sim-later--tap {
 
 /* ── المراجعة البصرية 1.0 (2026-12-05) — قرارات المالك ق2/ق3 وC-07 ── */
 
-/* C-07 / ر-13: شريط العمليات السريعة ثابت أسفل الشاشة، فوق شريط التبويب
-   (بطبقة layer.bars) — في «مشروعي الآن» و«المالية» فقط. الشريط نفسه
-   مكوّن المكتبة QuickActions؛ هذا غلاف التثبيت لا تجاوز لأنماطه. */
-.sim-quickbar {
-  position: fixed;
-  inset-inline: 0;
-  bottom: calc(var(--mds-size-tab-bar, 64px) + env(safe-area-inset-bottom, 0px));
-  z-index: var(--mds-layer-bars);
-  padding-inline: var(--mds-layout-screen-margin-phone);
-  pointer-events: none;
-}
-
-.sim-quickbar > * {
-  pointer-events: auto;
-}
-
-/* جسم الشاشة التي تحتها شريط سريع ثابت: حشوة نهاية التمرير تحسب الشريط */
-.sim-screen__body--with-quickbar {
-  padding-block-end: calc(var(--mds-layout-scroll-end-padding, 16px) + 72px);
-}
+/* (ر-13 ملغاة بـMAIN-SCREENS-1.1 §6.3 بند 10 — 2026-12-07: لا شريط
+   إجراءات ثابت فوق TabBar؛ العمليات السريعة جزء من جسم الصفحة تحت
+   HeroSurface وتصعد معها بمسافات الجسم الثلاث (ر-08) حتى تصل شبكة
+   QuickActions من المكتبة. حُذف غلاف التثبيت وحشوة with-quickbar.) */
 
 /* سطر نقد·حساب في «رصيدك» (و-1): caption واحد بMoney */
 .sim-balance-line {

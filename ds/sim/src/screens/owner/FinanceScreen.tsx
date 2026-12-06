@@ -133,17 +133,12 @@ export function FinanceScreen() {
     <div className="sim-screen" data-sim-screen-body="finance">
       <ContextBarShell />
       <PageHeader label="المالية" />
-      {/* C-07 بأ7/د1 — صف الأزرار السريعة في المالية أيضاً، تحت العنوان ويصعد مع الصفحة.
-          م5 — الهيرو والأزرار السريعة وعلامة الدور **داخل جسم الشاشة** بهوامشه
-          (16) كما في مختبر المكتبة — كانت خارج الجسم فتالمت للحواف (0→390).
+      {/* م5 — الهيرو وعلامة الدور **داخل جسم الشاشة** بهوامشه (16) كما في
+          مختبر المكتبة — كانت خارج الجسم فتالمت للحواف (0→390).
           ملاحظات المالك 0.3.14 — قرار الأزرار: الأزرار السريعة في «مشروعي الآن»
           والمالية فقط **بلا زر عملية فيهما**، وزر «عملية جديدة» في الأقسام
           الأخرى فقط (الحركات) — فأُزيل «سجّل حركة» من ترويسة المالية. */}
-      {/* C-07 / ر-13: الشريط السريع ثابت أسفل الشاشة في المالية أيضاً */}
-      <div className="sim-quickbar" data-sim-quickbar="">
-        <QuickActionsRow onPress={quick} />
-      </div>
-      <div className="sim-screen__body sim-screen__body--with-quickbar" {...staggerRootAttrs(stagger)}>
+      <div className="sim-screen__body" {...staggerRootAttrs(stagger)}>
       <HeroSurface
         data-section-kind="now"
         data-primary=""
@@ -169,6 +164,12 @@ export function FinanceScreen() {
         onDismiss={() => dispatch({ type: 'ui/openSheet', id: 'source' })}
         onChange={(visible) => dispatch({ type: 'amountsHidden/set', hidden: !visible })}
       />
+      {/* MAIN-SCREENS-1.1 §2.1 و§6.3 بند 10 (ألغى ر-13): البطل ثم الإجراءات
+          ثم المحتوى — العمليات السريعة جزء من الصفحة تحت HeroSurface وتصعد
+          معها، بلا شريط ثابت فوق TabBar. مؤقتة بشكلها الحالي (صف) حتى تصل
+          شبكة QuickActions من المكتبة (ج9 بعد ds-v0.7.0) — الضغط يفتح
+          ورقة الحركة بمفتاح العملية (C-07 بأ7). */}
+      <QuickActionsRow onPress={quick} />
       <PeriodSwitcher
         value={{ size: 'week', start: isoToDmy(weekStartIso) }}
         items={['week']}
