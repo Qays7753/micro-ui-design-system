@@ -41,19 +41,6 @@
 3a	ds-lab-fresh	OK	3s	total: 1 ok, 0 failed
 3a	ds-measure	FAIL	6s	total: 0 ok, 42 failed
 3a	ds-a11y	FAIL	5s	total: 0 ok, 8 failed
-3a	ds-motion	OK	7s	total: 2 ok, 0 failed
-3a	ds-hidden-amounts	OK	4s	total: 2 ok, 0 failed
-3a	ds-lab-open	OK	38s	total: 2 ok, 0 failed
-3a	ds-font-shift	OK	3s	total: 2 ok, 0 failed
-3a	ds-tabular	OK	4s	total: 2 ok, 0 failed
-3a	ds-bidi	FAIL	5s	total: 0 ok, 4 failed
-3a	ds-small-screen	OK	5s	total: 2 ok, 0 failed
-3a	ds-signal	OK	5s	total: 2 ok, 0 failed
-3a	ds-layout	OK	68s	total: 2 ok, 0 failed
-3a	ds-standalone-mode	OK	3s	total: 2 ok, 0 failed
-3a	ds-lab-fresh	OK	3s	total: 1 ok, 0 failed
-3a	ds-measure	FAIL	6s	total: 0 ok, 42 failed
-3a	ds-a11y	FAIL	5s	total: 0 ok, 8 failed
 3a	ds-motion	OK	8s	total: 2 ok, 0 failed
 3a	ds-hidden-amounts	OK	4s	total: 2 ok, 0 failed
 3a	ds-lab-open	OK	38s	total: 2 ok, 0 failed
@@ -65,7 +52,5 @@
 3a	ds-layout	OK	69s	total: 2 ok, 0 failed
 3b	ds-states	OK	1614s	total: 3 ok, 0 failed
 3b	ds-lab-live	OK	1466s	total: 4 ok, 0 failed
-4	visual-regression	FAIL	0s	visual-regression: command failed (1): node tools/build-package.mjs
-4	git-diff-check	OK	0s	
 4	visual-regression	OK	0s	compared: 63  passed: 53  allowed: 10  failed: 0 (re-run directly after npm ci; the worktree needs esbuild from node_modules)
 4	git-diff-check	OK	0s	
