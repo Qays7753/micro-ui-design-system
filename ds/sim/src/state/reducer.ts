@@ -520,6 +520,10 @@ export function reducer(state: SimState, action: SimAction): SimState {
     }
     case 'ui/askPrefill':
       return { ...state, ui: { ...state.ui, askPrefill: action.question } };
+    case 'settings/apply':
+      // جولة الإعدادات (ACCOUNT-PANEL §6): التعديلات تُعرض في الجلسة —
+      // الحفظ وتغيير الصورة يُتظاهر بهما في المحاكاة فقط.
+      return { ...state, ui: { ...state.ui, settingsEdits: { ...state.ui.settingsEdits, ...action.patch } } };
     case 'ui/selectDate':
       return { ...state, ui: { ...state.ui, selectedDate: action.date } };
     case 'ui/ordersView':

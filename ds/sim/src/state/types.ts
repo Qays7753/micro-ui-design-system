@@ -27,6 +27,9 @@ export type Screen =
   | 'orders' // الطلبات — القائمة والتقويم طريقتا عرض لنفس الشاشة (بند 1)
   | 'movements' // الحركات — المجموعة الكاملة (10.2 (3))، شاشة فرعية من المالية
   | 'delivery' // التوصيل
+  | 'settingsProject' // إعدادات المشروع (P-11 — ACCOUNT-PANEL-1.0 §6)
+  | 'settingsApp' // إعدادات التطبيق (ACCOUNT-PANEL-1.0 §6)
+  | 'settingsAccount' // إعدادات الحساب (ACCOUNT-PANEL-1.0 §6)
   | 'driverOrders' // التوصيل — جزء «الطلبات» (السائق)
   | 'myJobs' // التوصيل — جزء «مهامي» (السائق)
   | 'market' // السوق
@@ -82,6 +85,20 @@ export interface UiState {
    *  ينتظر هدوء 3000 ثم يلعب مرة واحدة. يُسلَّح بواسطة InviteGate عند
    *  الدخول، وينقشع عند onInviteEnd. عابر — لا يُحفظ. */
   inviteArmed: boolean;
+  /** جولة الإعدادات (ACCOUNT-PANEL-1.0 §6، أمر المالك 2026-12-06):
+   *  تعديلات الصفحات الثلاث التي تُعرض في هذه الجلسة — الحفظ وتغيير
+   *  الصورة يُتظاهر بهما في المحاكاة فقط (المكتبة واجهة فقط) فتعيش
+   *  التعديلات في الشريط العابر وتقرأها شاشة الإعدادات وشريط السياق. */
+  settingsEdits: {
+    /** أسماء المشاريع المحرَّرة (P-11: الاسم الإلزامي). */
+    nameOverrides: Partial<Record<string, string>>;
+    /** شعار المشروع (data URL) — EntityMark lg بـsrc. */
+    projectLogo: string | null;
+    /** صورة الحساب الشخصية (data URL). */
+    personPhoto: string | null;
+    /** اسم الحساب المحرَّر. */
+    personName: string | null;
+  };
 }
 
 /** ح26 — صفوف تُضاء مرساةً واحدة بعد إغلاق ورقة الحفظ. */
@@ -286,6 +303,7 @@ export type SimAction =
   | { type: 'ui/askPrefill'; question: string | null } // §7.10: السؤال المعدّ من AskAboutThis
   | { type: 'ui/openListing'; id: string | null }
   | { type: 'ui/openSheet'; id: string | null }
+  | { type: 'settings/apply'; patch: Partial<UiState['settingsEdits']> }
   | { type: 'ui/land/activate' } // ح26: LandedWatcher يفعّل المعلّق عند onClosed
   | { type: 'ui/land/end' } // ح26: onLandedEnd يطفئ الإضاءة
   | { type: 'ui/holdNew'; ids: string[] } // ح16: حجز الواصل بعيدًا عن الأعلى

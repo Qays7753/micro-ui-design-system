@@ -22,6 +22,10 @@ export const SCREEN_NAMES = {
   review: 'المراجعة',
   reports: 'البلاغات',
   drivers: 'السائقون',
+  movements: 'الحركات',
+  settingsProject: 'إعدادات المشروع',
+  settingsApp: 'إعدادات التطبيق',
+  settingsAccount: 'إعدادات الحساب',
 } as const;
 
 /** Section titles (10.2 / §5.1). */

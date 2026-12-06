@@ -1298,3 +1298,94 @@ button.sim-later--tap {
   font-weight: var(--mds-type-caption-weight);
   color: var(--mds-color-text-secondary);
 }
+
+/* ── صفحات الإعدادات (ACCOUNT-PANEL-1.0 §6 — جولة 2026-12-06) ────────── */
+
+/* حقل الاسم داخل السطح: حشوة الصف (ف-م3: السطح الذي فيه حقول). */
+.sim-settings-field {
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+}
+
+/* صف الشعار/الصورة (P-11 بند 2): العلامة lg 64 ثم النص — زر بمنطقة
+   لمس 64+ (العلامة نفسها أكبر من touch-min). */
+.sim-settings-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-gap);
+  width: 100%;
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  background: none;
+  border: none;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+}
+.sim-settings-logo__text {
+  color: var(--mds-color-text-primary);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  font-weight: var(--mds-type-body-weight);
+}
+
+/* «حفظ» عند وجود تغيير — شريط الحفظ أسفل الجسم (ر-15: الفعل الأساسي
+   داخل ActionBar، لا شيء يلامس الحافة). */
+.sim-settings-save {
+  display: flex;
+  justify-content: stretch;
+  margin-block-start: var(--mds-layout-section-to-section);
+}
+.sim-settings-save > * {
+  width: 100%;
+}
+
+/* قيمة للقراءة في نهاية الصف (الإصدار/تعمل). */
+.sim-settings-value {
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+  flex: none;
+}
+
+/* رابط داخل صف للقراءة («غيّر الرقم»). */
+.sim-settings-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--mds-color-brand-text);
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  cursor: pointer;
+  flex: none;
+}
+
+/* منطقة الحذف: زر نصي في السطح الأخير ثم السبب caption ثانوي. */
+.sim-settings-danger {
+  margin-block-start: var(--mds-layout-section-to-section);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+}
+.sim-settings-reason {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-weight);
+}
+
+/* سطرا «حول» و«الشروط»: جملة body داخل السطح. */
+.sim-settings-doc {
+  margin: 0;
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  color: var(--mds-color-text-primary);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  font-weight: var(--mds-type-body-weight);
+}

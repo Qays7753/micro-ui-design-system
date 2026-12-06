@@ -145,6 +145,8 @@ export function ContextBarShell({ backTo }: { backTo?: string } = {}) {
   const dispatch = useSimDispatch();
   const { notifications, project, role, ui, toggles, askLabelUsed } = useSim();
   const current = PROJECTS.find((p) => p.id === project) ?? PROJECTS[0]!;
+  // جولة الإعدادات: الاسم المحرَّر (P-11) في هذه الجلسة يظهر في المبدّل.
+  const currentName = ui.settingsEdits.nameOverrides[current.id] ?? current.name;
   // The owner owns the switcher's projects; the other roles serve ONE
   // project with ONE role — the caret hides and the sheet stays closed (9.1).
   const isOwner = role === 'owner';
@@ -183,7 +185,7 @@ export function ContextBarShell({ backTo }: { backTo?: string } = {}) {
               </IconButton>
             ) : null}
             <ProjectSwitcher
-              label={current.name}
+              label={currentName}
               caption={ROLE_CAPTIONS[role ?? 'owner'] ?? current.role}
               locked={!isOwner}
               onPress={

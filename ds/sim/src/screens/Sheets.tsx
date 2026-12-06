@@ -421,10 +421,20 @@ export function NotificationsSheet({ onDismiss }: { onDismiss: () => void }) {
   );
 }
 
-/** The REAL project switcher sheet (BRIEF 9.1): rows + إخفاء المبالغ row. */
+/** The REAL project switcher sheet (BRIEF 9.1): rows + إخفاء المبالغ row.
+ *  جولة الإعدادات (2026-12-06): الصفوف الثلاثة في الأسفل تفتح صفحات
+ *  الإعدادات الكاملة مؤقتًا من هنا — مدخل اللوحة الجانبية نفسها (أ16
+ *  من الوكيل الأول) لا يُقلَّد (قرار المالك). */
 export function ProjectSheet({ onDismiss }: { onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
+  // P-11 بعد التحرير: الاسم المحرَّر في هذه الجلسة يظهر في صفوف التبديل.
+  const nameOf = (p: { id: string; name: string }) =>
+    state.ui.settingsEdits.nameOverrides[p.id] ?? p.name;
+  const go = (screen: 'settingsProject' | 'settingsApp' | 'settingsAccount') => {
+    dispatch({ type: 'ui/openSheet', id: null });
+    dispatch({ type: 'ui/navigate', screen, kind: 'forward' });
+  };
   return (
     <Sheet label="تبديل المشروع" onDismiss={onDismiss}>
       <SheetBody>
@@ -432,9 +442,9 @@ export function ProjectSheet({ onDismiss }: { onDismiss: () => void }) {
           {PROJECTS.map((p) => (
             <ObjectRow
               key={p.id}
-              label={p.name}
+              label={nameOf(p)}
               caption={p.role}
-              leading={<EntityMark value={p.name} />}
+              leading={<EntityMark value={nameOf(p)} />}
               trailing={state.project === p.id ? <SelectedIcon size={20} /> : undefined}
               onPress={() => {
                 dispatch({ type: 'project/switch', project: p.id });
@@ -448,6 +458,11 @@ export function ProjectSheet({ onDismiss }: { onDismiss: () => void }) {
             trailing={state.amountsHidden ? <SelectedIcon size={20} /> : undefined}
             onPress={() => dispatch({ type: 'amountsHidden/set', hidden: !state.amountsHidden })}
           />
+        </Surface>
+        <Surface>
+          <ObjectRow label="إعدادات المشروع" caption="الاسم والشعار (P-11)" onPress={() => go('settingsProject')} />
+          <ObjectRow label="إعدادات التطبيق" caption="الإشعارات والخصوصية والتثبيت" onPress={() => go('settingsApp')} />
+          <ObjectRow label="إعدادات الحساب" caption="الصورة والاسم وحذف الحساب" onPress={() => go('settingsAccount')} />
         </Surface>
       </SheetBody>
     </Sheet>

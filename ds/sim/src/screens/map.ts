@@ -28,6 +28,46 @@ export interface ScreenSpec {
 }
 
 export const SCREEN_SPECS: readonly ScreenSpec[] = [
+  // ── الإعدادات (ACCOUNT-PANEL-1.0 §6 — جولة 2026-12-06) ────────────────
+  {
+    key: 'settingsProject',
+    name: 'إعدادات المشروع',
+    roles: ['owner', 'supplier'],
+    pattern: 'P-11',
+    parts: [
+      { component: 'PageHeader', note: '«إعدادات المشروع» + زر رجوع (شاشة كاملة ح08)' },
+      { component: 'NameField', note: '«اسم المشروع» إلزامي — الخطأ «أدخل الاسم» (E-NAME-REQUIRED)' },
+      { component: 'EntityMark lg', note: '«شعار المشروع» بsrc + ورقة الإضافة نفسها' },
+      { component: 'ActionBar + SaveState', note: '«حفظ» عند تغيير — دورة ح40 (SaveButton)' },
+      { component: '—', note: 'الدخول مؤقتًا من ورقة ProjectSwitcher (اللوحة تنتظر أ16 — لا تُقلَّد)' },
+    ],
+  },
+  {
+    key: 'settingsApp',
+    name: 'إعدادات التطبيق',
+    roles: ['owner', 'driver', 'supplier', 'reviewer'],
+    pattern: 'ACCOUNT-PANEL §6',
+    parts: [
+      { component: 'PageHeader', note: '«إعدادات التطبيق» + زر رجوع' },
+      { component: 'ObjectRow + Toast', note: '«الإشعارات»: الحالة + «جرّب الإشعار» (G-05) — لا Toggle لما يملكه النظام' },
+      { component: 'ObjectRow', note: '«ثبّت Micro» لغير المثبّت فقط — ورقة الخطوات' },
+      { component: 'Toggle', note: '«ابدأ والمبالغ مخفية» يقرأ ويكتب الحالة المحفوظة' },
+      { component: 'ObjectRow', note: '«حول Micro»: الإصدار وشروط الاستخدام وسياسة الخصوصية' },
+    ],
+  },
+  {
+    key: 'settingsAccount',
+    name: 'إعدادات الحساب',
+    roles: ['owner', 'driver', 'supplier', 'reviewer'],
+    pattern: 'ACCOUNT-PANEL §6',
+    parts: [
+      { component: 'PageHeader', note: '«إعدادات الحساب» + زر رجوع' },
+      { component: 'EntityMark lg + Sheet', note: '«الصورة» — ورقة الإضافة نفسها' },
+      { component: 'NameField في ورقة', note: '«الاسم» — حقل واحد في ورقة (ر-27)' },
+      { component: 'ObjectRow', note: '«رقم الهاتف» للقراءة + «غيّر الرقم»، «طريقة الدخول» Google للقراءة' },
+      { component: 'Button danger + ConfirmSheet ×2', note: '«احذف الحساب» بخطوتين — معطَّل للسائق عنده تسليم معلّق مع السبب' },
+    ],
+  },
   // ── المالك ────────────────────────────────────────────────────────────
   {
     key: 'today',

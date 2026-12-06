@@ -18,6 +18,7 @@ import { OrdersScreen } from './owner/OrdersScreen';
 import { TodayScreen } from './owner/TodayScreen';
 import { MarketScreen } from './market/MarketScreen';
 import { GuestMarket } from './market/GuestMarket';
+import { ProjectSettingsScreen, AppSettingsScreen, AccountSettingsScreen } from './settings/SettingsScreens';
 
 export function ScreenRouter() {
   const { role } = useSim();
@@ -53,6 +54,12 @@ export function ScreenRouter() {
       return <OrdersScreen />;
     case 'delivery':
       return <DeliveryScreen />;
+    case 'settingsProject':
+      return <ProjectSettingsScreen />;
+    case 'settingsApp':
+      return <AppSettingsScreen />;
+    case 'settingsAccount':
+      return <AccountSettingsScreen />;
     default:
       return null;
   }
