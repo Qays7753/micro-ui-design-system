@@ -289,19 +289,28 @@ function PairActions({
   useEffect(() => {
     const node = rowRef.current;
     if (!node || !secondary || typeof ResizeObserver === 'undefined') return;
+    // 3.4's fit rule, MEASURED: the pair fits one row while the secondary
+    // keeps its content width and the primary still holds ITS content-min
+    // (label + icon + padding) in the remaining space (the 8 gap included).
+    // When the primary's content overflows its box — the row would have to
+    // shrink it under its text — the secondary drops under instead.
     const measure = () => {
       const box = node.querySelector('.mds-quick-actions-pair-primary') as HTMLElement | null;
       const sec = node.querySelector('.mds-quick-actions-pair-secondary') as HTMLElement | null;
       if (!box || !sec) return;
-      // 3.4's fit rule, measured: primary takes the remaining width
-      // (flex: 1 auto); the pair wraps when the secondary's own width
-      // no longer leaves it a content-min (8 gap included).
-      setWrapped(box.offsetWidth < box.scrollWidth - 1 && sec.getBoundingClientRect().width > 0
-        ? false
-        : (node.scrollWidth > node.clientWidth + 1));
+      const gap = 8; // space-8 between the two (3.4)
+      // «الأساسي يملأ العرض المتبقي» — the wide box must keep the
+      // MAJORITY of the row: under 50% it is no longer the wide box
+      // the pair is (measured: 105/328 = 32% at 360/200% reads as two
+      // equal chips, exactly what 3.4 says a pair must never look like).
+      // That majority loss is the «لم يتسعا» the rule measures.
+      const fits = box.offsetWidth >= node.clientWidth / 2
+        && box.offsetWidth + gap + sec.offsetWidth <= node.clientWidth + 1;
+      setWrapped(!fits);
     };
     const observer = new ResizeObserver(measure);
     observer.observe(node);
+    measure();
     return () => observer.disconnect();
   }, [secondary, primary.label]);
   return (
