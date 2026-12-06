@@ -37,3 +37,29 @@
 2	numeric-geometry	OK	5s	RESULT 51/51 passed; 0 failed
 2	ui-system-showcase	OK	74s	VERIFICATION: 126 PASS / 0 FAIL -> /tmp/micro-showcase-check-23zzn3mt/verification.txt
 2	preview-runtime	OK	111s	119/119 PASS
+3a	ds-standalone-mode	OK	3s	total: 2 ok, 0 failed
+3a	ds-lab-fresh	OK	3s	total: 1 ok, 0 failed
+3a	ds-measure	FAIL	6s	total: 0 ok, 42 failed
+3a	ds-a11y	FAIL	5s	total: 0 ok, 8 failed
+3a	ds-motion	OK	7s	total: 2 ok, 0 failed
+3a	ds-hidden-amounts	OK	4s	total: 2 ok, 0 failed
+3a	ds-lab-open	OK	38s	total: 2 ok, 0 failed
+3a	ds-font-shift	OK	3s	total: 2 ok, 0 failed
+3a	ds-tabular	OK	4s	total: 2 ok, 0 failed
+3a	ds-bidi	FAIL	5s	total: 0 ok, 4 failed
+3a	ds-small-screen	OK	5s	total: 2 ok, 0 failed
+3a	ds-signal	OK	5s	total: 2 ok, 0 failed
+3a	ds-layout	OK	68s	total: 2 ok, 0 failed
+3a	ds-standalone-mode	OK	3s	total: 2 ok, 0 failed
+3a	ds-lab-fresh	OK	3s	total: 1 ok, 0 failed
+3a	ds-measure	FAIL	6s	total: 0 ok, 42 failed
+3a	ds-a11y	FAIL	5s	total: 0 ok, 8 failed
+3a	ds-motion	OK	8s	total: 2 ok, 0 failed
+3a	ds-hidden-amounts	OK	4s	total: 2 ok, 0 failed
+3a	ds-lab-open	OK	38s	total: 2 ok, 0 failed
+3a	ds-font-shift	OK	3s	total: 2 ok, 0 failed
+3a	ds-tabular	OK	5s	total: 2 ok, 0 failed
+3a	ds-bidi	OK	5s	total: 2 ok, 0 failed
+3a	ds-small-screen	OK	5s	total: 2 ok, 0 failed
+3a	ds-signal	OK	5s	total: 2 ok, 0 failed
+3a	ds-layout	OK	69s	total: 2 ok, 0 failed
