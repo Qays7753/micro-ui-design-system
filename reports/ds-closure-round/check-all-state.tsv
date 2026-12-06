@@ -1,0 +1,20 @@
+1	build	OK	0s	package build: OK (dist/ 464 files: esm 33, iife 25, css 21+)
+1	standalone	OK	0s	CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت
+1	catalog	OK	0s	Catalog: 15 families, 8 explicit variants, 15 compositions, paths and inventory OK
+1	manifest	OK	2s	CHECK OK: MANIFEST.json مطابق للمصدر (848 مدخلًا، قراءة فقط)
+1	package	OK	0s	package check: OK (24 entries build, ESM exports verified, no side effects at import, types for every entry)
+1	static	OK	6s	1393/1393 PASS
+1	lint	OK	1s	> eslint components shared
+1	link-check	OK	0s	link-check: 436 files, 0 with broken links
+1	hardcoded-text	OK	0s	hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة
+1	labels-doc	OK	0s	CHECK OK: docs/LABELS.md مطابق للمصدر
+1	ds-raw-values	OK	0s	total: 1 ok, 0 failed
+1	ds-banned	OK	4s	total: 5 ok, 0 failed
+1	ds-structure	OK	0s	total: 2 ok, 0 failed
+1	ds-props	OK	0s	total: 2 ok, 0 failed
+1	ds-imports	OK	1s	total: 4 ok, 0 failed
+1	ds-dup	OK	0s	total: 1 ok, 0 failed
+1	ds-copy	OK	1s	total: 3 ok, 0 failed
+1	ds-browsers	OK	0s	total: 3 ok, 0 failed
+1	ds-consumer	OK	7s	total: 6 ok, 0 failed
+1	ds-lowend	OK	0s	total: 3 ok, 0 failed
