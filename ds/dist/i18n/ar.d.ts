@@ -4218,6 +4218,62 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "الشراء والتواصل خارج Micro.";
     };
+    'contact.copyNumber': {
+        readonly kind: "button";
+        readonly text: "انسخ رقم {name}";
+    };
+    'contact.copied': {
+        readonly kind: "help";
+        readonly text: "انتهى النسخ";
+    };
+    'contact.callSheetTitle': {
+        readonly kind: "title";
+        readonly text: "اتصل بـ{name}";
+    };
+    'contact.cannotCallHere': {
+        readonly kind: "help";
+        readonly text: "لا يمكن الاتصال من هذا الجهاز. انسخ الرقم واتصل من هاتفك.";
+    };
+    'contact.copyNumberAction': {
+        readonly kind: "button";
+        readonly text: "انسخ الرقم";
+    };
+    'contact.callFromDevice': {
+        readonly kind: "button";
+        readonly text: "اتصل من هذا الجهاز";
+    };
+    'contact.closeSheet': {
+        readonly kind: "button";
+        readonly text: "أغلق";
+    };
+    'contact.a5Number': {
+        readonly kind: "help";
+        readonly text: "أ5: سطر الرقم مع النسخ";
+    };
+    'contact.a5NumberDriver': {
+        readonly kind: "help";
+        readonly text: "أ5: الرقم عند السائق (56)";
+    };
+    'contact.a5Message': {
+        readonly kind: "help";
+        readonly text: "أ5: رسالة واتساب جاهزة";
+    };
+    'contact.a5WaLabel': {
+        readonly kind: "help";
+        readonly text: "أ5: تسمية واتساب مخصصة";
+    };
+    'contact.a5WaLabelValue': {
+        readonly kind: "button";
+        readonly text: "ذكّره عبر واتساب";
+    };
+    'contact.a5CallOnly': {
+        readonly kind: "help";
+        readonly text: "أ5: الاتصال وحده (قنوات)";
+    };
+    'contact.a5NoCall': {
+        readonly kind: "help";
+        readonly text: "أ5: جهاز لا يتصل — ورقة";
+    };
     'evidence.title': {
         readonly kind: "title";
         readonly text: "إثبات التسليم";

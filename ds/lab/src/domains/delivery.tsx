@@ -139,6 +139,25 @@ function ContactBarGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['visitor.locked'].text}</span>
         <ContactBar value={PHONE} label="زائر" locked market />
       </div>
+      {/* أ5 (DELIVERY 3.1 §2.3.1): the new options, every state. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5Number'].text}</span>
+        <ContactBar value={PHONE} label="عمر الزعبي" showNumber />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5NumberDriver'].text}</span>
+        <ContactBar value={PHONE} label="ورشة الياسمين" showNumber density="large" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5Message'].text}</span>
+        <ContactBar value={PHONE} label="عمر الزعبي" message="مرحباً عمر، سؤال عن طلب اليوم" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5WaLabel'].text}</span>
+        <ContactBar value={PHONE} label="عمر الزعبي" whatsAppLabel={ar['contact.a5WaLabelValue'].text} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5CallOnly'].text}</span>
+        <ContactBar value={PHONE} label="عمر الزعبي" channels="call" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5NoCall'].text}</span>
+        <ContactBar value={PHONE} label="عمر الزعبي" canCall={false} showNumber />
+      </div>
     </div>
   );
 }
