@@ -34,6 +34,10 @@ describe('generated icons (BRIEF 23.23)', () => {
       'entity-approved', 'entity-pending', 'danger',
       'fund-cash', 'fund-bank', 'fund-wallet', 'transfer', 'debt', 'quote',
       'job-failed', 'order', 'appointment', 'price-tier', 'review', 'report',
+      // MAIN-SCREENS-1.1 §7.3 (unit ج1): the one icon 7.3 lacked —
+      // Bell/DotsThree/Package/Truck/HandCoins already existed as
+      // notifications/more/order/nav-delivery/debt.
+      'view-list',
     ]) {
       expect(names.has(componentName(semantic)), semantic).toBe(true);
     }

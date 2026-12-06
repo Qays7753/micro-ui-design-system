@@ -290,6 +290,7 @@
   --mds-size-segmented: 48px;
   --mds-size-segment-min-width: 72px;
   --mds-size-context-bar: 56px;
+  --mds-size-bar-button: 40px;
   --mds-size-tab-bar: 64px;
   --mds-size-row-with-mark: 72px;
   --mds-size-row-plain: 56px;
@@ -381,6 +382,7 @@
   --mds-size-progress: 8px;
   --mds-size-timeline-block-min: 32px;
   --mds-size-day-mark: 36px;
+  --mds-size-day-square: 44px;
   --mds-size-dot-event: 6px;
   --mds-size-textarea-max-lines: 6px;
   --mds-size-ask-input-max-lines: 4px;

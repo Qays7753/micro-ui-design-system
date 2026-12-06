@@ -947,6 +947,10 @@ export const arBase = {
   'state.waitingCount': { kind: 'badge', text: 'عدد بانتظارك' },
   'state.markLeadNode': { kind: 'badge', text: 'علامة قائمة' },
   'state.deliveryIcons': { kind: 'badge', text: 'أيقونات التوصيل' },
+  // MAIN-SCREENS-1.1 §7.3 (unit ج1): the seven 7.3 icons at their documented
+  // Regular 24 — view-list (ListBullets) is the one added; the other six
+  // already existed as semantic names (the tray documents them together).
+  'state.mainScreensIcons': { kind: 'badge', text: 'أيقونات 1.1' },
   'state.focusSurface': { kind: 'badge', text: 'سطح التركيز' },
   'state.driverDensity': { kind: 'badge', text: 'كثافة السائق' },
   'state.emptySection': { kind: 'badge', text: 'فارغ' },

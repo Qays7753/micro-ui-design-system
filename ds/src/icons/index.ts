@@ -187,6 +187,8 @@ export { HelpIcon } from './HelpIcon';
 export type { HelpIconProps } from './HelpIcon';
 export { SignOutIcon } from './SignOutIcon';
 export type { SignOutIconProps } from './SignOutIcon';
+export { ViewListIcon } from './ViewListIcon';
+export type { ViewListIconProps } from './ViewListIcon';
 
 /** Semantic names that flip horizontally in RTL (BRIEF 23.23 + 5.5 transfer). */
 export const RTL_FLIP_ICONS: readonly string[] = ["nav-delivery","back","forward","transfer","movement-in","movement-out","send"];
