@@ -119,7 +119,7 @@ export const arDomains = {
   'contact.callSheetTitle': { kind: 'title', text: 'اتصل بـ{name}' },
   'contact.cannotCallHere': { kind: 'help', text: 'لا يمكن الاتصال من هذا الجهاز. انسخ الرقم واتصل من هاتفك.' },
   'contact.copyNumberAction': { kind: 'button', text: 'انسخ الرقم' },
-  'contact.callFromDevice': { kind: 'button', text: 'اتصل من هذا الجهاز' },
+  'contact.callFromDevice': { kind: 'help', text: 'اتصل من هاتفك بعد النسخ' },
   'contact.closeSheet': { kind: 'button', text: 'أغلق' },
   'contact.a5Number': { kind: 'help', text: 'أ5: سطر الرقم مع النسخ' },
   'contact.a5NumberDriver': { kind: 'help', text: 'أ5: الرقم عند السائق (56)' },
