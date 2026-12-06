@@ -1,4 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { FilterChips } from './FilterChips';
@@ -121,5 +123,22 @@ describe('FilterChips (BRIEF 9.1, 23.16, 23.2)', () => {
       />,
     );
     expect(container.querySelector('[data-ds-check="filter-chips"]')).not.toBeNull();
+  });
+});
+
+describe('FilterChips touch region (DIAGNOSIS-PHONE #24 — أ17)', () => {
+  it('the chip box rides size.touch-min while the DRAWN pill stays size.chip on the ::after', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    // the box is the touch region (#24, the AskButton precedent)
+    expect(css).toContain('min-height: var(--mds-size-touch-min)');
+    expect(css).toContain('padding-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2)');
+    // the drawn 40 pill moves to the ::after — the visual never grows
+    expect(css).toContain('.mds-filter-chip::after');
+    expect(css).toContain('inset-block: calc((var(--mds-size-chip) - var(--mds-size-touch-min)) / 2)');
+    expect(css).toContain('border: var(--mds-border-hairline) solid var(--mds-color-surface-edge)');
+    // the chip's own box stays transparent — every state repaints the pill
+    expect(css).not.toMatch(/\.mds-filter-chip--selected \{[^}]*background-color/s);
+    // the row drops its own block padding so the 48 row stays 48
+    expect(css).toContain('padding-block: 0');
   });
 });

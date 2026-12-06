@@ -1,0 +1,44 @@
+{
+  "defect": "24",
+  "baseline": {
+    "box": [
+      72,
+      40
+    ],
+    "region": [
+      72,
+      40
+    ]
+  },
+  "engines": {
+    "chromium": {
+      "box": {
+        "w": 85,
+        "h": 48
+      },
+      "region": {
+        "w": 85,
+        "h": 48,
+        "top": 365.5,
+        "bottom": 413.5,
+        "left": 258.5,
+        "right": 343.5
+      }
+    },
+    "webkit": {
+      "box": {
+        "w": 85.1,
+        "h": 48
+      },
+      "region": {
+        "w": 86,
+        "h": 48,
+        "top": 365.5,
+        "bottom": 413.5,
+        "left": 258,
+        "right": 344
+      }
+    }
+  },
+  "problems": []
+}
