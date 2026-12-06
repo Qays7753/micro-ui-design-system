@@ -64,7 +64,7 @@ export function TimePicker({
     .join(' ');
 
   return (
-    <span ref={ref} id={id} style={style} className={classes} {...rest}>
+    <span ref={ref} id={id} style={style} className={classes} data-ds-check="time-picker" {...rest}>
       <span className="mds-time-field-label mds-type-label">{label}</span>
       <FieldButton
         label={label}

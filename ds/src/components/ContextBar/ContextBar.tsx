@@ -42,6 +42,7 @@ export function ContextBar({
       className={classes}
       role="banner"
       aria-label={label}
+      data-ds-check="context-bar"
       {...rest}
     >
       <div className="mds-context-bar-start">{leading ?? children}</div>

@@ -83,6 +83,7 @@ export function Tile({
       disabled={disabled}
       data-ds-exempt={disabled ? undefined : ''}
       {...pressProps}
+      data-ds-check="tile"
       {...rest}
     >
       <span className="mds-tile-header">

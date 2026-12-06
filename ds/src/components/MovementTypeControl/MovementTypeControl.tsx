@@ -66,6 +66,7 @@ export function MovementTypeControl({
       role="radiogroup"
       aria-label={t('movementType.srGroup')}
       data-value={value ?? ''}
+      data-ds-check="movement-type-control"
       {...rest}
     >
       {/* The segmented track — SegmentedControl's own classes (§1.5-2). */}

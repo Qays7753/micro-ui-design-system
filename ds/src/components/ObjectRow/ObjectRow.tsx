@@ -84,6 +84,7 @@ export function ObjectRow({
       className={classes}
       disabled={interactive ? disabled : undefined}
       {...(interactive ? pressProps : {})}
+      data-ds-check="object-row"
       {...rest}
     >
       {isIconLead(leading) ? (

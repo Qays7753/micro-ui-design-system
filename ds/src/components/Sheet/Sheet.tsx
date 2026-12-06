@@ -454,6 +454,7 @@ export function Sheet({
       role="dialog"
       aria-modal="true"
       aria-label={label}
+      data-ds-check="sheet"
       {...rest}
     >
       <div

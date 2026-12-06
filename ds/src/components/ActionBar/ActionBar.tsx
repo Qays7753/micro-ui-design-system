@@ -67,6 +67,7 @@ export function ActionBar({
       className={classes}
       role="group"
       aria-label={label}
+      data-ds-check="action-bar"
       {...rest}
     >
       {caption ? (

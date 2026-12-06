@@ -91,7 +91,7 @@ export function Money({
   if (state === 'loading') {
     // BRIEF 8: a loading amount is a skeleton, never a zero. Busy, silent.
     return (
-      <span ref={ref} id={id} style={style} className={classes} aria-busy="true" {...rest}>
+      <span ref={ref} id={id} style={style} className={classes} aria-busy="true" data-ds-check="money" {...rest}>
         <span className="mds-money-skeleton" aria-hidden="true" />
       </span>
     );

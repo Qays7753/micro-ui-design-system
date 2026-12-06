@@ -76,6 +76,7 @@ export function InlineBanner({
         style={style}
         className={classes}
         role="status"
+        data-ds-check="inline-banner"
         {...rest}
       >
         {iconNode}
@@ -95,6 +96,7 @@ export function InlineBanner({
       style={style}
       className={classes}
       role="status"
+      data-ds-check="inline-banner"
       {...rest}
     >
       <div className="mds-inline-banner-row">

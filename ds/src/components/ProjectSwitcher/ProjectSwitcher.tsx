@@ -44,6 +44,7 @@ export function ProjectSwitcher({
       style={style}
       type="button"
       className={classes}
+      data-ds-check="project-switcher"
       {...rest}
       {...pressProps}
     >

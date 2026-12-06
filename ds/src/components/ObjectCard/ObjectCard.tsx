@@ -56,7 +56,7 @@ export function ObjectCard({
     .join(' ');
 
   return (
-    <div ref={ref as React.Ref<HTMLDivElement>} id={id} style={style} className={['mds-object-card-wrap', disabled ? 'mds-object-card-wrap--disabled' : '', className].filter(Boolean).join(' ')} {...rest} data-ds-check="object-card">
+    <div ref={ref as React.Ref<HTMLDivElement>} id={id} style={style} className={['mds-object-card-wrap', disabled ? 'mds-object-card-wrap--disabled' : '', className].filter(Boolean).join(' ')} data-ds-check="object-card" {...rest}>
       <Card
         className={classes}
         href={href}

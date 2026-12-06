@@ -268,6 +268,7 @@ export function SlideToConfirm({
         aria-busy={state === 'loading' || undefined}
         aria-label={t('slide.srName', { label })}
         onClick={activate}
+        data-ds-check="slide-to-confirm"
         {...rest}
       >
         <span

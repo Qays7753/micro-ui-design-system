@@ -92,6 +92,7 @@ export function DateQuickChips({
       role="radiogroup"
       aria-label={label}
       data-value={value ?? ''}
+      data-ds-check="date-quick-chips"
       {...rest}
     >
       <div className="mds-date-quick-row">

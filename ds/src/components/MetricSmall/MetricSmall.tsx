@@ -12,8 +12,15 @@ import { Metric } from '../Metric/index';
 import './MetricSmall.css';
 
 export function MetricSmall({ size: _size, ...props }: MetricSmallProps) {
-  // أ15: the check attribute rides {...props} — Metric's own root carries
-  // data-ds-check="metric", and a caller's data-ds-check on MetricSmall
-  // flows through to the same root (the shared-root wrapper pattern).
-  return <Metric {...props} size="sm" className={['mds-metric-small', props.className].filter(Boolean).join(' ')} />;
+  /* أ15: the root marker rides Metric's root through its rest-forwarding —
+     the wrapper's own name wins over Metric's default (the gates can
+     target a metric-small root directly). */
+  return (
+    <Metric
+      data-ds-check="metric-small"
+      {...props}
+      size="sm"
+      className={['mds-metric-small', props.className].filter(Boolean).join(' ')}
+    />
+  );
 }

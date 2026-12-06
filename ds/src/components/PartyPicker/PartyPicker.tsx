@@ -74,7 +74,7 @@ export function PartyPicker({
     : t('party.srNone', { label });
 
   return (
-    <span ref={ref} id={id} style={style} className={classes} {...rest}>
+    <span ref={ref} id={id} style={style} className={classes} data-ds-check="party-picker" {...rest}>
       <span className="mds-party-field-label mds-type-label">{label}</span>
       <FieldButton
         name={name}
