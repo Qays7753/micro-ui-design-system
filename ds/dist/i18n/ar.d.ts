@@ -2996,6 +2996,94 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "ورقة تأكيد الحذف";
     };
+    readonly 'title.sidePanel': {
+        readonly kind: "title";
+        readonly text: "اللوحة الجانبية";
+    };
+    readonly 'lab.h.sidePanel': {
+        readonly kind: "title";
+        readonly text: "لوحة الحساب الجانبية";
+    };
+    readonly 'account.myProjects': {
+        readonly kind: "title";
+        readonly text: "مشاريعي وأدواري";
+    };
+    readonly 'account.settingsProject': {
+        readonly kind: "badge";
+        readonly text: "إعدادات المشروع";
+    };
+    readonly 'account.settingsApp': {
+        readonly kind: "badge";
+        readonly text: "إعدادات التطبيق";
+    };
+    readonly 'account.settingsAccount': {
+        readonly kind: "badge";
+        readonly text: "إعدادات الحساب";
+    };
+    readonly 'account.help': {
+        readonly kind: "badge";
+        readonly text: "المساعدة";
+    };
+    readonly 'account.signOut': {
+        readonly kind: "button";
+        readonly text: "سجّل الخروج";
+    };
+    readonly 'account.notifications': {
+        readonly kind: "badge";
+        readonly text: "الإشعارات";
+    };
+    readonly 'account.notificationsOn': {
+        readonly kind: "badge";
+        readonly text: "تعمل";
+    };
+    readonly 'account.notificationsClosed': {
+        readonly kind: "badge";
+        readonly text: "مغلقة";
+    };
+    readonly 'account.hideAmountsHint': {
+        readonly kind: "help";
+        readonly text: "لا تظهر الأرقام المالية في التطبيق.";
+    };
+    readonly 'account.versionLine': {
+        readonly kind: "help";
+        readonly text: "Micro، الإصدار {version}";
+    };
+    readonly 'account.driverLine': {
+        readonly kind: "help";
+        readonly text: "السائق {number}";
+    };
+    readonly 'account.changePhoto': {
+        readonly kind: "badge";
+        readonly text: "غيّر الصورة";
+    };
+    readonly 'account.addPhoto': {
+        readonly kind: "badge";
+        readonly text: "أضف صورة";
+    };
+    readonly 'account.entryHint': {
+        readonly kind: "screen-reader";
+        readonly text: "افتح الحساب والإعدادات";
+    };
+    readonly 'account.subjectPerson': {
+        readonly kind: "badge";
+        readonly text: "بصفتك شخصًا";
+    };
+    readonly 'account.subjectProject': {
+        readonly kind: "badge";
+        readonly text: "بصفتك مشروعًا";
+    };
+    readonly 'account.state.open': {
+        readonly kind: "badge";
+        readonly text: "مفتوح";
+    };
+    readonly 'account.state.noPhoto': {
+        readonly kind: "badge";
+        readonly text: "بلا صورة";
+    };
+    readonly 'account.state.driverRole': {
+        readonly kind: "badge";
+        readonly text: "دور شخصي (سائق)";
+    };
     readonly 'lab.h.objectRow': {
         readonly kind: "title";
         readonly text: "صف في قائمة";
@@ -8257,6 +8345,94 @@ export declare const ar: {
     'lab.h.confirmSheet': {
         readonly kind: "title";
         readonly text: "ورقة تأكيد الحذف";
+    };
+    'title.sidePanel': {
+        readonly kind: "title";
+        readonly text: "اللوحة الجانبية";
+    };
+    'lab.h.sidePanel': {
+        readonly kind: "title";
+        readonly text: "لوحة الحساب الجانبية";
+    };
+    'account.myProjects': {
+        readonly kind: "title";
+        readonly text: "مشاريعي وأدواري";
+    };
+    'account.settingsProject': {
+        readonly kind: "badge";
+        readonly text: "إعدادات المشروع";
+    };
+    'account.settingsApp': {
+        readonly kind: "badge";
+        readonly text: "إعدادات التطبيق";
+    };
+    'account.settingsAccount': {
+        readonly kind: "badge";
+        readonly text: "إعدادات الحساب";
+    };
+    'account.help': {
+        readonly kind: "badge";
+        readonly text: "المساعدة";
+    };
+    'account.signOut': {
+        readonly kind: "button";
+        readonly text: "سجّل الخروج";
+    };
+    'account.notifications': {
+        readonly kind: "badge";
+        readonly text: "الإشعارات";
+    };
+    'account.notificationsOn': {
+        readonly kind: "badge";
+        readonly text: "تعمل";
+    };
+    'account.notificationsClosed': {
+        readonly kind: "badge";
+        readonly text: "مغلقة";
+    };
+    'account.hideAmountsHint': {
+        readonly kind: "help";
+        readonly text: "لا تظهر الأرقام المالية في التطبيق.";
+    };
+    'account.versionLine': {
+        readonly kind: "help";
+        readonly text: "Micro، الإصدار {version}";
+    };
+    'account.driverLine': {
+        readonly kind: "help";
+        readonly text: "السائق {number}";
+    };
+    'account.changePhoto': {
+        readonly kind: "badge";
+        readonly text: "غيّر الصورة";
+    };
+    'account.addPhoto': {
+        readonly kind: "badge";
+        readonly text: "أضف صورة";
+    };
+    'account.entryHint': {
+        readonly kind: "screen-reader";
+        readonly text: "افتح الحساب والإعدادات";
+    };
+    'account.subjectPerson': {
+        readonly kind: "badge";
+        readonly text: "بصفتك شخصًا";
+    };
+    'account.subjectProject': {
+        readonly kind: "badge";
+        readonly text: "بصفتك مشروعًا";
+    };
+    'account.state.open': {
+        readonly kind: "badge";
+        readonly text: "مفتوح";
+    };
+    'account.state.noPhoto': {
+        readonly kind: "badge";
+        readonly text: "بلا صورة";
+    };
+    'account.state.driverRole': {
+        readonly kind: "badge";
+        readonly text: "دور شخصي (سائق)";
     };
     'lab.h.objectRow': {
         readonly kind: "title";

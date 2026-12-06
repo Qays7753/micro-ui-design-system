@@ -318,6 +318,8 @@
   --mds-size-handle-offset: 8px;
   /* size.sheet-height = ["50%","92%"] — not emitted as CSS vars (non-numeric array; see tokens.ts). */
   --mds-size-sheet-tablet-width: 560px;
+  --mds-size-side-panel-max-width: 360px;
+  --mds-size-side-panel-gap: 56px;
   --mds-size-toast-tablet-max-width: 480px;
   --mds-size-chart-height: 160px;
   --mds-size-chart-label-height: 20px;

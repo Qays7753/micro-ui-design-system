@@ -68,6 +68,7 @@ export * from './components/ObjectCard';
 export * from './components/Metric';
 export * from './components/MetricSmall';
 export * from './components/Sheet';
+export * from './components/SidePanel';
 export * from './components/ConfirmSheet';
 export * from './components/ActionBar';
 export * from './components/AskButton';

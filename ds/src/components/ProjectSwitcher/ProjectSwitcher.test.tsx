@@ -54,3 +54,47 @@ describe('ProjectSwitcher (BRIEF 9.1, 23.20)', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('ProjectSwitcher subject and target (ACCOUNT-PANEL-1.0 §ج, أ16)', () => {
+  it('subject="person" forwards the photo src to the mark; without it the letter rides', () => {
+    const { container, rerender } = render(
+      <ProjectSwitcher label={NAME} caption={ROLE} subject="person" src="data:image/svg+xml,p" onPress={() => {}} />,
+    );
+    const mark = container.querySelector('.mds-entity-mark') as HTMLElement;
+    expect(mark.querySelector('img')?.getAttribute('src')).toBe('data:image/svg+xml,p');
+    rerender(<ProjectSwitcher label={NAME} caption={ROLE} subject="person" onPress={() => {}} />);
+    const mark2 = container.querySelector('.mds-entity-mark') as HTMLElement;
+    expect(mark2.querySelector('img')).toBeNull();
+    expect(mark2.querySelector('.mds-entity-mark-initial')).not.toBeNull();
+    expect(ProjectSwitcherStates).toContain('subjectPerson');
+  });
+
+  it('subject="project" (default) never forwards a src — the current behavior exactly', () => {
+    const { container } = render(
+      <ProjectSwitcher label={NAME} caption={ROLE} src="data:image/svg+xml,x" onPress={() => {}} />,
+    );
+    expect(container.querySelector('.mds-entity-mark img')).toBeNull();
+    expect(container.querySelector('.mds-entity-mark-initial')).not.toBeNull();
+  });
+
+  it('target="panel": the caret shows even when locked, with dialog semantics', () => {
+    const { container } = render(
+      <ProjectSwitcher label={NAME} caption={ROLE} locked target="panel" expanded onPress={() => {}} />,
+    );
+    const btn = container.querySelector('.mds-project-switcher') as HTMLElement;
+    expect(container.querySelector('.mds-project-switcher-caret')).not.toBeNull();
+    expect(btn.getAttribute('aria-haspopup')).toBe('dialog');
+    expect(btn.getAttribute('aria-expanded')).toBe('true');
+    expect(ProjectSwitcherStates).toContain('targetPanel');
+  });
+
+  it('target="sheet" (default): locked keeps the caret hidden and no dialog semantics', () => {
+    const { container } = render(
+      <ProjectSwitcher label={NAME} caption={ROLE} locked onPress={() => {}} />,
+    );
+    const btn = container.querySelector('.mds-project-switcher') as HTMLElement;
+    expect(container.querySelector('.mds-project-switcher-caret')).toBeNull();
+    expect(btn.getAttribute('aria-haspopup')).toBeNull();
+    expect(btn.getAttribute('aria-expanded')).toBeNull();
+  });
+});

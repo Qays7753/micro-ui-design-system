@@ -173,5 +173,15 @@ export { CopyIcon } from './CopyIcon';
 export type { CopyIconProps } from './CopyIcon';
 export { RouteIcon } from './RouteIcon';
 export type { RouteIconProps } from './RouteIcon';
+export { SettingsProjectIcon } from './SettingsProjectIcon';
+export type { SettingsProjectIconProps } from './SettingsProjectIcon';
+export { SettingsAppIcon } from './SettingsAppIcon';
+export type { SettingsAppIconProps } from './SettingsAppIcon';
+export { SettingsAccountIcon } from './SettingsAccountIcon';
+export type { SettingsAccountIconProps } from './SettingsAccountIcon';
+export { HelpIcon } from './HelpIcon';
+export type { HelpIconProps } from './HelpIcon';
+export { SignOutIcon } from './SignOutIcon';
+export type { SignOutIconProps } from './SignOutIcon';
 /** Semantic names that flip horizontally in RTL (BRIEF 23.23 + 5.5 transfer). */
 export declare const RTL_FLIP_ICONS: readonly string[];

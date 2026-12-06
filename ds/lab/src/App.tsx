@@ -17,12 +17,12 @@
  * - Only component/state names are shown (K32); all words come from the
  *   package dictionary, lab data comes from ./data (BRIEF 25).
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell } from '@micro/ds';
-import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem } from '@micro/ds';
+import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
 /* أ4 — inline data-URI SVG portraits for the EntityMark src and the driver
    photo specimens (offline-loadable on both engines; see the driverPhotos
@@ -109,6 +109,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'tab-bar', name: t('title.tabBar') },
   { id: 'context-bar', name: t('title.contextBar') },
   { id: 'project-switcher', name: t('title.projectSwitcher') },
+  { id: 'side-panel', name: t('title.sidePanel') },
   { id: 'notifications-button', name: t('title.notificationsButton') },
   { id: 'ask-button', name: t('title.askButton') },
   { id: 'confirm-sheet', name: t('title.confirmSheet') },
@@ -658,6 +659,145 @@ export function App() {
     () => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('tools') === '1',
   );
   const [toolsOpen, setToolsOpen] = useState(false);
+
+  /* أ16 (ACCOUNT-PANEL-1.0): لوحة الحساب الجانبية — the LIVE account
+     panel. One entry (the switcher, subject/target per state) opens the
+     real fixed SidePanel carrying the full composition (ب4–ب7): the
+     header (the lg mark as a «غيّر الصورة» button + the camera badge,
+     the name/project/role lines, the close IconButton), «مشاريعي
+     وأدواري» with ✓ on the current, the quick pair (the real Toggle
+     riding the page's own hidden state + the notifications row), the
+     settings trio with the five new icons, the bottom pair, and the
+     version line. Android back is the documented app pattern, live: the
+     open pushes a history entry and popstate closes the panel — the
+     fifth close way, proven by the section's own «رجوع أندرويد» button. */
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [accountRole, setAccountRole] = useState<'owner' | 'driver' | 'reviewer'>('owner');
+  const [accountPhoto, setAccountPhoto] = useState(true);
+  const [accountProject, setAccountProject] = useState(0);
+  const accountRef = useRef<SidePanelHandle | null>(null);
+  useEffect(() => {
+    if (!accountOpen) return;
+    history.pushState({ mdsSidePanel: true }, '');
+    const onPop = () => setAccountOpen(false);
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [accountOpen]);
+  const accountSubject = accountRole === 'owner' ? 'project' : 'person';
+  const accountName =
+    accountRole === 'owner' ? projects[accountProject] : accountRole === 'driver' ? drivers[0] : parties[0];
+  const accountCaption =
+    accountRole === 'owner' ? t('role.owner') : accountRole === 'driver' ? t('role.driver') : t('role.reviewer');
+  const accountPhotoSrc = accountRole === 'driver' ? DRIVER_PHOTO : ENTITY_PHOTO_LG;
+  const accountTitleId = 'account-panel-title-live';
+  const notificationsClosed = accountRole === 'driver';
+  const accountPanelChildren = (
+    <>
+      {/* ب4 — الرأس: الصورة زر «غيّر الصورة» مع شارة الكاميرا عند النهاية،
+          ثم الاسم ثم سطر المشروع ثم الدور، وزر الإغلاق في النهاية. */}
+      <div className="lab-account-head">
+        <div className="lab-account-head-row">
+          <button
+            type="button"
+            className="lab-account-mark"
+            aria-label={accountPhoto ? t('account.changePhoto') : t('account.addPhoto')}
+            onClick={() => setAccountPhoto((v) => !v)}
+          >
+            <EntityMark size="lg" src={accountPhoto ? accountPhotoSrc : undefined} value={accountName} />
+            <span className="lab-account-camera" aria-hidden="true">
+              <CameraIcon />
+            </span>
+          </button>
+          <IconButton
+            label={t('sr.close')}
+            onPress={() => {
+              accountRef.current?.close();
+            }}
+          >
+            <CloseIcon />
+          </IconButton>
+        </div>
+        <h2 id={accountTitleId} className="mds-type-title-card lab-account-name" tabIndex={-1}>
+          {accountName}
+        </h2>
+        <div className="mds-type-body lab-account-line">
+          {accountRole === 'driver' ? t('account.driverLine', { number: 1042 }) : projects[accountProject]}
+        </div>
+        <div className="mds-type-caption lab-account-role">{accountCaption}</div>
+      </div>
+      {/* ب5أ — «مشاريعي وأدواري»: الصف الحالي مع ✓ */}
+      <Section label={t('account.myProjects')}>
+        <Surface>
+          {projects.slice(0, 2).map((name, i) => (
+            <ObjectRow
+              key={name}
+              label={name}
+              caption={t('role.owner')}
+              leading={<EntityMark size="md" value={name} />}
+              trailing={i === accountProject ? <SelectedIcon size={16} /> : undefined}
+              onPress={() => {
+                setAccountProject(i);
+                accountRef.current?.close();
+              }}
+            />
+          ))}
+          {accountRole !== 'owner' ? (
+            <ObjectRow
+              label={drivers[0]}
+              caption={t('role.driver')}
+              leading={<EntityMark size="md" src={accountPhoto ? DRIVER_PHOTO : undefined} value={drivers[0]} />}
+              trailing={accountRole === 'driver' ? <SelectedIcon size={16} /> : undefined}
+              onPress={() => {
+                setAccountRole('driver');
+                accountRef.current?.close();
+              }}
+            />
+          ) : null}
+        </Surface>
+      </Section>
+      {/* ب5ب — السريعة: إخفاء المبالغ بمفتاحه الحقيقي، والإشعارات سطر
+          حالة (السائق: مغلقة — waiting). */}
+      <Surface>
+        <ObjectRow
+          label={t('button.hideAmounts')}
+          caption={t('account.hideAmountsHint')}
+          leading={<AmountsHiddenIcon size={20} />}
+          trailing={<Toggle label={t('button.hideAmounts')} selected={hidden} onChange={setHidden} />}
+        />
+        <ObjectRow
+          label={t('account.notifications')}
+          leading={<NotificationsIcon size={20} />}
+          trailing={
+            notificationsClosed ? (
+              <StatusBadge tone="waiting" />
+            ) : (
+              <span className="mds-type-caption lab-account-notif-on">{t('account.notificationsOn')}</span>
+            )
+          }
+        />
+      </Surface>
+      {/* ب5ج — الإعدادات: المشروع (مالك فقط) والتطبيق والحساب */}
+      {accountRole === 'owner' ? (
+        <Surface>
+          <ObjectRow
+            label={t('account.settingsProject')}
+            caption={projects[accountProject]}
+            leading={<SettingsProjectIcon />}
+          />
+        </Surface>
+      ) : null}
+      <Surface>
+        <ObjectRow label={t('account.settingsApp')} leading={<SettingsAppIcon />} />
+        <ObjectRow label={t('account.settingsAccount')} leading={<SettingsAccountIcon />} />
+      </Surface>
+      {/* ب5د — الأسفل: المساعدة والخروج، ثم الإصدار */}
+      <Surface>
+        <ObjectRow label={t('account.help')} leading={<HelpIcon />} />
+        <ObjectRow label={t('account.signOut')} leading={<SignOutIcon />} />
+      </Surface>
+      <p className="mds-type-caption lab-account-version">{t('account.versionLine', { version: '0.6.0' })}</p>
+    </>
+  );
 
   /* 2.1 demo sheets — the real destinations of every pressable in both
      views: the project switcher sheet (with the 23.22 «إخفاء المبالغ»
@@ -2345,6 +2485,151 @@ export function App() {
               locked
               onPress={() => setProjectOpen(true)}
             />
+          </div>
+        </section>
+
+        {/* ---- SidePanel (ACCOUNT-PANEL-1.0 §ج + ب1–ب8, unit أ16): the
+             account side panel — the live demo, every entry state, the
+             role variants as static specimens, and the scrim-strip
+             geometry the width formula guarantees. ---- */}
+        <section className="lab-section" id="side-panel">
+          <h2 className="lab-title">{t('lab.h.sidePanel')}<span className="lab-tech">{t('title.sidePanel')}</span></h2>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* The live account screen: a real ContextBar carrying the
+                entry (subject/target per state) over a small main screen
+                the panel inerts while open. The five close ways: the
+                scrim, the header's close button, the drag, Escape, and
+                Android back (the history pattern documented in the
+                README, live below). */}
+            <div className="lab-account-screen">
+              <ContextBar label={t('lab.h.contextBar')}>
+                <ProjectSwitcher
+                  label={accountName}
+                  caption={accountCaption}
+                  subject={accountSubject}
+                  src={accountSubject === 'person' && accountPhoto ? accountPhotoSrc : undefined}
+                  target="panel"
+                  expanded={accountOpen}
+                  onPress={() => setAccountOpen(true)}
+                  data-ds-check="side-panel-entry"
+                />
+                <NotificationsButton value={notifUnread} onPress={() => setNotifOpen(true)} />
+              </ContextBar>
+              <div className="lab-account-behind">
+                <Surface>
+                  <ObjectRow label={parties[0]} caption={t('row.sampleCaption')} value="1,245.750" trailing={t('row.sampleTime')} />
+                  <ObjectRow label={t('kv.delivery')} caption={t('row.sampleCaption')} value="980" />
+                </Surface>
+              </div>
+              <div className="lab-account-tools">
+                {/* م3: the md text buttons ride the 48 touch floor — a sm
+                    row would sit at 44 with no container to grow it. */}
+                <Button variant="text" onClick={() => setAccountRole('owner')}>{t('role.owner')}</Button>
+                <Button variant="text" onClick={() => setAccountRole('driver')}>{t('role.driver')}</Button>
+                <Button variant="text" onClick={() => setAccountRole('reviewer')}>{t('role.reviewer')}</Button>
+                <Button variant="text" onClick={() => setAccountPhoto((v) => !v)}>{t('account.state.noPhoto')}</Button>
+                <Button
+                  variant="text"
+                  onClick={() => {
+                    if (!accountOpen) return;
+                    history.back();
+                  }}
+                >
+                  {t('a.back')}
+                </Button>
+              </div>
+            </div>
+          </div>
+          {/* The entry states (ب1): the caret always shows with
+              target="panel" even single-role; the person subject with
+              and without the photo; the expanded state. */}
+          <div className="lab-row">
+            <span className="lab-label">{t('state.singleRole')}</span>
+            <ProjectSwitcher label={projects[1]} caption={t('role.owner')} locked target="panel" onPress={() => setAccountOpen(true)} />
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('account.subjectPerson')}</span>
+            <ProjectSwitcher label={drivers[0]} caption={t('role.driver')} subject="person" src={DRIVER_PHOTO} target="panel" onPress={() => setAccountOpen(true)} />
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('account.state.noPhoto')}</span>
+            <ProjectSwitcher label={drivers[0]} caption={t('role.driver')} subject="person" target="panel" onPress={() => setAccountOpen(true)} />
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('account.subjectProject')}</span>
+            <ProjectSwitcher label={projects[0]} caption={t('role.owner')} target="panel" onPress={() => setAccountOpen(true)} />
+          </div>
+          {/* The static specimen (the same stage discipline as the
+              sheets): the full panel re-hosted inline at the phone
+              width — the scrim strip beside it carries the width
+              formula's own proof (size.side-panel-gap), the panel itself
+              capped at size.side-panel-max-width inside a
+              max+gap-wide stage (the probe measures both on the real
+              overlay at 360 and 430). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            <div className="lab-sheet-stage lab-side-panel-stage" data-ds-check="side-panel-specimen">
+              <div className="lab-side-panel-strip" aria-hidden="true" data-ds-check="side-panel-gap" />
+              <SidePanel open presentation labelledBy="account-panel-title-sp" onDismiss={() => undefined}>
+                <div className="lab-account-head">
+                  <div className="lab-account-head-row">
+                    <span className="lab-account-mark lab-account-mark--static">
+                      <EntityMark size="lg" src={ENTITY_PHOTO_LG} value={parties[0]} />
+                      <span className="lab-account-camera" aria-hidden="true">
+                        <CameraIcon />
+                      </span>
+                    </span>
+                    <span className="lab-account-close-static">
+                      <IconButton label={t('sr.close')} onPress={() => undefined}>
+                        <CloseIcon />
+                      </IconButton>
+                    </span>
+                  </div>
+                  <h2 id="account-panel-title-sp" className="mds-type-title-card lab-account-name" tabIndex={-1}>
+                    {parties[0]}
+                  </h2>
+                  <div className="mds-type-body lab-account-line">{projects[0]}</div>
+                  <div className="mds-type-caption lab-account-role">{t('role.owner')}</div>
+                </div>
+                <Section label={t('account.myProjects')}>
+                  <Surface>
+                    {projects.slice(0, 2).map((name, i) => (
+                      <ObjectRow
+                        key={name}
+                        label={name}
+                        caption={t('role.owner')}
+                        leading={<EntityMark size="md" value={name} />}
+                        trailing={i === 0 ? <SelectedIcon size={16} /> : undefined}
+                      />
+                    ))}
+                  </Surface>
+                </Section>
+                <Surface>
+                  <ObjectRow
+                    label={t('button.hideAmounts')}
+                    caption={t('account.hideAmountsHint')}
+                    leading={<AmountsHiddenIcon size={20} />}
+                    trailing={<Toggle label={t('button.hideAmounts')} selected={hidden} onChange={setHidden} />}
+                  />
+                  <ObjectRow
+                    label={t('account.notifications')}
+                    leading={<NotificationsIcon size={20} />}
+                    trailing={<span className="mds-type-caption lab-account-notif-on">{t('account.notificationsOn')}</span>}
+                  />
+                </Surface>
+                <Surface>
+                  <ObjectRow label={t('account.settingsProject')} caption={projects[0]} leading={<SettingsProjectIcon />} />
+                  <ObjectRow label={t('account.settingsApp')} leading={<SettingsAppIcon />} />
+                  <ObjectRow label={t('account.settingsAccount')} leading={<SettingsAccountIcon />} />
+                </Surface>
+                <Surface>
+                  <ObjectRow label={t('account.help')} leading={<HelpIcon />} />
+                  <ObjectRow label={t('account.signOut')} leading={<SignOutIcon />} />
+                </Surface>
+                <p className="mds-type-caption lab-account-version">{t('account.versionLine', { version: '0.6.0' })}</p>
+              </SidePanel>
+            </div>
           </div>
         </section>
 
@@ -4125,6 +4410,21 @@ export function App() {
              the domain sections, and a sheet one of the earlier specimens
              opened can never swallow the domain presses below it. */}
         {demoSheets}
+        {/* أ16: the live side panel rides HERE for the same reason — a
+            fixed overlay needs an untransformed containing block (the
+            lab sections themselves carry transforms), exactly the demo
+            sheets' discipline. Its DOM order keeps its own buttons
+            settled before the domains wing too. */}
+        <SidePanel
+          ref={(n: SidePanelHandle | null) => {
+            accountRef.current = n;
+          }}
+          open={accountOpen}
+          labelledBy={accountTitleId}
+          onDismiss={() => setAccountOpen(false)}
+        >
+          {accountPanelChildren}
+        </SidePanel>
         {/* ---- Domains (plan B, stage 5): one rendering block, the
              sections themselves live in ds/lab/src/domains/ ---- */}
         {domainSections.map((sec) => (

@@ -246,7 +246,9 @@ async () => {
   // measured on the same clean page — the precondition the scan assumes.
   let rounds = 0;
   while (rounds < 5) {
-    const sheets = Array.from(document.querySelectorAll('.mds-sheet, [class*="mds-confirm"]'))
+    // أ16: the live SidePanel joins the sheet list (its closer is the
+    // header's own IconButton — the first .mds-icon-button inside it).
+    const sheets = Array.from(document.querySelectorAll('.mds-sheet, .mds-side-panel, [class*="mds-confirm"]'))
       .filter(el => el.closest('.lab-sheet-stage') === null && vis(el));
     if (!sheets.length) break;
     for (const sheet of sheets) {
@@ -306,7 +308,7 @@ ISOLATE_JS = """
 async () => {
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   const vis = (el) => el.getClientRects().length > 0;
-  const openOverlays = () => Array.from(document.querySelectorAll('[role="dialog"], [class*="mds-confirm"]'))
+  const openOverlays = () => Array.from(document.querySelectorAll('[role="dialog"], .mds-side-panel, [class*="mds-confirm"]'))
     .filter(el => el.closest('.lab-sheet-stage') === null && vis(el));
   // Order matters (the flapping-violations lesson): a window-level
   // Escape is heard by EVERY mounted Sheet — including the lab's inline
@@ -328,7 +330,7 @@ async () => {
     //    bottom-docked panel.
     for (const el of openOverlays()) {
       const r = el.getBoundingClientRect();
-      const scrim = el.querySelector('.mds-sheet-scrim') || el;
+      const scrim = el.querySelector('.mds-sheet-scrim, .mds-side-panel-scrim') || el;
       const tap = { bubbles: true, cancelable: true, composed: true, pointerId: 1, isPrimary: true, pointerType: 'touch', clientX: r.left + 8, clientY: r.top + 8 };
       scrim.dispatchEvent(new PointerEvent('pointerdown', tap));
       scrim.dispatchEvent(new PointerEvent('pointerup', tap));

@@ -1,25 +1,53 @@
 /**
  * ProjectSwitcher.types.ts — props of the project switcher (BRIEF 9.1,
- * 23.20 width table, 23.23 expand/selected rows).
+ * 23.20 width table, 23.23 expand/selected rows + ACCOUNT-PANEL-1.0 §ج:
+ * the subject and target options, unit أ16).
  *
  * A button: EntityMark 32 + project name `body-strong` + role `micro`
  * in `text-secondary` + the expand caret (CaretDown Bold 16) — the
  * caret HIDES when the user has one project and one role (9.1: «من له
- * مشروع ودور واحد لا يرى السهم»). The name ellipsizes and never
- * pushes the bar's buttons (23.20: min 120, max bar − 3×48 − 16).
- * Pressing opens the projects sheet (the host owns the sheet; this is
- * the trigger). Free design-value props banned (23.18).
+ * مشروع ودور واحد لا يرى السهم»), UNLESS the switcher opens the
+ * account PANEL (target="panel"): the panel carries settings for every
+ * user, so its caret shows always (ACCOUNT-PANEL ب1). The name
+ * ellipsizes and never pushes the bar's buttons (23.20: min 120, max
+ * bar − 3×48 − 16). Pressing opens the projects sheet or the account
+ * panel (the host owns both; this is the trigger). Free design-value
+ * props banned (23.18).
  */
 import type { Ref } from 'react';
 
 export interface ProjectSwitcherProps {
-  /** The project name (`body-strong`, one line, ellipsized). */
+  /** The name line (`body-strong`, one line, ellipsized): the project's
+   *  name with subject="project", the person's name with
+   *  subject="person" — the mark and the line follow the same subject. */
   label: string;
   /** The role name (`micro`, text-secondary), e.g. «مالك». */
   caption?: string;
-  /** True when only one project and one role exist: no caret (9.1). */
+  /** True when only one project and one role exist: no caret (9.1) —
+   *  unless target="panel" (the account panel always opens). */
   locked?: boolean;
-  /** Fires when the switcher is pressed (opens the projects sheet). */
+  /** ACCOUNT-PANEL §ج (أ16): `project` (default) — the mark carries the
+   *  PROJECT's identity, exactly the current behavior; `person` — the
+   *  mark carries the PERSON's: their photo through `src`, or their
+   *  name's letter (ب1: «العلامة صورتك، أو حرف اسمك» — the personal
+   *  roles: driver, reviewer). */
+  subject?: 'project' | 'person';
+  /** The person's photo URL (subject="person" only, the EntityMark src
+   *  contract — أ4 §2.3.4): a CENTER crop filling the mark with the
+   *  hairline edge; a failed load (or none) falls back to the letter. */
+  src?: string;
+  /** ACCOUNT-PANEL §ج (أ16): `sheet` (default) — the current behavior
+   *  exactly (the projects sheet, the caret by 9.1's rule); `panel` —
+   *  the switcher opens the account SidePanel: the caret shows ALWAYS
+   *  and the button declares aria-haspopup="dialog" (ب1/ب8). What the
+   *  press actually opens stays the app's own onPress. */
+  target?: 'sheet' | 'panel';
+  /** aria-expanded's value while the target overlay is open (ب1's
+   *  «مفتوح» row: no visible change — the overlay covers the entry).
+   *  Omitted → the attribute stays absent. */
+  expanded?: boolean;
+  /** Fires when the switcher is pressed (opens the projects sheet or the
+   *  account panel — the host owns both). */
   onPress: () => void;
   /** React 19 ref-as-prop on the button element. */
   ref?: Ref<HTMLButtonElement>;

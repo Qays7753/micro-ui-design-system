@@ -280,6 +280,20 @@
         "token": "size.google-button"
       },
       "_note": "§1.25-4: the loading skeleton rests at the BUTTON's own shape — size.google-button tall (40), full radius; BOTH gardens (md at the container's 328, sm at the standard-button approximation calc 40x5=200) carry the marker, so the shared invariant is the height — the widths are asserted in the unit tests"
+    },
+    {
+      "id": "side-panel-entry",
+      "height": {
+        "token": "size.touch-min"
+      },
+      "_comment": "ACCOUNT-PANEL ب1: the entry's touch area is size.touch-min tall."
+    },
+    {
+      "id": "side-panel-gap",
+      "width": {
+        "token": "size.side-panel-gap"
+      },
+      "_comment": "ACCOUNT-PANEL ب2: the scrim strip beside the specimen panel measures size.side-panel-gap — the width formula's own leftover, wider than size.touch-min (the closing press)."
     }
   ],
   "views": {

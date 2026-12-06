@@ -84,6 +84,7 @@ if (typeof document !== 'undefined') {
 }
 import { IconButton } from '../IconButton/index';
 import { Button } from '../Button/index';
+import { sidePanelsOnScreen } from '../../lib/side-panel-live';
 import type { SheetHandle, SheetProps } from './Sheet.types';
 import './Sheet.css';
 
@@ -156,7 +157,13 @@ export function Sheet({
   const [token] = useState(() => Symbol('sheet'));
   const [level] = useState(() => {
     liveSheets.add(token);
-    return liveSheets.size >= 2 ? 2 : 1;
+    // ACCOUNT-PANEL-1.0 ب2: a sheet opened while a side panel is on screen
+    // takes the SECOND level (sheet-2 over scrim-2) even as the first
+    // sheet — the panel below it already holds layer.sheet, so a level-1
+    // sheet's scrim would paint under the panel. The panel registers
+    // itself in the shared side-panel-live registry while its real fixed
+    // overlay is mounted (the lab's static specimen stages never do).
+    return liveSheets.size >= 2 || sidePanelsOnScreen() > 0 ? 2 : 1;
   });
   useEffect(
     () => () => {

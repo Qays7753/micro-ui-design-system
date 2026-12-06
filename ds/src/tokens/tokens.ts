@@ -368,6 +368,8 @@ export const tokens = {
       "92%"
     ],
     "sheet-tablet-width": 560,
+    "side-panel-max-width": 360,
+    "side-panel-gap": 56,
     "toast-tablet-max-width": 480,
     "chart-height": 160,
     "chart-label-height": 20,

@@ -1,0 +1,156 @@
+/*
+ * SidePanel.css — ACCOUNT-PANEL-1.0 §ج + ب2. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The root overlay: fixed, full inset, NO z-index of its own — the scrim
+   and the panel carry their layer tokens directly (ب2: the scrim
+   layer.scrim 30 under the panel layer.sheet 40), so the pair orders
+   itself against every other overlay on the page. */
+.mds-side-panel {
+  position: fixed;
+  inset: 0;
+}
+
+/* The scrim: the same `scrim` color the sheet rides, dimming WITH the
+   panel's entrance and exit (ب2 + the motion table: معاً). The newborn
+   settle window and the ghost guard live in the component. */
+.mds-side-panel-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: var(--mds-layer-scrim);
+  background-color: var(--mds-color-scrim);
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* The panel: from the inline-START edge (the entry's own side — the
+   right in RTL). The width formula keeps a visible scrim strip wider
+   than size.touch-min on every phone (the gap token's own reason), and
+   the max-width token caps the panel before it becomes a page on big
+   phones and tablets. The content-facing (inline-END) corner pair takes
+   radius.xl; the edge pair stays flat. Canvas floor, white surfaces
+   inside — the Sheet anatomy (ب2). The panel itself is the ONE scroll
+   area: the header rides WITH the content, and the scroll is contained
+   (overscroll-behavior). The safe areas ride INSIDE the sheet padding
+   on every side (ب2's safe-edge contract). */
+.mds-side-panel-panel {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: var(--mds-layer-sheet);
+  /* The width formula and the paddings share ONE box (the safe areas +
+     the sheet padding ride INSIDE the formula's width — ب2), so the box
+     is border-box explicitly: the library has no global reset and
+     engines without an inherited border-box (WebKit) would otherwise
+     grow the panel past the formula by its own paddings. */
+  box-sizing: border-box;
+  width: calc(100% - var(--mds-size-side-panel-gap));
+  max-width: var(--mds-size-side-panel-max-width);
+  background-color: var(--mds-color-canvas);
+  border-start-end-radius: var(--mds-radius-xl);
+  border-end-end-radius: var(--mds-radius-xl);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  box-shadow: var(--mds-elevation-float);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block-start: calc(env(safe-area-inset-top) + var(--mds-layout-sheet-padding));
+  padding-block-end: calc(env(safe-area-inset-bottom) + var(--mds-layout-sheet-padding));
+  padding-inline: var(--mds-layout-sheet-padding);
+  /* The vertical pan stays native (the whole panel is the scroller);
+     the horizontal gesture belongs to the drag-to-close (h07). */
+  touch-action: pan-y;
+  /* The resting hide: fully past the start edge. Physical +X in RTL; the
+     logical mirror below flips it for an LTR page. */
+  transform: translateX(100%);
+}
+
+[dir='ltr'] .mds-side-panel-panel {
+  transform: translateX(-100%);
+}
+
+/* The entrance (h05 on the horizontal axis): the panel slides home and
+   the scrim fades in WITH it — the library's emphasized (360) family
+   motion carries both. */
+.mds-side-panel--open .mds-side-panel-panel {
+  transform: translateX(0);
+  transition: transform var(--mds-motion-emphasized-ms) var(--mds-motion-emphasized-ease);
+}
+
+.mds-side-panel--open .mds-side-panel-scrim {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--mds-motion-emphasized-ms) var(--mds-motion-emphasized-ease);
+}
+
+/* The exit (h06): the panel slides back past the start edge and the
+   scrim fades with it — the Sheet family's own exit numbers. The
+   component writes the exit target inline (from wherever a drag left
+   the panel); the class supplies the exit transition. */
+.mds-side-panel--closing .mds-side-panel-panel {
+  transform: translateX(100%);
+  transition: transform var(--mds-motion-exit-ms) var(--mds-motion-exit-ease);
+}
+
+[dir='ltr'] .mds-side-panel--closing .mds-side-panel-panel {
+  transform: translateX(-100%);
+}
+
+.mds-side-panel--closing .mds-side-panel-scrim {
+  visibility: visible;
+  opacity: 0;
+  transition: opacity var(--mds-motion-exit-ms) var(--mds-motion-exit-ease);
+}
+
+/* The drag (h07): 1:1 with the finger, interruptible — no transition
+   while the finger is down. The release's return springs with the
+   `standard` motion (h07's return rule, the Sheet family's own). */
+.mds-side-panel--dragging .mds-side-panel-panel {
+  transition: none;
+}
+
+.mds-side-panel--returning .mds-side-panel-panel {
+  transform: translateX(0);
+  transition: transform var(--mds-motion-standard-ms) var(--mds-motion-standard-ease);
+}
+
+/* Reduced motion (h05/h06's rows): the panel stays in place and the
+   whole thing becomes an opacity fade over the fade token — the
+   library's sanctioned reduced fade (BRIEF 23.14). The drag still
+   follows the finger (an inline transform), and its completion is the
+   same fade. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-side-panel-panel {
+    transform: none;
+    opacity: 0;
+  }
+
+  [dir='ltr'] .mds-side-panel-panel {
+    transform: none;
+  }
+
+  .mds-side-panel--open .mds-side-panel-panel {
+    opacity: 1;
+    transition: opacity var(--mds-motion-fade-ms) linear;
+  }
+
+  .mds-side-panel--open .mds-side-panel-scrim {
+    transition: opacity var(--mds-motion-fade-ms) linear;
+  }
+
+  .mds-side-panel--closing .mds-side-panel-panel,
+  .mds-side-panel--returning .mds-side-panel-panel {
+    opacity: 0;
+    transform: none;
+    transition: opacity var(--mds-motion-fade-ms) linear;
+  }
+
+  .mds-side-panel--closing .mds-side-panel-scrim {
+    transition: opacity var(--mds-motion-fade-ms) linear;
+  }
+
+  .mds-side-panel--dragging .mds-side-panel-panel {
+    transition: none;
+  }
+}

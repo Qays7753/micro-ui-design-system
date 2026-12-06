@@ -1,8 +1,12 @@
 /**
- * ProjectSwitcher.states.ts — applicable states from BRIEF 9.0 + 9.1.
+ * ProjectSwitcher.states.ts — applicable states from BRIEF 9.0 + 9.1 +
+ * ACCOUNT-PANEL-1.0 §ج (unit أ16).
  *
  * The trigger at rest, pressed, focused, with the caret (multi) and
- * without it (single project + single role).
+ * without it (single project + single role), plus the account-panel
+ * entry axes: the person subject (ب1's personal roles) and the panel
+ * target (the caret always shows — ب1: «السهم ظاهر، لأن اللوحة فيها
+ * إعداداته»).
  */
-export declare const ProjectSwitcherStates: readonly ["default", "pressed", "focused", "withCaret", "singleRoleNoCaret"];
+export declare const ProjectSwitcherStates: readonly ["default", "pressed", "focused", "withCaret", "singleRoleNoCaret", "subjectPerson", "targetPanel"];
 export type ProjectSwitcherStateId = (typeof ProjectSwitcherStates)[number];

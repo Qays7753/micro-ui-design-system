@@ -329,6 +329,8 @@ export declare const tokens: {
         readonly "handle-offset": 8;
         readonly "sheet-height": readonly ["50%", "92%"];
         readonly "sheet-tablet-width": 560;
+        readonly "side-panel-max-width": 360;
+        readonly "side-panel-gap": 56;
         readonly "toast-tablet-max-width": 480;
         readonly "chart-height": 160;
         readonly "chart-label-height": 20;

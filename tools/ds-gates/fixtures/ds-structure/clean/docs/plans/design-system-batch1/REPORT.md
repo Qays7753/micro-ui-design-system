@@ -6,3 +6,4 @@
 |---|---|---|---|---|---|
 | 1 | `Money` | 9.3 | 8 | `Money` | S3 |
 | 2 | `Button` | 9.4 | 23.2 | `Button` | S4 |
+| 3 | `SidePanel` | ج (ACCOUNT-PANEL) | ب2/ب3 | `SidePanel` | أ16 |

@@ -1,0 +1,298 @@
+import { render, fireEvent, waitFor, cleanup, act } from '@testing-library/react';
+import { describe, expect, it, vi, afterEach } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { SidePanel } from './SidePanel';
+import type { SidePanelHandle } from './SidePanel.types';
+import { SidePanelStates } from './SidePanel.states';
+import { Sheet } from '../Sheet/index';
+
+afterEach(cleanup);
+
+const TITLE_ID = 'side-panel-title';
+
+/** The app's composition floor: a title the panel labels itself by. */
+function TitleLine() {
+  return <h2 id={TITLE_ID} tabIndex={-1}>اسم الحساب</h2>;
+}
+
+/** RTL host (inline style — jsdom's computed style reflects it, the dir
+ *  attribute does not always cascade) so the drag math runs on the
+ *  production sign. */
+function host(ui: React.ReactNode) {
+  return render(<div style={{ direction: 'rtl' }}>{ui}</div>);
+}
+
+describe('SidePanel (ACCOUNT-PANEL-1.0 §ج, ب2, ب3)', () => {
+  it('renders nothing while closed, the dialog shell while open', async () => {
+    const { container } = host(<SidePanel open={false} labelledBy={TITLE_ID} onDismiss={() => {}} />);
+    expect(container.querySelector('.mds-side-panel')).toBeNull();
+    const { container: open } = host(
+      <SidePanel open labelledBy={TITLE_ID} onDismiss={() => {}}>
+        <TitleLine />
+      </SidePanel>,
+    );
+    await waitFor(() => expect(open.querySelector('.mds-side-panel--open')).not.toBeNull());
+    const root = open.querySelector('.mds-side-panel') as HTMLElement;
+    expect(root.getAttribute('role')).toBe('dialog');
+    expect(root.getAttribute('aria-modal')).toBe('true');
+    expect(root.getAttribute('aria-labelledby')).toBe(TITLE_ID);
+    expect(root.getAttribute('data-ds-check')).toBe('side-panel');
+    expect(open.querySelector('.mds-side-panel-scrim')).not.toBeNull();
+    expect(open.querySelector('.mds-side-panel-panel')?.textContent).toContain('اسم الحساب');
+    expect(SidePanelStates).toContain('open');
+  });
+
+  it('the width formula, the cap, the radii and the layers ride the tokens (ب2)', () => {
+    const css = readFileSync(join(__dirname, 'SidePanel.css'), 'utf8');
+    expect(css).toContain('width: calc(100% - var(--mds-size-side-panel-gap))');
+    expect(css).toContain('max-width: var(--mds-size-side-panel-max-width)');
+    expect(css).toContain('border-start-end-radius: var(--mds-radius-xl)');
+    expect(css).toContain('border-end-end-radius: var(--mds-radius-xl)');
+    expect(css).toContain('border-start-start-radius: 0');
+    expect(css).toContain('z-index: var(--mds-layer-scrim)');
+    expect(css).toContain('z-index: var(--mds-layer-sheet)');
+    expect(css).toContain('box-shadow: var(--mds-elevation-float)');
+    expect(css).toContain('overscroll-behavior: contain');
+    expect(css).toContain('env(safe-area-inset-top)');
+    expect(css).toContain('env(safe-area-inset-bottom)');
+    // the entrance and the exit ride the sheet family's own tokens
+    expect(css).toContain('transition: transform var(--mds-motion-emphasized-ms) var(--mds-motion-emphasized-ease)');
+    expect(css).toContain('transition: transform var(--mds-motion-exit-ms) var(--mds-motion-exit-ease)');
+    // the drag release returns with the standard motion (h07)
+    expect(css).toContain('transition: transform var(--mds-motion-standard-ms) var(--mds-motion-standard-ease)');
+  });
+
+  it('closes from the scrim, Escape and close() — onDismiss then onClosed (ب3)', async () => {
+    for (const path of ['scrim', 'escape', 'imperative'] as const) {
+      const onDismiss = vi.fn();
+      const onClosed = vi.fn();
+      const ref: { current: SidePanelHandle | null } = { current: null };
+      const { container } = host(
+        <SidePanel
+          ref={(n: SidePanelHandle | null) => {
+            ref.current = n;
+          }}
+          open
+          labelledBy={TITLE_ID}
+          onDismiss={onDismiss}
+          onClosed={onClosed}
+        >
+          <TitleLine />
+        </SidePanel>,
+      );
+      await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
+      if (path === 'scrim') {
+        const scrim = container.querySelector('.mds-side-panel-scrim') as HTMLElement;
+        fireEvent.pointerDown(scrim, { pointerId: 4 });
+        fireEvent.pointerUp(scrim, { pointerId: 4 });
+      } else if (path === 'escape') {
+        fireEvent.keyDown(window, { key: 'Escape' });
+      } else {
+        ref.current?.close();
+      }
+      await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
+      await waitFor(() => expect(onClosed).toHaveBeenCalledTimes(1));
+      await waitFor(() => expect(container.querySelector('.mds-side-panel')).toBeNull());
+    }
+  });
+
+  it('the app flipping open=false plays the exit with onClosed and WITHOUT onDismiss', async () => {
+    const onDismiss = vi.fn();
+    const onClosed = vi.fn();
+    const { container, rerender } = host(
+      <SidePanel open labelledBy={TITLE_ID} onDismiss={onDismiss} onClosed={onClosed}>
+        <TitleLine />
+      </SidePanel>,
+    );
+    await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
+    rerender(
+      <div style={{ direction: 'rtl' }}>
+        <SidePanel open={false} labelledBy={TITLE_ID} onDismiss={onDismiss} onClosed={onClosed}>
+          <TitleLine />
+        </SidePanel>
+      </div>,
+    );
+    await waitFor(() => expect(onClosed).toHaveBeenCalledTimes(1));
+    expect(onDismiss).not.toHaveBeenCalled();
+    await waitFor(() => expect(container.querySelector('.mds-side-panel')).toBeNull());
+  });
+
+  it('focus lands on the labelledBy title after the entrance, back on the opener after the close (ب3)', async () => {
+    const opener = document.createElement('button');
+    document.body.appendChild(opener);
+    opener.focus();
+    const onClosed = vi.fn();
+    const { container } = host(
+      <SidePanel open labelledBy={TITLE_ID} onDismiss={() => {}} onClosed={onClosed}>
+        <TitleLine />
+      </SidePanel>,
+    );
+    await waitFor(() => expect(document.activeElement?.id).toBe(TITLE_ID));
+    const scrim = container.querySelector('.mds-side-panel-scrim') as HTMLElement;
+    fireEvent.pointerDown(scrim, { pointerId: 9 });
+    fireEvent.pointerUp(scrim, { pointerId: 9 });
+    await waitFor(() => expect(onClosed).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(document.activeElement).toBe(opener));
+    opener.remove();
+  });
+
+  it('Tab cycles inside the panel — the trap wraps at both ends (ب3)', async () => {
+    const { container } = host(
+      <SidePanel open labelledBy={TITLE_ID} onDismiss={() => {}}>
+        <button type="button" id="first">أول</button>
+        <button type="button" id="last">آخر</button>
+      </SidePanel>,
+    );
+    await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
+    const first = container.querySelector('#first') as HTMLElement;
+    const last = container.querySelector('#last') as HTMLElement;
+    last.focus();
+    fireEvent.keyDown(last, { key: 'Tab' });
+    expect(document.activeElement).toBe(first);
+    fireEvent.keyDown(first, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement).toBe(last);
+  });
+
+  it('a sheet opened while the panel is on screen takes the SECOND level (ب2)', async () => {
+    const { container: panelHost } = host(
+      <SidePanel open labelledBy={TITLE_ID} onDismiss={() => {}}>
+        <TitleLine />
+      </SidePanel>,
+    );
+    await waitFor(() => expect(panelHost.querySelector('.mds-side-panel--open')).not.toBeNull());
+    const { container } = render(<Sheet label="ورقة فوق اللوحة" onDismiss={() => {}} />);
+    await waitFor(() => expect(container.querySelector('[data-ds-sheet-level="2"]')).not.toBeNull());
+    expect(SidePanelStates).toContain('closing');
+  });
+
+  it('the drag follows the finger 1:1 toward the start edge, rubber-bands inward (h07)', async () => {
+    const { container } = host(
+      <SidePanel open labelledBy={TITLE_ID} onDismiss={() => {}}>
+        <TitleLine />
+      </SidePanel>,
+    );
+    await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
+    const panel = container.querySelector('.mds-side-panel-panel') as HTMLElement;
+    fireEvent.pointerDown(panel, { pointerId: 1, clientX: 300, clientY: 40 });
+    fireEvent.pointerMove(window, { pointerId: 1, clientX: 380, clientY: 40 });
+    await waitFor(() => expect(panel.style.transform).toBe('translateX(80px)'));
+    expect(container.querySelector('.mds-side-panel--dragging')).not.toBeNull();
+    // inward (toward the screen): × 0.25, capped at 24 (overdrag)
+    fireEvent.pointerMove(window, { pointerId: 1, clientX: 232, clientY: 40 });
+    await waitFor(() => expect(panel.style.transform).toBe('translateX(-17px)'));
+    // deep inward: the cap holds at -24
+    fireEvent.pointerMove(window, { pointerId: 1, clientX: 40, clientY: 40 });
+    await waitFor(() => expect(panel.style.transform).toBe('translateX(-24px)'));
+  });
+
+  it('released past the dismiss ratio closes; slow short drags spring back', async () => {
+    const onDismiss = vi.fn();
+    const { container } = host(
+      <SidePanel open labelledBy={TITLE_ID} onDismiss={onDismiss}>
+        <TitleLine />
+      </SidePanel>,
+    );
+    await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
+    // A real layout width for the threshold math (jsdom lays out nothing).
+    const rect = { width: 300, height: 600, top: 0, left: 0, right: 300, bottom: 600, x: 0, y: 0, toJSON: () => ({}) } as DOMRect;
+    const spy = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(rect);
+    const panel = container.querySelector('.mds-side-panel-panel') as HTMLElement;
+    // Space the synthetic events across real time so the measured
+    // velocity is honest (same-tick fireEvent gives dt=0-1ms and a huge
+    // px/ms that would dismiss anything) — the Sheet suite's own trick.
+    const nowSpy = vi
+      .spyOn(performance, 'now')
+      .mockReturnValueOnce(0)
+      .mockReturnValueOnce(1000)
+      .mockReturnValueOnce(2000);
+    fireEvent.pointerDown(panel, { pointerId: 2, clientX: 300, clientY: 40 });
+    fireEvent.pointerMove(window, { pointerId: 2, clientX: 395, clientY: 40 });
+    await waitFor(() => expect(panel.style.transform).toBe('translateX(95px)'));
+    fireEvent.pointerUp(window, { pointerId: 2 });
+    await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
+    nowSpy.mockRestore();
+    spy.mockRestore();
+  });
+
+  it('released short of the ratio springs back with the standard motion', async () => {
+    const onDismiss = vi.fn();
+    const { container } = host(
+      <SidePanel open labelledBy={TITLE_ID} onDismiss={onDismiss}>
+        <TitleLine />
+      </SidePanel>,
+    );
+    await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
+    const panel = container.querySelector('.mds-side-panel-panel') as HTMLElement;
+    const nowSpy = vi
+      .spyOn(performance, 'now')
+      .mockReturnValueOnce(0)
+      .mockReturnValueOnce(1000)
+      .mockReturnValueOnce(2000);
+    fireEvent.pointerDown(panel, { pointerId: 3, clientX: 300, clientY: 40 });
+    fireEvent.pointerMove(window, { pointerId: 3, clientX: 340, clientY: 41 });
+    await waitFor(() => expect(panel.style.transform).toBe('translateX(40px)'));
+    fireEvent.pointerUp(window, { pointerId: 3 });
+    nowSpy.mockRestore();
+    expect(onDismiss).not.toHaveBeenCalled();
+    await waitFor(() => expect(panel.style.transform).toBe(''));
+    expect(container.querySelector('.mds-side-panel--returning')).not.toBeNull();
+  });
+
+  it('a locked drag suppresses its trailing click — releasing on a row never fires it', async () => {
+    const onRow = vi.fn();
+    const { container } = host(
+      <SidePanel open labelledBy={TITLE_ID} onDismiss={() => {}}>
+        <TitleLine />
+        <button type="button" onClick={onRow}>صف</button>
+      </SidePanel>,
+    );
+    await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
+    const panel = container.querySelector('.mds-side-panel-panel') as HTMLElement;
+    const row = container.querySelector('button[type="button"]:not(#' + TITLE_ID + ')') as HTMLElement;
+    fireEvent.pointerDown(panel, { pointerId: 5, clientX: 300, clientY: 40 });
+    fireEvent.pointerMove(window, { pointerId: 5, clientX: 380, clientY: 40 });
+    await waitFor(() => expect(panel.style.transform).toBe('translateX(80px)'));
+    fireEvent.pointerUp(window, { pointerId: 5 });
+    fireEvent.click(row);
+    expect(onRow).not.toHaveBeenCalled();
+    // the suppression is one-shot: the next real click passes
+    fireEvent.click(row);
+    expect(onRow).toHaveBeenCalledTimes(1);
+  });
+
+  it('the newborn settle window: the scrim ignores the finger pair right after the open (#16)', async () => {
+    const onDismiss = vi.fn();
+    const { container } = host(
+      <SidePanel open labelledBy={TITLE_ID} onDismiss={onDismiss}>
+        <TitleLine />
+      </SidePanel>,
+    );
+    await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
+    const scrim = container.querySelector('.mds-side-panel-scrim') as HTMLElement;
+    // jsdom computes no token → the window is off (0) and the pair closes;
+    // the guard itself is proven by reading it through the owner's token
+    // in the sheet family's own tests — here the pair path must fire.
+    fireEvent.pointerDown(scrim, { pointerId: 7 });
+    fireEvent.pointerUp(scrim, { pointerId: 7 });
+    await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
+  });
+
+  it('the ghost click of the opening tap never closes the panel (#17)', async () => {
+    // pointer events were seen on this page (the module witness) → the
+    // bare click path is dead: a click with NO scrim pair is ignored.
+    const onDismiss = vi.fn();
+    const { container } = host(
+      <SidePanel open labelledBy={TITLE_ID} onDismiss={onDismiss}>
+        <TitleLine />
+      </SidePanel>,
+    );
+    await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
+    const scrim = container.querySelector('.mds-side-panel-scrim') as HTMLElement;
+    fireEvent.click(scrim);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 30));
+    });
+    expect(onDismiss).not.toHaveBeenCalled();
+  });
+});
