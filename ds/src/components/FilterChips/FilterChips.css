@@ -128,7 +128,27 @@
 
 /* Pressed: surface-pressed background — no scale, no ripple (23.2). Both
    the hook state (data-pressed, with the 8px move cancel) and the native
-   :active drive the same styles. */
+   :active drive the same styles.
+   The closure round's repair (measured by ds-states on both engines):
+   #24's restructure had moved EVERY press paint onto the ::after, so the
+   chip's OWN box never changed a computed style while held — a silent
+   element is 23.2's violation even when the drawn pill dims underneath.
+   The box now paints the press itself (the owner-ratified AskButton
+   pattern for exactly this 48-box-with-a-40-visual anatomy): the touch
+   zone fills with the state's pressed color, the drawn pill rides on
+   top with the same value. */
+.mds-filter-chip:active,
+.mds-filter-chip[data-pressed],
+.mds-filter-chip--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-filter-chip--selected:active,
+.mds-filter-chip--selected[data-pressed],
+.mds-filter-chip--pressed.mds-filter-chip--selected {
+  background-color: var(--mds-color-brand-selected-pressed);
+}
+
 .mds-filter-chip:active::after,
 .mds-filter-chip[data-pressed]::after,
 .mds-filter-chip--pressed::after {

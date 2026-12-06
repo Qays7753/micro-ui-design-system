@@ -139,8 +139,11 @@ describe('FilterChips touch region (DIAGNOSIS-PHONE #24 — أ17)', () => {
     // full 48, so the pills rendered 48-high instead of the drawn 40)
     expect(css).toContain('inset-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2)');
     expect(css).toContain('border: var(--mds-border-hairline) solid var(--mds-color-surface-edge)');
-    // the chip's own box stays transparent — every state repaints the pill
-    expect(css).not.toMatch(/\.mds-filter-chip--selected \{[^}]*background-color/s);
+    // the chip's own box stays transparent AT REST — the fill lives on the
+    // drawn pill; the closure round's press rules paint the box ONLY while
+    // held (see the press-visibility describe below)
+    const restRule = css.match(/\.mds-filter-chip--selected \{[^}]*\}/s)?.[0] ?? '';
+    expect(restRule).not.toMatch(/background-color/);
     // the row drops its own block padding so the 48 row stays 48
     expect(css).toContain('padding-block: 0');
   });
@@ -161,5 +164,26 @@ describe('FilterChips drawn-pill repairs (the closure round — measured after #
     // the typography never sat on the empty ::after — it painted nothing
     const afterRule = css.match(/\.mds-filter-chip--selected::after \{[^}]*\}/s)?.[0] ?? '';
     expect(afterRule).not.toMatch(/^\s*(font-weight|font-family|color)\s*:/m);
+  });
+});
+
+describe('FilterChips press visibility (the closure round — ds-states measured)', () => {
+  it('the chip\'s OWN box paints the press — never a silent element under 23.2', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    // the box-level press rules exist beside the ::after ones (the
+    // owner-ratified AskButton pattern: the 48 touch zone itself fills)
+    expect(css).toContain('.mds-filter-chip:active,\n.mds-filter-chip[data-pressed],\n.mds-filter-chip--pressed {');
+    expect(css).toContain('.mds-filter-chip--selected:active,\n.mds-filter-chip--selected[data-pressed],\n.mds-filter-chip--pressed.mds-filter-chip--selected {');
+    // the box paints the state's own pressed tokens
+    const boxRule = css.match(/\.mds-filter-chip:active,([^}]*)\}/s)?.[0] ?? '';
+    expect(boxRule).toContain('background-color: var(--mds-color-surface-pressed)');
+    const selRule = css.match(/\.mds-filter-chip--selected:active,([^}]*)\}/s)?.[0] ?? '';
+    expect(selRule).toContain('background-color: var(--mds-color-brand-selected-pressed)');
+  });
+
+  it('the rest-selected box rule stays fill-free — the fill lives on the drawn pill', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    const restRule = css.match(/\.mds-filter-chip--selected \{[^}]*\}/s)?.[0] ?? '';
+    expect(restRule).not.toMatch(/background-color/);
   });
 });
