@@ -584,7 +584,14 @@ function DeliveryCompose() {
               onFavorite={() => toggleFav('عمر')}
               onPress={() => fire('O-10')}
             />
-            <DriverCard name="خالد سعيد" rating={{ isNew: true }} meta="فان · عمّان · 12 طلباً" onPress={() => {}} />
+            <DriverCard
+              name="خالد سعيد"
+              rating={{ isNew: true }}
+              meta="فان · عمّان · 12 طلباً"
+              favorite={favs.includes('خالد')}
+              onFavorite={() => toggleFav('خالد')}
+              onPress={() => {}}
+            />
             <DriverCard
               name="سامي حماد"
               rating={{ value: '4.7', count: 31 }}
