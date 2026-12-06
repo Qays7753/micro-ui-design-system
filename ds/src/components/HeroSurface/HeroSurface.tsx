@@ -35,6 +35,7 @@
  *   (23.8) — value strings longer than 9 digit-group characters render
  *   at number-lg (the «1,250,000.125 د» case of 23.8).
  */
+import { useLayoutEffect, useRef, useState } from 'react';
 import { usePress } from '../../lib/use-press';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { getMoneyTexts } from '../../i18n/ar';
@@ -63,9 +64,37 @@ function HeroValue({ value }: { value?: string }) {
   // example without catching «12,345,678» (8) which does fit. The hidden
   // bullets keep the value's size class (the slot never reflows).
   const long = (value ?? '').length > 9;
-  const sizeClass = long ? 'mds-hero-value--lg mds-number-lg' : 'mds-hero-value--hero mds-type-display-hero';
+  // A14's follow-up (REPORT-B, the second agent's note): at font 200% the
+  // SAME value also does not fit — the measured live case was 392px wide
+  // inside a 360 screen. 23.8's own rule decides by FIT, not by char
+  // count: the drop engages whenever the run does not fit at the hero
+  // size — a hidden, out-of-flow measurer at the hero size renders the
+  // same digits once (independent of the applied class, so the decision
+  // never loops), and the comparison runs after every render (the
+  // 100/200% key re-render included).
+  const [wide, setWide] = useState(false);
+  const hostRef = useRef<HTMLSpanElement>(null);
+  const measureRef = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    // The AVAILABLE width is the amount block's own box (the visual is a
+    // shrink-to-fit inline-flex — it always wraps the content, so it can
+    // never be the fit's judge).
+    const box = hostRef.current?.closest('.mds-hero-amount') ?? hostRef.current?.parentElement;
+    const m = measureRef.current;
+    if (!box || !m) return;
+    const doesNotFit = m.offsetWidth > box.clientWidth + 1;
+    setWide((was) => (was === doesNotFit ? was : doesNotFit));
+  });
+  const dropped = long || wide;
+  const sizeClass = dropped ? 'mds-hero-value--lg mds-number-lg' : 'mds-hero-value--hero mds-type-display-hero';
   return (
-    <span className={`mds-hero-value ${sizeClass}`}>
+    <span ref={hostRef} className={`mds-hero-value ${sizeClass}`}>
+      {/* The fit measurer: the same digits at the hero size, out of the
+          flow and invisible — its width IS the hero size's own width, so
+          the drop decision never reads the applied class. */}
+      <span ref={measureRef} className="mds-hero-value-measure mds-hero-value mds-type-display-hero" aria-hidden="true">
+        <bdi dir="ltr">{glyph !== null ? glyph : `${whole}${cents}`}</bdi>
+      </span>
       {/* LTR isolation like Money: the full number keeps its logical
           digit order in the RTL line (A1 — «1,245.750» never reads
           «750.1,245»). */}

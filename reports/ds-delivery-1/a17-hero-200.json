@@ -1,0 +1,55 @@
+{
+  "chromium": {
+    "360": {
+      "100": {
+        "valueW": 200.4,
+        "valueRight": -36,
+        "cls": "mds-hero-value--hero mds-type-display-hero"
+      },
+      "200": {
+        "valueW": 277,
+        "valueRight": -36,
+        "cls": "mds-hero-value--lg mds-number-lg"
+      }
+    },
+    "320": {
+      "100": {
+        "valueW": 200.4,
+        "valueRight": -36,
+        "cls": "mds-hero-value--hero mds-type-display-hero"
+      },
+      "200": {
+        "valueW": 277,
+        "valueRight": -36,
+        "cls": "mds-hero-value--lg mds-number-lg"
+      }
+    }
+  },
+  "webkit": {
+    "360": {
+      "100": {
+        "valueW": 197.2,
+        "valueRight": -36,
+        "cls": "mds-hero-value--hero mds-type-display-hero"
+      },
+      "200": {
+        "valueW": 276,
+        "valueRight": -36,
+        "cls": "mds-hero-value--lg mds-number-lg"
+      }
+    },
+    "320": {
+      "100": {
+        "valueW": 197.2,
+        "valueRight": -36,
+        "cls": "mds-hero-value--hero mds-type-display-hero"
+      },
+      "200": {
+        "valueW": 276,
+        "valueRight": -36,
+        "cls": "mds-hero-value--lg mds-number-lg"
+      }
+    }
+  },
+  "problems": []
+}

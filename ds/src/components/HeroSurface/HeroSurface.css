@@ -66,8 +66,11 @@
 
 /* 2.3 visual audit (أ): the DIGIT RUN never breaks — at 200% the whole+cents
    spans inside the bdi used to wrap mid-number («1,250,000.12 | 5»). The
-   run stays one line and the garden's documented horizontal scroll (b2bed89)
-   carries the overflow; only the UNIT keeps its wrap-under. */
+   run stays one line and only the UNIT keeps its wrap-under. أ17 updated
+   the overflow story itself (REPORT-B's note): the run that does not fit
+   no longer overflows — 23.8's drop to number-lg now engages by MEASURED
+   fit (the hidden measurer in the component), so the long/zoomed value
+   lands at the lg size inside the hero instead of past its edge. */
 .mds-hero-visual bdi {
   white-space: nowrap;
 }
@@ -312,4 +315,14 @@
   .mds-hero-source {
     transition: none;
   }
+}
+
+/* أ17 (REPORT-B's note): the fit measurer — out of the flow, invisible,
+   and never hit: it exists only to carry the hero size's own width for
+   the drop decision. */
+.mds-hero-value-measure {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
 }
