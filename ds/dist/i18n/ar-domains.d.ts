@@ -628,6 +628,42 @@ export declare const arDomains: {
         readonly kind: "help";
         readonly text: "أ9: مفضّل محبوب";
     };
+    readonly 'nextAction.region': {
+        readonly kind: "screen-reader";
+        readonly text: "الخطوة التالية";
+    };
+    readonly 'nextAction.a10Title': {
+        readonly kind: "title";
+        readonly text: "بطاقة الخطوة التالية (أ10)";
+    };
+    readonly 'nextAction.a10Confirm': {
+        readonly kind: "help";
+        readonly text: "أ10: قرار (مؤكد)";
+    };
+    readonly 'nextAction.a10Suggest': {
+        readonly kind: "help";
+        readonly text: "أ10: مع اقتراح مفتوح";
+    };
+    readonly 'nextAction.a10Own': {
+        readonly kind: "help";
+        readonly text: "أ10: الطرف المقترِح";
+    };
+    readonly 'nextAction.a10Saving': {
+        readonly kind: "help";
+        readonly text: "أ10: إرسال وحفظ";
+    };
+    readonly 'nextAction.a10Skeleton': {
+        readonly kind: "help";
+        readonly text: "أ10: تحميل";
+    };
+    readonly 'nextAction.a10NoAsk': {
+        readonly kind: "help";
+        readonly text: "أ10: بلا مطلوب من هذا الطرف";
+    };
+    readonly 'nextAction.suggestionRows': {
+        readonly kind: "help";
+        readonly text: "الحالي · المقترح";
+    };
     readonly 'evidence.title': {
         readonly kind: "title";
         readonly text: "إثبات التسليم";

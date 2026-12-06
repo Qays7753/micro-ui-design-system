@@ -58,6 +58,7 @@ export * from './components/OrderRow';
 export * from './components/RatingStars';
 export * from './components/RouteLine';
 export * from './components/DriverCard';
+export * from './components/NextActionCard';
 export * from './components/LedgerRow';
 export * from './components/BalanceRow';
 export * from './components/InsightCard';

@@ -1,0 +1,99 @@
+/*
+ * NextActionCard.css — DELIVERY 3.1 §2.1.3 (أ10). Token references only.
+ */
+
+.mds-next-action-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  padding: var(--mds-layout-hero-padding-phone);
+  background-color: var(--mds-color-surface);
+  border-radius: var(--mds-radius-lg);
+}
+
+/* The badge rides the head; the sentence under it (space-8 via the
+   root's gap); the explanation after row-line-gap 4. */
+.mds-next-action-sentence {
+  color: var(--mds-color-text-primary);
+  margin: 0;
+}
+
+.mds-next-action-explanation {
+  color: var(--mds-color-text-secondary);
+  margin: 0;
+}
+
+/* The children slot (suggestion Well / balance block) after the
+   explanation — its own space-16 from the buttons below. */
+.mds-next-action-card > * + .mds-next-action-buttons,
+.mds-next-action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-16);
+}
+
+/* The buttons ride the card's full width. */
+.mds-next-action-button {
+  width: 100%;
+}
+
+.mds-next-action-deadline {
+  color: var(--mds-color-text-secondary);
+}
+
+/* density large: the buttons touch-driver (Button's own density prop
+   carries it — its CSS grows them). */
+
+/* skeleton (§2.1.3 item 4): the badge box 24, two body lines, the
+   button box — all skeleton with the pulse. */
+.mds-next-action-card--skeleton {
+  gap: var(--mds-space-12);
+}
+.mds-next-action-skeleton-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--mds-radius-inset, 12px);
+  background-color: var(--mds-color-skeleton);
+  animation: mds-skeleton-pulse var(--mds-motion-skeleton-pulse-ms) var(--mds-motion-skeleton-pulse-ease) infinite;
+}
+.mds-next-action-skeleton-line {
+  height: var(--mds-size-skeleton-line-body, 20px);
+  border-radius: var(--mds-radius-inset);
+  background-color: var(--mds-color-skeleton);
+  animation: mds-skeleton-pulse var(--mds-motion-skeleton-pulse-ms) var(--mds-motion-skeleton-pulse-ease) infinite;
+}
+.mds-next-action-skeleton-line--short {
+  width: 60%;
+}
+.mds-next-action-skeleton-button {
+  height: var(--mds-size-button);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-skeleton);
+  animation: mds-skeleton-pulse var(--mds-motion-skeleton-pulse-ms) var(--mds-motion-skeleton-pulse-ease) infinite;
+}
+
+/* §2.2.6's suggestion Well inside. */
+.mds-next-action-suggestion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+.mds-next-action-suggestion-sentence {
+  color: var(--mds-color-text-primary);
+}
+.mds-next-action-suggestion-approve {
+  align-self: flex-start;
+}
+.mds-next-action-suggestion-own {
+  color: var(--mds-color-text-secondary);
+}
+
+/* The pulse keyframes live in Skeleton.css (the component module);
+   NextActionCard draws its own boxes but reuses the shared name —
+   import it so the bundle never depends on Skeleton's presence. */
+@keyframes mds-skeleton-pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.55; }
+  100% { opacity: 1; }
+}

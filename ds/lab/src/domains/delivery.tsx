@@ -11,6 +11,8 @@
 import { useState } from 'react';
 import {
   DriverCard,
+  NextActionCard,
+  SuggestionWell,
   RatingStars,
   RouteLine,
   AmountField, AskButton, Button, ContactBar, ContextBar, DeliveryRequestCard, DriverApprovalStatus,
@@ -161,6 +163,71 @@ function ContactBarGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5NoCall'].text}</span>
         <ContactBar value={PHONE} label="عمر الزعبي" canCall={false} showNumber />
       </div>
+    </div>
+  );
+}
+
+function NextActionCardGarden() {
+  const [fired, setFired] = useState<string[]>([]);
+  const fire = (n: string) => setFired((f) => [...f, n]);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10Confirm'].text}</span>
+        <NextActionCard
+          status={{ label: 'مؤكد', tone: 'waiting' }}
+          sentence="ركّب الحجز للتوصيل غداً"
+          explanation="يبدأ الرد خلال ساعتين من إرسال الطلب."
+          primary={{ label: 'أكّد الجلب', onPress: () => fire('أكّد') }}
+          secondary={{ label: 'أرسل لسائق آخر', variant: 'text', onPress: () => fire('آخر') }}
+          deadline="ينتهي الرد بعد ساعتين"
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10Suggest'].text}</span>
+        <NextActionCard
+          status={{ label: 'اقتراح', tone: 'info' }}
+          sentence="اقترح السائق تغيير السعر."
+          explanation="يرد المالك خلال المهلة."
+        >
+          <SuggestionWell
+            section={{
+              sentence: 'الحالي 4 د، والمقترح 5 د.',
+              rows: [
+                { label: 'الحالي', value: '4 د' },
+                { label: 'المقترح', value: '5 د' },
+              ],
+              approve: { label: 'وافق', variant: 'secondary', onPress: () => fire('وافق') },
+            }}
+          />
+        </NextActionCard>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10Own'].text}</span>
+        <NextActionCard
+          status={{ label: 'اقتراحك', tone: 'info' }}
+          sentence="اقترحت 5 د بدل 4 د."
+          explanation="بانتظار رد المالك."
+        >
+          <SuggestionWell section={{ sentence: 'اقترحت 5 د بدل 4 د.', ownSentence: 'البطاقة تتحدث عند ردّه.' }} />
+        </NextActionCard>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10Saving'].text}</span>
+        <NextActionCard
+          status={{ label: 'مؤكد', tone: 'waiting' }}
+          sentence="ركّب الحجز للتوصيل غداً"
+          primary={{ label: 'أكّد الجلب', onPress: () => fire('حفظ') }}
+          saving
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10Skeleton'].text}</span>
+        <NextActionCard status={{ label: 'مؤكد', tone: 'waiting' }} sentence="…" loading />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10NoAsk'].text}</span>
+        <NextActionCard
+          status={{ label: 'بانتظار', tone: 'waiting' }}
+          sentence="لا مطلوب من هذا الطرف الآن."
+          explanation="البطاقة تتحدث عند تحدّث الحجز."
+        />
+      </div>
+      {fired.length ? <div className="lab-row lab-row--full"><span className="lab-label">{fired.join('، ')}</span></div> : null}
     </div>
   );
 }
@@ -511,6 +578,7 @@ export const deliverySections: DomainSection[] = [
   { id: 'job-track', name: t('lab.h.jobTrack'), content: <JobTrackGarden /> },
   { id: 'issue-proposal-card', name: t('lab.h.issueProposalCard'), content: <IssueProposalCardGarden /> },
   { id: 'contact-bar', name: t('lab.h.contactBar'), content: <ContactBarGarden /> },
+  { id: 'next-action-card', name: ar['nextAction.a10Title'].text, content: <NextActionCardGarden /> },
   { id: 'driver-card', name: ar['driver.a9Title'].text, content: <DriverCardGarden /> },
   { id: 'route-line', name: ar['route.a8Title'].text, content: <RouteLineGarden /> },
   { id: 'rating-stars', name: ar['rating.a7Title'].text, content: <RatingStarsGarden /> },
