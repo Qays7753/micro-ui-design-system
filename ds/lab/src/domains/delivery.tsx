@@ -296,7 +296,14 @@ function DriverCardGarden() {
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['driver.a9Fallback'].text}</span>
         <div className="lab-driver-grid">
-          <DriverCard name="عمر الزعبي" initial="ع" rating={{ value: '4.8', count: 23 }} onPress={() => {}} />
+          <DriverCard
+            name="عمر الزعبي"
+            initial="ع"
+            rating={{ value: '4.8', count: 23 }}
+            favorite={favs.includes('عمر-أولي')}
+            onFavorite={() => toggle('عمر-أولي')}
+            onPress={() => {}}
+          />
         </div>
       </div>
       {favs.length ? <div className="lab-row lab-row--full"><span className="lab-label">{favs.join('، ')}</span></div> : null}
@@ -601,7 +608,14 @@ function DeliveryCompose() {
             />
             <DriverCard name="أنت" rating={{ value: '4.9', count: 40 }} meta="بكب · عمّان" isSelf onPress={() => {}} />
             <DriverCard name="معاينة" rating={{ value: '4.8', count: 8 }} preview />
-            <DriverCard name="عمر الزعبي" initial="ع" rating={{ value: '4.8', count: 23 }} onPress={() => {}} />
+            <DriverCard
+              name="عمر الزعبي"
+              initial="ع"
+              rating={{ value: '4.8', count: 23 }}
+              favorite={favs.includes('عمر-أولي')}
+              onFavorite={() => toggleFav('عمر-أولي')}
+              onPress={() => {}}
+            />
           </div>
         </>
       )}
