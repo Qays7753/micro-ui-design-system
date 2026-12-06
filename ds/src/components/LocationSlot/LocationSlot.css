@@ -24,6 +24,9 @@
 
 .mds-location-slot-key {
   /* type trio shared via .mds-type-label (base.css) */
+  /* ف-خ2 #30: the trio's weight token — was inheriting 400, now the
+     token's 500 (DeliveryRequestCard/DriverJobCard «من»/«إلى» keys). */
+  font-weight: var(--mds-type-label-weight);
   color: var(--mds-color-text-secondary);
 }
 
