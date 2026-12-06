@@ -45,10 +45,15 @@
    the chip's own region at 40. Now the chip's BOX is the touch region
    (size.touch-min, the AskButton precedent the owner ratified: «the
    component that grows its touch region to 48 succeeds») and the
-   DRAWN 40 pill rides an ::after inset by the padding — the drawn size
+   DRAWN 40 pill rides an ::after inset inside that box — the drawn size
    never changes. The padding trick (a plain hit-pseudo) does not
    survive the row: the row is the 23.16 horizontal scroller, and its
-   overflow clip ate the out-of-flow hit box. */
+   overflow clip ate the out-of-flow hit box.
+   The closure round's measured repairs to #24's own restructure (the
+   drawn pill had grown to the clipped 48 and the radius had dropped
+   from the box): the box keeps its full radius — the focus ring
+   follows the chip's full radius (23.2) — and the ::after inset reads
+   the drawn 40 back inside (see the after rule). */
 .mds-filter-chip {
   display: inline-flex;
   flex: 0 0 auto;
@@ -62,6 +67,7 @@
   padding-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
   padding-inline: var(--mds-layout-chip-padding);
   border: none;
+  border-radius: var(--mds-radius-full);
   background-color: transparent;
   font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);
@@ -73,13 +79,17 @@
 }
 
 /* The drawn pill: size.chip 40 — the visual exactly as before, on an
-   ::after inset inside the touch box. The state rules below repaint
-   THIS box, never the chip's own (now transparent) box. */
+   ::after inset INSIDE the touch box (the closure round: the negative
+   inset had pushed the pill out to 56 — clipped by the row's scroller
+   to the full 48, so the pills rendered 48-high with no breathing;
+   inset by the same padding the box carries, the pill draws 40 centered,
+   pixel-verified). The state rules below repaint THIS box, never the
+   chip's own (now transparent) box. */
 .mds-filter-chip::after {
   content: '';
   position: absolute;
   inset-inline: 0;
-  inset-block: calc((var(--mds-size-chip) - var(--mds-size-touch-min)) / 2);
+  inset-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-surface);
@@ -88,15 +98,22 @@
 }
 
 /* The selected chip: brand-selected-bg fill, brand-anchor label-strong and
-   the ✓ 16 (SelectedIcon) — selection is never color alone (9.1, 23.2). */
-.mds-filter-chip--selected::after {
-  border-color: var(--mds-color-brand-selected-bg);
-  background-color: var(--mds-color-brand-selected-bg);
+   the ✓ 16 (SelectedIcon) — selection is never color alone (9.1, 23.2).
+   The closure round's repair: the TYPOGRAPHY and the anchor color ride
+   the chip's own box (the label inherits them — they never painted on
+   the empty ::after, so the selected label had lost its strong weight
+   and anchor color); the fill and the border stay on the drawn pill. */
+.mds-filter-chip--selected {
   font-family: var(--mds-type-label-strong-font);
   font-size: var(--mds-type-label-strong-size);
   line-height: var(--mds-type-label-strong-line);
   font-weight: var(--mds-type-label-strong-weight);
   color: var(--mds-color-brand-anchor);
+}
+
+.mds-filter-chip--selected::after {
+  border-color: var(--mds-color-brand-selected-bg);
+  background-color: var(--mds-color-brand-selected-bg);
 }
 
 .mds-filter-chip-check {

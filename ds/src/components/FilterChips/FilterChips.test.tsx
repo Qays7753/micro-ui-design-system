@@ -134,11 +134,32 @@ describe('FilterChips touch region (DIAGNOSIS-PHONE #24 — أ17)', () => {
     expect(css).toContain('padding-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2)');
     // the drawn 40 pill moves to the ::after — the visual never grows
     expect(css).toContain('.mds-filter-chip::after');
-    expect(css).toContain('inset-block: calc((var(--mds-size-chip) - var(--mds-size-touch-min)) / 2)');
+    // the closure round's repair: the inset is INSIDE the touch box (the
+    // negative sign had pushed the pill out to 56 — clipped to the row's
+    // full 48, so the pills rendered 48-high instead of the drawn 40)
+    expect(css).toContain('inset-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2)');
     expect(css).toContain('border: var(--mds-border-hairline) solid var(--mds-color-surface-edge)');
     // the chip's own box stays transparent — every state repaints the pill
     expect(css).not.toMatch(/\.mds-filter-chip--selected \{[^}]*background-color/s);
     // the row drops its own block padding so the 48 row stays 48
     expect(css).toContain('padding-block: 0');
+  });
+});
+
+describe('FilterChips drawn-pill repairs (the closure round — measured after #24)', () => {
+  it('the box keeps its full radius — the focus ring follows the chip\'s full radius (23.2)', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    const chipRule = css.match(/\.mds-filter-chip \{[^}]*\}/s)?.[0] ?? '';
+    expect(chipRule).toContain('border-radius: var(--mds-radius-full)');
+  });
+
+  it('the selected label keeps its strong typography and anchor color on the box it inherits from', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    const boxRule = css.match(/\.mds-filter-chip--selected \{[^}]*\}/s)?.[0] ?? '';
+    expect(boxRule).toContain('font-weight: var(--mds-type-label-strong-weight)');
+    expect(boxRule).toContain('color: var(--mds-color-brand-anchor)');
+    // the typography never sat on the empty ::after — it painted nothing
+    const afterRule = css.match(/\.mds-filter-chip--selected::after \{[^}]*\}/s)?.[0] ?? '';
+    expect(afterRule).not.toMatch(/^\s*(font-weight|font-family|color)\s*:/m);
   });
 });
