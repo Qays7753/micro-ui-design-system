@@ -8,11 +8,12 @@
  * like the polyline points, not a design token. The dot radius comes from
  * its token by name; the pad keeps dot + stroke inside the box. The line's
  * STROKE WIDTH and both colors stay with each component's CSS — the
- * caller owns the class names, so the hero draws line+dot in
- * hero-sparkline (ONE terracotta use, و-2 item 2) while the Tile draws a
- * brand-data line with a sparkline-endpoint dot. Hidden amounts draw
- * NEITHER (the slot stays, «بلا قيم» — 23.22, now ت10 for the hero).
- * RTL mirroring is CSS-side per component.
+ * caller owns the class names: the hero draws line in role.hero-sparkline
+ * (on-anchor-secondary, ق4) with the ONE «now» point in
+ * role.chart-now-point (brand-signal) at size.chart-now-point, while the
+ * Tile draws a brand-data line with a sparkline-endpoint dot. Hidden
+ * amounts draw NEITHER (the slot stays, «بلا قيم» — 23.22, now ت10 for
+ * the hero). RTL mirroring is CSS-side per component.
  *
  * fullWidth (1.7 ت2.4 — the hero's line rides the CONTENT's full width):
  * the svg stretches with preserveAspectRatio="none" so the polyline spans
@@ -65,6 +66,11 @@ export interface SparklineSvgProps {
   /** Stretch to the container's full width (the hero's full-content-width
    *  line, 1.7 ت2.4). */
   fullWidth?: boolean;
+  /** The stretched dot's diameter in px (the strokeWidth of the
+   *  zero-length round-capped path): the hero passes
+   *  size.chart-now-point (ق4 of VISUAL-REVIEW-1.0 — the one «now» point
+   *  at its own size); the default stays the tile's dot-signal. */
+  dotSize?: number;
 }
 
 export function SparklineSvg({
@@ -74,6 +80,7 @@ export function SparklineSvg({
   hidden = false,
   height,
   fullWidth = false,
+  dotSize,
 }: SparklineSvgProps) {
   const h = height ?? tokens.size['sparkline-height'];
   const geo = !hidden && values.length >= 1 ? sparkGeometry(values, h) : null;
@@ -99,7 +106,7 @@ export function SparklineSvg({
         <path
           className={dotClassName}
           d={`M ${geo.endX.toFixed(2)} ${geo.endY.toFixed(2)} L ${geo.endX.toFixed(2)} ${geo.endY.toFixed(2)}`}
-          strokeWidth={tokens.size['dot-signal']}
+          strokeWidth={dotSize ?? tokens.size['dot-signal']}
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
           fill="none"

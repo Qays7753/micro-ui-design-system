@@ -1,7 +1,10 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { ar } from '../../i18n/ar';
 import { PhotoUploader } from './PhotoUploader';
+import { PhotoUploaderStates } from './PhotoUploader.states';
 import type { PhotoItem } from './PhotoUploader.types';
 
 afterEach(() => {
@@ -144,5 +147,134 @@ describe('PhotoUploader (§1.11 + ADDENDUM §2.3)', () => {
   it('the error line «أضف صورة واحدة على الأقل» with no photos (§1.11-4)', () => {
     render(<PhotoUploader label="الصور" items={[]} state="error" />);
     expect(screen.getByText(ar['photo.needOne'].text)).not.toBeNull();
+  });
+
+  it('single joined the states list (أ4)', () => {
+    expect(PhotoUploaderStates).toContain('single');
+  });
+});
+
+describe('PhotoUploader single (spec 3.1 §2.3.5, unit أ4 — the driver photo)', () => {
+  it('empty: ONE 4:5 add tile + the two secondary sm buttons (shoot with capture=user, pick)', () => {
+    const { container } = render(<PhotoUploader label="صورة السائق" items={[]} single />);
+    // no 3-column grid — the single column instead
+    expect(container.querySelector('.mds-photo-grid')).toBeNull();
+    const single = container.querySelector('.mds-photo-single') as HTMLElement;
+    expect(single).not.toBeNull();
+    // the add tile carries the 4:5 class
+    const add = container.querySelector('[data-ds-check="photo-single-add"]') as HTMLElement;
+    expect(add.className).toContain('mds-photo-tile--single');
+    // the two secondary sm buttons with their words
+    const actions = container.querySelectorAll('.mds-photo-single-actions .mds-button');
+    expect(actions.length).toBe(2);
+    expect(actions[0].textContent).toBe(ar['photo.shootNow'].text);
+    expect(actions[1].textContent).toBe(ar['photo.pickFromPhone'].text);
+    expect(actions[0].className).toContain('mds-button--secondary');
+    expect(actions[0].className).toContain('mds-button--sm');
+    // the camera input carries capture="user"; the picker does not
+    const inputs = container.querySelectorAll('.mds-photo-input') as NodeListOf<HTMLInputElement>;
+    expect(inputs.length).toBe(2);
+    const camera = Array.from(inputs).find((i) => i.getAttribute('capture') === 'user');
+    const picker = Array.from(inputs).find((i) => !i.hasAttribute('capture'));
+    expect(camera).toBeDefined();
+    expect(picker).toBeDefined();
+  });
+
+  it('the single tile geometry: 160 (size.driver-photo-tile) × 4:5 in the CSS (أ4)', () => {
+    const css = readFileSync(join(__dirname, 'PhotoUploader.css'), 'utf8');
+    const block = css.split('.mds-photo-tile--single')[1]?.split('}')[0] ?? '';
+    expect(block).toContain('inline-size: var(--mds-size-driver-photo-tile)');
+    expect(block).toContain('aspect-ratio: 4 / 5');
+    const actions = css.split('.mds-photo-single-actions')[1]?.split('}')[0] ?? '';
+    expect(actions).toContain('gap: var(--mds-layout-chip-gap)');
+    expect(actions).toContain('margin-block-start: var(--mds-space-12)');
+  });
+
+  it('resting photo: the 4:5 photo tile + ONE «غيّر الصورة» — no cover badge, no more button', () => {
+    const { container } = render(
+      <PhotoUploader label="صورة السائق" items={[{ value: 'me', url: 'https://example.com/me.jpg' }]} single />,
+    );
+    const tile = container.querySelector('[data-photo="me"]') as HTMLElement;
+    expect(tile.className).toContain('mds-photo-tile--single');
+    // NOT a listitem — the single tile is a plain tile
+    expect(tile.getAttribute('role')).toBeNull();
+    expect(tile.getAttribute('aria-label')).toBe(ar['photo.srSingle'].text);
+    expect(tile.querySelector('.mds-photo-cover')).toBeNull();
+    expect(tile.querySelector('.mds-photo-more')).toBeNull();
+    // one change button, not two
+    const buttons = container.querySelectorAll('.mds-photo-single-actions .mds-button');
+    expect(buttons.length).toBe(1);
+    expect(buttons[0].textContent).toBe(ar['photo.changePhoto'].text);
+  });
+
+  it('uploading: the pulse rides and NO buttons under the tile; failed: the retry, no buttons', () => {
+    const { container, rerender } = render(
+      <PhotoUploader label="صورة السائق" items={[{ value: 'me', url: 'u', state: 'uploading' }]} single />,
+    );
+    expect(container.querySelector('[data-photo="me"]')?.className).toContain('mds-photo-photo--uploading');
+    expect(container.querySelectorAll('.mds-photo-single-actions .mds-button').length).toBe(0);
+    rerender(<PhotoUploader label="صورة السائق" items={[{ value: 'me', url: 'u', state: 'failed' }]} single />);
+    const failed = container.querySelector('[data-photo="me"]') as HTMLElement;
+    expect(failed.className).toContain('mds-photo-photo--failed');
+    expect(failed.querySelector('.mds-photo-retry')).not.toBeNull();
+    expect(container.querySelectorAll('.mds-photo-single-actions .mds-button').length).toBe(0);
+    expect(failed.getAttribute('aria-label')).toBe(
+      `${ar['photo.srSingle'].text}، ${ar['photo.srFailed'].text}`,
+    );
+  });
+
+  it('the failed retry reports the single photo as uploading again (أ4)', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <PhotoUploader label="صورة السائق" items={[{ value: 'me', url: 'u', state: 'failed' }]} single onChange={onChange} />,
+    );
+    press(container.querySelector('[data-photo="me"] .mds-icon-button') as HTMLElement);
+    const next = onChange.mock.calls[0][0] as PhotoItem[];
+    expect(next).toHaveLength(1);
+    expect(next[0].state).toBe('uploading');
+  });
+
+  it('a picked file REPLACES the list with ONE item (single never appends, max never applies)', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <PhotoUploader label="صورة السائق" items={[{ value: 'old', url: 'u' }]} single onChange={onChange} />,
+    );
+    const picker = Array.from(container.querySelectorAll('.mds-photo-input'))
+      .find((i) => !i.hasAttribute('capture')) as HTMLInputElement;
+    const files = [
+      new File(['x'], 'one.jpg', { type: 'image/jpeg' }),
+      new File(['y'], 'two.jpg', { type: 'image/jpeg' }),
+    ];
+    fireEvent.change(picker, { target: { files } });
+    const next = onChange.mock.calls[0][0] as PhotoItem[];
+    expect(next).toHaveLength(1);
+    expect(next[0].state).toBe('uploading');
+  });
+
+  it('a rejected file shows its reason line under the tile — no onChange (أ4 = the grid rules)', () => {
+    const onChange = vi.fn();
+    const { container } = render(<PhotoUploader label="صورة السائق" items={[]} single onChange={onChange} />);
+    const picker = Array.from(container.querySelectorAll('.mds-photo-input'))
+      .find((i) => !i.hasAttribute('capture')) as HTMLInputElement;
+    const big = new File(['x'.repeat(1024)], 'big.jpg', { type: 'image/jpeg' });
+    Object.defineProperty(big, 'size', { value: 5 * 1024 * 1024 + 1 });
+    fireEvent.change(picker, { target: { files: [big] } });
+    expect(onChange).not.toHaveBeenCalled();
+    expect(screen.getByText(ar['photo.tooBig'].text)).not.toBeNull();
+  });
+
+  it('the error line still rides under a single empty tile (§1.11-4 × single)', () => {
+    render(<PhotoUploader label="صورة السائق" items={[]} single state="error" />);
+    expect(screen.getByText(ar['photo.needOne'].text)).not.toBeNull();
+  });
+
+  it('disabled: the add tile and both buttons ride disabled (23.2)', () => {
+    const { container } = render(<PhotoUploader label="صورة السائق" items={[]} single disabled />);
+    expect((container.querySelector('[data-ds-check="photo-single-add"]') as HTMLButtonElement).disabled).toBe(true);
+    const buttons = container.querySelectorAll('.mds-photo-single-actions .mds-button') as NodeListOf<HTMLButtonElement>;
+    expect(buttons.length).toBe(2);
+    for (const button of Array.from(buttons)) {
+      expect(button.disabled).toBe(true);
+    }
   });
 });

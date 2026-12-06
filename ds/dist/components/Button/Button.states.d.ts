@@ -7,5 +7,5 @@
  * presses every visible button); the gate exercises the disabled look by
  * flipping the native property.
  */
-export declare const ButtonStates: readonly ["default", "primary", "secondary", "text", "danger", "pressed", "focused", "disabled", "loading", "sm", "withIcon"];
+export declare const ButtonStates: readonly ["default", "primary", "secondary", "text", "danger", "pressed", "focused", "disabled", "loading", "sm", "withIcon", "large"];
 export type ButtonStateId = (typeof ButtonStates)[number];

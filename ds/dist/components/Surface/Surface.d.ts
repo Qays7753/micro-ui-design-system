@@ -18,4 +18,4 @@
  */
 import type { SurfaceProps } from './Surface.types';
 import './Surface.css';
-export declare function Surface({ children, label, trailing, density, className, id, style, ref, ...rest }: SurfaceProps): import("react").JSX.Element;
+export declare function Surface({ children, label, trailing, focus, density, className, id, style, ref, ...rest }: SurfaceProps): import("react").JSX.Element;

@@ -57,6 +57,23 @@
   color: var(--mds-color-text-primary);
 }
 
+/* أ4 (spec 3.1 §2.3.4, 23.5): the photo fills the whole square — a CENTER
+   crop (object-fit/position) with the inner hairline entity-image-edge
+   edge, inheriting the mark's own radius per size. While the photo loads
+   the mark keeps its entity-bg (the variant's own bg on canvas); a failed
+   load drops the img and the letter rides instead (EntityMark.tsx). The
+   badge paints over the photo (positioned above the in-flow image). */
+.mds-entity-mark-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+  border: var(--mds-border-hairline) solid var(--mds-color-entity-image-edge);
+  box-sizing: border-box;
+}
+
 /* The verification badge of 23.24(4): an 18 white circle forming a 2-token
    ring around the Fill 14 icon, at the bottom-start corner. CONTAINED
    (the owner's order 2026-11-30, VISUAL-REVIEW-B item 12): the badge
@@ -86,5 +103,16 @@
 /* 1.7 §3.1: the mark on the canvas floor (ContextBar) — entity-bg-canvas;
    entity-bg is 1.02:1 against canvas, invisible. */
 .mds-entity-mark--canvas {
+  background-color: var(--mds-color-entity-bg-canvas);
+}
+
+/* أ14 (VISUAL-REVIEW-1.0 ق1/ج2): a mark inside a FOCUS surface (Surface
+   focus, role.surface-focus = brand-selected-bg) takes entity-bg-canvas —
+   entity-bg is ~1:1 against brand-selected-bg and reads as nothing there.
+   The badge's own surface ring stays as is (the surface circle reads on
+   the selected background). A component-side adaptation: the composition
+   needs nothing — whatever depth the mark rides at inside the focus
+   surface. */
+.mds-surface--focus .mds-entity-mark {
   background-color: var(--mds-color-entity-bg-canvas);
 }

@@ -19,8 +19,10 @@
  *      the source link 13/20/600 white with a 1px underline offset 3 at
  *      the line's end.
  *   4. 16 → the small line (23.25): the CONTENT's full width, height
- *      hero-sparkline-height 32, stroke signal-line in hero-sparkline, a
- *      dot-signal endpoint — one terracotta use (و-2 item 2).
+ *      hero-sparkline-height 32, stroke signal-line in hero-sparkline
+ *      (on-anchor-secondary, ق4 of VISUAL-REVIEW-1.0), and the ONE «now»
+ *      endpoint dot in role.chart-now-point (brand-signal) at
+ *      size.chart-now-point — terracotta means «now», and nothing else.
  * - Hidden amounts (23.22 + 1.7 ت10, read from the app's visibility
  *   context): the value renders «••••» with the unit kept, the real value
  *   leaves the page entirely, the screen reader gets «المبلغ مخفي», the
@@ -95,6 +97,7 @@ function HeroSparkline({ values }: { values: readonly number[] }) {
         fullWidth
         lineClassName="mds-hero-sparkline-line"
         dotClassName="mds-hero-sparkline-dot"
+        dotSize={tokens.size['chart-now-point']}
       />
     </span>
   );

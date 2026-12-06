@@ -67,6 +67,12 @@ export interface MoneyFormatOptions {
      *  only when non-zero; `detailed` shows 3 decimals ALWAYS («1,250.000»).
      *  The unit stays OUT of the assembled number (Money draws it). */
     readonly mode?: 'compact' | 'detailed';
+    /** Spec 3.1 §2.3.2 (unit أ3): with `compact`, the fraction sheds its
+     *  trailing zeros — 3.500 → «3.5», 0.750 → «0.75», 2.125 stays «2.125».
+     *  NEVER rounds (the displayed value is the stored value); `detailed`
+     *  is untouched (3 decimals always); default false — compact without it
+     *  stays «12.350». The screen-reader words keep the full fils. */
+    readonly trimZeros?: boolean;
     /** Required for display and aria strings. */
     readonly texts: MoneyAriaTexts;
 }

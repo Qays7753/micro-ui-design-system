@@ -19,10 +19,38 @@
   gap: var(--mds-space-8);
 }
 
+/* أ4 (spec 3.1 §2.3.5): the driver's SINGLE photo — one 4:5 tile 160 wide
+   (size.driver-photo-tile) in the add tile's own shape; under it space-12
+   carries the two secondary sm buttons (layout.chip-gap between them), or
+   the one «غيّر الصورة» after a photo rests. The tile itself reuses the
+   grid's own photo/add anatomy — only the geometry changes. */
+.mds-photo-single {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mds-photo-single-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap);
+  margin-block-start: var(--mds-space-12);
+  /* The sm buttons' own touch row (23.3: the 44 visual rides a 48 zone) —
+     the driver screen's content row provides the same in a real app. */
+  min-height: var(--mds-size-touch-min);
+}
+
 .mds-photo-tile {
   aspect-ratio: 1;
   border-radius: var(--mds-radius-md);
   position: relative;
+}
+
+/* أ4: the single tile rides AFTER .mds-photo-tile so its 4:5 + the fixed
+   160 width win the equal-specificity cascade. */
+.mds-photo-tile--single {
+  inline-size: var(--mds-size-driver-photo-tile);
+  aspect-ratio: 4 / 5;
 }
 
 /* The add tile: surface-well, the camera icon 24, the word. */
@@ -186,6 +214,13 @@
   block-size: var(--mds-border-hairline);
   overflow: hidden;
   white-space: nowrap;
+}
+
+/* أ4: the FRONT-camera input rides a token translate below the picker
+   input so the two hairline controls never overlap each other (m23's
+   covered-center rule); both stay visually hidden. */
+.mds-photo-input--camera {
+  transform: translateY(var(--mds-space-4));
 }
 
 /* The rejection lines under the grid (§2.3). */

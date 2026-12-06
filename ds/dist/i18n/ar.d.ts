@@ -972,6 +972,22 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "الغلاف";
     };
+    readonly 'photo.shootNow': {
+        readonly kind: "button";
+        readonly text: "صوّر الآن";
+    };
+    readonly 'photo.pickFromPhone': {
+        readonly kind: "button";
+        readonly text: "اختر من الهاتف";
+    };
+    readonly 'photo.changePhoto': {
+        readonly kind: "button";
+        readonly text: "غيّر الصورة";
+    };
+    readonly 'photo.srSingle': {
+        readonly kind: "screen-reader";
+        readonly text: "صورة السائق";
+    };
     readonly 'photo.makeCover': {
         readonly kind: "button";
         readonly text: "اجعلها الغلاف";
@@ -1507,6 +1523,10 @@ export declare const arBase: {
     readonly 'lab.modeCompact': {
         readonly kind: "badge";
         readonly text: "مختصر";
+    };
+    readonly 'lab.trimZeros': {
+        readonly kind: "badge";
+        readonly text: "حذف الأصفار";
     };
     readonly 'lab.muted': {
         readonly kind: "badge";
@@ -3076,6 +3096,18 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "بشارة تحقق";
     };
+    readonly 'state.withImage': {
+        readonly kind: "badge";
+        readonly text: "صورة الكيان";
+    };
+    readonly 'state.imageFallback': {
+        readonly kind: "badge";
+        readonly text: "حرف بديل";
+    };
+    readonly 'state.single': {
+        readonly kind: "badge";
+        readonly text: "صورة واحدة";
+    };
     readonly 'title.button': {
         readonly kind: "title";
         readonly text: "الزر";
@@ -3155,6 +3187,14 @@ export declare const arBase: {
     readonly 'state.deliveryIcons': {
         readonly kind: "badge";
         readonly text: "أيقونات التوصيل";
+    };
+    readonly 'state.focusSurface': {
+        readonly kind: "badge";
+        readonly text: "سطح التركيز";
+    };
+    readonly 'state.driverDensity': {
+        readonly kind: "badge";
+        readonly text: "كثافة السائق";
     };
     readonly 'state.emptySection': {
         readonly kind: "badge";
@@ -6286,6 +6326,22 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "الغلاف";
     };
+    'photo.shootNow': {
+        readonly kind: "button";
+        readonly text: "صوّر الآن";
+    };
+    'photo.pickFromPhone': {
+        readonly kind: "button";
+        readonly text: "اختر من الهاتف";
+    };
+    'photo.changePhoto': {
+        readonly kind: "button";
+        readonly text: "غيّر الصورة";
+    };
+    'photo.srSingle': {
+        readonly kind: "screen-reader";
+        readonly text: "صورة السائق";
+    };
     'photo.makeCover': {
         readonly kind: "button";
         readonly text: "اجعلها الغلاف";
@@ -6813,6 +6869,10 @@ export declare const ar: {
     'lab.modeCompact': {
         readonly kind: "badge";
         readonly text: "مختصر";
+    };
+    'lab.trimZeros': {
+        readonly kind: "badge";
+        readonly text: "حذف الأصفار";
     };
     'lab.muted': {
         readonly kind: "badge";
@@ -8298,6 +8358,18 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "بشارة تحقق";
     };
+    'state.withImage': {
+        readonly kind: "badge";
+        readonly text: "صورة الكيان";
+    };
+    'state.imageFallback': {
+        readonly kind: "badge";
+        readonly text: "حرف بديل";
+    };
+    'state.single': {
+        readonly kind: "badge";
+        readonly text: "صورة واحدة";
+    };
     'title.button': {
         readonly kind: "title";
         readonly text: "الزر";
@@ -8377,6 +8449,14 @@ export declare const ar: {
     'state.deliveryIcons': {
         readonly kind: "badge";
         readonly text: "أيقونات التوصيل";
+    };
+    'state.focusSurface': {
+        readonly kind: "badge";
+        readonly text: "سطح التركيز";
+    };
+    'state.driverDensity': {
+        readonly kind: "badge";
+        readonly text: "كثافة السائق";
     };
     'state.emptySection': {
         readonly kind: "badge";

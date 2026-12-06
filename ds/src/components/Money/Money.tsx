@@ -26,6 +26,7 @@ export function Money({
   flow,
   debt,
   mode,
+  trimZeros = false,
   direction = 'none',
   muted = false,
   unknown = false,
@@ -62,7 +63,7 @@ export function Money({
   const flowForFormat =
     effectiveDirection === 'in' ? 'in' : effectiveDirection === 'out' ? 'out' : flow;
 
-  const result = formatMoney(value, { flow: flowForFormat, debt, hidden, mode, texts: getMoneyTexts() });
+  const result = formatMoney(value, { flow: flowForFormat, debt, hidden, mode, trimZeros, texts: getMoneyTexts() });
   const classes = [
     'mds-money',
     `mds-money--${size}`,

@@ -14,6 +14,7 @@
  *   themselves (29.1-م4); ds-a11y enforces it on every button.
  */
 import { usePress } from '../../lib/use-press';
+import { useDensity } from '../../lib/density';
 import type { IconButtonProps } from './IconButton.types';
 import './IconButton.css';
 
@@ -22,7 +23,7 @@ export function IconButton({
   onPress,
   onLongPress,
   disabled = false,
-  density = 'regular',
+  density,
   className,
   id,
   style,
@@ -31,9 +32,14 @@ export function IconButton({
   ...rest
 }: IconButtonProps) {
   const { isPressed, pressProps } = usePress({ onPress, onLongPress, disabled });
+  // أ2 (2.3.3): density is the screen's context — the DensityProvider under
+  // the driver interface root carries `large`; an explicit prop wins.
+  // (the hook runs unconditionally — the prop only overrides its result.)
+  const { density: contextDensity } = useDensity();
+  const effectiveDensity = density ?? contextDensity;
   const classes = [
     'mds-icon-button',
-    density === 'large' ? 'mds-icon-button--large' : '',
+    effectiveDensity === 'large' ? 'mds-icon-button--large' : '',
     isPressed ? 'mds-icon-button--pressed' : '',
     className,
   ]

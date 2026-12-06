@@ -6,5 +6,5 @@
  * their own), draft (belongs to SaveState), locked (market-only components).
  * Hidden amounts are a context state, not a component state (23.18).
  */
-export declare const MoneyStates: readonly ["default", "signedIn", "signedOut", "transfer", "debtForYou", "debtAgainstYou", "hidden", "missing", "loading", "disabled", "longest", "sizes"];
+export declare const MoneyStates: readonly ["default", "signedIn", "signedOut", "transfer", "debtForYou", "debtAgainstYou", "hidden", "missing", "loading", "disabled", "longest", "sizes", "trimZeros"];
 export type MoneyStateId = (typeof MoneyStates)[number];

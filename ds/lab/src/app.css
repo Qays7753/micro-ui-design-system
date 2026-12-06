@@ -219,6 +219,35 @@
   min-height: var(--mds-size-touch-min);
 }
 
+/* The density pair cells (أ2, spec 2.3.3): m24 keeps one row's same-type
+   siblings at one height — the cell (56, size.touch-driver) is the sibling
+   and the button centers inside it; the sm+large's own 48 stays visible,
+   centered in its 56 cell (the touch row still rides its gap). */
+.lab-density-slot {
+  display: inline-flex;
+  align-items: center;
+  height: var(--mds-size-touch-driver);
+}
+
+/* The delivery-icons tray (أ1, spec 3.1 §2.4): every documented weight and
+   size sits in an equal 32 slot (size.rating-star — the tray's tallest
+   specimen), so m24's same-type-siblings rule holds at the slot while each
+   icon keeps its own geometry centered inside it. */
+.lab-icon-tray {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--mds-space-16);
+  color: var(--mds-color-text-secondary);
+}
+
+.lab-icon-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--mds-size-rating-star);
+}
+
 /* Full-width lab rows (the horizontal-scroll chip row needs the width).
    Two-class specificity (.lab-row.lab-row--full): these elements carry BOTH
    classes, and .lab-row's align-items:center would otherwise win the equal-

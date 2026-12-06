@@ -22,10 +22,32 @@
 - قارئ الشاشة: «صورة 1 من 4، الغلاف»؛ الرفع «تُرفع الصورة» بأدب،
   والفشل «لم تُرفع الصورة» فورًا.
 
+## الصورة المفردة (`single` — التوصيل 3.1 §2.3.5)
+
+صورة السائق في ملفه: خيار `single` على النمط نفسه:
+
+- **بلاطة واحدة** بنسبة 4:5 وعرض 160 (`size.driver-photo-tile`) بشكل
+  بلاطة الإضافة نفسها: `surface-well` و`radius.md` وأيقونة `camera` 24
+  و«أضف صورة».
+- **تحت البلاطة** بـ`space-12`: زرّان `secondary` `sm` بينهما
+  `layout.chip-gap`: «صوّر الآن» يفتح الكاميرا الأمامية
+  (`capture="user"`)، و«اختر من الهاتف».
+- **بعد الرفع:** البلاطة تصير الصورة؛ الزران يصيران زرًا واحدًا
+  «غيّر الصورة». **تكوين `DriverCard preview` (الصورة مع الاسم من حقل
+  الاسم) تركيبة التطبيق على شاشته، لا المكتبة** — المكتبة توفّر هذا
+  الخيار وحده.
+- **الرفع، والفشل، والرفض:** كما في الشبكة: نبض
+  `motion.skeleton-pulse`، وحد `border.draft` بلون المشكلة مع `retry`
+  في المنتصف، وسطر السبب تحت البلاطة.
+
 ## الاستخدام
 
 ```tsx
 import { PhotoUploader } from '@micro/ds';
 
+{/* شبكة صور العرض (ListingEditor) */}
 <PhotoUploader label={photosLabel} items={photos} onChange={setPhotos} />
+
+{/* صورة السائق المفردة (التوصيل 3.1 §2.3.5) */}
+<PhotoUploader label={driverPhotoLabel} items={driverPhoto} onChange={setDriverPhoto} single />
 ```

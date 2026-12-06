@@ -7,6 +7,7 @@ export declare const tokens: {
         readonly canvas: "#E8ECEF";
         readonly surface: "#FFFFFF";
         readonly "surface-edge": "#D5DCE0";
+        readonly "surface-focus-edge": "#B5CFD4";
         readonly "surface-well": "#E8ECEF";
         readonly "surface-pressed": "#EEF1F3";
         readonly track: "#DDE2E6";
@@ -63,11 +64,14 @@ export declare const tokens: {
         readonly "today-ring": "brand-signal";
         readonly "now-line": "brand-signal";
         readonly "sparkline-endpoint": "brand-signal";
-        readonly "hero-sparkline": "brand-signal";
+        readonly "hero-sparkline": "on-anchor-secondary";
         readonly "voice-wave": "brand-signal";
         readonly placeholder: "text-secondary";
         readonly "theme-color": "canvas";
         readonly "money-in": "status-done-fg";
+        readonly "surface-focus": "brand-selected-bg";
+        readonly "surface-focus-pressed": "brand-selected-pressed";
+        readonly "chart-now-point": "brand-signal";
     };
     readonly font: {
         readonly display: "'Rubik', 'IBM Plex Sans Arabic', sans-serif";
@@ -306,6 +310,7 @@ export declare const tokens: {
         readonly "row-with-mark": 72;
         readonly "row-plain": 56;
         readonly "dot-signal": 6;
+        readonly "chart-now-point": 6;
         readonly "row-text-min-width": 96;
         readonly badge: 24;
         readonly "badge-max-width": 160;
@@ -350,6 +355,7 @@ export declare const tokens: {
         readonly "lab-viewport": readonly [360, 780];
         readonly "surface-min-width": 320;
         readonly "profile-photo-max": 320;
+        readonly "driver-photo-tile": 160;
         readonly "row-min-width": 288;
         readonly "row-trailing-max-ratio": 0.5;
         readonly "tile-min-width": 158;
@@ -359,6 +365,8 @@ export declare const tokens: {
         readonly "tab-item-max-width": 120;
         readonly "entity-badge": 18;
         readonly "entity-badge-overlap": 4;
+        readonly "line-item-stepper": 160;
+        readonly "review-card-1col-max": 239;
         readonly "rating-star": 32;
         readonly "title-max-lines": 2;
         readonly "toast-max-lines": 2;

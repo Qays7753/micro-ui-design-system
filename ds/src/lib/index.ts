@@ -19,6 +19,12 @@ export {
   type AmountVisibilityProviderProps,
 } from './amount-visibility';
 export {
+  DensityProvider,
+  useDensity,
+  type DensityContextValue,
+  type DensityProviderProps,
+} from './density';
+export {
   usePress,
   LONG_PRESS_MS,
   type PressProps,

@@ -1,7 +1,7 @@
 /**
  * EntityMark — the rounded entity square (BRIEF 9.3, 23.5, 23.24(4)).
  *
- * - Sizes 32/44/64, radii 10/14/20, one neutral pair: entity-bg behind
+ * - Sizes 32/44/64, radii 8/10/14 (1.7), one neutral pair: entity-bg behind
  *   entity-fg (7.45:1). No circular avatars, no per-name colors (23.5).
  * - Person/project without a photo: ONE letter — the first letter of the
  *   first name in its isolated form, at entity-initial 14/18/26 (23.5 bans
@@ -21,6 +21,7 @@
  * - The mark is presentational (aria-hidden): the app renders the name
  *   beside it, which is what the screen reader reads.
  */
+import { useState } from 'react';
 import { EntityApprovedIcon } from '../../icons';
 import { EntityPendingIcon } from '../../icons';
 import type { EntityMarkProps } from './EntityMark.types';
@@ -52,6 +53,7 @@ export function EntityMark({
   size = 'md',
   variant = 'surface',
   value,
+  src,
   tone,
   children,
   className,
@@ -61,6 +63,20 @@ export function EntityMark({
   ...rest
 }: EntityMarkProps) {
   const BadgeIcon = tone === 'done' || tone === 'waiting' ? BADGE_ICONS[tone] : null;
+  // Spec 3.1 §2.3.4 (unit أ4): the photo rides until it FAILS — then the
+  // letter comes back exactly as it was. While the photo loads the mark
+  // keeps entity-bg (the variant's own bg on canvas). A src change resets
+  // to loading DURING render (React's own adjust-state-on-prop-change
+  // pattern — no effect, no cascading render).
+  const [photoState, setPhotoState] = useState<'loading' | 'loaded' | 'failed'>(
+    src ? 'loading' : 'loaded',
+  );
+  const [lastSrc, setLastSrc] = useState(src);
+  if (lastSrc !== src) {
+    setLastSrc(src);
+    setPhotoState(src ? 'loading' : 'loaded');
+  }
+  const showPhoto = Boolean(src) && photoState !== 'failed';
   const initial = children ? undefined : value ? initialOf(value) : undefined;
   const classes = ['mds-entity-mark', `mds-entity-mark--${size}`,
     variant === 'canvas' ? 'mds-entity-mark--canvas' : '', className]
@@ -69,7 +85,18 @@ export function EntityMark({
 
   return (
     <span ref={ref} id={id} style={style} className={classes} aria-hidden="true" data-ds-check="entity-mark" {...rest}>
-      {children ?? (initial ? <span className="mds-entity-mark-initial">{initial}</span> : null)}
+      {showPhoto ? (
+        <img
+          src={src}
+          alt=""
+          draggable={false}
+          className="mds-entity-mark-image"
+          onLoad={() => setPhotoState('loaded')}
+          onError={() => setPhotoState('failed')}
+        />
+      ) : (
+        children ?? (initial ? <span className="mds-entity-mark-initial">{initial}</span> : null)
+      )}
       {BadgeIcon ? (
         <span className="mds-entity-mark-badge">
           <BadgeIcon size={14} />
