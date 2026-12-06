@@ -350,6 +350,7 @@
   --mds-size-surface-min-width: 320px;
   --mds-size-profile-photo-max: 320px;
   --mds-size-driver-photo-tile: 160px;
+  --mds-size-photo-tile: 96px;
   --mds-size-row-min-width: 288px;
   --mds-size-row-trailing-max-ratio: 0.5px;
   --mds-size-tile-min-width: 158px;

@@ -356,6 +356,7 @@ export declare const tokens: {
         readonly "surface-min-width": 320;
         readonly "profile-photo-max": 320;
         readonly "driver-photo-tile": 160;
+        readonly "photo-tile": 96;
         readonly "row-min-width": 288;
         readonly "row-trailing-max-ratio": 0.5;
         readonly "tile-min-width": 158;

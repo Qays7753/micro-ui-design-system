@@ -1,0 +1,136 @@
+/*
+ * DriverCard.css — DELIVERY 3.1 §2.1.1 (أ9). Token references only.
+ */
+
+.mds-driver-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--mds-color-surface);
+  border-radius: var(--mds-radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.mds-driver-card--preview {
+  cursor: default;
+}
+
+/* The 4:5 photo: the space is reserved by the RATIO (aspect-ratio),
+   so the box is laid out before the image arrives. */
+.mds-driver-card-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  background-color: var(--mds-color-skeleton);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-start-start-radius: var(--mds-radius-lg);
+  border-start-end-radius: var(--mds-radius-lg);
+}
+
+.mds-driver-card-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* The letter fallback (2.1.6) rides the photo's center. */
+.mds-driver-card-photo-initial {
+  color: var(--mds-color-text-secondary);
+}
+
+/* The favorite overlay button: the 32 toast-bg circle at overlay-inset 4;
+   its 48 TOUCH zone is centered on it and extends into the photo. */
+.mds-driver-card-favorite {
+  position: absolute;
+  inset-block-start: var(--mds-layout-overlay-inset);
+  inset-inline-end: var(--mds-layout-overlay-inset);
+  /* the 48 touch zone centered on the 32 circle: (48-32)/2 = 8 each side
+     → the button's box is 48 with the circle drawn centered. */
+  width: var(--mds-size-touch-min);
+  height: var(--mds-size-touch-min);
+  margin-inline-start: calc((var(--mds-size-touch-min) - var(--mds-size-overlay-button)) / 2 - var(--mds-size-touch-min));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  color: var(--mds-color-on-dark);
+  cursor: pointer;
+}
+
+/* the visible 32 circle itself */
+.mds-driver-card-favorite::before {
+  content: '';
+  position: absolute;
+  inset: calc((var(--mds-size-touch-min) - var(--mds-size-overlay-button)) / 2);
+  border-radius: 50%;
+  background-color: var(--mds-color-toast-bg);
+}
+
+.mds-driver-card-favorite svg {
+  position: relative;
+}
+
+/* isSelf: «أنت» in the overlay's place, the same inset. */
+.mds-driver-card-self {
+  position: absolute;
+  inset-block-start: var(--mds-layout-overlay-inset);
+  inset-inline-end: var(--mds-layout-overlay-inset);
+}
+
+/* The content: card-media-padding 12 on the three sides (the photo side 0). */
+.mds-driver-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+  padding: var(--mds-space-12) var(--mds-layout-card-media-padding) var(--mds-layout-card-media-padding);
+  min-width: 0;
+}
+
+.mds-driver-card-name {
+  color: var(--mds-color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The reputation line: height 20, the icon + value + count. */
+.mds-driver-card-reputation {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-badge-icon-gap);
+  min-height: 20px;
+}
+
+.mds-driver-card-reputation > svg {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-driver-card-rating {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-driver-card-count {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-driver-card-meta {
+  color: var(--mds-color-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The fixed-route hint: badge + the time caption. */
+.mds-driver-card-route-hint {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+}
+
+.mds-driver-card-route-time {
+  color: var(--mds-color-text-secondary);
+}

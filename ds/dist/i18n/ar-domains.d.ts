@@ -580,6 +580,54 @@ export declare const arDomains: {
         readonly kind: "help";
         readonly text: "أ8: روابط الخرائط (د1)";
     };
+    readonly 'driver.self': {
+        readonly kind: "badge";
+        readonly text: "أنت";
+    };
+    readonly 'driver.newDriver': {
+        readonly kind: "badge";
+        readonly text: "سائق جديد";
+    };
+    readonly 'driver.fixedRoute': {
+        readonly kind: "badge";
+        readonly text: "خط ثابت";
+    };
+    readonly 'driver.favoriteOf': {
+        readonly kind: "screen-reader";
+        readonly text: "أضف {name} إلى المفضلين";
+    };
+    readonly 'driver.a9Title': {
+        readonly kind: "title";
+        readonly text: "بطاقة السائق (أ9)";
+    };
+    readonly 'driver.a9Normal': {
+        readonly kind: "help";
+        readonly text: "أ9: سكون (مع مفضل)";
+    };
+    readonly 'driver.a9New': {
+        readonly kind: "help";
+        readonly text: "أ9: سائق جديد";
+    };
+    readonly 'driver.a9Self': {
+        readonly kind: "help";
+        readonly text: "أ9: أنت";
+    };
+    readonly 'driver.a9Route': {
+        readonly kind: "help";
+        readonly text: "أ9: مع إشارة الخط";
+    };
+    readonly 'driver.a9Preview': {
+        readonly kind: "help";
+        readonly text: "أ9: معاينة";
+    };
+    readonly 'driver.a9Fallback': {
+        readonly kind: "help";
+        readonly text: "أ9: بلا صورة (الحرف)";
+    };
+    readonly 'driver.a9Fav': {
+        readonly kind: "help";
+        readonly text: "أ9: مفضّل محبوب";
+    };
     readonly 'evidence.title': {
         readonly kind: "title";
         readonly text: "إثبات التسليم";

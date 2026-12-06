@@ -10,6 +10,7 @@
  */
 import { useState } from 'react';
 import {
+  DriverCard,
   RatingStars,
   RouteLine,
   AmountField, AskButton, Button, ContactBar, ContextBar, DeliveryRequestCard, DriverApprovalStatus,
@@ -160,6 +161,59 @@ function ContactBarGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5NoCall'].text}</span>
         <ContactBar value={PHONE} label="عمر الزعبي" canCall={false} showNumber />
       </div>
+    </div>
+  );
+}
+
+function DriverCardGarden() {
+  const [favs, setFavs] = useState<string[]>([]);
+  const toggle = (n: string) => setFavs((f) => (f.includes(n) ? f.filter((x) => x !== n) : [...f, n]));
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['driver.a9Normal'].text}</span>
+        <div className="lab-driver-grid">
+          <DriverCard
+            name="عمر الزعبي"
+            rating={{ value: '4.8', count: 23 }}
+            meta="بكب · ماركا · 200 طلب"
+            favorite={favs.includes('عمر')}
+            onFavorite={() => toggle('عمر')}
+            onPress={() => {}}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['driver.a9New'].text}</span>
+        <div className="lab-driver-grid">
+          <DriverCard name="خالد سعيد" rating={{ isNew: true }} meta="فان · عمّان · 12 طلباً" onPress={() => {}} />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['driver.a9Self'].text}</span>
+        <div className="lab-driver-grid">
+          <DriverCard name="أنت" rating={{ value: '4.9', count: 40 }} meta="بكب · عمّان" isSelf onPress={() => {}} />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['driver.a9Route'].text}</span>
+        <div className="lab-driver-grid">
+          <DriverCard
+            name="سامي حماد"
+            rating={{ value: '4.7', count: 31 }}
+            meta="بكب · ماركا"
+            routeHint={{ day: 'الثلاثاء', time: '10:00 ص' }}
+            onPress={() => {}}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['driver.a9Preview'].text}</span>
+        <div className="lab-driver-grid">
+          <DriverCard name="معاينة" rating={{ value: '4.8', count: 8 }} preview />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['driver.a9Fallback'].text}</span>
+        <div className="lab-driver-grid">
+          <DriverCard name="عمر الزعبي" initial="ع" rating={{ value: '4.8', count: 23 }} onPress={() => {}} />
+        </div>
+      </div>
+      {favs.length ? <div className="lab-row lab-row--full"><span className="lab-label">{favs.join('، ')}</span></div> : null}
     </div>
   );
 }
@@ -457,6 +511,7 @@ export const deliverySections: DomainSection[] = [
   { id: 'job-track', name: t('lab.h.jobTrack'), content: <JobTrackGarden /> },
   { id: 'issue-proposal-card', name: t('lab.h.issueProposalCard'), content: <IssueProposalCardGarden /> },
   { id: 'contact-bar', name: t('lab.h.contactBar'), content: <ContactBarGarden /> },
+  { id: 'driver-card', name: ar['driver.a9Title'].text, content: <DriverCardGarden /> },
   { id: 'route-line', name: ar['route.a8Title'].text, content: <RouteLineGarden /> },
   { id: 'rating-stars', name: ar['rating.a7Title'].text, content: <RatingStarsGarden /> },
   { id: 'evidence-slot', name: t('lab.h.evidenceSlot'), content: <EvidenceSlotGarden /> },

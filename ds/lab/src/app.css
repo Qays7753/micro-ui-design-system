@@ -889,3 +889,13 @@ button.lab-pending:disabled {
     flex-basis: auto;
   }
 }
+
+
+/* أ9 (2.1.1 item 6): the lab's two-column driver garden at 360/320
+   (tile-gap 12). */
+.lab-driver-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-layout-tile-gap, 12px);
+  width: 100%;
+}
