@@ -196,3 +196,14 @@ describe('HeroSurface (BRIEF 1.5, 23.8 + 1.7 ت2)', () => {
     expect(hiddenRender.container.querySelector('.mds-visually-hidden')).toBeNull();
   });
 });
+
+describe('HeroSurface source link touch region (DIAGNOSIS-PHONE #26 — أ17)', () => {
+  it('the drawn line stays caption-strong while the hit region rides the ::before to touch-min', () => {
+    const css = readFileSync(join(__dirname, 'HeroSurface.css'), 'utf8');
+    expect(css).toContain('line-height: var(--mds-type-caption-strong-line)');
+    expect(css).toContain('.mds-hero-source::before');
+    expect(css).toContain('inset-block: calc((var(--mds-type-caption-strong-line) - var(--mds-size-touch-min)) / 2)');
+    const rule = css.slice(css.indexOf('.mds-hero-source::before'));
+    expect(rule.slice(0, 320)).not.toMatch(/background-color[^;]*;/);
+  });
+});

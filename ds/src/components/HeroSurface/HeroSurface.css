@@ -209,6 +209,21 @@
   background-color: var(--mds-color-on-anchor);
 }
 
+/* أ17 (DIAGNOSIS-PHONE #26 — the owner's ruling: judge by the ACTUAL
+   touch region): the link's own box is its 13/20/600 line box, and the
+   measured region reached only 38 vertically — under size.touch-min.
+   The DRAWN line stays 20; an out-of-flow hit box (::before — the
+   underline already owns ::after) grows the touch region to
+   size.touch-min vertically, symmetric around the line. Horizontal it
+   stays flush with the link's own width (the hero line's own flow keeps
+   the neighbors). */
+.mds-hero-source::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--mds-type-caption-strong-line) - var(--mds-size-touch-min)) / 2);
+}
+
 /* Press (23.2): the link text dims to on-anchor-secondary — visible in
    color, not just the underline. */
 .mds-hero-source:active,
