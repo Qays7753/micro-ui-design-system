@@ -240,7 +240,7 @@ function CustomRow({ armed, onArm }: { armed: boolean; onArm: () => void }) {
     .filter(Boolean)
     .join(' ');
   return (
-    <button type="button" className={classes} aria-pressed={armed} {...pressProps}>
+    <button type="button" className={classes} aria-pressed={armed} data-ds-check="period-switcher" {...pressProps}>
       <span className="mds-period-custom-text mds-type-body-strong">{t('period.custom')}</span>
     </button>
   );

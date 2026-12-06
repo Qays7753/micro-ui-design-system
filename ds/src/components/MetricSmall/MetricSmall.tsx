@@ -12,9 +12,9 @@ import { Metric } from '../Metric/index';
 import './MetricSmall.css';
 
 export function MetricSmall({ size: _size, ...props }: MetricSmallProps) {
-  /* The root marker rides Metric's root through its rest-forwarding — the
-     wrapper's own name wins over Metric's default (the gates can target a
-     metric-small root directly). */
+  /* أ15: the root marker rides Metric's root through its rest-forwarding —
+     the wrapper's own name wins over Metric's default (the gates can
+     target a metric-small root directly). */
   return (
     <Metric
       data-ds-check="metric-small"

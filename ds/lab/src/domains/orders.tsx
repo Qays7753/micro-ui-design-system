@@ -58,6 +58,11 @@ function OrderCardGarden() {
         <OrderCard label="…" value={1} state="loading" />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['order.deliver'].text}: <bdi dir="ltr">{deliveries}</bdi></span></div>
+      <div className="lab-row lab-row--full"><span className="lab-label">#20 «يحتاجك» بلا نص وقت: شارة بلا ساعة</span>
+        {/* ر-16 «لا يُرسم الفراغ»: الأيقونة تتبع نص الوقت — بطاقة بشارة
+            وحيدة (بيانات غير مكتملة) لا ترسم أيقونة الساعة (بند 20). */}
+        <OrderCard label="سلمى الحوراني" caption="فستان سهرة × 2" value={45} tone="done" />
+      </div>
     </div>
   );
 }

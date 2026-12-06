@@ -21,6 +21,31 @@
         "child": ".seg-label",
         "of": "parent"
       }
+    },
+    {
+      "id": "exempt-button",
+      "width": {
+        "token": "size.touch-min"
+      },
+      "height": {
+        "token": "size.touch-min"
+      }
+    },
+    {
+      "id": "plain-button",
+      "width": {
+        "token": "size.touch-min"
+      },
+      "height": {
+        "token": "size.touch-min"
+      }
+    },
+    {
+      "id": "group-seg",
+      "center": {
+        "child": ".seg-label",
+        "of": "parent"
+      }
     }
   ]
 }

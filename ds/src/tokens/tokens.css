@@ -285,6 +285,8 @@
   --mds-size-search: 52px;
   --mds-size-chip: 40px;
   --mds-size-chip-max-width: 200px;
+  --mds-size-choice-cell: 72px;
+  --mds-size-choice-grid-2col-max: 279px;
   --mds-size-segmented: 48px;
   --mds-size-segment-min-width: 72px;
   --mds-size-context-bar: 56px;
@@ -350,6 +352,7 @@
   --mds-size-surface-min-width: 320px;
   --mds-size-profile-photo-max: 320px;
   --mds-size-driver-photo-tile: 160px;
+  --mds-size-photo-tile: 96px;
   --mds-size-row-min-width: 288px;
   --mds-size-row-trailing-max-ratio: 0.5px;
   --mds-size-tile-min-width: 158px;
@@ -359,8 +362,6 @@
   --mds-size-tab-item-max-width: 120px;
   --mds-size-entity-badge: 18px;
   --mds-size-entity-badge-overlap: 4px;
-  --mds-size-choice-cell: 72px;
-  --mds-size-choice-grid-2col-max: 279px;
   --mds-size-line-item-stepper: 160px;
   --mds-size-review-card-1col-max: 239px;
   --mds-size-rating-star: 32px;
@@ -390,6 +391,10 @@
   --mds-size-swipe-action: 96px;
   --mds-size-statement-row: 40px;
   --mds-size-google-button-max: 400px;
+  --mds-size-reputation-line: 20px;
+  --mds-size-skeleton-badge: 24px;
+  --mds-size-dot-attention-inset: 6px;
+  --mds-size-route-column: 20px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-press-in-ms: 80ms;

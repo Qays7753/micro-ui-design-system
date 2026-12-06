@@ -94,6 +94,7 @@ function Segment({
 
   return (
     <button
+      data-ds-check="segmented-control"
       type="button"
       className={classes}
       aria-pressed={selected === true}

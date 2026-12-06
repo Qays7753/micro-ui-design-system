@@ -46,7 +46,7 @@ export function Radio({
         {items.map((item) => {
           const selected = item.value === value;
           return (
-            <div key={item.value} className="mds-radio-item">
+            <div key={item.value} className="mds-radio-item" data-ds-check="radio">
               <label className="mds-control-row mds-radio-row">
                 <input
                   type="radio"

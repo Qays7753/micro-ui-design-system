@@ -66,6 +66,7 @@ function KeyButton({ value, label, style, disabled, onPress }: KeyButtonProps) {
     .join(' ');
   return (
     <button
+      data-ds-check="amount-keypad"
       type="button"
       className={box}
       style={style}

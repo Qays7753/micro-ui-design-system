@@ -62,6 +62,11 @@
 .mds-order-row-caption {
   color: var(--mds-color-text-secondary);
   min-inline-size: 0;
+  /* 2.2.12: the caption is ONE line, ellipsized (its parts never wrap to
+     a second line — m24's same-type rows keep one text line). */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .mds-order-row-caption-part {
@@ -123,4 +128,21 @@
   flex: none;
   display: inline-flex;
   max-inline-size: var(--mds-size-row-action-max);
+}
+
+/* ---- DELIVERY 3.1 §2.3.6 (2.2.12): route line + attention dot ---- */
+
+/* The «مطلوب منك» dot (2.2.12): role.dot-attention color,
+   size.dot-attention 8, its center 6px from the row's start edge —
+   inside the row's own start padding so the names stay on one line
+   with and without it (ق3). */
+.mds-order-row-attention {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--mds-size-dot-attention-inset); /* 2.2.12: the dot's center 6 from the row's start edge */
+  transform: translateY(-50%);
+  width: var(--mds-size-dot-attention);
+  height: var(--mds-size-dot-attention);
+  border-radius: 50%;
+  background-color: var(--mds-role-dot-attention);
 }

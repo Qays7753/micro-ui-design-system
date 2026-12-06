@@ -301,6 +301,8 @@ export declare const tokens: {
         readonly search: 52;
         readonly chip: 40;
         readonly "chip-max-width": 200;
+        readonly "choice-cell": 72;
+        readonly "choice-grid-2col-max": 279;
         readonly segmented: 48;
         readonly "segment-min-width": 72;
         readonly "context-bar": 56;
@@ -356,6 +358,7 @@ export declare const tokens: {
         readonly "surface-min-width": 320;
         readonly "profile-photo-max": 320;
         readonly "driver-photo-tile": 160;
+        readonly "photo-tile": 96;
         readonly "row-min-width": 288;
         readonly "row-trailing-max-ratio": 0.5;
         readonly "tile-min-width": 158;
@@ -365,8 +368,6 @@ export declare const tokens: {
         readonly "tab-item-max-width": 120;
         readonly "entity-badge": 18;
         readonly "entity-badge-overlap": 4;
-        readonly "choice-cell": 72;
-        readonly "choice-grid-2col-max": 279;
         readonly "line-item-stepper": 160;
         readonly "review-card-1col-max": 239;
         readonly "rating-star": 32;
@@ -397,6 +398,10 @@ export declare const tokens: {
         readonly "swipe-action": 96;
         readonly "statement-row": 40;
         readonly "google-button-max": 400;
+        readonly "reputation-line": 20;
+        readonly "skeleton-badge": 24;
+        readonly "dot-attention-inset": 6;
+        readonly "route-column": 20;
     };
     readonly motion: {
         readonly "press-in": {

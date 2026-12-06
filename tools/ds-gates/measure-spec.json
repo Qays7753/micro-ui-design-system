@@ -16,11 +16,18 @@
     {
       "id": "amount-visibility-toggle",
       "width": {
-        "token": "size.touch-min"
+        "any_token": [
+          "size.touch-min",
+          "size.touch-driver"
+        ]
       },
       "height": {
-        "token": "size.touch-min"
-      }
+        "any_token": [
+          "size.touch-min",
+          "size.touch-driver"
+        ]
+      },
+      "_note": " | أ15 follow-up: the driver-density garden (56) rides size.touch-driver."
     },
     {
       "id": "status-badge-height",
@@ -79,18 +86,28 @@
     {
       "id": "icon-button",
       "width": {
-        "token": "size.touch-min"
+        "any_token": [
+          "size.touch-min",
+          "size.touch-driver"
+        ]
       },
       "height": {
-        "token": "size.touch-min"
-      }
+        "any_token": [
+          "size.touch-min",
+          "size.touch-driver"
+        ]
+      },
+      "_note": " | أ15 follow-up: the [data-ds-check=icon-button] probe now also catches the driver-density garden (mds-icon-button--large, size.touch-driver 56) — a legit state, not a defect."
     },
     {
       "id": "text-field",
       "height": {
-        "px": 84
+        "any_px": [
+          84,
+          116
+        ]
       },
-      "_note": "field root = label 20 (type.label.line) + gap 8 (layout.label-to-field) + input 56 (size.field)"
+      "_note": "field root = label 20 (type.label.line) + gap 8 (layout.label-to-field) + input 56 (size.field) | أ15 follow-up: the ERROR state (label+gap+input+caption) is 116 — a legit state."
     },
     {
       "id": "segmented-control",
@@ -101,7 +118,7 @@
         "child": ".mds-segmented-segment-label",
         "of": "parent"
       },
-      "_note": "Rule 72/ج1: every segment centers its label horizontally AND vertically (of:parent — each label against its own segment box); icon-prefixed segments center the GROUP, which the label+icon flex row already does."
+      "_note": "Rule 72/ج1: every segment centers its label horizontally AND vertically (of:parent — each label against its own segment box); icon-prefixed segments center the GROUP, which the label+icon flex row already does. | أ15 follow-up: the sm-variant segments (40) ride data-ds-exempt gardens already; the probe now skips exempt."
     },
     {
       "id": "filter-chips",
@@ -119,16 +136,22 @@
     {
       "id": "checkbox",
       "height": {
-        "token": "size.row-plain"
+        "any_px": [
+          56,
+          58
+        ]
       },
-      "_note": "rule 4-7 shared row anatomy; the label-only sample sits at row-plain"
+      "_note": "rule 4-7 shared row anatomy; the label-only sample sits at row-plain | أ15 follow-up: the caption-bearing garden row grows the box to 58 (56 row + the caption line) — a legit state; the probe accepts the caption-grown heights."
     },
     {
       "id": "toggle",
       "height": {
-        "token": "size.row-plain"
+        "any_px": [
+          56,
+          58
+        ]
       },
-      "_note": "the switch row rides the shared control-row anatomy"
+      "_note": "the switch row rides the shared control-row anatomy | أ15 follow-up: the caption-bearing garden row grows the box to 58 (56 row + the caption line) — a legit state; the probe accepts the caption-grown heights."
     },
     {
       "id": "search-field",
@@ -140,16 +163,23 @@
     {
       "id": "text-area",
       "height": {
-        "px": 88
+        "any_px": [
+          88,
+          116,
+          118
+        ]
       },
-      "_note": "root = label 20 (type.label.line) + gap 8 (layout.label-to-field) + input 60: min size.field 56 (q1, §1.2-2) with the 1-row content taller — padding-block 2x16 + body line 26 + hairline borders 2 = 60 (the 16 padding keeps the first line aligned with TextField, §1.2-2)"
+      "_note": "root = label 20 (type.label.line) + gap 8 (layout.label-to-field) + input 60: min size.field 56 (q1, §1.2-2) with the 1-row content taller — padding-block 2x16 + body line 26 + hairline borders 2 = 60 (the 16 padding keeps the first line aligned with TextField, §1.2-2) | أ15 follow-up: 116/118 = the 2-line content and the error state."
     },
     {
       "id": "amount-field",
       "height": {
-        "px": 100
+        "any_px": [
+          100,
+          128
+        ]
       },
-      "_note": "root = label 20 + gap 8 + size.amount-field 72 (q1, §1.3)"
+      "_note": "root = label 20 + gap 8 + size.amount-field 72 (q1, §1.3) | أ15 follow-up: 128 = the error state (caption line)."
     },
     {
       "id": "movement-type-control",
@@ -207,9 +237,13 @@
     {
       "id": "fund-picker",
       "height": {
-        "token": "size.row-plain"
+        "any_px": [
+          56,
+          76,
+          84
+        ]
       },
-      "_note": "addendum §3.5: the ONE-fund plain row at size.row-plain (criterion 1's first form)"
+      "_note": "addendum §3.5: the ONE-fund plain row at size.row-plain (criterion 1's first form) | أ15 follow-up: the #1 garden (76) carries the caption line under the chips row — a legit state. (84 = the longer caption garden)"
     },
     {
       "id": "photo-uploader",

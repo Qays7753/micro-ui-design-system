@@ -10,6 +10,13 @@
  */
 import { useState } from 'react';
 import {
+  DriverCard,
+  NextActionCard,
+  PageHeader, FilterChips, ObjectRow, AgendaList, KeyValueList, EntityMark, OrderRow, StatusBadge,
+  SuggestionWell,
+  Money,
+  RatingStars,
+  RouteLine,
   AmountField, AskButton, Button, ContactBar, ContextBar, DeliveryRequestCard, DriverApprovalStatus,
   DriverJobCard, EvidenceSlot, IssueProposalCard, JobTrack, LocationSlot, NotificationsButton,
   ProjectSwitcher, QuoteCard, Section, SegmentedControl, StatusTrack,
@@ -139,6 +146,237 @@ function ContactBarGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['visitor.locked'].text}</span>
         <ContactBar value={PHONE} label="زائر" locked market />
       </div>
+      {/* أ5 (DELIVERY 3.1 §2.3.1): the new options, every state. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5Number'].text}</span>
+        <ContactBar value={PHONE} label="عمر الزعبي" showNumber />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5NumberDriver'].text}</span>
+        <ContactBar value={PHONE} label="ورشة الياسمين" showNumber density="large" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5Message'].text}</span>
+        <ContactBar value={PHONE} label="عمر الزعبي" message="مرحباً عمر، سؤال عن طلب اليوم" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5WaLabel'].text}</span>
+        <ContactBar value={PHONE} label="عمر الزعبي" whatsAppLabel={ar['contact.a5WaLabelValue'].text} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5CallOnly'].text}</span>
+        <ContactBar value={PHONE} label="عمر الزعبي" channels="call" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5NoCall'].text}</span>
+        <ContactBar value={PHONE} label="عمر الزعبي" canCall={false} showNumber />
+      </div>
+    </div>
+  );
+}
+
+function NextActionCardGarden() {
+  const [fired, setFired] = useState<string[]>([]);
+  const fire = (n: string) => setFired((f) => [...f, n]);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10Confirm'].text}</span>
+        <NextActionCard
+          status={{ label: 'مؤكد', tone: 'waiting' }}
+          sentence="ركّب الحجز للتوصيل غداً"
+          explanation="يبدأ الرد خلال ساعتين من إرسال الطلب."
+          primary={{ label: 'أكّد الجلب', onPress: () => fire('أكّد') }}
+          secondary={{ label: 'أرسل لسائق آخر', variant: 'text', onPress: () => fire('آخر') }}
+          deadline="ينتهي الرد بعد ساعتين"
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10Suggest'].text}</span>
+        <NextActionCard
+          status={{ label: 'اقتراح', tone: 'info' }}
+          sentence="اقترح السائق تغيير السعر."
+          explanation="يرد المالك خلال المهلة."
+        >
+          <SuggestionWell
+            section={{
+              sentence: 'قارن الجدول المرفق.',
+              rows: [
+                { label: 'الحالي', value: <Money value={4} /> },
+                { label: 'المقترح', value: <Money value={5} /> },
+              ],
+              approve: { label: 'وافق', variant: 'secondary', onPress: () => fire('وافق') },
+            }}
+          />
+        </NextActionCard>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10Own'].text}</span>
+        <NextActionCard
+          status={{ label: 'اقتراحك', tone: 'info' }}
+          sentence="اقتراحك بانتظار رد المالك."
+          explanation="الفرق يظهر في الجدول المرفق."
+        >
+          <SuggestionWell
+            section={{
+              sentence: 'قارن الجدول المرفق.',
+              rows: [
+                { label: 'الحالي', value: <Money value={4} /> },
+                { label: 'المقترح', value: <Money value={5} /> },
+              ],
+            }}
+          />
+        </NextActionCard>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10Saving'].text}</span>
+        <NextActionCard
+          status={{ label: 'مؤكد', tone: 'waiting' }}
+          sentence="ركّب الحجز للتوصيل غداً"
+          primary={{ label: 'أكّد الجلب', onPress: () => fire('حفظ') }}
+          saving
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10Skeleton'].text}</span>
+        <NextActionCard status={{ label: 'مؤكد', tone: 'waiting' }} sentence="…" loading />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10NoAsk'].text}</span>
+        <NextActionCard
+          status={{ label: 'بانتظار', tone: 'waiting' }}
+          sentence="لا مطلوب من هذا الطرف الآن."
+          explanation="البطاقة تتحدث عند تحدّث الحجز."
+        />
+      </div>
+      {fired.length ? <div className="lab-row lab-row--full"><span className="lab-label">{fired.join('، ')}</span></div> : null}
+    </div>
+  );
+}
+
+function DriverCardGarden() {
+  const [favs, setFavs] = useState<string[]>([]);
+  const toggle = (n: string) => setFavs((f) => (f.includes(n) ? f.filter((x) => x !== n) : [...f, n]));
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['driver.a9Normal'].text}</span>
+        <div className="lab-driver-grid">
+          <DriverCard
+            name="عمر الزعبي"
+            rating={{ value: '4.8', count: 23 }}
+            meta="بكب · ماركا · 200 طلب"
+            favorite={favs.includes('عمر')}
+            onFavorite={() => toggle('عمر')}
+            onPress={() => {}}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['driver.a9New'].text}</span>
+        <div className="lab-driver-grid">
+          <DriverCard
+            name="خالد سعيد"
+            rating={{ isNew: true }}
+            meta="فان · عمّان · 12 طلباً"
+            favorite={favs.includes('خالد')}
+            onFavorite={() => toggle('خالد')}
+            onPress={() => {}}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['driver.a9Self'].text}</span>
+        <div className="lab-driver-grid">
+          <DriverCard name="أنت" rating={{ value: '4.9', count: 40 }} meta="بكب · عمّان" isSelf onPress={() => {}} />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['driver.a9Route'].text}</span>
+        <div className="lab-driver-grid">
+          <DriverCard
+            name="سامي حماد"
+            rating={{ value: '4.7', count: 31 }}
+            meta="بكب · ماركا"
+            routeHint={{ day: 'الثلاثاء', time: '10:00 ص' }}
+            favorite={favs.includes('سامي')}
+            onFavorite={() => toggle('سامي')}
+            onPress={() => {}}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['driver.a9Preview'].text}</span>
+        <div className="lab-driver-grid">
+          <DriverCard name="معاينة" rating={{ value: '4.8', count: 8 }} preview />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['driver.a9Fallback'].text}</span>
+        <div className="lab-driver-grid">
+          <DriverCard
+            name="عمر الزعبي"
+            initial="ع"
+            rating={{ value: '4.8', count: 23 }}
+            favorite={favs.includes('عمر-أولي')}
+            onFavorite={() => toggle('عمر-أولي')}
+            onPress={() => {}}
+          />
+        </div>
+      </div>
+      {favs.length ? <div className="lab-row lab-row--full"><span className="lab-label">{favs.join('، ')}</span></div> : null}
+    </div>
+  );
+}
+
+function RouteLineGarden() {
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['route.a8Before'].text}</span>
+        <RouteLine
+          from={{ title: 'عمّان، ماركا', address: 'شارع المدارس 4', contactLabel: 'اسأل عن: ماركا' }}
+          to={{ title: 'الزرقاء، الرصيفة', address: 'بناية 12' }}
+          progress="before"
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['route.a8Carrying'].text}</span>
+        <RouteLine
+          from={{ title: 'عمّان، ماركا', address: 'شارع المدارس 4' }}
+          to={{ title: 'الزرقاء، الرصيفة', address: 'بناية 12' }}
+          progress="carrying"
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['route.a8Problem'].text}</span>
+        <RouteLine
+          from={{ title: 'عمّان، ماركا' }}
+          to={{ title: 'الزرقاء، الرصيفة' }}
+          progress="carrying"
+          tone="problem"
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['route.a8Delivered'].text}</span>
+        <RouteLine from={{ title: 'عمّان، ماركا' }} to={{ title: 'الزرقاء، الرصيفة' }} progress="delivered" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['route.a8Compact'].text}</span>
+        <RouteLine variant="compact" from="ماركا" to="الرصيفة" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['route.a8Provinces'].text}</span>
+        <RouteLine variant="provinces" from="عمّان" to="الزرقاء، المفرق" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['route.a8FullDay'].text}</span>
+        <RouteLine variant="fullDay" from="عمّان" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['route.a8MapsQuery'].text}</span>
+        <RouteLine
+          from={{ title: 'عمّان، ماركا', address: 'شارع المدارس 4', mapQuery: 'عمّان، ماركا، شارع المدارس' }}
+          to={{ title: 'الرصيفة', mapLocation: { lat: 31.95, lng: 35.9 } }}
+          driver
+          progress="carrying"
+        />
+      </div>
+    </div>
+  );
+}
+
+function RatingStarsGarden() {
+  const [val, setVal] = useState(0);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['rating.a7Input'].text}</span>
+        <RatingStars mode="input" value={val} onChange={(v) => setVal(v)} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['rating.a7Input2'].text}</span>
+        <RatingStars mode="input" value={4} onChange={() => {}} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['rating.a7Display'].text}</span>
+        <RatingStars mode="display" value={4} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['rating.a7DisplayZero'].text}</span>
+        <RatingStars mode="display" value={0} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{val ? `${val}` : '—'}</span></div>
     </div>
   );
 }
@@ -291,72 +529,200 @@ function DriverApprovalStatusGarden() {
 }
 
 function DeliveryCompose() {
-  // Frozen: the states gate presses every control — a real view swap would
-  // unmount half the specimens mid-scan. Both wings render stacked; the
-  // segmented control stays interactive-looking but inert here.
-  const [view] = useState<'requests' | 'driver'>('requests');
+  // أ11 (PLAN-DELIVERY): the delivery lab page built FROM COMPONENTS ALONE —
+  // the three screens (O-01 directory, O-09 my bookings, O-10 booking detail)
+  // with every state. The states gate presses every control — a REAL view
+  // swap would remount the whole compose screen mid-scan and the other
+  // views' buttons vanish under the probe. So ALL THREE screens render
+  // stacked (the frozen-compose lesson every compose page here follows);
+  // the segmented control stays interactive-looking but inert, and the
+  // three view blocks each carry their screen's heading so the catalog
+  // reads top-to-bottom as the three screens.
+  const [view] = useState<'drivers' | 'bookings' | 'detail'>('drivers');
+  const [favs, setFavs] = useState<string[]>([]);
+  const [fires, setFires] = useState<string[]>([]);
+  const fire = (n: string) => setFires((f) => [...f, n]);
+  const toggleFav = (n: string) => setFavs((f) => (f.includes(n) ? f.filter((x) => x !== n) : [...f, n]));
+
   return (
     <div className="lab-compose-screen" data-ds-check="delivery-compose">
+      {/* O-01's context row + header + segmented (the entry screen). */}
       <ContextBar
         label={t('sr.switchProject')}
-        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => {}} />}
+        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption="متصل" onPress={() => {}} />}
         trailing={<><NotificationsButton value={3} onPress={() => {}} /><AskButton onPress={() => {}} /></>}
       />
-      <PageHeaderShim label={t('nav.delivery')} />
+      <PageHeader label={t('nav.delivery')} />
       <SegmentedControl
         label={t('nav.delivery')}
-        leading={[{ value: 'requests', label: ar['delivery.requests'].text }, { value: 'driver', label: ar['delivery.driverView'].text }]}
+        leading={[
+          { value: 'drivers', label: ar['delivery.drivers'].text },
+          { value: 'bookings', label: ar['delivery.myBookings'].text },
+          { value: 'detail', label: ar['delivery.bookingDetail'].text },
+        ]}
         value={view}
         onChange={() => {}}
       />
-      {view === 'requests' && (
+
+      {(true || view === 'drivers') && (
         <>
-          <Section label={t('title.needsYou')} caption={1}>
-            <DeliveryRequestCard
-              label="مرج الحمام"
-              caption="من طبربور · كرتونتا حلويات"
-              time="اليوم 4:00 م"
-              tone="waiting"
-              action={<Button variant="secondary" size="sm">{ar['delivery.reviewQuotes'].text}</Button>}
+          {/* O-01 item 4: the filter row (favorites chip is a toggle). */}
+          <FilterChips
+            label={t('nav.delivery')}
+            leading={[
+              { value: 'from', label: ar['delivery.fFrom'].text },
+              { value: 'to', label: ar['delivery.fTo'].text },
+              { value: 'today', label: ar['delivery.fToday'].text },
+              { value: 'car', label: ar['delivery.fCar'].text },
+              { value: 'favs', label: ar['delivery.fFavorites'].text },
+            ]}
+            value={favs.includes('favs') ? ['favs'] : []}
+            onChange={(vals) => { if (vals.includes('favs')) toggleFav('favs'); }}
+          />
+          {/* item 5: the result line. */}
+          <span className="lab-caption mds-type-caption">{ar['delivery.resultCount'].text}</span>
+          {/* item 6: the two-column directory grid (2.1.1 item 6). */}
+          <div className="lab-driver-grid">
+            <DriverCard
+              name="عمر الزعبي"
+              rating={{ value: '4.8', count: 23 }}
+              meta="بكب · ماركا · 200 طلب"
+              favorite={favs.includes('عمر')}
+              onFavorite={() => toggleFav('عمر')}
+              onPress={() => fire('O-10')}
             />
-          </Section>
-          <Section label={ar['orders.active'].text} caption={1}>
-            <DeliveryRequestCard label="الزرقاء، حي معصوم" caption="من طبربور · فستان خطوبة" time="غداً 10:00 ص" driver="عمر الزعبي" tone="done" />
-          </Section>
-          <Section label={ar['quote.accept'].text}>
-            <QuoteCard
-              label="عمر الزعبي"
-              caption="أصل خلال 20 دقيقة"
-              value={3}
-              accept={<Button variant="secondary" size="sm">{ar['quote.accept'].text}</Button>}
-              reject={<Button variant="text" size="sm">{ar['quote.reject'].text}</Button>}
+            <DriverCard
+              name="خالد سعيد"
+              rating={{ isNew: true }}
+              meta="فان · عمّان · 12 طلباً"
+              favorite={favs.includes('خالد')}
+              onFavorite={() => toggleFav('خالد')}
+              onPress={() => {}}
             />
-          </Section>
-          {/* Disclosure «السجل»: مكوّن مرحلة 2 غير مرفوع بعد — يُكمَّل بعد الدمج */}
+            <DriverCard
+              name="سامي حماد"
+              rating={{ value: '4.7', count: 31 }}
+              meta="بكب · ماركا"
+              routeHint={{ day: 'الثلاثاء', time: '10:00 ص' }}
+              favorite={favs.includes('سامي')}
+              onFavorite={() => toggleFav('سامي')}
+              onPress={() => {}}
+            />
+            <DriverCard name="أنت" rating={{ value: '4.9', count: 40 }} meta="بكب · عمّان" isSelf onPress={() => {}} />
+            <DriverCard name="معاينة" rating={{ value: '4.8', count: 8 }} preview />
+            <DriverCard
+              name="عمر الزعبي"
+              initial="ع"
+              rating={{ value: '4.8', count: 23 }}
+              favorite={favs.includes('عمر-أولي')}
+              onFavorite={() => toggleFav('عمر-أولي')}
+              onPress={() => {}}
+            />
+          </div>
         </>
       )}
-      <Section label={ar['delivery.driverView'].text}>
-        <DriverApprovalStatus tone="waiting" />
-        <DriverJobCard
-          label="الزرقاء، حي معصوم"
-          origin="طبربور"
-          destination="الزرقاء، حي معصوم"
-          owner="ورشة الياسمين للخياطة"
-          phone={PHONE}
-          items={STAGES}
-          value={1}
-          stage="active"
-          action={<Button variant="primary">{ar['job.slideDelivered'].text}</Button>}
-        />
-      </Section>
+
+      {(true || view === 'bookings') && (
+        <>
+          {/* O-09 item 2: «بانتظار قرارك» — ObjectRow decision rows. */}
+          <Section label={t('title.needsYou')} caption={2}>
+            <ObjectRow
+              label="عمر الزعبي يطلب 5 د"
+              caption="بدل 4 د · الحجز 20931"
+              leading={<StatusBadge tone="waiting" label={ar['delivery.priceChange'].text} />}
+              trailing={<Button variant="secondary" size="sm" onPress={() => fire('وافق')}>{ar['delivery.approve'].text}</Button>}
+              onPress={() => fire('O-10')}
+            />
+            <ObjectRow
+              label="سلّم عمر الزعبي الغرض إلى رنا"
+              caption="الحجز 20931"
+              leading={<StatusBadge tone="done" label={ar['delivery.arrived'].text} />}
+              trailing={<Button variant="secondary" size="sm" onPress={() => fire('كل شيء سليم')}>{ar['delivery.allFine'].text}</Button>}
+              onPress={() => {}}
+            />
+          </Section>
+          {/* item 4: «القادمة» — AgendaList days with BookingRow (OrderRow route). */}
+          <Section label={ar['delivery.upcoming'].text}>
+            <AgendaList
+              headerFormat="numeric"
+              items={[
+                {
+                  label: 'اليوم · 06/12/2026',
+                  rows: [
+                    { label: 'عمر الزعبي', caption: 'ماركا ← الرصيفة', time: '11:30 ص', tone: 'waiting' as const, badge: <StatusBadge tone="waiting" label={ar['delivery.stConfirmed'].text} /> },
+                  ],
+                },
+                {
+                  label: 'غداً · 07/12/2026',
+                  rows: [
+                    { label: 'سامي حماد', caption: 'عمّان ← الزرقاء', time: '10:00 ص', tone: 'neutral' as const, badge: <StatusBadge tone="info" label={ar['delivery.stAwaiting'].text} /> },
+                  ],
+                },
+              ]}
+            />
+            {/* the BookingRow itself (2.2.12): OrderRow + route + attention. */}
+            <OrderRow
+              label="عمر الزعبي"
+              caption={['الجلب 11:30 ص', { label: '', money: 25 }, '20931']}
+              route={{ from: 'ماركا', to: 'الرصيفة' }}
+              attention
+              status={{ label: 'مؤكد', tone: 'waiting' }}
+              action={{ label: 'استلمت', onPress: () => fire('استلمت') }}
+            />
+            <OrderRow
+              label="سامي حماد"
+              caption={['الجلب غداً 10:00 ص']}
+              route={{ from: 'عمّان', to: 'الزرقاء، المفرق' }}
+            />
+          </Section>
+        </>
+      )}
+
+      {(true || view === 'detail') && (
+        <>
+          {/* O-10 item 3: the next action per the state table. */}
+          <NextActionCard
+            status={{ label: 'مؤكد', tone: 'waiting' }}
+            sentence="ركّب الحجز للتوصيل غداً"
+            explanation="الجلب 11:30 ص من ماركا."
+            primary={{ label: 'أكّد الجلب', onPress: () => fire('أكّد') }}
+            secondary={{ label: 'أرسل لسائق آخر', variant: 'text', onPress: () => fire('O-01') }}
+            deadline={ar['delivery.deadlineLine'].text}
+          />
+          {/* item 4: the driver section — EntityMark row + ContactBar showNumber. */}
+          <Section label={t('lab.h.driverApprovalStatus')}>
+            <ObjectRow
+              label="عمر الزعبي"
+              caption="السائق 1042"
+              leading={<EntityMark value="ع" />}
+              trailing={<ContactBar value={PHONE} label="عمر الزعبي" showNumber message={ar['delivery.waMessage'].text} />}
+            />
+            {/* the driver's plate block (post-confirm states). */}
+            <span className="mds-type-body-strong">{ar['delivery.plateLabel'].text}</span>
+            <span className="mds-type-caption">{ar['delivery.plateHint'].text}</span>
+          </Section>
+          {/* item 5: the order type badge + RouteLine full with the progress paint. */}
+          <StatusBadge tone="neutral" label={ar['delivery.orderType'].text} />
+          <RouteLine
+            from={{ title: 'عمّان، ماركا', address: 'شارع المدارس 4', contactLabel: 'اسأل عن: ماركا' }}
+            to={{ title: 'الرصيفة', address: 'بناية 12', contactLabel: 'المستلم: رنا' }}
+            progress="carrying"
+            driver
+          />
+          {/* item 6: the dates block (2.2.1) — the compact pair. */}
+          <KeyValueList
+            items={[
+              { label: ar['delivery.pickupAt'].text, value: 'اليوم 11:30 ص' },
+              { label: ar['delivery.arriveBy'].text, value: 'قبل 1:00 م' },
+              { label: ar['delivery.loadLabel'].text, value: 'كرتونتا حلويات' },
+            ]}
+          />
+        </>
+      )}
+
+      {fires.length ? <div className="lab-row lab-row--full"><span className="lab-label">{fires.join('، ')}</span></div> : null}
     </div>
   );
-}
-
-/** PageHeader is batch-1; a light section title keeps the compose page
- *  self-contained until the merge brings the real one. */
-function PageHeaderShim({ label }: { label: string }) {
-  return <h2 className="mds-type-title-section" style={{ margin: 0 }}>{label}</h2>;
 }
 
 export const deliverySections: DomainSection[] = [
@@ -366,6 +732,10 @@ export const deliverySections: DomainSection[] = [
   { id: 'job-track', name: t('lab.h.jobTrack'), content: <JobTrackGarden /> },
   { id: 'issue-proposal-card', name: t('lab.h.issueProposalCard'), content: <IssueProposalCardGarden /> },
   { id: 'contact-bar', name: t('lab.h.contactBar'), content: <ContactBarGarden /> },
+  { id: 'next-action-card', name: ar['nextAction.a10Title'].text, content: <NextActionCardGarden /> },
+  { id: 'driver-card', name: ar['driver.a9Title'].text, content: <DriverCardGarden /> },
+  { id: 'route-line', name: ar['route.a8Title'].text, content: <RouteLineGarden /> },
+  { id: 'rating-stars', name: ar['rating.a7Title'].text, content: <RatingStarsGarden /> },
   { id: 'evidence-slot', name: t('lab.h.evidenceSlot'), content: <EvidenceSlotGarden /> },
   { id: 'location-slot', name: t('lab.h.locationSlot'), content: <LocationSlotGarden /> },
   { id: 'driver-job-card', name: t('lab.h.driverJobCard'), content: <DriverJobCardGarden /> },

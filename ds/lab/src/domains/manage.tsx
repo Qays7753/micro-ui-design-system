@@ -64,6 +64,38 @@ function OrderRowGarden() {
           <OrderRow label="سلمى" caption={['ملغى · طقم']} status={{ label: 'ملغى', tone: 'neutral' }} />
         </Surface>
       </div>
+      {/* أ6 (DELIVERY 3.1 §2.3.6 / 2.2.12): the booking-row states. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['order.a6Route'].text}</span>
+        <Surface>
+          <OrderRow
+            label="عمر الزعبي"
+            caption={['الجلب 11:30 ص', { label: '', money: 25 }, '20931']}
+            route={{ from: 'ماركا', to: 'الرصيفة' }}
+          />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['order.a6Attention'].text}</span>
+        <Surface>
+          <OrderRow
+            label="عمر الزعبي"
+            caption={['الجلب 11:30 ص']}
+            route={{ from: 'ماركا', to: 'الرصيفة' }}
+            attention
+          />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['order.a6Full'].text}</span>
+        <Surface>
+          <OrderRow
+            label="عمر الزعبي"
+            caption={['الجلب 11:30 ص', { label: '', money: 25 }, '20931']}
+            route={{ from: 'ماركا', to: 'الرصيفة' }}
+            attention
+            status={{ label: 'مؤكد', tone: 'waiting' }}
+            action={{ label: 'استلمت', onPress: () => setDone((d) => [...d, 'أ6']) }}
+          />
+        </Surface>
+      </div>
       {done.length ? <div className="lab-row lab-row--full"><span className="lab-label">{done.join('، ')}</span></div> : null}
     </div>
   );

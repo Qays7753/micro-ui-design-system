@@ -20,6 +20,7 @@ import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { usePress } from '../../lib/use-press';
 import { Money } from '../Money/index';
+import { RouteLine } from '../RouteLine/index';
 import { StatusBadge } from '../StatusBadge/index';
 import { Button } from '../Button/index';
 import type { OrderCaptionPart, OrderRowProps } from './OrderRow.types';
@@ -38,6 +39,8 @@ const rowClosers = new Set<() => void>();
 export function OrderRow({
   label,
   caption,
+  route,
+  attention = false,
   status,
   action,
   swipeAction,
@@ -108,7 +111,13 @@ export function OrderRow({
     setSwipe(0);
   };
 
-  const sr = [label, status?.label, caption.map(partToString).filter(Boolean).join(' · ')]
+  const sr = [
+    attention ? t('order.attentionSr') : '',
+    label,
+    status?.label,
+    route ? `${route.from} ${t('order.routeArrow')} ${route.to}` : '',
+    caption.map(partToString).filter(Boolean).join(' · '),
+  ]
     .filter(Boolean)
     .join(t('manage.arrowSr'));
   const shift = open ? SWIPE_W : swipe;
@@ -124,6 +133,9 @@ export function OrderRow({
       data-ds-check="order-row"
       {...rest}
     >
+      {attention ? (
+        <span className="mds-order-row-attention" aria-hidden="true" data-ds-exempt="" />
+      ) : null}
       <div
         className="mds-order-row-content"
         style={{ transform: `translateX(${shift}px)` }}
@@ -151,6 +163,9 @@ export function OrderRow({
               <StatusBadge tone={status.tone} label={status.label} icon={status.icon} />
             ) : null}
           </span>
+          {route ? (
+            <RouteLine variant="compact" from={route.from} to={route.to} />
+          ) : null}
           <span className="mds-order-row-caption mds-type-caption">
             {caption.map((part, i) => (
               <span key={i} className="mds-order-row-caption-part">
@@ -187,7 +202,12 @@ export function OrderRow({
           </span>
         ) : null}
       </div>
-      {swipeAction ? (
+      {/* ف-خ2 #31: the swipe panel mounts only once a real drag arms the
+          row (dragging.current flips true) or the row is open — it was
+          permanently in the DOM behind every closed row, so its «✕»
+          (16,400) and caption-strong label (13,600) counted as resident
+          text pairs on every tracker list with zero swipes. */}
+      {swipeAction && (open || swipe > 0) ? (
         <button
           type="button"
           className="mds-order-row-swipe"

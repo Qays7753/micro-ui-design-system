@@ -128,3 +128,40 @@ describe('OrderRow (MANAGE-SPECS 2.6)', () => {
     expect(sr.textContent).toContain('فستان سهرة');
   });
 });
+
+describe('OrderRow — DELIVERY 3.1 §2.3.6 (أ6)', () => {
+  it('route rides the real RouteLine compact between name and caption', () => {
+    const { container } = render(
+      <OrderRow label="عمر الزعبي" caption={['الجلب 11:30 ص']} route={{ from: 'ماركا', to: 'الرصيفة' }} />
+    );
+    const route = container.querySelector('[data-ds-check="route-line"]');
+    expect(route).not.toBeNull();
+    expect(route!.textContent).toContain('ماركا');
+    expect(route!.textContent).toContain('الرصيفة');
+    expect(container.textContent).toContain('←');
+  });
+
+  it('attention renders the dot and the screen reader reads it FIRST', () => {
+    const { container } = render(
+      <OrderRow label="عمر الزعبي" caption={['ا']} attention />
+    );
+    expect(container.querySelector('.mds-order-row-attention')).not.toBeNull();
+    const sr = container.querySelector('.mds-visually-hidden')!.textContent!;
+    expect(sr.indexOf('مطلوب منك')).toBeLessThan(sr.indexOf('عمر الزعبي'));
+  });
+
+  it('no route, no attention — the manage look is untouched (2.3 preamble)', () => {
+    const { container } = render(<OrderRow label="أ" caption={['ب']} />);
+    expect(container.querySelector('.mds-order-row-route')).toBeNull();
+    expect(container.querySelector('.mds-order-row-attention')).toBeNull();
+  });
+
+  it('route rides the screen reader between name and caption', () => {
+    const { container } = render(
+      <OrderRow label="عمر" caption={['ا']} route={{ from: 'ماركا', to: 'الرصيفة' }} />
+    );
+    const sr = container.querySelector('.mds-visually-hidden')!.textContent!;
+    expect(sr).toContain('من: ماركا');
+    expect(sr).toContain('إلى: الرصيفة');
+  });
+});

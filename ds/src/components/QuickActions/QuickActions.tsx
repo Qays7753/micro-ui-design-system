@@ -118,6 +118,7 @@ export function QuickActions({
   }
   return (
     <div
+      data-ds-check="quick-actions"
       ref={ref}
       id={id}
       style={style}

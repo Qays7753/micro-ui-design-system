@@ -3,7 +3,13 @@
 <style>
 button { width: 48px; height: 48px; background: #fff; border: 1px solid #999; }
 .pale { color: #cccccc; background-color: #ffffff; }
+[data-ds-check="disabled-button"], [data-ds-check="enabled-button"] { color: #cccccc; background-color: #ffffff; }
 </style></head><body>
 <button><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 4 L20 20"/></svg></button>
 <p data-ds-check="body-copy" class="pale">نص فاتح على خلفية فاتحة</p>
+
+<!-- أ15 prove pair: the SAME low-contrast pair, one disabled one enabled.
+     The disabled one is exempt (WCAG, BRIEF 237); the enabled one is NOT. -->
+<button data-ds-check="disabled-button" disabled>معطّل فاتح</button>
+<button data-ds-check="enabled-button">مفعل فاتح</button>
 </body></html>

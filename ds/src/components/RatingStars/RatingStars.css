@@ -1,0 +1,73 @@
+/*
+ * RatingStars.css — DELIVERY 3.1 §2.1.4 (أ7). Token references only
+ * (ds-raw-values); no raw hex/px/ms in this file.
+ */
+
+.mds-rating-stars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-label-to-field);
+}
+
+/* input: the row — five 48×48 buttons, NO gap between them (§2.1.4);
+   the row is 240 wide; 320 fits (ق of 200%/320). */
+.mds-rating-stars-row {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+}
+
+.mds-rating-stars-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mds-size-touch-min);
+  height: var(--mds-size-touch-min);
+  border: none;
+  background: none;
+  color: var(--mds-color-border-field);
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 0;
+}
+
+/* The chosen star and everything before it: text-primary Fill. */
+.mds-rating-stars-star--filled,
+.mds-rating-stars-star--pressed {
+  color: var(--mds-color-text-primary);
+}
+
+/* Press: the 48 surface-pressed circle behind the star (IconButton's
+   pattern — the button IS the circle). */
+.mds-rating-stars-star--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* Native :active drives the same pressed circle (23.2) so the press reads
+   even before the hook state lands. */
+.mds-rating-stars-star:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* Disabled (23.2): the star's resting color (border-field) IS disabled-fg
+   (#8A959B both), so the disabled contrast rides opacity — 0.6, the house's
+   dimmed read-only number (AskNavResult's --gone uses the same pair); the
+   row reads as a dimmed value; cursor resets, background stays empty. */
+.mds-rating-stars-star:disabled {
+  color: var(--mds-color-text-secondary);
+  opacity: 0.6;
+  background-color: transparent;
+  cursor: default;
+}
+
+.mds-rating-stars-word {
+  color: var(--mds-color-text-primary);
+  min-height: 1em;
+}
+
+/* display: five 14 icons, badge-icon-gap apart, no buttons. */
+.mds-rating-stars--display {
+  flex-direction: row;
+  gap: var(--mds-layout-badge-icon-gap);
+  color: var(--mds-color-text-primary);
+}
