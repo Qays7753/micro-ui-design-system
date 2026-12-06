@@ -20,6 +20,7 @@ import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { usePress } from '../../lib/use-press';
 import { Money } from '../Money/index';
+import { RouteLine } from '../RouteLine/index';
 import { StatusBadge } from '../StatusBadge/index';
 import { Button } from '../Button/index';
 import type { OrderCaptionPart, OrderRowProps } from './OrderRow.types';
@@ -163,11 +164,7 @@ export function OrderRow({
             ) : null}
           </span>
           {route ? (
-            <span className="mds-order-row-route mds-type-label">
-              <span className="mds-order-row-route-from">{route.from}</span>
-              <span className="mds-order-row-route-arrow" aria-hidden="true">←</span>
-              <span className="mds-order-row-route-to">{route.to}</span>
-            </span>
+            <RouteLine variant="compact" from={route.from} to={route.to} />
           ) : null}
           <span className="mds-order-row-caption mds-type-caption">
             {caption.map((part, i) => (

@@ -4346,6 +4346,70 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "أ7: عرض بلا قيمة";
     };
+    'route.fullDay': {
+        readonly kind: "help";
+        readonly text: "يوم كامل";
+    };
+    'route.srFrom': {
+        readonly kind: "screen-reader";
+        readonly text: "من:";
+    };
+    'route.srTo': {
+        readonly kind: "screen-reader";
+        readonly text: "إلى:";
+    };
+    'route.srBefore': {
+        readonly kind: "screen-reader";
+        readonly text: "لم يُستلم بعد";
+    };
+    'route.srCarrying': {
+        readonly kind: "screen-reader";
+        readonly text: "مع السائق";
+    };
+    'route.srDelivered': {
+        readonly kind: "screen-reader";
+        readonly text: "سُلِّم";
+    };
+    'route.openMaps': {
+        readonly kind: "help";
+        readonly text: "افتح عنوان {area} في الخرائط";
+    };
+    'route.a8Title': {
+        readonly kind: "title";
+        readonly text: "مسار التوصيل (أ8)";
+    };
+    'route.a8Before': {
+        readonly kind: "help";
+        readonly text: "أ8: قبل الجلب";
+    };
+    'route.a8Carrying': {
+        readonly kind: "help";
+        readonly text: "أ8: مع السائق";
+    };
+    'route.a8Problem': {
+        readonly kind: "help";
+        readonly text: "أ8: تعذّر";
+    };
+    'route.a8Delivered': {
+        readonly kind: "help";
+        readonly text: "أ8: سُلِّم";
+    };
+    'route.a8Compact': {
+        readonly kind: "help";
+        readonly text: "أ8: السطر المضغوط";
+    };
+    'route.a8Provinces': {
+        readonly kind: "help";
+        readonly text: "أ8: المحافظات";
+    };
+    'route.a8FullDay': {
+        readonly kind: "help";
+        readonly text: "أ8: يوم كامل";
+    };
+    'route.a8MapsQuery': {
+        readonly kind: "help";
+        readonly text: "أ8: روابط الخرائط (د1)";
+    };
     'evidence.title': {
         readonly kind: "title";
         readonly text: "إثبات التسليم";

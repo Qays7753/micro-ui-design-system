@@ -11,6 +11,7 @@
 import { useState } from 'react';
 import {
   RatingStars,
+  RouteLine,
   AmountField, AskButton, Button, ContactBar, ContextBar, DeliveryRequestCard, DriverApprovalStatus,
   DriverJobCard, EvidenceSlot, IssueProposalCard, JobTrack, LocationSlot, NotificationsButton,
   ProjectSwitcher, QuoteCard, Section, SegmentedControl, StatusTrack,
@@ -158,6 +159,55 @@ function ContactBarGarden() {
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5NoCall'].text}</span>
         <ContactBar value={PHONE} label="عمر الزعبي" canCall={false} showNumber />
+      </div>
+    </div>
+  );
+}
+
+function RouteLineGarden() {
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['route.a8Before'].text}</span>
+        <RouteLine
+          from={{ title: 'عمّان، ماركا', address: 'شارع المدارس 4', contactLabel: 'اسأل عن: ماركا' }}
+          to={{ title: 'الزرقاء، الرصيفة', address: 'بناية 12' }}
+          progress="before"
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['route.a8Carrying'].text}</span>
+        <RouteLine
+          from={{ title: 'عمّان، ماركا', address: 'شارع المدارس 4' }}
+          to={{ title: 'الزرقاء، الرصيفة', address: 'بناية 12' }}
+          progress="carrying"
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['route.a8Problem'].text}</span>
+        <RouteLine
+          from={{ title: 'عمّان، ماركا' }}
+          to={{ title: 'الزرقاء، الرصيفة' }}
+          progress="carrying"
+          tone="problem"
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['route.a8Delivered'].text}</span>
+        <RouteLine from={{ title: 'عمّان، ماركا' }} to={{ title: 'الزرقاء، الرصيفة' }} progress="delivered" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['route.a8Compact'].text}</span>
+        <RouteLine variant="compact" from="ماركا" to="الرصيفة" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['route.a8Provinces'].text}</span>
+        <RouteLine variant="provinces" from="عمّان" to="الزرقاء، المفرق" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['route.a8FullDay'].text}</span>
+        <RouteLine variant="fullDay" from="عمّان" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['route.a8MapsQuery'].text}</span>
+        <RouteLine
+          from={{ title: 'عمّان، ماركا', address: 'شارع المدارس 4', mapQuery: 'عمّان، ماركا، شارع المدارس' }}
+          to={{ title: 'الرصيفة', mapLocation: { lat: 31.95, lng: 35.9 } }}
+          driver
+          progress="carrying"
+        />
       </div>
     </div>
   );
@@ -407,6 +457,7 @@ export const deliverySections: DomainSection[] = [
   { id: 'job-track', name: t('lab.h.jobTrack'), content: <JobTrackGarden /> },
   { id: 'issue-proposal-card', name: t('lab.h.issueProposalCard'), content: <IssueProposalCardGarden /> },
   { id: 'contact-bar', name: t('lab.h.contactBar'), content: <ContactBarGarden /> },
+  { id: 'route-line', name: ar['route.a8Title'].text, content: <RouteLineGarden /> },
   { id: 'rating-stars', name: ar['rating.a7Title'].text, content: <RatingStarsGarden /> },
   { id: 'evidence-slot', name: t('lab.h.evidenceSlot'), content: <EvidenceSlotGarden /> },
   { id: 'location-slot', name: t('lab.h.locationSlot'), content: <LocationSlotGarden /> },

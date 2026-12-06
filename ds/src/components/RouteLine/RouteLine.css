@@ -1,0 +1,165 @@
+/*
+ * RouteLine.css — DELIVERY 3.1 §2.1.2 (أ8). Token references only.
+ */
+
+.mds-route-line {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+  width: 100%;
+}
+
+/* full: the 20 column at the START + the two blocks after row-gap 12. */
+.mds-route-line-body {
+  display: flex;
+  flex-direction: row;
+  gap: var(--mds-layout-row-gap);
+}
+
+.mds-route-line-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  inline-size: 20px; /* §2.1.2 item 2: the column is 20 (spec literal, not a token) */
+  padding-block: var(--mds-layout-row-line-gap);
+}
+
+/* the dots: 12 track-dot; the ring forms ride border-track-line. */
+.mds-route-line-dot {
+  flex: none;
+  width: var(--mds-size-track-dot);
+  height: var(--mds-size-track-dot);
+  border-radius: 50%;
+}
+
+.mds-route-line-dot--ring {
+  border: var(--mds-border-track-line) solid var(--mds-color-border-field);
+  background-color: var(--mds-color-surface);
+}
+
+.mds-route-line-dot--ring-draft {
+  border: var(--mds-border-track-line) solid var(--mds-color-border-draft);
+  background-color: var(--mds-color-surface);
+}
+
+.mds-route-line-dot--ring-problem {
+  border: var(--mds-border-track-line) solid var(--mds-color-status-problem-fg);
+  background-color: var(--mds-color-surface);
+}
+
+.mds-route-line-dot--filled {
+  background-color: var(--mds-color-brand-anchor);
+}
+
+/* fullDay's single dot is text-primary filled. */
+.mds-route-line--fullday .mds-route-line-dot--filled {
+  background-color: var(--mds-color-text-primary);
+}
+
+/* the line between the dots: 2 track-line, brand-anchor when active. */
+.mds-route-line-track {
+  flex: 1 1 auto;
+  width: var(--mds-border-track-line);
+  background-color: var(--mds-color-border-field);
+}
+
+.mds-route-line-track--active {
+  background-color: var(--mds-color-brand-anchor);
+}
+
+/* between the two stop blocks: route-stop-gap 20. */
+.mds-route-line-stops {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-route-stop-gap);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.mds-route-line-stop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+  min-width: 0;
+}
+
+.mds-route-line-stop-title {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-route-line-stop-address {
+  color: var(--mds-color-text-secondary);
+  /* ≤ 3 lines then «…» (§2.1.2 item 2). */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mds-route-line-stop-contact-label,
+.mds-route-line-maps {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-route-line-maps {
+  /* the link is a touch target: 48 tall (the caption rides centered),
+     full width — م3. */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--mds-size-touch-min);
+  margin-block-start: var(--mds-space-8);
+}
+
+/* compact: ONE label line, both sides ellipsized to half the line
+   minus the arrow (2.2.12). */
+.mds-route-line-compact {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-line-gap);
+  min-width: 0;
+  color: var(--mds-color-text-primary);
+  overflow: hidden;
+}
+
+.mds-route-line-side {
+  flex: 1 1 calc(50% - 1em);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* the arrow: U+2190 as text, never an icon, flex-none. */
+.mds-route-line-arrow {
+  flex: none;
+  color: inherit;
+}
+
+/* provinces: one body line, no dots/line/contact. */
+.mds-route-line-provinces {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-line-gap);
+  min-width: 0;
+  color: var(--mds-color-text-primary);
+  overflow: hidden;
+}
+
+.mds-route-line-province-from,
+.mds-route-line-province-to {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* fullDay: the filled dot + the day label. */
+.mds-route-line--fullday {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--mds-layout-row-gap);
+}
+
+.mds-route-line-fullday-label {
+  color: var(--mds-color-text-primary);
+}

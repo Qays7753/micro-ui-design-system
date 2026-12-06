@@ -364,6 +364,7 @@
 | 92 | `LineItemRow` | ب (مانج) |
 | 93 | `ReviewCard` | ب (مانج) |
 | 94 | `RatingStars` | أ7 (DELIVERY 3.1 §2.1.4، د3) |
+| 95 | `RouteLine` | أ8 (DELIVERY 3.1 §2.1.2، د3) |
 
 > الصفوف 88–93 هي ستّية MB5 (MANAGE-COMPONENTS-SPECS §2.2–§2.9): بناها الوكيل الثاني بدوراتها الموثقة في REPORT-B (QuickActions 1761fb5d، ChoiceGrid a87c3beb، NameField ed6e05f2، DateLine 7d2ee78b، ثم LineItemRow وReviewCard). أُضيفت هنا في جولة الوكيل الأول (إغلاق البوابات الساكنة) — كانت مبنية في الشجرة ولم تكن في هذا الجدول، فبوابة ds-structure تعلّمها من هنا حصرًا.
 

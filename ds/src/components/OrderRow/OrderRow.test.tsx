@@ -130,11 +130,11 @@ describe('OrderRow (MANAGE-SPECS 2.6)', () => {
 });
 
 describe('OrderRow — DELIVERY 3.1 §2.3.6 (أ6)', () => {
-  it('route renders the from ← to line between name and caption', () => {
+  it('route rides the real RouteLine compact between name and caption', () => {
     const { container } = render(
       <OrderRow label="عمر الزعبي" caption={['الجلب 11:30 ص']} route={{ from: 'ماركا', to: 'الرصيفة' }} />
     );
-    const route = container.querySelector('.mds-order-row-route');
+    const route = container.querySelector('[data-ds-check="route-line"]');
     expect(route).not.toBeNull();
     expect(route!.textContent).toContain('ماركا');
     expect(route!.textContent).toContain('الرصيفة');
@@ -161,6 +161,7 @@ describe('OrderRow — DELIVERY 3.1 §2.3.6 (أ6)', () => {
       <OrderRow label="عمر" caption={['ا']} route={{ from: 'ماركا', to: 'الرصيفة' }} />
     );
     const sr = container.querySelector('.mds-visually-hidden')!.textContent!;
-    expect(sr).toContain('ماركا إلى الرصيفة');
+    expect(sr).toContain('من: ماركا');
+    expect(sr).toContain('إلى: الرصيفة');
   });
 });

@@ -516,6 +516,70 @@ export declare const arDomains: {
         readonly kind: "help";
         readonly text: "أ7: عرض بلا قيمة";
     };
+    readonly 'route.fullDay': {
+        readonly kind: "help";
+        readonly text: "يوم كامل";
+    };
+    readonly 'route.srFrom': {
+        readonly kind: "screen-reader";
+        readonly text: "من:";
+    };
+    readonly 'route.srTo': {
+        readonly kind: "screen-reader";
+        readonly text: "إلى:";
+    };
+    readonly 'route.srBefore': {
+        readonly kind: "screen-reader";
+        readonly text: "لم يُستلم بعد";
+    };
+    readonly 'route.srCarrying': {
+        readonly kind: "screen-reader";
+        readonly text: "مع السائق";
+    };
+    readonly 'route.srDelivered': {
+        readonly kind: "screen-reader";
+        readonly text: "سُلِّم";
+    };
+    readonly 'route.openMaps': {
+        readonly kind: "help";
+        readonly text: "افتح عنوان {area} في الخرائط";
+    };
+    readonly 'route.a8Title': {
+        readonly kind: "title";
+        readonly text: "مسار التوصيل (أ8)";
+    };
+    readonly 'route.a8Before': {
+        readonly kind: "help";
+        readonly text: "أ8: قبل الجلب";
+    };
+    readonly 'route.a8Carrying': {
+        readonly kind: "help";
+        readonly text: "أ8: مع السائق";
+    };
+    readonly 'route.a8Problem': {
+        readonly kind: "help";
+        readonly text: "أ8: تعذّر";
+    };
+    readonly 'route.a8Delivered': {
+        readonly kind: "help";
+        readonly text: "أ8: سُلِّم";
+    };
+    readonly 'route.a8Compact': {
+        readonly kind: "help";
+        readonly text: "أ8: السطر المضغوط";
+    };
+    readonly 'route.a8Provinces': {
+        readonly kind: "help";
+        readonly text: "أ8: المحافظات";
+    };
+    readonly 'route.a8FullDay': {
+        readonly kind: "help";
+        readonly text: "أ8: يوم كامل";
+    };
+    readonly 'route.a8MapsQuery': {
+        readonly kind: "help";
+        readonly text: "أ8: روابط الخرائط (د1)";
+    };
     readonly 'evidence.title': {
         readonly kind: "title";
         readonly text: "إثبات التسليم";
