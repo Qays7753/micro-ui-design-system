@@ -202,7 +202,12 @@ export function OrderRow({
           </span>
         ) : null}
       </div>
-      {swipeAction ? (
+      {/* ف-خ2 #31: the swipe panel mounts only once a real drag arms the
+          row (dragging.current flips true) or the row is open — it was
+          permanently in the DOM behind every closed row, so its «✕»
+          (16,400) and caption-strong label (13,600) counted as resident
+          text pairs on every tracker list with zero swipes. */}
+      {swipeAction && (open || swipe > 0) ? (
         <button
           type="button"
           className="mds-order-row-swipe"
