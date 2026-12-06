@@ -10,7 +10,8 @@ import { HeroSurfaceStates } from './HeroSurface.states';
 
 const LABEL = ar['nav.finance'].text;
 const UNIT = ar['money.unit'].text;
-const SOURCE = ar['metric.sourceFrom'].text.replace('{counted}', ar['movement.counted'].text);
+const DEBT = ar['metric.sourceFrom'].text.replace('{counted}', ar['movement.counted'].text);
+const SOURCE = DEBT;
 
 describe('HeroSurface (BRIEF 1.5, 23.8 + 1.7 ت2)', () => {
   it('renders label, value, unit, diff and source link in order', () => {
@@ -20,7 +21,7 @@ describe('HeroSurface (BRIEF 1.5, 23.8 + 1.7 ت2)', () => {
         value="1,245.750"
         trailing={UNIT}
         direction={<span>↑ 12% أعلى من أمس</span>}
-        debt={SOURCE}
+        debt={DEBT}
       />,
     );
     expect(container.querySelector('.mds-hero-label')?.textContent).toBe(LABEL);
@@ -54,7 +55,7 @@ describe('HeroSurface (BRIEF 1.5, 23.8 + 1.7 ت2)', () => {
 
   it('merges the diff and the source into ONE line with « · » between them (1.7 ت2.3)', () => {
     const { container } = render(
-      <HeroSurface label={LABEL} value="1,245" direction={<span>↑ أعلى</span>} debt={SOURCE} />,
+      <HeroSurface label={LABEL} value="1,245" direction={<span>↑ أعلى</span>} debt={DEBT} />,
     );
     const line = container.querySelector('.mds-hero-line') as HTMLElement;
     expect(line).not.toBeNull();
@@ -64,7 +65,7 @@ describe('HeroSurface (BRIEF 1.5, 23.8 + 1.7 ت2)', () => {
   });
 
   it('renders the line with the source ALONE when there is no diff', () => {
-    const { container } = render(<HeroSurface label={LABEL} value="1,245" debt={SOURCE} />);
+    const { container } = render(<HeroSurface label={LABEL} value="1,245" debt={DEBT} />);
     const line = container.querySelector('.mds-hero-line') as HTMLElement;
     expect(line).not.toBeNull();
     expect(line.querySelector('.mds-hero-diff')).toBeNull();
@@ -74,7 +75,7 @@ describe('HeroSurface (BRIEF 1.5, 23.8 + 1.7 ت2)', () => {
 
   it('fires onDismiss when the source link is pressed', () => {
     const onDismiss = vi.fn();
-    const { container } = render(<HeroSurface label={LABEL} value="1,245" debt={SOURCE} onDismiss={onDismiss} />);
+    const { container } = render(<HeroSurface label={LABEL} value="1,245" debt={DEBT} onDismiss={onDismiss} />);
     const link = container.querySelector('.mds-hero-source') as HTMLElement;
     fireEvent.pointerDown(link);
     fireEvent.pointerUp(link);
@@ -118,7 +119,7 @@ describe('HeroSurface (BRIEF 1.5, 23.8 + 1.7 ت2)', () => {
         trailing={UNIT}
         draft={[9.1, 8.4, 9.6, 8.8, 10.1, 9.4, 11.2]}
         direction={<span>↑ أعلى</span>}
-        debt={SOURCE}
+        debt={DEBT}
       />,
     );
     const sparkline = container.querySelector('.mds-hero-sparkline');
@@ -205,5 +206,28 @@ describe('HeroSurface source link touch region (DIAGNOSIS-PHONE #26 — أ17)', 
     expect(css).toContain('inset-block: calc((var(--mds-type-caption-strong-line) - var(--mds-size-touch-min)) / 2)');
     const rule = css.slice(css.indexOf('.mds-hero-source::before'));
     expect(rule.slice(0, 320)).not.toMatch(/background-color[^;]*;/);
+  });
+});
+
+describe('HeroSurface transient fit measurer (the closure round)', () => {
+  it('the settled DOM never carries the measurer — the row\'s logical text keeps the real value alone', () => {
+    const render1 = render(
+      <HeroSurface label={LABEL} value="1,245.750" trailing={UNIT} debt={DEBT} />,
+    );
+    // the transient measurer exists only inside the layout effect's tick:
+    // created, read, removed synchronously — nothing settles in the DOM.
+    expect(render1.container.querySelector('.mds-hero-value-measure')).toBeNull();
+    // the real value still renders in its LTR isolation
+    expect(render1.container.querySelector('.mds-hero-value-whole')?.textContent).toBe('1,245');
+    expect(render1.container.querySelector('.mds-hero-value-cents')?.textContent).toBe('.750');
+  });
+
+  it('the fit decision itself is untouched — a >9-char value still drops by the length rule', () => {
+    const { container } = render(
+      <HeroSurface label={LABEL} value="1,250,000.125" trailing={UNIT} debt={DEBT} />,
+    );
+    const value = container.querySelector('.mds-hero-value');
+    expect(value?.className).toContain('mds-number-lg');
+    expect(container.querySelector('.mds-hero-value-measure')).toBeNull();
   });
 });

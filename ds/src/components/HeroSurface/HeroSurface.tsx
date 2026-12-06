@@ -68,33 +68,42 @@ function HeroValue({ value }: { value?: string }) {
   // SAME value also does not fit — the measured live case was 392px wide
   // inside a 360 screen. 23.8's own rule decides by FIT, not by char
   // count: the drop engages whenever the run does not fit at the hero
-  // size — a hidden, out-of-flow measurer at the hero size renders the
-  // same digits once (independent of the applied class, so the decision
-  // never loops), and the comparison runs after every render (the
-  // 100/200% key re-render included).
+  // size. The measurer is TRANSIENT: it is created inside the layout
+  // effect, read, and removed synchronously — the settled DOM never
+  // carries it, so it never joins the page's logical text (the ds-bidi
+  // scan reads per-character rects of the settled row; a persistent
+  // hidden measurer's digits concatenated with the real value's and
+  // broke the numeric run's order — measured, both engines), and the
+  // comparison runs after every render (the 100/200% key re-render
+  // included), independent of the applied class so the decision never
+  // loops.
   const [wide, setWide] = useState(false);
   const hostRef = useRef<HTMLSpanElement>(null);
-  const measureRef = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     // The AVAILABLE width is the amount block's own box (the visual is a
     // shrink-to-fit inline-flex — it always wraps the content, so it can
     // never be the fit's judge).
-    const box = hostRef.current?.closest('.mds-hero-amount') ?? hostRef.current?.parentElement;
-    const m = measureRef.current;
-    if (!box || !m) return;
+    const host = hostRef.current;
+    const box = host?.closest('.mds-hero-amount') ?? host?.parentElement;
+    if (!box || !host) return;
+    // The transient measurer: the same digits at the hero size, out of
+    // the flow and invisible, attached only for the width read.
+    const m = document.createElement('span');
+    m.className = 'mds-hero-value-measure mds-hero-value mds-type-display-hero';
+    m.setAttribute('aria-hidden', 'true');
+    m.dir = 'ltr';
+    m.textContent = glyph !== null ? glyph : `${whole}${cents}`;
+    host.appendChild(m);
     const doesNotFit = m.offsetWidth > box.clientWidth + 1;
+    m.remove();
     setWide((was) => (was === doesNotFit ? was : doesNotFit));
   });
   const dropped = long || wide;
   const sizeClass = dropped ? 'mds-hero-value--lg mds-number-lg' : 'mds-hero-value--hero mds-type-display-hero';
   return (
     <span ref={hostRef} className={`mds-hero-value ${sizeClass}`}>
-      {/* The fit measurer: the same digits at the hero size, out of the
-          flow and invisible — its width IS the hero size's own width, so
-          the drop decision never reads the applied class. */}
-      <span ref={measureRef} className="mds-hero-value-measure mds-hero-value mds-type-display-hero" aria-hidden="true">
-        <bdi dir="ltr">{glyph !== null ? glyph : `${whole}${cents}`}</bdi>
-      </span>
+      {/* The transient measurer lives only inside the layout effect (see
+          above) — the settled DOM carries the real value alone. */}
       {/* LTR isolation like Money: the full number keeps its logical
           digit order in the RTL line (A1 — «1,245.750» never reads
           «750.1,245»). */}
