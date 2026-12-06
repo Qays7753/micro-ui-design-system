@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
@@ -134,5 +136,35 @@ describe('SegmentedControl refusal (MANAGE §3.8 — PLAN-MANAGE MA3.8)', () => 
     expect(segments.length).toBe(4);
     expect(spy).toHaveBeenCalledTimes(1);
     spy.mockRestore();
+  });
+});
+
+
+describe('SegmentedControl touch + one-line contracts (the closure round)', () => {
+  it('the ACTUAL touch region rides size.touch-min while the drawn pill stays 40 (the #23 idiom)', () => {
+    const css = readFileSync(join(__dirname, 'SegmentedControl.css'), 'utf8');
+    // the out-of-flow hit box: the anchor and the token-derived extension
+    expect(css).toContain('position: relative');
+    expect(css).toContain('.mds-segmented-segment::before');
+    // the hit box spans the full size.touch-min zone: the track's own 4
+    // padding plus the pill's 1px border out of the button's padding box
+    // ((48 − 38)/2 = 5 each side)
+    expect(css).toContain(
+      'inset-block: calc(-1 * (var(--mds-layout-segmented-padding) + var(--mds-border-hairline)))');
+    // the drawn pill keeps its 40-min-height contract — the visual never grew
+    expect(css).toContain('min-height: calc(var(--mds-size-segmented) - var(--mds-layout-segmented-padding) * 2)');
+    // the hit box itself paints nothing — no background/border declaration
+    // in the ::before rule (the token *name* --mds-border-hairline is a
+    // size reference, not a painted border)
+    const beforeRule = css.match(/\.mds-segmented-segment::before \{[^}]*\}/s)?.[0] ?? '';
+    expect(beforeRule).not.toMatch(/^\s*(background|border)\s*:/m);
+    expect(beforeRule).not.toMatch(/--mds-color/);
+  });
+
+  it('the label is ONE line — a wrapping label may never grow the 48-high track', () => {
+    const css = readFileSync(join(__dirname, 'SegmentedControl.css'), 'utf8');
+    expect(css).toContain('white-space: nowrap');
+    expect(css).toContain('text-overflow: ellipsis');
+    expect(css).toContain('min-width: 0');
   });
 });

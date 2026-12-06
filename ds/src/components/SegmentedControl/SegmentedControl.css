@@ -13,10 +13,12 @@
   border-radius: var(--mds-radius-full);
 }
 
-/* The segment: 48 zone (size-segmented), full radius, label typography. */
+/* The segment: drawn 40 pill (size-segmented minus the 2x4 track padding),
+   full radius, label typography. */
 .mds-segmented-segment {
   display: inline-flex;
   flex: 1 1 0;
+  position: relative;
   align-items: center;
   justify-content: center;
   gap: var(--mds-layout-button-icon-gap);
@@ -34,6 +36,35 @@
   cursor: pointer;
   transition: background-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
               border-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+}
+
+/* The closure round (the owner's standing ruling, DIAGNOSIS-PHONE #23's
+   idiom): the segment's ACTUAL touch region rides size.touch-min — an
+   out-of-flow hit box extends it over the track's own 4-block padding
+   (pointer events on a pseudo's box resolve to the originating button).
+   The drawn pill stays exactly 40 — the visual never changes; the box
+   stays under the floor, so the documented data-ds-exempt marker stays
+   (the sm Button precedent, 23.3). The inset resolves against the
+   button's PADDING box (its 1px transparent border excluded), so it
+   carries the track's own padding PLUS the pill's border to span the
+   full size.touch-min: (48 − 38)/2 = 5 out each side. */
+.mds-segmented-segment::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc(-1 * (var(--mds-layout-segmented-padding) + var(--mds-border-hairline)));
+}
+
+/* The label is ONE line (the OrderRow caption's one-line contract): a
+   wrapping label grew a real lab garden's control past its 48-high
+   contract (the manage-operations row measured 50 — REPORT-B's recorded
+   evidence). It never wraps; long options ellipsize inside their segment
+   (the accessible name keeps the full text — text-overflow is visual). */
+.mds-segmented-segment-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* The selected segment: white with a 1px surface-edge border, NO shadow (9.1),
