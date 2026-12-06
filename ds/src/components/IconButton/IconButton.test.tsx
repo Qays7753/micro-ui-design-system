@@ -1,4 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { DensityProvider } from '../../lib/density';
 import { IconButton } from './IconButton';
@@ -90,3 +92,14 @@ describe('IconButton (BRIEF 23.2, 23.3)', () => {
 
 import { ar } from '../../i18n/ar';
 const LABEL = ar['button.back'].text;
+
+describe('IconButton under flex-row pressure (DIAGNOSIS-PHONE #25 — أ17)', () => {
+  it('the box holds its ground: flex none and the touch-min-derived floors', () => {
+    const css = readFileSync(join(__dirname, 'IconButton.css'), 'utf8');
+    expect(css).toContain('flex: none');
+    expect(css).toContain('min-width: var(--mds-size-icon-button)');
+    expect(css).toContain('min-height: var(--mds-size-icon-button)');
+    expect(css).toContain('width: var(--mds-size-icon-button)');
+    expect(css).toContain('height: var(--mds-size-icon-button)');
+  });
+});

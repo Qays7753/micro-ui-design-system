@@ -9,6 +9,16 @@
   justify-content: center;
   width: var(--mds-size-icon-button);
   height: var(--mds-size-icon-button);
+  /* أ17 (DIAGNOSIS-PHONE #25 — the owner's ruling: judge by the ACTUAL
+     touch region): a flex row (the sub-screen headers, the period
+     switchers) squeezed the 48 circle to 20–24 wide — the box IS the
+     touch ground, so it never shrinks under size.icon-button: no flex
+     shrink, and the explicit min floors hold the ground even under a
+     row that tries. The drawn circle stays 48 (the squeeze WAS the
+     defect — nothing else changes). */
+  flex: none;
+  min-width: var(--mds-size-icon-button);
+  min-height: var(--mds-size-icon-button);
   padding: 0;
   border: none;
   border-radius: var(--mds-radius-full);
