@@ -1,0 +1,9 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-raw-values.py
+[exit 0 after 0.3s]
+
+--- stdout ---
+PASS ds-raw-values/no-raw-values | 664 files scanned
+total: 1 ok, 0 failed
+
+--- stderr ---
+(empty)

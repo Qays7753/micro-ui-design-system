@@ -50,7 +50,7 @@
 }
 
 /* Disabled (23.2): the star's resting color (border-field) IS disabled-fg
-   (#8A959B both), so the disabled contrast rides opacity — 0.6, the house's
+   (the two tokens share one value), so the disabled contrast rides opacity — 0.6, the house's
    dimmed read-only number (AskNavResult's --gone uses the same pair); the
    row reads as a dimmed value; cursor resets, background stays empty. */
 .mds-rating-stars-star:disabled {

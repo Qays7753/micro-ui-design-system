@@ -1,0 +1,13 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-banned.py
+[exit 0 after 4.4s]
+
+--- stdout ---
+PASS ds-banned/deps | no banned packages in dependencies/devDependencies
+PASS ds-banned/imports | 904 files scanned, no banned imports
+PASS ds-banned/tailwind-classes | 4140 default classes watched, none used
+PASS ds-banned/code-patterns | 904 files scanned, 2 patterns watched, none used
+PASS ds-banned/machine-paths | 1087 files scanned, no machine-absolute paths
+total: 5 ok, 0 failed
+
+--- stderr ---
+(empty)

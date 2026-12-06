@@ -1,0 +1,28 @@
+{"gate": "build", "status": "OK", "rc": 0, "tail": "package build: OK (dist/ 464 files: esm 33, iife 25, css 21+)", "seconds": 0.4}
+{"gate": "standalone", "status": "OK", "rc": 0, "tail": "CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت", "seconds": 0.4}
+{"gate": "catalog", "status": "OK", "rc": 0, "tail": "Catalog: 15 families, 8 explicit variants, 15 compositions, paths and inventory OK", "seconds": 0.0}
+{"gate": "manifest", "status": "OK", "rc": 0, "tail": "CHECK OK: MANIFEST.json مطابق للمصدر (850 مدخلًا، قراءة فقط)", "seconds": 1.8}
+{"gate": "package", "status": "OK", "rc": 0, "tail": "package check: OK (24 entries build, ESM exports verified, no side effects at import, types for every entry)", "seconds": 0.4}
+{"gate": "static", "status": "FAIL", "rc": 1, "tail": "FAIL git diff --check (repository-owned files)", "seconds": 5.2}
+{"gate": "lint", "status": "OK", "rc": 0, "tail": "> eslint components shared", "seconds": 1.0}
+{"gate": "link-check", "status": "OK", "rc": 0, "tail": "link-check: 344 files, 0 with broken links", "seconds": 0.2}
+{"gate": "hardcoded-text", "status": "OK", "rc": 0, "tail": "hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة", "seconds": 0.2}
+{"gate": "labels-doc", "status": "OK", "rc": 0, "tail": "CHECK OK: docs/LABELS.md مطابق للمصدر", "seconds": 0.0}
+{"gate": "ds-raw-values", "status": "OK", "rc": 0, "tail": "total: 1 ok, 0 failed", "seconds": 0.3}
+{"gate": "ds-banned", "status": "OK", "rc": 0, "tail": "total: 5 ok, 0 failed", "seconds": 4.4}
+{"gate": "ds-structure", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 0.1}
+{"gate": "ds-props", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 0.3}
+{"gate": "ds-imports", "status": "FAIL", "rc": 1, "tail": "total: 3 ok, 3 failed", "seconds": 0.5}
+{"gate": "ds-dup", "status": "FAIL", "rc": 1, "tail": "total: 0 ok, 2 failed", "seconds": 0.1}
+{"gate": "ds-copy", "status": "OK", "rc": 0, "tail": "total: 3 ok, 0 failed", "seconds": 0.5}
+{"gate": "ds-browsers", "status": "OK", "rc": 0, "tail": "total: 3 ok, 0 failed", "seconds": 0.1}
+{"gate": "ds-consumer", "status": "OK", "rc": 0, "tail": "total: 6 ok, 0 failed", "seconds": 14.3}
+{"gate": "ds-lowend", "status": "OK", "rc": 0, "tail": "total: 3 ok, 0 failed", "seconds": 0.1}
+{"gate": "device-lab-standalone", "status": "OK", "rc": 0, "tail": "CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت", "seconds": 0.1}
+{"gate": "static", "status": "FAIL", "rc": 1, "tail": "PASS git diff --check (repository-owned files)", "seconds": 4.8}
+{"gate": "ds-imports", "status": "OK", "rc": 0, "tail": "total: 4 ok, 0 failed", "seconds": 0.5}
+{"gate": "ds-dup", "status": "OK", "rc": 0, "tail": "total: 1 ok, 0 failed", "seconds": 0.1}
+{"gate": "static", "status": "FAIL", "rc": 1, "tail": "PASS git diff --check (repository-owned files)", "seconds": 4.9}
+{"gate": "static", "status": "FAIL", "rc": 1, "tail": "PASS git diff --check (repository-owned files)", "seconds": 4.8}
+{"gate": "static", "status": "FAIL", "rc": 1, "tail": "1133/1134 PASS", "seconds": 5.4}
+{"gate": "static", "status": "OK", "rc": 0, "tail": "1134/1134 PASS", "seconds": 5.3}

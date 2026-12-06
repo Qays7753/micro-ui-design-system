@@ -90,9 +90,9 @@ export function RouteLine({
         {...rest}
       >
         <span className="mds-route-line-provinces mds-type-body">
-          <span className="mds-route-line-province-from">{stopTitle(from)}</span>
+          <span className="mds-route-line-province-from mds-one-line">{stopTitle(from)}</span>
           <span className="mds-route-line-arrow" aria-hidden="true">←</span>
-          <span className="mds-route-line-province-to">{stopTitle(to)}</span>
+          <span className="mds-route-line-province-to mds-one-line">{stopTitle(to)}</span>
         </span>
       </div>
     );

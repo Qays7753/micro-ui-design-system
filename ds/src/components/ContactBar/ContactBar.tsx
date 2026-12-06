@@ -34,8 +34,8 @@
 import { useState } from 'react';
 import { t } from '../../i18n/ar';
 import { PhoneIcon, WhatsappIcon, CopyIcon, SelectedIcon } from '../../icons';
-import { Button } from '../Button';
-import { Sheet } from '../Sheet';
+import { Button } from '../Button/index';
+import { Sheet } from '../Sheet/index';
 import type { ContactBarProps } from './ContactBar.types';
 import './ContactBar.css';
 

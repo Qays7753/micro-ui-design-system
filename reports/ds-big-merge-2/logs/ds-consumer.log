@@ -1,0 +1,29 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-consumer.py
+[exit 0 after 14.3s]
+
+--- stdout ---
+PASS ds-consumer/package | exports ./ ./styles.css with types, peers react/react-dom/vaul only, sideEffects CSS only, files include dist
+PASS ds-consumer/k15-pack-install | installed @micro/ds from micro-ds-0.1.0.tgz; components come from node_modules
+PASS ds-consumer/k14-bridge-value/chromium | Tailwind bg-ground == tokens.json color.canvas (#E8ECEF)
+PASS ds-consumer/k13-build-console/chromium | consumer build clean, 0 console errors, 0 React warnings
+PASS ds-consumer/k14-bridge-value/webkit | Tailwind bg-ground == tokens.json color.canvas (#E8ECEF)
+PASS ds-consumer/k13-build-console/webkit | consumer build clean, 0 console errors, 0 React warnings
+total: 6 ok, 0 failed
+
+--- stderr ---
+127.0.0.1 - - [06/Dec/2026 21:05:47] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 21:05:47] "GET /assets/index-DfUXxWYb.css HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 21:05:47] "GET /assets/index-DaWVtCBn.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 21:05:47] "GET /assets/plex-arabic-400-LKaNGYxW.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 21:05:47] "GET /assets/plex-arabic-600-l3E0dGFD.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 21:05:47] "GET /assets/plex-arabic-500-CI4p0xhr.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 21:05:47] "GET /assets/rubik-var-B1pdkv-F.woff2 HTTP/1.1" 200 -
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+127.0.0.1 - - [06/Dec/2026 21:05:49] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 21:05:49] "GET /assets/index-DaWVtCBn.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 21:05:49] "GET /assets/index-DfUXxWYb.css HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 21:05:49] "GET /assets/rubik-var-B1pdkv-F.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 21:05:49] "GET /assets/plex-arabic-400-LKaNGYxW.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 21:05:49] "GET /assets/plex-arabic-600-l3E0dGFD.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 21:05:49] "GET /assets/plex-arabic-500-CI4p0xhr.woff2 HTTP/1.1" 200 -
+

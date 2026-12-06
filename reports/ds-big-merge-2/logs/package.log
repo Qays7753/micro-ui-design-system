@@ -1,0 +1,8 @@
+$ node tools/build-package.mjs --check
+[exit 0 after 0.4s]
+
+--- stdout ---
+package check: OK (24 entries build, ESM exports verified, no side effects at import, types for every entry)
+
+--- stderr ---
+(empty)

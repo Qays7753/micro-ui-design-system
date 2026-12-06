@@ -1,0 +1,8 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/link-check.py
+[exit 0 after 0.2s]
+
+--- stdout ---
+link-check: 344 files, 0 with broken links
+
+--- stderr ---
+(empty)

@@ -1,0 +1,9 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-dup.py
+[exit 0 after 0.1s]
+
+--- stdout ---
+PASS ds-dup/css | 128 component css files, no block >3 declarations shared between two components
+total: 1 ok, 0 failed
+
+--- stderr ---
+(empty)

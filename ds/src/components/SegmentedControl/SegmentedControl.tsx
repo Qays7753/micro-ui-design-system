@@ -108,7 +108,7 @@ function Segment({
       {...pressProps}
     >
       {segment.leading ? <span className="mds-segmented-segment-icon" aria-hidden="true">{segment.leading}</span> : null}
-      <span className="mds-segmented-segment-label">{segment.label}</span>
+      <span className="mds-segmented-segment-label mds-one-line">{segment.label}</span>
     </button>
   );
 }

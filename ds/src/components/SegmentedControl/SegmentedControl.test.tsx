@@ -162,9 +162,15 @@ describe('SegmentedControl touch + one-line contracts (the closure round)', () =
   });
 
   it('the label is ONE line — a wrapping label may never grow the 48-high track', () => {
-    const css = readFileSync(join(__dirname, 'SegmentedControl.css'), 'utf8');
-    expect(css).toContain('white-space: nowrap');
-    expect(css).toContain('text-overflow: ellipsis');
-    expect(css).toContain('min-width: 0');
+    // The big merge #2 deduplicated the block into the shared .mds-one-line
+    // class (BRIEF 26-16 — RouteLine's province labels carried the same
+    // copy): the four declarations moved home; the wiring is the test now.
+    const shared = readFileSync(join(__dirname, '../../one-line.css'), 'utf8');
+    expect(shared).toContain('.mds-one-line');
+    expect(shared).toContain('white-space: nowrap');
+    expect(shared).toContain('text-overflow: ellipsis');
+    expect(shared).toContain('min-width: 0');
+    const tsx = readFileSync(join(__dirname, 'SegmentedControl.tsx'), 'utf8');
+    expect(tsx).toContain('mds-segmented-segment-label mds-one-line');
   });
 });

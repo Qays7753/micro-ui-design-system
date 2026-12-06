@@ -6384,7 +6384,7 @@ function $s({
       ...s,
       children: [
         t.leading ? /* @__PURE__ */ e("span", { className: "mds-segmented-segment-icon", "aria-hidden": "true", children: t.leading }) : null,
-        /* @__PURE__ */ e("span", { className: "mds-segmented-segment-label", children: t.label })
+        /* @__PURE__ */ e("span", { className: "mds-segmented-segment-label mds-one-line", children: t.label })
       ]
     }
   );
@@ -14394,9 +14394,9 @@ function To({
         "data-ds-check": "route-line",
         ...u,
         children: /* @__PURE__ */ c("span", { className: "mds-route-line-provinces mds-type-body", children: [
-          /* @__PURE__ */ e("span", { className: "mds-route-line-province-from", children: ze(n) }),
+          /* @__PURE__ */ e("span", { className: "mds-route-line-province-from mds-one-line", children: ze(n) }),
           /* @__PURE__ */ e("span", { className: "mds-route-line-arrow", "aria-hidden": "true", children: "←" }),
-          /* @__PURE__ */ e("span", { className: "mds-route-line-province-to", children: ze(a) })
+          /* @__PURE__ */ e("span", { className: "mds-route-line-province-to mds-one-line", children: ze(a) })
         ] })
       }
     );

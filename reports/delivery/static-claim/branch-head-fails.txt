@@ -58,8 +58,8 @@ FAIL ds-raw-values/violation | ds/src/components/NextActionCard/NextActionCard.c
 FAIL ds-raw-values/violation | ds/src/components/NextActionCard/NextActionCard.css:55 raw px value '24px' — …ge {   width: 24px;   heigh
 FAIL ds-raw-values/violation | ds/src/components/NextActionCard/NextActionCard.css:56 raw px value '12px' — …dius: var(--mds-radius-inse
 FAIL ds-raw-values/violation | ds/src/components/NextActionCard/NextActionCard.css:61 raw px value '20px' — …-mds-size-skeleton-line-bod
-FAIL ds-raw-values/violation | ds/src/components/OrderRow/OrderRow.css:137 raw px value '6px' — …t: 50%;   inset-inline-start: 6px;     
-FAIL ds-raw-values/violation | ds/src/components/RouteLine/RouteLine.css:23 raw px value '20px' — …items: center;   inline-size: 20px;  
+FAIL ds-raw-values/violation | ds/src/components/OrderRow/OrderRow.css:137 raw px value '6px' — …t: 50%;   inset-inline-start: 6px;
+FAIL ds-raw-values/violation | ds/src/components/RouteLine/RouteLine.css:23 raw px value '20px' — …items: center;   inline-size: 20px;
 --- ds-imports:
 FAIL ds-imports/deep | 1 deep imports (icons/fonts/other components)
 FAIL ds-imports/deep-import | ds/src/components/RouteLine/RouteLine.types.ts:8 deep import into component ContactBar — use its folder inde
@@ -85,5 +85,5 @@ FAIL ds-money/page/webkit | 5 violations
 FAIL ds-money/violation/webkit | [rule1] amount text outside Money: span.mds-next-action-suggestion-sentence.mds-type-body-strong «الحا
 FAIL ds-money/violation/webkit | [rule1] amount text outside Money: bdi «4 د»
 FAIL ds-money/violation/webkit | [rule1] amount text outside Money: bdi «5 د»
-FAIL ds-money/violation/webkit | [rule1] amount text outside Money: h3.mds-next-action-sentence.mds-type-title-section «اقترحت 5 د �
+FAIL ds-money/violation/webkit | [rule1] amount text outside Money: h3.mds-next-action-sentence.mds-type-title-section «اقترحت 5 د
 FAIL ds-money/violation/webkit | [rule1] amount text outside Money: span.mds-next-action-suggestion-sentence.mds-type-body-strong «اقتر

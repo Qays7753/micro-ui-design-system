@@ -60,12 +60,15 @@
    contract (the manage-operations row measured 50 — REPORT-B's recorded
    evidence). It never wraps; long options ellipsize inside their segment
    (the accessible name keeps the full text — text-overflow is visual). */
-.mds-segmented-segment-label {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+/* The label is ONE line (the OrderRow caption's one-line contract): a
+   wrapping label grew a real lab garden's control past its 48-high
+   contract (the manage-operations row measured 50 — REPORT-B's recorded
+   evidence). It never wraps; long options ellipsize inside their segment
+   (the accessible name keeps the full text — text-overflow is visual).
+   The four declarations ride the shared class .mds-one-line
+   (ds/src/one-line.css — 26-16, deduplicated at the big merge #2 from the
+   copy RouteLine also carried); the element keeps this class name as the
+   spec's measured child selector. */
 
 /* The selected segment: white with a 1px surface-edge border, NO shadow (9.1),
    and label-strong (selection is not color alone — 23.2). */

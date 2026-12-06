@@ -1,0 +1,1152 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/light-static-check.py
+[exit 0 after 5.3s]
+
+--- stdout ---
+PASS python compile: assets/brand/micro-logo/v1/tools/export_brand.py
+PASS CSS balanced delimiters: assets/fonts/fonts.css
+PASS CSS balanced delimiters: components/access-gateway/access-gateway.css
+PASS javascript syntax: components/access-gateway/access-gateway.js
+PASS CSS balanced delimiters: components/access-gateway/auth-screens.css
+PASS javascript syntax: components/access-gateway/labels.js
+PASS CSS balanced delimiters: components/access-gateway/welcome.css
+PASS CSS balanced delimiters: components/account-settings/account-settings.css
+PASS javascript syntax: components/account-settings/account-settings.js
+PASS javascript syntax: components/account-settings/labels.js
+PASS CSS balanced delimiters: components/buttons/buttons.css
+PASS javascript syntax: components/buttons/buttons.js
+PASS CSS balanced delimiters: components/carousel/carousel.css
+PASS javascript syntax: components/carousel/carousel.js
+PASS javascript syntax: components/carousel/labels.js
+PASS CSS balanced delimiters: components/compositions/error-retry.css
+PASS CSS balanced delimiters: components/compositions/form-surface.css
+PASS CSS balanced delimiters: components/compositions/mobile-shell.css
+PASS javascript syntax: components/compositions/reading-context.js
+PASS CSS balanced delimiters: components/compositions/reading-layout.css
+PASS CSS balanced delimiters: components/data/data.css
+PASS javascript syntax: components/data/data.js
+PASS javascript syntax: components/data/labels.js
+PASS CSS balanced delimiters: components/data/packed-circle.css
+PASS javascript syntax: components/data/packed-circle.js
+PASS CSS balanced delimiters: components/fields/fields.css
+PASS javascript syntax: components/fields/fields.js
+PASS javascript syntax: components/fields/labels.js
+PASS CSS balanced delimiters: components/info-strip/info-strip-peek.css
+PASS javascript syntax: components/info-strip/info-strip-peek.js
+PASS CSS balanced delimiters: components/info-strip/info-strip.css
+PASS javascript syntax: components/info-strip/info-strip.js
+PASS javascript syntax: components/info-strip/labels.js
+PASS CSS balanced delimiters: components/info-strip/value-context.css
+PASS javascript syntax: components/messages/labels.js
+PASS CSS balanced delimiters: components/messages/messages.css
+PASS javascript syntax: components/messages/messages.js
+PASS javascript syntax: components/metric-comparison/labels.js
+PASS CSS balanced delimiters: components/metric-comparison/metric-comparison.css
+PASS javascript syntax: components/metric-comparison/metric-comparison.js
+PASS CSS balanced delimiters: components/navigation/action-sheet.css
+PASS javascript syntax: components/navigation/action-sheet.js
+PASS javascript syntax: components/navigation/labels.js
+PASS CSS balanced delimiters: components/navigation/navigation.css
+PASS javascript syntax: components/navigation/navigation.js
+PASS javascript syntax: components/order-schedule/labels.js
+PASS CSS balanced delimiters: components/order-schedule/order-schedule.css
+PASS javascript syntax: components/order-schedule/order-schedule.js
+PASS javascript syntax: components/organization/labels.js
+PASS CSS balanced delimiters: components/organization/operational-row.css
+PASS CSS balanced delimiters: components/organization/organization.css
+PASS javascript syntax: components/organization/organization.js
+PASS javascript syntax: components/product-context/assistant.js
+PASS javascript syntax: components/product-context/context.js
+PASS javascript syntax: components/product-context/delivery.js
+PASS javascript syntax: components/product-context/labels.js
+PASS javascript syntax: components/product-context/manage.js
+PASS javascript syntax: components/product-context/market.js
+PASS javascript syntax: components/product-context/operation.js
+PASS CSS balanced delimiters: components/product-context/product-context.css
+PASS javascript syntax: components/product-context/product-core.js
+PASS javascript syntax: components/product-context/review.js
+PASS CSS balanced delimiters: components/screen/screen.css
+PASS javascript syntax: components/screen/screen.js
+PASS javascript syntax: components/selection/labels.js
+PASS CSS balanced delimiters: components/selection/picker.css
+PASS javascript syntax: components/selection/picker.js
+PASS CSS balanced delimiters: components/selection/selection.css
+PASS javascript syntax: components/selection/selection.js
+PASS CSS balanced delimiters: components/surfaces/curves.css
+PASS CSS balanced delimiters: components/surfaces/surfaces.css
+PASS CSS balanced delimiters: dist/css/access-gateway.css
+PASS CSS balanced delimiters: dist/css/access-gateway/access-gateway.css
+PASS CSS balanced delimiters: dist/css/access-gateway/auth-screens.css
+PASS CSS balanced delimiters: dist/css/access-gateway/welcome.css
+PASS CSS balanced delimiters: dist/css/account-settings.css
+PASS CSS balanced delimiters: dist/css/account-settings/account-settings.css
+PASS CSS balanced delimiters: dist/css/action-sheet.css
+PASS CSS balanced delimiters: dist/css/buttons.css
+PASS CSS balanced delimiters: dist/css/buttons/buttons.css
+PASS CSS balanced delimiters: dist/css/carousel.css
+PASS CSS balanced delimiters: dist/css/carousel/carousel.css
+PASS CSS balanced delimiters: dist/css/compositions/error-retry.css
+PASS CSS balanced delimiters: dist/css/compositions/form-surface.css
+PASS CSS balanced delimiters: dist/css/compositions/mobile-shell.css
+PASS CSS balanced delimiters: dist/css/compositions/reading-layout.css
+PASS CSS balanced delimiters: dist/css/data.css
+PASS CSS balanced delimiters: dist/css/data/data.css
+PASS CSS balanced delimiters: dist/css/data/packed-circle.css
+PASS CSS balanced delimiters: dist/css/fields.css
+PASS CSS balanced delimiters: dist/css/fields/fields.css
+PASS CSS balanced delimiters: dist/css/info-strip-peek.css
+PASS CSS balanced delimiters: dist/css/info-strip.css
+PASS CSS balanced delimiters: dist/css/info-strip/info-strip-peek.css
+PASS CSS balanced delimiters: dist/css/info-strip/info-strip.css
+PASS CSS balanced delimiters: dist/css/info-strip/value-context.css
+PASS CSS balanced delimiters: dist/css/messages.css
+PASS CSS balanced delimiters: dist/css/messages/messages.css
+PASS CSS balanced delimiters: dist/css/metric-comparison.css
+PASS CSS balanced delimiters: dist/css/metric-comparison/metric-comparison.css
+PASS CSS balanced delimiters: dist/css/micro-ui.css
+PASS CSS balanced delimiters: dist/css/navigation.css
+PASS CSS balanced delimiters: dist/css/navigation/action-sheet.css
+PASS CSS balanced delimiters: dist/css/navigation/navigation.css
+PASS CSS balanced delimiters: dist/css/order-schedule.css
+PASS CSS balanced delimiters: dist/css/order-schedule/order-schedule.css
+PASS CSS balanced delimiters: dist/css/organization.css
+PASS CSS balanced delimiters: dist/css/organization/operational-row.css
+PASS CSS balanced delimiters: dist/css/organization/organization.css
+PASS CSS balanced delimiters: dist/css/packed-circle.css
+PASS CSS balanced delimiters: dist/css/picker.css
+PASS CSS balanced delimiters: dist/css/product-context/product-context.css
+PASS CSS balanced delimiters: dist/css/product.css
+PASS CSS balanced delimiters: dist/css/screen.css
+PASS CSS balanced delimiters: dist/css/screen/screen.css
+PASS CSS balanced delimiters: dist/css/selection.css
+PASS CSS balanced delimiters: dist/css/selection/picker.css
+PASS CSS balanced delimiters: dist/css/selection/selection.css
+PASS CSS balanced delimiters: dist/css/shared/motion.css
+PASS CSS balanced delimiters: dist/css/shared/tokens.css
+PASS CSS balanced delimiters: dist/css/styles.css
+PASS CSS balanced delimiters: dist/css/surfaces/curves.css
+PASS CSS balanced delimiters: dist/css/surfaces/surfaces.css
+PASS javascript syntax: dist/esm/access-gateway.js
+PASS javascript syntax: dist/esm/account-settings.js
+PASS javascript syntax: dist/esm/action-sheet.js
+PASS javascript syntax: dist/esm/back.js
+PASS javascript syntax: dist/esm/buttons.js
+PASS javascript syntax: dist/esm/carousel.js
+PASS javascript syntax: dist/esm/chunk-2IKWR34M.js
+PASS javascript syntax: dist/esm/chunk-FCCCRYMA.js
+PASS javascript syntax: dist/esm/chunk-FKZJV23C.js
+PASS javascript syntax: dist/esm/chunk-N2NZHAOZ.js
+PASS javascript syntax: dist/esm/chunk-NINJ4QRZ.js
+PASS javascript syntax: dist/esm/chunk-QHEJXXN5.js
+PASS javascript syntax: dist/esm/chunk-RLPGAT2D.js
+PASS javascript syntax: dist/esm/chunk-S44UNZ6A.js
+PASS javascript syntax: dist/esm/chunk-SSQCCXXI.js
+PASS javascript syntax: dist/esm/data.js
+PASS javascript syntax: dist/esm/fields.js
+PASS javascript syntax: dist/esm/haptics.js
+PASS javascript syntax: dist/esm/icons.js
+PASS javascript syntax: dist/esm/info-strip-peek.js
+PASS javascript syntax: dist/esm/info-strip.js
+PASS javascript syntax: dist/esm/labels.js
+PASS javascript syntax: dist/esm/messages.js
+PASS javascript syntax: dist/esm/metric-comparison.js
+PASS javascript syntax: dist/esm/navigation.js
+PASS javascript syntax: dist/esm/order-schedule.js
+PASS javascript syntax: dist/esm/organization.js
+PASS javascript syntax: dist/esm/packed-circle.js
+PASS javascript syntax: dist/esm/picker.js
+PASS javascript syntax: dist/esm/product.js
+PASS javascript syntax: dist/esm/readings.js
+PASS javascript syntax: dist/esm/screen.js
+PASS javascript syntax: dist/esm/selection.js
+PASS CSS balanced delimiters: dist/fonts/fonts.css
+PASS javascript syntax: dist/iife/access-gateway.js
+PASS javascript syntax: dist/iife/account-settings.js
+PASS javascript syntax: dist/iife/action-sheet.js
+PASS javascript syntax: dist/iife/back.js
+PASS javascript syntax: dist/iife/buttons.js
+PASS javascript syntax: dist/iife/carousel.js
+PASS javascript syntax: dist/iife/data.js
+PASS javascript syntax: dist/iife/fields.js
+PASS javascript syntax: dist/iife/haptics.js
+PASS javascript syntax: dist/iife/icons.js
+PASS javascript syntax: dist/iife/info-strip-peek.js
+PASS javascript syntax: dist/iife/info-strip.js
+PASS javascript syntax: dist/iife/labels.js
+PASS javascript syntax: dist/iife/messages.js
+PASS javascript syntax: dist/iife/metric-comparison.js
+PASS javascript syntax: dist/iife/micro-ui.js
+PASS javascript syntax: dist/iife/navigation.js
+PASS javascript syntax: dist/iife/order-schedule.js
+PASS javascript syntax: dist/iife/organization.js
+PASS javascript syntax: dist/iife/packed-circle.js
+PASS javascript syntax: dist/iife/picker.js
+PASS javascript syntax: dist/iife/product.js
+PASS javascript syntax: dist/iife/readings.js
+PASS javascript syntax: dist/iife/screen.js
+PASS javascript syntax: dist/iife/selection.js
+PASS CSS balanced delimiters: ds/consumer-test/src/consumer.css
+PASS CSS balanced delimiters: ds/consumer-test/src/tailwind-bridge.css
+PASS javascript syntax: ds/dist/index.js
+PASS CSS balanced delimiters: ds/dist/styles.css
+PASS CSS balanced delimiters: ds/lab/src/app.css
+PASS CSS balanced delimiters: ds/src/base.css
+PASS CSS balanced delimiters: ds/src/card-shell.css
+PASS CSS balanced delimiters: ds/src/components/ActionBar/ActionBar.css
+PASS CSS balanced delimiters: ds/src/components/ActivityLog/ActivityLog.css
+PASS CSS balanced delimiters: ds/src/components/AgendaList/AgendaList.css
+PASS CSS balanced delimiters: ds/src/components/AmountField/AmountField.css
+PASS CSS balanced delimiters: ds/src/components/AmountKeypad/AmountKeypad.css
+PASS CSS balanced delimiters: ds/src/components/AmountVisibilityToggle/AmountVisibilityToggle.css
+PASS CSS balanced delimiters: ds/src/components/AskAboutThis/AskAboutThis.css
+PASS CSS balanced delimiters: ds/src/components/AskAnswer/AskAnswer.css
+PASS CSS balanced delimiters: ds/src/components/AskButton/AskButton.css
+PASS CSS balanced delimiters: ds/src/components/AskComputedResult/AskComputedResult.css
+PASS CSS balanced delimiters: ds/src/components/AskContextChip/AskContextChip.css
+PASS CSS balanced delimiters: ds/src/components/AskLimit/AskLimit.css
+PASS CSS balanced delimiters: ds/src/components/AskNavResult/AskNavResult.css
+PASS CSS balanced delimiters: ds/src/components/AskPanel/AskPanel.css
+PASS CSS balanced delimiters: ds/src/components/AskThinking/AskThinking.css
+PASS CSS balanced delimiters: ds/src/components/AskUserMessage/AskUserMessage.css
+PASS CSS balanced delimiters: ds/src/components/BalanceRow/BalanceRow.css
+PASS CSS balanced delimiters: ds/src/components/Button/Button.css
+PASS CSS balanced delimiters: ds/src/components/ChartBars/ChartBars.css
+PASS CSS balanced delimiters: ds/src/components/ChartCard/ChartCard.css
+PASS CSS balanced delimiters: ds/src/components/ChartCompare/ChartCompare.css
+PASS CSS balanced delimiters: ds/src/components/ChartLine/ChartLine.css
+PASS CSS balanced delimiters: ds/src/components/ChartRanked/ChartRanked.css
+PASS CSS balanced delimiters: ds/src/components/ChartStacked/ChartStacked.css
+PASS CSS balanced delimiters: ds/src/components/Checkbox/Checkbox.css
+PASS CSS balanced delimiters: ds/src/components/ChoiceGrid/ChoiceGrid.css
+PASS CSS balanced delimiters: ds/src/components/ConfirmSheet/ConfirmSheet.css
+PASS CSS balanced delimiters: ds/src/components/ContactBar/ContactBar.css
+PASS CSS balanced delimiters: ds/src/components/ContextBar/ContextBar.css
+PASS CSS balanced delimiters: ds/src/components/DataTable/DataTable.css
+PASS CSS balanced delimiters: ds/src/components/DateLine/DateLine.css
+PASS CSS balanced delimiters: ds/src/components/DatePicker/DatePicker.css
+PASS CSS balanced delimiters: ds/src/components/DateQuickChips/DateQuickChips.css
+PASS CSS balanced delimiters: ds/src/components/DayTimeline/DayTimeline.css
+PASS CSS balanced delimiters: ds/src/components/DebtCard/DebtCard.css
+PASS CSS balanced delimiters: ds/src/components/DebtSummary/DebtSummary.css
+PASS CSS balanced delimiters: ds/src/components/DecisionCard/DecisionCard.css
+PASS CSS balanced delimiters: ds/src/components/DeliveryRequestCard/DeliveryRequestCard.css
+PASS CSS balanced delimiters: ds/src/components/Disclosure/Disclosure.css
+PASS CSS balanced delimiters: ds/src/components/DriverApprovalCard/DriverApprovalCard.css
+PASS CSS balanced delimiters: ds/src/components/DriverApprovalStatus/DriverApprovalStatus.css
+PASS CSS balanced delimiters: ds/src/components/DriverCard/DriverCard.css
+PASS CSS balanced delimiters: ds/src/components/DriverJobCard/DriverJobCard.css
+PASS CSS balanced delimiters: ds/src/components/DurationPicker/DurationPicker.css
+PASS CSS balanced delimiters: ds/src/components/EmptyState/EmptyState.css
+PASS CSS balanced delimiters: ds/src/components/EntityMark/EntityMark.css
+PASS CSS balanced delimiters: ds/src/components/ErrorState/ErrorState.css
+PASS CSS balanced delimiters: ds/src/components/EvidenceSlot/EvidenceSlot.css
+PASS CSS balanced delimiters: ds/src/components/FilterChips/FilterChips.css
+PASS CSS balanced delimiters: ds/src/components/FundCard/FundCard.css
+PASS CSS balanced delimiters: ds/src/components/FundPicker/FundPicker.css
+PASS CSS balanced delimiters: ds/src/components/Gallery/Gallery.css
+PASS CSS balanced delimiters: ds/src/components/GoogleSignInSlot/GoogleSignInSlot.css
+PASS CSS balanced delimiters: ds/src/components/GuestShell/GuestShell.css
+PASS CSS balanced delimiters: ds/src/components/HeroSurface/HeroSurface.css
+PASS CSS balanced delimiters: ds/src/components/IconButton/IconButton.css
+PASS CSS balanced delimiters: ds/src/components/InlineBanner/InlineBanner.css
+PASS CSS balanced delimiters: ds/src/components/InsightCard/InsightCard.css
+PASS CSS balanced delimiters: ds/src/components/IssueProposalCard/IssueProposalCard.css
+PASS CSS balanced delimiters: ds/src/components/JobTrack/JobTrack.css
+PASS CSS balanced delimiters: ds/src/components/KeyValueList/KeyValueList.css
+PASS CSS balanced delimiters: ds/src/components/LedgerRow/LedgerRow.css
+PASS CSS balanced delimiters: ds/src/components/LineItemRow/LineItemRow.css
+PASS CSS balanced delimiters: ds/src/components/LinkedObjects/LinkedObjects.css
+PASS CSS balanced delimiters: ds/src/components/ListingCard/ListingCard.css
+PASS CSS balanced delimiters: ds/src/components/ListingEditor/ListingEditor.css
+PASS CSS balanced delimiters: ds/src/components/ListingStatusBadge/ListingStatusBadge.css
+PASS CSS balanced delimiters: ds/src/components/LocationSlot/LocationSlot.css
+PASS CSS balanced delimiters: ds/src/components/LockedDetails/LockedDetails.css
+PASS CSS balanced delimiters: ds/src/components/Metric/Metric.css
+PASS CSS balanced delimiters: ds/src/components/MetricSmall/MetricSmall.css
+PASS CSS balanced delimiters: ds/src/components/Money/Money.css
+PASS CSS balanced delimiters: ds/src/components/MonthGrid/MonthGrid.css
+PASS CSS balanced delimiters: ds/src/components/MovementRow/MovementRow.css
+PASS CSS balanced delimiters: ds/src/components/MovementTypeControl/MovementTypeControl.css
+PASS CSS balanced delimiters: ds/src/components/NameField/NameField.css
+PASS CSS balanced delimiters: ds/src/components/NextActionCard/NextActionCard.css
+PASS CSS balanced delimiters: ds/src/components/NotificationCenter/NotificationCenter.css
+PASS CSS balanced delimiters: ds/src/components/NotificationsButton/NotificationsButton.css
+PASS CSS balanced delimiters: ds/src/components/ObjectCard/ObjectCard.css
+PASS CSS balanced delimiters: ds/src/components/ObjectRow/ObjectRow.css
+PASS CSS balanced delimiters: ds/src/components/ObjectSheet/ObjectSheet.css
+PASS CSS balanced delimiters: ds/src/components/OrderCard/OrderCard.css
+PASS CSS balanced delimiters: ds/src/components/OrderRow/OrderRow.css
+PASS CSS balanced delimiters: ds/src/components/PageHeader/PageHeader.css
+PASS CSS balanced delimiters: ds/src/components/PartyPicker/PartyPicker.css
+PASS CSS balanced delimiters: ds/src/components/PaymentProgress/PaymentProgress.css
+PASS CSS balanced delimiters: ds/src/components/PeriodSwitcher/PeriodSwitcher.css
+PASS CSS balanced delimiters: ds/src/components/PermissionNotice/PermissionNotice.css
+PASS CSS balanced delimiters: ds/src/components/PhotoUploader/PhotoUploader.css
+PASS CSS balanced delimiters: ds/src/components/PriceTierBuilder/PriceTierBuilder.css
+PASS CSS balanced delimiters: ds/src/components/PriceTierTable/PriceTierTable.css
+PASS CSS balanced delimiters: ds/src/components/ProjectSwitcher/ProjectSwitcher.css
+PASS CSS balanced delimiters: ds/src/components/QuantityStepper/QuantityStepper.css
+PASS CSS balanced delimiters: ds/src/components/QuickActions/QuickActions.css
+PASS CSS balanced delimiters: ds/src/components/QuoteCard/QuoteCard.css
+PASS CSS balanced delimiters: ds/src/components/Radio/Radio.css
+PASS CSS balanced delimiters: ds/src/components/RatingStars/RatingStars.css
+PASS CSS balanced delimiters: ds/src/components/ReportItem/ReportItem.css
+PASS CSS balanced delimiters: ds/src/components/ReportSheet/ReportSheet.css
+PASS CSS balanced delimiters: ds/src/components/ReviewCard/ReviewCard.css
+PASS CSS balanced delimiters: ds/src/components/ReviewQueueItem/ReviewQueueItem.css
+PASS CSS balanced delimiters: ds/src/components/RouteLine/RouteLine.css
+PASS CSS balanced delimiters: ds/src/components/SaveState/SaveState.css
+PASS CSS balanced delimiters: ds/src/components/SearchField/SearchField.css
+PASS CSS balanced delimiters: ds/src/components/Section/Section.css
+PASS CSS balanced delimiters: ds/src/components/SegmentedControl/SegmentedControl.css
+PASS CSS balanced delimiters: ds/src/components/Sheet/Sheet.css
+PASS CSS balanced delimiters: ds/src/components/SidePanel/SidePanel.css
+PASS CSS balanced delimiters: ds/src/components/Skeleton/Skeleton.css
+PASS CSS balanced delimiters: ds/src/components/SlideToConfirm/SlideToConfirm.css
+PASS CSS balanced delimiters: ds/src/components/SlotPicker/SlotPicker.css
+PASS CSS balanced delimiters: ds/src/components/Statement/Statement.css
+PASS CSS balanced delimiters: ds/src/components/StatusBadge/StatusBadge.css
+PASS CSS balanced delimiters: ds/src/components/StatusTrack/StatusTrack.css
+PASS CSS balanced delimiters: ds/src/components/SupplierHeader/SupplierHeader.css
+PASS CSS balanced delimiters: ds/src/components/Surface/Surface.css
+PASS CSS balanced delimiters: ds/src/components/TabBar/TabBar.css
+PASS CSS balanced delimiters: ds/src/components/TextArea/TextArea.css
+PASS CSS balanced delimiters: ds/src/components/TextField/TextField.css
+PASS CSS balanced delimiters: ds/src/components/Tile/Tile.css
+PASS CSS balanced delimiters: ds/src/components/TimePicker/TimePicker.css
+PASS CSS balanced delimiters: ds/src/components/Toast/Toast.css
+PASS CSS balanced delimiters: ds/src/components/Toggle/Toggle.css
+PASS CSS balanced delimiters: ds/src/components/TransferRow/TransferRow.css
+PASS CSS balanced delimiters: ds/src/components/VoiceInput/VoiceInput.css
+PASS CSS balanced delimiters: ds/src/components/WeekStrip/WeekStrip.css
+PASS CSS balanced delimiters: ds/src/components/Well/Well.css
+PASS CSS balanced delimiters: ds/src/error-row.css
+PASS CSS balanced delimiters: ds/src/fonts/fonts.css
+PASS CSS balanced delimiters: ds/src/icons/icons.css
+PASS CSS balanced delimiters: ds/src/one-line.css
+PASS CSS balanced delimiters: ds/src/styles.css
+PASS CSS balanced delimiters: ds/src/tokens/tailwind-theme.css
+PASS CSS balanced delimiters: ds/src/tokens/tokens.css
+PASS python compile: ds/tools/font-metrics.py
+PASS python compile: ds/tools/measure-fonts.py
+PASS CSS balanced delimiters: previews/board-base.css
+PASS javascript syntax: previews/board.js
+PASS CSS balanced delimiters: previews/buttons/board.css
+PASS javascript syntax: previews/buttons/board.js
+PASS CSS balanced delimiters: previews/carousel/board.css
+PASS javascript syntax: previews/carousel/board.js
+PASS CSS balanced delimiters: previews/compositions/compositions.css
+PASS javascript syntax: previews/compositions/compositions.js
+PASS CSS balanced delimiters: previews/compositions/row-composition.css
+PASS CSS balanced delimiters: previews/concepts/board.css
+PASS javascript syntax: previews/concepts/board.js
+PASS CSS balanced delimiters: previews/data/board.css
+PASS javascript syntax: previews/data/board.js
+PASS CSS balanced delimiters: previews/design-direction/direction.css
+PASS javascript syntax: previews/design-direction/direction.js
+PASS CSS balanced delimiters: previews/device-lab/device-lab.css
+PASS javascript syntax: previews/device-lab/device-lab.js
+PASS CSS balanced delimiters: previews/fields/board.css
+PASS javascript syntax: previews/fields/board.js
+PASS CSS balanced delimiters: previews/index.css
+PASS CSS balanced delimiters: previews/info-strip/board.css
+PASS CSS balanced delimiters: previews/integration-boundaries/boundaries.css
+PASS javascript syntax: previews/integration-boundaries/boundaries.js
+PASS CSS balanced delimiters: previews/messages/board.css
+PASS javascript syntax: previews/messages/board.js
+PASS javascript syntax: previews/mobile-capabilities/actions.js
+PASS javascript syntax: previews/mobile-capabilities/calendar-summary.js
+PASS javascript syntax: previews/mobile-capabilities/calendar-tasks.js
+PASS javascript syntax: previews/mobile-capabilities/form.js
+PASS CSS balanced delimiters: previews/mobile-experience/lab.css
+PASS javascript syntax: previews/mobile-experience/login.js
+PASS javascript syntax: previews/mobile-experience/tasks.js
+PASS CSS balanced delimiters: previews/navigation/board.css
+PASS javascript syntax: previews/navigation/board.js
+PASS CSS balanced delimiters: previews/organization/board.css
+PASS javascript syntax: previews/organization/board.js
+PASS CSS balanced delimiters: previews/product-context/lab.css
+PASS javascript syntax: previews/product-context/lab.js
+PASS CSS balanced delimiters: previews/readable-acceptance/acceptance.css
+PASS javascript syntax: previews/readable-acceptance/acceptance.js
+PASS CSS balanced delimiters: previews/readable-source/preview.css
+PASS javascript syntax: previews/readable-source/preview.js
+PASS CSS balanced delimiters: previews/selection/board.css
+PASS javascript syntax: previews/selection/board.js
+PASS CSS balanced delimiters: previews/surfaces/board.css
+PASS javascript syntax: previews/surfaces/board.js
+PASS CSS balanced delimiters: previews/system/system.css
+PASS javascript syntax: previews/system/system.js
+PASS CSS balanced delimiters: previews/ui-system-showcase/showcase.css
+PASS javascript syntax: previews/ui-system-showcase/showcase.js
+PASS python compile: scripts-local/big-merge-geometry.py
+PASS python compile: scripts-local/big-merge-ledgerrow.py
+PASS python compile: scripts-local/big-merge-shots.py
+PASS python compile: scripts-local/big-merge-zoom.py
+PASS python compile: scripts-local/measure-3b1.py
+PASS python compile: scripts-local/snap-domains.py
+PASS python compile: scripts/verify-diag13-14.py
+PASS javascript syntax: shared/back.js
+PASS javascript syntax: shared/haptics.js
+PASS javascript syntax: shared/icons.js
+PASS javascript syntax: shared/integrations.js
+PASS javascript syntax: shared/labels.js
+PASS javascript syntax: shared/lifecycle.js
+PASS CSS balanced delimiters: shared/motion.css
+PASS javascript syntax: shared/script-base.js
+PASS CSS balanced delimiters: shared/tokens.css
+PASS python compile: tools/api-lifecycle-check.py
+PASS javascript syntax: tools/baselines/fields-baseline.js
+PASS python compile: tools/browser_support.py
+PASS python compile: tools/build-device-lab-standalone.py
+PASS python compile: tools/build-ui-system-showcase-standalone.py
+PASS python compile: tools/check-all.py
+PASS python compile: tools/clone-lifecycle-check.py
+PASS python compile: tools/component-audit-check.py
+PASS python compile: tools/component-catalog-build.py
+PASS python compile: tools/component-consumption-contract-check.py
+PASS python compile: tools/device-lab-check.py
+PASS python compile: tools/ds-gates/common.py
+PASS python compile: tools/ds-gates/ds-a11y.py
+PASS python compile: tools/ds-gates/ds-banned.py
+PASS python compile: tools/ds-gates/ds-bidi.py
+PASS python compile: tools/ds-gates/ds-browsers.py
+PASS python compile: tools/ds-gates/ds-compose.py
+PASS python compile: tools/ds-gates/ds-consumer.py
+PASS python compile: tools/ds-gates/ds-copy.py
+PASS python compile: tools/ds-gates/ds-dup.py
+PASS python compile: tools/ds-gates/ds-font-shift.py
+PASS python compile: tools/ds-gates/ds-hidden-amounts.py
+PASS python compile: tools/ds-gates/ds-imports.py
+PASS python compile: tools/ds-gates/ds-lab-fresh.py
+PASS python compile: tools/ds-gates/ds-lab-live.py
+PASS python compile: tools/ds-gates/ds-lab-open.py
+PASS python compile: tools/ds-gates/ds-layout.py
+PASS python compile: tools/ds-gates/ds-lowend.py
+PASS python compile: tools/ds-gates/ds-measure.py
+PASS python compile: tools/ds-gates/ds-money.py
+PASS python compile: tools/ds-gates/ds-motion.py
+PASS python compile: tools/ds-gates/ds-props.py
+PASS python compile: tools/ds-gates/ds-raw-values.py
+PASS python compile: tools/ds-gates/ds-registry.py
+PASS python compile: tools/ds-gates/ds-signal.py
+PASS python compile: tools/ds-gates/ds-small-screen.py
+PASS python compile: tools/ds-gates/ds-standalone-mode.py
+PASS python compile: tools/ds-gates/ds-states.py
+PASS python compile: tools/ds-gates/ds-structure.py
+PASS python compile: tools/ds-gates/ds-tabular.py
+PASS CSS balanced delimiters: tools/ds-gates/fixtures/ds-browsers/bad/ds/src/base.css
+PASS CSS balanced delimiters: tools/ds-gates/fixtures/ds-browsers/clean/ds/src/base.css
+PASS CSS balanced delimiters: tools/ds-gates/fixtures/ds-dup/bad/ds/src/components/Button/Button.css
+PASS CSS balanced delimiters: tools/ds-gates/fixtures/ds-dup/bad/ds/src/components/Tile/Tile.css
+PASS CSS balanced delimiters: tools/ds-gates/fixtures/ds-dup/clean/ds/src/components/Button/Button.css
+PASS CSS balanced delimiters: tools/ds-gates/fixtures/ds-dup/clean/ds/src/components/Tile/Tile.css
+PASS python compile: tools/ds-gates/fixtures/ds-lab-fresh/bad/ds/tools/build.py
+PASS python compile: tools/ds-gates/fixtures/ds-lab-fresh/clean/ds/tools/build.py
+PASS javascript syntax: tools/ds-gates/fixtures/ds-lowend/bad/ds/dist/index.js
+PASS javascript syntax: tools/ds-gates/fixtures/ds-lowend/clean/ds/dist/index.js
+PASS CSS balanced delimiters: tools/ds-gates/fixtures/ds-raw-values/bad/ds/src/base.css
+PASS CSS balanced delimiters: tools/ds-gates/fixtures/ds-raw-values/clean/ds/src/base.css
+PASS CSS balanced delimiters: tools/ds-gates/fixtures/ds-registry/domains-ok/ds/src/components/MovementRow/MovementRow.css
+PASS CSS balanced delimiters: tools/ds-gates/fixtures/ds-registry/domains-unregistered/ds/src/components/MovementRow/MovementRow.css
+PASS CSS balanced delimiters: tools/ds-gates/fixtures/ds-structure/bad/ds/src/components/FooCard/FooCard.css
+PASS CSS balanced delimiters: tools/ds-gates/fixtures/ds-structure/clean/ds/src/components/Button/Button.css
+PASS CSS balanced delimiters: tools/ds-gates/fixtures/ds-structure/clean/ds/src/components/SidePanel/SidePanel.css
+PASS python compile: tools/ds-gates/probe-a16-side-panel.py
+PASS python compile: tools/ds-gates/probe-a17-hero-200.py
+PASS python compile: tools/ds-gates/probe-a17-touch.py
+PASS python compile: tools/ds-gates/probe-a3-trim.py
+PASS python compile: tools/ds-gates/probe-a4-src-single.py
+PASS python compile: tools/ds-gates/probe-chips-press.py
+PASS python compile: tools/ds-gates/probe-segmented-48.py
+PASS python compile: tools/ds-gates/probe-sheet480.py
+PASS python compile: tools/ds-gates/run-ds-gates.py
+PASS python compile: tools/extract-identity-baselines.py
+PASS python compile: tools/hardcoded-text-check.py
+PASS python compile: tools/integration-boundaries-check.py
+PASS python compile: tools/labels-doc-build.py
+PASS python compile: tools/labels-override-check.py
+PASS python compile: tools/light-calendar-check.py
+PASS python compile: tools/light-data-check.py
+PASS python compile: tools/light-release-check.py
+PASS python compile: tools/light-static-check.py
+PASS python compile: tools/link-check.py
+PASS python compile: tools/manifest-build.py
+PASS python compile: tools/mobile-experience-check.py
+PASS python compile: tools/numeric-geometry-check.py
+PASS python compile: tools/preview-runtime-check.py
+PASS python compile: tools/preview-server.py
+PASS python compile: tools/product-context-check.py
+PASS python compile: tools/screen-check.py
+PASS python compile: tools/text-scale-check.py
+PASS python compile: tools/ui-system-showcase-check.py
+PASS python compile: tools/visual-baseline-capture.py
+PASS python compile: tools/visual-regression-check.py
+PASS changed active links: AGENTS.md
+PASS changed active links: CHANGELOG.md
+PASS changed active links: DESIGN.md
+PASS changed active links: README.md
+PASS changed active links: components/access-gateway/README.md
+PASS defined required CSS tokens: components/access-gateway/auth-screens.css
+PASS no new hardcoded CSS palette: components/access-gateway/auth-screens.css
+PASS changed active links: components/access-gateway/example-usage.html
+PASS changed active links: components/access-gateway/google-sign-in-usage.html
+PASS changed active links: components/access-gateway/google-welcome-usage.html
+PASS changed active links: components/access-gateway/new-user-welcome-usage.html
+PASS changed active links: components/access-gateway/returning-user-welcome-usage.html
+PASS changed active links: components/access-gateway/specification.md
+PASS changed active links: components/access-gateway/splash-usage.html
+PASS defined required CSS tokens: components/access-gateway/welcome.css
+PASS Google light palette confined to provider selector
+PASS no new hardcoded CSS palette: components/access-gateway/welcome.css
+PASS changed active links: components/account-settings/example-usage.html
+PASS changed active links: components/account-settings/specification.md
+PASS changed active links: components/buttons/specification.md
+PASS defined required CSS tokens: components/carousel/carousel.css
+PASS no new hardcoded CSS palette: components/carousel/carousel.css
+PASS changed active links: components/carousel/specification.md
+PASS changed active links: components/compositions/calendar-context.md
+PASS defined required CSS tokens: components/compositions/error-retry.css
+PASS no new hardcoded CSS palette: components/compositions/error-retry.css
+PASS changed active links: components/compositions/specification.md
+PASS defined required CSS tokens: components/data/data.css
+PASS no new hardcoded CSS palette: components/data/data.css
+PASS changed active links: components/data/example-usage.html
+PASS changed active links: components/data/specification.md
+PASS defined required CSS tokens: components/fields/fields.css
+PASS no new hardcoded CSS palette: components/fields/fields.css
+PASS changed active links: components/fields/specification.md
+PASS defined required CSS tokens: components/info-strip/info-strip-peek.css
+PASS no new hardcoded CSS palette: components/info-strip/info-strip-peek.css
+PASS changed active links: components/info-strip/specification.md
+PASS changed active links: components/messages/specification.md
+PASS changed active links: components/metric-comparison/example-usage.html
+PASS changed active links: components/metric-comparison/specification.md
+PASS changed active links: components/navigation/action-sheet.md
+PASS defined required CSS tokens: components/navigation/navigation.css
+PASS no new hardcoded CSS palette: components/navigation/navigation.css
+PASS changed active links: components/navigation/specification.md
+PASS changed active links: components/order-schedule/example-usage.html
+PASS defined required CSS tokens: components/order-schedule/order-schedule.css
+PASS no new hardcoded CSS palette: components/order-schedule/order-schedule.css
+PASS changed active links: components/order-schedule/specification.md
+PASS changed active links: components/organization/specification.md
+PASS defined required CSS tokens: components/product-context/product-context.css
+PASS no new hardcoded CSS palette: components/product-context/product-context.css
+PASS changed active links: components/product-context/specification.md
+PASS changed active links: components/screen/README.md
+PASS changed active links: components/screen/example-usage.html
+PASS defined required CSS tokens: components/screen/screen.css
+PASS no new hardcoded CSS palette: components/screen/screen.css
+PASS changed active links: components/screen/specification.md
+PASS defined required CSS tokens: components/selection/picker.css
+PASS no new hardcoded CSS palette: components/selection/picker.css
+PASS defined required CSS tokens: components/selection/selection.css
+PASS no new hardcoded CSS palette: components/selection/selection.css
+PASS changed active links: components/selection/specification.md
+PASS defined required CSS tokens: components/surfaces/curves.css
+PASS no new hardcoded CSS palette: components/surfaces/curves.css
+PASS changed active links: components/surfaces/specification.md
+PASS changed active links: docs/API.md
+PASS changed active links: docs/COMPONENT-INVENTORY.md
+PASS changed active links: docs/COMPOSITIONS.md
+PASS changed active links: docs/DECISIONS.md
+PASS changed active links: docs/DESIGN-FOUNDATIONS.md
+PASS changed active links: docs/DEVICE-CHECKLIST.md
+PASS changed active links: docs/GETTING-STARTED.md
+PASS changed active links: docs/HANDOFF.md
+PASS changed active links: docs/LABELS.md
+PASS changed active links: docs/NATIVE-BEHAVIOR.md
+PASS changed active links: docs/SCREEN-PATTERNS.md
+PASS changed active links: docs/STATUS.md
+PASS changed active links: docs/SYSTEM-CONTRACTS.md
+PASS changed active links: docs/TESTING.md
+PASS changed active links: docs/brand/reference/MERGE-MAP.md
+PASS changed active links: docs/brand/reference/README-DELTA.md
+PASS changed active links: docs/brand/reference/README.md
+PASS changed active links: docs/brand/reference/audit/FINAL-AUDIT.md
+PASS changed active links: docs/brand/reference/audit/RELEASE-CHECKLIST.md
+PASS changed active links: docs/brand/reference/docs/00-REPOSITORY-SCOPE.md
+PASS changed active links: docs/brand/reference/docs/01-FILE-NAMING-RULES.md
+PASS changed active links: docs/brand/reference/docs/02-MASTER-SOURCE.md
+PASS changed active links: docs/brand/reference/docs/03-COLOR-VARIANTS.md
+PASS changed active links: docs/brand/reference/docs/04-PNG-EXPORTS.md
+PASS changed active links: docs/brand/reference/docs/05-PLATFORM-ICONS.md
+PASS changed active links: docs/brand/reference/docs/06-USAGE-SPEC.md
+PASS changed active links: docs/brand/reference/docs/07-IMPLEMENTATION-REFERENCE.md
+PASS changed active links: docs/design-system/ACCOUNT-PANEL-1.0.md
+PASS changed active links: docs/design-system/BRIEF-ADDENDUM-1.6.md
+PASS changed active links: docs/design-system/BRIEF-ADDENDUM-1.7.md
+PASS changed active links: docs/design-system/BRIEF-CHANGELOG.md
+PASS changed active links: docs/design-system/BRIEF.md
+PASS changed active links: docs/design-system/MANAGE-COMPONENTS-SPECS-1.0.md
+PASS changed active links: docs/design-system/VISUAL-REVIEW-1.0.md
+PASS changed active links: docs/design-system/batch2/BATCH2-SPECS-ADDENDUM.md
+PASS changed active links: docs/design-system/batch2/BATCH2-SPECS.md
+PASS changed active links: docs/plans/access-gateway-2026-11-18/auth-screen-compositions.md
+PASS changed active links: docs/plans/access-gateway-2026-11-18/google-only-access-gateway.md
+PASS changed active links: docs/plans/component-readiness-2026-11-17/PLAN.md
+PASS changed active links: docs/plans/design-system-1.6/PLAN.md
+PASS changed active links: docs/plans/design-system-1.6/REPORT.md
+PASS changed active links: docs/plans/design-system-batch1/OWNER-CHECKLIST.md
+PASS changed active links: docs/plans/design-system-batch1/PLAN.md
+PASS changed active links: docs/plans/design-system-batch1/REPORT.md
+PASS changed active links: docs/plans/design-system-batch2/PLAN-B.md
+PASS changed active links: docs/plans/design-system-batch2/PLAN-DELIVERY.md
+PASS changed active links: docs/plans/design-system-batch2/PLAN-MANAGE.md
+PASS changed active links: docs/plans/design-system-batch2/PLAN-SIM.md
+PASS changed active links: docs/plans/design-system-batch2/PLAN.md
+PASS changed active links: docs/plans/design-system-batch2/REPORT-B.md
+PASS changed active links: docs/plans/design-system-batch2/REPORT-DELIVERY.md
+PASS changed active links: docs/plans/design-system-batch2/REPORT-MERGE.md
+PASS changed active links: docs/plans/design-system-batch2/REPORT.md
+PASS changed active links: docs/plans/design-system-batch2/VISUAL-AUDIT.md
+PASS changed active links: docs/plans/design-system-batch2/VISUAL-REVIEW-B.md
+PASS changed active links: docs/plans/design-system-batch2/closure-b/batch-results.md
+PASS changed active links: docs/plans/integration-readiness-2026-11-21/PLAN.md
+PASS changed active links: docs/plans/integration-readiness-2026-11-21/REPORT.md
+PASS changed active links: docs/plans/integration-readiness-round2-2026-11-22/PLAN.md
+PASS changed active links: docs/plans/integration-readiness-round2-2026-11-22/REPORT.md
+PASS changed active links: docs/plans/native-device-lab-round3/PLAN.md
+PASS changed active links: docs/plans/native-device-lab-round3/REPORT.md
+PASS changed active links: docs/plans/owner-feedback/2026-11-27.md
+PASS changed active links: docs/product-context/COVERAGE.md
+PASS changed active links: docs/references/micro-auth/README.md
+PASS changed active links: docs/references/micro-auth/SOURCE.md
+PASS changed active links: docs/references/micro-auth/USE-IN-NEW-SYSTEM.md
+PASS changed active links: docs/references/micro-delivery/micro-delivery-ux-spec-v3.1.md
+PASS changed active links: docs/references/micro-manage/COVERAGE.md
+PASS changed active links: docs/references/micro-manage/MANAGE-TEXT-REFERENCE.md
+PASS changed active links: docs/references/micro-manage/MANAGE-UI-COMPONENTS.md
+PASS changed active links: docs/references/micro-manage/MANAGE-VS-UI-CONFLICTS.md
+PASS changed active links: ds/CHANGELOG.md
+PASS changed active links: ds/README.md
+PASS changed active links: ds/USAGE.md
+PASS changed active links: ds/consumer-test/index.html
+PASS defined required CSS tokens: ds/consumer-test/src/consumer.css
+PASS no new hardcoded CSS palette: ds/consumer-test/src/consumer.css
+PASS defined required CSS tokens: ds/consumer-test/src/tailwind-bridge.css
+PASS no new hardcoded CSS palette: ds/consumer-test/src/tailwind-bridge.css
+PASS changed active links: ds/lab/index.html
+PASS defined required CSS tokens: ds/lab/src/app.css
+PASS no new hardcoded CSS palette: ds/lab/src/app.css
+PASS defined required CSS tokens: ds/src/base.css
+PASS no new hardcoded CSS palette: ds/src/base.css
+PASS defined required CSS tokens: ds/src/card-shell.css
+PASS no new hardcoded CSS palette: ds/src/card-shell.css
+PASS defined required CSS tokens: ds/src/components/ActionBar/ActionBar.css
+PASS no new hardcoded CSS palette: ds/src/components/ActionBar/ActionBar.css
+PASS changed active links: ds/src/components/ActionBar/README.md
+PASS defined required CSS tokens: ds/src/components/ActivityLog/ActivityLog.css
+PASS no new hardcoded CSS palette: ds/src/components/ActivityLog/ActivityLog.css
+PASS changed active links: ds/src/components/ActivityLog/README.md
+PASS defined required CSS tokens: ds/src/components/AgendaList/AgendaList.css
+PASS no new hardcoded CSS palette: ds/src/components/AgendaList/AgendaList.css
+PASS changed active links: ds/src/components/AgendaList/README.md
+PASS defined required CSS tokens: ds/src/components/AmountField/AmountField.css
+PASS no new hardcoded CSS palette: ds/src/components/AmountField/AmountField.css
+PASS changed active links: ds/src/components/AmountField/README.md
+PASS defined required CSS tokens: ds/src/components/AmountKeypad/AmountKeypad.css
+PASS no new hardcoded CSS palette: ds/src/components/AmountKeypad/AmountKeypad.css
+PASS changed active links: ds/src/components/AmountKeypad/README.md
+PASS defined required CSS tokens: ds/src/components/AmountVisibilityToggle/AmountVisibilityToggle.css
+PASS no new hardcoded CSS palette: ds/src/components/AmountVisibilityToggle/AmountVisibilityToggle.css
+PASS changed active links: ds/src/components/AmountVisibilityToggle/README.md
+PASS defined required CSS tokens: ds/src/components/AskAboutThis/AskAboutThis.css
+PASS no new hardcoded CSS palette: ds/src/components/AskAboutThis/AskAboutThis.css
+PASS defined required CSS tokens: ds/src/components/AskAnswer/AskAnswer.css
+PASS no new hardcoded CSS palette: ds/src/components/AskAnswer/AskAnswer.css
+PASS defined required CSS tokens: ds/src/components/AskButton/AskButton.css
+PASS no new hardcoded CSS palette: ds/src/components/AskButton/AskButton.css
+PASS changed active links: ds/src/components/AskButton/README.md
+PASS defined required CSS tokens: ds/src/components/AskComputedResult/AskComputedResult.css
+PASS no new hardcoded CSS palette: ds/src/components/AskComputedResult/AskComputedResult.css
+PASS defined required CSS tokens: ds/src/components/AskContextChip/AskContextChip.css
+PASS no new hardcoded CSS palette: ds/src/components/AskContextChip/AskContextChip.css
+PASS defined required CSS tokens: ds/src/components/AskLimit/AskLimit.css
+PASS no new hardcoded CSS palette: ds/src/components/AskLimit/AskLimit.css
+PASS defined required CSS tokens: ds/src/components/AskNavResult/AskNavResult.css
+PASS no new hardcoded CSS palette: ds/src/components/AskNavResult/AskNavResult.css
+PASS defined required CSS tokens: ds/src/components/AskPanel/AskPanel.css
+PASS no new hardcoded CSS palette: ds/src/components/AskPanel/AskPanel.css
+PASS defined required CSS tokens: ds/src/components/AskThinking/AskThinking.css
+PASS no new hardcoded CSS palette: ds/src/components/AskThinking/AskThinking.css
+PASS defined required CSS tokens: ds/src/components/AskUserMessage/AskUserMessage.css
+PASS no new hardcoded CSS palette: ds/src/components/AskUserMessage/AskUserMessage.css
+PASS defined required CSS tokens: ds/src/components/BalanceRow/BalanceRow.css
+PASS no new hardcoded CSS palette: ds/src/components/BalanceRow/BalanceRow.css
+PASS defined required CSS tokens: ds/src/components/Button/Button.css
+PASS no new hardcoded CSS palette: ds/src/components/Button/Button.css
+PASS changed active links: ds/src/components/Button/README.md
+PASS defined required CSS tokens: ds/src/components/ChartBars/ChartBars.css
+PASS no new hardcoded CSS palette: ds/src/components/ChartBars/ChartBars.css
+PASS defined required CSS tokens: ds/src/components/ChartCard/ChartCard.css
+PASS no new hardcoded CSS palette: ds/src/components/ChartCard/ChartCard.css
+PASS defined required CSS tokens: ds/src/components/ChartCompare/ChartCompare.css
+PASS no new hardcoded CSS palette: ds/src/components/ChartCompare/ChartCompare.css
+PASS defined required CSS tokens: ds/src/components/ChartLine/ChartLine.css
+PASS no new hardcoded CSS palette: ds/src/components/ChartLine/ChartLine.css
+PASS defined required CSS tokens: ds/src/components/ChartRanked/ChartRanked.css
+PASS no new hardcoded CSS palette: ds/src/components/ChartRanked/ChartRanked.css
+PASS defined required CSS tokens: ds/src/components/ChartStacked/ChartStacked.css
+PASS no new hardcoded CSS palette: ds/src/components/ChartStacked/ChartStacked.css
+PASS defined required CSS tokens: ds/src/components/Checkbox/Checkbox.css
+PASS no new hardcoded CSS palette: ds/src/components/Checkbox/Checkbox.css
+PASS changed active links: ds/src/components/Checkbox/README.md
+PASS defined required CSS tokens: ds/src/components/ChoiceGrid/ChoiceGrid.css
+PASS no new hardcoded CSS palette: ds/src/components/ChoiceGrid/ChoiceGrid.css
+PASS defined required CSS tokens: ds/src/components/ConfirmSheet/ConfirmSheet.css
+PASS no new hardcoded CSS palette: ds/src/components/ConfirmSheet/ConfirmSheet.css
+PASS changed active links: ds/src/components/ConfirmSheet/README.md
+PASS defined required CSS tokens: ds/src/components/ContactBar/ContactBar.css
+PASS no new hardcoded CSS palette: ds/src/components/ContactBar/ContactBar.css
+PASS changed active links: ds/src/components/ContactBar/README.md
+PASS defined required CSS tokens: ds/src/components/ContextBar/ContextBar.css
+PASS no new hardcoded CSS palette: ds/src/components/ContextBar/ContextBar.css
+PASS changed active links: ds/src/components/ContextBar/README.md
+PASS defined required CSS tokens: ds/src/components/DataTable/DataTable.css
+PASS no new hardcoded CSS palette: ds/src/components/DataTable/DataTable.css
+PASS changed active links: ds/src/components/DataTable/README.md
+PASS defined required CSS tokens: ds/src/components/DateLine/DateLine.css
+PASS no new hardcoded CSS palette: ds/src/components/DateLine/DateLine.css
+PASS defined required CSS tokens: ds/src/components/DatePicker/DatePicker.css
+PASS no new hardcoded CSS palette: ds/src/components/DatePicker/DatePicker.css
+PASS changed active links: ds/src/components/DatePicker/README.md
+PASS defined required CSS tokens: ds/src/components/DateQuickChips/DateQuickChips.css
+PASS no new hardcoded CSS palette: ds/src/components/DateQuickChips/DateQuickChips.css
+PASS changed active links: ds/src/components/DateQuickChips/README.md
+PASS defined required CSS tokens: ds/src/components/DayTimeline/DayTimeline.css
+PASS no new hardcoded CSS palette: ds/src/components/DayTimeline/DayTimeline.css
+PASS changed active links: ds/src/components/DayTimeline/README.md
+PASS defined required CSS tokens: ds/src/components/DebtCard/DebtCard.css
+PASS no new hardcoded CSS palette: ds/src/components/DebtCard/DebtCard.css
+PASS changed active links: ds/src/components/DebtCard/README.md
+PASS defined required CSS tokens: ds/src/components/DebtSummary/DebtSummary.css
+PASS no new hardcoded CSS palette: ds/src/components/DebtSummary/DebtSummary.css
+PASS changed active links: ds/src/components/DebtSummary/README.md
+PASS defined required CSS tokens: ds/src/components/DecisionCard/DecisionCard.css
+PASS no new hardcoded CSS palette: ds/src/components/DecisionCard/DecisionCard.css
+PASS defined required CSS tokens: ds/src/components/DeliveryRequestCard/DeliveryRequestCard.css
+PASS no new hardcoded CSS palette: ds/src/components/DeliveryRequestCard/DeliveryRequestCard.css
+PASS changed active links: ds/src/components/DeliveryRequestCard/README.md
+PASS defined required CSS tokens: ds/src/components/Disclosure/Disclosure.css
+PASS no new hardcoded CSS palette: ds/src/components/Disclosure/Disclosure.css
+PASS changed active links: ds/src/components/Disclosure/README.md
+PASS defined required CSS tokens: ds/src/components/DriverApprovalCard/DriverApprovalCard.css
+PASS no new hardcoded CSS palette: ds/src/components/DriverApprovalCard/DriverApprovalCard.css
+PASS defined required CSS tokens: ds/src/components/DriverApprovalStatus/DriverApprovalStatus.css
+PASS no new hardcoded CSS palette: ds/src/components/DriverApprovalStatus/DriverApprovalStatus.css
+PASS changed active links: ds/src/components/DriverApprovalStatus/README.md
+PASS defined required CSS tokens: ds/src/components/DriverCard/DriverCard.css
+PASS no new hardcoded CSS palette: ds/src/components/DriverCard/DriverCard.css
+PASS defined required CSS tokens: ds/src/components/DriverJobCard/DriverJobCard.css
+PASS no new hardcoded CSS palette: ds/src/components/DriverJobCard/DriverJobCard.css
+PASS changed active links: ds/src/components/DriverJobCard/README.md
+PASS defined required CSS tokens: ds/src/components/DurationPicker/DurationPicker.css
+PASS no new hardcoded CSS palette: ds/src/components/DurationPicker/DurationPicker.css
+PASS changed active links: ds/src/components/DurationPicker/README.md
+PASS defined required CSS tokens: ds/src/components/EmptyState/EmptyState.css
+PASS no new hardcoded CSS palette: ds/src/components/EmptyState/EmptyState.css
+PASS changed active links: ds/src/components/EmptyState/README.md
+PASS defined required CSS tokens: ds/src/components/EntityMark/EntityMark.css
+PASS no new hardcoded CSS palette: ds/src/components/EntityMark/EntityMark.css
+PASS changed active links: ds/src/components/EntityMark/README.md
+PASS defined required CSS tokens: ds/src/components/ErrorState/ErrorState.css
+PASS no new hardcoded CSS palette: ds/src/components/ErrorState/ErrorState.css
+PASS changed active links: ds/src/components/ErrorState/README.md
+PASS defined required CSS tokens: ds/src/components/EvidenceSlot/EvidenceSlot.css
+PASS no new hardcoded CSS palette: ds/src/components/EvidenceSlot/EvidenceSlot.css
+PASS changed active links: ds/src/components/EvidenceSlot/README.md
+PASS defined required CSS tokens: ds/src/components/FilterChips/FilterChips.css
+PASS no new hardcoded CSS palette: ds/src/components/FilterChips/FilterChips.css
+PASS changed active links: ds/src/components/FilterChips/README.md
+PASS defined required CSS tokens: ds/src/components/FundCard/FundCard.css
+PASS no new hardcoded CSS palette: ds/src/components/FundCard/FundCard.css
+PASS changed active links: ds/src/components/FundCard/README.md
+PASS defined required CSS tokens: ds/src/components/FundPicker/FundPicker.css
+PASS no new hardcoded CSS palette: ds/src/components/FundPicker/FundPicker.css
+PASS changed active links: ds/src/components/FundPicker/README.md
+PASS defined required CSS tokens: ds/src/components/Gallery/Gallery.css
+PASS no new hardcoded CSS palette: ds/src/components/Gallery/Gallery.css
+PASS changed active links: ds/src/components/Gallery/README.md
+PASS defined required CSS tokens: ds/src/components/GoogleSignInSlot/GoogleSignInSlot.css
+PASS no new hardcoded CSS palette: ds/src/components/GoogleSignInSlot/GoogleSignInSlot.css
+PASS changed active links: ds/src/components/GoogleSignInSlot/README.md
+PASS defined required CSS tokens: ds/src/components/GuestShell/GuestShell.css
+PASS no new hardcoded CSS palette: ds/src/components/GuestShell/GuestShell.css
+PASS changed active links: ds/src/components/GuestShell/README.md
+PASS defined required CSS tokens: ds/src/components/HeroSurface/HeroSurface.css
+PASS no new hardcoded CSS palette: ds/src/components/HeroSurface/HeroSurface.css
+PASS changed active links: ds/src/components/HeroSurface/README.md
+PASS defined required CSS tokens: ds/src/components/IconButton/IconButton.css
+PASS no new hardcoded CSS palette: ds/src/components/IconButton/IconButton.css
+PASS changed active links: ds/src/components/IconButton/README.md
+PASS defined required CSS tokens: ds/src/components/InlineBanner/InlineBanner.css
+PASS no new hardcoded CSS palette: ds/src/components/InlineBanner/InlineBanner.css
+PASS changed active links: ds/src/components/InlineBanner/README.md
+PASS defined required CSS tokens: ds/src/components/InsightCard/InsightCard.css
+PASS no new hardcoded CSS palette: ds/src/components/InsightCard/InsightCard.css
+PASS defined required CSS tokens: ds/src/components/IssueProposalCard/IssueProposalCard.css
+PASS no new hardcoded CSS palette: ds/src/components/IssueProposalCard/IssueProposalCard.css
+PASS changed active links: ds/src/components/IssueProposalCard/README.md
+PASS defined required CSS tokens: ds/src/components/JobTrack/JobTrack.css
+PASS no new hardcoded CSS palette: ds/src/components/JobTrack/JobTrack.css
+PASS changed active links: ds/src/components/JobTrack/README.md
+PASS defined required CSS tokens: ds/src/components/KeyValueList/KeyValueList.css
+PASS no new hardcoded CSS palette: ds/src/components/KeyValueList/KeyValueList.css
+PASS changed active links: ds/src/components/KeyValueList/README.md
+PASS defined required CSS tokens: ds/src/components/LedgerRow/LedgerRow.css
+PASS no new hardcoded CSS palette: ds/src/components/LedgerRow/LedgerRow.css
+PASS defined required CSS tokens: ds/src/components/LineItemRow/LineItemRow.css
+PASS no new hardcoded CSS palette: ds/src/components/LineItemRow/LineItemRow.css
+PASS defined required CSS tokens: ds/src/components/LinkedObjects/LinkedObjects.css
+PASS no new hardcoded CSS palette: ds/src/components/LinkedObjects/LinkedObjects.css
+PASS changed active links: ds/src/components/LinkedObjects/README.md
+PASS defined required CSS tokens: ds/src/components/ListingCard/ListingCard.css
+PASS no new hardcoded CSS palette: ds/src/components/ListingCard/ListingCard.css
+PASS changed active links: ds/src/components/ListingCard/README.md
+PASS defined required CSS tokens: ds/src/components/ListingEditor/ListingEditor.css
+PASS no new hardcoded CSS palette: ds/src/components/ListingEditor/ListingEditor.css
+PASS changed active links: ds/src/components/ListingEditor/README.md
+PASS defined required CSS tokens: ds/src/components/ListingStatusBadge/ListingStatusBadge.css
+PASS no new hardcoded CSS palette: ds/src/components/ListingStatusBadge/ListingStatusBadge.css
+PASS changed active links: ds/src/components/ListingStatusBadge/README.md
+PASS defined required CSS tokens: ds/src/components/LocationSlot/LocationSlot.css
+PASS no new hardcoded CSS palette: ds/src/components/LocationSlot/LocationSlot.css
+PASS changed active links: ds/src/components/LocationSlot/README.md
+PASS defined required CSS tokens: ds/src/components/LockedDetails/LockedDetails.css
+PASS no new hardcoded CSS palette: ds/src/components/LockedDetails/LockedDetails.css
+PASS changed active links: ds/src/components/LockedDetails/README.md
+PASS defined required CSS tokens: ds/src/components/Metric/Metric.css
+PASS no new hardcoded CSS palette: ds/src/components/Metric/Metric.css
+PASS changed active links: ds/src/components/Metric/README.md
+PASS defined required CSS tokens: ds/src/components/MetricSmall/MetricSmall.css
+PASS no new hardcoded CSS palette: ds/src/components/MetricSmall/MetricSmall.css
+PASS changed active links: ds/src/components/MetricSmall/README.md
+PASS defined required CSS tokens: ds/src/components/Money/Money.css
+PASS no new hardcoded CSS palette: ds/src/components/Money/Money.css
+PASS changed active links: ds/src/components/Money/README.md
+PASS defined required CSS tokens: ds/src/components/MonthGrid/MonthGrid.css
+PASS no new hardcoded CSS palette: ds/src/components/MonthGrid/MonthGrid.css
+PASS changed active links: ds/src/components/MonthGrid/README.md
+PASS defined required CSS tokens: ds/src/components/MovementRow/MovementRow.css
+PASS no new hardcoded CSS palette: ds/src/components/MovementRow/MovementRow.css
+PASS changed active links: ds/src/components/MovementRow/README.md
+PASS defined required CSS tokens: ds/src/components/MovementTypeControl/MovementTypeControl.css
+PASS no new hardcoded CSS palette: ds/src/components/MovementTypeControl/MovementTypeControl.css
+PASS changed active links: ds/src/components/MovementTypeControl/README.md
+PASS defined required CSS tokens: ds/src/components/NameField/NameField.css
+PASS no new hardcoded CSS palette: ds/src/components/NameField/NameField.css
+PASS defined required CSS tokens: ds/src/components/NextActionCard/NextActionCard.css
+PASS no new hardcoded CSS palette: ds/src/components/NextActionCard/NextActionCard.css
+PASS defined required CSS tokens: ds/src/components/NotificationCenter/NotificationCenter.css
+PASS no new hardcoded CSS palette: ds/src/components/NotificationCenter/NotificationCenter.css
+PASS changed active links: ds/src/components/NotificationCenter/README.md
+PASS defined required CSS tokens: ds/src/components/NotificationsButton/NotificationsButton.css
+PASS no new hardcoded CSS palette: ds/src/components/NotificationsButton/NotificationsButton.css
+PASS changed active links: ds/src/components/NotificationsButton/README.md
+PASS defined required CSS tokens: ds/src/components/ObjectCard/ObjectCard.css
+PASS no new hardcoded CSS palette: ds/src/components/ObjectCard/ObjectCard.css
+PASS changed active links: ds/src/components/ObjectCard/README.md
+PASS defined required CSS tokens: ds/src/components/ObjectRow/ObjectRow.css
+PASS no new hardcoded CSS palette: ds/src/components/ObjectRow/ObjectRow.css
+PASS changed active links: ds/src/components/ObjectRow/README.md
+PASS defined required CSS tokens: ds/src/components/ObjectSheet/ObjectSheet.css
+PASS no new hardcoded CSS palette: ds/src/components/ObjectSheet/ObjectSheet.css
+PASS changed active links: ds/src/components/ObjectSheet/README.md
+PASS defined required CSS tokens: ds/src/components/OrderCard/OrderCard.css
+PASS no new hardcoded CSS palette: ds/src/components/OrderCard/OrderCard.css
+PASS changed active links: ds/src/components/OrderCard/README.md
+PASS defined required CSS tokens: ds/src/components/OrderRow/OrderRow.css
+PASS no new hardcoded CSS palette: ds/src/components/OrderRow/OrderRow.css
+PASS defined required CSS tokens: ds/src/components/PageHeader/PageHeader.css
+PASS no new hardcoded CSS palette: ds/src/components/PageHeader/PageHeader.css
+PASS changed active links: ds/src/components/PageHeader/README.md
+PASS defined required CSS tokens: ds/src/components/PartyPicker/PartyPicker.css
+PASS no new hardcoded CSS palette: ds/src/components/PartyPicker/PartyPicker.css
+PASS changed active links: ds/src/components/PartyPicker/README.md
+PASS defined required CSS tokens: ds/src/components/PaymentProgress/PaymentProgress.css
+PASS no new hardcoded CSS palette: ds/src/components/PaymentProgress/PaymentProgress.css
+PASS changed active links: ds/src/components/PaymentProgress/README.md
+PASS defined required CSS tokens: ds/src/components/PeriodSwitcher/PeriodSwitcher.css
+PASS no new hardcoded CSS palette: ds/src/components/PeriodSwitcher/PeriodSwitcher.css
+PASS changed active links: ds/src/components/PeriodSwitcher/README.md
+PASS defined required CSS tokens: ds/src/components/PermissionNotice/PermissionNotice.css
+PASS no new hardcoded CSS palette: ds/src/components/PermissionNotice/PermissionNotice.css
+PASS changed active links: ds/src/components/PermissionNotice/README.md
+PASS defined required CSS tokens: ds/src/components/PhotoUploader/PhotoUploader.css
+PASS no new hardcoded CSS palette: ds/src/components/PhotoUploader/PhotoUploader.css
+PASS changed active links: ds/src/components/PhotoUploader/README.md
+PASS defined required CSS tokens: ds/src/components/PriceTierBuilder/PriceTierBuilder.css
+PASS no new hardcoded CSS palette: ds/src/components/PriceTierBuilder/PriceTierBuilder.css
+PASS changed active links: ds/src/components/PriceTierBuilder/README.md
+PASS defined required CSS tokens: ds/src/components/PriceTierTable/PriceTierTable.css
+PASS no new hardcoded CSS palette: ds/src/components/PriceTierTable/PriceTierTable.css
+PASS changed active links: ds/src/components/PriceTierTable/README.md
+PASS defined required CSS tokens: ds/src/components/ProjectSwitcher/ProjectSwitcher.css
+PASS no new hardcoded CSS palette: ds/src/components/ProjectSwitcher/ProjectSwitcher.css
+PASS changed active links: ds/src/components/ProjectSwitcher/README.md
+PASS defined required CSS tokens: ds/src/components/QuantityStepper/QuantityStepper.css
+PASS no new hardcoded CSS palette: ds/src/components/QuantityStepper/QuantityStepper.css
+PASS changed active links: ds/src/components/QuantityStepper/README.md
+PASS defined required CSS tokens: ds/src/components/QuickActions/QuickActions.css
+PASS no new hardcoded CSS palette: ds/src/components/QuickActions/QuickActions.css
+PASS defined required CSS tokens: ds/src/components/QuoteCard/QuoteCard.css
+PASS no new hardcoded CSS palette: ds/src/components/QuoteCard/QuoteCard.css
+PASS changed active links: ds/src/components/QuoteCard/README.md
+PASS changed active links: ds/src/components/Radio/README.md
+PASS defined required CSS tokens: ds/src/components/Radio/Radio.css
+PASS no new hardcoded CSS palette: ds/src/components/Radio/Radio.css
+PASS defined required CSS tokens: ds/src/components/RatingStars/RatingStars.css
+PASS no new hardcoded CSS palette: ds/src/components/RatingStars/RatingStars.css
+PASS defined required CSS tokens: ds/src/components/ReportItem/ReportItem.css
+PASS no new hardcoded CSS palette: ds/src/components/ReportItem/ReportItem.css
+PASS changed active links: ds/src/components/ReportSheet/README.md
+PASS defined required CSS tokens: ds/src/components/ReportSheet/ReportSheet.css
+PASS no new hardcoded CSS palette: ds/src/components/ReportSheet/ReportSheet.css
+PASS defined required CSS tokens: ds/src/components/ReviewCard/ReviewCard.css
+PASS no new hardcoded CSS palette: ds/src/components/ReviewCard/ReviewCard.css
+PASS defined required CSS tokens: ds/src/components/ReviewQueueItem/ReviewQueueItem.css
+PASS no new hardcoded CSS palette: ds/src/components/ReviewQueueItem/ReviewQueueItem.css
+PASS defined required CSS tokens: ds/src/components/RouteLine/RouteLine.css
+PASS no new hardcoded CSS palette: ds/src/components/RouteLine/RouteLine.css
+PASS changed active links: ds/src/components/SaveState/README.md
+PASS defined required CSS tokens: ds/src/components/SaveState/SaveState.css
+PASS no new hardcoded CSS palette: ds/src/components/SaveState/SaveState.css
+PASS changed active links: ds/src/components/SearchField/README.md
+PASS defined required CSS tokens: ds/src/components/SearchField/SearchField.css
+PASS no new hardcoded CSS palette: ds/src/components/SearchField/SearchField.css
+PASS changed active links: ds/src/components/Section/README.md
+PASS defined required CSS tokens: ds/src/components/Section/Section.css
+PASS no new hardcoded CSS palette: ds/src/components/Section/Section.css
+PASS changed active links: ds/src/components/SegmentedControl/README.md
+PASS defined required CSS tokens: ds/src/components/SegmentedControl/SegmentedControl.css
+PASS no new hardcoded CSS palette: ds/src/components/SegmentedControl/SegmentedControl.css
+PASS changed active links: ds/src/components/Sheet/README.md
+PASS defined required CSS tokens: ds/src/components/Sheet/Sheet.css
+PASS no new hardcoded CSS palette: ds/src/components/Sheet/Sheet.css
+PASS changed active links: ds/src/components/SidePanel/README.md
+PASS defined required CSS tokens: ds/src/components/SidePanel/SidePanel.css
+PASS no new hardcoded CSS palette: ds/src/components/SidePanel/SidePanel.css
+PASS changed active links: ds/src/components/Skeleton/README.md
+PASS defined required CSS tokens: ds/src/components/Skeleton/Skeleton.css
+PASS no new hardcoded CSS palette: ds/src/components/Skeleton/Skeleton.css
+PASS changed active links: ds/src/components/SlideToConfirm/README.md
+PASS defined required CSS tokens: ds/src/components/SlideToConfirm/SlideToConfirm.css
+PASS no new hardcoded CSS palette: ds/src/components/SlideToConfirm/SlideToConfirm.css
+PASS changed active links: ds/src/components/SlotPicker/README.md
+PASS defined required CSS tokens: ds/src/components/SlotPicker/SlotPicker.css
+PASS no new hardcoded CSS palette: ds/src/components/SlotPicker/SlotPicker.css
+PASS defined required CSS tokens: ds/src/components/Statement/Statement.css
+PASS no new hardcoded CSS palette: ds/src/components/Statement/Statement.css
+PASS changed active links: ds/src/components/StatusBadge/README.md
+PASS defined required CSS tokens: ds/src/components/StatusBadge/StatusBadge.css
+PASS no new hardcoded CSS palette: ds/src/components/StatusBadge/StatusBadge.css
+PASS changed active links: ds/src/components/StatusTrack/README.md
+PASS defined required CSS tokens: ds/src/components/StatusTrack/StatusTrack.css
+PASS no new hardcoded CSS palette: ds/src/components/StatusTrack/StatusTrack.css
+PASS changed active links: ds/src/components/SupplierHeader/README.md
+PASS defined required CSS tokens: ds/src/components/SupplierHeader/SupplierHeader.css
+PASS no new hardcoded CSS palette: ds/src/components/SupplierHeader/SupplierHeader.css
+PASS changed active links: ds/src/components/Surface/README.md
+PASS defined required CSS tokens: ds/src/components/Surface/Surface.css
+PASS no new hardcoded CSS palette: ds/src/components/Surface/Surface.css
+PASS changed active links: ds/src/components/TabBar/README.md
+PASS defined required CSS tokens: ds/src/components/TabBar/TabBar.css
+PASS no new hardcoded CSS palette: ds/src/components/TabBar/TabBar.css
+PASS changed active links: ds/src/components/TextArea/README.md
+PASS defined required CSS tokens: ds/src/components/TextArea/TextArea.css
+PASS no new hardcoded CSS palette: ds/src/components/TextArea/TextArea.css
+PASS changed active links: ds/src/components/TextField/README.md
+PASS defined required CSS tokens: ds/src/components/TextField/TextField.css
+PASS no new hardcoded CSS palette: ds/src/components/TextField/TextField.css
+PASS changed active links: ds/src/components/Tile/README.md
+PASS defined required CSS tokens: ds/src/components/Tile/Tile.css
+PASS no new hardcoded CSS palette: ds/src/components/Tile/Tile.css
+PASS changed active links: ds/src/components/TimePicker/README.md
+PASS defined required CSS tokens: ds/src/components/TimePicker/TimePicker.css
+PASS no new hardcoded CSS palette: ds/src/components/TimePicker/TimePicker.css
+PASS defined required CSS tokens: ds/src/components/Toast/Toast.css
+PASS no new hardcoded CSS palette: ds/src/components/Toast/Toast.css
+PASS changed active links: ds/src/components/Toggle/README.md
+PASS defined required CSS tokens: ds/src/components/Toggle/Toggle.css
+PASS no new hardcoded CSS palette: ds/src/components/Toggle/Toggle.css
+PASS changed active links: ds/src/components/TransferRow/README.md
+PASS defined required CSS tokens: ds/src/components/TransferRow/TransferRow.css
+PASS no new hardcoded CSS palette: ds/src/components/TransferRow/TransferRow.css
+PASS changed active links: ds/src/components/VoiceInput/README.md
+PASS defined required CSS tokens: ds/src/components/VoiceInput/VoiceInput.css
+PASS no new hardcoded CSS palette: ds/src/components/VoiceInput/VoiceInput.css
+PASS changed active links: ds/src/components/WeekStrip/README.md
+PASS defined required CSS tokens: ds/src/components/WeekStrip/WeekStrip.css
+PASS no new hardcoded CSS palette: ds/src/components/WeekStrip/WeekStrip.css
+PASS changed active links: ds/src/components/Well/README.md
+PASS defined required CSS tokens: ds/src/components/Well/Well.css
+PASS no new hardcoded CSS palette: ds/src/components/Well/Well.css
+PASS defined required CSS tokens: ds/src/error-row.css
+PASS no new hardcoded CSS palette: ds/src/error-row.css
+PASS defined required CSS tokens: ds/src/fonts/fonts.css
+PASS no new hardcoded CSS palette: ds/src/fonts/fonts.css
+PASS defined required CSS tokens: ds/src/icons/icons.css
+PASS no new hardcoded CSS palette: ds/src/icons/icons.css
+PASS defined required CSS tokens: ds/src/one-line.css
+PASS no new hardcoded CSS palette: ds/src/one-line.css
+PASS defined required CSS tokens: ds/src/styles.css
+PASS no new hardcoded CSS palette: ds/src/styles.css
+PASS defined required CSS tokens: ds/src/tokens/tailwind-theme.css
+PASS no new hardcoded CSS palette: ds/src/tokens/tailwind-theme.css
+PASS changed active links: examples/esm-app/index.html
+PASS changed active links: examples/vanilla-app/auth-screens/new-user.html
+PASS changed active links: examples/vanilla-app/auth-screens/returning-user.html
+PASS changed active links: examples/vanilla-app/auth-screens/sign-in.html
+PASS changed active links: examples/vanilla-app/auth-screens/splash.html
+PASS changed active links: examples/vanilla-app/composed.html
+PASS changed active links: examples/vanilla-app/index.html
+PASS changed active links: previews/buttons/example-usage.html
+PASS changed active links: previews/buttons/index.html
+PASS changed active links: previews/carousel/example-usage.html
+PASS changed active links: previews/carousel/index.html
+PASS changed active links: previews/compositions/error-retry-example.html
+PASS changed active links: previews/compositions/form-example.html
+PASS changed active links: previews/concepts/index.html
+PASS changed active links: previews/data/example-usage.html
+PASS changed active links: previews/data/index.html
+PASS changed active links: previews/device-lab/README.md
+PASS defined required CSS tokens: previews/device-lab/device-lab.css
+PASS no new hardcoded CSS palette: previews/device-lab/device-lab.css
+PASS changed active links: previews/device-lab/index.html
+PASS changed active links: previews/device-lab/standalone.html
+PASS changed active links: previews/ds-lab/standalone.html
+PASS changed active links: previews/fields/example-usage.html
+PASS changed active links: previews/fields/index.html
+PASS changed active links: previews/index.html
+PASS changed active links: previews/info-strip/comparison.html
+PASS changed active links: previews/info-strip/index.html
+PASS changed active links: previews/integration-boundaries/containers.html
+PASS changed active links: previews/integration-boundaries/index.html
+PASS changed active links: previews/integration-boundaries/layers.html
+PASS changed active links: previews/integration-boundaries/lifecycle.html
+PASS changed active links: previews/messages/example-usage.html
+PASS changed active links: previews/messages/index.html
+PASS changed active links: previews/mobile-capabilities/actions.html
+PASS changed active links: previews/mobile-capabilities/calendar-summary.html
+PASS changed active links: previews/mobile-capabilities/calendar-tasks.html
+PASS changed active links: previews/mobile-capabilities/protected-form.html
+PASS changed active links: previews/mobile-experience/login.html
+PASS changed active links: previews/mobile-experience/menu.html
+PASS changed active links: previews/mobile-experience/tasks.html
+PASS changed active links: previews/navigation/example-usage.html
+PASS changed active links: previews/navigation/index.html
+PASS changed active links: previews/organization/example-usage.html
+PASS changed active links: previews/organization/index.html
+PASS changed active links: previews/product-context/index.html
+PASS changed active links: previews/product-context/lab.html
+PASS changed active links: previews/readable-acceptance/index.html
+PASS changed active links: previews/readable-source/index.html
+PASS changed active links: previews/screen/index.html
+PASS changed active links: previews/selection/example-usage.html
+PASS changed active links: previews/selection/index.html
+PASS changed active links: previews/surfaces/index.html
+PASS changed active links: previews/system/index.html
+PASS changed active links: previews/ui-system-showcase/README.md
+PASS changed active links: previews/ui-system-showcase/index.html
+PASS defined required CSS tokens: previews/ui-system-showcase/showcase.css
+PASS no new hardcoded CSS palette: previews/ui-system-showcase/showcase.css
+PASS changed active links: previews/ui-system-showcase/standalone.html
+PASS changed active links: reports/t-migration-review.md
+PASS defined required CSS tokens: shared/tokens.css
+PASS no new hardcoded CSS palette: shared/tokens.css
+PASS changed active links: tools/README.md
+PASS changed active links: tools/ci/README.md
+PASS changed active links: tools/ds-gates/fixtures/ds-a11y/bad/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-a11y/clean/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-bidi/bad/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-bidi/clean/page.html
+PASS defined required CSS tokens: tools/ds-gates/fixtures/ds-browsers/bad/ds/src/base.css
+PASS no new hardcoded CSS palette: tools/ds-gates/fixtures/ds-browsers/bad/ds/src/base.css
+PASS defined required CSS tokens: tools/ds-gates/fixtures/ds-browsers/clean/ds/src/base.css
+PASS no new hardcoded CSS palette: tools/ds-gates/fixtures/ds-browsers/clean/ds/src/base.css
+PASS changed active links: tools/ds-gates/fixtures/ds-compose/bad/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-compose/clean/page.html
+PASS defined required CSS tokens: tools/ds-gates/fixtures/ds-dup/bad/ds/src/components/Button/Button.css
+PASS no new hardcoded CSS palette: tools/ds-gates/fixtures/ds-dup/bad/ds/src/components/Button/Button.css
+PASS defined required CSS tokens: tools/ds-gates/fixtures/ds-dup/bad/ds/src/components/Tile/Tile.css
+PASS no new hardcoded CSS palette: tools/ds-gates/fixtures/ds-dup/bad/ds/src/components/Tile/Tile.css
+PASS defined required CSS tokens: tools/ds-gates/fixtures/ds-dup/clean/ds/src/components/Button/Button.css
+PASS no new hardcoded CSS palette: tools/ds-gates/fixtures/ds-dup/clean/ds/src/components/Button/Button.css
+PASS defined required CSS tokens: tools/ds-gates/fixtures/ds-dup/clean/ds/src/components/Tile/Tile.css
+PASS no new hardcoded CSS palette: tools/ds-gates/fixtures/ds-dup/clean/ds/src/components/Tile/Tile.css
+PASS changed active links: tools/ds-gates/fixtures/ds-font-shift/bad/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-font-shift/clean/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-hidden-amounts/bad/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-hidden-amounts/clean/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-lab-fresh/bad/previews/ds-lab/standalone.html
+PASS changed active links: tools/ds-gates/fixtures/ds-lab-fresh/clean/previews/ds-lab/standalone.html
+PASS changed active links: tools/ds-gates/fixtures/ds-lab-live/bad/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-lab-live/clean/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-layout/bad/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-layout/clean/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-measure/bad/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-measure/clean/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-measure/domains-missing-file/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-measure/domains-ok/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-money/bad/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-money/clean/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-motion/bad/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-motion/clean/page.html
+PASS defined required CSS tokens: tools/ds-gates/fixtures/ds-raw-values/bad/ds/src/base.css
+PASS no new hardcoded CSS palette: tools/ds-gates/fixtures/ds-raw-values/bad/ds/src/base.css
+PASS defined required CSS tokens: tools/ds-gates/fixtures/ds-raw-values/clean/ds/src/base.css
+PASS no new hardcoded CSS palette: tools/ds-gates/fixtures/ds-raw-values/clean/ds/src/base.css
+PASS changed active links: tools/ds-gates/fixtures/ds-registry/bad/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-registry/clean/page.html
+PASS defined required CSS tokens: tools/ds-gates/fixtures/ds-registry/domains-ok/ds/src/components/MovementRow/MovementRow.css
+PASS no new hardcoded CSS palette: tools/ds-gates/fixtures/ds-registry/domains-ok/ds/src/components/MovementRow/MovementRow.css
+PASS changed active links: tools/ds-gates/fixtures/ds-registry/domains-ok/page.html
+PASS defined required CSS tokens: tools/ds-gates/fixtures/ds-registry/domains-unregistered/ds/src/components/MovementRow/MovementRow.css
+PASS no new hardcoded CSS palette: tools/ds-gates/fixtures/ds-registry/domains-unregistered/ds/src/components/MovementRow/MovementRow.css
+PASS changed active links: tools/ds-gates/fixtures/ds-registry/domains-unregistered/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-signal/bad-chart-exempt/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-signal/bad-mark-drawing/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-signal/bad/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-signal/clean/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-signal/compose/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-small-screen/bad/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-small-screen/clean/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-standalone-mode/bad/previews/ds-lab/standalone.html
+PASS changed active links: tools/ds-gates/fixtures/ds-standalone-mode/clean/previews/ds-lab/standalone.html
+PASS changed active links: tools/ds-gates/fixtures/ds-standalone-mode/rootlike/previews/ds-lab/standalone.html
+PASS changed active links: tools/ds-gates/fixtures/ds-states-exempt-scope/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-states/bad/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-states/clean/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-structure/bad/docs/plans/design-system-batch1/REPORT.md
+PASS defined required CSS tokens: tools/ds-gates/fixtures/ds-structure/bad/ds/src/components/FooCard/FooCard.css
+PASS no new hardcoded CSS palette: tools/ds-gates/fixtures/ds-structure/bad/ds/src/components/FooCard/FooCard.css
+PASS changed active links: tools/ds-gates/fixtures/ds-structure/clean/docs/plans/design-system-batch1/REPORT.md
+PASS defined required CSS tokens: tools/ds-gates/fixtures/ds-structure/clean/ds/src/components/Button/Button.css
+PASS no new hardcoded CSS palette: tools/ds-gates/fixtures/ds-structure/clean/ds/src/components/Button/Button.css
+PASS defined required CSS tokens: tools/ds-gates/fixtures/ds-structure/clean/ds/src/components/SidePanel/SidePanel.css
+PASS no new hardcoded CSS palette: tools/ds-gates/fixtures/ds-structure/clean/ds/src/components/SidePanel/SidePanel.css
+PASS changed active links: tools/ds-gates/fixtures/ds-tabular/bad/page.html
+PASS changed active links: tools/ds-gates/fixtures/ds-tabular/clean/page.html
+PASS legacy Dark values retained unchanged and gated inert
+PASS official accent and primary unchanged
+PASS baseline token values unchanged against identity baseline
+PASS logo v2 assets unchanged
+PASS no removed source or dead removed-chart imports
+PASS branch descends from diff base
+PASS git diff --check (repository-owned files)
+PASS no high-signal credential added in diff
+1134/1134 PASS
+
+--- stderr ---
+warning: exhaustive rename detection was skipped due to too many files.
+warning: you may want to set your diff.renameLimit variable to at least 3081 and retry the command.
+tools/ds-gates/ds-money.py:46: SyntaxWarning: invalid escape sequence '\s'
+  const unitToken = /(^|[\s(«>])د(?=$|[\s»)،.…؟!<])/;
+tools/ds-gates/ds-money.py:46: SyntaxWarning: invalid escape sequence '\s'
+  const unitToken = /(^|[\s(«>])د(?=$|[\s»)،.…؟!<])/;
+warning: exhaustive rename detection was skipped due to too many files.
+warning: you may want to set your diff.renameLimit variable to at least 3081 and retry the command.
+warning: exhaustive rename detection was skipped due to too many files.
+warning: you may want to set your diff.renameLimit variable to at least 3081 and retry the command.
+
