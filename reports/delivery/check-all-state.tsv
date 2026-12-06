@@ -28,3 +28,4 @@ ds-lab-open	total: 2 ok, 0 failed
 ds-lab-live	total: 2 ok, 8 failed
 ds-states/chromium	604 elements via slices 0:40+40:120+120:280+280:440+440:604 — total: 0 failed (after fixes)
 ds-states/webkit	same slices — total: 0 failed (after fixes)
+ds-lab-live/chromium	full catalog run (706 pressed) — 4 inert → fixed (favorites wiring + --selected class, 200bcc6e); final parallel rerun running
