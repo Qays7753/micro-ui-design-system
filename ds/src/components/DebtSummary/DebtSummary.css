@@ -38,6 +38,9 @@
 
 .mds-debt-summary-label {
   /* type trio shared via .mds-type-label (base.css) */
+  /* ف-خ2 #29: the trio's weight token — was inheriting 400 (the trio
+     class sets no weight), now the token's 500 like Metric's label. */
+  font-weight: var(--mds-type-label-weight);
   color: var(--mds-color-text-secondary);
 }
 
