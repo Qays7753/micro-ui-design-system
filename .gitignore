@@ -6,3 +6,4 @@ ds/micro-ds-*.tgz
 .venv/
 __pycache__/
 core
+.git-creds

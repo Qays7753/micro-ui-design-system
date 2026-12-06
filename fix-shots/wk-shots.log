@@ -1,0 +1,25 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Traceback (most recent call last):
+  File "/home/z/my-project/scripts/webkit-iphone-shots.py", line 23, in <module>
+    pg = session.page(**ctx)
+         ^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/mb5b/tools/ds-gates/common.py", line 384, in page
+    return ctx.new_page()
+           ^^^^^^^^^^^^^^
+  File "/home/z/my-project/mb5b/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 14606, in new_page
+    return mapping.from_impl(self._sync(self._impl_obj.new_page()))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/mb5b/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/home/z/my-project/mb5b/.venv/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 353, in new_page
+    return from_channel(await self._channel.send("newPage", None))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/mb5b/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/mb5b/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+EXIT=1

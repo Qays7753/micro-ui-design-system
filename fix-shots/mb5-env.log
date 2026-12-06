@@ -1,0 +1,3 @@
+    at async installBrowsers (/home/z/my-project/mb5/.venv/lib/python3.12/site-packages/playwright/driver/package/lib/coreBundle.js:70097:5)
+    at async _Command.<anonymous> (/home/z/my-project/mb5/.venv/lib/python3.12/site-packages/playwright/driver/package/lib/coreBundle.js:73670:7)
+WEBKIT-LIBS-OK

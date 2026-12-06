@@ -1,0 +1,5 @@
+ + typing-extensions==4.16.0
+npm notice
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+    at async _Command.<anonymous> (/home/z/my-project/mb5b/.venv/lib/python3.12/site-packages/playwright/driver/package/lib/coreBundle.js:73670:7)
+ENV-READY

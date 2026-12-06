@@ -53,7 +53,7 @@ export function DriverCard({
   const favoriteButton = (
     <button
       type="button"
-      className="mds-driver-card-favorite"
+      className={['mds-driver-card-favorite', favorite ? 'mds-driver-card-favorite--selected' : ''].filter(Boolean).join(' ')}
       aria-pressed={favorite}
       aria-label={t('driver.favoriteOf', { name })}
       onClick={(e) => {

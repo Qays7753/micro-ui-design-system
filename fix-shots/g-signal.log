@@ -1,0 +1,10 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+FAIL ds-signal/terracotta/chromium | 2 violations
+FAIL ds-signal/violation/chromium | m18: 7 signal(s) off surface/brand-anchor: path (fill) on rgb(232, 236, 239); path (fill) on rgb(232, 236, 239); path (fill) on rgb(232, 236, 239); path (fill) on rgb(232, 236, 239); path (fill) on rgb(232, 236, 239)
+FAIL ds-signal/violation/chromium | m20: signal + status-problem in the same surface: div.lab-page (carries path); div.lab-page (carries path); div.lab-page (carries path); div.lab-page (carries path); div.lab-page (carries path)
+FAIL ds-signal/terracotta/webkit | 2 violations
+FAIL ds-signal/violation/webkit | m18: 7 signal(s) off surface/brand-anchor: path (fill) on rgb(232, 236, 239); path (fill) on rgb(232, 236, 239); path (fill) on rgb(232, 236, 239); path (fill) on rgb(232, 236, 239); path (fill) on rgb(232, 236, 239)
+FAIL ds-signal/violation/webkit | m20: signal + status-problem in the same surface: div.lab-page (carries path); div.lab-page (carries path); div.lab-page (carries path); div.lab-page (carries path); div.lab-page (carries path)
+total: 0 ok, 6 failed
+EXIT=1

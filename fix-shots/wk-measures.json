@@ -1,0 +1,509 @@
+{
+ "order-row": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "ledger-row": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "balance-row": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "insight-card": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "statement": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "manage-options": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "manage-compose": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "chart-bars": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "chart-ranked": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "chart-line": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "chart-stacked": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "chart-compare": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "charts-compose": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "ask-context-chip": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "ask-user-message": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "ask-answer": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "ask-computed-result": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "ask-nav-result": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "ask-limit": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "ask-thinking": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "ask-about-this": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "ask-panel": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 3,
+  "worst": [
+   -5,
+   "div.mds-surface.mds-ask-computed"
+  ]
+ },
+ "ask-compose": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "movement-row": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "transfer-row": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "fund-card": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 37,
+  "worst": [
+   -430,
+   "button.mds-card-shell.mds-fund-card"
+  ]
+ },
+ "debt-card": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "debt-summary": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "payment-progress": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "finance-compose": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 37,
+  "worst": [
+   -430,
+   "button.mds-card-shell.mds-fund-card"
+  ]
+ },
+ "delivery-request-card": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "quote-card": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "status-track": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "job-track": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "issue-proposal-card": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "contact-bar": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "evidence-slot": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "location-slot": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "driver-job-card": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "driver-approval-status": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "delivery-compose": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "listing-card": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "gallery": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 6,
+  "worst": [
+   -1058,
+   "div.mds-gallery-item"
+  ]
+ },
+ "price-tier-table": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "supplier-header": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 1,
+  "worst": [
+   360,
+   "span.mds-entity-mark-badge"
+  ]
+ },
+ "report-sheet": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "listing-editor": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "listing-status-badge": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "market-compose": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 1,
+  "worst": [
+   360,
+   "span.mds-entity-mark-badge"
+  ]
+ },
+ "order-card": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "week-strip": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "day-timeline": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "agenda-list": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "slot-picker": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "orders-compose": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 5,
+  "worst": [
+   0,
+   "div.mds-week-strip"
+  ]
+ },
+ "review-queue-item": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "decision-card": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 4,
+  "worst": [
+   -5,
+   "div.mds-surface"
+  ]
+ },
+ "driver-approval-card": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 11,
+  "worst": [
+   -5,
+   "div.mds-surface"
+  ]
+ },
+ "report-item": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ },
+ "review-compose": {
+  "sec": [
+   16,
+   358
+  ],
+  "overflow": 0,
+  "worst": null
+ }
+}

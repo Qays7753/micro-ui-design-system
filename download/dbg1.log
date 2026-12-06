@@ -1,0 +1,71 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+DBG inert: input.mds-amount-field-input «المبلغ»
+  before_el={'cls': 'mds-amount-field-input', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': 'المبلغ', 'value': ''}
+  after_el ={'cls': 'mds-amount-field-input', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': 'المبلغ', 'value': ''}
+  before_pg={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 22066}
+  after_pg ={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 22066}
+DBG inert: button.mds-amount-visibility-toggle.mds-hero-toggle «إخفاء المبالغ»
+  before_el={'cls': 'mds-amount-visibility-toggle mds-hero-toggle', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': 'إظهار المبالغ', 'value': ''}
+  after_el ={'cls': 'mds-amount-visibility-toggle mds-hero-toggle', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': 'إظهار المبالغ', 'value': ''}
+  before_pg={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21738}
+  after_pg ={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21738}
+DBG inert: button.mds-day-timeline-moment «4:00 م · سلمى الحوراني»
+  before_el={'cls': 'mds-day-timeline-moment', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': '4:00 م، سلمى الحوراني', 'value': ''}
+  after_el ={'cls': 'mds-day-timeline-moment', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': '4:00 م، سلمى الحوراني', 'value': ''}
+  before_pg={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21742}
+  after_pg ={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21742}
+DBG inert: button.mds-gallery-nav «السابق»
+  before_el={'cls': 'mds-gallery-nav', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': None, 'value': ''}
+  after_el ={'cls': 'mds-gallery-nav', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': None, 'value': ''}
+  before_pg={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21770}
+  after_pg ={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21770}
+DBG inert: button.mds-gallery-nav «التالي»
+  before_el={'cls': 'mds-gallery-nav', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': None, 'value': ''}
+  after_el ={'cls': 'mds-gallery-nav', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': None, 'value': ''}
+  before_pg={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21770}
+  after_pg ={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21770}
+DBG inert: button.mds-amount-visibility-toggle.mds-hero-toggle «إخفاء المبالغ»
+  before_el={'cls': 'mds-amount-visibility-toggle mds-hero-toggle', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': 'إظهار المبالغ', 'value': ''}
+  after_el ={'cls': 'mds-amount-visibility-toggle mds-hero-toggle', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': 'إظهار المبالغ', 'value': ''}
+  before_pg={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21784}
+  after_pg ={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21784}
+DBG inert: button.mds-quick-actions-chip. «مصروف»
+  before_el={'cls': 'mds-quick-actions-chip ', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': 'مصروف أو شراء', 'value': ''}
+  after_el ={'cls': 'mds-quick-actions-chip ', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': 'مصروف أو شراء', 'value': ''}
+  before_pg={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21822}
+  after_pg ={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21822}
+DBG inert: button.mds-quantity-stepper-button «إنقاص»
+  before_el={'cls': 'mds-quantity-stepper-button', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': 'إنقاص', 'value': ''}
+  after_el ={'cls': 'mds-quantity-stepper-button', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': 'إنقاص', 'value': ''}
+  before_pg={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21853}
+  after_pg ={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21853}
+DBG inert: button.mds-quick-actions-chip. «مصروف»
+  before_el={'cls': 'mds-quick-actions-chip ', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': 'مصروف أو شراء', 'value': ''}
+  after_el ={'cls': 'mds-quick-actions-chip ', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': 'مصروف أو شراء', 'value': ''}
+  before_pg={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21881}
+  after_pg ={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21881}
+DBG inert: button.mds-choice-cell. «كهرباء ومياه»
+  before_el={'cls': 'mds-choice-cell ', 'checked': 'false', 'expanded': None, 'selected': None, 'current': None, 'label': 'كهرباء ومياه', 'value': ''}
+  after_el ={'cls': 'mds-choice-cell ', 'checked': 'false', 'expanded': None, 'selected': None, 'current': None, 'label': 'كهرباء ومياه', 'value': ''}
+  before_pg={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21881}
+  after_pg ={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 21881}
+DBG inert: button.lab-key «سجّل دفعة»
+  before_el={'cls': 'lab-key', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': None, 'value': ''}
+  after_el ={'cls': 'lab-key', 'checked': None, 'expanded': None, 'selected': None, 'current': None, 'label': None, 'value': ''}
+  before_pg={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 22006}
+  after_pg ={'sheets': 0, 'toasts': 0, 'toastText': '', 'hash': '#review-card', 'textLen': 22006}
+FAIL ds-lab-live/catalog/chromium | 625 pressed, 11 inert
+FAIL ds-lab-live/inert/chromium/catalog | inert press: input.mds-amount-field-input «المبلغ»
+FAIL ds-lab-live/inert/chromium/catalog | inert press: button.mds-amount-visibility-toggle.mds-hero-toggle «إخفاء المبالغ»
+FAIL ds-lab-live/inert/chromium/catalog | inert press: button.mds-day-timeline-moment «4:00 م · سلمى الحوراني»
+FAIL ds-lab-live/inert/chromium/catalog | inert press: button.mds-gallery-nav «السابق»
+FAIL ds-lab-live/inert/chromium/catalog | inert press: button.mds-gallery-nav «التالي»
+FAIL ds-lab-live/inert/chromium/catalog | inert press: button.mds-amount-visibility-toggle.mds-hero-toggle «إخفاء المبالغ»
+FAIL ds-lab-live/inert/chromium/catalog | inert press: button.mds-quick-actions-chip. «مصروف»
+FAIL ds-lab-live/inert/chromium/catalog | inert press: button.mds-quantity-stepper-button «إنقاص»
+FAIL ds-lab-live/inert/chromium/catalog | inert press: button.mds-quick-actions-chip. «مصروف»
+FAIL ds-lab-live/inert/chromium/catalog | inert press: button.mds-choice-cell. «كهرباء ومياه»
+FAIL ds-lab-live/inert/chromium/catalog | inert press: button.lab-key «سجّل دفعة»
+PASS ds-lab-live/compose/chromium | 21 presses, every one changed its element or the page, view toggle flips
+total: 1 ok, 12 failed
+EXIT=1

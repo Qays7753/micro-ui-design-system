@@ -1,0 +1,28 @@
+{
+  "gate": "ds-states",
+  "target": "/home/z/my-project/micro-ui-design-system",
+  "exit": 1,
+  "checks": [
+    {
+      "id": "ds-states/interaction/chromium",
+      "ok": false,
+      "detail": "361 interactive elements, 2 violations"
+    },
+    {
+      "id": "ds-states/violation/chromium",
+      "ok": false,
+      "detail": "<button> «.» shows no :disabled style change (23.2)"
+    },
+    {
+      "id": "ds-states/violation/chromium",
+      "ok": false,
+      "detail": "<button> «ررنا العباديفستان خط» shows no :disabled style change (23.2)"
+    },
+    {
+      "id": "ds-states/exempt-scope-fixture",
+      "ok": true,
+      "detail": "bare data-ds-exempt stays scanned; view-toggle excluded"
+    }
+  ],
+  "failed": 3
+}

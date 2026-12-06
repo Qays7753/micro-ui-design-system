@@ -261,7 +261,14 @@ function DriverCardGarden() {
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['driver.a9New'].text}</span>
         <div className="lab-driver-grid">
-          <DriverCard name="خالد سعيد" rating={{ isNew: true }} meta="فان · عمّان · 12 طلباً" onPress={() => {}} />
+          <DriverCard
+            name="خالد سعيد"
+            rating={{ isNew: true }}
+            meta="فان · عمّان · 12 طلباً"
+            favorite={favs.includes('خالد')}
+            onFavorite={() => toggle('خالد')}
+            onPress={() => {}}
+          />
         </div>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['driver.a9Self'].text}</span>
@@ -276,6 +283,8 @@ function DriverCardGarden() {
             rating={{ value: '4.7', count: 31 }}
             meta="بكب · ماركا"
             routeHint={{ day: 'الثلاثاء', time: '10:00 ص' }}
+            favorite={favs.includes('سامي')}
+            onFavorite={() => toggle('سامي')}
             onPress={() => {}}
           />
         </div>
