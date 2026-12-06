@@ -323,6 +323,8 @@ export const tokens = {
     "button-min-width": 96,
     "icon-button": 48,
     "overlay-button": 32,
+    "quick-action": 80,
+    "quick-action-min": "4.5em",
     "field": 56,
     "amount-field": 72,
     "search": 52,
