@@ -60,6 +60,7 @@ export function Toast({
       role="status"
       onFocus={pause}
       onBlur={resume}
+      data-ds-check="toast"
       {...rest}
     >
       <span className="mds-toast-text">{label}</span>

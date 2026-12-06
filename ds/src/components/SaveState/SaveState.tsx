@@ -69,6 +69,7 @@ export function SaveState({
       className={classes}
       role={saveState === 'failed' ? 'alert' : undefined}
       aria-busy={saveState === 'sending' || undefined}
+      data-ds-check="save-state"
       {...rest}
     >
       {icon}

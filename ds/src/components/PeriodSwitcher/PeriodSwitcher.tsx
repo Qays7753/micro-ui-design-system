@@ -90,7 +90,7 @@ export function PeriodSwitcher({
   const classes = ['mds-period-switcher', className].filter(Boolean).join(' ');
 
   return (
-    <div ref={ref} id={id} style={style} className={classes} data-size={normalized.size} {...rest}>
+    <div ref={ref} id={id} style={style} className={classes} data-size={normalized.size} data-ds-check="period-switcher" {...rest}>
       <IconButton
         label={t(stepWord(normalized.size, -1))}
         onPress={() => onChange?.(stepPeriod(normalized, weekStart, -1))}

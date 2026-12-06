@@ -43,6 +43,7 @@ export function AmountVisibilityToggle({
       ref={ref}
       id={id}
       style={style}
+      data-ds-check="amount-visibility-toggle"
       {...rest}
       type="button"
       className={classes}

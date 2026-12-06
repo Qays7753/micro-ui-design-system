@@ -50,6 +50,7 @@ export function FilterChips({
       className={['mds-filter-chips', className].filter(Boolean).join(' ')}
       role="group"
       aria-label={label}
+      data-ds-check="filter-chips"
       {...rest}
     >
       {leading.map((chip) => (

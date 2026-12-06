@@ -45,7 +45,7 @@ export function TextArea({
     .join(' ');
 
   return (
-    <div id={id} style={style} className={classes} {...rest}>
+    <div id={id} style={style} className={classes} data-ds-check="text-area" {...rest}>
       <label className="mds-text-area-label mds-type-label" htmlFor={id ?? reactId}>
         {label}
         {optional ? <span className="mds-text-area-optional mds-type-caption">{t('field.optional')}</span> : null}

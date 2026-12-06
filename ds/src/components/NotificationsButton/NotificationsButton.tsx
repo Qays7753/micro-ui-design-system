@@ -51,6 +51,7 @@ export function NotificationsButton({
       type="button"
       className={classes}
       aria-label={name}
+      data-ds-check="notifications-button"
       {...rest}
       {...pressProps}
     >

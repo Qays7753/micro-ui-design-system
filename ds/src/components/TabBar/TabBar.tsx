@@ -83,6 +83,7 @@ export function TabBar({
       style={style}
       className={['mds-tab-bar', className].filter(Boolean).join(' ')}
       role="tablist"
+      data-ds-check="tab-bar"
       {...rest}
     >
       {childrenArray.map((child, index) => {

@@ -32,6 +32,7 @@ export function EmptyState({
       id={id}
       style={style}
       className={['mds-empty-state', className].filter(Boolean).join(' ')}
+      data-ds-check="empty-state"
       {...rest}
     >
       <p className="mds-empty-state-sentence">{label}</p>

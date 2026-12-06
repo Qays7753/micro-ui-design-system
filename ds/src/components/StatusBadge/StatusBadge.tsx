@@ -57,7 +57,7 @@ export function StatusBadge({
     .join(' ');
 
   return (
-    <span ref={ref} id={id} style={style} className={classes} {...rest}>
+    <span ref={ref} id={id} style={style} className={classes} data-ds-check="status-badge" {...rest}>
       {/* key remounts the content on a tone change so the quick cross-fade
           of 23.14 replays (BRIEF: تغيّر حالة الشارة — تلاشٍ متقاطع). */}
       <span className="mds-status-badge-content" key={tone}>

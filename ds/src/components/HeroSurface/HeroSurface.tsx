@@ -127,7 +127,7 @@ export function HeroSurface({
   const classes = ['mds-hero-surface', className].filter(Boolean).join(' ');
 
   return (
-    <section ref={ref} id={id} style={style} className={classes} {...rest}>
+    <section ref={ref} id={id} style={style} className={classes} data-ds-check="hero-surface" {...rest}>
       <header className="mds-hero-header">
         <span className="mds-hero-label">{label}</span>
         <AmountVisibilityToggle className="mds-hero-toggle" onChange={onChange} />

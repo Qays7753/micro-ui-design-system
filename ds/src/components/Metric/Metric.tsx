@@ -56,7 +56,7 @@ export function Metric({
   const classes = ['mds-metric', className].filter(Boolean).join(' ');
 
   return (
-    <div ref={ref} id={id} style={style} className={classes} {...rest}>
+    <div ref={ref} id={id} style={style} className={classes} data-ds-check="metric" {...rest}>
       <span className="mds-metric-label mds-type-label">{label}</span>
       <p className="mds-metric-amount">
         {loading ? (

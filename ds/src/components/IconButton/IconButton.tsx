@@ -51,6 +51,7 @@ export function IconButton({
       ref={ref}
       id={id}
       style={style}
+      data-ds-check="icon-button"
       {...rest}
       {...pressProps}
       type="button"

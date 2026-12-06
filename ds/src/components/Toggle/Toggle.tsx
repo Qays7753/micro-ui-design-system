@@ -41,7 +41,7 @@ export function Toggle({
     .join(' ');
 
   return (
-    <label ref={ref} id={id} style={style} className={classes} {...rest}>
+    <label ref={ref} id={id} style={style} className={classes} data-ds-check="toggle" {...rest}>
       <input
         type="checkbox"
         className="mds-toggle-input mds-sr-input"

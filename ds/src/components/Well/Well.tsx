@@ -17,6 +17,7 @@ export function Well({ children, className, id, style, ref, ...rest }: WellProps
       id={id}
       style={style}
       className={['mds-well', className].filter(Boolean).join(' ')}
+      data-ds-check="well"
       {...rest}
     >
       {children}

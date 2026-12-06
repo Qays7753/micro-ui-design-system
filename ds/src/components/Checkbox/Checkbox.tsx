@@ -51,7 +51,7 @@ export function Checkbox({
     .join(' ');
 
   return (
-    <label ref={ref} id={id} style={style} className={classes} {...rest}>
+    <label ref={ref} id={id} style={style} className={classes} data-ds-check="checkbox" {...rest}>
       <input
         type="checkbox"
         className="mds-checkbox-input mds-sr-input"
