@@ -422,8 +422,6 @@ export const tokens = {
     "tab-item-max-width": 120,
     "entity-badge": 18,
     "entity-badge-overlap": 4,
-    "choice-cell": 72,
-    "choice-grid-2col-max": 279,
     "line-item-stepper": 160,
     "review-card-1col-max": 239,
     "rating-star": 32,
