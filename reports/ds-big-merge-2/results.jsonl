@@ -44,3 +44,17 @@
 {"gate": "numeric-geometry", "status": "OK", "rc": 0, "tail": "RESULT 51/51 passed; 0 failed", "seconds": 4.9}
 {"gate": "ui-system-showcase", "status": "OK", "rc": 0, "tail": "VERIFICATION: 126 PASS / 0 FAIL -> /tmp/micro-showcase-check-hwfk798e/verification.txt", "seconds": 74.0}
 {"gate": "preview-runtime", "status": "OK", "rc": 0, "tail": "119/119 PASS", "seconds": 117.3}
+{"gate": "ds-standalone-mode", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 3.4}
+{"gate": "ds-lab-fresh", "status": "OK", "rc": 0, "tail": "total: 1 ok, 0 failed", "seconds": 2.8}
+{"gate": "ds-measure", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 7.2}
+{"gate": "ds-a11y", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 4.7}
+{"gate": "ds-motion", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 8.0}
+{"gate": "ds-hidden-amounts", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 4.5}
+{"gate": "ds-lab-open", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 38.5}
+{"gate": "ds-font-shift", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 3.2}
+{"gate": "ds-tabular", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 4.6}
+{"gate": "ds-bidi", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 4.7}
+{"gate": "ds-small-screen", "status": "FAIL", "rc": 1, "tail": "total: 0 ok, 8 failed", "seconds": 5.3}
+{"gate": "ds-signal", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 5.3}
+{"gate": "ds-layout", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 79.6}
+{"gate": "ds-small-screen", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 5.3}

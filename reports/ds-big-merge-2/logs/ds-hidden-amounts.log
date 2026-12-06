@@ -1,0 +1,11 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-hidden-amounts.py
+[exit 0 after 4.5s]
+
+--- stdout ---
+PASS ds-hidden-amounts/hidden/chromium | 4 hidden amounts: •••• + د, zero digit leaks
+PASS ds-hidden-amounts/hidden/webkit | 4 hidden amounts: •••• + د, zero digit leaks
+total: 2 ok, 0 failed
+
+--- stderr ---
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+

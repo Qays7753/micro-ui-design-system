@@ -60,6 +60,13 @@
   justify-content: center;
   width: var(--mds-size-touch-min);
   height: var(--mds-size-touch-min);
+  /* The copy target HOLDS its 48 ground under flex-row pressure (the أ17/#25
+     idiom, DIAGNOSIS-PHONE #25: a long number beside it squeezed the button
+     to 44×48 — measured at the big merge #2 on both engines). No shrink,
+     and the floors keep the box at touch-min whatever the row does. */
+  flex: 0 0 auto;
+  min-inline-size: var(--mds-size-touch-min);
+  min-block-size: var(--mds-size-touch-min);
   margin-inline-start: auto;
   border: none;
   background: none;

@@ -625,19 +625,24 @@ function DeliveryCompose() {
       {(true || view === 'bookings') && (
         <>
           {/* O-09 item 2: «بانتظار قرارك» — ObjectRow decision rows. */}
+          {/* The trailing sm buttons ride the interactive ObjectRow itself
+              (the whole row is the touch zone, 23.3's «the 48 zone comes
+              from the container row») — the documented lab exemption
+              (Button.css's own note; ds-small-screen's floor stays 48
+              everywhere else). */}
           <Section label={t('title.needsYou')} caption={2}>
             <ObjectRow
               label="عمر الزعبي يطلب 5 د"
               caption="بدل 4 د · الحجز 20931"
               leading={<StatusBadge tone="waiting" label={ar['delivery.priceChange'].text} />}
-              trailing={<Button variant="secondary" size="sm" onPress={() => fire('وافق')}>{ar['delivery.approve'].text}</Button>}
+              trailing={<Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => fire('وافق')}>{ar['delivery.approve'].text}</Button>}
               onPress={() => fire('O-10')}
             />
             <ObjectRow
               label="سلّم عمر الزعبي الغرض إلى رنا"
               caption="الحجز 20931"
               leading={<StatusBadge tone="done" label={ar['delivery.arrived'].text} />}
-              trailing={<Button variant="secondary" size="sm" onPress={() => fire('كل شيء سليم')}>{ar['delivery.allFine'].text}</Button>}
+              trailing={<Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => fire('كل شيء سليم')}>{ar['delivery.allFine'].text}</Button>}
               onPress={() => {}}
             />
           </Section>
