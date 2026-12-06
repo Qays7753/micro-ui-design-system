@@ -44,7 +44,6 @@ export function FilterChips({
 
   return (
     <div
-      data-ds-check="filter-chips"
       ref={ref}
       id={id}
       style={style}

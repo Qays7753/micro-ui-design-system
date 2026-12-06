@@ -48,7 +48,6 @@ export function IconButton({
 
   return (
     <button
-      data-ds-check="icon-button"
       ref={ref}
       id={id}
       style={style}

@@ -19,7 +19,6 @@ export function Skeleton({
 }: SkeletonProps) {
   return (
     <span
-      data-ds-check="skeleton"
       ref={ref}
       id={id}
       style={style}

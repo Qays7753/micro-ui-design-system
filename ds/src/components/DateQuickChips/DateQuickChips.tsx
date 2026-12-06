@@ -84,7 +84,6 @@ export function DateQuickChips({
 
   return (
     <div
-      data-ds-check="date-quick-chips"
       ref={ref}
       id={id}
       style={style}

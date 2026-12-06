@@ -76,7 +76,6 @@ export function ObjectRow({
 
   return (
     <Root
-      data-ds-check="object-row"
       ref={ref as never}
       id={id}
       style={style}

@@ -171,7 +171,6 @@ export function MonthGrid({
       className={classes}
       role="grid"
       aria-label={gridName}
-      data-ds-check="month-grid"
       data-month={`${String(anchor.month).padStart(2, '0')}/${anchor.year}`}
       onKeyDown={mode === 'view' ? undefined : (event) => walkArrows(event)}
       data-ds-check="month-grid"

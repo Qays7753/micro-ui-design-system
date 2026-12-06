@@ -74,7 +74,6 @@ export function Tile({
 
   return (
     <button
-      data-ds-check="tile"
       ref={ref}
       id={id}
       style={style}

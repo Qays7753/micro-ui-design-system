@@ -149,7 +149,6 @@ export function Button({
 
   return (
     <button
-      data-ds-check="button"
       ref={ref}
       id={id}
       style={style}

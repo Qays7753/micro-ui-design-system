@@ -60,7 +60,6 @@ export function ActionBar({
 
   return (
     <div
-      data-ds-check="action-bar"
       ref={ref}
       id={id}
       style={{ ...keyboardPin, ...style }}

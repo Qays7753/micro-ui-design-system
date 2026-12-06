@@ -38,7 +38,6 @@ export function AskButton({
 
   return (
     <button
-      data-ds-check="ask-button"
       ref={ref}
       id={id}
       style={style}
