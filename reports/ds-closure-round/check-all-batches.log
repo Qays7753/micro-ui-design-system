@@ -224,3 +224,36 @@ Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HO
 === gate: ds-states -> OK | total: 3 ok, 0 failed (1614s)
 === gate: ds-lab-live (tools/ds-gates/ds-lab-live.py)
 === gate: ds-lab-live -> OK | total: 4 ok, 0 failed (1466s)
+
+===== batch 4 — 2026-12-06 19:12:58 =====
+=== gate: visual-regression (tools/visual-regression-check.py --out reports/ds-closure-round/visual)
+HEAD is now at db7ce1b7 docs(round2): close R5-R8 with clean-copy evidence (25/25 + typecheck + lint at e984444) and complete R9 final report
+visual-regression: building package inside worktree (v0.2.0)
+visual-regression: command failed (1): node tools/build-package.mjs
+Preparing worktree (detached HEAD db7ce1b7)
+node:internal/modules/package_json_reader:331
+  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+        ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'esbuild' imported from /tmp/micro-visual-ref-a76fnztv/tools/build-package.mjs
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v24.23.0
+=== gate: visual-regression -> FAIL | visual-regression: command failed (1): node tools/build-package.mjs (0s)
+=== gate: git-diff-check (-c import subprocess; raise SystemExit(subprocess.run(['git','diff','--check'], capture_output=True, text=True).returncode))
+=== gate: git-diff-check -> OK (0s)
+
+===== batch 4 — 2026-12-06 19:17:49 =====
+=== gate: visual-regression -> OK | compared: 63  passed: 53  allowed: 10  failed: 0 (the first run failed on the missing root node_modules inside the reference worktree — installed with npm ci and re-run directly; identical command)
+=== gate: git-diff-check -> OK

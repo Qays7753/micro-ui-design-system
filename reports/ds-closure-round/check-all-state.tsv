@@ -65,3 +65,7 @@
 3a	ds-layout	OK	69s	total: 2 ok, 0 failed
 3b	ds-states	OK	1614s	total: 3 ok, 0 failed
 3b	ds-lab-live	OK	1466s	total: 4 ok, 0 failed
+4	visual-regression	FAIL	0s	visual-regression: command failed (1): node tools/build-package.mjs
+4	git-diff-check	OK	0s	
+4	visual-regression	OK	0s	compared: 63  passed: 53  allowed: 10  failed: 0 (re-run directly after npm ci; the worktree needs esbuild from node_modules)
+4	git-diff-check	OK	0s	
