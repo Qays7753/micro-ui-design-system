@@ -63,3 +63,5 @@
 3a	ds-small-screen	OK	5s	total: 2 ok, 0 failed
 3a	ds-signal	OK	5s	total: 2 ok, 0 failed
 3a	ds-layout	OK	69s	total: 2 ok, 0 failed
+3b	ds-states	OK	1614s	total: 3 ok, 0 failed
+3b	ds-lab-live	OK	1466s	total: 4 ok, 0 failed

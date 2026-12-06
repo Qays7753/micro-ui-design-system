@@ -218,3 +218,9 @@ Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HO
 === gate: ds-signal -> OK | total: 2 ok, 0 failed (5s)
 === gate: ds-layout (tools/ds-gates/ds-layout.py)
 === gate: ds-layout -> OK | total: 2 ok, 0 failed (69s)
+
+===== batch 3b — 2026-12-06 18:17:35 =====
+=== gate: ds-states (tools/ds-gates/ds-states.py)
+=== gate: ds-states -> OK | total: 3 ok, 0 failed (1614s)
+=== gate: ds-lab-live (tools/ds-gates/ds-lab-live.py)
+=== gate: ds-lab-live -> OK | total: 4 ok, 0 failed (1466s)
