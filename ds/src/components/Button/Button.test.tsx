@@ -392,3 +392,16 @@ describe('Button saveState determinism (the third agent\'s timing request — DI
     expect(container.querySelector('.mds-button-check')).not.toBeNull();
   });
 });
+
+describe('Button sm touch region (DIAGNOSIS-PHONE #23 — أ17)', () => {
+  it('the drawn pill stays 44 while the hit region rides the pseudo to touch-min', () => {
+    const css = readFileSync(join(__dirname, 'Button.css'), 'utf8');
+    expect(css).toContain('min-height: var(--mds-size-button-compact)');
+    expect(css).toContain('.mds-button--sm:not(.mds-button--large)::before');
+    expect(css).toContain('inset-block: calc((var(--mds-size-button-compact) - var(--mds-size-touch-min)) / 2)');
+    // the extension is out-of-flow only: no background/border — the
+    // drawn pill never grows
+    const rule = css.slice(css.indexOf('.mds-button--sm:not(.mds-button--large)::before'));
+    expect(rule.slice(0, 400)).not.toMatch(/background-color[^;]*;/);
+  });
+});
