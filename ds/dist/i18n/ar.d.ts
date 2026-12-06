@@ -4638,6 +4638,102 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "الطلبات";
     };
+    'delivery.drivers': {
+        readonly kind: "badge";
+        readonly text: "السائقون";
+    };
+    'delivery.myBookings': {
+        readonly kind: "badge";
+        readonly text: "حجوزاتي";
+    };
+    'delivery.bookingDetail': {
+        readonly kind: "badge";
+        readonly text: "تفاصيل الحجز";
+    };
+    'delivery.fFrom': {
+        readonly kind: "badge";
+        readonly text: "من: أي محافظة";
+    };
+    'delivery.fTo': {
+        readonly kind: "badge";
+        readonly text: "إلى: أي محافظة";
+    };
+    'delivery.fToday': {
+        readonly kind: "badge";
+        readonly text: "اليوم: أي يوم";
+    };
+    'delivery.fCar': {
+        readonly kind: "badge";
+        readonly text: "السيارة: أي نوع";
+    };
+    'delivery.fFavorites': {
+        readonly kind: "badge";
+        readonly text: "المفضلون";
+    };
+    'delivery.resultCount': {
+        readonly kind: "help";
+        readonly text: "12 سائقاً";
+    };
+    'delivery.priceChange': {
+        readonly kind: "badge";
+        readonly text: "سعر جديد";
+    };
+    'delivery.arrived': {
+        readonly kind: "badge";
+        readonly text: "وصل";
+    };
+    'delivery.approve': {
+        readonly kind: "button";
+        readonly text: "وافق";
+    };
+    'delivery.allFine': {
+        readonly kind: "button";
+        readonly text: "كل شيء سليم";
+    };
+    'delivery.upcoming': {
+        readonly kind: "title";
+        readonly text: "القادمة";
+    };
+    'delivery.stConfirmed': {
+        readonly kind: "badge";
+        readonly text: "مؤكد";
+    };
+    'delivery.stAwaiting': {
+        readonly kind: "badge";
+        readonly text: "بانتظار السائق";
+    };
+    'delivery.deadlineLine': {
+        readonly kind: "help";
+        readonly text: "ينتهي الرد بعد ساعتين";
+    };
+    'delivery.waMessage': {
+        readonly kind: "help";
+        readonly text: "مرحباً عمر، سؤال عن الطلب 20931";
+    };
+    'delivery.plateLabel': {
+        readonly kind: "badge";
+        readonly text: "اللوحة 23-4567";
+    };
+    'delivery.plateHint': {
+        readonly kind: "help";
+        readonly text: "تأكد منها قبل تسليم الغرض.";
+    };
+    'delivery.orderType': {
+        readonly kind: "badge";
+        readonly text: "توصيل";
+    };
+    'delivery.pickupAt': {
+        readonly kind: "help";
+        readonly text: "الجلب";
+    };
+    'delivery.arriveBy': {
+        readonly kind: "help";
+        readonly text: "الوصول";
+    };
+    'delivery.loadLabel': {
+        readonly kind: "help";
+        readonly text: "الحمولة";
+    };
     'delivery.driverView': {
         readonly kind: "badge";
         readonly text: "وضع السائق";

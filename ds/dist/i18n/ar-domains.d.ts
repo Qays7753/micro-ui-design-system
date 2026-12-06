@@ -808,6 +808,102 @@ export declare const arDomains: {
         readonly kind: "badge";
         readonly text: "الطلبات";
     };
+    readonly 'delivery.drivers': {
+        readonly kind: "badge";
+        readonly text: "السائقون";
+    };
+    readonly 'delivery.myBookings': {
+        readonly kind: "badge";
+        readonly text: "حجوزاتي";
+    };
+    readonly 'delivery.bookingDetail': {
+        readonly kind: "badge";
+        readonly text: "تفاصيل الحجز";
+    };
+    readonly 'delivery.fFrom': {
+        readonly kind: "badge";
+        readonly text: "من: أي محافظة";
+    };
+    readonly 'delivery.fTo': {
+        readonly kind: "badge";
+        readonly text: "إلى: أي محافظة";
+    };
+    readonly 'delivery.fToday': {
+        readonly kind: "badge";
+        readonly text: "اليوم: أي يوم";
+    };
+    readonly 'delivery.fCar': {
+        readonly kind: "badge";
+        readonly text: "السيارة: أي نوع";
+    };
+    readonly 'delivery.fFavorites': {
+        readonly kind: "badge";
+        readonly text: "المفضلون";
+    };
+    readonly 'delivery.resultCount': {
+        readonly kind: "help";
+        readonly text: "12 سائقاً";
+    };
+    readonly 'delivery.priceChange': {
+        readonly kind: "badge";
+        readonly text: "سعر جديد";
+    };
+    readonly 'delivery.arrived': {
+        readonly kind: "badge";
+        readonly text: "وصل";
+    };
+    readonly 'delivery.approve': {
+        readonly kind: "button";
+        readonly text: "وافق";
+    };
+    readonly 'delivery.allFine': {
+        readonly kind: "button";
+        readonly text: "كل شيء سليم";
+    };
+    readonly 'delivery.upcoming': {
+        readonly kind: "title";
+        readonly text: "القادمة";
+    };
+    readonly 'delivery.stConfirmed': {
+        readonly kind: "badge";
+        readonly text: "مؤكد";
+    };
+    readonly 'delivery.stAwaiting': {
+        readonly kind: "badge";
+        readonly text: "بانتظار السائق";
+    };
+    readonly 'delivery.deadlineLine': {
+        readonly kind: "help";
+        readonly text: "ينتهي الرد بعد ساعتين";
+    };
+    readonly 'delivery.waMessage': {
+        readonly kind: "help";
+        readonly text: "مرحباً عمر، سؤال عن الطلب 20931";
+    };
+    readonly 'delivery.plateLabel': {
+        readonly kind: "badge";
+        readonly text: "اللوحة 23-4567";
+    };
+    readonly 'delivery.plateHint': {
+        readonly kind: "help";
+        readonly text: "تأكد منها قبل تسليم الغرض.";
+    };
+    readonly 'delivery.orderType': {
+        readonly kind: "badge";
+        readonly text: "توصيل";
+    };
+    readonly 'delivery.pickupAt': {
+        readonly kind: "help";
+        readonly text: "الجلب";
+    };
+    readonly 'delivery.arriveBy': {
+        readonly kind: "help";
+        readonly text: "الوصول";
+    };
+    readonly 'delivery.loadLabel': {
+        readonly kind: "help";
+        readonly text: "الحمولة";
+    };
     readonly 'delivery.driverView': {
         readonly kind: "badge";
         readonly text: "وضع السائق";
