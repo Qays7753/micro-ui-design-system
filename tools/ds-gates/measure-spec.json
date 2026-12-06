@@ -148,10 +148,11 @@
       "height": {
         "any_px": [
           56,
-          58
+          58,
+          60
         ]
       },
-      "_note": "the switch row rides the shared control-row anatomy | أ15 follow-up: the caption-bearing garden row grows the box to 58 (56 row + the caption line) — a legit state; the probe accepts the caption-grown heights."
+      "_note": "rule 4-7 shared row anatomy; the label-only sample sits at row-plain | a15 follow-up: the caption-bearing garden row grows the box to 58 (56 row + the caption line) — a legit state; the probe accepts the caption-grown heights | big-merge-2 follow-up (a16): the account quick group composes the Toggle inside ObjectRow's caption-typed trailing slot — the toggle's own label wraps there (52) and the composed row grows to 60 (label 52 + padding 2x4), measured on both engines; the toggle alone rides 56 in every plain garden"
     },
     {
       "id": "search-field",
@@ -196,8 +197,12 @@
     {
       "id": "date-quick-chips",
       "height": {
-        "token": "size.touch-min"
-      }
+        "any_px": [
+          48,
+          56
+        ]
+      },
+      "_note": "48 = the row's touch-min floor with the chips at their natural 40 | big-merge-2 follow-up: every chip now rides FilterChips' own 48 touch box (DIAGNOSIS-PHONE #24, cc642e51 + 372b7de1 — the composed anatomy 1.8-2 inherits the fix), so the wrapped row grows to 56 (48 chip + the row's segmented padding 2x4) — a legit composed state, measured on both engines"
     },
     {
       "id": "time-picker",

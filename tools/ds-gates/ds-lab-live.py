@@ -199,12 +199,27 @@ def run(gate: Gate, target, args):
         server, base_url = resolved
 
     # The gate scans BOTH views in one run: derive the other view's URL.
+    # STRENGTHENED at the big merge #2 (owner order, REPORT-B's gap note):
+    # the catalog pass is ALWAYS the FULL catalog — view=catalog&tools=1.
+    # Before: a bare base URL (a file target, DS_VIEW=default, a URL with
+    # no params) opened the folded 3b.0 view under the "catalog" label and
+    # 18-19 presses passed as «zero» without proving anything of the
+    # catalog's 706. Every branch below now pins the catalog pass's view
+    # AND its tools strip; nothing is skipped, pressed, or exempted less
+    # than before — strictly more elements get pressed.
+    def ensure(url, param):
+        key = param.split("=", 1)[0] + "="
+        return url if key in url else url + ("&" if "?" in url else "?") + param
+
     if "view=compose" in base_url:
-        views = [("compose", base_url), ("catalog", base_url.replace("view=compose", "view=catalog"))]
+        views = [("compose", base_url),
+                 ("catalog", ensure(base_url.replace("view=compose", "view=catalog"), "tools=1"))]
     elif "view=catalog" in base_url:
-        views = [("catalog", base_url), ("compose", base_url.replace("view=catalog", "view=compose"))]
+        views = [("catalog", ensure(base_url, "tools=1")),
+                 ("compose", base_url.replace("view=catalog", "view=compose"))]
     else:
-        views = [("catalog", base_url), ("compose", base_url + "?view=compose")]
+        views = [("catalog", ensure(ensure(base_url, "view=catalog"), "tools=1")),
+                 ("compose", ensure(ensure(base_url, "view=compose"), "tools=1"))]
 
     for engine in CONFIG["engines"]:
         if args.engine != "both" and engine != args.engine:

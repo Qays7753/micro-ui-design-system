@@ -1,0 +1,18 @@
+{
+  "gate": "ds-lab-live",
+  "target": "previews/ds-lab/standalone.html",
+  "exit": 0,
+  "checks": [
+    {
+      "id": "ds-lab-live/catalog/chromium",
+      "ok": true,
+      "detail": "720 presses, every one changed its element or the page, view toggle flips"
+    },
+    {
+      "id": "ds-lab-live/compose/chromium",
+      "ok": true,
+      "detail": "18 presses, every one changed its element or the page"
+    }
+  ],
+  "failed": 0
+}
