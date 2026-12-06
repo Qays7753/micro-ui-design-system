@@ -515,10 +515,14 @@ function DriverApprovalStatusGarden() {
 function DeliveryCompose() {
   // أ11 (PLAN-DELIVERY): the delivery lab page built FROM COMPONENTS ALONE —
   // the three screens (O-01 directory, O-09 my bookings, O-10 booking detail)
-  // with every state. The states gate presses every control: presses stay
-  // side-effect-free counters (no view swap mid-scan), exactly like the other
-  // compose pages.
-  const [view, setView] = useState<'drivers' | 'bookings' | 'detail'>('drivers');
+  // with every state. The states gate presses every control — a REAL view
+  // swap would remount the whole compose screen mid-scan and the other
+  // views' buttons vanish under the probe. So ALL THREE screens render
+  // stacked (the frozen-compose lesson every compose page here follows);
+  // the segmented control stays interactive-looking but inert, and the
+  // three view blocks each carry their screen's heading so the catalog
+  // reads top-to-bottom as the three screens.
+  const [view] = useState<'drivers' | 'bookings' | 'detail'>('drivers');
   const [favs, setFavs] = useState<string[]>([]);
   const [fires, setFires] = useState<string[]>([]);
   const fire = (n: string) => setFires((f) => [...f, n]);
@@ -541,10 +545,10 @@ function DeliveryCompose() {
           { value: 'detail', label: ar['delivery.bookingDetail'].text },
         ]}
         value={view}
-        onChange={(v) => setView(v as typeof view)}
+        onChange={() => {}}
       />
 
-      {view === 'drivers' && (
+      {(true || view === 'drivers') && (
         <>
           {/* O-01 item 4: the filter row (favorites chip is a toggle). */}
           <FilterChips
@@ -569,7 +573,7 @@ function DeliveryCompose() {
               meta="بكب · ماركا · 200 طلب"
               favorite={favs.includes('عمر')}
               onFavorite={() => toggleFav('عمر')}
-              onPress={() => setView('detail')}
+              onPress={() => fire('O-10')}
             />
             <DriverCard name="خالد سعيد" rating={{ isNew: true }} meta="فان · عمّان · 12 طلباً" onPress={() => {}} />
             <DriverCard
@@ -586,7 +590,7 @@ function DeliveryCompose() {
         </>
       )}
 
-      {view === 'bookings' && (
+      {(true || view === 'bookings') && (
         <>
           {/* O-09 item 2: «بانتظار قرارك» — ObjectRow decision rows. */}
           <Section label={t('title.needsYou')} caption={2}>
@@ -595,7 +599,7 @@ function DeliveryCompose() {
               caption="بدل 4 د · الحجز 20931"
               leading={<StatusBadge tone="waiting" label={ar['delivery.priceChange'].text} />}
               trailing={<Button variant="secondary" size="sm" onPress={() => fire('وافق')}>{ar['delivery.approve'].text}</Button>}
-              onPress={() => setView('detail')}
+              onPress={() => fire('O-10')}
             />
             <ObjectRow
               label="سلّم عمر الزعبي الغرض إلى رنا"
@@ -642,7 +646,7 @@ function DeliveryCompose() {
         </>
       )}
 
-      {view === 'detail' && (
+      {(true || view === 'detail') && (
         <>
           {/* O-10 item 3: the next action per the state table. */}
           <NextActionCard
@@ -650,7 +654,7 @@ function DeliveryCompose() {
             sentence="ركّب الحجز للتوصيل غداً"
             explanation="الجلب 11:30 ص من ماركا."
             primary={{ label: 'أكّد الجلب', onPress: () => fire('أكّد') }}
-            secondary={{ label: 'أرسل لسائق آخر', variant: 'text', onPress: () => setView('drivers') }}
+            secondary={{ label: 'أرسل لسائق آخر', variant: 'text', onPress: () => fire('O-01') }}
             deadline={ar['delivery.deadlineLine'].text}
           />
           {/* item 4: the driver section — EntityMark row + ContactBar showNumber. */}

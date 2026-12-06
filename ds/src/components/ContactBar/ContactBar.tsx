@@ -34,6 +34,8 @@
 import { useState } from 'react';
 import { t } from '../../i18n/ar';
 import { PhoneIcon, WhatsappIcon, CopyIcon, SelectedIcon } from '../../icons';
+import { Button } from '../Button';
+import { Sheet } from '../Sheet';
 import type { ContactBarProps } from './ContactBar.types';
 import './ContactBar.css';
 
@@ -176,29 +178,31 @@ export function ContactBar({
       </div>
       {market ? <span className="mds-contact-bar-note mds-type-caption">{t('contact.marketNote')}</span> : null}
       {sheetOpen ? (
-        <div className="mds-contact-bar-sheet" role="dialog" aria-modal="true" aria-label={t('contact.callSheetTitle', { name: label })}>
-          <div className="mds-contact-bar-sheet-head">
-            <span className="mds-type-title-section">{t('contact.callSheetTitle', { name: label })}</span>
-          </div>
+        /* 2.3.1 ق4: a real Sheet (the house pattern — Escape and the
+           backdrop close it THE USER'S WAY, 23.11); the copy button
+           keeps the sheet open (the user may still read the number). */
+        <Sheet
+          label={t('contact.callSheetTitle', { name: label })}
+          variant="detail"
+          onDismiss={() => setSheetOpen(false)}
+        >
           <bdi className="mds-contact-bar-sheet-number mds-type-number-lg">{value}</bdi>
           <span className="mds-contact-bar-sheet-hint mds-type-body">{t('contact.cannotCallHere')}</span>
           <div className="mds-contact-bar-sheet-actions">
-            <button
-              type="button"
-              className="mds-button mds-button--primary mds-button--md"
-              onClick={copy}
+            <Button
+              variant="primary"
+              onPress={copy}
             >
               {copied ? t('contact.copied') : t('contact.copyNumberAction')}
-            </button>
-            <button
-              type="button"
-              className="mds-button mds-button--secondary mds-button--md"
-              onClick={() => setSheetOpen(false)}
+            </Button>
+            <Button
+              variant="secondary"
+              onPress={() => setSheetOpen(false)}
             >
               {t('contact.closeSheet')}
-            </button>
+            </Button>
           </div>
-        </div>
+        </Sheet>
       ) : null}
     </div>
   );

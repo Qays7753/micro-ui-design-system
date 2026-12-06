@@ -61,6 +61,26 @@
   cursor: pointer;
 }
 
+/* Pressed (23.2): the filled circle — background swap only, no scale;
+   on-dark circle keeps its own pair. */
+.mds-driver-card-favorite:active,
+.mds-driver-card-favorite[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mds-driver-card-favorite:hover {
+    background-color: var(--mds-color-surface-pressed);
+  }
+}
+
+/* Disabled (23.2): dims to disabled-fg, empty background. */
+.mds-driver-card-favorite:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+  cursor: default;
+}
+
 /* the visible 32 circle itself */
 .mds-driver-card-favorite::before {
   content: '';

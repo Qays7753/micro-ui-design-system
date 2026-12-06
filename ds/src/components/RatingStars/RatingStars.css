@@ -43,6 +43,23 @@
   background-color: var(--mds-color-surface-pressed);
 }
 
+/* Native :active drives the same pressed circle (23.2) so the press reads
+   even before the hook state lands. */
+.mds-rating-stars-star:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* Disabled (23.2): the star's resting color (border-field) IS disabled-fg
+   (#8A959B both), so the disabled contrast rides opacity — 0.6, the house's
+   dimmed read-only number (AskNavResult's --gone uses the same pair); the
+   row reads as a dimmed value; cursor resets, background stays empty. */
+.mds-rating-stars-star:disabled {
+  color: var(--mds-color-text-secondary);
+  opacity: 0.6;
+  background-color: transparent;
+  cursor: default;
+}
+
 .mds-rating-stars-word {
   color: var(--mds-color-text-primary);
   min-height: 1em;

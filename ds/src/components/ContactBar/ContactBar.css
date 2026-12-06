@@ -72,6 +72,27 @@
   height: var(--mds-size-touch-driver);
 }
 
+/* Pressed (23.2): the filled circle — background swap only, no scale.
+   The sheet variant's dark canvas keeps its own contrast pair below. */
+.mds-contact-bar-copy:active,
+.mds-contact-bar-copy[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* Hover on fine pointers only, same color as the press (23.2). */
+@media (hover: hover) and (pointer: fine) {
+  .mds-contact-bar-copy:hover {
+    background-color: var(--mds-color-surface-pressed);
+  }
+}
+
+/* Disabled (23.2): the icon dims, background stays empty, cursor resets. */
+.mds-contact-bar-copy:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+  cursor: default;
+}
+
 /* The copied confirmation rides the number line (caption, secondary). */
 .mds-contact-bar-copied {
   color: var(--mds-color-text-secondary);
