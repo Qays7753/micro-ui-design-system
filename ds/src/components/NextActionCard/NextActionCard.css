@@ -84,6 +84,10 @@
 }
 .mds-next-action-suggestion-approve {
   align-self: flex-start;
+  /* م3: the sm button's visual is 44 but its touch zone must be 48 —
+     the same documented exemption pattern as Button sm inside its row. */
+  min-height: var(--mds-size-touch-min);
+  align-items: center;
 }
 .mds-next-action-suggestion-own {
   color: var(--mds-color-text-secondary);
