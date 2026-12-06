@@ -81,7 +81,9 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // المقياس يفصل الكسور («595» أبيض + «.500» ثانوي 23.8) — نتحقق من الجزأين.
     expect(screen.getAllByText(/^595$/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/\.500$/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('إجمالي الصناديق')).toBeTruthy();
+    // جولة ف-خ2: بلا تسمية تحت المقياس — و-1 (وصفة رصيدك) بلا تسمية،
+    // وعنوان القسم «رصيدك» يسمّي الرقم — التسمية كانت زوج نص تاسعًا (ف-خ2).
+    expect(screen.queryByText('إجمالي الصناديق')).toBeNull();
     expect(screen.getByText('نقد')).toBeTruthy();
     expect(screen.getByText('حساب')).toBeTruthy();
     expect(screen.getByText('المستحقات لك')).toBeTruthy();

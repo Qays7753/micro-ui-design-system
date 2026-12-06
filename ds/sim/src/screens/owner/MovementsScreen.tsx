@@ -4,13 +4,12 @@
  * fixed time sections with live sums, and every row at its MovementRow /
  * TransferRow place (batch-2, unbuilt — the internal marker).
  */
-import { BackIcon, Button, FilterChips, IconButton, MovementRow, PageHeader, Section, SearchField, TransferRow } from '@micro/ds';
+import { BackIcon, Button, FilterChips, IconButton, Money, MovementRow, PageHeader, SearchField, TransferRow } from '@micro/ds';
 import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, moneyText, whenLine } from '../parts';
 import { FUNDS, MOVEMENT_OP_WORDS } from '../../data';
-import { pluralAr } from '@micro/ds';
 import { dateDisplay } from '../../format';
 import { SimEdgeBack } from '../../motion/edgeBack';
 
@@ -20,7 +19,11 @@ const TYPE_FILTERS: readonly ChipOption[] = [
   { value: 'transfer', label: 'تحويل' },
 ];
 
-const COUNTED = { zero: 'لا حركات', one: 'حركة واحدة', two: 'حركتان', few: 'حركات', many: 'حركة' };
+/** مجموع المجموعة الزمنية (و-2: «المجموع amount-row») — صافي داخل−خارج؛
+ * التحويل بين صندوقين المالك لا يغيّر صافي اليوم فيُستثنى من المجموع. */
+function groupNet(list: readonly { amount: number; type: string }[]): number {
+  return list.reduce((s, m) => s + (m.type === 'in' ? m.amount : m.type === 'out' ? -m.amount : 0), 0);
+}
 
 export function MovementsScreen() {
   const state = useSim();
@@ -79,12 +82,16 @@ export function MovementsScreen() {
         <FilterChips leading={TYPE_FILTERS} value={types} onChange={setTypes} label="نوع الحركة" />
       {groups.length ? (
         groups.map((group) => (
-          <Section
-            key={group.date}
-            label={dateDisplay(group.date) ?? group.date}
-            data-section-kind="history"
-            caption={pluralAr(group.list.length, COUNTED)}
-          >
+          /* و-2 (جولة ف-خ2): عنوان المجموعة الزمنية مثبت — label-strong +
+              المجموع amount-row على خلفية canvas بطبقة layer.sticky —
+              زوجا (title-section 22/600 و caption-strong 13/600) كانا فوق
+              حد الأزواج الثمانية (ف-خ2)؛ العدد غطّته الصفوف الظاهرة
+              والمجموع معلومة جديدة في مكانه. */
+          <div key={group.date} className="sim-mov-group">
+            <div className="sim-mov-head" role="heading" aria-level={2}>
+              <span className="sim-mov-head__date">{dateDisplay(group.date) ?? group.date}</span>
+              <Money className="sim-mov-head__sum" value={moneyText(groupNet(group.list))} />
+            </div>
             <div className="sim-rows">
               {group.list.map((m) =>
                 m.type === 'transfer' ? (
@@ -110,7 +117,7 @@ export function MovementsScreen() {
                 ),
               )}
             </div>
-          </Section>
+          </div>
         ))
       ) : null}
       </div>

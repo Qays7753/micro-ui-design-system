@@ -43,7 +43,7 @@ export function DeliveryScreen() {
       />
       <div className="sim-screen__body">
       {running.length ? (
-        <Section label="الجارية" caption={running.length} data-section-kind="now" data-primary="">
+        <Section label="الجارية" data-section-kind="now" data-primary="">
           {/* أ14/ق1: سطح التركيز الواحد على قسم now العلوي — البطاقات
               داخله (ج-2 تسمح أعلى «التوصيل») وسطح واحد فقط (ف-ل2). */}
           <Surface focus>
@@ -61,7 +61,7 @@ export function DeliveryScreen() {
         </Section>
       ) : null}
       {needs.length ? (
-        <Section label="يحتاجك" caption={needs.length} data-section-kind="needs-you">
+        <Section label="يحتاجك" data-section-kind="needs-you">
           <div className="sim-cards">
             {needs.map((d) => {
               const valid = d.quotes.find((q) => q.state === 'valid');
@@ -120,7 +120,7 @@ function OwnerJobCard({ id, delivery, onOpen }: {
 function DeliveryLog({ done, onOpen }: { done: readonly { id: string; date: string; time: string | null; to: string }[]; onOpen: (id: string) => void }) {
   const [open, setOpen] = useState(true);
   return (
-    <Disclosure label="السجل" caption={String(done.length)} selected={open} onChange={setOpen}>
+    <Disclosure label="السجل" selected={open} onChange={setOpen}>
       <div className="sim-rows">
         {done.map((d) => (
           <ObjectRow key={d.id} label={`${d.id} · إلى ${d.to} · تمّ ${whenLine(d.date, d.time)}`} onPress={() => onOpen(d.id)} />

@@ -633,6 +633,40 @@ body {
   gap: var(--mds-space-12);
 }
 
+/* و-2 (جولة ف-خ2): المجموعات الزمنية في «الحركات» — العنوان المثبت
+   (label-strong + المجموع amount-row) على خلفية canvas بطبقة
+   layer.sticky؛ رأس المجموعة→صفوفها بمسافة section-title-to-surface،
+   والمجموعة إلى جارتها بفاصل جسم الشاشة (group-to-group 32). */
+.sim-mov-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-title-to-surface);
+}
+
+.sim-mov-head {
+  position: sticky;
+  top: 0;
+  z-index: var(--mds-layer-sticky);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  padding-block: var(--mds-space-4);
+  background-color: var(--mds-color-canvas);
+}
+
+.sim-mov-head__date {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-mov-head__sum {
+  color: var(--mds-color-text-secondary);
+}
+
 /* A form's markers sit between its real fields. */
 .sim-sheet__body {
   display: flex;
@@ -702,10 +736,14 @@ body {
 }
 
 .sim-chart__title {
-  font-family: var(--mds-type-title-card-font);
-  font-size: var(--mds-type-title-card-size);
-  line-height: var(--mds-type-title-card-line);
-  font-weight: var(--mds-type-title-card-weight);
+  /* جولة ف-خ2: عنوان الرسم الرئيسي في «المالية» بمستوى عنوان القسم
+     (title-section) لا مقاس البطاقة (title-card) — الشاشة الغنية
+     (بطل 40 + مقاسات 12/13/14/16/28) لا تسع مقاسًا سابعًا فوق حد
+     المقاسات الستة (ف-خ2)، ومستوى القسم يليق برئيس كتلة الدخل. */
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
   color: var(--mds-color-text-primary);
   overflow: hidden;
   white-space: nowrap;

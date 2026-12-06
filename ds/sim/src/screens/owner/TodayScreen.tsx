@@ -142,9 +142,13 @@ export function TodayScreen() {
           {/* ف-ل3: سطح تركيز الرصيد — فقط حين لا بطاقة موقف ولا سطح متأخرة
               والشاشة فيها needs-you (انظر أعلى: focusBalance). */}
           <Surface focus={focusBalance}>
+            {/* جولة ف-خ2: بلا تسمية تحت الرقم — و-1 (وصفة رصيدك) بلا
+                تسمية مقياس، وعنوان القسم «رصيدك» يسمّي الرقم (ر-02 في
+                القسم نفسه) — التسمية كانت تُنشئ زوج نص خامسًا فوق حد
+                الأزواج الثمانية (ف-خ2). */}
             <MetricSmall
               size="sm"
-              label="إجمالي الصناديق"
+              label=""
               value={hide(total)}
               trailing="د"
             />
@@ -175,7 +179,6 @@ export function TodayScreen() {
           <Section
             label="يحتاجك"
             data-section-kind="needs-you"
-            caption={needs.length}
             onPress={() => dispatch({ type: 'ui/openSheet', id: 'needsYouAll' })}
           >
             {/* 3د/ر-09: بطاقتا الفعل (العرض بمقبله والمقترح بأزراره) بطاقتان
@@ -278,7 +281,7 @@ export function TodayScreen() {
           </Section>
         ) : null}
         {overdueOrders.length ? (
-          <Section label={NOW_SECTIONS.overdueOrders} caption={overdueOrders.length} data-section-kind="needs-you">
+          <Section label={NOW_SECTIONS.overdueOrders} data-section-kind="needs-you">
             {/* و-1/أ14: أول قسمَي المتأخرة يأخذ سطح التركيز إن لم تكن
                 بطاقة موقف فوقه (سطح واحد في الشاشة، ف-ل2). */}
             <RowsOrBare
@@ -310,7 +313,7 @@ export function TodayScreen() {
           </Section>
         ) : null}
         {overdueReceivables.length ? (
-          <Section label={NOW_SECTIONS.overdueReceivables} caption={overdueReceivables.length} data-section-kind="needs-you">
+          <Section label={NOW_SECTIONS.overdueReceivables} data-section-kind="needs-you">
             <RowsOrBare
               count={Math.min(overdueReceivables.length, 3)}
               surface={
@@ -340,7 +343,6 @@ export function TodayScreen() {
         {todayAndTomorrow.length ? (
           <Section
             label={NOW_SECTIONS.todayOrders}
-            caption={todayAndTomorrow.length}
             data-section-kind="data"
             onPress={() => dispatch({ type: 'ui/navigate', screen: 'orders' })}
           >
