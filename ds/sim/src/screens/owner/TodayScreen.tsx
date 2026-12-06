@@ -99,6 +99,13 @@ export function TodayScreen() {
   const situation = view.movements.some((m) => m.saved)
     && FUNDS.some((f) => fundBalance(view.movements, f.id) < 0);
   const focusFirstOverdue = !situation;
+  // ف-ل3 (مع و-1): إن لم تُرَ بطاقة موقف ولا سطح متأخرة (الصف المتأخر الوحيد
+  // يُرسم بلا سطح — استثناء ف-ب1/ر-09) والشاشة فيها قسم needs-you بعناصر،
+  // فرصيدك (قسم now الأعلى وdata-primary — ج-2 تسمح بالتركيز على now)
+  // يأخذ سطح التركيز — الشاشة المحورية لا تبقى بلا لون.
+  const overdueSurfaceFocused = !situation
+    && (overdueOrders.length >= 2 || (overdueOrders.length === 0 && overdueReceivables.length >= 2));
+  const focusBalance = !situation && !overdueSurfaceFocused && needs.length > 0;
 
   // ق2 — البلاطات حُذفت من هذه الشاشة؛ تكرارها للرصيد وعدد الطلبات كان
   // يطيل الشاشة ويمحو التسلسل البصري (ف-ت2/ف-ب4).
@@ -132,7 +139,9 @@ export function TodayScreen() {
         {/* و-1: «رصيدك» سطح واحد — الرقم الكبير ثم سطر النقد والحساب ثم
             صفّا المستحقات والالتزامات (الصف الصفري يُخفى ر11/ف-ب6). */}
         <Section label={NOW_SECTIONS.balance} data-section-kind="now" data-primary="">
-          <Surface>
+          {/* ف-ل3: سطح تركيز الرصيد — فقط حين لا بطاقة موقف ولا سطح متأخرة
+              والشاشة فيها needs-you (انظر أعلى: focusBalance). */}
+          <Surface focus={focusBalance}>
             <MetricSmall
               size="sm"
               label="إجمالي الصناديق"

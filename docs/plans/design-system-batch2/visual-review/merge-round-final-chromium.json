@@ -1,0 +1,2241 @@
+{
+ "engine": "chromium",
+ "when": "2026-12-06 12:33",
+ "modes": [
+  "360f100",
+  "320f100",
+  "360f200",
+  "320f200"
+ ],
+ "roles": [
+  "owner",
+  "driver",
+  "supplier",
+  "reviewer",
+  "guest"
+ ],
+ "states": [
+  "normal",
+  "hidden"
+ ],
+ "totalViolations": 1050,
+ "byRule": {
+  "ف-خ2": 544,
+  "ف-ح7": 457,
+  "ف-ح8": 49
+ },
+ "calibration": {},
+ "results": [
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "today",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 56.5, 'h': 44, 'hitW': 56.5, 'hitH': 44, 'label': 'اقبل', 'cls': 'mds-button', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.008583,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "finance",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 8,
+     "detail": "8 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28, 40]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 13,
+     "detail": "13 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 62.5, 'h': 20, 'hitW': 122.5, 'hitH': 38, 'label': 'من 21 حركة', 'cls': 'mds-hero-source', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.25258,
+    "outRatio": 0.000648
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "orders",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.020679,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "delivery",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.028574,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "market",
+   "state": "normal",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.002382,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "movements",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.016593,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "today",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 56.5, 'h': 44, 'hitW': 56.5, 'hitH': 44, 'label': 'اقبل', 'cls': 'mds-button', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.008583,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "finance",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 8,
+     "detail": "8 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28, 40]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 13,
+     "detail": "13 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 62.5, 'h': 20, 'hitW': 122.5, 'hitH': 38, 'label': 'من 21 حركة', 'cls': 'mds-hero-source', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.255005,
+    "outRatio": 0.000545
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "orders",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.020679,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "delivery",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.028574,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "market",
+   "state": "hidden",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.002382,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "owner",
+   "screen": "movements",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.016593,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "driver",
+   "screen": "myJobs",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.017764,
+    "outRatio": 0.010376
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "driver",
+   "screen": "myJobs",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.017764,
+    "outRatio": 0.010376
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "supplier",
+   "screen": "myListings",
+   "state": "normal",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.037711,
+    "outRatio": 0.017334
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "supplier",
+   "screen": "myListings",
+   "state": "hidden",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.037711,
+    "outRatio": 0.017334
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "reviewer",
+   "screen": "review",
+   "state": "normal",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.007047,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "reviewer",
+   "screen": "reports",
+   "state": "normal",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.006432,
+    "outRatio": 0.005242
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "reviewer",
+   "screen": "drivers",
+   "state": "normal",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.001775,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "reviewer",
+   "screen": "review",
+   "state": "hidden",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.006904,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "reviewer",
+   "screen": "reports",
+   "state": "hidden",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.006432,
+    "outRatio": 0.005242
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "reviewer",
+   "screen": "drivers",
+   "state": "hidden",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.001775,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "guest",
+   "screen": "market",
+   "state": "normal",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.002939,
+    "outRatio": 0.000399
+   }
+  },
+  {
+   "mode": "360f100",
+   "role": "guest",
+   "screen": "market",
+   "state": "hidden",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.002939,
+    "outRatio": 0.000399
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "today",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 56.5, 'h': 44, 'hitW': 56.5, 'hitH': 44, 'label': 'اقبل', 'cls': 'mds-button', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.008693,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "finance",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 8,
+     "detail": "8 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28, 40]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 13,
+     "detail": "13 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 62.5, 'h': 20, 'hitW': 122.5, 'hitH': 38, 'label': 'من 21 حركة', 'cls': 'mds-hero-source', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.247558,
+    "outRatio": 0.000729
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "orders",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 72, 'h': 40, 'hitW': 72, 'hitH': 40, 'label': 'السجل', 'cls': 'mds-filter-chip', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.0231,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "delivery",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.030444,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "market",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 65, 'h': 40, 'hitW': 97, 'hitH': 40, 'label': 'خيوط', 'cls': 'mds-filter-chip', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.002681,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "movements",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.018668,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "today",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 56.5, 'h': 44, 'hitW': 56.5, 'hitH': 44, 'label': 'اقبل', 'cls': 'mds-button', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.008693,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "finance",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 8,
+     "detail": "8 مقاسات > 6: [12, 13, 14, 16, 18, 22, 28, 40]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 13,
+     "detail": "13 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 62.5, 'h': 20, 'hitW': 122.5, 'hitH': 38, 'label': 'من 21 حركة', 'cls': 'mds-hero-source', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.250286,
+    "outRatio": 0.000613
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "orders",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 72, 'h': 40, 'hitW': 72, 'hitH': 40, 'label': 'السجل', 'cls': 'mds-filter-chip', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.0231,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "delivery",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.030444,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "market",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 65, 'h': 40, 'hitW': 97, 'hitH': 40, 'label': 'خيوط', 'cls': 'mds-filter-chip', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.002681,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "owner",
+   "screen": "movements",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.018668,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "driver",
+   "screen": "myJobs",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.019986,
+    "outRatio": 0.011673
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "driver",
+   "screen": "myJobs",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.019986,
+    "outRatio": 0.011673
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "supplier",
+   "screen": "myListings",
+   "state": "normal",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.042079,
+    "outRatio": 0.019315
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "supplier",
+   "screen": "myListings",
+   "state": "hidden",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.042266,
+    "outRatio": 0.019501
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "reviewer",
+   "screen": "review",
+   "state": "normal",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.008575,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "reviewer",
+   "screen": "reports",
+   "state": "normal",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.007237,
+    "outRatio": 0.005897
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "reviewer",
+   "screen": "drivers",
+   "state": "normal",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.001998,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "reviewer",
+   "screen": "review",
+   "state": "hidden",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.008409,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "reviewer",
+   "screen": "reports",
+   "state": "hidden",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.007237,
+    "outRatio": 0.005897
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "reviewer",
+   "screen": "drivers",
+   "state": "hidden",
+   "violations": [],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.001998,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "guest",
+   "screen": "market",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 65, 'h': 40, 'hitW': 97, 'hitH': 40, 'label': 'خيوط', 'cls': 'mds-filter-chip', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.003306,
+    "outRatio": 0.000449
+   }
+  },
+  {
+   "mode": "320f100",
+   "role": "guest",
+   "screen": "market",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 65, 'h': 40, 'hitW': 97, 'hitH': 40, 'label': 'خيوط', 'cls': 'mds-filter-chip', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [],
+   "pixel": {
+    "coloredRatio": 0.003306,
+    "outRatio": 0.000449
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "today",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 3,
+     "detail": "[{'cls': 'mds-balance-row-name mds-type-body-strong', 'comp': 'balance-row-name', 'scrollW': 191, 'clientW': 126, 'eo': 'clip', 'text': 'المستحقات لك'}, {'cls':"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 18,
+     "detail": "[{'a': '', 'b': 'mds-money-integer', 'ox': 57, 'oy': 39}, {'a': '', 'b': 'mds-money-fraction', 'ox': 67, 'oy': 39}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 80.5, 'h': 44, 'hitW': 80.5, 'hitH': 44, 'label': 'اقبل', 'cls': 'mds-button', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 13"
+   ],
+   "pixel": {
+    "coloredRatio": 0.007123,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "finance",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 8,
+     "detail": "8 مقاسات > 6: [24, 26, 28, 32, 36, 44, 56, 80]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 13,
+     "detail": "13 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 7,
+     "detail": "[{'cls': 'sim-bars__day', 'comp': 'surface', 'scrollW': 37, 'clientW': 35, 'eo': 'clip', 'text': 'أحد'}, {'cls': 'sim-bars__day', 'comp': 'surface', 'scrollW': "
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 6,
+     "detail": "[{'a': 'mds-quick-actions-chip-label mds-type-la', 'b': 'sim-chart__title', 'ox': 15, 'oy': 40}, {'a': 'mds-type-caption', 'b': 'mds-money-debt', 'ox': 40, 'oy'"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "تمرير أفقي للصفحة: 361>360"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "ف-ح2 مقصور على فيض الصفحة الأفقي (361>360) — انجراف العناوين تبع الجذر #13 (يحصله ف-ح7)",
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 13"
+   ],
+   "pixel": {
+    "coloredRatio": 0.420529,
+    "outRatio": 0.000504
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "orders",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 9,
+     "detail": "[{'cls': 'mds-page-header-title', 'comp': 'page-header-title', 'scrollW': 180, 'clientW': 173, 'eo': 'clip', 'text': 'الطلبات'}, {'cls': 'mds-order-row-swipe-la"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 30,
+     "detail": "[{'a': 'mds-order-row-caption-part', 'b': 'mds-order-row-swipe-icon', 'ox': 27, 'oy': 8}, {'a': 'mds-order-row-caption-part', 'b': 'mds-order-row-swipe-label md"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 110.5, 'h': 42, 'hitW': 110.5, 'hitH': 42, 'label': 'السجل', 'cls': 'mds-filter-chip', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 11"
+   ],
+   "pixel": {
+    "coloredRatio": 0.046718,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "delivery",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 6,
+     "detail": "[{'cls': 'mds-page-header-title', 'comp': 'page-header-title', 'scrollW': 192, 'clientW': 169, 'eo': 'clip', 'text': 'التوصيل'}, {'cls': 'mds-location-slot-addr"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 11,
+     "detail": "[{'a': 'mds-location-slot-address', 'b': 'mds-tab-label', 'ox': 37, 'oy': 32}, {'a': 'mds-status-track-label mds-type-micro', 'b': 'mds-status-track-label mds-t"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 6"
+   ],
+   "pixel": {
+    "coloredRatio": 0.056304,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "market",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 95.5, 'h': 42, 'hitW': 95.5, 'hitH': 42, 'label': 'خيوط', 'cls': 'mds-filter-chip', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 9"
+   ],
+   "pixel": {
+    "coloredRatio": 0.002382,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "movements",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-page-header-title', 'comp': 'page-header-title', 'scrollW': 196, 'clientW': 146, 'eo': 'clip', 'text': 'الحركات'}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 3,
+     "detail": "[{'a': 'mds-transfer-row-route', 'b': 'mds-transfer-row-arrow', 'ox': 31, 'oy': 48}, {'a': 'mds-object-row-title mds-type-body-stron', 'b': 'mds-money-fraction'"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 20, 'h': 48, 'hitW': 38, 'hitH': 94, 'label': 'رجوع إلى المالية', 'cls': 'mds-icon-button', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 19"
+   ],
+   "pixel": {
+    "coloredRatio": 0.035287,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "today",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 3,
+     "detail": "[{'cls': 'mds-balance-row-name mds-type-body-strong', 'comp': 'balance-row-name', 'scrollW': 191, 'clientW': 176, 'eo': 'clip', 'text': 'المستحقات لك'}, {'cls':"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 14,
+     "detail": "[{'a': '', 'b': 'mds-money-value', 'ox': 54, 'oy': 39}, {'a': '', 'b': 'mds-money-unit', 'ox': 16, 'oy': 39}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 80.5, 'h': 44, 'hitW': 80.5, 'hitH': 44, 'label': 'اقبل', 'cls': 'mds-button', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 13"
+   ],
+   "pixel": {
+    "coloredRatio": 0.007123,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "finance",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 8,
+     "detail": "8 مقاسات > 6: [24, 26, 28, 32, 36, 44, 56, 80]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 13,
+     "detail": "13 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 7,
+     "detail": "[{'cls': 'sim-bars__day', 'comp': 'surface', 'scrollW': 37, 'clientW': 35, 'eo': 'clip', 'text': 'أحد'}, {'cls': 'sim-bars__day', 'comp': 'surface', 'scrollW': "
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 9,
+     "detail": "[{'a': 'mds-type-body-strong', 'b': 'mds-money-debt', 'ox': 11, 'oy': 10}, {'a': 'mds-type-caption', 'b': 'mds-money-debt', 'ox': 40, 'oy': 34}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 13"
+   ],
+   "pixel": {
+    "coloredRatio": 0.372835,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "orders",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 9,
+     "detail": "[{'cls': 'mds-page-header-title', 'comp': 'page-header-title', 'scrollW': 180, 'clientW': 173, 'eo': 'clip', 'text': 'الطلبات'}, {'cls': 'mds-order-row-swipe-la"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 30,
+     "detail": "[{'a': 'mds-order-row-caption-part', 'b': 'mds-order-row-swipe-icon', 'ox': 27, 'oy': 8}, {'a': 'mds-order-row-caption-part', 'b': 'mds-order-row-swipe-label md"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 110.5, 'h': 42, 'hitW': 110.5, 'hitH': 42, 'label': 'السجل', 'cls': 'mds-filter-chip', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 11"
+   ],
+   "pixel": {
+    "coloredRatio": 0.046718,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "delivery",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 6,
+     "detail": "[{'cls': 'mds-page-header-title', 'comp': 'page-header-title', 'scrollW': 192, 'clientW': 169, 'eo': 'clip', 'text': 'التوصيل'}, {'cls': 'mds-location-slot-addr"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 11,
+     "detail": "[{'a': 'mds-location-slot-address', 'b': 'mds-tab-label', 'ox': 37, 'oy': 32}, {'a': 'mds-status-track-label mds-type-micro', 'b': 'mds-status-track-label mds-t"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 6"
+   ],
+   "pixel": {
+    "coloredRatio": 0.056304,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "market",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 95.5, 'h': 42, 'hitW': 95.5, 'hitH': 42, 'label': 'خيوط', 'cls': 'mds-filter-chip', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 9"
+   ],
+   "pixel": {
+    "coloredRatio": 0.002382,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "owner",
+   "screen": "movements",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-page-header-title', 'comp': 'page-header-title', 'scrollW': 196, 'clientW': 146, 'eo': 'clip', 'text': 'الحركات'}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'a': 'mds-transfer-row-route', 'b': 'mds-transfer-row-arrow', 'ox': 31, 'oy': 48}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 20, 'h': 48, 'hitW': 38, 'hitH': 94, 'label': 'رجوع إلى المالية', 'cls': 'mds-icon-button', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 19"
+   ],
+   "pixel": {
+    "coloredRatio": 0.035287,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "driver",
+   "screen": "myJobs",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 4,
+     "detail": "[{'cls': 'mds-location-slot-address', 'comp': 'location-slot-address', 'scrollW': 73, 'clientW': 71, 'eo': 'clip', 'text': 'طبربور'}, {'cls': 'mds-location-slot"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 8,
+     "detail": "[{'a': 'mds-status-track-label mds-type-micro', 'b': 'mds-status-track-label mds-type-micro', 'ox': 3, 'oy': 40}, {'a': 'mds-status-track-label mds-type-micro',"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 4"
+   ],
+   "pixel": {
+    "coloredRatio": 0.016627,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "driver",
+   "screen": "myJobs",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 4,
+     "detail": "[{'cls': 'mds-location-slot-address', 'comp': 'location-slot-address', 'scrollW': 73, 'clientW': 71, 'eo': 'clip', 'text': 'طبربور'}, {'cls': 'mds-location-slot"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 8,
+     "detail": "[{'a': 'mds-status-track-label mds-type-micro', 'b': 'mds-status-track-label mds-type-micro', 'ox': 3, 'oy': 40}, {'a': 'mds-status-track-label mds-type-micro',"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 4"
+   ],
+   "pixel": {
+    "coloredRatio": 0.016627,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "supplier",
+   "screen": "myListings",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-page-header-title', 'comp': 'page-header-title', 'scrollW': 171, 'clientW': 166, 'eo': 'clip', 'text': 'عروضي'}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 6"
+   ],
+   "pixel": {
+    "coloredRatio": 0.050034,
+    "outRatio": 0.003273
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "supplier",
+   "screen": "myListings",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-page-header-title', 'comp': 'page-header-title', 'scrollW': 171, 'clientW': 166, 'eo': 'clip', 'text': 'عروضي'}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 6"
+   ],
+   "pixel": {
+    "coloredRatio": 0.050034,
+    "outRatio": 0.003273
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "reviewer",
+   "screen": "review",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'a': 'mds-object-row-title mds-type-body-stron', 'b': 'mds-tab-label', 'ox': 26, 'oy': 18}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 4"
+   ],
+   "pixel": {
+    "coloredRatio": 0.00607,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "reviewer",
+   "screen": "reports",
+   "state": "normal",
+   "violations": [],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 2"
+   ],
+   "pixel": {
+    "coloredRatio": 0.010819,
+    "outRatio": 0.00963
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "reviewer",
+   "screen": "drivers",
+   "state": "normal",
+   "violations": [],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 2"
+   ],
+   "pixel": {
+    "coloredRatio": 0.001775,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "reviewer",
+   "screen": "review",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ح7",
+     "count": 2,
+     "detail": "[{'a': 'mds-object-row-title mds-type-body-stron', 'b': 'mds-tab-label', 'ox': 26, 'oy': 22}, {'a': 'mds-object-row-caption mds-type-caption', 'b': 'mds-tab-lab"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 4"
+   ],
+   "pixel": {
+    "coloredRatio": 0.00607,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "reviewer",
+   "screen": "reports",
+   "state": "hidden",
+   "violations": [],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 2"
+   ],
+   "pixel": {
+    "coloredRatio": 0.010819,
+    "outRatio": 0.00963
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "reviewer",
+   "screen": "drivers",
+   "state": "hidden",
+   "violations": [],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 2"
+   ],
+   "pixel": {
+    "coloredRatio": 0.001775,
+    "outRatio": 0.000401
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "guest",
+   "screen": "market",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 95.5, 'h': 42, 'hitW': 95.5, 'hitH': 42, 'label': 'خيوط', 'cls': 'mds-filter-chip', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 5"
+   ],
+   "pixel": {
+    "coloredRatio": 0.006676,
+    "outRatio": 0.000399
+   }
+  },
+  {
+   "mode": "360f200",
+   "role": "guest",
+   "screen": "market",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 95.5, 'h': 42, 'hitW': 95.5, 'hitH': 42, 'label': 'خيوط', 'cls': 'mds-filter-chip', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 5"
+   ],
+   "pixel": {
+    "coloredRatio": 0.006676,
+    "outRatio": 0.000399
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "today",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 3,
+     "detail": "[{'cls': 'mds-balance-row-name mds-type-body-strong', 'comp': 'balance-row-name', 'scrollW': 191, 'clientW': 86, 'eo': 'clip', 'text': 'المستحقات لك'}, {'cls': "
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 18,
+     "detail": "[{'a': '', 'b': 'mds-money-integer', 'ox': 57, 'oy': 39}, {'a': '', 'b': 'mds-money-fraction', 'ox': 67, 'oy': 39}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 80.5, 'h': 44, 'hitW': 80.5, 'hitH': 44, 'label': 'اقبل', 'cls': 'mds-button', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 13"
+   ],
+   "pixel": {
+    "coloredRatio": 0.007275,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "finance",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 8,
+     "detail": "8 مقاسات > 6: [24, 26, 28, 32, 36, 44, 56, 80]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 13,
+     "detail": "13 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 7,
+     "detail": "[{'cls': 'sim-bars__day', 'comp': 'surface', 'scrollW': 37, 'clientW': 29, 'eo': 'clip', 'text': 'أحد'}, {'cls': 'sim-bars__day', 'comp': 'surface', 'scrollW': "
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 9,
+     "detail": "[{'a': 'mds-type-body-strong', 'b': 'mds-money-debt', 'ox': 35, 'oy': 10}, {'a': 'mds-type-caption', 'b': 'mds-money-debt', 'ox': 40, 'oy': 34}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "تمرير أفقي للصفحة: 361>320"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "scrollWidth=361 > 320"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 24, 'h': 48, 'hitW': 24, 'hitH': 48, 'label': 'الأسبوع السابق', 'cls': 'mds-icon-button', 'visible': True}, {'w': 24, 'h': 48, 'hitW': 46, 'hitH': 94, 'label': 'الأسبوع التالي', 'cls': 'mds-ico"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "ف-ح2 مقصور على فيض الصفحة الأفقي (361>320) — انجراف العناوين تبع الجذر #13 (يحصله ف-ح7)",
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 13"
+   ],
+   "pixel": {
+    "coloredRatio": 0.381212,
+    "outRatio": 0.000729
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "orders",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 9,
+     "detail": "[{'cls': 'mds-page-header-title', 'comp': 'page-header-title', 'scrollW': 180, 'clientW': 151, 'eo': 'clip', 'text': 'الطلبات'}, {'cls': 'mds-order-row-swipe-la"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 30,
+     "detail": "[{'a': 'mds-order-row-caption-part', 'b': 'mds-order-row-caption-part', 'ox': 194, 'oy': 39}, {'a': 'mds-order-row-caption-part', 'b': 'mds-order-row-swipe-icon"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 107.5, 'h': 42, 'hitW': 107.5, 'hitH': 42, 'label': 'الجارية', 'cls': 'mds-filter-chip', 'visible': True}, {'w': 110.5, 'h': 42, 'hitW': 110.5, 'hitH': 42, 'label': 'السجل', 'cls': 'mds-filter-"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 11"
+   ],
+   "pixel": {
+    "coloredRatio": 0.046464,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "delivery",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 5,
+     "detail": "[{'cls': 'mds-page-header-title', 'comp': 'page-header-title', 'scrollW': 192, 'clientW': 147, 'eo': 'clip', 'text': 'التوصيل'}, {'cls': 'mds-button mds-button-"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 12,
+     "detail": "[{'a': 'mds-location-slot-address', 'b': 'mds-tab-label', 'ox': 47, 'oy': 32}, {'a': 'mds-location-slot-address', 'b': 'mds-tab-label', 'ox': 14, 'oy': 32}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 6"
+   ],
+   "pixel": {
+    "coloredRatio": 0.051379,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "market",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-listing-card-title', 'comp': 'listing-card-title', 'scrollW': 117, 'clientW': 114, 'eo': 'clip', 'text': 'كعك بالسمسم — كيس 1 كغ'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 106.5, 'h': 42, 'hitW': 106.5, 'hitH': 42, 'label': 'أقمشة', 'cls': 'mds-filter-chip', 'visible': True}, {'w': 95.5, 'h': 42, 'hitW': 95.5, 'hitH': 42, 'label': 'خيوط', 'cls': 'mds-filter-chip'"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 9"
+   ],
+   "pixel": {
+    "coloredRatio": 0.002681,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "movements",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-page-header-title', 'comp': 'page-header-title', 'scrollW': 196, 'clientW': 127, 'eo': 'clip', 'text': 'الحركات'}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 7,
+     "detail": "[{'a': 'mds-object-row-title mds-type-body-stron', 'b': 'mds-money-fraction', 'ox': 4, 'oy': 48}, {'a': 'mds-object-row-title mds-type-body-stron', 'b': 'mds-mo"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "تمرير أفقي للصفحة: 349>320"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "scrollWidth=349 > 320"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 20.3, 'h': 48, 'hitW': 20.3, 'hitH': 48, 'label': 'رجوع إلى المالية', 'cls': 'mds-icon-button', 'visible': True}, {'w': 31.2, 'h': 48, 'hitW': 47.2, 'hitH': 94, 'label': 'رجوع إلى المالية', 'cl"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "ف-ح2 مقصور على فيض الصفحة الأفقي (349>320) — انجراف العناوين تبع الجذر #13 (يحصله ف-ح7)",
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 19"
+   ],
+   "pixel": {
+    "coloredRatio": 0.03425,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "today",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 3,
+     "detail": "[{'cls': 'mds-balance-row-name mds-type-body-strong', 'comp': 'balance-row-name', 'scrollW': 191, 'clientW': 136, 'eo': 'clip', 'text': 'المستحقات لك'}, {'cls':"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 15,
+     "detail": "[{'a': '', 'b': 'mds-money-value', 'ox': 54, 'oy': 39}, {'a': '', 'b': 'mds-money-unit', 'ox': 16, 'oy': 39}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "[{'w': 80.5, 'h': 44, 'hitW': 80.5, 'hitH': 44, 'label': 'اقبل', 'cls': 'mds-button', 'visible': True}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 13"
+   ],
+   "pixel": {
+    "coloredRatio": 0.007275,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "finance",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 8,
+     "detail": "8 مقاسات > 6: [24, 26, 28, 32, 36, 44, 56, 80]"
+    },
+    {
+     "rule": "ف-خ2",
+     "count": 13,
+     "detail": "13 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 7,
+     "detail": "[{'cls': 'sim-bars__day', 'comp': 'surface', 'scrollW': 37, 'clientW': 29, 'eo': 'clip', 'text': 'أحد'}, {'cls': 'sim-bars__day', 'comp': 'surface', 'scrollW': "
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 13,
+     "detail": "[{'a': 'mds-type-body-strong', 'b': 'mds-money-debt', 'ox': 40, 'oy': 10}, {'a': 'mds-type-body-strong', 'b': 'mds-money-value', 'ox': 4, 'oy': 10}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 24, 'h': 48, 'hitW': 46, 'hitH': 94, 'label': 'الأسبوع السابق', 'cls': 'mds-icon-button', 'visible': True}, {'w': 24, 'h': 48, 'hitW': 46, 'hitH': 94, 'label': 'الأسبوع التالي', 'cls': 'mds-ico"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 13"
+   ],
+   "pixel": {
+    "coloredRatio": 0.368228,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "orders",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 9,
+     "detail": "[{'cls': 'mds-page-header-title', 'comp': 'page-header-title', 'scrollW': 180, 'clientW': 151, 'eo': 'clip', 'text': 'الطلبات'}, {'cls': 'mds-order-row-swipe-la"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 30,
+     "detail": "[{'a': 'mds-order-row-caption-part', 'b': 'mds-order-row-caption-part', 'ox': 194, 'oy': 39}, {'a': 'mds-order-row-caption-part', 'b': 'mds-order-row-swipe-icon"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 107.5, 'h': 42, 'hitW': 107.5, 'hitH': 42, 'label': 'الجارية', 'cls': 'mds-filter-chip', 'visible': True}, {'w': 110.5, 'h': 42, 'hitW': 110.5, 'hitH': 42, 'label': 'السجل', 'cls': 'mds-filter-"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 11"
+   ],
+   "pixel": {
+    "coloredRatio": 0.046464,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "delivery",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 5,
+     "detail": "[{'cls': 'mds-page-header-title', 'comp': 'page-header-title', 'scrollW': 192, 'clientW': 147, 'eo': 'clip', 'text': 'التوصيل'}, {'cls': 'mds-button mds-button-"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 12,
+     "detail": "[{'a': 'mds-location-slot-address', 'b': 'mds-tab-label', 'ox': 47, 'oy': 32}, {'a': 'mds-location-slot-address', 'b': 'mds-tab-label', 'ox': 14, 'oy': 32}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 6"
+   ],
+   "pixel": {
+    "coloredRatio": 0.051379,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "market",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-listing-card-title', 'comp': 'listing-card-title', 'scrollW': 117, 'clientW': 114, 'eo': 'clip', 'text': 'كعك بالسمسم — كيس 1 كغ'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 106.5, 'h': 42, 'hitW': 106.5, 'hitH': 42, 'label': 'أقمشة', 'cls': 'mds-filter-chip', 'visible': True}, {'w': 95.5, 'h': 42, 'hitW': 95.5, 'hitH': 42, 'label': 'خيوط', 'cls': 'mds-filter-chip'"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 9"
+   ],
+   "pixel": {
+    "coloredRatio": 0.002681,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "owner",
+   "screen": "movements",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 9,
+     "detail": "9 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-page-header-title', 'comp': 'page-header-title', 'scrollW': 196, 'clientW': 127, 'eo': 'clip', 'text': 'الحركات'}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'a': 'mds-transfer-row-route', 'b': 'mds-transfer-row-arrow', 'ox': 11, 'oy': 48}]"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "تمرير أفقي للصفحة: 349>320"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 1,
+     "detail": "scrollWidth=349 > 320"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 20.3, 'h': 48, 'hitW': 20.3, 'hitH': 48, 'label': 'رجوع إلى المالية', 'cls': 'mds-icon-button', 'visible': True}, {'w': 31.2, 'h': 48, 'hitW': 47.2, 'hitH': 94, 'label': 'رجوع إلى المالية', 'cl"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "ف-ح2 مقصور على فيض الصفحة الأفقي (349>320) — انجراف العناوين تبع الجذر #13 (يحصله ف-ح7)",
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 19"
+   ],
+   "pixel": {
+    "coloredRatio": 0.03425,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "driver",
+   "screen": "myJobs",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 6,
+     "detail": "[{'cls': 'mds-location-slot-key mds-type-label', 'comp': 'location-slot-key', 'scrollW': 34, 'clientW': 31, 'eo': 'clip', 'text': 'من'}, {'cls': 'mds-location-s"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 11,
+     "detail": "[{'a': 'mds-status-track-label mds-type-micro', 'b': 'mds-status-track-label mds-type-micro', 'ox': 10, 'oy': 40}, {'a': 'mds-status-track-label mds-type-micro'"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 4"
+   ],
+   "pixel": {
+    "coloredRatio": 0.018712,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "driver",
+   "screen": "myJobs",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-خ2",
+     "count": 10,
+     "detail": "10 أزواج (مقاس,وزن) > 8"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 6,
+     "detail": "[{'cls': 'mds-location-slot-key mds-type-label', 'comp': 'location-slot-key', 'scrollW': 34, 'clientW': 31, 'eo': 'clip', 'text': 'من'}, {'cls': 'mds-location-s"
+    },
+    {
+     "rule": "ف-ح7",
+     "count": 11,
+     "detail": "[{'a': 'mds-status-track-label mds-type-micro', 'b': 'mds-status-track-label mds-type-micro', 'ox': 10, 'oy': 40}, {'a': 'mds-status-track-label mds-type-micro'"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 4"
+   ],
+   "pixel": {
+    "coloredRatio": 0.018712,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "supplier",
+   "screen": "myListings",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-page-header-title', 'comp': 'page-header-title', 'scrollW': 171, 'clientW': 145, 'eo': 'clip', 'text': 'عروضي'}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 6"
+   ],
+   "pixel": {
+    "coloredRatio": 0.049879,
+    "outRatio": 0.003682
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "supplier",
+   "screen": "myListings",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-page-header-title', 'comp': 'page-header-title', 'scrollW': 171, 'clientW': 145, 'eo': 'clip', 'text': 'عروضي'}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 6"
+   ],
+   "pixel": {
+    "coloredRatio": 0.049879,
+    "outRatio": 0.003682
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "reviewer",
+   "screen": "review",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'a': 'mds-object-row-caption mds-type-caption', 'b': 'mds-tab-label', 'ox': 26, 'oy': 32}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 4"
+   ],
+   "pixel": {
+    "coloredRatio": 0.006189,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "reviewer",
+   "screen": "reports",
+   "state": "normal",
+   "violations": [],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 2"
+   ],
+   "pixel": {
+    "coloredRatio": 0.012172,
+    "outRatio": 0.010833
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "reviewer",
+   "screen": "drivers",
+   "state": "normal",
+   "violations": [],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 2"
+   ],
+   "pixel": {
+    "coloredRatio": 0.001998,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "reviewer",
+   "screen": "review",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'a': 'mds-object-row-caption mds-type-caption', 'b': 'mds-tab-label', 'ox': 26, 'oy': 32}]"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 4"
+   ],
+   "pixel": {
+    "coloredRatio": 0.006189,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "reviewer",
+   "screen": "reports",
+   "state": "hidden",
+   "violations": [],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 2"
+   ],
+   "pixel": {
+    "coloredRatio": 0.012172,
+    "outRatio": 0.010833
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "reviewer",
+   "screen": "drivers",
+   "state": "hidden",
+   "violations": [],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 2"
+   ],
+   "pixel": {
+    "coloredRatio": 0.001998,
+    "outRatio": 0.000451
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "guest",
+   "screen": "market",
+   "state": "normal",
+   "violations": [
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-listing-card-title', 'comp': 'listing-card-title', 'scrollW': 117, 'clientW': 114, 'eo': 'clip', 'text': 'كعك بالسمسم — كيس 1 كغ'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 106.5, 'h': 42, 'hitW': 106.5, 'hitH': 42, 'label': 'أقمشة', 'cls': 'mds-filter-chip', 'visible': True}, {'w': 95.5, 'h': 42, 'hitW': 95.5, 'hitH': 42, 'label': 'خيوط', 'cls': 'mds-filter-chip'"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 5"
+   ],
+   "pixel": {
+    "coloredRatio": 0.007511,
+    "outRatio": 0.000449
+   }
+  },
+  {
+   "mode": "320f200",
+   "role": "guest",
+   "screen": "market",
+   "state": "hidden",
+   "violations": [
+    {
+     "rule": "ف-ح7",
+     "count": 1,
+     "detail": "[{'cls': 'mds-listing-card-title', 'comp': 'listing-card-title', 'scrollW': 117, 'clientW': 114, 'eo': 'clip', 'text': 'كعك بالسمسم — كيس 1 كغ'}]"
+    },
+    {
+     "rule": "ف-ح8",
+     "count": 2,
+     "detail": "[{'w': 106.5, 'h': 42, 'hitW': 106.5, 'hitH': 42, 'label': 'أقمشة', 'cls': 'mds-filter-chip', 'visible': True}, {'w': 95.5, 'h': 42, 'hitW': 95.5, 'hitH': 42, 'label': 'خيوط', 'cls': 'mds-filter-chip'"
+    }
+   ],
+   "waiting": [],
+   "notes": [
+    "قصّ متعمَّد بنقاط «…» (مستثنى بقرار المالك، الاسم الكامل في DOM): 5"
+   ],
+   "pixel": {
+    "coloredRatio": 0.007511,
+    "outRatio": 0.000449
+   }
+  }
+ ]
+}

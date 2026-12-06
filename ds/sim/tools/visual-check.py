@@ -8,10 +8,10 @@
 المحاكاة: الحفظ البطيء والخطأ حالتا ورقة عبر SaveState، فيوثَّق غيابهما
 لا يُصنع لهما بدل).
 
-«ينتظر المكتبة»: ما يعتمد وحدتي المكتبة أ14 (سطح التركيز surface-focus
-وخط الرسم الجديد role.hero-sparkline) وأ15 (data-ds-check على جذر كل
-مكوّن) لا يُحكم ناجحًا ولا فاشلًا — يُسجَّل في سلة waiting، والمحاكاة
-لا تقلّده (قرار المالك).
+«ينتظر المكتبة»: وحدتا المكتبة أ14 (سطح التركيز surface-focus وخط الرسم
+role.hero-sparkline) وأ15 (data-ds-check على جذر كل مكوّن) **وصلتا في دمج
+هذه الجولة** (أ14 في دمج 1c167927 وأ15 في 620f3544)، فف-ب5 (توقيع الأقسام)
+وف-ل2 (سطح التركيز) صارا قياسًا فعليًا لا waiting — سلة الانتظار فارغة.
 
 Usage:
   python ds/sim/tools/visual-check.py <chromium|webkit> [--out FILE]
@@ -69,10 +69,6 @@ SCREENS = {
 }
 # الشاشات المحورية (ف-ب4 وف-ل3 تسري عليها).
 PIVOTAL = {"today", "finance", "orders", "delivery", "review", "myListings", "myJobs", "market"}
-
-WAITING_RULES = {
-    "ف-ب5": "توقيع الأقسام من data-ds-check لأبنائها — أ15 على المكتبة",
-}
 
 
 def parse_tokens(css_text: str) -> dict:
@@ -176,6 +172,28 @@ PROBE = r"""
   const maxScroll = document.documentElement.scrollHeight - vh;
 
   // ── الأقسام ──
+  // توقيع القسم (ف-ب5): أسماء مكوّنات أبنائه الحاملين data-ds-check طبقةً
+  // طبقة — الطبقة الأولى التي تحمل غير الأغلفة (surface/well/section)
+  // هي المحتوى المُركّب، بأسماء ترتيب DOM حتى ستة أسماء — فتنوع الأقسام
+  // يُقاس من مضمونها لا من أغلفتها.
+  const sigOf = (sec) => {
+    let parents = [sec];
+    for (let depth = 0; depth < 3; depth++) {
+      const names = [];
+      const next = [];
+      for (const p of parents) {
+        for (const ch of Array.from(p.children)) {
+          const nm = ch.getAttribute && ch.getAttribute('data-ds-check');
+          if (nm) names.push(nm);
+          next.push(ch);
+        }
+      }
+      if (names.length && names.some(nm => nm !== 'surface' && nm !== 'well' && nm !== 'section'))
+        return names.slice(0, 6).join('+');
+      parents = next;
+    }
+    return 'empty';
+  };
   const sections = $('.mds-section').map(sec => {
     const r = sec.getBoundingClientRect();
     const title = sec.querySelector('.mds-section-title');
@@ -193,6 +211,7 @@ PROBE = r"""
       top: r.top, bottom: r.bottom, left: r.left, right: r.right,
       countBg, countText: countEl ? countEl.textContent.trim() : null,
       hasBadge: !!badge,
+      signature: sigOf(sec),
       rows: $('.mds-object-row,.mds-balance-row,.mds-fund-card,.mds-order-row', sec).length,
       lastChildBottom: (() => { const k = sec.lastElementChild; return k ? k.getBoundingClientRect().bottom : r.bottom; })(),
     };
@@ -554,6 +573,15 @@ class Checker:
 
     def pixels(self, page) -> dict:
         import tempfile
+        # الحالة المستقرة لا العابرة: طبقة الوصول (ح32 SymbolArrival) تطير
+        # أمام أول شاشة عند أول إقلاع (~1000ms) فلقطة أثناءها تُدخل بكسلات
+        # رمز البترول العابرة في نسبة ف-ل3/ف-ل6 — ثُبت بالمِسبار: بلا انتظار
+        # 1.6% على المحركين، وبانتظار انتهائها تعود النسبة للحالة المستقرة
+        # (والفارق بين المحركين في «قبل» كان توقيت اللقطة داخل مدة الطيران).
+        try:
+            page.wait_for_selector("[data-sim-arrival]", state="detached", timeout=4000)
+        except Exception:
+            pass
         f = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
         f.close()
         page.screenshot(path=f.name)
@@ -679,14 +707,12 @@ def evaluate(d: dict, mode_name: str, mode: dict, role: str, screen: str, state:
     if len(anchor_btns) > 1:
         v.append({"rule": "ف-ل1", "count": len(anchor_btns), "detail": "أزرار أساسية فوق الحد"})
 
-    # ── ف-ل2 سطح التركيز ──
+    # ── ف-ل2 سطح التركيز (أ14 وصلت — قياس فعلي) ──
     if d["focusEls"]:
         allowed_kinds = {"needs-you", "now"}
         bad_focus = [e for e in d["focusEls"] if e.get("secKind") not in allowed_kinds]
         if len(d["focusEls"]) > 1 or bad_focus:
-            v.append({"rule": "ف-ل2", "count": len(d["focusEls"]), "detail": "سطح تركيز فوق واحد أو خارج موضعه (أ14 لم تصل — القياس استباقي)"})
-    else:
-        w.append("ف-ل2/ج-2: سطح التركيز على أ14 (المكتبة) — لا عناصر بعد")
+            v.append({"rule": "ف-ل2", "count": len(d["focusEls"]), "detail": "سطح تركيز فوق واحد أو خارج قسم now/needs-you"})
 
     # ── ف-ل3 لا شاشة محورية بلا لون ──
     hero_or_needs = bool(d["anchorEls"]) or any(s["kind"] == "needs-you" for s in sections)
@@ -845,9 +871,13 @@ def evaluate(d: dict, mode_name: str, mode: dict, role: str, screen: str, state:
         if financial:
             v.append({"rule": "ف-ح6", "count": len(financial), "detail": "; ".join(t["text"][:20] for t in financial[:3])})
 
-    # ── ف-ب5 (ينتظر أ15) ──
-    if pivotal:
-        w.append(WAITING_RULES["ف-ب5"])
+    # ── ف-ب5 تنوع الأقسام (أ15 وصلت — توقيع الأقسام من data-ds-check لأبنائها) ──
+    sigs = [s.get("signature") or "empty" for s in sections]
+    trios = [i for i in range(len(sigs) - 2) if sigs[i] == sigs[i + 1] == sigs[i + 2]]
+    if pivotal and trios:
+        i = trios[0]
+        v.append({"rule": "ف-ب5", "count": len(trios),
+                  "detail": f"ثلاثة أقسام متتالية بالتوقيع نفسه ({sigs[i][:60]}…) عند {sections[i].get('label') or sections[i].get('kind') or i}"})
 
     return {"mode": mode_name, "role": role, "screen": screen, "state": state,
             "violations": v, "waiting": sorted(set(w)), "notes": notes}
