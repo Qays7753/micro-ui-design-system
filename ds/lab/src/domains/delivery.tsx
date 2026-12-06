@@ -604,6 +604,8 @@ function DeliveryCompose() {
               rating={{ value: '4.7', count: 31 }}
               meta="بكب · ماركا"
               routeHint={{ day: 'الثلاثاء', time: '10:00 ص' }}
+              favorite={favs.includes('سامي')}
+              onFavorite={() => toggleFav('سامي')}
               onPress={() => {}}
             />
             <DriverCard name="أنت" rating={{ value: '4.9', count: 40 }} meta="بكب · عمّان" isSelf onPress={() => {}} />
