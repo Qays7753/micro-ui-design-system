@@ -44,6 +44,7 @@ export function AskButton({
       type="button"
       className={classes}
       aria-label={name}
+      data-ds-check="ask-button"
       {...rest}
       {...pressProps}
     >

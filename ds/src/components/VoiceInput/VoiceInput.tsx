@@ -103,7 +103,7 @@ export function VoiceInput({
   const pastWarning = seconds >= WARNING_SECONDS;
 
   return (
-    <div ref={ref} id={id} style={style} className={classes} {...rest}>
+    <div ref={ref} id={id} style={style} className={classes} data-ds-check="voice-input" {...rest}>
       {recording ? (
         <div className="mds-voice-bar" role="status" aria-label={t('voice.recording')}>
           <span className="mds-voice-wave" aria-hidden="true">

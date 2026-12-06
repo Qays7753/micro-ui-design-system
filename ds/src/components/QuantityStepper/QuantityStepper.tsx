@@ -155,6 +155,7 @@ export function QuantityStepper({
       role="group"
       aria-label={label}
       data-value={current}
+      data-ds-check="quantity-stepper"
       {...rest}
     >
       <StepButton

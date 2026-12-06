@@ -26,6 +26,7 @@ export function Skeleton({
       className={['mds-skeleton', `mds-skeleton--${variant}`, className]
         .filter(Boolean)
         .join(' ')}
+      data-ds-check="skeleton"
       {...rest}
     />
   );

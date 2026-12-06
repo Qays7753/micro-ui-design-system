@@ -40,7 +40,7 @@ export function Radio({
     .join(' ');
 
   return (
-    <div ref={ref} id={id} style={style} className={classes} {...rest}>
+    <div ref={ref} id={id} style={style} className={classes} data-ds-check="radio" {...rest}>
       <span className="mds-radio-label mds-type-label">{label}</span>
       <div className="mds-radio-surface" role="radiogroup" aria-label={label}>
         {items.map((item) => {

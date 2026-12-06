@@ -51,6 +51,7 @@ export function SegmentedControl({
       className={['mds-segmented', className].filter(Boolean).join(' ')}
       role="group"
       aria-label={label}
+      data-ds-check="segmented-control"
       {...rest}
     >
       {shown.map((segment) => (

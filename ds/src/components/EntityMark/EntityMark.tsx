@@ -84,7 +84,7 @@ export function EntityMark({
     .join(' ');
 
   return (
-    <span ref={ref} id={id} style={style} className={classes} aria-hidden="true" {...rest}>
+    <span ref={ref} id={id} style={style} className={classes} aria-hidden="true" data-ds-check="entity-mark" {...rest}>
       {showPhoto ? (
         <img
           src={src}

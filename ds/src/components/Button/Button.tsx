@@ -152,6 +152,7 @@ export function Button({
       ref={ref}
       id={id}
       style={style}
+      data-ds-check="button"
       {...rest}
       {...pressProps}
       type="button"

@@ -43,7 +43,7 @@ export function SearchField({
     .join(' ');
 
   return (
-    <div ref={ref} id={id} style={style} className={classes} {...rest}>
+    <div ref={ref} id={id} style={style} className={classes} data-ds-check="search-field" {...rest}>
       <SearchIcon size={20} />
       <input
         type="search"

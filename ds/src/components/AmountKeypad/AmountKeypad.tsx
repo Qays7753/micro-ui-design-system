@@ -146,6 +146,7 @@ export function AmountKeypad({
       role="group"
       aria-label={t('keypad.srGroup')}
       data-value={value}
+      data-ds-check="amount-keypad"
       {...rest}
     >
       <KeyButton value="1" label={SR_KEYS['1']} style={{ gridArea: '1 / 1 / 2 / 2' }} disabled={keyDisabled('1')} onPress={() => onChange?.('1')} />
