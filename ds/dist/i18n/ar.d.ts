@@ -4239,8 +4239,8 @@ export declare const ar: {
         readonly text: "انسخ الرقم";
     };
     'contact.callFromDevice': {
-        readonly kind: "button";
-        readonly text: "اتصل من هذا الجهاز";
+        readonly kind: "help";
+        readonly text: "اتصل من هاتفك بعد النسخ";
     };
     'contact.closeSheet': {
         readonly kind: "button";
@@ -4273,6 +4273,26 @@ export declare const ar: {
     'contact.a5NoCall': {
         readonly kind: "help";
         readonly text: "أ5: جهاز لا يتصل — ورقة";
+    };
+    'order.attentionSr': {
+        readonly kind: "screen-reader";
+        readonly text: "مطلوب منك";
+    };
+    'order.routeArrow': {
+        readonly kind: "screen-reader";
+        readonly text: "إلى";
+    };
+    'order.a6Route': {
+        readonly kind: "help";
+        readonly text: "أ6: صف بمسار";
+    };
+    'order.a6Attention': {
+        readonly kind: "help";
+        readonly text: "أ6: مسار + مطلوب منك";
+    };
+    'order.a6Full': {
+        readonly kind: "help";
+        readonly text: "أ6: الصف الكامل (2.2.12)";
     };
     'evidence.title': {
         readonly kind: "title";

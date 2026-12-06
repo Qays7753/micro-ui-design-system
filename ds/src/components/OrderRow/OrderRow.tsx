@@ -38,6 +38,8 @@ const rowClosers = new Set<() => void>();
 export function OrderRow({
   label,
   caption,
+  route,
+  attention = false,
   status,
   action,
   swipeAction,
@@ -108,7 +110,13 @@ export function OrderRow({
     setSwipe(0);
   };
 
-  const sr = [label, status?.label, caption.map(partToString).filter(Boolean).join(' · ')]
+  const sr = [
+    attention ? t('order.attentionSr') : '',
+    label,
+    status?.label,
+    route ? `${route.from} ${t('order.routeArrow')} ${route.to}` : '',
+    caption.map(partToString).filter(Boolean).join(' · '),
+  ]
     .filter(Boolean)
     .join(t('manage.arrowSr'));
   const shift = open ? SWIPE_W : swipe;
@@ -124,6 +132,9 @@ export function OrderRow({
       data-ds-check="order-row"
       {...rest}
     >
+      {attention ? (
+        <span className="mds-order-row-attention" aria-hidden="true" data-ds-exempt="" />
+      ) : null}
       <div
         className="mds-order-row-content"
         style={{ transform: `translateX(${shift}px)` }}
@@ -151,6 +162,13 @@ export function OrderRow({
               <StatusBadge tone={status.tone} label={status.label} icon={status.icon} />
             ) : null}
           </span>
+          {route ? (
+            <span className="mds-order-row-route mds-type-label">
+              <span className="mds-order-row-route-from">{route.from}</span>
+              <span className="mds-order-row-route-arrow" aria-hidden="true">←</span>
+              <span className="mds-order-row-route-to">{route.to}</span>
+            </span>
+          ) : null}
           <span className="mds-order-row-caption mds-type-caption">
             {caption.map((part, i) => (
               <span key={i} className="mds-order-row-caption-part">

@@ -409,8 +409,8 @@ export declare const arDomains: {
         readonly text: "انسخ الرقم";
     };
     readonly 'contact.callFromDevice': {
-        readonly kind: "button";
-        readonly text: "اتصل من هذا الجهاز";
+        readonly kind: "help";
+        readonly text: "اتصل من هاتفك بعد النسخ";
     };
     readonly 'contact.closeSheet': {
         readonly kind: "button";
@@ -443,6 +443,26 @@ export declare const arDomains: {
     readonly 'contact.a5NoCall': {
         readonly kind: "help";
         readonly text: "أ5: جهاز لا يتصل — ورقة";
+    };
+    readonly 'order.attentionSr': {
+        readonly kind: "screen-reader";
+        readonly text: "مطلوب منك";
+    };
+    readonly 'order.routeArrow': {
+        readonly kind: "screen-reader";
+        readonly text: "إلى";
+    };
+    readonly 'order.a6Route': {
+        readonly kind: "help";
+        readonly text: "أ6: صف بمسار";
+    };
+    readonly 'order.a6Attention': {
+        readonly kind: "help";
+        readonly text: "أ6: مسار + مطلوب منك";
+    };
+    readonly 'order.a6Full': {
+        readonly kind: "help";
+        readonly text: "أ6: الصف الكامل (2.2.12)";
     };
     readonly 'evidence.title': {
         readonly kind: "title";
