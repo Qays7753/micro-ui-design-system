@@ -1,0 +1,10 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-states.py --engine webkit
+[exit 0 after 868.4s]
+
+--- stdout ---
+PASS ds-states/interaction/webkit | 624 interactive elements, every :active and :disabled differs from rest
+total: 1 ok, 0 failed
+
+--- stderr ---
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+

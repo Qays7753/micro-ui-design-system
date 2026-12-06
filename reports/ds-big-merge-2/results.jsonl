@@ -58,3 +58,7 @@
 {"gate": "ds-signal", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 5.3}
 {"gate": "ds-layout", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 79.6}
 {"gate": "ds-small-screen", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 5.3}
+{"gate": "ds-states-chromium", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 822.4}
+{"gate": "ds-states-webkit", "status": "OK", "rc": 0, "tail": "total: 1 ok, 0 failed", "seconds": 868.4}
+{"gate": "ds-lab-live-chromium", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 717.4}
+{"gate": "ds-lab-live-webkit", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 779.0}
