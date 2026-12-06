@@ -1,6 +1,0 @@
-warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
-PASS ds-states/slice/chromium | --slice 0:280: probing 280 of 538 collected elements (a partial diagnosis window, NOT the full gate verdict)
-PASS ds-states/interaction/chromium | 538 interactive elements, every :active and :disabled differs from rest [slice 0:280: 280 probed]
-PASS ds-states/exempt-scope-fixture | bare data-ds-exempt stays scanned; view-toggle excluded
-total: 3 ok, 0 failed
-EXIT=0
