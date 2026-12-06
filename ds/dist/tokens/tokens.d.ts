@@ -396,6 +396,10 @@ export declare const tokens: {
         readonly "swipe-action": 96;
         readonly "statement-row": 40;
         readonly "google-button-max": 400;
+        readonly "reputation-line": 20;
+        readonly "skeleton-badge": 24;
+        readonly "dot-attention-inset": 6;
+        readonly "route-column": 20;
     };
     readonly motion: {
         readonly "press-in": {

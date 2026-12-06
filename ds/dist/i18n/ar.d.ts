@@ -4232,7 +4232,7 @@ export declare const ar: {
     };
     'contact.cannotCallHere': {
         readonly kind: "help";
-        readonly text: "لا يمكن الاتصال من هذا الجهاز. انسخ الرقم واتصل من هاتفك.";
+        readonly text: "لا يمكن الاتصال من هذا الجهاز.";
     };
     'contact.copyNumberAction': {
         readonly kind: "button";
@@ -4325,6 +4325,10 @@ export declare const ar: {
     'rating.w5': {
         readonly kind: "help";
         readonly text: "ممتاز";
+    };
+    'common.comma': {
+        readonly kind: "screen-reader";
+        readonly text: "،";
     };
     'rating.a7Title': {
         readonly kind: "title";
@@ -4464,7 +4468,7 @@ export declare const ar: {
     };
     'nextAction.a10Title': {
         readonly kind: "title";
-        readonly text: "بطاقة الخطوة التالية (أ10)";
+        readonly text: "الخطوة التالية (أ10)";
     };
     'nextAction.a10Confirm': {
         readonly kind: "help";

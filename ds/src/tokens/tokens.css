@@ -389,6 +389,10 @@
   --mds-size-swipe-action: 96px;
   --mds-size-statement-row: 40px;
   --mds-size-google-button-max: 400px;
+  --mds-size-reputation-line: 20px;
+  --mds-size-skeleton-badge: 24px;
+  --mds-size-dot-attention-inset: 6px;
+  --mds-size-route-column: 20px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-press-in-ms: 80ms;

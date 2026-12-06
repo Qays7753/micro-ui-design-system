@@ -105,7 +105,7 @@
   padding: var(--mds-layout-surface-padding-phone);
   background-color: var(--mds-color-surface);
   border-radius: var(--mds-radius-xl);
-  border: 1px solid var(--mds-color-border-hairline);
+  border: var(--mds-border-hairline) solid var(--mds-color-border-hairline);
 }
 
 .mds-contact-bar-sheet-number {

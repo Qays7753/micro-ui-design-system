@@ -51,14 +51,13 @@
   gap: var(--mds-space-12);
 }
 .mds-next-action-skeleton-badge {
-  width: 24px;
-  height: 24px;
-  border-radius: var(--mds-radius-inset, 12px);
+  width: var(--mds-size-skeleton-badge);
+  height: var(--mds-size-skeleton-badge);
   background-color: var(--mds-color-skeleton);
   animation: mds-skeleton-pulse var(--mds-motion-skeleton-pulse-ms) var(--mds-motion-skeleton-pulse-ease) infinite;
 }
 .mds-next-action-skeleton-line {
-  height: var(--mds-size-skeleton-line-body, 20px);
+  height: var(--mds-size-skeleton-line-body);
   border-radius: var(--mds-radius-inset);
   background-color: var(--mds-color-skeleton);
   animation: mds-skeleton-pulse var(--mds-motion-skeleton-pulse-ms) var(--mds-motion-skeleton-pulse-ease) infinite;
@@ -100,4 +99,15 @@
   0% { opacity: 1; }
   50% { opacity: 0.55; }
   100% { opacity: 1; }
+}
+
+/* prefers-reduced-motion: the skeleton boxes stop (Skeleton's own rule
+   pattern — ds-motion's reduce contract). */
+@media (prefers-reduced-motion: reduce) {
+  .mds-next-action-skeleton-badge,
+  .mds-next-action-skeleton-line,
+  .mds-next-action-skeleton-line--short,
+  .mds-next-action-skeleton-button {
+    animation: none;
+  }
 }

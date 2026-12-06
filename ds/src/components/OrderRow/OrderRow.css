@@ -134,7 +134,7 @@
 .mds-order-row-attention {
   position: absolute;
   inset-block-start: 50%;
-  inset-inline-start: 6px; /* 2.2.12: the dot center 6px from the row start edge (spec literal) */
+  inset-inline-start: var(--mds-size-dot-attention-inset); /* 2.2.12: the dot's center 6 from the row's start edge */
   transform: translateY(-50%);
   width: var(--mds-size-dot-attention);
   height: var(--mds-size-dot-attention);

@@ -23,11 +23,11 @@ function labelOf(labels: RatingStarsLabels, n: number): string {
 }
 
 const DEFAULT_LABELS: RatingStarsLabels = {
-  w1: 'سيئ جداً',
-  w2: 'سيئ',
-  w3: 'جيد',
-  w4: 'جيد جداً',
-  w5: 'ممتاز',
+  w1: t('rating.w1'),
+  w2: t('rating.w2'),
+  w3: t('rating.w3'),
+  w4: t('rating.w4'),
+  w5: t('rating.w5'),
 };
 
 export function RatingStars({

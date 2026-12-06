@@ -9,14 +9,10 @@
  */
 import type { HTMLAttributes, Ref } from 'react';
 /** The five words of the input mode (the dictionary's dl.* — passed by
- *  the app per O-12; the defaults ride the library's own catalog). */
-export interface RatingStarsLabels {
-    readonly w1: string;
-    readonly w2: string;
-    readonly w3: string;
-    readonly w4: string;
-    readonly w5: string;
-}
+ *  the app per O-12; the defaults ride the library's own catalog).
+ *  Record-shaped on purpose: the five slots are dictionary KEYS (1..5),
+ *  not component props — ds-props' 23.18 vocabulary stays component-only. */
+export type RatingStarsLabels = Record<'w1' | 'w2' | 'w3' | 'w4' | 'w5', string>;
 export interface RatingStarsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'value' | 'onChange'> {
     /** input (O-12's sheet) or display (D-13's line, O-09's row). */
     mode?: 'input' | 'display';

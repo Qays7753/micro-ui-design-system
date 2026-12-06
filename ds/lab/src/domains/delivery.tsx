@@ -13,6 +13,7 @@ import {
   DriverCard,
   NextActionCard,
   SuggestionWell,
+  Money,
   RatingStars,
   RouteLine,
   AmountField, AskButton, Button, ContactBar, ContextBar, DeliveryRequestCard, DriverApprovalStatus,
@@ -190,10 +191,10 @@ function NextActionCardGarden() {
         >
           <SuggestionWell
             section={{
-              sentence: 'الحالي 4 د، والمقترح 5 د.',
+              sentence: 'قارن الجدول المرفق.',
               rows: [
-                { label: 'الحالي', value: '4 د' },
-                { label: 'المقترح', value: '5 د' },
+                { label: 'الحالي', value: <Money value={4} /> },
+                { label: 'المقترح', value: <Money value={5} /> },
               ],
               approve: { label: 'وافق', variant: 'secondary', onPress: () => fire('وافق') },
             }}
@@ -203,10 +204,18 @@ function NextActionCardGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10Own'].text}</span>
         <NextActionCard
           status={{ label: 'اقتراحك', tone: 'info' }}
-          sentence="اقترحت 5 د بدل 4 د."
-          explanation="بانتظار رد المالك."
+          sentence="اقتراحك بانتظار رد المالك."
+          explanation="الفرق يظهر في الجدول المرفق."
         >
-          <SuggestionWell section={{ sentence: 'اقترحت 5 د بدل 4 د.', ownSentence: 'البطاقة تتحدث عند ردّه.' }} />
+          <SuggestionWell
+            section={{
+              sentence: 'قارن الجدول المرفق.',
+              rows: [
+                { label: 'الحالي', value: <Money value={4} /> },
+                { label: 'المقترح', value: <Money value={5} /> },
+              ],
+            }}
+          />
         </NextActionCard>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10Saving'].text}</span>

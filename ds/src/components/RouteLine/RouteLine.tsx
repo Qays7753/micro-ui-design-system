@@ -126,11 +126,12 @@ export function RouteLine({
     ? 'mds-route-line-dot--ring-draft'
     : problem ? 'mds-route-line-dot--ring-problem' : 'mds-route-line-dot--ring-draft';
 
+  const SEP = t('common.comma');
   const sr = [
-    `${t('route.srFrom')} ${fromStop.title}${fromStop.address ? `، ${fromStop.address}` : ''}`,
-    toStop ? `${t('route.srTo')} ${toStop.title}${toStop.address ? `، ${toStop.address}` : ''}` : '',
+    `${t('route.srFrom')} ${fromStop.title}${fromStop.address ? `${SEP} ${fromStop.address}` : ''}`,
+    toStop ? `${t('route.srTo')} ${toStop.title}${toStop.address ? `${SEP} ${toStop.address}` : ''}` : '',
     t(progress === 'before' ? 'route.srBefore' : progress === 'carrying' ? 'route.srCarrying' : 'route.srDelivered'),
-  ].filter(Boolean).join('، ');
+  ].filter(Boolean).join(SEP);
 
   const stopBlock = (stop: RouteStop, isDelivery: boolean) => (
     <div className="mds-route-line-stop">

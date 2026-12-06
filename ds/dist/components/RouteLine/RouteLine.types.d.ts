@@ -5,7 +5,7 @@
  * components) — delivery only.
  */
 import type { HTMLAttributes, Ref } from 'react';
-import type { ContactBarProps } from '../ContactBar/ContactBar.types';
+import type { ContactBarProps } from '../ContactBar/index';
 /** One stop of the route. The contact options (2.1.2 item 3) ride
  *  ContactBar's own props; passing `contact` replaces the point's
  *  onCall button. */

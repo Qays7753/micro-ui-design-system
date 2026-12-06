@@ -402,7 +402,7 @@ export declare const arDomains: {
     };
     readonly 'contact.cannotCallHere': {
         readonly kind: "help";
-        readonly text: "لا يمكن الاتصال من هذا الجهاز. انسخ الرقم واتصل من هاتفك.";
+        readonly text: "لا يمكن الاتصال من هذا الجهاز.";
     };
     readonly 'contact.copyNumberAction': {
         readonly kind: "button";
@@ -495,6 +495,10 @@ export declare const arDomains: {
     readonly 'rating.w5': {
         readonly kind: "help";
         readonly text: "ممتاز";
+    };
+    readonly 'common.comma': {
+        readonly kind: "screen-reader";
+        readonly text: "،";
     };
     readonly 'rating.a7Title': {
         readonly kind: "title";
@@ -634,7 +638,7 @@ export declare const arDomains: {
     };
     readonly 'nextAction.a10Title': {
         readonly kind: "title";
-        readonly text: "بطاقة الخطوة التالية (أ10)";
+        readonly text: "الخطوة التالية (أ10)";
     };
     readonly 'nextAction.a10Confirm': {
         readonly kind: "help";
