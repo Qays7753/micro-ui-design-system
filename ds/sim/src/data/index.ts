@@ -12,6 +12,9 @@ import type { Debt, DebtKind, FundId, Listing, Movement, MovementOp, Order, Orde
 import { SIM_TODAY, WEEK_END, WEEK_START } from './types';
 
 export { PROJECTS, FUNDS, MOVEMENTS, DEBTS, ORDERS, REEF, DELIVERIES, DRIVERS, QUOTE_EXPIRY_MINUTES, LISTINGS, REVIEW_QUEUE, DRIVERS_QUEUE, REPORTS_QUEUE, NOTIFICATIONS, OTHER_PARTIES };
+// طبقة بيانات التوصيل 3.3 (bookings.ts) — بيانات محاكاة بلا شاشات؛
+// الشاشات تنتظر ds-v0.7.0 (PLAN-DELIVERY 4ج) والمكوّنات (أ5–أ10) بعده.
+export * from './bookings';
 export { SIM_TODAY, WEEK_START, WEEK_END };
 export type * from './types';
 
