@@ -344,18 +344,27 @@ function PairActions({
           <span className="mds-quick-actions-pair-primary-label mds-type-button">{primary.label}</span>
         </button>
         {secondary ? (
-          <Button
-            variant="text"
-            size="sm"
-            className="mds-quick-actions-pair-secondary"
-            aria-label={secondary.fullLabel ?? secondary.label}
-            onPress={() => onPress?.(secondary.value)}
-          >
-            {secondary.icon ? (
-              <span className="mds-quick-actions-pair-secondary-icon" aria-hidden="true">{secondary.icon}</span>
-            ) : null}
-            <span className="mds-quick-actions-pair-secondary-label mds-type-label-strong">{secondary.label}</span>
-          </Button>
+          /* ج.end (the union's measured row): the sm visual (44) rides a
+             48 touch zone — م3's own container rule (the lab-touch-row
+             pattern) — vertically centered with the primary (§3.4:
+             «بعرض محتواه، ولمس 48، ومتمركز رأسيًا مع الأساسي»). */
+          <span className="mds-quick-actions-pair-secondary-zone">
+            <Button
+              variant="text"
+              size="sm"
+              className="mds-quick-actions-pair-secondary"
+              /* The sm visual (44) rides the zone's 48 — م3's documented
+                 container exemption (the lab-touch-row pattern). */
+              data-ds-exempt=""
+              aria-label={secondary.fullLabel ?? secondary.label}
+              onPress={() => onPress?.(secondary.value)}
+            >
+              {secondary.icon ? (
+                <span className="mds-quick-actions-pair-secondary-icon" aria-hidden="true">{secondary.icon}</span>
+              ) : null}
+              <span className="mds-quick-actions-pair-secondary-label mds-type-label-strong">{secondary.label}</span>
+            </Button>
+          </span>
         ) : null}
       </div>
     </div>

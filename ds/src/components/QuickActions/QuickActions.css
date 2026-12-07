@@ -316,3 +316,14 @@
   display: inline-flex;
   color: var(--mds-color-brand-text);
 }
+
+/* ج.end (MAIN-SCREENS 3.4 — the union's measured row): the secondary's
+   sm visual (44) rides its 48 touch zone — م3's own container rule
+   (the lab-touch-row pattern); the button keeps its content width and
+   centers vertically with the primary. */
+.mds-quick-actions-pair-secondary-zone {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  min-height: var(--mds-size-touch-min);
+}
