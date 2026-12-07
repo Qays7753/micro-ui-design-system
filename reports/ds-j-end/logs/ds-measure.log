@@ -1,0 +1,4 @@
+PASS ds-measure/dimensions/chromium | 48 spec checks, 272 elements within ±0.5px (spec: measure-spec-domains.json)
+PASS ds-measure/dimensions/webkit | 48 spec checks, 272 elements within ±0.5px (spec: measure-spec-domains.json)
+total: 2 ok, 0 failed
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
