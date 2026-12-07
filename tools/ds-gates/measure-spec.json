@@ -377,6 +377,20 @@
         "token": "size.dot-unread"
       },
       "_comment": "ج4 (MAIN-SCREENS 1.2.2): the bell's unread dot = size.dot-unread (8) on the secondary tile's top-START corner with its surface ring."
+    },
+    {
+      "id": "hero-status",
+      "height": {
+        "px": 132
+      },
+      "_comment": "ج5 (MAIN-SCREENS 2.2): the status hero's own height contract — 20 padding + 20 label line + 8 + 36 title-screen line + 8 + 20 one line + 20 padding = 132 (the number kind's min-height 152 yields for the status variant alone)."
+    },
+    {
+      "id": "hero-loading",
+      "height": {
+        "px": 152
+      },
+      "_comment": "ج5 (MAIN-SCREENS 2.2's loading state): the loading hero keeps the number kind's own min-height (152) — inside it the value skeleton (32) and the caption-line skeleton (10)."
     }
   ],
   "views": {

@@ -150,17 +150,18 @@
   min-width: 0;
 }
 
-/* The diff (23.8 item 5): arrow 14 + text 13/20/600 on-anchor-secondary —
-   direction is the arrow and the word only. No green, no red inside the
-   hero. */
+/* 4. The DIFF (23.8 item 5) + MAIN-SCREENS §2.2.3 (ج5): the ONE line is
+   typeset at `caption` (13/20/400) — the direction or the second fact
+   is the arrow 14 Bold + word in on-anchor-secondary. No green, no red
+   inside the hero. */
 .mds-hero-diff {
   display: inline-flex;
   align-items: center;
   gap: var(--mds-space-4);
-  font-family: var(--mds-type-caption-strong-font);
-  font-size: var(--mds-type-caption-strong-size);
-  line-height: var(--mds-type-caption-strong-line);
-  font-weight: var(--mds-type-caption-strong-weight);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-weight);
   color: var(--mds-color-on-anchor-secondary);
 }
 
@@ -170,14 +171,14 @@
   color: var(--mds-color-on-anchor-secondary);
 }
 
-/* The « · » between the diff and the source (ت2.3) — the same quiet
-   caption-strong typography as the diff, a separator not a word (ds-copy
-   separator tokens, no dictionary entry). */
+/* The « · » between the diff and the source (ت2.3 + §2.2.3 ج5) — the
+   same quiet caption 13/20/400 as the line's own text, a separator not
+   a word (ds-copy separator tokens, no dictionary entry). */
 .mds-hero-line-sep {
-  font-family: var(--mds-type-caption-strong-font);
-  font-size: var(--mds-type-caption-strong-size);
-  line-height: var(--mds-type-caption-strong-line);
-  font-weight: var(--mds-type-caption-strong-weight);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-weight);
   color: var(--mds-color-on-anchor-secondary);
 }
 
@@ -325,4 +326,31 @@
   visibility: hidden;
   white-space: nowrap;
   pointer-events: none;
+}
+
+/* ============================================================
+ * MAIN-SCREENS-1.1 §2.2 (ج5) — variant="status": the value is
+ * WORDS at title-screen (28/36/600 display) in on-anchor. The
+ * status surface's OWN height contract (§2.2: 132 = 20 padding +
+ * 20 label line + 8 + 36 title-screen line + 8 + 20 one line + 20
+ * padding) sits UNDER the number kind's min-height 152, so the
+ * min-height yields for the status variant alone — the number
+ * variant keeps it exactly as it is. No toggle rides the label
+ * line (§2.2.1: amounts only) — the label line stays its own 20.
+ * ========================================================== */
+.mds-hero-surface--status {
+  min-height: 0;
+}
+
+.mds-hero-value--status {
+  /* §2.2 (ج5): the status WORDS ride the title-screen quartet
+     (28/36/600 display) — the quartet lives on its own value class here
+     (the shared .mds-type-* utilities carry no title-screen; PageHeader
+     owns its own copy the same way). */
+  font-family: var(--mds-type-title-screen-font);
+  font-size: var(--mds-type-title-screen-size);
+  line-height: var(--mds-type-title-screen-line);
+  font-weight: var(--mds-type-title-screen-weight);
+  color: var(--mds-color-on-anchor);
+  font-variant-numeric: normal;
 }

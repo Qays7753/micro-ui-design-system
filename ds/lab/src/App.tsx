@@ -672,6 +672,13 @@ export function App() {
      version line. Android back is the documented app pattern, live: the
      open pushes a history entry and popstate closes the panel — the
      fifth close way, proven by the section's own «رجوع أندرويد» button. */
+  /* ج5 (MAIN-SCREENS-1.1 §2.2/§2.3): the status hero garden's own states —
+     the driver's reception words (D-13: «تستقبل الطلبات» ⇄ «أوقفت
+     الاستقبال», flipped by the line's own link — a real state change) and
+     the loading skeleton (on at rest so the garden carries it; the toggle
+     flips it back). */
+  const [heroReceiving, setHeroReceiving] = useState(true);
+  const [heroLoading, setHeroLoading] = useState(true);
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountRole, setAccountRole] = useState<'owner' | 'driver' | 'reviewer'>('owner');
   const [accountPhoto, setAccountPhoto] = useState(true);
@@ -2058,6 +2065,54 @@ export function App() {
             <HeroSurface
               label={t('nav.finance')}
               onChange={(visible) => setHidden(!visible)}
+            />
+          </div>
+          {/* ج5 (MAIN-SCREENS-1.1 §2.2/§2.3 — D-13): the status hero — the
+              value is WORDS at title-screen in on-anchor, no toggle
+              (§2.2.1: amounts only), and the third line is the fact + the
+              action link («أوقف/استأنف الاستقبال») whose press flips the
+              words — the surface's own height contract is 132 (the number
+              kind's min-height 152 yields for the status variant alone). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('hero.stateLabel')}</span>
+            <HeroSurface
+              variant="status"
+              label={t('hero.stateLabel')}
+              value={heroReceiving ? t('hero.stateReceiving') : t('hero.stateStopped')}
+              direction={<span>{t('hero.shownInGuide')}</span>}
+              debt={heroReceiving ? t('hero.stopReceiving') : t('hero.resumeReceiving')}
+              onDismiss={() => setHeroReceiving((v) => !v)}
+              data-ds-check="hero-status"
+            />
+          </div>
+          {/* ج5 (§2.2's states — التحميل): the SAME surface with a skeleton
+              for the value (size.skeleton-hero) and for one line, the real
+              value gone from the page, and aria-busy on the region. The
+              toggle below flips the prop back — the app's own fetch
+              resolution. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.loading')}</span>
+            <HeroSurface
+              label={t('nav.finance')}
+              value="1,245.750"
+              trailing={t('money.unit')}
+              loading={heroLoading}
+              onChange={(visible) => setHidden(!visible)}
+              data-ds-check="hero-loading"
+            />
+            <Button variant="text" onClick={() => setHeroLoading((v) => !v)}>{t('state.loading')}</Button>
+          </div>
+          {/* ج5 (§2.2's states — الخطأ): the value «—» and the third line
+              «تعذّر التحديث.» with the «حاول مرة أخرى» link — composed from
+              the existing contract (the app's own texts through
+              direction/debt). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('hero.updateFailed')}</span>
+            <HeroSurface
+              label={t('nav.finance')}
+              direction={<span>{t('hero.updateFailed')}</span>}
+              debt={t('hero.retry')}
+              onDismiss={() => setSourceOpen(true)}
             />
           </div>
         </section>
