@@ -1,0 +1,210 @@
+{
+  "chromium": {
+    "regular": {
+      "root": {
+        "cls": "mds-side-panel mds-side-panel--open"
+      },
+      "panel": {
+        "w": 304,
+        "h": 780,
+        "right": 360,
+        "left": 56,
+        "radius": [
+          "0px",
+          "24px",
+          "0px",
+          "24px"
+        ],
+        "transition": "0.36s"
+      },
+      "strip": 56,
+      "header": {
+        "mark": {
+          "w": 64,
+          "h": 64,
+          "tag": "BUTTON"
+        },
+        "badge": {
+          "w": 18,
+          "overlapEnd": 4,
+          "overlapBottom": -4
+        },
+        "close": {
+          "w": 48
+        },
+        "name": {
+          "text": "ورشة الياسمين للخياطة",
+          "font": "18px",
+          "weight": "600"
+        },
+        "line": {
+          "text": "ورشة الياسمين للخي",
+          "font": "16px"
+        },
+        "role": {
+          "text": "مالك",
+          "font": "13px"
+        }
+      },
+      "inertBehind": 4
+    },
+    "scrollLock": {
+      "before": 16032,
+      "after": 16032,
+      "locked": true
+    },
+    "driver": {
+      "root": {
+        "cls": "mds-side-panel mds-side-panel--driver mds-side-panel--open"
+      },
+      "panel": {
+        "w": 304,
+        "h": 780,
+        "right": 360,
+        "left": 56,
+        "radius": [
+          "0px",
+          "24px",
+          "0px",
+          "24px"
+        ],
+        "transition": "0.27s"
+      },
+      "strip": 56,
+      "header": {
+        "mark": {
+          "w": 64,
+          "h": 64,
+          "tag": "BUTTON"
+        },
+        "badge": {
+          "w": 18,
+          "overlapEnd": 4,
+          "overlapBottom": -4
+        },
+        "close": {
+          "w": 56
+        },
+        "name": {
+          "text": "ورشة الياسمين للخياطة",
+          "font": "18px",
+          "weight": "600"
+        },
+        "line": {
+          "text": "ورشة الياسمين للخي",
+          "font": "16px"
+        },
+        "role": {
+          "text": "مالك",
+          "font": "13px"
+        }
+      },
+      "inertBehind": 4
+    }
+  },
+  "webkit": {
+    "regular": {
+      "root": {
+        "cls": "mds-side-panel mds-side-panel--open"
+      },
+      "panel": {
+        "w": 304,
+        "h": 780,
+        "right": 360,
+        "left": 56,
+        "radius": [
+          "0px",
+          "24px",
+          "0px",
+          "24px"
+        ],
+        "transition": "0.36s"
+      },
+      "strip": 56,
+      "header": {
+        "mark": {
+          "w": 64,
+          "h": 64,
+          "tag": "BUTTON"
+        },
+        "badge": {
+          "w": 18,
+          "overlapEnd": 4,
+          "overlapBottom": -4
+        },
+        "close": {
+          "w": 48
+        },
+        "name": {
+          "text": "ورشة الياسمين للخياطة",
+          "font": "18px",
+          "weight": "600"
+        },
+        "line": {
+          "text": "ورشة الياسمين للخي",
+          "font": "16px"
+        },
+        "role": {
+          "text": "مالك",
+          "font": "13px"
+        }
+      },
+      "inertBehind": 4
+    },
+    "scrollLock": {
+      "before": 16069,
+      "after": 16069,
+      "locked": true
+    },
+    "driver": {
+      "root": {
+        "cls": "mds-side-panel mds-side-panel--driver mds-side-panel--open"
+      },
+      "panel": {
+        "w": 304,
+        "h": 780,
+        "right": 360,
+        "left": 56,
+        "radius": [
+          "0px",
+          "24px",
+          "0px",
+          "24px"
+        ],
+        "transition": "0.27s"
+      },
+      "strip": 56,
+      "header": {
+        "mark": {
+          "w": 64,
+          "h": 64,
+          "tag": "BUTTON"
+        },
+        "badge": {
+          "w": 18,
+          "overlapEnd": 4,
+          "overlapBottom": -4
+        },
+        "close": {
+          "w": 56
+        },
+        "name": {
+          "text": "ورشة الياسمين للخياطة",
+          "font": "18px",
+          "weight": "600"
+        },
+        "line": {
+          "text": "ورشة الياسمين للخي",
+          "font": "16px"
+        },
+        "role": {
+          "text": "مالك",
+          "font": "13px"
+        }
+      },
+      "inertBehind": 4
+    }
+  },
+  "problems": [],
+  "verdict": "مطابقة أ16 مع القسم 5: الفروق وحدها نُفّذت — عمود السائق ×0.75 على مدد الحركة كلها (قياس الدخول: 360ms خارج المزوّد و270ms داخله، والمعدِّل على الجذر)، ورأس اللوحة (5.4) مطابق كما هو (العلامة زر 64 والشارة 18 متداخلة 4 والاسم title-card والواجهة body والدور caption)، والحاوية (5.2) كما بناها أ16: 304 من 360 والستار 56 وزاوية 24 المواجهة والمحتوى خلفها inert. والتمرير خلفها: قفل التمرير حكم القياس — مقفول (عجلة الفأرة على الستار لا تحرك الصفحة)."
+}

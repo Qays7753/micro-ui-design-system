@@ -961,6 +961,9 @@ button.lab-pending:disabled {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  /* ج7: the badge IS size.entity-badge border included (the hairline
+     grew it to 20 before — measured). */
+  box-sizing: border-box;
   inline-size: var(--mds-size-entity-badge);
   block-size: var(--mds-size-entity-badge);
   border-radius: var(--mds-radius-full);
@@ -976,6 +979,14 @@ button.lab-pending:disabled {
 }
 
 .lab-account-name {
+  /* ج7 (MAIN-SCREENS-1.1 §5.4.3): the panel's name rides the
+     title-card quartet (18/26/600) — the h2's browser default was
+     24/700 before (caught by measurement: the a16 composition named
+     the class but the shared quartet has no title-card utility). */
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
   margin: var(--mds-space-12) 0 0;
   color: var(--mds-color-text-primary);
 }

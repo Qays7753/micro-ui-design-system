@@ -154,3 +154,25 @@
     transition: none;
   }
 }
+
+/* ج7 (MAIN-SCREENS-1.1 §5.3, the السائق column): under the driver density
+   (the driver interface's DensityProvider large) every motion duration
+   rides × 0.75 — the entrance, the exit, and the drag's return spring.
+   The unitless 0.75 is the spec's own multiplier (no token exists and
+   MAIN-SCREENS §7.2 adds no new motion duration); the reduced-motion
+   row keeps the fade tokens (its own column). The component's
+   parsed-duration fallback timers read the SAME computed transition, so
+   every settle path scales with the modifier (never orphaned). */
+.mds-side-panel--driver.mds-side-panel--open .mds-side-panel-panel,
+.mds-side-panel--driver.mds-side-panel--open .mds-side-panel-scrim {
+  transition-duration: calc(var(--mds-motion-emphasized-ms) * 0.75);
+}
+
+.mds-side-panel--driver.mds-side-panel--closing .mds-side-panel-panel,
+.mds-side-panel--driver.mds-side-panel--closing .mds-side-panel-scrim {
+  transition-duration: calc(var(--mds-motion-exit-ms) * 0.75);
+}
+
+.mds-side-panel--driver.mds-side-panel--returning .mds-side-panel-panel {
+  transition-duration: calc(var(--mds-motion-standard-ms) * 0.75);
+}

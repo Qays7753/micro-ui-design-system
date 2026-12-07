@@ -672,6 +672,11 @@ export function App() {
      version line. Android back is the documented app pattern, live: the
      open pushes a history entry and popstate closes the panel — the
      fifth close way, proven by the section's own «رجوع أندرويد» button. */
+  /* ج7 (MAIN-SCREENS-1.1 §5.3, the السائق column): the live account
+     screen under the driver density — the panel's every motion duration
+     rides ×0.75 (the mds-side-panel--driver modifier), both ways by the
+     toggle. */
+  const [accountDriverDensity, setAccountDriverDensity] = useState(false);
   /* ج6 (MAIN-SCREENS-1.1 §4.1/§4.2): the ORDERS strip's own states — the
      month-mode period, the selected day, and the calendar/list view the
      trailing tile flips (a real state change both ways). */
@@ -724,6 +729,63 @@ export function App() {
   const accountPhotoSrc = accountRole === 'driver' ? DRIVER_PHOTO : ENTITY_PHOTO_LG;
   const accountTitleId = 'account-panel-title-live';
   const notificationsClosed = accountRole === 'driver';
+  /* ج7 (MAIN-SCREENS-1.1 §5.3): the live account screen itself — hoisted
+     to a variable so the driver-density provider can wrap the WHOLE
+     screen (the bar, the content, and the panel). */
+  const accountScreen = (
+    <>
+              {/* ج4: the live account screen rides the MAIN bar — the grown
+                  start slot carries the account box (which fills it), the
+                  bell and Ask ride the flush pair. */}
+              <ContextBar label={t('lab.h.contextBar')} variant="main">
+                {/* ج3 (MAIN-SCREENS-1.1 §1.2/§5.1): the main screens' account
+                    box — appearance="bar" IS the panel's entry (the flexible
+                    tile, no caret, the other-interface dot, the dialog
+                    semantics). The panel exits from the box's own side. */}
+                <ProjectSwitcher
+                  label={accountName}
+                  caption={accountCaption}
+                  subject={accountSubject}
+                  src={accountSubject === 'person' && accountPhoto ? accountPhotoSrc : undefined}
+                  appearance="bar"
+                  unread={accountUnread}
+                  expanded={accountOpen}
+                  onPress={() => setAccountOpen(true)}
+                  data-ds-check="side-panel-entry"
+                />
+                <NotificationsButton value={notifUnread} onPress={() => setNotifOpen(true)} />
+              </ContextBar>
+              <div className="lab-account-behind">
+                <Surface>
+                  <ObjectRow label={parties[0]} caption={t('row.sampleCaption')} value="1,245.750" trailing={t('row.sampleTime')} />
+                  <ObjectRow label={t('kv.delivery')} caption={t('row.sampleCaption')} value="980" />
+                </Surface>
+              </div>
+              <div className="lab-account-tools">
+                {/* م3: the md text buttons ride the 48 touch floor — a sm
+                    row would sit at 44 with no container to grow it. */}
+                <Button variant="text" onClick={() => setAccountRole('owner')}>{t('role.owner')}</Button>
+                <Button variant="text" onClick={() => setAccountRole('driver')}>{t('role.driver')}</Button>
+                <Button variant="text" onClick={() => setAccountRole('reviewer')}>{t('role.reviewer')}</Button>
+                <Button variant="text" onClick={() => setAccountPhoto((v) => !v)}>{t('account.state.noPhoto')}</Button>
+                {/* ج3: the other-interface dot's own toggle (§1.2). */}
+                <Button variant="text" onClick={() => setAccountUnread((v) => !v)}>{t('account.otherInterface')}</Button>
+                {/* ج7: the driver density's own toggle (§5.3 — ×0.75). */}
+                <Button variant="text" onClick={() => setAccountDriverDensity((v) => !v)}>{t('role.driver')}</Button>
+                <Button
+                  variant="text"
+                  onClick={() => {
+                    if (!accountOpen) return;
+                    history.back();
+                  }}
+                >
+                  {t('a.back')}
+                </Button>
+              </div>
+    </>
+  );
+
+
   const accountPanelChildren = (
     <>
       {/* ب4 — الرأس: الصورة زر «غيّر الصورة» مع شارة الكاميرا عند النهاية،
@@ -830,6 +892,22 @@ export function App() {
       </Surface>
       <p className="mds-type-caption lab-account-version">{t('account.versionLine', { version: '0.6.0' })}</p>
     </>
+  );
+
+  /* ج7: the live panel itself — hoisted so the driver-density provider
+     can wrap it (the toggle wraps the screen above and this panel
+     together — the panel's every motion ×0.75 under it). */
+  const accountLivePanel = (
+    <SidePanel
+      ref={(n: SidePanelHandle | null) => {
+        accountRef.current = n;
+      }}
+      open={accountOpen}
+      labelledBy={accountTitleId}
+      onDismiss={() => setAccountOpen(false)}
+    >
+      {accountPanelChildren}
+    </SidePanel>
   );
 
   /* 2.1 demo sheets — the real destinations of every pressable in both
@@ -2695,52 +2773,14 @@ export function App() {
                 Android back (the history pattern documented in the
                 README, live below). */}
             <div className="lab-account-screen">
-              {/* ج4: the live account screen rides the MAIN bar — the grown
-                  start slot carries the account box (which fills it), the
-                  bell and Ask ride the flush pair. */}
-              <ContextBar label={t('lab.h.contextBar')} variant="main">
-                {/* ج3 (MAIN-SCREENS-1.1 §1.2/§5.1): the main screens' account
-                    box — appearance="bar" IS the panel's entry (the flexible
-                    tile, no caret, the other-interface dot, the dialog
-                    semantics). The panel exits from the box's own side. */}
-                <ProjectSwitcher
-                  label={accountName}
-                  caption={accountCaption}
-                  subject={accountSubject}
-                  src={accountSubject === 'person' && accountPhoto ? accountPhotoSrc : undefined}
-                  appearance="bar"
-                  unread={accountUnread}
-                  expanded={accountOpen}
-                  onPress={() => setAccountOpen(true)}
-                  data-ds-check="side-panel-entry"
-                />
-                <NotificationsButton value={notifUnread} onPress={() => setNotifOpen(true)} />
-              </ContextBar>
-              <div className="lab-account-behind">
-                <Surface>
-                  <ObjectRow label={parties[0]} caption={t('row.sampleCaption')} value="1,245.750" trailing={t('row.sampleTime')} />
-                  <ObjectRow label={t('kv.delivery')} caption={t('row.sampleCaption')} value="980" />
-                </Surface>
-              </div>
-              <div className="lab-account-tools">
-                {/* م3: the md text buttons ride the 48 touch floor — a sm
-                    row would sit at 44 with no container to grow it. */}
-                <Button variant="text" onClick={() => setAccountRole('owner')}>{t('role.owner')}</Button>
-                <Button variant="text" onClick={() => setAccountRole('driver')}>{t('role.driver')}</Button>
-                <Button variant="text" onClick={() => setAccountRole('reviewer')}>{t('role.reviewer')}</Button>
-                <Button variant="text" onClick={() => setAccountPhoto((v) => !v)}>{t('account.state.noPhoto')}</Button>
-                {/* ج3: the other-interface dot's own toggle (§1.2). */}
-                <Button variant="text" onClick={() => setAccountUnread((v) => !v)}>{t('account.otherInterface')}</Button>
-                <Button
-                  variant="text"
-                  onClick={() => {
-                    if (!accountOpen) return;
-                    history.back();
-                  }}
-                >
-                  {t('a.back')}
-                </Button>
-              </div>
+              {/* ج7 (§5.3): the driver density wraps the WHOLE screen (the
+                  bar, the content, and the panel) — the panel's motions
+                  ride ×0.75 under it, both ways by the toggle. */}
+              {accountDriverDensity ? (
+                <DensityProvider density="large">
+                  {accountScreen}
+                </DensityProvider>
+              ) : accountScreen}
             </div>
           </div>
           {/* The entry states (§1.2): the bar anatomy's own axes — the
@@ -4679,16 +4719,16 @@ export function App() {
             lab sections themselves carry transforms), exactly the demo
             sheets' discipline. Its DOM order keeps its own buttons
             settled before the domains wing too. */}
-        <SidePanel
-          ref={(n: SidePanelHandle | null) => {
-            accountRef.current = n;
-          }}
-          open={accountOpen}
-          labelledBy={accountTitleId}
-          onDismiss={() => setAccountOpen(false)}
-        >
-          {accountPanelChildren}
-        </SidePanel>
+        {/* ج7 (§5.3): the driver density wraps the PANEL itself too (the
+            overlay rides at the page level for its untransformed
+            containing block — the a16 discipline — so the provider wrap
+            rides here, with the same toggle that wraps the screen
+            above): every motion duration ×0.75 under it. */}
+        {accountDriverDensity ? (
+          <DensityProvider density="large">
+            {accountLivePanel}
+          </DensityProvider>
+        ) : accountLivePanel}
         {/* ---- Domains (plan B, stage 5): one rendering block, the
              sections themselves live in ds/lab/src/domains/ ---- */}
         {domainSections.map((sec) => (

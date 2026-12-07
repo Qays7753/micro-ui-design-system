@@ -3,8 +3,9 @@ import { describe, expect, it, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SidePanel } from './SidePanel';
-import type { SidePanelHandle } from './SidePanel.types';
 import { SidePanelStates } from './SidePanel.states';
+import { DensityProvider } from '../../lib/density';
+import type { SidePanelHandle } from './SidePanel.types';
 import { Sheet } from '../Sheet/index';
 
 afterEach(cleanup);
@@ -294,5 +295,31 @@ describe('SidePanel (ACCOUNT-PANEL-1.0 §ج, ب2, ب3)', () => {
       await new Promise((r) => setTimeout(r, 30));
     });
     expect(onDismiss).not.toHaveBeenCalled();
+  });
+});
+
+
+describe('SidePanel driver motion (MAIN-SCREENS-1.1 §5.3, unit ج7)', () => {
+  it('under the driver density every motion duration rides ×0.75 (the modifier)', () => {
+    const { container } = render(
+      <DensityProvider density="large">
+        <SidePanel open onDismiss={() => undefined}>
+          <p>x</p>
+        </SidePanel>
+      </DensityProvider>,
+    );
+    const root = container.querySelector('.mds-side-panel') as HTMLElement;
+    expect(root.className).toContain('mds-side-panel--driver');
+    const css = readFileSync(join(__dirname, 'SidePanel.css'), 'utf8');
+    expect(css).toMatch(/--driver\.mds-side-panel--open \.mds-side-panel-panel[^}]*calc\(var\(--mds-motion-emphasized-ms\) \* 0\.75\)/s);
+    expect(css).toMatch(/--driver\.mds-side-panel--closing \.mds-side-panel-panel[^}]*calc\(var\(--mds-motion-exit-ms\) \* 0\.75\)/s);
+    expect(css).toMatch(/--driver\.mds-side-panel--returning \.mds-side-panel-panel[^}]*calc\(var\(--mds-motion-standard-ms\) \* 0\.75\)/s);
+    expect(SidePanelStates).toContain('driverMotion');
+  });
+
+  it('outside a provider the panel carries NO driver modifier (the default is untouched)', () => {
+    const { container } = render(<SidePanel open onDismiss={() => undefined}><p>x</p></SidePanel>);
+    const root = container.querySelector('.mds-side-panel') as HTMLElement;
+    expect(root.className).not.toContain('mds-side-panel--driver');
   });
 });

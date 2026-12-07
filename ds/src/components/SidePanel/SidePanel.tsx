@@ -67,6 +67,7 @@ import {
   sidePanelClosed,
   sidePanelOpened,
 } from '../../lib/side-panel-live';
+import { useDensity } from '../../lib/density';
 import { getToken } from '../../tokens/tokens';
 import type { SidePanelHandle, SidePanelProps } from './SidePanel.types';
 import './SidePanel.css';
@@ -671,8 +672,15 @@ export function SidePanel({
     }
   };
 
+  // ج7 (MAIN-SCREENS-1.1 §5.3, السائق column): under the driver density
+  // (the driver interface's DensityProvider large) every motion duration
+  // rides × 0.75 — the CSS modifier carries the calc, and the component's
+  // parsed-duration fallbacks read the SAME computed duration so every
+  // settle path scales with it.
+  const { density } = useDensity();
   const classes = [
     'mds-side-panel',
+    density === 'large' ? 'mds-side-panel--driver' : '',
     entered && !closing ? 'mds-side-panel--open' : '',
     closing ? 'mds-side-panel--closing' : '',
     dragging ? 'mds-side-panel--dragging' : '',
