@@ -671,6 +671,8 @@ export const arBase = {
   'qa.expense': { kind: 'button', text: 'مصروف' },
   'qa.owner': { kind: 'button', text: 'إيداع وسحب' },
   'qa.sale': { kind: 'button', text: 'بيع' },
+  'qa.more': { kind: 'button', text: 'المزيد' },
+  'qa.all_operations': { kind: 'title', text: 'كل العمليات' },
   'r.absence_intro': { kind: 'error', text: 'مرّ {days} يوماً على آخر تسجيل. لنبدأ من وضعك الحالي.' },
   'r.all_places': { kind: 'help', text: 'هل راجعت كل أماكن المال؟' },
   'r.cancelled': { kind: 'badge', text: 'أُلغي' },

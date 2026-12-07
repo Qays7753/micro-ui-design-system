@@ -280,6 +280,8 @@
   --mds-size-button-min-width: 96px;
   --mds-size-icon-button: 48px;
   --mds-size-overlay-button: 32px;
+  --mds-size-quick-action: 80px;
+  --mds-size-quick-action-min: 4.5em;
   --mds-size-field: 56px;
   --mds-size-amount-field: 72px;
   --mds-size-search: 52px;

@@ -31,3 +31,5 @@ ds-states/webkit	same slices — total: 0 failed (after fixes)
 ds-lab-live/chromium	full catalog run (706 pressed) — 4 inert → fixed (favorites wiring + --selected class, 200bcc6e); final parallel rerun running
 ds-lab-live/final	both engines full-target run launched after cb8a4ecb (garden-2 wired)
 ds-lab-live/final	ZERO failures on BOTH engines, full target (?view=catalog&tools=1): catalog 706 pressed + compose 21 pressed, view toggle flips (post dd40e26e; logs download/lab-live-final-*.log)
+ds-lab-live/jclosure	chromium+webkit	full target (?view=catalog&tools=1): catalog 719 pressed + compose 21 per engine, ZERO failures (logs download/lab-live-jclosure-*.log)
+ds-states/jclosure	chromium	full run: 9 timing flaps on the 625-element page; slice proof: 0-100/100-550/545-560/550-625 ALL zero (download/ds-states-jclosure-chromium.log + sl2/sl3)

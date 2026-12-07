@@ -15,9 +15,11 @@
  * - Press: ح02 on the row chip (press-in scale), ح03 on the list row
  *   (surface-pressed) — the Button recipe, shared.
  */
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { Surface } from '../Surface/index';
+import { Sheet } from '../Sheet/index';
+import { Button } from '../Button/index';
 import { usePress } from '../../lib/use-press';
 import type { QuickActionItem, QuickActionsProps } from './QuickActions.types';
 import './QuickActions.css';
@@ -60,6 +62,306 @@ function RowChip({ item, onPress }: { item: QuickActionItem; onPress?: (value: s
   );
 }
 
+/**
+ * MAIN-SCREENS 3.3 — the grid of equal-width operation tiles.
+ *
+ * - Columns equal by the item count (2/3/4), filling the content width,
+ *   gap `layout.chip-gap`, no scroll, tile width
+ *   «(content − (n−1)×gap) ÷ n».
+ * - Tile: min-height `size.quick-action` (grows with text), padding
+ *   12 block / 4 inline, radius `radius.md`, centered content —
+ *   the icon 24, `space-8`, then a label-strong up to two lines + «…».
+ * - Featured (one max, always first): border.draft in brand-anchor +
+ *   brand-anchor ink; the app's icon carries the Fill weight.
+ * - More than maxVisible items: the first 3 + a «المزيد» tile
+ *   (DotsThree) that opens the «كل العمليات» Sheet with the full
+ *   `layout="list"` — no second row, no horizontal scroll.
+ * - 200%: once the tile width falls under `size.quick-action-min`
+ *   (4.5em), the grid collapses to 2×2 (never 3 columns). Measured
+ *   live with a ResizeObserver on the grid container.
+ * - Press: the featured tile paints brand-selected-bg, the normal one
+ *   surface-pressed, both `motion.press-scale.button`; focus ring
+ *   rides the shared role rule; a featured tile never disables (3.3:
+ *   an unavailable action is simply not featured).
+ * - Reader: role="group" named «العمليات السريعة»; every tile a
+ *   button named fullLabel; «المزيد» reads «كل العمليات، {N}».
+ */
+function GridTile({
+  item,
+  onPress,
+  more,
+}: {
+  item: QuickActionItem;
+  onPress?: (value: string) => void;
+  more?: { count: number; label: string };
+}) {
+  const { pressProps } = usePress({ disabled: item.disabled });
+  const name = more
+    ? `${t('qa.all_operations')}، ${more.count}`
+    : (item.fullLabel ?? item.label);
+  return (
+    <button
+      type="button"
+      className={[
+        'mds-quick-actions-tile',
+        item.featured ? 'mds-quick-actions-tile--featured' : '',
+        item.disabled ? 'mds-quick-actions-tile--disabled' : '',
+        more ? 'mds-quick-actions-tile--more' : '',
+      ].filter(Boolean).join(' ')}
+      aria-label={name}
+      disabled={item.disabled}
+      onClick={item.disabled ? undefined : () => onPress?.(item.value)}
+      {...pressProps}
+    >
+      {item.icon ? (
+        <span className="mds-quick-actions-tile-icon" aria-hidden="true">{item.icon}</span>
+      ) : null}
+      <span className="mds-quick-actions-tile-label mds-type-label-strong">
+        {more ? more.label : item.label}
+      </span>
+    </button>
+  );
+}
+
+function GridActions({
+  items,
+  groupName,
+  maxVisible,
+  moreLabel,
+  onPress,
+  className,
+  id,
+  style,
+  ref,
+}: {
+  items: QuickActionItem[];
+  groupName: string;
+  maxVisible: number;
+  moreLabel?: string;
+  onPress?: (value: string) => void;
+  className?: string;
+  id?: string;
+  style?: React.CSSProperties;
+  ref?: React.Ref<HTMLDivElement>;
+}) {
+  // 3.3: one featured max, and it is ALWAYS first — array order cannot
+  // move it. A second featured flag is IGNORED (the first in array
+  // order wins the promotion; the rest render as normal tiles).
+  const featuredIndex = items.findIndex((i) => i.featured);
+  const ordered =
+    featuredIndex >= 0
+      ? [
+          items[featuredIndex],
+          ...items
+            .filter((_, i) => i !== featuredIndex)
+            .map((i) => ({ ...i, featured: false })),
+        ]
+      : items;
+  const overflow = ordered.length > maxVisible;
+  // 3.3: with more than maxVisible items the grid shows the FIRST THREE
+  // (the featured one + two more) + the «المزيد» tile — never a second
+  // row, never horizontal scroll.
+  const visible = overflow ? ordered.slice(0, 3) : ordered;
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const moreTileLabel = moreLabel ?? t('qa.more');
+  const gridRef = useRef<HTMLDivElement>(null);
+  // 200%: measured collapse — when a column's width falls under
+  // size.quick-action-min the grid is a 2×2 (never 3 columns).
+  const [collapsed, setCollapsed] = useState(false);
+  useEffect(() => {
+    const node = gridRef.current;
+    if (!node || typeof ResizeObserver === 'undefined') return;
+    // quick-action-min is 4.5em of the LABEL's font (label-strong —
+    // 14px at 100%, growing with the text scale). The threshold rides
+    // the TILE's size, but a pure text-scale change resizes the label's
+    // LINE content without always tripping the tile's own box in one
+    // frame — so observe BOTH the tile and the label, and re-check on
+    // the window resize too (the 200% lab fixtures flip it reliably).
+    const check = () => {
+      const tile = node.querySelector('.mds-quick-actions-tile') as HTMLElement | null;
+      if (!tile) return;
+      const width = tile.offsetWidth;
+      const label = tile.querySelector('.mds-quick-actions-tile-label');
+      const font = parseFloat(getComputedStyle(label ?? tile).fontSize);
+      setCollapsed(width < 4.5 * font);
+    };
+    const observer = new ResizeObserver(check);
+    const targets: Element[] = [];
+    const tile = node.querySelector('.mds-quick-actions-tile');
+    if (tile) {
+      observer.observe(tile);
+      targets.push(tile);
+      const label = tile.querySelector('.mds-quick-actions-tile-label');
+      if (label) {
+        observer.observe(label);
+        targets.push(label);
+      }
+    } else {
+      observer.observe(node);
+      targets.push(node);
+    }
+    window.addEventListener('resize', check);
+    check();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', check);
+    };
+  }, [visible.length]);
+  const columns = collapsed ? 2 : visible.length + (overflow ? 1 : 0);
+  return (
+    <div
+      data-ds-check="quick-actions"
+      ref={(node) => {
+        gridRef.current = node;
+        if (typeof ref === 'function') ref(node);
+        else if (ref && typeof ref === 'object') (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+      }}
+      id={id}
+      style={style}
+      className={['mds-quick-actions-grid', className].filter(Boolean).join(' ')}
+    >
+      <div
+        className="mds-quick-actions-grid-track"
+        role="group"
+        aria-label={groupName}
+        style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+      >
+        {visible.map((item) => (
+          <GridTile key={item.value} item={item} onPress={onPress} />
+        ))}
+        {overflow ? (
+          <GridTile
+            item={{ value: '__more', label: moreTileLabel, icon: null }}
+            more={{ count: ordered.length, label: moreTileLabel }}
+            onPress={() => setSheetOpen(true)}
+          />
+        ) : null}
+      </div>
+      {sheetOpen ? (
+        <Sheet label={t('qa.all_operations')} size="auto" onDismiss={() => setSheetOpen(false)}>
+          <QuickActions items={ordered} layout="list" label={groupName} onPress={onPress} />
+        </Sheet>
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * MAIN-SCREENS 3.4 — the pair: a primary box + a bare secondary link.
+ *
+ * - Primary (the first item, featured by definition): a wide box taking
+ *   the remaining width, height `size.button`, radius `radius.md`,
+ *   surface + border.draft in brand-anchor; HORIZONTAL centered content
+ *   — Fill-24 icon in brand-anchor, `layout.button-icon-gap`, then a
+ *   `button`-type label in brand-anchor.
+ * - Secondary (the second item): `Button variant="text" size="sm"`
+ *   content-width, touch 48, vertically centered with the primary;
+ *   Regular-20 icon + label-strong in brand-text — no border, no fill.
+ * - `space-8` between; if the two do not fit one row (320 with a long
+ *   secondary label, or 200%), the secondary drops under the primary
+ *   after `space-4`, start-aligned, the primary full-width — decided
+ *   by MEASURED widths, not by a label list.
+ * - Single item: the primary alone, full width.
+ * - Reader: role="group" named «الإجراءات»; DOM order preserved.
+ */
+function PairActions({
+  items,
+  groupName,
+  onPress,
+  className,
+  id,
+  style,
+  ref,
+}: {
+  items: QuickActionItem[];
+  groupName: string;
+  onPress?: (value: string) => void;
+  className?: string;
+  id?: string;
+  style?: React.CSSProperties;
+  ref?: React.Ref<HTMLDivElement>;
+}) {
+  const primary = items[0];
+  const secondary = items[1];
+  const { pressProps: primaryPress } = usePress({ disabled: primary.disabled });
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [wrapped, setWrapped] = useState(false);
+  useEffect(() => {
+    const node = rowRef.current;
+    if (!node || !secondary || typeof ResizeObserver === 'undefined') return;
+    // 3.4's fit rule, MEASURED: the pair fits one row while the secondary
+    // keeps its content width and the primary still holds ITS content-min
+    // (label + icon + padding) in the remaining space (the 8 gap included).
+    // When the primary's content overflows its box — the row would have to
+    // shrink it under its text — the secondary drops under instead.
+    const measure = () => {
+      const box = node.querySelector('.mds-quick-actions-pair-primary') as HTMLElement | null;
+      const sec = node.querySelector('.mds-quick-actions-pair-secondary') as HTMLElement | null;
+      if (!box || !sec) return;
+      const gap = 8; // space-8 between the two (3.4)
+      // «الأساسي يملأ العرض المتبقي» — the wide box must keep the
+      // MAJORITY of the row: under 50% it is no longer the wide box
+      // the pair is (measured: 105/328 = 32% at 360/200% reads as two
+      // equal chips, exactly what 3.4 says a pair must never look like).
+      // That majority loss is the «لم يتسعا» the rule measures.
+      const fits = box.offsetWidth >= node.clientWidth / 2
+        && box.offsetWidth + gap + sec.offsetWidth <= node.clientWidth + 1;
+      setWrapped(!fits);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    measure();
+    return () => observer.disconnect();
+  }, [secondary, primary.label]);
+  return (
+    <div
+      data-ds-check="quick-actions"
+      ref={ref}
+      id={id}
+      style={style}
+      className={['mds-quick-actions-pair', className].filter(Boolean).join(' ')}
+    >
+      <div
+        ref={rowRef}
+        className={['mds-quick-actions-pair-row', wrapped ? 'mds-quick-actions-pair-row--wrapped' : ''].filter(Boolean).join(' ')}
+        role="group"
+        aria-label={groupName}
+      >
+        <button
+          type="button"
+          className={[
+            'mds-quick-actions-pair-primary',
+            primary.disabled ? 'mds-quick-actions-pair-primary--disabled' : '',
+          ].filter(Boolean).join(' ')}
+          aria-label={primary.fullLabel ?? primary.label}
+          disabled={primary.disabled}
+          onClick={primary.disabled ? undefined : () => onPress?.(primary.value)}
+          {...primaryPress}
+        >
+          {primary.icon ? (
+            <span className="mds-quick-actions-pair-primary-icon" aria-hidden="true">{primary.icon}</span>
+          ) : null}
+          <span className="mds-quick-actions-pair-primary-label mds-type-button">{primary.label}</span>
+        </button>
+        {secondary ? (
+          <Button
+            variant="text"
+            size="sm"
+            className="mds-quick-actions-pair-secondary"
+            aria-label={secondary.fullLabel ?? secondary.label}
+            onPress={() => onPress?.(secondary.value)}
+          >
+            {secondary.icon ? (
+              <span className="mds-quick-actions-pair-secondary-icon" aria-hidden="true">{secondary.icon}</span>
+            ) : null}
+            <span className="mds-quick-actions-pair-secondary-label mds-type-label-strong">{secondary.label}</span>
+          </Button>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
 function ListRow({ item, onPress }: { item: QuickActionItem; onPress?: (value: string) => void }) {
   const { pressProps } = usePress({ disabled: item.disabled });
   return (
@@ -86,6 +388,8 @@ export function QuickActions({
   items,
   layout = 'row',
   label,
+  maxVisible = 4,
+  moreLabel,
   onPress,
   className,
   id,
@@ -98,6 +402,34 @@ export function QuickActions({
     return null;
   }
   const groupName = label ?? t('s.quick_actions');
+  if (layout === 'grid') {
+    return (
+      <GridActions
+        items={items}
+        groupName={groupName}
+        maxVisible={maxVisible}
+        moreLabel={moreLabel}
+        onPress={onPress}
+        className={className}
+        id={id}
+        style={style}
+        ref={ref}
+      />
+    );
+  }
+  if (layout === 'pair') {
+    return (
+      <PairActions
+        items={items}
+        groupName={groupName}
+        onPress={onPress}
+        className={className}
+        id={id}
+        style={style}
+        ref={ref}
+      />
+    );
+  }
   if (layout === 'list') {
     return (
       <div
