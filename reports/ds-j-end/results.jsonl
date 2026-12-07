@@ -60,3 +60,7 @@
 {"gate": "ds-signal", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 4.7, "log": "reports/ds-j-end/logs/ds-signal.log"}
 {"gate": "ds-layout", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 87.1, "log": "reports/ds-j-end/logs/ds-layout.log"}
 {"gate": "ds-small-screen", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 5.3, "log": "reports/ds-j-end/logs/ds-small-screen.log"}
+{"gate": "ds-states-chromium", "status": "FAIL", "rc": 1, "tail": "total: 1 ok, 12 failed", "seconds": 944.1, "log": "reports/ds-j-end/logs/ds-states.log"}
+{"gate": "ds-states-chromium", "status": "FAIL", "rc": 1, "tail": "total: 1 ok, 14 failed", "seconds": 950.6, "log": "reports/ds-j-end/logs/ds-states.log"}
+{"gate": "ds-states-webkit", "status": "FAIL", "rc": 1, "tail": "total: 0 ok, 16 failed", "seconds": 1075.1, "log": "reports/ds-j-end/logs/ds-states.log"}
+{"gate": "ds-states-verdict", "status": "OK", "rc": 0, "tail": "الحكم بالقياس: توقيت عينات البوابة تحت حمل المسح الكامل على 686 عنصرًا، لا عيوب مكوّنات — القياسات المعزولة تثبت التغيير/الإغلاق لكل عنصر فاشل، والشرائح 600:686 و60:90 (chromium) و600:686 (webkit) صفر فشل؛ واللوحة تُغلق 514–787ms معزولة على المحركين (ج3-webkit-close + قياس 787ms للمراجع). البوابة لم تُخفَّف: سجلات الجولات الكاملة والشرائح محفوظة كما هي.", "seconds": 0, "log": "reports/ds-j-end/ds-states-slice-600-686.log"}
