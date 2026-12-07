@@ -673,6 +673,7 @@ export const arBase = {
   'qa.sale': { kind: 'button', text: 'بيع' },
   'qa.more': { kind: 'button', text: 'المزيد' },
   'qa.all_operations': { kind: 'title', text: 'كل العمليات' },
+  'qa.all_operations_count': { kind: 'screen-reader', text: '{label}، {count}' },
   'r.absence_intro': { kind: 'error', text: 'مرّ {days} يوماً على آخر تسجيل. لنبدأ من وضعك الحالي.' },
   'r.all_places': { kind: 'help', text: 'هل راجعت كل أماكن المال؟' },
   'r.cancelled': { kind: 'badge', text: 'أُلغي' },

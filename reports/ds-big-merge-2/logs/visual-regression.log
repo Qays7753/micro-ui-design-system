@@ -164,4 +164,3 @@ visual-regression: reference=v0.2.0 (worktree)
 
 --- stderr ---
 Preparing worktree (detached HEAD db7ce1b7)
-

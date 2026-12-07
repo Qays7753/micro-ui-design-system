@@ -97,7 +97,7 @@ function GridTile({
 }) {
   const { pressProps } = usePress({ disabled: item.disabled });
   const name = more
-    ? `${t('qa.all_operations')}، ${more.count}`
+    ? t('qa.all_operations_count', { label: t('qa.all_operations'), count: more.count })
     : (item.fullLabel ?? item.label);
   return (
     <button

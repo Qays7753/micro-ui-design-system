@@ -178,8 +178,8 @@
 }
 
 .mds-quick-actions-tile-icon svg {
-  width: 24px;
-  height: 24px;
+  width: var(--mds-size-icon-24);
+  height: var(--mds-size-icon-24);
 }
 
 .mds-quick-actions-tile-label {
@@ -283,8 +283,8 @@
 }
 
 .mds-quick-actions-pair-primary-icon svg {
-  width: 24px;
-  height: 24px;
+  width: var(--mds-size-icon-24);
+  height: var(--mds-size-icon-24);
 }
 
 .mds-quick-actions-pair-primary:active,
@@ -304,8 +304,8 @@
    composition — Regular-20 brand-text icon + label-strong, no
    border, no background. */
 .mds-quick-actions-pair-secondary-icon svg {
-  width: 20px;
-  height: 20px;
+  width: var(--mds-size-icon-20);
+  height: var(--mds-size-icon-20);
 }
 
 .mds-quick-actions-pair-secondary {

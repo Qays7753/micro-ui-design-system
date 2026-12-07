@@ -26,4 +26,3 @@ Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HO
 127.0.0.1 - - [06/Dec/2026 21:05:49] "GET /assets/plex-arabic-400-LKaNGYxW.woff2 HTTP/1.1" 200 -
 127.0.0.1 - - [06/Dec/2026 21:05:49] "GET /assets/plex-arabic-600-l3E0dGFD.woff2 HTTP/1.1" 200 -
 127.0.0.1 - - [06/Dec/2026 21:05:49] "GET /assets/plex-arabic-500-CI4p0xhr.woff2 HTTP/1.1" 200 -
-

@@ -59,4 +59,3 @@ import { MonthGrid } from '@micro/ds';
 - **اليوم:** `surface-well` وحلقة `border.signal-line` بلون `today-ring` حول المربع، والرقم `body-strong`. **المحدد:** المربع يُملأ `brand-anchor` والرقم والنقطة `on-anchor`.
 - **الخط 200%:** المربع يطول مع الرقم والعلامة تبقى.
 - `items` تقبل الرقم (عدد — نقاط العدّ في الدوائر كما هي) أو كائن الحضور `{ attention }`.
-
