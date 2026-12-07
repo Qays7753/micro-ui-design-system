@@ -343,6 +343,23 @@
         "token": "size.side-panel-gap"
       },
       "_comment": "ACCOUNT-PANEL ب2: the scrim strip beside the specimen panel measures size.side-panel-gap — the width formula's own leftover, wider than size.touch-min (the closing press)."
+    },
+    {
+      "id": "project-switcher-bar",
+      "height": {
+        "token": "size.bar-button"
+      },
+      "_comment": "ج3 (MAIN-SCREENS 1.1/1.2): the account box's visible tile = size.bar-button (40), flexible width, riding the 48 touch button (the side-panel-entry entry measures the touch zone itself)."
+    },
+    {
+      "id": "project-switcher-bar-dot",
+      "width": {
+        "token": "size.dot-unread"
+      },
+      "height": {
+        "token": "size.dot-unread"
+      },
+      "_comment": "ج3 (MAIN-SCREENS 1.2): the other-interface dot = size.dot-unread (8) on the mark's top-END corner with its size.dot-unread-ring surface ring."
     }
   ],
   "views": {
