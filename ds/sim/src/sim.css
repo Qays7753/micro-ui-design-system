@@ -1442,3 +1442,37 @@ button.sim-later--tap {
   overflow: hidden;
   white-space: nowrap;
 }
+
+/* MAIN-SCREENS 4.1 (المجموعة 2) — سطر بلاطة تبديل العرض في القائمة
+   (في التقويم البلاطة داخل PeriodSwitcher نفسه)، وسطر اليوم الفارغ
+   ورابط «طلب جديد لهذا اليوم» تحته. */
+.sim-view-toggle-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-block: 0 var(--mds-space-16);
+}
+
+.sim-orders-empty {
+  margin: 0;
+  padding: var(--mds-space-8) var(--mds-space-16);
+  color: var(--mds-color-text-secondary);
+  font: var(--mds-type-caption);
+}
+
+.sim-orders-newlink {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--mds-space-4) var(--mds-space-16);
+}
+
+/* رابط نصي داخل المحتوى (طلب جديد لهذا اليوم) — حبر brand-text على
+   canvas ولمسة 48 حقيقية: البلاطة المرئية نص بحشوة عمودية 12. */
+.sim-text-link {
+  min-height: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-16);
+  background: none;
+  border: 0;
+  color: var(--mds-color-brand-text);
+  font: var(--mds-type-label-strong);
+  cursor: pointer;
+}

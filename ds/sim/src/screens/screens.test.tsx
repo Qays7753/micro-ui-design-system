@@ -151,26 +151,35 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByPlaceholderText('ابحث في الحركات')).toBeTruthy();
   });
 
-  test('الطلبات: the segments, the «الجارية» real OrderRows, «يحتاجك» real OrderCards, the calendar switch', async () => {
+  test('الطلبات: المجموعة 2 — التقويم الافتراضي (شبكة المربعات واليوم المحدد تحته)، وبلاطة التبديل، والقائمة أجندة من اليوم', async () => {
     await enterOwner();
     // Navigate via the owner's TabBar (المالية · الطلبات · اليوم · التوصيل · السوق).
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
     await press(tab);
     await settleTransition();
     expect(screen.getByText('طلب جديد')).toBeTruthy();
-    // «الجارية» rows are the REAL OrderRow: the caption carries the content
-    //  and the order id (the SR line repeats the text — getAllByText).
-    expect(screen.getAllByText(/مرايل عمل × 6/).length).toBeGreaterThanOrEqual(1);
-    // بطاقة يحتاجك الحقيقية لطلب 1203: الاسم والمحتوى وشارة «يحتاج مراجعة»
-    // (الاسم نفسه تكرره صفوف الجارية — getAllByText)
-    expect(screen.getAllByText('خالد الزعبي').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/بدلة كاملة/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('يحتاج مراجعة')).toBeTruthy();
-    // The calendar behind the segment: PeriodSwitcher وWeekStrip الحقيقية.
-    await press(screen.getByText('التقويم'));
-    await settleTransition();
+    // MAIN-SCREENS 4.1/4.3: التقويم هو الافتراضي — مبدّل الشهر وحده
+    // وبلاطة «اعرض كقائمة» في نهايته، وشبكة المربعات الحقيقية تحته، ثم
+    // طلبات اليوم المحدد (27/11 اليوم المثبّت: عنوانه بالاسم الكامل).
     expect(document.querySelector('.mds-period-switcher')).toBeTruthy();
-    expect(document.querySelector('.mds-week-strip')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'اعرض كقائمة' })).toBeTruthy();
+    expect(document.querySelector('.mds-month-grid')).toBeTruthy();
+    expect(document.querySelectorAll('.mds-month-grid .mds-month-cell, .mds-month-grid button').length).toBeGreaterThan(0);
+    // اليوم المحدد (الافتراضي اليوم 27/11) — خط زمني حقيقي (يوم بمواعيد
+    // بمدة: جلسة القياس 45 دقيقة) بأعندته: 1175 شريحة لحظة و1210 كتلة.
+    expect(document.querySelector('.mds-day-timeline, [data-ds-check="day-timeline"]')).toBeTruthy();
+    expect(document.querySelector('.mds-week-strip')).toBeNull();
+    // تبديل العرض إلى القائمة: أجندة من اليوم فصاعدًا بعناوين مانج.
+    await press(screen.getByRole('button', { name: 'اعرض كقائمة' }));
+    await settleTransition();
+    expect(document.querySelector('.mds-agenda-list, [data-ds-check="agenda-list"]')).toBeTruthy();
+    // أيام الأجندة من اليوم (27) فصاعدًا: عنوان اليوم أولًا ثم 28/11.
+    expect(screen.getAllByText(/اليوم · جمعة 27\/11/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/سبت 28\/11/).length).toBeGreaterThanOrEqual(1);
+    // العودة إلى التقويم ببلاطة القائمة نفسها.
+    await press(screen.getByRole('button', { name: 'اعرض كتقويم' }));
+    await settleTransition();
+    expect(document.querySelector('.mds-month-grid')).toBeTruthy();
   });
 
   test('التوصيل: بطل O-09 وزوج «احجز توصيلاً» والأقسام الحية', async () => {

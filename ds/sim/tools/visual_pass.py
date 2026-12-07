@@ -156,6 +156,12 @@ class Walker:
 def walk(w: Walker):
     page = w.page
     page.goto(URL, wait_until="networkidle")
+    # جلسة نظيفة لكل جولة (مثل أدوات الفحص الأخرى): طريقة عرض الطلبات
+    # محفوظة على الجهاز (§4.3) فتبقى من الجولة السابقة — الافتراضي (التقويم)
+    # هو ما تفحصه كل جولة من جديد. (بعد goto لا قبله — ويب‌كِت يمنع
+    # التقييم قبل أصل المستند.)
+    page.evaluate("() => window.localStorage.clear()")
+    page.goto(URL, wait_until="networkidle")
     page.wait_for_selector("[data-sim-role-screen]", timeout=15000)
     page.wait_for_selector("[data-sim-splash]", state="detached", timeout=15000)
     time.sleep(0.25)
@@ -194,10 +200,11 @@ def walk(w: Walker):
     w.shot("owner-movements", bottom=True)
     w.tap('[aria-label="رجوع إلى المالية"]')
     w.tap('.mds-tab-bar button:has-text("الطلبات")')
-    w.shot("owner-orders")
-    w.tap('.mds-segmented button:has-text("التقويم")')
+    # المجموعة 2 (§4): التقويم هو الافتراضي — لقطة الشبكة (التقويم) أولًا
+    # ثم القائمة (الأجندة) عبر بلاطة التبديل.
     w.shot("owner-calendar")
-    w.tap('.mds-segmented button:has-text("القائمة")')
+    w.tap('[aria-label="اعرض كقائمة"]')
+    w.shot("owner-orders")
     w.tap('.mds-tab-bar button:has-text("التوصيل")')
     w.shot("owner-delivery")
     w.tap('.mds-tab-bar button:has-text("السوق")')

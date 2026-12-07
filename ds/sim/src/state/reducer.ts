@@ -494,11 +494,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'ui/navigate': {
       // M5 — kind يحمل طريقة الوصول للانتقال (ح08/ح10): الشاشة الفرعية
       // تحفظ التي جاءت منها (prevScreen) ليصح الرجوع؛ التبويب يصفّرها.
-      // بند 1 (ملاحظات المالك 0.3.14): مغادرة شاشة الطلبات تعيد طريقة
-      // العرض إلى «القائمة» — وجسر التاريخ يوازن مدخل التقويم.
+      // المجموعة 2 (MAIN-SCREENS 4.3): التطبيق يحفظ آخر عرض اختاره
+      // المستخدم — مغادرة الطلبات لم تعد تعيد طريقة العرض (كانت 0.3.14
+      // تعيدها إلى القائمة حين كانت الافتراض)؛ مدخل التقويم في التاريخ
+      // يظل يمثل التبديل ويوازنه رجوع المتصفح.
       const kind = action.kind ?? 'tab';
       const sub = kind === 'forward' && state.ui.prevScreen === null;
-      const leavingOrders = state.ui.screen === 'orders' && action.screen !== 'orders';
       return {
         ...state,
         ui: {
@@ -506,7 +507,6 @@ export function reducer(state: SimState, action: SimAction): SimState {
           screen: action.screen,
           navKind: kind,
           prevScreen: sub ? state.ui.screen : null,
-          ordersView: leavingOrders ? 'list' : state.ui.ordersView,
         },
       };
     }

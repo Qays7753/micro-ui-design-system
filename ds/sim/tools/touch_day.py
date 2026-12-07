@@ -363,8 +363,11 @@ def owner_day(a: Day):
             a.shot("movement-sheet")
             a.note(f"ورقة الحركة: {s['label']}")
             a.close_sheet()
-    # ← الطلبات
+    # ← الطلبات — المجموعة 2 (§4): التقويم الافتراضي، واليوم خطه الزمني
+    # بلا معرفات؛ القائمة أجندة تحمل معرفات الطلبات في سطورها.
     a.tap('[role="tab"]:has-text("الطلبات")', "تبويب الطلبات")
+    a.shot("orders-calendar")
+    a.tap('[aria-label="اعرض كقائمة"]', "بلاطة «اعرض كقائمة»")
     a.shot("orders")
     # افتح طلب 1175 الجاهز
     if a.has("1175"):
@@ -413,6 +416,7 @@ def owner_day(a: Day):
         a.say(f"عزل المشروعين: 595.500 غابت؟ {not a.has('595.500')}")
         a.tap('.mds-tab-bar button:has-text("الطلبات")', "طلبات الريف")
         time.sleep(0.4)
+        a.tap('[aria-label="اعرض كقائمة"]', "بلاطة «اعرض كقائمة»")
         a.shot("reef-orders")
         a.say(f"طلبا الريف 2041/2042 ظاهران وطلبان ورشة الياسمين غائبان؟ {a.has('2041') and not a.has('1175')}")
         a.note("تبديل المشروع يعيد بياناته")

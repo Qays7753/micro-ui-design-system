@@ -502,43 +502,47 @@ def main():
             a.tap('.mds-filter-chips button:has-text("داخل"), button:has-text("داخل")', "رقاقة «داخل» (إيقاف)")
             a.tap('[aria-label="رجوع إلى المالية"]', "رجوع")
 
-            # الطلبات.
+            # الطلبات — المجموعة 2 (MAIN-SCREENS §4): التقويم الافتراضي بشبكة
+            # المربعات وبلاطة التبديل، والقائمة أجندة من اليوم فصاعدًا.
             a.tap('.mds-tab-bar button:has-text("الطلبات")', "تبويب الطلبات")
             a.tap('button:has-text("طلب جديد")', "زر «طلب جديد»")
             s = a.wait_sheet()
             a.record("الطلبات", "«طلب جديد»", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "طلب جديد")
             a.close_by_scrim("إغلاق طلب جديد")
-            # بند 1 — «القائمة» و«التقويم» طريقتا عرض لنفس الشاشة: لا انتقال
-            # شاشة، والعنوان والمبدّل والشريط ثابتة، ولا زر رجوع في التقويم.
-            a.tap('.mds-segmented button:has-text("التقويم")', "جزء التقويم")
-            cal = a.count('.sim-view-layer[data-sim-orders-view="calendar"]:not(.sim-view-layer--leaving)')
+            # بند 1 + §4.3: التقويم هو الافتراضي — شبكة المربعات الحقيقية
+            # ولا WeekStrip (لا يُستعمل في الطلبات)، ولا رجوع (نفس الشاشة)،
+            # والتبويب منتحل.
+            cal_grid = a.count('.mds-month-grid')
+            no_weekstrip = a.count('.mds-week-strip')
             no_back = a.count('[aria-label="رجوع إلى الطلبات"]')
             tab_cur = page.evaluate(
                 "(() => { const b = [...document.querySelectorAll('.mds-tab-bar button')].find((x) => x.textContent === 'الطلبات'); return b ? b.getAttribute('aria-current') : null; })()"
             )
             a.record(
                 "الطلبات",
-                "جزء «التقويم»",
-                f"الشاشة {a.body()} · عرض التقويم ظاهر ({cal}) · بلا رجوع ({no_back}) · التبويب منتحل ({tab_cur})",
-                a.body() == "orders" and cal >= 1 and no_back == 0 and tab_cur == "page",
+                "التقويم الافتراضي",
+                f"الشاشة {a.body()} · شبكة المربعات ({cal_grid}) · لا WeekStrip ({no_weekstrip}) · بلا رجوع ({no_back}) · التبويب منتحل ({tab_cur})",
+                a.body() == "orders" and cal_grid >= 1 and no_weekstrip == 0 and no_back == 0 and tab_cur == "page",
             )
-            a.tap('.mds-segmented button:has-text("القائمة")', "جزء القائمة")
-            lst = a.count('.sim-view-layer[data-sim-orders-view="list"]:not(.sim-view-layer--leaving)')
+            # §4.1: اختيار يوم من الشبكة يعرض طلباته تحته بلا تمرير تلقائي
+            # (الأحد 29/11 فيه طلب 1195).
+            a.tap('.mds-month-grid button:has-text("29")', "يوم 29/11 من الشبكة")
+            time.sleep(0.5)
+            day_rows = a.count('.sim-view-layer[data-sim-orders-view="calendar"]:not(.sim-view-layer--leaving) .sim-rows .mds-order-row')
+            a.record("الطلبات", "يوم محدد من الشبكة", f"طلبات اليوم المحدد تحته بصف OrderRow ({day_rows})", a.body() == "orders" and day_rows >= 1)
+            # بلاطة «اعرض كقائمة» في نهاية المبدّل: القائمة أجندة من اليوم.
+            a.tap('[aria-label="اعرض كقائمة"]', "بلاطة «اعرض كقائمة»")
+            time.sleep(0.5)
+            agenda = a.count('.mds-agenda-list')
             a.record(
                 "الطلبات",
-                "جزء «القائمة»",
-                f"الشاشة {a.body()} · عرض القائمة ظاهر ({lst})",
-                a.body() == "orders" and lst >= 1,
+                "بلاطة «اعرض كقائمة»",
+                f"الشاشة {a.body()} · أجندة من اليوم فصاعدًا ظاهرة ({agenda})",
+                a.body() == "orders" and agenda >= 1,
             )
-            a.tap('button:has-text("السجل")', "شريحة فلتر «السجل»")
-            # «السجل» صار Disclosure حقيقيًا بصفوف OrderRow المكتملة والملغاة
-            # — لا سطر نصي ««السجل»: ط…» القديم.
-            log_rows = a.count('.sim-view-layer[data-sim-orders-view="list"]:not(.sim-view-layer--leaving) .sim-rows .mds-order-row')
-            a.record("الطلبات", "شريحة «السجل»", f"صفوف السجل الحقيقية ظهرت ({log_rows})", log_rows > 0)
-            a.tap('button:has-text("الكل")', "شريحة «الكل»")
-            a.tap(".sim-rows .mds-order-row >> nth=0", "صف طلب «الجارية»")
+            a.tap(".mds-agenda-list .mds-object-row >> nth=0", "صف طلب من الأجندة")
             s = a.wait_sheet()
-            a.record("الطلبات", "صف طلب «الجارية»", f"ورقة الكائن «{s['label'] if s else '—'}»", s and "طلب" in (s["label"] or ""))
+            a.record("الطلبات", "صف طلب من الأجندة", f"ورقة الكائن «{s['label'] if s else '—'}»", s and "طلب" in (s["label"] or ""))
             a.close_by_scrim("إغلاق ورقة الطلب")
 
             # التوصيل.

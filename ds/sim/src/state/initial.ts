@@ -7,7 +7,17 @@ import type { SimState, TasksState, UiState } from './types';
 import { todayISO } from './clock';
 
 export function initialUi(): UiState {
-  return { screen: 'today', navKind: 'tab', prevScreen: null, selectedDate: null, ordersView: 'list', openListing: null, sheet: null, landPending: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false,
+  // MAIN-SCREENS 4.3: التقويم هو الافتراضي، والتطبيق يحفظ آخر عرض اختاره
+  // المستخدم — المحاكاة تحفظه على الجهاز (مسموح في المحاكاة وحدها) بجوار
+  // مفاتيح تفضيلات الواجهة الأخرى (خط 200%، وما الجديد).
+  let savedView: 'list' | 'calendar' = 'calendar';
+  try {
+    const stored = window.localStorage.getItem('micro-sim:orders-view');
+    if (stored === 'list' || stored === 'calendar') savedView = stored;
+  } catch {
+    // بيئة بلا تخزين: الافتراضي التقويم.
+  }
+  return { screen: 'today', navKind: 'tab', prevScreen: null, selectedDate: null, ordersView: savedView, openListing: null, sheet: null, landPending: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false,
     askPrefill: null, inviteArmed: false,
     settingsEdits: { nameOverrides: {}, projectLogo: null, personPhoto: null, personName: null } };
 }

@@ -28,8 +28,9 @@ FLOWS = {
     'owner': {
         'today': [],
         'finance': ['tile:المالية'],
-        'orders': ['tab:الطلبات'],
-        'ordersCalendar': ['tab:الطلبات', 'seg:التقويم'],
+        # المجموعة 2 (§4): التقويم هو الافتراضي؛ القائمة عبر بلاطة التبديل.
+        'orders': ['tab:الطلبات', 'seg:اعرض كقائمة'],
+        'ordersCalendar': ['tab:الطلبات'],
         'delivery': ['tab:التوصيل'],
         'market': ['tab:السوق'],
         'movements': ['tile:المالية', 'all:'],
