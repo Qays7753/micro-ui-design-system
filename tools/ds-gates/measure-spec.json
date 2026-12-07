@@ -321,6 +321,16 @@
       "_note": "§1.25-4: the loading skeleton rests at the BUTTON's own shape — size.google-button tall (40), full radius; BOTH gardens (md at the container's 328, sm at the standard-button approximation calc 40x5=200) carry the marker, so the shared invariant is the height — the widths are asserted in the unit tests"
     },
     {
+      "id": "icon-button-secondary",
+      "width": {
+        "token": "size.bar-button"
+      },
+      "height": {
+        "token": "size.bar-button"
+      },
+      "_comment": "ج2 (MAIN-SCREENS 1.1): the secondary variant's visible tile = size.bar-button (40), centered inside the 48 touch button; the touch box itself keeps the icon-button entry's 48/56."
+    },
+    {
       "id": "side-panel-entry",
       "height": {
         "token": "size.touch-min"

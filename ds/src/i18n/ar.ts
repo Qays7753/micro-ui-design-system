@@ -951,6 +951,8 @@ export const arBase = {
   // Regular 24 — view-list (ListBullets) is the one added; the other six
   // already existed as semantic names (the tray documents them together).
   'state.mainScreensIcons': { kind: 'badge', text: 'أيقونات 1.1' },
+  // MAIN-SCREENS-1.1 §1.1 (unit ج2): the bar tile family specimen's row.
+  'state.barTile': { kind: 'badge', text: 'بلاطة الشريط' },
   'state.focusSurface': { kind: 'badge', text: 'سطح التركيز' },
   'state.driverDensity': { kind: 'badge', text: 'كثافة السائق' },
   'state.emptySection': { kind: 'badge', text: 'فارغ' },

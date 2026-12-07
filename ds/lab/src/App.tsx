@@ -1665,6 +1665,18 @@ export function App() {
               <BackIcon />
             </IconButton>
           </div>
+          {/* ج2 (MAIN-SCREENS-1.1 §1.1/1.2.2): the bar's tile family — the
+              notifications IconButton in the main-screen bar. The same 48
+              touch circle carries the 40 surface tile; the bell stays 24
+              Regular in text-primary. The measure gate reads the tile's own
+              data-ds-check (40×40) and the button keeps the icon-button
+              entry's 48. */}
+          <div className="lab-row">
+            <span className="lab-label">{t('state.barTile')}</span>
+            <IconButton label={t('sr.notifications')} variant="secondary" onPress={() => setToastText(t('sr.notifications'))}>
+              <NotificationsIcon />
+            </IconButton>
+          </div>
           <div className="lab-row lab-row--full" data-ds-check="delivery-icons">
             <span className="lab-label">{t('state.deliveryIcons')}</span>
             {/* أ1 (spec 3.1 §2.4): the four delivery icons at their documented
