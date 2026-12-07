@@ -4,6 +4,12 @@
  */
 
 .mds-icon-button {
+  /* The tile (ج2's secondary variant) is absolutely positioned and its
+     containing block must be the button itself — the static position let
+     it escape to a distant ancestor (measured: the tile rendered 4200px
+     away from its button while every size gate stayed green; the sizes
+     were right, the PLACE was wrong). */
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
