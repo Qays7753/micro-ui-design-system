@@ -3,6 +3,8 @@
 <style>
 button { width: 30px; height: 30px; }
 .mark { width: 48px; height: 48px; position: relative; }
+[data-ds-check="exempt-button"] { width: 30px; height: 30px; }
+[data-ds-check="plain-button"] { width: 30px; height: 30px; }
 .mark .child { position: absolute; width: 12px; height: 12px; left: 4px; top: 4px; }
 </style>
 </head><body>
@@ -12,5 +14,14 @@ button { width: 30px; height: 30px; }
 </div>
 <div class="seg" data-ds-check="seg-center">
   <span class="seg-label" style="position:relative; left:4px;">نص</span>
+</div>
+
+<!-- 00e8fbd8 prove pair (fixed 10): the SAME 30px mis-size, one exempt (skipped) one not (fails). -->
+<button data-ds-check="exempt-button" class="mark" data-ds-exempt="" aria-label="أول">&#10005;</button>
+<button data-ds-check="plain-button" class="mark" aria-label="ثاني">&#10005;</button>
+
+<div class="seg" data-ds-check="group-seg" style="display:flex; align-items:center; justify-content:center; width:120px; height:40px;">
+  <span class="ico" style="width:20px; height:20px; display:inline-block;"></span>
+  <span class="seg-label" style="width:30px; display:inline-block;">نص</span>
 </div>
 </body></html>

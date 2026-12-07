@@ -1,0 +1,186 @@
+PASS 320 rtl 1x: zero, missing, negative and long source readings retained
+PASS 320 rtl 1x: invalid scale refuses relative drawing
+PASS 320 rtl 1x: signed axis preserves negative geometry and zero
+PASS 320 rtl 1x: donut shares and disclosure rows remain complete
+PASS 320 rtl 1x: disclosure opens its semantic table
+PASS 320 rtl 1x: optional host metadata appears only when provided
+PASS 320 rtl 1x: host title is shown only when a visible title is absent
+PASS 320 rtl 1x: only weakly bounded marks gain direct Light boundary
+PASS 320 rtl 1x: zero and area geometry stay unchanged
+PASS 320 rtl 1x: long readings wrap without page-level horizontal loss
+PASS 320 rtl 1x: CHART-004 font-ready rerender retains complete line text
+PASS 320 rtl 1x: long reading remains available at simulated 200% type
+PASS 320 rtl 2x: zero, missing, negative and long source readings retained
+PASS 320 rtl 2x: invalid scale refuses relative drawing
+PASS 320 rtl 2x: signed axis preserves negative geometry and zero
+PASS 320 rtl 2x: donut shares and disclosure rows remain complete
+PASS 320 rtl 2x: disclosure opens its semantic table
+PASS 320 rtl 2x: optional host metadata appears only when provided
+PASS 320 rtl 2x: host title is shown only when a visible title is absent
+PASS 320 rtl 2x: only weakly bounded marks gain direct Light boundary
+PASS 320 rtl 2x: zero and area geometry stay unchanged
+PASS 320 rtl 2x: long readings wrap without page-level horizontal loss
+PASS 320 ltr 1x: zero, missing, negative and long source readings retained
+PASS 320 ltr 1x: invalid scale refuses relative drawing
+PASS 320 ltr 1x: signed axis preserves negative geometry and zero
+PASS 320 ltr 1x: donut shares and disclosure rows remain complete
+PASS 320 ltr 1x: disclosure opens its semantic table
+PASS 320 ltr 1x: optional host metadata appears only when provided
+PASS 320 ltr 1x: host title is shown only when a visible title is absent
+PASS 320 ltr 1x: only weakly bounded marks gain direct Light boundary
+PASS 320 ltr 1x: zero and area geometry stay unchanged
+PASS 320 ltr 1x: long readings wrap without page-level horizontal loss
+PASS 320 ltr 2x: zero, missing, negative and long source readings retained
+PASS 320 ltr 2x: invalid scale refuses relative drawing
+PASS 320 ltr 2x: signed axis preserves negative geometry and zero
+PASS 320 ltr 2x: donut shares and disclosure rows remain complete
+PASS 320 ltr 2x: disclosure opens its semantic table
+PASS 320 ltr 2x: optional host metadata appears only when provided
+PASS 320 ltr 2x: host title is shown only when a visible title is absent
+PASS 320 ltr 2x: only weakly bounded marks gain direct Light boundary
+PASS 320 ltr 2x: zero and area geometry stay unchanged
+PASS 320 ltr 2x: long readings wrap without page-level horizontal loss
+PASS 360 rtl 1x: zero, missing, negative and long source readings retained
+PASS 360 rtl 1x: invalid scale refuses relative drawing
+PASS 360 rtl 1x: signed axis preserves negative geometry and zero
+PASS 360 rtl 1x: donut shares and disclosure rows remain complete
+PASS 360 rtl 1x: disclosure opens its semantic table
+PASS 360 rtl 1x: optional host metadata appears only when provided
+PASS 360 rtl 1x: host title is shown only when a visible title is absent
+PASS 360 rtl 1x: only weakly bounded marks gain direct Light boundary
+PASS 360 rtl 1x: zero and area geometry stay unchanged
+PASS 360 rtl 1x: long readings wrap without page-level horizontal loss
+PASS 360 rtl 2x: zero, missing, negative and long source readings retained
+PASS 360 rtl 2x: invalid scale refuses relative drawing
+PASS 360 rtl 2x: signed axis preserves negative geometry and zero
+PASS 360 rtl 2x: donut shares and disclosure rows remain complete
+PASS 360 rtl 2x: disclosure opens its semantic table
+PASS 360 rtl 2x: optional host metadata appears only when provided
+PASS 360 rtl 2x: host title is shown only when a visible title is absent
+PASS 360 rtl 2x: only weakly bounded marks gain direct Light boundary
+PASS 360 rtl 2x: zero and area geometry stay unchanged
+PASS 360 rtl 2x: long readings wrap without page-level horizontal loss
+PASS 360 ltr 1x: zero, missing, negative and long source readings retained
+PASS 360 ltr 1x: invalid scale refuses relative drawing
+PASS 360 ltr 1x: signed axis preserves negative geometry and zero
+PASS 360 ltr 1x: donut shares and disclosure rows remain complete
+PASS 360 ltr 1x: disclosure opens its semantic table
+PASS 360 ltr 1x: optional host metadata appears only when provided
+PASS 360 ltr 1x: host title is shown only when a visible title is absent
+PASS 360 ltr 1x: only weakly bounded marks gain direct Light boundary
+PASS 360 ltr 1x: zero and area geometry stay unchanged
+PASS 360 ltr 1x: long readings wrap without page-level horizontal loss
+PASS 360 ltr 2x: zero, missing, negative and long source readings retained
+PASS 360 ltr 2x: invalid scale refuses relative drawing
+PASS 360 ltr 2x: signed axis preserves negative geometry and zero
+PASS 360 ltr 2x: donut shares and disclosure rows remain complete
+PASS 360 ltr 2x: disclosure opens its semantic table
+PASS 360 ltr 2x: optional host metadata appears only when provided
+PASS 360 ltr 2x: host title is shown only when a visible title is absent
+PASS 360 ltr 2x: only weakly bounded marks gain direct Light boundary
+PASS 360 ltr 2x: zero and area geometry stay unchanged
+PASS 360 ltr 2x: long readings wrap without page-level horizontal loss
+PASS 390 rtl 1x: zero, missing, negative and long source readings retained
+PASS 390 rtl 1x: invalid scale refuses relative drawing
+PASS 390 rtl 1x: signed axis preserves negative geometry and zero
+PASS 390 rtl 1x: donut shares and disclosure rows remain complete
+PASS 390 rtl 1x: disclosure opens its semantic table
+PASS 390 rtl 1x: optional host metadata appears only when provided
+PASS 390 rtl 1x: host title is shown only when a visible title is absent
+PASS 390 rtl 1x: only weakly bounded marks gain direct Light boundary
+PASS 390 rtl 1x: zero and area geometry stay unchanged
+PASS 390 rtl 1x: long readings wrap without page-level horizontal loss
+PASS 390 rtl 1x: CHART-004 font-ready rerender retains complete line text
+PASS 390 rtl 1x: long reading remains available at simulated 200% type
+PASS 390 rtl 2x: zero, missing, negative and long source readings retained
+PASS 390 rtl 2x: invalid scale refuses relative drawing
+PASS 390 rtl 2x: signed axis preserves negative geometry and zero
+PASS 390 rtl 2x: donut shares and disclosure rows remain complete
+PASS 390 rtl 2x: disclosure opens its semantic table
+PASS 390 rtl 2x: optional host metadata appears only when provided
+PASS 390 rtl 2x: host title is shown only when a visible title is absent
+PASS 390 rtl 2x: only weakly bounded marks gain direct Light boundary
+PASS 390 rtl 2x: zero and area geometry stay unchanged
+PASS 390 rtl 2x: long readings wrap without page-level horizontal loss
+PASS 390 ltr 1x: zero, missing, negative and long source readings retained
+PASS 390 ltr 1x: invalid scale refuses relative drawing
+PASS 390 ltr 1x: signed axis preserves negative geometry and zero
+PASS 390 ltr 1x: donut shares and disclosure rows remain complete
+PASS 390 ltr 1x: disclosure opens its semantic table
+PASS 390 ltr 1x: optional host metadata appears only when provided
+PASS 390 ltr 1x: host title is shown only when a visible title is absent
+PASS 390 ltr 1x: only weakly bounded marks gain direct Light boundary
+PASS 390 ltr 1x: zero and area geometry stay unchanged
+PASS 390 ltr 1x: long readings wrap without page-level horizontal loss
+PASS 390 ltr 2x: zero, missing, negative and long source readings retained
+PASS 390 ltr 2x: invalid scale refuses relative drawing
+PASS 390 ltr 2x: signed axis preserves negative geometry and zero
+PASS 390 ltr 2x: donut shares and disclosure rows remain complete
+PASS 390 ltr 2x: disclosure opens its semantic table
+PASS 390 ltr 2x: optional host metadata appears only when provided
+PASS 390 ltr 2x: host title is shown only when a visible title is absent
+PASS 390 ltr 2x: only weakly bounded marks gain direct Light boundary
+PASS 390 ltr 2x: zero and area geometry stay unchanged
+PASS 390 ltr 2x: long readings wrap without page-level horizontal loss
+PASS 430 rtl 1x: zero, missing, negative and long source readings retained
+PASS 430 rtl 1x: invalid scale refuses relative drawing
+PASS 430 rtl 1x: signed axis preserves negative geometry and zero
+PASS 430 rtl 1x: donut shares and disclosure rows remain complete
+PASS 430 rtl 1x: disclosure opens its semantic table
+PASS 430 rtl 1x: optional host metadata appears only when provided
+PASS 430 rtl 1x: host title is shown only when a visible title is absent
+PASS 430 rtl 1x: only weakly bounded marks gain direct Light boundary
+PASS 430 rtl 1x: zero and area geometry stay unchanged
+PASS 430 rtl 1x: long readings wrap without page-level horizontal loss
+PASS 430 rtl 2x: zero, missing, negative and long source readings retained
+PASS 430 rtl 2x: invalid scale refuses relative drawing
+PASS 430 rtl 2x: signed axis preserves negative geometry and zero
+PASS 430 rtl 2x: donut shares and disclosure rows remain complete
+PASS 430 rtl 2x: disclosure opens its semantic table
+PASS 430 rtl 2x: optional host metadata appears only when provided
+PASS 430 rtl 2x: host title is shown only when a visible title is absent
+PASS 430 rtl 2x: only weakly bounded marks gain direct Light boundary
+PASS 430 rtl 2x: zero and area geometry stay unchanged
+PASS 430 rtl 2x: long readings wrap without page-level horizontal loss
+PASS 430 ltr 1x: zero, missing, negative and long source readings retained
+PASS 430 ltr 1x: invalid scale refuses relative drawing
+PASS 430 ltr 1x: signed axis preserves negative geometry and zero
+PASS 430 ltr 1x: donut shares and disclosure rows remain complete
+PASS 430 ltr 1x: disclosure opens its semantic table
+PASS 430 ltr 1x: optional host metadata appears only when provided
+PASS 430 ltr 1x: host title is shown only when a visible title is absent
+PASS 430 ltr 1x: only weakly bounded marks gain direct Light boundary
+PASS 430 ltr 1x: zero and area geometry stay unchanged
+PASS 430 ltr 1x: long readings wrap without page-level horizontal loss
+PASS 430 ltr 2x: zero, missing, negative and long source readings retained
+PASS 430 ltr 2x: invalid scale refuses relative drawing
+PASS 430 ltr 2x: signed axis preserves negative geometry and zero
+PASS 430 ltr 2x: donut shares and disclosure rows remain complete
+PASS 430 ltr 2x: disclosure opens its semantic table
+PASS 430 ltr 2x: optional host metadata appears only when provided
+PASS 430 ltr 2x: host title is shown only when a visible title is absent
+PASS 430 ltr 2x: only weakly bounded marks gain direct Light boundary
+PASS 430 ltr 2x: zero and area geometry stay unchanged
+PASS 430 ltr 2x: long readings wrap without page-level horizontal loss
+PASS bubbles with an empty dataset renders the honest no-data state (no blank frame)
+PASS signed chart with all-unknown values renders no axes and keeps complete readings
+PASS donut alternate table caption carries unit, period and declared denominator
+PASS donut mixed zero dataset keeps the zero category in the table
+PASS donut compact presentation at 320px: 112px ring with the legend beside it
+PASS donut keeps the 148px ring at a wide container (responsive contract)
+PASS donut with an empty dataset renders no SVG ring at all (no fake geometry)
+PASS donut with all-unknown values stays no-data with honest legend disclosure
+PASS donut real zero stays distinct from no-data: deliberate ring with a readable 0
+PASS donut malformed value refuses proportions for every category (no % anywhere)
+PASS donut malformed legend uses the unified invalid/missing classification with the raw reading
+PASS donut malformed table matches the legend classification and keeps every reading
+PASS packed-circle gains the complete table switch with every category and state
+PASS packed-circle table opens with all three readings and a semantic structure
+PASS packed-circle table hides again with the button label restored
+PASS metric-circles gains the complete table switch
+PASS metric-circles table opens with all five columns and every exact reading
+PASS main-flat table keeps the primary reading and every comparison with unit and period
+PASS main-featured table keeps the primary reading and every comparison with unit and period
+PASS all new tables keep the page free of horizontal overflow at 320px
+PASS no browser, console, or resource errors
+185 PASS / 0 FAIL; output /tmp/jend-out/light-data

@@ -135,6 +135,21 @@ const ICONS = [
   { semantic: 'rating', phosphor: 'star', weights: ['fill', 'bold', 'regular'], size: 14, flip: false },
   { semantic: 'copy', phosphor: 'copy', weights: ['regular'], size: 24, flip: false },
   { semantic: 'route', phosphor: 'path', weights: ['bold'], size: 14, flip: false },
+  // --- ACCOUNT-PANEL-1.0 §ج (unit أ16: the five account-panel row icons,
+  //     all Regular 24 in the rows, none directional) ---
+  { semantic: 'settings-project', phosphor: 'storefront', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'settings-app', phosphor: 'gear-six', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'settings-account', phosphor: 'user', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'help', phosphor: 'question', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'sign-out', phosphor: 'sign-out', weights: ['regular'], size: 24, flip: false },
+  // --- MAIN-SCREENS-1.1 §7.3 (unit ج1): the orders view-switch's missing
+  //     icon — list-bullets Regular 24 (the calendar side of the pair,
+  //     calendar-blank, already exists as 'appointment'). Not directional
+  //     (BRIEF 23.23's non-flipping family: the dots carry no direction),
+  //     so it never flips in RTL. Bell/DotsThree/Package/Truck/HandCoins
+  //     already exist as notifications/more/order|nav-orders/
+  //     nav-delivery|debt — nothing else was added. ---
+  { semantic: 'view-list', phosphor: 'list-bullets', weights: ['regular'], size: 24, flip: false },
 ];
 
 const RTL_FLIP_ICONS = ICONS.filter((i) => i.flip).map((i) => i.semantic);

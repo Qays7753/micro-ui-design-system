@@ -33,4 +33,3 @@ export function useStaggerOnce(screenKey: string): boolean {
 export function staggerRootAttrs(appear: boolean): { 'data-sim-stagger-root'?: 'true' } {
   return appear ? { 'data-sim-stagger-root': 'true' } : {};
 }
-

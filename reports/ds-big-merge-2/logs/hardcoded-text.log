@@ -1,0 +1,9 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/hardcoded-text-check.py
+[exit 0 after 0.2s]
+
+--- stdout ---
+hardcoded-text: 33 ملف JS مفحوص، 4853 سلسلة نصية، 13 عائلة (استيراد labels)، 445 مفتاح L()، 125 صادر ESM مقابل الأنواع
+hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة
+
+--- stderr ---
+(empty)

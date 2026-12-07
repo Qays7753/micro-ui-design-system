@@ -1,14 +1,30 @@
 /*
- * IconButton.css — BRIEF 23.2 + 23.3. Every value is a token reference; no
- * raw hex/px/ms in this file (ds-raw-values).
+ * IconButton.css — BRIEF 23.2 + 23.3 + MAIN-SCREENS-1.1 §1.1 (ج2). Every
+ * value is a token reference; no raw hex/px/ms in this file (ds-raw-values).
  */
 
 .mds-icon-button {
+  /* The tile (ج2's secondary variant) is absolutely positioned and its
+     containing block must be the button itself — the static position let
+     it escape to a distant ancestor (measured: the tile rendered 4200px
+     away from its button while every size gate stayed green; the sizes
+     were right, the PLACE was wrong). */
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: var(--mds-size-icon-button);
   height: var(--mds-size-icon-button);
+  /* أ17 (DIAGNOSIS-PHONE #25 — the owner's ruling: judge by the ACTUAL
+     touch region): a flex row (the sub-screen headers, the period
+     switchers) squeezed the 48 circle to 20–24 wide — the box IS the
+     touch ground, so it never shrinks under size.icon-button: no flex
+     shrink, and the explicit min floors hold the ground even under a
+     row that tries. The drawn circle stays 48 (the squeeze WAS the
+     defect — nothing else changes). */
+  flex: none;
+  min-width: var(--mds-size-icon-button);
+  min-height: var(--mds-size-icon-button);
   padding: 0;
   border: none;
   border-radius: var(--mds-radius-full);
@@ -26,23 +42,26 @@
 
 /* Pressed: the filled circle of 23.2 — background swap only, no scale, no
    ripple. Both the hook state (data-pressed, with the 8px move cancel) and
-   the native :active drive the same styles. */
-.mds-icon-button:active,
-.mds-icon-button[data-pressed],
-.mds-icon-button--pressed {
+   the native :active drive the same styles. The secondary variant (ج2)
+   presses on its OWN tile below — the touch box stays transparent. */
+.mds-icon-button:not(.mds-icon-button--secondary):active,
+.mds-icon-button:not(.mds-icon-button--secondary)[data-pressed],
+.mds-icon-button:not(.mds-icon-button--secondary).mds-icon-button--pressed {
   background-color: var(--mds-color-surface-pressed);
 }
 
-/* Hover only on fine pointers, same color as the press (23.2). */
+/* Hover only on fine pointers, same color as the press (23.2) — plain
+   variant only; the secondary tile hovers on its own rule below. */
 @media (hover: hover) and (pointer: fine) {
-  .mds-icon-button:hover {
+  .mds-icon-button:not(.mds-icon-button--secondary):hover {
     background-color: var(--mds-color-surface-pressed);
   }
 }
 
 /* Circular focus ring: 2px brand-text, offset 2, keyboard only (23.2); the
-   full radius keeps the outline round. */
-.mds-icon-button:focus-visible {
+   full radius keeps the outline round. The secondary ring tracks its tile
+   instead (radius.md, §1.1). */
+.mds-icon-button:not(.mds-icon-button--secondary):focus-visible {
   outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: var(--mds-border-focus-ring-offset);
 }
@@ -52,4 +71,85 @@
   color: var(--mds-color-disabled-fg);
   background-color: transparent;
   cursor: default;
+}
+
+/* ج2 (MAIN-SCREENS-1.1 §1.1 — the bar's tile family): variant secondary.
+   The SAME 48 touch circle carries a size.bar-button (40) square tile —
+   surface fill, hairline surface-edge edge, radius.md — centered inside
+   it («بلاطة 40 داخل لمس 48»), the icon 24 in text-primary. The touch box
+   itself keeps everything the plain button already guarantees (flex none +
+   the touch-min floors), so the tile never shrinks it. */
+.mds-icon-button--secondary {
+  color: var(--mds-color-text-primary);
+}
+
+/* The visible tile: centered in the touch zone by auto margins, so it
+   stays centered under the driver's 56 box too (inset: 0 + margin: auto
+   centers a sized box inside ANY sized container). Paints UNDER the icon
+   (it is positioned and first; the icon below is re-positioned so DOM
+   order wins). */
+.mds-icon-button-tile {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--mds-size-bar-button);
+  height: var(--mds-size-bar-button);
+  /* No global reset in the library: without this the hairline border grows
+     the tile to 42 (content-box) — the tile must BE 40, border included. */
+  box-sizing: border-box;
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  pointer-events: none;
+}
+
+/* The icon paints above the positioned tile (a static child would paint
+   under it): a positioned sibling later in DOM order wins the paint. */
+.mds-icon-button--secondary > svg {
+  position: relative;
+}
+
+/* Pressed (§1.1): the tile fills surface-pressed, and the press scale
+   rides the BUTTON itself — Button's own discipline (the touch box is
+   transparent, so scaling it only scales the tile inside; and 23.2's
+   contract reads the INTERACTIVE element's own computed style: the
+   silent-tile lesson — the gate measured no change on the button while
+   the tile carried it all). */
+.mds-icon-button--secondary:active,
+.mds-icon-button--secondary[data-pressed],
+.mds-icon-button--secondary.mds-icon-button--pressed {
+  transform: scale(var(--mds-motion-press-in-scale-button));
+}
+
+.mds-icon-button--secondary:active .mds-icon-button-tile,
+.mds-icon-button--secondary[data-pressed] .mds-icon-button-tile,
+.mds-icon-button--secondary.mds-icon-button--pressed .mds-icon-button-tile {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* Hover only on fine pointers: the same surface-pressed fill (the plain
+   variant's own hover discipline — the press color is the hover color). */
+@media (hover: hover) and (pointer: fine) {
+  .mds-icon-button--secondary:hover .mds-icon-button-tile {
+    background-color: var(--mds-color-surface-pressed);
+  }
+}
+
+/* Focus (§1.1): the ring tracks the VISIBLE tile at radius.md —
+   focus-ring-width in role.focus-ring, offset focus-ring-offset. */
+.mds-icon-button--secondary:focus-visible .mds-icon-button-tile {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* Disabled (23.24(15)): the icon dims to disabled-fg, the tile keeps its
+   quiet surface, no press feedback. */
+.mds-icon-button--secondary:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-icon-button--secondary:disabled:active .mds-icon-button-tile,
+.mds-icon-button--secondary:disabled[data-pressed] .mds-icon-button-tile {
+  background-color: var(--mds-color-surface);
+  transform: none;
 }

@@ -876,6 +876,10 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "{name}، {counted}";
     };
+    readonly 'month.srCellAttention': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، فيه طلبات متأخرة";
+    };
     readonly 'datePicker.srName': {
         readonly kind: "screen-reader";
         readonly text: "{label}، {date}";
@@ -2204,6 +2208,18 @@ export declare const arBase: {
         readonly kind: "button";
         readonly text: "بيع";
     };
+    readonly 'qa.more': {
+        readonly kind: "button";
+        readonly text: "المزيد";
+    };
+    readonly 'qa.all_operations': {
+        readonly kind: "title";
+        readonly text: "كل العمليات";
+    };
+    readonly 'qa.all_operations_count': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، {count}";
+    };
     readonly 'r.absence_intro': {
         readonly kind: "error";
         readonly text: "مرّ {days} يوماً على آخر تسجيل. لنبدأ من وضعك الحالي.";
@@ -2880,6 +2896,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "عرض فقط";
     };
+    readonly 'monthGrid.squareOrders': {
+        readonly kind: "badge";
+        readonly text: "الطلبات بالمربعات";
+    };
     readonly 'state.monthTitle': {
         readonly kind: "badge";
         readonly text: "عنوان الشهر";
@@ -2995,6 +3015,154 @@ export declare const arBase: {
     readonly 'lab.h.confirmSheet': {
         readonly kind: "title";
         readonly text: "ورقة تأكيد الحذف";
+    };
+    readonly 'title.sidePanel': {
+        readonly kind: "title";
+        readonly text: "اللوحة الجانبية";
+    };
+    readonly 'lab.h.sidePanel': {
+        readonly kind: "title";
+        readonly text: "لوحة الحساب الجانبية";
+    };
+    readonly 'account.myProjects': {
+        readonly kind: "title";
+        readonly text: "مشاريعي وأدواري";
+    };
+    readonly 'account.settingsProject': {
+        readonly kind: "badge";
+        readonly text: "إعدادات المشروع";
+    };
+    readonly 'account.settingsApp': {
+        readonly kind: "badge";
+        readonly text: "إعدادات التطبيق";
+    };
+    readonly 'account.settingsAccount': {
+        readonly kind: "badge";
+        readonly text: "إعدادات الحساب";
+    };
+    readonly 'account.help': {
+        readonly kind: "badge";
+        readonly text: "المساعدة";
+    };
+    readonly 'account.signOut': {
+        readonly kind: "button";
+        readonly text: "سجّل الخروج";
+    };
+    readonly 'account.notifications': {
+        readonly kind: "badge";
+        readonly text: "الإشعارات";
+    };
+    readonly 'account.notificationsOn': {
+        readonly kind: "badge";
+        readonly text: "تعمل";
+    };
+    readonly 'account.notificationsClosed': {
+        readonly kind: "badge";
+        readonly text: "مغلقة";
+    };
+    readonly 'account.hideAmountsHint': {
+        readonly kind: "help";
+        readonly text: "لا تظهر الأرقام المالية في التطبيق.";
+    };
+    readonly 'account.versionLine': {
+        readonly kind: "help";
+        readonly text: "Micro، الإصدار {version}";
+    };
+    readonly 'account.driverLine': {
+        readonly kind: "help";
+        readonly text: "السائق {number}";
+    };
+    readonly 'account.changePhoto': {
+        readonly kind: "badge";
+        readonly text: "غيّر الصورة";
+    };
+    readonly 'account.addPhoto': {
+        readonly kind: "badge";
+        readonly text: "أضف صورة";
+    };
+    readonly 'account.entryHint': {
+        readonly kind: "screen-reader";
+        readonly text: "افتح الحساب والإعدادات";
+    };
+    readonly 'account.entryName': {
+        readonly kind: "screen-reader";
+        readonly text: "{line1}، {line2}. الحساب والإعدادات";
+    };
+    readonly 'account.entryNameUnread': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، فيه جديد في واجهة أخرى";
+    };
+    readonly 'account.otherInterface': {
+        readonly kind: "badge";
+        readonly text: "واجهة أخرى";
+    };
+    readonly 'account.subjectPerson': {
+        readonly kind: "badge";
+        readonly text: "بصفتك شخصًا";
+    };
+    readonly 'account.subjectProject': {
+        readonly kind: "badge";
+        readonly text: "بصفتك مشروعًا";
+    };
+    readonly 'account.state.open': {
+        readonly kind: "badge";
+        readonly text: "مفتوح";
+    };
+    readonly 'account.state.noPhoto': {
+        readonly kind: "badge";
+        readonly text: "بلا صورة";
+    };
+    readonly 'account.state.driverRole': {
+        readonly kind: "help";
+        readonly text: "دور شخصي (سائق)";
+    };
+    readonly 'state.accountBar': {
+        readonly kind: "badge";
+        readonly text: "مربع الحساب";
+    };
+    readonly 'hero.stateLabel': {
+        readonly kind: "badge";
+        readonly text: "الحالة";
+    };
+    readonly 'hero.stateReceiving': {
+        readonly kind: "badge";
+        readonly text: "تستقبل الطلبات";
+    };
+    readonly 'hero.stateStopped': {
+        readonly kind: "badge";
+        readonly text: "أوقفت الاستقبال";
+    };
+    readonly 'hero.shownInGuide': {
+        readonly kind: "help";
+        readonly text: "تظهر في الدليل";
+    };
+    readonly 'hero.stopReceiving': {
+        readonly kind: "button";
+        readonly text: "أوقف الاستقبال";
+    };
+    readonly 'hero.resumeReceiving': {
+        readonly kind: "button";
+        readonly text: "استأنف الاستقبال";
+    };
+    readonly 'hero.updateFailed': {
+        readonly kind: "error";
+        readonly text: "تعذّر التحديث.";
+    };
+    readonly 'hero.retry': {
+        readonly kind: "button";
+        readonly text: "حاول مرة أخرى";
+    };
+    readonly 'orders.showAsList': {
+        readonly kind: "button";
+        readonly text: "اعرض كقائمة";
+    };
+    readonly 'orders.showAsCalendar': {
+        readonly kind: "button";
+        readonly text: "اعرض كتقويم";
+    };
+    readonly 'orders.ordersOfDay': {
+        readonly kind: "title";
+        readonly text: "طلبات {day}";
     };
     readonly 'lab.h.objectRow': {
         readonly kind: "title";
@@ -3187,6 +3355,14 @@ export declare const arBase: {
     readonly 'state.deliveryIcons': {
         readonly kind: "badge";
         readonly text: "أيقونات التوصيل";
+    };
+    readonly 'state.mainScreensIcons': {
+        readonly kind: "badge";
+        readonly text: "أيقونات 1.1";
+    };
+    readonly 'state.barTile': {
+        readonly kind: "badge";
+        readonly text: "بلاطة الشريط";
     };
     readonly 'state.focusSurface': {
         readonly kind: "badge";
@@ -4218,6 +4394,286 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "الشراء والتواصل خارج Micro.";
     };
+    'contact.copyNumber': {
+        readonly kind: "button";
+        readonly text: "انسخ رقم {name}";
+    };
+    'contact.copied': {
+        readonly kind: "help";
+        readonly text: "انتهى النسخ";
+    };
+    'contact.callSheetTitle': {
+        readonly kind: "title";
+        readonly text: "اتصل بـ{name}";
+    };
+    'contact.cannotCallHere': {
+        readonly kind: "help";
+        readonly text: "لا يمكن الاتصال من هذا الجهاز.";
+    };
+    'contact.copyNumberAction': {
+        readonly kind: "button";
+        readonly text: "انسخ الرقم";
+    };
+    'contact.callFromDevice': {
+        readonly kind: "help";
+        readonly text: "اتصل من هاتفك بعد النسخ";
+    };
+    'contact.closeSheet': {
+        readonly kind: "button";
+        readonly text: "أغلق";
+    };
+    'contact.a5Number': {
+        readonly kind: "help";
+        readonly text: "أ5: سطر الرقم مع النسخ";
+    };
+    'contact.a5NumberDriver': {
+        readonly kind: "help";
+        readonly text: "أ5: الرقم عند السائق (56)";
+    };
+    'contact.a5Message': {
+        readonly kind: "help";
+        readonly text: "أ5: رسالة واتساب جاهزة";
+    };
+    'contact.a5WaLabel': {
+        readonly kind: "help";
+        readonly text: "أ5: تسمية واتساب مخصصة";
+    };
+    'contact.a5WaLabelValue': {
+        readonly kind: "button";
+        readonly text: "ذكّره عبر واتساب";
+    };
+    'contact.a5CallOnly': {
+        readonly kind: "help";
+        readonly text: "أ5: الاتصال وحده (قنوات)";
+    };
+    'contact.a5NoCall': {
+        readonly kind: "help";
+        readonly text: "أ5: جهاز لا يتصل — ورقة";
+    };
+    'order.attentionSr': {
+        readonly kind: "screen-reader";
+        readonly text: "مطلوب منك";
+    };
+    'order.routeArrow': {
+        readonly kind: "screen-reader";
+        readonly text: "إلى";
+    };
+    'order.a6Route': {
+        readonly kind: "help";
+        readonly text: "أ6: صف بمسار";
+    };
+    'order.a6Attention': {
+        readonly kind: "help";
+        readonly text: "أ6: مسار + مطلوب منك";
+    };
+    'order.a6Full': {
+        readonly kind: "help";
+        readonly text: "أ6: الصف الكامل (2.2.12)";
+    };
+    'rating.groupName': {
+        readonly kind: "screen-reader";
+        readonly text: "التقييم";
+    };
+    'rating.starOf': {
+        readonly kind: "screen-reader";
+        readonly text: "{value} من 5، {label}";
+    };
+    'rating.displayOf': {
+        readonly kind: "screen-reader";
+        readonly text: "{value} من 5";
+    };
+    'rating.w1': {
+        readonly kind: "help";
+        readonly text: "سيئ جداً";
+    };
+    'rating.w2': {
+        readonly kind: "help";
+        readonly text: "سيئ";
+    };
+    'rating.w3': {
+        readonly kind: "help";
+        readonly text: "جيد";
+    };
+    'rating.w4': {
+        readonly kind: "help";
+        readonly text: "جيد جداً";
+    };
+    'rating.w5': {
+        readonly kind: "help";
+        readonly text: "ممتاز";
+    };
+    'common.comma': {
+        readonly kind: "screen-reader";
+        readonly text: "،";
+    };
+    'rating.a7Title': {
+        readonly kind: "title";
+        readonly text: "النجوم — التقييم (أ7)";
+    };
+    'rating.a7Input': {
+        readonly kind: "help";
+        readonly text: "أ7: إدخال بلا قيمة";
+    };
+    'rating.a7Input2': {
+        readonly kind: "help";
+        readonly text: "أ7: إدخال قيمة 4";
+    };
+    'rating.a7Display': {
+        readonly kind: "help";
+        readonly text: "أ7: عرض 4";
+    };
+    'rating.a7DisplayZero': {
+        readonly kind: "help";
+        readonly text: "أ7: عرض بلا قيمة";
+    };
+    'route.fullDay': {
+        readonly kind: "help";
+        readonly text: "يوم كامل";
+    };
+    'route.srFrom': {
+        readonly kind: "screen-reader";
+        readonly text: "من:";
+    };
+    'route.srTo': {
+        readonly kind: "screen-reader";
+        readonly text: "إلى:";
+    };
+    'route.srBefore': {
+        readonly kind: "screen-reader";
+        readonly text: "لم يُستلم بعد";
+    };
+    'route.srCarrying': {
+        readonly kind: "screen-reader";
+        readonly text: "مع السائق";
+    };
+    'route.srDelivered': {
+        readonly kind: "screen-reader";
+        readonly text: "سُلِّم";
+    };
+    'route.openMaps': {
+        readonly kind: "help";
+        readonly text: "افتح عنوان {area} في الخرائط";
+    };
+    'route.a8Title': {
+        readonly kind: "title";
+        readonly text: "مسار التوصيل (أ8)";
+    };
+    'route.a8Before': {
+        readonly kind: "help";
+        readonly text: "أ8: قبل الجلب";
+    };
+    'route.a8Carrying': {
+        readonly kind: "help";
+        readonly text: "أ8: مع السائق";
+    };
+    'route.a8Problem': {
+        readonly kind: "help";
+        readonly text: "أ8: تعذّر";
+    };
+    'route.a8Delivered': {
+        readonly kind: "help";
+        readonly text: "أ8: سُلِّم";
+    };
+    'route.a8Compact': {
+        readonly kind: "help";
+        readonly text: "أ8: السطر المضغوط";
+    };
+    'route.a8Provinces': {
+        readonly kind: "help";
+        readonly text: "أ8: المحافظات";
+    };
+    'route.a8FullDay': {
+        readonly kind: "help";
+        readonly text: "أ8: يوم كامل";
+    };
+    'route.a8MapsQuery': {
+        readonly kind: "help";
+        readonly text: "أ8: روابط الخرائط (د1)";
+    };
+    'driver.self': {
+        readonly kind: "badge";
+        readonly text: "أنت";
+    };
+    'driver.newDriver': {
+        readonly kind: "badge";
+        readonly text: "سائق جديد";
+    };
+    'driver.fixedRoute': {
+        readonly kind: "badge";
+        readonly text: "خط ثابت";
+    };
+    'driver.favoriteOf': {
+        readonly kind: "screen-reader";
+        readonly text: "أضف {name} إلى المفضلين";
+    };
+    'driver.a9Title': {
+        readonly kind: "title";
+        readonly text: "بطاقة السائق (أ9)";
+    };
+    'driver.a9Normal': {
+        readonly kind: "help";
+        readonly text: "أ9: سكون (مع مفضل)";
+    };
+    'driver.a9New': {
+        readonly kind: "help";
+        readonly text: "أ9: سائق جديد";
+    };
+    'driver.a9Self': {
+        readonly kind: "help";
+        readonly text: "أ9: أنت";
+    };
+    'driver.a9Route': {
+        readonly kind: "help";
+        readonly text: "أ9: مع إشارة الخط";
+    };
+    'driver.a9Preview': {
+        readonly kind: "help";
+        readonly text: "أ9: معاينة";
+    };
+    'driver.a9Fallback': {
+        readonly kind: "help";
+        readonly text: "أ9: بلا صورة (الحرف)";
+    };
+    'driver.a9Fav': {
+        readonly kind: "help";
+        readonly text: "أ9: مفضّل محبوب";
+    };
+    'nextAction.region': {
+        readonly kind: "screen-reader";
+        readonly text: "الخطوة التالية";
+    };
+    'nextAction.a10Title': {
+        readonly kind: "title";
+        readonly text: "الخطوة التالية (أ10)";
+    };
+    'nextAction.a10Confirm': {
+        readonly kind: "help";
+        readonly text: "أ10: قرار (مؤكد)";
+    };
+    'nextAction.a10Suggest': {
+        readonly kind: "help";
+        readonly text: "أ10: مع اقتراح مفتوح";
+    };
+    'nextAction.a10Own': {
+        readonly kind: "help";
+        readonly text: "أ10: الطرف المقترِح";
+    };
+    'nextAction.a10Saving': {
+        readonly kind: "help";
+        readonly text: "أ10: إرسال وحفظ";
+    };
+    'nextAction.a10Skeleton': {
+        readonly kind: "help";
+        readonly text: "أ10: تحميل";
+    };
+    'nextAction.a10NoAsk': {
+        readonly kind: "help";
+        readonly text: "أ10: بلا مطلوب من هذا الطرف";
+    };
+    'nextAction.suggestionRows': {
+        readonly kind: "help";
+        readonly text: "الحالي · المقترح";
+    };
     'evidence.title': {
         readonly kind: "title";
         readonly text: "إثبات التسليم";
@@ -4357,6 +4813,102 @@ export declare const ar: {
     'delivery.requests': {
         readonly kind: "badge";
         readonly text: "الطلبات";
+    };
+    'delivery.drivers': {
+        readonly kind: "badge";
+        readonly text: "السائقون";
+    };
+    'delivery.myBookings': {
+        readonly kind: "badge";
+        readonly text: "حجوزاتي";
+    };
+    'delivery.bookingDetail': {
+        readonly kind: "badge";
+        readonly text: "تفاصيل الحجز";
+    };
+    'delivery.fFrom': {
+        readonly kind: "button";
+        readonly text: "من: أي محافظة";
+    };
+    'delivery.fTo': {
+        readonly kind: "button";
+        readonly text: "إلى: أي محافظة";
+    };
+    'delivery.fToday': {
+        readonly kind: "button";
+        readonly text: "اليوم: أي يوم";
+    };
+    'delivery.fCar': {
+        readonly kind: "button";
+        readonly text: "السيارة: أي نوع";
+    };
+    'delivery.fFavorites': {
+        readonly kind: "badge";
+        readonly text: "المفضلون";
+    };
+    'delivery.resultCount': {
+        readonly kind: "help";
+        readonly text: "12 سائقاً";
+    };
+    'delivery.priceChange': {
+        readonly kind: "badge";
+        readonly text: "سعر جديد";
+    };
+    'delivery.arrived': {
+        readonly kind: "badge";
+        readonly text: "وصل";
+    };
+    'delivery.approve': {
+        readonly kind: "button";
+        readonly text: "وافق";
+    };
+    'delivery.allFine': {
+        readonly kind: "button";
+        readonly text: "كل شيء سليم";
+    };
+    'delivery.upcoming': {
+        readonly kind: "title";
+        readonly text: "القادمة";
+    };
+    'delivery.stConfirmed': {
+        readonly kind: "badge";
+        readonly text: "مؤكد";
+    };
+    'delivery.stAwaiting': {
+        readonly kind: "badge";
+        readonly text: "بانتظار السائق";
+    };
+    'delivery.deadlineLine': {
+        readonly kind: "help";
+        readonly text: "ينتهي الرد بعد ساعتين";
+    };
+    'delivery.waMessage': {
+        readonly kind: "help";
+        readonly text: "مرحباً عمر، سؤال عن الطلب 20931";
+    };
+    'delivery.plateLabel': {
+        readonly kind: "badge";
+        readonly text: "اللوحة 23-4567";
+    };
+    'delivery.plateHint': {
+        readonly kind: "help";
+        readonly text: "تأكد منها قبل تسليم الغرض.";
+    };
+    'delivery.orderType': {
+        readonly kind: "badge";
+        readonly text: "توصيل";
+    };
+    'delivery.pickupAt': {
+        readonly kind: "help";
+        readonly text: "الجلب";
+    };
+    'delivery.arriveBy': {
+        readonly kind: "help";
+        readonly text: "الوصول";
+    };
+    'delivery.loadLabel': {
+        readonly kind: "help";
+        readonly text: "الحمولة";
     };
     'delivery.driverView': {
         readonly kind: "badge";
@@ -6230,6 +6782,10 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "{name}، {counted}";
     };
+    'month.srCellAttention': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، فيه طلبات متأخرة";
+    };
     'datePicker.srName': {
         readonly kind: "screen-reader";
         readonly text: "{label}، {date}";
@@ -7550,6 +8106,18 @@ export declare const ar: {
         readonly kind: "button";
         readonly text: "بيع";
     };
+    'qa.more': {
+        readonly kind: "button";
+        readonly text: "المزيد";
+    };
+    'qa.all_operations': {
+        readonly kind: "title";
+        readonly text: "كل العمليات";
+    };
+    'qa.all_operations_count': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}، {count}";
+    };
     'r.absence_intro': {
         readonly kind: "error";
         readonly text: "مرّ {days} يوماً على آخر تسجيل. لنبدأ من وضعك الحالي.";
@@ -8142,6 +8710,10 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "عرض فقط";
     };
+    'monthGrid.squareOrders': {
+        readonly kind: "badge";
+        readonly text: "الطلبات بالمربعات";
+    };
     'state.monthTitle': {
         readonly kind: "badge";
         readonly text: "عنوان الشهر";
@@ -8257,6 +8829,154 @@ export declare const ar: {
     'lab.h.confirmSheet': {
         readonly kind: "title";
         readonly text: "ورقة تأكيد الحذف";
+    };
+    'title.sidePanel': {
+        readonly kind: "title";
+        readonly text: "اللوحة الجانبية";
+    };
+    'lab.h.sidePanel': {
+        readonly kind: "title";
+        readonly text: "لوحة الحساب الجانبية";
+    };
+    'account.myProjects': {
+        readonly kind: "title";
+        readonly text: "مشاريعي وأدواري";
+    };
+    'account.settingsProject': {
+        readonly kind: "badge";
+        readonly text: "إعدادات المشروع";
+    };
+    'account.settingsApp': {
+        readonly kind: "badge";
+        readonly text: "إعدادات التطبيق";
+    };
+    'account.settingsAccount': {
+        readonly kind: "badge";
+        readonly text: "إعدادات الحساب";
+    };
+    'account.help': {
+        readonly kind: "badge";
+        readonly text: "المساعدة";
+    };
+    'account.signOut': {
+        readonly kind: "button";
+        readonly text: "سجّل الخروج";
+    };
+    'account.notifications': {
+        readonly kind: "badge";
+        readonly text: "الإشعارات";
+    };
+    'account.notificationsOn': {
+        readonly kind: "badge";
+        readonly text: "تعمل";
+    };
+    'account.notificationsClosed': {
+        readonly kind: "badge";
+        readonly text: "مغلقة";
+    };
+    'account.hideAmountsHint': {
+        readonly kind: "help";
+        readonly text: "لا تظهر الأرقام المالية في التطبيق.";
+    };
+    'account.versionLine': {
+        readonly kind: "help";
+        readonly text: "Micro، الإصدار {version}";
+    };
+    'account.driverLine': {
+        readonly kind: "help";
+        readonly text: "السائق {number}";
+    };
+    'account.changePhoto': {
+        readonly kind: "badge";
+        readonly text: "غيّر الصورة";
+    };
+    'account.addPhoto': {
+        readonly kind: "badge";
+        readonly text: "أضف صورة";
+    };
+    'account.entryHint': {
+        readonly kind: "screen-reader";
+        readonly text: "افتح الحساب والإعدادات";
+    };
+    'account.entryName': {
+        readonly kind: "screen-reader";
+        readonly text: "{line1}، {line2}. الحساب والإعدادات";
+    };
+    'account.entryNameUnread': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، فيه جديد في واجهة أخرى";
+    };
+    'account.otherInterface': {
+        readonly kind: "badge";
+        readonly text: "واجهة أخرى";
+    };
+    'account.subjectPerson': {
+        readonly kind: "badge";
+        readonly text: "بصفتك شخصًا";
+    };
+    'account.subjectProject': {
+        readonly kind: "badge";
+        readonly text: "بصفتك مشروعًا";
+    };
+    'account.state.open': {
+        readonly kind: "badge";
+        readonly text: "مفتوح";
+    };
+    'account.state.noPhoto': {
+        readonly kind: "badge";
+        readonly text: "بلا صورة";
+    };
+    'account.state.driverRole': {
+        readonly kind: "help";
+        readonly text: "دور شخصي (سائق)";
+    };
+    'state.accountBar': {
+        readonly kind: "badge";
+        readonly text: "مربع الحساب";
+    };
+    'hero.stateLabel': {
+        readonly kind: "badge";
+        readonly text: "الحالة";
+    };
+    'hero.stateReceiving': {
+        readonly kind: "badge";
+        readonly text: "تستقبل الطلبات";
+    };
+    'hero.stateStopped': {
+        readonly kind: "badge";
+        readonly text: "أوقفت الاستقبال";
+    };
+    'hero.shownInGuide': {
+        readonly kind: "help";
+        readonly text: "تظهر في الدليل";
+    };
+    'hero.stopReceiving': {
+        readonly kind: "button";
+        readonly text: "أوقف الاستقبال";
+    };
+    'hero.resumeReceiving': {
+        readonly kind: "button";
+        readonly text: "استأنف الاستقبال";
+    };
+    'hero.updateFailed': {
+        readonly kind: "error";
+        readonly text: "تعذّر التحديث.";
+    };
+    'hero.retry': {
+        readonly kind: "button";
+        readonly text: "حاول مرة أخرى";
+    };
+    'orders.showAsList': {
+        readonly kind: "button";
+        readonly text: "اعرض كقائمة";
+    };
+    'orders.showAsCalendar': {
+        readonly kind: "button";
+        readonly text: "اعرض كتقويم";
+    };
+    'orders.ordersOfDay': {
+        readonly kind: "title";
+        readonly text: "طلبات {day}";
     };
     'lab.h.objectRow': {
         readonly kind: "title";
@@ -8449,6 +9169,14 @@ export declare const ar: {
     'state.deliveryIcons': {
         readonly kind: "badge";
         readonly text: "أيقونات التوصيل";
+    };
+    'state.mainScreensIcons': {
+        readonly kind: "badge";
+        readonly text: "أيقونات 1.1";
+    };
+    'state.barTile': {
+        readonly kind: "badge";
+        readonly text: "بلاطة الشريط";
     };
     'state.focusSurface': {
         readonly kind: "badge";

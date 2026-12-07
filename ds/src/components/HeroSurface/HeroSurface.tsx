@@ -35,12 +35,14 @@
  *   (23.8) — value strings longer than 9 digit-group characters render
  *   at number-lg (the «1,250,000.125 د» case of 23.8).
  */
+import { useLayoutEffect, useRef, useState } from 'react';
 import { usePress } from '../../lib/use-press';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { getMoneyTexts } from '../../i18n/ar';
 import { tokens } from '../../tokens/tokens';
 import { SparklineSvg } from '../../lib/sparkline';
 import { AmountVisibilityToggle } from '../AmountVisibilityToggle/index';
+import { Skeleton } from '../Skeleton/index';
 import type { HeroSurfaceProps } from './HeroSurface.types';
 import './HeroSurface.css';
 
@@ -63,9 +65,46 @@ function HeroValue({ value }: { value?: string }) {
   // example without catching «12,345,678» (8) which does fit. The hidden
   // bullets keep the value's size class (the slot never reflows).
   const long = (value ?? '').length > 9;
-  const sizeClass = long ? 'mds-hero-value--lg mds-number-lg' : 'mds-hero-value--hero mds-type-display-hero';
+  // A14's follow-up (REPORT-B, the second agent's note): at font 200% the
+  // SAME value also does not fit — the measured live case was 392px wide
+  // inside a 360 screen. 23.8's own rule decides by FIT, not by char
+  // count: the drop engages whenever the run does not fit at the hero
+  // size. The measurer is TRANSIENT: it is created inside the layout
+  // effect, read, and removed synchronously — the settled DOM never
+  // carries it, so it never joins the page's logical text (the ds-bidi
+  // scan reads per-character rects of the settled row; a persistent
+  // hidden measurer's digits concatenated with the real value's and
+  // broke the numeric run's order — measured, both engines), and the
+  // comparison runs after every render (the 100/200% key re-render
+  // included), independent of the applied class so the decision never
+  // loops.
+  const [wide, setWide] = useState(false);
+  const hostRef = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    // The AVAILABLE width is the amount block's own box (the visual is a
+    // shrink-to-fit inline-flex — it always wraps the content, so it can
+    // never be the fit's judge).
+    const host = hostRef.current;
+    const box = host?.closest('.mds-hero-amount') ?? host?.parentElement;
+    if (!box || !host) return;
+    // The transient measurer: the same digits at the hero size, out of
+    // the flow and invisible, attached only for the width read.
+    const m = document.createElement('span');
+    m.className = 'mds-hero-value-measure mds-hero-value mds-type-display-hero';
+    m.setAttribute('aria-hidden', 'true');
+    m.dir = 'ltr';
+    m.textContent = glyph !== null ? glyph : `${whole}${cents}`;
+    host.appendChild(m);
+    const doesNotFit = m.offsetWidth > box.clientWidth + 1;
+    m.remove();
+    setWide((was) => (was === doesNotFit ? was : doesNotFit));
+  });
+  const dropped = long || wide;
+  const sizeClass = dropped ? 'mds-hero-value--lg mds-number-lg' : 'mds-hero-value--hero mds-type-display-hero';
   return (
-    <span className={`mds-hero-value ${sizeClass}`}>
+    <span ref={hostRef} className={`mds-hero-value ${sizeClass}`}>
+      {/* The transient measurer lives only inside the layout effect (see
+          above) — the settled DOM carries the real value alone. */}
       {/* LTR isolation like Money: the full number keeps its logical
           digit order in the RTL line (A1 — «1,245.750» never reads
           «750.1,245»). */}
@@ -106,6 +145,8 @@ function HeroSparkline({ values }: { values: readonly number[] }) {
 export function HeroSurface({
   label,
   value,
+  variant = 'number',
+  loading = false,
   trailing,
   direction,
   debt,
@@ -123,47 +164,97 @@ export function HeroSurface({
   // default provider that shadowed it is removed — 23.22's app-owned state
   // reaches the value, the unit and the sparkline alike).
   const { hidden } = useAmountVisibility();
-  const swapped = hidden && value !== undefined;
-  const classes = ['mds-hero-surface', className].filter(Boolean).join(' ');
+  // ج5 (MAIN-SCREENS §2.2): variant="status" — the value is WORDS, not an
+  // amount: no visibility swap ever applies to it, and the toggle rides
+  // amounts only (§2.2.1). The number variant keeps the behavior exactly.
+  const status = variant === 'status';
+  const swapped = hidden && value !== undefined && !status;
+  const classes = [
+    'mds-hero-surface',
+    status ? 'mds-hero-surface--status' : '',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <section ref={ref} id={id} style={style} className={classes} data-ds-check="hero-surface" {...rest}>
+    <section
+      ref={ref}
+      id={id}
+      style={style}
+      className={classes}
+      data-ds-check="hero-surface"
+      aria-busy={loading || undefined}
+      {...rest}
+    >
       <header className="mds-hero-header">
         <span className="mds-hero-label">{label}</span>
-        <AmountVisibilityToggle className="mds-hero-toggle" onChange={onChange} />
+        {/* §2.2.1 (ج5): the toggle rides AMOUNTS only — the status hero
+            (words) carries none. */}
+        {!status ? (
+          <AmountVisibilityToggle className="mds-hero-toggle" onChange={onChange} />
+        ) : null}
       </header>
-      <p className="mds-hero-amount">
-        {/* The key remounts the visual on every shown/hidden swap so the
-            quick cross-fade of 23.22 replays (like Money); while hidden the
-            visual is silent and the screen reader gets the phrase. */}
-        <span className="mds-hero-visual" key={swapped ? 'hidden' : 'shown'} aria-hidden={swapped || undefined}>
-          <HeroValue value={value} />
-          {trailing && value !== undefined ? <span className="mds-hero-unit">{trailing}</span> : null}
-        </span>
-        {swapped ? <span className="mds-visually-hidden">{getMoneyTexts().hidden}</span> : null}
-      </p>
-      {direction || debt ? (
-        /* 1.7 ت2.3: ONE line — the diff, then « · », then the source link
-            at the line's end (they used to be two stacked lines with the
-            source under the sparkline). */
-        <p className="mds-hero-line">
-          {direction ? <span className="mds-hero-diff">{direction}</span> : null}
-          {direction && debt ? <span className="mds-hero-line-sep" aria-hidden="true">·</span> : null}
-          {debt ? (
-            <button
-              type="button"
-              className={['mds-hero-source', isPressed ? 'mds-hero-source--pressed' : '']
-                .filter(Boolean)
-                .join(' ')}
-              data-ds-exempt=""
-              {...pressProps}
-            >
-              {debt}
-            </button>
+      {loading ? (
+        /* §2.2's states (ج5): the SAME surface, with a skeleton for the
+            value (size.skeleton-hero) and for one line — the real value
+            never joins the page while loading, and the region is
+            aria-busy (23.17). */
+        <>
+          <p className="mds-hero-amount">
+            <Skeleton variant="hero" />
+          </p>
+          <p className="mds-hero-line">
+            <Skeleton variant="caption" />
+          </p>
+        </>
+      ) : (
+        <>
+          <p className="mds-hero-amount">
+            {/* The key remounts the visual on every shown/hidden swap so the
+                quick cross-fade of 23.22 replays (like Money); while hidden the
+                visual is silent and the screen reader gets the phrase. */}
+            {status ? (
+              /* ج5 (§2.2): the status words at title-screen (28/36/600) in
+                  on-anchor — words, no cents split, no glyph, no drop. */
+              <span className="mds-hero-visual" key="status">
+                <span className="mds-hero-value mds-hero-value--status">
+                  {value}
+                </span>
+              </span>
+            ) : (
+              <span className="mds-hero-visual" key={swapped ? 'hidden' : 'shown'} aria-hidden={swapped || undefined}>
+                <HeroValue value={value} />
+                {trailing && value !== undefined ? <span className="mds-hero-unit">{trailing}</span> : null}
+              </span>
+            )}
+            {swapped ? <span className="mds-visually-hidden">{getMoneyTexts().hidden}</span> : null}
+          </p>
+          {direction || debt ? (
+            /* 1.7 ت2.3 + §2.2.3 (ج5): ONE line — the diff (caption 13/20/400
+                on-anchor-secondary), then « · », then the source link
+                (caption-strong 13/20/600 on-anchor, underline) at the line's
+                end. */
+            <p className="mds-hero-line">
+              {direction ? <span className="mds-hero-diff">{direction}</span> : null}
+              {direction && debt ? <span className="mds-hero-line-sep" aria-hidden="true">·</span> : null}
+              {debt ? (
+                <button
+                  type="button"
+                  className={['mds-hero-source', isPressed ? 'mds-hero-source--pressed' : '']
+                    .filter(Boolean)
+                    .join(' ')}
+                  data-ds-exempt=""
+                  {...pressProps}
+                >
+                  {debt}
+                </button>
+              ) : null}
+            </p>
           ) : null}
-        </p>
-      ) : null}
-      {draft ? <HeroSparkline values={draft} /> : null}
+          {draft ? <HeroSparkline values={draft} /> : null}
+        </>
+      )}
     </section>
   );
 }

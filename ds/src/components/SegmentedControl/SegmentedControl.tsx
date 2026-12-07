@@ -5,6 +5,10 @@
  *   selected segment is white with a 1px surface-edge border and NO shadow
  *   (9.1: المحدد أبيض بحد 1px بلا ظل); its label is label-strong, the rest
  *   label (14/20).
+ * - Every segment's ACTUAL touch region rides size.touch-min over the
+ *   track's own 4-block padding (the ::before hit box — the owner's
+ *   "judge by the actual region" ruling) while the drawn pill stays 40;
+ *   every label is ONE line (long options ellipsize — the one-line contract).
  * - Every segment is ≥ 72 wide and they share the width equally when the
  *   control fills its container (23.20); 4 segments maximum.
  * - Selection is not color alone: the selected label is bold (label-strong)
@@ -90,18 +94,21 @@ function Segment({
 
   return (
     <button
+      data-ds-check="segmented-control"
       type="button"
       className={classes}
       aria-pressed={selected === true}
       disabled={disabled}
-      // The 48-high track (with its 4 padding, 9.1) is the touch zone; the
-      // segment visual height is 40 — the documented exemption pattern of
-      // Button sm inside its 48 row (23.3).
+      // The closure round (the owner's standing ruling — judge by the ACTUAL
+      // touch region): the drawn pill stays 40 while an out-of-flow ::before
+      // hit box rides the full size.touch-min over the track's own 4-block
+      // padding (the sm Button's أ17/#23 idiom, 23.3). The BOX stays under
+      // the floor, so the documented exemption marker stays.
       data-ds-exempt={disabled ? undefined : ''}
       {...pressProps}
     >
       {segment.leading ? <span className="mds-segmented-segment-icon" aria-hidden="true">{segment.leading}</span> : null}
-      <span className="mds-segmented-segment-label">{segment.label}</span>
+      <span className="mds-segmented-segment-label mds-one-line">{segment.label}</span>
     </button>
   );
 }

@@ -11,13 +11,14 @@ import glob
 import json
 import os
 import sys
+import tempfile
 import time
 
 from playwright.sync_api import sync_playwright
 
 VIEW = {"width": 390, "height": 844}
 URL = "http://127.0.0.1:5077/micro-ui-design-system/"
-SHOT_DIR = "/tmp/audit"
+SHOT_DIR = os.path.join(tempfile.gettempdir(), "audit")
 
 
 def apply_webkit_env():
@@ -698,7 +699,8 @@ def main():
             a.record("عام", "أخطاء وحدة التحكم", f"{len(console_errors)} خطأ صفحة", len(console_errors) == 0)
 
         ok = a.summary()
-        with open(f"/tmp/audit/audit-{engine}.json", "w") as f:
+        audit_path = os.path.join(SHOT_DIR, f"audit-{engine}.json")
+        with open(audit_path, "w") as f:
             json.dump({"engine": engine, "rows": a.rows, "console_errors": console_errors}, f, ensure_ascii=False, indent=1)
         browser.close()
         sys.exit(0 if ok else 1)

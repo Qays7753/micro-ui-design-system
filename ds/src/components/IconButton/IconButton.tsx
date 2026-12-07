@@ -1,14 +1,22 @@
 /**
- * IconButton — the circular icon-only button (BRIEF 23.2, 23.3).
+ * IconButton — the circular icon-only button (BRIEF 23.2, 23.3) + the
+ * main-screen bar's tile variant (MAIN-SCREENS-1.1 §1.1, unit ج2).
  *
  * - A 48 circle with no background at rest; pressed it fills with
  *   surface-pressed (23.2: دائرة 48 بخلفية surface-pressed). No hover on
  *   touch, no ripple; the press cancels when the pointer moves more than
  *   8px (lib/use-press).
+ * - variant="secondary" (ج2, MAIN-SCREENS §1.1): the bar's tile family —
+ *   a size.bar-button (40) square tile (surface + hairline surface-edge +
+ *   radius.md) centered inside the SAME 48 touch zone, icon 24 in
+ *   text-primary; pressed the tile fills surface-pressed and scales by the
+ *   button press scale; the focus ring tracks the tile at radius.md.
  * - The icon renders at 24 and inherits the button color: text-secondary at
- *   rest, disabled-fg when disabled (23.2).
+ *   rest (plain), text-primary on the secondary tile, disabled-fg when
+ *   disabled (23.2).
  * - Focus ring is circular (2px brand-text offset 2, :focus-visible only —
- *   the full radius makes the outline follow the circle).
+ *   the full radius makes the outline follow the circle); the secondary
+ *   ring follows the tile's radius.md instead.
  * - Driver density large widens the touch circle to 56 (23.18, BRIEF 7).
  * - The accessible name comes from `label` — icon-only buttons name
  *   themselves (29.1-م4); ds-a11y enforces it on every button.
@@ -24,6 +32,7 @@ export function IconButton({
   onLongPress,
   disabled = false,
   density,
+  variant = 'plain',
   className,
   id,
   style,
@@ -40,6 +49,7 @@ export function IconButton({
   const classes = [
     'mds-icon-button',
     effectiveDensity === 'large' ? 'mds-icon-button--large' : '',
+    variant === 'secondary' ? 'mds-icon-button--secondary' : '',
     isPressed ? 'mds-icon-button--pressed' : '',
     className,
   ]
@@ -59,6 +69,9 @@ export function IconButton({
       aria-label={label}
       disabled={disabled}
     >
+      {variant === 'secondary' ? (
+        <span className="mds-icon-button-tile" aria-hidden="true" data-ds-check="icon-button-secondary" />
+      ) : null}
       {children}
     </button>
   );

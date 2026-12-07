@@ -54,3 +54,146 @@ describe('ProjectSwitcher (BRIEF 9.1, 23.20)', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('ProjectSwitcher subject and target (ACCOUNT-PANEL-1.0 §ج, أ16)', () => {
+  it('subject="person" forwards the photo src to the mark; without it the letter rides', () => {
+    const { container, rerender } = render(
+      <ProjectSwitcher label={NAME} caption={ROLE} subject="person" src="data:image/svg+xml,p" onPress={() => {}} />,
+    );
+    const mark = container.querySelector('.mds-entity-mark') as HTMLElement;
+    expect(mark.querySelector('img')?.getAttribute('src')).toBe('data:image/svg+xml,p');
+    rerender(<ProjectSwitcher label={NAME} caption={ROLE} subject="person" onPress={() => {}} />);
+    const mark2 = container.querySelector('.mds-entity-mark') as HTMLElement;
+    expect(mark2.querySelector('img')).toBeNull();
+    expect(mark2.querySelector('.mds-entity-mark-initial')).not.toBeNull();
+    expect(ProjectSwitcherStates).toContain('subjectPerson');
+  });
+
+  it('subject="project" (default) never forwards a src — the current behavior exactly', () => {
+    const { container } = render(
+      <ProjectSwitcher label={NAME} caption={ROLE} src="data:image/svg+xml,x" onPress={() => {}} />,
+    );
+    expect(container.querySelector('.mds-entity-mark img')).toBeNull();
+    expect(container.querySelector('.mds-entity-mark-initial')).not.toBeNull();
+  });
+
+  it('target="panel": the caret shows even when locked, with dialog semantics', () => {
+    const { container } = render(
+      <ProjectSwitcher label={NAME} caption={ROLE} locked target="panel" expanded onPress={() => {}} />,
+    );
+    const btn = container.querySelector('.mds-project-switcher') as HTMLElement;
+    expect(container.querySelector('.mds-project-switcher-caret')).not.toBeNull();
+    expect(btn.getAttribute('aria-haspopup')).toBe('dialog');
+    expect(btn.getAttribute('aria-expanded')).toBe('true');
+    expect(ProjectSwitcherStates).toContain('targetPanel');
+  });
+
+  it('target="sheet" (default): locked keeps the caret hidden and no dialog semantics', () => {
+    const { container } = render(
+      <ProjectSwitcher label={NAME} caption={ROLE} locked onPress={() => {}} />,
+    );
+    const btn = container.querySelector('.mds-project-switcher') as HTMLElement;
+    expect(container.querySelector('.mds-project-switcher-caret')).toBeNull();
+    expect(btn.getAttribute('aria-haspopup')).toBeNull();
+    expect(btn.getAttribute('aria-expanded')).toBeNull();
+  });
+});
+
+describe('ProjectSwitcher appearance="bar" (MAIN-SCREENS-1.1 §1.2/§1.5, unit ج3)', () => {
+  it('renders the bar tile + mark + two lines, and NO caret (§1.2: «بلا سهم»)', () => {
+    const { container } = render(
+      <ProjectSwitcher label={NAME} caption={ROLE} appearance="bar" onPress={() => {}} />,
+    );
+    expect(container.querySelector('.mds-project-switcher-tile')).not.toBeNull();
+    expect(container.querySelector('.mds-entity-mark')).not.toBeNull();
+    expect(container.querySelector('.mds-project-switcher-name')?.textContent).toBe(NAME);
+    expect(container.querySelector('.mds-project-switcher-role')?.textContent).toBe(ROLE);
+    expect(container.querySelector('.mds-project-switcher-caret')).toBeNull();
+    expect(ProjectSwitcherStates).toContain('barAppearance');
+  });
+
+  it('carries the panel-entry aria contract (§1.5) — haspopup dialog + expanded', () => {
+    const { container, rerender } = render(
+      <ProjectSwitcher label={NAME} caption={ROLE} appearance="bar" onPress={() => {}} />,
+    );
+    const btn = container.querySelector('.mds-project-switcher') as HTMLElement;
+    expect(btn.getAttribute('aria-haspopup')).toBe('dialog');
+    expect(btn.getAttribute('aria-expanded')).toBeNull();
+    rerender(
+      <ProjectSwitcher label={NAME} caption={ROLE} appearance="bar" expanded onPress={() => {}} />,
+    );
+    expect((btn as HTMLElement).getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('names itself «{line1}، {line2}. الحساب والإعدادات» and the dot adds the other-interface phrase (§1.5)', () => {
+    const { container, rerender } = render(
+      <ProjectSwitcher label={NAME} caption={ROLE} appearance="bar" onPress={() => {}} />,
+    );
+    const btn = container.querySelector('.mds-project-switcher') as HTMLElement;
+    const plain = ar['account.entryName'].text
+      .replaceAll('{line1}', NAME)
+      .replaceAll('{line2}', ROLE);
+    expect(btn.getAttribute('aria-label')).toBe(plain);
+    // without the dot: no dot element at all (§1.2)
+    expect(container.querySelector('.mds-project-switcher-dot')).toBeNull();
+    rerender(
+      <ProjectSwitcher label={NAME} caption={ROLE} appearance="bar" unread onPress={() => {}} />,
+    );
+    const withDot = ar['account.entryNameUnread'].text.replaceAll('{name}', plain);
+    expect((btn as HTMLElement).getAttribute('aria-label')).toBe(withDot);
+    expect(container.querySelector('.mds-project-switcher-dot')).not.toBeNull();
+    expect(ProjectSwitcherStates).toContain('barUnread');
+  });
+
+  it('the default appearance is untouched: no tile, no aria-label, the caret rule intact', () => {
+    const { container } = render(
+      <ProjectSwitcher label={NAME} caption={ROLE} locked onPress={() => {}} />,
+    );
+    const btn = container.querySelector('.mds-project-switcher') as HTMLElement;
+    expect(container.querySelector('.mds-project-switcher-tile')).toBeNull();
+    expect(container.querySelector('.mds-project-switcher-dot')).toBeNull();
+    expect(btn.getAttribute('aria-label')).toBeNull();
+    expect(btn.getAttribute('aria-haspopup')).toBeNull();
+    expect(container.querySelector('.mds-project-switcher-caret')).toBeNull();
+  });
+
+  it('the tile is a drawn 40 box inside the 48 touch (§1.1/§1.5): geometry by tokens in the CSS', () => {
+    const css = readFileSync(join(__dirname, 'ProjectSwitcher.css'), 'utf8');
+    expect(css).toContain('height: var(--mds-size-bar-button)');
+    expect(css).toContain('inset-inline: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2)');
+    expect(css).toContain('box-sizing: border-box');
+    expect(css).toContain('border: var(--mds-border-hairline) solid var(--mds-color-surface-edge)');
+    expect(css).toContain('border-radius: var(--mds-radius-md)');
+    expect(css).toContain('background-color: var(--mds-color-surface-pressed)');
+    expect(css).toContain('scale(var(--mds-motion-press-in-scale-surface))');
+    expect(css).toContain('min-height: var(--mds-size-touch-min)');
+  });
+
+  it('the other-interface dot is drawn from its own tokens (§1.2): size, role, ring, position', () => {
+    const css = readFileSync(join(__dirname, 'ProjectSwitcher.css'), 'utf8');
+    expect(css).toContain('width: var(--mds-size-dot-unread)');
+    expect(css).toContain('background-color: var(--mds-role-dot-unread)');
+    expect(css).toContain('box-shadow: 0 0 0 var(--mds-size-dot-unread-ring) var(--mds-color-surface)');
+    expect(css).toContain('inset-inline-end: calc(-1 * var(--mds-size-dot-unread-ring))');
+  });
+
+  it('the settled DOM never carries the fit measurer — the 200% yield decides out of the flow', () => {
+    const { container } = render(
+      <ProjectSwitcher label={NAME} caption={ROLE} appearance="bar" onPress={() => {}} />,
+    );
+    expect(container.querySelector('.mds-project-switcher-measure')).toBeNull();
+    expect(container.querySelector('.mds-project-switcher-role')).not.toBeNull();
+    expect(ProjectSwitcherStates).toContain('barFont200');
+  });
+
+  it('the bar presses on the tile with the wide square\'s own scale (§1.1)', () => {
+    const onPress = vi.fn();
+    const { container } = render(
+      <ProjectSwitcher label={NAME} caption={ROLE} appearance="bar" onPress={onPress} />,
+    );
+    const btn = container.querySelector('.mds-project-switcher') as HTMLElement;
+    fireEvent.pointerDown(btn, { pointerId: 1, clientX: 5, clientY: 5 });
+    fireEvent.pointerUp(btn, { pointerId: 1 });
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+});

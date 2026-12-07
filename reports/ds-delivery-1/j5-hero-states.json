@@ -1,0 +1,389 @@
+{
+  "chromium": {
+    "360": {
+      "100": {
+        "status": {
+          "h": 132,
+          "w": 328,
+          "ariaBusy": null,
+          "toggle": false,
+          "value": {
+            "text": "تستقبل الطلبات",
+            "font": "28px",
+            "line": "36px",
+            "weight": "600",
+            "color": "rgb(255, 255, 255)"
+          },
+          "lineH": 20,
+          "diff": {
+            "font": "13px",
+            "weight": "400",
+            "color": "rgb(168, 196, 201)"
+          },
+          "link": {
+            "font": "13px",
+            "weight": "600",
+            "color": "rgb(255, 255, 255)"
+          },
+          "skeletonHero": false,
+          "skeletonLine": false,
+          "realValue": false,
+          "glyph": null,
+          "overflowX": false
+        },
+        "loading": {
+          "h": 152,
+          "w": 328,
+          "ariaBusy": "true",
+          "toggle": true,
+          "value": null,
+          "lineH": 10,
+          "diff": null,
+          "link": null,
+          "skeletonHero": true,
+          "skeletonLine": true,
+          "realValue": false,
+          "glyph": null,
+          "overflowX": false
+        }
+      },
+      "200": {
+        "status": {
+          "h": 320,
+          "w": 328,
+          "ariaBusy": null,
+          "toggle": false,
+          "value": {
+            "text": "تستقبل الطلبات",
+            "font": "56px",
+            "line": "72px",
+            "weight": "600",
+            "color": "rgb(255, 255, 255)"
+          },
+          "lineH": 80,
+          "diff": {
+            "font": "26px",
+            "weight": "400",
+            "color": "rgb(168, 196, 201)"
+          },
+          "link": {
+            "font": "26px",
+            "weight": "600",
+            "color": "rgb(255, 255, 255)"
+          },
+          "skeletonHero": false,
+          "skeletonLine": false,
+          "realValue": false,
+          "glyph": null,
+          "overflowX": false
+        },
+        "loading": {
+          "h": 152,
+          "w": 328,
+          "ariaBusy": "true",
+          "toggle": true,
+          "value": null,
+          "lineH": 10,
+          "diff": null,
+          "link": null,
+          "skeletonHero": true,
+          "skeletonLine": true,
+          "realValue": false,
+          "glyph": null,
+          "overflowX": false
+        }
+      }
+    },
+    "320": {
+      "100": {
+        "status": {
+          "h": 132,
+          "w": 288,
+          "ariaBusy": null,
+          "toggle": false,
+          "value": {
+            "text": "تستقبل الطلبات",
+            "font": "28px",
+            "line": "36px",
+            "weight": "600",
+            "color": "rgb(255, 255, 255)"
+          },
+          "lineH": 20,
+          "diff": {
+            "font": "13px",
+            "weight": "400",
+            "color": "rgb(168, 196, 201)"
+          },
+          "link": {
+            "font": "13px",
+            "weight": "600",
+            "color": "rgb(255, 255, 255)"
+          },
+          "skeletonHero": false,
+          "skeletonLine": false,
+          "realValue": false,
+          "glyph": null,
+          "overflowX": false
+        },
+        "loading": {
+          "h": 152,
+          "w": 288,
+          "ariaBusy": "true",
+          "toggle": true,
+          "value": null,
+          "lineH": 10,
+          "diff": null,
+          "link": null,
+          "skeletonHero": true,
+          "skeletonLine": true,
+          "realValue": false,
+          "glyph": null,
+          "overflowX": false
+        }
+      },
+      "200": {
+        "status": {
+          "h": 320,
+          "w": 288,
+          "ariaBusy": null,
+          "toggle": false,
+          "value": {
+            "text": "تستقبل الطلبات",
+            "font": "56px",
+            "line": "72px",
+            "weight": "600",
+            "color": "rgb(255, 255, 255)"
+          },
+          "lineH": 80,
+          "diff": {
+            "font": "26px",
+            "weight": "400",
+            "color": "rgb(168, 196, 201)"
+          },
+          "link": {
+            "font": "26px",
+            "weight": "600",
+            "color": "rgb(255, 255, 255)"
+          },
+          "skeletonHero": false,
+          "skeletonLine": false,
+          "realValue": false,
+          "glyph": null,
+          "overflowX": false
+        },
+        "loading": {
+          "h": 152,
+          "w": 288,
+          "ariaBusy": "true",
+          "toggle": true,
+          "value": null,
+          "lineH": 10,
+          "diff": null,
+          "link": null,
+          "skeletonHero": true,
+          "skeletonLine": true,
+          "realValue": false,
+          "glyph": null,
+          "overflowX": false
+        }
+      }
+    }
+  },
+  "webkit": {
+    "360": {
+      "100": {
+        "status": {
+          "h": 132,
+          "w": 328,
+          "ariaBusy": null,
+          "toggle": false,
+          "value": {
+            "text": "تستقبل الطلبات",
+            "font": "28px",
+            "line": "36px",
+            "weight": "600",
+            "color": "rgb(255, 255, 255)"
+          },
+          "lineH": 20,
+          "diff": {
+            "font": "13px",
+            "weight": "400",
+            "color": "rgb(168, 196, 201)"
+          },
+          "link": {
+            "font": "13px",
+            "weight": "600",
+            "color": "rgb(255, 255, 255)"
+          },
+          "skeletonHero": false,
+          "skeletonLine": false,
+          "realValue": false,
+          "glyph": null,
+          "overflowX": false
+        },
+        "loading": {
+          "h": 152,
+          "w": 328,
+          "ariaBusy": "true",
+          "toggle": true,
+          "value": null,
+          "lineH": 10,
+          "diff": null,
+          "link": null,
+          "skeletonHero": true,
+          "skeletonLine": true,
+          "realValue": false,
+          "glyph": null,
+          "overflowX": false
+        }
+      },
+      "200": {
+        "status": {
+          "h": 320,
+          "w": 328,
+          "ariaBusy": null,
+          "toggle": false,
+          "value": {
+            "text": "تستقبل الطلبات",
+            "font": "56px",
+            "line": "72px",
+            "weight": "600",
+            "color": "rgb(255, 255, 255)"
+          },
+          "lineH": 80,
+          "diff": {
+            "font": "26px",
+            "weight": "400",
+            "color": "rgb(168, 196, 201)"
+          },
+          "link": {
+            "font": "26px",
+            "weight": "600",
+            "color": "rgb(255, 255, 255)"
+          },
+          "skeletonHero": false,
+          "skeletonLine": false,
+          "realValue": false,
+          "glyph": null,
+          "overflowX": false
+        },
+        "loading": {
+          "h": 152,
+          "w": 328,
+          "ariaBusy": "true",
+          "toggle": true,
+          "value": null,
+          "lineH": 10,
+          "diff": null,
+          "link": null,
+          "skeletonHero": true,
+          "skeletonLine": true,
+          "realValue": false,
+          "glyph": null,
+          "overflowX": false
+        }
+      }
+    },
+    "320": {
+      "100": {
+        "status": {
+          "h": 132,
+          "w": 288,
+          "ariaBusy": null,
+          "toggle": false,
+          "value": {
+            "text": "تستقبل الطلبات",
+            "font": "28px",
+            "line": "36px",
+            "weight": "600",
+            "color": "rgb(255, 255, 255)"
+          },
+          "lineH": 20,
+          "diff": {
+            "font": "13px",
+            "weight": "400",
+            "color": "rgb(168, 196, 201)"
+          },
+          "link": {
+            "font": "13px",
+            "weight": "600",
+            "color": "rgb(255, 255, 255)"
+          },
+          "skeletonHero": false,
+          "skeletonLine": false,
+          "realValue": false,
+          "glyph": null,
+          "overflowX": false
+        },
+        "loading": {
+          "h": 152,
+          "w": 288,
+          "ariaBusy": "true",
+          "toggle": true,
+          "value": null,
+          "lineH": 10,
+          "diff": null,
+          "link": null,
+          "skeletonHero": true,
+          "skeletonLine": true,
+          "realValue": false,
+          "glyph": null,
+          "overflowX": false
+        }
+      },
+      "200": {
+        "status": {
+          "h": 320,
+          "w": 288,
+          "ariaBusy": null,
+          "toggle": false,
+          "value": {
+            "text": "تستقبل الطلبات",
+            "font": "56px",
+            "line": "72px",
+            "weight": "600",
+            "color": "rgb(255, 255, 255)"
+          },
+          "lineH": 80,
+          "diff": {
+            "font": "26px",
+            "weight": "400",
+            "color": "rgb(168, 196, 201)"
+          },
+          "link": {
+            "font": "26px",
+            "weight": "600",
+            "color": "rgb(255, 255, 255)"
+          },
+          "skeletonHero": false,
+          "skeletonLine": false,
+          "realValue": false,
+          "glyph": null,
+          "overflowX": false
+        },
+        "loading": {
+          "h": 152,
+          "w": 288,
+          "ariaBusy": "true",
+          "toggle": true,
+          "value": null,
+          "lineH": 10,
+          "diff": null,
+          "link": null,
+          "skeletonHero": true,
+          "skeletonLine": true,
+          "realValue": false,
+          "glyph": null,
+          "overflowX": false
+        }
+      }
+    }
+  },
+  "error-composition": {
+    "glyph": "—",
+    "linkText": "حاول مرة أخرى",
+    "linkDisplay": "1px"
+  },
+  "problems": [],
+  "verdict": "variant=\"status\": الكلمات بـtitle-screen 28/36/600 بلون on-anchor، بلا مفتاح (المبالغ فقط)، وعقد الارتفاع 132 ثابت بالقياس على المحركين وعند 360 و320. السطر الثالث: الفرق caption 13/20/400 والرابط caption-strong 13/20/600 بخطه السفلي. التحميل: هيكل الرقم 160×32 وهيكل السطر، والقيمة الحقيقية تغادر الصفحة، وaria-busy، والارتفاع 152 (أدنى ارتفاع الرقم نفسه). الخطأ: القيمة «—» والسطر «تعذّر التحديث.» برابط «حاول مرة أخرى». عند 200%: انكسار بلا قص أفقي."
+}

@@ -1,0 +1,5 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-states/slice/webkit | --slice 600:686: probing 86 of 686 collected elements (a partial diagnosis window, NOT the full gate verdict)
+PASS ds-states/interaction/webkit | 686 interactive elements, every :active and :disabled differs from rest [slice 600:686: 86 probed]
+total: 2 ok, 0 failed

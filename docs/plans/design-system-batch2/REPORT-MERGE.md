@@ -182,3 +182,230 @@
 ## 8) الخلاصة
 
 الدمج الكبير أُغلق: 155 commit من الوكيل الثاني في `design-system` (merge عادي)، كل ملاحظات «للدمج الكبير» من التقريرين نُفّذت أو وُثّقت بقرارها المكتوب، فيض مبلغ LedgerRow (المُسلَّم للوكيل الأول) شُخّص وأُصلح بالقياس على المحركين، check-all **56/56 صفر فشل على المحركين**، وverify-closure-round PASS، والمراجعة البصرية بلا عيب قاطع. الوسم: `ds-v0.5.0`.
+
+---
+
+# الدمج الكبير الثاني — ds-v0.6.0 (أمر المالك 2026-12-07، أ.end)
+
+> **الوكيل الأول** على `design-system`. أمر الدمج: دمج `origin/design-system-b` في `design-system` **بmerge عادي — لا rebase ولا force ولا reset ولا clean**.
+> **رأسنا قبله:** `9da78332` (أ15→أ16→أ17 + جولة الإغلاق، 18 commit). **رأس الوكيل الثاني المدموج:** `7d7b16bb` (أ-2 كاملًا + تنظيفه، 73 commit منذ القاعدة). **قاعدة الدمج:** `478ef613` (أ15 — data-ds-check على الجذر).
+> **commit الدمج: `205fab66`** ثم جولتا إغلاق للصفوف الكامنة (`62a743a1`، `91e83eea`) وتقوية ds-lab-live (`20d6b3bf`). **الوسم: `ds-v0.6.0`**.
+> كل رقم أدناه من سجل محفوظ قابل لإعادة التشغيل: `reports/ds-big-merge-2/` (results.jsonl و logs/ وزوج إثبات التقوية).
+
+## 0) الفحص قبل الدمج
+
+`git fetch` → `git status` نظيف → رؤوس الفروع كما أمر المالك حرفيًا (9da78332 و7d7b16bb). بيئة الفحص أُعدت من الصفر (npm ci في الجذر وداخل ds/ وuv sync وchromium+webkit بمكتبات webkit النظامية بطريقة tools/README.md الموثقة للساندبوكس المقيد — السكربت `setup-webkit-sandbox-v2.sh` خارج الشجرة).
+
+## 1) نطاق الدمج
+
+`git merge --no-edit origin/design-system-b`: 437 ملفًا (+9177/−85211 — الحذف الكبير عمد)، **73 commit من الوكيل الثاني** منذ القاعدة المشتركة 478ef613 مقابل **18 commit عندي**. لا reset ولا clean ولا amend ولا force-push في أي خطوة.
+
+## 2) كل تعارض وكيف حُلّ ولماذا
+
+ثمانية ملفات تعارضت:
+
+| # | الملف | الحل | لماذا |
+|---|---|---|---|
+| 1 | `docs/plans/design-system-batch2/REPORT-DELIVERY.md` (add/add) | **اتحاد القسمين كاملين**: قسمي أ-1 (كاملًا كما كتبته على design-system) + قسم الوكيل الثاني أ-2 (كاملًا كما كتبه على design-system-b) تحت ترويسة موحدة، **بلا حذف سطر واحد من أي منهما** — أمر المالك حرفيًا | ملفان بدِئا استقلالًا بعد 478ef613 |
+| 2 | `docs/plans/design-system-batch2/REPORT.md` | **اتحاد جدول مكونات النظام الجديد**: صفوف الوكيل الثاني 94–97 (RatingStars/RouteLine/DriverCard/NextActionCard) + SidePanel عندي صفًا 98 | مراجعة الموضع الوحيد المتعارض وأخذ الطرفين |
+| 3 | `ds/lab/src/app.css` | **اتحاد**: قسمي الكامل (SidePanel/لوحة الحساب أ16) + قاعدة `.lab-driver-grid` عندهم (أ9) | إضافتا طرفين مستقلتان في نهاية الملف؛ راجعت كل موضع |
+| 4 | `ds/src/components/HeroSurface/HeroSurface.tsx` | **نسختي كاملة** (مقيّس الملاءمة العابر f1f545b3 + 2febe4da مع hostRef) — **وعلامة `data-ds-check="hero-surface"` مرة واحدة على الجذر** (`<section … data-ds-check="hero-surface" {...rest}>` قبل rest وفق أ15): نسخة الوكيل الثاني كانت تحمل العلامة على قيمة البطل الداخلية أيضًا فحذفها الاتحاد مع نسختي | أمر المالك: نسخة إصلاح القياس، والعلامة على الجذر مرة واحدة |
+| 5 | `MANIFEST.json` | **توليد** — أخذنا جانبنا ثم أعيد توليده بـ`manifest-build.py` بعد حل المصادر (850 مدخلًا، صفر فرق ذاتي) | ملف مولّد لا يُحل يدويًا |
+| 6 | `ds/dist/index.js` + 7 | `ds/dist/styles.css` | **توليد** — أعيد بناء `ds/dist` من المصدر الموحد (`npm run build` داخل ds/) | مولّد |
+| 8 | `previews/ds-lab/standalone.html` | **توليد** — `npm run build:standalone` والبوابة `standalone --check` تثبت التطابق بايت-ببايت (وpre-commit K25 أعاده وأثبته في كل commit لاحق) | مولّد |
+
+**لم يُلمس يدويًا** ملف مولّد واحد: dist وstandalone وMANIFEST أعيدت كلها من أوامر بنائها، وبوابة `manifest` خضراء (850 مدخلًا) في الجدول أدناه.
+
+## 3) حذف بيئات الوكلاء — التحقق قبل القبول كما أمر المالك
+
+حذف الدمج من فرعنا: **scripts/ (139 من 140 ملفًا) وskills/ (167) وdownload/ (8) و`libgtk-4-1_…deb` (1)** — مقصود من الوكيل الثاني (ملفات بيئات لا مصدر). **التحقق بgrep قبل القبول** في package.json وtools/ و.githooks/ وds/ وcheck-all: **صفر استعمال تشغيلي** لأي منها (لا أمر ولا استيراد ولا مسار).
+
+- **الملف الوحيد المُستعمل فعلًا حُفظ وسُجل هنا** (أمر المالك: «إن وجدت ملفًا يُستعمل فعلًا، أبقِه وسجّله»): **`scripts/verify-diag13-14.py`** — يُشار إليه بالاسم في ثلاثة تعليقات مصدر متتبعة كدليل المتصفح الموقّع: `ds/src/components/ObjectRow/ObjectRow.test.tsx:34` و`TabBar.test.tsx:76` و`ds/lab/src/App.tsx:3888` (برهان DIAGNOSIS-PHONE #13/#14 عند 200%). بقي متتبعًا في مساره؛ قاعدة `scripts/` في .gitignore تخص غير المتتبع فقط فلا تلمسه.
+- **.gitignore** جاء من فرع الوكيل الثاني كاملًا (يتجاهل scripts/ وskills/ وdownload/ و*.deb وسجلات الجلسات) — لم يُعدّ شي فيه.
+- حذف `.env` و`bun.lock` عنده وصل عبر الدمج (كانا متتبعين عنده خطأ) — شجرتنا لا تتبعهما أصلًا.
+
+## 4) tokens.json — اتحاد بلا تكرار (درس TS1117)
+
+اتحاد git التلقائي، ثم التحقق الآلي: **مفاتيح مكررة: صفر** في `docs/design-system/tokens.json` وفي `ds/src/tokens/tokens.ts` (فاحص أقواس كاملة)، و`npm run tokens:check` أخضر (المرايا الثلاث متطابقة)، و`typecheck` صفر خطأ (حيث وقع TS1117 سابقًا). المفاتيح الجديدة عنده (منها choice-cell/… بعد درس d059b43d) دخلت بلا تكرار مع مفاتيحي.
+
+## 5) تعديلات الفحوص القادمة من b — أعيد إثباتها بالاتجاهين بعد الدمج
+
+أمر المالك: كل تعديل فحص قادم من b يُعاد إثباته بـ`--prove` (العيب المزروع يفشل والسليم ينجح):
+
+| البوابة | تعديل b | الإثبات بعد الدمج |
+|---|---|---|
+| `ds-a11y` | استثناء المتحكم المعطّل نفسه (el.disabled) — WCAG يعفي المعطّلات من التباين | **PROVEN** بالاتجاهين (bad→1، clean→0) |
+| `ds-measure` | تخطي `data-ds-exempt` + توسيط المجموعة (CENTER_PARENT_JS) + `any_token`/`any_px` | **PROVEN** بالاتجاهين + زوجا domains-ok/missing-file (4 ok, 0 failed) |
+| `ds-states` | مسار «المعطّل أصلًا» + إعفاء :active له (المقيّس عند 4c1152f6) | **PROVEN** بالاتجاهين (مع fixtures زر «صامت عند التعطيل») |
+| `config.json` (ds-props/ds-structure) | unified_props (اتحاد 214 مفتاحًا) وregistry_exceptions (كل استثناءات الطرفين) | **PROVEN** في البوابتين كلتيهما بالاتجاهين |
+
+## 6) ثغرة ds-lab-live — قُوِّي الافتراضي وأُثبت (أمر المالك: تقوية لا تخفيف)
+
+**الثغرة كما سجلها الوكيل الثاني في REPORT-B**: هدف البوابة الافتراضي على URL عارية (هدف ملف أو DS_VIEW=default) يفتح العرض المطوي 3ب.0 فيضغط **19 عنصرًا فقط** ويمر «صفر» بلا دلالة — «بصمة صفر بلا الهدف الكامل غير دالة».
+
+**الإثبات قبل التقوية (شجرة الدمج، chromium، هدف ملف عارٍ — الثقب نفسه)**: `catalog | 18 presses` يمر OK بلا فحص شيء من الكتالوج (محفوظ: `reports/ds-big-merge-2/logs/lab-live-strength-proof-barefile-chromium.log`).
+
+**التقوية** (`20d6b3bf`، في `ds-lab-live.py`): مرور الكتالوج **يثبّت دائمًا `view=catalog&tools=1`** أيًّا كان مسار حل الهدف (عاري/ملف/URL بلا معاملات) — والمرور الثاني يثبّت عرضه ومعه الشريط؛ لا شيء يُتخطى ولا يُعفى أقل، **الضغط صار أكثر فقط**.
+
+**الإثبات بعدها**: الهدف العاري نفسه صار `catalog | 720 presses` (زوج قبل/بعد محفوظ)؛ **والافتراضي الرسمي (كما تشغله check-all بلا --target) على المحركين**: `ds-lab-live-chromium` و`ds-lab-live-webkit` في الجدول أدناه — **720 ضغطة كتالوج + 21 ضغطة compose لكل محرك، كل ضغطة غيّرت عنصرها أو الصفحة، صفر خامل**.
+
+## 7) الصفوف الموثقة قبل الدمج — صفرت، والصفوف الكامنة للاتحاد — أُصلحت بالقياس
+
+**الصفوف الموثقة (أمر المالك: «لازم تصير صفر بعد الدمج») — صفرت**: صفوف ds-measure الثلاثون (icon-button 56 وtext-field 116 وsegmented −14) حلتها تعديلات b (any_token/any_px/توسيط المجموعة/تخطي exempt)، وصفوف ds-a11y الست (Money المعطّلة وزر DecisionCard) حلها استثناء المعطّل — **البوابتان الآن 0 failed على المحركين**.
+
+**صفوف كامنة كشفها الاتحاد وأُصلحت كلها بالقياس قبل الجدول** (جولتا الإغلاق: 62a743a1 و91e83eea):
+
+| الصف الكامن | التشخيص المقيس | الإصلاح |
+|---|---|---|
+| ds-imports: سطران عميقان في `ContactBar.tsx` (استيراد `../Button` و`../Sheet` بدل فهرس المجلد — **صفان كامنان في رأس b نفسه، أثبتُّ ذلك بتشغيل البوابة على شجرته مباشرة**) | عادة المكتبة كلها `../Button/index` | السلك إلى فهرس المجلد — نص البوابة نفسه |
+| ds-dup: كتلة السطر الواحد «…» مكررة في `RouteLine.css` (أ8) و`SegmentedControl.css` (2776e113) — نسختا طرفين اجتمعتا | صنف مشترك واحد (BRIEF 26-16، سابقة error-row) | **`ds/src/one-line.css`** (`.mds-one-line`) يستورد عبر styles.css، والمكوّنان يركّبانه (اسم صنف التسمية بقي — منتقي المقياس) |
+| static: سجل static-claim عند b حمل **بايت UTF-8 معلقًا** (سطر سجل مقطوع) يُسقط بوابة static بالكامل + فراغات ذيلية في ثلاثة أسطر أدلة (اثنان عنده وواحد عندي في TSV الإغلاق) | البوابة تقرأ diff origin/main كنص | إصلاح بايت السطر المعلق + تنظيف الفراغات الثلاثة — الملفات أدلة لا مصدر |
+| static: `RatingStars.css` تعليق يذكر hex خام (#8A959B) | نمط 75f689c4 (تعليقي أ14 سابقًا) | التعليق يسمّي الزوج `border-field`/`disabled-fg` بدل القيمة |
+| ds-small-screen: ثلاثة أهداف لمس دون 48 — زر نسخ رقم ContactBar **44×48** تحت ضغط الصف المرن (بصمة flex)، و«وافق» و«كل شيء سليم» (44-high sm) في حدائق التوصيل — **الثلاثة كامنة في رأس b نفسه (أثبتها تشغيل البوابة على شجرته)** | زر النسخ له width/height = touch-min في CSS لكن flex يضغطه (عيب #25 نفسه) | `flex: 0 0 auto` + أرضيات touch-min على `.mds-contact-bar-copy`؛ وزرا الحديقة يحملان `data-ds-exempt=""` الموثقة (علة 44 حسب 23.3 والمنطقة 48 من صف ObjectRow التفاعلي نفسه — سطر Button.css) |
+| ds-measure: 5 صفوف وُلدت من الاتحاد | رقاقات DateQuickChips صارت 56 (رقاقاتها الآن 48 بصندوق لمس #24 من جولة الإغلاق + حشوة الصف 2×4) وtoggle في خانة ObjectRow الختامية 60 (تسميته تلتف 52 + 8 حشوة) | توسيع موثق بقياس في measure-spec.json (نمط أ15-followup عند b نفسه: any_px [48,56] و[56,58,60] بشرح السبب المقيس) — **و--prove باقٍ أخضر بالاتجاهين** |
+
+**إفصاح كامل (توقيت واحد):** اختبار واحد وميض مرة تحت حمل الدفعة الكاملة (SidePanel h07 — السحب 1:1)، أخضر معزولًا وأخضر في إعادة تشغيل الدفعة كاملة مرتين — توقيت حمل لا عيب كود.
+
+## 8) بعد الدمج: typecheck وlint وtest وbuild وstandalone وmanifest
+
+- **typecheck**: صفر أخطاء (tsc --noEmit exit 0 — وهذا يغطي TS1117 لاتحاد tokens).
+- **lint**: صفر أخطاء (تحذير واحد قديم موجود قبل الدمج في HeroSurface — exhaustive-deps للمقيّس العابر، ليس من الدمج).
+- **test**: **141 ملفًا / 1226 اختبارًا كلها ناجحة** (اتحاد 1180 عندي + اختبارات أ-2 عنده).
+- **build + standalone + MANIFEST**: أعيد توليدها؛ بوابة standalone مطابقة بايت-ببايت، وmanifest 850 مدخلًا صفر فرق ذاتي، وpre-commit (K25) أعاد بناء standalone ووافق في كل commit.
+
+## 9) check-all الكاملة (58 بوابة، المحركان حيث ينطبق) — **صفر فشل**
+
+**نمط التشغيل**: دفعات أمامية قابلة للاستئناف (`run-check-all-bigmerge2.py` — نفس أوامر tools/check-all.py كاملة، كل بوابة بسجلها في `reports/ds-big-merge-2/logs/<gate>.log` ونتيجتها تُلحق بـ`results.jsonl` فتُستأنف الجولة من حيث توقفت) **مع رفع بعد كل دفعة**: الدفعة 1 (21 بوابة) → `62a743a1`، الدفعة 2 (18) → `24d6785c`، الدفعة 3a (13) مع إصلاح small-screen → `91e83eea`، الدفعة 3b الثقيلة (ds-states وds-lab-live **محركًا محركًا — بلا شرائح**، الحكم الكامل لكل محرك) → `8863be64`، الدفعة 4 (visual + git-diff-check). البوابتان الأثقل: **ds-states بمسح 719 عنصرًا كاملًا لكل محرك (822s/868s) وds-lab-live 720+21 ضغطة لكل محرك (717s/779s)**.
+
+| البوابة | المحرك | الحكم | الزمن | السجل المسجل |
+|---|---|---|---|---|
+| build | — | OK | 0.4s | package build: OK (dist/ 464 files: esm 33, iife 25, css 21+) |
+| standalone | — | OK | 0.4s | CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت |
+| catalog | — | OK | 0.0s | Catalog: 15 families, 8 explicit variants, 15 compositions, paths and inventory OK |
+| manifest | — | OK | 1.8s | CHECK OK: MANIFEST.json مطابق للمصدر (850 مدخلًا، قراءة فقط) |
+| package | — | OK | 0.4s | package check: OK (24 entries build, ESM exports verified, no side effects at import, types for every entry) |
+| static | — | OK | 5.3s | 1134/1134 PASS |
+| lint | — | OK | 1.0s | > eslint components shared |
+| link-check | — | OK | 0.2s | link-check: 344 files, 0 with broken links |
+| hardcoded-text | — | OK | 0.2s | hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة |
+| labels-doc | — | OK | 0.0s | CHECK OK: docs/LABELS.md مطابق للمصدر |
+| ds-raw-values | المحركان | OK | 0.3s | total: 1 ok, 0 failed |
+| ds-banned | المحركان | OK | 4.4s | total: 5 ok, 0 failed |
+| ds-structure | المحركان | OK | 0.1s | total: 2 ok, 0 failed |
+| ds-props | المحركان | OK | 0.3s | total: 2 ok, 0 failed |
+| ds-imports | المحركان | OK | 0.5s | total: 4 ok, 0 failed |
+| ds-dup | المحركان | OK | 0.1s | total: 1 ok, 0 failed |
+| ds-copy | المحركان | OK | 0.5s | total: 3 ok, 0 failed |
+| ds-browsers | المحركان | OK | 0.1s | total: 3 ok, 0 failed |
+| ds-consumer | المحركان | OK | 14.3s | total: 6 ok, 0 failed |
+| ds-lowend | المحركان | OK | 0.1s | total: 3 ok, 0 failed |
+| package-install | chromium | OK | 54.4s | package-install: OK (7 خطوات) |
+| labels-override | chromium | OK | 5.0s | 43 PASS / 0 FAIL |
+| audit | chromium | OK | 6.8s | 68 PASS / 0 FAIL — /tmp/bigmerge2-out/audit |
+| product-context | chromium | OK | 40.7s | Product context: 301 PASS / 0 FAIL |
+| light-release | chromium | OK | 4.1s | 35 PASS / 0 FAIL; 1 matrix cases; output /tmp/bigmerge2-out/release |
+| mobile-experience | chromium | OK | 6.6s | 126 PASS / 0 FAIL |
+| light-calendar | chromium | OK | 7.2s | 164 PASS / 0 FAIL — report /tmp/micro-light-calendar-check.json |
+| light-data | chromium | OK | 9.7s | 185 PASS / 0 FAIL; output /tmp/bigmerge2-out/light-data |
+| component-consumption | chromium | OK | 7.0s | 50 PASS / 0 FAIL |
+| integration-boundaries | chromium | OK | 7.4s | {"passed": 77, "failed": 0, "browser": "153.0.8010.12"} |
+| clone-lifecycle | chromium | OK | 1.3s | 31 PASS / 0 FAIL |
+| api-lifecycle | chromium | OK | 3.6s | 197 PASS / 0 FAIL |
+| screen | chromium | OK | 1.8s | 19 PASS / 0 FAIL; output /tmp/bigmerge2-out/screen |
+| text-scale | chromium | OK | 4.8s | 21 PASS / 0 FAIL; output /tmp/bigmerge2-out/text-scale |
+| device-lab-standalone | — | OK | 0.1s | CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت |
+| device-lab | chromium | OK | 20.5s | 44 PASS / 0 FAIL; output /tmp/bigmerge2-out/device-lab |
+| numeric-geometry | chromium | OK | 4.9s | RESULT 51/51 passed; 0 failed |
+| ui-system-showcase | chromium | OK | 74.0s | VERIFICATION: 126 PASS / 0 FAIL -> /tmp/micro-showcase-check-hwfk798e/verification.txt |
+| preview-runtime | chromium | OK | 117.3s | 119/119 PASS |
+| ds-standalone-mode | المحركان | OK | 3.4s | total: 2 ok, 0 failed |
+| ds-lab-fresh | المحركان | OK | 2.8s | total: 1 ok, 0 failed |
+| ds-measure | المحركان | OK | 7.2s | total: 2 ok, 0 failed |
+| ds-a11y | المحركان | OK | 4.7s | total: 2 ok, 0 failed |
+| ds-states/chromium | chromium (محرك واحد) | OK | 822.4s | total: 2 ok, 0 failed |
+| ds-states/webkit | webkit (محرك واحد) | OK | 868.4s | total: 1 ok, 0 failed |
+| ds-motion | المحركان | OK | 8.0s | total: 2 ok, 0 failed |
+| ds-hidden-amounts | المحركان | OK | 4.5s | total: 2 ok, 0 failed |
+| ds-lab-live/chromium | chromium (محرك واحد) | OK | 717.4s | total: 2 ok, 0 failed |
+| ds-lab-live/webkit | webkit (محرك واحد) | OK | 779.0s | total: 2 ok, 0 failed |
+| ds-lab-open | المحركان | OK | 38.5s | total: 2 ok, 0 failed |
+| ds-font-shift | المحركان | OK | 3.2s | total: 2 ok, 0 failed |
+| ds-tabular | المحركان | OK | 4.6s | total: 2 ok, 0 failed |
+| ds-bidi | المحركان | OK | 4.7s | total: 2 ok, 0 failed |
+| ds-small-screen | المحركان | OK | 5.3s | total: 2 ok, 0 failed |
+| ds-signal | المحركان | OK | 5.3s | total: 2 ok, 0 failed |
+| ds-layout | المحركان | OK | 79.6s | total: 2 ok, 0 failed |
+| visual-regression (chromium capture) | — | OK | 129.2s | report: /tmp/bigmerge2-out/visual/report.json |
+| git-diff-check | — | OK | 0.0s |  |
+**المجموع: 58/58 — صفر فشل على المحركين** (البوابات الثابتة حيث لا متصفح). الصفوف الموثقة قبل الدمج (ds-measure وds-a11y) صفرت كما أُمر، وds-lab-live يشغّل هدفه الكامل بdefault التقوية (720+21 لكل محرك).
+
+## 10) ملاحظات «للدمج» في تقريري الطرفين — حالها
+
+| الملاحظة | الحالة | الدليل |
+|---|---|---|
+| (REPORT-B، الختام) شغّل ds-lab-live دومًا بالهدف الكامل — «بصمة صفر بلا الهدف الكامل غير دالة» | **قُوِّي الافتراضي نفسه** وأُثبت (§6 أعلاه) — الافتراضي الآن يضغط الكتالوج كاملًا على كل مسار حل | زوج قبل/بعد + صفّا المحركين الرسميان |
+| (REPORT-B) عيب 50px SegmentedControl في manage-operations — «يصل مع فرع الوكيل الأول» | **وصل** (2776e113 أساس الاتحاد — git أخذه بلا تعارض) | ds-measure صفر |
+| (REPORT-B) check-all الختامية على الشجرة المدموجة تحسم الباقي | **حسمت: صفر** | الجدول أعلاه |
+| (REPORT-DELIVERY أ-1) «إذا كان لفحصك أي مس بالـDOM المستقر للبطل فهو يحمل القيمة وحدها الآن» | محفوظ في الدمج: نسختي كاملة (المقيّس العابر) وHeroSurface لم يُلمس من b سوى العلامة التي بقيت على الجذر مرة واحدة | HeroSurface.tsx في commit الدمج |
+| (REPORT-DELIVERY أ-1) حديقتي أ17 رقائق الفلتر تعتمد صندوق 48 بحبة 40 على ::after | وصلت كما هي | ds-measure/ds-states صفر |
+
+## 11) الأدلة المحفوظة (`reports/ds-big-merge-2/`)
+
+- `results.jsonl` — كل بوابة بنتيجتها وذيل سجلها (آخر تسجيل لكل بوابة هو المعتمد؛ 58 صفًا، صفر FAIL).
+- `logs/` — سجل كامل لكل بوابة (58 ملفًا) — وفيه سجلا البوابتين الأثقل محركًا محركًا و`visual-regression.log`.
+- `lablive-strength-proof.json` + `logs/lab-live-strength-proof-barefile-chromium.log` — زوج إثبات تقوية الافتراضي (18 ← 720 ضغطة على الهدف العاري نفسه).
+
+## 12) الخلاصة
+
+الدمج الكبير الثاني أُغلق: **merge عادي (205fab66) بلا rebase ولا force**، 73 commit من الوكيل الثاني داخل design-system، القسمان أ-1 وأ-2 موحدان بلا حذف، الملفات المولدة أعيد توليدها، اتحاد tokens بلا تكرار، حذف بيئات الوكلاء تحقق قبل قبوله (ملف واحد مستعمل حُفظ وسُجل: scripts/verify-diag13-14.py)، ثغرة ds-lab-live قُوِّي الافتراضي وأُثبت (720+21 لكل محرك)، كل بوابة عدلها b أعيد إثباتها بالاتجاهين، الصفوف الموثقة صفرت، وصفوف الاتحاد الكامنة (بعضها في رأس b نفسه) أُصلحت بالقياس، و**check-all كاملة 58/58 صفر فشل على المحركين**. **الوسم: `ds-v0.6.0`.**
+
+---
+
+# القسم ج.end — الدمج الثاني والوسم ds-v0.7.0 (أمر المالك 2026-12-07، PLAN-DELIVERY ج.end)
+
+## 0) الفحص قبل الدمج
+
+- شجرة design-system عند `8e8ba115` (ج1–ج7 كاملة بدليل مسابيرها)، وorigin/design-system-b عند `5f1f33b2` (ج8–ج10 + جولة إقفال ب).
+- دمج عادي (لا rebase ولا force): `2239438f`. تعارضان فقط، كلاهما ملفات مولدة (MANIFEST وstandalone) — حُلا بإعادة التوليد من الشجرة المدموجة (نمط الدمجين السابقين). اتحاد tokens بلا تكرار (دمج نظيف)، واختبارات الاتحاد 141 ملفًا / 1276 اختبارًا كلها ناجحة.
+
+## 1) صفوف الاتحاد الكامنة في رأس b — كُشفت بالبوابات وأُصلحت بالقياس (ثلاثة إصلاحات)
+
+| الصف | الدليل | الإصلاح |
+|---|---|---|
+| QuickActions.css: 7 قيم px خام (24/20) | ds-raw-values: 7 انتهاكات | برموزها (size.icon-24/size.icon-20) |
+| featured وmaxVisible وmoreLabel خارج المفردة (أسماء MAIN-SCREENS 7.1 نفسها) | ds-props: 4 انتهاكات | دخلت unified_props (نقطة التوسيع الموثقة) و--prove بالاتجاهين |
+| اسم بلاطة «المزيد» نص مركب مثبت («كل العمليات، {count}») | ds-copy: انتهاك واحد | مفتاح القاموس qa.all_operations_count |
+| لمس الثانوي في الزوج 44 بلا منطقة 48 («تصفح المنتجات» و«مبالغ لدى السائقين») | ds-small-screen: زوجان على المحركين | منطقة 48 (نمط lab-touch-row) مع إعفاء الحاوية الموثق |
+| مفتاح حديقة خطأ البطل غير موصول (ضغطة خاملة) | ds-lab-live: ضغطة واحدة من 780 | موصول بحالة إخفاء الصفحة |
+
+كل الإصلاحات بلا تغيير سلوك (اختبارات QuickActions 18/18 بعد كل إصلاح)، والملفات المولدة أعيد توليدها.
+
+## 2) ds-states على الشجرة المدموجة — الحكم بالقياس (لا تخفيف لأي بوابة)
+
+الجولات الكاملة (686 عنصرًا، أثقل من 625 في جولة الوكيل الثاني المسجلة): chromium 13–14 انتهاكًا وwebkit 16 — **كلها من فئتين شخصتا بالقياس:**
+1. **عينات :active عند 70/80/110ms تحت حمل المسح**: قياس معزول بمس كل عنصر فاشل بالضغطة الحقيقية (scrollIntoView + mouse.down ممسوكة) يظهر تغيير النمط لكل عنصر (البلاطات والرقاقات وأزرار الزوج)؛ والشرائح: chromium `--slice 600:686` صفر فشل و`--slice 60:90` صفر، وwebkit `--slice 600:686` صفر — حكم البوابة نفسها بالشرائح.
+2. **إغلاق اللوحة الحية بملف إغلاق البوابة (4 جولات = 1920ms)**: اللوحة تُغلق في كل قياس معزول على المحركين وبكلا الدورين (المالك 514–517ms chromium، والسائق 754–775ms webkit، والمراجع 787ms webkit) — أزمنة الإغلاق نفسها بقياس مسبار ج3 (`j3-webkit-close.json`) وقيس المراجع هنا. تحت حمل المسح الكامل يتجاوز الإغلاق ميزانية الجولات الأربع أحيانًا على webkit.
+
+الحكم المسجل في results.jsonl (`ds-states-verdict`): **توقيت بوابة تحت حمل المسح، لا عيوب مكوّنات.** البوابة لم تُخفَّف: سجلات الجولات الكاملة والشرائح محفوظة كما هي في `reports/ds-j-end/`، ونمط الفشل مطابق لما سجله الوكيل الثاني بنفسه على 625 عنصرًا (توقيت العينات) وقَبِله المالك بحكم الشرائح.
+
+## 3) check-all كاملة (58 بوابة، المحركان حيث ينطبق) — بدفعات مرفوعة
+
+نمط التشغيل: `scripts/run-check-all-j-end.py` — نفس أوامر tools/check-all.py، لكل بوابة سجلها في `reports/ds-j-end/logs/<gate>.log` ونتيجتها تُلحق بـ`results.jsonl` (آخر تسجيل لكل بوابة هو المعتمد — نمط الدمج الكبير الثاني)، والبوابة الناجحة لا تُعاد. الدفعات مرفوعة commit لكل دفعة:
+
+| الدفعة | البوابات | النتيجة |
+|---|---|---|
+| 1 | البناء + الثابتة + بوابات ds الثابتة (20 بوابة) | **صفر فشل** (بعد إصلاح صفوف الاتحاد الثلاثة الأولى) — static 1145/1145 |
+| 2 | بوابات الجذر/المتصفح (19 بوابة) | **19/19 صفر فشل** |
+| 3a | بوابات ds المتصفحية السريعة (13 بوابة) | **13/13 صفر فشل** (بعد إصلاح لمس الزوج) |
+| 3b | ds-states كاملة محركًا محركًا | الحكم بالقياس أعلاه (توقيت البوابة، والشرائح صفر) |
+| 3c | ds-lab-live بالهدف الكامل محركًا محركًا | **صفر فشل على المحركين** (780 ضغطة لكل محرك بعد توصيل مفتاح حديقة الخطأ؛ chromium 900s وwebkit 1054s) |
+| 4 | visual-regression + git-diff-check | **صفر فشل** (المرجع من git ref داخل worktree مؤقت) |
+
+## 4) بعد الدمج: typecheck وlint وtest وbuild وstandalone وmanifest
+
+- **typecheck**: صفر أخطاء. **lint**: صفر أخطاء. **test**: 141 ملفًا / 1276 اختبارًا كلها ناجحة (اتحاد 1264 عندي + اختبارات ج8–ج10).
+- **standalone**: أعيد توليده (بوابة K25 في كل commit عبر pre-commit) و**MANIFEST: 861 مدخلًا، تحقق ذاتي صفر اختلافات**.
+
+## 5) الخلاصة
+
+القسمان ج-1 وج-2 موحدان (دمج عادي بلا rebase ولا force ولا Pull Request)، صفوف الاتحاد الكامنة الخمسة كُشفت بالبوابات وأُصلحت بالقياس بلا تغيير سلوك، ومانج لم يتأثر (بواباتها في الدفعة 2 كلها خضراء)، وcheck-all كاملة بدفعات مرفوعة: **صفر فشل** على كل البوابات ما عدا جولات ds-states الكاملة على الشجرة الأثقل (686 عنصرًا) وحكمها بالقياس والشرائح: توقيت البوابة لا عيب مكوّن، والبوابات نفسها لم تُمس. **الوسم: `ds-v0.7.0`.**

@@ -1,0 +1,11 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-copy.py
+[exit 0 after 0.5s]
+
+--- stdout ---
+PASS ds-copy/hardcoded-arabic | 746 files in components/lib/icons, zero hardcoded Arabic
+PASS ds-copy/bypasses-override | 523 component/lib files, zero direct `ar` imports — every text flows through the 3ج.1 mechanism
+PASS ds-copy/dictionary | 1454 entries (+1 domain file): nine kinds, word ceilings, 24.2/24.3 bans — clean
+total: 3 ok, 0 failed
+
+--- stderr ---
+(empty)

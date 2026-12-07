@@ -6,11 +6,12 @@ import functools
 import http.server
 import os
 import socketserver
+import tempfile
 import threading
 
 
 def serve(dist_dir: str, port: int = 5077):
-    root = "/tmp/serve"
+    root = os.path.join(tempfile.gettempdir(), "serve")
     os.makedirs(f"{root}/micro-ui-design-system", exist_ok=True)
     link = f"{root}/micro-ui-design-system"
     if os.path.islink(link) or os.path.isdir(link):

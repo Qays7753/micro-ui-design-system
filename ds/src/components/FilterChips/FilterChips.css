@@ -13,7 +13,10 @@
   box-sizing: border-box;
   width: 100%;
   min-height: var(--mds-size-touch-min);
-  padding-block: var(--mds-layout-segmented-padding);
+  /* أ17 (#24): the chip itself now rides a size.touch-min box (see the
+     chip rule) — the row's own block padding would stack on top of it
+     and grow every filter row past its 48-high contract (23.16). */
+  padding-block: 0;
   padding-inline: 0;
   overflow-x: auto;
   /* iOS Safari (16.4+, a target) ignores scrollbar-width — the WebKit rule
@@ -34,20 +37,38 @@
   margin-inline-end: var(--mds-layout-chip-padding);
 }
 
-/* The chip: 40 visual inside the 48 touch row (9.1), full radius, 16
-   inline padding, label typography; capped at 200 wide (23.20). */
+/* The chip (9.1): full radius, 16 inline padding, label typography;
+   capped at 200 wide (23.20).
+   أ17 (DIAGNOSIS-PHONE #24 — the owner's ruling: judge by the ACTUAL
+   touch region): the old «40 visual inside the 48 touch row» was the
+   ROW's 48, not the chip's — the diagnosis's live measurement caught
+   the chip's own region at 40. Now the chip's BOX is the touch region
+   (size.touch-min, the AskButton precedent the owner ratified: «the
+   component that grows its touch region to 48 succeeds») and the
+   DRAWN 40 pill rides an ::after inset inside that box — the drawn size
+   never changes. The padding trick (a plain hit-pseudo) does not
+   survive the row: the row is the 23.16 horizontal scroller, and its
+   overflow clip ate the out-of-flow hit box.
+   The closure round's measured repairs to #24's own restructure (the
+   drawn pill had grown to the clipped 48 and the radius had dropped
+   from the box): the box keeps its full radius — the focus ring
+   follows the chip's full radius (23.2) — and the ::after inset reads
+   the drawn 40 back inside (see the after rule). */
 .mds-filter-chip {
   display: inline-flex;
   flex: 0 0 auto;
+  position: relative;
   align-items: center;
   justify-content: center;
   gap: var(--mds-layout-chip-gap);
   max-width: var(--mds-size-chip-max-width);
-  min-height: var(--mds-size-chip);
+  box-sizing: border-box;
+  min-height: var(--mds-size-touch-min);
+  padding-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
   padding-inline: var(--mds-layout-chip-padding);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border: none;
   border-radius: var(--mds-radius-full);
-  background-color: var(--mds-color-surface);
+  background-color: transparent;
   font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);
   line-height: var(--mds-type-label-line);
@@ -55,20 +76,44 @@
   color: var(--mds-color-text-primary);
   white-space: nowrap;
   cursor: pointer;
+}
+
+/* The drawn pill: size.chip 40 — the visual exactly as before, on an
+   ::after inset INSIDE the touch box (the closure round: the negative
+   inset had pushed the pill out to 56 — clipped by the row's scroller
+   to the full 48, so the pills rendered 48-high with no breathing;
+   inset by the same padding the box carries, the pill draws 40 centered,
+   pixel-verified). The state rules below repaint THIS box, never the
+   chip's own (now transparent) box. */
+.mds-filter-chip::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
   transition: background-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
               border-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
 }
 
 /* The selected chip: brand-selected-bg fill, brand-anchor label-strong and
-   the ✓ 16 (SelectedIcon) — selection is never color alone (9.1, 23.2). */
+   the ✓ 16 (SelectedIcon) — selection is never color alone (9.1, 23.2).
+   The closure round's repair: the TYPOGRAPHY and the anchor color ride
+   the chip's own box (the label inherits them — they never painted on
+   the empty ::after, so the selected label had lost its strong weight
+   and anchor color); the fill and the border stay on the drawn pill. */
 .mds-filter-chip--selected {
-  border-color: var(--mds-color-brand-selected-bg);
-  background-color: var(--mds-color-brand-selected-bg);
   font-family: var(--mds-type-label-strong-font);
   font-size: var(--mds-type-label-strong-size);
   line-height: var(--mds-type-label-strong-line);
   font-weight: var(--mds-type-label-strong-weight);
   color: var(--mds-color-brand-anchor);
+}
+
+.mds-filter-chip--selected::after {
+  border-color: var(--mds-color-brand-selected-bg);
+  background-color: var(--mds-color-brand-selected-bg);
 }
 
 .mds-filter-chip-check {
@@ -83,7 +128,15 @@
 
 /* Pressed: surface-pressed background — no scale, no ripple (23.2). Both
    the hook state (data-pressed, with the 8px move cancel) and the native
-   :active drive the same styles. */
+   :active drive the same styles.
+   The closure round's repair (measured by ds-states on both engines):
+   #24's restructure had moved EVERY press paint onto the ::after, so the
+   chip's OWN box never changed a computed style while held — a silent
+   element is 23.2's violation even when the drawn pill dims underneath.
+   The box now paints the press itself (the owner-ratified AskButton
+   pattern for exactly this 48-box-with-a-40-visual anatomy): the touch
+   zone fills with the state's pressed color, the drawn pill rides on
+   top with the same value. */
 .mds-filter-chip:active,
 .mds-filter-chip[data-pressed],
 .mds-filter-chip--pressed {
@@ -93,17 +146,29 @@
 .mds-filter-chip--selected:active,
 .mds-filter-chip--selected[data-pressed],
 .mds-filter-chip--pressed.mds-filter-chip--selected {
+  background-color: var(--mds-color-brand-selected-pressed);
+}
+
+.mds-filter-chip:active::after,
+.mds-filter-chip[data-pressed]::after,
+.mds-filter-chip--pressed::after {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-filter-chip--selected:active::after,
+.mds-filter-chip--selected[data-pressed]::after,
+.mds-filter-chip--pressed.mds-filter-chip--selected::after {
   border-color: var(--mds-color-brand-selected-pressed);
   background-color: var(--mds-color-brand-selected-pressed);
 }
 
 /* Hover only on fine pointers, same color as the press (23.2). */
 @media (hover: hover) and (pointer: fine) {
-  .mds-filter-chip:not(:disabled):hover {
+  .mds-filter-chip:not(:disabled):hover::after {
     background-color: var(--mds-color-surface-pressed);
   }
 
-  .mds-filter-chip--selected:not(:disabled):hover {
+  .mds-filter-chip--selected:not(:disabled):hover::after {
     border-color: var(--mds-color-brand-selected-pressed);
     background-color: var(--mds-color-brand-selected-pressed);
   }
@@ -123,9 +188,12 @@
   cursor: default;
 }
 
-.mds-filter-chip--selected:disabled {
+.mds-filter-chip--selected:disabled::after {
   border-color: var(--mds-color-disabled-bg);
   background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-filter-chip--selected:disabled {
   color: var(--mds-color-disabled-fg);
 }
 
@@ -135,7 +203,7 @@
 
 /* Reduced motion: the quick background/border fade stops (23.14). */
 @media (prefers-reduced-motion: reduce) {
-  .mds-filter-chip {
+  .mds-filter-chip::after {
     transition: none;
   }
 }

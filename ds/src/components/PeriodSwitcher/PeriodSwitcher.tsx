@@ -61,6 +61,7 @@ export function PeriodSwitcher({
   items = FIXED_SIZES,
   max,
   weekStart = 0,
+  trailing,
   onChange,
   className,
   id,
@@ -124,6 +125,10 @@ export function PeriodSwitcher({
           {t(jumpWord(normalized.size))}
         </Button>
       ) : null}
+      {/* ج6 (MAIN-SCREENS-1.1 §4.1): the ONE tile at the row's END — the
+          orders strip's view toggle (the app's own IconButton
+          secondary: ListBullets / CalendarBlank). */}
+      {trailing}
       {/* §1.27-7: every change announces the period's spoken form politely. */}
       <span className="mds-visually-hidden" aria-live="polite">
         {formatted.spoken}
@@ -240,7 +245,7 @@ function CustomRow({ armed, onArm }: { armed: boolean; onArm: () => void }) {
     .filter(Boolean)
     .join(' ');
   return (
-    <button type="button" className={classes} aria-pressed={armed} {...pressProps}>
+    <button type="button" className={classes} aria-pressed={armed} data-ds-check="period-switcher" {...pressProps}>
       <span className="mds-period-custom-text mds-type-body-strong">{t('period.custom')}</span>
     </button>
   );

@@ -26,9 +26,12 @@ export interface MonthGridProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
     /** The selection: a single date (single), or the range draft (range).
      * View mode ignores it. */
     value?: MonthGridValue;
-    /** The items count per day, keyed DD/MM/YYYY (§3.5-3 «عدد العناصر لكل
-     *  يوم») — up to three dots under the number. */
-    items?: Record<string, number>;
+    /** The items per day, keyed DD/MM/YYYY (§3.5-3 «عدد العناصر لكل يوم»):
+     *  a plain number draws up to three count dots (the default anatomy);
+     *  ج6 — the presence object carries the attention flag (the late
+     *  orders day: §4.2's role.dot-attention dot in square shape, and the
+     *  screen-reader name «فيه طلبات متأخرة»). */
+    items?: Record<string, MonthGridDayItems>;
     /** The earliest selectable day, DD/MM/YYYY — earlier days disable. */
     min?: string;
     /** The latest selectable day, DD/MM/YYYY — later days disable. */
@@ -38,6 +41,16 @@ export interface MonthGridProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
     /** The selection mode: `single` (one day), `range` (a start and an end),
      * or `view` (nothing selectable — the plain month view). */
     mode?: MonthGridMode;
+    /** ج6 (MAIN-SCREENS-1.1 §4.2/§7.1): `circle` (default — the current
+     *  anatomy exactly, the «تاريخ آخر» sheet and DatePicker untouched) ·
+     *  `square` — the ORDERS strip's square cells: the visible square is
+     *  size.day-square (44, or the cell's width − 4 when narrower) in
+     *  radius.md on surface-well, the number body at its TOP, and ONE
+     *  presence dot (not a count) under it — role.dot-attention for
+     *  attention days, text-secondary otherwise; today rides the
+     *  today-ring around the square and body-strong; selected fills
+     *  brand-anchor with the number and the dot on-anchor. */
+    cellShape?: 'circle' | 'square';
     /** Reports the picked day (single) or the growing range draft (range) —
      * grid-snapped dates; view mode never fires it. */
     onChange?: (value: MonthGridValue) => void;
@@ -50,3 +63,10 @@ export interface MonthGridProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
     /** Arbitrary data attributes ride the root (the gates' data-ds-check). */
     [key: `data-${string}`]: string | number | boolean | undefined;
 }
+/** ج6 (MAIN-SCREENS-1.1 §4.2): one day's items — a plain count (the
+ *  default: dots by count, exactly the current behavior) or a presence
+ *  object carrying the attention flag (the «late orders» day: the dot
+ *  draws in role.dot-attention). */
+export type MonthGridDayItems = number | {
+    attention?: boolean;
+};

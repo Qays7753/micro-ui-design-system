@@ -116,6 +116,7 @@ function Segment({
 
   return (
     <button
+      data-ds-check="movement-type-control"
       type="button"
       role="radio"
       className={classes}

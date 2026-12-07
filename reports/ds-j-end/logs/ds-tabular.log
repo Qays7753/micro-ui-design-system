@@ -1,0 +1,4 @@
+PASS ds-tabular/numbers/chromium | 2 tabular elements, widths equal, tabular-nums applied
+PASS ds-tabular/numbers/webkit | 2 tabular elements, widths equal, tabular-nums applied
+total: 2 ok, 0 failed
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.

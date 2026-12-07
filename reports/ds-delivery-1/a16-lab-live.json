@@ -1,0 +1,28 @@
+{
+  "gate": "ds-lab-live",
+  "target": "/home/z/my-project/ds-work",
+  "exit": 0,
+  "checks": [
+    {
+      "id": "ds-lab-live/catalog/chromium",
+      "ok": true,
+      "detail": "682 presses, every one changed its element or the page, view toggle flips"
+    },
+    {
+      "id": "ds-lab-live/compose/chromium",
+      "ok": true,
+      "detail": "21 presses, every one changed its element or the page, view toggle flips"
+    },
+    {
+      "id": "ds-lab-live/catalog/webkit",
+      "ok": true,
+      "detail": "682 presses, every one changed its element or the page, view toggle flips"
+    },
+    {
+      "id": "ds-lab-live/compose/webkit",
+      "ok": true,
+      "detail": "21 presses, every one changed its element or the page, view toggle flips"
+    }
+  ],
+  "failed": 0
+}

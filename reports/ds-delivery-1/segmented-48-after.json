@@ -1,0 +1,619 @@
+{
+ "phase": "after",
+ "engines": {
+  "chromium": {
+   "roots": [
+    {
+     "track": {
+      "w": 328,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 158,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 2
+    },
+    {
+     "track": {
+      "w": 328,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 104,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 3
+    },
+    {
+     "track": {
+      "w": 328,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 158,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 2
+    },
+    {
+     "track": {
+      "w": 328,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 77,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 4
+    },
+    {
+     "track": {
+      "w": 328,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 158,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": -14,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": true,
+     "segmentCount": 2
+    },
+    {
+     "track": {
+      "w": 294,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 141,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 2
+    },
+    {
+     "track": {
+      "w": 294,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 92.7,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0.01,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 3
+    },
+    {
+     "track": {
+      "w": 328,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 158,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 2
+    },
+    {
+     "track": {
+      "w": 328,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 158,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 2
+    },
+    {
+     "track": {
+      "w": 240,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 114,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 2
+    },
+    {
+     "track": {
+      "w": 240,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 114,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 2
+    }
+   ],
+   "manage_operations": {
+    "track": 48,
+    "segmentBox": 40,
+    "labels": [
+     20,
+     20,
+     20
+    ]
+   },
+   "first_segment_region": {
+    "box": {
+     "w": 158,
+     "h": 40
+    },
+    "region": {
+     "w": 158,
+     "h": 48
+    }
+   }
+  },
+  "webkit": {
+   "roots": [
+    {
+     "track": {
+      "w": 328,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 158,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0.01,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 2
+    },
+    {
+     "track": {
+      "w": 328,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 104,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0.01,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0.01,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 3
+    },
+    {
+     "track": {
+      "w": 328,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 158,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0.01,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0.01,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 2
+    },
+    {
+     "track": {
+      "w": 328,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 77,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0.01,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0.01,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0.01,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 4
+    },
+    {
+     "track": {
+      "w": 328,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 158,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": -13.99,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": true,
+     "segmentCount": 2
+    },
+    {
+     "track": {
+      "w": 294,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 141,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0.01,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0.01,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 2
+    },
+    {
+     "track": {
+      "w": 294,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 92.7,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 3
+    },
+    {
+     "track": {
+      "w": 328,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 158,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0.01,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 2
+    },
+    {
+     "track": {
+      "w": 328,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 158,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0.01,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0.01,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 2
+    },
+    {
+     "track": {
+      "w": 240,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 114,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0.01,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0.01,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 2
+    },
+    {
+     "track": {
+      "w": 240,
+      "h": 48
+     },
+     "segmentBox": {
+      "w": 114,
+      "h": 40
+     },
+     "labelCenters": [
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      },
+      {
+       "dx": 0,
+       "dy": 0,
+       "lineCount": 1
+      }
+     ],
+     "hasIconSeg": false,
+     "segmentCount": 2
+    }
+   ],
+   "manage_operations": {
+    "track": 48,
+    "segmentBox": 40,
+    "labels": [
+     20,
+     20,
+     20
+    ]
+   },
+   "first_segment_region": {
+    "box": {
+     "w": 158,
+     "h": 40
+    },
+    "region": {
+     "w": 158,
+     "h": 48
+    }
+   }
+  }
+ }
+}

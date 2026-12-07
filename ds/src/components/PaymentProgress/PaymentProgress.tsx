@@ -65,6 +65,7 @@ export function PaymentProgress({
 
   return (
     <div
+      data-ds-check="payment-progress"
       ref={ref}
       id={id}
       style={style}

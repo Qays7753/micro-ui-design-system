@@ -33,3 +33,126 @@
 .mds-contact-bar-note {
   color: var(--mds-color-text-secondary);
 }
+
+/* ---- DELIVERY 3.1 §2.3.1 additions ---- */
+
+/* The number line (showNumber): touch-min tall — the copy IconButton
+   rides it and the whole row is the target's touch floor. */
+.mds-contact-bar-number {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap);
+  min-height: var(--mds-size-touch-min);
+}
+
+.mds-contact-bar--large .mds-contact-bar-number {
+  min-height: var(--mds-size-touch-driver);
+}
+
+.mds-contact-bar-number-text {
+  color: var(--mds-color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mds-contact-bar-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mds-size-touch-min);
+  height: var(--mds-size-touch-min);
+  /* The copy target HOLDS its 48 ground under flex-row pressure (the أ17/#25
+     idiom, DIAGNOSIS-PHONE #25: a long number beside it squeezed the button
+     to 44×48 — measured at the big merge #2 on both engines). No shrink,
+     and the floors keep the box at touch-min whatever the row does. */
+  flex: 0 0 auto;
+  min-inline-size: var(--mds-size-touch-min);
+  min-block-size: var(--mds-size-touch-min);
+  margin-inline-start: auto;
+  border: none;
+  background: none;
+  color: var(--mds-color-text-secondary);
+  cursor: pointer;
+}
+
+.mds-contact-bar--large .mds-contact-bar-copy {
+  width: var(--mds-size-touch-driver);
+  height: var(--mds-size-touch-driver);
+}
+
+/* Pressed (23.2): the filled circle — background swap only, no scale.
+   The sheet variant's dark canvas keeps its own contrast pair below. */
+.mds-contact-bar-copy:active,
+.mds-contact-bar-copy[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* Hover on fine pointers only, same color as the press (23.2). */
+@media (hover: hover) and (pointer: fine) {
+  .mds-contact-bar-copy:hover {
+    background-color: var(--mds-color-surface-pressed);
+  }
+}
+
+/* Disabled (23.2): the icon dims, background stays empty, cursor resets. */
+.mds-contact-bar-copy:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+  cursor: default;
+}
+
+/* The copied confirmation rides the number line (caption, secondary). */
+.mds-contact-bar-copied {
+  color: var(--mds-color-text-secondary);
+}
+
+/* channels="call": the single button is full width (secondary sm). */
+.mds-contact-bar--call-only .mds-contact-bar-row > * {
+  flex: 1 1 100%;
+}
+
+/* Stacking (ق6): at the narrow view a long label must not wrap mid-word —
+   the row becomes a column. The class rides the row itself. */
+.mds-contact-bar-row--stack {
+  flex-direction: column;
+}
+.mds-contact-bar-row--stack > * {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+/* The cannot-call sheet (canCall=false): the library's Sheet styling is
+   component-scoped; this inline dialog rides the bar's own surface
+   tokens (the app's Sheet remains the app's choice at the screen level;
+   ق4 demands the LINK opens a sheet, not tel:). */
+.mds-contact-bar-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-field-to-help);
+  margin-top: var(--mds-layout-label-to-field);
+  padding: var(--mds-layout-surface-padding-phone);
+  background-color: var(--mds-color-surface);
+  border-radius: var(--mds-radius-xl);
+  border: var(--mds-border-hairline) solid var(--mds-color-border-hairline);
+}
+
+.mds-contact-bar-sheet-number {
+  color: var(--mds-color-text-primary);
+  letter-spacing: var(--mds-font-digit-tracking);
+}
+
+.mds-contact-bar-sheet-hint {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-contact-bar-sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-chip-gap);
+}
+.mds-contact-bar-sheet-actions > * {
+  min-height: var(--mds-size-touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -9,13 +9,14 @@ screenshotting the key moments and recording what happens at each step.
 Usage:
   uv run python ds/sim/tools/touch_day.py <chromium|webkit> [font%] [--only ROLE]
 
-Screenshots: /tmp/day/<engine>-<font>-<role>-NN.png
+Screenshots: <tempdir>/day/<engine>-<font>-<role>-NN.png
 Observations: printed lines «[الدور · الشاشة] ما حدث».
 """
 import glob
 import json
 import os
 import sys
+import tempfile
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -24,7 +25,7 @@ from sim_server import SIM_URL, serve  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 VIEW = {"width": 390, "height": 844}
-SHOT_DIR = "/tmp/day"
+SHOT_DIR = os.path.join(tempfile.gettempdir(), "day")
 
 
 def apply_webkit_env():

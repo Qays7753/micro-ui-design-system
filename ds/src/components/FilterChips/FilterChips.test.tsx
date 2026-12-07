@@ -1,4 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { FilterChips } from './FilterChips';
@@ -121,5 +123,67 @@ describe('FilterChips (BRIEF 9.1, 23.16, 23.2)', () => {
       />,
     );
     expect(container.querySelector('[data-ds-check="filter-chips"]')).not.toBeNull();
+  });
+});
+
+describe('FilterChips touch region (DIAGNOSIS-PHONE #24 — أ17)', () => {
+  it('the chip box rides size.touch-min while the DRAWN pill stays size.chip on the ::after', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    // the box is the touch region (#24, the AskButton precedent)
+    expect(css).toContain('min-height: var(--mds-size-touch-min)');
+    expect(css).toContain('padding-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2)');
+    // the drawn 40 pill moves to the ::after — the visual never grows
+    expect(css).toContain('.mds-filter-chip::after');
+    // the closure round's repair: the inset is INSIDE the touch box (the
+    // negative sign had pushed the pill out to 56 — clipped to the row's
+    // full 48, so the pills rendered 48-high instead of the drawn 40)
+    expect(css).toContain('inset-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2)');
+    expect(css).toContain('border: var(--mds-border-hairline) solid var(--mds-color-surface-edge)');
+    // the chip's own box stays transparent AT REST — the fill lives on the
+    // drawn pill; the closure round's press rules paint the box ONLY while
+    // held (see the press-visibility describe below)
+    const restRule = css.match(/\.mds-filter-chip--selected \{[^}]*\}/s)?.[0] ?? '';
+    expect(restRule).not.toMatch(/background-color/);
+    // the row drops its own block padding so the 48 row stays 48
+    expect(css).toContain('padding-block: 0');
+  });
+});
+
+describe('FilterChips drawn-pill repairs (the closure round — measured after #24)', () => {
+  it('the box keeps its full radius — the focus ring follows the chip\'s full radius (23.2)', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    const chipRule = css.match(/\.mds-filter-chip \{[^}]*\}/s)?.[0] ?? '';
+    expect(chipRule).toContain('border-radius: var(--mds-radius-full)');
+  });
+
+  it('the selected label keeps its strong typography and anchor color on the box it inherits from', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    const boxRule = css.match(/\.mds-filter-chip--selected \{[^}]*\}/s)?.[0] ?? '';
+    expect(boxRule).toContain('font-weight: var(--mds-type-label-strong-weight)');
+    expect(boxRule).toContain('color: var(--mds-color-brand-anchor)');
+    // the typography never sat on the empty ::after — it painted nothing
+    const afterRule = css.match(/\.mds-filter-chip--selected::after \{[^}]*\}/s)?.[0] ?? '';
+    expect(afterRule).not.toMatch(/^\s*(font-weight|font-family|color)\s*:/m);
+  });
+});
+
+describe('FilterChips press visibility (the closure round — ds-states measured)', () => {
+  it('the chip\'s OWN box paints the press — never a silent element under 23.2', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    // the box-level press rules exist beside the ::after ones (the
+    // owner-ratified AskButton pattern: the 48 touch zone itself fills)
+    expect(css).toContain('.mds-filter-chip:active,\n.mds-filter-chip[data-pressed],\n.mds-filter-chip--pressed {');
+    expect(css).toContain('.mds-filter-chip--selected:active,\n.mds-filter-chip--selected[data-pressed],\n.mds-filter-chip--pressed.mds-filter-chip--selected {');
+    // the box paints the state's own pressed tokens
+    const boxRule = css.match(/\.mds-filter-chip:active,([^}]*)\}/s)?.[0] ?? '';
+    expect(boxRule).toContain('background-color: var(--mds-color-surface-pressed)');
+    const selRule = css.match(/\.mds-filter-chip--selected:active,([^}]*)\}/s)?.[0] ?? '';
+    expect(selRule).toContain('background-color: var(--mds-color-brand-selected-pressed)');
+  });
+
+  it('the rest-selected box rule stays fill-free — the fill lives on the drawn pill', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    const restRule = css.match(/\.mds-filter-chip--selected \{[^}]*\}/s)?.[0] ?? '';
+    expect(restRule).not.toMatch(/background-color/);
   });
 });

@@ -142,6 +142,20 @@ describe('Button (BRIEF 9.3, 23.2, 23.3)', () => {
     expect(container.querySelector('[data-ds-check="button-md"]')).not.toBeNull();
   });
 
+  it('أ15: the root carries the component default, the caller value replaces it (post-fix proof)', () => {
+    // The أ15 mark rides the ROOT as an attribute (literal BEFORE {...rest}):
+    // the default renders on the root element, and a caller-passed value
+    // replaces it — never the other way around, and never as a text child.
+    const plain = render(<Button>{LABEL}</Button>).container;
+    expect(plain.querySelector('[data-ds-check="button"]')).not.toBeNull();
+    expect(plain.textContent).not.toContain('data-ds-check');
+
+    const custom = render(<Button data-ds-check="button-md">{LABEL}</Button>).container;
+    expect(custom.querySelector('[data-ds-check="button-md"]')).not.toBeNull();
+    expect(custom.querySelector('[data-ds-check="button"]')).toBeNull();
+    expect(custom.textContent).not.toContain('data-ds-check');
+  });
+
   it('exposes its state list for the lab and the gates (BRIEF 9.0)', () => {
     expect(ButtonStates).toContain('loading');
     expect(ButtonStates).toContain('pressed');
@@ -390,5 +404,18 @@ describe('Button saveState determinism (the third agent\'s timing request — DI
     act(() => vi.advanceTimersByTime(1000));
     expect(container.querySelector('.mds-button-spinner')).toBeNull();
     expect(container.querySelector('.mds-button-check')).not.toBeNull();
+  });
+});
+
+describe('Button sm touch region (DIAGNOSIS-PHONE #23 — أ17)', () => {
+  it('the drawn pill stays 44 while the hit region rides the pseudo to touch-min', () => {
+    const css = readFileSync(join(__dirname, 'Button.css'), 'utf8');
+    expect(css).toContain('min-height: var(--mds-size-button-compact)');
+    expect(css).toContain('.mds-button--sm:not(.mds-button--large)::before');
+    expect(css).toContain('inset-block: calc((var(--mds-size-button-compact) - var(--mds-size-touch-min)) / 2)');
+    // the extension is out-of-flow only: no background/border — the
+    // drawn pill never grows
+    const rule = css.slice(css.indexOf('.mds-button--sm:not(.mds-button--large)::before'));
+    expect(rule.slice(0, 400)).not.toMatch(/background-color[^;]*;/);
   });
 });

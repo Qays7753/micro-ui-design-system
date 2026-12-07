@@ -54,4 +54,3 @@ export function useLandedTimer(active: boolean, kind: LandedKind, onEnd: () => v
     return () => window.clearTimeout(t);
   }, [active, kind, reduced]);
 }
-

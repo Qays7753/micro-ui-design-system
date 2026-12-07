@@ -1,0 +1,11 @@
+$ npm run lint
+[exit 0 after 1.0s]
+
+--- stdout ---
+
+> @micro/ui@0.3.0 lint
+> eslint components shared
+
+
+--- stderr ---
+(empty)

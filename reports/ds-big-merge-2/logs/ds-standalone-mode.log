@@ -1,0 +1,10 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-standalone-mode.py
+[exit 0 after 3.4s]
+
+--- stdout ---
+PASS ds-standalone-mode/file://-alone/chromium | opened file:// with 0 subresource requests, no absolute paths
+PASS ds-standalone-mode/file://-alone/webkit | opened file:// with 0 subresource requests, no absolute paths
+total: 2 ok, 0 failed
+
+--- stderr ---
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.

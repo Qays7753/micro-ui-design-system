@@ -1,0 +1,8 @@
+$ node tools/build-package.mjs
+[exit 0 after 0.4s]
+
+--- stdout ---
+package build: OK (dist/ 464 files: esm 33, iife 25, css 21+)
+
+--- stderr ---
+(empty)

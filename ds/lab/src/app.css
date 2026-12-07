@@ -889,3 +889,204 @@ button.lab-pending:disabled {
     flex-basis: auto;
   }
 }
+
+/* ---- SidePanel / لوحة الحساب (ACCOUNT-PANEL-1.0، أ16) — the live
+       account screen, the composed header, and the static specimen
+       stage. Lab-only presentation values (the stage discipline); the
+       component's own values stay in its CSS. ---- */
+
+/* The live mini main screen the panel opens over: the bar, the content
+   the panel inerts, and the state tools the section drives the demo
+   with. */
+.lab-account-screen {
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-xl);
+  background-color: var(--mds-color-canvas);
+  overflow: hidden;
+}
+
+.lab-account-behind {
+  padding: var(--mds-space-12);
+}
+
+.lab-account-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+  padding: var(--mds-space-8) var(--mds-space-12) var(--mds-space-12);
+}
+
+/* The composed account header (ب4): the first row (the lg mark button
+   with the camera badge at its bottom-END corner + the close IconButton
+   at the end), then the name (title-card), then the project line, then
+   the role. */
+.lab-account-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+}
+
+.lab-account-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+}
+
+/* The whole mark is the «غيّر الصورة» button (64 > 48 touch). */
+.lab-account-mark {
+  position: relative;
+  display: inline-flex;
+  border: none;
+  padding: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.lab-account-mark--static {
+  cursor: default;
+}
+
+/* The camera badge (ب4-2): the entity-badge circle, surface floor,
+   hairline surface-edge border, Camera Bold 14 inside, at the mark's
+   bottom-END corner, overlapping by entity-badge-overlap (the START
+   corner stays reserved for the verification badge). */
+.lab-account-camera {
+  position: absolute;
+  bottom: calc(-1 * var(--mds-size-entity-badge-overlap));
+  inset-inline-end: calc(-1 * var(--mds-size-entity-badge-overlap));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* ج7: the badge IS size.entity-badge border included (the hairline
+     grew it to 20 before — measured). */
+  box-sizing: border-box;
+  inline-size: var(--mds-size-entity-badge);
+  block-size: var(--mds-size-entity-badge);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  color: var(--mds-color-text-primary);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.lab-account-close-static {
+  display: inline-flex;
+}
+
+.lab-account-name {
+  /* ج7 (MAIN-SCREENS-1.1 §5.4.3): the panel's name rides the
+     title-card quartet (18/26/600) — the h2's browser default was
+     24/700 before (caught by measurement: the a16 composition named
+     the class but the shared quartet has no title-card utility). */
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
+  margin: var(--mds-space-12) 0 0;
+  color: var(--mds-color-text-primary);
+}
+
+.lab-account-line {
+  color: var(--mds-color-text-primary);
+}
+
+.lab-account-role {
+  color: var(--mds-color-text-secondary);
+}
+
+.lab-account-notif-on {
+  color: var(--mds-color-text-secondary);
+}
+
+/* The version line (ب5د): space-16 then the tertiary caption. */
+.lab-account-version {
+  margin: var(--mds-space-16) 0 0;
+  color: var(--mds-color-text-tertiary);
+}
+
+/* The static specimen stage (the SAME stage discipline as the sheets —
+   the panel re-hosts inline without taking the page hostage; the
+   component carries `presentation` for it): stage width =
+   side-panel-max-width + side-panel-gap so the panel sits AT the cap and
+   the strip beside it measures the gap itself — the width formula's own
+   geometry. */
+.lab-side-panel-stage {
+  position: relative;
+  width: calc(var(--mds-size-side-panel-max-width) + var(--mds-size-side-panel-gap));
+  max-width: 100%;
+  margin-inline: auto;
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-xl);
+  background-color: var(--mds-color-canvas);
+  overflow: hidden;
+}
+
+.lab-side-panel-stage .mds-side-panel {
+  position: static;
+  width: 100%;
+}
+
+.lab-side-panel-stage .mds-side-panel-scrim {
+  display: none;
+}
+
+.lab-side-panel-stage .mds-side-panel-panel {
+  position: relative;
+  inset: auto;
+  width: var(--mds-size-side-panel-max-width);
+  max-width: none;
+  block-size: 480px;
+  max-block-size: 480px;
+  transform: none;
+  transition: none;
+}
+
+/* The scrim strip beside the specimen: the leftover of the width
+   formula (the stage minus the capped panel) painted the scrim color —
+   the visible strip a real open panel keeps for the closing press. */
+.lab-side-panel-strip {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: var(--mds-size-side-panel-gap);
+  background-color: var(--mds-color-scrim);
+}
+
+/* أ9 (2.1.1 item 6): the lab's two-column driver garden at 360/320
+   (tile-gap 12). */
+.lab-driver-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-layout-tile-gap, 12px);
+  width: 100%;
+}
+
+/* ج4 (MAIN-SCREENS-1.1 §1.2.2): the main bar's bell — the unread dot on
+   the TILE's top-START corner (the secondary tile is inset 4 in the 48
+   touch; the dot rides the corner, protruding by its 2px ring — the
+   mark's own dot pattern from ج3). */
+.lab-bell-dot {
+  position: absolute;
+  top: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2 - var(--mds-size-dot-unread-ring));
+  inset-inline-start: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2 - var(--mds-size-dot-unread-ring));
+  width: var(--mds-size-dot-unread);
+  height: var(--mds-size-dot-unread);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-role-dot-unread);
+  box-shadow: 0 0 0 var(--mds-size-dot-unread-ring) var(--mds-color-surface);
+  pointer-events: none;
+}
+
+/* ج6 (MAIN-SCREENS-1.1 §4.1): the ORDERS strip's stack — the switcher
+   row with its trailing tile, then the square grid (or the list). */
+.lab-month-orders {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-16);
+  width: 100%;
+}

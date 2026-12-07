@@ -7,7 +7,9 @@
 
 Usage: uv run python whatsnew_touch.py chromium|webkit
 """
+import os
 import sys
+import tempfile
 import time
 
 from playwright.sync_api import sync_playwright
@@ -126,10 +128,11 @@ def visual(page, engine, outdir):
 
 def main():
     engine = sys.argv[1]
-    outdir = sys.argv[2] if len(sys.argv) > 2 else "/tmp/whatsnew"
+    outdir = sys.argv[2] if len(sys.argv) > 2 else os.path.join(tempfile.gettempdir(), "whatsnew")
     import pathlib
     pathlib.Path(outdir).mkdir(parents=True, exist_ok=True)
-    sim_server.serve("/home/z/my-project/micro-ui-design-system/ds/sim/dist", 5077)
+    sim_dist = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dist")
+    sim_server.serve(sim_dist, 5077)
     if engine == "webkit":
         sys.path.insert(0, ".")
         from touch_audit import apply_webkit_env

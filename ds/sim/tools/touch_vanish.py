@@ -21,7 +21,7 @@ button's edge, and opening a layer from INSIDE another layer.
 
 For every button it logs: role, screen, the button, expected, what actually
 happened (from pixels+DOM), and سليم/معطوب. Screenshots live under
-/tmp/vanish/<engine>/ — the suspects get examined by EYE before any «سليم».
+<tempdir>/vanish/<engine>/ — the suspects get examined by EYE before any «سليم».
 
 Usage: uv run python ds/sim/tools/touch_vanish.py <chromium|webkit> [--only ROLE]
 """
@@ -29,6 +29,7 @@ import glob
 import json
 import os
 import sys
+import tempfile
 import time
 
 from PIL import Image, ImageChops
@@ -133,7 +134,7 @@ class Vanish:
         self.page = page
         self.engine = engine
         self.role = role
-        self.dir = f"/tmp/vanish/{engine}"
+        self.dir = os.path.join(tempfile.gettempdir(), "vanish", engine)
         os.makedirs(self.dir, exist_ok=True)
         self.rows = []
         self.n = 0
@@ -544,13 +545,13 @@ def main():
                     print(f"\n=== buyer/{engine}: {len(vb.rows) - len(badb)}/{len(vb.rows)} سليم ===")
                     for r in badb:
                         print(f"  معطوب: {r['screen']} · {r['button']} — {r['happened']}")
-                    with open(f"/tmp/vanish/{engine}-buyer.json", "w") as f:
+                    with open(os.path.join(tempfile.gettempdir(), "vanish", f"{engine}-buyer.json"), "w") as f:
                         json.dump(vb.rows, f, ensure_ascii=False, indent=1)
                 bad = [r for r in v.rows if r["verdict"].startswith("معطوب")]
                 print(f"\n=== {role}/{engine}: {len(v.rows) - len(bad)}/{len(v.rows)} سليم ===")
                 for r in bad:
                     print(f"  معطوب: {r['screen']} · {r['button']} — {r['happened']}")
-                with open(f"/tmp/vanish/{engine}-{role}.json", "w") as f:
+                with open(os.path.join(tempfile.gettempdir(), "vanish", f"{engine}-{role}.json"), "w") as f:
                     json.dump(v.rows, f, ensure_ascii=False, indent=1)
             ctx.close()
 

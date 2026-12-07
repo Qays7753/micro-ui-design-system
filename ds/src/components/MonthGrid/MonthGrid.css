@@ -205,3 +205,70 @@
     animation: none;
   }
 }
+
+/* ============================================================
+ * MAIN-SCREENS-1.1 §4.2 (ج6) — cellShape="square": the ORDERS
+ * strip's squares. The strip, the day-names row, the cell (width =
+ * the strip ÷ 7, height size.touch-min 48, the documented 320
+ * exception: the cell 45.7 and the square 41.7) all stay as they
+ * are; the VISIBLE square is its own anatomy: centered in the cell,
+ * side size.day-square (44) or the cell's width − 4 when narrower,
+ * radius.md, surface-well, the number body at its TOP, then 4, then
+ * ONE presence dot (never a count) — attention days in
+ * role.dot-attention, plain days in text-secondary; today rides the
+ * today-ring around the square and body-strong; selected fills
+ * brand-anchor with the number and the dot on-anchor. Font 200%:
+ * the square grows with the number, the dot stays. The default
+ * circle keeps everything above exactly as it is.
+ * ========================================================== */
+.mds-month-grid--square .mds-month-square {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--mds-space-4);
+  /* §4.2: the SIDE is size.day-square, or the cell − 4 when narrower (320:
+     45.7 − 4 = 41.7 — the documented under-48 exception) — a SQUARE on both
+     axes (aspect-ratio rides the inline size), the number at its very top
+     (the body line 26 + the 4 gap + the 6 dot + the ring pair ≤ 41.7 at
+     rest, so the aspect holds the side; at 200% the number's growth wins
+     and the side grows — «المربع يطول مع الرقم»). */
+  inline-size: min(var(--mds-size-day-square), calc(100% - var(--mds-space-4)));
+  aspect-ratio: 1;
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface-well);
+  border: var(--mds-border-hairline) solid transparent;
+}
+
+/* Today (§4.2): the today-ring around the square; body-strong. */
+.mds-month-grid--square .mds-month-cell-button--today .mds-month-square,
+.mds-month-grid--square .mds-month-cell-static--today .mds-month-square {
+  border-color: var(--mds-role-today-ring);
+  border-width: var(--mds-border-signal-line);
+}
+
+.mds-month-grid--square .mds-month-cell-button--today .mds-month-mark-number {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+}
+
+/* Selected (§4.2): the square fills brand-anchor, the number and
+   the dot go on-anchor. */
+.mds-month-grid--square .mds-month-cell-button--selected .mds-month-square {
+  background-color: var(--mds-color-brand-anchor);
+  border-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-month-grid--square .mds-month-cell-button--selected .mds-month-dot {
+  background-color: var(--mds-color-on-anchor);
+}
+
+/* The square's number sits at its top with the dot 4 under (the
+   flex column + the gap carry it); the attention dot's own color. */
+.mds-month-grid--square .mds-month-dots--attention .mds-month-dot {
+  background-color: var(--mds-role-dot-attention);
+}

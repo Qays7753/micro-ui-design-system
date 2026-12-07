@@ -38,7 +38,7 @@
    on the top needs-you/now section of a hub screen. The background rides
    role.surface-focus (brand-selected-bg — a middle step between white and
    brand-anchor); the hairline border rides color.surface-focus-edge
-   (#B5CFD4) because brand-selected-bg is 1.02:1 against canvas — without
+   because brand-selected-bg is 1.02:1 against canvas — without
    the edge the surface reads as nothing. Allowed: «مشروعي الآن»، «المالية»،
    «الطلبات»، «التوصيل» tops. Forbidden: data lists, history, creation
    sheets, tiles, the empty surface. Inside it the secondary Button rides

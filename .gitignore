@@ -6,3 +6,22 @@ ds/micro-ds-*.tgz
 .venv/
 __pycache__/
 core
+.git-creds
+
+# الفرع (تنظيف ما قبل الدمج 2026-12-06): دليل جلسة العمل المحلي —
+# لقطات الفحص والمراجعة، مكتبات webkit المنزّلة، سجلات البوابات،
+# وكل ما يُنتج أثناء الجلسة ولا علاقة له بحزمة المكتبة.
+fix-shots/
+fix-sheets/
+review-shots/
+review-sheets/
+review-scripts/
+webkit-libs/
+webkit-debs/
+gate-runs/
+download/
+scripts/
+skills/
+.env
+bun.lock
+*.deb

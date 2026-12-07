@@ -1,0 +1,10 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-small-screen.py
+[exit 0 after 5.3s]
+
+--- stdout ---
+PASS ds-small-screen/fit/chromium | 360×780: no horizontal scroll, 717 interactive elements >= 48px
+PASS ds-small-screen/fit/webkit | 360×780: no horizontal scroll, 717 interactive elements >= 48px
+total: 2 ok, 0 failed
+
+--- stderr ---
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.

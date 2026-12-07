@@ -1,0 +1,4 @@
+PASS ds-lab-open/chromium | both views opened clean, every section painted
+PASS ds-lab-open/webkit | both views opened clean, every section painted
+total: 2 ok, 0 failed
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.

@@ -280,14 +280,19 @@
   --mds-size-button-min-width: 96px;
   --mds-size-icon-button: 48px;
   --mds-size-overlay-button: 32px;
+  --mds-size-quick-action: 80px;
+  --mds-size-quick-action-min: 4.5em;
   --mds-size-field: 56px;
   --mds-size-amount-field: 72px;
   --mds-size-search: 52px;
   --mds-size-chip: 40px;
   --mds-size-chip-max-width: 200px;
+  --mds-size-choice-cell: 72px;
+  --mds-size-choice-grid-2col-max: 279px;
   --mds-size-segmented: 48px;
   --mds-size-segment-min-width: 72px;
   --mds-size-context-bar: 56px;
+  --mds-size-bar-button: 40px;
   --mds-size-tab-bar: 64px;
   --mds-size-row-with-mark: 72px;
   --mds-size-row-plain: 56px;
@@ -318,6 +323,8 @@
   --mds-size-handle-offset: 8px;
   /* size.sheet-height = ["50%","92%"] — not emitted as CSS vars (non-numeric array; see tokens.ts). */
   --mds-size-sheet-tablet-width: 560px;
+  --mds-size-side-panel-max-width: 360px;
+  --mds-size-side-panel-gap: 56px;
   --mds-size-toast-tablet-max-width: 480px;
   --mds-size-chart-height: 160px;
   --mds-size-chart-label-height: 20px;
@@ -348,6 +355,7 @@
   --mds-size-surface-min-width: 320px;
   --mds-size-profile-photo-max: 320px;
   --mds-size-driver-photo-tile: 160px;
+  --mds-size-photo-tile: 96px;
   --mds-size-row-min-width: 288px;
   --mds-size-row-trailing-max-ratio: 0.5px;
   --mds-size-tile-min-width: 158px;
@@ -357,8 +365,6 @@
   --mds-size-tab-item-max-width: 120px;
   --mds-size-entity-badge: 18px;
   --mds-size-entity-badge-overlap: 4px;
-  --mds-size-choice-cell: 72px;
-  --mds-size-choice-grid-2col-max: 279px;
   --mds-size-line-item-stepper: 160px;
   --mds-size-review-card-1col-max: 239px;
   --mds-size-rating-star: 32px;
@@ -378,6 +384,7 @@
   --mds-size-progress: 8px;
   --mds-size-timeline-block-min: 32px;
   --mds-size-day-mark: 36px;
+  --mds-size-day-square: 44px;
   --mds-size-dot-event: 6px;
   --mds-size-textarea-max-lines: 6px;
   --mds-size-ask-input-max-lines: 4px;
@@ -388,6 +395,10 @@
   --mds-size-swipe-action: 96px;
   --mds-size-statement-row: 40px;
   --mds-size-google-button-max: 400px;
+  --mds-size-reputation-line: 20px;
+  --mds-size-skeleton-badge: 24px;
+  --mds-size-dot-attention-inset: 6px;
+  --mds-size-route-column: 20px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-press-in-ms: 80ms;

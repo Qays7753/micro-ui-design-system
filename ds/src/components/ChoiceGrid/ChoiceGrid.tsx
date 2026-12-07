@@ -41,6 +41,7 @@ function Cell({
   const { pressProps } = usePress({ disabled });
   return (
     <button
+      data-ds-check="choice-grid"
       type="button"
       role="radio"
       aria-checked={selected}

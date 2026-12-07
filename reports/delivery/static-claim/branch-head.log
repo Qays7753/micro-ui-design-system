@@ -1,0 +1,101 @@
+=== ds-props
+PASS ds-props/banned-aliases | no aliases among ['backgroundColor', 'color', 'height', 'kind', 'onClick', 'onLongTap', 'onTap', 'onTouchTap', 'padding', 'pressDelay', 'textColor', 'type', 'width']
+FAIL ds-props/unified | 38 props outside the 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/ContactBar/ContactBar.types.ts:34 prop 'showNumber' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/ContactBar/ContactBar.types.ts:38 prop 'message' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/ContactBar/ContactBar.types.ts:41 prop 'whatsAppLabel' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/ContactBar/ContactBar.types.ts:44 prop 'channels' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/ContactBar/ContactBar.types.ts:47 prop 'canCall' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/DriverCard/DriverCard.types.ts:25 prop 'name' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/DriverCard/DriverCard.types.ts:28 prop 'photo' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/DriverCard/DriverCard.types.ts:31 prop 'initial' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/DriverCard/DriverCard.types.ts:33 prop 'rating' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/DriverCard/DriverCard.types.ts:35 prop 'meta' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/DriverCard/DriverCard.types.ts:37 prop 'routeHint' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/DriverCard/DriverCard.types.ts:40 prop 'favorite' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/DriverCard/DriverCard.types.ts:42 prop 'onFavorite' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/DriverCard/DriverCard.types.ts:44 prop 'isSelf' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/NextActionCard/NextActionCard.types.ts:30 prop 'approve' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/NextActionCard/NextActionCard.types.ts:33 prop 'ownSentence' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/NextActionCard/NextActionCard.types.ts:42 prop 'explanation' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/NextActionCard/NextActionCard.types.ts:47 prop 'primary' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/NextActionCard/NextActionCard.types.ts:49 prop 'secondary' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/NextActionCard/NextActionCard.types.ts:51 prop 'deadline' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/NextActionCard/NextActionCard.types.ts:53 prop 'saving' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/OrderRow/OrderRow.types.ts:58 prop 'route' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/OrderRow/OrderRow.types.ts:61 prop 'attention' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/RatingStars/RatingStars.types.ts:14 prop 'w1' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/RatingStars/RatingStars.types.ts:16 prop 'w2' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/RatingStars/RatingStars.types.ts:17 prop 'w3' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/RatingStars/RatingStars.types.ts:18 prop 'w4' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/RatingStars/RatingStars.types.ts:19 prop 'w5' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/RatingStars/RatingStars.types.ts:29 prop 'labels' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/RouteLine/RouteLine.types.ts:16 prop 'address' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/RouteLine/RouteLine.types.ts:18 prop 'contactLabel' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/RouteLine/RouteLine.types.ts:20 prop 'onCall' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/RouteLine/RouteLine.types.ts:22 prop 'contact' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/RouteLine/RouteLine.types.ts:26 prop 'name' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/RouteLine/RouteLine.types.ts:28 prop 'mapQuery' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/RouteLine/RouteLine.types.ts:31 prop 'mapLocation' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/RouteLine/RouteLine.types.ts:44 prop 'progress' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/RouteLine/RouteLine.types.ts:50 prop 'fullDayLabel' is outside the unified 23.18 vocabulary
+total: 1 ok, 39 failed
+=== ds-copy
+FAIL ds-copy/hardcoded-arabic | 735 files scanned, 6 hardcoded Arabic strings
+FAIL ds-copy/hardcoded | ds/src/components/RatingStars/RatingStars.tsx:26 Arabic string «سيئ جداً» — copy belongs in ds/src/i18n/ar.ts
+FAIL ds-copy/hardcoded | ds/src/components/RatingStars/RatingStars.tsx:27 Arabic string «سيئ» — copy belongs in ds/src/i18n/ar.ts
+FAIL ds-copy/hardcoded | ds/src/components/RatingStars/RatingStars.tsx:28 Arabic string «جيد» — copy belongs in ds/src/i18n/ar.ts
+FAIL ds-copy/hardcoded | ds/src/components/RatingStars/RatingStars.tsx:29 Arabic string «جيد جداً» — copy belongs in ds/src/i18n/ar.ts
+FAIL ds-copy/hardcoded | ds/src/components/RatingStars/RatingStars.tsx:30 Arabic string «ممتاز» — copy belongs in ds/src/i18n/ar.ts
+FAIL ds-copy/hardcoded | ds/src/components/RouteLine/RouteLine.tsx:133 Arabic string «،» — copy belongs in ds/src/i18n/ar.ts
+PASS ds-copy/bypasses-override | 518 component/lib files, zero direct `ar` imports — every text flows through the 3ج.1 mechanism
+FAIL ds-copy/dictionary | 1407 entries checked, 2 violations
+FAIL ds-copy/entry | ar-domains.ts:120 'contact.cannotCallHere': kind 'help' allows 8 words, entry has 11: «لا يمكن الاتصال من هذا الجهاز. انسخ الرقم واتصل من هاتفك.»
+FAIL ds-copy/entry | ar-domains.ts:178 'nextAction.a10Title': kind 'title' allows 3 words, entry has 4: «بطاقة الخطوة التالية (أ10)»
+total: 1 ok, 10 failed
+=== ds-raw-values
+FAIL ds-raw-values/no-raw-values | 658 files scanned, 8 raw values
+FAIL ds-raw-values/violation | ds/src/components/ContactBar/ContactBar.css:108 raw px value '1px' — …r(--mds-radius-xl);   border: 1px solid var(--mds-col…
+FAIL ds-raw-values/violation | ds/src/components/DriverCard/DriverCard.css:105 raw px value '20px' — …adge-icon-gap);   min-height: 20px; }  .mds-driver-car…
+FAIL ds-raw-values/violation | ds/src/components/NextActionCard/NextActionCard.css:54 raw px value '24px' — …ion-skeleton-badge {   width: 24px;   height: 24px;…
+FAIL ds-raw-values/violation | ds/src/components/NextActionCard/NextActionCard.css:55 raw px value '24px' — …ge {   width: 24px;   height: 24px;   border-radius: v…
+FAIL ds-raw-values/violation | ds/src/components/NextActionCard/NextActionCard.css:56 raw px value '12px' — …dius: var(--mds-radius-inset, 12px);   background-colo…
+FAIL ds-raw-values/violation | ds/src/components/NextActionCard/NextActionCard.css:61 raw px value '20px' — …-mds-size-skeleton-line-body, 20px);   border-radius:…
+FAIL ds-raw-values/violation | ds/src/components/OrderRow/OrderRow.css:137 raw px value '6px' — …t: 50%;   inset-inline-start: 6px;     transform: tra…
+FAIL ds-raw-values/violation | ds/src/components/RouteLine/RouteLine.css:23 raw px value '20px' — …items: center;   inline-size: 20px;     padding-block:…
+total: 0 ok, 9 failed
+=== ds-imports
+PASS ds-imports/legacy | zero imports from components/ shared/ previews/
+PASS ds-imports/self-contained | every relative import stays inside ds/
+PASS ds-imports/react-dom | no react-dom in component files
+FAIL ds-imports/deep | 1 deep imports (icons/fonts/other components)
+FAIL ds-imports/deep-import | ds/src/components/RouteLine/RouteLine.types.ts:8 deep import into component ContactBar — use its folder index
+total: 3 ok, 2 failed
+=== ds-motion
+FAIL ds-motion/tokens/chromium | 632 animated elements, 19 token durations, 4 violations
+FAIL ds-motion/violation/chromium | <span .mds-next-action-skeleton-badge> still animates under prefers-reduced-motion (state running, 1.4s)
+FAIL ds-motion/violation/chromium | <span .mds-next-action-skeleton-line> still animates under prefers-reduced-motion (state running, 1.4s)
+FAIL ds-motion/violation/chromium | <span .mds-next-action-skeleton-line mds-next-a> still animates under prefers-reduced-motion (state running, 1.4s)
+FAIL ds-motion/violation/chromium | <span .mds-next-action-skeleton-button> still animates under prefers-reduced-motion (state running, 1.4s)
+FAIL ds-motion/tokens/webkit | 632 animated elements, 19 token durations, 4 violations
+FAIL ds-motion/violation/webkit | <span .mds-next-action-skeleton-badge> still animates under prefers-reduced-motion (state running, 1.4s)
+FAIL ds-motion/violation/webkit | <span .mds-next-action-skeleton-line> still animates under prefers-reduced-motion (state running, 1.4s)
+FAIL ds-motion/violation/webkit | <span .mds-next-action-skeleton-line mds-next-a> still animates under prefers-reduced-motion (state running, 1.4s)
+FAIL ds-motion/violation/webkit | <span .mds-next-action-skeleton-button> still animates under prefers-reduced-motion (state running, 1.4s)
+total: 0 ok, 10 failed
+=== ds-money
+/home/z/my-project/mb7/tools/ds-gates/ds-money.py:46: SyntaxWarning: invalid escape sequence '\s'
+  const unitToken = /(^|[\s(«>])د(?=$|[\s»)،.…؟!<])/;
+FAIL ds-money/page/chromium | 5 violations
+FAIL ds-money/violation/chromium | [rule1] amount text outside Money: span.mds-next-action-suggestion-sentence.mds-type-body-strong «الحالي 4 د، والمقترح 5 د.»
+FAIL ds-money/violation/chromium | [rule1] amount text outside Money: bdi «4 د»
+FAIL ds-money/violation/chromium | [rule1] amount text outside Money: bdi «5 د»
+FAIL ds-money/violation/chromium | [rule1] amount text outside Money: h3.mds-next-action-sentence.mds-type-title-section «اقترحت 5 د بدل 4 د.»
+FAIL ds-money/violation/chromium | [rule1] amount text outside Money: span.mds-next-action-suggestion-sentence.mds-type-body-strong «اقترحت 5 د بدل 4 د.»
+FAIL ds-money/page/webkit | 5 violations
+FAIL ds-money/violation/webkit | [rule1] amount text outside Money: span.mds-next-action-suggestion-sentence.mds-type-body-strong «الحالي 4 د، والمقترح 5 د.»
+FAIL ds-money/violation/webkit | [rule1] amount text outside Money: bdi «4 د»
+FAIL ds-money/violation/webkit | [rule1] amount text outside Money: bdi «5 د»
+FAIL ds-money/violation/webkit | [rule1] amount text outside Money: h3.mds-next-action-sentence.mds-type-title-section «اقترحت 5 د بدل 4 د.»
+FAIL ds-money/violation/webkit | [rule1] amount text outside Money: span.mds-next-action-suggestion-sentence.mds-type-body-strong «اقترحت 5 د بدل 4 د.»
+total: 0 ok, 12 failed

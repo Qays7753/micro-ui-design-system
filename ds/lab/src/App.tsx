@@ -17,12 +17,13 @@
  * - Only component/state names are shown (K32); all words come from the
  *   package dictionary, lab data comes from ./data (BRIEF 25).
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell } from '@micro/ds';
-import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem } from '@micro/ds';
+import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { formatDateParts, weekStartOf, fromEpochDays, epochDays, startOfToday, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList } from '@micro/ds';
+import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle } from '@micro/ds';
+import { pluralAr, pluralNouns } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
 /* أ4 — inline data-URI SVG portraits for the EntityMark src and the driver
    photo specimens (offline-loadable on both engines; see the driverPhotos
@@ -109,6 +110,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'tab-bar', name: t('title.tabBar') },
   { id: 'context-bar', name: t('title.contextBar') },
   { id: 'project-switcher', name: t('title.projectSwitcher') },
+  { id: 'side-panel', name: t('title.sidePanel') },
   { id: 'notifications-button', name: t('title.notificationsButton') },
   { id: 'ask-button', name: t('title.askButton') },
   { id: 'confirm-sheet', name: t('title.confirmSheet') },
@@ -658,6 +660,255 @@ export function App() {
     () => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('tools') === '1',
   );
   const [toolsOpen, setToolsOpen] = useState(false);
+
+  /* أ16 (ACCOUNT-PANEL-1.0): لوحة الحساب الجانبية — the LIVE account
+     panel. One entry (the switcher, subject/target per state) opens the
+     real fixed SidePanel carrying the full composition (ب4–ب7): the
+     header (the lg mark as a «غيّر الصورة» button + the camera badge,
+     the name/project/role lines, the close IconButton), «مشاريعي
+     وأدواري» with ✓ on the current, the quick pair (the real Toggle
+     riding the page's own hidden state + the notifications row), the
+     settings trio with the five new icons, the bottom pair, and the
+     version line. Android back is the documented app pattern, live: the
+     open pushes a history entry and popstate closes the panel — the
+     fifth close way, proven by the section's own «رجوع أندرويد» button. */
+  /* ج7 (MAIN-SCREENS-1.1 §5.3, the السائق column): the live account
+     screen under the driver density — the panel's every motion duration
+     rides ×0.75 (the mds-side-panel--driver modifier), both ways by the
+     toggle. */
+  const [accountDriverDensity, setAccountDriverDensity] = useState(false);
+  /* ج6 (MAIN-SCREENS-1.1 §4.1/§4.2): the ORDERS strip's own states — the
+     month-mode period, the selected day, and the calendar/list view the
+     trailing tile flips (a real state change both ways). */
+  const [ordersView, setOrdersView] = useState<'calendar' | 'list'>('calendar');
+  /* §4.1–4.2's own data, computed from the REAL clock (the same discipline
+     as the section's other gardens: at rest the period IS the current
+     month, so the compact jump never rides the row and the sm Button's
+     44 stays inside its 48 row): today carries the attention dot AND the
+     selection (§4.2's own combined state — the ring stays on the filled
+     square), today + 3 and today + 6 the plain presence. */
+  const ordersToday = startOfToday();
+  const ordersDate = (offset: number) => formatDateParts(fromEpochDays(epochDays(ordersToday) + offset));
+  const [ordersDay, setOrdersDay] = useState(ordersDate(0));
+  const [ordersPeriod, setOrdersPeriod] = useState<PeriodValue>({ size: 'month', start: thisMonth });
+  /* ج5 (MAIN-SCREENS-1.1 §2.2/§2.3): the status hero garden's own states —
+     the driver's reception words (D-13: «تستقبل الطلبات» ⇄ «أوقفت
+     الاستقبال», flipped by the line's own link — a real state change) and
+     the loading skeleton (on at rest so the garden carries it; the toggle
+     flips it back). */
+  const [heroReceiving, setHeroReceiving] = useState(true);
+  const [heroLoading, setHeroLoading] = useState(true);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [accountRole, setAccountRole] = useState<'owner' | 'driver' | 'reviewer'>('owner');
+  const [accountPhoto, setAccountPhoto] = useState(true);
+  const [accountProject, setAccountProject] = useState(0);
+  /* ج4 (MAIN-SCREENS-1.1 §1.2): the main bar garden's own axes — the
+     bell's unread dot (on at rest so the garden carries it) and the
+     scrolled hairline signal (the host caption prop — 23.16). */
+  const [bellUnread, setBellUnread] = useState(true);
+  const [barCaption, setBarCaption] = useState(false);
+  /* ج3 (MAIN-SCREENS-1.1 §1.2): the other-interface dot on the account box —
+     on at rest so the garden carries it by default (the dot is a state the
+     lab proves in both directions: the toggle flips it). */
+  const [accountUnread, setAccountUnread] = useState(true);
+  /* The project-switcher section's own bar garden dot (its own toggle). */
+  const [barUnread, setBarUnread] = useState(true);
+  const accountRef = useRef<SidePanelHandle | null>(null);
+  useEffect(() => {
+    if (!accountOpen) return;
+    history.pushState({ mdsSidePanel: true }, '');
+    const onPop = () => setAccountOpen(false);
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [accountOpen]);
+  const accountSubject = accountRole === 'owner' ? 'project' : 'person';
+  const accountName =
+    accountRole === 'owner' ? projects[accountProject] : accountRole === 'driver' ? drivers[0] : parties[0];
+  const accountCaption =
+    accountRole === 'owner' ? t('role.owner') : accountRole === 'driver' ? t('role.driver') : t('role.reviewer');
+  const accountPhotoSrc = accountRole === 'driver' ? DRIVER_PHOTO : ENTITY_PHOTO_LG;
+  const accountTitleId = 'account-panel-title-live';
+  const notificationsClosed = accountRole === 'driver';
+  /* ج7 (MAIN-SCREENS-1.1 §5.3): the live account screen itself — hoisted
+     to a variable so the driver-density provider can wrap the WHOLE
+     screen (the bar, the content, and the panel). */
+  const accountScreen = (
+    <>
+              {/* ج4: the live account screen rides the MAIN bar — the grown
+                  start slot carries the account box (which fills it), the
+                  bell and Ask ride the flush pair. */}
+              <ContextBar label={t('lab.h.contextBar')} variant="main">
+                {/* ج3 (MAIN-SCREENS-1.1 §1.2/§5.1): the main screens' account
+                    box — appearance="bar" IS the panel's entry (the flexible
+                    tile, no caret, the other-interface dot, the dialog
+                    semantics). The panel exits from the box's own side. */}
+                <ProjectSwitcher
+                  label={accountName}
+                  caption={accountCaption}
+                  subject={accountSubject}
+                  src={accountSubject === 'person' && accountPhoto ? accountPhotoSrc : undefined}
+                  appearance="bar"
+                  unread={accountUnread}
+                  expanded={accountOpen}
+                  onPress={() => setAccountOpen(true)}
+                  data-ds-check="side-panel-entry"
+                />
+                <NotificationsButton value={notifUnread} onPress={() => setNotifOpen(true)} />
+              </ContextBar>
+              <div className="lab-account-behind">
+                <Surface>
+                  <ObjectRow label={parties[0]} caption={t('row.sampleCaption')} value="1,245.750" trailing={t('row.sampleTime')} />
+                  <ObjectRow label={t('kv.delivery')} caption={t('row.sampleCaption')} value="980" />
+                </Surface>
+              </div>
+              <div className="lab-account-tools">
+                {/* م3: the md text buttons ride the 48 touch floor — a sm
+                    row would sit at 44 with no container to grow it. */}
+                <Button variant="text" onClick={() => setAccountRole('owner')}>{t('role.owner')}</Button>
+                <Button variant="text" onClick={() => setAccountRole('driver')}>{t('role.driver')}</Button>
+                <Button variant="text" onClick={() => setAccountRole('reviewer')}>{t('role.reviewer')}</Button>
+                <Button variant="text" onClick={() => setAccountPhoto((v) => !v)}>{t('account.state.noPhoto')}</Button>
+                {/* ج3: the other-interface dot's own toggle (§1.2). */}
+                <Button variant="text" onClick={() => setAccountUnread((v) => !v)}>{t('account.otherInterface')}</Button>
+                {/* ج7: the driver density's own toggle (§5.3 — ×0.75). */}
+                <Button variant="text" onClick={() => setAccountDriverDensity((v) => !v)}>{t('role.driver')}</Button>
+                <Button
+                  variant="text"
+                  onClick={() => {
+                    if (!accountOpen) return;
+                    history.back();
+                  }}
+                >
+                  {t('a.back')}
+                </Button>
+              </div>
+    </>
+  );
+
+
+  const accountPanelChildren = (
+    <>
+      {/* ب4 — الرأس: الصورة زر «غيّر الصورة» مع شارة الكاميرا عند النهاية،
+          ثم الاسم ثم سطر المشروع ثم الدور، وزر الإغلاق في النهاية. */}
+      <div className="lab-account-head">
+        <div className="lab-account-head-row">
+          <button
+            type="button"
+            className="lab-account-mark"
+            aria-label={accountPhoto ? t('account.changePhoto') : t('account.addPhoto')}
+            onClick={() => setAccountPhoto((v) => !v)}
+          >
+            <EntityMark size="lg" src={accountPhoto ? accountPhotoSrc : undefined} value={accountName} />
+            <span className="lab-account-camera" aria-hidden="true">
+              <CameraIcon />
+            </span>
+          </button>
+          <IconButton
+            label={t('sr.close')}
+            onPress={() => {
+              accountRef.current?.close();
+            }}
+          >
+            <CloseIcon />
+          </IconButton>
+        </div>
+        <h2 id={accountTitleId} className="mds-type-title-card lab-account-name" tabIndex={-1}>
+          {accountName}
+        </h2>
+        <div className="mds-type-body lab-account-line">
+          {accountRole === 'driver' ? t('account.driverLine', { number: 1042 }) : projects[accountProject]}
+        </div>
+        <div className="mds-type-caption lab-account-role">{accountCaption}</div>
+      </div>
+      {/* ب5أ — «مشاريعي وأدواري»: الصف الحالي مع ✓ */}
+      <Section label={t('account.myProjects')}>
+        <Surface>
+          {projects.slice(0, 2).map((name, i) => (
+            <ObjectRow
+              key={name}
+              label={name}
+              caption={t('role.owner')}
+              leading={<EntityMark size="md" value={name} />}
+              trailing={i === accountProject ? <SelectedIcon size={16} /> : undefined}
+              onPress={() => {
+                setAccountProject(i);
+                accountRef.current?.close();
+              }}
+            />
+          ))}
+          {accountRole !== 'owner' ? (
+            <ObjectRow
+              label={drivers[0]}
+              caption={t('role.driver')}
+              leading={<EntityMark size="md" src={accountPhoto ? DRIVER_PHOTO : undefined} value={drivers[0]} />}
+              trailing={accountRole === 'driver' ? <SelectedIcon size={16} /> : undefined}
+              onPress={() => {
+                setAccountRole('driver');
+                accountRef.current?.close();
+              }}
+            />
+          ) : null}
+        </Surface>
+      </Section>
+      {/* ب5ب — السريعة: إخفاء المبالغ بمفتاحه الحقيقي، والإشعارات سطر
+          حالة (السائق: مغلقة — waiting). */}
+      <Surface>
+        <ObjectRow
+          label={t('button.hideAmounts')}
+          caption={t('account.hideAmountsHint')}
+          leading={<AmountsHiddenIcon size={20} />}
+          trailing={<Toggle label={t('button.hideAmounts')} selected={hidden} onChange={setHidden} />}
+        />
+        <ObjectRow
+          label={t('account.notifications')}
+          leading={<NotificationsIcon size={20} />}
+          trailing={
+            notificationsClosed ? (
+              <StatusBadge tone="waiting" />
+            ) : (
+              <span className="mds-type-caption lab-account-notif-on">{t('account.notificationsOn')}</span>
+            )
+          }
+        />
+      </Surface>
+      {/* ب5ج — الإعدادات: المشروع (مالك فقط) والتطبيق والحساب */}
+      {accountRole === 'owner' ? (
+        <Surface>
+          <ObjectRow
+            label={t('account.settingsProject')}
+            caption={projects[accountProject]}
+            leading={<SettingsProjectIcon />}
+          />
+        </Surface>
+      ) : null}
+      <Surface>
+        <ObjectRow label={t('account.settingsApp')} leading={<SettingsAppIcon />} />
+        <ObjectRow label={t('account.settingsAccount')} leading={<SettingsAccountIcon />} />
+      </Surface>
+      {/* ب5د — الأسفل: المساعدة والخروج، ثم الإصدار */}
+      <Surface>
+        <ObjectRow label={t('account.help')} leading={<HelpIcon />} />
+        <ObjectRow label={t('account.signOut')} leading={<SignOutIcon />} />
+      </Surface>
+      <p className="mds-type-caption lab-account-version">{t('account.versionLine', { version: '0.6.0' })}</p>
+    </>
+  );
+
+  /* ج7: the live panel itself — hoisted so the driver-density provider
+     can wrap it (the toggle wraps the screen above and this panel
+     together — the panel's every motion ×0.75 under it). */
+  const accountLivePanel = (
+    <SidePanel
+      ref={(n: SidePanelHandle | null) => {
+        accountRef.current = n;
+      }}
+      open={accountOpen}
+      labelledBy={accountTitleId}
+      onDismiss={() => setAccountOpen(false)}
+    >
+      {accountPanelChildren}
+    </SidePanel>
+  );
 
   /* 2.1 demo sheets — the real destinations of every pressable in both
      views: the project switcher sheet (with the 23.22 «إخفاء المبالغ»
@@ -1525,6 +1776,18 @@ export function App() {
               <BackIcon />
             </IconButton>
           </div>
+          {/* ج2 (MAIN-SCREENS-1.1 §1.1/1.2.2): the bar's tile family — the
+              notifications IconButton in the main-screen bar. The same 48
+              touch circle carries the 40 surface tile; the bell stays 24
+              Regular in text-primary. The measure gate reads the tile's own
+              data-ds-check (40×40) and the button keeps the icon-button
+              entry's 48. */}
+          <div className="lab-row">
+            <span className="lab-label">{t('state.barTile')}</span>
+            <IconButton label={t('sr.notifications')} variant="secondary" onPress={() => setToastText(t('sr.notifications'))}>
+              <NotificationsIcon />
+            </IconButton>
+          </div>
           <div className="lab-row lab-row--full" data-ds-check="delivery-icons">
             <span className="lab-label">{t('state.deliveryIcons')}</span>
             {/* أ1 (spec 3.1 §2.4): the four delivery icons at their documented
@@ -1545,6 +1808,26 @@ export function App() {
               <span className="lab-icon-slot"><CopyIcon /></span>
               <span className="lab-icon-slot"><RouteIcon /></span>
               <span className="lab-icon-slot"><RatingIcon size={32} /></span>
+            </div>
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="main-screens-icons">
+            <span className="lab-label">{t('state.mainScreensIcons')}</span>
+            {/* ج1 (MAIN-SCREENS-1.1 §7.3): the seven §7.3 icons at their
+                documented Regular 24. view-list (Phosphor ListBullets) is
+                the ONE added this unit — the view switch in «الطلبات» (4.1).
+                The other six already existed as semantic names and are shown
+                together as 7.3's own tray: notifications (Bell), more
+                (DotsThree), appointment (CalendarBlank), order (Package),
+                nav-delivery (Truck), debt (HandCoins). Presentational, no
+                press — the same tray discipline as the delivery icons. */}
+            <div className="lab-icon-tray">
+              <span className="lab-icon-slot"><NotificationsIcon /></span>
+              <span className="lab-icon-slot"><MoreIcon /></span>
+              <span className="lab-icon-slot" data-ds-check="view-list-icon"><ViewListIcon /></span>
+              <span className="lab-icon-slot"><AppointmentIcon /></span>
+              <span className="lab-icon-slot"><OrderIcon /></span>
+              <span className="lab-icon-slot"><NavDeliveryIcon /></span>
+              <span className="lab-icon-slot"><DebtIcon /></span>
             </div>
           </div>
         </section>
@@ -1873,6 +2156,55 @@ export function App() {
                 GLOBAL 23.22 control, wired through HeroSurface's onChange. */}
             <HeroSurface
               label={t('nav.finance')}
+              onChange={(visible) => setHidden(!visible)}
+            />
+          </div>
+          {/* ج5 (MAIN-SCREENS-1.1 §2.2/§2.3 — D-13): the status hero — the
+              value is WORDS at title-screen in on-anchor, no toggle
+              (§2.2.1: amounts only), and the third line is the fact + the
+              action link («أوقف/استأنف الاستقبال») whose press flips the
+              words — the surface's own height contract is 132 (the number
+              kind's min-height 152 yields for the status variant alone). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('hero.stateLabel')}</span>
+            <HeroSurface
+              variant="status"
+              label={t('hero.stateLabel')}
+              value={heroReceiving ? t('hero.stateReceiving') : t('hero.stateStopped')}
+              direction={<span>{t('hero.shownInGuide')}</span>}
+              debt={heroReceiving ? t('hero.stopReceiving') : t('hero.resumeReceiving')}
+              onDismiss={() => setHeroReceiving((v) => !v)}
+              data-ds-check="hero-status"
+            />
+          </div>
+          {/* ج5 (§2.2's states — التحميل): the SAME surface with a skeleton
+              for the value (size.skeleton-hero) and for one line, the real
+              value gone from the page, and aria-busy on the region. The
+              toggle below flips the prop back — the app's own fetch
+              resolution. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.loading')}</span>
+            <HeroSurface
+              label={t('nav.finance')}
+              value="1,245.750"
+              trailing={t('money.unit')}
+              loading={heroLoading}
+              onChange={(visible) => setHidden(!visible)}
+              data-ds-check="hero-loading"
+            />
+            <Button variant="text" onClick={() => setHeroLoading((v) => !v)}>{t('state.loading')}</Button>
+          </div>
+          {/* ج5 (§2.2's states — الخطأ): the value «—» and the third line
+              «تعذّر التحديث.» with the «حاول مرة أخرى» link — composed from
+              the existing contract (the app's own texts through
+              direction/debt). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('hero.updateFailed')}</span>
+            <HeroSurface
+              label={t('nav.finance')}
+              direction={<span>{t('hero.updateFailed')}</span>}
+              debt={t('hero.retry')}
+              onDismiss={() => setSourceOpen(true)}
               onChange={(visible) => setHidden(!visible)}
             />
           </div>
@@ -2282,25 +2614,50 @@ export function App() {
         {/* ---- ContextBar (BRIEF 9.1 + 23.16): the top bar composing the three ---- */}
         <section className="lab-section" id="context-bar">
           <h2 className="lab-title">{t('lab.h.contextBar')}<span className="lab-tech">{t('title.contextBar')}</span></h2>
+          {/* ج4 (MAIN-SCREENS-1.1 §1.2): the MAIN screens' bar — variant="main":
+              the account box fills the row's remaining width (the grown
+              start slot), the touch boxes sit FLUSH (the visual 8 between
+              tiles is the pair of 4 tile insets — §1.5: 192+48+48 = 288 on
+              320), the bell rides its ج2 secondary tile with the unread
+              dot on the tile's top-START corner (§1.2.2), and NO PageHeader
+              rides the main screens (§1.2 — the box IS the identity). The
+              dot's own toggle proves the unread axis both ways. */}
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.mainScreens')}</span>
-            <div className="lab-bar-stage" data-ds-check="context-bar">
+            <div className="lab-bar-stage">
               <ContextBar
-                label={t('sr.switchProject')}
+                variant="main"
+                label={t('lab.h.contextBar')}
+                caption={barCaption}
+                data-ds-check="context-bar-main"
                 leading={
                   <ProjectSwitcher
                     label={projects[0]}
                     caption={t('role.owner')}
-                    onPress={() => setProjectOpen(true)}
+                    appearance="bar"
+                    unread={bellUnread}
+                    onPress={() => setAccountOpen(true)}
+                    data-ds-check="side-panel-entry"
                   />
                 }
                 trailing={
                   <>
-                    <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
+                    <IconButton
+                      variant="secondary"
+                      label={bellUnread ? t('sr.notificationsCount', { counted: pluralAr(notifUnread || 1, pluralNouns.unread) }) : t('sr.notifications')}
+                      onPress={() => { setNotifState('idle'); setNotifOpen(true); }}
+                    >
+                      <NotificationsIcon />
+                      {bellUnread ? <span className="lab-bell-dot" aria-hidden="true" data-ds-check="context-bar-bell-dot" /> : null}
+                    </IconButton>
                     <AskButton onPress={() => setAskOpen(true)} />
                   </>
                 }
               />
+              <div className="lab-account-tools">
+                <Button variant="text" onClick={() => setBellUnread((v) => !v)}>{t('state.unread')}</Button>
+                <Button variant="text" onClick={() => setBarCaption((v) => !v)}>{t('state.scrolled')}</Button>
+              </div>
             </div>
           </div>
           <div className="lab-row lab-row--full">
@@ -2345,6 +2702,176 @@ export function App() {
               locked
               onPress={() => setProjectOpen(true)}
             />
+          </div>
+          {/* ج3 (MAIN-SCREENS-1.1 §1.2): the account box — appearance="bar" in
+              the main-screen bar itself (ج4's variant="main"): the flexible
+              tile fills the row's remaining width, no caret, the
+              other-interface dot, and the press opens the account panel
+              (§1.2/§5.1). The dot's own toggle proves it in both directions. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.accountBar')}</span>
+            <div className="lab-bar-stage">
+              <ContextBar
+                variant="main"
+                label={t('lab.h.contextBar')}
+                leading={
+                  <ProjectSwitcher
+                    label={projects[0]}
+                    caption={t('role.owner')}
+                    appearance="bar"
+                    unread={barUnread}
+                    expanded={accountOpen}
+                    onPress={() => setAccountOpen(true)}
+                    data-ds-check="side-panel-entry"
+                  />
+                }
+                trailing={
+                  <>
+                    <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
+                    <AskButton onPress={() => setAskOpen(true)} />
+                  </>
+                }
+              />
+              <div className="lab-account-tools">
+                <Button variant="text" onClick={() => setBarUnread((v) => !v)}>{t('account.otherInterface')}</Button>
+              </div>
+            </div>
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('account.otherInterface')}</span>
+            <ProjectSwitcher
+              label={projects[1]}
+              caption={t('role.owner')}
+              appearance="bar"
+              unread
+              onPress={() => setAccountOpen(true)}
+            />
+          </div>
+          {/* The label-strong name line on the two-line column (§1.2) —
+              the person subject bar with and without the photo. */}
+          <div className="lab-row">
+            <span className="lab-label">{t('account.subjectPerson')}</span>
+            <ProjectSwitcher label={drivers[0]} caption={t('role.driver')} subject="person" src={DRIVER_PHOTO} appearance="bar" onPress={() => setAccountOpen(true)} />
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('account.state.noPhoto')}</span>
+            <ProjectSwitcher label={drivers[1]} caption={t('role.driver')} subject="person" appearance="bar" onPress={() => setAccountOpen(true)} />
+          </div>
+        </section>
+
+        {/* ---- SidePanel (ACCOUNT-PANEL-1.0 §ج + ب1–ب8, unit أ16): the
+             account side panel — the live demo, every entry state, the
+             role variants as static specimens, and the scrim-strip
+             geometry the width formula guarantees. ---- */}
+        <section className="lab-section" id="side-panel">
+          <h2 className="lab-title">{t('lab.h.sidePanel')}<span className="lab-tech">{t('title.sidePanel')}</span></h2>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            {/* The live account screen: a real ContextBar carrying the
+                entry (subject/target per state) over a small main screen
+                the panel inerts while open. The five close ways: the
+                scrim, the header's close button, the drag, Escape, and
+                Android back (the history pattern documented in the
+                README, live below). */}
+            <div className="lab-account-screen">
+              {/* ج7 (§5.3): the driver density wraps the WHOLE screen (the
+                  bar, the content, and the panel) — the panel's motions
+                  ride ×0.75 under it, both ways by the toggle. */}
+              {accountDriverDensity ? (
+                <DensityProvider density="large">
+                  {accountScreen}
+                </DensityProvider>
+              ) : accountScreen}
+            </div>
+          </div>
+          {/* The entry states (§1.2): the bar anatomy's own axes — the
+              person subject with and without the photo, and the project
+              subject. MAIN-SCREENS 5.1: the account panel's ONLY entry is
+              the account box, so every state rides appearance="bar"
+              (the a16 target="panel" caret anatomy stays the default
+              appearance's own contract, covered by its unit tests). */}
+          <div className="lab-row">
+            <span className="lab-label">{t('account.subjectPerson')}</span>
+            <ProjectSwitcher label={drivers[0]} caption={t('role.driver')} subject="person" src={DRIVER_PHOTO} appearance="bar" onPress={() => setAccountOpen(true)} />
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('account.state.noPhoto')}</span>
+            <ProjectSwitcher label={drivers[0]} caption={t('role.driver')} subject="person" appearance="bar" onPress={() => setAccountOpen(true)} />
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('account.subjectProject')}</span>
+            <ProjectSwitcher label={projects[0]} caption={t('role.owner')} appearance="bar" unread onPress={() => setAccountOpen(true)} />
+          </div>
+          {/* The static specimen (the same stage discipline as the
+              sheets): the full panel re-hosted inline at the phone
+              width — the scrim strip beside it carries the width
+              formula's own proof (size.side-panel-gap), the panel itself
+              capped at size.side-panel-max-width inside a
+              max+gap-wide stage (the probe measures both on the real
+              overlay at 360 and 430). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            <div className="lab-sheet-stage lab-side-panel-stage" data-ds-check="side-panel-specimen">
+              <div className="lab-side-panel-strip" aria-hidden="true" data-ds-check="side-panel-gap" />
+              <SidePanel open presentation labelledBy="account-panel-title-sp" onDismiss={() => undefined}>
+                <div className="lab-account-head">
+                  <div className="lab-account-head-row">
+                    <span className="lab-account-mark lab-account-mark--static">
+                      <EntityMark size="lg" src={ENTITY_PHOTO_LG} value={parties[0]} />
+                      <span className="lab-account-camera" aria-hidden="true">
+                        <CameraIcon />
+                      </span>
+                    </span>
+                    <span className="lab-account-close-static">
+                      <IconButton label={t('sr.close')} onPress={() => undefined}>
+                        <CloseIcon />
+                      </IconButton>
+                    </span>
+                  </div>
+                  <h2 id="account-panel-title-sp" className="mds-type-title-card lab-account-name" tabIndex={-1}>
+                    {parties[0]}
+                  </h2>
+                  <div className="mds-type-body lab-account-line">{projects[0]}</div>
+                  <div className="mds-type-caption lab-account-role">{t('role.owner')}</div>
+                </div>
+                <Section label={t('account.myProjects')}>
+                  <Surface>
+                    {projects.slice(0, 2).map((name, i) => (
+                      <ObjectRow
+                        key={name}
+                        label={name}
+                        caption={t('role.owner')}
+                        leading={<EntityMark size="md" value={name} />}
+                        trailing={i === 0 ? <SelectedIcon size={16} /> : undefined}
+                      />
+                    ))}
+                  </Surface>
+                </Section>
+                <Surface>
+                  <ObjectRow
+                    label={t('button.hideAmounts')}
+                    caption={t('account.hideAmountsHint')}
+                    leading={<AmountsHiddenIcon size={20} />}
+                    trailing={<Toggle label={t('button.hideAmounts')} selected={hidden} onChange={setHidden} />}
+                  />
+                  <ObjectRow
+                    label={t('account.notifications')}
+                    leading={<NotificationsIcon size={20} />}
+                    trailing={<span className="mds-type-caption lab-account-notif-on">{t('account.notificationsOn')}</span>}
+                  />
+                </Surface>
+                <Surface>
+                  <ObjectRow label={t('account.settingsProject')} caption={projects[0]} leading={<SettingsProjectIcon />} />
+                  <ObjectRow label={t('account.settingsApp')} leading={<SettingsAppIcon />} />
+                  <ObjectRow label={t('account.settingsAccount')} leading={<SettingsAccountIcon />} />
+                </Surface>
+                <Surface>
+                  <ObjectRow label={t('account.help')} leading={<HelpIcon />} />
+                  <ObjectRow label={t('account.signOut')} leading={<SignOutIcon />} />
+                </Surface>
+                <p className="mds-type-caption lab-account-version">{t('account.versionLine', { version: '0.6.0' })}</p>
+              </SidePanel>
+            </div>
           </div>
         </section>
 
@@ -2883,6 +3410,69 @@ export function App() {
               mode="view"
               items={{ '05/12/2026': 2, '20/12/2026': 3 }}
             />
+          </div>
+          {/* ج6 (MAIN-SCREENS-1.1 §4.1/§4.2): the ORDERS strip — the
+              month-mode PeriodSwitcher with its trailing view-toggle tile
+              (the ج2 secondary IconButton: list-bullets «اعرض كقائمة» in
+              the calendar, calendar-blank «اعرض كتقويم» in the list — a
+              real flip both ways), and the SQUARE MonthGrid: the today
+              ring around the square, the selected fill, the ONE presence
+              dot inside the square, and the attention day in
+              role.dot-attention (§4.2's own data: 27 attention, 20 and 30
+              plain presence). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('monthGrid.squareOrders')}</span>
+            <div className="lab-month-orders">
+              <PeriodSwitcher
+                value={ordersPeriod}
+                items={['month']}
+                weekStart={0}
+                onChange={(v) => setOrdersPeriod(v)}
+                trailing={
+                  <IconButton
+                    variant="secondary"
+                    label={ordersView === 'calendar' ? t('orders.showAsList') : t('orders.showAsCalendar')}
+                    onPress={() => setOrdersView(ordersView === 'calendar' ? 'list' : 'calendar')}
+                    data-ds-exempt="view-toggle"
+                  >
+                    {ordersView === 'calendar' ? <ViewListIcon /> : <AppointmentIcon />}
+                  </IconButton>
+                }
+              />
+              {ordersView === 'calendar' ? (
+                <MonthGrid
+                  className="lab-month-full"
+                  month={thisMonth.slice(3)}
+                  mode="single"
+                  cellShape="square"
+                  value={ordersDay}
+                  items={{
+                    [ordersDate(0)]: { attention: true },
+                    [ordersDate(3)]: 2,
+                    [ordersDate(6)]: 1,
+                  }}
+                  onChange={(next) => setOrdersDay(typeof next === 'string' ? next : ordersDay)}
+                />
+              ) : (
+                <AgendaList
+                  items={[
+                    {
+                      label: t('orders.ordersOfDay', { day: '27/11' }),
+                      rows: [
+                        { label: parties[0], caption: t('row.sampleCaption'), time: t('row.sampleTime'), tone: 'waiting' },
+                        { label: parties[2], caption: t('row.sampleCaption'), time: t('row.sampleTime') },
+                      ],
+                    },
+                    {
+                      label: t('orders.ordersOfDay', { day: '30/11' }),
+                      rows: [
+                        { label: parties[3], caption: t('row.sampleCaption'), time: t('row.sampleTime'), tone: 'done' },
+                      ],
+                    },
+                  ]}
+                />
+              )}
+            </div>
           </div>
           {/* MA3.10 (MANAGE §3.10): the month title where it appears —
               the formatPeriod month form «11/2026» (label-strong, the
@@ -4125,6 +4715,21 @@ export function App() {
              the domain sections, and a sheet one of the earlier specimens
              opened can never swallow the domain presses below it. */}
         {demoSheets}
+        {/* أ16: the live side panel rides HERE for the same reason — a
+            fixed overlay needs an untransformed containing block (the
+            lab sections themselves carry transforms), exactly the demo
+            sheets' discipline. Its DOM order keeps its own buttons
+            settled before the domains wing too. */}
+        {/* ج7 (§5.3): the driver density wraps the PANEL itself too (the
+            overlay rides at the page level for its untransformed
+            containing block — the a16 discipline — so the provider wrap
+            rides here, with the same toggle that wraps the screen
+            above): every motion duration ×0.75 under it. */}
+        {accountDriverDensity ? (
+          <DensityProvider density="large">
+            {accountLivePanel}
+          </DensityProvider>
+        ) : accountLivePanel}
         {/* ---- Domains (plan B, stage 5): one rendering block, the
              sections themselves live in ds/lab/src/domains/ ---- */}
         {domainSections.map((sec) => (

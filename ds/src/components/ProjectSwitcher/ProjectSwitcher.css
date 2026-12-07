@@ -1,6 +1,7 @@
 /*
- * ProjectSwitcher.css — BRIEF 9.1 + 23.20 + 23.2. Every value is a
- * token reference; no raw hex/px/ms in this file (ds-raw-values).
+ * ProjectSwitcher.css — BRIEF 9.1 + 23.20 + 23.2 + MAIN-SCREENS-1.1
+ * §1.1/§1.2 (ج3). Every value is a token reference; no raw hex/px/ms in
+ * this file (ds-raw-values).
  */
 
 .mds-project-switcher {
@@ -18,9 +19,10 @@
   color: inherit;
 }
 
-/* Press (23.2): the surface-pressed rounded fill, no scale. */
-.mds-project-switcher:active,
-.mds-project-switcher[data-pressed] {
+/* Press (23.2): the surface-pressed rounded fill, no scale — the DEFAULT
+   appearance only; the bar presses on its own tile below (ج3, §1.1). */
+.mds-project-switcher:not(.mds-project-switcher--bar):active,
+.mds-project-switcher:not(.mds-project-switcher--bar)[data-pressed] {
   background-color: var(--mds-color-surface-pressed);
   border-radius: var(--mds-radius-md);
 }
@@ -77,4 +79,110 @@
 .mds-project-switcher:disabled .mds-project-switcher-name,
 .mds-project-switcher:disabled .mds-project-switcher-role {
   color: var(--mds-color-disabled-fg);
+}
+
+/* ============================================================
+ * MAIN-SCREENS-1.1 §1.2 (ج3) — appearance="bar": the account box.
+ * The bar's tile family (§1.1): a FLEXIBLE-WIDTH tile 40 visible
+ * inside the same 48 touch zone (the touch centered on the tile),
+ * surface fill + hairline surface-edge + radius.md — the same family
+ * IconButton's secondary tile (ج2) rides, stretched to the box's width.
+ * ========================================================== */
+.mds-project-switcher--bar {
+  /* The tile's containing block — ج2's own lesson (a static position let
+     the tile escape to a distant ancestor). */
+  position: relative;
+  /* §1.2: the box fills every remaining width its slot gives it — it
+     GROWS inside the bar's start slot (which takes the row's remaining
+     width itself) and shrinks under nothing: the 23.20 floor below stays
+     the box's own minimum (the 320 row of §1.5 is 184 — well above it). */
+  flex: 1 1 auto;
+  /* §1.2: from the start, inside — space-4 padding, the mark, space-8,
+     the text column, then space-12 at the end. */
+  gap: var(--mds-space-8);
+  padding-inline-start: var(--mds-space-4);
+  padding-inline-end: var(--mds-space-12);
+}
+
+/* §1.2: the text column takes the tile's remaining width so the name
+   ellipsizes INSIDE the box (never past the tile's end padding). */
+.mds-project-switcher--bar .mds-project-switcher-text {
+  flex: 1 1 auto;
+}
+
+/* The visible tile (§1.1/§1.5): 40 high (size.bar-button), vertically
+   centered on the 48 touch zone (margin-block auto), inset by the
+   touch-vs-tile difference on the INLINE pair too — the §1.5 math: on 320
+   the box's touch is 288 − 2×48 = 192 and the tile 184 visible (192 − 4 −
+   4), and the §1.1 visual 8 between two tiles IS the pair of 4 insets
+   (the main bar's touch boxes sit flush — ج4). */
+.mds-project-switcher-tile {
+  position: absolute;
+  inset-inline: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2);
+  margin-block: auto;
+  height: var(--mds-size-bar-button);
+  /* No global reset in the library: without this the hairline border
+     grows the tile (content-box) — the tile must BE 40, border included. */
+  box-sizing: border-box;
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  pointer-events: none;
+}
+
+/* §1.1 — the wide square's own pressed row: the TILE fills
+   surface-pressed and the press scale rides the BUTTON
+   (press-scale.surface — the wide square; the default's plain press
+   stays scale-free above). */
+.mds-project-switcher--bar:active,
+.mds-project-switcher--bar[data-pressed],
+.mds-project-switcher--bar.mds-project-switcher--pressed {
+  transform: scale(var(--mds-motion-press-in-scale-surface));
+}
+
+.mds-project-switcher--bar:active .mds-project-switcher-tile,
+.mds-project-switcher--bar[data-pressed] .mds-project-switcher-tile,
+.mds-project-switcher--bar.mds-project-switcher--pressed .mds-project-switcher-tile {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* The mark's wrapper: the dot's own containing block (§1.2 — the dot
+   rides the MARK's top-END corner, not the tile's). */
+.mds-project-switcher-mark {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+/* §1.2 (ج3): the other-interface dot — size.dot-unread in
+   role.dot-unread with a size.dot-unread-ring ring of surface (the
+   tile's own floor), on the top corner at the END of the mark. */
+.mds-project-switcher-dot {
+  position: absolute;
+  top: calc(-1 * var(--mds-size-dot-unread-ring));
+  inset-inline-end: calc(-1 * var(--mds-size-dot-unread-ring));
+  width: var(--mds-size-dot-unread);
+  height: var(--mds-size-dot-unread);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-role-dot-unread);
+  box-shadow: 0 0 0 var(--mds-size-dot-unread-ring) var(--mds-color-surface);
+}
+
+/* §1.5 (ج3) — font 200%: the role line YIELDS by measured fit (the
+   component's transient measurer), the name stays one ellipsized line,
+   and the box keeps its 40 tile — «المربع يبقى 40 مرئياً، والشريط 56».
+   The modifier rides the ROLE element itself, not an ancestor rule: the
+   transient measurer's own role line never carries it, so the class its
+   measurement produces can never hide what it measures. */
+.mds-project-switcher-role--bar-compact {
+  display: none;
+}
+
+/* The transient fit measurer (the hero measurer's own discipline): out
+   of the flow, invisible, and never hit — it exists only to carry the
+   two-line column's own height for the yield decision. */
+.mds-project-switcher-measure {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
 }

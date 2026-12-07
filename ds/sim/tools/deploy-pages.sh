@@ -5,7 +5,7 @@
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/../../.." && pwd)"
 dist="$repo/ds/sim/dist"
-worktree="/home/z/my-project/gh-pages-deploy"
+worktree="${GH_PAGES_WORKTREE:-$(cd "$repo/.." && pwd)/gh-pages-deploy}"
 
 [ -f "$dist/index.html" ] || { echo "deploy-pages: dist/index.html missing — build first"; exit 1; }
 [ -n "${GH_TOKEN:-}" ] || { echo "deploy-pages: GH_TOKEN not set"; exit 1; }

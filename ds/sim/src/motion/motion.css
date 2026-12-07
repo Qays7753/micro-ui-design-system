@@ -1050,7 +1050,7 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 .sim-arrival__bg {
   position: absolute;
   inset: 0;
-  background: var(--mds-color-canvas, #e8ecef);
+  background: var(--mds-color-canvas);
 }
 
 /* الشعار العربي الكامل — صندوق 240×75 (size.splash-lockup 240). */
@@ -1265,19 +1265,19 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 
 @keyframes ds-invite-reduced {
   0% {
-    background-color: var(--mds-color-surface, #fff);
+    background-color: var(--mds-color-surface);
   }
 
   30% {
-    background-color: var(--mds-color-brand-selected-bg, #e5eeef);
+    background-color: var(--mds-color-brand-selected-bg);
   }
 
   70% {
-    background-color: var(--mds-color-brand-selected-bg, #e5eeef);
+    background-color: var(--mds-color-brand-selected-bg);
   }
 
   100% {
-    background-color: var(--mds-color-surface, #fff);
+    background-color: var(--mds-color-surface);
   }
 }
 
@@ -1310,9 +1310,9 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   height: var(--ds-motion-ask-button, 40px);
   min-width: var(--ds-motion-ask-button, 40px);
   padding-inline: 0;
-  border: 1px solid var(--mds-color-surface-edge, #d5dde0);
+  border: 1px solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-md, 12px);
-  background-color: var(--mds-color-surface, #fff);
+  background-color: var(--mds-color-surface);
   transition:
     transform var(--ds-motion-duration-press, 80ms) var(--ds-motion-ease-micro, ease),
     background-color var(--ds-motion-duration-press-out, 160ms) var(--ds-motion-ease-micro, ease);
@@ -1333,11 +1333,11 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 .sim-ask-tile-btn:active .sim-ask-tile-face,
 .sim-ask-tile-btn[data-pressed] .sim-ask-tile-face {
   transform: scale(var(--ds-motion-press-scale-button, 0.96));
-  background-color: var(--mds-color-surface-pressed, #eef2f3);
+  background-color: var(--mds-color-surface-pressed);
 }
 
 .sim-ask-tile-btn:focus-visible {
-  outline: var(--mds-border-focus-ring-width, 2px) solid var(--mds-role-focus-ring, #164d59);
+  outline: var(--mds-border-focus-ring-width, 2px) solid var(--mds-role-focus-ring);
   outline-offset: var(--mds-border-focus-ring-offset, 2px);
 }
 
@@ -1346,7 +1346,7 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   font-size: var(--mds-type-label-strong-size, 0.875rem);
   line-height: var(--mds-type-label-strong-line, 1.25rem);
   font-weight: var(--mds-type-label-strong-weight, 600);
-  color: var(--mds-color-text-primary, #12313b);
+  color: var(--mds-color-text-primary);
   white-space: nowrap;
 }
 
@@ -1486,4 +1486,3 @@ html[data-ds-motion-reduced='true'] .mds-skeleton {
   animation: ds-fade-sm calc(var(--ds-motion-duration-sm) * var(--ds-motion-scale))
     var(--ds-motion-ease-micro);
 }
-

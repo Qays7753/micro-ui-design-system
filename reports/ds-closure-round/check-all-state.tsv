@@ -1,0 +1,56 @@
+1	build	OK	0s	package build: OK (dist/ 464 files: esm 33, iife 25, css 21+)
+1	standalone	OK	0s	CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت
+1	catalog	OK	0s	Catalog: 15 families, 8 explicit variants, 15 compositions, paths and inventory OK
+1	manifest	OK	2s	CHECK OK: MANIFEST.json مطابق للمصدر (848 مدخلًا، قراءة فقط)
+1	package	OK	0s	package check: OK (24 entries build, ESM exports verified, no side effects at import, types for every entry)
+1	static	OK	6s	1393/1393 PASS
+1	lint	OK	1s	> eslint components shared
+1	link-check	OK	0s	link-check: 436 files, 0 with broken links
+1	hardcoded-text	OK	0s	hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة
+1	labels-doc	OK	0s	CHECK OK: docs/LABELS.md مطابق للمصدر
+1	ds-raw-values	OK	0s	total: 1 ok, 0 failed
+1	ds-banned	OK	4s	total: 5 ok, 0 failed
+1	ds-structure	OK	0s	total: 2 ok, 0 failed
+1	ds-props	OK	0s	total: 2 ok, 0 failed
+1	ds-imports	OK	1s	total: 4 ok, 0 failed
+1	ds-dup	OK	0s	total: 1 ok, 0 failed
+1	ds-copy	OK	1s	total: 3 ok, 0 failed
+1	ds-browsers	OK	0s	total: 3 ok, 0 failed
+1	ds-consumer	OK	7s	total: 6 ok, 0 failed
+1	ds-lowend	OK	0s	total: 3 ok, 0 failed
+2	package-install	OK	32s	package-install: OK (7 خطوات)
+2	labels-override	OK	5s	43 PASS / 0 FAIL
+2	audit	OK	7s	68 PASS / 0 FAIL — reports/ds-closure-round/audit
+2	product-context	OK	41s	Product context: 301 PASS / 0 FAIL
+2	light-release	OK	4s	35 PASS / 0 FAIL; 1 matrix cases; output reports/ds-closure-round/release
+2	mobile-experience	OK	7s	126 PASS / 0 FAIL
+2	light-calendar	OK	7s	164 PASS / 0 FAIL — report /tmp/micro-light-calendar-check.json
+2	light-data	OK	10s	185 PASS / 0 FAIL; output reports/ds-closure-round/light-data
+2	component-consumption	OK	7s	50 PASS / 0 FAIL
+2	integration-boundaries	OK	7s	{"passed": 77, "failed": 0, "browser": "153.0.8010.12"}
+2	clone-lifecycle	OK	1s	31 PASS / 0 FAIL
+2	api-lifecycle	OK	4s	197 PASS / 0 FAIL
+2	screen	OK	2s	19 PASS / 0 FAIL; output reports/ds-closure-round/screen
+2	text-scale	OK	5s	21 PASS / 0 FAIL; output reports/ds-closure-round/text-scale
+2	device-lab-standalone	OK	0s	CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت
+2	device-lab	OK	21s	44 PASS / 0 FAIL; output reports/ds-closure-round/device-lab
+2	numeric-geometry	OK	5s	RESULT 51/51 passed; 0 failed
+2	ui-system-showcase	OK	74s	VERIFICATION: 126 PASS / 0 FAIL -> /tmp/micro-showcase-check-23zzn3mt/verification.txt
+2	preview-runtime	OK	111s	119/119 PASS
+3a	ds-standalone-mode	OK	3s	total: 2 ok, 0 failed
+3a	ds-lab-fresh	OK	3s	total: 1 ok, 0 failed
+3a	ds-measure	FAIL	6s	total: 0 ok, 42 failed
+3a	ds-a11y	FAIL	5s	total: 0 ok, 8 failed
+3a	ds-motion	OK	8s	total: 2 ok, 0 failed
+3a	ds-hidden-amounts	OK	4s	total: 2 ok, 0 failed
+3a	ds-lab-open	OK	38s	total: 2 ok, 0 failed
+3a	ds-font-shift	OK	3s	total: 2 ok, 0 failed
+3a	ds-tabular	OK	5s	total: 2 ok, 0 failed
+3a	ds-bidi	OK	5s	total: 2 ok, 0 failed
+3a	ds-small-screen	OK	5s	total: 2 ok, 0 failed
+3a	ds-signal	OK	5s	total: 2 ok, 0 failed
+3a	ds-layout	OK	69s	total: 2 ok, 0 failed
+3b	ds-states	OK	1614s	total: 3 ok, 0 failed
+3b	ds-lab-live	OK	1466s	total: 4 ok, 0 failed
+4	visual-regression	OK	0s	compared: 63  passed: 53  allowed: 10  failed: 0 (re-run directly after npm ci; the worktree needs esbuild from node_modules)
+4	git-diff-check	OK	0s

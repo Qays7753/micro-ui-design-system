@@ -28,6 +28,7 @@ import math
 import os
 import re
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -902,7 +903,7 @@ def main():
     states = [s.strip() for s in args.states.split(",") if s.strip()]
 
     c = Checker(args.engine, args.url, tokens, not args.no_pixels)
-    out_path = args.out or f"/tmp/visual-check-{args.engine}.json"
+    out_path = args.out or os.path.join(tempfile.gettempdir(), f"visual-check-{args.engine}.json")
     all_results = []
     try:
         for mode_name in modes:

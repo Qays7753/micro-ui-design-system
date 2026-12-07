@@ -296,14 +296,19 @@ export declare const tokens: {
         readonly "button-min-width": 96;
         readonly "icon-button": 48;
         readonly "overlay-button": 32;
+        readonly "quick-action": 80;
+        readonly "quick-action-min": "4.5em";
         readonly field: 56;
         readonly "amount-field": 72;
         readonly search: 52;
         readonly chip: 40;
         readonly "chip-max-width": 200;
+        readonly "choice-cell": 72;
+        readonly "choice-grid-2col-max": 279;
         readonly segmented: 48;
         readonly "segment-min-width": 72;
         readonly "context-bar": 56;
+        readonly "bar-button": 40;
         readonly "tab-bar": 64;
         readonly "row-with-mark": 72;
         readonly "row-plain": 56;
@@ -329,6 +334,8 @@ export declare const tokens: {
         readonly "handle-offset": 8;
         readonly "sheet-height": readonly ["50%", "92%"];
         readonly "sheet-tablet-width": 560;
+        readonly "side-panel-max-width": 360;
+        readonly "side-panel-gap": 56;
         readonly "toast-tablet-max-width": 480;
         readonly "chart-height": 160;
         readonly "chart-label-height": 20;
@@ -354,6 +361,7 @@ export declare const tokens: {
         readonly "surface-min-width": 320;
         readonly "profile-photo-max": 320;
         readonly "driver-photo-tile": 160;
+        readonly "photo-tile": 96;
         readonly "row-min-width": 288;
         readonly "row-trailing-max-ratio": 0.5;
         readonly "tile-min-width": 158;
@@ -363,8 +371,6 @@ export declare const tokens: {
         readonly "tab-item-max-width": 120;
         readonly "entity-badge": 18;
         readonly "entity-badge-overlap": 4;
-        readonly "choice-cell": 72;
-        readonly "choice-grid-2col-max": 279;
         readonly "line-item-stepper": 160;
         readonly "review-card-1col-max": 239;
         readonly "rating-star": 32;
@@ -385,6 +391,7 @@ export declare const tokens: {
         readonly progress: 8;
         readonly "timeline-block-min": 32;
         readonly "day-mark": 36;
+        readonly "day-square": 44;
         readonly "dot-event": 6;
         readonly "textarea-max-lines": 6;
         readonly "ask-input-max-lines": 4;
@@ -395,6 +402,10 @@ export declare const tokens: {
         readonly "swipe-action": 96;
         readonly "statement-row": 40;
         readonly "google-button-max": 400;
+        readonly "reputation-line": 20;
+        readonly "skeleton-badge": 24;
+        readonly "dot-attention-inset": 6;
+        readonly "route-column": 20;
     };
     readonly motion: {
         readonly "press-in": {

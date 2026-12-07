@@ -1,0 +1,22 @@
+PASS previews/screen/index.html @100%: reflows with no page overflow and no text clipping
+PASS previews/screen/index.html @150%: reflows with no page overflow and no text clipping
+PASS previews/screen/index.html @150%: touch targets stay >= 48px
+PASS previews/screen/index.html @200%: reflows with no page overflow and no text clipping
+PASS previews/screen/index.html @200%: touch targets stay >= 48px
+PASS previews/device-lab/index.html @100%: reflows with no page overflow and no text clipping
+PASS previews/device-lab/index.html @150%: reflows with no page overflow and no text clipping
+PASS previews/device-lab/index.html @150%: touch targets stay >= 48px
+PASS previews/device-lab/index.html @200%: reflows with no page overflow and no text clipping
+PASS previews/device-lab/index.html @200%: touch targets stay >= 48px
+PASS previews/compositions/error-retry-example.html @100%: reflows with no page overflow and no text clipping
+PASS previews/compositions/error-retry-example.html @150%: reflows with no page overflow and no text clipping
+PASS previews/compositions/error-retry-example.html @150%: touch targets stay >= 48px
+PASS previews/compositions/error-retry-example.html @200%: reflows with no page overflow and no text clipping
+PASS previews/compositions/error-retry-example.html @200%: touch targets stay >= 48px
+PASS previews/ui-system-showcase/index.html @100%: reflows with no page overflow and no text clipping
+PASS previews/ui-system-showcase/index.html @150%: reflows with no page overflow and no text clipping
+PASS previews/ui-system-showcase/index.html @150%: touch targets stay >= 48px
+PASS previews/ui-system-showcase/index.html @200%: reflows with no page overflow and no text clipping
+PASS previews/ui-system-showcase/index.html @200%: touch targets stay >= 48px
+PASS no page, console, or resource errors
+21 PASS / 0 FAIL; output /tmp/jend-out/text-scale

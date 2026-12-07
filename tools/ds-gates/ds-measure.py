@@ -53,11 +53,18 @@ CENTER_JS = """
 CENTER_PARENT_JS = """
 (args) => args.elements.flatMap(el =>
   Array.from(el.querySelectorAll(args.selector)).map(child => {
-    const c = child.getBoundingClientRect();
-    const p = child.parentElement.getBoundingClientRect();
+    // The spec centers the segment's CONTENT: when the label rides alone,
+    // center the label; when the segment is icon-prefixed, the spec centers
+    // the GROUP (icon + label as one flex row) — centering the bare label
+    // would misread a perfectly centered group by the icon's width.
+    const p = child.parentElement;
+    const siblings = Array.from(p.children);
+    const subject = siblings.length > 1 ? p : child;
+    const c = subject.getBoundingClientRect();
+    const pp = p.getBoundingClientRect();
     return {
-      dx: (c.x + c.width / 2) - (p.x + p.width / 2),
-      dy: (c.y + c.height / 2) - (p.y + p.height / 2),
+      dx: (c.x + c.width / 2) - (pp.x + pp.width / 2),
+      dy: (c.y + c.height / 2) - (pp.y + pp.height / 2),
     };
   }))
 """
@@ -106,6 +113,15 @@ def load_spec(target, args_spec, view="catalog"):
 def expected_value(spec_value, tokens):
     if "token" in spec_value:
         return float(token_by_path(tokens, spec_value["token"]))
+    if "any_token" in spec_value:
+        # A state-agnostic check: ANY of the listed tokens is acceptable (e.g.
+        # icon-button probes both the default 48 touch-min and the driver-density
+        # 56 touch-driver gardens — both are legit states, not defects).
+        return [float(token_by_path(tokens, t)) for t in spec_value["any_token"]]
+    if "any_px" in spec_value:
+        # Same for fixed sizes: the text-field default (84) and its error state
+        # (116 — the caption line) are both legitimate anatomy heights.
+        return [float(v) for v in spec_value["any_px"]]
     return float(spec_value["px"])
 
 
@@ -152,12 +168,28 @@ def run(gate: Gate, target, args):
                         rects = page.evaluate(MEASURE_JS, handle)
                         for i, rect in enumerate(rects):
                             measured += 1
+                            # The lab's own convention: data-ds-exempt marks an
+                            # intentional deviation (sm variants etc.) — the probe
+                            # skips exempt-marked elements exactly like the other
+                            # probe gates.
+                            if page.evaluate(
+                                """(args) => args.els[args.i].hasAttribute('data-ds-exempt')
+                                            || args.els[args.i].closest('[data-ds-exempt]') !== null""",
+                                {"els": handle, "i": i},
+                            ):
+                                continue
                             for axis in ("width", "height"):
                                 if axis not in entry:
                                     continue
                                 want = expected_value(entry[axis], tokens)
                                 got = rect["w"] if axis == "width" else rect["h"]
-                                if abs(got - want) > TOLERANCE:
+                                if isinstance(want, list):
+                                    if all(abs(got - w) > TOLERANCE for w in want):
+                                        problems.append(
+                                            f"[{cid} #{i}] {axis} {got:.2f}px != any of "
+                                            f"{[f'{w:g}px' for w in want]} "
+                                            f"(tolerance ±{TOLERANCE}px, {entry[axis]})")
+                                elif abs(got - want) > TOLERANCE:
                                     problems.append(
                                         f"[{cid} #{i}] {axis} {got:.2f}px != token {want:g}px "
                                         f"(tolerance ±{TOLERANCE}px, {entry[axis]})")

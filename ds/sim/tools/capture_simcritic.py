@@ -9,6 +9,7 @@ Usage: uv run python ds/sim/tools/capture_simcritic.py
 import glob
 import os
 import shutil
+import tempfile
 import time
 import sys
 
@@ -18,8 +19,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sim_server import SIM_URL, serve  # noqa: E402
 
 OUT = "docs/plans/design-system-batch2/sim-critic"
-VANISH = "/tmp/vanish"
-DAY = "/tmp/day"
+VANISH = os.path.join(tempfile.gettempdir(), "vanish")
+DAY = os.path.join(tempfile.gettempdir(), "day")
 
 
 def compress(src, dst, max_w=390, colors=160):
@@ -133,8 +134,8 @@ def main():
             time.sleep(0.5)
             page.locator(".mds-project-switcher").first.tap()
             time.sleep(0.8)
-            page.screenshot(path="/tmp/scritic-scrim.png")
-            grab("library-note-sheet-scrim-click-dismiss.png", "/tmp/scritic-scrim.png")
+            page.screenshot(path=os.path.join(tempfile.gettempdir(), "scritic-scrim.png"))
+            grab("library-note-sheet-scrim-click-dismiss.png", os.path.join(tempfile.gettempdir(), "scritic-scrim.png"))
             y = page.evaluate(
                 "(() => { const p = document.querySelector('.mds-sheet-panel'); return Math.max(12, Math.round(p.getBoundingClientRect().top) - 40); })()")
             page.touchscreen.tap(195, y)
@@ -153,14 +154,14 @@ def main():
             page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
             page.wait_for_selector("[data-sim-screen]", timeout=8000)
             time.sleep(0.6)
-            page.screenshot(path="/tmp/scritic-tile200.png")
-            grab("library-note-tile-value-200.png", "/tmp/scritic-tile200.png")
+            page.screenshot(path=os.path.join(tempfile.gettempdir(), "scritic-tile200.png"))
+            grab("library-note-tile-value-200.png", os.path.join(tempfile.gettempdir(), "scritic-tile200.png"))
             # (3) ملاحظة المكتبة: قصّ عناوين شريط التبويبات عند 200%
             page.evaluate(
                 "() => { const el = document.querySelector('.mds-tab-bar'); if (el) el.scrollIntoView(false); }")
             time.sleep(0.3)
-            page.screenshot(path="/tmp/scritic-tabbar200.png")
-            grab("library-note-tabbar-labels-200.png", "/tmp/scritic-tabbar200.png")
+            page.screenshot(path=os.path.join(tempfile.gettempdir(), "scritic-tabbar200.png"))
+            grab("library-note-tabbar-labels-200.png", os.path.join(tempfile.gettempdir(), "scritic-tabbar200.png"))
             # (4) ملاحظة المكتبة: لفّ LaterChip (صفوف المالية عند 200%)
             pos = page.evaluate(
                 "(() => { const b=[...document.querySelectorAll('.mds-tab-bar button')].find(x=>x.textContent.includes('المالية')); const r=b.getBoundingClientRect(); return {x: Math.round(r.left+r.width/2), y: Math.round(r.top+r.height/2)}; })()")
@@ -169,8 +170,8 @@ def main():
             page.evaluate(
                 "() => { const el = [...document.querySelectorAll('.sim-later-chip')][0]; if (el) el.scrollIntoView({ block: 'center' }); }")
             time.sleep(0.4)
-            page.screenshot(path="/tmp/scritic-chip.png")
-            grab("library-note-laterchip-wrap-200.png", "/tmp/scritic-chip.png")
+            page.screenshot(path=os.path.join(tempfile.gettempdir(), "scritic-chip.png"))
+            grab("library-note-laterchip-wrap-200.png", os.path.join(tempfile.gettempdir(), "scritic-chip.png"))
             b.close()
 
     total = len(glob.glob(f"{OUT}/*.png"))

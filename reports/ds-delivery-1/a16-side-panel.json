@@ -1,0 +1,263 @@
+{
+  "chromium": {
+    "360-100": {
+      "entryHeight": 48,
+      "openedWithTitleFocused": true,
+      "overlay": {
+        "viewport": {
+          "w": 360,
+          "h": 780
+        },
+        "panel": {
+          "w": 304,
+          "h": 780,
+          "right": 0,
+          "left": 56
+        },
+        "radii": {
+          "topRight": "0px",
+          "topLeft": "24px",
+          "bottomRight": "0px",
+          "bottomLeft": "24px"
+        },
+        "layers": {
+          "panelZ": "40",
+          "scrimZ": "30",
+          "rootZ": "auto"
+        },
+        "strip": 56,
+        "scrimOpacity": "1",
+        "inertOutside": 4,
+        "focus": {
+          "id": "account-panel-title-live",
+          "tag": "h2"
+        },
+        "transition": "0.36s cubic-bezier(0.32, 0.72, 0, 1)"
+      },
+      "closeWays": {
+        "scrim": true,
+        "button": true,
+        "drag": true,
+        "escape": true,
+        "androidBack": true
+      },
+      "inertRestored": true,
+      "specimen": {
+        "panelW": 360,
+        "stripW": 56
+      }
+    },
+    "430-100": {
+      "entryHeight": 48,
+      "openedWithTitleFocused": true,
+      "overlay": {
+        "viewport": {
+          "w": 430,
+          "h": 780
+        },
+        "panel": {
+          "w": 360,
+          "h": 780,
+          "right": 0,
+          "left": 70
+        },
+        "radii": {
+          "topRight": "0px",
+          "topLeft": "24px",
+          "bottomRight": "0px",
+          "bottomLeft": "24px"
+        },
+        "layers": {
+          "panelZ": "40",
+          "scrimZ": "30",
+          "rootZ": "auto"
+        },
+        "strip": 70,
+        "scrimOpacity": "1",
+        "inertOutside": 4,
+        "focus": {
+          "id": "account-panel-title-live",
+          "tag": "h2"
+        },
+        "transition": "0.36s cubic-bezier(0.32, 0.72, 0, 1)"
+      },
+      "closeWays": {
+        "scrim": true,
+        "button": true,
+        "drag": true,
+        "escape": true,
+        "androidBack": true
+      },
+      "inertRestored": true,
+      "specimen": {
+        "panelW": 360,
+        "stripW": 56
+      }
+    },
+    "360-200": {
+      "overlay": {
+        "viewport": {
+          "w": 360,
+          "h": 780
+        },
+        "panel": {
+          "w": 304,
+          "h": 780,
+          "right": 0,
+          "left": 56
+        },
+        "radii": {
+          "topRight": "0px",
+          "topLeft": "24px",
+          "bottomRight": "0px",
+          "bottomLeft": "24px"
+        },
+        "layers": {
+          "panelZ": "40",
+          "scrimZ": "30",
+          "rootZ": "auto"
+        },
+        "strip": 56,
+        "scrimOpacity": "1",
+        "inertOutside": 4,
+        "focus": {
+          "id": "account-panel-title-live",
+          "tag": "h2"
+        },
+        "transition": "0.36s cubic-bezier(0.32, 0.72, 0, 1)"
+      },
+      "widthUnchanged": true
+    }
+  },
+  "webkit": {
+    "360-100": {
+      "entryHeight": 48,
+      "openedWithTitleFocused": true,
+      "overlay": {
+        "viewport": {
+          "w": 360,
+          "h": 780
+        },
+        "panel": {
+          "w": 304,
+          "h": 780,
+          "right": 0,
+          "left": 56
+        },
+        "radii": {
+          "topRight": "0px",
+          "topLeft": "24px",
+          "bottomRight": "0px",
+          "bottomLeft": "24px"
+        },
+        "layers": {
+          "panelZ": "40",
+          "scrimZ": "30",
+          "rootZ": "auto"
+        },
+        "strip": 56,
+        "scrimOpacity": "1",
+        "inertOutside": 4,
+        "focus": {
+          "id": "account-panel-title-live",
+          "tag": "h2"
+        },
+        "transition": "0.36s cubic-bezier(0.32, 0.72, 0, 1)"
+      },
+      "closeWays": {
+        "scrim": true,
+        "button": true,
+        "drag": true,
+        "escape": true,
+        "androidBack": true
+      },
+      "inertRestored": true,
+      "specimen": {
+        "panelW": 360,
+        "stripW": 56
+      }
+    },
+    "430-100": {
+      "entryHeight": 48,
+      "openedWithTitleFocused": true,
+      "overlay": {
+        "viewport": {
+          "w": 430,
+          "h": 780
+        },
+        "panel": {
+          "w": 360,
+          "h": 780,
+          "right": 0,
+          "left": 70
+        },
+        "radii": {
+          "topRight": "0px",
+          "topLeft": "24px",
+          "bottomRight": "0px",
+          "bottomLeft": "24px"
+        },
+        "layers": {
+          "panelZ": "40",
+          "scrimZ": "30",
+          "rootZ": "auto"
+        },
+        "strip": 70,
+        "scrimOpacity": "1",
+        "inertOutside": 4,
+        "focus": {
+          "id": "account-panel-title-live",
+          "tag": "h2"
+        },
+        "transition": "0.36s cubic-bezier(0.32, 0.72, 0, 1)"
+      },
+      "closeWays": {
+        "scrim": true,
+        "button": true,
+        "drag": true,
+        "escape": true,
+        "androidBack": true
+      },
+      "inertRestored": true,
+      "specimen": {
+        "panelW": 360,
+        "stripW": 56
+      }
+    },
+    "360-200": {
+      "overlay": {
+        "viewport": {
+          "w": 360,
+          "h": 780
+        },
+        "panel": {
+          "w": 304,
+          "h": 780,
+          "right": 0,
+          "left": 56
+        },
+        "radii": {
+          "topRight": "0px",
+          "topLeft": "24px",
+          "bottomRight": "0px",
+          "bottomLeft": "24px"
+        },
+        "layers": {
+          "panelZ": "40",
+          "scrimZ": "30",
+          "rootZ": "auto"
+        },
+        "strip": 56,
+        "scrimOpacity": "1",
+        "inertOutside": 4,
+        "focus": {
+          "id": "account-panel-title-live",
+          "tag": "h2"
+        },
+        "transition": "0.36s cubic-bezier(0.32, 0.72, 0, 1)"
+      },
+      "widthUnchanged": true
+    }
+  },
+  "_problems": []
+}

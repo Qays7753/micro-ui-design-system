@@ -1389,4 +1389,3 @@ warning: exhaustive rename detection was skipped due to too many files.
 warning: you may want to set your diff.renameLimit variable to at least 3143 and retry the command.
 warning: exhaustive rename detection was skipped due to too many files.
 warning: you may want to set your diff.renameLimit variable to at least 3143 and retry the command.
-

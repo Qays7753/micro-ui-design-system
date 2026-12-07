@@ -1,0 +1,10 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-tabular.py
+[exit 0 after 4.6s]
+
+--- stdout ---
+PASS ds-tabular/numbers/chromium | 2 tabular elements, widths equal, tabular-nums applied
+PASS ds-tabular/numbers/webkit | 2 tabular elements, widths equal, tabular-nums applied
+total: 2 ok, 0 failed
+
+--- stderr ---
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.

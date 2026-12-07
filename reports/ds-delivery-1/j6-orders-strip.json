@@ -1,0 +1,776 @@
+{
+  "chromium": {
+    "360": {
+      "100": {
+        "today": {
+          "sq": {
+            "w": 44,
+            "h": 44,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "16px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "selected": {
+          "sq": {
+            "w": 44,
+            "h": 44,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "16px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "attention": {
+          "sq": {
+            "w": 44,
+            "h": 44,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "16px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "plain": {
+          "sq": {
+            "w": 44,
+            "h": 44,
+            "radius": "12px",
+            "bg": "rgb(232, 236, 239)",
+            "border": "1px rgba(0, 0, 0, 0)"
+          },
+          "num": {
+            "text": "1",
+            "size": "16px",
+            "weight": "400",
+            "top": 1
+          },
+          "dot": {
+            "color": "rgb(91, 102, 108)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "cell": {
+          "w": 51.4,
+          "h": 48
+        },
+        "namesRow": 24,
+        "toggle": {
+          "w": 48,
+          "h": 48,
+          "tile": "40x40",
+          "isLast": true
+        }
+      },
+      "200": {
+        "today": {
+          "sq": {
+            "w": 44,
+            "h": 62,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "32px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "selected": {
+          "sq": {
+            "w": 44,
+            "h": 62,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "32px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "attention": {
+          "sq": {
+            "w": 44,
+            "h": 62,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "32px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "plain": {
+          "sq": {
+            "w": 44,
+            "h": 64,
+            "radius": "12px",
+            "bg": "rgb(232, 236, 239)",
+            "border": "1px rgba(0, 0, 0, 0)"
+          },
+          "num": {
+            "text": "1",
+            "size": "32px",
+            "weight": "400",
+            "top": 1
+          },
+          "dot": {
+            "color": "rgb(91, 102, 108)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "cell": {
+          "w": 51.4,
+          "h": 64
+        },
+        "namesRow": 24,
+        "toggle": {
+          "w": 48,
+          "h": 48,
+          "tile": "40x40",
+          "isLast": true
+        }
+      },
+      "toggleFlip": {
+        "toList": true,
+        "backToCalendar": true
+      }
+    },
+    "320": {
+      "100": {
+        "today": {
+          "sq": {
+            "w": 41.7,
+            "h": 41.7,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "16px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "selected": {
+          "sq": {
+            "w": 41.7,
+            "h": 41.7,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "16px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "attention": {
+          "sq": {
+            "w": 41.7,
+            "h": 41.7,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "16px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "plain": {
+          "sq": {
+            "w": 41.7,
+            "h": 41.7,
+            "radius": "12px",
+            "bg": "rgb(232, 236, 239)",
+            "border": "1px rgba(0, 0, 0, 0)"
+          },
+          "num": {
+            "text": "1",
+            "size": "16px",
+            "weight": "400",
+            "top": 1
+          },
+          "dot": {
+            "color": "rgb(91, 102, 108)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "cell": {
+          "w": 45.7,
+          "h": 48
+        },
+        "namesRow": 24,
+        "toggle": {
+          "w": 48,
+          "h": 48,
+          "tile": "40x40",
+          "isLast": true
+        }
+      },
+      "200": {
+        "today": {
+          "sq": {
+            "w": 41.7,
+            "h": 62,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "32px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "selected": {
+          "sq": {
+            "w": 41.7,
+            "h": 62,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "32px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "attention": {
+          "sq": {
+            "w": 41.7,
+            "h": 62,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "32px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "plain": {
+          "sq": {
+            "w": 41.7,
+            "h": 64,
+            "radius": "12px",
+            "bg": "rgb(232, 236, 239)",
+            "border": "1px rgba(0, 0, 0, 0)"
+          },
+          "num": {
+            "text": "1",
+            "size": "32px",
+            "weight": "400",
+            "top": 1
+          },
+          "dot": {
+            "color": "rgb(91, 102, 108)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "cell": {
+          "w": 45.7,
+          "h": 64
+        },
+        "namesRow": 24,
+        "toggle": {
+          "w": 48,
+          "h": 48,
+          "tile": "40x40",
+          "isLast": true
+        }
+      },
+      "toggleFlip": {
+        "toList": true,
+        "backToCalendar": true
+      }
+    }
+  },
+  "webkit": {
+    "360": {
+      "100": {
+        "today": {
+          "sq": {
+            "w": 44,
+            "h": 44,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "16px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "selected": {
+          "sq": {
+            "w": 44,
+            "h": 44,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "16px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "attention": {
+          "sq": {
+            "w": 44,
+            "h": 44,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "16px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "plain": {
+          "sq": {
+            "w": 44,
+            "h": 44,
+            "radius": "12px",
+            "bg": "rgb(232, 236, 239)",
+            "border": "1px rgba(0, 0, 0, 0)"
+          },
+          "num": {
+            "text": "1",
+            "size": "16px",
+            "weight": "400",
+            "top": 1
+          },
+          "dot": {
+            "color": "rgb(91, 102, 108)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "cell": {
+          "w": 51.4,
+          "h": 48
+        },
+        "namesRow": 24,
+        "toggle": {
+          "w": 48,
+          "h": 48,
+          "tile": "40x40",
+          "isLast": true
+        }
+      },
+      "200": {
+        "today": {
+          "sq": {
+            "w": 44,
+            "h": 62,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "32px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "selected": {
+          "sq": {
+            "w": 44,
+            "h": 62,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "32px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "attention": {
+          "sq": {
+            "w": 44,
+            "h": 62,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "32px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "plain": {
+          "sq": {
+            "w": 44,
+            "h": 64,
+            "radius": "12px",
+            "bg": "rgb(232, 236, 239)",
+            "border": "1px rgba(0, 0, 0, 0)"
+          },
+          "num": {
+            "text": "1",
+            "size": "32px",
+            "weight": "400",
+            "top": 1
+          },
+          "dot": {
+            "color": "rgb(91, 102, 108)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "cell": {
+          "w": 51.4,
+          "h": 64
+        },
+        "namesRow": 24,
+        "toggle": {
+          "w": 48,
+          "h": 48,
+          "tile": "40x40",
+          "isLast": true
+        }
+      },
+      "toggleFlip": {
+        "toList": true,
+        "backToCalendar": true
+      }
+    },
+    "320": {
+      "100": {
+        "today": {
+          "sq": {
+            "w": 41.7,
+            "h": 41.7,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "16px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "selected": {
+          "sq": {
+            "w": 41.7,
+            "h": 41.7,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "16px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "attention": {
+          "sq": {
+            "w": 41.7,
+            "h": 41.7,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "16px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "plain": {
+          "sq": {
+            "w": 41.7,
+            "h": 41.7,
+            "radius": "12px",
+            "bg": "rgb(232, 236, 239)",
+            "border": "1px rgba(0, 0, 0, 0)"
+          },
+          "num": {
+            "text": "1",
+            "size": "16px",
+            "weight": "400",
+            "top": 1
+          },
+          "dot": {
+            "color": "rgb(91, 102, 108)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "cell": {
+          "w": 45.7,
+          "h": 48
+        },
+        "namesRow": 24,
+        "toggle": {
+          "w": 48,
+          "h": 48,
+          "tile": "40x40",
+          "isLast": true
+        }
+      },
+      "200": {
+        "today": {
+          "sq": {
+            "w": 41.7,
+            "h": 62,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "32px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "selected": {
+          "sq": {
+            "w": 41.7,
+            "h": 62,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "32px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "attention": {
+          "sq": {
+            "w": 41.7,
+            "h": 62,
+            "radius": "12px",
+            "bg": "rgb(14, 62, 70)",
+            "border": "2px rgb(14, 62, 70)"
+          },
+          "num": {
+            "text": "7",
+            "size": "32px",
+            "weight": "500",
+            "top": 2
+          },
+          "dot": {
+            "color": "rgb(138, 82, 0)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "plain": {
+          "sq": {
+            "w": 41.7,
+            "h": 64,
+            "radius": "12px",
+            "bg": "rgb(232, 236, 239)",
+            "border": "1px rgba(0, 0, 0, 0)"
+          },
+          "num": {
+            "text": "1",
+            "size": "32px",
+            "weight": "400",
+            "top": 1
+          },
+          "dot": {
+            "color": "rgb(91, 102, 108)",
+            "top": 4
+          },
+          "dotsCount": 1
+        },
+        "cell": {
+          "w": 45.7,
+          "h": 64
+        },
+        "namesRow": 24,
+        "toggle": {
+          "w": 48,
+          "h": 48,
+          "tile": "40x40",
+          "isLast": true
+        }
+      },
+      "toggleFlip": {
+        "toList": true,
+        "backToCalendar": true
+      }
+    }
+  },
+  "problems": [],
+  "verdict": "شريط «الطلبات»: المربع 44 (و41.7 على 320 — الخلية − 4، الاستثناء الموثق) وradius.md على surface-well، والرقم body في أعلاه (4 من الحافة) والنقطة الواحدة داخله على 4 تحته، واليوم بالحلقة وbody-strong، والمحدد بتعبة brand-anchor والنقطة on-anchor، والانتباه بلون dot-attention مختلفًا عن العادية، والخلية 48. البلاطة في النهاية: 40 داخل 48 وهي آخر عنصر، وتقلب التقويم/القائمة في الاتجاهين. عند 200% يطول المربع مع الرقم والنقطة تبقى."
+}

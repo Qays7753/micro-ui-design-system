@@ -1,0 +1,18 @@
+FAIL ds-states/interaction/webkit | 686 interactive elements, 24 violations
+FAIL ds-states/violation/webkit | «ورشة الياسمين للخياطةورش» ورقة لا تُغلق (Escape والخلفية كلاهما يفشل — 23.11/23.15)
+FAIL ds-states/violation/webkit | <button> «الإشعارات، غير مقروءان» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | «ورشة الياسمين للخياطةورش» ورقة لا تُغلق (Escape والخلفية كلاهما يفشل — 23.11/23.15)
+FAIL ds-states/violation/webkit | <button> «الإشعارات، غير مقروءان» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | «ورشة الياسمين للخياطةورش» ورقة لا تُغلق (Escape والخلفية كلاهما يفشل — 23.11/23.15)
+FAIL ds-states/violation/webkit | <button> «عمر الزعبي، سائق. الحساب والإعدا» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | <button> «ورشة الياسمين للخياطة، مالك. الح» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | «سسلمى الحورانيورشة الياس» ورقة لا تُغلق (Escape والخلفية كلاهما يفشل — 23.11/23.15)
+FAIL ds-states/violation/webkit | <button> «عمر الزعبي، سائق. الحساب والإعدا» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | «سسلمى الحورانيورشة الياس» ورقة لا تُغلق (Escape والخلفية كلاهما يفشل — 23.11/23.15)
+FAIL ds-states/violation/webkit | <button> «بيع أو طلب» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | <button> «تحصيل وسداد» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | <button> «إيداع وسحب» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | <button> «بيع أو طلب» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | <button> «تحصيل وسداد» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+total: 0 ok, 16 failed
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.

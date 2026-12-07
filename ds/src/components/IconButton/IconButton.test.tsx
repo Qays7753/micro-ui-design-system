@@ -1,4 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { DensityProvider } from '../../lib/density';
 import { IconButton } from './IconButton';
@@ -90,3 +92,91 @@ describe('IconButton (BRIEF 23.2, 23.3)', () => {
 
 import { ar } from '../../i18n/ar';
 const LABEL = ar['button.back'].text;
+
+describe('IconButton under flex-row pressure (DIAGNOSIS-PHONE #25 — أ17)', () => {
+  it('the box holds its ground: flex none and the touch-min-derived floors', () => {
+    const css = readFileSync(join(__dirname, 'IconButton.css'), 'utf8');
+    expect(css).toContain('flex: none');
+    expect(css).toContain('min-width: var(--mds-size-icon-button)');
+    expect(css).toContain('min-height: var(--mds-size-icon-button)');
+    expect(css).toContain('width: var(--mds-size-icon-button)');
+    expect(css).toContain('height: var(--mds-size-icon-button)');
+  });
+});
+
+describe('IconButton variant="secondary" (MAIN-SCREENS-1.1 §1.1 — ج2)', () => {
+  it('default stays plain: no tile, no secondary class (no default change)', () => {
+    const { container } = render(
+      <IconButton label={LABEL}>
+        <svg />
+      </IconButton>,
+    );
+    expect(container.querySelector('.mds-icon-button--secondary')).toBeNull();
+    expect(container.querySelector('.mds-icon-button-tile')).toBeNull();
+  });
+
+  it('secondary renders the 40 tile inside the SAME 48 touch button, icon after it', () => {
+    const { container } = render(
+      <IconButton label={LABEL} variant="secondary">
+        <svg data-testid="icon" />
+      </IconButton>,
+    );
+    const button = screen.getByRole('button', { name: LABEL });
+    const tile = container.querySelector('.mds-icon-button-tile');
+    expect(tile).not.toBeNull();
+    // The tile is aria-hidden (decoration — the button itself names itself).
+    expect(tile?.getAttribute('aria-hidden')).toBe('true');
+    // The measure hook rides the tile (data-ds-check="icon-button-secondary").
+    expect(tile?.getAttribute('data-ds-check')).toBe('icon-button-secondary');
+    // The icon renders after the tile in DOM order (paints above it).
+    expect(container.querySelector('[data-testid="icon"]')?.previousElementSibling).toBe(tile);
+    // The touch box keeps the plain 48 discipline (not shrunk to 40).
+    expect(button.className).not.toContain('mds-icon-button--large');
+  });
+
+  it('the tile geometry rides the tokens: bar-button 40 inside touch-min 48', () => {
+    const css = readFileSync(join(__dirname, 'IconButton.css'), 'utf8');
+    expect(css).toContain('width: var(--mds-size-bar-button)');
+    expect(css).toContain('height: var(--mds-size-bar-button)');
+    // Border INCLUDED — content-box would grow the tile to 42 (measured,
+    // both engines, before the fix).
+    expect(css).toContain('box-sizing: border-box');
+    // The tile centers inside whatever box the button has (48 regular,
+    // 56 driver) — margin: auto on an inset: 0 sized box.
+    expect(css).toContain('inset: 0');
+    expect(css).toContain('margin: auto');
+    // The family treatment: surface fill, hairline edge, radius.md.
+    expect(css).toContain('background-color: var(--mds-color-surface)');
+    expect(css).toContain('border: var(--mds-border-hairline) solid var(--mds-color-surface-edge)');
+    expect(css).toContain('border-radius: var(--mds-radius-md)');
+    // Pressed: surface-pressed on the tile + the press scale ON THE BUTTON
+    // (23.2 reads the interactive element's own computed style).
+    expect(css).toContain('.mds-icon-button--secondary:active,');
+    expect(css).toContain('transform: scale(var(--mds-motion-press-in-scale-button))');
+    // The plain circle press no longer paints behind the secondary tile.
+    expect(css).toContain('.mds-icon-button:not(.mds-icon-button--secondary):active');
+  });
+
+  it('secondary still names itself and fires onPress through the same press hook', () => {
+    const onPress = vi.fn();
+    render(
+      <IconButton label={LABEL} variant="secondary" onPress={onPress}>
+        <svg />
+      </IconButton>,
+    );
+    const button = screen.getByRole('button', { name: LABEL });
+    fireEvent.pointerDown(button);
+    fireEvent.pointerUp(button);
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('secondary rides the driver density box too (56), the tile still centers', () => {
+    const { container } = render(
+      <IconButton label={LABEL} variant="secondary" density="large">
+        <svg />
+      </IconButton>,
+    );
+    expect(container.querySelector('.mds-icon-button--large')).not.toBeNull();
+    expect(container.querySelector('.mds-icon-button-tile')).not.toBeNull();
+  });
+});

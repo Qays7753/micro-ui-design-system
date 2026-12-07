@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { formatPeriod, normalizePeriod, stepPeriod, weekStartOf } from '../../lib/format-period';
 import { PeriodSwitcher } from './PeriodSwitcher';
+import { PeriodSwitcherStates } from './PeriodSwitcher.states';
 import type { PeriodValue } from './PeriodSwitcher.types';
 
 afterEach(() => {
@@ -227,5 +228,35 @@ describe('PeriodSwitcher (BATCH2-SPECS §1.27)', () => {
       size: 'month',
       start: '01/11/2026',
     });
+  });
+});
+
+
+describe('PeriodSwitcher trailing (MAIN-SCREENS-1.1 §4.1, unit ج6)', () => {
+  it("renders the trailing node at the row's END, after the jump button", () => {
+    const { container } = render(
+      <PeriodSwitcher
+        value={{ size: 'month', start: '01/10/2026' }}
+        items={['month']}
+        onChange={() => undefined}
+        trailing={<button type="button" className="lab-toggle">T</button>}
+      />,
+    );
+    const row = container.querySelector('.mds-period-switcher') as HTMLElement;
+    // the live region is the row's own last node — the trailing rides
+    // right before it, after the jump button
+    const kids = Array.from(row.children).filter((k) => !k.classList.contains('mds-visually-hidden'));
+    expect(kids[kids.length - 1].className).toContain('lab-toggle');
+    expect(kids[kids.length - 2].className).toContain('mds-period-jump');
+    expect(PeriodSwitcherStates).toContain('trailing-tile');
+  });
+
+  it('an absent trailing keeps the row exactly as it is (no extra node)', () => {
+    const { container } = render(
+      <PeriodSwitcher value={{ size: 'month', start: '01/11/2026' }} items={['month']} onChange={() => undefined} />,
+    );
+    const row = container.querySelector('.mds-period-switcher') as HTMLElement;
+    const kids = Array.from(row.children);
+    expect(kids[kids.length - 1].classList.contains('mds-visually-hidden')).toBe(true);
   });
 });

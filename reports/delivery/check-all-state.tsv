@@ -1,0 +1,35 @@
+ds-banned	total: 5 ok, 0 failed
+ds-props	total: 2 ok, 0 failed
+ds-copy	total: 3 ok, 0 failed
+ds-raw-values	total: 1 ok, 0 failed
+ds-imports	total: 4 ok, 0 failed
+ds-dup	total: 1 ok, 0 failed
+ds-money	total: 2 ok, 0 failed
+ds-motion	total: 2 ok, 0 failed
+ds-tabular	total: 2 ok, 0 failed
+ds-standalone-mode	total: 2 ok, 0 failed
+ds-structure	total: 2 ok, 0 failed
+ds-registry	total: 3 ok, 0 failed
+ds-compose	total: 2 ok, 0 failed
+ds-signal	total: 2 ok, 0 failed
+ds-small-screen	total: 2 ok, 0 failed
+ds-measure	total: 1 ok, 2 failed
+ds-layout	total: 2 ok, 0 failed
+ds-a11y	total: 2 ok, 0 failed
+ds-bidi	total: 2 ok, 0 failed
+ds-font-shift	total: 2 ok, 0 failed
+ds-browsers	total: 3 ok, 0 failed
+ds-lowend	total: 3 ok, 0 failed
+ds-consumer	total: 6 ok, 0 failed
+ds-hidden-amounts	total: 2 ok, 0 failed
+ds-states	total: 1 ok, 32 failed
+ds-lab-fresh	total: 1 ok, 0 failed
+ds-lab-open	total: 2 ok, 0 failed
+ds-lab-live	total: 2 ok, 8 failed
+ds-states/chromium	604 elements via slices 0:40+40:120+120:280+280:440+440:604 — total: 0 failed (after fixes)
+ds-states/webkit	same slices — total: 0 failed (after fixes)
+ds-lab-live/chromium	full catalog run (706 pressed) — 4 inert → fixed (favorites wiring + --selected class, 200bcc6e); final parallel rerun running
+ds-lab-live/final	both engines full-target run launched after cb8a4ecb (garden-2 wired)
+ds-lab-live/final	ZERO failures on BOTH engines, full target (?view=catalog&tools=1): catalog 706 pressed + compose 21 pressed, view toggle flips (post dd40e26e; logs download/lab-live-final-*.log)
+ds-lab-live/jclosure	chromium+webkit	full target (?view=catalog&tools=1): catalog 719 pressed + compose 21 per engine, ZERO failures (logs download/lab-live-jclosure-*.log)
+ds-states/jclosure	chromium	full run: 9 timing flaps on the 625-element page; slice proof: 0-100/100-550/545-560/550-625 ALL zero (download/ds-states-jclosure-chromium.log + sl2/sl3)

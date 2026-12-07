@@ -45,6 +45,21 @@
   font-weight: var(--mds-type-label-strong-weight);
 }
 
+/* أ17 (DIAGNOSIS-PHONE #23 — the owner's ruling: judge by the ACTUAL
+   touch region): the sm's 48-zone no longer trusts the container row —
+   the diagnosis's live measurement caught the row giving 44 (the drawn
+   pill) and nothing more. The DRAWN pill stays 44 (size.button-
+   compact); the touch region grows to size.touch-min through an
+   out-of-flow pseudo box — pointer events on a pseudo's box hit its
+   originating element, the library's own expansion idiom. The
+   density=large sm (48 already) extends nothing. */
+.mds-button--sm:not(.mds-button--large)::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--mds-size-button-compact) - var(--mds-size-touch-min)) / 2);
+}
+
 /* أ2 (spec 2.3.3): the driver density — md+large rides size.touch-driver
    (56); sm+large rides size.button-compact-large (48, its 56 touch from
    the container row like sm's 48 from its own). The font never grows
