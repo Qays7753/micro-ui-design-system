@@ -1,0 +1,115 @@
+{
+  "chromium": {
+    "ورشة الياسمين للخياطة، م": {
+      "opened": [
+        "ورشة الياسمين للخياطةورش@"
+      ],
+      "gateFlow": {
+        "closed": true,
+        "ms": 514,
+        "rounds": 1
+      },
+      "generousFlow": null
+    },
+    "حلويات بيت الريف، مالك. ": {
+      "opened": [
+        "ورشة الياسمين للخياطةورش@"
+      ],
+      "gateFlow": {
+        "closed": true,
+        "ms": 517,
+        "rounds": 1
+      },
+      "generousFlow": null
+    },
+    "عمر الزعبي، سائق. الحساب": {
+      "opened": [
+        "ورشة الياسمين للخياطةورش@"
+      ],
+      "gateFlow": {
+        "closed": true,
+        "ms": 517,
+        "rounds": 1
+      },
+      "generousFlow": null
+    },
+    "يزن القضاة، سائق. الحساب": {
+      "opened": [
+        "ورشة الياسمين للخياطةورش@"
+      ],
+      "gateFlow": {
+        "closed": true,
+        "ms": 516,
+        "rounds": 1
+      },
+      "generousFlow": null
+    }
+  },
+  "webkit": {
+    "ورشة الياسمين للخياطة، م": {
+      "opened": [
+        "ورشة الياسمين للخياطةورش@"
+      ],
+      "gateFlow": {
+        "closed": true,
+        "ms": 765,
+        "rounds": 2
+      },
+      "generousFlow": null
+    },
+    "حلويات بيت الريف، مالك. ": {
+      "opened": [
+        "ورشة الياسمين للخياطةورش@"
+      ],
+      "gateFlow": {
+        "closed": true,
+        "ms": 763,
+        "rounds": 2
+      },
+      "generousFlow": null
+    },
+    "عمر الزعبي، سائق. الحساب": {
+      "opened": [
+        "ورشة الياسمين للخياطةورش@"
+      ],
+      "gateFlow": {
+        "closed": true,
+        "ms": 761,
+        "rounds": 2
+      },
+      "generousFlow": null
+    },
+    "يزن القضاة، سائق. الحساب": {
+      "opened": [
+        "ورشة الياسمين للخياطةورش@"
+      ],
+      "gateFlow": {
+        "closed": true,
+        "ms": 754,
+        "rounds": 2
+      },
+      "generousFlow": null
+    }
+  },
+  "verdicts": [
+    "chromium/ورشة الياسمين للخياطة، م: closed by the gate flow in 514ms (1 rounds)",
+    "chromium/حلويات بيت الريف، مالك. : closed by the gate flow in 517ms (1 rounds)",
+    "chromium/عمر الزعبي، سائق. الحساب: closed by the gate flow in 517ms (1 rounds)",
+    "chromium/يزن القضاة، سائق. الحساب: closed by the gate flow in 516ms (1 rounds)",
+    "webkit/ورشة الياسمين للخياطة، م: closed by the gate flow in 765ms (2 rounds)",
+    "webkit/حلويات بيت الريف، مالك. : closed by the gate flow in 763ms (2 rounds)",
+    "webkit/عمر الزعبي، سائق. الحساب: closed by the gate flow in 761ms (2 rounds)",
+    "webkit/يزن القضاة، سائق. الحساب: closed by the gate flow in 754ms (2 rounds)"
+  ],
+  "problems": [],
+  "reviewer-case-webkit": {
+    "gateFlow": {
+      "closed": true,
+      "ms": 775,
+      "rounds": 2,
+      "stillOpen": []
+    },
+    "note": "the live demo switched to the reviewer role first (the scan's own role-button press), then the entry pressed — the reviewer panel closes too, measured in isolation."
+  },
+  "final-verdict": "الحكم بالقياس: توقيت بوابة، لا عيب مكوّن. اللوحة تُغلق فعلًا على المحركين في كل القياسات المعزولة (chromium: 514–517ms بجولة واحدة؛ webkit: 754–775ms بجولتين، ولوحة المراجع كذلك 775ms)، بينما فشل الإغلاق في الجولات الكاملة/الشرائح تحت حمل المسح نفسه ثلاث مرات على webkit وحده (هوية الورقة = أول 24 حرفًا من نص اللوحة). البوابة لم تُخفَّف، والحكم مسجَّل."
+}

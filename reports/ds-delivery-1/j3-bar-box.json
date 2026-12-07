@@ -1,0 +1,368 @@
+{
+  "chromium": {
+    "360": {
+      "100": {
+        "box": {
+          "w": 176,
+          "h": 48,
+          "touch": "48px",
+          "hasPopup": "dialog",
+          "expanded": "false",
+          "caret": false
+        },
+        "tile": {
+          "w": 168,
+          "h": 40,
+          "top": 4,
+          "insetStart": 4,
+          "bg": "rgb(255, 255, 255)",
+          "border": "1px"
+        },
+        "mark": {
+          "w": 32,
+          "h": 32
+        },
+        "dot": {
+          "w": 8,
+          "h": 8,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "corner": {
+            "topGap": -2,
+            "endGapInline": 2
+          }
+        },
+        "name": {
+          "text": "ورشة الياسمين للخياطة",
+          "oneLine": "nowrap",
+          "overflow": "hidden",
+          "weight": "600",
+          "size": "14px"
+        },
+        "role": {
+          "text": "مالك",
+          "display": "block",
+          "size": "12px"
+        },
+        "measurer": false
+      },
+      "200": {
+        "box": {
+          "w": 176,
+          "h": 48,
+          "touch": "48px",
+          "hasPopup": "dialog",
+          "expanded": "false",
+          "caret": false
+        },
+        "tile": {
+          "w": 168,
+          "h": 40,
+          "top": 4,
+          "insetStart": 4,
+          "bg": "rgb(255, 255, 255)",
+          "border": "1px"
+        },
+        "mark": {
+          "w": 32,
+          "h": 32
+        },
+        "dot": {
+          "w": 8,
+          "h": 8,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "corner": {
+            "topGap": -2,
+            "endGapInline": 2
+          }
+        },
+        "name": {
+          "text": "ورشة الياسمين للخياطة",
+          "oneLine": "nowrap",
+          "overflow": "hidden",
+          "weight": "600",
+          "size": "28px"
+        },
+        "role": {
+          "text": "مالك",
+          "display": "none",
+          "size": "24px"
+        },
+        "measurer": false
+      }
+    },
+    "320": {
+      "100": {
+        "box": {
+          "w": 144,
+          "h": 48,
+          "touch": "48px",
+          "hasPopup": "dialog",
+          "expanded": "false",
+          "caret": false
+        },
+        "tile": {
+          "w": 136,
+          "h": 40,
+          "top": 4,
+          "insetStart": 4,
+          "bg": "rgb(255, 255, 255)",
+          "border": "1px"
+        },
+        "mark": {
+          "w": 32,
+          "h": 32
+        },
+        "dot": {
+          "w": 8,
+          "h": 8,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "corner": {
+            "topGap": -2,
+            "endGapInline": 2
+          }
+        },
+        "name": {
+          "text": "ورشة الياسمين للخياطة",
+          "oneLine": "nowrap",
+          "overflow": "hidden",
+          "weight": "600",
+          "size": "14px"
+        },
+        "role": {
+          "text": "مالك",
+          "display": "block",
+          "size": "12px"
+        },
+        "measurer": false
+      },
+      "200": {
+        "box": {
+          "w": 144,
+          "h": 48,
+          "touch": "48px",
+          "hasPopup": "dialog",
+          "expanded": "false",
+          "caret": false
+        },
+        "tile": {
+          "w": 136,
+          "h": 40,
+          "top": 4,
+          "insetStart": 4,
+          "bg": "rgb(255, 255, 255)",
+          "border": "1px"
+        },
+        "mark": {
+          "w": 32,
+          "h": 32
+        },
+        "dot": {
+          "w": 8,
+          "h": 8,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "corner": {
+            "topGap": -2,
+            "endGapInline": 2
+          }
+        },
+        "name": {
+          "text": "ورشة الياسمين للخياطة",
+          "oneLine": "nowrap",
+          "overflow": "hidden",
+          "weight": "600",
+          "size": "28px"
+        },
+        "role": {
+          "text": "مالك",
+          "display": "none",
+          "size": "24px"
+        },
+        "measurer": false
+      }
+    }
+  },
+  "webkit": {
+    "360": {
+      "100": {
+        "box": {
+          "w": 176,
+          "h": 48,
+          "touch": "48px",
+          "hasPopup": "dialog",
+          "expanded": "false",
+          "caret": false
+        },
+        "tile": {
+          "w": 168,
+          "h": 40,
+          "top": 4,
+          "insetStart": 4,
+          "bg": "rgb(255, 255, 255)",
+          "border": "1px"
+        },
+        "mark": {
+          "w": 32,
+          "h": 32
+        },
+        "dot": {
+          "w": 8,
+          "h": 8,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "corner": {
+            "topGap": -2,
+            "endGapInline": 2
+          }
+        },
+        "name": {
+          "text": "ورشة الياسمين للخياطة",
+          "oneLine": "nowrap",
+          "overflow": "hidden",
+          "weight": "600",
+          "size": "14px"
+        },
+        "role": {
+          "text": "مالك",
+          "display": "block",
+          "size": "12px"
+        },
+        "measurer": false
+      },
+      "200": {
+        "box": {
+          "w": 176,
+          "h": 48,
+          "touch": "48px",
+          "hasPopup": "dialog",
+          "expanded": "false",
+          "caret": false
+        },
+        "tile": {
+          "w": 168,
+          "h": 40,
+          "top": 4,
+          "insetStart": 4,
+          "bg": "rgb(255, 255, 255)",
+          "border": "1px"
+        },
+        "mark": {
+          "w": 32,
+          "h": 32
+        },
+        "dot": {
+          "w": 8,
+          "h": 8,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "corner": {
+            "topGap": -2,
+            "endGapInline": 2
+          }
+        },
+        "name": {
+          "text": "ورشة الياسمين للخياطة",
+          "oneLine": "nowrap",
+          "overflow": "hidden",
+          "weight": "600",
+          "size": "28px"
+        },
+        "role": {
+          "text": "مالك",
+          "display": "none",
+          "size": "24px"
+        },
+        "measurer": false
+      }
+    },
+    "320": {
+      "100": {
+        "box": {
+          "w": 144,
+          "h": 48,
+          "touch": "48px",
+          "hasPopup": "dialog",
+          "expanded": "false",
+          "caret": false
+        },
+        "tile": {
+          "w": 136,
+          "h": 40,
+          "top": 4,
+          "insetStart": 4,
+          "bg": "rgb(255, 255, 255)",
+          "border": "1px"
+        },
+        "mark": {
+          "w": 32,
+          "h": 32
+        },
+        "dot": {
+          "w": 8,
+          "h": 8,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "corner": {
+            "topGap": -2,
+            "endGapInline": 2
+          }
+        },
+        "name": {
+          "text": "ورشة الياسمين للخياطة",
+          "oneLine": "nowrap",
+          "overflow": "hidden",
+          "weight": "600",
+          "size": "14px"
+        },
+        "role": {
+          "text": "مالك",
+          "display": "block",
+          "size": "12px"
+        },
+        "measurer": false
+      },
+      "200": {
+        "box": {
+          "w": 144,
+          "h": 48,
+          "touch": "48px",
+          "hasPopup": "dialog",
+          "expanded": "false",
+          "caret": false
+        },
+        "tile": {
+          "w": 136,
+          "h": 40,
+          "top": 4,
+          "insetStart": 4,
+          "bg": "rgb(255, 255, 255)",
+          "border": "1px"
+        },
+        "mark": {
+          "w": 32,
+          "h": 32
+        },
+        "dot": {
+          "w": 8,
+          "h": 8,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "corner": {
+            "topGap": -2,
+            "endGapInline": 2
+          }
+        },
+        "name": {
+          "text": "ورشة الياسمين للخياطة",
+          "oneLine": "nowrap",
+          "overflow": "hidden",
+          "weight": "600",
+          "size": "28px"
+        },
+        "role": {
+          "text": "مالك",
+          "display": "none",
+          "size": "24px"
+        },
+        "measurer": false
+      }
+    }
+  },
+  "problems": [],
+  "verdict": "مربع الحساب appearance=\"bar\": لمس 48 وبلاطة 40 بإزاحة 4 من كل جهة (المرئي = اللمس − 8، وحساب 1.5: 192 لمسًا و184 مرئيًا على 320)، والعلامة 32، والنقطة 8×8 بحلقة 2 على زاوية العلامة العليا عند النهاية، وبلا سهم، وبحوار aria. عند 200% يخطر سطر الدور بالمقيّس العابر وتبقى البلاطة 40."
+}
