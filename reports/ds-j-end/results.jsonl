@@ -1,0 +1,29 @@
+{"gate": "build", "status": "FAIL", "rc": 1, "tail": "Node.js v24.23.0", "seconds": 0.0, "log": "reports/ds-j-end/logs/build.log"}
+{"gate": "standalone", "status": "FAIL", "rc": 1, "tail": "Node.js v24.23.0", "seconds": 0.1, "log": "reports/ds-j-end/logs/standalone.log"}
+{"gate": "catalog", "status": "OK", "rc": 0, "tail": "Catalog: 15 families, 8 explicit variants, 15 compositions, paths and inventory OK", "seconds": 0.0, "log": "reports/ds-j-end/logs/catalog.log"}
+{"gate": "manifest", "status": "OK", "rc": 0, "tail": "CHECK OK: MANIFEST.json مطابق للمصدر (861 مدخلًا، قراءة فقط)", "seconds": 1.7, "log": "reports/ds-j-end/logs/manifest.log"}
+{"gate": "package", "status": "FAIL", "rc": 1, "tail": "Node.js v24.23.0", "seconds": 0.0, "log": "reports/ds-j-end/logs/package.log"}
+{"gate": "static", "status": "FAIL", "rc": 1, "tail": "1144/1145 PASS", "seconds": 5.9, "log": "reports/ds-j-end/logs/static.log"}
+{"gate": "lint", "status": "FAIL", "rc": 127, "tail": "> eslint components shared", "seconds": 0.1, "log": "reports/ds-j-end/logs/lint.log"}
+{"gate": "link-check", "status": "OK", "rc": 0, "tail": "link-check: 346 files, 0 with broken links", "seconds": 0.2, "log": "reports/ds-j-end/logs/link-check.log"}
+{"gate": "hardcoded-text", "status": "OK", "rc": 0, "tail": "hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة", "seconds": 0.2, "log": "reports/ds-j-end/logs/hardcoded-text.log"}
+{"gate": "labels-doc", "status": "OK", "rc": 0, "tail": "CHECK OK: docs/LABELS.md مطابق للمصدر", "seconds": 0.0, "log": "reports/ds-j-end/logs/labels-doc.log"}
+{"gate": "ds-raw-values", "status": "FAIL", "rc": 1, "tail": "total: 0 ok, 7 failed", "seconds": 0.3, "log": "reports/ds-j-end/logs/ds-raw-values.log"}
+{"gate": "ds-banned", "status": "OK", "rc": 0, "tail": "total: 5 ok, 0 failed", "seconds": 4.5, "log": "reports/ds-j-end/logs/ds-banned.log"}
+{"gate": "ds-structure", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 0.1, "log": "reports/ds-j-end/logs/ds-structure.log"}
+{"gate": "ds-props", "status": "FAIL", "rc": 1, "tail": "total: 1 ok, 4 failed", "seconds": 0.3, "log": "reports/ds-j-end/logs/ds-props.log"}
+{"gate": "ds-imports", "status": "OK", "rc": 0, "tail": "total: 4 ok, 0 failed", "seconds": 0.5, "log": "reports/ds-j-end/logs/ds-imports.log"}
+{"gate": "ds-dup", "status": "OK", "rc": 0, "tail": "total: 1 ok, 0 failed", "seconds": 0.1, "log": "reports/ds-j-end/logs/ds-dup.log"}
+{"gate": "ds-copy", "status": "FAIL", "rc": 1, "tail": "total: 2 ok, 2 failed", "seconds": 0.5, "log": "reports/ds-j-end/logs/ds-copy.log"}
+{"gate": "ds-browsers", "status": "OK", "rc": 0, "tail": "total: 3 ok, 0 failed", "seconds": 0.1, "log": "reports/ds-j-end/logs/ds-browsers.log"}
+{"gate": "ds-consumer", "status": "OK", "rc": 0, "tail": "total: 6 ok, 0 failed", "seconds": 14.0, "log": "reports/ds-j-end/logs/ds-consumer.log"}
+{"gate": "ds-lowend", "status": "OK", "rc": 0, "tail": "total: 3 ok, 0 failed", "seconds": 0.1, "log": "reports/ds-j-end/logs/ds-lowend.log"}
+{"gate": "build", "status": "OK", "rc": 0, "tail": "package build: OK (dist/ 464 files: esm 33, iife 25, css 21+)", "seconds": 0.4, "log": "reports/ds-j-end/logs/build.log"}
+{"gate": "standalone", "status": "OK", "rc": 0, "tail": "CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت", "seconds": 0.4, "log": "reports/ds-j-end/logs/standalone.log"}
+{"gate": "package", "status": "OK", "rc": 0, "tail": "package check: OK (24 entries build, ESM exports verified, no side effects at import, types for every entry)", "seconds": 0.4, "log": "reports/ds-j-end/logs/package.log"}
+{"gate": "static", "status": "FAIL", "rc": 1, "tail": "1144/1145 PASS", "seconds": 5.5, "log": "reports/ds-j-end/logs/static.log"}
+{"gate": "lint", "status": "OK", "rc": 0, "tail": "> eslint components shared", "seconds": 1.0, "log": "reports/ds-j-end/logs/lint.log"}
+{"gate": "ds-raw-values", "status": "OK", "rc": 0, "tail": "total: 1 ok, 0 failed", "seconds": 0.3, "log": "reports/ds-j-end/logs/ds-raw-values.log"}
+{"gate": "ds-props", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 0.3, "log": "reports/ds-j-end/logs/ds-props.log"}
+{"gate": "ds-copy", "status": "OK", "rc": 0, "tail": "total: 3 ok, 0 failed", "seconds": 0.5, "log": "reports/ds-j-end/logs/ds-copy.log"}
+{"gate": "static", "status": "OK", "rc": 0, "tail": "1145/1145 PASS", "seconds": 5.6, "log": "reports/ds-j-end/logs/static.log"}

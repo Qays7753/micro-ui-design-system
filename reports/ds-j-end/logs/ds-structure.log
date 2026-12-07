@@ -1,0 +1,3 @@
+PASS ds-structure/closed-list | 130 sanctioned components (batch-1 S0 + batch-2 tables in their REPORTs)
+PASS ds-structure/components | 128 component folders, all in the closed list with ('{name}.tsx', '{name}.css', 'index.ts') files
+total: 2 ok, 0 failed

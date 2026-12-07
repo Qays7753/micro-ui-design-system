@@ -1,0 +1,4 @@
+PASS ds-copy/hardcoded-arabic | 747 files in components/lib/icons, zero hardcoded Arabic
+PASS ds-copy/bypasses-override | 523 component/lib files, zero direct `ar` imports — every text flows through the 3ج.1 mechanism
+PASS ds-copy/dictionary | 1476 entries (+1 domain file): nine kinds, word ceilings, 24.2/24.3 bans — clean
+total: 3 ok, 0 failed
