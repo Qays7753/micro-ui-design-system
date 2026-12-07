@@ -20,24 +20,29 @@
  */
 import {
   AgendaList,
+  Button,
   ConfirmSheet,
   DayTimeline,
   Disclosure,
   FilterChips,
+  HeroSurface,
+  NavOrdersIcon,
+  OrderIcon,
   OrderRow,
   PeriodSwitcher,
+  QuickActions,
   Surface,
   Toast,
-  PageHeader,
   Section,
   SegmentedControl,
-  Button,
+  ToneWaitingIcon,
   WeekStrip,
 } from '@micro/ds';
 import type { AgendaDay, ChipOption, SegmentOption, Tone } from '@micro/ds';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, projectView } from '../parts';
+import { SCREEN_NAMES } from '../../texts';
 import { useMotionPrefs } from '../../motion/motionPrefs';
 import { MOTION } from '../../motion/tokens';
 import { SimEdgeBack } from '../../motion/edgeBack';
@@ -191,6 +196,10 @@ export function OrdersScreen() {
 
   const orders = projectView(state).orders;
 
+  // MAIN-SCREENS 2.3 (P-20): عددا البطل — طلبات اليوم، والمتأخرة منها.
+  const todayCount = orders.filter((o) => o.dueDate === SIM_TODAY).length;
+  const lateCount = orders.filter((o) => orderStatusOf(o) === 'overdue').length;
+
   const needsList = orders
     .filter(NEEDS_ORDER)
     .sort((a, b) => (a.dueDate ?? '9999').localeCompare(b.dueDate ?? '9999'))
@@ -304,15 +313,9 @@ export function OrdersScreen() {
   return (
     <SimEdgeBack>
     <div className="sim-screen" data-sim-screen-body="orders">
-      <ContextBarShell />
-      <PageHeader
-        label="الطلبات"
-        trailing={
-          <Button size="sm" variant="primary" onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOrder' })}>
-            طلب جديد
-          </Button>
-        }
-      />
+      {/* MAIN-SCREENS 1.2/2.1 (ج-محاكاة 1): الشريط الرئيسي ولا PageHeader —
+          المبدّل جزء من التنقل داخل التبويب فيأتي فوق البطل (2.1 بند 2). */}
+      <ContextBarShell variant="main" />
       <SegmentedControl
         leading={SEGMENTS}
         value={state.ui.ordersView}
@@ -333,6 +336,60 @@ export function OrdersScreen() {
         }}
         {...(state.ui.ordersView === 'list' ? staggerRootAttrs(stagger) : {})}
       >
+      <h1 className="sim-screen__h1">{SCREEN_NAMES.orders}</h1>
+      {/* MAIN-SCREENS 2.3 (P-20): بطل «طلبات اليوم» — عددها والسطر الثالث
+          بToneWaiting ثم رابط «N متأخرة» (يفتح القائمة على الجارية حيث
+          المتأخرة — P-12 ليس شاشة مستقلة في المحاكاة). بلا خط صغير
+          (العدادات بلا خط، 2.2 بند 4). */}
+      <HeroSurface
+        data-section-kind="now"
+        data-primary=""
+        label="طلبات اليوم"
+        value={String(todayCount)}
+        direction={
+          lateCount ? (
+            /* 2.3 (P-20) حرفيًا: ToneWaiting 14 ثم «N متأخرة» رابطًا — الأيقونة
+               نغمة الحقيقة الثانية بلا كلمة (الرابط بعدها هو النص). */
+            <ToneWaitingIcon size={14} />
+          ) : (
+            <span className="sim-hero-delta">
+              <ToneWaitingIcon size={14} />
+              <span>لا متأخرة</span>
+            </span>
+          )
+        }
+        debt={lateCount ? `${lateCount} متأخرة` : undefined}
+        onDismiss={() => {
+          // P-12 في المحاكاة: القائمة على «الجارية» حيث المتأخرة معلّمة —
+          // والانتقال من التقويم إلى القائمة أولًا (نفس الشاشة، بند 1).
+          if (state.ui.ordersView !== 'list') dispatch({ type: 'ui/ordersView', view: 'list' });
+          setFilter('running');
+          scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
+      {/* MAIN-SCREENS 3.4/3.5: زوج «طلب جديد» (أساسي بحد وحبر بتروليين) و
+          «المنتجات» (ثانوي نصي) — الأساسي يفتح ورقة الطلب، والثانوي
+          يفتح ورقة علامة «يُركّب لاحقًا» (صفحة المنتجات P-21 ليست في
+          المحاكاة — علامة داخلية صادقة لا وجهة مبتدعة). */}
+      <QuickActions
+        layout="pair"
+        label="الإجراءات"
+        items={[
+          {
+            value: 'newOrder',
+            label: 'طلب جديد',
+            fullLabel: 'طلب جديد',
+            icon: <NavOrdersIcon weight="fill" />,
+          },
+          {
+            value: 'products',
+            label: 'المنتجات',
+            fullLabel: 'المنتجات',
+            icon: <OrderIcon size={20} />,
+          },
+        ]}
+        onPress={(v) => dispatch({ type: 'ui/openSheet', id: v === 'newOrder' ? 'newOrder' : 'products' })}
+      />
       <OrdersViewFade
         activeKey={state.ui.ordersView}
         bodies={{

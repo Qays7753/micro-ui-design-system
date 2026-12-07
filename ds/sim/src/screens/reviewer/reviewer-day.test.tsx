@@ -98,7 +98,12 @@ describe('جولة المستخدم — المراجع يبتّ في كل شيء
 
   test('ر6.3: يزن معتمد بعد رؤية حقوله ومرفقاته الثلاثة', async () => {
     await reviewer('السائقون');
-    await clickEl(screen.getAllByText(/يزن القضاة/)[0]!);
+    // الصف داخل جسم الشاشة — اسم يزن صار يظهر أيضًا في مربع الحساب
+    // (MAIN-SCREENS 1.2: الدور الشخصي باسم الشخص) فيُستهدف صف السائقين.
+    const yazenRow = screen
+      .getAllByText(/يزن القضاة/)
+      .find((el) => el.closest('.mds-project-switcher') === null)!; // لا مربع الحساب في الشريط
+    await clickEl(yazenRow);
     await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
     expect(screen.getByText('الهاتف')).toBeTruthy();
     expect(screen.getByText('المركبة واللوحة')).toBeTruthy();

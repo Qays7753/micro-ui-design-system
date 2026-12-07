@@ -74,11 +74,14 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     await enterReviewer();
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'السائقون')!;
     await press(tab);
-    expect(screen.getByText('يزن القضاة')).toBeTruthy();
+    expect(screen.getAllByText(/يزن القضاة/).length).toBeGreaterThanOrEqual(1); // الصف ومربع الحساب (1.2)
     // ReviewQueueItem الحقيقي: العمر نهاية الصف بـ«منذ» مسبقة من المكتبة
     expect(screen.getByText('بانتظار الاعتماد')).toBeTruthy();
     expect(screen.getByText(/منذ يومين/)).toBeTruthy();
-    await press(screen.getByText('يزن القضاة'));
+    const yazenRow = screen
+      .getAllByText(/يزن القضاة/)
+      .find((el) => el.closest('.mds-project-switcher') === null)!; // لا مربع الحساب في الشريط
+    await press(yazenRow);
     // DriverApprovalCard الحقيقية: بياناته ومرفقاته داخلها.
     expect(screen.getByText('الهاتف')).toBeTruthy();
     expect(screen.getByText('المركبة واللوحة')).toBeTruthy();

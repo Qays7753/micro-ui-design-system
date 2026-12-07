@@ -112,8 +112,12 @@ export const ORDER_FILTERS = [
   { value: 'log', label: 'السجل' },
 ] as const;
 
-/** The finance hero (§5.1 البلاطات + HeroSurface المالية). */
+/** The finance hero (§5.1 البلاطات + HeroSurface المالية) + MAIN-SCREENS 2.3. */
 export const FINANCE_HERO = {
+  /** MAIN-SCREENS 2.3 (P-30): تسمية البطل «رصيدك». */
+  balanceLabel: 'رصيدك',
+  /** MAIN-SCREENS 2.3 (P-30): «في 3 صناديق» — رابط إلى الصناديق. */
+  fundsCount: (count: number) => (count === 1 ? 'في صندوق واحد' : count === 2 ? 'في صندوقين' : `في ${count} صناديق`),
   label: 'في الصناديق الآن',
   higher: (percent: string) => `${percent} أعلى من أمس`,
   lower: (percent: string) => `${percent} أدنى من أمس`,

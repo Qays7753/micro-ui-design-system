@@ -16,6 +16,10 @@ async function press(el: Element) {
   const target = el.closest('button') ?? el;
   fireEvent.pointerDown(target, { pointerId: 1 });
   fireEvent.pointerUp(target, { pointerId: 1 });
+  // MAIN-SCREENS بلاطات الإجراءات تعتمد click الأصلي للتفعيل (usePress
+  // للطلاء وحده) — والتلبم الحقيقي يولّد click، فنطلقه هنا أيضًا (خامل
+  // عند أزرار usePress إذ لا onClick لها).
+  fireEvent.click(target);
   await act(async () => {
     await new Promise((r) => setTimeout(r, 60));
   });
@@ -73,7 +77,8 @@ describe('جولة المستخدم — التوصيل يعمل من أولها 
 
   test('ر4.1: المالك يطلب توصيلاً إلى الزرقاء حي معصوم اليوم 4 م بعمَر', async () => {
     await ownerDelivery();
-    await press(screen.getByText('اطلب توصيلاً'));
+    // MAIN-SCREENS 3.4 (O-09): زوج «احجز توصيلاً» — الأساسي
+    await press(screen.getByText('احجز توصيلاً'));
     // الحفظ معطّل حتى اكتمال الحقول
     const save = screen.getByText('أرسل الطلب').closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);

@@ -72,10 +72,18 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(laterParts()).toEqual([]);
   });
 
-  test('مشروعي الآن (و-1 بعد قرارات المالك): التاريخ، ورصيدك بالمقياس، و«يحتاجك» حتى 3 بترتيبه، وبلا بلاطات (ق2)، والمتأخرة قبل اليوم والغد (ق3)', async () => {
+  test('مشروعي الآن (MAIN-SCREENS-1.1 — النصف العلوي الموحد + و-1): بطل مبيعات اليوم وشبكة الأربع و«بيع» مميزة، ورصيدك بالمقياس، و«يحتاجك» حتى 3 بترتيبه، وبلا بلاطات (ق2)، والمتأخرة قبل اليوم والغد (ق3)', async () => {
     await enterOwner();
-    expect(screen.getAllByText('مشروعي الآن').length).toBeGreaterThanOrEqual(2); // header + center tab (ب)
-    expect(screen.getByText(/الجمعة 27\/11\/2026/)).toBeTruthy(); // ف-ح4 والموجز §8: أرقام غربية 0–9 فقط
+    // MAIN-SCREENS 1.2/1.3: لا PageHeader — h1 مخفي باسم الشاشة، والشريط
+    // الرئيسي مربع الحساب (الاسم والدور) ثم الجرس و«اسأل».
+    expect(screen.getAllByText('مشروعي الآن').length).toBeGreaterThanOrEqual(2); // h1 + center tab (ب)
+    expect(screen.getByText('مبيعات اليوم')).toBeTruthy(); // 2.3 (P-10)
+    // MAIN-SCREENS 3.3/3.5: شبكة العمليات الأربع بترتيبها و«بيع» أولًا.
+    expect(screen.getByText('بيع')).toBeTruthy();
+    expect(screen.getByText('تحصيل وسداد')).toBeTruthy();
+    expect(screen.getByText('مصروف')).toBeTruthy();
+    expect(screen.getByText('إيداع وسحب')).toBeTruthy();
+    expect(screen.queryByText('بيع أو طلب')).toBeNull(); // تسمية الصف القديمة رحلت
     // رصيدك (و-1): المقياس number-lg بالكلي، وسطر نقد·حساب عبر Money،
     // وصفّا المستحقات والالتزامات — بلا مبالغ في العناوين (ف-ت6).
     // المقياس يفصل الكسور («595» أبيض + «.500» ثانوي 23.8) — نتحقق من الجزأين.
@@ -123,10 +131,14 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await press(screen.getAllByText('المالية')[0]!);
     await settleTransition();
     // ملاحظات المالك 0.3.14 — المالية بلا زر عملية؛ الأزرار السريعة هي المدخل.
-    expect(screen.getByText('بيع أو طلب')).toBeTruthy();
-    expect(screen.getByText('في الصناديق الآن')).toBeTruthy();
+    // MAIN-SCREENS 2.3 (P-30): التسمية «رصيدك» والسطر الثالث «في 3 صناديق»،
+    // وشبكة العمليات الأربع و«بيع» مميزة (3.3/3.5) بترتيبها الثابت.
+    expect(screen.getByText('بيع')).toBeTruthy();
+    expect(screen.getByText('رصيدك')).toBeTruthy();
+    // بيانات المحاكاة فيها صندوقان (نقد وحساب) فسطر البطل الحي «في
+    // صندوقين» — صيغة القاعدة نفسها بعدّ حي (2.3: «في N صناديق»).
+    expect(screen.getByText(/في صندوقين/)).toBeTruthy();
     expect(screen.getByText(/أعلى من أمس/)).toBeTruthy();
-    expect(screen.getByText(/من 21 حركة/)).toBeTruthy();
     // The draft row is a REAL ObjectRow (the map names it so).
     expect(screen.getByText('مسودة · طباعة ملصق أسعار')).toBeTruthy();
     // المرحلة 3 — البطاقات صارت مكوّنات المكتبة الحقيقية في القسم:
@@ -161,11 +173,15 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(document.querySelector('.mds-week-strip')).toBeTruthy();
   });
 
-  test('التوصيل: the sections with the live ت1 quote and السجل', async () => {
+  test('التوصيل: بطل O-09 وزوج «احجز توصيلاً» والأقسام الحية', async () => {
     await enterOwner();
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
     await press(tab);
-    expect(screen.getByText('اطلب توصيلاً')).toBeTruthy();
+    // MAIN-SCREENS 2.3/3.4 (O-09): البطل «بانتظار قرارك» والأساسي «احجز
+    // توصيلاً» (بلا PageHeader — زر الترويسة القديم رحل).
+    expect(screen.getByText('احجز توصيلاً')).toBeTruthy();
+    expect(screen.queryByText('اطلب توصيلاً')).toBeNull();
+    expect(screen.getByText('بانتظار قرارك')).toBeTruthy();
     // بطاقة التوصيل الحقيقية: «إلى مرج الحمام» وعروضها في ملاحظتها،
     //  وبطاقة الجارية DriverJobCard الحقيقية لت3
     expect(screen.getByText(/إلى مرج الحمام/)).toBeTruthy();

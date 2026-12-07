@@ -1,25 +1,23 @@
 /**
- * TodayScreen — «مشروعي الآن» بتركيب و-1 بعد قرارات المالك (2026-12-05):
- * بطاقة الموقف (السالب/المطابقة) ثم قسم «رصيدك» (MetricSmall number-lg +
- * سطر نقد·حساب عبر Money + صفّا المستحقات والالتزامات — الصف الصفري
- * يُخفى ر11/ف-ب6) ثم «يحتاجك» (ف-ت4: needs-you قبل البيانات) ثم
- * «الطلبات المتأخرة» و«المستحقات المتأخرة» قبل «طلبات اليوم والغد» (ق3،
- * ف-ت4)، بلا بلاطات (ق2 — تكرر الرصيد وعدد الطلبات) وبلا قسم «بيانات غير
- * مكتملة» المستقل (كرر عناصر يحتاجك ف-ت5)، و«طلبات اليوم والغد» حتى 5
- * صفوف مع «الكل» (ف-ب3)، والعدد في العناوين نص رمادي بلا مبالغ (ف-ت6).
- * العمليات السريعة جزء من الصفحة أعلى المحتوى وتصعد معه (MAIN-SCREENS-1.1
- * §6.3 بند 10 ألغى ر-13 — إجراءات مؤقتة بشكلها الحالي حتى تصل شبكة
- * QuickActions من المكتبة بعد ds-v0.7.0). كل المكوّنات من المكتبة: لا يُبتدع بدل.
+ * TodayScreen — «مشروعي الآن» بالنصف العلوي الموحد (MAIN-SCREENS-1.1
+ * §2.1/2.3 — ج-محاكاة 1): الشريط الرئيسي (مربع الحساب)، ثم HeroSurface
+ * «مبيعات اليوم» (فرق أمس · رابط الحركات، وخط 14 يومًا)، ثم شبكة العمليات
+ * الأربع و«بيع» مميزة (§3.3)، ثم المحتوى — بلا PageHeader (§1.2).
+ * جسم الشاشة يبقى على تركيب و-1 بعد قرارات المالك: بطاقة الموقف إن
+ * وُجدت ثم «رصيدك» ثم يحتاجك ثم المتأخرة قبل طلبات اليوم والغد (ق3)،
+ * بلا بلاطات (ق2). كل المكوّنات من المكتبة: لا يُبتدع بدل.
  */
 import {
   BalanceRow,
   Button,
+  DeltaDownIcon,
+  DeltaUpIcon,
+  HeroSurface,
   IssueProposalCard,
   MetricSmall,
   Money,
   ObjectRow,
   OrderRow,
-  PageHeader,
   QuoteCard,
   Section,
   Surface,
@@ -29,14 +27,14 @@ import { useSim, useSimDispatch } from '../../state/store';
 import {
   ContextBarShell,
   QuoteExpiry,
-  QuickActionsRow,
+  QuickActionsGrid,
   moneyText,
   todayNeedsAfterManag,
   projectView,
 } from '../parts';
 import { DEBT_KIND_WORDS, FUNDS, SIM_TODAY, debtAgeWord, fundBalance, orderStatusOf, totalBalance } from '../../data';
 import { dateDisplay, time12 } from '../../format';
-import { NOW_SECTIONS, SCREEN_NAMES, TODAY_LINE } from '../../texts';
+import { NOW_SECTIONS, SCREEN_NAMES } from '../../texts';
 
 /** كلمات الحالات الخمس كما في شاشة الطلبات (§4.1). */
 const STATUS_WORDS: Record<string, string> = {
@@ -64,6 +62,15 @@ function tomorrowIso(today: string): string {
   return d.toISOString().slice(0, 10);
 }
 
+/** سطر مصدر بطل «مشروعي الآن» (2.3: «من 32 حركة» رابط) — عدّ مانج الصحيح. */
+function TODAY_SOURCE(count: number): string {
+  if (count === 0) return 'لا حركات اليوم';
+  if (count === 1) return 'من حركة واحدة';
+  if (count === 2) return 'من حركتين';
+  if (count <= 10) return `من ${count} حركات`;
+  return `من ${count} حركة`;
+}
+
 /** ف-ب1: صف واحد بلا سطح واحد له — يُرسم مباشرة (بطاقة موقف لها سببها). */
 function RowsOrBare({ count, surface, bare }: { count: number; surface: React.ReactNode; bare: React.ReactNode }) {
   return count >= 2 ? <>{surface}</> : <>{bare}</>;
@@ -81,6 +88,35 @@ export function TodayScreen() {
 
   // الأزرار السريعة تفتح ورقة الحركة بمفتاح العملية (C-07 بأ7).
   const quick = (value: string) => dispatch({ type: 'ui/openSheet', id: `movement:${value}` });
+
+  // MAIN-SCREENS 2.3 (P-10) — بطل «مبيعات اليوم»: مبيعات اليوم الحية
+  // (حركات البيع المسجّلة اليوم)، وفرقها عن أمس، وسطر المصدر يعدّ حركات
+  // اليوم (الرابط يفتح الحركات)، والخط الصغير مبيعات آخر 14 يومًا.
+  const daySales = (iso: string) =>
+    view.movements
+      .filter((m) => m.saved && m.date === iso && m.type === 'in' && m.op === 'sale')
+      .reduce((s, m) => s + m.amount, 0);
+  const yesterdayIso = (() => {
+    const d = new Date(`${SIM_TODAY}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() - 1);
+    return d.toISOString().slice(0, 10);
+  })();
+  const todaySales = daySales(SIM_TODAY);
+  const yesterdaySales = daySales(yesterdayIso);
+  const salesDiff = todaySales - yesterdaySales;
+  const salesPercent = yesterdaySales === 0 ? null : Math.round((Math.abs(salesDiff) / yesterdaySales) * 100);
+  const salesUp = salesDiff >= 0;
+  const todayMovementsCount = view.movements.filter((m) => m.saved && m.date === SIM_TODAY).length;
+  const salesSpark = (() => {
+    const out: number[] = [];
+    const start = new Date(`${SIM_TODAY}T00:00:00Z`);
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(start);
+      d.setUTCDate(start.getUTCDate() - i);
+      out.push(daySales(d.toISOString().slice(0, 10)) / 1000);
+    }
+    return out;
+  })();
 
   // القسم مانج الفارغ يختفي كله (مانج 3.6) — فالأقسام تُبنى من بيانات حية.
   const todayAndTomorrow = viewOrders
@@ -117,17 +153,41 @@ export function TodayScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="today">
-      <ContextBarShell />
-      <PageHeader label={SCREEN_NAMES.today} />
+      {/* MAIN-SCREENS 1.2/2.1: الشريط الرئيسي (مربع الحساب يملأ البداية)،
+          ولا PageHeader — h1 مخفي بصريًا باسم الشاشة أول ما في المحتوى. */}
+      <ContextBarShell variant="main" />
       <div className="sim-screen__body">
-        <p className="sim-screen__date">{TODAY_LINE}</p>
-        {/* MAIN-SCREENS-1.1 §6.3 بند 10 (ألغى ر-13): الإجراءات جزء من
-            الصفحة وتصعد معها — بترتيب §2.1 (HeroSurface ثم الإجراءات ثم
-            المحتوى) أعلى جسم الشاشة حيث سيجلس البطل المستقبلي فوقها.
-            مؤقتة بشكلها الحالي (صف) حتى تصل QuickActions grid من
-            المكتبة (ج9 بعد ds-v0.7.0) — الضغط يفتح ورقة الحركة
-            بمفتاح العملية (C-07 بأ7). */}
-        <QuickActionsRow onPress={quick} />
+        <h1 className="sim-screen__h1">{SCREEN_NAMES.today}</h1>
+        {/* 2.3 (P-10): بطل «مبيعات اليوم» — الفرق عن أمس ثم « · » ثم رابط
+            المصدر (الحركات)، والخط الصغير مبيعات آخر 14 يومًا. */}
+        <HeroSurface
+          data-section-kind="now"
+          data-primary=""
+          label="مبيعات اليوم"
+          value={hidden ? '••••' : moneyText(todaySales)}
+          trailing="د"
+          draft={salesSpark}
+          direction={
+            <span className="sim-hero-delta">
+              {salesUp ? <DeltaUpIcon /> : <DeltaDownIcon />}
+              <span>
+                {salesPercent === null
+                  ? salesDiff === 0
+                    ? 'مثل أمس'
+                    : salesUp
+                      ? 'أعلى من أمس'
+                      : 'أدنى من أمس'
+                  : `${salesPercent}% ${salesUp ? 'أعلى' : 'أدنى'} من أمس`}
+              </span>
+            </span>
+          }
+          debt={TODAY_SOURCE(todayMovementsCount)}
+          onDismiss={() => dispatch({ type: 'ui/navigate', screen: 'movements' })}
+          onChange={(visible) => dispatch({ type: 'amountsHidden/set', hidden: !visible })}
+        />
+        {/* §6.3 بند 10 + §3.3: الإجراءات جزء من الصفحة تحت البطل —
+            شبكة العمليات الأربع و«بيع» مميزة (تفتح ورقة الحركة). */}
+        <QuickActionsGrid onPress={quick} />
         {/* و-1: بطاقة الموقف الوحيدة إن وُجدت — Surface focus: جملة body +
             زر ثانوي (mode=focus داخل سطح التركيز، أ14) — هي سطح تركيز
             الشاشة حين تُرى، فلا يأخذه قسم المتأخرة تحتها. */}

@@ -18,6 +18,7 @@ import {
   IconButton,
   Money,
   NotificationsButton,
+  NotificationsIcon,
   OpCollectPayIcon,
   OpExpenseIcon,
   OpOwnerIcon,
@@ -124,6 +125,12 @@ const ROLE_CAPTIONS: Record<string, string> = {
   guest: 'زائر',
 };
 
+/** أسماء أصحاب الأدوار الشخصية (مربع الحساب في الدور الشخصي — 1.2). */
+const PERSON_OF_ROLE: Record<string, { name: string }> = {
+  driver: { name: 'عمر الزعبي' },
+  reviewer: { name: 'يزن القضاة' },
+};
+
 /** The locked-identity hint (جولة المستخدم ا-11): the owner's rule — «لا
  * يبقى في المحاكاة زر يفعل لا شيء». The locked switcher's press now answers
  * with an honest Toast instead of a dead silence; the LOCK itself (no
@@ -140,8 +147,11 @@ function LockedHintToast() {
   return <Toast label={LOCKED_HINT} onDismiss={t.dismiss} className={t.closing ? 'sim-toast--closing' : undefined} />;
 }
 
-/** The shared ContextBar (§5.1: المشترك لكل الأدوار). */
-export function ContextBarShell({ backTo }: { backTo?: string } = {}) {
+/** The shared ContextBar (§5.1: المشترك لكل الأدوار) + MAIN-SCREENS-1.1 §1.2
+ *  (ج-محاكاة 1): الشاشات الرئيسية بـvariant="main" — مربع الحساب يملأ
+ *  البداية، ثم الإشعارات على البلاطة الثانوية، ثم «اسأل» في الزاوية،
+ *  ولا PageHeader. الشاشات الفرعية تبقى على السلوك الحالي (زر رجوع). */
+export function ContextBarShell({ backTo, variant = 'sub' }: { backTo?: string; variant?: 'main' | 'sub' } = {}) {
   const dispatch = useSimDispatch();
   const { notifications, project, role, ui, toggles, askLabelUsed } = useSim();
   const current = PROJECTS.find((p) => p.id === project) ?? PROJECTS[0]!;
@@ -160,6 +170,12 @@ export function ContextBarShell({ backTo }: { backTo?: string } = {}) {
   // §5.2.9: the notifications carry their own role — the bell shows the
   // CURRENT role's unread count (the reviewer has none).
   const unread = notifications.filter((n) => !n.read && n.role === role).length;
+  // MAIN-SCREENS 1.2 (مربع الحساب): نقطة «واجهة أخرى» — شيء ينتظر في دور
+  // آخر غير الحالي (بيانات المحاكاة تحمل الدور لا المشروع، فالنقطة
+  // على غير المقروء في دور آخر).
+  const otherRoleUnread = notifications.some((n) => !n.read && n.role !== role);
+  // الأدوار الشخصية تعرض صورة الشخص بدل شعار المشروع (1.2 جدول المحتوى).
+  const isPersonal = role === 'driver' || role === 'reviewer';
 
   // 23.16: the bottom hairline shows ONLY while content scrolled under.
   const [scrolled, setScrolled] = useState(false);
@@ -174,35 +190,69 @@ export function ContextBarShell({ backTo }: { backTo?: string } = {}) {
     <>
       <ContextBar
         label="شريط السياق"
+        variant={variant === 'main' ? 'main' : undefined}
         leading={
-          <>
-            {ui.prevScreen !== null && backTo ? (
-              <IconButton
-                label={`رجوع إلى ${backTo}`}
-                onPress={() => dispatch({ type: 'ui/back' })}
-              >
-                <BackIcon size={20} />
-              </IconButton>
-            ) : null}
+          variant === 'main' ? (
+            /* MAIN-SCREENS 1.2: مربع الحساب يملأ البداية — بلاطة عائلة
+               الشريط (appearance="bar") تفتح لوحة الحساب (مؤقتًا ورقة
+               التبديل حتى تُركّب SidePanel في المجموعة 3)، والدور الشخصي
+               (سائق/مراجع) يعرض صورة الشخص لا شعار المشروع. */
             <ProjectSwitcher
-              label={currentName}
+              label={isPersonal ? PERSON_OF_ROLE[role ?? 'owner']?.name ?? currentName : currentName}
               caption={ROLE_CAPTIONS[role ?? 'owner'] ?? current.role}
-              locked={!isOwner}
+              appearance="bar"
+              subject={isPersonal ? 'person' : undefined}
+              src={isPersonal ? simPhotoDataUrl(2) : undefined}
+              unread={otherRoleUnread}
               onPress={
                 isOwner
                   ? () => dispatch({ type: 'ui/openSheet', id: 'project-switcher' })
                   : () => setLockedHint(true)
               }
             />
-          </>
+          ) : (
+            <>
+              {ui.prevScreen !== null && backTo ? (
+                <IconButton
+                  label={`رجوع إلى ${backTo}`}
+                  onPress={() => dispatch({ type: 'ui/back' })}
+                >
+                  <BackIcon size={20} />
+                </IconButton>
+              ) : null}
+              <ProjectSwitcher
+                label={currentName}
+                caption={ROLE_CAPTIONS[role ?? 'owner'] ?? current.role}
+                locked={!isOwner}
+                onPress={
+                  isOwner
+                    ? () => dispatch({ type: 'ui/openSheet', id: 'project-switcher' })
+                    : () => setLockedHint(true)
+                }
+              />
+            </>
+          )
         }
         trailing={
           <>
-            <NotificationsButton
-              value={unread}
-              label={unread ? `الإشعارات، ${unread} غير مقروءة` : 'الإشعارات'}
-              onPress={() => dispatch({ type: 'ui/openSheet', id: 'notifications' })}
-            />
+            {variant === 'main' ? (
+              /* MAIN-SCREENS 1.2.2: الجرس على البلاطة الثانوية (ج2) مع
+                 نقطة غير المقروء على زاوية البلاطة العليا عند البداية. */
+              <IconButton
+                variant="secondary"
+                label={unread ? `الإشعارات، ${unread} غير مقروءة` : 'الإشعارات'}
+                onPress={() => dispatch({ type: 'ui/openSheet', id: 'notifications' })}
+              >
+                <NotificationsIcon />
+                {unread ? <span className="sim-bell-dot" aria-hidden="true" /> : null}
+              </IconButton>
+            ) : (
+              <NotificationsButton
+                value={unread}
+                label={unread ? `الإشعارات، ${unread} غير مقروءة` : 'الإشعارات'}
+                onPress={() => dispatch({ type: 'ui/openSheet', id: 'notifications' })}
+              />
+            )}
             {/* ت17 — التفكير يعبر إغلاق اللوحة: الجسر يظهر التحميل على
                 الزر، ونقطة غير المقروء (4.2) بعد جواب وصل واللوحة مغلقة.
                 data-sim-ask-target: هدف طبقة الوصول ح32/ح33 (ت4).
@@ -379,6 +429,47 @@ export function QuickActionsRow({ onPress }: { onPress: (value: string) => void 
         value: a.value,
         label: a.label,
         fullLabel: a.fullLabel,
+        icon:
+          a.value === 'sale' ? (
+            <OpSaleIcon />
+          ) : a.value === 'collect_pay' ? (
+            <OpCollectPayIcon />
+          ) : a.value === 'expense' ? (
+            <OpExpenseIcon />
+          ) : (
+            <OpOwnerIcon />
+          ),
+      }))}
+      onPress={onPress}
+    />
+  );
+}
+
+/** MAIN-SCREENS 3.3/3.5 (ج9) — شبكة العمليات للشاشتين الرئيسيتين
+ *  (مشروعي الآن والمالية): الأربع بالترتيب نفسه دائمًا، و«بيع» مميزة
+ *  واحدة أولًا (حد وحبر بتروليان من المكوّن). التسميات القصيرة من
+ *  MAIN-SCREENS 3.5 («بيع» و«تحصيل وسداد» و«مصروف» و«إيداع وسحب»)،
+ *  والتسمية الكاملة (fullLabel — للورقة وقارئ الشاشة) من قاموس مانج.
+ *  ملاحظة الأيقونة المميزة: 3.3 يطلب Fill لسلة البيع، وOpSaleIcon في
+ *  المكتبة بوزن regular فقط (DIAGNOSIS-PHONE #34 للوكيل الأول) —
+ *  تُركت Regular حتى يصل وزن Fill فتُستبدل خاصية واحدة. */
+const GRID_ACTION_LABELS: Record<string, { label: string; fullLabel: string }> = {
+  sale: { label: 'بيع', fullLabel: 'بيع أو طلب' },
+  collect_pay: { label: 'تحصيل وسداد', fullLabel: 'تحصيل وسداد' },
+  expense: { label: 'مصروف', fullLabel: 'مصروف أو شراء' },
+  owner: { label: 'إيداع وسحب', fullLabel: 'إيداع أو سحب شخصي' },
+};
+
+export function QuickActionsGrid({ onPress }: { onPress: (value: string) => void }) {
+  return (
+    <QuickActions
+      layout="grid"
+      label="العمليات السريعة"
+      items={QUICK_ACTIONS.map((a) => ({
+        value: a.value,
+        label: GRID_ACTION_LABELS[a.value]?.label ?? a.label,
+        fullLabel: GRID_ACTION_LABELS[a.value]?.fullLabel ?? a.fullLabel,
+        featured: a.value === 'sale',
         icon:
           a.value === 'sale' ? (
             <OpSaleIcon />

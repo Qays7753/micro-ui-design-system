@@ -19,7 +19,6 @@ import {
   Money,
   MovementRow,
   ObjectRow,
-  PageHeader,
   PeriodSwitcher,
   Section,
   Surface,
@@ -31,13 +30,13 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import {
   ContextBarShell,
-  QuickActionsRow,
+  QuickActionsGrid,
   WeekBars,
   moneyText,
   whenLine,
   projectView,
 } from '../parts';
-import { FINANCE_HERO } from '../../texts';
+import { FINANCE_HERO, SCREEN_NAMES } from '../../texts';
 import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, WEEK_START, endOfDayBalances, fundBalance, totalBalance, debtsSummary } from '../../data';
 import { dateDisplay } from '../../format';
 import { useOpenedMark } from '../../motion/useOpenedMark';
@@ -100,13 +99,13 @@ export function FinanceScreen() {
 
   // The hero's live numbers (§5.1 HeroSurface المالية) — the project's own.
   const total = totalBalance(view.movements);
-  const savedCount = view.movements.filter((m) => m.saved).length;
   const balances = endOfDayBalances(view.movements);
   const yesterday = balances.length >= 2 ? balances[balances.length - 2]!.balance : total;
   const diff = total - yesterday;
   const percent = yesterday === 0 ? 0 : Math.round((Math.abs(diff) / yesterday) * 100);
   const up = diff >= 0;
-  const spark = balances.slice(-7).map((d) => d.balance / 1000);
+  // MAIN-SCREENS 2.3 (P-30): الخط الصغير «الرصيد آخر 30 يومًا» (كان 7).
+  const spark = balances.slice(-30).map((d) => d.balance / 1000);
 
   // The 8.1 chart's per-day income من الأسبوع الظاهر نفسه (حية لا مثبتة).
   const daily = weekDays.map((date) =>
@@ -131,18 +130,15 @@ export function FinanceScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="finance">
-      <ContextBarShell />
-      <PageHeader label="المالية" />
-      {/* م5 — الهيرو وعلامة الدور **داخل جسم الشاشة** بهوامشه (16) كما في
-          مختبر المكتبة — كانت خارج الجسم فتالمت للحواف (0→390).
-          ملاحظات المالك 0.3.14 — قرار الأزرار: الأزرار السريعة في «مشروعي الآن»
-          والمالية فقط **بلا زر عملية فيهما**، وزر «عملية جديدة» في الأقسام
-          الأخرى فقط (الحركات) — فأُزيل «سجّل حركة» من ترويسة المالية. */}
+      {/* MAIN-SCREENS 1.2/2.1 (ج-محاكاة 1): الشريط الرئيسي ولا PageHeader —
+          h1 مخفي بصريًا. م5: البطل داخل جسم الشاشة بهوامشه كما في المختبر. */}
+      <ContextBarShell variant="main" />
       <div className="sim-screen__body" {...staggerRootAttrs(stagger)}>
+      <h1 className="sim-screen__h1">{SCREEN_NAMES.finance}</h1>
       <HeroSurface
         data-section-kind="now"
         data-primary=""
-        label={FINANCE_HERO.label}
+        label={FINANCE_HERO.balanceLabel}
         value={moneyText(total)}
         trailing="د"
         draft={spark}
@@ -160,16 +156,17 @@ export function FinanceScreen() {
             </span>
           </span>
         }
-        debt={FINANCE_HERO.source(pluralAr(savedCount, FINANCE_HERO.counted))}
-        onDismiss={() => dispatch({ type: 'ui/openSheet', id: 'source' })}
+        debt={FINANCE_HERO.fundsCount(FUNDS.length)}
+        onDismiss={() => {
+          // 2.3 (P-30): «في 3 صناديق» رابط إلى الصناديق — القسم نفسه في
+          // الشاشة (P-37 ليس شاشة مستقلة في المحاكاة) فالرابط ينزل إليه.
+          document.getElementById('finance-funds')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }}
         onChange={(visible) => dispatch({ type: 'amountsHidden/set', hidden: !visible })}
       />
-      {/* MAIN-SCREENS-1.1 §2.1 و§6.3 بند 10 (ألغى ر-13): البطل ثم الإجراءات
-          ثم المحتوى — العمليات السريعة جزء من الصفحة تحت HeroSurface وتصعد
-          معها، بلا شريط ثابت فوق TabBar. مؤقتة بشكلها الحالي (صف) حتى تصل
-          شبكة QuickActions من المكتبة (ج9 بعد ds-v0.7.0) — الضغط يفتح
-          ورقة الحركة بمفتاح العملية (C-07 بأ7). */}
-      <QuickActionsRow onPress={quick} />
+      {/* MAIN-SCREENS 2.1/§3.3: البطل ثم الإجراءات (الشبكة بالأربع و«بيع»
+          مميزة) ثم المحتوى — جزء من الصفحة وتصعد معها. */}
+      <QuickActionsGrid onPress={quick} />
       <PeriodSwitcher
         value={{ size: 'week', start: isoToDmy(weekStartIso) }}
         items={['week']}
@@ -216,7 +213,7 @@ export function FinanceScreen() {
           </Surface>
         </Section>
       ) : null}
-      <Section label="الصناديق" data-section-kind="data">
+      <Section label="الصناديق" id="finance-funds" data-section-kind="data">
         <Surface>
           {FUNDS.map((fund) => (
             <FundCard

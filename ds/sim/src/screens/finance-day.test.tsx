@@ -81,7 +81,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
   test('ر2.1: تسجيل حركة داخل 145.750 في حساب من سلمى الحوراني', async () => {
     await ownerFinance();
     // ملاحظات المالك 0.3.14 — بلا «سجّل حركة» في المالية: الداخل من الأزرار السريعة.
-    await clickEl(screen.getByText('بيع أو طلب'));
+    await clickEl(screen.getByText('بيع')); // MAIN-SCREENS 3.3: بلاطة الشبكة المميزة — التسمية القصيرة
     await pick('داخل');
     type(/المبلغ/, '145.750');
     // FundPicker الحقيقي: صندوقان رقاقات بأسماء بالأرصدة — رقاقة «حساب»
@@ -113,7 +113,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     await ownerFinance();
     // ملاحظات المالك 0.3.14 — التحويل ليس مفتاحًا سريعًا: المفتاح يفتح
     // الورقة (preset داخل) ثم «تحويل» من نوع الحركة داخلها.
-    await clickEl(screen.getByText('بيع أو طلب'));
+    await clickEl(screen.getByText('بيع')); // MAIN-SCREENS 3.3: بلاطة الشبكة المميزة — التسمية القصيرة
     await pick('تحويل');
     type(/المبلغ/, '45');
     // FundPicker الحقيقيان: «من» = نقد (الرقاقة الأولى) ثم «إلى» = حساب
@@ -139,7 +139,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     // ملاحظات المالك 0.3.14 — الورقة تفتح من الأزرار السريعة (preset داخل
     // ونوعه جاهز)، فالسبب المكتوب أولًا هو المبلغ؛ وتحويل النوع إلى «تحويل»
     // يجعل السبب «اختر من وإلى».
-    await clickEl(screen.getByText('بيع أو طلب'));
+    await clickEl(screen.getByText('بيع')); // MAIN-SCREENS 3.3: بلاطة الشبكة المميزة — التسمية القصيرة
     const save = screen.getByText('احفظ الحركة').closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
     expect(screen.getByText('اكتب المبلغ.')).toBeTruthy();

@@ -6,7 +6,7 @@
  * internal marker with its live queue data; the TabBar carries the three
  * tabs.
  */
-import { EmptyState, EntityMark, PageHeader, ReportItem, ReviewQueueItem, Section, Surface, useAmountVisibility } from '@micro/ds';
+import { EmptyState, EntityMark, ReportItem, ReviewQueueItem, Section, Surface, useAmountVisibility } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
 
@@ -43,9 +43,10 @@ export function ReviewScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="review">
-      <ContextBarShell />
-      <PageHeader label="المراجعة" />
+      {/* MAIN-SCREENS 1.2: الشريط الرئيسي ولا PageHeader — h1 مخفي. */}
+      <ContextBarShell variant="main" />
       <div className="sim-screen__body">
+      <h1 className="sim-screen__h1">المراجعة</h1>
         {items.length ? (
           <Section label="طابور المراجعة" caption={items.length} data-section-kind="needs-you" data-primary="">
             {/* أ14/ق1: سطح التركيز الواحد للشاشة المحورية على قسم
@@ -85,9 +86,10 @@ export function ReportsScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="reports">
-      <ContextBarShell />
-      <PageHeader label="البلاغات" />
+      {/* MAIN-SCREENS 1.2: الشريط الرئيسي ولا PageHeader — h1 مخفي. */}
+      <ContextBarShell variant="main" />
       <div className="sim-screen__body">
+      <h1 className="sim-screen__h1">البلاغات</h1>
         {items.length ? (
           <Section label="العروض المبلَّغ عنها" caption={items.length} data-section-kind="needs-you">
             <div className="sim-rows">
@@ -121,9 +123,10 @@ export function DriversScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="drivers">
-      <ContextBarShell />
-      <PageHeader label="السائقون" />
+      {/* MAIN-SCREENS 1.2: الشريط الرئيسي ولا PageHeader — h1 مخفي. */}
+      <ContextBarShell variant="main" />
       <div className="sim-screen__body">
+      <h1 className="sim-screen__h1">السائقون</h1>
         {items.length ? (
           <Section label="طلبات الاعتماد" caption={items.length} data-section-kind="needs-you">
             <div className="sim-rows">

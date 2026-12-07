@@ -1,13 +1,16 @@
 /**
- * DeliveryScreen — «التوصيل» (م1 §4.10): the header + «اطلب توصيلاً», the
- * «يحتاجك» DeliveryRequestCard place (ت1 — its valid quote 3 د, expiring),
- * the «الجارية» DriverJobCard place (ت3), and «السجل» (Disclosure marker).
- * The live quote expiry follows the simulation clock (sim.quote-expiry-minutes).
+ * DeliveryScreen — «التوصيل» للمالك (O-09 — النصف العلوي الموحد
+ * مؤقتًا على محتوى المفهوم القديم حتى تُبنى شاشات التوصيل 3.3 في
+ * المجموعة 4): بطل «بانتظار قرارك» بعدد ما ينتظر قراره، والسطر الثالث
+ * «N حجوزات قادمة»، ثم زوج «احجز توصيلاً» (Truck Fill) — «مبالغ لدى
+ * السائقين» تظهر فقط عند وجود رصيد (3.4/الوحدة 4 من المجموعة 4 تبني
+ * الباقي). بلا PageHeader (MAIN-SCREENS 1.2).
  */
-import { Button, DeliveryRequestCard, Disclosure, DriverJobCard, ObjectRow, PageHeader, Section, StatusBadge, Surface } from '@micro/ds';
+import { DeliveryRequestCard, Disclosure, DriverJobCard, HeroSurface, NavDeliveryIcon, ObjectRow, QuickActions, Section, StatusBadge, Surface } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, QuoteExpiry, moneyText, projectView, whenLine } from '../parts';
 import { minutesSinceOpen } from '../../clock';
+import { SCREEN_NAMES } from '../../texts';
 import { useState } from 'react';
 
 /** مراحل التوصيل بأسمائها (JobTrack) — من بيانات المحاكاة. */
@@ -30,18 +33,47 @@ export function DeliveryScreen() {
   );
   const done = projectView(state).deliveries.filter((d) => d.status === 'done');
 
+  // MAIN-SCREENS 2.3 (O-09): بطل «بانتظار قرارك» — عدد ما ينتظر قرار
+  // المالك (عروض وصلت في المفهوم القديم)، والسطر الثالث «N حجوزات
+  // قادمة» (المؤكدة والجارية). الصفر «0» (2.3 قاعدة الصفر).
+  const pendingDecision = needs.length;
+  const upcoming = running.length;
+
   return (
     <div className="sim-screen" data-sim-screen-body="delivery">
-      <ContextBarShell />
-      <PageHeader
-        label="التوصيل"
-        trailing={
-          <Button size="sm" variant="primary" onPress={() => dispatch({ type: 'ui/openSheet', id: 'newDelivery' })}>
-            اطلب توصيلاً
-          </Button>
+      {/* MAIN-SCREENS 1.2/2.1: الشريط الرئيسي ولا PageHeader — h1 مخفي. */}
+      <ContextBarShell variant="main" />
+      <div className="sim-screen__body">
+      <h1 className="sim-screen__h1">{SCREEN_NAMES.delivery}</h1>
+      {/* 2.3 (O-09): البطل عددي بلا خط صغير. */}
+      <HeroSurface
+        data-section-kind="now"
+        data-primary=""
+        label="بانتظار قرارك"
+        value={String(pendingDecision)}
+        direction={
+          <span className="sim-hero-delta">
+            <span>{upcoming === 0 ? 'لا حجوزات قادمة' : upcoming === 1 ? 'حجز قادم واحد' : upcoming === 2 ? 'حجزان قادمان' : `${upcoming} حجوزات قادمة`}</span>
+          </span>
         }
       />
-      <div className="sim-screen__body">
+      {/* MAIN-SCREENS 3.4 (O-09): زوج «احجز توصيلاً» — الأساسي وحده بعرض
+          كامل ما لم يوجد رصيد لدى السائقين (3.4: عنصر واحد = الأساسي
+          وحده؛ الثانوي «مبالغ لدى السائقين» يظهر عند وجود رصيد في
+          المجموعة 4 حين تُبنى O-15 من طبقة بيانات 3.3). */}
+      <QuickActions
+        layout="pair"
+        label="الإجراءات"
+        items={[
+          {
+            value: 'book',
+            label: 'احجز توصيلاً',
+            fullLabel: 'احجز توصيلاً',
+            icon: <NavDeliveryIcon weight="fill" />,
+          },
+        ]}
+        onPress={() => dispatch({ type: 'ui/openSheet', id: 'newDelivery' })}
+      />
       {running.length ? (
         <Section label="الجارية" data-section-kind="now" data-primary="">
           {/* أ14/ق1: سطح التركيز الواحد على قسم now العلوي — البطاقات

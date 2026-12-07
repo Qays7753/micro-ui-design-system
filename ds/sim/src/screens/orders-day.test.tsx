@@ -16,6 +16,10 @@ async function press(el: Element) {
   const target = el.closest('button') ?? el;
   fireEvent.pointerDown(target, { pointerId: 1 });
   fireEvent.pointerUp(target, { pointerId: 1 });
+  // MAIN-SCREENS بلاطات الإجراءات تعتمد click الأصلي للتفعيل (usePress
+  // للطلاء وحده) — والتلبم الحقيقي يولّد click، فنطلقه هنا أيضًا (خامل
+  // عند أزرار usePress إذ لا onClick لها).
+  fireEvent.click(target);
   await act(async () => {
     await new Promise((r) => setTimeout(r, 60));
   });

@@ -1764,6 +1764,17 @@ export function SharedSheets() {
   if (sheet === 'newOrder') return <NewOrderSheet onDismiss={close} />;
   if (sheet === 'newListing') return <NewListingSheet onDismiss={close} />;
   if (sheet === 'newDelivery') return <NewDeliverySheet onDismiss={close} />;
+  if (sheet === 'products') {
+    // MAIN-SCREENS 3.4/3.5: زوج «الطلبات» — الثانوي «المنتجات» (P-21).
+    // صفحة المنتجات ليست شاشة في المحاكاة، فالوجهة علامة «يُركَّب لاحقًا»
+    // الصادقة داخل ورقة (علامات الأوراق باقية — AskDraftCard وrecon-flow
+    // قبله) لا وجهة مبتدعة.
+    return (
+      <Sheet label="المنتجات" size="auto" onDismiss={close}>
+        <LaterMark name="P-21 المنتجات" note="صفحة منتجات المشروع من مانج — ليست في المحاكاة بعد" />
+      </Sheet>
+    );
+  }
   if (sheet.startsWith('report:')) {
     const target = state.listings.find((l) => l.id === sheet.slice('report:'.length)) ?? state.listings[0]!;
     return <ReportSheetShell listing={target} onDismiss={close} />;

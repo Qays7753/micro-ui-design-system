@@ -38,7 +38,10 @@ async function enterDriver() {
 describe('SA7ب — the driver screens (§5.1)', () => {
   test('الطلبات: ت4 awaits HIS quote and ت1 awaits the owner decision — real DriverJobCards', async () => {
     await enterDriver();
-    expect(screen.getByText('التوصيل')).toBeTruthy();
+    // MAIN-SCREENS 1.2/2.3 (D-05): لا PageHeader — h1 مخفي باسم الشاشة،
+    // والبطل «طلبات جديدة»، والمبدّل عنصرا التبويب.
+    expect(screen.getAllByText('التوصيل — الطلبات').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('طلبات جديدة')).toBeTruthy();
     expect(screen.getByText('الطلبات')).toBeTruthy();
     expect(screen.getByText('مهامي')).toBeTruthy();
     // No TabBar for the driver (9.1: عنصران فقط).
@@ -85,13 +88,15 @@ describe('SA7ب — the driver screens (§5.1)', () => {
     expect(screen.getByText(/ت2 · إلى الزرقاء، حي معصوم · تمّ/)).toBeTruthy();
   });
 
-  test('the driver ContextBar: the locked switcher (سائق، بلا سهم) and his unread bell', async () => {
+  test('the driver ContextBar: مربع الحساب الشخصي (سائق) ولا ورقة مشاريع', async () => {
     await enterDriver();
-    // The switcher shows the workshop with the سائق caption.
-    expect(screen.getByText('ورشة الياسمين للخياطة')).toBeTruthy();
+    // MAIN-SCREENS 1.2 (9.0): مربع الحساب في الدور الشخصي يعرض صورة السائق
+    // واسمه و«سائق» — لا شعار المشروع (الشاشات الرئيسية للسائق).
+    expect(screen.getByText('عمر الزعبي')).toBeTruthy();
     expect(screen.getByText('سائق')).toBeTruthy();
+    expect(screen.queryByText('ورشة الياسمين للخياطة')).toBeNull();
     // The project sheet stays closed for the driver (one project, one role).
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('عمر الزعبي'));
     expect(screen.queryByText('حلويات بيت الريف')).toBeNull();
     expect(screen.queryByText('تبديل المشروع')).toBeNull();
   });

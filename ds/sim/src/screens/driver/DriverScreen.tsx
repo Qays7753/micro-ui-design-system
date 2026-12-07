@@ -17,8 +17,8 @@ import {
   Disclosure,
   DriverJobCard,
   EvidenceSlot,
+  HeroSurface,
   ObjectRow,
-  PageHeader,
   Section,
   SegmentedControl,
   SlideToConfirm,
@@ -30,6 +30,8 @@ import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, moneyText, simPhotoDataUrl } from '../parts';
 import { time12 } from '../../format';
+import { SCREEN_NAMES } from '../../texts';
+import { SIM_TODAY } from '../../data';
 import type { Delivery } from '../../data/types';
 
 const SEGMENTS: readonly SegmentOption[] = [
@@ -179,10 +181,21 @@ export function DriverScreen() {
   // «السجل» مفتوح افتراضيًا كقسم عامل (كشاشة المالك والطلبات).
   const [logOpen, setLogOpen] = useState(true);
 
+  // MAIN-SCREENS 2.3 (D-05/D-08): أبطال واجهة السائق من بيانات المفهوم
+  // الحالي (تُستبدل بشاشات التوصيل 3.3 في المجموعة 4): «طلبات جديدة»
+  // بعدد ما لم يُرد عليه ومنها لليوم، و«عمل اليوم» بعدد عمل اليوم وأول
+  // جلب. بلا إجراءات (كل فعل للسائق على حجز بعينه — 2.3).
+  const newToday = orders.filter((d) => d.date === SIM_TODAY).length;
+  const firstPickup = running
+    .filter((d) => d.time)
+    .map((d) => d.time!)
+    .sort()[0];
+
   return (
     <div className="sim-screen" data-sim-screen-body={part === 'jobs' ? 'myJobs' : 'driverOrders'}>
-      <ContextBarShell />
-      <PageHeader label="التوصيل" />
+      {/* MAIN-SCREENS 1.2/9.0: الشريط الرئيسي — مربع الحساب بصورة السائق،
+          والإشعارات و«اسأل» في النهاية. ولا PageHeader. */}
+      <ContextBarShell variant="main" />
       <SegmentedControl
         leading={SEGMENTS}
         value={part}
@@ -190,6 +203,32 @@ export function DriverScreen() {
         label="أجزاء التوصيل"
       />
       <div className="sim-screen__body">
+      <h1 className="sim-screen__h1">{part === 'jobs' ? SCREEN_NAMES.myJobs : SCREEN_NAMES.driverOrders}</h1>
+      {part === 'orders' ? (
+        <HeroSurface
+          data-section-kind="now"
+          data-primary=""
+          label="طلبات جديدة"
+          value={String(orders.length)}
+          direction={
+            <span className="sim-hero-delta">
+              <span>{newToday === 0 ? 'لا طلبات لليوم' : newToday === 1 ? 'منها طلب واحد لليوم' : `منها ${newToday} طلبات لليوم`}</span>
+            </span>
+          }
+        />
+      ) : (
+        <HeroSurface
+          data-section-kind="now"
+          data-primary=""
+          label="عمل اليوم"
+          value={String(running.length)}
+          direction={
+            <span className="sim-hero-delta">
+              <span>{running.length === 0 ? 'لا عمل اليوم' : firstPickup ? `أول جلب ${time12(firstPickup)}` : 'لا جلب اليوم'}</span>
+            </span>
+          }
+        />
+      )}
         {part === 'orders' ? (
           <div className="sim-cards">
             {orders.map((d) => (

@@ -1,4 +1,4 @@
-import { FilterChips, ListingCard, PageHeader, SearchField } from '@micro/ds';
+import { FilterChips, ListingCard, SearchField } from '@micro/ds';
 import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -73,9 +73,11 @@ export function MarketBody({ locked = false }: { locked?: boolean }) {
 export function MarketScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="market">
-      <ContextBarShell />
-      <PageHeader label="السوق" />
+      {/* MAIN-SCREENS 1.2/2.1 (ج-محاكاة 1): شاشة تصفح — الشريط الرئيسي ثم
+          البحث مباشرة، بلا HeroSurface ولا PageHeader (2.1 شاشات التصفح). */}
+      <ContextBarShell variant="main" />
       <div className="sim-screen__body">
+        <h1 className="sim-screen__h1">السوق</h1>
         <MarketBody />
       </div>
     </div>
