@@ -23,6 +23,13 @@ export function HistoryBridge() {
 
   const ignorePopRef = useRef(0);
   const closedByPopRef = useRef(false);
+  // ح39 (النقرة الشبحية، DIAGNOSIS #34): فتحُ ورقة أثناء رجوعٍ ما زال في
+  // الطريق (popstate لم يصل بعد) كان يدفع pushState فوق عبور مؤجل فيترك
+  // مدخلًا فانتومًا — وكل إغلاق لاحق يرجع خطوة زائدة حتى يخرج المستخدم
+  // من التطبيق كله (about:blank، القياس على ويب‌كِت). الدفع يؤجَّل في هذا
+  // المرجع حتى يحط الرجوع (استهلاك الصدى) فيُدفع عندها — فتبقى الأوراق
+  // متوازنة مهما تزامن الفتح مع الإغلاق.
+  const pendingPushRef = useRef<string | null>(null);
   const prevSheetRef = useRef<string | null>(state.ui.sheet);
   const prevListingRef = useRef<string | null>(state.ui.openListing);
   const prevFwdRef = useRef<string | null>(state.ui.prevScreen);
@@ -35,6 +42,11 @@ export function HistoryBridge() {
     const onPop = () => {
       if (ignorePopRef.current > 0) {
         ignorePopRef.current -= 1;
+        // ح39: الرجوع حطّ — مدخل الورقة المؤجَّلة (نقرة شبحية أو فتح
+        // سريع خلف إغلاق) يُدفع الآن لا قبله، فلا مدخل فوق عبور مؤجل.
+        const queued = pendingPushRef.current;
+        pendingPushRef.current = null;
+        if (queued !== null) window.history.pushState({ simSheet: queued }, '');
         return;
       }
       const s = stateRef.current;
@@ -71,7 +83,15 @@ export function HistoryBridge() {
     if (sheet !== null) {
       // دفعة واحدة لكل تسلسل فتح: null→قيمة يدفع؛ قيمة→قيمة (استبدال
       // ورقة بأخرى) يبقى في المدخل نفسه — فالعودة تنزل التسلسل كله.
-      if (prev === null) window.history.pushState({ simSheet: sheet }, '');
+      if (prev === null) {
+        if (ignorePopRef.current > 0) {
+          // ح39: رجوعٌ ما زال في الطريق — الدفع الآن يفسد التوازن
+          // (pushState فوق عبور مؤجل)؛ يؤجَّل حتى يحط الرجوع.
+          pendingPushRef.current = sheet;
+        } else {
+          window.history.pushState({ simSheet: sheet }, '');
+        }
+      }
       return;
     }
     if (closedByPopRef.current) {

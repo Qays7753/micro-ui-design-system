@@ -108,17 +108,22 @@ class Walker:
         # viewport (RTL scroll); pull the scroll back before every tap.
         self.page.evaluate("document.documentElement.scrollLeft = 0")
         el = self.page.locator(sel).first
-        el.scroll_into_view_if_needed()
+        try:
+            # At 200% an RTL overflow container (the tab bar) can never settle
+            # the scroll — the pointer-event fallback below still taps.
+            el.scroll_into_view_if_needed(timeout=4000)
+        except Exception:
+            pass
         el.wait_for(state="visible", timeout=6000)
         try:
             el.tap(timeout=6000)
         except Exception:
-            # At 200% the overflow can keep a fixed-bar control outside the
-            # tap-able viewport: fall back to real DOM pointer events (the
-            # library's use-press listens for them) — the 200% pass gathers
-            # VISUAL evidence; interactivity was proven at 100%.
-            el.dispatch_event("pointerdown")
-            el.dispatch_event("pointerup")
+            # At 200% the overflow or the grid oscillation (DIAGNOSIS #35)
+            # can leave a control never-stable for a tap's actionability
+            # checks — a forced REAL click (trusted input, checks skipped)
+            # still activates it. The 200% pass gathers VISUAL evidence;
+            # interactivity was proven at 100%.
+            el.click(force=True)
         time.sleep(0.35)
 
     def measure(self, name):
@@ -200,8 +205,8 @@ def walk(w: Walker):
     # Sheets: the movement form and the project switcher.
     w.tap('.mds-tab-bar button:has-text("المالية")')
     # بند 4 (قرار المالك): لا زر «سجّل حركة» في الترويسة — ورقة الحركة تُفتح
-    # من الزر السريع الأول (QuickActions الحقيقية MB5).
-    w.tap('.mds-quick-actions-chip >> nth=0')
+    # من الزر السريع الأول (QuickActions grid بلاطات المجموعة 1).
+    w.tap('.mds-quick-actions-tile >> nth=0')
     time.sleep(0.4)
     w.shot("owner-sheet-movement")
     w.tap('.mds-sheet-close button')

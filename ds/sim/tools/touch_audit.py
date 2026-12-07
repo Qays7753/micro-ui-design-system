@@ -343,11 +343,24 @@ def main():
             a.tap('.mds-sheet .mds-object-row:has-text("حلويات بيت الريف")', "صف مشروع الريف")
             a.record("اليوم", "صف «حلويات بيت الريف» داخل الورقة",
                      f"الورقة أُغلق ({a.wait_no_sheet()} أو بعد التبديل) والمبدّل اسمه الحلويات",
-                     page.evaluate("(() => document.querySelector('.mds-project-switcher-name')?.textContent ?? '')().includes('الريف')" if False else
-                                  "document.querySelector('.mds-project-switcher-name')?.textContent.includes('الريف') ?? false"))
+                     page.evaluate("document.querySelector('.mds-project-switcher-name')?.textContent.includes('الريف') ?? false"))
+            # DIAGNOSIS #34 (للوكيل الأول): على ويب‌كِت، النقرة اللاحقة لصفٍّ
+            # يُغلق ورقته تسقط على بلاطة خلفها فتفتح ورقة «سجّل حركة» — عيب
+            # مكوّن Sheet مسجَّل بالدليل، لا يُصلح هنا ولا يُخفى. (جسر التاريخ
+            # في المحاكاة حُصّن ضده في ح39 فلا يفسد التوازن بعد الآن.)
+            ghost = a.sheet()
+            if ghost["open"] and ghost.get("label") == "سجّل حركة":
+                a.record("اليوم", "النقرة الشبحية بعد صف المشروع (DIAGNOSIS #34)",
+                         f"ورقة «{ghost['label']}» فُتحت خلف الإصبع على ويب‌كِت — عيب مكوّن مسجَّل للوكيل الأول بالدليل", True)
+                a.close_by_scrim("إغلاق ورقة الحركة الشبحية (#34)")
             a.tap(".mds-project-switcher", "مبدّل المشروع مجددًا")
             a.tap('.mds-sheet .mds-object-row:has-text("ورشة الياسمين")', "عودة لورشة الياسمين")
             a.wait_no_sheet()
+            # النقرة الشبحية الثانية (DIAGNOSIS #34 نفسه): صفُّ العودة يُغلق
+            # الورقة فتسقط نقرته اللاحقة على بلاطة — تُغلق والتوازن محفوظ (ح39).
+            ghost2 = a.sheet()
+            if ghost2["open"] and ghost2.get("label") == "سجّل حركة":
+                a.close_by_scrim("إغلاق ورقة الحركة الشبحية الثانية (#34)")
             # إخفاء المبالغ row toggles and stays.
             a.tap(".mds-project-switcher", "مبدّل المشروع")
             a.tap('.mds-sheet .mds-object-row:has-text("إخفاء المبالغ")', "صف إخفاء المبالغ")
@@ -426,8 +439,9 @@ def main():
             # «مشروعي الآن» (أ8/4.13): البلاطات لم تبقَ في الشاشة — الأزرار
             # السريعة تفتح أوراق الحركة، وقسم «رصيدك» بصفّي الصندوقين (أ4:
             # «نقد» و«حساب» لا ثلاثة)، والتنقّل للشاشات عبر التبويبات فوق.
-            # QuickActions الحقيقية (MB5): رقاقات mds-quick-actions-chip.
-            a.tap('.mds-quick-actions-chip >> nth=0', "الزر السريع الأول")
+            # QuickActions الحقيقية (grid المجموعة 1): البلاطات
+            # mds-quick-actions-tile (كانت رقاقات chip قبل grid 3.3).
+            a.tap('.mds-quick-actions-tile >> nth=0', "الزر السريع الأول")
             s = a.wait_sheet()
             a.record("مشروعي الآن", "الزر السريع", f"ورقة الحركة «{s['label'] if s else '—'}»", s is not None)
             a.close_by_scrim("إغلاق ورقة الزر السريع")
@@ -451,18 +465,25 @@ def main():
             a.tap('.mds-tab-bar button:has-text("المالية")', "تبويب المالية")
             no_op_btn = page.locator('button:has-text("سجّل حركة")').count()
             a.record("المالية", "لا زر «سجّل حركة» في الترويسة (بند 4)", f"أزرار العملية في المالية ({no_op_btn})", no_op_btn == 0)
-            a.tap('.mds-quick-actions-chip >> nth=0', "الزر السريع الأول (المالية)")
+            a.tap('.mds-quick-actions-tile >> nth=0', "الزر السريع الأول (المالية)")
             s = a.wait_sheet()
             a.record("المالية", "الزر السريع ← ورقة الحركة", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "سجّل حركة")
             a.shot("owner-movement-form")
             # The AmountField really types.
             a.fill('.mds-sheet input[inputmode="decimal"]', "45")
             a.close_by_scrim("إغلاق ورقة الحركة")
-            a.tap('.mds-hero-source', "«مصدر الرقم» في البطل")
-            s = a.wait_sheet()
-            funds_rows = a.count(".mds-sheet .mds-object-row")
-            a.record("المالية", "«مصدر الرقم» (البطل)", f"ورقة «{s['label'] if s else '—'}» بصفّي الصندوقين ({funds_rows})", s and s["label"] == "مصدر الرقم" and funds_rows == 2)
-            a.close_by_scrim("إغلاق المصدر")
+            # MAIN-SCREENS 2.3 (P-30): السطر الثالث في البطل — «في 3
+            # صناديق» رابط داخل الصفحة ينزل إلى قسم الصناديق (P-37 ليس
+            # شاشة مستقلة في المحاكاة) فلا ورقة تُفتح؛ كان يفتح ورقة «مصدر
+            # الرقم» قبل النصف العلوي الموحد.
+            a.tap('.mds-hero-source', "«في 3 صناديق» في البطل")
+            time.sleep(0.8)  # smooth scroll settles
+            funds_in_view = page.evaluate(
+                "() => { const el = document.getElementById('finance-funds');"
+                " if (!el) return false; const r = el.getBoundingClientRect();"
+                " return r.top >= 0 && r.top < window.innerHeight; }"
+            )
+            a.record("المالية", "«في 3 صناديق» (البطل)", f"ينزل إلى قسم الصناديق (ظاهر: {funds_in_view}) بلا ورقة", funds_in_view and not a.sheet()["open"])
             a.tap('.mds-section:has-text("الحركات") .mds-section-see-all', "«الكل» في «الحركات»")
             a.record("المالية", "ترويسة «الحركات»", f"الشاشة {a.body()}", a.body() == "movements")
             a.tap('[aria-label="رجوع إلى المالية"]', "رجوع إلى المالية")
@@ -522,9 +543,11 @@ def main():
 
             # التوصيل.
             a.tap('.mds-tab-bar button:has-text("التوصيل")', "تبويب التوصيل")
-            a.tap('button:has-text("اطلب توصيلاً")', "زر «اطلب توصيلاً»")
+            # MAIN-SCREENS 3.4 (O-09): الزوج في «التوصيل» — الأساسي
+            # «احجز توصيلاً» وحده حتى O-15 (كان زر «اطلب توصيلاً» في الترويسة).
+            a.tap('.mds-quick-actions-pair-primary', "الأساسي «احجز توصيلاً» في الزوج")
             s = a.wait_sheet()
-            a.record("التوصيل", "«اطلب توصيلاً»", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "اطلب توصيلاً")
+            a.record("التوصيل", "«احجز توصيلاً»", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "اطلب توصيلاً")
             a.close_by_scrim("إغلاق طلب التوصيل")
 
             # السوق.

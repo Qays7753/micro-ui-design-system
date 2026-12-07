@@ -177,6 +177,44 @@ describe('ت6 — جسر التاريخ', () => {
     expect(window.history.back).toHaveBeenCalledTimes(1);
     a.unmount();
   });
+
+  it('ح39 — النقرة الشبحية: فتحٌ أثناء رجوعٍ في الطريق يؤجل دفعه حتى يحط الرجوع فيبقى التوازن', () => {
+    const a = renderHarness();
+    act(() => {
+      a.getByTestId('open').click();
+    });
+    expect(window.history.state?.simSheet).toBe('ask');
+    const pushes = vi.spyOn(window.history, 'pushState');
+    // الإغلاق من الواجهة: رجوعٌ في الطريق (popstate لم يصل بعد).
+    act(() => {
+      a.getByTestId('close').click();
+    });
+    expect(window.history.back).toHaveBeenCalledTimes(1);
+    // النقرة الشبحية: ورقة تُفتح قبل وصول صدى popstate — لا دفع فوق العبور.
+    act(() => {
+      a.getByTestId('open').click();
+    });
+    expect(a.getByTestId('sheet').textContent).toBe('ask');
+    expect(pushes).not.toHaveBeenCalled();
+    // صدى الرجوع يصل: يُستهلك، ومدخل الورقة الشبحية يُدفع الآن (مرة واحدة).
+    act(() => {
+      firePop();
+    });
+    expect(pushes).toHaveBeenCalledTimes(1);
+    expect(window.history.state?.simSheet).toBe('ask');
+    // إغلاقها من الواجهة: رجوع واحد فقط — لا خطوة زائدة تخرج من التطبيق.
+    act(() => {
+      a.getByTestId('close').click();
+    });
+    expect(window.history.back).toHaveBeenCalledTimes(2);
+    act(() => {
+      firePop();
+    });
+    expect(a.getByTestId('sheet').textContent).toBe('none');
+    expect(window.history.back).toHaveBeenCalledTimes(2);
+    pushes.mockRestore();
+    a.unmount();
+  });
 });
 
 describe('ت6 — بوابة standalone على حافة الرجوع', () => {
