@@ -52,10 +52,10 @@ def run(page, engine, outdir):
     sheet = page.locator("[data-sim-whatsnew]")
     entries = page.locator("[data-sim-whatsnew-entry]")
     count = entries.count()
-    check(f"{engine}: الضغط يفتح صفحة السجلّ — نسختان (0.3.19 ثم 0.3.18)", count == 2,
-          f"count={count}")
+    check(f"{engine}: الضغط يفتح صفحة السجلّ — {len(EXPECTED_VERSIONS)} نسخة كما في المصدر ({EXPECTED_VERSIONS[0]} ثم {EXPECTED_VERSIONS[1]})",
+          count == len(EXPECTED_VERSIONS), f"count={count}")
     first = entries.first.get_attribute("data-sim-whatsnew-entry")
-    check(f"{engine}: الأحدث أولًا (الأول {first})", first == "0.3.19")
+    check(f"{engine}: الأحدث أولًا (الأول {first})", first == EXPECTED_CURRENT)
     body_text = sheet.text_content()
     for word in ("ما الجديد", "ما أُصلح", "ما لم يكتمل بعد", "جرّبه هنا", "أحدث نسخة"):
         check(f"{engine}: فقرة «{word}» في الصفحة", word in body_text)
@@ -64,16 +64,16 @@ def run(page, engine, outdir):
     try_rows = page.locator(".sim-whatsnew__try-row")
     check(f"{engine}: صفوف «جرّبه هنا» موجودة", try_rows.count() > 0, f"rows={try_rows.count()}")
 
-    # التمرير إلى سجلّ 0.3.18 (النسخة السابقة) — التمرير الحقيقي للورقة
+    # التمرير إلى السجلّ السابق — التمرير الحقيقي للورقة
     entries.nth(1).scroll_into_view_if_needed()
     time.sleep(0.3)
-    page.screenshot(path=f"{outdir}/{engine}-wn-sheet-0318.png")
+    page.screenshot(path=f"{outdir}/{engine}-wn-sheet-prev.png")
 
     # ── الإغلاق يطفئ العلامة ويحفظ على الجهاز ──
     page.locator(".mds-sheet-close button").tap()
     time.sleep(0.6)
     seen = page.evaluate("() => window.localStorage.getItem('micro-sim:whatsnew-seen')")
-    check(f"{engine}: الفتح حفظ على الجهاز (النسخة 0.3.19)", seen == "0.3.19", f"seen={seen}")
+    check(f"{engine}: الفتح حفظ على الجهاز (النسخة {EXPECTED_CURRENT})", seen == EXPECTED_CURRENT, f"seen={seen}")
     check(f"{engine}: بعد الإغلاق — العلامة اختفت", page.locator("[data-sim-whatsnew-open] .sim-whatsnew__badge").count() == 0)
     page.screenshot(path=f"{outdir}/{engine}-wn-role-clear.png")
 
@@ -126,6 +126,21 @@ def visual(page, engine, outdir):
             print(f"    [{tag}] overflow={overflow}")
 
 
+EXPECTED_VERSIONS, EXPECTED_CURRENT = None, None
+
+
+def _expected_from_source():
+    """السجلّ كما في المصدر (whatsNew.ts) والنسخة كما في version.ts —
+    التوقع يُشتق من المصدر لا يُثبَّت رقمًا في الأداة (كان 0.3.19 حين كُتبت)."""
+    tools_dir = os.path.dirname(os.path.abspath(__file__))
+    src = open(os.path.join(tools_dir, "..", "src", "whatsNew.ts"), encoding="utf-8").read()
+    import re
+    versions = re.findall(r"version: '([0-9.]+)'", src)
+    vsrc = open(os.path.join(tools_dir, "..", "src", "version.ts"), encoding="utf-8").read()
+    m = re.search(r"SIM_VERSION = '([0-9.]+)", vsrc)
+    return versions, (m.group(1) if m else None)
+
+
 def main():
     engine = sys.argv[1]
     outdir = sys.argv[2] if len(sys.argv) > 2 else os.path.join(tempfile.gettempdir(), "whatsnew")
@@ -138,7 +153,6 @@ def main():
         from touch_audit import apply_webkit_env
         if not apply_webkit_env():
             print("webkit env: fallback dirs missing — launching anyway")
-    import os
     os.environ.setdefault("PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS", "1")
 
     ok = True
@@ -154,6 +168,9 @@ def main():
     failed = [r for r in RESULTS if not r[1]]
     print(f"=== {engine}: {len(RESULTS) - len(failed)}/{len(RESULTS)} سليم ===")
     sys.exit(1 if failed else 0)
+
+
+EXPECTED_VERSIONS, EXPECTED_CURRENT = _expected_from_source()
 
 
 if __name__ == "__main__":
