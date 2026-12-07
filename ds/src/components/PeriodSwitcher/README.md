@@ -37,3 +37,8 @@ const [period, setPeriod] = useState<PeriodValue>({ size: 'month', start: '01/11
 
 <PeriodSwitcher value={period} onChange={setPeriod} />
 ```
+
+## البلاطة في النهاية (MAIN-SCREENS-1.1 §4.1 — وحدة ج6)
+
+`trailing` (عقدة): بلاطة واحدة في نهاية السطر — تبديل عرض «الطلبات» الذي يركّبه التطبيق: `IconButton` بـ`variant="secondary"` بأيقونة `view-list` (list-bullets) باسم «اعرض كقائمة» في التقويم، و`appointment` (calendar-blank) باسم «اعرض كتقويم» في القائمة. بلا `trailing` يبقى السطر كما هو بالضبط.
+

@@ -21,7 +21,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell } from '@micro/ds';
+import { formatDateParts, weekStartOf, fromEpochDays, epochDays, startOfToday, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
@@ -672,6 +672,20 @@ export function App() {
      version line. Android back is the documented app pattern, live: the
      open pushes a history entry and popstate closes the panel — the
      fifth close way, proven by the section's own «رجوع أندرويد» button. */
+  /* ج6 (MAIN-SCREENS-1.1 §4.1/§4.2): the ORDERS strip's own states — the
+     month-mode period, the selected day, and the calendar/list view the
+     trailing tile flips (a real state change both ways). */
+  const [ordersView, setOrdersView] = useState<'calendar' | 'list'>('calendar');
+  /* §4.1–4.2's own data, computed from the REAL clock (the same discipline
+     as the section's other gardens: at rest the period IS the current
+     month, so the compact jump never rides the row and the sm Button's
+     44 stays inside its 48 row): today carries the attention dot AND the
+     selection (§4.2's own combined state — the ring stays on the filled
+     square), today + 3 and today + 6 the plain presence. */
+  const ordersToday = startOfToday();
+  const ordersDate = (offset: number) => formatDateParts(fromEpochDays(epochDays(ordersToday) + offset));
+  const [ordersDay, setOrdersDay] = useState(ordersDate(0));
+  const [ordersPeriod, setOrdersPeriod] = useState<PeriodValue>({ size: 'month', start: thisMonth });
   /* ج5 (MAIN-SCREENS-1.1 §2.2/§2.3): the status hero garden's own states —
      the driver's reception words (D-13: «تستقبل الطلبات» ⇄ «أوقفت
      الاستقبال», flipped by the line's own link — a real state change) and
@@ -3355,6 +3369,68 @@ export function App() {
               mode="view"
               items={{ '05/12/2026': 2, '20/12/2026': 3 }}
             />
+          </div>
+          {/* ج6 (MAIN-SCREENS-1.1 §4.1/§4.2): the ORDERS strip — the
+              month-mode PeriodSwitcher with its trailing view-toggle tile
+              (the ج2 secondary IconButton: list-bullets «اعرض كقائمة» in
+              the calendar, calendar-blank «اعرض كتقويم» in the list — a
+              real flip both ways), and the SQUARE MonthGrid: the today
+              ring around the square, the selected fill, the ONE presence
+              dot inside the square, and the attention day in
+              role.dot-attention (§4.2's own data: 27 attention, 20 and 30
+              plain presence). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('monthGrid.squareOrders')}</span>
+            <div className="lab-month-orders">
+              <PeriodSwitcher
+                value={ordersPeriod}
+                items={['month']}
+                weekStart={0}
+                onChange={(v) => setOrdersPeriod(v)}
+                trailing={
+                  <IconButton
+                    variant="secondary"
+                    label={ordersView === 'calendar' ? t('orders.showAsList') : t('orders.showAsCalendar')}
+                    onPress={() => setOrdersView(ordersView === 'calendar' ? 'list' : 'calendar')}
+                  >
+                    {ordersView === 'calendar' ? <ViewListIcon /> : <AppointmentIcon />}
+                  </IconButton>
+                }
+              />
+              {ordersView === 'calendar' ? (
+                <MonthGrid
+                  className="lab-month-full"
+                  month={thisMonth.slice(3)}
+                  mode="single"
+                  cellShape="square"
+                  value={ordersDay}
+                  items={{
+                    [ordersDate(0)]: { attention: true },
+                    [ordersDate(3)]: 2,
+                    [ordersDate(6)]: 1,
+                  }}
+                  onChange={(next) => setOrdersDay(typeof next === 'string' ? next : ordersDay)}
+                />
+              ) : (
+                <AgendaList
+                  items={[
+                    {
+                      label: t('orders.ordersOfDay', { day: '27/11' }),
+                      rows: [
+                        { label: parties[0], caption: t('row.sampleCaption'), time: t('row.sampleTime'), tone: 'waiting' },
+                        { label: parties[2], caption: t('row.sampleCaption'), time: t('row.sampleTime') },
+                      ],
+                    },
+                    {
+                      label: t('orders.ordersOfDay', { day: '30/11' }),
+                      rows: [
+                        { label: parties[3], caption: t('row.sampleCaption'), time: t('row.sampleTime'), tone: 'done' },
+                      ],
+                    },
+                  ]}
+                />
+              )}
+            </div>
           </div>
           {/* MA3.10 (MANAGE §3.10): the month title where it appears —
               the formatPeriod month form «11/2026» (label-strong, the

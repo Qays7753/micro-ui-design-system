@@ -48,6 +48,7 @@ import {
 } from '../../lib/format-period';
 import { usePress } from '../../lib/use-press';
 import type {
+  MonthGridDayItems,
   MonthGridMode,
   MonthGridProps,
   MonthGridRange,
@@ -90,6 +91,15 @@ interface CellDay {
   date: string;
 }
 
+/** ج6 (MAIN-SCREENS-1.1 §4.2): read one day's items — a plain number is
+ *  the count (the default anatomy); the presence object's attention flag
+ *  is the late-orders day. */
+function dayItems(entry: MonthGridDayItems | undefined): { count: number; attention: boolean } {
+  if (entry === undefined) return { count: 0, attention: false };
+  if (typeof entry === 'number') return { count: entry, attention: false };
+  return { count: 1, attention: entry.attention === true };
+}
+
 export function MonthGrid({
   month,
   value,
@@ -98,6 +108,7 @@ export function MonthGrid({
   max,
   weekStart = 0,
   mode = 'single',
+  cellShape = 'circle',
   onChange,
   className,
   id,
@@ -137,7 +148,7 @@ export function MonthGrid({
   /** The first day-carrying cell's date — the tab stop (roving tabindex). */
   const firstDay = weeks.flat().find((day) => day !== null)?.date;
 
-  const classes = ['mds-month-grid', `mds-month-grid--${mode}`, className]
+  const classes = ['mds-month-grid', `mds-month-grid--${mode}`, `mds-month-grid--${cellShape}`, className]
     .filter(Boolean)
     .join(' ');
   const gridName = t('month.srGrid', { month: t(MONTH_KEYS[anchor.month]), year: anchor.year });
@@ -205,7 +216,9 @@ export function MonthGrid({
                   && dateKey(range.start) <= dateKey(day.date)
                   && dateKey(day.date) <= dateKey(range.end)
                 }
-                count={items?.[day.date] ?? 0}
+                count={dayItems(items?.[day.date]).count}
+                attention={dayItems(items?.[day.date]).attention}
+                cellShape={cellShape}
                 disabled={
                   (min !== undefined && dateKey(day.date) < dateKey(min))
                   || (max !== undefined && dateKey(day.date) > dateKey(max))
@@ -231,6 +244,8 @@ function DayCell({
   rangeEnd,
   inRange,
   count,
+  attention,
+  cellShape,
   disabled,
   focusable,
   mode,
@@ -243,6 +258,8 @@ function DayCell({
   rangeEnd: boolean;
   inRange: boolean;
   count: number;
+  attention: boolean;
+  cellShape: 'circle' | 'square';
   disabled: boolean;
   focusable: boolean;
   mode: MonthGridMode;
@@ -254,7 +271,12 @@ function DayCell({
     onPress: () => onPick(day),
     disabled: !interactive,
   });
-  const name = cellName(day, isToday, count);
+  const square = cellShape === 'square';
+  // §4.2 (ج6): the square's ONE presence dot (never a count) — attention
+  // days in role.dot-attention, the plain days in text-secondary; the
+  // circle keeps its up-to-three count dots exactly as before.
+  const dotCount = square ? 1 : count;
+  const name = cellName(day, isToday, count, attention, square);
   const classes = [
     'mds-month-cell-button',
     selected || rangeStart || rangeEnd ? 'mds-month-cell-button--selected' : '',
@@ -267,13 +289,30 @@ function DayCell({
     .filter(Boolean)
     .join(' ');
   const dots = (
-    <span className={count >= 1 ? 'mds-month-dots' : 'mds-month-dots mds-month-dots--empty'} aria-hidden="true">
-      {count >= 1 ? <span className="mds-month-dot" /> : null}
-      {count >= 2 ? <span className="mds-month-dot" /> : null}
-      {count >= 3 ? <span className="mds-month-dot" /> : null}
+    <span
+      className={[
+        'mds-month-dots',
+        dotCount >= 1 ? '' : 'mds-month-dots--empty',
+        square && attention ? 'mds-month-dots--attention' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      aria-hidden="true"
+    >
+      {dotCount >= 1 ? <span className="mds-month-dot" /> : null}
+      {dotCount >= 2 ? <span className="mds-month-dot" /> : null}
+      {dotCount >= 3 ? <span className="mds-month-dot" /> : null}
     </span>
   );
-  const mark = (
+  /* §4.2 (ج6): the SQUARE is the visible cell — the number at its top and
+     the ONE dot INSIDE it (4 under the number); the circle keeps the
+     number-in-circle + dots-below anatomy exactly as before. */
+  const mark = square ? (
+    <span className="mds-month-square" data-ds-check="month-grid-day-square">
+      <span className="mds-month-mark-number mds-type-body">{day.day}</span>
+      {dots}
+    </span>
+  ) : (
     <span className="mds-month-mark">
       <span className="mds-month-mark-number mds-type-body">{day.day}</span>
     </span>
@@ -284,7 +323,7 @@ function DayCell({
       {mode === 'view' ? (
         <span className="mds-month-cell-static" data-day={day.date}>
           {mark}
-          {dots}
+          {square ? null : dots}
         </span>
       ) : (
         <button
@@ -297,7 +336,7 @@ function DayCell({
           {...(interactive ? pressProps : {})}
         >
           {mark}
-          {dots}
+          {square ? null : dots}
         </button>
       )}
     </span>
@@ -322,8 +361,10 @@ function buildWeeks(year: number, month: number, weekStart: number): (CellDay | 
   return weeks;
 }
 
-/** The cell's accessible name: «27 تشرين الثاني، خميس، اليوم، 3 عناصر». */
-function cellName(day: CellDay, today: boolean, count: number): string {
+/** The cell's accessible name: «27 تشرين الثاني، خميس، اليوم، 3 عناصر» —
+ *  and in the square shape (§4.2 ج6) the attention day reads «فيه طلبات
+ *  متأخرة» and the plain presence day stays at its counted name. */
+function cellName(day: CellDay, today: boolean, count: number, attention = false, square = false): string {
   let name = t('month.srCell', {
     day: day.day,
     month: t(MONTH_KEYS[day.month]),
@@ -331,6 +372,9 @@ function cellName(day: CellDay, today: boolean, count: number): string {
   });
   if (today) {
     name = t('month.srCellToday', { name, today: t('dateWord.today') });
+  }
+  if (square && attention) {
+    return t('month.srCellAttention', { name });
   }
   if (count > 0) {
     name = t('month.srCellCount', { name, counted: pluralAr(count, pluralNouns.dayItems) });

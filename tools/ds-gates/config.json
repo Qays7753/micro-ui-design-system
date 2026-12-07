@@ -278,6 +278,7 @@
     "message",
     "whatsAppLabel",
     "channels",
+    "cellShape",
     "canCall",
     "name",
     "photo",

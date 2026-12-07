@@ -391,6 +391,16 @@
         "px": 152
       },
       "_comment": "ج5 (MAIN-SCREENS 2.2's loading state): the loading hero keeps the number kind's own min-height (152) — inside it the value skeleton (32) and the caption-line skeleton (10)."
+    },
+    {
+      "id": "month-grid-day-square",
+      "width": {
+        "token": "size.day-square"
+      },
+      "height": {
+        "token": "size.day-square"
+      },
+      "_comment": "ج6 (MAIN-SCREENS 4.2): the ORDERS strip's visible square = size.day-square (44) at 360 (min(44, cell−4): the cell is 51.4) — radius.md on surface-well with the number at its top and the ONE presence dot inside."
     }
   ],
   "views": {

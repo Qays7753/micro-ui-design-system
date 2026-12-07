@@ -1070,3 +1070,12 @@ button.lab-pending:disabled {
   box-shadow: 0 0 0 var(--mds-size-dot-unread-ring) var(--mds-color-surface);
   pointer-events: none;
 }
+
+/* ج6 (MAIN-SCREENS-1.1 §4.1): the ORDERS strip's stack — the switcher
+   row with its trailing tile, then the square grid (or the list). */
+.lab-month-orders {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-16);
+  width: 100%;
+}

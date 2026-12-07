@@ -1,7 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { MonthGrid } from './MonthGrid';
+import { MonthGridStates } from './MonthGrid.states';
 
 afterEach(() => {
   cleanup();
@@ -244,5 +247,99 @@ describe('MonthGrid month title (MANAGE §3.10)', () => {
     const { container } = render(<MonthGrid month={NOVEMBER} mode="view" />);
     const grid = container.querySelector('.mds-month-grid') as HTMLElement;
     expect(grid.dataset.month).toBe('11/2026');
+  });
+});
+
+describe('MonthGrid cellShape="square" + items[].attention (MAIN-SCREENS-1.1 §4.2, unit ج6)', () => {
+  it('renders the square anatomy: the number and ONE dot INSIDE the square (§4.2)', () => {
+    const { container } = render(
+      <MonthGrid
+        month="11/2026"
+        mode="single"
+        cellShape="square"
+        value="30/11/2026"
+        items={{ '30/11/2026': 2 }}
+        onChange={() => undefined}
+      />,
+    );
+    const root = container.querySelector('.mds-month-grid');
+    expect(root?.className).toContain('mds-month-grid--square');
+    const day30 = container.querySelector('button[data-day="30/11/2026"]') as HTMLElement;
+    const square = day30.querySelector('.mds-month-square');
+    expect(square).not.toBeNull();
+    // the dot rides INSIDE the square, never as a sibling (§4.2's own stack)
+    expect(square?.querySelector('.mds-month-dot')).not.toBeNull();
+    expect(square?.querySelectorAll('.mds-month-dot').length).toBe(1);
+    // the number at the square's top
+    expect(square?.querySelector('.mds-month-mark-number')?.textContent).toBe('30');
+    expect(day30.querySelector(':scope > .mds-month-dots')).toBeNull();
+    expect(MonthGridStates).toContain('square-shape');
+  });
+
+  it('ONE presence dot never a count — even a count of three draws one (§4.2)', () => {
+    const { container } = render(
+      <MonthGrid month="11/2026" cellShape="square" items={{ '27/11/2026': 3 }} onChange={() => undefined} />,
+    );
+    const day27 = container.querySelector('button[data-day="27/11/2026"]') as HTMLElement;
+    expect(day27.querySelectorAll('.mds-month-dot').length).toBe(1);
+  });
+
+  it('items[].attention: the dot rides --attention and the name says «فيه طلبات متأخرة» (§4.2)', () => {
+    const { container } = render(
+      <MonthGrid month="11/2026" cellShape="square" items={{ '27/11/2026': { attention: true } }} onChange={() => undefined} />,
+    );
+    const day27 = container.querySelector('button[data-day="27/11/2026"]') as HTMLElement;
+    expect(day27.querySelector('.mds-month-dots--attention')).not.toBeNull();
+    expect(day27.getAttribute('aria-label')).toContain('فيه طلبات متأخرة');
+    expect(MonthGridStates).toContain('square-attention');
+  });
+
+  it('a plain number keeps the attention axis off (the default behavior is untouched)', () => {
+    const { container } = render(
+      <MonthGrid month="11/2026" cellShape="square" items={{ '27/11/2026': 2 }} onChange={() => undefined} />,
+    );
+    const day27 = container.querySelector('button[data-day="27/11/2026"]') as HTMLElement;
+    expect(day27.querySelector('.mds-month-dots--attention')).toBeNull();
+    expect(day27.getAttribute('aria-label')).not.toContain('متأخرة');
+  });
+
+  it('the circle default keeps its count dots beside the circle (nothing changes)', () => {
+    const { container } = render(
+      <MonthGrid month="11/2026" mode="single" value="30/11/2026" items={{ '30/11/2026': 3 }} onChange={() => undefined} />,
+    );
+    const root = container.querySelector('.mds-month-grid');
+    expect(root?.className).toContain('mds-month-grid--circle');
+    const day30 = container.querySelector('button[data-day="30/11/2026"]') as HTMLElement;
+    expect(day30.querySelector('.mds-month-mark')).not.toBeNull();
+    expect(day30.querySelector('.mds-month-square')).toBeNull();
+    expect(day30.querySelectorAll(':scope .mds-month-dot').length).toBe(3);
+  });
+
+  it('the square geometry by tokens: side 44 (or cell − 4), radius.md, surface-well, the ring, the fill (§4.2)', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toContain('inline-size: min(var(--mds-size-day-square), calc(100% - var(--mds-space-4)))');
+    expect(css).toContain('aspect-ratio: 1');
+    expect(css).toContain('border-radius: var(--mds-radius-md)');
+    expect(css).toContain('background-color: var(--mds-color-surface-well)');
+    expect(css).toMatch(/--square \.mds-month-cell-button--today \.mds-month-square[^{]*\{[^}]*var\(--mds-role-today-ring\)/s);
+    expect(css).toMatch(/--square \.mds-month-cell-button--selected \.mds-month-square \{[^}]*var\(--mds-color-brand-anchor\)/s);
+    expect(css).toMatch(/--square \.mds-month-dots--attention \.mds-month-dot \{[^}]*var\(--mds-role-dot-attention\)/s);
+  });
+
+  it('today rides body-strong inside the square (§4.2)', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(
+      /--square \.mds-month-cell-button--today \.mds-month-mark-number \{[^}]*var\(--mds-type-body-strong-weight\)/s,
+    );
+  });
+
+  it('view mode + squares renders the static square with the dot inside (§4.1–4.2)', () => {
+    const { container } = render(
+      <MonthGrid month="11/2026" mode="view" cellShape="square" items={{ '27/11/2026': { attention: true } }} />,
+    );
+    const static27 = container.querySelector('.mds-month-cell-static[data-day="27/11/2026"]') as HTMLElement;
+    expect(static27.querySelector('.mds-month-square')).not.toBeNull();
+    expect(static27.querySelector('.mds-month-dots--attention')).not.toBeNull();
+    expect(static27.querySelector('button')).toBeNull();
   });
 });
