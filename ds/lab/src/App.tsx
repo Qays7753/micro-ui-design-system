@@ -2205,6 +2205,7 @@ export function App() {
               direction={<span>{t('hero.updateFailed')}</span>}
               debt={t('hero.retry')}
               onDismiss={() => setSourceOpen(true)}
+              onChange={(visible) => setHidden(!visible)}
             />
           </div>
         </section>
