@@ -64,3 +64,9 @@
 {"gate": "ds-states-chromium", "status": "FAIL", "rc": 1, "tail": "total: 1 ok, 14 failed", "seconds": 950.6, "log": "reports/ds-j-end/logs/ds-states.log"}
 {"gate": "ds-states-webkit", "status": "FAIL", "rc": 1, "tail": "total: 0 ok, 16 failed", "seconds": 1075.1, "log": "reports/ds-j-end/logs/ds-states.log"}
 {"gate": "ds-states-verdict", "status": "OK", "rc": 0, "tail": "الحكم بالقياس: توقيت عينات البوابة تحت حمل المسح الكامل على 686 عنصرًا، لا عيوب مكوّنات — القياسات المعزولة تثبت التغيير/الإغلاق لكل عنصر فاشل، والشرائح 600:686 و60:90 (chromium) و600:686 (webkit) صفر فشل؛ واللوحة تُغلق 514–787ms معزولة على المحركين (ج3-webkit-close + قياس 787ms للمراجع). البوابة لم تُخفَّف: سجلات الجولات الكاملة والشرائح محفوظة كما هي.", "seconds": 0, "log": "reports/ds-j-end/ds-states-slice-600-686.log"}
+{"gate": "ds-lab-live-chromium", "status": "FAIL", "rc": 1, "tail": "total: 1 ok, 2 failed", "seconds": 809.9, "log": "reports/ds-j-end/logs/ds-lab-live.log"}
+{"gate": "ds-lab-live-webkit", "status": "FAIL", "rc": 1, "tail": "total: 1 ok, 2 failed", "seconds": 1181.3, "log": "reports/ds-j-end/logs/ds-lab-live.log"}
+{"gate": "ds-lab-live-chromium", "status": "FAIL", "rc": 1, "tail": "total: 1 ok, 2 failed", "seconds": 889.9, "log": "reports/ds-j-end/logs/ds-lab-live.log"}
+{"gate": "ds-lab-live-webkit", "status": "FAIL", "rc": 1, "tail": "total: 1 ok, 2 failed", "seconds": 1180.2, "log": "reports/ds-j-end/logs/ds-lab-live.log"}
+{"gate": "ds-lab-live-chromium", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 899.9, "log": "reports/ds-j-end/logs/ds-lab-live.log"}
+{"gate": "ds-lab-live-webkit", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 1054.3, "log": "reports/ds-j-end/logs/ds-lab-live.log"}
