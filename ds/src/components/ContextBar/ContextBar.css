@@ -40,3 +40,39 @@
   gap: var(--mds-space-8);
   flex: 0 0 auto;
 }
+
+/* ============================================================
+ * MAIN-SCREENS-1.1 §1.2 (ج4) — variant="main": the main screens'
+ * bar. The start slot GROWS so the account box fills every
+ * remaining width («مربع واحد يبدأ من حافة الشاشة ويملأ الوسط»), the
+ * row and the pair's touch boxes sit FLUSH — §1.5's own arithmetic:
+ * on 320 the content 288 = the box's 192 touch + the bell's 48 +
+ * Ask's 48, and the §1.1 VISUAL 8 between two tiles is the pair of
+ * 4 tile insets (the box's tile and the bell's ج2 tile), never a
+ * flex gap. The tablet's side margin rides the wide screens (the
+ * sub screens keep the phone margin — unchanged).
+ * ========================================================== */
+.mds-context-bar--main {
+  gap: 0;
+}
+
+.mds-context-bar--main .mds-context-bar-start {
+  /* §1.2: the box fills every remaining width — the slot takes the
+     row's leftover and the box (flex 1 1 auto) fills the slot. */
+  flex: 1 1 auto;
+}
+
+.mds-context-bar--main .mds-context-bar-end {
+  /* §1.5: the bell and Ask sit flush — their touch boxes touch and
+     the tiles' insets draw the visual gap. */
+  gap: 0;
+}
+
+/* The tablet (§1.2): the main screens' bar side padding rides the
+   tablet margin (breakpoint.tablet-min = 744 at the 16px root =
+   46.5rem — the library's own tablet pattern). */
+@media (min-width: 46.5rem) {
+  .mds-context-bar--main {
+    padding-inline: var(--mds-layout-screen-margin-tablet);
+  }
+}

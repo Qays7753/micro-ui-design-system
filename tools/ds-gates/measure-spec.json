@@ -360,6 +360,23 @@
         "token": "size.dot-unread"
       },
       "_comment": "ج3 (MAIN-SCREENS 1.2): the other-interface dot = size.dot-unread (8) on the mark's top-END corner with its size.dot-unread-ring surface ring."
+    },
+    {
+      "id": "context-bar-main",
+      "height": {
+        "token": "size.context-bar"
+      },
+      "_comment": "ج4 (MAIN-SCREENS 1.2): the main screens' bar is size.context-bar (56) high; its start slot grows so the account box fills the remaining width and the touch boxes sit flush."
+    },
+    {
+      "id": "context-bar-bell-dot",
+      "width": {
+        "token": "size.dot-unread"
+      },
+      "height": {
+        "token": "size.dot-unread"
+      },
+      "_comment": "ج4 (MAIN-SCREENS 1.2.2): the bell's unread dot = size.dot-unread (8) on the secondary tile's top-START corner with its surface ring."
     }
   ],
   "views": {
