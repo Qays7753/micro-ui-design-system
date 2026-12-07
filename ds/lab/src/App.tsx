@@ -3392,6 +3392,7 @@ export function App() {
                     variant="secondary"
                     label={ordersView === 'calendar' ? t('orders.showAsList') : t('orders.showAsCalendar')}
                     onPress={() => setOrdersView(ordersView === 'calendar' ? 'list' : 'calendar')}
+                    data-ds-exempt="view-toggle"
                   >
                     {ordersView === 'calendar' ? <ViewListIcon /> : <AppointmentIcon />}
                   </IconButton>
