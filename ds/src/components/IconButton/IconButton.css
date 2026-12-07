@@ -109,17 +109,22 @@
   position: relative;
 }
 
-/* Pressed (§1.1): the tile fills surface-pressed AND takes the button
-   press scale (motion.press-scale.button — this is a square, not the wide
-   bar rectangle). The hook state and the native :active drive it together
-   exactly like every press treatment in the library. The scale rides the
-   tile itself, so the 48 touch box never moves under the finger — the
-   tile centers by margin: auto, which no transform has to compose with. */
+/* Pressed (§1.1): the tile fills surface-pressed, and the press scale
+   rides the BUTTON itself — Button's own discipline (the touch box is
+   transparent, so scaling it only scales the tile inside; and 23.2's
+   contract reads the INTERACTIVE element's own computed style: the
+   silent-tile lesson — the gate measured no change on the button while
+   the tile carried it all). */
+.mds-icon-button--secondary:active,
+.mds-icon-button--secondary[data-pressed],
+.mds-icon-button--secondary.mds-icon-button--pressed {
+  transform: scale(var(--mds-motion-press-in-scale-button));
+}
+
 .mds-icon-button--secondary:active .mds-icon-button-tile,
 .mds-icon-button--secondary[data-pressed] .mds-icon-button-tile,
 .mds-icon-button--secondary.mds-icon-button--pressed .mds-icon-button-tile {
   background-color: var(--mds-color-surface-pressed);
-  transform: scale(var(--mds-motion-press-in-scale-button));
 }
 
 /* Hover only on fine pointers: the same surface-pressed fill (the plain
