@@ -1054,3 +1054,19 @@ button.lab-pending:disabled {
   gap: var(--mds-layout-tile-gap, 12px);
   width: 100%;
 }
+
+/* ج4 (MAIN-SCREENS-1.1 §1.2.2): the main bar's bell — the unread dot on
+   the TILE's top-START corner (the secondary tile is inset 4 in the 48
+   touch; the dot rides the corner, protruding by its 2px ring — the
+   mark's own dot pattern from ج3). */
+.lab-bell-dot {
+  position: absolute;
+  top: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2 - var(--mds-size-dot-unread-ring));
+  inset-inline-start: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2 - var(--mds-size-dot-unread-ring));
+  width: var(--mds-size-dot-unread);
+  height: var(--mds-size-dot-unread);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-role-dot-unread);
+  box-shadow: 0 0 0 var(--mds-size-dot-unread-ring) var(--mds-color-surface);
+  pointer-events: none;
+}

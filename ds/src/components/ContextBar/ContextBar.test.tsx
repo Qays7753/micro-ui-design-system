@@ -48,3 +48,50 @@ describe('ContextBar (BRIEF 9.1, 23.16)', () => {
     expect(container.querySelector('.mds-context-bar-start')?.textContent).toBe('C');
   });
 });
+
+describe('ContextBar variant="main" (MAIN-SCREENS-1.1 §1.2/§7.1, unit ج4)', () => {
+  it('renders the main modifier; the default stays a sub bar with NO modifier', () => {
+    const { container, rerender } = render(
+      <ContextBar label={NAME} variant="main" leading={<span>S</span>} trailing={<span>E</span>} />,
+    );
+    const bar = container.querySelector('.mds-context-bar') as HTMLElement;
+    expect(bar.className).toContain('mds-context-bar--main');
+    rerender(<ContextBar label={NAME} leading={<span>S</span>} trailing={<span>E</span>} />);
+    expect((bar as HTMLElement).className).not.toContain('mds-context-bar--main');
+    expect(ContextBarStates).toContain('mainVariant');
+  });
+
+  it('the start slot GROWS so the account box fills the remaining width (§1.2)', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    expect(css).toContain('.mds-context-bar--main .mds-context-bar-start');
+    expect(css).toMatch(/\.mds-context-bar--main \.mds-context-bar-start \{[^}]*flex: 1 1 auto/s);
+    expect(ContextBarStates).toContain('mainVariant');
+  });
+
+  it('the touch boxes sit FLUSH — the row and the pair carry no gap (§1.5: 192 + 48 + 48 = 288)', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    expect(css).toMatch(/\.mds-context-bar--main \{[^}]*gap: 0;/s);
+    expect(css).toMatch(/\.mds-context-bar--main \.mds-context-bar-end \{[^}]*gap: 0;/s);
+    // the sub variant keeps its own gaps (the unchanged default)
+    expect(css).toMatch(/\.mds-context-bar \{[^}]*gap: var\(--mds-space-8\);/s);
+    expect(css).toMatch(/\.mds-context-bar-end \{[^}]*gap: var\(--mds-space-8\);/s);
+    expect(ContextBarStates).toContain('mainFlushPair');
+  });
+
+  it('the tablet margin rides the main variant only (§1.2)', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    expect(css).toContain('@media (min-width: 46.5rem)');
+    expect(css).toMatch(
+      /\.mds-context-bar--main \{[^}]*padding-inline: var\(--mds-layout-screen-margin-tablet\);/s,
+    );
+    expect(css).toContain('var(--mds-layout-screen-margin-tablet)');
+    expect(ContextBarStates).toContain('mainTabletMargin');
+  });
+
+  it('the scrolled hairline and the shared anatomy stay for the main variant (§1.2)', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    expect(css).toContain('.mds-context-bar--scrolled');
+    expect(css).toContain('min-height: var(--mds-size-context-bar)');
+    expect(css).toContain('env(safe-area-inset-top)');
+  });
+});
