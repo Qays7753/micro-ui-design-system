@@ -10,6 +10,7 @@ import type { Delivery, Listing, Movement, Order, OrderStatus } from '../data/ty
 import { initialState, initialTasks, initialUi } from './initial';
 import { TASKS } from '../tasks/tasks';
 import type { SimAction, SimState } from './types';
+import { deliveryReducer } from '../delivery/reducer';
 
 const nowTime = (): string => '12:30';
 
@@ -658,6 +659,44 @@ export function reducer(state: SimState, action: SimAction): SimState {
           errors: state.tasks.errors + (action.errors ?? 0),
         },
       };
+
+    // ── المجموعة 4 (التوصيل 3.3 — PLAN-DELIVERY §4ب): الشريحة كاملة
+    //    عند مخفّضها (انتقالات 4.5 + واجهة O/D/V العابرة). ──
+    case 'delivery/segment':
+    case 'delivery/filters':
+    case 'delivery/filtersClear':
+    case 'delivery/filterSheet':
+    case 'delivery/openDriver':
+    case 'delivery/openBooking':
+    case 'delivery/driverSegment':
+    case 'delivery/selection':
+    case 'delivery/draft':
+    case 'delivery/draftPatch':
+    case 'delivery/editOf':
+    case 'delivery/guestSegment':
+    case 'delivery/guestShare':
+    case 'driver/favorite':
+    case 'driver/toggleReceiving':
+    case 'booking/create':
+    case 'booking/driverAccept':
+    case 'booking/driverDecline':
+    case 'booking/acceptAll':
+    case 'booking/approvePrice':
+    case 'booking/rejectPrice':
+    case 'booking/ownerNoShow':
+    case 'booking/ownerConfirmArrival':
+    case 'booking/ownerNotArrived':
+    case 'booking/ownerProblem':
+    case 'booking/ownerReceivedMoney':
+    case 'booking/rate':
+    case 'booking/cancel':
+    case 'booking/pickup':
+    case 'booking/deliver':
+    case 'booking/fail':
+    case 'booking/returnGoods':
+    case 'booking/driverHandedMoney':
+    case 'booking/objection':
+      return deliveryReducer(state, action);
 
     default:
       return state;
