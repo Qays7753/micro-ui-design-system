@@ -13,7 +13,7 @@
  * مسار العنصر (`element`) لتجربة الأداة نفسها على حاوي محلي.
  */
 
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 
 /** الذاكرة: آخر موضع لكل مفتاح شاشة (وحدة الجلسة — تُمسح مع التحديث). */
 const memory = new Map<string, number>();
@@ -45,6 +45,16 @@ export function useScrollRestore(
   key: string,
   opts?: { element?: () => HTMLElement | null },
 ): void {
+  // ت9 (إصلاح قصّ المغادرة): آخر موضع عاشه المستخدم على هذا المفتاح —
+  // يُتتبع بحدث scroll طوال حياة الأثر نفسه. عند الانتقال إلى شاشة
+  // أقصر من موضع المغادرة يقصّ المتصفح موضع النافذة فورًا عند التخطيط
+  // (قبل أن يُنفَّذ أي cleanup)، فلو حُفظ out.scrollTop وحده لَحُفظ
+  // الموضع المقصوص لا الموضع الذي كان عليه المستخدم (انكشف حين صارت
+  // «الطلبات» أقصر من موضع «المالية» المحفوظ — قرار المالك 2026-12-08
+  // حذف خط الساعات قصّر الشاشة). حدث القصّ نفسه يصل متأخرًا (بعد
+  // الالتزام كله)، فالمرجع يحمل حينها الموضع الصادق قبل القصّ.
+  const last = useRef<number | null>(null);
+
   useLayoutEffect(() => {
     const el = scroller(opts?.element?.());
     const saved = memory.get(key);
@@ -52,18 +62,32 @@ export function useScrollRestore(
       if (saved !== undefined) {
         // قبل أول رسم: الموضع يعاد فورًا — بلا حركة دخول مرتبطة (appear=false).
         el.scrollTop = saved;
+        last.current = el.scrollTop;
       } else {
         // ف-ح9: التبويب الذي يُفتح أول مرة يبدأ من صفر — لا يرث موضع
         // الشاشة السابقة من حاوي التمرير نفسه.
         el.scrollTop = 0;
+        last.current = 0;
       }
     }
+    const onScroll = () => {
+      last.current = scroller(opts?.element?.())?.scrollTop ?? window.scrollY;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
+      window.removeEventListener('scroll', onScroll);
       // عند مغادرة المفتاح: آخر موضع يُحفظ في الذاكرة. الترتيب مضبوط:
       // تنظيف الأثر القديم يسبق تركيب الأثر الجديد في الالتزام نفسه،
-      // فالقيمة المقروءة هنا ما زالت موضع الشاشة المغادَرة.
+      // فالقيمة المقروءة هنا ما زالت موضع الشاشة المغادَرة — إلا إن قصّها
+      // المتصفح لتقصّر الشاشة الداخلة: عندها الموضع الحالي مساوٍ لحد
+      // التمرير الأقصى والمرجع أكبر منه، فيُحفظ المرجع (الموضع الصادق).
       const out = scroller(opts?.element?.());
-      if (out) memory.set(key, out.scrollTop);
+      if (out) {
+        const max = out.scrollHeight - out.clientHeight;
+        const lastPos = last.current;
+        const clamped = lastPos !== null && lastPos > out.scrollTop && out.scrollTop >= max - 1;
+        memory.set(key, clamped && lastPos !== null ? lastPos : out.scrollTop);
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);

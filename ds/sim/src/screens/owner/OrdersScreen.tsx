@@ -6,9 +6,14 @@
  *   بلاطة التبديل (`IconButton` secondary — `ViewListIcon` «اعرض كقائمة»)،
  *   ثم `MonthGrid` `mode="single"` `cellShape="square"` (تسمية الكود؛
  *   المواصفة 4.1 تقول kind=view ولا وجود لها في الكود — التحديد القابل
- *   للمس هو mode=single بالضبط)، ثم طلبات اليوم المحدد تحته: عنوانه
- *   «الخميس 27/11» وعدده، وصفوفه `OrderRow` بالوقت، واليوم ذو المواعيد
- *   بمدة `DayTimeline` مكان القائمة (الأعندة بلا مدة شرائح لحظات).
+ *   للمس هو mode=single بالضبط) بشهره الكامل بحجمه الكامل (كل أسابيعه
+ *   — قرار المالك 2026-12-08)، ثم طلبات اليوم المحدد تحته: عنوانه
+ *   «الخميس 27/11» وعدده، وصفوفه `OrderRow` بالوقت — هذا كل شيء.
+ * - **قرار المالك 2026-12-08 «التقويم بلا خط ساعات» (يتقدم على 4.1):**
+ *   لا DayTimeline ولا خط ساعات في «الطلبات» أبدًا، حتى لو كانت
+ *   للمواعيد مدة — اليوم المحدد تعرض طلباته صفوف OrderRow مرتبة
+ *   بالوقت تحت الشبكة، واليوم الفارغ سطره «لا طلبات في هذا اليوم.»
+ *   ورابط «طلب جديد لهذا اليوم» كما هو.
  * - **القائمة:** بلاطة التبديل وحدها (`CalendarIcon` «اعرض كتقويم»)
  *   ثم `AgendaList` من اليوم فصاعدًا، مجمّعة بالأيام بعناوينها، و«الطلبات
  *   المتأخرة» قسم مثبّت فوقها إن وُجدت (مانج 3.11 ن-خ27).
@@ -20,7 +25,6 @@ import {
   AgendaList,
   CalendarIcon,
   ConfirmSheet,
-  DayTimeline,
   HeroSurface,
   IconButton,
   MonthGrid,
@@ -205,25 +209,9 @@ export function OrdersScreen() {
     }, 0);
     return () => window.clearTimeout(t);
   }, [focusNextId]);
-  // «اليوم بمواعيد بمدة: DayTimeline مكان القائمة» — كل مواعيد اليوم
-  // على الخط: ذات المدة كتلة، وبلا مدة شريحة لحظة (DayTimeline moment).
-  const dayHasDuration = selectedOrders.some((o) => o.time && o.durationMinutes);
-  const useTimeline = selected === SIM_TODAY && dayHasDuration && selectedOrders.every((o) => o.time);
-  const nowMinutes = new Date().getHours() * 60 + new Date().getMinutes();
-  const timelineItems = selectedOrders
-    .filter((o) => o.time)
-    .map((o) => {
-      const [h, m] = (o.time ?? '').split(':').map((x) => Number.parseInt(x, 10));
-      return {
-        hour: Number.isFinite(h) ? h : 8,
-        startMinutes: Number.isFinite(m) ? m : 0,
-        minutes: o.durationMinutes ?? undefined,
-        label: o.customer,
-        time: time12(o.time) ?? undefined,
-        tone: statusOf(o).tone === 'info' ? 'info' : statusOf(o).tone,
-        onPress: () => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` }),
-      };
-    });
+  // قرار المالك 2026-12-08 «التقويم بلا خط ساعات»: لا DayTimeline في
+  // «الطلبات» أبدًا، حتى لو كانت للمواعيد مدة — قائمة صفوف OrderRow
+  // بالوقت تحت اليوم المحدد دائمًا، هذا كل شيء.
 
   // §4.3: القائمة — AgendaList من اليوم فصاعدًا، أيامها غير الفارغة فقط
   // (ق1)، بعناوين مانج القديمة «اليوم · خميس 27/11».
@@ -375,15 +363,13 @@ export function OrdersScreen() {
             }}
           />
           {/* §4.1: طلبات اليوم المحدد — عنوانه باسم اليوم الكامل وتاريخه
-              القصير وعدده، وصفوفه بالوقت؛ واليوم ذو المواعيد بمدة خطه
-              الزمني مكان الصفوف. */}
+              القصير وعدده، وصفوفه بالوقت (قرار المالك 2026-12-08: لا
+              DayTimeline ولا خط ساعات في «الطلبات» أبدًا). */}
           <Section
             label={`${weekdayFullOf(selected)} ${dateDisplay(selected)?.split('/').slice(0, 2).join('/')}`}
             caption={selectedOrders.length}
           >
-            {useTimeline ? (
-              <DayTimeline items={timelineItems} min={8} max={20} now={nowMinutes} />
-            ) : heldSelected.length ? (
+            {heldSelected.length ? (
               /* heldSelected لا selectedOrders: الخارج الأخير يظل مرسومًا
                  يلفح 120 (ح15) قبل أن يسقط القسم — وإلا اختفى فورًا. */
               <Surface>

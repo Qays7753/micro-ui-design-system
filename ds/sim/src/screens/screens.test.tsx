@@ -165,9 +165,11 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByRole('button', { name: 'اعرض كقائمة' })).toBeTruthy();
     expect(document.querySelector('.mds-month-grid')).toBeTruthy();
     expect(document.querySelectorAll('.mds-month-grid .mds-month-cell, .mds-month-grid button').length).toBeGreaterThan(0);
-    // اليوم المحدد (الافتراضي اليوم 27/11) — خط زمني حقيقي (يوم بمواعيد
-    // بمدة: جلسة القياس 45 دقيقة) بأعندته: 1175 شريحة لحظة و1210 كتلة.
-    expect(document.querySelector('.mds-day-timeline, [data-ds-check="day-timeline"]')).toBeTruthy();
+    // قرار المالك 2026-12-08 «التقويم بلا خط ساعات»: اليوم المحدد
+    // (الافتراضي اليوم 27/11) طلباته صفوف OrderRow بالوقت تحته — لا
+    // DayTimeline ولا خط ساعات في «الطلبات» أبدًا (1175 و1210 بوقتيهما).
+    expect(document.querySelector('.mds-day-timeline, [data-ds-check="day-timeline"]')).toBeNull();
+    expect(screen.getAllByText(/طلب 1175/).length).toBeGreaterThanOrEqual(1);
     expect(document.querySelector('.mds-week-strip')).toBeNull();
     // تبديل العرض إلى القائمة: أجندة من اليوم فصاعدًا بعناوين مانج.
     await press(screen.getByRole('button', { name: 'اعرض كقائمة' }));

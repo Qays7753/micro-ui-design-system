@@ -348,10 +348,13 @@ def main():
             # يُغلق ورقته تسقط على بلاطة خلفها فتفتح ورقة «سجّل حركة» — عيب
             # مكوّن Sheet مسجَّل بالدليل، لا يُصلح هنا ولا يُخفى. (جسر التاريخ
             # في المحاكاة حُصّن ضده في ح39 فلا يفسد التوازن بعد الآن.)
+            # قرار المالك 2026-12-08: التسجيل «سليم» كان يخفي عيبًا حقيقيًا
+            # (الثابت 10: لا يُخفى عيب) — يُسجَّل «معطوب» بإحالة إلى #34،
+            # والمشي يتكمل كما هو.
             ghost = a.sheet()
             if ghost["open"] and ghost.get("label") == "سجّل حركة":
                 a.record("اليوم", "النقرة الشبحية بعد صف المشروع (DIAGNOSIS #34)",
-                         f"ورقة «{ghost['label']}» فُتحت خلف الإصبع على ويب‌كِت — عيب مكوّن مسجَّل للوكيل الأول بالدليل", True)
+                         f"ورقة «{ghost['label']}» فُتحت خلف الإصبع على ويب‌كِت — عيب مكوّن مسجَّل للوكيل الأول بالدليل (DIAGNOSIS-PHONE #34)", False)
                 a.close_by_scrim("إغلاق ورقة الحركة الشبحية (#34)")
             a.tap(".mds-project-switcher", "مبدّل المشروع مجددًا")
             a.tap('.mds-sheet .mds-object-row:has-text("ورشة الياسمين")', "عودة لورشة الياسمين")
@@ -530,6 +533,20 @@ def main():
             time.sleep(0.5)
             day_rows = a.count('.sim-view-layer[data-sim-orders-view="calendar"]:not(.sim-view-layer--leaving) .sim-rows .mds-order-row')
             a.record("الطلبات", "يوم محدد من الشبكة", f"طلبات اليوم المحدد تحته بصف OrderRow ({day_rows})", a.body() == "orders" and day_rows >= 1)
+            # قرار المالك 2026-12-08 «التقويم بلا خط ساعات»: اليوم المثبّت
+            # 27/11 فيه موعد بمدة (جلسة القياس 45 دقيقة) — ومع ذلك طلباته
+            # صفوف OrderRow تحت الشبكة، ولا DayTimeline ولا خط ساعات
+            # في «الطلبات» أبدًا.
+            a.tap('.mds-month-grid button:has-text("27")', "اليوم المثبّت 27/11 من الشبكة")
+            time.sleep(0.5)
+            today_rows = a.count('.sim-view-layer[data-sim-orders-view="calendar"]:not(.sim-view-layer--leaving) .sim-rows .mds-order-row')
+            no_timeline = a.count('.mds-day-timeline, [data-ds-check="day-timeline"]')
+            a.record(
+                "الطلبات",
+                "اليوم ذو المواعيد بمدة بلا خط ساعات (قرار 2026-12-08)",
+                f"طلبات 27/11 صفوف OrderRow تحته ({today_rows}) · لا DayTimeline ({no_timeline})",
+                today_rows >= 1 and no_timeline == 0,
+            )
             # بلاطة «اعرض كقائمة» في نهاية المبدّل: القائمة أجندة من اليوم.
             a.tap('[aria-label="اعرض كقائمة"]', "بلاطة «اعرض كقائمة»")
             time.sleep(0.5)

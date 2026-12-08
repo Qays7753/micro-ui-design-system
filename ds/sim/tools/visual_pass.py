@@ -102,6 +102,11 @@ class Walker:
         self.outdir = outdir
         self.scale = scale
         self.report = []
+        # قرار المالك 2026-12-08 (الثابت 10: لا يُخفى عيب): كل نقرة
+        # قسرية أثناء المشي تُسجَّل هنا معطوبةً بإحالة إلى #35 — لا تُخفى.
+        self.defects = []
+        # آخر مشهد صُوِّر — يُنسب إليه تسجيل العيب.
+        self.screen = "—"
 
     def tap(self, sel):
         # A 200%-font horizontal overflow shifts the fixed bars out of the
@@ -121,9 +126,18 @@ class Walker:
             # At 200% the overflow or the grid oscillation (DIAGNOSIS #35)
             # can leave a control never-stable for a tap's actionability
             # checks — a forced REAL click (trusted input, checks skipped)
-            # still activates it. The 200% pass gathers VISUAL evidence;
-            # interactivity was proven at 100%.
+            # still activates it so the walk continues.
+            # قرار المالك 2026-12-08: التسجيل الصامت كان يخفي عيبًا حقيقيًا
+            # (الثابت 10: لا يُخفى عيب) — البند يُسجَّل معطوبًا بإحالة إلى
+            # #35، والمشي يتكمل كما هو.
             el.click(force=True)
+            self.defects.append({
+                "screen": self.screen,
+                "button": sel,
+                "happened": f"النقر القسري (force) بدل اللمسة الحقيقية عند {self.scale}% — العنصر لا يستقر للمس (DIAGNOSIS-PHONE #35)",
+                "ok": False,
+            })
+            print(f"  [معطوب] {self.screen} · {sel} — نقرة قسرية عند {self.scale}% (DIAGNOSIS #35)")
         time.sleep(0.35)
 
     def measure(self, name):
@@ -137,6 +151,7 @@ class Walker:
             print(f"     · {ov}")
 
     def shot(self, name, bottom=False):
+        self.screen = name
         if bottom:
             self.page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
             time.sleep(0.2)
@@ -324,17 +339,20 @@ def main():
         page.on("pageerror", lambda e: errors.append(str(e)))
 
         all_report = {}
+        all_defects = {}
         for scale in (100, 200):
             w = Walker(page, engine, outdir, scale)
             walk(w)
             all_report[str(scale)] = w.report
+            all_defects[str(scale)] = w.defects
             print(f"--- {engine} {scale}% done ---")
         browser.close()
 
     with open(f"{outdir}/visual-{engine}.json", "w") as f:
-        json.dump({"engine": engine, "report": all_report, "pageErrors": errors}, f, ensure_ascii=False, indent=1)
+        json.dump({"engine": engine, "report": all_report, "defects": all_defects, "pageErrors": errors}, f, ensure_ascii=False, indent=1)
     bad = [e for sc, rep in all_report.items() for e in rep if e["overflow"] or e["overlaps"]]
-    print(f"== {engine}: {len(all_report['100']) + len(all_report['200'])} مشاهد، المشariat مع ملاحظات: {len(bad)}، أخطاء صفحة: {len(errors)} ==")
+    defects = [d for sc, ds in all_defects.items() for d in ds]
+    print(f"== {engine}: {len(all_report['100']) + len(all_report['200'])} مشاهد، المشاهد مع ملاحظات: {len(bad)}، بنود معطوبة (نقرات قسرية، #35): {len(defects)}، أخطاء صفحة: {len(errors)} ==")
 
     # Montages: 100% and 200%.
     cells = ["00-role", "owner-today", "owner-finance", "owner-movements", "owner-orders",

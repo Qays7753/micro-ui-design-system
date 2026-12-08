@@ -97,9 +97,13 @@ test('بند 1 + المجموعة 2: التقويم الافتراضي بشبك�
   expect(document.querySelector('.mds-month-grid')).toBeTruthy();
   expect(document.querySelector('.mds-week-strip')).toBeNull();
   expect(screen.getByRole('button', { name: 'اعرض كقائمة' })).toBeTruthy();
-  // اليوم المثبّت (27/11) محدد في الشبكة وطلبات اليوم تحتها بخط زمني
-  // (يوم بمواعيد بمدة — جلسة القياس 45 دقيقة).
-  expect(document.querySelector('.mds-day-timeline, [data-ds-check="day-timeline"]')).toBeTruthy();
+  // قرار المالك 2026-12-08 «التقويم بلا خط ساعات»: اليوم المثبّت (27/11)
+  // محدد في الشبكة وطلباته تحته صفوف OrderRow بالوقت — لا DayTimeline ولا
+  // خط ساعات في «الطلبات» أبدًا، حتى واليوم فيه موعد بمدة (جلسة القياس
+  // 45 دقيقة).
+  expect(document.querySelector('.mds-day-timeline, [data-ds-check="day-timeline"]')).toBeNull();
+  expect(screen.getAllByText(/طلب 1175/).length).toBeGreaterThanOrEqual(1);
+  expect(screen.getAllByText(/طلب 1210/).length).toBeGreaterThanOrEqual(1);
   // لا زر رجوع في التقويم (الشاشة نفسها لا سابق لها — ت6)
   expect(screen.queryByRole('button', { name: 'رجوع إلى الطلبات' })).toBeNull();
   // تبويب «الطلبات» ما يزال منتحلًا في الشريط (نفس الشاشة)

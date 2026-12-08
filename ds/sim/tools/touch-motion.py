@@ -740,7 +740,8 @@ def main():
 
         # ح38 + ح15 + ح14 + ح27 «تراجع» — السلسلة الحقيقية على صفوف اليوم
         # المحدد (المجموعة 2: «الجارية» صارت طلبات اليوم المحدد تحت شبكة
-        # الشهر؛ اليوم نفسه خطه الزمني بلا صفوف — فيُختار 29/11 ذو الصفوف).
+        # الشهر؛ قرار المالك 2026-12-08: لا خط ساعات أبدًا فيُختار 29/11
+        # ذو الصفوف كما هو).
         press('.mds-tab-bar button:has-text("الطلبات")', "الطلبات")
         time.sleep(0.6)
         page.locator('.mds-month-grid button', has_text='29').first.tap(timeout=5000)
@@ -1792,7 +1793,8 @@ def main():
         results.append(check(page, len(stag_light) >= 1 and all(x["dl"] == 0 for x in stag_light) and all(abs(x["d"] - MOTION_SM_MS) <= 16 for x in stag_light),
                              "الخفيف/التتابع: الجسم كله معاً (sim-fade-in sm 200) بتأخير 0", json.dumps(stag_light, ensure_ascii=False)))
         # FLIP: لا قلب — الحذف بتلاشٍ فقط (سحب صف وحذفه) — على صفوف يوم
-        # محدد (29/11: الخط الزمني لليوم نفسه بلا صفوف).
+        # محدد (29/11 ذو الصفوف — قرار المالك 2026-12-08: كل يوم صفوفه
+        # تحته، حتى ذو المواعيد بمدة).
         page.locator('.mds-month-grid button', has_text='29').first.tap(timeout=5000)
         time.sleep(0.5)
         page.evaluate("() => document.querySelector('[data-sim-screen-body=\"orders\"] .sim-rows .mds-order-row')?.scrollIntoView({ block: 'center' })")
