@@ -1805,3 +1805,84 @@ button.sim-later--tap {
   font-size: var(--mds-type-body-size);
   line-height: var(--mds-type-body-line);
 }
+
+/* ── المجموعة 4: واجهة السائق (9.0) ─────────────────────────────────── */
+
+/* شارة تبويب السائق (عدد/نقطة) داخل خانة البداية — صفيحة من التطبيق
+   فوق TabBarTab الحقيقي. */
+.sim-tabbadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 6px;
+  border-radius: 10px;
+  background: var(--mds-color-status-waiting-bg);
+  color: var(--mds-color-status-waiting-fg);
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: 1;
+  font-weight: var(--mds-type-caption-strong-weight);
+}
+
+/* الشريط المثبت أول محتوى السائق (9.0 البند الأخير). */
+.sim-driver-pinned {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  margin-block-start: var(--mds-space-8);
+}
+
+.sim-driver-pinned p {
+  margin: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* بطاقة الأجور في سجلّي — زر تبديل الفترة كامل السطح. */
+.sim-driver-fees {
+  all: unset;
+  display: block;
+  cursor: pointer;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* رأس ملف السائق (D-13 البند 3). */
+.sim-driverfile-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-16);
+}
+
+.sim-driverfile-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+
+/* رابط داخل البطل (أوقف/استأنف الاستقبال). */
+.sim-hero-link {
+  all: unset;
+  cursor: pointer;
+  color: inherit;
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  text-decoration: underline;
+}
+
+/* صفوف وافق على الكل. */
+.sim-driver-acceptall {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  padding-block: var(--mds-space-8);
+}
