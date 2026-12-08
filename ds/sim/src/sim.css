@@ -1659,3 +1659,149 @@ button.sim-later--tap {
   color: var(--mds-color-text-primary);
   cursor: pointer;
 }
+
+/* ── المجموعة 4: أقسام النموذج (O-05 داخل ورقة form) وأوراق القرارات ── */
+
+/* القسم: عنوان label-strong ثم الحقول مباشرة على خلفية الورقة (1.7 ت7)،
+   وبين الأقسام group-to-group. */
+.sim-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-layout-group-to-group);
+}
+
+.sim-form-section__title {
+  margin: 0;
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-form-section__caption {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-form-section__error {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-status-problem-fg);
+}
+
+.sim-form-section__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--mds-space-8);
+}
+
+/* صف أزرار ورقة القرار: الأساسي بعرض كامل ثم الرجوع نصيًا تحته. */
+.sim-sheet__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-16);
+}
+
+/* ── ملف السائق (O-04) ──────────────────────────────────────────────── */
+
+/* الصورة: 1:1 بعرض المحتوى وأقصاه size.profile-photo-max (2.1.6). */
+.sim-driverfile-photo {
+  display: block;
+  width: 100%;
+  max-width: var(--mds-size-profile-photo-max);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--mds-radius-lg);
+  margin-block-start: var(--mds-space-8);
+}
+
+.sim-driverfile-name {
+  margin: var(--mds-space-8) 0 0;
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-driverfile-number {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-driverfile-meta {
+  margin: var(--mds-space-4) 0 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* كتلة السمعة (2.2.9): نجمة ورقم كبير ثم العدد ثم ثلاثة مقاييس صغيرة. */
+.sim-driverfile-reputation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  margin-block-start: var(--mds-space-12);
+}
+
+.sim-driverfile-rating {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  margin: 0;
+  color: var(--mds-color-text-primary);
+}
+
+.sim-driverfile-ratingvalue {
+  font-family: var(--mds-type-number-lg-font);
+  font-size: var(--mds-type-number-lg-size);
+  line-height: var(--mds-type-number-lg-line);
+}
+
+.sim-driverfile-ratingcount {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-driverfile-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--mds-space-8);
+}
+
+.sim-driverfile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+
+/* عنوان تفاصيل الحجز (O-10) تحت شريط بلاطة رجوع. */
+.sim-bookingdetail-h1 {
+  margin: 0;
+  font-family: var(--mds-type-title-screen-font);
+  font-size: var(--mds-type-title-screen-size);
+  line-height: var(--mds-type-title-screen-line);
+  font-weight: var(--mds-type-title-screen-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-bookingdetail-note {
+  margin: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+}
