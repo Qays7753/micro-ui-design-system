@@ -1674,12 +1674,38 @@ function IssueSheet({ deliveryId, onDismiss }: { deliveryId: string; onDismiss: 
  * The router of the sheets driven by `ui.sheet` (+ `ui.openListing`) — the
  * single place every sheet opens from, so each screen only dispatches.
  */
+// المجموعة 4 — أوراق التوصيل (O-02/O-03/O-05/O-07/O-11/O-12/G-06/G-09)
+// وورقة «مبالغ لدى السائقين» المؤقتة حتى تُبنى O-15 في خطوة لاحقة.
+import { BookingFormSheet, SameDriverSheet } from './owner/BookingFormSheet';
+import {
+  ArrivedSheet,
+  CancelBookingSheet,
+  FilterSheet,
+  NoShowSheet,
+  NotArrivedSheet,
+  ProblemSheet,
+  RateSheet,
+  RejectPriceSheet,
+  ReportBookingSheet,
+  RoadRequestSheet,
+} from './owner/OwnerDecisionSheets';
+
 export function SharedSheets() {
   const state = useSim();
   const dispatch = useSimDispatch();
   const close = () => dispatch({ type: 'ui/openSheet', id: null });
   const sheet = state.ui.sheet;
   const listing = state.listings.find((l) => l.id === state.ui.openListing) ?? null;
+
+  // O-02: ورقة الفلتر تعيش على شريحة التوصيل (تفتح من رقائق الدليل).
+  if (state.delivery.filterSheet) {
+    return (
+      <FilterSheet
+        which={state.delivery.filterSheet}
+        onDismiss={() => dispatch({ type: 'delivery/filterSheet', which: null })}
+      />
+    );
+  }
 
   if (listing) {
     return (
@@ -1785,6 +1811,46 @@ export function SharedSheets() {
     // المفتاح يعيد التركيب عند تبديل الكائن — تثبيت ح40 (حالة الفتح) يُحسب
     // من الكائن المفتوح فعلًا لا من الورقة السابقة.
     return <ObjectSheetShell key={refId} title={objectTitle(refId, state)} refId={refId} onDismiss={close} />;
+  }
+  // ── المجموعة 4: أوراق التوصيل ──
+  if (sheet === 'bookingForm') return <BookingFormSheet onDismiss={close} />;
+  if (sheet === 'deliveryRoadRequest') return <RoadRequestSheet onDismiss={close} />;
+  if (sheet === 'deliveryBalances') {
+    // O-15 تُبنى في خطوة لاحقة — علامة صادقة لا وجهة مبتدعة.
+    return (
+      <Sheet label="مبالغ لدى السائقين" onDismiss={close}>
+        <div className="sim-sheet__body">
+          <LaterMark name="O-15 مبالغ لدى السائقين" note="تُبنى في خطوة لاحقة من المجموعة 4" />
+        </div>
+      </Sheet>
+    );
+  }
+  if (sheet.startsWith('rejectPrice:')) {
+    return <RejectPriceSheet bookingId={sheet.slice('rejectPrice:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('noShow:')) {
+    return <NoShowSheet bookingId={sheet.slice('noShow:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('arrived:')) {
+    return <ArrivedSheet bookingId={sheet.slice('arrived:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('notArrived:')) {
+    return <NotArrivedSheet bookingId={sheet.slice('notArrived:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('problem:')) {
+    return <ProblemSheet bookingId={sheet.slice('problem:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('rate:')) {
+    return <RateSheet bookingId={sheet.slice('rate:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('cancelBooking:')) {
+    return <CancelBookingSheet bookingId={sheet.slice('cancelBooking:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('reportBooking:')) {
+    return <ReportBookingSheet onDismiss={close} />;
+  }
+  if (sheet.startsWith('sameDriver:')) {
+    return <SameDriverSheet bookingId={sheet.slice('sameDriver:'.length)} onDismiss={close} />;
   }
   return null;
 }
