@@ -1677,6 +1677,7 @@ function IssueSheet({ deliveryId, onDismiss }: { deliveryId: string; onDismiss: 
 // المجموعة 4 — أوراق التوصيل (O-02/O-03/O-05/O-07/O-11/O-12/G-06/G-09)
 // وورقة «مبالغ لدى السائقين» المؤقتة حتى تُبنى O-15 في خطوة لاحقة.
 import { BookingFormSheet, SameDriverSheet } from './owner/BookingFormSheet';
+import { GuestLoginSheet } from './market/GuestDelivery';
 import {
   DriverAcceptAllSheet,
   DriverAcceptSheet,
@@ -1896,6 +1897,10 @@ export function SharedSheets() {
   }
   if (sheet.startsWith('cancelDriver:')) {
     return <DriverCancelSheet bookingId={sheet.slice('cancelDriver:'.length)} onDismiss={close} />;
+  }
+  // V-03: بوابة دخول الزائر — النية من ملف السائق (حجز أو رؤية الرقم).
+  if (sheet === 'guestLogin') {
+    return <GuestLoginSheet intent="book" onDismiss={close} />;
   }
   // D-13: شارك ملفي (13.3) — مشاركة الهاتف إن وُجدت وإلا نسخ الرابط.
   if (sheet === 'driverShare') {

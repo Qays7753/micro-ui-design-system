@@ -1886,3 +1886,9 @@ button.sim-later--tap {
   gap: var(--mds-space-8);
   padding-block: var(--mds-space-8);
 }
+
+/* ── المجموعة 4: مبدّل الزائر (V-01 داخل GuestShell) ────────────────── */
+
+.sim-guest-seg {
+  margin-block: var(--mds-space-8) 0;
+}

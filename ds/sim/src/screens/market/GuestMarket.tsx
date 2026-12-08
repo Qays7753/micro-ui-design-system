@@ -1,25 +1,29 @@
 /**
- * GuestMarket — the visitor's market (§5.1 الزائر / م1 §5.8 / 10.2 (9)): the
- * GuestShell's place carries its marker (its own top bar — the Arabic lockup
- * and the GoogleSignInSlot's place — with NO TabBar, NO ContextBar and NO
- * AskButton before the login), the shared market body with the prices
- * LOCKED (LockedDetails's place), and after «دخول تجريبي» (the secondary
- * button that rides the slot in part B) the registered buyer's market shows
- * the prices and the bar's end becomes the bell (+ ask).
+ * GuestMarket — هيكل الزائر (§5.1 الزائر / م1 §5.8 / 10.2 (9)) مع
+ * المجموعة 4: GuestShell الحقيقي (بلا TabBar ولا ContextBar ولا AskButton
+ * قبل الدخول)، ومبدّل المحتوى «السوق / دليل السائقين» (V-01 ليس له شريط
+ * تبويب — مبدّل داخل المحتوى بأسلوب O-01 نفسه)، والسوق بأسعاره مقفلة
+ * للزائر (LockedDetails)، وبعد «دخول تجريبي» يسجّل مشتريًا مسجلًا بلا
+ * مشروع فتنكشف الأسعار.
  */
-import { Button, GuestShell } from '@micro/ds';
+import { Button, GuestShell, SegmentedControl } from '@micro/ds';
+import type { SegmentOption } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { MarketBody } from './MarketScreen';
+import { GuestDelivery } from './GuestDelivery';
+
+const SEGMENTS: readonly SegmentOption[] = [
+  { value: 'market', label: 'السوق' },
+  { value: 'directory', label: 'دليل السائقين' },
+];
 
 export function GuestMarket() {
   const state = useSim();
   const dispatch = useSimDispatch();
   const buyer = state.buyer;
+  const segment = state.delivery.guestSegment;
+
   return (
-    /* GuestShell الحقيقي: الشعار في الشريط العلوي + خانة دخول Google
-        (بلا سكربت Google في المحاكاة فتبقى سكيلتون — زر الدخول التجريبي
-        من المحاكاة يركب تحتها حتى يجيء الدخول الحقيقي)، والمحتوى يتمرر
-        داخله — بلا TabBar ولا AskButton قبل الدخول. */
     <GuestShell className="sim-screen sim-screen--guest" data-sim-screen-body="market">
       {!buyer ? (
         <div className="sim-guest-login">
@@ -28,7 +32,20 @@ export function GuestMarket() {
           </Button>
         </div>
       ) : null}
-      <MarketBody locked={!buyer} />
+      {/* مبدّل الزائر: السوق أو دليل السائقين (V-01 داخل GuestShell). */}
+      <div className="sim-guest-seg">
+        <SegmentedControl
+          leading={SEGMENTS}
+          value={segment}
+          onChange={(v) => dispatch({ type: 'delivery/guestSegment', segment: v as 'market' | 'directory' })}
+          label="أجزاء الزائر"
+        />
+      </div>
+      {segment === 'directory' ? (
+        <GuestDelivery />
+      ) : (
+        <MarketBody locked={!buyer} />
+      )}
     </GuestShell>
   );
 }
