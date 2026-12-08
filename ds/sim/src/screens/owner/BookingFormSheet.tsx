@@ -44,7 +44,6 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { driverNumber, moneyD } from '../../data/bookings';
 import type { Booking } from '../../data/bookings';
 import { liveDriver, driverPhoto, ScheduleBlock, loadSentence, RouteLineOf } from '../../delivery/parts';
-import { initialDraftFor } from './DriverFileScreen';
 import type { BookingDraft } from '../../delivery/types';
 import { LOAD_CATEGORIES } from '../../delivery/types';
 
