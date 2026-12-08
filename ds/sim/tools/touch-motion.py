@@ -1421,13 +1421,14 @@ def main():
         page.evaluate("window.scrollTo(0, 0)")
         time.sleep(0.2)
 
-        # ت18 — شارة العرض الحية على بطاقة التوصيل: المكان موجود وطور plenty بلا شارة ولا عدّاد
+        # ت18 — تبويب التوصيل الحقيقي: دليل السائقين (O-01، المجموعة 4):
+        # الشبكة تحمل بطاقات DriverCard الحقيقية — لا علامة «يُركَّب لاحقًا».
+        # (مفهوم «شارة العرض الحية» القديم استُبدل بدليل السائقين وحجوزاتي —
+        # بند 1 من القسم ب: لا ترقيع، تُستبدل رحلات التوصيل القديمة وحدها.)
         press('.mds-tab-bar button:has-text("التوصيل")', "التوصيل (ت18)")
         time.sleep(0.6)
-        # DeliveryRequestCard الحقيقية (المجموعة ب): المكان يحمل البطاقة
-        # الحقيقية — لا علامة «يُركَّب لاحقًا».
-        results.append(check(page, page.evaluate("Boolean(document.querySelector('[data-sim-screen-body=\"delivery\"] .sim-card-expiry .mds-delivery-request-card'))"),
-                             "ت18: بطاقة العرض الحقيقية في مكان الشارة الحية"))
+        results.append(check(page, page.evaluate("Boolean(document.querySelector('[data-sim-screen-body=\"delivery\"] .sim-delivery-grid .mds-driver-card'))"),
+                             "ت18: دليل السائقين الحقيقي في تبويب التوصيل"))
         results.append(check(page, not page.evaluate("Boolean(document.querySelector('[data-sim-screen-body=\"delivery\"] [data-sim-expiry]'))"),
                              "ح23: الطور plenty بلا شارة — ولا عدّاد دقائق"))
 
