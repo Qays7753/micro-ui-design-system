@@ -689,6 +689,8 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'booking/ownerProblem':
     case 'booking/ownerReceivedMoney':
     case 'booking/rate':
+    case 'booking/suggest':
+    case 'booking/respondSuggestion':
     case 'booking/cancel':
     case 'booking/pickup':
     case 'booking/deliver':

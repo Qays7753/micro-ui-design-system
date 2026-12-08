@@ -179,6 +179,9 @@ export type DeliveryAction =
   | { type: 'booking/ownerReceivedMoney'; bookingIds: readonly string[] }
   | { type: 'booking/rate'; bookingId: string; stars: number; reason?: string }
   | { type: 'booking/cancel'; bookingId: string; by: 'owner' | 'driver'; reason: string }
+  // ── الاقتراحات (G-08/قرار 19) ──
+  | { type: 'booking/suggest'; bookingId: string; by: 'owner' | 'driver'; suggestion: Omit<import('../data/bookings').BookingSuggestion, 'by' | 'suggestedAt'> }
+  | { type: 'booking/respondSuggestion'; bookingId: string; accept: boolean }
   // ── أوراق التنفيذ (D-10/س3–س7) ──
   | { type: 'booking/pickup'; bookingId: string }
   | { type: 'booking/deliver'; bookingId: string; cod?: { collected: boolean; amount?: number; reason?: string } }

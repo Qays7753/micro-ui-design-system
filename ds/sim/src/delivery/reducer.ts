@@ -12,6 +12,7 @@
  */
 import { SIM_NOW } from '../data/bookings';
 import type { Booking, BookingState } from '../data/bookings';
+import type { BookingSuggestion } from '../data/bookings';
 import type { DeliveryAction, DeliveryUiState } from './types';
 import type { SimState } from '../state/types';
 
@@ -283,6 +284,37 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
           state: 'cancelled',
           events: { ...b.events, cancelledAt: SIM_NOW, cancelledBy: action.by, cancelReason: action.reason },
         };
+      });
+
+    // ── الاقتراحات (G-08): واحد مفتوح في كل مرة، والرد يطبّقه أو يرفضه.
+    case 'booking/suggest':
+      return mapBooking(state, action.bookingId, (b) =>
+        !['confirmed', 'withDriver', 'failed'].includes(b.state) || b.suggestion
+          ? null
+          : {
+              ...b,
+              suggestion: {
+                by: action.by,
+                ...action.suggestion,
+                suggestedAt: SIM_NOW,
+              } satisfies BookingSuggestion,
+            },
+      );
+    case 'booking/respondSuggestion':
+      return mapBooking(state, action.bookingId, (b) => {
+        const sug = b.suggestion;
+        if (!sug) return null;
+        const next: Booking = { ...b, suggestion: undefined };
+        if (action.accept) {
+          if (sug.price !== undefined) {
+            if (sug.by === 'driver') next.offeredPrice = sug.price;
+            else next.expectedPrice = sug.price;
+          }
+          if (sug.deliveryDate) next.deliveryDate = `${sug.deliveryDate}T00:00`;
+          if (sug.arrival) next.arrival = sug.arrival;
+          if (sug.pickup) next.pickup = sug.pickup;
+        }
+        return next;
       });
 
     // ── أوراق التنفيذ (D-10) ──
