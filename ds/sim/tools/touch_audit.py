@@ -670,6 +670,156 @@ def main():
             a.tap('.mds-context-bar button[aria-label*="رجوع"]', "رجوع من تفاصيل الحجز")
             time.sleep(0.4)
 
+            # المجموعة 4 (0.10.0) — O-15: مبالغ لدى السائقين، الرابط
+            # الثانوي في زوج إجراءات «حجوزاتي» (يظهر لأن رصيدًا قائمًا).
+            a.tap('.mds-quick-actions-pair-secondary:has-text("مبالغ لدى السائقين")', "«مبالغ لدى السائقين» (O-15)")
+            time.sleep(0.8)
+            bal_rows = a.count(".mds-balance-row")
+            a.record("O-15", "«مبالغ لدى السائقين»", f"الشاشة {a.body()} · المجموع و{bal_rows} صف سائق",
+                     a.body() == "balances" and a.has("المجموع") and a.has("سائقين") and bal_rows >= 1)
+            a.shot("owner-balances")
+            # صف السائق يفتح صفحته بحجوزاتها وتواصلها.
+            a.tap('.mds-balance-row >> nth=0', "صف سائق في O-15")
+            time.sleep(0.7)
+            a.record("O-15", "صف السائق", f"صفحة السائق بحجوزاتها وشريط «استلمت المبلغ»",
+                     a.has("المجموع لديه") and a.has("الحجوزات") and a.count(".mds-action-bar") >= 1)
+            a.shot("owner-balances-driver")
+            # O-11.6 متعدد الحجوزات: المربعات والمجموع الحي — إلغاء التحديد
+            # كله يعطّل التأكيد (لا يُصفَّر ما لم يستلم).
+            a.tap('.mds-action-bar button', "«استلمت المبلغ» (O-11.6)")
+            time.sleep(0.7)
+            s = a.wait_sheet()
+            boxes = a.count('.mds-sheet label[data-ds-check="checkbox"]')
+            a.record("O-15", "«استلمت المبلغ»", f"ورقة «{s['label'] if s else '—'}» بمربعاته ({boxes})",
+                     bool(s and s["label"] and "استلمت" in s["label"] and boxes >= 1))
+            a.tap('.mds-sheet label[data-ds-check="checkbox"] >> nth=0', "إلغاء تحديد الحجز")
+            time.sleep(0.4)
+            no_pick = page.evaluate("(() => { const b = [...document.querySelectorAll('.mds-sheet button')].find((x) => x.textContent.includes('استلمت')); return b ? b.disabled : null; })()")
+            a.record("O-15", "إلغاء التحديد كله", f"زر التأكيد معطل بلا تحديد ({no_pick})", no_pick is True)
+            a.tap('.mds-sheet label[data-ds-check="checkbox"] >> nth=0', "إعادة تحديد الحجز")
+            time.sleep(0.4)
+            a.tap('.mds-sheet button:has-text("استلمت")', "«نعم، استلمت …»")
+            time.sleep(0.9)
+            a.tap('button[aria-label="رجوع إلى مبالغ السائقين"]', "رجوع إلى قائمة السائقين")
+            time.sleep(0.6)
+            # السائق عنده حجزان بمبالغ (المُسلَّم 6 د وغير المُسلَّم 12 د):
+            # تأكيد الأول يُخرجه من الرصيد ويُظهر إفصاح «ما استلمته»
+            # ويُبقي رصيد الثاني — فلا تُفرغ القائمة.
+            settled = page.locator('.mds-disclosure', has_text="ما استلمته").count()
+            a.record("O-15", "تأكيد الاستلام", f"إفصاح «ما استلمته» ظهر ({settled == 1}) وبقي رصيد غير المُسلَّم",
+                     settled == 1 and a.count('.mds-balance-row') >= 1)
+
+            # G-09 (قرار 11): «ألغِ الحجز» على خطوتيه — الحجز المؤكد 20897.
+            a.tap('button[aria-label="رجوع إلى التوصيل"]', "رجوع إلى «حجوزاتي»")
+            time.sleep(0.6)
+            a.tap('.mds-agenda-list .mds-object-row:has-text("20897")', "صف الحجز 20897 المؤكد (G-09)")
+            time.sleep(0.8)
+            a.record("G-09", "صف الحجز المؤكد", f"تفاصيل الحجز ({a.body()}) ببطاقة خطوته",
+                     a.body() == "bookingDetail" and a.count(".mds-next-action-card") == 1)
+            a.tap('.mds-context-bar button[aria-label*="خيارات"]', "قائمة ⋯ (خيارات الحجز)")
+            time.sleep(0.6)
+            a.record("G-09", "بنود ⋯ في المؤكد", f"الاقتراح والإلغاء في القائمة",
+                     a.has("اقترح تغيير السعر أو الموعد") and a.has("ألغِ الحجز") and a.has("ألغِ الطلب"))
+            a.tap('.mds-sheet .mds-object-row:has-text("ألغِ الحجز")', "بند «ألغِ الحجز» (G-09)")
+            time.sleep(0.7)
+            s = a.wait_sheet()
+            cont_disabled = page.evaluate("(() => { const b = [...document.querySelectorAll('.mds-sheet button')].find((x) => x.textContent.includes('متابعة')); return b ? b.disabled : null; })()")
+            a.record("G-09", "«ألغِ الحجز» — ورقة الأسباب", f"ورقة «{s['label'] if s else '—'}» و«متابعة» معطلة بلا سبب ({cont_disabled})",
+                     bool(s and s["label"] == "لماذا تريد الإلغاء؟" and cont_disabled is True))
+            a.shot("owner-sheet-cancel")
+            a.tap('.mds-sheet label.mds-radio-row:has-text("ألغى العميل الطلب")', "سبب: «ألغى العميل الطلب»")
+            time.sleep(0.4)
+            a.tap('.mds-sheet button:has-text("متابعة")', "«متابعة» إلى التأكيد")
+            time.sleep(0.6)
+            s = a.wait_sheet()
+            a.record("G-09", "خطوة التأكيد", f"ورقة «{s['label'] if s else '—'}» بلا تراجع",
+                     bool(s and s["label"] == "هل تريد الإلغاء فعلًا؟" and a.has("لا يمكن التراجع")))
+            a.tap('.mds-sheet button:has-text("نعم، ألغِ الحجز")', "«نعم، ألغِ الحجز»")
+            time.sleep(0.9)
+            a.record("G-09", "إلغاء الحجز على خطوتيه", f"البطاقة: «{a.first_text('.mds-next-action-card')}»",
+                     a.has("أُلغي الحجز") and a.has("ألغيته أنت") and a.has("ألغى العميل الطلب"))
+            a.tap('.mds-context-bar button[aria-label*="رجوع"]', "رجوع إلى «حجوزاتي»")
+            time.sleep(0.5)
+            # «ألغِ الطلب» قبل رد السائق: خطوة واحدة بلا سبب (قرار 11) — B-20931.
+            a.tap('.mds-agenda-list .mds-object-row:has-text("20931")', "صف الحجز 20931 (بانتظار السائق)")
+            time.sleep(0.8)
+            a.tap('.mds-context-bar button[aria-label*="خيارات"]', "قائمة ⋯ (بانتظار السائق)")
+            time.sleep(0.6)
+            a.tap('.mds-sheet .mds-object-row:has-text("ألغِ الطلب")', "بند «ألغِ الطلب» (G-09)")
+            time.sleep(0.7)
+            s = a.wait_sheet()
+            a.record("G-09", "«ألغِ الطلب» — خطوة واحدة", f"ورقة «{s['label'] if s else '—'}» بلا أسباب",
+                     bool(s and s["label"] == "هل تلغي الطلب؟" and not a.has("سبب آخر")))
+            a.tap('.mds-sheet button:has-text("نعم، ألغِ الطلب")', "«نعم، ألغِ الطلب»")
+            time.sleep(0.9)
+            a.record("G-09", "إلغاء الطلب بخطوة واحدة", f"البطاقة: «{a.first_text('.mds-next-action-card')}»",
+                     a.has("أُلغي الحجز") or a.has("أُلغي الطلب"))
+            a.tap('.mds-context-bar button[aria-label*="رجوع"]', "رجوع إلى «حجوزاتي»")
+            time.sleep(0.5)
+            # المنتهية استقبلت الملغى.
+            a.tap('.mds-section:has-text("المنتهية") .mds-disclosure, .mds-disclosure:has-text("المنتهية")', "إفصاح «المنتهية»")
+            time.sleep(0.6)
+            in_finished = page.locator('.sim-rows .mds-order-row', has_text="20897").count() + page.locator('.sim-rows .mds-order-row', has_text="20931").count()
+            a.record("G-09", "الملغى في «المنتهية»", f"الحجزان 20897 و20931 بين المنتهية ({in_finished})", in_finished == 2)
+            a.shot("owner-delivery-bookings-after-cancel")
+
+            # G-08: اقتراح السعر من قائمة ⋯ في الحجز المؤكد 20912.
+            a.tap('.mds-agenda-list .mds-object-row:has-text("20912")', "صف الحجز 20912 (G-08)")
+            time.sleep(0.8)
+            a.tap('.mds-context-bar button[aria-label*="خيارات"]', "قائمة ⋯ (للاقتراح)")
+            time.sleep(0.6)
+            a.tap('.mds-sheet .mds-object-row:has-text("اقترح تغيير السعر أو الموعد")', "بند «اقترح تغيير السعر أو الموعد»")
+            time.sleep(0.7)
+            s = a.wait_sheet()
+            send_disabled = page.evaluate("(() => { const b = [...document.querySelectorAll('.mds-sheet button')].find((x) => x.textContent.includes('أرسل الاقتراح')); return b ? b.disabled : null; })()")
+            a.record("G-08", "ورقة «اقترح تغييرًا»", f"«{s['label'] if s else '—'}» والزر معطل قبل أي تغيير ({send_disabled})",
+                     bool(s and s["label"] == "اقترح تغييرًا" and send_disabled is True))
+            a.shot("owner-sheet-suggest")
+            a.tap('.mds-sheet label[data-ds-check="checkbox"]:has-text("السعر")', "مربع «السعر»")
+            time.sleep(0.4)
+            a.fill('.mds-sheet input[inputmode="decimal"]', "4.5")
+            time.sleep(0.4)
+            a.tap('.mds-sheet button:has-text("أرسل الاقتراح")', "«أرسل الاقتراح» (سعر 4.5)")
+            time.sleep(0.9)
+            a.record("G-08", "إرسال الاقتراح", f"البطاقة: «{a.first_text('.sim-suggestion__sentence')}»",
+                     a.has("اقترحت") and a.has("بانتظار الرد"))
+            # البند يسقط من ⋯ ما دام الاقتراح مفتوحًا.
+            a.tap('.mds-context-bar button[aria-label*="خيارات"]', "قائمة ⋯ مجددًا (اقتراح مفتوح)")
+            time.sleep(0.6)
+            gone = not a.has("اقترح تغيير السعر أو الموعد")
+            a.record("G-08", "البند معطّل مع اقتراح مفتوح", f"بند الاقتراح اختفى ({gone})", gone)
+            a.tap('.mds-sheet-close button', "إغلاق قائمة ⋯")
+            time.sleep(0.5)
+            # الرد من الطرف الآخر: بلا تنظيف — إعادة التحميل تحفظ البيانات
+            # (قرار المالك 2) فيدخل السائق على الاقتراح نفسه ويرد عليه.
+            page.reload(wait_until="networkidle")
+            page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+            page.locator('[data-sim-role-screen] .mds-object-row:has-text("عمر الزعبي")').first.tap()
+            page.wait_for_selector('[data-sim-screen-body="driverOrders"]', timeout=8000)
+            time.sleep(0.7)
+            a.tap('.mds-tab-bar button:has-text("عملي")', "تبويب «عملي» (لسائق)")
+            time.sleep(0.7)
+            a.tap('.mds-order-row:has-text("20912")', "صف عمل الحجز 20912")
+            time.sleep(0.9)
+            resp = a.has("اقترح صاحب المشروع") and page.locator('.mds-next-action-card button', has_text="وافق").count() >= 1
+            a.record("G-08", "السائق يرى الاقتراح", f"البطاقة تعرض «اقترح صاحب المشروع…» وزرا الرد ({resp})",
+                     resp)
+            a.tap('.mds-next-action-card button:has-text("وافق")', "«وافق» (السائق)")
+            time.sleep(0.9)
+            applied = not a.has("اقترح صاحب المشروع") and a.has("4.500")
+            a.record("G-08", "قبول الاقتراح", f"السعر صار 4.5 د والاقتراح سقط ({applied})", applied)
+            a.shot("driver-suggestion-applied")
+            # عودة إلى المالك لإكمال جولته على البيانات نفسها.
+            page.reload(wait_until="networkidle")
+            page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+            page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+            page.wait_for_selector(".mds-context-bar", timeout=8000)
+            time.sleep(0.7)
+            a.tap('.mds-tab-bar button:has-text("التوصيل")', "عودة إلى تبويب التوصيل")
+            time.sleep(0.7)
+            a.tap('.mds-segmented button:has-text("حجوزاتي")', "الجزء «حجوزاتي» (استئناف)")
+            time.sleep(0.6)
+
             # السوق.
             a.tap('.mds-tab-bar button:has-text("السوق")', "تبويب السوق")
             a.fill('input[type="search"]', "طحين")
@@ -768,6 +918,33 @@ def main():
                      f"الشاشة {a.body()} · بطل الطلبات الجديدة وبانتظار موافقتهم",
                      a.body() == "driverOrders" and a.has("طلبات جديدة") and a.has("بانتظار موافقتهم على السعر"))
             a.shot("driver-orders")
+            # المجموعة 4 (0.10.0) — G-08 من طرف السائق: البند في ⋯ يفتح
+            # الورقة نفسها، والاقتراح يسجَّل باسمه (دور الجلسة) فيرى
+            # «اقترحت…» و«بانتظار الرد» بلا زرا رد عنده.
+            a.tap('.mds-tab-bar button:has-text("عملي")', "تبويب «عملي» (G-08 للسائق)")
+            time.sleep(0.6)
+            a.tap('.mds-order-row:has-text("20897")', "صف عمل الحجز 20897 (G-08 للسائق)")
+            time.sleep(0.9)
+            a.record("G-08", "صف عمل السائق → حجزه", f"الشاشة {a.body()} ببطاقة خطوته",
+                     a.body() == "driverBooking" and a.count(".mds-next-action-card") == 1)
+            a.shot("driver-booking-detail")
+            a.tap('.mds-context-bar button[aria-label*="خيارات"]', "قائمة ⋯ (خيارات السائق)")
+            time.sleep(0.6)
+            a.tap('.mds-sheet .mds-object-row:has-text("اقترح تغيير السعر أو الموعد")', "بند «اقترح تغيير السعر أو الموعد» (السائق)")
+            time.sleep(0.7)
+            s = a.wait_sheet()
+            a.record("G-08", "ورقة الاقتراح عند السائق", f"«{s['label'] if s else '—'}» بسطر قاعدة الطرف الآخر",
+                     bool(s and s["label"] == "اقترح تغييرًا" and a.has("إن رفض صاحب المشروع")))
+            a.shot("driver-sheet-suggest")
+            a.tap('.mds-sheet label[data-ds-check="checkbox"]:has-text("السعر")', "مربع «السعر»")
+            time.sleep(0.4)
+            a.fill('.mds-sheet input[inputmode="decimal"]', "3.75")
+            time.sleep(0.4)
+            a.tap('.mds-sheet button:has-text("أرسل الاقتراح")', "«أرسل الاقتراح» (السائق، 3.75)")
+            time.sleep(0.9)
+            mine_sent = a.has("اقترحت") and a.has("بانتظار الرد") and page.locator('.mds-next-action-card button', has_text="وافق").count() == 0
+            a.record("G-08", "اقتراح السائق يسجَّل باسمه", f"البطاقة: «{a.first_text('.sim-suggestion__sentence')}»",
+                     mine_sent)
 
         # ═══ المورد ═══════════════════════════════════════════════════════
         if only in (None, "supplier"):
@@ -803,6 +980,40 @@ def main():
             a.record("المراجعة", "تبويب «البلاغات»", f"الشاشة {a.body()} مع البلاغ ({a.has('السبب الأكثر تكرارًا')})", a.body() == "reports" and a.has("السبب الأكثر تكرارًا"))
             a.tap('.mds-tab-bar button:has-text("السائقون")', "تبويب السائقون")
             a.record("المراجعة", "تبويب «السائقون»", f"الشاشة {a.body()} مع يزن", a.body() == "drivers" and a.has("يزن القضاة"))
+            # المجموعة 4 (0.10.0) — A-01: تبويب «التوصيل» للمشرف — البحث
+            # بعرض الشاشة والمهام الثمانية بالترتيب الأخطر أولًا.
+            a.tap('.mds-tab-bar button:has-text("التوصيل")', "تبويب «التوصيل» (A-01)")
+            time.sleep(0.7)
+            tasks = a.count(".sim-rows .mds-object-row")
+            a.record("A-01", "تبويب «التوصيل»", f"الشاشة {a.body()} · {tasks} صفوف مهام والبحث بعرض الشاشة",
+                     a.body() == "deliveryAdmin" and a.has("حجوزات لدى الإدارة") and a.count('input[type="search"]') == 1 and tasks == 8)
+            a.shot("reviewer-delivery-admin")
+            # البحث برقم السائق.
+            a.fill('input[type="search"]', "1042")
+            time.sleep(0.5)
+            drv_hits = page.evaluate("(() => document.querySelectorAll('.sim-rows .mds-object-row').length)()")
+            a.record("A-01", "البحث برقم سائق «1042»", f"{drv_hits} نتيجة تظهر عمر الزعبي",
+                     a.has("عمر الزعبي") and drv_hits >= 1)
+            a.shot("reviewer-admin-search")
+            # البحث برقم حجز يفتح تفاصيله.
+            a.fill('input[type="search"]', "20912")
+            time.sleep(0.5)
+            a.tap('.sim-rows .mds-object-row:has-text("20912")', "نتيجة الحجز 20912")
+            time.sleep(0.9)
+            a.record("A-01", "البحث برقم حجز", f"الحجز فتح تفاصيله ({a.body()})",
+                     a.body() == "bookingDetail")
+            a.tap('button[aria-label*="رجوع"]', "رجوع إلى إدارة التوصيل")
+            time.sleep(0.6)
+            # البحث الفارغ صادق.
+            a.fill('input[type="search"]', "99999")
+            time.sleep(0.5)
+            a.record("A-01", "بلا نتائج", f"«لا نتائج تطابق» ({a.has('لا نتائج تطابق')})", a.has("لا نتائج تطابق"))
+            a.fill('input[type="search"]', "")
+            time.sleep(0.4)
+            # شاشة الإدارة بلا شريط سياق (رأسها h1) — عودة إلى «المراجعة»
+            # قبل الجرس الذي يعيش على شريطها.
+            a.tap('.mds-tab-bar button:has-text("المراجعة")', "عودة إلى تبويب «المراجعة»")
+            time.sleep(0.5)
             a.tap('.mds-context-bar [aria-label*="الإشعارات"]', "الجرس (بلا إشعارات)")
             s = a.wait_sheet()
             empty = a.has("الإشعارات تظهر هنا.")
