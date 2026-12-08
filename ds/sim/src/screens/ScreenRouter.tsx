@@ -16,6 +16,7 @@ import { DeliveryScreen } from './owner/DeliveryScreen';
 import { DriverFileScreen } from './owner/DriverFileScreen';
 import { BookingDetailScreen } from './owner/BookingDetailScreen';
 import { BalancesScreen } from './owner/BalancesScreen';
+import { DeliveryAdminScreen } from './reviewer/DeliveryAdminScreen';
 import { FinanceScreen } from './owner/FinanceScreen';
 import { MovementsScreen } from './owner/MovementsScreen';
 import { OrdersScreen } from './owner/OrdersScreen';
@@ -72,6 +73,9 @@ export function ScreenRouter() {
     // المجموعة 4: مبالغ لدى السائقين (O-15).
     case 'balances':
       return <BalancesScreen />;
+    // المجموعة 4 (A-01): التوصيل للمشرف — شاشة الإدارة.
+    case 'deliveryAdmin':
+      return <DeliveryAdminScreen />;
     case 'settingsProject':
       return <ProjectSettingsScreen />;
     case 'settingsApp':

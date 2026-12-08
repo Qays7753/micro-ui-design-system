@@ -287,7 +287,8 @@ export function OwnerTabBar() {
   );
 }
 
-/** The reviewer's TabBar (§5.1: المراجعة، البلاغات، السائقون). */
+/** The reviewer's TabBar (§5.1 + A-01: المراجعة، البلاغات، السائقون،
+ *  التوصيل — رابعًا في المجموعة 4: مهام التوصيل للمشرف). */
 export function ReviewerTabBar() {
   const { ui } = useSim();
   const dispatch = useSimDispatch();
@@ -295,6 +296,7 @@ export function ReviewerTabBar() {
     { key: 'review', label: 'المراجعة' },
     { key: 'reports', label: 'البلاغات' },
     { key: 'drivers', label: 'السائقون' },
+    { key: 'deliveryAdmin', label: 'التوصيل' },
   ];
   const index = Math.max(0, items.findIndex((i) => i.key === ui.screen));
   // ر-17: الضغط على التبويب النشط يعيد إلى الأعلى.

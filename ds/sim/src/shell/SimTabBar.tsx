@@ -24,7 +24,7 @@ import { scrollToTopOf } from '../motion/scrollRestore';
  *  بند 1: التقويم طريقة عرض داخل «الطلبات» — ليست شاشة. */
 const OWNER_TABS: readonly Screen[] = ['today', 'finance', 'orders', 'delivery', 'market'];
 /** شاشات المراجع ذات التبويبات. */
-const REVIEWER_TABS: readonly Screen[] = ['review', 'reports', 'drivers'];
+const REVIEWER_TABS: readonly Screen[] = ['review', 'reports', 'drivers', 'deliveryAdmin'];
 /** شاشات السائق ذات التبويبات (المجموعة 4 — 9.0: أربعة تبويبات). */
 const DRIVER_TABS: readonly Screen[] = ['driverOrders', 'myJobs', 'driverLog', 'driverMine'];
 

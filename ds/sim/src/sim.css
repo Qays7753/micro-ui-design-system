@@ -1905,3 +1905,18 @@ button.sim-later--tap {
   flex: 1;
   min-width: 0;
 }
+
+/* ── المجموعة 4: مبالغ السائقين (O-15) والإدارة (A-01) ─────────────── */
+
+.sim-balances-bar,
+.sim-admin-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  padding-block-start: var(--mds-space-8);
+}
+
+.sim-admin-links {
+  margin-block-start: var(--mds-space-8);
+}
