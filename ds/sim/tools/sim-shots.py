@@ -32,12 +32,19 @@ FLOWS = {
         'orders': ['tab:الطلبات', 'seg:اعرض كقائمة'],
         'ordersCalendar': ['tab:الطلبات'],
         'delivery': ['tab:التوصيل'],
-        'market': ['tab:السوق'],
+        'deliveryBookings': ['tab:التوصيل', 'seg:حجوزاتي'],
+        # المجموعة 4 (0.10.0): O-15 من «حجوزاتي».
+        'balances': ['tab:التوصيل', 'seg:حجوزاتي', 'btn:مبالغ لدى السائقين'],
+        # O-15 صفحة فرعية بلا شريط تبويبات — رجوعها قبل التبويب التالي.
+        'market': ['back', 'tab:السوق'],
         'movements': ['tile:المالية', 'all:'],
     },
     'driver': {
         'driverOrders': [],
-        'myJobs': ['seg:مهامي'],
+        # المجموعة 4 (9.0): التبويبات الأربعة بلاطات التبويب لا جزء.
+        'myJobs': ['tab:عملي'],
+        'driverLog': ['tab:سجلّي'],
+        'driverMine': ['tab:ملفي'],
     },
     'supplier': {
         'myListings': [],
@@ -47,6 +54,8 @@ FLOWS = {
         'review': [],
         'reports': ['tab:البلاغات'],
         'drivers': ['tab:السائقون'],
+        # المجموعة 4 (0.10.0): A-01 إدارة التوصيل.
+        'deliveryAdmin': ['tab:التوصيل'],
     },
     'guest': {
         'guest-market': [],
@@ -62,6 +71,11 @@ def press(page, kind: str, label: str) -> None:
         page.get_by_text(label, exact=True).first.click()
     elif kind == 'seg':
         page.get_by_role('button', name=label).first.click()
+    elif kind == 'btn':
+        page.get_by_role('button', name=label).first.click()
+    elif kind == 'back':
+        # زر الرجوع في الشاشات الفرعية (بلا شريط تبويبات).
+        page.locator('button[aria-label*="رجوع"]').first.click()
     elif kind == 'all':
         page.locator('.mds-section-see-all').first.click()
     else:
