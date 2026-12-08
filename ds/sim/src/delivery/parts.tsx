@@ -1,0 +1,590 @@
+/**
+ * delivery/parts.tsx — المجموعة 4: الأجزاء المشتركة لكل شاشات التوصيل
+ * (O وD وV) فوق طبقة بيانات 3.3: صف الحجز BookingRow (OrderRow بالخيارين —
+ * د4)، وكتلتا المواعيد والمال (2.2.1/2.2.2) والحمولة والسجل (2.2.4)،
+ * وبطاقة الخطوة التالية موصولة الأزرار من جدول 3.4، وقوائم «حجوزاتي»
+ * (بانتظار قرارك/القادمة/المنتهية) وأيام الأجندة (2.2.8).
+ *
+ * القاعدة: لا مكوّن مكتبة يُبنى هنا — كل شيء تركيب من @micro/ds الحقيقي
+ * (PLAN-DELIVERY §4 البند 4)، والمبالغ كلها عبر Money، والأرقام غربية
+ * 0–9 حصرًا (الموجز §8، ر-24).
+ */
+import {
+  ActivityLog,
+  ContactBar,
+  KeyValueList,
+  Money,
+  NextActionCard,
+  OrderRow,
+  RatingStars,
+  RouteLine,
+  StatusBadge,
+  Well,
+} from '@micro/ds';
+import type { ActivityItem } from '@micro/ds';
+import type { ReactNode } from 'react';
+import {
+  ARRIVAL_SLOTS,
+  bookingNumber,
+  bookingStateLabel,
+  clockOf,
+  dateTimeDisplay,
+  dayDisplay,
+  driverNumber,
+  moneyD,
+  nextActionCard,
+  resolveTimes,
+  SIM_NOW,
+  isPast,
+} from '../data/bookings';
+import { PROJECTS, SIM_TODAY } from '../data';
+import type { Booking, BookingDriver, BookingTone, BookingViewer, BookingRouteStop } from '../data/bookings';
+import type { RouteStop } from '@micro/ds';
+import type { NeedsDecision } from './types';
+import { FINISHED_STATES, UPCOMING_STATES } from './types';
+import { dateDisplay } from '../format';
+import { simPhotoDataUrl } from '../screens/parts';
+
+/** ساعتان بالإضافة إلى اللحظة (نوافذ المهل 3.2 — ساعة «لم يحضر» و48 ساعة
+ *  للتقييم والاعتراض) — نسخة محلية من داخل bookings.ts غير المصدّرة. */
+function shiftIsoLike(iso: string, hours: number): string {
+  const d = new Date(`${iso}:00`);
+  d.setHours(d.getHours() + hours);
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/** أسماء أيام الأسبوع الكاملة (عناوين اليوم المحدد). */
+const WEEKDAY_FULL = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+function weekdayFull(isoDate: string): string {
+  const d = new Date(`${isoDate}T00:00:00Z`);
+  return WEEKDAY_FULL[d.getUTCDay()]!;
+}
+
+/** عنوان اليوم للأجندة (مانج 3.11 legacy): «اليوم · الجمعة 27/11». */
+export function agendaDayLabel(isoDate: string): string {
+  const short = dateDisplay(isoDate)?.split('/').slice(0, 2).join('/');
+  const prefix = isoDate === SIM_TODAY ? 'اليوم · ' : isoDate === nextDayIso(SIM_TODAY) ? 'غداً · ' : '';
+  return `${prefix}${weekdayFull(isoDate)} ${short}`;
+}
+
+function nextDayIso(isoDate: string): string {
+  const d = new Date(`${isoDate}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
+/** «اليوم 10:00 ص» و«غداً …» بدل التاريخ (كتلة المواعيد 2.2.1). */
+function dayWord(iso: string): string {
+  const day = iso.split('T')[0]!;
+  if (day === SIM_TODAY) return `اليوم ${clockOf(iso)}`;
+  if (day === nextDayIso(SIM_TODAY)) return `غداً ${clockOf(iso)}`;
+  return dateTimeDisplay(iso);
+}
+
+/** اسم المشروع صاحب الحجز (من بيانات المحاكاة). */
+export function projectNameOf(b: Booking): string {
+  return PROJECTS.find((p) => p.id === b.project)?.name ?? b.project;
+}
+
+/** السائق من الأحياء (لا يرمي — null حين فقد). */
+export function liveDriver(drivers: readonly BookingDriver[], id: string): BookingDriver | null {
+  return drivers.find((d) => d.id === id) ?? null;
+}
+
+/** صورة المحاكاة للسائق (SVG بيانات — المحاكاة بلا كاميرا). */
+export function driverPhoto(d: BookingDriver): string {
+  return simPhotoDataUrl(d.id.length + d.name.length);
+}
+
+/** شارة الحالة (2.2.3) بحسب من يرى. */
+export function bookingBadge(b: Booking, viewer: BookingViewer): ReactNode {
+  const label = bookingStateLabel(b.state, viewer, b.kind === 'fullDay');
+  return <StatusBadge tone={label.tone} label={label.text} />;
+}
+
+/** نص الحالة ونغمتها (شارة الحجز 2.2.3). */
+export function stateBadgeOf(b: Booking, viewer: BookingViewer): { label: string; tone: BookingTone } {
+  const l = bookingStateLabel(b.state, viewer, b.kind === 'fullDay');
+  return { label: l.text, tone: l.tone };
+}
+
+/** هل الحجز في «بانتظار قرارك» (نقطة الانتباه في القوائم)? */
+export function needsAttention(b: Booking, viewer: BookingViewer): boolean {
+  if (viewer === 'driver') {
+    // السائق: الطلب الجديد بانتظار رده (س1) وما «مضى وقته» (س4) — نقطة
+    // الانتباه في تبويباته تحدّد بأعداد الشارات نفسها.
+    return b.state === 'awaitingDriver' || needsDriverUpdate(b);
+  }
+  return needsDecisionKind(b) !== null;
+}
+
+/** نوع القرار المطلوب من صاحب المشروع — null حين لا شيء ينتظره. */
+export function needsDecisionKind(b: Booking): NeedsDecision['action'] | 'rating' | null {
+  const t = resolveTimes(b);
+  if (b.state === 'awaitingPriceApproval') return 'approve';
+  if (b.state === 'delivered') return 'allFine';
+  if (b.cod?.collectedByDriver && b.cod.driverHandedToOwner && !b.cod.ownerConfirmedHandover) return 'received';
+  if (
+    (b.state === 'done' || b.state === 'notDone') &&
+    b.notDoneReason !== 'goodsReturned' &&
+    b.events.ratingOpenedAt &&
+    !b.events.rating &&
+    !isPast(shiftIsoLike(b.events.ratingOpenedAt, 48))
+  ) {
+    return 'rating';
+  }
+  // ص5: مضى وقت الجلب + ساعة ولم يسجل الاستلام.
+  if (
+    b.state === 'confirmed' &&
+    t.pickup &&
+    isPast(shiftIsoLike(t.pickup, 1)) &&
+    !isPast(t.arrivalStart)
+  ) {
+    return 'show';
+  }
+  // ص6/ص9: انتهى وقت الوصول بلا تسليم.
+  if (
+    (b.state === 'confirmed' || b.state === 'withDriver') &&
+    isPast(t.arrivalEnd)
+  ) {
+    return 'show';
+  }
+  return null;
+}
+
+/** صفوف «بانتظار قرارك» (O-09 القسم 4) — الأقدم أولًا. */
+export function needsDecisionRows(bookings: readonly Booking[], drivers: readonly BookingDriver[]): NeedsDecision[] {
+  const out: NeedsDecision[] = [];
+  const sorted = [...bookings].sort((a, b) => a.events.requestedAt.localeCompare(b.events.requestedAt));
+  for (const b of sorted) {
+    const driver = liveDriver(drivers, b.driverId);
+    const name = driver?.name ?? driverNumber(b.driverId);
+    const t = resolveTimes(b);
+    const kind = needsDecisionKind(b);
+    const push = (card: string, sentence: string, under: string | null, action: NeedsDecision['action']) =>
+      out.push({ bookingId: b.id, card, sentence, under, action });
+    switch (kind) {
+      case 'approve':
+        push(
+          'ص2',
+          `يطلب ${name} ${moneyD(b.offeredPrice ?? 0)} د`,
+          b.expectedPrice != null ? `بدل ${moneyD(b.expectedPrice)} د` : null,
+          'approve',
+        );
+        break;
+      case 'allFine': {
+        const to = b.to?.contact?.name;
+        push('ص11', to ? `سلّم ${name} الغرض إلى ${to}` : `سلّم ${name} الغرض`, null, 'allFine');
+        break;
+      }
+      case 'received':
+        push('استلام', `سجّل ${name} أنه سلّمك ${moneyD(b.cod?.amount ?? 0)} د`, null, 'received');
+        break;
+      case 'rating': {
+        const closeAt = shiftIsoLike(b.events.ratingOpenedAt!, 48);
+        push('ص13', `قيّم ${name}`, `قبل ${dayDisplay(closeAt)} ${clockOf(closeAt)}`, null);
+        break;
+      }
+      case 'show':
+        if (b.state === 'confirmed' && t.pickup && isPast(shiftIsoLike(t.pickup, 1)) && !isPast(t.arrivalStart)) {
+          push('ص5', `مضى وقت الجلب، ولم يسجّل ${name} الاستلام`, null, 'show');
+        } else {
+          push('ص9', 'انتهى وقت الوصول، ولم يسجّل السائق التسليم', null, 'show');
+        }
+        break;
+      default:
+        break;
+    }
+  }
+  return out;
+}
+
+/** «مضى يومها» — الحجوزات المفتوحة التي مضى تاريخ توصيلها (O-09 البند 5). */
+export function pastOpenBookings(bookings: readonly Booking[]): Booking[] {
+  return bookings
+    .filter((b) => UPCOMING_STATES.includes(b.state) && b.deliveryDate.split('T')[0]! < SIM_TODAY)
+    .sort((a, b) => a.deliveryDate.localeCompare(b.deliveryDate));
+}
+
+/** الحجوزات القادمة مجمعة بأيام توصيلها (الأيام غير الفارغة فقط — ق1). */
+export function upcomingDays(bookings: readonly Booking[]): Array<{ day: string; rows: Booking[] }> {
+  const map = new Map<string, Booking[]>();
+  for (const b of bookings) {
+    if (!UPCOMING_STATES.includes(b.state)) continue;
+    if (b.deliveryDate.split('T')[0]! < SIM_TODAY) continue; // مضى يومها
+    const list = map.get(b.deliveryDate) ?? [];
+    list.push(b);
+    map.set(b.deliveryDate, list);
+  }
+  return [...map.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([day, rows]) => ({
+      day: day.split('T')[0]!,
+      rows: rows.sort((a, b) => (a.pickup ?? a.readyFrom).localeCompare(b.pickup ?? b.readyFrom)),
+    }));
+}
+
+/** المنتهية الأحدث أولًا (O-09 البند 6). */
+export function finishedBookings(bookings: readonly Booking[]): Booking[] {
+  return bookings
+    .filter((b) => FINISHED_STATES.includes(b.state))
+    .sort((a, b) => {
+      const at = (x: Booking) =>
+        x.events.closedAt ?? x.events.cancelledAt ?? x.events.expiredAt ?? x.events.requestedAt;
+      return at(b).localeCompare(at(a));
+    });
+}
+
+/** الوقت الأهم للحالة (سطر صف الحجز الثالث — 2.2.12). */
+function whenLineOf(b: Booking): string {
+  const t = resolveTimes(b);
+  if (b.kind === 'fullDay') return `اليوم ${clockOf(t.arrivalStart)} – ${clockOf(t.arrivalEnd)}`;
+  if (b.state === 'awaitingDriver' || b.state === 'awaitingPriceApproval' || !t.pickup) {
+    return `الجلب يحدده السائق · الوصول ${whenWordOf(b)}`;
+  }
+  return `الجلب ${dayWord(t.pickup)} · الوصول ${whenWordOf(b)}`;
+}
+
+function whenWordOf(b: Booking): string {
+  const t = resolveTimes(b);
+  if (b.arrival.kind === 'anyTime') return `${dayDisplay(t.arrivalStart)} أي وقت حتى 8:00 م`;
+  if (b.arrival.kind === 'specific') return `${dayDisplay(t.arrivalStart)} ${clockOf(t.arrivalStart)} – ${clockOf(t.arrivalEnd)}`;
+  return `${dayDisplay(t.arrivalStart)} فترة ${ARRIVAL_SLOTS[b.arrival.slot]!.name}`;
+}
+
+/** صف الحجز (BookingRow — د4: OrderRow بالخيارين route وattention). */
+export function BookingRowView({
+  b,
+  viewer,
+  drivers,
+  attention = false,
+  action,
+  onPress,
+}: {
+  b: Booking;
+  viewer: BookingViewer;
+  drivers: readonly BookingDriver[];
+  attention?: boolean;
+  /** زر الإجراء في نهاية الصف (D-08: «استلمت»/«وصّلت»). */
+  action?: { label: string; onPress: () => void };
+  onPress?: () => void;
+}) {
+  const other =
+    viewer === 'owner'
+      ? liveDriver(drivers, b.driverId)?.name ?? driverNumber(b.driverId)
+      : projectNameOf(b);
+  const captionParts: Array<string | { money: string; label?: string }> = [
+    whenLineOf(b),
+    { money: moneyD(b.offeredPrice ?? b.expectedPrice ?? 0), label: undefined },
+  ];
+  if (b.cod) captionParts.push(`+ عند التسليم ${moneyD(b.cod.amount)} د`);
+  captionParts.push(bookingNumber(b.id));
+  return (
+    <OrderRow
+      label={other}
+      caption={captionParts}
+      route={
+        b.to
+          ? { from: `${b.from.area}، ${b.from.governorate}`, to: `${b.to.area}، ${b.to.governorate}` }
+          : { from: `${b.from.area}، ${b.from.governorate}`, to: 'يوم كامل' }
+      }
+      attention={attention}
+      status={stateBadgeOf(b, viewer)}
+      action={action ? { label: action.label, onPress: action.onPress } : undefined}
+      onPress={onPress}
+    />
+  );
+}
+
+/** نقطة مسار من بيانات الحجز إلى نقطة المكوّن (2.1.2). */
+export function routeStopOf(stop: BookingRouteStop, driver: boolean): RouteStop {
+  return {
+    title: `${stop.governorate}، ${stop.area}`,
+    address: stop.address,
+    contactLabel: stop.contact ? (stop.contact.label === 'askFor' ? `اسأل عن: ${stop.contact.name}` : `المستلم: ${stop.contact.name}`) : undefined,
+    ...(driver && stop.contact
+      ? {
+          contact: {
+            channels: stop.contact.label === 'askFor' ? ('call' as const) : ('both' as const),
+            showNumber: true,
+          },
+          phone: stop.contact.phone,
+          name: stop.contact.name,
+        }
+      : {}),
+    mapQuery: stop.mapQuery,
+    ...(stop.mapLocation ? { mapLocation: stop.mapLocation } : {}),
+  };
+}
+
+/** RouteLine من الحجز — full/compact/provinces/fullDay بحسب الطلب. */
+export function RouteLineOf({ b, variant = 'full', driver = false }: { b: Booking; variant?: 'full' | 'compact' | 'provinces' | 'fullDay'; driver?: boolean }) {
+  if (b.kind === 'fullDay') {
+    return <RouteLine variant="fullDay" from={routeStopOf(b.from, driver)} fullDayLabel="يوم كامل" />;
+  }
+  if (variant === 'provinces') {
+    return (
+      <RouteLine
+        variant="provinces"
+        from={`${b.from.governorate}`}
+        to={b.to ? `${b.to.governorate}` : undefined}
+      />
+    );
+  }
+  return (
+    <RouteLine
+      variant={variant}
+      from={routeStopOf(b.from, driver)}
+      to={b.to ? routeStopOf(b.to, driver) : undefined}
+      driver={driver || undefined}
+    />
+  );
+}
+
+/** كتلة المواعيد (2.2.1) — KeyValueList داخل Well. */
+export function ScheduleBlock({ b }: { b: Booking }) {
+  const t = resolveTimes(b);
+  if (b.kind === 'fullDay') {
+    return (
+      <Well>
+        <KeyValueList
+          items={[
+            { label: 'اليوم', value: dayDisplay(t.arrivalStart) },
+            { label: 'الوقت', value: `من ${clockOf(t.arrivalStart)} إلى ${clockOf(t.arrivalEnd)}` },
+          ]}
+        />
+      </Well>
+    );
+  }
+  return (
+    <Well>
+      <KeyValueList
+        items={[
+          { label: 'جاهز للاستلام من', value: dayWord(b.readyFrom) },
+          { label: 'الجلب', value: t.pickup ? dayWord(t.pickup) : 'يحدده السائق' },
+          { label: 'الوصول', value: whenWordOf(b) },
+        ]}
+      />
+    </Well>
+  );
+}
+
+/** كتلة المال (2.2.2) — نسخة صاحب المشروع والسائق. */
+export function MoneyBlock({ b, viewer }: { b: Booking; viewer: BookingViewer }) {
+  const fee = b.offeredPrice ?? b.expectedPrice;
+  const feeState = (() => {
+    if (b.state === 'awaitingDriver' && b.expectedPrice != null) return 'السعر المتوقع، ولم يؤكده السائق بعد.';
+    if (b.state === 'awaitingDriver') return 'السائق يحدد السعر.';
+    if (b.state === 'awaitingPriceApproval') return 'بانتظار موافقتك.';
+    return 'متفق عليها.';
+  })();
+  const items: Array<{ label: string; value: ReactNode }> = [
+    {
+      label: 'الأجرة',
+      value: fee != null ? <Money value={moneyD(fee)} mode="detailed" /> : '—',
+    },
+    { label: 'حالة الأجرة', value: feeState },
+  ];
+  if (b.cod) {
+    items.push(
+      { label: 'المبلغ عند التسليم', value: <Money value={moneyD(b.cod.amount)} mode="detailed" /> },
+      {
+        label: 'المبلغ المستلم',
+        value: b.cod.notReceivedReason
+          ? `لم يُستلم: ${b.cod.notReceivedReason}`
+          : b.cod.collectedByDriver
+            ? <Money value={moneyD(b.cod.amount)} mode="detailed" />
+            : 'لم يُسجَّل بعد',
+      },
+      {
+        label: 'طريقة الأجرة',
+        value: b.cod.feePayer === 'ownerPays' ? 'تدفعها أنت' : 'يخصمها السائق من المبلغ',
+      },
+      {
+        label: viewer === 'owner' ? 'لدى السائق لك' : 'لدى المشروع لك',
+        value: b.cod.ownerConfirmedHandover
+          ? 'استلمته.'
+          : b.cod.driverHandedToOwner
+            ? 'سجّل السائق أنه سلّمه. أكّد إن استلمته.'
+            : 'لم يسلّمه بعد.',
+      },
+    );
+  }
+  return (
+    <Well>
+      <KeyValueList items={items} />
+    </Well>
+  );
+}
+
+/** الحمولة سطور تفصيل (O-10 البند 7). */
+export function LoadBlock({ b }: { b: Booking }) {
+  if (!b.load) return null;
+  return (
+    <Well>
+      <KeyValueList
+        items={[
+          { label: 'الفئة', value: b.load.category },
+          { label: 'الوزن التقريبي', value: b.load.weight ?? '—' },
+          { label: 'عدد القطع', value: String(b.load.pieces) },
+          ...(b.load.description ? [{ label: 'الوصف', value: b.load.description }] : []),
+        ]}
+      />
+    </Well>
+  );
+}
+
+/** الحمولة جملة واحدة (O-07 البند 6). */
+export function loadSentence(b: Booking): string {
+  if (!b.load) return '—';
+  return [b.load.category, b.load.weight, b.load.pieces > 1 ? `${b.load.pieces} قطع` : null, b.load.description]
+    .filter(Boolean)
+    .join('، ');
+}
+
+/** السجل (2.2.4) — الأحدث أسفلًا، ومشكلات الحدود بلونها. */
+export function ActivityLogOf({ b, viewer }: { b: Booking; viewer: BookingViewer }) {
+  const e = b.events;
+  const project = projectNameOf(b);
+  const driverNameText = driverNumber(b.driverId);
+  const items: ActivityItem[] = [];
+  const day = (iso: string) => dayDisplay(iso);
+  if (e.requestedAt) items.push({ text: 'أُرسل الطلب', time: clockOf(e.requestedAt), day: day(e.requestedAt) });
+  if (e.driverRespondedAt) {
+    items.push({
+      text: b.state === 'declined' ? `اعتذر ${driverNameText}` : `وافق ${driverNameText}`,
+      time: clockOf(e.driverRespondedAt),
+      day: day(e.driverRespondedAt),
+    });
+  }
+  if (e.pickupAt) items.push({ text: `سجّل ${driverNameText} الاستلام`, time: clockOf(e.pickupAt), day: day(e.pickupAt) });
+  if (e.noShowAt) items.push({ text: `سجّل ${project === 'ورشة الياسمين للخياطة' ? 'صاحب المشروع' : project} أن السائق لم يحضر`, time: clockOf(e.noShowAt), day: day(e.noShowAt) });
+  if (e.driverObjectionAt) items.push({ text: 'اعترض السائق، والإدارة ستقرر', time: clockOf(e.driverObjectionAt), day: day(e.driverObjectionAt) });
+  if (e.deliveredAt) items.push({ text: `سجّل ${driverNameText} التسليم`, time: clockOf(e.deliveredAt), day: day(e.deliveredAt) });
+  if (e.failedAt) items.push({ text: `تعذّر التسليم: ${e.failedReason ?? '—'}`, time: clockOf(e.failedAt), day: day(e.failedAt) });
+  if (e.returnedAt) items.push({ text: 'أرجع السائق الغرض', time: clockOf(e.returnedAt), day: day(e.returnedAt) });
+  if (e.adminAt) items.push({ text: 'انتقل الحجز إلى الإدارة', time: clockOf(e.adminAt), day: day(e.adminAt) });
+  if (e.cancelledAt) items.push({ text: `أُلغي الحجز: ${e.cancelReason ?? '—'}`, time: clockOf(e.cancelledAt), day: day(e.cancelledAt) });
+  if (e.expiredAt) items.push({ text: 'انتهى الطلب بلا رد', time: clockOf(e.expiredAt), day: day(e.expiredAt) });
+  if (e.rating) items.push({ text: `قيّمه ${viewer === 'owner' ? project : 'المشروع'} ${e.rating.stars} من 5`, time: e.closedAt ? clockOf(e.closedAt) : '—', day: e.closedAt ? day(e.closedAt) : undefined });
+  if (e.closedAt && b.state === 'done') items.push({ text: 'اكتمل الحجز', time: clockOf(e.closedAt), day: day(e.closedAt) });
+  if (!items.length) return null;
+  return <ActivityLog items={items} />;
+}
+
+/**
+ * بطاقة الخطوة التالية (3.4) موصولة الأزرار: actions تربط نص الزر
+ * (الرئيسي أو الثانوي أو الروابط) بمعالجه، وcontactBar ترسم ContactBar
+ * مكان الزر الرئيسي حين يكون التواصل هو الخطوة (ص1/ص4/…).
+ */
+export function NextActionView({
+  b,
+  viewer,
+  actions,
+  contactBar,
+  density,
+  saving,
+}: {
+  b: Booking;
+  viewer: 'owner' | 'driver';
+  actions: Record<string, () => void>;
+  contactBar?: ReactNode;
+  density?: 'regular' | 'large';
+  saving?: boolean;
+}) {
+  const card = nextActionCard(b, viewer);
+  const label = stateBadgeOf(b, viewer);
+  return (
+    <NextActionCard
+      status={{ label: label.label, tone: label.tone }}
+      sentence={card.sentence}
+      explanation={card.explanation ?? undefined}
+      primary={
+        card.primary
+          ? card.primary.kind === 'contact'
+            ? undefined // ContactBar يحل مكان الزر (2.2.11 البند 2)
+            : {
+                label: card.primary.label,
+                variant: 'primary',
+                onPress: actions[card.primary.label] ?? (() => {}),
+              }
+          : undefined
+      }
+      secondary={
+        card.secondary.length
+          ? {
+              label: card.secondary[0]!,
+              variant: 'secondary',
+              onPress: actions[card.secondary[0]!] ?? (() => {}),
+            }
+          : undefined
+      }
+      density={density}
+      saving={saving}
+    >
+      {card.primary?.kind === 'contact' && contactBar ? contactBar : null}
+      {card.secondaryContact && contactBar && card.primary?.kind !== 'contact' ? contactBar : null}
+    </NextActionCard>
+  );
+}
+
+/** «السائق 1042» — الرقم الثابت في كل مكان (0.4.1). */
+export function driverNumberOf(d: BookingDriver): string {
+  return driverNumber(d.id);
+}
+
+/** الصافي لدى السائق لحجز فيه مبلغ (O-15/D-11 — قرار 13). */
+export function codNetOf(b: Booking): number | null {
+  if (!b.cod) return null;
+  const fee = b.offeredPrice ?? b.expectedPrice ?? 0;
+  if (!b.cod.collectedByDriver) return null;
+  const net = b.cod.feePayer === 'driverDeducts' ? b.cod.amount - fee : b.cod.amount;
+  if (b.cod.ownerConfirmedHandover) return null;
+  return net;
+}
+
+/** هل ينتظر تحديثًا من السائق (شارة «عملي» — D-08/D-09)? */
+export function needsDriverUpdate(b: Booking, now: string = SIM_NOW): boolean {
+  const t = resolveTimes(b);
+  if (b.state === 'confirmed' && t.pickup && isPast(shiftIsoLike(t.pickup, 1), now)) return true;
+  if ((b.state === 'withDriver' || b.state === 'confirmed') && isPast(t.arrivalEnd, now)) return true;
+  return false;
+}
+
+/** ContactBar جاهز لطرف الحجز (2.2.11) بالرسالة الجاهزة إن وُجدت. */
+export function ContactBarOf({
+  phone,
+  name,
+  density,
+  message,
+  whatsAppLabel,
+  showNumber = true,
+  channels,
+}: {
+  phone: string;
+  name: string;
+  density?: 'regular' | 'large';
+  message?: string;
+  whatsAppLabel?: string;
+  showNumber?: boolean;
+  channels?: 'both' | 'call';
+}) {
+  return (
+    <ContactBar
+      value={phone}
+      label={name}
+      density={density}
+      showNumber={showNumber}
+      message={message}
+      whatsAppLabel={whatsAppLabel}
+      channels={channels}
+    />
+  );
+}
+
+/** RatingStars عرضًا (سمعة السائق في الصفوف وD-11). */
+export function RatingDisplay({ value }: { value: number }) {
+  return <RatingStars mode="display" value={value} />;
+}
