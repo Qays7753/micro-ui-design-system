@@ -505,7 +505,7 @@ export function DriverMineScreen() {
       <div className="sim-driverfile-head">
         <EntityMark size="lg" src={driverPhoto(driver)} value={driver.name} />
         <p className="sim-driverfile-name">
-          {driver.name} <span className="sim-driverfile-number">{driverNumber(driver.id)}</span>
+          {driver.name} <span className="sim-driverfile-number">{`السائق ${driverNumber(driver.id)}`}</span>
         </p>
         <StatusBadge tone="done" label="مقبول" />
       </div>

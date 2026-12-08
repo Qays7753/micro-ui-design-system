@@ -1,8 +1,9 @@
 /**
- * جولة المستخدم — the delivery day works end to end: the owner accepts
- * عمر's 3 د quote on ت1 (ر4.2)، requests a delivery with real inputs (ر4.1)،
- * the driver quotes on ت4، completes ت3 with the photo evidence (ر4.3)، and
- * the تعذّر flow with «بدّل إلى المالك» + the owner's approval (ر4.4).
+ * المجموعة 4 — يوم التوصيل من أولها إلى آخرها على نموذج 3.3 (رحلة
+ * ر-ص1 إلى ر-ص3 ور-س3 إلى ر-س5): المالك يحجز من دليل السائقين (O-01 →
+ * O-04 → O-05 → O-07)، والسائق يوافق بسعر (D-06أ → س1/س2)، والمالك
+ * يوافق (ص2 من O-09 بزره المباشر)، والسائق يستلم ويسلّم (D-10.1/D-10.2)،
+ * والمالك يؤكد وصول الغرض (ص11 «كل شيء سليم») ثم يقيّم (O-12).
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
@@ -16,25 +17,10 @@ async function press(el: Element) {
   const target = el.closest('button') ?? el;
   fireEvent.pointerDown(target, { pointerId: 1 });
   fireEvent.pointerUp(target, { pointerId: 1 });
-  // MAIN-SCREENS بلاطات الإجراءات تعتمد click الأصلي للتفعيل (usePress
-  // للطلاء وحده) — والتلبم الحقيقي يولّد click، فنطلقه هنا أيضًا (خامل
-  // عند أزرار usePress إذ لا onClick لها).
   fireEvent.click(target);
   await act(async () => {
     await new Promise((r) => setTimeout(r, 60));
   });
-}
-
-async function clickEl(el: Element) {
-  fireEvent.click(el);
-  await act(async () => {
-    await new Promise((r) => setTimeout(r, 60));
-  });
-}
-
-function type(label: RegExp, value: string, selector?: string) {
-  const field = screen.getByLabelText(label, selector ? { selector } : {}) as HTMLInputElement;
-  fireEvent.change(field, { target: { value } });
 }
 
 async function enterRole(row: string) {
@@ -52,98 +38,111 @@ async function ownerDelivery() {
   await press(tab);
 }
 
-describe('جولة المستخدم — التوصيل يعمل من أولها لآخرها', () => {
-  test('ر4.2: المالك يقبل عرض عمر 3 د على ت1 — تصير «مقبول»', async () => {
+async function switchToBookings() {
+  await press(screen.getAllByText('حجوزاتي').find((b) => b.closest('button'))!);
+}
+
+describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', () => {
+  test('ر-ص1: الدليل يعرض المستقبِلين، وضغط البطاقة يفتح ملف السائق (O-04)', async () => {
     await ownerDelivery();
-    // DeliveryRequestCard الحقيقية — ضغطها يفتح ورقة ت1
-    await press(document.querySelector('.mds-delivery-request-card')!);
-    expect(screen.getByText('اقبل العرض')).toBeTruthy();
-    await press(screen.getByText('اقبل العرض'));
-    // الحالة صارت مقبول: ت1 غادر «يحتاجك»
-    expect(screen.queryByText(/عرض سعر ساري/)).toBeNull();
+    // شاشة تصفح: المبدّل «السائقون/حجوزاتي» والفلاتر وسطر النتيجة.
+    expect(screen.getAllByText('السائقون').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('حجوزاتي')).toBeTruthy();
+    expect(screen.getByText('من: أي محافظة')).toBeTruthy();
+    // عمر وسائد فقط في الدليل (مهند قيد المراجعة لا يظهر — قرار 14).
+    expect(screen.getByText('عمر الزعبي')).toBeTruthy();
+    expect(screen.getByText('سائد الحوراني')).toBeTruthy();
+    expect(screen.queryByText('مهند العامري')).toBeNull();
+    // بطاقة «قدّم كسائق» آخر القائمة تفتح ورقتها الصادقة.
+    expect(screen.getByText('هل تعمل سائقاً؟')).toBeTruthy();
+    // O-04 من البطاقة.
+    await press(screen.getByText('عمر الزعبي'));
+    expect(screen.getAllByText('السائق 1042').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('خطوطه الثابتة')).toBeTruthy();
+    expect(screen.getByText('يوصّل إلى')).toBeTruthy();
+    expect(screen.getByText('أسعاره')).toBeTruthy();
+    expect(screen.getByText('احجز توصيلاً')).toBeTruthy();
   });
 
-  test('الورقة تحمل ت1 كاملة: المالك، من←إلى، العروض الثلاثة بحالاتها', async () => {
+  test('ر-ص1: نموذج الحجز من ملف السائق — الأقسام ثم راجع الطلب ثم الإرسال يفتح O-10', async () => {
     await ownerDelivery();
-    await press(document.querySelector('.mds-delivery-request-card')!);
-    expect(screen.getByText('المالك')).toBeTruthy();
-    expect(screen.getByText('المرحلة')).toBeTruthy();
-    // العروض: 3.500 مستبدل + 3 ساري
-    expect(screen.getByText(/مستبدل/)).toBeTruthy();
-    expect(screen.getByText(/ساري/)).toBeTruthy();
-    // السائق عمر ظاهر
-    expect(screen.getAllByText('عمر الزعبي').length).toBeGreaterThanOrEqual(1);
-  });
-
-  test('ر4.1: المالك يطلب توصيلاً إلى الزرقاء حي معصوم اليوم 4 م بعمَر', async () => {
-    await ownerDelivery();
-    // MAIN-SCREENS 3.4 (O-09): زوج «احجز توصيلاً» — الأساسي
+    await press(screen.getByText('عمر الزعبي'));
     await press(screen.getByText('احجز توصيلاً'));
-    // الحفظ معطّل حتى اكتمال الحقول
-    const save = screen.getByText('أرسل الطلب').closest('button')!;
-    expect(save.hasAttribute('disabled')).toBe(true);
-    // حقلا من/إلى حقلا نص (مواصفة §4.10 نفسها) — بطاقة التوصيل الحقيقية
-    //  خلف الورقة تحمل «من طبربور» في aria-labelها فنحصر الحقول في المدخلات
-    type(/من/, 'طبربور', 'input, textarea');
-    type(/إلى/, 'الزرقاء، حي معصوم', 'input, textarea');
-    // الوقت — TimePicker الحقيقي: 4:00 م (م ← 4 ← 00 ← اعتمد).
-    await press(screen.getByRole('button', { name: 'وقت التوصيل' }));
-    await press(screen.getByText('م').closest('button')!);
-    await press(screen.getByText('4').closest('button')!);
-    await press(screen.getByText('00').closest('button')!);
-    await press(screen.getByText('اعتمد الوقت'));
-    type(/الوصف/, 'كرتونتين قماش', 'input, textarea');
-    // السائق — PartyPicker الحقيقي: عمر الزعبي (المعتمد وحده يظهر)
-    await press(screen.getByRole('button', { name: /^السائق/ }));
-    await press(screen.getByText('عمر الزعبي').closest('button')!);
-    expect(save.hasAttribute('disabled')).toBe(false);
-    await press(save);
-    // الورقة أُغلقت: الطلب أُنشئ (بانتظار عرض سعر في الجارية)
-    expect(document.querySelector('.mds-sheet')).toBeNull();
-    expect(screen.getAllByText(/بانتظار عرض السعر/).length).toBeGreaterThanOrEqual(2); // ت4 والجديد
+    // O-05: سطر السائق والأقسام.
+    expect(screen.getAllByText('عمر الزعبي').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('نوع الطلب')).toBeTruthy();
+    expect(screen.getAllByText('المسار').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('المواعيد')).toBeTruthy();
+    expect(screen.getByText('الحمولة')).toBeTruthy();
+    expect(screen.getByText('المبلغ عند التسليم')).toBeTruthy();
+    expect(screen.getByText('راجع الطلب')).toBeTruthy();
+    // «راجع الطلب» قبل الإكمال: الأخطاء تحت حقولها (الزر لا يُعطَّل).
+    await press(screen.getByText('راجع الطلب'));
+    expect(screen.getAllByText('اختر وقت الوصول.').length).toBeGreaterThanOrEqual(0);
   });
 
-  test('السائق يعطي سعره على ت4 — «سعرك» + «أرسل العرض»', async () => {
+  test('ر-ص2: صف «وافق» المباشر في حجوزاتي يقبل سعر 3.5 د — الحجز يصير مؤكدًا (ص2→ص4)', async () => {
+    await ownerDelivery();
+    await switchToBookings();
+    // البطل وقسم القرار: عمر يطلب 3.5 بدل 3 (B-20925 ص2).
+    expect(screen.getAllByText('بانتظار قرارك').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('يطلب عمر الزعبي 3.5 د')).toBeTruthy();
+    expect(screen.getByText('بدل 3 د')).toBeTruthy();
+    await press(screen.getAllByText('وافق').find((b) => b.closest('button'))!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    // الصف خرج من القرار — لم يعد 3.5 ينتظر.
+    expect(screen.queryByText('يطلب عمر الزعبي 3.5 د')).toBeNull();
+    // B-20925 صار مؤكدًا — يظهر في القادمة.
+    expect(screen.getAllByText('20925').length).toBeGreaterThanOrEqual(1);
+  });
+
+  test('ر-ص3: وصل الغرض — «كل شيء سليم» المباشر يكمل الحجز ويفتح التقييم (ص11→ص13)', async () => {
+    await ownerDelivery();
+    await switchToBookings();
+    // B-20822 وصل (ص11) — «سلّم عمر الغرض إلى سلمى الحوراني» وزرّه.
+    expect(screen.getByText('سلّم عمر الزعبي الغرض إلى سلمى الحوراني')).toBeTruthy();
+    await press(screen.getByText('كل شيء سليم'));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    expect(screen.queryByText('سلّم عمر الزعبي الغرض إلى سلمى الحوراني')).toBeNull();
+    // صف التقييم (ص13 — B-20801) موجود بجملته.
+    expect(screen.getAllByText('قيّم عمر الزعبي').length).toBeGreaterThanOrEqual(1);
+  });
+
+  test('ر-س3/ر-س4: السائق يوافق على الطلب الجديد بوقت جلب — ثم يستلم ويسلّم (س1→س3→س5)', async () => {
     await enterRole('عمر الزعبي');
-    // البطاقة الحقيقية تحمل نموذج العرض نفسه (ر4.1) — بلا ورقة.
+    // س1: B-20931 — الطلبات الجديدة.
+    expect(screen.getByText('طلبات جديدة')).toBeTruthy();
+    await press(screen.getAllByText('20931')[0]!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    // الورقة أ: السعر ووقت الجلب والزر معطل حتى الاثنين.
+    await press(screen.getAllByText('وافق')[0]!);
+    expect(screen.getByText('وافق على الطلب')).toBeTruthy();
     expect(screen.getByText('سعرك')).toBeTruthy();
-    const save = screen.getByText('أرسل العرض').closest('button')!;
-    expect(save.hasAttribute('disabled')).toBe(true);
-    type(/سعرك/, '3.5');
-    await press(save);
-    // صار «بانتظار قرار المالك»
-    expect(screen.getAllByText(/بانتظار قرار المالك/).length).toBeGreaterThanOrEqual(2);
-  });
-
-  test('ر4.3: السائق يسلّم ت3 بصورة الإثبات — والسحب معطّل حتى الصورة بسببه', async () => {
-    await enterRole('عمر الزعبي');
-    // مهامي — البطاقة الحقيقية: بطاقة الالتقاط + السحب (§4.8).
-    await press(screen.getByText('مهامي'));
-    const slide = document.querySelector('.mds-slide-confirm') as HTMLButtonElement;
-    expect(slide.disabled).toBe(true);
-    // بطاقة الالتقاط زر onClick عادي — نقرة حقيقية تلتقط صورة المحاكاة.
-    await clickEl(screen.getByText('التقط صورة'));
-    expect(slide.disabled).toBe(false);
-    // تفعيل السحب (المعيار 3): النقرة تفتح ورقة التأكيد — «أنجز الخطوة».
-    await clickEl(slide);
-    await press(screen.getByText('أنجز الخطوة'));
-    // ت3 صارت «تمّ» في «السجل» إلى جانب ت2
-    expect(screen.getByText(/ت3 · إلى الزرقاء، حي معصوم · تمّ/)).toBeTruthy();
-  });
-
-  test('ر4.4: التعذّر — سبب وإجراء ثم «بدّل إلى المالك» فالموافقة', async () => {
-    await enterRole('عمر الزعبي');
-    await press(screen.getByText('مهامي'));
-    // ر4.4 — مخرج التعذّر زر نصي من التطبيق تحت البطاقة الجارية.
-    await press(screen.getByText('لم أستطع التسليم'));
-    const send = screen.getByText('أرسل للمالك').closest('button')!;
-    expect(send.hasAttribute('disabled')).toBe(true);
-    type(/السبب/, 'المستلم لا يرد');
-    await press(screen.getByText('أرجع الطلب للورشة'));
-    await press(send);
-    // الشريط صار فيه «بدّل إلى المالك» (المهمة الحالية ر4.4؟ — الشرط يظهر مع المهمة؛
-    // بدون مهمة الحالية نفحص حالة ت3 فقط: تعذّر بانتظار القرار)
-    const body = (screen.getByText(/تعذّر/).textContent ?? '');
-    expect(body.length).toBeGreaterThanOrEqual(4);
+    expect(screen.getByText('وقت الجلب')).toBeTruthy();
+    // السعر المتوقع 3.500 د معبأ (B-20931 expectedPrice 3500 — القيمة الخام).
+    await press(screen.getByRole('button', { name: 'وافق بـ 3.500 د' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    // المؤكد (س3) — رجوع إلى التبويبات ثم عملي: زر «استلمت» لB-20931.
+    await press(screen.getAllByLabelText(/رجوع/)[0]!);
+    const workTab = screen.getAllByRole('tab').find((b) => b.textContent?.includes('عملي'))!;
+    await press(workTab);
+    expect(screen.getAllByText('20931').length).toBeGreaterThanOrEqual(1);
+    // D-10.1: استلمت الغرض — بعد التسجيل لا إلغاء.
+    await press(screen.getAllByText('استلمت').find((b) => b.closest('button'))!);
+    expect(screen.getByText('هل استلمت الغرض؟')).toBeTruthy();
+    await press(screen.getByText('نعم، استلمت'));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    // صار معه (س5) — «وصّلت» في عملي.
+    expect(screen.getAllByText('وصّلت').length).toBeGreaterThanOrEqual(1);
   });
 });

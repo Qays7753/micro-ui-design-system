@@ -144,7 +144,7 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
       <img className="sim-driverfile-photo" src={driverPhoto(driver)} alt="" />
       {/* البند 3: الاسم والرقم الثابت. */}
       <p className="sim-driverfile-name">
-        {driver.name} <span className="sim-driverfile-number">{driverNumber(driver.id)}</span>
+        {driver.name} <span className="sim-driverfile-number">{`السائق ${driverNumber(driver.id)}`}</span>
       </p>
       {/* البند 4: نوع السيارة والمنزل — رقم اللوحة لا يظهر. */}
       <p className="sim-driverfile-meta">

@@ -175,7 +175,7 @@ export function BookingDetailScreen() {
         <Section label="السائق">
           <ObjectRow
             leading={<EntityMark src={driver ? driverPhoto(driver) : undefined} value={driverName} />}
-            label={`${driverName} · ${driverNumber(b.driverId)}`}
+            label={`${driverName} · السائق ${driverNumber(b.driverId)}`}
             caption={
               driver && !('isNew' in driver.rating)
                 ? `${driver.rating.value.toFixed(1)} (${driver.rating.count} تقييماً)`

@@ -23,6 +23,7 @@ import {
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { bookingNumber, moneyD, resolveTimes } from '../../data/bookings';
+import { moneyText } from '../parts';
 import type { Booking } from '../../data/bookings';
 import { liveDriver, RouteLineOf } from '../../delivery/parts';
 
@@ -70,7 +71,7 @@ function useBooking(id: string): Booking | null {
 export function DriverAcceptSheet({ bookingId, onDismiss }: { bookingId: string; onDismiss: () => void }) {
   const dispatch = useSimDispatch();
   const b = useBooking(bookingId);
-  const [price, setPrice] = useState(b?.expectedPrice != null ? moneyD(b.expectedPrice) : '');
+  const [price, setPrice] = useState(b?.expectedPrice != null ? moneyText(b.expectedPrice) : '');
   const t = b ? resolveTimes(b) : null;
   const [pickup, setPickup] = useState<string>(t?.pickup?.split('T')[1] ?? '11:00');
   if (!b) return null;
@@ -193,7 +194,7 @@ export function DriverAcceptAllSheet({ day, project, onDismiss }: { day: string;
       b.deliveryDate.split('T')[0] === day &&
       b.project === project,
   );
-  const [price, setPrice] = useState(items[0]?.expectedPrice != null ? moneyD(items[0].expectedPrice) : '');
+  const [price, setPrice] = useState(items[0]?.expectedPrice != null ? moneyText(items[0].expectedPrice) : '');
   const [pickup, setPickup] = useState('11:00');
   const projectName = project === 'yasmine' ? 'ورشة الياسمين للخياطة' : 'حلويات بيت الريف';
   return (
@@ -272,7 +273,7 @@ export function DriverDeliverSheet({ bookingId, onDismiss }: { bookingId: string
   const dispatch = useSimDispatch();
   const b = useBooking(bookingId);
   const [collected, setCollected] = useState<boolean | null>(null);
-  const [amount, setAmount] = useState(b?.cod ? moneyD(b.cod.amount) : '');
+  const [amount, setAmount] = useState(b?.cod ? moneyText(b.cod.amount) : '');
   const [reason, setReason] = useState<string | undefined>(undefined);
   if (!b) return null;
   const fullDay = b.kind === 'fullDay';
@@ -390,7 +391,7 @@ export function DriverReturnSheet({ bookingId, onDismiss }: { bookingId: string;
   const dispatch = useSimDispatch();
   const b = useBooking(bookingId);
   const [withFee, setWithFee] = useState(false);
-  const [fee, setFee] = useState(b ? moneyD(b.expectedPrice ?? b.offeredPrice ?? 0) : '');
+  const [fee, setFee] = useState(b ? moneyText(b.expectedPrice ?? b.offeredPrice ?? 0) : '');
   if (!b) return null;
   return (
     <Sheet label={b.kind === 'fullDay' ? 'هل أنهيت اليوم دون إكماله؟' : 'هل أرجعت الغرض؟'} onDismiss={onDismiss}>

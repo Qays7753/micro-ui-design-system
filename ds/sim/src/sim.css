@@ -1892,3 +1892,16 @@ button.sim-later--tap {
 .sim-guest-seg {
   margin-block: var(--mds-space-8) 0;
 }
+
+/* صف قرار «بانتظار قرارك» (O-09): الصف وزره جنبًا إلى جنب — زر داخل زر
+   ممنوع في HTML فالزر خارج الصف القابل للضغط. */
+.sim-needs-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+
+.sim-needs-row > .mds-object-row {
+  flex: 1;
+  min-width: 0;
+}

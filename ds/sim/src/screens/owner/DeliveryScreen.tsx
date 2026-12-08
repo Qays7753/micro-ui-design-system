@@ -512,44 +512,40 @@ function NeedsRow({ row, driver }: { row: ReturnType<typeof needsDecisionRows>[n
     }
   })();
 
+  // صف التقييم (ص13): النجوم داخل صف قابل للضغط — زر داخل زر ممنوع في
+  // HTML، فالصف ObjectRow نفسه يفتح ورقة التقييم (لا حاجة لزر مستقل).
+  const isRatingRow = row.action === null && row.card === 'ص13';
   return (
-    <ObjectRow
-      leading={<EntityMark src={driver ? driverPhoto(driver) : undefined} value={name} />}
-      label={
-        row.action === null && row.card === 'ص13' ? (
-          // صف التقييم: نجوم العرض قابلة للضغط تفتح ورقة O-12.
-          <button
-            type="button"
-            className="sim-rate-row"
-            onClick={() => dispatch({ type: 'ui/openSheet', id: `rate:${b.id}` })}
-            aria-label={`قيّم ${name}`}
-          >
-            {row.sentence}
-            <RatingStars mode="display" value={0} />
-          </button>
-        ) : (
-          row.sentence
-        )
-      }
-      caption={row.under ?? undefined}
-      value={
-        direct ? (
-          <Button variant="secondary" size="sm" onPress={direct.run}>
-            {direct.label}
-          </Button>
-        ) : row.action === 'show' ? (
-          <Button variant="secondary" size="sm" onPress={() => {
+    <div className="sim-needs-row">
+      <ObjectRow
+        leading={<EntityMark src={driver ? driverPhoto(driver) : undefined} value={name} />}
+        label={row.sentence}
+        caption={isRatingRow ? <RatingStars mode="display" value={0} /> : row.under ?? undefined}
+        onPress={() => {
+          if (isRatingRow) {
+            dispatch({ type: 'ui/openSheet', id: `rate:${b.id}` });
+            return;
+          }
+          dispatch({ type: 'delivery/openBooking', id: b.id });
+          dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
+        }}
+      />
+      {direct ? (
+        <Button variant="secondary" size="sm" onPress={direct.run}>
+          {direct.label}
+        </Button>
+      ) : row.action === 'show' ? (
+        <Button
+          variant="secondary"
+          size="sm"
+          onPress={() => {
             dispatch({ type: 'delivery/openBooking', id: b.id });
             dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
-          }}>
-            اعرض
-          </Button>
-        ) : undefined
-      }
-      onPress={() => {
-        dispatch({ type: 'delivery/openBooking', id: b.id });
-        dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
-      }}
-    />
+          }}
+        >
+          اعرض
+        </Button>
+      ) : null}
+    </div>
   );
 }

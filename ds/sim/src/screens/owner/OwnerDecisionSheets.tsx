@@ -27,6 +27,7 @@ import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { driverNumber, moneyD } from '../../data/bookings';
 import { liveDriver } from '../../delivery/parts';
+import { moneyText } from '../parts';
 import { GOVERNORATES, WEEK_DAYS } from '../../delivery/types';
 import type { DeliveryFilters } from '../../delivery/types';
 
@@ -154,7 +155,7 @@ export function NoShowSheet({ bookingId, onDismiss }: { bookingId: string; onDis
 export function ArrivedSheet({ bookingId, onDismiss }: { bookingId: string; onDismiss: () => void }) {
   const dispatch = useSimDispatch();
   const { b, driverName } = useBooking(bookingId);
-  const [paid, setPaid] = useState(b?.cod ? moneyD(b.cod.amount) : '');
+  const [paid, setPaid] = useState(b?.cod ? moneyText(b.cod.amount) : '');
   if (!b) return null;
   return (
     <Sheet label="هل وصل الغرض؟" onDismiss={onDismiss}>

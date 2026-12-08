@@ -169,8 +169,8 @@ export function needsDecisionRows(bookings: readonly Booking[], drivers: readonl
       case 'approve':
         push(
           'ص2',
-          `يطلب ${name} ${moneyD(b.offeredPrice ?? 0)} د`,
-          b.expectedPrice != null ? `بدل ${moneyD(b.expectedPrice)} د` : null,
+          `يطلب ${name} ${moneyD(b.offeredPrice ?? 0)}`,
+          b.expectedPrice != null ? `بدل ${moneyD(b.expectedPrice)}` : null,
           'approve',
         );
         break;
