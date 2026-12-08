@@ -42,7 +42,11 @@ export function SuggestSheet({ bookingId, onDismiss }: { bookingId: string; onDi
   if (!b) return null;
 
   const currentFee = b.offeredPrice ?? b.expectedPrice;
-  const other = b.driverId === 'D-1042' ? 'صاحب المشروع' : 'السائق';
+  // G-08: الطرف الذي يفتح الورقة هو الذي يقترح — دور الجلسة يحدده
+  // (الورقة نفسها تُفتح من قائمة ⋯ عند المالك وعند السائق). العيب كان
+  // by ثابتة 'owner' فيُسجّل اقتراح السائق باسم صاحب المشروع.
+  const by = state.role === 'driver' ? 'driver' : 'owner';
+  const other = by === 'owner' ? 'السائق' : 'صاحب المشروع';
 
   const priceNum = Math.round(Number.parseFloat(price) * 1000);
   const priceChanged = wantPrice && Number.isFinite(priceNum) && priceNum > 0 && priceNum !== currentFee;
@@ -117,7 +121,7 @@ export function SuggestSheet({ bookingId, onDismiss }: { bookingId: string; onDi
             dispatch({
               type: 'booking/suggest',
               bookingId: b.id,
-              by: 'owner',
+              by,
               suggestion: {
                 ...(priceChanged ? { price: priceNum } : {}),
                 ...(timeChanged ? { deliveryDate, ...(arrival ? { arrival } : {}) } : {}),
@@ -177,7 +181,9 @@ export function SuggestionSection({ b, viewer }: { b: Booking; viewer: 'owner' |
       <p className="sim-suggestion__sentence">
         {mustRespond
           ? `اقترح ${sug.by === 'owner' ? 'صاحب المشروع' : 'السائق'} تغيير ${sug.price !== undefined ? 'السعر' : 'الموعد'}.`
-          : `اقترحت ${moneyD(sug.price ?? 0)} بدل ${moneyD(b.offeredPrice ?? b.expectedPrice ?? 0)}.`}
+          : sug.price !== undefined
+            ? `اقترحت ${moneyD(sug.price)} بدل ${moneyD(b.offeredPrice ?? b.expectedPrice ?? 0)}.`
+            : 'اقترحت موعدًا جديدًا.'}
       </p>
       <KeyValueList
         items={[
