@@ -651,7 +651,36 @@ def main():
                 s = a.wait_sheet()
                 a.record("التوصيل", "نموذج الحجز (O-05)", f"ورقة «{s['label'] if s else '—'}» بأقسامها",
                          s and s["label"] == "طلب توصيل" and a.has("نوع الطلب"))
-                a.close_by_scrim("إغلاق نموذج الحجز")
+                # الخروج من النموذج بتأكيده: لمسة الستار الواحدة تفتح ورقة
+                # «هل تريد الخروج؟» (المسودة تُحفظ عمدًا — 3.3)، فزرّ «اخرج»
+                # وحده يغلق. (close_by_scrim تلمس مرتين فتُغلق ورقة التأكيد
+                # نفسها قبل أن تُجاب — لذا لمسة واحدة ثم الجواب.)
+                time.sleep(0.45)
+                pt = page.evaluate(
+                    """(() => {
+                      const sheets = document.querySelectorAll('.mds-sheet');
+                      const top = sheets[sheets.length - 1];
+                      const scrim = top && top.querySelector('.mds-sheet-scrim');
+                      if (scrim) { const r = scrim.getBoundingClientRect();
+                        return Math.max(12, Math.round(r.top) + 30); }
+                      const p = document.querySelector('.mds-sheet-panel');
+                      return Math.max(12, Math.round(p ? p.getBoundingClientRect().top : 300) - 40);
+                    })()"""
+                )
+                page.touchscreen.tap(195, pt)
+                time.sleep(0.6)
+                # التأكيد ورقة ثانية فوق النموذج — يُفحص وجودها لا أول
+                # ورقة (wait_sheet يقرأ الأولى في النظام لا العليا).
+                has_confirm = page.evaluate(
+                    "(() => [...document.querySelectorAll('.mds-sheet')].some((s) => s.getAttribute('aria-label') === 'هل تريد الخروج؟'))()"
+                )
+                if has_confirm:
+                    a.tap('.mds-sheet button:has-text("اخرج")', "«اخرج» — حفظ المسودة وإغلاق النموذج")
+                    time.sleep(0.6)
+                    a.record("التوصيل", "خروج النموذج بتأكيده", f"النموذج أُغلق ({a.wait_no_sheet()}) والمسودة محفوظة",
+                             a.wait_no_sheet())
+                elif not a.sheet()["open"]:
+                    a.record("التوصيل", "خروج النموذج بتأكيده", "أُغلق مباشرة بلا تأكيد", True)
             a.tap('.mds-context-bar button[aria-label*="رجوع"]', "رجوع إلى الدليل")
             time.sleep(0.5)
             # O-09: المبدّل «حجوزاتي» — البطل وصفوف القرار والأجندة.
