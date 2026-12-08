@@ -39,6 +39,8 @@ export type Screen =
   | 'driverBooking' // تفاصيل الحجز للسائق (D-06/D-09)
   | 'driverFile' // ملف السائق (O-04 — المالك)
   | 'bookingDetail' // تفاصيل الحجز (O-10 — المالك)
+  | 'balances' // مبالغ لدى السائقين (O-15 — المالك)
+  | 'deliveryAdmin' // التوصيل: المهام والبحث (A-01 — الإدارة)
   | 'market' // السوق
   | 'myListings' // عروضي (المورد)
   | 'review' // المراجعة (المراجع)

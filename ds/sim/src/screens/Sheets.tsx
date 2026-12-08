@@ -1679,6 +1679,7 @@ function IssueSheet({ deliveryId, onDismiss }: { deliveryId: string; onDismiss: 
 import { BookingFormSheet, SameDriverSheet } from './owner/BookingFormSheet';
 import { GuestLoginSheet } from './market/GuestDelivery';
 import { ReturnFeeSheet, SuggestSheet } from './owner/SuggestSheet';
+import { ReceivedMultiSheet } from './owner/BalancesScreen';
 import {
   DriverAcceptAllSheet,
   DriverAcceptSheet,
@@ -1830,14 +1831,12 @@ export function SharedSheets() {
   if (sheet === 'bookingForm') return <BookingFormSheet onDismiss={close} />;
   if (sheet === 'deliveryRoadRequest') return <RoadRequestSheet onDismiss={close} />;
   if (sheet === 'deliveryBalances') {
-    // O-15 تُبنى في خطوة لاحقة — علامة صادقة لا وجهة مبتدعة.
-    return (
-      <Sheet label="مبالغ لدى السائقين" onDismiss={close}>
-        <div className="sim-sheet__body">
-          <LaterMark name="O-15 مبالغ لدى السائقين" note="تُبنى في خطوة لاحقة من المجموعة 4" />
-        </div>
-      </Sheet>
-    );
+    // O-15 صفحة كاملة — الزر يحوّل إليها (لا ورقة بعد الآن).
+    close();
+    return null;
+  }
+  if (sheet.startsWith('receivedMulti:')) {
+    return <ReceivedMultiSheet driverId={sheet.slice('receivedMulti:'.length)} onDismiss={close} />;
   }
   if (sheet.startsWith('suggest:')) {
     return <SuggestSheet bookingId={sheet.slice('suggest:'.length)} onDismiss={close} />;

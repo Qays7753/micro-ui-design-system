@@ -15,6 +15,7 @@ import { ReviewScreen, ReportsScreen, DriversScreen } from './reviewer/ReviewerS
 import { DeliveryScreen } from './owner/DeliveryScreen';
 import { DriverFileScreen } from './owner/DriverFileScreen';
 import { BookingDetailScreen } from './owner/BookingDetailScreen';
+import { BalancesScreen } from './owner/BalancesScreen';
 import { FinanceScreen } from './owner/FinanceScreen';
 import { MovementsScreen } from './owner/MovementsScreen';
 import { OrdersScreen } from './owner/OrdersScreen';
@@ -68,6 +69,9 @@ export function ScreenRouter() {
     // المجموعة 4: تفاصيل الحجز (O-10).
     case 'bookingDetail':
       return <BookingDetailScreen />;
+    // المجموعة 4: مبالغ لدى السائقين (O-15).
+    case 'balances':
+      return <BalancesScreen />;
     case 'settingsProject':
       return <ProjectSettingsScreen />;
     case 'settingsApp':

@@ -23,6 +23,8 @@ export const SCREEN_NAMES = {
   driverBooking: 'تفاصيل الحجز',
   driverFile: 'ملف السائق',
   bookingDetail: 'تفاصيل الحجز',
+  balances: 'مبالغ لدى السائقين',
+  deliveryAdmin: 'التوصيل — المهام والبحث',
   market: 'السوق',
   myListings: 'عروضي',
   review: 'المراجعة',

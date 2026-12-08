@@ -402,7 +402,7 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
         ]}
         onPress={(v) => {
           if (v === 'book') dispatch({ type: 'delivery/segment', segment: 'drivers' });
-          else dispatch({ type: 'ui/openSheet', id: 'deliveryBalances' });
+          else dispatch({ type: 'ui/navigate', screen: 'balances', kind: 'forward' });
         }}
       />
 
