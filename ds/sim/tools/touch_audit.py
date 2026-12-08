@@ -623,14 +623,52 @@ def main():
             a.record("الطلبات", "صف طلب من الأجندة", f"ورقة الكائن «{s['label'] if s else '—'}»", s and "طلب" in (s["label"] or ""))
             a.close_by_scrim("إغلاق ورقة الطلب")
 
-            # التوصيل.
+            # التوصيل (المجموعة 4 — O-01/O-09 على مواصفة 3.3).
             a.tap('.mds-tab-bar button:has-text("التوصيل")', "تبويب التوصيل")
-            # MAIN-SCREENS 3.4 (O-09): الزوج في «التوصيل» — الأساسي
-            # «احجز توصيلاً» وحده حتى O-15 (كان زر «اطلب توصيلاً» في الترويسة).
-            a.tap('.mds-quick-actions-pair-primary', "الأساسي «احجز توصيلاً» في الزوج")
-            s = a.wait_sheet()
-            a.record("التوصيل", "«احجز توصيلاً»", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "اطلب توصيلاً")
-            a.close_by_scrim("إغلاق طلب التوصيل")
+            time.sleep(0.5)
+            # O-01: شاشة تصفح — المبدّل والفلاتر وسطر النتيجة وشبكة السائقين
+            # (عمر وسائد — مهند قيد المراجعة لا يظهر، قرار 14).
+            cards = a.count('.sim-delivery-grid .mds-driver-card')
+            a.record("التوصيل", "دليل السائقين (O-01)",
+                     f"الشاشة {a.body()} · {cards} بطاقة · الفلاتر {a.count('.mds-filter-chips button')}",
+                     a.body() == "delivery" and cards == 2 and a.has("المفضلون"))
+            # بطاقة السائق تفتح ملفه (O-04).
+            a.tap('.sim-delivery-grid .mds-driver-card >> nth=0', "بطاقة سائق → O-04")
+            time.sleep(0.6)
+            a.record("التوصيل", "ملف السائق (O-04)",
+                     f"الشاشة {a.body()} · خطوطه وأسعارته",
+                     a.body() == "driverFile" and a.has("خطوطه الثابتة") and a.has("أسعاره"))
+            # «احجز توصيلاً» يفتح نموذج الحجز (O-05) — قياس موضع الشريط
+            # أولًا: عيب #38 (useVisualViewport) قد يثبّت الشريط خارج
+            # الشاشة لحظة تركيبه في انتقال الشاشة؛ يسجّل معطوبًا بالدليل.
+            bar_y = page.evaluate("(() => document.querySelector('.mds-action-bar')?.getBoundingClientRect().y ?? null)()")
+            if bar_y is not None and bar_y < 0:
+                a.record("التوصيل", "«احجز توصيلاً» (O-05)",
+                         f"شريط O-04 مثبّت خارج الشاشة (y={round(bar_y)}) — DIAGNOSIS #38",
+                         False)
+            else:
+                a.tap('.mds-action-bar button', "«احجز توصيلاً» (O-05)")
+                s = a.wait_sheet()
+                a.record("التوصيل", "نموذج الحجز (O-05)", f"ورقة «{s['label'] if s else '—'}» بأقسامها",
+                         s and s["label"] == "طلب توصيل" and a.has("نوع الطلب"))
+                a.close_by_scrim("إغلاق نموذج الحجز")
+            a.tap('.mds-context-bar button[aria-label*="رجوع"]', "رجوع إلى الدليل")
+            time.sleep(0.5)
+            # O-09: المبدّل «حجوزاتي» — البطل وصفوف القرار والأجندة.
+            a.tap('.mds-segmented button:has-text("حجوزاتي")', "المبدّل «حجوزاتي» (O-09)")
+            time.sleep(0.6)
+            needs = a.count('.sim-needs-row')
+            a.record("التوصيل", "حجوزاتي (O-09)",
+                     f"الشاشة {a.body()} · بطل بانتظار قرارك و{needs} صف قرار وقادمة ومنتهية",
+                     a.body() == "delivery" and needs >= 1 and a.has("القادمة") and a.has("المنتهية"))
+            # صف قرار يفتح تفاصيل الحجز (O-10).
+            a.tap('.sim-needs-row .mds-object-row >> nth=0', "صف قرار → O-10")
+            time.sleep(0.6)
+            a.record("التوصيل", "تفاصيل الحجز (O-10)",
+                     f"الشاشة {a.body()} · بطاقة الخطوة التالية والسائق",
+                     a.body() == "bookingDetail" and a.count(".mds-next-action-card") == 1)
+            a.tap('.mds-context-bar button[aria-label*="رجوع"]', "رجوع من تفاصيل الحجز")
+            time.sleep(0.4)
 
             # السوق.
             a.tap('.mds-tab-bar button:has-text("السوق")', "تبويب السوق")
@@ -706,12 +744,29 @@ def main():
             s = a.wait_sheet()
             a.record("التوصيل", "زر Ask", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "Ask Micro")
             a.close_by_scrim("إغلاق")
-            a.tap('.mds-segmented button:has-text("مهامي")', "جزء «مهامي»")
-            # الوحدة 1 — بطاقة DriverJobCard الحقيقية: عنوانها «إلى <المنطقة>»
-            # (بلا معرّف على البطاقة — السجل والإشعارات يحملان المعرف).
-            a.record("التوصيل", "جزء «مهامي»", f"الشاشة {a.body()} ببطاقة ت3 الحقيقية", a.body() == "myJobs" and a.has("إلى الزرقاء، حي معصوم") and a.has("اسحب: تمّ التسليم"))
-            a.tap('.mds-segmented button:has-text("الطلبات")', "جزء «الطلبات»")
-            a.record("التوصيل", "جزء «الطلبات»", f"الشاشة {a.body()} ببطاقتي ت4 وت1", a.body() == "driverOrders" and a.has("إلى إربد، شارع الجامعة") and a.has("إلى مرج الحمام"))
+            # المجموعة 4 (9.0): التبويبات الأربعة — الطلبات (D-05) وعملي
+            # (D-08) وسجلّي (D-11) وملفي (D-13).
+            a.tap('.mds-tab-bar button:has-text("عملي")', "تبويب «عملي» (D-08)")
+            time.sleep(0.5)
+            work_rows = a.count('.mds-order-row')
+            a.record("التوصيل", "تبويب «عملي» (D-08)",
+                     f"الشاشة {a.body()} · بطل عمل اليوم و{work_rows} صف عمل",
+                     a.body() == "myJobs" and a.has("عمل اليوم") and work_rows >= 1)
+            a.tap('.mds-tab-bar button:has-text("سجلّي")', "تبويب «سجلّي» (D-11)")
+            time.sleep(0.5)
+            a.record("التوصيل", "تبويب «سجلّي» (D-11)",
+                     f"الشاشة {a.body()} · التقييم والأجزاء الثلاثة",
+                     a.body() == "driverLog" and a.has("تقييمك") and a.has("مبالغ لديك"))
+            a.tap('.mds-tab-bar button:has-text("ملفي")', "تبويب «ملفي» (D-13)")
+            time.sleep(0.5)
+            a.record("التوصيل", "تبويب «ملفي» (D-13)",
+                     f"الشاشة {a.body()} · الحالة والاستقبال",
+                     a.body() == "driverMine" and a.has("تستقبل الطلبات") and a.has("خطوطي الثابتة"))
+            a.tap('.mds-tab-bar button:has-text("الطلبات")', "تبويب «الطلبات» (D-05)")
+            time.sleep(0.5)
+            a.record("التوصيل", "تبويب «الطلبات» (D-05)",
+                     f"الشاشة {a.body()} · بطل الطلبات الجديدة وبانتظار موافقتهم",
+                     a.body() == "driverOrders" and a.has("طلبات جديدة") and a.has("بانتظار موافقتهم على السعر"))
             a.shot("driver-orders")
 
         # ═══ المورد ═══════════════════════════════════════════════════════

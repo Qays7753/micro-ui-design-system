@@ -221,7 +221,12 @@ def walk(w: Walker):
     w.tap('[aria-label="اعرض كقائمة"]')
     w.shot("owner-orders")
     w.tap('.mds-tab-bar button:has-text("التوصيل")')
+    # المجموعة 4: O-01 يفتح على «السائقون» (الدليل) ثم O-09 «حجوزاتي».
+    time.sleep(0.5)
     w.shot("owner-delivery")
+    w.tap('.mds-segmented button:has-text("حجوزاتي")')
+    time.sleep(0.5)
+    w.shot("owner-delivery-bookings")
     w.tap('.mds-tab-bar button:has-text("السوق")')
     w.shot("owner-market", bottom=True)
     # Sheets: the movement form and the project switcher.
@@ -250,8 +255,16 @@ def walk(w: Walker):
     page.wait_for_selector('[data-sim-screen-body="driverOrders"]', timeout=8000)
     time.sleep(0.4)
     w.shot("driver-orders", bottom=True)
-    w.tap('.mds-segmented button:has-text("مهامي")')
+    # المجموعة 4 (9.0): التبويبات الأربعة.
+    w.tap('.mds-tab-bar button:has-text("عملي")')
+    time.sleep(0.5)
     w.shot("driver-myjobs", bottom=True)
+    w.tap('.mds-tab-bar button:has-text("سجلّي")')
+    time.sleep(0.5)
+    w.shot("driver-log", bottom=True)
+    w.tap('.mds-tab-bar button:has-text("ملفي")')
+    time.sleep(0.5)
+    w.shot("driver-mine", bottom=True)
 
     # ── المورد ──
     page.reload(wait_until="networkidle")
@@ -361,7 +374,7 @@ def main():
     # Montages: 100% and 200%.
     cells = ["00-role", "owner-today", "owner-finance", "owner-movements", "owner-orders",
              "owner-calendar", "owner-delivery", "owner-market", "owner-sheet-movement",
-             "owner-sheet-project", "driver-orders", "driver-myjobs", "supplier-listings",
+             "owner-sheet-project", "owner-delivery-bookings", "driver-orders", "driver-myjobs", "driver-log", "driver-mine", "supplier-listings",
              "supplier-sheet-newlisting", "supplier-market", "reviewer-review",
              "reviewer-reports", "reviewer-drivers", "reviewer-sheet-empty-bell",
              "guest-market", "guest-buyer"]
