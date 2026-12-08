@@ -1678,6 +1678,18 @@ function IssueSheet({ deliveryId, onDismiss }: { deliveryId: string; onDismiss: 
 // وورقة «مبالغ لدى السائقين» المؤقتة حتى تُبنى O-15 في خطوة لاحقة.
 import { BookingFormSheet, SameDriverSheet } from './owner/BookingFormSheet';
 import {
+  DriverAcceptAllSheet,
+  DriverAcceptSheet,
+  DriverCancelSheet,
+  DriverDeclineSheet,
+  DriverDeliverSheet,
+  DriverFailSheet,
+  DriverHandedMoneySheet,
+  DriverObjectionSheet,
+  DriverPickupSheet,
+  DriverReturnSheet,
+} from './driver/DriverSheets';
+import {
   ArrivedSheet,
   CancelBookingSheet,
   FilterSheet,
@@ -1851,6 +1863,81 @@ export function SharedSheets() {
   }
   if (sheet.startsWith('sameDriver:')) {
     return <SameDriverSheet bookingId={sheet.slice('sameDriver:'.length)} onDismiss={close} />;
+  }
+  // ── المجموعة 4: أوراق السائق (D-06ب/D-07/D-10/إلغاء 11.3) ──
+  if (sheet.startsWith('accept:')) {
+    return <DriverAcceptSheet bookingId={sheet.slice('accept:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('decline:')) {
+    return <DriverDeclineSheet bookingId={sheet.slice('decline:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('acceptAll:')) {
+    const rest = sheet.slice('acceptAll:'.length);
+    const [day, project] = rest.split(':');
+    return <DriverAcceptAllSheet day={day!} project={project!} onDismiss={close} />;
+  }
+  if (sheet.startsWith('pickup:')) {
+    return <DriverPickupSheet bookingId={sheet.slice('pickup:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('deliver:')) {
+    return <DriverDeliverSheet bookingId={sheet.slice('deliver:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('fail:')) {
+    return <DriverFailSheet bookingId={sheet.slice('fail:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('returnGoods:')) {
+    return <DriverReturnSheet bookingId={sheet.slice('returnGoods:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('handedMoney:')) {
+    return <DriverHandedMoneySheet bookingId={sheet.slice('handedMoney:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('objection:')) {
+    return <DriverObjectionSheet bookingId={sheet.slice('objection:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('cancelDriver:')) {
+    return <DriverCancelSheet bookingId={sheet.slice('cancelDriver:'.length)} onDismiss={close} />;
+  }
+  // D-13: شارك ملفي (13.3) — مشاركة الهاتف إن وُجدت وإلا نسخ الرابط.
+  if (sheet === 'driverShare') {
+    void (async () => {
+      const text = 'هاد ملفي كسائق على Micro. بتقدر تشوف أسعاري وخطوطي وتحجز معي من هون: /d/1042';
+      try {
+        if (navigator.share) await navigator.share({ text });
+        else await navigator.clipboard.writeText(text);
+      } catch {
+        // المشاركة اختيارية — الإلغاء ليس خطأ.
+      }
+    })();
+    return null;
+  }
+  // D-13: أضف خطًا (D-15) والأسعار (D-14) وجرّب الإشعار (G-05) —
+  // لاحقًا في المجموعة 4 — علامة صادقة.
+  if (sheet === 'driverRoute') {
+    return (
+      <Sheet label="خط جديد" onDismiss={close}>
+        <div className="sim-sheet__body">
+          <LaterMark name="D-15 خط ثابت" note="يُركَّب لاحقًا في شاشات السائق" />
+        </div>
+      </Sheet>
+    );
+  }
+  if (sheet === 'driverPrices') {
+    return (
+      <Sheet label="أسعاري" onDismiss={close}>
+        <div className="sim-sheet__body">
+          <LaterMark name="D-14 أسعاري" note="يُركَّب لاحقًا في شاشات السائق" />
+        </div>
+      </Sheet>
+    );
+  }
+  if (sheet === 'driverNotifyTest') {
+    return (
+      <Sheet label="جرّب الإشعار" onDismiss={close}>
+        <div className="sim-sheet__body">
+          <LaterMark name="G-05 فعّل الإشعارات وجرّبها" note="يُركَّب لاحقًا في شاشات السائق" />
+        </div>
+      </Sheet>
+    );
   }
   return null;
 }
