@@ -22,8 +22,6 @@ import {
   AskThinking,
   AskUserMessage,
   AmountKeypad,
-  AmountsHiddenIcon,
-  AmountsShownIcon,
   Button,
   ContactBar,
   DateQuickChips,
@@ -61,7 +59,6 @@ import {
   ReviewCard,
   StatusBadge,
   SaveState,
-  SelectedIcon,
   SegmentedControl,
   Sheet,
   SupplierHeader,
@@ -81,6 +78,7 @@ import { EXPENSE_CATEGORIES, QUICK_ACTIONS, SCREEN_NAMES } from '../texts';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../state/types';
 import { LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList, whenLine } from './parts';
+import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
 import { useExpandInPlace } from '../motion/expandInPlace';
 import { MicroSymbol } from '../motion/MicroSymbol';
@@ -418,54 +416,6 @@ export function NotificationsSheet({ onDismiss }: { onDismiss: () => void }) {
         }
       }}
     />
-  );
-}
-
-/** The REAL project switcher sheet (BRIEF 9.1): rows + إخفاء المبالغ row.
- *  جولة الإعدادات (2026-12-06): الصفوف الثلاثة في الأسفل تفتح صفحات
- *  الإعدادات الكاملة مؤقتًا من هنا — مدخل اللوحة الجانبية نفسها (أ16
- *  من الوكيل الأول) لا يُقلَّد (قرار المالك). */
-export function ProjectSheet({ onDismiss }: { onDismiss: () => void }) {
-  const state = useSim();
-  const dispatch = useSimDispatch();
-  // P-11 بعد التحرير: الاسم المحرَّر في هذه الجلسة يظهر في صفوف التبديل.
-  const nameOf = (p: { id: string; name: string }) =>
-    state.ui.settingsEdits.nameOverrides[p.id] ?? p.name;
-  const go = (screen: 'settingsProject' | 'settingsApp' | 'settingsAccount') => {
-    dispatch({ type: 'ui/openSheet', id: null });
-    dispatch({ type: 'ui/navigate', screen, kind: 'forward' });
-  };
-  return (
-    <Sheet label="تبديل المشروع" onDismiss={onDismiss}>
-      <SheetBody>
-        <Surface>
-          {PROJECTS.map((p) => (
-            <ObjectRow
-              key={p.id}
-              label={nameOf(p)}
-              caption={p.role}
-              leading={<EntityMark value={nameOf(p)} />}
-              trailing={state.project === p.id ? <SelectedIcon size={20} /> : undefined}
-              onPress={() => {
-                dispatch({ type: 'project/switch', project: p.id });
-                dispatch({ type: 'ui/openSheet', id: null });
-              }}
-            />
-          ))}
-          <ObjectRow
-            label="إخفاء المبالغ"
-            leading={state.amountsHidden ? <AmountsHiddenIcon size={24} /> : <AmountsShownIcon size={24} />}
-            trailing={state.amountsHidden ? <SelectedIcon size={20} /> : undefined}
-            onPress={() => dispatch({ type: 'amountsHidden/set', hidden: !state.amountsHidden })}
-          />
-        </Surface>
-        <Surface>
-          <ObjectRow label="إعدادات المشروع" caption="الاسم والشعار (P-11)" onPress={() => go('settingsProject')} />
-          <ObjectRow label="إعدادات التطبيق" caption="الإشعارات والخصوصية والتثبيت" onPress={() => go('settingsApp')} />
-          <ObjectRow label="إعدادات الحساب" caption="الصورة والاسم وحذف الحساب" onPress={() => go('settingsAccount')} />
-        </Surface>
-      </SheetBody>
-    </Sheet>
   );
 }
 
@@ -1739,7 +1689,36 @@ export function SharedSheets() {
   if (!sheet) return null;
   if (sheet === 'ask') return <AskSheet onDismiss={close} />;
   if (sheet === 'notifications') return <NotificationsSheet onDismiss={close} />;
-  if (sheet === 'project-switcher') return <ProjectSheet onDismiss={close} />;
+  // المجموعة 3 (§5.4): ورقات اللوحة — صورة الحساب، ووجهات العلامات
+  // الصادقة (D-01 تقديم كسائق، D-16 معلومات السائق، صفحة المساعدة).
+  if (sheet === 'panelPhoto') return <PanelPhotoSheet onDismiss={close} />;
+  if (sheet === 'driverApply') {
+    return (
+      <PanelLaterSheet
+        name="تقديم كسائق"
+        note="تقديم السائق D-01 يُركَّب لاحقًا في شاشات التوصيل"
+        onDismiss={close}
+      />
+    );
+  }
+  if (sheet === 'driverInfo') {
+    return (
+      <PanelLaterSheet
+        name="عدّل معلوماتي"
+        note="تحرير معلومات السائق D-16 يُركَّب لاحقًا في شاشات التوصيل"
+        onDismiss={close}
+      />
+    );
+  }
+  if (sheet === 'help') {
+    return (
+      <PanelLaterSheet
+        name="المساعدة"
+        note="صفحة المساعدة ليست في المحاكاة"
+        onDismiss={close}
+      />
+    );
+  }
   if (sheet === 'source') return <SourceSheet onDismiss={close} />;
   if (sheet === 'needsYouAll') return <NeedsYouAllSheet onDismiss={close} />;
   if (sheet === 'newOperation') return <NewOperationSheet onDismiss={close} />;

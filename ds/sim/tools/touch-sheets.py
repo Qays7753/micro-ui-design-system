@@ -124,8 +124,24 @@ def main():
         tap('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")', "دور المالك")
         page.wait_for_selector(".mds-context-bar", timeout=5000)
 
+        # المجموعة 3: مربع الحساب يفتح لوحة الحساب — عقد نفس بوابات
+        # الأوراق: تفتح وتبقى بعد ثانية وتُغلق بستارها. (ورقة صورة الحساب
+        # من علامة الرأس يسدها DIAGNOSIS #37 — العلامة تحت الشريط العلوي
+        # بجذر اللوحة fixed بلا z-index — فتُسجَّل هناك ولا تُختبر من هنا.)
+        tap(".mds-context-bar .mds-project-switcher", "مربع الحساب (فتح اللوحة)")
+        page.wait_for_selector(".mds-side-panel", timeout=5000)
+        time.sleep(1.0)
+        panel_stays = page.locator(".mds-side-panel").count() == 1
+        results.append(check(page, panel_stays,
+                             "لوحة الحساب: تفتح وتبقى بعد 1s",
+                             f"panels={page.locator('.mds-side-panel').count()}"))
+        # الإغلاق بستارها: شريط الفجوة عند منتصف الارتفاع (تحت الشريط العلوي).
+        page.touchscreen.tap(28, 420)
+        time.sleep(0.6)
+        results.append(check(page, page.locator(".mds-side-panel").count() == 0,
+                             "لوحة الحساب: تُغلق بلمسة الخلفية"))
+
         openers = [
-            (".mds-context-bar .mds-project-switcher", "مبدّل المشروع"),
             ('.mds-context-bar [aria-label*="الإشعارات"]', "الجرس"),
             ('.mds-context-bar [aria-label*="اسأل"]', "زر Ask"),
         ]
@@ -144,6 +160,7 @@ def main():
             page.touchscreen.tap(pt["x"], pt["y"])
             results.append(check(page, wait_closed(), f"{label}: يُغلق بلمسة الخلفية"))
             time.sleep(0.4)
+
 
         if errors:
             print("\nPAGE ERRORS:", errors)

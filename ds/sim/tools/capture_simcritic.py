@@ -132,14 +132,17 @@ def main():
             page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
             page.wait_for_selector("[data-sim-screen]", timeout=8000)
             time.sleep(0.5)
+            # المجموعة 3: مربع الحساب يفتح اللوحة — وستارها هو المختبر.
             page.locator(".mds-project-switcher").first.tap()
             time.sleep(0.8)
             page.screenshot(path=os.path.join(tempfile.gettempdir(), "scritic-scrim.png"))
             grab("library-note-sheet-scrim-click-dismiss.png", os.path.join(tempfile.gettempdir(), "scritic-scrim.png"))
+            # الستار يمتد بجانب اللوحة (من بداية السطر) — لمسة على الستار
+            # في طرفه الأيسر تغلقها (اللمس الحقيقي على منطقة الستار).
             y = page.evaluate(
-                "(() => { const p = document.querySelector('.mds-sheet-panel'); return Math.max(12, Math.round(p.getBoundingClientRect().top) - 40); })()")
-            page.touchscreen.tap(195, y)
-            time.sleep(0.4)
+                "(() => { const p = document.querySelector('.mds-side-panel'); const h = p ? p.getBoundingClientRect().height : 600; return Math.round(h / 2); })()")
+            page.touchscreen.tap(20, y)
+            time.sleep(0.6)
 
             # (2) ملاحظة المكتبة: قيمة البلاطة عند 200% (الملف يضبط الخط من التخزين)
             page.evaluate(

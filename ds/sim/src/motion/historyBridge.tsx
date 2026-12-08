@@ -31,6 +31,8 @@ export function HistoryBridge() {
   // متوازنة مهما تزامن الفتح مع الإغلاق.
   const pendingPushRef = useRef<string | null>(null);
   const prevSheetRef = useRef<string | null>(state.ui.sheet);
+  // المجموعة 3 (§5): لوحة الحساب مدخلها الخاص — مثل الأوراق تمامًا.
+  const prevPanelRef = useRef(false);
   const prevListingRef = useRef<string | null>(state.ui.openListing);
   const prevFwdRef = useRef<string | null>(state.ui.prevScreen);
   // بند 1 — طريقة عرض الطلبات تدخل التاريخ أيضًا (ت6): التقويم مدخل،
@@ -49,7 +51,8 @@ export function HistoryBridge() {
         // سريع خلف إغلاق) يُدفع الآن لا قبله، فلا مدخل فوق عبور مؤجل.
         const queued = pendingPushRef.current;
         pendingPushRef.current = null;
-        if (queued !== null) window.history.pushState({ simSheet: queued }, '');
+        if (queued === '__panel__') window.history.pushState({ simPanel: 1 }, '');
+        else if (queued !== null) window.history.pushState({ simSheet: queued }, '');
         return;
       }
       const s = stateRef.current;
@@ -61,6 +64,11 @@ export function HistoryBridge() {
       if (s.ui.openListing !== null) {
         closedByPopRef.current = true;
         dispatch({ type: 'ui/openListing', id: null });
+        return;
+      }
+      if (s.ui.accountPanel) {
+        closedByPopRef.current = true;
+        dispatch({ type: 'ui/accountPanel', open: false });
         return;
       }
       if (s.ui.prevScreen !== null) {
@@ -105,6 +113,29 @@ export function HistoryBridge() {
     ignorePopRef.current += 1;
     window.history.back();
   }, [state.ui.sheet]);
+
+  // لوحة الحساب (المجموعة 3، §5): الفتح يدفع، والإغلاق يعود — نفس توازن
+  // الأوراق (الفتح المتزامن مع رجوع في الطريق يؤجَّل كذلك — درس ح39).
+  useEffect(() => {
+    const panel = state.ui.accountPanel;
+    const prev = prevPanelRef.current;
+    prevPanelRef.current = panel;
+    if (prev === panel) return;
+    if (panel) {
+      if (ignorePopRef.current > 0) {
+        pendingPushRef.current = '__panel__';
+      } else {
+        window.history.pushState({ simPanel: 1 }, '');
+      }
+      return;
+    }
+    if (closedByPopRef.current) {
+      closedByPopRef.current = false;
+      return;
+    }
+    ignorePopRef.current += 1;
+    window.history.back();
+  }, [state.ui.accountPanel]);
 
   // قصة عرض السوق: نفس التوازن.
   useEffect(() => {

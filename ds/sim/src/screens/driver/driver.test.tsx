@@ -95,10 +95,16 @@ describe('SA7ب — the driver screens (§5.1)', () => {
     expect(screen.getByText('عمر الزعبي')).toBeTruthy();
     expect(screen.getByText('سائق')).toBeTruthy();
     expect(screen.queryByText('ورشة الياسمين للخياطة')).toBeNull();
-    // The project sheet stays closed for the driver (one project, one role).
+    // المجموعة 3 (§5.1/§5.7): مربع الحساب يفتح لوحة الحساب للسائق أيضًا —
+    // بلا قسم «مشاريعي» (واجهة واحدة) وبلا «إعدادات المشروع»، وبها
+    // الإعدادات والخروج والإصدار.
     await press(screen.getByText('عمر الزعبي'));
+    await screen.findByText('سجّل الخروج');
+    expect(screen.queryByText('مشاريعي')).toBeNull();
     expect(screen.queryByText('حلويات بيت الريف')).toBeNull();
-    expect(screen.queryByText('تبديل المشروع')).toBeNull();
+    expect(screen.queryByText('إعدادات المشروع')).toBeNull();
+    expect(screen.getByText('إعدادات التطبيق')).toBeTruthy();
+    expect(screen.getByText('إعدادات الحساب')).toBeTruthy();
   });
 
   test('the segments switch the two screens through the store', async () => {

@@ -29,7 +29,6 @@ import {
   TabBar,
   TabBarTab,
   TableIcon,
-  Toast,
 } from '@micro/ds';
 import {
   NavDeliveryIcon,
@@ -44,7 +43,6 @@ import { dateDisplay, time12 } from '../format';
 import { useSim, useSimDispatch } from '../state/store';
 import type { SimState } from '../state/types';
 import type { Screen } from '../state/types';
-import { useToastExit } from '../motion/toastMotion';
 import { useLiveExpiry } from '../motion/useLiveExpiry';
 import { SIM_OPENED_AT } from '../clock';
 import { QUICK_ACTIONS, TODAY_LINE } from '../texts';
@@ -131,22 +129,6 @@ const PERSON_OF_ROLE: Record<string, { name: string }> = {
   reviewer: { name: 'يزن القضاة' },
 };
 
-/** The locked-identity hint (جولة المستخدم ا-11): the owner's rule — «لا
- * يبقى في المحاكاة زر يفعل لا شيء». The locked switcher's press now answers
- * with an honest Toast instead of a dead silence; the LOCK itself (no
- * caret, one project) is our recorded decision (ملاحظات على قراراتنا) and
- * a built-in locked affordance is a library suggestion (ملاحظات للجولة
- * النهائية). */
-const LOCKED_HINT = 'هذا الدور يخدم مشروعًا واحدًا — التبديل من شاشة الأدوار';
-
-/** ح27 — تلميح المحتوى المقفول: يبقى حتى لمسته، والخروج بحركته (exit 120)
- *  عبر طور الإغلاق ثم الإزالة — بلا مؤقت بقاء (ms=Infinity يلغي المؤقت). */
-function LockedHintToast() {
-  const t = useToastExit(Number.POSITIVE_INFINITY);
-  if (!t.visible) return null;
-  return <Toast label={LOCKED_HINT} onDismiss={t.dismiss} className={t.closing ? 'sim-toast--closing' : undefined} />;
-}
-
 /** The shared ContextBar (§5.1: المشترك لكل الأدوار) + MAIN-SCREENS-1.1 §1.2
  *  (ج-محاكاة 1): الشاشات الرئيسية بـvariant="main" — مربع الحساب يملأ
  *  البداية، ثم الإشعارات على البلاطة الثانوية، ثم «اسأل» في الزاوية،
@@ -157,16 +139,8 @@ export function ContextBarShell({ backTo, variant = 'sub' }: { backTo?: string; 
   const current = PROJECTS.find((p) => p.id === project) ?? PROJECTS[0]!;
   // جولة الإعدادات: الاسم المحرَّر (P-11) في هذه الجلسة يظهر في المبدّل.
   const currentName = ui.settingsEdits.nameOverrides[current.id] ?? current.name;
-  // The owner owns the switcher's projects; the other roles serve ONE
-  // project with ONE role — the caret hides and the sheet stays closed (9.1).
-  const isOwner = role === 'owner';
-  // The locked switcher answers its press with the honest hint (ا-11).
-  const [lockedHint, setLockedHint] = useState(false);
-  useEffect(() => {
-    if (!lockedHint) return;
-    const t = window.setTimeout(() => setLockedHint(false), 2600);
-    return () => window.clearTimeout(t);
-  }, [lockedHint]);
+  // المجموعة 3 (§5.1): مربع الحساب يفتح لوحة الحساب لكل الأدوار (كان
+  // تلميح القفل ا-11 للدور الواحد — رجعت الإجابة لوحةً حقيقية بأقسامها).
   // §5.2.9: the notifications carry their own role — the bell shows the
   // CURRENT role's unread count (the reviewer has none).
   const unread = notifications.filter((n) => !n.read && n.role === role).length;
@@ -204,11 +178,13 @@ export function ContextBarShell({ backTo, variant = 'sub' }: { backTo?: string; 
               subject={isPersonal ? 'person' : undefined}
               src={isPersonal ? simPhotoDataUrl(2) : undefined}
               unread={otherRoleUnread}
-              onPress={
-                isOwner
-                  ? () => dispatch({ type: 'ui/openSheet', id: 'project-switcher' })
-                  : () => setLockedHint(true)
-              }
+              /* المجموعة 3 (§5.1): مربع الحساب هو المدخل الوحيد للحساب
+                 والإعدادات — لكل الأدوار؛ اللوحة تحمل مشاريع المالك وحده
+                 وتريح سائر الأدوار بأقسامها. target="panel" يظهر السهم
+                 دائمًا ويعلن haspopup=dialog (ب1/ب8). */
+              target="panel"
+              expanded={ui.accountPanel}
+              onPress={() => dispatch({ type: 'ui/accountPanel', open: true })}
             />
           ) : (
             <>
@@ -223,12 +199,9 @@ export function ContextBarShell({ backTo, variant = 'sub' }: { backTo?: string; 
               <ProjectSwitcher
                 label={currentName}
                 caption={ROLE_CAPTIONS[role ?? 'owner'] ?? current.role}
-                locked={!isOwner}
-                onPress={
-                  isOwner
-                    ? () => dispatch({ type: 'ui/openSheet', id: 'project-switcher' })
-                    : () => setLockedHint(true)
-                }
+                target="panel"
+                expanded={ui.accountPanel}
+                onPress={() => dispatch({ type: 'ui/accountPanel', open: true })}
               />
             </>
           )
@@ -273,9 +246,6 @@ export function ContextBarShell({ backTo, variant = 'sub' }: { backTo?: string; 
         }
         caption={scrolled}
       />
-      {/* ح27 — تلميح المقفول: بلا مؤقّت بقاء (يُخفى باللمس)، والخروج
-          بحركته exit 120 عبر طور الإغلاق. */}
-      {lockedHint ? <LockedHintToast /> : null}
     </>
   );
 }

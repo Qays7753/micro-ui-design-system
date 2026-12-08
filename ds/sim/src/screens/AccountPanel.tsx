@@ -1,0 +1,341 @@
+/**
+ * AccountPanel — لوحة الحساب الحقيقية (MAIN-SCREENS-1.1 §5، المجموعة 3):
+ * `SidePanel` من بداية السطر (اليمين في RTL) يفتح من مربع الحساب وحده
+ * (5.1: لا مدخل آخر للحساب ولا للإعدادات في التطبيق)، والتركيب كله عند
+ * التطبيق كما في صفحة المختبر — اللوحة قِشرة والمحتوى تركيب المكوّنات
+ * الموجودة:
+ *
+ * - **الرأس (5.4):** صف أول: العلامة 64 (EntityMark lg بصورتك — صورة
+ *   الشخص للأدوار الشخصية، أو حرف الاسم) والضغط عليها يفتح ورقة الصورة
+ *   («صوّر الآن»/«اختر من الهاتف»/«احذف الصورة» — للسائق والمراجع
+ *   «عدّل معلوماتي» D-16 الذي لم يُبنَ في المحاكاة، فعلامة صادقة)، وشارة
+ *   الكاميرا في زاويتها السفلى عند النهاية، وفي نهاية الصف `IconButton`
+ *   «أغلق». ثم اسمك `title-card`، ثم الواجهة الحالية `body`، ثم الدور
+ *   `caption`.
+ * - **أ. مشاريعي (5.5):** مع أكثر من واجهة (المالك مشروعان) — `ObjectRow`
+ *   لكل مشروع بعلامته و«إعدادات المشروع» للمالك والمورد وحدهما (5.7)،
+ *   و«قدّم كسائق» بلون الحبر (D-01 علامة صادقة — لم يُبنَ في المحاكاة).
+ *   التبديل يغلق اللوحة (ح06) ثم يتبدل مربع الحساب والبطل والإجراءات معًا
+ *   (project/switch حالة حية).
+ * - **ب. السريعة:** إخفاء المبالغ (`Toggle` يقرأ ويكتب الحالة نفسها التي
+ *   يقرؤها AmountVisibilityToggle — الحالة المحفوظة amountsHidden)،
+ *   والإشعارات («تعمل» — الوجهة G-05 في إعدادات التطبيق).
+ * - **ج. الإعدادات:** المشروع، والتطبيق، والحساب — اللوحة تُغلق (ح06)
+ *   والصفحة تدخل (ح08) معًا.
+ * - **د. الأسفل:** المساعدة (صفحة المساعدة علامة صادقة)، وسجّل الخروج
+ *   (شاشة الأدوار — البيانات تبقى في المحاكاة)، ثم «Micro، الإصدار …».
+ * - **رجوع أندرويد:** مدخل في history عند الفتح وpopstate يغلقه (ت6 —
+ *   جسر التاريخ يضع اللوحة بعد الأوراق: الورقة المفتوحة فوقها تُغلق أولًا).
+ * - الزائر بلا لوحة (5.1) — لا يُركَّب المكوّن في GuestShell أصلًا.
+ */
+import {
+  CameraIcon,
+  CloseIcon,
+  ConfirmSheet,
+  EntityMark,
+  ForwardIcon,
+  HelpIcon,
+  IconButton,
+  NavDeliveryIcon,
+  NotificationsIcon,
+  ObjectRow,
+  Section,
+  SettingsAccountIcon,
+  SettingsAppIcon,
+  SettingsProjectIcon,
+  SelectedIcon,
+  Sheet,
+  SidePanel,
+  SignOutIcon,
+  StatusBadge,
+  Surface,
+  Toggle,
+} from '@micro/ds';
+import { useState, type ReactNode } from 'react';
+import { useSim, useSimDispatch } from '../state/store';
+import { PROJECTS } from '../data';
+import type { ProjectId } from '../data/types';
+import { SIM_VERSION } from '../version';
+import { LaterMark, simPhotoDataUrl } from './parts';
+
+/** أسماء أصحاب الأدوار الشخصية (الرأس للدور الشخصي — 1.2 و5.7). */
+const PERSON_OF_ROLE: Record<string, { name: string }> = {
+  driver: { name: 'عمر الزعبي' },
+  reviewer: { name: 'يزن القضاة' },
+};
+
+/** سطر الدور في الرأس (5.4 بند 5). */
+const ROLE_CAPTIONS: Record<string, string> = {
+  owner: 'مالك',
+  driver: 'سائق',
+  supplier: 'مورد',
+  reviewer: 'مراجعة المنصة',
+};
+
+/** معرّف عنوان اللوحة — labelledBy للقارئ وهبوط التركيز بعد الدخول (ب3). */
+const PANEL_TITLE_ID = 'sim-account-panel-title';
+
+export function AccountPanel() {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const role = state.role ?? 'owner';
+  const isPersonal = role === 'driver' || role === 'reviewer';
+  const isOwner = role === 'owner';
+  // المالك والمورد فقط لهما «إعدادات المشروع» (5.7).
+  const hasProjectSettings = isOwner || role === 'supplier';
+  const current = PROJECTS.find((p) => p.id === state.project) ?? PROJECTS[0]!;
+  const currentName = state.ui.settingsEdits.nameOverrides[current.id] ?? current.name;
+  // الاسم: الشخص للأدوار الشخصية (مع تعديل الجلسة personName)، واسم
+  // الورشة/المخبز لغيرها — المرجع نفسه الذي تعرضه صفحة إعدادات الحساب.
+  const accountName = isPersonal
+    ? (state.ui.settingsEdits.personName ?? PERSON_OF_ROLE[role]?.name ?? currentName)
+    : currentName;
+  // الواجهة الحالية (5.4 بند 4): اسم المشروع، أو الدور الشخصي.
+  const interfaceLine = role === 'driver'
+    ? 'كسائق'
+    : role === 'reviewer'
+      ? 'مراجعة المنصة'
+      : currentName;
+  const roleCaption = ROLE_CAPTIONS[role] ?? current.role;
+  // صورة الشخص للأدوار الشخصية (5.4: صورتك، أو حرف اسمك).
+  const personPhoto = state.ui.settingsEdits.personPhoto ?? simPhotoDataUrl(2);
+
+  const open = state.ui.accountPanel;
+  const close = () => dispatch({ type: 'ui/accountPanel', open: false });
+
+  // 5.5: الانتقال إلى صفحة إعدادات — اللوحة تُغلق (ح06) والصفحة تدخل
+  // (ح08) معًا (نمط go() نفسه من الورقة المؤقتة سابقًا).
+  const go = (screen: 'settingsProject' | 'settingsApp' | 'settingsAccount') => {
+    dispatch({ type: 'ui/accountPanel', open: false });
+    dispatch({ type: 'ui/navigate', screen, kind: 'forward' });
+  };
+
+  const switchProject = (id: ProjectId) => {
+    if (id === state.project) {
+      // الحالي: إغلاق فقط — لا إعادة تبديل بلا أثر.
+      close();
+      return;
+    }
+    // 5.5أ: تُغلق اللوحة (ح06) ثم يتبدل مربع الحساب والبطل والإجراءات معًا.
+    dispatch({ type: 'project/switch', project: id });
+    close();
+  };
+
+  return (
+    <SidePanel
+      open={open}
+      labelledBy={PANEL_TITLE_ID}
+      onDismiss={close}
+      data-sim-account-panel=""
+    >
+      <div className="sim-account-body">
+        {/* 5.4 الرأس */}
+        <div className="sim-account-head">
+          <div className="sim-account-head-row">
+            <button
+              type="button"
+              className="sim-account-mark"
+              aria-label={isPersonal ? 'غيّر الصورة' : 'أضف صورة'}
+              onClick={() => {
+                if (isPersonal) {
+                  // للسائق والمراجع: صورته جزء من ملفه (D-16) — لم يُبنَ
+                  // في المحاكاة، فعلامة صادقة لا وجهة مبتدعة.
+                  dispatch({ type: 'ui/openSheet', id: 'driverInfo' });
+                } else {
+                  dispatch({ type: 'ui/openSheet', id: 'panelPhoto' });
+                }
+              }}
+            >
+              <EntityMark
+                size="lg"
+                value={accountName}
+                src={isPersonal ? personPhoto : undefined}
+              />
+              <span className="sim-account-camera" aria-hidden="true">
+                <CameraIcon />
+              </span>
+            </button>
+            <IconButton label="أغلق" onPress={close}>
+              <CloseIcon />
+            </IconButton>
+          </div>
+          <h2 id={PANEL_TITLE_ID} className="mds-type-title-card sim-account-name" tabIndex={-1}>
+            {accountName}
+          </h2>
+          <div className="mds-type-body sim-account-line">{interfaceLine}</div>
+          <div className="mds-type-caption sim-account-role">{roleCaption}</div>
+        </div>
+
+        {/* 5.5أ مشاريعي — مع أكثر من واجهة (المالك) */}
+        {isOwner ? (
+          <Section label="مشاريعي" data-section-kind="nav">
+            <Surface>
+              {PROJECTS.map((p) => {
+                const name = state.ui.settingsEdits.nameOverrides[p.id] ?? p.name;
+                return (
+                  <ObjectRow
+                    key={p.id}
+                    label={name}
+                    caption={p.role}
+                    leading={<EntityMark value={name} />}
+                    trailing={state.project === p.id ? <SelectedIcon size={16} /> : undefined}
+                    onPress={() => switchProject(p.id)}
+                  />
+                );
+              })}
+              {/* «قدّم كسائق» (لمن ليس سائقًا) بلون الحبر — D-01 لم يُبنَ
+                  في المحاكاة، فعلامة صادقة. */}
+              <ObjectRow
+                label="قدّم كسائق"
+                className="sim-account-driver-apply"
+                leading={<NavDeliveryIcon size={24} />}
+                trailing={<ForwardIcon size={16} />}
+                onPress={() => dispatch({ type: 'ui/openSheet', id: 'driverApply' })}
+              />
+            </Surface>
+          </Section>
+        ) : null}
+
+        {/* 5.5ب السريعة — إخفاء المبالغ: Toggle هو الصف نفسه (كل الصف
+            يُضغط — عقد المكوّن)، يقرأ ويكتب الحالة المحفوظة نفسها التي
+            يقرؤها AmountVisibilityToggle (ر2.4). */}
+        <Surface>
+          <Toggle
+            label="إخفاء المبالغ"
+            caption="لا تظهر الأرقام المالية في التطبيق."
+            selected={state.amountsHidden}
+            onChange={(v) => dispatch({ type: 'amountsHidden/set', hidden: v })}
+          />
+          <ObjectRow
+            label="الإشعارات"
+            leading={<NotificationsIcon size={20} />}
+            trailing={
+              <>
+                <span className="mds-type-caption sim-account-notif">تعمل</span>
+                <ForwardIcon size={16} />
+              </>
+            }
+            /* G-05 (تجربة الإشعار) يسكن صفحة إعدادات التطبيق — الوجهة
+               الصادقة الأقرب في المحاكاة. */
+            onPress={() => go('settingsApp')}
+          />
+        </Surface>
+
+        {/* 5.5ج الإعدادات */}
+        <Surface>
+          {hasProjectSettings ? (
+            <ObjectRow
+              label="إعدادات المشروع"
+              caption={currentName}
+              leading={<SettingsProjectIcon />}
+              onPress={() => go('settingsProject')}
+            />
+          ) : null}
+          <ObjectRow
+            label="إعدادات التطبيق"
+            leading={<SettingsAppIcon />}
+            onPress={() => go('settingsApp')}
+          />
+          <ObjectRow
+            label="إعدادات الحساب"
+            leading={<SettingsAccountIcon />}
+            onPress={() => go('settingsAccount')}
+          />
+        </Surface>
+
+        {/* 5.5د الأسفل */}
+        <Surface>
+          <ObjectRow
+            label="المساعدة"
+            leading={<HelpIcon />}
+            onPress={() => dispatch({ type: 'ui/openSheet', id: 'help' })}
+          />
+          <ObjectRow
+            label="سجّل الخروج"
+            leading={<SignOutIcon />}
+            onPress={() => {
+              close();
+              dispatch({ type: 'role/exit' });
+            }}
+          />
+        </Surface>
+
+        <p className="mds-type-caption sim-account-version">
+          {`Micro، الإصدار ${SIM_VERSION.split('·')[0]?.trim()}`}
+        </p>
+      </div>
+    </SidePanel>
+  );
+}
+
+/** ورقة صورة الحساب من اللوحة (5.4): «صوّر الآن» و«اختر من الهاتف»
+ *  و«احذف الصورة» (مع صورة فقط، وتؤكد بخطوة). ورقة sheet-2 فوق اللوحة
+ *  (المكتبة ترفع مستواها من سجل اللوحة الحية). */
+export function PanelPhotoSheet({ onDismiss }: { onDismiss: () => void }) {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const hasPhoto = state.ui.settingsEdits.personPhoto !== null;
+  const [confirmRemove, setConfirmRemove] = useState(false);
+
+  if (confirmRemove) {
+    return (
+      <ConfirmSheet
+        label="احذف الصورة؟"
+        caption="ستُحذف الصورة من هذا الجهاز."
+        value="احذف الصورة"
+        onPress={() => {
+          dispatch({ type: 'settings/apply', patch: { personPhoto: null } });
+          setConfirmRemove(false);
+          onDismiss();
+        }}
+        onDismiss={() => setConfirmRemove(false)}
+      />
+    );
+  }
+  return (
+    <Sheet label="صورة الحساب" onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        <Surface>
+          <ObjectRow
+            label="صوّر الآن"
+            caption="بالكاميرا مباشرة"
+            leading={<CameraIcon size={24} />}
+            onPress={() => {
+              dispatch({ type: 'settings/apply', patch: { personPhoto: simPhotoDataUrl(3) } });
+              onDismiss();
+            }}
+          />
+          <ObjectRow
+            label="اختر من الهاتف"
+            caption="صورة من معرض الجهاز"
+            onPress={() => {
+              dispatch({ type: 'settings/apply', patch: { personPhoto: simPhotoDataUrl(3) } });
+              onDismiss();
+            }}
+          />
+          {hasPhoto ? (
+            <ObjectRow
+              label="احذف الصورة"
+              caption="إزالة الصورة الحالية"
+              trailing={<StatusBadge tone="problem" label="حذف" />}
+              onPress={() => setConfirmRemove(true)}
+            />
+          ) : null}
+        </Surface>
+        <p className="sim-form-help">المحاكاة بلا كاميرا — الصورة توضع كمثال.</p>
+      </div>
+    </Sheet>
+  );
+}
+
+/** علامة «يُركَّب لاحقًا» لوجهات اللوحة غير المبنية (D-01 وD-16 والمساعدة):
+ *  الوجهة الصادقة، لا بديل مبتدع. */
+export function PanelLaterSheet({ name, note, onDismiss }: { name: string; note?: ReactNode; onDismiss: () => void }) {
+  return (
+    <Sheet label={name} onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        <LaterMark name={name} note={note} />
+      </div>
+    </Sheet>
+  );
+}

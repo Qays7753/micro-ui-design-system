@@ -163,6 +163,46 @@ class Audit:
             time.sleep(0.05)
         return False
 
+    # المجموعة 3: لوحة الحساب الجانبية — فتحها وإغلاقها وانتظارهما.
+    def panel_open(self):
+        return bool(self.page.evaluate("Boolean(document.querySelector('.mds-side-panel'))"))
+
+    def wait_panel(self, ms=2500):
+        t0 = time.time()
+        while time.time() - t0 < ms / 1000:
+            if self.panel_open():
+                return True
+            time.sleep(0.05)
+        return False
+
+    def wait_no_panel(self, ms=2500):
+        t0 = time.time()
+        while time.time() - t0 < ms / 1000:
+            if not self.panel_open():
+                return True
+            time.sleep(0.05)
+        return False
+
+    def close_panel(self, label="إغلاق لوحة الحساب بزرها"):
+        # زر «أغلق» في رأس اللوحة (المسار الحقيقي للمستخدم) — عيب #37
+        # للوكيل الأول: جذر SidePanel ثابت بلا z-index فيفرض المتصفح سياق
+        # تكديس له، فزر الإغلاق (في رأس اللوحة) يقع تحت بلاطة «اسأل»
+        # الثابتة (شريط z=20) وتتعطل لمسته. يُسجَّل البند معطوبًا بالإحالة
+        # إلى #37 (لا يُخفى)، وتُغلق اللوحة بالستار — مسار المستخدم
+        # الحقيقي الباقي — والمشي يتكمل.
+        try:
+            self.page.locator('.mds-side-panel button[aria-label="أغلق"]').first.tap(timeout=2500)
+            time.sleep(0.5)
+            return self.wait_no_panel()
+        except Exception:
+            self.record("اللوحة", "زر «أغلق» في رأس اللوحة (DIAGNOSIS #37)",
+                        "اللمسة تتعطل: الزر تحت بلاطة «اسأل» الثابتة — جذر اللوحة fixed بلا z-index يفرض سياق تكديس فيغرق رأسها تحت الشريط (DIAGNOSIS-PHONE #37)", False)
+            # الستار: شريط الفجوة (بداية السطر المعاكسة للوحة) عند منتصف
+            # الارتفاع — تحت الشريط العلوي بعيدًا عنه.
+            self.page.touchscreen.tap(28, 420)
+            time.sleep(0.6)
+            return self.wait_no_panel()
+
     def wait_sheet(self, ms=2500):
         t0 = time.time()
         while time.time() - t0 < ms / 1000:
@@ -335,18 +375,25 @@ def main():
             a.record("اختيار الدور", "صف «ورشة الياسمين للخياطة» (مالك)",
                      f"دخل «مشروعي الآن» ({a.body()})", a.body() == "today")
 
-            # ContextBar: the three shared openers.
-            a.tap(".mds-project-switcher", "مبدّل المشروع")
-            s = a.wait_sheet()
-            a.record("اليوم", "مبدّل المشروع", f"ورقة «{s['label'] if s else '—'}» تبقى مفتوحة", s and s["label"] == "تبديل المشروع")
-            a.shot("owner-project-sheet")
-            a.tap('.mds-sheet .mds-object-row:has-text("حلويات بيت الريف")', "صف مشروع الريف")
-            a.record("اليوم", "صف «حلويات بيت الريف» داخل الورقة",
-                     f"الورقة أُغلق ({a.wait_no_sheet()} أو بعد التبديل) والمبدّل اسمه الحلويات",
+            # ContextBar: the three shared openers — المجموعة 3 (§5.1):
+            # مربع الحساب هو المدخل الوحيد، ويفتح اللوحة الجانبية الحقيقية.
+            a.tap(".mds-project-switcher", "مربع الحساب (فتح اللوحة)")
+            a.wait_panel()
+            panel_open = page.evaluate("Boolean(document.querySelector('.mds-side-panel'))")
+            panel_has = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel')?.textContent ?? ''; return { projects: t.includes('مشاريعي'), reef: t.includes('حلويات بيت الريف'), settings: t.includes('إعدادات التطبيق'), signOut: t.includes('سجّل الخروج'), version: t.includes('Micro، الإصدار') }; })()")
+            a.record("اليوم", "لوحة الحساب تفتح من مربع الحساب",
+                     f"اللوحة مفتوحة ({panel_open}) · مشاريعي ({panel_has['projects']}) · الريف ({panel_has['reef']}) · الإعدادات ({panel_has['settings']}) · الخروج ({panel_has['signOut']}) · الإصدار ({panel_has['version']})",
+                     panel_open and all(panel_has.values()))
+            a.shot("owner-account-panel")
+            # التبديل من اللوحة: يغلقها (ح06) ويتبدل مربع الحساب معها.
+            a.tap('.mds-side-panel .mds-object-row:has-text("حلويات بيت الريف")', "صف مشروع الريف داخل اللوحة")
+            time.sleep(0.8)
+            a.record("اليوم", "صف «حلويات بيت الريف» داخل اللوحة",
+                     f"اللوحة أُغلقت ({a.wait_no_panel()}) والمربع اسمه الحلويات",
                      page.evaluate("document.querySelector('.mds-project-switcher-name')?.textContent.includes('الريف') ?? false"))
             # DIAGNOSIS #34 (للوكيل الأول): على ويب‌كِت، النقرة اللاحقة لصفٍّ
-            # يُغلق ورقته تسقط على بلاطة خلفها فتفتح ورقة «سجّل حركة» — عيب
-            # مكوّن Sheet مسجَّل بالدليل، لا يُصلح هنا ولا يُخفى. (جسر التاريخ
+            # يُغلق لوحته تسقط على بلاطة خلفها فتفتح ورقة «سجّل حركة» — عيب
+            # مكوّن مسجَّل بالدليل، لا يُصلح هنا ولا يُخفى. (جسر التاريخ
             # في المحاكاة حُصّن ضده في ح39 فلا يفسد التوازن بعد الآن.)
             # قرار المالك 2026-12-08: التسجيل «سليم» كان يخفي عيبًا حقيقيًا
             # (الثابت 10: لا يُخفى عيب) — يُسجَّل «معطوب» بإحالة إلى #34،
@@ -356,21 +403,35 @@ def main():
                 a.record("اليوم", "النقرة الشبحية بعد صف المشروع (DIAGNOSIS #34)",
                          f"ورقة «{ghost['label']}» فُتحت خلف الإصبع على ويب‌كِت — عيب مكوّن مسجَّل للوكيل الأول بالدليل (DIAGNOSIS-PHONE #34)", False)
                 a.close_by_scrim("إغلاق ورقة الحركة الشبحية (#34)")
-            a.tap(".mds-project-switcher", "مبدّل المشروع مجددًا")
-            a.tap('.mds-sheet .mds-object-row:has-text("ورشة الياسمين")', "عودة لورشة الياسمين")
-            a.wait_no_sheet()
+            a.tap(".mds-project-switcher", "مربع الحساب مجددًا")
+            a.wait_panel()
+            a.tap('.mds-side-panel .mds-object-row:has-text("ورشة الياسمين")', "عودة لورشة الياسمين")
+            time.sleep(0.8)
             # النقرة الشبحية الثانية (DIAGNOSIS #34 نفسه): صفُّ العودة يُغلق
-            # الورقة فتسقط نقرته اللاحقة على بلاطة — تُغلق والتوازن محفوظ (ح39).
+            # اللوحة فتسقط نقرته اللاحقة على بلاطة — تُغلق والتوازن محفوظ (ح39).
             ghost2 = a.sheet()
             if ghost2["open"] and ghost2.get("label") == "سجّل حركة":
                 a.close_by_scrim("إغلاق ورقة الحركة الشبحية الثانية (#34)")
-            # إخفاء المبالغ row toggles and stays.
-            a.tap(".mds-project-switcher", "مبدّل المشروع")
-            a.tap('.mds-sheet .mds-object-row:has-text("إخفاء المبالغ")', "صف إخفاء المبالغ")
-            hidden = page.evaluate("(() => { const r = [...document.querySelectorAll('.mds-sheet .mds-object-row')].find(x => x.textContent.includes('إخفاء المبالغ')); return r ? r.querySelectorAll('.mds-icon').length : -1; })()")
-            a.record("اليوم", "«إخفاء المبالغ» داخل الورقة", f"حالتها تقلبت ({hidden} أيقونة الآن)", hidden >= 2)
-            a.tap('.mds-sheet .mds-object-row:has-text("إخفاء المبالغ")', "إعادة إظهار المبالغ")
-            a.close_by_scrim("إغلاق الورقة")
+            # إخفاء المبالغ من «السريعة» في اللوحة — Toggle هو الصف نفسه
+            # (كل الصف يُضغط) ويكتب الحالة المحفوظة نفسها.
+            a.tap(".mds-project-switcher", "مربع الحساب")
+            a.wait_panel()
+            a.tap('.mds-side-panel .mds-toggle', "صف إخفاء المبالغ (Toggle)")
+            time.sleep(0.4)
+            toggle_on = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel .mds-toggle'); return t ? t.className.includes('mds-toggle--selected') : false; })()")
+            a.record("اليوم", "«إخفاء المبالغ» داخل اللوحة", f"المفتاح مفعّل الآن ({toggle_on})", toggle_on)
+            # إعادة الإظهار: يُحطّ صف المفتاح في وسط عرض اللوحة أولًا —
+            # scroll_into_view يحاذيه بأعلى اللوحة فيقع تحت شريط المطوّر
+            # الثابت (المشي بإبرازه) فتُحجب نقرته.
+            page.evaluate(
+                "(() => { const p = document.querySelector('.mds-side-panel-panel'); const t = p && p.querySelector('.mds-toggle');"
+                " if (p && t) { const r = t.getBoundingClientRect(); const pr = p.getBoundingClientRect();"
+                " p.scrollTop += Math.max(0, (r.top - pr.top) - 260); } })()"
+            )
+            time.sleep(0.25)
+            a.tap('.mds-side-panel .mds-toggle', "إعادة إظهار المبالغ")
+            time.sleep(0.3)
+            a.close_panel()
 
             a.tap('.mds-context-bar [aria-label*="الإشعارات"]', "الجرس")
             s = a.wait_sheet()
@@ -590,14 +651,17 @@ def main():
             #.persistence (owner decision 2): the DATA saves on the device;
             # the role screen opens at every open (§5.8). Leave a real trace:
             # switch the project to الريف and hide the amounts, reload,
-            # re-enter the owner, and check both came back.
-            a.tap(".mds-project-switcher", "مبدّل المشروع (قبل إعادة الفتح)")
-            a.tap('.mds-sheet .mds-object-row:has-text("حلويات بيت الريف")', "اختيار الريف")
-            a.wait_no_sheet()
-            close_any_sheet(page)  # ضمان: لا ورقة متبقية تعترض اللمسة التالية (لوحظ على WebKit)
-            a.tap(".mds-project-switcher", "مبدّل المشروع")
-            a.tap('.mds-sheet .mds-object-row:has-text("إخفاء المبالغ")', "إخفاء المبالغ (قبل إعادة الفتح)")
-            a.close_by_scrim("إغلاق الورقة")
+            # re-enter the owner, and check both came back. (المجموعة 3:
+            # التبديل والإخفاء من لوحة الحساب.)
+            a.tap(".mds-project-switcher", "مربع الحساب (قبل إعادة الفتح)")
+            a.wait_panel()
+            a.tap('.mds-side-panel .mds-object-row:has-text("حلويات بيت الريف")', "اختيار الريف")
+            time.sleep(0.8)
+            a.tap(".mds-project-switcher", "مربع الحساب")
+            a.wait_panel()
+            a.tap('.mds-side-panel .mds-toggle', "إخفاء المبالغ (قبل إعادة الفتح)")
+            time.sleep(0.3)
+            a.close_panel("إغلاق اللوحة بعد الإخفاء")
             page.reload(wait_until="networkidle")
             time.sleep(0.9)
             role_screen = a.count("[data-sim-role-screen]")
@@ -624,10 +688,16 @@ def main():
         if only in (None, "driver"):
             enter_role(page, "عمر الزعبي")
             a.record("اختيار الدور", "صف «عمر الزعبي» (سائق)", f"دخل {a.body()}", a.body() == "driverOrders")
-            # The locked switcher: a tap opens NOTHING (9.1).
-            a.tap(".mds-project-switcher", "مبدّل المشروع (مقفل للسائق)")
-            time.sleep(0.6)
-            a.record("التوصيل", "مبدّل المشروع المقفل", f"لا ورقة تُفتح (صحيح 9.1) — {a.sheet()['open']}", not a.sheet()["open"])
+            # المجموعة 3 (§5.1/§5.7): مربع الحساب يفتح لوحة الحساب
+            # للسائق أيضًا — بلا «مشاريعي» (واجهة واحدة) وبلا «إعدادات
+            # المشروع»، وبها الإعدادات والخروج والإصدار.
+            a.tap(".mds-project-switcher", "مربع الحساب (لوحة السائق)")
+            a.wait_panel()
+            drv_panel = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel')?.textContent ?? ''; return { open: Boolean(document.querySelector('.mds-side-panel')), noProjects: !t.includes('مشاريعي'), settings: t.includes('إعدادات التطبيق'), noProjectSettings: !t.includes('إعدادات المشروع'), signOut: t.includes('سجّل الخروج') }; })()")
+            a.record("التوصيل", "لوحة الحساب للسائق",
+                     f"مفتوحة ({drv_panel['open']}) · بلا مشاريعي ({drv_panel['noProjects']}) · إعدادات التطبيق ({drv_panel['settings']}) · بلا إعدادات المشروع ({drv_panel['noProjectSettings']}) · الخروج ({drv_panel['signOut']})",
+                     all(drv_panel.values()))
+            a.close_panel("إغلاق لوحة السائق")
             a.tap('.mds-context-bar [aria-label*="الإشعارات"]', "الجرس")
             s = a.wait_sheet()
             a.record("التوصيل", "الجرس", f"ورقة الإشعارات: {a.first_text('.mds-sheet .mds-sheet-body')}", s and s["label"] == "الإشعارات")
@@ -683,9 +753,15 @@ def main():
             empty = a.has("الإشعارات تظهر هنا.")
             a.record("المراجعة", "الجرس", f"ورقة الإشعارات بحالة الفراغ الحقيقية ({empty})", s and empty)
             a.close_by_scrim("إغلاق")
-            a.tap(".mds-project-switcher", "مبدّل المشروع (مقفل للمراجع)")
-            time.sleep(0.6)
-            a.record("المراجعة", "مبدّل المشروع المقفل", f"لا ورقة ({a.sheet()['open']})", not a.sheet()["open"])
+            # المجموعة 3 (§5.1/§5.7): المراجع له اللوحة أيضًا — بلا
+            # مشاريعي وبلا إعدادات المشروع.
+            a.tap(".mds-project-switcher", "مربع الحساب (لوحة المراجع)")
+            a.wait_panel()
+            rev_panel = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel')?.textContent ?? ''; return { open: Boolean(document.querySelector('.mds-side-panel')), noProjects: !t.includes('مشاريعي'), noProjectSettings: !t.includes('إعدادات المشروع'), signOut: t.includes('سجّل الخروج') }; })()")
+            a.record("المراجعة", "لوحة الحساب للمراجع",
+                     f"مفتوحة ({rev_panel['open']}) · بلا مشاريعي ({rev_panel['noProjects']}) · بلا إعدادات المشروع ({rev_panel['noProjectSettings']}) · الخروج ({rev_panel['signOut']})",
+                     all(rev_panel.values()))
+            a.close_panel("إغلاق لوحة المراجع")
             a.shot("reviewer-queue")
 
         # ═══ الزائر ═══════════════════════════════════════════════════════

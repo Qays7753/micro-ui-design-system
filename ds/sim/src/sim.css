@@ -1476,3 +1476,82 @@ button.sim-later--tap {
   font: var(--mds-type-label-strong);
   cursor: pointer;
 }
+
+/* ══ المجموعة 3 (MAIN-SCREENS-1.1 §5): محتوى لوحة الحساب ════════════════
+   القِشرة (SidePanel) من المكتبة: الحشوات والمناطق الآمنة والتمرير
+   الواحد والستار والطبقات. وهنا جسم المحتوى: الرأس والأقسام بفواصل
+   layout.section-to-section (5.5)، وشارة الكاميرا (5.4 بند 2)، وسطر
+   الإصدار (5.5د). */
+
+.sim-account-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-to-section);
+}
+
+/* 5.4 الرأس: صف أول (العلامة 64 ثم زر الإغلاق)، ثم الاسم فالواجهة
+   فالدور بفواصل layout.row-line-gap. */
+.sim-account-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+}
+
+.sim-account-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+}
+
+/* العلامة كلها زر (5.4: «العلامة كلها زر») — بلا خلفية ولا حد. */
+.sim-account-mark {
+  position: relative;
+  display: inline-flex;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* شارة الكاميرا (5.4 بند 2): دائرة size.entity-badge بخلفية surface
+   وحد شعرة surface-edge، في الزاوية السفلى عند النهاية، متداخلة
+   بsize.entity-badge-overlap. */
+.sim-account-camera {
+  position: absolute;
+  bottom: calc(-1 * var(--mds-size-entity-badge-overlap));
+  inset-inline-end: calc(-1 * var(--mds-size-entity-badge-overlap));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-entity-badge);
+  block-size: var(--mds-size-entity-badge);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-account-name {
+  margin: 0;
+}
+
+.sim-account-line {
+  color: var(--mds-color-text-primary);
+}
+
+.sim-account-role,
+.sim-account-notif {
+  color: var(--mds-color-text-secondary);
+}
+
+/* 5.5د: ثم space-16 ثم سطر الإصدار. */
+.sim-account-version {
+  margin: var(--mds-space-16) 0 0;
+  color: var(--mds-color-text-tertiary);
+}
+
+/* 5.5أ: «قدّم كسائق» بلون الحبر (brand-text) — صف الواجهة الجديدة. */
+.sim-account-driver-apply .mds-object-row-label {
+  color: var(--mds-color-brand-text);
+}

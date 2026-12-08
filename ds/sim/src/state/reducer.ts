@@ -532,6 +532,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
       return { ...state, ui: { ...state.ui, ordersView: action.view } };
     case 'ui/openListing':
       return { ...state, ui: { ...state.ui, openListing: action.id, sheet: null } };
+    case 'ui/accountPanel':
+      // المجموعة 3 (MAIN-SCREENS §5): فتح لوحة الحساب من مربع الحساب
+      // وإغلاقها من كل طريق (الستار/السحب/Escape/زر الإغلاق/رجوع أندرويد
+      // عبر جسر التاريخ).
+      if (state.ui.accountPanel === action.open) return state;
+      return { ...state, ui: { ...state.ui, accountPanel: action.open } };
     case 'ui/openSheet':
       // ت17/4.2 — فتح ورقة Ask يقرأ الجواب فيمحو نقطة غير المقروء.
       return {

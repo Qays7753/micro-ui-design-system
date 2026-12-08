@@ -313,8 +313,9 @@ class Vanish:
             return "state"
         # The sheet's own X (close) IconButton: the LIBRARY gives it the
         # sheet's label as its accessible name (Sheet.tsx line ~246: <IconButton
-        # label={label}>), so its text is «تبديل المشروع» etc. — it CLOSES
-        # the sheet (recorded as a library note in REPORT-SIM).
+        # label={label}>) — it CLOSES the sheet (recorded as a library note
+        # in REPORT-SIM). (المجموعة 3: مربع الحساب صار يفتح اللوحة الجانبية
+        # لا ورقة «تبديل المشروع» — أزرار أوراق الكائنات الأخرى باقية.)
         if e["inSheet"] and e["cls"] == "mds-icon-button":
             return "closes-sheet"
         if e["seeall"] or e["row"]:

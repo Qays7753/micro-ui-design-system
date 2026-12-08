@@ -112,9 +112,14 @@ describe('جولة المستخدم — Ask يجيب من البيانات ال�
 
   test('إخفاء المبالغ يسري على الأجوبة', async () => {
     await openAsk('ورشة الياسمين للخياطة');
-    // أخفِ المبالغ من مبدّل المشروع
+    // المجموعة 3: أخفِ المبالغ من لوحة الحساب (Toggle هو الصف نفسه —
+    // checkbox حقيقي يقلبه click واحد)
     await press(screen.getAllByRole('button', { name: /ورشة الياسمين/ })[0]!);
-    await press(screen.getByText('إخفاء المبالغ'));
+    await screen.findByText('مشاريعي');
+    fireEvent.click(document.querySelector('.mds-side-panel .mds-toggle-input')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 80));
+    });
     await press(screen.getAllByRole('button', { name: 'اسأل Micro' })[0]!);
     await askQuestion('كم في الصناديق الآن؟');
     expect(screen.queryByText(/595\.500/)).toBeNull();

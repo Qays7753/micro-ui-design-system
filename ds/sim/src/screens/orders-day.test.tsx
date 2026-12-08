@@ -275,7 +275,9 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
       </SimProvider>,
     );
     await press(screen.getByText('ورشة الياسمين للخياطة'));
+    // المجموعة 3: التبديل من لوحة الحساب (مربع الحساب → مشاريعي)
     await press(document.querySelector('.mds-project-switcher')!);
+    await screen.findByText('مشاريعي');
     await press(screen.getByText('حلويات بيت الريف').closest('button') ?? screen.getByText('حلويات بيت الريف'));
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
     await press(tab);

@@ -5,13 +5,20 @@
  * open from the ContextBar and the screens' own buttons.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { App } from '../App';
 import { SimProvider, useSim } from '../state/store';
 import { todayNeedsYouList, financeNeedsYou, moneyText, marketCount } from './parts';
 import { objectTitle } from './Sheets';
 
 afterEach(cleanup);
+// جلسة نظيفة لكل اختبار: الحالة المحفوظة على الجهاز (المشروع وإخفاء
+// المبالغ…) ترشح بين اختبارات الملف نفسه — تُمسح قبل كل اختبار كما في
+// ملفات الجولات الأخرى.
+beforeEach(() => {
+  window.localStorage.clear();
+  window.history.replaceState({}, '');
+});
 
 /** The established press pattern (App.test): each fireEvent flushes its own
  *  act (a fresh pointerUp closure sees isPressed), then a tick. */
@@ -218,15 +225,40 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     });
   });
 
-  test('the shared sheets: the REAL project switcher (rows + إخفاء المبالغ) switches projects', async () => {
+  test('المجموعة 3: لوحة الحساب (مربع الحساب وحده) — مشاريع المالك وإخفاء المبالغ والإعدادات والخروج والإصدار', async () => {
     await enterOwner();
-    // The ContextBar's project switcher opens the sheet.
+    // المجموعة 3 (§5.1): مربع الحساب يفتح اللوحة الجانبية الحقيقية.
     await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await screen.findByText('مشاريعي');
     expect(screen.getByText('حلويات بيت الريف')).toBeTruthy();
-    expect(screen.getByText('إخفاء المبالغ')).toBeTruthy();
+    expect(screen.getAllByText('إخفاء المبالغ').length).toBeGreaterThanOrEqual(1); // صف المفتاح (Toggle هو الصف)
+    expect(screen.getByText('قدّم كسائق')).toBeTruthy();
+    expect(screen.getByText('إعدادات المشروع')).toBeTruthy();
+    expect(screen.getByText('إعدادات التطبيق')).toBeTruthy();
+    expect(screen.getByText('إعدادات الحساب')).toBeTruthy();
+    expect(screen.getByText('المساعدة')).toBeTruthy();
+    expect(screen.getByText('سجّل الخروج')).toBeTruthy();
+    expect(screen.getByText(/Micro، الإصدار/)).toBeTruthy();
+    // التبديل يغلق اللوحة (ح06) ويتبدل مربع الحساب والبطل معًا.
     await press(screen.getByText('حلويات بيت الريف'));
     await waitFor(() => {
       expect(screen.getAllByText(/170/).length).toBeGreaterThanOrEqual(1); // حلويات بيت الريف: نقد 170
+    });
+    // إخفاء المبالغ من اللوحة يقلب الحالة فورًا (Toggle هو الصف ويكتب
+    // الحالة المحفوظة) — الحالة محفوظة على الجهاز فقد تكون سبقتها قيمة،
+    // فيُفحص الانقلاب لا القيمة المطلقة.
+    await press(document.querySelector('.mds-project-switcher')!);
+    await screen.findByText('مشاريعي');
+    const toggleClass = () => document.querySelector('.mds-side-panel .mds-toggle')?.className ?? '';
+    const before = toggleClass().includes('mds-toggle--selected');
+    // عقد Toggle: صندوق checkbox حقيقي — click واحد يقلبه (press هذه
+    // الجولة بpointer events وحدها لمكوّنات use-press).
+    fireEvent.click(document.querySelector('.mds-side-panel .mds-toggle-input')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 80));
+    });
+    await waitFor(() => {
+      expect(toggleClass().includes('mds-toggle--selected')).toBe(!before);
     });
   });
 

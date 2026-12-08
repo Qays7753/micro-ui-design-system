@@ -402,11 +402,15 @@ def owner_day(a: Day):
         a.shot("ask")
         a.note(f"Ask: {s['label']}")
         a.close_sheet()
-    # ← تبديل المشروع
-    a.tap(".mds-project-switcher", "مبدّل المشروع")
-    s = a.wait_sheet()
-    if s:
-        a.tap('.mds-sheet .mds-object-row:has-text("حلويات بيت الريف")', "حلويات بيت الريف")
+    # ← تبديل المشروع (المجموعة 3: من لوحة الحساب — مربع الحساب وحده)
+    a.tap(".mds-project-switcher", "مربع الحساب (فتح اللوحة)")
+    panel = a.page.wait_for_selector(".mds-side-panel", timeout=4000)
+    if panel:
+        a.shot("account-panel")
+        a.note("لوحة الحساب: مشاريعي والإعدادات والخروج")
+        a.tap('.mds-side-panel .mds-object-row:has-text("حلويات بيت الريف")', "حلويات بيت الريف")
+        a.page.wait_for_selector(".mds-side-panel", state="detached", timeout=4000)
+        time.sleep(0.3)
         time.sleep(0.5)
         # التبديل يبقي الشاشة الحالية (السوق) — المالك يعود لليوم ليرى بيانات الريف
         a.tap('.mds-tab-bar button:has-text("اليوم")', "اليوم بعد التبديل")

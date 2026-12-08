@@ -233,11 +233,15 @@ def walk(w: Walker):
     w.shot("owner-sheet-movement")
     w.tap('.mds-sheet-close button')
     time.sleep(0.4)
+    # المجموعة 3: مربع الحساب يفتح لوحة الحساب الجانبية — لقطة اللوحة
+    # (رأسها مقصوص تحت الشريط العلوي — الدليل الحي على DIAGNOSIS #37).
     w.tap('.mds-project-switcher')
-    time.sleep(0.4)
-    w.shot("owner-sheet-project")
-    w.tap('.mds-sheet .mds-object-row:has-text("ورشة الياسمين")')
-    time.sleep(0.4)
+    time.sleep(0.6)
+    w.shot("owner-account-panel")
+    # إغلاق اللوحة بلمسة الستار في شريط الفجوة (بداية السطر المعاكسة
+    # للوحة — تحت منتصف الشاشة بعيدًا عن الشريط العلوي).
+    page.touchscreen.tap(28, 420)
+    time.sleep(0.7)
 
     # ── السائق ──
     page.reload(wait_until="networkidle")

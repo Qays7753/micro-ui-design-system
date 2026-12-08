@@ -20,7 +20,7 @@ async function press(el: Element) {
   });
 }
 
-/** دخول دور المالك ثم فتح ورقة التبديل (مدخل الإعدادات المؤقت). */
+/** دخول دور المالك ثم فتح لوحة الحساب (مدخل الإعدادات — §5.1). */
 async function openSwitcher() {
   render(
     <SimProvider>
@@ -28,8 +28,10 @@ async function openSwitcher() {
     </SimProvider>,
   );
   await press(screen.getByText('ورشة الياسمين للخياطة'));
-  // شريط السياق: مبدّل المشروع يفتح الورقة (الدور الحالي مالك)
+  // المجموعة 3 (§5.1): مربع الحساب يفتح لوحة الحساب الجانبية
   await press(document.querySelector('.mds-project-switcher')!);
+  // اللوحة تركب ويرسم جسمها (الرأس أولًا)
+  await screen.findByText('مشاريعي');
 }
 
 /** فتح صفحة إعدادات من الورقة. */
@@ -39,7 +41,7 @@ async function openSettings(name: string) {
 }
 
 describe('صفحات الإعدادات الثلاث (ACCOUNT-PANEL-1.0 §6)', () => {
-  test('ورقة التبديل تحمل صفوف الإعدادات الثلاثة وتفتح صفحة المشروع (P-11)', async () => {
+  test('لوحة الحساب تحمل صفوف الإعدادات الثلاثة وتفتح صفحة المشروع (P-11)', async () => {
     await openSettings('إعدادات المشروع');
     // عنوان القسم وتسمية الحقل يحملان النص نفسه — يكفي وجود القسمين
     expect(screen.getAllByText('اسم المشروع').length).toBeGreaterThanOrEqual(2);
