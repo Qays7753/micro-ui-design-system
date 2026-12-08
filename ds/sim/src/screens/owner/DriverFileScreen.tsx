@@ -31,7 +31,8 @@ import {
   RatingIcon,
 } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
-import { driverNumber, moneyD } from '../../data/bookings';
+import { driverNumber } from '../../data/bookings';
+import { moneyText } from '../parts';
 import type { BookingDriver } from '../../data/bookings';
 import { driverPhoto } from '../../delivery/parts';
 import type { BookingDraft } from '../../delivery/types';
@@ -232,7 +233,7 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
                 )
                 .map((r) => ({
                   label: `${r.fromGovernorate} ← ${r.toGovernorates}`,
-                  value: <Money value={moneyD(r.price!)} mode="compact" trimZeros />,
+                  value: <Money value={moneyText(r.price!)} mode="compact" trimZeros />,
                 })),
             ]}
           />

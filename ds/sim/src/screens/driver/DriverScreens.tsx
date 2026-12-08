@@ -41,6 +41,7 @@ import {
 import type { SegmentOption } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
+import { moneyText } from '../parts';
 import {
   bookingNumber,
   driverNumber,
@@ -437,7 +438,7 @@ export function DriverLogScreen() {
                 key={b.id}
                 label={PROJECTS.find((p) => p.id === b.project)?.name ?? b.project}
                 caption={`الحجز ${bookingNumber(b.id)}`}
-                value={<Money value={moneyD(codNetOf(b)!)} mode="compact" trimZeros />}
+                value={<Money value={moneyText(codNetOf(b)!)} mode="compact" trimZeros />}
                 onPress={() => {
                   dispatch({ type: 'delivery/openBooking', id: b.id });
                   dispatch({ type: 'ui/navigate', screen: 'driverBooking', kind: 'forward' });
@@ -550,7 +551,7 @@ export function DriverMineScreen() {
               .slice(0, 3)
               .map((r) => ({
                 label: `${r.fromGovernorate} ← ${r.toGovernorates}`,
-                value: <Money value={moneyD(r.price!)} mode="compact" trimZeros />,
+                value: <Money value={moneyText(r.price!)} mode="compact" trimZeros />,
               }))}
           />
         </Well>

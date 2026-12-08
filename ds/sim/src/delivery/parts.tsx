@@ -43,7 +43,7 @@ import type { RouteStop } from '@micro/ds';
 import type { NeedsDecision } from './types';
 import { FINISHED_STATES, UPCOMING_STATES } from './types';
 import { dateDisplay } from '../format';
-import { simPhotoDataUrl } from '../screens/parts';
+import { simPhotoDataUrl, moneyText } from '../screens/parts';
 
 /** ساعتان بالإضافة إلى اللحظة (نوافذ المهل 3.2 — ساعة «لم يحضر» و48 ساعة
  *  للتقييم والاعتراض) — نسخة محلية من داخل bookings.ts غير المصدّرة. */
@@ -277,7 +277,7 @@ export function BookingRowView({
       : projectNameOf(b);
   const captionParts: Array<string | { money: string; label?: string }> = [
     whenLineOf(b),
-    { money: moneyD(b.offeredPrice ?? b.expectedPrice ?? 0), label: undefined },
+    { money: moneyText(b.offeredPrice ?? b.expectedPrice ?? 0) },
   ];
   if (b.cod) captionParts.push(`+ عند التسليم ${moneyD(b.cod.amount)} د`);
   captionParts.push(bookingNumber(b.id));
@@ -383,7 +383,7 @@ export function MoneyBlock({ b, viewer }: { b: Booking; viewer: BookingViewer })
   const items: Array<{ label: string; value: ReactNode }> = [
     {
       label: 'الأجرة',
-      value: fee != null ? <Money value={moneyD(fee)} mode="detailed" /> : '—',
+      value: fee != null ? <Money value={moneyText(fee)} mode="detailed" /> : '—',
     },
     { label: 'حالة الأجرة', value: feeState },
   ];
