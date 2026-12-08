@@ -12,6 +12,7 @@ import { DriverScreen } from './driver/DriverScreen';
 import { SupplierScreen } from './supplier/SupplierScreen';
 import { ReviewScreen, ReportsScreen, DriversScreen } from './reviewer/ReviewerScreens';
 import { DeliveryScreen } from './owner/DeliveryScreen';
+import { DriverFileScreen } from './owner/DriverFileScreen';
 import { FinanceScreen } from './owner/FinanceScreen';
 import { MovementsScreen } from './owner/MovementsScreen';
 import { OrdersScreen } from './owner/OrdersScreen';
@@ -54,6 +55,9 @@ export function ScreenRouter() {
       return <OrdersScreen />;
     case 'delivery':
       return <DeliveryScreen />;
+    // المجموعة 4: ملف السائق (O-04) — صفحة فرعية بزاوية رجوع.
+    case 'driverFile':
+      return <DriverFileScreen />;
     case 'settingsProject':
       return <ProjectSettingsScreen />;
     case 'settingsApp':
