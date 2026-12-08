@@ -177,7 +177,7 @@ export function DriverBookingScreen() {
           onRun={(item) => {
             setMenuOpen(false);
             if (item === 'ألغِ الحجز') {
-              dispatch({ type: 'ui/openSheet', id: `cancelBooking:${b.id}` });
+              dispatch({ type: 'ui/openSheet', id: `cancelDriver:${b.id}` });
             } else if (item === 'بلّغ الإدارة') {
               dispatch({ type: 'ui/openSheet', id: `reportBooking:${b.id}` });
             } else if (item === 'انسخ رقم الحجز') {
