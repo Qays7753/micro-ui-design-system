@@ -347,47 +347,82 @@ export function RateSheet({ bookingId, onDismiss, presetStars }: { bookingId: st
 
 export function CancelBookingSheet({ bookingId, onDismiss }: { bookingId: string; onDismiss: () => void }) {
   const dispatch = useSimDispatch();
-  const { b } = useBooking(bookingId);
+  const { b, driverName } = useBooking(bookingId);
   const [reason, setReason] = useState<string | undefined>(undefined);
   const [note, setNote] = useState('');
+  const [step, setStep] = useState<'reasons' | 'confirm'>('reasons');
   if (!b) return null;
   const afterDriver = b.state !== 'awaitingDriver';
-  const verb = afterDriver ? 'ألغِ الحجز' : 'ألغِ الطلب';
+  const finalReason = reason === 'سبب آخر' && note.trim() ? note.trim() : reason ?? '';
+
+  // قبل رد السائق (قرار 11): تأكيد بخطوة واحدة بلا سبب.
+  if (!afterDriver) {
+    return (
+      <Sheet label="هل تلغي الطلب؟" onDismiss={onDismiss}>
+        <div className="sim-sheet__body">
+          <p className="sim-form-section__caption">سيُلغى الطلب، ويصل {driverName} إشعار.</p>
+          <div className="sim-sheet__actions">
+            <Button
+              variant="danger"
+              onPress={() => {
+                dispatch({ type: 'booking/cancel', bookingId: b.id, by: 'owner', reason: '' });
+                onDismiss();
+              }}
+            >
+              نعم، ألغِ الطلب
+            </Button>
+            <Button variant="text" onPress={onDismiss}>
+              رجوع
+            </Button>
+          </div>
+        </div>
+      </Sheet>
+    );
+  }
+
+  // بعد رد السائق: خطوتان — الأسباب ثم التأكيد (2.2.7).
   return (
-    <Sheet label={afterDriver ? 'ألغِ الحجز؟' : 'ألغِ الطلب؟'} onDismiss={onDismiss}>
+    <Sheet label={step === 'reasons' ? 'لماذا تريد الإلغاء؟' : 'هل تريد الإلغاء فعلًا؟'} onDismiss={onDismiss}>
       <div className="sim-sheet__body">
-        {afterDriver ? (
+        {step === 'reasons' ? (
           <>
-            <p className="sim-form-section__caption">اختر سبب الإلغاء:</p>
             <Radio label="السبب" items={OWNER_CANCEL_REASONS.map((r) => ({ value: r, label: r }))} value={reason} onChange={setReason} />
             {reason === 'سبب آخر' ? <TextArea label="ملاحظة" value={note} onChange={setNote} /> : null}
+            <div className="sim-sheet__actions">
+              <Button variant="primary" disabled={reason === undefined} onPress={() => setStep('confirm')}>
+                متابعة
+              </Button>
+            </div>
           </>
         ) : (
-          <p className="sim-form-section__caption">لم يرد السائق بعد، ويُلغى الطلب بلا سبب [قرار 11].</p>
+          <>
+            <p className="sim-form-section__caption">
+              سيُلغى الحجز {bookingNumberOf(b.id)}، ويصل {driverName} إشعار بالسبب. لا يمكن التراجع.
+            </p>
+            <div className="sim-sheet__actions">
+              <Button
+                variant="danger"
+                onPress={() => {
+                  dispatch({ type: 'booking/cancel', bookingId: b.id, by: 'owner', reason: finalReason });
+                  onDismiss();
+                }}
+              >
+                نعم، ألغِ الحجز
+              </Button>
+              <Button variant="text" onPress={() => setStep('reasons')}>
+                رجوع
+              </Button>
+            </div>
+          </>
         )}
-        <div className="sim-sheet__actions">
-          <Button
-            variant="danger"
-            disabled={afterDriver && reason === undefined}
-            onPress={() => {
-              dispatch({
-                type: 'booking/cancel',
-                bookingId: b.id,
-                by: 'owner',
-                reason: afterDriver ? (reason === 'سبب آخر' && note.trim() ? note.trim() : reason ?? '') : '',
-              });
-              onDismiss();
-            }}
-          >
-            نعم، {verb}
-          </Button>
-          <Button variant="text" onPress={onDismiss}>
-            رجوع
-          </Button>
-        </div>
       </div>
     </Sheet>
   );
+}
+
+/** رقم الحجز للجملة (بلا البادئة). */
+function bookingNumberOf(id: string): string {
+  return id.replace(/^B-/, '');
 }
 
 /* ── G-06: بلّغ الإدارة (من داخل حجز) ────────────────────────────────── */
