@@ -1555,3 +1555,96 @@ button.sim-later--tap {
 .sim-account-driver-apply .mds-object-row-label {
   color: var(--mds-color-brand-text);
 }
+
+/* ── المجموعة 4 (التوصيل 3.3 — O-01/O-09) ───────────────────────────── */
+
+/* صف الفلاتر: رقائق المكوّن تتمرر أفقيًا و«امسح الكل» بعدها، والكل لاصق
+   تحت شريط السياق عند التمرير (O-01 البند 4 — layer.sticky على أرضية
+   الصفحة). */
+.sim-delivery-filters {
+  position: sticky;
+  top: 0;
+  z-index: var(--mds-layer-sticky, 3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-12);
+  background: var(--mds-color-canvas);
+}
+
+.sim-delivery-filters__row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-width: 0;
+}
+
+/* الشبكة: عمودان على الهاتف (2.1.1) وواحد بخط 200% — الأعمدة تعتمد
+   rem فيسقط العمود الثاني تلقائيًا حين يتضخم الخط. */
+.sim-delivery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--mds-layout-tile-gap);
+}
+
+/* سطر النتيجة (البند 5) — caption بلون ثانوي. */
+.sim-delivery-count {
+  margin: 0;
+  font: var(--mds-type-caption);
+  color: var(--mds-color-text-secondary);
+}
+
+/* بطاقة «هل تعمل سائقاً؟» آخر القائمة (البند 7). */
+.sim-delivery-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  margin-block-start: var(--mds-layout-group-to-group);
+}
+
+.sim-delivery-cta p {
+  margin: 0;
+  font: var(--mds-type-body);
+}
+
+/* حالات الفراغ (O-01/O-09): الجملة ثم الأزرار. */
+.sim-delivery-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-space-12);
+  margin-block-start: var(--mds-space-16);
+}
+
+.sim-delivery-empty p {
+  margin: 0;
+  font: var(--mds-type-body);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-delivery-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+
+.sim-delivery-empty__line {
+  margin: 0;
+  font: var(--mds-type-body);
+  color: var(--mds-color-text-secondary);
+}
+
+/* صف التقييم في «بانتظار قرارك» (O-09): الجملة والنجوم زر واحد يفتح
+   ورقة O-12 — النجوم القابلة للضغط استعمال جديد لعرض RatingStars. */
+.sim-rate-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  background: none;
+  border: none;
+  padding: 0;
+  font: var(--mds-type-body-strong);
+  color: var(--mds-color-text-primary);
+  cursor: pointer;
+}
