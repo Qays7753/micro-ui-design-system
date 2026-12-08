@@ -1,0 +1,557 @@
+/**
+ * OwnerDecisionSheets — أوراق قرارات صاحب المشروع (المجموعة 4، مواصفة
+ * 3.3): O-11.1 ارفض السعر، وO-11.2 لم يحضر السائق، وO-11.3 وصل الغرض
+ * (مع كم دفع العميل)، وO-11.4 الغرض لم يصل (أسباب 11.7 ثم تأكيد)،
+ * وO-11.5 هناك مشكلة (أسباب 11.6 ثم تأكيد)، وO-11.6 استلمت المبلغ،
+ * وO-12 التقييم (نجوم + أسباب 11.9 للنجمة والنجمتين)، وO-02 ورقة
+ * الفلتر (قيمة واحدة لفلتر واحد)، وO-03 أريد سائقاً لهذا الطريق،
+ * والبلاغ (G-06 بأسباب 11.8) والإلغاء (G-09 بأسباب 11.2 على خطوتين).
+ *
+ * ورقة الأسباب (2.2.5): Sheet auto بعنوان سؤال وRadio صفوف، آخرها «سبب
+ * آخر»، والزر معطل حتى يُختار، والقرارات الخطيرة بتأكيد على خطوتين
+ * (2.2.7) بلا سحب ولا ضغط مطول.
+ */
+import {
+  AmountField,
+  Button,
+  ContactBar,
+  ObjectRow,
+  Radio,
+  RatingStars,
+  SelectedIcon,
+  Sheet,
+  TextArea,
+  InlineBanner,
+} from '@micro/ds';
+import { useState } from 'react';
+import { useSim, useSimDispatch } from '../../state/store';
+import { driverNumber, moneyD } from '../../data/bookings';
+import { liveDriver } from '../../delivery/parts';
+import { GOVERNORATES, WEEK_DAYS } from '../../delivery/types';
+import type { DeliveryFilters } from '../../delivery/types';
+
+/** أسباب 11.2 — إلغاء صاحب المشروع (قبل الجلب). */
+const OWNER_CANCEL_REASONS = [
+  'ألغى العميل الطلب',
+  'الغرض غير جاهز',
+  'تغيّر الموعد لديّ',
+  'طلب السائق الإلغاء',
+  'السائق لا يرد على الهاتف',
+  'سبب آخر',
+];
+/** أسباب 11.6 — هناك مشكلة. */
+const PROBLEM_REASONS = [
+  'وصل الغرض متضرراً',
+  'توجد قطع ناقصة',
+  'وصل متأخراً كثيراً',
+  'المبلغ المستلم غير صحيح',
+  'جاء شخص آخر، أو سيارة أخرى',
+  'سبب آخر',
+];
+/** أسباب 11.7 — الغرض لم يصل. */
+const NOT_ARRIVED_REASONS = [
+  'قال العميل إنه لم يستلم',
+  'السائق لا يرد',
+  'قال السائق إن الغرض ضاع أو تضرر',
+  'سبب آخر',
+];
+/** أسباب 11.8 — بلّغ الإدارة (من صاحب المشروع). */
+const REPORT_REASONS = [
+  'جاء شخص آخر، أو سيارة أخرى',
+  'تعامل غير لائق',
+  'طلب أجرة أكثر من المتفق عليها',
+  'لم يسلّمني المبلغ المستلم',
+  'سبب آخر',
+];
+/** أسباب 11.9 — التقييم المنخفض (نجمة أو نجمتان). */
+const LOW_RATING_REASONS = [
+  'تأخر',
+  'لم يكن يرد على الهاتف',
+  'تعامل غير لائق',
+  'تضرر الغرض أو نقص',
+  'لم يلتزم بالمبلغ عند التسليم',
+  'جاء شخص آخر، أو سيارة أخرى',
+  'سبب آخر',
+];
+
+function useBooking(id: string) {
+  const state = useSim();
+  const b = state.bookings.find((x) => x.id === id);
+  const driver = b ? liveDriver(state.bookingDrivers, b.driverId) : null;
+  const driverName = driver?.name ?? (b ? driverNumber(b.driverId) : '');
+  return { b, driver, driverName };
+}
+
+/* ── O-11.1: ارفض السعر ─────────────────────────────────────────────── */
+
+export function RejectPriceSheet({ bookingId, onDismiss }: { bookingId: string; onDismiss: () => void }) {
+  const dispatch = useSimDispatch();
+  const { b, driverName } = useBooking(bookingId);
+  if (!b) return null;
+  return (
+    <Sheet label="هل ترفض السعر؟" onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        <p className="sim-form-section__caption">
+          سيُلغى الطلب، ويصل {driverName} إشعار. يمكنك إرسال الطلب نفسه لسائق آخر.
+        </p>
+        <div className="sim-sheet__actions">
+          <Button
+            variant="danger"
+            onPress={() => {
+              dispatch({ type: 'booking/rejectPrice', bookingId: b.id });
+              onDismiss();
+            }}
+          >
+            ارفض وألغِ الطلب
+          </Button>
+          <Button variant="text" onPress={onDismiss}>
+            رجوع
+          </Button>
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+
+/* ── O-11.2: لم يحضر السائق ──────────────────────────────────────────── */
+
+export function NoShowSheet({ bookingId, onDismiss }: { bookingId: string; onDismiss: () => void }) {
+  const dispatch = useSimDispatch();
+  const { b, driver, driverName } = useBooking(bookingId);
+  if (!b) return null;
+  return (
+    <Sheet label="ألم يحضر السائق؟" onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        <p className="sim-form-section__caption">
+          إن أخذ الغرض ونسي التسجيل، فلا تسجّل أنه لم يحضر. اتصل به أولًا.
+        </p>
+        <p className="sim-form-section__caption">
+          سيصير الحجز «لم يكتمل»، ويصل {driverName} إشعار ويمكنه الاعتراض.
+        </p>
+        {/* الاتصال أولًا — الرسالة 13.4.1. */}
+        <ContactBar value={driver?.phone ?? ''} label={driverName} showNumber />
+        <div className="sim-sheet__actions">
+          <Button
+            variant="danger"
+            onPress={() => {
+              dispatch({ type: 'booking/ownerNoShow', bookingId: b.id });
+              onDismiss();
+            }}
+          >
+            نعم، لم يحضر
+          </Button>
+          <Button variant="text" onPress={onDismiss}>
+            رجوع
+          </Button>
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+
+/* ── O-11.3: وصل الغرض (مع كم دفع العميل) ───────────────────────────── */
+
+export function ArrivedSheet({ bookingId, onDismiss }: { bookingId: string; onDismiss: () => void }) {
+  const dispatch = useSimDispatch();
+  const { b, driverName } = useBooking(bookingId);
+  const [paid, setPaid] = useState(b?.cod ? moneyD(b.cod.amount) : '');
+  if (!b) return null;
+  return (
+    <Sheet label="هل وصل الغرض؟" onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        <p className="sim-form-section__caption">سجّل هذا إن أكّد لك العميل أنه استلم.</p>
+        {b.cod ? (
+          <>
+            <AmountField label="كم دفع العميل؟" value={paid} onChange={setPaid} caption="إن لم يدفع شيئاً، اكتب 0." />
+            <p className="sim-form-section__caption">
+              يصل {driverName} إشعارًا بالمبلغ، ويمكنه الاعتراض عبر الإدارة.
+            </p>
+          </>
+        ) : null}
+        <div className="sim-sheet__actions">
+          <Button
+            variant="primary"
+            onPress={() => {
+              dispatch({
+                type: 'booking/ownerConfirmArrival',
+                bookingId: b.id,
+                paidAmount: b.cod ? Number.parseFloat(paid || '0') * 1000 : undefined,
+              });
+              onDismiss();
+              // النتيجة «مكتمل» ثم تفتح ورقة التقييم (O-12).
+              dispatch({ type: 'ui/openSheet', id: `rate:${b.id}` });
+            }}
+          >
+            نعم، وصل
+          </Button>
+          <Button variant="text" onPress={onDismiss}>
+            رجوع
+          </Button>
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+
+/* ── O-11.4/O-11.5: ورقة أسباب ثم تأكيد الإدارة ─────────────────────── */
+
+export function ReasonThenAdminSheet({
+  bookingId,
+  title,
+  reasons,
+  confirmLine,
+  action,
+  onDismiss,
+}: {
+  bookingId: string;
+  title: string;
+  reasons: readonly string[];
+  confirmLine: string;
+  action: (bookingId: string, reason: string) => void;
+  onDismiss: () => void;
+}) {
+  const [reason, setReason] = useState<string | undefined>(undefined);
+  const [note, setNote] = useState('');
+  return (
+    <Sheet label={title} onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        <Radio label="السبب" items={reasons.map((r) => ({ value: r, label: r }))} value={reason} onChange={setReason} />
+        {reason === 'سبب آخر' ? (
+          <TextArea label="ملاحظة" value={note} onChange={setNote} caption="تصل إلى الإدارة." />
+        ) : null}
+        {reason ? (
+          <>
+            <p className="sim-form-section__caption">{confirmLine}</p>
+            <div className="sim-sheet__actions">
+              <Button
+                variant="primary"
+                onPress={() => {
+                  action(bookingId, reason === 'سبب آخر' && note.trim() ? note.trim() : reason);
+                  onDismiss();
+                }}
+              >
+                أرسل للإدارة
+              </Button>
+              <Button variant="text" onPress={onDismiss}>
+                رجوع
+              </Button>
+            </div>
+          </>
+        ) : null}
+      </div>
+    </Sheet>
+  );
+}
+
+export function NotArrivedSheet({ bookingId, onDismiss }: { bookingId: string; onDismiss: () => void }) {
+  const dispatch = useSimDispatch();
+  return (
+    <ReasonThenAdminSheet
+      bookingId={bookingId}
+      title="ماذا حدث؟"
+      reasons={NOT_ARRIVED_REASONS}
+      confirmLine="سينتقل الحجز إلى الإدارة، وتتواصل الإدارة معكما."
+      action={(id, reason) => dispatch({ type: 'booking/ownerNotArrived', bookingId: id, reason })}
+      onDismiss={onDismiss}
+    />
+  );
+}
+
+export function ProblemSheet({ bookingId, onDismiss }: { bookingId: string; onDismiss: () => void }) {
+  const dispatch = useSimDispatch();
+  return (
+    <ReasonThenAdminSheet
+      bookingId={bookingId}
+      title="ما المشكلة؟"
+      reasons={PROBLEM_REASONS}
+      confirmLine="سينتقل الحجز إلى الإدارة، وتتواصل الإدارة معكما."
+      action={(id, reason) => dispatch({ type: 'booking/ownerProblem', bookingId: id, reason })}
+      onDismiss={onDismiss}
+    />
+  );
+}
+
+/* ── O-11.6: استلمت المبلغ (حجز واحد — النسخة المتعددة في O-15) ─────── */
+
+export function ReceivedMoneySheet({ bookingId, onDismiss }: { bookingId: string; onDismiss: () => void }) {
+  const dispatch = useSimDispatch();
+  const { b, driverName } = useBooking(bookingId);
+  if (!b || !b.cod) return null;
+  return (
+    <Sheet label={`هل استلمت ${moneyD(b.cod.amount)} د من ${driverName}؟`} onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        <div className="sim-sheet__actions">
+          <Button
+            variant="primary"
+            onPress={() => {
+              dispatch({ type: 'booking/ownerReceivedMoney', bookingIds: [b.id] });
+              onDismiss();
+            }}
+          >
+            نعم، استلمت {moneyD(b.cod.amount)} د
+          </Button>
+          <Button variant="text" onPress={onDismiss}>
+            رجوع
+          </Button>
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+
+/* ── O-12: التقييم ───────────────────────────────────────────────────── */
+
+export function RateSheet({ bookingId, onDismiss, presetStars }: { bookingId: string; onDismiss: () => void; presetStars?: number }) {
+  const dispatch = useSimDispatch();
+  const { b, driverName } = useBooking(bookingId);
+  const [stars, setStars] = useState(presetStars ?? 0);
+  const [reason, setReason] = useState<string | undefined>(undefined);
+  if (!b) return null;
+  const low = stars === 1 || stars === 2;
+  const ready = stars >= 1 && (!low || reason !== undefined);
+  return (
+    <Sheet label={`كيف كان ${driverName}؟`} onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        <p className="sim-form-section__caption">التقييم مرة واحدة، ولا يتغير.</p>
+        <RatingStars mode="input" value={stars} onChange={setStars} />
+        {low ? (
+          <Radio
+            label="ماذا حدث؟"
+            items={LOW_RATING_REASONS.map((r) => ({ value: r, label: r }))}
+            value={reason}
+            onChange={setReason}
+          />
+        ) : null}
+        <div className="sim-sheet__actions">
+          <Button
+            variant="primary"
+            disabled={!ready}
+            onPress={() => {
+              dispatch({ type: 'booking/rate', bookingId: b.id, stars, ...(reason ? { reason } : {}) });
+              onDismiss();
+            }}
+          >
+            أرسل التقييم
+          </Button>
+          <Button variant="text" onPress={onDismiss}>
+            لاحقًا
+          </Button>
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+
+/* ── G-09: الإلغاء على خطوتين ───────────────────────────────────────── */
+
+export function CancelBookingSheet({ bookingId, onDismiss }: { bookingId: string; onDismiss: () => void }) {
+  const dispatch = useSimDispatch();
+  const { b } = useBooking(bookingId);
+  const [reason, setReason] = useState<string | undefined>(undefined);
+  const [note, setNote] = useState('');
+  if (!b) return null;
+  const afterDriver = b.state !== 'awaitingDriver';
+  const verb = afterDriver ? 'ألغِ الحجز' : 'ألغِ الطلب';
+  return (
+    <Sheet label={afterDriver ? 'ألغِ الحجز؟' : 'ألغِ الطلب؟'} onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        {afterDriver ? (
+          <>
+            <p className="sim-form-section__caption">اختر سبب الإلغاء:</p>
+            <Radio label="السبب" items={OWNER_CANCEL_REASONS.map((r) => ({ value: r, label: r }))} value={reason} onChange={setReason} />
+            {reason === 'سبب آخر' ? <TextArea label="ملاحظة" value={note} onChange={setNote} /> : null}
+          </>
+        ) : (
+          <p className="sim-form-section__caption">لم يرد السائق بعد، ويُلغى الطلب بلا سبب [قرار 11].</p>
+        )}
+        <div className="sim-sheet__actions">
+          <Button
+            variant="danger"
+            disabled={afterDriver && reason === undefined}
+            onPress={() => {
+              dispatch({
+                type: 'booking/cancel',
+                bookingId: b.id,
+                by: 'owner',
+                reason: afterDriver ? (reason === 'سبب آخر' && note.trim() ? note.trim() : reason ?? '') : '',
+              });
+              onDismiss();
+            }}
+          >
+            نعم، {verb}
+          </Button>
+          <Button variant="text" onPress={onDismiss}>
+            رجوع
+          </Button>
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+
+/* ── G-06: بلّغ الإدارة (من داخل حجز) ────────────────────────────────── */
+
+export function ReportBookingSheet({ onDismiss }: { onDismiss: () => void }) {
+  const [reason, setReason] = useState<string | undefined>(undefined);
+  const [note, setNote] = useState('');
+  const [sent, setSent] = useState(false);
+  return (
+    <Sheet label="بلّغ الإدارة" onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        {sent ? (
+          <InlineBanner tone="info" label="وصل البلاغ إلى الإدارة، وستتواصل معكما." />
+        ) : (
+          <>
+            <Radio label="السبب" items={REPORT_REASONS.map((r) => ({ value: r, label: r }))} value={reason} onChange={setReason} />
+            {reason === 'سبب آخر' ? (
+              <TextArea label="ملاحظة" value={note} onChange={setNote} caption="الملاحظة إلزامية مع «سبب آخر»." />
+            ) : null}
+            <div className="sim-sheet__actions">
+              <Button
+                variant="primary"
+                disabled={reason === undefined || (reason === 'سبب آخر' && note.trim().length < 2)}
+                onPress={() => setSent(true)}
+              >
+                أرسل البلاغ
+              </Button>
+            </div>
+          </>
+        )}
+      </div>
+    </Sheet>
+  );
+}
+
+/* ── O-02: ورقة الفلتر ──────────────────────────────────────────────── */
+
+export function FilterSheet({ which, onDismiss }: { which: 'from' | 'to' | 'day' | 'vehicle'; onDismiss: () => void }) {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const filters = state.delivery.filters;
+  const titles: Record<string, string> = { from: 'من أين؟', to: 'إلى أين؟', day: 'أي يوم؟', vehicle: 'نوع السيارة' };
+  const pick = (value: string) => {
+    dispatch({ type: 'delivery/filters', patch: { [which]: value } as Partial<DeliveryFilters> });
+    onDismiss();
+  };
+  const rows: Array<{ label: string; caption?: string; value: string }> = (() => {
+    if (which === 'day') {
+      return [
+        { label: 'أي يوم', value: '' },
+        ...WEEK_DAYS.map((d, i) => ({
+          label: d,
+          value: d,
+          caption: i === 4 ? 'اليوم' : i === 5 ? 'غداً' : undefined,
+        })),
+      ];
+    }
+    if (which === 'vehicle') {
+      return [
+        { label: 'أي نوع', value: '' },
+        { value: 'بكب', label: 'بكب', caption: 'أغراض متوسطة حتى نحو 300 كغ' },
+        { value: 'فان صغير', label: 'فان صغير', caption: 'أثاث خفيف وأغراض كبيرة حتى نحو 500 كغ' },
+        { value: 'سيارة صغيرة', label: 'سيارة صغيرة', caption: 'طرود صغيرة حتى نحو 80 كغ' },
+        { value: 'فان كبير', label: 'فان كبير', caption: 'أثاث وأغراض كبيرة' },
+        { value: 'شاحنة صغيرة', label: 'شاحنة صغيرة', caption: 'حمولات ثقيلة' },
+      ];
+    }
+    // المحافظات: محافظة المشروع أولًا بعد «أي محافظة».
+    const projectGov = state.project === 'yasmine' ? 'عمّان' : 'عمّان';
+    const rest = GOVERNORATES.filter((g) => g !== projectGov);
+    return [
+      { label: 'أي محافظة', value: '' },
+      { label: projectGov, value: projectGov, caption: 'محافظة مشروعك' },
+      ...rest.map((g) => ({ label: g, value: g })),
+    ];
+  })();
+  const current = filters[which];
+  return (
+    <Sheet label={titles[which]!} onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        {which === 'to' ? <p className="sim-form-section__caption">يمكن أن تكون محافظة الجلب نفسها.</p> : null}
+        <div className="sim-rows">
+          {rows.map((r) => (
+            <ObjectRow
+              key={r.value}
+              label={r.label}
+              caption={r.caption}
+              trailing={current === r.value ? <SelectedIcon size={20} /> : undefined}
+              onPress={() => pick(r.value)}
+            />
+          ))}
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+
+/* ── O-03: أريد سائقاً لهذا الطريق ──────────────────────────────────── */
+
+export function RoadRequestSheet({ onDismiss }: { onDismiss: () => void }) {
+  const state = useSim();
+ = useState(state.delivery.filters.from || 'عمّان');
+  const [to, setTo] = useState(state.delivery.filters.to || 'الزرقاء');
+  const [day, setDay] = useState(state.delivery.filters.day || '');
+  const [sent, setSent] = useState(false);
+  const [picking, setPicking] = useState<'from' | 'to' | 'day' | null>(null);
+
+  if (sent) {
+    return (
+      <Sheet label="هل تحتاج سائقاً لهذا الطريق؟" onDismiss={onDismiss}>
+        <div className="sim-sheet__body">
+          <InlineBanner tone="info" label="أُرسل طلبك إلى الإدارة لتبحث عن سائقين لهذا الطريق." />
+        </div>
+      </Sheet>
+    );
+  }
+
+  // اختيار قيمة حقل واحد (نمط O-02 نفسه — قيمة واحدة لفلتر واحد).
+  if (picking) {
+    const options =
+      picking === 'day'
+        ? ['أي يوم', ...WEEK_DAYS]
+        : ['أي محافظة', ...GOVERNORATES];
+    const current = picking === 'from' ? from : picking === 'to' ? to : day;
+    return (
+      <Sheet label={picking === 'from' ? 'من أين؟' : picking === 'to' ? 'إلى أين؟' : 'أي يوم؟'} onDismiss={() => setPicking(null)}>
+        <div className="sim-sheet__body">
+          <div className="sim-rows">
+            {options.map((o) => {
+              const value = o.startsWith('أي') ? '' : o;
+              return (
+                <ObjectRow
+                  key={o}
+                  label={o}
+                  trailing={current === value ? <SelectedIcon size={20} /> : undefined}
+                  onPress={() => {
+                    if (picking === 'from') setFrom(value);
+                    else if (picking === 'to') setTo(value);
+                    else setDay(value);
+                    setPicking(null);
+                  }}
+                />
+              );
+            })}
+          </div>
+        </div>
+      </Sheet>
+    );
+  }
+
+  return (
+    <Sheet label="هل تحتاج سائقاً لهذا الطريق؟" onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        <p className="sim-form-section__caption">نرسل طلبك إلى الإدارة لتبحث عن سائقين لهذا الطريق.</p>
+        <div className="sim-rows">
+          <ObjectRow label={`من: ${from}`} onPress={() => setPicking('from')} />
+          <ObjectRow label={`إلى: ${to}`} onPress={() => setPicking('to')} />
+          <ObjectRow label={`اليوم: ${day || 'أي يوم'}`} onPress={() => setPicking('day')} />
+        </div>
+        <div className="sim-sheet__actions">
+          <Button variant="primary" disabled={!from || !to} onPress={() => setSent(true)}>
+            أرسل الطلب
+          </Button>
+        </div>
+      </div>
+    </Sheet>
+  );
+}
