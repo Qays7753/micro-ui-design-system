@@ -114,6 +114,27 @@ export interface CodMoney {
   ownerConfirmedHandover?: boolean;
 }
 
+/**
+ * الاقتراح المفتوح (G-08 — الكونسبت §6.2): سعر أو موعد جديد يقترحه أحد
+ * الطرفين بعد التأكيد، ويرد الطرف الآخر من بطاقة الخطوة التالية (2.2.6).
+ * يسقط وحده حين يُغلق الحجز.
+ */
+export interface BookingSuggestion {
+  /** من اقترح: صاحب المشروع أو السائق. */
+  by: 'owner' | 'driver';
+  /** السعر الجديد (فلس) إن اقترح سعرًا. */
+  price?: number;
+  /** الوقت الجديد إن اقترح موعدًا — تاريخ التوصيل ووقت الوصول (ورقائق O-05 نفسها). */
+  deliveryDate?: string;
+  arrival?: ArrivalChoice;
+  /** وقت جلب جديد (السائق وحده، قبل الاستلام). */
+  pickup?: string;
+  /** أجرة الإرجاع الكاملة مع الإرجاع (قرار 19 — بعد «أرجعت الغرض»). */
+  returnFee?: boolean;
+  /** متى أُرسل. */
+  suggestedAt: string;
+}
+
 /** الحمولة (O-05 القسم 4 — لا تظهر في اليوم الكامل). */
 export interface BookingLoad {
   category: string;
@@ -208,6 +229,8 @@ export interface Booking {
   state: BookingState;
   /** سبب «لم يكتمل» (ص15) في حالتي notDone. */
   notDoneReason?: NotDoneReason;
+  /** الاقتراح المفتوح (G-08) — واحد في كل مرة. */
+  suggestion?: BookingSuggestion;
   events: BookingEvents;
 }
 
