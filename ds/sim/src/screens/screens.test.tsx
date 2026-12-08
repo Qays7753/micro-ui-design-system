@@ -191,22 +191,27 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(document.querySelector('.mds-month-grid')).toBeTruthy();
   });
 
-  test('التوصيل: بطل O-09 وزوج «احجز توصيلاً» والأقسام الحية', async () => {
+  test('التوصيل (المجموعة 4): المبدّل والدليل ثم حجوزاتي بصفوف القرار والأجندة', async () => {
     await enterOwner();
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
     await press(tab);
-    // MAIN-SCREENS 2.3/3.4 (O-09): البطل «بانتظار قرارك» والأساسي «احجز
-    // توصيلاً» (بلا PageHeader — زر الترويسة القديم رحل).
+    // O-01: شاشة تصفح — المبدّل «السائقون/حجوزاتي» والفلاتر وسطر النتيجة
+    // وشبكة DriverCard الحقيقية، وبطاقة «قدّم كسائق» آخر القائمة.
+    expect(screen.getAllByText('السائقون').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('حجوزاتي')).toBeTruthy();
+    expect(screen.getByText('من: أي محافظة')).toBeTruthy();
+    expect(document.querySelectorAll('.mds-driver-card').length).toBe(2);
+    expect(screen.getByText('هل تعمل سائقاً؟')).toBeTruthy();
+    // O-09: البطل «بانتظار قرارك» والأساسي «احجز توصيلاً» وصفوف القرار
+    // بأزرارها المباشرة وأجندة القادمة.
+    await press(screen.getAllByText('حجوزاتي').find((b) => b.closest('button'))!);
+    expect(screen.getAllByText('بانتظار قرارك').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('احجز توصيلاً')).toBeTruthy();
-    expect(screen.queryByText('اطلب توصيلاً')).toBeNull();
-    expect(screen.getByText('بانتظار قرارك')).toBeTruthy();
-    // بطاقة التوصيل الحقيقية: «إلى مرج الحمام» وعروضها في ملاحظتها،
-    //  وبطاقة الجارية DriverJobCard الحقيقية لت3
-    expect(screen.getByText(/إلى مرج الحمام/)).toBeTruthy();
-    expect(screen.getAllByText(/ت1 · من طبربور/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/ت3 · إلى الزرقاء، حي معصوم/)).toBeTruthy();
-    expect(document.querySelector('.mds-delivery-request-card')).toBeTruthy();
-    expect(document.querySelector('.mds-driver-job')).toBeTruthy();
+    expect(screen.getByText('يطلب عمر الزعبي 3.5 د')).toBeTruthy();
+    expect(screen.getAllByText('وافق').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('سلّم عمر الزعبي الغرض إلى سلمى الحوراني')).toBeTruthy();
+    expect(screen.getByText('القادمة')).toBeTruthy();
+    expect(screen.getByText('المنتهية')).toBeTruthy();
   });
 
   test('السوق: the 5 visible listings in the grid, the search narrows it', async () => {
