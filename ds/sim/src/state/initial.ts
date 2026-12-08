@@ -2,8 +2,9 @@
  * The initial state — §5.2 verbatim, assembled by the data module, plus the
  * neutral shell defaults (role screen, tab order ب, everything off).
  */
-import { DEBTS, DELIVERIES, DRIVERS, LISTINGS, MOVEMENTS, NOTIFICATIONS, ORDERS, REEF, DRIVERS_QUEUE, REPORTS_QUEUE, REVIEW_QUEUE } from '../data';
+import { DEBTS, DELIVERIES, DRIVERS, LISTINGS, MOVEMENTS, NOTIFICATIONS, ORDERS, REEF, DRIVERS_QUEUE, REPORTS_QUEUE, REVIEW_QUEUE, BOOKINGS, BOOKING_DRIVERS } from '../data';
 import type { SimState, TasksState, UiState } from './types';
+import type { DeliveryUiState } from '../delivery/types';
 import { todayISO } from './clock';
 
 export function initialUi(): UiState {
@@ -27,6 +28,23 @@ export function initialTasks(): TasksState {
   return { current: null, statuses: Array(17).fill(null), startedAt: null, taps: 0, errors: 0 };
 }
 
+/** المجموعة 4 — شريحة واجهة التوصيل الابتدائية (O-01 يفتح على «السائقون»). */
+export function initialDeliveryUi(): DeliveryUiState {
+  return {
+    segment: 'drivers',
+    filters: { from: '', to: '', day: '', vehicle: '', favoritesOnly: false },
+    filterSheet: null,
+    openDriverId: null,
+    openBookingId: null,
+    driverSegment: 'requests',
+    selectionFor: null,
+    draft: null,
+    editOf: null,
+    guestSegment: 'market',
+    guestFromShare: false,
+  };
+}
+
 export function initialState(): SimState {
   return {
     version: 1,
@@ -44,6 +62,11 @@ export function initialState(): SimState {
     orders: [...ORDERS, ...REEF.orders].map((o) => ({ ...o })),
     deliveries: DELIVERIES.map((d) => ({ ...d, quotes: d.quotes.map((q) => ({ ...q })) })),
     drivers: DRIVERS.map((d) => ({ ...d, areas: [...d.areas], attachments: [...d.attachments] })),
+    /* المجموعة 4 — الحجوزات الحية (نسخ عميقة من BOOKINGS وBOOKING_DRIVERS):
+       الأفعال تعدّلها في المخفّض، وثوابت البيانات نفسها لا تُمَس. */
+    bookings: BOOKINGS.map((b) => ({ ...b, events: { ...b.events }, cod: b.cod ? { ...b.cod } : null, load: b.load ? { ...b.load } : null })),
+    bookingDrivers: BOOKING_DRIVERS.map((d) => ({ ...d, home: { ...d.home }, vehicle: { ...d.vehicle }, routes: d.routes.map((r) => ({ ...r })), rating: 'isNew' in d.rating ? { isNew: true } : { ...d.rating } })),
+    delivery: initialDeliveryUi(),
     listings: LISTINGS.map((l) => ({
       ...l,
       tiers: l.tiers?.map((t) => ({ ...t })),
