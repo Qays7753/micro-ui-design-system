@@ -9,7 +9,7 @@
  * الأوقات بساعة المحاكاة المثبتة SIM_NOW — كل حدث يسجَّل بها فتصير
  * الانتقالات حتمية في الاختبارات.
  */
-import type { ArrivalChoice, Booking, BookingKind, BookingSuggestion, BookingState } from '../data/bookings';
+import type { ArrivalChoice, BookingKind, BookingSuggestion, BookingState } from '../data/bookings';
 
 /** حمولة الاقتراح بلا صاحبه ووقته (يملؤهما المخفّض). */
 type SuggestPayload = Omit<BookingSuggestion, 'by' | 'suggestedAt'>;
