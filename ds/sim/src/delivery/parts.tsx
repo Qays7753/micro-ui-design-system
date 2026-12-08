@@ -44,6 +44,12 @@ import type { NeedsDecision } from './types';
 import { FINISHED_STATES, UPCOMING_STATES } from './types';
 import { dateDisplay } from '../format';
 import { simPhotoDataUrl, moneyText } from '../screens/parts';
+import { SuggestionSection } from '../screens/owner/SuggestSheet';
+
+/** قسم الاقتراح داخل البطاقة (2.2.6) — من ملف G-08. */
+function SuggestionSectionInline({ b, viewer }: { b: Booking; viewer: 'owner' | 'driver' }) {
+  return <SuggestionSection b={b} viewer={viewer} />;
+}
 
 /** ساعتان بالإضافة إلى اللحظة (نوافذ المهل 3.2 — ساعة «لم يحضر» و48 ساعة
  *  للتقييم والاعتراض) — نسخة محلية من داخل bookings.ts غير المصدّرة. */
@@ -526,6 +532,7 @@ export function NextActionView({
     >
       {card.primary?.kind === 'contact' && contactBar ? contactBar : null}
       {card.secondaryContact && contactBar && card.primary?.kind !== 'contact' ? contactBar : null}
+      {b.suggestion ? <SuggestionSectionInline b={b} viewer={viewer} /> : null}
     </NextActionCard>
   );
 }

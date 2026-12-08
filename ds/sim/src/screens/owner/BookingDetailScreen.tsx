@@ -108,6 +108,8 @@ export function BookingDetailScreen() {
   // قائمة «⋯» (3.4.1 menu + انسخ رقم الحجز).
   const menu: string[] = [
     ...new Set([
+      // G-08: الاقتراح في المؤكد والمع السائق والتعذّر (معطل إن وُجد مفتوح).
+      ...(['confirmed', 'withDriver', 'failed'].includes(b.state) && !b.suggestion ? ['اقترح تغيير السعر أو الموعد'] : []),
       ...(b.state === 'awaitingDriver' || b.state === 'confirmed' ? ['ألغِ الطلب'] : []),
       ...(b.state === 'confirmed' ? ['ألغِ الحجز'] : []),
       ...(['confirmed', 'withDriver', 'failed', 'delivered', 'done', 'notDone', 'withAdmin'].includes(b.state)
@@ -118,6 +120,10 @@ export function BookingDetailScreen() {
   ];
   const menuRun = (item: string) => {
     setMenuOpen(false);
+    if (item === 'اقترح تغيير السعر أو الموعد') {
+      dispatch({ type: 'ui/openSheet', id: `suggest:${b.id}` });
+      return;
+    }
     if (item === 'ألغِ الطلب' || item === 'ألغِ الحجز') {
       dispatch({ type: 'ui/openSheet', id: `cancelBooking:${b.id}` });
       return;

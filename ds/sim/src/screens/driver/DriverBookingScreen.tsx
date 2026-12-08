@@ -70,9 +70,11 @@ export function DriverBookingScreen() {
     'سلّمت المبلغ': () => dispatch({ type: 'ui/openSheet', id: `handedMoney:${b.id}` }),
     'غير صحيح': () => dispatch({ type: 'ui/openSheet', id: `objection:${b.id}` }),
     'بلّغ الإدارة': () => dispatch({ type: 'ui/openSheet', id: `reportBooking:${b.id}` }),
+    'اقترح أجرة الإرجاع': () => dispatch({ type: 'ui/openSheet', id: `returnFee:${b.id}` }),
   };
 
   const menu: string[] = [];
+  if (['confirmed', 'withDriver', 'failed'].includes(b.state) && !b.suggestion) menu.push('اقترح تغيير السعر أو الموعد');
   if (['confirmed', 'awaitingDriver'].includes(b.state)) menu.push('ألغِ الحجز');
   if (['confirmed', 'withDriver', 'failed', 'delivered', 'done', 'notDone', 'withAdmin'].includes(b.state)) {
     menu.push('بلّغ الإدارة');
@@ -176,7 +178,9 @@ export function DriverBookingScreen() {
           items={menu}
           onRun={(item) => {
             setMenuOpen(false);
-            if (item === 'ألغِ الحجز') {
+            if (item === 'اقترح تغيير السعر أو الموعد') {
+              dispatch({ type: 'ui/openSheet', id: `suggest:${b.id}` });
+            } else if (item === 'ألغِ الحجز') {
               dispatch({ type: 'ui/openSheet', id: `cancelDriver:${b.id}` });
             } else if (item === 'بلّغ الإدارة') {
               dispatch({ type: 'ui/openSheet', id: `reportBooking:${b.id}` });

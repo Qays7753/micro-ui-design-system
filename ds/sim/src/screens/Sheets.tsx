@@ -1678,6 +1678,7 @@ function IssueSheet({ deliveryId, onDismiss }: { deliveryId: string; onDismiss: 
 // وورقة «مبالغ لدى السائقين» المؤقتة حتى تُبنى O-15 في خطوة لاحقة.
 import { BookingFormSheet, SameDriverSheet } from './owner/BookingFormSheet';
 import { GuestLoginSheet } from './market/GuestDelivery';
+import { ReturnFeeSheet, SuggestSheet } from './owner/SuggestSheet';
 import {
   DriverAcceptAllSheet,
   DriverAcceptSheet,
@@ -1837,6 +1838,12 @@ export function SharedSheets() {
         </div>
       </Sheet>
     );
+  }
+  if (sheet.startsWith('suggest:')) {
+    return <SuggestSheet bookingId={sheet.slice('suggest:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('returnFee:')) {
+    return <ReturnFeeSheet bookingId={sheet.slice('returnFee:'.length)} onDismiss={close} />;
   }
   if (sheet.startsWith('rejectPrice:')) {
     return <RejectPriceSheet bookingId={sheet.slice('rejectPrice:'.length)} onDismiss={close} />;
