@@ -1,9 +1,9 @@
 /**
- * SA7ب — the driver's screens (§5.1 السائق): no TabBar, the SegmentedControl
- * «الطلبات» / «مهامي» switches the two parts, and every job rides the REAL
- * DriverJobCard (§4.8) — ت4 the card's own quote form (AmountField + its
- * one primary), ت1 the awaiting-owner area, ت3 the EvidenceSlot +
- * SlideToConfirm, and «السجل» the real Disclosure with the done rows.
+ * المجموعة 4 — واجهة السائق (مواصفة 3.3 الجزء 9): TabBar رباعي (9.0)
+ * «الطلبات» و«عملي» و«سجلّي» و«ملفي»، والدخول على الطلبات حيث يوجد طلب
+ * جديد بانتظار رده (س1 — B-20931)، و«بانتظار موافقتهم على السعر» (س2 —
+ * B-20925)، وعملي بحجوزاته المؤكدة وزر الإجراء في الصف (س3)، وسجلّي
+ * بتقييمه وأجزائه الثلاثة، وملفي بحالته واستقبال الطلبات.
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, test } from 'vitest';
@@ -16,6 +16,7 @@ async function press(el: Element) {
   const target = el.closest('button') ?? el;
   fireEvent.pointerDown(target, { pointerId: 1 });
   fireEvent.pointerUp(target, { pointerId: 1 });
+  fireEvent.click(target);
   await act(async () => {
     await new Promise((r) => setTimeout(r, 60));
   });
@@ -35,83 +36,95 @@ async function enterDriver() {
   await press(screen.getByText('عمر الزعبي'));
 }
 
-describe('SA7ب — the driver screens (§5.1)', () => {
-  test('الطلبات: ت4 awaits HIS quote and ت1 awaits the owner decision — real DriverJobCards', async () => {
+/** يفتح تبويبًا من شريط السائق الرباعي (9.0). */
+async function openTab(label: string) {
+  const tab = screen.getAllByRole('tab').find((b) => b.textContent?.includes(label));
+  expect(tab).toBeTruthy();
+  await press(tab!);
+}
+
+describe('المجموعة 4 — واجهة السائق (الجزء 9)', () => {
+  test('D-05 الطلبات: البطل والأربعة تبويبات، وطلب جديد بانتظار رده (س1)، وبانتظار موافقتهم (س2)', async () => {
     await enterDriver();
-    // MAIN-SCREENS 1.2/2.3 (D-05): لا PageHeader — h1 مخفي باسم الشاشة،
-    // والبطل «طلبات جديدة»، والمبدّل عنصرا التبويب.
-    expect(screen.getAllByText('التوصيل — الطلبات').length).toBeGreaterThanOrEqual(1);
+    // 9.0: أربعة تبويبات على الشريط السفلي (التسمية وحدها — الشارة
+    // رقم منفصل داخل خانة البداية).
+    const tabs = screen.getAllByRole('tab');
+    expect(tabs.length).toBe(4);
+    expect(tabs.map((t) => t.textContent).join(' ')).toContain('الطلبات');
+    expect(tabs.map((t) => t.textContent).join(' ')).toContain('عملي');
+    expect(tabs.map((t) => t.textContent).join(' ')).toContain('سجلّي');
+    expect(tabs.map((t) => t.textContent).join(' ')).toContain('ملفي');
+    // 2.3 (D-05): بطل «طلبات جديدة» بعدد ما لم يُرد عليه، والسطر الثالث.
     expect(screen.getByText('طلبات جديدة')).toBeTruthy();
-    expect(screen.getByText('الطلبات')).toBeTruthy();
-    expect(screen.getByText('مهامي')).toBeTruthy();
-    // No TabBar for the driver (9.1: عنصران فقط).
-    expect(screen.queryByRole('tablist')).toBeNull();
-    // ت4: the real card — the spec's title «إلى <المنطقة>", both
-    // LocationSlots, the ContactBar, and the card's own quote form (ر4.1)
-    // with its ONE primary.
-    expect(screen.getByText('إلى إربد، شارع الجامعة')).toBeTruthy();
-    // JobTrack: both cards carry the stages row (ق1: exactly one current).
-    expect(screen.getAllByText('بانتظار عرض السعر').length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText('اتصل').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('سعرك')).toBeTruthy();
-    expect(screen.getByText('أرسل العرض')).toBeTruthy();
-    // ت1: his quote awaits the owner — the awaiting-owner area with the
-    // real StatusBadge, and the JobTrack at «عرض سعر وصل».
-    expect(screen.getByText('إلى مرج الحمام')).toBeTruthy();
-    expect(screen.getByText('عرضك 3 د بانتظار قرار المالك')).toBeTruthy();
-    expect(screen.getAllByText('بانتظار قرار المالك').length).toBeGreaterThanOrEqual(1);
-    // Both jobs are the real component (§4.8) — no marker anywhere.
-    expect(document.querySelectorAll('.mds-driver-job').length).toBe(2);
-    expect(document.querySelector('[data-sim-later]')).toBeNull();
+    expect(screen.getAllByText('1').length).toBeGreaterThanOrEqual(1);
+    // س1: الطلب الجديد (B-20931) صفًا في الأجندة — الضغط يفتح D-06.
+    expect(screen.getAllByText('20931').length).toBeGreaterThanOrEqual(1);
+    // س2: بانتظار موافقتهم على السعر (B-20925 عرض 3.5 د).
+    expect(screen.getByText('بانتظار موافقتهم على السعر')).toBeTruthy();
+    expect(screen.getAllByText('20925').length).toBeGreaterThanOrEqual(1);
   });
 
-  test('مهامي: ت3 in progress with the EvidenceSlot + slide, and السجل the real Disclosure (ت2)', async () => {
+  test('D-06: تفاصيل الطلب الجديد — بطاقة س1 بزرّيها «وافق» و«اعتذر»، وقسم المشروع، والمسار', async () => {
     await enterDriver();
-    await press(screen.getByText('مهامي'));
-    // ت3: the real card with the EvidenceSlot (the photo proof) and the
-    // slide-to-confirm (disabled until the photo is captured).
-    expect(screen.getByText('إلى الزرقاء، حي معصوم')).toBeTruthy();
-    expect(screen.getByText('إثبات التسليم')).toBeTruthy();
-    expect(document.querySelector('.mds-evidence-slot')).toBeTruthy();
-    expect(document.querySelector('.mds-slide-confirm')).toBeTruthy();
-    // The slide stays disabled until the photo is captured (ر4.3) — the
-    // capture tile is a plain onClick button (not the pointer press path).
-    expect(document.querySelector('.mds-slide-confirm--disabled')).toBeTruthy();
-    fireEvent.click(screen.getByText('التقط صورة'));
+    await press(screen.getAllByText('20931')[0]!);
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 60));
+      await new Promise((r) => setTimeout(r, 120));
     });
-    expect(document.querySelector('.mds-slide-confirm--disabled')).toBeNull();
-    // «السجل» is the REAL Disclosure with the done row (ت2).
-    expect(document.querySelector('.mds-disclosure')).toBeTruthy();
-    expect(screen.getByText('السجل')).toBeTruthy();
-    expect(screen.getByText(/ت2 · إلى الزرقاء، حي معصوم · تمّ/)).toBeTruthy();
+    expect(screen.getByText('طلب جديد من ورشة الياسمين.')).toBeTruthy();
+    expect(screen.getAllByText('وافق').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('اعتذر')).toBeTruthy();
+    // قسم المشروع أولًا (13.4.2).
+    expect(screen.getByText('المشروع')).toBeTruthy();
+    expect(screen.getAllByText('اتصل').length).toBeGreaterThanOrEqual(1);
   });
 
-  test('the driver ContextBar: مربع الحساب الشخصي (سائق) ولا ورقة مشاريع', async () => {
+  test('D-08 عملي: بطل عمل اليوم، والحجز المؤكد بزره في الصف (س3 «استلمت»)', async () => {
     await enterDriver();
-    // MAIN-SCREENS 1.2 (9.0): مربع الحساب في الدور الشخصي يعرض صورة السائق
-    // واسمه و«سائق» — لا شعار المشروع (الشاشات الرئيسية للسائق).
-    expect(screen.getByText('عمر الزعبي')).toBeTruthy();
-    expect(screen.getByText('سائق')).toBeTruthy();
-    expect(screen.queryByText('ورشة الياسمين للخياطة')).toBeNull();
-    // المجموعة 3 (§5.1/§5.7): مربع الحساب يفتح لوحة الحساب للسائق أيضًا —
-    // بلا قسم «مشاريعي» (واجهة واحدة) وبلا «إعدادات المشروع»، وبها
-    // الإعدادات والخروج والإصدار.
-    await press(screen.getByText('عمر الزعبي'));
-    await screen.findByText('سجّل الخروج');
-    expect(screen.queryByText('مشاريعي')).toBeNull();
-    expect(screen.queryByText('حلويات بيت الريف')).toBeNull();
-    expect(screen.queryByText('إعدادات المشروع')).toBeNull();
-    expect(screen.getByText('إعدادات التطبيق')).toBeTruthy();
-    expect(screen.getByText('إعدادات الحساب')).toBeTruthy();
+    await openTab('عملي');
+    expect(screen.getByText('عمل اليوم')).toBeTruthy();
+    // الحجوزات المؤكدة (س3) — زر الإجراء التالي «استلمت» في كل صف.
+    expect(screen.getAllByText('استلمت').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('20912').length).toBeGreaterThanOrEqual(1);
   });
 
-  test('the segments switch the two screens through the store', async () => {
+  test('D-11 سجلّي: التقييم والأجزاء الثلاثة، وD-13 ملفي: الحالة والاستقبال', async () => {
     await enterDriver();
-    await press(screen.getByText('مهامي'));
-    // Back to الطلبات through the segment.
-    await press(screen.getByText('الطلبات'));
-    expect(screen.getByText('إلى إربد، شارع الجامعة')).toBeTruthy();
+    await openTab('سجلّي');
+    expect(screen.getByText('تقييمك')).toBeTruthy();
+    expect(screen.getByText('توصيلاتي')).toBeTruthy();
+    expect(screen.getByText('تقييماتي')).toBeTruthy();
+    expect(screen.getByText('مبالغ لديك')).toBeTruthy();
+    // توصيلاتي: الأحدث أولًا (B-20801 مكتمل).
+    expect(screen.getAllByText('20801').length).toBeGreaterThanOrEqual(1);
+
+    await openTab('ملفي');
+    expect(screen.getAllByText('الحالة').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('تستقبل الطلبات')).toBeTruthy();
+    expect(screen.getByText('أوقف الاستقبال')).toBeTruthy();
+    expect(screen.getByText('خطوطي الثابتة')).toBeTruthy();
+    expect(screen.getByText('أسعاري')).toBeTruthy();
+    expect(screen.getByText('معلوماتي')).toBeTruthy();
+  });
+
+  test('D-13: إيقاف الاستقبال بالتأكيد ثم استئنافه — والشريط المثبت يظهر', async () => {
+    await enterDriver();
+    await openTab('ملفي');
+    await press(screen.getByText('أوقف الاستقبال'));
+    // ConfirmSheet (13.9 من الكونسبت §4.6) — نصه وزره.
+    expect(screen.getAllByText('هل توقف استقبال الطلبات؟').length).toBeGreaterThanOrEqual(1);
+    await press(screen.getAllByText('أوقف الاستقبال').at(-1)!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    // الحالة انعكست في ملفي نفسها، والشريط المثبت أول محتوى «الطلبات» (9.0).
+    expect(screen.getByText('أوقفت الاستقبال')).toBeTruthy();
+    await openTab('الطلبات');
+    expect(screen.getByText('أوقفت استقبال الطلبات، فلا تظهر في الدليل.')).toBeTruthy();
+    await press(screen.getByText('استأنف الاستقبال'));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    await openTab('ملفي');
+    expect(screen.getAllByText('تستقبل الطلبات').length).toBeGreaterThanOrEqual(1);
   });
 });

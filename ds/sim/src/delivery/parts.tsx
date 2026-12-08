@@ -389,13 +389,13 @@ export function MoneyBlock({ b, viewer }: { b: Booking; viewer: BookingViewer })
   ];
   if (b.cod) {
     items.push(
-      { label: 'المبلغ عند التسليم', value: <Money value={moneyD(b.cod.amount)} mode="detailed" /> },
+      { label: 'المبلغ عند التسليم', value: <Money value={moneyText(b.cod.amount)} mode="detailed" /> },
       {
         label: 'المبلغ المستلم',
         value: b.cod.notReceivedReason
           ? `لم يُستلم: ${b.cod.notReceivedReason}`
           : b.cod.collectedByDriver
-            ? <Money value={moneyD(b.cod.amount)} mode="detailed" />
+            ? <Money value={moneyText(b.cod.amount)} mode="detailed" />
             : 'لم يُسجَّل بعد',
       },
       {

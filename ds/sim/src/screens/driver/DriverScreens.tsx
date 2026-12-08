@@ -45,7 +45,6 @@ import { moneyText } from '../parts';
 import {
   bookingNumber,
   driverNumber,
-  moneyD,
   resolveTimes,
 } from '../../data/bookings';
 import type { Booking } from '../../data/bookings';
@@ -274,20 +273,25 @@ export function DriverWorkScreen() {
               </div>
             </Section>
           ) : null}
-          <AgendaList
-            items={days.map(({ day, rows }) => ({
-              label: agendaDayLabel(day),
-              rows: rows.map((b) => ({
-                label: bookingNumber(b.id),
-                time: (b.pickup && b.pickup.split('T')[0] === day ? b.pickup.split('T')[1] : resolveTimes(b).arrivalStart.split('T')[1])!,
-                onPress: () => {
-                  dispatch({ type: 'delivery/openBooking', id: b.id });
-                  dispatch({ type: 'ui/navigate', screen: 'driverBooking', kind: 'forward' });
-                },
-              })),
-            }))}
-            initialDate="2026-11-27"
-          />
+          {days.map(({ day, rows }) => (
+            <Section key={day} label={agendaDayLabel(day)}>
+              <div className="sim-rows">
+                {rows.map((b) => (
+                  <BookingRowView
+                    key={`${b.id}-${day}`}
+                    b={b}
+                    viewer="driver"
+                    drivers={state.bookingDrivers}
+                    action={driverRowAction(b, dispatch)}
+                    onPress={() => {
+                      dispatch({ type: 'delivery/openBooking', id: b.id });
+                      dispatch({ type: 'ui/navigate', screen: 'driverBooking', kind: 'forward' });
+                    }}
+                  />
+                ))}
+              </div>
+            </Section>
+          ))}
         </>
       )}
     </>
@@ -371,7 +375,7 @@ export function DriverLogScreen() {
       />
       <Surface>
         <button type="button" className="sim-driver-fees" onClick={() => setFeePeriod((p) => (p === 'month' ? 'prevMonth' : p === 'prevMonth' ? 'all' : 'month'))}>
-          <MetricSmall size="sm" label={feeLabel} value={moneyD(fees)} trailing="د" />
+          <MetricSmall size="sm" label={feeLabel} value={moneyText(fees)} trailing="د" />
         </button>
         <p className="sim-delivery-empty__line">الأجور المسجّلة في الحجوزات المكتملة. الدفع يتم خارج التطبيق.</p>
       </Surface>
@@ -431,7 +435,7 @@ export function DriverLogScreen() {
         <p className="sim-delivery-empty__line">لا توجد لديك مبالغ لأحد.</p>
       ) : (
         <>
-          <Metric label="لدى أصحاب المشاريع" value={moneyD(codTotal)} trailing="د" />
+          <Metric label="لدى أصحاب المشاريع" value={moneyText(codTotal)} trailing="د" />
           <div className="sim-rows">
             {codPending.map((b) => (
               <ObjectRow
