@@ -70,6 +70,7 @@ function useBooking(id: string): Booking | null {
 
 export function DriverAcceptSheet({ bookingId, onDismiss }: { bookingId: string; onDismiss: () => void }) {
   const dispatch = useSimDispatch();
+  const { bookingDrivers } = useSim();
   const b = useBooking(bookingId);
   const [price, setPrice] = useState(b?.expectedPrice != null ? moneyText(b.expectedPrice) : '');
   const t = b ? resolveTimes(b) : null;
@@ -78,7 +79,7 @@ export function DriverAcceptSheet({ bookingId, onDismiss }: { bookingId: string;
   const priceNum = Math.round(Number.parseFloat(price) * 1000);
   const priceOk = Number.isFinite(priceNum) && priceNum > 0;
   const expected = b.expectedPrice;
-  const fixedRoute = liveDriver(useSim().bookingDrivers, b.driverId)?.routes.find(
+  const fixedRoute = liveDriver(bookingDrivers, b.driverId)?.routes.find(
     (r) => r.fromGovernorate === b.from.governorate,
   );
 
