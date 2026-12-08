@@ -167,6 +167,14 @@ class Walker:
         print(f"    [set_font {self.scale}] computed=",
               self.page.evaluate("getComputedStyle(document.documentElement).fontSize"))
 
+    def fill(self, sel, text):
+        # مثل tap: إعادة أفق التمرير قبل التعبئة (فيض 200% في RTL).
+        self.page.evaluate("document.documentElement.scrollLeft = 0")
+        el = self.page.locator(sel).first
+        el.scroll_into_view_if_needed(timeout=4000)
+        el.fill(text)
+        time.sleep(0.3)
+
 
 def walk(w: Walker):
     page = w.page
@@ -227,6 +235,42 @@ def walk(w: Walker):
     w.tap('.mds-segmented button:has-text("حجوزاتي")')
     time.sleep(0.5)
     w.shot("owner-delivery-bookings")
+    # المجموعة 4 (0.10.0): O-15 مبالغ لدى السائقين — الرابط الثانوي في
+    # زوج إجراءات «حجوزاتي» (يظهر لأن رصيدًا قائمًا)، ثم صفحة السائق.
+    w.tap('.mds-quick-actions-pair-secondary:has-text("مبالغ لدى السائقين")')
+    time.sleep(0.7)
+    w.shot("owner-balances", bottom=True)
+    w.tap('.mds-balance-row >> nth=0')
+    time.sleep(0.7)
+    w.shot("owner-balances-driver", bottom=True)
+    w.tap('button[aria-label="رجوع إلى مبالغ السائقين"]')
+    time.sleep(0.5)
+    w.tap('button[aria-label="رجوع إلى التوصيل"]')
+    time.sleep(0.6)
+    # G-09: تفاصيل الحجز المؤكد من «القادمة» ثم ورقتا الإلغاء.
+    w.tap('.mds-segmented button:has-text("حجوزاتي")')
+    time.sleep(0.5)
+    w.tap('.mds-agenda-list .mds-object-row:has-text("20897")')
+    time.sleep(0.8)
+    w.shot("owner-booking-detail", bottom=True)
+    w.tap('.mds-context-bar button[aria-label*="خيارات"]')
+    time.sleep(0.5)
+    w.shot("owner-booking-menu")
+    w.tap('.mds-sheet .mds-object-row:has-text("ألغِ الحجز")')
+    time.sleep(0.7)
+    w.shot("owner-sheet-cancel")
+    # G-08: ورقة الاقتراح من القائمة نفسها (بعد إغلاق ورقة الإلغاء).
+    w.tap('.mds-sheet-close button')
+    time.sleep(0.5)
+    w.tap('.mds-context-bar button[aria-label*="خيارات"]')
+    time.sleep(0.5)
+    w.tap('.mds-sheet .mds-object-row:has-text("اقترح تغيير السعر أو الموعد")')
+    time.sleep(0.7)
+    w.shot("owner-sheet-suggest", bottom=True)
+    w.tap('.mds-sheet-close button')
+    time.sleep(0.5)
+    w.tap('.mds-context-bar button[aria-label*="رجوع"]')
+    time.sleep(0.5)
     w.tap('.mds-tab-bar button:has-text("السوق")')
     w.shot("owner-market", bottom=True)
     # Sheets: the movement form and the project switcher.
@@ -265,6 +309,20 @@ def walk(w: Walker):
     w.tap('.mds-tab-bar button:has-text("ملفي")')
     time.sleep(0.5)
     w.shot("driver-mine", bottom=True)
+    # المجموعة 4 (0.10.0): D-09 تفاصيل حجز السائق ثم G-08 ورقة اقتراحه.
+    w.tap('.mds-tab-bar button:has-text("عملي")')
+    time.sleep(0.5)
+    w.tap('.mds-order-row:has-text("20897")')
+    time.sleep(0.8)
+    w.shot("driver-booking-detail", bottom=True)
+    w.tap('.mds-context-bar button[aria-label*="خيارات"]')
+    time.sleep(0.5)
+    w.shot("driver-booking-menu")
+    w.tap('.mds-sheet .mds-object-row:has-text("اقترح تغيير السعر أو الموعد")')
+    time.sleep(0.7)
+    w.shot("driver-sheet-suggest", bottom=True)
+    w.tap('.mds-sheet-close button')
+    time.sleep(0.5)
 
     # ── المورد ──
     page.reload(wait_until="networkidle")
@@ -292,6 +350,17 @@ def walk(w: Walker):
     w.shot("reviewer-reports")
     w.tap('.mds-tab-bar button:has-text("السائقون")')
     w.shot("reviewer-drivers")
+    # المجموعة 4 (0.10.0): A-01 شاشة إدارة التوصيل للمشرف والبحث فيها.
+    w.tap('.mds-tab-bar button:has-text("التوصيل")')
+    time.sleep(0.7)
+    w.shot("reviewer-delivery-admin", bottom=True)
+    w.fill('input[type="search"]', "1042")
+    time.sleep(0.5)
+    w.shot("reviewer-admin-search")
+    w.fill('input[type="search"]', "")
+    time.sleep(0.4)
+    w.tap('.mds-tab-bar button:has-text("المراجعة")')
+    time.sleep(0.5)
     w.tap('.mds-context-bar [aria-label*="الإشعارات"]')
     time.sleep(0.4)
     w.shot("reviewer-sheet-empty-bell")
@@ -371,17 +440,24 @@ def main():
     defects = [d for sc, ds in all_defects.items() for d in ds]
     print(f"== {engine}: {len(all_report['100']) + len(all_report['200'])} مشاهد، المشاهد مع ملاحظات: {len(bad)}، بنود معطوبة (نقرات قسرية، #35): {len(defects)}، أخطاء صفحة: {len(errors)} ==")
 
-    # Montages: 100% and 200%.
+    # Montages: 100% and 200% — three sheets per scale with the group-4
+    # scenes (O-15 وG-08 وG-09 وD-09 وA-01) woven into the role order.
     cells = ["00-role", "owner-today", "owner-finance", "owner-movements", "owner-orders",
-             "owner-calendar", "owner-delivery", "owner-market", "owner-sheet-movement",
-             "owner-sheet-project", "owner-delivery-bookings", "driver-orders", "driver-myjobs", "driver-log", "driver-mine", "supplier-listings",
-             "supplier-sheet-newlisting", "supplier-market", "reviewer-review",
-             "reviewer-reports", "reviewer-drivers", "reviewer-sheet-empty-bell",
+             "owner-calendar", "owner-delivery", "owner-delivery-bookings", "owner-balances",
+             "owner-balances-driver", "owner-booking-detail", "owner-booking-menu",
+             "owner-sheet-cancel", "owner-sheet-suggest", "owner-market", "owner-sheet-movement",
+             "owner-account-panel", "driver-orders", "driver-myjobs", "driver-log", "driver-mine",
+             "driver-booking-detail", "driver-booking-menu", "driver-sheet-suggest",
+             "supplier-listings", "supplier-sheet-newlisting", "supplier-market",
+             "reviewer-review", "reviewer-reports", "reviewer-drivers",
+             "reviewer-delivery-admin", "reviewer-admin-search", "reviewer-sheet-empty-bell",
              "guest-market", "guest-buyer"]
     montage(outdir, engine, "100", cells[:12], f"montage-{engine}-1.png")
-    montage(outdir, engine, "100", cells[12:], f"montage-{engine}-2.png")
+    montage(outdir, engine, "100", cells[12:24], f"montage-{engine}-2.png")
+    montage(outdir, engine, "100", cells[24:], f"montage-{engine}-3.png")
     montage(outdir, engine, "200", cells[:12], f"montage-{engine}-200-1.png")
-    montage(outdir, engine, "200", cells[12:], f"montage-{engine}-200-2.png")
+    montage(outdir, engine, "200", cells[12:24], f"montage-{engine}-200-2.png")
+    montage(outdir, engine, "200", cells[24:], f"montage-{engine}-200-3.png")
 
 
 if __name__ == "__main__":
