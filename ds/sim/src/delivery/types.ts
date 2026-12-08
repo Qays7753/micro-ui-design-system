@@ -9,7 +9,10 @@
  * الأوقات بساعة المحاكاة المثبتة SIM_NOW — كل حدث يسجَّل بها فتصير
  * الانتقالات حتمية في الاختبارات.
  */
-import type { ArrivalChoice, BookingKind, BookingState } from '../data/bookings';
+import type { ArrivalChoice, Booking, BookingKind, BookingSuggestion, BookingState } from '../data/bookings';
+
+/** حمولة الاقتراح بلا صاحبه ووقته (يملؤهما المخفّض). */
+type SuggestPayload = Omit<BookingSuggestion, 'by' | 'suggestedAt'>;
 
 /** المحافظات الاثنتا عشرة (قائمة مغلقة — الكونسبت §10) بترتيبها المعروف. */
 export const GOVERNORATES: readonly string[] = [
@@ -180,7 +183,7 @@ export type DeliveryAction =
   | { type: 'booking/rate'; bookingId: string; stars: number; reason?: string }
   | { type: 'booking/cancel'; bookingId: string; by: 'owner' | 'driver'; reason: string }
   // ── الاقتراحات (G-08/قرار 19) ──
-  | { type: 'booking/suggest'; bookingId: string; by: 'owner' | 'driver'; suggestion: Omit<import('../data/bookings').BookingSuggestion, 'by' | 'suggestedAt'> }
+  | { type: 'booking/suggest'; bookingId: string; by: 'owner' | 'driver'; suggestion: SuggestPayload }
   | { type: 'booking/respondSuggestion'; bookingId: string; accept: boolean }
   // ── أوراق التنفيذ (D-10/س3–س7) ──
   | { type: 'booking/pickup'; bookingId: string }
