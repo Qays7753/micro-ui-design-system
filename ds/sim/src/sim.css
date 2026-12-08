@@ -1568,7 +1568,8 @@ button.sim-later--tap {
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-8);
-  margin-block-start: var(--mds-space-12);
+  /* لا هامش خاص: فجوة الجسم بين الأبناء (section-to-section 32) تكفي —
+     الهامش السابق (12) كان يضاعفها فلا يقع 44 في مقياس المسافات (ف-م4). */
   background: var(--mds-color-canvas);
 }
 
@@ -1602,7 +1603,7 @@ button.sim-later--tap {
   align-items: center;
   justify-content: space-between;
   gap: var(--mds-space-12);
-  margin-block-start: var(--mds-layout-group-to-group);
+  /* لا هامش خاص — فجوة الجسم (32) تكفي، والهامش السابق كان يضاعفها (64، ف-م4). */
 }
 
 .sim-delivery-cta p {

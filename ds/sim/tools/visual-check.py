@@ -868,7 +868,10 @@ def evaluate(d: dict, mode_name: str, mode: dict, role: str, screen: str, state:
     if state == "hidden":
         digit_texts = [t for t in d["texts"] if re.search(r"[0-9]", t["text"]) and "••••" not in t["text"]
                        and not re.match(r"^[\d\s:/\u2013-]+$", t["text"])]
-        financial = [t for t in digit_texts if re.search(r"\d{1,3}(,\d{3})+|\d+\.\d+|د\.أ", t["text"])]
+        # O-01 (المجموعة 4): تقييم السائق على بطاقته رقم عشري ليس مبلغًا —
+        # البطاقة لا تحمل أي سعر أصلًا فلا حاجة لإخفاء تقييمه.
+        financial = [t for t in digit_texts if re.search(r"\d{1,3}(,\d{3})+|\d+\.\d+|د\.أ", t["text"])
+                     and not str(t.get("comp") or "").startswith("driver-card")]
         if financial:
             v.append({"rule": "ف-ح6", "count": len(financial), "detail": "; ".join(t["text"][:20] for t in financial[:3])})
 
