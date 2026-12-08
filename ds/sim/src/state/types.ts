@@ -19,6 +19,8 @@ import type {
   SimRole,
 } from '../data/types';
 import type { AskResult } from '../ask/types';
+import type { Booking, BookingDriver } from '../data/bookings';
+import type { DeliveryAction, DeliveryUiState } from '../delivery/types';
 
 /** A screen key (§5.1's map; navigation is plain internal state). */
 export type Screen =
@@ -30,8 +32,13 @@ export type Screen =
   | 'settingsProject' // إعدادات المشروع (P-11 — ACCOUNT-PANEL-1.0 §6)
   | 'settingsApp' // إعدادات التطبيق (ACCOUNT-PANEL-1.0 §6)
   | 'settingsAccount' // إعدادات الحساب (ACCOUNT-PANEL-1.0 §6)
-  | 'driverOrders' // التوصيل — جزء «الطلبات» (السائق)
-  | 'myJobs' // التوصيل — جزء «مهامي» (السائق)
+  | 'driverOrders' // التوصيل — تبويب «الطلبات» (D-05 — السائق)
+  | 'myJobs' // التوصيل — تبويب «عملي» (D-08 — السائق)
+  | 'driverLog' // التوصيل — تبويب «سجلّي» (D-11 — السائق)
+  | 'driverMine' // التوصيل — تبويب «ملفي» (D-13 — السائق)
+  | 'driverBooking' // تفاصيل الحجز للسائق (D-06/D-09)
+  | 'driverFile' // ملف السائق (O-04 — المالك)
+  | 'bookingDetail' // تفاصيل الحجز (O-10 — المالك)
   | 'market' // السوق
   | 'myListings' // عروضي (المورد)
   | 'review' // المراجعة (المراجع)
@@ -187,6 +194,12 @@ export interface SimState {
   orders: Order[];
   deliveries: Delivery[];
   drivers: Driver[];
+  /* ── المجموعة 4 (التوصيل 3.3): الحجوزات والسائقون الأحياء وشريحة
+     الواجهة — نسخ حية من BOOKINGS/BOOKING_DRIVERS تطبّق عليها أفعال
+     4.5، والقديم (المفهوم السابق) يبقى كما هو لرحلاته حتى حذفه لاحقًا. */
+  bookings: Booking[];
+  bookingDrivers: BookingDriver[];
+  delivery: DeliveryUiState;
   listings: Listing[];
   reviewQueue: ReviewItem[];
   reportsQueue: ReviewItem[];
@@ -266,6 +279,7 @@ export interface ListingInput {
 }
 
 export type SimAction =
+  | DeliveryAction
   | { type: 'role/enter'; role: SimRole }
   | { type: 'role/guestLogin' }
   | { type: 'role/change'; role: SimRole }
