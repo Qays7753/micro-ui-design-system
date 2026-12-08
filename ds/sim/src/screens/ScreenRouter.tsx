@@ -9,6 +9,7 @@
 import { useSim } from '../state/store';
 import { useScreenKey } from '../motion/screenPresence';
 import { DriverScreen } from './driver/DriverScreen';
+import { DriverBookingScreen } from './driver/DriverBookingScreen';
 import { SupplierScreen } from './supplier/SupplierScreen';
 import { ReviewScreen, ReportsScreen, DriversScreen } from './reviewer/ReviewerScreens';
 import { DeliveryScreen } from './owner/DeliveryScreen';
@@ -31,9 +32,14 @@ export function ScreenRouter() {
   }
 
   switch (screen) {
+    // المجموعة 4 (9.0): تبويبات السائق الأربعة + تفاصيل الحجز (D-06/D-09).
     case 'driverOrders':
     case 'myJobs':
+    case 'driverLog':
+    case 'driverMine':
       return <DriverScreen />;
+    case 'driverBooking':
+      return <DriverBookingScreen />;
     case 'myListings':
       return <SupplierScreen />;
     case 'review':
