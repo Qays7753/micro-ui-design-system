@@ -5,6 +5,11 @@
  *   ConfirmSheet composition ONLY: centered danger icon (WarningCircle
  *   24) + centered title 22/30/600 + centered result sentence + TWO
  *   buttons — the filled red destructive action and «رجوع».
+ * - DIAGNOSIS-PHONE #41 (the repair round): the question renders ONCE —
+ *   the centered title is the composition's own (9.3); the inner
+ *   Sheet's header title is REPLACED with an empty header (header={null}),
+ *   while the label still names the alertdialog through the sheet's
+ *   aria-label (the accessible name never depends on a painted title).
  * - role="alertdialog" with initial focus on «رجوع» (1284): destructive
  *   actions must never be the default focus.
  * - No drag-to-confirm, no fields, no lists (23.24).
@@ -47,6 +52,12 @@ export function ConfirmSheet({
     >
       <Sheet
         label={label}
+        /* #41 (DIAGNOSIS-PHONE, the repair round): the inner sheet's
+           header renders NOTHING — the question used to paint twice
+           (the sheet's own title line above the confirm head's centered
+           title). The centered title below is the ONE. The label keeps
+           naming the dialog through the sheet's aria-label. */
+        header={null}
         onDismiss={onDismiss}
         className="mds-confirm-sheet__sheet"
         role="alertdialog"

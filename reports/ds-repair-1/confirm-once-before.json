@@ -1,0 +1,27 @@
+{
+  "chromium": {
+    "hasDialog": true,
+    "ariaLabel": "حذف الحركة؟",
+    "centeredTitle": "حذف الحركة؟",
+    "sheetTitleText": "حذف الحركة؟",
+    "paintedTwice": 2,
+    "handle": true,
+    "closeButton": true,
+    "backFocused": false
+  },
+  "webkit": {
+    "hasDialog": true,
+    "ariaLabel": "حذف الحركة؟",
+    "centeredTitle": "حذف الحركة؟",
+    "sheetTitleText": "حذف الحركة؟",
+    "paintedTwice": 2,
+    "handle": true,
+    "closeButton": true,
+    "backFocused": false
+  },
+  "problems": [
+    "chromium: DEFECT LIVE — the question paints twice ('حذف الحركة؟' over 'حذف الحركة؟')",
+    "webkit: DEFECT LIVE — the question paints twice ('حذف الحركة؟' over 'حذف الحركة؟')"
+  ],
+  "out": "/home/z/my-project/repo/reports/ds-repair-1/confirm-once-before.json"
+}
