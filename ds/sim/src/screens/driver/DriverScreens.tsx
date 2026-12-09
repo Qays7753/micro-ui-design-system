@@ -48,6 +48,7 @@ import {
   resolveTimes,
 } from '../../data/bookings';
 import type { Booking } from '../../data/bookings';
+import { time12 } from '../../format';
 import {
   BookingRowView,
   needsDriverUpdate,
@@ -151,7 +152,10 @@ export function DriverRequestsScreen() {
                   },
                   ...list.map((b) => ({
                     label: bookingNumber(b.id),
-                    time: b.pickup ? resolveTimes(b).pickup!.split('T')[1]! : resolveTimes(b).arrivalStart.split('T')[1]!,
+                    // عيب جولة التصليح 7ج: كل الأوقات 12 ساعة بـ ص/م — لا 07:30 خام.
+                    time: time12(
+                      (b.pickup ? resolveTimes(b).pickup! : resolveTimes(b).arrivalStart).split('T')[1]!,
+                    )!,
                     onPress: () => {
                       dispatch({ type: 'delivery/openBooking', id: b.id });
                       dispatch({ type: 'ui/navigate', screen: 'driverBooking', kind: 'forward' });
@@ -231,7 +235,11 @@ export function DriverWorkScreen() {
         direction={
           <span className="sim-hero-delta">
             <span>
-              {today.length === 0 ? 'لا عمل اليوم' : firstPickup ? `أول جلب ${firstPickup.split('T')[1]}` : 'لا جلب اليوم'}
+              {today.length === 0
+                ? 'لا عمل اليوم'
+                : firstPickup
+                  ? `أول جلب ${time12(firstPickup.split('T')[1])}`
+                  : 'لا جلب اليوم'}
             </span>
           </span>
         }
