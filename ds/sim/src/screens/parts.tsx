@@ -515,7 +515,10 @@ export function simPhotoDataUrl(seed = 0): string {
     '<circle cx="200" cy="132" r="44" fill="#F4F6F8"/>' +
     '<rect x="140" y="200" width="120" height="26" rx="13" fill="#F4F6F8"/>' +
     '</svg>';
-  return `data:image/svg+xml;charset=utf-8,${svg}`;
+  // ترميز المحتوى كاملًا: «#» خام داخل عنوان data: يفسَّر بداية مقطع
+  // فيُقص العنوان عنده وتنكسر الصورة — encodeURIComponent يجعلها %23 ويرمّم
+  // المسافات وعلامات < > أيضًا (عيب جولة التصليح 1).
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
 /** ت18/ح23 — العرض الحي على بطاقة العرض الحقيقية: الغلاف يحمل الطور
