@@ -23,6 +23,7 @@ import {
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { bookingNumber, moneyD, resolveTimes } from '../../data/bookings';
+import { time12 } from '../../format';
 import { moneyText } from '../parts';
 import type { Booking } from '../../data/bookings';
 import { liveDriver, RouteLineOf } from '../../delivery/parts';
@@ -84,14 +85,17 @@ export function DriverAcceptSheet({ bookingId, onDismiss }: { bookingId: string;
   );
 
   // رقائق وقت الجلب بخطوات ربع ساعة ضمن الحدود (من جاهز_من إلى نهاية الوصول).
-  const bounds: string[] = (() => {
+  // عيب جولة التصليح 7ج: التسمية 12 ساعة بـ ص/م — القيمة تبقى HH:MM
+  // (تبنى به ISO الجلب عند الإرسال).
+  const bounds: Array<{ value: string; label: string }> = (() => {
     if (!t) return [];
     const start = b.readyFrom.split('T')[1]!;
     const end = t.arrivalEnd.split('T')[1]!;
     const toMin = (s: string) => Number.parseInt(s.split(':')[0]!, 10) * 60 + Number.parseInt(s.split(':')[1]!, 10);
-    const out: string[] = [];
+    const out: Array<{ value: string; label: string }> = [];
     for (let m = toMin(start); m <= toMin(end); m += 15) {
-      out.push(`${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`);
+      const v = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+      out.push({ value: v, label: time12(v)! });
     }
     return out.slice(0, 16);
   })();
@@ -121,7 +125,7 @@ export function DriverAcceptSheet({ bookingId, onDismiss }: { bookingId: string;
           </div>
         ) : (
           <FilterChips
-            leading={bounds.map((m) => ({ value: m, label: m }))}
+            leading={bounds.map((m) => ({ value: m.value, label: m.label }))}
             value={[pickup]}
             onChange={(v) => setPickup(v[v.length - 1] ?? pickup)}
             label="وقت الجلب"
