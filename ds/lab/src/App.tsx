@@ -1651,7 +1651,7 @@ export function App() {
             <EntityMark size="md" value={parties[0]} data-ds-check="entity-mark-md" />
             <EntityMark size="lg" value={parties[0]} data-ds-check="entity-mark-lg" />
           </div>
-          <div className="lab-row">
+          <div className="lab-row" data-ds-check="entity-object">
             <span className="lab-label">{t('state.fundTypes')}</span>
             {funds.map((fund) => {
               const Icon = FUND_ICONS[fund.icon];

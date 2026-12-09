@@ -174,6 +174,7 @@ export const arDomains = {
   'driver.a9Route': { kind: 'help', text: 'أ9: مع إشارة الخط' },
   'driver.a9Preview': { kind: 'help', text: 'أ9: معاينة' },
   'driver.a9Fallback': { kind: 'help', text: 'أ9: بلا صورة (الحرف)' },
+  'driver.a9PhotoFailed': { kind: 'help', text: 'أ9: فشل الصورة (الحرف)' },
   'driver.a9Fav': { kind: 'help', text: 'أ9: مفضّل محبوب' },
   'nextAction.region': { kind: 'screen-reader', text: 'الخطوة التالية' },
   'nextAction.a10Title': { kind: 'title', text: 'الخطوة التالية (أ10)' },

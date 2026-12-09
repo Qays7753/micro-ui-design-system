@@ -306,6 +306,22 @@ function DriverCardGarden() {
           />
         </div>
       </div>
+      {/* The repair round, item 9: the FAILED-src photo — the URL 404s by
+          design, the card drops the img and the initial rides (أ9's own
+          onError path, the EntityMark letter rule's sibling). */}
+      <div className="lab-row lab-row--full" data-ds-check="driver-photo-fallback">
+        <span className="lab-label">{ar['driver.a9PhotoFailed'].text}</span>
+        <div className="lab-driver-grid">
+          <DriverCard
+            name="خالد سعيد"
+            photo="/no-such-driver.jpg"
+            initial="خ"
+            rating={{ isNew: true }}
+            meta="فان · عمّان · 12 طلباً"
+            onPress={() => {}}
+          />
+        </div>
+      </div>
       {favs.length ? <div className="lab-row lab-row--full"><span className="lab-label">{favs.join('، ')}</span></div> : null}
     </div>
   );
