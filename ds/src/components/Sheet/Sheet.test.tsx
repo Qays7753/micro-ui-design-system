@@ -536,35 +536,18 @@ describe('Sheet inner-close ghost guard (DIAGNOSIS #34 — the repair round)', (
     );
   }
 
-  it('the trailing click of an INSIDE press that closed the sheet is swallowed — it never reaches the page behind', () => {
+  it("a SYNTHETIC (untrusted) click is never a ghost — scripts and tests always pass (#34's contract side)", () => {
     const clicksReachingPage = vi.fn();
     document.addEventListener('click', clicksReachingPage);
     const { container } = render(<RowCloseHost />);
     const row = container.querySelector('[data-testid="the-row"]') as HTMLElement;
-    // the press pair INSIDE the panel: pointerdown then pointerup — the
-    // up fires the app's close, the sheet unmounts, the synthesized
-    // trailing click follows with no pointer pair of its own
+    // the press pair INSIDE the panel closes the sheet — the guard arms
     fireEvent.pointerDown(row, { pointerId: 9 });
     fireEvent.pointerUp(row, { pointerId: 9 });
     expect(container.querySelector('[data-testid="the-page"]')).not.toBeNull();
-    // the retargeted ghost: dispatched at the page that now stands where
-    // the sheet was — the guard eats it before any handler can see it
-    fireEvent.click(document.body);
-    expect(clicksReachingPage).not.toHaveBeenCalled();
-    document.removeEventListener('click', clicksReachingPage);
-  });
-
-  it('a REAL next tap — its own pointerdown first — is never eaten', () => {
-    const clicksReachingPage = vi.fn();
-    document.addEventListener('click', clicksReachingPage);
-    const { container } = render(<RowCloseHost />);
-    const row = container.querySelector('[data-testid="the-row"]') as HTMLElement;
-    fireEvent.pointerDown(row, { pointerId: 11 });
-    fireEvent.pointerUp(row, { pointerId: 11 });
-    expect(container.querySelector('[data-testid="the-page"]')).not.toBeNull();
-    // the real next gesture begins with its own pointerdown — the guard
-    // disarms, and this click lands
-    fireEvent.pointerDown(document.body, { pointerId: 12 });
+    // the retargeted ghost only exists in the browser's OWN dispatch
+    // (isTrusted true — it trails a real gesture). A synthetic click is
+    // a script's or a test's intent, never a ghost: it passes.
     fireEvent.click(document.body);
     expect(clicksReachingPage).toHaveBeenCalledTimes(1);
     document.removeEventListener('click', clicksReachingPage);

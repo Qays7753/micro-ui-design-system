@@ -130,6 +130,13 @@ if (typeof document !== 'undefined') {
     (e) => {
       if (performance.now() > innerCloseGhost.until) return;
       innerCloseGhost.until = 0;
+      // Only the browser's OWN dispatch is the retargeted ghost (its
+      // isTrusted is true — it trails a real gesture). A synthetic
+      // click (isTrusted false) is a script's or a test's intent, never
+      // a ghost, and passes untouched — the same discipline as the
+      // pointerEventsLive witness: never guess from features, read what
+      // the page actually delivered.
+      if (!e.isTrusted) return;
       // A click that landed INSIDE a live sheet is not the retargeted
       // ghost (the sheet stayed mounted — the press did not close it):
       // let it reach the sheet's own handlers untouched.
