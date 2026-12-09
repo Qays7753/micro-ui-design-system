@@ -129,6 +129,10 @@ export function SimPanel({
               <span>مختبر الحركة</span>
               <span className="sim-panel__row-end">ح01–ح41</span>
             </button>
+            {/* عيب جولة التصليح 9: جملة أداة قياس الميكروفون انتقلت من
+                ورقة «اسأل» (خطاب مستخدم) إلى هنا — لوحة المطوّر مكانها
+                الطبيعي (ت16/ح36). */}
+            <p className="sim-panel__note">محاكاة مستوى الميكروفون — الرمز يستمع بتنعيم ح36 (كل 50ms)</p>
           </Surface>
         </Section>
 
