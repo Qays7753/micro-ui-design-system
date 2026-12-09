@@ -15,7 +15,7 @@
  * - Press: ح02 on the row chip (press-in scale), ح03 on the list row
  *   (surface-pressed) — the Button recipe, shared.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { Surface } from '../Surface/index';
 import { Sheet } from '../Sheet/index';
@@ -168,45 +168,61 @@ function GridActions({
   // 200%: measured collapse — when a column's width falls under
   // size.quick-action-min the grid is a 2×2 (never 3 columns).
   const [collapsed, setCollapsed] = useState(false);
-  useEffect(() => {
+  // useLayoutEffect: the first check runs BEFORE the browser paints, so
+  // a font-scale that was already active at mount (the lab's 200%
+  // fixture) never shows a wrong first frame — no 4→2 transition at all.
+  useLayoutEffect(() => {
     const node = gridRef.current;
     if (!node || typeof ResizeObserver === 'undefined') return;
-    // quick-action-min is 4.5em of the LABEL's font (label-strong —
-    // 14px at 100%, growing with the text scale). The threshold rides
-    // the TILE's size, but a pure text-scale change resizes the label's
-    // LINE content without always tripping the tile's own box in one
-    // frame — so observe BOTH the tile and the label, and re-check on
-    // the window resize too (the 200% lab fixtures flip it reliably).
+    // #35 (DIAGNOSIS-PHONE): the OLD check measured the TILE's width —
+    // the tile's width is an OUTPUT of this very decision (4 columns →
+    // narrow tiles → collapse to 2 → wide tiles → back to 4…), so the
+    // grid flapped 4↔2 frame after frame at 200%. The decision must
+    // read a width the decision itself cannot change: the CONTAINER's
+    // width (the track's parent), and the column count it implies:
+    //   colWidth = (container − (cols−1) × gap) ÷ cols
+    // The decision reads only inputs the decision cannot change (the
+    // container's width and the label's font), so the outcome is a
+    // fixed point — it cannot oscillate.
+    const GAP = 8; // layout.chip-gap
+    // The full count INCLUDING the «المزيد» tile when present.
+    const nTiles = overflow ? visible.length + 1 : visible.length;
     const check = () => {
-      const tile = node.querySelector('.mds-quick-actions-tile') as HTMLElement | null;
-      if (!tile) return;
-      const width = tile.offsetWidth;
-      const label = tile.querySelector('.mds-quick-actions-tile-label');
-      const font = parseFloat(getComputedStyle(label ?? tile).fontSize);
-      setCollapsed(width < 4.5 * font);
+      const track = node.querySelector('.mds-quick-actions-grid-track') as HTMLElement | null;
+      const label = node.querySelector('.mds-quick-actions-tile-label');
+      if (!track) return;
+      const container = track.parentElement?.clientWidth ?? track.clientWidth;
+      const font = parseFloat(getComputedStyle(label ?? track).fontSize);
+      const threshold = 4.5 * font; // size.quick-action-min
+      // The per-tile width the CONTAINER's arithmetic gives at count c:
+      const colWidth = (c: number) => (container - (c - 1) * GAP) / c;
+      // The count itself: decided from the container's arithmetic, never
+      // from the rendered tile — a fixed point. Collapse when the
+      // item-count tile under-runs the threshold; the 2×2 tile is
+      // strictly wider, so it restores the minimum and this settles.
+      let collapsedNow: boolean;
+      if (nTiles <= 2) {
+        collapsedNow = false;
+      } else {
+        collapsedNow = colWidth(nTiles) < threshold;
+      }
+      setCollapsed(collapsedNow);
     };
     const observer = new ResizeObserver(check);
-    const targets: Element[] = [];
-    const tile = node.querySelector('.mds-quick-actions-tile');
-    if (tile) {
-      observer.observe(tile);
-      targets.push(tile);
-      const label = tile.querySelector('.mds-quick-actions-tile-label');
-      if (label) {
-        observer.observe(label);
-        targets.push(label);
-      }
-    } else {
-      observer.observe(node);
-      targets.push(node);
-    }
+    // Observe the GRID ROOT (its height changes with the text scale →
+    // fires the check immediately when the font flips, before the next
+    // paint settles) and the track too — both widths are inputs of the
+    // layout, not outputs of this decision, so nothing can oscillate.
+    observer.observe(node);
+    const track = node.querySelector('.mds-quick-actions-grid-track');
+    if (track) observer.observe(track);
     window.addEventListener('resize', check);
     check();
     return () => {
       observer.disconnect();
       window.removeEventListener('resize', check);
     };
-  }, [visible.length]);
+  }, [visible.length, overflow]);
   const columns = collapsed ? 2 : visible.length + (overflow ? 1 : 0);
   return (
     <div
