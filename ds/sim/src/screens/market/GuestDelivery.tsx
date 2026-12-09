@@ -24,7 +24,7 @@ import {
 import { useSim, useSimDispatch } from '../../state/store';
 import { directoryDrivers } from '../../data/bookings';
 import type { BookingDriver } from '../../data/bookings';
-import { driverPhoto, liveDriver } from '../../delivery/parts';
+import { driverPhoto, liveDriver, driversCountWord } from '../../delivery/parts';
 import { DriverFileBody } from '../owner/DriverFileScreen';
 
 /* ── V-01: الدليل للزائر ────────────────────────────────────────────── */
@@ -64,7 +64,9 @@ export function GuestDelivery() {
         label="التوصيل لأصحاب المشاريع. يمكنك تصفح السائقين، والحجز بعد تسجيل الدخول."
         placement="inline"
       />
-      <p className="sim-delivery-count">{drivers.length} سائقاً</p>
+      {/* عيب جولة التصليح 7: صيغة عدد السائقين الموحدة للدليلين —
+          «سائقان» كما في دليل المالك، لا «N سائقاً». */}
+      <p className="sim-delivery-count">{driversCountWord(drivers.length)}</p>
       {/* عيب جولة التصليح 5 (V-01: لا نجمة مفضلين للزائر): القلب يظهر
           لأن المكوّن يرسمه دومًا حتى بلا onFavorite — عيب مكتبة مسجّل
           بالدليل للوكيل الأول في DIAGNOSIS-PHONE #39 ويبقى ظاهرًا حتى
