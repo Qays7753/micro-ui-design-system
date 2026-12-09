@@ -910,6 +910,7 @@ export const arBase = {
   'account.state.driverRole': { kind: 'help', text: 'دور شخصي (سائق)' },
   'state.accountBar': { kind: 'badge', text: 'مربع الحساب' },
   'hero.stateLabel': { kind: 'badge', text: 'الحالة' },
+  'hero.midValue': { kind: 'badge', text: 'قيمة متوسطة الطول' },
   'hero.stateReceiving': { kind: 'badge', text: 'تستقبل الطلبات' },
   'hero.stateStopped': { kind: 'badge', text: 'أوقفت الاستقبال' },
   'hero.shownInGuide': { kind: 'help', text: 'تظهر في الدليل' },

@@ -2168,6 +2168,23 @@ export function App() {
               onChange={(visible) => setHidden(!visible)}
             />
           </div>
+          {/* The repair round, item 7c: the MID-LENGTH money — its digits
+              FIT at the hero size at 200% (≈280px) while digits+unit do
+              NOT (≈300px against the 288px box) — the exact live case
+              where the unit dropped ALONE under a full-size number. The
+              value (number WITH its unit) now drops to number-lg and
+              the whole line fits — flip the 200% key. */}
+          <div className="lab-row lab-row--full" data-ds-check="hero-unit">
+            <span className="lab-label">{t('hero.midValue')}</span>
+            <HeroSurface
+              label={t('nav.finance')}
+              value="32,500"
+              trailing={t('money.unit')}
+              debt={t('metric.sourceFrom', { counted: t('movement.counted') })}
+              onDismiss={() => setSourceOpen(true)}
+              onChange={(visible) => setHidden(!visible)}
+            />
+          </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.emptySection')}</span>
             {/* 2.1: even the empty hero's eye is live — the toggle is the

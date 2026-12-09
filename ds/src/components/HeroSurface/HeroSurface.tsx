@@ -94,6 +94,17 @@ function HeroValue({ value }: { value?: string }) {
     m.setAttribute('aria-hidden', 'true');
     m.dir = 'ltr';
     m.textContent = glyph !== null ? glyph : `${whole}${cents}`;
+    // 7c (the repair round, item 7 / font 200%): the UNIT rides the
+    // measurement — 2.2's «القيمة» is the number WITH its unit, and the
+    // drop to number-lg engages when the whole LINE does not fit at the
+    // hero size. Before, the digits alone decided: a value whose digits
+    // fit while digits+unit did not kept the huge hero size and the unit
+    // dropped alone under it (the measured live case: a 7-glyph value at
+    // 200% — 280px digits + 20px unit against a 288px box). The clone is
+    // read-only DOM: the settled tree keeps the real unit alone (the
+    // transient-measurer contract the closure round locked).
+    const unit = host.parentElement?.querySelector(':scope > .mds-hero-unit');
+    if (unit) m.appendChild(unit.cloneNode(true));
     host.appendChild(m);
     const doesNotFit = m.offsetWidth > box.clientWidth + 1;
     m.remove();
