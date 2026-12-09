@@ -3420,6 +3420,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "سطر السعر";
     };
+    readonly 'state.inColumn': {
+        readonly kind: "badge";
+        readonly text: "في عمود";
+    };
     readonly 'state.captionInfo': {
         readonly kind: "badge";
         readonly text: "ثانوي معلوماتي";
@@ -9301,6 +9305,10 @@ export declare const ar: {
     'state.priceLine': {
         readonly kind: "badge";
         readonly text: "سطر السعر";
+    };
+    'state.inColumn': {
+        readonly kind: "badge";
+        readonly text: "في عمود";
     };
     'state.captionInfo': {
         readonly kind: "badge";

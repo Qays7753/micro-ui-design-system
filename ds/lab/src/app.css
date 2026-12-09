@@ -498,6 +498,19 @@
   max-width: none;
 }
 
+/* جولة التصليح، عيب 43 (DIAGNOSIS-PHONE): عمود مرن أعرض من سقف الشارة
+   (160) — الحاوية تمطط أولادها افتراضيًا (align-items: stretch)، فالشارة
+   القصيرة «مكتمل» كانت تُرسم بعرض 160 حول 24px من المحتوى؛ بعد التحصين
+   (width: max-content على جذر المكوّن) تحتضن محتواها هنا أيضًا. عرض
+   الحاوية 220 عمدًا: أوسع من السقف كي يكون الفرق مقيسًا. */
+.lab-badge-column {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--mds-space-8);
+  width: 220px;
+}
+
 /* GuestShell stage (4.33): the shell fills a bounded phone frame — the
    bar stays over the content that scrolls INSIDE (the visitor's market
    screen); the hairline appears when the content scrolls. */

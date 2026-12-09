@@ -1645,6 +1645,16 @@ export function App() {
               ))}
             </div>
           </div>
+          {/* جولة التصليح، عيب 43 (DIAGNOSIS-PHONE): الشارة داخل عمود مرن
+              أعرض من سقفها — كانت تُشد إلى 160 حول كلمة قصيرة؛ الآن جذرها
+              يحتضن محتواها (width: max-content) في كل حاوية. */}
+          <div className="lab-row lab-row--full" data-ds-check="badge-column-hug">
+            <span className="lab-label">{t('state.inColumn')}</span>
+            <div className="lab-badge-column">
+              <StatusBadge tone="done" label={t('st.completed')} />
+              <StatusBadge tone="waiting" label={t('st.overdue')} />
+            </div>
+          </div>
         </section>
 
         {/* ---- EntityMark (BRIEF 23.5 + 23.24(4)) ---- */}

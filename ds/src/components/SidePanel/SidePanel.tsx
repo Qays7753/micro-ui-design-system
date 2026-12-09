@@ -273,6 +273,27 @@ export function SidePanel({
       typeof requestAnimationFrame === 'function'
         ? (cb) => requestAnimationFrame(cb)
         : (cb) => setTimeout(cb, 0) as unknown as number;
+    /* The orphan guard (the ds-states scan flake, this repair round): the
+       precise arm — transitionend + the duration-matched fallback — rides
+       a requestAnimationFrame that engine quirks under scan load can
+       starve (the live panel measured stuck in --closing seconds after
+       its exit transform had already landed). A COARSE synchronous
+       ceiling settles the exit even when the rAF never fires: read from
+       the exit token the same way the quiet window reads its own (#16's
+       precedent), four spans plus a cross-frame cushion. The rAF
+       callback REPLACES this timer with the precise one; the no-CSS
+       world (NaN) keeps the window's own precedent — 0, the instant
+       close the no-animation contract already settles on. */
+    const rootCs =
+      typeof document !== 'undefined' && typeof getComputedStyle === 'function'
+        ? getComputedStyle(document.documentElement)
+        : null;
+    const exitToken = rootCs?.getPropertyValue?.('--mds-motion-exit-ms') ?? '';
+    const exitV = parseFloat(exitToken);
+    const exitCeil = Number.isNaN(exitV)
+      ? 0
+      : Math.ceil((exitToken.includes('ms') ? exitV : exitV * 1000) * 4) + 120;
+    fallback = setTimeout(settle, exitCeil);
     schedule(() => {
       if (cancelled) return;
       el = panelRef.current;
@@ -299,6 +320,8 @@ export function SidePanel({
         if (e.target !== el) return;
         settle();
       };
+      // the precise fallback replaces the coarse orphan guard
+      if (fallback !== null) clearTimeout(fallback);
       fallback = setTimeout(settle, Math.ceil(ms * 1.25) + 40);
       el.addEventListener('transitionend', onEnd);
     });

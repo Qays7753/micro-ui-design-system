@@ -21,6 +21,26 @@ describe('AskPanel (BATCH2-SPECS §7.1)', () => {
     ).not.toBeNull();
   });
 
+  it("DIAGNOSIS-PHONE #42: ONE closer — the chip-row IconButton; the Sheet corner close is silenced", () => {
+    // The defect: the ask sheet carried TWO working closers — the inner
+    // Sheet's corner button (aria «أغلق», beside the title) AND the
+    // panel's own §7.1 chip-row IconButton (aria «أغلق Ask Micro»),
+    // 83px apart. The panel's own closer is the spec's letter; the
+    // Sheet's corner one is suppressed through hideClose. Browser proof
+    // on both engines: probe-ask-close-once.py.
+    render(<AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}} />);
+    // the panel's own closer rides alone...
+    expect(document.querySelector('.mds-ask-panel-close')).not.toBeNull();
+    // ...and the Sheet's corner close is GONE
+    expect(document.querySelector('.mds-sheet-close')).toBeNull();
+    // exactly ONE close-labeled control in the whole dialog (the mic in
+    // the writing row is a VoiceInput IconButton, not a closer)
+    const closers = Array.from(document.querySelectorAll('button'))
+      .filter((b) => (b.getAttribute('aria-label') || '').startsWith(ar['sheet.close'].text));
+    expect(closers.length).toBe(1);
+    expect(closers[0].className).toContain('mds-ask-panel-close');
+  });
+
   it('the first open: EMPTY — no suggestions, no answer nodes (ق4)', () => {
     const { container } = render(<AskPanel label="المالية" onDismiss={() => {}} />);
     expect(container.querySelector('.mds-ask-user-message')).toBeNull();

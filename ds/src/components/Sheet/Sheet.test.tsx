@@ -562,6 +562,19 @@ describe('Sheet inner-close ghost guard (DIAGNOSIS #34 — the repair round)', (
     document.removeEventListener('click', clicksReachingPage);
   });
 
+  it('hideClose suppresses the corner close; the default keeps it (#42)', () => {
+    // The ask-sheet contract (AskPanel's own §7.1 closer is the one):
+    // hideClose removes the corner IconButton — the drag, scrim and
+    // Escape paths never depended on it; every default host keeps it.
+    const silenced = render(<Sheet label={TITLE} hideClose onDismiss={() => {}}><span /></Sheet>);
+    expect(silenced.container.querySelector('.mds-sheet-close')).toBeNull();
+    expect(silenced.container.querySelector('.mds-icon-button')).toBeNull();
+    silenced.unmount();
+    const normal = render(<Sheet label={TITLE} onDismiss={() => {}}><span /></Sheet>);
+    expect(normal.container.querySelector('.mds-sheet-close')).not.toBeNull();
+    expect(normal.container.querySelector('.mds-sheet-close .mds-icon-button')).not.toBeNull();
+  });
+
   it('a press inside the panel that does NOT close the sheet keeps its click — the guard only eats the retargeted ghost', () => {
     const clicksInsideSheet = vi.fn();
     const { container } = render(

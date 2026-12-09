@@ -2,6 +2,6 @@ Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HO
 Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
 PASS ds-lab-live/catalog/chromium | 804 presses, every one changed its element or the page, view toggle flips
 PASS ds-lab-live/compose/chromium | 21 presses, every one changed its element or the page, view toggle flips
-PASS ds-lab-live/catalog/webkit | 813 presses, every one changed its element or the page, view toggle flips
+PASS ds-lab-live/catalog/webkit | 804 presses, every one changed its element or the page, view toggle flips
 PASS ds-lab-live/compose/webkit | 21 presses, every one changed its element or the page, view toggle flips
 total: 4 ok, 0 failed

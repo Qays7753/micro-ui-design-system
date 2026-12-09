@@ -340,3 +340,49 @@ describe('SidePanel layer (#37 — the repair round)', () => {
     expect(css).toMatch(/\.mds-side-panel-panel \{[^}]*z-index: var\(--mds-layer-sheet\)/s);
   });
 });
+
+describe('SidePanel exit orphan guard (ds-states, the repair round)', () => {
+  it('the exit settles even when the frame callback NEVER runs — the coarse synchronous ceiling settles, onClosed fires, the panel unmounts', async () => {
+    // The live defect (the repro's capture on the pre-fix build): under
+    // scan load the exit's precise settle — transitionend + the
+    // duration-matched fallback — never fired because BOTH are armed
+    // inside ONE requestAnimationFrame callback that never ran; the
+    // panel stayed in --closing with the transform already landed, and
+    // every close path no-ops by design in that state («ورقة لا تُغلق»).
+    // The guard: a COARSE synchronous ceiling armed OUTSIDE the frame
+    // callback (read from the exit token like #16 reads its quiet window);
+    // the frame callback REPLACES it with the precise arm when it runs.
+    // Here the frame callback is starved entirely — the guard alone must
+    // finish the close.
+    const onDismiss = vi.fn();
+    const onClosed = vi.fn();
+    const { container } = host(
+      <SidePanel open labelledBy={TITLE_ID} onDismiss={onDismiss} onClosed={onClosed}>
+        <TitleLine />
+      </SidePanel>,
+    );
+    // let the entrance land (its class flip rides the real rAF)
+    await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
+    // NOW starve the frames the exit's arm rides on
+    vi.stubGlobal('requestAnimationFrame', vi.fn(() => 999));
+    fireEvent.keyDown(window, { key: 'Escape' });
+    // before the guard this hung forever: no listener, no fallback, the
+    // panel orphaned mid-exit. The coarse ceiling settles without a
+    // single frame — onClosed fires and the panel leaves the DOM.
+    await waitFor(() => expect(onClosed).toHaveBeenCalledTimes(1), { timeout: 3000 });
+    await waitFor(() => expect(container.querySelector('.mds-side-panel')).toBeNull());
+    vi.unstubAllGlobals();
+  });
+
+  it('the guard reads the exit token (not a raw duration) and the precise arm still wins when frames run', async () => {
+    const css = readFileSync(join(__dirname, 'SidePanel.css'), 'utf8');
+    expect(css).toContain('transition: transform var(--mds-motion-exit-ms)');
+    // the component's own source: the coarse ceiling reads the token the
+    // same way the #16 quiet window reads its own — never a raw duration
+    const src = readFileSync(join(__dirname, 'SidePanel.tsx'), 'utf8');
+    expect(src).toContain("getPropertyValue?.('--mds-motion-exit-ms')");
+    expect(src).toContain('fallback = setTimeout(settle, exitCeil)');
+    // and the precise arm replaces it inside the frame callback
+    expect(src).toContain('// the precise fallback replaces the coarse orphan guard');
+  });
+});
