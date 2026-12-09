@@ -108,8 +108,10 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.queryByText('في الصناديق الآن')).toBeNull();
     expect(screen.queryByText('عروض')).toBeNull();
     // «يحتاجك» حتى 3 بالترتيب الثابت — بالبطاقات الحقيقية:
-    // QuoteCard ت1 (بزر القبول الثانوي §4.2-2)، وOrderCard لطلب 1203، و1190.
-    expect(screen.getByText(/ت1 · عرض سعر ساري/)).toBeTruthy();
+    // بطاقة العرض caption «عرض سعر ساري» من عمر الزعبي (بزر القبول
+    // الثانوي §4.2-2)، وOrderCard لطلب 1203، و1190.
+    // عيب جولة التصليح 7هـ: لا رمز ت1 الداخلي في العنوان.
+    expect(screen.getAllByText('عرض سعر ساري').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/طلب 1203/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/طلب 1190/).length).toBeGreaterThanOrEqual(1);
     // ق3 + ف-ت4: المتأخرة قبل «طلبات اليوم والغد»، والطلب المتأخر معلَّم.
