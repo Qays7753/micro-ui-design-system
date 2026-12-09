@@ -279,7 +279,8 @@ export interface Listing {
   status: ListingStatus;
   /** ع4: the edited price under review. */
   editedPrice?: number | null;
-  /** «منذ 5 ساعات» for under-review rows. */
+  /** «5 ساعات» — العمر بلا «منذ» (عيب جولة التصليح 7ب): صف المراجعة
+   *  ReviewQueueItem من المكتبة يسلف «منذ» بنفسه فتكرارها هنا ضوعفها. */
   since?: string;
   rejectReason?: string;
   imageCount: number;
