@@ -514,13 +514,17 @@ function NeedsRow({ row, driver }: { row: ReturnType<typeof needsDecisionRows>[n
 
   // صف التقييم (ص13): النجوم داخل صف قابل للضغط — زر داخل زر ممنوع في
   // HTML، فالصف ObjectRow نفسه يفتح ورقة التقييم (لا حاجة لزر مستقل).
+  // عيب جولة التصليح 8: النجوم 14 في نهاية الصف (trailing كما في تقييمات
+  // السائق) والسطر يحمل رقم الحجز و«قبل {الوقت}» — لا نجوم مكان السطر
+  // فتتطابق الصفوف المتكررة للسائق نفسه.
   const isRatingRow = row.action === null && row.card === 'ص13';
   return (
     <div className="sim-needs-row">
       <ObjectRow
         leading={<EntityMark src={driver ? driverPhoto(driver) : undefined} value={name} />}
         label={row.sentence}
-        caption={isRatingRow ? <RatingStars mode="display" value={0} /> : row.under ?? undefined}
+        caption={row.under ?? undefined}
+        trailing={isRatingRow ? <RatingStars mode="display" value={0} /> : undefined}
         onPress={() => {
           if (isRatingRow) {
             dispatch({ type: 'ui/openSheet', id: `rate:${b.id}` });
