@@ -83,6 +83,12 @@ export function AskPanel({
   return (
     <Sheet
       label={t('ask.title')}
+      /* #42 (DIAGNOSIS-PHONE, the repair round): the ask sheet's close is
+         THIS panel's own chip-row IconButton — its spec's §7.1 letter
+         («a row of AskContextChip at the start and the close IconButton at
+         the end») — so the Sheet's corner close is silenced here: ONE
+         closer, the drag/scrim/Escape paths untouched. */
+      hideClose
       onDismiss={onDismiss}
       onClosed={onClosed}
       className={className}

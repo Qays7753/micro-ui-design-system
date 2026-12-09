@@ -53,6 +53,15 @@ export interface SheetProps extends HTMLAttributes<HTMLDivElement> {
    *  Purely additive: omitted → the plain `<h2>` title exactly as
    *  before. The dialog's `aria-label` still carries `label`. */
   header?: ReactNode;
+  /** Suppresses the header's own corner close IconButton — for the host
+   *  whose content carries its OWN contractual close: AskPanel §7.1
+   *  («a row of AskContextChip at the start and the close IconButton at
+   *  the end»). DIAGNOSIS-PHONE #42: the ask sheet used to render BOTH
+   *  closers — the Sheet's corner button and the panel's own — two
+   *  48×48 buttons for one sheet, 83px apart. The drag, the scrim and
+   *  Escape keep their own paths whatever this says; ConfirmSheet and
+   *  every default host keep the corner button. */
+  hideClose?: boolean;
   /** The sheet body: surfaces, Metric, StatusTrack, LinkedObjects,
    *  ActivityLog, and ONE ActionBar at the bottom (23.24 Sheet row). */
   children?: ReactNode;

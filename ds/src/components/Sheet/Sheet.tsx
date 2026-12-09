@@ -159,6 +159,7 @@ export function Sheet({
   children,
   header,
   headerActions,
+  hideClose = false,
   onDismiss,
   onClosed,
   className,
@@ -634,16 +635,22 @@ export function Sheet({
                 )}
               </header>
             </div>
-            <div className="mds-sheet-close">
-              {/* The repair round, item 9 (the sim critic's library note —
-                  REPORT-SIM «ملاحظات للجولة النهائية»): the close button's
-                  screen-reader name is its OWN word «أغلق», never the
-                  sheet's own label (it used to read «تبديل المشروع، زر» —
-                  the whole dialog's name on a close control). */}
-              <IconButton label={t('sheet.close')} onPress={requestDismiss}>
-                <CloseIcon />
-              </IconButton>
-            </div>
+            {/* #42 (DIAGNOSIS-PHONE): the corner close renders unless the
+                host carries its own contractual closer (AskPanel §7.1's
+                chip-row IconButton) — the ask sheet used to carry BOTH.
+                The drag, the scrim and Escape never depended on it. */}
+            {hideClose ? null : (
+              <div className="mds-sheet-close">
+                {/* The repair round, item 9 (the sim critic's library note —
+                    REPORT-SIM «ملاحظات للجولة النهائية»): the close button's
+                    screen-reader name is its OWN word «أغلق», never the
+                    sheet's own label (it used to read «تبديل المشروع، زر» —
+                    the whole dialog's name on a close control). */}
+                <IconButton label={t('sheet.close')} onPress={requestDismiss}>
+                  <CloseIcon />
+                </IconButton>
+              </div>
+            )}
             {headerActions ? (
               <div className="mds-sheet-actions">{headerActions}</div>
             ) : null}
