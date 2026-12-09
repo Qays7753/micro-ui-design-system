@@ -377,12 +377,17 @@ export function NotificationsSheet({ onDismiss }: { onDismiss: () => void }) {
   const items = state.notifications.filter((n) => n.role === role);
   const objectLine = (n: (typeof items)[number]): string => {
     const phrase = NOTIF_PHRASES[n.key] ?? '';
+    // عيب جولة التصليح 7هـ: عناوين إنسانية بلا بادئات الرموز الداخلية
+    // (ت1/ت3/ع6) — مثال BRIEF §12: «وصل عرض سعر من عمر الزعبي»؛ الكائن
+    // النصي الإنساني (لا الرمز) يتبع العبارة بنصلٍ معكوس.
+    const isCode = /^[تعر]\d/.test(n.object);
     if (n.key === 'quote_submitted' && n.object.startsWith('ت')) {
       const d = state.deliveries.find((x) => x.id === n.object);
       const valid = d?.quotes.find((q) => q.state === 'valid');
-      return `${n.object}: ${phrase} ${moneyText(valid?.amount ?? 0)} د`;
+      return `وصل عرض سعر من ${d?.driver ?? 'السائق'} ${moneyText(valid?.amount ?? 0)} د`;
     }
-    return n.object ? `${n.object}: ${phrase}` : phrase;
+    if (!isCode && n.object) return `${phrase} — ${n.object}`;
+    return phrase;
   };
   // تركيبة صحيحة: مركز الإشعارات من المكتبة **هو بنفسه** مضيف ورقة
   // (variant="full" ورقةه الخاصة) — كان ملفّ المحاكاة القديم يغلفه بورقة
