@@ -121,6 +121,9 @@ export function AskVoiceRow() {
   };
   return (
     <Surface>
+      {/* عيب جولة التصليح 9: جملة «محاكاة مستوى الميكروفون…» انتقلت إلى
+          لوحة المحاكاة (SimPanel) عند مختبر الحركة — لا خطاب أداة في
+          وجه المستخدم. */}
       <div className="sim-ask-voice" data-sim-voice={recording ? 'recording' : 'idle'} data-sim-voice-level={recording ? level : undefined}>
         <MicroSymbol size={28} motion={recording ? 'listen' : 'none'} level={level} />
         <VoiceInput value={transcript || undefined} state={recording ? 'loading' : 'idle'} supported={false} className="sim-ask-voice__input" />
@@ -131,7 +134,6 @@ export function AskVoiceRow() {
         >
           {recording ? 'أوقف الاستماع' : 'ابدأ الاستماع'}
         </Button>
-        <span className="sim-form-help">محاكاة مستوى الميكروفون — الرمز يستمع بتنعيم ح36 (كل 50ms)</span>
       </div>
     </Surface>
   );
@@ -398,6 +400,11 @@ export function NotificationsSheet({ onDismiss }: { onDismiss: () => void }) {
       items={items.map((n, i) => ({
         value: `${n.key}-${n.object}-${i}`,
         label: objectLine(n),
+        // عيب جولة التصليح 11: علامة أول الصف من عبارة الإشعار نفسها
+        // (NOTIF_PHRASES) — الصف غير المقروء يمرر label عقدة لا نصًا
+        // فلا يستطيع ObjectRow استنتاج العلامة من العنوان فيرسم مربعًا
+        // رماديًا فارغًا؛ القراءة والمرورّ كلاهما بنفس الحرف الآن.
+        leading: NOTIF_PHRASES[n.key],
         time: n.time,
         group: 'اليوم',
         unread: !n.read,
