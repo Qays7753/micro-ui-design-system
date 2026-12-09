@@ -1,0 +1,37 @@
+{
+ "phase": "after",
+ "engines": {
+  "chromium": {
+   "ok": true,
+   "sample": {
+    "rootZ": "40",
+    "btnRect": {
+     "x": 76,
+     "y": 20,
+     "w": 48,
+     "h": 48
+    },
+    "hitTag": "path",
+    "hitClass": "[object SVGAnimatedString]",
+    "hitIsBtn": true,
+    "hitInBar": false
+   }
+  },
+  "webkit": {
+   "ok": true,
+   "sample": {
+    "rootZ": "40",
+    "btnRect": {
+     "x": 76,
+     "y": 20,
+     "w": 48,
+     "h": 48
+    },
+    "hitTag": "path",
+    "hitClass": "[object SVGAnimatedString]",
+    "hitIsBtn": true,
+    "hitInBar": false
+   }
+  }
+ }
+}

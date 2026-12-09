@@ -1,0 +1,37 @@
+{
+ "phase": "before",
+ "engines": {
+  "chromium": {
+   "ok": false,
+   "sample": {
+    "rootZ": "auto",
+    "btnRect": {
+     "x": 76,
+     "y": 20,
+     "w": 48,
+     "h": 48
+    },
+    "hitTag": "span",
+    "hitClass": "mds-project-switcher-role",
+    "hitIsBtn": false,
+    "hitInBar": true
+   }
+  },
+  "webkit": {
+   "ok": false,
+   "sample": {
+    "rootZ": "auto",
+    "btnRect": {
+     "x": 76,
+     "y": 20,
+     "w": 48,
+     "h": 48
+    },
+    "hitTag": "span",
+    "hitClass": "mds-project-switcher-role",
+    "hitIsBtn": false,
+    "hitInBar": true
+   }
+  }
+ }
+}
