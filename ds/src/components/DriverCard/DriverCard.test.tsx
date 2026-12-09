@@ -47,6 +47,36 @@ describe('DriverCard', () => {
     expect(container.querySelector('.mds-driver-card-favorite')).toBeNull();
   });
 
+  it('DIAGNOSIS-PHONE #39: no onFavorite (and no favorite) → NO heart at all, and the card stays fully pressable', () => {
+    // The defect: a card without onFavorite still drew the heart as a
+    // dead focusable button (aria-pressed, a favorite label, zero action)
+    // — the guest's guide (DELIVERY 3.3 part 7: «ولا نجمة مفضلين»)
+    // showed it on every driver. The contract now: no heart in the DOM
+    // at all, and the card's own press still opens the file. Browser
+    // proof on both engines: probe-driver-heart.py.
+    const presses: string[] = [];
+    const { container } = render(
+      <DriverCard name="أ" rating={{ value: '4.8', count: 1 }} onPress={() => presses.push('card')} />
+    );
+    expect(container.querySelector('.mds-driver-card-favorite')).toBeNull();
+    // fully pressable: the card's own press still fires (usePress rides
+    // pointer events — the same gesture as the tab test)
+    const card = container.querySelector('.mds-driver-card') as HTMLElement;
+    fireEvent.pointerDown(card, { pointerId: 1, clientX: 5, clientY: 5 });
+    fireEvent.pointerUp(card, { pointerId: 1 });
+    expect(presses).toEqual(['card']);
+    // nothing focusable hides over the photo (the heart was the only
+    // overlay control — a keyboard walk finds no dead stop)
+    expect(container.querySelector('.mds-driver-card-photo button')).toBeNull();
+  });
+
+  it('#39: favorite without onFavorite still draws the heart (a read-only favorites list)', () => {
+    const { container } = render(<DriverCard name="أ" rating={{ value: '4.8', count: 1 }} favorite />);
+    const fav = container.querySelector('.mds-driver-card-favorite')!;
+    expect(fav).not.toBeNull();
+    expect(fav.getAttribute('aria-pressed')).toBe('true');
+  });
+
   it('preview: no press, no favorite, no focus', () => {
     const presses: string[] = [];
     const { container } = render(

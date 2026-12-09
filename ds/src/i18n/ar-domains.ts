@@ -176,6 +176,7 @@ export const arDomains = {
   'driver.a9Fallback': { kind: 'help', text: 'أ9: بلا صورة (الحرف)' },
   'driver.a9PhotoFailed': { kind: 'help', text: 'أ9: فشل الصورة (الحرف)' },
   'driver.a9Fav': { kind: 'help', text: 'أ9: مفضّل محبوب' },
+  'driver.a9Guest': { kind: 'help', text: 'أ9: زائر (بلا قلب)' },
   'nextAction.region': { kind: 'screen-reader', text: 'الخطوة التالية' },
   'nextAction.a10Title': { kind: 'title', text: 'الخطوة التالية (أ10)' },
   'nextAction.a10Confirm': { kind: 'help', text: 'أ10: قرار (مؤكد)' },

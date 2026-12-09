@@ -322,6 +322,22 @@ function DriverCardGarden() {
           />
         </div>
       </div>
+      {/* The repair round, #39 (DIAGNOSIS-PHONE): the GUEST card — no
+          onFavorite, no favorite — carries NO heart at all (DELIVERY 3.3
+          part 7: «ولا نجمة مفضلين») while staying fully pressable (the
+          press opens the file). Before the fix this card drew a dead
+          focusable heart over every guest driver. */}
+      <div className="lab-row lab-row--full" data-ds-check="driver-guest">
+        <span className="lab-label">{ar['driver.a9Guest'].text}</span>
+        <div className="lab-driver-grid">
+          <DriverCard
+            name="رامي خطيب"
+            rating={{ value: '4.6', count: 17 }}
+            meta="بكب · عمّان · 90 طلباً"
+            onPress={() => {}}
+          />
+        </div>
+      </div>
       {favs.length ? <div className="lab-row lab-row--full"><span className="lab-label">{favs.join('، ')}</span></div> : null}
     </div>
   );

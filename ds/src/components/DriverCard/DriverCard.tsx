@@ -7,7 +7,12 @@
  * - The favorite button OVER the photo: the 32 toast-bg circle at
  *   overlay-inset 4, its 48 touch zone centered on it and extending
  *   into the photo; Heart Regular/Fill 20 on-dark; registered-with-
- *   project owners only, never opens the file.
+ *   project owners only, never opens the file. DIAGNOSIS-PHONE #39
+ *   (the repair round): the heart is drawn ONLY when onFavorite (or
+ *   favorite — a read-only favorites list) is passed — a card without
+ *   them carries NO heart at all (the guest's guide, DELIVERY 3.3 part
+ *   7: «ولا نجمة مفضلين»), and it stays fully pressable: the press
+ *   opens the file.
  * - The content padded card-media-padding 12 on the three sides; after
  *   space-12 from the photo: the name body-strong one line; then 4,
  *   the reputation line (Star Fill 14 text-primary + «4.8» label-strong
@@ -103,7 +108,9 @@ export function DriverCard({
           <span className="mds-driver-card-self">
             <StatusBadge tone="neutral" label={t('driver.self')} />
           </span>
-        ) : !preview ? (
+        ) : !preview && (onFavorite || favorite) ? (
+          /* #39: no onFavorite (and no favorite) → no heart at all — never
+             a dead focusable button. The card itself stays pressable. */
           favoriteButton
         ) : null}
       </div>
