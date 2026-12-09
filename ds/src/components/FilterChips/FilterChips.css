@@ -120,6 +120,21 @@
   color: var(--mds-color-brand-anchor);
 }
 
+/* The label and the ✓ paint ABOVE the drawn pill (the repair round):
+   the ::after is a positioned layer painted AFTER the in-flow content
+   (tree order — the pseudo is the element's last child), so the static
+   label sat under the pill's surface fill and every chip rendered an
+   EMPTY pill in the lab and the simulation. IconButton's tile pattern
+   (position: relative on a later sibling winning by tree order) cannot
+   apply here — the ::after is later than every real child — so the
+   content takes an explicit z-index above the z-auto pill. The press
+   states below repaint the SAME box, never the label's layer. */
+.mds-filter-chip-check,
+.mds-filter-chip-label {
+  position: relative;
+  z-index: 1;
+}
+
 /* The label truncates inside the 200 cap (23.20). */
 .mds-filter-chip-label {
   overflow: hidden;

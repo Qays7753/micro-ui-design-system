@@ -1,0 +1,37 @@
+{
+ "phase": "after",
+ "engines": {
+  "chromium": {
+   "ok": true,
+   "sample": {
+    "labelRect": {
+     "x": 275,
+     "y": 380,
+     "w": 29,
+     "h": 20
+    },
+    "hitTag": "span",
+    "hitClass": "mds-filter-chip-label",
+    "hitIsLabel": true,
+    "hitInsideChip": true,
+    "labelText": "داخل"
+   }
+  },
+  "webkit": {
+   "ok": true,
+   "sample": {
+    "labelRect": {
+     "x": 274.5,
+     "y": 380,
+     "w": 29.5,
+     "h": 20
+    },
+    "hitTag": "span",
+    "hitClass": "mds-filter-chip-label",
+    "hitIsLabel": true,
+    "hitInsideChip": true,
+    "labelText": "داخل"
+   }
+  }
+ }
+}

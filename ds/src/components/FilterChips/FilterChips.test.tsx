@@ -187,3 +187,23 @@ describe('FilterChips press visibility (the closure round — ds-states measured
     expect(restRule).not.toMatch(/background-color/);
   });
 });
+
+describe('FilterChips paint order (the repair round — the label above the pill)', () => {
+  it('the label and the ✓ paint above the ::after pill — never an empty chip', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    // the ::after pill is a positioned layer painted after the in-flow
+    // content (tree order), so the static label sat UNDER it — every chip
+    // rendered an empty pill. The repair: an explicit z-index above the
+    // z-auto pill (IconButton's later-sibling pattern cannot apply — the
+    // ::after is later than every real child).
+    const raised = css.match(
+      /\.mds-filter-chip-check,\n\.mds-filter-chip-label \{[^}]*\}/s,
+    )?.[0] ?? '';
+    expect(raised).toContain('position: relative');
+    expect(raised).toContain('z-index: 1');
+    // the drawn pill itself stays z-auto — the press states repaint the
+    // same box (the closure round), never the label's raised layer
+    const afterRule = css.match(/\.mds-filter-chip::after \{[^}]*\}/s)?.[0] ?? '';
+    expect(afterRule).not.toMatch(/z-index/);
+  });
+});
