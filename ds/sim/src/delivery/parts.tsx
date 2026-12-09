@@ -186,11 +186,20 @@ export function needsDecisionRows(bookings: readonly Booking[], drivers: readonl
         break;
       }
       case 'received':
-        push('استلام', `سجّل ${name} أنه سلّمك ${moneyD(b.cod?.amount ?? 0)} د`, null, 'received');
+        // عيب جولة التصليح 7أ: moneyD يحمل الوحدة «د» أصلًا فلا تُكرَّر
+        // بعده — «سلّمك 6 د د» كانت الوحدة مرتين.
+        push('استلام', `سجّل ${name} أنه سلّمك ${moneyD(b.cod?.amount ?? 0)}`, null, 'received');
         break;
       case 'rating': {
         const closeAt = shiftIsoLike(b.events.ratingOpenedAt!, 48);
-        push('ص13', `قيّم ${name}`, `قبل ${dayDisplay(closeAt)} ${clockOf(closeAt)}`, null);
+        // عيب جولة التصليح 8: سطران «قيّم {السائق}» لسائق واحد تُميَّزان
+        // برقم الحجز و«قبل {الوقت}» (نافذة التقييم) — لا صورتان متطابقتان.
+        push(
+          'ص13',
+          `قيّم ${name}`,
+          `الحجز ${bookingNumber(b.id)} · قبل ${dayDisplay(closeAt)} ${clockOf(closeAt)}`,
+          null,
+        );
         break;
       }
       case 'show':
