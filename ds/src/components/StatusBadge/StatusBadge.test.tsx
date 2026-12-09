@@ -90,4 +90,20 @@ describe('StatusBadge icon (MANAGE §3.7 — PLAN-MANAGE MA3.7)', () => {
     expect(tokens).toContain('--mds-quality-max-badges-per-screen');
     expect(StatusBadgeStates).toContain('neutralIcon');
   });
+
+  it('DIAGNOSIS-PHONE #43: the badge hugs its content — width: max-content under the 160 cap, so a flex column can no longer stretch it', () => {
+    // The defect: a bare inline-flex root with a max-width and no width
+    // guard gets stretched by a column container's default
+    // align-items: stretch to min(160, the column) — «مؤكد» painted 160
+    // wide around 24px of content. The hug (width: max-content) holds in
+    // EVERY container and changes nothing in row contexts (max-content IS
+    // the natural width there). Browser proof on both engines:
+    // probe-badge-hug.py.
+    const css = readFileSync(join(__dirname, 'StatusBadge.css'), 'utf8');
+    const rootBlock = css.split('.mds-status-badge {')[1]?.split('}')[0] ?? '';
+    expect(rootBlock).toContain('width: max-content');
+    // the cap stays: a long word still clips at 160 (23.20)
+    expect(rootBlock).toContain('max-width: var(--mds-size-badge-max-width)');
+    expect(rootBlock).toContain('overflow: hidden');
+  });
 });

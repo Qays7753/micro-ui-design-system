@@ -8,6 +8,15 @@
   align-items: center;
   min-height: var(--mds-size-badge);
   max-width: var(--mds-size-badge-max-width);
+  /* #43 (DIAGNOSIS-PHONE, the repair round): the badge hugs ITS CONTENT —
+     never the cap, never the column. A bare inline-flex child of a
+     flex-direction: column container used to be stretched by the default
+     align-items: stretch to min(the 160 cap, the column width): «مؤكد»
+     painted 160 wide around 24px of content in NextActionCard and the
+     booking-detail sections. width: max-content holds the hug in EVERY
+     container (the row contexts are unchanged: max-content IS the
+     natural width there); the 160 cap still clips a long word (23.20). */
+  width: max-content;
   padding-inline: var(--mds-layout-badge-padding);
   border-radius: var(--mds-radius-xs);
   /* The 160 cap clips (23.20) — a long word must not push the page wider. */

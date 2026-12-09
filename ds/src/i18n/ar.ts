@@ -987,6 +987,7 @@ export const arBase = {
   'state.withSecondary': { kind: 'badge', text: 'مع ثانوي' },
   'state.primaryOnly': { kind: 'badge', text: 'أساسي وحده' },
   'state.priceLine': { kind: 'badge', text: 'سطر السعر' },
+  'state.inColumn': { kind: 'badge', text: 'في عمود' },
   'state.captionInfo': { kind: 'badge', text: 'ثانوي معلوماتي' },
   'state.contentMore': { kind: 'badge', text: 'بقي محتوى' },
   'state.scrolledToEnd': { kind: 'badge', text: 'انتهى التمرير' },
