@@ -42,9 +42,10 @@ import type { Booking, BookingDriver, BookingTone, BookingViewer, BookingRouteSt
 import type { RouteStop } from '@micro/ds';
 import type { NeedsDecision } from './types';
 import { FINISHED_STATES, UPCOMING_STATES } from './types';
-import { dateDisplay } from '../format';
+import { dateDisplay, time12 } from '../format';
 import { simPhotoDataUrl, moneyText } from '../screens/parts';
 import { SuggestionSection } from '../screens/owner/SuggestSheet';
+import { useSim } from '../state/store';
 
 /** قسم الاقتراح داخل البطاقة (2.2.6) — من ملف G-08. */
 function SuggestionSectionInline({ b, viewer }: { b: Booking; viewer: 'owner' | 'driver' }) {
@@ -461,15 +462,25 @@ export function loadSentence(b: Booking): string {
 
 /** السجل (2.2.4) — الأحدث أسفلًا، ومشكلات الحدود بلونها. */
 export function ActivityLogOf({ b, viewer }: { b: Booking; viewer: BookingViewer }) {
+  const { bookingDrivers } = useSim();
   const e = b.events;
   const project = projectNameOf(b);
-  const driverNameText = driverNumber(b.driverId);
+  // عيب جولة التصليح 7د: صيغ 13.5 بالأسماء — «وافق عمر الزعبي بـ 3.500 د،
+  // والجلب 7:30 ص» لا «وافق السائق 1055».
+  const driverNameText = liveDriver(bookingDrivers, b.driverId)?.name ?? driverNumber(b.driverId);
   const items: ActivityItem[] = [];
   const day = (iso: string) => dayDisplay(iso);
   if (e.requestedAt) items.push({ text: 'أُرسل الطلب', time: clockOf(e.requestedAt), day: day(e.requestedAt) });
   if (e.driverRespondedAt) {
+    const price = b.offeredPrice ?? b.expectedPrice;
+    const pickupT = resolveTimes(b).pickup;
     items.push({
-      text: b.state === 'declined' ? `اعتذر ${driverNameText}` : `وافق ${driverNameText}`,
+      text:
+        b.state === 'declined'
+          ? `اعتذر ${driverNameText}`
+          : `وافق ${driverNameText}${price != null ? ` بـ ${moneyD(price)}` : ''}${
+              pickupT ? `، والجلب ${time12(pickupT.split('T')[1])}` : ''
+            }`,
       time: clockOf(e.driverRespondedAt),
       day: day(e.driverRespondedAt),
     });

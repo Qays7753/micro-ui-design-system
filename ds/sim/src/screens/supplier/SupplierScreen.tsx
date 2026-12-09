@@ -87,10 +87,10 @@ export function SupplierScreen() {
                   : hideText(`${moneyText(l.price ?? 0)} د`);
                 return (
                   <div key={l.id} className="sim-supplier-row">
+                    {/* عيب جولة التصليح 7ب: «منذ» تُسلف هنا لأن البيانات
+                        تحمل العمر مجردًا (صف المراجعة يسلفها بنفسه). */}
                     <ObjectRow
                       label={l.title}
-                      {/* عيب جولة التصليح 7ب: «منذ» تُسلف هنا لأن البيانات
-                          تحمل العمر مجردًا (صف المراجعة يسلفها بنفسه). */}
                       caption={`${price} / ${l.minOrder}${l.since ? ` · منذ ${l.since}` : ''}`}
                       leading={<EntityMark value={l.title} />}
                       onPress={() => dispatch({ type: 'ui/openListing', id: l.id })}
