@@ -628,9 +628,17 @@ export declare const arDomains: {
         readonly kind: "help";
         readonly text: "أ9: بلا صورة (الحرف)";
     };
+    readonly 'driver.a9PhotoFailed': {
+        readonly kind: "help";
+        readonly text: "أ9: فشل الصورة (الحرف)";
+    };
     readonly 'driver.a9Fav': {
         readonly kind: "help";
         readonly text: "أ9: مفضّل محبوب";
+    };
+    readonly 'driver.a9Guest': {
+        readonly kind: "help";
+        readonly text: "أ9: زائر (بلا قلب)";
     };
     readonly 'nextAction.region': {
         readonly kind: "screen-reader";
@@ -667,6 +675,14 @@ export declare const arDomains: {
     readonly 'nextAction.suggestionRows': {
         readonly kind: "help";
         readonly text: "الحالي · المقترح";
+    };
+    readonly 'booking.expectedPrice': {
+        readonly kind: "badge";
+        readonly text: "السعر المتوقع";
+    };
+    readonly 'booking.driverSetsPrice': {
+        readonly kind: "help";
+        readonly text: "يحدد السائق السعر";
     };
     readonly 'evidence.title': {
         readonly kind: "title";

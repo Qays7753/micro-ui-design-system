@@ -3416,6 +3416,18 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "أساسي وحده";
     };
+    readonly 'state.priceLine': {
+        readonly kind: "badge";
+        readonly text: "سطر السعر";
+    };
+    readonly 'state.inColumn': {
+        readonly kind: "badge";
+        readonly text: "في عمود";
+    };
+    readonly 'state.captionInfo': {
+        readonly kind: "badge";
+        readonly text: "ثانوي معلوماتي";
+    };
     readonly 'state.contentMore': {
         readonly kind: "badge";
         readonly text: "بقي محتوى";
@@ -3523,6 +3535,10 @@ export declare const arBase: {
     readonly 'state.fiveTabs': {
         readonly kind: "badge";
         readonly text: "خمسة تبويبات";
+    };
+    readonly 'state.fiveTabsWide': {
+        readonly kind: "badge";
+        readonly text: "تبويبات عريضة";
     };
     readonly 'state.withCents': {
         readonly kind: "badge";
@@ -4674,9 +4690,17 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "أ9: بلا صورة (الحرف)";
     };
+    'driver.a9PhotoFailed': {
+        readonly kind: "help";
+        readonly text: "أ9: فشل الصورة (الحرف)";
+    };
     'driver.a9Fav': {
         readonly kind: "help";
         readonly text: "أ9: مفضّل محبوب";
+    };
+    'driver.a9Guest': {
+        readonly kind: "help";
+        readonly text: "أ9: زائر (بلا قلب)";
     };
     'nextAction.region': {
         readonly kind: "screen-reader";
@@ -4713,6 +4737,14 @@ export declare const ar: {
     'nextAction.suggestionRows': {
         readonly kind: "help";
         readonly text: "الحالي · المقترح";
+    };
+    'booking.expectedPrice': {
+        readonly kind: "badge";
+        readonly text: "السعر المتوقع";
+    };
+    'booking.driverSetsPrice': {
+        readonly kind: "help";
+        readonly text: "يحدد السائق السعر";
     };
     'evidence.title': {
         readonly kind: "title";
@@ -9270,6 +9302,18 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "أساسي وحده";
     };
+    'state.priceLine': {
+        readonly kind: "badge";
+        readonly text: "سطر السعر";
+    };
+    'state.inColumn': {
+        readonly kind: "badge";
+        readonly text: "في عمود";
+    };
+    'state.captionInfo': {
+        readonly kind: "badge";
+        readonly text: "ثانوي معلوماتي";
+    };
     'state.contentMore': {
         readonly kind: "badge";
         readonly text: "بقي محتوى";
@@ -9377,6 +9421,10 @@ export declare const ar: {
     'state.fiveTabs': {
         readonly kind: "badge";
         readonly text: "خمسة تبويبات";
+    };
+    'state.fiveTabsWide': {
+        readonly kind: "badge";
+        readonly text: "تبويبات عريضة";
     };
     'state.withCents': {
         readonly kind: "badge";
