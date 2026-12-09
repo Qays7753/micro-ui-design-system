@@ -65,7 +65,10 @@ export function GuestDelivery() {
         placement="inline"
       />
       <p className="sim-delivery-count">{drivers.length} سائقاً</p>
-      <div className="sim-delivery-grid">
+      {/* عيب جولة التصليح 5: صنف الزائر يخفي قلب المفضلين — V-01 تمنعه
+          (المكوّن يرسم القلب دومًا ما لم يكن preview، حتى بلا onFavorite —
+          مسجّل بالدليل للوكيل الأول في DIAGNOSIS-PHONE #39). */}
+      <div className="sim-delivery-grid sim-delivery-grid--guest">
         {drivers.map((d) => (
           <GuestDriverCardOf key={d.id} d={d} />
         ))}
