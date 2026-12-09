@@ -52,6 +52,7 @@ import { focusNextInList } from '../../motion/focusNext';
 import { useFlipRows } from '../../motion/flipRows';
 import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import { useToastExit } from '../../motion/toastMotion';
+import { scrollToTopOf } from '../../motion/scrollRestore';
 import { SIM_TODAY, orderStatusOf } from '../../data';
 import { dateDisplay, time12 } from '../../format';
 import type { Order, OrderStatus } from '../../data/types';
@@ -261,7 +262,12 @@ export function OrdersScreen() {
     <IconButton
       label="اعرض كقائمة"
       variant="secondary"
-      onPress={() => dispatch({ type: 'ui/ordersView', view: 'list' })}
+      onPress={() => {
+        // عيب جولة التصليح 4: تبديل طريقة العرض وجهة جديدة تبدأ من
+        // الأعلى — كانت تفتح القائمة عند موضع التقويم (179) فتبدو وارثة.
+        scrollToTopOf('orders');
+        dispatch({ type: 'ui/ordersView', view: 'list' });
+      }}
     >
       <ViewListIcon size={20} />
     </IconButton>
@@ -270,7 +276,12 @@ export function OrdersScreen() {
     <IconButton
       label="اعرض كتقويم"
       variant="secondary"
-      onPress={() => dispatch({ type: 'ui/ordersView', view: 'calendar' })}
+      onPress={() => {
+        // عيب جولة التصليح 4: الاتجاه الآخر كذلك — من القائمة إلى
+        // التقويم يبدأ من الأعلى لا عند موضع القائمة.
+        scrollToTopOf('orders');
+        dispatch({ type: 'ui/ordersView', view: 'calendar' });
+      }}
     >
       <CalendarIcon size={20} />
     </IconButton>
