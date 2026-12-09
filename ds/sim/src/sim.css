@@ -1597,6 +1597,16 @@ button.sim-later--tap {
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* ── عيب جولة التصليح 3: شريط التقويم بعرض الشاشة كاملة ────────────────
+   MAIN-SCREENS §4.2: «لا يدخل داخل هامش الشاشة، لأن 7 خلايا داخل 328
+   تنزل تحت 48». كان الشريط ابن جسم الشاشة المبطّن (16×2) فصارت الخلية
+   328÷7 ≈ 47 تحت 48 (لمس) — هامش سالب بهامش الشاشة نفسه يخرجه إلى عرض
+   الجهاز فتصبح الخلية 360÷7 ≈ 51 فوق 48. */
+.sim-month-strip {
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  max-width: none;
+}
+
 /* سطر النتيجة (البند 5) — caption بلون ثانوي. */
 .sim-delivery-count {
   margin: 0;
