@@ -50,8 +50,10 @@ describe('جولة المستخدم — الجرس يقرأ', () => {
     );
     await press(screen.getByText('عمر الزعبي'));
     await press(screen.getByRole('button', { name: 'الإشعارات، 2 غير مقروءة' }));
-    expect(screen.getByText('ت4: طلب حجز توصيل جديد')).toBeTruthy();
-    expect(screen.getByText('ت3: أرفق إثبات التسليم قبل انتهاء المهلة')).toBeTruthy();
+    // عيب جولة التصليح 7هـ (تكملة): عناوين السائق إنسانية بلا بادئات
+    // الرموز الداخلية (ت3/ت4) — كعناوين المالك نفسها.
+    expect(screen.getByText('طلب حجز توصيل جديد')).toBeTruthy();
+    expect(screen.getByText('أرفق إثبات التسليم قبل انتهاء المهلة')).toBeTruthy();
   });
 
   test('جرس المراجع فارغ: EmptyState حقيقية بلا علامة', async () => {
