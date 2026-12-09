@@ -55,7 +55,9 @@ function Shell() {
   // ت9 — استعادة الموضع: scrollTop في الذاكرة لكل شاشة، ويعاد في
   // useLayoutEffect قبل أول رسم بـappear=false (حالة الشاشة نفسها في
   // المخزن أصلاً). التمرير على النافذة (حاوي واحد — ت7).
-  useScrollRestore(state.ui.screen);
+  // عيب جولة التصليح 4: الدخول الأمامي (ح08) وجهة جديدة تبدأ من الأعلى —
+  // لا يستعيد موضعًا محفوظًا؛ التبويب والرجوع على ت9 كما هما.
+  useScrollRestore(state.ui.screen, { resetOnEnter: state.ui.navKind === 'forward' });
 
   // ح27 — Toast بحركته: الدخول بشيم motion.css، والبقاء 3000، والخروج
   // 120 عبر طور الإغلاق من useToastExit ثم الإزالة (وفتح ورقة المهام).
