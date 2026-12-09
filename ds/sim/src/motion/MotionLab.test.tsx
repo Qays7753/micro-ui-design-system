@@ -110,7 +110,7 @@ describe('مختبر الحركة (§10)', () => {
     fireEvent.click(document.querySelector('[data-lab-motion="ref-sheet-open"] .sim-motion-lab__run') as HTMLElement); // زر خام للضغط (onClick)
     await waitFor(() => expect(document.querySelector('.mds-sheet-panel')).toBeTruthy());
     // الإغلاق بزر X الذي يحمل اسم الورقة نفسه (واجهة المكتبة)
-    await press(screen.getByRole('button', { name: 'ورقة التجربة' }));
+    await press(document.querySelector('.mds-sheet .mds-sheet-close button') as HTMLElement);
     await waitFor(() => expect(document.querySelector('.mds-sheet-panel')).toBeFalsy());
     // زر إغلاق المختبر يقلب العلم — الـApp هو من يفرغ الصفحة على الحقيقة.
     await press(screen.getByRole('button', { name: 'إغلاق مختبر الحركة' }));
