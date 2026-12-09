@@ -1013,7 +1013,9 @@ export function ListingSheet({ listing, onDismiss }: { listing: Listing; onDismi
         ) : null}
         <ObjectRow
           label="أبلغ عن العرض"
-          caption="more"
+          // عيب جولة التصليح 7و: caption كانت «more» الإنجليزية المتروكة —
+          // سطر ثانٍ عربي صادق يشرح أثر البلاغ.
+          caption="يصل البلاغ إلى المنصة لمراجعته"
           onPress={() => {
             // The listing slot shadows the sheet slot, so the report sheet
             // only appears after the listing sheet leaves (جولة الناقد: the
