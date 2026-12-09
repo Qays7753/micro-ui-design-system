@@ -65,10 +65,11 @@ export function GuestDelivery() {
         placement="inline"
       />
       <p className="sim-delivery-count">{drivers.length} سائقاً</p>
-      {/* عيب جولة التصليح 5: صنف الزائر يخفي قلب المفضلين — V-01 تمنعه
-          (المكوّن يرسم القلب دومًا ما لم يكن preview، حتى بلا onFavorite —
-          مسجّل بالدليل للوكيل الأول في DIAGNOSIS-PHONE #39). */}
-      <div className="sim-delivery-grid sim-delivery-grid--guest">
+      {/* عيب جولة التصليح 5 (V-01: لا نجمة مفضلين للزائر): القلب يظهر
+          لأن المكوّن يرسمه دومًا حتى بلا onFavorite — عيب مكتبة مسجّل
+          بالدليل للوكيل الأول في DIAGNOSIS-PHONE #39 ويبقى ظاهرًا حتى
+          يصلحه (إخفاء عيب المكتبة من المحاكاة ممنوع). */}
+      <div className="sim-delivery-grid">
         {drivers.map((d) => (
           <GuestDriverCardOf key={d.id} d={d} />
         ))}
