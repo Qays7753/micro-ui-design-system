@@ -165,6 +165,16 @@ export function BookingFormSheet({ onDismiss }: { onDismiss: () => void }) {
     setConfirmExit(true);
   };
 
+  // عيب جولة التصليح 6 (مواصفة 3.3 §«ActionBar في النموذج»): بداية
+  // الشريط تحمل السعر — يتحدث كلما تغيرت المحافظات أو نوع الطلب. يوم
+  // كامل: لا يعلن السائق سعر يوم في بيانات المحاكاة (D-02.7 ليس فيها)
+  // فلا يُبتدع سعر — «يحدد السائق السعر» الصادقة.
+  const priceCaption = (() => {
+    if (draft.kind === 'fullDay') return 'يحدد السائق السعر';
+    if (!draft.to?.governorate) return 'اختر المحافظتين لترى السعر';
+    return expected != null ? `السعر المتوقع ${moneyD(expected)}` : 'يحدد السائق السعر';
+  })();
+
   return (
     <>
       <Sheet
@@ -463,6 +473,7 @@ export function BookingFormSheet({ onDismiss }: { onDismiss: () => void }) {
         </div>
         <ActionBar
           label={editing ? 'احفظ التعديل' : 'راجع الطلب'}
+          caption={priceCaption}
           onPress={onReview}
         />
       </Sheet>
