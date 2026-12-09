@@ -29,7 +29,10 @@ export function SimBar({ onOpenTasks, onOpenPanel }: { onOpenTasks: () => void; 
   let trailing: ReactNode = null;
   if (showSwitch) {
     trailing = (
-      <Button size="sm" variant="secondary" onPress={() => dispatch({ type: 'role/change', role: 'owner' })}>
+      <Button size="sm" variant="secondary" onPress={() => {
+            dispatch({ type: 'role/change', role: 'owner' });
+            dispatch({ type: 'ui/navigate', screen: 'today', kind: 'tab' });
+          }}>
         بدّل إلى المالك
       </Button>
     );

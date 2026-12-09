@@ -206,6 +206,17 @@ export function DriverWorkScreen() {
     .filter((b) => b.pickup)
     .map((b) => b.pickup!)
     .sort()[0];
+  // VISUAL-TRACKER #3 — ر4.4: بعد «أرسل للمالك» كان زر «بدّل إلى المالك»
+  // في شريط المطوّر المخفي، فلا يكمل المستخدم الرحلة. صفٌّ ظاهر في «عملي»
+  // يحمل التبديل حين يكون المقترح مفتوحًا.
+  const openProposal = state.deliveries.find((d) => d.status === 'failed' && !d.issueClosed);
+  // VISUAL-TRACKER #3 — ر4.4: التوصيل الجاري ت3 لم يكن له مدخل في واجهة
+  // السائق (الوصول الوحيد لورقة التوصيل كان من بطاقة المالك)، فلا يستطيع
+  // السائق الوصول إلى «لم أستطع التسليم». صف ظاهر في «عملي» يفتح الورقة
+  // بنفسها (driverView) فيكمل الرحلة.
+  const activeDeliveries = state.deliveries.filter(
+    (d) => d.status === 'inProgress' && d.driver === 'عمر الزعبي',
+  );
 
   // الحجز يظهر في يومي الجلب والتسليم إن اختلفا (ر-س4).
   const entries = new Map<string, Booking[]>();
@@ -244,6 +255,35 @@ export function DriverWorkScreen() {
           </span>
         }
       />
+      {activeDeliveries.length ? (
+        <Section label="توصيل جارٍ">
+          <Surface>
+            {activeDeliveries.map((d) => (
+              <ObjectRow
+                key={d.id}
+                label={`توصيل ${d.from} ← ${d.to}`}
+                caption={`${d.date} · ${d.time}`}
+                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
+              />
+            ))}
+          </Surface>
+        </Section>
+      ) : null}
+      {openProposal ? (
+        <Section label="مقترح تعذّر">
+          <Surface>
+            <ObjectRow
+              label="بدّل إلى المالك"
+              caption="مقترحك ينتظر موافقته"
+              trailing={<StatusBadge tone="waiting" label="بانتظار" />}
+              onPress={() => {
+                dispatch({ type: 'role/change', role: 'owner' });
+                dispatch({ type: 'ui/navigate', screen: 'today', kind: 'tab' });
+              }}
+            />
+          </Surface>
+        </Section>
+      ) : null}
       {needsUpdateCount ? (
         <FilterChips
           leading={[{ value: 'needs', label: `تحتاج تحديثًا (${needsUpdateCount})` }]}
