@@ -1,0 +1,35 @@
+{
+ "phase": "before",
+ "engines": {
+  "chromium": {
+   "ok": false,
+   "ring": {
+    "cell27HasRing": false,
+    "ringCount": 0,
+    "ringDays": []
+   },
+   "orders": {
+    "periodText": "12/2026",
+    "gridDays": 31,
+    "ringDays": [
+     "09/12/2026"
+    ]
+   }
+  },
+  "webkit": {
+   "ok": false,
+   "ring": {
+    "cell27HasRing": false,
+    "ringCount": 0,
+    "ringDays": []
+   },
+   "orders": {
+    "periodText": "12/2026",
+    "gridDays": 31,
+    "ringDays": [
+     "09/12/2026"
+    ]
+   }
+  }
+ }
+}

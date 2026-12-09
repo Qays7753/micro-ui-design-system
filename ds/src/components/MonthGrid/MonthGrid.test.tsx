@@ -343,3 +343,55 @@ describe('MonthGrid cellShape="square" + items[].attention (MAIN-SCREENS-1.1 §4
     expect(static27.querySelector('button')).toBeNull();
   });
 });
+
+describe('MonthGrid today prop (#36 — the repair round)', () => {
+  it('the host may PIN today (ISO) — the ring shows in the pinned month, not the device\'s', () => {
+    // the DEVICE clock walks on (a real December day) — the frozen
+    // calendar's host pins its own «today»
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 9, 12, 0, 0));
+    try {
+      const { container } = render(
+        <MonthGrid month={NOVEMBER} mode="single" today="2026-11-27" />,
+      );
+      const todayCell = container.querySelector('[data-day="27/11/2026"]');
+      expect(todayCell?.className).toContain('mds-month-cell-button--today');
+      // and the DEVICE\'s own December day never rings in November
+      expect(container.querySelector('.mds-month-cell-button--today')).toBe(todayCell);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('omitted (or unparseable): the DEVICE CLOCK exactly as before', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 9, 12, 0, 0));
+    try {
+      // no prop: the device's December day is not in November — no ring
+      const { container } = render(<MonthGrid month={NOVEMBER} mode="single" />);
+      expect(container.querySelector('.mds-month-cell-button--today')).toBeNull();
+      // an unparseable key falls back to the device clock too
+      const { container: c2 } = render(
+        <MonthGrid month="12/2026" mode="single" today="not-a-date" />,
+      );
+      const decToday = c2.querySelector('[data-day="09/12/2026"]');
+      expect(decToday?.className).toContain('mds-month-cell-button--today');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('the invalid-month fallback anchors to the PINNED today\'s month', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 9, 12, 0, 0));
+    try {
+      const { container } = render(
+        <MonthGrid month="garbage" mode="view" today="2026-11-27" />,
+      );
+      // 30 November day-cells — the pinned month, not the device's December
+      expect(container.querySelectorAll('.mds-month-mark-number')).toHaveLength(30);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

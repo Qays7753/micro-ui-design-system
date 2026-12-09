@@ -21,7 +21,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, fromEpochDays, epochDays, startOfToday, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList } from '@micro/ds';
+import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
@@ -681,16 +681,21 @@ export function App() {
      month-mode period, the selected day, and the calendar/list view the
      trailing tile flips (a real state change both ways). */
   const [ordersView, setOrdersView] = useState<'calendar' | 'list'>('calendar');
-  /* §4.1–4.2's own data, computed from the REAL clock (the same discipline
-     as the section's other gardens: at rest the period IS the current
-     month, so the compact jump never rides the row and the sm Button's
-     44 stays inside its 48 row): today carries the attention dot AND the
-     selection (§4.2's own combined state — the ring stays on the filled
-     square), today + 3 and today + 6 the plain presence. */
-  const ordersToday = startOfToday();
+  /* §4.1–4.2's own data, now PINNED to the frozen calendar (الجمعة
+     27/11/2026 — #36's today prop) instead of the real clock: the strip's
+     own AgendaList rows are already 27/11 and 30/11, so the calendar side
+     now matches them on every device date. Today carries the attention
+     dot AND the selection (§4.2's own combined state — the ring stays on
+     the filled square), the 20th 2 items and the 30th 1 — §4.2's own
+     November data. At rest the period IS the pinned month, so the
+     compact jump never rides the row. */
+  const ordersToday = { year: 2026, month: 11, day: 27 };
   const ordersDate = (offset: number) => formatDateParts(fromEpochDays(epochDays(ordersToday) + offset));
   const [ordersDay, setOrdersDay] = useState(ordersDate(0));
-  const [ordersPeriod, setOrdersPeriod] = useState<PeriodValue>({ size: 'month', start: thisMonth });
+  const [ordersPeriod, setOrdersPeriod] = useState<PeriodValue>({
+    size: 'month',
+    start: formatDateParts(ordersToday),
+  });
   /* ج5 (MAIN-SCREENS-1.1 §2.2/§2.3): the status hero garden's own states —
      the driver's reception words (D-13: «تستقبل الطلبات» ⇄ «أوقفت
      الاستقبال», flipped by the line's own link — a real state change) and
@@ -3371,7 +3376,9 @@ export function App() {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('monthGrid.modeSingle')}</span>
             {/* §3.5-10's data: the month 11/2026, today 27 (the ring),
-                selected 30, dots on the items days. NO min at rest — the
+                selected 30, dots on the items days — the ring rides the
+                #36 today prop (the frozen 27/11/2026), so the garden
+                keeps its promised state on every device date. NO min at rest — the
                 lab never renders a permanently disabled button (the
                 documented ds-states convention; the gate itself toggles
                 the native property to exercise the disabled look, and the
@@ -3385,6 +3392,7 @@ export function App() {
               mode="single"
               value={monthDay}
               items={monthItems}
+              today="2026-11-27"
               onChange={(next) => setMonthDay(typeof next === 'string' ? next : undefined)}
               data-ds-check="month-grid"
             />
@@ -3398,6 +3406,7 @@ export function App() {
               month="11/2026"
               mode="range"
               value={monthRange}
+              today="2026-11-27"
               onChange={(next) => setMonthRange(typeof next === 'object' ? next : undefined)}
             />
           </div>
@@ -3427,6 +3436,7 @@ export function App() {
                 value={ordersPeriod}
                 items={['month']}
                 weekStart={0}
+                today="2026-11-27"
                 onChange={(v) => setOrdersPeriod(v)}
                 trailing={
                   <IconButton
@@ -3442,14 +3452,15 @@ export function App() {
               {ordersView === 'calendar' ? (
                 <MonthGrid
                   className="lab-month-full"
-                  month={thisMonth.slice(3)}
+                  month="11/2026"
                   mode="single"
                   cellShape="square"
                   value={ordersDay}
+                  today="2026-11-27"
                   items={{
                     [ordersDate(0)]: { attention: true },
-                    [ordersDate(3)]: 2,
-                    [ordersDate(6)]: 1,
+                    [ordersDate(-7)]: 2,
+                    [ordersDate(3)]: 1,
                   }}
                   onChange={(next) => setOrdersDay(typeof next === 'string' ? next : ordersDay)}
                 />

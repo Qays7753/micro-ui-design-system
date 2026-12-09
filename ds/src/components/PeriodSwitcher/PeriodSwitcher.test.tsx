@@ -260,3 +260,57 @@ describe('PeriodSwitcher trailing (MAIN-SCREENS-1.1 §4.1, unit ج6)', () => {
     expect(kids[kids.length - 1].classList.contains('mds-visually-hidden')).toBe(true);
   });
 });
+
+describe('PeriodSwitcher today prop (#36 — the repair round)', () => {
+  it('the host may PIN today (ISO) — «هذا الشهر» keeps the PINNED month, not the device\'s', () => {
+    // the DEVICE clock walks on (a real December day)
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 9, 12, 0, 0));
+    try {
+      const onChange = vi.fn();
+      const { rerender } = render(
+        <PeriodSwitcher
+          value={{ size: 'month', start: '01/11/2026' }}
+          today="2026-11-27"
+          onChange={onChange}
+        />,
+      );
+      // the pinned November IS the current period — no jump button
+      expect(screen.queryByRole('button', { name: ar['period.thisMonth'].text })).toBeNull();
+      rerender(
+        <PeriodSwitcher
+          value={{ size: 'month', start: '01/10/2026' }}
+          today="2026-11-27"
+          onChange={onChange}
+        />,
+      );
+      press(screen.getByRole('button', { name: ar['period.thisMonth'].text }));
+      // the jump lands in the PINNED month — 11/2026, not the device's 12/2026
+      expect(onChange).toHaveBeenCalledWith({ size: 'month', start: '01/11/2026' });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('omitted: the DEVICE CLOCK exactly as before', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 9, 12, 0, 0));
+    try {
+      const onChange = vi.fn();
+      const { rerender } = render(
+        <PeriodSwitcher value={{ size: 'month', start: '01/11/2026' }} onChange={onChange} />,
+      );
+      // the device's December is the current period now — the jump shows
+      // for the November period and lands in DECEMBER
+      rerender(
+        <PeriodSwitcher value={{ size: 'month', start: '01/11/2026' }} onChange={onChange} />,
+      );
+      const jump = screen.queryByRole('button', { name: ar['period.thisMonth'].text });
+      expect(jump).not.toBeNull();
+      press(jump as HTMLElement);
+      expect(onChange).toHaveBeenCalledWith({ size: 'month', start: '01/12/2026' });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

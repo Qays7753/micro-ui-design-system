@@ -47,6 +47,7 @@ import {
   startOfToday,
 } from '../../lib/format-period';
 import { usePress } from '../../lib/use-press';
+import type { SimpleDate } from '../../lib/format-period';
 import type {
   MonthGridDayItems,
   MonthGridMode,
@@ -109,6 +110,7 @@ export function MonthGrid({
   weekStart = 0,
   mode = 'single',
   cellShape = 'circle',
+  today: todayKey,
   onChange,
   className,
   id,
@@ -116,7 +118,17 @@ export function MonthGrid({
   ref,
   ...rest
 }: MonthGridProps) {
-  const today = startOfToday();
+  // #36 (the repair round): the host may pin "today" (WeekStrip's own
+  // ISO contract, YYYY-MM-DD) — a frozen calendar shows its ring in its
+  // own month. Omitted (or unparseable): the DEVICE CLOCK exactly as
+  // before, so no existing host changes.
+  const today = useMemo<SimpleDate>(() => {
+    if (todayKey !== undefined) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(todayKey);
+      if (m) return { year: +m[1], month: +m[2], day: +m[3] };
+    }
+    return startOfToday();
+  }, [todayKey]);
 
   /** The displayed month, normalized MM/YYYY (invalid → the current month). */
   const anchor = useMemo(() => {
