@@ -852,6 +852,7 @@ export const arBase = {
   'monthGrid.modeRange': { kind: 'badge', text: 'اختيار مدى' },
   'monthGrid.modeView': { kind: 'badge', text: 'عرض فقط' },
   'monthGrid.squareOrders': { kind: 'badge', text: 'الطلبات بالمربعات' },
+  'monthGrid.squareOrdersAway': { kind: 'badge', text: 'الطلبات خارج الشهر' },
   'state.monthTitle': { kind: 'badge', text: 'عنوان الشهر' },
   'lab.periodDayRow': { kind: 'badge', text: 'تنقّل يومي' },
   'lab.periodMonthOnlyRow': { kind: 'badge', text: 'شهر فقط' },

@@ -696,6 +696,19 @@ export function App() {
     size: 'month',
     start: formatDateParts(ordersToday),
   });
+  /* The repair round, item 7: the OUTSIDE-month orders strip — the same
+     ج6 anatomy but pinned a month BACK (today stays 27/11), so «هذا
+     الشهر» rides the row beside the trailing tile. This is the exact
+     crowding the 200% starvation defect lived on (the label starved to
+     «.1"); the repaired row keeps the label readable and lets the jump
+     button and the tile wrap to a second line (flip the 200% key above
+     the catalog to see it). Its own live tile toggle — a real flip both
+     ways, independent of the strip beside it. */
+  const [ordersAwayView, setOrdersAwayView] = useState<'calendar' | 'list'>('calendar');
+  const [ordersAwayPeriod, setOrdersAwayPeriod] = useState<PeriodValue>({
+    size: 'month',
+    start: '01/10/2026',
+  });
   /* ج5 (MAIN-SCREENS-1.1 §2.2/§2.3): the status hero garden's own states —
      the driver's reception words (D-13: «تستقبل الطلبات» ⇄ «أوقفت
      الاستقبال», flipped by the line's own link — a real state change) and
@@ -3483,6 +3496,33 @@ export function App() {
                   ]}
                 />
               )}
+            </div>
+          </div>
+          {/* The repair round, item 7: the SAME orders strip OUTSIDE the
+              month — «هذا الشهر» rides beside the trailing tile, the exact
+              crowding where the 200% label starved to «.1» before the
+              wrap. Flip the catalog's 200% key: the jump button and the
+              tile yield a second line and the label stays whole. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('monthGrid.squareOrdersAway')}</span>
+            <div className="lab-month-orders">
+              <PeriodSwitcher
+                value={ordersAwayPeriod}
+                items={['month']}
+                weekStart={0}
+                today="2026-11-27"
+                onChange={(v) => setOrdersAwayPeriod(v)}
+                trailing={
+                  <IconButton
+                    variant="secondary"
+                    label={ordersAwayView === 'calendar' ? t('orders.showAsList') : t('orders.showAsCalendar')}
+                    onPress={() => setOrdersAwayView(ordersAwayView === 'calendar' ? 'list' : 'calendar')}
+                    data-ds-exempt="view-toggle"
+                  >
+                    {ordersAwayView === 'calendar' ? <ViewListIcon /> : <AppointmentIcon />}
+                  </IconButton>
+                }
+              />
             </div>
           </div>
           {/* MA3.10 (MANAGE §3.10): the month title where it appears —

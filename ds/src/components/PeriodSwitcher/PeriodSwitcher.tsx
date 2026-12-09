@@ -132,6 +132,12 @@ export function PeriodSwitcher({
           mode="canvas"
           size="sm"
           className="mds-period-jump"
+          /* The sm visual (44) rides the row's own touch floor (48,
+             م3's container rule — QuickActions' secondary zone pattern);
+             the REAL region is Button's own pseudo 48-zone (أ17 #23) —
+             the rect-based gates can't see a pseudo box, so the drawn
+             pill itself is exempt, exactly like QuickActions' secondary. */
+          data-ds-exempt=""
           onPress={() => onChange?.(jumpTarget)}
         >
           {t(jumpWord(normalized.size))}

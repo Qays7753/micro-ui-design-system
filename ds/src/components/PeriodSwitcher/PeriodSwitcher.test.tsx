@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
@@ -312,5 +314,27 @@ describe('PeriodSwitcher today prop (#36 — the repair round)', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe('PeriodSwitcher 200% starvation guard (the repair round, item 7)', () => {
+  // The live defect (probe-period-200, both engines): with the ج6 trailing
+  // tile and «هذا الشهر» both present at font 200%, the one-line row could
+  // not hold arrows + jump + tile + label — the label was the ONLY
+  // shrinkable item and starved to a single glyph («.1»: 23px, 1 visible
+  // character of «10/2026»; 0px/0 chars on 320). The browser proof rides
+  // probe-period-200.py; this locks the CSS contract itself.
+  it('the row WRAPS at tight space — the jump button and the trailing tile yield a second line, never the label', () => {
+    const css = readFileSync(join(__dirname, 'PeriodSwitcher.css'), 'utf8');
+    const row = css.slice(css.indexOf('.mds-period-switcher {'));
+    expect(row.slice(0, 200)).toContain('flex-wrap: wrap');
+  });
+
+  it('the label never ITEM-wraps: its hypothetical width is capped at «row − the two arrows − their gaps» so it always fits between them and ellipsizes inside', () => {
+    const css = readFileSync(join(__dirname, 'PeriodSwitcher.css'), 'utf8');
+    const label = css.slice(css.indexOf('.mds-period-label {'));
+    expect(label.slice(0, 400)).toContain(
+      'max-width: calc(100% - 2 * var(--mds-size-touch-min) - 2 * var(--mds-space-4))',
+    );
   });
 });
