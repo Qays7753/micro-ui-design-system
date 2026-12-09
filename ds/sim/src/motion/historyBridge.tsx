@@ -10,7 +10,7 @@
  * والإغلاق عبر popstate نفسه لا يعود (الصمت علم closedByPop).
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 
 export function HistoryBridge() {
@@ -33,6 +33,11 @@ export function HistoryBridge() {
   const prevSheetRef = useRef<string | null>(state.ui.sheet);
   // المجموعة 3 (§5): لوحة الحساب مدخلها الخاص — مثل الأوراق تمامًا.
   const prevPanelRef = useRef(false);
+  // لوحة الحساب تغلق بتركيب شاشة فرعية (ح06: اللوحة تُغلق والصفحة تدخل
+  // معًا): مدخل اللوحة يُستبدل بمدخل الشاشة بدل دفعة فوقه، فلا يبقى في
+  // التاريخ مدخل لوحة ميّت يستدعي رجوعًا ثانيًا عند الخروج من الصفحة
+  // (كان الرجوع من إعدادات المشروع يخرج المستخدم إلى about:blank).
+  const replacedPanelRef = useRef(false);
   const prevListingRef = useRef<string | null>(state.ui.openListing);
   const prevFwdRef = useRef<string | null>(state.ui.prevScreen);
   // بند 1 — طريقة عرض الطلبات تدخل التاريخ أيضًا (ت6): التقويم مدخل،
@@ -133,6 +138,12 @@ export function HistoryBridge() {
       closedByPopRef.current = false;
       return;
     }
+    if (replacedPanelRef.current) {
+      // اللوحة أُغلقت بتركيب شاشة فرعية: مدخلها صار مدخل الشاشة
+      // (replaceState في أثر الشاشة) — لا رجوع هنا وإلا خرج المستخدم خطوة.
+      replacedPanelRef.current = false;
+      return;
+    }
     ignorePopRef.current += 1;
     window.history.back();
   }, [state.ui.accountPanel]);
@@ -156,13 +167,22 @@ export function HistoryBridge() {
   }, [state.ui.openListing]);
 
   // الشاشات الفرعية: دخول forward يدفع، خروج (ui/back) يعود.
-  useEffect(() => {
+  // useLayoutEffect: يسبق أثر إغلاق اللوحة السلبي في الالتزام نفسه، فيرى
+  // prevPanelRef صحيحًا ويستبدل مدخل اللوحة بمدخل الشاشة قبل أي رجوع.
+  useLayoutEffect(() => {
     const fwd = state.ui.prevScreen;
     const prev = prevFwdRef.current;
     prevFwdRef.current = fwd;
     if (prev === fwd) return;
     if (fwd !== null) {
-      window.history.pushState({ simScreen: fwd }, '');
+      if (prevPanelRef.current) {
+        // اللوحة تُغلق بهذه اللحظة (ح06): مدخلها يصير مدخل الشاشة، فلا
+        // دفعة فوقه ولا رجوعًا يبقى معلقًا في التاريخ.
+        window.history.replaceState({ simScreen: fwd }, '');
+        replacedPanelRef.current = true;
+      } else {
+        window.history.pushState({ simScreen: fwd }, '');
+      }
       return;
     }
     if (closedByPopRef.current) {
