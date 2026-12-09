@@ -1,0 +1,4 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-font-shift/shift/chromium | font swap shift 0.00px <= 2px across 30 markers
+PASS ds-font-shift/shift/webkit | font swap shift 0.00px <= 2px across 30 markers
+total: 2 ok, 0 failed
