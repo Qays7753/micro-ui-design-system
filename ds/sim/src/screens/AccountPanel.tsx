@@ -58,8 +58,11 @@ import type { ProjectId } from '../data/types';
 import { SIM_VERSION } from '../version';
 import { LaterMark, simPhotoDataUrl } from './parts';
 
-/** أسماء أصحاب الأدوار الشخصية (الرأس للدور الشخصي — 1.2 و5.7). */
+/** أسماء أصحاب الأدوار (الرأس — 1.2 و5.7). عيب جولة التصليح 10:
+ *  المالك شخص أيضًا لا «ورشة» — اسمه اسم شخص حتى لا يتكرر اسم
+ *  المشروع في رأس اللوحة وفي «مشاريعي» و«الواجهة الحالية» تحته. */
 const PERSON_OF_ROLE: Record<string, { name: string }> = {
+  owner: { name: 'مها الفايز' },
   driver: { name: 'عمر الزعبي' },
   reviewer: { name: 'يزن القضاة' },
 };
@@ -85,11 +88,13 @@ export function AccountPanel() {
   const hasProjectSettings = isOwner || role === 'supplier';
   const current = PROJECTS.find((p) => p.id === state.project) ?? PROJECTS[0]!;
   const currentName = state.ui.settingsEdits.nameOverrides[current.id] ?? current.name;
-  // الاسم: الشخص للأدوار الشخصية (مع تعديل الجلسة personName)، واسم
+  // الاسم: الشخص للأدوار المسمّاة (مع تعديل الجلسة personName)، واسم
   // الورشة/المخبز لغيرها — المرجع نفسه الذي تعرضه صفحة إعدادات الحساب.
-  const accountName = isPersonal
-    ? (state.ui.settingsEdits.personName ?? PERSON_OF_ROLE[role]?.name ?? currentName)
-    : currentName;
+  // عيب جولة التصليح 10: المالك صار من الأدوار المسمّاة (مها الفايز)
+  // لا اسم المشروع المتكرر.
+  const accountName = state.ui.settingsEdits.personName
+    ?? PERSON_OF_ROLE[role]?.name
+    ?? currentName;
   // الواجهة الحالية (5.4 بند 4): اسم المشروع، أو الدور الشخصي.
   const interfaceLine = role === 'driver'
     ? 'كسائق'
