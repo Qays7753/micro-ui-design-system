@@ -1,4 +1,4 @@
 Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
-PASS ds-small-screen/fit/chromium | 360×780: no horizontal scroll, 786 interactive elements >= 48px
-PASS ds-small-screen/fit/webkit | 360×780: no horizontal scroll, 786 interactive elements >= 48px
+PASS ds-small-screen/fit/chromium | 360×780: no horizontal scroll, 785 interactive elements >= 48px
+PASS ds-small-screen/fit/webkit | 360×780: no horizontal scroll, 785 interactive elements >= 48px
 total: 2 ok, 0 failed
