@@ -25,6 +25,7 @@ import {
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { moneyD, resolveTimes } from '../../data/bookings';
+import { dateDisplay, time12 } from '../../format';
 import type { ArrivalChoice, Booking } from '../../data/bookings';
 import { moneyText } from '../parts';
 
@@ -175,7 +176,9 @@ export function SuggestionSection({ b, viewer }: { b: Booking; viewer: 'owner' |
   if (!sug) return null;
   const mustRespond = sug.by !== viewer;
   const t = resolveTimes(b);
-  const currentLine = `الجلب ${sug.pickup ?? (t.pickup ? t.pickup.split('T')[1] : '—')} · الوصول ${t.arrivalStart.split('T')[1]}`;
+  // عيب جولة التصليح 7ج: الجلب والوصول 12 ساعة بـ ص/م — لا 07:30/15:00 خام.
+  const pickupRaw = sug.pickup ?? t.pickup ?? null;
+  const currentLine = `الجلب ${pickupRaw ? time12(pickupRaw.split('T')[1]) : '—'} · الوصول ${time12(t.arrivalStart.split('T')[1])}`;
   return (
     <Well>
       <p className="sim-suggestion__sentence">
@@ -190,9 +193,9 @@ export function SuggestionSection({ b, viewer }: { b: Booking; viewer: 'owner' |
           { label: 'الحالي', value: `${moneyD(b.offeredPrice ?? b.expectedPrice ?? 0)} · ${currentLine}` },
           {
             label: 'المقترح',
-            value: `${sug.price !== undefined ? moneyD(sug.price) : moneyD(b.offeredPrice ?? b.expectedPrice ?? 0)} · ${
-              sug.deliveryDate ? `${sug.deliveryDate.split('T')[0]}` : b.deliveryDate.split('T')[0]
-            }`,
+            value: `${sug.price !== undefined ? moneyD(sug.price) : moneyD(b.offeredPrice ?? b.expectedPrice ?? 0)} · ${dateDisplay(
+              sug.deliveryDate ?? b.deliveryDate,
+            )}`,
           },
         ]}
       />
