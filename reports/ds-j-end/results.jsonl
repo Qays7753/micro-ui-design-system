@@ -72,3 +72,5 @@
 {"gate": "ds-lab-live-webkit", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 1054.3, "log": "reports/ds-j-end/logs/ds-lab-live.log"}
 {"gate": "visual-regression", "status": "OK", "rc": 0, "tail": "report: /tmp/jend-out/visual/report.json", "seconds": 129.5, "log": "reports/ds-j-end/logs/visual-regression.log"}
 {"gate": "git-diff-check", "status": "OK", "rc": 0, "tail": "clean (no whitespace errors on tracked files vs origin/main)", "seconds": 0.0, "log": ""}
+{"gate": "ds-dup", "status": "OK", "rc": 0, "tail": "total: 1 ok, 0 failed", "seconds": 0.1, "log": "reports/ds-j-end/logs/ds-dup.log"}
+{"gate": "git-diff-check", "status": "OK", "rc": 0, "tail": "clean (no whitespace errors on tracked files vs the index)", "seconds": 0.0, "log": ""}
