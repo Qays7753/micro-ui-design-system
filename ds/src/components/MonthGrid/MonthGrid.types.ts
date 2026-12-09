@@ -45,6 +45,13 @@ export interface MonthGridProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
   /** The selection mode: `single` (one day), `range` (a start and an end),
    * or `view` (nothing selectable — the plain month view). */
   mode?: MonthGridMode;
+  /** #36 (the repair round): today's date key (ISO, YYYY-MM-DD —
+   *  WeekStrip's own contract). The today ring — and the invalid-month
+   *  fallback's current month — apply to it. Omitted: the DEVICE CLOCK,
+   *  exactly as before (no existing host changes). The host with a
+   *  pinned calendar (a frozen simulation) can now show the ring in its
+   *  own month instead of the device's. */
+  today?: string;
   /** ج6 (MAIN-SCREENS-1.1 §4.2/§7.1): `circle` (default — the current
    *  anatomy exactly, the «تاريخ آخر» sheet and DatePicker untouched) ·
    *  `square` — the ORDERS strip's square cells: the visible square is

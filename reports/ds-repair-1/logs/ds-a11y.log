@@ -1,0 +1,4 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-a11y/floor/chromium | named buttons 704/704, 949 focusables, 2 contrast probes — clean
+PASS ds-a11y/floor/webkit | named buttons 704/704, 949 focusables, 2 contrast probes — clean
+total: 2 ok, 0 failed

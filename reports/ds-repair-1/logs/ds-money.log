@@ -1,0 +1,10 @@
+/home/z/my-project/repo/tools/ds-gates/ds-money.py:46: SyntaxWarning: invalid escape sequence '\s'
+  const unitToken = /(^|[\s(«>])د(?=$|[\s»)،.…؟!<])/;
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+FAIL ds-money/page/chromium | 2 violations
+FAIL ds-money/violation/chromium | [rule1] amount text outside Money: span.mds-object-row-title.mds-type-body-strong «عمر الزعبي يطلب 5 د»
+FAIL ds-money/violation/chromium | [rule1] amount text outside Money: span.mds-object-row-caption.mds-type-caption «بدل 4 د · الحجز 20931»
+FAIL ds-money/page/webkit | 2 violations
+FAIL ds-money/violation/webkit | [rule1] amount text outside Money: span.mds-object-row-title.mds-type-body-strong «عمر الزعبي يطلب 5 د»
+FAIL ds-money/violation/webkit | [rule1] amount text outside Money: span.mds-object-row-caption.mds-type-caption «بدل 4 د · الحجز 20931»
+total: 0 ok, 6 failed

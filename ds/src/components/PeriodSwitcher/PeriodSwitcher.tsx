@@ -29,7 +29,7 @@
  *   the week starts at `weekStart` (criterion 4, م-خ1).
  * - «التالي» disables at `max` (§1.27-4).
  */
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { t } from '../../i18n/ar';
 import type { ArKey } from '../../i18n/ar';
 import { BackIcon, ExpandIcon, ForwardIcon } from '../../icons';
@@ -44,6 +44,7 @@ import {
   startOfToday,
   stepPeriod,
 } from '../../lib/format-period';
+import type { SimpleDate } from '../../lib/format-period';
 import { usePress } from '../../lib/use-press';
 import { ActionBar } from '../ActionBar/index';
 import { Button } from '../Button/index';
@@ -61,6 +62,7 @@ export function PeriodSwitcher({
   items = FIXED_SIZES,
   max,
   weekStart = 0,
+  today: todayKey,
   trailing,
   onChange,
   className,
@@ -71,7 +73,17 @@ export function PeriodSwitcher({
 }: PeriodSwitcherProps) {
   const [sheetOpen, setSheetOpen] = useState(false);
   const normalized = normalizePeriod(value, weekStart);
-  const today = startOfToday();
+  // #36 (the repair round): the host may pin "today" (WeekStrip's own
+  // ISO contract, YYYY-MM-DD) — the format's own-day highlight and the
+  // «هذا الشهر» jump's target apply to it. Omitted (or unparseable):
+  // the DEVICE CLOCK exactly as before, so no existing host changes.
+  const today = useMemo<SimpleDate>(() => {
+    if (todayKey !== undefined) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(todayKey);
+      if (m) return { year: +m[1], month: +m[2], day: +m[3] };
+    }
+    return startOfToday();
+  }, [todayKey]);
   const formatted = formatPeriod(normalized, weekStart, today);
 
   /** «التالي» disables when the next period would pass `max` (§1.27-4). */
@@ -120,6 +132,12 @@ export function PeriodSwitcher({
           mode="canvas"
           size="sm"
           className="mds-period-jump"
+          /* The sm visual (44) rides the row's own touch floor (48,
+             م3's container rule — QuickActions' secondary zone pattern);
+             the REAL region is Button's own pseudo 48-zone (أ17 #23) —
+             the rect-based gates can't see a pseudo box, so the drawn
+             pill itself is exempt, exactly like QuickActions' secondary. */
+          data-ds-exempt=""
           onPress={() => onChange?.(jumpTarget)}
         >
           {t(jumpWord(normalized.size))}

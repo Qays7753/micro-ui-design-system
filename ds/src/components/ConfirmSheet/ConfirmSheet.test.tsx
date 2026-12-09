@@ -63,4 +63,30 @@ describe('ConfirmSheet (BRIEF 9.3, 23.24, 1284)', () => {
     expect(css).toContain('.mds-confirm-sheet-confirm.mds-button--danger');
     expect(css).not.toContain('brand-signal-text');
   });
+
+  it('DIAGNOSIS-PHONE #41: the question renders ONCE — the inner sheet header carries no title, the centered one names the dialog', () => {
+    // The defect: ConfirmSheet passed `label` to the inner Sheet, so the
+    // sheet painted it as its header title AND the confirm head painted
+    // it centered again — «هل توقف استقبال الطلبات؟» twice, two
+    // consecutive lines. The repair (9.3: the centered title is the ONE):
+    // the inner sheet's header renders NOTHING (header={null}); the
+    // label still names the alertdialog through aria-label. Browser proof
+    // on both engines: probe-confirm-once.py.
+    const { container } = render(
+      <ConfirmSheet label={TITLE} caption={SENTENCE} value={ACTION} onPress={() => {}} onDismiss={() => {}} />,
+    );
+    // the inner sheet's own title line is GONE
+    expect(container.querySelector('.mds-sheet-title')).toBeNull();
+    // the centered confirm title appears EXACTLY once
+    const painted = Array.from(container.querySelectorAll('h2'))
+      .filter((h) => h.textContent === TITLE);
+    expect(painted.length).toBe(1);
+    expect(painted[0].className).toContain('mds-confirm-sheet-title');
+    // the dialog keeps its accessible name (never via a painted title)
+    const dialog = container.querySelector('[role="alertdialog"]') as HTMLElement;
+    expect(dialog.getAttribute('aria-label')).toBe(TITLE);
+    // the sheet's chrome survives: the drag handle and the close button
+    expect(container.querySelector('.mds-sheet-handle')).not.toBeNull();
+    expect(container.querySelector('.mds-sheet-close button')).not.toBeNull();
+  });
 });

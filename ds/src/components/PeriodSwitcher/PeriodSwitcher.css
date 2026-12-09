@@ -8,9 +8,20 @@
 
 /* The ONE control row (criterion 1): height size.touch-min, no
    background. At 320: 48 + 48 + 96 (the jump button) + the label's
-   remaining 96 — exactly the spec's arithmetic (§1.27-6). */
+   remaining 96 — exactly the spec's arithmetic (§1.27-6).
+
+   The repair round, item 7 (font 200%): the row WRAPS at tight space.
+   The ج6 trailing tile added a fourth fixed control, so at 200% the
+   one line could no longer hold arrows + jump + tile + label — the
+   label was the only shrinkable item and it starved to a single glyph
+   («.1», measured: labelW 5px, 0 visible chars). With wrap the natural
+   widths rule: everything fits at 100% on one line (the anatomy above
+   is unchanged), and at 200% the jump button and the trailing tile
+   drop to a second line instead of eating the label — the batch
+   text-scale rule's own story («الارتفاعات حد أدنى تكبر مع النص»). */
 .mds-period-switcher {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--mds-space-4);
   min-height: var(--mds-size-touch-min);
@@ -20,7 +31,15 @@
 /* The centered label (button or plain text): fills the middle, its text
    never wraps — it truncates with «…» at 200% (§1.27-5) and the expand
    caret (16) sits at its end. The date runs read LTR with tabular
-   figures (ج7) — the AmountField isolation (no unicode-bidi). */
+   figures (ج7) — the AmountField isolation (no unicode-bidi).
+
+   The label never ITEM-wraps (the repair round, item 7): a flex item
+   wraps when its own hypothetical width does not fit the line — a
+   wrapped label would strand the «السابق» arrow alone on its line. The
+   cap keeps the label's hypothetical width at «the row minus the two
+   arrows and their gaps» (ProjectSwitcher's own max-width arithmetic —
+   ACCOUNT-PANEL §23.20), so it always fits BETWEEN the arrows and its
+   own text ellipsizes inside (§1.27-6's documented «…»). */
 .mds-period-label {
   display: flex;
   flex: 1 1 auto;
@@ -28,6 +47,7 @@
   justify-content: center;
   gap: var(--mds-space-4);
   min-width: 0;
+  max-width: calc(100% - 2 * var(--mds-size-touch-min) - 2 * var(--mds-space-4));
   /* The label (button or text) rides the row's full height — the touch
      floor (م3) needs the BUTTON at size.touch-min, not just the row. */
   min-height: var(--mds-size-touch-min);

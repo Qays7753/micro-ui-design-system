@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { render, fireEvent, waitFor, cleanup, act } from '@testing-library/react';
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -21,6 +22,15 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
     expect(container.querySelector('.mds-sheet-handle')).not.toBeNull();
     expect(container.querySelector('.mds-sheet-title')?.textContent).toBe(TITLE);
     expect(container.querySelector('.mds-sheet-close .mds-icon-button')).not.toBeNull();
+    // the repair round, item 9: the close button's screen-reader name is
+    // its OWN word «أغلق» — never the sheet's label (the dialog keeps its
+    // own aria-label below).
+    expect(
+      container.querySelector('.mds-sheet-close .mds-icon-button')?.getAttribute('aria-label'),
+    ).toBe('أغلق');
+    expect(
+      (container.querySelector('.mds-sheet-close .mds-icon-button')?.getAttribute('aria-label') || '') === TITLE,
+    ).toBe(false);
     expect(container.querySelector('.mds-sheet-body')?.textContent).toBe('body');
     expect(SheetStates).toContain('open');
   });
@@ -507,5 +517,66 @@ describe('Sheet size="full" (MANAGE §3.5, ن-خ20 — PLAN-MANAGE MA3.5)', () =
     Object.defineProperty(body, 'scrollTop', { value: 0, configurable: true });
     fireEvent.scroll(body);
     expect(bar.classList.contains('mds-sheet-contextbar--scrolled')).toBe(false);
+  });
+});
+
+describe('Sheet inner-close ghost guard (DIAGNOSIS #34 — the repair round)', () => {
+  /** The host-app shape from the diagnosis: a ROW inside the sheet whose
+   *  press closes the sheet instantly (the app unmounts it in the press
+   *  handler — its right as the controlled owner), leaving the browser's
+   *  synthesized trailing click to fall on the page behind the vanished
+   *  sheet (measured on WebKit: the retargeted click opened the
+   *  QuickActions tile's sheet behind the finger). */
+  function RowCloseHost() {
+    const [open, setOpen] = useState(true);
+    return open ? (
+      <Sheet label={TITLE} onDismiss={() => setOpen(false)}>
+        <button
+          type="button"
+          data-testid="the-row"
+          onPointerDown={() => undefined}
+          onPointerUp={() => setOpen(false)}
+        >
+          صف داخل الورقة
+        </button>
+      </Sheet>
+    ) : (
+      <div data-testid="the-page">the page behind</div>
+    );
+  }
+
+  it("a SYNTHETIC (untrusted) click is never a ghost — scripts and tests always pass (#34's contract side)", () => {
+    const clicksReachingPage = vi.fn();
+    document.addEventListener('click', clicksReachingPage);
+    const { container } = render(<RowCloseHost />);
+    const row = container.querySelector('[data-testid="the-row"]') as HTMLElement;
+    // the press pair INSIDE the panel closes the sheet — the guard arms
+    fireEvent.pointerDown(row, { pointerId: 9 });
+    fireEvent.pointerUp(row, { pointerId: 9 });
+    expect(container.querySelector('[data-testid="the-page"]')).not.toBeNull();
+    // the retargeted ghost only exists in the browser's OWN dispatch
+    // (isTrusted true — it trails a real gesture). A synthetic click is
+    // a script's or a test's intent, never a ghost: it passes.
+    fireEvent.click(document.body);
+    expect(clicksReachingPage).toHaveBeenCalledTimes(1);
+    document.removeEventListener('click', clicksReachingPage);
+  });
+
+  it('a press inside the panel that does NOT close the sheet keeps its click — the guard only eats the retargeted ghost', () => {
+    const clicksInsideSheet = vi.fn();
+    const { container } = render(
+      <Sheet label={TITLE} onDismiss={() => {}}>
+        <button type="button" data-testid="the-row" onClick={clicksInsideSheet}>
+          صف لا يغلق
+        </button>
+      </Sheet>,
+    );
+    const row = container.querySelector('[data-testid="the-row"]') as HTMLElement;
+    fireEvent.pointerDown(row, { pointerId: 13 });
+    fireEvent.pointerUp(row, { pointerId: 13 });
+    // the sheet stayed mounted — the click lands INSIDE it and reaches
+    // its own handler untouched
+    fireEvent.click(row);
+    expect(clicksInsideSheet).toHaveBeenCalledTimes(1);
   });
 });

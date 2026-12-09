@@ -343,3 +343,77 @@ describe('MonthGrid cellShape="square" + items[].attention (MAIN-SCREENS-1.1 §4
     expect(static27.querySelector('button')).toBeNull();
   });
 });
+
+describe('MonthGrid today prop (#36 — the repair round)', () => {
+  it('the host may PIN today (ISO) — the ring shows in the pinned month, not the device\'s', () => {
+    // the DEVICE clock walks on (a real December day) — the frozen
+    // calendar's host pins its own «today»
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 9, 12, 0, 0));
+    try {
+      const { container } = render(
+        <MonthGrid month={NOVEMBER} mode="single" today="2026-11-27" />,
+      );
+      const todayCell = container.querySelector('[data-day="27/11/2026"]');
+      expect(todayCell?.className).toContain('mds-month-cell-button--today');
+      // and the DEVICE\'s own December day never rings in November
+      expect(container.querySelector('.mds-month-cell-button--today')).toBe(todayCell);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('omitted (or unparseable): the DEVICE CLOCK exactly as before', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 9, 12, 0, 0));
+    try {
+      // no prop: the device's December day is not in November — no ring
+      const { container } = render(<MonthGrid month={NOVEMBER} mode="single" />);
+      expect(container.querySelector('.mds-month-cell-button--today')).toBeNull();
+      // an unparseable key falls back to the device clock too
+      const { container: c2 } = render(
+        <MonthGrid month="12/2026" mode="single" today="not-a-date" />,
+      );
+      const decToday = c2.querySelector('[data-day="09/12/2026"]');
+      expect(decToday?.className).toContain('mds-month-cell-button--today');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('the invalid-month fallback anchors to the PINNED today\'s month', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 9, 12, 0, 0));
+    try {
+      const { container } = render(
+        <MonthGrid month="garbage" mode="view" today="2026-11-27" />,
+      );
+      // 30 November day-cells — the pinned month, not the device's December
+      expect(container.querySelectorAll('.mds-month-mark-number')).toHaveLength(30);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('MonthGrid day names at 200% (the repair round, item 7)', () => {
+  // The live defect (probe-month-names-200, both engines): the names
+  // row had a FIXED 24 height while the names grew to 36px at 200% —
+  // the glyphs painted 6px into the week rows below — and a wide name
+  // («خميس» 64px at 200%) reshuffled the row's own 1fr columns off
+  // their days. The browser proof rides probe-month-names-200.py; this
+  // locks the CSS contract itself.
+  it('the names row grows with the text: 24 is a minimum, never a cap', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    const row = css.slice(css.indexOf('.mds-month-days {'));
+    expect(row.slice(0, 160)).toContain('grid-template-columns: repeat(7, minmax(0, 1fr))');
+    expect(row.slice(0, 160)).toContain('min-height: var(--mds-space-24)');
+    expect(row.slice(0, 160)).not.toContain('\n  height:');
+  });
+
+  it('a name wider than its column wraps inside it — never a column reshuffle nor a painted neighbor', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    const name = css.slice(css.indexOf('.mds-month-day-name {'));
+    expect(name.slice(0, 800)).toContain('overflow-wrap: anywhere');
+  });
+});

@@ -105,8 +105,14 @@
 }
 
 /* §1.2: the text column takes the tile's remaining width so the name
-   ellipsizes INSIDE the box (never past the tile's end padding). */
+   ellipsizes INSIDE the box (never past the tile's end padding).
+   The text paints ABOVE the positioned tile (the repair round): a
+   STATIC child would paint under it — the account box rendered empty,
+   no name and no role. The tile is the FIRST positioned child here, so
+   IconButton's own discipline applies verbatim (ج2): a positioned
+   sibling later in DOM order wins the paint. */
 .mds-project-switcher--bar .mds-project-switcher-text {
+  position: relative;
   flex: 1 1 auto;
 }
 

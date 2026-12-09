@@ -306,6 +306,38 @@ function DriverCardGarden() {
           />
         </div>
       </div>
+      {/* The repair round, item 9: the FAILED-src photo — the URL 404s by
+          design, the card drops the img and the initial rides (أ9's own
+          onError path, the EntityMark letter rule's sibling). */}
+      <div className="lab-row lab-row--full" data-ds-check="driver-photo-fallback">
+        <span className="lab-label">{ar['driver.a9PhotoFailed'].text}</span>
+        <div className="lab-driver-grid">
+          <DriverCard
+            name="خالد سعيد"
+            photo="/no-such-driver.jpg"
+            initial="خ"
+            rating={{ isNew: true }}
+            meta="فان · عمّان · 12 طلباً"
+            onPress={() => {}}
+          />
+        </div>
+      </div>
+      {/* The repair round, #39 (DIAGNOSIS-PHONE): the GUEST card — no
+          onFavorite, no favorite — carries NO heart at all (DELIVERY 3.3
+          part 7: «ولا نجمة مفضلين») while staying fully pressable (the
+          press opens the file). Before the fix this card drew a dead
+          focusable heart over every guest driver. */}
+      <div className="lab-row lab-row--full" data-ds-check="driver-guest">
+        <span className="lab-label">{ar['driver.a9Guest'].text}</span>
+        <div className="lab-driver-grid">
+          <DriverCard
+            name="رامي خطيب"
+            rating={{ value: '4.6', count: 17 }}
+            meta="بكب · عمّان · 90 طلباً"
+            onPress={() => {}}
+          />
+        </div>
+      </div>
       {favs.length ? <div className="lab-row lab-row--full"><span className="lab-label">{favs.join('، ')}</span></div> : null}
     </div>
   );
@@ -632,8 +664,8 @@ function DeliveryCompose() {
               everywhere else). */}
           <Section label={t('title.needsYou')} caption={2}>
             <ObjectRow
-              label="عمر الزعبي يطلب 5 د"
-              caption="بدل 4 د · الحجز 20931"
+              label={<>عمر الزعبي يطلب <Money value="5" /></>}
+              caption={<>بدل <Money value="4" /> · الحجز 20931</>}
               leading={<StatusBadge tone="waiting" label={ar['delivery.priceChange'].text} />}
               trailing={<Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => fire('وافق')}>{ar['delivery.approve'].text}</Button>}
               onPress={() => fire('O-10')}

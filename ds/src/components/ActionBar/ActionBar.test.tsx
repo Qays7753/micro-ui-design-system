@@ -76,6 +76,61 @@ describe('ActionBar (BRIEF 9.2, 23.16, 27.3/27.4)', () => {
     expect(bar.getAttribute('aria-label')).toBe(PRIMARY);
   });
 
+  it('DIAGNOSIS-PHONE #40: leadingContent renders an info block at the bar\'s start — never a button, never focusable', () => {
+    // The booking form's price line (DELIVERY 3.3 O-05: caption then
+    // Money compact under it) rides the bar's start as PLAIN content: the
+    // only focusable element in the bar stays the primary button — the
+    // info block is not in the tab order and paints no pointer targets.
+    // Browser proof on both engines: probe-bar-info.py.
+    const { container } = render(
+      <ActionBar
+        label={PRIMARY}
+        onPress={() => {}}
+        leadingContent={
+          <>
+            <span className="mds-type-caption">السعر المتوقع</span>
+            <span className="mds-type-amount-row">4 د</span>
+          </>
+        }
+      />,
+    );
+    const bar = container.querySelector('.mds-action-bar') as HTMLElement;
+    const info = bar.querySelector('.mds-action-bar-info');
+    expect(info).not.toBeNull();
+    expect(info!.textContent).toContain('السعر المتوقع');
+    expect(info!.textContent).toContain('4 د');
+    // the info block rides BEFORE the primary (RTL start)…
+    expect(bar.firstElementChild).toBe(info);
+    // …and carries zero interactive elements
+    expect(info!.querySelectorAll('button, [tabindex], a, input').length).toBe(0);
+    expect(bar.querySelectorAll('button').length).toBe(1);
+    // the O-05 two-line story: caption over amount-row
+    const css = readFileSync(join(__dirname, 'ActionBar.css'), 'utf8');
+    const infoBlock = css.split('.mds-action-bar-info {')[1]?.split('}')[0] ?? '';
+    expect(infoBlock).toContain('flex-direction: column');
+    expect(infoBlock).toContain('min-width: 0');
+  });
+
+  it('#40: caption without onRetry renders as NON-interactive text — never a focusable dead button', () => {
+    // The #39 trap on this bar: any informational caption used to become
+    // a text Button — focusable, press-responsive, doing nothing. The
+    // same text now renders as a plain span with the button's own look.
+    const { container } = render(
+      <ActionBar label={PRIMARY} onPress={() => {}} caption={SECONDARY} />,
+    );
+    expect(container.querySelector('.mds-action-bar-secondary')).toBeNull();
+    const caption = container.querySelector('.mds-action-bar-caption') as HTMLElement;
+    expect(caption).not.toBeNull();
+    expect(caption.tagName).toBe('SPAN');
+    expect(caption.textContent).toBe(SECONDARY);
+    // exactly ONE button remains — the primary
+    expect(container.querySelectorAll('button').length).toBe(1);
+    const css = readFileSync(join(__dirname, 'ActionBar.css'), 'utf8');
+    const captionBlock = css.split('.mds-action-bar-caption {')[1]?.split('}')[0] ?? '';
+    expect(captionBlock).toContain('var(--mds-type-button-size)');
+    expect(captionBlock).toContain('var(--mds-color-brand-text)');
+  });
+
   it('passes loading and disabled through to the primary button', () => {
     const { container } = render(
       <ActionBar label={PRIMARY} onPress={() => {}} loading disabled />,

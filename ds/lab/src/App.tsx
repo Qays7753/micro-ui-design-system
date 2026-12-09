@@ -21,7 +21,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, fromEpochDays, epochDays, startOfToday, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList } from '@micro/ds';
+import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
@@ -183,6 +183,11 @@ export function App() {
   const [chipsScroll, setChipsScroll] = useState<string[]>(['today']);
   const [tab, setTab] = useState(2);
   const [tabDemo, setTabDemo] = useState(0);
+  /* جولة التصليح، عيب 40: the O-05 price line's own live value — the
+     expected price refreshes with every change (here: the review button
+     itself toggles 4 ⇄ 3.5 so the lab proves the info block re-renders;
+     DELIVERY 3.3: «يتحدث كلما تغيرت المحافظات أو نوع الطلب»). */
+  const [priceHint, setPriceHint] = useState(4);
   const [sheetOpen, setSheetOpen] = useState(false);
   // MA3.5 (MANAGE §3.5): the manage form sheet at FULL size — opened by the
   // press in the sheet section it owns the whole window (everything else
@@ -321,6 +326,11 @@ export function App() {
   const marketListings = ['طحين أبيض 50 كغ', 'خبز عربي 10 أرغفة', 'سميد ناعم 25 كغ'];
   const [askOpen, setAskOpen] = useState(false);
   const [askText, setAskText] = useState('');
+  /* The repair round, item 8: the labeled capsule's own memory (§2-2 —
+     showLabel until the first Ask open) and the invite's arm (§3) — both
+     are the APP's state, exactly as the host owns them in production. */
+  const [askLabelShown, setAskLabelShown] = useState(true);
+  const [askInviteArmed, setAskInviteArmed] = useState(false);
   const [sourceOpen, setSourceOpen] = useState(false);
   const [objectOpen, setObjectOpen] = useState(false);
   const [allOpen, setAllOpen] = useState(false);
@@ -681,16 +691,34 @@ export function App() {
      month-mode period, the selected day, and the calendar/list view the
      trailing tile flips (a real state change both ways). */
   const [ordersView, setOrdersView] = useState<'calendar' | 'list'>('calendar');
-  /* §4.1–4.2's own data, computed from the REAL clock (the same discipline
-     as the section's other gardens: at rest the period IS the current
-     month, so the compact jump never rides the row and the sm Button's
-     44 stays inside its 48 row): today carries the attention dot AND the
-     selection (§4.2's own combined state — the ring stays on the filled
-     square), today + 3 and today + 6 the plain presence. */
-  const ordersToday = startOfToday();
+  /* §4.1–4.2's own data, now PINNED to the frozen calendar (الجمعة
+     27/11/2026 — #36's today prop) instead of the real clock: the strip's
+     own AgendaList rows are already 27/11 and 30/11, so the calendar side
+     now matches them on every device date. Today carries the attention
+     dot AND the selection (§4.2's own combined state — the ring stays on
+     the filled square), the 20th 2 items and the 30th 1 — §4.2's own
+     November data. At rest the period IS the pinned month, so the
+     compact jump never rides the row. */
+  const ordersToday = { year: 2026, month: 11, day: 27 };
   const ordersDate = (offset: number) => formatDateParts(fromEpochDays(epochDays(ordersToday) + offset));
   const [ordersDay, setOrdersDay] = useState(ordersDate(0));
-  const [ordersPeriod, setOrdersPeriod] = useState<PeriodValue>({ size: 'month', start: thisMonth });
+  const [ordersPeriod, setOrdersPeriod] = useState<PeriodValue>({
+    size: 'month',
+    start: formatDateParts(ordersToday),
+  });
+  /* The repair round, item 7: the OUTSIDE-month orders strip — the same
+     ج6 anatomy but pinned a month BACK (today stays 27/11), so «هذا
+     الشهر» rides the row beside the trailing tile. This is the exact
+     crowding the 200% starvation defect lived on (the label starved to
+     «.1"); the repaired row keeps the label readable and lets the jump
+     button and the tile wrap to a second line (flip the 200% key above
+     the catalog to see it). Its own live tile toggle — a real flip both
+     ways, independent of the strip beside it. */
+  const [ordersAwayView, setOrdersAwayView] = useState<'calendar' | 'list'>('calendar');
+  const [ordersAwayPeriod, setOrdersAwayPeriod] = useState<PeriodValue>({
+    size: 'month',
+    start: '01/10/2026',
+  });
   /* ج5 (MAIN-SCREENS-1.1 §2.2/§2.3): the status hero garden's own states —
      the driver's reception words (D-13: «تستقبل الطلبات» ⇄ «أوقفت
      الاستقبال», flipped by the line's own link — a real state change) and
@@ -1628,7 +1656,7 @@ export function App() {
             <EntityMark size="md" value={parties[0]} data-ds-check="entity-mark-md" />
             <EntityMark size="lg" value={parties[0]} data-ds-check="entity-mark-lg" />
           </div>
-          <div className="lab-row">
+          <div className="lab-row" data-ds-check="entity-object">
             <span className="lab-label">{t('state.fundTypes')}</span>
             {funds.map((fund) => {
               const Icon = FUND_ICONS[fund.icon];
@@ -2150,6 +2178,23 @@ export function App() {
               onChange={(visible) => setHidden(!visible)}
             />
           </div>
+          {/* The repair round, item 7c: the MID-LENGTH money — its digits
+              FIT at the hero size at 200% (≈280px) while digits+unit do
+              NOT (≈300px against the 288px box) — the exact live case
+              where the unit dropped ALONE under a full-size number. The
+              value (number WITH its unit) now drops to number-lg and
+              the whole line fits — flip the 200% key. */}
+          <div className="lab-row lab-row--full" data-ds-check="hero-unit">
+            <span className="lab-label">{t('hero.midValue')}</span>
+            <HeroSurface
+              label={t('nav.finance')}
+              value="32,500"
+              trailing={t('money.unit')}
+              debt={t('metric.sourceFrom', { counted: t('movement.counted') })}
+              onDismiss={() => setSourceOpen(true)}
+              onChange={(visible) => setHidden(!visible)}
+            />
+          </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.emptySection')}</span>
             {/* 2.1: even the empty hero's eye is live — the toggle is the
@@ -2364,6 +2409,42 @@ export function App() {
             <span className="lab-label">{t('state.primaryOnly')}</span>
             <div className="lab-bar-stage">
               <ActionBar label={t('button.saveMovement')} onPress={() => setToastText(t('toast.movementSaved'))} leading />
+            </div>
+          </div>
+          {/* جولة التصليح، عيب 40 (DIAGNOSIS-PHONE، مواصفة التوصيل 3.3 —
+              O-05 §الترتيب العام 5): سطر السعر في بداية الشريط — «السعر
+              المتوقع» وتحته Money compact «4 د»، يتحدث مع كل تغيير في
+              المحافظات أو نوع الطلب (هنا: قيمة حية تتبدل بلمسة الزر —
+              دليل أن الخانة معلومات لا زر: ليست في ترتيب التركيز ولا
+              تستجيب للمس). */}
+          <div className="lab-row lab-row--full" data-ds-check="action-bar-price">
+            <span className="lab-label">{t('state.priceLine')}</span>
+            <div className="lab-bar-stage">
+              <ActionBar
+                label={t('next.needsReview')}
+                onPress={() => setPriceHint((p) => (p === 4 ? 3.5 : 4))}
+                leading
+                leadingContent={
+                  <>
+                    <span className="mds-type-caption">{t('booking.expectedPrice')}</span>
+                    <Money value={priceHint} trimZeros />
+                  </>
+                }
+              />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="action-bar-caption-info">
+            <span className="lab-label">{t('state.captionInfo')}</span>
+            {/* عيب 40 (الوجه الثاني): caption بلا onRetry معلومات لا فعل —
+                «يحدد السائق السعر» (O-05: بديل «السعر المتوقع») نص ساكن
+                بطلية الزر البصرية، ليس زرًا قابلًا للتركيز بلا فعل. */}
+            <div className="lab-bar-stage">
+              <ActionBar
+                label={t('next.needsReview')}
+                onPress={() => setToastText(t('toast.movementSaved'))}
+                caption={t('booking.driverSetsPrice')}
+                leading
+              />
             </div>
           </div>
           <div className="lab-row lab-row--full">
@@ -2588,9 +2669,32 @@ export function App() {
         {/* ---- TabBar (BRIEF 9.1 + 23.16): the bottom tabs ---- */}
         <section className="lab-section" id="tab-bar">
           <h2 className="lab-title">{t('lab.h.tabBar')}<span className="lab-tech">{t('title.tabBar')}</span></h2>
+          {/* جولة التصليح، البند 7د (ج2/#14 — قرار المالك 2026-12-09): the
+              label WRAPS to a second line instead of clipping with «…», and
+              the bar GROWS with it (64 is the floor, not a fixed height).
+              Flip the 200% key above: the five-tabs row below shows the wrap
+              live on both engines — the names stay whole and the bar rides
+              the second line; 100% keeps the standing 23.20 one-line story
+              («مشروع اليوم» fits at 5 items on 360, the wide row below). */}
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.fiveTabs')}</span>
             <div className="lab-bar-stage" data-ds-check="tab-bar">
+              <TabBar value={tab} onChange={setTab}>
+                <TabBarTab label={t('nav.todayLong')} leading={<NavTodayIcon weight={tab === 0 ? 'fill' : 'regular'} />} onPress={() => setTab(0)} />
+                <TabBarTab label={t('nav.finance')} leading={<NavFinanceIcon weight={tab === 1 ? 'fill' : 'regular'} />} onPress={() => setTab(1)} />
+                <TabBarTab label={t('nav.orders')} leading={<NavOrdersIcon weight={tab === 2 ? 'fill' : 'regular'} />} onPress={() => setTab(2)} />
+                <TabBarTab label={t('nav.delivery')} leading={<NavDeliveryIcon weight={tab === 3 ? 'fill' : 'regular'} />} onPress={() => setTab(3)} />
+                <TabBarTab label={t('nav.market')} leading={<NavMarketIcon weight={tab === 4 ? 'fill' : 'regular'} />} onPress={() => setTab(4)} />
+              </TabBar>
+            </div>
+          </div>
+          {/* البند 7د: the WIDE specimen — the bar at the viewport's own
+              width (the 320-capped stage above can't show the 360 one-line
+              contract). On the 360 viewport «مشروع اليوم» rides ONE line at
+              100% (23.20 stands); at 200% the same row wraps and grows. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.fiveTabsWide')}</span>
+            <div className="lab-bar-stage lab-bar-stage--wide" data-ds-check="tab-bar-wide">
               <TabBar value={tab} onChange={setTab}>
                 <TabBarTab label={t('nav.todayLong')} leading={<NavTodayIcon weight={tab === 0 ? 'fill' : 'regular'} />} onPress={() => setTab(0)} />
                 <TabBarTab label={t('nav.finance')} leading={<NavFinanceIcon weight={tab === 1 ? 'fill' : 'regular'} />} onPress={() => setTab(1)} />
@@ -2888,7 +2992,7 @@ export function App() {
           </div>
         </section>
 
-        {/* ---- AskButton (BRIEF 9.1 + 4.2(1) + 23.24(2)): the Ask Micro trigger ---- */}
+        {/* ---- AskButton (MAIN-SCREENS-1.1 §1.2 + ملحق الحركة 1.1 §2/§3): the Ask Micro bar tile ---- */}
         <section className="lab-section" id="ask-button">
           <h2 className="lab-title">{t('lab.h.askButton')}<span className="lab-tech">{t('title.askButton')}</span></h2>
           <div className="lab-row">
@@ -2898,6 +3002,45 @@ export function App() {
           <div className="lab-row">
             <span className="lab-label">{t('state.unread')}</span>
             <AskButton selected onPress={() => setAskOpen(true)} />
+          </div>
+          {/* the repair round, item 8: the labeled capsule (§2-2) — the
+              app stops showLabel after the first Ask open; the fold rides
+              the transition itself (§2-3). */}
+          <div className="lab-row">
+            <span className="lab-label">{t('ask.stateLabeled')}</span>
+            <AskButton
+              showLabel={askLabelShown}
+              onPress={() => {
+                setAskOpen(true);
+                setAskLabelShown(false);
+              }}
+            />
+            <Button
+              variant="text"
+              size="sm"
+              onClick={() => setAskLabelShown((v) => !v)}
+              data-ds-exempt=""
+            >
+              {askLabelShown ? t('ask.foldAfterOpen') : t('ask.showLabelAgain')}
+            </Button>
+          </div>
+          {/* the invite (§3): armed — the button waits for the page's
+              quiet then plays once; the flip re-arms a fresh round. */}
+          <div className="lab-row">
+            <span className="lab-label">{t('ask.stateInvite')}</span>
+            <AskButton
+              invite={askInviteArmed}
+              onInviteEnd={() => setAskInviteArmed(false)}
+              onPress={() => setAskOpen(true)}
+            />
+            <Button
+              variant="text"
+              size="sm"
+              onClick={() => setAskInviteArmed((v) => !v)}
+              data-ds-exempt=""
+            >
+              {askInviteArmed ? t('ask.disarmInvite') : t('ask.armInvite')}
+            </Button>
           </div>
         </section>
 
@@ -3371,7 +3514,9 @@ export function App() {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('monthGrid.modeSingle')}</span>
             {/* §3.5-10's data: the month 11/2026, today 27 (the ring),
-                selected 30, dots on the items days. NO min at rest — the
+                selected 30, dots on the items days — the ring rides the
+                #36 today prop (the frozen 27/11/2026), so the garden
+                keeps its promised state on every device date. NO min at rest — the
                 lab never renders a permanently disabled button (the
                 documented ds-states convention; the gate itself toggles
                 the native property to exercise the disabled look, and the
@@ -3385,6 +3530,7 @@ export function App() {
               mode="single"
               value={monthDay}
               items={monthItems}
+              today="2026-11-27"
               onChange={(next) => setMonthDay(typeof next === 'string' ? next : undefined)}
               data-ds-check="month-grid"
             />
@@ -3398,6 +3544,7 @@ export function App() {
               month="11/2026"
               mode="range"
               value={monthRange}
+              today="2026-11-27"
               onChange={(next) => setMonthRange(typeof next === 'object' ? next : undefined)}
             />
           </div>
@@ -3427,6 +3574,7 @@ export function App() {
                 value={ordersPeriod}
                 items={['month']}
                 weekStart={0}
+                today="2026-11-27"
                 onChange={(v) => setOrdersPeriod(v)}
                 trailing={
                   <IconButton
@@ -3442,14 +3590,15 @@ export function App() {
               {ordersView === 'calendar' ? (
                 <MonthGrid
                   className="lab-month-full"
-                  month={thisMonth.slice(3)}
+                  month="11/2026"
                   mode="single"
                   cellShape="square"
                   value={ordersDay}
+                  today="2026-11-27"
                   items={{
                     [ordersDate(0)]: { attention: true },
-                    [ordersDate(3)]: 2,
-                    [ordersDate(6)]: 1,
+                    [ordersDate(-7)]: 2,
+                    [ordersDate(3)]: 1,
                   }}
                   onChange={(next) => setOrdersDay(typeof next === 'string' ? next : ordersDay)}
                 />
@@ -3472,6 +3621,33 @@ export function App() {
                   ]}
                 />
               )}
+            </div>
+          </div>
+          {/* The repair round, item 7: the SAME orders strip OUTSIDE the
+              month — «هذا الشهر» rides beside the trailing tile, the exact
+              crowding where the 200% label starved to «.1» before the
+              wrap. Flip the catalog's 200% key: the jump button and the
+              tile yield a second line and the label stays whole. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('monthGrid.squareOrdersAway')}</span>
+            <div className="lab-month-orders">
+              <PeriodSwitcher
+                value={ordersAwayPeriod}
+                items={['month']}
+                weekStart={0}
+                today="2026-11-27"
+                onChange={(v) => setOrdersAwayPeriod(v)}
+                trailing={
+                  <IconButton
+                    variant="secondary"
+                    label={ordersAwayView === 'calendar' ? t('orders.showAsList') : t('orders.showAsCalendar')}
+                    onPress={() => setOrdersAwayView(ordersAwayView === 'calendar' ? 'list' : 'calendar')}
+                    data-ds-exempt="view-toggle"
+                  >
+                    {ordersAwayView === 'calendar' ? <ViewListIcon /> : <AppointmentIcon />}
+                  </IconButton>
+                }
+              />
             </div>
           </div>
           {/* MA3.10 (MANAGE §3.10): the month title where it appears —

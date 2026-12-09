@@ -323,3 +323,20 @@ describe('SidePanel driver motion (MAIN-SCREENS-1.1 §5.3, unit ج7)', () => {
     expect(root.className).not.toContain('mds-side-panel--driver');
   });
 });
+
+describe('SidePanel layer (#37 — the repair round)', () => {
+  it('the root carries an EXPLICIT layer — the children\'s tokens can no longer be trapped', () => {
+    const css = readFileSync(join(__dirname, 'SidePanel.css'), 'utf8');
+    // the old plan (NO z-index on the root, scrim 30 / panel 40 on the
+    // children) relied on the children's tokens escaping to the page's
+    // stacking order — but a fixed root gets an implicit stacking
+    // context in both engines, so the panel's head sank under every
+    // positioned bar with a positive z-index (the close button under
+    // the «اسأل» tile). The Sheet's own precedent is the fix.
+    const rootRule = css.match(/\.mds-side-panel \{[^}]*\}/s)?.[0] ?? '';
+    expect(rootRule).toContain('z-index: var(--mds-layer-sheet)');
+    // the children keep their RELATIVE order inside the root's context
+    expect(css).toContain('z-index: var(--mds-layer-scrim)');
+    expect(css).toMatch(/\.mds-side-panel-panel \{[^}]*z-index: var\(--mds-layer-sheet\)/s);
+  });
+});

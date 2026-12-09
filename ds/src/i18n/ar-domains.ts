@@ -174,7 +174,9 @@ export const arDomains = {
   'driver.a9Route': { kind: 'help', text: 'أ9: مع إشارة الخط' },
   'driver.a9Preview': { kind: 'help', text: 'أ9: معاينة' },
   'driver.a9Fallback': { kind: 'help', text: 'أ9: بلا صورة (الحرف)' },
+  'driver.a9PhotoFailed': { kind: 'help', text: 'أ9: فشل الصورة (الحرف)' },
   'driver.a9Fav': { kind: 'help', text: 'أ9: مفضّل محبوب' },
+  'driver.a9Guest': { kind: 'help', text: 'أ9: زائر (بلا قلب)' },
   'nextAction.region': { kind: 'screen-reader', text: 'الخطوة التالية' },
   'nextAction.a10Title': { kind: 'title', text: 'الخطوة التالية (أ10)' },
   'nextAction.a10Confirm': { kind: 'help', text: 'أ10: قرار (مؤكد)' },
@@ -184,6 +186,11 @@ export const arDomains = {
   'nextAction.a10Skeleton': { kind: 'help', text: 'أ10: تحميل' },
   'nextAction.a10NoAsk': { kind: 'help', text: 'أ10: بلا مطلوب من هذا الطرف' },
   'nextAction.suggestionRows': { kind: 'help', text: 'الحالي · المقترح' },
+  /* جولة التصليح، عيب 40 (مواصفة التوصيل 3.3 — O-05 §الترتيب العام 5):
+     سطر السعر في بداية شريط نموذج الحجز — «السعر المتوقع» وتحته
+     Money compact، خانة معلومات غير تفاعلية. */
+  'booking.expectedPrice': { kind: 'badge', text: 'السعر المتوقع' },
+  'booking.driverSetsPrice': { kind: 'help', text: 'يحدد السائق السعر' },
   'evidence.title': { kind: 'title', text: 'إثبات التسليم' },
   'evidence.takePhoto': { kind: 'button', text: 'التقط صورة' },
   'evidence.codeLabel': { kind: 'help', text: 'الرمز من المستلم' },

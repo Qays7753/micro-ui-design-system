@@ -1,0 +1,17 @@
+{
+ "phase": "after",
+ "engines": {
+  "chromium": {
+   "ok": true,
+   "ghostClicks": 0,
+   "realClicks": 1,
+   "sheetGone": true
+  },
+  "webkit": {
+   "ok": true,
+   "ghostClicks": 0,
+   "realClicks": 1,
+   "sheetGone": true
+  }
+ }
+}

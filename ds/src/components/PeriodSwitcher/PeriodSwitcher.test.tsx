@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
@@ -258,5 +260,81 @@ describe('PeriodSwitcher trailing (MAIN-SCREENS-1.1 §4.1, unit ج6)', () => {
     const row = container.querySelector('.mds-period-switcher') as HTMLElement;
     const kids = Array.from(row.children);
     expect(kids[kids.length - 1].classList.contains('mds-visually-hidden')).toBe(true);
+  });
+});
+
+describe('PeriodSwitcher today prop (#36 — the repair round)', () => {
+  it('the host may PIN today (ISO) — «هذا الشهر» keeps the PINNED month, not the device\'s', () => {
+    // the DEVICE clock walks on (a real December day)
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 9, 12, 0, 0));
+    try {
+      const onChange = vi.fn();
+      const { rerender } = render(
+        <PeriodSwitcher
+          value={{ size: 'month', start: '01/11/2026' }}
+          today="2026-11-27"
+          onChange={onChange}
+        />,
+      );
+      // the pinned November IS the current period — no jump button
+      expect(screen.queryByRole('button', { name: ar['period.thisMonth'].text })).toBeNull();
+      rerender(
+        <PeriodSwitcher
+          value={{ size: 'month', start: '01/10/2026' }}
+          today="2026-11-27"
+          onChange={onChange}
+        />,
+      );
+      press(screen.getByRole('button', { name: ar['period.thisMonth'].text }));
+      // the jump lands in the PINNED month — 11/2026, not the device's 12/2026
+      expect(onChange).toHaveBeenCalledWith({ size: 'month', start: '01/11/2026' });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('omitted: the DEVICE CLOCK exactly as before', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 9, 12, 0, 0));
+    try {
+      const onChange = vi.fn();
+      const { rerender } = render(
+        <PeriodSwitcher value={{ size: 'month', start: '01/11/2026' }} onChange={onChange} />,
+      );
+      // the device's December is the current period now — the jump shows
+      // for the November period and lands in DECEMBER
+      rerender(
+        <PeriodSwitcher value={{ size: 'month', start: '01/11/2026' }} onChange={onChange} />,
+      );
+      const jump = screen.queryByRole('button', { name: ar['period.thisMonth'].text });
+      expect(jump).not.toBeNull();
+      press(jump as HTMLElement);
+      expect(onChange).toHaveBeenCalledWith({ size: 'month', start: '01/12/2026' });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('PeriodSwitcher 200% starvation guard (the repair round, item 7)', () => {
+  // The live defect (probe-period-200, both engines): with the ج6 trailing
+  // tile and «هذا الشهر» both present at font 200%, the one-line row could
+  // not hold arrows + jump + tile + label — the label was the ONLY
+  // shrinkable item and starved to a single glyph («.1»: 23px, 1 visible
+  // character of «10/2026»; 0px/0 chars on 320). The browser proof rides
+  // probe-period-200.py; this locks the CSS contract itself.
+  it('the row WRAPS at tight space — the jump button and the trailing tile yield a second line, never the label', () => {
+    const css = readFileSync(join(__dirname, 'PeriodSwitcher.css'), 'utf8');
+    const row = css.slice(css.indexOf('.mds-period-switcher {'));
+    expect(row.slice(0, 200)).toContain('flex-wrap: wrap');
+  });
+
+  it('the label never ITEM-wraps: its hypothetical width is capped at «row − the two arrows − their gaps» so it always fits between them and ellipsizes inside', () => {
+    const css = readFileSync(join(__dirname, 'PeriodSwitcher.css'), 'utf8');
+    const label = css.slice(css.indexOf('.mds-period-label {'));
+    expect(label.slice(0, 400)).toContain(
+      'max-width: calc(100% - 2 * var(--mds-size-touch-min) - 2 * var(--mds-space-4))',
+    );
   });
 });

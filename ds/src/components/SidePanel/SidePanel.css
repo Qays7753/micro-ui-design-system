@@ -3,13 +3,23 @@
  * reference; no raw hex/px/ms in this file (ds-raw-values).
  */
 
-/* The root overlay: fixed, full inset, NO z-index of its own — the scrim
-   and the panel carry their layer tokens directly (ب2: the scrim
-   layer.scrim 30 under the panel layer.sheet 40), so the pair orders
-   itself against every other overlay on the page. */
+/* The root overlay: fixed, full inset. #37 (the repair round): the root
+   now carries an EXPLICIT layer — the old «NO z-index of its own — the
+   scrim and the panel carry their layer tokens directly (ب2)» plan
+   relied on the children's z-index (30/40) escaping to the page's own
+   stacking order, but a fixed element gets an IMPLICIT stacking context
+   in both engines (the composited-layer promotion), so the children's
+   tokens were trapped at the root's auto level — under every positive
+   z-index on the page (the context bar's layer.bars 20 swallowed the
+   panel's head: the close button sat under the «اسأل» tile and the
+   whole header clipped behind the bar). The Sheet's own precedent is
+   the fix: the ROOT owns layer.sheet 40; the children keep their
+   relative order (scrim 30 under panel 40) inside it, and a sheet-2
+   (60) opened from the panel still out-stacks it as a page sibling. */
 .mds-side-panel {
   position: fixed;
   inset: 0;
+  z-index: var(--mds-layer-sheet);
 }
 
 /* The scrim: the same `scrim` color the sheet rides, dimming WITH the

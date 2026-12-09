@@ -1,0 +1,184 @@
+{
+  "chromium": {
+    "360": {
+      "100": {
+        "labelText": "11/2026",
+        "labelW": 172,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": false,
+        "rowRight": -16,
+        "rowScrollW": 328,
+        "rowClientW": 328
+      },
+      "200": {
+        "labelText": "11/2026",
+        "labelW": 172,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": false,
+        "rowRight": -17,
+        "rowScrollW": 328,
+        "rowClientW": 328
+      }
+    },
+    "360_jump": {
+      "100": {
+        "labelText": "10/2026",
+        "labelW": 80,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": true,
+        "rowRight": -16,
+        "rowScrollW": 328,
+        "rowClientW": 328
+      },
+      "200": {
+        "labelText": "10/2026",
+        "labelW": 224,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": true,
+        "rowRight": -17,
+        "rowScrollW": 328,
+        "rowClientW": 328
+      }
+    },
+    "320": {
+      "100": {
+        "labelText": "11/2026",
+        "labelW": 132,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": false,
+        "rowRight": -16,
+        "rowScrollW": 288,
+        "rowClientW": 288
+      },
+      "200": {
+        "labelText": "11/2026",
+        "labelW": 132,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": false,
+        "rowRight": -17,
+        "rowScrollW": 288,
+        "rowClientW": 288
+      }
+    },
+    "320_jump": {
+      "100": {
+        "labelText": "10/2026",
+        "labelW": 92,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": true,
+        "rowRight": -16,
+        "rowScrollW": 288,
+        "rowClientW": 288
+      },
+      "200": {
+        "labelText": "10/2026",
+        "labelW": 184,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": true,
+        "rowRight": -17,
+        "rowScrollW": 288,
+        "rowClientW": 288
+      }
+    }
+  },
+  "webkit": {
+    "360": {
+      "100": {
+        "labelText": "11/2026",
+        "labelW": 172,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": false,
+        "rowRight": -16,
+        "rowScrollW": 328,
+        "rowClientW": 328
+      },
+      "200": {
+        "labelText": "11/2026",
+        "labelW": 172,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": false,
+        "rowRight": -16,
+        "rowScrollW": 328,
+        "rowClientW": 328
+      }
+    },
+    "360_jump": {
+      "100": {
+        "labelText": "10/2026",
+        "labelW": 79.3,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": true,
+        "rowRight": -16,
+        "rowScrollW": 328,
+        "rowClientW": 328
+      },
+      "200": {
+        "labelText": "10/2026",
+        "labelW": 224,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": true,
+        "rowRight": -16,
+        "rowScrollW": 328,
+        "rowClientW": 328
+      }
+    },
+    "320": {
+      "100": {
+        "labelText": "11/2026",
+        "labelW": 132,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": false,
+        "rowRight": -16,
+        "rowScrollW": 288,
+        "rowClientW": 288
+      },
+      "200": {
+        "labelText": "11/2026",
+        "labelW": 132,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": false,
+        "rowRight": -16,
+        "rowScrollW": 288,
+        "rowClientW": 288
+      }
+    },
+    "320_jump": {
+      "100": {
+        "labelText": "10/2026",
+        "labelW": 91.3,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": true,
+        "rowRight": -16,
+        "rowScrollW": 288,
+        "rowClientW": 288
+      },
+      "200": {
+        "labelText": "10/2026",
+        "labelW": 184,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": true,
+        "rowRight": -16,
+        "rowScrollW": 288,
+        "rowClientW": 288
+      }
+    }
+  },
+  "problems": [],
+  "out": "/home/z/my-project/repo/reports/ds-repair-1/period-200-after.json"
+}

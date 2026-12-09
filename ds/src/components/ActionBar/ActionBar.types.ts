@@ -35,11 +35,23 @@ export interface ActionBarProps {
    *  §6.2 item 7: the disabled reason rides aria-describedby). */
   describedBy?: string;
   /** The secondary action's text — rendered as a text Button to the
-   *  START of the primary (RTL) when present; omitted entirely when
-   *  not passed (the optional «ثانوي نصي اختياري», 9.2). */
+   *  START of the primary (RTL) when passed WITH `onRetry` (the optional
+   *  «ثانوي نصي اختياري», 9.2). WITHOUT `onRetry` the same text renders
+   *  NON-interactive (the button's own look, never a focusable dead
+   *  button — DIAGNOSIS-PHONE #40 closed the #39 trap here); omitted
+   *  entirely when not passed. */
   caption?: string;
   /** Fires when the secondary action is pressed. */
   onRetry?: () => void;
+  /** #40 (DIAGNOSIS-PHONE, the repair round): a NON-interactive info
+   *  block at the bar's START (RTL) — the booking form's own price
+   *  line per DELIVERY 3.3 O-05 §الترتيب العام 5: a caption
+   *  («السعر المتوقع») with `Money` compact under it, refreshing with
+   *  every change of provinces or request type. App-owned ReactNode
+   *  (the closed 23.18 vocabulary has no price props on this bar); it
+   *  renders as plain block content — never a button, never focusable
+   *  — and the primary still fills everything it leaves (23.20). */
+  leadingContent?: ReactNode;
   /** True while the content above has NOT scrolled to its end: the
    *  1px top border shows ONLY in that state (23.16). Defaults to
    *  true (content pending) — the host app owns the scroll signal. */

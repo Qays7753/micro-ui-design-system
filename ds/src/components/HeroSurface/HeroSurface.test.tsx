@@ -316,3 +316,32 @@ describe('HeroSurface variant="status" + states (MAIN-SCREENS-1.1 §2.2/§2.6, u
     expect(container.querySelector('.mds-skeleton')).toBeNull();
   });
 });
+
+describe('HeroSurface 200% unit ride (the repair round, item 7c)', () => {
+  // The live defect (probe-hero-unit-200, both engines): the fit
+  // measurer judged the DIGITS alone, so a value whose digits fit at
+  // display-hero while digits+unit did not kept the huge hero size and
+  // the unit «د» dropped ALONE under it (measured: «32,500» — 271px
+  // digits fit the 288px box, +20px unit did not). 2.2's «القيمة» is
+  // the number WITH its unit: the drop to number-lg now engages when
+  // the whole LINE does not fit. The behavioral proof rides
+  // probe-hero-unit-200.py on both engines; these lock the contract.
+  it('the measurer reads the unit beside the digits (the source contract)', () => {
+    const source = readFileSync(join(__dirname, 'HeroSurface.tsx'), 'utf8');
+    const effect = source.slice(source.indexOf('useLayoutEffect(() => {'));
+    expect(effect.slice(0, 2400)).toContain("querySelector(':scope > .mds-hero-unit')");
+    expect(effect.slice(0, 2400)).toContain('unit.cloneNode(true)');
+  });
+
+  it('the settled DOM never carries the measurer NOR a cloned unit — the real unit stays the visual\'s own child', () => {
+    const { container } = render(
+      <HeroSurface label={LABEL} value="1,245.750" trailing={UNIT} debt={DEBT} />,
+    );
+    expect(container.querySelector('.mds-hero-value-measure')).toBeNull();
+    const visual = container.querySelector('.mds-hero-visual') as HTMLElement;
+    expect(visual).not.toBeNull();
+    const unit = visual.querySelector(':scope > .mds-hero-unit') as HTMLElement;
+    expect(unit).not.toBeNull();
+    expect(unit.textContent).toBe(UNIT);
+  });
+});

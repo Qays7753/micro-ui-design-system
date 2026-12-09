@@ -39,6 +39,35 @@
   flex: 0 0 auto;
 }
 
+/* #40 (DIAGNOSIS-PHONE, the repair round): the leading INFO block — the
+   booking form's price line (DELIVERY 3.3 O-05 §الترتيب العام 5: «السعر
+   في البداية، وزر «راجع الطلب» في النهاية» — a caption then Money
+   compact under it, refreshing with every change). App-owned plain
+   content: never a button, never focusable, zero pointer traps. It
+   yields before the primary (23.20: «الزر الأساسي يملأ ما يتبقى») and
+   folds inside its own width at 200% — min-width 0 keeps it from ever
+   pushing the bar past the viewport. */
+.mds-action-bar-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+/* The informational caption (#40): the text Button's own typography and
+   color, minus the button — flipping a caption between action and
+   information changes nothing visually, only the dead focusability
+   leaves (the #39 trap closed on this bar). */
+.mds-action-bar-caption {
+  flex: 0 1 auto;
+  font-family: var(--mds-type-button-font);
+  font-size: var(--mds-type-button-size);
+  line-height: var(--mds-type-button-line);
+  font-weight: var(--mds-type-button-weight);
+  color: var(--mds-color-brand-text);
+}
+
 /* The ONE primary button fills everything the secondary left (23.20:
    «الزر الأساسي يملأ ما يتبقى بعد الثانوي» — full width inside the
    bar, 23.3). */

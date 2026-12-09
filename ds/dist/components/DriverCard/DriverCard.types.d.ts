@@ -40,7 +40,11 @@ export interface DriverCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'n
     routeHint?: DriverRouteHint;
     /** The favorite state (registered owners with a project only). */
     favorite?: boolean;
-    /** Fires on the favorite button. The button never opens the file. */
+    /** Fires on the favorite button. The button never opens the file.
+     *  The heart is drawn ONLY when this (or `favorite`) is passed — a
+     *  card without them carries no heart at all (DIAGNOSIS-PHONE #39:
+     *  never a dead focusable button; the guest's guide, DELIVERY 3.3
+     *  part 7) — and the card itself stays fully pressable. */
     onFavorite?: () => void;
     /** Shows «أنت» in the overlay's place (never with favorite). */
     isSelf?: boolean;

@@ -67,18 +67,39 @@ describe('TabBar (BRIEF 9.1, 23.16, 23.17)', () => {
     expect(css).toContain('max-width: var(--mds-size-tab-item-max-width)');
   });
 
-  it('DIAGNOSIS-PHONE #14: the bar carries its own width immunity (max-width 100vw); the labels\' 200% ellipsis (ج2) stays untouched', () => {
+  it('DIAGNOSIS-PHONE #14: the bar carries its own width immunity (max-width 100vw)', () => {
     // The 0.3.19 narrow-display diagnosis: inside an expanding host the
     // bar measured 402px on a 360 window — width: 100% follows the
     // containing block. The belt caps the bar at the VISUAL viewport
-    // (100vw) whatever the host does. The labels' own truncation is the
-    // recorded final-round design question and is NOT changed here.
-    // Browser proof (the 402px host reproduction): scripts/verify-diag13-14.py.
+    // (100vw) whatever the host does. Browser proof (the 402px host
+    // reproduction): scripts/verify-diag13-14.py.
     const css = readFileSync(join(__dirname, 'TabBar.css'), 'utf8');
     expect(css).toContain('max-width: 100vw');
+  });
+
+  it('ج2/#14 — the owner decision 2026-12-09: the label WRAPS, never the ellipsis; the bar grows with it', () => {
+    // The repair round, item 7د. The recorded owner decision (DIAGNOSIS-
+    // PHONE item 4): the name wraps to a second line instead of clipping,
+    // and the bar grows accordingly — 64 is a floor (min-height), not a
+    // fixed height. The old nowrap+ellipsis block is GONE; in its place:
+    // centered text that folds at the tab's own width (max-width 100%)
+    // with the ObjectRow caption's own 200% mechanism (#13:
+    // overflow-wrap anywhere) so even a single long word folds instead
+    // of escaping. Browser proof on both engines: probe-tabbar-200.py.
+    const css = readFileSync(join(__dirname, 'TabBar.css'), 'utf8');
     const labelBlock = css.split('.mds-tab-label {')[1]?.split('}')[0] ?? '';
-    expect(labelBlock).toContain('white-space: nowrap');
-    expect(labelBlock).toContain('text-overflow: ellipsis');
+    expect(labelBlock).not.toContain('white-space: nowrap');
+    expect(labelBlock).not.toContain('text-overflow: ellipsis');
+    expect(labelBlock).not.toContain('overflow: hidden');
+    expect(labelBlock).toContain('text-align: center');
+    expect(labelBlock).toContain('max-width: 100%');
+    expect(labelBlock).toContain('overflow-wrap: anywhere');
+    // 64 stays a floor on the bar AND the tabs — the wrap pushes the
+    // tab and the bar rides it (no fixed height anywhere: a bare
+    // `height:` line, not min-/max-height).
+    expect(css).toContain('min-height: var(--mds-size-tab-bar)');
+    expect(css).not.toMatch(/^\s*height:\s*64px\s*;/m);
+    expect(css).not.toMatch(/^\s*height:\s*var\(--mds-size-tab-bar\)\s*;/m);
   });
 
   it('tabs are equal width (flex 1 1 0) per 23.20', () => {

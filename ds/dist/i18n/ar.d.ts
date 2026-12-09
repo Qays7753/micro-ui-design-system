@@ -200,6 +200,10 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "Ask Micro";
     };
+    readonly 'sheet.close': {
+        readonly kind: "button";
+        readonly text: "أغلق";
+    };
     readonly 'sheet.sourceTitle': {
         readonly kind: "title";
         readonly text: "مصدر الرقم";
@@ -2900,6 +2904,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "الطلبات بالمربعات";
     };
+    readonly 'monthGrid.squareOrdersAway': {
+        readonly kind: "badge";
+        readonly text: "خارج الشهر";
+    };
     readonly 'state.monthTitle': {
         readonly kind: "badge";
         readonly text: "عنوان الشهر";
@@ -3123,6 +3131,10 @@ export declare const arBase: {
     readonly 'hero.stateLabel': {
         readonly kind: "badge";
         readonly text: "الحالة";
+    };
+    readonly 'hero.midValue': {
+        readonly kind: "badge";
+        readonly text: "قيمة متوسطة";
     };
     readonly 'hero.stateReceiving': {
         readonly kind: "badge";
@@ -3404,6 +3416,14 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "أساسي وحده";
     };
+    readonly 'state.priceLine': {
+        readonly kind: "badge";
+        readonly text: "سطر السعر";
+    };
+    readonly 'state.captionInfo': {
+        readonly kind: "badge";
+        readonly text: "ثانوي معلوماتي";
+    };
     readonly 'state.contentMore': {
         readonly kind: "badge";
         readonly text: "بقي محتوى";
@@ -3511,6 +3531,10 @@ export declare const arBase: {
     readonly 'state.fiveTabs': {
         readonly kind: "badge";
         readonly text: "خمسة تبويبات";
+    };
+    readonly 'state.fiveTabsWide': {
+        readonly kind: "badge";
+        readonly text: "تبويبات عريضة";
     };
     readonly 'state.withCents': {
         readonly kind: "badge";
@@ -3674,7 +3698,7 @@ export declare const arBase: {
     };
     readonly 'sr.askUnread': {
         readonly kind: "screen-reader";
-        readonly text: "Ask Micro، جواب غير مقروء";
+        readonly text: "اسأل Micro، فيه جواب جديد";
     };
     readonly 'sr.financeNeedsYou': {
         readonly kind: "screen-reader";
@@ -3698,7 +3722,35 @@ export declare const arBase: {
     };
     readonly 'sr.ask': {
         readonly kind: "screen-reader";
-        readonly text: "Ask Micro";
+        readonly text: "اسأل Micro";
+    };
+    readonly 'ask.label': {
+        readonly kind: "button";
+        readonly text: "اسأل";
+    };
+    readonly 'ask.stateLabeled': {
+        readonly kind: "badge";
+        readonly text: "بلاطة بتسمية";
+    };
+    readonly 'ask.foldAfterOpen': {
+        readonly kind: "button";
+        readonly text: "أوقف التسمية";
+    };
+    readonly 'ask.showLabelAgain': {
+        readonly kind: "button";
+        readonly text: "أعد التسمية";
+    };
+    readonly 'ask.stateInvite': {
+        readonly kind: "badge";
+        readonly text: "الدعوة (ح41)";
+    };
+    readonly 'ask.armInvite': {
+        readonly kind: "button";
+        readonly text: "سلّح الدعوة";
+    };
+    readonly 'ask.disarmInvite': {
+        readonly kind: "button";
+        readonly text: "أنزل السلاح";
     };
     readonly 'sr.unread': {
         readonly kind: "screen-reader";
@@ -4634,9 +4686,17 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "أ9: بلا صورة (الحرف)";
     };
+    'driver.a9PhotoFailed': {
+        readonly kind: "help";
+        readonly text: "أ9: فشل الصورة (الحرف)";
+    };
     'driver.a9Fav': {
         readonly kind: "help";
         readonly text: "أ9: مفضّل محبوب";
+    };
+    'driver.a9Guest': {
+        readonly kind: "help";
+        readonly text: "أ9: زائر (بلا قلب)";
     };
     'nextAction.region': {
         readonly kind: "screen-reader";
@@ -4673,6 +4733,14 @@ export declare const ar: {
     'nextAction.suggestionRows': {
         readonly kind: "help";
         readonly text: "الحالي · المقترح";
+    };
+    'booking.expectedPrice': {
+        readonly kind: "badge";
+        readonly text: "السعر المتوقع";
+    };
+    'booking.driverSetsPrice': {
+        readonly kind: "help";
+        readonly text: "يحدد السائق السعر";
     };
     'evidence.title': {
         readonly kind: "title";
@@ -6105,6 +6173,10 @@ export declare const ar: {
     'sheet.askTitle': {
         readonly kind: "title";
         readonly text: "Ask Micro";
+    };
+    'sheet.close': {
+        readonly kind: "button";
+        readonly text: "أغلق";
     };
     'sheet.sourceTitle': {
         readonly kind: "title";
@@ -8714,6 +8786,10 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "الطلبات بالمربعات";
     };
+    'monthGrid.squareOrdersAway': {
+        readonly kind: "badge";
+        readonly text: "خارج الشهر";
+    };
     'state.monthTitle': {
         readonly kind: "badge";
         readonly text: "عنوان الشهر";
@@ -8937,6 +9013,10 @@ export declare const ar: {
     'hero.stateLabel': {
         readonly kind: "badge";
         readonly text: "الحالة";
+    };
+    'hero.midValue': {
+        readonly kind: "badge";
+        readonly text: "قيمة متوسطة";
     };
     'hero.stateReceiving': {
         readonly kind: "badge";
@@ -9218,6 +9298,14 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "أساسي وحده";
     };
+    'state.priceLine': {
+        readonly kind: "badge";
+        readonly text: "سطر السعر";
+    };
+    'state.captionInfo': {
+        readonly kind: "badge";
+        readonly text: "ثانوي معلوماتي";
+    };
     'state.contentMore': {
         readonly kind: "badge";
         readonly text: "بقي محتوى";
@@ -9325,6 +9413,10 @@ export declare const ar: {
     'state.fiveTabs': {
         readonly kind: "badge";
         readonly text: "خمسة تبويبات";
+    };
+    'state.fiveTabsWide': {
+        readonly kind: "badge";
+        readonly text: "تبويبات عريضة";
     };
     'state.withCents': {
         readonly kind: "badge";
@@ -9484,7 +9576,7 @@ export declare const ar: {
     };
     'sr.askUnread': {
         readonly kind: "screen-reader";
-        readonly text: "Ask Micro، جواب غير مقروء";
+        readonly text: "اسأل Micro، فيه جواب جديد";
     };
     'sr.financeNeedsYou': {
         readonly kind: "screen-reader";
@@ -9508,7 +9600,35 @@ export declare const ar: {
     };
     'sr.ask': {
         readonly kind: "screen-reader";
-        readonly text: "Ask Micro";
+        readonly text: "اسأل Micro";
+    };
+    'ask.label': {
+        readonly kind: "button";
+        readonly text: "اسأل";
+    };
+    'ask.stateLabeled': {
+        readonly kind: "badge";
+        readonly text: "بلاطة بتسمية";
+    };
+    'ask.foldAfterOpen': {
+        readonly kind: "button";
+        readonly text: "أوقف التسمية";
+    };
+    'ask.showLabelAgain': {
+        readonly kind: "button";
+        readonly text: "أعد التسمية";
+    };
+    'ask.stateInvite': {
+        readonly kind: "badge";
+        readonly text: "الدعوة (ح41)";
+    };
+    'ask.armInvite': {
+        readonly kind: "button";
+        readonly text: "سلّح الدعوة";
+    };
+    'ask.disarmInvite': {
+        readonly kind: "button";
+        readonly text: "أنزل السلاح";
     };
     'sr.close': {
         readonly kind: "screen-reader";

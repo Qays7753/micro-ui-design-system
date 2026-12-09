@@ -196,4 +196,22 @@ describe('ProjectSwitcher appearance="bar" (MAIN-SCREENS-1.1 §1.2/§1.5, unit �
     fireEvent.pointerUp(btn, { pointerId: 1 });
     expect(onPress).toHaveBeenCalledTimes(1);
   });
+
+  it('the bar\'s text paints ABOVE the positioned tile — never an empty account box (the repair round)', () => {
+    const css = readFileSync(join(__dirname, 'ProjectSwitcher.css'), 'utf8');
+    // the tile is a positioned layer with a surface fill; a STATIC text
+    // column painted under it (the account box rendered empty — no name,
+    // no role). IconButton's own discipline (ج2) applies verbatim: the
+    // tile is the FIRST positioned child, so positioning the text
+    // (a later sibling) wins the paint by tree order.
+    const textRule = css.match(
+      /\.mds-project-switcher--bar \.mds-project-switcher-text \{[^}]*\}/s,
+    )?.[0] ?? '';
+    expect(textRule).toContain('position: relative');
+    // the tile keeps its own discipline: no z-index of its own, still
+    // transparent to pointer events (the box, not the tile, is the hit)
+    const tileRule = css.match(/\.mds-project-switcher-tile \{[^}]*\}/s)?.[0] ?? '';
+    expect(tileRule).not.toMatch(/z-index/);
+    expect(tileRule).toContain('pointer-events: none');
+  });
 });

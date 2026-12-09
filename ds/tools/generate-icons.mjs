@@ -309,7 +309,8 @@ function askSymbolComponent() {
 // Geometry: verbatim from assets/brand/micro-logo/v2/.../favicon.svg
 // (viewBox 0 0 224 224). The three module colors map 1:1 to brand tokens
 // (brand-logo / brand-signal / brand-data — same hex values as tokens.json).
-// Used at 28 inside AskButton and 16 before an Ask answer. Never flipped.
+// Used at 24 inside AskButton's bar tile (MAIN-SCREENS-1.1 §1.2 — the tile
+// form), 28 standalone, and 16 before an Ask answer. Never flipped.
 import type { SVGProps } from 'react';
 
 const SYMBOL = (
@@ -317,8 +318,8 @@ ${jsx}
 );
 
 export interface AskSymbolIconProps extends Omit<SVGProps<SVGSVGElement>, 'children' | 'width' | 'height'> {
-  /** 28 = AskButton (size.ask-symbol) · 16 = inline before answers (size.ask-symbol-inline). */
-  size?: 16 | 28;
+  /** 24 = AskButton's bar tile (size.icon-24, MAIN-SCREENS-1.1 §1.2) · 28 = standalone (size.ask-symbol) · 16 = inline before answers (size.ask-symbol-inline). */
+  size?: 16 | 24 | 28;
 }
 
 export function AskSymbolIcon({ size = 28, className, ...rest }: AskSymbolIconProps) {

@@ -1,6 +1,12 @@
 /*
- * AskButton.css — BRIEF 4.2(1) + 9.1 + 23.2 + 23.24(2). Every value is a
+ * AskButton.css — MAIN-SCREENS-1.1 §1.2 (the bar tile form) + BRIEF
+ * 9.1/4.2(1)/23.2/23.24(2) + ملحق الحركة 1.1 §2. Every value is a
  * token reference; no raw hex/px/ms in this file (ds-raw-values).
+ *
+ * The visible tile is 40 (size.bar-button — 7.2: the ask-button alias
+ * name) riding INSIDE the real 48 touch zone (space-4 × 2 padding, the
+ * owner's 2026-12-06 actual-touch ruling) — the sim's interim model's
+ * own anatomy, transferred as is.
  */
 
 .mds-ask-button {
@@ -8,36 +14,107 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--mds-size-touch-min);
   height: var(--mds-size-touch-min);
-  border: none;
-  padding: 0;
-  background-color: transparent;
-  border-radius: var(--mds-radius-full);
+  min-width: var(--mds-size-touch-min);
+  margin: 0;
+  /* The tile is 40; the padding pair makes the ZONE the full 48. */
+  padding: var(--mds-space-4);
+  border: 0;
+  background: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* The symbol at its 28 size (size.ask-symbol), centered in the 48. */
-.mds-ask-button svg {
-  width: var(--mds-size-ask-symbol);
-  height: var(--mds-size-ask-symbol);
+/* The visible tile: surface fill, hairline surface-edge, radius-md,
+   the symbol centered — and the press rides it whole (ح02). */
+.mds-ask-face {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  height: var(--mds-size-bar-button);
+  min-width: var(--mds-size-bar-button);
+  padding-inline: 0;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  transition:
+    transform var(--mds-motion-press-in-ms) var(--mds-motion-press-in-ease),
+    background-color var(--mds-motion-press-out-ms) var(--mds-motion-press-in-ease);
 }
 
-/* Press (23.2, IconButton's circular fill — no scale, no ripple):
-   hook state and native :active drive the same style. */
+/* The Micro symbol at 24 (§1.2) in its original module colors. */
+.mds-ask-face svg {
+  width: var(--mds-size-icon-24);
+  height: var(--mds-size-icon-24);
+  flex: none;
+}
+
+/* The symbol's own anchor: the unread dot centers on IT (4.2), so the
+   dot follows the symbol inside the labeled capsule too. */
+.mds-ask-symbol {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+/* The «اسأل» capsule (§2-2): height 40, start padding 8, end 12 — the
+   tile stays exactly 40×40 unlabeled (ق1 §2). */
+.mds-ask-button[data-ds-ask-labeled] .mds-ask-face {
+  padding-inline: var(--mds-space-8) var(--mds-space-12);
+}
+
+/* Press ح02: the WHOLE tile scales 0.96 and fills surface-pressed —
+   the hook state and the native :active drive the same style. 23.2's
+   own letter (ds-states, the round's gate): the TOUCHED CONTROL ITSELF
+   answers — the ROOT zone flashes surface-pressed exactly like
+   IconButton's zone (the library's own 48-zone pattern: the root
+   carries the pressed fill while the visible tile carries the
+   design's scale+fill), so the pressed element is never silent to
+   the touch. */
 .mds-ask-button:active,
 .mds-ask-button[data-pressed] {
   background-color: var(--mds-color-surface-pressed);
 }
 
-/* Focus ring: circular, keyboard only (23.2). */
+.mds-ask-button:active .mds-ask-face,
+.mds-ask-button[data-pressed] .mds-ask-face {
+  transform: scale(var(--mds-motion-press-in-scale-button));
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* Focus ring (23.2): :focus-visible only. */
 .mds-ask-button:focus-visible {
   outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: var(--mds-border-focus-ring-offset);
 }
 
-/* Disabled (23.2): the symbol dims; no motion, no color change. */
+/* The label: label-strong in text-primary, one line (§2-2). */
+.mds-ask-label {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+}
+
+/* The unread dot: 6px (size.dot-ask) in the symbol's empty CENTER
+   (4.2) — the only mark-element use of the dot, on the symbol's own
+   anchor so the capsule keeps it on the symbol. */
+.mds-ask-dot {
+  position: absolute;
+  width: var(--mds-size-dot-ask);
+  height: var(--mds-size-dot-ask);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-anchor);
+  top: calc((var(--mds-size-icon-24) - var(--mds-size-dot-ask)) / 2);
+  left: calc((var(--mds-size-icon-24) - var(--mds-size-dot-ask)) / 2);
+}
+
+/* Disabled (23.24(15)): the symbol dims; no motion, no fill. */
 .mds-ask-button:disabled {
   color: var(--mds-color-disabled-fg);
   cursor: default;
@@ -48,21 +125,21 @@
   background-color: transparent;
 }
 
-/* The unread dot: 6px (size.dot-ask) in the symbol's empty CENTER
-   (4.2) — the only mark-element use of the dot. */
-.mds-ask-dot {
-  position: absolute;
-  width: var(--mds-size-dot-ask);
-  height: var(--mds-size-dot-ask);
-  border-radius: var(--mds-radius-full);
-  background-color: var(--mds-color-brand-anchor);
-  /* Center of the 48 zone, which is the symbol's empty middle. */
-  top: calc((var(--mds-size-touch-min) - var(--mds-size-dot-ask)) / 2);
-  left: calc((var(--mds-size-touch-min) - var(--mds-size-dot-ask)) / 2);
+.mds-ask-button:disabled:active .mds-ask-face,
+.mds-ask-button:disabled[data-pressed] .mds-ask-face {
+  transform: none;
+  background-color: var(--mds-color-surface);
 }
 
+/* 23.14: reduced motion turns every movement into a fade — the press's
+   scale goes; the invite's own reduced form rides motion.css. */
 @media (prefers-reduced-motion: reduce) {
-  .mds-ask-button {
+  .mds-ask-face {
     transition: none;
+  }
+
+  .mds-ask-button:active .mds-ask-face,
+  .mds-ask-button[data-pressed] .mds-ask-face {
+    transform: none;
   }
 }
