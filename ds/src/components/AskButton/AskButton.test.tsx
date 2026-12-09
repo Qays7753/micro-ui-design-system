@@ -28,6 +28,24 @@ describe('AskButton — the bar tile (MAIN-SCREENS-1.1 §1.2 + ملحق الحر
     expect(AskButtonStates).toContain('default');
   });
 
+  it('ds-states (the repair round): the pressed ROOT itself answers — the 48 zone flashes surface-pressed like IconButton\'s zone', () => {
+    // The gate reads the TOUCHED CONTROL's own computed style (23.2). The
+    // press used to paint ONLY the inner face (`.mds-ask-face`), so the
+    // pressed button measured silent. The library's own 48-zone pattern
+    // (IconButton: the root carries the zone's pressed fill, the visible
+    // tile carries the design's scale+fill) closes it — both live, the
+    // face keeps its design press, and the disabled zone stays clean.
+    const css = readFileSync(join(__dirname, 'AskButton.css'), 'utf8');
+    const rootBlock = css.split('.mds-ask-button:active,')[1]?.split('}')[0] ?? '';
+    expect(rootBlock).toContain('background-color: var(--mds-color-surface-pressed)');
+    // the face keeps its own design press (scale + fill)
+    expect(css).toContain('.mds-ask-button:active .mds-ask-face');
+    expect(css).toContain('transform: scale(var(--mds-motion-press-in-scale-button))');
+    // the disabled zone never flashes
+    const disabledBlock = css.split('.mds-ask-button:disabled:active,')[1]?.split('}')[0] ?? '';
+    expect(disabledBlock).toContain('background-color: transparent');
+  });
+
   it('shows the center dot only when unread (4.2) — on the symbol itself, so the capsule keeps it', () => {
     const first = render(<AskButton onPress={() => {}} />);
     expect(first.container.querySelector('.mds-ask-dot')).toBeNull();

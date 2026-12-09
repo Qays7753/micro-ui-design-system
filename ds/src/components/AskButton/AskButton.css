@@ -67,7 +67,18 @@
 }
 
 /* Press ح02: the WHOLE tile scales 0.96 and fills surface-pressed —
-   the hook state and the native :active drive the same style. */
+   the hook state and the native :active drive the same style. 23.2's
+   own letter (ds-states, the round's gate): the TOUCHED CONTROL ITSELF
+   answers — the ROOT zone flashes surface-pressed exactly like
+   IconButton's zone (the library's own 48-zone pattern: the root
+   carries the pressed fill while the visible tile carries the
+   design's scale+fill), so the pressed element is never silent to
+   the touch. */
+.mds-ask-button:active,
+.mds-ask-button[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
 .mds-ask-button:active .mds-ask-face,
 .mds-ask-button[data-pressed] .mds-ask-face {
   transform: scale(var(--mds-motion-press-in-scale-button));
@@ -107,6 +118,11 @@
 .mds-ask-button:disabled {
   color: var(--mds-color-disabled-fg);
   cursor: default;
+}
+
+.mds-ask-button:disabled:active,
+.mds-ask-button:disabled[data-pressed] {
+  background-color: transparent;
 }
 
 .mds-ask-button:disabled:active .mds-ask-face,
