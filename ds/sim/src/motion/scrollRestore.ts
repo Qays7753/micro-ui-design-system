@@ -40,10 +40,14 @@ function scroller(el?: HTMLElement | null): HTMLElement | null {
  * ت9 — يحفظ موضع الشاشة عند مغادرتها ويعيده قبل أول رسم عند عودتها.
  * `element` يوجّه الأداة إلى حاوي محلي (المختبر)؛ بلا عنصر يُستعمل التمرير
  * على النافذة كما في الشاشات الحقيقية.
+ * `resetOnEnter` (عيب جولة التصليح 4): الوجهة الجديدة تبدأ من الأعلى —
+ * الدخول الأمامي (ح08) لا يستعيد موضعًا محفوظًا مهما كان: ملف السائق
+ * الذي زاره المستخدم قبل قليل كان يفتح عند موضعه القديم (608) فيبدو
+ * وارثًا موضع الشاشة السابقة. التبويب والرجوع يظلان على ت9 كما هما.
  */
 export function useScrollRestore(
   key: string,
-  opts?: { element?: () => HTMLElement | null },
+  opts?: { element?: () => HTMLElement | null; resetOnEnter?: boolean },
 ): void {
   // ت9 (إصلاح قصّ المغادرة): آخر موضع عاشه المستخدم على هذا المفتاح —
   // يُتتبع بحدث scroll طوال حياة الأثر نفسه. عند الانتقال إلى شاشة
@@ -59,7 +63,13 @@ export function useScrollRestore(
     const el = scroller(opts?.element?.());
     const saved = memory.get(key);
     if (el) {
-      if (saved !== undefined) {
+      if (opts?.resetOnEnter) {
+        // الوجهة الجديدة تبدأ من الأعلى: يُصفَّر المفتاح نفسه فلا يعود
+        // إليه موضع قديم عند زيارة لاحقة بالدخول الأمامي.
+        memory.set(key, 0);
+        el.scrollTop = 0;
+        last.current = 0;
+      } else if (saved !== undefined) {
         // قبل أول رسم: الموضع يعاد فورًا — بلا حركة دخول مرتبطة (appear=false).
         el.scrollTop = saved;
         last.current = el.scrollTop;
