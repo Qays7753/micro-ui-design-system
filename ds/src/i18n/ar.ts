@@ -1013,6 +1013,7 @@ export const arBase = {
   'state.draft': { kind: 'badge', text: 'مسودة' },
   'state.sending': { kind: 'badge', text: 'يُرسل' },
   'state.fiveTabs': { kind: 'badge', text: 'خمسة تبويبات' },
+  'state.fiveTabsWide': { kind: 'badge', text: 'تبويبات عريضة' },
   'state.withCents': { kind: 'badge', text: 'مع فلوس' },
   'state.withSparkline': { kind: 'badge', text: 'بخط صغير' },
   'state.longNumber': { kind: 'badge', text: 'رقم طويل' },

@@ -15,8 +15,10 @@
      at the VISUAL viewport whatever the containing block does: a no-op
      wherever the bar already fits (the normal app, the lab stages — the
      cap never binds below the containing block's own width), the belt
-     where a host misbehaves. The tab labels' own 200% ellipsis (ج2) is a
-     recorded final-round design question and is untouched here. */
+     where a host misbehaves. The tab labels' 200% story was the recorded
+     final-round design question (ج2) — decided by the owner 2026-12-09:
+     the label wraps to a second line and the bar grows (see
+     .mds-tab-label below). */
   max-width: 100vw;
   /* White surface with the PERMANENT top hairline (23.16: TabBar's
      border is always present, unlike ContextBar/ActionBar). */
@@ -59,16 +61,25 @@
   height: var(--mds-size-icon-24);
 }
 
-/* The label: micro, one line, never clipped at 5 items on 360 (23.20). */
+/* The label: micro, centered. «مشروع اليوم» rides ONE line at 5 items on
+   360 (23.20 — the standing contract). The owner decision 2026-12-09
+   (DIAGNOSIS-PHONE item 4 / ج2+#14, the repair round item 7د): a label
+   that outgrows its tab WRAPS to a second line — never the ellipsis —
+   and the bar GROWS with it: 64 is a FLOOR (min-height on the bar and
+   the tabs above), so the wrapped line pushes the tab and the bar rides
+   it (the batch text-scale rule ج2: heights are minimums that follow the
+   text). The wrap point is the tab's own content width (max-width 100%),
+   with overflow-wrap: anywhere — the ObjectRow caption's own 200%
+   mechanism (#13) — so even a single word wider than its share folds
+   instead of escaping. */
 .mds-tab-label {
   font-family: var(--mds-type-micro-font);
   font-size: var(--mds-type-micro-size);
   line-height: var(--mds-type-micro-line);
   font-weight: var(--mds-type-micro-weight);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  text-align: center;
   max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 /* Active: Fill icon brand-logo, label text-primary, NO background

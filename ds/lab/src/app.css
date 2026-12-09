@@ -487,6 +487,17 @@
   position: static;
 }
 
+/* جولة التصليح، البند 7د (ج2/#14): the WIDE tab-bar stage — the 320 cap
+   above mirrors the phone frame, but the standing 23.20 contract
+   («مشروع اليوم» rides ONE line at 5 items on 360) needs a bar at the
+   viewport's own width to be measurable; on the wide stage the probe
+   reads both stories (100% one line on 360 / 200% the owner-decision
+   wrap with the bar growing). The TabBar specimen only — no other bar
+   grows with its content. */
+.lab-bar-stage--wide {
+  max-width: none;
+}
+
 /* GuestShell stage (4.33): the shell fills a bounded phone frame — the
    bar stays over the content that scrolls INSIDE (the visitor's market
    screen); the hairline appears when the content scrolls. */

@@ -2628,9 +2628,32 @@ export function App() {
         {/* ---- TabBar (BRIEF 9.1 + 23.16): the bottom tabs ---- */}
         <section className="lab-section" id="tab-bar">
           <h2 className="lab-title">{t('lab.h.tabBar')}<span className="lab-tech">{t('title.tabBar')}</span></h2>
+          {/* جولة التصليح، البند 7د (ج2/#14 — قرار المالك 2026-12-09): the
+              label WRAPS to a second line instead of clipping with «…», and
+              the bar GROWS with it (64 is the floor, not a fixed height).
+              Flip the 200% key above: the five-tabs row below shows the wrap
+              live on both engines — the names stay whole and the bar rides
+              the second line; 100% keeps the standing 23.20 one-line story
+              («مشروع اليوم» fits at 5 items on 360, the wide row below). */}
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.fiveTabs')}</span>
             <div className="lab-bar-stage" data-ds-check="tab-bar">
+              <TabBar value={tab} onChange={setTab}>
+                <TabBarTab label={t('nav.todayLong')} leading={<NavTodayIcon weight={tab === 0 ? 'fill' : 'regular'} />} onPress={() => setTab(0)} />
+                <TabBarTab label={t('nav.finance')} leading={<NavFinanceIcon weight={tab === 1 ? 'fill' : 'regular'} />} onPress={() => setTab(1)} />
+                <TabBarTab label={t('nav.orders')} leading={<NavOrdersIcon weight={tab === 2 ? 'fill' : 'regular'} />} onPress={() => setTab(2)} />
+                <TabBarTab label={t('nav.delivery')} leading={<NavDeliveryIcon weight={tab === 3 ? 'fill' : 'regular'} />} onPress={() => setTab(3)} />
+                <TabBarTab label={t('nav.market')} leading={<NavMarketIcon weight={tab === 4 ? 'fill' : 'regular'} />} onPress={() => setTab(4)} />
+              </TabBar>
+            </div>
+          </div>
+          {/* البند 7د: the WIDE specimen — the bar at the viewport's own
+              width (the 320-capped stage above can't show the 360 one-line
+              contract). On the 360 viewport «مشروع اليوم» rides ONE line at
+              100% (23.20 stands); at 200% the same row wraps and grows. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.fiveTabsWide')}</span>
+            <div className="lab-bar-stage lab-bar-stage--wide" data-ds-check="tab-bar-wide">
               <TabBar value={tab} onChange={setTab}>
                 <TabBarTab label={t('nav.todayLong')} leading={<NavTodayIcon weight={tab === 0 ? 'fill' : 'regular'} />} onPress={() => setTab(0)} />
                 <TabBarTab label={t('nav.finance')} leading={<NavFinanceIcon weight={tab === 1 ? 'fill' : 'regular'} />} onPress={() => setTab(1)} />

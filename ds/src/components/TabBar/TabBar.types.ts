@@ -7,12 +7,14 @@
  * TabBar's border is permanent, unlike ContextBar/ActionBar).
  * Inactive icon Regular in `text-secondary`, active Fill in
  * `brand-logo` with its label `text-primary`, NO background behind
- * the active item. Label `micro`. «مشروع اليوم» fits one line with
- * 5 items on 360 (23.20). The app passes the order — the component
- * forces no tab position. The tabs arrive as children (one TabBarTab
- * element each; `items` would be an outside-vocabulary prop — 23.18
- * offers `children` for composition). Free design-value props banned
- * (23.18).
+ * the active item. Label `micro`, centered. «مشروع اليوم» fits one
+ * line with 5 items on 360 (23.20); a label that outgrows its tab
+ * WRAPS to a second line and the bar grows with it — the owner
+ * decision 2026-12-09 (DIAGNOSIS-PHONE ج2/#14), never the ellipsis.
+ * The app passes the order — the component forces no tab position. The
+ * tabs arrive as children (one TabBarTab element each; `items` would
+ * be an outside-vocabulary prop — 23.18 offers `children` for
+ * composition). Free design-value props banned (23.18).
  */
 import type { ReactNode, Ref } from 'react';
 
@@ -34,7 +36,9 @@ export interface TabBarProps {
 
 /** One tab element rendered inside the bar. */
 export interface TabBarTabProps {
-  /** The tab label (`micro`, one line, never clipped at 5 on 360). */
+  /** The tab label (`micro`, centered; one line with 5 on 360, wraps
+   *   to a second line — and the bar grows — wherever it doesn't fit,
+   *   the owner decision 2026-12-09 — ج2/#14). */
   label: string;
   /** True for the active tab: Fill icon, text-primary label,
    *  aria-current="page", NO background. */
