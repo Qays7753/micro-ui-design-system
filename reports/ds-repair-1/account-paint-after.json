@@ -1,0 +1,97 @@
+{
+ "phase": "after",
+ "engines": {
+  "chromium": {
+   "ok": true,
+   "hit_ok": true,
+   "paint_ok": true,
+   "sample": {
+    "name": {
+     "rect": {
+      "x": 99,
+      "y": 370,
+      "w": 184,
+      "h": 20
+     },
+     "hitTag": "span",
+     "hitClass": "mds-project-switcher-name mds-type-label-strong",
+     "hitIsEl": true
+    },
+    "nameText": "ورشة الياسمين للخياطة",
+    "role": {
+     "rect": {
+      "x": 99,
+      "y": 394,
+      "w": 184,
+      "h": 16
+     },
+     "hitTag": "span",
+     "hitClass": "mds-project-switcher-role",
+     "hitIsEl": true
+    },
+    "roleText": "مالك",
+    "nameGlyphs": {
+     "pixels": 3680,
+     "dark": 281,
+     "bg": [
+      255,
+      255,
+      255
+     ],
+     "rect": {
+      "x": 99,
+      "y": 370,
+      "w": 184,
+      "h": 20
+     }
+    }
+   }
+  },
+  "webkit": {
+   "ok": true,
+   "hit_ok": true,
+   "paint_ok": true,
+   "sample": {
+    "name": {
+     "rect": {
+      "x": 99,
+      "y": 370,
+      "w": 184,
+      "h": 20
+     },
+     "hitTag": "span",
+     "hitClass": "mds-project-switcher-name mds-type-label-strong",
+     "hitIsEl": true
+    },
+    "nameText": "ورشة الياسمين للخياطة",
+    "role": {
+     "rect": {
+      "x": 99,
+      "y": 394,
+      "w": 184,
+      "h": 16
+     },
+     "hitTag": "span",
+     "hitClass": "mds-project-switcher-role",
+     "hitIsEl": true
+    },
+    "roleText": "مالك",
+    "nameGlyphs": {
+     "pixels": 3680,
+     "dark": 280,
+     "bg": [
+      255,
+      255,
+      255
+     ],
+     "rect": {
+      "x": 99,
+      "y": 370,
+      "w": 184,
+      "h": 20
+     }
+    }
+   }
+  }
+ }
+}
