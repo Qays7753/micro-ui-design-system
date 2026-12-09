@@ -32,6 +32,7 @@ import {
   RouteLineOf,
   ScheduleBlock,
   liveDriver,
+  weekdayDateDisplay,
 } from '../../delivery/parts';
 
 export function DriverBookingScreen() {
@@ -116,18 +117,22 @@ export function DriverBookingScreen() {
           }
         />
 
-        {/* D-06 البند 4: «لديك يوم الوصول N حجوزات». */}
+        {/* D-06 البند 4: «لديك يوم الوصول N حجوزات» — عيب جولة التصليح 7:
+            يوم الأسبوع والتاريخ الكامل DD/MM/YYYY لا ISO الخام. */}
         {b.state === 'awaitingDriver' ? (
           <p className="sim-delivery-empty__line">
             {(() => {
+              const day = b.deliveryDate.split('T')[0]!;
               const same = state.bookings.filter(
                 (x) =>
                   x.id !== b.id &&
                   x.driverId === b.driverId &&
                   ['confirmed', 'withDriver', 'failed'].includes(x.state) &&
-                  x.deliveryDate.split('T')[0] === b.deliveryDate.split('T')[0],
+                  x.deliveryDate.split('T')[0] === day,
               );
-              return same.length ? `لديك يوم ${b.deliveryDate.split('T')[0]} ${same.length} حجوزات.` : `لا حجوزات لديك يوم ${b.deliveryDate.split('T')[0]}.`;
+              return same.length
+                ? `لديك يوم ${weekdayDateDisplay(day)} ${same.length} حجوزات.`
+                : `لا حجوزات لديك يوم ${weekdayDateDisplay(day)}.`;
             })()}
           </p>
         ) : null}
