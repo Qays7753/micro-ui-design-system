@@ -26,7 +26,7 @@ import { bookingNumber, moneyD, resolveTimes } from '../../data/bookings';
 import { time12 } from '../../format';
 import { moneyText } from '../parts';
 import type { Booking } from '../../data/bookings';
-import { liveDriver, RouteLineOf } from '../../delivery/parts';
+import { liveDriver, RouteLineOf, weekdayDateDisplay } from '../../delivery/parts';
 
 /** أسباب 11.1 — اعتذار السائق. */
 const DECLINE_REASONS = [
@@ -205,7 +205,8 @@ export function DriverAcceptAllSheet({ day, project, onDismiss }: { day: string;
   return (
     <Sheet label={`وافق على طلبات ${projectName}`} variant="detail" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
-        <p className="sim-form-section__caption">{day} · {items.length} طلبات — وقت جلب واحد للكل.</p>
+        {/* عيب جولة التصليح 7: يوم الأسبوع والتاريخ الكامل لا ISO الخام. */}
+        <p className="sim-form-section__caption">{weekdayDateDisplay(day)} · {items.length} طلبات — وقت جلب واحد للكل.</p>
         <FilterChips
           leading={['10:00', '10:15', '10:30', '11:00', '11:30', '12:00'].map((m) => ({ value: m, label: m }))}
           value={[pickup]}
