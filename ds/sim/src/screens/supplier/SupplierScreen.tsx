@@ -89,7 +89,9 @@ export function SupplierScreen() {
                   <div key={l.id} className="sim-supplier-row">
                     <ObjectRow
                       label={l.title}
-                      caption={`${price} / ${l.minOrder}${l.since ? ` · ${l.since}` : ''}`}
+                      {/* عيب جولة التصليح 7ب: «منذ» تُسلف هنا لأن البيانات
+                          تحمل العمر مجردًا (صف المراجعة يسلفها بنفسه). */}
+                      caption={`${price} / ${l.minOrder}${l.since ? ` · منذ ${l.since}` : ''}`}
                       leading={<EntityMark value={l.title} />}
                       onPress={() => dispatch({ type: 'ui/openListing', id: l.id })}
                     />
