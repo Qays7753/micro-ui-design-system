@@ -1580,12 +1580,21 @@ button.sim-later--tap {
   min-width: 0;
 }
 
-/* الشبكة: عمودان على الهاتف (2.1.1) وواحد بخط 200% — الأعمدة تعتمد
-   rem فيسقط العمود الثاني تلقائيًا حين يتضخم الخط. */
+/* الشبكة: عمودان على الهاتف (2.1.1) وواحد بخط 200%.
+   الحد الأدنى للعمود من الرموز (--mds-size-tile-min-width = 158):
+   عند 360 بهامش شاشة 16×2 يبقى 328 للمحتوى، وعمودا 158 مع فجوة
+   12 (--mds-layout-tile-gap) يساويان 328 بالضبط فيدخل العمود الثاني —
+   10rem (160) القديمة كانت تتجاوز بـ 4px فيسقط العمود دومًا.
+   الرمز بالبكسل فلا يسقط بسماكة الخط، لذلك قاعدة 200% صريحة
+   على نمط .sim-tiles نفسه أعلاه (المكتبة تقرر سلوكها الحقيقي). */
 .sim-delivery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(var(--mds-size-tile-min-width), 1fr));
   gap: var(--mds-layout-tile-gap);
+}
+
+[data-sim-font="200"] .sim-delivery-grid {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* سطر النتيجة (البند 5) — caption بلون ثانوي. */
