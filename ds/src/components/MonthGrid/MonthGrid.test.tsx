@@ -395,3 +395,25 @@ describe('MonthGrid today prop (#36 — the repair round)', () => {
     }
   });
 });
+
+describe('MonthGrid day names at 200% (the repair round, item 7)', () => {
+  // The live defect (probe-month-names-200, both engines): the names
+  // row had a FIXED 24 height while the names grew to 36px at 200% —
+  // the glyphs painted 6px into the week rows below — and a wide name
+  // («خميس» 64px at 200%) reshuffled the row's own 1fr columns off
+  // their days. The browser proof rides probe-month-names-200.py; this
+  // locks the CSS contract itself.
+  it('the names row grows with the text: 24 is a minimum, never a cap', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    const row = css.slice(css.indexOf('.mds-month-days {'));
+    expect(row.slice(0, 160)).toContain('grid-template-columns: repeat(7, minmax(0, 1fr))');
+    expect(row.slice(0, 160)).toContain('min-height: var(--mds-space-24)');
+    expect(row.slice(0, 160)).not.toContain('\n  height:');
+  });
+
+  it('a name wider than its column wraps inside it — never a column reshuffle nor a painted neighbor', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    const name = css.slice(css.indexOf('.mds-month-day-name {'));
+    expect(name.slice(0, 800)).toContain('overflow-wrap: anywhere');
+  });
+});

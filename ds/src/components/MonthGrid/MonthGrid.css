@@ -37,11 +37,22 @@
 }
 
 /* The day-names row: height 24 (space), micro in text-secondary centered
-   per column. */
+   per column.
+
+   The repair round, item 7 (font 200%): the 24 is a MINIMUM, not a cap
+   (the batch text-scale rule — «الارتفاعات حد أدنى تكبر مع النص»): the
+   names grow to 36px at 200% and a FIXED 24 painted their glyphs 6px
+   into the week rows below (the owner's overlap). The columns are
+   minmax(0, 1fr) — equal, the cells' own geometry — so every name stays
+   over ITS days: an unguarded 1fr let a wide name («خميس» 64px at 200%)
+   reshuffle the row's columns to its own min-content and drift off its
+   column. A name wider than its column WRAPS inside it
+   (overflow-wrap: anywhere — the ObjectRow caption's own 200%
+   mechanism) instead of painting into its neighbor. */
 .mds-month-days {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  height: var(--mds-space-24);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  min-height: var(--mds-space-24);
 }
 
 .mds-month-day-name {
@@ -49,6 +60,16 @@
   align-items: center;
   justify-content: center;
   color: var(--mds-color-text-secondary);
+  /* 200% (the repair round, item 7): inherited by the anonymous text —
+     a name wider than its equal column wraps INSIDE it (see the row's
+     own note), never reshuffles the columns nor paints into a
+     neighbor. The block padding breathes with the ink: micro's line
+     height runs tighter than the font's own ascender (2px per line),
+     so the wrapped two-line name's glyphs would bleed past the row
+     otherwise — the same 24 at 100% (16 + 2 × 4), growth only at
+     200%. */
+  overflow-wrap: anywhere;
+  padding-block: var(--mds-space-4);
 }
 
 /* A week row: 7 equal columns — the cell width = the strip ÷ 7
