@@ -50,6 +50,7 @@ import {
   agendaDayLabel,
   BookingRowView,
   needsDecisionKind,
+  driversMatchesWord,
 } from '../../delivery/parts';
 import type { DeliveryFilters } from '../../delivery/types';
 
@@ -204,11 +205,13 @@ function DriversDirectory() {
             </Button>
           ) : null}
         </div>
-        {/* سطر النتيجة (البند 5). */}
+        {/* سطر النتيجة (البند 5) — عيب جولة التصليح 7: صيغة العدد
+            الموحدة للدليلين (سائق واحد/سائقان/N سائقين) لا «2 سائقين
+            يطابقان»، ودليل الزائر يستعمل الصيغة نفسها. */}
         <p className="sim-delivery-count">
           {noDriversAtAll
             ? 'لا سائقون'
-            : `${matched.length === 0 ? 'لا' : matched.length} ${matched.length === 1 ? 'سائقاً واحدًا يطابق' : matched.length === 2 ? 'سائقين يطابقان' : 'سائقين يطابقون'}${hasRouteOrDay && matched.length ? '، أولاً من لهم خط على هذا الطريق.' : '.'}`}
+            : `${driversMatchesWord(matched.length)}${hasRouteOrDay && matched.length ? '، أولاً من لهم خط على هذا الطريق.' : '.'}`}
         </p>
       </div>
 
