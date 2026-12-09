@@ -24,24 +24,24 @@ export const LISTINGS: readonly Listing[] = [
     category: 'مخبوزات',
     minOrder: '5 كراتين',
   },
-  { id: 'ع3', supplier: 'مخبز الأصيل للجملة', title: 'خبز صاج طازج — ربطة 10', price: 1500, availability: 'available', qty: null, status: 'underReview', since: 'منذ 5 ساعات', imageCount: 2, governorate: 'إربد', category: 'مخبوزات', minOrder: '10 ربطات' },
-  { id: 'ع4', supplier: 'مخبز الأصيل للجملة', title: 'كعك بالسمسم — كيس 1 كغ', price: 3000, editedPrice: 2750, availability: 'available', qty: null, status: 'approvedWithEdit', since: 'منذ ساعة', imageCount: 2, governorate: 'إربد', category: 'مخبوزات', minOrder: '5 أكياس' },
+  { id: 'ع3', supplier: 'مخبز الأصيل للجملة', title: 'خبز صاج طازج — ربطة 10', price: 1500, availability: 'available', qty: null, status: 'underReview', since: '5 ساعات', imageCount: 2, governorate: 'إربد', category: 'مخبوزات', minOrder: '10 ربطات' },
+  { id: 'ع4', supplier: 'مخبز الأصيل للجملة', title: 'كعك بالسمسم — كيس 1 كغ', price: 3000, editedPrice: 2750, availability: 'available', qty: null, status: 'approvedWithEdit', since: 'ساعة', imageCount: 2, governorate: 'إربد', category: 'مخبوزات', minOrder: '5 أكياس' },
   { id: 'ع5', supplier: 'مخبز الأصيل للجملة', title: 'معمول تمر فاخر — علبة 24', price: 6500, availability: 'available', qty: null, status: 'rejected', rejectReason: 'الصور غير واضحة', imageCount: 1, governorate: 'إربد', category: 'حلويات', minOrder: 'علبتان' },
   { id: 'ع6', supplier: 'مؤسسة الخطيب للأقمشة والأستك', title: 'قماش ساتان أبيض — لفّة 25 م', price: 95000, availability: 'temporarilyUnavailable', qty: null, status: 'approved', imageCount: 3, governorate: 'الزرقاء', category: 'أقمشة', minOrder: 'لفّة', reports: ['معلومات مضللة', 'معلومات مضللة', 'إعلان مزعج'] },
   { id: 'ع7', supplier: 'مؤسسة الخطيب للأقمشة والأستك', title: 'خيوط بوليستر — علبة 12 لون', price: 6500, availability: 'available', qty: 40, status: 'approved', imageCount: 2, governorate: 'الزرقاء', category: 'خيوط', minOrder: 'علبة' },
-  { id: 'ع8', supplier: 'مطبخ أم خالد', title: 'مقلوبة مجمدة — صينية 4 أشخاص', price: 9000, availability: 'onDemand', qty: null, status: 'underReview', since: 'منذ 3 ساعات', imageCount: 2, governorate: 'الزرقاء', category: 'أطعمة', minOrder: 'صينيتان', firstListing: true },
+  { id: 'ع8', supplier: 'مطبخ أم خالد', title: 'مقلوبة مجمدة — صينية 4 أشخاص', price: 9000, availability: 'onDemand', qty: null, status: 'underReview', since: '3 ساعات', imageCount: 2, governorate: 'الزرقاء', category: 'أطعمة', minOrder: 'صينيتان', firstListing: true },
 ];
 
 /** §5.2.8 طابور المراجعة (الأقدم أولاً). */
 export const REVIEW_QUEUE: readonly ReviewItem[] = [
-  { kind: 'listing', ref: 'ع3', since: 'منذ 5 ساعات' },
-  { kind: 'listing', ref: 'ع8', since: 'منذ 3 ساعات' },
-  { kind: 'listingEdit', ref: 'ع4', since: 'منذ ساعة' },
+  { kind: 'listing', ref: 'ع3', since: '5 ساعات' },
+  { kind: 'listing', ref: 'ع8', since: '3 ساعات' },
+  { kind: 'listingEdit', ref: 'ع4', since: 'ساعة' },
 ];
 
 export const REPORTS_QUEUE: readonly ReviewItem[] = [{ kind: 'listing', ref: 'ع6', since: '3 بلاغات' }];
 
-export const DRIVERS_QUEUE: readonly ReviewItem[] = [{ kind: 'driver', ref: 'yazan', since: 'منذ يومين' }];
+export const DRIVERS_QUEUE: readonly ReviewItem[] = [{ kind: 'driver', ref: 'yazan', since: 'يومين' }];
 
 /** §5.2.9 الإشعارات. */
 export const NOTIFICATIONS: readonly SimNotification[] = [
