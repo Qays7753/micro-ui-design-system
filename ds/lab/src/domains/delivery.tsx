@@ -664,8 +664,8 @@ function DeliveryCompose() {
               everywhere else). */}
           <Section label={t('title.needsYou')} caption={2}>
             <ObjectRow
-              label="عمر الزعبي يطلب 5 د"
-              caption="بدل 4 د · الحجز 20931"
+              label={<>عمر الزعبي يطلب <Money value="5" /></>}
+              caption={<>بدل <Money value="4" /> · الحجز 20931</>}
               leading={<StatusBadge tone="waiting" label={ar['delivery.priceChange'].text} />}
               trailing={<Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => fire('وافق')}>{ar['delivery.approve'].text}</Button>}
               onPress={() => fire('O-10')}
