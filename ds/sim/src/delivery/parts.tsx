@@ -76,6 +76,12 @@ export function agendaDayLabel(isoDate: string): string {
   return `${prefix}${weekdayFull(isoDate)} ${short}`;
 }
 
+/** «السبت 28/11/2026» — يوم الأسبوع والتاريخ الكامل معًا (عيب جولة
+ *  التصليح 7: لا ISO خام ولا سطر يقص التاريخ في خطاب المستخدم). */
+export function weekdayDateDisplay(isoDate: string): string {
+  return `${weekdayFull(isoDate)} ${dateDisplay(isoDate.split('T')[0]!)}`;
+}
+
 function nextDayIso(isoDate: string): string {
   const d = new Date(`${isoDate}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + 1);
@@ -253,21 +259,36 @@ export function finishedBookings(bookings: readonly Booking[]): Booking[] {
     });
 }
 
-/** الوقت الأهم للحالة (سطر صف الحجز الثالث — 2.2.12). */
+/** الوقت الأهم للحالة (سطر صف الحجز الثالث — 2.2.12). عيب جولة التصليح 7:
+ *  التاريخ الكامل DD/MM/YYYY يبدأ السطر فينجو من قصّ السطر الواحد حتى
+ *  أضيق الصفوف، والفترة الجاهزة تعرض نافذتها «من … إلى …» لا اسمها
+ *  وحده (كانت «الوصول 26/11/2026 فترة العصر» بالتاريخ في الوسط بلا
+ *  أوقات). */
 function whenLineOf(b: Booking): string {
   const t = resolveTimes(b);
-  if (b.kind === 'fullDay') return `اليوم ${clockOf(t.arrivalStart)} – ${clockOf(t.arrivalEnd)}`;
-  if (b.state === 'awaitingDriver' || b.state === 'awaitingPriceApproval' || !t.pickup) {
-    return `الجلب يحدده السائق · الوصول ${whenWordOf(b)}`;
+  if (b.kind === 'fullDay') {
+    return `${dayDisplay(t.arrivalStart)} يوم كامل ${clockOf(t.arrivalStart)} – ${clockOf(t.arrivalEnd)}`;
   }
-  return `الجلب ${dayWord(t.pickup)} · الوصول ${whenWordOf(b)}`;
+  const pickupWord =
+    !t.pickup
+      ? null
+      : t.pickup.split('T')[0] === t.arrivalStart.split('T')[0]
+        ? clockOf(t.pickup)
+        : dayWord(t.pickup);
+  if (b.state === 'awaitingDriver' || b.state === 'awaitingPriceApproval' || !t.pickup) {
+    return `${whenWordOf(b)} · الجلب يحدده السائق`;
+  }
+  return `${whenWordOf(b)} · الجلب ${pickupWord}`;
 }
 
 function whenWordOf(b: Booking): string {
   const t = resolveTimes(b);
   if (b.arrival.kind === 'anyTime') return `${dayDisplay(t.arrivalStart)} أي وقت حتى 8:00 م`;
   if (b.arrival.kind === 'specific') return `${dayDisplay(t.arrivalStart)} ${clockOf(t.arrivalStart)} – ${clockOf(t.arrivalEnd)}`;
-  return `${dayDisplay(t.arrivalStart)} فترة ${ARRIVAL_SLOTS[b.arrival.slot]!.name}`;
+  // عيب جولة التصليح 7: نافذة الفترة الجاهزة تُعرض «من … إلى …» بـ ص/م
+  // (مواصفة 3.1: الصباح 9–12، الظهر 12–15، العصر 15–18، المساء 18–20).
+  const slot = ARRIVAL_SLOTS[b.arrival.slot]!;
+  return `${dayDisplay(t.arrivalStart)} فترة ${slot.name} من ${time12(slot.start)} إلى ${time12(slot.end)}`;
 }
 
 /** صف الحجز (BookingRow — د4: OrderRow بالخيارين route وattention). */
@@ -560,6 +581,28 @@ export function NextActionView({
 /** «السائق 1042» — الرقم الثابت في كل مكان (0.4.1). */
 export function driverNumberOf(d: BookingDriver): string {
   return driverNumber(d.id);
+}
+
+/** صيغة عدد السائقين الموحدة للدليلين (عيب جولة التصليح 7): المفرد
+ *  والمثنى والجمع بالعربية السليمة — «سائق واحد» و«سائقان» بلا رقم
+ *  (الرقم مع المثنى حشو)، و«N سائقين» للثلاثة حتى العشرة، و«N سائقاً»
+ *  فوقها. كان دليل المالك يقول «2 سائقين يطابقان» ودليل الزائر
+ *  «2 سائقاً» للمجموعة نفسها. */
+export function driversCountWord(n: number): string {
+  if (n === 0) return 'لا سائقين';
+  if (n === 1) return 'سائق واحد';
+  if (n === 2) return 'سائقان';
+  if (n <= 10) return `${n} سائقين`;
+  return `${n} سائقاً`;
+}
+
+/** سطر النتيجة في دليل المالك — العدد الموحد + الفعل (البند 5). */
+export function driversMatchesWord(n: number): string {
+  if (n === 0) return 'لا';
+  if (n === 1) return 'سائق واحد يطابق';
+  if (n === 2) return 'سائقان يطابقان';
+  if (n <= 10) return `${n} سائقين يطابقون`;
+  return `${n} سائقاً يطابق`;
 }
 
 /** الصافي لدى السائق لحجز فيه مبلغ (O-15/D-11 — قرار 13). */
