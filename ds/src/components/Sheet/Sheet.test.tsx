@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { render, fireEvent, waitFor, cleanup, act } from '@testing-library/react';
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -507,5 +508,83 @@ describe('Sheet size="full" (MANAGE §3.5, ن-خ20 — PLAN-MANAGE MA3.5)', () =
     Object.defineProperty(body, 'scrollTop', { value: 0, configurable: true });
     fireEvent.scroll(body);
     expect(bar.classList.contains('mds-sheet-contextbar--scrolled')).toBe(false);
+  });
+});
+
+describe('Sheet inner-close ghost guard (DIAGNOSIS #34 — the repair round)', () => {
+  /** The host-app shape from the diagnosis: a ROW inside the sheet whose
+   *  press closes the sheet instantly (the app unmounts it in the press
+   *  handler — its right as the controlled owner), leaving the browser's
+   *  synthesized trailing click to fall on the page behind the vanished
+   *  sheet (measured on WebKit: the retargeted click opened the
+   *  QuickActions tile's sheet behind the finger). */
+  function RowCloseHost() {
+    const [open, setOpen] = useState(true);
+    return open ? (
+      <Sheet label={TITLE} onDismiss={() => setOpen(false)}>
+        <button
+          type="button"
+          data-testid="the-row"
+          onPointerDown={() => undefined}
+          onPointerUp={() => setOpen(false)}
+        >
+          صف داخل الورقة
+        </button>
+      </Sheet>
+    ) : (
+      <div data-testid="the-page">the page behind</div>
+    );
+  }
+
+  it('the trailing click of an INSIDE press that closed the sheet is swallowed — it never reaches the page behind', () => {
+    const clicksReachingPage = vi.fn();
+    document.addEventListener('click', clicksReachingPage);
+    const { container } = render(<RowCloseHost />);
+    const row = container.querySelector('[data-testid="the-row"]') as HTMLElement;
+    // the press pair INSIDE the panel: pointerdown then pointerup — the
+    // up fires the app's close, the sheet unmounts, the synthesized
+    // trailing click follows with no pointer pair of its own
+    fireEvent.pointerDown(row, { pointerId: 9 });
+    fireEvent.pointerUp(row, { pointerId: 9 });
+    expect(container.querySelector('[data-testid="the-page"]')).not.toBeNull();
+    // the retargeted ghost: dispatched at the page that now stands where
+    // the sheet was — the guard eats it before any handler can see it
+    fireEvent.click(document.body);
+    expect(clicksReachingPage).not.toHaveBeenCalled();
+    document.removeEventListener('click', clicksReachingPage);
+  });
+
+  it('a REAL next tap — its own pointerdown first — is never eaten', () => {
+    const clicksReachingPage = vi.fn();
+    document.addEventListener('click', clicksReachingPage);
+    const { container } = render(<RowCloseHost />);
+    const row = container.querySelector('[data-testid="the-row"]') as HTMLElement;
+    fireEvent.pointerDown(row, { pointerId: 11 });
+    fireEvent.pointerUp(row, { pointerId: 11 });
+    expect(container.querySelector('[data-testid="the-page"]')).not.toBeNull();
+    // the real next gesture begins with its own pointerdown — the guard
+    // disarms, and this click lands
+    fireEvent.pointerDown(document.body, { pointerId: 12 });
+    fireEvent.click(document.body);
+    expect(clicksReachingPage).toHaveBeenCalledTimes(1);
+    document.removeEventListener('click', clicksReachingPage);
+  });
+
+  it('a press inside the panel that does NOT close the sheet keeps its click — the guard only eats the retargeted ghost', () => {
+    const clicksInsideSheet = vi.fn();
+    const { container } = render(
+      <Sheet label={TITLE} onDismiss={() => {}}>
+        <button type="button" data-testid="the-row" onClick={clicksInsideSheet}>
+          صف لا يغلق
+        </button>
+      </Sheet>,
+    );
+    const row = container.querySelector('[data-testid="the-row"]') as HTMLElement;
+    fireEvent.pointerDown(row, { pointerId: 13 });
+    fireEvent.pointerUp(row, { pointerId: 13 });
+    // the sheet stayed mounted — the click lands INSIDE it and reaches
+    // its own handler untouched
+    fireEvent.click(row);
+    expect(clicksInsideSheet).toHaveBeenCalledTimes(1);
   });
 });

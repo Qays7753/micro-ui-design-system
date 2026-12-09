@@ -88,6 +88,63 @@ import { sidePanelsOnScreen } from '../../lib/side-panel-live';
 import type { SheetHandle, SheetProps } from './Sheet.types';
 import './Sheet.css';
 
+/** The internal-close ghost guard (DIAGNOSIS-PHONE #34, the repair
+ *  round): a press INSIDE the panel — a row's usePress firing at
+ *  pointerup — can close the sheet instantly (the app unmounts it in the
+ *  press handler; its right as the controlled owner), leaving the
+ *  browser's synthesized trailing click with no sheet to land on: WebKit
+ *  retargets that click onto the first element at the same point in the
+ *  NEW DOM — the page behind (in the sim: a QuickActions tile under the
+ *  project sheet, opening «سجّل حركة» behind the finger's back). The
+ *  guard pairs the row-close press exactly as the scrim pair is paired
+ *  (#1): any press that STARTED inside the panel arms a one-shot
+ *  capture-phase swallow for a click that lands OUTSIDE every live
+ *  sheet. The ghost click never has a pointer pair of its own, and any
+ *  real next tap begins with its own pointerdown — which disarms the
+ *  guard — so nothing a finger means to press is ever eaten; the window
+ *  only bounds the stale state for input that switches mid-gesture
+ *  (touch tap then keyboard Enter: a keyboard click carries no pointer
+ *  pair at all). */
+const innerCloseGhost = { until: 0 };
+
+/** The swallow window: the synthesized trailing click follows its
+ *  pointerup within a frame or two; a real subsequent tap on touch takes
+ *  an order of magnitude longer (and disarms the guard with its own
+ *  pointerdown first). A platform value like LONG_PRESS_MS, not a token:
+ *  the brief fixes the behavior (never let an inside press's ghost reach
+ *  the page behind), never this number. */
+const INNER_CLOSE_GHOST_MS = 250;
+
+if (typeof document !== 'undefined') {
+  // A new real gesture disarms the guard: its click owns a fresh pointer
+  // pair of its own.
+  document.addEventListener(
+    'pointerdown',
+    () => {
+      innerCloseGhost.until = 0;
+    },
+    true,
+  );
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (performance.now() > innerCloseGhost.until) return;
+      innerCloseGhost.until = 0;
+      // A click that landed INSIDE a live sheet is not the retargeted
+      // ghost (the sheet stayed mounted — the press did not close it):
+      // let it reach the sheet's own handlers untouched.
+      const target = e.target as Element | null;
+      if (target?.closest?.('.mds-sheet')) return;
+      // The retargeted ghost: it must reach nothing behind the vanishing
+      // sheet — neither a React handler nor a native one, and no default
+      // action either.
+      e.stopImmediatePropagation();
+      e.preventDefault();
+    },
+    true,
+  );
+}
+
 export function Sheet({
   label,
   variant = 'detail',
@@ -114,6 +171,19 @@ export function Sheet({
   const lastY = useRef(0);
   const lastT = useRef(0);
   const openerRef = useRef<HTMLElement | null>(null);
+
+  // #34: the inner-close ghost pair rides the root's CAPTURE phase — the
+  // capture pointerup runs BEFORE the row's own usePress handler (the one
+  // whose onPress unmounts the sheet), so the guard is armed before the
+  // DOM changes under the trailing click. The host's own capture handlers
+  // (rest-forwarded) keep running: the guard never eats them.
+  const innerPressId = useRef<number | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const {
+    onPointerDownCapture: hostDownCapture,
+    onPointerUpCapture: hostUpCapture,
+    ...restForwarded
+  } = rest;
 
   // The latest onDismiss, so the transitionend callback (registered once
   // per close) always fires the current prop — written in an effect,
@@ -461,7 +531,25 @@ export function Sheet({
       aria-modal="true"
       aria-label={label}
       data-ds-check="sheet"
-      {...rest}
+      onPointerDownCapture={(e) => {
+        // #34: a press that starts INSIDE this sheet's panel — the row
+        // whose usePress may close the sheet at its pointerup.
+        innerPressId.current = panelRef.current?.contains(e.target as Node)
+          ? e.pointerId
+          : null;
+        hostDownCapture?.(e);
+      }}
+      onPointerUpCapture={(e) => {
+        // #34: the pair completes — arm the one-shot swallow for the
+        // retargeted trailing click (runs BEFORE the row's own handler
+        // that unmounts the sheet; see the module-level guard above).
+        if (innerPressId.current === e.pointerId) {
+          innerCloseGhost.until = performance.now() + INNER_CLOSE_GHOST_MS;
+        }
+        innerPressId.current = null;
+        hostUpCapture?.(e);
+      }}
+      {...restForwarded}
     >
       <div
         className="mds-sheet-scrim"
@@ -496,6 +584,7 @@ export function Sheet({
         }}
       />
       <div
+        ref={panelRef}
         className="mds-sheet-panel"
         style={dragY ? { transform: `translateY(${dragY}px)` } : undefined}
       >

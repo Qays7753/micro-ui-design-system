@@ -1,0 +1,17 @@
+{
+ "phase": "before",
+ "engines": {
+  "chromium": {
+   "ok": false,
+   "ghostClicks": 1,
+   "realClicks": 1,
+   "sheetGone": true
+  },
+  "webkit": {
+   "ok": false,
+   "ghostClicks": 1,
+   "realClicks": 1,
+   "sheetGone": true
+  }
+ }
+}
