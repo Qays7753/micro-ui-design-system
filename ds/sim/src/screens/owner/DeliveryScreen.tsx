@@ -38,6 +38,7 @@ import { ContextBarShell } from '../parts';
 import { NavDeliveryIcon } from '@micro/ds';
 import { SCREEN_NAMES } from '../../texts';
 import { bookingNumber, directoryDrivers, driverNumber, resolveTimes } from '../../data/bookings';
+import { time12 } from '../../format';
 import type { BookingDriver } from '../../data/bookings';
 import {
   driverPhoto,
@@ -455,7 +456,10 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
               rows: d.rows.map((b) => ({
                 label: liveDriver(state.bookingDrivers, b.driverId)?.name ?? driverNumber(b.driverId),
                 caption: bookingNumber(b.id),
-                time: b.pickup ? resolveTimes(b).pickup!.split('T')[1]! : resolveTimes(b).arrivalStart.split('T')[1]!,
+                // عيب جولة التصليح 7ج: وقت الأجندة 12 ساعة بـ ص/م — لا 07:30 خام.
+                time: time12(
+                  (b.pickup ? resolveTimes(b).pickup! : resolveTimes(b).arrivalStart).split('T')[1]!,
+                )!,
                 onPress: () => {
                   dispatch({ type: 'delivery/openBooking', id: b.id });
                   dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
