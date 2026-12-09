@@ -350,6 +350,7 @@ export function OrdersScreen() {
             onChange={(v) => setMonthStartIso(dmyToIso(v.start))}
           />
           <MonthGrid
+            className="sim-month-strip"
             month={isoToDmy(monthStartIso).slice(3)}
             mode="single"
             cellShape="square"
