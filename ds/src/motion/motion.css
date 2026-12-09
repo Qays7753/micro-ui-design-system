@@ -1,0 +1,105 @@
+/*
+ * ds/src/motion/motion.css — the motion addendum's library home (سجل
+ * النقل: every motion piece lands here with its tokens). This round
+ * carries the ح41 invite section (ملحق 1.1 §3) that transfers WITH the
+ * AskButton tile form; the component plants the --ds-motion-invite-*
+ * vars from ds/src/motion/tokens.ts, so no raw value ever rides a rule.
+ *
+ * The easing vars fall back to the CSS defaults — the app's own
+ * MotionProvider (ت1) overrides them when it arrives; without it the
+ * plain eases render the same timings.
+ */
+
+/* ح41 — the invite: the rotation rides the svg element itself (a JS
+   transform from the component — −360 in move); the OFFSET rides the
+   four units' own paths (each path sits inside its rotated module
+   group, so its local −Y is always outward — §6.1-4):
+   0% 0 ← 35% spread (micro) ← 65% held ← 100% 0 (move). */
+.mds-ask-button[data-ds-invite='playing'] #module-top path,
+.mds-ask-button[data-ds-invite='playing'] #module-bottom path,
+.mds-ask-button[data-ds-invite='playing'] #module-left path {
+  animation: ds-invite-module var(--ds-motion-invite-ms) both;
+}
+
+/* The signal module (terracotta — module-right) closes LAST: +80. */
+.mds-ask-button[data-ds-invite='playing'] #module-right path {
+  animation: ds-invite-module
+    calc(var(--ds-motion-invite-ms) + var(--ds-motion-invite-signal-extra)) both;
+}
+
+@keyframes ds-invite-module {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: var(--ds-motion-ease-micro, ease);
+  }
+
+  35% {
+    transform: translateY(calc(var(--ds-motion-invite-offset) * -1));
+    animation-timing-function: linear;
+  }
+
+  65% {
+    transform: translateY(calc(var(--ds-motion-invite-offset) * -1));
+    animation-timing-function: var(--ds-motion-ease-move, ease);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* ح41 reduced motion — no rotation, no offset; the tile's background
+   tints once: surface → brand-selected-bg → surface (0/30/70/100%). */
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-button[data-ds-invite='playing'] path {
+    animation: none;
+  }
+
+  .mds-ask-button[data-ds-invite='playing'] .mds-ask-face {
+    animation: ds-invite-reduced var(--ds-motion-invite-ms) ease-in-out both;
+  }
+}
+
+@keyframes ds-invite-reduced {
+  0% {
+    background-color: var(--mds-color-surface);
+  }
+
+  30% {
+    background-color: var(--mds-color-brand-selected-bg);
+  }
+
+  70% {
+    background-color: var(--mds-color-brand-selected-bg);
+  }
+
+  100% {
+    background-color: var(--mds-color-surface);
+  }
+}
+
+/* §2-3 — the label's fold (exit.sm): after the FIRST Ask open the app
+   drops showLabel; the label fades out alone (opacity only) and the
+   tile takes its new width as the panel closes — no clip (ح39). */
+.mds-ask-button[data-ds-ask-label-fold='true'] .mds-ask-label {
+  animation: ds-ask-label-fold var(--ds-motion-exit-sm) var(--ds-motion-ease-exit, ease) both;
+}
+
+@keyframes ds-ask-label-fold {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* 23.14: reduced motion turns every movement into a fade — the fold is
+   already one; the invite's reduced tint above is its own form. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-button[data-ds-ask-label-fold='true'] .mds-ask-label {
+    animation: none;
+    opacity: 0;
+  }
+}

@@ -309,7 +309,11 @@
     "mapQuery",
     "mapLocation",
     "progress",
-    "fullDayLabel"
+    "fullDayLabel",
+    "showLabel",
+    "invite",
+    "onInviteEnd",
+    "inviteAllowed"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -592,6 +596,10 @@
     "mapQuery": "RouteStop's textual maps query (spec 3.1 §2.1.2, PLAN-DELIVERY أ8)",
     "mapLocation": "RouteStop's precise lat,lng — owner decision د1 (PLAN-DELIVERY أ8)",
     "progress": "RouteLine's progress paint (spec 3.1 §2.1.2, PLAN-DELIVERY أ8)",
-    "fullDayLabel": "RouteLine's fullDay caption (spec 3.1 §2.1.2, PLAN-DELIVERY أ8)"
+    "fullDayLabel": "RouteLine's fullDay caption (spec 3.1 §2.1.2, PLAN-DELIVERY أ8)",
+    "showLabel": "AskButton's «اسأل» capsule label (MAIN-SCREENS-1.1 §1.2 + ملحق الحركة 1.1 §2-2 — the app passes false after the first Ask open)",
+    "invite": "AskButton's ح41 invite arm (ملحق الحركة 1.1 §3 — the button waits for the page's quiet, then plays once)",
+    "onInviteEnd": "AskButton's ح41 invite end (played true / cancelled false, ملحق الحركة 1.1 §3)",
+    "inviteAllowed": "AskButton's app-side momentary conditions re-checked at the ح41 play moment (ملحق الحركة 1.1 §3)"
   }
 }

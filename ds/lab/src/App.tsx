@@ -321,6 +321,11 @@ export function App() {
   const marketListings = ['طحين أبيض 50 كغ', 'خبز عربي 10 أرغفة', 'سميد ناعم 25 كغ'];
   const [askOpen, setAskOpen] = useState(false);
   const [askText, setAskText] = useState('');
+  /* The repair round, item 8: the labeled capsule's own memory (§2-2 —
+     showLabel until the first Ask open) and the invite's arm (§3) — both
+     are the APP's state, exactly as the host owns them in production. */
+  const [askLabelShown, setAskLabelShown] = useState(true);
+  const [askInviteArmed, setAskInviteArmed] = useState(false);
   const [sourceOpen, setSourceOpen] = useState(false);
   const [objectOpen, setObjectOpen] = useState(false);
   const [allOpen, setAllOpen] = useState(false);
@@ -2923,7 +2928,7 @@ export function App() {
           </div>
         </section>
 
-        {/* ---- AskButton (BRIEF 9.1 + 4.2(1) + 23.24(2)): the Ask Micro trigger ---- */}
+        {/* ---- AskButton (MAIN-SCREENS-1.1 §1.2 + ملحق الحركة 1.1 §2/§3): the Ask Micro bar tile ---- */}
         <section className="lab-section" id="ask-button">
           <h2 className="lab-title">{t('lab.h.askButton')}<span className="lab-tech">{t('title.askButton')}</span></h2>
           <div className="lab-row">
@@ -2933,6 +2938,45 @@ export function App() {
           <div className="lab-row">
             <span className="lab-label">{t('state.unread')}</span>
             <AskButton selected onPress={() => setAskOpen(true)} />
+          </div>
+          {/* the repair round, item 8: the labeled capsule (§2-2) — the
+              app stops showLabel after the first Ask open; the fold rides
+              the transition itself (§2-3). */}
+          <div className="lab-row">
+            <span className="lab-label">{t('ask.stateLabeled')}</span>
+            <AskButton
+              showLabel={askLabelShown}
+              onPress={() => {
+                setAskOpen(true);
+                setAskLabelShown(false);
+              }}
+            />
+            <Button
+              variant="text"
+              size="sm"
+              onClick={() => setAskLabelShown((v) => !v)}
+              data-ds-exempt=""
+            >
+              {askLabelShown ? t('ask.foldAfterOpen') : t('ask.showLabelAgain')}
+            </Button>
+          </div>
+          {/* the invite (§3): armed — the button waits for the page's
+              quiet then plays once; the flip re-arms a fresh round. */}
+          <div className="lab-row">
+            <span className="lab-label">{t('ask.stateInvite')}</span>
+            <AskButton
+              invite={askInviteArmed}
+              onInviteEnd={() => setAskInviteArmed(false)}
+              onPress={() => setAskOpen(true)}
+            />
+            <Button
+              variant="text"
+              size="sm"
+              onClick={() => setAskInviteArmed((v) => !v)}
+              data-ds-exempt=""
+            >
+              {askInviteArmed ? t('ask.disarmInvite') : t('ask.armInvite')}
+            </Button>
           </div>
         </section>
 

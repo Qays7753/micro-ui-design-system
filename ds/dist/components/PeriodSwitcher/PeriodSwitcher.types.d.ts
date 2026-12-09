@@ -9,7 +9,7 @@
  * anatomy the DatePicker composition rides: the label is NOT a button and
  * no size sheet exists (ADDENDUM §3.4-2 «بوضع الشهر فقط»).
  */
-import type { HTMLAttributes, Ref } from 'react';
+import type { HTMLAttributes, ReactNode, Ref } from 'react';
 /** The period sizes (§1.27-2): the three segments plus the custom range. */
 export type PeriodSize = 'day' | 'week' | 'month' | 'custom';
 export interface PeriodValue {
@@ -38,6 +38,18 @@ export interface PeriodSwitcherProps extends Omit<HTMLAttributes<HTMLDivElement>
     /** Reports the stepped / resized / jumped-to period (unified onChange,
      * 23.18) — always grid-snapped. */
     onChange?: (value: PeriodValue) => void;
+    /** #36 (the repair round): today's date key (ISO, YYYY-MM-DD —
+     *  WeekStrip's own contract). The format's own-day highlight and the
+     *  «هذا الشهر» jump's target period apply to it. Omitted: the DEVICE
+     *  CLOCK, exactly as before (no existing host changes). The host with
+     *  a pinned calendar keeps «this month» in its month. */
+    today?: string;
+    /** ج6 (MAIN-SCREENS-1.1 §4.1/§7.1): ONE tile at the row's END — the
+     *  orders strip's view toggle (the IconButton variant="secondary" the
+     *  app composes: ListBullets «اعرض كقائمة» in the calendar,
+     *  CalendarBlank «اعرض كتقويم» in the list). An absent trailing keeps
+     *  the row exactly as it is. */
+    trailing?: ReactNode;
     /** React 19 ref-as-prop on the row root. */
     ref?: Ref<HTMLDivElement>;
     /** Standard pass-throughs. */

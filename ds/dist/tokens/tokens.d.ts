@@ -296,6 +296,8 @@ export declare const tokens: {
         readonly "button-min-width": 96;
         readonly "icon-button": 48;
         readonly "overlay-button": 32;
+        readonly "quick-action": 80;
+        readonly "quick-action-min": "4.5em";
         readonly field: 56;
         readonly "amount-field": 72;
         readonly search: 52;
@@ -306,6 +308,7 @@ export declare const tokens: {
         readonly segmented: 48;
         readonly "segment-min-width": 72;
         readonly "context-bar": 56;
+        readonly "bar-button": 40;
         readonly "tab-bar": 64;
         readonly "row-with-mark": 72;
         readonly "row-plain": 56;
@@ -388,6 +391,7 @@ export declare const tokens: {
         readonly progress: 8;
         readonly "timeline-block-min": 32;
         readonly "day-mark": 36;
+        readonly "day-square": 44;
         readonly "dot-event": 6;
         readonly "textarea-max-lines": 6;
         readonly "ask-input-max-lines": 4;

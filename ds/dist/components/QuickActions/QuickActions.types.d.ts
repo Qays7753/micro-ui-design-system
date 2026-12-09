@@ -18,14 +18,35 @@ export interface QuickActionItem {
     /** The bound icon element (§8.2). */
     icon?: ReactNode;
     disabled?: boolean;
+    /**
+     * MAIN-SCREENS 3.3: the ONE primary tile of the grid — a petroleum
+     * draft border + petroleum ink (the icon and label ride brand-anchor;
+     * the icon is the app's Fill weight). ONE item maximum, and it is
+     * always rendered first regardless of array order. No fill block
+     * (3.1: no brand-selected-bg on canvas).
+     */
+    featured?: boolean;
 }
-export type QuickActionsLayout = 'row' | 'list';
+export type QuickActionsLayout = 'row' | 'list' | 'grid' | 'pair';
 export interface QuickActionsProps {
     items: QuickActionItem[];
-    /** `row` under the page header; `list` inside the new-operation sheet. */
+    /** `row` under the page header; `list` inside the new-operation sheet;
+     *  `grid`/`pair` on the main screens (MAIN-SCREENS 3.3/3.4). */
     layout?: QuickActionsLayout;
     /** The group name for the screen reader (§2.1 item 3). */
     label?: string;
+    /**
+     * MAIN-SCREENS 3.3: how many tiles the grid shows before the
+     * «المزيد» tile. More than 4 items shows the first 3 + «المزيد»
+     * (opening the «كل العمليات» sheet); 4 or fewer shows them all.
+     * No second row, no horizontal scroll.
+     */
+    maxVisible?: number;
+    /**
+     * MAIN-SCREENS 3.3: the «المزيد» tile's label (defaults to the
+     * qa.more i18n string). The sheet title rides qa.all_operations.
+     */
+    moreLabel?: string;
     onPress?: (value: string) => void;
     className?: string;
     id?: string;

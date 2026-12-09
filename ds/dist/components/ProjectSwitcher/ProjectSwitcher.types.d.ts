@@ -1,7 +1,8 @@
 /**
  * ProjectSwitcher.types.ts — props of the project switcher (BRIEF 9.1,
  * 23.20 width table, 23.23 expand/selected rows + ACCOUNT-PANEL-1.0 §ج:
- * the subject and target options, unit أ16).
+ * the subject and target options, unit أ16 + MAIN-SCREENS-1.1 §1.2/§1.5:
+ * the bar appearance and the other-interface dot, unit ج3).
  *
  * A button: EntityMark 32 + project name `body-strong` + role `micro`
  * in `text-secondary` + the expand caret (CaretDown Bold 16) — the
@@ -13,6 +14,14 @@
  * bar − 3×48 − 16). Pressing opens the projects sheet or the account
  * panel (the host owns both; this is the trigger). Free design-value
  * props banned (23.18).
+ *
+ * MAIN-SCREENS-1.1 §1.2 (unit ج3): `appearance="bar"` — the account box
+ * of the main screens' bar: the bar's tile family (§1.1 — a size.bar-button
+ * 40 tile of surface + hairline inside the 48 touch), EntityMark 32 +
+ * `label-strong` name + `micro` role + NO caret (§1.2: «بلا سهم»), the
+ * other-interface dot (unread), and the panel-entry aria contract
+ * (§1.5). At font 200% the role line yields by MEASURED fit — the box
+ * never grows past its 40 tile (§1.5: «المربع يبقى 40 مرئياً»).
  */
 import type { Ref } from 'react';
 export interface ProjectSwitcherProps {
@@ -45,6 +54,18 @@ export interface ProjectSwitcherProps {
      *  «مفتوح» row: no visible change — the overlay covers the entry).
      *  Omitted → the attribute stays absent. */
     expanded?: boolean;
+    /** MAIN-SCREENS-1.1 §1.2 (ج3): `default` (بقاؤه كما هو) — the trigger as
+     *  described above (the sub-screens' sheet anatomy, 23.20); `bar` — the
+     *  account box of the main screens' bar: the tile family's flexible
+     *  tile (40 visible inside the 48 touch), NO caret, the
+     *  aria-haspopup="dialog" panel-entry contract (§1.5), and the name
+     *  line at `label-strong` (§1.2's own column). */
+    appearance?: 'default' | 'bar';
+    /** MAIN-SCREENS-1.1 §1.2 (ج3): the other-interface dot — true when
+     *  something waits in another project or role: the size.dot-unread dot
+     *  (role.dot-unread, surface ring) on the mark's top-END corner, and
+     *  the screen-reader name gains «فيه جديد في واجهة أخرى» (§1.5). */
+    unread?: boolean;
     /** Fires when the switcher is pressed (opens the projects sheet or the
      *  account panel — the host owns both). */
     onPress: () => void;
