@@ -868,10 +868,13 @@ def evaluate(d: dict, mode_name: str, mode: dict, role: str, screen: str, state:
     if state == "hidden":
         digit_texts = [t for t in d["texts"] if re.search(r"[0-9]", t["text"]) and "••••" not in t["text"]
                        and not re.match(r"^[\d\s:/\u2013-]+$", t["text"])]
-        # O-01 (المجموعة 4): تقييم السائق على بطاقته رقم عشري ليس مبلغًا —
-        # البطاقة لا تحمل أي سعر أصلًا فلا حاجة لإخفاء تقييمه.
+        # O-01 (المجموعة 4): تقييم السائق نفسه — قيمة التقييم على عنصره
+        # (.mds-driver-card-rating) رقم عشري ليس مبلغًا والبطاقة لا تحمل
+        # أي سعر أصلًا. جولة التصليح 13: الاستثناء ضاق إلى عنصر التقييم
+        # وحده (كان لكل نص داخل البطاقة — comp يبدأ بـdriver-card — فيخفي
+        # أي مبلغ يُركَّب داخلها يومًا)؛ --prove يثبت الاتجاهين.
         financial = [t for t in digit_texts if re.search(r"\d{1,3}(,\d{3})+|\d+\.\d+|د\.أ", t["text"])
-                     and not str(t.get("comp") or "").startswith("driver-card")]
+                     and "mds-driver-card-rating" not in str(t.get("cls") or "")]
         if financial:
             v.append({"rule": "ف-ح6", "count": len(financial), "detail": "; ".join(t["text"][:20] for t in financial[:3])})
 
@@ -887,6 +890,104 @@ def evaluate(d: dict, mode_name: str, mode: dict, role: str, screen: str, state:
             "violations": v, "waiting": sorted(set(w)), "notes": notes}
 
 
+# ─────────────────────────── إثبات ف-ح6 (جولة التصليح 13) ───────────────────────────
+
+PROVE_JS = r"""
+() => {
+  const out = {ratings: [], probe: null, texts: []};
+  // 1) قيم التقييم الحية على بطاقات السائقين (عناصر .mds-driver-card-rating)
+  for (const el of document.querySelectorAll('.mds-driver-card-rating')) {
+    out.ratings.push({text: (el.textContent || '').trim(), cls: el.className});
+  }
+  // 2) مسبار الاتجاه الثاني: رقم مالي داخل أول بطاقة سائق خارج عنصر
+  //    التقييم (سطر meta واقعي) — الاستثناء العريض القديم كان يخفيه
+  const card = document.querySelector('.mds-driver-card-content');
+  if (card) {
+    const span = document.createElement('span');
+    span.className = 'mds-driver-card-meta';
+    span.textContent = '1,250 د';
+    card.appendChild(span);
+    out.probe = span.textContent;
+  }
+  // 3) جمع النصوص كما تجمعها أداة الفحص نفسها (عناصر الأوراق المرئية)
+  const leaf = (el) => Array.from(el.childNodes).some(n => n.nodeType === 3 && n.textContent.trim().length > 0);
+  for (const el of document.querySelectorAll('body *')) {
+    if (el.children.length || !leaf(el)) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width <= 1 || r.height <= 1) continue;
+    if (getComputedStyle(el).visibility === 'hidden') continue;
+    const t = (el.textContent || '').trim().slice(0, 60);
+    if (!t || !/[0-9]/.test(t) || /••••/.test(t)) continue;
+    if (/^[\d\s:/\u2013-]+$/.test(t)) continue;
+    let n = el, comp = null;
+    while (n && n !== document.body) {
+      if (n.getAttribute && n.getAttribute('data-ds-check')) { comp = n.getAttribute('data-ds-check'); break; }
+      const cl = (n.className && typeof n.className === 'string') ? n.className : '';
+      const m = cl.match(/mds-([a-z-]+)/);
+      if (m) { comp = m[1]; break; }
+      n = n.parentElement;
+    }
+    out.texts.push({text: t, comp, cls: (typeof el.className === 'string' ? el.className : '')});
+  }
+  return out;
+}
+"""
+
+
+def prove_h6_exception(c: "Checker") -> dict:
+    """إثبات استثناء ف-ح6 المضيّق بالاتجاهين — جولة التصليح 13.
+
+    الاتجاه الأول (ليس أضيق من اللازم): قيم تقييم السائقين الحية على
+    بطاقاتهن («4.8» و«4.5») ما زالت مستثناة — لا إنذار كاذب.
+    الاتجاه الثاني (ليس أوسع من اللازم): رقم مالي محقون داخل بطاقة
+    السائق خارج عنصر التقييم («1,250 د» بسطر meta) يُحصى الآن، بينما
+    الاستثناء العريض القديم (كل نص comp يبدأ بـdriver-card) كان يخفيه —
+    الثغرة أُغلقت بالقياس على القاعدتين معًا.
+    """
+    ctx, page = c.new_page(MODES["360f100"], "hidden")
+    try:
+        c.enter_role(page, "owner")
+        c.navigate(page, "owner", [("tab", "التوصيل")])
+        page.wait_for_timeout(600)
+        d = page.evaluate(PROVE_JS)
+    finally:
+        ctx.close()
+
+    fin = lambda t: re.search(r"\d{1,3}(,\d{3})+|\d+\.\d+|د\.أ", t["text"])  # noqa: E731
+    rating_values = [r["text"] for r in d["ratings"]]
+    # القاعدة الجديدة كما في evaluate() تمامًا — لا تحصى المالية خارج
+    # عنصر التقييم (digit_texts ثم المالية ثم الاستثناء).
+    digit_texts = [t for t in d["texts"] if re.search(r"[0-9]", t["text"]) and "••••" not in t["text"]
+                   and not re.match(r"^[\d\s:/\u2013-]+$", t["text"])]
+    new_flagged = [t for t in digit_texts if fin(t) and "mds-driver-card-rating" not in str(t.get("cls") or "")]
+    # الاتجاه الأول: قيم التقييم نفسها غائبة عن قائمة المحصوصين (مستثناة
+    # بعنصرها لا ببلاط البطاقة كله).
+    d1_flagged = [t["text"] for t in new_flagged if t["text"] in rating_values]
+    # الاتجاه الثاني: المسبار يُحصى بالقاعدة الجديدة، ولم يكن يُحصى بالقديمة.
+    probe_new = [t for t in new_flagged if t["text"] == d.get("probe")]
+    probe_old_hidden = [t for t in d["texts"] if t["text"] == d.get("probe") and fin(t)
+                        and str(t.get("comp") or "").startswith("driver-card")]
+    return {
+        "rule": "ف-ح6",
+        "engine": c.engine,
+        "screen": "owner/delivery (دليل السائقين) — مبالغ مخفية، 360×780",
+        "direction1": {
+            "claim": "تقييم السائق على بطاقته مستثنى — لا إنذار كاذب",
+            "ratingValues": rating_values,
+            "flaggedByNewRule": d1_flagged,
+            "ok": bool(rating_values) and not d1_flagged,
+        },
+        "direction2": {
+            "claim": "رقم مالي داخل بطاقة السائق (خارج التقييم) يُحصى — الثغرة أُغلقت",
+            "probe": d.get("probe"),
+            "countedByNewRule": bool(probe_new),
+            "hiddenByOldRule": bool(probe_old_hidden),
+            "ok": bool(probe_new) and bool(probe_old_hidden),
+        },
+        "ok": bool(rating_values) and not d1_flagged and bool(probe_new) and bool(probe_old_hidden),
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("engine", choices=["chromium", "webkit"])
@@ -897,6 +998,12 @@ def main():
     ap.add_argument("--states", default="normal,hidden")
     ap.add_argument("--no-pixels", action="store_true")
     ap.add_argument("--quiet", action="store_true")
+    # جولة التصليح 13: إثبات استثناء ف-ح6 المضيّق بالاتجاهين — الاتجاه
+    # الأول: تقييم السائق على بطاقته ما زال مستثنى (لا إنذار كاذب)؛
+    # الاتجاه الثاني: أي رقم مالي آخر داخل بطاقة السائق (مسبار محقون)
+    # يُحصى الآن بينما كان الاستثناء العريض القديم يخفيه (الثغرة أُغلقت).
+    ap.add_argument("--prove", action="store_true",
+                    help="أثبت استثناء ف-ح6 المضيّق بالاتجاهين ثم اخرج (بلا المصفوفة الكاملة)")
     args = ap.parse_args()
 
     css = TOKENS_CSS.read_text()
@@ -906,6 +1013,16 @@ def main():
     states = [s.strip() for s in args.states.split(",") if s.strip()]
 
     c = Checker(args.engine, args.url, tokens, not args.no_pixels)
+    if args.prove:
+        try:
+            proof = prove_h6_exception(c)
+        finally:
+            c.close()
+        print(json.dumps(proof, ensure_ascii=False, indent=1))
+        if args.out:
+            Path(args.out).write_text(json.dumps(proof, ensure_ascii=False, indent=1), encoding="utf-8")
+        return
+
     out_path = args.out or os.path.join(tempfile.gettempdir(), f"visual-check-{args.engine}.json")
     all_results = []
     try:
