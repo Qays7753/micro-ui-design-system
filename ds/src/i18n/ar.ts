@@ -94,6 +94,7 @@ export const arBase = {
   'sheet.projectTitle': { kind: 'title', text: 'تبديل المشروع' },
   'sheet.notificationsTitle': { kind: 'title', text: 'الإشعارات' },
   'sheet.askTitle': { kind: 'title', text: 'Ask Micro' },
+  'sheet.close': { kind: 'button', text: 'أغلق' },
   'sheet.sourceTitle': { kind: 'title', text: 'مصدر الرقم' },
   'sheet.allTitle': { kind: 'title', text: 'كل ما يحتاجك' },
   'sheet.objectTitle': { kind: 'title', text: 'طلب 1175' },

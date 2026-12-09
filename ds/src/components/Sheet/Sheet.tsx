@@ -635,7 +635,12 @@ export function Sheet({
               </header>
             </div>
             <div className="mds-sheet-close">
-              <IconButton label={label} onPress={requestDismiss}>
+              {/* The repair round, item 9 (the sim critic's library note —
+                  REPORT-SIM «ملاحظات للجولة النهائية»): the close button's
+                  screen-reader name is its OWN word «أغلق», never the
+                  sheet's own label (it used to read «تبديل المشروع، زر» —
+                  the whole dialog's name on a close control). */}
+              <IconButton label={t('sheet.close')} onPress={requestDismiss}>
                 <CloseIcon />
               </IconButton>
             </div>

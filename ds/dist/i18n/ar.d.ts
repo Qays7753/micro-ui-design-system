@@ -200,6 +200,10 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "Ask Micro";
     };
+    readonly 'sheet.close': {
+        readonly kind: "button";
+        readonly text: "أغلق";
+    };
     readonly 'sheet.sourceTitle': {
         readonly kind: "title";
         readonly text: "مصدر الرقم";
@@ -6141,6 +6145,10 @@ export declare const ar: {
     'sheet.askTitle': {
         readonly kind: "title";
         readonly text: "Ask Micro";
+    };
+    'sheet.close': {
+        readonly kind: "button";
+        readonly text: "أغلق";
     };
     'sheet.sourceTitle': {
         readonly kind: "title";

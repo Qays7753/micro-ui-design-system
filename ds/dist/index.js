@@ -1147,6 +1147,7 @@ const ja = {
   "sheet.projectTitle": { kind: "title", text: "تبديل المشروع" },
   "sheet.notificationsTitle": { kind: "title", text: "الإشعارات" },
   "sheet.askTitle": { kind: "title", text: "Ask Micro" },
+  "sheet.close": { kind: "button", text: "أغلق" },
   "sheet.sourceTitle": { kind: "title", text: "مصدر الرقم" },
   "sheet.allTitle": { kind: "title", text: "كل ما يحتاجك" },
   "sheet.objectTitle": { kind: "title", text: "طلب 1175" },
@@ -5795,7 +5796,7 @@ function re({
                     ]
                   }
                 ),
-                /* @__PURE__ */ e("div", { className: "mds-sheet-close", children: /* @__PURE__ */ e(me, { label: t, onPress: ee, children: /* @__PURE__ */ e(rn, {}) }) }),
+                /* @__PURE__ */ e("div", { className: "mds-sheet-close", children: /* @__PURE__ */ e(me, { label: d("sheet.close"), onPress: ee, children: /* @__PURE__ */ e(rn, {}) }) }),
                 s ? /* @__PURE__ */ e("div", { className: "mds-sheet-actions", children: s }) : null
               ] }),
               /* @__PURE__ */ e("div", { className: "mds-sheet-body", children: r })

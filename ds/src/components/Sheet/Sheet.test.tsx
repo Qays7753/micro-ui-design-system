@@ -22,6 +22,15 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
     expect(container.querySelector('.mds-sheet-handle')).not.toBeNull();
     expect(container.querySelector('.mds-sheet-title')?.textContent).toBe(TITLE);
     expect(container.querySelector('.mds-sheet-close .mds-icon-button')).not.toBeNull();
+    // the repair round, item 9: the close button's screen-reader name is
+    // its OWN word «أغلق» — never the sheet's label (the dialog keeps its
+    // own aria-label below).
+    expect(
+      container.querySelector('.mds-sheet-close .mds-icon-button')?.getAttribute('aria-label'),
+    ).toBe('أغلق');
+    expect(
+      (container.querySelector('.mds-sheet-close .mds-icon-button')?.getAttribute('aria-label') || '') === TITLE,
+    ).toBe(false);
     expect(container.querySelector('.mds-sheet-body')?.textContent).toBe('body');
     expect(SheetStates).toContain('open');
   });
