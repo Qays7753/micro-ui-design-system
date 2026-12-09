@@ -183,6 +183,11 @@ export function App() {
   const [chipsScroll, setChipsScroll] = useState<string[]>(['today']);
   const [tab, setTab] = useState(2);
   const [tabDemo, setTabDemo] = useState(0);
+  /* جولة التصليح، عيب 40: the O-05 price line's own live value — the
+     expected price refreshes with every change (here: the review button
+     itself toggles 4 ⇄ 3.5 so the lab proves the info block re-renders;
+     DELIVERY 3.3: «يتحدث كلما تغيرت المحافظات أو نوع الطلب»). */
+  const [priceHint, setPriceHint] = useState(4);
   const [sheetOpen, setSheetOpen] = useState(false);
   // MA3.5 (MANAGE §3.5): the manage form sheet at FULL size — opened by the
   // press in the sheet section it owns the whole window (everything else
@@ -2404,6 +2409,42 @@ export function App() {
             <span className="lab-label">{t('state.primaryOnly')}</span>
             <div className="lab-bar-stage">
               <ActionBar label={t('button.saveMovement')} onPress={() => setToastText(t('toast.movementSaved'))} leading />
+            </div>
+          </div>
+          {/* جولة التصليح، عيب 40 (DIAGNOSIS-PHONE، مواصفة التوصيل 3.3 —
+              O-05 §الترتيب العام 5): سطر السعر في بداية الشريط — «السعر
+              المتوقع» وتحته Money compact «4 د»، يتحدث مع كل تغيير في
+              المحافظات أو نوع الطلب (هنا: قيمة حية تتبدل بلمسة الزر —
+              دليل أن الخانة معلومات لا زر: ليست في ترتيب التركيز ولا
+              تستجيب للمس). */}
+          <div className="lab-row lab-row--full" data-ds-check="action-bar-price">
+            <span className="lab-label">{t('state.priceLine')}</span>
+            <div className="lab-bar-stage">
+              <ActionBar
+                label={t('next.needsReview')}
+                onPress={() => setPriceHint((p) => (p === 4 ? 3.5 : 4))}
+                leading
+                leadingContent={
+                  <>
+                    <span className="mds-type-caption">{t('booking.expectedPrice')}</span>
+                    <Money value={priceHint} trimZeros />
+                  </>
+                }
+              />
+            </div>
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="action-bar-caption-info">
+            <span className="lab-label">{t('state.captionInfo')}</span>
+            {/* عيب 40 (الوجه الثاني): caption بلا onRetry معلومات لا فعل —
+                «يحدد السائق السعر» (O-05: بديل «السعر المتوقع») نص ساكن
+                بطلية الزر البصرية، ليس زرًا قابلًا للتركيز بلا فعل. */}
+            <div className="lab-bar-stage">
+              <ActionBar
+                label={t('next.needsReview')}
+                onPress={() => setToastText(t('toast.movementSaved'))}
+                caption={t('booking.driverSetsPrice')}
+                leading
+              />
             </div>
           </div>
           <div className="lab-row lab-row--full">

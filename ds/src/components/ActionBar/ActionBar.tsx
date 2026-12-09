@@ -31,6 +31,7 @@ export function ActionBar({
   describedBy,
   caption,
   onRetry,
+  leadingContent,
   leading = true,
   trailing,
   className,
@@ -69,10 +70,25 @@ export function ActionBar({
       data-ds-check="action-bar"
       {...rest}
     >
+      {/* #40 (DIAGNOSIS-PHONE, the repair round): the leading INFO
+          block — the booking form's price line (DELIVERY 3.3 O-05: a
+          caption then Money compact under it). Plain app-owned content,
+          never a button, never focusable; the primary still fills what
+          it leaves (23.20). */}
+      {leadingContent ? (
+        <div className="mds-action-bar-info">{leadingContent}</div>
+      ) : null}
       {caption ? (
-        <Button variant="text" onPress={onRetry} className="mds-action-bar-secondary">
-          {caption}
-        </Button>
+        onRetry ? (
+          <Button variant="text" onPress={onRetry} className="mds-action-bar-secondary">
+            {caption}
+          </Button>
+        ) : (
+          /* #40: caption without onRetry is INFORMATION — the text
+             Button's own look, but never a focusable dead button
+             (the #39 trap). */
+          <span className="mds-action-bar-caption">{caption}</span>
+        )
       ) : null}
       <Button
         variant="primary"

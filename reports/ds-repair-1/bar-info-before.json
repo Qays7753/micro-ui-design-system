@@ -1,0 +1,111 @@
+{
+  "chromium": {
+    "price100": {
+      "buttons": 1,
+      "hasInfo": false,
+      "infoFirst": false,
+      "infoButtons": null,
+      "infoInteractiveCount": null,
+      "infoLines": null,
+      "infoOverflow": 0,
+      "captionOverflow": 0,
+      "hasCaptionSpan": false,
+      "captionTag": null,
+      "deadSecondary": false,
+      "moneyText": null,
+      "primaryW": 288,
+      "barW": 320
+    },
+    "caption100": {
+      "buttons": 2,
+      "hasInfo": false,
+      "infoFirst": false,
+      "infoButtons": null,
+      "infoInteractiveCount": null,
+      "infoLines": null,
+      "infoOverflow": 0,
+      "captionOverflow": 0,
+      "hasCaptionSpan": false,
+      "captionTag": null,
+      "deadSecondary": false,
+      "moneyText": null,
+      "primaryW": 122,
+      "barW": 320
+    },
+    "price200": {
+      "buttons": 1,
+      "hasInfo": false,
+      "infoFirst": false,
+      "infoButtons": null,
+      "infoInteractiveCount": null,
+      "infoLines": null,
+      "infoOverflow": 0,
+      "captionOverflow": 0,
+      "hasCaptionSpan": false,
+      "captionTag": null,
+      "deadSecondary": false,
+      "moneyText": null,
+      "primaryW": 288,
+      "barW": 320
+    },
+    "tapRefreshed": null
+  },
+  "webkit": {
+    "price100": {
+      "buttons": 1,
+      "hasInfo": false,
+      "infoFirst": false,
+      "infoButtons": null,
+      "infoInteractiveCount": null,
+      "infoLines": null,
+      "infoOverflow": 0,
+      "captionOverflow": 0,
+      "hasCaptionSpan": false,
+      "captionTag": null,
+      "deadSecondary": false,
+      "moneyText": null,
+      "primaryW": 288,
+      "barW": 320
+    },
+    "caption100": {
+      "buttons": 2,
+      "hasInfo": false,
+      "infoFirst": false,
+      "infoButtons": null,
+      "infoInteractiveCount": null,
+      "infoLines": null,
+      "infoOverflow": 0,
+      "captionOverflow": 0,
+      "hasCaptionSpan": false,
+      "captionTag": null,
+      "deadSecondary": false,
+      "moneyText": null,
+      "primaryW": 122.1,
+      "barW": 320
+    },
+    "price200": {
+      "buttons": 1,
+      "hasInfo": false,
+      "infoFirst": false,
+      "infoButtons": null,
+      "infoInteractiveCount": null,
+      "infoLines": null,
+      "infoOverflow": 0,
+      "captionOverflow": 0,
+      "hasCaptionSpan": false,
+      "captionTag": null,
+      "deadSecondary": false,
+      "moneyText": null,
+      "primaryW": 288,
+      "barW": 320
+    },
+    "tapRefreshed": null
+  },
+  "problems": [
+    "chromium: DEFECT LIVE — no info slot exists (leadingContent absent before the fix)",
+    "chromium: DEFECT LIVE — caption without onRetry rides a dead button (2 buttons)",
+    "webkit: DEFECT LIVE — no info slot exists (leadingContent absent before the fix)",
+    "webkit: DEFECT LIVE — caption without onRetry rides a dead button (2 buttons)"
+  ],
+  "out": "/home/z/my-project/repo/reports/ds-repair-1/bar-info-before.json"
+}

@@ -986,6 +986,8 @@ export const arBase = {
   'title.actionBar': { kind: 'title', text: 'شريط الإجراءات' },
   'state.withSecondary': { kind: 'badge', text: 'مع ثانوي' },
   'state.primaryOnly': { kind: 'badge', text: 'أساسي وحده' },
+  'state.priceLine': { kind: 'badge', text: 'سطر السعر' },
+  'state.captionInfo': { kind: 'badge', text: 'ثانوي معلوماتي' },
   'state.contentMore': { kind: 'badge', text: 'بقي محتوى' },
   'state.scrolledToEnd': { kind: 'badge', text: 'انتهى التمرير' },
   'title.askButton': { kind: 'title', text: 'زر Ask' },

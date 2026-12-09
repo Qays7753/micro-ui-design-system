@@ -186,6 +186,11 @@ export const arDomains = {
   'nextAction.a10Skeleton': { kind: 'help', text: 'أ10: تحميل' },
   'nextAction.a10NoAsk': { kind: 'help', text: 'أ10: بلا مطلوب من هذا الطرف' },
   'nextAction.suggestionRows': { kind: 'help', text: 'الحالي · المقترح' },
+  /* جولة التصليح، عيب 40 (مواصفة التوصيل 3.3 — O-05 §الترتيب العام 5):
+     سطر السعر في بداية شريط نموذج الحجز — «السعر المتوقع» وتحته
+     Money compact، خانة معلومات غير تفاعلية. */
+  'booking.expectedPrice': { kind: 'badge', text: 'السعر المتوقع' },
+  'booking.driverSetsPrice': { kind: 'help', text: 'يحدد السائق السعر' },
   'evidence.title': { kind: 'title', text: 'إثبات التسليم' },
   'evidence.takePhoto': { kind: 'button', text: 'التقط صورة' },
   'evidence.codeLabel': { kind: 'help', text: 'الرمز من المستلم' },
