@@ -224,7 +224,8 @@ export const TASKS: readonly TaskDef[] = [
     role: 'owner',
     sentence: 'أبلغ عن عرض بسعر مضلل',
     startScreen: 'market',
-    steps: ['تفاصيل عرض ع6', 'more ← «أبلغ عن العرض»', 'السبب: «معلومات مضللة»', '«أرسل البلاغ»'],
+    // عيب جولة التصليح 7و: «more» الإنجليزية حُذفت من سطر البلاغ.
+    steps: ['تفاصيل عرض ع6', '«أبلغ عن العرض»', 'السبب: «معلومات مضللة»', '«أرسل البلاغ»'],
     condition: (s) => {
       const l = s.listings.find((x) => x.id === 'ع6');
       return (l?.reports?.length ?? 0) === 4 && l?.reports?.[l.reports.length - 1] === 'معلومات مضللة';
