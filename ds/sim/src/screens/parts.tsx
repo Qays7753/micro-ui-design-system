@@ -363,7 +363,12 @@ export function todayNeedsYouList(s: SimState): NeedsItem[] {
   const quote = view.deliveries.find((d) => d.status === 'quoteArrived');
   if (quote) {
     const valid = quote.quotes.find((q) => q.state === 'valid');
-    out.push({ kind: 'quote', ref: quote.id, line: `${quote.id} · عرض سعر ساري ${valid ? moneyText(valid.amount) : ''} د` });
+    // عيب جولة التصليح 7هـ: سطر إنساني بلا رمز ت1 الداخلي — الاسم يميّز.
+    out.push({
+      kind: 'quote',
+      ref: quote.id,
+      line: `عرض سعر ساري من ${quote.driver ?? 'السائق'} ${valid ? moneyText(valid.amount) : ''} د`,
+    });
   }
   for (const o of view.orders.filter((o) => o.needsReview)) {
     out.push({ kind: 'needsReview', ref: o.id, line: `طلب ${o.id} · ${o.content}` });
@@ -383,7 +388,8 @@ export function todayNeedsYouList(s: SimState): NeedsItem[] {
     out.push({ kind: 'deliveredUnpaid', ref: o.id, line: `طلب ${o.id} · ${o.content} · تحصيل` });
   }
   const proposal = view.deliveries.find((d) => d.status === 'failed' && !d.issueClosed);
-  if (proposal) out.push({ kind: 'proposal', ref: proposal.id, line: `${proposal.id} · مقترح تعذّر ينتظر موافقتك` });
+  // عيب جولة التصليح 7هـ: بلا رمز البطاقة الداخلي في السطر.
+  if (proposal) out.push({ kind: 'proposal', ref: proposal.id, line: 'مقترح تعذّر ينتظر موافقتك' });
   for (const m of view.movements.filter((m) => !m.saved)) {
     out.push({ kind: 'draft', ref: m.id, line: `مسودة ${m.type === 'out' ? 'خارج' : m.type === 'in' ? 'داخل' : 'تحويل'} ${moneyText(m.amount)} د · ${m.note}` });
   }
