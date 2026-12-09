@@ -272,7 +272,7 @@ export function TodayScreen() {
                   card = (
                     <QuoteCard
                       label={quoteDelivery?.driver ?? 'سائق'}
-                      caption={`${item.ref} · عرض سعر ساري`}
+                      caption="عرض سعر ساري"
                       value={validQuote ? moneyText(validQuote.amount) : '—'}
                       accept={
                         validQuote ? (
@@ -293,7 +293,8 @@ export function TodayScreen() {
                   card = (
                     <IssueProposalCard
                       items={[
-                        { key: 'الحالة', value: `${item.ref} · مقترح تعذّر ينتظر موافقتك` },
+                        // عيب جولة التصليح 7هـ: عنوان إنساني بلا رمز ت3 الداخلي.
+                        { key: 'الحالة', value: 'مقترح تعذّر ينتظر موافقتك' },
                       ]}
                       audience="owner"
                       accept={
