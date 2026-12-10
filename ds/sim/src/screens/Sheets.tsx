@@ -126,7 +126,8 @@ export function AskVoiceRow() {
           وجه المستخدم. */}
       <div className="sim-ask-voice" data-sim-voice={recording ? 'recording' : 'idle'} data-sim-voice-level={recording ? level : undefined}>
         <MicroSymbol size={28} motion={recording ? 'listen' : 'none'} level={level} />
-        <VoiceInput value={transcript || undefined} state={recording ? 'loading' : 'idle'} supported={false} className="sim-ask-voice__input" />
+        {/* إصلاح جولة المراجعة 0.10.4 (سجل #9): الزر مع الرمز في السطر الأول،
+            والحقل سطر كامل بعده — الترتيب السابق كان يلقي الزر لسطر ثالث. */}
         <Button
           size="sm"
           variant={recording ? 'secondary' : 'primary'}
@@ -134,6 +135,7 @@ export function AskVoiceRow() {
         >
           {recording ? 'أوقف الاستماع' : 'ابدأ الاستماع'}
         </Button>
+        <VoiceInput value={transcript || undefined} state={recording ? 'loading' : 'idle'} supported={false} className="sim-ask-voice__input" />
       </div>
     </Surface>
   );
@@ -197,7 +199,9 @@ export function AskSheet({ onDismiss }: { onDismiss: () => void }) {
   };
 
   const amountNode = (fils: number): React.ReactNode =>
-    hidden ? <span className="sim-money">—</span> : <span className="sim-money">{`${moneyText(fils)} د`}</span>;
+    /* إصلاح جولة المراجعة 0.10.4 (سجل #5): المبالغ عبر Money — المخفي «••••»
+       لا «—» (قاعدة الصدق §8: ناقص يُعرض —)، والمخفي يقرأه Money نفسه. */
+    <Money value={moneyText(fils)} />;
 
   return (
     <AskPanel
@@ -384,9 +388,12 @@ export function NotificationsSheet({ onDismiss }: { onDismiss: () => void }) {
     // النصي الإنساني (لا الرمز) يتبع العبارة بنصلٍ معكوس.
     const isCode = /^[تعر]\d/.test(n.object);
     if (n.key === 'quote_submitted' && n.object.startsWith('ت')) {
+      // إصلاح جولة المراجعة 0.10.4 (سجل #6): العبارة كما في مثال BRIEF §12
+      // «وصل عرض سعر من عمر الزعبي» بلا مبلغ — كان المبلغ يُركّب من الحالة
+      // الحية فيعرض «0 د» بعد قبول العرض (رقم كاذب)، وكان يسقط بالقصّ على
+      // 360. المبلغ يراه المالك حين يفتح الكائن.
       const d = state.deliveries.find((x) => x.id === n.object);
-      const valid = d?.quotes.find((q) => q.state === 'valid');
-      return `وصل عرض سعر من ${d?.driver ?? 'السائق'} ${moneyText(valid?.amount ?? 0)} د`;
+      return `وصل عرض سعر من ${d?.driver ?? 'السائق'}`;
     }
     if (!isCode && n.object) return `${phrase} — ${n.object}`;
     return phrase;
@@ -443,7 +450,7 @@ export function SourceSheet({ onDismiss }: { onDismiss: () => void }) {
               key={f.id}
               label={f.name}
               caption="رصيد الصندوق"
-              value={<span className="sim-money">{moneyText(fundBalance(state.movements, f.id))} د</span>}
+              value={<Money value={moneyText(fundBalance(state.movements, f.id))} />}
               leading={<EntityMark value={f.name} />}
             />
           ))}
@@ -617,7 +624,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
       >
         <SheetBody>
           <Surface>
-            <ObjectRow label={kindLine} caption={`التاريخ · ${whenLine(movement.date, movement.time)}`} value={<span className="sim-money">{moneyText(movement.amount)} د</span>} />
+            <ObjectRow label={kindLine} caption={`التاريخ · ${whenLine(movement.date, movement.time)}`} value={<Money value={moneyText(movement.amount)} />} />
             <ObjectRow label={movement.party ?? '—'} caption={movement.party ? 'الطرف' : 'الطرف: —'} />
             <ObjectRow label={movement.note || '—'} caption={movement.note ? 'الوصف' : 'الوصف: —'} />
             {movement.linkedOrderId ? <ObjectRow label={`طلب ${movement.linkedOrderId}`} caption="مرتبط بـ" /> : null}
@@ -667,9 +674,9 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
           <Surface>
             <ObjectRow label={debt.party} caption={debt.side === 'forYou' ? 'مستحق لك' : 'التزام عليك'} leading={<EntityMark value={debt.party} />} />
             <ObjectRow label={DEBT_KIND_WORDS[debt.kind]} caption="النوع" />
-            <ObjectRow label="الإجمالي" value={<span className="sim-money">{moneyText(debt.total)} د</span>} />
-            <ObjectRow label="المدفوع" value={<span className="sim-money">{moneyText(debt.paid)} د</span>} />
-            <ObjectRow label="المتبقي" value={<span className="sim-money">{moneyText(debt.remaining)} د</span>} />
+            <ObjectRow label="الإجمالي" value={<Money value={moneyText(debt.total)} />} />
+            <ObjectRow label="المدفوع" value={<Money value={moneyText(debt.paid)} />} />
+            <ObjectRow label="المتبقي" value={<Money value={moneyText(debt.remaining)} />} />
             <ObjectRow label="الاستحقاق" value={<span>{debt.dueDate ? dateDisplay(debt.dueDate) : '—'}</span>} />
             <ObjectRow
               label={settled ? 'سُدّد' : debt.overdue ? 'متأخر' : '—'}
@@ -717,7 +724,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
           <Surface>
             <ObjectRow label={order.customer} caption="العميل" leading={<EntityMark value={order.customer} />} />
             <ObjectRow label={order.content || '—'} caption={order.content ? 'المحتوى' : 'المحتوى: —'} />
-            <ObjectRow label="السعر" value={<span className="sim-money">{order.price !== null ? `${moneyText(order.price)} د` : '—'}</span>} />
+            <ObjectRow label="السعر" value={order.price !== null ? <Money value={moneyText(order.price)} /> : <span>—</span>} />
             <ObjectRow
               label="الموعد"
               value={<span>{order.dueDate ? `${dateDisplay(order.dueDate)}${order.time ? ` · ${time12(order.time)}` : ''}` : '—'}</span>}
@@ -787,9 +794,9 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
             {delivery.quotes.map((q, i) => (
               <ObjectRow
                 key={i}
-                label={`${moneyText(q.amount)} د · ${time12(q.time)}`}
+                label={<><Money value={moneyText(q.amount)} /> · {time12(q.time)}</>}
                 caption={q.state === 'accepted' ? 'عرض مقبول' : q.state === 'superseded' ? 'مستبدل' : expired ? 'انتهى' : 'ساري'}
-                value={<span className="sim-money">{moneyText(q.amount)} د</span>}
+                value={<Money value={moneyText(q.amount)} />}
               />
             ))}
           </Surface>
@@ -848,14 +855,14 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
       >
         <SheetBody>
           <Surface>
-            <ObjectRow label="الرصيد الآن" value={<span className="sim-money">{moneyText(fundBalance(state.movements, fund.id))} د</span>} />
-            {draft ? <ObjectRow label={`مسودة ${moneyText(draft.amount)} د`} caption="حركة لم تُحفظ على هذا الصندوق" leading={<DraftIcon size={24} />} onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${draft.id}` })} /> : null}
+            <ObjectRow label="الرصيد الآن" value={<Money value={moneyText(fundBalance(state.movements, fund.id))} />} />
+            {draft ? <ObjectRow label={<><Money value={moneyText(draft.amount)} /> مسودة</>} caption="حركة لم تُحفظ على هذا الصندوق" leading={<DraftIcon size={24} />} onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${draft.id}` })} /> : null}
             {fundMovements.map((m) => (
               <ObjectRow
                 key={m.id}
                 label={`${m.type === 'in' ? 'داخل' : m.type === 'out' ? 'خارج' : 'تحويل'} · ${m.party ?? m.note ?? '—'}`}
                 caption={`${m.id} · ${whenLine(m.date, m.time)}`}
-                value={<span className="sim-money">{moneyText(m.amount)} د</span>}
+                value={<Money value={moneyText(m.amount)} />}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
               />
             ))}
