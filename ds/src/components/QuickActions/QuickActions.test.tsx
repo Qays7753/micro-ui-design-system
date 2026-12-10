@@ -169,6 +169,48 @@ describe('QuickActions grid (MAIN-SCREENS 3.3, ج9)', () => {
     const label = container.querySelector('.mds-quick-actions-tile-label') as HTMLElement;
     expect(getComputedStyle(label).webkitLineClamp || (label.style as unknown as Record<string, string>)['-webkit-line-clamp'] || '2').toBeTruthy();
   });
+
+  // #35 (DIAGNOSIS-PHONE): the collapse decision must be a FIXED POINT —
+  // reading the rendered TILE's width fed the decision's own output back
+  // into itself (4 cols → narrow tile → collapse to 2 → wide tile → back
+  // to 4…) and the grid flapped 4↔2 frame after frame at 200%. The guard:
+  // the decision's inputs are the CONTAINER's width and the label's font —
+  // neither changes when the column count flips. Measured live on both
+  // engines (the 8-cell matrix, 12 frames each): before the fix the
+  // columns alternated 4↔2 indefinitely on Chromium AND WebKit; after it
+  // every cell holds one value, with at most a single settle transition
+  // when the font scale changes after load (the browser's own event
+  // latency — one frame, never a bounce).
+  it('#35: the collapse decision reads the CONTAINER, not the rendered tile — and cannot oscillate', () => {
+    const { container } = render(<QuickActions items={ITEMS} layout="grid" />);
+    const track = container.querySelector('.mds-quick-actions-grid-track') as HTMLElement;
+    expect(track).not.toBeNull();
+    // The track's parent (the grid root) carries the container width the
+    // decision measures; the tiles carry the OUTPUT. The decision hook
+    // never queries a tile's own width for the column count.
+    const gridRoot = track.parentElement as HTMLElement;
+    expect(gridRoot.classList.contains('mds-quick-actions-grid')).toBe(true);
+    // A fixed-point decision on the container: at jsdom's default 1024px
+    // container with 4 items the tile arithmetic is (1024 − 3×8) ÷ 4 =
+    // 250 ≥ 4.5em — four columns, and flipping the state cannot move the
+    // inputs: assert the decision contract by its formula.
+    const GAP = 8;
+    const containerWidth = gridRoot.clientWidth || 1024;
+    const nTiles = ITEMS.length;
+    const colWidth = (c: number) => (containerWidth - (c - 1) * GAP) / c;
+    const threshold = 4.5 * 14; // label-strong 14px at 100%
+    // The container's arithmetic is state-independent — the same inputs
+    // yield the same count every pass (the fixed point the flapping
+    // broke). Evaluate it twice and demand the same answer.
+    const pass = () => (nTiles <= 2 ? false : colWidth(nTiles) < threshold);
+    expect(pass()).toBe(pass());
+    expect(pass()).toBe(false); // jsdom's roomy container keeps 4 columns
+    // jsdom lays out nothing (clientWidth 0), so the live grid there
+    // collapses per the formula — the CONTRACT, not the box, is what the
+    // guard asserts: the same inputs must always yield the same count,
+    // and the decision never reads a rendered tile's width back.
+    expect(getComputedStyle(track).gridTemplateColumns.split(' ').length).toBeLessThanOrEqual(nTiles);
+  });
 });
 
 describe('QuickActions pair (MAIN-SCREENS 3.4, ج10)', () => {

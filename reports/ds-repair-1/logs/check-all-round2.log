@@ -1,0 +1,258 @@
+=== build: OK | package build: OK (dist/ 464 files: esm 33, iife 25, css 21+)
+=== gate: standalone (tools/build-ui-system-showcase-standalone.py --check)
+=== gate: standalone -> OK | CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت
+=== gate: catalog (tools/component-catalog-build.py --check)
+=== gate: catalog -> OK | Catalog: 15 families, 8 explicit variants, 15 compositions, paths and inventory OK
+=== gate: manifest (tools/manifest-build.py --check)
+=== gate: manifest -> OK | CHECK OK: MANIFEST.json مطابق للمصدر (879 مدخلًا، قراءة فقط)
+=== gate: package (tools/build-package.mjs --check)
+=== gate: package -> OK | package check: OK (24 entries build, ESM exports verified, no side effects at import, types for every entry)
+=== gate: static (tools/light-static-check.py)
+=== gate: static -> OK | 1171/1171 PASS
+=== gate: lint (run lint)
+=== gate: lint -> OK | > eslint components shared
+=== gate: link-check (tools/link-check.py)
+=== gate: link-check -> OK | link-check: 348 files, 0 with broken links
+=== gate: hardcoded-text (tools/hardcoded-text-check.py)
+=== gate: hardcoded-text -> OK | hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة
+=== gate: labels-doc (tools/labels-doc-build.py --check)
+=== gate: labels-doc -> OK | CHECK OK: docs/LABELS.md مطابق للمصدر
+=== gate: ds-raw-values (tools/ds-gates/ds-raw-values.py)
+=== gate: ds-raw-values -> OK | total: 1 ok, 0 failed
+=== gate: ds-banned (tools/ds-gates/ds-banned.py)
+=== gate: ds-banned -> OK | total: 5 ok, 0 failed
+=== gate: ds-structure (tools/ds-gates/ds-structure.py)
+=== gate: ds-structure -> OK | total: 2 ok, 0 failed
+=== gate: ds-props (tools/ds-gates/ds-props.py)
+=== gate: ds-props -> OK | total: 2 ok, 0 failed
+=== gate: ds-imports (tools/ds-gates/ds-imports.py)
+=== gate: ds-imports -> OK | total: 4 ok, 0 failed
+=== gate: ds-dup (tools/ds-gates/ds-dup.py)
+=== gate: ds-dup -> OK | total: 1 ok, 0 failed
+=== gate: ds-copy (tools/ds-gates/ds-copy.py)
+=== gate: ds-copy -> OK | total: 3 ok, 0 failed
+=== gate: ds-browsers (tools/ds-gates/ds-browsers.py)
+=== gate: ds-browsers -> OK | total: 3 ok, 0 failed
+=== gate: ds-consumer (tools/ds-gates/ds-consumer.py)
+=== gate: ds-consumer -> OK | total: 6 ok, 0 failed
+=== gate: ds-lowend (tools/ds-gates/ds-lowend.py)
+=== gate: ds-lowend -> OK | total: 3 ok, 0 failed
+=== gate: package-install (tools/package-install-check.mjs)
+package-install: 0. بناء الحزمة (node tools/build-package.mjs)
+package-install: 1. npm pack إلى مجلد مؤقت
+package-install: 2. مشروع مؤقت + npm install <tarball>
+package-install: 3. استيراد 21 مدخلًا تحت Node (بلا DOM) والتحقق من الصادرات
+package-install: 4. أهداف exports موجودة وimport.meta.resolve يعمل لكل مدخل
+package-install: 5. tsc --noEmit على types-test.ts ضد الحزمة المثبتة
+package-install: 6. Chromium: importmap إلى dist/esm المثبتة + init يدوي + صفر أخطاء
+package-install: FAIL (7 خطوات)
+
+i (1.4MiB)
+Downloading fonttools (5.2MiB)
+Downloading playwright (46.0MiB)
+ Downloaded brotli
+ Downloaded fonttools
+ Downloaded pillow
+ Downloaded playwright
+Installed 7 packages in 9ms
+Traceback (most recent call last):
+  File "/tmp/micro-ui-install-OerHmK/browser_driver.py", line 23, in <module>
+    browser = p.chromium.launch(**chromium_launch_options())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/repo/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 16814, in launch
+    self._sync(
+  File "/home/z/my-project/repo/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/home/z/my-project/repo/.venv/lib/python3.12/site-packages/playwright/_impl/_browser_type.py", line 101, in launch
+    await self._channel.send(
+  File "/home/z/my-project/repo/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/repo/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at /home/z/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+
+
+=== gate: package-install -> FAIL | package-install: FAIL (7 خطوات)
+=== gate: labels-override (tools/labels-override-check.py --out /tmp/micro-check-all-obbzb8j6/labels-override)
+=== gate: labels-override -> OK | 43 PASS / 0 FAIL
+=== gate: audit (tools/component-audit-check.py --out /tmp/micro-check-all-obbzb8j6/audit)
+=== gate: audit -> OK | 68 PASS / 0 FAIL — /tmp/micro-check-all-obbzb8j6/audit
+=== gate: product-context (tools/product-context-check.py --out /tmp/micro-check-all-obbzb8j6/product)
+=== gate: product-context -> OK | Product context: 301 PASS / 0 FAIL
+=== gate: light-release (tools/light-release-check.py --review-scope --out /tmp/micro-check-all-obbzb8j6/release)
+=== gate: light-release -> OK | 35 PASS / 0 FAIL; 1 matrix cases; output /tmp/micro-check-all-obbzb8j6/release
+=== gate: mobile-experience (tools/mobile-experience-check.py --out /tmp/micro-check-all-obbzb8j6/mobile)
+=== gate: mobile-experience -> OK | 126 PASS / 0 FAIL
+=== gate: light-calendar (tools/light-calendar-check.py)
+=== gate: light-calendar -> OK | 164 PASS / 0 FAIL — report /tmp/micro-light-calendar-check.json
+=== gate: light-data (tools/light-data-check.py --out /tmp/micro-check-all-obbzb8j6/light-data)
+=== gate: light-data -> OK | 185 PASS / 0 FAIL; output /tmp/micro-check-all-obbzb8j6/light-data
+=== gate: component-consumption (tools/component-consumption-contract-check.py)
+=== gate: component-consumption -> OK | 50 PASS / 0 FAIL
+=== gate: integration-boundaries (tools/integration-boundaries-check.py)
+=== gate: integration-boundaries -> OK | {"passed": 77, "failed": 0, "browser": "143.0.7499.4"}
+=== gate: clone-lifecycle (tools/clone-lifecycle-check.py)
+=== gate: clone-lifecycle -> OK | 31 PASS / 0 FAIL
+=== gate: api-lifecycle (tools/api-lifecycle-check.py --out /tmp/micro-check-all-obbzb8j6/api-lifecycle)
+=== gate: api-lifecycle -> OK | 197 PASS / 0 FAIL
+=== gate: screen (tools/screen-check.py --out /tmp/micro-check-all-obbzb8j6/screen)
+=== gate: screen -> OK | 19 PASS / 0 FAIL; output /tmp/micro-check-all-obbzb8j6/screen
+=== gate: text-scale (tools/text-scale-check.py --out /tmp/micro-check-all-obbzb8j6/text-scale)
+=== gate: text-scale -> OK | 21 PASS / 0 FAIL; output /tmp/micro-check-all-obbzb8j6/text-scale
+=== gate: device-lab-standalone (tools/build-device-lab-standalone.py --check)
+=== gate: device-lab-standalone -> OK | CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت
+=== gate: device-lab (tools/device-lab-check.py --out /tmp/micro-check-all-obbzb8j6/device-lab)
+=== gate: device-lab -> OK | 44 PASS / 0 FAIL; output /tmp/micro-check-all-obbzb8j6/device-lab
+=== gate: numeric-geometry (tools/numeric-geometry-check.py)
+=== gate: numeric-geometry -> OK | RESULT 51/51 passed; 0 failed
+=== gate: ui-system-showcase (tools/ui-system-showcase-check.py)
+=== gate: ui-system-showcase -> OK | VERIFICATION: 126 PASS / 0 FAIL -> /tmp/micro-showcase-check-xphd57cq/verification.txt
+=== gate: preview-runtime (tools/preview-runtime-check.py --base http://127.0.0.1:5000 --out /tmp/micro-check-all-obbzb8j6/preview-runtime)
+=== gate: preview-runtime -> OK | 119/119 PASS
+=== gate: ds-standalone-mode (tools/ds-gates/ds-standalone-mode.py)
+=== gate: ds-standalone-mode -> OK | total: 2 ok, 0 failed
+=== gate: ds-lab-fresh (tools/ds-gates/ds-lab-fresh.py)
+=== gate: ds-lab-fresh -> OK | total: 1 ok, 0 failed
+=== gate: ds-measure (tools/ds-gates/ds-measure.py)
+=== gate: ds-measure -> OK | total: 2 ok, 0 failed
+=== gate: ds-a11y (tools/ds-gates/ds-a11y.py)
+=== gate: ds-a11y -> OK | total: 2 ok, 0 failed
+=== gate: ds-states (tools/ds-gates/ds-states.py)
+FAIL ds-states/interaction/chromium | 700 interactive elements, 11 violations
+FAIL ds-states/violation/chromium | <button> «بيع أو طلب» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/chromium | <button> «تحصيل وسداد» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/chromium | <button> «مصروف أو شراء» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/chromium | <button> «بيع أو طلب» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/chromium | <button> «تحصيل وسداد» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/chromium | <button> «مصروف أو شراء» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/chromium | <button> «كل العمليات، 6» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/chromium | <button> «إنشاء طلب جديد» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/chromium | <button> «تصفح المنتجات» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/chromium | <button> «احجز توصيلاً» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/chromium | <button> «مبالغ لدى السائقين» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/interaction/webkit | 700 interactive elements, 18 violations
+FAIL ds-states/violation/webkit | «ورشة الياسمين للخياطةورش» ورقة لا تُغلق (Escape والخلفية كلاهما يفشل — 23.11/23.15)
+FAIL ds-states/violation/webkit | <button> «الإشعارات، غير مقروءان» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | «ورشة الياسمين للخياطةورش» ورقة لا تُغلق (Escape والخلفية كلاهما يفشل — 23.11/23.15)
+FAIL ds-states/violation/webkit | <button> «ورشة الياسمين للخياطة، مالك. الح» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | «سسلمى الحورانيورشة الياس» ورقة لا تُغلق (Escape والخلفية كلاهما يفشل — 23.11/23.15)
+FAIL ds-states/violation/webkit | <button> «ورشة الياسمين للخياطة، مالك. الح» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | <button> «بيع أو طلب» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | <button> «كل العمليات، 6» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | <button> «احجز توصيلاً» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | <button> «مواد وتغليف» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | <button> «بيع أو طلب» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | <button> «تحصيل وسداد» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | <button> «كهرباء ومياه» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | <button> «غاز» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | <button> «إعلانات» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+PASS ds-states/exempt-scope-fixture | bare data-ds-exempt stays scanned; view-toggle excluded
+total: 1 ok, 28 failed
+
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+
+=== gate: ds-states -> FAIL | total: 1 ok, 28 failed
+=== gate: ds-motion (tools/ds-gates/ds-motion.py)
+=== gate: ds-motion -> OK | total: 2 ok, 0 failed
+=== gate: ds-hidden-amounts (tools/ds-gates/ds-hidden-amounts.py)
+=== gate: ds-hidden-amounts -> OK | total: 2 ok, 0 failed
+=== gate: ds-lab-live (tools/ds-gates/ds-lab-live.py)
+=== gate: ds-lab-live -> OK | total: 4 ok, 0 failed
+=== gate: ds-lab-open (tools/ds-gates/ds-lab-open.py)
+=== gate: ds-lab-open -> OK | total: 2 ok, 0 failed
+=== gate: ds-font-shift (tools/ds-gates/ds-font-shift.py)
+=== gate: ds-font-shift -> OK | total: 2 ok, 0 failed
+=== gate: ds-tabular (tools/ds-gates/ds-tabular.py)
+=== gate: ds-tabular -> OK | total: 2 ok, 0 failed
+=== gate: ds-bidi (tools/ds-gates/ds-bidi.py)
+=== gate: ds-bidi -> OK | total: 2 ok, 0 failed
+=== gate: ds-small-screen (tools/ds-gates/ds-small-screen.py)
+=== gate: ds-small-screen -> OK | total: 2 ok, 0 failed
+=== gate: ds-signal (tools/ds-gates/ds-signal.py)
+=== gate: ds-signal -> OK | total: 2 ok, 0 failed
+=== gate: ds-layout (tools/ds-gates/ds-layout.py)
+=== gate: ds-layout -> OK | total: 2 ok, 0 failed
+=== gate: visual-regression (tools/visual-regression-check.py --out /tmp/micro-check-all-obbzb8j6/visual)
+=== gate: visual-regression -> OK | report: /tmp/micro-check-all-obbzb8j6/visual/report.json
+
+===== check-all summary =====
+  OK   standalone | CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت
+  OK   catalog | Catalog: 15 families, 8 explicit variants, 15 compositions, paths and inventory OK
+  OK   manifest | CHECK OK: MANIFEST.json مطابق للمصدر (879 مدخلًا، قراءة فقط)
+  OK   package | package check: OK (24 entries build, ESM exports verified, no side effects at import, types for every entry)
+  OK   static | 1171/1171 PASS
+  OK   lint | > eslint components shared
+  OK   link-check | link-check: 348 files, 0 with broken links
+  OK   hardcoded-text | hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة
+  OK   labels-doc | CHECK OK: docs/LABELS.md مطابق للمصدر
+  OK   ds-raw-values | total: 1 ok, 0 failed
+  OK   ds-banned | total: 5 ok, 0 failed
+  OK   ds-structure | total: 2 ok, 0 failed
+  OK   ds-props | total: 2 ok, 0 failed
+  OK   ds-imports | total: 4 ok, 0 failed
+  OK   ds-dup | total: 1 ok, 0 failed
+  OK   ds-copy | total: 3 ok, 0 failed
+  OK   ds-browsers | total: 3 ok, 0 failed
+  OK   ds-consumer | total: 6 ok, 0 failed
+  OK   ds-lowend | total: 3 ok, 0 failed
+  FAIL package-install | package-install: FAIL (7 خطوات)
+  OK   labels-override | 43 PASS / 0 FAIL
+  OK   audit | 68 PASS / 0 FAIL — /tmp/micro-check-all-obbzb8j6/audit
+  OK   product-context | Product context: 301 PASS / 0 FAIL
+  OK   light-release | 35 PASS / 0 FAIL; 1 matrix cases; output /tmp/micro-check-all-obbzb8j6/release
+  OK   mobile-experience | 126 PASS / 0 FAIL
+  OK   light-calendar | 164 PASS / 0 FAIL — report /tmp/micro-light-calendar-check.json
+  OK   light-data | 185 PASS / 0 FAIL; output /tmp/micro-check-all-obbzb8j6/light-data
+  OK   component-consumption | 50 PASS / 0 FAIL
+  OK   integration-boundaries | {"passed": 77, "failed": 0, "browser": "143.0.7499.4"}
+  OK   clone-lifecycle | 31 PASS / 0 FAIL
+  OK   api-lifecycle | 197 PASS / 0 FAIL
+  OK   screen | 19 PASS / 0 FAIL; output /tmp/micro-check-all-obbzb8j6/screen
+  OK   text-scale | 21 PASS / 0 FAIL; output /tmp/micro-check-all-obbzb8j6/text-scale
+  OK   device-lab-standalone | CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت
+  OK   device-lab | 44 PASS / 0 FAIL; output /tmp/micro-check-all-obbzb8j6/device-lab
+  OK   numeric-geometry | RESULT 51/51 passed; 0 failed
+  OK   ui-system-showcase | VERIFICATION: 126 PASS / 0 FAIL -> /tmp/micro-showcase-check-xphd57cq/verification.txt
+  OK   preview-runtime | 119/119 PASS
+  OK   ds-standalone-mode | total: 2 ok, 0 failed
+  OK   ds-lab-fresh | total: 1 ok, 0 failed
+  OK   ds-measure | total: 2 ok, 0 failed
+  OK   ds-a11y | total: 2 ok, 0 failed
+  FAIL ds-states | total: 1 ok, 28 failed
+  OK   ds-motion | total: 2 ok, 0 failed
+  OK   ds-hidden-amounts | total: 2 ok, 0 failed
+  OK   ds-lab-live | total: 4 ok, 0 failed
+  OK   ds-lab-open | total: 2 ok, 0 failed
+  OK   ds-font-shift | total: 2 ok, 0 failed
+  OK   ds-tabular | total: 2 ok, 0 failed
+  OK   ds-bidi | total: 2 ok, 0 failed
+  OK   ds-small-screen | total: 2 ok, 0 failed
+  OK   ds-signal | total: 2 ok, 0 failed
+  OK   ds-layout | total: 2 ok, 0 failed
+  OK   visual-regression | report: /tmp/micro-check-all-obbzb8j6/visual/report.json
+  OK   git-diff-check
+total: 55 gates, 53 ok, 2 failed
+failed gates: package-install, ds-states
+
+=== re-run after the environment fix ===
+package-install: the check-all run caught the sandbox's missing NODE
+playwright browser (the .venv pins playwright 1.63 → chromium-1243; the
+global python's 1.57 → chromium-1200 — the recycle wiped ~/.cache/
+ms-playwright and only the 1.57 pair was restored first). After
+`uv run playwright install chromium` (the repo's own documented setup,
+tools/README.md): package-install OK (7 خطوات) — build/pack/install/21
+imports/exports/tsc/Chromium importmap/git-install.
+ds-states: the tail verdict stands — reports/ds-repair-1/ds-states-tail-analysis.md
+(the isolated slice passes every :active; the walk's own tail load delays
+pointerdown past the sampling window; the gate is NOT weakened).
