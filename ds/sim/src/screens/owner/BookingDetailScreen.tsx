@@ -221,7 +221,12 @@ export function BookingDetailScreen() {
             </Well>
           </Section>
         ) : null}
-        <ActivityLogOf b={b} viewer="owner" />
+        {/* إصلاح جولة المراجعة 0.10.4 (سجل #10ب): عنوان قسم «السجل» —
+            المواصفة O-10/D-06 تسما قسمًا من أقسام الشاشة، وكان يُرسم بلا
+            عنوان بين أقسامها المعنونة. */}
+        <Section label="السجل">
+          <ActivityLogOf b={b} viewer="owner" />
+        </Section>
         <p className="sim-delivery-empty__line">
           أُرسل {dayDisplay(b.events.requestedAt)} من {projectNameOf(b)}
         </p>

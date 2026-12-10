@@ -176,7 +176,12 @@ export function DriverBookingScreen() {
             </Well>
           </Section>
         ) : null}
-        <ActivityLogOf b={b} viewer="driver" />
+        {/* إصلاح جولة المراجعة 0.10.4 (سجل #10ب): عنوان قسم «السجل» —
+            المواصفة O-10/D-06 تسما قسمًا من أقسام الشاشة، وكان يُرسم بلا
+            عنوان بين أقسامها المعنونة. */}
+        <Section label="السجل">
+          <ActivityLogOf b={b} viewer="driver" />
+        </Section>
       </div>
       {menuOpen ? (
         <DriverMenuSheet
