@@ -123,6 +123,8 @@ describe('جولة المستخدم — Ask يجيب من البيانات ال�
     await press(screen.getAllByRole('button', { name: 'اسأل Micro' })[0]!);
     await askQuestion('كم في الصناديق الآن؟');
     expect(screen.queryByText(/595\.500/)).toBeNull();
-    expect(screen.getAllByText('—').length).toBeGreaterThanOrEqual(1);
+    // إصلاح سجل #5: المخفي يعرضه Money «•••• د» (قاعدة الصدق §8) لا «—».
+    // الرمز والوحدة عنصران منفصلان داخل Money — نبحث عن الرمز نفسه.
+    expect(screen.getAllByText('••••').length).toBeGreaterThanOrEqual(1);
   });
 });

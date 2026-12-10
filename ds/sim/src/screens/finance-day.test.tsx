@@ -174,7 +174,8 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     // ورقة الصندوق تحمل رصيده (القسم خلفها FundCard الحقيقية بلا سطر رصيد)
     expect(screen.getAllByText('الرصيد الآن').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('حركة لم تُحفظ على هذا الصندوق')).toBeTruthy();
-    await press(screen.getByText(/مسودة 7 د/));
+    // إصلاح سجل #5: المبلغ عبر Money داخل الصف («7 د مسودة»).
+    await press(screen.getAllByText(/مسودة/).find((el) => el.tagName === 'SPAN') ?? screen.getAllByText(/مسودة/)[0]);
     await press(screen.getByText('تجاهل المسودة'));
     expect(screen.queryByText(/طباعة/)).toBeNull();
   });

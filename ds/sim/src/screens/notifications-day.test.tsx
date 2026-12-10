@@ -30,15 +30,16 @@ describe('جولة المستخدم — الجرس يقرأ', () => {
     await press(screen.getByText('ورشة الياسمين للخياطة'));
     await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
     // §5.2.9 + عيب جولة التصليح 7هـ: عناوين إنسانية بلا رموز داخلية —
-    // مثال BRIEF §12: «وصل عرض سعر من عمر الزعبي».
-    expect(screen.getByText('وصل عرض سعر من عمر الزعبي 3 د')).toBeTruthy();
+    // مثال BRIEF §12: «وصل عرض سعر من عمر الزعبي» حرفًا (إصلاح سجل #6:
+    // بلا مبلغ يركَّب من الحالة الحية فعرض «0 د» بعد قبول العرض).
+    expect(screen.getByText('وصل عرض سعر من عمر الزعبي')).toBeTruthy();
     expect(screen.getByText('عرض السعر ينتهي قريبًا')).toBeTruthy();
     expect(screen.getByText('نتيجة حجز التوصيل')).toBeTruthy();
     // النقاط للغير مقروءة (3)
     // نقطة غير المقروء من NotificationCenter الحقيقية
     expect(document.querySelectorAll('.mds-notification-dot').length).toBe(3);
     // الضغط على إشعار ت1 يفتح ورقة ت1 ويقرأه
-    await press(screen.getByText('وصل عرض سعر من عمر الزعبي 3 د'));
+    await press(screen.getByText('وصل عرض سعر من عمر الزعبي'));
     expect(document.querySelector('.mds-sheet')?.getAttribute('aria-label')).toContain('ت1');
   });
 
