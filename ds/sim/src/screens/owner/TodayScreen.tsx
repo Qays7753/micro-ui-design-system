@@ -182,7 +182,10 @@ export function TodayScreen() {
             </span>
           }
           debt={TODAY_SOURCE(todayMovementsCount)}
-          onDismiss={() => dispatch({ type: 'ui/navigate', screen: 'movements' })}
+          /* إصلاح جولة المراجعة 0.10.4 (سجل #4): المدخل من «اليوم» forward —
+             كان يفتح «الحركات» بلا prevScreen فيصمت زر الرجوع ورجوع المتصفح
+             يخرج من التطبيق (ui/navigate: sub يتطلب kind:'forward'). */
+          onDismiss={() => dispatch({ type: 'ui/navigate', screen: 'movements', kind: 'forward' })}
           onChange={(visible) => dispatch({ type: 'amountsHidden/set', hidden: !visible })}
         />
         {/* §6.3 بند 10 + §3.3: الإجراءات جزء من الصفحة تحت البطل —

@@ -9,6 +9,7 @@ import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, moneyText, whenLine } from '../parts';
+import { SCREEN_NAMES } from '../../texts';
 import { FUNDS, MOVEMENT_OP_WORDS } from '../../data';
 import { dateDisplay } from '../../format';
 import { SimEdgeBack } from '../../motion/edgeBack';
@@ -28,6 +29,9 @@ function groupNet(list: readonly { amount: number; type: string }[]): number {
 export function MovementsScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
+  // إصلاح جولة المراجعة 0.10.4 (سجل #4): تسمية الرجوع من الشاشة التي جاء
+  // منها فعليًا (اليوم أو المالية) — نمط SettingsScreens نفسه.
+  const prevName = SCREEN_NAMES[state.ui.prevScreen ?? 'finance'] ?? 'المالية';
   const [query, setQuery] = useState('');
   const [types, setTypes] = useState<string[]>([]);
 
@@ -55,12 +59,12 @@ export function MovementsScreen() {
   return (
     <SimEdgeBack>
     <div className="sim-screen" data-sim-screen-body="movements">
-      <ContextBarShell backTo="المالية" />
+      <ContextBarShell backTo={prevName} />
       <PageHeader
         label="الحركات"
         leading={
           <IconButton
-            label="رجوع إلى المالية"
+            label={`رجوع إلى ${prevName}`}
             onPress={() => dispatch({ type: 'ui/back' })}
           >
             <BackIcon size={24} />
