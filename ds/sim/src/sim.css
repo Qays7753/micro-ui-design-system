@@ -294,6 +294,18 @@ body {
   justify-content: center;
 }
 
+/* إصلاح جولة المراجعة 0.10.4 (سجل #8): مربع الكيان نفسه لأيقونتا
+   المراجع والزائر — نفس مقاس واستدارة وخلفية EntityMark 44. */
+.sim-role__icon-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mds-size-entity-44);
+  height: var(--mds-size-entity-44);
+  border-radius: var(--mds-radius-entity-44);
+  background-color: var(--mds-color-entity-bg);
+}
+
 .sim-role__footer {
   display: flex;
   justify-content: center;
@@ -339,7 +351,10 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-16);
-  padding: var(--mds-space-16);
+  /* إصلاح جولة المراجعة 0.10.4 (سجل #7): النص عموده واحد مع ترويسة
+     الورقة (20) — كان الحشو الداخلي 16 يزيح عمود النص عن الترويسة بلا
+     بطاقة مرئية تبرر الإزاحة. */
+  padding: var(--mds-space-16) 0;
   border-radius: var(--mds-radius-lg);
   background-color: var(--mds-color-surface-well);
 }
@@ -1216,7 +1231,9 @@ button.sim-later--tap {
 .sim-answer-msg { padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline); background: var(--mds-color-surface); border-radius: var(--mds-radius-sm); }
 .sim-arrival-target { display: inline-flex; align-items: center; gap: var(--mds-space-8); padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline); background: var(--mds-color-brand-anchor); color: var(--mds-color-on-anchor); border-radius: var(--mds-radius-md); }
 
-/* ت16 — صف الاستماع في ورقة Ask: الرمز 28 + VoiceInput وزن البدء. */
+/* ت16 — صف الاستماع في ورقة Ask: الرمز 28 + VoiceInput وزن البدء.
+   إصلاح جولة المراجعة 0.10.4 (سجل #9): الحقل سطر كامل خاص به (flex-basis
+   100%) — كان min-width:180 في صف 246 يلتف ويترك فجوة 146 بجوار الزر. */
 .sim-ask-voice {
   display: flex;
   align-items: center;
@@ -1224,8 +1241,8 @@ button.sim-later--tap {
   gap: var(--mds-space-8);
 }
 .sim-ask-voice__input {
-  flex: 1;
-  min-width: 180px;
+  flex: 1 1 100%;
+  min-width: 0;
 }
 .sim-ask-thinking {
   display: flex;

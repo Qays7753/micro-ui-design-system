@@ -82,11 +82,16 @@ export function RoleScreen({ onOpenPanel }: { onOpenPanel?: () => void } = {}) {
               caption={row.roleLabel}
               leading={
                 row.icon ? (
-                  row.role === 'reviewer' ? (
-                    <ReviewIcon size={24} />
-                  ) : (
-                    <NavMarketIcon size={24} />
-                  )
+                  /* إصلاح جولة المراجعة 0.10.4 (سجل #8): أيقونتا المراجع والزائر
+                     داخل مربع الكيان نفسه (44×44 بنصف قطره وخلفيته) — كانت
+                     أيقونة 24 مكشوفة فتكسر إيقاع بدايات الصفوف الخمسة. */
+                  <span className="sim-role__icon-mark" aria-hidden="true">
+                    {row.role === 'reviewer' ? (
+                      <ReviewIcon size={24} />
+                    ) : (
+                      <NavMarketIcon size={24} />
+                    )}
+                  </span>
                 ) : (
                   <EntityMark value={row.name} />
                 )
