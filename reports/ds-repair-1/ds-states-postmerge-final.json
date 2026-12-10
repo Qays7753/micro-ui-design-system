@@ -1,0 +1,63 @@
+{
+  "gate": "ds-states",
+  "target": "/home/z/my-project/repo",
+  "exit": 1,
+  "checks": [
+    {
+      "id": "ds-states/interaction/chromium",
+      "ok": true,
+      "detail": "700 interactive elements, every :active and :disabled differs from rest"
+    },
+    {
+      "id": "ds-states/interaction/webkit",
+      "ok": false,
+      "detail": "700 interactive elements, 8 violations"
+    },
+    {
+      "id": "ds-states/violation/webkit",
+      "ok": false,
+      "detail": "«ورشة الياسمين للخياطةورش» ورقة لا تُغلق (Escape والخلفية كلاهما يفشل — 23.11/23.15)"
+    },
+    {
+      "id": "ds-states/violation/webkit",
+      "ok": false,
+      "detail": "«ورشة الياسمين للخياطةورش» ورقة لا تُغلق (Escape والخلفية كلاهما يفشل — 23.11/23.15)"
+    },
+    {
+      "id": "ds-states/violation/webkit",
+      "ok": false,
+      "detail": "<button> «يزن القضاة، سائق. الحساب والإعدا» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)"
+    },
+    {
+      "id": "ds-states/violation/webkit",
+      "ok": false,
+      "detail": "«ورشة الياسمين للخياطةورش» ورقة لا تُغلق (Escape والخلفية كلاهما يفشل — 23.11/23.15)"
+    },
+    {
+      "id": "ds-states/violation/webkit",
+      "ok": false,
+      "detail": "«سسلمى الحورانيورشة الياس» ورقة لا تُغلق (Escape والخلفية كلاهما يفشل — 23.11/23.15)"
+    },
+    {
+      "id": "ds-states/violation/webkit",
+      "ok": false,
+      "detail": "«سسلمى الحورانيورشة الياس» ورقة لا تُغلق (Escape والخلفية كلاهما يفشل — 23.11/23.15)"
+    },
+    {
+      "id": "ds-states/violation/webkit",
+      "ok": false,
+      "detail": "<button> «إغلاق» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)"
+    },
+    {
+      "id": "ds-states/violation/webkit",
+      "ok": false,
+      "detail": "<button> «التاريخ: اليوم، 27 تشرين الثاني » shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)"
+    },
+    {
+      "id": "ds-states/exempt-scope-fixture",
+      "ok": true,
+      "detail": "bare data-ds-exempt stays scanned; view-toggle excluded"
+    }
+  ],
+  "failed": 9
+}
