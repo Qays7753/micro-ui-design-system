@@ -11,6 +11,7 @@ import { scrollToTopOf } from '../motion/scrollRestore';
 import type { ReactNode } from 'react';
 import {
   AskAboutThis,
+  AskButton,
   BackIcon,
   ChartIcon,
   ContextBar,
@@ -46,9 +47,10 @@ import type { Screen } from '../state/types';
 import { useLiveExpiry } from '../motion/useLiveExpiry';
 import { SIM_OPENED_AT } from '../clock';
 import { QUICK_ACTIONS, TODAY_LINE } from '../texts';
-// AskButton المعدّل (ملحق 1.1 §2/§3) — نموذج بنفس الأسماء والخصائص حتى
-// يدخل المكتبة (ds/src لا يُعدّل من المحاكاة — DIAGNOSIS-PHONE للوكيل الأول).
-import { AskButton } from '../motion/askButton';
+// AskButton من المكتبة كما هو (ملحق 1.1 §2/§3 — الدفعة الثانية، البند 8):
+// النموذج المؤقت ds/sim/src/motion/askButton حُذف بعد دخول المكوّن
+// ds/src/components/AskButton — الغلاف يبقى هنا للجسور المحاكاة فقط
+// (data-sim-ask-target لطبقة الوصول و data-sim-ask-loading للتفكير ت17).
 import { todayISO } from '../state/clock';
 
 /** The internal marker at an unbuilt component's place (SA7's rule).

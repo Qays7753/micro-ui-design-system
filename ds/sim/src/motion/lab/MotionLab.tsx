@@ -14,6 +14,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AmountVisibilityProvider,
+  AskButton,
   ClearIcon,
   IconButton,
   Money,
@@ -38,7 +39,6 @@ import { useLiveExpiry } from '../useLiveExpiry';
 import { MicroSymbol } from '../MicroSymbol';
 import { MICRO_SYMBOL_SIZE } from '../tokens';
 import { SymbolArrival, type ArrivalKind } from '../arrival';
-import { AskButton } from '../askButton';
 import { SaveButton } from '../saveButton';
 import { useSkeletonGate } from '../skeletonGate';
 import { setSimulatedReduced } from '../reducedSim';
@@ -492,7 +492,7 @@ function ArrivalDemo() {
   return (
     <span data-lab-arrival={kind ?? 'none'}>
       <div ref={targetRef} className="sim-arrival-target" data-lab-arrival-target="yes">
-        <AskButton showLabel />
+        <AskButton showLabel onPress={() => {}} />
         <span>الهدف (AskButton 1.1)</span>
       </div>
       <button
@@ -538,6 +538,7 @@ function InviteDemo() {
       <AskButton
         key={runId}
         showLabel
+        onPress={() => {}}
         invite={armed}
         inviteAllowed={() => true}
         onInviteEnd={(played) => setEnd(played ? 'لُعبت onInviteEnd(true)' : 'أُلغيت onInviteEnd(false)')}

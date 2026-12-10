@@ -1187,12 +1187,13 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 
 /* بلاطة AskButton وتسمية «اسأل» مخفيتان طوال الطبقة (ق1: الزر الهدف
    مخفي حتى النهاية): البلاطة opacity 0→1 في xs عند 880 (ح33: 240–360)،
-   والتسمية opacity 0→1 في sm بعد 1000 — الصفات على غلاف الزر من الأداة. */
-[data-sim-ask-tile][data-sim-ask-tile-in='hidden'] .sim-ask-tile-btn {
+   والتسمية opacity 0→1 في sm بعد 1000 — الصفات على غلاف الزر من الأداة.
+   الزر نفسه الآن مكوّن المكتبة (‎.mds-ask-button‎) — الانتقال على أصنافه. */
+[data-sim-ask-tile][data-sim-ask-tile-in='hidden'] .mds-ask-button {
   opacity: 0;
 }
 
-[data-sim-ask-tile][data-sim-ask-tile-in='enter'] .sim-ask-tile-btn {
+[data-sim-ask-tile][data-sim-ask-tile-in='enter'] .mds-ask-button {
   animation: ds-ask-tile-in var(--ds-motion-duration-xs, 120ms) var(--ds-motion-ease-micro, ease) both;
 }
 
@@ -1206,7 +1207,7 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   }
 }
 
-[data-sim-ask-tile][data-sim-ask-label-in='enter'] .sim-ask-label {
+[data-sim-ask-tile][data-sim-ask-label-in='enter'] .mds-ask-label {
   animation: ds-ask-label-in var(--ds-motion-duration-sm, 200ms) var(--ds-motion-ease-micro, ease) both;
 }
 
@@ -1220,151 +1221,6 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   }
 }
 
-/* ح41 الدعوة (ملحق 1.1 §3) — على AskButton: الدوران على svg نفسه
-   (−360 في 1200 بـmove — تحويل من الأداة) والإزاحة على الوحدات:
-   0% 0 ← 35% 24 (micro) ← 65% 24 ← 100% 0 (move)، وmodule-right
-   1280 (الإشارة 80 أخيرة) فتستقر آخراً. */
-.sim-ask-invite[data-sim-invite='playing'] .ds-m {
-  animation: ds-invite-module var(--ds-motion-invite-ms, 1200ms) both;
-}
-
-.sim-ask-invite[data-sim-invite='playing'] [data-module='right'] .ds-m {
-  animation-duration: calc(var(--ds-motion-invite-ms, 1200ms) + var(--ds-motion-invite-signal-extra, 80ms));
-}
-
-@keyframes ds-invite-module {
-  0% {
-    transform: translateY(0);
-    animation-timing-function: var(--ds-motion-ease-micro, ease);
-  }
-
-  35% {
-    transform: translateY(calc(var(--ds-motion-invite-offset, 24) * -1px));
-    animation-timing-function: linear;
-  }
-
-  65% {
-    transform: translateY(calc(var(--ds-motion-invite-offset, 24) * -1px));
-    animation-timing-function: var(--ds-motion-ease-move, ease);
-  }
-
-  100% {
-    transform: translateY(0);
-  }
-}
-
-/* تقليل الحركة — ح41: بلا دوران وبلا إزاحة؛ خلفية البلاطة تتلوّن مرة:
-   surface → brand-selected-bg → surface (0/30/70/100%) في 1200. */
-[data-ds-motion-reduced='true'] .sim-ask-invite[data-sim-invite='playing'] .ds-m {
-  animation: none;
-}
-
-[data-ds-motion-reduced='true'] .sim-ask-invite[data-sim-invite='playing'] .sim-ask-tile-face {
-  animation: ds-invite-reduced var(--ds-motion-invite-ms, 1200ms) ease-in-out both;
-}
-
-@keyframes ds-invite-reduced {
-  0% {
-    background-color: var(--mds-color-surface);
-  }
-
-  30% {
-    background-color: var(--mds-color-brand-selected-bg);
-  }
-
-  70% {
-    background-color: var(--mds-color-brand-selected-bg);
-  }
-
-  100% {
-    background-color: var(--mds-color-surface);
-  }
-}
-
-/* AskButton المعدَّل (ملحق 1.1 §2) — النموذج في المحاكاة بنفس الأسماء:
-   بلاطة مرئية 40×40 داخل زرٍ منطقة لمسه 48×48 فعلية (الحشوة 4×2 — قرار
-   المالك 2026-12-06: الحكم بمنطقة اللمس الفعلية لا بالحجم المرسوم؛
-   المكوّن الذي يوسّع منطقة لمسه إلى 48 ناجح). البلاطة خلفية surface وحد
-   hairline بلون surface-edge وr-md 12، والرمز 24 بألوانه الأصلية؛
-   والتسمية «اسأل» كبسولة بارتفاع 40: حشوة البداية 8 والنهاية 12، الرمز
-   24 ثم 8 ثم label-strong بلون text-primary. الضغط ح02 على البلاطة كلها. */
-.sim-ask-tile-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 48px; /* منطقة اللمس الفعلية (ف-ح8): البلاطة 40 + الحشوة 2×4 */
-  min-width: 48px;
-  margin: 0;
-  padding: 4px;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.sim-ask-tile-face {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: var(--ds-motion-ask-button, 40px);
-  min-width: var(--ds-motion-ask-button, 40px);
-  padding-inline: 0;
-  border: 1px solid var(--mds-color-surface-edge);
-  border-radius: var(--mds-radius-md, 12px);
-  background-color: var(--mds-color-surface);
-  transition:
-    transform var(--ds-motion-duration-press, 80ms) var(--ds-motion-ease-micro, ease),
-    background-color var(--ds-motion-duration-press-out, 160ms) var(--ds-motion-ease-micro, ease);
-}
-
-.sim-ask-tile-face svg {
-  width: var(--ds-motion-ask-button-symbol, 24px);
-  height: var(--ds-motion-ask-button-symbol, 24px);
-  flex: none;
-}
-
-/* الموسّع (showLabel): كبسولة بحشوة البداية 8 والنهاية 12 (§2-2) —
-   والبلاطة الرمزية بلا حشوة فتكون 40×40 بالضبط (ق1 §2). */
-.sim-ask-tile-btn[data-sim-ask-labeled] .sim-ask-tile-face {
-  padding-inline: 8px 12px;
-}
-
-.sim-ask-tile-btn:active .sim-ask-tile-face,
-.sim-ask-tile-btn[data-pressed] .sim-ask-tile-face {
-  transform: scale(var(--ds-motion-press-scale-button, 0.96));
-  background-color: var(--mds-color-surface-pressed);
-}
-
-.sim-ask-tile-btn:focus-visible {
-  outline: var(--mds-border-focus-ring-width, 2px) solid var(--mds-role-focus-ring);
-  outline-offset: var(--mds-border-focus-ring-offset, 2px);
-}
-
-.sim-ask-label {
-  font-family: var(--mds-type-label-strong-font, inherit);
-  font-size: var(--mds-type-label-strong-size, 0.875rem);
-  line-height: var(--mds-type-label-strong-line, 1.25rem);
-  font-weight: var(--mds-type-label-strong-weight, 600);
-  color: var(--mds-color-text-primary);
-  white-space: nowrap;
-}
-
-/* الانطواء بعد أول فتح Ask (§2-3): exit.sm على التسمية فقط — البلاطة
-   تأخذ عرضها الجديد عند إغلاق اللوحة بلا قصّ (ح39 بلا قصّ). */
-.sim-ask-anchor[data-sim-ask-label-fold='true'] .sim-ask-label {
-  animation: ds-ask-label-fold var(--ds-motion-exit-sm, 120ms) var(--ds-motion-ease-exit, ease) both;
-}
-
-@keyframes ds-ask-label-fold {
-  from {
-    opacity: 1;
-  }
-
-  to {
-    opacity: 0;
-  }
-}
 /* === بند 1 (ملاحظات المالك 0.3.14) — تلاشٍ بين طريقتي عرض الطلبات ===
    «القائمة» و«التقويم» طريقتا عرض لنفس الشاشة: العنوان والمبدّل وشريط
    التبويبات ثابتة، والمحتوى تحت المبدّل يتبدل بتلاشٍ ح10 **بلا انزياح**
@@ -1435,8 +1291,7 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 /* ت17 — AskButton والتفكير (جسر CSS): الطلب جارٍ واللوحة مغلقة — الرمز
    يدور بخطوة ح35 (−90 كل 240 move + توقف 120 = دورة 360). الجسر يعبر
    إغلاق اللوحة لأن الحالة في المخزن (ui.askPending). */
-[data-sim-ask-loading] .mds-ask-button svg,
-[data-sim-ask-loading] .sim-ask-tile-btn svg {
+[data-sim-ask-loading] .mds-ask-button svg {
   animation: sim-ask-think calc(var(--ds-motion-duration-sm, 200ms) + 160ms) infinite;
 }
 @keyframes sim-ask-think {
@@ -1452,8 +1307,7 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 }
 html[data-ds-motion-reduced='true'] [data-sim-ask-loading] .mds-ask-button svg,
 html[data-sim-motion='off'] [data-sim-ask-loading] .mds-ask-button svg,
-[data-ds-motion-tier='light'] [data-sim-ask-loading] .mds-ask-button svg,
-[data-sim-ask-loading] .sim-ask-tile-btn svg {
+[data-ds-motion-tier='light'] [data-sim-ask-loading] .mds-ask-button svg {
   animation: none;
 }
 
