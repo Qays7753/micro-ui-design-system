@@ -1,2 +1,2 @@
-PASS ds-lab-fresh/freshness | previews/ds-lab/standalone.html byte-identical to a fresh 'build:standalone' build (1359413 bytes)
+PASS ds-lab-fresh/freshness | previews/ds-lab/standalone.html byte-identical to a fresh 'build:standalone' build (1359470 bytes)
 total: 1 ok, 0 failed
