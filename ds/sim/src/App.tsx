@@ -152,7 +152,7 @@ function Shell() {
             في أي انتقال، والحجز بارتفاعه الفعلي (م2-ب) تحت. */}
         <SimTabBar />
       </div>
-      <SharedSheets />
+      <SharedSheets onNotice={setToast} />
       {/* المجموعة 3 (MAIN-SCREENS §5): لوحة الحساب الجانبية — مدخلها مربع
           الحساب وحده، وتركيبها في AccountPanel، وتُركَّب دائمًا (حالتها
           accountPanel في المخزن) فالورقة المفتوحة منها ترتفع فوقها
