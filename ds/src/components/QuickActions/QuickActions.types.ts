@@ -34,7 +34,13 @@ export type QuickActionsLayout = 'row' | 'list' | 'grid' | 'pair';
 export interface QuickActionsProps {
   items: QuickActionItem[];
   /** `row` under the page header; `list` inside the new-operation sheet;
-   *  `grid`/`pair` on the main screens (MAIN-SCREENS 3.3/3.4). */
+   *  `grid`/`pair` on the main screens (MAIN-SCREENS 3.3/3.4).
+   *
+   *  @deprecated passing 'pair' — N4 of DESIGN-STANDARD 4.0 (القرار 47):
+   *  two big tiles for two actions are replaced by the host-composed
+   *  action row (P6.1: two `Button` size="sm" in a wrapping flex row).
+   *  The 'pair' value is deleted in the rollout's final stage (B4/A13)
+   *  after check 30 proves nothing uses it; no new usage. */
   layout?: QuickActionsLayout;
   /** The group name for the screen reader (§2.1 item 3). */
   label?: string;

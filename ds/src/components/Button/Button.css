@@ -108,6 +108,19 @@
   color: var(--mds-color-brand-text);
 }
 
+/* القرار 37 (P6.1, ت-ع14): tone="anchor" on SECONDARY — the action-row
+   primary next to a HeroSurface. The hero is the screen's one dark block
+   (MAIN-SCREENS 3.1), so its action is an outlined petroleum draft:
+   border.draft in brand-anchor over the surface background, and the
+   label/ink in brand-anchor; the caller's leading icon carries the Fill
+   weight (which this rule keeps visible by never recoloring the icon
+   slot). Presses like the canvas secondary: surface-pressed fill. */
+.mds-button--secondary.mds-button--tone-anchor {
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-draft) solid var(--mds-color-brand-anchor);
+  color: var(--mds-color-brand-anchor);
+}
+
 .mds-button--danger {
   background-color: transparent;
   color: var(--mds-color-status-problem-fg);
@@ -128,6 +141,13 @@
    background is the surface, not brand-selected-bg). */
 .mds-button--secondary.mds-button--on-canvas:active,
 .mds-button--secondary.mds-button--on-canvas[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* القرار 37: the anchor-toned secondary presses like the canvas one —
+   surface-pressed under the same draft border. */
+.mds-button--secondary.mds-button--tone-anchor:active,
+.mds-button--secondary.mds-button--tone-anchor[data-pressed] {
   background-color: var(--mds-color-surface-pressed);
 }
 

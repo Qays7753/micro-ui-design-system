@@ -1,5 +1,7 @@
 # Button
 
+الحالة: مسودة
+
 زر الفعل (الموجز 9.3، 23.2، 23.3، 23.24(1)).
 
 ## الخصائص (23.18)
@@ -7,6 +9,7 @@
 | الخاصية | القيم | ملاحظات |
 |---|---|---|
 | `variant` | `primary` · `secondary` · `text` · `danger` | الخطر أحمر نصي؛ يمتلئ داخل `ConfirmSheet` فقط (S7) |
+| `tone`† | `anchor` | **القرار 37 (P6.1):** على `secondary` فقط — حد `border.draft` بلون `brand-anchor` وحبر وأيقونة بلونه، خلفية `surface`. في صف الأفعال حين في الشاشة `HeroSurface`، مكان الزر الممتلئ. على `primary`/`text`/`danger` لا أثر. مسودة (الجزء 12 من المعيار) |
 | `mode` | `surface` · `canvas` · `focus` | أين يركب الزر (1.7 ت3 + ق1/ج2 من VISUAL-REVIEW-1.0): الثانوي على `canvas` يأخذ خلفية `surface` وحد `hairline` لأن `brand-selected-bg` على الأرضية 1.02:1؛ والثانوي على **سطح التركيز** (`mode="focus"`) المعالجة نفسها لأن الخلفية هناك `role.surface-focus` = `brand-selected-bg` نفسها |
 | `size` | `md` (52) · `sm` (44 داخل منطقة لمس 48) | استدارتان 12 و12 (`radius.md` و`radius.inset` بعد الملحق 1.7)، حشوتان 20 و16 |
 | `density` | `regular` · `large` | كثافة السائق (2.3.3، الوحدة أ2): `md`+`large` على `size.touch-driver` (56) و`sm`+`large` على `size.button-compact-large` (48، ولمسها 56 من الصف الحاوي). الخط لا يكبر — التكبير للإصبع لا للعين. تُقرأ من `DensityProvider` في جذر واجهة السائق، والخاصية الصريحة تغلبها |

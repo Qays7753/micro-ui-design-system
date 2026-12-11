@@ -4206,6 +4206,66 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "تركيب شاشة المالية";
     };
+    'lab.h.actionRow': {
+        readonly kind: "title";
+        readonly text: "صف الأفعال (P6.1)";
+    };
+    'actionRow.ordersPrimary': {
+        readonly kind: "button";
+        readonly text: "أضف طلباً لليوم";
+    };
+    'actionRow.ordersPrimaryThursday': {
+        readonly kind: "help";
+        readonly text: "أضف طلباً ليوم الخميس";
+    };
+    'actionRow.ordersSecondary': {
+        readonly kind: "button";
+        readonly text: "المنتجات";
+    };
+    'actionRow.bookDelivery': {
+        readonly kind: "button";
+        readonly text: "احجز توصيلاً";
+    };
+    'actionRow.driverBalances': {
+        readonly kind: "button";
+        readonly text: "مبالغ لدى السائقين";
+    };
+    'actionRow.ordersGroup': {
+        readonly kind: "screen-reader";
+        readonly text: "إجراءات الطلبات";
+    };
+    'actionRow.deliveryGroup': {
+        readonly kind: "screen-reader";
+        readonly text: "إجراءات التوصيل";
+    };
+    'actionRow.addFull': {
+        readonly kind: "screen-reader";
+        readonly text: "أضف طلباً ليوم الخميس 24/12/2026";
+    };
+    'actionRow.heroPendingYou': {
+        readonly kind: "badge";
+        readonly text: "بانتظار قرارك";
+    };
+    'state.oneButton': {
+        readonly kind: "badge";
+        readonly text: "زر واحد";
+    };
+    'state.twoButtons': {
+        readonly kind: "badge";
+        readonly text: "زران";
+    };
+    'state.withHero': {
+        readonly kind: "help";
+        readonly text: "مع بطل — الأول tone=anchor";
+    };
+    'state.noHero': {
+        readonly kind: "help";
+        readonly text: "بلا بطل — الأول primary";
+    };
+    'state.rowDisabled': {
+        readonly kind: "badge";
+        readonly text: "الأول معطّل";
+    };
     'order.delivery': {
         readonly kind: "badge";
         readonly text: "التسليم";
