@@ -39,6 +39,7 @@ import './Button.css';
 export function Button({
   variant = 'primary',
   mode = 'surface',
+  tone,
   size = 'md',
   density,
   loading = false,
@@ -139,6 +140,7 @@ export function Button({
     effectiveDensity === 'large' ? 'mds-button--large' : '',
     mode === 'canvas' ? 'mds-button--on-canvas' : '',
     mode === 'focus' ? 'mds-button--on-focus' : '',
+    tone === 'anchor' && variant === 'secondary' ? 'mds-button--tone-anchor' : '',
     isPressed ? 'mds-button--pressed' : '',
     sending ? 'mds-button--saving' : '',
     saved ? 'mds-button--saved' : '',

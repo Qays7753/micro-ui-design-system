@@ -33,6 +33,28 @@ describe('Button (BRIEF 9.3, 23.2, 23.3)', () => {
     expect(ButtonStates).toContain('danger');
   });
 
+  it('tone="anchor" rides the SECONDARY only — the draft border class, none on the filled variants (القرار 37, P6.1)', () => {
+    // On secondary: the class carries the treatment (border.draft in
+    // brand-anchor + brand-anchor ink over the surface background).
+    const anchor = render(<Button variant="secondary" tone="anchor">{LABEL}</Button>);
+    expect(anchor.container.querySelector('.mds-button--secondary.mds-button--tone-anchor')).not.toBeNull();
+    anchor.unmount();
+    // On the other three variants the tone is inert — the class never
+    // rides them (a filled primary next to a hero is the case the rule
+    // exists to REPLACE, so it must not appear half-styled either).
+    for (const variant of ['primary', 'text', 'danger'] as const) {
+      const inert = render(<Button variant={variant} tone="anchor">{LABEL}</Button>);
+      expect(inert.container.querySelector('.mds-button--tone-anchor')).toBeNull();
+      inert.unmount();
+    }
+    // CSS contract: the anchor rule paints surface + border.draft +
+    // brand-anchor ink, and presses to surface-pressed like ت3's canvas
+    // secondary (same resting surface).
+    const css = readFileSync(join(__dirname, 'Button.css'), 'utf8');
+    expect(css).toMatch(/\.mds-button--secondary\.mds-button--tone-anchor\s*\{[^}]*--mds-border-draft[^}]*--mds-color-brand-anchor/);
+    expect(css).toMatch(/mds-button--tone-anchor\[data-pressed\][^}]*--mds-color-surface-pressed/);
+  });
+
   it('supports the sm size with the compact classes (23.3)', () => {
     const { container } = render(<Button size="sm">{LABEL}</Button>);
     expect(container.querySelector('.mds-button--sm')).not.toBeNull();

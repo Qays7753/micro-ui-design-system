@@ -132,13 +132,13 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     .find((b) => b.textContent?.trim() === '30')!);
   await act(async () => { await new Promise((r) => setTimeout(r, 120)); });
   expect(screen.getAllByText(/طلب 1203/).length).toBeGreaterThanOrEqual(1);
-  expect(screen.getByText(/الاثنين 30\/11/)).toBeTruthy();
-  // 29/11 (الأحد) فيه 1195 — عنوان اليوم الكامل وصفوفه.
+  expect(screen.getByText(/30\/11/)).toBeTruthy();
+  // 29/11 فيه 1195 — التاريخ رقماً (قرار 36) وصفوفه.
   await press([...document.querySelectorAll<HTMLElement>('.mds-month-grid button')]
     .find((b) => b.textContent?.trim() === '29')!);
   await act(async () => { await new Promise((r) => setTimeout(r, 120)); });
   expect(screen.getAllByText(/طلب 1195/).length).toBeGreaterThanOrEqual(1);
-  expect(screen.getByText(/الأحد 29\/11/)).toBeTruthy();
+  expect(screen.getByText(/29\/11/)).toBeTruthy();
   // يوم بلا طلبات: السطر والرابط (4.1) — 24/11 خالٍ في بيانات المحاكاة
   // (26/11 فيه 1186 المكتمل). صفوف اليومين السابقين تلفح خروجها أولًا
   // (120 لكل صف — ح15) فالسطر الفارغ يُنتظر لا يقرأ فورًا.

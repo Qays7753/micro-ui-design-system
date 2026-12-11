@@ -33,6 +33,7 @@ import {
   OrderRow,
   PeriodSwitcher,
   QuickActions,
+  StatusBadge,
   Surface,
   Toast,
   Section,
@@ -54,6 +55,7 @@ import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import { useToastExit } from '../../motion/toastMotion';
 import { scrollToTopOf } from '../../motion/scrollRestore';
 import { SIM_TODAY, orderStatusOf } from '../../data';
+import { agendaDayLabel } from '../../delivery/parts';
 import { dateDisplay, time12 } from '../../format';
 import type { Order, OrderStatus } from '../../data/types';
 
@@ -81,22 +83,6 @@ function isoToDmy(iso: string): string {
 function dmyToIso(dmy: string): string {
   const [d, m, y] = dmy.split('/');
   return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
-}
-
-/** أسماء أيام الأسبوع الكاملة لعناوين اليوم المحدد (§4.1 «الخميس 27/11»). */
-const WEEKDAY_FULL = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-
-function weekdayFullOf(iso: string): string {
-  const d = new Date(`${iso}T00:00:00Z`);
-  return WEEKDAY_FULL[d.getUTCDay()]!;
-}
-
-/** أيام الأسبوع القصيرة لأسماء المجموعات (أجندة 3.11: «اليوم · خميس 27/11»). */
-const WEEKDAY_SHORT = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
-
-function weekdayOf(iso: string): string {
-  const d = new Date(`${iso}T00:00:00Z`);
-  return WEEKDAY_SHORT[d.getUTCDay()]!;
 }
 
 /** بند 1 — تلاشٍ بين طريقتي العرض على نفس الشاشة (ح10 بلا انزياح):
@@ -227,16 +213,18 @@ export function OrdersScreen() {
     return [...byDay.entries()]
       .sort((a, b) => a[0].localeCompare(b[0]))
       .map(([date, dayOrders]) => ({
-        label: `${date === SIM_TODAY ? 'اليوم · ' : ''}${weekdayOf(date)} ${dateDisplay(date)?.split('/').slice(0, 2).join('/')}`,
+        // قرار 36: «اليوم» و«غداً» و«أمس» في رؤوس المجموعات، وباقي الأيام
+        // تاريخ رقماً «28/11» — لا اسم يوم.
+        label: agendaDayLabel(date),
         rows: dayOrders
           .sort((a, b) => (a.time ?? 'zz:zz').localeCompare(b.time ?? 'zz:zz'))
           .map((o) => ({
             label: o.customer,
             caption: `${o.content} · طلب ${o.id}`,
             time: time12(o.time) ?? dateDisplay(o.dueDate)?.split('/').slice(0, 2).join('/') ?? '—',
-            tone: statusOf(o).tone,
-            // كلمات مانج الخمس شارة الصف تحت الوقت (د3).
-            badge: statusOf(o).label,
+            // ج6: الشارة الحقيقية بنغمة حالتها وأيقونتها — لا نص رمادي عادي
+            // (كان badge نصًا فيرسمه العامود نصًا عاديًا).
+            badge: <StatusBadge tone={statusOf(o).tone} label={statusOf(o).label} />,
             onPress: () => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` }),
           })),
       }));
@@ -374,11 +362,12 @@ export function OrdersScreen() {
               if (typeof v === 'string') dispatch({ type: 'ui/selectDate', date: dmyToIso(v) });
             }}
           />
-          {/* §4.1: طلبات اليوم المحدد — عنوانه باسم اليوم الكامل وتاريخه
-              القصير وعدده، وصفوفه بالوقت (قرار المالك 2026-12-08: لا
-              DayTimeline ولا خط ساعات في «الطلبات» أبدًا). */}
+          {/* §4.1: طلبات اليوم المحدد — عنوانه بالتاريخ رقماً (قرار 36:
+              أسماء الأيام في رؤوس أعمدة التقويم وساعات العمل وحدها) وعدده
+              رقماً، وصفوفه بالوقت (قرار المالك 2026-12-08: لا DayTimeline
+              ولا خط ساعات في «الطلبات» أبدًا). */}
           <Section
-            label={`${weekdayFullOf(selected)} ${dateDisplay(selected)?.split('/').slice(0, 2).join('/')}`}
+            label={dateDisplay(selected)?.split('/').slice(0, 2).join('/') ?? ''}
             caption={selectedOrders.length}
           >
             {heldSelected.length ? (

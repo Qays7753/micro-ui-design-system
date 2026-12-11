@@ -4,7 +4,7 @@
  * fixed time sections with live sums, and every row at its MovementRow /
  * TransferRow place (batch-2, unbuilt — the internal marker).
  */
-import { BackIcon, Button, FilterChips, IconButton, Money, MovementRow, PageHeader, SearchField, TransferRow } from '@micro/ds';
+import { Button, FilterChips, Money, MovementRow, PageHeader, SearchField, TransferRow } from '@micro/ds';
 import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -59,17 +59,11 @@ export function MovementsScreen() {
   return (
     <SimEdgeBack>
     <div className="sim-screen" data-sim-screen-body="movements">
+      {/* ل7: رجوع واحد في الشريط (زر الرجوع الثاني داخل PageHeader حُذف —
+          كان الشريط يحمل واحداً والصفحة آخر تحته). */}
       <ContextBarShell backTo={prevName} />
       <PageHeader
         label="الحركات"
-        leading={
-          <IconButton
-            label={`رجوع إلى ${prevName}`}
-            onPress={() => dispatch({ type: 'ui/back' })}
-          >
-            <BackIcon size={24} />
-          </IconButton>
-        }
         trailing={
           <Button size="sm" variant="primary" onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOperation' })}>
             عملية جديدة

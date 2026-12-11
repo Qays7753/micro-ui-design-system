@@ -353,15 +353,18 @@ export function isPast(iso: string, now: string = SIM_NOW): boolean {
   return iso <= now;
 }
 
-/** المال للجمل: 3500 → «3.5 د» (compact مع trimZeros — 0.5.1: الصحيح بلا
- * كسور، وما فيه كسر يظهر كسره بلا الأصفار في آخره، ولا يُقرَّب أبدًا). */
+/** المال للجمل (ج3): «compact» — الفلوس بثلاث خانات حين توجد وبلا خانات
+ *  حين تكون صفراً، وفاصل آلاف يمنع التباس «82.500» بثمانين ألفاً، ولا
+ *  يُقرَّب أبدًا (قرار 25: trimZeros مهجور — كان يحذف أصفار الفلوس:
+ *  «3.5 د»، والصحيح «3.500»). الوحدة «د» عند من يستدعيها. */
 export function moneyD(fils: number): string {
   const sign = fils < 0 ? '-' : '';
   const abs = Math.abs(Math.trunc(fils));
   const int = Math.floor(abs / 1000);
   const frac = abs % 1000;
-  if (frac === 0) return `${sign}${int} د`;
-  return `${sign}${int}.${String(frac).replace(/0+$/, '')} د`;
+  const intGrouped = int.toLocaleString('en-US');
+  if (frac === 0) return `${sign}${intGrouped}`;
+  return `${sign}${intGrouped}.${String(frac).padStart(3, '0')}`;
 }
 
 /* ── 3.1: حلّ فترة الوصول ────────────────────────────────────────────── */
@@ -1084,7 +1087,7 @@ function codBlockOf(b: Booking, viewer: 'owner' | 'driver'): NextActionCard['cod
   const driver = driverName(b);
   return cod.driverHandedToOwner
     ? { line: `سجّل ${driver} أنه سلّمك المبلغ. أكّد إن استلمته.`, button: 'استلمت المبلغ' }
-    : { line: `لدى ${driver} ${moneyD(cod.amount)}.`, button: 'استلمت المبلغ' };
+    : { line: `لدى ${driver} ${moneyD(cod.amount)} د.`, button: 'استلمت المبلغ' };
 }
 
 function driverName(b: Booking): string {
@@ -1095,7 +1098,7 @@ function driverName(b: Booking): string {
 function codSentenceOf(b: Booking): string {
   const cod = b.cod;
   if (!cod) return '';
-  if (cod.collectedByDriver) return ` واستلم ${moneyD(cod.amount)}.`;
+  if (cod.collectedByDriver) return ` واستلم ${moneyD(cod.amount)} د.`;
   if (cod.notReceivedReason) return ` ولم يستلم المبلغ: ${cod.notReceivedReason}.`;
   return '';
 }
@@ -1122,10 +1125,10 @@ export function nextActionCard(b: Booking, viewer: 'owner' | 'driver', now: stri
         const pickupLine = t.pickup ? `الجلب ${dayDisplay(t.pickup)} ${clockOf(t.pickup)}. ` : '';
         if (b.expectedPrice != null && b.offeredPrice != null) {
           // ص2 — كان هناك سعر متوقع
-          return card('ص2', `وافق ${driver}، لكن بـ ${moneyD(b.offeredPrice)} بدل ${moneyD(b.expectedPrice)}.`, `${pickupLine}إن رفضت، يُلغى الطلب. وإن لم ترد، ينتهي ${clockOf(t.arrivalStart)}.`, { kind: 'action', label: `وافق بـ ${moneyD(b.offeredPrice)}` }, ['ارفض'], ['بلّغ الإدارة']);
+          return card('ص2', `وافق ${driver}، لكن بـ ${moneyD(b.offeredPrice)} د بدل ${moneyD(b.expectedPrice)} د.`, `${pickupLine}إن رفضت، يُلغى الطلب. وإن لم ترد، ينتهي ${clockOf(t.arrivalStart)}.`, { kind: 'action', label: `وافق بـ ${moneyD(b.offeredPrice)} د` }, ['ارفض'], ['بلّغ الإدارة']);
         }
         // ص3 — لم يكن هناك سعر متوقع
-        return card('ص3', `وافق ${driver} بـ ${moneyD(b.offeredPrice ?? 0)}.`, `${pickupLine}إن رفضت، يُلغى الطلب. وإن لم ترد، ينتهي ${clockOf(t.arrivalStart)}.`, { kind: 'action', label: `وافق بـ ${moneyD(b.offeredPrice ?? 0)}` }, ['ارفض'], ['بلّغ الإدارة']);
+        return card('ص3', `وافق ${driver} بـ ${moneyD(b.offeredPrice ?? 0)} د.`, `${pickupLine}إن رفضت، يُلغى الطلب. وإن لم ترد، ينتهي ${clockOf(t.arrivalStart)}.`, { kind: 'action', label: `وافق بـ ${moneyD(b.offeredPrice ?? 0)} د` }, ['ارفض'], ['بلّغ الإدارة']);
       }
       case 'confirmed': {
         const noShowPassed = t.pickup ? isPast(shiftIso(t.pickup, 1), now) : false;
@@ -1203,7 +1206,7 @@ export function nextActionCard(b: Booking, viewer: 'owner' | 'driver', now: stri
     case 'awaitingDriver': // س1
       return card('س1', `طلب جديد من ${project}.`, `إن لم ترد، ينتهي الطلب ${clockOf(t.arrivalStart)}.`, { kind: 'action', label: 'وافق' }, ['اعتذر'], ['بلّغ الإدارة']);
     case 'awaitingPriceApproval': // س2
-      return card('س2', `وافقت بـ ${moneyD(b.offeredPrice ?? 0)}.`, `بانتظار موافقة ${project} على السعر. إن لم يرد، ينتهي الطلب ${clockOf(t.arrivalStart)}.`, null, [], ['بلّغ الإدارة']);
+      return card('س2', `وافقت بـ ${moneyD(b.offeredPrice ?? 0)} د.`, `بانتظار موافقة ${project} على السعر. إن لم يرد، ينتهي الطلب ${clockOf(t.arrivalStart)}.`, null, [], ['بلّغ الإدارة']);
     case 'confirmed': {
       const pickupPassed = t.pickup ? isPast(t.pickup, now) : false;
       const sentence = fullDay
@@ -1220,11 +1223,11 @@ export function nextActionCard(b: Booking, viewer: 'owner' | 'driver', now: stri
     case 'withDriver': {
       if (fullDay) {
         // اليوم الكامل عند السائق (3.4.2): «أنهيت اليوم» و«تعذّر إكمال اليوم»
-        const codNote = b.cod ? ` استلم ${moneyD(b.cod.amount)} قبل نهاية اليوم.` : '';
+        const codNote = b.cod ? ` استلم ${moneyD(b.cod.amount)} د قبل نهاية اليوم.` : '';
         return card('س5', 'اليوم جارٍ.', `أنهِ اليوم عند الانتهاء، حتى ${clockOf(t.arrivalEnd)}.${codNote}`, { kind: 'action', label: 'أنهيت اليوم' }, ['تعذّر إكمال اليوم'], ['اقترح تغيير السعر أو الموعد', 'بلّغ الإدارة']);
       }
       const to = b.to;
-      const codNote = b.cod ? ` استلم ${moneyD(b.cod.amount)} قبل التسليم.` : '';
+      const codNote = b.cod ? ` استلم ${moneyD(b.cod.amount)} د قبل التسليم.` : '';
       // س5 — مع السائق (ContactBar للمستلم في الثانوي ثم تعذّر التسليم)
       return card('س5', 'الغرض معك.', `التسليم ${dayDisplay(t.arrivalStart)} ${periodDisplay(t.arrivalStart, t.arrivalEnd)}${to ? ` في ${to.area}، ${to.governorate}` : ''}.${codNote}`, { kind: 'action', label: 'وصّلت' }, ['تعذّر التسليم'], ['اقترح تغيير السعر أو الموعد', 'بلّغ الإدارة'], to?.contact ? `المستلم ${to.contact.name}` : null);
     }

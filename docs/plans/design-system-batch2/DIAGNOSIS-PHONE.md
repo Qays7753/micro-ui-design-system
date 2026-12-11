@@ -509,3 +509,11 @@
 - **الموضع:** `ds/src/components/ObjectRow/ObjectRow.css` (title nowrap + ellipsis) وتوزيع أعمدة الصف.
 - **ما كان:** مثال المواصفة يتسع في صف NotificationCenter على أضيق جهاز مدعوم (360).
 - **الحالة في السجل:** مُبلَّغ.
+
+## خطة المعيار — S1 (12/12/2026): عيب المكوّن المرصود من المحاكاة (الوكيل الثالث)
+
+### 47. للوكيل الأول: مبالغ FundCard وDebtSummary بلا أرقام متساوية العرض (tabular-nums) — ل10.3
+- **الرصد:** قياس `font-variant-numeric` لكل `.mds-money` في «المالية» (كروميوم 360×780): كل المبالغ `tabular-nums` إلا `.mds-fund-card-balance` (صندوقا «نقد» و«حساب») و`.mds-debt-summary-col` (قراءتا «لك» و«عليك») — `normal`، فتتكسر محاذاة الخانات بين الصفوف (ل10.3: القيم بأرقام متساوية العرض فتتحاذى الخانات).
+- **الموضع:** `ds/src/components/FundCard/FundCard.css` (بلا `font-variant-numeric` على الرصيد) و`ds/src/components/DebtSummary/DebtSummary.css` كذلك — بقية مواضع Money (OrderRow وBalanceRow وHeroSurface وPaymentProgress) تحملها من أنواعها.
+- **ما كان:** كل مبلغ في المكتبة بأرقام متساوية العرض.
+- **الحالة في السجل:** مُبلَّغ (وكيل المحاكاة، S1).

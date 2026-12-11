@@ -1114,3 +1114,32 @@ button.lab-pending:disabled {
   gap: var(--mds-space-16);
   width: 100%;
 }
+
+/* ---- B1 (ROLLOUT-1 §2.3, P6.1): the action row — the HOST composition
+   the page demonstrates (two Button sm in one wrapping row). flex-wrap
+   carries the 200% rule: the first button keeps the first line, the
+   second drops UNDER it at the start — never clipped, never scrolled.
+   The gap is layout.touch-gap-min (P6.1's «بين الزرين» floor); the
+   second button rides the row's end via margin-inline-start:auto (the
+   FIRST is the action, the SECOND is the destination). ---- */
+.lab-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-layout-touch-gap-min);
+  width: 100%;
+}
+
+.lab-action-row__second {
+  margin-inline-start: auto;
+}
+
+/* The O-09 «حجوزاتي» specimen stage: a real hero directly above the
+   row, on the canvas floor, 12 between them (layout.surface-to-surface,
+   P6.1 «تحت الملخص») — the composition the tone="anchor" case names. */
+.lab-action-row-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-surface-to-surface);
+  width: 100%;
+}

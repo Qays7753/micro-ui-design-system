@@ -30,6 +30,9 @@ import { askSections } from './ask';
 import { chartSections } from './charts';
 import { manageSections } from './manage';
 import { mb5Sections } from './mb5';
+/* B1 (ROLLOUT-1 §2.3): the action-row page — P6.1's two Button sm in a
+ *  host-composed wrapping row (the pattern replacing QuickActions pair). */
+import { actionRowSections } from './action-row';
 
 export const domainSections: DomainSection[] = [
   ...financeSections,
@@ -41,6 +44,7 @@ export const domainSections: DomainSection[] = [
   ...chartSections,
   ...manageSections,
   ...mb5Sections,
+  ...actionRowSections,
   // B1 finance — filled by finance.tsx
   // B2 orders & appointments — filled by orders.tsx
   // B3 delivery — filled by delivery.tsx

@@ -131,6 +131,12 @@ const PERSON_OF_ROLE: Record<string, { name: string }> = {
   reviewer: { name: 'يزن القضاة' },
 };
 
+/** القرار 56 (الملحق أ، 2026-12-11): المورد بلا مشروع — مربع حسابه يحمل
+ *  اسم عمله «مخبز الأصيل للجملة» لا مشروع المالك الذي تتركه الحالة
+ *  عليه (كان يعرض «ورشة الياسمين للخياطة»). يبقى علامة كيان لا صورة
+ *  شخص (المورد عمل لا شخص — الفرق عن السائق والمراجع في 1.2). */
+const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
+
 /** The shared ContextBar (§5.1: المشترك لكل الأدوار) + MAIN-SCREENS-1.1 §1.2
  *  (ج-محاكاة 1): الشاشات الرئيسية بـvariant="main" — مربع الحساب يملأ
  *  البداية، ثم الإشعارات على البلاطة الثانوية، ثم «اسأل» في الزاوية،
@@ -152,6 +158,8 @@ export function ContextBarShell({ backTo, variant = 'sub' }: { backTo?: string; 
   const otherRoleUnread = notifications.some((n) => !n.read && n.role !== role);
   // الأدوار الشخصية تعرض صورة الشخص بدل شعار المشروع (1.2 جدول المحتوى).
   const isPersonal = role === 'driver' || role === 'reviewer';
+  // القرار 56: المورد بلا مشروع — مربعه باسم عمله لا مشروع المالك.
+  const ownBusiness = role === 'supplier' ? SUPPLIER_BUSINESS_NAME : null;
 
   // 23.16: the bottom hairline shows ONLY while content scrolled under.
   const [scrolled, setScrolled] = useState(false);
@@ -174,7 +182,7 @@ export function ContextBarShell({ backTo, variant = 'sub' }: { backTo?: string; 
                التبديل حتى تُركّب SidePanel في المجموعة 3)، والدور الشخصي
                (سائق/مراجع) يعرض صورة الشخص لا شعار المشروع. */
             <ProjectSwitcher
-              label={isPersonal ? PERSON_OF_ROLE[role ?? 'owner']?.name ?? currentName : currentName}
+              label={ownBusiness ?? (isPersonal ? PERSON_OF_ROLE[role ?? 'owner']?.name ?? currentName : currentName)}
               caption={ROLE_CAPTIONS[role ?? 'owner'] ?? current.role}
               appearance="bar"
               subject={isPersonal ? 'person' : undefined}
@@ -199,7 +207,7 @@ export function ContextBarShell({ backTo, variant = 'sub' }: { backTo?: string; 
                 </IconButton>
               ) : null}
               <ProjectSwitcher
-                label={currentName}
+                label={ownBusiness ?? currentName}
                 caption={ROLE_CAPTIONS[role ?? 'owner'] ?? current.role}
                 target="panel"
                 expanded={ui.accountPanel}

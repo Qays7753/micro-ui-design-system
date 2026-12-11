@@ -63,7 +63,7 @@ export function SuggestSheet({ bookingId, onDismiss }: { bookingId: string; onDi
         {wantPrice ? (
           <>
             <KeyValueList
-              items={[{ label: 'السعر الحالي', value: currentFee != null ? <Money value={moneyText(currentFee)} mode="compact" trimZeros /> : '—' }]}
+              items={[{ label: 'السعر الحالي', value: currentFee != null ? <Money value={moneyText(currentFee)} mode="compact" /> : '—' }]}
             />
             <AmountField
               label="السعر الجديد"
@@ -185,15 +185,15 @@ export function SuggestionSection({ b, viewer }: { b: Booking; viewer: 'owner' |
         {mustRespond
           ? `اقترح ${sug.by === 'owner' ? 'صاحب المشروع' : 'السائق'} تغيير ${sug.price !== undefined ? 'السعر' : 'الموعد'}.`
           : sug.price !== undefined
-            ? `اقترحت ${moneyD(sug.price)} بدل ${moneyD(b.offeredPrice ?? b.expectedPrice ?? 0)}.`
+            ? `اقترحت ${moneyD(sug.price)} د بدل ${moneyD(b.offeredPrice ?? b.expectedPrice ?? 0)} د.`
             : 'اقترحت موعدًا جديدًا.'}
       </p>
       <KeyValueList
         items={[
-          { label: 'الحالي', value: `${moneyD(b.offeredPrice ?? b.expectedPrice ?? 0)} · ${currentLine}` },
+          { label: 'الحالي', value: `${moneyD(b.offeredPrice ?? b.expectedPrice ?? 0)} د · ${currentLine}` },
           {
             label: 'المقترح',
-            value: `${sug.price !== undefined ? moneyD(sug.price) : moneyD(b.offeredPrice ?? b.expectedPrice ?? 0)} · ${dateDisplay(
+            value: `${sug.price !== undefined ? moneyD(sug.price) : moneyD(b.offeredPrice ?? b.expectedPrice ?? 0)} د · ${dateDisplay(
               sug.deliveryDate ?? b.deliveryDate,
             )}`,
           },
