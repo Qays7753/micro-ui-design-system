@@ -23,6 +23,17 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
      *  خلفية surface + حد surface-edge، كما في ت3»). */
     mode?: 'surface' | 'canvas' | 'focus';
     variant?: ButtonVariant;
+    /**
+     * القرار 37 (P6.1): `tone="anchor"` — a SECONDARY riding a hero screen.
+     * Border `border.draft` in brand-anchor, and the label/ink in
+     * brand-anchor; the caller's icon carries the Fill weight. Takes the
+     * filled primary's place in the action row whenever the screen has a
+     * `HeroSurface` (the hero is the one dark block in the screen,
+     * `MAIN-SCREENS` 3.1). Starts as a draft option (DESIGN-STANDARD 4.0
+     * الجزء 12); on `primary`/`text`/`danger` it does nothing (a filled
+     * primary next to a hero is the case the rule exists to replace).
+     */
+    tone?: 'anchor';
     /** md (default, 52) · sm (44 inside the 48 touch zone) (23.3). */
     size?: ButtonSize;
     /** أ2 (spec 2.3.3): the driver density — md+large rides size.touch-driver

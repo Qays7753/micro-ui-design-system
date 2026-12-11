@@ -50,6 +50,23 @@ export const arDomains = {
   'lab.h.paymentProgress': { kind: 'title', text: 'شريط تقدم السداد' },
   'lab.h.financeCompose': { kind: 'title', text: 'تركيب شاشة المالية' },
 
+  // ------------------------------------- B1 (ROLLOUT-1 2.3): the action row P6.1
+  'lab.h.actionRow': { kind: 'title', text: 'صف الأفعال (P6.1)' },
+  'actionRow.ordersPrimary': { kind: 'button', text: 'أضف طلباً لليوم' },
+  'actionRow.ordersPrimaryThursday': { kind: 'help', text: 'أضف طلباً ليوم الخميس' },
+  'actionRow.ordersSecondary': { kind: 'button', text: 'المنتجات' },
+  'actionRow.bookDelivery': { kind: 'button', text: 'احجز توصيلاً' },
+  'actionRow.driverBalances': { kind: 'button', text: 'مبالغ لدى السائقين' },
+  'actionRow.ordersGroup': { kind: 'screen-reader', text: 'إجراءات الطلبات' },
+  'actionRow.deliveryGroup': { kind: 'screen-reader', text: 'إجراءات التوصيل' },
+  'actionRow.addFull': { kind: 'screen-reader', text: 'أضف طلباً ليوم الخميس 24/12/2026' },
+  'actionRow.heroPendingYou': { kind: 'badge', text: 'بانتظار قرارك' },
+  'state.oneButton': { kind: 'badge', text: 'زر واحد' },
+  'state.twoButtons': { kind: 'badge', text: 'زران' },
+  'state.withHero': { kind: 'help', text: 'مع بطل — الأول tone=anchor' },
+  'state.noHero': { kind: 'help', text: 'بلا بطل — الأول primary' },
+  'state.rowDisabled': { kind: 'badge', text: 'الأول معطّل' },
+
   // -------------------------------------------------- B2 orders & appointments
   'order.delivery': { kind: 'badge', text: 'التسليم' },
   'order.deliver': { kind: 'button', text: 'سلّم الطلب' },

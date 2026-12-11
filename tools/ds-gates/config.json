@@ -526,7 +526,7 @@
     ]
   },
   "registry_exceptions": {
-    "_note": "unit 15 (lesson rule 76): catalog section ids whose kebab-case does not match the component folder name; text-override (3ج.1) demos the i18n override mechanism through Button specimens || the eight *-compose ids and manage-options are DOMAIN ASSEMBLY pages (REPORT-B's compose sections) and the MA3 options demo — each maps to the page's primary component the way REPORT-B documented for finance-compose (FundCard) and orders-compose (OrderCard) || manage-operations: MA5's manage composition page (PLAN-MANAGE §4.1–4.12, renamed from manage-compose at the big merge so both pages keep their own anchor) — mapped to its primary component (the form Sheet)",
+    "_note": "unit 15 (lesson rule 76): catalog section ids whose kebab-case does not match the component folder name; text-override (3ج.1) demos the i18n override mechanism through Button specimens || the eight *-compose ids and manage-options are DOMAIN ASSEMBLY pages (REPORT-B's compose sections) and the MA3 options demo — each maps to the page's primary component the way REPORT-B documented for finance-compose (FundCard) and orders-compose (OrderCard) || manage-operations: MA5's manage composition page (PLAN-MANAGE §4.1–4.12, renamed from manage-compose at the big merge so both pages keep their own anchor) — mapped to its primary component (the form Sheet) || action-row: B1's action-row page (DESIGN-STANDARD-ROLLOUT-1 §2.3, P6.1) is a HOST-composed pattern of two Button sm (no component of its own) — mapped to Button like text-override",
     "entity": "EntityMark",
     "hero": "HeroSurface",
     "badge": "StatusBadge",
@@ -542,7 +542,8 @@
     "review-compose": "ReviewQueueItem",
     "manage-compose": "Statement",
     "manage-options": "WeekStrip",
-    "manage-operations": "Sheet"
+    "manage-operations": "Sheet",
+    "action-row": "Button"
   },
   "_unified_props_notes": {
     "text": "ActivityLog's event line field (BATCH2-SPECS §1.18: the actor + the action — an item data field like from/to/price)",

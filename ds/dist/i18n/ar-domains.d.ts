@@ -144,6 +144,66 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "تركيب شاشة المالية";
     };
+    readonly 'lab.h.actionRow': {
+        readonly kind: "title";
+        readonly text: "صف الأفعال (P6.1)";
+    };
+    readonly 'actionRow.ordersPrimary': {
+        readonly kind: "button";
+        readonly text: "أضف طلباً لليوم";
+    };
+    readonly 'actionRow.ordersPrimaryThursday': {
+        readonly kind: "help";
+        readonly text: "أضف طلباً ليوم الخميس";
+    };
+    readonly 'actionRow.ordersSecondary': {
+        readonly kind: "button";
+        readonly text: "المنتجات";
+    };
+    readonly 'actionRow.bookDelivery': {
+        readonly kind: "button";
+        readonly text: "احجز توصيلاً";
+    };
+    readonly 'actionRow.driverBalances': {
+        readonly kind: "button";
+        readonly text: "مبالغ لدى السائقين";
+    };
+    readonly 'actionRow.ordersGroup': {
+        readonly kind: "screen-reader";
+        readonly text: "إجراءات الطلبات";
+    };
+    readonly 'actionRow.deliveryGroup': {
+        readonly kind: "screen-reader";
+        readonly text: "إجراءات التوصيل";
+    };
+    readonly 'actionRow.addFull': {
+        readonly kind: "screen-reader";
+        readonly text: "أضف طلباً ليوم الخميس 24/12/2026";
+    };
+    readonly 'actionRow.heroPendingYou': {
+        readonly kind: "badge";
+        readonly text: "بانتظار قرارك";
+    };
+    readonly 'state.oneButton': {
+        readonly kind: "badge";
+        readonly text: "زر واحد";
+    };
+    readonly 'state.twoButtons': {
+        readonly kind: "badge";
+        readonly text: "زران";
+    };
+    readonly 'state.withHero': {
+        readonly kind: "help";
+        readonly text: "مع بطل — الأول tone=anchor";
+    };
+    readonly 'state.noHero': {
+        readonly kind: "help";
+        readonly text: "بلا بطل — الأول primary";
+    };
+    readonly 'state.rowDisabled': {
+        readonly kind: "badge";
+        readonly text: "الأول معطّل";
+    };
     readonly 'order.delivery': {
         readonly kind: "badge";
         readonly text: "التسليم";
