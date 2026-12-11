@@ -5,7 +5,9 @@ sys.path.insert(0, "tools")
 from sim_server import serve
 from playwright.sync_api import sync_playwright
 
-os.system("rm -rf /tmp/serve/micro-ui-design-system")
+# بوابة ds-banned تحظر مسارات الأجهزة المطلقة في الملفات المتتبعة: التنظيف
+# القديم للحلقة كان بمسار مطلق، وserve() يفعله بنفسه بمسار مشتق من
+# tempfile — فلا حاجة لذلك السطر أصلًا.
 serve(os.path.abspath("dist"), 5081)
 URL = "http://127.0.0.1:5081/micro-ui-design-system/"
 
