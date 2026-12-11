@@ -269,13 +269,13 @@ describe('3.4 — بطاقة الخطوة التالية (صاحب المشرو�
   it('ص2/ص3: بانتظار موافقتك — بالسعرين حين وُجد متوقع، وبالسعر وحده وإلا', () => {
     const c2 = nextActionCard(byId('B-20925'), 'owner');
     expect(c2.id).toBe('ص2');
-    expect(c2.sentence).toBe('وافق عمر الزعبي، لكن بـ 3.5 د بدل 3 د.');
-    expect(c2.primary).toEqual({ kind: 'action', label: 'وافق بـ 3.5 د' });
+    expect(c2.sentence).toBe('وافق عمر الزعبي، لكن بـ 3.500 د بدل 3 د.');
+    expect(c2.primary).toEqual({ kind: 'action', label: 'وافق بـ 3.500 د' });
     expect(c2.secondary).toEqual(['ارفض']);
     const c3 = nextActionCard(byId('B-20918'), 'owner');
     expect(c3.id).toBe('ص3');
-    expect(c3.sentence).toBe('وافق سائد الحوراني بـ 2.75 د.');
-    expect(c3.primary?.label).toBe('وافق بـ 2.75 د');
+    expect(c3.sentence).toBe('وافق سائد الحوراني بـ 2.750 د.');
+    expect(c3.primary?.label).toBe('وافق بـ 2.750 د');
   });
 
   it('ص4: مؤكد قبل الجلب+ساعة — رقم اللوحة في الشرح', () => {
@@ -416,7 +416,7 @@ describe('3.4.2 — بطاقة الخطوة التالية (السائق س1–�
   it('س2: بانتظار موافقته على السعر — لا زر رئيسيًا', () => {
     const card = nextActionCard(byId('B-20925'), 'driver');
     expect(card.id).toBe('س2');
-    expect(card.sentence).toBe('وافقت بـ 3.5 د.');
+    expect(card.sentence).toBe('وافقت بـ 3.500 د.');
     expect(card.primary).toBeNull();
     expect(card.explanation).toContain('بانتظار موافقة ورشة الياسمين على السعر');
   });
@@ -460,7 +460,7 @@ describe('3.4.2 — بطاقة الخطوة التالية (السائق س1–�
     expect(card.id).toBe('س5');
     expect(card.secondaryContact).toBe('المستلم فاطمة الزعبي');
     expect(card.explanation).toContain('في حي معصوم، الزرقاء.');
-    expect(card.explanation).toContain('استلم 7.5 د قبل التسليم.');
+    expect(card.explanation).toContain('استلم 7.500 د قبل التسليم.');
   });
 
   it('اليوم الكامل عند السائق: «أنهيت اليوم» و«تعذّر إكمال اليوم»', () => {
@@ -572,11 +572,13 @@ describe('اصطلاحات العرض', () => {
     expect(driverNumber('D-1042')).toBe('1042');
   });
 
-  it('المال بالفلس: 3500 → «3.5 د» و3000 → «3 د» (compact بلا تقريب)', () => {
-    expect(moneyD(3500)).toBe('3.5 د');
-    expect(moneyD(3000)).toBe('3 د');
-    expect(moneyD(2750)).toBe('2.75 د');
-    expect(moneyD(125)).toBe('0.125 د');
+  it('المال بالفلس (ج3 compact): فلوس بثلاث خانات حين توجد وبلا خانات حين صفراً، بفاصل آلاف وبلا د (الوحدة عند من يستدعيها، قرار 25: trimZeros مهجور)', () => {
+    expect(moneyD(3500)).toBe('3.500');
+    expect(moneyD(3000)).toBe('3');
+    expect(moneyD(2750)).toBe('2.750');
+    expect(moneyD(125)).toBe('0.125');
+    expect(moneyD(1472500)).toBe('1,472.500');
+    expect(moneyD(-3500)).toBe('-3.500');
   });
 
   it('الوقت 12 ساعة بص/م والتاريخ DD/MM/YYYY بأرقام غربية', () => {

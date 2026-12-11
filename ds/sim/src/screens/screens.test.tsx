@@ -184,9 +184,10 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await press(screen.getByRole('button', { name: 'اعرض كقائمة' }));
     await settleTransition();
     expect(document.querySelector('.mds-agenda-list, [data-ds-check="agenda-list"]')).toBeTruthy();
-    // أيام الأجندة من اليوم (27) فصاعدًا: عنوان اليوم أولًا ثم 28/11.
-    expect(screen.getAllByText(/اليوم · جمعة 27\/11/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/سبت 28\/11/).length).toBeGreaterThanOrEqual(1);
+    // أيام الأجندة من اليوم (27) فصاعدًا (قرار 36): «اليوم» ثم «28/11»
+    // رقماً — لا أسماء أيام في رؤوس المجموعات.
+    expect(screen.getAllByText(/اليوم/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/28\/11/).length).toBeGreaterThanOrEqual(1);
     // العودة إلى التقويم ببلاطة القائمة نفسها.
     await press(screen.getByRole('button', { name: 'اعرض كتقويم' }));
     await settleTransition();
@@ -209,7 +210,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await press(screen.getAllByText('حجوزاتي').find((b) => b.closest('button'))!);
     expect(screen.getAllByText('بانتظار قرارك').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('احجز توصيلاً')).toBeTruthy();
-    expect(screen.getByText('يطلب عمر الزعبي 3.5 د')).toBeTruthy();
+    expect(screen.getByText('يطلب عمر الزعبي 3.500 د')).toBeTruthy();
     expect(screen.getAllByText('وافق').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('سلّم عمر الزعبي الغرض إلى سلمى الحوراني')).toBeTruthy();
     expect(screen.getByText('القادمة')).toBeTruthy();

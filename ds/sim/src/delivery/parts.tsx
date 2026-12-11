@@ -61,25 +61,25 @@ function shiftIsoLike(iso: string, hours: number): string {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 
-/** أسماء أيام الأسبوع الكاملة (عناوين اليوم المحدد). */
-const WEEKDAY_FULL = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-
-function weekdayFull(isoDate: string): string {
-  const d = new Date(`${isoDate}T00:00:00Z`);
-  return WEEKDAY_FULL[d.getUTCDay()]!;
-}
-
-/** عنوان اليوم للأجندة (مانج 3.11 legacy): «اليوم · الجمعة 27/11». */
+/** عنوان اليوم للأجندة (قرار 36): «اليوم» و«غداً» و«أمس» في رؤوس
+ *  المجموعات وحدها، وباقي الأيام تاريخ رقماً «28/11» — لا اسم يوم
+ *  (كان legacy «اليوم · الجمعة 27/11» بأسماء أيام خارج رؤوس أعمدة
+ *  التقويم وساعات العمل الأسبوعية وحدها). */
 export function agendaDayLabel(isoDate: string): string {
-  const short = dateDisplay(isoDate)?.split('/').slice(0, 2).join('/');
-  const prefix = isoDate === SIM_TODAY ? 'اليوم · ' : isoDate === nextDayIso(SIM_TODAY) ? 'غداً · ' : '';
-  return `${prefix}${weekdayFull(isoDate)} ${short}`;
+  const prev = new Date(`${SIM_TODAY}T00:00:00Z`);
+  prev.setUTCDate(prev.getUTCDate() - 1);
+  const yesterday = prev.toISOString().slice(0, 10);
+  if (isoDate === SIM_TODAY) return 'اليوم';
+  if (isoDate === nextDayIso(SIM_TODAY)) return 'غداً';
+  if (isoDate === yesterday) return 'أمس';
+  return dateDisplay(isoDate)?.split('/').slice(0, 2).join('/') ?? isoDate;
 }
 
-/** «السبت 28/11/2026» — يوم الأسبوع والتاريخ الكامل معًا (عيب جولة
- *  التصليح 7: لا ISO خام ولا سطر يقص التاريخ في خطاب المستخدم). */
+/** «التسليم 28/11/2026» — التاريخ رقماً (قرار 36: أسماء الأيام في رؤوس
+ *  أعمدة التقويم وساعات العمل الأسبوعية وحدها — كان يوم الأسبوع
+ *  يسبق التاريخ في خطاب المستخدم). */
 export function weekdayDateDisplay(isoDate: string): string {
-  return `${weekdayFull(isoDate)} ${dateDisplay(isoDate.split('T')[0]!)}`;
+  return dateDisplay(isoDate.split('T')[0]!) ?? isoDate;
 }
 
 function nextDayIso(isoDate: string): string {
@@ -182,8 +182,8 @@ export function needsDecisionRows(bookings: readonly Booking[], drivers: readonl
       case 'approve':
         push(
           'ص2',
-          `يطلب ${name} ${moneyD(b.offeredPrice ?? 0)}`,
-          b.expectedPrice != null ? `بدل ${moneyD(b.expectedPrice)}` : null,
+          `يطلب ${name} ${moneyD(b.offeredPrice ?? 0)} د`,
+          b.expectedPrice != null ? `بدل ${moneyD(b.expectedPrice)} د` : null,
           'approve',
         );
         break;
@@ -193,9 +193,9 @@ export function needsDecisionRows(bookings: readonly Booking[], drivers: readonl
         break;
       }
       case 'received':
-        // عيب جولة التصليح 7أ: moneyD يحمل الوحدة «د» أصلًا فلا تُكرَّر
-        // بعده — «سلّمك 6 د د» كانت الوحدة مرتين.
-        push('استلام', `سجّل ${name} أنه سلّمك ${moneyD(b.cod?.amount ?? 0)}`, null, 'received');
+        // ج3/قرار 25: moneyD رقَمٌ بلا وحدة (compact بلا حذف أصفار) —
+        // الوحدة «د» عند من يستدعيها، فلا تتكرر.
+        push('استلام', `سجّل ${name} أنه سلّمك ${moneyD(b.cod?.amount ?? 0)} د`, null, 'received');
         break;
       case 'rating': {
         const closeAt = shiftIsoLike(b.events.ratingOpenedAt!, 48);
@@ -499,7 +499,7 @@ export function ActivityLogOf({ b, viewer }: { b: Booking; viewer: BookingViewer
       text:
         b.state === 'declined'
           ? `اعتذر ${driverNameText}`
-          : `وافق ${driverNameText}${price != null ? ` بـ ${moneyD(price)}` : ''}${
+          : `وافق ${driverNameText}${price != null ? ` بـ ${moneyD(price)} د` : ''}${
               pickupT ? `، والجلب ${time12(pickupT.split('T')[1])}` : ''
             }`,
       time: clockOf(e.driverRespondedAt),

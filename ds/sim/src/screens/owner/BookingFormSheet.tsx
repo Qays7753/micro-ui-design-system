@@ -172,7 +172,7 @@ export function BookingFormSheet({ onDismiss }: { onDismiss: () => void }) {
   const priceCaption = (() => {
     if (draft.kind === 'fullDay') return 'يحدد السائق السعر';
     if (!draft.to?.governorate) return 'اختر المحافظتين لترى السعر';
-    return expected != null ? `السعر المتوقع ${moneyD(expected)}` : 'يحدد السائق السعر';
+    return expected != null ? `السعر المتوقع ${moneyD(expected)} د` : 'يحدد السائق السعر';
   })();
 
   return (
@@ -580,7 +580,7 @@ function ReviewSheet({
           {expected != null ? (
             <KeyValueList
               items={[
-                { label: 'السعر المتوقع', value: <Money value={moneyText(expected)} mode="compact" trimZeros /> },
+                { label: 'السعر المتوقع', value: <Money value={moneyText(expected)} mode="compact" /> },
                 { label: '', value: `يُثبَّت عند الإرسال. إن غيّره ${driverName}، يعود إليك للموافقة.` },
               ]}
             />
@@ -635,7 +635,10 @@ export function SameDriverSheet({ bookingId, onDismiss }: { bookingId: string; o
                   deliveryDate: '',
                   arrival: b.arrival,
                   load: b.load ? { category: b.load.category, weight: b.load.weight ?? '', pieces: b.load.pieces, description: b.load.description ?? '' } : null,
-                  cod: b.cod ? { enabled: true, amount: moneyD(b.cod.amount), feePayer: b.cod.feePayer } : null,
+                  // ج3: قيمة الحقل أرقام بلا تجميع ولا وحدة (العقد: خام أثناء
+                  // التركيز، والحقل نفسه يجمعها عند المغادرة) — moneyD مجمّعة
+                  // فتُنزع الفواصل كي لا تكسر parseFloat.
+                  cod: b.cod ? { enabled: true, amount: moneyD(b.cod.amount).replace(/,/g, ''), feePayer: b.cod.feePayer } : null,
                   notes: b.notes ?? '',
                 },
               });

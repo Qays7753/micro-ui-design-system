@@ -36,10 +36,15 @@ import { DEBT_KIND_WORDS, FUNDS, SIM_TODAY, debtAgeWord, fundBalance, orderStatu
 import { dateDisplay, time12 } from '../../format';
 import { NOW_SECTIONS, SCREEN_NAMES } from '../../texts';
 
-/** كلمات الحالات الخمس كما في شاشة الطلبات (§4.1). */
-const STATUS_WORDS: Record<string, string> = {
-  scheduled: 'مجدول', overdue: 'متأخر', deliveredUnpaid: 'مُسلّم – بانتظار الدفع',
-  completed: 'مكتمل', cancelled: 'ملغى',
+/** كلمات الحالات الخمس ونغماتها (ج6: كل حالة شارة بأيقونة نغمتها —
+ *  النغمات نفسها في شاشة الطلبات §4.1: «مجدول» info بأيقونتها لا نص
+ *  رمادي محايد). */
+const STATUS_WORDS: Record<string, { label: string; tone: 'info' | 'problem' | 'waiting' | 'done' | 'neutral' }> = {
+  scheduled: { label: 'مجدول', tone: 'info' },
+  overdue: { label: 'متأخر', tone: 'problem' },
+  deliveredUnpaid: { label: 'مُسلّم – بانتظار الدفع', tone: 'waiting' },
+  completed: { label: 'مكتمل', tone: 'done' },
+  cancelled: { label: 'ملغى', tone: 'neutral' },
 };
 
 /** سطر الموعد لبطاقة يحتاجك (نفس صياغة شاشة الطلبات) — أرقام غربية DD/MM/YYYY (ف-ح4). */
@@ -336,7 +341,7 @@ export function TodayScreen() {
                       ? { label: 'بيانات غير مكتملة', tone: 'waiting' as const }
                       : item.kind === 'deliveredUnpaid'
                         ? { label: 'مُسلّم – بانتظار الدفع', tone: 'waiting' as const }
-                        : { label: o ? STATUS_WORDS[orderStatusOf(o)] ?? 'مجدول' : 'مجدول', tone: 'neutral' as const };
+                        : (o ? STATUS_WORDS[orderStatusOf(o)] ?? STATUS_WORDS.scheduled! : STATUS_WORDS.scheduled!);
                   return (
                     <OrderRow
                       key={item.ref}
@@ -428,7 +433,7 @@ export function TodayScreen() {
                       mode="compact"
                       label={o.customer}
                       caption={[o.content, `طلب ${o.id}`, o.time ? time12(o.time)! : o.dueDate ? dateDisplay(o.dueDate)! : '—'].filter(Boolean)}
-                      status={{ label: 'مجدول', tone: 'neutral' }}
+                      status={{ label: 'مجدول', tone: 'info' }}
                       onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                     />
                   ))}
@@ -439,7 +444,7 @@ export function TodayScreen() {
                   mode="compact"
                   label={todayAndTomorrow[0]!.customer}
                   caption={[todayAndTomorrow[0]!.content, `طلب ${todayAndTomorrow[0]!.id}`, todayAndTomorrow[0]!.time ? time12(todayAndTomorrow[0]!.time)! : '—'].filter(Boolean)}
-                  status={{ label: 'مجدول', tone: 'neutral' }}
+                  status={{ label: 'مجدول', tone: 'info' }}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${todayAndTomorrow[0]!.id}` })}
                 />
               }

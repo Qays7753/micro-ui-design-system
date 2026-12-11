@@ -86,14 +86,14 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     await switchToBookings();
     // البطل وقسم القرار: عمر يطلب 3.5 بدل 3 (B-20925 ص2).
     expect(screen.getAllByText('بانتظار قرارك').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('يطلب عمر الزعبي 3.5 د')).toBeTruthy();
+    expect(screen.getByText('يطلب عمر الزعبي 3.500 د')).toBeTruthy();
     expect(screen.getByText('بدل 3 د')).toBeTruthy();
     await press(screen.getAllByText('وافق').find((b) => b.closest('button'))!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
     // الصف خرج من القرار — لم يعد 3.5 ينتظر.
-    expect(screen.queryByText('يطلب عمر الزعبي 3.5 د')).toBeNull();
+    expect(screen.queryByText('يطلب عمر الزعبي 3.500 د')).toBeNull();
     // B-20925 صار مؤكدًا — يظهر في القادمة.
     expect(screen.getAllByText('20925').length).toBeGreaterThanOrEqual(1);
   });
