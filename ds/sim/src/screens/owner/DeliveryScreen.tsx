@@ -117,16 +117,29 @@ export function DeliveryScreen() {
         {/* O-01 البند 3: المبدّل بعرض المحتوى، وشارة العدد داخل جزء
             «حجوزاتي» (SegmentedControl بلا شارات بعد — العدد في عنوان
             القسم نفسه، والفتح على «السائقون»). */}
-        <SegmentedControl
-          leading={segments}
-          value={delivery.segment}
-          onChange={(v) => dispatch({ type: 'delivery/segment', segment: v as 'drivers' | 'bookings' })}
-          label="أجزاء التوصيل"
-        />
+        {/* ل1 (خطة 1.1 O-01): صف أدوات واحد — المبدّل والرقائق كتلة
+            واحدة بفجوة أدوات (8) لا فاصل قسمين (32)، والرقائق تلتصق
+            تحته عند التمرير (ب8). المبدّل وحده في صفه في «حجوزاتي». */}
         {delivery.segment === 'drivers' ? (
-          <DriversDirectory />
+          <div className="sim-delivery-tools">
+            <SegmentedControl
+              leading={segments}
+              value={delivery.segment}
+              onChange={(v) => dispatch({ type: 'delivery/segment', segment: v as 'drivers' | 'bookings' })}
+              label="أجزاء التوصيل"
+            />
+            <DriversDirectory />
+          </div>
         ) : (
-          <MyBookings needs={needs} upcomingCount={upcomingCount} />
+          <>
+            <SegmentedControl
+              leading={segments}
+              value={delivery.segment}
+              onChange={(v) => dispatch({ type: 'delivery/segment', segment: v as 'drivers' | 'bookings' })}
+              label="أجزاء التوصيل"
+            />
+            <MyBookings needs={needs} upcomingCount={upcomingCount} />
+          </>
         )}
       </div>
     </div>

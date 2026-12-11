@@ -16,6 +16,7 @@ import {
   IconButton,
   KeyValueList,
   Metric,
+  Surface,
   Section,
   Well,
   BackIcon,
@@ -82,7 +83,11 @@ export function BalancesScreen() {
           <h1 className="sim-bookingdetail-h1">{driverName}</h1>
         </div>
         <div className="sim-screen__body">
-          <Metric label="المجموع لديه" value={moneyText(net)} trailing="د" />
+          {/* ب3 (خطة 1.1 O-15): رأس القراءة داخل سطح واحد — لا رقم عائم
+              على الأرضية. */}
+          <Surface>
+            <Metric label="المجموع لديه" value={moneyText(net)} trailing="د" />
+          </Surface>
           <Section label="الحجوزات">
             <div className="sim-rows">
               {driverList.map((b) => (
@@ -92,9 +97,9 @@ export function BalancesScreen() {
                       { label: 'الحجز', value: `${bookingNumber(b.id)} · ${dayDisplay(b.events.deliveredAt ?? b.deliveryDate)}` },
                       { label: 'المستلم', value: b.to?.contact?.name ?? '—' },
                       ...(b.cod!.feePayer === 'driverDeducts'
-                        ? [{ label: 'الأجرة المخصومة', value: <Money value={moneyText(b.offeredPrice ?? b.expectedPrice ?? 0)} mode="compact" trimZeros /> }]
+                        ? [{ label: 'الأجرة المخصومة', value: <Money value={moneyText(b.offeredPrice ?? b.expectedPrice ?? 0)} mode="compact" /> }]
                         : []),
-                      { label: 'الصافي', value: <Money value={moneyText(Math.max(pendingCod(b) ?? 0, 0))} mode="compact" trimZeros /> },
+                      { label: 'الصافي', value: <Money value={moneyText(Math.max(pendingCod(b) ?? 0, 0))} mode="compact" /> },
                       {
                         label: 'الحالة',
                         value: b.cod!.driverHandedToOwner ? 'سجّل أنه سلّمه' : 'لم يسلّمه بعد',
@@ -140,56 +145,69 @@ export function BalancesScreen() {
         <h1 className="sim-bookingdetail-h1">مبالغ لدى السائقين</h1>
       </div>
       <div className="sim-screen__body">
-        <Metric label="المجموع" value={moneyText(total)} trailing="د" />
-        <p className="sim-delivery-empty__line">لدى {positive.length} سائقين</p>
-        <div className="sim-rows">
-          {positive.map((r) => {
-            const d = liveDriver(state.bookingDrivers, r.driverId);
-            return (
-              <BalanceRow
-                key={r.driverId}
-                label={d?.name ?? r.driverId}
-                caption={`من ${r.list.length} حجوزات`}
-                amount={moneyText(r.net)}
-                mode="compact"
-                onPress={() => setOpenDriver(r.driverId)}
-              />
-            );
-          })}
-        </div>
-        {negative.length ? (
-          <Section label="مبالغ عليك للسائقين">
+        {/* ب3/ب1 (خطة 1.1 O-15): الرأس داخل سطح واحد، والصفوف داخل سطح
+            القائمة — عدد السائقين في caption القسم (ب1: العدد في
+            caption الخاص بـSection) لا فقرة عائمة ولا مكرر، والمال
+            compact (قرار 25). */}
+        <Surface>
+          <Metric label="المجموع" value={moneyText(total)} trailing="د" />
+        </Surface>
+        <Section label="السائقون" caption={positive.length}>
+          <Surface>
             <div className="sim-rows">
-              {negative.map((r) => {
+              {positive.map((r) => {
                 const d = liveDriver(state.bookingDrivers, r.driverId);
                 return (
                   <BalanceRow
                     key={r.driverId}
-                    label={`عليك لـ${d?.name ?? r.driverId}`}
+                    label={d?.name ?? r.driverId}
                     caption={`من ${r.list.length} حجوزات`}
-                    amount={moneyText(Math.abs(r.net))}
+                    amount={moneyText(r.net)}
                     mode="compact"
                     onPress={() => setOpenDriver(r.driverId)}
                   />
                 );
               })}
             </div>
+          </Surface>
+        </Section>
+        {negative.length ? (
+          <Section label="مبالغ عليك للسائقين" caption={negative.length}>
+            <Surface>
+              <div className="sim-rows">
+                {negative.map((r) => {
+                  const d = liveDriver(state.bookingDrivers, r.driverId);
+                  return (
+                    <BalanceRow
+                      key={r.driverId}
+                      label={`عليك لـ${d?.name ?? r.driverId}`}
+                      caption={`من ${r.list.length} حجوزات`}
+                      amount={moneyText(Math.abs(r.net))}
+                      mode="compact"
+                      onPress={() => setOpenDriver(r.driverId)}
+                    />
+                  );
+                })}
+              </div>
+            </Surface>
           </Section>
         ) : null}
         {settled.length ? (
           <Disclosure label="ما استلمته" caption={String(settled.length)} selected={receivedOpen} onChange={setReceivedOpen}>
             {receivedOpen ? (
-              <div className="sim-rows">
-                {settled.map((b) => (
-                  <BalanceRow
-                    key={b.id}
-                    label={liveDriver(state.bookingDrivers, b.driverId)?.name ?? b.driverId}
-                    caption={`الحجز ${bookingNumber(b.id)}`}
-                    amount={moneyText(b.cod?.amount ?? 0)}
-                    mode="compact"
-                  />
-                ))}
-              </div>
+              <Surface>
+                <div className="sim-rows">
+                  {settled.map((b) => (
+                    <BalanceRow
+                      key={b.id}
+                      label={liveDriver(state.bookingDrivers, b.driverId)?.name ?? b.driverId}
+                      caption={`الحجز ${bookingNumber(b.id)}`}
+                      amount={moneyText(b.cod?.amount ?? 0)}
+                      mode="compact"
+                    />
+                  ))}
+                </div>
+              </Surface>
             ) : null}
           </Disclosure>
         ) : null}
@@ -211,7 +229,7 @@ export function ReceivedMultiSheet({ driverId, onDismiss }: { driverId: string; 
     .reduce((s, b) => s + (pendingCod(b) ?? 0), 0);
   const driver = liveDriver(state.bookingDrivers, driverId);
   return (
-    <Sheet label={`هل استلمت ${moneyD(total)} من ${driver?.name ?? ''}؟`} onDismiss={onDismiss}>
+    <Sheet label={`هل استلمت ${moneyD(total)} د من ${driver?.name ?? ''}؟`} onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         {bookings.map((b) => (
           <Checkbox
@@ -232,7 +250,7 @@ export function ReceivedMultiSheet({ driverId, onDismiss }: { driverId: string; 
               onDismiss();
             }}
           >
-            نعم، استلمت {moneyD(total)}
+            نعم، استلمت {moneyD(total)} د
           </Button>
           <Button variant="text" onPress={onDismiss}>
             رجوع

@@ -214,7 +214,10 @@ export function FinanceScreen() {
         </Section>
       ) : null}
       <Section label="الصناديق" id="finance-funds" data-section-kind="data">
-        <Surface>
+        {/* ل4/ب2 (خطة 1.1): بطاقات مستقلة — كل بطاقة سطحها الخاص وبينها
+            layout.surface-to-surface (12) — لا بطاقات داخل سطح واحد
+            متلاصقة (كانت داخل Surface واحدة بفجوة 0). */}
+        <div className="sim-cards">
           {FUNDS.map((fund) => (
             <FundCard
               key={fund.id}
@@ -228,10 +231,11 @@ export function FinanceScreen() {
               onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${fund.id}` })}
             />
           ))}
-        </Surface>
+        </div>
       </Section>
       <Section label="المستحقات والالتزامات" data-section-kind="data">
-        <Surface>
+        {/* ل4/ب2: الملخص (ج3) ثم البطاقات مستقلة بفجوة 12 — لا سطح داخل سطح. */}
+        <div className="sim-cards">
           <DebtSummary
             forYou={{ value: moneyText(summary.forYou), counted: pluralAr(summary.forYouParties, { zero: 'لا عملاء', one: 'من عميل واحد', two: 'من عميلين', few: `من ${summary.forYouParties} عملاء`, many: `من ${summary.forYouParties} عميل` }) }}
             againstYou={{ value: moneyText(summary.againstYou), counted: pluralAr(summary.againstYouParties, { zero: 'لا موردين', one: 'من مورد واحد', two: 'من موردين', few: `من ${summary.againstYouParties} موردين`, many: `من ${summary.againstYouParties} مورد` }) }}
@@ -252,7 +256,7 @@ export function FinanceScreen() {
               onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
             />
           ))}
-        </Surface>
+        </div>
       </Section>
       <Section
         label="الحركات"
