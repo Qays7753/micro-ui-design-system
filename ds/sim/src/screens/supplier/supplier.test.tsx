@@ -4,7 +4,7 @@
  * ListingStatusBadge's place as compact markers, the ListingEditor form
  * sheet's real fields, and the market part reusing the shared body.
  */
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, test } from 'vitest';
 import { App } from '../../App';
 import { SimProvider } from '../../state/store';
@@ -83,5 +83,29 @@ describe('SA7ج — the supplier screens (§5.1)', () => {
     // The segments stay for the way back to عروضي.
     await press(screen.getByText('عروضي'));
     expect(screen.getByText('معمول تمر فاخر — علبة 24')).toBeTruthy();
+  });
+
+  test('القرار 56: مربع حساب المورد اسم عمله لا مشروع المالك، ورأس اللوحة كذلك', async () => {
+    await enterSupplier();
+    // مربع الحساب في الشريط الفرعي: «مخبز الأصيل للجملة · مورد» — لا «ورشة
+    // الياسمين» (مشروع المالك الذي تتركه الحالة عليه).
+    const box = document.querySelector('.mds-project-switcher') as HTMLElement | null;
+    expect(box).not.toBeNull();
+    expect(box!.textContent).toContain('مخبز الأصيل للجملة');
+    expect(box!.textContent).toContain('مورد');
+    expect(box!.textContent).not.toContain('ورشة الياسمين');
+    // وفتحه يعرض رأس اللوحة نفسه: الاسم عملُه (h2 بمعرّف العنوان) والواجهة
+    // «كمورد» لا اسم مشروع المالك.
+    await press(box!);
+    const head = await waitFor(() => {
+      const el = document.getElementById('sim-account-panel-title');
+      if (!el) throw new Error('panel head not mounted yet');
+      return el;
+    });
+    expect(head.textContent).toBe('مخبز الأصيل للجملة');
+    expect(screen.getByText('كمورد')).toBeTruthy();
+    // سطر الدور في رأس اللوحة «مورد» (الاستعلام بالفئة: الكلمة في مربع
+    // الشريط أيضًا).
+    expect(document.querySelector('.sim-account-role')?.textContent).toBe('مورد');
   });
 });

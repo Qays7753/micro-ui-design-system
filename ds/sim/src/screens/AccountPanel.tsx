@@ -60,11 +60,14 @@ import { LaterMark, simPhotoDataUrl } from './parts';
 
 /** أسماء أصحاب الأدوار (الرأس — 1.2 و5.7). عيب جولة التصليح 10:
  *  المالك شخص أيضًا لا «ورشة» — اسمه اسم شخص حتى لا يتكرر اسم
- *  المشروع في رأس اللوحة وفي «مشاريعي» و«الواجهة الحالية» تحته. */
+ *  المشروع في رأس اللوحة وفي «مشاريعي» و«الواجهة الحالية» تحته.
+ *  القرار 56 (الملحق أ): المورد بلا مشروع — رأس اللوحة اسم عمله
+ *  «مخبز الأصيل للجملة» لا مشروع المالك. */
 const PERSON_OF_ROLE: Record<string, { name: string }> = {
   owner: { name: 'مها الفايز' },
   driver: { name: 'عمر الزعبي' },
   reviewer: { name: 'يزن القضاة' },
+  supplier: { name: 'مخبز الأصيل للجملة' },
 };
 
 /** سطر الدور في الرأس (5.4 بند 5). */
@@ -95,12 +98,15 @@ export function AccountPanel() {
   const accountName = state.ui.settingsEdits.personName
     ?? PERSON_OF_ROLE[role]?.name
     ?? currentName;
-  // الواجهة الحالية (5.4 بند 4): اسم المشروع، أو الدور الشخصي.
+  // الواجهة الحالية (5.4 بند 4): اسم المشروع، أو الدور الشخصي — والقرار 56:
+  // واجهة المورد دورُه («كمورد») لا مشروع المالك.
   const interfaceLine = role === 'driver'
     ? 'كسائق'
     : role === 'reviewer'
       ? 'مراجعة المنصة'
-      : currentName;
+      : role === 'supplier'
+        ? 'كمورد'
+        : currentName;
   const roleCaption = ROLE_CAPTIONS[role] ?? current.role;
   // صورة الشخص للأدوار الشخصية (5.4: صورتك، أو حرف اسمك).
   const personPhoto = state.ui.settingsEdits.personPhoto ?? simPhotoDataUrl(2);
