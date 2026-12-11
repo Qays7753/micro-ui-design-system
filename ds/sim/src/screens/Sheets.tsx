@@ -1046,7 +1046,7 @@ export function ListingSheet({ listing, onDismiss }: { listing: Listing; onDismi
 /** The report sheet (ر5.3) — جولة المستخدم: the reason rows are TEMPORARY
  *  built rows under the ReportSheet marker (its §5.2.7 reasons), and the
  *  report really lands on the listing for the reviewer's queue. */
-export function ReportSheetShell({ listing, onDismiss }: { listing: Listing; onDismiss: () => void }) {
+export function ReportSheetShell({ listing, onDismiss, onSent }: { listing: Listing; onDismiss: () => void; onSent?: () => void }) {
   const dispatch = useSimDispatch();
   // ReportSheet الحقيقية: أسباب §5.2.7 من التطبيق، والإرسال يبلّغ عرضًا
   //  حقيقيًا فيطابق طابور المراجعة (ر5.3).
@@ -1059,6 +1059,9 @@ export function ReportSheetShell({ listing, onDismiss }: { listing: Listing; onD
         dispatch({ type: 'listing/report', listingId: listing.id, reason: reasons[index] ?? 'معلومات مضللة' });
         // الورقة الحقيقية لا تُغلق نفسها — الإغلاق من التطبيق بعد الإرسال.
         dispatch({ type: 'ui/openSheet', id: null });
+        // §5.5-5: «بعد النجاح تُغلق، وToast «أُرسل البلاغ»» — الـToast من
+        // التطبيق (عقد المكتبة في docstring ReportSheet) لا من الورقة.
+        onSent?.();
       }}
     />
   );
@@ -1726,7 +1729,7 @@ import {
   RoadRequestSheet,
 } from './owner/OwnerDecisionSheets';
 
-export function SharedSheets() {
+export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
   const close = () => dispatch({ type: 'ui/openSheet', id: null });
@@ -1818,7 +1821,8 @@ export function SharedSheets() {
   }
   if (sheet.startsWith('report:')) {
     const target = state.listings.find((l) => l.id === sheet.slice('report:'.length)) ?? state.listings[0]!;
-    return <ReportSheetShell listing={target} onDismiss={close} />;
+    // §5.5-5: توست النجاح «أُرسل البلاغ» يعرضه التطبيق (Shell) لا الورقة.
+    return <ReportSheetShell listing={target} onDismiss={close} onSent={() => onNotice?.('أُرسل البلاغ')} />;
   }
   if (sheet.startsWith('pay:')) {
     return <PaymentSheet debtId={sheet.slice('pay:'.length)} onDismiss={close} />;
