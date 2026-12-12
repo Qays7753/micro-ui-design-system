@@ -44,14 +44,21 @@ function stubViewport({
 
 describe('useVisualViewport (27.4 + the #38 repair round)', () => {
   let realViewport: VisualViewport | null;
+  let realInnerHeight: number;
 
   beforeEach(() => {
     realViewport = window.visualViewport ?? null;
+    realInnerHeight = window.innerHeight;
     vi.useFakeTimers();
   });
 
   afterEach(() => {
     vi.useRealTimers();
+    Object.defineProperty(window, 'innerHeight', {
+      value: realInnerHeight,
+      configurable: true,
+      writable: true,
+    });
     Object.defineProperty(window, 'visualViewport', {
       value: realViewport,
       configurable: true,
@@ -115,6 +122,66 @@ describe('useVisualViewport (27.4 + the #38 repair round)', () => {
     const last = states[states.length - 1];
     expect(last.keyboardHeight).toBe(0);
     expect(last.height).toBe(window.innerHeight);
+    unmount();
+  });
+
+  it('#38 reopened — the doubled layout viewport (mount inside a screen transition) reads as NO keyboard, in the mount frame itself', () => {
+    // The measured real artifact (vv-trap-movements.json): visualViewport
+    // stays the full 768 while window.innerHeight doubles (1536 = 2×)
+    // — the OLD bound (keyboard >= innerHeight) compared against the
+    // very value that is poisoned and let a "keyboard" of 768 through,
+    // pinning the bar at bottom: calc(768px…) above the top of the
+    // screen. The physical bound (keyboard >= the visible height) reads
+    // it as NO keyboard — including the synchronous mount-frame read.
+    const full = window.innerHeight;
+    const { viewport } = stubViewport({ height: full });
+    Object.defineProperty(window, 'visualViewport', { value: viewport, configurable: true, writable: true });
+    Object.defineProperty(window, 'innerHeight', { value: full * 2, configurable: true, writable: true });
+    const states: ReturnType<typeof useVisualViewport>[] = [];
+    const { unmount } = render(<ViewportProbe onState={(s) => states.push(s)} />);
+    expect(states[0].keyboardHeight).toBe(0); // the mount frame itself
+    act(() => {
+      vi.advanceTimersByTime(17);
+      vi.advanceTimersByTime(17);
+      vi.advanceTimersByTime(17);
+    });
+    expect(states[states.length - 1].keyboardHeight).toBe(0);
+    unmount();
+  });
+
+  it('#38 reopened — no event ever fires in the decay: the settle loop re-reads until the layout viewport is back', () => {
+    // The measured decay, scaled to jsdom's 768: innerHeight 1536 (2×),
+    // then 808 (a bogus "keyboard" of 40 that passes every bound), then
+    // back to 768 — and Chromium dispatches NO resize event anywhere in
+    // it (only rAF polling saw the changes). The first-read settle loop
+    // must keep re-reading on rAF and land on the TRUE value (0) without
+    // a single event — the event listeners in the stub are never called.
+    const full = window.innerHeight; // 768 in jsdom
+    const { viewport, listeners } = stubViewport({ height: full });
+    expect(Object.keys(listeners).length).toBe(0); // no events will fire
+    Object.defineProperty(window, 'visualViewport', { value: viewport, configurable: true, writable: true });
+    const setIH = (v: number) =>
+      Object.defineProperty(window, 'innerHeight', { value: v, configurable: true, writable: true });
+
+    const states: ReturnType<typeof useVisualViewport>[] = [];
+    const { unmount } = render(<ViewportProbe onState={(s) => states.push(s)} />);
+    setIH(full * 2); // the doubled phase (~9 frames measured)
+    act(() => {
+      vi.advanceTimersByTime(17 * 9);
+    });
+    setIH(full + 40); // the bogus 40px "keyboard" phase (~2 frames)
+    act(() => {
+      vi.advanceTimersByTime(17 * 2);
+    });
+    setIH(full); // the true steady value — no event announces it
+    act(() => {
+      vi.advanceTimersByTime(17 * 12);
+    });
+    const last = states[states.length - 1];
+    expect(last.keyboardHeight).toBe(0); // the settle loop landed on the truth
+    // and no transient reading ever claimed a keyboard as tall as the
+    // visible rectangle (the off-screen pin):
+    expect(states.every((s) => s.keyboardHeight < full)).toBe(true);
     unmount();
   });
 });
