@@ -279,6 +279,10 @@
     "whatsAppLabel",
     "channels",
     "cellShape",
+    "collapsible",
+    "collapsed",
+    "onCollapsedChange",
+    "mark",
     "canCall",
     "name",
     "photo",
@@ -600,7 +604,11 @@
     "onOpen": "ContextBar's search-config member (K1.2/K1.3, A4): fires when the expansion opens — the host may pin its own history entry",
     "onQueryChange": "ContextBar's search-config member (K1.3, A4): fires after quality.search-debounce-ms of typing stillness",
     "onSubmit": "ContextBar's search-config member (K1.3, A4): fires on Enter/the search key with the draft",
-    "onCancel": "ContextBar's search-config member (K1.3, A4): fires when the expansion closes with unsubmitted text — the draft and results clear"
+    "onCancel": "ContextBar's search-config member (K1.3, A4): fires when the expansion closes with unsubmitted text — the draft and results clear",
+    "collapsible": "MonthGrid's collapse switch (DESIGN-STANDARD-4.0 K3.2: the month folds to the selected day's week — WeekStrip anatomy, clip-path only, no width/height/top in any frame; default false)",
+    "collapsed": "MonthGrid's collapsed state (K3.2): host-owned and persisted — the user finds the month as they left it; uncontrolled default false rides inside the grid when the host passes no state",
+    "onCollapsedChange": "MonthGrid's collapsed-state callback (K3.2): fires on the handle's press and the drag-release over motion.gesture.sheet-dismiss-ratio/velocity; the host persists, the library stores nothing",
+    "mark": "the six operational rows' leading EntityMark switch (A7, DESIGN-STANDARD-4.0 rows 3/17/35/62/74/84: AgendaList/BalanceRow/DebtCard/LedgerRow/MovementRow/TransferRow-family OrderRow — the mark ride is opt-in against C5's «what carries no information takes no space», with the two written exceptions of Decision 33 staying Decision-33's own; default off keeps the plain row exactly as it was)"
   },
   "unified_props_notes": {
     "showNumber": "ContactBar's number line toggle (spec 3.1 §2.3.1, PLAN-DELIVERY أ5)",
