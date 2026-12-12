@@ -270,3 +270,29 @@ describe('S-توصيل — O-14 ووضع الاختيار في الدليل', ()
     // وإلغاء الاختيار يعيد الدليل تصفحاً.
   });
 });
+
+describe('S-توصيل — O-02 ورقة الفلاتر الموحدة (خطة 1.2)', () => {
+  test('الرقاقة تفتح الورقة الواحدة بكل الفلاتر، والعدد حي، و«اعرض {N} سائقاً» يطبّقها ويعيد للدليل', async () => {
+    await ownerDelivery();
+    // رقاقة «من» تفتح الورقة الموحدة (لا ورقة لكل فلتر بعد اليوم).
+    await press(screen.getByText('من: أي محافظة'));
+    expect(screen.getByText('فلاتر الدليل')).toBeTruthy();
+    expect(screen.getByText('من')).toBeTruthy();
+    expect(screen.getByText('إلى')).toBeTruthy();
+    // «اليوم»: عنوان القسم وتعليق يوم الجمعة تحته (قرار 36).
+    expect(screen.getAllByText('اليوم').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText('السيارة')).toBeTruthy();
+    // العدد الحي: كلا السائقين قبل أي فلتر.
+    // صيغة العدد الموحدة: المثنى بلا رقم (سائقان).
+    expect(screen.getByText('اعرض سائقان')).toBeTruthy();
+    // فلتر السيارة ChoiceGrid: سيارة صغيرة → لا أحد يطابق (عمر بكب وسائد فان).
+    await press(screen.getByText('سيارة صغيرة'));
+    expect(screen.getByText('اعرض لا سائقين')).toBeTruthy();
+    // التراجع عن السيارة ثم تطبيق محافظة «من: عمّان» (أول ظهور — قائمة
+    // «من») يطابقها السائقان.
+    await press(screen.getByText('أي نوع'));
+    await press(screen.getAllByText('عمّان')[0]!);
+    await press(screen.getByRole('button', { name: /اعرض/ }));
+    expect(screen.getByText('من: عمّان')).toBeTruthy();
+  });
+});

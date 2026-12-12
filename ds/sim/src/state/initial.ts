@@ -32,7 +32,7 @@ export function initialTasks(): TasksState {
 export function initialDeliveryUi(): DeliveryUiState {
   return {
     segment: 'drivers',
-    filters: { from: '', to: '', day: '', vehicle: '', favoritesOnly: false },
+    filters: { from: '', to: '', day: [], vehicle: '', favoritesOnly: false },
     filterSheet: null,
     openDriverId: null,
     openBookingId: null,

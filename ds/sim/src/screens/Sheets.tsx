@@ -1781,14 +1781,11 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   const sheet = state.ui.sheet;
   const listing = state.listings.find((l) => l.id === state.ui.openListing) ?? null;
 
-  // O-02: ورقة الفلتر تعيش على شريحة التوصيل (تفتح من رقائق الدليل).
+  // O-02 (خطة 1.2): ورقة الفلاتر الموحدة — ChoiceGrid وCheckbox و«اعرض
+  //  {N} سائقاً»؛ الرقاقة التي فتحتها تحدد القسم المقصود فقط (الورقة
+  //  واحدة تتناولها كلها).
   if (state.delivery.filterSheet) {
-    return (
-      <FilterSheet
-        which={state.delivery.filterSheet}
-        onDismiss={() => dispatch({ type: 'delivery/filterSheet', which: null })}
-      />
-    );
+    return <FilterSheet onDismiss={() => dispatch({ type: 'delivery/filterSheet', which: null })} />;
   }
 
   if (listing) {
