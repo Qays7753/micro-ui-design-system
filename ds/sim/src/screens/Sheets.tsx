@@ -14,6 +14,9 @@
 import {
   ActionBar,
   AmountField,
+  KeyValueList,
+  ConfirmSheet,
+  FilterChips,
   AskAnswer,
   AskComputedResult,
   AskLimit,
@@ -73,6 +76,9 @@ import type { PhotoItem, PriceTier as BuilderTier, ListingEditorDraft } from '@m
 import { useEffect, useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, OTHER_PARTIES, PROJECTS, SIM_TODAY, fundBalance, orderStatusOf } from '../data';
+import { bookingNumber } from '../data/bookings';
+import { SIM_DRIVER_ID } from '../delivery/reducer';
+import { WEEK_DAYS } from '../delivery/types';
 import type { Movement } from '../data/types';
 import { EXPENSE_CATEGORIES, QUICK_ACTIONS, SCREEN_NAMES } from '../texts';
 import type { FundId, Listing } from '../data/types';
@@ -1796,27 +1802,10 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   if (!sheet) return null;
   if (sheet === 'ask') return <AskSheet onDismiss={close} />;
   if (sheet === 'notifications') return <NotificationsSheet onDismiss={close} />;
-  // المجموعة 3 (§5.4): ورقات اللوحة — صورة الحساب، ووجهات العلامات
-  // الصادقة (D-01 تقديم كسائق، D-16 معلومات السائق، صفحة المساعدة).
+  // المجموعة 3 (§5.4): ورقات اللوحة — صورة الحساب وصفحة المساعدة.
+  // (D-01 تقديم كسائق صار شاشة يفتحها زرها في اللوحة مباشرة، وD-16
+  //  شاشة «عدّل معلوماتي» من ملفي — S-سائق، خطة 1.3.)
   if (sheet === 'panelPhoto') return <PanelPhotoSheet onDismiss={close} />;
-  if (sheet === 'driverApply') {
-    return (
-      <PanelLaterSheet
-        name="تقديم كسائق"
-        note="تقديم السائق D-01 يُركَّب لاحقًا في شاشات التوصيل"
-        onDismiss={close}
-      />
-    );
-  }
-  if (sheet === 'driverInfo') {
-    return (
-      <PanelLaterSheet
-        name="عدّل معلوماتي"
-        note="تحرير معلومات السائق D-16 يُركَّب لاحقًا في شاشات التوصيل"
-        onDismiss={close}
-      />
-    );
-  }
   if (sheet === 'help') {
     return (
       <PanelLaterSheet
@@ -1939,6 +1928,10 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   if (sheet.startsWith('rate:')) {
     return <RateSheet bookingId={sheet.slice('rate:'.length)} onDismiss={close} />;
   }
+  // S-سائق (خطة 1.3): D-12 الاعتراض على تقييم — من صفوف «تقييماتي» (D-11).
+  if (sheet.startsWith('ratingObjection:')) {
+    return <DriverRatingObjectionSheet bookingId={sheet.slice('ratingObjection:'.length)} onDismiss={close} />;
+  }
   if (sheet.startsWith('cancelBooking:')) {
     return <CancelBookingSheet bookingId={sheet.slice('cancelBooking:'.length)} onDismiss={close} />;
   }
@@ -2002,25 +1995,11 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
     })();
     return null;
   }
-  // D-13: أضف خطًا (D-15) والأسعار (D-14) وجرّب الإشعار (G-05) —
-  // لاحقًا في المجموعة 4 — علامة صادقة.
-  if (sheet === 'driverRoute') {
-    return (
-      <Sheet label="خط جديد" onDismiss={close}>
-        <div className="sim-sheet__body">
-          <LaterMark name="D-15 خط ثابت" note="يُركَّب لاحقًا في شاشات السائق" />
-        </div>
-      </Sheet>
-    );
-  }
-  if (sheet === 'driverPrices') {
-    return (
-      <Sheet label="أسعاري" onDismiss={close}>
-        <div className="sim-sheet__body">
-          <LaterMark name="D-14 أسعاري" note="يُركَّب لاحقًا في شاشات السائق" />
-        </div>
-      </Sheet>
-    );
+  // S-سائق (خطة 1.3) — D-15 خط ثابت (جديد وتعديل): ورقة كاملة بأيام
+  // الأسبوع والوجهات ووقت الجلب وأسعار الوجهات بلا سعر. فتحها من
+  // D-13 (أضف خطاً / ضغط الخط) ومن D-02.6 وD-04.
+  if (sheet === 'driverRoute' || sheet.startsWith('driverRoute:')) {
+    return <DriverRouteSheet editIndex={sheet.startsWith('driverRoute:') ? Number(sheet.slice('driverRoute:'.length)) : null} onDismiss={close} />;
   }
   if (sheet === 'driverNotifyTest') {
     return (
@@ -2032,4 +2011,164 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
     );
   }
   return null;
+}
+
+/* ── S-سائق (خطة 1.3) ────────────────────────────────────────────────── */
+
+/** D-15 خط ثابت — ورقة كاملة: الأيام، ومن، وإلى (متعدد)، ووقت الجلب،
+ *  وصف سعر لكل وجهة بلا سعر (إلزامي — الكونسبت §4.1)، وفي وضع التعديل
+ *  حذف الخط بورقة تأكيد. النجاح ح40. */
+function DriverRouteSheet({ editIndex, onDismiss }: { editIndex: number | null; onDismiss: () => void }) {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const driver = state.bookingDrivers.find((d) => d.id === SIM_DRIVER_ID);
+  const existing = editIndex != null ? driver?.routes[editIndex] : undefined;
+  const [days, setDays] = useState<string[]>(existing ? existing.days.split(' و') : []);
+  const [from, setFrom] = useState(existing?.fromGovernorate ?? driver?.home.governorate ?? 'عمّان');
+  const [to, setTo] = useState<string[]>(existing ? existing.toGovernorates.split('، ') : []);
+  const [pickup, setPickup] = useState<number | undefined>(
+    existing ? toMinutes(existing.pickupTime) : undefined,
+  );
+  const [prices, setPrices] = useState<Record<string, number>>({});
+  const [error, setError] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  /* «من محافظاته»: محافظته ومن يوصّل إليها (كتاب أسعاره وخطوطه). */
+  const mine = [
+    ...new Set([driver?.home.governorate ?? 'عمّان', ...state.driverPrices.rows.flatMap((r) => [r.from, r.to])]),
+  ];
+
+  const toNoPrice = to.filter((t) => !priceOf(state.driverPrices, from, t));
+
+  const save = () => {
+    if (!days.length) return setError('اختر يوماً واحداً على الأقل.');
+    if (!from) return setError('اختر محافظة الانطلاق.');
+    if (!to.length) return setError('اختر وجهة واحدة على الأقل.');
+    if (pickup == null) return setError('اختر وقت الجلب.');
+    for (const t of toNoPrice) {
+      if (!prices[t]) return setError(`حدد سعر ${from} ← ${t}.`);
+    }
+    const route = {
+      days: days.join(' و'),
+      fromGovernorate: from,
+      toGovernorates: to.join('، '),
+      pickupTime: toClock(pickup),
+      price: null as number | null,
+    };
+    if (editIndex != null) {
+      dispatch({ type: 'driver/routeEdit', index: editIndex, route });
+    } else {
+      dispatch({ type: 'driver/routeAdd', route });
+    }
+    onDismiss();
+  };
+
+  return (
+    <Sheet label={existing ? 'عدّل الخط' : 'خط جديد'} variant="full" onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        <FilterChips
+          label="أيام الأسبوع"
+          leading={WEEK_DAYS.map((d) => ({ value: d, label: d }))}
+          value={days}
+          onChange={setDays}
+        />
+        <ChoiceGrid label="من" items={mine.map((m) => ({ value: m, label: m }))} value={from} onChange={setFrom} />
+        <FilterChips
+          label="إلى"
+          leading={[...new Set([...mine, ...to])].map((m) => ({ value: m, label: m }))}
+          value={to}
+          onChange={setTo}
+        />
+        <TimePicker label="وقت الجلب" value={pickup} onChange={setPickup} />
+        {toNoPrice.map((t) => (
+          <div key={t} className="sim-apply-doc">
+            <span>{`${from} ← ${t}: لا سعر لها`}</span>
+            <input
+              className="sim-apply-price"
+              inputMode="numeric"
+              aria-label={`سعر ${from} ← ${t}`}
+              placeholder="0.000"
+              value={prices[t] ? moneyText(prices[t]!) : ''}
+              onChange={(e) => setPrices((p) => ({ ...p, [t]: Number(e.target.value.replace(/[^\d]/g, '')) || 0 }))}
+            />
+            <span>د</span>
+          </div>
+        ))}
+        <p className="sim-form-section__caption">يمكن أن يكون لديك أكثر من خط في اليوم نفسه.</p>
+        {error ? <p className="sim-form-section__caption">{error}</p> : null}
+        {existing ? (
+          <Button variant="secondary" onPress={() => setConfirmDelete(true)}>
+            احذف الخط
+          </Button>
+        ) : null}
+      </div>
+      <ActionBar label="احفظ الخط" onPress={save} />
+      {confirmDelete ? (
+        <ConfirmSheet
+          label="هل تحذف هذا الخط؟"
+          caption="لن يظهر في البحث على هذا الطريق في أيامه."
+          value="احذف"
+          onPress={() => {
+            if (editIndex != null) dispatch({ type: 'driver/routeRemove', index: editIndex });
+            setConfirmDelete(false);
+            onDismiss();
+          }}
+          onDismiss={() => setConfirmDelete(false)}
+        />
+      ) : null}
+    </Sheet>
+  );
+}
+
+/** D-12 الاعتراض على تقييم — ورقة تأكيد بلا كتابة (مواصفة D-12). */
+export function DriverRatingObjectionSheet({ bookingId, onDismiss }: { bookingId: string; onDismiss: () => void }) {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const b = state.bookings.find((x) => x.id === bookingId);
+  if (!b?.events.rating) return null;
+  return (
+    <Sheet label="هل تعترض على هذا التقييم؟" onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        <Surface>
+          <KeyValueList
+            items={[
+              { label: 'التقييم', value: `${b.events.rating.stars} نجوم` },
+              { label: 'رقم الحجز', value: `الحجز ${bookingNumber(b.id)}` },
+              { label: 'السبب', value: b.events.rating.note ?? '—' },
+            ]}
+          />
+        </Surface>
+        <p className="sim-apply-line">تراجع الإدارة الحجز. إن قررت، يُزال التقييم من معدّلك ويبقى في سجلّك.</p>
+      </div>
+      <div className="sim-sheet__actions">
+        <Button
+          variant="primary"
+          onPress={() => {
+            dispatch({ type: 'booking/ratingObjection', bookingId: b.id });
+            onDismiss();
+          }}
+        >
+          اعترض
+        </Button>
+        <Button variant="text" onPress={onDismiss}>
+          رجوع
+        </Button>
+      </div>
+    </Sheet>
+  );
+}
+
+/* تحويلات وقت السائق (دقائق منذ منتصف الليل ↔ صيغة الساعة). */
+function toMinutes(clock: string): number | undefined {
+  const m = clock.match(/(\d{1,2}):(\d{2})/);
+  return m ? Number(m[1]) * 60 + Number(m[2]) : undefined;
+}
+function toClock(minutes: number): string {
+  const h = Math.floor(minutes / 60);
+  const mm = String(minutes % 60).padStart(2, '0');
+  return `${h}:${mm} ${h < 12 ? 'ص' : 'م'}`;
+}
+/** سعر الطريق من كتاب الأسعار إن وُجد (الاتجاهان واحد). */
+function priceOf(book: { inside: number | null; rows: { from: string; to: string; amount: number }[] }, from: string, to: string): number | null {
+  const row = book.rows.find((r) => (r.from === from && r.to === to) || (r.from === to && r.to === from));
+  return row?.amount ?? null;
 }

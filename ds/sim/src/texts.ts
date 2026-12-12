@@ -21,6 +21,13 @@ export const SCREEN_NAMES = {
   driverLog: 'التوصيل — سجلّي',
   driverMine: 'التوصيل — ملفي',
   driverBooking: 'تفاصيل الحجز',
+  // S-سائق (خطة 1.3): شاشات التقديم والأسعار والتعديل.
+  driverApply: 'قدّم كسائق',
+  driverApplyForm: 'التقديم',
+  driverApplyStatus: 'حالة التقديم',
+  driverWelcome: 'مرحباً بك',
+  driverPrices: 'أسعاري',
+  driverEdit: 'عدّل معلوماتي',
   driverFile: 'ملف السائق',
   bookingDetail: 'تفاصيل الحجز',
   bookingForm: 'احجز توصيلاً',

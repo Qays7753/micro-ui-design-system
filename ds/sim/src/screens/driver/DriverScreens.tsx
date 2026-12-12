@@ -465,18 +465,39 @@ export function DriverLogScreen() {
           <p className="sim-delivery-empty__line">لا توجد تقييمات بعد.</p>
         ) : (
           <div className="sim-rows">
-            {rated.map((b) => (
-              <ObjectRow
-                key={b.id}
-                label={PROJECTS.find((p) => p.id === b.project)?.name ?? b.project}
-                caption={`الحجز ${bookingNumber(b.id)}${b.events.rating?.note ? ` · ${b.events.rating.note}` : ''}`}
-                trailing={<RatingDisplay value={b.events.rating!.stars} />}
-                onPress={() => {
-                  dispatch({ type: 'delivery/openBooking', id: b.id });
-                  dispatch({ type: 'ui/navigate', screen: 'driverBooking', kind: 'forward' });
-                }}
-              />
-            ))}
+            {rated.map((b) => {
+              /* D-12 (خطة 1.3): زر نصي «اعترض» يفتح الورقة، وحالات
+                 الاعتراض تحت التقييم (قرار 15: يبقى محسوباً حتى القرار). */
+              const objection = b.events.rating?.objection;
+              return (
+                <div key={b.id} className="sim-apply-doc">
+                  <ObjectRow
+                    label={PROJECTS.find((p) => p.id === b.project)?.name ?? b.project}
+                    caption={`الحجز ${bookingNumber(b.id)}${b.events.rating?.note ? ` · ${b.events.rating.note}` : ''}`}
+                    trailing={<RatingDisplay value={b.events.rating!.stars} />}
+                    onPress={() => {
+                      dispatch({ type: 'delivery/openBooking', id: b.id });
+                      dispatch({ type: 'ui/navigate', screen: 'driverBooking', kind: 'forward' });
+                    }}
+                  />
+                  {objection === 'pending' ? (
+                    <span className="sim-rating-objection">اعترضت، والإدارة ستقرر.</span>
+                  ) : objection === 'removed' ? (
+                    <span className="sim-rating-objection">أزالته الإدارة من معدّلك.</span>
+                  ) : objection === 'kept' ? (
+                    <span className="sim-rating-objection">أبقته الإدارة.</span>
+                  ) : (
+                    <button
+                      type="button"
+                      className="sim-apply-link"
+                      onClick={() => dispatch({ type: 'ui/openSheet', id: `ratingObjection:${b.id}` })}
+                    >
+                      اعترض
+                    </button>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )
       ) : codPending.length === 0 ? (
@@ -514,6 +535,7 @@ export function DriverMineScreen() {
   const [fullDayOn, setFullDayOn] = useState(false);
   const [fullDayPrice, setFullDayPrice] = useState('');
   if (!driver) return null;
+  const pendingEdit = state.driverProfileEdit;
   const paused = driver.status === 'paused';
 
   return (
@@ -572,7 +594,7 @@ export function DriverMineScreen() {
         </Button>
       </div>
 
-      {/* خطوطي الثابتة (البند 5). */}
+      {/* خطوطي الثابتة (البند 5) — الضغط يفتح D-15 للتعديل (خطة 1.3). */}
       <Section label="خطوطي الثابتة">
         {driver.routes.length ? (
           driver.routes.map((r, i) => (
@@ -584,6 +606,12 @@ export function DriverMineScreen() {
                   { label: 'الجلب', value: r.pickupTime },
                 ]}
               />
+              <Button
+                variant="text"
+                onPress={() => dispatch({ type: 'ui/openSheet', id: `driverRoute:${i}` })}
+              >
+                عدّل الخط
+              </Button>
             </Surface>
           ))
         ) : (
@@ -594,21 +622,26 @@ export function DriverMineScreen() {
         </Button>
       </Section>
 
-      {/* أسعاري (البند 6) — أول ثلاثة والباقي في D-14 لاحقًا. */}
+      {/* أسعاري (البند 6) — من كتاب الأسعار (D-14)، وأول ثلاثة هنا. */}
       <Section label="أسعاري">
         <Well>
           <KeyValueList
-            items={driver.routes
-              .filter((r) => r.price != null)
-              .slice(0, 3)
-              .map((r) => ({
-                label: `${r.fromGovernorate} ← ${r.toGovernorates}`,
-                value: <Money value={moneyText(r.price!)} mode="compact" />,
-              }))}
+            items={[
+              ...(state.driverPrices.inside != null
+                ? [{ label: `داخل ${driver.home.governorate}`, value: <Money value={moneyText(state.driverPrices.inside)} mode="compact" /> }]
+                : []),
+              ...state.driverPrices.rows.slice(0, 3).map((r) => ({
+                label: `${r.from} ← ${r.to}`,
+                value: <Money value={moneyText(r.amount)} mode="compact" />,
+              })),
+            ]}
           />
         </Well>
-        <Button variant="text" onPress={() => dispatch({ type: 'ui/openSheet', id: 'driverPrices' })}>
-          اعرض كل الأسعار وعدّلها ({driver.routes.filter((r) => r.price != null).length})
+        <Button
+          variant="text"
+          onPress={() => dispatch({ type: 'ui/navigate', screen: 'driverPrices', kind: 'forward' })}
+        >
+          اعرض كل الأسعار وعدّلها ({state.driverPrices.rows.length})
         </Button>
       </Section>
 
@@ -637,19 +670,26 @@ export function DriverMineScreen() {
         <p className="sim-delivery-empty__line">يُطبَّق التعديل على الطلبات الجديدة فقط.</p>
       </Section>
 
-      {/* معلوماتي (البند 9). */}
+      {/* معلوماتي (البند 9) — التعديل يذهب إلى الإدارة (D-16، خطة 1.3). */}
       <Section label="معلوماتي">
+        <p className="sim-form-section__caption">التعديل هنا يذهب إلى الإدارة لمراجعته.</p>
+        {pendingEdit ? (
+          <StatusBadge label="بانتظار المراجعة" tone="info" />
+        ) : null}
         <Well>
           <KeyValueList
             items={[
-              { label: 'الاسم', value: driver.name },
-              { label: 'الهاتف', value: driver.phone },
-              { label: 'نوع السيارة', value: driver.vehicle.kind },
-              { label: 'رقم اللوحة', value: driver.plate },
+              { label: 'الاسم', value: pendingEdit?.name ?? driver.name },
+              { label: 'الهاتف', value: pendingEdit?.phone ?? driver.phone },
+              { label: 'نوع السيارة', value: pendingEdit?.vehicleKind ?? driver.vehicle.kind },
+              { label: 'رقم اللوحة', value: pendingEdit?.plate ?? driver.plate },
             ]}
           />
         </Well>
-        <Button variant="secondary" onPress={() => dispatch({ type: 'ui/openSheet', id: 'driverInfo' })}>
+        <Button
+          variant="secondary"
+          onPress={() => dispatch({ type: 'ui/navigate', screen: 'driverEdit', kind: 'forward' })}
+        >
           عدّل معلوماتي
         </Button>
       </Section>

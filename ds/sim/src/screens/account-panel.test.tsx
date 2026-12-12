@@ -55,7 +55,7 @@ describe('المجموعة 3 — لوحة الحساب (MAIN-SCREENS §5)', () =
     expect(document.querySelector('.mds-side-panel')).toBeNull();
   });
 
-  test('علامة المالك تفتح ورقة الصورة (صوّر الآن/اختر من الهاتف/احذف الصورة)، وعلامة السائق وجهتها الصادقة D-16', async () => {
+  test('علامة المالك تفتح ورقة الصورة (صوّر الآن/اختر من الهاتف/احذف الصورة)، والسائق لا ورقة رفع له — تحريرها في D-16 (خطة 1.3)', async () => {
     await ownerPanel();
     await press(document.querySelector('.sim-account-mark')!);
     expect(screen.getByText('صوّر الآن')).toBeTruthy();
@@ -71,7 +71,7 @@ describe('المجموعة 3 — لوحة الحساب (MAIN-SCREENS §5)', () =
     await screen.findByText('مشاريعي');
     await press(document.querySelector('.sim-account-mark')!);
     expect(screen.getByText('احذف الصورة')).toBeTruthy();
-    // السائق: صورته جزء من ملفه — D-16 علامة صادقة لا ورقة رفع
+    // السائق: صورته جزء من ملفه — لا ورقة رفع، وتحريرها في D-16 (خطة 1.3)
     cleanup();
     render(
       <SimProvider>
@@ -82,7 +82,6 @@ describe('المجموعة 3 — لوحة الحساب (MAIN-SCREENS §5)', () =
     await press(document.querySelector('.mds-project-switcher')!);
     await screen.findByText('سجّل الخروج');
     await press(document.querySelector('.sim-account-mark')!);
-    expect(screen.getByText(/D-16/)).toBeTruthy();
     expect(screen.queryByText('صوّر الآن')).toBeNull();
   });
 
