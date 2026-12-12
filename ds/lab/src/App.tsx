@@ -3722,8 +3722,13 @@ export function App() {
               collapsed, and the HOST-owned state the standard demands
               («الحالة يملكها المضيف ويحفظها، فيجدها المستخدم كما تركها»):
               the lab stores it, so the toggle keeps its side across
-              presses. */}
-          <div className="lab-row lab-row--full" data-ds-check="month-grid-collapse">
+              presses. The garden rides data-ds-exempt: the 266 spec is
+              the PLAIN month strip WITHOUT a handle; this one carries
+              K3.2's own 48-high handle under it (266 + 48 = 314) — an
+              intentional deviation, the lab's own documented convention
+              (the measure gate skips exempt-marked gardens exactly like
+              the other probe gates). */}
+          <div className="lab-row lab-row--full" data-ds-check="month-grid-collapse" data-ds-exempt>
             <span className="lab-label">{t('monthGrid.collapsible')}</span>
             <MonthGrid
               className="lab-month-full"
