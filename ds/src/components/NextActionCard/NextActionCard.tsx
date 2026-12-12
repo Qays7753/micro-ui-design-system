@@ -38,6 +38,7 @@ function actionButton(a: NextAction, density: 'regular' | 'large', saving = fals
 
 export function NextActionCard({
   status,
+  label,
   sentence,
   explanation,
   children,
@@ -81,6 +82,12 @@ export function NextActionCard({
       data-ds-check="next-action-card"
       {...rest}
     >
+      {/* ت8 (القرار 23, B3): the card's label line — its own name in
+          brand-signal-text caption-strong ABOVE the badge: Micro's
+          terracotta voice in delivery's most important card. No label,
+          no line — the P7 screens that name the section around the
+          card keep the card as it was. */}
+      {label ? <span className="mds-next-action-label mds-type-caption-strong">{label}</span> : null}
       <StatusBadge tone={status.tone} label={status.label} icon={status.icon} />
       <h3 className="mds-next-action-sentence mds-type-title-section">{sentence}</h3>
       {explanation ? <p className="mds-next-action-explanation mds-type-body">{explanation}</p> : null}

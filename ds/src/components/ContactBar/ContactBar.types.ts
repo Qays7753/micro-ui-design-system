@@ -15,7 +15,7 @@
  * single full-width «اتصل»), canCall=false (the device cannot call —
  * «اتصل» opens the Sheet instead of the tel: link).
  */
-import type { HTMLAttributes, Ref } from 'react';
+import type { HTMLAttributes, ReactNode, Ref } from 'react';
 import type { Density } from '../../lib/types';
 
 export interface ContactBarProps extends HTMLAttributes<HTMLDivElement> {
@@ -49,6 +49,58 @@ export interface ContactBarProps extends HTMLAttributes<HTMLDivElement> {
    *  Default true. The app decides from the device; the library only
    *  renders per this flag. */
   canCall?: boolean;
+  /**
+   * MARKET 2.1.7 (B3): `sticky` — the contact bar becomes THE one
+   * fixed element of the M-09 sub-screen (القرار 29): the
+   * ActionBar's own shell (background, top hairline ح11,
+   * padding-block 12 / padding-inline), fixed to the bottom inline
+   * edges, with env(safe-area-inset-bottom) below. Default `inline` —
+   * the ordinary flow bar the manage/delivery screens use.
+   */
+  placement?: 'inline' | 'sticky';
+  /**
+   * MARKET 2.1.7: which channel's button is primary and FIRST (the
+   * other secondary). No default — the market's equal pair stays as
+   * is; the app sets it per listing (a supplier who answers on
+   * WhatsApp fast). `channels="call"` already renders «اتصل» alone.
+   */
+  primaryChannel?: 'call' | 'whatsapp';
+  /**
+   * MARKET 2.1.7: the status line above the buttons — off-hours
+   * (ClockIcon, «خارج ساعات التواصل…») or the daily contact limit
+   * (ToneWaitingIcon, «تجاوزت حد التواصل اليومي. حاول غداً.» with
+   * `disabled`). The app passes its own icon+text; the bar renders the
+   * line (icon 16 text-secondary, 4, caption text-secondary, ≤2
+   * lines, then space-8, then the buttons). No default — no line.
+   */
+  status?: { text: string; icon?: ReactNode };
+  /**
+   * MARKET 2.1.7: both buttons disabled (the daily-limit state rides
+   * `status` + this). The buttons keep their shape; presses do
+   * nothing and `onBeforeOpen` never fires (ق3).
+   */
+  disabled?: boolean;
+  /**
+   * MARKET 2.1.7: where the `showNumber` line rides — `top` (the
+   * manage look, above the buttons) or `bottom` (the M-09 compact
+   * line UNDER the sticky pair: space-12 then a 24-visible row, the
+   * number caption-strong in a bdi + the «انسخ الرقم» text-sm
+   * button with copy 16 whose 48 touch extends 12 above and 12 below
+   * the row — touching neither the buttons nor the TabBar, ق5).
+   * Default `top`.
+   */
+  numberLine?: 'top' | 'bottom';
+  /**
+   * MARKET 2.1.7: the async number fetch — the market's numbers are
+   * NOT on the page (ق1); on the FIRST press of either button the bar
+   * calls this, the app asks its server (the same call logs the
+   * contact and counts the hidden daily limit), and the returned value
+   * opens tel:/wa.me. While it runs the pressed button shows
+   * `loading` and the other disables. The library never stores nor
+   * fetches: it calls and awaits. No default — the buttons use the
+   * `value` prop directly (manage/delivery, the number is known).
+   */
+  onBeforeOpen?: () => Promise<string>;
   /** React 19 ref-as-prop on the root element. */
   ref?: Ref<HTMLDivElement>;
 }

@@ -675,6 +675,10 @@ export const arBase = {
   'qa.more': { kind: 'button', text: 'المزيد' },
   'qa.all_operations': { kind: 'title', text: 'كل العمليات' },
   'qa.all_operations_count': { kind: 'screen-reader', text: '{label}، {count}' },
+  /* B3 (السوق 2.1.2): the categories grid's «المزيد» link — M-01 reads
+     «كل الأقسام، 20» (a navigation link, never the operations sheet). */
+  'qa.all_categories': { kind: 'title', text: 'كل الأقسام' },
+  'qa.all_categories_count': { kind: 'screen-reader', text: 'كل الأقسام، {count}' },
   'r.absence_intro': { kind: 'error', text: 'مرّ {days} يوماً على آخر تسجيل. لنبدأ من وضعك الحالي.' },
   'r.all_places': { kind: 'help', text: 'هل راجعت كل أماكن المال؟' },
   'r.cancelled': { kind: 'badge', text: 'أُلغي' },

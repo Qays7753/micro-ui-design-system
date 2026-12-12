@@ -504,6 +504,42 @@ export declare const arDomains: {
         readonly kind: "help";
         readonly text: "أ5: جهاز لا يتصل — ورقة";
     };
+    readonly 'contact.outOfHours': {
+        readonly kind: "help";
+        readonly text: "خارج ساعات التواصل ({hours})، قد يتأخر الرد.";
+    };
+    readonly 'contact.dailyLimit': {
+        readonly kind: "help";
+        readonly text: "تجاوزت حد التواصل اليومي. حاول غداً.";
+    };
+    readonly 'contact.numberError': {
+        readonly kind: "error";
+        readonly text: "تعذّر الوصول للرقم. حاول مرة أخرى.";
+    };
+    readonly 'contact.copiedSr': {
+        readonly kind: "screen-reader";
+        readonly text: "نُسخ الرقم";
+    };
+    readonly 'contact.m09Sticky': {
+        readonly kind: "help";
+        readonly text: "M-09: ثابت أسفل الشاشة الفرعية";
+    };
+    readonly 'contact.a9Primary': {
+        readonly kind: "help";
+        readonly text: "A9: القناة الممتلئة أولاً";
+    };
+    readonly 'contact.a9Status': {
+        readonly kind: "help";
+        readonly text: "A9: سطر حالة فوق الزرين";
+    };
+    readonly 'contact.a9NumberBottom': {
+        readonly kind: "help";
+        readonly text: "A9: سطر الرقم تحت الزرين";
+    };
+    readonly 'contact.a9Disabled': {
+        readonly kind: "help";
+        readonly text: "A9: الحد اليومي معطّل";
+    };
     readonly 'order.attentionSr': {
         readonly kind: "screen-reader";
         readonly text: "مطلوب منك";
@@ -703,6 +739,10 @@ export declare const arDomains: {
     readonly 'nextAction.region': {
         readonly kind: "screen-reader";
         readonly text: "الخطوة التالية";
+    };
+    readonly 'nextAction.a10Label': {
+        readonly kind: "help";
+        readonly text: "أ10: تسمية ت8 — بانتظار قرارك";
     };
     readonly 'nextAction.a10Title': {
         readonly kind: "title";
@@ -1264,6 +1304,22 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "تركيب شاشة السوق";
     };
+    readonly 'lab.h.categoriesGrid': {
+        readonly kind: "title";
+        readonly text: "شبكة الأقسام (M-01)";
+    };
+    readonly 'market.categoriesGrid': {
+        readonly kind: "help";
+        readonly text: "صفّان من 4، و«المزيد» رابط";
+    };
+    readonly 'market.categoriesGridRow1': {
+        readonly kind: "help";
+        readonly text: "الافتراضي صف واحد (العمليات)";
+    };
+    readonly 'market.categoriesGroup': {
+        readonly kind: "screen-reader";
+        readonly text: "الأقسام";
+    };
     readonly 'review.newListing': {
         readonly kind: "badge";
         readonly text: "عرض جديد";
@@ -1707,6 +1763,14 @@ export declare const arDomains: {
     readonly 'manage.actionPair': {
         readonly kind: "screen-reader";
         readonly text: "{action}، {name}";
+    };
+    readonly 'manage.morePair': {
+        readonly kind: "screen-reader";
+        readonly text: "خيارات أخرى، {name}";
+    };
+    readonly 'order.srAdLabel': {
+        readonly kind: "screen-reader";
+        readonly text: "الإعلان {number}";
     };
     readonly 'manage.compareSlot': {
         readonly kind: "screen-reader";

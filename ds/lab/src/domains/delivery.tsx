@@ -26,6 +26,9 @@ import type { DomainSection } from './index';
 
 const PHONE = '079 123 4567';
 const STAGES = [{ label: 'أُنشئ' }, { label: 'عُيّن السائق' }, { label: 'قيد التنفيذ' }, { label: 'تمّ' }];
+/* B3 (السوق 2.1.9): the listing cover's offline data-URI SVG — the
+   EntityMark src specimen (أ4's own pattern, a flour-sack stand-in). */
+const FLOUR_COVER = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 fill=%27%23e8d5b5%27/%3E%3Crect x=%2720%27 y=%2726%27 width=%2756%27 height=%2744%27 rx=%276%27 fill=%27%23c9a978%27/%3E%3Ctext x=%2748%27 y=%2752%27 font-size=%2712%27 text-anchor=%27middle%27 fill=%27%236b4a2a%27%3E50%3C/text%3E%3C/svg%3E';
 
 function DeliveryRequestCardGarden() {
   // The states gate presses every button: presses stay side-effect-free
@@ -165,6 +168,33 @@ function ContactBarGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a5NoCall'].text}</span>
         <ContactBar value={PHONE} label="عمر الزعبي" canCall={false} showNumber />
       </div>
+      {/* A9 (MARKET 2.1.7, B3): the new options, every state. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.m09Sticky'].text}</span>
+        <div className="lab-contact-sticky-stage">
+          <ContactBar value={PHONE} label="مخبز الأصيل للجملة" placement="sticky" />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a9Primary'].text}</span>
+        <ContactBar value={PHONE} label="مخبز الأصيل" primaryChannel="whatsapp" />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a9Status'].text}</span>
+        <ContactBar
+          value={PHONE}
+          label="مخبز الأصيل"
+          status={{ text: t('contact.outOfHours', { hours: '9ص–6م' }) }}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a9Disabled'].text}</span>
+        <ContactBar
+          value={PHONE}
+          label="مخبز الأصيل"
+          status={{ text: t('contact.dailyLimit') }}
+          disabled
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['contact.a9NumberBottom'].text}</span>
+        <ContactBar value={PHONE} label="مخبز الأصيل" showNumber numberLine="bottom" />
+      </div>
     </div>
   );
 }
@@ -174,6 +204,19 @@ function NextActionCardGarden() {
   const fire = (n: string) => setFired((f) => [...f, n]);
   return (
     <div>
+      {/* ت8 (B3): the card's label line — its own name in
+          brand-signal-text caption-strong above the badge. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10Label'].text}</span>
+        <NextActionCard
+          status={{ label: 'مؤكد', tone: 'waiting' }}
+          label="بانتظار قرارك"
+          sentence="ركّب الحجز للتوصيل غداً"
+          explanation="يبدأ الرد خلال ساعتين من إرسال الطلب."
+          primary={{ label: 'أكّد الجلب', onPress: () => fire('أكّد') }}
+          secondary={{ label: 'أرسل لسائق آخر', variant: 'text', onPress: () => fire('آخر') }}
+          deadline="ينتهي الرد بعد ساعتين"
+        />
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10Confirm'].text}</span>
         <NextActionCard
           status={{ label: 'مؤكد', tone: 'waiting' }}
@@ -710,6 +753,19 @@ function DeliveryCompose() {
               label="سامي حماد"
               caption={['الجلب غداً 10:00 ص']}
               route={{ from: 'عمّان', to: 'الزرقاء، المفرق' }}
+            />
+            {/* S-01 (MARKET 2.1.9, B3): the supplier's listing rows —
+                the cover mark leads, meta lines under, extra badge,
+                «⋯» at the action line's end. */}
+            <OrderRow
+              label="طحين 50 كغ"
+              caption={[{ label: '', money: 5 }, 'الإعلان 20931']}
+              leading={<EntityMark size="lg" src={FLOUR_COVER} />}
+              status={{ label: 'منشور', tone: 'done' }}
+              extraStatus={{ label: 'بانتظار المراجعة', tone: 'waiting' }}
+              meta={['السبورة، خلدا · الجملة', 'المشتري لم يظهر لاستلام الشحنة رغم تكرار الاتصال به على الرقم المسجل في الطلب']}
+              action={{ label: 'تم التسليم', onPress: () => fire('استلم السوق') }}
+              more={{ label: 'خيارات أخرى', onPress: () => fire('خيارات') }}
             />
           </Section>
         </>

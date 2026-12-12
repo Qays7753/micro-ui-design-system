@@ -90,35 +90,59 @@ function GridTile({
   item,
   onPress,
   more,
+  moreHref,
 }: {
   item: QuickActionItem;
   onPress?: (value: string) => void;
   more?: { count: number; label: string };
+  moreHref?: string;
 }) {
   const { pressProps } = usePress({ disabled: item.disabled });
+  // MARKET 2.1.2: with moreHref the «المزيد» tile is a NAVIGATION LINK
+  // (M-01's «كل الأقسام، 20») — role=link, an anchor, never the sheet.
   const name = more
-    ? t('qa.all_operations_count', { label: t('qa.all_operations'), count: more.count })
+    ? moreHref
+      ? t('qa.all_categories_count', { count: more.count })
+      : t('qa.all_operations_count', { label: t('qa.all_operations'), count: more.count })
     : (item.fullLabel ?? item.label);
-  return (
-    <button
-      type="button"
-      className={[
-        'mds-quick-actions-tile',
-        item.featured ? 'mds-quick-actions-tile--featured' : '',
-        item.disabled ? 'mds-quick-actions-tile--disabled' : '',
-        more ? 'mds-quick-actions-tile--more' : '',
-      ].filter(Boolean).join(' ')}
-      aria-label={name}
-      disabled={item.disabled}
-      onClick={item.disabled ? undefined : () => onPress?.(item.value)}
-      {...pressProps}
-    >
+  const classes = [
+    'mds-quick-actions-tile',
+    item.featured ? 'mds-quick-actions-tile--featured' : '',
+    item.disabled ? 'mds-quick-actions-tile--disabled' : '',
+    more ? 'mds-quick-actions-tile--more' : '',
+  ].filter(Boolean).join(' ');
+  const content = (
+    <>
       {item.icon ? (
         <span className="mds-quick-actions-tile-icon" aria-hidden="true">{item.icon}</span>
       ) : null}
       <span className="mds-quick-actions-tile-label mds-type-label-strong">
         {more ? more.label : item.label}
       </span>
+    </>
+  );
+  if (more && moreHref) {
+    return (
+      <a
+        href={moreHref}
+        role="link"
+        className={classes}
+        aria-label={name}
+      >
+        {content}
+      </a>
+    );
+  }
+  return (
+    <button
+      type="button"
+      className={classes}
+      aria-label={name}
+      disabled={item.disabled}
+      onClick={item.disabled ? undefined : () => onPress?.(item.value)}
+      {...pressProps}
+    >
+      {content}
     </button>
   );
 }
@@ -128,6 +152,8 @@ function GridActions({
   groupName,
   maxVisible,
   moreLabel,
+  rows = 1,
+  moreHref,
   onPress,
   className,
   id,
@@ -138,6 +164,8 @@ function GridActions({
   groupName: string;
   maxVisible: number;
   moreLabel?: string;
+  rows?: 1 | 2;
+  moreHref?: string;
   onPress?: (value: string) => void;
   className?: string;
   id?: string;
@@ -147,6 +175,7 @@ function GridActions({
   // 3.3: one featured max, and it is ALWAYS first — array order cannot
   // move it. A second featured flag is IGNORED (the first in array
   // order wins the promotion; the rest render as normal tiles).
+  // MARKET 2.1.2: the CATEGORIES grid carries no featured at all.
   const featuredIndex = items.findIndex((i) => i.featured);
   const ordered =
     featuredIndex >= 0
@@ -157,11 +186,14 @@ function GridActions({
             .map((i) => ({ ...i, featured: false })),
         ]
       : items;
-  const overflow = ordered.length > maxVisible;
-  // 3.3: with more than maxVisible items the grid shows the FIRST THREE
-  // (the featured one + two more) + the «المزيد» tile — never a second
-  // row, never horizontal scroll.
-  const visible = overflow ? ordered.slice(0, 3) : ordered;
+  // MARKET 2.1.2: rows=2 — TWO rows of 4 (the M-01 categories): up to
+  // 8 items show them ALL; more than 8 show the first 7 + «المزيد».
+  // rows=1 keeps MAIN-SCREENS 3.3's rule: more than maxVisible shows
+  // the first 3 + «المزيد» — never a second row, never scroll.
+  const capacity = rows === 2 ? 8 : maxVisible;
+  const overflow = ordered.length > capacity;
+  const visibleCount = overflow ? capacity - 1 : ordered.length;
+  const visible = overflow ? ordered.slice(0, visibleCount) : ordered;
   const [sheetOpen, setSheetOpen] = useState(false);
   const moreTileLabel = moreLabel ?? t('qa.more');
   const gridRef = useRef<HTMLDivElement>(null);
@@ -234,7 +266,11 @@ function GridActions({
       }}
       id={id}
       style={style}
-      className={['mds-quick-actions-grid', className].filter(Boolean).join(' ')}
+      className={[
+        'mds-quick-actions-grid',
+        rows === 2 ? 'mds-quick-actions-grid--rows-2' : '',
+        className,
+      ].filter(Boolean).join(' ')}
     >
       <div
         className="mds-quick-actions-grid-track"
@@ -249,11 +285,14 @@ function GridActions({
           <GridTile
             item={{ value: '__more', label: moreTileLabel, icon: null }}
             more={{ count: ordered.length, label: moreTileLabel }}
+            moreHref={moreHref}
             onPress={() => setSheetOpen(true)}
           />
         ) : null}
       </div>
-      {sheetOpen ? (
+      {/* MARKET 2.1.2: with moreHref the «المزيد» tile navigates — no
+          «كل العمليات» sheet ever opens for the categories grid. */}
+      {sheetOpen && !moreHref ? (
         <Sheet label={t('qa.all_operations')} size="auto" onDismiss={() => setSheetOpen(false)}>
           <QuickActions items={ordered} layout="list" label={groupName} onPress={onPress} />
         </Sheet>
@@ -415,6 +454,8 @@ export function QuickActions({
   label,
   maxVisible = 4,
   moreLabel,
+  rows = 1,
+  moreHref,
   onPress,
   className,
   id,
@@ -434,6 +475,8 @@ export function QuickActions({
         groupName={groupName}
         maxVisible={maxVisible}
         moreLabel={moreLabel}
+        rows={rows}
+        moreHref={moreHref}
         onPress={onPress}
         className={className}
         id={id}

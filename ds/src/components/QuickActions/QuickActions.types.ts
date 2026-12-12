@@ -56,6 +56,24 @@ export interface QuickActionsProps {
    * qa.more i18n string). The sheet title rides qa.all_operations.
    */
   moreLabel?: string;
+  /**
+   * MARKET 2.1.2 (B3): `2` — TWO rows of 4 in the M-01 categories
+   * grid: up to 8 items show, the eighth being «المزيد». The rule is
+   * the categories' own (navigation, not actions — the exception to
+   * 1.1(11)'s «no second row»; the concept asks for 7 categories).
+   * Default `1` — the single row the operations grid keeps. With
+   * `rows="2"`: 8 or fewer items show ALL of them (no «المزيد»
+   * tile); more than 8 show 7 + «المزيد».
+   */
+  rows?: 1 | 2;
+  /**
+   * MARKET 2.1.2 (B3): «المزيد» becomes a NAVIGATION LINK to this
+   * href (M-01's «كل الأقسام، 20» — a full page) instead of opening
+   * the «كل العمليات» sheet. `role="link"`, and the screen-reader
+   * name rides qa.all_categories with the app's count. No default —
+   * the tile keeps the sheet behavior.
+   */
+  moreHref?: string;
   onPress?: (value: string) => void;
   className?: string;
   id?: string;

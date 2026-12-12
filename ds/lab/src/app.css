@@ -1143,3 +1143,20 @@ button.lab-pending:disabled {
   gap: var(--mds-layout-surface-to-surface);
   width: 100%;
 }
+
+/* ---- B3 (MARKET 2.1.7): the M-09 sticky ContactBar stage — a bounded
+   sub-screen frame with room to scroll under the fixed bar (the lab's
+   own specimen of the one fixed element of the sub-screen; the frame
+   mirrors the bar-stage pattern). ---- */
+.lab-contact-sticky-stage {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-canvas);
+  /* Room for the sticky bar's own height (the pair 76 + a line): the
+     stage's content column scrolls beneath it in the real screen; the
+     lab shows the bar's resting state over the canvas floor. */
+  min-height: 160px;
+}

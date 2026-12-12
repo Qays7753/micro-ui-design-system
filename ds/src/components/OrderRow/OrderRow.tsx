@@ -19,6 +19,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { usePress } from '../../lib/use-press';
+import { MoreIcon } from '../../icons';
 import { Money } from '../Money/index';
 import { RouteLine } from '../RouteLine/index';
 import { StatusBadge } from '../StatusBadge/index';
@@ -42,6 +43,10 @@ export function OrderRow({
   route,
   attention = false,
   status,
+  leading,
+  meta,
+  more,
+  extraStatus,
   action,
   swipeAction,
   mode = 'compact',
@@ -156,11 +161,21 @@ export function OrderRow({
           pressProps.onPointerCancel(e);
         }}
       >
+        {/* MARKET 2.1.9 (B3): the cover EntityMark leads the row (lg 64,
+            radius.entity-64, the listing's cover photo in src); ق2's
+            «no EntityMark» applies only without it. */}
+        {leading ? <span className="mds-order-row-leading">{leading}</span> : null}
         <span className="mds-order-row-text">
           <span className="mds-order-row-first">
             <span className="mds-order-row-name mds-type-body-strong">{label}</span>
             {status ? (
               <StatusBadge tone={status.tone} label={status.label} icon={status.icon} />
+            ) : null}
+            {extraStatus ? (
+              /* 2.1.9: the second badge beside the first, chip-gap apart */
+              <span className="mds-order-row-extra-status">
+                <StatusBadge tone={extraStatus.tone} label={extraStatus.label} icon={extraStatus.icon} />
+              </span>
             ) : null}
           </span>
           {route ? (
@@ -174,8 +189,18 @@ export function OrderRow({
               </span>
             ))}
           </span>
+          {meta && meta.length > 0 ? (
+            /* 2.1.9: extra caption lines after the badge line — each
+                caption text-secondary; the reason line carries no
+                clamp (the app's own words decide where it wraps). */
+            <span className="mds-order-row-meta">
+              {meta.map((line, i) => (
+                <span key={i} className="mds-order-row-meta-line mds-type-caption">{line}</span>
+              ))}
+            </span>
+          ) : null}
         </span>
-        {action ? (
+        {action || more ? (
           /* An ISOLATING wrapper (q1, 2.6 item 5): the action's own
              press events stop HERE, never reaching the row's pressProps
              above it — the action never fires the row's onPress. */
@@ -189,16 +214,33 @@ export function OrderRow({
             {/* The row is the action's 48 touch zone (23.3): the sm
                 secondary button's visual stays 44 — the documented
                 exemption pattern of Button sm inside its 48 row. */}
-            <Button
-              variant="secondary"
-              data-ds-exempt=""
-              size="sm"
-              className="mds-order-row-action"
-              aria-label={t('manage.actionPair', { action: action.label, name: label })}
-              onPress={action.onPress}
-            >
-              {action.label}
-            </Button>
+            {action ? (
+              <Button
+                variant="secondary"
+                data-ds-exempt=""
+                size="sm"
+                className="mds-order-row-action"
+                aria-label={t('manage.actionPair', { action: action.label, name: label })}
+                onPress={action.onPress}
+              >
+                {action.label}
+              </Button>
+            ) : null}
+            {more ? (
+              /* MARKET 2.1.9: the «⋯» options at the action line's END —
+                  the row is its 48 zone as the sm button's own note
+                  above (the same documented exemption). */
+              <Button
+                variant="text"
+                data-ds-exempt=""
+                size="sm"
+                className="mds-order-row-more"
+                aria-label={t('manage.morePair', { action: more.label, name: label })}
+                onPress={more.onPress}
+              >
+                <MoreIcon size={20} />
+              </Button>
+            ) : null}
           </span>
         ) : null}
       </div>

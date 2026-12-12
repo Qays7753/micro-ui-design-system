@@ -18,6 +18,14 @@
   margin: 0;
 }
 
+/* ت8 (القرار 23, B3): the card's label line — its own name («الخطوة
+   التالية»، أو «بانتظار قرارك») in brand-signal-text caption-strong
+   above the badge: Micro's terracotta voice in delivery's most
+   important card. */
+.mds-next-action-label {
+  color: var(--mds-color-brand-signal-text);
+}
+
 .mds-next-action-explanation {
   color: var(--mds-color-text-secondary);
   margin: 0;

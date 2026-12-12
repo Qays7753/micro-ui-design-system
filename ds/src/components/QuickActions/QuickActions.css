@@ -151,6 +151,25 @@
   align-items: stretch;
 }
 
+/* MARKET 2.1.2 (B3): the categories grid — rows=2 is TWO rows of 4
+   (M-01's own exception to 1.1(11)'s «no second row»: categories
+   navigate, they are not actions; two rows show the concept's 7).
+   The track's own column arithmetic carries both rows; the modifier
+   is the pages' marker (and the lab's specimen hook). */
+.mds-quick-actions-grid--rows-2 .mds-quick-actions-grid-track {
+  /* 2.1.2: at 200% under size.quick-action-min the grid becomes two
+     columns (4 rows) — as in 1.1. The collapse decision itself reads
+     the container (the #35 fixed-point rule) and needs no override
+     here; this rule only documents the two-row resting state. */
+  grid-auto-flow: row;
+}
+
+/* 2.1.2: the «المزيد» LINK tile (moreHref) — an anchor with the tile's
+   own look; the shared role rule carries its focus ring. */
+a.mds-quick-actions-tile {
+  text-decoration: none;
+}
+
 /* The tile: min-height size.quick-action (80) and grows with the
    text; a row's tiles stretch to the tallest (grid default stretch).
    Padding 12 block / 4 inline, radius.md, centered column content:

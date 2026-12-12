@@ -1,5 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { ClockIcon } from '../../icons';
 import { OrderRow } from './OrderRow';
 
@@ -163,5 +165,97 @@ describe('OrderRow — DELIVERY 3.1 §2.3.6 (أ6)', () => {
     const sr = container.querySelector('.mds-visually-hidden')!.textContent!;
     expect(sr).toContain('من: ماركا');
     expect(sr).toContain('إلى: الرصيفة');
+  });
+});
+
+describe('OrderRow — MARKET 2.1.9 options (B3, S-01)', () => {
+  it('leading renders the mark node at the row\'s START (before the name)', () => {
+    const { container } = render(
+      <OrderRow label="طحين 50 كغ" caption={['غلاف']} leading={<span data-testid="mark" />} />
+    );
+    const content = container.querySelector('.mds-order-row-content')!;
+    const first = content.firstElementChild as HTMLElement;
+    expect(first.className).toContain('mds-order-row-leading');
+    expect(first.querySelector('[data-testid="mark"]')).not.toBeNull();
+  });
+
+  it('meta renders every line after the caption; the reason line has no clamp', () => {
+    const { container } = render(
+      <OrderRow
+        label="طحين 50 كغ"
+        caption={['5 د · الإعلان 20931']}
+        meta={['السبورة، خلدا', 'المشتري لم يظهر لاستلام الشحنة رغم تكرار الاتصال به على الرقم المسجل في الطلب']}
+      />
+    );
+    const metaBlock = container.querySelector('.mds-order-row-meta')!;
+    const lines = metaBlock.querySelectorAll('.mds-order-row-meta-line');
+    expect(lines.length).toBe(2);
+    // the meta block comes AFTER the caption line in the column
+    const caption = container.querySelector('.mds-order-row-caption')!;
+    expect(caption.compareDocumentPosition(metaBlock) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // the CSS contract: the reason line carries no clamp (2.1.9's own words)
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-order-row-meta-line\s*\{[^}]*\}/);
+    const metaBlockCss = css.match(/\.mds-order-row-meta\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(metaBlockCss).not.toContain('line-clamp');
+  });
+
+  it('more renders the «⋯» button whose press fires alone (the row\'s own stays silent)', () => {
+    const onRow = vi.fn();
+    const onMore = vi.fn();
+    render(
+      <OrderRow
+        label="طحين 50 كغ"
+        caption={['ا']}
+        more={{ label: 'خيارات أخرى', onPress: onMore }}
+        onPress={onRow}
+      />
+    );
+    const more = screen.getByRole('button', { name: 'خيارات أخرى، طحين 50 كغ' });
+    press(more);
+    expect(onMore).toHaveBeenCalledTimes(1);
+    expect(onRow).not.toHaveBeenCalled();
+  });
+
+  it('extraStatus renders the second badge beside the first, chip-gap apart', () => {
+    const { container } = render(
+      <OrderRow
+        label="طحين 50 كغ"
+        caption={['ا']}
+        status={{ label: 'منشور', tone: 'done' }}
+        extraStatus={{ label: 'بانتظار المراجعة', tone: 'waiting' }}
+      />
+    );
+    const badges = container.querySelectorAll('.mds-order-row-first .mds-status-badge');
+    expect(badges.length).toBe(2);
+    expect(badges[0].textContent).toContain('منشور');
+    expect(badges[1].textContent).toContain('بانتظار المراجعة');
+    // the second badge rides inside the extra wrapper with the chip-gap
+    expect(container.querySelector('.mds-order-row-extra-status')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-order-row-extra-status\s*\{[^}]*--mds-layout-chip-gap/);
+  });
+
+  it('action and more share the action line: action first, more at the END', () => {
+    const { container } = render(
+      <OrderRow
+        label="طحين 50 كغ"
+        caption={['ا']}
+        action={{ label: 'تم التسليم', onPress: () => {} }}
+        more={{ label: 'خيارات أخرى', onPress: () => {} }}
+      />
+    );
+    const wrap = container.querySelector('.mds-order-row-action-wrap')!;
+    const children = Array.from(wrap.children) as HTMLElement[];
+    expect(children[0].className).toContain('mds-order-row-action');
+    expect(children[1].className).toContain('mds-order-row-more');
+  });
+
+  it('no market options — the manage look stays untouched', () => {
+    const { container } = render(<OrderRow label="أ" caption={['ب']} />);
+    expect(container.querySelector('.mds-order-row-leading')).toBeNull();
+    expect(container.querySelector('.mds-order-row-meta')).toBeNull();
+    expect(container.querySelector('.mds-order-row-more')).toBeNull();
+    expect(container.querySelector('.mds-order-row-extra-status')).toBeNull();
   });
 });

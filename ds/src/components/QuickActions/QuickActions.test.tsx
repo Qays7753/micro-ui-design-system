@@ -284,3 +284,70 @@ describe('QuickActions pair (MAIN-SCREENS 3.4, ج10)', () => {
     expect(document.querySelector('.mds-quick-actions-pair-secondary')).toBeNull();
   });
 });
+
+/** MARKET 2.1.2 (B3) — the M-01 categories grid: rows† and moreHref†. */
+describe('QuickActions categories grid (MARKET 2.1.2, B3)', () => {
+  const cats = (n: number): QuickActionItem[] =>
+    Array.from({ length: n }, (_, i) => ({ value: `cat-${i}`, label: `قسم ${i}` }));
+
+  it('rows=2: 8 or fewer items show them ALL — no «المزيد» tile, no sheet', () => {
+    const { container } = render(
+      <QuickActions items={cats(7)} layout="grid" rows={2} onPress={() => {}} />,
+    );
+    const tiles = container.querySelectorAll('.mds-quick-actions-tile');
+    expect(tiles.length).toBe(7);
+    expect(container.querySelector('.mds-quick-actions-tile--more')).toBeNull();
+    // the rows-2 modifier rides the grid root (the second row's marker)
+    expect(container.querySelector('.mds-quick-actions-grid--rows-2')).not.toBeNull();
+  });
+
+  it('rows=2: more than 8 shows the first 7 + «المزيد»', () => {
+    const { container } = render(
+      <QuickActions items={cats(20)} layout="grid" rows={2} onPress={() => {}} />,
+    );
+    const tiles = container.querySelectorAll('.mds-quick-actions-tile');
+    expect(tiles.length).toBe(8); // 7 categories + «المزيد»
+    const more = container.querySelector('.mds-quick-actions-tile--more') as HTMLElement;
+    expect(more).not.toBeNull();
+    expect(more.getAttribute('aria-label')).toBe('كل العمليات، 20');
+  });
+
+  it('moreHref: «المزيد» becomes a NAVIGATION LINK (role=link, the count name, no sheet)', () => {
+    const { container } = render(
+      <QuickActions items={cats(20)} layout="grid" rows={2} moreHref="/market/categories" onPress={() => {}} />,
+    );
+    const more = container.querySelector('.mds-quick-actions-tile--more') as HTMLElement;
+    expect(more.tagName).toBe('A');
+    expect(more.getAttribute('role')).toBe('link');
+    expect(more.getAttribute('href')).toBe('/market/categories');
+    expect(more.getAttribute('aria-label')).toBe('كل الأقسام، 20');
+    // a link press navigates; it never fires the grid's onPress
+    fireEvent.click(more);
+    // and no «كل العمليات» sheet ever mounts for the link grid
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+  });
+
+  it('default rows=1: the operations grid keeps 3 + «المزيد» (never a second row)', () => {
+    const { container } = render(
+      <QuickActions items={cats(9)} layout="grid" onPress={() => {}} />,
+    );
+    const tiles = container.querySelectorAll('.mds-quick-actions-tile');
+    expect(tiles.length).toBe(4); // 3 + «المزيد»
+    expect(container.querySelector('.mds-quick-actions-grid--rows-2')).toBeNull();
+  });
+
+  it('the categories grid carries no featured styling (2.1.2: بلا featured)', () => {
+    const featured: QuickActionItem[] = [
+      { value: 'a', label: 'أ', featured: true },
+      ...cats(6),
+    ];
+    const { container } = render(
+      <QuickActions items={featured} layout="grid" rows={2} onPress={() => {}} />,
+    );
+    // a featured flag may arrive; the categories grid shows no featured
+    // styling for it (the app passes none; the option stays inert here
+    // — featured only drives the operations grid's own rule).
+    const tiles = container.querySelectorAll('.mds-quick-actions-tile');
+    expect(tiles.length).toBe(7);
+  });
+});

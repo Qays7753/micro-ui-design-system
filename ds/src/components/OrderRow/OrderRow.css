@@ -73,6 +73,49 @@
   display: inline;
 }
 
+/* ---- MARKET 2.1.9 (B3): the supplier's S-01 listing rows ---- */
+
+/* The cover EntityMark at the row's START (lg 64, radius.entity-64 —
+   the mark component's own sizes), then row-gap between it and the
+   text column (the row-with-mark geometry the manage rows already
+   carry without the mark itself). */
+.mds-order-row-leading {
+  display: inline-flex;
+  flex: none;
+}
+
+/* The second badge beside the first, chip-gap apart (2.1.9's own
+   gap inside the first line's 8 column). */
+.mds-order-row-extra-status {
+  display: inline-flex;
+  flex: none;
+  margin-inline-start: calc(var(--mds-layout-chip-gap) - var(--mds-space-8));
+}
+
+/* The meta lines after the caption: each caption text-secondary;
+   the reason line carries NO clamp (2.1.9: «سطر السبب بلا حد للأسطر»). */
+.mds-order-row-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+}
+
+.mds-order-row-meta-line {
+  color: var(--mds-color-text-secondary);
+}
+
+/* The «⋯» options button at the action line's END (2.1.9): the row
+   is its 48 zone (the sm button's own documented exemption — the
+   same note as the action's). */
+.mds-order-row-more {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  min-inline-size: 0;
+}
+
 /* The trailing action: secondary sm, max 120 wide, one line. */
 .mds-order-row-action {
   flex: none;

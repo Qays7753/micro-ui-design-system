@@ -9,9 +9,10 @@
  */
 import { useState } from 'react';
 import {
-  AskButton, Button, ContactBar, ContextBar, FilterChips, Gallery, ListingCard, ListingEditor,
-  ListingStatusBadge, NotificationsButton, PriceTierTable, ProjectSwitcher, ReportSheet,
-  SearchField, Section, SupplierHeader, TabBar, TabBarTab,
+  AskButton, Button, CatAdsIcon, CatGasIcon, CatMaterialsIcon,
+  CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, ContactBar, ContextBar, FilterChips,
+  Gallery, ListingCard, ListingEditor, ListingStatusBadge, NotificationsButton, PriceTierTable,
+  ProjectSwitcher, QuickActions, ReportSheet, SearchField, Section, SupplierHeader, TabBar, TabBarTab,
   ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
@@ -168,6 +169,48 @@ function ListingEditorGarden() {
   );
 }
 
+/* B3 (MARKET 2.1.2): the M-01 categories grid — rows=2 with
+   moreHref: two rows of 4, the 7 categories + «المزيد» as a
+   NAVIGATION LINK («كل الأقسام، 20»), never the operations sheet.
+   The presses count live (the press-stable discipline). */
+function CategoriesGridGarden() {
+  const [picked, setPicked] = useState<string[]>([]);
+  const cats = [
+    { value: 'materials', label: t('manage.catMaterials'), icon: <CatMaterialsIcon /> },
+    { value: 'utilities', label: t('manage.catUtilities'), icon: <CatUtilitiesIcon /> },
+    { value: 'gas', label: t('manage.catGas'), icon: <CatGasIcon /> },
+    { value: 'rent', label: t('manage.catRent'), icon: <CatRentIcon /> },
+    { value: 'transport', label: t('manage.catTransport'), icon: <CatTransportIcon /> },
+    { value: 'ads', label: t('manage.catAds'), icon: <CatAdsIcon /> },
+    { value: 'tools', label: t('manage.catTools'), icon: <CatToolsIcon /> },
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('market.categoriesGrid')}</span>
+        <QuickActions
+          items={cats}
+          layout="grid"
+          rows={2}
+          moreHref="#market-compose"
+          label={t('market.categoriesGroup')}
+          onPress={(v) => setPicked((p) => [...p, v])}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('market.categoriesGridRow1')}</span>
+        <QuickActions
+          items={cats}
+          layout="grid"
+          label={t('market.categoriesGroup')}
+          onPress={(v) => setPicked((p) => [...p, v])}
+        />
+      </div>
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{picked.length > 0 ? `${t('state.opened')} ${picked[picked.length - 1]} (${picked.length})` : t('state.empty')}</span>
+      </div>
+    </div>
+  );
+}
+
 function MarketSearch() {
   // ds-lab-live round 2: the specimen used onChange={() => {}} — a fill
   // reset to the frozen value and the gate read the field inert. Real
@@ -221,5 +264,7 @@ export const marketSections: DomainSection[] = [
   { id: 'report-sheet', name: t('lab.h.reportSheet'), content: <ReportSheetGarden /> },
   { id: 'listing-editor', name: t('lab.h.listingEditor'), content: <ListingEditorGarden /> },
   { id: 'listing-status-badge', name: t('lab.h.listingStatusBadge'), content: <ListingStatusBadgeGarden /> },
+  /* B3 (السوق 2.1.2): the M-01 categories grid — rows=2 + moreHref. */
+  { id: 'categories-grid', name: t('lab.h.categoriesGrid'), content: <CategoriesGridGarden /> },
   { id: 'market-compose', name: t('lab.h.marketCompose'), content: <MarketCompose /> },
 ];
