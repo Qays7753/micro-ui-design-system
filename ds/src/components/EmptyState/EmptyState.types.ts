@@ -1,24 +1,24 @@
 /**
- * EmptyState.types.ts — props of the empty state (BRIEF 23.7, 487, 1649).
+ * EmptyState.types.ts — props of the empty state (BRIEF 23.7, K6 of
+ * DESIGN-STANDARD-4.0 as decided by owner Decision 48/ت6).
  *
- * A symmetric r-lg surface with content aligned from the START (addendum
- * 1.7 ت9 — EmptyState is removed from the 23.1(4) centering list; the
- * ghost rows are gone too: skeleton-colored rows on white read as a
- * frozen loading, not as an emptiness). NO big icon in a circle, NO
- * cartoons, NO «لا توجد بيانات» heading (23.7 bans stay). ONE body
- * sentence in text-primary saying what appears and how it starts
- * (section 24), then 16, then AT MOST one secondary button (و-1 item 14:
- * the creation button lives in PageHeader ALONE — EmptyState carries NO
- * button when the header has it; the optional one is for screens without
- * a header creation action). Content ≤ 280 wide
- * (layout.empty-state-content-max). Free design-value props banned
- * (23.18).
+ * K6 REPLACES the old «no icon in a circle» ban of addendum 1.7 ت9:
+ * every EmptyState carries Micro's mark — the OBJECT's icon (24, Regular,
+ * brand-signal-text) inside a `size.empty-mark` circle filled
+ * brand-signal-tint — first element, START-aligned (ت9's alignment stands).
+ * The mark is ONE terracotta position (T5) and says nothing by itself
+ * (aria-hidden — the sentence stays the information, Y3).
  */
 import type { ReactNode, Ref } from 'react';
 
 export interface EmptyStateProps {
   /** The ONE body sentence: what appears here and how it starts (24). */
   label: string;
+  /** K6 (Decision 48): the object's icon — a rendered icon of the library
+   *  set (e.g. `<FundWalletIcon size={24} />`). Rides inside the mark
+   *  circle; its size is enforced by the mark's own CSS. Omitted only
+   *  where the emptiness is a LINE inside a section (K6's table, W5). */
+  icon?: ReactNode;
   /** The optional ONE secondary action — at most one (و-1 item 14); omit
    *  it whenever the screen's PageHeader carries the creation button. */
   trailing?: ReactNode;

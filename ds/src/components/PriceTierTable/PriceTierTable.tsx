@@ -1,12 +1,21 @@
 /**
- * PriceTierTable — a listing's price tiers (BATCH2-SPECS §5.3).
+ * PriceTierTable — a listing's price tiers (BATCH2-SPECS §5.3 + market
+ * §2.1.4 / A9).
  *
  * - A semantic three-column table: «من» / «إلى» / «السعر للعبوة»;
  *   the LAST tier's «إلى» reads «فما فوق»; the price column carries
  *   Money (tabular digits).
+ * - `columns="from"` (market §2.1.4): TWO columns — «الكمية» و«سعر
+ *   الوحدة» — the quantity cell reads «من {n} {unit}»; no «إلى»: the
+ *   table is ordered, and each tier's bound is the previous one's start.
+ * - `highlight` (Decision 23/ت10): ONE highlighted row — background
+ *   brand-signal-tint with the word «كميتك» (caption-strong,
+ *   text-primary) in the quantity cell instead of a ✓ — a highlight,
+ *   not a selection. The swap rides `opacity` in motion.duration.xs.
  * - locked (visitor): the LockedDetails SHAPE — three well rows, no
  *   numbers in the page at all (ق1).
- * - Screen reader: the table is named «شرائح السعر» (caption).
+ * - Screen reader: the table is named «شرائح السعر» (caption); the
+ *   highlighted row reads «الشريحة المطابقة لكميتك».
  */
 import { t } from '../../i18n/ar';
 import { Money } from '../Money/index';
@@ -15,6 +24,9 @@ import './PriceTierTable.css';
 
 export function PriceTierTable({
   items,
+  columns = 'range',
+  unit,
+  highlight,
   locked = false,
   className,
   id,
@@ -52,19 +64,52 @@ export function PriceTierTable({
       <caption>{t('tier.tableName')}</caption>
       <thead>
         <tr>
-          <th scope="col">{t('tier.from')}</th>
-          <th scope="col">{t('tier.to')}</th>
-          <th scope="col">{t('tier.pricePerUnit')}</th>
+          {columns === 'from' ? (
+            <>
+              <th scope="col">{t('tier.quantity')}</th>
+              <th scope="col">{t('tier.unitPrice')}</th>
+            </>
+          ) : (
+            <>
+              <th scope="col">{t('tier.from')}</th>
+              <th scope="col">{t('tier.to')}</th>
+              <th scope="col">{t('tier.pricePerUnit')}</th>
+            </>
+          )}
         </tr>
       </thead>
       <tbody>
         {items.map((tier, i) => {
           const last = i === items.length - 1;
+          const mine = highlight === i;
           return (
-            <tr key={`${tier.from}-${i}`}>
-              <td>{tier.from}</td>
-              <td>{last || tier.to === undefined ? t('tier.andAbove') : tier.to}</td>
-              <td><Money value={tier.price} /></td>
+            <tr
+              key={`${tier.from}-${i}`}
+              className={mine ? 'mds-price-tier-table-row--yours' : undefined}
+              aria-label={mine ? t('tier.highlightSr') : undefined}
+            >
+              {columns === 'from' ? (
+                <>
+                  <td>
+                    <span className="mds-price-tier-table-qty">
+                      {mine ? <span className="mds-price-tier-table-yours">{t('tier.yours')}</span> : null}
+                      <span>{t('tier.fromQty', { n: tier.from, unit: unit ?? '' })}</span>
+                    </span>
+                  </td>
+                  <td><Money value={tier.price} mode="detailed" /></td>
+                </>
+              ) : (
+                <>
+                  <td>
+                    <span className="mds-price-tier-table-qty">
+                      {mine ? <span className="mds-price-tier-table-yours">{t('tier.yours')}</span> : null}
+                      <span>{tier.from}</span>
+                    </span>
+                  </td>
+                  <td>{last || tier.to === undefined ? t('tier.andAbove') : tier.to}</td>
+                  <td><Money value={tier.price} /></td>
+                </>
+              )}
             </tr>
           );
         })}

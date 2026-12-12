@@ -1,22 +1,43 @@
 /*
- * EmptyState.css — BRIEF 23.7 as amended by addendum 1.7 ت9. Every value is
- * a token reference; no raw hex/px/ms in this file (ds-raw-values).
+ * EmptyState.css — BRIEF 23.7 as amended by 1.7 ت9 + K6 (Decision 48).
+ * Every value is a token reference; no raw hex/px/ms (ds-raw-values).
  */
 
 /* The surface: symmetric r-lg, start-aligned content (ت9: EmptyState is
-   REMOVED from the 23.1(4) centering list — centering is a template tell;
-   the sentence reads from the screen's start edge like every other
-   content line). */
+   REMOVED from the 23.1(4) centering list — the mark and the sentence
+   read from the screen's start edge like every other content line). */
 .mds-empty-state {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--mds-space-16);
+  gap: var(--mds-layout-empty-state-gap);
   background-color: var(--mds-color-surface);
   border-radius: var(--mds-radius-lg);
   padding: var(--mds-space-16);
   width: 100%;
+}
+
+/* K6 (ت6, Decision 48): the object's mark — `size.empty-mark` circle in
+   brand-signal-tint, first element. The icon (24, Regular) rides in
+   brand-signal-text (4.26 on the tint circle — F7/F8) and is enforced
+   by the mark's own rule whatever size the host passed. ONE terracotta
+   position (T5); aria-hidden — the sentence is the information (Y3). */
+.mds-empty-state-mark {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mds-size-empty-mark);
+  height: var(--mds-size-empty-mark);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-signal-tint);
+  color: var(--mds-color-brand-signal-text);
+}
+
+.mds-empty-state-mark svg {
+  width: var(--mds-size-icon-24);
+  height: var(--mds-size-icon-24);
 }
 
 /* The ONE sentence (24) in text-primary (ت9: on this surface the sentence
@@ -29,12 +50,12 @@
   color: var(--mds-color-text-primary);
   text-align: start;
   margin: 0;
-  max-width: var(--mds-layout-empty-state-content-max);
+  max-width: var(--mds-size-empty-state-content-max);
 }
 
-/* The ONE secondary action (9.1, و-1 item 14) — 16 under the sentence,
+/* The ONE secondary action (9.1, و-1 item 14) — under the sentence,
    start-aligned like the sentence. */
 .mds-empty-state-action {
   display: inline-flex;
-  max-width: var(--mds-layout-empty-state-content-max);
+  max-width: var(--mds-size-empty-state-content-max);
 }

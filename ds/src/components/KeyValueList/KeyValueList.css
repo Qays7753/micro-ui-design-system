@@ -48,3 +48,46 @@
 .mds-key-value dd {
   margin: 0;
 }
+
+/* A9 (market §2.1.5): the icon variant — the icon rides in place of the
+   visible term (20, text-secondary, aria-hidden); the term itself stays
+   the screen reader's word. The trailing badge follows the value on the
+   same line, or drops under it when the line cannot host it. */
+.mds-key-value--icon .mds-key-value-pair {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: 'icon value';
+  column-gap: var(--mds-space-12);
+  align-items: start;
+}
+
+.mds-key-value--icon .mds-key-value-term {
+  grid-area: icon;
+}
+
+.mds-key-value-icon {
+  grid-area: icon;
+  display: inline-flex;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-key-value-icon svg {
+  width: var(--mds-size-icon-20);
+  height: var(--mds-size-icon-20);
+}
+
+.mds-key-value--icon .mds-key-value-value {
+  grid-area: value;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--mds-space-8);
+}
+
+.mds-key-value--icon .mds-key-value-value--missing {
+  display: flex;
+}
+
+.mds-key-value-trailing {
+  display: inline-flex;
+}
