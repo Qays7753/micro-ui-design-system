@@ -1,0 +1,148 @@
+<!doctype html>
+<html dir="rtl" lang="ar" data-ds-expected-tabs="الرئيسية|الطلبات|المالية">
+<head><meta charset="utf-8">
+<title>design-standard-check bad fixture</title>
+<style>
+  body { margin: 0; background: #E8ECEF; font-family: sans-serif; }
+  /* الفحص 20 — خصائص فيزيائية اتجاهية (R1) */
+  .violating { margin-left: 4px; }
+  /* الفحص 28 — ظل خارج elevation.float وz-index خارج layer.* */
+  .violating { z-index: 3; box-shadow: 2px 4px 8px rgba(0, 0, 0, .3); }
+  .mds-tab-bar { display: flex; gap: 8px; background: #fff; position: fixed; bottom: 0; inset-inline: 0; height: 64px; }
+  .mds-tab-bar button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .fixed-banner { position: fixed; bottom: 70px; inset-inline: 0; height: 40px; background: #fff; z-index: 5; }
+  .mds-context-bar { display: flex; align-items: center; background: #E8ECEF; height: 56px; }
+  .mds-search-field { display: flex; align-items: center; height: 52px; background: #fff; border: 1px solid #C9D2D6; border-radius: 12px; padding: 0 16px; }
+  .mds-surface { background: #fff; border-radius: 16px; padding: 16px; }
+  .mds-section { display: flex; flex-direction: column; gap: 12px; margin: 0 16px; }
+  .mds-section-header { display: flex; }
+  .mds-section-title { font-weight: 600; margin: 0; }
+  .misaligned .mds-section-title { margin-inline-start: 20px; }   /* الفحص 37 */
+  .mds-object-row, .mds-movement-row { display: flex; align-items: center; gap: 12px; height: 56px; }
+  .mds-object-row-label, .mds-movement-row-label { font-weight: 600; overflow: hidden; }
+  .clipped .mds-object-row-label { height: 18px; }                /* الفحص 8 — مقصوص */
+  .shifted .mds-object-row-label:last-child { margin-inline-start: 30px; }  /* الفحص 37 — نص على خطين */
+  .mds-status-badge { display: inline-flex; gap: 4px; padding: 4px 8px; background: #E7F0F0; color: #0E5A5A; border-radius: 6px; font-size: 12px; }
+  .sticky-head { position: sticky; top: 0; background: transparent; } /* الفحص 12 — شفاف */
+  .mds-button--sm { min-height: 48px; padding: 0 16px; border-radius: 12px; border: 0; }
+  .mds-button--primary { background: #0E3E46; color: #fff; }
+  .mds-button--secondary { background: #fff; color: #0E3E46; border: 1px solid #C9D2D6; }
+  .mds-action-bar { display: flex; padding: 12px 16px; background: #fff; }
+  .mds-empty-state { display: flex; flex-direction: column; gap: 16px; background: #fff; border-radius: 16px; padding: 16px; }
+  .mds-empty-state-sentence { margin: 0; }
+  .mds-entity-mark { display: inline-flex; width: 44px; height: 44px; background: #F0E7E1; border-radius: 10px; align-items: center; justify-content: center; }
+  .strip { display: flex; gap: 8px; overflow-x: auto; margin: 0 16px; }  /* الفحص 38 — بلا توقف ولا padding */
+  .strip > div { flex: 0 0 120px; height: 80px; background: #fff; border-radius: 12px; }
+  .signal-text { color: #AF4928; }     /* brand-signal-text */
+  .signal-fill { background: #F6DDD5; } /* brand-signal-tint */
+  .wide { width: 500px; height: 20px; background: #fff; }  /* الفحص 1 */
+</style>
+</head>
+<body>
+  <!-- الفحص 33 — التبويبات لا تطابق المطلوب، وتبويب بلا أيقونة -->
+  <div class="mds-tab-bar">
+    <button type="button"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg><span>الرئيسية</span></button>
+    <button type="button"><span>الطلبات</span></button>
+  </div>
+  <!-- الفحص 18 — عنصر ثابت آخر أسفل شاشة فيها TabBar -->
+  <div class="fixed-banner">شريط ثابت زائد</div>
+
+  <!-- سياق الشاهد: شاشة فرعية (الفحص 40) فيها TabBar، وزائر (الفحص 35) -->
+  <div data-ds-sub-screen=""></div>
+  <div data-ds-guest=""></div>
+  <!-- الفحص 36 — عنصر دعوة ظاهر -->
+  <div data-ds-invite-tip="" style="display:block;height:24px">اسأل مايكرو</div>
+
+  <main data-ds-check="fixture-screen" style="display:block">
+    <h1>الشاشة</h1>
+    <h1>عنوان ثانٍ زائد</h1>                                   <!-- الفحص 2 -->
+    <button type="button" aria-label="رجوع">رجوع</button>
+    <button type="button" aria-label="رجوع">رجوع ثانٍ</button>  <!-- الفحص 3 -->
+
+    <div class="mds-context-bar">
+      <span>شاشة فيها شريط</span>
+    </div>
+    <div class="mds-search-field" role="search">بحث داخل المحتوى</div> <!-- الفحص 13 -->
+
+    <div class="sticky-head">رأس ملتصق شفاف</div>                  <!-- الفحص 12 -->
+
+    <!-- الفحص 4 — سطحان بفاصل 4px -->
+    <div class="mds-surface" style="margin:0 16px">سطح أول</div>
+    <div class="mds-surface" style="margin:4px 16px 0">سطح ثانٍ قريب جداً</div>
+
+    <!-- الفحص 5 — سطح داخل سطح -->
+    <div class="mds-surface" style="margin:16px"><div class="mds-surface">سطح داخل سطح</div></div>
+
+    <!-- الفحص 6 — صف خارج سطح -->
+    <div class="mds-object-row"><span class="mds-object-row-label">صف يتيم خارج أي سطح</span></div>
+
+    <!-- الفحص 7 — مسافة 60px بين متتاليين -->
+    <div style="margin:0 16px">عنصر</div>
+    <div style="margin:60px 16px 0">عنصر بعيد جداً</div>
+
+    <!-- الفحص 37 — رأس مزاح عن سطحه + صفوف مخلوطة + نص على خطين -->
+    <div class="mds-section misaligned">
+      <div class="mds-section-header"><h2 class="mds-section-title">رأس مزاح</h2></div>
+      <div class="mds-surface">
+        <div class="mds-object-row"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg><span class="mds-object-row-label">صف بأيقونة</span></div>
+        <div class="mds-object-row shifted"><span class="mds-object-row-label">صف بلا أيقونة</span><span class="mds-object-row-label">نص مزاح</span></div>
+      </div>
+    </div>
+
+    <!-- الفحص 8 — عنوان مقصوص -->
+    <div class="mds-surface clipped" style="margin:0 16px">
+      <div class="mds-object-row"><span class="mds-object-row-label">عنوان طويل جداً يتجاوز ارتفاع السطر المثبت فيقص خارج الإطار</span></div>
+    </div>
+
+    <!-- الفحص 9 — سطر ينتهي بفاصلة -->
+    <p style="margin:0 16px">عدد الطلبات 3،</p>
+
+    <!-- الفحص 10 — EntityMark (حرف) في صف تشغيلي -->
+    <div class="mds-surface" style="margin:0 16px">
+      <div class="mds-movement-row"><span class="mds-entity-mark">س</span><span class="mds-movement-row-label">حركة</span></div>
+    </div>
+
+    <!-- الفحص 11 — شارة بلا أيقونة -->
+    <div style="margin:0 16px"><span class="mds-status-badge">شارة بلا أيقونة</span></div>
+
+    <!-- الفحص 17 — زران أساسيان -->
+    <div style="display:flex; gap:8px; margin:0 16px">
+      <button type="button" class="mds-button mds-button--sm mds-button--primary">زر أساسي</button>
+    </div>
+    <div style="margin:8px 16px 0"><button type="button" class="mds-button mds-button--sm mds-button--primary">زر أساسي ثانٍ</button></div>
+
+    <!-- الفحص 19 — صف أفعال من ثلاثة أزرار -->
+    <div style="display:flex; gap:8px; margin:0 16px">
+      <button type="button" class="mds-button mds-button--sm mds-button--primary">أضف طلباً</button>
+      <button type="button" class="mds-button mds-button--sm mds-button--secondary">المنتجات</button>
+      <button type="button" class="mds-button mds-button--sm mds-button--secondary">ثالث زائد</button>
+    </div>
+
+    <!-- الفحص 21 — تاريخ وهاتف خارج العزل -->
+    <p style="margin:0 16px">يستحق 27/11/2026 — الهاتف 0791234567</p>
+
+    <!-- الفحص 34 — خمسة مواضع تراكوتا (الحد 4) -->
+    <div style="margin:0 16px">
+      <span class="signal-text">اليوم</span>
+      <span class="signal-fill" style="display:inline-block;width:24px;height:24px;border-radius:9999px"></span>
+      <span class="signal-text">الآن</span>
+      <span class="signal-fill" style="display:inline-block;width:24px;height:24px;border-radius:9999px"></span>
+      <span style="color:#D97757">علامة خامسة</span>
+    </div>
+
+    <!-- الفحص 38 — شريط أفقي بلا توقف ولا padding -->
+    <div class="strip"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div>
+
+    <!-- الفحص 39 — EmptyState بلا علامة K6 -->
+    <div class="mds-empty-state" style="margin:0 16px">
+      <p class="mds-empty-state-sentence">لا حركات اليوم.</p>
+    </div>
+
+    <!-- الفحص 18 — ActionBar في شاشة فيها TabBar -->
+    <div class="mds-action-bar"><button type="button" class="mds-button mds-button--sm mds-button--primary">فعل</button></div>
+
+    <!-- الفحص 1 — عنصر أعرض من الصفحة (خارج أي ممر تمرير) -->
+    <div class="wide">أعرض من الشاشة</div>
+  </main>
+</body>
+</html>

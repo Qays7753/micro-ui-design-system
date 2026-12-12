@@ -1,0 +1,1410 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""design-standard-check — DESIGN-STANDARD-4.0 الجزء 13 (13.1) في أداة واحدة.
+
+ROLLOUT-1 المرحلة A12: أداة الفحص الخاصة بالمعيار. مكانها هنا لأن المعيار
+(13.1) يسميها «أداة `ds/tools/design-standard-check`† على نمط أدوات القائمة»،
+وهي مبنية على نمط بوابات `tools/ds-gates/` نفسه (عقد common.py: سطر
+PASS/FAIL لكل فحص، ومحركان Chromium وWebKit، و`--target`، و`--prove` على
+شواهد bad/clean — بوابة لا تفشل أبداً مرفوضة).
+
+الأداة فوق البوابات القائمة لا بدلها:
+
+  1. **خريطة تغطية لكل فحوص الجزء 13 (1 إلى 43):** كل فحص إما
+     «مرتبط» ببوابة قائمة تغطيه (تتحقق الأداة من وجودها ولا تكررها)،
+     أو «ملك مرحلة أخرى» في الخطة (A4/A10/A13/A14 — موثق لا مسكوت
+     عنه)، أو «منفَّذ هنا» (الجديد: 33 إلى 40، وكل فحص لا بوابة له)،
+     أو «غير منطبق» بسبب موثق.
+  2. **المنفَّذ هنا يعمل على المحركين** على الهدف: المختبر
+     (الافتراضي: `previews/ds-lab/standalone.html` بعرضيه catalog وcompose)
+     أو **المحاكاة بالدور** (`--mode sim`: تدخل الأداة كل دور من شاشة
+     الأدوار وتمشي شاشاته — دوران 13.1 — ليشغّلها الوكيل الثالث على
+     `ds/sim`).
+  3. **كل فحص منفَّذ مُثبت بشواهده** (`--prove`): الصفحة المخالفة تفشله
+     والنظيفة تجتازه (عقد البوابات المشترك).
+
+الاستعمال (من جذر المستودع):
+  uv run python ds/tools/design-standard-check.py                 # المختبر، المحركان
+  uv run python ds/tools/design-standard-check.py --list         # خريطة الجزء 13
+  uv run python ds/tools/design-standard-check.py --mode sim --roles owner,driver
+  uv run python ds/tools/design-standard-check.py --prove        # شواهد bad/clean
+  uv run python ds/tools/design-standard-check.py --engine chromium --widths 360
+
+الفحوص المنفذة هنا (بمعرف 13.<رقم الفحص في المعيار>):
+  1  لا عنصر يتجاوز عرض الصفحة (على مستوى العنصر؛ ds-small-screen يفحص
+     مستوى المستند فتربط الأداة به ولا تكرره)
+  2  h1 واحد بالضبط في كل شاشة
+  3  زر رجوع واحد كحد أقصى
+  4  لا سطحين متجاورين بمسافة أقل من layout.surface-to-surface
+  5  لا Surface داخل Surface ولا بطاقة داخل بطاقة
+  6  لا صف خارج Surface
+  7  لا مسافة رأسية بين متتاليين أكبر من layout.section-to-section
+  8  عنوان الصف في بيانات العينة غير مقصوص
+  9  لا سطر يبدأ أو ينتهي بـ« · » أو «،»
+  10 لا EntityMark في صفوف المال والطلبات والحركات والحجوزات (استثناءا
+     القرار 33: صورة الشخص في صفوف القرار وصورة غلاف الإعلان — علامة
+     تحمل صورة `mds-entity-mark-image`)
+  11 كل StatusBadge بنصه وأيقونة نغمته
+  12 رأس المجموعة الملتصق خلفيته غير شفافة
+  13 لا SearchField في محتوى شاشة لها شريط (الزائر استثناؤه بقرار 40)
+  17 سطح تركيز واحد وزر أساسي واحد كحد أقصى في الشاشة (البطل مرتبط
+     بـ ds-compose م17)
+  18 في شاشة فيها TabBar: لا عنصر ثابت آخر أسفلها ولا ActionBar
+  19 صف الأفعال: زرّان كحد أقصى أولهما primary، سطر واحد على 320 بخط
+     100%، ولا تمرير أفقي بخط 200%
+  20 لا left ولا right ولا margin-left وأخواتها في CSS (خصائص فيزيائية
+     اتجاهية؛ استثناء موثق وحيد: قوس الدوّار border-top/right/bottom-color
+     المتناظر — رسم قوس لا تخطيطاً)
+  21 كل تاريخ ووقت وهاتف داخل عزل LTR (المبالغ لـ ds-a11y — مرتبطة)
+  23 على التابلت: عمود المحتوى لا يتجاوز breakpoint.content-max وهو في
+     الوسط
+  24 كل README.md مكوّن يبدأ بسطر الحالة
+  28 لا box-shadow ظل إلا elevation.float (الحلقات 0 0 0 W — هالة
+     التركيز وحلقة النقطة وحد الصورة — ليست ظلال ارتفاع فلا تُحظر)،
+     ولا z-index خارج layer.*
+  33 TabBar بثوابته في كل دور: عدد التبويبات وترتيبها وأسماؤها (21.1)
+  34 مواضع التراكوتا الثلاث درجات (brand-signal و-text و-tint) لا
+     تتجاوز quality.max-signal-per-screen في الشاشة، والرمز في الشريط
+     وشعار البدء و«وصل هنا» لا تُحسب (ds-single يحرس قواعد أ-هـ على
+     اللون الأساسي وحده — الأداة توسع الحصر لا تستبدله)
+  35 الزائر: لا رقم هاتف في DOM ولا NotificationsButton ولا AskButton
+     ولا زر قائمة
+  36 لا تلميح «اسأل مايكرو» ولا لفة دعوة عند السائق والمراجع والمورد
+  37 في كل سطح: بداية رأس القسم وبداية السطح على خط واحد (±1)، وبداية
+     نص صفوفه على خط واحد (±1)، ولا صفوف بأيقونة وبلا أيقونة معاً
+  38 كل قائمة أفقية فيها scroll-snap-align: start وscroll-padding-inline
+     = هامش الشاشة (إلا FilterChips)، والعنصر التالي ظاهر عند الحافة
+  39 كل EmptyState له علامة K6: أيقونة 24 بلون brand-signal-text داخل
+     دائرة size.empty-mark بلون brand-signal-tint، أول عنصر، محاذاة
+     البداية
+  40 لا TabBar في شاشة فرعية، في أي دور (قرار 30)
+"""
+import argparse
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+TOOL_DIR = Path(__file__).resolve().parent            # ds/tools
+DS_ROOT = TOOL_DIR.parent                              # ds/
+REPO_ROOT = DS_ROOT.parent                             # micro-ui-design-system
+GATES_DIR = REPO_ROOT / "tools" / "ds-gates"
+sys.path.insert(0, str(GATES_DIR))
+
+from common import Gate, read_tokens, rel_of, resolve_page_target, wait_lab_ready, ROOT  # noqa: E402
+
+# ---------------------------------------------------------------------------
+# ثوابت الفحوص (من tokens.json عند التشغيل؛ هنا الأدوار والشاشات فقط)
+# ---------------------------------------------------------------------------
+
+SIM_ROLES = ["owner", "driver", "supplier", "reviewer", "guest"]
+
+# صفوف «المال والطلبات والحركات والحجوزات» (C5) — علامة الكيان فيها مخالفة
+# إلا أن تكون صورة (استثناءا القرار 33: شخص القرار وغلاف الإعلان).
+OPERATIONAL_ROWS = [
+    "mds-movement-row", "mds-transfer-row", "mds-balance-row", "mds-ledger-row",
+    "mds-order-row", "mds-line-item-row", "mds-object-row", "mds-review-card-row",
+]
+OPERATIONAL_CARDS = ["mds-debt-card", "mds-fund-card", "mds-order-card"]
+
+# بطاقات P2 — «لا بطاقة داخل بطاقة» (L4.1) مع .mds-surface
+CARD_ROOTS = [
+    "mds-listing-card", "mds-driver-card", "mds-debt-card", "mds-fund-card",
+    "mds-object-card", "mds-order-card", "mds-insight-card", "mds-quote-card",
+    "mds-decision-card", "mds-driver-approval-card",
+]
+
+ROW_TITLE_CLASSES = [
+    "mds-object-row-label", "mds-movement-row-label", "mds-transfer-row-label",
+    "mds-balance-row-label", "mds-ledger-row-label", "mds-order-row-label",
+    "mds-line-item-row-label",
+]
+
+# صفوف التبويبات لكل دور — 21.1 وK7 (الأسماء بالترتيب من البداية).
+# المورد بلا TabBar في المحاكاة اليوم (ثلاثته تبني في S-سوق — قرار 50):
+# حين تُبنى يحدَّث هذا الجدول، و«شاشة غير مذكورة تُضاف إلى القائمة ولا
+# تُستثنى» (13.1).
+ROLE_TABS = {
+    "owner": ["المالية", "الطلبات", "مشروعي الآن", "التوصيل", "السوق"],
+    "driver": ["الطلبات", "عملي", "سجلّي", "ملفي"],
+    "supplier": ["السوق", "إعلاناتي", "المحفوظة"],
+    "reviewer": ["المراجعة", "البلاغات", "السائقون", "التوصيل"],
+    "guest": [],
+}
+
+# شاشات المحاكاة (نوع Screen في ds/sim/src/state/types.ts) التي تُقرأ من
+# الشجرة عند تشغيل وضع المحاكاة — دوران 13.1 يمشي القائمة كاملة لا
+# استثناء فيها. الرحلات أدناه (SIM_JOURNEYS) هي «كيف يصل المستخدم» إلى
+# كل شاشة بلمسات حقيقية؛ شاشة بلا رحلة تُسجَّل «غير مغطاة بالجولة»
+# فتفشل الأداة حتى تُحدَّث الرحلة أو تُحذف الشاشة.
+SIM_SCREENS = [
+    "today", "finance", "orders", "movements", "delivery",
+    "settingsProject", "settingsApp", "settingsAccount",
+    "driverOrders", "myJobs", "driverLog", "driverMine", "driverBooking",
+    "driverFile", "bookingDetail", "bookingForm", "balances",
+    "deliveryAdmin", "market", "myListings", "review", "reports", "drivers",
+]
+
+# شاشات التبويب لكل دور (خارجها: فرعية/عمق — الفحص 40: بلا TabBar).
+# مأخوذة من SimTabBar.tsx (OWNER_TABS/DRIVER_TABS/REVIEWER_TABS) والمورد
+# بلا تبويبات اليوم (يُحدَّث في S-سوق).
+ROLE_TAB_SCREENS = {
+    "owner": ["today", "finance", "orders", "delivery", "market"],
+    "driver": ["driverOrders", "myJobs", "driverLog", "driverMine"],
+    "supplier": [],          # تبويبات المورد تُبنى في S-سوق (قرار 50)
+    "reviewer": ["review", "reports", "drivers", "deliveryAdmin"],
+    "guest": [],
+}
+
+# رحلات الوصول إلى الشاشات غير التبويبية بلمسات نصية (محددات Playwright).
+# كل خطوة: محدد زر/صف قابل للضغط داخل الشاشة الحالية. التبويبات تُفتح
+# بالضغط على نص التبويب في TabBar مباشرة (اكتشاف تلقائي).
+SIM_JOURNEYS = {
+    "owner": {
+        "movements": ['[data-sim-screen] button:has-text("الحركات")'],
+        "balances": ['[data-sim-screen] button:has-text("مبالغ لدى السائقين")'],
+        "driverFile": ['.mds-context-bar button:has-text("رجوع")',
+                       '[data-sim-screen] .mds-object-row:has-text("أحمد")'],
+    },
+    "driver": {
+        "driverBooking": ['[data-sim-screen] .mds-object-row, [data-sim-screen] button'],
+    },
+    "supplier": {},
+    "reviewer": {},
+    "guest": {},
+}
+
+# ---------------------------------------------------------------------------
+# خريطة تغطية الجزء 13 — كل فحص: أين يُنفَّذ
+# ---------------------------------------------------------------------------
+# (رقم الفحص، عنوانه، التغطية، المرجع)
+#   coverage = ("here",)                       ينفذهذه الأداة
+#            | ("linked", "gate-name")         بوابة قائمة (تُتحقق منها)
+#            | ("stage", "A14")                مرحلة أخرى في الخطة (موثقة)
+#            | ("na", "السبب")                 لا شيء يُفحص بعد (موثق)
+
+PART13_COVERAGE = [
+    (1, "لا عنصر يتجاوز عرض الصفحة", "here", "K3.1، وL4"),
+    (2, "h1 واحد بالضبط في كل شاشة", "here", "L7، وY3"),
+    (3, "زر رجوع واحد كحد أقصى", "here", "L7"),
+    (4, "لا سطحين متجاورين بمسافة أقل من الحد", "here", "L4"),
+    (5, "لا Surface داخل Surface", "here", "L4"),
+    (6, "لا صف خارج Surface", "here", "L4، وP1"),
+    (7, "لا مسافة بين متتاليين أكبر من الحد", "here", "L5"),
+    (8, "عنوان الصف في بيانات العينة غير مقصوص", "here", "C2"),
+    (9, "لا سطر يبدأ أو ينتهي بـ« · » أو «،»", "here", "C2، وC4"),
+    (10, "لا EntityMark في الصفوف التشغيلية", "here", "C5، والقرار 33"),
+    (11, "كل StatusBadge بنصه وأيقونة نغمته", "here", "C6"),
+    (12, "رأس المجموعة الملتصق بخلفية غير شفافة", "here", "P1"),
+    (13, "لا SearchField في محتوى شاشة لها بحث في الشريط", "here", "L8، والقراران 27 و40"),
+    (14, "السحب الرأسي من قابل للضغط يحرك الصفحة", "linked", "الفحص 14: B2/probe-k5-touch"),
+    (15, "لا hex ولا px ولا ms خام في CSS جديد", "linked", "ds-raw-values"),
+    (16, "لا transform متحرك مع prefers-reduced-motion", "linked", "ds-motion"),
+    (17, "بطل واحد وتركيز واحد وزر أساسي واحد كحد أقصى", "here", "T5 (البطل: ds-compose م17)"),
+    (18, "شاشة TabBar: لا عنصر ثابت آخر في أسفلها ولا ActionBar", "here", "L1، وL3"),
+    (19, "صف الأفعال: زرّان كحد أقصى أولهما primary وسطر واحد على 320", "here", "P6.1"),
+    (20, "لا left ولا right في CSS", "here", "R1"),
+    (21, "كل مبلغ وتاريخ ووقت وهاتف داخل عزل LTR", "here", "R3 (المبالغ: ds-a11y)"),
+    (22, "كل قابل للضغط يصله التركيز وحلقته ظاهرة وله اسم", "linked", "ds-a11y"),
+    (23, "التابلت: عمود المحتوى بعرض content-max في الوسط", "here", "V2"),
+    (24, "كل README.md مكوّن يبدأ بسطر الحالة", "here", "N2"),
+    (25, "الارتفاع المضغوط من size.control-* أو touch-min", "linked", "ds-raw-values (قيم بالرمز وحدها؛ اختيار الدرجة مراجعة)"),
+    (26, "المدد والمنحنيات من رموز الحركة", "linked", "ds-motion"),
+    (27, "ألوان الضغط والتحديد والخطأ من role.*", "linked", "ds-raw-values (قيم بالرمز وحدها؛ اختيار الدور مراجعة)"),
+    (28, "لا box-shadow إلا elevation.float ولا z-index خارج layer.*", "here", "F12"),
+    (29, "كل مكوّن جديد له SPEC.md من القالب", "na", "لا مكوّن جديد بعد القائمة المغلقة (الموجز §9): يُفحص أول مكوّن جديد"),
+    (30, "لا اسم مهجور يستعمله شيء", "stage", "A13 (بعد حذف المرادفات — القرار 46)"),
+    (31, "60 إطاراً ولا تحريك width/height/inset", "stage", "A10 (صفحات مختبر الحركة)"),
+    (32, "تلميح «اسأل مايكرو»: قبول K1.5.7", "stage", "A4 (probe-ask-tile)"),
+    (33, "TabBar بثوابته في كل دور", "here", "القرار 49، وK7، و21.1"),
+    (34, "مواضع التراكوتا الثلاث ≤ 4 في الشاشة", "here", "T5 (امتداد ds-signal لا استبداله)"),
+    (35, "الزائر: لا هاتف في DOM ولا أزرار الحساب", "here", "P15، و21.3"),
+    (36, "لا تلميح ولا لفة دعوة لغير صاحب المشروع", "here", "K1.5، و21.1"),
+    (37, "محاذاة السطح: الرأس والنص على خط واحد", "here", "L10"),
+    (38, "القوائم الأفقية: توقف وpadding وحافة ظاهرة", "here", "L9"),
+    (39, "كل EmptyState بعلامة K6", "here", "K6، والقرار 48"),
+    (40, "لا TabBar في شاشة فرعية", "here", "L1، والقرار 30"),
+    (41, "كل مكوّن له حالة يُرسم بحالتين بتباين 3:1", "stage", "A14 (الملحق أ)"),
+    (42, "هامش الأمان لا يدخل ارتفاع الشريط", "stage", "A14 (الملحق أ)"),
+    (43, "كل تبويب فيه أيقونة والنشط Fill", "stage", "A14 (الملحق أ)"),
+]
+
+
+# البوابات التي تُربط بها الفحوص (يتحقق الربط من وجود ملفها)
+LINKED_GATES = {
+    "ds-raw-values", "ds-motion", "ds-a11y", "ds-compose", "ds-banned",
+    "ds-small-screen", "ds-props", "ds-structure", "ds-imports", "ds-dup",
+    "ds-copy", "ds-browsers", "ds-consumer", "ds-lowend", "ds-standalone-mode",
+    "ds-lab-fresh", "ds-measure", "ds-states", "ds-hidden-amounts",
+    "ds-lab-live", "ds-lab-open", "ds-font-shift", "ds-tabular", "ds-bidi",
+    "ds-money", "ds-registry", "ds-signal", "ds-layout",
+}
+
+
+def print_coverage(gate):
+    """تطبع خريطة الجزء 13 وتتحقق من وجود البوابات المرتبطة."""
+    for num, title, coverage, ref in PART13_COVERAGE:
+        if coverage == "here":
+            gate.ok(f"13.map/{num}", f"منفَّذ هنا — {title} ({ref})")
+        elif coverage == "linked":
+            names = {g for g in LINKED_GATES if g in ref} | {
+                g for g in ref.replace("(", " ").replace(")", " ").split() if g in LINKED_GATES}
+            missing = [g for g in names if not (GATES_DIR / f"{g}.py").is_file()]
+            if missing:
+                joined = ", ".join(missing)
+                gate.fail(f"13.map/{num}", "رابط مكسور: " + joined + " غير موجودة — " + ref)
+            else:
+                gate.ok(f"13.map/{num}", f"مرتبط — {ref}")
+        elif coverage == "stage":
+            gate.ok(f"13.map/{num}", f"مرحلة {ref} تملكه (موثق، لا مسكوت عنه) — {title}")
+        else:  # na
+            gate.ok(f"13.map/{num}", f"غير منطبق بعد — {ref} — {title}")
+
+
+# ---------------------------------------------------------------------------
+# فحوص ثابتة (20، 24، 28) على شجرة الهدف
+# ---------------------------------------------------------------------------
+
+# الفحص 20: الخصائص الفيزيائية الاتجاهية (R1). استثناء وحيد موثق: قوس
+# الدوّار — border-top-color + border-right-color + border-bottom-color
+# بقيمة واحدة متناظرة في القاعدة نفسها (رسم قوس رباعي لا تخطيط اتجاهي؛
+# القوس متماثل في RTL وLTR).
+PHYSICAL_PROPS_RE = re.compile(
+    r"^\s*("
+    r"(margin|padding|border)-(left|right)(-(width|style|color))?\s*:"
+    r"|left\s*:|right\s*:"
+    r"|inset-inline[^:]*left|text-align\s*:\s*(left|right)"
+    r")"
+)
+
+
+def check_css_logical(gate, target_root, files):
+    """الفحص 20 — لا left ولا right ولا margin-left وأخواتها في CSS."""
+    violations = []
+    by_file = {}
+    for path in files:
+        src = path.read_text(encoding="utf-8")
+        lines = src.splitlines()
+        i = 0
+        while i < len(lines):
+            line = lines[i]
+            m = PHYSICAL_PROPS_RE.match(line)
+            if m:
+                prop = m.group(1).strip().rstrip(":")
+                # استثناء قوس الدوّار: الجانب الملون واحد من ثلاثة متناظرة
+                if prop.startswith("border-") and prop.endswith("-color"):
+                    prev = lines[i - 1].strip() if i > 0 else ""
+                    nxt = lines[i + 1].strip() if i + 1 < len(lines) else ""
+                    same_val = re.match(r"^\s*border-(top|bottom)-color\s*:", prev if prev.startswith("border-") else nxt)
+                    if same_val:
+                        i += 1
+                        continue
+                violations.append(f"{rel_of(path, target_root)}:{i + 1}: {prop}")
+                by_file.setdefault(rel_of(path, target_root), 0)
+                by_file[rel_of(path, target_root)] += 1
+            i += 1
+    detail = f"{len(violations)} موضعاً" + (
+        " — " + ", ".join(violations[:6]) + ("…" if len(violations) > 6 else "")
+        if violations else "")
+    (gate.fail if violations else gate.ok)("13.20/physical-css", detail or "كل الخصائص منطقية")
+
+
+def check_readme_status(gate, target_root, comps_dir):
+    """الفحص 24 — كل README.md مكوّن يبدأ بسطر الحالة (N2)."""
+    if not comps_dir.is_dir():
+        gate.na("13.24/readme-status", f"لا مجلد مكوّنات في {rel_of(comps_dir, target_root)}")
+        return
+    missing, bad = [], []
+    status_re = re.compile(r"^الحالة:\s*(مسودة|معتمد|مهجور)")
+    for comp in sorted(p for p in comps_dir.iterdir() if p.is_dir()):
+        readme = comp / "README.md"
+        if not readme.is_file():
+            missing.append(comp.name)
+            continue
+        head = [ln.strip() for ln in readme.read_text(encoding="utf-8").splitlines()[:12] if ln.strip()]
+        if not any(status_re.match(ln) for ln in head):
+            bad.append(comp.name)
+    problems = [f"بلا README: {', '.join(missing)}"] if missing else []
+    problems += [f"بلا سطر حالة: {', '.join(bad)}"] if bad else []
+    (gate.fail if problems else gate.ok)(
+        "13.24/readme-status",
+        "؛ ".join(problems) if problems else f"{len(list(comps_dir.iterdir()))} مكوّناً، كل واحد بسطر حالة",
+    )
+
+
+def check_shadow_layer(gate, target_root, files):
+    """الفحص 28 — box-shadow الظل لا يكون إلا elevation.float، ولا z-index
+    خارج layer.* (F12). الحلقات (0 0 0 W color — هالة التركيز وحلقة
+    النقطة وحد الصورة والقص inset) ليست ظلال ارتفاع فلا تُحظر؛ الظل فيه
+    إزاحة أو غباش غير مسموح به إلا برمز الارتفاع."""
+    shadow_v, z_v = [], []
+    ring_re = re.compile(r"box-shadow\s*:\s*(inset\s+)?0\s+0\s+0\s+")
+    for path in files:
+        for i, line in enumerate(path.read_text(encoding="utf-8").splitlines()):
+            stripped = line.strip()
+            if "box-shadow" in stripped:
+                value = stripped.split(":", 1)[1].strip().rstrip(";").strip() if ":" in stripped else ""
+                is_ring = bool(ring_re.match(stripped)) or value.startswith("inset")
+                is_none_or_float = value in ("none",) or "var(--mds-elevation-float)" in value
+                if not (is_ring or is_none_or_float):
+                    shadow_v.append(f"{rel_of(path, target_root)}:{i + 1}")
+            m = re.match(r"^\s*z-index\s*:\s*(.+?)\s*;?\s*$", stripped)
+            if m:
+                value = m.group(1).rstrip(";").strip()
+                if "var(--mds-layer-" not in value:
+                    z_v.append(f"{rel_of(path, target_root)}:{i + 1} ({value})")
+    problems = []
+    if shadow_v:
+        problems.append(f"ظل خارج elevation.float: {', '.join(shadow_v[:6])}{'…' if len(shadow_v) > 6 else ''}")
+    if z_v:
+        problems.append(f"z-index خارج layer.*: {', '.join(z_v[:6])}{'…' if len(z_v) > 6 else ''}")
+    (gate.fail if problems else gate.ok)(
+        "13.28/shadow-layer", "؛ ".join(problems) if problems else "كل الظلال ارتفاع وكل الطبقات رموز")
+
+
+def run_static_checks(gate, target):
+    """الفحوص الثابتة على شجة الهدف (ds/src أو شاهد)."""
+    root = Path(target)
+    css_files = []
+    for sub in ("ds/src", "src"):
+        base = root / sub
+        if base.is_dir():
+            css_files = sorted(base.rglob("*.css"))
+            break
+    else:
+        if (root / "styles.css").is_file():
+            css_files = [root / "styles.css"]
+    if not css_files:
+        gate.na("13.20/physical-css", "لا ملفات CSS في الهدف")
+        gate.na("13.28/shadow-layer", "لا ملفات CSS في الهدف")
+    else:
+        check_css_logical(gate, root, css_files)
+        check_shadow_layer(gate, root, css_files)
+    comps = None
+    for sub in ("ds/src/components", "src/components", "components"):
+        if (root / sub).is_dir():
+            comps = root / sub
+            break
+    if comps is None and root.name in ("bad", "clean"):
+        comps = root
+    check_readme_status(gate, root, comps if comps else root / "nonexistent")
+
+
+# ---------------------------------------------------------------------------
+# مسبار DOM واحد لكل الفحوص المتصفحية (يعمل داخل الصفحة؛ بايثون تقرر)
+# ---------------------------------------------------------------------------
+
+PROBE_JS = r"""
+(args) => {
+  const scope = args.scopeSelector ? document.querySelector(args.scopeSelector) : document.body;
+  if (!scope) return { missing: true, scopeSelector: args.scopeSelector };
+  const vw = document.documentElement.clientWidth;
+  const parse = (s) => {
+    if (!s || typeof s !== 'string') return null;
+    const m = s.match(/^rgba?\(\s*(\d+)\s*[, ]\s*(\d+)\s*[, ]\s*(\d+)(?:\s*[,/]\s*([\d.]+))?/);
+    return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null;
+  };
+  const same = (a, b) => !!a && !!b && a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+  const desc = (el) => {
+    const cls = (typeof el.className === 'string' && el.className) || '';
+    return el.tagName.toLowerCase() + (cls ? '.' + cls.split(/\s+/).slice(0, 2).join('.') : '');
+  };
+  const vis = (el) => {
+    if (!el || !el.getBoundingClientRect) return false;
+    const r = el.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) return false;
+    const cs = getComputedStyle(el);
+    return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.opacity !== '0';
+  };
+  const px = (v) => { const m = /^([\d.]+)px$/.exec(v || ''); return m ? parseFloat(m[1]) : null; };
+  // الحافة المنطقية للبداية (RTL: اليمين) — كل مقارنات المحاذاة تقرأها
+  const isRtl = () => getComputedStyle(document.documentElement).direction === 'rtl';
+  const startOf = (el) => { const r = el.getBoundingClientRect(); return isRtl() ? r.right : r.left; };
+
+  const T = args.tokens;   // {signal, signalText, signalTint, surfaceToSurface, sectionToSection,
+                           //  emptyMark, screenMargin, contentMax, scrollPeekMin}
+  const SIGNALS = [T.signal, T.signalText, T.signalTint];
+  const isSignalColor = (rgb) => SIGNALS.some((s) => same(s, rgb));
+
+  // الرمز المجمد (شعار): كما في ds-signal — لا يُحسب (T5).
+  const isBrandSymbol = (el) => {
+    if (el.closest('.mds-guest-mark')) return true;
+    if (!el.closest('.mds-ask-button, .mds-ask-answer-symbol, .mds-ask-thinking-symbol, .mds-ask-about-this')) return false;
+    const svg = el.ownerSVGElement || (el.tagName && el.tagName.toLowerCase() === 'svg' ? el : null);
+    return !!svg && !!svg.querySelector('#micro-symbol-master-2');
+  };
+  const CHART_ROOTS = '.mds-chart-line-svg, .mds-chart-bars, .mds-chart-compare, .mds-chart-stacked, .mds-chart-ranked';
+  // K6: علامة الفراغ موضع واحد (الدائرة وأيقونتها معاً)
+  const UNIT_GROUP = CHART_ROOTS + ', .mds-empty-state-mark';
+
+  const out = {};
+
+  // ── الفحص 2: h1 واحد ────────────────────────────────────────────────
+  out.h1Count = [...scope.querySelectorAll('h1')].filter(vis).length;
+
+  // ── الفحص 3: زر رجوع واحد ──────────────────────────────────────────
+  out.backButtons = [...scope.querySelectorAll('button, a')]
+    .filter((el) => vis(el) && (el.getAttribute('aria-label') || '').includes('رجوع'))
+    .map(desc);
+
+  // ── الفحص 12: رأس ملتصق بخلفية شفافة ────────────────────────────────
+  out.stickyTransparent = [...scope.querySelectorAll('*')]
+    .filter((el) => vis(el) && getComputedStyle(el).position === 'sticky')
+    .filter((el) => { const c = parse(getComputedStyle(el).backgroundColor); return !c || c[3] < 0.99; })
+    .map(desc);
+
+  // ── الفحص 11: StatusBadge بنصه وأيقونته ──────────────────────────────
+  const badges = [...scope.querySelectorAll('.mds-status-badge')].filter(vis);
+  out.badgeNoIcon = badges.filter((b) => !b.querySelector('svg')).map(desc);
+  out.badgeNoText = badges.filter((b) => !b.textContent.trim()).map(desc);
+
+  // ── الفحص 10: EntityMark في الصفوف التشغيلية ────────────────────────
+  const opRows = [...scope.querySelectorAll(args.operationalRows.join(','))].filter(vis);
+  out.marksInRows = [];
+  for (const row of opRows) {
+    for (const m of row.querySelectorAll('.mds-entity-mark')) {
+      // استثناءا القرار 33: صورة الشخص في صفوف القرار وصورة الغلاف —
+      // العلامة التي تحمل صورة (mds-entity-mark-image) مسموحة.
+      if (!m.querySelector('.mds-entity-mark-image')) {
+        out.marksInRows.push(desc(row) + ' يحمل ' + desc(m));
+      }
+    }
+  }
+
+  // ── الفحص 5: Surface داخل Surface وبطاقة داخل بطاقة ────────────────
+  const cardSel = args.cardRoots.join(',');
+  out.nestedSurfaces = [...scope.querySelectorAll('.mds-surface .mds-surface')].filter(vis).map(desc);
+  out.nestedCards = [...scope.querySelectorAll(cardSel)]
+    .filter((c) => vis(c) && c.parentElement && c.parentElement.closest(cardSel))
+    .map((c) => desc(c.parentElement) + ' داخل ' + desc(c));
+
+  // ── الفحص 6: صف خارج Surface ───────────────────────────────────────
+  const ROW_HOSTS = '.mds-surface, .mds-sheet-panel, .mds-side-panel, .mds-notification-center, .mds-agenda-list';
+  out.orphanRows = [...scope.querySelectorAll(args.rowClasses.join(','))]
+    .filter(vis)
+    .filter((r) => !r.closest(ROW_HOSTS))
+    .map(desc);
+
+  // ── الفحص 4: سطحان متجاوران بأقل من الحد ────────────────────────────
+  const minGap = T.surfaceToSurface - 1;
+  const surfaceEls = [...scope.querySelectorAll('.mds-surface')];
+  if (cardSel) surfaceEls.push(...scope.querySelectorAll(cardSel));
+  const surfaces = surfaceEls.filter(vis).filter((el, i, arr) => arr.indexOf(el) === i);
+  out.closeSurfaces = [];
+  for (let i = 0; i < surfaces.length; i++) {
+    for (let j = i + 1; j < surfaces.length; j++) {
+      const a = surfaces[i], b = surfaces[j];
+      if (a.contains(b) || b.contains(a)) continue;
+      const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      const xOverlap = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
+      const yOverlap = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+      if (xOverlap > 1 && yOverlap <= 1) {
+        const gap = Math.max(rb.top, ra.top) - Math.min(ra.bottom, rb.bottom);
+        if (gap > 0 && gap < minGap) out.closeSurfaces.push(desc(a) + ' ↔ ' + desc(b) + ' (' + gap.toFixed(1) + 'px)');
+      } else if (yOverlap > 1 && xOverlap <= 1) {
+        const gap = Math.max(rb.left, ra.left) - Math.min(ra.right, rb.right);
+        if (gap > 0 && gap < minGap) out.closeSurfaces.push(desc(a) + ' ↔ ' + desc(b) + ' (' + gap.toFixed(1) + 'px)');
+      }
+    }
+  }
+
+  // ── الفحص 7: مسافة بين متتاليين أكبر من الحد ────────────────────────
+  const maxGap = T.sectionToSection + 1;
+  out.bigGaps = [];
+  const scanGaps = (container) => {
+    const kids = [...container.children].filter(vis);
+    for (let i = 0; i + 1 < kids.length; i++) {
+      const ra = kids[i].getBoundingClientRect(), rb = kids[i + 1].getBoundingClientRect();
+      if (Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left) <= 1) continue; // ليس فوق بعض
+      const gap = rb.top - ra.bottom;
+      if (gap > maxGap) out.bigGaps.push(desc(kids[i]) + ' ← ' + gap.toFixed(0) + 'px → ' + desc(kids[i + 1]));
+    }
+  };
+  scanGaps(scope);
+  for (const sec of scope.querySelectorAll('.mds-section, section')) scanGaps(sec);
+
+  // ── الفحص 8: عنوان صف مقصوص في بيانات العينة ────────────────────────
+  out.clippedTitles = [];
+  for (const t of scope.querySelectorAll(args.rowTitleClasses.join(','))) {
+    if (!vis(t)) continue;
+    if (t.scrollWidth > t.clientWidth + 1 || t.scrollHeight > t.clientHeight + 1) {
+      out.clippedTitles.push(desc(t) + ' «' + t.textContent.trim().slice(0, 20) + '»');
+    }
+  }
+
+  // ── الفحص 9: سطر يبدأ أو ينتهي بفاصل ───────────────────────────────
+  out.badLines = [];
+  const lines = (scope.innerText || '').split('\n');
+  for (const raw of lines) {
+    const ln = raw.trim();
+    if (!ln) continue;
+    const bad = ln.startsWith('·') || ln.endsWith('·') || ln.startsWith('،') || ln.endsWith('،');
+    if (bad) out.badLines.push(ln.slice(0, 28));
+  }
+
+  // ── الفحص 17: تركيز واحد وزر أساسي واحد ─────────────────────────────
+  out.focusSurfaces = [...scope.querySelectorAll('.mds-surface--focus')].filter(vis).map(desc);
+  out.primaryButtons = [...scope.querySelectorAll('.mds-button--primary')].filter(vis).map(desc);
+
+  // ── الفحص 18: شاشة TabBar بلا عنصر ثابت آخر أسفلها ──────────────────
+  out.tabBarPresent = !!document.querySelector('.mds-tab-bar');
+  out.extraFixedBottom = [];
+  out.actionBars = [...scope.querySelectorAll('.mds-action-bar')].filter(vis).map(desc);
+  if (out.tabBarPresent) {
+    for (const el of document.querySelectorAll('body *')) {
+      if (!vis(el) || el.tagName === 'HTML' || el.tagName === 'BODY') continue;
+      const cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+      if (el.closest('.mds-tab-bar') || el.matches('.mds-tab-bar')) continue;
+      if (el.closest('[data-sim-tabbar]')) continue;
+      const r = el.getBoundingClientRect();
+      if (r.height > 220) continue;                    // طبقة كاملة (غشاء/ورقة) لا شريط
+      // عنصر داخل المنظر فقط: ما خارج الشاشة الحالية ليس في هذه الشاشة
+      if (r.top >= window.innerHeight || r.bottom <= 0) continue;
+      if (r.bottom > window.innerHeight * 0.72 && r.top > window.innerHeight * 0.4) {
+        out.extraFixedBottom.push(desc(el));
+      }
+    }
+  }
+
+  // ── الفحص 19: صف الأفعال ───────────────────────────────────────────
+  // نطاقه P6.1 (سطر الأزرار تحت الملخص) لا أزرار قرار P11 (قائمة
+  // الاختيارات من زر إلى ثلاثة بمواصفتها الخاصة) ولا أزرار الأوراق
+  const P11_ZONE = '.mds-next-action-card, .mds-decision-card, .mds-review-card, .mds-driver-approval-card, .mds-sheet, .mds-side-panel, .mds-confirm-sheet';
+  out.actionRows = [];
+  for (const btn of scope.querySelectorAll('.mds-button--sm')) {
+    if (!vis(btn)) continue;
+    if (btn.closest(P11_ZONE)) continue;
+    const row = btn.parentElement;
+    if (!row || /mds-object-row|mds-quick-actions-tile|mds-tab-bar/.test(row.className || '')) continue;
+    const cs = getComputedStyle(row);
+    if (cs.display !== 'flex' && cs.display !== 'grid') continue;
+    const kids = [...row.children].filter(vis);
+    const buttons = kids.filter((k) => [...(k.classList || [])].some((c) => c.startsWith('mds-button')));
+    if (buttons.length < 1 || buttons.length > 2) { if (buttons.length > 2) out.actionRows.push({ desc: desc(row), problem: buttons.length + ' أزرار' }); continue; }
+    if (!buttons.some((b) => b.classList.contains('mds-button--primary') || b.classList.contains('mds-button--tone-anchor'))) continue;
+    const first = buttons[0].classList;
+    const firstOk = first.contains('mds-button--primary') || first.contains('mds-button--tone-anchor');
+    const oneLine = buttons.every((b) => {
+      const rb = b.getBoundingClientRect(), r0 = buttons[0].getBoundingClientRect();
+      return rb.top < r0.bottom - 2 && rb.bottom > r0.top + 2;
+    });
+    const problems = [];
+    if (!firstOk) problems.push('الأول ليس primary/tone-anchor');
+    if (!oneLine) problems.push('ملتف على سطرين');
+    if (problems.length) out.actionRows.push({ desc: desc(row), problem: problems.join(' و') });
+  }
+
+  // ── الفحص 13: SearchField في المحتوى (محاكاة) ──────────────────────
+  out.searchFieldsInContent = [];
+  if (args.sim) {
+    const bar = scope.querySelector('.mds-context-bar');
+    if (bar) {
+      out.searchFieldsInContent = [...scope.querySelectorAll('.mds-search-field')]
+        .filter(vis)
+        .filter((f) => !f.closest('.mds-context-bar'))
+        .map(desc);
+    }
+  }
+
+  // ── الفحص 21: تاريخ ووقت وهاتف خارج العزل ──────────────────────────
+  out.unisolated = [];
+  const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+  const DATE_RE = /\d{1,2}\/\d{1,2}(\/\d{2,4})?/;
+  const TIME_RE = /\d{1,2}:\d{2}/;
+  const PHONE_RE = /(\+962|07\d{2}\s?\d{3}\s?\d{3}|07\d{7})/;
+  let tn;
+  while ((tn = walker.nextNode())) {
+    const txt = tn.textContent;
+    if (!/\d/.test(txt)) continue;
+    const hit = DATE_RE.test(txt) || TIME_RE.test(txt) || PHONE_RE.test(txt);
+    if (!hit) continue;
+    const el = tn.parentElement;
+    if (!el || !vis(el)) continue;
+    let node = el, isolated = false;
+    while (node && node !== scope.parentElement) {
+      if (node.tagName === 'BDI' || node.getAttribute('dir') === 'ltr') { isolated = true; break; }
+      node = node.parentElement;
+    }
+    if (!isolated) out.unisolated.push(desc(el) + ' «' + txt.trim().slice(0, 22) + '»');
+  }
+
+  // ── الفحص 34: ميزانية التراكوتا الثلاث درجات ────────────────────────
+  const unitKey = (el) => {
+    let node = el;
+    while (node && node.tagName && node.tagName.toLowerCase() !== 'svg') node = node.parentElement;
+    return (node && node.tagName && node.tagName.toLowerCase() === 'svg') ? node : el;
+  };
+  const units = [];
+  const unitMap = new Map();
+  for (const el of scope.querySelectorAll('*')) {
+    if (!vis(el)) continue;
+    if (isBrandSymbol(el)) continue;
+    const cs = getComputedStyle(el);
+    const props = [];
+    for (const colorProp of ['color', 'backgroundColor', 'borderTopColor', 'borderBottomColor']) {
+      const c = parse(cs[colorProp]);
+      if (c && c[3] > 0.5 && isSignalColor(c)) { props.push(colorProp); break; }
+    }
+    if (!props.length) continue;
+    if (el.closest('.mds-object-row--landed')) continue;      // «وصل هنا» لحظي — لا يُحسب
+    const key = el.closest(UNIT_GROUP) || unitKey(el);        // الرسم الواحد موضع واحد
+    if (!unitMap.has(key)) { unitMap.set(key, { els: [] }); units.push(unitMap.get(key)); }
+    unitMap.get(key).els.push(el);
+  }
+  const ROOTS = args.componentRoots;
+  const rootOf = (el) => {
+    let node = el;
+    while (node) {
+      const cls = typeof node.className === 'string' ? node.className.split(/\s+/) : [];
+      for (const c of cls) if (ROOTS.includes(c)) return c;
+      node = node.parentElement;
+    }
+    return null;
+  };
+  out.signalUnits = [];
+  out.signalPerComponent = [];
+  const perComponent = new Map();
+  for (const u of units) {
+    out.signalUnits.push(u.els.map(desc).slice(0, 2).join('+'));
+    const root = rootOf(u.els[0]);
+    if (root) perComponent.set(root, (perComponent.get(root) || 0) + 1);
+  }
+  for (const [root, count] of perComponent) {
+    if (count > 1) out.signalPerComponent.push(root + ' يحمل ' + count);
+  }
+
+  // ── الفحص 37: محاذاة السطح ─────────────────────────────────────────
+  out.alignment = [];
+  for (const sec of scope.querySelectorAll('.mds-section')) {
+    const title = sec.querySelector('.mds-section-title');
+    const surface = sec.querySelector('.mds-surface');
+    if (title && surface && vis(title) && vis(surface)) {
+      const dx = Math.abs(startOf(title) - startOf(surface));
+      if (dx > 1) out.alignment.push('رأس «' + title.textContent.trim().slice(0, 14) + '» مزاح ' + dx.toFixed(1) + 'px عن سطحه');
+    }
+    // بداية نص الصفوف على خط واحد + لا خلط أيقونة/بلا أيقونة
+    const surfaces = [...sec.querySelectorAll('.mds-surface')].filter(vis);
+    for (const s of surfaces) {
+      const rows = [...s.querySelectorAll('.mds-object-row, .mds-movement-row, .mds-transfer-row, .mds-balance-row, .mds-ledger-row, .mds-order-row')].filter(vis);
+      if (rows.length < 2) continue;
+      // العلامة/الأيقونة الأولى: أول عنصر مرئي في الصف نفسه (لا أيقونة داخل شارة في نهايته)
+      const leadsWithMark = (r) => {
+        const first = [...r.children].filter(vis)[0];
+        if (!first) return false;
+        return first.tagName.toLowerCase() === 'svg'
+          || first.classList.contains('mds-entity-mark')
+          || !!first.querySelector(':scope > svg, :scope > .mds-entity-mark');
+      };
+      const withMark = rows.filter(leadsWithMark);
+      if (withMark.length > 0 && withMark.length < rows.length) {
+        out.alignment.push(desc(s) + ': صفوف بأيقونة (' + withMark.length + ') مع بلا أيقونة (' + (rows.length - withMark.length) + ')');
+      }
+      const labels = rows.map((r) => r.querySelector('.mds-object-row-label, [class*="row-label"]')).filter(Boolean).filter(vis);
+      if (labels.length >= 2) {
+        const xs = labels.map(startOf);
+        if (Math.max(...xs) - Math.min(...xs) > 1) {
+          out.alignment.push(desc(s) + ': نصوص الصفوف على خطين (فرق ' + (Math.max(...xs) - Math.min(...xs)).toFixed(1) + 'px)');
+        }
+      }
+    }
+  }
+
+  // ── الفحص 38: القوائم الأفقية ────────────────────────────────────────
+  // نطاقها أسطح المكوّنات والشاشات لا أدوات المختبر نفسها
+  out.horizLists = [];
+  for (const el of scope.querySelectorAll('*')) {
+    if (!vis(el) || el.classList.contains('mds-filter-chips')) continue;
+    if (el.closest('nav.lab-index, .lab-tools, .lab-header')) continue;
+    const hasMds = [...(el.classList || [])].some((c) => c.startsWith('mds-'))
+      || !!el.closest('[data-ds-check$="-compose"], [data-sim-screen]');
+    if (!hasMds) continue;
+    const cs = getComputedStyle(el);
+    if (cs.overflowX !== 'auto' && cs.overflowX !== 'scroll') continue;
+    if (el.scrollWidth <= el.clientWidth + 2) continue;      // لا يفيض — لا حاجة لحافة
+    const problems = [];
+    if (cs.scrollSnapType === 'none') problems.push('بلا توقف');
+    const items = [...el.children].filter(vis);
+    if (items.some((it) => getComputedStyle(it).scrollSnapAlign === 'none')) problems.push('بلا محاذاة بداية');
+    const sp = px(cs.scrollPaddingLeft);
+    if (sp === null || Math.abs(sp - T.screenMargin) > 0.5) problems.push('scroll-padding=' + cs.scrollPaddingLeft);
+    const r = el.getBoundingClientRect();
+    // حافة ظاهرة في أي من الطرفين: عنصر مقطوع عند حافة الممر بجزء ≥
+    // layout.scroll-peek-min (في RTL التالي يُقطع عند اليسار)
+    const peek = items.some((it) => {
+      const ri = it.getBoundingClientRect();
+      const cutLeft = ri.left < r.left - 1 && (ri.right - r.left) >= T.scrollPeekMin;
+      const cutRight = (r.right - ri.left) >= T.scrollPeekMin && ri.right > r.right + 1;
+      return cutLeft || cutRight;
+    });
+    if (!peek && items.length > 1) problems.push('العنصر التالي غير ظاهر عند الحافة');
+    if (problems.length) out.horizLists.push(desc(el) + ': ' + problems.join('، '));
+  }
+
+  // ── الفحص 39: علامة K6 في كل EmptyState ────────────────────────────
+  out.emptyStates = [];
+  for (const es of document.querySelectorAll('.mds-empty-state')) {
+    if (!vis(es)) continue;
+    const mark = es.querySelector(':scope > .mds-empty-state-mark');
+    const problems = [];
+    if (!mark) {
+      problems.push('بلا علامة K6');
+    } else {
+      const cs = getComputedStyle(mark);
+      const r = mark.getBoundingClientRect();
+      if (Math.abs(r.width - T.emptyMark) > 0.5 || Math.abs(r.height - T.emptyMark) > 0.5) {
+        problems.push('حجم ' + r.width.toFixed(0) + '×' + r.height.toFixed(0));
+      }
+      const bg = parse(cs.backgroundColor);
+      if (!same(bg, T.signalTint)) problems.push('تعبئة ليست brand-signal-tint');
+      if (px(cs.borderRadius) < 1000) problems.push('ليست دائرة كاملة');
+      const icon = mark.querySelector('svg');
+      if (!icon) {
+        problems.push('بلا أيقونة');
+      } else {
+        const ir = icon.getBoundingClientRect();
+        if (Math.abs(ir.width - 24) > 0.5) problems.push('أيقونة ' + ir.width.toFixed(0));
+        const ic = parse(getComputedStyle(icon).color);
+        if (!same(ic, T.signalText)) problems.push('لون الأيقونة ليس brand-signal-text');
+      }
+      const first = [...es.children].filter(vis)[0];
+      if (first !== mark) problems.push('ليست أول عنصر');
+      const sentence = es.querySelector('.mds-empty-state-sentence');
+      if (sentence && Math.abs(startOf(sentence) - startOf(mark)) > 1) problems.push('ليست محاذاة البداية');
+    }
+    if (problems.length) out.emptyStates.push(desc(es) + ': ' + problems.join('، '));
+  }
+
+  // ── الفحص 35: الزائر ────────────────────────────────────────────────
+  if (args.guest) {
+    out.guestProblems = [];
+    const txt = (document.body.innerText || '');
+    if (/(\+962|07\d{2}\s?\d{3}\s?\d{3}|07\d{7})/.test(txt)) out.guestProblems.push('رقم هاتف في الصفحة');
+    if (document.querySelector('a[href^="tel:"], a[href^="https://wa.me"]')) out.guestProblems.push('رابط هاتف');
+    if (document.querySelector('.mds-notifications-button')) out.guestProblems.push('NotificationsButton');
+    if (document.querySelector('.mds-ask-button')) out.guestProblems.push('AskButton');
+    if (document.querySelector('button[aria-label*="القائمة"]')) out.guestProblems.push('زر قائمة');
+  }
+
+  // ── الفحص 36: تلميح/لفة دعوة لغير صاحب المشروع ─────────────────────
+  if (args.noInviteRole) {
+    out.inviteFound = [];
+    for (const el of document.querySelectorAll('[class*="invite-tip"], [data-ds-invite-tip], .mds-ask-button [class*="invite"], .mds-ask-button[data-invite]')) {
+      if (vis(el)) out.inviteFound.push(desc(el));
+    }
+  }
+
+  // ── الفحص 33: ثوابت TabBar للدور ────────────────────────────────────
+  if (args.expectedTabs) {
+    const bar = document.querySelector('.mds-tab-bar');
+    if (!bar) {
+      out.tabBar = { present: false, expected: args.expectedTabs.length };
+    } else {
+      const tabs = [...bar.querySelectorAll('button')].filter(vis);
+      out.tabBar = {
+        present: true,
+        labels: tabs.map((t) => t.textContent.trim()),
+        iconless: tabs.filter((t) => !t.querySelector('svg')).map((t) => t.textContent.trim()),
+        expected: args.expectedTabs,
+      };
+    }
+  }
+
+  // ── الفحص 40: TabBar في شاشة فرعية ──────────────────────────────────
+  if (args.subScreen) out.tabBarInSubScreen = !!document.querySelector('.mds-tab-bar');
+
+  // ── الفحص 1: عنصر يتجاوز عرض الصفحة ────────────────────────────────
+  out.wideElements = [];
+  for (const el of scope.querySelectorAll('*')) {
+    if (!vis(el)) continue;
+    const cs = getComputedStyle(el);
+    let node = el.parentElement, inScroller = false;
+    while (node) {
+      const pcs = getComputedStyle(node);
+      if (pcs.overflowX !== 'visible') { inScroller = true; break; }
+      node = node.parentElement;
+    }
+    if (inScroller) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && (r.left < -1 || r.right > vw + 1)) {
+      out.wideElements.push(desc(el) + ' (' + r.left.toFixed(0) + '→' + r.right.toFixed(0) + ' من ' + vw + ')');
+      if (out.wideElements.length >= 12) break;
+    }
+  }
+
+  // ── الفحص 23: عمود المحتوى على التابلت ──────────────────────────────
+  if (args.tablet) {
+    const r = scope.getBoundingClientRect();
+    out.tabletColumn = {
+      width: r.width,
+      centered: Math.abs(r.left - (vw - r.right)),
+      max: T.contentMax,
+      okWidth: r.width <= T.contentMax + 1,
+      okCentered: Math.abs(r.left - (vw - r.right)) <= 1,
+    };
+  }
+
+  return out;
+}
+"""
+
+
+def probe_args(tokens, classes, sim=False, guest=False, no_invite=False, expected_tabs=None,
+               sub_screen=False, tablet=False, scope_selector=None):
+    """حزمة معاملات المسبار من tokens.json وقوائم الأصناف."""
+    sig = _hex(tokens, ["color", "brand-signal"])
+    return {
+        "scopeSelector": scope_selector,
+        "tokens": {
+            "signal": sig,
+            "signalText": _hex(tokens, ["color", "brand-signal-text"]),
+            "signalTint": _hex(tokens, ["color", "brand-signal-tint"]),
+            "surfaceToSurface": tokens["layout"]["surface-to-surface"],
+            "sectionToSection": tokens["layout"]["section-to-section"],
+            "emptyMark": tokens["size"]["empty-mark"],
+            "screenMargin": tokens["layout"]["screen-margin-phone"],
+            "contentMax": tokens["breakpoint"]["content-max"],
+            "scrollPeekMin": tokens["layout"]["scroll-peek-min"],
+        },
+        "operationalRows": ["." + c for c in OPERATIONAL_ROWS],
+        "rowClasses": ["." + c for c in OPERATIONAL_ROWS],
+        "cardRoots": ["." + c for c in CARD_ROOTS],
+        "rowTitleClasses": ["." + c for c in ROW_TITLE_CLASSES],
+        "componentRoots": classes,
+        "sim": sim,
+        "guest": guest,
+        "noInviteRole": no_invite,
+        "expectedTabs": expected_tabs,
+        "subScreen": sub_screen,
+        "tablet": tablet,
+    }
+
+
+def _hex(tokens, path):
+    node = tokens
+    for key in path:
+        node = node[key]
+    m = re.match(r"#([0-9A-Fa-f]{2})([0-9A-Fa-f]{2})([0-9A-Fa-f]{2})", node)
+    return [int(m.group(1), 16), int(m.group(2), 16), int(m.group(3), 16)]
+
+
+# ---------------------------------------------------------------------------
+# من بيانات المسبار إلى نتائج الفحوص
+# ---------------------------------------------------------------------------
+
+def record(gate, cid, engine, scope, problems, ok_detail=""):
+    """سطر نتيجة واحد: معرف الفحص + المحرك + نطاق الشاشة."""
+    check_id = f"13.{cid}/{engine}" + (f"@{scope}" if scope else "")
+    if problems:
+        gate.fail(check_id, "؛ ".join(problems[:8]) + ("…" if len(problems) > 8 else ""))
+    else:
+        gate.ok(check_id, ok_detail)
+
+
+def record_page_findings(gate, data, engine, scope, tokens):
+    """فحوص مستوى الصفحة فقط (تعمل في الكتالوج أيضاً): الشارة (11) والعزل
+    (21) والقوائم الأفقية (38) وفراغ K6 (39). فحوص «الشاشة» نطاقها
+    الشاشات المركّبة — لا الصفحة كلها."""
+    if not data or data.get("missing"):
+        gate.fail(f"13.probe/{engine}", f"الصفحة غير موجودة: {scope}")
+        return
+    record(gate, 11, engine, scope, data.get("badgeNoIcon", []) + data.get("badgeNoText", []))
+    record(gate, 21, engine, scope, data.get("unisolated", []))
+    record(gate, 38, engine, scope, data.get("horizLists", []))
+    if data.get("emptyStates"):
+        record(gate, 39, engine, scope, data["emptyStates"])
+
+
+def record_findings(gate, data, engine, scope, tokens, screen_keys=None, sim_role=None):
+    """يحوّل مخرجات المسبار إلى صفوف الفحوص (بيانات ناقصة = الشاشة غير موجودة)."""
+    if not data or data.get("missing"):
+        gate.fail(f"13.probe/{engine}", f"نطاق الشاشة غير موجود: {scope}")
+        return
+    max_signal = tokens["quality"]["max-signal-per-screen"]
+
+    # الفحص 2 — h1 واحد
+    h1 = data.get("h1Count", 0)
+    record(gate, 2, engine, scope, [] if h1 == 1 else [f"h1 عدد {h1}"] if h1 else ["لا h1"])
+
+    # الفحص 3 — رجوع واحد
+    record(gate, 3, engine, scope, data.get("backButtons", []) if len(data.get("backButtons", [])) > 1 else [],
+           f"رجوع {len(data.get('backButtons', []))}")
+
+    # الفحص 4 — سطحان متجاوران
+    record(gate, 4, engine, scope, data.get("closeSurfaces", []))
+
+    # الفحص 5 — Surface داخل Surface وبطاقة داخل بطاقة
+    record(gate, 5, engine, scope, data.get("nestedSurfaces", []) + data.get("nestedCards", []))
+
+    # الفحص 6 — صف خارج Surface
+    record(gate, 6, engine, scope, data.get("orphanRows", []))
+
+    # الفحص 7 — مسافة أكبر من الحد
+    record(gate, 7, engine, scope, data.get("bigGaps", []))
+
+    # الفحص 8 — عنوان مقصوص
+    record(gate, 8, engine, scope, data.get("clippedTitles", []))
+
+    # الفحص 9 — سطر يبدأ/ينتهي بفاصل
+    record(gate, 9, engine, scope, data.get("badLines", []))
+
+    # الفحص 10 — EntityMark في صفوف تشغيلية
+    record(gate, 10, engine, scope, data.get("marksInRows", []))
+
+    # الفحص 11 — StatusBadge بنصه وأيقونته
+    record(gate, 11, engine, scope, data.get("badgeNoIcon", []) + data.get("badgeNoText", []))
+
+    # الفحص 12 — رأس ملتصق شفاف
+    record(gate, 12, engine, scope, data.get("stickyTransparent", []))
+
+    # الفحص 17 — تركيز واحد وزر أساسي واحد
+    p17 = []
+    if len(data.get("focusSurfaces", [])) > 1:
+        p17.append("أسطح تركيز " + str(len(data["focusSurfaces"])))
+    if len(data.get("primaryButtons", [])) > 1:
+        p17.append("أزرار أساسية " + str(len(data["primaryButtons"])))
+    record(gate, 17, engine, scope, p17)
+
+    # الفحص 13 — SearchField في المحتوى (محاكاة)
+    if data.get("searchFieldsInContent"):
+        record(gate, 13, engine, scope, data["searchFieldsInContent"])
+
+    # الفحص 19 — صف الأفعال
+    if data.get("actionRows"):
+        record(gate, 19, engine, scope, [f"{r['desc']}: {r['problem']}" for r in data["actionRows"]])
+
+    # الفحص 21 — عزل التواريخ والأوقات والهواتف
+    record(gate, 21, engine, scope, data.get("unisolated", []))
+
+    # الفحص 34 — ميزانية التراكوتا (ثلاث درجات)
+    units = data.get("signalUnits", [])
+    p34 = []
+    if len(units) > max_signal:
+        p34.append(f"{len(units)} مواضع (الحد {max_signal}): " + "، ".join(units[:5]))
+    p34 += data.get("signalPerComponent", [])
+    record(gate, 34, engine, scope, p34, f"{len(units)} مواضع")
+
+    # الفحص 37 — محاذاة السطح
+    record(gate, 37, engine, scope, data.get("alignment", []))
+
+    # الفحص 38 — القوائم الأفقية
+    record(gate, 38, engine, scope, data.get("horizLists", []))
+
+    # الفحص 39 — علامة K6 (بمستوى الصفحة كلها)
+    if data.get("emptyStates"):
+        record(gate, 39, engine, scope, data["emptyStates"])
+
+    # الفحص 1 — عنصر أعرض من الصفحة
+    record(gate, 1, engine, scope, data.get("wideElements", []))
+
+    # الفحص 18 — لا عنصر ثابت آخر أسفل شاشة TabBar
+    if data.get("tabBarPresent"):
+        p18 = data.get("extraFixedBottom", []) + [
+            "ActionBar في شاشة TabBar: " + b for b in data.get("actionBars", [])]
+        record(gate, 18, engine, scope, p18)
+
+    # الفحص 23 — عمود التابلت
+    if "tabletColumn" in data:
+        tc = data["tabletColumn"]
+        p23 = []
+        if not tc["okWidth"]:
+            p23.append(f"عرض العمود {tc['width']:.0f} > {tc['max']}")
+        if not tc["okCentered"]:
+            p23.append(f"غير متمركز (فرق {tc['centered']:.1f}px)")
+        record(gate, 23, engine, scope, p23)
+
+    # الفحص 33 — ثوابت TabBar للدور (محاكاة)
+    if "tabBar" in data:
+        tb = data["tabBar"]
+        p33 = []
+        if not tb["present"] and tb["expected"]:
+            p33.append("لا TabBar والدور له تبويبات")
+        if tb["present"] and not tb["expected"]:
+            p33.append("TabBar والدور بلا تبويبات")
+        if tb["present"] and tb["expected"]:
+            if tb["labels"] != tb["expected"]:
+                p33.append(f"التبويبات {tb['labels']} ≠ {tb['expected']}")
+            if tb.get("iconless"):
+                p33.append("تبويبات بلا أيقونة: " + "، ".join(tb["iconless"]))
+        record(gate, 33, engine, scope, p33, "ثوابت الدور مطابقة")
+
+    # الفحص 35 — الزائر
+    if "guestProblems" in data:
+        record(gate, 35, engine, scope, data["guestProblems"], "لا هاتف ولا أزرار حساب")
+
+    # الفحص 36 — لا تلميح دعوة لغير صاحب المشروع
+    if "inviteFound" in data:
+        record(gate, 36, engine, scope, data["inviteFound"], "لا تلميح ولا لفة")
+
+    # الفحص 40 — TabBar في شاشة فرعية
+    if data.get("tabBarInSubScreen"):
+        record(gate, 40, engine, scope, ["TabBar في شاشة فرعية"])
+    elif "tabBarInSubScreen" in data:
+        record(gate, 40, engine, scope, [], "بلا TabBar")
+
+
+# ---------------------------------------------------------------------------
+# وضع المختبر
+# ---------------------------------------------------------------------------
+
+LAB_COMBOS = [
+    # (width, height, font, tablet, ما يعمل فيها)
+    (360, 780, 100, False, "phone"),
+    (320, 780, 100, False, "phone"),
+    (360, 780, 200, False, "phone"),
+    (320, 780, 200, False, "phone"),
+    (744, 1133, 100, True, "tablet"),
+    (1024, 1366, 100, True, "tablet"),
+]
+
+
+def run_lab(gate, page, url_fn, tokens, classes, args, engine, fixture=False):
+    views = ["fixture"] if fixture else args.views
+    for view in views:
+        for width, height, font, tablet, kind in LAB_COMBOS:
+            if kind == "tablet" and args.widths and width not in args.widths:
+                continue
+            page.set_viewport_size({"width": width, "height": height})
+            url = url_fn(view, width)
+            page.goto(url, wait_until="load")
+            wait_lab_ready(page)
+            page.evaluate("() => { document.documentElement.style.fontSize = '100%'; }")
+            if font == 200:
+                page.evaluate("() => { document.documentElement.style.fontSize = '200%'; }")
+            scope_name = f"{view}-{width}-f{font}"
+            if fixture:
+                _run_fixture_pass(gate, page, tokens, classes, engine, scope_name, tablet)
+                continue
+            # فحوص مستوى الصفحة (حديقة الكتالوج أيضاً): الشارة والعزل
+            # والقوائم والفراغ فقط — فحوص الشاشة (h1 والرجوع وTabBar…)
+            # نطاقها الشاشات، وعرض المستند يغطيه ds-small-screen
+            pargs = probe_args(tokens, classes, tablet=tablet)
+            data = page.evaluate(PROBE_JS, pargs)
+            record_page_findings(gate, data, engine, scope_name, tokens)
+            if view == "catalog":
+                # صفحات التركيب في الكتالوج شاشات كاملة تُفحص شاشةً شاشة
+                screens = page.evaluate(
+                    "() => [...document.querySelectorAll('[data-ds-check$=\"-compose\"]')]"
+                    ".map((el) => el.getAttribute('data-ds-check'))")
+                for scr in (screens or []):
+                    pargs = probe_args(tokens, classes, tablet=tablet, scope_selector=f'[data-ds-check="{scr}"]')
+                    sdata = page.evaluate(PROBE_JS, pargs)
+                    record_findings(gate, sdata, engine, f"{scr}@{width}-f{font}", tokens)
+            else:
+                # العرض المركَّب: شاشة العرض نفسها
+                pargs = probe_args(tokens, classes, tablet=tablet, scope_selector='[data-ds-check="compose"]')
+                sdata = page.evaluate(PROBE_JS, pargs)
+                record_findings(gate, sdata, engine, f"compose@{width}-f{font}", tokens)
+
+
+def _run_fixture_pass(gate, page, tokens, classes, engine, scope_name, tablet):
+    """جولة شاهد (وضع الـprove): الصفحة تعلن سياقها بصفات data-ds-*
+    (شاشة المحاكاة المزيفة: التبويبات المتوقعة، والشاشة الفرعية، والزائر،
+    والدور بلا دعوة) — العقد نفسه الذي يمرره وضع المحاكاة من جداوله."""
+    ctx = page.evaluate(
+        "() => ({"
+        " screen: !!document.querySelector('[data-ds-check=\"fixture-screen\"]'),"
+        " expectedTabs: document.documentElement.getAttribute('data-ds-expected-tabs'),"
+        " subScreen: !!document.querySelector('[data-ds-sub-screen]'),"
+        " guest: !!document.querySelector('[data-ds-guest]'),"
+        " })")
+    if not ctx["screen"]:
+        gate.fail(f"13.fixture/{engine}", "الشاهد بلا [data-ds-check=fixture-screen]")
+        return
+    pargs = probe_args(
+        tokens, classes, sim=True, guest=ctx["guest"], no_invite=True,
+        expected_tabs=(ctx["expectedTabs"].split("|") if ctx["expectedTabs"] else None),
+        sub_screen=ctx["subScreen"], tablet=tablet,
+        scope_selector='[data-ds-check="fixture-screen"]')
+    data = page.evaluate(PROBE_JS, pargs)
+    record_findings(gate, data, engine, f"fixture@{scope_name}", tokens)
+
+
+# ---------------------------------------------------------------------------
+# وضع المحاكاة — دوران 13.1: كل دور، وكل شاشاته
+# ---------------------------------------------------------------------------
+
+ROLE_ROWS = {
+    "owner": "ورشة الياسمين",
+    "driver": "عمر الزعبي",
+    "supplier": "مخبز الأصيل",
+    "reviewer": "مراجعة المنصة",
+    "guest": "بلا حساب",
+}
+
+
+def tap(page, selector, label):
+    el = page.locator(selector).first
+    el.scroll_into_view_if_needed(timeout=4000)
+    el.tap(timeout=6000)
+    page.wait_for_timeout(400)
+
+
+def current_screen(page):
+    return page.evaluate(
+        "() => document.querySelector('[data-sim-screen]')?.getAttribute('data-sim-screen') ?? null")
+
+
+def wait_screen(page, key, ms=6000):
+    import time as _t
+    t0 = _t.time()
+    while _t.time() - t0 < ms / 1000:
+        if current_screen(page) == key:
+            page.wait_for_timeout(700)   # تهدئة حركة الدخول قبل القياس
+            return True
+        page.wait_for_timeout(120)
+    return False
+
+
+def enter_role(page, role, font=100):
+    page.evaluate("() => window.localStorage.clear()")
+    if font == 200:
+        page.evaluate(
+            """(font) => { const key = 'micro-sim:v2';
+                 const raw = localStorage.getItem(key);
+                 let env = { version: 2, state: {} };
+                 try { env = JSON.parse(raw) || env; } catch { }
+                 env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: font } };
+                 localStorage.setItem(key, JSON.stringify(env)); }""", font)
+    page.reload(wait_until="load")
+    page.wait_for_selector("[data-sim-role-screen]", timeout=15000)
+    page.wait_for_timeout(600)
+    tap(page, f'[data-sim-role-screen] .mds-object-row:has-text("{ROLE_ROWS[role]}")', role)
+    page.wait_for_selector("[data-sim-screen]", timeout=10000)
+
+
+def run_sim(gate, page, tokens, classes, args, engine):
+    import tempfile
+    import shutil
+    sim_dist = Path(args.sim_dist)
+    if not sim_dist.is_dir():
+        gate.na(f"13.sim/{engine}", f"لا بناء محاكاة في {rel_of(sim_dist, ROOT)} — يبنيه الوكيل الثالث")
+        return
+    serve_root = Path(tempfile.mkdtemp(prefix="ds-sim-serve-"))
+    link = serve_root / "micro-ui-design-system"
+    try:
+        os.symlink(sim_dist.resolve(), link)
+        from common import LocalServer
+        server = LocalServer(serve_root)
+        base = server.start()
+        url = base + "/micro-ui-design-system/"
+        try:
+            for role in args.roles:
+                for font in (100, 200):
+                    enter_role(page, role, font)
+                    screens = [s for s in SIM_SCREENS if _role_has_screen(role, s)]
+                    if args.screens:
+                        screens = [s for s in screens if s in args.screens]
+                    unreached = []
+                    for screen in screens:
+                        ok = _goto_screen(page, role, screen)
+                        if not ok:
+                            unreached.append(screen)
+                            continue
+                        tab_screens = ROLE_TAB_SCREENS.get(role, [])
+                        pargs = probe_args(
+                            tokens, classes, sim=True,
+                            guest=(role == "guest"),
+                            no_invite=(role in ("driver", "reviewer", "supplier")),
+                            expected_tabs=ROLE_TABS.get(role),
+                            sub_screen=(screen not in tab_screens),
+                            scope_selector=".sim-screen-layer:not(.sim-screen-layer--leaving) main, [data-sim-screen]",
+                        )
+                        data = page.evaluate(PROBE_JS, pargs)
+                        record_findings(gate, data, engine, f"sim:{role}:{screen}:f{font}", tokens)
+                    if unreached:
+                        gate.fail(f"13.walk/{engine}@{role}", "شاشات لم تصلها الجولة: " + ", ".join(unreached))
+                    else:
+                        gate.ok(f"13.walk/{engine}@{role}",
+                                f"{len(screens)} شاشة، كلها وصلتها الجولة (خط {font}%)")
+        finally:
+            server.stop()
+    finally:
+        shutil.rmtree(serve_root, ignore_errors=True)
+
+
+def _role_has_screen(role, screen):
+    tab_screens = ROLE_TAB_SCREENS.get(role, [])
+    if screen in tab_screens:
+        return True
+    # الشاشات الفرعية والعمق لكل دور (خريطة 5.1 الحالية)
+    if role == "owner":
+        return screen in ("movements", "balances", "driverFile", "bookingDetail",
+                          "bookingForm", "settingsProject", "settingsApp", "settingsAccount")
+    if role == "driver":
+        return screen in ("driverBooking", "settingsApp", "settingsAccount")
+    if role == "supplier":
+        return screen in ("settingsApp", "settingsAccount", "myListings", "market")
+    if role == "reviewer":
+        return screen in ("settingsApp", "settingsAccount")
+    if role == "guest":
+        return screen == "market"
+    return False
+
+
+def _goto_screen(page, role, screen):
+    tab_screens = ROLE_TAB_SCREENS.get(role, [])
+    if screen in tab_screens:
+        label = ROLE_TABS[role][tab_screens.index(screen)]
+        if current_screen(page) != screen:
+            tap(page, f'.mds-tab-bar button:has-text("{label}")', label)
+        return wait_screen(page, screen)
+    journey = SIM_JOURNEYS.get(role, {}).get(screen)
+    if journey is None:
+        return False
+    # العودة إلى أول الشاشة ثم الرحلة خطوة خطوة
+    first = tab_screens[0] if tab_screens else None
+    if first and current_screen(page) != first:
+        if not _goto_screen(page, role, first):
+            return False
+    if screen in ("settingsApp", "settingsAccount", "settingsProject"):
+        tap(page, ".mds-project-switcher", "مربع الحساب")
+        page.wait_for_selector(".mds-side-panel, .mds-sheet", timeout=6000)
+        row = {"settingsApp": "إعدادات التطبيق",
+               "settingsAccount": "إعدادات الحساب",
+               "settingsProject": "إعدادات المشروع"}[screen]
+        tap(page, f'.mds-side-panel .mds-object-row:has-text("{row}"), .mds-sheet .mds-object-row:has-text("{row}")', row)
+        return wait_screen(page, screen)
+    for sel in journey:
+        if screen in ("movements", "balances"):
+            tap(page, sel, screen)
+            return wait_screen(page, screen)
+    return wait_screen(page, screen)
+
+
+# ---------------------------------------------------------------------------
+# المُشغِّل الرئيسي
+# ---------------------------------------------------------------------------
+
+def run(gate, target, args):
+    tokens = read_tokens(target) or read_tokens(ROOT)
+    if not tokens:
+        gate.fail("13/tokens", "tokens.json غير موجود")
+        return
+    classes = _component_classes()
+    print_coverage(gate)
+    run_static_checks(gate, target)
+
+    mode = getattr(args, "mode", "lab")
+    target_is_root = Path(target).resolve() == ROOT.resolve()
+    if mode == "lab" and target_is_root:
+        from common import LocalServer
+        root = ROOT / "previews" / "ds-lab"
+        standalone = root / "standalone.html"
+        if not standalone.is_file():
+            gate.na("13.lab", "previews/ds-lab/standalone.html غير موجود بعد")
+            return
+        server = LocalServer(root)
+        base = server.start()
+
+        def url_fn(view, width):
+            return f"{base}/standalone.html?view={view}&tools=1"
+
+        try:
+            for engine in args.engines:
+                from common import browser_session
+                with browser_session(engine) as session:
+                    page = session.page(viewport={"width": 360, "height": 780},
+                                        device_scale_factor=3)
+                    run_lab(gate, page, url_fn, tokens, classes, args, engine)
+        finally:
+            server.stop()
+    elif mode == "lab":
+        # هدف آخر: شاهد (prove) — صفحة page.html تُخدم وتُفحص بجولتها الخاصة
+        kind, resolved = resolve_page_target(target, default_file="page.html",
+                                             default_dir="previews/ds-lab")
+        if kind == "na":
+            gate.na("13.lab", str(resolved))
+            return
+        if kind == "url":
+            url, server = resolved, None
+        else:
+            server, url = resolved
+        try:
+            for engine in args.engines:
+                from common import browser_session
+                with browser_session(engine) as session:
+                    page = session.page(viewport={"width": 360, "height": 780},
+                                        device_scale_factor=3)
+                    run_lab(gate, page, lambda v, w: url, tokens, classes, args, engine,
+                            fixture=True)
+        finally:
+            if server:
+                server.stop()
+    else:
+        for engine in args.engines:
+            from common import browser_session
+            with browser_session(engine) as session:
+                page = session.page(viewport={"width": 360, "height": 780},
+                                    device_scale_factor=3)
+                run_sim(gate, page, tokens, classes, args, engine)
+
+
+def _component_classes():
+    comps = ROOT / "ds" / "src" / "components"
+    classes = []
+    if comps.is_dir():
+        for p in comps.iterdir():
+            if p.is_dir():
+                classes.append("mds-" + re.sub(r"(?<!^)(?=[A-Z])", "-", p.name).lower())
+    return classes
+
+
+def _parse_args(argv):
+    parser = argparse.ArgumentParser(description="design-standard-check (DESIGN-STANDARD-4.0 13.1)")
+    parser.add_argument("--target", help="مسار أو URL (الافتراضي: جذر المستودع)")
+    parser.add_argument("--prove", action="store_true", help="شواهد bad/clean")
+    parser.add_argument("--out", help="تقرير JSON")
+    parser.add_argument("--engine", default="both", choices=["both", "chromium", "webkit"])
+    parser.add_argument("--mode", default="lab", choices=["lab", "sim"])
+    parser.add_argument("--views", default=["catalog", "compose"],
+                        nargs="+", choices=["catalog", "compose"])
+    parser.add_argument("--widths", default=None, type=str,
+                        help="حصر عروض التابلت (مثال: 744,1024)")
+    parser.add_argument("--roles", default=SIM_ROLES, nargs="+", choices=SIM_ROLES)
+    parser.add_argument("--screens", default=None, type=str)
+    parser.add_argument("--sim-dist", default=str(ROOT / "ds" / "sim" / "dist"))
+    parser.add_argument("--list", action="store_true", help="اطبع خريطة الجزء 13 واخرج")
+    args = parser.parse_args(argv)
+    args.engines = ["chromium", "webkit"] if args.engine == "both" else [args.engine]
+    if args.widths:
+        args.widths = [int(w) for w in args.widths.split(",")]
+    if args.screens:
+        args.screens = [s.strip() for s in args.screens.split(",")]
+    return args
+
+
+def main(argv=None):
+    args = _parse_args(argv if argv is not None else None)
+    if args.list:
+        gate = Gate("design-standard-check")
+        print_coverage(gate)
+        return gate.report()
+    if args.prove:
+        # عقد البوابات المشترك: bad يفشل وclean يجتاز
+        from common import prove_main
+        return prove_main("design-standard-check", lambda g, t, a: run(g, t, a), args)
+    gate = Gate("design-standard-check")
+    try:
+        run(gate, args.target or str(ROOT), args)
+    except Exception as exc:  # بوابة انهارت = بوابة فاشلة، لا خضراء أبداً
+        gate.fail("13/internal", f"الأداة انهارت: {exc!r}")
+    rc = gate.report()
+    if args.out:
+        payload = {
+            "tool": "design-standard-check",
+            "target": args.target or str(ROOT),
+            "mode": args.mode,
+            "exit": rc,
+            "checks": [{"id": cid, "ok": ok, "detail": detail} for cid, ok, detail in gate.checks],
+            "failed": len(gate.failed),
+        }
+        from pathlib import Path as _P
+        _P(args.out).parent.mkdir(parents=True, exist_ok=True)
+        _P(args.out).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return rc
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

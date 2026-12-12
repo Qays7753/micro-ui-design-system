@@ -1,0 +1,92 @@
+<!doctype html>
+<html dir="rtl" lang="ar" data-ds-expected-tabs="الرئيسية|الطلبات">
+<head><meta charset="utf-8">
+<title>design-standard-check clean fixture</title>
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { background: #E8ECEF; font-family: sans-serif; }
+  .mds-tab-bar { display: flex; gap: 8px; background: #fff; position: fixed; bottom: 0; inset-inline: 0; height: 64px; }
+  .mds-tab-bar button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: none; border: 0; font: inherit; }
+  .mds-context-bar { display: flex; align-items: center; background: #E8ECEF; height: 56px; }
+  .mds-surface { background: #fff; border-radius: 16px; padding: 16px; box-sizing: border-box; }
+  .mds-section { display: flex; flex-direction: column; gap: 12px; }
+  .mds-section-header { display: flex; }
+  .mds-section-title { font-weight: 600; margin: 0; }
+  .mds-object-row { display: flex; align-items: center; gap: 12px; height: 56px; }
+  .mds-object-row-label { font-weight: 600; }
+  .sticky-head { position: sticky; top: 0; background: #E8ECEF; opacity: 1; }  /* معتمة */
+  .mds-button--sm { min-height: 48px; padding: 0 16px; border-radius: 12px; border: 0; }
+  .mds-button--primary { background: #0E3E46; color: #fff; }
+  .mds-button--secondary { background: #fff; color: #0E3E46; border: 1px solid #C9D2D6; }
+  .mds-status-badge { display: inline-flex; gap: 4px; padding: 4px 8px; background: #E7F0F0; color: #0E5A5A; border-radius: 6px; font-size: 12px; align-items: center; }
+  .mds-empty-state { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; background: #fff; border-radius: 16px; padding: 16px; box-sizing: border-box; }
+  .mds-empty-state-mark { width: 48px; height: 48px; border-radius: 9999px; background: #F6DDD5; display: inline-flex; align-items: center; justify-content: center; color: #AF4928; }
+  .mds-empty-state-sentence { margin: 0; }
+  .strip { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; margin: 0 16px; }
+  .strip > div { flex: 0 0 100px; height: 80px; background: #fff; border-radius: 12px; scroll-snap-align: start; }
+  .signal-today { color: #AF4928; font-weight: 600; }
+  /* عمود المحتوى (V2): بعرض content-max في الوسط على التابلت */
+  .content-col { max-width: 720px; margin-inline: auto; }
+  .screen-pad { margin: 0 16px; }
+  .gap12 { margin-block: 12px; }
+  .gap32 { margin-block: 32px; }
+</style>
+</head>
+<body>
+  <div class="mds-tab-bar">
+    <button type="button"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg><span>الرئيسية</span></button>
+    <button type="button"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/></svg><span>الطلبات</span></button>
+  </div>
+
+  <main data-ds-check="fixture-screen" class="content-col" style="display:block">
+    <h1>شاشة سليمة</h1>
+    <button type="button" aria-label="رجوع">رجوع</button>
+
+    <div class="mds-context-bar"><span>شاشة فيها شريط</span></div>
+
+    <div class="sticky-head">رأس ملتصق بخلفية معتمة</div>
+
+    <div class="screen-pad" style="display:flex; flex-direction:column; gap:12px">
+      <div class="mds-section">
+        <div class="mds-section-header"><h2 class="mds-section-title">الآن</h2></div>
+        <div class="mds-surface">
+          <div class="mds-object-row"><span class="mds-object-row-label">طلب 1175</span></div>
+          <div class="mds-object-row"><span class="mds-object-row-label">طلب 1180</span></div>
+        </div>
+      </div>
+
+      <div class="mds-section">
+        <div class="mds-section-header"><h2 class="mds-section-title">اليوم</h2></div>
+        <div class="mds-surface">
+          <div class="mds-object-row"><span class="mds-object-row-label">الطلبات تظهر هنا</span></div>
+        </div>
+      </div>
+
+      <!-- صف الأفعال: زران، الأول primary، في سطر واحد -->
+      <div style="display:flex; gap:8px">
+        <button type="button" class="mds-button mds-button--sm mds-button--primary">أضف طلباً لليوم</button>
+        <button type="button" class="mds-button mds-button--sm mds-button--secondary">المنتجات</button>
+      </div>
+
+      <!-- شارة بنصها وأيقونتها -->
+      <span class="mds-status-badge"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>مجدول</span></span>
+
+      <!-- التاريخ داخل عزل LTR -->
+      <p style="margin:0">يستحق <bdi dir="ltr">27/11/2026</bdi></p>
+
+      <!-- التراكوتا في موضعين فقط -->
+      <p class="signal-today" style="margin:0">اليوم</p>
+      <span style="display:inline-block;width:24px;height:24px;border-radius:9999px;background:#F6DDD5"></span>
+
+      <!-- شريط أفقي سليم: توقف ومحاذاة بداية وحافة ظاهرة -->
+      <div class="strip"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div>
+
+      <!-- EmptyState بعلامة K6 سليمة -->
+      <div class="mds-empty-state">
+        <span class="mds-empty-state-mark"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/></svg></span>
+        <p class="mds-empty-state-sentence">لا حركات اليوم.</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

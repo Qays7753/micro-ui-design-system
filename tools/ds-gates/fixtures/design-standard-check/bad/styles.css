@@ -1,0 +1,6 @@
+/* bad fixture styles — الفحص 20 و28 */
+.violating {
+  margin-left: 4px;
+  z-index: 3;
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, .3);
+}
