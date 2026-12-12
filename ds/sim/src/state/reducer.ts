@@ -724,6 +724,18 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'booking/returnGoods':
     case 'booking/driverHandedMoney':
     case 'booking/objection':
+    // ── S-سائق (خطة 1.3): التقديم والملف والأسعار واعتراض التقييم. ──
+    case 'driver/applyDraft':
+    case 'driver/applySubmit':
+    case 'driver/applyOutcome':
+    case 'driver/applyEdit':
+    case 'driver/profileEdit':
+    case 'driver/priceBook':
+    case 'driver/routeAdd':
+    case 'driver/routeEdit':
+    case 'driver/routeRemove':
+    case 'booking/ratingObjection':
+    case 'driver/ratingObjectionDecision':
       return deliveryReducer(state, action);
 
     default:
