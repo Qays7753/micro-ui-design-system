@@ -990,6 +990,7 @@
   "tools/ds-gates/probe-a17-touch.py": "7bcba7737c7b6880aa4471864819668de36cd73539d9ee53db69bd16bc9d9ce5",
   "tools/ds-gates/probe-a3-trim.py": "9fa72985b24030ad728ce8b9e47a764fdaab8235ab6bec6b984bdf3b37e0bcd6",
   "tools/ds-gates/probe-a4-src-single.py": "530e8942dc6272326acb3bb7fb61e22cc05757a5450c4cdea2d030983067934c",
+  "tools/ds-gates/probe-a4-webkit-states.py": "4e8a64dbe75b83e43bc89051b3845bee44ec2f01efc6234750384368d4908d84",
   "tools/ds-gates/probe-account-paint.py": "27d4ff90c7b0a11936d18cc34345d2ae2b4054e470f78fea94960ef6a043babf",
   "tools/ds-gates/probe-ask-close-once.py": "579437bf8472e9997a0b4ce86fe6c56b37daf607b34116914f208f221f5895e7",
   "tools/ds-gates/probe-ask-tile.py": "83ffebc39b83f7a919ec1747f0fca3203229b769ca42c43a9f2132c541e500ab",
