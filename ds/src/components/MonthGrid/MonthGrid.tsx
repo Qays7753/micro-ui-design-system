@@ -33,7 +33,7 @@
  *   parent's PeriodSwitcher fades (motion.fade — the composition's own
  *   wiring at 4.15).
  */
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { t } from '../../i18n/ar';
 import type { ArKey } from '../../i18n/ar';
 import { pluralAr } from '../../i18n/plural';
@@ -111,6 +111,9 @@ export function MonthGrid({
   mode = 'single',
   cellShape = 'circle',
   today: todayKey,
+  collapsible = false,
+  collapsed: collapsedProp,
+  onCollapsedChange,
   onChange,
   className,
   id,
@@ -157,10 +160,36 @@ export function MonthGrid({
     ? (value as MonthGridRange)
     : undefined;
 
+  /** K3.2: the collapse state — the HOST owns and persists it when it
+   *  passes the prop (controlled); the grid holds it itself otherwise
+   *  (uncontrolled, the default false). */
+  const [collapsedInternal, setCollapsedInternal] = useState(false);
+  const collapsed = collapsedProp ?? collapsedInternal;
+  const setCollapsed = (next: boolean): void => {
+    if (collapsedProp === undefined) setCollapsedInternal(next);
+    onCollapsedChange?.(next);
+  };
+
+  /** K3.2: the collapsed strip renders the SELECTED day's week alone —
+   *  «بتشريح WeekStrip نفسه» (size.weekstrip-cell): the week row the
+   *  selection (or today, when nothing is selected) sits in. */
+  const selectedDate = single ?? range?.start ?? undefined;
+  const collapsedWeekIndex = useMemo(() => {
+    const anchorKey = selectedDate ?? formatDateParts(today);
+    return weeks.findIndex((week) => week.some((day) => day !== null && day.date === anchorKey));
+  }, [weeks, selectedDate, today]);
+
   /** The first day-carrying cell's date — the tab stop (roving tabindex). */
   const firstDay = weeks.flat().find((day) => day !== null)?.date;
 
-  const classes = ['mds-month-grid', `mds-month-grid--${mode}`, `mds-month-grid--${cellShape}`, className]
+  const classes = [
+    'mds-month-grid',
+    `mds-month-grid--${mode}`,
+    `mds-month-grid--${cellShape}`,
+    collapsible ? 'mds-month-grid--collapsible' : '',
+    collapsed ? 'mds-month-grid--collapsed' : '',
+    className,
+  ]
     .filter(Boolean)
     .join(' ');
   const gridName = t('month.srGrid', { month: t(MONTH_KEYS[anchor.month]), year: anchor.year });
@@ -206,45 +235,94 @@ export function MonthGrid({
           </span>
         ))}
       </div>
-      {weeks.map((week, rowIndex) => (
-        <div className="mds-month-week" role="row" key={rowIndex}>
-          {week.map((day, dayIndex) => {
-            if (!day) {
-              return (
-                <span className="mds-month-cell mds-month-cell--empty" role="gridcell" key={dayIndex} />
-              );
-            }
-            const focusable = day.date === firstDay;
-            return (
-              <DayCell
-                key={day.date}
-                day={day}
-                selected={single === day.date}
-                rangeStart={range?.start === day.date}
-                rangeEnd={range?.end === day.date}
-                inRange={
-                  range?.start !== undefined
-                  && range?.end !== undefined
-                  && dateKey(range.start) <= dateKey(day.date)
-                  && dateKey(day.date) <= dateKey(range.end)
+      {/* K3.2: the collapse body — the weeks (all, or the selected week
+          alone in WeekStrip's own anatomy when collapsed). The transition
+          rides transform + clip-path + opacity only (M4: no height in any
+          frame). The collapsed strip renders ONLY the anchor week's row,
+          at size.weekstrip-cell height — «بتشريح WeekStrip نفسه». */}
+      <div
+        className="mds-month-body"
+        {...(collapsed ? { 'data-collapsed-week': collapsedWeekIndex } : {})}
+      >
+        {(collapsed ? [weeks[collapsedWeekIndex >= 0 ? collapsedWeekIndex : 0]] : weeks).map(
+          (week, rowIndex) => (
+            <div
+              className={['mds-month-week', collapsed ? 'mds-month-week--collapsed' : ''].filter(Boolean).join(' ')}
+              role="row"
+              key={rowIndex}
+              style={collapsed && rowIndex === 0 && collapsedWeekIndex > 0
+                ? { transform: 'translateY(0)' }
+                : undefined}
+            >
+              {week.map((day, dayIndex) => {
+                if (!day) {
+                  return (
+                    <span className="mds-month-cell mds-month-cell--empty" role="gridcell" key={dayIndex} />
+                  );
                 }
-                count={dayItems(items?.[day.date]).count}
-                attention={dayItems(items?.[day.date]).attention}
-                cellShape={cellShape}
-                disabled={
-                  (min !== undefined && dateKey(day.date) < dateKey(min))
-                  || (max !== undefined && dateKey(day.date) > dateKey(max))
-                }
-                focusable={focusable}
-                mode={mode}
-                isToday={epochDays(day) === epochDays(today)}
-                onPick={handlePick}
-              />
-            );
-          })}
-        </div>
-      ))}
+                const focusable = day.date === firstDay;
+                return (
+                  <DayCell
+                    key={day.date}
+                    day={day}
+                    selected={single === day.date}
+                    rangeStart={range?.start === day.date}
+                    rangeEnd={range?.end === day.date}
+                    inRange={
+                      range?.start !== undefined
+                      && range?.end !== undefined
+                      && dateKey(range.start) <= dateKey(day.date)
+                      && dateKey(day.date) <= dateKey(range.end)
+                    }
+                    count={dayItems(items?.[day.date]).count}
+                    attention={dayItems(items?.[day.date]).attention}
+                    cellShape={cellShape}
+                    collapsed={collapsed}
+                    disabled={
+                      (min !== undefined && dateKey(day.date) < dateKey(min))
+                      || (max !== undefined && dateKey(day.date) > dateKey(max))
+                    }
+                    focusable={focusable}
+                    mode={mode}
+                    isToday={epochDays(day) === epochDays(today)}
+                    onPick={handlePick}
+                  />
+                );
+              })}
+            </div>
+          ),
+        )}
+      </div>
+      {collapsible ? (
+        <CollapseHandle collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
+      ) : null}
     </div>
+  );
+}
+
+/** K3.2: the collapse handle — under the grid, centered: the visible
+ *  bar rides size.handle-width × size.handle-height in color.handle; its
+ *  touch area is 48 at the grid's full width; a real button carrying
+ *  aria-expanded and the name «اطوِ إلى أسبوع» / «اعرض الشهر كاملاً». */
+function CollapseHandle({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
+  const { isPressed, pressProps } = usePress({ onPress: onToggle });
+  const name = collapsed ? t('month.expandToMonth') : t('month.collapseToWeek');
+  return (
+    <button
+      type="button"
+      className={[
+        'mds-month-collapse',
+        isPressed ? 'mds-month-collapse--pressed' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      aria-expanded={!collapsed}
+      aria-label={name}
+      data-ds-check="month-grid-collapse"
+      {...pressProps}
+    >
+      <span className="mds-month-collapse-bar" aria-hidden="true" />
+    </button>
   );
 }
 
@@ -258,6 +336,7 @@ function DayCell({
   count,
   attention,
   cellShape,
+  collapsed,
   disabled,
   focusable,
   mode,
@@ -271,7 +350,8 @@ function DayCell({
   inRange: boolean;
   count: number;
   attention: boolean;
-  cellShape: 'circle' | 'square';
+  cellShape: 'circle' | 'square' | 'plain';
+  collapsed?: boolean;
   disabled: boolean;
   focusable: boolean;
   mode: MonthGridMode;
@@ -284,6 +364,13 @@ function DayCell({
     disabled: !interactive,
   });
   const square = cellShape === 'square';
+  // K3.1 (plain): no fill and no border for ANY day — the number sits in
+  // its size.day-mark SPACE (not a drawn circle), the today ring rides the
+  // today-ring role exactly as the circle's, selected fills brand-anchor
+  // with the number on-anchor, and the dots render ONLY on days with
+  // items — a day with no items carries NO dot row at all (the plain
+  // anatomy has no reserved dot track).
+  const plain = cellShape === 'plain';
   // §4.2 (ج6): the square's ONE presence dot (never a count) — attention
   // days in role.dot-attention, the plain days in text-secondary; the
   // circle keeps its up-to-three count dots exactly as before.
@@ -291,6 +378,7 @@ function DayCell({
   const name = cellName(day, isToday, count, attention, square);
   const classes = [
     'mds-month-cell-button',
+    collapsed ? 'mds-month-cell-button--weekstrip' : '',
     selected || rangeStart || rangeEnd ? 'mds-month-cell-button--selected' : '',
     inRange ? 'mds-month-cell-button--in-range' : '',
     rangeStart ? 'mds-month-cell-button--range-start' : '',
@@ -300,7 +388,7 @@ function DayCell({
   ]
     .filter(Boolean)
     .join(' ');
-  const dots = (
+  const dots = plain && dotCount < 1 ? null : (
     <span
       className={[
         'mds-month-dots',
@@ -318,11 +406,17 @@ function DayCell({
   );
   /* §4.2 (ج6): the SQUARE is the visible cell — the number at its top and
      the ONE dot INSIDE it (4 under the number); the circle keeps the
-     number-in-circle + dots-below anatomy exactly as before. */
+     number-in-circle + dots-below anatomy exactly as before.
+     K3.1 (plain): the mark is the number alone in its day-mark SPACE —
+     no drawn circle, no fill, no border. */
   const mark = square ? (
     <span className="mds-month-square" data-ds-check="month-grid-day-square">
       <span className="mds-month-mark-number mds-type-body">{day.day}</span>
       {dots}
+    </span>
+  ) : plain ? (
+    <span className="mds-month-mark mds-month-mark--plain">
+      <span className="mds-month-mark-number mds-type-body">{day.day}</span>
     </span>
   ) : (
     <span className="mds-month-mark">
