@@ -313,6 +313,10 @@ export const arBase = {
   'month.srCellToday': { kind: 'screen-reader', text: '{name}، {today}' },
   'month.srCellCount': { kind: 'screen-reader', text: '{name}، {counted}' },
   'month.srCellAttention': { kind: 'screen-reader', text: '{name}، فيه طلبات متأخرة' },
+  // K3.2 (the collapse handle): the button's own names, exactly the
+  // standard's words — «اطوِ إلى أسبوع» / «اعرض الشهر كاملاً».
+  'month.collapseToWeek': { kind: 'button', text: 'اطوِ إلى أسبوع' },
+  'month.expandToMonth': { kind: 'button', text: 'اعرض الشهر كاملاً' },
   'datePicker.srName': { kind: 'screen-reader', text: '{label}، {date}' },
   // PartyPicker (§1.10): the role words, the add row, the empty line.
   'party.roleClient': { kind: 'badge', text: 'عميلاً' },
@@ -858,6 +862,10 @@ export const arBase = {
   'monthGrid.modeView': { kind: 'badge', text: 'عرض فقط' },
   'monthGrid.squareOrders': { kind: 'badge', text: 'الطلبات بالمربعات' },
   'monthGrid.squareOrdersAway': { kind: 'badge', text: 'خارج الشهر' },
+  // K3.1/K3.2 (A5): the plain-shape gardens and the collapse garden.
+  'monthGrid.plainOrders': { kind: 'badge', text: 'الطلبات بالخلايا السادة' },
+  'monthGrid.plainView': { kind: 'badge', text: 'عرض سادة فقط' },
+  'monthGrid.collapsible': { kind: 'badge', text: 'قابل للطيّ' },
   'state.monthTitle': { kind: 'badge', text: 'عنوان الشهر' },
   'lab.periodDayRow': { kind: 'badge', text: 'تنقّل يومي' },
   'lab.periodMonthOnlyRow': { kind: 'badge', text: 'شهر فقط' },

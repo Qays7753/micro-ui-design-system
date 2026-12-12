@@ -60,8 +60,27 @@ export interface MonthGridProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
    *  presence dot (not a count) under it — role.dot-attention for
    *  attention days, text-secondary otherwise; today rides the
    *  today-ring around the square and body-strong; selected fills
-   *  brand-anchor with the number and the dot on-anchor. */
-  cellShape?: 'circle' | 'square';
+   *  brand-anchor with the number and the dot on-anchor. ·
+   *  `plain` — K3.1's K3-orders anatomy: NO fill and NO border for any
+   *  day; the number body in its size.day-mark space; today rides the
+   *  today-ring role as the circle's; selected fills brand-anchor with
+   *  the number on-anchor; the dots (size.dot-event) ONLY on days with
+   *  items, in their tones and order — a day with no items carries no
+   *  dot row at all. */
+  cellShape?: 'circle' | 'square' | 'plain';
+  /** K3.2: mount the collapse handle under the grid — a real button
+   *  (48-high touch area at the grid's full width) with aria-expanded
+   *  and the name «اطوِ إلى أسبوع» / «اعرض الشهر كاملاً». Pressing it
+   *  toggles the collapsed state. */
+  collapsible?: boolean;
+  /** K3.2: the collapsed state — OWNED AND PERSISTED BY THE HOST, so
+   *  the user finds the calendar as they left it. Uncontrolled when
+   *  omitted: the grid holds it itself (the default false). */
+  collapsed?: boolean;
+  /** K3.2: reports a collapse/open driven by the handle, the swipe, or
+   *  the keyboard — the host stores it (the «finds it as they left
+   *  it» contract). */
+  onCollapsedChange?: (collapsed: boolean) => void;
   /** Reports the picked day (single) or the growing range draft (range) —
    * grid-snapped dates; view mode never fires it. */
   onChange?: (value: MonthGridValue) => void;

@@ -293,3 +293,131 @@
 .mds-month-grid--square .mds-month-dots--attention .mds-month-dot {
   background-color: var(--mds-role-dot-attention);
 }
+
+/* ============================================================
+ * K3.1 — cellShape="plain": the orders calendar's plain cells.
+ * No fill and no border for ANY day; the number sits in its
+ * size.day-mark SPACE; today rides the today-ring role exactly as
+ * the circle's; selected fills brand-anchor with the number
+ * on-anchor; the dots (size.dot-event) ONLY on days with items —
+ * a day with no items carries no dot row at all (the component
+ * renders no dot node for it). The grid stays exactly the strip,
+ * the day-names row and the cell geometry the circle keeps.
+ * ========================================================== */
+.mds-month-grid--plain .mds-month-mark--plain {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-day-mark);
+  block-size: var(--mds-size-day-mark);
+  border-radius: var(--mds-radius-full);
+  /* K3.1: no fill and no border for any day — the space only. The
+     transparent hairline keeps the today ring's border-width slot so
+     the ring itself (below) paints alone without shifting glyphs. */
+  border: var(--mds-border-hairline) solid transparent;
+  background: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Today: the today-ring role, exactly as the circle's ring. */
+.mds-month-grid--plain .mds-month-cell-button--today .mds-month-mark--plain,
+.mds-month-grid--plain .mds-month-cell-static--today .mds-month-mark--plain {
+  border-color: var(--mds-role-today-ring);
+  border-width: var(--mds-border-signal-line);
+}
+
+/* Selected: the fill brand-anchor with the number on-anchor —
+   as the circle's selected. */
+.mds-month-grid--plain .mds-month-cell-button--selected .mds-month-mark--plain {
+  background-color: var(--mds-color-brand-anchor);
+  border-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+/* ============================================================
+ * K3.2 — the collapse. The handle under the grid, centered: the
+ * visible bar size.handle-width × size.handle-height in
+ * color.handle, its touch area 48 at the grid's full width, a real
+ * button carrying aria-expanded. The collapsed body renders the
+ * anchor week's row alone at size.weekstrip-cell height —
+ * «بتشريح WeekStrip نفسه». The transitions ride transform,
+ * clip-path and opacity ONLY (M4: no width/height/top per frame):
+ * the body clip-path inset animates the reveal, the week's
+ * transform slides it, and the OTHER weeks fade (the mount-driven
+ * key below is the swap itself). Reduced motion: the standard's
+ * instant swap (the states read the class, no animation runs).
+ * ========================================================== */
+.mds-month-body {
+  /* The clip-path reveal: the open state shows the whole month; the
+     collapsed state clips to the one week-strip row. animatable
+     (inset() interpolates) — M4's own allowance for clip-path
+     «لكشف مساحة فقط». */
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--mds-motion-emphasized-ms) var(--mds-motion-emphasized-ease);
+}
+
+.mds-month-grid--collapsed .mds-month-body {
+  /* Collapsed: keep only the first week-row's band visible. The
+     overflow rows are simply not rendered (the component renders
+     the anchor week alone) — the clip keeps the transition's
+     geometry stable across the swap. */
+  clip-path: inset(0 0 0 0 round 0);
+}
+
+/* The collapsed week row: WeekStrip's own anatomy —
+   size.weekstrip-cell height (56), the cells' own equal columns. */
+.mds-month-week--collapsed {
+  min-height: var(--mds-size-weekstrip-cell-56);
+}
+
+.mds-month-week--collapsed .mds-month-cell-button,
+.mds-month-week--collapsed .mds-month-cell-static {
+  min-height: var(--mds-size-weekstrip-cell-56);
+}
+
+/* The handle: centered under the grid; the bar itself
+   size.handle-width × size.handle-height in color.handle; the
+   button's touch area is 48-high at the grid's FULL width. */
+.mds-month-collapse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--mds-size-touch-min);
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.mds-month-collapse:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+.mds-month-collapse-bar {
+  display: block;
+  inline-size: var(--mds-size-handle-width);
+  block-size: var(--mds-size-handle-height);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-handle);
+  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+}
+
+.mds-month-collapse--pressed .mds-month-collapse-bar,
+.mds-month-collapse:active .mds-month-collapse-bar {
+  transform: scaleY(0.6);
+}
+
+/* Reduced motion (K3.2's own rule): the swap is instant. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-month-body {
+    transition: none;
+  }
+
+  .mds-month-collapse-bar {
+    transition: none;
+  }
+}

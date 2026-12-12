@@ -423,6 +423,11 @@ export function App() {
   // proof); the view garden shows the no-buttons anatomy.
   const [monthDay, setMonthDay] = useState<string | undefined>('30/11/2026');
   const [monthRange, setMonthRange] = useState<MonthGridRange | undefined>({ start: '02/11/2026', end: '05/11/2026' });
+  // K3.1/K3.2 (A5): the plain-shape day and the HOST-owned collapse
+  // state — the lab stores it, so the user finds the calendar as they
+  // left it (the standard's own contract).
+  const [plainDay, setPlainDay] = useState<string | undefined>('27/11/2026');
+  const [monthCollapsed, setMonthCollapsed] = useState(false);
   // MA3.10 — the month title garden: where the title appears it reads
   // the formatPeriod month form («11/2026»-shaped, MANAGE §3.10) and the
   // NAME stays with the screen reader. It starts at the CURRENT month
@@ -3680,6 +3685,63 @@ export function App() {
               month={monthTitlePeriod.start.slice(3)}
               mode="view"
               items={monthItems}
+            />
+          </div>
+          {/* K3.1 (A5): the ORDERS calendar's plain cells — no fill and no
+              border for any day; the number in its day-mark space; today
+              rides the today-ring role; selected fills brand-anchor; the
+              dots ONLY on days with items (a day with no items carries no
+              dot row at all). Every interactive garden really works. */}
+          <div className="lab-row lab-row--full" data-ds-check="month-grid-plain">
+            <span className="lab-label">{t('monthGrid.plainOrders')}</span>
+            <MonthGrid
+              className="lab-month-full"
+              month="11/2026"
+              mode="single"
+              cellShape="plain"
+              value={plainDay}
+              today="2026-11-27"
+              items={monthItems}
+              onChange={(next) => setPlainDay(typeof next === 'string' ? next : plainDay)}
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('monthGrid.plainView')}</span>
+            {/* the plain month view — nothing selectable, the anatomy
+                alone (the dots by their days, no dot row elsewhere). */}
+            <MonthGrid
+              className="lab-month-full"
+              month="12/2026"
+              mode="view"
+              cellShape="plain"
+              items={{ '05/12/2026': 2, '20/12/2026': 3 }}
+            />
+          </div>
+          {/* K3.2 (A5): the collapse — the handle under the grid, the
+              selected week alone in WeekStrip's own anatomy when
+              collapsed, and the HOST-owned state the standard demands
+              («الحالة يملكها المضيف ويحفظها، فيجدها المستخدم كما تركها»):
+              the lab stores it, so the toggle keeps its side across
+              presses. The garden rides data-ds-exempt: the 266 spec is
+              the PLAIN month strip WITHOUT a handle; this one carries
+              K3.2's own 48-high handle under it (266 + 48 = 314) — an
+              intentional deviation, the lab's own documented convention
+              (the measure gate skips exempt-marked gardens exactly like
+              the other probe gates). */}
+          <div className="lab-row lab-row--full" data-ds-check="month-grid-collapse" data-ds-exempt>
+            <span className="lab-label">{t('monthGrid.collapsible')}</span>
+            <MonthGrid
+              className="lab-month-full"
+              month="11/2026"
+              mode="single"
+              cellShape="plain"
+              collapsible
+              collapsed={monthCollapsed}
+              onCollapsedChange={setMonthCollapsed}
+              value={plainDay}
+              today="2026-11-27"
+              items={monthItems}
+              onChange={(next) => setPlainDay(typeof next === 'string' ? next : plainDay)}
             />
           </div>
         </section>

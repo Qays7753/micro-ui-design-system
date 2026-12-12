@@ -417,3 +417,147 @@ describe('MonthGrid day names at 200% (the repair round, item 7)', () => {
     expect(name.slice(0, 800)).toContain('overflow-wrap: anywhere');
   });
 });
+
+describe('MonthGrid cellShape="plain" (DESIGN-STANDARD-4.0 K3.1)', () => {
+  it('no fill and no border for any day: the number sits in its day-mark SPACE', () => {
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="view" cellShape="plain" items={{ '27/11/2026': 2 }} />,
+    );
+    const mark = container.querySelector('.mds-month-mark--plain') as HTMLElement;
+    expect(mark).not.toBeNull();
+    expect(mark.className).not.toContain('mds-month-square');
+    // the SPACE is the day-mark box, drawn empty (the css holds the
+    // anatomy: day-mark box, no background, transparent border lane)
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(/--plain \.mds-month-mark--plain \{[^}]*inline-size: var\(--mds-size-day-mark\)/s);
+    // K3.1: «بلا تعبئة ولا حد لأي يوم» — no fill at rest
+    expect(css).toMatch(/--plain \.mds-month-mark--plain \{[^}]*background: none/s);
+    // no border COLOR: the only border lane is the transparent slot
+    // that keeps the today ring's width slot — never a visible one
+    expect(css).toMatch(/--plain \.mds-month-mark--plain \{[^}]*border: var\(--mds-border-hairline\) solid transparent/s);
+  });
+
+  it('today rides the today-ring role, exactly as the circle\'s', () => {
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="plain" value="30/11/2026" today="2026-11-27" />,
+    );
+    const todayMark = container.querySelector('.mds-month-cell-button--today .mds-month-mark--plain') as HTMLElement;
+    expect(todayMark).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(/--plain \.mds-month-cell-button--today \.mds-month-mark--plain[^{]*\{[^}]*var\(--mds-role-today-ring\)/s);
+    expect(css).toMatch(/--plain \.mds-month-cell-button--today \.mds-month-mark--plain[^{]*\{[^}]*var\(--mds-border-signal-line\)/s);
+  });
+
+  it('selected fills brand-anchor with the number on-anchor', () => {
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="plain" value="30/11/2026" today="2026-11-27" />,
+    );
+    const selectedMark = container.querySelector('.mds-month-cell-button--selected .mds-month-mark--plain') as HTMLElement;
+    expect(selectedMark).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(/--plain \.mds-month-cell-button--selected \.mds-month-mark--plain \{[^}]*var\(--mds-color-brand-anchor\)/s);
+    expect(css).toMatch(/--plain \.mds-month-cell-button--selected \.mds-month-mark--plain \{[^}]*var\(--mds-color-on-anchor\)/s);
+  });
+
+  it('the dots ONLY on days with items — a day with no items carries no dot row at all', () => {
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="view" cellShape="plain" items={{ '27/11/2026': 3 }} />,
+    );
+    const day27 = container.querySelector('.mds-month-cell-static[data-day="27/11/2026"]') as HTMLElement;
+    const day28 = container.querySelector('.mds-month-cell-static[data-day="28/11/2026"]') as HTMLElement;
+    expect(day27.querySelector('.mds-month-dots')).not.toBeNull();
+    expect(day27.querySelectorAll('.mds-month-dot')).toHaveLength(3);
+    // K3.1: «يوم بلا عناصر بلا نقطة» — no dot NODE at all, not an empty track
+    expect(day28.querySelector('.mds-month-dots')).toBeNull();
+  });
+});
+
+describe('MonthGrid collapsible + collapsed (DESIGN-STANDARD-4.0 K3.2)', () => {
+  it('the handle: a real button under the grid, aria-expanded, named by the standard\'s words', () => {
+    const { container } = render(<MonthGrid month={NOVEMBER} mode="single" collapsible />);
+    const handle = container.querySelector('.mds-month-collapse') as HTMLButtonElement;
+    expect(handle).not.toBeNull();
+    expect(handle.tagName).toBe('BUTTON');
+    expect(handle.getAttribute('aria-expanded')).toBe('true');
+    expect(handle.getAttribute('aria-label')).toBe('اطوِ إلى أسبوع');
+    // the bar: handle-width × handle-height in color.handle
+    expect(handle.querySelector('.mds-month-collapse-bar')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(/\.mds-month-collapse \{[^}]*min-height: var\(--mds-size-touch-min\)/s);
+    expect(css).toMatch(/\.mds-month-collapse-bar \{[^}]*var\(--mds-size-handle-width\)/s);
+    expect(css).toMatch(/\.mds-month-collapse-bar \{[^}]*var\(--mds-color-handle\)/s);
+  });
+
+  it('pressing the handle collapses: the name flips, aria-expanded flips, onCollapsedChange fires', () => {
+    const onCollapsedChange = vi.fn();
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="single" collapsible onCollapsedChange={onCollapsedChange} />,
+    );
+    const handle = container.querySelector('.mds-month-collapse') as HTMLButtonElement;
+    press(handle);
+    expect(onCollapsedChange).toHaveBeenCalledWith(true);
+    expect(handle.getAttribute('aria-label')).toBe('اعرض الشهر كاملاً');
+    expect(handle.getAttribute('aria-expanded')).toBe('false');
+    press(handle);
+    expect(onCollapsedChange).toHaveBeenLastCalledWith(false);
+    expect(handle.getAttribute('aria-label')).toBe('اطوِ إلى أسبوع');
+  });
+
+  it('the collapsed strip: the SELECTED day\'s week alone, in WeekStrip\'s own cell height', () => {
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="plain" collapsible collapsed value="16/11/2026" today="2026-11-27" />,
+    );
+    // the grid carries the collapsed class
+    const grid = container.querySelector('.mds-month-grid') as HTMLElement;
+    expect(grid.className).toContain('mds-month-grid--collapsed');
+    // ONE week row — the selected day's (16/11/2026 sits in week 3)
+    const weeks = container.querySelectorAll('.mds-month-week');
+    expect(weeks).toHaveLength(1);
+    expect(weeks[0].className).toContain('mds-month-week--collapsed');
+    expect(weeks[0].querySelector('[data-day="16/11/2026"]')).not.toBeNull();
+    // WeekStrip's own anatomy: size.weekstrip-cell height rides the row
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(/\.mds-month-week--collapsed \{[^}]*var\(--mds-size-weekstrip-cell-56\)/s);
+    // today (27) is NOT in the selected week — the strip keeps only week 3
+    expect(weeks[0].querySelector('[data-day="27/11/2026"]')).toBeNull();
+  });
+
+  it('collapsed with no selection rides TODAY\'s week', () => {
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="plain" collapsible collapsed today="2026-11-27" />,
+    );
+    const weeks = container.querySelectorAll('.mds-month-week');
+    expect(weeks).toHaveLength(1);
+    expect(weeks[0].querySelector('[data-day="27/11/2026"]')).not.toBeNull();
+  });
+
+  it('the host OWNS the state: controlled collapsed stays until the host flips it', () => {
+    const onCollapsedChange = vi.fn();
+    const { container, rerender } = render(
+      <MonthGrid month={NOVEMBER} mode="single" collapsible collapsed={false} onCollapsedChange={onCollapsedChange} />,
+    );
+    const handle = container.querySelector('.mds-month-collapse') as HTMLButtonElement;
+    press(handle);
+    expect(onCollapsedChange).toHaveBeenCalledWith(true);
+    // the host has not stored it yet — the grid itself stays open
+    expect(container.querySelectorAll('.mds-month-week').length).toBeGreaterThan(1);
+    // the host stores and passes it — the grid follows
+    rerender(<MonthGrid month={NOVEMBER} mode="single" collapsible collapsed onCollapsedChange={onCollapsedChange} />);
+    expect(container.querySelectorAll('.mds-month-week')).toHaveLength(1);
+  });
+
+  it('the transition rides clip-path + transform only — no width/height/top in any frame (M4)', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    const bodyStart = css.indexOf('.mds-month-body {');
+    const bodyEnd = css.indexOf('.mds-month-grid--collapsed .mds-month-body');
+    const body = css.slice(bodyStart, bodyEnd);
+    expect(body).toContain('transition: clip-path');
+    expect(body).not.toContain('height');
+    expect(body).not.toContain('width');
+    // reduced motion: the standard's own rule — the swap is instant
+    // (the LAST reduced-motion block in the file is the collapse's own)
+    const lastReduced = css.lastIndexOf('@media (prefers-reduced-motion: reduce)');
+    const reducedBlock = css.slice(lastReduced, lastReduced + 400);
+    expect(reducedBlock).toContain('transition: none');
+  });
+});
