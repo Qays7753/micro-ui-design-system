@@ -42,6 +42,7 @@ import {
   QuantityStepper,
   Radio,
   SegmentedControl,
+  SelectedIcon,
   Sheet,
   StatusBadge,
   TextArea,
@@ -59,7 +60,7 @@ import { liveDriver, driverPhoto, ScheduleBlock, loadSentence, RouteLineOf } fro
 import { draftSameAgain } from '../../delivery/drafts';
 import { SimActionBar } from '../../shell/SimActionBar';
 import type { BookingDraft } from '../../delivery/types';
-import { LOAD_CATEGORIES } from '../../delivery/types';
+import { GOVERNORATES, LOAD_CATEGORIES } from '../../delivery/types';
 
 /* ── تحويلات الوقت والتاريخ ─────────────────────────────────────────── */
 
@@ -92,6 +93,8 @@ export function BookingFormScreen() {
   const [review, setReview] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
   const [confirmExit, setConfirmExit] = useState(false);
+  // O-06: المعلومات الناقصة (موقع المشروع) — تُطلب قبل أول إرسال.
+  const [missingInfo, setMissingInfo] = useState(false);
 
   // رأس الخطوة (P9.1): «الخطوة {N} من 3» وشريط تقدم رفيع تحته.
   const stepHead = (
@@ -221,6 +224,9 @@ export function BookingFormScreen() {
       setStep(step + 1);
       setErrors([]);
       document.querySelector('[data-sim-screen-body="bookingForm"] .sim-screen__body')?.scrollTo({ top: 0 });
+    } else if (draft.from.isProjectLocation && !draft.from.governorate) {
+      // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+      setMissingInfo(true);
     } else {
       setReview(true);
     }
@@ -303,9 +309,16 @@ export function BookingFormScreen() {
               <p className="sim-form-section__title">المسار</p>
               <RouteLineOf b={draftToBooking(draft)} variant="full" />
               {draft.from.isProjectLocation && draft.kind !== 'pickup' ? (
-                <p className="sim-form-section__caption">
-                  موقع مشروعك: {draft.from.governorate}، {draft.from.area}. {draft.from.address}
-                </p>
+                draft.from.governorate ? (
+                  <p className="sim-form-section__caption">
+                    موقع مشروعك: {draft.from.governorate}، {draft.from.area}. {draft.from.address}
+                  </p>
+                ) : (
+                  // O-06: الموقع ناقص — يُطلب قبل الإرسال لا هنا.
+                  <p className="sim-form-section__caption">
+                    موقع مشروعك غير محفوظ بعد — سنطلبه منك قبل إرسال الطلب.
+                  </p>
+                )
               ) : (
                 <>
                   <TextField
@@ -564,6 +577,15 @@ export function BookingFormScreen() {
           onPress={onStepAction}
         />
       </SimActionBar>
+      {missingInfo ? (
+        <MissingInfoSheet
+          onDismiss={() => setMissingInfo(false)}
+          onSaved={() => {
+            setMissingInfo(false);
+            setReview(true);
+          }}
+        />
+      ) : null}
       {review ? (
         <ReviewSheet
           draft={draft}
@@ -609,6 +631,91 @@ function draftToBooking(d: BookingDraft): Booking {
     state: 'awaitingDriver',
     events: { requestedAt: '2026-11-27T11:00' },
   };
+}
+
+/* ── O-06: المعلومات الناقصة ────────────────────────────────────────── */
+
+/** O-06 (3.3): «نحتاج بعض المعلومات» — الناقص فقط من معلومات المشروع.
+ *  بيانات اليوم: موقع «حلويات بيت الريف» (مشروع جديد بلا موقع محفوظ)؛
+ *  يحفظه مرة واحدة فلا يُسأل ثانية، ويكمل وحده إلى O-07. */
+function MissingInfoSheet({ onSaved, onDismiss }: { onSaved: () => void; onDismiss: () => void }) {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const [gov, setGov] = useState('');
+  const [area, setArea] = useState('');
+  const [address, setAddress] = useState('');
+  const [picking, setPicking] = useState(false);
+  const [bad, setBad] = useState(false);
+
+  // اختيار المحافظة: ورقة صغيرة بنمط O-02 (اختيار من 12).
+  if (picking) {
+    return (
+      <Sheet label="المحافظة" onDismiss={() => setPicking(false)}>
+        <div className="sim-sheet__body">
+          <div className="sim-rows">
+            {GOVERNORATES.map((g) => (
+              <ObjectRow
+                key={g}
+                label={g}
+                trailing={gov === g ? <SelectedIcon size={20} /> : undefined}
+                onPress={() => {
+                  setGov(g);
+                  setPicking(false);
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      </Sheet>
+    );
+  }
+
+  const save = () => {
+    if (!gov || area.trim().length < 2 || address.trim().length < 5) {
+      setBad(true);
+      return;
+    }
+    const location = { governorate: gov, area: area.trim(), address: address.trim() };
+    // تُحفظ مرة واحدة في المشروع (لا يُسأل ثانية) وتُعبّأ المسودة بها.
+    dispatch({ type: 'delivery/projectLocation', project: state.project, location });
+    dispatch({
+      type: 'delivery/draftPatch',
+      patch: { from: { ...location, contactName: '', contactPhone: '', isProjectLocation: true } },
+    });
+    onSaved();
+  };
+
+  return (
+    <Sheet label="نحتاج بعض المعلومات" onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        <p className="sim-driverpick-caption">نحتاجها مرة واحدة، وتصل إلى السائق مع الطلب.</p>
+        <div className="sim-form-section">
+          <div className="sim-rows">
+            <ObjectRow
+              label="المحافظة"
+              value={gov || 'اختر'}
+              onPress={() => setPicking(true)}
+            />
+          </div>
+          <TextField
+            label="المنطقة"
+            value={area}
+            onChange={setArea}
+            state={bad && area.trim().length < 2 ? 'error' : undefined}
+            caption={bad && area.trim().length < 2 ? 'اكتب المنطقة.' : undefined}
+          />
+          <TextArea
+            label="وصف العنوان"
+            value={address}
+            onChange={setAddress}
+            state={bad && address.trim().length < 5 ? 'error' : undefined}
+            caption={bad && address.trim().length < 5 ? 'اكتب وصفًا يوصل السائق.' : 'الشارع، وعلامة قريبة، والطابق.'}
+          />
+        </div>
+      </div>
+      <ActionBar label="احفظ وتابع" onPress={save} />
+    </Sheet>
+  );
 }
 
 /* ── O-07 ───────────────────────────────────────────────────────────── */

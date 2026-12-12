@@ -14,19 +14,24 @@ import type { Order, ProjectId } from '../data/types';
 import type { Booking } from '../data/bookings';
 import type { BookingDraft } from './types';
 
-/** موقع المشروع من بيانات المحاكاة (نفس قيم طبقة الحجوزات). */
+/** موقع المشروع الافتراضي (بيانات المحاكاة) — والحقيقة في الحالة:
+ *  ما حُفظ في O-06 يعلو هذا (الياسمين مكتمل، والريف يُطلب موقعه في
+ *  ورقة المعلومات الناقصة قبل أول إرسال). */
 export const PROJECT_LOCATION: Record<ProjectId, { governorate: string; area: string; address: string }> = {
   yasmine: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز' },
   reef: { governorate: 'عمّان', area: 'تلاع العلي', address: 'مجمع الصالون، المدخل الخلفي' },
 };
 
-/** مسودة ابتدائية لسائق ومشروع (O-05 يفتح معبّأ السائق وموقع المشروع). */
-export function initialDraftFor(driverId: string, project: ProjectId): BookingDraft {
-  const loc = PROJECT_LOCATION[project];
+export type ProjectLocation = { governorate: string; area: string; address: string };
+
+/** مسودة ابتدائية لسائق ومشروع (O-05 يفتح معبّأ السائق وموقع المشروع) —
+ *  loc من الحالة (null = الموقع ناقص: يُطلب في O-06 عند الإرسال). */
+export function initialDraftFor(driverId: string, _project: ProjectId, loc: ProjectLocation | null): BookingDraft {
+  const at = loc ?? { governorate: '', area: '', address: '' };
   return {
     driverId,
     kind: 'toCustomer',
-    from: { ...loc, contactName: '', contactPhone: '', isProjectLocation: true },
+    from: { ...at, contactName: '', contactPhone: '', isProjectLocation: true },
     to: { governorate: '', area: '', address: '', recipientName: '', recipientPhone: '' },
     readyDate: '2026-11-27',
     readyTime: '16:00',
@@ -39,13 +44,13 @@ export function initialDraftFor(driverId: string, project: ProjectId): BookingDr
 }
 
 /** O-14: من طلب في مانج — الاسم والعنوان وحدهما (§0.6: لا مبلغ من مانج). */
-export function draftFromOrder(driverId: string, order: Order, project: ProjectId): BookingDraft {
-  const loc = PROJECT_LOCATION[project];
+export function draftFromOrder(driverId: string, order: Order, loc: ProjectLocation | null): BookingDraft {
+  const from = loc ?? { governorate: '', area: '', address: '' };
   const at = order.location!;
   return {
     driverId,
     kind: 'toCustomer',
-    from: { ...loc, contactName: '', contactPhone: '', isProjectLocation: true },
+    from: { ...from, contactName: '', contactPhone: '', isProjectLocation: true },
     to: {
       governorate: at.governorate,
       area: at.area,

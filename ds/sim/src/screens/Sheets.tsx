@@ -722,7 +722,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
       // ورقة — الدليل بوضع الاختيار مباشرة (مواصفة O-14).
       const sections = pickSectionsFor(state, order);
       if (sections.favorites.length === 0 && sections.recent.length === 0) {
-        openOrderSelection(dispatch, order, state.project);
+        openOrderSelection(dispatch, order, state.delivery.projectLocations[state.project]?.governorate ?? '');
         dispatch({ type: 'ui/openSheet', id: null });
       } else {
         dispatch({ type: 'ui/openSheet', id: `driverPick:${order.id}` });

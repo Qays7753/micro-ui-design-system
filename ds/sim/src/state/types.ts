@@ -144,6 +144,9 @@ export interface SimToggles {
   saveError: boolean;
   /** وضع السائق — density="large" everywhere, all roles. */
   driverMode: boolean;
+  /** O-16 (3.3 §7.3): حجز التوصيل موقوف للمشروع — حالة تصل من الإدارة
+   *  في الإنتاج؛ هنا مفتاح محاكاة لعرضها على O-01/O-04/O-09. */
+  deliverySuspended: boolean;
   /** خط 200% — root font scale 200% (bound to the identity panel's font scale). */
   font200: boolean;
   /**

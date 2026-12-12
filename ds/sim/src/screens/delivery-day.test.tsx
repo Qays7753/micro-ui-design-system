@@ -5,7 +5,7 @@
  * يوافق (ص2 من O-09 بزره المباشر)، والسائق يستلم ويسلّم (D-10.1/D-10.2)،
  * والمالك يؤكد وصول الغرض (ص11 «كل شيء سليم») ثم يقيّم (O-12).
  */
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { App } from '../App';
 import { SimProvider } from '../state/store';
@@ -294,5 +294,88 @@ describe('S-توصيل — O-02 ورقة الفلاتر الموحدة (خطة 1
     await press(screen.getAllByText('عمّان')[0]!);
     await press(screen.getByRole('button', { name: /اعرض/ }));
     expect(screen.getByText('من: عمّان')).toBeTruthy();
+  });
+});
+
+describe('S-توصيل — O-06 وO-16', () => {
+  test('O-06: موقع مشروع الريف ناقص — الإرسال يفتح «نحتاج بعض المعلومات»، والحفظ يعبّئ المسودة ويكمل إلى O-07 ولا يُسأل ثانية', async () => {
+    await enterRole('ورشة الياسمين للخياطة');
+    // التبديل إلى مشروع الريف من لوحة الحساب (مجموعة 3).
+    await press(document.querySelector('.mds-project-switcher')!);
+    await screen.findByText('مشاريعي');
+    await press(screen.getByText('حلويات بيت الريف').closest('button') ?? screen.getByText('حلويات بيت الريف'));
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
+    await press(tab);
+    // بطاقة عمر تفتح ملفه، وزره يفتح النموذج (موقع الريف ناقص).
+    await press(screen.getByText('عمر الزعبي'));
+    await press(screen.getByText('احجز عمر الزعبي'));
+    // الخطوة 1: الموقع ناقص يقولها بصدق.
+    expect(screen.getByText('موقع مشروعك غير محفوظ بعد — سنطلبه منك قبل إرسال الطلب.')).toBeTruthy();
+    const type = (label: RegExp, value: string) => {
+      const field = screen.getByLabelText(label) as HTMLInputElement;
+      fireEvent.change(field, { target: { value } });
+    };
+    type(/المحافظة \(التسليم\)/, 'عمّان');
+    type(/المنطقة/, 'تلاع العلي');
+    type(/وصف العنوان/, 'عمارة النخيل، الطابق الثاني');
+    type(/اسم المستلم/, 'رنا العبادي');
+    type(/هاتف المستلم/, '0795550011');
+    await press(screen.getByRole('button', { name: 'التالي' }));
+    await press(screen.getByText('أي وقت في اليوم'));
+    await press(screen.getByRole('button', { name: 'التالي' }));
+    // الإرسال يفتح O-06 أولاً (موقع المشروع ناقص).
+    await press(screen.getByRole('button', { name: 'أرسل الطلب' }));
+    expect(screen.getByText('نحتاج بعض المعلومات')).toBeTruthy();
+    // الحفظ بلا تعبئة: الأخطاء تحت الحقول.
+    await press(screen.getByRole('button', { name: 'احفظ وتابع' }));
+    expect(screen.getByText('اكتب المنطقة.')).toBeTruthy();
+    // المحافظة ورقة، ثم المنطقة والوصف، ثم الحفظ يكمل إلى O-07.
+    await press(screen.getByText('اختر'));
+    await press(screen.getByText('عمّان'));
+    type(/المنطقة/, 'هاشم الجالي');
+    type(/وصف العنوان/, 'المخبز نفسه، الشارع العام');
+    await press(screen.getByRole('button', { name: 'احفظ وتابع' }));
+    expect(screen.getByText('راجع الطلب')).toBeTruthy();
+    // المسودة عُبّئت بموقع المشروع الذي حُفظ للتو.
+    expect(screen.getAllByText(/عمّان/).length).toBeGreaterThanOrEqual(1);
+  });
+
+  test('O-16: مفتاح إيقاف حجز التوصيل — الشريط في الدليل وحجوزاتي، وزر الحجز معطل بنصه', async () => {
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await waitFor(() => expect(document.querySelector('[data-sim-role-screen]')).toBeTruthy(), { timeout: 2500 });
+    // لوحة المحاكاة من شارة النسخة (ضغطة مطولة — قرار 4).
+    const badge = document.querySelector('[data-sim-version]')!;
+    await act(async () => {
+      fireEvent.pointerDown(badge, { pointerId: 1 });
+      await new Promise((r) => setTimeout(r, 600));
+      fireEvent.pointerUp(badge, { pointerId: 1 });
+    });
+    expect(document.querySelector('.sim-panel')).toBeTruthy();
+    const key = screen.getByRole('switch', { name: 'إيقاف حجز التوصيل (O-16)' }) as HTMLInputElement;
+    await act(async () => {
+      fireEvent.pointerDown(key, { pointerId: 1 });
+      fireEvent.pointerUp(key, { pointerId: 1 });
+      fireEvent.click(key);
+    });
+    // الدخول مالكاً (الأحداث الاصطناعية تعبر اللوحة في jsdom) ثم التوصيل.
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
+    await press(tab);
+    expect(screen.getByText('أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع.')).toBeTruthy();
+    // زر الصف في حجوزاتي معطل مع سطره.
+    await press(screen.getAllByText('حجوزاتي').find((b) => b.closest('button'))!);
+    expect(screen.getByText('الحجز موقوف الآن.')).toBeTruthy();
+    const bookBtn = screen.getAllByText('احجز توصيلاً')
+      .find((b) => b.closest('button'))!
+      .closest('button')! as HTMLButtonElement;
+    expect(bookBtn.disabled).toBe(true);
+    // وملف السائق (O-04): زره «الحجز موقوف» معطل.
+    await press(screen.getAllByText('السائقون').find((b) => b.closest('button'))!);
+    await press(screen.getByText('عمر الزعبي'));
+    expect(screen.getByText('الحجز موقوف')).toBeTruthy();
   });
 });

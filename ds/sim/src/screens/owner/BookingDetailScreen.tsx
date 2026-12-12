@@ -102,7 +102,10 @@ export function BookingDetailScreen() {
   };
   actions['طلب آخر للسائق'] = () => {
     dispatch({ type: 'delivery/editOf', bookingId: null });
-    dispatch({ type: 'delivery/draft', draft: initialDraftFor(b.driverId, b.project) });
+    dispatch({
+      type: 'delivery/draft',
+      draft: initialDraftFor(b.driverId, b.project, state.delivery.projectLocations[b.project] ?? null),
+    });
     dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' });
   };
   actions['عدّل الطلب'] = () => {

@@ -128,6 +128,10 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
       return ui(state, { guestSegment: action.segment });
     case 'delivery/guestShare':
       return ui(state, { guestFromShare: action.fromShare });
+    case 'delivery/projectLocation':
+      return ui(state, {
+        projectLocations: { ...state.delivery.projectLocations, [action.project]: action.location },
+      });
 
     // ── المفضلة واستقبال السائق ──
     case 'driver/favorite':

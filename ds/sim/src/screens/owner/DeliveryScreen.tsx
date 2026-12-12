@@ -163,6 +163,7 @@ function DriversDirectory() {
   const dispatch = useSimDispatch();
   const filters = state.delivery.filters;
   const selection = state.delivery.selection;
+  const suspended = state.toggles.deliverySuspended;
 
   const directory = directoryDrivers([...state.bookingDrivers]);
   const matched = directory.filter((d) => driverMatchesFilters(d, filters));
@@ -230,6 +231,9 @@ function DriversDirectory() {
     <>
       {/* وضع الاختيار: لافتة سياق تسمي من أجله، وإلغاؤه بنقرة. */}
       {selection ? <SelectionBanner selection={selection} /> : null}
+      {suspended ? (
+        <InlineBanner tone="waiting" label="أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع." />
+      ) : null}
       <div className="sim-delivery-filters">
         <div className="sim-delivery-filters__row">
           {/* FilterChips الحقيقية — المحدد نصه القيمة وإزالته ✕. */}
@@ -362,7 +366,10 @@ function DriverCardOf({ d, dayFilter, selection }: { d: BookingDriver; dayFilter
           if (!order?.location) return;
           dispatch({ type: 'delivery/editOf', bookingId: null });
           dispatch({ type: 'delivery/selection', selection: null });
-          dispatch({ type: 'delivery/draft', draft: draftFromOrder(d.id, order, state.project) });
+          dispatch({
+              type: 'delivery/draft',
+              draft: draftFromOrder(d.id, order, state.delivery.projectLocations[state.project] ?? null),
+            });
           dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' });
           return;
         }
@@ -437,6 +444,7 @@ function EmptyFilters() {
 function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDecisionRows>; upcomingCount: number }) {
   const state = useSim();
   const dispatch = useSimDispatch();
+  const suspended = state.toggles.deliverySuspended;
   const mine = state.bookings.filter((b) => b.project === state.project);
   const [finishedOpen, setFinishedOpen] = useState(false);
   // قرار 34: «كل شيء سليم» و«استلمت» فوريتان، وبعدهما Toast «تراجع».
@@ -476,6 +484,12 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
 
   return (
     <>
+      {/* O-16 (3.3 §7.3): إيقاف حجز التوصيل للمشروع — شريط في أول
+          المحتوى، وزر الحجز معطل معه (نغمة problem تنتظر المكتبة —
+          DIAGNOSIS #54 — فwaiting أقربها اليوم). */}
+      {suspended ? (
+        <InlineBanner tone="waiting" label="أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع." />
+      ) : null}
       <HeroSurface
         data-section-kind="now"
         data-primary=""
@@ -495,10 +509,14 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
           size="sm"
           mode="canvas"
           leading={<PlusIcon size={20} />}
+          disabled={suspended}
           onPress={() => dispatch({ type: 'delivery/segment', segment: 'drivers' })}
         >
           احجز توصيلاً
         </Button>
+        {suspended ? (
+          <p className="sim-delivery-empty__line">الحجز موقوف الآن.</p>
+        ) : null}
         {hasCodBalance ? (
           <Button
             variant="secondary"

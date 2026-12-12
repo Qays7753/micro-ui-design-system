@@ -42,6 +42,11 @@ export function initialDeliveryUi(): DeliveryUiState {
     editOf: null,
     guestSegment: 'market',
     guestFromShare: false,
+    // O-06: الياسمين مكتمل (موقعه في بياناتها)، والريف جديد بلا موقع
+    // بعد — أول حجز منه يفتح ورقة المعلومات الناقصة.
+    projectLocations: {
+      yasmine: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز' },
+    },
   };
 }
 
@@ -79,7 +84,7 @@ export function initialState(): SimState {
     tabOrder: 'b',
     // وضع التقييم (ملحق الحركة 1.1 — أمر المالك، البند 9): حركات الهوية في
     // كل فتح — الافتراضي مفعّل، والقواعد الحقيقية بإطفائه.
-    toggles: { offline: false, slow: false, saveError: false, driverMode: false, font200: false, devBar: false, evaluation: true },
+    toggles: { offline: false, slow: false, saveError: false, driverMode: false, deliverySuspended: false, font200: false, devBar: false, evaluation: true },
     identity: {
       brandAnchor: null,
       brandText: null,

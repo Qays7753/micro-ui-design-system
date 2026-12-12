@@ -10,6 +10,7 @@
  * الانتقالات حتمية في الاختبارات.
  */
 import type { ArrivalChoice, Booking, BookingKind, BookingSuggestion, BookingState } from '../data/bookings';
+import type { ProjectId } from '../data/types';
 
 /** حمولة الاقتراح بلا صاحبه ووقته (يملؤهما المخفّض). */
 type SuggestPayload = Omit<BookingSuggestion, 'by' | 'suggestedAt'>;
@@ -151,6 +152,9 @@ export interface DeliveryUiState {
   guestSegment: 'market' | 'directory';
   /** V-02: فُتح من رابط مشارَك (زر «اعرض سائقين آخرين» في آخر الملف). */
   guestFromShare: boolean;
+  /** O-06: موقع كل مشروع كما حفظه صاحبه (نحفظه مرة واحدة) — بلا
+   *  موقع بعدُ (حلويات الريف) يفتح O-06 قبل أول إرسال. */
+  projectLocations: Partial<Record<ProjectId, { governorate: string; area: string; address: string }>>;
 }
 
 /** الأفعال التي تحرّك طبقة التوصيل — تنضم إلى SimAction في المخفّض. */
@@ -170,6 +174,7 @@ export type DeliveryAction =
   | { type: 'delivery/editOf'; bookingId: string | null }
   | { type: 'delivery/guestSegment'; segment: DeliveryUiState['guestSegment'] }
   | { type: 'delivery/guestShare'; fromShare: boolean }
+  | { type: 'delivery/projectLocation'; project: ProjectId; location: { governorate: string; area: string; address: string } }
   // ── المفضلة واستقبال السائق (O-01/D-13) ──
   | { type: 'driver/favorite'; driverId: string }
   | { type: 'driver/toggleReceiving' }

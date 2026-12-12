@@ -25,9 +25,9 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { moneyText } from '../parts';
 import { directoryDrivers } from '../../data/bookings';
 import type { Booking, BookingDriver } from '../../data/bookings';
-import type { Order, ProjectId } from '../../data/types';
+import type { Order } from '../../data/types';
 import { driverPhoto } from '../../delivery/parts';
-import { PROJECT_LOCATION, draftFromOrder } from '../../delivery/drafts';
+import { draftFromOrder } from '../../delivery/drafts';
 
 /** سعر السائق لهذا الطريق إن كان لخطوطه سعر مطابق (بأي اتجاه). */
 function routePriceFor(d: BookingDriver, from: string, to: string): number | null {
@@ -67,13 +67,13 @@ export function pickSectionsFor(
 export function openOrderSelection(
   dispatch: ReturnType<typeof useSimDispatch>,
   order: Order,
-  project: ProjectId,
+  fromGovernorate: string,
 ) {
   dispatch({ type: 'delivery/editOf', bookingId: null });
   dispatch({ type: 'delivery/selection', selection: { kind: 'order', id: order.id } });
   dispatch({
     type: 'delivery/filters',
-    patch: { from: PROJECT_LOCATION[project].governorate, to: order.location?.governorate ?? '' },
+    patch: { from: fromGovernorate, to: order.location?.governorate ?? '' },
   });
   dispatch({ type: 'delivery/segment', segment: 'drivers' });
   // الطريق من شاشة الطلبات: التبويب نفسه يفتح الدليل بوضع الاختيار.
@@ -81,9 +81,19 @@ export function openOrderSelection(
 }
 
 /** صف سائق واحد في O-14: صورة واسم وتقييم، وسعر الطريق إن عُرف. */
-function PickRow({ d, order, project }: { d: BookingDriver; order: Order; project: ProjectId }) {
+function PickRow({
+  d,
+  order,
+  fromGovernorate,
+  location,
+}: {
+  d: BookingDriver;
+  order: Order;
+  fromGovernorate: string;
+  location: { governorate: string; area: string; address: string } | null;
+}) {
   const dispatch = useSimDispatch();
-  const price = routePriceFor(d, PROJECT_LOCATION[project].governorate, order.location!.governorate);
+  const price = routePriceFor(d, fromGovernorate, order.location!.governorate);
   const rating = 'isNew' in d.rating ? 'سائق جديد' : `${d.rating.value.toFixed(1)} (${d.rating.count} تقييماً)`;
   return (
     <ObjectRow
@@ -98,7 +108,7 @@ function PickRow({ d, order, project }: { d: BookingDriver; order: Order; projec
         // الإغلاق الأخير يلغي الفتح فلا يظهر النموذج أبداً).
         dispatch({ type: 'delivery/editOf', bookingId: null });
         dispatch({ type: 'delivery/selection', selection: null });
-        dispatch({ type: 'delivery/draft', draft: draftFromOrder(d.id, order, project) });
+        dispatch({ type: 'delivery/draft', draft: draftFromOrder(d.id, order, location) });
         // O-05 شاشة عمق (L1.1 قاعدة 2): الورقة تُغلق ثم تُفتح الوجهة.
         dispatch({ type: 'ui/openSheet', id: null });
         dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' });
@@ -111,6 +121,9 @@ export function DriverPickSheet({ orderId, onDismiss }: { orderId: string; onDis
   const state = useSim();
   const dispatch = useSimDispatch();
   const order = state.orders.find((o) => o.id === orderId);
+  // موقع المشروع من الحالة (O-06) — وسعر الطريق منه.
+  const location = state.delivery.projectLocations[state.project] ?? null;
+  const fromGovernorate = location?.governorate ?? '';
   const { favorites, recent } = order
     ? pickSectionsFor(state, order)
     : { favorites: [], recent: [] as BookingDriver[] };
@@ -118,7 +131,7 @@ export function DriverPickSheet({ orderId, onDismiss }: { orderId: string; onDis
   // القسمان فارغان (لا يقع ببيانات اليوم): لا ورقة — O-01 بوضع الاختيار.
   useEffect(() => {
     if (order && favorites.length === 0 && recent.length === 0) {
-      openOrderSelection(dispatch, order, state.project);
+      openOrderSelection(dispatch, order, fromGovernorate);
       onDismiss();
     }
   }, [order, favorites.length, recent.length, dispatch, onDismiss, state.project]);
@@ -133,7 +146,7 @@ export function DriverPickSheet({ orderId, onDismiss }: { orderId: string; onDis
           <Section label="المفضلون">
             <div className="sim-rows">
               {favorites.map((d) => (
-                <PickRow key={d.id} d={d} order={order} project={state.project} />
+                <PickRow key={d.id} d={d} order={order} fromGovernorate={fromGovernorate} location={location} />
               ))}
             </div>
           </Section>
@@ -142,7 +155,7 @@ export function DriverPickSheet({ orderId, onDismiss }: { orderId: string; onDis
           <Section label="استعملتهم مؤخراً">
             <div className="sim-rows">
               {recent.map((d) => (
-                <PickRow key={d.id} d={d} order={order} project={state.project} />
+                <PickRow key={d.id} d={d} order={order} fromGovernorate={fromGovernorate} location={location} />
               ))}
             </div>
           </Section>
@@ -150,7 +163,7 @@ export function DriverPickSheet({ orderId, onDismiss }: { orderId: string; onDis
         <Button
           variant="secondary"
           onPress={() => {
-            openOrderSelection(dispatch, order, state.project);
+            openOrderSelection(dispatch, order, fromGovernorate);
             onDismiss();
           }}
         >
