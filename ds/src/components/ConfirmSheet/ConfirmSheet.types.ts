@@ -21,6 +21,13 @@ export interface ConfirmSheetProps {
   /** The destructive action's text (the filled red button, e.g.
    *  «احذف الحركة»). */
   value: string;
+  /** #50 (DIAGNOSIS-PHONE, Decision 34): `false` = the NON-destructive
+   *  confirmation — the one that binds another party (P11: «وافق» على
+   *  سعر أو موعد جديد): the action button is `primary` (never a
+   *  status color — P11: «لا قرار بلون الحالة: وافق primary») and the
+   *  head carries NO danger icon («زر primary وعنوان بلا أيقونة خطر»).
+   *  Default `true` — the destructive shape is unchanged. */
+  destructive?: boolean;
   /** Fires when the destructive button is pressed. */
   onPress: () => void;
   /** Fires when «رجوع» (or dismissal: scrim/Escape) is chosen. */

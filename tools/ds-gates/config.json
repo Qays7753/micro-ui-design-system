@@ -314,6 +314,7 @@
     "inviteAllowed",
     "leadingContent",
     "hideClose",
+    "destructive",
     "primaryChannel",
     "numberLine",
     "onBeforeOpen",
@@ -570,7 +571,8 @@
     "icon": "StatusBadge's passed icon (MANAGE §3.7 ن-خ23: rides instead of the tone's own, accepted with the neutral tone too — «مجدول»'s neutral calendar)",
     "reveal": "Radio's per-option reveal (MANAGE §3.8 ن-خ24: an element — AmountField under «جزء» — shown under the row while it is the chosen one, 36 in from the start)",
     "onSaveShown": "Button's saved-shown callback (MANAGE §3.4 ن-خ19: fires after motion.save-hold — the app closes the sheet then lands the element; no Toast after the save)",
-    "onClosed": "Sheet's exit-motion-complete signal (DIAGNOSIS-PHONE #4 / ح40: fires right after onDismiss once the exit has settled — any-property transitionend or the fallback timer; the programmatic close() rides the node's ref). Declared with the same signature on AskPanel (diagnosis item 15) and on ObjectSheet (item 15's ObjectSheet half) — all three wired through the one Sheet contract"
+    "onClosed": "Sheet's exit-motion-complete signal (DIAGNOSIS-PHONE #4 / ح40: fires right after onDismiss once the exit has settled — any-property transitionend or the fallback timer; the programmatic close() rides the node's ref). Declared with the same signature on AskPanel (diagnosis item 15) and on ObjectSheet (item 15's ObjectSheet half) — all three wired through the one Sheet contract",
+    "destructive": "ConfirmSheet's shape switch (DIAGNOSIS-PHONE #50, A4; Decision 34/P11): default true = the destructive shape; false = the confirmation that binds another party (a new price or date — O-09/O-10): the action button is primary, never a status color, and the head carries no danger icon"
   },
   "unified_props_notes": {
     "showNumber": "ContactBar's number line toggle (spec 3.1 §2.3.1, PLAN-DELIVERY أ5)",

@@ -25,6 +25,12 @@ export interface MovementRowProps extends Omit<ButtonHTMLAttributes<HTMLButtonEl
     value: MoneyInput;
     /** in → «+» with the movement-in mark; out → «−» with movement-out. */
     direction: MovementDirection;
+    /** A7 (`mark`† on the operational rows): when set, the row renders the
+     *  party's EntityMark (its letter from this string) INSTEAD of the
+     *  movement icon. The default stays the icon exactly — C5: the
+     *  operational money rows carry no entity mark; the host opts in where
+     *  the screen's context needs the party's face. */
+    mark?: string;
     /** A draft movement: the «مسودة» waiting badge replaces the time. */
     draft?: boolean;
     /** The time text under the amount («10:42 صباحاً») — replaced by the
