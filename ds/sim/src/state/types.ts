@@ -319,7 +319,11 @@ export type SimAction =
   | { type: 'tabOrder/set'; order: 'a' | 'b' }
   | { type: 'toggles/set'; patch: Partial<SimToggles> }
   | { type: 'identity/set'; patch: Partial<IdentityOverrides> }
-  | { type: 'ui/navigate'; screen: Screen; kind?: 'tab' | 'forward' }
+  | { type: 'ui/navigate'; screen: Screen; kind?: 'tab' | 'forward'
+      /** من أين جاءت الشاشة حين يكون الانتقال عمقًا فوق شاشة فرعية أخرى:
+       *  سلسلة الرجوع أحادية المستوى (M5) تربط أول forward وحده، فالعمق
+       *  الثاني (مثال: ملف السائق ← نموذج الحجز) يحدد أصله صراحة كي يصح
+       *  «رجوع» الشاشة الداخلة إلى الشاشة التي فتحتها. */; from?: Screen }
   | { type: 'ui/back' }
   | { type: 'ui/selectDate'; date: string | null }
   | { type: 'ui/ordersView'; view: 'list' | 'calendar' } // بند 1: طريقة عرض نفس الشاشة

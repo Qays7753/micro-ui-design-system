@@ -277,7 +277,7 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
                 type: 'delivery/draft',
                 draft: initialDraftFor(driver.id, state.project, state.delivery.projectLocations[state.project] ?? null),
               });
-              dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' });
+              dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward', from: 'driverFile' });
             }}
           />
         </SimActionBar>

@@ -106,11 +106,11 @@ export function BookingDetailScreen() {
       type: 'delivery/draft',
       draft: initialDraftFor(b.driverId, b.project, state.delivery.projectLocations[b.project] ?? null),
     });
-    dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' });
+    dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward', from: 'bookingDetail' });
   };
   actions['عدّل الطلب'] = () => {
     dispatch({ type: 'delivery/editOf', bookingId: b.id });
-    dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' });
+    dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward', from: 'bookingDetail' });
   };
 
   // قائمة «⋯» (3.4.1 menu + انسخ رقم الحجز).

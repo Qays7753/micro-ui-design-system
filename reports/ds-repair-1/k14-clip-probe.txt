@@ -1,0 +1,16 @@
+serving lab standalone on :5081
+box rect: {'x': 93, 'y': 370, 'width': 192, 'height': 40} | bar inner: {'left': 45, 'right': 333}
+frames: 55 | with clip: 55
+   {'t': 77, 'cls': None, 'clip': 'inset(0px 48px)', 'x': 45, 'w': 288}
+   {'t': 90, 'cls': None, 'clip': 'inset(0px 48px)', 'x': 45, 'w': 288}
+   {'t': 107, 'cls': 'mds-context-bar-field--open', 'clip': 'inset(0px 48px)', 'x': 45, 'w': 288}
+   {'t': 124, 'cls': 'mds-context-bar-field--open', 'clip': 'inset(0px 44.9533px)', 'x': 45, 'w': 288}
+   {'t': 140, 'cls': 'mds-context-bar-field--open', 'clip': 'inset(0px 33.145px)', 'x': 45, 'w': 288}
+   {'t': 157, 'cls': 'mds-context-bar-field--open', 'clip': 'inset(0px 23.0228px)', 'x': 45, 'w': 288}
+   {'t': 174, 'cls': 'mds-context-bar-field--open', 'clip': 'inset(0px 16.5609px)', 'x': 45, 'w': 288}
+   {'t': 190, 'cls': 'mds-context-bar-field--open', 'clip': 'inset(0px 12.0892px)', 'x': 45, 'w': 288}
+  end: []
+end state: {'x': 45, 'w': 288, 'cls': 'mds-context-bar-field mds-context-bar-field--open', 'clip': 'inset(0px)'}
+closing frames: 28 | first: {'t': 1007, 'cls': 'mds-context-bar-field--closing', 'clip': 'inset(0px)', 'x': 45, 'w': 288}
+after exit: {'field': False, 'searching': False, 'box': True}
+RESULT: from-frame-with-real-insets: True | opened-to-full-row: True | closing-reversed: True | collapsed-back: True

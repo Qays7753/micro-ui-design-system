@@ -507,7 +507,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
           ...state.ui,
           screen: action.screen,
           navKind: kind,
-          prevScreen: sub ? state.ui.screen : null,
+          prevScreen: action.from ?? (sub ? state.ui.screen : null),
         },
       };
     }

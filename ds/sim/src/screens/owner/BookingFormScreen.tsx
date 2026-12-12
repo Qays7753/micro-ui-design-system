@@ -830,7 +830,7 @@ export function SameDriverSheet({ bookingId, onDismiss }: { bookingId: string; o
               dispatch({ type: 'delivery/editOf', bookingId: null });
               dispatch({ type: 'delivery/draft', draft: draftSameAgain(b) });
               dispatch({ type: 'ui/openSheet', id: null });
-              dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' });
+              dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward', from: 'bookingDetail' });
             }}
           />
           <ObjectRow
