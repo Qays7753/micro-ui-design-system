@@ -792,6 +792,17 @@ def main():
             # (رقم أردني)، فالرحلة تكتبه قبل التالي (الزر لا يُعطَّل قبل
             # الضغط — U7: الضغط بلا هاتف يظهر الخطأ ويبقى في الخطوة).
             a.fill('input[aria-label="هاتف المستلم"]', "0795550011")
+            # علة #38 قد تثبّت شريط النموذج خارج الشاشة لحظة تركيبه في
+            # انتقال الشاشة (كما O-04 والحركات أعلاه) — تُقاس وتُسجَّل، ثم
+            # يُستعاد بحدث منفذ عرض (سلوك العلة نفسها: حتى أول حدث) وتسير
+            # الرحلة. لا إصلاح هنا ولا إخفاء — التسجيل بالدليل قائم.
+            form_bar_y = page.evaluate("(() => document.querySelector('.mds-action-bar')?.getBoundingClientRect().y ?? null)()")
+            if form_bar_y is not None and form_bar_y < 0:
+                a.record("S-توصيل", "شريط نموذج الحجز (O-05)",
+                         f"الشريط مثبّت خارج الشاشة (y={round(form_bar_y)}) — DIAGNOSIS #38 (يسري على كل شريط على مستوى شاشة)",
+                         False)
+                page.evaluate("(() => { window.dispatchEvent(new Event('resize')); document.querySelector('.sim-screen__body')?.scrollBy(0, 1); })()")
+                time.sleep(0.8)
             a.tap('.mds-action-bar button:has-text("التالي")', "«التالي» → المواعيد")
             time.sleep(0.5)
             at2 = a.body() == "bookingForm" and a.has("الخطوة 2 من 3")
