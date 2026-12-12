@@ -1423,6 +1423,50 @@
 | `entity-pending` | Clock | Fill، 14 | لا | شارة `EntityMark` |
 | `danger` | WarningCircle | Regular، 24 | لا | رأس `ConfirmSheet` |
 | `ask` | — | الرمز من `favicon.svg`، 28 | لا | `AskButton`، و16 قبل جواب Ask |
+| `menu`† | List | Regular، 24 | لا | زر القائمة في `ContextBar` الرئيسي (المعيار 2.4) |
+| `history`† | ClockCounterClockwise | Regular، 24 (و20) | لا | عمليات البحث الأخيرة، و«المحادثات السابقة» في «اسأل» |
+| `driver`† | SteeringWheel | Regular، 24 | لا | علامة فراغ السائقين، وتبويب «السائقون» للمراجع |
+| `tasks`† | ListChecks | Regular، 24 | **نعم** | علامة فراغ مهام الإدارة |
+| `save`† | BookmarkSimple | Regular / Fill، 24 (و20) | لا | الحفظ في السوق، وعلامة فراغ «المحفوظة»، وتبويبها |
+| `prohibit`† | Prohibit | Regular، 24 (و14) | لا | «لم يعد متاحاً» في السوق |
+| `listings`† | ClipboardText | Regular / Fill، 24 | لا | «إعلاناتي»، وتبويبها |
+| `profile`† | UserCircle | Regular، 24 | لا | تبويب «ملفي» للسائق (المعيار K7) |
+| `share`† | ShareNetwork | Regular، 24 | لا | المشاركة في السوق |
+| `filters`† | SlidersHorizontal | Regular، 16 | لا | «كل الفلاتر» في السوق |
+| `sort`† | ArrowsDownUp | Regular، 16 | لا | زر الترتيب في السوق |
+| `safety`† | ShieldCheck | Regular، 24 | لا | نصيحة الأمان (M-13) |
+| `recent-search`† | ClockCounterClockwise | Regular، 20 | لا | عمليات البحث الأخيرة في السوق |
+| `verified`† | SealCheck | Fill، 14 | لا | شارة «موثّق» النصية في السوق |
+| `add`† | Plus | Fill، 24 | لا | «أضف إعلاناً» المميزة في السوق |
+| `min-order`† | Package | Regular، 20 | لا | أقل طلب في السوق |
+| `availability`† | CheckCircle | Regular، 20 | لا | تأكيد التوفر في السوق |
+| `delivery`† | Truck | Regular، 20 (و16) | **نعم** | «يوصّل» في البطاقة والتفاصيل |
+| `service-area`† | MapTrifold | Regular، 20 | لا | «يخدم في» في السوق |
+| `payment`† | Wallet | Regular، 20 | لا | طرق الدفع في السوق |
+| `install`† | DeviceMobile | Regular، 24 | لا | S-10 في السوق |
+| `views`† | Eye | Regular، 20 | لا | سطر الفائدة في S-01 |
+| `category-packaging`† | Package | Regular، 24 (و32) | لا | قسم التغليف والتعبئة (السوق 3.7) |
+| `category-food`† | Basket | Regular، 24 (و32) | لا | قسم المواد الغذائية |
+| `category-produce`† | Plant | Regular، 24 (و32) | لا | قسم الخضار والفواكه |
+| `category-textiles`† | TShirt | Regular، 24 (و32) | لا | قسم الأقمشة والخياطة |
+| `category-wood`† | Tree | Regular، 24 (و32) | لا | قسم الأخشاب |
+| `category-construction`† | Wall | Regular، 24 (و32) | لا | قسم البناء والتشطيبات |
+| `category-printing`† | Printer | Regular، 24 (و32) | لا | قسم الورق والطباعة |
+| `category-cleaning`† | Broom | Regular، 24 (و32) | لا | قسم التنظيف |
+| `category-cosmetics`† | Drop | Regular، 24 (و32) | لا | قسم التجميل |
+| `category-tools`† | Wrench | Regular، 24 (و32) | لا | قسم العدد والأدوات |
+| `category-restaurant`† | CookingPot | Regular، 24 (و32) | لا | قسم معدات المطاعم |
+| `category-industrial`† | Engine | Regular، 24 (و32) | لا | قسم المعدات الصناعية |
+| `category-store`† | Storefront | Regular، 24 (و32) | لا | قسم تجهيزات المتاجر |
+| `category-salon`† | FirstAidKit | Regular، 24 (و32) | لا | قسم معدات الصالونات والعيادات |
+| `category-tech`† | Desktop | Regular، 24 (و32) | لا | قسم الأجهزة والتقنية |
+| `category-maintenance`† | Toolbox | Regular، 24 (و32) | لا | قسم الصيانة والتركيب |
+| `category-transport`† | TruckTrailer | Regular، 24 (و32) | **نعم** | قسم النقل والشحن |
+| `category-contracting`† | HardHat | Regular، 24 (و32) | لا | قسم المقاولات والديكور |
+| `category-business`† | Briefcase | Regular، 24 (و32) | لا | قسم خدمات الأعمال |
+| `category-other`† | DotsThreeCircle | Regular، 24 (و32) | لا | قسم أخرى |
+
+> **الأسماء بـ† أضافتها خطة معيار التصميم 4.0 (A3):** جدولها الكامل بمعانيها في `DESIGN-STANDARD-4.0.md` §2.4 (ومنه أيقونات السوق في مواصفة السوق §2.3.3 والأقسام في §3.7). المقاسات بين قوسين تُستعمل عبر خاصية `size` على سلم `IconSize`، والوزن الافتراضي أول المذكورة.
 
 ### 23.24 تفاصيل صغيرة تُغلق هنا
 1. **Spinner (داخل الأزرار فقط):** دائرة 20، وسمك 2، وقوس 75% منها، بلون نص الزر، ويدور `spinner` 800ms خطياً. مع `reduced-motion`: قوس ثابت.

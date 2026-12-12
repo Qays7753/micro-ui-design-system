@@ -24,6 +24,8 @@ export declare const tokens: {
         readonly "brand-selected-bg": "#E6EFF1";
         readonly "brand-selected-pressed": "#D5E4E7";
         readonly "brand-signal": "#D97757";
+        readonly "brand-signal-text": "#AF4928";
+        readonly "brand-signal-tint": "#F6DDD5";
         readonly "on-anchor": "#FFFFFF";
         readonly "on-anchor-secondary": "#A8C4C9";
         readonly "status-done-fg": "#166B3A";
@@ -64,7 +66,7 @@ export declare const tokens: {
         readonly "today-ring": "brand-signal";
         readonly "now-line": "brand-signal";
         readonly "sparkline-endpoint": "brand-signal";
-        readonly "hero-sparkline": "on-anchor-secondary";
+        readonly "hero-sparkline": "brand-signal";
         readonly "voice-wave": "brand-signal";
         readonly placeholder: "text-secondary";
         readonly "theme-color": "canvas";
@@ -72,6 +74,13 @@ export declare const tokens: {
         readonly "surface-focus": "brand-selected-bg";
         readonly "surface-focus-pressed": "brand-selected-pressed";
         readonly "chart-now-point": "brand-signal";
+        readonly "pressed-on-surface": "surface-pressed";
+        readonly "pressed-on-canvas": "surface-edge";
+        readonly "pressed-on-anchor": "brand-anchor-pressed";
+        readonly "selected-bg": "brand-selected-bg";
+        readonly "selected-pressed": "brand-selected-pressed";
+        readonly "selected-ink": "brand-anchor";
+        readonly error: "status-problem-fg";
     };
     readonly font: {
         readonly display: "'Rubik', 'IBM Plex Sans Arabic', sans-serif";
@@ -290,6 +299,11 @@ export declare const tokens: {
     readonly size: {
         readonly "touch-min": 48;
         readonly "touch-driver": 56;
+        readonly "control-xs": 40;
+        readonly "control-sm": 48;
+        readonly "control-md": 52;
+        readonly "control-lg": 56;
+        readonly "empty-mark": 48;
         readonly button: 52;
         readonly "button-compact": 44;
         readonly "button-compact-large": 48;
@@ -497,7 +511,7 @@ export declare const tokens: {
         readonly landed: {
             readonly ms: 1200;
             readonly ease: "ease-out";
-            readonly from: "brand-selected-bg";
+            readonly from: "brand-signal-tint";
             readonly to: "transparent";
             readonly once: true;
         };
@@ -514,6 +528,15 @@ export declare const tokens: {
         readonly "save-hold-reduced": {
             readonly ms: 500;
         };
+        readonly brand: {
+            readonly welcome: {
+                readonly ms: 900;
+                readonly ease: "cubic-bezier(.65,0,.35,1)";
+            };
+            readonly invite: {
+                readonly "tip-ms": 5000;
+            };
+        };
     };
     readonly breakpoint: {
         readonly "phone-min": 360;
@@ -528,7 +551,7 @@ export declare const tokens: {
         readonly "max-badges-per-screen": 6;
         readonly "max-overview-items": 5;
         readonly "max-tile-facts": 2;
-        readonly "max-signal-per-screen": 3;
+        readonly "max-signal-per-screen": 4;
         readonly "max-signal-per-component": 1;
         readonly "max-hub-sections": 6;
         readonly "max-text-lines": 2;
@@ -540,6 +563,13 @@ export declare const tokens: {
         readonly "timeline-default-range": readonly [8, 20];
         readonly "voice-max-seconds": 60;
         readonly "voice-warning-seconds": 50;
+        readonly "search-debounce-ms": 250;
+        readonly "recent-searches-max": 5;
+        readonly "invite-tip-per-week": 2;
+        readonly "invite-tip-dismiss-limit": 2;
+        readonly "invite-tip-pause-days": 14;
+        readonly "invite-tip-max-total": 6;
+        readonly "invite-tip-tap-guard-ms": 500;
     };
 };
 export type Tokens = typeof tokens;

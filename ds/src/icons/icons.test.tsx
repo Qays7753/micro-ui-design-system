@@ -70,11 +70,13 @@ describe('generated icons (BRIEF 23.23)', () => {
   });
 
   it('flips exactly the 23.23 directional names', () => {
-    // 23.23 + BATCH2 م-أ7 (movement-in/out) + م-أ10 (send): the directional
-    // names flip in RTL — nothing else does.
+    // 23.23 + BATCH2 م-أ7 (movement-in/out) + م-أ10 (send)
+    // + DESIGN-STANDARD-4.0 §2.4 (A3): tasks, delivery, category-transport —
+    // the directional names flip in RTL — nothing else does.
     expect(RTL_FLIP_ICONS).toEqual([
       'nav-delivery', 'back', 'forward', 'transfer',
       'movement-in', 'movement-out', 'send',
+      'tasks', 'delivery', 'category-transport',
     ]);
   });
 

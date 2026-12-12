@@ -28,6 +28,8 @@
   --mds-color-brand-selected-bg: #E6EFF1;
   --mds-color-brand-selected-pressed: #D5E4E7;
   --mds-color-brand-signal: #D97757;
+  --mds-color-brand-signal-text: #AF4928;
+  --mds-color-brand-signal-tint: #F6DDD5;
   --mds-color-on-anchor: #FFFFFF;
   --mds-color-on-anchor-secondary: #A8C4C9;
   --mds-color-status-done-fg: #166B3A;
@@ -68,7 +70,7 @@
   --mds-role-today-ring: var(--mds-color-brand-signal);
   --mds-role-now-line: var(--mds-color-brand-signal);
   --mds-role-sparkline-endpoint: var(--mds-color-brand-signal);
-  --mds-role-hero-sparkline: var(--mds-color-on-anchor-secondary);
+  --mds-role-hero-sparkline: var(--mds-color-brand-signal);
   --mds-role-voice-wave: var(--mds-color-brand-signal);
   --mds-role-placeholder: var(--mds-color-text-secondary);
   --mds-role-theme-color: var(--mds-color-canvas);
@@ -76,6 +78,13 @@
   --mds-role-surface-focus: var(--mds-color-brand-selected-bg);
   --mds-role-surface-focus-pressed: var(--mds-color-brand-selected-pressed);
   --mds-role-chart-now-point: var(--mds-color-brand-signal);
+  --mds-role-pressed-on-surface: var(--mds-color-surface-pressed);
+  --mds-role-pressed-on-canvas: var(--mds-color-surface-edge);
+  --mds-role-pressed-on-anchor: var(--mds-color-brand-anchor-pressed);
+  --mds-role-selected-bg: var(--mds-color-brand-selected-bg);
+  --mds-role-selected-pressed: var(--mds-color-brand-selected-pressed);
+  --mds-role-selected-ink: var(--mds-color-brand-anchor);
+  --mds-role-error: var(--mds-color-status-problem-fg);
 
   /* Font stacks and font rules (BRIEF 5.3). */
   --mds-font-display: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;
@@ -274,6 +283,11 @@
   /* Component sizes (BRIEF 23.20 and component specs). */
   --mds-size-touch-min: 48px;
   --mds-size-touch-driver: 56px;
+  --mds-size-control-xs: 40px;
+  --mds-size-control-sm: 48px;
+  --mds-size-control-md: 52px;
+  --mds-size-control-lg: 56px;
+  --mds-size-empty-mark: 48px;
   --mds-size-button: 52px;
   --mds-size-button-compact: 44px;
   --mds-size-button-compact-large: 48px;
@@ -451,7 +465,7 @@
   --mds-motion-pending-delay: 300;
   --mds-motion-landed-ms: 1200ms;
   --mds-motion-landed-ease: ease-out;
-  --mds-motion-landed-from: brand-selected-bg;
+  --mds-motion-landed-from: brand-signal-tint;
   --mds-motion-landed-to: transparent;
   /* motion.landed.once = true — not emitted as CSS vars (boolean; see tokens.ts). */
   --mds-motion-drag-lift-scale: 1.04;
@@ -459,6 +473,9 @@
   --mds-motion-hold-confirm-ms: 600ms;
   --mds-motion-save-hold-ms: 200ms;
   --mds-motion-save-hold-reduced-ms: 500ms;
+  --mds-motion-brand-welcome-ms: 900ms;
+  --mds-motion-brand-welcome-ease: cubic-bezier(.65,0,.35,1);
+  --mds-motion-brand-invite-tip-ms: 5000ms;
 
   /* Breakpoints (BRIEF 7) — unitless px values, used from tokens.ts. */
   --mds-breakpoint-phone-min: 360;
@@ -473,7 +490,7 @@
   --mds-quality-max-badges-per-screen: 6;
   --mds-quality-max-overview-items: 5;
   --mds-quality-max-tile-facts: 2;
-  --mds-quality-max-signal-per-screen: 3;
+  --mds-quality-max-signal-per-screen: 4;
   --mds-quality-max-signal-per-component: 1;
   --mds-quality-max-hub-sections: 6;
   --mds-quality-max-text-lines: 2;
@@ -486,4 +503,11 @@
   --mds-quality-timeline-default-range-20: 20;
   --mds-quality-voice-max-seconds: 60;
   --mds-quality-voice-warning-seconds: 50;
+  --mds-quality-search-debounce-ms: 250;
+  --mds-quality-recent-searches-max: 5;
+  --mds-quality-invite-tip-per-week: 2;
+  --mds-quality-invite-tip-dismiss-limit: 2;
+  --mds-quality-invite-tip-pause-days: 14;
+  --mds-quality-invite-tip-max-total: 6;
+  --mds-quality-invite-tip-tap-guard-ms: 500;
 }

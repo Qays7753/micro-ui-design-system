@@ -31,6 +31,8 @@ export const tokens = {
     "brand-selected-bg": "#E6EFF1",
     "brand-selected-pressed": "#D5E4E7",
     "brand-signal": "#D97757",
+    "brand-signal-text": "#AF4928",
+    "brand-signal-tint": "#F6DDD5",
     "on-anchor": "#FFFFFF",
     "on-anchor-secondary": "#A8C4C9",
     "status-done-fg": "#166B3A",
@@ -71,14 +73,21 @@ export const tokens = {
     "today-ring": "brand-signal",
     "now-line": "brand-signal",
     "sparkline-endpoint": "brand-signal",
-    "hero-sparkline": "on-anchor-secondary",
+    "hero-sparkline": "brand-signal",
     "voice-wave": "brand-signal",
     "placeholder": "text-secondary",
     "theme-color": "canvas",
     "money-in": "status-done-fg",
     "surface-focus": "brand-selected-bg",
     "surface-focus-pressed": "brand-selected-pressed",
-    "chart-now-point": "brand-signal"
+    "chart-now-point": "brand-signal",
+    "pressed-on-surface": "surface-pressed",
+    "pressed-on-canvas": "surface-edge",
+    "pressed-on-anchor": "brand-anchor-pressed",
+    "selected-bg": "brand-selected-bg",
+    "selected-pressed": "brand-selected-pressed",
+    "selected-ink": "brand-anchor",
+    "error": "status-problem-fg"
   },
   "font": {
     "display": "'Rubik', 'IBM Plex Sans Arabic', sans-serif",
@@ -317,6 +326,11 @@ export const tokens = {
   "size": {
     "touch-min": 48,
     "touch-driver": 56,
+    "control-xs": 40,
+    "control-sm": 48,
+    "control-md": 52,
+    "control-lg": 56,
+    "empty-mark": 48,
     "button": 52,
     "button-compact": 44,
     "button-compact-large": 48,
@@ -557,7 +571,7 @@ export const tokens = {
     "landed": {
       "ms": 1200,
       "ease": "ease-out",
-      "from": "brand-selected-bg",
+      "from": "brand-signal-tint",
       "to": "transparent",
       "once": true
     },
@@ -573,6 +587,15 @@ export const tokens = {
     },
     "save-hold-reduced": {
       "ms": 500
+    },
+    "brand": {
+      "welcome": {
+        "ms": 900,
+        "ease": "cubic-bezier(.65,0,.35,1)"
+      },
+      "invite": {
+        "tip-ms": 5000
+      }
     }
   },
   "breakpoint": {
@@ -588,7 +611,7 @@ export const tokens = {
     "max-badges-per-screen": 6,
     "max-overview-items": 5,
     "max-tile-facts": 2,
-    "max-signal-per-screen": 3,
+    "max-signal-per-screen": 4,
     "max-signal-per-component": 1,
     "max-hub-sections": 6,
     "max-text-lines": 2,
@@ -602,7 +625,14 @@ export const tokens = {
       20
     ],
     "voice-max-seconds": 60,
-    "voice-warning-seconds": 50
+    "voice-warning-seconds": 50,
+    "search-debounce-ms": 250,
+    "recent-searches-max": 5,
+    "invite-tip-per-week": 2,
+    "invite-tip-dismiss-limit": 2,
+    "invite-tip-pause-days": 14,
+    "invite-tip-max-total": 6,
+    "invite-tip-tap-guard-ms": 500
   }
 } as const;
 

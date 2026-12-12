@@ -4,7 +4,7 @@
  * ds/src/icons (plan D5, BRIEF 5.5 + 23.23).
  *
  * Generates, deterministically and byte-comparable:
- *   - one React component per semantic icon (45 Phosphor-based icons),
+ *   - one React component per semantic icon (134 Phosphor-based icons),
  *   - AskSymbolIcon, which renders the Micro symbol
  *     (assets/brand/micro-logo/v2/platform-icons/favicon/favicon.svg),
  *   - assets/ask-symbol.svg — a verbatim copy of the favicon,
@@ -150,6 +150,58 @@ const ICONS = [
   //     already exist as notifications/more/order|nav-orders/
   //     nav-delivery|debt — nothing else was added. ---
   { semantic: 'view-list', phosphor: 'list-bullets', weights: ['regular'], size: 24, flip: false },
+  // --- DESIGN-STANDARD-4.0 §2.4 (A3: the standard's new semantic icons;
+  //     weights exactly as its table — sizes beyond the default ride the
+  //     size prop on the IconSize scale) ---
+  { semantic: 'menu', phosphor: 'list', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'history', phosphor: 'clock-counter-clockwise', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'driver', phosphor: 'steering-wheel', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'tasks', phosphor: 'list-checks', weights: ['regular'], size: 24, flip: true },
+  { semantic: 'save', phosphor: 'bookmark-simple', weights: ['regular', 'fill'], size: 24, flip: false },
+  { semantic: 'prohibit', phosphor: 'prohibit', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'listings', phosphor: 'clipboard-text', weights: ['regular', 'fill'], size: 24, flip: false },
+  { semantic: 'profile', phosphor: 'user-circle', weights: ['regular'], size: 24, flip: false },
+  // --- micro-market-ux-spec-v1 §2.3.3 (A3: the market's new semantic
+  //     icons, exactly its weights; save/listings shared with §2.4;
+  //     report already exists — Regular, used at 16 via the size prop) ---
+  { semantic: 'share', phosphor: 'share-network', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'filters', phosphor: 'sliders-horizontal', weights: ['regular'], size: 16, flip: false },
+  { semantic: 'sort', phosphor: 'arrows-down-up', weights: ['regular'], size: 16, flip: false },
+  { semantic: 'safety', phosphor: 'shield-check', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'recent-search', phosphor: 'clock-counter-clockwise', weights: ['regular'], size: 20, flip: false },
+  { semantic: 'verified', phosphor: 'seal-check', weights: ['fill'], size: 14, flip: false },
+  { semantic: 'add', phosphor: 'plus', weights: ['fill'], size: 24, flip: false },
+  { semantic: 'min-order', phosphor: 'package', weights: ['regular'], size: 20, flip: false },
+  { semantic: 'availability', phosphor: 'check-circle', weights: ['regular'], size: 20, flip: false },
+  { semantic: 'delivery', phosphor: 'truck', weights: ['regular'], size: 20, flip: true },
+  { semantic: 'service-area', phosphor: 'map-trifold', weights: ['regular'], size: 20, flip: false },
+  { semantic: 'payment', phosphor: 'wallet', weights: ['regular'], size: 20, flip: false },
+  { semantic: 'install', phosphor: 'device-mobile', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'views', phosphor: 'eye', weights: ['regular'], size: 20, flip: false },
+  // --- micro-market-ux-spec-v1 §3.7 (A3: the twenty category icons,
+  //     DESIGN-STANDARD-4.0 §2.4 `category-*`; Regular, 24 default and 32
+  //     via the size prop for the failed-image fallback; TruckTrailer is
+  //     the only directional one) ---
+  { semantic: 'category-packaging', phosphor: 'package', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-food', phosphor: 'basket', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-produce', phosphor: 'plant', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-textiles', phosphor: 't-shirt', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-wood', phosphor: 'tree', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-construction', phosphor: 'wall', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-printing', phosphor: 'printer', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-cleaning', phosphor: 'broom', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-cosmetics', phosphor: 'drop', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-tools', phosphor: 'wrench', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-restaurant', phosphor: 'cooking-pot', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-industrial', phosphor: 'engine', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-store', phosphor: 'storefront', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-salon', phosphor: 'first-aid-kit', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-tech', phosphor: 'desktop', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-maintenance', phosphor: 'toolbox', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-transport', phosphor: 'truck-trailer', weights: ['regular'], size: 24, flip: true },
+  { semantic: 'category-contracting', phosphor: 'hard-hat', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-business', phosphor: 'briefcase', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'category-other', phosphor: 'dots-three-circle', weights: ['regular'], size: 24, flip: false },
 ];
 
 const RTL_FLIP_ICONS = ICONS.filter((i) => i.flip).map((i) => i.semantic);
