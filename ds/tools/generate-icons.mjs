@@ -106,7 +106,8 @@ const ICONS = [
   { semantic: 'report', phosphor: 'flag', weights: ['regular'], size: 24, flip: false },
   // --- BATCH2-SPECS م-أ1..م-أ15 + ADDENDUM م-أ12..م-أ16 (order follows) ---
   { semantic: 'backspace', phosphor: 'backspace', weights: ['regular'], size: 24, flip: false },
-  { semantic: 'plus', phosphor: 'plus', weights: ['regular'], size: 20, flip: false },
+  // #52 (DIAGNOSIS-PHONE): P6.1's tone=anchor leading icon carries the Fill weight; the steppers keep Regular.
+  { semantic: 'plus', phosphor: 'plus', weights: ['regular', 'fill'], size: 20, flip: false },
   { semantic: 'minus', phosphor: 'minus', weights: ['regular'], size: 20, flip: false },
   { semantic: 'calendar', phosphor: 'calendar-blank', weights: ['regular'], size: 20, flip: false },
   { semantic: 'clock', phosphor: 'clock', weights: ['regular'], size: 20, flip: false },

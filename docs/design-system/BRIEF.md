@@ -1438,6 +1438,7 @@
 | `recent-search`† | ClockCounterClockwise | Regular، 20 | لا | عمليات البحث الأخيرة في السوق |
 | `verified`† | SealCheck | Fill، 14 | لا | شارة «موثّق» النصية في السوق |
 | `add`† | Plus | Fill، 24 | لا | «أضف إعلاناً» المميزة في السوق |
+| `plus` | Plus | Regular / Fill، 20 | لا | صف الأفعال الأول (P6.1 — Fill مع `tone="anchor"`، #52) و`QuantityStepper` و`AmountKeypad` |
 | `min-order`† | Package | Regular، 20 | لا | أقل طلب في السوق |
 | `availability`† | CheckCircle | Regular، 20 | لا | تأكيد التوفر في السوق |
 | `delivery`† | Truck | Regular، 20 (و16) | **نعم** | «يوصّل» في البطاقة والتفاصيل |

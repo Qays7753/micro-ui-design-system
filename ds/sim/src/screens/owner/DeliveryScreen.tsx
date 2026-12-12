@@ -61,20 +61,27 @@ function activeFilters(f: DeliveryFilters): string[] {
   const out: string[] = [];
   if (f.from) out.push('from');
   if (f.to) out.push('to');
-  if (f.day) out.push('day');
+  if (f.day.length) out.push('day');
   if (f.vehicle) out.push('vehicle');
   if (f.favoritesOnly) out.push('favorites');
   return out;
 }
 
-/** هل يطابق السائق فلتر المحافظة (القواعد — 3.1): محافظته أو خطوطه. */
-function driverMatchesFilters(d: BookingDriver, f: DeliveryFilters): boolean {
+/** هل يطابق السائق فلتر المحافظة (القواعد — 3.1): محافظته أو خطوطه —
+ *  يشاركه O-02 في عدّ النتيجة الحية داخل الورقة. */
+export function driverMatchesFilters(d: BookingDriver, f: DeliveryFilters): boolean {
   if (f.from && d.home.governorate !== f.from && !d.routes.some((r) => r.fromGovernorate === f.from)) return false;
   if (f.to && d.home.governorate !== f.to && !d.routes.some((r) => r.toGovernorates.includes(f.to))) return false;
-  if (f.day && !d.routes.some((r) => r.days.includes(f.day))) return false;
+  if (f.day.length && !f.day.some((day) => d.routes.some((r) => r.days.includes(day)))) return false;
   if (f.vehicle && d.vehicle.kind !== f.vehicle) return false;
   if (f.favoritesOnly && !d.favorite) return false;
   return true;
+}
+
+/** كلمة «اليوم» في العناوين: يوم واحد باسمه، وأكثر من يوم بصيغة
+ *  الجمع (O-02 صار اختياراً متعدداً — خطة 1.2). */
+function dayWord(f: DeliveryFilters): string {
+  return f.day.length === 1 ? f.day[0]! : `${f.day.length} أيام`;
 }
 
 /** مستوى الخط للسائق مع فلتر طريق/يوم (عناوين الأقسام — O-01 البند 6). */
@@ -88,7 +95,8 @@ function routeLevel(d: BookingDriver, f: DeliveryFilters): 1 | 2 | 3 {
         )
       : false) || (!f.to && d.home.governorate === f.from);
   if (!routeMatches) return 3;
-  if (f.day) return d.routes.some((r) => r.days.includes(f.day)) ? 1 : 2;
+  if (f.day.length)
+    return f.day.some((day) => d.routes.some((r) => r.days.includes(day))) ? 1 : 2;
   if (f.from || f.to) return 1;
   return 3;
 }
@@ -155,16 +163,22 @@ function DriversDirectory() {
   const dispatch = useSimDispatch();
   const filters = state.delivery.filters;
   const selection = state.delivery.selection;
+  const suspended = state.toggles.deliverySuspended;
 
   const directory = directoryDrivers([...state.bookingDrivers]);
   const matched = directory.filter((d) => driverMatchesFilters(d, filters));
-  const hasRouteOrDay = Boolean(filters.from || filters.to || filters.day);
+  const hasRouteOrDay = Boolean(filters.from || filters.to || filters.day.length);
   const active = activeFilters(filters);
 
   const chips: Array<{ value: string; label: string }> = [
     { value: 'from', label: filters.from ? `من: ${filters.from}` : 'من: أي محافظة' },
     { value: 'to', label: filters.to ? `إلى: ${filters.to}` : 'إلى: أي محافظة' },
-    { value: 'day', label: filters.day ? `اليوم: ${filters.day}` : 'اليوم: أي يوم' },
+    {
+      value: 'day',
+      label: filters.day.length
+        ? `اليوم: ${filters.day.length === 1 ? filters.day[0] : `${filters.day.length} أيام`}`
+        : 'اليوم: أي يوم',
+    },
     { value: 'vehicle', label: filters.vehicle ? `السيارة: ${filters.vehicle}` : 'السيارة: أي نوع' },
     { value: 'favorites', label: 'المفضلون' },
   ];
@@ -183,24 +197,28 @@ function DriversDirectory() {
     // إزالة رقاقة محددة = إزالة فلترها.
     const removed = active.find((v) => !next.includes(v));
     if (removed === 'favorites') dispatch({ type: 'delivery/filters', patch: { favoritesOnly: false } });
-    else if (removed) dispatch({ type: 'delivery/filters', patch: { [removed]: '' } as Partial<DeliveryFilters> });
+    else if (removed)
+      dispatch({
+        type: 'delivery/filters',
+        patch: { [removed]: removed === 'day' ? [] : '' } as Partial<DeliveryFilters>,
+      });
   };
 
   // التجميع بعناوين الخطوط مع فلتر طريق أو يوم (البند 6).
   const groups: Array<{ title: string | null; drivers: BookingDriver[] }> = (() => {
     if (!hasRouteOrDay) return [{ title: null, drivers: matched }];
-    if (filters.day && !filters.from && !filters.to) {
+    if (filters.day.length && !filters.from && !filters.to) {
       return [
-        { title: `لهم خط ${filters.day}`, drivers: matched.filter((d) => routeLevel(d, filters) === 1) },
+        { title: `لهم خطاً في ${dayWord(filters)}`, drivers: matched.filter((d) => routeLevel(d, filters) === 1) },
         { title: 'سائقون آخرون', drivers: matched.filter((d) => routeLevel(d, filters) !== 1) },
       ].filter((g) => g.drivers.length);
     }
     return [
-      filters.day
-        ? { title: `لهم خط ${filters.day} على هذا الطريق`, drivers: matched.filter((d) => routeLevel(d, filters) === 1) }
+      filters.day.length
+        ? { title: `لهم خطاً في ${dayWord(filters)} على هذا الطريق`, drivers: matched.filter((d) => routeLevel(d, filters) === 1) }
         : { title: 'لهم خط على هذا الطريق', drivers: matched.filter((d) => routeLevel(d, filters) === 1) },
-      filters.day
-        ? { title: 'لهم خط على هذا الطريق في يوم آخر', drivers: matched.filter((d) => routeLevel(d, filters) === 2) }
+      filters.day.length
+        ? { title: `لهم خطاً على هذا الطريق في يوم من ${dayWord(filters)}`, drivers: matched.filter((d) => routeLevel(d, filters) === 2) }
         : null,
       { title: 'يوصّلون على هذا الطريق', drivers: matched.filter((d) => routeLevel(d, filters) === 3) },
     ]
@@ -213,6 +231,9 @@ function DriversDirectory() {
     <>
       {/* وضع الاختيار: لافتة سياق تسمي من أجله، وإلغاؤه بنقرة. */}
       {selection ? <SelectionBanner selection={selection} /> : null}
+      {suspended ? (
+        <InlineBanner tone="waiting" label="أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع." />
+      ) : null}
       <div className="sim-delivery-filters">
         <div className="sim-delivery-filters__row">
           {/* FilterChips الحقيقية — المحدد نصه القيمة وإزالته ✕. */}
@@ -307,7 +328,7 @@ function SelectionBanner({ selection }: { selection: NonNullable<DeliveryUiState
 
 /** الدليل في وضع الاختيار: الضغط على البطاقة يختار السائق (يفتح O-05
  *  معبّأ) ولا يفتح الملف. */
-function DriverCardOf({ d, dayFilter, selection }: { d: BookingDriver; dayFilter: string; selection: DeliveryUiState['selection'] }) {
+function DriverCardOf({ d, dayFilter, selection }: { d: BookingDriver; dayFilter: readonly string[]; selection: DeliveryUiState['selection'] }) {
   const state = useSim();
   const dispatch = useSimDispatch();
   return (
@@ -322,8 +343,13 @@ function DriverCardOf({ d, dayFilter, selection }: { d: BookingDriver; dayFilter
       }
       meta={`${d.vehicle.kind} · ${d.home.area} · ${'isNew' in d.rating ? 'سائق جديد' : `${d.rating.deliveries} توصيلة`}`}
       routeHint={
-        dayFilter && d.routes.some((r) => r.days.includes(dayFilter))
-          ? { day: dayFilter, time: d.routes.find((r) => r.days.includes(dayFilter))?.pickupTime ?? '' }
+        dayFilter.length
+          ? (() => {
+              const day = dayFilter.find((x) => d.routes.some((r) => r.days.includes(x)));
+              return day
+                ? { day, time: d.routes.find((r) => r.days.includes(day))?.pickupTime ?? '' }
+                : undefined;
+            })()
           : undefined
       }
       favorite={Boolean(d.favorite)}
@@ -340,8 +366,11 @@ function DriverCardOf({ d, dayFilter, selection }: { d: BookingDriver; dayFilter
           if (!order?.location) return;
           dispatch({ type: 'delivery/editOf', bookingId: null });
           dispatch({ type: 'delivery/selection', selection: null });
-          dispatch({ type: 'delivery/draft', draft: draftFromOrder(d.id, order, state.project) });
-          dispatch({ type: 'ui/openSheet', id: 'bookingForm' });
+          dispatch({
+              type: 'delivery/draft',
+              draft: draftFromOrder(d.id, order, state.delivery.projectLocations[state.project] ?? null),
+            });
+          dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' });
           return;
         }
         // «أرسل لسائق آخر» (ر-ص5): التواريخ نفسها وكل شيء، والقديم يُلغى
@@ -351,7 +380,7 @@ function DriverCardOf({ d, dayFilter, selection }: { d: BookingDriver; dayFilter
         dispatch({ type: 'delivery/editOf', bookingId: b.id });
         dispatch({ type: 'delivery/selection', selection: null });
         dispatch({ type: 'delivery/draft', draft: draftFromBooking(d.id, b) });
-        dispatch({ type: 'ui/openSheet', id: 'bookingForm' });
+        dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' });
       }}
     />
   );
@@ -391,7 +420,7 @@ function EmptyFilters() {
           variant="secondary"
           onPress={() => {
             // أضيق فلتر: اليوم ثم السيارة ثم المفضلون ثم «إلى» ثم «من».
-            if (f.day) dispatch({ type: 'delivery/filters', patch: { day: '' } });
+            if (f.day.length) dispatch({ type: 'delivery/filters', patch: { day: [] } });
             else if (f.vehicle) dispatch({ type: 'delivery/filters', patch: { vehicle: '' } });
             else if (f.favoritesOnly) dispatch({ type: 'delivery/filters', patch: { favoritesOnly: false } });
             else if (f.to) dispatch({ type: 'delivery/filters', patch: { to: '' } });
@@ -415,6 +444,7 @@ function EmptyFilters() {
 function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDecisionRows>; upcomingCount: number }) {
   const state = useSim();
   const dispatch = useSimDispatch();
+  const suspended = state.toggles.deliverySuspended;
   const mine = state.bookings.filter((b) => b.project === state.project);
   const [finishedOpen, setFinishedOpen] = useState(false);
   // قرار 34: «كل شيء سليم» و«استلمت» فوريتان، وبعدهما Toast «تراجع».
@@ -454,6 +484,12 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
 
   return (
     <>
+      {/* O-16 (3.3 §7.3): إيقاف حجز التوصيل للمشروع — شريط في أول
+          المحتوى، وزر الحجز معطل معه (نغمة problem تنتظر المكتبة —
+          DIAGNOSIS #54 — فwaiting أقربها اليوم). */}
+      {suspended ? (
+        <InlineBanner tone="waiting" label="أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع." />
+      ) : null}
       <HeroSurface
         data-section-kind="now"
         data-primary=""
@@ -473,10 +509,14 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
           size="sm"
           mode="canvas"
           leading={<PlusIcon size={20} />}
+          disabled={suspended}
           onPress={() => dispatch({ type: 'delivery/segment', segment: 'drivers' })}
         >
           احجز توصيلاً
         </Button>
+        {suspended ? (
+          <p className="sim-delivery-empty__line">الحجز موقوف الآن.</p>
+        ) : null}
         {hasCodBalance ? (
           <Button
             variant="secondary"

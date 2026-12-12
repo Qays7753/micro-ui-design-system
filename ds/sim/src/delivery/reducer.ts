@@ -107,7 +107,7 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
     case 'delivery/filters':
       return ui(state, { filters: { ...state.delivery.filters, ...action.patch } });
     case 'delivery/filtersClear':
-      return ui(state, { filters: { from: '', to: '', day: '', vehicle: '', favoritesOnly: false } });
+      return ui(state, { filters: { from: '', to: '', day: [], vehicle: '', favoritesOnly: false } });
     case 'delivery/filterSheet':
       return ui(state, { filterSheet: action.which });
     case 'delivery/openDriver':
@@ -128,6 +128,10 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
       return ui(state, { guestSegment: action.segment });
     case 'delivery/guestShare':
       return ui(state, { guestFromShare: action.fromShare });
+    case 'delivery/projectLocation':
+      return ui(state, {
+        projectLocations: { ...state.delivery.projectLocations, [action.project]: action.location },
+      });
 
     // ── المفضلة واستقبال السائق ──
     case 'driver/favorite':

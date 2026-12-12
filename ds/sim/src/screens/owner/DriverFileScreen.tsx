@@ -39,13 +39,13 @@ import { DRIVER_REVIEWS, driverNumber } from '../../data/bookings';
 import { moneyText } from '../parts';
 import type { BookingDriver } from '../../data/bookings';
 import { driverPhoto } from '../../delivery/parts';
-import { initialDraftFor, PROJECT_LOCATION } from '../../delivery/drafts';
+import { initialDraftFor } from '../../delivery/drafts';
 import { SCREEN_NAMES } from '../../texts';
 import { SimActionBar } from '../../shell/SimActionBar';
 
 // المسودة وموقع المشروع انتقلا إلى delivery/drafts.ts (تشاركهما O-14
 // و«أرسل لسائق آخر» و«احجز الطلب نفسه») — يُعاد تصديرهما لاستدعائهما القائم.
-export { initialDraftFor, PROJECT_LOCATION } from '../../delivery/drafts';
+export { initialDraftFor } from '../../delivery/drafts';
 
 /** موقع المشروع ومسودته يعيشان في delivery/drafts.ts الآن (فوق). */
 
@@ -119,6 +119,8 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
   const state = useSim();
   const dispatch = useSimDispatch();
   const paused = driver.status === 'paused';
+  // محافظة المشروع لترتيب الأسعار — من موقعه المحفوظ (O-06).
+  const projectGov = state.delivery.projectLocations[state.project]?.governorate ?? '';
   const rating = 'isNew' in driver.rating ? null : driver.rating;
   // التقييمات المكتوبة (P12) — تقييم المعدّل نفسه في رأس الكيان.
   const reviews = DRIVER_REVIEWS[driver.id] ?? [];
@@ -201,9 +203,9 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
             items={[
               ...driver.routes
                 .filter((r) => r.price != null)
-                .sort((a, b) =>
-                  Number(b.fromGovernorate === PROJECT_LOCATION[state.project].governorate) -
-                  Number(a.fromGovernorate === PROJECT_LOCATION[state.project].governorate),
+                .sort(
+                  (a, b) =>
+                    Number(b.fromGovernorate === projectGov) - Number(a.fromGovernorate === projectGov),
                 )
                 .map((r) => ({
                   label: `${r.fromGovernorate} ← ${r.toGovernorates}`,
@@ -236,15 +238,24 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
         )}
       </Section>
 
-      {/* الحالة: أوقف الطلبات [قرار 14]. */}
+      {/* الحالة: أوقف الطلبات [قرار 14] — وO-16: إيقاف حجز التوصيل
+          للمشروع كله (شريط problem مثبت). */}
       {paused ? (
         <InlineBanner tone="info" label={`لا يستقبل ${driver.name} طلبات الآن.`} />
+      ) : null}
+      {state.toggles.deliverySuspended ? (
+        <InlineBanner tone="waiting" label="أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع." />
       ) : null}
 
       {/* البند 11: زر الحجز باسم السائق (الخطة 1.2: «احجز {الاسم}») —
           الزائر يفتح بوابة الدخول (V-03: «احجز توصيلاً»). SimActionBar
-          يقيس ارتفاع الشريط فيحجز نهاية الجسم مساحته (P6.2). */}
-      {guest ? (
+          يقيس ارتفاع الشريط فيحجز نهاية الجسم مساحته (P6.2). O-16:
+          الحجز موقوف للمشروع — الزر معطل ونصه يتغير. */}
+      {state.toggles.deliverySuspended && !guest ? (
+        <SimActionBar>
+          <ActionBar label="الحجز موقوف" disabled onPress={() => {}} />
+        </SimActionBar>
+      ) : guest ? (
         <SimActionBar>
           <ActionBar
             label="احجز توصيلاً"
@@ -262,8 +273,11 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
             onPress={() => {
               // مسودة جديدة: لا يلغي أي حجز قائم (editOf نظيف).
               dispatch({ type: 'delivery/editOf', bookingId: null });
-              dispatch({ type: 'delivery/draft', draft: initialDraftFor(driver.id, state.project) });
-              dispatch({ type: 'ui/openSheet', id: 'bookingForm' });
+              dispatch({
+                type: 'delivery/draft',
+                draft: initialDraftFor(driver.id, state.project, state.delivery.projectLocations[state.project] ?? null),
+              });
+              dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' });
             }}
           />
         </SimActionBar>

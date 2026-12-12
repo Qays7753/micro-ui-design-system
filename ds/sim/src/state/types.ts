@@ -39,6 +39,7 @@ export type Screen =
   | 'driverBooking' // تفاصيل الحجز للسائق (D-06/D-09)
   | 'driverFile' // ملف السائق (O-04 — المالك)
   | 'bookingDetail' // تفاصيل الحجز (O-10 — المالك)
+  | 'bookingForm' // نموذج الحجز بخطواته (O-05 — المالك، عمق: L1.1/خطة 1.2)
   | 'balances' // مبالغ لدى السائقين (O-15 — المالك)
   | 'deliveryAdmin' // التوصيل: المهام والبحث (A-01 — الإدارة)
   | 'market' // السوق
@@ -143,6 +144,9 @@ export interface SimToggles {
   saveError: boolean;
   /** وضع السائق — density="large" everywhere, all roles. */
   driverMode: boolean;
+  /** O-16 (3.3 §7.3): حجز التوصيل موقوف للمشروع — حالة تصل من الإدارة
+   *  في الإنتاج؛ هنا مفتاح محاكاة لعرضها على O-01/O-04/O-09. */
+  deliverySuspended: boolean;
   /** خط 200% — root font scale 200% (bound to the identity panel's font scale). */
   font200: boolean;
   /**

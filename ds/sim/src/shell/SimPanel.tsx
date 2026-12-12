@@ -70,6 +70,13 @@ export function SimPanel({
               selected={toggles.driverMode}
               onChange={(v) => dispatch({ type: 'toggles/set', patch: { driverMode: v } })}
             />
+            {/* O-16 (3.3 §7.3): حالة إدارية تصل إشعاراً — مفتاح المحاكاة
+                وحده يعرضها هنا (لا بيانات توقف مشروعاً في المحاكاة). */}
+            <Toggle
+              label="إيقاف حجز التوصيل (O-16)"
+              selected={toggles.deliverySuspended}
+              onChange={(v) => dispatch({ type: 'toggles/set', patch: { deliverySuspended: v } })}
+            />
             <Toggle
               label="خط 200%"
               selected={identity.fontScale === 200}
