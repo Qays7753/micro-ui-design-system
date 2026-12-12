@@ -68,21 +68,51 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     expect(screen.getByText('احجز عمر الزعبي')).toBeTruthy();
   });
 
-  test('ر-ص1: نموذج الحجز من ملف السائق — الأقسام ثم راجع الطلب ثم الإرسال يفتح O-10', async () => {
+  test('ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب', async () => {
     await ownerDelivery();
     await press(screen.getByText('عمر الزعبي'));
     await press(screen.getByText('احجز عمر الزعبي'));
-    // O-05: سطر السائق والأقسام.
+    // الخطوة 1: رأس الخطوة وشريط تقدمه، وPageHeader اسم الخطوة وحده،
+    // وسطر السائق، والنوع والمسار.
+    expect(screen.getByText('الخطوة 1 من 3')).toBeTruthy();
+    expect(screen.getByText('نوع الطلب والمسار')).toBeTruthy();
+    expect(screen.getByRole('progressbar')).toBeTruthy();
     expect(screen.getAllByText('عمر الزعبي').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('نوع الطلب')).toBeTruthy();
-    expect(screen.getAllByText('المسار').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('المسار')).toBeTruthy();
+    // «التالي» والمسار فارغ: الأخطاء تحت حقولها والخطوة لا تتقدم
+    // (الزر لا يُعطَّل قبل الضغط — U7).
+    await press(screen.getByRole('button', { name: 'التالي' }));
+    expect(screen.getByText('اختر المحافظة.')).toBeTruthy();
+    expect(screen.getByText('الخطوة 1 من 3')).toBeTruthy();
+    // املأ المسار ثم تقدّم.
+    const type = (label: RegExp, value: string) => {
+      const field = screen.getByLabelText(label) as HTMLInputElement;
+      fireEvent.change(field, { target: { value } });
+    };
+    type(/المحافظة \(التسليم\)/, 'الزرقاء');
+    type(/المنطقة/, 'حي معصوم');
+    type(/وصف العنوان/, 'بناية 12، الطابق الثاني');
+    type(/اسم المستلم/, 'سلمى الحوراني');
+    type(/هاتف المستلم/, '0793444555');
+    await press(screen.getByRole('button', { name: 'التالي' }));
+    // الخطوة 2: المواعيد — رقائق التاريخ بقرار 36 (اليوم/غداً ورقماً).
+    expect(screen.getByText('الخطوة 2 من 3')).toBeTruthy();
     expect(screen.getByText('المواعيد')).toBeTruthy();
+    // رقيقتا التاريخ (الجاهزية والتوصيل) كلتاهما بقرار 36.
+    expect(screen.getAllByText('غداً').length).toBe(2);
+    expect(screen.getAllByText('29/11').length).toBe(2);
+    // وقت الوصول بلا افتراضي: «التالي» يكشف خطأه ثم تختار فترة.
+    await press(screen.getByRole('button', { name: 'التالي' }));
+    expect(screen.getByText('اختر وقت الوصول.')).toBeTruthy();
+    await press(screen.getByText('أي وقت في اليوم'));
+    await press(screen.getByRole('button', { name: 'التالي' }));
+    // الخطوة 3: الحمولة والمبلغ والملاحظات — وزر الإرسال يفتح O-07.
+    expect(screen.getByText('الخطوة 3 من 3')).toBeTruthy();
     expect(screen.getByText('الحمولة')).toBeTruthy();
     expect(screen.getByText('المبلغ عند التسليم')).toBeTruthy();
+    await press(screen.getByRole('button', { name: 'أرسل الطلب' }));
     expect(screen.getByText('راجع الطلب')).toBeTruthy();
-    // «راجع الطلب» قبل الإكمال: الأخطاء تحت حقولها (الزر لا يُعطَّل).
-    await press(screen.getByText('راجع الطلب'));
-    expect(screen.getAllByText('اختر وقت الوصول.').length).toBeGreaterThanOrEqual(0);
   });
 
   test('ر-ص2 (قرار 34): «وافق» في حجوزاتي يفتح ورقة تأكيد تسمي المبلغ، وبها يقبل سعر 3.5 د — الحجز يصير مؤكدًا (ص2→ص4)', async () => {

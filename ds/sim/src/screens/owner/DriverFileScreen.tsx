@@ -263,7 +263,7 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
               // مسودة جديدة: لا يلغي أي حجز قائم (editOf نظيف).
               dispatch({ type: 'delivery/editOf', bookingId: null });
               dispatch({ type: 'delivery/draft', draft: initialDraftFor(driver.id, state.project) });
-              dispatch({ type: 'ui/openSheet', id: 'bookingForm' });
+              dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' });
             }}
           />
         </SimActionBar>
