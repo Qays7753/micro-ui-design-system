@@ -224,7 +224,19 @@ export function SidePanel({
     // The static presentation never dismisses (the stage contract).
     if (presentationRef.current) return;
     fireDismissRef.current = true;
-    setPresence((p) => (p === 'closing' ? p : 'closing'));
+    // #49 (the ds-states zombie): a plain `p === 'closing' ? p : 'closing'
+    // updater was NOT a no-op when the settle had already left `closing`
+    // within the SAME React batch — a scrim tap racing the exit's
+    // transitionend read the freshly-updated 'hidden' and resurrected
+    // 'closing', so the batch's net change was closing→closing: no new
+    // exit effect, no timers, no cleanup — a panel stuck on screen in
+    // --closing forever (measured: SETTLE ran, presence never left
+    // 'closing', every later close path a live no-op). The guard now
+    // answers "start the exit ONLY from 'shown'" — anything else
+    // (mid-exit 'closing' or already-gone 'hidden') passes through
+    // untouched, and the documented "second request while closing is a
+    // no-op" finally holds inside a batch too.
+    setPresence((p) => (p === 'shown' ? 'closing' : p));
   }, []);
 
   const requestDismissRef = useRef(() => {});

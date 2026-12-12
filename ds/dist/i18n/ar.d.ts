@@ -884,6 +884,14 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "{name}، فيه طلبات متأخرة";
     };
+    readonly 'month.collapseToWeek': {
+        readonly kind: "button";
+        readonly text: "اطوِ إلى أسبوع";
+    };
+    readonly 'month.expandToMonth': {
+        readonly kind: "button";
+        readonly text: "اعرض الشهر كاملاً";
+    };
     readonly 'datePicker.srName': {
         readonly kind: "screen-reader";
         readonly text: "{label}، {date}";
@@ -2915,6 +2923,18 @@ export declare const arBase: {
     readonly 'monthGrid.squareOrdersAway': {
         readonly kind: "badge";
         readonly text: "خارج الشهر";
+    };
+    readonly 'monthGrid.plainOrders': {
+        readonly kind: "badge";
+        readonly text: "الطلبات بالخلايا السادة";
+    };
+    readonly 'monthGrid.plainView': {
+        readonly kind: "badge";
+        readonly text: "عرض سادة فقط";
+    };
+    readonly 'monthGrid.collapsible': {
+        readonly kind: "badge";
+        readonly text: "قابل للطيّ";
     };
     readonly 'state.monthTitle': {
         readonly kind: "badge";
@@ -6994,6 +7014,14 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "{name}، فيه طلبات متأخرة";
     };
+    'month.collapseToWeek': {
+        readonly kind: "button";
+        readonly text: "اطوِ إلى أسبوع";
+    };
+    'month.expandToMonth': {
+        readonly kind: "button";
+        readonly text: "اعرض الشهر كاملاً";
+    };
     'datePicker.srName': {
         readonly kind: "screen-reader";
         readonly text: "{label}، {date}";
@@ -8933,6 +8961,18 @@ export declare const ar: {
     'monthGrid.squareOrdersAway': {
         readonly kind: "badge";
         readonly text: "خارج الشهر";
+    };
+    'monthGrid.plainOrders': {
+        readonly kind: "badge";
+        readonly text: "الطلبات بالخلايا السادة";
+    };
+    'monthGrid.plainView': {
+        readonly kind: "badge";
+        readonly text: "عرض سادة فقط";
+    };
+    'monthGrid.collapsible': {
+        readonly kind: "badge";
+        readonly text: "قابل للطيّ";
     };
     'state.monthTitle': {
         readonly kind: "badge";

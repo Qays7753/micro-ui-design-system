@@ -385,4 +385,91 @@ describe('SidePanel exit orphan guard (ds-states, the repair round)', () => {
     // and the precise arm replaces it inside the frame callback
     expect(src).toContain('// the precise fallback replaces the coarse orphan guard');
   });
+
+  it('the zombie race (#49): a scrim tap joining the settle\'s unflushed batch can never resurrect the exit', async () => {
+    // The measured WebKit defect (ds-states, the full-scan capture with the
+    // component instrumented): the exit's transitionend fired, SETTLE ran,
+    // finishClose queued presence='hidden' + onDismiss — and a LATER scrim
+    // tap (the gate's next isolation round) joined the SAME unflushed React
+    // batch. The old updater (`p === 'closing' ? p : 'closing'`) read the
+    // freshly-updated 'hidden' and returned 'closing', so the batch's net
+    // change was closing→closing: no new exit effect (no timers, no
+    // cleanup) and presence never left 'closing' — a panel stuck on screen
+    // in --closing forever while every close path no-op'd («ورقة لا
+    // تُغلق», and the invisible scrim swallowed the next presses' :active).
+    // The guard now starts the exit ONLY from 'shown'; here the racing tap
+    // lands inside the settle's unflushed batch and the panel must still
+    // leave the screen.
+    const onDismiss = vi.fn();
+    const { container } = host(
+      <SidePanel open labelledBy={TITLE_ID} onDismiss={onDismiss}>
+        <TitleLine />
+      </SidePanel>,
+    );
+    await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
+    const scrim = container.querySelector('.mds-side-panel-scrim') as HTMLElement;
+
+    // ONE act: the exit settles through the transitionend the precise arm
+    // listens for (jsdom computes no transition durations, so the tokens
+    // and the duration are pinned here) — then the racing tap joins the
+    // same unflushed batch BEFORE act's single flush sees any of it.
+    const realGetCS = window.getComputedStyle.bind(window);
+    vi.stubGlobal('getComputedStyle', (el: Element, ...rest: unknown[]) => {
+      if (el === document.documentElement) {
+        // the exit token the coarse ceiling reads — a real 200ms so the
+        // coarse fallback (920ms) never races the manual settle below
+        return {
+          getPropertyValue: (name: string) =>
+            name === '--mds-motion-exit-ms'
+              ? '200ms'
+              : (realGetCS(el, ...(rest as [])).getPropertyValue?.(name) ?? ''),
+        } as CSSStyleDeclaration;
+      }
+      const style = realGetCS(el, ...(rest as []));
+      if (el instanceof Element && el.classList?.contains?.('mds-side-panel-panel')) {
+        // a real duration so the frame arm attaches the transitionend
+        // listener instead of settling at once — a PLAIN delegating object
+        // (jsdom's CSSStyleProperties setters validate their own instances,
+        // so the real style object is never mutated or proto-cloned here)
+        return {
+          transitionDuration: '0.2s',
+          direction: style.direction,
+          getPropertyValue: (name: string) => style.getPropertyValue(name),
+        } as unknown as CSSStyleDeclaration;
+      }
+      return style;
+    });
+
+    // round 2's tap: the exit starts (shown → closing)
+    act(() => {
+      fireEvent.pointerDown(scrim, { pointerId: 21 });
+      fireEvent.pointerUp(scrim, { pointerId: 21 });
+    });
+    await waitFor(() => expect(container.querySelector('.mds-side-panel--closing')).not.toBeNull());
+    // let the frame arm attach the transitionend listener (its fallback
+    // waits 290ms — the manual settle below is the only trigger in time)
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 30));
+    });
+
+    const panelEl = container.querySelector('.mds-side-panel-panel') as HTMLElement;
+    act(() => {
+      // the settle: transitionend → finishClose queues presence='hidden'
+      // (+ onDismiss) — NOTHING flushes yet inside this synchronous block
+      fireEvent.transitionEnd(panelEl, { propertyName: 'transform' });
+      // the racing scrim tap joins the same unflushed batch (the gate's
+      // next isolation round): its updater reads the queued 'hidden' and
+      // must leave it alone
+      const scrim2 = container.querySelector('.mds-side-panel-scrim') as HTMLElement;
+      fireEvent.pointerDown(scrim2, { pointerId: 22 });
+      fireEvent.pointerUp(scrim2, { pointerId: 22 });
+    });
+    vi.unstubAllGlobals();
+
+    // The race's verdict: presence ends 'hidden' (the panel leaves the
+    // DOM and onDismiss fired exactly once) — the old code kept the
+    // closing corpse on screen with onDismiss already consumed.
+    await waitFor(() => expect(container.querySelector('.mds-side-panel')).toBeNull());
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
 });
