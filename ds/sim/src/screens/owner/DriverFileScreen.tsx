@@ -1,37 +1,41 @@
 /**
- * DriverFileScreen — O-04 ملف السائق (المجموعة 4، مواصفة 3.3 الجزء 8):
- * يقرر صاحب المشروع إن كان يثق بهذا السائق — الصورة كبيرة (الوجه هو
- * الثقة)، والاسم والرقم الثابت، وكتلة السمعة (2.2.9)، وContactBar بالرقم
- * بلا رسالة جاهزة (لا حجز بعد)، وخطوطه الثابتة بيومها ومسارها ووقت جلبها،
- * والمحافظات التي يوصّل إليها، وأسعاره للاتجاهين — ثم ActionBar «احجز
- * توصيلاً» يفتح نموذج الحجز (O-05) معبّأ السائق.
+ * DriverFileScreen — O-04 ملف السائق (التوصيل 3.3 الجزء 8، وخطة
+ * التطبيق 1.2): يقرر صاحب المشروع إن كان يثق بهذا السائق.
  *
- * الحالات: «أوقف الطلبات» شريط معلومة وزر معطّل «لا يستقبل طلبات»،
- * والموقوف وغير المقبول حالة «غير متاح» (V-02). القلب مفضّلة حقيقية عبر
- * المخفّض (في PageHeader trailing — ContextBar المكتبة بلا خانة نهاية
- * حرة، ولا يُبنى مكوّن داخل المحاكاة).
+ * - **رأس الكيان (C5، وخطة 1.2):** `EntityMark` 64 بصورته، والاسم
+ *   والرقم الثابت، والتقييم بجانبهما — **لا `PageHeader` يكرر الاسم
+ *   (ل7، والقرار 28): الاسم هنا وحده.**
+ * - **كتلة السمعة (2.2.9):** المقاييس الصغيرة داخل `Surface` واحد
+ *   (ب3 — لا صفوف عائمة على الأرضية).
+ * - **P13:** الخطوط والأسعار جداول قيم — و**P12 التقييمات** آخر
+ *   الشاشة: صف نجومه وجملته وصاحبه وتاريخه.
+ * - `ContactBar` بالرقم بلا رسالة جاهزة (لا حجز بعد)، و«أوقف
+ *   الطلبات» شريط معلومة، والموقوف وغير المقبول «غير متاح» (V-02).
+ *   القلب مفضّلة حقيقية عبر المخفّض (في نهاية الشريط).
+ * - `more`† في الشريط لأفعال الملف الثانوية (القرار 35) **ينتظر
+ *   المكتبة الجديدة** (K1/A4 — ds-v0.8.0) — غير مبنيّ هنا.
  */
 import {
   ActionBar,
   Button,
   ContextBar,
   ContactBar,
+  EntityMark,
   IconButton,
   InlineBanner,
   KeyValueList,
   Money,
-  PageHeader,
+  ObjectRow,
+  RatingStars,
   Section,
-  StatusBadge,
   Surface,
   Well,
   MetricSmall,
   BackIcon,
   FavoriteIcon,
-  RatingIcon,
 } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
-import { driverNumber } from '../../data/bookings';
+import { DRIVER_REVIEWS, driverNumber } from '../../data/bookings';
 import { moneyText } from '../parts';
 import type { BookingDriver } from '../../data/bookings';
 import { driverPhoto } from '../../delivery/parts';
@@ -92,7 +96,7 @@ export function DriverFileScreen() {
         }
       />
       <div className="sim-screen__body">
-        <PageHeader label={driver.name} />
+        {/* ل7/القرار 28: لا `PageHeader` — رأس الكيان يحمل الاسم وحده. */}
         {unavailable ? (
           // «غير متاح» (قرار 14): الصورة والاسم فقط، بلا سبب.
           <div className="sim-delivery-empty">
@@ -116,49 +120,45 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
   const dispatch = useSimDispatch();
   const paused = driver.status === 'paused';
   const rating = 'isNew' in driver.rating ? null : driver.rating;
-
-  // «يوصّل إلى»: اتحاد محافظات خطوطه ومحافظته (من نموذج البيانات — لا
-  // قائمة مستقلة في الملف).
-  const deliversTo = [...new Set([driver.home.governorate, ...driver.routes.flatMap((r) => [r.fromGovernorate, ...r.toGovernorates.split('،')])])];
+  // التقييمات المكتوبة (P12) — تقييم المعدّل نفسه في رأس الكيان.
+  const reviews = DRIVER_REVIEWS[driver.id] ?? [];
 
   return (
     <>
-      {/* البند 2: الصورة 1:1 بعرض المحتوى وأقصاه size.profile-photo-max. */}
-      <img className="sim-driverfile-photo" src={driverPhoto(driver)} alt="" />
-      {/* البند 3: الاسم والرقم الثابت. */}
-      <p className="sim-driverfile-name">
-        {driver.name} <span className="sim-driverfile-number">{`السائق ${driverNumber(driver.id)}`}</span>
-      </p>
-      {/* البند 4: نوع السيارة والمنزل — رقم اللوحة لا يظهر. */}
-      <p className="sim-driverfile-meta">
-        {driver.vehicle.kind} · من {driver.home.area}، {driver.home.governorate}
-      </p>
-
-      {/* البند 5: كتلة السمعة (2.2.9). */}
-      <div className="sim-driverfile-reputation">
-        {rating ? (
-          <>
-            <p className="sim-driverfile-rating">
-              <RatingIcon size={24} weight="fill" /> <span className="sim-driverfile-ratingvalue">{rating.value.toFixed(1)}</span>
+      {/* رأس الكيان (C5، وخطة 1.2): العلامة 64 بصورته، والاسم والرقم
+          الثابت، والتقييم بجانبهما — لا صورة كاملة العرض بعد اليوم ولا
+          PageHeader يكرر الاسم. */}
+      <div className="sim-entity-header">
+        <EntityMark size="lg" src={driverPhoto(driver)} value={driver.name} />
+        <div className="sim-entity-header__col">
+          <p className="sim-entity-header__name">
+            {driver.name} <span className="sim-driverfile-number">{`السائق ${driverNumber(driver.id)}`}</span>
+          </p>
+          {rating ? (
+            <p className="sim-entity-header__rating">
+              <RatingStars mode="display" value={rating.value} />
+              <span className="sim-entity-header__ratingnum">{rating.value.toFixed(1)}</span>
+              <span className="sim-entity-header__ratingcount">{rating.count} تقييماً</span>
             </p>
-            <p className="sim-driverfile-ratingcount">{rating.count} تقييماً</p>
-            <div className="sim-driverfile-metrics">
-              <MetricSmall size="sm" label="التوصيلات" value={String(rating.deliveries)} />
-              <MetricSmall size="sm" label="أكمل" value={`${rating.deliveries}`} />
-              <MetricSmall size="sm" label="سائق منذ" value="11/2026" />
-            </div>
-          </>
-        ) : (
-          <>
-            <StatusBadge tone="info" label="سائق جديد" />
-            <p className="sim-driverfile-ratingcount">لا تقييمات كافية بعد.</p>
-            <div className="sim-driverfile-metrics">
-              <MetricSmall size="sm" label="التوصيلات" value="0" />
-              <MetricSmall size="sm" label="أكمل" value="—" />
-              <MetricSmall size="sm" label="سائق منذ" value="11/2026" />
-            </div>
-          </>
-        )}
+          ) : (
+            <p className="sim-entity-header__ratingcount">سائق جديد — لا تقييمات كافية بعد.</p>
+          )}
+          {/* نوع السيارة والمنزل — رقم اللوحة لا يظهر. */}
+          <p className="sim-driverfile-meta">
+            {driver.vehicle.kind} · من {driver.home.area}، {driver.home.governorate}
+          </p>
+        </div>
+      </div>
+
+      {/* كتلة السمعة (2.2.9) داخل سطح واحد (ب3 — الخطة 1.2). */}
+      <div className="sim-driverfile-reputation">
+        <Surface>
+          <div className="sim-driverfile-metrics">
+            <MetricSmall size="sm" label="التوصيلات" value={String(rating ? rating.deliveries : 0)} />
+            <MetricSmall size="sm" label="أكمل" value={rating ? String(rating.deliveries) : '—'} />
+            <MetricSmall size="sm" label="سائق منذ" value="11/2026" />
+          </div>
+        </Surface>
       </div>
 
       {/* البند 6: التواصل (2.2.11) — بلا رسالة جاهزة (لا حجز بعد).
@@ -175,7 +175,7 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
         <ContactBar value={driver.phone} label={driver.name} showNumber />
       )}
 
-      {/* البند 7: خطوطه الثابتة. */}
+      {/* البند 7: خطوطه الثابتة (P13 — جدول قيم لكل خط). */}
       <Section label="خطوطه الثابتة">
         {driver.routes.length ? (
           driver.routes.map((r, i) => (
@@ -194,16 +194,7 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
         )}
       </Section>
 
-      {/* البند 8: يوصّل إلى — شارات محايدة غير قابلة للضغط. */}
-      <Section label="يوصّل إلى">
-        <div className="sim-driverfile-badges">
-          {deliversTo.map((g) => (
-            <StatusBadge key={g} tone="neutral" label={g} />
-          ))}
-        </div>
-      </Section>
-
-      {/* البند 9: أسعاره — مسار ثم سعر الاتجاهين، وأسعار محافظة المشروع أولًا. */}
+      {/* البند 9: أسعاره — مسار ثم سعر الاتجاهين، وأسعار محافظة المشروع أولًا (P13). */}
       <Section label="أسعاره">
         <Well>
           <KeyValueList
@@ -224,15 +215,34 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
         </Well>
       </Section>
 
-      {/* البند 10: يوم كامل — لا يعلنه أحد في نموذج البيانات (D-02.7
-          ليس في المحاكاة) فلا يُبتدع قسم بلا بيانات. */}
+      {/* الخطة 1.2: التقييمات (P12) — صف نجومه وجملته وصاحبه وتاريخه.
+          معدّله نفسه في رأس الكيان أعلاه (ج1: لا مرتين). */}
+      <Section label="التقييمات">
+        {reviews.length ? (
+          <Surface>
+            <div className="sim-rows">
+              {reviews.map((rev) => (
+                <ObjectRow
+                  key={`${rev.reviewer}-${rev.date}`}
+                  label={rev.text}
+                  caption={`${rev.reviewer} · ${rev.date}`}
+                  trailing={<RatingStars mode="display" value={rev.stars} />}
+                />
+              ))}
+            </div>
+          </Surface>
+        ) : (
+          <p className="sim-delivery-empty__line">لا تقييمات مكتوبة بعد.</p>
+        )}
+      </Section>
 
       {/* الحالة: أوقف الطلبات [قرار 14]. */}
       {paused ? (
         <InlineBanner tone="info" label={`لا يستقبل ${driver.name} طلبات الآن.`} />
       ) : null}
 
-      {/* البند 11: زر الحجز — الزائر يفتح بوابة الدخول (V-03). SimActionBar
+      {/* البند 11: زر الحجز باسم السائق (الخطة 1.2: «احجز {الاسم}») —
+          الزائر يفتح بوابة الدخول (V-03: «احجز توصيلاً»). SimActionBar
           يقيس ارتفاع الشريط فيحجز نهاية الجسم مساحته (P6.2). */}
       {guest ? (
         <SimActionBar>
@@ -248,7 +258,7 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
       ) : (
         <SimActionBar>
           <ActionBar
-            label="احجز توصيلاً"
+            label={`احجز ${driver.name}`}
             onPress={() => {
               // مسودة جديدة: لا يلغي أي حجز قائم (editOf نظيف).
               dispatch({ type: 'delivery/editOf', bookingId: null });

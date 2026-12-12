@@ -55,19 +55,23 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     expect(screen.queryByText('مهند العامري')).toBeNull();
     // بطاقة «قدّم كسائق» آخر القائمة تفتح ورقتها الصادقة.
     expect(screen.getByText('هل تعمل سائقاً؟')).toBeTruthy();
-    // O-04 من البطاقة.
+    // O-04 من البطاقة — خطة 1.2: رأس كيان (علامة 64 والاسم والتقييم)
+    // بلا PageHeader يكرره، ومقاييس داخل سطح، والخطوط والأسعار والتقييمات.
     await press(screen.getByText('عمر الزعبي'));
     expect(screen.getAllByText('السائق 1042').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('خطوطه الثابتة')).toBeTruthy();
-    expect(screen.getByText('يوصّل إلى')).toBeTruthy();
     expect(screen.getByText('أسعاره')).toBeTruthy();
-    expect(screen.getByText('احجز توصيلاً')).toBeTruthy();
+    expect(screen.getByText('التقييمات')).toBeTruthy();
+    // ل7: الاسم مرة واحدة — لا PageHeader يكرره.
+    expect(screen.getAllByText('عمر الزعبي').length).toBe(1);
+    // زر الحجز باسم السائق (خطة 1.2: «احجز {الاسم}»).
+    expect(screen.getByText('احجز عمر الزعبي')).toBeTruthy();
   });
 
   test('ر-ص1: نموذج الحجز من ملف السائق — الأقسام ثم راجع الطلب ثم الإرسال يفتح O-10', async () => {
     await ownerDelivery();
     await press(screen.getByText('عمر الزعبي'));
-    await press(screen.getByText('احجز توصيلاً'));
+    await press(screen.getByText('احجز عمر الزعبي'));
     // O-05: سطر السائق والأقسام.
     expect(screen.getAllByText('عمر الزعبي').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('نوع الطلب')).toBeTruthy();
