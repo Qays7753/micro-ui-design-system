@@ -30,8 +30,9 @@ export type ListingMarketState =
   | 'pausedByAdmin';   /* موقوف من الإدارة — problem، Prohibit */
 
 export interface ListingStatusBadgeProps extends HTMLAttributes<HTMLDivElement> {
-  /** The moderation state. */
-  tone: ListingStatus;
+  /** The moderation state — required when `state` is not passed (one of
+   *  the two shape keys is mandatory; the component guards). */
+  tone?: ListingStatus;
   /** Market §2.1.10 (A9): one of the nine listing states — renders the
    *  state's tone + icon (the label comes from the app through `label`).
    *  Mutually exclusive with the three-tone `tone` by convention: pass

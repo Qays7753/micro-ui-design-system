@@ -97,8 +97,9 @@
 .mds-gallery-nav {
   position: absolute;
   /* m23: never under an overlay — the strip's item links (anchors) paint
-     over absolutely-positioned siblings, so the zones ride z-index 1. */
-  z-index: 1;
+     over absolutely-positioned siblings, so the zones ride the
+     content layer token (F12.4: no value outside layer.*). */
+  z-index: var(--mds-layer-content);
   inline-size: var(--mds-size-touch-min);
   block-size: var(--mds-size-touch-min);
   overflow: hidden;
@@ -260,4 +261,59 @@
   .mds-gallery-viewer-skeleton {
     animation: none;
   }
+}
+
+/* A9 (market §2.1.3): the bleed strip — full screen width, no radius,
+   the 4:3 ratio stays, and the dots sit under the photo INSIDE the
+   screen margins. */
+.mds-gallery--bleed {
+  padding-inline: 0;
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+}
+
+.mds-gallery--bleed .mds-gallery-photo,
+.mds-gallery--bleed .mds-gallery-item {
+  border-radius: 0;
+}
+
+.mds-gallery--bleed .mds-gallery-dots {
+  padding-inline: var(--mds-layout-screen-margin-phone);
+}
+
+/* A9 (§2.1.3): the overlay buttons — each rides its own circle slot
+   (the host's node), placed from the top safe area + space-8 and the
+   screen margin from the sides. They live INSIDE the scrolling
+   surface's parent and move WITH the photo (never fixed — ح42 handles
+   the bar that appears after). The circle shape itself rides the
+   overlay slot so the host passes a bare icon node. */
+.mds-gallery-overlays {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--mds-space-8);
+  padding-block-start: calc(env(safe-area-inset-top) + var(--mds-space-8));
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  margin-block-end: calc(-1 * (env(safe-area-inset-top) + var(--mds-space-8) + var(--mds-size-bar-button)));
+  pointer-events: none;
+  position: relative;
+  z-index: var(--mds-layer-content);
+}
+
+.mds-gallery-overlay {
+  display: inline-flex;
+  gap: var(--mds-space-8);
+  pointer-events: auto;
+}
+
+.mds-gallery-overlay > * {
+  /* الحلقة: قطر size.bar-button بخلفية toast-bg — المضيف يمرر الأيقونة
+     وحدها والفتحة ترسم الحلقة (لمسها 48 متمركز عليها). */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-bar-button);
+  block-size: var(--mds-size-bar-button);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-toast-bg);
+  color: var(--mds-color-on-dark);
 }

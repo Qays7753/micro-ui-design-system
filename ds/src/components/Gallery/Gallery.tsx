@@ -46,6 +46,8 @@ export function Gallery({
   value,
   onChange,
   mode = 'inline',
+  bleed = false,
+  overlays,
   onDismiss,
   className,
   id,
@@ -140,12 +142,25 @@ export function Gallery({
       style={style}
       role="region"
       aria-roledescription={t('sr.galleryRegion')}
-      className={['mds-gallery', single ? 'mds-gallery--single' : '', className]
+      className={[
+        'mds-gallery',
+        single ? 'mds-gallery--single' : '',
+        bleed ? 'mds-gallery--bleed' : '',
+        className,
+      ]
         .filter(Boolean)
         .join(' ')}
       data-ds-check="gallery"
       {...rest}
     >
+      {overlays && (overlays.start || overlays.end) ? (
+        /* §2.1.3: أزرار فوق الصورة — تتحرك معها (لا تثبت)؛ الأزرار
+         * قبل الصور في ترتيب التركيز (المكوّن يركّبها المضيف). */
+        <div className="mds-gallery-overlays">
+          <span className="mds-gallery-overlay mds-gallery-overlay--start">{overlays.start}</span>
+          <span className="mds-gallery-overlay mds-gallery-overlay--end">{overlays.end}</span>
+        </div>
+      ) : null}
       <div className="mds-gallery-strip" ref={stripRef} onScroll={single ? undefined : onScroll}>
         {items.map((item, i) => (
           <div

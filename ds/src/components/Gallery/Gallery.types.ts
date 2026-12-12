@@ -11,7 +11,7 @@
  * (1–4), pan at zoom > 1, photo swipe at zoom 1, drag-down dismiss, and
  * Esc to close with focus restored to the opener.
  */
-import type { HTMLAttributes, Ref } from 'react';
+import type { HTMLAttributes, ReactNode, Ref } from 'react';
 
 export interface GalleryItem {
   /** The image URL. */
@@ -20,9 +20,27 @@ export interface GalleryItem {
   caption?: string;
 }
 
+/** One overlay button over the bleed photo strip (market §2.1.3). */
+export interface GalleryOverlays {
+  /** The start-side button (back in M-09's detail) — rendered content. */
+  start?: ReactNode;
+  /** The end-side buttons (save, share) — up to two rendered nodes. */
+  end?: ReactNode;
+}
+
 export interface GalleryProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'items'> {
   /** The photos in order (one item: no dots, no snap scroll). */
   items: readonly GalleryItem[];
+  /** Market §2.1.3 (A9): the photos ride the FULL screen width — no
+   *  border radius, the 4:3 ratio stays, and the dots sit under the
+   *  photo INSIDE the screen margins. Default keeps the padded strip
+   *  exactly as it was. */
+  bleed?: boolean;
+  /** Market §2.1.3 (A9): buttons over the photo — each host-rendered
+   *  node rides its own `size.bar-button` (40) toast-bg circle with a
+   *  48 touch zone, from the top safe area + space-8 and the screen
+   *  margin from the sides; they scroll WITH the photo (never fixed). */
+  overlays?: GalleryOverlays;
   /** The current photo's index. */
   value?: number;
   /** Fires when the visible photo changes (scroll or the hidden
