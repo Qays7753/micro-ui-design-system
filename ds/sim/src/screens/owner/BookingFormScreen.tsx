@@ -754,7 +754,10 @@ function ReviewSheet({
     }
     dispatch({ type: 'booking/create', draft });
     onDismiss();
-    // الإرسال الناجح يفتح O-10 للحجز الجديد.
+    // الإرسال الناجح يفتح O-10 للحجز الجديد — من تبويب التوصيل: سلسلة
+    // الرجوع أحادية المستوى (M5)، وعمقان متتاليان يصفّرانها، فالفتح من
+    // التبويب يجعل «رجوع» O-10 يعود إلى حجوزاتي حيث الحجز الجديد ظاهر.
+    dispatch({ type: 'ui/navigate', screen: 'delivery', kind: 'tab' });
     dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
   };
 
