@@ -23,23 +23,33 @@ const SKELETON_PAIRS = 3;
 function Value({ item }: { item: KeyValueItem }) {
   if (item.value === undefined || item.value === null || item.value === '') {
     // BRIEF 8: the missing value is «—», never a zero.
-    return <dd className="mds-key-value-value mds-type-body mds-key-value-value--missing">{MISSING}</dd>;
-  }
-  if (typeof item.value === 'string' || typeof item.value === 'number') {
-    // §1.15-2: the TEXT rides dir="auto" inside a bdi — the block keeps
-    // the container's start alignment (a left-hugging phone broke the
-    // value column), while the digits' own order stays LTR.
     return (
-      <dd className="mds-key-value-value mds-type-body">
-        <bdi dir="auto">{item.value}</bdi>
+      <dd className="mds-key-value-value mds-type-body mds-key-value-value--missing">
+        {MISSING}
+        {item.trailing ? <span className="mds-key-value-trailing">{item.trailing}</span> : null}
       </dd>
     );
   }
-  return <dd className="mds-key-value-value mds-type-body">{item.value}</dd>;
+  const value =
+    typeof item.value === 'string' || typeof item.value === 'number' ? (
+      // §1.15-2: the TEXT rides dir="auto" inside a bdi — the block keeps
+      // the container's start alignment (a left-hugging phone broke the
+      // value column), while the digits' own order stays LTR.
+      <bdi dir="auto">{item.value}</bdi>
+    ) : (
+      item.value
+    );
+  return (
+    <dd className="mds-key-value-value mds-type-body">
+      {value}
+      {item.trailing ? <span className="mds-key-value-trailing">{item.trailing}</span> : null}
+    </dd>
+  );
 }
 
 export function KeyValueList({
   items,
+  variant = 'default',
   state = 'idle',
   className,
   id,
@@ -49,6 +59,7 @@ export function KeyValueList({
 }: KeyValueListProps) {
   const classes = [
     'mds-key-value',
+    variant === 'icon' ? 'mds-key-value--icon' : '',
     /* The state modifier rides the non-idle states only (its CSS rules
      * are real; idle is the unmodified base — the registry's rule). */
     state !== 'idle' ? `mds-key-value--${state}` : '',
@@ -84,7 +95,16 @@ export function KeyValueList({
               className="mds-key-value-pair"
               data-ds-check={index === 0 ? 'key-value-pair' : undefined}
             >
-              <dt className="mds-key-value-term mds-type-caption">{item.label}</dt>
+              {variant === 'icon' && item.icon ? (
+                /* §2.1.5: الأيقونة مكان المفتاح المرئي — المفتاح نفسه
+                 * يبقى كلمة قارئ الشاشة، والأيقونة زخرفة دلالية مخفاة. */
+                <dt className="mds-key-value-term mds-type-caption mds-visually-hidden">{item.label}</dt>
+              ) : (
+                <dt className="mds-key-value-term mds-type-caption">{item.label}</dt>
+              )}
+              {variant === 'icon' && item.icon ? (
+                <span className="mds-key-value-icon" aria-hidden="true">{item.icon}</span>
+              ) : null}
               <Value item={item} />
             </div>
           ))}
