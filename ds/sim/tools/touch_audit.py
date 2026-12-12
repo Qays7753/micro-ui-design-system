@@ -760,8 +760,12 @@ def main():
             # ── ر-ص10/O-14: رحلة الحجز من طلب مانج كاملة (S-توصيل) ──
             a.tap('.mds-tab-bar button:has-text("الطلبات")', "تبويب الطلبات")
             time.sleep(0.8)
-            a.tap('button[aria-label="اعرض كقائمة"]', "اعرض كقائمة")
-            time.sleep(0.6)
+            # قسم الطلبات أعلاه في الرحلة نفسها قد يكون ترك العرض قائمةً
+            # فبلاطة التبديل صارت «اعرض كتقويم» — القائمة هدف الرحلة.
+            list_already = page.evaluate("(() => !document.querySelector('.mds-month-grid'))()")
+            if not list_already:
+                a.tap('button[aria-label="اعرض كقائمة"]', "اعرض كقائمة")
+                time.sleep(0.6)
             # طلب رنا 1192 (فستان الخطوبة) — مجدول وله موقع عميل.
             a.tap('.mds-order-row:has-text("فستان خطوبة") >> nth=0', "طلب رنا 1192 (فستان الخطوبة)")
             time.sleep(0.7)
