@@ -66,3 +66,31 @@
   border-radius: var(--mds-radius-sm);
   background-color: var(--mds-color-surface-well);
 }
+
+/* A9 (market §2.1.4 + Decision 23/ت10): the ONE highlighted row —
+   brand-signal-tint background, the word «كميتك» (caption-strong,
+   text-primary) in the quantity cell instead of a ✓ (not a selection:
+   the user did not choose it). The swap rides opacity in
+   motion.duration.xs. */
+.mds-price-tier-table-row--yours {
+  background-color: var(--mds-color-brand-signal-tint);
+  transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+.mds-price-tier-table-row--yours td {
+  transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+.mds-price-tier-table-qty {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--mds-space-4);
+}
+
+.mds-price-tier-table-yours {
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+  color: var(--mds-color-text-primary);
+}

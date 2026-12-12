@@ -303,6 +303,12 @@ export const arDomains = {
   'tier.pricePerUnit': { kind: 'badge', text: 'السعر للعبوة' },
   'tier.andAbove': { kind: 'badge', text: 'فما فوق' },
   'tier.tableName': { kind: 'title', text: 'شرائح السعر' },
+  // A9 (السوق 2.1.4): عمودا from والصف المبرز (ت10 — القرار 23)
+  'tier.quantity': { kind: 'badge', text: 'الكمية' },
+  'tier.unitPrice': { kind: 'badge', text: 'سعر الوحدة' },
+  'tier.fromQty': { kind: 'badge', text: 'من {n} {unit}' },
+  'tier.yours': { kind: 'badge', text: 'كميتك' },
+  'tier.highlightSr': { kind: 'screen-reader', text: 'الشريحة المطابقة لكميتك' },
   'supplier.oneOffer': { kind: 'badge', text: 'عرض واحد' },
   'supplier.twoOffers': { kind: 'badge', text: 'عرضان' },
   'supplier.offers': { kind: 'badge', text: '{n} عروض' },

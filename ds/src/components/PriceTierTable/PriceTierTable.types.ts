@@ -1,6 +1,6 @@
 /**
  * PriceTierTable.types.ts — props of the price tier table
- * (BATCH2-SPECS §5.3).
+ * (BATCH2-SPECS §5.3 + market §2.1.4 / DESIGN-STANDARD-4.0 A9).
  *
  * The tiers of a listing detail: a three-column table — «من»، «إلى»،
  * «السعر للعبوة» — the last tier's «إلى» reads «فما فوق», the price
@@ -22,6 +22,20 @@ export interface PriceTier {
 export interface PriceTierTableProps extends HTMLAttributes<HTMLDivElement> {
   /** The tiers in order. */
   items: readonly PriceTier[];
+  /** Market §2.1.4 (A9): `from` — TWO columns, «الكمية» و«سعر الوحدة»;
+   *  the quantity cell reads «من {n} {unit}» (the table is ordered, so
+   *  a tier's bound is the previous one's start — no «إلى»). Default
+   *  `range` keeps the three-column shape exactly as it was. */
+  columns?: 'range' | 'from';
+  /** The app's unit word riding the `from` cells («كراتين») — market
+   *  §2.1.4; ignored in the default `range` shape. */
+  unit?: string;
+  /** Market §2.1.4 + Decision 23 (ت10): highlights ONE row — the tier
+   *  matching the calculator's quantity. The row's background is
+   *  brand-signal-tint with the word «كميتك» (caption-strong,
+   *  text-primary) instead of a ✓ — the user did not CHOOSE it, so it is
+   *  not a selection (Decision 23). */
+  highlight?: number;
   /** Visitor: the locked shape, no numbers in page (ق1). */
   locked?: boolean;
   /** React 19 ref-as-prop on the root element. */
