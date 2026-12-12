@@ -35,9 +35,9 @@ async function supplier() {
 }
 
 describe('جولة المستخدم — المورد ينشر ويعدّل', () => {
-  test('ر5.2: عرض جديد بشرائحه وصورته يذهب قيد المراجعة', async () => {
+  test('ر5.2: إعلان جديد (ActionBar «أضف إعلاناً» — القراران 31 و32) بشرائحه وصورته يذهب قيد المراجعة', async () => {
     await supplier();
-    await press(screen.getByText('عرض جديد'));
+    await press(screen.getByRole('button', { name: 'أضف إعلاناً' }));
     // المحرر الحقيقي: حقوله بمعجمه، والصور برافعها، والشرائح بمنشئها.
     type(/اسم العرض/, 'طحين أسمر 25 كغ');
     type(/العبوة/, 'كيس');
@@ -65,7 +65,7 @@ describe('جولة المستخدم — المورد ينشر ويعدّل', () 
     fireEvent.change(input, { target: { files: [new File(['x'], 'photo.png', { type: 'image/png' })] } });
     await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
     await press(screen.getByText('أرسل للمراجعة'));
-    // العرض الجديد في «عروضي» بشارة قيد المراجعة
+    // الإعلان الجديد في «إعلاناتي» بشارة قيد المراجعة (القرار 32)
     expect(screen.getByText('طحين أسمر 25 كغ')).toBeTruthy();
     expect(screen.getAllByText(/قيد المراجعة/).length).toBeGreaterThanOrEqual(1);
   });

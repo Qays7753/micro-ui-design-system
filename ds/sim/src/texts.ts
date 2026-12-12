@@ -26,7 +26,7 @@ export const SCREEN_NAMES = {
   balances: 'مبالغ لدى السائقين',
   deliveryAdmin: 'التوصيل — المهام والبحث',
   market: 'السوق',
-  myListings: 'عروضي',
+  myListings: 'إعلاناتي',
   review: 'المراجعة',
   reports: 'البلاغات',
   drivers: 'السائقون',
@@ -49,7 +49,7 @@ export const SECTIONS = {
   calendar: 'التقويم',
   myOrders: 'الطلبات',
   myJobs: 'مهامي',
-  myListings: 'عروضي',
+  myListings: 'إعلاناتي',
   market: 'السوق',
 } as const;
 
@@ -63,7 +63,7 @@ export const SHEETS = {
   newOperation: 'عملية جديدة',
   newOrder: 'طلب جديد',
   newDelivery: 'اطلب توصيلاً',
-  newListing: 'عرض جديد',
+  newListing: 'أضف إعلاناً',
   report: 'أبلغ عن العرض',
 } as const;
 

@@ -83,6 +83,44 @@ function useBooking(id: string) {
   return { b, driver, driverName };
 }
 
+/* ── قرار 34: وافق على السعر الجديد (ص2/ص3 — U3 «يُلزم طرفاً آخر») ────── */
+
+/** ورقة تأكيد تسمي المبلغ (قرار 34). المكوّن ConfirmSheet في المكتبة
+ * هدمي فقط (أيقونة خطر وزر أحمر ممتلئ — BRIEF 9.3)، و«وافق» ليس هدمياً
+ * (P11: قرار primary لا بلون حالة) فيحتاج صيغة غير هدمية من المكتبة —
+ * DIAGNOSIS-PHONE يسجّلها للوكيل الأول؛ التركيب هنا بSheet الأساسية
+ * وزرّيها حتى تصل. */
+export function ApprovePriceSheet({ bookingId, onDismiss }: { bookingId: string; onDismiss: () => void }) {
+  const dispatch = useSimDispatch();
+  const { b, driverName } = useBooking(bookingId);
+  if (!b) return null;
+  const price = b.offeredPrice ?? 0;
+  return (
+    <Sheet label={`هل توافق على ${moneyD(price)} د؟`} onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        <p className="sim-form-section__caption">
+          يصير الحجز مؤكدًا، ويلتزم {driverName} بالتنفيذ بهذا السعر
+          {b.expectedPrice != null ? ` بدل ${moneyD(b.expectedPrice)} د المتوقعة` : ''}.
+        </p>
+        <div className="sim-sheet__actions">
+          <Button
+            variant="primary"
+            onPress={() => {
+              dispatch({ type: 'booking/approvePrice', bookingId: b.id });
+              onDismiss();
+            }}
+          >
+            وافق بـ {moneyD(price)} د
+          </Button>
+          <Button variant="text" onPress={onDismiss}>
+            رجوع
+          </Button>
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+
 /* ── O-11.1: ارفض السعر ─────────────────────────────────────────────── */
 
 export function RejectPriceSheet({ bookingId, onDismiss }: { bookingId: string; onDismiss: () => void }) {

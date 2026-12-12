@@ -9,7 +9,7 @@
  * الأوقات بساعة المحاكاة المثبتة SIM_NOW — كل حدث يسجَّل بها فتصير
  * الانتقالات حتمية في الاختبارات.
  */
-import type { ArrivalChoice, BookingKind, BookingSuggestion, BookingState } from '../data/bookings';
+import type { ArrivalChoice, Booking, BookingKind, BookingSuggestion, BookingState } from '../data/bookings';
 
 /** حمولة الاقتراح بلا صاحبه ووقته (يملؤهما المخفّض). */
 type SuggestPayload = Omit<BookingSuggestion, 'by' | 'suggestedAt'>;
@@ -180,6 +180,10 @@ export type DeliveryAction =
   | { type: 'booking/ownerNotArrived'; bookingId: string; reason: string }
   | { type: 'booking/ownerProblem'; bookingId: string; reason: string }
   | { type: 'booking/ownerReceivedMoney'; bookingIds: readonly string[] }
+  // ── تراجع القرارات الفورية (قرار 34: Toast «تراجع» بعد «كل شيء سليم»
+  //    و«استلمت» — يعيد كل شيء كما كان في مكانه نفسه) ──
+  | { type: 'booking/undoConfirmArrival'; snapshot: Booking }
+  | { type: 'booking/undoReceivedMoney'; bookingIds: readonly string[] }
   | { type: 'booking/rate'; bookingId: string; stars: number; reason?: string }
   | { type: 'booking/cancel'; bookingId: string; by: 'owner' | 'driver'; reason: string }
   // ── الاقتراحات (G-08/قرار 19) ──

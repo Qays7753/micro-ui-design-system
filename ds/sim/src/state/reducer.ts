@@ -688,6 +688,9 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'booking/ownerNotArrived':
     case 'booking/ownerProblem':
     case 'booking/ownerReceivedMoney':
+    // قرار 34: تراجع القرارات الفورية (Toast «تراجع»).
+    case 'booking/undoConfirmArrival':
+    case 'booking/undoReceivedMoney':
     case 'booking/rate':
     case 'booking/suggest':
     case 'booking/respondSuggestion':

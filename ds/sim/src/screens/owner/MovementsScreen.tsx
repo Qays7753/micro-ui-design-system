@@ -3,12 +3,16 @@
  * sub-screen with the back header, the search + filter control row (real),
  * fixed time sections with live sums, and every row at its MovementRow /
  * TransferRow place (batch-2, unbuilt — the internal marker).
+ *
+ * S2 (L3/P6.2): «عملية جديدة» في ActionBar أسفل الشاشة — الشاشة بلا
+ * TabBar فأسفلها لفعلها؛ لا فعل إنشاء في PageHeader (L3 بند 4).
  */
-import { Button, FilterChips, Money, MovementRow, PageHeader, SearchField, TransferRow } from '@micro/ds';
+import { ActionBar, FilterChips, Money, MovementRow, PageHeader, SearchField, TransferRow } from '@micro/ds';
 import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, moneyText, whenLine } from '../parts';
+import { SimActionBar } from '../../shell/SimActionBar';
 import { SCREEN_NAMES } from '../../texts';
 import { FUNDS, MOVEMENT_OP_WORDS } from '../../data';
 import { dateDisplay } from '../../format';
@@ -62,14 +66,10 @@ export function MovementsScreen() {
       {/* ل7: رجوع واحد في الشريط (زر الرجوع الثاني داخل PageHeader حُذف —
           كان الشريط يحمل واحداً والصفحة آخر تحته). */}
       <ContextBarShell backTo={prevName} />
-      <PageHeader
-        label="الحركات"
-        trailing={
-          <Button size="sm" variant="primary" onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOperation' })}>
-            عملية جديدة
-          </Button>
-        }
-      />
+      {/* ل7: رجوع واحد في الشريط، وPageHeader يبقى حامل الاسم حتى ينتقل
+          الاسم إلى مربع الشريط (S3) — بلا زر فيه (L3 بند 4: لا فعل إنشاء
+          في PageHeader؛ الفعل في ActionBar أسفل الشاشة — P6.2). */}
+      <PageHeader label="الحركات" />
       <div className="sim-screen__body">
         <SearchField
           label="ابحث في الحركات"
@@ -118,6 +118,15 @@ export function MovementsScreen() {
           </div>
         ))
       ) : null}
+      {/* P6.2: شريط الفعل أسفل الشاشة — الشاشة بلا TabBar، وفعلها الوحيد
+          «عملية جديدة» يفتح ورقة العملية. SimActionBar يقيس ارتفاعه
+          فيحجز نهاية الجسم مساحته (آخر المحتوى فوقه بها). */}
+      <SimActionBar>
+        <ActionBar
+          label="عملية جديدة"
+          onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOperation' })}
+        />
+      </SimActionBar>
       </div>
     </div>
     </SimEdgeBack>

@@ -25,7 +25,7 @@ import {
   FilterChips,
   HeroSurface,
   ObjectRow,
-  QuickActions,
+  PlusIcon,
   RatingStars,
   Section,
   SegmentedControl,
@@ -35,7 +35,6 @@ import type { SegmentOption } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
-import { NavDeliveryIcon } from '@micro/ds';
 import { SCREEN_NAMES } from '../../texts';
 import { bookingNumber, directoryDrivers, driverNumber, resolveTimes } from '../../data/bookings';
 import { time12 } from '../../format';
@@ -52,6 +51,7 @@ import {
   needsDecisionKind,
   driversMatchesWord,
 } from '../../delivery/parts';
+import { useDecisionToast } from '../../delivery/decisionToast';
 import type { DeliveryFilters } from '../../delivery/types';
 
 /** فلاتر نشطة (المحددة) — مفاتيح الرقائق. */
@@ -359,6 +359,8 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
   const dispatch = useSimDispatch();
   const mine = state.bookings.filter((b) => b.project === state.project);
   const [finishedOpen, setFinishedOpen] = useState(false);
+  // قرار 34: «كل شيء سليم» و«استلمت» فوريتان، وبعدهما Toast «تراجع».
+  const decision = useDecisionToast();
 
   const past = pastOpenBookings(mine);
   const days = upcomingDays(mine);
@@ -401,27 +403,34 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
         value={String(needs.length)}
         direction={<span className="sim-hero-delta"><span>{upcomingWord}</span></span>}
       />
-      <QuickActions
-        layout="pair"
-        label="الإجراءات"
-        items={[
-          {
-            value: 'book',
-            label: 'احجز توصيلاً',
-            fullLabel: 'احجز توصيلاً',
-            icon: <NavDeliveryIcon weight="fill" />,
-          },
-          // الثانوي «مبالغ لدى السائقين» يظهر فقط عند وجود رصيد (O-09
-          // البند 3) — يفتح O-15 (تُبنى في خطوة لاحقة من المجموعة 4).
-          ...(hasCodBalance
-            ? [{ value: 'balances', label: 'مبالغ لدى السائقين', fullLabel: 'مبالغ لدى السائقين' }]
-            : []),
-        ]}
-        onPress={(v) => {
-          if (v === 'book') dispatch({ type: 'delivery/segment', segment: 'drivers' });
-          else dispatch({ type: 'ui/navigate', screen: 'balances', kind: 'forward' });
-        }}
-      />
+      {/* P6.1 (خطة 1.2 O-09): صف الأفعال تحت البطل — الأول secondary
+          tone="anchor" لأن في الشاشة بطلاً (القرار 37)، بأيقونة plus،
+          والثاني «مبالغ لدى السائقين» وجهة ثانوية في نهاية الصف حين
+          يوجد رصيد. على الأرضية مباشرة ويلتف عند خط 200%. بلا
+          QuickActions pair (مهجور — N4). */}
+      <div className="sim-actions-row" role="group" aria-label="إجراءات التوصيل">
+        <Button
+          variant="secondary"
+          tone="anchor"
+          size="sm"
+          mode="canvas"
+          leading={<PlusIcon size={20} />}
+          onPress={() => dispatch({ type: 'delivery/segment', segment: 'drivers' })}
+        >
+          احجز توصيلاً
+        </Button>
+        {hasCodBalance ? (
+          <Button
+            variant="secondary"
+            size="sm"
+            mode="canvas"
+            className="sim-actions-row__end"
+            onPress={() => dispatch({ type: 'ui/navigate', screen: 'balances', kind: 'forward' })}
+          >
+            مبالغ لدى السائقين
+          </Button>
+        ) : null}
+      </div>
 
       {needs.length ? (
         <Section
@@ -434,7 +443,7 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
               {needs.map((n) => {
                 const d = liveDriver(state.bookingDrivers, state.bookings.find((b) => b.id === n.bookingId)!.driverId);
                 return (
-                  <NeedsRow key={`${n.bookingId}-${n.card}`} row={n} driver={d} />
+                  <NeedsRow key={`${n.bookingId}-${n.card}`} row={n} driver={d} decision={decision} />
                 );
               })}
             </div>
@@ -508,12 +517,15 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
           ) : null}
         </Disclosure>
       ) : null}
+      {decision.node}
     </>
   );
 }
 
-/** صف قرار واحد (O-09 القسم 4): صورة السائق + الجملة + الزر المباشر. */
-function NeedsRow({ row, driver }: { row: ReturnType<typeof needsDecisionRows>[number]; driver: BookingDriver | null }) {
+/** صف قرار واحد (O-09 القسم 4): صورة السائق + الجملة + الزر. قرار 34:
+ *  «وافق» يفتح ورقة تأكيد تسمي المبلغ (يُلزم طرفاً آخر — U3)، و«كل
+ *  شيء سليم» و«استلمت» فوريان بـToast «تراجع» (يؤكدان ما حدث فعلاً). */
+function NeedsRow({ row, driver, decision }: { row: ReturnType<typeof needsDecisionRows>[number]; driver: BookingDriver | null; decision: ReturnType<typeof useDecisionToast> }) {
   const state = useSim();
   const dispatch = useSimDispatch();
   const b = state.bookings.find((x) => x.id === row.bookingId)!;
@@ -522,11 +534,13 @@ function NeedsRow({ row, driver }: { row: ReturnType<typeof needsDecisionRows>[n
   const direct = (() => {
     switch (row.action) {
       case 'approve':
-        return { label: 'وافق', run: () => dispatch({ type: 'booking/approvePrice', bookingId: b.id }) };
+        // U3 «يُلزم طرفاً آخر»: ورقة تأكيد تسمي المبلغ (قرار 34) — لا
+        // تنفيذ مباشر ولا Toast تراجع مع تأكيد.
+        return { label: 'وافق', run: () => dispatch({ type: 'ui/openSheet', id: `approvePrice:${b.id}` }) };
       case 'allFine':
-        return { label: 'كل شيء سليم', run: () => dispatch({ type: 'booking/ownerConfirmArrival', bookingId: b.id }) };
+        return { label: 'كل شيء سليم', run: () => decision.fireAllFine(b) };
       case 'received':
-        return { label: 'استلمت', run: () => dispatch({ type: 'booking/ownerReceivedMoney', bookingIds: [b.id] }) };
+        return { label: 'استلمت', run: () => decision.fireReceived(b.id) };
       default:
         return null;
     }

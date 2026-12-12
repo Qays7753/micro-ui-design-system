@@ -125,40 +125,53 @@ test('بند 1 + المجموعة 2: التقويم الافتراضي بشبك�
   expect(window.localStorage.getItem('micro-sim:orders-view')).toBe('list');
 });
 
-test('المجموعة 2: اختيار يوم من الشبكة يبدّل طلبات اليوم المحدد تحتها بلا تمرير تلقائي، واليوم الفارغ سطره ورابطه', async () => {
+test('المجموعة 2: اختيار يوم من الشبكة يبدّل طلبات اليوم المحدد تحتها بلا تمرير تلقائي، وسطر اليوم الفارغ وحده', async () => {
   await ownerOrders();
   // 30/11 (الاثنين) فيه طلب 1203 — لمسة اليوم من الشبكة تعرضه تحتها.
   await press([...document.querySelectorAll<HTMLElement>('.mds-month-grid button')]
     .find((b) => b.textContent?.trim() === '30')!);
   await act(async () => { await new Promise((r) => setTimeout(r, 120)); });
   expect(screen.getAllByText(/طلب 1203/).length).toBeGreaterThanOrEqual(1);
-  expect(screen.getByText(/30\/11/)).toBeTruthy();
+  // (زر الصف يحمل «ليوم 30/11» أيضاً — فالنص في موضعين الآن.)
+  expect(screen.getAllByText(/30\/11/).length).toBeGreaterThanOrEqual(1);
+  // K3.3: تسمية زر الصف تتبع اليوم المحدد — 30/11 ليس اليوم ولا الغد
+  // فتاريخه رقماً (قرار 36).
+  expect(screen.getByRole('button', { name: 'أضف طلباً ليوم 30/11/2026' }).textContent).toContain('أضف طلباً ليوم 30/11');
   // 29/11 فيه 1195 — التاريخ رقماً (قرار 36) وصفوفه.
   await press([...document.querySelectorAll<HTMLElement>('.mds-month-grid button')]
     .find((b) => b.textContent?.trim() === '29')!);
   await act(async () => { await new Promise((r) => setTimeout(r, 120)); });
   expect(screen.getAllByText(/طلب 1195/).length).toBeGreaterThanOrEqual(1);
-  expect(screen.getByText(/29\/11/)).toBeTruthy();
-  // يوم بلا طلبات: السطر والرابط (4.1) — 24/11 خالٍ في بيانات المحاكاة
-  // (26/11 فيه 1186 المكتمل). صفوف اليومين السابقين تلفح خروجها أولًا
-  // (120 لكل صف — ح15) فالسطر الفارغ يُنتظر لا يقرأ فورًا.
+  expect(screen.getAllByText(/29\/11/).length).toBeGreaterThanOrEqual(1);
+  // يوم بلا طلبات: سطره وحده (S2/L3 بند 2: رابط «طلب جديد لهذا اليوم»
+  // حُذف — صف الأفعال فوق الشبكة يفتح النموذج بتاريخ اليوم المحدد)
+  // — 24/11 خالٍ في بيانات المحاكاة (26/11 فيه 1186 المكتمل). صفوف
+  // اليومين السابقين تلفح خروجها أولًا (120 لكل صف — ح15) فالسطر الفارغ
+  // يُنتظر لا يقرأ فورًا.
   await press([...document.querySelectorAll<HTMLElement>('.mds-month-grid button')]
     .find((b) => b.textContent?.trim() === '24')!);
   expect(await screen.findByText('لا طلبات في هذا اليوم.', {}, { timeout: 2000 })).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'طلب جديد لهذا اليوم' })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'طلب جديد لهذا اليوم' })).toBeNull();
+  // K3.3: الضغط يفتح نموذج الطلب بتاريخ اليوم المحدد نفسه (24/11)
+  // معبأً في حقل الموعد.
+  await press(screen.getByRole('button', { name: 'أضف طلباً ليوم 24/11/2026' }));
+  // اسم الزر المتاح يحمل التاريخ المنطوق (datePicker.srName) فالاستعلام
+  // بجزء الاسم، والقيمة المعروضة فيه هي المعنى.
+  expect((screen.getByRole('button', { name: /موعد التسليم/ }).textContent ?? '')).toContain('24/11/2026');
 });
 
   test('ر3.1: طلب جديد لسلمى 45 د غدًا 4:00 م بحالة مؤكد', async () => {
     await ownerOrders();
-    await press(screen.getByText('طلب جديد'));
+    await press(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' }));
     // العميل — PartyPicker الحقيقي: حقل العميل ← سلمى من العملاء المعروفين.
     await press(screen.getByRole('button', { name: /^العميل/ }));
     await press(partyRow(/سلمى الحوراني/));
     type(/المحتوى/, 'فستان سهرة');
     type(/السعر/, '45');
     // الموعد — DatePicker الحقيقي: غدًا 28 من شبكة شهر الورقة (شبكة
-    // الشاشة خلفها تحمل اليوم نفسه — فالاختيار من الورقة).
-    await press(screen.getByRole('button', { name: 'موعد التسليم' }));
+    // الشاشة خلفها تحمل اليوم نفسه — فالاختيار من الورقة). الاسم
+    // المتاح يحمل التاريخ المنطوق (معبأ باليوم المحدد — K3.3).
+    await press(screen.getByRole('button', { name: /موعد التسليم/ }));
     await press(sheetDay(28));
     // الوقت — TimePicker الحقيقي: 4:00 م (م ← 4 ← 00 ← اعتمد) — أزرار
     // الورقة بالاسم الظاهر (شبكة الشهر خلفها ترقم أيامها بالرقم نفسه).
@@ -176,14 +189,14 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
 
   test('الوقت منتقي لا كتابة: م + 4 + 00 تصير 16:00، ولا خطأ وقت ممكن', async () => {
     await ownerOrders();
-    await press(screen.getByText('طلب جديد'));
+    await press(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' }));
     await press(screen.getByRole('button', { name: /^العميل/ }));
     // ليست من العملاء المعروفين — اكتبها في بحث الورقة واختر صف الإضافة.
     type(/العميل/, 'ندى الشوابكه', 'input');
     await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
     await press(partyRow(/ندى الشوابكه/));
     type(/السعر/, '30');
-    await press(screen.getByRole('button', { name: 'موعد التسليم' }));
+    await press(screen.getByRole('button', { name: /موعد التسليم/ }));
     await press(sheetDay(28));
     // م + 4 + 00 — لا نص حر فلا خطأ وقت أصلاً (منتقي لا كتابة حرة) —
     // أزرار الورقة بالاسم الظاهر (الشبكة خلفها تحمل 4).
@@ -197,19 +210,18 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     expect(save.hasAttribute('disabled')).toBe(false);
   });
 
-  test('الحفظ معطّل بلا عميل أو موعد، والسبب مكتوب', async () => {
+  test('الحفظ معطّل بلا عميل، والموعد يصل معبأ باليوم المحدد (K3.3)، والسبب مكتوب', async () => {
     await ownerOrders();
-    await press(screen.getByText('طلب جديد'));
+    await press(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' }));
     const save = screen.getByText('احفظ الطلب').closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
     expect(screen.getByText('اكتب اسم العميل.')).toBeTruthy();
     // العميل — منتقي العميل الحقيقي: خالد من العملاء المعروفين.
     await press(screen.getByRole('button', { name: /^العميل/ }));
     await press(partyRow(/خالد الزعبي/));
-    expect(screen.getByText('اختر موعد التسليم.')).toBeTruthy();
-    // الموعد — شبكة شهر الورقة: اليوم 27 نفسه.
-    await press(screen.getByRole('button', { name: 'موعد التسليم' }));
-    await press(sheetDay(27));
+    // K3.3 (S2): نموذج الطلب يفتح بتاريخ اليوم المحدد معبأً — فلا سبب
+    // موعد بعد العميل، والحفظ جاهز.
+    expect((screen.getByRole('button', { name: /موعد التسليم/ }).textContent ?? '')).toContain('27/11/2026');
     // السعر فارغ لا يمنع الحفظ — يُحفظ مسودة (ر3.1's expected error path)
     const saveBtn = screen.getByText('احفظ الطلب').closest('button')!;
     expect(saveBtn.hasAttribute('disabled')).toBe(false);

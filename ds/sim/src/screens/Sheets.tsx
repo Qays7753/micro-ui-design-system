@@ -1382,6 +1382,13 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
   const expand = useExpandInPlace(expandRef);
   const dispatch = useSimDispatch();
   const state = useSim();
+  // K3.3 «الضغط يفتح نموذج الطلب بتاريخ اليوم المحدد»: صف الأفعال فوق
+  // الشبكة يفتح الورقة بتاريخ اليوم المحدد في التقويم (وباليوم في
+  // القائمة — لا يوم محدد فيها). القيمة بصيغة حقل التاريخ DD/MM/YYYY.
+  // (رابط «طلب جديد لهذا اليوم» القديم حُذف — L3 بند 2 — وهذا مكانه.)
+  const prefillDate = dateDisplay(
+    state.ui.ordersView === 'calendar' ? (state.ui.selectedDate ?? SIM_TODAY) : SIM_TODAY,
+  ) ?? undefined;
   const [form, setForm] = useState<{
     customer: string;
     content: string;
@@ -1393,7 +1400,7 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
     note: string;
     /** أ9: بنود الطلب — من LineItemRow (المنتج والكمية والسعر). */
     lines: readonly { product: string; qty: number; unit: string; price: number }[];
-  }>({ customer: '', content: '', price: '', dueDate: undefined, minutes: undefined, note: '', lines: [] });
+  }>({ customer: '', content: '', price: '', dueDate: prefillDate, minutes: undefined, note: '', lines: [] });
   const customerOptions = [...new Set(state.orders.map((o) => o.customer))].map((c) => ({ value: c, label: c }));
   const timeIso = form.minutes !== undefined ? minutesToClock(form.minutes) : null;
   const missingCustomer = !form.customer.trim();
@@ -1717,6 +1724,7 @@ import {
   DriverReturnSheet,
 } from './driver/DriverSheets';
 import {
+  ApprovePriceSheet,
   ArrivedSheet,
   CancelBookingSheet,
   FilterSheet,
@@ -1871,6 +1879,10 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   }
   if (sheet.startsWith('rejectPrice:')) {
     return <RejectPriceSheet bookingId={sheet.slice('rejectPrice:'.length)} onDismiss={close} />;
+  }
+  // قرار 34: «وافق» على سعر جديد — ورقة تأكيد تسمي المبلغ.
+  if (sheet.startsWith('approvePrice:')) {
+    return <ApprovePriceSheet bookingId={sheet.slice('approvePrice:'.length)} onDismiss={close} />;
   }
   if (sheet.startsWith('noShow:')) {
     return <NoShowSheet bookingId={sheet.slice('noShow:'.length)} onDismiss={close} />;

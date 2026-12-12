@@ -1,8 +1,9 @@
 /**
  * SA7ج — the supplier's screens (§5.1 المورد): the SegmentedControl
- * «عروضي» / «السوق», his own listings as REAL ObjectRows with the
- * ListingStatusBadge's place as compact markers, the ListingEditor form
- * sheet's real fields, and the market part reusing the shared body.
+ * «إعلاناتي» / «السوق» (القرار 32), his own listings as REAL ObjectRows
+ * with the ListingStatusBadge's place, the ListingEditor form sheet's real
+ * fields opened from the ActionBar «أضف إعلاناً» (القرار 31), and the
+ * market part reusing the shared body.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, test } from 'vitest';
@@ -28,17 +29,20 @@ function renderApp() {
   );
 }
 
-/** Renders and enters the supplier role → «عروضي». */
+/** Renders and enters the supplier role → «إعلاناتي». */
 async function enterSupplier() {
   renderApp();
   await press(screen.getByText('مخبز الأصيل للجملة'));
 }
 
 describe('SA7ج — the supplier screens (§5.1)', () => {
-  test('عروضي: his five listings as real rows with their badge words', async () => {
+  test('إعلاناتي: his five listings as real rows with their badge words, and the ActionBar «أضف إعلاناً» (القراران 31 و32)', async () => {
     await enterSupplier();
-    expect(screen.getAllByText('عروضي').length).toBeGreaterThanOrEqual(2); // header + segment
-    expect(screen.getByText('عرض جديد')).toBeTruthy();
+    // القرار 32: «عروضي» ← «إعلاناتي» في كل مواضعها.
+    expect(screen.getAllByText('إعلاناتي').length).toBeGreaterThanOrEqual(2); // header + segment
+    // القرار 31: فعل الإنشاء في ActionBar أسفل الشاشة (P6.2) لا في الترويسة.
+    expect(screen.queryByRole('button', { name: 'عرض جديد' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'أضف إعلاناً' })).toBeTruthy();
     // ع1–ع5: his own listings only (not ع6–ع8 of other suppliers).
     expect(screen.getByText('طحين أبيض فاخر 50 كغ')).toBeTruthy();
     expect(screen.getByText('معمول تمر فاخر — علبة 24')).toBeTruthy();
@@ -53,9 +57,9 @@ describe('SA7ج — the supplier screens (§5.1)', () => {
     expect(screen.queryByRole('tablist')).toBeNull();
   });
 
-  test('«عرض جديد» opens the REAL ListingEditor with the real PhotoUploader inside', async () => {
+  test('«أضف إعلاناً» (ActionBar) opens the REAL ListingEditor with the real PhotoUploader inside', async () => {
     await enterSupplier();
-    await press(screen.getByText('عرض جديد'));
+    await press(screen.getByRole('button', { name: 'أضف إعلاناً' }));
     // المحرر الحقيقي (م1 §5.6): حقوله ومفاتيحه.
     expect(screen.getByText('اسم العرض')).toBeTruthy();
     expect(screen.getByText('العبوة')).toBeTruthy();
@@ -80,8 +84,8 @@ describe('SA7ج — the supplier screens (§5.1)', () => {
     // The 5 visible listings of the shared market.
     expect(document.querySelectorAll('.mds-listing-card').length).toBe(5);
     expect(screen.getByPlaceholderText('ابحث في السوق')).toBeTruthy();
-    // The segments stay for the way back to عروضي.
-    await press(screen.getByText('عروضي'));
+    // The segments stay for the way back to إعلاناتي.
+    await press(screen.getAllByText('إعلاناتي').find((b) => b.closest('button'))!);
     expect(screen.getByText('معمول تمر فاخر — علبة 24')).toBeTruthy();
   });
 

@@ -37,6 +37,7 @@ import type { BookingDriver } from '../../data/bookings';
 import { driverPhoto } from '../../delivery/parts';
 import type { BookingDraft } from '../../delivery/types';
 import { SCREEN_NAMES } from '../../texts';
+import { SimActionBar } from '../../shell/SimActionBar';
 
 /** موقع المشروع من بيانات المحاكاة (نفس قيم طبقة الحجوزات). */
 export const PROJECT_LOCATION: Record<'yasmine' | 'reef', { governorate: string; area: string; address: string }> = {
@@ -249,22 +250,29 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
         <InlineBanner tone="info" label={`لا يستقبل ${driver.name} طلبات الآن.`} />
       ) : null}
 
-      {/* البند 11: زر الحجز — الزائر يفتح بوابة الدخول (V-03). */}
+      {/* البند 11: زر الحجز — الزائر يفتح بوابة الدخول (V-03). SimActionBar
+          يقيس ارتفاع الشريط فيحجز نهاية الجسم مساحته (P6.2). */}
       {guest ? (
-        <ActionBar
-          label="احجز توصيلاً"
-          onPress={() => dispatch({ type: 'ui/openSheet', id: 'guestLogin' })}
-        />
+        <SimActionBar>
+          <ActionBar
+            label="احجز توصيلاً"
+            onPress={() => dispatch({ type: 'ui/openSheet', id: 'guestLogin' })}
+          />
+        </SimActionBar>
       ) : paused ? (
-        <ActionBar label="لا يستقبل طلبات" disabled onPress={() => {}} />
+        <SimActionBar>
+          <ActionBar label="لا يستقبل طلبات" disabled onPress={() => {}} />
+        </SimActionBar>
       ) : (
-        <ActionBar
-          label="احجز توصيلاً"
-          onPress={() => {
-            dispatch({ type: 'delivery/draft', draft: initialDraftFor(driver.id, state.project) });
-            dispatch({ type: 'ui/openSheet', id: 'bookingForm' });
-          }}
-        />
+        <SimActionBar>
+          <ActionBar
+            label="احجز توصيلاً"
+            onPress={() => {
+              dispatch({ type: 'delivery/draft', draft: initialDraftFor(driver.id, state.project) });
+              dispatch({ type: 'ui/openSheet', id: 'bookingForm' });
+            }}
+          />
+        </SimActionBar>
       )}
     </>
   );

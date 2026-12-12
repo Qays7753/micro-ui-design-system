@@ -158,6 +158,18 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // «الكل» (the movements section's link) opens the movements sub-screen.
     await press(screen.getByText('الكل'));
     expect(screen.getByPlaceholderText('ابحث في الحركات')).toBeTruthy();
+    // S2 (L3/P6.2): فعل الإنشاء «عملية جديدة» في ActionBar ثابت أسفل
+    // الشاشة (لا TabBar فيها) — لا زر إنشاء في PageHeader (L3 بند 4)،
+    // وSimActionBar يقيسه فيحجز نهاية الجسم مساحته.
+    const newOperation = [...document.querySelectorAll<HTMLButtonElement>('.mds-action-bar button')]
+      .find((b) => b.textContent === 'عملية جديدة')!;
+    expect(newOperation).toBeTruthy();
+    expect(document.querySelector('.mds-action-bar')).toBeTruthy();
+    expect(document.querySelector('.sim-actionbar-host')).toBeTruthy();
+    await press(newOperation);
+    // ورقة «عملية جديدة» بقائمة العمليات الأربع (C-07).
+    expect(document.querySelector('.mds-sheet')).toBeTruthy();
+    expect(screen.getByText('بيع أو طلب')).toBeTruthy();
   });
 
   test('الطلبات: المجموعة 2 — التقويم الافتراضي (شبكة المربعات واليوم المحدد تحته)، وبلاطة التبديل، والقائمة أجندة من اليوم', async () => {
@@ -166,7 +178,11 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
     await press(tab);
     await settleTransition();
-    expect(screen.getByText('طلب جديد')).toBeTruthy();
+    // L6 (S2): سطر «اليوم» بدل البطل — التسمية والعدد وشارة المتأخرين،
+    // وP6.1: صف الأفعال زرّاه «أضف طلباً لليوم» (اليوم المحدد) و«المنتجات».
+    expect(screen.getByText('طلبات اليوم')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'المنتجات' })).toBeTruthy();
     // MAIN-SCREENS 4.1/4.3: التقويم هو الافتراضي — مبدّل الشهر وحده
     // وبلاطة «اعرض كقائمة» في نهايته، وشبكة المربعات الحقيقية تحته، ثم
     // طلبات اليوم المحدد (27/11 اليوم المثبّت: عنوانه بالاسم الكامل).
@@ -209,7 +225,8 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // بأزرارها المباشرة وأجندة القادمة.
     await press(screen.getAllByText('حجوزاتي').find((b) => b.closest('button'))!);
     expect(screen.getAllByText('بانتظار قرارك').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('احجز توصيلاً')).toBeTruthy();
+    // P6.1 + القرار 37: الأول secondary tone="anchor" (في الشاشة بطلاً).
+    expect(screen.getByRole('button', { name: 'احجز توصيلاً' }).className).toContain('mds-button--tone-anchor');
     expect(screen.getByText('يطلب عمر الزعبي 3.500 د')).toBeTruthy();
     expect(screen.getAllByText('وافق').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('سلّم عمر الزعبي الغرض إلى سلمى الحوراني')).toBeTruthy();

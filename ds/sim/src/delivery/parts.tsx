@@ -82,7 +82,7 @@ export function weekdayDateDisplay(isoDate: string): string {
   return dateDisplay(isoDate.split('T')[0]!) ?? isoDate;
 }
 
-function nextDayIso(isoDate: string): string {
+export function nextDayIso(isoDate: string): string {
   const d = new Date(`${isoDate}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + 1);
   return d.toISOString().slice(0, 10);

@@ -1,20 +1,23 @@
 /**
- * SupplierScreen — «عروضي» (م1 §5.8): the SegmentedControl «عروضي» /
- * «السوق» under the header (no TabBar), the supplier's own listings as REAL
- * ObjectRows with the real ListingStatusBadge at each row's end, and
- * «عرض جديد» opening the REAL ListingEditor sheet (with the real
- * PhotoUploader and PriceTierBuilder inside it). «السوق» reuses the shared
- * market screen without the owner's TabBar.
+ * SupplierScreen — «إعلاناتي» (م1 §5.8 + قاموس السوق، القرار 32: «عروضي»
+ * ← «إعلاناتي» و«عرض جديد» ← «أضف إعلاناً»): the SegmentedControl
+ * «إعلاناتي» / «السوق» under the header (no TabBar), the supplier's own
+ * listings as REAL ObjectRows with the real ListingStatusBadge at each
+ * row's end, and the REAL ListingEditor sheet opened from the ActionBar
+ * «أضف إعلاناً» (P6.2 — الشاشة فرعية بلا TabBar، فأسفلها لفعلها؛
+ * القرار 31). «السوق» reuses the shared market screen without the owner's
+ * TabBar.
  */
-import { Button, EntityMark, ListingStatusBadge, ObjectRow, PageHeader, Section, SegmentedControl, Surface, useAmountVisibility } from '@micro/ds';
+import { ActionBar, EntityMark, ListingStatusBadge, ObjectRow, PageHeader, Section, SegmentedControl, Surface, useAmountVisibility } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, moneyText } from '../parts';
 import { MarketBody } from '../market/MarketScreen';
+import { SimActionBar } from '../../shell/SimActionBar';
 import type { ListingStatus } from '../../data/types';
 
 const SEGMENTS: readonly SegmentOption[] = [
-  { value: 'myListings', label: 'عروضي' },
+  { value: 'myListings', label: 'إعلاناتي' },
   { value: 'market', label: 'السوق' },
 ];
 
@@ -60,14 +63,10 @@ export function SupplierScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="myListings">
       <ContextBarShell />
-      <PageHeader
-        label="عروضي"
-        trailing={
-          <Button size="sm" variant="primary" onPress={() => dispatch({ type: 'ui/openSheet', id: 'newListing' })}>
-            عرض جديد
-          </Button>
-        }
-      />
+      {/* ل7: PageHeader يبقى حامل الاسم حتى ينتقل الاسم إلى مربع الشريط
+          (S3) — بلا زر فيه: فعل الإنشاء في ActionBar أسفل الشاشة (P6.2،
+          والقراران 31 و32: «أضف إعلاناً»). */}
+      <PageHeader label="إعلاناتي" />
       <SegmentedControl
         leading={SEGMENTS}
         value={part}
@@ -75,7 +74,7 @@ export function SupplierScreen() {
         label="أجزاء السوق"
       />
       <div className="sim-screen__body">
-        <Section label="عروضي" caption={mine.length} data-section-kind="now" data-primary="">
+        <Section label="إعلاناتي" caption={mine.length} data-section-kind="now" data-primary="">
           {/* أ14/ق1: سطح التركيز الواحد للشاشة المحورية على قسم now —
               الصفوف داخله (ر-09). ف-ح6: أسعار السطور تتبع الإخفاء. */}
           <Surface focus>
@@ -113,10 +112,19 @@ export function SupplierScreen() {
               })}
             </div>
           </Surface>
-          {/* المحرر الحقيقي (م1 §5.6) يُركَّب من «عدّل العرض» داخل ورقة
-              تفاصيل العرض نفسه (editListing) — وبطاقة «عرض جديد» في
-              الترويسة تفتح إنشاءه الكامل. */}
+          {/* المحرر الحقيقي (م1 §5.6) يُركَّب من «عدّل الإعلان» داخل ورقة
+              تفاصيل الإعلان نفسها (editListing) — وActionBar «أضف
+              إعلاناً» أسفل الشاشة يفتح إنشاءه الكامل. */}
         </Section>
+        {/* P6.2 (القراران 31 و32): فعل إنشاء الإعلان في شريط ثابت أسفل
+            الشاشة — الشاشة فرعية بلا TabBar. SimActionBar يقيس ارتفاعه
+            فيحجز نهاية الجسم مساحته (آخر المحتوى فوقه بها). */}
+        <SimActionBar>
+          <ActionBar
+            label="أضف إعلاناً"
+            onPress={() => dispatch({ type: 'ui/openSheet', id: 'newListing' })}
+          />
+        </SimActionBar>
       </div>
     </div>
   );

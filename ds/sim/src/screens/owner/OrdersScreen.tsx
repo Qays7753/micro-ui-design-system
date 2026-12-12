@@ -1,43 +1,43 @@
 /**
- * OrdersScreen — «الطلبات» (§2.2.5) — المجموعة 2 (MAIN-SCREENS-1.1 §4):
+ * OrdersScreen — «الطلبات» (§2.2.5) — المجموعة 2 (MAIN-SCREENS-1.1 §4
+ * + K3.3 تركيب المعيار):
  * طريقتا عرض لنفس الشاشة (بند 1: الترويسة ثابتة ولا رجوع، ورجوع أندرويد
- * يعود من التقويم إلى القائمة — ت6 جسر التاريخ):
+ * يعود من التقويم إلى القائمة — ت6 جسر التاريخ).
+ * فوقهما معًا (K3.3 من الأعلى):
+ * 1. سطر «اليوم» (L6، والقرار 3): `Surface` بـdensity القائمة فيه
+ *    `ObjectRow` واحد — نقطة «الآن» بالتراكوتا، وتسمية «طلبات اليوم»،
+ *    والعدد قيمة، وشارة المتأخرين في نهايته. لا HeroSurface في هذه
+ *    الشاشة (القرار 3).
+ * 2. صف الأفعال (P6.1، والقراران 4 و5): زرّا Button على الأرضية —
+ *    «أضف طلباً ليوم {اليوم المحدد}» أساسي بأيقونة plus، و«المنتجات»
+ *    ثانوي في نهاية الصف. بلا QuickActions pair (مهجور — N4).
  * - **التقويم (الافتراضي):** `PeriodSwitcher` بوضع الشهر وحده وفي نهايته
- *   بلاطة التبديل (`IconButton` secondary — `ViewListIcon` «اعرض كقائمة»)،
- *   ثم `MonthGrid` `mode="single"` `cellShape="square"` (تسمية الكود؛
- *   المواصفة 4.1 تقول kind=view ولا وجود لها في الكود — التحديد القابل
- *   للمس هو mode=single بالضبط) بشهره الكامل بحجمه الكامل (كل أسابيعه
- *   — قرار المالك 2026-12-08)، ثم طلبات اليوم المحدد تحته: عنوانه
- *   «الخميس 27/11» وعدده، وصفوفه `OrderRow` بالوقت — هذا كل شيء.
- * - **قرار المالك 2026-12-08 «التقويم بلا خط ساعات» (يتقدم على 4.1):**
- *   لا DayTimeline ولا خط ساعات في «الطلبات» أبدًا، حتى لو كانت
- *   للمواعيد مدة — اليوم المحدد تعرض طلباته صفوف OrderRow مرتبة
- *   بالوقت تحت الشبكة، واليوم الفارغ سطره «لا طلبات في هذا اليوم.»
- *   ورابط «طلب جديد لهذا اليوم» كما هو.
- * - **القائمة:** بلاطة التبديل وحدها (`CalendarIcon` «اعرض كتقويم»)
- *   ثم `AgendaList` من اليوم فصاعدًا، مجمّعة بالأيام بعناوينها، و«الطلبات
- *   المتأخرة» قسم مثبّت فوقها إن وُجدت (مانج 3.11 ن-خ27).
- * - المتأخرة: رابط «N متأخرة» في البطل يقفز إلى القائمة (§4.3) حيث
- *   القسم المثبّت؛ `WeekStrip` لا يُستعمل هنا (يبقى في المكتبة).
+ *   بلاطة التبديل، ثم `MonthGrid` `mode="single"` `cellShape="square"`،
+ *   ثم طلبات اليوم المحدد تحته بعنوانه رقماً وعدده.
+ * - **قرار المالك 2026-12-08 «التقويم بلا خط ساعات»:** لا DayTimeline في
+ *   «الطلبات» أبدًا.
+ * - **القائمة:** بلاطة التبديل وحدها ثم `AgendaList` من اليوم فصاعدًا،
+ *   و«الطلبات المتأخرة» قسم مثبّت فوقها إن وُجدت (مانج 3.11 ن-خ27).
+ * - **رابط «طلب جديد لهذا اليوم» تحت اليوم الفارغ حُذف** (L3 بند 2:
+ *   الفعل نفسه في مكانين) — صف الأفعال يفتح النموذج بتاريخ اليوم
+ *   المحدد (K3.3).
  * - التطبيق يحفظ آخر عرض اختاره المستخدم (localStorage — قرار 4.3).
  */
 import {
   AgendaList,
+  Button,
   CalendarIcon,
   ConfirmSheet,
-  HeroSurface,
   IconButton,
   MonthGrid,
-  NavOrdersIcon,
-  OrderIcon,
+  ObjectRow,
   OrderRow,
   PeriodSwitcher,
-  QuickActions,
+  PlusIcon,
   StatusBadge,
   Surface,
   Toast,
   Section,
-  ToneWaitingIcon,
   ViewListIcon,
 } from '@micro/ds';
 import type { AgendaDay, Tone } from '@micro/ds';
@@ -55,7 +55,7 @@ import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import { useToastExit } from '../../motion/toastMotion';
 import { scrollToTopOf } from '../../motion/scrollRestore';
 import { SIM_TODAY, orderStatusOf } from '../../data';
-import { agendaDayLabel } from '../../delivery/parts';
+import { agendaDayLabel, nextDayIso } from '../../delivery/parts';
 import { dateDisplay, time12 } from '../../format';
 import type { Order, OrderStatus } from '../../data/types';
 
@@ -275,6 +275,21 @@ export function OrdersScreen() {
     </IconButton>
   );
 
+  // K3.3 «تسمية «أضف طلباً» تتبع اليوم المحدد» — بقرار 36 (أسماء الأيام
+  // في رؤوس أعمدة التقويم وساعات العمل الأسبوعية وحدها): اليوم/الغد
+  // بكلمتيهما، وباقي الأيام تاريخاً رقماً «24/12»، وفي القائمة (لا يوم
+  // محدد) «لليوم». الاسم الكامل للقارئ بالتاريخ الكامل.
+  const selectedDmy = dateDisplay(selected) ?? '';
+  const addOrderLabel =
+    view === 'list'
+      ? 'أضف طلباً لليوم'
+      : selected === SIM_TODAY
+        ? 'أضف طلباً لليوم'
+        : selected === nextDayIso(SIM_TODAY)
+          ? 'أضف طلباً للغد'
+          : `أضف طلباً ليوم ${selectedDmy.split('/').slice(0, 2).join('/')}`;
+  const addOrderAria = `أضف طلباً ليوم ${selectedDmy}`;
+
   return (
     <SimEdgeBack>
     <div className="sim-screen" data-sim-screen-body="orders">
@@ -282,57 +297,50 @@ export function OrdersScreen() {
       <ContextBarShell variant="main" />
       <div className="sim-screen__body" {...staggerRootAttrs(stagger)}>
       <h1 className="sim-screen__h1">{SCREEN_NAMES.orders}</h1>
-      {/* MAIN-SCREENS 2.3 (P-20): بطل «طلبات اليوم» — عددها والسطر الثالث
-          بToneWaiting ثم رابط «N متأخرة» (يقفز إلى القائمة حيث قسمها
-          المثبّت — §4.3؛ P-12 ليس شاشة مستقلة في المحاكاة). بلا خط صغير
-          (العدادات بلا خط، 2.2 بند 4). */}
-      <HeroSurface
-        data-section-kind="now"
-        data-primary=""
-        label="طلبات اليوم"
-        value={String(todayCount)}
-        direction={
-          lateCount ? (
-            /* 2.3 (P-20) حرفيًا: ToneWaiting 14 ثم «N متأخرة» رابطًا — الأيقونة
-               نغمة الحقيقة الثانية بلا كلمة (الرابط بعدها هو النص). */
-            <ToneWaitingIcon size={14} />
-          ) : (
-            <span className="sim-hero-delta">
-              <ToneWaitingIcon size={14} />
-              <span>لا متأخرة</span>
-            </span>
-          )
-        }
-        debt={lateCount ? `${lateCount} متأخرة` : undefined}
-        onDismiss={() => {
-          // §4.3: القسم المثبّت في القائمة — الانتقال إلى طريقة العرض
-          // نفسها (نفس الشاشة، بند 1) لا شاشة أخرى.
-          if (state.ui.ordersView !== 'list') dispatch({ type: 'ui/ordersView', view: 'list' });
-        }}
-      />
-      {/* MAIN-SCREENS 3.4/3.5: زوج «طلب جديد» (أساسي بحد وحبر بتروليين) و
-          «المنتجات» (ثانوي نصي) — الأساسي يفتح ورقة الطلب، والثانوي
-          يفتح ورقة علامة «يُركَّب لاحقًا» (صفحة المنتجات P-21 ليست في
-          المحاكاة — علامة داخلية صادقة لا وجهة مبتدعة). */}
-      <QuickActions
-        layout="pair"
-        label="الإجراءات"
-        items={[
-          {
-            value: 'newOrder',
-            label: 'طلب جديد',
-            fullLabel: 'طلب جديد',
-            icon: <NavOrdersIcon weight="fill" />,
-          },
-          {
-            value: 'products',
-            label: 'المنتجات',
-            fullLabel: 'المنتجات',
-            icon: <OrderIcon size={20} />,
-          },
-        ]}
-        onPress={(v) => dispatch({ type: 'ui/openSheet', id: v === 'newOrder' ? 'newOrder' : 'products' })}
-      />
+      {/* L6 (والقرار 3): سطر «اليوم» بدل البطل — Surface بdensity القائمة
+          فيه ObjectRow واحد: نقطة «الآن» (dot-signal بالتراكوتا)، وتسمية
+          «طلبات اليوم»، والعدد قيمة amount-row، وشارة المتأخرين (waiting)
+          أو «لا متأخرة» في النهاية. ارتفاعه row-plain (صف الأيقونة)،
+          ورقمه لا يتكرر في ملخص آخر. */}
+      <Surface density="list" data-section-kind="now">
+        <ObjectRow
+          leading={<span className="sim-today-dot" aria-hidden="true" />}
+          label="طلبات اليوم"
+          value={String(todayCount)}
+          trailing={
+            lateCount ? (
+              <StatusBadge tone="waiting" label={`${lateCount} متأخر`} />
+            ) : (
+              <StatusBadge tone="neutral" label="لا متأخرة" />
+            )
+          }
+        />
+      </Surface>
+      {/* P6.1 (والقراران 4 و5): صف الأفعال — الأول أساسي بأيقونة plus،
+          والثاني وجهة ثانوية في نهاية الصف. على الأرضية مباشرة، يتمرر
+          مع المحتوى، ويلتف عند خط 200% (الأول فوق). فعل إنشاء الطلب في
+          هذا الصف وحده (L3 بند 2) — رابط اليوم الفارغ حُذف. */}
+      <div className="sim-actions-row" role="group" aria-label="إجراءات الطلبات">
+        <Button
+          variant="primary"
+          size="sm"
+          mode="canvas"
+          leading={<PlusIcon size={20} />}
+          aria-label={addOrderAria}
+          onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOrder' })}
+        >
+          {addOrderLabel}
+        </Button>
+        <Button
+          variant="secondary"
+          size="sm"
+          mode="canvas"
+          className="sim-actions-row__end"
+          onPress={() => dispatch({ type: 'ui/openSheet', id: 'products' })}
+        >
+          المنتجات
+        </Button>
+      </div>
       <OrdersViewFade
         activeKey={view}
         bodies={{
@@ -366,6 +374,9 @@ export function OrdersScreen() {
               أسماء الأيام في رؤوس أعمدة التقويم وساعات العمل وحدها) وعدده
               رقماً، وصفوفه بالوقت (قرار المالك 2026-12-08: لا DayTimeline
               ولا خط ساعات في «الطلبات» أبدًا). */}
+          {/* (رابط «طلب جديد لهذا اليوم» حُذف — L3 بند 2: صف الأفعال فوق
+              الشبكة يفتح النموذج بتاريخ اليوم المحدد نفسه، فلا فعل في
+              مكانين.) */}
           <Section
             label={dateDisplay(selected)?.split('/').slice(0, 2).join('/') ?? ''}
             caption={selectedOrders.length}
@@ -397,18 +408,12 @@ export function OrdersScreen() {
                 </div>
               </Surface>
             ) : (
-              /* §4.1: يوم بلا طلبات — سطر caption ثم رابط «طلب جديد لهذا
-                 اليوم» بتاريخه يفتح ورقة الطلب. */
+              /* §4.1: يوم بلا طلبات — سطره وحده؛ إنشاء الطلب في صف
+                 الأفعال فوق الشبكة (بالتاريخ المحدد). */
               <p className="sim-orders-empty">لا طلبات في هذا اليوم.</p>
             )}
           </Section>
-          {!selectedOrders.length ? (
-            <div className="sim-orders-newlink">
-              <button type="button" className="sim-text-link" onClick={() => dispatch({ type: 'ui/openSheet', id: 'newOrder' })}>
-                طلب جديد لهذا اليوم
-              </button>
-            </div>
-          ) : null}
+
             </>
           ),
           list: (

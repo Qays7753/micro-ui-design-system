@@ -510,6 +510,16 @@ body {
   );
 }
 
+/* P6.2 (S2): شريط الفعل على مستوى الشاشة — حجز مساحته الفعلية في نهاية
+   جسم الشاشة + scroll-end-padding («آخر المحتوى فوقه بها»)؛ القياس الحي
+   --sim-actionbar-h من SimActionBar (م2-ب نفسها: لا قيمة ثابتة تتخلف
+   عن خط 200%). أشرطة الأوراق داخل الورقة نفسها (23.15) لا تمرّ من هنا. */
+.sim-app--shell[data-sim-actionbar-live] .sim-screen__body {
+  padding-block-end: calc(
+    var(--sim-actionbar-h, var(--mds-size-control-sm)) + env(safe-area-inset-bottom) + var(--mds-layout-scroll-end-padding)
+  );
+}
+
 /* The date caption under the اليوم header (10.2 (1)). */
 .sim-screen__date {
   margin: 0;
@@ -1460,9 +1470,10 @@ button.sim-later--tap {
   white-space: nowrap;
 }
 
-/* MAIN-SCREENS 4.1 (المجموعة 2) — سطر بلاطة تبديل العرض في القائمة
-   (في التقويم البلاطة داخل PeriodSwitcher نفسه)، وسطر اليوم الفارغ
-   ورابط «طلب جديد لهذا اليوم» تحته. */
+/* MAIN-SCREENS 4.1 (المجموعة 2) + K3.3 — سطر بلاطة تبديل العرض في
+   القائمة (في التقويم البلاطة داخل PeriodSwitcher نفسه)، وسطر اليوم
+   الفارغ تحته (رابط «طلب جديد لهذا اليوم» حُذف — L3 بند 2: صف الأفعال
+   فوقه يفتح النموذج بتاريخ اليوم المحدد). */
 .sim-view-toggle-row {
   display: flex;
   justify-content: flex-end;
@@ -1476,22 +1487,31 @@ button.sim-later--tap {
   font: var(--mds-type-caption);
 }
 
-.sim-orders-newlink {
+/* ── S2: صف الأفعال (P6.1) وسطر «اليوم» (L6) ──────────────────────── */
+
+/* P6.1: زرّا Button على الأرضية مباشرة — الأول (الفعل) في البداية،
+   والثاني (وجهة) في نهاية الصف بفجوة بينهما (الفراغ يقول إنهما نوعان).
+   يلتف عند خط 200% (الأول في السطر الأول والثاني تحته في البداية —
+   بلا قص ولا تمرير أفقي)، وبين الزرين touch-gap-min على الأقل. */
+.sim-actions-row {
   display: flex;
-  justify-content: center;
-  padding-block: var(--mds-space-4) var(--mds-space-16);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-layout-touch-gap-min);
 }
 
-/* رابط نصي داخل المحتوى (طلب جديد لهذا اليوم) — حبر brand-text على
-   canvas ولمسة 48 حقيقية: البلاطة المرئية نص بحشوة عمودية 12. */
-.sim-text-link {
-  min-height: var(--mds-size-touch-min);
-  padding-inline: var(--mds-space-16);
-  background: none;
-  border: 0;
-  color: var(--mds-color-brand-text);
-  font: var(--mds-type-label-strong);
-  cursor: pointer;
+.sim-actions-row__end {
+  margin-inline-start: auto;
+}
+
+/* L6: نقطة «الآن» في بداية سطر «اليوم» — dot-signal بالتراكوتا داخل
+   خانة أيقونة الصف (ت4: صف أيقونة — ارتفاعه row-plain). */
+.sim-today-dot {
+  display: inline-block;
+  width: var(--mds-size-dot-signal);
+  height: var(--mds-size-dot-signal);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-signal);
 }
 
 /* ══ المجموعة 3 (MAIN-SCREENS-1.1 §5): محتوى لوحة الحساب ════════════════
