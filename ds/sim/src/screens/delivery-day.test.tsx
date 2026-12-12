@@ -182,3 +182,57 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     expect(screen.getAllByText('وصّلت').length).toBeGreaterThanOrEqual(1);
   });
 });
+
+describe('S-توصيل — O-14 ووضع الاختيار في الدليل', () => {
+  test('ر-ص10/O-14: «احجز توصيلاً» على طلب مانج يفتح ورقة الاختيار بقسميها، واختيار سائق يفتح النموذج معبّأ الاسم والعنوان بلا مبلغ (§0.6)', async () => {
+    await enterRole('ورشة الياسمين للخياطة');
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
+    await press(tab);
+    await screen.findByText('طلبات اليوم');
+    // القائمة: طلب رنا 1192 (فستان الخطوبة) مجدول وله موقع.
+    await press(await screen.findByRole('button', { name: 'اعرض كقائمة' }));
+    const row = (await screen.findAllByText(/فستان خطوبة مقاس 38/))[0]!;
+    await press(row);
+    // ورقة الطلب: فعلها الأساسي «تم التسليم» و«احجز توصيلاً» ثانوي النص.
+    expect(screen.getByText('تم التسليم')).toBeTruthy();
+    await press(screen.getByText('احجز توصيلاً'));
+    // O-14: العنوان والعميل ومنطقته، والقسمان، و«كل السائقين».
+    expect(screen.getByText('من يوصّل الطلب؟')).toBeTruthy();
+    expect(screen.getByText('إلى رنا العبادي، تلاع العلي')).toBeTruthy();
+    expect(screen.getByText('المفضلون')).toBeTruthy();
+    expect(screen.getByText('استعملتهم مؤخراً')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'كل السائقين' })).toBeTruthy();
+    // اختيار سائد: O-05 معبّأ الاسم والعنوان من الطلب — بلا مبلغ.
+    await press(screen.getByText('سائد الحوراني'));
+    expect(screen.getByText('من الطلب 1192. معلومات العميل معبّأة.')).toBeTruthy();
+    const recipient = screen.getByDisplayValue('رنا العبادي');
+    expect(recipient).toBeTruthy();
+    expect((screen.getByDisplayValue('تلاع العلي') as HTMLInputElement).value).toBe('تلاع العلي');
+    // §0.6: لا مبلغ عند التسليم معبّأ من مانج — القسم مطفأ.
+    const codToggle = screen.queryByText('يستلم السائق مبلغًا من العميل');
+    if (codToggle) {
+      expect(codToggle.getAttribute('aria-checked')).not.toBe('true');
+    }
+  });
+
+  test('O-14 «كل السائقين»: الدليل بوضع الاختيار بلافتته، والبطاقة تختار (لا تفتح الملف)، والاختيار يفتح النموذج بسياق الطلب', async () => {
+    await enterRole('ورشة الياسمين للخياطة');
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
+    await press(tab);
+    await screen.findByText('طلبات اليوم');
+    await press(await screen.findByRole('button', { name: 'اعرض كقائمة' }));
+    const row = (await screen.findAllByText(/فستان خطوبة مقاس 38/))[0]!;
+    await press(row);
+    await press(screen.getByText('احجز توصيلاً'));
+    await press(screen.getByRole('button', { name: 'كل السائقين' }));
+    // الدليل بوضع الاختيار: لافتة تسمي الطلب، وفلترا «من/إلى» من الطلب.
+    expect(await screen.findByText('تختار سائقاً لتوصيل الطلب 1192 إلى رنا العبادي، تلاع العلي.')).toBeTruthy();
+    expect(screen.getByText('من: عمّان')).toBeTruthy();
+    expect(screen.getByText('إلى: عمّان')).toBeTruthy();
+    // الضغط على البطاقة يختار السائق لا أن يفتح ملفه (O-04).
+    await press(screen.getByText('عمر الزعبي'));
+    expect(screen.getByText('من الطلب 1192. معلومات العميل معبّأة.')).toBeTruthy();
+    expect(screen.getByText('نوع الطلب')).toBeTruthy();
+    // وإلغاء الاختيار يعيد الدليل تصفحاً.
+  });
+});

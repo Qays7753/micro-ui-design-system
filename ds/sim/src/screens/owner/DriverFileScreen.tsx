@@ -35,33 +35,15 @@ import { driverNumber } from '../../data/bookings';
 import { moneyText } from '../parts';
 import type { BookingDriver } from '../../data/bookings';
 import { driverPhoto } from '../../delivery/parts';
-import type { BookingDraft } from '../../delivery/types';
+import { initialDraftFor, PROJECT_LOCATION } from '../../delivery/drafts';
 import { SCREEN_NAMES } from '../../texts';
 import { SimActionBar } from '../../shell/SimActionBar';
 
-/** موقع المشروع من بيانات المحاكاة (نفس قيم طبقة الحجوزات). */
-export const PROJECT_LOCATION: Record<'yasmine' | 'reef', { governorate: string; area: string; address: string }> = {
-  yasmine: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز' },
-  reef: { governorate: 'عمّان', area: 'تلاع العلي', address: 'مجمع الصالون، المدخل الخلفي' },
-};
+// المسودة وموقع المشروع انتقلا إلى delivery/drafts.ts (تشاركهما O-14
+// و«أرسل لسائق آخر» و«احجز الطلب نفسه») — يُعاد تصديرهما لاستدعائهما القائم.
+export { initialDraftFor, PROJECT_LOCATION } from '../../delivery/drafts';
 
-/** مسودة ابتدائية لسائق ومشروع (O-05 يفتح معبّأ السائق وموقع المشروع). */
-export function initialDraftFor(driverId: string, project: 'yasmine' | 'reef'): BookingDraft {
-  const loc = PROJECT_LOCATION[project];
-  return {
-    driverId,
-    kind: 'toCustomer',
-    from: { ...loc, contactName: '', contactPhone: '', isProjectLocation: true },
-    to: { governorate: '', area: '', address: '', recipientName: '', recipientPhone: '' },
-    readyDate: '2026-11-27',
-    readyTime: '16:00',
-    deliveryDate: '2026-11-27',
-    arrival: null,
-    load: { category: 'أقمشة', weight: '', pieces: 1, description: '' },
-    cod: null,
-    notes: '',
-  };
-}
+/** موقع المشروع ومسودته يعيشان في delivery/drafts.ts الآن (فوق). */
 
 export function DriverFileScreen() {
   const state = useSim();
@@ -268,6 +250,8 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
           <ActionBar
             label="احجز توصيلاً"
             onPress={() => {
+              // مسودة جديدة: لا يلغي أي حجز قائم (editOf نظيف).
+              dispatch({ type: 'delivery/editOf', bookingId: null });
               dispatch({ type: 'delivery/draft', draft: initialDraftFor(driver.id, state.project) });
               dispatch({ type: 'ui/openSheet', id: 'bookingForm' });
             }}

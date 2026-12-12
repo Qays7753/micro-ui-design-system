@@ -1985,3 +1985,36 @@ button.sim-later--tap {
 .sim-admin-links {
   margin-block-start: var(--mds-space-8);
 }
+
+/* ── S-توصيل: وضع الاختيار في الدليل (O-01) وورقة O-14 ─────────────── */
+
+/* لافتة سياق وضع الاختيار فوق فلاتر الدليل: اللافتة وزر إلغائها صف
+   واحد يلتف عند خط 200% — فجوة الجسم لا أكثر. */
+.sim-delivery-selection {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  flex-wrap: wrap;
+}
+
+.sim-delivery-selection .mds-inline-banner {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* عنوان O-14: «إلى {العميل}، {المنطقة}» — caption ثانوي فوق القسمين. */
+.sim-driverpick-caption {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+}
+
+/* «لهذا الطريق» تحت سعر الطريق في صف O-14 — السطر الثاني لعمود النهاية. */
+.sim-driverpick-route {
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}

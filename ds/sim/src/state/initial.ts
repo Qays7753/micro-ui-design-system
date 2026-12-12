@@ -37,7 +37,7 @@ export function initialDeliveryUi(): DeliveryUiState {
     openDriverId: null,
     openBookingId: null,
     driverSegment: 'requests',
-    selectionFor: null,
+    selection: null,
     draft: null,
     editOf: null,
     guestSegment: 'market',
