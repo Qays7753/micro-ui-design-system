@@ -2,6 +2,10 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { Gallery } from './Gallery';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { BackIcon, SaveIcon, ShareIcon } from '../../icons';
+
 
 /** A press = pointerdown+up (use-press) and click (onClick buttons). */
 const press = (el: Element) => {
@@ -158,5 +162,41 @@ describe('Gallery viewer (ADDENDUM §1.2)', () => {
     expect(onChange).toHaveBeenCalledWith(0);
     fireEvent.keyDown(window, { key: '+' });
     expect(screen.getByRole('button', { name: ar['gallery.zoomOut'].text }).hasAttribute('disabled')).toBe(false);
+  });
+});
+
+describe('Gallery market options (A9 — السوق 2.1.3)', () => {
+  it('bleed: الصورة بعرض الشاشة بلا استدارة (فحص 38: الشريط بلا حواف)', () => {
+    const { container } = render(
+      <Gallery items={FOUR} value={0} bleed />,
+    );
+    const root = container.querySelector('.mds-gallery--bleed');
+    expect(root).toBeTruthy();
+    const css = readFileSync(join(__dirname, 'Gallery.css'), 'utf8');
+    expect(css).toContain('border-radius: 0');
+    expect(css).toContain('margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone))');
+  });
+
+  it('overlays: زرا البداية والنهاية فوق الصورة قبلها في ترتيب التركيز', () => {
+    const { container } = render(
+      <Gallery
+        items={FOUR}
+        value={0}
+        bleed
+        overlays={{ start: <BackIcon size={24} />, end: <><SaveIcon size={24} /><ShareIcon size={24} /></> }}
+      />,
+    );
+    const overlays = container.querySelector('.mds-gallery-overlays');
+    expect(overlays).toBeTruthy();
+    expect(overlays?.querySelectorAll('svg')).toHaveLength(3);
+    // الأزرار قبل الصور في ترتيب التركيز (DOM قبل الشريط)
+    const strip = container.querySelector('.mds-gallery-strip');
+    expect(overlays?.compareDocumentPosition(strip!)).toBe(4 /* FOLLOWING */);
+  });
+
+  it('بلا bleed ولا overlays كما كان تماماً', () => {
+    const { container } = render(<Gallery items={FOUR} value={0} />);
+    expect(container.querySelector('.mds-gallery--bleed')).toBeNull();
+    expect(container.querySelector('.mds-gallery-overlays')).toBeNull();
   });
 });

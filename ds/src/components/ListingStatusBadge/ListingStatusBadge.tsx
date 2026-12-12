@@ -56,13 +56,16 @@ export function ListingStatusBadge({
   ref,
   ...rest
 }: ListingStatusBadgeProps) {
+  if (!state && !tone) {
+    throw new Error('ListingStatusBadge: pass tone or state (one of the two is required)');
+  }
   // ق1: a rejection without its reason is a caller bug — the test
   // asserts the guard; keep it env-free so no node types leak in.
   if (state ? (REQUIRES_CAPTION.has(state) && !caption) : (tone === 'rejected' && !caption)) {
     throw new Error('ListingStatusBadge: this state requires its reason caption (rule Q1)');
   }
-  const word = state ? (label ?? '') : t(WORD[tone]);
-  const badgeTone = state ? MARKET[state]!.tone : TONE[tone];
+  const word = state ? (label ?? '') : t(WORD[tone!]);
+  const badgeTone = state ? MARKET[state]!.tone : TONE[tone!];
   const reason = state ? caption : (tone === 'rejected' ? caption : undefined);
   return (
     <div
