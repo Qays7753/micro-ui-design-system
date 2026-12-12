@@ -168,6 +168,10 @@ export interface Order {
   id: string;
   project: ProjectId;
   customer: string;
+  /** موقع العميل (S-توصيل، O-14): ينقل إلى نموذج الحجز الاسم والعنوان
+   *  فقط — لا أي مبلغ ينتقل بين التوصيل ومانج في أي اتجاه (التوصيل 3.3
+   *  §0.6). بلا موقع = لا يُعرض زر «احجز توصيلاً» على الطلب. */
+  location?: { governorate: string; area: string; address?: string };
   content: string;
   /** Integer fils, null when missing. */
   price: number | null;
