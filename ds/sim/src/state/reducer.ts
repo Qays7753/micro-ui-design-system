@@ -499,24 +499,47 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // المستخدم — مغادرة الطلبات لم تعد تعيد طريقة العرض (كانت 0.3.14
       // تعيدها إلى القائمة حين كانت الافتراض)؛ مدخل التقويم في التاريخ
       // يظل يمثل التبديل ويوازنه رجوع المتصفح.
+      // M5 + #56 — kind يحمل طريقة الوصول للانتقال (ح08/ح10): كل forward
+      // يدفع الشاشة التي غادرها على سلسلة الرجوع (navStack) فيعمل الرجوع
+      // بعد أي عمق (كان M5-أ يربط أول forward وحده فيصفّر الثاني الشاشةَ
+      // الأم ويحاصر المستخدم)؛ التبويب يصفّر السلسلة كلها. from الصريح
+      // (7191b507) يستبدل رأس السلسلة كما كان يستبدل prevScreen وحده.
       const kind = action.kind ?? 'tab';
-      const sub = kind === 'forward' && state.ui.prevScreen === null;
+      if (kind === 'tab') {
+        return {
+          ...state,
+          ui: { ...state.ui, screen: action.screen, navKind: 'tab', prevScreen: null, navStack: [] },
+        };
+      }
+      // forward — دفع الشاشة المغادَرة (أو from الصريح) على السلسلة.
+      const from = action.from ?? state.ui.screen;
       return {
         ...state,
         ui: {
           ...state.ui,
           screen: action.screen,
-          navKind: kind,
-          prevScreen: action.from ?? (sub ? state.ui.screen : null),
+          navKind: 'forward',
+          prevScreen: from,
+          navStack: [...state.ui.navStack, from],
         },
       };
     }
     case 'ui/back': {
-      // M5 ح09 — الرجوع إلى الشاشة التي جاءت منها الشاشة الفرعية.
+      // #56 — الرجوع خطوة خطوة: يخرج آخر شاشة من السلسلة ويعود إليها،
+      // وما تحتها يبقى فيصلح الرجوع الثاني (كان M5 ح09 يعيّن null فيتوقف
+      // الرجوع بعد مستوى واحد). prevScreen يظل رأس السلسلة الصحيح.
       if (state.ui.prevScreen === null) return state;
+      const navStack = state.ui.navStack.slice(0, -1);
+      const prevScreen = navStack.length ? navStack[navStack.length - 1] : null;
       return {
         ...state,
-        ui: { ...state.ui, screen: state.ui.prevScreen, navKind: 'back', prevScreen: null },
+        ui: {
+          ...state.ui,
+          screen: state.ui.prevScreen,
+          navKind: 'back',
+          prevScreen,
+          navStack,
+        },
       };
     }
     case 'ui/askPrefill':

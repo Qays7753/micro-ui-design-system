@@ -56,8 +56,15 @@ export interface UiState {
   screen: Screen;
   /** M5 — how this screen arrived: تبويب (الافتراضي) أو forward (شاشة فرعية) أو back. */
   navKind: NavKind;
-  /** M5 — الشاشة الفرعية تعرف الشاشة التي جاءت منها ليرجع إليها (ui/back وuseEdgeBack). */
+  /** M5 — الشاشة الفرعية تعرف الشاشة التي جاءت منها ليرجع إليها (ui/back وuseEdgeBack):
+   *  رأس سلسلة الرجوع (#56) — آخر عنصر في navStack دائماً. */
   prevScreen: Screen | null;
+  /** #56 (DIAGNOSIS) — سلسلة الرجوع الحقيقية: كل انتقال forward يدفع
+   *  الشاشة التي غادرها (أو `from` الصريح) على السلسلة، وكل ui/back يخرج
+   *  آخرها — فالرجوع يعمل بعد أي عمق (تبويب ← فرعية ← نموذج ← تفاصيل)
+   *  خطوة خطوة، لا مستوى واحداً فقط كما كان M5-أ. الرجوع إلى رأس السلسلة
+   *  هو prevScreen، والتبويب يصفّرها كلها. */
+  navStack: Screen[];
   /** The calendar's selected day (ر3.2). */
   selectedDate: string | null;
   /** ملاحظات المالك 0.3.14 (بند 1) — «القائمة» و«التقويم» طريقتا عرض لنفس
