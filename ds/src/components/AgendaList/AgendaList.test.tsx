@@ -158,3 +158,18 @@ describe('AgendaList overscroll (DIAGNOSIS-PHONE #48 — L9)', () => {
     expect(tall.querySelector('.mds-agenda-list-scroll')).not.toBeNull();
   });
 });
+
+describe('AgendaList mark† (A7 — C5)', () => {
+  it('default: the rows carry the customer letter mark (today\'s anatomy)', () => {
+    const { container } = render(<AgendaList items={DAYS} />);
+    expect(container.querySelector('.mds-entity-mark')).not.toBeNull();
+    expect(container.querySelector('.mds-entity-mark-initial')).not.toBeNull();
+  });
+
+  it('mark=false: the rows render with NO EntityMark — row-plain (C5)', () => {
+    const { container } = render(<AgendaList items={DAYS} mark={false} />);
+    expect(container.querySelector('.mds-entity-mark')).toBeNull();
+    // the row's own text still rides
+    expect(screen.getByText('خالد الزعبي')).not.toBeNull();
+  });
+});

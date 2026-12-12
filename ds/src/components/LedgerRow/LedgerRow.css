@@ -25,6 +25,13 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* A7 (`mark`†): the opted-in mark becomes the grid's FIRST column — the
+   ObjectRow 72 anatomy (mark → text → amount); the amount's own
+   fit-content track keeps its cap untouched. */
+.mds-ledger-row--with-mark {
+  grid-template-columns: auto minmax(0, 1fr) fit-content(calc(50% - var(--mds-layout-row-gap)));
+}
+
 .mds-ledger-row--pressed {
   background-color: var(--mds-color-surface-pressed);
 }

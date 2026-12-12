@@ -22,6 +22,11 @@ export interface TransferRowProps
   caption?: string;
   /** The amount; Money renders it with NO sign (§2.2 ق1). */
   value: MoneyInput;
+  /** A7 (`mark`† on the operational rows): when set, the row renders the
+   *  party's EntityMark (its letter from this string) INSTEAD of the
+   *  transfer icon. The default stays the icon exactly (C5: the
+   *  operational money rows carry no entity mark; the host opts in). */
+  mark?: string;
   /** The time text under the amount. */
   time?: string;
   /** Fires when the row is pressed (opens the transfer's sheet). */

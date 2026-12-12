@@ -53,3 +53,22 @@ describe('TransferRow (BATCH2-SPECS §2.2)', () => {
     expect(container.textContent).not.toContain('45');
   });
 });
+
+describe('TransferRow mark† (A7 — C5)', () => {
+  it('default: the transfer icon rides — no party letter (C5 operational form)', () => {
+    const { container } = render(
+      <TransferRow from="درج الكاش" to="الحساب البنكي" value={35} />,
+    );
+    expect(container.querySelector('.mds-entity-mark-initial')).toBeNull();
+    expect(container.querySelector('.mds-entity-mark svg')).not.toBeNull();
+  });
+
+  it('mark: the party\'s letter replaces the transfer icon', () => {
+    const { container } = render(
+      <TransferRow from="درج الكاش" to="الحساب البنكي" value={35} mark="سلمى الحوراني" />,
+    );
+    const initial = container.querySelector('.mds-entity-mark-initial');
+    expect(initial?.textContent).toBe('س');
+    expect(container.querySelector('.mds-entity-mark svg')).toBeNull();
+  });
+});

@@ -26,6 +26,7 @@ export function TransferRow({
   to,
   caption,
   value,
+  mark,
   time,
   onPress,
   onLongPress,
@@ -91,8 +92,11 @@ export function TransferRow({
       {...pressProps}
       {...rest}
     >
-      <EntityMark>
-        <TransferIcon size={24} />
+      <EntityMark value={mark}>
+        {/* A7 (`mark`†): the party's letter through `value` when the host
+            opts in; the transfer icon (the default) stays C5's operational
+            form — `children` takes precedence, so the letter rides `value`. */}
+        {mark === undefined ? <TransferIcon size={24} /> : null}
       </EntityMark>
       <span className="mds-object-row-text">
         <span className="mds-object-row-title mds-type-body-strong">

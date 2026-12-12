@@ -66,3 +66,25 @@ describe('MovementRow (BATCH2-SPECS §2.1)', () => {
     expect(row.getAttribute('aria-label')?.startsWith(ar['sr.movementRowOut'].text)).toBe(true);
   });
 });
+
+describe('MovementRow mark† (A7 — C5)', () => {
+  it('default: the movement icon rides — no party letter (C5 operational form)', () => {
+    const { container } = render(
+      <MovementRow label="أبو محمد (بقالة النور)" caption="درج الكاش" value={35} direction="out" />,
+    );
+    // the icon rides as the mark's content; no letter initial node
+    expect(container.querySelector('.mds-entity-mark-initial')).toBeNull();
+    expect(container.querySelector('.mds-entity-mark svg')).not.toBeNull();
+  });
+
+  it('mark: the party\'s letter replaces the movement icon', () => {
+    const { container } = render(
+      <MovementRow label="أبو محمد (بقالة النور)" caption="درج الكاش" value={35} direction="out" mark="سلمى الحوراني" />,
+    );
+    const initial = container.querySelector('.mds-entity-mark-initial');
+    expect(initial).not.toBeNull();
+    expect(initial?.textContent).toBe('س');
+    // the movement icon is gone
+    expect(container.querySelector('.mds-entity-mark svg')).toBeNull();
+  });
+});

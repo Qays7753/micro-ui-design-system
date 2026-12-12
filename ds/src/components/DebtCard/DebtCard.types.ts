@@ -36,6 +36,11 @@ export interface DebtCardProps
   tone?: 'overdue' | 'done';
   /** The mark's verification tone when it carries one (23.24(4)). */
   markTone?: Tone;
+  /** A7 (`mark`† on the operational rows): `false` hides the party's
+   *  EntityMark — the text starts the row (C5's operational form). The
+   *  default keeps the mark exactly as today; the host opts out where
+   *  the screen's context does not need the party's face. */
+  mark?: boolean;
   /** The ONE compact secondary button («سجّل دفعة») — hidden when done. */
   action?: ReactNode;
   /** Fires when the card itself is pressed. */

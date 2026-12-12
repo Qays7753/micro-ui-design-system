@@ -28,6 +28,7 @@ export function AgendaList({
   pinned,
   initialDate,
   onReachStart,
+  mark = true,
   state = 'idle',
   className,
   id,
@@ -144,6 +145,7 @@ export function AgendaList({
                 value={<bdi dir="ltr">{row.time}</bdi>}
                 trailing={row.badge ?? (row.tone ? <StatusBadge tone={row.tone} /> : undefined)}
                 onPress={row.onPress}
+                leading={mark === false ? false : row.label}
               />
             ))}
           </Surface>

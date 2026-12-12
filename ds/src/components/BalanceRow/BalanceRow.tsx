@@ -14,6 +14,7 @@
  */
 import { t } from '../../i18n/ar';
 import { usePress } from '../../lib/use-press';
+import { EntityMark } from '../EntityMark/index';
 import { Money } from '../Money/index';
 import type { BalanceRowProps } from './BalanceRow.types';
 import './BalanceRow.css';
@@ -44,6 +45,7 @@ export function BalanceRow({
   ageDays,
   mode = 'compact',
   layout = 'row',
+  mark,
   onPress,
   className,
   id,
@@ -78,13 +80,21 @@ export function BalanceRow({
       ref={ref}
       id={id}
       style={style}
-      className={['mds-balance-row', isPressed ? 'mds-balance-row--pressed' : '', className]
+      className={[
+        'mds-balance-row',
+        layout === 'row' && mark !== undefined ? 'mds-balance-row--with-mark' : '',
+        isPressed ? 'mds-balance-row--pressed' : '',
+        className,
+      ]
         .filter(Boolean)
         .join(' ')}
       data-ds-check="balance-row"
       {...rest}
       {...pressProps}
     >
+      {/* A7 (`mark`†): the party's EntityMark when the host opts in — the
+          72 row-with-mark anatomy; NO mark stays the default (C5). */}
+      {layout === 'row' && mark !== undefined ? <EntityMark value={mark} /> : null}
       <span className="mds-balance-row-text">
         <span className="mds-balance-row-name mds-type-body-strong">{label}</span>
         <span className="mds-balance-row-caption mds-type-caption">

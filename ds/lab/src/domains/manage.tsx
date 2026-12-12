@@ -121,6 +121,13 @@ function LedgerRowGarden() {
           />
         </Surface>
       </div>
+      {/* A7 (`mark`†): the party's EntityMark opted in — the 72
+          row-with-mark anatomy (the default keeps NO mark exactly, C5). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
+        <Surface>
+          <LedgerRow label="بيع أو طلب" caption={['سلمى الحوراني', 'نقد']} amount={{ value: 25, direction: 'in' }} mark="سلمى الحوراني" />
+        </Surface>
+      </div>
     </div>
   );
 }
@@ -136,6 +143,14 @@ function BalanceRowGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.sentence')}</span>
         <Surface>
           <BalanceRow label="سلمى الحوراني" amount={15} ageDays={5} layout="sentence" />
+        </Surface>
+      </div>
+      {/* A7 (`mark`†): the party's EntityMark opted in on the ROW layout —
+          the 72 row-with-mark anatomy; the sentence ignores it; the
+          default keeps NO mark exactly (C5). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
+        <Surface>
+          <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} mark="سلمى الحوراني" />
         </Surface>
       </div>
     </div>

@@ -137,6 +137,22 @@ function AgendaListGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
         <AgendaList items={[]} />
       </div>
+      {/* A7 (`mark`†): mark=false renders the rows with NO EntityMark —
+          the row-plain anatomy (C5's operational form; the default keeps
+          the customer letter exactly). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOff')}</span>
+        <AgendaList
+          mark={false}
+          items={[
+            {
+              label: 'اليوم · الجمعة 27/11',
+              rows: [
+                { label: 'خالد الزعبي', caption: 'تفصيل قميص', time: '11:05 ص', tone: 'done', onPress: () => { setOpen('خالد'); setPresses((n) => n + 1); } },
+              ],
+            },
+          ]}
+        />
+      </div>
       <div className="lab-row lab-row--full" role="status"><span className="lab-label">{t('state.opened')}: {opened} ({presses})</span></div>
     </div>
   );

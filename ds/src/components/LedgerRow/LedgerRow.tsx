@@ -12,6 +12,7 @@
  *   <ملغاة إن وُجدت>» — the words ride Money's own sr machinery.
  */
 import { usePress } from '../../lib/use-press';
+import { EntityMark } from '../EntityMark/index';
 import { Money } from '../Money/index';
 import { StatusBadge } from '../StatusBadge/index';
 import type { LedgerCaptionPart, LedgerRowProps } from './LedgerRow.types';
@@ -21,6 +22,7 @@ export function LedgerRow({
   label,
   caption,
   amount,
+  mark,
   cancelled,
   onPress,
   className,
@@ -36,13 +38,21 @@ export function LedgerRow({
       ref={ref}
       id={id}
       style={style}
-      className={['mds-ledger-row', isPressed ? 'mds-ledger-row--pressed' : '', className]
+      className={[
+        'mds-ledger-row',
+        mark !== undefined ? 'mds-ledger-row--with-mark' : '',
+        isPressed ? 'mds-ledger-row--pressed' : '',
+        className,
+      ]
         .filter(Boolean)
         .join(' ')}
       data-ds-check="ledger-row"
       {...rest}
       {...pressProps}
     >
+      {/* A7 (`mark`†): the party's EntityMark when the host opts in — the
+          72 row-with-mark anatomy; NO mark stays the default (C5). */}
+      {mark !== undefined ? <EntityMark value={mark} /> : null}
       <span className="mds-ledger-row-text">
         <span className="mds-ledger-row-first">
           <span className="mds-ledger-row-title mds-type-body-strong">{label}</span>

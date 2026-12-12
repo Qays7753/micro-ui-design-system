@@ -56,3 +56,29 @@ describe('BalanceRow (MANAGE-SPECS 2.8)', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('BalanceRow mark† (A7 — C5)', () => {
+  it('default row: NO mark — the text starts the row (C5 operational form)', () => {
+    const { container } = render(
+      <BalanceRow label="أبو محمد (بقالة النور)" caption="بيع" amount={45} ageDays={3} />,
+    );
+    expect(container.querySelector('.mds-entity-mark')).toBeNull();
+    expect(container.querySelector('.mds-balance-row--with-mark')).toBeNull();
+  });
+
+  it('mark: the party\'s EntityMark rides — the 72 row-with-mark anatomy', () => {
+    const { container } = render(
+      <BalanceRow label="أبو محمد (بقالة النور)" caption="بيع" amount={45} ageDays={3} mark="سلمى الحوراني" />,
+    );
+    const initial = container.querySelector('.mds-entity-mark-initial');
+    expect(initial?.textContent).toBe('س');
+    expect(container.querySelector('.mds-balance-row--with-mark')).not.toBeNull();
+  });
+
+  it('the sentence layout ignores mark (row-plain)', () => {
+    const { container } = render(
+      <BalanceRow label="أبو محمد" amount={45} ageDays={3} layout="sentence" mark="سلمى الحوراني" />,
+    );
+    expect(container.querySelector('.mds-entity-mark')).toBeNull();
+  });
+});

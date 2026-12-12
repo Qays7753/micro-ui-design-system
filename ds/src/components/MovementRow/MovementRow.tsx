@@ -33,6 +33,7 @@ export function MovementRow({
   caption,
   value,
   direction,
+  mark,
   draft = false,
   time,
   onPress,
@@ -105,8 +106,18 @@ export function MovementRow({
       {...pressProps}
       {...rest}
     >
-      <EntityMark>
-        {direction === 'in' ? <MovementInIcon size={24} /> : <MovementOutIcon size={24} />}
+      <EntityMark
+        value={mark}
+      >
+        {/* A7 (`mark`†): the party's letter rides through `value` when the
+            host opts in; the movement icon (the default) stays C5's
+            operational form — `children` takes precedence, so the letter
+            must ride `value`. */}
+        {mark === undefined
+          ? direction === 'in'
+            ? <MovementInIcon size={24} />
+            : <MovementOutIcon size={24} />
+          : null}
       </EntityMark>
       <span className="mds-object-row-text">
         <span className="mds-object-row-title mds-type-body-strong">{label}</span>

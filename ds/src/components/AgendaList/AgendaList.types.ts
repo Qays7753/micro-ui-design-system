@@ -51,6 +51,12 @@ export interface AgendaListProps extends HTMLAttributes<HTMLDivElement> {
   /** MANAGE 3.11: fires when the scroll nears the top by less than one
    *  viewport (the app prepends the earlier days). */
   onReachStart?: () => void;
+  /** A7 (`mark`† on the operational rows): `false` renders the rows with
+   *  NO EntityMark — the row-plain anatomy (C5's operational form: the
+   *  money/order rows carry no entity mark). The default keeps the
+   *  customer's letter mark exactly as today; the host opts out where
+   *  the screen's context does not need it. */
+  mark?: boolean;
   /** Loading renders skeleton day groups (§0.2 item 1). */
   state?: DataState;
   /** React 19 ref-as-prop on the root element. */
