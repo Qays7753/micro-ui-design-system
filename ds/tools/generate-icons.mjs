@@ -203,6 +203,18 @@ const ICONS = [
   { semantic: 'category-contracting', phosphor: 'hard-hat', weights: ['regular'], size: 24, flip: false },
   { semantic: 'category-business', phosphor: 'briefcase', weights: ['regular'], size: 24, flip: false },
   { semantic: 'category-other', phosphor: 'dots-three-circle', weights: ['regular'], size: 24, flip: false },
+  // --- micro-market-ux-spec-v1 §2.1.10 (A9: the nine listing states'
+  //     badge icons — Bold 14, the StatusBadge's own size; classified
+  //     in the spec's §2.3.3 badge table; none is directional) ---
+  { semantic: 'listing-draft', phosphor: 'pencil-simple', weights: ['bold'], size: 14, flip: false },
+  { semantic: 'listing-in-review', phosphor: 'hourglass-simple', weights: ['bold'], size: 14, flip: false },
+  { semantic: 'listing-needs-edits', phosphor: 'note-pencil', weights: ['bold'], size: 14, flip: false },
+  { semantic: 'listing-rejected', phosphor: 'x-circle', weights: ['bold'], size: 14, flip: false },
+  { semantic: 'listing-published', phosphor: 'check-circle', weights: ['bold'], size: 14, flip: false },
+  { semantic: 'listing-needs-availability', phosphor: 'clock-countdown', weights: ['bold'], size: 14, flip: false },
+  { semantic: 'listing-hidden', phosphor: 'eye-slash', weights: ['bold'], size: 14, flip: false },
+  { semantic: 'listing-paused', phosphor: 'pause-circle', weights: ['bold'], size: 14, flip: false },
+  { semantic: 'listing-paused-admin', phosphor: 'prohibit', weights: ['bold'], size: 14, flip: false },
 ];
 
 const RTL_FLIP_ICONS = ICONS.filter((i) => i.flip).map((i) => i.semantic);

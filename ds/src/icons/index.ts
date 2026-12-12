@@ -273,6 +273,24 @@ export { CategoryBusinessIcon } from './CategoryBusinessIcon';
 export type { CategoryBusinessIconProps } from './CategoryBusinessIcon';
 export { CategoryOtherIcon } from './CategoryOtherIcon';
 export type { CategoryOtherIconProps } from './CategoryOtherIcon';
+export { ListingDraftIcon } from './ListingDraftIcon';
+export type { ListingDraftIconProps } from './ListingDraftIcon';
+export { ListingInReviewIcon } from './ListingInReviewIcon';
+export type { ListingInReviewIconProps } from './ListingInReviewIcon';
+export { ListingNeedsEditsIcon } from './ListingNeedsEditsIcon';
+export type { ListingNeedsEditsIconProps } from './ListingNeedsEditsIcon';
+export { ListingRejectedIcon } from './ListingRejectedIcon';
+export type { ListingRejectedIconProps } from './ListingRejectedIcon';
+export { ListingPublishedIcon } from './ListingPublishedIcon';
+export type { ListingPublishedIconProps } from './ListingPublishedIcon';
+export { ListingNeedsAvailabilityIcon } from './ListingNeedsAvailabilityIcon';
+export type { ListingNeedsAvailabilityIconProps } from './ListingNeedsAvailabilityIcon';
+export { ListingHiddenIcon } from './ListingHiddenIcon';
+export type { ListingHiddenIconProps } from './ListingHiddenIcon';
+export { ListingPausedIcon } from './ListingPausedIcon';
+export type { ListingPausedIconProps } from './ListingPausedIcon';
+export { ListingPausedAdminIcon } from './ListingPausedAdminIcon';
+export type { ListingPausedAdminIconProps } from './ListingPausedAdminIcon';
 
 /** Semantic names that flip horizontally in RTL (BRIEF 23.23 + 5.5 transfer). */
 export const RTL_FLIP_ICONS: readonly string[] = ["nav-delivery","back","forward","transfer","movement-in","movement-out","send","tasks","delivery","category-transport"];
