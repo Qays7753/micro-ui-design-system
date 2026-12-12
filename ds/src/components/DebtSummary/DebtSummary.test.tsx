@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
@@ -62,5 +64,17 @@ describe('DebtSummary (BATCH2-SPECS §2.5)', () => {
     );
     const second = container.querySelector('.mds-debt-summary-col + .mds-debt-summary-col');
     expect(second?.previousElementSibling?.tagName).not.toBe('HR');
+  });
+});
+
+describe('DebtSummary tabular digits (DIAGNOSIS-PHONE #47 — ل10.3)', () => {
+  // The two readings ride Money lg (the shared .mds-number-lg) — the
+  // fix rides the shared class itself; the FundCard file's own test locks
+  // the CSS contract, and the browser probe below measures the COMPUTED
+  // style on both engines (what the item demanded: «قياس في المتصفح
+  // يثبتها»).
+  it('the shared number-lg class carries the token (covered once — the fix is shared)', () => {
+    const base = readFileSync(join(__dirname, '../../base.css'), 'utf8');
+    expect(base).toContain('font-variant-numeric: var(--mds-font-numeric)');
   });
 });

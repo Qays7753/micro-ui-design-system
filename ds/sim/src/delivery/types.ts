@@ -106,6 +106,10 @@ export interface BookingDraft {
   } | null;
   /** القسم 6: ملاحظات (حتى 300 حرف). */
   notes: string;
+  /** من أين جاءت المسودة (شريط سياق النموذج — O-05 البند 3): من طلب
+   *  في مانج (O-14)، أو من حجز قائم («أرسل لسائق آخر»)، أو من الحجز
+   *  نفسه («احجز الطلب نفسه»). بلا مصدر: أول حجز يدوي. */
+  source?: { kind: 'order'; orderId: string } | { kind: 'booking'; bookingId: string };
 }
 
 /** تصنيفات الحمولة (المحرر الحالي — قائمة مغلقة كما في المحرر). */
@@ -134,8 +138,10 @@ export interface DeliveryUiState {
   openBookingId: string | null;
   /** D-05..D-13: تبويب واجهة السائق الرباعي. */
   driverSegment: 'requests' | 'work' | 'log' | 'mine';
-  /** وضع الاختيار («أرسل لسائق آخر» — الحجز الذي قاد إليه). */
-  selectionFor: string | null;
+  /** وضع الاختيار في الدليل (O-01): لمن يُختار السائق التالي — «أرسل
+   *  لسائق آخر» من حجز قائم (يُلغى القديم عند إرسال الجديد)، أو O-14
+   *  من طلب في مانج (الاسم والعنوان وحدهما — لا مبلغ، §0.6). */
+  selection: { kind: 'booking'; id: string } | { kind: 'order'; id: string } | null;
   /** مسودة O-05 الحالية — سائق واحد في كل مرة. */
   draft: BookingDraft | null;
   /** O-05 وضع التعديل: الحجز الذي يُعدَّل طلبه (لم يرد سائقه بعد). */
@@ -157,7 +163,7 @@ export type DeliveryAction =
   | { type: 'delivery/openDriver'; id: string | null }
   | { type: 'delivery/openBooking'; id: string | null }
   | { type: 'delivery/driverSegment'; segment: DeliveryUiState['driverSegment'] }
-  | { type: 'delivery/selection'; forBooking: string | null }
+  | { type: 'delivery/selection'; selection: DeliveryUiState['selection'] }
   | { type: 'delivery/draft'; draft: BookingDraft | null }
   | { type: 'delivery/draftPatch'; patch: Partial<BookingDraft> }
   | { type: 'delivery/editOf'; bookingId: string | null }

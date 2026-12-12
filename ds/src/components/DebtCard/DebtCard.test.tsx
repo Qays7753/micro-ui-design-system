@@ -75,3 +75,20 @@ describe('DebtCard (BATCH2-SPECS §2.4)', () => {
     expect(label).toContain('دُفع');
   });
 });
+
+describe('DebtCard mark† (A7 — C5)', () => {
+  it('default: the party\'s EntityMark rides (today\'s exact anatomy)', () => {
+    const { container } = render(
+      <DebtCard label="سلمى الحوراني" value={45} debt="owed-to-you" caption="يستحق 30/11/2026" />,
+    );
+    expect(container.querySelector('.mds-entity-mark')).not.toBeNull();
+  });
+
+  it('mark=false: the mark hides — the name starts the head', () => {
+    const { container } = render(
+      <DebtCard label="سلمى الحوراني" value={45} debt="owed-to-you" caption="يستحق 30/11/2026" mark={false} />,
+    );
+    expect(container.querySelector('.mds-entity-mark')).toBeNull();
+    expect(screen.getByText('سلمى الحوراني')).not.toBeNull();
+  });
+});

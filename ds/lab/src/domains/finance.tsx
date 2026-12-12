@@ -45,6 +45,17 @@ function MovementRowGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
         <Surface><MovementRow label="…" value={0} direction="in" state="loading" /></Surface>
       </div>
+      {/* A7 (`mark`†): the opted-in party letter replacing the movement
+          icon — the host opts in where the screen needs the party's face
+          (C5: the default stays the icon exactly, the gardens above). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
+        <Surface>
+          <MovementRow label="أبو محمد (بقالة النور)" caption={CASH} value={35} direction="out" time="10:42 صباحاً" mark="أبو محمد" onPress={press} />
+        </Surface>
+        <Surface>
+          <MovementRow label="سلمى الحوراني" caption={`${CASH} · فستان خطوبة`} value="145.750" direction="in" time="12:30 م" mark="سلمى الحوراني" onPress={press} />
+        </Surface>
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.pressed')} <bdi dir="ltr">{pressed}</bdi></span></div>
     </div>
   );
@@ -62,6 +73,13 @@ function TransferRowGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['movement.transfer'].text}</span>
         <Surface>
           <TransferRow from={BANK} to={WALLET} caption="تسوية أسبوعية" value="120" onPress={() => setPressed(pressed + 1)} />
+        </Surface>
+      </div>
+      {/* A7 (`mark`†): the party letter replacing the transfer icon —
+          the host opts in (the default stays the icon exactly). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
+        <Surface>
+          <TransferRow from={CASH} to={BANK} value={45} time="أمس 9:15 مساءً" mark="سلمى الحوراني" onPress={() => setPressed(pressed + 1)} />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
@@ -122,6 +140,12 @@ function DebtCardGarden() {
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['debt.settled'].text}</span>
         <DebtCard label="رنا العبادي" value={0} debt="owed-to-you" tone="done" />
+      </div>
+      {/* A7 (`mark`†): mark=false hides the party's EntityMark — the
+          name starts the head (the default keeps the mark exactly, C5's
+          opt-out for the host). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOff')}</span>
+        <DebtCard label="مؤسسة الخطيب للأقمشة" value="1,280" debt="you-owe" mark={false} />
       </div>
     </div>
   );

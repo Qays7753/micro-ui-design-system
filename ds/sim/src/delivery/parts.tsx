@@ -543,8 +543,17 @@ export function NextActionView({
 }) {
   const card = nextActionCard(b, viewer);
   const label = stateBadgeOf(b, viewer);
+  // ت8 (القرار 23، وP7.1): تسمية البطاقة بدرجة التراكوتا — «بانتظار
+  // قرارك» حين تنتظر صاحب المشروع قراره (السعر ص2/ص3، والوصول ص11،
+  // والتقييم ص13)، و«الخطوة التالية» في ما عداها؛ وللسائق «الخطوة
+  // التالية» دائماً (لا يرى قراره معلقاً على صاحب المشروع).
+  const cardLabel =
+    viewer === 'owner' && ['awaitingPriceApproval', 'delivered', 'done'].includes(b.state)
+      ? 'بانتظار قرارك'
+      : 'الخطوة التالية';
   return (
     <NextActionCard
+      label={cardLabel}
       status={{ label: label.label, tone: label.tone }}
       sentence={card.sentence}
       explanation={card.explanation ?? undefined}

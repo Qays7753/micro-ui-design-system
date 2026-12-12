@@ -130,6 +130,9 @@ export const arBase = {
   'title.metricSmall': { kind: 'title', text: 'المقياس الصغير' },
   'movement.out': { kind: 'badge', text: 'خارج' },
   'movement.transfer': { kind: 'badge', text: 'تحويل' },
+  // A7 (`mark`† على الصفوف التشغيلية) — تسميات حدائق المختبر.
+  'state.markOn': { kind: 'badge', text: 'بعلامة الطرف' },
+  'state.markOff': { kind: 'badge', text: 'بلا علامة' },
 
   // --- SaveState (BRIEF 9.5, 11.1 — the four states, verbatim) ---
   'saveState.draft': { kind: 'badge', text: 'مسودة · لم تُحفظ' },

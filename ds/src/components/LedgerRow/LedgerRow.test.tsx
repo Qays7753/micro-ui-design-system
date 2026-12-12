@@ -52,3 +52,21 @@ describe('LedgerRow (MANAGE-SPECS 2.7)', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('LedgerRow mark† (A7 — C5)', () => {
+  it('default: NO mark — the title starts the row (C5 operational form)', () => {
+    const { container } = render(
+      <LedgerRow label="بيع بالجملة" caption={['درج الكاش', '27/11/2026']} amount={{ value: 25, direction: 'in' }} />,
+    );
+    expect(container.querySelector('.mds-entity-mark')).toBeNull();
+  });
+
+  it('mark: the party\'s EntityMark rides — the 72 row-with-mark anatomy', () => {
+    const { container } = render(
+      <LedgerRow label="بيع بالجملة" caption={['درج الكاش']} amount={{ value: 25, direction: 'in' }} mark="سلمى الحوراني" />,
+    );
+    const initial = container.querySelector('.mds-entity-mark-initial');
+    expect(initial?.textContent).toBe('س');
+    expect(container.querySelector('.mds-ledger-row--with-mark')).not.toBeNull();
+  });
+});

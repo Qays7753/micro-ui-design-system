@@ -37,6 +37,7 @@ export function DebtCard({
   total,
   tone,
   markTone,
+  mark = true,
   action,
   onPress,
   state = 'idle',
@@ -105,7 +106,9 @@ export function DebtCard({
       {...rest}
     >
       <span className="mds-debt-card-head">
-        <EntityMark tone={markTone} value={label} />
+        {/* A7 (`mark`†): `false` hides the party's mark — the default keeps
+            it exactly (C5's operational opt-out for the host). */}
+        {mark ? <EntityMark tone={markTone} value={label} /> : null}
         <span className="mds-debt-card-id">
           <span className="mds-type-body-strong">{label}</span>
           {caption ? <span className="mds-type-caption">{caption}</span> : null}

@@ -86,7 +86,7 @@ export function ObjectRow({
       data-ds-check="object-row"
       {...rest}
     >
-      {isIconLead(leading) ? (
+      {leading === false ? null : isIconLead(leading) ? (
         /* ت4 (1.7): a NON-entity row (an action, a setting) starts with its
            icon 20 in text-secondary — no 44 mark box, a row-plain height. */
         <span className="mds-object-row-icon" aria-hidden="true">{leading}</span>

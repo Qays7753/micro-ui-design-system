@@ -96,7 +96,7 @@ export function BookingDetailScreen() {
   // احجز الطلب نفسه (O-13) وأرسل لسائق آخر (وضع الاختيار) وطلب آخر للسائق.
   actions['احجز الطلب نفسه'] = () => dispatch({ type: 'ui/openSheet', id: `sameDriver:${b.id}` });
   actions['أرسل لسائق آخر'] = () => {
-    dispatch({ type: 'delivery/selection', forBooking: b.id });
+    dispatch({ type: 'delivery/selection', selection: { kind: 'booking', id: b.id } });
     dispatch({ type: 'ui/back' });
     dispatch({ type: 'delivery/segment', segment: 'drivers' });
   };

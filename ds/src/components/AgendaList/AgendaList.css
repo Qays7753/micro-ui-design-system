@@ -46,5 +46,15 @@
 /* MANAGE 3.11: the scroll region owns the days (pinned stays above it). */
 .mds-agenda-list-scroll {
   overflow-y: auto;
+  /* DIAGNOSIS #48 (L9): contain only while the region ACTUALLY scrolls —
+     a container whose content fits must hand the drag to the page (the
+     header's sticky containment needs it exactly when it scrolls). The
+     component measures (scrollHeight > clientHeight) and toggles the
+     --scrolls class below; auto keeps overflow chaining off the axis
+     the region cannot scroll. */
+  overscroll-behavior: auto;
+}
+
+.mds-agenda-list-scroll--scrolls {
   overscroll-behavior: contain;
 }

@@ -36,6 +36,12 @@ export interface LedgerRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'la
   caption: ReadonlyArray<string | LedgerCaptionPart>;
   /** The trailing amount (3.1's object). */
   amount: LedgerAmount;
+  /** A7 (`mark`† on the operational rows): when set, the row renders the
+   *  party's EntityMark (its letter from this string) before the text —
+   *  the 72 row-with-mark anatomy. The default stays NO mark exactly
+   *  (C5: the operational money rows carry no entity mark; the host
+   *  opts in). */
+  mark?: string;
   /** The cancelled state — present = the badge + the muted amount. */
   cancelled?: LedgerCancelled;
   /** The row's press. */

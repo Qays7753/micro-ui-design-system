@@ -24,6 +24,7 @@ import {
   EntityMark,
   FilterChips,
   HeroSurface,
+  InlineBanner,
   ObjectRow,
   PlusIcon,
   RatingStars,
@@ -52,7 +53,8 @@ import {
   driversMatchesWord,
 } from '../../delivery/parts';
 import { useDecisionToast } from '../../delivery/decisionToast';
-import type { DeliveryFilters } from '../../delivery/types';
+import { draftFromBooking, draftFromOrder } from '../../delivery/drafts';
+import type { DeliveryFilters, DeliveryUiState } from '../../delivery/types';
 
 /** فلاتر نشطة (المحددة) — مفاتيح الرقائق. */
 function activeFilters(f: DeliveryFilters): string[] {
@@ -152,6 +154,7 @@ function DriversDirectory() {
   const state = useSim();
   const dispatch = useSimDispatch();
   const filters = state.delivery.filters;
+  const selection = state.delivery.selection;
 
   const directory = directoryDrivers([...state.bookingDrivers]);
   const matched = directory.filter((d) => driverMatchesFilters(d, filters));
@@ -208,6 +211,8 @@ function DriversDirectory() {
 
   return (
     <>
+      {/* وضع الاختيار: لافتة سياق تسمي من أجله، وإلغاؤه بنقرة. */}
+      {selection ? <SelectionBanner selection={selection} /> : null}
       <div className="sim-delivery-filters">
         <div className="sim-delivery-filters__row">
           {/* FilterChips الحقيقية — المحدد نصه القيمة وإزالته ✕. */}
@@ -237,14 +242,14 @@ function DriversDirectory() {
             <Section key={g.title} label={g.title}>
               <div className="sim-delivery-grid">
                 {g.drivers.map((d) => (
-                  <DriverCardOf key={d.id} d={d} dayFilter={filters.day} />
+                  <DriverCardOf key={d.id} d={d} dayFilter={filters.day} selection={selection} />
                 ))}
               </div>
             </Section>
           ) : (
             <div key="all" className="sim-delivery-grid">
               {g.drivers.map((d) => (
-                <DriverCardOf key={d.id} d={d} dayFilter={filters.day} />
+                <DriverCardOf key={d.id} d={d} dayFilter={filters.day} selection={selection} />
               ))}
             </div>
           ),
@@ -269,9 +274,41 @@ function DriversDirectory() {
 
 
 
-/** بطاقة سائق الدليل (O-01): الضغط يفتح الملف (O-04)، والقلب مفضّلة
- *  حقيقية عبر المخفّض، وrouteHint عند فلتر يوم يطابق خطه. */
-function DriverCardOf({ d, dayFilter }: { d: BookingDriver; dayFilter: string }) {
+/* ── وضع الاختيار (O-01) — لمن جاء الدليل «أرسل لسائق آخر» (ر-ص5) أو
+   O-14 «كل السائقين»: لافتة سياق أعلى الدليل تسمي من أجله الاختيار،
+   وبطاقة السائق تختار لا تفتح ملفاً. ── */
+function SelectionBanner({ selection }: { selection: NonNullable<DeliveryUiState['selection']> }) {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  if (selection.kind === 'order') {
+    const order = state.orders.find((o) => o.id === selection.id);
+    if (!order?.location) return null;
+    return (
+      <div className="sim-delivery-selection">
+        <InlineBanner tone="info" label={`تختار سائقاً لتوصيل الطلب ${order.id} إلى ${order.customer}، ${order.location.area}.`} />
+        <Button variant="text" size="sm" onPress={() => dispatch({ type: 'delivery/selection', selection: null })}>
+          إلغاء الاختيار
+        </Button>
+      </div>
+    );
+  }
+  const b = state.bookings.find((x) => x.id === selection.id);
+  const driver = b ? liveDriver(state.bookingDrivers, b.driverId) : null;
+  const name = b ? (driver?.name ?? driverNumber(b.driverId)) : '';
+  return (
+    <div className="sim-delivery-selection">
+      <InlineBanner tone="info" label={`تختار سائقاً بدلاً عن ${name} للحجز ${bookingNumber(b!.id)}.`} />
+      <Button variant="text" size="sm" onPress={() => dispatch({ type: 'delivery/selection', selection: null })}>
+        إلغاء الاختيار
+      </Button>
+    </div>
+  );
+}
+
+/** الدليل في وضع الاختيار: الضغط على البطاقة يختار السائق (يفتح O-05
+ *  معبّأ) ولا يفتح الملف. */
+function DriverCardOf({ d, dayFilter, selection }: { d: BookingDriver; dayFilter: string; selection: DeliveryUiState['selection'] }) {
+  const state = useSim();
   const dispatch = useSimDispatch();
   return (
     <DriverCard
@@ -292,8 +329,29 @@ function DriverCardOf({ d, dayFilter }: { d: BookingDriver; dayFilter: string })
       favorite={Boolean(d.favorite)}
       onFavorite={() => dispatch({ type: 'driver/favorite', driverId: d.id })}
       onPress={() => {
-        dispatch({ type: 'delivery/openDriver', id: d.id });
-        dispatch({ type: 'ui/navigate', screen: 'driverFile', kind: 'forward' });
+        if (!selection) {
+          dispatch({ type: 'delivery/openDriver', id: d.id });
+          dispatch({ type: 'ui/navigate', screen: 'driverFile', kind: 'forward' });
+          return;
+        }
+        if (selection.kind === 'order') {
+          // O-14: الاسم والعنوان من الطلب فقط — لا مبلغ (§0.6).
+          const order = state.orders.find((o) => o.id === selection.id);
+          if (!order?.location) return;
+          dispatch({ type: 'delivery/editOf', bookingId: null });
+          dispatch({ type: 'delivery/selection', selection: null });
+          dispatch({ type: 'delivery/draft', draft: draftFromOrder(d.id, order, state.project) });
+          dispatch({ type: 'ui/openSheet', id: 'bookingForm' });
+          return;
+        }
+        // «أرسل لسائق آخر» (ر-ص5): التواريخ نفسها وكل شيء، والقديم يُلغى
+        // عند إرسال الجديد (editOf).
+        const b = state.bookings.find((x) => x.id === selection.id);
+        if (!b) return;
+        dispatch({ type: 'delivery/editOf', bookingId: b.id });
+        dispatch({ type: 'delivery/selection', selection: null });
+        dispatch({ type: 'delivery/draft', draft: draftFromBooking(d.id, b) });
+        dispatch({ type: 'ui/openSheet', id: 'bookingForm' });
       }}
     />
   );

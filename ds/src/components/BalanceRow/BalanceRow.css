@@ -16,6 +16,12 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* A7 (`mark`†): the opted-in mark becomes the grid's FIRST column —
+   the ObjectRow 72 anatomy (mark → text → amount). */
+.mds-balance-row--with-mark {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
 .mds-balance-row--pressed {
   background-color: var(--mds-color-surface-pressed);
 }

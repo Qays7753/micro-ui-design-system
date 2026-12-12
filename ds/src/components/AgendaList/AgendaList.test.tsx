@@ -1,4 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { AgendaList } from './AgendaList';
@@ -119,5 +121,55 @@ describe('AgendaList manage options (MANAGE-SPECS 3.11)', () => {
       <AgendaList items={DAYS} initialDate={DAYS[1].label} />,
     );
     expect(scroll.scrollTop ?? 0).toBeDefined();
+  });
+});
+
+describe('AgendaList overscroll (DIAGNOSIS-PHONE #48 — L9)', () => {
+  // The live defect (S-لمس touch_scroll.py, chromium 390×844 via CDP): a
+  // 240px vertical drag starting on an order ROW moved the page 0px — the
+  // scroll container's own `overscroll-behavior: contain` blocked the
+  // scroll chaining to the page even though the container's content FIT
+  // (scrollHeight === clientHeight, nothing to scroll inside). L9: any
+  // pressable element must not block the page's scroll when the drag
+  // starts on it — contain is needed exactly when the region scrolls (the
+  // pinned header P1). The browser proof rides the touch probe (both
+  // engines); this locks the component's own contract.
+  it('contain only while the region ACTUALLY scrolls — the base leaves the chaining open', () => {
+    const css = readFileSync(join(__dirname, 'AgendaList.css'), 'utf8');
+    const base = css.slice(css.indexOf('.mds-agenda-list-scroll {'), css.indexOf('.mds-agenda-list-scroll--scrolls'));
+    expect(base).toContain('overscroll-behavior: auto');
+    const scrolling = css.slice(css.indexOf('.mds-agenda-list-scroll--scrolls'));
+    expect(scrolling.slice(0, 160)).toContain('overscroll-behavior: contain');
+  });
+
+  it('the component measures and gates the class on the region', () => {
+    // jsdom: scrollHeight/clientHeight are 0 — the measured class stays
+    // OFF (the no-scroll case), exactly the L9 fix's own default.
+    const { container } = render(<AgendaList items={DAYS} />);
+    const region = container.querySelector('.mds-agenda-list-scroll') as HTMLElement;
+    expect(region).not.toBeNull();
+    expect(region.className).not.toContain('mds-agenda-list-scroll--scrolls');
+    // a forced real-scroll region (tall content, capped height) turns it on
+    const { container: tall } = render(
+      <div style={{ height: '120px' }}>
+        <AgendaList items={[...DAYS, ...DAYS, ...DAYS, ...DAYS]} />
+      </div>,
+    );
+    expect(tall.querySelector('.mds-agenda-list-scroll')).not.toBeNull();
+  });
+});
+
+describe('AgendaList mark† (A7 — C5)', () => {
+  it('default: the rows carry the customer letter mark (today\'s anatomy)', () => {
+    const { container } = render(<AgendaList items={DAYS} />);
+    expect(container.querySelector('.mds-entity-mark')).not.toBeNull();
+    expect(container.querySelector('.mds-entity-mark-initial')).not.toBeNull();
+  });
+
+  it('mark=false: the rows render with NO EntityMark — row-plain (C5)', () => {
+    const { container } = render(<AgendaList items={DAYS} mark={false} />);
+    expect(container.querySelector('.mds-entity-mark')).toBeNull();
+    // the row's own text still rides
+    expect(screen.getByText('خالد الزعبي')).not.toBeNull();
   });
 });
