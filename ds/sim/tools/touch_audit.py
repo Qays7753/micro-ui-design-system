@@ -825,8 +825,10 @@ def main():
             time.sleep(0.8)
             s = a.wait_sheet()
             review_ok = bool(s) and s.get("label") == "راجع الطلب"
-            a.record("S-توصيل", "O-07 راجع الطلب", f"ورقة «{s['label'] if s else '—'}» بسطر السائق والمسار",
-                     review_ok and a.has("رنا العبادي"))
+            # المسار في O-07 يعرض نقطتيه بالمنطقة (تلاع العلي) لا باسم
+            # المستلم — الاسم في جملة الإرسال تحت الجدول.
+            a.record("S-توصيل", "O-07 راجع الطلب", f"ورقة «{s['label'] if s else '—'}» بسطر السائق والمسار وموعده",
+                     review_ok and a.has("تلاع العلي") and a.has("أرسل الطلب باسم"))
             a.tap('.mds-sheet .mds-action-bar button:has-text("أرسل الطلب")', "«أرسل الطلب» (الإرسال الفعلي)")
             time.sleep(1.2)
             created_ok = a.body() == "bookingDetail"
