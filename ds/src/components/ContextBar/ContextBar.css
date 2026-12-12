@@ -463,6 +463,37 @@
   background-color: var(--mds-color-surface-pressed);
 }
 
+/* Disabled (23.2): the gate's own pair — the surface-filled box dims to
+   disabled-bg + disabled-fg (the Button precedent), and every
+   transparent-bg tile (back, clear, more, the recent row, the retry, the
+   applied clear) keeps its transparent background with disabled-fg —
+   the text-button precedent. The screen reader's label stays. */
+.mds-context-bar-box:disabled,
+.mds-context-bar-retry:disabled {
+  background-color: var(--mds-color-disabled-bg);
+  border-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-context-bar-back:disabled,
+.mds-context-bar-clear:disabled,
+.mds-context-bar-more:disabled,
+.mds-context-bar-recent-hit:disabled,
+.mds-context-bar-recent-remove:disabled,
+.mds-context-bar-applied-clear:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-context-bar-back:disabled svg,
+.mds-context-bar-clear:disabled svg,
+.mds-context-bar-more:disabled svg,
+.mds-context-bar-recent-hit:disabled svg,
+.mds-context-bar-recent-remove:disabled svg,
+.mds-context-bar-applied-clear:disabled svg,
+.mds-context-bar-box:disabled svg {
+  color: inherit;
+}
+
 /* ============================================================
  * MAIN-SCREENS-1.1 §1.2 (ج4) — variant="main": the main screens'
  * bar. The BOX fills every remaining width («مربع واحد يبدأ من حافة

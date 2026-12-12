@@ -186,8 +186,9 @@ export interface BookingEvents {
   closedAt?: string;
   /** فُتحت نافذة التقييم (مع المكتمل). */
   ratingOpenedAt?: string;
-  /** تقييم صاحب المشروع للسائق إن قيّم. */
-  rating?: { stars: number; note?: string };
+  /** تقييم صاحب المشروع للسائق إن قيّم. `objection` — اعتراض السائق على
+   *  التقييم (D-12): بانتظار الإدارة، أو أزلته، أو أبقته (قرار 15). */
+  rating?: { stars: number; note?: string; objection?: 'pending' | 'removed' | 'kept' };
 }
 
 /** الحجز — نموذج بيانات 3.3 كاملًا (O-05 عند الإنشاء، و3.2/3.4 لاحقًا). */

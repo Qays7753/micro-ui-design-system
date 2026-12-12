@@ -34,7 +34,11 @@ export function PageHeader({
   return (
     <header ref={ref} id={id} style={style} className={classes} data-ds-check="page-header" {...rest}>
       {leading}
-      <h1 className="mds-page-header-title">{label}</h1>
+      {/* القرار 28 (DESIGN-STANDARD-4.0): العنوان h2 — h1
+          الوحيد في الشاشة صار مربع العنوان والبحث في ContextBar (K1.2)،
+          وPageHeader يبقى لما ليس اسم الشاشة (اسم الخطوة، وسطر تحت
+          العنوان). */}
+      <h2 className="mds-page-header-title">{label}</h2>
       {trailing ? <div className="mds-page-header-end">{trailing}</div> : null}
     </header>
   );

@@ -8,6 +8,7 @@ export const InlineBannerStates = [
   'info',
   'withAction',
   'waiting',
+  'problem',
   'neutral',
   'inline',
   'withActions',

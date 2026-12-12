@@ -289,14 +289,23 @@ async () => {
 OVERLAYS_JS = """
 () => {
   const vis = (el) => el.getClientRects().length > 0;
-  return Array.from(document.querySelectorAll('[role="dialog"], [class*="mds-confirm"]'))
+  // K1.3/K1.4 (A4): the EXPANDED ContextBar search is an overlay too — it
+  // hides the bar's own tiles (visibility: hidden), so an element probed
+  // under it can never answer its press. It joins the overlay set with a
+  // fixed label; the isolation below closes it the USER'S way (Escape —
+  // K1.3's own exit path, then the field's back tile), never skipped.
+  const searching = Array.from(document.querySelectorAll('.mds-context-bar--searching'))
+    .filter(vis)
+    .map(() => 'context-search@');
+  return searching.concat(
+    Array.from(document.querySelectorAll('[role="dialog"], [class*="mds-confirm"]'))
     .filter(el => el.closest('.lab-sheet-stage') === null && vis(el))
     .map(el => {
       // A stable identity: the dialog's label (aria-label) + its level, so
       // a remounted equivalent still counts as the same overlay.
       const label = el.getAttribute('aria-label') || el.textContent.trim().slice(0, 24) || '';
       return label + '@' + (el.getAttribute('data-ds-sheet-level') || '');
-    })
+    }))
     .sort();
 }
 """
@@ -308,7 +317,7 @@ ISOLATE_JS = """
 async () => {
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   const vis = (el) => el.getClientRects().length > 0;
-  const openOverlays = () => Array.from(document.querySelectorAll('[role="dialog"], .mds-side-panel, [class*="mds-confirm"]'))
+  const openOverlays = () => Array.from(document.querySelectorAll('[role="dialog"], .mds-side-panel, [class*="mds-confirm"], .mds-context-bar--searching'))
     .filter(el => el.closest('.lab-sheet-stage') === null && vis(el));
   // Order matters (the flapping-violations lesson): a window-level
   // Escape is heard by EVERY mounted Sheet — including the lab's inline
@@ -320,7 +329,28 @@ async () => {
   // the tap failed, accepting its blast radius as the price of proving
   // the dialog closable at all.
   let rounds = 0;
-  while (openOverlays().length && rounds < 4) {
+  while (openOverlays().length && rounds < 8) {
+    // K1.3/K1.4 (A4): an expanded ContextBar search closes the USER'S way
+    // first — the window Escape (the component's own exit path, heard by
+    // its window-level listener), waited past the closing clip motion;
+    // the field's back tile is the touch user's path if Escape is
+    // unavailable. The tiles never remount on close, so no blast radius.
+    const searching = document.querySelector('.mds-context-bar--searching');
+    if (searching && vis(searching)) {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      await sleep(450);
+      const still = document.querySelector('.mds-context-bar--searching');
+      if (still && vis(still)) {
+        const back = still.querySelector('.mds-context-bar-back');
+        if (back) {
+          const o = { bubbles: true, cancelable: true, pointerId: 1, pointerType: 'touch', isPrimary: true, clientX: 0, clientY: 0 };
+          back.dispatchEvent(new PointerEvent('pointerdown', o));
+          back.dispatchEvent(new PointerEvent('pointerup', o));
+          back.dispatchEvent(new MouseEvent('click', o));
+        }
+        await sleep(450);
+      }
+    }
     // 1) A real tap on the BACKDROP — the scrim is a CHILD of the dialog
     //    (the real sheet anatomy: fixed full-inset root, the scrim child
     //    behind the panel). React's handler sits on the scrim child, so

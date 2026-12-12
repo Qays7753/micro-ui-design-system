@@ -11,7 +11,7 @@
  * - الرقم الجديد للحجز فوق أعلى رقم قائم (B-20931 ← B-20932).
  */
 import { SIM_NOW } from '../data/bookings';
-import type { Booking, BookingState } from '../data/bookings';
+import type { Booking, BookingDriver, BookingState } from '../data/bookings';
 import type { BookingSuggestion } from '../data/bookings';
 import type { DeliveryAction, DeliveryUiState } from './types';
 import type { SimState } from '../state/types';
@@ -39,6 +39,19 @@ function mapBooking(state: SimState, id: string, when: (b: Booking) => Booking |
     return next;
   });
   return touched ? { ...state, bookings } : state;
+}
+
+/** S-سائق: تعديل بيانات السائق الحي (D-1042) — خطوطه وأسعارها (D-15). */
+function mapLiveDriver(state: SimState, when: (d: BookingDriver) => BookingDriver): SimState {
+  let touched = false;
+  const bookingDrivers = state.bookingDrivers.map((d) => {
+    if (d.id !== SIM_DRIVER_ID) return d;
+    const next = when(d);
+    if (next === d) return d;
+    touched = true;
+    return next;
+  });
+  return touched ? { ...state, bookingDrivers } : state;
 }
 
 /** هل الحجز في إحدى الحالات المعطاة؟ */
@@ -402,6 +415,70 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
       return mapBooking(state, action.bookingId, (b) =>
         b.state === 'notDone' && b.notDoneReason === 'driverNoShow' && !b.events.driverObjectionAt
           ? { ...b, events: { ...b.events, driverObjectionAt: SIM_NOW } }
+          : null,
+      );
+    // ── S-سائق (خطة 1.3): التقديم والملف والأسعار والاعتراض على تقييم ──
+    case 'driver/applyDraft':
+      // D-02: كل «التالي» يحفظ المسودة (ح40) — الحالة «مسودة» منذ أول حفظ.
+      return {
+        ...state,
+        driverApply: {
+          ...state.driverApply,
+          ...action.patch,
+          status: state.driverApply.status === 'none' ? 'draft' : state.driverApply.status,
+        },
+      };
+    case 'driver/applySubmit':
+      // D-02.8 «أرسل التقديم» → D-03 قيد المراجعة.
+      return state.driverApply.status === 'draft'
+        ? { ...state, driverApply: { ...state.driverApply, status: 'review' } }
+        : state;
+    case 'driver/applyOutcome':
+      // قرار الإدارة (مفتاحا المحاكاة في لوحة المحاكاة): مقبول أو مرفوض
+      // بسبب حرفي. لا يعمل إلا في «قيد المراجعة».
+      if (state.driverApply.status !== 'review') return state;
+      return {
+        ...state,
+        driverApply:
+          action.outcome === 'accepted'
+            ? { ...state.driverApply, status: 'accepted', reason: null }
+            : { ...state.driverApply, status: 'rejected', reason: action.reason ?? 'معلومات ناقصة في تقديمك.' },
+      };
+    case 'driver/applyEdit':
+      // D-03 «صحّح وأعد التقديم» — المرفوض يعود مسودة قابلة للتعديل.
+      return state.driverApply.status === 'rejected'
+        ? { ...state, driverApply: { ...state.driverApply, status: 'draft', reason: null } }
+        : state;
+    case 'driver/profileEdit':
+      // D-16: إرسال للمراجعة يعلّق القيم الجديدة (D-13 يعرضها)، وإلغاء
+      // المعلّق يمحوه.
+      return { ...state, driverProfileEdit: action.patch };
+    case 'driver/priceBook':
+      // D-14 «احفظ الأسعار» — كتاب واحد للاتجاهين (داخل المحافظة لا يمس).
+      return { ...state, driverPrices: { inside: state.driverPrices.inside, rows: action.book.rows } };
+    case 'driver/routeAdd':
+      // D-15 «احفظ الخط» (وضع الإضافة).
+      return mapLiveDriver(state, (d) => ({ ...d, routes: [...d.routes, action.route] }));
+    case 'driver/routeEdit':
+      return mapLiveDriver(state, (d) => ({
+        ...d,
+        routes: d.routes.map((r, i) => (i === action.index ? action.route : r)),
+      }));
+    case 'driver/routeRemove':
+      // D-15 «احذف الخط» — ح15 يزيل العنصر من القائمة فوراً.
+      return mapLiveDriver(state, (d) => ({ ...d, routes: d.routes.filter((_, i) => i !== action.index) }));
+    case 'booking/ratingObjection':
+      // D-12: اعتراض السائق على تقييم — بانتظار قرار الإدارة (قرار 15).
+      return mapBooking(state, action.bookingId, (b) =>
+        b.events.rating && !b.events.rating.objection
+          ? { ...b, events: { ...b.events, rating: { ...b.events.rating, objection: 'pending' } } }
+          : null,
+      );
+    case 'driver/ratingObjectionDecision':
+      // قرار الإدارة (مفتاحا المحاكاة): أزاله من المعدل أو أبقاه.
+      return mapBooking(state, action.bookingId, (b) =>
+        b.events.rating?.objection === 'pending'
+          ? { ...b, events: { ...b.events, rating: { ...b.events.rating, objection: action.decision } } }
           : null,
       );
     default:

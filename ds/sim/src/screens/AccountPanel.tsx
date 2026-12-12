@@ -194,14 +194,18 @@ export function AccountPanel() {
                   />
                 );
               })}
-              {/* «قدّم كسائق» (لمن ليس سائقًا) بلون الحبر — D-01 لم يُبنَ
-                  في المحاكاة، فعلامة صادقة. */}
+              {/* «قدّم كسائق» (لمن ليس سائقًا) بلون الحبر — يفتح D-01
+                  (S-سائق، خطة 1.3): صفحة تشرح ما يلزم ثم التقديم
+                  بثماني خطوات. */}
               <ObjectRow
                 label="قدّم كسائق"
                 className="sim-account-driver-apply"
                 leading={<NavDeliveryIcon size={24} />}
                 trailing={<ForwardIcon size={16} />}
-                onPress={() => dispatch({ type: 'ui/openSheet', id: 'driverApply' })}
+                onPress={() => {
+                  dispatch({ type: 'ui/accountPanel', open: false });
+                  dispatch({ type: 'ui/navigate', screen: 'driverApply', kind: 'forward' });
+                }}
               />
             </Surface>
           </Section>

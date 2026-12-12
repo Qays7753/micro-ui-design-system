@@ -20,7 +20,7 @@ import type {
 } from '../data/types';
 import type { AskResult } from '../ask/types';
 import type { Booking, BookingDriver } from '../data/bookings';
-import type { DeliveryAction, DeliveryUiState } from '../delivery/types';
+import type { DeliveryAction, DeliveryUiState, DriverApplyState, DriverProfileEdit, DriverPriceBook } from '../delivery/types';
 
 /** A screen key (§5.1's map; navigation is plain internal state). */
 export type Screen =
@@ -46,6 +46,12 @@ export type Screen =
   | 'myListings' // عروضي (المورد)
   | 'review' // المراجعة (المراجع)
   | 'reports' // البلاغات (المراجع)
+  | 'driverPrices' // أسعاري (D-14 — السائق، خطة 1.3)
+  | 'driverApply' // قدّم كسائق (D-01 — المتقدم، خطة 1.3)
+  | 'driverApplyForm' // التقديم بثماني خطوات (D-02 — المتقدم، خطة 1.3)
+  | 'driverApplyStatus' // حالة التقديم (D-03 — المتقدم، خطة 1.3)
+  | 'driverWelcome' // مرحباً بك (D-04 — السائق المقبول، خطة 1.3)
+  | 'driverEdit' // عدّل معلوماتي (D-16 — السائق، خطة 1.3)
   | 'drivers'; // السائقون (المراجع)
 
 /** HOW the current screen arrived (M5 ح08/ح10: forward أو تبويب). */
@@ -213,6 +219,11 @@ export interface SimState {
   bookings: Booking[];
   bookingDrivers: BookingDriver[];
   delivery: DeliveryUiState;
+  /* ── S-سائق (خطة 1.3): تقديم السائق (ر-س1: D-01..D-04) وحالة ملف
+     السائق للتعديل المراجَع (D-16) وكتاب أسعاره (D-14). */
+  driverApply: DriverApplyState;
+  driverProfileEdit: DriverProfileEdit | null;
+  driverPrices: DriverPriceBook;
   listings: Listing[];
   reviewQueue: ReviewItem[];
   reportsQueue: ReviewItem[];

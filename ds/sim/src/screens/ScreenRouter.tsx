@@ -10,6 +10,8 @@ import { useSim } from '../state/store';
 import { useScreenKey } from '../motion/screenPresence';
 import { DriverScreen } from './driver/DriverScreen';
 import { DriverBookingScreen } from './driver/DriverBookingScreen';
+import { DriverApplyFormScreen, DriverApplyIntroScreen, DriverApplyStatusScreen, DriverWelcomeScreen } from './driver/DriverApplyScreens';
+import { DriverEditScreen, DriverPricesScreen } from './driver/DriverManageScreens';
 import { SupplierScreen } from './supplier/SupplierScreen';
 import { ReviewScreen, ReportsScreen, DriversScreen } from './reviewer/ReviewerScreens';
 import { DeliveryScreen } from './owner/DeliveryScreen';
@@ -88,6 +90,19 @@ export function ScreenRouter() {
       return <AppSettingsScreen />;
     case 'settingsAccount':
       return <AccountSettingsScreen />;
+    // S-سائق (خطة 1.3): التقديم (D-01..D-04) والأسعار والتعديل المراجَع.
+    case 'driverApply':
+      return <DriverApplyIntroScreen />;
+    case 'driverApplyForm':
+      return <DriverApplyFormScreen />;
+    case 'driverApplyStatus':
+      return <DriverApplyStatusScreen />;
+    case 'driverWelcome':
+      return <DriverWelcomeScreen />;
+    case 'driverPrices':
+      return <DriverPricesScreen />;
+    case 'driverEdit':
+      return <DriverEditScreen />;
     default:
       return null;
   }
