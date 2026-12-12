@@ -9,7 +9,7 @@
  * الأوقات بساعة المحاكاة المثبتة SIM_NOW — كل حدث يسجَّل بها فتصير
  * الانتقالات حتمية في الاختبارات.
  */
-import type { ArrivalChoice, Booking, BookingKind, BookingSuggestion, BookingState } from '../data/bookings';
+import type { ArrivalChoice, Booking, BookingKind, BookingSuggestion, BookingState, DriverFixedRoute } from '../data/bookings';
 import type { ProjectId } from '../data/types';
 
 /** حمولة الاقتراح بلا صاحبه ووقته (يملؤهما المخفّض). */
@@ -207,7 +207,74 @@ export type DeliveryAction =
   | { type: 'booking/fail'; bookingId: string; reason: string }
   | { type: 'booking/returnGoods'; bookingId: string; returnFee?: number }
   | { type: 'booking/driverHandedMoney'; bookingIds: readonly string[] }
-  | { type: 'booking/objection'; bookingId: string };
+  | { type: 'booking/objection'; bookingId: string }
+  // ── S-سائق (خطة 1.3): التقديم والملف والأسعار والاعتراض على تقييم ──
+  | { type: 'driver/applyDraft'; patch: Partial<DriverApplyState> }
+  | { type: 'driver/applySubmit' }
+  | { type: 'driver/applyOutcome'; outcome: 'accepted' | 'rejected'; reason?: string }
+  | { type: 'driver/applyEdit' }
+  | { type: 'driver/profileEdit'; patch: DriverProfileEdit | null }
+  | { type: 'driver/priceBook'; book: DriverPriceBook }
+  | { type: 'driver/routeAdd'; route: DriverFixedRoute }
+  | { type: 'driver/routeEdit'; index: number; route: DriverFixedRoute }
+  | { type: 'driver/routeRemove'; index: number }
+  | { type: 'booking/ratingObjection'; bookingId: string }
+  | { type: 'driver/ratingObjectionDecision'; bookingId: string; decision: 'removed' | 'kept' };
+
+/* ── S-سائق (خطة 1.3 — ر-س1/D-01..D-04): تقديم كسائق ────────────────── */
+
+/** حالة سير التقديم: لم يبدأ، مسودة، قيد المراجعة، مقبول، أو مرفوض. */
+export type DriverApplyStatus = 'none' | 'draft' | 'review' | 'accepted' | 'rejected';
+
+/** مسودة التقديم بثماني خطوات (D-02) — كل خطوة تُحفظ عند «التالي». */
+export interface DriverApplyState {
+  /** آخر خطوة وصلها المتقدم (1..8) — 0 = لم يبدأ بعد. */
+  step: number;
+  /** D-02.1 عنك: الاسم بالعربية (كلمتان على الأقل). */
+  name: string;
+  /** الهاتف — يُعبّأ من الحساب إن وُجد (المحاكاة: فارغ فحقل حر). */
+  phone: string;
+  /** الرقم الوطني (10 أرقام). */
+  nationalId: string;
+  /** الصورة الشخصية — رفع محاكى (بلا ملف فعلي في المحاكاة). */
+  photo: boolean;
+  /** D-02.2 سيارتك: نوع السيارة (من أصناف الكونسبت §10 — قائمة المحاكاة). */
+  vehicleKind: string;
+  /** رقم اللوحة بالصيغة الأردنية. */
+  plate: string;
+  /** D-02.3 وثائقك: الهوية ورخصة القيادة وإثبات المركبة — رفع محاكى. */
+  docs: { id: boolean; license: boolean; vehicle: boolean };
+  /** D-02.4 أين تعمل: المحافظة والمنطقة والمحافظات التي يوصل إليها. */
+  governorate: string;
+  district: string;
+  provinces: string[];
+  /** D-02.5 أسعارك: داخل المحافظة (إلزامي) وطرق أخرى (اختياري). */
+  insidePrice: number | null;
+  prices: { from: string; to: string; amount: number }[];
+  /** D-02.7 يوم كامل: القبول والسعر. */
+  fullDay: { enabled: boolean; price: number | null };
+  /** D-02.8 مربعا الإرسال: مسؤولية Micro والتعهد. */
+  acceptMicro: boolean;
+  pledge: boolean;
+  /** حالة السير — القبول والرفض يصلان من الإدارة (مفتاحا المحاكاة). */
+  status: DriverApplyStatus;
+  /** سبب الرفض حرفياً كما كتبته الإدارة (D-03). */
+  reason: string | null;
+}
+
+/** D-16 تعديل المعلومات المراجَع: القيم الجديدة بانتظار قرار الإدارة. */
+export interface DriverProfileEdit {
+  name: string;
+  phone: string;
+  vehicleKind: string;
+  plate: string;
+}
+
+/** D-14 كتاب الأسعار: داخل المحافظة لا يُحذف، وطرق للاتجاهين. */
+export interface DriverPriceBook {
+  inside: number | null;
+  rows: { from: string; to: string; amount: number }[];
+}
 
 /** حالات «بانتظار قرارك» (O-09 القسم 4) — الأقدم أولًا. */
 export interface NeedsDecision {

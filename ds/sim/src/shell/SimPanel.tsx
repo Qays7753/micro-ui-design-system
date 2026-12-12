@@ -23,6 +23,12 @@ export function SimPanel({
   onOpenLab: () => void;
 }) {
   const { toggles, amountsHidden, tabOrder, tasks, identity } = useSim();
+  const { driverApply: apply, bookings } = useSim();
+  /* S-سائق: أول اعتراض تقييم معلّق (إن وُجد) — عليه يعمل مفتاح قرار الإدارة. */
+  const objectionBooking = bookings.find((b) => b.events.rating?.objection === 'pending')?.id ?? '';
+  const objectionDecision = objectionBooking
+    ? bookings.find((b) => b.id === objectionBooking)?.events.rating?.objection
+    : undefined;
   const motion = useMotionPrefs();
   const dispatch = useSimDispatch();
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -77,6 +83,32 @@ export function SimPanel({
               selected={toggles.deliverySuspended}
               onChange={(v) => dispatch({ type: 'toggles/set', patch: { deliverySuspended: v } })}
             />
+            {/* S-سائق (خطة 1.3): قرار الإدارة في تقديم السائق واعتراضه —
+                يصلان إشعاراً في التطبيق الحقيقي؛ هنا مفتاحا محاكاة. */}
+            <Toggle
+              label="قبلت الإدارة تقديم السائق (D-03)"
+              selected={apply.status === 'accepted'}
+              onChange={(v) =>
+                dispatch({
+                  type: 'driver/applyOutcome',
+                  outcome: v ? 'accepted' : 'rejected',
+                  reason: v ? undefined : 'الصورة غير واضحة — أعد رفعها.',
+                })
+              }
+            />
+            {objectionBooking ? (
+              <Toggle
+                label="أزالت الإدارة الاعتراض من المعدل (D-12)"
+                selected={objectionDecision === 'removed'}
+                onChange={(v) =>
+                  dispatch({
+                    type: 'driver/ratingObjectionDecision',
+                    bookingId: objectionBooking,
+                    decision: v ? 'removed' : 'kept',
+                  })
+                }
+              />
+            ) : null}
             <Toggle
               label="خط 200%"
               selected={identity.fontScale === 200}

@@ -1,0 +1,254 @@
+/**
+ * DriverManageScreens — S-سائق (خطة 1.3): شاشتا إدارة السائق لملفه:
+ *
+ * - **D-14 أسعاري (`driverPrices`):** شاشة فرعية من «ملفي»: «داخل
+ *   {محافظتك}» وسعره (لا يُحذف — سعر الاتجاهين)، وباقي الأسعار صفاً
+ *   لكل طريق مع حذفه، و«أضف سعراً» بورقة «من» و«إلى» و«السعر» (السعر
+ *   أولاً — ت8 كما في ورقة تحرير الشرائح)، وActionBar «احفظ الأسعار»
+ *   عند وجود تغيير فقط. النجاح ح40.
+ * - **D-16 عدّل معلوماتي (`driverEdit`):** تعديل ما يحتاج مراجعة
+ *   (ر-س2/§4.6): الاسم والهاتف ونوع السيارة واللوحة — الحقل المتغير
+ *   عليه شارة «تغيّر»، و«أرسل للمراجعة» معطل حتى يتغير شيء، ونجاحه
+ *   يعلّق القيم الجديدة في D-13 («بانتظار المراجعة») حتى تقرر الإدارة.
+ */
+import {
+  ActionBar,
+  BackIcon,
+  Button,
+  ContextBar,
+  IconButton,
+  KeyValueList,
+  Money,
+  ObjectRow,
+  PageHeader,
+  Sheet,
+  StatusBadge,
+  Surface,
+  TextField,
+  Well,
+} from '@micro/ds';
+import { useState } from 'react';
+import { useSim, useSimDispatch } from '../../state/store';
+import { moneyText } from '../parts';
+import { SimActionBar } from '../../shell/SimActionBar';
+import { liveDriver } from '../../delivery/parts';
+import { SIM_DRIVER_ID } from '../../delivery/reducer';
+import { APPLY_VEHICLES } from './DriverApplyScreens';
+import type { DriverPriceBook } from '../../delivery/types';
+
+/* ── D-14: أسعاري ───────────────────────────────────────────────────── */
+
+export function DriverPricesScreen() {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const driver = liveDriver(state.bookingDrivers, SIM_DRIVER_ID);
+  const saved = state.driverPrices;
+  const [rows, setRows] = useState(saved.rows);
+  const [inside, setInside] = useState<number | null>(saved.inside);
+  const [addOpen, setAddOpen] = useState(false);
+  const governorate = driver?.home.governorate ?? 'محافظتك';
+  const dirty =
+    inside !== saved.inside || JSON.stringify(rows) !== JSON.stringify(saved.rows);
+
+  return (
+    <>
+      <ContextBar
+        label="شريط السياق"
+        leading={
+          <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
+            <BackIcon size={20} />
+          </IconButton>
+        }
+      />
+      <div className="sim-screen__body">
+        <PageHeader label="أسعاري" />
+        <p className="sim-form-section__caption">كل سعر للاتجاهين.</p>
+        <Surface>
+          <div className="sim-rows">
+            <div className="sim-apply-doc">
+              <span>{`داخل ${governorate}`}</span>
+              <input
+                className="sim-apply-price"
+                inputMode="numeric"
+                aria-label={`سعر داخل ${governorate}`}
+                placeholder="حدد سعرك"
+                value={inside != null ? moneyText(inside) : ''}
+                onChange={(e) => setInside(Number(e.target.value.replace(/[^\d]/g, '')) || null)}
+              />
+              <span>د</span>
+            </div>
+          </div>
+        </Surface>
+        {rows.length ? (
+          <div className="sim-rows">
+            {rows.map((r, i) => (
+              <ObjectRow
+                key={`${r.from}-${r.to}-${i}`}
+                label={`${r.from} ← ${r.to}`}
+                value={<Money value={moneyText(r.amount)} mode="compact" />}
+                onPress={() => setRows(rows.filter((_, x) => x !== i))}
+              />
+            ))}
+          </div>
+        ) : (
+          <p className="sim-apply-line">لا أسعار لطرق بعد.</p>
+        )}
+        <p className="sim-form-section__caption">اضغط سعراً في القائمة لحذفه.</p>
+        <Button variant="secondary" onPress={() => setAddOpen(true)}>
+          أضف سعراً
+        </Button>
+      </div>
+      {dirty ? (
+        <SimActionBar>
+          <ActionBar
+            label="احفظ الأسعار"
+            onPress={() => {
+              dispatch({ type: 'driver/priceBook', book: { inside, rows } });
+              dispatch({ type: 'ui/back' });
+            }}
+          />
+        </SimActionBar>
+      ) : null}
+      {addOpen ? <AddPriceSheet rows={rows} onAdd={(row) => setRows([...rows, row])} onDismiss={() => setAddOpen(false)} /> : null}
+    </>
+  );
+}
+
+/** ورقة «أضف سعراً»: السعر أولاً (ت8)، ثم «من» و«إلى» — D-14 البند 5. */
+function AddPriceSheet({
+  rows,
+  onAdd,
+  onDismiss,
+}: {
+  rows: DriverPriceBook['rows'];
+  onAdd: (row: { from: string; to: string; amount: number }) => void;
+  onDismiss: () => void;
+}) {
+  const state = useSim();
+  const driver = liveDriver(state.bookingDrivers, SIM_DRIVER_ID);
+  const mine = [...new Set([driver?.home.governorate ?? 'عمّان', ...state.driverPrices.rows.flatMap((r) => [r.from, r.to])])];
+  const [amount, setAmount] = useState('');
+  const [from, setFrom] = useState(mine[0]!);
+  const [to, setTo] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  return (
+    <Sheet label="أضف سعراً" onDismiss={onDismiss}>
+      <div className="sim-sheet__body">
+        <div className="sim-apply-doc">
+          <span>السعر</span>
+          <input
+            className="sim-apply-price"
+            inputMode="numeric"
+            aria-label="السعر"
+            placeholder="0.000"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+          />
+          <span>د</span>
+        </div>
+        <TextField label="من" value={from} onChange={setFrom} caption="من محافظاتك." />
+        <TextField label="إلى" value={to} onChange={setTo} caption="إلى محافظة تسوق إليها." />
+        {error ? <p className="sim-form-section__caption">{error}</p> : null}
+      </div>
+      <ActionBar
+        label="احفظ السعر"
+        onPress={() => {
+          const n = Number(amount.replace(/[^\d]/g, ''));
+          if (!n) {
+            setError('حدد السعر.');
+            return;
+          }
+          if (!to.trim()) {
+            setError('اكتب الوجهة.');
+            return;
+          }
+          if (rows.some((r) => r.from === from && r.to === to.trim())) {
+            setError('لهذا الطريق سعر. عدّله من القائمة.');
+            return;
+          }
+          onAdd({ from, to: to.trim(), amount: n });
+          onDismiss();
+        }}
+      />
+    </Sheet>
+  );
+}
+
+/* ── D-16: عدّل معلوماتي ─────────────────────────────────────────────── */
+
+export function DriverEditScreen() {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const driver = liveDriver(state.bookingDrivers, SIM_DRIVER_ID);
+  const pending = state.driverProfileEdit;
+  const [name, setName] = useState(pending?.name ?? driver?.name ?? '');
+  const [phone, setPhone] = useState(pending?.phone ?? driver?.phone ?? '');
+  const [vehicleKind, setVehicleKind] = useState(pending?.vehicleKind ?? driver?.vehicle.kind ?? '');
+  const [plate, setPlate] = useState(pending?.plate ?? driver?.plate ?? '');
+
+  const changed =
+    name !== (driver?.name ?? '') ||
+    phone !== (driver?.phone ?? '') ||
+    vehicleKind !== (driver?.vehicle.kind ?? '') ||
+    plate !== (driver?.plate ?? '');
+
+  return (
+    <>
+      <ContextBar
+        label="شريط السياق"
+        leading={
+          <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
+            <BackIcon size={20} />
+          </IconButton>
+        }
+      />
+      <div className="sim-screen__body">
+        <PageHeader label="عدّل معلوماتي" />
+        <Well>
+          <p className="sim-apply-line">حتى توافق الإدارة، يبقى ملفك بالمعلومات الحالية.</p>
+        </Well>
+        {pending ? (
+          <p className="sim-form-section__caption">لديك تعديل بانتظار المراجعة. إن أرسلت هذا، يحل محله.</p>
+        ) : null}
+        <TextField label="الاسم" value={name} onChange={setName} caption={name !== driver?.name ? 'تغيّر' : undefined} />
+        <TextField
+          label="الهاتف"
+          value={phone}
+          onChange={setPhone}
+          caption={phone !== driver?.phone ? 'يصير الرقم الجديد رقم حسابك بعد القبول.' : undefined}
+        />
+        <KeyValueList
+          items={[
+            { label: 'نوع السيارة', value: vehicleKind || '—' },
+            { label: 'رقم اللوحة', value: plate || '—' },
+          ]}
+        />
+        <div className="sim-rows">
+          {APPLY_VEHICLES.map((v) => (
+            <button
+              key={v.value}
+              type="button"
+              className="sim-apply-doc"
+              onClick={() => setVehicleKind(v.value)}
+            >
+              <span>{v.label}</span>
+              {vehicleKind === v.value ? <StatusBadge label="تغيّر" tone="info" /> : null}
+            </button>
+          ))}
+        </div>
+        <TextField label="رقم اللوحة" value={plate} onChange={setPlate} />
+      </div>
+      <SimActionBar>
+        <ActionBar
+          label="أرسل للمراجعة"
+          onPress={() => {
+            if (!changed) return;
+            dispatch({ type: 'driver/profileEdit', patch: { name, phone, vehicleKind, plate } });
+            dispatch({ type: 'ui/back' });
+          }}
+        />
+      </SimActionBar>
+    </>
+  );
+}

@@ -4,7 +4,7 @@
  */
 import { DEBTS, DELIVERIES, DRIVERS, LISTINGS, MOVEMENTS, NOTIFICATIONS, ORDERS, REEF, DRIVERS_QUEUE, REPORTS_QUEUE, REVIEW_QUEUE, BOOKINGS, BOOKING_DRIVERS } from '../data';
 import type { SimState, TasksState, UiState } from './types';
-import type { DeliveryUiState } from '../delivery/types';
+import type { DeliveryUiState, DriverApplyState, DriverPriceBook } from '../delivery/types';
 import { todayISO } from './clock';
 
 export function initialUi(): UiState {
@@ -26,6 +26,36 @@ export function initialUi(): UiState {
 
 export function initialTasks(): TasksState {
   return { current: null, statuses: Array(17).fill(null), startedAt: null, taps: 0, errors: 0 };
+}
+
+/** S-سائق (ر-س1): مسودة التقديم فارغة، والصورة والوثائق غير مرفوعة. */
+export function initialDriverApply(): DriverApplyState {
+  return {
+    step: 0,
+    name: '',
+    phone: '',
+    nationalId: '',
+    photo: false,
+    vehicleKind: '',
+    plate: '',
+    docs: { id: false, license: false, vehicle: false },
+    governorate: '',
+    district: '',
+    provinces: [],
+    insidePrice: null,
+    prices: [],
+    fullDay: { enabled: false, price: null },
+    acceptMicro: false,
+    pledge: false,
+    status: 'none',
+    reason: null,
+  };
+}
+
+/** D-14 كتاب أسعار السائق الحي (D-1042) — من خطوطه المزروعة: عمّان ←
+ *  الزرقاء بـ 3 د؛ وداخل محافظته بلا سعر مزروع. */
+export function initialDriverPrices(): DriverPriceBook {
+  return { inside: null, rows: [{ from: 'عمّان', to: 'الزرقاء', amount: 3000 }] };
 }
 
 /** المجموعة 4 — شريحة واجهة التوصيل الابتدائية (O-01 يفتح على «السائقون»). */
@@ -72,6 +102,9 @@ export function initialState(): SimState {
     bookings: BOOKINGS.map((b) => ({ ...b, events: { ...b.events }, cod: b.cod ? { ...b.cod } : null, load: b.load ? { ...b.load } : null })),
     bookingDrivers: BOOKING_DRIVERS.map((d) => ({ ...d, home: { ...d.home }, vehicle: { ...d.vehicle }, routes: d.routes.map((r) => ({ ...r })), rating: 'isNew' in d.rating ? { isNew: true } : { ...d.rating } })),
     delivery: initialDeliveryUi(),
+    driverApply: initialDriverApply(),
+    driverProfileEdit: null,
+    driverPrices: initialDriverPrices(),
     listings: LISTINGS.map((l) => ({
       ...l,
       tiers: l.tiers?.map((t) => ({ ...t })),
