@@ -74,9 +74,10 @@ describe('ContextBar variant="main" (MAIN-SCREENS-1.1 §1.2/§7.1, unit ج4)', (
     const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
     expect(css).toMatch(/\.mds-context-bar--main \{[^}]*gap: 0;/s);
     expect(css).toMatch(/\.mds-context-bar--main \.mds-context-bar-end \{[^}]*gap: 0;/s);
-    // the sub variant keeps its own gaps (the unchanged default)
-    expect(css).toMatch(/\.mds-context-bar \{[^}]*gap: var\(--mds-space-8\);/s);
-    expect(css).toMatch(/\.mds-context-bar-end \{[^}]*gap: var\(--mds-space-8\);/s);
+    // the sub variant keeps its own gaps (the unchanged default) — K1.1
+    // names the tile gap layout.touch-gap-min (8 = the same value, by name)
+    expect(css).toMatch(/\.mds-context-bar \{[^}]*gap: var\(--mds-layout-touch-gap-min\);/s);
+    expect(css).toMatch(/\.mds-context-bar-end \{[^}]*gap: var\(--mds-layout-touch-gap-min\);/s);
     expect(ContextBarStates).toContain('mainFlushPair');
   });
 
@@ -303,5 +304,93 @@ describe('ContextBar title+search box (DESIGN-STANDARD-4.0 K1.2/K1.3, A4)', () =
     // main carries no more tile even with the callback
     const main = render(<ContextBar label="المالية" variant="main" onMore={onMore} />);
     expect(main.container.querySelector('.mds-context-bar-more')).toBeNull();
+  });
+
+  it('K1.4: the box expands by clip-path — the field enters AT the box’s rect (the from frame) and opens to the full row over the md step, never an animated width', async () => {
+    const { container } = render(<ContextBar label="الطلبات" search={search} leading={<span>S</span>} trailing={<span>N</span>} />);
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    const box = container.querySelector('.mds-context-bar-box') as HTMLButtonElement;
+    fireEvent.pointerDown(box, { pointerId: 21 });
+    fireEvent.pointerUp(box, { pointerId: 21 });
+    const field = container.querySelector('.mds-context-bar-field') as HTMLElement;
+    expect(field).not.toBeNull();
+    // the from frame carries the measured insets inline — jsdom rects are
+    // all-zero and its CSSOM collapses them, so the from value reads
+    // inset(0px); what matters here is the MECHANISM: a clip-path is
+    // planted BEFORE any transition (no --open class yet), then the open
+    // class lands and the CSS owns the md-step ease. Never a width animation.
+    expect(field.style.clipPath).toMatch(/^inset\(0px/);
+    expect(field.className).not.toContain('mds-context-bar-field--open');
+    await waitFor(() => expect(field.className).toContain('mds-context-bar-field--open'));
+    expect(css).toMatch(/\.mds-context-bar-field--open \{[^}]*transition: clip-path var\(--mds-motion-standard-ms\)/s);
+    // M4: no animated width anywhere in the expansion
+    expect(css).not.toMatch(/transition:[^}]*width/s);
+  });
+
+  it('K1.4: closing reverses over motion.exit then unmounts — Escape keeps the field mounted in the closing phase first', async () => {
+    const { container } = render(<ContextBar label="الطلبات" search={search} />);
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    const box = container.querySelector('.mds-context-bar-box') as HTMLButtonElement;
+    fireEvent.pointerDown(box, { pointerId: 21 });
+    fireEvent.pointerUp(box, { pointerId: 21 });
+    await waitFor(() =>
+      expect((container.querySelector('.mds-context-bar-field') as HTMLElement).className).toContain('mds-context-bar-field--open'),
+    );
+    await act(async () => {
+      fireEvent.keyDown(window, { key: 'Escape' });
+    });
+    // the closing phase: the field is STILL mounted with the exit
+    // transition, and the insets come back (the box’s own place)
+    const closing = container.querySelector('.mds-context-bar-field') as HTMLElement;
+    expect(closing.className).toContain('mds-context-bar-field--closing');
+    expect(css).toMatch(/\.mds-context-bar-field--closing \{[^}]*transition: clip-path var\(--mds-motion-exit-ms\)/s);
+    // the exit window (motion.exit.ms + the fallback slack) unmounts the
+    // field and cancels the unsubmitted draft
+    await waitFor(
+      () => expect(container.querySelector('.mds-context-bar-field')).toBeNull(),
+      { timeout: 1500 },
+    );
+    await waitFor(() => expect(container.querySelector('.mds-context-bar--searching')).toBeNull());
+    expect(search.onCancel).toHaveBeenCalledTimes(1);
+  });
+
+  it('K1.4: reduced motion swaps instantly — the media block kills the clip transitions', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    const media = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
+    expect(media).toContain('.mds-context-bar-field--open');
+    expect(media).toContain('.mds-context-bar-field--closing');
+  });
+
+  it('K1.3: the focus rides the press handler itself — the input is focused the moment the press lands (iOS opens the keyboard on the gesture)', () => {
+    const { container } = render(<ContextBar label="الطلبات" search={search} />);
+    const box = container.querySelector('.mds-context-bar-box') as HTMLButtonElement;
+    fireEvent.pointerDown(box, { pointerId: 21 });
+    fireEvent.pointerUp(box, { pointerId: 21 });
+    // flushSync lands the field inside the handler — the focus is already
+    // on the input, no frame to wait for
+    const input = container.querySelector('.mds-context-bar-input') as HTMLInputElement;
+    expect(document.activeElement).toBe(input);
+  });
+
+  it('K1.2: the hidden description never paints — the hairline clip keeps it in the a11y tree', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    expect(css).toMatch(/\.mds-context-bar-hint \{[^}]*clip-path: inset\(50%\);/s);
+    expect(css).toMatch(/\.mds-context-bar-hint \{[^}]*opacity: 0;/s);
+  });
+
+  it('K1.4: the h1 stays mounted while searching — the screen never loses its only name (L7), and the box goes inert', async () => {
+    const { container } = render(<ContextBar label="الطلبات" search={search} />);
+    const box = container.querySelector('.mds-context-bar-box') as HTMLButtonElement;
+    fireEvent.pointerDown(box, { pointerId: 21 });
+    fireEvent.pointerUp(box, { pointerId: 21 });
+    await waitFor(() => expect(container.querySelector('.mds-context-bar--searching')).not.toBeNull());
+    // the h1 is still there, in its searching face...
+    const h1 = container.querySelector('h1');
+    expect(h1).not.toBeNull();
+    expect(h1?.className).toContain('mds-context-bar-h1--searching');
+    expect(h1?.textContent).toContain('الطلبات');
+    // ...and its button is out of reach (inert + aria-hidden)
+    expect(box.getAttribute('aria-hidden')).toBe('true');
+    expect(box.hasAttribute('inert')).toBe(true);
   });
 });

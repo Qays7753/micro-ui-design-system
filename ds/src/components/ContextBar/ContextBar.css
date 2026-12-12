@@ -8,7 +8,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--mds-space-8);
+  /* K1.1: between the tiles — layout.touch-gap-min by name. */
+  gap: var(--mds-layout-touch-gap-min);
   min-height: var(--mds-size-context-bar);
   padding-inline: var(--mds-layout-screen-margin-phone);
   /* 27.3: the safe area rides the top padding (notches). */
@@ -34,7 +35,7 @@
 .mds-context-bar-start {
   display: inline-flex;
   align-items: center;
-  gap: var(--mds-space-8);
+  gap: var(--mds-layout-touch-gap-min);
   min-width: 0;
   flex: 0 1 auto;
 }
@@ -44,7 +45,7 @@
 .mds-context-bar-end {
   display: inline-flex;
   align-items: center;
-  gap: var(--mds-space-8);
+  gap: var(--mds-layout-touch-gap-min);
   flex: 0 0 auto;
 }
 
@@ -64,6 +65,22 @@
   min-width: 0;
   flex: 1 1 auto;
   display: flex;
+  /* K1.4: the name fades by the xs step while the search is open (the
+     h1 STAYS mounted — the screen never loses its only name, L7). */
+  transition: opacity var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+}
+
+/* While searching: out of the flow (the K1.4 field takes the row),
+   faded, and out of reach — but still the same rect for the closing
+   clip to return to. */
+.mds-context-bar-h1--searching {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
+    visibility 0s var(--mds-motion-quick-ms);
 }
 
 .mds-context-bar-name {
@@ -104,6 +121,19 @@
   color: var(--mds-color-text-primary);
   -webkit-tap-highlight-color: transparent;
   transition: background-color var(--mds-motion-press-out-ms) var(--mds-motion-press-out-ease);
+}
+
+/* The hidden description (K1.2): machine-readable, never painted — the
+   hairline clip keeps it in the accessibility tree without a box. */
+.mds-context-bar-hint {
+  position: absolute;
+  width: var(--mds-border-hairline);
+  height: var(--mds-border-hairline);
+  margin: 0;
+  opacity: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .mds-context-bar-box svg {
@@ -157,6 +187,25 @@
   flex: 1 1 auto;
   min-width: 0;
   min-height: var(--mds-size-touch-min);
+  /* The field rides above the faded h1 (K1.4 — the box's own face). */
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+ * K1.4 — the box expands by clip-path, never an animated width
+ * (M4): the field enters AT the box's own measured rect (the «from»
+ * frame carries the insets inline) and opens to the full row over
+ * the md step; closing reverses over motion.exit. The names today are
+ * the pre-ladder motion tokens (quick/standard/exit) — A8 renames
+ * them to the motion.duration.xs/md ladder (F5.4/F5.5).
+ * ========================================================== */
+.mds-context-bar-field--open {
+  transition: clip-path var(--mds-motion-standard-ms) var(--mds-motion-standard-ease);
+}
+
+.mds-context-bar-field--closing {
+  transition: clip-path var(--mds-motion-exit-ms) var(--mds-motion-exit-ease);
 }
 
 .mds-context-bar-back,
@@ -248,8 +297,13 @@
   }
   .mds-context-bar-start,
   .mds-context-bar-end,
+  .mds-context-bar-h1,
+  .mds-context-bar-h1--searching,
   .mds-context-bar--searching .mds-context-bar-start,
-  .mds-context-bar--searching .mds-context-bar-end {
+  .mds-context-bar--searching .mds-context-bar-end,
+  /* K1.4: reduced motion swaps instantly — no clip animation at all. */
+  .mds-context-bar-field--open,
+  .mds-context-bar-field--closing {
     transition: none;
   }
 }
