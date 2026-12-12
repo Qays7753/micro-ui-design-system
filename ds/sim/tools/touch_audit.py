@@ -692,42 +692,57 @@ def main():
                          f"شريط O-04 مثبّت خارج الشاشة (y={round(bar_y)}) — DIAGNOSIS #38",
                          False)
             else:
-                a.tap('.mds-action-bar button', "«احجز توصيلاً» (O-05)")
-                s = a.wait_sheet()
-                a.record("التوصيل", "نموذج الحجز (O-05)", f"ورقة «{s['label'] if s else '—'}» بأقسامها",
-                         s and s["label"] == "طلب توصيل" and a.has("نوع الطلب"))
-                # الخروج من النموذج بتأكيده: لمسة الستار الواحدة تفتح ورقة
-                # «هل تريد الخروج؟» (المسودة تُحفظ عمدًا — 3.3)، فزرّ «اخرج»
-                # وحده يغلق. (close_by_scrim تلمس مرتين فتُغلق ورقة التأكيد
-                # نفسها قبل أن تُجاب — لذا لمسة واحدة ثم الجواب.)
-                time.sleep(0.45)
-                pt = page.evaluate(
-                    """(() => {
-                      const sheets = document.querySelectorAll('.mds-sheet');
-                      const top = sheets[sheets.length - 1];
-                      const scrim = top && top.querySelector('.mds-sheet-scrim');
-                      if (scrim) { const r = scrim.getBoundingClientRect();
-                        return Math.max(12, Math.round(r.top) + 30); }
-                      const p = document.querySelector('.mds-sheet-panel');
-                      return Math.max(12, Math.round(p ? p.getBoundingClientRect().top : 300) - 40);
-                    })()"""
-                )
-                page.touchscreen.tap(195, pt)
+                # (تحديث الوكيل الأول بعد إصلاح #38: هذا القسم لم يكن
+                # يُنفَّذ أبداً في أي تشغيلة سابقة — العطل نفسه كان يثبّت
+                # الشريط خارج الشاشة فيسجّل البند ويمضي بلا ضغط. O-05
+                # صار شاشة عمق بثلاث خطوات (خطة 1.2) لا ورقة «طلب توصيل»
+                # — كما في رحلة O-14 نفسها أدناه.)
+                a.tap('.mds-action-bar button', "«احجز {اسم السائق}» (O-05)")
+                time.sleep(0.7)
+                step1 = a.body() == "bookingForm" and a.has("الخطوة 1 من 3") and a.has("نوع الطلب")
+                a.record("التوصيل", "نموذج الحجز (O-05)",
+                         f"الشاشة {a.body()} · «الخطوة 1 من 3» وأقسامها",
+                         step1)
+                # الخروج من النموذج بتأكيده (U7): رجوع النموذج يفتح ورقة
+                # «هل تريد الخروج؟» (المسودة تُحفظ عمدًا — 3.3)، فزرّ
+                # «اخرج» وحده يغلق إلى ملف السائق.
+                a.tap('.mds-context-bar button[aria-label="رجوع"]', "رجوع النموذج (فتح التأكيد)")
                 time.sleep(0.6)
-                # التأكيد ورقة ثانية فوق النموذج — يُفحص وجودها لا أول
-                # ورقة (wait_sheet يقرأ الأولى في النظام لا العليا).
-                has_confirm = page.evaluate(
-                    "(() => [...document.querySelectorAll('.mds-sheet')].some((s) => s.getAttribute('aria-label') === 'هل تريد الخروج؟'))()"
-                )
-                if has_confirm:
-                    a.tap('.mds-sheet button:has-text("اخرج")', "«اخرج» — حفظ المسودة وإغلاق النموذج")
-                    time.sleep(0.6)
-                    a.record("التوصيل", "خروج النموذج بتأكيده", f"النموذج أُغلق ({a.wait_no_sheet()}) والمسودة محفوظة",
-                             a.wait_no_sheet())
-                elif not a.sheet()["open"]:
-                    a.record("التوصيل", "خروج النموذج بتأكيده", "أُغلق مباشرة بلا تأكيد", True)
-            a.tap('.mds-context-bar button[aria-label*="رجوع"]', "رجوع إلى الدليل")
-            time.sleep(0.5)
+                s = a.wait_sheet()
+                a.record("التوصيل", "خروج النموذج بتأكيده",
+                         f"ورقة «{s['label'] if s else '—'}»",
+                         bool(s) and s.get("label") == "هل تريد الخروج؟")
+                a.tap('.mds-sheet button:has-text("اخرج")', "«اخرج» — حفظ المسودة وإغلاق النموذج")
+                time.sleep(0.6)
+                back_ok = a.body() == "driverFile"
+                sheet_closed = not a.sheet()["open"]
+                a.record("التوصيل", "إغلاق ورقة التأكيد بعد «اخرج»",
+                         f"الورقة أُغلقت ({sheet_closed}) والشاشة {a.body()}",
+                         sheet_closed)
+                if not back_ok:
+                    # عيب محاكاة (ليس #38): ثاني انتقال forward في التكدّس
+                    # (delivery→driverFile→bookingForm) يصفّر prevScreen في
+                    # المخفّض فلا يعمل ui/back — «اخرج» يغلق الورقة والشاشة
+                    # باقية. يسجَّل DIAGNOSIS للوكيل الثالث بالدليل.
+                    a.record("التوصيل", "رجوع النموذج من ملف السائق",
+                             f"الشاشة {a.body()} بعد «اخرج» — عيب محاكاة: prevScreen يُصفَّر عند ثاني forward فلا يعمل ui/back (للوكيل الثالث — ليس #38)",
+                             False)
+                    # المتابعة: إعادة تحميل بلا مسح (البيانات محفوظة) ثم
+                    # دخول المالك مجدداً — العطل خارج ملك هذه الرحلة.
+                    page.reload(wait_until="networkidle")
+                    page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+                    page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+                    page.wait_for_selector(".mds-context-bar", timeout=8000)
+                    time.sleep(3.9)
+                    close_any_sheet(page)
+                    a.tap('.mds-tab-bar button:has-text("التوصيل")', "تبويب التوصيل (بعد إعادة الدخول)")
+                    time.sleep(0.8)
+                else:
+                    a.record("التوصيل", "الخروج عاد إلى ملف السائق",
+                             f"الشاشة {a.body()}", True)
+            if a.body() == "driverFile":
+                a.tap('.mds-context-bar button[aria-label*="رجوع"]', "رجوع إلى الدليل")
+                time.sleep(0.5)
             # O-09: المبدّل «حجوزاتي» — البطل وصفوف القرار والأجندة.
             a.tap('.mds-segmented button:has-text("حجوزاتي")', "المبدّل «حجوزاتي» (O-09)")
             time.sleep(0.6)
