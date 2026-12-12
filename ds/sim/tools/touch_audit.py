@@ -767,7 +767,7 @@ def main():
                 a.tap('button[aria-label="اعرض كقائمة"]', "اعرض كقائمة")
                 time.sleep(0.6)
             # طلب رنا 1192 (فستان الخطوبة) — مجدول وله موقع عميل.
-            a.tap('.mds-order-row:has-text("فستان خطوبة") >> nth=0', "طلب رنا 1192 (فستان الخطوبة)")
+            a.tap('.mds-agenda-list .mds-object-row:has-text("فستان خطوبة") >> nth=0', "طلب رنا 1192 (فستان الخطوبة)")
             time.sleep(0.7)
             s = a.wait_sheet()
             pick_open = a.has("احجز توصيلاً")
