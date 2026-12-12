@@ -117,7 +117,7 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
     case 'delivery/driverSegment':
       return ui(state, { driverSegment: action.segment });
     case 'delivery/selection':
-      return ui(state, { selectionFor: action.forBooking });
+      return ui(state, { selection: action.selection });
     case 'delivery/draft':
       return ui(state, { draft: action.draft, editOf: action.draft ? state.delivery.editOf : null });
     case 'delivery/draftPatch':

@@ -41,10 +41,11 @@ import {
 import type { SegmentOption } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { driverNumber, moneyD } from '../../data/bookings';
+import { bookingNumber, driverNumber, moneyD } from '../../data/bookings';
 import { moneyText } from '../parts';
 import type { Booking } from '../../data/bookings';
 import { liveDriver, driverPhoto, ScheduleBlock, loadSentence, RouteLineOf } from '../../delivery/parts';
+import { draftSameAgain } from '../../delivery/drafts';
 import type { BookingDraft } from '../../delivery/types';
 import { LOAD_CATEGORIES } from '../../delivery/types';
 
@@ -194,9 +195,21 @@ export function BookingFormSheet({ onDismiss }: { onDismiss: () => void }) {
             }
           />
 
-          {/* شريط السياق — واحد فقط (وضع التعديل). */}
+          {/* شريط السياق — واحد فقط إن وُجد: تعديل، أو من طلب مانج (O-14)،
+              أو من حجز قائم («أرسل لسائق آخر» و«احجز الطلب نفسه»). */}
           {editing ? (
             <InlineBanner tone="info" label={`لم يرد ${driverName} بعد. سيصله إشعار بالتعديل.`} />
+          ) : draft.source?.kind === 'order' ? (
+            <InlineBanner tone="info" label={`من الطلب ${draft.source.orderId}. معلومات العميل معبّأة.`} />
+          ) : draft.source?.kind === 'booking' ? (
+            <InlineBanner
+              tone="info"
+              label={
+                draft.readyDate
+                  ? `معبّأ من الحجز ${bookingNumber(draft.source.bookingId)} بسائق جديد — يُلغى القديم عند إرسال الجديد.`
+                  : `معبّأ من الحجز ${bookingNumber(draft.source.bookingId)}. اختر التواريخ.`
+              }
+            />
           ) : null}
 
           {/* القسم 1: نوع الطلب (مقفل في التعديل). */}
@@ -622,26 +635,9 @@ export function SameDriverSheet({ bookingId, onDismiss }: { bookingId: string; o
             caption={unavailable ? `${driverName} غير متاح الآن.` : undefined}
             disabled={unavailable}
             onPress={() => {
-              // معبأ من الحجز نفسه إلا التواريخ (O-13).
-              dispatch({
-                type: 'delivery/draft',
-                draft: {
-                  driverId: b.driverId,
-                  kind: b.kind,
-                  from: { governorate: b.from.governorate, area: b.from.area, address: b.from.address, contactName: b.from.contact?.name ?? '', contactPhone: b.from.contact?.phone ?? '', isProjectLocation: true },
-                  to: b.to ? { governorate: b.to.governorate, area: b.to.area, address: b.to.address, recipientName: b.to.contact?.name ?? '', recipientPhone: b.to.contact?.phone ?? '' } : null,
-                  readyDate: '',
-                  readyTime: '',
-                  deliveryDate: '',
-                  arrival: b.arrival,
-                  load: b.load ? { category: b.load.category, weight: b.load.weight ?? '', pieces: b.load.pieces, description: b.load.description ?? '' } : null,
-                  // ج3: قيمة الحقل أرقام بلا تجميع ولا وحدة (العقد: خام أثناء
-                  // التركيز، والحقل نفسه يجمعها عند المغادرة) — moneyD مجمّعة
-                  // فتُنزع الفواصل كي لا تكسر parseFloat.
-                  cod: b.cod ? { enabled: true, amount: moneyD(b.cod.amount).replace(/,/g, ''), feePayer: b.cod.feePayer } : null,
-                  notes: b.notes ?? '',
-                },
-              });
+              // معبأ من الحجز نفسه إلا التواريخ (O-13) — مسودة مشتركة.
+              dispatch({ type: 'delivery/editOf', bookingId: null });
+              dispatch({ type: 'delivery/draft', draft: draftSameAgain(b) });
               dispatch({ type: 'ui/openSheet', id: 'bookingForm' });
             }}
           />
@@ -649,7 +645,9 @@ export function SameDriverSheet({ bookingId, onDismiss }: { bookingId: string; o
             label="لسائق آخر"
             caption="تختار من الدليل."
             onPress={() => {
-              dispatch({ type: 'delivery/selection', forBooking: b.id });
+              // الحجز القديم في حالة نهائية — لا يُلغى عند إرسال الجديد.
+              dispatch({ type: 'delivery/editOf', bookingId: null });
+              dispatch({ type: 'delivery/selection', selection: { kind: 'booking', id: b.id } });
               dispatch({ type: 'delivery/segment', segment: 'drivers' });
               onDismiss();
             }}

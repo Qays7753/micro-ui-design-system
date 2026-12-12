@@ -609,6 +609,27 @@ export const BOOKING_DRIVERS: readonly BookingDriver[] = [
   },
 ];
 
+/** تقييمات السائقين للعرض في ملفه (O-04 البند «التقييمات» — P12): صف
+ *  نجومه وجملته وصاحبه وتاريخه. المعدّل نفسه أعلى الملف. */
+export interface DriverReview {
+  reviewer: string;
+  stars: number;
+  text: string;
+  /** dd/mm — كما تُعرض التواريخ في المحاكاة. */
+  date: string;
+}
+
+export const DRIVER_REVIEWS: Record<string, readonly DriverReview[]> = {
+  'D-1042': [
+    { reviewer: 'سلمى الحوراني', stars: 5, text: 'وصل قبل الموعد واتصل قبلها. الغرض سليم.', date: '26/11' },
+    { reviewer: 'خالد الشمالي', stars: 5, text: 'التغليف محترم والتعامل أهدى من الزحمة.', date: '24/11' },
+    { reviewer: 'رنا العبادي', stars: 4, text: 'تأخر ربع ساعة لكنه أخطرني قبلها.', date: '21/11' },
+  ],
+  'D-1055': [
+    { reviewer: 'أبو خالد', stars: 5, text: 'حمل الأغراض بحرص وانتظرني أقفل الدكان.', date: '25/11' },
+  ],
+};
+
 /** سائقو الدليل (O-01): المقبولون الذين يستقبلون الطلبات فقط — قرار 14. */
 export function directoryDrivers(drivers: readonly BookingDriver[] = BOOKING_DRIVERS): readonly BookingDriver[] {
   return drivers.filter((d) => d.status === 'receiving');

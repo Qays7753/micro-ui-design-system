@@ -712,6 +712,22 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
     // مانج §4.1: التسليم من «مجدول» فقط وبسعر معروف (E-PRICE-REQUIRED)،
     // و«تحصيل» في المُسلّم بانتظار الدفع فقط.
     const deliverable = viewStatus === 'scheduled' && order.price !== null;
+    // S-توصيل (ر-ص10): «احجز توصيلاً» على طلب مانج — مجدول وله موقع
+    // عميل وبلا نقص ولم يُحجز توصيله بعد؛ يفتح O-14 (الاسم والعنوان
+    // فقط — لا مبلغ، §0.6).
+    const canBookDelivery =
+      viewStatus === 'scheduled' && Boolean(order.location) && !order.missing?.length && !order.linkedDeliveryId;
+    const openPick = () => {
+      // القسمان فارغان في O-14 (لا مفضلين ولا مستعملين حديثاً): لا
+      // ورقة — الدليل بوضع الاختيار مباشرة (مواصفة O-14).
+      const sections = pickSectionsFor(state, order);
+      if (sections.favorites.length === 0 && sections.recent.length === 0) {
+        openOrderSelection(dispatch, order, state.project);
+        dispatch({ type: 'ui/openSheet', id: null });
+      } else {
+        dispatch({ type: 'ui/openSheet', id: `driverPick:${order.id}` });
+      }
+    };
     return (
       <ObjectSheet
         label={title}
@@ -748,13 +764,21 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
             </>
           ) : deliverable ? (
             <>
+              {/* شريط الفعل الواحد: فعل الطلب نفسه أساسي، وحجز التوصيل
+                  فعل النص الثانوي (9.2) — لا مكان فعلين ثابتين. */}
               <ActionBar
                 label="تم التسليم"
+                caption={canBookDelivery ? 'احجز توصيلاً' : undefined}
+                onRetry={canBookDelivery ? openPick : undefined}
                 onPress={() => {
                   dispatch({ type: 'order/deliver', id: order.id });
                   dispatch({ type: 'ui/openSheet', id: null });
                 }}
               />
+            </>
+          ) : canBookDelivery ? (
+            <>
+              <ActionBar label="احجز توصيلاً" onPress={openPick} />
             </>
           ) : order.missing?.length ? (
             <p className="sim-form-help">{`بيانات غير مكتملة — الناقص: ${order.missing.join(' و')}.`}</p>
@@ -1708,6 +1732,7 @@ function IssueSheet({ deliveryId, onDismiss }: { deliveryId: string; onDismiss: 
 // المجموعة 4 — أوراق التوصيل (O-02/O-03/O-05/O-07/O-11/O-12/G-06/G-09)
 // وورقة «مبالغ لدى السائقين» المؤقتة حتى تُبنى O-15 في خطوة لاحقة.
 import { BookingFormSheet, SameDriverSheet } from './owner/BookingFormSheet';
+import { DriverPickSheet, openOrderSelection, pickSectionsFor } from './owner/DriverPickSheet';
 import { GuestLoginSheet } from './market/GuestDelivery';
 import { ReturnFeeSheet, SuggestSheet } from './owner/SuggestSheet';
 import { ReceivedMultiSheet } from './owner/BalancesScreen';
@@ -1907,6 +1932,10 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   }
   if (sheet.startsWith('sameDriver:')) {
     return <SameDriverSheet bookingId={sheet.slice('sameDriver:'.length)} onDismiss={close} />;
+  }
+  // O-14: اختيار سائق من طلب في مانج (ر-ص10) — من زر «احجز توصيلاً».
+  if (sheet.startsWith('driverPick:')) {
+    return <DriverPickSheet orderId={sheet.slice('driverPick:'.length)} onDismiss={close} />;
   }
   // ── المجموعة 4: أوراق السائق (D-06ب/D-07/D-10/إلغاء 11.3) ──
   if (sheet.startsWith('accept:')) {
