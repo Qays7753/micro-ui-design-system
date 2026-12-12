@@ -11,7 +11,6 @@ import { t } from '../../i18n/ar';
 import { EntityMark } from '../EntityMark/index';
 import { ForwardIcon } from '../../icons';
 import { Skeleton } from '../Skeleton/index';
-import { Button } from '../Button/index';
 import type { SupplierHeaderProps } from './SupplierHeader.types';
 import './SupplierHeader.css';
 

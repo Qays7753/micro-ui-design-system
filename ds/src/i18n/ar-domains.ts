@@ -325,6 +325,8 @@ export const arDomains = {
   'report.title': { kind: 'title', text: 'أبلغ عن العرض' },
   'report.details': { kind: 'badge', text: 'تفاصيل' },
   'report.detailsOptional': { kind: 'help', text: 'اختياري' },
+  // A9 (السوق 2.1.8): التفاصيل الإلزامية لسبب واحد («سبب آخر»)
+  'report.detailsRequired': { kind: 'error', text: 'اكتب تفاصيل السبب.' },
   'report.send': { kind: 'button', text: 'أرسل البلاغ' },
   'report.chooseReason': { kind: 'error', text: 'اختر سبب البلاغ' },
   'report.sent': { kind: 'success', text: 'أُرسل البلاغ' },

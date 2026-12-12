@@ -20,3 +20,18 @@
 | `onDismiss` / `onChange` | دالة | الإغلاق والإرسال (سبب + تفاصيل) |
 
 ق1: سبب واحد كحد أقصى. الإرسال بلا سبب يعرض «اختر سبب البلاغ». الأسباب radiogroup لقارئ الشاشة.
+
+## خيارات السوق (2.1.8 — A9)
+
+- **`successMode="button"`†:** ✓ يُرسم **في زر الإرسال نفسه** (ح40 عبر `saveState` في ActionBar) ثم **تُغلق الورقة — بلا Toast** (قرار السوق 12). الافتراضي `toast` كما كان: التطبيق يغلق ويظهر Toastه.
+- **`detailsRequiredFor`†:** قيمة السبب الوحيد الذي تصير «تفاصيله» إلزامية («سبب آخر») — خطأ الحقل «اكتب تفاصيل السبب.» مع التركيز عليه، ولا يظهر إلا لذلك السبب وحده.
+
+```tsx
+<ReportSheet
+  items={['محتوى مضلل', 'سبب آخر']}
+  successMode="button"
+  detailsRequiredFor="سبب آخر"
+  onDismiss={close}
+  onChange={(reason, details) => send(reason, details)}
+/>
+```
