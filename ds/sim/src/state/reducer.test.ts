@@ -374,3 +374,109 @@ describe('SA3 · ابدأ من جديد (قرار المالك 2)', () => {
     expect(s).toEqual(initialState());
   });
 });
+
+describe('S-توصيل · سلسلة الرجوع الحقيقية (DIAGNOSIS #56)', () => {
+  it('كل forward يدفع الشاشة التي غادرها على السلسلة مهما تعمّق', () => {
+    // تبويب ← فرعية ← نموذج: التوصيل → ملف السائق → نموذج الحجز.
+    const s = run(
+      S(),
+      { type: 'ui/navigate', screen: 'delivery', kind: 'tab' },
+      { type: 'ui/navigate', screen: 'driverFile', kind: 'forward' },
+      { type: 'ui/navigate', screen: 'bookingForm', kind: 'forward', from: 'driverFile' },
+    );
+    expect(s.ui.screen).toBe('bookingForm');
+    expect(s.ui.navStack).toEqual(['delivery', 'driverFile']);
+    // prevScreen رأس السلسلة دائماً — النموذج يعرف أصله.
+    expect(s.ui.prevScreen).toBe('driverFile');
+  });
+
+  it('الرجوع خطوة خطوة بعد عمقين (كان العمق الثاني يصفّر prevScreen فيحاصر المستخدم)', () => {
+    const s = run(
+      S(),
+      { type: 'ui/navigate', screen: 'delivery', kind: 'tab' },
+      { type: 'ui/navigate', screen: 'driverFile', kind: 'forward' },
+      { type: 'ui/navigate', screen: 'bookingForm', kind: 'forward', from: 'driverFile' },
+      { type: 'ui/back' },
+    );
+    // الخطوة الأولى: النموذج → ملف السائق، وما تحته باقٍ فيصلح الرجوع الثاني.
+    expect(s.ui.screen).toBe('driverFile');
+    expect(s.ui.prevScreen).toBe('delivery');
+    expect(s.ui.navStack).toEqual(['delivery']);
+    expect(s.ui.navKind).toBe('back');
+    const s2 = run(s, { type: 'ui/back' });
+    // الخطوة الثانية: ملف السائق → التوصيل (كانت تفقد أصله فلا يعمل زر الرجوع).
+    expect(s2.ui.screen).toBe('delivery');
+    expect(s2.ui.prevScreen).toBeNull();
+    expect(s2.ui.navStack).toEqual([]);
+  });
+
+  it('ثلاثة مستويات (تبويب ← فرعية ← نموذج ← تفاصيل) ثم الرجوع ثلاث مرات', () => {
+    const s = run(
+      S(),
+      { type: 'ui/navigate', screen: 'delivery', kind: 'tab' },
+      { type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' },
+      { type: 'ui/navigate', screen: 'bookingForm', kind: 'forward', from: 'bookingDetail' },
+      { type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward', from: 'bookingForm' },
+    );
+    expect(s.ui.navStack).toEqual(['delivery', 'bookingDetail', 'bookingForm']);
+    expect(s.ui.screen).toBe('bookingDetail');
+    const b1 = run(s, { type: 'ui/back' });
+    expect(b1.ui.screen).toBe('bookingForm');
+    expect(b1.ui.prevScreen).toBe('bookingDetail');
+    const b2 = run(b1, { type: 'ui/back' });
+    expect(b2.ui.screen).toBe('bookingDetail');
+    expect(b2.ui.prevScreen).toBe('delivery');
+    const b3 = run(b2, { type: 'ui/back' });
+    expect(b3.ui.screen).toBe('delivery');
+    expect(b3.ui.prevScreen).toBeNull();
+  });
+
+  it('التبويب يصفّر السلسلة كلها (إرسال النموذج يفتح O-10 من التبويب)', () => {
+    const s = run(
+      S(),
+      { type: 'ui/navigate', screen: 'delivery', kind: 'tab' },
+      { type: 'ui/navigate', screen: 'driverFile', kind: 'forward' },
+      { type: 'ui/navigate', screen: 'bookingForm', kind: 'forward', from: 'driverFile' },
+      { type: 'ui/navigate', screen: 'delivery', kind: 'tab' },
+      { type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' },
+    );
+    // «رجوع» O-10 يعود إلى حجوزاتي (قرار المالك) لا إلى النموذج المُرسَل.
+    expect(s.ui.screen).toBe('bookingDetail');
+    expect(s.ui.prevScreen).toBe('delivery');
+    expect(s.ui.navStack).toEqual(['delivery']);
+  });
+
+  it('from الصريح يستبدل رأس السلسلة كما كان يستبدل prevScreen (7191b507)', () => {
+    const s = run(
+      S(),
+      { type: 'ui/navigate', screen: 'delivery', kind: 'tab' },
+      { type: 'ui/navigate', screen: 'bookingForm', kind: 'forward', from: 'bookingDetail' },
+    );
+    expect(s.ui.prevScreen).toBe('bookingDetail');
+    expect(s.ui.navStack).toEqual(['bookingDetail']);
+    const b = run(s, { type: 'ui/back' });
+    expect(b.ui.screen).toBe('bookingDetail');
+    expect(b.ui.prevScreen).toBeNull();
+  });
+
+  it('ui/back على شاشة جذر لا يفعل شيئاً (المعادلة القديمة نفسها)', () => {
+    const s = run(S(), { type: 'ui/navigate', screen: 'delivery', kind: 'tab' });
+    const b = run(s, { type: 'ui/back' });
+    expect(b.ui.screen).toBe('delivery');
+    expect(b.ui.prevScreen).toBeNull();
+    expect(b.ui.navStack).toEqual([]);
+  });
+
+  it('«الحركات» من المالية تبقى أحادية المستوى كما صُممت (M5-أ)', () => {
+    const s = run(
+      S(),
+      { type: 'ui/navigate', screen: 'finance', kind: 'tab' },
+      { type: 'ui/navigate', screen: 'movements', kind: 'forward' },
+    );
+    expect(s.ui.prevScreen).toBe('finance');
+    expect(s.ui.navStack).toEqual(['finance']);
+    const b = run(s, { type: 'ui/back' });
+    expect(b.ui.screen).toBe('finance');
+    expect(b.ui.prevScreen).toBeNull();
+  });
+});
