@@ -889,10 +889,18 @@ def main():
             resp = a.has("اقترح صاحب المشروع") and page.locator('.mds-next-action-card button', has_text="وافق").count() >= 1
             a.record("G-08", "السائق يرى الاقتراح", f"البطاقة تعرض «اقترح صاحب المشروع…» وزرا الرد ({resp})",
                      resp)
+            # S2 (قرار 34): «وافق» يفتح ورقة تأكيد تسمي المبلغ — لا
+            # تنفيذاً مباشراً — وبها يُقبل الاقتراح.
             a.tap('.mds-next-action-card button:has-text("وافق")', "«وافق» (السائق)")
+            time.sleep(0.8)
+            s = a.wait_sheet()
+            a.record("G-08", "ورقة تأكيد قبول الاقتراح (قرار 34)",
+                     f"ورقة «{s['label'] if s else '—'}» تسمي المبلغ",
+                     bool(s and s["label"] and "توافق على 4.500" in s["label"]))
+            a.tap('.mds-sheet button:has-text("وافق على")', "«وافق على 4.500 د» داخل الورقة")
             time.sleep(0.9)
             applied = not a.has("اقترح صاحب المشروع") and a.has("4.500")
-            a.record("G-08", "قبول الاقتراح", f"السعر صار 4.5 د والاقتراح سقط ({applied})", applied)
+            a.record("G-08", "قبول الاقتراح بالورقة", f"السعر صار 4.5 د والاقتراح سقط ({applied})", applied)
             a.shot("driver-suggestion-applied")
             # عودة إلى المالك لإكمال جولته على البيانات نفسها.
             page.reload(wait_until="networkidle")

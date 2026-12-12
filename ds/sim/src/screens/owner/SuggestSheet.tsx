@@ -172,6 +172,9 @@ export function ReturnFeeSheet({ bookingId, onDismiss }: { bookingId: string; on
 export function SuggestionSection({ b, viewer }: { b: Booking; viewer: 'owner' | 'driver' }) {
   const dispatch = useSimDispatch();
   const [rejecting, setRejecting] = useState(false);
+  // قرار 34 (U3 «يُلزم طرفاً آخر»: قبول عرض سعر أو موعد جديد): ورقة
+  // تأكيد تسمي المبلغ/الموعد قبل الالتزام — لا تنفيذ مباشراً.
+  const [approving, setApproving] = useState(false);
   const sug = b.suggestion;
   if (!sug) return null;
   const mustRespond = sug.by !== viewer;
@@ -204,7 +207,7 @@ export function SuggestionSection({ b, viewer }: { b: Booking; viewer: 'owner' |
           <Button
             variant="secondary"
             size="sm"
-            onPress={() => dispatch({ type: 'booking/respondSuggestion', bookingId: b.id, accept: true })}
+            onPress={() => setApproving(true)}
           >
             وافق
           </Button>
@@ -215,6 +218,38 @@ export function SuggestionSection({ b, viewer }: { b: Booking; viewer: 'owner' |
       ) : (
         <p className="sim-form-section__caption">بانتظار الرد.</p>
       )}
+      {approving ? (
+        <Sheet
+          label={
+            sug.price !== undefined
+              ? `هل توافق على ${moneyD(sug.price)} د؟`
+              : 'هل توافق على الموعد الجديد؟'
+          }
+          onDismiss={() => setApproving(false)}
+        >
+          <div className="sim-sheet__body">
+            <p className="sim-form-section__caption">
+              يصير هذا اتفاقكما{ sug.price !== undefined ? ` بـ ${moneyD(sug.price)} د` : '' }
+              {` بدل ${moneyD(b.offeredPrice ?? b.expectedPrice ?? 0)} د`}
+              {sug.deliveryDate ? ` — التوصيل ${dateDisplay(sug.deliveryDate)}` : ''}.
+            </p>
+            <div className="sim-sheet__actions">
+              <Button
+                variant="primary"
+                onPress={() => {
+                  dispatch({ type: 'booking/respondSuggestion', bookingId: b.id, accept: true });
+                  setApproving(false);
+                }}
+              >
+                {sug.price !== undefined ? `وافق على ${moneyD(sug.price)} د` : 'وافق على الموعد'}
+              </Button>
+              <Button variant="text" onPress={() => setApproving(false)}>
+                رجوع
+              </Button>
+            </div>
+          </div>
+        </Sheet>
+      ) : null}
       {rejecting ? (
         <ConfirmSheet
           label="يرفض الاقتراح؟"
