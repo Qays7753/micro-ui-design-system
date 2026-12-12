@@ -267,6 +267,20 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
           return { ...b, cod: { ...b.cod, ownerConfirmedHandover: true } };
         }),
       };
+    case 'booking/undoConfirmArrival':
+      // قرار 34: «تراجع» Toast «كل شيء سليم» — يعيد الحجز كما كان بالضبط
+      // (الحالة ونافذة التقييم معًا — لقطة ما قبل التأكيد).
+      return mapBooking(state, action.snapshot.id, () => action.snapshot);
+    case 'booking/undoReceivedMoney':
+      // قرار 34: «تراجع» Toast «استلمت» — يعيد الرصيد الذي أُزيل للتو.
+      return {
+        ...state,
+        bookings: state.bookings.map((b) => {
+          if (!action.bookingIds.includes(b.id) || !b.cod) return b;
+          if (!b.cod.ownerConfirmedHandover) return b;
+          return { ...b, cod: { ...b.cod, ownerConfirmedHandover: false } };
+        }),
+      };
     case 'booking/rate':
       // O-12: التقييم مرة واحدة ولا يتغير.
       return mapBooking(state, action.bookingId, (b) =>

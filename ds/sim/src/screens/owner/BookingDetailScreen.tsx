@@ -40,6 +40,7 @@ import {
   liveDriver,
 } from '../../delivery/parts';
 import { initialDraftFor } from './DriverFileScreen';
+import { useDecisionToast } from '../../delivery/decisionToast';
 
 export function BookingDetailScreen() {
   const state = useSim();
@@ -47,6 +48,8 @@ export function BookingDetailScreen() {
   const b = state.bookings.find((x) => x.id === state.delivery.openBookingId);
   const [menuOpen, setMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  // قرار 34: «كل شيء سليم» فوري بToast «تراجع» (U3 «يؤكد ما حدث فعلاً»).
+  const decision = useDecisionToast();
 
   if (!b) {
     return (
@@ -68,7 +71,7 @@ export function BookingDetailScreen() {
 
   // قرارات مباشرة (بلا ورقة) وأوراق (بمعرفاتها في SharedSheets).
   const actions: Record<string, () => void> = {
-    'كل شيء سليم': () => dispatch({ type: 'booking/ownerConfirmArrival', bookingId: b.id }),
+    'كل شيء سليم': () => decision.fireAllFine(b),
     'وصل الغرض': () =>
       b.cod
         ? dispatch({ type: 'ui/openSheet', id: `arrived:${b.id}` })
@@ -79,10 +82,11 @@ export function BookingDetailScreen() {
     'ارفض': () => dispatch({ type: 'ui/openSheet', id: `rejectPrice:${b.id}` }),
     'قيّم السائق': () => dispatch({ type: 'ui/openSheet', id: `rate:${b.id}` }),
   };
-  // الرئيسي المسمّى بسعر (ص2/ص3): وافق بـ X د.
+  // الرئيسي المسمّى بسعر (ص2/ص3): وافق بـ X د — قرار 34: ورقة تأكيد
+  // تسمي المبلغ (U3 «يُلزم طرفاً آخر») لا تنفيذ مباشر.
   const approveLabel = `وافق بـ ${moneyD(b.offeredPrice ?? 0)} د`;
   if (b.state === 'awaitingPriceApproval') {
-    actions[approveLabel] = () => dispatch({ type: 'booking/approvePrice', bookingId: b.id });
+    actions[approveLabel] = () => dispatch({ type: 'ui/openSheet', id: `approvePrice:${b.id}` });
   }
   // التقييم المسمّى بالسائق (ص13).
   const rateLabel = `قيّم ${driverName}`;
@@ -234,6 +238,7 @@ export function BookingDetailScreen() {
       {menuOpen ? (
         <BookingMenuSheet items={menu} copied={copied} onRun={menuRun} onDismiss={() => setMenuOpen(false)} />
       ) : null}
+      {decision.node}
     </div>
   );
 }

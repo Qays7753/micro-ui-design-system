@@ -178,15 +178,16 @@ export const SCREEN_SPECS: readonly ScreenSpec[] = [
   // ── المورد ─────────────────────────────────────────────────────────────
   {
     key: 'myListings',
-    name: 'عروضي',
+    name: 'إعلاناتي',
     roles: ['supplier'],
-    pattern: 'م1 §5.8',
+    pattern: 'م1 §5.8 + قاموس السوق (القرار 32)',
     parts: [
-      { component: 'PageHeader', note: '«عروضي» + «عرض جديد» (أساسي مضغوط)' },
-      { component: 'SegmentedControl', note: '«عروضي» / «السوق»' },
-      { component: 'ObjectRow', note: 'صفوف عروضه (ع1 ع2 ع3 ع4 ع5)' },
+      { component: 'PageHeader', note: '«إعلاناتي» (بلا زر — الفعل في ActionBar: P6.2 والقرار 31)' },
+      { component: 'SegmentedControl', note: '«إعلاناتي» / «السوق»' },
+      { component: 'ObjectRow', note: 'صفوف إعلاناته (ع1 ع2 ع3 ع4 ع5)' },
       { component: 'ListingStatusBadge', note: 'نهاية كل صف: معتمد/قيد المراجعة/مرفوض/تعديل قيد المراجعة' },
-      { component: 'ListingEditor', note: '«عدّل العرض»' },
+      { component: 'ActionBar', note: '«أضف إعلاناً» أسفل الشاشة يفتح المحرر' },
+      { component: 'ListingEditor', note: '«عدّل الإعلان»' },
     ],
   },
   // ── المراجع ────────────────────────────────────────────────────────────

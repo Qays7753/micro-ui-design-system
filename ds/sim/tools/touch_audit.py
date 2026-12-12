@@ -564,14 +564,48 @@ def main():
             a.tap('.mds-filter-chips button:has-text("داخل"), button:has-text("داخل")', "رقاقة «داخل»")
             a.record("الحركات", "فلتر «داخل»", f"الشاشة حية ({a.body()})", a.body() == "movements")
             a.tap('.mds-filter-chips button:has-text("داخل"), button:has-text("داخل")', "رقاقة «داخل» (إيقاف)")
+            # S2 (P6.2): فعل الإنشاء في ActionBar ثابت أسفل الشاشة — لا
+            # زر في الترويسة (L3 بند 4) — وفتحه ورقة العمليات. قياس موضع
+            # الشريط أولاً: عيب #38 (useVisualViewport) يسري على كل شريط
+            # على مستوى شاشة يُركَّب في انتقال (O-04 مثله) فيُسجل بالدليل.
+            a.record("الحركات", "ActionBar «عملية جديدة» (P6.2)",
+                     f"الشريط ({a.count('.mds-action-bar')}) بلا زر إنشاء في الترويسة",
+                     a.count('.mds-action-bar') == 1 and a.count('.sim-actionbar-host') == 1)
+            mv_bar_y = page.evaluate("(() => document.querySelector('.mds-action-bar')?.getBoundingClientRect().y ?? null)()")
+            if mv_bar_y is not None and mv_bar_y < 0:
+                a.record("الحركات", "فتح ورقة العمليات من الشريط",
+                         f"شريط الحركات مثبّت خارج الشاشة (y={round(mv_bar_y)}) — DIAGNOSIS #38 (يسري على كل شريط على مستوى شاشة)",
+                         False)
+            else:
+                a.tap('.mds-action-bar button:has-text("عملية جديدة")', "«عملية جديدة» من الشريط")
+                s = a.wait_sheet()
+                a.record("الحركات", "فتح ورقة العمليات من الشريط", f"ورقة «{s['label'] if s else '—'}»",
+                         s and s["label"] == "عملية جديدة")
+                a.close_by_scrim("إغلاق عملية جديدة")
             a.tap('[aria-label="رجوع إلى المالية"]', "رجوع")
 
-            # الطلبات — المجموعة 2 (MAIN-SCREENS §4): التقويم الافتراضي بشبكة
-            # المربعات وبلاطة التبديل، والقائمة أجندة من اليوم فصاعدًا.
+            # الطلبات — المجموعة 2 (MAIN-SCREENS §4 + K3.3/S2): التقويم
+            # الافتراضي بشبكة المربعات وبلاطة التبديل، والقائمة أجندة من
+            # اليوم فصاعدًا.
             a.tap('.mds-tab-bar button:has-text("الطلبات")', "تبويب الطلبات")
-            a.tap('button:has-text("طلب جديد")', "زر «طلب جديد»")
+            time.sleep(0.5)  # الطبقة الخارجة (المالية وبطلها) تُرفع بعد 120
+            # S2 (L6): سطر «اليوم» — نقطة «الآن» بالتراكوتا والتسمية والعدد
+            # وشارة المتأخرين، بلا بطاقة داكنة (القرار 3). العد في الطبقة
+            # الحية وحدها (الخارجة تحمل بطل المالية أثناء اللفح).
+            live = ".sim-screen-layer:not(.sim-screen-layer--leaving) "
+            a.record("الطلبات", "سطر «اليوم» (L6)",
+                     f"السطر: نقطة + تسمية ({page.locator(live + '.sim-today-dot').count()}) وبلا بطاقة داكنة",
+                     a.has("طلبات اليوم") and page.locator(live + ".sim-today-dot").count() == 1
+                     and page.locator(live + ".mds-hero-surface").count() == 0)
+            # S2 (P6.1): صف الأفعال — زرّان لا بلاطات زوج (مهجور N4).
+            a.record("الطلبات", "صف الأفعال (P6.1)",
+                     f"زرّا الصف ({page.locator(live + '.sim-actions-row .mds-button').count()}) وبلا بلاطات زوج",
+                     page.locator(live + ".sim-actions-row .mds-button").count() == 2
+                     and page.locator(live + ".mds-quick-actions-pair").count() == 0)
+            a.tap('button:has-text("أضف طلباً")', "زر «أضف طلباً لليوم» (اليوم المحدد)")
             s = a.wait_sheet()
-            a.record("الطلبات", "«طلب جديد»", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "طلب جديد")
+            a.record("الطلبات", "«أضف طلباً لليوم»", f"ورقة «{s['label'] if s else '—'}» بتاريخ اليوم معبأً",
+                     s and s["label"] == "طلب جديد")
             a.close_by_scrim("إغلاق طلب جديد")
             # بند 1 + §4.3: التقويم هو الافتراضي — شبكة المربعات الحقيقية
             # ولا WeekStrip (لا يُستعمل في الطلبات)، ولا رجوع (نفس الشاشة)،
@@ -690,6 +724,28 @@ def main():
             a.record("التوصيل", "حجوزاتي (O-09)",
                      f"الشاشة {a.body()} · بطل بانتظار قرارك و{needs} صف قرار وقادمة ومنتهية",
                      a.body() == "delivery" and needs >= 1 and a.has("القادمة") and a.has("المنتهية"))
+            # S2 (P6.1 + القرار 37): صف الأفعال تحت البطل — الأول بحد بلون
+            # الحبر (tone=anchor) لأن في الشاشة بطلاً.
+            anchor_tone = page.evaluate(
+                "(() => { const b = [...document.querySelectorAll('.sim-actions-row .mds-button')];"
+                " return b.filter((x) => x.className.includes('mds-button--tone-anchor')).length; })()"
+            )
+            a.record("التوصيل", "صف الأفعال (P6.1 والقرار 37)",
+                     f"زرّا الصف ({a.count('.sim-actions-row .mds-button')}) وأولهما anchor ({anchor_tone})",
+                     a.count('.sim-actions-row .mds-button') == 2 and anchor_tone == 1)
+            # S2 (القرار 34): «وافق» على السعر الجديد يفتح ورقة تأكيد تسمي
+            # المبلغ — لا تنفيذاً مباشراً — وبها يقبل السعر.
+            a.tap('.sim-needs-row button:has-text("وافق")', "«وافق» في صف قرار السعر (O-09)")
+            time.sleep(0.7)
+            s = a.wait_sheet()
+            a.record("التوصيل", "ورقة تأكيد «وافق» (القرار 34)",
+                     f"ورقة «{s['label'] if s else '—'}» تسمي المبلغ",
+                     bool(s and s["label"] and "توافق على" in s["label"] and a.has("3.500")))
+            a.tap('.mds-sheet button:has-text("وافق بـ")', "«وافق بـ 3.500 د» داخل الورقة")
+            time.sleep(0.9)
+            left = a.count('.sim-needs-row')
+            a.record("التوصيل", "قبول السعر بالورقة", f"صف القرار خرج ({needs} ← {left})",
+                     left < needs)
             # صف قرار يفتح تفاصيل الحجز (O-10).
             a.tap('.sim-needs-row .mds-object-row >> nth=0', "صف قرار → O-10")
             time.sleep(0.6)
@@ -699,9 +755,9 @@ def main():
             a.tap('.mds-context-bar button[aria-label*="رجوع"]', "رجوع من تفاصيل الحجز")
             time.sleep(0.4)
 
-            # المجموعة 4 (0.10.0) — O-15: مبالغ لدى السائقين، الرابط
-            # الثانوي في زوج إجراءات «حجوزاتي» (يظهر لأن رصيدًا قائمًا).
-            a.tap('.mds-quick-actions-pair-secondary:has-text("مبالغ لدى السائقين")', "«مبالغ لدى السائقين» (O-15)")
+            # المجموعة 4 (0.10.0) — O-15: مبالغ لدى السائقين، الزر الثانوي
+            # في صف أفعال «حجوزاتي» (S2/P6.1 — يظهر لأن رصيدًا قائمًا).
+            a.tap('.sim-actions-row button:has-text("مبالغ لدى السائقين")', "«مبالغ لدى السائقين» (O-15)")
             time.sleep(0.8)
             bal_rows = a.count(".mds-balance-row")
             a.record("O-15", "«مبالغ لدى السائقين»", f"الشاشة {a.body()} · المجموع و{bal_rows} صف سائق",
@@ -833,10 +889,18 @@ def main():
             resp = a.has("اقترح صاحب المشروع") and page.locator('.mds-next-action-card button', has_text="وافق").count() >= 1
             a.record("G-08", "السائق يرى الاقتراح", f"البطاقة تعرض «اقترح صاحب المشروع…» وزرا الرد ({resp})",
                      resp)
+            # S2 (قرار 34): «وافق» يفتح ورقة تأكيد تسمي المبلغ — لا
+            # تنفيذاً مباشراً — وبها يُقبل الاقتراح.
             a.tap('.mds-next-action-card button:has-text("وافق")', "«وافق» (السائق)")
+            time.sleep(0.8)
+            s = a.wait_sheet()
+            a.record("G-08", "ورقة تأكيد قبول الاقتراح (قرار 34)",
+                     f"ورقة «{s['label'] if s else '—'}» تسمي المبلغ",
+                     bool(s and s["label"] and "توافق على 4.500" in s["label"]))
+            a.tap('.mds-sheet button:has-text("وافق على")', "«وافق على 4.500 د» داخل الورقة")
             time.sleep(0.9)
             applied = not a.has("اقترح صاحب المشروع") and a.has("4.500")
-            a.record("G-08", "قبول الاقتراح", f"السعر صار 4.5 د والاقتراح سقط ({applied})", applied)
+            a.record("G-08", "قبول الاقتراح بالورقة", f"السعر صار 4.5 د والاقتراح سقط ({applied})", applied)
             a.shot("driver-suggestion-applied")
             # عودة إلى المالك لإكمال جولته على البيانات نفسها.
             page.reload(wait_until="networkidle")
@@ -978,25 +1042,30 @@ def main():
         # ═══ المورد ═══════════════════════════════════════════════════════
         if only in (None, "supplier"):
             enter_role(page, "مخبز الأصيل")
-            a.record("اختيار الدور", "صف «مخبز الأصيل للجملة» (مورد)", f"dخل {a.body()}", a.body() == "myListings")
+            a.record("اختيار الدور", "صف «مخبز الأصيل للجملة» (مورد)", f"دخل {a.body()}", a.body() == "myListings")
             rows = a.count(".sim-rows .mds-object-row")
-            a.record("عروضي", "قائمة عروضي", f"{rows} صفوف عروض حقيقية", rows == 5)
-            a.tap('.sim-rows .mds-object-row >> nth=0', "صف العرض ع1")
+            a.record("إعلاناتي", "قائمة إعلاناتي (القرار 32)", f"{rows} صفوف إعلانات حقيقية", rows == 5)
+            a.tap('.sim-rows .mds-object-row >> nth=0', "صف الإعلان ع1")
             s = a.wait_sheet()
-            a.record("عروضي", "صف العرض", f"ورقة التفاصيل «{s['label'] if s else '—'}»", s is not None)
+            a.record("إعلاناتي", "صف الإعلان", f"ورقة التفاصيل «{s['label'] if s else '—'}»", s is not None)
             a.tap('.mds-sheet .mds-object-row:has-text("أبلغ عن العرض")', "«أبلغ عن العرض»")
             s2 = a.wait_sheet()
-            a.record("عروضي", "«أبلغ عن العرض»", f"ورقة «{s2['label'] if s2 else '—'}»", s2 and s2["label"] == "أبلغ عن العرض")
+            a.record("إعلاناتي", "«أبلغ عن العرض»", f"ورقة «{s2['label'] if s2 else '—'}»", s2 and s2["label"] == "أبلغ عن العرض")
             a.close_by_scrim("إغلاق")
-            a.tap('button:has-text("عرض جديد")', "زر «عرض جديد»")
+            # S2 (القراران 31 و32): فعل الإنشاء في ActionBar أسفل الشاشة
+            # (P6.2) — لا زر في الترويسة.
+            a.record("إعلاناتي", "ActionBar «أضف إعلاناً» (القراران 31 و32)",
+                     f"الشريط ({a.count('.mds-action-bar')}) بلا زر إنشاء في الترويسة",
+                     a.count('.mds-action-bar') == 1 and a.count('.sim-actionbar-host') == 1)
+            a.tap('.mds-action-bar button:has-text("أضف إعلاناً")', "«أضف إعلاناً» من الشريط")
             s3 = a.wait_sheet()
-            a.record("عروضي", "«عرض جديد»", f"ورقة «{s3['label'] if s3 else '—'}» بحقولها", s3 and s3["label"] == "عرض جديد")
+            a.record("إعلاناتي", "«أضف إعلاناً»", f"ورقة «{s3['label'] if s3 else '—'}» بحقولها", s3 and s3["label"] == "عرض جديد")
             a.shot("supplier-new-listing")
             a.close_by_scrim("إغلاق")
             a.tap('.mds-segmented button:has-text("السوق")', "جزء «السوق»")
-            a.record("عروضي", "جزء «السوق»", f"الشاشة {a.body()}", a.body() == "market")
-            a.tap('.mds-segmented button:has-text("عروضي")', "عودة «عروضي»")
-            a.record("عروضي", "جزء «عروضي»", f"الشاشة {a.body()}", a.body() == "myListings")
+            a.record("إعلاناتي", "جزء «السوق»", f"الشاشة {a.body()}", a.body() == "market")
+            a.tap('.mds-segmented button:has-text("إعلاناتي")', "عودة «إعلاناتي»")
+            a.record("إعلاناتي", "جزء «إعلاناتي»", f"الشاشة {a.body()}", a.body() == "myListings")
             a.shot("supplier-listings")
 
         # ═══ المراجع ══════════════════════════════════════════════════════

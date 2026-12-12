@@ -31,6 +31,7 @@ import { bookingNumber, moneyD, dayDisplay } from '../../data/bookings';
 import type { Booking } from '../../data/bookings';
 import { codNetOf, liveDriver } from '../../delivery/parts';
 import { moneyText } from '../parts';
+import { SimActionBar } from '../../shell/SimActionBar';
 
 /** صافي مبلغ حجز عند السائق (لم يسلّمه أو سلّمه ولم يؤكده المالك). */
 function pendingCod(b: Booking): number | null {
@@ -111,10 +112,13 @@ export function BalancesScreen() {
             </div>
           </Section>
           <ContactBar value={driver.phone} label={driverName} showNumber message={waMessage} />
-          <ActionBar
-            label="استلمت المبلغ"
-            onPress={() => dispatch({ type: 'ui/openSheet', id: `receivedMulti:${driver.id}` })}
-          />
+          {/* SimActionBar يقيس ارتفاع الشريط فيحجز نهاية الجسم مساحته (P6.2). */}
+          <SimActionBar>
+            <ActionBar
+              label="استلمت المبلغ"
+              onPress={() => dispatch({ type: 'ui/openSheet', id: `receivedMulti:${driver.id}` })}
+            />
+          </SimActionBar>
         </div>
       </div>
     );
