@@ -479,7 +479,10 @@ export const tokens = {
     "reputation-line": 20,
     "skeleton-badge": 24,
     "dot-attention-inset": 6,
-    "route-column": 20
+    "route-column": 20,
+    "category-tile": 96,
+    "listing-card-text-min": "6em",
+    "listing-mini-width": 120
   },
   "motion": {
     "press-in": {

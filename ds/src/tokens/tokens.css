@@ -413,6 +413,9 @@
   --mds-size-skeleton-badge: 24px;
   --mds-size-dot-attention-inset: 6px;
   --mds-size-route-column: 20px;
+  --mds-size-category-tile: 96px;
+  --mds-size-listing-card-text-min: 6em;
+  --mds-size-listing-mini-width: 120px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-press-in-ms: 80ms;
