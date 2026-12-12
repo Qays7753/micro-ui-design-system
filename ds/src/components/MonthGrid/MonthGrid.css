@@ -397,17 +397,27 @@
   outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
 }
 
+.mds-month-collapse {
+  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+}
+
 .mds-month-collapse-bar {
   display: block;
   inline-size: var(--mds-size-handle-width);
   block-size: var(--mds-size-handle-height);
   border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-handle);
-  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
 }
 
-.mds-month-collapse--pressed .mds-month-collapse-bar,
-.mds-month-collapse:active .mds-month-collapse-bar {
+/* Press feedback (23.2) rides the BUTTON ROOT itself — the library's
+   own pattern (Button, IconButton: root-level press) and what ds-states
+   samples. scaleY(.6) on the root shrinks the whole 48-high touch row,
+   which visually reads as the bar alone (the only visible ink) while the
+   surrounding surface is transparent — and being a transform, it never
+   touches layout. The quick transition below rides the root too, so the
+   shrink animates; reduced motion swaps instantly (K3.2's own rule). */
+.mds-month-collapse--pressed,
+.mds-month-collapse:active {
   transform: scaleY(0.6);
 }
 
@@ -417,7 +427,7 @@
     transition: none;
   }
 
-  .mds-month-collapse-bar {
+  .mds-month-collapse {
     transition: none;
   }
 }
