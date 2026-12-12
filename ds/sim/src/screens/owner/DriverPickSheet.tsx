@@ -134,7 +134,7 @@ export function DriverPickSheet({ orderId, onDismiss }: { orderId: string; onDis
       openOrderSelection(dispatch, order, fromGovernorate);
       onDismiss();
     }
-  }, [order, favorites.length, recent.length, dispatch, onDismiss, state.project]);
+  }, [order, favorites.length, recent.length, dispatch, onDismiss, state.project, fromGovernorate]);
 
   if (!order || !order.location) return null;
 
