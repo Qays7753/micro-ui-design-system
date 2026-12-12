@@ -1,5 +1,5 @@
-import { render, cleanup } from '@testing-library/react';
-import { describe, expect, it, afterEach } from 'vitest';
+import { render, cleanup, fireEvent, waitFor, act } from '@testing-library/react';
+import { describe, expect, it, afterEach, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ar } from '../../i18n/ar';
@@ -61,10 +61,12 @@ describe('ContextBar variant="main" (MAIN-SCREENS-1.1 §1.2/§7.1, unit ج4)', (
     expect(ContextBarStates).toContain('mainVariant');
   });
 
-  it('the start slot GROWS so the account box fills the remaining width (§1.2)', () => {
+  it('the BOX grows — the title+search box fills the remaining width (K1.1; the standard supersedes §1.2’s start-slot growth)', () => {
     const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
     expect(css).toContain('.mds-context-bar--main .mds-context-bar-start');
-    expect(css).toMatch(/\.mds-context-bar--main \.mds-context-bar-start \{[^}]*flex: 1 1 auto/s);
+    // the start tile is FIXED now; the center (the box) is the one that grows
+    expect(css).toMatch(/\.mds-context-bar--main \.mds-context-bar-start \{[^}]*flex: 0 0 auto/s);
+    expect(css).toMatch(/\.mds-context-bar-center \{[^}]*flex: 1 1 auto/s);
     expect(ContextBarStates).toContain('mainVariant');
   });
 
@@ -93,5 +95,213 @@ describe('ContextBar variant="main" (MAIN-SCREENS-1.1 §1.2/§7.1, unit ج4)', (
     expect(css).toContain('.mds-context-bar--scrolled');
     expect(css).toContain('min-height: var(--mds-size-context-bar)');
     expect(css).toContain('env(safe-area-inset-top)');
+  });
+});
+
+describe('ContextBar title+search box (DESIGN-STANDARD-4.0 K1.2/K1.3, A4)', () => {
+  const search = {
+    onOpen: vi.fn(),
+    onQueryChange: vi.fn(),
+    onSubmit: vi.fn(),
+    onCancel: vi.fn(),
+  };
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    search.onOpen.mockClear();
+    search.onQueryChange.mockClear();
+    search.onSubmit.mockClear();
+    search.onCancel.mockClear();
+  });
+
+  it('K1.2: the bare title is the screen’s ONLY h1 — never a button, no box chrome', () => {
+    const { container } = render(<ContextBar label="المالية" />);
+    const h1 = container.querySelector('h1');
+    expect(h1).not.toBeNull();
+    expect(h1?.textContent).toContain('المالية');
+    expect(container.querySelector('.mds-context-bar-box')).toBeNull();
+    // no button rides the center: the bare title is never a button (K1.2)
+    expect(container.querySelector('.mds-context-bar-center button')).toBeNull();
+  });
+
+  it('K1.2: with `search` the box is the surface pill — an h1 wrapping a button that names the screen and describes itself', () => {
+    const { container } = render(<ContextBar label="الطلبات" search={{}} />);
+    const h1 = container.querySelector('h1');
+    expect(h1).not.toBeNull();
+    const box = container.querySelector('.mds-context-bar-box') as HTMLButtonElement;
+    expect(box.tagName).toBe('BUTTON');
+    expect(box.getAttribute('aria-label')).toBe('الطلبات');
+    // the hidden description says what the press does
+    const hintId = box.getAttribute('aria-describedby');
+    expect(hintId).toBeTruthy();
+    const hint = container.querySelector('[id="' + hintId + '"]');
+    expect(hint?.textContent).toBe('اضغط للبحث في الطلبات');
+    expect(box.querySelector('svg')).not.toBeNull();
+  });
+
+  it('K1.3: pressing the box opens the field — the tiles hide, the input takes the row, the scrim rides below', async () => {
+    const { container } = render(
+      <ContextBar label="الطلبات" search={search} leading={<span>S</span>} trailing={<span>N</span>} />,
+    );
+    const box = container.querySelector('.mds-context-bar-box') as HTMLButtonElement;
+    fireEvent.pointerDown(box, { pointerId: 21 });
+      fireEvent.pointerUp(box, { pointerId: 21 });
+    await waitFor(() => expect(container.querySelector('.mds-context-bar--searching')).not.toBeNull());
+    // the input took the row
+    const input = container.querySelector('.mds-context-bar-input') as HTMLInputElement;
+    expect(input).not.toBeNull();
+    expect(input.getAttribute('type')).toBe('search');
+    expect(input.getAttribute('enterkeyhint')).toBe('search');
+    expect(input.getAttribute('placeholder')).toBe('ابحث في الطلبات');
+    // the back tile rides inside the field
+    expect(container.querySelector('.mds-context-bar-back')).not.toBeNull();
+    // the scrim rides under the bar
+    expect(container.querySelector('.mds-context-bar-scrim')).not.toBeNull();
+    expect(search.onOpen).toHaveBeenCalledTimes(1);
+  });
+
+  it('K1.3: typing debounces onQueryChange by quality.search-debounce-ms (250) and Enter submits the draft', async () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<ContextBar label="المالية" search={search} />);
+      const box = container.querySelector('.mds-context-bar-box') as HTMLButtonElement;
+      fireEvent.pointerDown(box, { pointerId: 21 });
+        fireEvent.pointerUp(box, { pointerId: 21 });
+      const input = container.querySelector('.mds-context-bar-input') as HTMLInputElement;
+      await act(async () => {
+        fireEvent.change(input, { target: { value: 'فستان' } });
+      });
+      expect(search.onQueryChange).not.toHaveBeenCalled();
+      await act(async () => {
+        vi.advanceTimersByTime(250);
+      });
+      expect(search.onQueryChange).toHaveBeenCalledWith('فستان');
+      await act(async () => {
+        fireEvent.keyDown(input, { key: 'Enter' });
+      });
+      expect(search.onSubmit).toHaveBeenCalledWith('فستان');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('K1.3: Escape and the scrim CANCEL — unsubmitted typing never filters silently', async () => {
+    const { container } = render(<ContextBar label="المالية" search={search} />);
+    const box = container.querySelector('.mds-context-bar-box') as HTMLButtonElement;
+    fireEvent.pointerDown(box, { pointerId: 21 });
+      fireEvent.pointerUp(box, { pointerId: 21 });
+    const input = container.querySelector('.mds-context-bar-input') as HTMLInputElement;
+    await act(async () => {
+      fireEvent.change(input, { target: { value: 'مباري' } });
+    });
+    await act(async () => {
+      fireEvent.keyDown(window, { key: 'Escape' });
+    });
+    await waitFor(() => expect(container.querySelector('.mds-context-bar--searching')).toBeNull());
+    expect(search.onCancel).toHaveBeenCalledTimes(1);
+    // the field is gone; the box is back
+    expect(container.querySelector('.mds-context-bar-box')).not.toBeNull();
+  });
+
+  it('K1.3: the in-field clear empties the draft, fires the debounced empty query and refocuses', async () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<ContextBar label="المالية" search={search} />);
+      const box = container.querySelector('.mds-context-bar-box') as HTMLButtonElement;
+      fireEvent.pointerDown(box, { pointerId: 21 });
+        fireEvent.pointerUp(box, { pointerId: 21 });
+      const input = container.querySelector('.mds-context-bar-input') as HTMLInputElement;
+      await act(async () => {
+        fireEvent.change(input, { target: { value: 'x' } });
+      });
+      const clear = container.querySelector('.mds-context-bar-clear') as HTMLButtonElement;
+      expect(clear).not.toBeNull();
+      fireEvent.pointerDown(clear, { pointerId: 21 });
+        fireEvent.pointerUp(clear, { pointerId: 21 });
+      await act(async () => {
+        vi.advanceTimersByTime(250);
+      });
+      expect(search.onQueryChange).toHaveBeenCalledWith('');
+      expect(input.value).toBe('');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('K1.3: the states render their standard texts — searching, empty, error with the retry', () => {
+    const { container, rerender } = render(
+      <ContextBar label="المالية" search={search} searchState="loading" />,
+    );
+    // K1.3: the states ride UNDER the bar while the search is OPEN
+    fireEvent.pointerDown(container.querySelector('.mds-context-bar-box') as HTMLButtonElement, { pointerId: 21 });
+    fireEvent.pointerUp(container.querySelector('.mds-context-bar-box') as HTMLButtonElement, { pointerId: 21 });
+    expect(container.querySelector('.mds-context-bar-state')?.textContent).toContain('جارٍ البحث…');
+    rerender(<ContextBar label="المالية" search={search} searchState="empty" query="فستان" />);
+    // the empty sentence names the SEARCHED text — the live draft the user typed
+    fireEvent.change(container.querySelector('.mds-context-bar-input') as HTMLInputElement, { target: { value: 'فستان' } });
+    expect(container.textContent).toContain('لا نتائج لـ«فستان» في المالية.');
+    expect(container.textContent).toContain('جرّب كلمة أقصر أو تحقق من الإملاء.');
+    rerender(<ContextBar label="المالية" search={search} searchState="error" />);
+    expect(container.textContent).toContain('تعذّر البحث.');
+    const retry = container.querySelector('.mds-context-bar-retry') as HTMLButtonElement;
+    expect(retry.textContent).toBe('أعد المحاولة');
+  });
+
+  it('K1.3: the recents ride under the bar only while the draft is empty — history icon, the text, the remove', async () => {
+    const onRecentPress = vi.fn();
+    const onRecentRemove = vi.fn();
+    const { container } = render(
+      <ContextBar
+        label="المالية"
+        search={search}
+        recent={['فستان', 'خمر']}
+        onRecentPress={onRecentPress}
+        onRecentRemove={onRecentRemove}
+      />,
+    );
+    const box = container.querySelector('.mds-context-bar-box') as HTMLButtonElement;
+    fireEvent.pointerDown(box, { pointerId: 21 });
+      fireEvent.pointerUp(box, { pointerId: 21 });
+    const rows = container.querySelectorAll('.mds-context-bar-recent-row');
+    expect(rows.length).toBe(2);
+    expect(container.querySelector('.mds-context-bar-recent-icon svg')).not.toBeNull();
+    const hit = rows[0].querySelector('.mds-context-bar-recent-hit') as HTMLButtonElement;
+    fireEvent.pointerDown(hit, { pointerId: 21 });
+      fireEvent.pointerUp(hit, { pointerId: 21 });
+    expect(onRecentPress).toHaveBeenCalledWith('فستان');
+    const remove = rows[0].querySelector('.mds-context-bar-recent-remove') as HTMLButtonElement;
+    fireEvent.pointerDown(remove, { pointerId: 21 });
+      fireEvent.pointerUp(remove, { pointerId: 21 });
+    expect(onRecentRemove).toHaveBeenCalledWith('فستان');
+  });
+
+  it('K1.3: the applied row shows the filtered screen — «بحث: {النص}» with the clear', async () => {
+    const onClearApplied = vi.fn();
+    const { container } = render(
+      <ContextBar label="المالية" search={search} applied="فستان" onClearApplied={onClearApplied} />,
+    );
+    const row = container.querySelector('.mds-context-bar-applied');
+    expect(row).not.toBeNull();
+    expect(row?.textContent).toContain('بحث: فستان');
+    const clear = container.querySelector('.mds-context-bar-applied-clear') as HTMLButtonElement;
+    expect(clear.getAttribute('aria-label')).toBe('امسح البحث');
+    fireEvent.pointerDown(clear, { pointerId: 21 });
+      fireEvent.pointerUp(clear, { pointerId: 21 });
+    expect(onClearApplied).toHaveBeenCalledTimes(1);
+  });
+
+  it('K1.1 (Decision 35): «⋯» rides the SUB bar’s end only when onMore is passed — never on main', () => {
+    const onMore = vi.fn();
+    const { container } = render(<ContextBar label="التفاصيل" onMore={onMore} />);
+    const more = container.querySelector('.mds-context-bar-more') as HTMLButtonElement;
+    expect(more).not.toBeNull();
+    expect(more.getAttribute('aria-label')).toBe('المزيد');
+    expect(more.closest('.mds-context-bar-end')).not.toBeNull();
+    fireEvent.pointerDown(more, { pointerId: 21 });
+    fireEvent.pointerUp(more, { pointerId: 21 });
+    expect(onMore).toHaveBeenCalledTimes(1);
+    // main carries no more tile even with the callback
+    const main = render(<ContextBar label="المالية" variant="main" onMore={onMore} />);
+    expect(main.container.querySelector('.mds-context-bar-more')).toBeNull();
   });
 });

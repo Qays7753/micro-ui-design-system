@@ -20,7 +20,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -165,6 +165,67 @@ const SECTIONS: { id: string; name: string }[] = [
   // Domains (plan B, stage 5) — agent-2's own sections, one linking import.
   ...domainSections.map((sec) => ({ id: sec.id, name: sec.name })),
 ];
+
+/**
+ * K1 (DESIGN-STANDARD-4.0, A4) — the title+search box garden: the bar's
+ * own middle with the live search flow. The sample owns its query, its
+ * results and its recents EXACTLY the way a screen would (K1.3: the
+ * library stores nothing) — the recents list grows from real submitted
+ * searches, the states ride the live draft, and the applied row proves
+ * the filtered screen.
+ */
+function ContextBarSearchGarden({ onMenu }: { onMenu: () => void }) {
+  const [query, setQuery] = useState('');
+  const [applied, setApplied] = useState<string | null>(null);
+  const [state, setState] = useState<'idle' | 'loading' | 'empty' | 'error'>('idle');
+  const [recents, setRecents] = useState<string[]>(['فستان سهرة', 'سلمى الحوراني']);
+  const runSearch = (text: string) => {
+    if (!text) { setState('idle'); return; }
+    setState('loading');
+    setTimeout(() => setState(text.includes('؟') ? 'error' : 'empty'), 400);
+  };
+  return (
+    <div>
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">مربع العنوان والبحث (K1)</span>
+        <div className="lab-bar-stage" data-ds-check="context-bar-search">
+          <ContextBar
+            variant="main"
+            label="الطلبات"
+            leading={<IconButton label="القائمة" onPress={onMenu}><MenuIcon /></IconButton>}
+            search={{
+              onQueryChange: runSearch,
+              onSubmit: (text) => {
+                setApplied(text);
+                setRecents((list) => [text, ...list.filter((x) => x !== text)].slice(0, 5));
+              },
+              onCancel: () => setState('idle'),
+            }}
+            query={query}
+            recent={recents}
+            onRecentPress={(text) => { setQuery(text); runSearch(text); setApplied(text); }}
+            onRecentRemove={(text) => setRecents((list) => list.filter((x) => x !== text))}
+            searchState={state}
+            applied={applied ?? undefined}
+            onClearApplied={() => setApplied(null)}
+            trailing={<AskButton onPress={() => {}} />}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">الفرعي مع «⋯» (القرار 35)</span>
+        <div className="lab-bar-stage" data-ds-check="context-bar-more">
+          <ContextBar
+            label="حجز 1042"
+            leading={<IconButton label="رجوع" onPress={() => {}}><BackIcon /></IconButton>}
+            onMore={() => {}}
+            trailing={<AskButton onPress={() => {}} />}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function App() {
   const [hidden, setHidden] = useState(false);
@@ -2799,6 +2860,11 @@ export function App() {
               />
             </div>
           </div>
+          {/* K1 (DESIGN-STANDARD-4.0, A4): the title+search box and the
+              sub bar's «⋯» — live: typing drives the states, submitting
+              pins the applied row and grows the recents, the recents and
+              the panel all work. */}
+          <ContextBarSearchGarden onMenu={() => setAccountOpen(true)} />
         </section>
 
         {/* ---- ProjectSwitcher (BRIEF 9.1 + 23.20): the project trigger ---- */}
