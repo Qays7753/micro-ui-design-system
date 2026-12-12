@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
@@ -51,5 +53,20 @@ describe('FundCard (BATCH2-SPECS §2.3)', () => {
     expect(label).toContain(ar['fund.cashDrawer'].text);
     expect(label).toContain(ar['fund.balanceWord'].text);
     expect(label).toContain(ar['sr.fundHasDraft'].text);
+  });
+});
+
+describe('FundCard tabular digits (DIAGNOSIS-PHONE #47 — ل10.3)', () => {
+  // The live defect: the balance's Money lg rides the shared
+  // .mds-number-lg class which carried NO font-variant-numeric —
+  // font-variant-numeric measured `normal` on .mds-fund-card-balance so
+  // the digits' ragged widths broke the column alignment between the
+  // two fund cards (ل10.3: equal-width digits). The fix rides the shared
+  // class itself; the browser proof measures the computed style on both
+  // engines (the probe below) — this locks the CSS contract.
+  it('the shared number-lg class carries tabular-nums through the token', () => {
+    const base = readFileSync(join(__dirname, '../../base.css'), 'utf8');
+    const block = base.slice(base.indexOf('.mds-number-lg {'));
+    expect(block.slice(0, 800)).toContain('font-variant-numeric: var(--mds-font-numeric)');
   });
 });

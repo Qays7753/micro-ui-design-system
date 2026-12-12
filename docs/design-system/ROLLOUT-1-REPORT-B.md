@@ -174,3 +174,25 @@ A7 و#47 (البندان التاليان في هذا التفويض).
 
 ### آخر commit
 `754d82db` (دمج توصيل الوكيل الثالث + A7: `9bd33572`).
+
+---
+
+## DIAGNOSIS-PHONE #47 — tabular-nums لمبالغ FundCard وDebtSummary (2026-12-12)
+
+**الحالة:** منتهية ومرفوعة بالبرهان على المحركين. البند أُغلق بسطر «أُغلق: commit» مع نتيجة المسبار.
+
+### أنجزت
+1. **الجذر أعمق من موضعي البند:** قراءات Money بالحجم lg تركب الصنف المشترك `.mds-number-lg` في `ds/src/base.css` — وكان بلا `font-variant-numeric` أصلاً، فكل Money lg في المكتبة `normal` (رصيد FundCard وقراءتا DebtSummary وكل استعمال lg آخر)؛ بينما md يحمل tabular من جذر `Money.css` نفسه. **الإصلاح في الصنف المشترك ذاته:** `font-variant-numeric: var(--mds-font-numeric)` (الرمز = tabular-nums) — مكان واحد يغطي كل number-lg (AmountField يضعه بنفسه أصلاً فلا تعارض، وletter-spacing الخاص به باقٍ).
+2. **اختبارات الوحدة (2):** FundCard 7/7 وDebtSummary 7/7 — يقفلان القاعدة في base.css.
+3. **المسبار `tools/ds-gates/probe-a7-tabular-nums.py`:** قياس `font-variant-numeric` المحسوبة على المحركين في كتالوج المختبر (360×780): **كروميوم — كل أرصدة fund-card (15) وكل قراءات debt-summary (6) = tabular-nums، والضابط (نص عادي) = normal؛ وWebKit — المثل بالضبط.** (تصويب مسار أثناء البند: أول تشغيلة على `?view=finance` كانت مصفوفات فارغة — view غير موجودة؛ الكتالوج هو الصحيح.)
+4. **البند أُغلق** في DIAGNOSIS-PHONE بنتيجة المحركين كاملة.
+
+### بلّغت
+- الإصلاح شمل بالخطأ-الصحيح كل استعمالات number-lg الأخرى في المكتبة (HeroSurface's long-number drop يمر بنفس الصنف) — تحسين لا انحدار: النص العادي الضابط بقي normal.
+- بوابات البند: typecheck أخضر، الملفان 7/7، standalone وMANIFEST مولّدان.
+
+### ضايل
+البوابات الكاملة على المحركين (أوامر البند الأخير) ثم الخلاصة.
+
+### آخر commit
+هذا البند (الرفع التالي).

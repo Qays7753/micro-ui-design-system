@@ -535,6 +535,7 @@
 - **الموضع:** `ds/src/components/FundCard/FundCard.css` (بلا `font-variant-numeric` على الرصيد) و`ds/src/components/DebtSummary/DebtSummary.css` كذلك — بقية مواضع Money (OrderRow وBalanceRow وHeroSurface وPaymentProgress) تحملها من أنواعها.
 - **ما كان:** كل مبلغ في المكتبة بأرقام متساوية العرض.
 - **الحالة في السجل:** مُبلَّغ (وكيل المحاكاة، S1).
+- **أُغلق:** commit هذا البند — **الجذر أعمق من موضعي البند:** قراءات Money بالحجم lg تمر عبر الصنف المشترك `.mds-number-lg` (في `ds/src/base.css`) وكان بلا `font-variant-numeric` أصلاً، فكل Money lg في المكتبة (رصيد FundCard وقراءتا DebtSummary وغيرهما) `normal`؛ والحجم md يحمله من جذر `Money.css` نفسه. **الإصلاح في الصنف المشترك ذاته** (`font-variant-numeric: var(--mds-font-numeric)` = tabular-nums): مكان واحد يغطي كل استعمالات number-lg (AmountField يضعه بنفسه أصلاً فلا تعارض). **نتيجة المسبار `tools/ds-gates/probe-a7-tabular-nums.py` على المحركين (المختبر standalone كتالوج 360×780):** كروميوم — كل أرصدة `.mds-fund-card-balance .mds-money` (15) وكل قراءات `.mds-debt-summary-col .mds-money` (6) = `tabular-nums` المحسوبة، والنص العادي الضابط `normal` كما هو؛ وWebKit — المثل بالضبط. اختبارا وحدة يقفلان القاعدة (FundCard 7/7 وDebtSummary 7/7).
 
 ## خطة المعيار — S-لمس (12/12/2026): عيب المكوّن المرصود من المحاكاة (الوكيل الثالث)
 

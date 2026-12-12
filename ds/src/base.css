@@ -65,6 +65,12 @@ button,
   font-size: var(--mds-type-number-lg-size);
   line-height: var(--mds-type-number-lg-line);
   font-weight: var(--mds-type-number-lg-weight);
+  /* DIAGNOSIS #47 (ل10.3): the large numbers are MONEY — equal-width
+     digits so the columns align across rows (FundCard's balance and
+     DebtSummary's two readings ride Money lg through this shared class;
+     the md sizes already carry it on Money's own root). The token is
+     tabular-nums (BRIEF 27.8/29.3-د9's own rule, wrapper-level too). */
+  font-variant-numeric: var(--mds-font-numeric);
 }
 
 /* The caption type trio (BRIEF 23.x): shared by Tile, ObjectRow and
