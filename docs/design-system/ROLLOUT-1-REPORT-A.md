@@ -82,3 +82,32 @@
 
 ### آخر commit
 - `f1fd0298` (وعليه الوسم `ds-v0.7.2`).
+
+---
+
+## المرحلة A3 — الرموز بالأسماء الموحدة (2026-12-12)
+
+### أنجزت
+- **`tokens.json`** (كل اسم جديد بلا مرادف):
+  - **T3 كاملة:** `color.brand-signal-text` #AF4928 و`color.brand-signal-tint` #F6DDD5 (القرار 16)، و`size.empty-mark` 48 (القرار 48)، و`motion.brand.welcome` {ms: 900، بمنحنى move بقيمته من ملحق الحركة 8.1 حتى تبني A8 عائلة السلّم بالأسماء}، و`motion.brand.invite.tip-ms` 5000، وسبع قيم `quality`: `search-debounce-ms` 250، و`recent-searches-max` 5، و`invite-tip-per-week` 2، و`invite-tip-dismiss-limit` 2، و`invite-tip-pause-days` 14، و`invite-tip-max-total` 6، و`invite-tip-tap-guard-ms` 500.
+  - **قيم القرارات:** `role.hero-sparkline` = `brand-signal` (القرار 18)، و`motion.landed.from` = `brand-signal-tint` (القرار 20 — بنية `landed` الحالية تُعاد صياغتها في A8)، و`quality.max-signal-per-screen` = 4 (القرار 16).
+  - **F1:** `size.control-xs/sm/md/lg` = 40/48/52/56.
+  - **F6:** `role.pressed-on-surface`، و`pressed-on-canvas`، و`pressed-on-anchor`، و`selected-bg`، و`selected-pressed`، و`selected-ink`، و`error` (بأسماء ألوانها، يحلها المولّد مراجع).
+  - **صفّا F7:** هما الدرجتان المساندتان أعلاه.
+- **الأيقونات المولَّدة بأوزانها** (42 جديدة؛ 134 فوسفورية بعد 92): من 2.4: `menu`، و`history`، و`driver`، و`tasks` (يُعكس)، و`save` (Regular/Fill)، و`prohibit`، و`listings` (Regular/Fill)، و`profile`. ومن 2.3.3: `share`، و`filters`، و`sort`، و`safety`، و`recent-search`، و`verified` (Fill 14)، و`add` (Fill 24)، و`min-order`، و`availability`، و`delivery` (يُعكس)، و`service-area`، و`payment`، و`install`، و`views`. ومن 3.7 الأقسام العشرون `category-*` (يُعكس منها `category-transport` وحده). **أسماء الأقسام الـ20 الدلالية** صاغها الوكيل الأول من أسماء الأقسام في 3.7 وفهرس الأقسام، وهي مسجلة هنا للمراجعة.
+- **أُضيفت كلها إلى جدول الموجز §23.23** بأوزانها ومقاساتها وعكسها، بملاحظة تشير إلى المعيار 2.4 ومواصفة السوق 2.3.3 و3.7.
+- **التوليدات وكلها خضراء الفحص ببایت-ببايت:** `tokens.css`/`tokens.ts`/`tailwind-theme.css`، ومكوّنات الأيقونات و`index.ts` و`icons.css`، و`standalone.html` و`dist` و`MANIFEST.json`. واختبار الأسماء الاتجاهية حُدّث (الثلاثة الجديدة من R2: `tasks` و`delivery` و`category-transport`).
+
+### البوابات
+- الجذر: typecheck وlint ✓. و`ds/`: typecheck وlint وtest (142 ملفاً، 1323 اختباراً) وbuild وbuild:standalone ✓.
+- `check-all`: **52 من 55** — الثلاثة الحمراء هي نفسها المسجلة سابقاً على main بلا علاقة بتعديلات A3 (تأكدت على شجرات بكر): `link-check` و`ds-states` على WebKit (ملفات المحاكاة — الوكيل الثالث)، و`ds-small-screen` (أزرار صف أفعال B1 بارتفاع 44 — إصلاحه المخطط في A11).
+
+### بلّغت
+- هذا التقرير، وملاحظتان للمراجعة: أسماء `category-*` العشرين، ومنحنى `motion.brand.welcome` بقيمته المؤقتة (move) حتى تسميه عائلة A8.
+- **أيقونات الوسوم والشارات في 2.3.3 (الجدول الثاني) بلا أوزان في المواصفة** — تُبنى بأوزانها في A9 مع خيارات `ListingStatusBadge` (2.1.10) حيث تثبتها قاعدة F8 (شارة = Bold 14)، فلم تُخترع هنا.
+
+### ضايل
+- لا شيء من A3.
+
+### آخر commit
+- `5e019a37`.
