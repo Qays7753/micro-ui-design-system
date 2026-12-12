@@ -116,4 +116,45 @@ describe('usePress', () => {
     fireEvent.pointerDown(button, { clientX: 10, clientY: 10, button: 2, pointerType: 'mouse' });
     expect(button.dataset.pressed).toBe('no');
   });
+
+  it('K5: a touch pointerdown never calls setPointerCapture (the browser owns the scroll)', () => {
+    const onPress = vi.fn();
+    render(<PressProbe onPress={onPress} />);
+    const button = screen.getByRole('button');
+    const capture = vi.fn();
+    button.setPointerCapture = capture;
+
+    press(button, 100, 100); // pointerType: 'touch'
+    expect(button.dataset.pressed).toBe('yes');
+    expect(capture).not.toHaveBeenCalled();
+
+    fireEvent.pointerUp(button, { pointerId: 1 });
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('K5: a mouse pointerdown still captures (drag away keeps tracking)', () => {
+    const onPress = vi.fn();
+    render(<PressProbe onPress={onPress} />);
+    const button = screen.getByRole('button');
+    const capture = vi.fn();
+    button.setPointerCapture = capture;
+
+    fireEvent.pointerDown(button, { clientX: 100, clientY: 100, button: 0, pointerId: 1, pointerType: 'mouse' });
+    expect(button.dataset.pressed).toBe('yes');
+    expect(capture).toHaveBeenCalledTimes(1);
+
+    fireEvent.pointerUp(button, { pointerId: 1 });
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('K5: a pen pointerdown still captures (mouse and pen only)', () => {
+    render(<PressProbe onPress={() => {}} />);
+    const button = screen.getByRole('button');
+    const capture = vi.fn();
+    button.setPointerCapture = capture;
+
+    fireEvent.pointerDown(button, { clientX: 100, clientY: 100, pointerId: 1, pointerType: 'pen' });
+    expect(capture).toHaveBeenCalledTimes(1);
+    fireEvent.pointerUp(button, { pointerId: 1 });
+  });
 });

@@ -2397,7 +2397,7 @@ function O(t = {}) {
   }, [h]), u = le(
     (b) => {
       if (!r && !(b.pointerType === "mouse" && b.button !== 0)) {
-        if (typeof b.currentTarget.setPointerCapture == "function")
+        if (b.pointerType !== "touch" && typeof b.currentTarget.setPointerCapture == "function")
           try {
             b.currentTarget.setPointerCapture(b.pointerId);
           } catch {

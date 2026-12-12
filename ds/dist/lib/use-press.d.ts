@@ -1,5 +1,5 @@
 /**
- * use-press.ts — the press interaction (BRIEF 23.2 + 27).
+ * use-press.ts — the press interaction (BRIEF 23.2 + 27, K5 of the design standard).
  *
  * - Exposes `isPressed` for the CSS pressed state (the component maps it to
  *   the pressed class; the scale/background values stay in component CSS).
@@ -8,6 +8,16 @@
  * - Fires `onPress` on release (only if the press was not cancelled and no
  *   long-press fired), `onLongPress` after LONG_PRESS_MS.
  * - Works for touch and mouse via Pointer Events.
+ *
+ * Pointer capture: MOUSE AND PEN ONLY (K5, design standard 4.0 — the touch
+ * fix, owner decision to tag `ds-v0.7.2`). Capturing a touch pointer made the
+ * page freeze on a real phone when the drag started on a card or tile
+ * (Galaxy S25: the browser could not take over the scroll), while every
+ * check ran on desktop Chromium where the harm was invisible. Touch stays
+ * capture-free: the browser decides when the drag is a scroll, fires
+ * `pointercancel`, and the press cancels above. Mouse and pen keep the
+ * capture so a drag that leaves the element still tracks to its end
+ * (mouse drag away — the pointerup outside still releases cleanly).
  *
  * LONG_PRESS_MS = 500 is a platform-standard value; the brief does not fix
  * one (batch-1 report, section 0-9 decision).
