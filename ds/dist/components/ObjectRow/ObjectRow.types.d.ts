@@ -19,8 +19,10 @@
 import type { ReactNode, Ref } from 'react';
 export interface ObjectRowProps {
     /** The EntityMark content: pass a fund icon, or a name for the letter
-     *  mark — rendered at 44 (23.4 item 1). */
-    leading?: ReactNode;
+     *  mark — rendered at 44 (23.4 item 1). `false` renders NO mark at all
+     *  (A7/C5: the operational rows' mark-free form — the text starts the
+     *  row at row-plain height). */
+    leading?: ReactNode | false;
     /** The mark's verification tone when it carries one (23.24(4)). */
     tone?: 'done' | 'waiting';
     /** The title: body-strong 16/24 text-primary, one line, ellipsized. A

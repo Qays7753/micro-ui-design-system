@@ -3078,6 +3078,28 @@ export function App() {
               />
             </div>
           </div>
+          {/* #50 (DIAGNOSIS-PHONE, Decision 34/P11): the NON-destructive
+              confirmation — «وافق» on a new price binds another party:
+              the sheet names the thing and its amount, the action is
+              primary (never a status color), and the head carries no
+              danger icon. The live press proves both buttons work. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">التأكييد غير الهدّام (وافق — #50)</span>
+            <div className="lab-sheet-stage" data-ds-check="confirm-sheet-nondestructive">
+              <ConfirmSheet
+                key={`approve-${confirmSampleKey}`}
+                label="وافق على السعر الجديد"
+                caption="سيصبح سعر التوصيلة 5 د بدل 4 د."
+                value="وافق بـ 5 د"
+                destructive={false}
+                onPress={() => {
+                  setToastText('وافقت على السعر الجديد');
+                  setConfirmSampleKey(k => k + 1);
+                }}
+                onDismiss={() => setConfirmSampleKey(k => k + 1)}
+              />
+            </div>
+          </div>
         </section>
 
         {/* ---- Checkbox (ADDENDUM §3.1): independent tickable items ---- */}

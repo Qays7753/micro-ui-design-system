@@ -64,6 +64,49 @@ describe('ConfirmSheet (BRIEF 9.3, 23.24, 1284)', () => {
     expect(css).not.toContain('brand-signal-text');
   });
 
+  it('DIAGNOSIS-PHONE #50: destructive={false} — no danger icon, the action is primary, «رجوع» keeps the focus', () => {
+    // Decision 34 (P11: the confirmation that binds another party): the
+    // «وافق» sheet names the thing and its amount, the action button is
+    // primary (never a status color), and the head carries NO danger
+    // icon — the repair round's measured gap: the only shape was the
+    // destructive one, so the sim had to compose a plain Sheet.
+    const onPress = vi.fn();
+    const { container } = render(
+      <ConfirmSheet
+        label="وافق على السعر الجديد"
+        caption="سيصبح سعر التوصيلة 5 د بدل 4 د."
+        value="وافق بـ 5 د"
+        destructive={false}
+        onPress={onPress}
+        onDismiss={() => {}}
+      />,
+    );
+    // the danger icon is GONE
+    expect(container.querySelector('.mds-confirm-sheet-icon')).toBeNull();
+    // the action button is PRIMARY, never danger
+    const confirm = container.querySelector('.mds-confirm-sheet-confirm') as HTMLElement;
+    expect(confirm.className).toContain('mds-button--primary');
+    expect(confirm.className).not.toContain('mds-button--danger');
+    expect(confirm.textContent).toBe('وافق بـ 5 د');
+    // both buttons still work
+    fireEvent.pointerDown(confirm);
+    fireEvent.pointerUp(confirm);
+    expect(onPress).toHaveBeenCalledTimes(1);
+    // «رجوع» keeps the initial focus (a confirm sheet never previews
+    // its answer — the destructive focus rule holds for both shapes)
+    const back = container.querySelector('.mds-confirm-sheet-back') as HTMLButtonElement;
+    expect(document.activeElement).toBe(back);
+  });
+
+  it('DIAGNOSIS-PHONE #50: the default stays the destructive shape (the option is additive)', () => {
+    const { container } = render(
+      <ConfirmSheet label={TITLE} caption={SENTENCE} value={ACTION} onPress={() => {}} onDismiss={() => {}} />,
+    );
+    expect(container.querySelector('.mds-confirm-sheet-icon')).not.toBeNull();
+    const confirm = container.querySelector('.mds-confirm-sheet-confirm') as HTMLElement;
+    expect(confirm.className).toContain('mds-button--danger');
+  });
+
   it('DIAGNOSIS-PHONE #41: the question renders ONCE — the inner sheet header carries no title, the centered one names the dialog', () => {
     // The defect: ConfirmSheet passed `label` to the inner Sheet, so the
     // sheet painted it as its header title AND the confirm head painted

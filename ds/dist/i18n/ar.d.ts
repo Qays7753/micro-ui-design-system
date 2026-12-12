@@ -336,6 +336,14 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "تحويل";
     };
+    readonly 'state.markOn': {
+        readonly kind: "badge";
+        readonly text: "بعلامة الطرف";
+    };
+    readonly 'state.markOff': {
+        readonly kind: "badge";
+        readonly text: "بلا علامة";
+    };
     readonly 'saveState.draft': {
         readonly kind: "badge";
         readonly text: "مسودة · لم تُحفظ";
@@ -6465,6 +6473,14 @@ export declare const ar: {
     'movement.transfer': {
         readonly kind: "badge";
         readonly text: "تحويل";
+    };
+    'state.markOn': {
+        readonly kind: "badge";
+        readonly text: "بعلامة الطرف";
+    };
+    'state.markOff': {
+        readonly kind: "badge";
+        readonly text: "بلا علامة";
     };
     'saveState.draft': {
         readonly kind: "badge";
