@@ -1,6 +1,7 @@
 /*
- * ContextBar.css — BRIEF 9.1 + 23.16 + 23.20 + 27.3. Every value is a
- * token reference; no raw hex/px/ms in this file (ds-raw-values).
+ * ContextBar.css — BRIEF 9.1 + 23.16 + 23.20 + 27.3 + DESIGN-STANDARD-4.0
+ * K1.1–K1.4 (A4). Every value is a token reference; no raw hex/px/ms in
+ * this file (ds-raw-values).
  */
 
 .mds-context-bar {
@@ -14,6 +15,12 @@
   padding-block-start: env(safe-area-inset-top);
   background-color: var(--mds-color-canvas);
   z-index: var(--mds-layer-bars);
+  /* K1.3: everything that rides UNDER the bar (scrim, recents, results,
+     the applied row) hangs off the bar's own box — relative makes the
+     bar the offset parent, so the overlay starts exactly at the bar's
+     bottom edge and spans its full width. The HOST owns stickiness
+     (sticky/fixed) — the bar never imposes it. */
+  position: relative;
 }
 
 /* 23.16: the bottom hairline appears ONLY while content scrolled
@@ -22,8 +29,8 @@
   border-bottom: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
 }
 
-/* Start: the switcher (main) or back button (sub); it may shrink but
-   its buttons never get pushed out (23.20). */
+/* Start: the menu IconButton (main) or back button (sub); it may shrink
+   but its buttons never get pushed out (23.20). */
 .mds-context-bar-start {
   display: inline-flex;
   align-items: center;
@@ -42,24 +49,380 @@
 }
 
 /* ============================================================
+ * K1.2 — the title+search box: the bar's own middle, the screen's
+ * ONLY h1 (L7). Every remaining width (K1.1's table).
+ * ========================================================== */
+.mds-context-bar-center {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.mds-context-bar-h1 {
+  margin: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+}
+
+.mds-context-bar-name {
+  color: var(--mds-color-text-primary);
+  min-width: 0;
+  /* K1.2: one line then «…», up to two when the text grows (200% — the
+     bar grows with it, min-height not height). Check 8's own ceiling:
+     never a clip at two lines. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* The bare title (no `search`): same position and size, NO background,
+   NO border, NO icon — never a button (K1.2). */
+.mds-context-bar-name--bare {
+  display: -webkit-box;
+}
+
+/* With `search`: the surface pill — size.bar-button high, radius.full,
+   surface + hairline surface-edge (the 1.7 t3 element-on-canvas rule),
+   the search icon 20 in text-secondary, button-icon-gap, then the
+   name in body-strong. Start padding row-gap. */
+.mds-context-bar-box {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-layout-button-icon-gap);
+  min-height: var(--mds-size-bar-button);
+  padding-inline: var(--mds-layout-row-gap);
+  padding-block: var(--mds-space-4);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  width: 100%;
+  max-width: 100%;
+  text-align: start;
+  color: var(--mds-color-text-primary);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--mds-motion-press-out-ms) var(--mds-motion-press-out-ease);
+}
+
+.mds-context-bar-box svg {
+  color: var(--mds-color-text-secondary);
+  flex: 0 0 auto;
+}
+
+.mds-context-bar-box--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* K1.2: the icon hides when the name's own width falls under
+   size.row-text-min-width (the hidden description stays). */
+.mds-context-bar-box--icon-hidden svg {
+  display: none;
+}
+
+.mds-context-bar-box .mds-context-bar-name {
+  flex: 0 1 auto;
+}
+
+/* ============================================================
+ * K1.3 — the expansion: the tiles fade (motion.quick), the field
+ * takes the row, the name becomes the placeholder. The scrim rides
+ * under the bar over the screen; recents/results show below.
+ * ========================================================== */
+
+/* The tiles: faded AND out of the flow so the field spans the row.
+   The fade animates; the layout swap rides the state change itself
+   (never an animated width — M4). */
+.mds-context-bar--searching .mds-context-bar-start,
+.mds-context-bar--searching .mds-context-bar-end {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
+    visibility 0s var(--mds-motion-quick-ms);
+}
+
+.mds-context-bar-start,
+.mds-context-bar-end {
+  transition: opacity var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+}
+
+.mds-context-bar-field {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-touch-gap-min);
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--mds-size-touch-min);
+}
+
+.mds-context-bar-back,
+.mds-context-bar-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--mds-size-touch-min);
+  min-height: var(--mds-size-touch-min);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--mds-color-text-secondary);
+  border-radius: var(--mds-radius-full);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-context-bar-back:active,
+.mds-context-bar-clear:active,
+.mds-context-bar-back[data-pressed],
+.mds-context-bar-clear[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-context-bar-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--mds-size-bar-button);
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--mds-color-text-primary);
+  text-align: start;
+}
+
+.mds-context-bar-input:focus {
+  outline: none;
+}
+
+.mds-context-bar-input::placeholder {
+  color: var(--mds-color-text-secondary);
+}
+
+/* The under-bar overlay: from the bar's bottom edge, full bar width.
+   The scrim reaches a viewport down — the visible screen under the
+   bar (color.scrim at layer.scrim). */
+.mds-context-bar-below {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+}
+
+.mds-context-bar-scrim {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 100vh;
+  background-color: var(--mds-color-scrim);
+  z-index: var(--mds-layer-scrim);
+}
+
+.mds-context-bar-recent,
+.mds-context-bar-panel {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: calc(var(--mds-layer-scrim) + 1);
+  background-color: var(--mds-color-canvas);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  padding-block: var(--mds-space-8);
+  /* K1.4: the recents/results appear with a fade (motion.fade). */
+  animation: mds-context-bar-panel-in var(--mds-motion-fade-ms) ease-out both;
+}
+
+@keyframes mds-context-bar-panel-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-context-bar-recent,
+  .mds-context-bar-panel {
+    animation: none;
+  }
+  .mds-context-bar-start,
+  .mds-context-bar-end,
+  .mds-context-bar--searching .mds-context-bar-start,
+  .mds-context-bar--searching .mds-context-bar-end {
+    transition: none;
+  }
+}
+
+.mds-context-bar-state {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  padding-block: var(--mds-space-12);
+}
+
+.mds-context-bar-state p {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-context-bar-state .mds-type-body {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-context-bar-retry {
+  align-self: flex-start;
+  min-height: var(--mds-size-control-sm);
+  padding-inline: var(--mds-layout-button-compact-padding);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+}
+
+/* The recent row: history icon 20 + the text + the remove IconButton
+   (K1.3) — one line, start-aligned. */
+.mds-context-bar-recent-row {
+  display: flex;
+  align-items: center;
+  min-height: var(--mds-size-row-plain);
+}
+
+.mds-context-bar-recent-hit {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-layout-button-icon-gap);
+  min-height: var(--mds-size-row-plain);
+  padding-inline: 0;
+  border: none;
+  background: none;
+  color: var(--mds-color-text-primary);
+  text-align: start;
+  border-radius: var(--mds-radius-sm);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-context-bar-recent-hit:active,
+.mds-context-bar-recent-hit[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-context-bar-recent-icon {
+  color: var(--mds-color-text-secondary);
+  display: inline-flex;
+}
+
+.mds-context-bar-recent-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mds-context-bar-recent-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--mds-size-touch-min);
+  min-height: var(--mds-size-touch-min);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--mds-color-text-secondary);
+  border-radius: var(--mds-radius-full);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-context-bar-recent-remove:active,
+.mds-context-bar-recent-remove[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* The applied row (K1.3): under the bar while the screen is filtered —
+   «بحث: {النص}» + the clear — until cleared or the screen is left. */
+.mds-context-bar-applied {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  background-color: var(--mds-color-canvas);
+  border-bottom: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  padding-block: var(--mds-space-8);
+}
+
+.mds-context-bar-applied-text {
+  color: var(--mds-color-text-secondary);
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mds-context-bar-applied-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--mds-size-touch-min);
+  min-height: var(--mds-size-touch-min);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--mds-color-text-secondary);
+  border-radius: var(--mds-radius-full);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-context-bar-applied-clear:active,
+.mds-context-bar-applied-clear[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* The «⋯» tile (K1.1, Decision 35): the sub bar's LAST tile — an
+   IconButton in the corner after the host's own end tiles. */
+.mds-context-bar-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--mds-size-touch-min);
+  min-height: var(--mds-size-touch-min);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--mds-color-text-secondary);
+  border-radius: var(--mds-radius-full);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-context-bar-more:active,
+.mds-context-bar-more[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* ============================================================
  * MAIN-SCREENS-1.1 §1.2 (ج4) — variant="main": the main screens'
- * bar. The start slot GROWS so the account box fills every
- * remaining width («مربع واحد يبدأ من حافة الشاشة ويملأ الوسط»), the
- * row and the pair's touch boxes sit FLUSH — §1.5's own arithmetic:
- * on 320 the content 288 = the box's 192 touch + the bell's 48 +
- * Ask's 48, and the §1.1 VISUAL 8 between two tiles is the pair of
- * 4 tile insets (the box's tile and the bell's ج2 tile), never a
- * flex gap. The tablet's side margin rides the wide screens (the
- * sub screens keep the phone margin — unchanged).
+ * bar. The BOX fills every remaining width («مربع واحد يبدأ من حافة
+ * الشاشة ويملأ الوسط»), the tiles sit FLUSH — §1.5's own arithmetic:
+ * on 320 the content 288 = menu 48 + the box's flexible width + the
+ * bell's 48 + Ask's 48. The tablet's side margin rides the wide
+ * screens (the sub screens keep the phone margin — unchanged).
  * ========================================================== */
 .mds-context-bar--main {
   gap: 0;
 }
 
 .mds-context-bar--main .mds-context-bar-start {
-  /* §1.2: the box fills every remaining width — the slot takes the
-     row's leftover and the box (flex 1 1 auto) fills the slot. */
-  flex: 1 1 auto;
+  flex: 0 0 auto;
 }
 
 .mds-context-bar--main .mds-context-bar-end {

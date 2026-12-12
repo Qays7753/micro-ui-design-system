@@ -4056,6 +4056,38 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "امسح البحث";
     };
+    readonly 'search.placeholder': {
+        readonly kind: "placeholder";
+        readonly text: "ابحث في {screen}";
+    };
+    readonly 'search.openHint': {
+        readonly kind: "screen-reader";
+        readonly text: "اضغط للبحث في {screen}";
+    };
+    readonly 'search.searching': {
+        readonly kind: "help";
+        readonly text: "جارٍ البحث…";
+    };
+    readonly 'search.empty': {
+        readonly kind: "empty";
+        readonly text: "لا نتائج لـ«{query}» في {screen}.";
+    };
+    readonly 'search.emptyHint': {
+        readonly kind: "help";
+        readonly text: "جرّب كلمة أقصر أو تحقق من الإملاء.";
+    };
+    readonly 'search.error': {
+        readonly kind: "error";
+        readonly text: "تعذّر البحث.";
+    };
+    readonly 'search.applied': {
+        readonly kind: "badge";
+        readonly text: "بحث: {query}";
+    };
+    readonly 'search.resultsCount': {
+        readonly kind: "screen-reader";
+        readonly text: "{count} نتائج في {screen}";
+    };
     readonly 'search.in': {
         readonly kind: "placeholder";
         readonly text: "ابحث في {area}";
@@ -10093,6 +10125,38 @@ export declare const ar: {
     'sr.clearSearch': {
         readonly kind: "screen-reader";
         readonly text: "امسح البحث";
+    };
+    'search.placeholder': {
+        readonly kind: "placeholder";
+        readonly text: "ابحث في {screen}";
+    };
+    'search.openHint': {
+        readonly kind: "screen-reader";
+        readonly text: "اضغط للبحث في {screen}";
+    };
+    'search.searching': {
+        readonly kind: "help";
+        readonly text: "جارٍ البحث…";
+    };
+    'search.empty': {
+        readonly kind: "empty";
+        readonly text: "لا نتائج لـ«{query}» في {screen}.";
+    };
+    'search.emptyHint': {
+        readonly kind: "help";
+        readonly text: "جرّب كلمة أقصر أو تحقق من الإملاء.";
+    };
+    'search.error': {
+        readonly kind: "error";
+        readonly text: "تعذّر البحث.";
+    };
+    'search.applied': {
+        readonly kind: "badge";
+        readonly text: "بحث: {query}";
+    };
+    'search.resultsCount': {
+        readonly kind: "screen-reader";
+        readonly text: "{count} نتائج في {screen}";
     };
     'search.in': {
         readonly kind: "placeholder";
