@@ -1150,6 +1150,19 @@ button.lab-pending:disabled {
    mirrors the bar-stage pattern). ---- */
 .lab-contact-sticky-stage {
   position: relative;
+  /* The sheet-stage discipline (see .lab-sheet-stage): the bar inside
+     is position:fixed (Decision 29 — correct for the real sub-screen),
+     and a fixed element ignores its parent unless the parent is a
+     containing block. transform makes this stage one, so the bar pins
+     to the STAGE's own bottom inline edges — the bounded sub-screen
+     frame the comment below describes — instead of escaping the stage
+     and covering the whole lab page forever (measured: ds-states on
+     WebKit, the fixed bar swallowed the presses of every element that
+     scrolled under it — the action-row «المنتجات» specimen sat at the
+     covered viewport bottom, no :active, «ورقة لا تُغلق»-class lies
+     about the elements beneath). The component's real screen-fixed
+     behavior stays untouched for apps. */
+  transform: translateZ(0);
   width: 100%;
   max-width: 320px;
   border: 1px solid var(--mds-color-surface-edge);
