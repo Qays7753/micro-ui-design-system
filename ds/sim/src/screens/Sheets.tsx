@@ -1731,7 +1731,7 @@ function IssueSheet({ deliveryId, onDismiss }: { deliveryId: string; onDismiss: 
  */
 // المجموعة 4 — أوراق التوصيل (O-02/O-03/O-05/O-07/O-11/O-12/G-06/G-09)
 // وورقة «مبالغ لدى السائقين» المؤقتة حتى تُبنى O-15 في خطوة لاحقة.
-import { BookingFormSheet, SameDriverSheet } from './owner/BookingFormSheet';
+import { SameDriverSheet } from './owner/BookingFormScreen';
 import { DriverPickSheet, openOrderSelection, pickSectionsFor } from './owner/DriverPickSheet';
 import { GuestLoginSheet } from './market/GuestDelivery';
 import { ReturnFeeSheet, SuggestSheet } from './owner/SuggestSheet';
@@ -1761,6 +1761,18 @@ import {
   ReportBookingSheet,
   RoadRequestSheet,
 } from './owner/OwnerDecisionSheets';
+
+/** جسر توافق: أي مسار ما زال يفتح «bookingForm» ورقةً يُحوَّل إلى
+ *  الشاشة (خطة 1.2 — L1.1 قاعدة 2: الورقة تُغلق ثم تُفتح الوجهة). */
+function BookingFormRedirect() {
+  const dispatch = useSimDispatch();
+  // بعد التركيب: أغلق الورقة ثم افتح الشاشة (لا تحديث أثناء العرض).
+  useEffect(() => {
+    dispatch({ type: 'ui/openSheet', id: null });
+    dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' });
+  }, [dispatch]);
+  return null;
+}
 
 export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void }) {
   const state = useSim();
@@ -1886,7 +1898,13 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
     return <ObjectSheetShell key={refId} title={objectTitle(refId, state)} refId={refId} onDismiss={close} />;
   }
   // ── المجموعة 4: أوراق التوصيل ──
-  if (sheet === 'bookingForm') return <BookingFormSheet onDismiss={close} />;
+  // O-05 شاشة عمق الآن (L1.1/خطة 1.2) — لا ورقة: إن وصل معرّفها من
+  // مسار قديم يُحوَّل إليها ويُغلق ما دونها.
+  if (sheet === 'bookingForm') {
+    return (
+      <BookingFormRedirect />
+    );
+  }
   if (sheet === 'deliveryRoadRequest') return <RoadRequestSheet onDismiss={close} />;
   if (sheet === 'deliveryBalances') {
     // O-15 صفحة كاملة — الزر يحوّل إليها (لا ورقة بعد الآن).

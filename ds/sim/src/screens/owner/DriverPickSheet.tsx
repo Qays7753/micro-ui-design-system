@@ -99,7 +99,9 @@ function PickRow({ d, order, project }: { d: BookingDriver; order: Order; projec
         dispatch({ type: 'delivery/editOf', bookingId: null });
         dispatch({ type: 'delivery/selection', selection: null });
         dispatch({ type: 'delivery/draft', draft: draftFromOrder(d.id, order, project) });
-        dispatch({ type: 'ui/openSheet', id: 'bookingForm' });
+        // O-05 شاشة عمق (L1.1 قاعدة 2): الورقة تُغلق ثم تُفتح الوجهة.
+        dispatch({ type: 'ui/openSheet', id: null });
+        dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' });
       }}
     />
   );

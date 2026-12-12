@@ -2069,3 +2069,35 @@ button.sim-later--tap {
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
 }
+
+/* ── S-توصيل: رأس الخطوة في O-05 (P9.1 — خطة 1.2) ──────────────────── */
+
+/* «الخطوة {N} من 3» وشريط تقدم رفيع تحته (size.progress) — فوق PageHeader
+   اسم الخطوة. العنوان في الشريط يحتاج K1.2 (ds-v0.8.0) فيقيم هنا حتى
+   ذلك الدمج. */
+.sim-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+.sim-steps__count {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-steps__track {
+  height: var(--mds-size-progress, 4px);
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-surface-well);
+  overflow: hidden;
+}
+
+.sim-steps__fill {
+  height: 100%;
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-brand-anchor);
+}

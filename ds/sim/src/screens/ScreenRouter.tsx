@@ -15,6 +15,7 @@ import { ReviewScreen, ReportsScreen, DriversScreen } from './reviewer/ReviewerS
 import { DeliveryScreen } from './owner/DeliveryScreen';
 import { DriverFileScreen } from './owner/DriverFileScreen';
 import { BookingDetailScreen } from './owner/BookingDetailScreen';
+import { BookingFormScreen } from './owner/BookingFormScreen';
 import { BalancesScreen } from './owner/BalancesScreen';
 import { DeliveryAdminScreen } from './reviewer/DeliveryAdminScreen';
 import { FinanceScreen } from './owner/FinanceScreen';
@@ -70,6 +71,11 @@ export function ScreenRouter() {
     // المجموعة 4: تفاصيل الحجز (O-10).
     case 'bookingDetail':
       return <BookingDetailScreen />;
+    // المجموعة 4: نموذج الحجز بخطواته (O-05 — عمق: L1.1/خطة 1.2) —
+    // تدفق متتالٍ يستأثر الشاشة كلها، فلا ورقة تُغلق بسحب عابر فيضيع
+    // ما كُتب (القاعدة 4).
+    case 'bookingForm':
+      return <BookingFormScreen />;
     // المجموعة 4: مبالغ لدى السائقين (O-15).
     case 'balances':
       return <BalancesScreen />;

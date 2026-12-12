@@ -341,7 +341,7 @@ function DriverCardOf({ d, dayFilter, selection }: { d: BookingDriver; dayFilter
           dispatch({ type: 'delivery/editOf', bookingId: null });
           dispatch({ type: 'delivery/selection', selection: null });
           dispatch({ type: 'delivery/draft', draft: draftFromOrder(d.id, order, state.project) });
-          dispatch({ type: 'ui/openSheet', id: 'bookingForm' });
+          dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' });
           return;
         }
         // «أرسل لسائق آخر» (ر-ص5): التواريخ نفسها وكل شيء، والقديم يُلغى
@@ -351,7 +351,7 @@ function DriverCardOf({ d, dayFilter, selection }: { d: BookingDriver; dayFilter
         dispatch({ type: 'delivery/editOf', bookingId: b.id });
         dispatch({ type: 'delivery/selection', selection: null });
         dispatch({ type: 'delivery/draft', draft: draftFromBooking(d.id, b) });
-        dispatch({ type: 'ui/openSheet', id: 'bookingForm' });
+        dispatch({ type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' });
       }}
     />
   );
