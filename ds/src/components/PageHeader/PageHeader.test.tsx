@@ -18,7 +18,10 @@ describe('PageHeader (BRIEF 9.1, 23.16, 23.20)', () => {
     const { container } = render(<PageHeader label={TITLE} />);
     const title = container.querySelector('.mds-page-header-title') as HTMLElement;
     expect(title.textContent).toBe(TITLE);
-    expect(title.tagName).toBe('H1');
+    /* القرار 28: h2 — h1 الوحيد صار مربع الشريط (K1.2)، وPageHeader
+       لا يكرر اسم الشاشة. */
+    expect(title.tagName).toBe('H2');
+    expect(container.querySelector('h1')).toBeNull();
     const css = readFileSync(join(__dirname, 'PageHeader.css'), 'utf8');
     expect(css).toContain('var(--mds-type-title-screen-size)');
     expect(css).toContain('-webkit-line-clamp: 2');

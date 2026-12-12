@@ -42,6 +42,17 @@ describe('InlineBanner (BRIEF 517, 658, 23.23, 1649)', () => {
     expect(InlineBannerStates).toContain('withAction');
   });
 
+  it('the problem tone (O-16, DIAGNOSIS #55): the tone-problem drawing with the problem pair — never the waiting clock', () => {
+    const { container } = render(<InlineBanner tone="problem" label="حجز التوصيل موقوف لهذا المشروع" />);
+    const banner = container.querySelector('.mds-inline-banner') as HTMLElement;
+    expect(banner.className).toContain('mds-inline-banner--problem');
+    // tone-problem's own drawing (the StatusBadge precedent), not the clock
+    expect(banner.querySelector('svg')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'InlineBanner.css'), 'utf8');
+    expect(css).toMatch(/\.mds-inline-banner--problem \{[^}]*status-problem-bg/s);
+    expect(css).toMatch(/\.mds-inline-banner--problem \{[^}]*status-problem-fg/s);
+  });
+
   it('icon renders at 20 (23.23)', () => {
     const css = readFileSync(join(__dirname, 'InlineBanner.css'), 'utf8');
     expect(css).toContain('var(--mds-size-icon-20)');

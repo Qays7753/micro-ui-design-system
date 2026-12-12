@@ -2612,6 +2612,15 @@ export function App() {
               />
             </div>
             <div className="lab-banner-stage">
+              {/* O-16 (مرجع التوصيل 3.3 §7.3، DIAGNOSIS #55): إيقاف حجز
+                  التوصيل — نغمة المشكلة برسمها، لا ساعة الانتظار */}
+              <InlineBanner
+                tone="problem"
+                placement="inline"
+                label="حجز التوصيل موقوف لهذا المشروع حتى إشعار آخر. اطلباتك المسجلة تبقى على حالها."
+              />
+            </div>
+            <div className="lab-banner-stage">
               {/* الرصيد السالب — waiting، و«ابدأ المطابقة» */}
               <InlineBanner
                 tone="waiting"

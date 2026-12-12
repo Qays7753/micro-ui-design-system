@@ -14,6 +14,11 @@
  *   neutral → no icon (23.23's tone-neutral carries none — the
  *             StatusBadge precedent), neutral pair (the reconciliation
  *             reminder card: the pair without the permissions icon)
+ * The delivery reference (3.3 §7.3, O-16 — DIAGNOSIS-PHONE #55) adds:
+ *   problem → WarningCircle — the tone-problem drawing — at the banner's
+ *             Regular 20 register (the waiting-clock precedent; Bold 14
+ *             is the badges' F8), problem pair (the suspended-delivery
+ *             banner: never the waiting clock)
  * Fixed at the top of the content (517); layer.content (1242). The
  * screen reader gets the banner text politely (23.17: «الاتصال
  * انقطع»). An optional trailing action slot carries e.g. «راجع
@@ -21,7 +26,7 @@
  */
 import type { ReactNode, Ref } from 'react';
 
-export type InlineBannerTone = 'offline' | 'locked' | 'info' | 'waiting' | 'neutral';
+export type InlineBannerTone = 'offline' | 'locked' | 'info' | 'waiting' | 'neutral' | 'problem';
 
 /** MANAGE §3.6 (ن-خ22): one action under the banner's text — the FIRST is
  *  a secondary sm button, every one after it a text button. */

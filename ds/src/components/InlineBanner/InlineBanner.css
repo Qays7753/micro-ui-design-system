@@ -98,7 +98,10 @@
   color: var(--mds-color-status-waiting-fg);
 }
 
-.mds-inline-banner--inline.mds-inline-banner--offline svg {
+.mds-inline-banner--inline.mds-inline-banner--offline svg,
+/* The delivery reference's problem tone (O-16, #55): the pair like
+   offline's, its icon the tone-problem drawing. */
+.mds-inline-banner--inline.mds-inline-banner--problem svg {
   color: var(--mds-color-status-problem-fg);
 }
 
@@ -113,6 +116,13 @@
 .mds-inline-banner--neutral {
   background-color: var(--mds-color-status-neutral-bg);
   color: var(--mds-color-status-neutral-fg);
+}
+
+/* The problem pair (O-16, #55) — the same pair as offline's (network
+   loss painted it first); its own icon makes the difference. */
+.mds-inline-banner--problem {
+  background-color: var(--mds-color-status-problem-bg);
+  color: var(--mds-color-status-problem-fg);
 }
 
 /* With actions (ن-خ22): the icon+text ride one row (top-aligned — the

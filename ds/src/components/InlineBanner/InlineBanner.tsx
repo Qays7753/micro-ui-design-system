@@ -13,6 +13,7 @@ import { ClockIcon } from '../../icons';
 import { InfoIcon } from '../../icons';
 import { LockedIcon } from '../../icons';
 import { OfflineIcon } from '../../icons';
+import { DangerIcon } from '../../icons';
 import { Button } from '../Button/index';
 import type { InlineBannerAction, InlineBannerProps, InlineBannerTone } from './InlineBanner.types';
 import './InlineBanner.css';
@@ -24,6 +25,12 @@ const ICONS: Partial<Record<InlineBannerTone, typeof OfflineIcon>> = {
   // The waiting tone's own drawing (23.23's tone-waiting = Clock) at the
   // banner's Regular 20 register.
   waiting: ClockIcon,
+  /* The delivery reference's problem tone (O-16, DIAGNOSIS-PHONE #55):
+   * WarningCircle — the tone-problem drawing — at the banner's own
+   * Regular 20 register (the waiting-clock precedent; the Bold 14
+   * register belongs to the badges' F8). Never the waiting clock for a
+   * suspended state. */
+  problem: DangerIcon,
   // neutral carries no icon (23.23's tone-neutral — the StatusBadge
   // precedent): the reminder card's text starts the card.
 };

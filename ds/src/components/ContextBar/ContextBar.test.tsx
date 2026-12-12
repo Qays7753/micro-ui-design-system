@@ -378,6 +378,15 @@ describe('ContextBar title+search box (DESIGN-STANDARD-4.0 K1.2/K1.3, A4)', () =
     expect(css).toMatch(/\.mds-context-bar-hint \{[^}]*opacity: 0;/s);
   });
 
+  it('23.2 (ds-states): every raw tile answers its disabled pair — the box dims, the transparent tiles take disabled-fg', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    expect(css).toMatch(/\.mds-context-bar-box:disabled[^{]*\{[^}]*disabled-bg/s);
+    expect(css).toMatch(/\.mds-context-bar-box:disabled[^{]*\{[^}]*disabled-fg/s);
+    expect(css).toMatch(/\.mds-context-bar-more:disabled[^{]*\{[^}]*disabled-fg/s);
+    expect(css).toMatch(/\.mds-context-bar-back:disabled[^{]*\{[^}]*disabled-fg/s);
+    expect(css).toMatch(/\.mds-context-bar-retry:disabled[^{]*\{[^}]*disabled-bg/s);
+  });
+
   it('K1.4: the h1 stays mounted while searching — the screen never loses its only name (L7), and the box goes inert', async () => {
     const { container } = render(<ContextBar label="الطلبات" search={search} />);
     const box = container.querySelector('.mds-context-bar-box') as HTMLButtonElement;
