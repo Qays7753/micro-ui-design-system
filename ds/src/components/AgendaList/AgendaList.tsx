@@ -12,7 +12,7 @@
  *   shared row pattern (§3.4 item 7).
  * - Empty (no days at all): EmptyState with NO button (§0.2 item 1).
  */
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { EmptyState } from '../EmptyState/index';
 import { ObjectRow } from '../ObjectRow/index';
@@ -38,6 +38,31 @@ export function AgendaList({
   const loading = state === 'loading';
   const days = items.filter((day: AgendaDay) => day.rows.length > 0);
   const scrollRoot = useRef<HTMLDivElement>(null);
+  /** DIAGNOSIS #48 (L9): `overscroll-behavior: contain` must ride the
+   *  scroll container ONLY when it actually scrolls (the pinned-header
+   *  sticky needs it then). A container whose content fits (scrollHeight
+   *  === clientHeight) must LET the drag chain reach the page — the
+   *  measured, conditional class below gates it. Re-measured on every
+   *  layout: prepend (onReachStart) and item changes resize the list. */
+  const [scrolls, setScrolls] = useState(false);
+  useLayoutEffect(() => {
+    const el = scrollRoot.current;
+    if (!el) return;
+    const measure = () => {
+      const does = el.scrollHeight > el.clientHeight + 1;
+      setScrolls((prev) => (prev === does ? prev : does));
+    };
+    measure();
+    // The first measure settles the common case; the observer catches the
+    // live resizes (prepend growth, item changes). Guarded: jsdom runs the
+    // unit suite without ResizeObserver — the first measure alone decides
+    // there, which is exactly what the assertions read.
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    Array.from(el.children).forEach((child) => observer.observe(child));
+    return () => observer.disconnect();
+  }, [days.length, loading]);
 
   // MANAGE 3.11: the list opens with the initialDate day's heading at
   // the top of the visible region (under pinned).
@@ -96,7 +121,9 @@ export function AgendaList({
       {/* MANAGE 3.11 (ن-خ27): the pinned Section rides ABOVE the days. */}
       {pinned}
       <div
-        className="mds-agenda-list-scroll"
+        className={['mds-agenda-list-scroll', scrolls ? 'mds-agenda-list-scroll--scrolls' : '']
+          .filter(Boolean)
+          .join(' ')}
         ref={scrollRoot}
         onScroll={onScroll}
       >
