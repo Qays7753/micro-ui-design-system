@@ -145,6 +145,17 @@ export const arDomains = {
   'contact.a5WaLabelValue': { kind: 'button', text: 'ذكّره عبر واتساب' },
   'contact.a5CallOnly': { kind: 'help', text: 'أ5: الاتصال وحده (قنوات)' },
   'contact.a5NoCall': { kind: 'help', text: 'أ5: جهاز لا يتصل — ورقة' },
+
+  // ---------------- B3 (ROLLOUT-1 2.3): ContactBar options, market 2.1.7
+  'contact.outOfHours': { kind: 'help', text: 'خارج ساعات التواصل ({hours})، قد يتأخر الرد.' },
+  'contact.dailyLimit': { kind: 'help', text: 'تجاوزت حد التواصل اليومي. حاول غداً.' },
+  'contact.numberError': { kind: 'error', text: 'تعذّر الوصول للرقم. حاول مرة أخرى.' },
+  'contact.copiedSr': { kind: 'screen-reader', text: 'نُسخ الرقم' },
+  'contact.m09Sticky': { kind: 'help', text: 'M-09: ثابت أسفل الشاشة الفرعية' },
+  'contact.a9Primary': { kind: 'help', text: 'A9: القناة الممتلئة أولاً' },
+  'contact.a9Status': { kind: 'help', text: 'A9: سطر حالة فوق الزرين' },
+  'contact.a9NumberBottom': { kind: 'help', text: 'A9: سطر الرقم تحت الزرين' },
+  'contact.a9Disabled': { kind: 'help', text: 'A9: الحد اليومي معطّل' },
   'order.attentionSr': { kind: 'screen-reader', text: 'مطلوب منك' },
   'order.routeArrow': { kind: 'screen-reader', text: 'إلى' },
   'order.a6Route': { kind: 'help', text: 'أ6: صف بمسار' },
@@ -195,6 +206,8 @@ export const arDomains = {
   'driver.a9Fav': { kind: 'help', text: 'أ9: مفضّل محبوب' },
   'driver.a9Guest': { kind: 'help', text: 'أ9: زائر (بلا قلب)' },
   'nextAction.region': { kind: 'screen-reader', text: 'الخطوة التالية' },
+  /* B3 (ت8، القرار 23): the card's label line specimen label. */
+  'nextAction.a10Label': { kind: 'help', text: 'أ10: تسمية ت8 — بانتظار قرارك' },
   'nextAction.a10Title': { kind: 'title', text: 'الخطوة التالية (أ10)' },
   'nextAction.a10Confirm': { kind: 'help', text: 'أ10: قرار (مؤكد)' },
   'nextAction.a10Suggest': { kind: 'help', text: 'أ10: مع اقتراح مفتوح' },
@@ -341,6 +354,12 @@ export const arDomains = {
   'lab.h.listingStatusBadge': { kind: 'title', text: 'شارة حالة العرض' },
   'lab.h.marketCompose': { kind: 'title', text: 'تركيب شاشة السوق' },
 
+  // ------------------------------- B3 (السوق 2.1.2): شبكة الأقسام M-01
+  'lab.h.categoriesGrid': { kind: 'title', text: 'شبكة الأقسام (M-01)' },
+  'market.categoriesGrid': { kind: 'help', text: 'صفّان من 4، و«المزيد» رابط' },
+  'market.categoriesGridRow1': { kind: 'help', text: 'الافتراضي صف واحد (العمليات)' },
+  'market.categoriesGroup': { kind: 'screen-reader', text: 'الأقسام' },
+
   // -------------------------------------------------------- B5 review & admin
   'review.newListing': { kind: 'badge', text: 'عرض جديد' },
   'review.editListing': { kind: 'badge', text: 'تعديل عرض' },
@@ -458,6 +477,10 @@ export const arDomains = {
   'manage.ageBeforeDaysAcc': { kind: 'help', text: 'قبل {days} يوماً' },
   'manage.gonePair': { kind: 'screen-reader', text: '{label}، {gone}' },
   'manage.actionPair': { kind: 'screen-reader', text: '{action}، {name}' },
+  /* B3 (السوق 2.1.9): «⋯» the options button's accessible name — the
+     spec reads «خيارات أخرى، {العنوان}». */
+  'manage.morePair': { kind: 'screen-reader', text: 'خيارات أخرى، {name}' },
+  'order.srAdLabel': { kind: 'screen-reader', text: 'الإعلان {number}' },
   'manage.compareSlot': { kind: 'screen-reader', text: '{label}: {current} {value}، {previous} {prev}' },
   'manage.arrowSr': { kind: 'screen-reader', text: '،' },
   // ---- B5: the review & administration domain (BATCH2-SPECS §6) ----

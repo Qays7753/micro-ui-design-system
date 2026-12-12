@@ -41,6 +41,17 @@ export interface NextActionCardProps extends Omit<HTMLAttributes<HTMLElement>, '
         tone: 'neutral' | 'waiting' | 'done' | 'problem' | 'info';
         icon?: ReactNode;
     };
+    /**
+     * ت8 (القرار 23, B3): the card's LABEL LINE — the card's own name
+     * («الخطوة التالية»، or «بانتظار قرارك» when several await the
+     * decision) in `brand-signal-text`† and `type.caption-strong`,
+     * above the badge as the card's first line. Micro's terracotta
+     * voice in the most important card of delivery (ت8's own reason).
+     * No default — the card stays as it was (P7's screens that label
+     * the section around the card pass it; the region name rides
+     * `nextAction.region` as before).
+     */
+    label?: string;
     /** The sentence title-section text-primary (≤3 lines). */
     sentence: string;
     /** The explanation body text-secondary (optional). */

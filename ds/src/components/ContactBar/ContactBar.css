@@ -156,3 +156,67 @@
   align-items: center;
   justify-content: center;
 }
+
+/* ---- MARKET 2.1.7 (B3) additions ---- */
+
+/* placement="sticky" (القرار 29): the M-09 sub-screen's ONE fixed
+   element — the ActionBar's own shell: the surface background, the
+   top hairline (ح11), the bar's paddings, fixed to the bottom inline
+   edges, the safe area below. No TabBar under it in the sub-screen.
+   The gap column stays (the status line and the number line ride
+   it); the market note never rides the sticky bar (2.1.7: M-09
+   passes no `market` — the details carry their own line). */
+.mds-contact-bar--sticky {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--mds-layer-bars);
+  padding-block: var(--mds-layout-action-bar-padding-block);
+  padding-inline: var(--mds-layout-action-bar-padding-inline);
+  /* 27.3: the safe area below the bar (home indicator) — env() with
+     no fallback, as the ActionBar rule itself. */
+  padding-bottom: calc(var(--mds-layout-action-bar-padding-block) + env(safe-area-inset-bottom));
+  background-color: var(--mds-color-surface);
+  border-top: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+/* The status line above the buttons: icon 16 text-secondary, 4, the
+   sentence caption text-secondary up to two lines, then space-8. */
+.mds-contact-bar-status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mds-space-4);
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-contact-bar-status-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-contact-bar-status-icon svg {
+  width: var(--mds-size-icon-16);
+  height: var(--mds-size-icon-16);
+}
+
+/* numberLine="bottom" (M-09): space-12 above the row; a 24-visible
+   line — the number caption-strong tabular in a bdi at the start,
+   the «انسخ الرقم» text button (sm) at the end. The copy button's own sm box
+   stays 44; its 48 touch zone extends 12 above and 12 below the row
+   (ق5: it touches neither the buttons nor the TabBar) — the row's
+   24 line centers inside a 48-tall zone with the same 12 padding,
+   and the zone is the only thing that grows. */
+.mds-contact-bar-number--bottom {
+  min-height: var(--mds-size-touch-min);
+  padding-block: var(--mds-space-12);
+  margin-top: var(--mds-space-12);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mds-contact-bar-number--bottom .mds-contact-bar-number-text {
+  color: var(--mds-color-text-primary);
+  font-variant-numeric: tabular-nums;
+}

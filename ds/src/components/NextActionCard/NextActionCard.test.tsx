@@ -1,5 +1,7 @@
 import { render, fireEvent } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { NextActionCard, SuggestionWell } from './NextActionCard';
 
 /** DELIVERY 3.1 §2.1.3 (أ10) + §2.2.6. */
@@ -100,5 +102,38 @@ describe('NextActionCard', () => {
   it('the card is a named region («الخطوة التالية»)', () => {
     const { container } = render(<NextActionCard status={{ label: 'أ', tone: 'done' }} sentence="ب" />);
     expect(container.querySelector('[role="region"]')!.getAttribute('aria-label')).toBe('الخطوة التالية');
+  });
+});
+
+/** B3 — ت8 (القرار 23): the card's label line in brand-signal-text. */
+describe('NextActionCard label line (ت8, B3)', () => {
+  it('label renders caption-strong in brand-signal-text ABOVE the badge', () => {
+    const { container } = render(
+      <NextActionCard
+        status={{ label: 'بانتظار السائق', tone: 'waiting' }}
+        label="بانتظار قرارك"
+        sentence="اقترح السائق تغيير الموعد."
+      />,
+    );
+    const labelLine = container.querySelector('.mds-next-action-label') as HTMLElement;
+    expect(labelLine).not.toBeNull();
+    expect(labelLine.textContent).toBe('بانتظار قرارك');
+    expect(labelLine.className).toContain('mds-type-caption-strong');
+    // above the badge: the label precedes it in the DOM
+    const badge = container.querySelector('.mds-status-badge')!;
+    expect(badge.compareDocumentPosition(labelLine) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+    // CSS contract: brand-signal-text (ت8's own rule)
+    const css = readFileSync(join(__dirname, 'NextActionCard.css'), 'utf8');
+    expect(css).toMatch(/\.mds-next-action-label\s*\{[^}]*--mds-color-brand-signal-text/);
+  });
+
+  it('no label — no line: the card keeps its old head', () => {
+    const { container } = render(
+      <NextActionCard status={{ label: 'أ', tone: 'done' }} sentence="ب" />,
+    );
+    expect(container.querySelector('.mds-next-action-label')).toBeNull();
+    // the badge is the card's first child (the old anatomy stands)
+    const card = container.querySelector('.mds-next-action-card')!;
+    expect(card.firstElementChild!.className).toContain('mds-status-badge');
   });
 });

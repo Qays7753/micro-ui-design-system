@@ -30,6 +30,34 @@
  *   (320), the row stacks instead of wrapping mid-label.
  * - Screen reader: «اتصل بعمر الزعبي» / «واتساب عمر الزعبي، يفتح
  *   تطبيقاً آخر» (§4.5 item 7).
+ *
+ * MARKET 2.1.7 (B3) adds:
+ * - placement="sticky" (القرار 29): the M-09 sub-screen's ONE fixed
+ *   element — the ActionBar shell (background, top hairline ح11,
+ *   padding-block 12 / padding-inline) at the bottom inline edges with
+ *   env(safe-area-inset-bottom) below; no TabBar under it. The
+ *   «تكديس» rule rides it too: labels that do not fit half the width
+ *   at 200% stack full-width, primary first, space-8 between.
+ * - primaryChannel: that channel's button is primary and first, the
+ *   other secondary (ق2). channels="call" stays the single button.
+ * - status: the line above the buttons — the app's { text, icon }
+ *   (off-hours clock / daily-limit ToneWaiting, whose state also sets
+ *   disabled). Icon 16 text-secondary, 4, caption text-secondary,
+ *   ≤2 lines, then space-8, then the buttons.
+ * - disabled: both buttons disabled (ق3: dead presses, and
+ *   onBeforeOpen never fires).
+ * - numberLine="bottom": the M-09 compact number line UNDER the pair —
+ *   space-12, a 24-visible row: the number caption-strong in a bdi +
+ *   «انسخ الرقم» text button (sm) with copy 16; its 48 touch extends 12 above
+ *   and below the row (ق5: it touches neither the buttons nor the
+ *   TabBar). After copying: SelectedIcon by motion.check-draw, holds
+ *   motion.save-hold, then returns; no Toast; «نُسخ الرقم» announced
+ *   politely.
+ * - onBeforeOpen (ق1): the market's numbers are NOT on the page — the
+ *   FIRST press of either button calls it and awaits the value, then
+ *   opens tel:/wa.me with it. While waiting: the pressed button
+ *   loading (ح24), the other disabled. The library never stores nor
+ *   fetches: it calls and awaits.
  */
 import { useState } from 'react';
 import { t } from '../../i18n/ar';
@@ -66,6 +94,12 @@ export function ContactBar({
   whatsAppLabel,
   channels = 'both',
   canCall = true,
+  placement = 'inline',
+  primaryChannel,
+  status,
+  disabled = false,
+  numberLine = 'top',
+  onBeforeOpen,
   className,
   id,
   style,
@@ -75,6 +109,12 @@ export function ContactBar({
   const intl = toInternational(value);
   const [copied, setCopied] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  // 2.1.7 ق1: the async fetch state — which channel is fetching (the
+  // pressed button rides loading, the other disables), and the fetched
+  // number (subsequent presses are immediate).
+  const [fetching, setFetching] = useState<'call' | 'whatsapp' | null>(null);
+  const [fetched, setFetched] = useState<string | null>(null);
+  const [fetchError, setFetchError] = useState(false);
 
   const copy = async () => {
     try {
@@ -109,12 +149,57 @@ export function ContactBar({
     );
   }
 
+  // 2.1.7 ق1: the fetched number replaces the prop's for the links once
+  // the app returned it; the fetch errors show the status line's error
+  // sentence instead (the buttons return, no link follows).
+  const activeIntl = fetched ? toInternational(fetched) : intl;
+  const busy = fetching !== null;
+  const errorStatus = fetchError
+    ? { text: t('contact.numberError'), icon: null }
+    : status ?? null;
+
+  /** ق1: on the FIRST press (no fetched value yet), call onBeforeOpen
+   *  and await the number, then open the link. Later presses open
+   *  immediately. The fetch's own failure never throws to the user —
+   *  the buttons return and the status line carries the sentence. */
+  const openLink = (channel: 'call' | 'whatsapp') => (e: React.MouseEvent) => {
+    if (!onBeforeOpen || fetched) return;
+    e.preventDefault();
+    setFetching(channel);
+    setFetchError(false);
+    onBeforeOpen()
+      .then((number) => {
+        setFetched(number);
+        setFetching(null);
+        const href =
+          channel === 'call'
+            ? `tel:${toInternational(number)}`
+            : whatsAppLink(toInternational(number), message);
+        window.open(href, channel === 'whatsapp' ? '_blank' : '_self');
+      })
+      .catch(() => {
+        setFetching(null);
+        setFetchError(true);
+      });
+  };
+
   const callButton = (
     <a
-      className="mds-button mds-button--secondary mds-button--sm mds-contact-bar-link"
-      href={canCall ? `tel:${intl}` : undefined}
+      className={[
+        'mds-button',
+        primaryChannel === 'call' ? 'mds-button--primary' : 'mds-button--secondary',
+        'mds-button--sm',
+        'mds-contact-bar-link',
+      ].join(' ')}
+      href={canCall ? `tel:${activeIntl}` : undefined}
       role={canCall ? undefined : 'button'}
-      onClick={canCall ? undefined : (e) => { e.preventDefault(); setSheetOpen(true); }}
+      onClick={
+        canCall
+          ? openLink('call')
+          : (e) => { e.preventDefault(); setSheetOpen(true); }
+      }
+      aria-disabled={disabled || busy ? 'true' : undefined}
+      aria-busy={fetching === 'call' ? 'true' : undefined}
       aria-label={t('sr.contactCall', { name: label })}
     >
       <span className="mds-contact-bar-icon" aria-hidden="true"><PhoneIcon size={20} /></span>
@@ -124,10 +209,18 @@ export function ContactBar({
 
   const whatsAppButton = (
     <a
-      className="mds-button mds-button--secondary mds-button--sm mds-contact-bar-link"
-      href={whatsAppLink(intl, message)}
+      className={[
+        'mds-button',
+        primaryChannel === 'whatsapp' ? 'mds-button--primary' : 'mds-button--secondary',
+        'mds-button--sm',
+        'mds-contact-bar-link',
+      ].join(' ')}
+      href={whatsAppLink(activeIntl, message)}
       target="_blank"
       rel="noreferrer"
+      onClick={openLink('whatsapp')}
+      aria-disabled={disabled || busy ? 'true' : undefined}
+      aria-busy={fetching === 'whatsapp' ? 'true' : undefined}
       aria-label={t('sr.contactWhatsapp', { name: label })}
     >
       <span className="mds-contact-bar-icon" aria-hidden="true"><WhatsappIcon size={20} /></span>
@@ -144,6 +237,7 @@ export function ContactBar({
         'mds-contact-bar',
         density === 'large' ? 'mds-contact-bar--large' : '',
         channels === 'call' ? 'mds-contact-bar--call-only' : '',
+        placement === 'sticky' ? 'mds-contact-bar--sticky' : '',
         className,
       ]
         .filter(Boolean)
@@ -151,7 +245,19 @@ export function ContactBar({
       data-ds-check="contact-bar"
       {...rest}
     >
-      {showNumber ? (
+      {errorStatus ? (
+        /* 2.1.7: the status line above the buttons — icon 16
+            text-secondary, 4, caption ≤2 lines, then space-8. The
+            fetch-error sentence replaces the app's line (the buttons
+            returned, the reason rides the same line). */
+        <p className="mds-contact-bar-status">
+          {errorStatus.icon ? (
+            <span className="mds-contact-bar-status-icon" aria-hidden="true">{errorStatus.icon}</span>
+          ) : null}
+          <span className="mds-type-caption">{errorStatus.text}</span>
+        </p>
+      ) : null}
+      {showNumber && numberLine === 'top' ? (
         <div className="mds-contact-bar-number">
           <span className="mds-contact-bar-number-text mds-type-body-strong">{value}</span>
           <button
@@ -169,6 +275,11 @@ export function ContactBar({
       <div className="mds-contact-bar-row">
         {channels === 'call' ? (
           callButton
+        ) : primaryChannel === 'whatsapp' ? (
+          /* 2.1.7 ق2: the primary channel's button is first and filled */
+          <>{whatsAppButton}{callButton}</>
+        ) : primaryChannel === 'call' ? (
+          <>{callButton}{whatsAppButton}</>
         ) : whatsAppLabel ? (
           /* 2.3.1 order rule: a custom WhatsApp label comes FIRST */
           <>{whatsAppButton}{callButton}</>
@@ -176,6 +287,33 @@ export function ContactBar({
           <>{callButton}{whatsAppButton}</>
         )}
       </div>
+      {showNumber && numberLine === 'bottom' ? (
+        /* 2.1.7 (M-09): the compact number line UNDER the pair —
+            space-12 above it; a 24-visible row (the number
+            caption-strong bdi + the copy text button (sm) with copy 16); the
+            copy button's 48 touch extends 12 above and below the row,
+            touching neither the buttons nor the TabBar (ق5). After
+            copying: SelectedIcon (check-draw), no Toast, «نُسخ الرقم»
+            announced politely. */
+        <div className="mds-contact-bar-number mds-contact-bar-number--bottom">
+          <span className="mds-contact-bar-number-text mds-type-caption-strong" dir="ltr">{fetched ?? value}</span>
+          <Button
+            variant="text"
+            size="sm"
+            className="mds-contact-bar-number-copy"
+            aria-label={t('contact.copyNumber', { name: label })}
+            onPress={copy}
+          >
+            <span className="mds-contact-bar-status-icon" aria-hidden="true">
+              {copied ? <SelectedIcon size={16} /> : <CopyIcon size={16} />}
+            </span>
+            {t('contact.copyNumberAction')}
+          </Button>
+          {copied ? (
+            <span role="status" className="mds-visually-hidden">{t('contact.copiedSr')}</span>
+          ) : null}
+        </div>
+      ) : null}
       {market ? <span className="mds-contact-bar-note mds-type-caption">{t('contact.marketNote')}</span> : null}
       {sheetOpen ? (
         /* 2.3.1 ق4: a real Sheet (the house pattern — Escape and the

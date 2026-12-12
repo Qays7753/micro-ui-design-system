@@ -35,6 +35,22 @@ export interface OrderRowStatus {
     /** The neutral tone's icon (3.7 — status-scheduled). */
     readonly icon?: ReactNode;
 }
+/** `more`†: the «⋯» IconButton's own payload (the app's options sheet). */
+export interface OrderRowMoreAction {
+    /** «خيارات أخرى» — the app's words for the accessible name. */
+    readonly label: string;
+    /** Opens the app's options sheet (S-01). */
+    readonly onPress: () => void;
+}
+/** `extraStatus`†: the second badge beside the first (2.1.9). */
+export interface OrderRowExtraStatus {
+    /** The badge's word («يُخفى عند اكتمله»…). */
+    readonly label: string;
+    /** The StatusBadge tone pair (C6). */
+    readonly tone: 'neutral' | 'waiting' | 'done' | 'problem' | 'info';
+    /** The tone's own icon (16). */
+    readonly icon?: ReactNode;
+}
 /** DELIVERY 3.1 §2.3.6: the route second line — { from, to } strings,
  *  rendered between the name line and the caption with 4 gaps (2.2.12
  *  item 2: a RouteLine compact — «ماركا ← الرصيفة» label line). */
@@ -59,6 +75,20 @@ export interface OrderRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'lab
     attention?: boolean;
     /** The order's status badge beside the name. */
     status?: OrderRowStatus;
+    /** MARKET 2.1.9 (B3): the EntityMark at the row's START — `lg` (64)
+     *  with the listing's cover photo in `src` and radius.entity-64 (the
+     *  cover leads the row; ق2's «no EntityMark» applies only when this
+     *  is not passed). No default — the manage look stays free-text. */
+    leading?: ReactNode;
+    /** MARKET 2.1.9: extra caption lines AFTER the badge line — each
+     *  `caption` text-secondary; the reason line (سطر السبب) carries no
+     *  line clamp. No default — no lines. */
+    meta?: ReadonlyArray<string>;
+    /** MARKET 2.1.9: the «⋯» IconButton at the action line's END
+     *  (S-01's «خيارات أخرى»). No default — no button. */
+    more?: OrderRowMoreAction;
+    /** MARKET 2.1.9: a SECOND badge beside the first, chip-gap apart. */
+    extraStatus?: OrderRowExtraStatus;
     /** The trailing action (2.6 item 3) — omitted in cancelled orders. */
     action?: OrderRowAction;
     /** The tracker-only swipe action (ح38) — the app enables it there. */

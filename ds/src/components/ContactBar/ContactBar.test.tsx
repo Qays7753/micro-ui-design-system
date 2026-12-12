@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { ContactBar, toInternational } from './ContactBar';
 
@@ -85,5 +85,106 @@ describe('ContactBar — DELIVERY 3.1 §2.3.1 options (أ5)', () => {
     render(<ContactBar value="0791234567" label="أ" showNumber />);
     fireEvent(screen.getByRole('button', { name: /انسخ رقم/ }), new MouseEvent('click', { bubbles: true }));
     expect(screen.getByText(ar['contact.copied'].text)).not.toBeNull();
+  });
+});
+
+describe('ContactBar — MARKET 2.1.7 options (B3, M-09)', () => {
+  it('placement="sticky": the ActionBar shell class rides the root (القرار 29)', () => {
+    const { container } = render(<ContactBar value="0791234567" label="أ" placement="sticky" />);
+    expect(container.querySelector('.mds-contact-bar--sticky')).not.toBeNull();
+    // the inline default carries no sticky class
+    const plain = render(<ContactBar value="0791234567" label="أ" />);
+    expect(plain.container.querySelector('.mds-contact-bar--sticky')).toBeNull();
+  });
+
+  it('primaryChannel="whatsapp": that button is primary and FIRST in the row (ق2)', () => {
+    const { container } = render(
+      <ContactBar value="0791234567" label="أ" primaryChannel="whatsapp" />,
+    );
+    const row = container.querySelector('.mds-contact-bar-row') as HTMLElement;
+    const first = row.firstElementChild as HTMLElement;
+    expect(first.textContent).toBe(ar['contact.whatsapp'].text);
+    expect(first.className).toContain('mds-button--primary');
+    const second = first.nextElementSibling as HTMLElement;
+    expect(second.textContent).toBe(ar['contact.call'].text);
+    expect(second.className).toContain('mds-button--secondary');
+  });
+
+  it('primaryChannel="call": call is primary and first', () => {
+    const { container } = render(
+      <ContactBar value="0791234567" label="أ" primaryChannel="call" />,
+    );
+    const row = container.querySelector('.mds-contact-bar-row') as HTMLElement;
+    const first = row.firstElementChild as HTMLElement;
+    expect(first.textContent).toBe(ar['contact.call'].text);
+    expect(first.className).toContain('mds-button--primary');
+  });
+
+  it('status: the line rides above the buttons with its icon and caption text', () => {
+    const { container } = render(
+      <ContactBar value="0791234567" label="أ" status={{ text: 'خارج ساعات التواصل (9ص–6م)، قد يتأخر الرد.' }} />,
+    );
+    const statusLine = container.querySelector('.mds-contact-bar-status') as HTMLElement;
+    expect(statusLine).not.toBeNull();
+    expect(statusLine.textContent).toContain('خارج ساعات التواصل');
+    // above the buttons: the status precedes the row in the DOM
+    const row = container.querySelector('.mds-contact-bar-row') as HTMLElement;
+    expect(row.compareDocumentPosition(statusLine) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+  });
+
+  it('disabled: both buttons carry aria-disabled (ق3 — dead presses)', () => {
+    const { container } = render(
+      <ContactBar value="0791234567" label="أ" disabled />,
+    );
+    for (const link of container.querySelectorAll('.mds-contact-bar-link')) {
+      expect(link.getAttribute('aria-disabled')).toBe('true');
+    }
+  });
+
+  it('numberLine="bottom": the compact line UNDER the pair, caption-strong number + copy sm', () => {
+    const { container } = render(
+      <ContactBar value="079 123 4567" label="أ" showNumber numberLine="bottom" />,
+    );
+    const bottom = container.querySelector('.mds-contact-bar-number--bottom') as HTMLElement;
+    expect(bottom).not.toBeNull();
+    // the number rides caption-strong inside the dir="ltr" span
+    const number = bottom.querySelector('.mds-contact-bar-number-text') as HTMLElement;
+    expect(number.textContent).toBe('079 123 4567');
+    expect(number.className).toContain('mds-type-caption-strong');
+    expect(number.getAttribute('dir')).toBe('ltr');
+    // the copy action rides the line (the text-sm button with copy 16)
+    expect(bottom.textContent).toContain(ar['contact.copyNumberAction'].text);
+    // the pair stays ABOVE the bottom line: the row precedes it in the DOM
+    const row = container.querySelector('.mds-contact-bar-row') as HTMLElement;
+    expect(row.compareDocumentPosition(bottom) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('onBeforeOpen (ق1): the first press calls it, awaits the number, opens with it; busy state rides', async () => {
+    let resolveFetch: (v: string) => void = () => {};
+    const onBeforeOpen = vi.fn(() => new Promise<string>((res) => { resolveFetch = res; }));
+    render(<ContactBar value="0791234567" label="أ" onBeforeOpen={onBeforeOpen} />);
+    const call = screen.getByLabelText(/اتصل بـ/);
+    fireEvent(call, new MouseEvent('click', { bubbles: true, cancelable: true }));
+    expect(onBeforeOpen).toHaveBeenCalledTimes(1);
+    // while fetching: aria-busy on the pressed channel
+    expect(call.getAttribute('aria-busy')).toBe('true');
+    resolveFetch('079 555 0000');
+    await vi.waitFor(() => {
+      expect(screen.getByLabelText(/اتصل بـ/).getAttribute('aria-busy')).toBeNull();
+    });
+    expect(onBeforeOpen).toHaveBeenCalledTimes(1);
+  });
+
+  it('onBeforeOpen failure (ق1): the error sentence replaces the status line; the buttons return', async () => {
+    const onBeforeOpen = vi.fn(() => Promise.reject(new Error('offline')));
+    const { container } = render(
+      <ContactBar value="0791234567" label="أ" onBeforeOpen={onBeforeOpen} />,
+    );
+    fireEvent(screen.getByLabelText(/واتساب/), new MouseEvent('click', { bubbles: true, cancelable: true }));
+    await vi.waitFor(() => {
+      expect(container.querySelector('.mds-contact-bar-status')?.textContent)
+        .toBe(ar['contact.numberError'].text);
+    });
+    expect(screen.getByLabelText(/واتساب/).getAttribute('aria-busy')).toBeNull();
   });
 });
