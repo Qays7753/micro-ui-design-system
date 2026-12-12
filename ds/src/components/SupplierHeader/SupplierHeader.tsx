@@ -9,7 +9,9 @@
  */
 import { t } from '../../i18n/ar';
 import { EntityMark } from '../EntityMark/index';
+import { ForwardIcon } from '../../icons';
 import { Skeleton } from '../Skeleton/index';
+import { Button } from '../Button/index';
 import type { SupplierHeaderProps } from './SupplierHeader.types';
 import './SupplierHeader.css';
 
@@ -26,6 +28,9 @@ export function SupplierHeader({
   caption,
   items,
   approved = false,
+  src,
+  size = 'md',
+  link,
   state = 'idle',
   className,
   id,
@@ -47,7 +52,12 @@ export function SupplierHeader({
       id={id}
       style={style}
       aria-label={ariaLabel}
-      className={['mds-supplier-header', loading ? 'mds-supplier-header--loading' : '', className]
+      className={[
+        'mds-supplier-header',
+        size === 'sm' ? 'mds-supplier-header--sm' : '',
+        loading ? 'mds-supplier-header--loading' : '',
+        className,
+      ]
         .filter(Boolean)
         .join(' ')}
       data-ds-check="supplier-header"
@@ -63,17 +73,55 @@ export function SupplierHeader({
         </>
       ) : (
         <>
-          <EntityMark value={label} size="lg" tone={approved ? 'done' : undefined} />
-          <span className="mds-supplier-header-id">
-            <h1 className="mds-supplier-header-name">{label}</h1>
-            {caption || items !== undefined ? (
-              <span className="mds-supplier-header-caption mds-type-caption">
-                {[caption, items !== undefined ? offersCountWord(items) : '']
-                  .filter(Boolean)
-                  .join(` ${t('sr.listSeparator')} `)}
+          {size === 'sm' ? (
+            /* §2.1.6: سطر المورد داخل التفاصيل — علامة 44 بصورة أو حرف،
+             * والاسم body-strong بسطرين، والشارة بجانبه، والرابط وحده
+             * يُضغط (يفتح M-04 لا صفحة متجر). */
+            <>
+              <EntityMark value={label} src={src} size="md" tone={approved ? 'done' : undefined} />
+              <span className="mds-supplier-header-id">
+                <span className="mds-supplier-header-name mds-type-body-strong">
+                  {label}
+                  {approved ? (
+                    <span className="mds-supplier-header-verified">{t('supplier.verified')}</span>
+                  ) : null}
+                </span>
+                {caption || items !== undefined ? (
+                  <span className="mds-supplier-header-caption mds-type-caption">
+                    {[caption, items !== undefined ? offersCountWord(items) : '']
+                      .filter(Boolean)
+                      .join(` ${t('sr.listSeparator')} `)}
+                  </span>
+                ) : null}
+                {link ? (
+                  <a className="mds-supplier-header-link" href={link.href}>
+                    {link.label}
+                    <ForwardIcon size={16} />
+                  </a>
+                ) : null}
               </span>
-            ) : null}
-          </span>
+            </>
+          ) : (
+            <>
+              <EntityMark value={label} src={src} size="lg" tone={approved ? 'done' : undefined} />
+              <span className="mds-supplier-header-id">
+                <h1 className="mds-supplier-header-name">{label}</h1>
+                {caption || items !== undefined ? (
+                  <span className="mds-supplier-header-caption mds-type-caption">
+                    {[caption, items !== undefined ? offersCountWord(items) : '']
+                      .filter(Boolean)
+                      .join(` ${t('sr.listSeparator')} `)}
+                  </span>
+                ) : null}
+                {link ? (
+                  <a className="mds-supplier-header-link" href={link.href}>
+                    {link.label}
+                    <ForwardIcon size={16} />
+                  </a>
+                ) : null}
+              </span>
+            </>
+          )}
         </>
       )}
     </div>

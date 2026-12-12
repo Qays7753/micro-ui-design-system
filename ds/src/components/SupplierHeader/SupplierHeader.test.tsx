@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { ar } from '../../i18n/ar';
 import { offersCountWord, SupplierHeader } from './SupplierHeader';
 
 describe('SupplierHeader (BATCH2-SPECS §5.4)', () => {
@@ -26,5 +27,37 @@ describe('SupplierHeader (BATCH2-SPECS §5.4)', () => {
     const { container } = render(<SupplierHeader label="مخبز" state="loading" />);
     expect(container.querySelector('h1')).toBeNull();
     expect(container.querySelector('.mds-skeleton')).not.toBeNull();
+  });
+});
+
+
+describe('SupplierHeader market options (A9 — السوق 2.1.6)', () => {
+  it('size="sm": سطر المورد — الاسم body-strong والرابط وحده يُضغط', () => {
+    const { container } = render(
+      <SupplierHeader
+        size="sm"
+        label="مخبز الأصيل للجملة"
+        caption="جملة · عضو منذ 03/2024"
+        items={12}
+        approved
+        link={{ label: 'إعلانات أخرى من مخبز الأصيل للجملة (12)', href: '#m04' }}
+      />,
+    );
+    expect(container.querySelector('.mds-supplier-header--sm')).toBeTruthy();
+    expect(container.querySelector('.mds-supplier-header-name')?.className).toContain('mds-type-body-strong');
+    expect(container.querySelector('.mds-supplier-header-verified')?.textContent).toBe(ar['supplier.verified'].text);
+    const link = container.querySelector('.mds-supplier-header-link');
+    expect(link?.getAttribute('href')).toBe('#m04');
+    expect(link?.querySelector('svg')).toBeTruthy();
+  });
+
+  it('الافتراضي md كما كان: العنوان h1 ولا شارة موثّق ولا سطر رابط', () => {
+    const { container } = render(
+      <SupplierHeader label="مخبز الأصيل للجملة" caption="إربد" items={12} approved />,
+    );
+    expect(container.querySelector('.mds-supplier-header--sm')).toBeNull();
+    expect(container.querySelector('h1')).toBeTruthy();
+    expect(container.querySelector('.mds-supplier-header-verified')).toBeNull();
+    expect(container.querySelector('.mds-supplier-header-link')).toBeNull();
   });
 });

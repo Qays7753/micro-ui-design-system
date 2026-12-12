@@ -313,6 +313,8 @@ export const arDomains = {
   'supplier.twoOffers': { kind: 'badge', text: 'عرضان' },
   'supplier.offers': { kind: 'badge', text: '{n} عروض' },
   'supplier.offersMany': { kind: 'badge', text: '{n} عرضاً' },
+  // A9 (السوق 2.1.6): سطر المورد داخل التفاصيل
+  'supplier.verified': { kind: 'badge', text: 'موثّق' },
   'gallery.imageOf': { kind: 'screen-reader', text: 'صورة {current} من {total}' },
   'gallery.prev': { kind: 'screen-reader', text: 'السابق' },
   'gallery.next': { kind: 'screen-reader', text: 'التالي' },
