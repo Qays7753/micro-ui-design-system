@@ -84,3 +84,38 @@ describe('KeyValueList (BATCH2-SPECS §1.15)', () => {
     expect(container.querySelector('.mds-well dl')).not.toBeNull();
   });
 });
+
+describe('KeyValueList market variant (A9 — السوق 2.1.5)', () => {
+  it('variant="icon": الأيقونة مكان المفتاح المرئي والمفتاح كلمة القارئ', () => {
+    const { container } = render(
+      <KeyValueList
+        variant="icon"
+        items={[{ label: 'الموقع', value: 'خلدا، عمان', icon: <span className="i" /> }]}
+      />,
+    );
+    expect(container.querySelector('.mds-key-value--icon')).toBeTruthy();
+    const term = container.querySelector('dt');
+    expect(term?.className).toContain('mds-visually-hidden');
+    expect(term?.textContent).toBe('الموقع');
+    const icon = container.querySelector('.mds-key-value-icon');
+    expect(icon?.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('items[].trailing: شارة بعد القيمة تنكسر سطراً عند الضيق', () => {
+    const { container } = render(
+      <KeyValueList
+        items={[{ label: 'الدفع', value: 'نقداً', trailing: <span className="badge" /> }]}
+      />,
+    );
+    expect(container.querySelector('.mds-key-value-trailing .badge')).toBeTruthy();
+  });
+
+  it('الافتراضي كما كان بلا أيقونة ولا variant', () => {
+    const { container } = render(
+      <KeyValueList items={[{ label: 'الهاتف', value: '079' }]} />,
+    );
+    expect(container.querySelector('.mds-key-value--icon')).toBeNull();
+    expect(container.querySelector('.mds-key-value-icon')).toBeNull();
+    expect(container.querySelector('dt')?.textContent).toBe('الهاتف');
+  });
+});

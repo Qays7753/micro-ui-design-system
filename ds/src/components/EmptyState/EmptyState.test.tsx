@@ -23,10 +23,12 @@ describe('EmptyState (BRIEF 23.7 + 1.7 ت9)', () => {
   it('r-lg symmetric surface with content aligned from the START (ت9, out of the 23.1(4) centering list)', () => {
     const css = readFileSync(join(__dirname, 'EmptyState.css'), 'utf8');
     expect(css).toContain('border-radius: var(--mds-radius-lg)');
-    expect(css).toContain('align-items: flex-start');
+    const rootBlock = css.slice(css.indexOf('.mds-empty-state {'), css.indexOf('.mds-empty-state-mark'));
+    expect(rootBlock).toContain('align-items: flex-start');
+    expect(rootBlock).toContain('gap: var(--mds-layout-empty-state-gap)');
     expect(css).toContain('text-align: start');
-    expect(css).not.toContain('align-items: center');
     expect(css).not.toContain('text-align: center');
+    /* توسيط الأيقونة داخل دائرة العلامة نفسها (K6) ليس توسيط المحتوى */
   });
 
   it('the ONE sentence rides text-primary (ت9: it is the content, not a caption)', () => {
@@ -34,9 +36,9 @@ describe('EmptyState (BRIEF 23.7 + 1.7 ت9)', () => {
     expect(css).toContain('color: var(--mds-color-text-primary)');
   });
 
-  it('content ≤ 280 (layout.empty-state-content-max)', () => {
+  it('content ≤ 280 (size.empty-state-content-max — ش7: انتقل الاسم إلى size)', () => {
     const css = readFileSync(join(__dirname, 'EmptyState.css'), 'utf8');
-    expect(css).toContain('var(--mds-layout-empty-state-content-max)');
+    expect(css).toContain('var(--mds-size-empty-state-content-max)');
   });
 
   it('ONE sentence + ONE optional secondary action', () => {
@@ -51,8 +53,28 @@ describe('EmptyState (BRIEF 23.7 + 1.7 ت9)', () => {
     expect(EmptyStateStates).toContain('withAction');
   });
 
-  it('no big icon in a circle (23.7 ban stays)', () => {
+  it('K6 (Decision 48/ت6): the mark — size.empty-mark circle in brand-signal-tint, first element, aria-hidden, icon enforced 24', () => {
+    // القرار 48 يحل محل منع «أيقونة في دائرة» (ت9) — العلامة الآن واجبة
     const css = readFileSync(join(__dirname, 'EmptyState.css'), 'utf8');
-    expect(css).not.toContain('border-radius: var(--mds-radius-full)');
+    expect(css).toContain('border-radius: var(--mds-radius-full)');
+    expect(css).toContain('background-color: var(--mds-color-brand-signal-tint)');
+    expect(css).toContain('width: var(--mds-size-empty-mark)');
+    expect(css).toContain('height: var(--mds-size-empty-mark)');
+    expect(css).toContain('color: var(--mds-color-brand-signal-text)');
+    const { container } = render(
+      <EmptyState label={ar['empty.movements'].text} icon={<span className="fake-icon" />} />,
+    );
+    const mark = container.querySelector('.mds-empty-state-mark');
+    expect(mark).not.toBeNull();
+    expect(mark?.getAttribute('aria-hidden')).toBe('true');
+    const first = container.querySelector('.mds-empty-state > *');
+    expect(first).toBe(mark);
+    expect(container.querySelector('.mds-empty-state-sentence')).toBeTruthy();
+    expect(EmptyStateStates).toContain('withIcon');
+  });
+
+  it('K6: بلا icon لا علامة (السطر داخل قسم فيه غيره — W5)', () => {
+    const { container } = render(<EmptyState label={ar['empty.movements'].text} />);
+    expect(container.querySelector('.mds-empty-state-mark')).toBeNull();
   });
 });

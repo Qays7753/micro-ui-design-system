@@ -166,7 +166,12 @@ export function HistoryBridge() {
     window.history.back();
   }, [state.ui.openListing]);
 
-  // الشاشات الفرعية: دخول forward يدفع، خروج (ui/back) يعود.
+  // الشاشات الفرعية: دخول forward يدفع، خروج (ui/back) يعود — وبعد #56
+  // السلسلة متعددة المستويات، فانتقال prevScreen قيمة→قيمة صار يحدث في
+  // الاتجاهين: forward (تعمّق: من 'delivery' إلى 'driverFile' عند دخول
+  // النموذج من ملف السائق) فيدفع مدخلًا جديدًا لكل مستوى، وback (خروج
+  // خطوة: من 'driverFile' إلى 'delivery') فيعود خطوة واحدة — navKind هو
+  // الفيصل، فزر الرجوع ورجوع المتصفح يعيدان الشاشة نفسها واحدًا لواحد.
   // useLayoutEffect: يسبق أثر إغلاق اللوحة السلبي في الالتزام نفسه، فيرى
   // prevPanelRef صحيحًا ويستبدل مدخل اللوحة بمدخل الشاشة قبل أي رجوع.
   useLayoutEffect(() => {
@@ -174,7 +179,7 @@ export function HistoryBridge() {
     const prev = prevFwdRef.current;
     prevFwdRef.current = fwd;
     if (prev === fwd) return;
-    if (fwd !== null) {
+    if (fwd !== null && state.ui.navKind === 'forward') {
       if (prevPanelRef.current) {
         // اللوحة تُغلق بهذه اللحظة (ح06): مدخلها يصير مدخل الشاشة، فلا
         // دفعة فوقه ولا رجوعًا يبقى معلقًا في التاريخ.
@@ -185,13 +190,17 @@ export function HistoryBridge() {
       }
       return;
     }
+    // كل ما عداه رجوع خطوة واحدة: back متعدد المستويات (قيمة→قيمة)،
+    // أو آخر مستوى (قيمة→null)، أو مغادرة سلسلة إلى تبويب (مثال:
+    // الإرسال يفتح O-10 من التبويب). الرجوع جاء من popstate نفسه (صمت
+    // علم closedByPop) أو من زر الواجهة فيعاد بالتاريخ واحدًا لواحد.
     if (closedByPopRef.current) {
       closedByPopRef.current = false;
       return;
     }
     ignorePopRef.current += 1;
     window.history.back();
-  }, [state.ui.prevScreen]);
+  }, [state.ui.prevScreen, state.ui.navKind]);
 
   // بند 1 — طريقة عرض الطلبات: التقويم يدفع، والقائمة تعود (نفس التوازن —
   // إلا التقويم الأول الذي لم يُدفع له مدخل: لا رجعة فوق مكانه).

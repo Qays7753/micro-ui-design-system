@@ -9,9 +9,30 @@
  */
 import type { HTMLAttributes, Ref } from 'react';
 
+export interface SupplierHeaderLink {
+  /** The link's own words («إعلانات أخرى من مخبز الأصيل للجملة (12)») —
+   *  the app composes them; the market renders a Button text sm with the
+   *  forward icon at the end. */
+  label: string;
+  /** The destination. */
+  href: string;
+}
+
 export interface SupplierHeaderProps extends HTMLAttributes<HTMLDivElement> {
   /** The supplier's name. */
   label: string;
+  /** Market §2.1.6 (A9): `sm` — the supplier line INSIDE the listing
+   *  detail: EntityMark md (44) with the approved badge, the name
+   *  body-strong (2 lines) with the «موثّق» badge beside it, the caption
+   *  «{النوع} · عضو منذ {MM/YYYY}», and the `link` under it. The ROW is
+   *  never pressable — the link alone is (it opens M-04, never a store
+   *  page). Default `md` keeps the page/sheet header exactly as it was. */
+  size?: 'md' | 'sm';
+  /** Market §2.1.6 (A9): a link UNDER the caption — the app's label and
+   *  destination («إعلانات أخرى من {الاسم} ({N})»). */
+  link?: SupplierHeaderLink;
+  /** The supplier's photo URL — the mark becomes the photo (src). */
+  src?: string;
   /** «إربد · شارع الجامعة» — the app composes the area line. */
   caption?: string;
   /** The listing count (24.1(8) wording: «عرض واحد/عرضان/3 عروض/11 عرضاً»). */

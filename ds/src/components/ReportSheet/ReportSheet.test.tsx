@@ -45,3 +45,34 @@ describe('ReportSheet (BATCH2-SPECS §5.5)', () => {
     expect(onChange).toHaveBeenCalledWith(2, '');
   });
 });
+
+describe('ReportSheet market options (A9 — السوق 2.1.8)', () => {
+  it('detailsRequiredFor: التفاصيل إلزامية لسبب واحد وحده («سبب آخر»)', () => {
+    render(
+      <ReportSheet
+        items={['محتوى مضلل', 'سبب آخر']}
+        detailsRequiredFor="سبب آخر"
+        onDismiss={() => {}}
+      />,
+    );
+    // اختر «سبب آخر» (الضغطة الحقيقية بمساعدة الملف: pointerdown+up+click)
+    press(screen.getByText('سبب آخر'));
+    press(screen.getByText(ar['report.send'].text));
+    expect(screen.getByText(ar['report.detailsRequired'].text)).toBeTruthy();
+  });
+
+  it('بلا سبب: الخطأ القائم «اختر سبب البلاغ» كما كان (والتفاصيل الإلزامية لا تعطله)', () => {
+    render(
+      <ReportSheet items={['سبب']} detailsRequiredFor="سبب" onDismiss={() => {}} />,
+    );
+    press(screen.getByText(ar['report.send'].text));
+    expect(screen.getByText(ar['report.chooseReason'].text)).toBeTruthy();
+  });
+
+  it('successMode="button" يمرَّر ولا يغيّر شكل الإرسال الافتراضي', () => {
+    const { container } = render(
+      <ReportSheet items={['سبب']} successMode="button" onDismiss={() => {}} />,
+    );
+    expect(container.querySelector('.mds-action-bar')).toBeTruthy();
+  });
+});

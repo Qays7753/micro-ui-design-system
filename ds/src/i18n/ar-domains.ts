@@ -303,10 +303,18 @@ export const arDomains = {
   'tier.pricePerUnit': { kind: 'badge', text: 'السعر للعبوة' },
   'tier.andAbove': { kind: 'badge', text: 'فما فوق' },
   'tier.tableName': { kind: 'title', text: 'شرائح السعر' },
+  // A9 (السوق 2.1.4): عمودا from والصف المبرز (ت10 — القرار 23)
+  'tier.quantity': { kind: 'badge', text: 'الكمية' },
+  'tier.unitPrice': { kind: 'badge', text: 'سعر الوحدة' },
+  'tier.fromQty': { kind: 'badge', text: 'من {n} {unit}' },
+  'tier.yours': { kind: 'badge', text: 'كميتك' },
+  'tier.highlightSr': { kind: 'screen-reader', text: 'الشريحة المطابقة لكميتك' },
   'supplier.oneOffer': { kind: 'badge', text: 'عرض واحد' },
   'supplier.twoOffers': { kind: 'badge', text: 'عرضان' },
   'supplier.offers': { kind: 'badge', text: '{n} عروض' },
   'supplier.offersMany': { kind: 'badge', text: '{n} عرضاً' },
+  // A9 (السوق 2.1.6): سطر المورد داخل التفاصيل
+  'supplier.verified': { kind: 'badge', text: 'موثّق' },
   'gallery.imageOf': { kind: 'screen-reader', text: 'صورة {current} من {total}' },
   'gallery.prev': { kind: 'screen-reader', text: 'السابق' },
   'gallery.next': { kind: 'screen-reader', text: 'التالي' },
@@ -317,6 +325,8 @@ export const arDomains = {
   'report.title': { kind: 'title', text: 'أبلغ عن العرض' },
   'report.details': { kind: 'badge', text: 'تفاصيل' },
   'report.detailsOptional': { kind: 'help', text: 'اختياري' },
+  // A9 (السوق 2.1.8): التفاصيل الإلزامية لسبب واحد («سبب آخر»)
+  'report.detailsRequired': { kind: 'error', text: 'اكتب تفاصيل السبب.' },
   'report.send': { kind: 'button', text: 'أرسل البلاغ' },
   'report.chooseReason': { kind: 'error', text: 'اختر سبب البلاغ' },
   'report.sent': { kind: 'success', text: 'أُرسل البلاغ' },

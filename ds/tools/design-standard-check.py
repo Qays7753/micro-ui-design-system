@@ -146,15 +146,19 @@ SIM_SCREENS = [
     "deliveryAdmin", "market", "myListings", "review", "reports", "drivers",
 ]
 
-# شاشات التبويب لكل دور (خارجها: فرعية/عمق — الفحص 40: بلا TabBar).
-# مأخوذة من SimTabBar.tsx (OWNER_TABS/DRIVER_TABS/REVIEWER_TABS) والمورد
-# بلا تبويبات اليوم (يُحدَّث في S-سوق).
+# شاشات التبويب لكل دور (خارجها: فرعية/عمق — الفحص 40: بلا TabBar) مع
+# تسمية كل تبويب (خريطة قاموسية لا قائمة موضعية)، مأخوذة من SimTabBar.tsx
+# وparts.tsx (الترتيب الافتراضي tabOrder='b': المالية، الطلبات، مشروعي
+# الآن، التوصيل، السوق). المورد بلا تبويبات اليوم (تُبنى في S-سوق — قرار 50).
 ROLE_TAB_SCREENS = {
-    "owner": ["today", "finance", "orders", "delivery", "market"],
-    "driver": ["driverOrders", "myJobs", "driverLog", "driverMine"],
-    "supplier": [],          # تبويبات المورد تُبنى في S-سوق (قرار 50)
-    "reviewer": ["review", "reports", "drivers", "deliveryAdmin"],
-    "guest": [],
+    "owner": {"today": "مشروعي الآن", "finance": "المالية", "orders": "الطلبات",
+              "delivery": "التوصيل", "market": "السوق"},
+    "driver": {"driverOrders": "الطلبات", "myJobs": "عملي",
+               "driverLog": "سجلّي", "driverMine": "ملفي"},
+    "supplier": {},
+    "reviewer": {"review": "المراجعة", "reports": "البلاغات",
+                 "drivers": "السائقون", "deliveryAdmin": "التوصيل"},
+    "guest": {},
 }
 
 # رحلات الوصول إلى الشاشات غير التبويبية بلمسات نصية (محددات Playwright).
@@ -162,13 +166,30 @@ ROLE_TAB_SCREENS = {
 # بالضغط على نص التبويب في TabBar مباشرة (اكتشاف تلقائي).
 SIM_JOURNEYS = {
     "owner": {
-        "movements": ['[data-sim-screen] button:has-text("الحركات")'],
-        "balances": ['[data-sim-screen] button:has-text("مبالغ لدى السائقين")'],
-        "driverFile": ['.mds-context-bar button:has-text("رجوع")',
-                       '[data-sim-screen] .mds-object-row:has-text("أحمد")'],
+        # «الحركات»: زر «الكل» في قسمها (data-section-kind=history في المالية)
+        "movements": ('.mds-tab-bar button:has-text("المالية")',
+                      '[data-section-kind="history"] .mds-section-see-all'),
+        # «مبالغ لدى السائقين»: زر صف الأفعال في «التوصيل» (يظهر حين يوجد رصيد)
+        "balances": ('.mds-tab-bar button:has-text("التوصيل")',
+                     '[data-sim-screen] button:has-text("مبالغ لدى السائقين")'),
+        # ملف السائق: بطاقة سائق من «السائقون» في «التوصيل»
+        "driverFile": ('.mds-tab-bar button:has-text("التوصيل")',
+                       '[data-sim-screen] .mds-driver-card'),
+        # تفاصيل الحجز: مبدل «حجوزاتي» ثم أول صف حجز
+        "bookingDetail": ('.mds-tab-bar button:has-text("التوصيل")',
+                         '[data-sim-screen] button:has-text("حجوزاتي")',
+                         '[data-sim-screen] .mds-order-row'),
+        # نموذج الحجز: «السائقون» (قد بقيت «حجوزاتي» من رحلة سابقة) ثم
+        # بطاقة سائق ثم زر «احجز {الاسم}» في شريط فعله (SimActionBar على
+        # مستوى الهيكل لا داخل الشاشة)
+        "bookingForm": ('.mds-tab-bar button:has-text("التوصيل")',
+                        '[data-sim-screen] button:has-text("السائقون")',
+                        '[data-sim-screen] .mds-driver-card',
+                        '.sim-actionbar-host .mds-action-bar button'),
     },
     "driver": {
-        "driverBooking": ['[data-sim-screen] .mds-object-row, [data-sim-screen] button'],
+        "driverBooking": ('.mds-tab-bar button:has-text("عملي")',
+                          '[data-sim-screen] .mds-order-row'),
     },
     "supplier": {},
     "reviewer": {},
@@ -1135,9 +1156,18 @@ ROLE_ROWS = {
 
 
 def tap(page, selector, label):
+    """لمسة حقيقية؛ حين تتعطل عوائق التخطيط (توست/شريط ثابت فوق الهدف)
+    تسقط إلى لمسة الإحداثيات في مركز العنصر — نفس ما تفعله أدوات
+    المحاكاة القائمة (touch_audit)."""
     el = page.locator(selector).first
-    el.scroll_into_view_if_needed(timeout=4000)
-    el.tap(timeout=6000)
+    try:
+        el.scroll_into_view_if_needed(timeout=4000)
+        el.tap(timeout=3000)
+    except Exception:
+        box = el.bounding_box(timeout=4000)
+        if not box:
+            raise
+        page.touchscreen.tap(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
     page.wait_for_timeout(400)
 
 
@@ -1172,6 +1202,35 @@ def enter_role(page, role, font=100):
     page.wait_for_timeout(600)
     tap(page, f'[data-sim-role-screen] .mds-object-row:has-text("{ROLE_ROWS[role]}")', role)
     page.wait_for_selector("[data-sim-screen]", timeout=10000)
+    # شاشة البدء (ح34) تغطي الشاشة أول دخول: نقطة تُهدر عليها — ننتظرها،
+    # ثم توست المهام (3s) قد يفتح ورقته آلياً — ننتظره ونغلق ما فتح
+    import time as _time
+    t0 = _time.time()
+    while _time.time() - t0 < 12:
+        alive = page.evaluate(
+            "() => Boolean(document.querySelector('[data-sim-splash]'))")
+        if not alive:
+            break
+        page.wait_for_timeout(200)
+    page.wait_for_timeout(3500)
+    if page.evaluate("() => Boolean(document.querySelector('.mds-sheet'))"):
+        page.evaluate(
+            "() => { const s = document.querySelector('.mds-sheet');"
+            " const b = s && (s.querySelector('.mds-sheet-close button') || s.querySelector('button[aria-label]'));"
+            " if (b) b.click(); }")
+        page.wait_for_timeout(700)
+
+
+def hard_reset(page, role, font):
+    """إعادة ضبط كاملة: تنظيف تسجيلات service worker والكاش ثم تحميل
+    ودخول الدور من جديد — احتياط الجولة عند العلق في عمق لا يخرج منه
+    (كعيب المحاكاة الموثق DIAGNOSIS-PHONE #56: ثاني forward يصفّر
+    prevScreen فيعلق «اخرج» — يسجَّل معطوباً ولا يُخفى)."""
+    page.evaluate(
+        "async () => { try { const regs = await navigator.serviceWorker.getRegistrations();"
+        " for (const r of regs) await r.unregister();"
+        " const keys = await caches.keys(); for (const k of keys) await caches.delete(k); } catch {} }")
+    enter_role(page, role, font)
 
 
 def run_sim(gate, page, tokens, classes, args, engine):
@@ -1189,6 +1248,14 @@ def run_sim(gate, page, tokens, classes, args, engine):
         server = LocalServer(serve_root)
         base = server.start()
         url = base + "/micro-ui-design-system/"
+        # الانتقال أولاً: localStorage لا يُقرأ على about:blank، وتنظيف
+        # تسجيلات service worker القديمة (جولة 0.3.14 في touch_audit) قبل
+        # أول دخول للدور
+        page.goto(url, wait_until="load")
+        page.evaluate(
+            "async () => { try { const regs = await navigator.serviceWorker.getRegistrations();"
+            " for (const r of regs) await r.unregister();"
+            " const keys = await caches.keys(); for (const k of keys) await caches.delete(k); } catch {} }")
         try:
             for role in args.roles:
                 for font in (100, 200):
@@ -1199,16 +1266,27 @@ def run_sim(gate, page, tokens, classes, args, engine):
                     unreached = []
                     for screen in screens:
                         ok = _goto_screen(page, role, screen)
+                        import os as _os
+                        if _os.environ.get("DS_WALK_DEBUG"):
+                            print(f"  [walk] {screen}: ok={ok} now={current_screen(page)}", flush=True)
+                        if not ok:
+                            # إعادة ضبط كاملة ثم محاولة أخيرة: شاشة العمق التي
+                            # لا يخرج منها رجوعها (عيب المحاكاة #56) لا تعلّق
+                            # بقية الجولة — يسجَّل #56 معطوباً في مكانه
+                            hard_reset(page, role, font)
+                            ok = _goto_screen(page, role, screen)
+                            if _os.environ.get("DS_WALK_DEBUG"):
+                                print(f"  [walk] {screen} (retry): ok={ok} now={current_screen(page)}", flush=True)
                         if not ok:
                             unreached.append(screen)
                             continue
-                        tab_screens = ROLE_TAB_SCREENS.get(role, [])
+                        tab_keys = list(ROLE_TAB_SCREENS.get(role, {}).keys())
                         pargs = probe_args(
                             tokens, classes, sim=True,
                             guest=(role == "guest"),
                             no_invite=(role in ("driver", "reviewer", "supplier")),
-                            expected_tabs=ROLE_TABS.get(role),
-                            sub_screen=(screen not in tab_screens),
+                            expected_tabs=(ROLE_TABS.get(role) if screen in tab_keys else None),
+                            sub_screen=(screen not in tab_keys),
                             scope_selector=".sim-screen-layer:not(.sim-screen-layer--leaving) main, [data-sim-screen]",
                         )
                         data = page.evaluate(PROBE_JS, pargs)
@@ -1244,32 +1322,59 @@ def _role_has_screen(role, screen):
 
 
 def _goto_screen(page, role, screen):
-    tab_screens = ROLE_TAB_SCREENS.get(role, [])
-    if screen in tab_screens:
-        label = ROLE_TABS[role][tab_screens.index(screen)]
+    """الوصول إلى شاشة: تبويبها مباشرة، أو رحلتها خطوة خطوة (أول خطوة
+    غالباً تبويب البداية ثم لمس العنصر الذي يقود إليها)."""
+    tab_map = ROLE_TAB_SCREENS.get(role, {})
+    tab_keys = list(tab_map.keys())
+    # من شاشة فرعية: الرجوع أولاً بزر الرجوع (لا TabBar في الفرعية — قرار 30)
+    if tab_keys and current_screen(page) not in tab_keys:
+        for _ in range(5):
+            # ورقة «هل تريد الخروج؟» في النماذج العميقة: «اخرج/تجاهل» أولاً
+            if page.evaluate("() => Boolean(document.querySelector('.mds-sheet'))"):
+                page.evaluate(
+                    "() => { const b = [...document.querySelectorAll('.mds-sheet button')]"
+                    ".find((x) => /اخرج|تجاهل/.test(x.textContent)); if (b) b.click(); }")
+                page.wait_for_timeout(700)
+                if current_screen(page) in tab_keys:
+                    break
+                continue
+            try:
+                # تسمية الزر «رجوع إلى {الشاشة}» في المحاكاة (parts.tsx)
+                tap(page, '[aria-label^="رجوع"]', "رجوع")
+            except Exception:
+                break
+            if current_screen(page) in tab_keys:
+                break
+    if screen in tab_map:
+        label = tab_map[screen]
         if current_screen(page) != screen:
-            tap(page, f'.mds-tab-bar button:has-text("{label}")', label)
+            try:
+                tap(page, f'.mds-tab-bar button:has-text("{label}")', label)
+            except Exception:
+                return False
+        return wait_screen(page, screen)
+    if screen in ("settingsApp", "settingsAccount", "settingsProject"):
+        if tab_keys and current_screen(page) not in tab_keys:
+            if not _goto_screen(page, role, tab_keys[0]):
+                return False
+        tap(page, ".mds-project-switcher", "مربع الحساب")
+        page.wait_for_selector(".mds-side-panel, .mds-sheet", timeout=6000)
+        page.wait_for_timeout(600)
+        row = {"settingsApp": "إعدادات التطبيق",
+               "settingsAccount": "إعدادات الحساب",
+               "settingsProject": "إعدادات المشروع"}[screen]
+        tap(page, f'.mds-side-panel .mds-object-row:has-text("{row}"), '
+                  f'.mds-sheet .mds-object-row:has-text("{row}")', row)
         return wait_screen(page, screen)
     journey = SIM_JOURNEYS.get(role, {}).get(screen)
     if journey is None:
         return False
-    # العودة إلى أول الشاشة ثم الرحلة خطوة خطوة
-    first = tab_screens[0] if tab_screens else None
-    if first and current_screen(page) != first:
-        if not _goto_screen(page, role, first):
-            return False
-    if screen in ("settingsApp", "settingsAccount", "settingsProject"):
-        tap(page, ".mds-project-switcher", "مربع الحساب")
-        page.wait_for_selector(".mds-side-panel, .mds-sheet", timeout=6000)
-        row = {"settingsApp": "إعدادات التطبيق",
-               "settingsAccount": "إعدادات الحساب",
-               "settingsProject": "إعدادات المشروع"}[screen]
-        tap(page, f'.mds-side-panel .mds-object-row:has-text("{row}"), .mds-sheet .mds-object-row:has-text("{row}")', row)
-        return wait_screen(page, screen)
     for sel in journey:
-        if screen in ("movements", "balances"):
+        try:
             tap(page, sel, screen)
-            return wait_screen(page, screen)
+        except Exception:
+            return False          # خطوة بلا هدفها: الشاشة غير مغطاة بالجولة
+        page.wait_for_timeout(400)
     return wait_screen(page, screen)
 
 
@@ -1336,8 +1441,10 @@ def run(gate, target, args):
         for engine in args.engines:
             from common import browser_session
             with browser_session(engine) as session:
+                # الجولة باللمس الحقيقي كما في أدوات المحاكاة (touch_audit):
+                # hasTouch هو ما يفعّل tap() على المشغّل
                 page = session.page(viewport={"width": 360, "height": 780},
-                                    device_scale_factor=3)
+                                    device_scale_factor=3, has_touch=True, is_mobile=True)
                 run_sim(gate, page, tokens, classes, args, engine)
 
 

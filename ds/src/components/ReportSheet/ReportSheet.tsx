@@ -20,6 +20,8 @@ export function ReportSheet({
   items,
   value,
   caption,
+  successMode = 'toast',
+  detailsRequiredFor,
   onDismiss,
   onChange,
   save,
@@ -32,10 +34,26 @@ export function ReportSheet({
   const [chosen, setChosen] = useState(value ?? -1);
   const [details, setDetails] = useState(caption ?? '');
   const [error, setError] = useState(false);
+  const [detailsError, setDetailsError] = useState(false);
+  /* §2.1.8 successMode="button": the ✓ draws IN the send button (ح40
+   * through ActionBar's saveState) then the SHEET closes — no Toast
+   * after it (the market's Decision 12). */
+  const [saveState, setSaveState] = useState<'idle' | 'saved'>('idle');
+
+  const detailsRequired = detailsRequiredFor !== undefined && chosen >= 0 && items[chosen] === detailsRequiredFor;
 
   const send = () => {
     if (chosen < 0) {
       setError(true);
+      return;
+    }
+    if (detailsRequired && details.trim() === '') {
+      setDetailsError(true);
+      return;
+    }
+    if (successMode === 'button') {
+      onChange?.(chosen, details);
+      setSaveState('saved');
       return;
     }
     onChange?.(chosen, details);
@@ -83,14 +101,17 @@ export function ReportSheet({
         ) : null}
         <TextArea
           label={t('report.details')}
-          caption={t('report.detailsOptional')}
+          caption={detailsError ? t('report.detailsRequired') : (detailsRequired ? undefined : t('report.detailsOptional'))}
           value={details}
-          onChange={setDetails}
+          state={detailsError ? 'error' : undefined}
+          onChange={(v) => { setDetails(v); if (detailsError && v.trim() !== '') setDetailsError(false); }}
         />
         {save}
         <ActionBar
           label={t('report.send')}
           onPress={send}
+          saveState={saveState}
+          onSaveShown={successMode === 'button' ? onDismiss : undefined}
         />
       </div>
     </Sheet>

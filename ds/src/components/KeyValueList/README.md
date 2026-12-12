@@ -31,3 +31,20 @@ import { KeyValueList, Money, Well } from '@micro/ds';
   />
 </Well>
 ```
+
+## خيارات السوق (2.1.5 — A9)
+
+- **`variant="icon"`†:** الأيقونة (20، `text-secondary`، `aria-hidden`) مكان المفتاح **المرئي**، ثم `space-12` ثم القيمة `body` بلا حد للأسطر — والمفتاح نفسه يبقى كلمة قارئ الشاشة («الموقع: خلدا، عمان»).
+- **`items[].icon`†:** أيقونة السطر — مكوّن أيقونة من مجموعة المكتبة.
+- **`items[].trailing`†:** شارة `StatusBadge` بعد القيمة (`space-8` بينهما)، تنزل تحتها إن لم يتسع السطر.
+- بين الأسطر `space-12` بلا فواصل (كما كان).
+
+```tsx
+<KeyValueList
+  variant="icon"
+  items={[
+    { label: 'الموقع', value: 'خلدا، عمان', icon: <MapPinIcon size={20} /> },
+    { label: 'الدفع', value: 'نقداً', trailing: <StatusBadge tone="neutral">نقداً</StatusBadge> },
+  ]}
+/>
+```
