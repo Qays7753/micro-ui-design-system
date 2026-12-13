@@ -13,6 +13,15 @@
  */
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
 
+/** Market §2.1.12 (A9): one page of the sheet's inner navigation stack. */
+export interface SheetPage {
+  /** The page's own title — the header's title while it is current, and
+   *  the announced word when navigation lands on it. */
+  title: string;
+  /** The page's content. */
+  content: ReactNode;
+}
+
 export interface SheetProps extends HTMLAttributes<HTMLDivElement> {
   /** The sheet title (Rubik 22/30/600). For creation/edit sheets this is
    *  the OPENING BUTTON'S ACTION («سجّل حركة»), not a noun (1.7 ت7). */
@@ -63,8 +72,23 @@ export interface SheetProps extends HTMLAttributes<HTMLDivElement> {
    *  every default host keep the corner button. */
   hideClose?: boolean;
   /** The sheet body: surfaces, Metric, StatusTrack, LinkedObjects,
-   *  ActivityLog, and ONE ActionBar at the bottom (23.24 Sheet row). */
+   *  ActivityLog, and ONE ActionBar at the bottom (23.24 Sheet row).
+   *  When `pages` is passed, `children` is ignored (the pages are the
+   *  body's own stack). */
   children?: ReactNode;
+  /** Market §2.1.12 (A9): a navigation stack INSIDE the sheet itself
+   *  (the cities then the areas; the sections then their branches). The
+   *  header carries a back button from the second page on; the slide is
+   *  horizontal within the sheet's bounds (motion.duration.md in,
+   *  motion.exit.md back; reduced motion: fade); the sheet's HEIGHT
+   *  stays put between pages; and every close path (close button, drag,
+   *  scrim, Escape, the imperative close()) goes BACK a page first and
+   *  only closes from the first page. Fires `onPageChange` so the host
+   *  can wire its own system-back to the same order. */
+  pages?: readonly SheetPage[];
+  /** Market §2.1.12: the current page index changed (host wiring for
+   *  the system back: 0 means the next back CLOSES the sheet). */
+  onPageChange?: (index: number) => void;
   /** Fires when the sheet asks to close: scrim press, close button, drag
    *  past threshold, Escape, or the imperative `close()` on the ref.
    *  Mount the sheet to open it; unmount to close (23.18 has no `open`
@@ -95,5 +119,7 @@ export interface SheetProps extends HTMLAttributes<HTMLDivElement> {
 
 /** The sheet root node as the app receives it on the ref: a plain
  *  HTMLDivElement plus the imperative `close()` (starts the exit motion;
- *  onDismiss then onClosed fire as every close path). */
+ *  onDismiss then onClosed fire as every close path). With `pages` the
+ *  same close() goes BACK a page first and only closes from the first
+ *  page (§2.1.12) — the host wires its system back to it. */
 export type SheetHandle = HTMLDivElement & { close: () => void };

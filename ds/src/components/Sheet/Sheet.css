@@ -247,3 +247,45 @@
   inset-inline-end: calc(var(--mds-layout-sheet-padding) + var(--mds-size-touch-min) + var(--mds-space-4));
   z-index: 1;
 }
+
+/* A9 (market §2.1.12): the inner navigation stack — all pages ride one
+   grid cell (the sheet's HEIGHT stays put: the cell is the tallest page),
+   the current page sits flat, the others slide off by their offset.
+   The slide is horizontal within the sheet's bounds: motion.duration.md
+   in, motion.exit.md back; reduced motion: a fade instead. */
+.mds-sheet-pages {
+  display: grid;
+  overflow: hidden;
+}
+
+.mds-sheet-page {
+  grid-area: 1 / 1;
+  transform: translateX(calc(var(--ds-page-offset, 0) * 100% * var(--mds-page-dir, -1)));
+  transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro),
+    opacity var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
+  visibility: hidden;
+}
+
+.mds-sheet-page--current {
+  visibility: visible;
+}
+
+.mds-sheet-page--before {
+  visibility: visible;
+  transition-duration: var(--mds-motion-exit-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-sheet-page {
+    transform: none;
+    transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  }
+}
+
+/* §2.1.12: the page-back button rides the header's start corner (the
+   close keeps its own end corner). */
+.mds-sheet-page-back {
+  position: absolute;
+  inset-inline-start: var(--mds-space-8);
+  z-index: var(--mds-layer-content);
+}

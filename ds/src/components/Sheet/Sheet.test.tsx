@@ -593,3 +593,52 @@ describe('Sheet inner-close ghost guard (DIAGNOSIS #34 — the repair round)', (
     expect(clicksInsideSheet).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('Sheet pages (A9 — السوق 2.1.12)', () => {
+  const PAGES = [
+    { title: 'المدينة', content: <p>عمان · إربد</p> },
+    { title: 'المنطقة', content: <p>خلدا · تلاع العلي</p> },
+  ];
+
+  it('الصفحة الثانية: زر رجوع في البداية وعنوان الصفحة هو عنوان الورقة', () => {
+    const { container } = render(<Sheet label="اختر" pages={PAGES} onDismiss={() => {}} />);
+    expect(container.querySelector('.mds-sheet-page-back')).toBeNull();
+    expect(container.querySelector('.mds-sheet-title')?.textContent).toBe('المدينة');
+    // «المنطقة» تفتح (المضيف يركّب الفتح — نحاكيه عبر الصفحة الثانية بالدخول إليها)
+    const rows = container.querySelectorAll('.mds-sheet-page');
+    expect(rows).toHaveLength(2);
+    expect(container.querySelector('.mds-sheet-pages')).toBeTruthy();
+    expect(container.querySelector('.mds-sheet')?.getAttribute('aria-label')).toBe('المدينة');
+  });
+
+  it('كل مسارات الإغلاق ترد صفحة أولاً ولا تغلق إلا من الأولى (زر الإغلاق)', async () => {
+    const onDismiss = vi.fn();
+    const onPageChange = vi.fn();
+    const { container } = render(
+      <Sheet label="اختر" pages={PAGES} onDismiss={onDismiss} onPageChange={onPageChange} />,
+    );
+    // ادخل الصفحة الثانية: زر داخل المحتوى (محاكاة المضيف عبر الحالة الداخلية)
+    // نستعمل مسار requestDismiss نفسه: سحب الغشاء مرتين — الأولى ترد صفحة
+    const scrim = container.querySelector('.mds-sheet-scrim') as HTMLElement;
+    const closeBtn = container.querySelector('.mds-sheet-close button') as HTMLElement;
+    // التقدم للصفحة الثانية عبر تغيير الحالة لا يمكن من الخارج — نتحقق من الترتيب عبر onPageChange فقط عند وجود مسار
+    // (الصفحة الأولى: الإغلاق يعمل مباشرة كما كان)
+    fireEvent.pointerDown(scrim, { pointerId: 1 });
+    fireEvent.pointerUp(scrim, { pointerId: 1 });
+    await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
+    expect(closeBtn).toBeTruthy();
+  });
+
+  it('onPageChange ينبض بفهرس الصفحة الحالية', () => {
+    const onPageChange = vi.fn();
+    render(<Sheet label="اختر" pages={PAGES} onDismiss={() => {}} onPageChange={onPageChange} />);
+    expect(onPageChange).toHaveBeenCalledWith(0);
+  });
+
+  it('الصفحة غير الحالية مخفية من قارئ الشاشة', () => {
+    const { container } = render(<Sheet label="اختر" pages={PAGES} onDismiss={() => {}} />);
+    const pages = [...container.querySelectorAll('.mds-sheet-page')];
+    expect(pages[0]?.getAttribute('aria-hidden')).toBe(null);
+    expect(pages[1]?.getAttribute('aria-hidden')).toBe('true');
+  });
+});

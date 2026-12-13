@@ -157,6 +157,8 @@ export function Sheet({
   variant = 'detail',
   size = 'auto',
   children,
+  pages,
+  onPageChange,
   header,
   headerActions,
   hideClose = false,
@@ -258,12 +260,17 @@ export function Sheet({
     return el.getBoundingClientRect().height * 0.3;
   };
 
-  /** The dismiss entry point for every close path (و-2 item 30): start
-   *  the exit motion, then onDismiss — the app unmounts afterwards. A
-   *  second request while closing is a no-op; the grab-zone pointerdown
-   *  cancels instead (23.11 interruptible). The programmatic close()
-   *  rides the same path. */
-  const requestDismiss = useCallback(() => {
+  /* §2.1.12 (A9): the inner navigation stack — every close path goes
+   *  BACK a page first; only the first page closes. */
+  const [pageIndex, setPageIndex] = useState(0);
+  const pageIndexRef = useRef(0);
+  const pagesActive = pages !== undefined && pages.length > 0;
+  useEffect(() => {
+    pageIndexRef.current = pageIndex;
+    onPageChange?.(pageIndex);
+  }, [pageIndex, onPageChange]);
+  const requestDismissRaw = useCallback(() => {
+
     if (closing) return;
     if (!full) openerRef.current = (document.activeElement as HTMLElement | null) ?? null;
     setClosing(true);
@@ -315,6 +322,19 @@ export function Sheet({
       panel.addEventListener('transitionend', onEnd);
     });
   }, [closing, finishDismiss, full]);
+
+  /* §2.1.12 (A9): THE close entry — goes BACK a page first when the
+   * inner navigation stack is past its first page; only the first page
+   * closes. Every close path (button, drag, scrim, Escape, the
+   * imperative close()) rides this wrapper; it sits AFTER the raw
+   * dismissal so the closure holds the current-guarded binding. */
+  const requestDismiss = useCallback(() => {
+    if (pagesActive && pageIndexRef.current > 0) {
+      setPageIndex((i) => Math.max(0, i - 1));
+      return;
+    }
+    requestDismissRaw();
+  }, [pagesActive, requestDismissRaw]);
 
   // The always-current requestDismiss for the node-mounted close()
   // handle (defined AFTER requestDismiss itself — the ref write lives in
@@ -537,7 +557,7 @@ export function Sheet({
       data-ds-sheet-level={String(level)}
       role="dialog"
       aria-modal="true"
-      aria-label={label}
+      aria-label={pagesActive ? pages![pageIndex]!.title : label}
       data-ds-check="sheet"
       onPointerDownCapture={(e) => {
         // #34: a press that starts INSIDE this sheet's panel — the row
@@ -628,10 +648,25 @@ export function Sheet({
             >
               <span className="mds-sheet-handle" aria-hidden="true" />
               <header className="mds-sheet-header">
+                {pagesActive && pageIndex > 0 ? (
+                  /* §2.1.12: في الصفحة الثانية زر رجوع في البداية —
+                   * requestDismiss نفسه يرجع صفحة أولاً ولا يغلق إلا من
+                   * الأولى. */
+                  <Button
+                    variant="text"
+                    className="mds-sheet-page-back"
+                    onPress={requestDismiss}
+                  >
+                    <BackIcon />
+                    {t('a.back')}
+                  </Button>
+                ) : null}
                 {header !== undefined ? (
                   header
                 ) : (
-                  <h2 className="mds-sheet-title mds-type-title-section">{label}</h2>
+                  <h2 className="mds-sheet-title mds-type-title-section">
+                    {pagesActive ? pages![pageIndex]!.title : label}
+                  </h2>
                 )}
               </header>
             </div>
@@ -656,7 +691,34 @@ export function Sheet({
             ) : null}
           </>
         )}
-        <div className="mds-sheet-body">{children}</div>
+        <div className="mds-sheet-body">
+          {pagesActive ? (
+            <div
+              className="mds-sheet-pages"
+              data-ds-sheet-page={String(pageIndex)}
+            >
+              {pages!.map((page, i) => (
+                <section
+                  key={page.title}
+                  className={[
+                    'mds-sheet-page',
+                    i === pageIndex ? 'mds-sheet-page--current' : '',
+                    i < pageIndex ? 'mds-sheet-page--before' : '',
+                  ].filter(Boolean).join(' ')}
+                  style={{ '--ds-page-offset': String(i - pageIndex) } as React.CSSProperties}
+                  aria-label={page.title}
+                  aria-hidden={i === pageIndex ? undefined : true}
+                  tabIndex={-1}
+                  ref={i === 0 ? undefined : undefined}
+                >
+                  {page.content}
+                </section>
+              ))}
+            </div>
+          ) : (
+            children
+          )}
+        </div>
       </div>
     </div>
   );
