@@ -186,6 +186,7 @@
   --mds-type-tab-badge-weight: 600;
 
   /* Spacing scale (BRIEF 7) — the only allowed spacing values. */
+  --mds-space-2: 2px;
   --mds-space-4: 4px;
   --mds-space-8: 8px;
   --mds-space-12: 12px;

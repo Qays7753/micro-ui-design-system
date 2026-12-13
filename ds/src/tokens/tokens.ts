@@ -230,6 +230,7 @@ export const tokens = {
     }
   },
   "space": [
+    2,
     4,
     8,
     12,
