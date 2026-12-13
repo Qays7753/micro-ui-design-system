@@ -67,8 +67,8 @@ describe('GuestShell (BATCH2-SPECS §1.24)', () => {
 
   it('the bar anatomy: context-bar height, canvas, the hairline only while scrolled (23.16)', () => {
     const css = readFileSync(join(__dirname, 'GuestShell.css'), 'utf8');
-    expect(css).toContain('min-height: var(--mds-size-context-bar)');
-    expect(css).toContain('env(safe-area-inset-top)');
+    expect(css).toContain('min-height: calc(var(--mds-size-context-bar) + var(--mds-safe-top))');
+    expect(css).toContain('padding-block-start: var(--mds-safe-top);');
     expect(css).toContain('var(--mds-color-canvas)');
     expect(css).toContain('.mds-guest-bar--scrolled');
     // The hairline rides the SCROLLED modifier only.

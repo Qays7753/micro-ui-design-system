@@ -49,6 +49,7 @@ export function ObjectRow({
   caption,
   value,
   trailing,
+  selected = false,
   onPress,
   landed = false,
   disabled = false,
@@ -65,6 +66,7 @@ export function ObjectRow({
     isIconLead(leading) ? 'mds-object-row--icon' : '',
     isPressed ? 'mds-object-row--pressed' : '',
     landed ? 'mds-object-row--landed' : '',
+    selected ? 'mds-object-row--current' : '',
     disabled ? 'mds-object-row--disabled' : '',
     interactive ? '' : 'mds-object-row--passive',
     className,
@@ -83,6 +85,7 @@ export function ObjectRow({
       className={classes}
       disabled={interactive ? disabled : undefined}
       {...(interactive ? pressProps : {})}
+      aria-current={selected ? 'true' : undefined}
       data-ds-check="object-row"
       {...rest}
     >

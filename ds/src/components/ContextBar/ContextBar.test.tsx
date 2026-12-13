@@ -32,7 +32,7 @@ describe('ContextBar (BRIEF 9.1, 23.16)', () => {
 
   it('56 height from the token, canvas background, bars layer', () => {
     const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
-    expect(css).toContain('min-height: var(--mds-size-context-bar)');
+    expect(css).toContain('min-height: calc(var(--mds-size-context-bar) + var(--mds-safe-top))');
     expect(css).toContain('background-color: var(--mds-color-canvas)');
     expect(css).toContain('z-index: var(--mds-layer-bars)');
   });
@@ -94,8 +94,8 @@ describe('ContextBar variant="main" (MAIN-SCREENS-1.1 §1.2/§7.1, unit ج4)', (
   it('the scrolled hairline and the shared anatomy stay for the main variant (§1.2)', () => {
     const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
     expect(css).toContain('.mds-context-bar--scrolled');
-    expect(css).toContain('min-height: var(--mds-size-context-bar)');
-    expect(css).toContain('env(safe-area-inset-top)');
+    expect(css).toContain('min-height: calc(var(--mds-size-context-bar) + var(--mds-safe-top))');
+    expect(css).toContain('padding-block-start: var(--mds-safe-top);');
   });
 });
 

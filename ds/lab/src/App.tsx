@@ -925,6 +925,7 @@ export function App() {
               label={name}
               caption={t('role.owner')}
               leading={<EntityMark size="md" value={name} />}
+              selected={i === accountProject}
               trailing={i === accountProject ? <SelectedIcon size={16} /> : undefined}
               onPress={() => {
                 setAccountProject(i);
@@ -937,6 +938,7 @@ export function App() {
               label={drivers[0]}
               caption={t('role.driver')}
               leading={<EntityMark size="md" src={accountPhoto ? DRIVER_PHOTO : undefined} value={drivers[0]} />}
+              selected={accountRole === 'driver'}
               trailing={accountRole === 'driver' ? <SelectedIcon size={16} /> : undefined}
               onPress={() => {
                 setAccountRole('driver');

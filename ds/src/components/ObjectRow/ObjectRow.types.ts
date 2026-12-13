@@ -47,6 +47,11 @@ export interface ObjectRowProps {
   /** The second line of the end column: the time text or a StatusBadge
    *  node — only when the state differs from the expected (23.6). */
   trailing?: ReactNode;
+  /** The CURRENT row of its group (A14, Decision 49 — the panel's
+   *  project list): aria-current="true" + the current class. The ✓
+   *  trailing itself stays the caller's (ACCOUNT-PANEL 1.0: «selected
+   *  (Check Bold 16) بلون brand-anchor على الحالي»). */
+  selected?: boolean;
   /** Fires when the row is pressed. */
   onPress?: () => void;
   /** Disables the row (23.24(15)). */
