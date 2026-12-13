@@ -21,7 +21,6 @@ import type { ArKey } from '../../i18n/ar';
 import type { Tone } from '../../tokens/tokens';
 import { formatTime12 } from '../../i18n/time';
 import { IsolatedText } from '../../lib/isolate';
-import { EmptyState } from '../EmptyState/index';
 import { Skeleton } from '../Skeleton/index';
 import type { DayTimelineProps } from './DayTimeline.types';
 import './DayTimeline.css';
@@ -57,7 +56,12 @@ export function DayTimeline({
   const toY = (minutesPastMidnight: number) => ((minutesPastMidnight / 60 - min) * HOUR);
 
   if (!loading && items.length === 0) {
-    return <EmptyState label={t('agenda.emptyDay')} />;
+    // K6 (Decision 48, row 4): the day's own empty is a LINE, not an
+    // EmptyState — a day section holds other content around it, and a
+    // circle-marked block is for the whole-empty screen only.
+    return (
+      <span className="mds-day-timeline-empty mds-type-body">{t('agenda.emptyDay')}</span>
+    );
   }
 
   const sorted = [...items].sort((a, b) => a.hour * 60 + (a.startMinutes ?? 0) - (b.hour * 60 + (b.startMinutes ?? 0)));

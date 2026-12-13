@@ -15,6 +15,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
+import { CalendarIcon } from '../../icons';
 import { EmptyState } from '../EmptyState/index';
 import { ObjectRow } from '../ObjectRow/index';
 import { Skeleton } from '../Skeleton/index';
@@ -106,7 +107,14 @@ export function AgendaList({
   }
 
   if (days.length === 0) {
-    return <EmptyState label={t('agenda.emptyAll')} />;
+    // K6 (Decision 48, row 3): the whole-empty agenda — EmptyState with
+    // the calendar mark (the object that will appear here).
+    return (
+      <EmptyState
+        label={t('agenda.emptyAll')}
+        icon={<CalendarIcon size={24} />}
+      />
+    );
   }
 
   return (

@@ -89,3 +89,9 @@
     transition: none;
   }
 }
+
+/* K6 (Decision 48, row 5): a line INSIDE the picker — no circle. */
+.mds-slot-picker-empty {
+  display: block;
+  color: var(--mds-color-text-secondary);
+}

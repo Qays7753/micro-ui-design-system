@@ -93,8 +93,8 @@
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-surface);
-  transition: background-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
-              border-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
+              border-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 /* The selected chip (A14, Decision 49 / Y7): the anchor FILL with
@@ -216,7 +216,7 @@
   color: var(--mds-color-disabled-fg);
 }
 
-/* Reduced motion: the quick background/border fade stops (23.14). */
+/* Reduced motion: the xs background/border fade stops (23.14). */
 @media (prefers-reduced-motion: reduce) {
   .mds-filter-chip::after {
     transition: none;
@@ -268,7 +268,7 @@
   background-color: transparent;
   color: var(--mds-color-text-secondary);
   cursor: pointer;
-  transition: background-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 /* Line 1: the filter name in caption + the caret at the end. The caret
@@ -298,7 +298,7 @@
 .mds-filter-cell-caret {
   flex: 0 0 auto;
   color: inherit;
-  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 .mds-filter-cell--open .mds-filter-cell-caret {

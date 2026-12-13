@@ -63,10 +63,10 @@
   inline-size: var(--mds-size-tab-indicator-56);
   min-block-size: var(--mds-size-tab-indicator-32);
   border-radius: var(--mds-radius-full);
-  /* K7's transition: the capsule widens 24→56 over motion.quick —
+  /* K7's transition: the capsule widens 24→56 over motion.duration.xs —
      played by the active class below via the width; reduced motion
      swaps instantly. */
-  transition: inline-size var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: inline-size var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 .mds-tab-icon {
