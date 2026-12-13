@@ -769,3 +769,30 @@
   2. **ds-copy/dictionary:** `ar.ts:878` ‏`monthGrid.plainOrders` «الطلبات بالخلايا السادة» و`ar.ts:879` ‏`monthGrid.plainView` «عرض سادة فقط» — جنسهما badge وسقفه كلمتان وفيهما ثلاث (دخلا مع A5، `b7e0d61b`).
   3. **ds-consumer/k13:** بناء المستهلك يفشل — `ds/consumer-test/src/App.tsx:163-167` يمرر `leading` لتبويبات TabBar وقد أزالتها هجرة K7 (`c980a1c6`: icon إلزامية وleading محذوفة) فصار `tsc --noEmit` في فشل — صالة العرض لم تُحدَّث مع الهجرة.
 - **الحالة في السجل:** مُبلَّغ (الوكيل الرابع، بوابة A9). البوابتان حمراء بها وحدها؛ ds-copy خضراء في كل بند من بنودي (شريحة/شرائح صعدت إلى pluralNouns.tiers، وfromQty صار جنسه title، وعنوان حديقة الباني ثلاث كلمات).
+
+## خطة المعيار — سلّم الحركة A8 (13/12/2026، الوكيل الأول): صفوف F5.6 في مكوّنات الشركاء بعد هجرة المكتبة
+
+### 74. للوكيل الثاني: صفوف F5.6 المتبقية في مكوّنات A14 — TabBar وFilterChips وSegmentedControl وToggle (بقياس inset على transform)
+- **الرصد (فحص اللااسم المهجور عند إغلاق هجرة A8، شجرة `c8391ae4`، أسماء F5.5):** أربعة ملفات في `ds/src` ما زالت تقرأ الأسماء القديمة المرادفة (قيمها صحيحة من المرادفات — quick صار 120 — لكن الاسم مهجور ويُحذف في A13 فالفحص 30 يرفضه):
+  1. `TabBar.css:69` — كبسولة K7: `inline-size var(--mds-motion-quick-ms) var(--mds-motion-quick-ease)` → `var(--mds-motion-duration-xs) var(--mds-motion-ease-micro)`.
+  2. `FilterChips.css:96-97` — لون الرقاقة وحدّها: quick ×2 → `duration.xs` و`ease.micro`.
+  3. `SegmentedControl.css:47-48` — كذلك quick ×2 → xs/micro (ومعه `MovementTypeControl` يركّب صنوفه فيتبع تلقائياً).
+  4. `Toggle.css:40-41` (لون المسار وحدّه: quick ×2 → xs/micro) **و`Toggle.css:62-66` — صف F5.6 البنيوي: الكرة تتحرك بـ`inset-inline-start` (وinline-size وblock-size) — يجب أن تصير `transform: translateX` على الخطوة xs (−40، والخاصية)، والتحويل من 16 إلى 24 الذي بناه A14 يبقى شكلاً بجانب الخاصية الجديدة.**
+- **ومعها في الاختبارات:** `Toggle.test.tsx:32` يتحقق من `quick-ms` — يُحدَّث مع الCSS (وما عداه من تأكيدات أربع مكونات).
+- **الموضع:** ملفات A14 للوكيل الثاني. القيم اليوم صحيحة (المرادفات تحمل الأسماء الجديدة بقيمها)، لكن A13 يحذف المرادفات فتصير المتغيرات بلا تعريف إن لم تهاجر.
+- **الحالة في السجل:** مُبلَّغ (الوكيل الأول، إغلاق هجرة A8). الفحص 30 أخضر في كل المكتبة عدا هذه الأربعة وGallery وListingCard (البندان 75).
+
+### 75. للوكيل الرابع: صفوف F5.6 المتبقية في مكوّنات السوق — Gallery وListingCard
+- **الرصد (الفحص نفسه، شجرة `c8391ae4`):**
+  1. `Gallery.css:146` — فتح العارض `fade` → `var(--mds-motion-duration-sm)` (ف5.6: ظهور العارض duration.sm +50)، و`Gallery.css:150-151` — إغلقه `exit` → `var(--mds-motion-exit-sm) var(--mds-motion-ease-exit)` (−80)، و`Gallery.css:215` — الانتقال بين الصور `standard` → `var(--mds-motion-duration-md) var(--mds-motion-ease-micro)` (+40، transform)، و`Gallery.css:228-229` — نبض الهيكل `skeleton-pulse-ms/ease` → `var(--mds-motion-skeleton-pulse)` مع `ease-in-out` (عائلة skeleton الجديدة).
+  2. `ListingCard.css:175/249` — `press-in-scale-surface/button` → `press-scale-surface/button`، و`ListingCard.css:245/286` — `quick` ×2 → `duration.xs` و`ease.micro` (تبديل الصور بالشفافية −40).
+  3. الاختبارات: `ListingCard.test.tsx:283` يتحقق من `press-in-scale-surface` — يُحدَّث مع الCSS.
+- **الموضع:** مكوّنات A9 للوكيل الرابع (قيمها اليوم صحيحة عبر المرادفات؛ A13 يحذفها).
+- **الحالة في السجل:** مُبلَّغ (الوكيل الأول، إغلاق هجرة A8).
+
+### 76. للوكيل الثالث: خطأ typecheck في اختبار reviewer-day واختبار account-panel (G-05) أحمر على شجرته على origin
+- **الرصد (على شجرة origin البكر `465fc10f` — نفخة نظيفة بلا تعديلاتي):**
+  1. `npm run typecheck` في `ds/sim` فاشل: `src/screens/reviewer/reviewer-day.test.tsx(100,20): Argument of type '"التوصيل"' is not assignable to parameter of type '"السائقون" | "المراجعة" | "البلاغات"'` — الدالة `reviewer(tab)` سطر 30 لا تقبل «التوصيل»، والاختبار يستعملها في ر6.3.
+  2. `account-panel.test.tsx` — «الإشعارات في السريعة تقود إلى إعدادات التطبيق» يفشل: الصفحة عالقة في شاشة البداية (`data-sim-splash="hold"`) ولا يوجد نص «الإشعارات» — الفشل نفسه على شجرته البكر وفي شجرة الدمج (شجرة الدمج تفشل بالاختبار نفسه وحده، 47/48 خضراء).
+- **الموضع:** ملفات المحاكاة الجديدة (S-مراجع خطة 1.4 وشاشات G) — ملك الوكيل الثالث.
+- **الحالة في السجل:** مُبلَّغ (الوكيل الأول، بعد دمج origin). سلسلة typecheck للمحاكاة حمراء به على origin حتى يصلحه.
