@@ -879,6 +879,29 @@ def main():
             # المستلم — الاسم في جملة الإرسال تحت الجدول.
             a.record("S-توصيل", "O-07 راجع الطلب", f"ورقة «{s['label'] if s else '—'}» بسطر السائق والمسار وموعده",
                      review_ok and a.has("تلاع العلي") and a.has("باسم") and a.has("إلى سائد الحوراني"))
+            # S-مراجع (خطة 1.4 — G-02): نص مسؤولية Micro عند أول «راجع
+            # الطلب» — يُقرأ ويُوافق عليه ثم لا يتكرر في الجلسة (الفحص
+            # بإغلاق O-07 وإعادة فتحه من النموذج نفسه — المسودة باقية).
+            resp_note = a.has("Micro وسيط يوصل") and a.has("أوافق وأتابع")
+            a.record("G-02", "نص المسؤولية عند أول «راجع الطلب»",
+                     f"النص ظاهر في O-07 مع «أوافق وأتابع» ({resp_note})",
+                     review_ok and resp_note)
+            a.shot("owner-o07-responsibility")
+            a.tap('.mds-sheet button:has-text("أوافق وأتابع")', "«أوافق وأتابع» (G-02)")
+            time.sleep(0.6)
+            gone_note = not a.has("Micro وسيط يوصل")
+            a.record("G-02", "الموافقة تخفي النص",
+                     f"النص اختفى ({gone_note}) والورقة بمحتواها ({a.has('تلاع العلي')})",
+                     gone_note and a.has("تلاع العلي"))
+            a.close_by_scrim("إغلاق O-07 لاختبار التكرار")
+            time.sleep(0.7)
+            a.tap('.mds-action-bar button:has-text("أرسل الطلب")', "«أرسل الطلب» مجددًا (O-07 ثانية)")
+            time.sleep(0.8)
+            s = a.wait_sheet()
+            again_note = a.has("Micro وسيط يوصل")
+            a.record("G-02", "النص لا يتكرر في الجلسة",
+                     f"O-07 فُتحت ثانية ({bool(s and s.get('label') == 'راجع الطلب')}) والنص غير ظاهر ({not again_note})",
+                     bool(s and s.get("label") == "راجع الطلب" and not again_note))
             a.tap('.mds-sheet .mds-action-bar button:has-text("أرسل الطلب")', "«أرسل الطلب» (الإرسال الفعلي)")
             time.sleep(1.2)
             created_ok = a.body() == "bookingDetail"
@@ -1123,6 +1146,29 @@ def main():
                      f"مفتوحة ({drv_panel['open']}) · بلا مشاريعي ({drv_panel['noProjects']}) · إعدادات التطبيق ({drv_panel['settings']}) · بلا إعدادات المشروع ({drv_panel['noProjectSettings']}) · الخروج ({drv_panel['signOut']})",
                      all(drv_panel.values()))
             a.close_panel("إغلاق لوحة السائق")
+            # S-مراجع (خطة 1.4 — G-05): فعّل الإشعارات وجرّبها — من صف
+            # «الإشعارات» في اللوحة (تعمل افتراضياً فالخطوة الثانية
+            # «جرّب الإشعار»)، وإشعار حقيقي يصل مركز الإشعارات.
+            a.tap(".mds-project-switcher", "مربع الحساب (لوحة السائق — الإشعارات)")
+            a.wait_panel()
+            a.tap('.mds-side-panel .mds-object-row:has-text("الإشعارات")', "صف «الإشعارات» في السريعة (G-05)")
+            time.sleep(0.9)
+            g05_in = a.body() == "notificationsSetup" and a.has("جرّب الإشعار") and a.count(".mds-side-panel") == 0
+            a.record("G-05", "صف «الإشعارات» في اللوحة",
+                     f"شاشة الإشعارات دخلت ({a.body()}) بخطوتها «جرّب الإشعار» واللوحة أُغلقت معاً",
+                     g05_in)
+            a.shot("driver-g05-notifications")
+            a.tap('button:has-text("أرسل إشعار تجربة")', "«أرسل إشعار تجربة» (G-05)")
+            time.sleep(0.7)
+            asked = a.has("هل وصلك الإشعار؟") and a.has("نعم، وصل") and a.has("لا، لم يصل")
+            a.record("G-05", "إشعار التجربة يصل المركز",
+                     f"«هل وصلك الإشعار؟» بجوابيها ({asked})",
+                     asked)
+            a.tap('label[data-ds-check="checkbox"]:has-text("نعم، وصل")', "«نعم، وصل» (G-05)")
+            time.sleep(0.8)
+            a.record("G-05", "«نعم، وصل» يعيد إلى عمله",
+                     f"عاد إلى {a.body()}",
+                     a.body() in ("driverOrders", "myJobs"))
             a.tap('.mds-context-bar [aria-label*="الإشعارات"]', "الجرس")
             s = a.wait_sheet()
             a.record("التوصيل", "الجرس", f"ورقة الإشعارات: {a.first_text('.mds-sheet .mds-sheet-body')}", s and s["label"] == "الإشعارات")
@@ -1264,12 +1310,35 @@ def main():
             a.tap('.mds-tab-bar button:has-text("البلاغات")', "تبويب البلاغات")
             a.record("المراجعة", "تبويب «البلاغات»", f"الشاشة {a.body()} مع البلاغ ({a.has('السبب الأكثر تكرارًا')})", a.body() == "reports" and a.has("السبب الأكثر تكرارًا"))
             a.tap('.mds-tab-bar button:has-text("السائقون")', "تبويب السائقون")
-            a.record("المراجعة", "تبويب «السائقون»", f"الشاشة {a.body()} مع يزن", a.body() == "drivers" and a.has("يزن القضاة"))
+            time.sleep(0.5)
+            # S-مراجع (خطة 1.5 — A-05): كل السائقين — رقائق الحالة الخمس
+            # وبحث الدليل (الاسم/الهاتف/اللوحة/الرقم)، والافتراضي «مقبول»:
+            # عمر وسائد (المتقدمون في A-02 لا دليلهم هنا).
+            drv_chips = a.count('.mds-filter-chips button')
+            drv_rows = a.count('.sim-rows .mds-object-row')
+            a.record("A-05", "كل السائقين (خطة 1.5)",
+                     f"الشاشة {a.body()} · {drv_rows} صفوف بالفلتر الافتراضي «مقبول» (عمر وسائد) والرقائق الخمس ({drv_chips}) وبحث الدليل",
+                     a.body() == "drivers" and drv_rows == 2 and drv_chips == 5 and a.count('input[type="search"]') == 1)
+            a.tap('.mds-filter-chips button:has-text("قيد المراجعة")', "رقاقة «قيد المراجعة» (A-05)")
+            time.sleep(0.5)
+            a.record("A-05", "رقاقة «قيد المراجعة»",
+                     f"مهند وحده يظهر ({a.has('مهند العامري')}) — متقدم A-02 بحالته هنا",
+                     a.count('.sim-rows .mds-object-row') == 1 and a.has("مهند العامري"))
+            a.tap('.mds-filter-chips button:has-text("مقبول")', "عودة إلى رقاقة «مقبول»")
+            time.sleep(0.4)
+            a.fill('input[type="search"]', "1042")
+            time.sleep(0.5)
+            a.record("A-05", "البحث برقم السائق «1042»",
+                     f"عمر الزعبي يظهر وحده ({a.has('عمر الزعبي')})",
+                     a.count('.sim-rows .mds-object-row') == 1 and a.has("عمر الزعبي"))
+            a.fill('input[type="search"]', "")
             # المجموعة 4 (0.10.0) — A-01: تبويب «التوصيل» للمشرف — البحث
             # بعرض الشاشة والمهام الثمانية بالترتيب الأخطر أولًا.
             a.tap('.mds-tab-bar button:has-text("التوصيل")', "تبويب «التوصيل» (A-01)")
             time.sleep(0.7)
-            tasks = a.count(".sim-rows .mds-object-row")
+            tasks = a.count('.mds-surface .sim-rows .mds-object-row')
+            # S-مراجع: الروابط أسفل الشاشة (كل السائقين ودعوات السائقين)
+            # صارت في .sim-rows أيضاً — العدّ الموقّع على سطح المهام وحده.
             a.record("A-01", "تبويب «التوصيل»", f"الشاشة {a.body()} · {tasks} صفوف مهام والبحث بعرض الشاشة",
                      a.body() == "deliveryAdmin" and a.has("حجوزات لدى الإدارة") and a.count('input[type="search"]') == 1 and tasks == 8)
             a.shot("reviewer-delivery-admin")
@@ -1295,6 +1364,274 @@ def main():
             a.record("A-01", "بلا نتائج", f"«لا نتائج تطابق» ({a.has('لا نتائج تطابق')})", a.has("لا نتائج تطابق"))
             a.fill('input[type="search"]', "")
             time.sleep(0.4)
+
+            # ── S-مراجع (خطة 1.5): شاشات الإدارة — من مهام A-01 ──────────
+            # A-11 الإشارات المتكررة: سائق معلَّم (سائد 3/11) ومشروع (الريف 2/6).
+            a.tap('.sim-rows .mds-object-row:has-text("الإشارات المتكررة")', "مهمة «الإشارات المتكررة» (A-11)")
+            time.sleep(0.8)
+            sig_rows = a.count('.sim-rows .mds-object-row')
+            a.record("A-11", "الإشارات المتكررة",
+                     f"الشاشة {a.body()} · {sig_rows} طرفان: سائد ({a.has('3 إشارة خلال 30 يوماً · 11 حجزاً')}) والريف ({a.has('حلويات بيت الريف')})",
+                     a.body() == "adminSignals" and sig_rows == 2 and a.has("3 إشارة خلال 30 يوماً · 11 حجزاً") and a.has("حلويات بيت الريف"))
+            a.shot("reviewer-admin-signals")
+            # صف سائد يفتح سجله (A-06) حيث القرار.
+            a.tap('.sim-rows .mds-object-row:has-text("سائد الحوراني")', "صف سائد (A-11 → A-06)")
+            time.sleep(0.8)
+            a.record("A-06", "سجل السائق من الإشارات",
+                     f"الشاشة {a.body()} · «السائق 1055» وأفعاله (نبّه/أوقف/تجاهل) وتبويباه",
+                     a.body() == "adminDriverRecord" and a.has("السائق 1055") and a.has("نبّه") and a.has("أوقف السائق"))
+            # A-16 نبّه: ورقة التنبيه بمعاينتها — والزر معطل قبل النص.
+            a.tap('button:has-text("نبّه")', "«نبّه» (A-16)")
+            time.sleep(0.7)
+            s = a.wait_sheet()
+            alert_disabled = page.evaluate("(() => { const b = [...document.querySelectorAll('.mds-sheet button')].find((x) => x.textContent.includes('أرسل التنبيه')); return b ? b.disabled : null; })()")
+            a.record("A-16", "ورقة التنبيه بمعاينتها",
+                     f"ورقة «{s['label'] if s else '—'}» والزر معطل بلا نص ({alert_disabled})",
+                     bool(s and "تنبيه" in s["label"] and alert_disabled is True))
+            a.fill('.mds-sheet textarea', "راجع مواعيد تسليمك في الأيام الأخيرة.")
+            time.sleep(0.5)
+            a.record("A-16", "معاينة ما يصل",
+                     f"المعاينة ظهرت ({a.has('يصل كإشعار')}) بنص «تنبيه من إدارة Micro»",
+                     a.has("يصل كإشعار") and a.has("تنبيه من إدارة Micro"))
+            a.tap('.mds-sheet button:has-text("أرسل التنبيه")', "«أرسل التنبيه» (A-16)")
+            time.sleep(0.9)
+            a.record("A-16", "إرسال التنبيه", f"الورقة أُغلقت ({a.wait_no_sheet()})",
+                     a.wait_no_sheet())
+            # تجاهل إشاراته يخرجه من طابور A-11 (يبقى في الدليل).
+            a.tap('button:has-text("تجاهل إشاراته")', "«تجاهل إشاراته» (ر-أ5)")
+            time.sleep(0.6)
+            a.tap('button[aria-label*="رجوع"]', "رجوع من السجل إلى الإشارات")
+            time.sleep(0.6)
+            a.tap('button[aria-label*="رجوع"]', "رجوع من الإشارات إلى A-01")
+            time.sleep(0.6)
+            a.tap('.sim-rows .mds-object-row:has-text("الإشارات المتكررة")', "«الإشارات المتكررة» مجددًا (بعد التجاهل)")
+            time.sleep(0.7)
+            a.record("A-11", "التجاهل يخرج الطرف",
+                     f"سائد خرج ({not a.has('سائد الحوراني')}) والريف بقي وحده",
+                     not a.has("سائد الحوراني") and a.count('.sim-rows .mds-object-row') == 1)
+            a.tap('button[aria-label*="رجوع"]', "رجوع إلى A-01")
+            time.sleep(0.5)
+
+            # A-02 طلبات السائقين: المتقدمان الحيّان — يزن بشارة تكرار حقيقية
+            # (هاتفه مسجّل لسائد) ومهند قيد المراجعة.
+            a.tap('.sim-rows .mds-object-row:has-text("طلبات السائقين")', "مهمة «طلبات السائقين» (A-02)")
+            time.sleep(0.8)
+            app_rows = a.count('.sim-rows .mds-object-row')
+            dup_badge = page.evaluate("(() => [...document.querySelectorAll('.mds-object-row')].filter((r) => r.textContent.includes('يزن القضاة')).some((r) => r.textContent.includes('تكرار')))")
+            a.record("A-02", "طلبات السائقين",
+                     f"الشاشة {a.body()} · {app_rows} متقدمان (يزن ومهند) وشارة «تكرار» على يزن ({dup_badge})",
+                     a.body() == "adminDriverRequests" and app_rows == 2 and dup_badge)
+            a.shot("reviewer-admin-requests")
+            # A-03 مراجعة تقديم يزن بترتيب ر-أ1 — والقبول معطل قبل الوثائق.
+            a.tap('.sim-rows .mds-object-row:has-text("يزن القضاة")', "صف يزن (A-02 → A-03)")
+            time.sleep(0.8)
+            accept_disabled = page.evaluate("(() => { const b = [...document.querySelectorAll('.mds-action-bar button')].find((x) => x.textContent.includes('اقبل السائق')); return b ? b.disabled : null; })()")
+            a.record("A-03", "مراجعة التقديم بترتيب ر-أ1",
+                     f"الشاشة {a.body()} · تنبيه التكرار أولًا ({a.has('رقم الهاتف مسجّل لسائق آخر: سائد الحوراني')}) والمعلومات والصورة والوثائق الثلاث والاتصال — والقبول معطل قبلها ({accept_disabled})",
+                     a.body() == "adminDriverReview" and a.has("رقم الهاتف مسجّل لسائق آخر: سائد الحوراني") and a.count('.mds-radio-surface') == 3 and a.has("اتصل") and accept_disabled is True)
+            a.shot("reviewer-admin-review")
+            # قرار كل وثيقة: مقبولة — الثلاثة.
+            for di in range(3):
+                a.tap(f'.mds-radio-row:has-text("مقبولة") >> nth={di}', f"وثيقة {di + 1}: «مقبولة»")
+                time.sleep(0.3)
+            time.sleep(0.4)
+            a.record("A-03", "قرار الوثائق الثلاث",
+                     f"«كل الوثائق مقبولة.» ({a.has('كل الوثائق مقبولة.')})",
+                     a.has("كل الوثائق مقبولة."))
+            a.tap('.mds-action-bar button:has-text("اقبل السائق")', "«اقبل السائق» (A-03)")
+            time.sleep(0.8)
+            s = a.wait_sheet()
+            a.record("A-03", "القبول بتأكيده (ر-أ1)",
+                     f"ورقة «{s['label'] if s else '—'}»",
+                     bool(s and s["label"] == "اقبل يزن القضاة؟"))
+            a.tap('.mds-sheet button:has-text("اقبل السائق")', "«اقبل السائق» في التأكيد")
+            time.sleep(0.9)
+            a.record("A-02/A-03", "يزن قُبل وخرج من الطابور",
+                     f"عاد إلى A-02 ({a.body()}) و«جديدة (1)» مهند وحده ({a.has('جديدة (1)')})",
+                     a.body() == "adminDriverRequests" and not a.has("يزن القضاة") and a.has("جديدة (1)"))
+            a.tap('button[aria-label*="رجوع"]', "رجوع إلى A-01")
+            time.sleep(0.5)
+
+            # A-12 الوثائق: رخصة عمر تنتهي قريباً وهوية سائد منتهية — بلا
+            # إيقاف تلقائي (ر-أ8).
+            a.tap('.sim-rows .mds-object-row:has-text("الوثائق")', "مهمة «الوثائق» (A-12)")
+            time.sleep(0.8)
+            doc_rows = a.count('.sim-rows .mds-object-row')
+            a.record("A-12", "الوثائق المنتهية وقريبة الانتهاء",
+                     f"الشاشة {a.body()} · {doc_rows} وثيقتان (رخصة عمر قريبة وهوية سائد منتهية) — «لا إيقاف تلقائي، التواصل بيد الإدارة»",
+                     a.body() == "adminDocs" and doc_rows == 2 and a.has("لا إيقاف تلقائي"))
+            a.tap('.mds-filter-chips button:has-text("المنتهية")', "رقاقة «المنتهية» (A-12)")
+            time.sleep(0.5)
+            a.record("A-12", "رقاقة «المنتهية»",
+                     f"هوية سائد وحدها ({a.count('.sim-rows .mds-object-row')}) بشارة «منتهية»",
+                     a.count('.sim-rows .mds-object-row') == 1 and a.has("منتهية منذ"))
+            a.tap('.sim-rows .mds-object-row >> nth=0', "صف الهوية المنتهية")
+            time.sleep(0.7)
+            s = a.wait_sheet()
+            a.record("A-12", "صف الوثيقة يفتح ورقتها",
+                     f"ورقة «{s['label'] if s else '—'}» بشريط اتصال السائق ({a.has('اتصل')})",
+                     bool(s and s["label"] == "وثيقة الهوية" and a.has("اتصل")))
+            a.close_by_scrim("إغلاق ورقة الوثيقة")
+            a.tap('button[aria-label*="رجوع"]', "رجوع إلى A-01")
+            time.sleep(0.5)
+
+            # A-13 طلبات «أريد سائقاً» مجمّعة بالطريق (ر-أ9) — ومنها إلى A-17.
+            a.tap('.sim-rows .mds-object-row:has-text("طلبات سائق لطريق")', "مهمة «طلبات سائق لطريق» (A-13)")
+            time.sleep(0.8)
+            road_rows = a.count('.sim-rows .mds-object-row')
+            a.record("A-13", "طلبات سائق لطريق مجمّعة",
+                     f"الشاشة {a.body()} · طريقان (عمّان ← الزرقاء 4 والزرقاء ← إربد 2) وقسم «التالي» إلى الدعوات",
+                     a.body() == "adminRoad" and road_rows == 2 and a.has("عمّان ← الزرقاء") and a.has("الزرقاء ← إربد"))
+            a.shot("reviewer-admin-road")
+            # A-17 دعوات السائقين: ورقة من قسم «التالي».
+            a.tap('.mds-object-row:has-text("دعوات السائقين")', "صف «دعوات السائقين» (A-17)")
+            time.sleep(0.7)
+            s = a.wait_sheet()
+            a.record("A-17", "ورقة دعوات السائقين",
+                     f"ورقة «{s['label'] if s else '—'}» بالطرق المطلوبة وزر الدعوة",
+                     bool(s and s["label"] == "دعوات السائقين" and a.has("ادعُ سائقين على هذه الطرق")))
+            a.tap('.mds-sheet button:has-text("ادعُ سائقين على هذه الطرق")', "«ادعُ سائقين على هذه الطرق» (A-17)")
+            time.sleep(0.9)
+            a.record("A-17", "الدعوة تُرسل إشعاراً",
+                     f"الورقة أُغلقت بعد الإرسال ({a.wait_no_sheet()})",
+                     a.wait_no_sheet())
+            a.tap('button[aria-label*="رجوع"]', "رجوع إلى A-01")
+            time.sleep(0.5)
+
+            # A-08 لدى الإدارة: الحجز 20815 (أقدمها أكثر من يوم) بفلاترها.
+            a.tap('.sim-rows .mds-object-row:has-text("حجوزات لدى الإدارة")', "مهمة «حجوزات لدى الإدارة» (A-08)")
+            time.sleep(0.8)
+            hold_rows = a.count('.sim-rows .mds-object-row')
+            a.record("A-08", "لدى الإدارة (خطة 1.5)",
+                     f"الشاشة {a.body()} · الحجز 20815 بفلاتر الرقائق الأربعة",
+                     a.body() == "adminHoldings" and hold_rows == 1 and a.has("الحجز 20815") and a.count('.mds-filter-chips button') == 4)
+            a.shot("reviewer-admin-holdings")
+            # A-09: ما حدث والسجل والطرفان والمبالغ — و«أغلق» بورقته.
+            a.tap('.sim-rows .mds-object-row:has-text("20815")', "صف الحجز 20815 (A-08 → A-09)")
+            time.sleep(0.8)
+            a.record("A-09", "الحجز لدى الإدارة",
+                     f"الشاشة {a.body()} · ما حدث والسجل والطرفان والمبالغ وزر «أغلق»",
+                     a.body() == "adminBooking" and a.has("ما حدث") and a.has("السجل") and a.has("الطرفان") and a.has("المبالغ") and a.has("أغلق"))
+            a.shot("reviewer-admin-booking")
+            a.tap('.mds-action-bar button:has-text("أغلق")', "«أغلق» (A-09)")
+            time.sleep(0.8)
+            s = a.wait_sheet()
+            close_disabled = page.evaluate("(() => { const b = [...document.querySelectorAll('.mds-sheet button')].find((x) => x.textContent.includes('أغلق الحجز')); return b ? b.disabled : null; })()")
+            a.record("A-09", "ورقة الإغلاق بترتيب ر-أ3",
+                     f"ورقة «{s['label'] if s else '—'}» — النتيجة ثم الاحتساب ثم الملاحظة الإلزامية، والزر معطل قبلها ({close_disabled})",
+                     bool(s and s["label"] == "أغلق الحجز" and close_disabled is True))
+            a.tap('.mds-sheet label.mds-radio-row:has-text("مكتمل")', "النتيجة: «مكتمل»")
+            time.sleep(0.4)
+            a.tap('.mds-sheet label.mds-radio-row:has-text("السائق")', "الاحتساب: «السائق»")
+            time.sleep(0.4)
+            a.fill('.mds-sheet textarea', "تحققت الإدارة من التسليم وأغلقت الحجز.")
+            time.sleep(0.4)
+            a.tap('.mds-sheet button:has-text("أغلق الحجز")', "«أغلق الحجز»")
+            time.sleep(1.0)
+            a.record("A-09", "الإغلاق يعود إلى A-08",
+                     f"عاد إلى {a.body()} والحجز خرج من الطابور",
+                     a.body() == "adminHoldings" and not a.has("20815"))
+            a.tap('button[aria-label*="رجوع"]', "رجوع إلى A-01")
+            time.sleep(0.5)
+
+            # A-15 المشروع من البحث (ر-أ10): صفحته وتبويباته وإيقاف حجز
+            # التوصيل بفحصه ثم إعادته.
+            a.fill('input[type="search"]', "حلويات")
+            time.sleep(0.7)
+            a.record("A-15", "البحث باسم المشروع",
+                     f"نتيجة المشروع تظهر ({a.has('حلويات بيت الريف')})",
+                     a.has("حلويات بيت الريف"))
+            a.tap('.mds-object-row:has-text("حلويات بيت الريف")', "نتيجة «حلويات بيت الريف» (A-15)")
+            time.sleep(0.8)
+            a.record("A-15", "صفحة المشروع",
+                     f"الشاشة {a.body()} · الرأس بحالته «يعمل» وتبويباته الثلاثة وأفعاله",
+                     a.body() == "adminProject" and a.has("يعمل") and a.has("الحجوزات (") and a.has("الإشارات (") and a.has("السجل (") and a.has("أوقف حجز التوصيل"))
+            a.shot("reviewer-admin-project")
+            a.tap('.mds-segmented button:has-text("الإشارات")', "تبويب «الإشارات» (A-15)")
+            time.sleep(0.5)
+            a.record("A-15", "تبويب الإشارات",
+                     f"إشارتا الريف خلال 30 يوماً مقابل 6 حجوزات",
+                     a.has("إشارات خلال 30 يوماً") and a.has("حجوزات في الفترة نفسها"))
+            a.tap('button:has-text("أوقف حجز التوصيل")', "«أوقف حجز التوصيل» (A-15)")
+            time.sleep(0.7)
+            a.record("A-15", "صفحة فحص الإيقاف",
+                     f"«افحص قبل التأكيد»: الطلبات التي ستُلغى والحجوزات التي تستمر",
+                     a.has("افحص قبل التأكيد") and a.has("طلبات ستُلغى") and a.has("حجوزات تستمر"))
+            a.fill('[data-sim-screen-body="adminProject"] textarea', "إشارات متكررة من عملائه.")
+            time.sleep(0.4)
+            a.tap('.mds-action-bar button:has-text("أوقف حجز التوصيل")', "«أوقف حجز التوصيل» (من الفحص)")
+            time.sleep(0.8)
+            s = a.wait_sheet()
+            a.record("A-15", "تأكيد الإيقاف",
+                     f"ورقة «{s['label'] if s else '—'}»",
+                     bool(s and "أوقف حجز التوصيل" in s["label"]))
+            a.tap('.mds-sheet button:has-text("أوقف حجز التوصيل")', "«أوقف حجز التوصيل» في التأكيد")
+            time.sleep(0.9)
+            stopped = a.has("موقوف عن الحجز") and a.has("أعد حجز التوصيل")
+            a.record("A-15", "المشروع موقوف عن الحجز",
+                     f"الحالة انقلبت «موقوف عن الحجز» وزر الإعادة ظهر ({stopped})",
+                     stopped)
+            a.tap('button:has-text("أعد حجز التوصيل")', "«أعد حجز التوصيل» (A-15)")
+            time.sleep(0.8)
+            s = a.wait_sheet()
+            a.tap('.mds-sheet button:has-text("أعد حجز التوصيل")', "«أعد حجز التوصيل» في التأكيد")
+            time.sleep(0.9)
+            a.record("A-15", "الإعادة تفعّل الحجز",
+                     f"الحالة عادت «يعمل» ({a.has('يعمل')})",
+                     a.has("يعمل"))
+            a.tap('button[aria-label*="رجوع"]', "رجوع إلى A-01")
+            time.sleep(0.5)
+
+            # A-06/A-07 من رابط «كل السائقين»: سجل عمر وإيقافه بفحصه
+            # (ر-أ6) ثم إعادته — دورة كاملة على البيانات نفسها.
+            a.tap('.mds-object-row:has-text("كل السائقين")', "رابط «كل السائقين» (A-05)")
+            time.sleep(0.8)
+            a.record("A-05", "رابط «كل السائقين»", f"فتح تبويب السائقين ({a.body()})",
+                     a.body() == "drivers")
+            a.tap('.sim-rows .mds-object-row:has-text("عمر الزعبي")', "صف عمر الزعبي (A-05 → A-06)")
+            time.sleep(0.8)
+            a.record("A-06", "سجل السائق (عمر)",
+                     f"الشاشة {a.body()} · «السائق 1042» وحالته وتبويباه",
+                     a.body() == "adminDriverRecord" and a.has("السائق 1042") and a.has("الحجوزات (") and a.has("التقييمات ("))
+            a.tap('.mds-segmented button:has-text("التقييمات")', "تبويب «التقييمات» (A-06)")
+            time.sleep(0.5)
+            a.record("A-06", "تبويب التقييمات",
+                     f"تقييماته الحية من الحجوزات ({a.count('.sim-rows .mds-object-row')} صفوف)",
+                     a.count('.sim-rows .mds-object-row') >= 1 and a.has("سريع ومحترم"))
+            a.tap('.mds-segmented button:has-text("الحجوزات")', "عودة إلى تبويب الحجوزات")
+            time.sleep(0.5)
+            a.tap('button:has-text("أوقف السائق")', "«أوقف السائق» (A-07)")
+            time.sleep(0.8)
+            check_text = page.evaluate("(() => { const t = document.querySelector('[data-sim-screen-body=\"adminSuspend\"]')?.textContent ?? ''; return { goods: t.includes('أغراض معه الآن') && t.includes('20876') && t.includes('20844'), money: t.includes('مبالغ لم يسلّمها') && t.includes('20876'), cancel: t.includes('حجوزات ستُلغى') && t.includes('20931') && t.includes('20925'), stay: t.includes('حجوزات تستمر') && t.includes('20912') && t.includes('20897') }; })()")
+            a.record("A-07", "فحص قبل التأكيد (ر-أ6)",
+                     f"أغراض معه الآن (20876 و20844: {check_text['goods']}) · مبالغ لم يسلّمها (20876: {check_text['money']}) · ستُلغى (20931 و20925: {check_text['cancel']}) · تستمر (20912 و20897: {check_text['stay']})",
+                     a.body() == "adminSuspend" and all(check_text.values()))
+            a.shot("reviewer-admin-suspend")
+            a.fill('[data-sim-screen-body="adminSuspend"] textarea', "تأخر متكرر في تسليم المبالغ.")
+            time.sleep(0.4)
+            a.tap('.mds-action-bar button:has-text("أوقف السائق")', "«أوقف السائق» (من الفحص)")
+            time.sleep(0.8)
+            s = a.wait_sheet()
+            a.record("A-07", "تأكيد الإيقاف على خطوتين",
+                     f"ورقة «{s['label'] if s else '—'}»",
+                     bool(s and s["label"] == "أوقف عمر الزعبي؟"))
+            a.tap('.mds-sheet button:has-text("أوقف السائق")', "«أوقف السائق» في التأكيد")
+            time.sleep(0.9)
+            suspended = a.has("موقوف") and a.has("أعد السائق")
+            a.record("A-07", "السائق موقوف والإعادة من سجله",
+                     f"الحالة موقوف وزر «أعد السائق» ظهر ({suspended})",
+                     a.body() == "adminDriverRecord" and suspended)
+            a.tap('button:has-text("أعد السائق")', "«أعد السائق» (A-07)")
+            time.sleep(0.8)
+            s = a.wait_sheet()
+            a.tap('.mds-sheet button:has-text("أعد السائق")', "«أعد السائق» في التأكيد")
+            time.sleep(0.9)
+            a.record("A-07", "الإعادة تعيده إلى الدليل",
+                     f"الحالة عادت «يستقبل الطلبات» ({a.has('يستقبل الطلبات')})",
+                     a.has("يستقبل الطلبات"))
+            a.tap('button[aria-label*="رجوع"]', "رجوع إلى تبويب السائقين")
+            time.sleep(0.6)
+
             # شاشة الإدارة بلا شريط سياق (رأسها h1) — عودة إلى «المراجعة»
             # قبل الجرس الذي يعيش على شريطها.
             a.tap('.mds-tab-bar button:has-text("المراجعة")', "عودة إلى تبويب «المراجعة»")
@@ -1314,6 +1651,207 @@ def main():
                      all(rev_panel.values()))
             a.close_panel("إغلاق لوحة المراجع")
             a.shot("reviewer-queue")
+
+            # ── S-مراجع (خطة 1.4 — G-06/G-07): البلاغ عبر الأدوار ─────────
+            # رحلة بلا تنظيف: خروج المراجع (البيانات تبقى)، وتفعيل «بلا
+            # اتصال» و«شريط المطوّر» من لوحة المحاكاة (الشريط يحمل شارة
+            # النسخة في كل شاشة فتُفتح اللوحة من داخل الرحلة بلا خروج)،
+            # ثم السائق يبلّغ عن حجزه 20912 فيفشل الإرسال بلا اتصال
+            # (U10: النموذج باقٍ و«أعد المحاولة» بيده)، وبعد عودة
+            # الاتصال يُرسل، ويعود المراجع فيجد البلاغ لدى الإدارة (A-08)
+            # ويعالجه — ومعه اعتراض 20770 (A-10) وتعديل الملف (A-04).
+            a.tap(".mds-project-switcher", "مربع الحساب (خروج المراجع)")
+            a.wait_panel()
+            a.tap('.mds-side-panel .mds-object-row:has-text("سجّل الخروج")', "«سجّل الخروج» (البيانات تبقى)")
+            time.sleep(1.0)
+            page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+            open_sim_panel(a)
+            for t_key in ("بلا اتصال", "إظهار شريط المطوّر"):
+                t_pt = page.evaluate(
+                    "((k) => { const t = [...document.querySelectorAll('.mds-toggle')].find((e) => e.textContent.includes(k));"
+                    " const i = t && t.querySelector('input'); if (!i) return null; const r = i.getBoundingClientRect();"
+                    " return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })(" + json.dumps(t_key) + ")"
+                )
+                if t_pt:
+                    page.touchscreen.tap(t_pt["x"], t_pt["y"])
+                    time.sleep(0.4)
+            page.locator(".sim-panel .mds-sheet-close button").first.tap(timeout=8000)
+            time.sleep(0.8)
+            # دخول السائق عمر على البيانات نفسها (بلا تنظيف).
+            page.locator('[data-sim-role-screen] .mds-object-row:has-text("عمر الزعبي")').first.tap()
+            page.wait_for_selector('[data-sim-screen-body="driverOrders"]', timeout=8000)
+            time.sleep(3.6)
+            close_any_sheet(page)
+            # G-07: لافتة الانقطاع أول المحتوى ما دام الاتصال مقطوعًا.
+            banner = page.evaluate("(() => { const b = document.querySelector('.sim-status-banner'); if (!b) return null; return { text: b.textContent.trim(), first: b.parentElement && b.parentElement.firstElementChild === b }; })()")
+            a.record("G-07", "لافتة الانقطاع أول المحتوى",
+                     f"اللافتة ظاهرة ({bool(banner)}) بنصها ({banner['text'] if banner else '—'}) وهي أول المحتوى ({banner['first'] if banner else False})",
+                     bool(banner and "لا يوجد اتصال بالإنترنت" in banner["text"] and banner["first"]))
+            a.shot("driver-g07-offline")
+            # G-06: البلاغ عن الحجز 20912 من قائمة ⋯ — يفشل بلا اتصال.
+            a.tap('.mds-tab-bar button:has-text("عملي")', "تبويب «عملي» (G-06)")
+            time.sleep(0.7)
+            a.tap('.mds-order-row:has-text("20912")', "صف عمل الحجز 20912 (G-06)")
+            time.sleep(0.9)
+            a.tap('.mds-context-bar button[aria-label*="خيارات"]', "قائمة ⋯ (بلّغ الإدارة)")
+            time.sleep(0.6)
+            a.tap('.mds-sheet .mds-object-row:has-text("بلّغ الإدارة")', "بند «بلّغ الإدارة» (G-06)")
+            time.sleep(0.8)
+            s = a.wait_sheet()
+            send_disabled = page.evaluate("(() => { const b = [...document.querySelectorAll('.mds-sheet button')].find((x) => x.textContent.includes('أرسل البلاغ')); return b ? b.disabled : null; })()")
+            a.record("G-06", "ورقة البلاغ بأسبابها",
+                     f"ورقة «{s['label'] if s else '—'}» والزر معطل قبل السبب ({send_disabled}) ولسياق الانقطاع ({a.has('لا يوجد اتصال بالإنترنت')})",
+                     bool(s and s["label"] == "بلّغ الإدارة" and send_disabled is True and a.has("لا يوجد اتصال بالإنترنت")))
+            a.tap('.mds-sheet label.mds-radio-row:has-text("جاء شخص آخر، أو سيارة أخرى")', "سبب: «جاء شخص آخر، أو سيارة أخرى»")
+            time.sleep(0.4)
+            a.tap('.mds-sheet button:has-text("أرسل البلاغ")', "«أرسل البلاغ» (بلا اتصال — U10)")
+            time.sleep(1.3)
+            failed_state = a.has("أعد المحاولة") and a.has("لم يُحفظ — أعد المحاولة")
+            a.record("G-06", "الإرسال يفشل بلا اتصال (U10)",
+                     f"النموذج باقٍ و«أعد المحاولة» ظاهرة ({failed_state})",
+                     failed_state)
+            a.shot("driver-g06-failed")
+            # عودة الاتصال من لوحة المحاكاة — الورقة النمطية تحجب شريط
+            # النسخة فتُغلق أولًا (مع أي ورقة تحتها)، ثم يُفتح الإبلاغ
+            # مجددًا ويُرسل السبب نفسه بعد عودة الاتصال (U10 عند اللمس:
+            # الإغلاق يفقد المسودة فالإعادة كتابة السبب من جديد).
+            close_any_sheet(page)
+            close_any_sheet(page)
+            time.sleep(0.6)
+            open_sim_panel(a)
+            t_pt = page.evaluate(
+                "(() => { const t = [...document.querySelectorAll('.mds-toggle')].find((e) => e.textContent.includes('بلا اتصال'));"
+                " const i = t && t.querySelector('input'); if (!i) return null; const r = i.getBoundingClientRect();"
+                " return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()"
+            )
+            if t_pt:
+                page.touchscreen.tap(t_pt["x"], t_pt["y"])
+                time.sleep(0.4)
+            page.locator(".sim-panel .mds-sheet-close button").first.tap(timeout=8000)
+            time.sleep(0.8)
+            banner_gone = page.evaluate("(() => !document.querySelector('.sim-status-banner'))()")
+            a.record("G-07", "اللافتة تسقط بعودة الاتصال",
+                     f"اللافتة اختفت ({banner_gone})",
+                     banner_gone)
+            # البلاغ نفسه يُرسل بعد عودة الاتصال — فينجح وتُغلق الورقة.
+            a.tap('.mds-context-bar button[aria-label*="خيارات"]', "قائمة ⋯ (إبلاغ ثانٍ)")
+            time.sleep(0.6)
+            a.tap('.mds-sheet .mds-object-row:has-text("بلّغ الإدارة")', "بند «بلّغ الإدارة» (بعد عودة الاتصال)")
+            time.sleep(0.8)
+            a.tap('.mds-sheet label.mds-radio-row:has-text("جاء شخص آخر، أو سيارة أخرى")', "سبب: «جاء شخص آخر، أو سيارة أخرى»")
+            time.sleep(0.4)
+            a.tap('.mds-sheet button:has-text("أرسل البلاغ")', "«أرسل البلاغ» (بعد عودة الاتصال)")
+            time.sleep(1.8)
+            sent_ok = a.wait_no_sheet()
+            a.record("G-06", "البلاغ يُرسل بعد عودة الاتصال",
+                     f"الإرسال نجح والورقة أُغلقت ({sent_ok})",
+                     sent_ok)
+            # A-10 seed: اعتراض السائق على «لم يحضر» — الحجز 20770 من سجلّه.
+            a.tap('button[aria-label*="رجوع"]', "رجوع من تفاصيل الحجز")
+            time.sleep(0.6)
+            a.tap('.mds-tab-bar button:has-text("سجلّي")', "تبويب «سجلّي» (D-11)")
+            time.sleep(0.7)
+            a.tap('.mds-order-row:has-text("20770")', "صف 20770 «لم يكتمل» (A-10)")
+            time.sleep(0.9)
+            obj_card = page.locator('.mds-next-action-card button', has_text="غير صحيح").count()
+            a.record("A-10", "بطاقة «لم يحضر» عند السائق",
+                     f"تفاصيل الحجز ({a.body()}) وبطاقتها بفعل «غير صحيح» ({obj_card})",
+                     a.body() == "driverBooking" and obj_card == 1)
+            a.tap('.mds-next-action-card button:has-text("غير صحيح")', "«غير صحيح» (D-10.6)")
+            time.sleep(0.8)
+            s = a.wait_sheet()
+            a.record("A-10", "ورقة اعتراض السائق",
+                     f"ورقة «{s['label'] if s else '—'}»",
+                     bool(s and s["label"] == "هل تعترض على أنك لم تحضر؟"))
+            a.tap('.mds-sheet button:has-text("اعترض")', "«اعترض» (A-10)")
+            time.sleep(0.9)
+            a.record("A-10", "الاعتراض ذهب إلى الإدارة",
+                     f"الورقة أُغلقت ({a.wait_no_sheet()}) — قراره للمراجع في A-08",
+                     a.wait_no_sheet())
+            # A-04 seed: عدّل معلوماتي (D-16) — يعلّق التعديل للمراجعة.
+            a.tap('button[aria-label*="رجوع"]', "رجوع من تفاصيل الحجز")
+            time.sleep(0.6)
+            a.tap('.mds-tab-bar button:has-text("ملفي")', "تبويب «ملفي» (D-13)")
+            time.sleep(0.7)
+            a.tap('button:has-text("عدّل معلوماتي")', "«عدّل معلوماتي» (D-16)")
+            time.sleep(0.8)
+            a.record("A-04", "D-16 عدّل معلوماتي",
+                     f"الشاشة {a.body()} — «حتى توافق الإدارة، يبقى ملفك بالمعلومات الحالية»",
+                     a.body() == "driverEdit" and a.has("حتى توافق الإدارة"))
+            a.fill('input[aria-label="الاسم"]', "عمر راشد الزعبي")
+            time.sleep(0.4)
+            a.tap('.mds-action-bar button:has-text("أرسل للمراجعة")', "«أرسل للمراجعة» (D-16)")
+            time.sleep(0.8)
+            a.record("A-04", "التعديل أُرسل للمراجعة",
+                     f"رجع إلى ملفه ({a.body()}) — شارة «بانتظار المراجعة» ({a.has('بانتظار المراجعة')})",
+                     a.body() == "driverMine" and a.has("بانتظار المراجعة"))
+            # عودة إلى المراجع على البيانات نفسها.
+            a.tap(".mds-project-switcher", "مربع الحساب (خروج السائق)")
+            a.wait_panel()
+            a.tap('.mds-side-panel .mds-object-row:has-text("سجّل الخروج")', "«سجّل الخروج» (البيانات تبقى)")
+            time.sleep(1.0)
+            page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
+            page.locator('[data-sim-role-screen] .mds-object-row:has-text("مراجعة المنصة")').first.tap()
+            page.wait_for_selector('[data-sim-screen-body="review"]', timeout=8000)
+            time.sleep(3.6)
+            close_any_sheet(page)
+            a.tap('.mds-tab-bar button:has-text("التوصيل")', "تبويب «التوصيل» (عودة الإدارة)")
+            time.sleep(0.8)
+            # A-04: مهمة «تعديلات الملفات» تفتح مراجعة التعديل — الحالي
+            # والجديد متجاورين (ر-أ2) — والقبول فوري.
+            a.tap('.sim-rows .mds-object-row:has-text("تعديلات الملفات")', "مهمة «تعديلات الملفات» (A-04)")
+            time.sleep(0.8)
+            a.record("A-04", "مراجعة تعديل الملف",
+                     f"الشاشة {a.body()} · «ما تغيّر» بالحالي والجديد متجاورين",
+                     a.body() == "adminDriverReview" and a.has("ما تغيّر") and a.has("الجديد: عمر راشد الزعبي"))
+            a.tap('.mds-action-bar button:has-text("اقبل التعديل")', "«اقبل التعديل» (A-04)")
+            time.sleep(0.9)
+            a.record("A-04", "قبول التعديل",
+                     f"عاد إلى A-01 ({a.body()}) — التعديل نُفّذ",
+                     a.body() == "deliveryAdmin")
+            # A-10: اعتراض 20770 لدى الإدارة — قراره بملاحظته الإلزامية.
+            a.tap('.sim-rows .mds-object-row:has-text("اعتراضات")', "مهمة «اعتراضات» (A-10)")
+            time.sleep(0.8)
+            obj_rows = a.count('.sim-rows .mds-object-row')
+            a.record("A-08", "اعتراضات الإدارة",
+                     f"اعتراض الحجز 20770 ظهر ({a.has('اعتراض الحجز 20770')})",
+                     a.body() == "adminHoldings" and obj_rows == 1 and a.has("اعتراض الحجز 20770"))
+            a.tap('.sim-rows .mds-object-row:has-text("اعتراض الحجز 20770")', "صف الاعتراض (A-10)")
+            time.sleep(0.8)
+            s = a.wait_sheet()
+            dec_disabled = page.evaluate("(() => { const b = [...document.querySelectorAll('.mds-sheet button')].find((x) => x.textContent.includes('أرسل القرار')); return b ? b.disabled : null; })()")
+            a.record("A-10", "ورقة قرار الاعتراض",
+                     f"ورقة «{s['label'] if s else '—'}» — ثبّت أو ألغِ بملاحظة إلزامية، والزر معطل قبلهما ({dec_disabled})",
+                     bool(s and s["label"] == "اعتراض على «لم يحضر»" and dec_disabled is True))
+            a.tap('.mds-sheet label.mds-radio-row:has-text("ألغِ")', "القرار: «ألغِ «لم يحضر»»")
+            time.sleep(0.4)
+            a.fill('.mds-sheet textarea', "تحققنا مع الطرفين: السائق حضر واستلم الغرض.")
+            time.sleep(0.4)
+            a.tap('.mds-sheet button:has-text("أرسل القرار")', "«أرسل القرار» (A-10)")
+            time.sleep(0.9)
+            a.record("A-10", "القرار أُرسل",
+                     f"الورقة أُغلقت ({a.wait_no_sheet()}) والاعتراض خرج من الطابور",
+                     a.wait_no_sheet() and not a.has("اعتراض الحجز 20770"))
+            a.tap('button[aria-label*="رجوع"]', "رجوع إلى A-01")
+            time.sleep(0.5)
+            # G-06 (الختام): البلاغ لدى الإدارة — ورقته و«عولج».
+            a.tap('.sim-rows .mds-object-row:has-text("بلاغات")', "مهمة «بلاغات» (G-06)")
+            time.sleep(0.8)
+            rep_rows = a.count('.sim-rows .mds-object-row')
+            a.record("G-06", "البلاغ وصل الإدارة",
+                     f"بلاغ السائق عن الحجز 20912 ظهر ({a.has('20912')}) بفلتر «بلاغات»",
+                     a.body() == "adminHoldings" and rep_rows == 1 and a.has("بلاغ من سائق") and a.has("20912"))
+            a.tap('.sim-rows .mds-object-row >> nth=0', "صف البلاغ (G-06)")
+            time.sleep(0.7)
+            s = a.wait_sheet()
+            a.record("G-06", "ورقة البلاغ",
+                     f"ورقة «{s['label'] if s else '—'}» بسببه وحجزه",
+                     bool(s and s["label"] == "البلاغ" and a.has("جاء شخص آخر، أو سيارة أخرى")))
+            a.tap('.mds-sheet button:has-text("عولج")', "«عولج» (G-06)")
+            time.sleep(0.8)
+            a.record("G-06", "البلاغ عولج",
+                     f"خرج من الطابور ({not a.has('بلاغ من سائق')})",
+                     not a.has("بلاغ من سائق"))
 
         # ═══ الزائر ═══════════════════════════════════════════════════════
         if only in (None, "guest"):
@@ -1344,6 +1882,58 @@ def main():
             a.record("سوق الزائر", "بطاقة العرض", f"ورقة التفاصيل تفتح ({s['label'] if s else '—'})", s is not None)
             a.close_by_scrim("إغلاق")
             a.shot("guest-market")
+
+            # ── S-مراجع (خطة 1.4): G-01/V-04 — الزائر ينشئ حسابًا ─────────
+            # من مبدّل الزائر «دليل السائقين» (V-01) إلى ملف السائق (V-02)
+            # فبوابة الدخول (V-03) فاختيار الاستعمال (G-01) فالمشروع
+            # السريع (V-04) — وينتهي في واجهة المالك باسم مشروعه.
+            a.tap('.mds-segmented button:has-text("دليل السائقين")', "مبدّل «دليل السائقين» (V-01)")
+            time.sleep(0.7)
+            v01 = a.has("التوصيل لأصحاب المشاريع") and a.has("سجّل الدخول وقدّم")
+            a.record("V-01", "دليل السائقين للزائر",
+                     f"شريط المعلومة وبطاقة «هل أنت سائق؟» ({v01}) — والقلب المكشوف عيب مكوّن مسجّل (#39)",
+                     v01)
+            a.shot("guest-directory")
+            a.tap('.mds-driver-card:has-text("عمر الزعبي")', "بطاقة عمر الزعبي (V-02)")
+            time.sleep(0.8)
+            v02 = a.has("احجز توصيلاً") and a.has("سجّل الدخول لترى الرقم")
+            a.record("V-02", "ملف السائق للزائر",
+                     f"الرقم لا يُرسل — رابط «سجّل الدخول لترى الرقم» وزر «احجز توصيلاً» ({v02})",
+                     v02)
+            a.tap('button:has-text("احجز توصيلاً")', "«احجز توصيلاً» (V-03)")
+            time.sleep(0.8)
+            s = a.wait_sheet()
+            a.record("V-03", "بوابة الدخول",
+                     f"ورقة «{s['label'] if s else '—'}» بـGoogle ورابط «أنشئ حسابًا»",
+                     bool(s and s["label"] == "سجّل الدخول لتحجز" and a.has("أنشئ حسابًا")))
+            a.tap('button:has-text("أنشئ حسابًا")', "«أنشئ حسابًا» → G-01")
+            time.sleep(0.9)
+            cont_disabled = page.evaluate("(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'متابعة'); return b ? b.disabled : null; })()")
+            a.record("G-01", "كيف تريد استعمال Micro؟",
+                     f"الشاشة {a.body()} · «متابعة» معطلة حتى يُختار ({cont_disabled}) والراديو بثلاثته",
+                     a.body() == "usageChoice" and cont_disabled is True and a.has("لدي مشروع") and a.has("سائق") and a.has("الاثنان"))
+            a.shot("guest-g01-usage")
+            a.tap('label.mds-radio-row:has-text("لدي مشروع")', "اختيار «لدي مشروع» (G-01)")
+            time.sleep(0.5)
+            a.tap('button:has-text("متابعة")', "«متابعة» → V-04")
+            time.sleep(0.9)
+            a.record("V-04", "مشروع جديد بسرعة",
+                     f"الشاشة {a.body()} · حقل واحد و«أنشئ المشروع»",
+                     a.body() == "quickProject" and a.has("أنشئ المشروع"))
+            # الحقل الفارغ: الخطأ الصادق قبل الإنشاء (U7).
+            a.tap('button:has-text("أنشئ المشروع")', "«أنشئ المشروع» بلا اسم")
+            time.sleep(0.5)
+            a.record("V-04", "الاسم إلزامي",
+                     f"الخطأ «اكتب اسم المشروع.» ظهر ({a.has('اكتب اسم المشروع.')})",
+                     a.has("اكتب اسم المشروع."))
+            a.fill('input[aria-label="اسم المشروع"]', "مخبز الساحل")
+            time.sleep(0.4)
+            a.tap('button:has-text("أنشئ المشروع")', "«أنشئ المشروع» (V-04)")
+            time.sleep(1.2)
+            a.record("G-01/V-04", "دخل واجهة المالك باسم مشروعه",
+                     f"الشاشة {a.body()} والمشروع «مخبز الساحل» في رأسها ({a.has('مخبز الساحل')})",
+                     a.body() == "today" and a.has("مخبز الساحل"))
+            a.shot("guest-v04-owner")
 
         # ═══ تغيير الدور من اللوحة + «ابدأ من جديد» ═══════════════════════
         if only is None:

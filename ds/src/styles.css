@@ -5,8 +5,9 @@
  * shared classes (error-row, card-shell — the latter from DIAGNOSIS-PHONE
  * #18: the card shell must never ride a component module again — and
  * one-line, the shared one-line «…» anatomy the big merge #2 deduplicated
- * from RouteLine and SegmentedControl). Component CSS files join here
- * from S3 onward.
+ * from RouteLine and SegmentedControl — and isolate, the shared LTR
+ * isolation of R3's dates/times/phones (#61: one helper, not copies).
+ * Component CSS files join here from S3 onward.
  */
 @import './base.css';
 @import './tokens/tokens.css';
@@ -15,3 +16,4 @@
 @import './error-row.css';
 @import './card-shell.css';
 @import './one-line.css';
+@import './isolate.css';

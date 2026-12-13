@@ -603,6 +603,39 @@ def run(gate: Gate, target, args):
                                 # settled page.
                                 page.wait_for_timeout(60)
                                 disabled = page.evaluate(SNAPSHOT_JS, arg)
+                                if disabled is None:
+                                    # SNAPSHOT_JS null = the node is GONE (a
+                                    # real interactive specimen: pressing the
+                                    # mic started recording and the row became
+                                    # a bar — the DOM the app's user lives
+                                    # in). "Gone" is not silence: resolve
+                                    # once more (the specimen rebuilds the
+                                    # row), and a node that exists and stays
+                                    # disabled-silent is the only real
+                                    # violation. Measured on the mic specimen
+                                    # (DBG: disable=None live=None) — folding
+                                    # vanish into silence mislabeled an
+                                    # honest IconButton.
+                                    fresh = page.evaluate(RESOLVE_JS, arg)
+                                    if fresh:
+                                        page.wait_for_timeout(120)
+                                        base2 = page.evaluate(SNAPSHOT_JS, arg)
+                                        if base2 is not None:
+                                            page.evaluate(
+                                                "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
+                                                "if (!el && args.path) { el = document.querySelector(args.path);"
+                                                "if (el) el.setAttribute('data-ds-state-probe', String(args.i)); }"
+                                                "if (el) el.disabled = true; }", arg)
+                                            page.wait_for_timeout(80)
+                                            disabled = page.evaluate(SNAPSHOT_JS, arg)
+                                            if disabled is not None and disabled != base2:
+                                                disabled = "changed"
+                                            base = base2
+                                    if disabled is None:
+                                        problems.append(
+                                            f"<button> «{el['text']}» vanished from the page before the :disabled probe (23.2)")
+                                        page.evaluate(CLEANUP_JS)
+                                        continue
                                 if disabled is not None and disabled == base:
                                     # The specimen may have REMOUNTED between the
                                     # press and this snapshot (stage honest loop):

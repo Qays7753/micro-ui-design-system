@@ -25,9 +25,14 @@ const DAYS = [
 describe('AgendaList (BATCH2-SPECS §3.4)', () => {
   it('renders one heading per day with its row count', () => {
     render(<AgendaList items={DAYS} />);
-    expect(screen.getByText('اليوم · خميس 27/11')).not.toBeNull();
-    expect(screen.getByText('غداً · جمعة 28/11')).not.toBeNull();
+    // R3 (#61): the heading's date rides the LTR isolation, so the label
+    // is a bdi + text pair — the heading's own text is the assertable one.
+    const labels = [...document.querySelectorAll('.mds-agenda-list-heading > span')];
+    expect(labels.map((h) => h.textContent)).toContain('اليوم · خميس 27/11');
+    expect(labels.map((h) => h.textContent)).toContain('غداً · جمعة 28/11');
     expect(document.querySelectorAll('.mds-agenda-list-count').length).toBe(2);
+    // the isolation itself: the date is a bdi dir=ltr inside the heading
+    expect(labels[0].querySelector('bdi[dir="ltr"]')?.textContent).toBe('27/11');
   });
 
   it('no heading without rows (ق1): empty days are dropped', () => {

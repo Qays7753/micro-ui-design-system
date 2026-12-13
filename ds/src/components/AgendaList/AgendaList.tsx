@@ -14,6 +14,7 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import { EmptyState } from '../EmptyState/index';
 import { ObjectRow } from '../ObjectRow/index';
 import { Skeleton } from '../Skeleton/index';
@@ -131,7 +132,9 @@ export function AgendaList({
       {days.map((day) => (
         <div className="mds-agenda-list-group" key={day.label} data-agenda-date={day.label}>
           <h4 className="mds-agenda-list-heading">
-            <span>{day.label}</span>
+            {/* R3 (check 21): the pinned heading («اليوم · 06/12/2026») —
+                the date isolated, the word outside. */}
+            <span>{IsolatedText({ text: day.label })}</span>
             <span className="mds-agenda-list-count">
               {t('sr.listSeparator')}{day.rows.length}
             </span>

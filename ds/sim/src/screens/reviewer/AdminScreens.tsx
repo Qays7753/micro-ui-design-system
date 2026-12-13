@@ -706,14 +706,17 @@ export function AdminSuspendScreen() {
     );
   }
 
-  // فحص قبل التأكيد (ر-أ6): الأغراض، والمبالغ، والحجوزات التي ستُلغى.
+  // فحص قبل التأكيد (ر-أ6): الأغراض، والمبالغ، والطلبات التي ستُلغى —
+  // والمؤكدة تستمر (نمط A-15: سائقها يلغيها بنفسه بلا أن يُحتسب عليه،
+  // والمخفّض admin/suspendDriver يلغي المنتظرة وحدها فالصفحة صادقة معه).
   const withGoods = state.bookings.filter((b) => b.driverId === driver.id && b.state === 'withDriver');
   const codPending = state.bookings.filter(
     (b) => b.driverId === driver.id && (b.state === 'delivered' || b.state === 'withDriver') && b.cod && !b.cod.collectedByDriver,
   );
   const toCancel = state.bookings.filter(
-    (b) => b.driverId === driver.id && (b.state === 'awaitingDriver' || b.state === 'awaitingPriceApproval' || b.state === 'confirmed'),
+    (b) => b.driverId === driver.id && (b.state === 'awaitingDriver' || b.state === 'awaitingPriceApproval'),
   );
+  const confirmed = state.bookings.filter((b) => b.driverId === driver.id && b.state === 'confirmed');
 
   return (
     <div className="sim-screen" data-sim-screen-body="adminSuspend">
@@ -741,6 +744,15 @@ export function AdminSuspendScreen() {
                 label="حجوزات ستُلغى"
                 caption={toCancel.length ? toCancel.map((b) => `الحجز ${bookingNumber(b.id)}`).join(' · ') : 'لا حجوزات ستُلغى.'}
                 value={String(toCancel.length)}
+              />
+              <ObjectRow
+                label="حجوزات تستمر"
+                caption={
+                  confirmed.length
+                    ? confirmed.map((b) => `الحجز ${bookingNumber(b.id)}`).join(' · ') + ' — مؤكدة، يلغيها سائقها بنفسه'
+                    : 'لا حجوزات مؤكدة.'
+                }
+                value={String(confirmed.length)}
               />
             </div>
           </Surface>
@@ -830,7 +842,7 @@ export function AdminHoldingsScreen() {
                     label={`اعتراض الحجز ${bookingNumber(b.id)}`}
                     caption={`${projectNameOf(b)} · اعترض السائق على «لم يحضر»`}
                     trailing={<StatusBadge tone="problem" label="اعتراض" />}
-                    onPress={() => dispatch({ type: 'ui/openSheet', id: `objection:${b.id}` })}
+                    onPress={() => dispatch({ type: 'ui/openSheet', id: `adminObjection:${b.id}` })}
                   />
                 ))
               : null}
@@ -841,7 +853,7 @@ export function AdminHoldingsScreen() {
                     label={`اعتراض على تقييم الحجز ${bookingNumber(b.id)}`}
                     caption={`${liveDriver(state.bookingDrivers, b.driverId)?.name ?? 'السائق'} · ${b.events.rating!.stars} من 5`}
                     trailing={<StatusBadge tone="problem" label="اعتراض تقييم" />}
-                    onPress={() => dispatch({ type: 'ui/openSheet', id: `objection:${b.id}` })}
+                    onPress={() => dispatch({ type: 'ui/openSheet', id: `adminObjection:${b.id}` })}
                   />
                 ))
               : null}

@@ -19,6 +19,7 @@
  * - Loading: the Skeleton row in the row's own shape (§0.2 item 1).
  */
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { MovementInIcon, MovementOutIcon } from '../../icons';
 import { EntityMark } from '../EntityMark/index';
@@ -128,7 +129,14 @@ export function MovementRow({
           <Money value={value} flow={direction} />
         </span>
         <span className="mds-object-row-time mds-type-caption">
-          {draft ? <StatusBadge tone="waiting" label={t('state.draft')} /> : trailing ?? time}
+          {/* R3 (check 21): the row's time digits isolated LTR («11:05 ص»). */}
+          {draft ? (
+            <StatusBadge tone="waiting" label={t('state.draft')} />
+          ) : typeof (trailing ?? time) === 'string' ? (
+            IsolatedText({ text: (trailing ?? time) as string })
+          ) : (
+            (trailing ?? time)
+          )}
         </span>
       </span>
     </button>

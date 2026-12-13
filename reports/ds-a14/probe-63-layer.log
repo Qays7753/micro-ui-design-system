@@ -1,0 +1,11 @@
+target: http://127.0.0.1:39707/standalone.html?view=catalog&tools=1
+check28 static — raw z-index outside layer.*: 10 ['ds/src/components/ContextBar/ContextBar.css:207 (1)', 'ds/src/components/FilterChips/FilterChips.css:135 (1)', 'ds/src/components/InlineBanner/InlineBanner.css:69 (auto)', 'ds/src/components/NotificationCenter/NotificationCenter.css:16 (1)', 'ds/src/components/ObjectCard/ObjectCard.css:107 (2)']
+[chromium] DataTable sticky th paints above cells: {'ok': True, 'hit': ''}
+[chromium] ChartCompare badge above bars: {'ok': True, 'hit': 'mds-money-integer'}
+[chromium] ChartLine badge above plot: {'ok': True, 'hit': 'mds-money-integer'}
+[chromium] ChartBars scrub badge above bar: {'ok': True, 'hit': 'mds-money-integer'}
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+[webkit] DataTable sticky th paints above cells: {'ok': True, 'hit': ''}
+[webkit] ChartCompare badge above bars: {'ok': True, 'hit': 'mds-money-integer'}
+[webkit] ChartLine badge above plot: {'ok': True, 'hit': 'mds-money-integer'}
+[webkit] ChartBars scrub badge above bar: {'ok': True, 'hit': 'mds-money-integer'}

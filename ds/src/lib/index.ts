@@ -32,6 +32,11 @@ export {
   type UsePressResult,
 } from './use-press';
 export {
+  IsolatedText,
+  splitIsolatedRuns,
+  type IsolatedRun,
+} from './isolate';
+export {
   useVisualViewport,
   type VisualViewportState,
 } from './use-visual-viewport';

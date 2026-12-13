@@ -124,7 +124,9 @@
   inset-inline: 0;
   display: flex;
   justify-content: center;
-  z-index: 1;
+  /* F12.4: no layer outside layer.* — the content-layer token over the
+     bars (the Gallery precedent). */
+  z-index: var(--mds-layer-content);
 }
 
 .mds-chart-compare-label {

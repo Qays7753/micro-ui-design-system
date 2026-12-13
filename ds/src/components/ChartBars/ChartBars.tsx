@@ -25,6 +25,7 @@
  */
 import { useLayoutEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
 import type { ChartBarItem, ChartBarsProps } from './ChartBars.types';
 import './ChartBars.css';
@@ -212,7 +213,10 @@ export function ChartBars({
             ) : null}
             <span className="mds-chart-bars-label">
               {labelMode === 'ends' && i !== 0 && i !== latest ? null : (
-                <span className="mds-chart-bars-label-text mds-type-caption">{d.label}</span>
+                <span className="mds-chart-bars-label-text mds-type-caption">
+                  {/* R3 (check 21): the axis date («23/11») isolated LTR. */}
+                  {IsolatedText({ text: d.label })}
+                </span>
               )}
             </span>
           </span>

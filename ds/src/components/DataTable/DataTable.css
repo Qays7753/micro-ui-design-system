@@ -29,6 +29,11 @@
      below hides the bar there; the FilterChips precedent. */
   /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
   scrollbar-width: none;
+  /* L9 (horizontal lists): the wide table rides the strips' discipline —
+     proximity stop (no jump after a short fling) with the start of a
+     column row landing on the screen-margin content line. */
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--mds-layout-screen-margin-phone);
 }
 
 .mds-data-table-scroll::-webkit-scrollbar {
@@ -42,6 +47,16 @@
   border-spacing: 0;
   width: 100%;
   text-align: start;
+  /* L9: the table is the strip's one item — its start edge is the snap
+     point that lands on the scroll-padding content line. The END edge
+     rides along (start end): the table is wider than the snapport, and
+     a start-only point is unreachable in RTL (it sits past the scroll
+     start) — WebKit then has ONE clamped point and its scrolling locks
+     (measured: the wheel moves with snap off and freezes with it on;
+     Chromium rides the spec's area>snapport free positions). start end
+     keeps a second reachable point on WebKit without changing
+     Chromium's free continuous scroll. */
+  scroll-snap-align: start end;
 }
 
 /* The header row: label-strong in text-secondary (§1.16-2), the hairline
@@ -90,7 +105,10 @@
   position: sticky;
   inset-inline-start: 0;
   background-color: var(--mds-color-surface);
-  z-index: 1;
+  /* F12.4: no layer outside layer.* — the sticky column rides the content
+     layer token above the scrolling cells (the Gallery precedent: an
+     explicit content-layer order, not a raw value). */
+  z-index: var(--mds-layer-content);
 }
 
 /* 23.16: the sticky column's END hairline (line-table) appears ONLY while

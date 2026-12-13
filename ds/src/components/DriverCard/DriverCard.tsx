@@ -27,6 +27,7 @@
 import { useState } from 'react';
 import { t } from '../../i18n/ar';
 import { FavoriteIcon, RatingIcon, RouteIcon } from '../../icons';
+import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { StatusBadge } from '../StatusBadge/index';
 import type { DriverCardProps } from './DriverCard.types';
@@ -131,7 +132,10 @@ export function DriverCard({
         {routeHint ? (
           <span className="mds-driver-card-route-hint">
             <StatusBadge tone="info" label={t('driver.fixedRoute')} icon={<RouteIcon size={14} weight="bold" aria-hidden="true" />} />
-            <span className="mds-driver-card-route-time mds-type-caption">{routeHint.day} {routeHint.time}</span>
+            {/* R3 (check 21): the route's time digits isolated LTR. */}
+            <span className="mds-driver-card-route-time mds-type-caption">
+              {IsolatedText({ text: `${routeHint.day} ${routeHint.time}` })}
+            </span>
           </span>
         ) : null}
       </div>

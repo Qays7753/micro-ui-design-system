@@ -13,6 +13,7 @@
  * - Loading: the Skeleton row in the row's own shape (§0.2 item 1).
  */
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { TransferIcon } from '../../icons';
 import { EntityMark } from '../EntityMark/index';
@@ -114,7 +115,8 @@ export function TransferRow({
         <span className="mds-object-row-value mds-type-amount-row">
           <Money value={value} flow="transfer" />
         </span>
-        {time ? <span className="mds-object-row-time mds-type-caption">{time}</span> : null}
+        {/* R3 (check 21): the row's time digits isolated LTR. */}
+        {time ? <span className="mds-object-row-time mds-type-caption">{IsolatedText({ text: time })}</span> : null}
       </span>
     </button>
   );

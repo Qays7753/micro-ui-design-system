@@ -18,6 +18,7 @@
  */
 import { useState } from 'react';
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import { CalendarIcon, ExpandIcon, FieldErrorIcon } from '../../icons';
 import { MonthGrid } from '../MonthGrid/index';
 import { formatDateParts } from '../../lib/format-period';
@@ -88,7 +89,9 @@ export function DateLine({
         <span className="mds-date-line-icon" aria-hidden="true">
           <CalendarIcon size={20} weight="regular" />
         </span>
-        <span className="mds-date-line-text">{text}</span>
+        {/* R3 (check 21): the line's date («التاريخ: 20/11/2026»)
+            isolated digits, the word outside. */}
+        <span className="mds-date-line-text">{IsolatedText({ text })}</span>
         <span
           className={['mds-date-line-chevron', open ? 'mds-date-line-chevron--open' : ''].join(' ')}
           aria-hidden="true"

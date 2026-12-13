@@ -18,6 +18,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { MoreIcon } from '../../icons';
 import { Money } from '../Money/index';
@@ -262,14 +263,18 @@ export function OrderRow({
           <span className="mds-order-row-swipe-label mds-type-caption-strong">{swipeAction.label}</span>
         </button>
       ) : null}
-      <span className="mds-visually-hidden">{sr}</span>
+      {/* R3 (check 21): the reader text carries the caption's times too —
+          the same shared isolation keeps its digits whole. */}
+      <span className="mds-visually-hidden">{IsolatedText({ text: sr })}</span>
     </div>
   );
 }
 
 /** One caption part as a node (ن-خ5). */
 function partToNode(part: string | OrderCaptionPart, mode: 'compact' | 'detailed'): React.ReactNode {
-  if (typeof part === 'string') return part;
+  // R3 (check 21): a string part's date/time digits («الجلب 11:30 ص»)
+  // ride the shared LTR isolation; node parts own their own spans.
+  if (typeof part === 'string') return IsolatedText({ text: part });
   return (
     <>
       {part.label ? `${part.label} ` : ''}
