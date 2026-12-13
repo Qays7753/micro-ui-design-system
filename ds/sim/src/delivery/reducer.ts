@@ -115,14 +115,10 @@ function bookingFromDraft(state: SimState, draft: DeliveryAction & { type: 'book
 export function deliveryReducer(state: SimState, action: DeliveryAction): SimState {
   switch (action.type) {
     // ── الواجهة العابرة (O-01/O-02/O-05/D) ──
-    case 'delivery/segment':
-      return ui(state, { segment: action.segment });
     case 'delivery/filters':
       return ui(state, { filters: { ...state.delivery.filters, ...action.patch } });
     case 'delivery/filtersClear':
-      return ui(state, { filters: { from: '', to: '', day: [], vehicle: '', favoritesOnly: false } });
-    case 'delivery/filterSheet':
-      return ui(state, { filterSheet: action.which });
+      return ui(state, { filters: { from: '', to: '', day: '', vehicle: '', favoritesOnly: false } });
     case 'delivery/openDriver':
       return ui(state, { openDriverId: action.id });
     case 'delivery/openBooking':

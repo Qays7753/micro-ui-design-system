@@ -136,6 +136,7 @@ test('D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفع
   renderApp();
   await press(screen.getByText('ورشة الياسمين للخياطة'));
   await press(screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!);
+  await press(screen.getByRole('button', { name: 'دليل السائقين' }));
   await press(screen.getByText('عمر الزعبي'));
   await press(screen.getByText('احجز عمر الزعبي'));
   const type = (label: RegExp, value: string) => {

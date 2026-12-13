@@ -1583,32 +1583,61 @@ button.sim-later--tap {
 
 /* ل1 (خطة 1.1 O-01): كتلة أدوات واحدة — المبدّل والرقائق بفجوة أدوات
    (8) لا فاصل الأقسام (32)، فلا يبدوان قسمين منفصلين. */
-.sim-delivery-tools {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-8);
-}
-
-/* صف الفلاتر: رقائق المكوّن تتمرر أفقيًا و«امسح الكل» بعدها، والكل لاصق
-   تحت شريط السياق عند التمرير (O-01 البند 4 — layer.sticky على أرضية
-   الصفحة). */
-.sim-delivery-filters {
+/* صف خلايا الفلاتر (الملحق ب 1أ/P8 البند 1): يلتصق تحت الشريط عند
+   التمرير كما كان صف الرقائق (layer.sticky على أرضية الصفحة)، والخلايا
+   بلا تمرير أفقي (الفحص 44) على أرضية الصفحة كالأصل. */
+.sim-delivery-cells {
   position: sticky;
   top: 0;
   z-index: var(--mds-layer-sticky, 3);
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-8);
-  /* لا هامش خاص: فجوة الجسم بين الأبناء (section-to-section 32) تكفي —
-     الهامش السابق (12) كان يضاعفها فلا يقع 44 في مقياس المسافات (ف-م4). */
   background: var(--mds-color-canvas);
 }
 
-.sim-delivery-filters__row {
+/* سطر النتيجة (الملحق ب): العدد ثم «امسح الكل» (فلترين فأكثر) ثم رقاقة
+   التشغيل والإطفاء في نهايته — منطقة حية مهذّبة (1ج). */
+.sim-result-line {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--mds-space-8);
   min-width: 0;
+}
+
+.sim-result-line__count {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* رقاقة «المفضلون» تبديلاً (التشغيل والإطفاء ليس خلية — الملحق ب):
+   شكل رقاقة الفلر بمساحة لمس touch-min، والمشغّلة بلون المرساة
+   كالمحدد من الرقائق (aria-pressed). */
+.sim-fav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-layout-chip-gap);
+  box-sizing: border-box;
+  min-height: var(--mds-size-touch-min);
+  padding-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
+  padding-inline: 14px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--mds-color-surface);
+  box-shadow: inset 0 0 0 var(--mds-border-hairline) var(--mds-color-surface-edge);
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-fav-toggle--on {
+  color: var(--mds-color-on-anchor);
+  background-color: var(--mds-color-brand-anchor);
+  box-shadow: none;
 }
 
 /* الشبكة: عمودان على الهاتف (2.1.1) وواحد بخط 200%.
@@ -1639,14 +1668,6 @@ button.sim-later--tap {
 }
 
 /* سطر النتيجة (البند 5) — caption بلون ثانوي. */
-.sim-delivery-count {
-  margin: 0;
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-  color: var(--mds-color-text-secondary);
-}
-
 /* بطاقة «هل تعمل سائقاً؟» آخر القائمة (البند 7). */
 .sim-delivery-cta {
   display: flex;

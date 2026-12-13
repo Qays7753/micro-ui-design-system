@@ -25,7 +25,7 @@ import {
 } from './reviewer/AdminScreens';
 import { AdminSignalsScreen, AdminDocsScreen, AdminRoadScreen } from './reviewer/AdminTasks';
 import { UsageChoiceScreen, NotificationsSetupScreen, QuickProjectScreen } from './common/CommonScreens';
-import { DeliveryScreen } from './owner/DeliveryScreen';
+import { DeliveryScreen, DriverDirectoryScreen } from './owner/DeliveryScreen';
 import { DriverFileScreen } from './owner/DriverFileScreen';
 import { BookingDetailScreen } from './owner/BookingDetailScreen';
 import { BookingFormScreen } from './owner/BookingFormScreen';
@@ -61,7 +61,10 @@ export function ScreenRouter() {
     case 'driverBooking':
       return <DriverBookingScreen />;
     case 'myListings':
+    case 'savedListings':
       return <SupplierScreen />;
+    case 'driverDirectory':
+      return <DriverDirectoryScreen />;
     case 'review':
       return <ReviewScreen />;
     case 'reports':

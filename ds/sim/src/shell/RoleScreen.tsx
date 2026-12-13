@@ -28,7 +28,7 @@ import { hasUnseenWhatsNew } from '../whatsNew';
 const FIRST_SCREEN: Record<SimRole, Screen> = {
   owner: 'today',
   driver: 'driverOrders',
-  supplier: 'myListings',
+  supplier: 'market', // قرار 50: أفتح على «السوق»
   reviewer: 'review',
   guest: 'market',
 };

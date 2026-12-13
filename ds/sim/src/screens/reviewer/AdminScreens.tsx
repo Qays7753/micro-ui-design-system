@@ -163,14 +163,16 @@ function duplicateOf(phone: string, plate: string, state: ReturnType<typeof useS
 export function AdminDriverRequestsScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const [filter, setFilter] = useState<string[]>(['جديدة']);
+  // الملحق ب (الطوابير): رقائق الحالة بأعدادها صارت خلية «الحالة ▾» في
+  // سطر النتيجة — الأعداد شرحاً تحت كل خيار.
+  const [statusFilter, setStatusFilter] = useState('جديدة');
   const applicants = currentApplicants(state.driverApply, state.bookingDrivers, state.driversQueue, state.drivers);
   const hasEdit = state.driverProfileEdit !== null;
   // رقائق A-02 (مواصفة 3.3): الجديدة، ومعاد تقديمها، وتعديلات الملفات —
   // «معاد تقديمها» لا بيانات له في المحاكاة (لا يُتتبع عدد الإعادات) فعدده
   // صادق صفراً، و«تعديلات الملفات» شريحتها الحية تعديل D-16 المعلّق.
   const resubmitted = 0;
-  const rows: Array<Applicant | { id: string; name: string; line: string }> = filter.includes('تعديلات الملفات')
+  const rows: Array<Applicant | { id: string; name: string; line: string }> = statusFilter === 'تعديلات الملفات'
     ? hasEdit
       ? [{ id: 'edit', name: state.driverProfileEdit!.name, line: 'تعديل معلومات بانتظار المراجعة' }]
       : []
@@ -181,19 +183,40 @@ export function AdminDriverRequestsScreen() {
     <div className="sim-screen" data-sim-screen-body="adminDriverRequests">
       <SubBar name="طلبات السائقين" />
       <div className="sim-screen__body">
-        <FilterChips
-          label="فلتر الطلبات"
-          leading={[
-            { value: 'جديدة', label: `جديدة (${applicants.length})` },
-            { value: 'معاد تقديمها', label: `معاد تقديمها (${resubmitted})`, disabled: resubmitted === 0 },
-            { value: 'تعديلات الملفات', label: `تعديلات الملفات (${hasEdit ? 1 : 0})` },
-          ]}
-          value={filter}
-          onChange={(v) => setFilter(v.length ? [v[v.length - 1]!] : ['جديدة'])}
-        />
+        <div className="sim-result-line" role="status" aria-live="polite">
+          <p className="sim-result-line__count">
+            {filtered.length === 0 ? 'لا طلبات' : filtered.length === 1 ? 'طلب واحد' : filtered.length === 2 ? 'طلبان' : `${filtered.length} طلبات`}
+          </p>
+          <FilterChips
+            leading={[]}
+            layout="cells"
+            cells={[
+              {
+                value: statusFilter !== 'الكل' ? `status:${statusFilter}` : 'status',
+                label: 'الحالة',
+                selectedLabel: statusFilter !== 'الكل' ? statusFilter : undefined,
+                menu: {
+                  clearLabel: 'الكل',
+                  options: [
+                    { value: 'status:جديدة', label: 'جديدة', caption: `${applicants.length} طلباً` },
+                    { value: 'status:معاد تقديمها', label: 'معاد تقديمها', caption: `${resubmitted} طلباً`, disabled: resubmitted === 0 },
+                    { value: 'status:تعديلات الملفات', label: 'تعديلات الملفات', caption: `${hasEdit ? 1 : 0} تعديلاً` },
+                  ],
+                },
+              },
+            ]}
+            value={statusFilter !== 'الكل' ? [`status:${statusFilter}`] : []}
+            onChange={(next) => {
+              const hit = next.find((x) => x.startsWith('status:'));
+              setStatusFilter(hit ? hit.slice('status:'.length) : 'الكل');
+            }}
+            label="فلتر حالة الطلبات"
+            allLabel="الكل"
+          />
+        </div>
         {filtered.length ? (
           <Section
-            label={filter.includes('تعديلات الملفات') ? 'تعديلات الملفات' : 'قيد المراجعة'}
+            label={statusFilter === 'تعديلات الملفات' ? 'تعديلات الملفات' : 'قيد المراجعة'}
             caption={filtered.length}
             data-section-kind="needs-you"
           >
@@ -788,33 +811,52 @@ export function AdminHoldingsScreen() {
   // المرشح المفتوح من A-01 (مواصفة A-01: كل صف يفتح A-08 مفلترة).
   const preset = state.delivery.adminHoldingsFilter;
   const initial = preset === 'holdings' ? 'حجوزات' : preset === 'objections' ? 'اعتراضات' : preset === 'reports' ? 'بلاغات' : 'الكل';
-  const [filter, setFilter] = useState<string[]>([initial]);
+  // الملحق ب (P4): فلتر الحالة خلية في سطر النتيجة — لا صف رقائق يتمرر.
+  const [statusFilter, setStatusFilter] = useState(initial);
   const [openReport, setOpenReport] = useState<number | null>(null);
 
   const holdings = state.bookings.filter((b) => b.state === 'withAdmin');
   const noShowObjections = state.bookings.filter((b) => b.state === 'notDone' && b.events.driverObjectionAt);
   const ratingObjections = state.bookings.filter((b) => b.events.rating?.objection === 'pending');
   const reports = state.admin.reports;
-  const showHoldings = filter.includes('الكل') || filter.includes('حجوزات');
-  const showObjections = filter.includes('الكل') || filter.includes('اعتراضات');
-  const showReports = filter.includes('الكل') || filter.includes('بلاغات');
+  const showHoldings = statusFilter === 'الكل' || statusFilter === 'حجوزات';
+  const showObjections = statusFilter === 'الكل' || statusFilter === 'اعتراضات';
+  const showReports = statusFilter === 'الكل' || statusFilter === 'بلاغات';
   const total = holdings.length + noShowObjections.length + ratingObjections.length + reports.length;
 
   return (
     <div className="sim-screen" data-sim-screen-body="adminHoldings">
       <SubBar name="لدى الإدارة" />
       <div className="sim-screen__body">
-        <FilterChips
-          label="فلتر المهام"
-          leading={[
-            { value: 'الكل', label: `الكل (${total})` },
-            { value: 'حجوزات', label: `حجوزات (${holdings.length})` },
-            { value: 'اعتراضات', label: `اعتراضات (${noShowObjections.length + ratingObjections.length})` },
-            { value: 'بلاغات', label: `بلاغات (${reports.length})` },
-          ]}
-          value={filter}
-          onChange={(v) => setFilter(v.length ? [v[v.length - 1]!] : ['الكل'])}
-        />
+        <div className="sim-result-line" role="status" aria-live="polite">
+          <p className="sim-result-line__count">{total === 0 ? 'لا مهام' : total === 1 ? 'مهمة واحدة' : total === 2 ? 'مهمتان' : `${total} مهام`}</p>
+          <FilterChips
+            leading={[]}
+            layout="cells"
+            cells={[
+              {
+                value: statusFilter !== 'الكل' ? `status:${statusFilter}` : 'status',
+                label: 'الحالة',
+                selectedLabel: statusFilter !== 'الكل' ? statusFilter : undefined,
+                menu: {
+                  clearLabel: 'الكل',
+                  options: [
+                    { value: 'status:حجوزات', label: 'حجوزات', caption: `${holdings.length} حجزاً` },
+                    { value: 'status:اعتراضات', label: 'اعتراضات', caption: `${noShowObjections.length + ratingObjections.length} اعتراضاً` },
+                    { value: 'status:بلاغات', label: 'بلاغات', caption: `${reports.length} بلاغاً` },
+                  ],
+                },
+              },
+            ]}
+            value={statusFilter !== 'الكل' ? [`status:${statusFilter}`] : []}
+            onChange={(next) => {
+              const hit = next.find((x) => x.startsWith('status:'));
+              setStatusFilter(hit ? hit.slice('status:'.length) : 'الكل');
+            }}
+            label="فلتر حالة المهام"
+            allLabel="الكل"
+          />
+        </div>
         {total === 0 ? (
           <EmptyState label="لا شيء لدى الإدارة الآن." />
         ) : (

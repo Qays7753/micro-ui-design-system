@@ -12,17 +12,13 @@
  * (2.2.7) بلا سحب ولا ضغط مطول.
  */
 import {
-  ActionBar,
   AmountField,
   Button,
-  ChoiceGrid,
-  Checkbox,
   ContactBar,
   ObjectRow,
+  SelectedIcon,
   Radio,
   RatingStars,
-  Section,
-  SelectedIcon,
   Sheet,
   TextArea,
   InlineBanner,
@@ -30,13 +26,10 @@ import {
 } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { directoryDrivers, driverNumber, moneyD } from '../../data/bookings';
-import { driverMatchesFilters, } from './DeliveryScreen';
-import { driversCountWord } from '../../delivery/parts';
+import { driverNumber, moneyD } from '../../data/bookings';
 import { liveDriver } from '../../delivery/parts';
 import { moneyText } from '../parts';
 import { GOVERNORATES, WEEK_DAYS } from '../../delivery/types';
-import type { DeliveryFilters } from '../../delivery/types';
 
 /** أسباب 11.2 — إلغاء صاحب المشروع (قبل الجلب). */
 const OWNER_CANCEL_REASONS = [
@@ -531,106 +524,6 @@ export function ReportBookingSheet({ bookingId, onDismiss }: { bookingId?: strin
 
 /* ── O-02: ورقة الفلتر ──────────────────────────────────────────────── */
 
-export function FilterSheet({ onDismiss }: { onDismiss: () => void }) {
-  const state = useSim();
-  const dispatch = useSimDispatch();
-  // نسخة عمل عابرة: كل شيء يُطبق بـ«اعرض {N} سائقاً» وحده (خطة 1.2 —
-  // الشريط هو التطبيق؛ إغلاق الورقة بلا زر يترك الدليل كما كان).
-  const [pending, setPending] = useState<DeliveryFilters>(state.delivery.filters);
-  const patch = (p: Partial<DeliveryFilters>) => setPending({ ...pending, ...p });
-  const directory = directoryDrivers([...state.bookingDrivers]);
-  const count = directory.filter((d) => driverMatchesFilters(d, pending)).length;
-
-  // المحافظات: محافظة المشروع أولًا بعد «أي محافظة».
-  const projectGov = 'عمّان';
-  const govRows = (field: 'from' | 'to') => {
-    const rest = GOVERNORATES.filter((g) => g !== projectGov);
-    return (
-      <div className="sim-rows">
-        <ObjectRow
-          label="أي محافظة"
-          trailing={!pending[field] ? <SelectedIcon size={20} /> : undefined}
-          onPress={() => patch({ [field]: '' } as Partial<DeliveryFilters>)}
-        />
-        <ObjectRow
-          label={projectGov}
-          caption="محافظة مشروعك"
-          trailing={pending[field] === projectGov ? <SelectedIcon size={20} /> : undefined}
-          onPress={() => patch({ [field]: projectGov } as Partial<DeliveryFilters>)}
-        />
-        {rest.map((g) => (
-          <ObjectRow
-            key={g}
-            label={g}
-            trailing={pending[field] === g ? <SelectedIcon size={20} /> : undefined}
-            onPress={() => patch({ [field]: g } as Partial<DeliveryFilters>)}
-          />
-        ))}
-      </div>
-    );
-  };
-
-  // الأيام: اختيار متعدد بـCheckbox (P9/خطة 1.2) — «اليوم» الجمعة 27/11
-  // و«غداً» السبت (قرار 36؛ كان التعليقان على الأربعاء والخميس خطأ
-  // قديماً واليوم المثبت جمعة).
-  const days = WEEK_DAYS.map((d, i) => ({
-    day: d,
-    caption: i === 6 ? 'اليوم' : i === 0 ? 'غداً' : undefined,
-  }));
-
-  // السيارات: ChoiceGrid بقيمة «أي نوع» وأصناف الكونسبت §10.
-  const VEHICLES = [
-    { value: 'أي نوع', label: 'أي نوع' },
-    { value: 'بكب', label: 'بكب' },
-    { value: 'فان صغير', label: 'فان صغير' },
-    { value: 'سيارة صغيرة', label: 'سيارة صغيرة' },
-    { value: 'فان كبير', label: 'فان كبير' },
-    { value: 'شاحنة صغيرة', label: 'شاحنة صغيرة' },
-  ];
-
-  return (
-    <Sheet label="فلاتر الدليل" onDismiss={onDismiss}>
-      <div className="sim-sheet__body">
-        {pending.to ? <p className="sim-form-section__caption">يمكن أن تكون محافظة الجلب نفسها.</p> : null}
-        <Section label="من">{govRows('from')}</Section>
-        <Section label="إلى">{govRows('to')}</Section>
-        <Section label="اليوم">
-          <div className="sim-rows">
-            {days.map((d) => (
-              <Checkbox
-                key={d.day}
-                label={d.day}
-                caption={d.caption}
-                selected={pending.day.includes(d.day)}
-                onChange={(sel) =>
-                  patch({
-                    day: sel ? [...pending.day, d.day] : pending.day.filter((x) => x !== d.day),
-                  })
-                }
-              />
-            ))}
-          </div>
-        </Section>
-        <Section label="السيارة">
-          <ChoiceGrid
-            label="نوع السيارة"
-            items={VEHICLES}
-            value={pending.vehicle || 'أي نوع'}
-            onChange={(v) => patch({ vehicle: v === 'أي نوع' ? '' : v })}
-          />
-        </Section>
-      </div>
-      <ActionBar
-        label={`اعرض ${driversCountWord(count)}`}
-        onPress={() => {
-          dispatch({ type: 'delivery/filters', patch: pending });
-          onDismiss();
-        }}
-      />
-    </Sheet>
-  );
-}
-
 /* ── O-03: أريد سائقاً لهذا الطريق ──────────────────────────────────── */
 
 export function RoadRequestSheet({ onDismiss }: { onDismiss: () => void }) {
@@ -638,7 +531,7 @@ export function RoadRequestSheet({ onDismiss }: { onDismiss: () => void }) {
   const dispatch = useSimDispatch();
   const [from, setFrom] = useState(state.delivery.filters.from || 'عمّان');
   const [to, setTo] = useState(state.delivery.filters.to || 'الزرقاء');
-  const [day, setDay] = useState(state.delivery.filters.day[0] ?? '');
+  const [day, setDay] = useState(state.delivery.filters.day || '');
   const [sent, setSent] = useState(false);
   const [picking, setPicking] = useState<'from' | 'to' | 'day' | null>(null);
 

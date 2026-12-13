@@ -43,18 +43,29 @@ export const WEEK_DAYS: readonly string[] = [
   'الجمعة',
 ];
 
-/** O-01 المبدّل: «السائقون» أو «حجوزاتي» — نصف عمل التوصيل على بُعد ضغطة. */
-export type DeliverySegment = 'drivers' | 'bookings';
+/** أنواع سيارات الدليل (ب1/الملحق ب: قائمة «السيارة» 7 خيارات — أي نوع
+ *  + ستة أصناف يشرح كلًّا منها «ما تحمله»). أصناف المحاكاة الثلاثة
+ *  بحملها من بياناتها، والبقية على نمط قائمة الكونسبت §10 (ليست في
+ *  المستودع — تُوائم مع مصدرها عند وصوله). بترتيب السعة. */
+export const VEHICLE_TYPES: readonly { kind: string; carries: string }[] = [
+  { kind: 'سيارة صغيرة', carries: 'طرود صغيرة حتى نحو 80 كغ' },
+  { kind: 'بكب', carries: 'أغراض متوسطة حتى نحو 300 كغ' },
+  { kind: 'فان صغير', carries: 'أثاث خفيف وأغراض كبيرة حتى نحو 500 كغ' },
+  { kind: 'فان كبير', carries: 'أثاث وأغراض كثيرة حتى نحو 1000 كغ' },
+  { kind: 'شاحنة صغيرة', carries: 'حمولات كبيرة وأثاث كامل حتى نحو 1500 كغ' },
+  { kind: 'شاحنة', carries: 'منقولات كاملة وأثاث ثقيل حتى نحو 3000 كغ' },
+];
 
+/** O-01 المبدّل: «السائقون» أو «حجوزاتي» — نصف عمل التوصيل على بُعد ضغطة. */
 /** صف الفلاتر (O-01 البند 4) — القيمة الفارغة تعني «أي …». */
 export interface DeliveryFilters {
   /** «من: أي محافظة» حين ''. */
   from: string;
   /** «إلى: أي محافظة» حين ''. */
   to: string;
-  /** «اليوم: أي يوم» حين [] (أسماء أيام الأسبوع — اختيار متعدد:
-   *  O-02 بخطة 1.2 صار Checkbox). */
-  day: readonly string[];
+  /** «اليوم: أي يوم» حين '' — اختيار مفرد (ب6: القرار 2026-12-13؛
+   *  المربعات كانت خطأ تنفيذ، وقواعد الترتيب مبنية على يوم واحد). */
+  day: string;
   /** «السيارة: أي نوع» حين ''. */
   vehicle: string;
   /** «المفضلون» — تشغيل وإطفاء بلا ورقة. */
@@ -129,12 +140,8 @@ export const LOAD_CATEGORIES: readonly string[] = [
 
 /** شريحة واجهة التوصيل — كلها عابرة ولا تُحفظ مع الجلسة. */
 export interface DeliveryUiState {
-  /** O-01: المبدّل المفتوح («السائقون» افتراضيًا). */
-  segment: DeliverySegment;
   /** O-01: الفلاتر (تُحفظ على الجهاز في التطبيق — هنا عابرة في الجلسة). */
   filters: DeliveryFilters;
-  /** O-02: الفلتر المفتوح في الورقة ('from' | 'to' | 'day' | 'vehicle'). */
-  filterSheet: 'from' | 'to' | 'day' | 'vehicle' | null;
   /** O-04/V-02: السائق المفتوح ملفه. */
   openDriverId: string | null;
   /** O-10/D-06/D-09: الحجز المفتوح. */
@@ -172,10 +179,8 @@ export interface DeliveryUiState {
 /** الأفعال التي تحرّك طبقة التوصيل — تنضم إلى SimAction في المخفّض. */
 export type DeliveryAction =
   // ── واجهة O-01/O-02 ──
-  | { type: 'delivery/segment'; segment: DeliverySegment }
   | { type: 'delivery/filters'; patch: Partial<DeliveryFilters> }
   | { type: 'delivery/filtersClear' }
-  | { type: 'delivery/filterSheet'; which: DeliveryUiState['filterSheet'] }
   // ── فتح الشاشات العابرة ──
   | { type: 'delivery/openDriver'; id: string | null }
   | { type: 'delivery/openBooking'; id: string | null }

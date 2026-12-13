@@ -96,9 +96,14 @@ export function BookingDetailScreen() {
   // احجز الطلب نفسه (O-13) وأرسل لسائق آخر (وضع الاختيار) وطلب آخر للسائق.
   actions['احجز الطلب نفسه'] = () => dispatch({ type: 'ui/openSheet', id: `sameDriver:${b.id}` });
   actions['أرسل لسائق آخر'] = () => {
+    // وضع الاختيار: الشاشة نفسها، والفلاتر تبدأ من طريق الطلب (ب2).
     dispatch({ type: 'delivery/selection', selection: { kind: 'booking', id: b.id } });
+    dispatch({
+      type: 'delivery/filters',
+      patch: { from: b.from.governorate, to: b.to?.governorate ?? '' },
+    });
     dispatch({ type: 'ui/back' });
-    dispatch({ type: 'delivery/segment', segment: 'drivers' });
+    dispatch({ type: 'ui/navigate', screen: 'driverDirectory', kind: 'forward' });
   };
   actions['طلب آخر للسائق'] = () => {
     dispatch({ type: 'delivery/editOf', bookingId: null });

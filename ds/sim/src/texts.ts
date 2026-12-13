@@ -29,6 +29,8 @@ export const SCREEN_NAMES = {
   driverPrices: 'أسعاري',
   driverEdit: 'عدّل معلوماتي',
   driverFile: 'ملف السائق',
+  driverDirectory: 'دليل السائقين',
+  savedListings: 'المحفوظة',
   bookingDetail: 'تفاصيل الحجز',
   bookingForm: 'احجز توصيلاً',
   balances: 'مبالغ لدى السائقين',
