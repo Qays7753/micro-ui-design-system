@@ -111,7 +111,10 @@
   border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-brand-anchor);
   top: calc((var(--mds-size-icon-24) - var(--mds-size-dot-ask)) / 2);
-  left: calc((var(--mds-size-icon-24) - var(--mds-size-dot-ask)) / 2);
+  /* R1 (#64, DIAGNOSIS): the logical property alone in new CSS — the
+     physical `left` was a symmetric centering, and inset-inline-start
+     lands the very same spot with no direction dependence. */
+  inset-inline-start: calc((var(--mds-size-icon-24) - var(--mds-size-dot-ask)) / 2);
 }
 
 /* Disabled (23.24(15)): the symbol dims; no motion, no fill. */
@@ -141,5 +144,114 @@
   .mds-ask-button:active .mds-ask-face,
   .mds-ask-button[data-pressed] .mds-ask-face {
     transform: none;
+  }
+
+  /* K1.5.6: reduced motion — the tip fades by opacity ALONE at xs,
+     no shift; its exit follows the same reduced form. */
+  .mds-ask-tip--in {
+    animation: mds-ask-tip-in-reduced var(--mds-motion-quick-ms) ease-out both;
+  }
+
+  .mds-ask-tip--out {
+    animation: mds-ask-tip-out var(--mds-motion-quick-ms) ease-in both;
+  }
+}
+
+/* ============================================================
+ * K1.5 (DESIGN-STANDARD-4.0, A4) — the invite tip: the bubble that
+ * names the symbol under the bar. The wrapper is FIXED at the tile's
+ * own measured spot (inline style); layer.toast (F12 — while it
+ * shows, nothing higher may exist: anything higher appearing IS the
+ * interrupted blocker). pointer-events:none on the whole wrapper —
+ * the top strip inside the bar's touch zone and the arrow pass the
+ * bar's touches through untouched; ONLY the body (below the bar)
+ * takes its own press (K1.5.4).
+ * ========================================================== */
+.mds-ask-tip {
+  position: fixed;
+  display: block;
+  width: max-content;
+  z-index: var(--mds-layer-toast);
+  pointer-events: none;
+}
+
+/* The arrow: a triangle of 8 (space-8) pointing at the symbol's
+   center, in the bubble's own fill; its inline offset is measured
+   (the clamped body keeps the arrow aimed at the symbol). */
+.mds-ask-tip-arrow {
+  position: absolute;
+  top: 0;
+  width: var(--mds-space-8);
+  height: var(--mds-space-8);
+  background-color: var(--mds-color-brand-anchor);
+  /* the apex at the top center, the base below — pointing UP at the
+     symbol (the wrapper's top = the tile's bottom). */
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* The body — K1.5.4's own table: brand-anchor fill with on-anchor
+   text (F7), type.micro, space-4 vertical / space-8 horizontal
+   (F3 layer 1), radius.sm (F4), elevation.float (F12); its height IS
+   the micro line (16) + 4 + 4 = 24, and NO scrim, no close button,
+   no icon — the bubble is two words and any touch ends it. The arrow
+   rides above it: 8 (margin-top) below the wrapper's top. */
+.mds-ask-tip-body {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-top: var(--mds-space-8);
+  padding: var(--mds-space-4) var(--mds-space-8);
+  border-radius: var(--mds-radius-sm);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+  box-shadow: var(--mds-elevation-float);
+  white-space: nowrap;
+  /* K1.5.4: the press zone — the body below the bar's touch zones
+     alone. */
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* K1.5.5: the entry — motion.duration.sm (fade today; A8's ladder
+   names it) with opacity + a 4px shift from the symbol's side (the
+   bubble rises toward the symbol above it). */
+.mds-ask-tip--in {
+  animation: mds-ask-tip-in var(--mds-motion-fade-ms) ease-out both;
+}
+
+@keyframes mds-ask-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--mds-space-4));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mds-ask-tip-in-reduced {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* The exit — motion.exit.sm (the invite family's own 120). */
+.mds-ask-tip--out {
+  animation: mds-ask-tip-out var(--ds-motion-exit-sm) ease-in both;
+}
+
+@keyframes mds-ask-tip-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
   }
 }

@@ -4,8 +4,8 @@
  *
  * The bar tile at rest, pressed, focused, with the unread dot, the
  * labeled capsule (and its fold after the first Ask open), the invite's
- * waiting and playing phases, and the long-press recording entry
- * point.
+ * waiting and playing phases, the invite tip bubble (K1.5), and the
+ * long-press recording entry point.
  */
-export declare const AskButtonStates: readonly ["default", "pressed", "focused", "unreadDot", "labeled", "labelFold", "inviteWaiting", "invitePlaying", "longPressRecording"];
+export declare const AskButtonStates: readonly ["default", "pressed", "focused", "unreadDot", "labeled", "labelFold", "inviteWaiting", "invitePlaying", "inviteTip", "longPressRecording"];
 export type AskButtonStateId = (typeof AskButtonStates)[number];

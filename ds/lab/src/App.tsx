@@ -392,6 +392,9 @@ export function App() {
      are the APP's state, exactly as the host owns them in production. */
   const [askLabelShown, setAskLabelShown] = useState(true);
   const [askInviteArmed, setAskInviteArmed] = useState(false);
+  /* K1.5 (A4): the tip's reason log — the host-side memory the rule
+     demands (the library stores nothing). */
+  const [askTipReasons, setAskTipReasons] = useState<string[]>([]);
   const [sourceOpen, setSourceOpen] = useState(false);
   const [objectOpen, setObjectOpen] = useState(false);
   const [allOpen, setAllOpen] = useState(false);
@@ -3155,11 +3158,24 @@ export function App() {
               quiet then plays once; the flip re-arms a fresh round. */}
           <div className="lab-row">
             <span className="lab-label">{t('ask.stateInvite')}</span>
-            <AskButton
-              invite={askInviteArmed}
-              onInviteEnd={() => setAskInviteArmed(false)}
-              onPress={() => setAskOpen(true)}
-            />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <AskButton
+                invite={askInviteArmed}
+                onInviteEnd={() => setAskInviteArmed(false)}
+                inviteTip="اسأل مايكرو"
+                inviteTipAllowed
+                onInviteTipEnd={(reason) => {
+                  setAskTipReasons((list) => [...list, reason]);
+                  if (reason === 'opened') setAskOpen(true);
+                }}
+                onPress={() => setAskOpen(true)}
+              />
+              {/* K1.5: the host's own memory of the bubble's reasons —
+                  the exact contract onInviteTipEnd gives it. */}
+              <span className="lab-label" data-ds-exempt="">
+                {askTipReasons.length ? askTipReasons.slice(-4).join(' · ') : '—'}
+              </span>
+            </div>
             <Button
               variant="text"
               size="sm"

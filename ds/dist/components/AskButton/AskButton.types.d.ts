@@ -37,6 +37,28 @@ export interface AskButtonProps {
     onInviteEnd?: (played: boolean) => void;
     /** §3 (app): momentary conditions re-checked at the play moment (no open sheet, not thinking) — false goes back to waiting. */
     inviteAllowed?: () => boolean;
+    /**
+     * K1.5 (DESIGN-STANDARD-4.0, A4): the invite tip's text — the host's
+     * own copy (ask.invite_tip = «اسأل مايكرو»). Absent → the tip never
+     * shows (and onInviteTipEnd never fires for it).
+     */
+    inviteTip?: string;
+    /**
+     * K1.5.2: the host's own gates — per-day/per-week counts, the pause
+     * after dismissals, the first-open stop, the install-total cap.
+     * Checked once, at the roll's end (onInviteEnd(true)); the library
+     * stores NOTHING.
+     */
+    inviteTipAllowed?: boolean;
+    /**
+     * K1.5: fires ONCE per bubble, when it leaves — `reason`:
+     * `timeout` (motion.brand.invite.tip-ms passed) · `dismissed` (a
+     * touch outside / scroll / key / a press before the tap-guard) ·
+     * `opened` (an intentional press on it or on AskButton) · `blocked`
+     * (a K1.5.1 blocker or the rect protection refused the show) ·
+     * `interrupted` (a blocker appeared while it showed).
+     */
+    onInviteTipEnd?: (reason: 'timeout' | 'dismissed' | 'opened' | 'blocked' | 'interrupted') => void;
     /** React 19 ref-as-prop on the button element. */
     ref?: Ref<HTMLButtonElement>;
     /** Standard pass-throughs. */

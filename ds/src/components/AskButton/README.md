@@ -29,6 +29,17 @@
 
 `AskButton.states.ts`: default، pressed، focused، unreadDot، labeled، labelFold، inviteWaiting، invitePlaying، longPressRecording.
 
+## تلميح «اسأل مايكرو» (K1.5 من المعيار 4.0)
+
+بعد لفة الدعوة كاملة (`onInviteEnd(true)`) وبتمرير `inviteTip` (نص المضيف: «اسأل مايكرو») مع `inviteTipAllowed={true}`، تظهر فقاعة تسمّي الرمز:
+
+- **الخصائص:** `inviteTip` (النص)، `inviteTipAllowed` (بوابات المضيف: المرات والتوقفات — K1.5.2)، و`onInviteTipEnd(reason)` تُطلق مرة واحدة لكل فقاعة: `timeout` · `dismissed` · `opened` · `blocked` · `interrupted`. **المكتبة لا تحفظ شيئاً** — المضيف يحفظ عدّه من `onInviteTipEnd` و`onInviteEnd`.
+- **الموانع (K1.5.1) تمنع الظهور (`blocked`):** حقل مركّز، الصفحة ليست في أعلاها (أكثر من 8)، ورقة/لوحة جانبية/بحث موسّع/«اسأل مايكرو» مفتوح، Toast ظاهر، هيكل تحميل، حفظ جارٍ، انقطاع الاتصال، والتفكير الجاري؛ وحالة تظهر أثناء العرض تقطعه فوراً (`interrupted`). ما يعرفه المضيف وحده (يوم التثبيت، حركة الفتح) يمرّ عبر `inviteTipAllowed`.
+- **الحماية (K1.5.4):** قبل الظهور تفحص المكتبة مستطيل الجسم بخمس نقاط (`document.elementsFromPoint`) — تحت أي نقطة عنصر قابل للضغط أو قيمة (Money/Metric/HeroSurface) لا تظهر (`blocked`). هذا يحمي كل شاشة وكل حجم خط بلا قوائم استثناء.
+- **الخروج (K1.5.3):** مرور `motion.brand.invite.tip-ms` (5000) = `timeout`؛ لمسة خارجها أو تمرير أو مفتاح = `dismissed` **واللمسة تصل هدفها كاملة**؛ الضغطة المقصودة عليها (بعد `quality.invite-tip-tap-guard-ms` من ظهورها، وpointerup على جسمها، وحركة أقل من `motion.press-cancel-px`) أو على الزر نفسه = `opened` وتفتح «اسأل مايكرو».
+- **الشكل (K1.5.4):** `brand-anchor` بنص `on-anchor`، `type.micro`، حشوة 4/8، `radius.sm`، سهم 8 نحو مركز الرمز، ارتفاع 24، `elevation.float` و`layer.toast`، بلا غشاء ولا زر إغلاق. منطقة الضغط جسمها تحت منطقة لمس الشريط فقط — الجزء الأعلى والسهم يمرّران اللمس (`pointer-events: none`).
+- **الحركة (K1.5.5/1.5.6):** اللفة أولاً ثم الفقاعة (شفافية وإزاحة 4 نحو الرمز على `motion.duration.sm`)؛ تقليل الحركة: شفافية وحدها بلا إزاحة. الفقاعة `aria-hidden` — قارئ الشاشة يسمع اسم الزر («اسأل مايكرو»، القرار 22) لا الفقاعة (Y2).
+
 ## النقل من المحاكاة (سجل النقل في REPORT-MOTION)
 
 هذا الشكل هو النموذج المؤقت نفسه (`ds/sim/src/motion/askButton.tsx`) بنفس الأسماء والخصائص — عند اعتماده تُحذف نسخة المحاكاة، وتوكنات الدعوة تسكن `ds/src/motion/tokens.ts` و`ds/src/motion/motion.css`.

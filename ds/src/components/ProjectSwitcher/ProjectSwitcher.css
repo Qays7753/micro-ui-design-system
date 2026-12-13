@@ -75,6 +75,9 @@
 }
 
 .mds-project-switcher-caret {
+  flex-shrink: 0;
+  /* K4: the caret's spin rides the xs step (motion.quick today; A8's
+     ladder renames it motion.duration.xs). */
   transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
 }
 
@@ -86,10 +89,6 @@
   .mds-project-switcher-caret {
     transition: none;
   }
-}
-
-.mds-project-switcher-caret {
-  flex-shrink: 0;
 }
 
 /* Disabled (23.2). */
