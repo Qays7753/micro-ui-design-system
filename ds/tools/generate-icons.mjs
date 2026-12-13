@@ -12,9 +12,10 @@
  *   - types.ts — IconWeight,
  *   - index.ts — all exports + RTL_FLIP_ICONS.
  *
- * Only the 47 semantic names of BRIEF 23.23 (35 rows) and 5.5 (12 temporary
- * entity names) are generated, with exactly the weights the tables specify.
- * `tone-neutral` has no icon by spec (23.23) and is therefore not generated.
+ * Only the semantic names of BRIEF 23.23 and 5.5 (the temporary entity
+ * names) are generated, with exactly the weights the tables specify.
+ * `tone-neutral` rides the owner decision 2026-12-13: a Minus (Regular, 14)
+ * like every other tone's icon — C6 literally.
  *
  * `--check` regenerates in memory and byte-compares every file (and detects
  * stale files); any difference exits 1 (`npm run icons:check`).
@@ -82,6 +83,10 @@ const ICONS = [
   { semantic: 'tone-waiting', phosphor: 'clock', weights: ['bold'], size: 14, flip: false },
   { semantic: 'tone-problem', phosphor: 'warning-circle', weights: ['bold'], size: 14, flip: false },
   { semantic: 'tone-info', phosphor: 'info', weights: ['bold'], size: 14, flip: false },
+  // Owner decision 2026-12-13 (C6 literally): the neutral tone takes an icon
+  // like every other tone — the calm Phosphor Minus, Regular (not Bold: the
+  // neutral badge stays quieter than its siblings), 14, in its tone color.
+  { semantic: 'tone-neutral', phosphor: 'minus', weights: ['regular'], size: 14, flip: false },
   { semantic: 'draft', phosphor: 'pencil-simple', weights: ['bold'], size: 14, flip: false },
   { semantic: 'retry', phosphor: 'arrow-clockwise', weights: ['regular'], size: 20, flip: false },
   { semantic: 'offline', phosphor: 'wifi-slash', weights: ['regular'], size: 20, flip: false },

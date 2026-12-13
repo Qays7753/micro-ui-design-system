@@ -79,6 +79,8 @@ export { ToneProblemIcon } from './ToneProblemIcon';
 export type { ToneProblemIconProps } from './ToneProblemIcon';
 export { ToneInfoIcon } from './ToneInfoIcon';
 export type { ToneInfoIconProps } from './ToneInfoIcon';
+export { ToneNeutralIcon } from './ToneNeutralIcon';
+export type { ToneNeutralIconProps } from './ToneNeutralIcon';
 export { DraftIcon } from './DraftIcon';
 export type { DraftIconProps } from './DraftIcon';
 export { RetryIcon } from './RetryIcon';
