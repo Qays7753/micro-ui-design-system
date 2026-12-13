@@ -319,7 +319,16 @@ export type NotificationKey =
   | 'evidence_expiry_reminder'
   | 'driver_review_decision'
   | 'moderation_decision'
-  | 'listing_freshness_reminder';
+  | 'listing_freshness_reminder'
+  /* ── S-مراجع (خطة 1.5): إشعارات الإدارة ── */
+  | 'admin_report' // بلاغ وصل الإدارة (G-06) — يراه المراجع
+  | 'admin_alert' // تنبيه من الإدارة (A-16) — يراه الطرف المُنبَّه
+  | 'admin_closed' // أُغلق الحجز لدى الإدارة (A-09) — الطرفان
+  | 'admin_no_show_decision' // قرار اعتراض «لم يحضر» (A-10) — الطرفان
+  | 'admin_suspend' // أُوقف السائق (A-07) — السائق
+  | 'admin_restore' // أُعيد السائق — السائق
+  | 'admin_profile_edit' // قرار تعديل الملف (A-04) — السائق
+  | 'admin_test_notification'; // «جرّب الإشعار» (G-05)
 
 export type SimRole = 'owner' | 'driver' | 'supplier' | 'reviewer' | 'guest';
 

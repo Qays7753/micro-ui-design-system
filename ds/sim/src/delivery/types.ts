@@ -11,6 +11,7 @@
  */
 import type { ArrivalChoice, Booking, BookingKind, BookingSuggestion, BookingState, DriverFixedRoute } from '../data/bookings';
 import type { ProjectId } from '../data/types';
+import type { AdminCloseDecision } from '../state/types';
 
 /** حمولة الاقتراح بلا صاحبه ووقته (يملؤهما المخفّض). */
 type SuggestPayload = Omit<BookingSuggestion, 'by' | 'suggestedAt'>;
@@ -155,6 +156,15 @@ export interface DeliveryUiState {
   /** O-06: موقع كل مشروع كما حفظه صاحبه (نحفظه مرة واحدة) — بلا
    *  موقع بعدُ (حلويات الريف) يفتح O-06 قبل أول إرسال. */
   projectLocations: Partial<Record<ProjectId, { governorate: string; area: string; address: string }>>;
+  /* ── S-مراجع (خطة 1.5): أهداف شاشات الإدارة الفرعية. ── */
+  /** A-03/A-04/A-06/A-07: السائق الذي فتحت الإدارة شاشته. */
+  adminDriverId: string | null;
+  /** A-03 (تقديم) أو A-04 (تعديل) — وضع شاشة المراجعة. */
+  adminReviewMode: 'apply' | 'edit';
+  /** A-09: الحجز المفتوح لدى الإدارة. */
+  adminBookingId: string | null;
+  /** A-15: المشروع المفتوح. */
+  adminProjectId: ProjectId | null;
 }
 
 /** الأفعال التي تحرّك طبقة التوصيل — تنضم إلى SimAction في المخفّض. */
@@ -219,7 +229,26 @@ export type DeliveryAction =
   | { type: 'driver/routeEdit'; index: number; route: DriverFixedRoute }
   | { type: 'driver/routeRemove'; index: number }
   | { type: 'booking/ratingObjection'; bookingId: string }
-  | { type: 'driver/ratingObjectionDecision'; bookingId: string; decision: 'removed' | 'kept' };
+  | { type: 'driver/ratingObjectionDecision'; bookingId: string; decision: 'removed' | 'kept' }
+  /* ── S-مراجع (خطة 1.5): أفعال الإدارة على السائقين والحجوزات ── */
+  | { type: 'admin/openDriver'; id: string | null; mode?: 'apply' | 'edit' }
+  | { type: 'admin/openBooking'; id: string | null }
+  | { type: 'admin/openProject'; id: ProjectId | null }
+  | { type: 'admin/docDecision'; driverId: string; doc: string; decision: 'accepted' | 'rejected' }
+  | { type: 'driver/editDecision'; decision: 'accepted' | 'rejected'; reason?: string }
+  | { type: 'admin/closeBooking'; bookingId: string; decision: AdminCloseDecision }
+  | { type: 'admin/noShowDecision'; bookingId: string; uphold: boolean; note: string }
+  | { type: 'admin/suspendDriver'; driverId: string; reason: string }
+  | { type: 'admin/restoreDriver'; driverId: string }
+  | { type: 'admin/stopProjectDelivery'; projectId: ProjectId; reason: string }
+  | { type: 'admin/signalIgnore'; party: string }
+  | { type: 'admin/sendAlert'; to: 'driver' | 'owner'; text: string }
+  | { type: 'admin/reportHandled'; index: number }
+  /* ── S-مراجع (خطة 1.4): الشاشات المشتركة ── */
+  | { type: 'report/toAdmin'; from: 'owner' | 'driver'; reason: string; details: string; bookingId?: string }
+  | { type: 'admin/notificationsToggle'; enabled: boolean }
+  | { type: 'admin/testNotification' }
+  | { type: 'project/quickCreate'; name: string; field: string };
 
 /* ── S-سائق (خطة 1.3 — ر-س1/D-01..D-04): تقديم كسائق ────────────────── */
 

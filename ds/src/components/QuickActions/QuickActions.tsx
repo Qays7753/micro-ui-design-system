@@ -91,11 +91,16 @@ function GridTile({
   onPress,
   more,
   moreHref,
+  categorized,
 }: {
   item: QuickActionItem;
   onPress?: (value: string) => void;
   more?: { count: number; label: string };
   moreHref?: string;
+  /** MARKET 2.1.2 / Decision 55: rows=2 — the category tile's icon rides
+   * inside the shared K6 mark circle (.mds-mark-circle, base.css); the
+   * operations tile (rows=1) keeps its plain icon. */
+  categorized?: boolean;
 }) {
   const { pressProps } = usePress({ disabled: item.disabled });
   // MARKET 2.1.2: with moreHref the «المزيد» tile is a NAVIGATION LINK
@@ -114,7 +119,14 @@ function GridTile({
   const content = (
     <>
       {item.icon ? (
-        <span className="mds-quick-actions-tile-icon" aria-hidden="true">{item.icon}</span>
+        <span
+          className={['mds-quick-actions-tile-icon', categorized ? 'mds-mark-circle' : '']
+            .filter(Boolean)
+            .join(' ')}
+          aria-hidden="true"
+        >
+          {item.icon}
+        </span>
       ) : null}
       <span className="mds-quick-actions-tile-label mds-type-label-strong">
         {more ? more.label : item.label}
@@ -279,13 +291,14 @@ function GridActions({
         style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
       >
         {visible.map((item) => (
-          <GridTile key={item.value} item={item} onPress={onPress} />
+          <GridTile key={item.value} item={item} onPress={onPress} categorized={rows === 2} />
         ))}
         {overflow ? (
           <GridTile
             item={{ value: '__more', label: moreTileLabel, icon: null }}
             more={{ count: ordered.length, label: moreTileLabel }}
             moreHref={moreHref}
+            categorized={rows === 2}
             onPress={() => setSheetOpen(true)}
           />
         ) : null}

@@ -739,6 +739,24 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'driver/routeRemove':
     case 'booking/ratingObjection':
     case 'driver/ratingObjectionDecision':
+    /* ── S-مراجع (خطة 1.5 و1.4): شاشات الإدارة والشاشات المشتركة. ── */
+    case 'admin/openDriver':
+    case 'admin/openBooking':
+    case 'admin/openProject':
+    case 'admin/docDecision':
+    case 'driver/editDecision':
+    case 'admin/closeBooking':
+    case 'admin/noShowDecision':
+    case 'admin/suspendDriver':
+    case 'admin/restoreDriver':
+    case 'admin/stopProjectDelivery':
+    case 'admin/signalIgnore':
+    case 'admin/sendAlert':
+    case 'admin/reportHandled':
+    case 'report/toAdmin':
+    case 'admin/notificationsToggle':
+    case 'admin/testNotification':
+    case 'project/quickCreate':
       return deliveryReducer(state, action);
 
     default:

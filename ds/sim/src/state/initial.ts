@@ -5,6 +5,7 @@
 import { DEBTS, DELIVERIES, DRIVERS, LISTINGS, MOVEMENTS, NOTIFICATIONS, ORDERS, REEF, DRIVERS_QUEUE, REPORTS_QUEUE, REVIEW_QUEUE, BOOKINGS, BOOKING_DRIVERS } from '../data';
 import type { SimState, TasksState, UiState } from './types';
 import type { DeliveryUiState, DriverApplyState, DriverPriceBook } from '../delivery/types';
+import type { AdminState } from './types';
 import { todayISO } from './clock';
 
 export function initialUi(): UiState {
@@ -77,6 +78,26 @@ export function initialDeliveryUi(): DeliveryUiState {
     projectLocations: {
       yasmine: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز' },
     },
+    /* S-مراجع (خطة 1.5): أهداف شاشات الإدارة — تُفتح من A-01/A-05. */
+    adminDriverId: null,
+    adminReviewMode: 'apply',
+    adminBookingId: null,
+    adminProjectId: null,
+  };
+}
+
+/** S-مراجع (خطة 1.5) — شريحة الإدارة الابتدائية: لا قرارات بعد، ولا
+ *  بلاغات، والإشعارات مفعّلة (مفتاح الجهاز الافتراضي). */
+export function initialAdmin(): AdminState {
+  return {
+    docDecisions: {},
+    ignoredSignals: [],
+    reports: [],
+    closed: {},
+    noShowDecisions: {},
+    alerts: [],
+    notificationsEnabled: true,
+    quickProjectName: null,
   };
 }
 
@@ -105,6 +126,8 @@ export function initialState(): SimState {
     driverApply: initialDriverApply(),
     driverProfileEdit: null,
     driverPrices: initialDriverPrices(),
+    /* S-مراجع (خطة 1.5): شريحة الإدارة. */
+    admin: initialAdmin(),
     listings: LISTINGS.map((l) => ({
       ...l,
       tiers: l.tiers?.map((t) => ({ ...t })),
