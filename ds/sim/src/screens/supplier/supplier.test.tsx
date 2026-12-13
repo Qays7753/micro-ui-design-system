@@ -63,7 +63,11 @@ describe('SA7ج — the supplier screens (§5.1)', () => {
   test('«أضف إعلاناً» (ActionBar) opens the REAL ListingEditor with the real PhotoUploader inside', async () => {
     await enterSupplier();
     await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
-    await press(screen.getByRole('button', { name: 'أضف إعلاناً' }));
+    // قرار 50 + P6.2: فعل الإنشاء بلاطة QuickActions (تعمل بالنقر).
+    fireEvent.click(screen.getByRole('button', { name: 'أضف إعلاناً' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 60));
+    });
     // المحرر الحقيقي (م1 §5.6): حقوله ومفاتيحه.
     expect(screen.getByText('اسم العرض')).toBeTruthy();
     expect(screen.getByText('العبوة')).toBeTruthy();

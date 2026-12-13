@@ -38,7 +38,10 @@ describe('جولة المستخدم — المورد ينشر ويعدّل', () 
   test('ر5.2: إعلان جديد (ActionBar «أضف إعلاناً» — القراران 31 و32) بشرائحه وصورته يذهب قيد المراجعة', async () => {
     await supplier();
     await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
-    await press(screen.getByRole('button', { name: 'أضف إعلاناً' }));
+    fireEvent.click(screen.getByRole('button', { name: 'أضف إعلاناً' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 60));
+    });
     // المحرر الحقيقي: حقوله بمعجمه، والصور برافعها، والشرائح بمنشئها.
     type(/اسم العرض/, 'طحين أسمر 25 كغ');
     type(/العبوة/, 'كيس');

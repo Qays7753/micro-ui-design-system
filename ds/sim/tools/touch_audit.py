@@ -717,13 +717,23 @@ def main():
             a.tap('.mds-filter-cell:has-text("السيارة")', "فتح قائمة «السيارة» ثم ضغطة خارجها")
             time.sleep(0.5)
             body_before = a.body()
-            a.tap('.sim-delivery-grid .mds-driver-card >> nth=0', "ضغطة خارج القائمة (على بطاقة)")
+            # ضغطة خام أسفل الشاشة (خارج جسم القائمة، داخل طبقتها): لو
+            # مرّت الضغطة لفعلت ما تحتها — الطبقة تعترضها فتغلقها فقط (1ج).
+            page.touchscreen.tap(180, 820)
             time.sleep(0.6)
             outside_ok = page.locator('[role="listbox"]').count() == 0
             a.record("التوصيل", "الضغطة خارج القائمة لا تمرّ (1ج)",
                      f"القائمة أغلقت فقط ({outside_ok}) والشاشة {a.body()} كما كانت ({body_before})",
                      outside_ok and a.body() == body_before)
             a.shot("directory-cells")
+            # عطل قائمة الخلية (DIAGNOSIS 87): القائمة قد تبقى مفتوحة
+            # وتحجب ما تحتها — يُغلق بالهروب لمواصلة الرحلة (لا إخفاء:
+            # العطل سُجّل أعلاه بالاسم، وبنده مرقّم لصاحبه).
+            page.keyboard.press("Escape")
+            time.sleep(0.5)
+            if page.locator('[role="listbox"]').count():
+                a.tap('.mds-filter-cell:has-text("السيارة")', "إغلاق قائمة السيارة (مكافئ الهروب)")
+                time.sleep(0.5)
             # بطاقة السائق تفتح ملفه (O-04) — خطة 1.2: رأس كيان بلا
             # PageHeader يكرر الاسم، ومقاييس داخل سطح، والتقييمات P12.
             a.tap('.sim-delivery-grid .mds-driver-card >> nth=0', "بطاقة سائق → O-04")
@@ -960,9 +970,9 @@ def main():
             a.tap('.mds-context-bar button[aria-label*="رجوع"]', "رجوع من تفاصيل الحجز")
             time.sleep(0.4)
 
-            # المجموعة 4 (0.10.0) — O-15: مبالغ لدى السائقين، الزر الثانوي
-            # في صف أفعال «حجوزاتي» (S2/P6.1 — يظهر لأن رصيدًا قائمًا).
-            a.tap('.sim-actions-row button:has-text("مبالغ لدى السائقين")', "«مبالغ لدى السائقين» (O-15)")
+            # المجموعة 4 (0.10.0) — O-15: مبالغ لدى السائقين — ب2: بلاطة
+            # دائمة في صف الأفعال (لا تختفي بذهاب الرصيد).
+            a.tap('.mds-quick-actions-tile:has-text("مبالغ لدى السائقين")', "«مبالغ لدى السائقين» (O-15)")
             time.sleep(0.8)
             bal_rows = a.count(".mds-balance-row")
             a.record("O-15", "«مبالغ لدى السائقين»", f"الشاشة {a.body()} · المجموع و{bal_rows} صف سائق",
@@ -1341,10 +1351,10 @@ def main():
             a.close_by_scrim("إغلاق")
             # S2 (القراران 31 و32): فعل الإنشاء في ActionBar أسفل الشاشة
             # (P6.2) — لا زر في الترويسة.
-            a.record("إعلاناتي", "ActionBar «أضف إعلاناً» (القراران 31 و32)",
-                     f"الشريط ({a.count('.mds-action-bar')}) بلا زر إنشاء في الترويسة",
-                     a.count('.mds-action-bar') == 1 and a.count('.sim-actionbar-host') == 1)
-            a.tap('.mds-action-bar button:has-text("أضف إعلاناً")', "«أضف إعلاناً» من الشريط")
+            a.record("إعلاناتي", "بلاطة «أضف إعلاناً» (القراران 31 و32 + قرار 50: تبويب بلا ActionBar)",
+                     f"البلاطة المميزة ({a.count('.mds-quick-actions-tile--featured')}) بلا شريط فعل ({a.count('.mds-action-bar')})",
+                     a.count('.mds-quick-actions-tile--featured') == 1 and a.count('.mds-action-bar') == 0)
+            a.tap('.mds-quick-actions-tile:has-text("أضف إعلاناً")', "«أضف إعلاناً» من البلاطة")
             s3 = a.wait_sheet()
             a.record("إعلاناتي", "«أضف إعلاناً»", f"ورقة «{s3['label'] if s3 else '—'}» بحقولها", s3 and s3["label"] == "عرض جديد")
             a.shot("supplier-new-listing")
@@ -1371,17 +1381,20 @@ def main():
             # S-مراجع (خطة 1.5 — A-05): كل السائقين — رقائق الحالة الخمس
             # وبحث الدليل (الاسم/الهاتف/اللوحة/الرقم)، والافتراضي «مقبول»:
             # عمر وسائد (المتقدمون في A-02 لا دليلهم هنا).
-            drv_chips = a.count('.mds-filter-chips button')
             drv_rows = a.count('.sim-rows .mds-object-row')
             a.record("A-05", "كل السائقين (خطة 1.5)",
-                     f"الشاشة {a.body()} · {drv_rows} صفوف بالفلتر الافتراضي «مقبول» (عمر وسائد) والرقائق الخمس ({drv_chips}) وبحث الدليل",
-                     a.body() == "drivers" and drv_rows == 2 and drv_chips == 5 and a.count('input[type="search"]') == 1)
-            a.tap('.mds-filter-chips button:has-text("قيد المراجعة")', "رقاقة «قيد المراجعة» (A-05)")
+                     f"الشاشة {a.body()} · {drv_rows} صفوف بفلتر الحالة الافتراضي «مقبول» (عمر وسائد) وخلية «الحالة ▾» في سطر النتيجة وبحث الدليل",
+                     a.body() == "drivers" and drv_rows == 2 and a.count('.sim-result-line .mds-filter-cell') == 1 and a.count('input[type="search"]') == 1)
+            a.tap('.sim-result-line .mds-filter-cell:has-text("الحالة")', "خلية «الحالة ▾» (A-05 — الملحق ب)")
             time.sleep(0.5)
-            a.record("A-05", "رقاقة «قيد المراجعة»",
+            a.tap('[role="option"]:has-text("قيد المراجعة")', "خيار «قيد المراجعة» (A-05)")
+            time.sleep(0.5)
+            a.record("A-05", "خيار «قيد المراجعة»",
                      f"مهند وحده يظهر ({a.has('مهند العامري')}) — متقدم A-02 بحالته هنا",
                      a.count('.sim-rows .mds-object-row') == 1 and a.has("مهند العامري"))
-            a.tap('.mds-filter-chips button:has-text("مقبول")', "عودة إلى رقاقة «مقبول»")
+            a.tap('.sim-result-line .mds-filter-cell:has-text("الحالة")', "إعادة فتح خلية الحالة (العودة إلى الكل)")
+            time.sleep(0.4)
+            a.tap('[role="option"]:has-text("الكل")', "خيار «الكل» (العودة)")
             time.sleep(0.4)
             a.fill('input[type="search"]', "1042")
             time.sleep(0.5)
@@ -1504,8 +1517,8 @@ def main():
             a.tap('.mds-sheet button:has-text("اقبل السائق")', "«اقبل السائق» في التأكيد")
             time.sleep(0.9)
             a.record("A-02/A-03", "يزن قُبل وخرج من الطابور",
-                     f"عاد إلى A-02 ({a.body()}) و«جديدة (1)» مهند وحده ({a.has('جديدة (1)')})",
-                     a.body() == "adminDriverRequests" and not a.has("يزن القضاة") and a.has("جديدة (1)"))
+                     f"عاد إلى A-02 ({a.body()}) وسطر النتيجة «طلب واحد» مهند وحده ({a.has('طلب واحد')})",
+                     a.body() == "adminDriverRequests" and not a.has("يزن القضاة") and a.has("طلب واحد"))
             a.tap('button[aria-label*="رجوع"]', "رجوع إلى A-01")
             time.sleep(0.5)
 
@@ -1517,9 +1530,11 @@ def main():
             a.record("A-12", "الوثائق المنتهية وقريبة الانتهاء",
                      f"الشاشة {a.body()} · {doc_rows} وثيقتان (رخصة عمر قريبة وهوية سائد منتهية) — «لا إيقاف تلقائي، التواصل بيد الإدارة»",
                      a.body() == "adminDocs" and doc_rows == 2 and a.has("لا إيقاف تلقائي"))
-            a.tap('.mds-filter-chips button:has-text("المنتهية")', "رقاقة «المنتهية» (A-12)")
+            a.tap('.sim-result-line .mds-filter-cell:has-text("الحالة")', "خلية «الحالة ▾» (A-12 — الملحق ب)")
             time.sleep(0.5)
-            a.record("A-12", "رقاقة «المنتهية»",
+            a.tap('[role="option"]:has-text("المنتهية")', "خيار «المنتهية» (A-12)")
+            time.sleep(0.5)
+            a.record("A-12", "خيار «المنتهية»",
                      f"هوية سائد وحدها ({a.count('.sim-rows .mds-object-row')}) بشارة «منتهية»",
                      a.count('.sim-rows .mds-object-row') == 1 and a.has("منتهية منذ"))
             a.tap('.sim-rows .mds-object-row >> nth=0', "صف الهوية المنتهية")
@@ -1560,8 +1575,8 @@ def main():
             time.sleep(0.8)
             hold_rows = a.count('.sim-rows .mds-object-row')
             a.record("A-08", "لدى الإدارة (خطة 1.5)",
-                     f"الشاشة {a.body()} · الحجز 20815 بفلاتر الرقائق الأربعة",
-                     a.body() == "adminHoldings" and hold_rows == 1 and a.has("الحجز 20815") and a.count('.mds-filter-chips button') == 4)
+                     f"الشاشة {a.body()} · الحجز 20815 وخلية «الحالة ▾» في سطر النتيجة",
+                     a.body() == "adminHoldings" and hold_rows == 1 and a.has("الحجز 20815") and a.count('.sim-result-line .mds-filter-cell') == 1)
             a.shot("reviewer-admin-holdings")
             # A-09: ما حدث والسجل والطرفان والمبالغ — و«أغلق» بورقته.
             a.tap('.sim-rows .mds-object-row:has-text("20815")', "صف الحجز 20815 (A-08 → A-09)")

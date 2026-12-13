@@ -7,11 +7,10 @@
  * «المحفوظة» (2.3.3) ليست مبنية بعد — علامة يُركَّب لاحقًا (SA7):
  * تبويبها موجود والعدد شارة على «إعلاناتي».
  */
-import { ActionBar, EntityMark, ListingStatusBadge, ObjectRow, Section, Surface, useAmountVisibility } from '@micro/ds';
+import { EntityMark, ListingStatusBadge, ObjectRow, PlusIcon, QuickActions, Section, Surface, useAmountVisibility } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, LaterMark, moneyText } from '../parts';
 import { MarketBody } from '../market/MarketScreen';
-import { SimActionBar } from '../../shell/SimActionBar';
 import type { ListingStatus } from '../../data/types';
 
 /** The ListingStatusBadge word+tone per status (م1 §5.7). ملاحظة التعديل
@@ -109,15 +108,18 @@ export function SupplierScreen() {
               تفاصيل الإعلان نفسها (editListing) — وActionBar «أضف
               إعلاناً» أسفل الشاشة يفتح إنشاءه الكامل. */}
         </Section>
-        {/* P6.2 (القراران 31 و32): فعل إنشاء الإعلان في شريط ثابت أسفل
-            الشاشة — الشاشة فرعية بلا TabBar. SimActionBar يقيس ارتفاعه
-            فيحجز نهاية الجسم مساحته (آخر المحتوى فوقه بها). */}
-        <SimActionBar>
-          <ActionBar
-            label="أضف إعلاناً"
-            onPress={() => dispatch({ type: 'ui/openSheet', id: 'newListing' })}
-          />
-        </SimActionBar>
+        {/* P6.2 (القراران 31 و32) + قرار 50: إعلاناتي صارت تبويبًا، وشاشة
+            التبويب لا تحمل ActionBar (P6.2) — فعل الإنشاء بلاطة مميزة في
+            شبكة QuickActions (MAIN-SCREENS 3.3) حتى تبني S-سوق شبكة M-01
+            الثلاثية على جسم السوق. */}
+        <QuickActions
+          layout="grid"
+          label="أفعال إعلاناتي"
+          items={[
+            { value: 'new', label: 'أضف إعلاناً', icon: <PlusIcon />, featured: true },
+          ]}
+          onPress={() => dispatch({ type: 'ui/openSheet', id: 'newListing' })}
+        />
       </div>
     </div>
   );
