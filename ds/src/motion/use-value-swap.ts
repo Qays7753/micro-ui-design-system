@@ -25,7 +25,8 @@
  *    deprecated by the ladder — value.in 200 instead).
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { normalizeAmount } from '../lib/normalize-amount';
 import { MOTION } from './tokens';
 
 export type ValueSwapDir = 'up' | 'down';
@@ -64,32 +65,28 @@ export function useValueSwap<T = unknown>(
 ): ValueSwapInfo<T> {
   const { onAnchor = false, enabled = true, raw } = opts;
   const [prev, setPrev] = useState(value);
+  const [prevRaw, setPrevRaw] = useState<T | undefined>(raw);
   const [swap, setSwap] = useState<{ n: number; dir: ValueSwapDir; from: T | null | undefined } | null>(null);
-  // the raw of the last committed render — the adjust below reads it as
-  // the true previous value before the effect mirrors the current one.
-  const rawRef = useRef<T | undefined>(raw);
-  useEffect(() => {
-    rawRef.current = raw;
-  });
 
   // the «adjust state during render» pattern — only a real change after
   // the first paint swaps (rule 3: no motion on mount; an equal value
-  // never re-arms).
-  if (enabled && prev !== value) {
-    const dir: ValueSwapDir =
-      value !== null && value !== undefined && prev !== null && prev !== undefined
-        ? value > prev
-          ? 'up'
-          : 'down'
-        : 'up';
-    const from = rawRef.current ?? null;
+  // never re-arms). The raw of the PREVIOUS commit rides the swap's
+  // state (the comparable only read the direction).
+  if (prev !== value) {
+    if (enabled) {
+      const dir: ValueSwapDir =
+        value !== null && value !== undefined && prev !== null && prev !== undefined
+          ? value > prev
+            ? 'up'
+            : 'down'
+          : 'up';
+      const from = prevRaw ?? null;
+      setSwap((s) => ({ n: (s?.n ?? 0) + 1, dir, from }));
+    }
+    // a disabled round (hidden amounts, loading) still tracks the value
+    // so the next visible change swaps from the true current one.
     setPrev(value);
-    setSwap((s) => ({ n: (s?.n ?? 0) + 1, dir, from }));
-  }
-  // a disabled round (hidden amounts, loading) still tracks the value so
-  // the next visible change swaps from the true current one.
-  if (!enabled && prev !== value) {
-    setPrev(value);
+    setPrevRaw(raw);
   }
 
   // the swap window: the longest path = overlap 60 + in 200 — and the
@@ -118,4 +115,19 @@ export function useValueSwap<T = unknown>(
       ...(onAnchor ? { 'data-ds-value-flash': 'anchor' as const } : null),
     },
   };
+}
+
+/**
+ * ح17: the comparable the amount-bearing components share — a number as
+ * is, a western-digit string through normalizeAmount (Arabic-Indic digits
+ * and the «٫» decimal included); null when nothing numeric reads (the
+ * missing «—» never counts a change up/down).
+ */
+export function amountComparable(v: string | number | null | undefined): number | null | undefined {
+  if (typeof v === 'number') return v;
+  if (v === null || v === undefined) return v;
+  const western = normalizeAmount(v); // «—» and words normalize away
+  if (western === '') return null;
+  const n = Number(western);
+  return Number.isFinite(n) ? n : null;
 }

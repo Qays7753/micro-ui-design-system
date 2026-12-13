@@ -20,6 +20,7 @@ import { usePress } from '../../lib/use-press';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { getMoneyTexts } from '../../i18n/ar';
 import { SparklineSvg } from '../../lib/sparkline';
+import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
 import type { TileProps } from './Tile.types';
 import './Tile.css';
 
@@ -63,6 +64,21 @@ export function Tile({
         : hidden && isMoneyTile
           ? getMoneyTexts().hiddenGlyph
           : value;
+  // ح17 (A10, the addendum §5-ب): a real value change after the first
+  // paint swaps the STRING number (the node path renders its own Money
+  // whose swap rides inside it); the hidden round (the finance tile)
+  // never arms — ح18 owns it. The old layer repaints the same glyph
+  // logic over the PREVIOUS value.
+  const valueSwap = useValueSwap<string | undefined>(amountComparable(typeof value === 'string' ? value : undefined), {
+    enabled: !isNodeValue && !(hidden && isMoneyTile),
+    raw: typeof value === 'string' ? value : undefined,
+  });
+  const numberFor = (v: string | undefined): string =>
+    v === undefined
+      ? getMoneyTexts().missingGlyph
+      : hidden && isMoneyTile
+        ? getMoneyTexts().hiddenGlyph
+        : v;
   const classes = [
     'mds-tile',
     `mds-tile--${tone}`,
@@ -104,8 +120,27 @@ export function Tile({
             />
           </span>
         ) : null}
-        <span className="mds-tile-value">
-          {isNodeValue ? number : <bdi dir="ltr">{number}</bdi>}
+        <span
+          className={['mds-tile-value', valueSwap.n !== null ? 'mds-value-swap' : '']
+            .filter(Boolean)
+            .join(' ')}
+          {...(isNodeValue ? {} : valueSwap.attrs)}
+        >
+          {isNodeValue ? (
+            number
+          ) : (
+            <>
+              {valueSwap.n !== null ? (
+                <span className="mds-value-swap-old" key={`o${valueSwap.n}`}>
+                  <bdi dir="ltr">{numberFor(valueSwap.from ?? undefined)}</bdi>
+                </span>
+              ) : null}
+              <span className="mds-value-swap-new" key={`n${valueSwap.n ?? 0}`}>
+                <bdi dir="ltr">{numberFor(typeof value === 'string' ? value : undefined)}</bdi>
+              </span>
+              {valueSwap.n !== null ? <span className="mds-value-swap-flash" key={`f${valueSwap.n}`} /> : null}
+            </>
+          )}
         </span>
         {/* R3 (check 21): the tile's line («اليوم · التالي 4:00 م») —
             the time digits isolated, the words outside. */}

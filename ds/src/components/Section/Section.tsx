@@ -16,6 +16,7 @@
 import { usePress } from '../../lib/use-press';
 import { ForwardIcon } from '../../icons';
 import { t } from '../../i18n/ar';
+import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
 import type { SectionProps } from './Section.types';
 import './Section.css';
 
@@ -35,17 +36,35 @@ export function Section({
   const { isPressed, pressProps } = usePress({ onPress: () => onPress?.(), disabled: empty });
   // Owner decision 2026-11-25: no «الكل» for an empty section.
   const showSeeAll = !empty && onPress !== undefined;
+  // ح17 (A10, the addendum §5-ب — «مجاميع العناوين المثبتة»): the sticky
+  // header's total swaps on a real change after the first paint; the old
+  // count fades out and the new one slides in (never a count-up).
+  const captionSwap = useValueSwap<number | string | undefined>(amountComparable(caption), {
+    raw: caption,
+  });
   const classes = ['mds-section', className].filter(Boolean).join(' ');
-  const countClasses = ['mds-section-count', countTone === 'waiting' ? 'mds-section-count--waiting' : '']
-    .filter(Boolean)
-    .join(' ');
 
   return (
     <section ref={ref} id={id} style={style} className={classes} data-ds-check="section" {...rest}>
       <header className="mds-section-header">
         <h2 className="mds-section-title mds-type-title-section">{label}</h2>
         {caption !== undefined ? (
-          <span className={countClasses}>{caption}</span>
+          <span
+            className={['mds-section-count', countTone === 'waiting' ? 'mds-section-count--waiting' : '', captionSwap.n !== null ? 'mds-value-swap' : '']
+              .filter(Boolean)
+              .join(' ')}
+            {...captionSwap.attrs}
+          >
+            {captionSwap.n !== null ? (
+              <span className="mds-value-swap-old" key={`o${captionSwap.n}`}>
+                {captionSwap.from ?? caption}
+              </span>
+            ) : null}
+            <span className="mds-value-swap-new" key={`n${captionSwap.n ?? 0}`}>
+              {caption}
+            </span>
+            {captionSwap.n !== null ? <span className="mds-value-swap-flash" key={`f${captionSwap.n}`} /> : null}
+          </span>
         ) : null}
         {showSeeAll ? (
           <button

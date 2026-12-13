@@ -183,7 +183,7 @@
   display: inline-flex;
 }
 
-.mds-value-swap__old {
+.mds-value-swap-old {
   position: absolute;
   inset-inline-start: 0;
   top: 0;
@@ -191,7 +191,7 @@
   white-space: nowrap;
 }
 
-.mds-value-swap__flash {
+.mds-value-swap-flash {
   position: absolute;
   inset-block: 0;
   inset-inline: calc(-1 * var(--mds-space-4));
@@ -278,63 +278,63 @@
   }
 }
 
-[data-ds-value-swap='up'] .mds-value-swap__old {
+[data-ds-value-swap='up'] .mds-value-swap-old {
   animation: mds-value-out-up var(--mds-motion-value-out) var(--mds-motion-ease-exit);
 }
 
-[data-ds-value-swap='up'] .mds-value-swap__new {
+[data-ds-value-swap='up'] .mds-value-swap-new {
   animation: mds-value-in-up var(--mds-motion-value-in) var(--mds-motion-ease-micro);
   animation-delay: var(--mds-motion-value-overlap);
 }
 
-[data-ds-value-swap='down'] .mds-value-swap__old {
+[data-ds-value-swap='down'] .mds-value-swap-old {
   animation: mds-value-out-down var(--mds-motion-value-out) var(--mds-motion-ease-exit);
 }
 
-[data-ds-value-swap='down'] .mds-value-swap__new {
+[data-ds-value-swap='down'] .mds-value-swap-new {
   animation: mds-value-in-down var(--mds-motion-value-in) var(--mds-motion-ease-micro);
   animation-delay: var(--mds-motion-value-overlap);
 }
 
-[data-ds-value-swap] .mds-value-swap__flash {
+[data-ds-value-swap] .mds-value-swap-flash {
   animation: mds-value-flash var(--mds-motion-value-flash) ease-out;
   background-color: transparent;
 }
 
-[data-ds-value-flash='anchor'] .mds-value-swap__flash {
+[data-ds-value-flash='anchor'] .mds-value-swap-flash {
   animation-name: mds-value-flash-anchor;
 }
 
 /* the reduced levels — both channels: a cross-fade xs with no shift and
    no flash (§3.9 ح17 row). */
-[data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap__old,
-[data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap__new {
+[data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap-old,
+[data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap-new {
   animation: mds-value-fade var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
   animation-delay: 0s;
   transform: none;
 }
 
-[data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap__old {
+[data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap-old {
   animation-direction: reverse;
 }
 
-[data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap__flash {
+[data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap-flash {
   animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-ds-value-swap] .mds-value-swap__old,
-  [data-ds-value-swap] .mds-value-swap__new {
+  [data-ds-value-swap] .mds-value-swap-old,
+  [data-ds-value-swap] .mds-value-swap-new {
     animation: mds-value-fade var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
     animation-delay: 0s;
     transform: none;
   }
 
-  [data-ds-value-swap] .mds-value-swap__old {
+  [data-ds-value-swap] .mds-value-swap-old {
     animation-direction: reverse;
   }
 
-  [data-ds-value-swap] .mds-value-swap__flash {
+  [data-ds-value-swap] .mds-value-swap-flash {
     animation: none;
   }
 }

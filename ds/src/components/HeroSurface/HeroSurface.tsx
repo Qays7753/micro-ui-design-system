@@ -41,6 +41,7 @@ import { useAmountVisibility } from '../../lib/amount-visibility';
 import { getMoneyTexts } from '../../i18n/ar';
 import { tokens } from '../../tokens/tokens';
 import { SparklineSvg } from '../../lib/sparkline';
+import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
 import { AmountVisibilityToggle } from '../AmountVisibilityToggle/index';
 import { Skeleton } from '../Skeleton/index';
 import type { HeroSurfaceProps } from './HeroSurface.types';
@@ -180,6 +181,17 @@ export function HeroSurface({
   // amounts only (§2.2.1). The number variant keeps the behavior exactly.
   const status = variant === 'status';
   const swapped = hidden && value !== undefined && !status;
+  // ح17 (A10, the addendum §5-ب): a real value change after the first paint
+  // with the amounts visible swaps the old number out and the new one in —
+  // on the hero the flash rides the ANANCHOR color (symbols 8.3), and the
+  // unit stays at its final place outside the layers («الوحدة في مكانها
+  // النهائي فوراً»). Words (status), the hidden round and loading never
+  // arm it.
+  const valueSwap = useValueSwap<string | undefined>(amountComparable(value), {
+    enabled: !status && !swapped && !loading,
+    raw: value,
+    onAnchor: true,
+  });
   const classes = [
     'mds-hero-surface',
     status ? 'mds-hero-surface--status' : '',
@@ -235,7 +247,22 @@ export function HeroSurface({
               </span>
             ) : (
               <span className="mds-hero-visual" key={swapped ? 'hidden' : 'shown'} aria-hidden={swapped || undefined}>
-                <HeroValue value={value} />
+                <span
+                  className={['mds-hero-value-swap', valueSwap.n !== null ? 'mds-value-swap' : '']
+                    .filter(Boolean)
+                    .join(' ')}
+                  {...valueSwap.attrs}
+                >
+                  {valueSwap.n !== null ? (
+                    <span className="mds-value-swap-old" key={`o${valueSwap.n}`}>
+                      <HeroValue value={valueSwap.from ?? undefined} />
+                    </span>
+                  ) : null}
+                  <span className="mds-value-swap-new" key={`n${valueSwap.n ?? 0}`}>
+                    <HeroValue value={value} />
+                  </span>
+                  {valueSwap.n !== null ? <span className="mds-value-swap-flash" key={`f${valueSwap.n}`} /> : null}
+                </span>
                 {trailing && value !== undefined ? <span className="mds-hero-unit">{trailing}</span> : null}
               </span>
             )}
