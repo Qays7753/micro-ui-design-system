@@ -3,7 +3,7 @@
  *
  * - Like TextField: the label above (8), the hairline field, the help below
  *   (4). Differences (§1.2-2): min-height size.field; it GROWS with the
- *   text up to size.textarea-max-lines lines of body (6) and then scrolls
+ *   text up to quality.textarea-max-lines lines of body (6) and then scrolls
  *   INTERNALLY (ق2); the vertical padding 16 keeps the first line in line
  *   with TextField; the growth is INSTANT (layout change — §1.2-5).
  * - error: the problem border + field-error icon + the solution caption

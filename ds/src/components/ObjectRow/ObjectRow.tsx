@@ -48,6 +48,7 @@ export function ObjectRow({
   label,
   caption,
   value,
+  highlight,
   trailing,
   selected = false,
   onPress,
@@ -101,13 +102,35 @@ export function ObjectRow({
         />
       )}
       <span className="mds-object-row-text">
-        <span className="mds-object-row-title mds-type-body-strong">{label}</span>
+        {/* القرار 21 (#51): the accent word paints brand-signal-text —
+            only a plain-string label is word-painted; a node label owns
+            its own spans. */}
+        <span className="mds-object-row-title mds-type-body-strong">
+          {typeof label === 'string' && highlight && label.includes(highlight)
+            ? label.split(highlight).flatMap((part, i, arr) => [
+                part,
+                i < arr.length - 1
+                  ? <span key={i} className="mds-object-row-hl">{highlight}</span>
+                  : null,
+              ])
+            : label}
+        </span>
         {caption ? <span className="mds-object-row-caption mds-type-caption">{caption}</span> : null}
       </span>
       {value !== undefined || trailing ? (
         <span className="mds-object-row-end">
           {value !== undefined ? (
-            <span className="mds-object-row-value mds-type-amount-row">
+            <span
+              className={[
+                'mds-object-row-value',
+                'mds-type-amount-row',
+                /* القرار 21 (#51): «والمجموع بلونه» — a plain-text value
+                 * rides the same accent as the label's word. */
+                highlight && typeof value === 'string' ? 'mds-object-row-value--hl' : '',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+            >
               {typeof value === 'string' ? (
                 <bdi dir="ltr">{value}</bdi>
               ) : (

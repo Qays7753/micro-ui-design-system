@@ -1292,6 +1292,34 @@ export declare const arDomains: {
         readonly kind: "badge";
         readonly text: "رُفض التعديل";
     };
+    readonly 'listing.priceOnRequest': {
+        readonly kind: "help";
+        readonly text: "السعر عند التواصل";
+    };
+    readonly 'listing.staleHint': {
+        readonly kind: "help";
+        readonly text: "قد لا يكون محدّثاً";
+    };
+    readonly 'listing.noLonger': {
+        readonly kind: "help";
+        readonly text: "لم يعد متاحاً";
+    };
+    readonly 'listing.remove': {
+        readonly kind: "button";
+        readonly text: "أزل";
+    };
+    readonly 'listing.saveOf': {
+        readonly kind: "screen-reader";
+        readonly text: "احفظ الإعلان، {name}";
+    };
+    readonly 'listing.verifiedWord': {
+        readonly kind: "screen-reader";
+        readonly text: "موثّق";
+    };
+    readonly 'listing.deliversWord': {
+        readonly kind: "screen-reader";
+        readonly text: "يوصّل";
+    };
     readonly 'sr.galleryRegion': {
         readonly kind: "screen-reader";
         readonly text: "معرض";
@@ -1347,6 +1375,18 @@ export declare const arDomains: {
     readonly 'market.categoriesGroup': {
         readonly kind: "screen-reader";
         readonly text: "الأقسام";
+    };
+    readonly 'lab.h.marketCard': {
+        readonly kind: "title";
+        readonly text: "بطاقة السوق (2.1.1)";
+    };
+    readonly 'market.marketCard': {
+        readonly kind: "help";
+        readonly text: "المربعة بخياراتها وزر الحفظ الحي";
+    };
+    readonly 'market.miniRail': {
+        readonly kind: "help";
+        readonly text: "البطاقة المصغرة (شاهدتها مؤخراً)";
     };
     readonly 'review.newListing': {
         readonly kind: "badge";
@@ -1547,6 +1587,14 @@ export declare const arDomains: {
     readonly 'ask.close': {
         readonly kind: "button";
         readonly text: "أغلق Ask Micro";
+    };
+    readonly 'ask.historyTitle': {
+        readonly kind: "button";
+        readonly text: "المحادثات السابقة";
+    };
+    readonly 'ask.button_name': {
+        readonly kind: "button";
+        readonly text: "اسأل مايكرو";
     };
     readonly 'ask.offline': {
         readonly kind: "error";

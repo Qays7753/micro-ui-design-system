@@ -127,3 +127,23 @@ describe('AskPanel (BATCH2-SPECS §7.1)', () => {
     expect(screen.getByRole('dialog')).not.toBeNull();
   });
 });
+
+describe('AskPanel A6 (K2.1)', () => {
+  it('onHistory renders the history IconButton; absent: no button', () => {
+    const { container, rerender } = render(
+      <AskPanel label="المالية · ورشة الياسمين" onDismiss={() => {}} onHistory={() => {}} />,
+    );
+    expect(container.querySelector('.mds-ask-panel-history')).not.toBeNull();
+    rerender(
+      <AskPanel label="المالية · ورشة الياسمين" onDismiss={() => {}} />,
+    );
+    expect(container.querySelector('.mds-ask-panel-history')).toBeNull();
+  });
+
+  it('busy paints the busy header class', () => {
+    const { container } = render(
+      <AskPanel label="المالية" onDismiss={() => {}} busy />,
+    );
+    expect(container.querySelector('.mds-ask-panel-header--busy')).not.toBeNull();
+  });
+});

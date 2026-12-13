@@ -48,7 +48,7 @@
   font-weight: var(--mds-type-body-strong-weight);
   display: inline-flex;
   align-items: baseline;
-  column-gap: var(--mds-space-8);
+  gap: 0 var(--mds-space-8);
   margin: 0;
 }
 
@@ -62,7 +62,7 @@
 
 .mds-supplier-header-link {
   display: inline-flex;
-  column-gap: var(--mds-space-4);
+  gap: 0 var(--mds-space-4);
   align-self: flex-start;
   align-items: center;
   min-height: var(--mds-size-touch-min);

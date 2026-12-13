@@ -124,7 +124,18 @@
   text-align: start;
   color: var(--mds-color-text-primary);
   -webkit-tap-highlight-color: transparent;
+  /* م3 (ds-small-screen): the DRAWN pill is 40 (K1.2's own table) but the
+     touch region rides the library's out-of-flow pseudo idiom to 48
+     (touch-min) — the IconButton-zone pattern; the pill never grows. */
+  position: relative;
   transition: background-color var(--mds-motion-press-out-ms) var(--mds-motion-press-out-ease);
+}
+
+.mds-context-bar-box::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--mds-size-bar-button) - var(--mds-size-touch-min)) / 2);
 }
 
 /* The hidden description (K1.2): machine-readable, never painted — the

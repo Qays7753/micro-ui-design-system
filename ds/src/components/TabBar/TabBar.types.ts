@@ -48,11 +48,7 @@ export interface TabBarTabProps {
    *  The component renders its Fill weight when selected and Regular
    *  otherwise («والمكوّن يختار الوزن من selected»), so the call site
    *  passes the icon COMPONENT itself, not a weighted instance. */
-  icon: ComponentType<{
-    size?: IconSize;
-    weight?: 'regular' | 'fill';
-    className?: string;
-  }>;
+  icon: ComponentType<{ size?: IconSize; weight?: 'regular' | 'fill'; className?: string }>;
   /** The tab's count (K7 badge): a number renders the 16-high badge
    *  (99+ from 100), true renders the 8×8 dot. The count channel is
    *  the badge alone (check 43). */

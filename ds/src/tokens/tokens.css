@@ -432,8 +432,10 @@
   --mds-size-dot-attention-inset: 6px;
   --mds-size-route-column: 20px;
   --mds-size-category-tile: 96px;
+  --mds-size-category-icon: 32px;
   --mds-size-listing-card-text-min: 6em;
   --mds-size-listing-mini-width: 120px;
+  --mds-size-empty-state-content-max: 280px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-press-in-ms: 80ms;
@@ -531,4 +533,19 @@
   --mds-quality-invite-tip-pause-days: 14;
   --mds-quality-invite-tip-max-total: 6;
   --mds-quality-invite-tip-tap-guard-ms: 500;
+  --mds-quality-row-trailing-max-ratio: 0.5;
+  --mds-quality-title-max-lines: 2;
+  --mds-quality-toast-max-lines: 2;
+  --mds-quality-max-segments: 4;
+  --mds-quality-max-wells-per-surface: 2;
+  --mds-quality-textarea-max-lines: 6;
+  --mds-quality-ask-input-max-lines: 4;
+  --mds-quality-amount-hidden-glyphs: 4;
+  /* quality.sheet-height = ["50%","92%"] — not emitted as CSS vars (non-numeric array; see tokens.ts). */
+  --mds-quality-spinner-arc: 0.75;
+  /* quality.skeleton-widths = ["72%","48%"] — not emitted as CSS vars (non-numeric array; see tokens.ts). */
+  --mds-quality-chart-area-opacity: 0.08;
+  --mds-quality-bar-width-ratio: 0.6;
+  --mds-quality-photo-columns: 3;
+  --mds-quality-timeline-hours: 48;
 }

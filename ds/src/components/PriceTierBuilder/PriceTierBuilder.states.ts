@@ -1,5 +1,7 @@
 /**
- * PriceTierBuilder.states.ts — applicable states from BRIEF 9.0 + §1.14.
+ * PriceTierBuilder.states.ts — applicable states from BRIEF 9.0 + §1.14
+ * + the MARKET 2.1.11 axis (A9): the from model, the market limits,
+ * and the minimum-order row error.
  */
 export const PriceTierBuilderStates = [
   'default',
@@ -15,6 +17,15 @@ export const PriceTierBuilderStates = [
   'delete-confirm',
   'loading',
   'disabled',
+  // A9 (السوق 2.1.11)
+  'from-model',
+  'from-first-locked',
+  'from-error-above-prev',
+  'from-error-below-next',
+  'from-error-price-above',
+  'min-items-hint',
+  'max-items',
+  'lock-structure',
 ] as const;
 
 export type PriceTierBuilderStateId = (typeof PriceTierBuilderStates)[number];

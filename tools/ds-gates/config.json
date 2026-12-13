@@ -168,6 +168,7 @@
     "appearance",
     "available",
     "badge",
+    "badgeLabel",
     "cancelled",
     "checks",
     "counted",
@@ -283,6 +284,9 @@
     "collapsed",
     "onCollapsedChange",
     "mark",
+    "busy",
+    "onHistory",
+    "onSuggestion",
     "canCall",
     "name",
     "photo",
@@ -338,7 +342,39 @@
     "onOpen",
     "onQueryChange",
     "onSubmit",
-    "onCancel"
+    "onCancel",
+    "inviteTip",
+    "inviteTipAllowed",
+    "onInviteTipEnd",
+    "weight",
+    "bleed",
+    "overlays",
+    "columns",
+    "highlight",
+    "successMode",
+    "detailsRequiredFor",
+    "content",
+    "pages",
+    "onPageChange",
+    "link",
+    "aspect",
+    "byRequest",
+    "delivers",
+    "firstFrom",
+    "lockStructure",
+    "maxItems",
+    "minItems",
+    "model",
+    "notice",
+    "onRemove",
+    "onSave",
+    "postedAt",
+    "prefix",
+    "saved",
+    "stale",
+    "tag",
+    "unitForms",
+    "verified"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -551,7 +587,7 @@
     ]
   },
   "registry_exceptions": {
-    "_note": "unit 15 (lesson rule 76): catalog section ids whose kebab-case does not match the component folder name; text-override (3ج.1) demos the i18n override mechanism through Button specimens || the eight *-compose ids and manage-options are DOMAIN ASSEMBLY pages (REPORT-B's compose sections) and the MA3 options demo — each maps to the page's primary component the way REPORT-B documented for finance-compose (FundCard) and orders-compose (OrderCard) || manage-operations: MA5's manage composition page (PLAN-MANAGE §4.1–4.12, renamed from manage-compose at the big merge so both pages keep their own anchor) — mapped to its primary component (the form Sheet) || action-row: B1's action-row page (DESIGN-STANDARD-ROLLOUT-1 §2.3, P6.1) is a HOST-composed pattern of two Button sm (no component of its own) — mapped to Button like text-override",
+    "_note": "unit 15 (lesson rule 76): catalog section ids whose kebab-case does not match the component folder name; text-override (3ج.1) demos the i18n override mechanism through Button specimens || the eight *-compose ids and manage-options are DOMAIN ASSEMBLY pages (REPORT-B's compose sections) and the MA3 options demo — each maps to the page's primary component the way REPORT-B documented for finance-compose (FundCard) and orders-compose (OrderCard) || manage-operations: MA5's manage composition page (PLAN-MANAGE §4.1–4.12, renamed from manage-compose at the big merge so both pages keep their own anchor) — mapped to its primary component (the form Sheet) || action-row: B1's action-row page (DESIGN-STANDARD-ROLLOUT-1 §2.3, P6.1) is a HOST-composed pattern of two Button sm (no component of its own) — mapped to Button like text-override || market-card: A9's market-form ListingCard garden (السوق 2.1.1) — the same component as listing-card, its market options wing || market-tier-builder: A9's from-model PriceTierBuilder wing (السوق 2.1.11) — the range model keeps its own batch-1 section (price-tier-builder)",
     "entity": "EntityMark",
     "hero": "HeroSurface",
     "badge": "StatusBadge",
@@ -569,7 +605,9 @@
     "manage-options": "WeekStrip",
     "manage-operations": "Sheet",
     "action-row": "Button",
-    "categories-grid": "QuickActions"
+    "categories-grid": "QuickActions",
+    "market-card": "ListingCard",
+    "market-tier-builder": "PriceTierBuilder"
   },
   "_unified_props_notes": {
     "text": "ActivityLog's event line field (BATCH2-SPECS §1.18: the actor + the action — an item data field like from/to/price)",
@@ -608,7 +646,26 @@
     "collapsible": "MonthGrid's collapse switch (DESIGN-STANDARD-4.0 K3.2: the month folds to the selected day's week — WeekStrip anatomy, clip-path only, no width/height/top in any frame; default false)",
     "collapsed": "MonthGrid's collapsed state (K3.2): host-owned and persisted — the user finds the month as they left it; uncontrolled default false rides inside the grid when the host passes no state",
     "onCollapsedChange": "MonthGrid's collapsed-state callback (K3.2): fires on the handle's press and the drag-release over motion.gesture.sheet-dismiss-ratio/velocity; the host persists, the library stores nothing",
-    "mark": "the six operational rows' leading EntityMark switch (A7, DESIGN-STANDARD-4.0 rows 3/17/35/62/74/84: AgendaList/BalanceRow/DebtCard/LedgerRow/MovementRow/TransferRow-family OrderRow — the mark ride is opt-in against C5's «what carries no information takes no space», with the two written exceptions of Decision 33 staying Decision-33's own; default off keeps the plain row exactly as it was)"
+    "mark": "the six operational rows' leading EntityMark switch (A7, DESIGN-STANDARD-4.0 rows 3/17/35/62/74/84: AgendaList/BalanceRow/DebtCard/LedgerRow/MovementRow/TransferRow-family OrderRow — the mark ride is opt-in against C5's «what carries no information takes no space», with the two written exceptions of Decision 33 staying Decision-33's own; default off keeps the plain row exactly as it was)",
+    "busy": "AskPanel's working flag (K2.1/A6: Micro is answering — the header symbol plays the quarter-turn think rotation, motion.brand.think; reduced motion: an opacity pulse; the app owns the truth of the flag)",
+    "onHistory": "AskPanel's history IconButton press (K2.1/K2.6/A6): the host opens its own «المحادثات السابقة» Sheet (variant detail); absent: no button — the library composes no list of its own",
+    "suggestions": "AskAnswer's suggestion chips (K2.4/A6): full short questions under the LAST answer only, sent on press as the user's message (never written into the field); up to 4 in the empty conversation, 3 after an answer — the host's choice",
+    "onSuggestion": "AskAnswer's suggestion press (K2.4/A6): fires with the chip's text — the app sends it as the user's message and the chips leave their place",
+    "badgeLabel": "TabBarTab's badge screen-reader name (K7/A14, Decision 49: «عملي، 3 تحتاج تحديثاً» — rides aria-label when the badge is set; the visible count itself is the badge's own number channel)",
+    "weight": "TabBarTab's icon component weight field (K7/A14: the component picks 'fill' when selected, 'regular' otherwise — «والمكوّن يختار الوزن من selected»; the icons' own drawing-weight contract, not a design-value prop)",
+    "inviteTip": "AskButton's K1.5 tip text (A4/Decision: the host passes the bubble's own wording; the library stores nothing)",
+    "inviteTipAllowed": "AskButton's host-side momentary conditions for the K1.5 tip play (A4: re-checked at the play moment)",
+    "onInviteTipEnd": "AskButton's K1.5 tip end signal (A4: reason timeout/dismissed/opened/blocked/interrupted, once per bubble)",
+    "bleed": "Gallery's edge-bleed mode (A9, MARKET 2.1.3: the photo bleeds to the screen edges)",
+    "overlays": "Gallery's photo overlay set (A9, MARKET 2.1.3)",
+    "columns": "PriceTierTable's column config (A9, MARKET 2.1.4)",
+    "highlight": "PriceTierTable's highlighted tier (A9, ت10/Decision 23: brand-signal-tint with «كميتك»)",
+    "successMode": "ReportSheet's success shape switch (A9, MARKET 2.1.8)",
+    "detailsRequiredFor": "ReportSheet's required-details switch (A9, MARKET 2.1.8)",
+    "content": "Sheet's page content nodes (A9, MARKET 2.1.12 Sheet pages†)",
+    "pages": "Sheet's in-sheet navigation pages† (A9, MARKET 2.1.12)",
+    "onPageChange": "Sheet's page change callback (A9, MARKET 2.1.12)",
+    "link": "SupplierHeader's external link (A9, MARKET 2.1.6)"
   },
   "unified_props_notes": {
     "showNumber": "ContactBar's number line toggle (spec 3.1 §2.3.1, PLAN-DELIVERY أ5)",
@@ -654,6 +711,23 @@
     "onBeforeOpen": "ContactBar's async number fetch (MARKET 2.1.7 ق1, B3: the market's numbers are not on the page — the first press calls it, awaits the value, then opens)",
     "more": "OrderRow's «⋯» options action (MARKET 2.1.9, B3: the S-01 options button at the action line's end)",
     "extraStatus": "OrderRow's second badge (MARKET 2.1.9, B3: beside the first after chip-gap)",
-    "moreHref": "QuickActions' «المزيد» navigation href (MARKET 2.1.2, B3: the tile becomes a link to a page — never the operations sheet)"
+    "moreHref": "QuickActions' «المزيد» navigation href (MARKET 2.1.2, B3: the tile becomes a link to a page — never the operations sheet)",
+    "inviteTip": "AskButton's invite tip text (DESIGN-STANDARD-4.0 K1.5, A4: the host's own copy — ask.invite_tip «اسأل مايكرو»); rides the completed roll onInviteEnd(true) only",
+    "inviteTipAllowed": "AskButton's tip gate (K1.5.2: the host's counts — per-day/week, the pause, first-open, install-total); checked once at the roll's end; the library stores NOTHING",
+    "onInviteTipEnd": "AskButton's tip end (K1.5: fires ONCE per bubble — timeout | dismissed | opened | blocked | interrupted; the host keeps its memory from it)"
+  },
+  "raw_values_allowlist": {
+    "ds/src/components/ListingCard/ListingCard.css": [
+      {
+        "value": "8px",
+        "reason": "The horizontal flip's @container condition must be a PURE literal (MARKET 2.1.1 ق5): an em routed through a custom property — registered or not — freezes at the declaring element's font on both engines and the query never re-evaluates, so the em must ride a literal calc. The 8px/4px are space-8/space-4 spelled out beside the 6em of size.listing-card-text-min; the probe evidence is in the A9 report.",
+        "refs": "السوق 2.1.1 ق5؛ size.listing-card-text-min؛ space-8/space-4؛ قياس المحركين في تقرير A9"
+      },
+      {
+        "value": "4px",
+        "reason": "Same measured browser fact as the 8px entry — the container-query literal carries space-4 beside the 6em threshold.",
+        "refs": "السوق 2.1.1 ق5؛ size.listing-card-text-min؛ space-4"
+      }
+    ]
   }
 }

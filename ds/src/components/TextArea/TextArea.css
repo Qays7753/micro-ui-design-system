@@ -26,7 +26,7 @@
   box-sizing: border-box;
   min-height: var(--mds-size-field);
   max-height: calc(
-    var(--mds-size-textarea-max-lines) * var(--mds-type-body-line) + 2 * var(--mds-space-16)
+    var(--mds-quality-textarea-max-lines) * var(--mds-type-body-line) + 2 * var(--mds-space-16)
   );
   overflow-y: auto;
   padding-block: var(--mds-space-16);

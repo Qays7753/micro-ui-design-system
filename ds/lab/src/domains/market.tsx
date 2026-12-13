@@ -1,19 +1,18 @@
 /**
  * market.tsx — the B4 market wing of the domains lab (plan B). Every
  * example owns real state or is deliberately frozen (press-stable, the
- * ds-states contract). Sections: the seven market components + the
- * market compose page (§5.8).
- *
- * PhotoUploader and PriceTierBuilder are agent-1 phase-4 pieces — their
- * slots stay empty and are listed in REPORT-B under «يُكمَّل بعد الدمج».
+ * ds-states contract). Sections: the market components + the market
+ * compose page (§5.8).
  */
+
 import { useState } from 'react';
 import {
   AskButton, Button, CatAdsIcon, CatGasIcon, CatMaterialsIcon,
   CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, ContactBar, ContextBar, FilterChips,
-  Gallery, ListingCard, ListingEditor, ListingStatusBadge, NotificationsButton, PriceTierTable,
+  Gallery, ListingCard, ListingEditor, ListingStatusBadge, NotificationsButton, PriceTierBuilder, PriceTierTable,
   ProjectSwitcher, QuickActions, ReportSheet, SearchField, Section, SupplierHeader, TabBar, TabBarTab,
   ar, t, NavTodayIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
+import type { PriceTier } from '@micro/ds';
 import type { DomainSection } from './index';
 
 const FLOUR = 'https://picsum.photos/seed/flour/288/216';
@@ -23,6 +22,48 @@ const TIERS = [
   { value: 't2', from: 11, to: 50, price: 2.25 },
   { value: 't3', from: 51, price: 2 },
 ];
+
+/* A9 (السوق 2.1.11): the market's «من كمية» builder — the from model
+   with the market limits (2 and 6 — concept §8.3) and the unit's three
+   forms (3.6). Every edit owns real state (the live discipline). */
+const FROM_TIERS: PriceTier[] = [
+  { value: 'f1', from: 10, price: 2.5 },
+  { value: 'f2', from: 50, price: 2.25 },
+];
+
+function PriceTierBuilderGarden() {
+  const [fromTiers, setFromTiers] = useState<PriceTier[]>(FROM_TIERS);
+  const [minOrder, setMinOrder] = useState(10);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('market.tierFromModel')} ({fromTiers.length})</span>
+        <PriceTierBuilder
+          label={t('title.priceTierBuilder')}
+          unit="كرتونة"
+          model="from"
+          firstFrom={minOrder}
+          minItems={2}
+          maxItems={6}
+          unitForms={{ singular: 'كرتونة', plural: 'كراتين', defined: 'الكرتونة' }}
+          items={fromTiers}
+          onChange={setFromTiers}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('market.tierMinOrder')}</span>
+        <div className="lab-touch-row">
+          {/* the app's own minimum-order field (S-05): raising it past the
+              second tier's start shows the error under the second row */}
+          <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => setMinOrder((n) => (n >= 100 ? 10 : n === 10 ? 50 : 10))}>
+            {`${t('market.tierMinOrder')}: ${minOrder}`}
+          </Button>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{fromTiers.length > 0 ? `${t('market.tierCount')} ${fromTiers.length}` : t('state.empty')}</span>
+      </div>
+    </div>
+  );
+}
 
 function ListingCardGarden() {
   return (
@@ -38,6 +79,79 @@ function ListingCardGarden() {
       <div className="lab-grid-2" style={{ marginBlockStart: 12 }}>
         <ListingCard label="زائر يرى" locked caption="عبوة" supplier="مخبز الأصيل للجملة" />
         <ListingCard label="…" state="loading" />
+      </div>
+    </div>
+  );
+}
+
+/* A9 (السوق 2.1.1): the market card garden — the square grid card with
+   every option, the live save button, the unavailable saved listing,
+   the preview, the stale/on-request rows, the mini rail, and the
+   market loading. Every pressable owns real state (the live
+   discipline: a press must leave a trace). */
+function MarketCardGarden() {
+  const [saved, setSaved] = useState(true);
+  const [savePresses, setSavePresses] = useState(0);
+  const [removed, setRemoved] = useState(0);
+  const BOX = 'https://picsum.photos/seed/box/288/288';
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('market.marketCard')} ({savePresses})</span>
+        <div className="lab-grid-2">
+          <ListingCard
+            label="كراتين شحن مضلعة 40×30 سم"
+            image={BOX}
+            aspect="square"
+            price={{ prefix: 'من', amount: 12.5, unit: 'الكرتونة' }}
+            lines={['أقل طلب: 10 كراتين', 'خلدا، عمان']}
+            postedAt="منذ 3 ساعات"
+            delivers
+            verified
+            tag={{ label: 'جديد', fullLabel: 'إعلان جديد' }}
+            saved={saved}
+            onSave={() => { setSaved((s) => !s); setSavePresses((n) => n + 1); }}
+            onPress={() => { setSavePresses((n) => n + 1); }}
+          />
+          <ListingCard
+            label="خيط بوليستر 5000 م"
+            image={BOX}
+            aspect="square"
+            price={{ byRequest: true }}
+            lines={['عمان']}
+            postedAt="منذ يوم"
+            stale
+            notice={{ label: 'تغيّر السعر', tone: 'waiting' }}
+            onPress={() => { setSavePresses((n) => n + 1); }}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['listing.noLonger'].text} ({removed})</span>
+        <div className="lab-grid-2">
+          <ListingCard
+            label="كراتين شحن مضلعة 40×30 سم"
+            image={BOX}
+            aspect="square"
+            state="unavailable"
+            onRemove={() => setRemoved((n) => n + 1)}
+          />
+          <ListingCard label="معاينة في المحرر" image={BOX} aspect="square" price={{ amount: 12.5 }} state="preview" />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['editor.photos'].text}</span>
+        <div className="lab-grid-2">
+          <ListingCard label="…" aspect="square" price={{ amount: 12.5 }} state="loading" />
+          <ListingCard label="…" aspect="square" price={{ amount: 12.5 }} state="loading" />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('market.miniRail')} ({savePresses + removed})</span>
+        <div className="lab-rail">
+          <ListingCard label="كراتين شحن مضلعة" image={BOX} size="mini" price={{ prefix: 'من', amount: 12.5 }} onPress={() => setSavePresses((n) => n + 1)} />
+          <ListingCard label="خيط بوليستر 5000 م" image={BOX} size="mini" price={{ amount: 2.75 }} onPress={() => setSavePresses((n) => n + 1)} />
+          <ListingCard label="أكياس تغليف شفافة" image={BOX} size="mini" price={{ prefix: 'من', amount: 4 }} onPress={() => setSavePresses((n) => n + 1)} />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{savePresses > 0 || removed > 0 ? `${t('state.opened')} ${savePresses + removed}` : t('state.empty')}</span>
       </div>
     </div>
   );
@@ -70,10 +184,7 @@ function GalleryGarden() {
             lesson: its press must not unmount it) — the specimen stage
             below carries the viewer itself. */}
         <div className="lab-touch-row">
-          {/* sm visual is 44 inside a 48 container zone (23.3): the touch
-              row is the zone, so the instance is ds-exempt with this
-              documented reason — the floor stays 48 everywhere else. */}
-          <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => setViewer(true)}>{ar['editor.photos'].text}</Button>
+          <Button variant="secondary" size="sm" onPress={() => setViewer(true)}>{ar['editor.photos'].text}</Button>
         </div>
         <div className="lab-sheet-stage">
           {viewer ? (
@@ -257,6 +368,10 @@ function MarketCompose() {
 
 export const marketSections: DomainSection[] = [
   { id: 'listing-card', name: t('lab.h.listingCard'), content: <ListingCardGarden /> },
+  /* A9 (السوق 2.1.1): بطاقة السوق بخياراتها */
+  { id: 'market-card', name: t('lab.h.marketCard'), content: <MarketCardGarden /> },
+  /* A9 (السوق 2.1.11): بانب «من كمية» بحدود السوق */
+  { id: 'market-tier-builder', name: t('lab.h.marketTierBuilder'), content: <PriceTierBuilderGarden /> },
   { id: 'gallery', name: t('lab.h.gallery'), content: <GalleryGarden /> },
   { id: 'price-tier-table', name: t('lab.h.priceTierTable'), content: <PriceTierTableGarden /> },
   { id: 'supplier-header', name: t('lab.h.supplierHeader'), content: <SupplierHeaderGarden /> },

@@ -116,10 +116,26 @@
   color: var(--mds-color-brand-logo);
 }
 
-/* Press (K7): the capsule alone answers — surface-pressed under a
-   normal tab, brand-selected-pressed under the active one. */
+/* Press (K7, and the #54 root-answer lesson): the pressed element
+   itself must answer — the ROOT paints the press (the library's own
+   48-zone pattern: AskButton, IconButton, the MonthGrid handle fix),
+   and the capsule rides on top with its own state's pressed color:
+   surface-pressed under a normal tab, brand-selected-pressed under
+   the active one. Visually the capsule area shows exactly K7's spec;
+   the zone around it (transparent at rest) flashes the same pressed
+   tint, so the touch itself is never silent. */
+.mds-tab:active,
+.mds-tab[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
 .mds-tab:active .mds-tab-capsule,
 .mds-tab[data-pressed] .mds-tab-capsule {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-tab--active:active,
+.mds-tab--active[data-pressed] {
   background-color: var(--mds-color-surface-pressed);
 }
 

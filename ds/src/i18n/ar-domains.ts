@@ -353,6 +353,14 @@ export const arDomains = {
   'listing.rejected': { kind: 'badge', text: 'مرفوض' },
   'listing.editPending': { kind: 'help', text: 'تعديل قيد المراجعة' },
   'listing.editRejected': { kind: 'badge', text: 'رُفض التعديل' },
+  // A9 (السوق 2.1.1): بطاقة الإعلان — السطر الأفقي وعلاماته
+  'listing.priceOnRequest': { kind: 'help', text: 'السعر عند التواصل' },
+  'listing.staleHint': { kind: 'help', text: 'قد لا يكون محدّثاً' },
+  'listing.noLonger': { kind: 'help', text: 'لم يعد متاحاً' },
+  'listing.remove': { kind: 'button', text: 'أزل' },
+  'listing.saveOf': { kind: 'screen-reader', text: 'احفظ الإعلان، {name}' },
+  'listing.verifiedWord': { kind: 'screen-reader', text: 'موثّق' },
+  'listing.deliversWord': { kind: 'screen-reader', text: 'يوصّل' },
   'sr.galleryRegion': { kind: 'screen-reader', text: 'معرض' },
   'sr.tierTable': { kind: 'screen-reader', text: 'شرائح السعر' },
   'lab.h.listingCard': { kind: 'title', text: 'بطاقة عرض' },
@@ -369,6 +377,15 @@ export const arDomains = {
   'market.categoriesGrid': { kind: 'help', text: 'صفّان من 4، و«المزيد» رابط' },
   'market.categoriesGridRow1': { kind: 'help', text: 'الافتراضي صف واحد (العمليات)' },
   'market.categoriesGroup': { kind: 'screen-reader', text: 'الأقسام' },
+  // A9 (السوق 2.1.1): حديقة بطاقة السوق
+  'lab.h.marketCard': { kind: 'title', text: 'بطاقة السوق (2.1.1)' },
+  'market.marketCard': { kind: 'help', text: 'المربعة بخياراتها وزر الحفظ الحي' },
+  'market.miniRail': { kind: 'help', text: 'البطاقة المصغرة (شاهدتها مؤخراً)' },
+  // A9 (السوق 2.1.11): حديقة باني الشرائح
+  'lab.h.marketTierBuilder': { kind: 'title', text: 'باني شرائح السوق (2.1.11)' },
+  'market.tierFromModel': { kind: 'help', text: 'نموذج «من كمية» بحدود السوق (2 و6)' },
+  'market.tierMinOrder': { kind: 'badge', text: 'أقل طلب' },
+  'market.tierCount': { kind: 'badge', text: 'الشرائح:' },
 
   // -------------------------------------------------------- B5 review & admin
   'review.newListing': { kind: 'badge', text: 'عرض جديد' },
@@ -423,6 +440,8 @@ export const arDomains = {
   'ask.recordVoice': { kind: 'screen-reader', text: 'سجّل صوتاً' },
   'ask.send': { kind: 'screen-reader', text: 'أرسل' },
   'ask.close': { kind: 'button', text: 'أغلق Ask Micro' },
+  'ask.historyTitle': { kind: 'button', text: 'المحادثات السابقة' },
+  'ask.button_name': { kind: 'button', text: 'اسأل مايكرو' },
   'ask.offline': { kind: 'error', text: 'الاتصال انقطع.' },
   'ask.thinkingSr': { kind: 'screen-reader', text: 'يعمل Micro على الجواب' },
   'sr.howCalculated': { kind: 'screen-reader', text: 'كيف حُسبت {label}' },

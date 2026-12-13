@@ -4,7 +4,7 @@
  * - TWELVE points or more ONLY (ق1: fewer never renders — the app
  *  switches to bars; null with 11).
  * - The line at border.signal-line width in chart-series with the area
- *   fill beneath at size.chart-area-opacity; the LAST point a
+ *   fill beneath at quality.chart-area-opacity; the LAST point a
  *   size.dot-signal dot in chart-highlight.
  * - The x labels: four at most, FROM THE LATEST (the latest rides the
  *   line's START — RTL «من الأحدث (يسار) للخلف»).

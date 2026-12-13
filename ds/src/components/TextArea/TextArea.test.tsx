@@ -18,7 +18,7 @@ describe('TextArea (ADDENDUM §1.2)', () => {
   it('min-height size.field and a 6-line ceiling with internal scroll (ق1, ق2, §1.2-2)', () => {
     const css = readFileSync(join(__dirname, 'TextArea.css'), 'utf8');
     expect(css).toContain('--mds-size-field');
-    expect(css).toContain('--mds-size-textarea-max-lines');
+    expect(css).toContain('--mds-quality-textarea-max-lines');
     expect(css).toContain('overflow-y: auto');
     expect(css).toContain('--mds-space-16');
   });

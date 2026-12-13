@@ -1,0 +1,18 @@
+{
+  "gate": "ds-small-screen",
+  "target": "/home/z/my-project/micro-ui-design-system",
+  "exit": 1,
+  "checks": [
+    {
+      "id": "ds-small-screen/fit/chromium",
+      "ok": false,
+      "detail": "360×780: 912 interactive elements, 1 violations"
+    },
+    {
+      "id": "ds-small-screen/violation/chromium",
+      "ok": false,
+      "detail": "horizontal scroll: documentElement.scrollWidth 369px > 360px (K21)"
+    }
+  ],
+  "failed": 2
+}

@@ -11,12 +11,12 @@
   position: relative;
 }
 
-/* The hours column: layout.timeline-hours 48 wide; each hour slot is
+/* The hours column: quality.timeline-hours 48 wide; each hour slot is
    size.timeline-hour (64) tall; the label aligns to the slot's top. */
 .mds-day-timeline-hours {
   display: flex;
   flex-direction: column;
-  width: var(--mds-layout-timeline-hours);
+  width: var(--mds-quality-timeline-hours);
   flex-shrink: 0;
 }
 
@@ -45,7 +45,7 @@
   box-sizing: border-box;
   min-height: var(--mds-size-timeline-block-min);
   padding: var(--mds-space-8);
-  border-radius: var(--mds-radius-inset);
+  border-radius: var(--mds-radius-md);
   border: none;
   font: inherit;
   text-align: start;

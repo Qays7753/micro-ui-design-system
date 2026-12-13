@@ -44,6 +44,13 @@ export interface ObjectRowProps {
    *  FINANCIAL value arrives as a <Money> node (md size, batch-2 1.2);
    *  a plain string stays text (non-financial numbers). */
   value?: ReactNode;
+  /** القرار 21 (DESIGN-STANDARD-4.0، DIAGNOSIS #51): the accent word —
+   *  when the plain-string label contains it, the word paints
+   *  brand-signal-text (L6's «طلبات اليوم»: كلمة «اليوم» بالتراكوتا),
+   *  and the row's PLAIN-TEXT value paints the same accent
+   *  («والمجموع بلونه»). A ReactNode label owns its own spans — the
+   *  word paints only in a plain string. */
+  highlight?: string;
   /** The second line of the end column: the time text or a StatusBadge
    *  node — only when the state differs from the expected (23.6). */
   trailing?: ReactNode;

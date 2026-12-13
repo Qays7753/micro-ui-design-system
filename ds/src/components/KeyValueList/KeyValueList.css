@@ -57,7 +57,7 @@
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-areas: 'icon value';
-  column-gap: var(--mds-space-12);
+  gap: 0 var(--mds-space-12);
   align-items: start;
 }
 
@@ -81,7 +81,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  column-gap: var(--mds-space-8);
+  gap: 0 var(--mds-space-8);
 }
 
 .mds-key-value--icon .mds-key-value-value--missing {

@@ -79,6 +79,6 @@ describe('ErrorState (BATCH2-SPECS §1.21)', () => {
 
   it('320: the content max rides the empty-state token (§1.21-6)', () => {
     const css = readFileSync(join(__dirname, 'ErrorState.css'), 'utf8');
-    expect(css).toContain('max-width: var(--mds-layout-empty-state-content-max)');
+    expect(css).toContain('max-width: var(--mds-size-empty-state-content-max)');
   });
 });
