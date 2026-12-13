@@ -390,6 +390,7 @@
   border: none;
   background: none;
   cursor: pointer;
+  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
 }
 
 .mds-month-collapse:focus-visible {
@@ -397,9 +398,6 @@
   outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
 }
 
-.mds-month-collapse {
-  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
-}
 
 .mds-month-collapse-bar {
   display: block;

@@ -8,7 +8,11 @@
   box-sizing: border-box;
   gap: var(--mds-layout-segmented-padding);
   width: 100%;
-  padding: var(--mds-layout-segmented-padding);
+  /* ds-measure/A14: the A14 frame (1px surface-edge) must not grow the
+     measured 48 (the Standard's sm ladder: «segmented 48»). The padding
+     yields the border pair — 4−1 each side — so border-box keeps the
+     drawn pill at its 40 and the track at its token: 3+3+1+1+40. */
+  padding: calc(var(--mds-layout-segmented-padding) - var(--mds-border-hairline));
   /* A14/Y7 (Decision 49): the track's frame is surface-edge — the old
      track color melted into the page (1.1:1). */
   background-color: var(--mds-color-track);
