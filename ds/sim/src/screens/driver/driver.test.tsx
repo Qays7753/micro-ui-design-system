@@ -181,3 +181,47 @@ test('D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفع
   await press(approveAll!);
   expect(screen.getByText('وافق على طلبات ورشة الياسمين للخياطة')).toBeTruthy();
 });
+
+test('D-03/D-04 (إصلاح الأسلاك): بعد الإرسال المقدمة تعرض الحالة، والقبول يفتح «مرحباً بك» بمهام أول يوم — كانت D-04 بلا طريق إليها', async () => {
+  const applyOf = (status: 'review' | 'accepted') => ({
+    step: 8, name: 'رائد النجار', phone: '0790000111', nationalId: '9988776655',
+    photo: true, vehicleKind: 'بكب', plate: '23-11223',
+    docs: { id: true, license: true, vehicle: true },
+    governorate: 'عمّان', district: 'طبربور', provinces: ['الزرقاء'],
+    insidePrice: 3000, prices: [], fullDay: { enabled: true, price: 8000 },
+    acceptMicro: true, pledge: true, status, reason: null,
+  });
+  // (1) قيد المراجعة: «قدّم كسائق» يفتح D-03 لا صفحة البدء.
+  window.localStorage.setItem('micro-sim:v2', JSON.stringify({ version: 2, state: { driverApply: applyOf('review') } }));
+  renderApp();
+  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(document.querySelector('.mds-project-switcher')!);
+  await press(screen.getByText('قدّم كسائق'));
+  expect(screen.getByText('طلبك لدى الإدارة')).toBeTruthy();
+  expect(screen.getByText('قيد المراجعة')).toBeTruthy();
+  cleanup();
+  window.localStorage.clear();
+  // (2) القبول: نفس المدخل يفتح D-04 «مرحباً بك» برقمه ومهام أول يوم.
+  window.localStorage.setItem('micro-sim:v2', JSON.stringify({ version: 2, state: { driverApply: applyOf('accepted') } }));
+  renderApp();
+  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(document.querySelector('.mds-project-switcher')!);
+  await press(screen.getByText('قدّم كسائق'));
+  expect(screen.getByText('أنت سائق في Micro')).toBeTruthy();
+  expect(screen.getAllByText(/رقمك/).length).toBeGreaterThanOrEqual(1);
+  expect(screen.getByText('مهام يومك الأول')).toBeTruthy();
+  // أول مهمة تفتح صفحة الإشعارات (G-05 — خطة 1.4؛ تعمل افتراضياً فخطوة
+  // «جرّب الإشعار»).
+  await press(screen.getByText('فعّل الإشعارات وجرّبها'));
+  expect(screen.getByText('جرّب الإشعار')).toBeTruthy();
+  // «اذهب إلى الطلبات» يدخل واجهة السائق (تبديل يحفظ البيانات).
+  await press(screen.getByRole('button', { name: /رجوع/ }));
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 150));
+  });
+  await press(screen.getByText('اذهب إلى الطلبات'));
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 250));
+  });
+  expect(document.querySelector('[data-sim-screen-body="driverOrders"]')).toBeTruthy();
+});
