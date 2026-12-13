@@ -1935,9 +1935,11 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   if (sheet.startsWith('ratingObjection:')) {
     return <DriverRatingObjectionSheet bookingId={sheet.slice('ratingObjection:'.length)} onDismiss={close} />;
   }
-  // S-مراجع (خطة 1.5): A-10 قرار اعتراض (لم يحضر/تقييم) من A-08.
-  if (sheet.startsWith('objection:')) {
-    return <ObjectionDecisionSheet bookingId={sheet.slice('objection:'.length)} onDismiss={close} />;
+  // S-مراجع (خطة 1.5): A-10 قرار اعتراض (لم يحضر/تقييم) من A-08 —
+  // مفتاحه adminObjection المستقل كي لا يبتلع ورقة اعتراض السائق
+  // (objection: — D-10.6) التي سبقته في السلسلة.
+  if (sheet.startsWith('adminObjection:')) {
+    return <ObjectionDecisionSheet bookingId={sheet.slice('adminObjection:'.length)} onDismiss={close} />;
   }
   // A-16 نبّه — إلى سائق (من سجله A-06) أو مشروع (من A-15).
   if (sheet.startsWith('adminAlert:')) {

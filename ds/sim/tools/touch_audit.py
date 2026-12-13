@@ -1336,7 +1336,9 @@ def main():
             # بعرض الشاشة والمهام الثمانية بالترتيب الأخطر أولًا.
             a.tap('.mds-tab-bar button:has-text("التوصيل")', "تبويب «التوصيل» (A-01)")
             time.sleep(0.7)
-            tasks = a.count(".sim-rows .mds-object-row")
+            tasks = a.count('.mds-surface .sim-rows .mds-object-row')
+            # S-مراجع: الروابط أسفل الشاشة (كل السائقين ودعوات السائقين)
+            # صارت في .sim-rows أيضاً — العدّ الموقّع على سطح المهام وحده.
             a.record("A-01", "تبويب «التوصيل»", f"الشاشة {a.body()} · {tasks} صفوف مهام والبحث بعرض الشاشة",
                      a.body() == "deliveryAdmin" and a.has("حجوزات لدى الإدارة") and a.count('input[type="search"]') == 1 and tasks == 8)
             a.shot("reviewer-delivery-admin")
@@ -1709,7 +1711,13 @@ def main():
                      f"النموذج باقٍ و«أعد المحاولة» ظاهرة ({failed_state})",
                      failed_state)
             a.shot("driver-g06-failed")
-            # عودة الاتصال من لوحة المحاكاة (شارة النسخة على شريط المطوّر).
+            # عودة الاتصال من لوحة المحاكاة — الورقة النمطية تحجب شريط
+            # النسخة فتُغلق أولًا (مع أي ورقة تحتها)، ثم يُفتح الإبلاغ
+            # مجددًا ويُرسل السبب نفسه بعد عودة الاتصال (U10 عند اللمس:
+            # الإغلاق يفقد المسودة فالإعادة كتابة السبب من جديد).
+            close_any_sheet(page)
+            close_any_sheet(page)
+            time.sleep(0.6)
             open_sim_panel(a)
             t_pt = page.evaluate(
                 "(() => { const t = [...document.querySelectorAll('.mds-toggle')].find((e) => e.textContent.includes('بلا اتصال'));"
@@ -1725,12 +1733,18 @@ def main():
             a.record("G-07", "اللافتة تسقط بعودة الاتصال",
                      f"اللافتة اختفت ({banner_gone})",
                      banner_gone)
-            # أعد المحاولة من الورقة نفسها — يُرسل ويغلقها.
-            a.tap('.mds-sheet button:has-text("أعد المحاولة")', "«أعد المحاولة» (G-06)")
+            # البلاغ نفسه يُرسل بعد عودة الاتصال — فينجح وتُغلق الورقة.
+            a.tap('.mds-context-bar button[aria-label*="خيارات"]', "قائمة ⋯ (إبلاغ ثانٍ)")
+            time.sleep(0.6)
+            a.tap('.mds-sheet .mds-object-row:has-text("بلّغ الإدارة")', "بند «بلّغ الإدارة» (بعد عودة الاتصال)")
+            time.sleep(0.8)
+            a.tap('.mds-sheet label.mds-radio-row:has-text("جاء شخص آخر، أو سيارة أخرى")', "سبب: «جاء شخص آخر، أو سيارة أخرى»")
+            time.sleep(0.4)
+            a.tap('.mds-sheet button:has-text("أرسل البلاغ")', "«أرسل البلاغ» (بعد عودة الاتصال)")
             time.sleep(1.8)
             sent_ok = a.wait_no_sheet()
-            a.record("G-06", "أعد المحاولة يُرسل البلاغ",
-                     f"الزر ✓ والورقة أُغلقت ({sent_ok})",
+            a.record("G-06", "البلاغ يُرسل بعد عودة الاتصال",
+                     f"الإرسال نجح والورقة أُغلقت ({sent_ok})",
                      sent_ok)
             # A-10 seed: اعتراض السائق على «لم يحضر» — الحجز 20770 من سجلّه.
             a.tap('button[aria-label*="رجوع"]', "رجوع من تفاصيل الحجز")
@@ -1746,7 +1760,7 @@ def main():
             a.tap('.mds-next-action-card button:has-text("غير صحيح")', "«غير صحيح» (D-10.6)")
             time.sleep(0.8)
             s = a.wait_sheet()
-            a.record("A-10", "ورقة الاعتراض",
+            a.record("A-10", "ورقة اعتراض السائق",
                      f"ورقة «{s['label'] if s else '—'}»",
                      bool(s and s["label"] == "هل تعترض على أنك لم تحضر؟"))
             a.tap('.mds-sheet button:has-text("اعترض")', "«اعترض» (A-10)")
