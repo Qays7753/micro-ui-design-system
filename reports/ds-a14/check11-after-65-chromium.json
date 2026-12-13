@@ -296,8 +296,8 @@
     },
     {
       "id": "13.10/chromium@finance-compose@360-f100",
-      "ok": false,
-      "detail": "button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+      "ok": true,
+      "detail": ""
     },
     {
       "id": "13.11/chromium@finance-compose@360-f100",
@@ -1196,8 +1196,8 @@
     },
     {
       "id": "13.10/chromium@finance-compose@320-f100",
-      "ok": false,
-      "detail": "button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+      "ok": true,
+      "detail": ""
     },
     {
       "id": "13.11/chromium@finance-compose@320-f100",
@@ -2096,8 +2096,8 @@
     },
     {
       "id": "13.10/chromium@finance-compose@360-f200",
-      "ok": false,
-      "detail": "button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+      "ok": true,
+      "detail": ""
     },
     {
       "id": "13.11/chromium@finance-compose@360-f200",
@@ -2996,8 +2996,8 @@
     },
     {
       "id": "13.10/chromium@finance-compose@320-f200",
-      "ok": false,
-      "detail": "button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+      "ok": true,
+      "detail": ""
     },
     {
       "id": "13.11/chromium@finance-compose@320-f200",
@@ -3896,8 +3896,8 @@
     },
     {
       "id": "13.10/chromium@finance-compose@744-f100",
-      "ok": false,
-      "detail": "button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+      "ok": true,
+      "detail": ""
     },
     {
       "id": "13.11/chromium@finance-compose@744-f100",
@@ -4836,8 +4836,8 @@
     },
     {
       "id": "13.10/chromium@finance-compose@1024-f100",
-      "ok": false,
-      "detail": "button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+      "ok": true,
+      "detail": ""
     },
     {
       "id": "13.11/chromium@finance-compose@1024-f100",
@@ -6445,5 +6445,5 @@
       "detail": "أيقونة لكل تبويب والنشط Fill"
     }
   ],
-  "failed": 140
+  "failed": 134
 }
