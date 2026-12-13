@@ -34,7 +34,7 @@ import {
 } from '../parts';
 import { DEBT_KIND_WORDS, FUNDS, SIM_TODAY, debtAgeWord, fundBalance, orderStatusOf, totalBalance } from '../../data';
 import { dateDisplay, time12 } from '../../format';
-import { NOW_SECTIONS, SCREEN_NAMES } from '../../texts';
+import { NOW_SECTIONS } from '../../texts';
 
 /** كلمات الحالات الخمس ونغماتها (ج6: كل حالة شارة بأيقونة نغمتها —
  *  النغمات نفسها في شاشة الطلبات §4.1: «مجدول» info بأيقونتها لا نص
@@ -159,10 +159,10 @@ export function TodayScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="today">
       {/* MAIN-SCREENS 1.2/2.1: الشريط الرئيسي (مربع الحساب يملأ البداية)،
-          ولا PageHeader — h1 مخفي بصريًا باسم الشاشة أول ما في المحتوى. */}
+          ولا PageHeader — اسم الشاشة في مربع الشريط (القرار 39) وهو h1
+          الوحيد. */}
       <ContextBarShell variant="main" />
       <div className="sim-screen__body">
-        <h1 className="sim-screen__h1">{SCREEN_NAMES.today}</h1>
         {/* 2.3 (P-10): بطل «مبيعات اليوم» — الفرق عن أمس ثم « · » ثم رابط
             المصدر (الحركات)، والخط الصغير مبيعات آخر 14 يومًا. */}
         <HeroSurface

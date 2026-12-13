@@ -59,7 +59,7 @@ export function DriverFileScreen() {
     return (
       <div className="sim-screen" data-sim-screen-body="driverFile">
         <ContextBar
-          label="شريط السياق"
+          label="ملف السائق"
           leading={
             <IconButton label={`رجوع إلى ${prevName}`} onPress={() => dispatch({ type: 'ui/back' })}>
               <BackIcon size={20} />
@@ -80,7 +80,7 @@ export function DriverFileScreen() {
       {/* O-04 البند 1: رجوع، والقلب في النهاية (يعيش في PageHeader
           trailing — تركيب من خانات المكتبة الحقيقية). */}
       <ContextBar
-        label="شريط السياق"
+        label="ملف السائق"
         leading={
           <IconButton label={`رجوع إلى ${prevName}`} onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />

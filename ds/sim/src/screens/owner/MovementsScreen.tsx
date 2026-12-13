@@ -7,7 +7,7 @@
  * S2 (L3/P6.2): «عملية جديدة» في ActionBar أسفل الشاشة — الشاشة بلا
  * TabBar فأسفلها لفعلها؛ لا فعل إنشاء في PageHeader (L3 بند 4).
  */
-import { ActionBar, FilterChips, Money, MovementRow, PageHeader, SearchField, TransferRow } from '@micro/ds';
+import { ActionBar, FilterChips, Money, MovementRow, SearchField, TransferRow } from '@micro/ds';
 import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -66,10 +66,8 @@ export function MovementsScreen() {
       {/* ل7: رجوع واحد في الشريط (زر الرجوع الثاني داخل PageHeader حُذف —
           كان الشريط يحمل واحداً والصفحة آخر تحته). */}
       <ContextBarShell backTo={prevName} />
-      {/* ل7: رجوع واحد في الشريط، وPageHeader يبقى حامل الاسم حتى ينتقل
-          الاسم إلى مربع الشريط (S3) — بلا زر فيه (L3 بند 4: لا فعل إنشاء
-          في PageHeader؛ الفعل في ActionBar أسفل الشاشة — P6.2). */}
-      <PageHeader label="الحركات" />
+      {/* القرار 39 (L7): اسم الشاشة في مربع الشريط (h1 الوحيد) — بلا
+          PageHeader يكرره. الفعل في ActionBar أسفل الشاشة (P6.2). */}
       <div className="sim-screen__body">
         <SearchField
           label="ابحث في الحركات"

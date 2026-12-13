@@ -77,7 +77,6 @@ export function MarketScreen() {
           البحث مباشرة، بلا HeroSurface ولا PageHeader (2.1 شاشات التصفح). */}
       <ContextBarShell variant="main" />
       <div className="sim-screen__body">
-        <h1 className="sim-screen__h1">السوق</h1>
         <MarketBody />
       </div>
     </div>

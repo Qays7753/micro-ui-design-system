@@ -50,7 +50,7 @@ import type { SimState } from '../state/types';
 import type { Screen } from '../state/types';
 import { useLiveExpiry } from '../motion/useLiveExpiry';
 import { SIM_OPENED_AT } from '../clock';
-import { QUICK_ACTIONS, TODAY_LINE } from '../texts';
+import { QUICK_ACTIONS, SCREEN_NAMES, TODAY_LINE } from '../texts';
 // AskButton من المكتبة كما هو (ملحق 1.1 §2/§3 — الدفعة الثانية، البند 8):
 // النموذج المؤقت ds/sim/src/motion/askButton حُذف بعد دخول المكوّن
 // ds/src/components/AskButton — الغلاف يبقى هنا للجسور المحاكاة فقط
@@ -144,10 +144,17 @@ const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
 /** The shared ContextBar (§5.1: المشترك لكل الأدوار) + MAIN-SCREENS-1.1 §1.2
  *  (ج-محاكاة 1): الشاشات الرئيسية بـvariant="main" — مربع الحساب يملأ
  *  البداية، ثم الإشعارات على البلاطة الثانوية، ثم «اسأل» في الزاوية،
- *  ولا PageHeader. الشاشات الفرعية تبقى على السلوك الحالي (زر رجوع). */
+ *  ولا PageHeader. الشاشات الفرعية تبقى على السلوك الحالي (زر رجوع).
+ *
+ * القرار 39 (L7، 2026-12-11): مربع الشريط يحمل اسم الشاشة في كل
+ * الشاشات — وهو h1 الوحيد (ي3) — والاسم من خريطة SCREEN_NAMES
+ * للشاشة الحالية (نفس مصدر صحيفة السياق في Sheets.tsx). الاسم المخفي
+ * بصريًا (sim-screen__h1) حُذف من كل الشاشات: لا h1 مخفي بدل المربع. */
 export function ContextBarShell({ backTo, variant = 'sub' }: { backTo?: string; variant?: 'main' | 'sub' } = {}) {
   const dispatch = useSimDispatch();
   const { notifications, project, role, ui, toggles, askLabelUsed } = useSim();
+  // اسم الشاشة الحالية للمربع (القرار 39) — احتياط «Micro» إن خرج المفتاح.
+  const barName = SCREEN_NAMES[ui.screen as keyof typeof SCREEN_NAMES] ?? 'Micro';
   const current = PROJECTS.find((p) => p.id === project) ?? PROJECTS[0]!;
   // جولة الإعدادات: الاسم المحرَّر (P-11) في هذه الجلسة يظهر في المبدّل.
   const currentName = ui.settingsEdits.nameOverrides[current.id] ?? current.name;
@@ -177,7 +184,7 @@ export function ContextBarShell({ backTo, variant = 'sub' }: { backTo?: string; 
   return (
     <>
       <ContextBar
-        label="شريط السياق"
+        label={barName}
         variant={variant === 'main' ? 'main' : undefined}
         leading={
           variant === 'main' ? (

@@ -46,10 +46,10 @@ export function ReviewScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="review">
-      {/* MAIN-SCREENS 1.2: الشريط الرئيسي ولا PageHeader — h1 مخفي. */}
+      {/* MAIN-SCREENS 1.2: الشريط الرئيسي ولا PageHeader — اسم الشاشة
+          في مربع الشريط (القرار 39) وهو h1 الوحيد. */}
       <ContextBarShell variant="main" />
       <div className="sim-screen__body">
-      <h1 className="sim-screen__h1">المراجعة</h1>
         {items.length ? (
           <Section label="طابور المراجعة" caption={items.length} data-section-kind="needs-you" data-primary="">
             {/* أ14/ق1: سطح التركيز الواحد للشاشة المحورية على قسم
@@ -89,10 +89,10 @@ export function ReportsScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="reports">
-      {/* MAIN-SCREENS 1.2: الشريط الرئيسي ولا PageHeader — h1 مخفي. */}
+      {/* MAIN-SCREENS 1.2: الشريط الرئيسي ولا PageHeader — اسم الشاشة
+          في مربع الشريط (القرار 39) وهو h1 الوحيد. */}
       <ContextBarShell variant="main" />
       <div className="sim-screen__body">
-      <h1 className="sim-screen__h1">البلاغات</h1>
         {items.length ? (
           <Section label="العروض المبلَّغ عنها" caption={items.length} data-section-kind="needs-you">
             <div className="sim-rows">
@@ -142,10 +142,10 @@ export function DriversScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="drivers">
-      {/* MAIN-SCREENS 1.2: الشريط الرئيسي ولا PageHeader — h1 مخفي. */}
+      {/* MAIN-SCREENS 1.2: الشريط الرئيسي ولا PageHeader — اسم الشاشة
+          في مربع الشريط (القرار 39) وهو h1 الوحيد. */}
       <ContextBarShell variant="main" />
       <div className="sim-screen__body">
-      <h1 className="sim-screen__h1">السائقون</h1>
         <FilterChips
           label="فلتر السائقين بالحالة"
           leading={[

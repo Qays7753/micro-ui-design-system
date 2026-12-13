@@ -36,7 +36,6 @@ import type { SegmentOption } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
-import { SCREEN_NAMES } from '../../texts';
 import { bookingNumber, directoryDrivers, driverNumber, resolveTimes } from '../../data/bookings';
 import { time12 } from '../../format';
 import type { BookingDriver } from '../../data/bookings';
@@ -123,7 +122,6 @@ export function DeliveryScreen() {
     <div className="sim-screen" data-sim-screen-body="delivery">
       <ContextBarShell variant="main" />
       <div className="sim-screen__body">
-        <h1 className="sim-screen__h1">{SCREEN_NAMES.delivery}</h1>
         {/* O-01 البند 3: المبدّل بعرض المحتوى، وشارة العدد داخل جزء
             «حجوزاتي» (SegmentedControl بلا شارات بعد — العدد في عنوان
             القسم نفسه، والفتح على «السائقون»). */}

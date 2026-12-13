@@ -13,6 +13,7 @@
  */
 import { ErrorState, ObjectRow, SearchField, Section, StatusBadge, Surface } from '@micro/ds';
 import { useState } from 'react';
+import { ContextBarShell } from '../parts';
 import { useSim, useSimDispatch } from '../../state/store';
 import { SIM_NOW, bookingNumber, dayDisplay, isPast } from '../../data/bookings';
 import { ADMIN_DOCS, ADMIN_SIGNALS, ROAD_REQUESTS, docDaysLeft } from '../../data/admin';
@@ -130,9 +131,9 @@ export function DeliveryAdminScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="deliveryAdmin">
-      <div className="sim-admin-bar">
-        <h1 className="sim-bookingdetail-h1">التوصيل</h1>
-      </div>
+      {/* القرار 39 (L7): شريط رئيسي كتبويبات المراجع — اسم الشاشة في
+          مربع الشريط (h1 الوحيد) بدل رأس h1 يدوي. */}
+      <ContextBarShell variant="main" />
       <div className="sim-screen__body">
         <SearchField
           label="ابحث"

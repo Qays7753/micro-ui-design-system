@@ -43,7 +43,7 @@ export function DriverBookingScreen() {
   if (!b) {
     return (
       <div className="sim-screen" data-sim-screen-body="driverBooking">
-        <ContextBar label="شريط السياق" />
+        <ContextBar label="تفاصيل الحجز" />
         <div className="sim-screen__body">
           <p className="sim-delivery-empty__line">لم يُوجد هذا الحجز.</p>
         </div>
@@ -85,7 +85,7 @@ export function DriverBookingScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="driverBooking">
       <ContextBar
-        label="شريط السياق"
+        label="تفاصيل الحجز"
         leading={
           <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />
@@ -98,7 +98,7 @@ export function DriverBookingScreen() {
         }
       />
       <div className="sim-screen__body">
-        <h1 className="sim-bookingdetail-h1">الحجز {bookingNumber(b.id)}</h1>
+        <p className="sim-entity-title">الحجز {bookingNumber(b.id)}</p>
 
         {/* البطاقة (3.4.2) — أزرارها 56 (density large). */}
         <NextActionView

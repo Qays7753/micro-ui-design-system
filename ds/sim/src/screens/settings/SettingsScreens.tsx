@@ -27,7 +27,6 @@ import {
   EntityMark,
   NameField,
   ObjectRow,
-  PageHeader,
   Section,
   Sheet,
   StatusBadge,
@@ -65,14 +64,14 @@ const INSTALL_STEPS: readonly string[] = [
   'افتح مايكرو من الرمز: الإشعارات تعمل للتطبيق المثبّت فقط.',
 ];
 
-/** هيكل صفحة الإعدادات: ContextBar بباب رجوع + PageHeader + جسم. */
+/** هيكل صفحة الإعدادات: ContextBar بباب رجوع + جسم — اسم الصفحة في
+ * مربع الشريط (القرار 39) وهو h1 الوحيد؛ لا PageHeader يكرره. */
 function SettingsPage({ title, children }: { title: string; children: ReactNode }) {
   const { ui } = useSim();
   const prevName = SCREEN_NAMES[ui.prevScreen ?? 'today'] ?? 'مشروعي الآن';
   return (
     <div className="sim-screen" data-sim-settings-page={title}>
       <ContextBarShell backTo={prevName} />
-      <PageHeader label={title} />
       <div className="sim-screen__body">{children}</div>
     </div>
   );
