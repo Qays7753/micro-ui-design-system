@@ -3,28 +3,38 @@
  *
  * - Height 24, radius 6 (never a full capsule), horizontal padding 8, a Bold
  *   14 icon then the 12/16/600 word with the 4 token gap. The neutral tone
- *   has no icon (23.23).
+ *   carries the calm Minus in Regular 14 — the owner decision 2026-12-13
+ *   (C6 literally: every tone badge with its tone's icon).
  * - Colors are the status pairs of 5.2: light bg + dark fg, no border and no
  *   colored dot (23.6).
  * - The word defaults to the copy dictionary for the tone; no Arabic text in
  *   this file (BRIEF 16.20, 24).
  * - A tone change replays the quick cross-fade of 23.14 (content remount).
  */
+import type { ReactNode } from 'react';
 import { t } from '../../i18n/ar';
 import type { ArKey } from '../../i18n/ar';
 import { ToneDoneIcon } from '../../icons';
 import { ToneInfoIcon } from '../../icons';
+import { ToneNeutralIcon } from '../../icons';
 import { ToneProblemIcon } from '../../icons';
 import { ToneWaitingIcon } from '../../icons';
-import type { Tone } from '../../tokens/tokens';
+import type { IconSize, Tone } from '../../tokens/tokens';
 import type { StatusBadgeProps } from './StatusBadge.types';
 import './StatusBadge.css';
 
-const TONE_ICONS: Partial<Record<Tone, typeof ToneDoneIcon>> = {
+// Every tone icon takes the same size ladder; the weight unions differ
+// per icon (Bold tones, the Regular Minus), so the map types the COMMON
+// shape it actually renders with — size only.
+const TONE_ICONS: Partial<Record<Tone, (props: { size?: IconSize }) => ReactNode>> = {
   done: ToneDoneIcon,
   waiting: ToneWaitingIcon,
   problem: ToneProblemIcon,
   info: ToneInfoIcon,
+  // The owner decision 2026-12-13: the neutral tone's own icon — the calm
+  // Minus, Regular 14 in the tone's color (C6 literally; it replaced the
+  // old «بلا أيقونة» exception of BRIEF 23.23/23.6).
+  neutral: ToneNeutralIcon,
 };
 
 // 3ج.1: the tone's default word is a KEY, resolved at render time, so the
@@ -48,9 +58,9 @@ export function StatusBadge({
   ...rest
 }: StatusBadgeProps) {
   // MANAGE §3.7 (ن-خ23): a passed icon rides INSTEAD of the tone's own —
-  // and is accepted with the NEUTRAL tone too (criterion 1: neutral with
-  // an icon renders it, without one it stays iconless exactly as 23.6).
-  const ToneIcon = tone === 'neutral' ? null : TONE_ICONS[tone];
+  // for every tone alike (criterion 1). The neutral tone draws its own
+  // Minus by default like the rest since the owner decision 2026-12-13.
+  const ToneIcon = TONE_ICONS[tone];
   const iconNode = icon !== undefined ? icon : ToneIcon ? <ToneIcon size={14} /> : null;
   const classes = ['mds-status-badge', `mds-status-badge--${tone}`, className]
     .filter(Boolean)

@@ -36,9 +36,12 @@ describe('StatusBadge (BRIEF 23.6)', () => {
     expect(screen.getByText(ar['badge.cancelled'].text)).not.toBeNull();
   });
 
-  it('the neutral tone carries no icon (23.23 tone-neutral)', () => {
+  it('the neutral tone carries its calm Minus icon (owner decision 2026-12-13, C6)', () => {
     const { container } = render(<StatusBadge tone="neutral" />);
-    expect(container.querySelector('svg')).toBeNull();
+    const svg = container.querySelector('.mds-status-badge--neutral svg');
+    expect(svg).not.toBeNull();
+    // The Minus drawing (Regular): one horizontal bar path.
+    expect(svg!.querySelector('path')!.getAttribute('d')).toContain('M224,128');
   });
 
   it('caps the width at 160 and truncates the word with «…» (23.20)', () => {
@@ -56,15 +59,18 @@ describe('StatusBadge (BRIEF 23.6)', () => {
 });
 
 describe('StatusBadge icon (MANAGE §3.7 — PLAN-MANAGE MA3.7)', () => {
-  it('ق1: neutral WITH a passed icon renders it, WITHOUT stays iconless exactly as 23.6', () => {
+  it('ق1: a passed icon rides INSTEAD of the tone own — on the neutral tone too', () => {
     const withIcon = render(
       <StatusBadge tone="neutral" label="مجدول" icon={<CalendarIcon size={14} />} />,
     );
     expect(withIcon.container.querySelector('.mds-status-badge--neutral svg')).not.toBeNull();
     expect(withIcon.container.querySelector('.mds-status-badge-label')?.textContent).toBe('مجدول');
     withIcon.unmount();
+    // Without a passed icon the neutral tone draws its own Minus — the
+    // owner decision 2026-12-13 (C6 literally: every tone with its icon).
     const without = render(<StatusBadge tone="neutral" label="مجدول" />);
-    expect(without.container.querySelector('svg')).toBeNull();
+    expect(without.container.querySelector('svg')).not.toBeNull();
+    expect(without.container.querySelector('path')!.getAttribute('d')).toContain('M224,128');
   });
 
   it('a passed icon rides INSTEAD of the tone own (whatever the tone)', () => {
