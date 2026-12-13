@@ -842,7 +842,7 @@ export function AdminHoldingsScreen() {
                     label={`اعتراض الحجز ${bookingNumber(b.id)}`}
                     caption={`${projectNameOf(b)} · اعترض السائق على «لم يحضر»`}
                     trailing={<StatusBadge tone="problem" label="اعتراض" />}
-                    onPress={() => dispatch({ type: 'ui/openSheet', id: `objection:${b.id}` })}
+                    onPress={() => dispatch({ type: 'ui/openSheet', id: `adminObjection:${b.id}` })}
                   />
                 ))
               : null}
@@ -853,7 +853,7 @@ export function AdminHoldingsScreen() {
                     label={`اعتراض على تقييم الحجز ${bookingNumber(b.id)}`}
                     caption={`${liveDriver(state.bookingDrivers, b.driverId)?.name ?? 'السائق'} · ${b.events.rating!.stars} من 5`}
                     trailing={<StatusBadge tone="problem" label="اعتراض تقييم" />}
-                    onPress={() => dispatch({ type: 'ui/openSheet', id: `objection:${b.id}` })}
+                    onPress={() => dispatch({ type: 'ui/openSheet', id: `adminObjection:${b.id}` })}
                   />
                 ))
               : null}
