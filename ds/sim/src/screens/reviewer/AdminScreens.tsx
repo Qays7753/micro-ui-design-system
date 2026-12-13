@@ -64,11 +64,11 @@ import { SIM_DRIVER_ID } from '../../delivery/reducer';
 /* ── مساعدات مشتركة ─────────────────────────────────────────────────── */
 
 /** شريط فرعي برجوع — نمط الشاشات الفرعية (L4). */
-function SubBar() {
+function SubBar({ name }: { name: string }) {
   const dispatch = useSimDispatch();
   return (
     <ContextBar
-      label="شريط السياق"
+      label={name}
       leading={
         <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
           <BackIcon size={20} />
@@ -179,9 +179,8 @@ export function AdminDriverRequestsScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="adminDriverRequests">
-      <SubBar />
+      <SubBar name="طلبات السائقين" />
       <div className="sim-screen__body">
-        <h1 className="sim-bookingdetail-h1">طلبات السائقين</h1>
         <FilterChips
           label="فلتر الطلبات"
           leading={[
@@ -268,7 +267,7 @@ export function AdminDriverReviewScreen() {
     if (!edit || !driver) {
       return (
         <div className="sim-screen" data-sim-screen-body="adminDriverReview">
-          <SubBar />
+          <SubBar name="مراجعة السائق" />
           <div className="sim-screen__body">
             <EmptyState label="لا تعديل بانتظار المراجعة." />
           </div>
@@ -284,12 +283,12 @@ export function AdminDriverReviewScreen() {
     ].filter(([, now, next]) => now !== next) as Array<[string, string, string]>;
     return (
       <div className="sim-screen" data-sim-screen-body="adminDriverReview">
-        <SubBar />
+        <SubBar name="مراجعة السائق" />
         <div className="sim-screen__body">
           <div className="sim-entity-header">
             <EntityMark size="lg" src={driverPhoto(driver)} value={driver.name} />
             <div className="sim-entity-header__col">
-              <h1 className="sim-bookingdetail-h1">{driver.name}</h1>
+              <p className="sim-entity-header__name">{driver.name}</p>
               <p className="sim-delivery-empty__line">تعديل معلومات بانتظار المراجعة</p>
             </div>
           </div>
@@ -351,7 +350,7 @@ export function AdminDriverReviewScreen() {
   if (!applicant) {
     return (
       <div className="sim-screen" data-sim-screen-body="adminDriverReview">
-        <SubBar />
+        <SubBar name="مراجعة السائق" />
         <div className="sim-screen__body">
           <EmptyState label="لم نجد هذا المتقدم." />
         </div>
@@ -385,13 +384,13 @@ export function AdminDriverReviewScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="adminDriverReview">
-      <SubBar />
+      <SubBar name="مراجعة السائق" />
       <div className="sim-screen__body">
         {/* رأس الكيان (C5): العلامة 64 والاسم والمنطقة. */}
         <div className="sim-entity-header">
           <EntityMark size="lg" src={photoDriver ? driverPhoto(photoDriver) : undefined} value={applicant.name} />
           <div className="sim-entity-header__col">
-            <h1 className="sim-bookingdetail-h1">{applicant.name}</h1>
+            <p className="sim-entity-header__name">{applicant.name}</p>
             <p className="sim-delivery-empty__line">{applicant.region}</p>
           </div>
         </div>
@@ -530,7 +529,7 @@ export function AdminDriverRecordScreen() {
   if (!driver) {
     return (
       <div className="sim-screen" data-sim-screen-body="adminDriverRecord">
-        <SubBar />
+        <SubBar name="سجل السائق" />
         <div className="sim-screen__body">
           <EmptyState label="لم نجد هذا السائق." />
         </div>
@@ -563,15 +562,15 @@ export function AdminDriverRecordScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="adminDriverRecord">
-      <SubBar />
+      <SubBar name="سجل السائق" />
       <div className="sim-screen__body">
         {/* رأس الكيان (ر-أ5/مواصفة سطر 477): العلامة 64 بصورته. */}
         <div className="sim-entity-header">
           <EntityMark size="lg" src={driverPhoto(driver)} value={driver.name} />
           <div className="sim-entity-header__col">
-            <h1 className="sim-bookingdetail-h1">
+            <p className="sim-entity-header__name">
               {driver.name} · السائق {driverNumber(driver.id)}
-            </h1>
+            </p>
             <p className="sim-delivery-empty__line">
               {driver.home.area}، {driver.home.governorate} ·{' '}
               {driver.status === 'receiving'
@@ -698,7 +697,7 @@ export function AdminSuspendScreen() {
   if (!driver || driver.status === 'suspended') {
     return (
       <div className="sim-screen" data-sim-screen-body="adminSuspend">
-        <SubBar />
+        <SubBar name="إيقاف السائق" />
         <div className="sim-screen__body">
           <EmptyState label="لا إيقاف منتظرًا لهذا السائق." />
         </div>
@@ -720,9 +719,9 @@ export function AdminSuspendScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="adminSuspend">
-      <SubBar />
+      <SubBar name="إيقاف السائق" />
       <div className="sim-screen__body">
-        <h1 className="sim-bookingdetail-h1">إيقاف {driver.name}</h1>
+        <p className="sim-entity-title">إيقاف {driver.name}</p>
         <Section label="افحص قبل التأكيد">
           <Surface>
             <div className="sim-rows">
@@ -803,9 +802,8 @@ export function AdminHoldingsScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="adminHoldings">
-      <SubBar />
+      <SubBar name="لدى الإدارة" />
       <div className="sim-screen__body">
-        <h1 className="sim-bookingdetail-h1">لدى الإدارة</h1>
         <FilterChips
           label="فلتر المهام"
           leading={[
@@ -912,7 +910,7 @@ export function AdminBookingScreen() {
   if (!b || (b.state !== 'withAdmin' && !(b.state === 'notDone' && b.events.driverObjectionAt))) {
     return (
       <div className="sim-screen" data-sim-screen-body="adminBooking">
-        <SubBar />
+        <SubBar name="الحجز لدى الإدارة" />
         <div className="sim-screen__body">
           <EmptyState label="لم نجد هذا الحجز." />
         </div>
@@ -924,9 +922,9 @@ export function AdminBookingScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="adminBooking">
-      <SubBar />
+      <SubBar name="الحجز لدى الإدارة" />
       <div className="sim-screen__body">
-        <h1 className="sim-bookingdetail-h1">الحجز {bookingNumber(b.id)}</h1>
+        <p className="sim-entity-title">الحجز {bookingNumber(b.id)}</p>
 
         {/* ما حدث: السبب ثم السجل كاملاً (ر-أ3). */}
         <Section label="ما حدث">
@@ -1120,7 +1118,7 @@ export function AdminProjectScreen() {
   if (!project) {
     return (
       <div className="sim-screen" data-sim-screen-body="adminProject">
-        <SubBar />
+        <SubBar name="المشروع" />
         <div className="sim-screen__body">
           <EmptyState label="لم نجد هذا المشروع." />
         </div>
@@ -1154,13 +1152,13 @@ export function AdminProjectScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="adminProject">
-      <SubBar />
+      <SubBar name="المشروع" />
       <div className="sim-screen__body">
         {/* الرأس: المشروع وصاحبه وحالته (مواصفة A-15) — بلا أرقام مانج (0.6). */}
         <div className="sim-entity-header">
           <EntityMark size="lg" value={project.name} />
           <div className="sim-entity-header__col">
-            <h1 className="sim-bookingdetail-h1">{project.name}</h1>
+            <p className="sim-entity-header__name">{project.name}</p>
             <p className="sim-delivery-empty__line">
               {`${project.role} · ${location ? `${location.governorate} · ${location.area}` : 'بلا موقع محفوظ'}`}
             </p>

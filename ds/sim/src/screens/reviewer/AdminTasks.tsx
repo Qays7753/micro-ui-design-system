@@ -47,7 +47,7 @@ export function AdminSignalsScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="adminSignals">
       <ContextBar
-        label="شريط السياق"
+        label="الإشارات المتكررة"
         leading={
           <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />
@@ -55,7 +55,6 @@ export function AdminSignalsScreen() {
         }
       />
       <div className="sim-screen__body">
-        <h1 className="sim-bookingdetail-h1">الإشارات المتكررة</h1>
         <p className="sim-delivery-empty__line">علامات من المستخدمين خلال 30 يوماً، بجانب حجوزات الطرف في الفترة نفسها.</p>
         {rows.length === 0 ? (
           <EmptyState label="لا إشارات متكررة الآن." />
@@ -114,7 +113,7 @@ export function AdminDocsScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="adminDocs">
       <ContextBar
-        label="شريط السياق"
+        label="الوثائق"
         leading={
           <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />
@@ -122,7 +121,6 @@ export function AdminDocsScreen() {
         }
       />
       <div className="sim-screen__body">
-        <h1 className="sim-bookingdetail-h1">الوثائق</h1>
         <p className="sim-delivery-empty__line">تنتهي خلال 30 يوماً أو منتهية — لا إيقاف تلقائي، التواصل بيد الإدارة.</p>
         <FilterChips
           label="فلتر الوثائق"
@@ -195,7 +193,7 @@ export function AdminRoadScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="adminRoad">
       <ContextBar
-        label="شريط السياق"
+        label="طلبات سائق لطريق"
         leading={
           <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />
@@ -203,7 +201,6 @@ export function AdminRoadScreen() {
         }
       />
       <div className="sim-screen__body">
-        <h1 className="sim-bookingdetail-h1">طلبات سائق لطريق</h1>
         <p className="sim-delivery-empty__line">طلبات «أريد سائقاً لهذا الطريق» مجمّعة بالطريق — منها إلى دعوات السائقين.</p>
         {rows.length === 0 ? (
           <EmptyState label="لا طلبات طرق الآن." />

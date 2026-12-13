@@ -54,18 +54,30 @@
 .mds-status-track-step--current .mds-status-track-dot {
   width: var(--mds-size-dot-attention);
   height: var(--mds-size-dot-attention);
+  /* ح21 (A10): the advancement lands the new current dot in the DONE
+     color (ولونها إلى لون المكتمل) — so the static paint IS the
+     motion's end state: the completed ones and the live one read
+     brand-data, the coming ones stay track. */
+  background-color: var(--mds-color-brand-data);
 }
 
 .mds-status-track-step--problem .mds-status-track-dot {
   background-color: var(--mds-color-status-problem-fg);
 }
 
+/* The connectors (rendered with ح21, A10): the segment between two
+   steps, done (brand-data) up to and INTO the current step. The row
+   centers its children, so the line pins to the top instead and lands
+   its center on the dot row's center (dot-attention / 2) — the old
+   margin formula predated the step boxes' taller label column and
+   never met the dots. */
 .mds-status-track-line {
   flex: 1;
   min-width: var(--mds-space-8);
   height: 0;
   border-top: var(--mds-border-track-line) solid var(--mds-color-surface-track);
-  margin-block-start: calc((var(--mds-size-dot-attention) - var(--mds-size-dot-event)) / 2 + var(--mds-border-hairline));
+  align-self: flex-start;
+  margin-block-start: calc(var(--mds-size-dot-attention) / 2 - var(--mds-border-track-line) / 2);
 }
 
 .mds-status-track-line--done {
@@ -103,4 +115,18 @@
 
 .mds-status-track-step--problem .mds-status-track-label {
   color: var(--mds-color-status-problem-fg);
+}
+
+/* The ح21 settle overlay's paint box — geometry only: it paints the
+   PREVIOUS track absolutely over the new one while the two crossfade
+   (the fades are motion.css's, data-ds-track='settling'); it never
+   joins the layout and never takes a pointer. */
+.mds-status-track[data-ds-track='settling'] {
+  position: relative;
+}
+
+.mds-status-track-settle-old {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }

@@ -54,7 +54,7 @@ export function BookingDetailScreen() {
   if (!b) {
     return (
       <div className="sim-screen" data-sim-screen-body="bookingDetail">
-        <ContextBar label="شريط السياق" />
+        <ContextBar label="تفاصيل الحجز" />
         <div className="sim-screen__body">
           <p className="sim-delivery-empty__line">لم يُوجد هذا الحجز.</p>
         </div>
@@ -153,7 +153,7 @@ export function BookingDetailScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="bookingDetail">
       <ContextBar
-        label="شريط السياق"
+        label="تفاصيل الحجز"
         leading={
           <IconButton label="رجوع إلى التوصيل" onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />
@@ -166,7 +166,7 @@ export function BookingDetailScreen() {
         }
       />
       <div className="sim-screen__body">
-        <h1 className="sim-bookingdetail-h1">الحجز {bookingNumber(b.id)}</h1>
+        <p className="sim-entity-title">الحجز {bookingNumber(b.id)}</p>
 
         {/* البطاقة أولًا (3.4.1) — ContactBar مكان الزر حين التواصل هو
             الخطوة (2.2.11 البند 2، بلا سطر الرقم). */}
