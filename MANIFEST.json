@@ -994,7 +994,7 @@
   "tools/ds-gates/fixtures/ds-tabular/bad/page.html": "652a7bb29ce0b060d03b0922d7e8dd833706cddd33fcd09d8910d5188164ebd8",
   "tools/ds-gates/fixtures/ds-tabular/clean/page.html": "6823b943d7dd2942620223ccd2ea3b03d04cedf930cff16ce084e7c615014d51",
   "tools/ds-gates/measure-spec-domains.json": "81fa5ad03aa39fbb73cf31ce3321530cca069b9124e2bff9335584cdd8caac39",
-  "tools/ds-gates/measure-spec.json": "7a9954e21e994c9542937aa87edbc332b732c3b75ac9ec96f21b3a93ec11039c",
+  "tools/ds-gates/measure-spec.json": "91cb96552e9982db281531d59b426f77b40281e8941ea8f3fff409fd3cc235ce",
   "tools/ds-gates/probe-a16-side-panel.py": "e96d65759b4d60efb8193318b70be5641f17a2886f0941c72e1b26c0bc406102",
   "tools/ds-gates/probe-a17-hero-200.py": "0082695f55819427de8b7e9658dd50b1a6c519e081dd7ec8e628110b2518259c",
   "tools/ds-gates/probe-a17-touch.py": "7bcba7737c7b6880aa4471864819668de36cd73539d9ee53db69bd16bc9d9ce5",

@@ -80,8 +80,9 @@
     {
       "id": "button-sm",
       "height": {
-        "token": "size.button-compact"
-      }
+        "token": "size.control-sm"
+      },
+      "_note": "A11 (القرار 47) + f47944b4: Button sm = size.control-sm (48) — the plan's A11 line «Button sm = size.control-sm (48)»; size.button-compact (44) is a temporary synonym until A13 deletes it. The gate followed the new token (was following the synonym)."
     },
     {
       "id": "icon-button",

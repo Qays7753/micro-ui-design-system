@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- k13 (ds-consumer): Chromium fetches /favicon.ico out-of-band and its
+         404 lands in the console-error listener (WebKit never asks); a
+         data-URI icon answers the fetch, keeping the console clean. -->
+    <link rel="icon" href="data:," />
     <title>micro-ds consumer test</title>
   </head>
   <body>
