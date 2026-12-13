@@ -249,6 +249,28 @@
   transform: scale(var(--mds-motion-press-in-scale-button));
 }
 
+/* ds-states (23.2): the pressed and disabled elements themselves must
+   answer — the ::before circle alone painted them while the 48 touch
+   box sat silent. The box now paints both channels (the IconButton and
+   #70 precedent: the zone owns the press paint); the circle keeps its
+   own scale on :active. */
+.mds-listing-card-save:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-listing-card-save:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-listing-card-save:disabled::before {
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-listing-card-save:disabled:active::before {
+  transform: none;
+}
+
 /* The two stacked icons: the Fill alone carries the state — the swap
    rides opacity on the quick step (2.1.1 states table). */
 .mds-listing-card-save-icons {
