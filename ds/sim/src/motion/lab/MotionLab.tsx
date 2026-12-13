@@ -15,17 +15,22 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AmountVisibilityProvider,
   AskButton,
+  ChartBars,
   ClearIcon,
   IconButton,
+  InsightCard,
   Money,
   NotificationsButton,
+  ObjectRow,
   SaveState,
   SegmentedControl,
   Sheet,
   Skeleton,
+  StatusTrack,
   Surface,
   Toast,
   Toggle,
+  usePresence as useLibPresence,
 } from '@micro/ds';
 import { setMotionPrefs, useMotionPrefs } from '../motionPrefs';
 import { landedTotalMs, useLandedTimer } from '../landed';
@@ -420,6 +425,148 @@ function ExpandDemo() {
   );
 }
 
+
+/* ── عروض A10 (القرار 43، F5.6.1) — الحركات المنقولة نفسها من مكوّنات
+   المكتبة الحقيقية: كل صف هنا يركّب النسخة التي تنتقل مع المكتبة إلى
+   التطبيق، وعدّاد الإطارات يقيس نافذتها على السلّم نفسه (الفحص 31)،
+   وتقليل الحركة قناتاه (النظام ومزوّد التطبيق) في قواعد motion.css. ── */
+
+const LIB_STAGES = [{ label: 'أُنشئ' }, { label: 'مؤكد' }, { label: 'قيد التنفيذ' }, { label: 'تمّ' }];
+
+/** ح21 من المكتبة — StatusTrack الحقيقي: التقدّم يملأ المقطع الجديد
+    scaleX من بداية السطر (اليمين) ويكبّر النقطة داخل لون المكتمل
+    وتدخل التسمية — والكل عند 440 (ق1)؛ الرجوع تلاشٍ متقاطع للمكوّن
+    كله بلا امتلاء عكسي. */
+function LibTrackDemo({ start }: { start: (ms: number) => void }) {
+  const [v, setV] = useState(0);
+  const advance = () => {
+    start(440 + 240);
+    setV((x) => (x + 1) % LIB_STAGES.length);
+  };
+  const regress = () => {
+    start(MOTION.duration.sm + 240);
+    setV((x) => (x - 1 + LIB_STAGES.length) % LIB_STAGES.length);
+  };
+  return (
+    <span data-lab-lib-track={v}>
+      <StatusTrack items={LIB_STAGES} value={v} />
+      <button type="button" className="sim-motion-lab__run" data-lab-lib-track-advance="yes" onClick={advance}>
+        قدّم مسار المكتبة (ح21)
+      </button>
+      <button type="button" className="sim-motion-lab__run" data-lab-lib-track-regress="yes" onClick={regress}>
+        أرجع حالة (تلاشٍ كامل)
+      </button>
+    </span>
+  );
+}
+
+/** ح14/ح15/ح26 من المكتبة — الصفوف الحقيقية داخل Surface flip: الدخول
+    والخروج بأداة usePresence المصدَّرة من المكتبة، والانقلاب لما بعده
+    بقياس السطح نفسه، و«وصل هنا» عبر landed: frequent. */
+function LibRowsDemo({ start }: { start: (ms: number) => void }) {
+  const [rows, setRows] = useState<Array<{ id: string; label: string }>>([
+    { id: 'a1', label: 'صف المكتبة 1' },
+    { id: 'a2', label: 'صف المكتبة 2' },
+    { id: 'a3', label: 'صف المكتبة 3' },
+  ]);
+  const { held, presenceOf, onPresenceEnd } = useLibPresence(rows);
+  const next = useRef(4);
+  const [landedId, setLandedId] = useState<string | null>(null);
+  const [ended, setEnded] = useState('—');
+  const add = () => {
+    start(280 + 200 + 240);
+    const id = `a${next.current++}`;
+    setRows((r) => [...r, { id, label: `صف المكتبة ${id.slice(1)} — دخل الآن` }]);
+  };
+  const removeFirst = () => {
+    start(120 + 200 + 240);
+    setRows((r) => (r.length ? r.slice(1) : r));
+  };
+  const land = () => {
+    const last = rows[rows.length - 1];
+    if (!last) return;
+    start(MOTION.landed.frequent.hold + MOTION.landed.frequent.fade + 240);
+    setEnded('…');
+    setLandedId(last.id);
+  };
+  return (
+    <span data-lab-lib-rows={rows.length}>
+      <Surface flip density="list" className="sim-motion-lab__lib-list">
+        {held.map((r) => (
+          <ObjectRow
+            key={r.id}
+            id={r.id}
+            label={r.label}
+            caption="presence وlanded من المكتبة"
+            value={<Money value="1290.750" />}
+            trailing="12:30"
+            presence={presenceOf(r.id)}
+            onPresenceEnd={() => onPresenceEnd(r.id)}
+            landed={landedId === r.id ? 'frequent' : false}
+            onLandedEnd={() => {
+              setLandedId(null);
+              setEnded(`onLandedEnd عند ${ms(landedTotalMs('frequent', false))} ✓`);
+            }}
+          />
+        ))}
+      </Surface>
+      <button type="button" className="sim-motion-lab__run" data-lab-lib-rows-add="yes" onClick={add}>
+        أضف صفًا (ح14)
+      </button>
+      <button type="button" className="sim-motion-lab__run" data-lab-lib-rows-remove="yes" onClick={removeFirst}>
+        احذف الأول (ح15)
+      </button>
+      <button type="button" className="sim-motion-lab__run" data-lab-lib-rows-land="yes" onClick={land}>
+        أضئ «وصل هنا» (ح26)
+      </button>
+      <span className="sim-motion-lab__meta" data-lab-lib-rows-end={ended}>
+        {ended}
+      </span>
+    </span>
+  );
+}
+
+/** ح39 من المكتبة — InsightCard الحقيقية: التوسيع في المكان بالقص
+    المقيس (duration.md micro) والرسم يُركب عند بدء التوسيع حرفيًا (ق3)
+    والمحتوى يدخل بتلاشٍ بعد 80. */
+function LibExpandDemo({ start }: { start: (ms: number) => void }) {
+  const [open, setOpen] = useState(false);
+  const toggle = () => {
+    start(MOTION.duration.md + 240);
+    setOpen((v) => !v);
+  };
+  return (
+    <span data-lab-lib-expand={open ? 'open' : 'closed'}>
+      <InsightCard
+        title="صافي الربح"
+        sentence={['صافي ربحك ', { money: 312 }, ' د']}
+        expandable="inline"
+        expanded={open}
+        onToggle={toggle}
+      >
+        <ChartBars items={[{ label: 'أ', value: 2 }, { label: 'ب', value: 3 }, { label: 'ج', value: 1 }]} />
+      </InsightCard>
+    </span>
+  );
+}
+
+/** ح17 من المكتبة — Money الحقيقية: الطبقة القديمة تخرج بانزياح والجديدة
+    تدخل والإضاءة 800 — والوحدة في مكانها النهائي من أول إطار. */
+function LibSwapDemo({ start }: { start: (ms: number) => void }) {
+  const [v, setV] = useState(1245.75);
+  const swap = () => {
+    start(800 + 240);
+    setV((x) => x + 450);
+  };
+  return (
+    <span data-lab-lib-swap={v}>
+      <Money value={moneyNum(v)} />
+      <button type="button" className="sim-motion-lab__run" data-lab-lib-swap-run="yes" onClick={swap}>
+        بدّل رقم المكتبة (ح17)
+      </button>
+    </span>
+  );
+}
 
 /* ── عروض M10 — الرمز بأركانه والوصول والتفكير والاستماع والجواب ── */
 
@@ -1172,6 +1319,48 @@ export function MotionLab() {
             </div>
             <div className="sim-motion-lab__row-end">
               <Toggle label="لوحة مفاتيح وهمية" selected={kbOpen} onChange={toggleKb} />
+            </div>
+          </div>
+
+          {/* ── A10 (القرار 43، F5.6.1): الحركات المنقولة نفسها من
+              مكوّنات المكتبة الحقيقية — قياس الفحص 31 على كل نافذة. ── */}
+          <div className="sim-motion-lab__row" data-lab-motion="a10-lib-track">
+            <div className="sim-motion-lab__row-info">
+              <b>A10 ح21 — مسار المكتبة (StatusTrack)</b>
+              <span className="sim-motion-lab__meta">
+                امتلاء المقطع scaleX من بداية السطر بـ{ms(MOTION.track.fill)} ميكرو، النقطة scale({MOTION.track['dot-from-scale']}→1) بعد {ms(MOTION.track['dot-delay'])}، التسمية بعد {ms(MOTION.track['text-delay'])} — الكل عند 440 (ق1)؛ الرجوع تلاشٍ متقاطع sm بلا امتلاء عكسي
+              </span>
+              <LibTrackDemo start={start} />
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="a10-lib-rows">
+            <div className="sim-motion-lab__row-info">
+              <b>A10 ح14/ح15/ح26 — صفوف المكتبة داخل Surface flip</b>
+              <span className="sim-motion-lab__meta">
+                الدخول presence.enter {ms(PRESENCE_ENTER_TOTAL)} بعد تأخير 80 والخروج presence.leave {ms(PRESENCE_LEAVE_MS)}، والانقلاب لما بعده presence.reflow 200 بقياس السطح؛ «وصل هنا» ثبات {ms(MOTION.landed.frequent.hold)} + تلاشٍ {ms(MOTION.landed.frequent.fade)}
+              </span>
+              <LibRowsDemo start={start} />
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="a10-lib-expand">
+            <div className="sim-motion-lab__row-info">
+              <b>A10 ح39 — توسيع بطاقة المكتبة في المكان (InsightCard)</b>
+              <span className="sim-motion-lab__meta">
+                قص inset مقيس بـ{ms(MOTION.duration.md)} ميكرو (استثناء 3.7(1)) والمحتوى يتلاشى دخولًا {ms(MOTION.duration.sm)} بعد 80 والسهم يدور — والرسم يُركب عند بدء التوسيع (ق3)
+              </span>
+              <LibExpandDemo start={start} />
+            </div>
+          </div>
+
+          <div className="sim-motion-lab__row" data-lab-motion="a10-lib-swap">
+            <div className="sim-motion-lab__row-info">
+              <b>A10 ح17 — تبدّل رقم المكتبة (Money)</b>
+              <span className="sim-motion-lab__meta">
+                القديم ±6 بـ{ms(MOTION.value.out)} exit والجديد بـ{ms(MOTION.value.in)} ميكرو بعد {ms(MOTION.value.overlap)}، والإضاءة {ms(MOTION.value.flash)} — اضغط البطاقة نفسها للتوسيع (ح39) والزر للتبديل (ح17)
+              </span>
+              <LibSwapDemo start={start} />
             </div>
           </div>
         </Surface>

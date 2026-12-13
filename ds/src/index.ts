@@ -92,3 +92,10 @@ export * from './components/NameField';
 export * from './components/DateLine';
 export * from './components/LineItemRow';
 export * from './components/ReviewCard';
+/* A10 (Decision 43, F5.6.1) — the motion addendum's app-facing tools: the
+ * §2.2 «(الاثنان)» contract gives the app the presence state machine (the
+ * entering/leaving hold with the undo paint) to compose with the presence
+ * props on the list elements; the FLIP itself rides the Surface `flip`
+ * prop and the landed light rides the `landed` props. */
+export { usePresence, PRESENCE_ENTER_TOTAL, PRESENCE_LEAVE_MS } from './motion/use-presence';
+export type { PresenceState, PresenceApi, PresenceOpts } from './motion/use-presence';

@@ -1,0 +1,156 @@
+{
+ "engine": "chromium",
+ "rows": "A10 — the ported LIBRARY components on the motion lab page",
+ "throttled_x4": [
+  {
+   "row": "ح21 advance (StatusTrack)",
+   "stats": {
+    "frames": 6,
+    "slow": 4,
+    "longestMs": "183",
+    "totalMs": "701"
+   }
+  },
+  {
+   "row": "ح14 enter (rows+flip)",
+   "stats": {
+    "frames": 6,
+    "slow": 5,
+    "longestMs": "250",
+    "totalMs": "938"
+   }
+  },
+  {
+   "row": "ح15 leave (rows+flip)",
+   "stats": {
+    "frames": 5,
+    "slow": 4,
+    "longestMs": "200",
+    "totalMs": "712"
+   }
+  },
+  {
+   "row": "ح26 landed frequent",
+   "stats": {
+    "frames": 8,
+    "slow": 7,
+    "longestMs": "200",
+    "totalMs": "1166"
+   }
+  },
+  {
+   "row": "ح39 expand (InsightCard)",
+   "stats": {
+    "frames": 4,
+    "slow": 3,
+    "longestMs": "200",
+    "totalMs": "567"
+   }
+  },
+  {
+   "row": "ح17 swap (Money)",
+   "stats": {
+    "frames": 7,
+    "slow": 6,
+    "longestMs": "217",
+    "totalMs": "1123"
+   }
+  }
+ ],
+ "reference_unthrottled": [
+  {
+   "row": "ح21 advance (StatusTrack)",
+   "stats": {
+    "frames": 34,
+    "slow": 0,
+    "longestMs": "33",
+    "totalMs": "674"
+   }
+  },
+  {
+   "row": "ح14 enter (rows+flip)",
+   "stats": {
+    "frames": 38,
+    "slow": 1,
+    "longestMs": "50",
+    "totalMs": "729"
+   }
+  },
+  {
+   "row": "ح15 leave (rows+flip)",
+   "stats": {
+    "frames": 28,
+    "slow": 0,
+    "longestMs": "33",
+    "totalMs": "545"
+   }
+  },
+  {
+   "row": "ح26 landed frequent",
+   "stats": {
+    "frames": 57,
+    "slow": 0,
+    "longestMs": "33",
+    "totalMs": "1027"
+   }
+  },
+  {
+   "row": "ح39 expand (InsightCard)",
+   "stats": {
+    "frames": 31,
+    "slow": 0,
+    "longestMs": "17",
+    "totalMs": "510"
+   }
+  },
+  {
+   "row": "ح17 swap (Money)",
+   "stats": {
+    "frames": 54,
+    "slow": 1,
+    "longestMs": "50",
+    "totalMs": "1011"
+   }
+  }
+ ],
+ "evidence_mid_animation": {
+  "track_midfill": {
+   "transform": "none",
+   "transformOrigin": "35.1406px 0px",
+   "segmentWidth": 35.140625,
+   "fillName": "mds-track-fill",
+   "fillDuration": "0.28s",
+   "dotTransform": "matrix(0.999985, 0, 0, 0.999985, 0, 0)"
+  },
+  "track_settled": {
+   "segmentTransform": "none",
+   "rootPhase": null
+  },
+  "expand_midclip": {
+   "phase": "growing",
+   "clipPath": "inset(0px 0px 0.036245px round 16px)",
+   "height": 268,
+   "transitionDuration": "0.12s, 0.08s"
+  }
+ },
+ "reduced_motion_both_channels": {
+  "track_reduced": {
+   "segmentName": "none",
+   "segmentTransform": "none",
+   "rowName": "mds-track-text",
+   "rowDuration": "0.12s"
+  },
+  "expand_reduced": {
+   "phase": "growing",
+   "clipPath": "none",
+   "contentName": "mds-expand-in",
+   "contentDuration": "0.12s"
+  }
+ },
+ "tier_thresholds": {
+  "slow_frame_ms": 34,
+  "slow_max": 3,
+  "min_frames": 15
+ },
+ "hardware_note": "software-GL sandbox: the throttled counter measures the box ceiling; the 26c property scan is the compositor guarantee; the unthrottled reference isolates the throttle."
+}
