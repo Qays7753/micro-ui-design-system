@@ -669,15 +669,61 @@ def main():
             a.record("الطلبات", "صف طلب من الأجندة", f"ورقة الكائن «{s['label'] if s else '—'}»", s and "طلب" in (s["label"] or ""))
             a.close_by_scrim("إغلاق ورقة الطلب")
 
-            # التوصيل (المجموعة 4 — O-01/O-09 على مواصفة 3.3).
+            # التوصيل (المجموعة 4 — ب2/ب1 من الملحق ب على مواصفة 3.3).
             a.tap('.mds-tab-bar button:has-text("التوصيل")', "تبويب التوصيل")
             time.sleep(0.5)
-            # O-01: شاشة تصفح — المبدّل والفلاتر وسطر النتيجة وشبكة السائقين
-            # (عمر وسائد — مهند قيد المراجعة لا يظهر، قرار 14).
+            # ب2: «حجوزاتي» الشاشة الأولى للتبويب — بلا مبدّل، وأفعالها
+            # بلاطات ثلاث: «احجز توصيلاً» المميز أولًا و«دليل السائقين»
+            # و«مبالغ لدى السائقين» (P6.1 القديم مهجور).
+            tiles = a.count('.mds-quick-actions-tile')
+            featured = page.evaluate("(() => document.querySelectorAll('.mds-quick-actions-tile--featured').length)()")
+            needs0 = a.count('.sim-needs-row')
+            a.record("التوصيل", "حجوزاتي أولًا وأفعالها الثلاثة (ب2)",
+                     f"الشاشة {a.body()} · {tiles} بلاطات والمميزة {featured} · بطل بانتظار قرارك ({a.has('بانتظار قرارك')})",
+                     a.body() == "delivery" and tiles == 3 and featured == 1 and needs0 >= 1)
+            a.shot("delivery-bookings-first")
+            # ب2: الدليل شاشة فرعية تفتح من بلاطته — شريط فرعي بلا بحث
+            # ولا TabBar، وصف الفلاتر وحدها.
+            a.tap('.mds-quick-actions-tile:has-text("دليل السائقين")', "بلاطة «دليل السائقين» (ب2)")
+            time.sleep(0.7)
             cards = a.count('.sim-delivery-grid .mds-driver-card')
-            a.record("التوصيل", "دليل السائقين (O-01)",
-                     f"الشاشة {a.body()} · {cards} بطاقة · الفلاتر {a.count('.mds-filter-chips button')}",
-                     a.body() == "delivery" and cards == 2 and a.has("المفضلون"))
+            cells = a.count('.mds-filter-cell')
+            a.record("التوصيل", "دليل السائقين شاشة فرعية (ب2/O-01)",
+                     f"الشاشة {a.body()} · {cards} بطاقة · {cells} خلايا ثابتة بلا تمرير",
+                     a.body() == "driverDirectory" and cards == 2 and cells == 4 and a.has("المفضلون"))
+            # ب5: خلية «من» قائمتها وحدها — 13 خياراً ومحافظة المشروع ثانية.
+            a.tap('.mds-filter-cell:has-text("من")', "خلية «من» (ب5)")
+            time.sleep(0.6)
+            opts13 = page.locator('[role="option"]').count()
+            a.record("التوصيل", "قائمة «من» المنسدلة (ب5)",
+                     f"{opts13} خياراً (أي محافظة + 12) ومحافظة المشروع ثانية بشرحها ({a.has('محافظة مشروعك')})",
+                     opts13 == 13 and a.has("محافظة مشروعك"))
+            # الاختيار يغلق القائمة فوراً ويحدّث النتيجة (بلا زر تطبيق).
+            a.tap('[role="option"]:has-text("عمّان")', "اختيار عمّان من قائمة «من»")
+            time.sleep(0.6)
+            closed13 = page.locator('[role="listbox"]').count() == 0
+            a.record("التوصيل", "الاختيار يغلق ويحدّث فوراً",
+                     f"القائمة أغلقت ({closed13}) والنتيجة {a.count('.sim-delivery-grid .mds-driver-card')} بطاقة",
+                     closed13)
+            # ب6: خلية «اليوم» مفردة — 8 خيارات، الجمعة «اليوم» والسبت «غداً».
+            a.tap('.mds-filter-cell:has-text("اليوم")', "خلية «اليوم» (ب6)")
+            time.sleep(0.6)
+            day_opts = page.locator('[role="option"]').count()
+            a.record("التوصيل", "قائمة «اليوم» مفردة (ب6)",
+                     f"{day_opts} خيارات — «اليوم» على الجمعة ({a.has('اليوم')}) و«غداً» على السبت ({a.has('غداً')})",
+                     day_opts == 8 and a.has("اليوم") and a.has("غداً"))
+            # الضغطة خارج القائمة تغلقها فقط ولا تمرّ (1ج): البطاقة تحت
+            # القائمة لو مرّت الضغطة لفتحت الملف.
+            a.tap('.mds-filter-cell:has-text("السيارة")', "فتح قائمة «السيارة» ثم ضغطة خارجها")
+            time.sleep(0.5)
+            body_before = a.body()
+            a.tap('.sim-delivery-grid .mds-driver-card >> nth=0', "ضغطة خارج القائمة (على بطاقة)")
+            time.sleep(0.6)
+            outside_ok = page.locator('[role="listbox"]').count() == 0
+            a.record("التوصيل", "الضغطة خارج القائمة لا تمرّ (1ج)",
+                     f"القائمة أغلقت فقط ({outside_ok}) والشاشة {a.body()} كما كانت ({body_before})",
+                     outside_ok and a.body() == body_before)
+            a.shot("directory-cells")
             # بطاقة السائق تفتح ملفه (O-04) — خطة 1.2: رأس كيان بلا
             # PageHeader يكرر الاسم، ومقاييس داخل سطح، والتقييمات P12.
             a.tap('.sim-delivery-grid .mds-driver-card >> nth=0', "بطاقة سائق → O-04")
@@ -760,7 +806,7 @@ def main():
                 time.sleep(0.5)
                 a.record("S-توصيل", "الخطوة الثانية من سلسلة الرجوع (#56)",
                          f"الشاشة {a.body()} بعد الرجوع من ملف السائق",
-                         a.body() == "delivery")
+                         a.body() == "driverDirectory")
                 # #56 — رجوع المتصفح يطابق زر الرجوع شاشةً بشاشة: تعمّق
                 # عمقين ثم go_back خطوة خطوة (المستوى نفسه الذي عبره زر
                 # الواجهة أعلاه).
@@ -777,23 +823,15 @@ def main():
                 time.sleep(0.7)
                 a.record("S-توصيل", "رجوع المتصفح من ملف السائق (#56)",
                          f"الشاشة {a.body()}",
-                         a.body() == "delivery")
-            # O-09: المبدّل «حجوزاتي» — البطل وصفوف القرار والأجندة.
-            a.tap('.mds-segmented button:has-text("حجوزاتي")', "المبدّل «حجوزاتي» (O-09)")
+                         a.body() == "driverDirectory")
+            # O-09 (ب2): الرجوع من الدليل إلى التبويب — حجوزاتي الشاشة
+            # الأولى بصفوف القرار والأجندة، وبلا مبدّل.
+            a.tap('.mds-context-bar button[aria-label*="رجوع"]', "رجوع من الدليل إلى التبويب")
             time.sleep(0.6)
             needs = a.count('.sim-needs-row')
             a.record("التوصيل", "حجوزاتي (O-09)",
                      f"الشاشة {a.body()} · بطل بانتظار قرارك و{needs} صف قرار وقادمة ومنتهية",
                      a.body() == "delivery" and needs >= 1 and a.has("القادمة") and a.has("المنتهية"))
-            # S2 (P6.1 + القرار 37): صف الأفعال تحت البطل — الأول بحد بلون
-            # الحبر (tone=anchor) لأن في الشاشة بطلاً.
-            anchor_tone = page.evaluate(
-                "(() => { const b = [...document.querySelectorAll('.sim-actions-row .mds-button')];"
-                " return b.filter((x) => x.className.includes('mds-button--tone-anchor')).length; })()"
-            )
-            a.record("التوصيل", "صف الأفعال (P6.1 والقرار 37)",
-                     f"زرّا الصف ({a.count('.sim-actions-row .mds-button')}) وأولهما anchor ({anchor_tone})",
-                     a.count('.sim-actions-row .mds-button') == 2 and anchor_tone == 1)
             # S2 (القرار 34): «وافق» على السعر الجديد يفتح ورقة تأكيد تسمي
             # المبلغ — لا تنفيذاً مباشراً — وبها يقبل السعر.
             a.tap('.sim-needs-row button:has-text("وافق")', "«وافق» في صف قرار السعر (O-09)")
@@ -1075,10 +1113,8 @@ def main():
             page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
             page.wait_for_selector(".mds-context-bar", timeout=8000)
             time.sleep(0.7)
-            a.tap('.mds-tab-bar button:has-text("التوصيل")', "عودة إلى تبويب التوصيل")
+            a.tap('.mds-tab-bar button:has-text("التوصيل")', "عودة إلى تبويب التوصيل (يفتح على حجوزاتي — ب2)")
             time.sleep(0.7)
-            a.tap('.mds-segmented button:has-text("حجوزاتي")', "الجزء «حجوزاتي» (استئناف)")
-            time.sleep(0.6)
 
             # السوق.
             a.tap('.mds-tab-bar button:has-text("السوق")', "تبويب السوق")
@@ -1190,6 +1226,19 @@ def main():
             a.record("التوصيل", "تبويب «سجلّي» (D-11)",
                      f"الشاشة {a.body()} · التقييم والأجزاء الثلاثة",
                      a.body() == "driverLog" and a.has("تقييمك") and a.has("مبالغ لديك"))
+            # الملحق ب (سجلّي): رقائق الحالة تحت المبدّل صارت خلية «الحالة ▾»
+            # في سطر النتيجة — صف أدوات واحد.
+            a.tap('.sim-result-line .mds-filter-cell:has-text("الحالة")', "خلية «الحالة ▾» (الملحق ب)")
+            time.sleep(0.5)
+            status_opts = page.locator('[role="option"]').count()
+            a.record("التوصيل", "خلية «الحالة ▾» في سطر النتيجة (الملحق ب)",
+                     f"قائمتها {status_opts} خيارات (الكل + مكتمل ولم يكتمل وملغى) والمبدّل فوقها وحده",
+                     status_opts == 4)
+            a.tap('[role="option"]:has-text("مكتمل")', "اختيار «مكتمل»")
+            time.sleep(0.5)
+            a.record("التوصيل", "فلتر الحالة يقصّ السجل",
+                     f"سطر النتيجة {a.has('توصيلة')} والقائمة أغلقت",
+                     page.locator('[role="listbox"]').count() == 0)
             a.tap('.mds-tab-bar button:has-text("ملفي")', "تبويب «ملفي» (D-13)")
             time.sleep(0.5)
             a.record("التوصيل", "تبويب «ملفي» (D-13)",
@@ -1275,7 +1324,12 @@ def main():
         # ═══ المورد ═══════════════════════════════════════════════════════
         if only in (None, "supplier"):
             enter_role(page, "مخبز الأصيل")
-            a.record("اختيار الدور", "صف «مخبز الأصيل للجملة» (مورد)", f"دخل {a.body()}", a.body() == "myListings")
+            a.record("اختيار الدور", "صف «مخبز الأصيل للجملة» (مورد)", f"دخل {a.body()} (قرار 50: أولًا «السوق»)", a.body() == "market")
+            a.record("السوق (مورد)", "ثلاثة تبويبات (قرار 50)",
+                     f"التبويبات {page.locator('.mds-tab-bar button').count()}",
+                     page.locator('.mds-tab-bar button').count() == 3)
+            a.tap('.mds-tab-bar button:has-text("إعلاناتي")', "تبويب «إعلاناتي» (قرار 50)")
+            time.sleep(0.6)
             rows = a.count(".sim-rows .mds-object-row")
             a.record("إعلاناتي", "قائمة إعلاناتي (القرار 32)", f"{rows} صفوف إعلانات حقيقية", rows == 5)
             a.tap('.sim-rows .mds-object-row >> nth=0', "صف الإعلان ع1")
@@ -1295,10 +1349,13 @@ def main():
             a.record("إعلاناتي", "«أضف إعلاناً»", f"ورقة «{s3['label'] if s3 else '—'}» بحقولها", s3 and s3["label"] == "عرض جديد")
             a.shot("supplier-new-listing")
             a.close_by_scrim("إغلاق")
-            a.tap('.mds-segmented button:has-text("السوق")', "جزء «السوق»")
-            a.record("إعلاناتي", "جزء «السوق»", f"الشاشة {a.body()}", a.body() == "market")
-            a.tap('.mds-segmented button:has-text("إعلاناتي")', "عودة «إعلاناتي»")
-            a.record("إعلاناتي", "جزء «إعلاناتي»", f"الشاشة {a.body()}", a.body() == "myListings")
+            a.tap('.mds-tab-bar button:has-text("السوق")', "تبويب «السوق» (قرار 50)")
+            a.record("إعلاناتي", "تبويب «السوق»", f"الشاشة {a.body()}", a.body() == "market")
+            a.tap('.mds-tab-bar button:has-text("إعلاناتي")', "عودة «إعلاناتي»")
+            a.record("إعلاناتي", "تبويب «إعلاناتي»", f"الشاشة {a.body()}", a.body() == "myListings")
+            a.tap('.mds-tab-bar button:has-text("المحفوظة")', "تبويب «المحفوظة» (قرار 50)")
+            a.record("المحفوظة", "علامة يُركَّب لاحقًا (SA7)", f"الشاشة {a.body()} وعلامتها ظاهرة",
+                     a.body() == "savedListings" and a.has("يُركَّب لاحقًا"))
             a.shot("supplier-listings")
 
         # ═══ المراجع ══════════════════════════════════════════════════════
@@ -1632,7 +1689,7 @@ def main():
             a.tap('button[aria-label*="رجوع"]', "رجوع إلى تبويب السائقين")
             time.sleep(0.6)
 
-            # شاشة الإدارة بلا شريط سياق (رأسها h1) — عودة إلى «المراجعة»
+            # شاشة الإدارة بشريط رئيسي كتبويبات المراجع (0.15.1) — عودة إلى «المراجعة»
             # قبل الجرس الذي يعيش على شريطها.
             a.tap('.mds-tab-bar button:has-text("المراجعة")', "عودة إلى تبويب «المراجعة»")
             time.sleep(0.5)

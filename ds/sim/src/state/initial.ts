@@ -62,9 +62,7 @@ export function initialDriverPrices(): DriverPriceBook {
 /** المجموعة 4 — شريحة واجهة التوصيل الابتدائية (O-01 يفتح على «السائقون»). */
 export function initialDeliveryUi(): DeliveryUiState {
   return {
-    segment: 'drivers',
-    filters: { from: '', to: '', day: [], vehicle: '', favoritesOnly: false },
-    filterSheet: null,
+    filters: { from: '', to: '', day: '', vehicle: '', favoritesOnly: false },
     openDriverId: null,
     openBookingId: null,
     driverSegment: 'requests',

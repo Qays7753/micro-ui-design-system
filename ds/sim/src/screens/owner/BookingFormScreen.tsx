@@ -844,9 +844,14 @@ export function SameDriverSheet({ bookingId, onDismiss }: { bookingId: string; o
             caption="تختار من الدليل."
             onPress={() => {
               // الحجز القديم في حالة نهائية — لا يُلغى عند إرسال الجديد.
+              // وضع الاختيار: الفلاتر تبدأ من طريق الطلب (ب2).
               dispatch({ type: 'delivery/editOf', bookingId: null });
               dispatch({ type: 'delivery/selection', selection: { kind: 'booking', id: b.id } });
-              dispatch({ type: 'delivery/segment', segment: 'drivers' });
+              dispatch({
+                type: 'delivery/filters',
+                patch: { from: b.from.governorate, to: b.to?.governorate ?? '' },
+              });
+              dispatch({ type: 'ui/navigate', screen: 'driverDirectory', kind: 'forward' });
               onDismiss();
             }}
           />
