@@ -299,12 +299,20 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
         }),
       };
     case 'booking/rate':
-      // O-12: التقييم مرة واحدة ولا يتغير.
-      return mapBooking(state, action.bookingId, (b) =>
-        b.events.rating || !inState(b, ['done', 'notDone'])
-          ? null
-          : { ...b, events: { ...b.events, rating: { stars: action.stars, ...(action.reason ? { note: action.reason } : {}) } } },
-      );
+      // O-12: التقييم مرة واحدة ولا يتغير. §9.0 (تبويب «سجلّي»): تقييم
+      // حجز السائق يشعل نقطة «تقييم جديد لم يره» حتى يفتح سجلّه.
+      {
+        const next = mapBooking(state, action.bookingId, (b) =>
+          b.events.rating || !inState(b, ['done', 'notDone'])
+            ? null
+            : { ...b, events: { ...b.events, rating: { stars: action.stars, ...(action.reason ? { note: action.reason } : {}) } } },
+        );
+        if (next === state) return state;
+        const rated = state.bookings.find((b) => b.id === action.bookingId);
+        return rated?.driverId === 'D-1042'
+          ? { ...next, ui: { ...next.ui, driverRatingsUnread: true } }
+          : next;
+      }
     case 'booking/cancel':
       // G-09: ألغِ الطلب (قبل رد السائق) أو ألغِ الحجز (مؤكد قبل الجلب).
       return mapBooking(state, action.bookingId, (b) => {

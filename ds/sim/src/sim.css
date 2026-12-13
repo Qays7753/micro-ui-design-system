@@ -1873,23 +1873,8 @@ button.sim-later--tap {
 
 /* ── المجموعة 4: واجهة السائق (9.0) ─────────────────────────────────── */
 
-/* شارة تبويب السائق (عدد/نقطة) داخل خانة البداية — صفيحة من التطبيق
-   فوق TabBarTab الحقيقي. */
-.sim-tabbadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 20px;
-  height: 20px;
-  padding-inline: 6px;
-  border-radius: 10px;
-  background: var(--mds-color-status-waiting-bg);
-  color: var(--mds-color-status-waiting-fg);
-  font-family: var(--mds-type-caption-strong-font);
-  font-size: var(--mds-type-caption-strong-size);
-  line-height: 1;
-  font-weight: var(--mds-type-caption-strong-weight);
-}
+/* شارة تبويب السائق: صفيحة sim-tabbadge حُذفت — الشارة (عدد/نقطة) أصبحت
+   أصلية في TabBarTab نفسه (K7، القرار 49) بوسيطي badge وbadgeLabel. */
 
 /* الشريط المثبت أول محتوى السائق (9.0 البند الأخير). */
 .sim-driver-pinned {

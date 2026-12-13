@@ -54,6 +54,8 @@ import {
 import { useState, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { PROJECTS } from '../data';
+import { driverNumber } from '../data/bookings';
+import { SIM_DRIVER_ID } from '../delivery/reducer';
 import type { ProjectId } from '../data/types';
 import { SIM_VERSION } from '../version';
 import { LaterMark, simPhotoDataUrl } from './parts';
@@ -70,10 +72,11 @@ const PERSON_OF_ROLE: Record<string, { name: string }> = {
   supplier: { name: 'مخبز الأصيل للجملة' },
 };
 
-/** سطر الدور في الرأس (5.4 بند 5). */
+/** سطر الدور في الرأس (5.4 بند 5). 21.1: رأس لوحة السائق اسمه
+ *  و«السائق 1042» (رقمه الحقيقي من البيانات، لا كلمة «سائق» وحدها). */
 const ROLE_CAPTIONS: Record<string, string> = {
   owner: 'مالك',
-  driver: 'سائق',
+  driver: `السائق ${driverNumber(SIM_DRIVER_ID)}`,
   supplier: 'مورد',
   reviewer: 'مراجعة المنصة',
 };

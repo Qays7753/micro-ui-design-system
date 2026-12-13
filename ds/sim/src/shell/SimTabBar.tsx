@@ -12,11 +12,12 @@
  * يكتب `--sim-tabbar-h` على الجذر ما دام الشريط مركّبًا، فيتبع كل خط
  * (100%/200%) وكل دور، ويُنظف عند التفكيك.
  */
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ComponentType, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { OwnerTabBar, ReviewerTabBar } from '../screens/parts';
 import type { Screen } from '../state/types';
-import { TabBar, TabBarTab } from '@micro/ds';
+import { TabBar, TabBarTab, HistoryIcon, NavDeliveryIcon, NavOrdersIcon, ProfileIcon } from '@micro/ds';
+import type { IconSize } from '@micro/ds';
 import { needsDriverUpdate } from '../delivery/parts';
 import { scrollToTopOf } from '../motion/scrollRestore';
 
@@ -29,7 +30,9 @@ const REVIEWER_TABS: readonly Screen[] = ['review', 'reports', 'drivers', 'deliv
 const DRIVER_TABS: readonly Screen[] = ['driverOrders', 'myJobs', 'driverLog', 'driverMine'];
 
 /** شريط تبويبات السائق (9.0): الطلبات بشارة الطلبات الجديدة، وعملي
- *  بشارة ما يحتاج تحديثًا بنغمة waiting، وسجلّي وملفي بنقطة. */
+ *  بشارة ما يحتاج تحديثًا (مضى وقتها)، وسجلّي بنقطة إن وُجد تقييم جديد
+ *  لم يره — كلها شارة K7 الأصلية في TabBarTab (القرار 49)، بلا صفيحة
+ *  sim-tabbadge. */
 function DriverTabBar() {
   const state = useSim();
   const dispatch = useSimDispatch();
@@ -39,15 +42,35 @@ function DriverTabBar() {
   const needs = state.bookings.filter(
     (b) => b.driverId === 'D-1042' && ['confirmed', 'withDriver'].includes(b.state) && needsDriverUpdate(b),
   ).length;
-  // الشارة داخل خانة البداية (leading) — صفيحة من التطبيق فوق المكوّن
-  // الحقيقي؛ TabBarTab المكتبة بلا خانة شارة (لا يُبنى مكوّن هنا).
-  const badge = (n?: number) =>
-    n ? <span className="sim-tabbadge" data-tone="waiting">{n}</span> : undefined;
-  const items: Array<{ key: Screen; label: string; leading?: ReactNode }> = [
-    { key: 'driverOrders', label: 'الطلبات', leading: badge(requests) },
-    { key: 'myJobs', label: 'عملي', leading: badge(needs) },
-    { key: 'driverLog', label: 'سجلّي' },
-    { key: 'driverMine', label: 'ملفي' },
+  const items: Array<{
+    key: Screen;
+    label: string;
+    icon: ComponentType<{ size?: IconSize; weight?: 'regular' | 'fill'; className?: string }>;
+    badge?: number | boolean;
+    badgeLabel?: string;
+  }> = [
+    {
+      key: 'driverOrders',
+      label: 'الطلبات',
+      icon: NavOrdersIcon,
+      badge: requests || undefined,
+      badgeLabel: requests ? `الطلبات، ${requests} جديدة لم تُرد عليها` : undefined,
+    },
+    {
+      key: 'myJobs',
+      label: 'عملي',
+      icon: NavDeliveryIcon,
+      badge: needs || undefined,
+      badgeLabel: needs ? `عملي، ${needs} تحتاج تحديثاً` : undefined,
+    },
+    {
+      key: 'driverLog',
+      label: 'سجلّي',
+      icon: HistoryIcon,
+      badge: state.ui.driverRatingsUnread || undefined,
+      badgeLabel: state.ui.driverRatingsUnread ? 'سجلّي، تقييم جديد لم تره' : undefined,
+    },
+    { key: 'driverMine', label: 'ملفي', icon: ProfileIcon },
   ];
   const index = Math.max(0, items.findIndex((i) => i.key === state.ui.screen));
   return (
@@ -56,7 +79,9 @@ function DriverTabBar() {
         <TabBarTab
           key={item.key}
           label={item.label}
-          leading={item.leading}
+          icon={item.icon}
+          badge={item.badge}
+          badgeLabel={item.badgeLabel}
           selected={i === index}
           onPress={() => {
             if (item.key === state.ui.screen) scrollToTopOf(item.key);

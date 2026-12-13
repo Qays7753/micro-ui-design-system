@@ -136,3 +136,26 @@ describe('S-سائق · تعديل المعلومات المراجَع (D-16)', 
     expect(cleared.driverProfileEdit).toBeNull();
   });
 });
+
+describe('S-سائق · نقطة «سجلّي» (9.0 تبويب السجل)', () => {
+  it('تقييم حجز السائق يشعل النقطة، وفتح سجلّه يمسحها — وسجلّي وحده', () => {
+    /* B-20801 مكتمل للسائق D-1042 بلا تقييم بعد (البذرة) */
+    const s0 = S();
+    const target = s0.bookings.find((b) => b.id === 'B-20801');
+    expect(target?.driverId).toBe('D-1042');
+    expect(target?.events.rating).toBeUndefined();
+    expect(s0.ui.driverRatingsUnread).toBe(false);
+    /* المالك قيّم — نقطة «تقييم جديد لم يره» على تبويب سجلّي */
+    const rated = run(s0, { type: 'booking/rate', bookingId: 'B-20801', stars: 4 });
+    expect(rated.ui.driverRatingsUnread).toBe(true);
+    /* التقييم الثاني صامت (مرة واحدة) — والنقطة كما هي */
+    const again = run(rated, { type: 'booking/rate', bookingId: 'B-20801', stars: 2 });
+    expect(again).toBe(rated);
+    /* فتح سجلّه يمسحها */
+    const seen = run(rated, { type: 'ui/navigate', screen: 'driverLog' });
+    expect(seen.ui.driverRatingsUnread).toBe(false);
+    /* الانتقال لغير سجلّي لا يمسحها */
+    const other = run(rated, { type: 'ui/navigate', screen: 'driverMine' });
+    expect(other.ui.driverRatingsUnread).toBe(true);
+  });
+});
