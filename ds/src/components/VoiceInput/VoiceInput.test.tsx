@@ -1,4 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { VoiceInput } from './VoiceInput';
@@ -14,6 +16,25 @@ function press(button: HTMLElement): void {
 }
 
 describe('VoiceInput (§1.12 + ADDENDUM §2.13)', () => {
+  it('disabled carries its OWN styling channel beyond the buttons (23.2, #77)', () => {
+    // the recording bar while disabled: the component's own anatomy (bar,
+    // live word, clock) dims through the --disabled class — the native
+    // :disabled pseudo rides the buttons themselves (IconButton's rule);
+    // this test pins the component-side channel the diagnosis found missing.
+    const { container } = render(<VoiceInput disabled />);
+    expect(container.querySelector('.mds-voice-input--disabled')).not.toBeNull();
+    // the mic button itself is natively disabled (the gate's channel)
+    const mic = screen.getByRole('button', { name: ar['voice.start'].text }) as HTMLButtonElement;
+    expect(mic.disabled).toBe(true);
+    // and the component's own rules answer: the stylesheet carries
+    // .mds-voice-input--disabled .mds-voice-bar / live / clock / note
+    const css = readFileSync(join(__dirname, 'VoiceInput.css'), 'utf-8');
+    expect(css).toContain('.mds-voice-input--disabled .mds-voice-bar');
+    expect(css).toContain('.mds-voice-input--disabled .mds-voice-live');
+    expect(css).toContain('.mds-voice-input--disabled .mds-voice-clock');
+    expect(css).toContain('.mds-voice-input--disabled .mds-voice-note');
+  });
+
   it('the mic IconButton starts; unsupported browsers render no mic (§1.12-4)', () => {
     const { container, rerender } = render(<VoiceInput />);
     expect(container.querySelector('.mds-icon-button')).not.toBeNull();
