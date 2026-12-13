@@ -38,10 +38,11 @@
   display: inline-flex;
   flex-shrink: 0;
   color: var(--mds-color-text-secondary);
-  transform: rotate(0deg);
-  /* ح39 (A10, القرار 43) arrived: motion.css owns the rotation through
-     data-ds-expand-arrow — duration.md micro both ways, reduced jumps. */
-  transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
+  /* ح39 (A10, القرار 43): motion.css owns the rotation AND its transition
+     through data-ds-expand-arrow (duration.md micro, none under reduce) —
+     no local transition here: a local one would load after motion.css and
+     defeat its reduced-motion override (the ds-motion gate caught exactly
+     that on this rule). */
 }
 
 .mds-date-line-row--disabled {
