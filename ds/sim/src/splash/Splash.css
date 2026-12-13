@@ -15,7 +15,9 @@
 }
 
 .sim-splash--fade {
-  animation: sim-splash-fade var(--mds-motion-fade-ms) ease both;
+  /* A8/F5.7: duration.xs with ease.micro — the ladder's xs step, not the
+     old fade token. */
+  animation: sim-splash-fade var(--mds-motion-duration-xs) var(--mds-motion-ease-micro) both;
 }
 
 @keyframes sim-splash-fade {

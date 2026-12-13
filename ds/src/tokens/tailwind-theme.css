@@ -56,6 +56,7 @@
   --color-toast-bg: var(--mds-color-toast-bg);
   --color-on-dark: var(--mds-color-on-dark);
   --color-on-dark-action: var(--mds-color-on-dark-action);
+  --color-value-flash-on-anchor: var(--mds-color-value-flash-on-anchor);
 
   --spacing-4: var(--mds-space-4);
   --spacing-8: var(--mds-space-8);

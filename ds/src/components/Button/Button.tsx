@@ -106,10 +106,12 @@ export function Button({
     const reduced =
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // A8/F5.5: check-draw/save-hold keep their names and values but the
+    // ladder carries them as bare numbers (addendum §8.1) — no .ms leaf.
     const holdMs = reduced
-      ? tokens.motion['save-hold-reduced'].ms
-      : tokens.motion['save-hold'].ms;
-    const ms = reduced ? holdMs : tokens.motion['check-draw'].ms + holdMs;
+      ? tokens.motion['save-hold-reduced']
+      : tokens.motion['save-hold'];
+    const ms = reduced ? holdMs : tokens.motion['check-draw'] + holdMs;
     const shot: { timer: number | null; fired: boolean } = { timer: null, fired: false };
     shot.timer = window.setTimeout(() => {
       shot.fired = true;

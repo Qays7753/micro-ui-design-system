@@ -37,7 +37,7 @@ import { useChartMorph, type BarDatum } from '../chartMorph';
 import { useExpandInPlace } from '../expandInPlace';
 import { useLiveExpiry } from '../useLiveExpiry';
 import { MicroSymbol } from '../MicroSymbol';
-import { MICRO_SYMBOL_SIZE } from '../tokens';
+import { MICRO_SYMBOL_SIZE } from '../symbol-metrics';
 import { SymbolArrival, type ArrivalKind } from '../arrival';
 import { SaveButton } from '../saveButton';
 import { useSkeletonGate } from '../skeletonGate';

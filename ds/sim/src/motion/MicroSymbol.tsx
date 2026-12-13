@@ -16,7 +16,8 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { MICRO_SYMBOL_SIZE, MOTION } from './tokens';
+import { MOTION } from './tokens';
+import { MICRO_SYMBOL_SIZE } from './symbol-metrics';
 
 /** مسار الوحدة الواحدة حرفيًا من الملف الرئيسي (الوحدات الأربع نفسه). */
 const MODULE_SHAPE =
