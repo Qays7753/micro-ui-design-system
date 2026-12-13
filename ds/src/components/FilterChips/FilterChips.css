@@ -259,7 +259,7 @@
   flex-direction: column;
   align-items: stretch;
   justify-content: center;
-  gap: 2px;
+  gap: var(--mds-space-2);
   box-sizing: border-box;
   min-height: var(--mds-size-filter-cell);
   padding-inline: var(--mds-layout-filter-cell-padding);
