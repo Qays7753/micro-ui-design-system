@@ -1208,6 +1208,15 @@ button.lab-pending:disabled {
      about the elements beneath). The component's real screen-fixed
      behavior stays untouched for apps. */
   transform: translateZ(0);
+  /* #71 (DIAGNOSIS-PHONE): on Chromium the transformed stage is the
+     fixed bar's containing block, and the fixed box resolved 9px past
+     the page's left edge (scrollWidth 369 > 360) while WebKit contained
+     it. overflow: clip clips a fixed descendant whose containing block
+     is the clipper (the transform makes the stage one) — the bar stays
+     pinned INSIDE the stage on both engines; the component's own
+     real-screen contract (inset-inline: 0 against the app viewport) is
+     untouched. */
+  overflow: clip;
   width: 100%;
   max-width: 320px;
   border: 1px solid var(--mds-color-surface-edge);
