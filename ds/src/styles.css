@@ -6,7 +6,10 @@
  * #18: the card shell must never ride a component module again — and
  * one-line, the shared one-line «…» anatomy the big merge #2 deduplicated
  * from RouteLine and SegmentedControl — and isolate, the shared LTR
- * isolation of R3's dates/times/phones (#61: one helper, not copies).
+ * isolation of R3's dates/times/phones (#61: one helper, not copies) —
+ * and motion, the motion addendum's library home: the A10 schemas of
+ * the presence/value-swap/landed families (Decision 43) beside the ح41
+ * invite rules AskButton planted first).
  * Component CSS files join here from S3 onward.
  */
 @import './base.css';
@@ -17,3 +20,4 @@
 @import './card-shell.css';
 @import './one-line.css';
 @import './isolate.css';
+@import './motion/motion.css';

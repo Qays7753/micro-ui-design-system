@@ -19,10 +19,16 @@
  *   tagged data-ds-check="amount-hidden" so ds-hidden-amounts verifies it
  *   on both engines and both views. The diff line stays arrow + word —
  *   the app passes the percent-free node when hidden (23.22 row 2).
+ * - ح17 (the addendum §5-ب, A10/Decision 43): a real value change after the
+ *   first paint swaps the old number out and the new one in through
+ *   useValueSwap — the display value only, never the label or the diff.
  */
 import { getMoneyTexts } from '../../i18n/ar';
 import { useAmountVisibility } from '../../lib/amount-visibility';
+import { normalizeAmount } from '../../lib/normalize-amount';
+import { useValueSwap } from '../../motion/use-value-swap';
 import { usePress } from '../../lib/use-press';
+import type { ReactNode } from 'react';
 import type { MetricProps } from './Metric.types';
 import './Metric.css';
 
@@ -52,7 +58,14 @@ export function Metric({
   // 23.22 (batch-2 1.3): the metric reads the context itself. Missing
   // values («—») are NOT hidden — they carry no amount to hide.
   const hidden = contextHidden && value !== undefined && value !== null && !loading;
-  const { whole, cents } = splitValue(hidden ? '—' : (value ?? '—'));
+  // ح17 (A10): the swap arms only on a real value change after the first
+  // paint, with the amount visible and not loading (the hidden round and
+  // the skeleton own their own rendering). The old layer paints the
+  // PREVIOUS raw string — the comparable only reads the direction.
+  const swap = useValueSwap<string | null | undefined>(metricComparable(value), {
+    enabled: !hidden && !loading,
+    raw: value,
+  });
   const classes = ['mds-metric', className].filter(Boolean).join(' ');
 
   return (
@@ -87,14 +100,21 @@ export function Metric({
               className={[
                 'mds-metric-value mds-metric-value--hero',
                 size === 'sm' ? 'mds-number-lg' : 'mds-type-display-hero',
-              ].join(' ')}
+                swap.n !== null ? 'mds-value-swap' : '',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+              {...swap.attrs}
             >
-              {/* LTR isolation like Money: the full number keeps its
-                  logical digit order in the RTL line (A1). */}
-              <bdi dir="ltr">
-                <span className="mds-metric-value-whole">{whole}</span>
-                {cents ? <span className="mds-metric-value-cents">{cents}</span> : null}
-              </bdi>
+              {swap.n !== null ? (
+                <span className="mds-metric-value mds-value-swap__old" key={`o${swap.n}`}>
+                  {renderMetricNumber(swap.from)}
+                </span>
+              ) : null}
+              <span className="mds-metric-value mds-value-swap__new" key={`n${swap.n ?? 0}`}>
+                {renderMetricNumber(value)}
+              </span>
+              {swap.n !== null ? <span className="mds-value-swap__flash" key={`f${swap.n}`} /> : null}
             </span>
             {trailing ? <span className="mds-metric-unit">{trailing}</span> : null}
           </>
@@ -114,5 +134,32 @@ export function Metric({
         </button>
       ) : null}
     </div>
+  );
+}
+
+/**
+ * ح17 (A10): the comparable for the swap's direction — a western-digit
+ * string through normalizeAmount (Arabic-Indic digits included); null
+ * when nothing numeric reads (the missing «—» never counts a change).
+ */
+function metricComparable(v: string | null | undefined): number | null | undefined {
+  if (v === null || v === undefined) return v;
+  const western = normalizeAmount(v); // «—» normalizes to '' — no comparable
+  if (western === '') return null;
+  const n = Number(western);
+  return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * The number shape both ح17 layers share — the isolated digits with the
+ * cents (LTR like Money, A1).
+ */
+function renderMetricNumber(v: string | null | undefined): ReactNode {
+  const { whole, cents } = splitValue(v ?? '—');
+  return (
+    <bdi dir="ltr">
+      <span className="mds-metric-value-whole">{whole}</span>
+      {cents ? <span className="mds-metric-value-cents">{cents}</span> : null}
+    </bdi>
   );
 }
