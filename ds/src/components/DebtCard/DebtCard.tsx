@@ -18,6 +18,7 @@
  */
 import { t, getMoneyTexts } from '../../i18n/ar';
 import { useAmountVisibility } from '../../lib/amount-visibility';
+import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { formatMoney } from '../../lib/format-money';
 import { EntityMark } from '../EntityMark/index';
@@ -111,7 +112,11 @@ export function DebtCard({
         {mark ? <EntityMark tone={markTone} value={label} /> : null}
         <span className="mds-debt-card-id">
           <span className="mds-type-body-strong">{label}</span>
-          {caption ? <span className="mds-type-caption">{caption}</span> : null}
+          {/* R3 (check 21): the due line («يستحق 30/11/2026») — the date
+              isolated, the word outside. */}
+          {caption ? (
+            <span className="mds-type-caption">{typeof caption === 'string' ? IsolatedText({ text: caption }) : caption}</span>
+          ) : null}
         </span>
         <span className="mds-debt-card-end">
           <span className="mds-type-amount-row">

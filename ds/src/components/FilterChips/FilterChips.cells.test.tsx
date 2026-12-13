@@ -1,0 +1,269 @@
+import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { ar } from '../../i18n/ar';
+import { FilterChips } from './FilterChips';
+import type { FilterCell, FilterCellMenu } from './FilterChips.types';
+
+// Labels come from the dictionary (no Arabic literals here — ds-copy).
+const ALL = ar['button.all'].text;
+const GROUP = ar['title.filterChips'].text;
+const ALL_FILTERS = ar['filter.allFilters'].text;
+const FROM = ar['filter.from'].text;
+const CLEAR_FROM = ar['filter.clearFrom'].text;
+
+function governorates(): FilterCellMenu {
+  return {
+    clearLabel: CLEAR_FROM,
+    options: [
+      { value: 'amman', label: 'عمّان', caption: ar['filter.projectGovernorate'].text },
+      { value: 'irbid', label: 'إربد' },
+      { value: 'zarqa', label: 'الزرقاء' },
+    ],
+  };
+}
+
+/** The usePress protocol (AskButton.test.tsx's convention). */
+function press(el: HTMLElement): void {
+  fireEvent.pointerDown(el, { pointerId: 1, clientX: 10, clientY: 10 });
+  fireEvent.pointerUp(el, { pointerId: 1 });
+}
+
+function threeCells(): FilterCell[] {
+  return [
+    { value: 'amman', label: FROM, menu: governorates() },
+    { value: 'to', label: ar['filter.to'].text, menu: { clearLabel: CLEAR_FROM, options: [{ value: 'irbid', label: 'إربد' }] } },
+    { value: 'day', label: ar['filter.day'].text, menu: { clearLabel: ar['filter.clearDay'].text, options: [{ value: 'sat', label: 'السبت' }] } },
+  ];
+}
+
+describe('FilterChips layout="cells" (ADDENDUM-B 1أ, decisions ب1/ب5/ب6)', () => {
+  it('renders four content-width cells with the caret and «الكل» (1أ)', () => {
+    const { container } = render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={[
+          ...threeCells(),
+          { value: 'car', label: ar['filter.car'].text, menu: { clearLabel: ar['filter.clearCar'].text, options: [{ value: 'sedan', label: 'سيدان' }] } },
+        ]}
+        value={[]}
+        onChange={() => {}}
+        label={GROUP}
+        allLabel={ALL}
+      />,
+    );
+    expect(screen.getByRole('group', { name: GROUP })).not.toBeNull();
+    const cells = container.querySelectorAll('.mds-filter-cell');
+    expect(cells).toHaveLength(4);
+    // every cell carries the caret (ExpandIcon) and the «الكل» value line
+    cells.forEach((cell) => {
+      expect(cell.querySelector('.mds-filter-cell-caret')).not.toBeNull();
+      expect(cell.querySelector('.mds-filter-cell-value')?.textContent).toBe(ALL);
+    });
+  });
+
+  it('the chosen cell is brand-anchor with «name, value» as its accessible name (1أ, 1ج)', () => {
+    const { container } = render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={threeCells().map((c) => (c.value === 'amman' ? { ...c, selectedLabel: 'عمّان' } : c))}
+        value={['amman']}
+        onChange={() => {}}
+        label={GROUP}
+        allLabel={ALL}
+      />,
+    );
+    const chosen = container.querySelector('.mds-filter-cell--selected');
+    expect(chosen).not.toBeNull();
+    expect(chosen?.getAttribute('aria-label')).toBe(`${FROM}، عمّان`);
+    // NO «✕» in the cell (1أ) — clearing rides the menu's first option
+    expect(container.querySelector('.mds-filter-cell-clear')).toBeNull();
+  });
+
+  it('more than 4 filters render 3 cells + «كل الفلاتر · N» (1أ)', () => {
+    const onAllFilters = vi.fn();
+    const five: FilterCell[] = [
+      ...threeCells(),
+      { value: 'car', label: ar['filter.car'].text },
+      { value: 'fav', label: 'المفضلون' },
+    ];
+    const { container } = render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={five}
+        value={['amman', 'sat']}
+        onChange={() => {}}
+        label={GROUP}
+        allLabel={ALL}
+        allFiltersLabel={ALL_FILTERS}
+        appliedCount={2}
+        onAllFilters={onAllFilters}
+      />,
+    );
+    const all = container.querySelector('.mds-filter-cell--all');
+    expect(all).not.toBeNull();
+    expect(all?.querySelector('.mds-filter-cell-name-text')?.textContent).toBe(ALL_FILTERS);
+    expect(all?.querySelector('.mds-filter-cell-value')?.textContent).toBe('· 2');
+    // 3 filter cells + the all-filters cell — a filter never hides
+    expect(container.querySelectorAll('.mds-filter-cell')).toHaveLength(4);
+    press(all as HTMLElement);
+    expect(onAllFilters).toHaveBeenCalledTimes(1);
+  });
+
+  it('pressing a cell opens its listbox; focus lands on the chosen option (1ج)', () => {
+    render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={threeCells().map((c) => (c.value === 'amman' ? { ...c, selectedLabel: 'عمّان' } : c))}
+        value={['amman']}
+        onChange={() => {}}
+        label={GROUP}
+        allLabel={ALL}
+      />,
+    );
+    press(screen.getByRole('button', { name: `${FROM}، عمّان` }));
+    const listbox = screen.getByRole('listbox');
+    expect(listbox).not.toBeNull();
+    // first option is always «أي…» — the clear (1ج)
+    const options = screen.getAllByRole('option');
+    expect(options[0].textContent).toContain(CLEAR_FROM);
+    // the chosen option carries aria-selected (1ج)
+    const selected = options.find((o) => o.getAttribute('aria-selected') === 'true');
+    expect(selected?.textContent).toContain('عمّان');
+  });
+
+  it('choosing an option closes at once and reports the single-select value (1ج, ب6)', () => {
+    const onChange = vi.fn();
+    render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={threeCells()}
+        value={[]}
+        onChange={onChange}
+        label={GROUP}
+        allLabel={ALL}
+      />,
+    );
+    press(screen.getByRole('button', { name: `${FROM}، ${ALL}` }));
+    press(screen.getByRole('option', { name: /إربد/ }));
+    expect(onChange).toHaveBeenCalledWith(['irbid']);
+    // closed immediately — no «طبّق» (O-02)
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
+  it('the clear option «أي…» removes the cell from the applied set (1ج)', () => {
+    const onChange = vi.fn();
+    const onClear = vi.fn();
+    render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={threeCells().map((c) => (c.value === 'amman' ? { ...c, selectedLabel: 'عمّان', menu: { ...governorates(), onClear } } : c))}
+        value={['amman', 'sat']}
+        onChange={onChange}
+        label={GROUP}
+        allLabel={ALL}
+      />,
+    );
+    press(screen.getByRole('button', { name: `${FROM}، عمّان` }));
+    press(screen.getAllByRole('option')[0]);
+    expect(onChange).toHaveBeenCalledWith(['sat']);
+    expect(onClear).toHaveBeenCalledTimes(1);
+  });
+
+  it('Escape closes the menu and the focus returns to the cell (1ج)', () => {
+    render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={threeCells()}
+        value={[]}
+        onChange={() => {}}
+        label={GROUP}
+        allLabel={ALL}
+      />,
+    );
+    const cell = screen.getByRole('button', { name: `${FROM}، ${ALL}` });
+    press(cell);
+    expect(screen.getByRole('listbox')).not.toBeNull();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('listbox')).toBeNull();
+    expect(cell.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('a cell with aria-haspopup="listbox" and aria-expanded (1ج, فحص 46)', () => {
+    render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={threeCells()}
+        value={[]}
+        onChange={() => {}}
+        label={GROUP}
+        allLabel={ALL}
+      />,
+    );
+    const cell = screen.getByRole('button', { name: `${FROM}، ${ALL}` });
+    expect(cell.getAttribute('aria-haspopup')).toBe('listbox');
+    expect(cell.getAttribute('aria-expanded')).toBe('false');
+    press(cell);
+    expect(cell.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('more than 15 options renders NO menu — the sheet path is the app\'s (P4.1)', () => {
+    render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={[
+          {
+            value: 'region',
+            label: 'المنطقة',
+            menu: {
+              clearLabel: 'أي منطقة',
+              options: Array.from({ length: 16 }, (_, i) => ({ value: `r${i}`, label: `منطقة ${i}` })),
+            },
+          },
+        ]}
+        value={[]}
+        onChange={() => {}}
+        label={GROUP}
+        allLabel={ALL}
+      />,
+    );
+    const cell = screen.getByRole('button', { name: `المنطقة، ${ALL}` });
+    press(cell);
+    // still openable? NO — P4.1: no dropdown above the max
+    expect(cell.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
+  it('the disabled cell carries the native :disabled channel (23.2)', () => {
+    render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={[
+          { value: 'day', label: ar['filter.day'].text, disabled: true, menu: { clearLabel: ar['filter.clearDay'].text, options: [] } },
+        ]}
+        value={[]}
+        onChange={() => {}}
+        label={GROUP}
+        allLabel={ALL}
+      />,
+    );
+    expect((screen.getByRole('button', { name: `${ar['filter.day'].text}، ${ALL}` }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('layout="cells" without allLabel throws the honest contract error', () => {
+    expect(() =>
+      render(
+        <FilterChips layout="cells" leading={[]} cells={threeCells()} value={[]} onChange={() => {}} label={GROUP} />,
+      ),
+    ).toThrow();
+  });
+});

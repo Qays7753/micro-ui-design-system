@@ -25,6 +25,7 @@
 import { useState } from 'react';
 import { t } from '../../i18n/ar';
 import { CalendarIcon, SelectedIcon } from '../../icons';
+import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { MonthSheet } from '../DatePicker/index';
 import type { DateQuickChipOption } from './DateQuickChips.types';
@@ -215,7 +216,8 @@ function OtherChip({
       {selected ? (
         <>
           <SelectedIcon size={16} className="mds-filter-chip-check" />
-          <span className="mds-filter-chip-label mds-date-quick-chip-date">{customDate}</span>
+          {/* R3 (check 21): the chosen date («14/07/2026») isolated LTR. */}
+          <span className="mds-filter-chip-label mds-date-quick-chip-date">{IsolatedText({ text: customDate })}</span>
         </>
       ) : (
         <>

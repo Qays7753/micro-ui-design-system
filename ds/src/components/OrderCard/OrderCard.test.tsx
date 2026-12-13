@@ -13,7 +13,11 @@ describe('OrderCard (BATCH2-SPECS §3.1)', () => {
     expect(screen.getByText('سلمى الحوراني')).not.toBeNull();
     expect(screen.getByText('فستان سهرة × 2')).not.toBeNull();
     expect(container.querySelector('.mds-money-visual')?.textContent).toContain('45');
-    expect(screen.getByText('التسليم اليوم 4:00 م')).not.toBeNull();
+    // R3 (#61): the time's digits ride the LTR isolation — assert the
+    // span's textContent whole.
+    const timeSpan = document.querySelector('.mds-order-card-time > span:not(.mds-order-card-time-icon):not(.mds-order-card-time-badge)');
+    expect(timeSpan?.textContent).toBe('التسليم اليوم 4:00 م');
+    expect(timeSpan?.querySelector('bdi[dir="ltr"]')?.textContent).toBe('4:00');
     expect(container.querySelector('.mds-status-badge')).not.toBeNull();
     expect(container.querySelector('svg')).not.toBeNull();
   });

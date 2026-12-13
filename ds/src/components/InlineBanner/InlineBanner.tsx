@@ -10,6 +10,7 @@
  * text (ن-خ22): the first secondary sm, the second text.
  */
 import { ClockIcon } from '../../icons';
+import { IsolatedText } from '../../lib/isolate';
 import { InfoIcon } from '../../icons';
 import { LockedIcon } from '../../icons';
 import { OfflineIcon } from '../../icons';
@@ -71,7 +72,13 @@ export function InlineBanner({
     .join(' ');
 
   const iconNode = Icon ? <Icon /> : null;
-  const textNode = <span className="mds-inline-banner-text">{label}</span>;
+  // R3 (check 21): the banner's label may carry a time («آخر تحديث
+  // 10:42 ص») — string labels ride the shared LTR isolation.
+  const textNode = (
+    <span className="mds-inline-banner-text">
+      {typeof label === 'string' ? IsolatedText({ text: label }) : label}
+    </span>
+  );
 
   if (!shown || shown.length === 0) {
     // The exact pre-§3.6 DOM: icon, text, trailing as direct children.

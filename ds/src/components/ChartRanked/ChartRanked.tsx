@@ -13,6 +13,7 @@
  *  role="img" named by the app's summary sentence (§8.0).
  */
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
 import type { ChartRankedItem, ChartRankedProps } from './ChartRanked.types';
 import './ChartRanked.css';
@@ -51,7 +52,8 @@ export function ChartRanked({
       {shown.map((d, i) => (
         <span key={d.label} className="mds-chart-ranked-item">
           <span className="mds-chart-ranked-line">
-            <span className="mds-chart-ranked-name mds-type-label">{d.label}</span>
+            {/* R3 (check 21): a dated axis name rides the isolation. */}
+            <span className="mds-chart-ranked-name mds-type-label">{IsolatedText({ text: d.label })}</span>
             {hidden ? null : (
               <span className="mds-chart-ranked-value mds-type-amount-row">
                 <Money value={d.value} />

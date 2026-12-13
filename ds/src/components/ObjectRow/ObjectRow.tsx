@@ -31,6 +31,7 @@
  *   value FAILS the ds-money gate (rule 1: every amount through Money).
  */
 import type { ReactNode } from 'react';
+import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { EntityMark } from '../EntityMark/index';
 
@@ -115,7 +116,13 @@ export function ObjectRow({
               ])
             : label}
         </span>
-        {caption ? <span className="mds-object-row-caption mds-type-caption">{caption}</span> : null}
+        {caption ? (
+          <span className="mds-object-row-caption mds-type-caption">
+            {/* R3 (check 21): a string caption's date/time digits ride the
+                shared LTR isolation; a node caption owns its own spans. */}
+            {typeof caption === 'string' ? IsolatedText({ text: caption }) : caption}
+          </span>
+        ) : null}
       </span>
       {value !== undefined || trailing ? (
         <span className="mds-object-row-end">
@@ -140,7 +147,13 @@ export function ObjectRow({
               )}
             </span>
           ) : null}
-          {trailing ? <span className="mds-object-row-time mds-type-caption">{trailing}</span> : null}
+          {trailing ? (
+            <span className="mds-object-row-time mds-type-caption">
+              {/* R3 (check 21): the row's time («10:24 ص») — digits
+                  isolated, the ص/م word outside, the Money anatomy. */}
+              {typeof trailing === 'string' ? IsolatedText({ text: trailing }) : trailing}
+            </span>
+          ) : null}
         </span>
       ) : null}
     </Root>

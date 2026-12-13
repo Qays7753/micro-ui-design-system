@@ -13,6 +13,7 @@
  * - The card itself never presses; the buttons are the interactions.
  */
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import { Button } from '../Button/index';
 import { StatusBadge } from '../StatusBadge/index';
 import { Well } from '../Well/index';
@@ -90,7 +91,11 @@ export function NextActionCard({
       {label ? <span className="mds-next-action-label mds-type-caption-strong">{label}</span> : null}
       <StatusBadge tone={status.tone} label={status.label} icon={status.icon} />
       <h3 className="mds-next-action-sentence mds-type-title-section">{sentence}</h3>
-      {explanation ? <p className="mds-next-action-explanation mds-type-body">{explanation}</p> : null}
+      {/* R3 (check 21): the explanation sentence («الجلب 11:30 ص من …») —
+          its time digits ride the shared LTR isolation. */}
+      {explanation ? (
+        <p className="mds-next-action-explanation mds-type-body">{IsolatedText({ text: explanation })}</p>
+      ) : null}
       {children}
       {primary ? (
         <div className="mds-next-action-buttons">

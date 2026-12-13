@@ -21,6 +21,7 @@ import { useState } from 'react';
 import { t } from '../../i18n/ar';
 import { CalendarIcon, ClearIcon } from '../../icons';
 import { formatPeriod } from '../../lib/format-period';
+import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { IconButton } from '../IconButton/index';
 import { MonthSheet } from './MonthSheet';
@@ -133,7 +134,8 @@ function FieldButton({
         {...pressProps}
       >
         {text ? (
-          <span className="mds-date-field-text">{text}</span>
+          // R3 (check 21): the field's date («30/11/2026») isolated LTR.
+          <span className="mds-date-field-text">{IsolatedText({ text })}</span>
         ) : (
           <span className="mds-date-field-text mds-date-field-text--empty" />
         )}

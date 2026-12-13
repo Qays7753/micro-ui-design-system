@@ -20,6 +20,7 @@ import { t } from '../../i18n/ar';
 import type { ArKey } from '../../i18n/ar';
 import type { Tone } from '../../tokens/tokens';
 import { formatTime12 } from '../../i18n/time';
+import { IsolatedText } from '../../lib/isolate';
 import { EmptyState } from '../EmptyState/index';
 import { Skeleton } from '../Skeleton/index';
 import type { DayTimelineProps } from './DayTimeline.types';
@@ -87,8 +88,10 @@ export function DayTimeline({
       {...rest}
     >
       <div className="mds-day-timeline-hours" aria-hidden="true">
+        {/* R3 (check 21): the hour labels («08:00 ص») — digits isolated
+            LTR, the ص/م word outside (the Money anatomy). */}
         {hours.map((h) => (
-          <div key={h} className="mds-day-timeline-hour">{hourLabel(h)}</div>
+          <div key={h} className="mds-day-timeline-hour">{IsolatedText({ text: hourLabel(h) })}</div>
         ))}
       </div>
       <div
@@ -141,8 +144,10 @@ export function DayTimeline({
                           onClick={() => item.onPress?.()}
                         >
                           <span className="mds-day-timeline-moment-dot" aria-hidden="true" />
+                          {/* R3 (check 21): the moment's time digits
+                              isolated LTR, the · and label outside. */}
                           <span className="mds-day-timeline-moment-chip">
-                            {item.time ? `${item.time} · ` : ''}{item.label}
+                            {item.time ? <>{IsolatedText({ text: `${item.time} · ` })}</> : null}{item.label}
                           </span>
                         </button>
                       );
@@ -171,7 +176,11 @@ export function DayTimeline({
                         onClick={() => item.onPress?.()}
                       >
                         <span className="mds-day-timeline-block-title mds-type-label-strong mds-truncate">{item.label}</span>
-                        <span className="mds-day-timeline-block-time">{item.time}</span>
+                        {/* R3 (check 21): the block's time range
+                            («10:00 ص – 11:30 ص») — each side isolated. */}
+                        <span className="mds-day-timeline-block-time">
+                          {item.time ? IsolatedText({ text: item.time }) : null}
+                        </span>
                       </button>
                     );
                   })}

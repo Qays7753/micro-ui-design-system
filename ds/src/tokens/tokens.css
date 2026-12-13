@@ -231,6 +231,7 @@
   --mds-layout-amount-unit-gap: 4px;
   --mds-layout-chip-padding: 16px;
   --mds-layout-chip-gap: 8px;
+  --mds-layout-filter-cell-padding: 8px;
   --mds-layout-touch-gap-min: 8px;
   --mds-layout-touch-gap-driver: 12px;
   --mds-layout-month-grid-margin: 0px;
@@ -317,9 +318,11 @@
   --mds-size-amount-field: 72px;
   --mds-size-search: 52px;
   --mds-size-chip: 40px;
+  --mds-size-menu-min-width: 200px;
   --mds-size-chip-max-width: 200px;
   --mds-size-choice-cell: 72px;
   --mds-size-choice-grid-2col-max: 279px;
+  --mds-size-filter-cell: 56px;
   --mds-size-segmented: 48px;
   --mds-size-segment-min-width: 72px;
   --mds-size-context-bar: 56px;
@@ -672,6 +675,8 @@
   --mds-quality-row-trailing-max-ratio: 0.5;
   --mds-quality-title-max-lines: 2;
   --mds-quality-toast-max-lines: 2;
+  --mds-quality-menu-visible-rows: 8;
+  --mds-quality-menu-max-options: 15;
   --mds-quality-max-segments: 4;
   --mds-quality-max-wells-per-surface: 2;
   --mds-quality-textarea-max-lines: 6;
