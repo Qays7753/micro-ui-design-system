@@ -203,3 +203,10 @@
   flex: 1;
   min-width: 0;
 }
+
+/* K6 (Decision 48, row 4): the day's empty is a LINE — no circle, no
+   icon (a day section holds other content around it). */
+.mds-day-timeline-empty {
+  display: block;
+  color: var(--mds-color-text-secondary);
+}

@@ -14,7 +14,6 @@
  * - Screen reader: a radiogroup per group (§3.6 item 7).
  */
 import { t } from '../../i18n/ar';
-import { EmptyState } from '../EmptyState/index';
 import { Skeleton } from '../Skeleton/index';
 import type { SlotGroup, SlotPickerProps } from './SlotPicker.types';
 import './SlotPicker.css';
@@ -35,7 +34,9 @@ export function SlotPicker({
   const hasSlots = items.some((group: SlotGroup) => group.slots.length > 0);
 
   if (!loading && !hasSlots) {
-    return <EmptyState label={t('slot.empty')} />;
+    // K6 (Decision 48, row 5): a line INSIDE the component — the picker
+    // row hosts other content (its label, its own anatomy).
+    return <span className="mds-slot-picker-empty mds-type-body">{t('slot.empty')}</span>;
   }
 
   return (

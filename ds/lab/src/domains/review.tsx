@@ -51,7 +51,8 @@ function ReviewQueueItemGarden() {
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
-        <EmptyState label={ar['review.emptyQueue'].text} />
+        {/* K6 (Decision 48, row 6): the review queue's own mark. */}
+        <EmptyState label={ar['review.emptyQueue'].text} icon={<ReviewIcon size={24} />} />
       </div>
     </div>
   );
