@@ -168,9 +168,14 @@ function AskAboutThisGarden() {
 
 function AskPanelGarden() {
   // The honest close loop: the X press plays the exit, then the app
-  // removes and remounts the sample at once.
+  // removes and remounts the sample at once. A6 adds the K2 states:
+  // busy (the stop button + the busy header), onHistory (the header's
+  // history button), suggestions under the LAST answer, offline, and
+  // the presentation="screen" depth.
   const [sampleKey, setSampleKey] = useState(0);
   const [sent, setSent] = useState<string | null>(null);
+  const [screenKey, setScreenKey] = useState(0);
+  const [screenBusy, setScreenBusy] = useState(false);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
@@ -182,12 +187,61 @@ function AskPanelGarden() {
             onSend={(v) => setSent(v)}
           >
             <AskUserMessage label="كم بعت هذا الأسبوع؟" />
-            <AskAnswer>
+            <AskAnswer
+              suggestions={['كم الداخل هذا الشهر؟', 'أعلى يوم مبيعًا؟']}
+              onSuggestion={(s) => setSent(s)}
+            >
               <p>
                 بعت هذا الأسبوع <Money value={1280} /> من 32 حركة. أعلى يوم كان الخميس.
               </p>
               <AskComputedResult label="مبيعات الأسبوع" value="1,280" trailing="د" items={SOURCE} />
             </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('ask.stateBusy')}: زر history وstop</span>
+        <div className="lab-sheet-stage">
+          <AskPanel
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            busy
+            onHistory={() => setSent(ar['ask.historyTitle'].text)}
+            onStop={() => setSent(ar['ask.stopAnswer'].text)}
+            onDismiss={() => {}}
+          >
+            <AskUserMessage label="لخّص مبيعات الأسبوع" />
+          </AskPanel>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('ask.stateScreen')}: عمق الشاشة الكاملة</span>
+        <div className="lab-sheet-stage">
+          <AskPanel
+            key={'screen-' + screenKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            presentation="screen"
+            busy={screenBusy}
+            onHistory={() => setScreenBusy((b) => !b)}
+            onStop={() => setScreenBusy(false)}
+            onDismiss={() => setScreenKey((k) => k + 1)}
+            onSend={(v) => setSent(v)}
+          >
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+            <AskAnswer
+              suggestions={['كم الداخل هذا الشهر؟', 'أعلى يوم مبيعًا؟', 'قارن بالأسبوع الماضي']}
+              onSuggestion={(s) => setSent(s)}
+            >
+              <p>بعت <Money value={1280} /> هذا الأسبوع.</p>
+            </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.offline')}</span>
+        <div className="lab-sheet-stage">
+          <AskPanel
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            state="offline"
+            onDismiss={() => {}}
+          >
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
           </AskPanel>
         </div>
       </div>
