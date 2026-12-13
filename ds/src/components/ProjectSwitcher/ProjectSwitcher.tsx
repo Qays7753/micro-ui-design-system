@@ -69,6 +69,9 @@ export function ProjectSwitcher({
   const { isPressed, pressProps } = usePress({ onPress });
 
   const bar = appearance === 'bar';
+  /* K4 (A4): the panel-header form — title-card name, the caret always,
+   * rotating 180° while expanded. */
+  const panel = appearance === 'panel';
 
   // §1.5 (ج3): the role line yields at font 200% by MEASURED fit — the
   // transient measurer (both lines at their own sizes, out of the flow)
@@ -102,6 +105,7 @@ export function ProjectSwitcher({
   const classes = [
     'mds-project-switcher',
     bar ? 'mds-project-switcher--bar' : '',
+    panel ? 'mds-project-switcher--panel' : '',
     isPressed ? 'mds-project-switcher--pressed' : '',
     className,
   ]
@@ -111,7 +115,7 @@ export function ProjectSwitcher({
   // §1.2 (ج3): the bar carries NO caret — the box IS the whole entry.
   // The default appearance keeps 9.1's caret rule (target="panel" keeps
   // it always — ب1).
-  const showCaret = bar ? false : target === 'panel' ? true : !locked;
+  const showCaret = bar ? false : target === 'panel' || panel ? true : !locked;
 
   // §1.5 (ج3): the account box names itself — «{line1}، {line2}.
   // الحساب والإعدادات» (+ the other-interface phrase with the dot).
@@ -156,7 +160,7 @@ export function ProjectSwitcher({
         <span
           className={[
             'mds-project-switcher-name',
-            bar ? 'mds-type-label-strong' : 'mds-type-body-strong',
+            bar ? 'mds-type-label-strong' : panel ? 'mds-type-title-card' : 'mds-type-body-strong',
           ].join(' ')}
         >
           {label}
@@ -174,7 +178,19 @@ export function ProjectSwitcher({
           </span>
         ) : null}
       </span>
-      {showCaret ? <ExpandIcon className="mds-project-switcher-caret" /> : null}
+      {showCaret ? (
+        <ExpandIcon
+          className={[
+            'mds-project-switcher-caret',
+            /* K4: the caret rotates 180° while the list under the panel
+             * header is open (motion.duration.xs — the quick token today;
+             * A8's ladder renames it). */
+            panel && expanded ? 'mds-project-switcher-caret--open' : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        />
+      ) : null}
     </button>
   );
 }

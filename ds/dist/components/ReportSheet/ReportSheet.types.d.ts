@@ -11,6 +11,14 @@ import type { HTMLAttributes, ReactNode, Ref } from 'react';
 export interface ReportSheetProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onDismiss' | 'onChange'> {
     /** The report reasons from the app (question 9). */
     items: readonly string[];
+    /** Market §2.1.8 (A9): `button` — the send button draws its ✓ IN the
+     *  button itself (ح40) then the SHEET closes; NO Toast after it (the
+     *  market's Decision 12). Default `toast` keeps the app-Toast close
+     *  exactly as it was. */
+    successMode?: 'toast' | 'button';
+    /** Market §2.1.8 (A9): the ONE reason whose «تفاصيل» becomes REQUIRED
+     *  («سبب آخر») — its error rides under the field with focus on it. */
+    detailsRequiredFor?: string;
     /** The chosen reason's index. */
     value?: number;
     /** The details text (optional). */

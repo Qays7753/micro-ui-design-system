@@ -60,8 +60,16 @@ export interface ProjectSwitcherProps {
    *  account box of the main screens' bar: the tile family's flexible
    *  tile (40 visible inside the 48 touch), NO caret, the
    *  aria-haspopup="dialog" panel-entry contract (§1.5), and the name
-   *  line at `label-strong` (§1.2's own column). */
-  appearance?: 'default' | 'bar';
+   *  line at `label-strong` (§1.2's own column).
+   *
+   * K4 (DESIGN-STANDARD-4.0, A4): `panel` — the PANEL HEADER form of the
+   *  account SidePanel's head: the project's name at `type.title-card`
+   *  beside the expand caret 16, and the caret shows ALWAYS and ROTATES
+   *  180° while `expanded` (the projects list opens UNDER the header in
+   *  place — P1 with no title — never a second sheet; choosing another
+   *  project closes the panel through the same onPress; the host owns
+   *  the list itself). */
+  appearance?: 'default' | 'bar' | 'panel';
   /** MAIN-SCREENS-1.1 §1.2 (ج3): the other-interface dot — true when
    *  something waits in another project or role: the size.dot-unread dot
    *  (role.dot-unread, surface ring) on the mark's top-END corner, and

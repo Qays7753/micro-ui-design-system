@@ -793,6 +793,8 @@ export function App() {
   const [heroReceiving, setHeroReceiving] = useState(true);
   const [heroLoading, setHeroLoading] = useState(true);
   const [accountOpen, setAccountOpen] = useState(false);
+  /* K4 (A4): حالة قائمة مشاريع رأس اللوحة في حديقة ProjectSwitcher. */
+  const [panelListOpen, setPanelListOpen] = useState(false);
   const [accountRole, setAccountRole] = useState<'owner' | 'driver' | 'reviewer'>('owner');
   const [accountPhoto, setAccountPhoto] = useState(true);
   const [accountProject, setAccountProject] = useState(0);
@@ -2879,6 +2881,39 @@ export function App() {
         {/* ---- ProjectSwitcher (BRIEF 9.1 + 23.20): the project trigger ---- */}
         <section className="lab-section" id="project-switcher">
           <h2 className="lab-title">{t('lab.h.projectSwitcher')}<span className="lab-tech">{t('title.projectSwitcher')}</span></h2>
+          {/* K4 (المعيار 4.0، A4): شكل رأس اللوحة — الاسم بtitle-card
+              والسهم يدور 180° حين تفتح قائمة المشاريع تحته في مكانها.
+              المفتاح يفتح ويغلق القائمة الحية تحت الرأس (P1 بلا عنوان
+              والاختيار يغلق اللوحة — سلوك المضيف). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">رأس اللوحة (K4)</span>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <ProjectSwitcher
+                label={projects[0]}
+                caption={t('role.owner')}
+                appearance="panel"
+                target="panel"
+                expanded={panelListOpen}
+                onPress={() => setPanelListOpen((v) => !v)}
+              />
+              {panelListOpen ? (
+                <div className="lab-panel-list" data-ds-check="project-switcher-panel-list">
+                  {projects.map((prj, i) => (
+                    <button
+                      key={prj}
+                      type="button"
+                      className={i === 0 ? 'lab-panel-list__current' : ''}
+                      aria-current={i === 0 ? 'true' : undefined}
+                      onClick={() => setPanelListOpen(false)}
+                      style={{ textAlign: 'start', padding: '10px 12px', border: '1px solid var(--mds-color-surface-edge)', borderRadius: 8, background: i === 0 ? 'var(--mds-color-surface-pressed)' : 'var(--mds-color-surface)' }}
+                    >
+                      {prj}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.default')}</span>
             <ProjectSwitcher
