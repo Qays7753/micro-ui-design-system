@@ -44,6 +44,19 @@
   .pair-row { display: flex; gap: 8px; margin: 0 16px; }
   .mds-segmented-segment--selected { background: #E6EFF1; color: #164D59; font-weight: 500; }
   .seg-base { background: #E6EFF1; color: #5A666C; font-weight: 500; }
+  /* الملحق ب — شواهد الفحوص 44 و45 و46 */
+  .mds-segmented { display: flex; gap: 4px; margin: 8px 16px; }
+  .mds-segmented-segment { min-height: 40px; padding: 0 14px; border-radius: 9999px; border: 0; background: #E6EFF1; }
+  .mds-filter-chips { display: flex; gap: 8px; overflow-x: auto; margin: 8px 16px; max-width: 240px; }
+  .mds-filter-chip { flex: 0 0 90px; height: 40px; border-radius: 9999px; background: #fff; }
+  .mds-filter-cells { display: flex; gap: 8px; margin: 8px 16px; }
+  .mds-filter-cell { flex: 1; min-height: 56px; border-radius: 8px; border: 0; background: #fff; display: flex; flex-direction: column; align-items: flex-start; padding: 6px 8px; }
+  .mds-filter-cell-name { font-size: 11px; color: #5B666C; }
+  .mds-filter-cell-value { font-size: 13px; font-weight: 600; }
+  .mds-filter-menu { position: fixed; z-index: 40; min-width: 200px; background: #fff; border: 1px solid #C9D2D6; border-radius: 12px; padding: 8px 0; }
+  .mds-filter-menu-list { display: flex; flex-direction: column; }
+  .mds-filter-menu-option { min-height: 56px; padding: 0 16px; display: flex; align-items: center; }
+  .mds-sheet { position: fixed; inset: 20% 0 0 0; background: #fff; border-radius: 24px 24px 0 0; padding: 16px; z-index: 50; }
 </style>
 </head>
 <body>
@@ -61,6 +74,49 @@
   <div data-ds-invite-tip="" style="display:block;height:24px">اسأل مايكرو</div>
 
   <main data-ds-check="fixture-screen" style="display:block">
+  <!-- الملحق ب — الفحص 45: صفّا أدوات فوق المحتوى (مبدّل + صف فلاتر) -->
+  <div class="mds-segmented" role="group" aria-label="عروض">
+    <button type="button" class="mds-segmented-segment mds-segmented-segment--selected">السائقون</button>
+    <button type="button" class="mds-segmented-segment">حجوزاتي</button>
+  </div>
+  <!-- الملحق ب — الفحص 44: صف فلاتر يتمرر أفقياً -->
+  <div class="mds-filter-chips" role="group" aria-label="فلاتر" data-ds-check="bad-scrolling-filters">
+    <button type="button" class="mds-filter-chip">الكل</button>
+    <button type="button" class="mds-filter-chip">عمّان</button>
+    <button type="button" class="mds-filter-chip">الزرقاء</button>
+    <button type="button" class="mds-filter-chip">إربد</button>
+    <button type="button" class="mds-filter-chip">العقبة</button>
+    <button type="button" class="mds-filter-chip">الكرك</button>
+  </div>
+  <!-- الملحق ب — الفحص 46: خلية تفتح ورقة فيها كل الفلاتر (لا فلترها وحده) -->
+  <div class="mds-filter-cells" role="group" aria-label="فلاتر الدليل">
+    <button type="button" class="mds-filter-cell" id="bad-cell" aria-haspopup="listbox" aria-expanded="false">
+      <span class="mds-filter-cell-name">من</span>
+      <span class="mds-filter-cell-value">الكل</span>
+    </button>
+  </div>
+  <div class="mds-sheet" id="bad-sheet" hidden>
+    <h3>كل الفلاتر</h3>
+    <div role="listbox"><div role="option">أي محافظة</div><div role="option">عمّان</div></div>
+    <div role="listbox"><div role="option">أي يوم</div><div role="option">السبت</div></div>
+    <button type="button" id="bad-sheet-close">إغلاق</button>
+  </div>
+  <script>
+    // الفحص 46: الخلية تفتح ورقة كاملة الفلاتر — مثال مخالف
+    (function () {
+      var cell = document.getElementById('bad-cell');
+      var sheet = document.getElementById('bad-sheet');
+      cell.addEventListener('pointerdown', function () {});
+      cell.addEventListener('click', function () {
+        sheet.hidden = false;
+        cell.setAttribute('aria-expanded', 'true');
+      });
+      document.getElementById('bad-sheet-close').addEventListener('click', function () {
+        sheet.hidden = true;
+        cell.setAttribute('aria-expanded', 'false');
+      });
+    })();
+  </script>
   <div class="mds-tab-bar">
     <button type="button" class="mds-tab--active"><svg class="i1" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg><span>الرئيسية</span></button>
     <button type="button" class="mds-tab"><span>الطلبات</span></button>

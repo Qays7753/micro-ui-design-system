@@ -36,6 +36,15 @@
   .screen-pad { margin: 0 16px; }
   .gap12 { margin-block: 12px; }
   .gap32 { margin-block: 32px; }
+  /* الملحق ب — النمط الصحيح (P4/P4.1): خلايا ثابتة وقائمة صادقة */
+  .mds-filter-cells { display: flex; gap: 8px; margin: 8px 16px; }
+  .mds-filter-cell { flex: 1 1 0; min-width: 0; min-height: 56px; border-radius: 8px; border: 0; background: #fff; display: flex; flex-direction: column; align-items: flex-start; padding: 6px 8px; }
+  .mds-filter-cell-name { font-size: 11px; color: #5B666C; }
+  .mds-filter-cell-value { font-size: 13px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mds-filter-menu { position: fixed; z-index: 40; min-width: 200px; background: #fff; border: 1px solid #C9D2D6; border-radius: 12px; padding: 8px 0; }
+  .mds-filter-menu-list { display: flex; flex-direction: column; }
+  .mds-filter-menu-option { min-height: 56px; padding: 0 16px; display: flex; align-items: center; cursor: pointer; }
+  .menu-underlay { position: fixed; inset: 0; z-index: 39; background: transparent; }
 </style>
 </head>
 <body>
@@ -57,6 +66,74 @@
     </div>
 
     <div class="sticky-head">رأس ملتصق بخلفية معتمة</div>
+
+    <!-- الملحق ب (P4.1): صف أدوات واحد فوق المحتوى — أربع خلايا بلا تمرير
+         (44 و45)، وقائمة الخلية تفتح فلترها وحده وتغلق صادقة (46) -->
+    <div class="mds-filter-cells" role="group" aria-label="فلاتر الدليل" data-ds-check="clean-filter-cells">
+      <button type="button" class="mds-filter-cell" aria-haspopup="listbox" aria-expanded="false">
+        <span class="mds-filter-cell-name">من</span><span class="mds-filter-cell-value">الكل</span>
+      </button>
+      <button type="button" class="mds-filter-cell" aria-haspopup="listbox" aria-expanded="false">
+        <span class="mds-filter-cell-name">إلى</span><span class="mds-filter-cell-value">الكل</span>
+      </button>
+      <button type="button" class="mds-filter-cell" aria-haspopup="listbox" aria-expanded="false">
+        <span class="mds-filter-cell-name">اليوم</span><span class="mds-filter-cell-value">السبت</span>
+      </button>
+      <button type="button" class="mds-filter-cell" aria-haspopup="listbox" aria-expanded="false">
+        <span class="mds-filter-cell-name">السيارة</span><span class="mds-filter-cell-value">الكل</span>
+      </button>
+    </div>
+    <div class="mds-filter-menu" id="clean-menu" hidden>
+      <div class="mds-filter-menu-list" role="listbox">
+        <div role="option" aria-selected="true" class="mds-filter-menu-option">أي محافظة</div>
+        <div role="option" class="mds-filter-menu-option">عمّان</div>
+        <div role="option" class="mds-filter-menu-option">محافظة مشروعك</div>
+        <div role="option" class="mds-filter-menu-option">الزرقاء</div>
+        <div role="option" class="mds-filter-menu-option">إربد</div>
+      </div>
+    </div>
+    <div class="menu-underlay" id="clean-underlay" hidden></div>
+    <script>
+      // القائمة الصادقة (1ج): تفتح تحت خليتها، والاختيار يغلق ويعيد
+      // التركيز إلى الخلية، والخارج يغلق فقط ولا يضغط ما تحته (الطبقة
+      // تبلع pointerdown قبل أن يراه ما تحتها).
+      (function () {
+        var menu = document.getElementById('clean-menu');
+        var underlay = document.getElementById('clean-underlay');
+        var openCell = null;
+        function open(cell) {
+          var r = cell.getBoundingClientRect();
+          menu.hidden = false;
+          underlay.hidden = false;
+          menu.style.left = Math.max(16, r.left) + 'px';
+          menu.style.top = (r.bottom + 8) + 'px';
+          cell.setAttribute('aria-expanded', 'true');
+          openCell = cell;
+        }
+        function close(focusCell) {
+          menu.hidden = true;
+          underlay.hidden = true;
+          if (openCell) openCell.setAttribute('aria-expanded', 'false');
+          if (focusCell && openCell) openCell.focus();
+          openCell = null;
+        }
+        document.querySelectorAll('.mds-filter-cell').forEach(function (cell) {
+          cell.addEventListener('click', function () {
+            if (menu.hidden || openCell !== cell) open(cell); else close(false);
+          });
+        });
+        underlay.addEventListener('pointerdown', function (e) {
+          e.stopImmediatePropagation(); close(false);
+        });
+        menu.addEventListener('click', function (e) {
+          var opt = e.target.closest('[role="option"]');
+          if (!opt || !openCell) return;
+          var value = openCell.querySelector('.mds-filter-cell-value');
+          if (value) value.textContent = opt.textContent;
+          close(true);
+        });
+      })();
+    </script>
 
     <div class="screen-pad" style="display:flex; flex-direction:column; gap:12px">
       <div class="mds-section">

@@ -330,6 +330,9 @@ PART13_COVERAGE = [
     (41, "كل مكوّن له حالة يُرسم بحالتين بتباين 3:1", "here", "Y7، والقرار 49"),
     (42, "هامش الأمان لا يدخل ارتفاع الشريط", "here", "L11، والقرار 49"),
     (43, "كل تبويب فيه أيقونة والنشط Fill", "here", "K7، والقرار 49"),
+    (44, "صفوف الفلاتر لا تتمرر أفقياً وكل خلية ظاهرة كاملة", "here", "P4.1 (الملحق ب)"),
+    (45, "صف أدوات واحد فوق المحتوى، والمبدّل للعروض وحدها، والزائر في GuestShell استثناء بالاسم (ب4)", "here", "P4، وب4 (الملحق ب)"),
+    (46, "كل خلية قائمة: haspopup، وفتح فلترها وحده، وإغلاق صادق، وخياراتها ≤ 15", "here", "P4.1 (الملحق ب)"),
 ]
 
 
@@ -1062,10 +1065,235 @@ PROBE_JS = r"""
     };
   }
 
+  // ── الفحص 44 (الملحق ب، P4/P4.1): صفوف الفلاتر لا تتمرر أفقياً،
+  // وكل خلية ظاهرة كاملة على 360 و320.
+  out.filterRowProblems = [];
+  for (const row of scope.querySelectorAll('.mds-filter-chips, .mds-filter-cells')) {
+    if (!vis(row)) continue;
+    const over = row.scrollWidth - row.clientWidth;
+    if (over > 1) {
+      out.filterRowProblems.push(desc(row) + ' يتمرر أفقياً (' + over + 'px) — لا صف فلاتر يتمرر (P4)');
+      continue;
+    }
+    for (const c of row.querySelectorAll('.mds-filter-cell, .mds-filter-chip')) {
+      if (!vis(c)) continue;
+      const r = c.getBoundingClientRect();
+      if (r.left < -1 || r.right > vw + 1) {
+        out.filterRowProblems.push(desc(row) + ' خلية غير ظاهرة كاملة: ' + desc(c));
+        break;
+      }
+    }
+  }
+
+  // ── الفحص 45 الجزء الثابت (الملحق ب، P4): صف أدوات واحد فوق المحتوى،
+  // وعدد أجزاء المبدّل من 2 إلى quality.max-segments. مبدّل الزائر في
+  // GuestShell استثناء مكتوب بالاسم (ب4) فلا يُحسب هنا.
+  if (args.sim || args.scopeSelector) {
+    out.toolsRowProblems = [];
+    const TOOLS = '.mds-segmented, .mds-movement-type, .mds-filter-chips, .mds-filter-cells, .mds-period-switcher';
+    const CONTENT = '.mds-hero-surface, .mds-surface, .mds-object-row, .mds-object-card, .mds-order-row,'
+      + ' .mds-order-card, .mds-listing-card, .mds-driver-card, .mds-empty-state, .mds-data-table,'
+      + ' .mds-chart-line, .mds-chart-bars, .mds-chart-compare, .mds-chart-stacked, .mds-chart-ranked';
+    const tools = [...scope.querySelectorAll(TOOLS)].filter(vis)
+      .filter((el) => !el.closest('.mds-guest-shell'));
+    const contentEl = [...scope.querySelectorAll(CONTENT)].find(vis);
+    const above = contentEl
+      ? tools.filter((el) => el.compareDocumentPosition(contentEl) & Node.DOCUMENT_POSITION_FOLLOWING)
+      : tools;
+    if (above.length > 1) {
+      out.toolsRowProblems.push('صفّا أدوات فوق المحتوى (' + above.length + '): '
+        + above.slice(0, 4).map(desc).join('، '));
+    }
+    const maxSeg = args.maxSegments || 4;
+    for (const sc of scope.querySelectorAll('.mds-segmented, .mds-movement-type')) {
+      if (!vis(sc) || sc.closest('.mds-guest-shell')) continue;
+      const segs = [...sc.querySelectorAll('.mds-segmented-segment')].filter(vis);
+      if (segs.length && (segs.length < 2 || segs.length > maxSeg)) {
+        out.toolsRowProblems.push(desc(sc) + ' أجزاؤه ' + segs.length + ' (الحد 2 إلى ' + maxSeg + ')');
+      }
+    }
+  }
+
   return out;
 }
 """
 
+# المسبار التفاعلي للملحق ب: سلوك التبديل (45) وسلوك قوائم الخلايا (46).
+# يعمل على نفس نطاق المسبار الثابت بعد جولته — يفتح القوائم ويبدّل
+# الأجزاء ويقيس النتيجة، ثم يترك الصفحة كما وجدها حيثما أمكن.
+PROBE_INTERACTIVE_JS = r"""
+async (args) => {
+  const scope = args.scopeSelector ? document.querySelector(args.scopeSelector) : document.body;
+  if (!scope) return { missing: true, scopeSelector: args.scopeSelector };
+  const vw = document.documentElement.clientWidth;
+  const desc = (el) => {
+    const cls = (typeof el.className === 'string' && el.className) || '';
+    return el.tagName.toLowerCase() + (cls ? '.' + cls.split(/\s+/).slice(0, 2).join('.') : '');
+  };
+  const vis = (el) => {
+    if (!el || !el.getBoundingClientRect) return false;
+    const r = el.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) return false;
+    const cs = getComputedStyle(el);
+    return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.opacity !== '0';
+  };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  // ضغطة صادقة: pointerdown ثم مهلة تسمح لـReact بارتكاب حالة الضغط قبل
+  // الإفلات (بدونها يعود pointerup قبل isPressed فلا يُطلق onPress)،
+  // ثم pointerup وclick — ومستمعو click العاديون (الشواهد) يعملون كذلك.
+  const press = async (el) => {
+    const r = el.getBoundingClientRect();
+    const o = { bubbles: true, cancelable: true, composed: true,
+                clientX: r.left + r.width / 2, clientY: r.top + r.height / 2,
+                pointerId: 1, pointerType: 'touch', isPrimary: true, button: 0, buttons: 1 };
+    el.dispatchEvent(new PointerEvent('pointerdown', o));
+    await sleep(70);
+    const u = { ...o, buttons: 0 };
+    el.dispatchEvent(new PointerEvent('pointerup', u));
+    el.dispatchEvent(new MouseEvent('mousedown', o));
+    el.dispatchEvent(new MouseEvent('mouseup', u));
+    el.dispatchEvent(new MouseEvent('click', o));
+  };
+  const openMenu = () => [...document.querySelectorAll('.mds-filter-menu')].filter(vis)[0] || null;
+  // ورقة مفتوحة فعلاً: fixed تُغطي المنفذ كله — أوراق الحدائق
+  // (lab-sheet-stage) عيّنات داخلية صغيرة لا تُحسب.
+  const openSheet = () => [...document.querySelectorAll('.mds-sheet')].filter((el) => {
+    if (!vis(el)) return false;
+    const r = el.getBoundingClientRect();
+    return r.width >= vw * 0.95 && r.height >= window.innerHeight * 0.9 && Math.abs(r.top) < 2;
+  })[0] || null;
+  const problems = { segmentProblems: args.withSegments ? [] : null,
+                     menuProblems: args.withMenus ? [] : null };
+
+  // ── الفحص 45: التبديل بين أجزاء المبدّل لا يغيّر شيئاً خارج المحتوى.
+  // ب4: مبدّل الزائر في GuestShell استثناء مكتوب بالاسم فلا يُختبر.
+  if (args.withSegments) {
+    // خارج المحتوى = العنوان والشريط والبطل والأفعال وصف الأدوات فوق
+    // المحتوى (أدوات داخل المحتوى — كمبدّل شهور التقويم — جزء من
+    // المحتوى لا تُحسب عليه، كحرف الفحص 45).
+    const TOOLS_SEL = '.mds-segmented, .mds-movement-type, .mds-filter-chips, .mds-filter-cells, .mds-period-switcher';
+    const CONTENT_SEL = '.mds-hero-surface, .mds-surface, .mds-object-row, .mds-object-card, .mds-order-row,'
+      + ' .mds-order-card, .mds-listing-card, .mds-driver-card, .mds-empty-state, .mds-data-table,'
+      + ' .mds-chart-line, .mds-chart-bars, .mds-chart-compare, .mds-chart-stacked, .mds-chart-ranked';
+    const digest = () => {
+      const contentEl = [...scope.querySelectorAll(CONTENT_SEL)].find(vis);
+      const toolsAbove = [...scope.querySelectorAll(TOOLS_SEL)].filter(vis)
+        .filter((el) => !contentEl || (el.compareDocumentPosition(contentEl) & Node.DOCUMENT_POSITION_FOLLOWING));
+      return [
+        'h1=' + ((scope.querySelector('h1') || {}).textContent || '').trim(),
+        'bar=' + ((scope.querySelector('.mds-context-bar') || {}).textContent || '').trim().slice(0, 80),
+        'hero=' + scope.querySelectorAll('.mds-hero-surface').length,
+        'actions=' + scope.querySelectorAll('.mds-quick-actions').length,
+        'toolsAbove=' + toolsAbove.length,
+        'sheets=' + scope.querySelectorAll('.mds-sheet').length,
+      ].join('|');
+    };
+    const controls = [...scope.querySelectorAll('.mds-segmented, .mds-movement-type')]
+      .filter(vis).filter((el) => !el.closest('.mds-guest-shell')).slice(0, 4);
+    for (const sc of controls) {
+      const segs = [...sc.querySelectorAll('.mds-segmented-segment')].filter(vis);
+      if (segs.length < 2) continue;
+      const before = digest();
+      const other = segs.find((s) => !s.classList.contains('mds-segmented-segment--selected')) || segs[1];
+      await press(other);
+      await sleep(450);
+      const after = digest();
+      if (before !== after) {
+        problems.segmentProblems.push(desc(sc) + ' التبديل غيّر خارج المحتوى (قبل/بعد مختلفان)');
+      }
+    }
+  }
+
+  // ── الفحص 46: لكل خلية قائمة — haspopup، وفتح قائمتها وحدها،
+  // والاختيار يغلق ويعيد التركيز، والخارج يغلق فقط ولا يضغط ما تحته،
+  // وخياراتها لا تزيد على 15. خلية «كل الفلاتر» وحدها تفتح الشاشة الكاملة.
+  if (args.withMenus) {
+    const cells = [...scope.querySelectorAll('.mds-filter-cell')].filter(vis).slice(0, 8);
+    for (const cell of cells) {
+      const isAll = cell.classList.contains('mds-filter-cell--all');
+      if (isAll) continue; // «كل الفلاتر» تفتح شاشة الفلاتر وحدها (1ب)
+      if (cell.getAttribute('aria-haspopup') !== 'listbox') {
+        problems.menuProblems.push(desc(cell) + ' بلا aria-haspopup="listbox"');
+        continue;
+      }
+      // افتح القائمة
+      await press(cell);
+      await sleep(400);
+      const sheet = openSheet();
+      if (sheet) {
+        problems.menuProblems.push(desc(cell) + ' فتح ورقة التطبيق — لا خلية تفتح فلاتر غير فلترها');
+        const btn = sheet.querySelector('button');
+        if (btn) { await press(btn); await sleep(400); }
+        continue;
+      }
+      let menu = openMenu();
+      if (!menu) {
+        problems.menuProblems.push(desc(cell) + ' لا يفتح قائمته');
+        continue;
+      }
+      // قائمة واحدة لفلتر واحد، وخياراتها ≤ 15 (عدا «أي…» المسح أولاً)
+      const listboxes = menu.querySelectorAll('[role="listbox"]').length;
+      if (listboxes > 1) {
+        problems.menuProblems.push(desc(cell) + ' يفتح ' + listboxes + ' قوائم — فلاتر غير فلترها');
+      }
+      const options = [...menu.querySelectorAll('[role="option"]')];
+      if (options.length - 1 > 15) {
+        problems.menuProblems.push(desc(cell) + ' ' + (options.length - 1) + ' خياراً (الحد 15، وما زاد فالورقة)');
+      }
+      // اختيار خيار: يغلق فوراً والتركيز يعود إلى الخلية
+      if (options.length > 1) {
+        await press(options[1]);
+        await sleep(400);
+      }
+      const stillOpen = openMenu();
+      if (stillOpen) {
+        problems.menuProblems.push(desc(cell) + ' القائمة لا تُغلق بعد الاختيار');
+        const esc = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true });
+        window.dispatchEvent(esc);
+        await sleep(300);
+      }
+      if (document.activeElement !== cell) {
+        problems.menuProblems.push(desc(cell) + ' التركيز لا يعود إلى الخلية بعد الاختيار');
+      }
+      // الخارج يغلق فقط ولا يضغط ما تحته: أعد الفتح ثم اضغط خارج القائمة
+      // على حاوية صف الخلايا (غير تفاعلية) وراقب ما ينفذ فعلاً
+      await press(cell);
+      await sleep(400);
+      menu = openMenu();
+      if (menu) {
+        const row = cell.closest('.mds-filter-cells') || document.body;
+        const rr = row.getBoundingClientRect();
+        const target = document.elementFromPoint(
+          Math.min(vw - 2, rr.left + 4), Math.max(2, rr.top - 2)) || document.body;
+        const leaked = [];
+        const capture = (e) => { if (!menu.contains(e.target)) leaked.push(e.target); };
+        document.addEventListener('pointerdown', capture, true);
+        document.addEventListener('click', capture, true);
+        await press(target);
+        await sleep(400);
+        document.removeEventListener('pointerdown', capture, true);
+        document.removeEventListener('click', capture, true);
+        const closedAfterOutside = !openMenu();
+        if (!closedAfterOutside) {
+          problems.menuProblems.push(desc(cell) + ' الضغط خارج القائمة لا يغلقها');
+          const esc2 = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true });
+          window.dispatchEvent(esc2);
+          await sleep(300);
+        }
+        for (const t of leaked) {
+          const interactive = t.closest && t.closest('button, [role="button"], a[href]');
+          if (interactive && !interactive.contains(cell)) {
+            problems.menuProblems.push(desc(cell) + ' الضغط الخارج نفّذ ما تحته: ' + desc(interactive));
+            break;
+          }
+        }
+      }
+      await sleep(100);
+    }
+  }
+  return problems;
+}
+"""
 
 def probe_args(tokens, classes, sim=False, guest=False, no_invite=False, expected_tabs=None,
                sub_screen=False, tablet=False, scope_selector=None):
@@ -1095,6 +1323,7 @@ def probe_args(tokens, classes, sim=False, guest=False, no_invite=False, expecte
         "expectedTabs": expected_tabs,
         "subScreen": sub_screen,
         "tablet": tablet,
+        "maxSegments": tokens["quality"].get("max-segments", 4),
     }
 
 
@@ -1121,8 +1350,8 @@ def record(gate, cid, engine, scope, problems, ok_detail=""):
 
 def record_page_findings(gate, data, engine, scope, tokens):
     """فحوص مستوى الصفحة فقط (تعمل في الكتالوج أيضاً): الشارة (11) والعزل
-    (21) والقوائم الأفقية (38) وفراغ K6 (39). فحوص «الشاشة» نطاقها
-    الشاشات المركّبة — لا الصفحة كلها."""
+    (21) والقوائم الأفقية (38) وفراغ K6 (39) وصفوف الفلاتر (44). فحوص
+    «الشاشة» نطاقها الشاشات المركّبة — لا الصفحة كلها."""
     if not data or data.get("missing"):
         gate.fail(f"13.probe/{engine}", f"الصفحة غير موجودة: {scope}")
         return
@@ -1131,9 +1360,12 @@ def record_page_findings(gate, data, engine, scope, tokens):
     record(gate, 38, engine, scope, data.get("horizLists", []))
     if data.get("emptyStates"):
         record(gate, 39, engine, scope, data["emptyStates"])
+    # الملحق ب: صفوف الفلاتر بلا تمرير — في الحدائق أيضاً
+    record(gate, 44, engine, scope, data.get("filterRowProblems", []),
+           "صفوف الفلاتر كلها ظاهرة بلا تمرير")
 
 
-def record_findings(gate, data, engine, scope, tokens, screen_keys=None, sim_role=None):
+def record_findings(gate, data, engine, scope, tokens, screen_keys=None, sim_role=None, idata=None):
     """يحوّل مخرجات المسبار إلى صفوف الفحوص (بيانات ناقصة = الشاشة غير موجودة)."""
     if not data or data.get("missing"):
         gate.fail(f"13.probe/{engine}", f"نطاق الشاشة غير موجود: {scope}")
@@ -1272,6 +1504,20 @@ def record_findings(gate, data, engine, scope, tokens, screen_keys=None, sim_rol
     elif "tabBarInSubScreen" in data:
         record(gate, 40, engine, scope, [], "بلا TabBar")
 
+    # ── الملحق ب (الفحوص 44 و45 و46) ────────────────────────────
+    # 44 — صفوف الفلاتر لا تتمرر (ثابت)
+    record(gate, 44, engine, scope, data.get("filterRowProblems", []),
+           "صفوف الفلاتر كلها ظاهرة بلا تمرير")
+    # 45 — صف أدوات واحد، وعدد الأجزاء، وسلوك التبديل (ثابت + تفاعلي)
+    if "toolsRowProblems" in data or (idata and "segmentProblems" in idata):
+        p45 = (data.get("toolsRowProblems") or []) + ((idata or {}).get("segmentProblems") or [])
+        record(gate, 45, engine, scope, p45,
+               "صف أدوات واحد والمبدّل للعروض وحدها (والزائر استثناء بب4)")
+    # 46 — قوائم الخلايا: تفتح فلترها وحدها وتغلق صادقة (تفاعلي)
+    if idata and "menuProblems" in idata:
+        record(gate, 46, engine, scope, idata["menuProblems"],
+               "كل خلية تفتح فلترها وحده بقائمة صادقة")
+
 
 # ---------------------------------------------------------------------------
 # وضع المختبر
@@ -1311,6 +1557,16 @@ def run_lab(gate, page, url_fn, tokens, classes, args, engine, fixture=False):
             pargs = probe_args(tokens, classes, tablet=tablet)
             data = page.evaluate(PROBE_JS, pargs)
             record_page_findings(gate, data, engine, scope_name, tokens)
+            # الملحق ب (فحص 46): خلايا القوائم في حديقة الكتالوج أيضاً —
+            # جولتها التفاعلية على الصفحة كلها مرة لكل تركيبة
+            idata = page.evaluate(PROBE_INTERACTIVE_JS, {
+                "scopeSelector": None,
+                "withSegments": False,
+                "withMenus": True,
+            })
+            if idata and not idata.get("missing"):
+                record(gate, 46, engine, scope_name, idata.get("menuProblems", []),
+                       "كل خلية تفتح فلترها وحده بقائمة صادقة")
             if view == "catalog":
                 # صفحات التركيب في الكتالوج شاشات كاملة تُفحص شاشةً شاشة
                 screens = page.evaluate(
@@ -1319,12 +1575,20 @@ def run_lab(gate, page, url_fn, tokens, classes, args, engine, fixture=False):
                 for scr in (screens or []):
                     pargs = probe_args(tokens, classes, tablet=tablet, scope_selector=f'[data-ds-check="{scr}"]')
                     sdata = page.evaluate(PROBE_JS, pargs)
-                    record_findings(gate, sdata, engine, f"{scr}@{width}-f{font}", tokens)
+                    # الملحق ب (45): سلوك التبديل داخل الشاشة
+                    idata = page.evaluate(PROBE_INTERACTIVE_JS, {
+                        "scopeSelector": f'[data-ds-check="{scr}"]',
+                        "withSegments": True, "withMenus": False})
+                    record_findings(gate, sdata, engine, f"{scr}@{width}-f{font}", tokens, idata=idata)
             else:
-                # العرض المركَّب: شاشة العرض نفسها
+                # العرض المركَّب: شاشة العرض نفسها — والجولة التفاعلية معها:
+                # التبديل (45) والقوائم (46) داخل نطاقها وحده
                 pargs = probe_args(tokens, classes, tablet=tablet, scope_selector='[data-ds-check="compose"]')
                 sdata = page.evaluate(PROBE_JS, pargs)
-                record_findings(gate, sdata, engine, f"compose@{width}-f{font}", tokens)
+                idata = page.evaluate(PROBE_INTERACTIVE_JS, {
+                    "scopeSelector": '[data-ds-check="compose"]',
+                    "withSegments": True, "withMenus": True})
+                record_findings(gate, sdata, engine, f"compose@{width}-f{font}", tokens, idata=idata)
 
 
 def _run_fixture_pass(gate, page, tokens, classes, engine, scope_name, tablet):
@@ -1347,7 +1611,12 @@ def _run_fixture_pass(gate, page, tokens, classes, engine, scope_name, tablet):
         sub_screen=ctx["subScreen"], tablet=tablet,
         scope_selector='[data-ds-check="fixture-screen"]')
     data = page.evaluate(PROBE_JS, pargs)
-    record_findings(gate, data, engine, f"fixture@{scope_name}", tokens)
+    # الملحق ب: الجولة التفاعلية للشاهد — التبديل (45) والقوائم (46)
+    idata = page.evaluate(PROBE_INTERACTIVE_JS, {
+        "scopeSelector": '[data-ds-check="fixture-screen"]',
+        "withSegments": True, "withMenus": True,
+    })
+    record_findings(gate, data, engine, f"fixture@{scope_name}", tokens, idata=idata)
 
 
 # ---------------------------------------------------------------------------
@@ -1506,7 +1775,17 @@ def run_sim(gate, page, tokens, classes, args, engine):
                             scope_selector=".sim-screen-layer:not(.sim-screen-layer--leaving) main, [data-sim-screen]",
                         )
                         data = page.evaluate(PROBE_JS, pargs)
-                        record_findings(gate, data, engine, f"sim:{role}:{screen}:f{font}", tokens)
+                        # الملحق ب: الجولة التفاعلية على الشاشة نفسها —
+                        # التبديل (45) والقوائم (46). فشلها هنا بند للوكيل
+                        # الثالث (المحاكاة ملكه) لا إخفاء ولا إضعاف.
+                        try:
+                            idata = page.evaluate(PROBE_INTERACTIVE_JS, {
+                                "scopeSelector": pargs["scopeSelector"],
+                                "withSegments": True, "withMenus": True,
+                            })
+                        except Exception:
+                            idata = None
+                        record_findings(gate, data, engine, f"sim:{role}:{screen}:f{font}", tokens, idata=idata)
                     if unreached:
                         gate.fail(f"13.walk/{engine}@{role}", "شاشات لم تصلها الجولة: " + ", ".join(unreached))
                     else:
