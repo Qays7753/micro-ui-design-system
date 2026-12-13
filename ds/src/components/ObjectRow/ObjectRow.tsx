@@ -30,9 +30,14 @@
  *   (23.22). Non-financial numbers stay plain text. A raw «45 د» text
  *   value FAILS the ds-money gate (rule 1: every amount through Money).
  */
-import type { ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
+import {
+  rowMotionAnimationEnd,
+  rowMotionAttrs,
+  useRowLandedEnd,
+} from '../../motion/row-motion';
 import { EntityMark } from '../EntityMark/index';
 
 /** A ReactNode leading is the icon-row pattern (ت4); a string is the mark's
@@ -54,6 +59,9 @@ export function ObjectRow({
   selected = false,
   onPress,
   landed = false,
+  onLandedEnd,
+  presence,
+  onPresenceEnd,
   disabled = false,
   className,
   id,
@@ -63,6 +71,11 @@ export function ObjectRow({
 }: ObjectRowProps) {
   const { isPressed, pressProps } = usePress({ onPress: () => onPress?.(), disabled });
   const interactive = onPress !== undefined;
+  // ح26 (A10): the ladder's landing light — the timer IS the onLandedEnd
+  // channel (ت11): landedTotalMs = hold + fade exactly (ق1: 800/1200 ±32),
+  // it fires ONCE per landing round on every engine and needs no CSS
+  // event, so the animation never races the callback.
+  useRowLandedEnd(landed, onLandedEnd);
   const classes = [
     'mds-object-row',
     isIconLead(leading) ? 'mds-object-row--icon' : '',
@@ -89,6 +102,8 @@ export function ObjectRow({
       {...(interactive ? pressProps : {})}
       aria-current={selected ? 'true' : undefined}
       data-ds-check="object-row"
+      {...rowMotionAttrs({ id, landed, presence })}
+      onAnimationEnd={rowMotionAnimationEnd(onPresenceEnd)}
       {...rest}
     >
       {leading === false ? null : isIconLead(leading) ? (

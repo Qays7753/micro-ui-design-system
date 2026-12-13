@@ -17,8 +17,9 @@
  * FAILS the ds-money gate (rule 1: every amount through Money).
  */
 import type { ReactNode, Ref } from 'react';
+import type { RowMotionProps } from '../../motion/row-motion';
 
-export interface ObjectRowProps {
+export interface ObjectRowProps extends RowMotionProps {
   /** The EntityMark content: pass a fund icon, or a name for the letter
    *  mark — rendered at 44 (23.4 item 1). `false` renders NO mark at all
    *  (A7/C5: the operational rows' mark-free form — the text starts the
@@ -63,12 +64,11 @@ export interface ObjectRowProps {
   onPress?: () => void;
   /** Disables the row (23.24(15)). */
   disabled?: boolean;
-  /** ت12 (addendum 1.7): the row JUST LANDED — a save closed its sheet and
-   *  the affected row plays motion.landed ONCE (brand-selected-bg fading to
-   *  transparent over 1200ms ease-out; reduced motion: no fade, the Toast
-   *  alone signals). Toggle it false after the landing so a re-land
-   *  replays. */
-  landed?: boolean;
+  /* ح26 and ح14/ح15 (A10, the addendum §2.2) ride the shared RowMotionProps:
+   * `landed` (frequent/rare — the ladder light in motion.landed.color with
+   * `onLandedEnd` at hold+fade) and `presence` (entering/leaving with
+   * `onPresenceEnd` on the root's own animation). Documented in
+   * motion/row-motion.ts. */
   /** React 19 ref-as-prop on the root element. */
   ref?: Ref<HTMLElement>;
   /** Standard pass-throughs. */

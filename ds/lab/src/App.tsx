@@ -20,7 +20,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -322,13 +322,12 @@ export function App() {
   // ت11 + ت12 demo (compose): the movement sheet's save runs a REAL pending
   // phase — the button's spinner and «يُرسل…» wait out motion.pending-delay
   // (nothing flashes for the first 300ms), the response lands at 600ms, the
-  // sheet closes, the AFFECTED row takes motion.landed and its number
-  // counts to the new value with motion.count, and the Toast says it.
+  // sheet closes, the AFFECTED row takes motion.landed (ح26) and its
+  // number swaps to the new value (ح17 — the count-up transitional left
+  // with A10), and the Toast says it.
   const [saving, setSaving] = useState(false);
   const [rowValue, setRowValue] = useState(1245.75);
-  const [rowFrom, setRowFrom] = useState(1245.75);
   const [composeLanded, setComposeLanded] = useState(false);
-  const composeRowValue = useCountUp(rowFrom, rowValue, composeLanded);
   const saveMovement = () => {
     // 4.8 (§1.5-4): a movement with no type chosen is NOT saved — the line
     // appears under the control and the sheet stays open.
@@ -343,7 +342,6 @@ export function App() {
       // a save from the EMPTY state records the first item — the content
       // returns with the landed row.
       setPageState('normal');
-      setRowFrom(rowValue);
       setRowValue((v) => v + 45);
       setComposeLanded(true);
       setToastText(t('toast.movementSaved'));
@@ -1492,15 +1490,15 @@ export function App() {
               {/* خ2: THREE rows with the count as a waiting number badge. */}
               <Section label={t('title.needsYou')} caption={3} onPress={() => setAllOpen(true)}>
                 <Surface>
-                  {/* ت12 (1.7): the row the movement sheet's save lands on —
-                      motion.landed once + motion.count on the affected
-                      number. */}
+                  {/* ح26/ح17 (A10): the row the movement sheet's save lands
+                      on — the ladder's landing light once, and the affected
+                      number swaps (the count-up transitional left with A10). */}
                   <ObjectRow
                     label={parties[0]}
                     caption={t('row.sampleCaption')}
-                    value={<Money value={composeRowValue} />}
+                    value={<Money value={rowValue} />}
                     trailing={t('row.sampleTime')}
-                    landed={composeLanded}
+                    landed={composeLanded ? 'frequent' : false}
                     onPress={() => setObjectOpen(true)}
                   />
                   <ObjectRow
@@ -4859,7 +4857,7 @@ export function App() {
                 label={t('row.sampleTitle')}
                 caption={t('row.sampleCaption')}
                 value={<Money value="1,290.750" />}
-                landed={rowLanded}
+                landed={rowLanded ? 'rare' : false}
                 onPress={() => {
                   setRowLanded(false);
                   window.setTimeout(() => setRowLanded(true), 60);
@@ -5044,7 +5042,7 @@ export function App() {
               <ObjectRow
                 label={t('op.expense')}
                 caption={mangFormLanded ? `${t('saveState.saved')} · ${t('row.sampleTime')}` : t('row.sampleCaption')}
-                landed={mangFormLanded}
+                landed={mangFormLanded ? 'frequent' : false}
                 onPress={openMangForm}
               />
             </Surface>

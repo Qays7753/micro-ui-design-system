@@ -17,8 +17,9 @@
  * (23.22); a plain string stays text (non-financial numbers).
  */
 import type { ReactNode, Ref } from 'react';
+import type { RowMotionProps } from '../../motion/row-motion';
 
-export interface ObjectCardProps {
+export interface ObjectCardProps extends RowMotionProps {
   /** The EntityMark content at 64: a name (letter mark) or a type icon. */
   leading?: ReactNode;
   /** The mark's verification tone when it carries one (23.24(4)). */
