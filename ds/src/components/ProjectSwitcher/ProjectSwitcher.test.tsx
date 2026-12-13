@@ -215,3 +215,39 @@ describe('ProjectSwitcher appearance="bar" (MAIN-SCREENS-1.1 §1.2/§1.5, unit �
     expect(tileRule).toContain('pointer-events: none');
   });
 });
+
+
+describe('ProjectSwitcher K4 — the panel header form (DESIGN-STANDARD-4.0 K4, A4)', () => {
+  const css = () => readFileSync(join(__dirname, 'ProjectSwitcher.css'), 'utf8');
+
+  it('the panel form: title-card name, the caret ALWAYS, and the panel-entry aria contract', () => {
+    const { container } = render(
+      <ProjectSwitcher label="ورشة الياسمين للخياطة" caption="مالك" appearance="panel" target="panel" onPress={() => {}} />,
+    );
+    const btn = container.querySelector('[data-ds-check="project-switcher"]') as HTMLElement;
+    expect(btn.className).toContain('mds-project-switcher--panel');
+    const name = btn.querySelector('.mds-project-switcher-name') as HTMLElement;
+    expect(name.className).toContain('mds-type-title-card');
+    const caret = btn.querySelector('.mds-project-switcher-caret');
+    expect(caret).not.toBeNull();
+    expect(btn.getAttribute('aria-haspopup')).toBe('dialog');
+  });
+
+  it('the caret rotates 180° while the list under the header is open — the xs step', () => {
+    const { container, rerender } = render(
+      <ProjectSwitcher label="ورشة الياسمين للخياطة" appearance="panel" target="panel" expanded={false} onPress={() => {}} />,
+    );
+    const caret = container.querySelector('.mds-project-switcher-caret') as SVGElement;
+    expect(caret.getAttribute('class')).not.toContain('mds-project-switcher-caret--open');
+    rerender(
+      <ProjectSwitcher label="ورشة الياسمين للخياطة" appearance="panel" target="panel" expanded onPress={() => {}} />,
+    );
+    // re-query: the rerender rebuilt the caret node
+    const caretOpen = container.querySelector('.mds-project-switcher-caret') as SVGElement;
+    expect(caretOpen.getAttribute('class')).toContain('mds-project-switcher-caret--open');
+    const sheet = css();
+    expect(sheet).toMatch(/\.mds-project-switcher-caret \{[^}]*transition: transform var\(--mds-motion-quick-ms\)/s);
+    expect(sheet).toMatch(/\.mds-project-switcher-caret--open \{[^}]*rotate\(180deg\)/s);
+    expect(sheet).toContain('@media (prefers-reduced-motion: reduce)');
+  });
+});

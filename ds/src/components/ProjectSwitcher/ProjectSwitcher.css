@@ -61,6 +61,33 @@
   color: var(--mds-color-text-secondary);
 }
 
+/* ============================================================
+ * K4 (DESIGN-STANDARD-4.0, A4): the PANEL HEADER form — the account
+ * SidePanel's head. The name rides type.title-card, the caret shows
+ * ALWAYS (the list opens under the header in place) and rotates 180°
+ * while open over the xs step (motion.quick today; A8's ladder
+ * renames it motion.duration.xs).
+ * ========================================================== */
+.mds-project-switcher--panel .mds-project-switcher-name {
+  /* title-card's own clamp: one line then «…» (the header never
+     wraps — the panel's width is the column's). */
+  display: block;
+}
+
+.mds-project-switcher-caret {
+  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+}
+
+.mds-project-switcher-caret--open {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-project-switcher-caret {
+    transition: none;
+  }
+}
+
 .mds-project-switcher-caret {
   flex-shrink: 0;
 }

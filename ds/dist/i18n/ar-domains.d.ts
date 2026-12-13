@@ -1104,6 +1104,26 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "شرائح السعر";
     };
+    readonly 'tier.quantity': {
+        readonly kind: "badge";
+        readonly text: "الكمية";
+    };
+    readonly 'tier.unitPrice': {
+        readonly kind: "badge";
+        readonly text: "سعر الوحدة";
+    };
+    readonly 'tier.fromQty': {
+        readonly kind: "badge";
+        readonly text: "من {n} {unit}";
+    };
+    readonly 'tier.yours': {
+        readonly kind: "badge";
+        readonly text: "كميتك";
+    };
+    readonly 'tier.highlightSr': {
+        readonly kind: "screen-reader";
+        readonly text: "الشريحة المطابقة لكميتك";
+    };
     readonly 'supplier.oneOffer': {
         readonly kind: "badge";
         readonly text: "عرض واحد";
@@ -1119,6 +1139,10 @@ export declare const arDomains: {
     readonly 'supplier.offersMany': {
         readonly kind: "badge";
         readonly text: "{n} عرضاً";
+    };
+    readonly 'supplier.verified': {
+        readonly kind: "badge";
+        readonly text: "موثّق";
     };
     readonly 'gallery.imageOf': {
         readonly kind: "screen-reader";
@@ -1159,6 +1183,10 @@ export declare const arDomains: {
     readonly 'report.detailsOptional': {
         readonly kind: "help";
         readonly text: "اختياري";
+    };
+    readonly 'report.detailsRequired': {
+        readonly kind: "error";
+        readonly text: "اكتب تفاصيل السبب.";
     };
     readonly 'report.send': {
         readonly kind: "button";

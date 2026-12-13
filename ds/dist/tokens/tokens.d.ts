@@ -420,6 +420,9 @@ export declare const tokens: {
         readonly "skeleton-badge": 24;
         readonly "dot-attention-inset": 6;
         readonly "route-column": 20;
+        readonly "category-tile": 96;
+        readonly "listing-card-text-min": "6em";
+        readonly "listing-mini-width": 120;
     };
     readonly motion: {
         readonly "press-in": {
