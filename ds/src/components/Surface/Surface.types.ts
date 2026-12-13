@@ -30,6 +30,17 @@ export interface SurfaceProps {
   /** List mode: vertical padding 8, inline padding 0; rows pad themselves
    *  16 (23.1(5): حين يحتوي Surface قائمة صفوف). */
   density?: 'regular' | 'list';
+  /** ح14/ح15 (A10, the addendum §5-أ — Decision 43): the list FLIP —
+   *  when an element carrying data-flip-key is inserted into or dropped
+   *  from this surface, the elements AFTER it flip
+   *  translateY(±the gap) → 0 in presence.reflow 200 micro (never height
+   *  or max-height — the transform alone, measured by use-flip-rows).
+   *  The inserted one's own motion is its presence prop (the §2.2 rows
+   *  and cards); a leaving one keeps its place while it fades and what
+   *  follows moves when it drops. Light tier and reduced motion: fade
+   *  only, no FLIP (§3.9). Off by default — an ordinary list that never
+   *  reorders pays nothing. */
+  flip?: boolean;
   /** React 19 ref-as-prop on the surface element. */
   ref?: Ref<HTMLDivElement>;
   /** Standard pass-throughs. */
