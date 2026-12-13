@@ -108,8 +108,8 @@
 
 ### آخر commit لعمل A9
 
-- الرموز: `4853f4cd` — وEmptyState: `820d2cad` — وPriceTierTable: `c2e8f6bb` — وKeyValueList: `779746a4` — وSupplierHeader: `e7d3f6ec` — وReportSheet: `78c9fbac` — وListingStatusBadge: `0a41a722` — وGallery: `98004fce` — وSheet: `30bedb1e` — وListingCard: `3829120f` و`3693d501` — وPriceTierBuilder: `fc915963` — وأيقونات الأقسام: `d6c6f7f9` — وإصلاح البوابات الضائعة: `b568d85e` — والبنود 72/73: `e2b8016d` — وعقد 23.2: `9b81cd14` — وتقرير الويبكِت وأداة المعيار: الالتزام الأخير لهذا القسم.
+- الرموز: `4853f4cd` — وEmptyState: `820d2cad` — وPriceTierTable: `c2e8f6bb` — وKeyValueList: `779746a4` — وSupplierHeader: `e7d3f6ec` — وReportSheet: `78c9fbac` — وListingStatusBadge: `0a41a722` — وGallery: `98004fce` — وSheet: `30bedb1e` — وListingCard: `3829120f` و`3693d501` — وPriceTierBuilder: `fc915963` — وأيقونات الأقسام: `d6c6f7f9` — وإصلاح البوابات الضائعة: `b568d85e` — والبنود 72/73: `e2b8016d` — وعقد 23.2: `9b81cd14` — وإغلاق المرحلة (هجرة F5.6 وتوصيل K6 والبندان 77/78 وتقريرا المحركين): `f563bff1`.
 
 ---
 
-**انتهت A9** — آخر commit: (يُستكمل بالرقم النهائي بعد رفع تقرير الويبكِت وأداة المعيار)
+**انتهت A9، آخر commit `f563bff1`** (ودمجه مع مسبارات A8 الواصلة: `a90fc90f`).
