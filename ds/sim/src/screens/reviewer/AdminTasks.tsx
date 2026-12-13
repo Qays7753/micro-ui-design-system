@@ -97,7 +97,8 @@ export function AdminSignalsScreen() {
 export function AdminDocsScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const [filter, setFilter] = useState<string[]>(['الكل']);
+  // الملحق ب (P4): فلتر الحالة خلية في سطر النتيجة — لا صف رقائق يتمرر.
+  const [statusFilter, setStatusFilter] = useState('الكل');
   const [openDoc, setOpenDoc] = useState<number | null>(null);
 
   // وثائق المعتمدين وحدهم (المتقدم وثائقه تُفحص في A-03 لا هنا).
@@ -108,7 +109,7 @@ export function AdminDocsScreen() {
 
   const soon = rows.filter((r) => r.days >= 0 && r.days <= 30);
   const expired = rows.filter((r) => r.days < 0);
-  const show = filter.includes('تنتهي قريباً') ? soon : filter.includes('المنتهية') ? expired : [...soon, ...expired];
+  const show = statusFilter === 'تنتهي قريباً' ? soon : statusFilter === 'المنتهية' ? expired : [...soon, ...expired];
 
   return (
     <div className="sim-screen" data-sim-screen-body="adminDocs">
@@ -122,16 +123,34 @@ export function AdminDocsScreen() {
       />
       <div className="sim-screen__body">
         <p className="sim-delivery-empty__line">تنتهي خلال 30 يوماً أو منتهية — لا إيقاف تلقائي، التواصل بيد الإدارة.</p>
-        <FilterChips
-          label="فلتر الوثائق"
-          leading={[
-            { value: 'الكل', label: `الكل (${rows.length})` },
-            { value: 'تنتهي قريباً', label: `تنتهي خلال 30 يوماً (${soon.length})` },
-            { value: 'المنتهية', label: `المنتهية (${expired.length})` },
-          ]}
-          value={filter}
-          onChange={(v) => setFilter(v.length ? [v[v.length - 1]!] : ['الكل'])}
-        />
+        <div className="sim-result-line" role="status" aria-live="polite">
+          <p className="sim-result-line__count">{show.length === 0 ? 'لا وثائق' : show.length === 1 ? 'وثيقة واحدة' : show.length === 2 ? 'وثيقتان' : `${show.length} وثائق`}</p>
+          <FilterChips
+            leading={[]}
+            layout="cells"
+            cells={[
+              {
+                value: statusFilter !== 'الكل' ? `status:${statusFilter}` : 'status',
+                label: 'الحالة',
+                selectedLabel: statusFilter !== 'الكل' ? statusFilter : undefined,
+                menu: {
+                  clearLabel: 'الكل',
+                  options: [
+                    { value: 'status:تنتهي قريباً', label: 'تنتهي خلال 30 يوماً', caption: `${soon.length} وثيقة` },
+                    { value: 'status:المنتهية', label: 'المنتهية', caption: `${expired.length} وثيقة` },
+                  ],
+                },
+              },
+            ]}
+            value={statusFilter !== 'الكل' ? [`status:${statusFilter}`] : []}
+            onChange={(next) => {
+              const hit = next.find((x) => x.startsWith('status:'));
+              setStatusFilter(hit ? hit.slice('status:'.length) : 'الكل');
+            }}
+            label="فلتر حالة الوثائق"
+            allLabel="الكل"
+          />
+        </div>
         {show.length === 0 ? (
           <EmptyState label="لا وثائق في هذا الفلتر." />
         ) : (

@@ -118,6 +118,7 @@ describe('جولة المستخدم — المراجع يبتّ في كل شيء
     await press(confirmBtn);
     await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
     expect(screen.queryByText(/يزن القضاة/)).toBeNull();
-    expect(screen.getByText(/جديدة \(1\)/)).toBeTruthy(); // مهند وحده بقي
+    // الملحق ب: الأعداد شرح تحت خيار الحالة، والنتيجة سطرها — مهند وحده.
+    expect(screen.getByText('طلب واحد')).toBeTruthy();
   });
 });

@@ -120,7 +120,9 @@ export function DriversScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
   const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<string[]>(['مقبول']);
+  // الملحق ب (P4): فلتر الحالة خلية «الحالة ▾» في سطر النتيجة — لا صف
+  // رقائق يتمرر أفقياً.
+  const [statusFilter, setStatusFilter] = useState('مقبول');
 
   // A-05 كل السائقين (مواصفة 3.3): الدليل كله بحالاته — بحث A-01 نفسه
   // للسائقين وحدهم، والترتيب برقم السائق الأحدث أولاً.
@@ -135,7 +137,7 @@ export function DriversScreen() {
   const q = query.trim();
   const filtered = all.filter((d) => {
     const word = statusWord[d.status] ?? d.status;
-    if (filter.length && !filter.includes(word)) return false;
+    if (statusFilter !== 'الكل' && word !== statusFilter) return false;
     if (q && !(d.name.includes(q) || d.phone.includes(q) || d.plate.includes(q) || d.id.replace(/^D-/, '').includes(q))) return false;
     return true;
   });
@@ -146,18 +148,42 @@ export function DriversScreen() {
           في مربع الشريط (القرار 39) وهو h1 الوحيد. */}
       <ContextBarShell variant="main" />
       <div className="sim-screen__body">
-        <FilterChips
-          label="فلتر السائقين بالحالة"
-          leading={[
-            { value: 'مقبول', label: 'مقبول' },
-            { value: 'قيد المراجعة', label: 'قيد المراجعة' },
-            { value: 'مرفوض', label: 'مرفوض' },
-            { value: 'موقوف', label: 'موقوف' },
-            { value: 'أوقف الاستقبال', label: 'أوقف الاستقبال' },
-          ]}
-          value={filter}
-          onChange={(v) => setFilter(v.length ? [v[v.length - 1]!] : [])}
-        />
+        <div className="sim-result-line" role="status" aria-live="polite">
+          <p className="sim-result-line__count">
+            {filtered.length === 0
+              ? 'لا سائقين'
+              : filtered.length === 1
+                ? 'سائق واحد'
+                : filtered.length === 2
+                  ? 'سائقان'
+                  : `${filtered.length} سائقين`}
+          </p>
+          <FilterChips
+            leading={[]}
+            layout="cells"
+            cells={[
+              {
+                value: statusFilter !== 'الكل' ? `status:${statusFilter}` : 'status',
+                label: 'الحالة',
+                selectedLabel: statusFilter !== 'الكل' ? statusFilter : undefined,
+                menu: {
+                  clearLabel: 'الكل',
+                  options: ['مقبول', 'قيد المراجعة', 'مرفوض', 'موقوف', 'أوقف الاستقبال'].map((v) => ({
+                    value: `status:${v}`,
+                    label: v,
+                  })),
+                },
+              },
+            ]}
+            value={statusFilter !== 'الكل' ? [`status:${statusFilter}`] : []}
+            onChange={(next) => {
+              const hit = next.find((x) => x.startsWith('status:'));
+              setStatusFilter(hit ? hit.slice('status:'.length) : 'الكل');
+            }}
+            label="فلتر حالة السائقين"
+            allLabel="الكل"
+          />
+        </div>
         <SearchField label="ابحث" placeholder="اسم، أو هاتف، أو لوحة، أو رقم سائق" value={query} onChange={setQuery} />
         {filtered.length ? (
           <Section label="كل السائقين" caption={filtered.length} data-section-kind="nav">
