@@ -159,12 +159,14 @@ export function ConsumerApp() {
         <Button variant="secondary">ثانوي</Button>
         <Button variant="text" size="sm">نصي</Button>
 
+        {/* K7 (A14): icon is REQUIRED and the component picks the
+            weight from `selected` itself — no leading, no instances. */}
         <TabBar value={tab} onChange={setTab}>
-          <TabBarTab label="اليوم" leading={<NavTodayIcon weight={tab === 0 ? 'fill' : 'regular'} />} onPress={() => setTab(0)} />
-          <TabBarTab label="المالية" leading={<NavFinanceIcon weight={tab === 1 ? 'fill' : 'regular'} />} onPress={() => setTab(1)} />
-          <TabBarTab label="الطلبات" leading={<NavOrdersIcon weight={tab === 2 ? 'fill' : 'regular'} />} onPress={() => setTab(2)} />
-          <TabBarTab label="التوصيل" leading={<NavDeliveryIcon weight={tab === 3 ? 'fill' : 'regular'} />} onPress={() => setTab(3)} />
-          <TabBarTab label="السوق" leading={<NavMarketIcon weight={tab === 4 ? 'fill' : 'regular'} />} onPress={() => setTab(4)} />
+          <TabBarTab label="اليوم" icon={NavTodayIcon} onPress={() => setTab(0)} />
+          <TabBarTab label="المالية" icon={NavFinanceIcon} onPress={() => setTab(1)} />
+          <TabBarTab label="الطلبات" icon={NavOrdersIcon} badge={2} badgeLabel="الطلبات، 2 جديدة" onPress={() => setTab(2)} />
+          <TabBarTab label="التوصيل" icon={NavDeliveryIcon} onPress={() => setTab(3)} />
+          <TabBarTab label="السوق" icon={NavMarketIcon} onPress={() => setTab(4)} />
         </TabBar>
 
         {sheetOpen ? (

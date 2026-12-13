@@ -21,7 +21,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
-import { CloseIcon, HistoryIcon, SendIcon } from '../../icons';
+import { CloseIcon, HistoryIcon, SendIcon, StopIcon } from '../../icons';
 import { AskContextChip } from '../AskContextChip/index';
 import { IconButton } from '../IconButton/index';
 import { InlineBanner } from '../InlineBanner/index';
@@ -34,8 +34,10 @@ export function AskPanel({
   label,
   value,
   state = 'idle',
+  presentation = 'sheet',
   busy = false,
   onHistory,
+  onStop,
   children,
   onChange,
   onSend,
@@ -85,6 +87,17 @@ export function AskPanel({
   return (
     <Sheet
       label={t('ask.title')}
+      /* K2.1 presentation="screen": the full-screen depth (Decision
+         47's target) — 100% of the window, flat crown, the TabBar
+         hidden under it, no handle/drag (the honest close: X, system
+         back). Sheet's size=full owns a «رجوع» header — not the ask
+         anatomy — so the ask panel grows the SHEET by its own root
+         modifier instead (mds-ask-panel--screen on .mds-sheet). */
+      className={
+        presentation === 'screen'
+          ? ['mds-ask-panel-sheet--screen', className].filter(Boolean).join(' ')
+          : className
+      }
       /* #42 (DIAGNOSIS-PHONE, the repair round): the ask sheet's close is
          THIS panel's own chip-row IconButton — its spec's §7.1 letter
          («a row of AskContextChip at the start and the close IconButton at
@@ -93,7 +106,6 @@ export function AskPanel({
       hideClose
       onDismiss={onDismiss}
       onClosed={onClosed}
-      className={className}
       id={id}
       style={style}
       ref={ref}
@@ -118,30 +130,45 @@ export function AskPanel({
           ) : null}
           {children}
         </div>
+        {/* K2.5 (A6, Decision 17): the writing box — surface floor,
+            surface-edge hairline, radius.xl, ONE row: the field grows
+            to quality.ask-input-max-lines inside, and the trailing
+            button flips empty→mic (VoiceInput), text→send (terracotta
+            fill), busy→stop. Send by press alone; Enter a newline. */}
         <div className="mds-ask-panel-writing">
-          <textarea
-            ref={field}
-            className="mds-ask-panel-field mds-text-field-input mds-type-body"
-            aria-label={t('ask.askMicro')}
-            placeholder={t('ask.askMicro')}
-            value={text}
-            enterKeyHint="send"
-            rows={1}
-            onChange={(e) => set(e.target.value)}
-          />
-          <div className="mds-ask-panel-actions">
-            {text.trim() === '' ? (
-              <VoiceInput value={undefined} onChange={set} />
-            ) : (
-              <IconButton
-                label={t('ask.send')}
-                onPress={send}
-                disabled={state === 'offline'}
-                className="mds-ask-panel-send"
-              >
-                <SendIcon size={24} />
-              </IconButton>
-            )}
+          <div className="mds-ask-panel-box">
+            <textarea
+              ref={field}
+              className="mds-ask-panel-field mds-text-field-input mds-type-body"
+              aria-label={t('ask.askMicro')}
+              placeholder={t('ask.fieldPlaceholder')}
+              value={text}
+              enterKeyHint="send"
+              rows={1}
+              onChange={(e) => set(e.target.value)}
+            />
+            <div className="mds-ask-panel-actions">
+              {busy && onStop ? (
+                <IconButton
+                  label={t('ask.stopAnswer')}
+                  onPress={onStop}
+                  className="mds-ask-panel-stop"
+                >
+                  <StopIcon size={24} />
+                </IconButton>
+              ) : text.trim() === '' ? (
+                <VoiceInput value={undefined} onChange={set} />
+              ) : (
+                <IconButton
+                  label={t('ask.send')}
+                  onPress={send}
+                  disabled={state === 'offline'}
+                  className="mds-ask-panel-send"
+                >
+                  <SendIcon size={24} />
+                </IconButton>
+              )}
+            </div>
           </div>
         </div>
       </div>

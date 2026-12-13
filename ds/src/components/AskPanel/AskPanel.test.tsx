@@ -1,5 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { ar } from '../../i18n/ar';
 import { AskAnswer } from '../AskAnswer/index';
 import { AskUserMessage } from '../AskUserMessage/index';
@@ -145,5 +147,68 @@ describe('AskPanel A6 (K2.1)', () => {
       <AskPanel label="المالية" onDismiss={() => {}} busy />,
     );
     expect(container.querySelector('.mds-ask-panel-header--busy')).not.toBeNull();
+  });
+});
+
+describe('AskPanel A6 (K2.1 + K2.5)', () => {
+  it('the writing box flips: empty=VoiceInput mic, text=terracotta send, busy=stop', () => {
+    const { container, rerender } = render(
+      <AskPanel label="المالية · ورشة" onDismiss={() => {}} />,
+    );
+    // empty: the mic path (VoiceInput renders its own mic button)
+    expect(container.querySelector('.mds-ask-panel-send')).toBeNull();
+    // with text: the send button with the terracotta class pair
+    rerender(
+      <AskPanel label="المالية · ورشة" value="كم الداخل؟" onDismiss={() => {}} />,
+    );
+    const send = container.querySelector('.mds-ask-panel-send');
+    expect(send).not.toBeNull();
+    // busy + onStop: the stop button replaces everything
+    rerender(
+      <AskPanel
+        label="المالية · ورشة"
+        value="كم الداخل؟"
+        busy
+        onStop={() => {}}
+        onDismiss={() => {}}
+      />,
+    );
+    expect(container.querySelector('.mds-ask-panel-stop')).not.toBeNull();
+    expect(container.querySelector('.mds-ask-panel-send')).toBeNull();
+  });
+
+  it('the placeholder is «اكتب سؤالك…» (K2.5)', () => {
+    const { container } = render(
+      <AskPanel label="المالية · ورشة" onDismiss={() => {}} />,
+    );
+    const field = container.querySelector('.mds-ask-panel-field') as HTMLTextAreaElement;
+    expect(field.placeholder).toBe('اكتب سؤالك…');
+  });
+
+  it('presentation="screen" grows the sheet to the full depth', () => {
+    const { container } = render(
+      <AskPanel label="المالية · ورشة" presentation="screen" onDismiss={() => {}} />,
+    );
+    expect(container.querySelector('.mds-ask-panel-sheet--screen')).not.toBeNull();
+  });
+
+  it('the default presentation keeps the plain sheet (92% until A13)', () => {
+    const { container } = render(
+      <AskPanel label="المالية · ورشة" onDismiss={() => {}} />,
+    );
+    expect(container.querySelector('.mds-ask-panel-sheet--screen')).toBeNull();
+  });
+
+  it('the box css: surface floor, field hairline, radius.xl, no shadow', () => {
+    const css = readFileSync(join(__dirname, 'AskPanel.css'), 'utf8');
+    expect(css).toContain('.mds-ask-panel-box {');
+    const box = css.match(/\.mds-ask-panel-box \{[^}]*\}/s)?.[0] ?? '';
+    expect(box).toContain('background-color: var(--mds-color-surface)');
+    expect(box).toContain('border: var(--mds-border-field) solid var(--mds-color-surface-edge)');
+    expect(box).toContain('border-radius: var(--mds-radius-xl)');
+    expect(box).not.toContain('box-shadow');
+    // send/stop: the terracotta fill with an on-anchor icon (Decision 17)
+    expect(css).toContain('background-color: var(--mds-color-brand-signal-text)');
+    expect(css).toContain('color: var(--mds-color-on-anchor)');
   });
 });
