@@ -29,7 +29,7 @@
   font: inherit;
   color: inherit;
   text-align: start;
-  transition: transform var(--mds-motion-press-in-ms) var(--mds-motion-press-in-ease);
+  transition: transform var(--mds-motion-duration-press) ease-out;
 }
 
 .mds-card-shell--pressed {

@@ -130,7 +130,7 @@
    settled ones do not re-fade. */
 .mds-linked-chip,
 .mds-linked-row {
-  animation: mds-linked-fade var(--mds-motion-fade-ms) var(--mds-motion-quick-ease);
+  animation: mds-linked-fade var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
 }
 
 @keyframes mds-linked-fade {

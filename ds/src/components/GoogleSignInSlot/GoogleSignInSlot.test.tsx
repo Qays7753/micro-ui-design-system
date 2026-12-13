@@ -30,7 +30,7 @@ describe('GoogleSignInSlot (BATCH2-SPECS §1.25)', () => {
     const css = readFileSync(join(__dirname, 'GoogleSignInSlot.css'), 'utf8');
     expect(css).toContain('height: var(--mds-size-google-button)');
     expect(css).toContain('border-radius: var(--mds-radius-full)');
-    expect(css).toContain('var(--mds-motion-skeleton-pulse-ms)');
+    expect(css).toContain('var(--mds-motion-skeleton-pulse)');
     expect(css).toContain('prefers-reduced-motion: reduce');
     expect(container.querySelector('.mds-google-slot')?.getAttribute('aria-busy')).toBe('true');
   });

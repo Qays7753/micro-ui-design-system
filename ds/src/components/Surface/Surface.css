@@ -91,8 +91,8 @@
    container never presses on its own. */
 .mds-surface--pressable {
   cursor: pointer;
-  transition: background-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
-              transform var(--mds-motion-press-in-ms) var(--mds-motion-press-in-ease);
+  transition: background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
+              transform var(--mds-motion-duration-press) ease-out;
 }
 
 .mds-surface--pressable:active {

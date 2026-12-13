@@ -58,10 +58,10 @@ describe('SidePanel (ACCOUNT-PANEL-1.0 §ج, ب2, ب3)', () => {
     expect(css).toContain('env(safe-area-inset-top)');
     expect(css).toContain('env(safe-area-inset-bottom)');
     // the entrance and the exit ride the sheet family's own tokens
-    expect(css).toContain('transition: transform var(--mds-motion-emphasized-ms) var(--mds-motion-emphasized-ease)');
-    expect(css).toContain('transition: transform var(--mds-motion-exit-ms) var(--mds-motion-exit-ease)');
+    expect(css).toContain('transition: transform var(--mds-motion-duration-lg) var(--mds-motion-ease-micro)');
+    expect(css).toContain('transition: transform var(--mds-motion-exit-lg) var(--mds-motion-ease-exit)');
     // the drag release returns with the standard motion (h07)
-    expect(css).toContain('transition: transform var(--mds-motion-standard-ms) var(--mds-motion-standard-ease)');
+    expect(css).toContain('transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro)');
   });
 
   it('closes from the scrim, Escape and close() — onDismiss then onClosed (ب3)', async () => {
@@ -311,9 +311,9 @@ describe('SidePanel driver motion (MAIN-SCREENS-1.1 §5.3, unit ج7)', () => {
     const root = container.querySelector('.mds-side-panel') as HTMLElement;
     expect(root.className).toContain('mds-side-panel--driver');
     const css = readFileSync(join(__dirname, 'SidePanel.css'), 'utf8');
-    expect(css).toMatch(/--driver\.mds-side-panel--open \.mds-side-panel-panel[^}]*calc\(var\(--mds-motion-emphasized-ms\) \* 0\.75\)/s);
-    expect(css).toMatch(/--driver\.mds-side-panel--closing \.mds-side-panel-panel[^}]*calc\(var\(--mds-motion-exit-ms\) \* 0\.75\)/s);
-    expect(css).toMatch(/--driver\.mds-side-panel--returning \.mds-side-panel-panel[^}]*calc\(var\(--mds-motion-standard-ms\) \* 0\.75\)/s);
+    expect(css).toMatch(/--driver\.mds-side-panel--open \.mds-side-panel-panel[^}]*calc\(var\(--mds-motion-duration-lg\) \* var\(--mds-motion-driver-factor\)\)/s);
+    expect(css).toMatch(/--driver\.mds-side-panel--closing \.mds-side-panel-panel[^}]*calc\(var\(--mds-motion-exit-lg\) \* var\(--mds-motion-driver-factor\)\)/s);
+    expect(css).toMatch(/--driver\.mds-side-panel--returning \.mds-side-panel-panel[^}]*calc\(var\(--mds-motion-duration-md\) \* var\(--mds-motion-driver-factor\)\)/s);
     expect(SidePanelStates).toContain('driverMotion');
   });
 
@@ -376,11 +376,11 @@ describe('SidePanel exit orphan guard (ds-states, the repair round)', () => {
 
   it('the guard reads the exit token (not a raw duration) and the precise arm still wins when frames run', async () => {
     const css = readFileSync(join(__dirname, 'SidePanel.css'), 'utf8');
-    expect(css).toContain('transition: transform var(--mds-motion-exit-ms)');
+    expect(css).toContain('transition: transform var(--mds-motion-exit-lg)');
     // the component's own source: the coarse ceiling reads the token the
     // same way the #16 quiet window reads its own — never a raw duration
     const src = readFileSync(join(__dirname, 'SidePanel.tsx'), 'utf8');
-    expect(src).toContain("getPropertyValue?.('--mds-motion-exit-ms')");
+    expect(src).toContain("getPropertyValue?.('--mds-motion-exit-lg')");
     expect(src).toContain('fallback = setTimeout(settle, exitCeil)');
     // and the precise arm replaces it inside the frame callback
     expect(src).toContain('// the precise fallback replaces the coarse orphan guard');
@@ -420,7 +420,7 @@ describe('SidePanel exit orphan guard (ds-states, the repair round)', () => {
         // coarse fallback (920ms) never races the manual settle below
         return {
           getPropertyValue: (name: string) =>
-            name === '--mds-motion-exit-ms'
+            name === '--mds-motion-exit-lg'
               ? '200ms'
               : (realGetCS(el, ...(rest as [])).getPropertyValue?.(name) ?? ''),
         } as CSSStyleDeclaration;

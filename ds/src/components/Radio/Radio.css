@@ -45,7 +45,7 @@
   border-radius: var(--mds-radius-full);
   border: var(--mds-border-field) solid var(--mds-color-border-field);
   background: var(--mds-color-surface);
-  transition: border-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: border-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 .mds-radio-dot {
@@ -55,8 +55,8 @@
   background: var(--mds-color-brand-anchor);
   opacity: 0;
   transform: scale(0.6);
-  transition: opacity var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
-    transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
+    transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 /* Selected: focus border in brand-anchor + the inner dot (§3.2-2). */
@@ -132,7 +132,7 @@
   display: grid;
   padding-inline: calc(var(--mds-layout-row-padding-inline) + var(--mds-size-checkbox));
   padding-block-end: var(--mds-layout-row-line-gap);
-  animation: mds-radio-reveal-open var(--mds-motion-standard-ms) var(--mds-motion-standard-ease) both;
+  animation: mds-radio-reveal-open var(--mds-motion-duration-md) var(--mds-motion-ease-micro) both;
 }
 
 @keyframes mds-radio-reveal-open {
@@ -148,7 +148,7 @@
 .mds-radio-reveal-content {
   overflow: hidden;
   min-height: 0;
-  animation: mds-radio-reveal-fade var(--mds-motion-quick-ms) var(--mds-motion-quick-ease) var(--mds-motion-reveal-delay-ms) both;
+  animation: mds-radio-reveal-fade var(--mds-motion-duration-xs) var(--mds-motion-ease-micro) var(--mds-motion-presence-enter-delay) both;
 }
 
 @keyframes mds-radio-reveal-fade {

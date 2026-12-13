@@ -51,17 +51,18 @@
   block-size: var(--mds-space-8);
   border-radius: var(--mds-radius-full);
   background-color: var(--mds-role-chart-series);
-  animation: mds-chart-ranked-grow var(--mds-motion-growth-ms) var(--mds-motion-growth-ease) both 1;
-  transform-origin: right;
+  /* A8/F5.6 (ح19): no growth — the bar fades in once on chart.appear. */
+  animation: mds-chart-ranked-in var(--mds-motion-chart-appear) var(--mds-motion-ease-micro)
+    both 1;
 }
 
 .mds-chart-ranked-bar--first {
   background-color: var(--mds-color-brand-anchor);
 }
 
-@keyframes mds-chart-ranked-grow {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+@keyframes mds-chart-ranked-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .mds-chart-ranked-all {

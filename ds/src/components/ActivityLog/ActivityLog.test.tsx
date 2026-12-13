@@ -107,7 +107,7 @@ describe('ActivityLog (BATCH2-SPECS §1.18)', () => {
   it('a new event appears with motion.fade; no other motion (§1.18-5)', () => {
     const css = readFileSync(join(__dirname, 'ActivityLog.css'), 'utf8');
     expect(css).toContain('mds-activity-fade');
-    expect(css).toContain('var(--mds-motion-fade-ms)');
+    expect(css).toContain('var(--mds-motion-duration-sm)');
     // Only opacity animates.
     expect(css).not.toContain('transform:');
     expect(css).not.toContain('translate');

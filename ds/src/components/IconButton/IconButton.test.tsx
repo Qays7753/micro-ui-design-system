@@ -152,7 +152,7 @@ describe('IconButton variant="secondary" (MAIN-SCREENS-1.1 §1.1 — ج2)', () =
     // Pressed: surface-pressed on the tile + the press scale ON THE BUTTON
     // (23.2 reads the interactive element's own computed style).
     expect(css).toContain('.mds-icon-button--secondary:active,');
-    expect(css).toContain('transform: scale(var(--mds-motion-press-in-scale-button))');
+    expect(css).toContain('transform: scale(var(--mds-motion-press-scale-button))');
     // The plain circle press no longer paints behind the secondary tile.
     expect(css).toContain('.mds-icon-button:not(.mds-icon-button--secondary):active');
   });

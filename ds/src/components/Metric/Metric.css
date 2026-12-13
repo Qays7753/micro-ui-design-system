@@ -121,7 +121,7 @@
   height: var(--mds-size-skeleton-hero-32);
   border-radius: var(--mds-radius-2xs);
   background-color: var(--mds-color-skeleton);
-  animation: mds-metric-skeleton-pulse var(--mds-motion-skeleton-pulse-ms) ease-in-out infinite;
+  animation: mds-metric-skeleton-pulse var(--mds-motion-skeleton-pulse) ease-in-out infinite;
 }
 
 @keyframes mds-metric-skeleton-pulse {

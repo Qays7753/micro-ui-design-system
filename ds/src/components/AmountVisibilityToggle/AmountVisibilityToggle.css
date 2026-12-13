@@ -56,7 +56,7 @@
 
 /* The eye swap plays the quick fade; reduced motion turns it off (23.14). */
 .mds-amount-visibility-toggle .mds-icon {
-  animation: mds-amounts-toggle-in var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  animation: mds-amounts-toggle-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 @keyframes mds-amounts-toggle-in {

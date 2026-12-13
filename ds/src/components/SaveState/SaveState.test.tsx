@@ -86,8 +86,10 @@ describe('SaveState (BRIEF 9.4, 656, 23.17)', () => {
 
   it('the saved check draws with the check-draw motion (677)', () => {
     const css = readFileSync(join(__dirname, 'SaveState.css'), 'utf8');
-    expect(css).toContain('var(--mds-motion-check-draw-ms)');
-    expect(css).toContain('var(--mds-motion-check-draw-ease)');
+    expect(css).toContain('var(--mds-motion-check-draw)');
+    /* ح25 signs the curve itself: the check-draw duration token is bare and
+     the ease-out follows it (F5.5/F5.6). */
+    expect(css).toMatch(/var\(--mds-motion-check-draw\)\s+ease-out/);
     expect(css).toContain('stroke-dashoffset');
     expect(css).toContain('prefers-reduced-motion');
   });

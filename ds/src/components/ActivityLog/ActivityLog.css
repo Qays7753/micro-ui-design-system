@@ -26,7 +26,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--mds-layout-row-line-gap);
-  animation: mds-activity-fade var(--mds-motion-fade-ms) var(--mds-motion-quick-ease);
+  animation: mds-activity-fade var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
 }
 
 /* The dot: size.dot-unread in border-field ON the line (§1.18-2) — its

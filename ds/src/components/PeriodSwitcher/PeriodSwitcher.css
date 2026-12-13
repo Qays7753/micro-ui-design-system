@@ -80,7 +80,7 @@
   min-width: 0;
   /* The label swap fades (motion.fade, §1.27-5) — the key-swap remount
      replays this entry fade (the Money swap pattern). */
-  animation: mds-period-label-swap var(--mds-motion-fade-ms) linear;
+  animation: mds-period-label-swap var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 @keyframes mds-period-label-swap {
@@ -113,7 +113,7 @@
    fades in (motion.fade, §1.27-5) — the remount replays the entry fade. */
 .mds-period-jump {
   flex: 0 0 auto;
-  animation: mds-period-jump-in var(--mds-motion-fade-ms) linear;
+  animation: mds-period-jump-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
 }
 
 @keyframes mds-period-jump-in {

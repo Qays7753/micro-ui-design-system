@@ -36,7 +36,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  animation: mds-chart-line-in var(--mds-motion-fade-ms) linear both 1;
+  animation: mds-chart-line-in var(--mds-motion-chart-appear) var(--mds-motion-ease-micro) both 1;
 }
 
 /* The last point: dot-signal in chart-highlight (§8.4). */

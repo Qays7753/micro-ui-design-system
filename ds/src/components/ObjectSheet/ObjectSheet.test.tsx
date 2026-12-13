@@ -144,7 +144,7 @@ describe('ObjectSheet (BATCH2-SPECS §1.19)', () => {
 
   it('the entry fade rides the panel at motion.fade and stops under reduced motion (§1.19-5)', () => {
     const css = readFileSync(join(__dirname, 'ObjectSheet.css'), 'utf8');
-    expect(css).toContain('animation: mds-object-fade var(--mds-motion-fade-ms)');
+    expect(css).toContain('animation: mds-object-fade var(--mds-motion-duration-xs)');
     expect(css).toContain('prefers-reduced-motion: reduce');
   });
 

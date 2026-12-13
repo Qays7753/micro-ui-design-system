@@ -144,7 +144,7 @@ describe('NotificationCenter (BATCH2-SPECS §1.23)', () => {
     fireEvent.pointerDown(rows[0]);
     fireEvent.pointerUp(rows[0]);
     const css = readFileSync(join(__dirname, 'NotificationCenter.css'), 'utf8');
-    expect(css).toContain('transition: opacity var(--mds-motion-quick-ms)');
+    expect(css).toContain('transition: opacity var(--mds-motion-duration-xs)');
     // After the token window the dot is GONE from the read row.
     act(() => vi.advanceTimersByTime(400));
     const after = Array.from(container.querySelectorAll('.mds-notification-row'));

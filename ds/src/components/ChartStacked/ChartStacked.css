@@ -18,7 +18,7 @@
 .mds-chart-stacked-part {
   block-size: 100%;
   min-inline-size: 0;
-  animation: mds-chart-stacked-in var(--mds-motion-fade-ms) linear both 1;
+  animation: mds-chart-stacked-in var(--mds-motion-chart-appear) var(--mds-motion-ease-micro) both 1;
 }
 
 /* The colors by rank (§8.5): 1 brand-anchor, 2 chart-series, 3

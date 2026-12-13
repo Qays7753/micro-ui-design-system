@@ -61,7 +61,7 @@
   align-items: center;
   margin-inline-start: auto;
   color: var(--mds-color-text-secondary);
-  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 .mds-disclosure--open .mds-disclosure-icon {
@@ -72,7 +72,7 @@
    container's padding — no padding of its own — and appears with
    motion.fade, NO height animation. */
 .mds-disclosure-content {
-  animation: mds-disclosure-fade var(--mds-motion-fade-ms) var(--mds-motion-quick-ease);
+  animation: mds-disclosure-fade var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
 }
 
 @keyframes mds-disclosure-fade {

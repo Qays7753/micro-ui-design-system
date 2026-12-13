@@ -265,7 +265,7 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
   it('DIAGNOSIS #16 (the owner\'s decision): a fast second tap on the opener — landing on the newborn scrim inside the settle window — is ignored; after the window the scrim closes on its own pair', async () => {
     const onDismiss = vi.fn();
     // The window's duration is a motion token (tokens.json → the
-    // computed --mds-motion-sheet-open-settle-ms). jsdom computes no
+    // computed --mds-motion-duration-lg). jsdom computes no
     // custom properties, so serve the token exactly as a browser with
     // the library CSS does — for the document root only.
     const realGCS = window.getComputedStyle;
@@ -275,7 +275,7 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
         if (el !== document.documentElement) return style;
         return {
           getPropertyValue: (name: string) =>
-            name === '--mds-motion-sheet-open-settle-ms'
+            name === '--mds-motion-duration-lg'
               ? '350ms'
               : style.getPropertyValue(name),
         } as unknown as CSSStyleDeclaration;

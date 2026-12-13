@@ -290,7 +290,7 @@ describe('Button MANAGE saveState (MANAGE-COMPONENTS-SPECS §3.4, PLAN-MANAGE MA
     expect(status?.className).toContain('mds-visually-hidden');
     const css = readFileSync(join(__dirname, 'Button.css'), 'utf8');
     expect(css).toContain('clip-path: inset(0 100% 0 0)');
-    expect(css).toContain('var(--mds-motion-check-draw-ms)');
+    expect(css).toContain('var(--mds-motion-check-draw)');
     // Reduced motion lands it complete (ح25).
     const reduced = css.split('@media (prefers-reduced-motion: reduce)')[1] ?? '';
     expect(reduced).toContain('.mds-button-check');

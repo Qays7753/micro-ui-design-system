@@ -12,7 +12,7 @@
 .mds-ask-thinking-symbol {
   display: inline-flex;
   animation: mds-ask-thinking-step
-    var(--mds-motion-ask-think-step-ms) steps(1, end) infinite;
+    var(--mds-motion-brand-think-step) steps(1, end) infinite;
 }
 
 @keyframes mds-ask-thinking-step {
@@ -31,7 +31,7 @@
 @media (prefers-reduced-motion: reduce) {
   .mds-ask-thinking-symbol {
     animation: mds-ask-thinking-dim
-      var(--mds-motion-skeleton-pulse-ms) ease-in-out infinite;
+      var(--mds-motion-skeleton-pulse) ease-in-out infinite;
   }
 }
 

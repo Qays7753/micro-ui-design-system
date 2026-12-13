@@ -41,7 +41,7 @@ describe('AskButton — the bar tile (MAIN-SCREENS-1.1 §1.2 + ملحق الحر
     expect(rootBlock).toContain('background-color: var(--mds-color-surface-pressed)');
     // the face keeps its own design press (scale + fill)
     expect(css).toContain('.mds-ask-button:active .mds-ask-face');
-    expect(css).toContain('transform: scale(var(--mds-motion-press-in-scale-button))');
+    expect(css).toContain('transform: scale(var(--mds-motion-press-scale-button))');
     // the disabled zone never flashes
     const disabledBlock = css.split('.mds-ask-button:disabled:active,')[1]?.split('}')[0] ?? '';
     expect(disabledBlock).toContain('background-color: transparent');

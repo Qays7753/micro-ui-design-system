@@ -16,7 +16,7 @@
   border-radius: var(--mds-radius-lg);
   padding: var(--mds-space-16);
   width: 100%;
-  animation: mds-error-fade var(--mds-motion-fade-ms) var(--mds-motion-quick-ease);
+  animation: mds-error-fade var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
 }
 
 /* The banner mode rides InlineBanner's own chrome — only the fade. */

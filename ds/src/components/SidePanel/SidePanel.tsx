@@ -300,7 +300,7 @@ export function SidePanel({
       typeof document !== 'undefined' && typeof getComputedStyle === 'function'
         ? getComputedStyle(document.documentElement)
         : null;
-    const exitToken = rootCs?.getPropertyValue?.('--mds-motion-exit-ms') ?? '';
+    const exitToken = rootCs?.getPropertyValue?.('--mds-motion-exit-lg') ?? '';
     const exitV = parseFloat(exitToken);
     const exitCeil = Number.isNaN(exitV)
       ? 0
@@ -367,7 +367,7 @@ export function SidePanel({
       const cs = typeof getComputedStyle === 'function' ? getComputedStyle(document.documentElement) : null;
       const value =
         (cs as unknown as { getPropertyValue?: (n: string) => string } | null)?.getPropertyValue?.(
-          '--mds-motion-sheet-open-settle-ms',
+          '--mds-motion-duration-lg',
         ) ?? '';
       const v = parseFloat(value);
       quietMsRef.current = Number.isNaN(v) ? 0 : value.includes('ms') ? v : v * 1000;

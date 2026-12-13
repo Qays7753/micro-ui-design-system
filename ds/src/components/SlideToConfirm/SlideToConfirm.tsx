@@ -252,7 +252,7 @@ export function SlideToConfirm({
      * unless the user asked for no motion (23.14: instant). */
     transition: dragging || prefersReducedMotion()
       ? 'none'
-      : 'transform var(--mds-motion-standard-ms) var(--mds-motion-standard-ease)',
+      : 'transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro)',
   };
 
   return (

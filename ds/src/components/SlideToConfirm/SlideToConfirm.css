@@ -80,7 +80,7 @@
   color: var(--mds-color-on-anchor);
   touch-action: none;
   will-change: transform;
-  transition: transform var(--mds-motion-standard-ms) var(--mds-motion-standard-ease);
+  transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
 }
 
 .mds-slide-confirm--dragging .mds-slide-confirm-handle {
@@ -136,7 +136,7 @@
   border-top-color: currentColor;
   border-right-color: currentColor;
   border-bottom-color: currentColor;
-  animation: mds-slide-spin var(--mds-motion-spinner-ms) var(--mds-motion-spinner-ease) infinite;
+  animation: mds-slide-spin var(--mds-motion-spinner) var(--mds-motion-ease-linear) infinite;
 }
 
 @keyframes mds-slide-spin {
@@ -161,7 +161,7 @@
   stroke-dasharray: 500;
   fill: currentColor;
   fill-opacity: 0;
-  animation: mds-slide-check-draw var(--mds-motion-check-draw-ms) var(--mds-motion-check-draw-ease) forwards;
+  animation: mds-slide-check-draw var(--mds-motion-check-draw) ease-out forwards;
 }
 
 @keyframes mds-slide-check-draw {

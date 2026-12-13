@@ -187,7 +187,7 @@ describe('LinkedObjects (BATCH2-SPECS-ADDENDUM §3.6)', () => {
   it('a new link appears with motion.fade; reduced motion stops it (§3.6-5, 23.14)', () => {
     const css = readFileSync(join(__dirname, 'LinkedObjects.css'), 'utf8');
     expect(css).toContain('mds-linked-fade');
-    expect(css).toContain('var(--mds-motion-fade-ms)');
+    expect(css).toContain('var(--mds-motion-duration-sm)');
     expect(css).toContain('prefers-reduced-motion: reduce');
   });
 });

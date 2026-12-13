@@ -78,7 +78,7 @@
   flex-shrink: 0;
   /* K4: the caret's spin rides the xs step (motion.quick today; A8's
      ladder renames it motion.duration.xs). */
-  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 .mds-project-switcher-caret--open {
@@ -169,7 +169,7 @@
 .mds-project-switcher--bar:active,
 .mds-project-switcher--bar[data-pressed],
 .mds-project-switcher--bar.mds-project-switcher--pressed {
-  transform: scale(var(--mds-motion-press-in-scale-surface));
+  transform: scale(var(--mds-motion-press-scale-surface));
 }
 
 .mds-project-switcher--bar:active .mds-project-switcher-tile,

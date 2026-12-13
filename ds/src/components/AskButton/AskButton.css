@@ -39,8 +39,8 @@
   border-radius: var(--mds-radius-md);
   background-color: var(--mds-color-surface);
   transition:
-    transform var(--mds-motion-press-in-ms) var(--mds-motion-press-in-ease),
-    background-color var(--mds-motion-press-out-ms) var(--mds-motion-press-in-ease);
+    transform var(--mds-motion-duration-press) ease-out,
+    background-color var(--mds-motion-duration-press-out) ease-out;
 }
 
 /* The Micro symbol at 24 (§1.2) in its original module colors. */
@@ -81,7 +81,7 @@
 
 .mds-ask-button:active .mds-ask-face,
 .mds-ask-button[data-pressed] .mds-ask-face {
-  transform: scale(var(--mds-motion-press-in-scale-button));
+  transform: scale(var(--mds-motion-press-scale-button));
   background-color: var(--mds-color-surface-pressed);
 }
 
@@ -149,11 +149,11 @@
   /* K1.5.6: reduced motion — the tip fades by opacity ALONE at xs,
      no shift; its exit follows the same reduced form. */
   .mds-ask-tip--in {
-    animation: mds-ask-tip-in-reduced var(--mds-motion-quick-ms) ease-out both;
+    animation: mds-ask-tip-in-reduced var(--mds-motion-duration-xs) ease-out both;
   }
 
   .mds-ask-tip--out {
-    animation: mds-ask-tip-out var(--mds-motion-quick-ms) ease-in both;
+    animation: mds-ask-tip-out var(--mds-motion-duration-xs) ease-in both;
   }
 }
 
@@ -234,7 +234,7 @@
    names it) with opacity + a 4px shift from the symbol's side (the
    bubble rises toward the symbol above it). */
 .mds-ask-tip--in {
-  animation: mds-ask-tip-in var(--mds-motion-fade-ms) ease-out both;
+  animation: mds-ask-tip-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
 }
 
 @keyframes mds-ask-tip-in {

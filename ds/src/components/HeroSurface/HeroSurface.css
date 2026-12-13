@@ -61,7 +61,7 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
-  animation: mds-hero-swap var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  animation: mds-hero-swap var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 /* 2.3 visual audit (أ): the DIGIT RUN never breaks — at 200% the whole+cents

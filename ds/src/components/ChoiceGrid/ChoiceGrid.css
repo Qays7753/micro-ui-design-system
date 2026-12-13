@@ -95,7 +95,7 @@
 /* The press: the shared press-in scale (ح01). */
 .mds-choice-cell:active,
 .mds-choice-cell[data-pressed] {
-  transform: scale(var(--mds-motion-press-in-scale-surface));
+  transform: scale(var(--mds-motion-press-scale-surface));
 }
 
 /* The disabled grid: every cell disabled-bg with disabled-fg. */

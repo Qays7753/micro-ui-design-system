@@ -12,7 +12,7 @@
   border-block: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   /* The selection swap fades in quickly (§3.5-5) — the remount replays
      this entry fade. */
-  animation: mds-month-select var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  animation: mds-month-select var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 @keyframes mds-month-select {
@@ -354,7 +354,7 @@
      (inset() interpolates) — M4's own allowance for clip-path
      «لكشف مساحة فقط». */
   clip-path: inset(0 0 0 0);
-  transition: clip-path var(--mds-motion-emphasized-ms) var(--mds-motion-emphasized-ease);
+  transition: clip-path var(--mds-motion-duration-lg) var(--mds-motion-ease-micro);
 }
 
 .mds-month-grid--collapsed .mds-month-body {
@@ -390,7 +390,7 @@
   border: none;
   background: none;
   cursor: pointer;
-  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 .mds-month-collapse:focus-visible {

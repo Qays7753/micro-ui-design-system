@@ -9,7 +9,8 @@
    API). The connected morph itself rides the header mark through the
    Web Animations API in the component (transform-only). */
 .mds-object-sheet .mds-sheet-panel {
-  animation: mds-object-fade var(--mds-motion-fade-ms) var(--mds-motion-quick-ease);
+  /* A8/F5.6: the opening fade rides the xs step (was fade 150). */
+  animation: mds-object-fade var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 @keyframes mds-object-fade {

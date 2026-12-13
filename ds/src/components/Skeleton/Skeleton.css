@@ -8,21 +8,21 @@
   background-color: var(--mds-color-skeleton);
   /* The never-stopping opacity pulse (23.10) — no shimmer, no
      gradient. */
-  animation: mds-skeleton-pulse var(--mds-motion-skeleton-pulse-ms)
-    var(--mds-motion-skeleton-pulse-ease) infinite;
+  animation: mds-skeleton-pulse var(--mds-motion-skeleton-pulse)
+    ease-in-out infinite;
 }
 
 @keyframes mds-skeleton-pulse {
   0% {
-    opacity: var(--mds-motion-skeleton-pulse-from);
+    opacity: var(--mds-motion-skeleton-from);
   }
 
   50% {
-    opacity: var(--mds-motion-skeleton-pulse-to);
+    opacity: var(--mds-motion-skeleton-to);
   }
 
   100% {
-    opacity: var(--mds-motion-skeleton-pulse-from);
+    opacity: var(--mds-motion-skeleton-from);
   }
 }
 

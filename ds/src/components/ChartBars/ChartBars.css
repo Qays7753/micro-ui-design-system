@@ -46,6 +46,15 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  /* A8/F5.6 (ح19): تلاشٍ للرسم كله — chart.appear, once, the whole
+     drawing at once (no growth, no stagger). */
+  animation: mds-chart-bars-in var(--mds-motion-chart-appear) var(--mds-motion-ease-micro)
+    both 1;
+}
+
+@keyframes mds-chart-bars-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .mds-chart-bars-bar {
@@ -56,25 +65,9 @@
   margin-inline: auto;
   border-radius: var(--mds-radius-2xs) var(--mds-radius-2xs) 0 0;
   background-color: var(--mds-role-chart-series);
-  /* 8.0: the first appearance rides motion.growth staggered ONCE
-     (animation-iteration-count 1); updates never remount, so no
-     replay (ق-ر4). */
-  animation: mds-chart-bars-grow var(--mds-motion-growth-ms) var(--mds-motion-growth-ease)
-    both 1;
-  animation-delay: calc(var(--mds-chart-bars-index, 0) * var(--mds-motion-stagger-ms));
-  transform-origin: bottom;
-}
-
-.mds-chart-bars-slot:nth-child(1) .mds-chart-bars-bar { --mds-chart-bars-index: 0; }
-.mds-chart-bars-slot:nth-child(2) .mds-chart-bars-bar { --mds-chart-bars-index: 1; }
-.mds-chart-bars-slot:nth-child(3) .mds-chart-bars-bar { --mds-chart-bars-index: 2; }
-.mds-chart-bars-slot:nth-child(4) .mds-chart-bars-bar { --mds-chart-bars-index: 3; }
-.mds-chart-bars-slot:nth-child(5) .mds-chart-bars-bar { --mds-chart-bars-index: 4; }
-.mds-chart-bars-slot:nth-child(6) .mds-chart-bars-bar { --mds-chart-bars-index: 5; }
-
-@keyframes mds-chart-bars-grow {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
+  /* A8/F5.6 (ح19): no per-bar growth and no stagger — the bars carry no
+     animation of their own; the WHOLE drawing fades in once on the
+     barzone below (updates never remount, so no replay — ق-ر4). */
 }
 
 /* The LATEST bar: chart-highlight (§8.1) — or highlight-negative when
@@ -180,7 +173,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mds-chart-bars-bar {
+  /* A8/§3.9 (الرسوم): the final state with NO animation — the gate's
+     reduced contract (BRIEF 23.14) stops animations outright; the chart
+     simply appears. */
+  .mds-chart-bars-barzone {
     animation: none;
   }
 }

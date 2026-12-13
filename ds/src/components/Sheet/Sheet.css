@@ -39,7 +39,8 @@
   border-radius: var(--mds-radius-lg) var(--mds-radius-lg) 0 0;
   box-shadow: var(--mds-elevation-float);
   overflow: hidden;
-  transition: transform var(--mds-motion-standard-ms) var(--mds-motion-standard-ease);
+  /* A8/F5.6 (ح05): the open rides duration.lg (was standard 240 — +120). */
+  transition: transform var(--mds-motion-duration-lg) var(--mds-motion-ease-micro);
   /* ت6 (1.7): content height between the sheet-height pair — 50% floor,
      92% ceiling (size.sheet-height = ["50%","92%"], not emitted as CSS
      vars; the panel's containing block is the full-viewport sheet root). */
@@ -134,12 +135,13 @@
    inline transform (drag offset or the closing target) is managed by
    the component; the class only supplies the exit transition. */
 .mds-sheet--closing .mds-sheet-panel {
-  transition: transform var(--mds-motion-exit-ms) var(--mds-motion-exit-ease);
+  /* A8/F5.6 (ح06): sheets close on exit.lg with the exit curve. */
+  transition: transform var(--mds-motion-exit-lg) var(--mds-motion-ease-exit);
 }
 
 .mds-sheet--closing .mds-sheet-scrim {
   opacity: 0;
-  transition: opacity var(--mds-motion-exit-ms) var(--mds-motion-exit-ease);
+  transition: opacity var(--mds-motion-exit-lg) var(--mds-motion-ease-exit);
 }
 
 /* Closed: the sheet rests fully below the fold without transition when

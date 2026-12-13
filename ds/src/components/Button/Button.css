@@ -127,7 +127,7 @@
 .mds-button--primary[data-pressed],
 .mds-button--secondary:active,
 .mds-button--secondary[data-pressed] {
-  transform: scale(var(--mds-motion-press-in-scale-button));
+  transform: scale(var(--mds-motion-press-scale-button));
 }
 
 /* ت3: the canvas-riding secondary presses to surface-pressed (its resting
@@ -235,7 +235,7 @@
   border-top-color: currentColor;
   border-right-color: currentColor;
   border-bottom-color: currentColor;
-  animation: mds-button-spin var(--mds-motion-spinner-ms) var(--mds-motion-spinner-ease) infinite;
+  animation: mds-button-spin var(--mds-motion-spinner) var(--mds-motion-ease-linear) infinite;
 }
 
 @keyframes mds-button-spin {
@@ -276,8 +276,8 @@
 /* ح25: the ✓ reveals left-to-right (the drawing direction of a check —
    never mirrored in RTL; the clip insets are physical). */
 .mds-button-check {
-  animation: mds-button-check-draw var(--mds-motion-check-draw-ms)
-    var(--mds-motion-check-draw-ease) 1 both;
+  animation: mds-button-check-draw var(--mds-motion-check-draw)
+    ease-out 1 both;
 }
 
 @keyframes mds-button-check-draw {

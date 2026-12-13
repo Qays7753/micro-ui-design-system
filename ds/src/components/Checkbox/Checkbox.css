@@ -25,8 +25,8 @@
   border: var(--mds-border-field) solid var(--mds-color-border-field);
   background: var(--mds-color-surface);
   color: var(--mds-color-on-anchor);
-  transition: background-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
-    border-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
+    border-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 /* Ticked: brand-anchor fill; the check draws with motion.check-draw. */
@@ -43,8 +43,8 @@
 .mds-checkbox--selected .mds-checkbox-box svg {
   opacity: 1;
   transform: scale(1);
-  transition: opacity var(--mds-motion-check-draw-ms) var(--mds-motion-check-draw-ease),
-    transform var(--mds-motion-check-draw-ms) var(--mds-motion-check-draw-ease);
+  transition: opacity var(--mds-motion-check-draw) ease-out,
+    transform var(--mds-motion-check-draw) ease-out;
 }
 
 /* The label column rides the shared .mds-control-text (base.css). */

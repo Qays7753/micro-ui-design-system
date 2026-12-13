@@ -21,7 +21,7 @@
   background-color: var(--mds-color-surface);
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   cursor: pointer;
-  transition: transform var(--mds-motion-press-in-ms) var(--mds-motion-press-in-ease);
+  transition: transform var(--mds-motion-duration-press) ease-out;
   /* base corners 8; the outer 28 corner per position below */
   border-radius: var(--mds-radius-sm);
   text-align: start;

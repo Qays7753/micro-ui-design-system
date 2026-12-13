@@ -267,8 +267,9 @@ describe('SlideToConfirm (BATCH2-SPECS §1.13)', () => {
     expect(container.querySelector('.mds-slide-confirm-check svg')).not.toBeNull();
     expect(container.querySelector('.mds-slide-confirm-check')).not.toBeNull();
     const css = readFileSync(join(__dirname, 'SlideToConfirm.css'), 'utf8');
-    expect(css).toContain('var(--mds-motion-check-draw-ms)');
-    expect(css).toContain('var(--mds-motion-check-draw-ease)');
+    expect(css).toContain('var(--mds-motion-check-draw)');
+    /* ح25 signs the curve: bare check-draw + ease-out (A8/F5.6). */
+    expect(css).toMatch(/var\(--mds-motion-check-draw\)\s+ease-out/);
   });
 
   it('back to idle: the handle returns to the start', () => {
@@ -291,9 +292,9 @@ describe('SlideToConfirm (BATCH2-SPECS §1.13)', () => {
     expect(css).toContain('var(--mds-color-on-anchor)');
     expect(css).toContain('var(--mds-color-disabled-bg)');
     expect(css).toContain('var(--mds-color-disabled-fg)');
-    expect(css).toContain('var(--mds-motion-standard-ms)');
+    expect(css).toContain('var(--mds-motion-duration-md)');
     expect(css).toContain('var(--mds-motion-hold-confirm-ms)');
-    expect(css).toContain('var(--mds-motion-spinner-ms)');
+    expect(css).toContain('var(--mds-motion-spinner)');
   });
 
   it('reduced motion rests the ring, the spinner and the check (§1.13 + motion levels)', () => {

@@ -8,12 +8,20 @@
   align-items: flex-start;
   gap: var(--mds-space-8);
   color: var(--mds-color-text-secondary);
-  animation: mds-ask-limit-in var(--mds-motion-fade-ms) linear;
+  animation: mds-ask-limit-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
 }
 
 @keyframes mds-ask-limit-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  /* ح37: opacity 0 → 1 and translateY(8px) → 0 on the sm step — the
+     distance rides the space scale (space-8), not a raw px. */
+  from {
+    opacity: 0;
+    translate: 0 var(--mds-space-8);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 .mds-ask-limit-icon,

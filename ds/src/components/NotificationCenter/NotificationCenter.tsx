@@ -117,9 +117,9 @@ export function NotificationCenter({
         const ms =
           typeof document !== 'undefined'
             ? parseFloat(
-                getComputedStyle(document.documentElement).getPropertyValue('--mds-motion-quick-ms'),
-              ) || 160
-            : 160;
+                getComputedStyle(document.documentElement).getPropertyValue('--mds-motion-duration-xs'),
+              ) || 120
+            : 120;
         const timer = setTimeout(() => {
           timers.current.delete(timer);
           setFading((cur) => {

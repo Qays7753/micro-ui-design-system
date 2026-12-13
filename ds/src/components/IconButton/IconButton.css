@@ -118,7 +118,7 @@
 .mds-icon-button--secondary:active,
 .mds-icon-button--secondary[data-pressed],
 .mds-icon-button--secondary.mds-icon-button--pressed {
-  transform: scale(var(--mds-motion-press-in-scale-button));
+  transform: scale(var(--mds-motion-press-scale-button));
 }
 
 .mds-icon-button--secondary:active .mds-icon-button-tile,

@@ -91,8 +91,10 @@ export function ObjectSheet({
     // The token duration/ease read from the computed style — never a
     // raw value in the source (ds-raw-values).
     const rootStyle = getComputedStyle(document.documentElement);
-    const ms = parseFloat(rootStyle.getPropertyValue('--mds-motion-emphasized-ms')) || 360;
-    const ease = rootStyle.getPropertyValue('--mds-motion-emphasized-ease').trim() || 'ease';
+    // A8/F5.6: the open transition reads the ladder's duration-lg (the
+    // old emphasized 360 kept its value under the lg name).
+    const ms = parseFloat(rootStyle.getPropertyValue('--mds-motion-duration-lg')) || 360;
+    const ease = rootStyle.getPropertyValue('--mds-motion-ease-micro').trim() || 'ease';
     target.animate(
       [
         { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },

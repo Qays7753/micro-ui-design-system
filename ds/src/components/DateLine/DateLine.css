@@ -41,7 +41,7 @@
   transform: rotate(0deg);
   /* ح39's dedicated tokens land with the motion addendum; the rotate
      rides the press duration until then (recorded in REPORT-B). */
-  transition: transform var(--mds-motion-press-in-ms) var(--mds-motion-press-in-ease);
+  transition: transform var(--mds-motion-duration-press) ease-out;
 }
 
 .mds-date-line-chevron--open {

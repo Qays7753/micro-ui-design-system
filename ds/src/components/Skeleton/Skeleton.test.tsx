@@ -22,8 +22,9 @@ describe('Skeleton (BRIEF 23.10, 1650)', () => {
 
   it('pulses with the motion tokens, never shimmer (23.10)', () => {
     const css = readFileSync(join(__dirname, 'Skeleton.css'), 'utf8');
-    expect(css).toContain('var(--mds-motion-skeleton-pulse-ms)');
-    expect(css).toContain('var(--mds-motion-skeleton-pulse-ease)');
+    expect(css).toContain('var(--mds-motion-skeleton-pulse)');
+    /* motion.skeleton's own curve — ease-in-out (F5.7's recorded reading). */
+    expect(css).toMatch(/var\(--mds-motion-skeleton-pulse\)\s+ease-in-out/);
     expect(css).toContain('infinite');
     expect(css).not.toMatch(/gradient\s*\(/i);
     expect(css).toContain('prefers-reduced-motion');

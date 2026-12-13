@@ -71,7 +71,7 @@
   border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-brand-anchor);
   box-shadow: 0 0 0 var(--mds-size-dot-unread-ring) var(--mds-color-surface);
-  transition: opacity var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 .mds-notification-dot--out {

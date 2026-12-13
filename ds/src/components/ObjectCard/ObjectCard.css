@@ -27,7 +27,7 @@
   color: inherit;
   text-align: start;
   width: 100%;
-  transition: transform var(--mds-motion-press-in-ms) var(--mds-motion-press-in-ease);
+  transition: transform var(--mds-motion-duration-press) ease-out;
 }
 
 /* With a next-step action the card reserves its space at the end; the

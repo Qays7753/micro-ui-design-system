@@ -57,7 +57,7 @@
    the scroller absorbs the width (§2.1 item 6). */
 .mds-quick-actions-chip:active,
 .mds-quick-actions-chip[data-pressed] {
-  transform: scale(var(--mds-motion-press-in-scale-button));
+  transform: scale(var(--mds-motion-press-scale-button));
 }
 
 .mds-quick-actions-chip--disabled {
@@ -260,7 +260,7 @@ a.mds-quick-actions-tile {
    press-scale. Both via data-pressed (usePress) and :active. */
 .mds-quick-actions-tile:active,
 .mds-quick-actions-tile[data-pressed] {
-  transform: scale(var(--mds-motion-press-in-scale-button));
+  transform: scale(var(--mds-motion-press-scale-button));
 }
 
 .mds-quick-actions-tile:active:not(.mds-quick-actions-tile--featured),
@@ -341,7 +341,7 @@ a.mds-quick-actions-tile {
 .mds-quick-actions-pair-primary:active,
 .mds-quick-actions-pair-primary[data-pressed] {
   background-color: var(--mds-color-brand-selected-bg);
-  transform: scale(var(--mds-motion-press-in-scale-button));
+  transform: scale(var(--mds-motion-press-scale-button));
 }
 
 .mds-quick-actions-pair-primary:disabled,

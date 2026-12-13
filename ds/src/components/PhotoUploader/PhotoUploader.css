@@ -121,21 +121,21 @@
    buttons (§1.11-4). */
 .mds-photo-photo[data-state='uploading'] .mds-photo-image,
 .mds-photo-photo--uploading .mds-photo-image {
-  animation: mds-photo-pulse var(--mds-motion-skeleton-pulse-ms)
-    var(--mds-motion-skeleton-pulse-ease) infinite;
+  animation: mds-photo-pulse var(--mds-motion-skeleton-pulse)
+    ease-in-out infinite;
 }
 
 @keyframes mds-photo-pulse {
   0% {
-    opacity: var(--mds-motion-skeleton-pulse-from);
+    opacity: var(--mds-motion-skeleton-from);
   }
 
   50% {
-    opacity: var(--mds-motion-skeleton-pulse-to);
+    opacity: var(--mds-motion-skeleton-to);
   }
 
   100% {
-    opacity: var(--mds-motion-skeleton-pulse-from);
+    opacity: var(--mds-motion-skeleton-from);
   }
 }
 
@@ -204,7 +204,7 @@
   transform: scale(var(--mds-motion-drag-lift-scale));
   box-shadow: var(--mds-elevation-float);
   z-index: 2;
-  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 /* The device picker's input: visually hidden, keyboard-bypassed. */

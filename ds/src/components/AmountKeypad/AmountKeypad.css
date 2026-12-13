@@ -22,7 +22,7 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  transition: background-color var(--mds-motion-quick);
+  transition: background-color var(--mds-motion-duration-xs);
 }
 
 .mds-keypad-key--pressed {

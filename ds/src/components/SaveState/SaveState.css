@@ -66,8 +66,8 @@
   stroke-dasharray: 500;
   fill: currentColor;
   fill-opacity: 0;
-  animation: mds-check-draw var(--mds-motion-check-draw-ms)
-    var(--mds-motion-check-draw-ease) forwards;
+  animation: mds-check-draw var(--mds-motion-check-draw)
+    ease-out forwards;
 }
 
 @keyframes mds-check-draw {

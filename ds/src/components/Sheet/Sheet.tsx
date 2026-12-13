@@ -48,7 +48,7 @@
  *   bare click is a ghost lives at MODULE level (#17: the per-instance
  *   witness missed the opening tap's own pointerdown and let its ghost
  *   click close the sheet it just opened). And the scrim ignores
- *   dismissal for motion.sheet-open-settle after the open (#16, the
+ *   dismissal for the ladder's duration.lg settle window after the
  *   owner's decision): the second tap of two fast taps on the opener —
  *   its pointer pair lands on the newborn scrim — cannot close the
  *   sheet the first tap opened.
@@ -85,6 +85,7 @@ if (typeof document !== 'undefined') {
 import { IconButton } from '../IconButton/index';
 import { Button } from '../Button/index';
 import { sidePanelsOnScreen } from '../../lib/side-panel-live';
+import { getToken } from '../../tokens/tokens';
 import type { SheetHandle, SheetProps } from './Sheet.types';
 import './Sheet.css';
 
@@ -257,7 +258,8 @@ export function Sheet({
     // not the fixed overlay root (which is full-screen).
     const el = sheetRef.current?.querySelector('.mds-sheet-panel') as HTMLElement | null;
     if (!el) return 0;
-    return el.getBoundingClientRect().height * 0.3;
+    // A8/F5.6 (ح07): the gesture family owns the dismiss thresholds.
+    return el.getBoundingClientRect().height * getToken('motion.gesture.sheet-dismiss-ratio');
   };
 
   /* §2.1.12 (A9): the inner navigation stack — every close path goes
@@ -386,7 +388,7 @@ export function Sheet({
     if (!dragging) return;
     setDragging(false);
     const pastDistance = dragY > threshold();
-    const fast = velocity.current > 0.6;
+    const fast = velocity.current > getToken('motion.gesture.sheet-dismiss-velocity');
     if (pastDistance || fast) {
       // Dismiss: KEEP the drag offset — the exit motion starts from
       // where the finger left it (و-2 item 30), not from a snapped-back 0.
@@ -496,12 +498,12 @@ export function Sheet({
   // feature sniffing (a constructor may exist while nobody dispatches).
   const scrimPointer = useRef<number | null>(null);
   // DIAGNOSIS #16 (the owner's decision): the newborn sheet's settle
-  // window — the scrim ignores dismissal for motion.sheet-open-settle
+  // window — the scrim ignores dismissal for motion.duration.lg
   // after the open, so the second tap of two fast taps on the opener
   // (its pointer pair lands on the scrim that now covers the opener)
   // cannot close the sheet the first tap opened. The duration is a
   // motion token read from the computed style (tokens.json →
-  // --mds-motion-sheet-open-settle-ms); an environment without the
+  // --mds-motion-duration-lg); an environment without the
   // library CSS computes nothing and the window is simply off — 0,
   // never a raw duration in the source.
   const openedAtRef = useRef(0);
@@ -517,7 +519,7 @@ export function Sheet({
     // exit duration does.
     const raw =
       getComputedStyle(document.documentElement).getPropertyValue?.(
-        '--mds-motion-sheet-open-settle-ms',
+        '--mds-motion-duration-lg',
       ) ?? '';
     const v = parseFloat(raw);
     quietMsRef.current = Number.isNaN(v) ? 0 : raw.includes('ms') ? v : v * 1000;

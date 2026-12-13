@@ -39,7 +39,7 @@ describe('Radio (ADDENDUM §3.2)', () => {
     expect(css).toContain('--mds-size-checkbox');
     expect(css).toContain('--mds-radius-full');
     expect(css).toContain('--mds-color-brand-anchor');
-    expect(css).toContain('--mds-motion-quick-ms');
+    expect(css).toContain('--mds-motion-duration-xs');
   });
 
   it('shows «اختر التسمية» under the surface on error (§3.2-4)', () => {

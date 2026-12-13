@@ -14,7 +14,7 @@
   border: var(--mds-border-field) solid var(--mds-color-border-field);
   padding-inline-start: var(--mds-layout-chip-padding);
   color: var(--mds-color-text-secondary);
-  transition: border-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: border-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 .mds-search-field:focus-within {
@@ -69,7 +69,7 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  animation: mds-search-clear-in var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  animation: mds-search-clear-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 .mds-search-field-clear--pressed {

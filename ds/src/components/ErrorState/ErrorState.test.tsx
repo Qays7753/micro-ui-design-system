@@ -73,7 +73,7 @@ describe('ErrorState (BATCH2-SPECS §1.21)', () => {
     expect(root.getAttribute('role')).toBe('status');
     const css = readFileSync(join(__dirname, 'ErrorState.css'), 'utf8');
     expect(css).toContain('mds-error-fade');
-    expect(css).toContain('var(--mds-motion-fade-ms)');
+    expect(css).toContain('var(--mds-motion-duration-sm)');
     expect(css).toContain('prefers-reduced-motion: reduce');
   });
 

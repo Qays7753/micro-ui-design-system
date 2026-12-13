@@ -33,7 +33,7 @@ describe('Checkbox (ADDENDUM §3.1)', () => {
     expect(css).toContain('--mds-size-checkbox');
     expect(css).toContain('--mds-radius-xs');
     expect(css).toContain('--mds-color-brand-anchor');
-    expect(css).toContain('--mds-motion-check-draw-ms');
+    expect(css).toContain('--mds-motion-check-draw');
   });
 
   it('shows the problem border and the fix-it line on error (ADDENDUM §3.1-4)', () => {
