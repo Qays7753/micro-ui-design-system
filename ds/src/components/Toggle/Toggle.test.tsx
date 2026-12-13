@@ -29,7 +29,12 @@ describe('Toggle (ADDENDUM §1.7)', () => {
     expect(css).toContain('--mds-size-toggle-track-52');
     expect(css).toContain('--mds-size-toggle-track-32');
     expect(css).toContain('--mds-size-toggle-thumb');
-    expect(css).toContain('--mds-motion-quick-ms');
+    // F5.6 (#74): the ladder's own names, and the thumb rides transform
+    expect(css).toContain('--mds-motion-duration-xs');
+    expect(css).toContain('--mds-motion-ease-micro');
+    expect(css).toContain('transform: translateX');
+    expect(css).not.toContain('transition: inline-size');
+    expect(css).not.toContain('--mds-motion-quick');
     expect(css).toContain('--mds-color-brand-anchor');
   });
 
