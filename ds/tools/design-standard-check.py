@@ -138,12 +138,25 @@ ROLE_TABS = {
 # استثناء فيها. الرحلات أدناه (SIM_JOURNEYS) هي «كيف يصل المستخدم» إلى
 # كل شاشة بلمسات حقيقية؛ شاشة بلا رحلة تُسجَّل «غير مغطاة بالجولة»
 # فتفشل الأداة حتى تُحدَّث الرحلة أو تُحذف الشاشة.
+# استثناءان موثقان (الوكيل الثالث، S-مراجع): driverApplyStatus و
+# driverWelcome يُجَسّان داخل مفتاح driverApply نفسه بعد الإرسال/القرار
+# (أسلاك D-03/D-04 — المقدمة تعرض حالته والقبول ترحيبه)، ومفتاحاهما
+# المستقلان لا يصلهما مستخدم إلا بإكمال نموذج الثماني خطوات — ورحلات
+# الأداة لمسٌ فقط لا تعبّئ حقولاً؛ فمفتاحاهما خارج قائمة الجولة
+# ومحتواهما مغطى باختبارات الوحدة ورحلة touch_audit للجلسة الكاملة.
 SIM_SCREENS = [
     "today", "finance", "orders", "movements", "delivery",
     "settingsProject", "settingsApp", "settingsAccount",
     "driverOrders", "myJobs", "driverLog", "driverMine", "driverBooking",
     "driverFile", "bookingDetail", "bookingForm", "balances",
     "deliveryAdmin", "market", "myListings", "review", "reports", "drivers",
+    # ── S-سائق (خطة 1.3 — أضافها الوكيل الثالث مع رحلاتها) ──
+    "driverApply", "driverApplyForm", "driverPrices", "driverEdit",
+    # ── S-مراجع (خطة 1.4 و1.5 — أضافها الوكيل الثالث مع رحلاتها) ──
+    "usageChoice", "quickProject", "notificationsSetup",
+    "adminDriverRequests", "adminDriverReview", "adminDriverRecord",
+    "adminSuspend", "adminHoldings", "adminBooking", "adminSignals",
+    "adminDocs", "adminRoad", "adminProject",
 ]
 
 # شاشات التبويب لكل دور (خارجها: فرعية/عمق — الفحص 40: بلا TabBar) مع
@@ -169,8 +182,10 @@ SIM_JOURNEYS = {
         # «الحركات»: زر «الكل» في قسمها (data-section-kind=history في المالية)
         "movements": ('.mds-tab-bar button:has-text("المالية")',
                       '[data-section-kind="history"] .mds-section-see-all'),
-        # «مبالغ لدى السائقين»: زر صف الأفعال في «التوصيل» (يظهر حين يوجد رصيد)
+        # «مبالغ لدى السائقين»: زر صف الأفعال في جزء «حجوزاتي» من
+        # «التوصيل» (الافتراضي «السائقون» — الزر لا يظهر إلا في حجوزاتي)
         "balances": ('.mds-tab-bar button:has-text("التوصيل")',
+                     '[data-sim-screen] button:has-text("حجوزاتي")',
                      '[data-sim-screen] button:has-text("مبالغ لدى السائقين")'),
         # ملف السائق: بطاقة سائق من «السائقون» في «التوصيل»
         "driverFile": ('.mds-tab-bar button:has-text("التوصيل")',
@@ -186,14 +201,80 @@ SIM_JOURNEYS = {
                         '[data-sim-screen] button:has-text("السائقون")',
                         '[data-sim-screen] .mds-driver-card',
                         '.sim-actionbar-host .mds-action-bar button'),
+        # S-سائق (خطة 1.3): التقديم من لوحة المالك — والإشعارات من صفّها
+        # في اللوحة (G-05 — خطة 1.4).
+        "driverApply": ('.mds-project-switcher',
+                        '.mds-side-panel .mds-object-row:has-text("قدّم كسائق")'),
+        "driverApplyForm": ('.mds-project-switcher',
+                            '.mds-side-panel .mds-object-row:has-text("قدّم كسائق")',
+                            'button:has-text("ابدأ التقديم")'),
+        "notificationsSetup": ('.mds-project-switcher',
+                                '.mds-side-panel .mds-object-row:has-text("الإشعارات")'),
     },
     "driver": {
         "driverBooking": ('.mds-tab-bar button:has-text("عملي")',
                           '[data-sim-screen] .mds-order-row'),
+        # S-سائق (خطة 1.3): أسعاري وعدّل معلوماتي من «ملفي»، والإشعارات
+        # من صفّها في اللوحة (G-05 — خطة 1.4).
+        "driverPrices": ('.mds-tab-bar button:has-text("ملفي")',
+                         'button:has-text("اعرض كل الأسعار وعدّلها")'),
+        "driverEdit": ('.mds-tab-bar button:has-text("ملفي")',
+                       'button:has-text("عدّل معلوماتي")'),
+        "notificationsSetup": ('.mds-project-switcher',
+                                '.mds-side-panel .mds-object-row:has-text("الإشعارات")'),
     },
-    "supplier": {},
-    "reviewer": {},
-    "guest": {},
+    "supplier": {
+        # S-مراجع (الوكيل الثالث): مبدّل المورد «إعلاناتي/السوق» — الافتراضي
+        # إعلاناتي والسوق جزؤه الآخر.
+        "myListings": ('.mds-segmented button:has-text("إعلاناتي")',),
+        "market": ('.mds-segmented button:has-text("السوق")',),
+    },
+    "reviewer": {
+        # S-مراجع (خطة 1.5): شاشات الإدارة من مهام A-01 (تبويب «التوصيل»)
+        # — كل خطوة لمسة حقيقية كما في touch_audit.
+        "adminSignals": ('.mds-tab-bar button:has-text("التوصيل")',
+                         '.mds-surface .sim-rows .mds-object-row:has-text("الإشارات المتكررة")'),
+        "adminDocs": ('.mds-tab-bar button:has-text("التوصيل")',
+                      '.mds-surface .sim-rows .mds-object-row:has-text("الوثائق")'),
+        "adminRoad": ('.mds-tab-bar button:has-text("التوصيل")',
+                      '.mds-surface .sim-rows .mds-object-row:has-text("طلبات سائق لطريق")'),
+        "adminDriverRequests": ('.mds-tab-bar button:has-text("التوصيل")',
+                                '.mds-surface .sim-rows .mds-object-row:has-text("طلبات السائقين")'),
+        "adminDriverReview": ('.mds-tab-bar button:has-text("التوصيل")',
+                              '.mds-surface .sim-rows .mds-object-row:has-text("طلبات السائقين")',
+                              '.sim-rows .mds-object-row:has-text("يزن القضاة")'),
+        "adminHoldings": ('.mds-tab-bar button:has-text("التوصيل")',
+                          '.mds-surface .sim-rows .mds-object-row:has-text("حجوزات لدى الإدارة")'),
+        "adminBooking": ('.mds-tab-bar button:has-text("التوصيل")',
+                         '.mds-surface .sim-rows .mds-object-row:has-text("حجوزات لدى الإدارة")',
+                         '.sim-rows .mds-object-row:has-text("20815")'),
+        # المشروع من الإشارات المتكررة (صف الريف المعلَّم) — مسار لمس خالص
+        # (البحث يحتاج تعبئة ورحلات الأداة لمس فقط).
+        "adminProject": ('.mds-tab-bar button:has-text("التوصيل")',
+                         '.mds-surface .sim-rows .mds-object-row:has-text("الإشارات المتكررة")',
+                         '.sim-rows .mds-object-row:has-text("حلويات بيت الريف")'),
+        "adminDriverRecord": ('.mds-tab-bar button:has-text("السائقون")',
+                              '.sim-rows .mds-object-row:has-text("عمر الزعبي")'),
+        "adminSuspend": ('.mds-tab-bar button:has-text("السائقون")',
+                         '.sim-rows .mds-object-row:has-text("عمر الزعبي")',
+                         'button:has-text("أوقف السائق")'),
+        "notificationsSetup": ('.mds-project-switcher',
+                                '.mds-side-panel .mds-object-row:has-text("الإشعارات")'),
+    },
+    "guest": {
+        # S-مراجع (خطة 1.4): من دليل الزائر إلى بوابة الدخول فاختيار
+        # الاستعمال (G-01) فالمشروع السريع (V-04).
+        "usageChoice": ('.mds-segmented button:has-text("دليل السائقين")',
+                        '.mds-driver-card:has-text("عمر الزعبي")',
+                        'button:has-text("احجز توصيلاً")',
+                        'button:has-text("أنشئ حسابًا")'),
+        "quickProject": ('.mds-segmented button:has-text("دليل السائقين")',
+                         '.mds-driver-card:has-text("عمر الزعبي")',
+                         'button:has-text("احجز توصيلاً")',
+                         'button:has-text("أنشئ حسابًا")',
+                         'label.mds-radio-row:has-text("لدي مشروع")',
+                         'button:has-text("متابعة")'),
+    },
 }
 
 # ---------------------------------------------------------------------------
@@ -1392,7 +1473,15 @@ def run_sim(gate, page, tokens, classes, args, engine):
                         screens = [s for s in screens if s in args.screens]
                     unreached = []
                     for screen in screens:
-                        ok = _goto_screen(page, role, screen)
+                        # رحلة قد ترمي استثناءً (عنصر لا يستقبل اللمس أصلاً
+                        # كخلل مكوّن موثق) — يُسجَّل الشاشة غير مغطاة وتكمل
+                        # الجولة، لا انهيار الأداة كلها (قوة لا إضعاف: الفشل
+                        # يسجل باسمه).
+                        try:
+                            ok = _goto_screen(page, role, screen)
+                        except Exception as exc:
+                            ok = False
+                            print(f"  [walk] {screen}: EXCEPTION {type(exc).__name__}", flush=True)
                         import os as _os
                         if _os.environ.get("DS_WALK_DEBUG"):
                             print(f"  [walk] {screen}: ok={ok} now={current_screen(page)}", flush=True)
@@ -1436,15 +1525,20 @@ def _role_has_screen(role, screen):
     # الشاشات الفرعية والعمق لكل دور (خريطة 5.1 الحالية)
     if role == "owner":
         return screen in ("movements", "balances", "driverFile", "bookingDetail",
-                          "bookingForm", "settingsProject", "settingsApp", "settingsAccount")
+                          "bookingForm", "settingsProject", "settingsApp", "settingsAccount",
+                          "driverApply", "driverApplyForm", "notificationsSetup")
     if role == "driver":
-        return screen in ("driverBooking", "settingsApp", "settingsAccount")
+        return screen in ("driverBooking", "settingsApp", "settingsAccount",
+                          "driverPrices", "driverEdit", "notificationsSetup")
     if role == "supplier":
         return screen in ("settingsApp", "settingsAccount", "myListings", "market")
     if role == "reviewer":
-        return screen in ("settingsApp", "settingsAccount")
+        return screen in ("settingsApp", "settingsAccount", "notificationsSetup",
+                          "adminDriverRequests", "adminDriverReview", "adminDriverRecord",
+                          "adminSuspend", "adminHoldings", "adminBooking", "adminSignals",
+                          "adminDocs", "adminRoad", "adminProject")
     if role == "guest":
-        return screen == "market"
+        return screen in ("market", "usageChoice", "quickProject")
     return False
 
 
@@ -1484,6 +1578,11 @@ def _goto_screen(page, role, screen):
         if tab_keys and current_screen(page) not in tab_keys:
             if not _goto_screen(page, role, tab_keys[0]):
                 return False
+        # ورقة مفتوكة من خطوة سابقة تغطي مربع الحساب — تُغلق أولًا (لا
+        # يصل الضغط إلى الشريط تحتها).
+        page.evaluate(
+            "() => { const s = document.querySelector('.mds-sheet'); if (s) { const b = s.querySelector('.mds-sheet-close button') || [...s.querySelectorAll('button')].find((x) => /إغلاق|رجوع/.test(x.textContent)); if (b) b.click(); } }")
+        page.wait_for_timeout(700)
         tap(page, ".mds-project-switcher", "مربع الحساب")
         page.wait_for_selector(".mds-side-panel, .mds-sheet", timeout=6000)
         page.wait_for_timeout(600)
@@ -1493,6 +1592,10 @@ def _goto_screen(page, role, screen):
         tap(page, f'.mds-side-panel .mds-object-row:has-text("{row}"), '
                   f'.mds-sheet .mds-object-row:has-text("{row}")', row)
         return wait_screen(page, screen)
+    # الشاشة غير التبويبية التي نحن فيها أصلاً (كمستقر الدخول للمورد):
+    # الرحلة لاحقة قد تترك المستخدم في شاشته — الوصول تحقق لا يحتاج لمسة.
+    if current_screen(page) == screen:
+        return True
     journey = SIM_JOURNEYS.get(role, {}).get(screen)
     if journey is None:
         return False
