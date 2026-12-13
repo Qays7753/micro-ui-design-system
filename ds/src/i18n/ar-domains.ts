@@ -445,6 +445,8 @@ export const arDomains = {
   'ask.close': { kind: 'button', text: 'أغلق Ask Micro' },
   'ask.historyTitle': { kind: 'button', text: 'المحادثات السابقة' },
   'ask.button_name': { kind: 'button', text: 'اسأل مايكرو' },
+  'ask.fieldPlaceholder': { kind: 'placeholder', text: 'اكتب سؤالك…' },
+  'ask.stopAnswer': { kind: 'button', text: 'أوقف الإجابة' },
   'ask.offline': { kind: 'error', text: 'الاتصال انقطع.' },
   'ask.thinkingSr': { kind: 'screen-reader', text: 'يعمل Micro على الجواب' },
   'sr.howCalculated': { kind: 'screen-reader', text: 'كيف حُسبت {label}' },

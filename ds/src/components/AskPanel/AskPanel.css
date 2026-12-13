@@ -36,26 +36,40 @@
   min-block-size: 0;
 }
 
-/* The writing area: the hairline top border in surface-edge (23.16). */
+/* The writing area (K2.5): stays glued above the keyboard — the safe
+   area or keyboard below it (27.3, the ActionBar rule's own). */
 .mds-ask-panel-writing {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-8);
   padding-block: var(--mds-layout-toast-padding-block);
+  padding-block-end: calc(var(--mds-layout-toast-padding-block) + var(--mds-safe-bottom));
   padding-inline: var(--mds-layout-sheet-padding);
-  border-block-start: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
 }
 
-/* The composed field: 1 → 4 lines, the growth capped by the line
-   height token (no JS px math — the token owns the type's rhythm).
-   No `resize` property: the iOS Safari support lint — the field's
-   growth is content-driven and capped. */
+/* The box (K2.5): surface floor, surface-edge hairline, radius.xl, NO
+   shadow; the screen's margins ride the writing area's own padding
+   (layout.sheet-padding = the screen margin floor). One row: the
+   field grows inside, the trailing button glued to the box's bottom
+   end. */
+.mds-ask-panel-box {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--mds-space-8);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-field) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-xl);
+  padding: var(--mds-space-8);
+}
+
+/* The composed field: 1 → quality.ask-input-max-lines lines, the
+   growth capped by the line-height token (no JS px math), NO resize
+   handle (the iOS Safari support lint). 16px floor rides type.body. */
 .mds-ask-panel-field {
+  flex: 1 1 auto;
   inline-size: 100%;
   box-sizing: border-box;
-  min-block-size: calc(var(--mds-type-body-line) + var(--mds-space-16));
+  min-block-size: var(--mds-type-body-line);
   max-block-size: calc(4 * var(--mds-type-body-line));
   overflow-y: auto;
+  resize: none;
 }
 
 .mds-ask-panel-actions {
@@ -63,4 +77,49 @@
   align-items: center;
   justify-content: flex-end;
   gap: var(--mds-space-8);
+  flex: none;
+}
+
+/* The K2.5 trailing buttons: mic and stop ride the SAME terracotta
+   fill (Decision 17); send fills brand-signal-text with an on-anchor
+   icon. The 48 touch stays the IconButton's own. */
+.mds-ask-panel-send.mds-icon-button,
+.mds-ask-panel-stop.mds-icon-button {
+  background-color: var(--mds-color-brand-signal-text);
+  border-color: var(--mds-color-brand-signal-text);
+}
+
+.mds-ask-panel-send.mds-icon-button:active,
+.mds-ask-panel-stop.mds-icon-button:active,
+.mds-ask-panel-send.mds-icon-button[data-pressed],
+.mds-ask-panel-stop.mds-icon-button[data-pressed] {
+  /* The terracotta family carries no pressed step (its roles are marks,
+     not actions — F6); the press answers on the rim instead: the border
+     flashes the pressed-on-canvas token. 23.2: a computed change, honest
+     and token-pure. */
+  border-color: var(--mds-role-pressed-on-canvas);
+}
+
+.mds-ask-panel-send.mds-icon-button svg,
+.mds-ask-panel-stop.mds-icon-button svg {
+  color: var(--mds-color-on-anchor);
+}
+
+/* K2.1 presentation="screen" (A6): the ask SHEET becomes the full-screen
+   depth — 100% of the window, flat crown (the screen is a depth, not a
+   card), the canvas floor stays, the TabBar under it is covered, no
+   handle and no drag zone. The header keeps the ask anatomy (chip +
+   history + close); Sheet's size=full was rejected because it owns a
+   «رجوع» context-bar header (§3.5) — the wrong anatomy here. */
+.mds-ask-panel-sheet--screen.mds-sheet .mds-sheet-panel {
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  padding-block-start: var(--mds-safe-top);
+}
+
+.mds-ask-panel-sheet--screen.mds-sheet .mds-sheet-grab {
+  display: none;
 }
