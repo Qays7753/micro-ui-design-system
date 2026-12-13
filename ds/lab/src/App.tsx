@@ -2587,16 +2587,20 @@ export function App() {
         {/* ---- EmptyState (BRIEF 23.7 + 1.7 t9): no ghost rows, start-aligned ---- */}
         <section className="lab-section" id="empty-state">
           <h2 className="lab-title">{t('lab.h.emptyState')}<span className="lab-tech">{t('title.emptyState')}</span></h2>
+          {/* K6 (القرار 48) في كل عينات القسم: علامة دائرة 48 tint
+              بأيقونة الكائن — الحركات فراغها fund-wallet (جدول K6 صف 2)،
+              والسطر بلا أيقونة (W5) ليس شكل EmptyState الكاملة فلا عينة
+              له هنا. */}
           <div className="lab-row lab-row--full" data-ds-check="empty-state">
             <span className="lab-label">{t('state.default')}</span>
             <div className="lab-empty-stage">
-              <EmptyState label={t('empty.movements')} />
+              <EmptyState label={t('empty.movements')} icon={<FundWalletIcon size={24} />} />
             </div>
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('empty.oneButtonMax')}</span>
             <div className="lab-empty-stage">
-              <EmptyState label={t('empty.movements')} trailing={<Button variant="secondary" mode="canvas" data-ds-exempt="" onClick={() => setSheetOpen(true)}>{t('button.recordMovement')}</Button>} />
+              <EmptyState label={t('empty.movements')} icon={<FundWalletIcon size={24} />} trailing={<Button variant="secondary" mode="canvas" data-ds-exempt="" onClick={() => setSheetOpen(true)}>{t('button.recordMovement')}</Button>} />
             </div>
           </div>
         </section>

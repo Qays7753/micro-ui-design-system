@@ -172,7 +172,7 @@
    surface-pressed) — usePress's class and the native :active. */
 .mds-listing-card--market:active,
 .mds-listing-card--market.mds-listing-card--pressed {
-  transform: scale(var(--mds-motion-press-in-scale-surface));
+  transform: scale(var(--mds-motion-press-scale-surface));
   background-color: var(--mds-color-surface-pressed);
 }
 
@@ -242,11 +242,11 @@
   inset: calc((var(--mds-size-touch-min) - var(--mds-size-overlay-button)) / 2);
   border-radius: 50%;
   background-color: var(--mds-color-toast-bg);
-  transition: transform var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 .mds-listing-card-save:active::before {
-  transform: scale(var(--mds-motion-press-in-scale-button));
+  transform: scale(var(--mds-motion-press-scale-button));
 }
 
 /* ds-states (23.2): the pressed and disabled elements themselves must
@@ -283,7 +283,7 @@
 .mds-listing-card-save-icon-regular,
 .mds-listing-card-save-icon-filled {
   display: inline-flex;
-  transition: opacity var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 .mds-listing-card-save-icon-filled {
