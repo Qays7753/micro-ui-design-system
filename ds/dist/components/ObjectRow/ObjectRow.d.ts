@@ -1,3 +1,3 @@
 import type { ObjectRowProps } from './ObjectRow.types';
 import './ObjectRow.css';
-export declare function ObjectRow({ leading, tone, label, caption, value, trailing, onPress, landed, disabled, className, id, style, ref, ...rest }: ObjectRowProps): import("react").JSX.Element;
+export declare function ObjectRow({ leading, tone, label, caption, value, trailing, selected, onPress, landed, disabled, className, id, style, ref, ...rest }: ObjectRowProps): import("react").JSX.Element;
