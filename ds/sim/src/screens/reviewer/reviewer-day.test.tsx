@@ -27,7 +27,7 @@ async function clickEl(el: Element) {
   await press(el);
 }
 
-async function reviewer(tab: 'المراجعة' | 'البلاغات' | 'السائقون' = 'المراجعة') {
+async function reviewer(tab: 'المراجعة' | 'البلاغات' | 'السائقون' | 'التوصيل' = 'المراجعة') {
   render(
     <SimProvider>
       <App />
