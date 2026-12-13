@@ -104,6 +104,28 @@ export function DriverRequestsScreen() {
   }
   const days = [...byDay.entries()].sort(([a], [b]) => a.localeCompare(b));
 
+  // خطة 1.3 (D-05): صف الأفعال بزر واحد «وافق على الكل» حين يوجد أكثر
+  // من طلب — يفتح D-07 (ورقة لكل مشروع في يوم، 3.3) على أكبر مجموعة
+  // (تعادلاً: اليوم الأقرب). tone="anchor" ينتظر ds-v0.8.0 (†).
+  let acceptAllGroup: { day: string; project: string; n: number } | null = null;
+  for (const [day, rows] of byDay) {
+    const byProject = new Map<string, Booking[]>();
+    for (const b of rows) {
+      const list = byProject.get(b.project) ?? [];
+      list.push(b);
+      byProject.set(b.project, list);
+    }
+    for (const [project, list] of byProject) {
+      if (list.length < 2) continue;
+      const dayOrder = days.findIndex(([d]) => d === day);
+      const better =
+        !acceptAllGroup ||
+        list.length > acceptAllGroup.n ||
+        (list.length === acceptAllGroup.n && dayOrder < days.findIndex(([d]) => d === acceptAllGroup!.day));
+      if (better) acceptAllGroup = { day, project, n: list.length };
+    }
+  }
+
   return (
     <>
       <DriverPinnedBanner />
@@ -118,6 +140,23 @@ export function DriverRequestsScreen() {
           </span>
         }
       />
+      {/* P6.1 (خطة 1.3 D-05): صف أفعال بزر واحد — «وافق على الكل» حين
+          يوجد أكثر من طلب (بلا أزرار داخل رؤوس المجموعات — الفعل نفسه
+          في مكان واحد). زر secondary عادي؛ anchor† ينتظر ds-v0.8.0. */}
+      {acceptAllGroup ? (
+        <div className="sim-actions-row" role="group" aria-label="إجراءات الطلبات">
+          <Button
+            variant="secondary"
+            size="sm"
+            mode="canvas"
+            onPress={() =>
+              dispatch({ type: 'ui/openSheet', id: `acceptAll:${acceptAllGroup!.day}:${acceptAllGroup!.project}` })
+            }
+          >
+            وافق على الكل
+          </Button>
+        </div>
+      ) : null}
       {requests.length === 0 ? (
         <div className="sim-delivery-empty">
           <p>{paused ? 'أوقفت استقبال الطلبات، فلا تظهر في الدليل.' : 'لا توجد طلبات جديدة.'}</p>
@@ -145,10 +184,8 @@ export function DriverRequestsScreen() {
                   {
                     label: PROJECTS.find((p) => p.id === project)?.name ?? project,
                     time: `${list.length} طلبات`,
-                    onPress:
-                      list.length >= 2
-                        ? () => dispatch({ type: 'ui/openSheet', id: `acceptAll:${list[0]!.deliveryDate}:${project}` })
-                        : undefined,
+                    // خطة 1.3: رأس المجموعة بلا ضغط — «وافق على الكل»
+                    // في صف الأفعال وحده تحت البطل.
                   },
                   ...list.map((b) => ({
                     label: bookingNumber(b.id),

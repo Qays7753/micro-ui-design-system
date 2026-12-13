@@ -8,7 +8,7 @@
  */
 import { useEffect, useState } from 'react';
 import { scrollToTopOf } from '../motion/scrollRestore';
-import type { ReactNode } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import {
   AskAboutThis,
   AskButton,
@@ -16,6 +16,7 @@ import {
   ChartIcon,
   ContextBar,
   DataTable,
+  DriverIcon,
   IconButton,
   Money,
   NotificationsButton,
@@ -26,6 +27,8 @@ import {
   OpSaleIcon,
   ProjectSwitcher,
   QuickActions,
+  ReportIcon,
+  ReviewIcon,
   Surface,
   TabBar,
   TabBarTab,
@@ -38,6 +41,7 @@ import {
   NavOrdersIcon,
   NavTodayIcon,
 } from '@micro/ds';
+import type { IconSize } from '@micro/ds';
 import { PROJECTS, REEF, SIM_TODAY, FUNDS, debtAgeWord, fundBalance, orderStatusOf, totalBalance, visibleListings } from '../data';
 import type { Debt, Delivery, Movement, Order } from '../data/types';
 import { dateDisplay, time12 } from '../format';
@@ -260,16 +264,17 @@ export function ContextBarShell({ backTo, variant = 'sub' }: { backTo?: string; 
   );
 }
 
-/** The owner's TabBar (§5.1: خمسة عناصر بترتيب اللوحة أ/ب). */
+/** The owner's TabBar (§5.1: خمسة عناصر بترتيب اللوحة أ/ب) — K7
+ *  (القرار 49): المكوّن نفسه يختار وزن الأيقونة من selected. */
 export function OwnerTabBar() {
   const { tabOrder, ui } = useSim();
   const dispatch = useSimDispatch();
-  const items: Array<{ key: Screen; label: string; icon: ReactNode }> = [
-    { key: 'finance', label: 'المالية', icon: <NavFinanceIcon size={24} /> },
-    { key: 'orders', label: 'الطلبات', icon: <NavOrdersIcon size={24} /> },
-    { key: 'today', label: tabOrder === 'a' ? 'اليوم' : 'مشروعي الآن', icon: <NavTodayIcon size={24} /> },
-    { key: 'delivery', label: 'التوصيل', icon: <NavDeliveryIcon size={24} /> },
-    { key: 'market', label: 'السوق', icon: <NavMarketIcon size={24} /> },
+  const items: Array<{ key: Screen; label: string; icon: ComponentType<{ size?: IconSize; weight?: 'regular' | 'fill'; className?: string }> }> = [
+    { key: 'finance', label: 'المالية', icon: NavFinanceIcon },
+    { key: 'orders', label: 'الطلبات', icon: NavOrdersIcon },
+    { key: 'today', label: tabOrder === 'a' ? 'اليوم' : 'مشروعي الآن', icon: NavTodayIcon },
+    { key: 'delivery', label: 'التوصيل', icon: NavDeliveryIcon },
+    { key: 'market', label: 'السوق', icon: NavMarketIcon },
   ];
   const order = tabOrder === 'a' ? [items[2]!, items[0]!, items[1]!, items[3]!, items[4]!] : items;
   // بند 1 — القائمة والتقويم طريقتا عرض لنفس شاشة الطلبات: ui.screen يبقى orders.
@@ -288,7 +293,7 @@ export function OwnerTabBar() {
         <TabBarTab
           key={item.key}
           label={item.label}
-          leading={item.icon}
+          icon={item.icon}
           selected={i === (index < 0 ? 2 : index)}
           onPress={active(item.key)}
         />
@@ -298,15 +303,16 @@ export function OwnerTabBar() {
 }
 
 /** The reviewer's TabBar (§5.1 + A-01: المراجعة، البلاغات، السائقون،
- *  التوصيل — رابعًا في المجموعة 4: مهام التوصيل للمشرف). */
+ *  التوصيل — رابعًا في المجموعة 4: مهام التوصيل للمشرف) — K7: أيقونة
+ *  لكل تبويب كما في المختبر (review/report/driver/nav-delivery). */
 export function ReviewerTabBar() {
   const { ui } = useSim();
   const dispatch = useSimDispatch();
-  const items: Array<{ key: Screen; label: string }> = [
-    { key: 'review', label: 'المراجعة' },
-    { key: 'reports', label: 'البلاغات' },
-    { key: 'drivers', label: 'السائقون' },
-    { key: 'deliveryAdmin', label: 'التوصيل' },
+  const items: Array<{ key: Screen; label: string; icon: ComponentType<{ size?: IconSize; weight?: 'regular' | 'fill'; className?: string }> }> = [
+    { key: 'review', label: 'المراجعة', icon: ReviewIcon },
+    { key: 'reports', label: 'البلاغات', icon: ReportIcon },
+    { key: 'drivers', label: 'السائقون', icon: DriverIcon },
+    { key: 'deliveryAdmin', label: 'التوصيل', icon: NavDeliveryIcon },
   ];
   const index = Math.max(0, items.findIndex((i) => i.key === ui.screen));
   // ر-17: الضغط على التبويب النشط يعيد إلى الأعلى.
@@ -320,6 +326,7 @@ export function ReviewerTabBar() {
         <TabBarTab
           key={item.key}
           label={item.label}
+          icon={item.icon}
           selected={i === index}
           onPress={active(item.key)}
         />

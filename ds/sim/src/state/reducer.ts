@@ -505,10 +505,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // الأم ويحاصر المستخدم)؛ التبويب يصفّر السلسلة كلها. from الصريح
       // (7191b507) يستبدل رأس السلسلة كما كان يستبدل prevScreen وحده.
       const kind = action.kind ?? 'tab';
+      // §9.0 (تبويب «سجلّي»): فتح السجل يمسح نقطة «تقييم جديد لم يره».
+      const seenLog = action.screen === 'driverLog' ? { driverRatingsUnread: false } : {};
       if (kind === 'tab') {
         return {
           ...state,
-          ui: { ...state.ui, screen: action.screen, navKind: 'tab', prevScreen: null, navStack: [] },
+          ui: { ...state.ui, screen: action.screen, navKind: 'tab', prevScreen: null, navStack: [], ...seenLog },
         };
       }
       // forward — دفع الشاشة المغادَرة (أو from الصريح) على السلسلة.
@@ -521,6 +523,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
           navKind: 'forward',
           prevScreen: from,
           navStack: [...state.ui.navStack, from],
+          ...seenLog,
         },
       };
     }

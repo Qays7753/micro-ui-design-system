@@ -3788,6 +3788,10 @@ export declare const arBase: {
         readonly kind: "button";
         readonly text: "سلّح الدعوة";
     };
+    readonly 'ask.inviteTip': {
+        readonly kind: "sentence";
+        readonly text: "اسأل مايكرو";
+    };
     readonly 'ask.disarmInvite': {
         readonly kind: "button";
         readonly text: "أنزل السلاح";
@@ -9889,6 +9893,10 @@ export declare const ar: {
     'ask.armInvite': {
         readonly kind: "button";
         readonly text: "سلّح الدعوة";
+    };
+    'ask.inviteTip': {
+        readonly kind: "sentence";
+        readonly text: "اسأل مايكرو";
     };
     'ask.disarmInvite': {
         readonly kind: "button";

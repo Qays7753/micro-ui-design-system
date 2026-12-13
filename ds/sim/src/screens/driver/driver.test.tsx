@@ -128,3 +128,56 @@ describe('المجموعة 4 — واجهة السائق (الجزء 9)', () => 
     expect(screen.getAllByText('تستقبل الطلبات').length).toBeGreaterThanOrEqual(1);
   });
 });
+
+test('D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط', async () => {
+  window.localStorage.clear();
+  // المالك يحجز توصيلاً ثانياً عند عمر — الطلب الأول B-20931 (الياسمين،
+  // اليوم 27/11) في البذرة، والحجز الجديد بنفس المشروع واليوم.
+  renderApp();
+  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!);
+  await press(screen.getByText('عمر الزعبي'));
+  await press(screen.getByText('احجز عمر الزعبي'));
+  const type = (label: RegExp, value: string) => {
+    const field = screen.getByLabelText(label) as HTMLInputElement;
+    fireEvent.change(field, { target: { value } });
+  };
+  type(/المحافظة \(التسليم\)/, 'الزرقاء');
+  type(/المنطقة/, 'حي معصوم');
+  type(/وصف العنوان/, 'بناية 12، الطابق الثاني');
+  type(/اسم المستلم/, 'سلمى الحوراني');
+  type(/هاتف المستلم/, '0793444555');
+  await press(screen.getByRole('button', { name: 'التالي' }));
+  // التاريخان افتراضهما اليوم (27/11) — نفس مجموعة B-20931.
+  await press(screen.getByRole('button', { name: 'التالي' }));
+  await press(screen.getByText('أي وقت في اليوم'));
+  await press(screen.getByRole('button', { name: 'التالي' }));
+  await press(screen.getByRole('button', { name: 'أرسل الطلب' }));
+  // O-07: أرسل الطلب من ورقة المراجعة ينشئ الطلب (زرّها هو الأخير —
+  // زر النموذج لا يزال في الشريط تحتها).
+  await press(screen.getAllByRole('button', { name: 'أرسل الطلب' }).at(-1)!);
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 120));
+  });
+  // الإرسال فتح O-10 (شاشة فرعية بلا مربع حساب) — الرجوع إلى التبويب
+  // يرجع مربع الحساب لفتح اللوحة.
+  await press(screen.getByRole('button', { name: /رجوع إلى/ }));
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 120));
+  });
+  // الخروج ثم دخول السائق.
+  await press(document.querySelector('.mds-project-switcher')!);
+  await press(screen.getByText('سجّل الخروج'));
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 250));
+  });
+  await press(screen.getByText('عمر الزعبي'));
+  // صف الأفعال: زر واحد «وافق على الكل» (P6.1) تحت البطل، ورأس مجموعة
+  // المشروع «2 طلبات» بلا ضغط (الفعل في مكان واحد).
+  const approveAll = screen.getAllByText('وافق على الكل').find((b) => b.closest('button'));
+  expect(approveAll).toBeTruthy();
+  expect(screen.getByText('2 طلبات')).toBeTruthy();
+  // الضغط يفتح D-07 لمجموعة الياسمين.
+  await press(approveAll!);
+  expect(screen.getByText('وافق على طلبات ورشة الياسمين للخياطة')).toBeTruthy();
+});

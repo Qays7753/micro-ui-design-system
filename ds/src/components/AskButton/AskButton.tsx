@@ -70,17 +70,18 @@ const TAP_GUARD_MS: number = getToken('quality.invite-tip-tap-guard-ms');
 /** K1.5.3: motion.press-cancel-px (8) — the finger's move allowance. */
 const PRESS_CANCEL_PX: number = getToken('motion.press-cancel-px');
 
-/** K1.5.1 — the DOM senses of the blocker table (the host's own states
- *  ride inviteTipAllowed): an open overlay of any kind, a pending
- *  message, a loading page, a save in flight, the thinking answer. */
-const TIP_BLOCKERS = [
+/** K1.5.1 — the library's own DOM senses of the blocker table. What a
+ *  real overlay looks like in THIS library's anatomy: a VISIBLE root
+ *  whose computed position is FIXED (the full-inset sheet/panel/toast
+ *  anatomy). Anything else — the host's own states (a page loading
+ *  under Skeletons, a save in flight, the install day, an opening
+ *  motion, AskThinking inside its already-blocked sheet) — is exactly
+ *  what K1.5.2's inviteTipAllowed (+ the roll's own inviteAllowed)
+ *  carry: the host checks them at the play and show moments. */
+const TIP_OVERLAYS = [
   '.mds-sheet',
   '.mds-side-panel',
-  '.mds-context-bar--searching',
   '.mds-toast',
-  '.mds-skeleton',
-  '.mds-save-state--sending',
-  '.mds-ask-thinking',
   '[role="dialog"]',
 ];
 
@@ -96,11 +97,17 @@ function tipBlockedNow(): boolean {
   }
   if (typeof window !== 'undefined' && window.scrollY > 8) return true;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return true;
-  for (const sel of TIP_BLOCKERS) {
+  // an expanded ContextBar search (K1.3) — the class exists only while
+  // the expansion is truly open; no specimen form of it exists.
+  for (const el of document.querySelectorAll<HTMLElement>('.mds-context-bar--searching')) {
+    if (el.getClientRects().length > 0) return true;
+  }
+  for (const sel of TIP_OVERLAYS) {
     for (const el of document.querySelectorAll<HTMLElement>(sel)) {
       // our own tip is never its own blocker
       if (el.closest('[data-ds-ask-tip]')) continue;
-      if (el.offsetParent !== null || el.getClientRects().length > 0) return true;
+      if (!el.getClientRects().length) continue;
+      if (getComputedStyle(el).position === 'fixed') return true;
     }
   }
   return false;
@@ -378,10 +385,11 @@ export function AskButton({
 
   // ── K1.5.4 — measuring: geometry + protection, before any paint ──
   // The hidden wrapper lands in the DOM (no paint — layout effect),
-  // its body is measured, the position centers on the symbol clamped
-  // inside the screen margins, the arrow is pinned to the symbol's
-  // center, and the five-point protection samples the body rect. Any
-  // hit blocks the show (no bubble ever painted).
+  // the body is measured, the position centers on the SYMBOL clamped
+  // inside the screen margins, the wrapper's TOP anchors at the
+  // VISIBLE TILE's bottom (K1.5.4: «أعلاها = أسفل بلاطة AskButton»),
+  // and the five-point protection samples the bubble's full body rect
+  // (its 24px strip). Any hit blocks the show (no bubble ever painted).
   useLayoutEffect(() => {
     if (tipPhase !== 'measuring') return;
     const btn = btnRef.current;
@@ -393,17 +401,26 @@ export function AskButton({
       setTipPhase('idle');
       return;
     }
-    const symbol = btn.querySelector<HTMLElement>('.mds-ask-symbol') ?? btn;
-    const r = symbol.getBoundingClientRect();
-    const vw = document.documentElement.clientWidth || r.right;
+    // the horizontal center aims at the SYMBOL; the vertical anchor is
+    // the visible TILE's own bottom (the face), not the 48 zone.
+    const symbol = btn.querySelector<HTMLElement>('.mds-ask-symbol');
+    const face = btn.querySelector<HTMLElement>('.mds-ask-face') ?? btn;
+    const fr = face.getBoundingClientRect();
+    const sr = symbol ? symbol.getBoundingClientRect() : fr;
+    const vw = document.documentElement.clientWidth || fr.right;
     const barStyle = getComputedStyle(btn);
     const margin = parseFloat(barStyle.getPropertyValue('--mds-layout-screen-margin-phone')) || 16;
     const w = body.offsetWidth;
-    const centerX = r.left + r.width / 2;
+    const centerX = sr.left + sr.width / 2;
     const left = Math.max(margin, Math.min(centerX - w / 2, vw - margin - w));
-    const top = r.bottom; // K1.5.4: the wrapper's top = the tile's bottom
+    const top = fr.bottom; // the wrapper's top = the tile's bottom (K1.5.4)
     const arrowX = Math.max(0, centerX - left); // the arrow aims at the symbol's center
-    if (tipRectBlocked({ left, top: top + 8, width: Math.max(w, 1), height: Math.max(body.offsetHeight, 1) }, wrap)) {
+    // the protection rect: the BODY under the bar's touch zone — the
+    // rule's own press zone (top 4px live inside the zone and are the
+    // bar's own, never the protection's concern), ending AT the first
+    // content (face bottom + 24 = bar bottom + screen-margin).
+    const stripH = wrap.offsetHeight || 24;
+    if (tipRectBlocked({ left, top: top + 4, width: Math.max(w, 1), height: Math.max(stripH - 4, 1) }, wrap)) {
       tipLeave('blocked');
       return;
     }
@@ -565,11 +582,21 @@ export function AskButton({
               : { visibility: 'hidden', left: '0px', top: '0px' }
           }
         >
+          {/* K1.5.4 — the arrow: a triangle of 8 riding the body's top
+              8px, its tip at the tile's bottom edge aiming at the
+              symbol's center; it lives in the pass-through zone. */}
           <span
             className="mds-ask-tip-arrow"
             aria-hidden="true"
             style={tipPos ? { insetInlineStart: `${tipPos.arrowX - 4}px` } : undefined}
           />
+          {/* K1.5.4 — the top 4px sit inside the bar's TOUCH zone
+              (the tile ends at the zone's last 4px): they pass the
+              button's own touches through, so the strip is
+              pointer-events:none and only paints the bubble's fill. */}
+          <span className="mds-ask-tip-shim" aria-hidden="true" />
+          {/* The press zone: the body BELOW the touch zone alone —
+              pointer-events:auto starts at the zone's bottom edge. */}
           <span
             className="mds-ask-tip-body mds-type-micro"
             onPointerDown={onTipBodyDown}

@@ -160,24 +160,29 @@
 /* ============================================================
  * K1.5 (DESIGN-STANDARD-4.0, A4) — the invite tip: the bubble that
  * names the symbol under the bar. The wrapper is FIXED at the tile's
- * own measured spot (inline style); layer.toast (F12 — while it
- * shows, nothing higher may exist: anything higher appearing IS the
- * interrupted blocker). pointer-events:none on the whole wrapper —
- * the top strip inside the bar's touch zone and the arrow pass the
- * bar's touches through untouched; ONLY the body (below the bar)
- * takes its own press (K1.5.4).
+ * own measured spot (inline style) with layer.toast (F12 — while it
+ * shows nothing higher may exist: anything higher appearing IS the
+ * interrupted blocker), and pointer-events:none all over: the strip's
+ * top 4px (inside the bar's TOUCH zone, K1.5.4) and the arrow pass the
+ * touches through; only the pressable body below takes its own press.
+ * The whole strip is 24 tall — 4 inside the zone + 20 below it — and
+ * its bottom lands AT the first content (screen-margin under the
+ * bar), never over it.
  * ========================================================== */
 .mds-ask-tip {
   position: fixed;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   width: max-content;
   z-index: var(--mds-layer-toast);
   pointer-events: none;
 }
 
-/* The arrow: a triangle of 8 (space-8) pointing at the symbol's
-   center, in the bubble's own fill; its inline offset is measured
-   (the clamped body keeps the arrow aimed at the symbol). */
+/* The arrow: a triangle of 8 (space-8) overlapping the strip's top —
+   its tip at the tile's own bottom edge aiming at the symbol's center
+   (the measured inline offset keeps the aim when the body clamps); it
+   lives entirely in the pass-through zone. */
 .mds-ask-tip-arrow {
   position: absolute;
   top: 0;
@@ -185,23 +190,36 @@
   height: var(--mds-space-8);
   background-color: var(--mds-color-brand-anchor);
   /* the apex at the top center, the base below — pointing UP at the
-     symbol (the wrapper's top = the tile's bottom). */
+     symbol above the tile's bottom edge. */
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-/* The body — K1.5.4's own table: brand-anchor fill with on-anchor
-   text (F7), type.micro, space-4 vertical / space-8 horizontal
-   (F3 layer 1), radius.sm (F4), elevation.float (F12); its height IS
-   the micro line (16) + 4 + 4 = 24, and NO scrim, no close button,
-   no icon — the bubble is two words and any touch ends it. The arrow
-   rides above it: 8 (margin-top) below the wrapper's top. */
+/* The pass-through shim: the strip's top 4px (space-4) sit INSIDE the
+   bar's touch zone (the tile ends at the zone's last 4px) — touches
+   there are the BUTTON's own, so the shim paints the bubble's fill
+   and passes every touch through untouched. */
+.mds-ask-tip-shim {
+  display: block;
+  height: var(--mds-space-4);
+  border-start-start-radius: var(--mds-radius-sm);
+  border-start-end-radius: var(--mds-radius-sm);
+  background-color: var(--mds-color-brand-anchor);
+  pointer-events: none;
+}
+
+/* The pressable body — K1.5.4's own table: brand-anchor fill with
+   on-anchor text (F7), type.micro, space-4 end / space-8 inline (F3
+   layer 1 — the strip's top 4px live in the shim), radius.sm (F4),
+   elevation.float (F12); 20px tall (the 16px micro line + the bottom
+   4px padding), and NO scrim, no close button, no icon — the bubble
+   is two words and any touch ends it. */
 .mds-ask-tip-body {
-  position: relative;
   display: inline-flex;
   align-items: center;
-  margin-top: var(--mds-space-8);
-  padding: var(--mds-space-4) var(--mds-space-8);
-  border-radius: var(--mds-radius-sm);
+  padding-inline: var(--mds-space-8);
+  padding-block-end: var(--mds-space-4);
+  border-end-start-radius: var(--mds-radius-sm);
+  border-end-end-radius: var(--mds-radius-sm);
   background-color: var(--mds-color-brand-anchor);
   color: var(--mds-color-on-anchor);
   box-shadow: var(--mds-elevation-float);
