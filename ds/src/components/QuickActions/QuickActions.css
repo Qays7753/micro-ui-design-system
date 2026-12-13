@@ -14,6 +14,10 @@
   scrollbar-width: none;
   overscroll-behavior-x: contain;
   min-height: var(--mds-size-touch-min);
+  /* L9 (#66): the actions strip stops on its chips — proximity (a short
+     drag never jumps) with each chip's start on the content line. */
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--mds-layout-screen-margin-phone);
 }
 
 /* iOS Safari ignores scrollbar-width — the WebKit rule hides it too. */
@@ -25,6 +29,8 @@
   display: flex;
   align-items: center;
   gap: var(--mds-layout-chip-gap);
+  /* L9 (#66): the chip's start is the strip's snap point. */
+  scroll-snap-align: start;
   width: max-content;
 }
 
