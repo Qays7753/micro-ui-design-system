@@ -90,7 +90,10 @@
   position: sticky;
   inset-inline-start: 0;
   background-color: var(--mds-color-surface);
-  z-index: 1;
+  /* F12.4: no layer outside layer.* — the sticky column rides the content
+     layer token above the scrolling cells (the Gallery precedent: an
+     explicit content-layer order, not a raw value). */
+  z-index: var(--mds-layer-content);
 }
 
 /* 23.16: the sticky column's END hairline (line-table) appears ONLY while

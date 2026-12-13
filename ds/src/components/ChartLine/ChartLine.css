@@ -65,7 +65,9 @@
   background-color: var(--mds-color-surface);
   border-radius: var(--mds-radius-xs);
   padding: var(--mds-space-4);
-  z-index: 1;
+  /* F12.4: no layer outside layer.* — the content-layer token over the
+     points (the Gallery precedent). */
+  z-index: var(--mds-layer-content);
 }
 
 /* The x labels: four at most, from the latest (the start side). */

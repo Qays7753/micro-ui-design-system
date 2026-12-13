@@ -110,7 +110,11 @@
   inset-inline: 0;
   display: flex;
   justify-content: center;
-  z-index: 1;
+  /* F12.4: no layer outside layer.* — the badge rides the content layer
+     token over the bars (the Gallery precedent: an explicit content-layer
+     stacking order paints over plain siblings without inventing a raw
+     layer value). */
+  z-index: var(--mds-layer-content);
 }
 
 /* §8.2: the negative's written value — INSIDE the bar zone under the
