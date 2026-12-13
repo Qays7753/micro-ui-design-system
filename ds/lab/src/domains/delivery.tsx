@@ -710,14 +710,14 @@ function DeliveryCompose() {
               label={<>عمر الزعبي يطلب <Money value="5" /></>}
               caption={<>بدل <Money value="4" /> · الحجز 20931</>}
               leading={<StatusBadge tone="waiting" label={ar['delivery.priceChange'].text} />}
-              trailing={<Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => fire('وافق')}>{ar['delivery.approve'].text}</Button>}
+              trailing={<Button variant="secondary" size="sm" onPress={() => fire('وافق')}>{ar['delivery.approve'].text}</Button>}
               onPress={() => fire('O-10')}
             />
             <ObjectRow
               label="سلّم عمر الزعبي الغرض إلى رنا"
               caption="الحجز 20931"
               leading={<StatusBadge tone="done" label={ar['delivery.arrived'].text} />}
-              trailing={<Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => fire('كل شيء سليم')}>{ar['delivery.allFine'].text}</Button>}
+              trailing={<Button variant="secondary" size="sm" onPress={() => fire('كل شيء سليم')}>{ar['delivery.allFine'].text}</Button>}
               onPress={() => {}}
             />
           </Section>

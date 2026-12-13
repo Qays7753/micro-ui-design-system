@@ -1548,6 +1548,14 @@ export declare const arDomains: {
         readonly kind: "button";
         readonly text: "أغلق Ask Micro";
     };
+    readonly 'ask.historyTitle': {
+        readonly kind: "button";
+        readonly text: "المحادثات السابقة";
+    };
+    readonly 'ask.button_name': {
+        readonly kind: "button";
+        readonly text: "اسأل مايكرو";
+    };
     readonly 'ask.offline': {
         readonly kind: "error";
         readonly text: "الاتصال انقطع.";

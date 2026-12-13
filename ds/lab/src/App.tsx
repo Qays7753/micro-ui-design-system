@@ -1580,9 +1580,6 @@ export function App() {
               <Button
                 variant="secondary"
                 size="sm"
-                /* sm visual is 44 inside a 48 container zone (23.3): the
-                   touch row is the zone, so the instance is ds-exempt with
-                   this documented reason. */
                 data-ds-exempt=""
                 onPress={() => {
                   if (textOverridden) {
@@ -1840,11 +1837,8 @@ export function App() {
           </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.sizes')}</span>
-            {/* sm visual is 44 inside a 48 container zone (23.3): the row
-                below is the 48 zone, so the instances are ds-exempt with this
-                documented reason. */}
             <div className="lab-touch-row">
-              <Button size="sm" data-ds-check="button-sm" data-ds-exempt="" onClick={() => setToastText(t('button.back'))}>
+              <Button size="sm" data-ds-check="button-sm" onClick={() => setToastText(t('button.back'))}>
                 {t('button.back')}
               </Button>
               <Button size="sm" variant="secondary" data-ds-exempt="" onClick={() => setToastText(t('button.all'))}>
@@ -2128,7 +2122,7 @@ export function App() {
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.withHeader')}</span>
-            <Surface label={t('title.needsYou')} trailing={<Button variant="text" size="sm" data-ds-exempt="" onClick={() => setToastText(t('button.all'))}>{t('button.all')}</Button>}>
+            <Surface label={t('title.needsYou')} trailing={<Button variant="text" size="sm" onClick={() => setToastText(t('button.all'))}>{t('button.all')}</Button>}>
               <div className="lab-row-entity">
                 <span className="lab-name">{parties[2]}</span>
                 <Money value={amounts[2]} />
@@ -2367,7 +2361,7 @@ export function App() {
             <span className="lab-label">{t('state.default')}</span>
             <div className="lab-sheet-stage" data-ds-check="sheet">
               <Sheet key={sheetSampleKey} label={t('sheet.sampleTitle')} onDismiss={() => setSheetSampleKey(k => k + 1)}>
-                <Surface label={t('nav.today')} trailing={<Button variant="text" size="sm" data-ds-exempt="" onClick={() => setToastText(t('button.all'))}>{t('button.all')}</Button>}>
+                <Surface label={t('nav.today')} trailing={<Button variant="text" size="sm" onClick={() => setToastText(t('button.all'))}>{t('button.all')}</Button>}>
                   <ObjectRow
                     label={t('row.sampleTitle')}
                     caption={t('row.sampleCaption')}
@@ -2622,7 +2616,7 @@ export function App() {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('button.reviewAndSave')}</span>
             <div className="lab-banner-stage">
-              <InlineBanner tone="info" label={t('banner.backOnline')} trailing={<Button variant="secondary" size="sm" data-ds-exempt="" onClick={() => setToastText(t('toast.movementSaved'))}>{t('button.reviewAndSave')}</Button>} />
+              <InlineBanner tone="info" label={t('banner.backOnline')} trailing={<Button variant="secondary" size="sm" onClick={() => setToastText(t('toast.movementSaved'))}>{t('button.reviewAndSave')}</Button>} />
             </div>
           </div>
           {/* MA3.6 (MANAGE §3.6): the manage alert cards — inline
@@ -2690,7 +2684,7 @@ export function App() {
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('button.undo')}</span>
             <div className="lab-toast-stage">
-              <Toast key={toastUndoKey} label={t('toast.quoteAccepted')} trailing={<Button variant="text" size="sm" data-ds-exempt="" onClick={() => setToastUndoKey(k => k + 1)}>{t('button.undo')}</Button>} onDismiss={() => {}} />
+              <Toast key={toastUndoKey} label={t('toast.quoteAccepted')} trailing={<Button variant="text" size="sm" onClick={() => setToastUndoKey(k => k + 1)}>{t('button.undo')}</Button>} onDismiss={() => {}} />
             </div>
           </div>
         </section>
@@ -2731,7 +2725,7 @@ export function App() {
             >
               {t('button.saveMovement')}
             </Button>
-            <Button variant="text" size="sm" data-ds-exempt="" onPress={() => setSaveCycle('failed')}>{t('state.error')}</Button>
+            <Button variant="text" size="sm" onPress={() => setSaveCycle('failed')}>{t('state.error')}</Button>
           </div>
         </section>
 
@@ -4444,11 +4438,11 @@ export function App() {
           </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.loading')}</span>
-            <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => openObjectSheet('loading')}>{t('state.loading')}</Button>
+            <Button variant="secondary" size="sm" onPress={() => openObjectSheet('loading')}>{t('state.loading')}</Button>
             <span className="lab-label">{t('state.error')}</span>
-            <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => openObjectSheet('error')}>{t('state.error')}</Button>
+            <Button variant="secondary" size="sm" onPress={() => openObjectSheet('error')}>{t('state.error')}</Button>
             <span className="lab-label">{t('state.locked')}</span>
-            <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => openObjectSheet('locked')}>{t('state.locked')}</Button>
+            <Button variant="secondary" size="sm" onPress={() => openObjectSheet('locked')}>{t('state.locked')}</Button>
           </div>
         </section>
 
@@ -4465,7 +4459,7 @@ export function App() {
             <div style={{ maxWidth: '328px', width: '100%' }}>
               <GoogleSignInSlot state={googleState} onRetry={retryGoogle} />
             </div>
-            <Button variant="text" size="sm" data-ds-exempt="" onPress={cycleGoogle}>{t('state.loading')}</Button>
+            <Button variant="text" size="sm" onPress={cycleGoogle}>{t('state.loading')}</Button>
           </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('lab.googleSlotBar')}</span>
@@ -4521,9 +4515,9 @@ export function App() {
           </div>
           <div className="lab-row">
             <span className="lab-label">{t('state.loading')}</span>
-            <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => { setNotifState('loading'); setNotifOpen(true); }}>{t('state.loading')}</Button>
+            <Button variant="secondary" size="sm" onPress={() => { setNotifState('loading'); setNotifOpen(true); }}>{t('state.loading')}</Button>
             <span className="lab-label">{t('state.empty')}</span>
-            <Button variant="secondary" size="sm" data-ds-exempt="" onPress={() => { setNotifState('empty'); setNotifOpen(true); }}>{t('state.empty')}</Button>
+            <Button variant="secondary" size="sm" onPress={() => { setNotifState('empty'); setNotifOpen(true); }}>{t('state.empty')}</Button>
           </div>
         </section>
 

@@ -441,6 +441,7 @@ export declare const tokens: {
         readonly "category-tile": 96;
         readonly "listing-card-text-min": "6em";
         readonly "listing-mini-width": 120;
+        readonly "empty-state-content-max": 280;
     };
     readonly motion: {
         readonly "press-in": {
@@ -591,6 +592,21 @@ export declare const tokens: {
         readonly "invite-tip-pause-days": 14;
         readonly "invite-tip-max-total": 6;
         readonly "invite-tip-tap-guard-ms": 500;
+        readonly "row-trailing-max-ratio": 0.5;
+        readonly "title-max-lines": 2;
+        readonly "toast-max-lines": 2;
+        readonly "max-segments": 4;
+        readonly "max-wells-per-surface": 2;
+        readonly "textarea-max-lines": 6;
+        readonly "ask-input-max-lines": 4;
+        readonly "amount-hidden-glyphs": 4;
+        readonly "sheet-height": readonly ["50%", "92%"];
+        readonly "spinner-arc": 0.75;
+        readonly "skeleton-widths": readonly ["72%", "48%"];
+        readonly "chart-area-opacity": 0.08;
+        readonly "bar-width-ratio": 0.6;
+        readonly "photo-columns": 3;
+        readonly "timeline-hours": 48;
     };
 };
 export type Tokens = typeof tokens;

@@ -5682,6 +5682,14 @@ export declare const ar: {
         readonly kind: "button";
         readonly text: "أغلق Ask Micro";
     };
+    'ask.historyTitle': {
+        readonly kind: "button";
+        readonly text: "المحادثات السابقة";
+    };
+    'ask.button_name': {
+        readonly kind: "button";
+        readonly text: "اسأل مايكرو";
+    };
     'ask.offline': {
         readonly kind: "error";
         readonly text: "الاتصال انقطع.";

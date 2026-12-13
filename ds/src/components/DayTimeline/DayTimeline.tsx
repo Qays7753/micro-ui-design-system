@@ -1,7 +1,7 @@
 /**
  * DayTimeline — one day by hours (BATCH2-SPECS §3.3).
  *
- * - The hours column (timeline-hours 48): caption labels aligned to each
+ * - The hours column (timeline-hours 48 (quality)): caption labels aligned to each
  *   slot's top; one hour = timeline-hour 64 (ق1).
  * - A duration item renders as a block from its start to its end:
  *   r-inset, the tone's light background with its dark text, padding 8,

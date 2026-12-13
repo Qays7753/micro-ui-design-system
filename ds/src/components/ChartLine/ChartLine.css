@@ -24,7 +24,7 @@
 /* The area beneath the line: chart-series at the spec's opacity. */
 .mds-chart-line-area {
   fill: var(--mds-role-chart-series);
-  fill-opacity: calc(var(--mds-size-chart-area-opacity) / 1);
+  fill-opacity: calc(var(--mds-quality-chart-area-opacity) / 1);
   stroke: none;
 }
 

@@ -42,13 +42,13 @@
   text-align: start;
   margin: 0;
   /* 200% (§1.21-6): the sentence breaks; 320: the content max 280. */
-  max-width: var(--mds-layout-empty-state-content-max);
+  max-width: var(--mds-size-empty-state-content-max);
   overflow-wrap: break-word;
 }
 
 .mds-error-action {
   display: inline-flex;
-  max-width: var(--mds-layout-empty-state-content-max);
+  max-width: var(--mds-size-empty-state-content-max);
 }
 
 @keyframes mds-error-fade {

@@ -60,10 +60,13 @@ describe('Button (BRIEF 9.3, 23.2, 23.3)', () => {
     expect(container.querySelector('.mds-button--sm')).not.toBeNull();
   });
 
-  it('density="large" rides the driver heights (أ2, 2.3.3): md 56, sm 48', () => {
+  it('density="large" rides the driver heights (أ2 + ش1): md 56, sm 52 with its own 56 touch', () => {
     const css = readFileSync(join(__dirname, 'Button.css'), 'utf8');
     expect(css).toMatch(/\.mds-button--md\.mds-button--large\s*\{[^}]*--mds-size-touch-driver/);
-    expect(css).toMatch(/\.mds-button--sm\.mds-button--large\s*\{[^}]*--mds-size-button-compact-large/);
+    expect(css).toMatch(/\.mds-button--sm\.mds-button--large\s*\{[^}]*--mds-size-control-md/);
+    // ش1: the driver sm's 56 touch comes from the button's OWN pseudo box
+    // (#23's lesson) — never the container row
+    expect(css).toMatch(/\.mds-button--sm\.mds-button--large::before\s*\{[^}]*--mds-size-touch-driver/);
     // the font never grows: no font-size rule rides the density modifiers
     const largeBlock = css.match(/\.mds-button--md\.mds-button--large\s*\{[^}]*\}/)?.[0] ?? '';
     expect(largeBlock).not.toContain('font-size');
@@ -429,15 +432,14 @@ describe('Button saveState determinism (the third agent\'s timing request — DI
   });
 });
 
-describe('Button sm touch region (DIAGNOSIS-PHONE #23 — أ17)', () => {
-  it('the drawn pill stays 44 while the hit region rides the pseudo to touch-min', () => {
+describe('Button sm — the visible height IS the touch (ش1، القرار 47)', () => {
+  it('sm rides size.control-sm 48 — the #23 pseudo-expansion is gone with the 44 pill', () => {
     const css = readFileSync(join(__dirname, 'Button.css'), 'utf8');
-    expect(css).toContain('min-height: var(--mds-size-button-compact)');
-    expect(css).toContain('.mds-button--sm:not(.mds-button--large)::before');
-    expect(css).toContain('inset-block: calc((var(--mds-size-button-compact) - var(--mds-size-touch-min)) / 2)');
-    // the extension is out-of-flow only: no background/border — the
-    // drawn pill never grows
-    const rule = css.slice(css.indexOf('.mds-button--sm:not(.mds-button--large)::before'));
-    expect(rule.slice(0, 400)).not.toMatch(/background-color[^;]*;/);
+    expect(css).toContain('min-height: var(--mds-size-control-sm)');
+    // the 44 pill and its expansion left with ش1
+    expect(css).not.toContain('min-height: var(--mds-size-button-compact)');
+    expect(css).not.toContain('.mds-button--sm:not(.mds-button--large)::before');
+    // ش8: sm's radius is radius.md — radius.inset is retired from the library
+    expect(css).not.toContain('var(--mds-radius-inset)');
   });
 });
