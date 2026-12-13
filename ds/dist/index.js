@@ -495,7 +495,8 @@ const je = {
     "route-column": 20,
     "category-tile": 96,
     "listing-card-text-min": "6em",
-    "listing-mini-width": 120
+    "listing-mini-width": 120,
+    "empty-state-content-max": 280
   },
   motion: {
     "press-in": {
@@ -648,7 +649,28 @@ const je = {
     "invite-tip-dismiss-limit": 2,
     "invite-tip-pause-days": 14,
     "invite-tip-max-total": 6,
-    "invite-tip-tap-guard-ms": 500
+    "invite-tip-tap-guard-ms": 500,
+    "row-trailing-max-ratio": 0.5,
+    "title-max-lines": 2,
+    "toast-max-lines": 2,
+    "max-segments": 4,
+    "max-wells-per-surface": 2,
+    "textarea-max-lines": 6,
+    "ask-input-max-lines": 4,
+    "amount-hidden-glyphs": 4,
+    "sheet-height": [
+      "50%",
+      "92%"
+    ],
+    "spinner-arc": 0.75,
+    "skeleton-widths": [
+      "72%",
+      "48%"
+    ],
+    "chart-area-opacity": 0.08,
+    "bar-width-ratio": 0.6,
+    "photo-columns": 3,
+    "timeline-hours": 48
   }
 };
 function Ze(t) {

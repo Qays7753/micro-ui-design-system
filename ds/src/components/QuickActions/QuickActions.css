@@ -178,7 +178,13 @@ a.mds-quick-actions-tile {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  /* DIAGNOSIS-PHONE #44: the icon pins to the tile's TOP — vertical
+     centering lifted the icon ~10px whenever a label wrapped to two
+     lines (flexbok centers the whole column, so the icon floats above
+     the one-line tiles' icons). Pinned at the top the four icons sit
+     on one line whatever the labels do (the fixed min-height keeps
+     the tile's rhythm); ش3 documents the tile's own growth rule. */
+  justify-content: flex-start;
   gap: var(--mds-space-8);
   min-height: var(--mds-size-quick-action);
   padding-block: var(--mds-space-12);

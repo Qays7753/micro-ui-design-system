@@ -3,7 +3,7 @@
  * م-خ1 items/min/max).
  *
  * One day by hours when it carries DURATION appointments: an hours
- * column (layout.timeline-hours 48) with caption hour labels, duration
+ * column (quality.timeline-hours 48) with caption hour labels, duration
  * blocks (r-inset, the status' light background, min height 32) and
  * moment deliveries as pinned chips; overlapping items split the width
  * equally; a now-line with a dot rides across when the day is today.

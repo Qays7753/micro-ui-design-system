@@ -32,45 +32,38 @@
   border-radius: var(--mds-radius-md);
 }
 
-/* sm: 44 visual (23.3) — the 48 touch zone comes from the container row the
-   button sits in, so lab instances carry data-ds-exempt with this comment as
-   the documented reason (the ds-small-screen floor stays 48 everywhere else). */
+/* sm (ش1، القرار 47): 48 high — size.control-sm — the VISIBLE height
+   IS the touch region (the old 44 pill + #23's pseudo-expansion are
+   gone); radius.md (ش8), label-strong. */
 .mds-button--sm {
-  min-height: var(--mds-size-button-compact);
+  min-height: var(--mds-size-control-sm);
   padding-inline: var(--mds-layout-button-compact-padding);
-  border-radius: var(--mds-radius-inset);
+  border-radius: var(--mds-radius-md);
   font-family: var(--mds-type-label-strong-font);
   font-size: var(--mds-type-label-strong-size);
   line-height: var(--mds-type-label-strong-line);
   font-weight: var(--mds-type-label-strong-weight);
 }
 
-/* أ17 (DIAGNOSIS-PHONE #23 — the owner's ruling: judge by the ACTUAL
-   touch region): the sm's 48-zone no longer trusts the container row —
-   the diagnosis's live measurement caught the row giving 44 (the drawn
-   pill) and nothing more. The DRAWN pill stays 44 (size.button-
-   compact); the touch region grows to size.touch-min through an
-   out-of-flow pseudo box — pointer events on a pseudo's box hit its
-   originating element, the library's own expansion idiom. The
-   density=large sm (48 already) extends nothing. */
-.mds-button--sm:not(.mds-button--large)::before {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block: calc((var(--mds-size-button-compact) - var(--mds-size-touch-min)) / 2);
-}
-
-/* أ2 (spec 2.3.3): the driver density — md+large rides size.touch-driver
-   (56); sm+large rides size.button-compact-large (48, its 56 touch from
-   the container row like sm's 48 from its own). The font never grows
-   (zoom for the finger, not the eye); the padding, radius and icon stay
-   the size's own. */
+/* أ2 (spec 2.3.3) + ش1 (القرار 47): the driver density — md+large
+   rides size.touch-driver (56); sm+large rides size.control-md (52 —
+   ش1's «وللسائق Button sm = 52»), with its 56 touch through the
+   library's OWN out-of-flow pseudo box (#23's lesson: never trust
+   the container row). The font never grows (zoom for the finger, not
+   the eye); the padding, radius and icon stay the size's own. */
 .mds-button--md.mds-button--large {
   min-height: var(--mds-size-touch-driver);
 }
 
 .mds-button--sm.mds-button--large {
-  min-height: var(--mds-size-button-compact-large);
+  min-height: var(--mds-size-control-md);
+}
+
+.mds-button--sm.mds-button--large::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--mds-size-control-md) - var(--mds-size-touch-driver)) / 2);
 }
 
 /* ---- Variants (9.3): filled primary/secondary, text and danger on transparent ---- */

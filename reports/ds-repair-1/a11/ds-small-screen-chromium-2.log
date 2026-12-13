@@ -1,0 +1,5 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+FAIL ds-small-screen/fit/chromium | 360×780: 912 interactive elements, 2 violations
+FAIL ds-small-screen/violation/chromium | horizontal scroll: documentElement.scrollWidth 369px > 360px (K21)
+FAIL ds-small-screen/violation/chromium | <button> «الطلبات» is 192×40px, touch target must be >= 48×48 (م3)
+total: 0 ok, 3 failed

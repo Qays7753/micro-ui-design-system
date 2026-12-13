@@ -35,6 +35,33 @@ PROBE_JS = """
           if (lr.width >= touchMin && lr.height >= touchMin) r = lr;
         }
       }
+      if (el.tagName === 'BUTTON' && (r.width < touchMin - 0.5 || r.height < touchMin - 0.5)) {
+        // The owner's #23 ruling: judge by the ACTUAL touch region. The
+        // library's own zone idiom draws a 40 pill (K1.1's bar tiles) and
+        // grows the hit region to 48 through an out-of-flow pseudo box
+        // (pointer events on a pseudo's box hit its originating element).
+        // Probe the 48 box's four side centers: every hit that lands on the
+        // button itself proves the finger's landing zone is real 48 — the
+        // DRAWN rect alone would lie. A miss (the row, the parent, a
+        // neighbor) keeps the violation honest.
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const pts = [];
+        if (r.height < touchMin) {
+          const pad = (touchMin - r.height) / 2;
+          pts.push([cx, r.top - pad + 0.5], [cx, r.bottom + pad - 0.5]);
+        }
+        if (r.width < touchMin) {
+          const padx = (touchMin - r.width) / 2;
+          pts.push([r.left - padx + 0.5, cy], [r.right + padx - 0.5, cy]);
+        }
+        let real = true;
+        for (const [px, py] of pts) {
+          if (py < 0 || py > window.innerHeight || px < 0 || px > window.innerWidth) continue;
+          const hit = document.elementFromPoint(px, py);
+          if (hit !== el && !(el.contains(hit))) { real = false; break; }
+        }
+        if (real) r = { width: Math.max(r.width, touchMin), height: Math.max(r.height, touchMin), left: r.left, top: r.top };
+      }
       return {tag: el.tagName.toLowerCase(), w: r.width, h: r.height,
               label: (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 20)};
     });
