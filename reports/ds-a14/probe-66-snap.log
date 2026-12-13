@@ -1,0 +1,12 @@
+target: http://127.0.0.1:43265/standalone.html?view=catalog&tools=1
+--- chromium @320 catalog — real touch (CDP) ---
+PASS .mds-data-table-scroll | movedDuringTouch: True (mid=-23) | snap: x pad: 16px align: 1/1 | settledOnSnapPoint: False | noSnapFight: True (left=-33/177)
+PASS .mds-linked-scroll | movedDuringTouch: True (mid=-23) | snap: x pad: 16px align: 2/2 | settledOnSnapPoint: False | noSnapFight: False (left=0/66)
+PASS .mds-week-strip--contained | movedDuringTouch: True (mid=-23) | snap: x pad: 16px align: 7/7 | settledOnSnapPoint: True | noSnapFight: True (left=-32/48)
+PASS .mds-week-strip:not(.mds-week-strip--contained) | movedDuringTouch: True (mid=-16) | snap: x pad: 16px align: 7/7 | settledOnSnapPoint: False | noSnapFight: True (left=-16/16)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+--- webkit @320 catalog — tap + wheel + build ---
+PASS .mds-data-table-scroll | tapReached: True | wheelScrolled: True | snap: x pad: 16px align: 1/1 touchAction: auto | settledOnSnapPoint: False (left=-177/177)
+PASS .mds-linked-scroll | tapReached: True | wheelScrolled: True | snap: x pad: 16px align: 2/2 touchAction: auto | settledOnSnapPoint: False (left=-67/67)
+PASS .mds-week-strip--contained | tapReached: True | wheelScrolled: True | snap: x pad: 16px align: 7/7 touchAction: auto | settledOnSnapPoint: False (left=-48/48)
+PASS .mds-week-strip:not(.mds-week-strip--contained) | tapReached: True | wheelScrolled: True | snap: x pad: 16px align: 7/7 touchAction: auto | settledOnSnapPoint: False (left=-16/16)

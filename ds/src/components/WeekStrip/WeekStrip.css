@@ -24,6 +24,13 @@
   margin-inline: calc(50% - 50vw);
   max-inline-size: 100vw;
   box-sizing: border-box;
+  /* L9 (horizontal lists): below the 7×48 floor (336) the strip scrolls —
+     the days then ride the strips' discipline: proximity stop (no jump
+     after a short fling) with a day's start landing on the screen-margin
+     content line. At 360+ (7×51.4) nothing scrolls and this never
+     engages. */
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--mds-layout-screen-margin-phone);
 }
 
 .mds-week-strip-day {
@@ -38,6 +45,8 @@
   border: none;
   font: inherit;
   cursor: pointer;
+  /* L9: the day's start is the strip's snap point. */
+  scroll-snap-align: start;
 }
 
 .mds-week-strip-day:focus-visible {
@@ -143,6 +152,9 @@
      sit in the first column (243px) and push the day cells into six
      36px tracks, one cell stranded beside it (VISUAL-REVIEW-B item 3). */
   grid-column: 1 / -1;
+  /* L9: the header is a child of the scrolling strip too — its start is a
+     snap point like every day, so the strip keeps one discipline. */
+  scroll-snap-align: start;
 }
 
 .mds-week-strip-header-month {
