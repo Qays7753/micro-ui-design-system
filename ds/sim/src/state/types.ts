@@ -110,6 +110,11 @@ export interface AdminState {
   noShowDecisions: Record<string, { uphold: boolean; note: string }>;
   /** A-16: سجل التنبيهات المرسلة. */
   alerts: { to: 'driver' | 'owner'; text: string; at: string }[];
+  /** A-13: طلبات «أريد سائقاً» الحية التي أرسلها أصحاب المشاريع (O-03) —
+ *  فوق البذور، مجمّعة بالطريق في الشاشة. */
+  roadRequests: { from: string; to: string; day: string; at: string }[];
+  /** A-15: المشاريع الموقوفة عن حجز التوصيل (ر-أ7). */
+  suspendedProjects: string[];
   /** G-05: إشعارات الجهاز مفعّلة (مفتاح المحاكاة — الافتراضي مفعّل). */
   notificationsEnabled: boolean;
   /** G-01/V-04: اسم المشروع الذي أنشأه المستخدم الجديد (بلا مشروع بعده). */
@@ -398,6 +403,8 @@ export type SimAction =
   | { type: 'driver/approve'; driverId: string }
   | { type: 'driver/reject'; driverId: string; reason: string } // جولة المستخدم: رفض السائق بسبب
   | { type: 'notification/read'; key: SimNotification['key']; object: string }
+  /* S-مراجع (خطة 1.5): إشعار عام من شاشات الإدارة (وقت ساعة المحاكاة). */
+  | { type: 'notification/push'; key: SimNotification['key']; role: Exclude<SimRole, 'guest'>; object: string }
   | { type: 'tabOrder/set'; order: 'a' | 'b' }
   | { type: 'toggles/set'; patch: Partial<SimToggles> }
   | { type: 'identity/set'; patch: Partial<IdentityOverrides> }

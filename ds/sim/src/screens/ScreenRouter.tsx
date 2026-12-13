@@ -14,6 +14,16 @@ import { DriverApplyFormScreen, DriverApplyIntroScreen, DriverApplyStatusScreen,
 import { DriverEditScreen, DriverPricesScreen } from './driver/DriverManageScreens';
 import { SupplierScreen } from './supplier/SupplierScreen';
 import { ReviewScreen, ReportsScreen, DriversScreen } from './reviewer/ReviewerScreens';
+import {
+  AdminDriverRequestsScreen,
+  AdminDriverReviewScreen,
+  AdminDriverRecordScreen,
+  AdminSuspendScreen,
+  AdminHoldingsScreen,
+  AdminBookingScreen,
+  AdminProjectScreen,
+} from './reviewer/AdminScreens';
+import { AdminSignalsScreen, AdminDocsScreen, AdminRoadScreen } from './reviewer/AdminTasks';
 import { DeliveryScreen } from './owner/DeliveryScreen';
 import { DriverFileScreen } from './owner/DriverFileScreen';
 import { BookingDetailScreen } from './owner/BookingDetailScreen';
@@ -103,6 +113,27 @@ export function ScreenRouter() {
       return <DriverPricesScreen />;
     case 'driverEdit':
       return <DriverEditScreen />;
+    // S-مراجع (خطة 1.5): شاشات الإدارة الفرعية (المراجع).
+    case 'adminDriverRequests':
+      return <AdminDriverRequestsScreen />;
+    case 'adminDriverReview':
+      return <AdminDriverReviewScreen />;
+    case 'adminDriverRecord':
+      return <AdminDriverRecordScreen />;
+    case 'adminSuspend':
+      return <AdminSuspendScreen />;
+    case 'adminHoldings':
+      return <AdminHoldingsScreen />;
+    case 'adminBooking':
+      return <AdminBookingScreen />;
+    case 'adminSignals':
+      return <AdminSignalsScreen />;
+    case 'adminDocs':
+      return <AdminDocsScreen />;
+    case 'adminRoad':
+      return <AdminRoadScreen />;
+    case 'adminProject':
+      return <AdminProjectScreen />;
     default:
       return null;
   }

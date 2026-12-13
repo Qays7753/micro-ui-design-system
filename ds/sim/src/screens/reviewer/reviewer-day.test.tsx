@@ -96,21 +96,28 @@ describe('جولة المستخدم — المراجع يبتّ في كل شيء
     expect(screen.getByText('لا بلاغات.')).toBeTruthy();
   });
 
-  test('ر6.3: يزن معتمد بعد رؤية حقوله ومرفقاته الثلاثة', async () => {
-    await reviewer('السائقون');
-    // الصف داخل جسم الشاشة — اسم يزن صار يظهر أيضًا في مربع الحساب
-    // (MAIN-SCREENS 1.2: الدور الشخصي باسم الشخص) فيُستهدف صف السائقين.
-    const yazenRow = screen
-      .getAllByText(/يزن القضاة/)
-      .find((el) => el.closest('.mds-project-switcher') === null)!; // لا مربع الحساب في الشريط
+  test('ر6.3: يزن معتمد بعد رؤية حقوله ووثائقه الثلاث — من A-01 إلى A-03', async () => {
+    await reviewer('التوصيل');
+    // A-01 → A-02: صف «طلبات السائقين» يفتح الطابور.
+    await clickEl(screen.getByText('طلبات السائقين'));
+    const yazenRow = screen.getAllByText(/يزن القضاة/)[0]!;
     await clickEl(yazenRow);
     await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+    // A-03: المعلومات والوثائق الثلاث بقراراتها — والقبول معطّل قبلها.
     expect(screen.getByText('الهاتف')).toBeTruthy();
-    expect(screen.getByText('المركبة واللوحة')).toBeTruthy();
-    expect(screen.getByText('صورة الهوية')).toBeTruthy();
-    expect(screen.getByText('رخصة القيادة')).toBeTruthy();
-    expect(screen.getByText('إثبات المركبة')).toBeTruthy();
-    await press(screen.getByText('اعتمد السائق'));
-    expect(screen.getByText('لا طلبات اعتماد.')).toBeTruthy();
+    expect(screen.getAllByText(/رخصة القيادة — تنتهي/).length).toBeGreaterThanOrEqual(1);
+    // قرار كل وثيقة: مقبولة.
+    for (const radio of screen.getAllByRole('radio', { name: /مقبولة/ })) {
+      fireEvent.click(radio);
+    }
+    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+    expect(screen.getByText('كل الوثائق مقبولة.')).toBeTruthy();
+    // القبول بتأكيد (ر-أ1) ثم يعود يزن معتمداً.
+    await press(screen.getAllByText('اقبل السائق')[0]!);
+    const confirmBtn = screen.getAllByRole('button', { name: 'اقبل السائق' }).at(-1)!;
+    await press(confirmBtn);
+    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+    expect(screen.queryByText(/يزن القضاة/)).toBeNull();
+    expect(screen.getByText(/جديدة \(1\)/)).toBeTruthy(); // مهند وحده بقي
   });
 });

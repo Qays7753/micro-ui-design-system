@@ -6,8 +6,11 @@
  * internal marker with its live queue data; the TabBar carries the three
  * tabs.
  */
-import { EmptyState, EntityMark, ReportItem, ReviewQueueItem, Section, Surface, useAmountVisibility } from '@micro/ds';
+import { EmptyState, EntityMark, FilterChips, ObjectRow, ReportItem, ReviewQueueItem, SearchField, Section, StatusBadge, Surface, useAmountVisibility } from '@micro/ds';
+import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
+import { ADMIN_SIGNALS } from '../../data/admin';
+import { driverPhoto } from '../../delivery/parts';
 import { ContextBarShell } from '../parts';
 
 /** A queue item's line (§6.1: the title + the type · sender + the age). */
@@ -116,9 +119,25 @@ export function ReportsScreen() {
 export function DriversScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const items = state.driversQueue.map((r) => {
-    const driver = state.drivers.find((d) => d.id === r.ref);
-    return { ref: r.ref, line: `${driver?.name ?? r.ref} · بانتظار الاعتماد · ${r.since}` };
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState<string[]>(['مقبول']);
+
+  // A-05 كل السائقين (مواصفة 3.3): الدليل كله بحالاته — بحث A-01 نفسه
+  // للسائقين وحدهم، والترتيب برقم السائق الأحدث أولاً.
+  const statusWord: Record<string, string> = {
+    receiving: 'مقبول',
+    pendingReview: 'قيد المراجعة',
+    rejected: 'مرفوض',
+    suspended: 'موقوف',
+    paused: 'أوقف الاستقبال',
+  };
+  const all = [...state.bookingDrivers].sort((a, b) => Number(b.id.replace('D-', '')) - Number(a.id.replace('D-', '')));
+  const q = query.trim();
+  const filtered = all.filter((d) => {
+    const word = statusWord[d.status] ?? d.status;
+    if (filter.length && !filter.includes(word)) return false;
+    if (q && !(d.name.includes(q) || d.phone.includes(q) || d.plate.includes(q) || d.id.replace(/^D-/, '').includes(q))) return false;
+    return true;
   });
 
   return (
@@ -127,24 +146,54 @@ export function DriversScreen() {
       <ContextBarShell variant="main" />
       <div className="sim-screen__body">
       <h1 className="sim-screen__h1">السائقون</h1>
-        {items.length ? (
-          <Section label="طلبات الاعتماد" caption={items.length} data-section-kind="needs-you">
+        <FilterChips
+          label="فلتر السائقين بالحالة"
+          leading={[
+            { value: 'مقبول', label: 'مقبول' },
+            { value: 'قيد المراجعة', label: 'قيد المراجعة' },
+            { value: 'مرفوض', label: 'مرفوض' },
+            { value: 'موقوف', label: 'موقوف' },
+            { value: 'أوقف الاستقبال', label: 'أوقف الاستقبال' },
+          ]}
+          value={filter}
+          onChange={(v) => setFilter(v.length ? [v[v.length - 1]!] : [])}
+        />
+        <SearchField label="ابحث" placeholder="اسم، أو هاتف، أو لوحة، أو رقم سائق" value={query} onChange={setQuery} />
+        {filtered.length ? (
+          <Section label="كل السائقين" caption={filtered.length} data-section-kind="nav">
             <div className="sim-rows">
-              {items.map((item) => (
-                <ReviewQueueItem
-                  key={item.ref}
-                  label={item.line.split(' · ')[0]!}
-                  caption={item.line.split(' · ')[1] ?? ''}
-                  age={item.line.split(' · ').at(-1)}
-                  unread
-                  leading={<EntityMark value={item.ref} />}
-                  onPress={() => dispatch({ type: 'ui/openSheet', id: `driverDecision:${item.ref}` })}
-                />
-              ))}
+              {filtered.map((d) => {
+                const flagged = ADMIN_SIGNALS.find((s) => s.ref === d.id && s.kind === 'driver' && !state.admin.ignoredSignals.includes(s.ref));
+                return (
+                  <ObjectRow
+                    key={d.id}
+                    leading={<EntityMark src={driverPhoto(d)} value={d.name} />}
+                    label={`${d.name} · السائق ${d.id.replace(/^D-/, '')}`}
+                    caption={
+                      `${d.vehicle.kind} · ${d.home.governorate}` +
+                      (flagged ? ` · ${flagged.signals} إشارات` : '') +
+                      (d.rating && !('isNew' in d.rating) ? ` · ${d.rating.value.toFixed(1)} (${d.rating.count} تقييماً)` : ' · سائق جديد')
+                    }
+                    trailing={
+                      d.status === 'receiving' ? (
+                        <StatusBadge tone="done" label="مقبول" />
+                      ) : d.status === 'suspended' ? (
+                        <StatusBadge tone="problem" label="موقوف" />
+                      ) : (
+                        <StatusBadge tone="waiting" label={statusWord[d.status] ?? d.status} />
+                      )
+                    }
+                    onPress={() => {
+                      dispatch({ type: 'admin/openDriver', id: d.id });
+                      dispatch({ type: 'ui/navigate', screen: 'adminDriverRecord', kind: 'forward' });
+                    }}
+                  />
+                );
+              })}
             </div>
           </Section>
         ) : (
-          <EmptyState label="لا طلبات اعتماد." />
+          <EmptyState label="لا سائقين بهذا الفلتر." />
         )}
       </div>
     </div>

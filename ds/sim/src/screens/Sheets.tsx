@@ -92,6 +92,9 @@ import { minutesSinceOpen } from '../clock';
 import { todayISO } from '../state/clock';
 import { askRoleOf, availableQuestions } from '../ask/ask';
 import { DecisionSheet, DriverDecisionSheet } from './reviewer/ReviewerSheets';
+import { ObjectionDecisionSheet } from './reviewer/AdminScreens';
+import { AdminAlertSheet, DriverInvitesSheet } from './reviewer/AdminTasks';
+import { liveDriver } from '../delivery/parts';
 import { dateDisplay, minutesToClock, displayToIso, isoToDisplay, time12 } from '../format';
 
 /** ت16 — الصوت (الملحق قسم 9): مستوى الميكروفون يُغذى كل 50ms أو أقل
@@ -1931,6 +1934,25 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   // S-سائق (خطة 1.3): D-12 الاعتراض على تقييم — من صفوف «تقييماتي» (D-11).
   if (sheet.startsWith('ratingObjection:')) {
     return <DriverRatingObjectionSheet bookingId={sheet.slice('ratingObjection:'.length)} onDismiss={close} />;
+  }
+  // S-مراجع (خطة 1.5): A-10 قرار اعتراض (لم يحضر/تقييم) من A-08.
+  if (sheet.startsWith('objection:')) {
+    return <ObjectionDecisionSheet bookingId={sheet.slice('objection:'.length)} onDismiss={close} />;
+  }
+  // A-16 نبّه — إلى سائق (من سجله A-06) أو مشروع (من A-15).
+  if (sheet.startsWith('adminAlert:')) {
+    const driver = liveDriver(state.bookingDrivers, sheet.slice('adminAlert:'.length));
+    return driver ? (
+      <AdminAlertSheet to="driver" name={driver.name} onDismiss={close} />
+    ) : null;
+  }
+  if (sheet.startsWith('adminAlertProject:')) {
+    const project = PROJECTS.find((p) => p.id === sheet.slice('adminAlertProject:'.length));
+    return project ? <AdminAlertSheet to="owner" name={project.name} onDismiss={close} /> : null;
+  }
+  // A-17 دعوات السائقين — كما هي (موجودة من 3.3): ورقة الدعوات الحقيقية.
+  if (sheet === 'adminInvites') {
+    return <DriverInvitesSheet onDismiss={close} />;
   }
   if (sheet.startsWith('cancelBooking:')) {
     return <CancelBookingSheet bookingId={sheet.slice('cancelBooking:'.length)} onDismiss={close} />;

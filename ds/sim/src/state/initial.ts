@@ -81,6 +81,7 @@ export function initialDeliveryUi(): DeliveryUiState {
     /* S-مراجع (خطة 1.5): أهداف شاشات الإدارة — تُفتح من A-01/A-05. */
     adminDriverId: null,
     adminReviewMode: 'apply',
+    adminHoldingsFilter: null,
     adminBookingId: null,
     adminProjectId: null,
   };
@@ -96,6 +97,8 @@ export function initialAdmin(): AdminState {
     closed: {},
     noShowDecisions: {},
     alerts: [],
+    roadRequests: [],
+    suspendedProjects: [],
     notificationsEnabled: true,
     quickProjectName: null,
   };
