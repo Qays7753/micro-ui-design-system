@@ -174,7 +174,7 @@ const SECTIONS: { id: string; name: string }[] = [
  * searches, the states ride the live draft, and the applied row proves
  * the filtered screen.
  */
-function ContextBarSearchGarden({ onMenu }: { onMenu: () => void }) {
+function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: () => void }) {
   const [query, setQuery] = useState('');
   const [applied, setApplied] = useState<string | null>(null);
   const [state, setState] = useState<'idle' | 'loading' | 'empty' | 'error'>('idle');
@@ -208,7 +208,7 @@ function ContextBarSearchGarden({ onMenu }: { onMenu: () => void }) {
             searchState={state}
             applied={applied ?? undefined}
             onClearApplied={() => setApplied(null)}
-            trailing={<AskButton onPress={() => {}} />}
+            trailing={<AskButton onPress={onAsk} />}
           />
         </div>
       </div>
@@ -219,7 +219,7 @@ function ContextBarSearchGarden({ onMenu }: { onMenu: () => void }) {
             label="حجز 1042"
             leading={<IconButton label="رجوع" onPress={() => {}}><BackIcon /></IconButton>}
             onMore={() => {}}
-            trailing={<AskButton onPress={() => {}} />}
+            trailing={<AskButton onPress={onAsk} />}
           />
         </div>
       </div>
@@ -2903,7 +2903,7 @@ export function App() {
               sub bar's «⋯» — live: typing drives the states, submitting
               pins the applied row and grows the recents, the recents and
               the panel all work. */}
-          <ContextBarSearchGarden onMenu={() => setAccountOpen(true)} />
+          <ContextBarSearchGarden onMenu={() => setAccountOpen(true)} onAsk={() => setAskOpen(true)} />
         </section>
 
         {/* ---- ProjectSwitcher (BRIEF 9.1 + 23.20): the project trigger ---- */}

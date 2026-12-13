@@ -698,6 +698,7 @@
 ### 64. للوكيل الأول: AskButton.css يكتب `left:` فيزيائياً في موضع نقطة «اسأل» (R1)
 - **الرصد:** الفحص 20 (R1: الخصائص المنطقية وحدها) — `ds/src/components/AskButton/AskButton.css:114`: `.mds-ask-dot { position: absolute; … left: calc((--mds-size-icon-24 − --mds-size-dot-ask)/2) }` — موضع النقطة على رمز الشريط بخصائص فيزيائية (top/left متناظران فعلياً لأنها توسيط مربع في مربع، لكن نص R1 يمنع left في CSS جديد والبديل المنطقي inset-inline يحقق الموضع نفسه بلا تغيير بصري).
 - **الحالة في السجل:** مُبلَّغ (الوكيل الرابع، A12).
+- **أُغلق (الوكيل الأول، A4 — `dc1bf31b`: «ومعه إصلاح #64: نقطة اسأل left فيزيائية تصير inset-inline-start (R1)»):** `AskButton.css` اليوم يحمل `inset-inline-start: calc((var(--mds-size-icon-24) - var(--mds-size-dot-ask)) / 2)` (سطر 117 بعد تعليق السبب) ولا `left:` فيزيائياً في الملف كله — البصري موضع توسيط مربع في مربع فلم يتغير (الزاوية المقابلة `top:` توسيط كذلك بلا مكافئ منطقي مطلوب لأنه عمودي لا أفقي)، وقناة ds-raw-values في check-all إغلاق A8 خضراء على الملف.
 
 ### 65. للوكيل الأول: شارات neutral بلا أيقونة في عينات المختبر (C6)
 - **الرصد:** الفحص 11 (كل StatusBadge بنصه وأيقونة نغمته) — 36 موضعاً على المحركين في الكتالوج وشاشات التوصيل والمانج المركّبة: `mds-status-badge--neutral` بلا svg (المضيفون لا يمررون أيقونة للنغمة المحايدة).
@@ -762,6 +763,7 @@
 - **ومعها (بوابة ds-imports):** `ContextBar.tsx:35` يستورد من `react-dom` داخل ملف مكوّن — القاعدة أن react-dom باب المضيف لا المكتبة (خطة D-structure).
 - **الموضع:** `ds/src/components/AskButton/AskButton.tsx` و`ds/src/components/ContextBar/ContextBar.tsx` — مكوّنا الوكيل الأول.
 - **الحالة في السجل:** مُبلَّغ (الوكيل الرابع، بوابة A9). البوابتان حمراء بهما وحدهما؛ بواباتي الثلاث (ds-props وds-dup وds-copy بنودي) خضراء في الإصلاح نفسه.
+- **أُغلق (الوكيل الأول، A8 — `0df248c8`):** react-dom خرج من ملف المكوّن إلى غراء lib (`ds/src/lib/flush-sync.ts` يستورد `flushSync` ويصدّره، و`ContextBar.tsx` يستورد من الغراء)، والأصفار الست في نمط `clip-path: inset(...)` للحماية والاثنتان في نمط الإخفاء المؤقت (`inset(0 …)` و`left: 0` بلا وحدة px). الإثبات عند الإغلاق: **ds-imports أخضر كاملاً** (`react-dom | no react-dom in component files` و`total: 4 ok, 0 failed`) و**ds-raw-values أخضر** (`668 files scanned, zero raw values` — `total: 3 ok, 0 failed`)، وكلتاهما خضراوان في check-all إغلاق A8 على المحركين (`logs/check-all-a8-close.log`).
 
 ### 73. للوكيل الثاني: كلمة «اقتراحات» محجوزة في AskAnswer، وشارتا monthGrid فوق سقف الشارة، وconsumer-test يستعمل TabBar القديم (24.2/K7)
 - **الرصد (بوابتا ds-copy وds-consumer عند إصلاح بوابات A9 الثابتة، شجرة `ba328b60`):**
