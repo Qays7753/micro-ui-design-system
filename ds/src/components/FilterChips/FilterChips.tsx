@@ -404,11 +404,20 @@ function CellMenu({
     // 200% text scale: taller than 70% of the screen → the same
     // content in a bottom sheet (1ج).
     setSheet(height > vh * 0.7);
+  }, [cellRef, menu]);
+
+  // Focus lands on the chosen option at OPEN (1ج) — AFTER the placement
+  // pass: the menu renders its first frame visibility:hidden (--placing)
+  // while position computes, and focus() on a hidden node silently fails
+  // (measured on both engines: activeElement stayed the cell). A second
+  // effect keyed on the settled placement runs when the menu is visible.
+  useEffect(() => {
+    if (placement === null) return;
     if (listRef.current) {
       const chosenEl = listRef.current.querySelector<HTMLElement>('[aria-selected="true"]');
       (chosenEl ?? listRef.current.querySelector<HTMLElement>('[role="option"]'))?.focus();
     }
-  }, [cellRef, menu]);
+  }, [placement]);
 
   // Close: Escape (1ج). Outside press lands on the layer's own pointer
   // handler; system back is the app's K1.3 history entry.

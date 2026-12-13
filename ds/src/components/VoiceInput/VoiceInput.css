@@ -96,6 +96,23 @@
   margin-block-start: var(--mds-layout-field-to-help);
 }
 
+/* Disabled (23.2, DIAGNOSIS-PHONE #77): the component's OWN native
+   :disabled channel. The buttons inside (mic, stop, send) ride their
+   components' :disabled rules; what the COMPONENT itself draws — the
+   bar, the live word, the clock, the notes — must answer the native
+   pseudo on the disabled control set, not the --disabled class alone
+   (the class stays for the wrapper's non-button anatomy). */
+.mds-voice-input--disabled .mds-voice-bar,
+.mds-voice-input--disabled .mds-voice-live,
+.mds-voice-input--disabled .mds-voice-clock,
+.mds-voice-input--disabled .mds-voice-note {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-voice-input--disabled .mds-voice-bar {
+  border-color: var(--mds-color-disabled-bg);
+}
+
 /* BRIEF 23.14: reduced motion — the bars rest mid-length, the word says
    «يسجّل». */
 @media (prefers-reduced-motion: reduce) {
