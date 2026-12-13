@@ -16,6 +16,8 @@
  *   narrow container (a 240–280px sheet body) rests at the container's
  *   width instead of overflowing it (VISUAL-REVIEW-B items 1-2).
  */
+import { useRef } from 'react';
+import { useFlipRows } from '../../motion/use-flip-rows';
 import type { SurfaceProps } from './Surface.types';
 import './Surface.css';
 
@@ -25,12 +27,22 @@ export function Surface({
   trailing,
   focus = false,
   density = 'regular',
+  flip = false,
   className,
   id,
   style,
   ref,
   ...rest
 }: SurfaceProps) {
+  // ح14/ح15 (A10): the FLIP container ref — kept null when `flip` is off
+  // so the measure never runs (an ordinary list pays nothing).
+  const flipRef = useRef<HTMLDivElement | null>(null);
+  useFlipRows(flipRef);
+  const setEl = (node: HTMLDivElement | null) => {
+    flipRef.current = flip ? node : null;
+    if (typeof ref === 'function') ref(node);
+    else if (ref) (ref as { current: HTMLDivElement | null }).current = node;
+  };
   const classes = [
     'mds-surface',
     focus ? 'mds-surface--focus' : '',
@@ -41,7 +53,7 @@ export function Surface({
     .join(' ');
 
   return (
-    <div ref={ref} id={id} style={style} className={classes} data-ds-check="surface" {...rest}>
+    <div ref={flip ? setEl : ref} id={id} style={style} className={classes} data-ds-check="surface" {...rest}>
       {label || trailing ? (
         <div className="mds-surface-header">
           {label ? <h3 className="mds-surface-title">{label}</h3> : null}
