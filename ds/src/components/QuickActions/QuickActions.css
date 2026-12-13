@@ -170,6 +170,36 @@ a.mds-quick-actions-tile {
   text-decoration: none;
 }
 
+/* DECISION 55 (M-01/M-02): the CATEGORY tiles — rows=2 is the
+   categories grid's own marker (2.1.2), and there the section icon
+   rides INSIDE the K6 circle: the same brand-signal-tint 48
+   (size.empty-mark) with the icon FORCED to size.category-icon (32)
+   in brand-signal-text (the K6 contrast pair), and the tile grows to
+   size.category-tile (96) to fit the circle + the label. */
+.mds-quick-actions-grid--rows-2 .mds-quick-actions-tile {
+  min-height: var(--mds-size-category-tile);
+}
+
+.mds-quick-actions-grid--rows-2 .mds-quick-actions-tile-icon {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mds-size-empty-mark);
+  height: var(--mds-size-empty-mark);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-signal-tint);
+  color: var(--mds-color-brand-signal-text);
+}
+
+.mds-quick-actions-grid--rows-2 .mds-quick-actions-tile-icon svg {
+  width: var(--mds-size-category-icon);
+  height: var(--mds-size-category-icon);
+}
+
+/* The operations grid (rows=1) keeps its plain icon — the circle is
+   the CATEGORIES' own mark, never the operations'. */
+
 /* The tile: min-height size.quick-action (80) and grows with the
    text; a row's tiles stretch to the tallest (grid default stretch).
    Padding 12 block / 4 inline, radius.md, centered column content:

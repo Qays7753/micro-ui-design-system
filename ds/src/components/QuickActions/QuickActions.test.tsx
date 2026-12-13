@@ -1,6 +1,7 @@
 /**
  * QuickActions tests — MANAGE-COMPONENTS-SPECS §2.1 item 9.
- */
+ */import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { QuickActions } from './QuickActions';
@@ -349,5 +350,30 @@ describe('QuickActions categories grid (MARKET 2.1.2, B3)', () => {
     // — featured only drives the operations grid's own rule).
     const tiles = container.querySelectorAll('.mds-quick-actions-tile');
     expect(tiles.length).toBe(7);
+  });
+});
+
+describe('QuickActions category mark (decision 55 — M-01/M-02)', () => {
+  const css = readFileSync(join(__dirname, 'QuickActions.css'), 'utf8');
+
+  it('rows=2 (the categories grid): the tile grows to size.category-tile (96)', () => {
+    expect(css).toMatch(
+      /\.mds-quick-actions-grid--rows-2 \.mds-quick-actions-tile\s*\{[^}]*var\(--mds-size-category-tile\)/,
+    );
+  });
+
+  it('rows=2: the section icon rides the K6 circle — size.empty-mark tint + the 32 forced', () => {
+    expect(css).toMatch(
+      /\.mds-quick-actions-grid--rows-2 \.mds-quick-actions-tile-icon\s*\{[^}]*var\(--mds-size-empty-mark\)[^}]*var\(--mds-color-brand-signal-tint\)/,
+    );
+    expect(css).toMatch(
+      /\.mds-quick-actions-grid--rows-2 \.mds-quick-actions-tile-icon svg\s*\{[^}]*var\(--mds-size-category-icon\)/,
+    );
+  });
+
+  it('the operations grid (rows=1) keeps its plain icon — no circle rules reach it', () => {
+    // anchored at line start: the rows-2 rule's selector is longer, so
+    // an unanchored match would read its substring
+    expect(css).not.toMatch(/^\.mds-quick-actions-tile-icon\s*\{[^}]*brand-signal-tint/m);
   });
 });

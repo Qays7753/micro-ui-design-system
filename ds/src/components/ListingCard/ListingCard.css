@@ -70,11 +70,12 @@
   color: var(--mds-color-text-secondary);
 }
 
-/* The 32 is the entity mark's 32 (23.5's scale — the card forces it,
-   the app's icon arrives at its default; same forcing as the K6 mark). */
+/* The category icon's own 32 (decision 55's size.category-icon — the
+   card forces it, the app's icon arrives at its default; same forcing
+   as the K6 mark). */
 .mds-listing-card-figure-fallback svg {
-  width: var(--mds-size-entity-32);
-  height: var(--mds-size-entity-32);
+  width: var(--mds-size-category-icon);
+  height: var(--mds-size-category-icon);
 }
 
 /* A small image centers on the well (not cropped to fill). */

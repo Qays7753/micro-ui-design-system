@@ -502,6 +502,7 @@ export const tokens = {
     "dot-attention-inset": 6,
     "route-column": 20,
     "category-tile": 96,
+    "category-icon": 32,
     "listing-card-text-min": "6em",
     "listing-mini-width": 120,
     "empty-state-content-max": 280

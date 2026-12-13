@@ -195,8 +195,8 @@ describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
     const img = container.querySelector('.mds-listing-card-figure img');
     fireEvent.error(img as HTMLElement);
     expect(container.querySelector('.mds-listing-card-figure-category')).not.toBeNull();
-    // the forced 32 (the entity mark's 32 scale)
-    expect(CSS).toMatch(/\.mds-listing-card-figure-fallback svg\s*\{[^}]*var\(--mds-size-entity-32\)/);
+    // the forced 32 (decision 55's own size.category-icon)
+    expect(CSS).toMatch(/\.mds-listing-card-figure-fallback svg\s*\{[^}]*var\(--mds-size-category-icon\)/);
   });
 
   it('state=unavailable: grayscale photo, the Prohibit tag «لم يعد متاحاً», the rows disappear, «أزل» replaces them — and the card NEVER opens', () => {
