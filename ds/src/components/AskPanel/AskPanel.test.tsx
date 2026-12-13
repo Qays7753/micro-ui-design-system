@@ -77,8 +77,15 @@ describe('AskPanel (BATCH2-SPECS §7.1)', () => {
   });
 
   it('offline: the banner shows and the send is disabled', () => {
-    render(<AskPanel label="المالية" state="offline" onDismiss={() => {}} />);
+    const { container } = render(<AskPanel label="المالية" state="offline" onDismiss={() => {}} />);
     expect(screen.getByText(ar['ask.offline'].text)).not.toBeNull();
+    // the mic rests disabled too — no recording without a connection
+    // (the lab's offline specimen stays measurable: pressing it swaps
+    // no tree, DIAGNOSIS-PHONE #79's honest-static remedy)
+    const mic = container.querySelector('.mds-voice-input button') as HTMLButtonElement;
+    expect(mic).not.toBeNull();
+    expect(mic.disabled).toBe(true);
+    expect(container.querySelector('.mds-voice-input--disabled')).not.toBeNull();
   });
 
   it('the conversation hosts the messages and answers as children', () => {

@@ -31,3 +31,15 @@
 .mds-transfer-row--loading .mds-object-row-end {
   inline-size: 30%;
 }
+
+/* C5 (owner decision 2026-12-13, DIAGNOSIS #62): the transfer icon is
+   information — bare, NO EntityMark, size 20 in text-secondary. */
+.mds-transfer-row-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-transfer-row--disabled .mds-transfer-row-icon {
+  color: var(--mds-color-disabled-fg);
+}

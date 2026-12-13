@@ -55,9 +55,11 @@ export function MovementRow({
     // title line, an amount block; nothing of the real numbers in the DOM.
     return (
       <div className="mds-movement-row mds-movement-row--loading mds-object-row" aria-busy="true" id={id} style={style} ref={ref as React.Ref<HTMLDivElement>}>
-        <EntityMark>
+        {/* C5 (#62): the loading row skeletons the BARE ICON slot (20,
+            text-secondary shape), not the entity surface. */}
+        <span className="mds-movement-row-icon mds-movement-row-icon--loading" aria-hidden="true">
           <Skeleton variant="mark" />
-        </EntityMark>
+        </span>
         {/* The shared object-row text/end classes (VISUAL-REVIEW-B item 6):
             the row's own -text/-end spans had no CSS, so with skeleton
             children (no intrinsic width) the flex row collapsed them to
@@ -107,19 +109,20 @@ export function MovementRow({
       {...pressProps}
       {...rest}
     >
-      <EntityMark
-        value={mark}
-      >
-        {/* A7 (`mark`†): the party's letter rides through `value` when the
-            host opts in; the movement icon (the default) stays C5's
-            operational form — `children` takes precedence, so the letter
-            must ride `value`. */}
-        {mark === undefined
-          ? direction === 'in'
-            ? <MovementInIcon size={24} />
-            : <MovementOutIcon size={24} />
-          : null}
-      </EntityMark>
+      {mark !== undefined ? (
+        /* A7 (`mark`†): the party's real entity mark when the host opts
+           in — the operational exception the app decides, not the
+           default. */
+        <EntityMark value={mark} />
+      ) : (
+        /* C5 (owner decision 2026-12-13, DIAGNOSIS #62): the movement
+           icon is INFORMATION — it rides bare, NO EntityMark around it,
+           size 20 in text-secondary. The 24-in-a-mark build was the
+           A7 default the owner's C5 ruling now replaces. */
+        <span className="mds-movement-row-icon" aria-hidden="true">
+          {direction === 'in' ? <MovementInIcon size={20} /> : <MovementOutIcon size={20} />}
+        </span>
+      )}
       <span className="mds-object-row-text">
         <span className="mds-object-row-title mds-type-body-strong">{label}</span>
         {caption ? <span className="mds-object-row-caption mds-type-caption">{caption}</span> : null}

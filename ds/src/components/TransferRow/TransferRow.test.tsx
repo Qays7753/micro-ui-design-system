@@ -59,8 +59,9 @@ describe('TransferRow mark† (A7 — C5)', () => {
     const { container } = render(
       <TransferRow from="درج الكاش" to="الحساب البنكي" value={35} />,
     );
-    expect(container.querySelector('.mds-entity-mark-initial')).toBeNull();
-    expect(container.querySelector('.mds-entity-mark svg')).not.toBeNull();
+    // C5 (owner ruling 2026-12-13, #62): the icon rides BARE
+    expect(container.querySelector('.mds-entity-mark')).toBeNull();
+    expect(container.querySelector('.mds-transfer-row-icon svg')).not.toBeNull();
   });
 
   it('mark: the party\'s letter replaces the transfer icon', () => {
