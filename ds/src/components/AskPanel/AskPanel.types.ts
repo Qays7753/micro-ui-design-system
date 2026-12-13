@@ -19,6 +19,13 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
   onChange?: (value: string) => void;
   /** The send press («أرسل») — the ONLY send path (no auto-send). */
   onSend?: (value: string) => void;
+  /** K2.1: Micro is working right now — the header symbol plays the
+   *  quarter-turn think rotation (motion.brand.think; reduced motion:
+   *  an opacity pulse). The app owns the truth of this flag. */
+  busy?: boolean;
+  /** K2.1/K2.6: the history IconButton press — the host opens its own
+   *  «المحادثات السابقة» Sheet (variant detail). Absent: no button. */
+  onHistory?: () => void;
   /** Fires when the panel closes (drag, scrim, X — the honest close). */
   onDismiss: () => void;
   /** Fires when the sheet's exit motion has completed — Sheet's own
