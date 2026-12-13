@@ -44,3 +44,24 @@
 .mds-ask-answer-error-text {
   color: var(--mds-color-status-problem-fg);
 }
+
+/* K2.4 (A6): the suggestion chips under the answer — secondary sm
+   buttons, brand-signal-tint fill, text-primary, NO border (Decision
+   17), wrapping in a chip-gap row. */
+.mds-ask-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-layout-chip-gap);
+  margin-block-start: var(--mds-space-8);
+}
+
+.mds-ask-suggestion {
+  background-color: var(--mds-color-brand-signal-tint);
+  color: var(--mds-color-text-primary);
+  border: none;
+}
+
+.mds-ask-suggestion:active,
+.mds-ask-suggestion[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
