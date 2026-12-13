@@ -860,6 +860,9 @@ export function App() {
               <div className="lab-account-behind">
                 <Surface>
                   <ObjectRow label={parties[0]} caption={t('row.sampleCaption')} value="1,245.750" trailing={t('row.sampleTime')} />
+                  {/* القرار 21 (DIAGNOSIS #51): سطر «اليوم» (L6) — كلمة
+                      «اليوم» والمجموع بالتراكوتا. */}
+                  <ObjectRow label="طلبات اليوم" highlight="اليوم" caption="الجمعة 27/11" value="12" />
                   <ObjectRow label={t('kv.delivery')} caption={t('row.sampleCaption')} value="980" />
                 </Surface>
               </div>

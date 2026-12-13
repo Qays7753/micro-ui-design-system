@@ -215,3 +215,34 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     expect(row).not.toBeNull();
   });
 });
+
+
+describe('ObjectRow highlight (القرار 21، DIAGNOSIS #51)', () => {
+  it('paints the accent word in a plain-string label — «اليوم» in brand-signal-text', () => {
+    const { container } = render(
+      <ObjectRow label="طلبات اليوم" highlight="اليوم" caption="الجمعة 27/11" value="12" />,
+    );
+    const hl = container.querySelector('.mds-object-row-hl');
+    expect(hl).not.toBeNull();
+    expect(hl?.textContent).toBe('اليوم');
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-object-row-hl[^{]*\{[^}]*brand-signal-text/s);
+  });
+
+  it('«والمجموع بلونه»: the plain-text value rides the same accent; a node label is never word-painted', () => {
+    const { container } = render(
+      <ObjectRow label="طلبات اليوم" highlight="اليوم" value="12" />,
+    );
+    const value = container.querySelector('.mds-object-row-value');
+    expect(value?.className).toContain('mds-object-row-value--hl');
+    // a node label owns its spans — no word painting inside it
+    const node = render(
+      <ObjectRow label={<>طلبات <b>اليوم</b></>} highlight="اليوم" value="12" />,
+    );
+    expect(node.container.querySelector('.mds-object-row-hl')).toBeNull();
+    // and without a highlight, nothing paints
+    const plain = render(<ObjectRow label="طلبات اليوم" value="12" />);
+    expect(plain.container.querySelector('.mds-object-row-hl')).toBeNull();
+    expect(plain.container.querySelector('.mds-object-row-value')?.className).not.toContain('--hl');
+  });
+});

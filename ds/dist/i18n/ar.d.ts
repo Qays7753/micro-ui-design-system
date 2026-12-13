@@ -5426,6 +5426,34 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "رُفض التعديل";
     };
+    'listing.priceOnRequest': {
+        readonly kind: "help";
+        readonly text: "السعر عند التواصل";
+    };
+    'listing.staleHint': {
+        readonly kind: "help";
+        readonly text: "قد لا يكون محدّثاً";
+    };
+    'listing.noLonger': {
+        readonly kind: "help";
+        readonly text: "لم يعد متاحاً";
+    };
+    'listing.remove': {
+        readonly kind: "button";
+        readonly text: "أزل";
+    };
+    'listing.saveOf': {
+        readonly kind: "screen-reader";
+        readonly text: "احفظ الإعلان، {name}";
+    };
+    'listing.verifiedWord': {
+        readonly kind: "screen-reader";
+        readonly text: "موثّق";
+    };
+    'listing.deliversWord': {
+        readonly kind: "screen-reader";
+        readonly text: "يوصّل";
+    };
     'sr.galleryRegion': {
         readonly kind: "screen-reader";
         readonly text: "معرض";
@@ -5481,6 +5509,18 @@ export declare const ar: {
     'market.categoriesGroup': {
         readonly kind: "screen-reader";
         readonly text: "الأقسام";
+    };
+    'lab.h.marketCard': {
+        readonly kind: "title";
+        readonly text: "بطاقة السوق (2.1.1)";
+    };
+    'market.marketCard': {
+        readonly kind: "help";
+        readonly text: "المربعة بخياراتها وزر الحفظ الحي";
+    };
+    'market.miniRail': {
+        readonly kind: "help";
+        readonly text: "البطاقة المصغرة (شاهدتها مؤخراً)";
     };
     'review.newListing': {
         readonly kind: "badge";

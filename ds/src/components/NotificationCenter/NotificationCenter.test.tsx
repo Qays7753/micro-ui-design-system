@@ -211,3 +211,12 @@ describe('NotificationCenter (BATCH2-SPECS §1.23)', () => {
     );
   });
 });
+
+
+describe('NotificationCenter #46 — the spec’s own example fits on 360', () => {
+  it('the decorative dot column rides out of flow, freeing the sentence (12 gap + 8 dot)', () => {
+    const css = readFileSync(join(__dirname, 'NotificationCenter.css'), 'utf8');
+    expect(css).toMatch(/\.mds-notification-row \{[^}]*position: relative/s);
+    expect(css).toMatch(/\.mds-notification-row \.mds-object-row-end \{[^}]*position: absolute/s);
+  });
+});
