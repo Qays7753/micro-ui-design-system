@@ -119,7 +119,7 @@ export function BookingFormScreen() {
     return (
       <div className="sim-screen" data-sim-screen-body="bookingForm">
         <ContextBar
-          label="شريط السياق"
+          label="احجز توصيلاً"
           leading={
             <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
               <BackIcon size={20} />
@@ -248,7 +248,7 @@ export function BookingFormScreen() {
       {/* الشريط الفرعي: رجوع واحد (خروجه بتأكيد حين ثمّة تغييرات — المسودة
           تبقى كما هي في المخفّض). */}
       <ContextBar
-        label="شريط السياق"
+        label="احجز توصيلاً"
         leading={
           <IconButton label="رجوع" onPress={() => setConfirmExit(true)}>
             <BackIcon size={20} />

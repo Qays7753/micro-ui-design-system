@@ -45,12 +45,9 @@
   color: var(--mds-color-text-secondary);
   display: inline-flex;
   flex: none;
-  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
-}
-
-/* The inline indicator rotates open (ح39's arrow). */
-.mds-insight-card-indicator--open {
-  transform: rotate(180deg);
+  /* ح39 (A10): motion.css owns the rotation through data-ds-expand-arrow
+     (duration.md micro) — no class and no local duration here. */
+  transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
 }
 
 .mds-insight-card-note {

@@ -272,11 +272,17 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     expect(container.textContent).not.toContain('›');
   });
 
-  it('A4: the mark shows the ONE 23.5 initial from the label, never an empty square', () => {
+  it('A4/C5 (#62): NO mark by default — an opt-in string leading renders the ONE 23.5 initial', () => {
     const { container } = render(
       <ObjectRow label={TITLE} value="1,245.750" onPress={() => {}} />,
     );
-    const initial = container.querySelector('.mds-entity-mark-initial');
+    // C5 (owner ruling 2026-12-13): the operational row starts with its
+    // text — no EntityMark grown from the label
+    expect(container.querySelector('.mds-entity-mark')).toBeNull();
+    const optIn = render(
+      <ObjectRow label={TITLE} leading="سلمى" value="1,245.750" onPress={() => {}} />,
+    );
+    const initial = optIn.container.querySelector('.mds-entity-mark-initial');
     expect(initial).not.toBeNull();
     const letters = Array.from((initial as HTMLElement).textContent ?? '');
     expect(letters).toHaveLength(1);

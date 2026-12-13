@@ -55,6 +55,15 @@ describe('InsightCard (MANAGE-SPECS 2.10)', () => {
     expect(onToggle).toHaveBeenCalledTimes(1);
     expect(el.getAttribute('aria-expanded')).toBe('true');
     expect(screen.getByText('الرسم')).not.toBeNull();
+    // ح39 (A10): the chart mounted exactly when the expansion STARTS — the
+    // surface carries the growing phase and the content carries the fade
+    // channel; the indicator is the round's own arrow.
+    const surface = container.querySelector('.mds-insight-card') as HTMLElement;
+    expect(surface.getAttribute('data-ds-expand')).toBe('growing');
+    const content = surface.querySelector('[data-ds-expand-content]') as HTMLElement;
+    expect(content.className).toContain('mds-insight-card-content');
+    const arrow = surface.querySelector('[data-ds-expand-arrow]');
+    expect(arrow?.className).toContain('mds-insight-card-indicator');
   });
 
   it('loading: two skeleton lines, no sentence', () => {

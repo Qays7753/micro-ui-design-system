@@ -8,7 +8,7 @@
  * القرار 31). «السوق» reuses the shared market screen without the owner's
  * TabBar.
  */
-import { ActionBar, EntityMark, ListingStatusBadge, ObjectRow, PageHeader, Section, SegmentedControl, Surface, useAmountVisibility } from '@micro/ds';
+import { ActionBar, EntityMark, ListingStatusBadge, ObjectRow, Section, SegmentedControl, Surface, useAmountVisibility } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, moneyText } from '../parts';
@@ -46,7 +46,6 @@ export function SupplierScreen() {
     return (
       <div className="sim-screen" data-sim-screen-body="market">
         <ContextBarShell />
-        <PageHeader label="السوق" />
         <SegmentedControl
           leading={SEGMENTS}
           value={part}
@@ -63,10 +62,9 @@ export function SupplierScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="myListings">
       <ContextBarShell />
-      {/* ل7: PageHeader يبقى حامل الاسم حتى ينتقل الاسم إلى مربع الشريط
-          (S3) — بلا زر فيه: فعل الإنشاء في ActionBar أسفل الشاشة (P6.2،
+      {/* القرار 39 (L7): اسم الشاشة في مربع الشريط (h1 الوحيد) — بلا
+          PageHeader يكرره. فعل الإنشاء في ActionBar أسفل الشاشة (P6.2،
           والقراران 31 و32: «أضف إعلاناً»). */}
-      <PageHeader label="إعلاناتي" />
       <SegmentedControl
         leading={SEGMENTS}
         value={part}

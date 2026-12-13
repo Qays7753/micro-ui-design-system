@@ -1,7 +1,7 @@
 /**
  * DateLine tests — MANAGE-COMPONENTS-SPECS §2.4 item 9.
  */
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DateLine } from './DateLine';
@@ -47,17 +47,33 @@ describe('DateLine', () => {
     }
   });
 
-  it('picking a day folds the grid and updates the text', () => {
-    render(<Harness value="2026-11-20" today="2026-11-27" />);
-    const row = document.querySelector('.mds-date-line-row') as HTMLButtonElement;
-    fireEvent.click(row);
-    const grid = document.querySelector('.mds-date-line-grid')!;
-    const day = [...grid.querySelectorAll('button')].find((b) => b.dataset.day === '25/11/2026') as HTMLButtonElement;
-    // The grid's selection rides usePress (pointer events, BRIEF 23.2).
-    fireEvent.pointerDown(day);
-    fireEvent.pointerUp(day);
-    expect((document.querySelector('.mds-date-line-row') as HTMLButtonElement).textContent).toContain('25/11/2026');
-    expect(document.querySelector('.mds-date-line-grid')).toBeNull();
+  it('picking a day folds the grid and updates the text (ح39: fade, then the fold)', () => {
+    // The fold's timers (the fade hold, the drop) are the hook's own —
+    // fake timers advance the round to its landing.
+    vi.useFakeTimers();
+    try {
+      render(<Harness value="2026-11-20" today="2026-11-27" />);
+      const row = document.querySelector('.mds-date-line-row') as HTMLButtonElement;
+      fireEvent.click(row);
+      const grid = document.querySelector('.mds-date-line-grid')!;
+      const day = [...grid.querySelectorAll('button')].find((b) => b.dataset.day === '25/11/2026') as HTMLButtonElement;
+      // The grid's selection rides usePress (pointer events, BRIEF 23.2).
+      fireEvent.pointerDown(day);
+      fireEvent.pointerUp(day);
+      expect((document.querySelector('.mds-date-line-row') as HTMLButtonElement).textContent).toContain('25/11/2026');
+      // ح39 (A10): the fold holds the grid while it fades (exit.sm),
+      // then drops it — the root carries the shrinking phase meanwhile.
+      const root = document.querySelector('.mds-date-line') as HTMLElement;
+      expect(root.getAttribute('data-ds-expand')).toBe('shrinking');
+      expect(document.querySelector('.mds-date-line-grid')).not.toBeNull();
+      act(() => {
+        vi.advanceTimersByTime(200);
+      });
+      expect(document.querySelector('.mds-date-line-grid')).toBeNull();
+      expect(root.getAttribute('data-ds-expand')).toBe('collapsed');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('ق3: hidden leaves nothing in the DOM', () => {

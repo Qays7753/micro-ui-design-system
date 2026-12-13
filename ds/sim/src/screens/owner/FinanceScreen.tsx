@@ -36,7 +36,7 @@ import {
   whenLine,
   projectView,
 } from '../parts';
-import { FINANCE_HERO, SCREEN_NAMES } from '../../texts';
+import { FINANCE_HERO } from '../../texts';
 import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, WEEK_START, endOfDayBalances, fundBalance, totalBalance, debtsSummary } from '../../data';
 import { dateDisplay } from '../../format';
 import { useOpenedMark } from '../../motion/useOpenedMark';
@@ -131,10 +131,10 @@ export function FinanceScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="finance">
       {/* MAIN-SCREENS 1.2/2.1 (ج-محاكاة 1): الشريط الرئيسي ولا PageHeader —
-          h1 مخفي بصريًا. م5: البطل داخل جسم الشاشة بهوامشه كما في المختبر. */}
+          اسم الشاشة في مربع الشريط (القرار 39) وهو h1 الوحيد. م5: البطل
+          داخل جسم الشاشة بهوامشه كما في المختبر. */}
       <ContextBarShell variant="main" />
       <div className="sim-screen__body" {...staggerRootAttrs(stagger)}>
-      <h1 className="sim-screen__h1">{SCREEN_NAMES.finance}</h1>
       <HeroSurface
         data-section-kind="now"
         data-primary=""

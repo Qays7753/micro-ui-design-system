@@ -20,7 +20,6 @@ import {
   KeyValueList,
   Money,
   ObjectRow,
-  PageHeader,
   Sheet,
   StatusBadge,
   Surface,
@@ -53,7 +52,7 @@ export function DriverPricesScreen() {
   return (
     <>
       <ContextBar
-        label="شريط السياق"
+        label="أسعاري"
         leading={
           <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />
@@ -61,7 +60,6 @@ export function DriverPricesScreen() {
         }
       />
       <div className="sim-screen__body">
-        <PageHeader label="أسعاري" />
         <p className="sim-form-section__caption">كل سعر للاتجاهين.</p>
         <Surface>
           <div className="sim-rows">
@@ -196,7 +194,7 @@ export function DriverEditScreen() {
   return (
     <>
       <ContextBar
-        label="شريط السياق"
+        label="عدّل معلوماتي"
         leading={
           <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />
@@ -204,7 +202,6 @@ export function DriverEditScreen() {
         }
       />
       <div className="sim-screen__body">
-        <PageHeader label="عدّل معلوماتي" />
         <Well>
           <p className="sim-apply-line">حتى توافق الإدارة، يبقى ملفك بالمعلومات الحالية.</p>
         </Well>

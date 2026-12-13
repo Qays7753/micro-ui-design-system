@@ -1,0 +1,68 @@
+[
+ {
+  "engine": "chromium",
+  "label": "بعد",
+  "body": "bookingDetail",
+  "barName": "تفاصيل الحجز",
+  "barVisible": true,
+  "h1Count": 1,
+  "h1Texts": [
+   "تفاصيل الحجز"
+  ]
+ },
+ {
+  "engine": "chromium",
+  "label": "بعد",
+  "body": "driverBooking",
+  "barName": "تفاصيل الحجز",
+  "barVisible": true,
+  "h1Count": 1,
+  "h1Texts": [
+   "تفاصيل الحجز"
+  ]
+ },
+ {
+  "engine": "chromium",
+  "label": "بعد",
+  "body": "adminDriverRequests",
+  "barName": "طلبات السائقين",
+  "barVisible": true,
+  "h1Count": 1,
+  "h1Texts": [
+   "طلبات السائقين"
+  ]
+ },
+ {
+  "engine": "webkit",
+  "label": "بعد",
+  "body": "bookingDetail",
+  "barName": "تفاصيل الحجز",
+  "barVisible": true,
+  "h1Count": 1,
+  "h1Texts": [
+   "تفاصيل الحجز"
+  ]
+ },
+ {
+  "engine": "webkit",
+  "label": "بعد",
+  "body": "driverBooking",
+  "barName": "تفاصيل الحجز",
+  "barVisible": true,
+  "h1Count": 1,
+  "h1Texts": [
+   "تفاصيل الحجز"
+  ]
+ },
+ {
+  "engine": "webkit",
+  "label": "بعد",
+  "body": "adminDriverRequests",
+  "barName": "طلبات السائقين",
+  "barVisible": true,
+  "h1Count": 1,
+  "h1Texts": [
+   "طلبات السائقين"
+  ]
+ }
+]

@@ -1,146 +1,217 @@
 /**
  * motion/use-expand-in-place.ts — ح39 «expand and collapse in place»
- * (§6.1 of the manage spec; arrived with the M9/MC1 data). Ported from
- * the simulation to `ds/src/motion/use-expand-in-place.ts` by Decision 43
- * (F5.6.1); the simulation's own copy is deleted.
+ * (§6.1 of the manage spec). Ported from the simulation by Decision 43
+ * (F5.6.1); this A10 round re-lands it on the addendum's own sequence:
  *
- * Expanding: the container height h0 is measured, the new layout applies
- * (h1), then the container clips `inset(0 0 (h1−h0)px 0 round <its
- * radius>) → inset(0 0 0 0 round)` over duration.md 280 with micro — the
- * addendum's own exception 3.7(1): clip-path (inset) is allowed on ح39
- * containers alone — what follows inside the scrollable container flips
- * FLIP-style (translateY(−Δ)→0), the new content fades opacity 0→1 in
- * sm 200 after 80, and the arrow rotates 0→180deg.
+ *  - Expanding: the open layout applies at once (its height h1 commits),
+ *    the container clips `inset(0 0 (h1−h0)px 0 round <its radius>) →
+ *    inset(0 0 0 0 round)` over duration.md 280 with micro — the
+ *    addendum's exception 3.7(1): clip-path (inset) is allowed on ح39
+ *    containers alone — the new content fades opacity 0 → 1 in
+ *    duration.sm 200 after the ladder's own 80 pre-show delay
+ *    (presence.enter-delay), and the arrow rotates 0 → 180deg.
+ *  - Collapsing: the content fades opacity 1 → 0 in exit.sm 120 BEFORE
+ *    the clip (the container keeps the OPEN paint while the round
+ *    holds — `holding`), then the clip runs zero → (h1−h0), and in the
+ *    last frame the closed layout applies while the clip lifts with it
+ *    (one commit — lesson M4: never a stuck animation). The arrow
+ *    180 → 0.
+ *  - The h0 the clip needs is the height mirror taken at REST (the
+ *    commits a round starts skip the mirror), so a controlled flip
+ *    (the app changed the prop) still measures the pre-change paint.
+ *    The collapse re-measures its h1 live (the open paint is held) and
+ *    takes h0 from the expand's remembered pair; without a witnessed
+ *    expand the collapse degrades to the fade then an instant swap.
+ *  - The FLIP of what FOLLOWS (the siblings after the container in the
+ *    scrollable list) is NOT here: the host list's flip Surface owns it
+ *    (useFlipRows on the keyed rows — the ح14/ح15 container side).
+ *  - Forbidden: animating height or max-height, and auto-scrolling to
+ *    the expanded one. Levels (§3.9): light tier and reduced motion —
+ *    the layout is instant (no clip round at all), the content fades in
+ *    duration.xs with no delay, the arrow jumps.
  *
- * Collapsing: the content fades opacity 1→0 in exit.sm 120 **before** the
- * clip, then the clip and the reverse, and in the last frame the new
- * layout applies while the clip and transform lift together (lesson M4:
- * lifting them together leaves no stuck animation), the arrow 180→0.
- *
- * Forbidden: animating height or max-height, and auto-scrolling to the
- * expanded one. Levels: light tier and reduced motion — the layout is
- * instant and the content xs and the arrow at once.
+ * jsdom: heights read 0, so the clip round degrades to the fades alone
+ * (diff < 1) — the browser evidence rides the motion lab page.
  */
 
-import { useCallback, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { motionLightTier, motionReduced } from './motion-level';
 import { MOTION } from './tokens';
 
+/** The container's data-ds-expand value — the phase CSS keys on. */
+export type ExpandPhase = 'collapsed' | 'growing' | 'open' | 'shrinking';
+
 export interface ExpandInPlaceOptions {
-  /* reserved: the scroll container for the after-expand FLIP (rides
-   * use-flip-rows at the host; the hook keeps the shape stable). */
-  /** the scrollable container the element sits in — for the FLIP of what
-   *  follows the expansion. */
-  scrollContainerRef?: RefObject<HTMLElement | null>;
+  /** the watched open state — controlled or internal; the round runs on
+   *  its CHANGE (the very first paint only records: لا حركة في أول عرض). */
+  open: boolean;
+  /** the container that clips — the box whose height changes. */
+  containerRef: RefObject<HTMLElement | null>;
+  /** false when the element never folds back (Radio's reveal): a close
+   *  lands instantly with no round («لا طي بعدها»). */
+  collapsible?: boolean;
+  /** the container's radius CSS var for the clip's own rounding
+   *  (e.g. '--mds-radius-lg'); a container without a radius passes
+   *  nothing and clips square. */
+  clipRadiusVar?: string;
 }
 
-export interface ExpandBindings {
-  /** collapsed by default («show more»). */
-  expanded: boolean;
-  /** starts the expand/collapse — measures then flips through the clip. */
-  toggle: () => void;
-  /** during the round: the clip's current range (a style ready for the
-   *  container). */
+export interface ExpandInPlaceState {
+  /** the container's data-ds-expand. */
+  phase: ExpandPhase;
+  /** the measured clip during a round (undefined at rest). */
   clipStyle: CSSProperties | undefined;
-  /** the new content: opacity both ways (the fade before the clip when
-   *  collapsing). */
-  contentStyle: CSSProperties | undefined;
-  /** the arrow: 0 collapsed → 180 open. */
-  arrowStyle: CSSProperties;
+  /** true while a collapse round holds the OLD paint — keep rendering
+   *  the open content until the round drops it (the swap lands at the
+   *  clip's last frame, together with the lift). */
+  holding: boolean;
 }
 
-export function useExpandInPlace(containerRef: RefObject<HTMLElement | null>, _options: ExpandInPlaceOptions = {}): ExpandBindings {
-  const [expanded, setExpanded] = useState(false);
-  const [clip, setClip] = useState<{ inset: string; withTransition: boolean; dur: number } | null>(null);
-  const [contentHidden, setContentHidden] = useState(false);
-  const measured = useRef<{ collapsed: number; expanded: number } | null>(null);
+const CLIP_TRANSITION = 'clip-path var(--mds-motion-duration-md) var(--mds-motion-ease-micro)';
 
-  const calm = useCallback(() => motionReduced() || motionLightTier(), []);
+/** the rAF that survives environments without it (jsdom, old webviews) —
+ * returns its own cancel. */
+function nextFrame(cb: () => void): () => void {
+  if (typeof requestAnimationFrame === 'function') {
+    const id = requestAnimationFrame(cb);
+    return () => window.cancelAnimationFrame(id);
+  }
+  const id = window.setTimeout(cb, 0);
+  return () => window.clearTimeout(id);
+}
 
-  const toggle = useCallback(() => {
+export function useExpandInPlace({
+  open,
+  containerRef,
+  collapsible = true,
+  clipRadiusVar,
+}: ExpandInPlaceOptions): ExpandInPlaceState {
+  const [round, setRound] = useState<'grow' | 'shrink' | null>(null);
+  const [prevOpen, setPrevOpen] = useState<boolean | null>(null);
+  const [clip, setClip] = useState<{ inset: string; animate: boolean } | null>(null);
+  // the at-rest height mirror (h0 for a grow) and the remembered pair.
+  const mirrorRef = useRef<number | null>(null);
+  const pairRef = useRef<{ h0: number; h1: number } | null>(null);
+
+  // The phase machine («adjust state during render», guarded — the same
+  // pattern as usePresence/StatusTrack): the watched boolean's change
+  // starts the round; the first paint records only.
+  if (prevOpen !== open) {
+    const first = prevOpen === null;
+    setPrevOpen(open);
+    if (!first) {
+      setRound(open ? 'grow' : collapsible ? 'shrink' : null);
+    }
+  }
+
+  // The height mirror: measured at REST only — the commit that flips the
+  // watched boolean carries its round already, so the mirror still holds
+  // the PRE-change height when the round effect below reads it.
+  useLayoutEffect(() => {
+    if (round === null) {
+      const el = containerRef.current;
+      if (el) mirrorRef.current = el.getBoundingClientRect().height;
+    }
+  });
+
+  // The round: measures, clips, fades, and clears itself — every timer
+  // it arms dies with it (the cleanup), so a reversal restarts clean.
+  useLayoutEffect(() => {
+    if (round === null) return undefined;
     const el = containerRef.current;
-    if (!el) return;
-    const collapsedH = el.getBoundingClientRect().height;
-    const next = !expanded;
-    const durFull = Math.round(MOTION.duration.md);
-    if (calm()) {
-      // the levels (§6.1): instant layout — no clip round at all.
-      setExpanded(next);
-      setClip(null);
-      setContentHidden(false);
-      return;
+    const calm = motionReduced() || motionLightTier();
+    const roundFn = (radiusSuffix: string, bottom: number) =>
+      `inset(0 0 ${Math.max(Math.round(bottom), 0)}px 0${radiusSuffix})`;
+
+    if (calm) {
+      // §3.9: the layout is already instant — the content fades xs (the
+      // CSS phase rules) and no clip runs at all.
+      const t = window.setTimeout(() => setRound(null), MOTION.duration.xs + 80);
+      return () => window.clearTimeout(t);
     }
-    if (next) {
-      // expanding: measure h0 → open the layout → measure h1 → clip from
-      // the gap to zero.
-      setExpanded(true);
-      requestAnimationFrame(() => {
-        const el2 = containerRef.current;
-        if (!el2) return;
-        const expandedH = el2.getBoundingClientRect().height;
-        measured.current = { collapsed: collapsedH, expanded: expandedH };
-        const diff = Math.max(expandedH - collapsedH, 0);
-        if (diff < 1) {
+    if (!el) {
+      const t = window.setTimeout(() => setRound(null), MOTION.duration.sm + 60);
+      return () => window.clearTimeout(t);
+    }
+
+    if (round === 'grow') {
+      const h0 = mirrorRef.current ?? el.getBoundingClientRect().height;
+      const h1 = el.getBoundingClientRect().height;
+      pairRef.current = { h0, h1 };
+      const diff = Math.max(h1 - h0, 0);
+      const radius = clipRadiusVar ? ` round var(${clipRadiusVar})` : '';
+      if (diff < 1) {
+        // no measurable growth — the content fade alone (the CSS rules).
+        const t = window.setTimeout(() => setRound(null), MOTION.duration.sm + 80);
+        return () => window.clearTimeout(t);
+      }
+      setClip({ inset: roundFn(radius, diff), animate: false });
+      let cancelFrame2 = () => {};
+      let endTimer = 0;
+      cancelFrame2 = nextFrame(() => {
+        setClip({ inset: roundFn(radius, 0), animate: true });
+        endTimer = window.setTimeout(() => {
           setClip(null);
-          setContentHidden(false);
-          return;
-        }
-        setContentHidden(true);
-        setClip({ inset: `inset(0 0 ${Math.round(diff)}px 0)`, withTransition: false, dur: durFull });
-        requestAnimationFrame(() => {
-          setClip({ inset: 'inset(0 0 0 0)', withTransition: true, dur: durFull });
-          window.setTimeout(() => {
-            setClip(null);
-            setContentHidden(false);
-          }, durFull + 40);
-        });
+          setRound(null);
+        }, MOTION.duration.md + 40);
       });
-    } else {
-      // collapsing: the content fades exit.sm 120 before the clip, then
-      // the clip runs zero→gap, and at its end the layout applies while
-      // the clip lifts together with it.
-      const diff = Math.max((measured.current?.expanded ?? collapsedH) - (measured.current?.collapsed ?? collapsedH), 0);
-      const durOut = MOTION.exit.sm;
-      setContentHidden(true);
-      window.setTimeout(() => {
-        if (diff < 1) {
-          setExpanded(false);
-          setContentHidden(false);
-          setClip(null);
-          return;
-        }
-        setClip({ inset: 'inset(0 0 0 0)', withTransition: false, dur: durFull });
-        requestAnimationFrame(() => {
-          setClip({ inset: `inset(0 0 ${Math.round(diff)}px 0)`, withTransition: true, dur: durFull });
-          window.setTimeout(() => {
-            setExpanded(false);
-            setClip(null);
-            setContentHidden(false);
-          }, durFull + 40);
-        });
-      }, durOut);
+      return () => {
+        cancelFrame2();
+        window.clearTimeout(endTimer);
+      };
     }
-  }, [expanded, containerRef, calm]);
+
+    // shrinking: the fade-out (exit.sm) runs first through the CSS phase
+    // rules — this container still paints the OPEN layout (`holding`),
+    // so h1 re-measures live; h0 comes from the witnessed expand.
+    const h1 = el.getBoundingClientRect().height;
+    const h0 = pairRef.current?.h0 ?? h1;
+    const diff = Math.max(h1 - h0, 0);
+    const radius = clipRadiusVar ? ` round var(${clipRadiusVar})` : '';
+    let cancelClipFrame = () => {};
+    let clipTimer = 0;
+    let endTimer = 0;
+    if (diff < 1) {
+      // never expanded through a round here — the fade, then the swap.
+      clipTimer = window.setTimeout(() => {
+        setClip(null);
+        setRound(null);
+      }, MOTION.exit.sm + 40);
+      return () => window.clearTimeout(clipTimer);
+    }
+    clipTimer = window.setTimeout(() => {
+      setClip({ inset: roundFn(radius, 0), animate: false });
+      cancelClipFrame = nextFrame(() => {
+        setClip({ inset: roundFn(radius, diff), animate: true });
+        endTimer = window.setTimeout(() => {
+          // the closed layout applies and the clip lifts in ONE commit.
+          setClip(null);
+          setRound(null);
+        }, MOTION.duration.md + 40);
+      });
+    }, MOTION.exit.sm);
+    return () => {
+      window.clearTimeout(clipTimer);
+      cancelClipFrame();
+      window.clearTimeout(endTimer);
+    };
+  }, [round, containerRef, clipRadiusVar]);
 
   const clipStyle: CSSProperties | undefined = clip
     ? {
         clipPath: clip.inset,
-        ...(clip.withTransition
-          ? { transition: 'clip-path var(--mds-motion-duration-md) var(--mds-motion-ease-micro)' }
-          : { transition: 'none' }),
+        ...(clip.animate ? { transition: CLIP_TRANSITION } : { transition: 'none' }),
       }
     : undefined;
 
-  const contentStyle: CSSProperties | undefined = contentHidden
-    ? { opacity: 0, transition: 'opacity var(--mds-motion-duration-sm) var(--mds-motion-ease-micro)' }
-    : undefined;
+  const phase: ExpandPhase =
+    round === 'grow'
+      ? 'growing'
+      : round === 'shrink'
+        ? 'shrinking'
+        : open
+          ? 'open'
+          : 'collapsed';
 
-  const arrowStyle: CSSProperties = {
-    transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)',
-    transition: calm()
-      ? 'none'
-      : 'transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro)',
-  };
-
-  return { expanded, toggle, clipStyle, contentStyle, arrowStyle };
+  return { phase, clipStyle, holding: round === 'shrink' };
 }

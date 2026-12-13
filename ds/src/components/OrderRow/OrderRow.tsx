@@ -185,7 +185,10 @@ export function OrderRow({
           <span className="mds-order-row-caption mds-type-caption">
             {caption.map((part, i) => (
               <span key={i} className="mds-order-row-caption-part">
-                {i > 0 ? <span aria-hidden="true"> · </span> : null}
+                {/* C2.4 (#67): the separator and its part are ONE unit —
+                    a no-break space glues the dot to what follows it, so
+                    no rendered line starts with «· » (check 9). */}
+                {i > 0 ? <span aria-hidden="true">{'\u00A0· '}</span> : null}
                 {partToNode(part, mode)}
               </span>
             ))}

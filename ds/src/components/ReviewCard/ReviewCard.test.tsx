@@ -1,7 +1,7 @@
 /**
  * ReviewCard tests — MANAGE-COMPONENTS-SPECS §2.9 item 9.
  */
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ReviewCard } from './ReviewCard';
@@ -74,16 +74,32 @@ describe('ReviewCard', () => {
     expect(document.querySelector('.mds-review-card')!.textContent).not.toMatch(/٣|3 |عدد/);
   });
 
-  it('the choice press reports the value and folds the card', () => {
-    const onChoose = vi.fn();
-    render(<Harness onChoose={onChoose} />);
-    const choice = screen.getByRole('button', { name: 'ما زال قائماً' });
-    // Button rides usePress (pointer events, BRIEF 23.2).
-    fireEvent.pointerDown(choice);
-    fireEvent.pointerUp(choice);
-    expect(onChoose).toHaveBeenCalledWith('open');
-    expect(document.querySelector('.mds-review-card-collapsed')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'تم التسليم' })).toBeNull();
+  it('the choice press reports the value and folds the card (ح39: fade, then the swap)', () => {
+    // The round's timers (the fade hold, the swap) are the hook's own —
+    // fake timers advance the fold to its landing.
+    vi.useFakeTimers();
+    try {
+      const onChoose = vi.fn();
+      render(<Harness onChoose={onChoose} />);
+      const choice = screen.getByRole('button', { name: 'ما زال قائماً' });
+      // Button rides usePress (pointer events, BRIEF 23.2).
+      fireEvent.pointerDown(choice);
+      fireEvent.pointerUp(choice);
+      expect(onChoose).toHaveBeenCalledWith('open');
+      // ح39 (A10): the fold is IN PLACE — the open paint is HELD while the
+      // content fades (exit.sm), the collapsed row lands at the round's end.
+      const surface = document.querySelector('.mds-review-card-surface') as HTMLElement;
+      expect(surface.getAttribute('data-ds-expand')).toBe('shrinking');
+      expect(document.querySelector('.mds-review-card-collapsed')).toBeNull();
+      act(() => {
+        vi.advanceTimersByTime(200);
+      });
+      expect(document.querySelector('.mds-review-card-collapsed')).toBeTruthy();
+      expect(screen.queryByRole('button', { name: 'تم التسليم' })).toBeNull();
+      expect(surface.getAttribute('data-ds-expand')).toBe('collapsed');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('sending disables every real button while the card stays open', () => {

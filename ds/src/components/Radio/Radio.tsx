@@ -10,11 +10,85 @@
  *   (size.dot-unread) in brand-anchor, appearing with motion.quick.
  * - error: nothing chosen at submit → «اختر <التسمية>» under the surface.
  * - The group is a real radiogroup named by its label; the arrows walk.
+ * - The reveal (ن-خ24) is ح39 (A10, القرار 43): the ITEM clips through the
+ *   measured inset (the addendum's 3.7(1) exception — the grid-template
+ *   sweep that animated a layout property left with it), the content
+ *   fades in duration.sm after the ladder's 80 pre-show delay, and the
+ *   rows AFTER it flip FLIP-style (data-flip-key + useFlipRows on the
+ *   group) so the layout's instant change reads as a slide. The element
+ *   exists only while selected (ق1) — «لا طي بعدها»: a deselect drops it
+ *   instantly, no fold round.
  */
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import { t } from '../../i18n/ar';
-import type { RadioProps } from './Radio.types';
+import { useFlipRows } from '../../motion/use-flip-rows';
+import { useExpandInPlace } from '../../motion/use-expand-in-place';
+import type { RadioOption, RadioProps } from './Radio.types';
 import './Radio.css';
+
+/** One option's box — its own component so each item owns its ح39 round
+ * (hooks in a map are legal one per component, never in a loop). */
+function RadioRow({
+  item,
+  selected,
+  disabled,
+  groupName,
+  onChange,
+}: {
+  item: RadioOption;
+  selected: boolean;
+  disabled: boolean;
+  groupName: string;
+  onChange?: (value: string) => void;
+}) {
+  const itemRef = useRef<HTMLDivElement | null>(null);
+  const open = selected && item.reveal !== undefined;
+  // ح39: grow only — the reveal never folds back (لا طي بعدها).
+  const { phase, clipStyle } = useExpandInPlace({
+    open,
+    containerRef: itemRef,
+    collapsible: false,
+  });
+  return (
+    <div
+      className="mds-radio-item"
+      data-ds-check="radio"
+      data-ds-expand={phase}
+      data-flip-key={item.value}
+      style={clipStyle}
+      ref={itemRef}
+    >
+      <label className="mds-control-row mds-radio-row">
+        <input
+          type="radio"
+          className="mds-radio-input mds-sr-input"
+          name={groupName}
+          checked={selected}
+          disabled={disabled || item.disabled}
+          onChange={() => onChange?.(item.value)}
+        />
+        <span className="mds-radio-circle" aria-hidden="true">
+          <span className="mds-radio-dot" />
+        </span>
+        <span className="mds-radio-text mds-control-text">
+          <span className="mds-radio-row-label mds-type-body">{item.label}</span>
+          {item.caption ? (
+            <span className="mds-radio-caption mds-type-caption">{item.caption}</span>
+          ) : null}
+        </span>
+      </label>
+      {/* ن-خ24: the reveal is OUTSIDE the label element (a field
+          inside a label would toggle the radio on its own press)
+          and IN THE DOM ONLY while its item is the chosen one
+          (criterion 1); its entrance IS the ح39 round. */}
+      {open ? (
+        <div className="mds-radio-reveal">
+          <div className="mds-radio-reveal-content" data-ds-expand-content="">{item.reveal}</div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 export function Radio({
   label,
@@ -30,6 +104,10 @@ export function Radio({
   ...rest
 }: RadioProps) {
   const groupName = useId();
+  // ح39: what follows a growing reveal flips FLIP-style (its own measure
+  // over the keyed rows — the same tool the flip Surface runs).
+  const surfaceRef = useRef<HTMLDivElement | null>(null);
+  useFlipRows(surfaceRef);
   const classes = [
     'mds-radio',
     disabled ? 'mds-radio--disabled' : '',
@@ -42,42 +120,17 @@ export function Radio({
   return (
     <div ref={ref} id={id} style={style} className={classes} data-ds-check="radio" {...rest}>
       <span className="mds-radio-label mds-type-label">{label}</span>
-      <div className="mds-radio-surface" role="radiogroup" aria-label={label}>
-        {items.map((item) => {
-          const selected = item.value === value;
-          return (
-            <div key={item.value} className="mds-radio-item" data-ds-check="radio">
-              <label className="mds-control-row mds-radio-row">
-                <input
-                  type="radio"
-                  className="mds-radio-input mds-sr-input"
-                  name={groupName}
-                  checked={selected}
-                  disabled={disabled || item.disabled}
-                  onChange={() => onChange?.(item.value)}
-                />
-                <span className="mds-radio-circle" aria-hidden="true">
-                  <span className="mds-radio-dot" />
-                </span>
-                <span className="mds-radio-text mds-control-text">
-                  <span className="mds-radio-row-label mds-type-body">{item.label}</span>
-                  {item.caption ? (
-                    <span className="mds-radio-caption mds-type-caption">{item.caption}</span>
-                  ) : null}
-                </span>
-              </label>
-              {/* ن-خ24: the reveal is OUTSIDE the label element (a field
-                  inside a label would toggle the radio on its own press)
-                  and IN THE DOM ONLY while its item is the chosen one
-                  (criterion 1); its entrance IS the mount animation. */}
-              {selected && item.reveal !== undefined ? (
-                <div className="mds-radio-reveal">
-                  <div className="mds-radio-reveal-content">{item.reveal}</div>
-                </div>
-              ) : null}
-            </div>
-          );
-        })}
+      <div className="mds-radio-surface" role="radiogroup" aria-label={label} ref={surfaceRef}>
+        {items.map((item) => (
+          <RadioRow
+            key={item.value}
+            item={item}
+            selected={item.value === value}
+            disabled={disabled}
+            groupName={groupName}
+            onChange={onChange}
+          />
+        ))}
       </div>
       {state === 'error' ? (
         <span className="mds-radio-error mds-type-caption">{t('radio.choose').replace('{label}', label)}</span>

@@ -94,7 +94,7 @@ export function DriverApplyIntroScreen() {
   return (
     <>
       <ContextBar
-        label="شريط السياق"
+        label="قدّم كسائق"
         leading={
           <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />
@@ -158,7 +158,7 @@ export function DriverApplyStatusScreen() {
   return (
     <>
       <ContextBar
-        label="شريط السياق"
+        label="حالة التقديم"
         leading={
           <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />
@@ -253,7 +253,7 @@ export function DriverWelcomeScreen() {
   ];
   return (
     <>
-      <ContextBar label="شريط السياق" />
+      <ContextBar label="مرحباً بك" />
       <div className="sim-screen__body">
         <PageHeader label="أنت سائق في Micro" />
         <Surface>
@@ -387,7 +387,7 @@ export function DriverApplyFormScreen() {
     <>
       {/* الشريط الفرعي: رجوع (للخطوة السابقة) و«✕» بتأكيده — المسودة تبقى. */}
       <ContextBar
-        label="شريط السياق"
+        label="التقديم"
         leading={
           <IconButton
             label="رجوع"

@@ -15,12 +15,13 @@
  *   <الجملة>»; navigate → link; none → not interactive (ق2).
  * - ق3: the collapsed card never composes its chart (children).
  */
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { BackIcon, ForwardIcon } from '../../icons';
 import { Money } from '../Money/index';
 import { Skeleton } from '../Skeleton/index';
 import { Surface } from '../Surface/index';
+import { useExpandInPlace } from '../../motion/use-expand-in-place';
 import type { InsightCardProps, InsightSentencePart } from './InsightCard.types';
 import './InsightCard.css';
 
@@ -43,6 +44,18 @@ export function InsightCard({
 }: InsightCardProps) {
   const [internal, setInternal] = useState(false);
   const expanded = controlled ?? internal;
+  // ح39 (A10, القرار 43): the inline expansion is IN PLACE — the Surface
+  // clips through the measured inset (its own radius rides the clip's
+  // round), the content fades in after the pre-show delay, the indicator
+  // rotates via motion.css's data-ds-expand-arrow. A fold holds the open
+  // paint (`holding`) until the clip's last frame — the swap and the
+  // clip lift land in ONE commit.
+  const surfaceRef = useRef<HTMLDivElement | null>(null);
+  const { phase, clipStyle, holding } = useExpandInPlace({
+    open: expanded,
+    containerRef: surfaceRef,
+    clipRadiusVar: '--mds-radius-lg',
+  });
 
   const rootProps =
     expandable === 'inline'
@@ -77,6 +90,9 @@ export function InsightCard({
       {...rest}
     >
     <Surface
+      ref={surfaceRef}
+      data-ds-expand={phase}
+      style={clipStyle}
       className={[
         'mds-insight-card',
         `mds-insight-card--${expandable}`,
@@ -89,9 +105,8 @@ export function InsightCard({
         <span className="mds-insight-card-title mds-type-label">{title}</span>
         {expandable === 'inline' ? (
           <span
-            className={['mds-insight-card-indicator', expanded ? 'mds-insight-card-indicator--open' : '']
-              .filter(Boolean)
-              .join(' ')}
+            className="mds-insight-card-indicator"
+            data-ds-expand-arrow=""
             aria-hidden="true"
           >
             <BackIcon size={20} />
@@ -129,9 +144,11 @@ export function InsightCard({
           ))}
         </span>
       ) : null}
-      {/* ق3: the chart NEVER composes while collapsed. */}
-      {expandable === 'inline' && expanded ? (
-        <span className="mds-insight-card-content">{children}</span>
+      {/* ق3: the chart NEVER composes while collapsed — it mounts exactly
+          when the expansion STARTS (the growing phase) and a fold keeps it
+          painted while the clip closes (`holding`). */}
+      {expandable === 'inline' && (expanded || holding) ? (
+        <span className="mds-insight-card-content" data-ds-expand-content="">{children}</span>
       ) : null}
     </Surface>
     </div>

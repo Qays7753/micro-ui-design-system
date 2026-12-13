@@ -393,3 +393,214 @@
         var(--mds-motion-landed-reduced-hold) both;
   }
 }
+
+/* === ح21 — تقدّم المسار (A10, Decision 43): StatusTrack (and JobTrack
+   through it). When `value` advances the component plants
+   data-ds-track='advancing': the segments the advance just completed
+   (data-ds-fill='new') grow scaleX(0 → 1) from the line's start —
+   transform-origin: right in RTL (ق2) — in track.fill 280 micro; the new
+   current dot scales track.dot-from-scale → 1 INTO the done color
+   after track.dot-delay 200 (backwards fill holds the small track dot
+   until then — continuity with the future dot it was); its label
+   crossfades in after track.text-delay 280. The whole advance ends at
+   440 (ق1: max(280, 200+160, 280+160)). A regression, «ملغى» or
+   «تعذّر» plants data-ds-track='settling' instead: the whole component
+   crossfades in sm 200 — the previous paint rides the component's
+   absolute settle-old overlay fading out while the new row fades in —
+   with NO reverse fill. Light tier: كما هو (the addendum's levels
+   row) — no override here. Reduced motion (both channels): the final
+   state lands at once behind one xs fade — no growth, no scale. === */
+
+@keyframes mds-track-fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+[data-ds-track='advancing'] .mds-status-track-line[data-ds-fill='new'] {
+  transform-origin: right;
+  animation: mds-track-fill var(--mds-motion-track-fill) var(--mds-motion-ease-micro) backwards;
+}
+
+@keyframes mds-track-dot {
+  from {
+    transform: scale(var(--mds-motion-track-dot-from-scale));
+    background-color: var(--mds-color-surface-track);
+  }
+
+  to {
+    transform: scale(1);
+    background-color: var(--mds-color-brand-data);
+  }
+}
+
+[data-ds-track='advancing'] .mds-status-track-step--current .mds-status-track-dot {
+  animation: mds-track-dot var(--mds-motion-track-dot) var(--mds-motion-ease-micro) backwards;
+  animation-delay: var(--mds-motion-track-dot-delay);
+}
+
+@keyframes mds-track-text {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+[data-ds-track='advancing'] .mds-status-track-step--current .mds-status-track-label {
+  animation: mds-track-text var(--mds-motion-track-text) var(--mds-motion-ease-micro) backwards;
+  animation-delay: var(--mds-motion-track-text-delay);
+}
+
+/* The settle crossfade: the previous paint (the absolute overlay) fades
+   out while the new row fades in — both sm, one swap, no reverse fill. */
+@keyframes mds-track-settle-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes mds-track-settle-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+[data-ds-track='settling'] .mds-status-track-settle-old {
+  animation: mds-track-settle-out var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
+}
+
+[data-ds-track='settling'] .mds-status-track-row {
+  animation: mds-track-settle-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
+}
+
+/* §3.9 ح21 row — reduced motion: the final state with an xs fade, on
+   BOTH channels (the OS media query and the app provider's mirror). */
+[data-ds-motion-reduced='true'] [data-ds-track='advancing'] .mds-status-track-line[data-ds-fill='new'],
+[data-ds-motion-reduced='true'] [data-ds-track='advancing'] .mds-status-track-step--current .mds-status-track-dot,
+[data-ds-motion-reduced='true'] [data-ds-track='advancing'] .mds-status-track-step--current .mds-status-track-label,
+[data-ds-motion-reduced='true'] [data-ds-track='settling'] .mds-status-track-settle-old,
+[data-ds-motion-reduced='true'] [data-ds-track='settling'] .mds-status-track-row {
+  animation: none;
+}
+
+[data-ds-motion-reduced='true'] [data-ds-track='advancing'] .mds-status-track-row,
+[data-ds-motion-reduced='true'] [data-ds-track='settling'] .mds-status-track-row {
+  animation: mds-track-text var(--mds-motion-duration-xs) var(--mds-motion-ease-micro) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ds-track='advancing'] .mds-status-track-line[data-ds-fill='new'],
+  [data-ds-track='advancing'] .mds-status-track-step--current .mds-status-track-dot,
+  [data-ds-track='advancing'] .mds-status-track-step--current .mds-status-track-label,
+  [data-ds-track='settling'] .mds-status-track-settle-old,
+  [data-ds-track='settling'] .mds-status-track-row {
+    animation: none;
+  }
+
+  [data-ds-track='advancing'] .mds-status-track-row,
+  [data-ds-track='settling'] .mds-status-track-row {
+    animation: mds-track-text var(--mds-motion-duration-xs) var(--mds-motion-ease-micro) both;
+  }
+}
+
+/* === ح39 — التوسيع والطي في المكان (A10, Decision 43): the phase the
+   container plants (data-ds-expand) drives every animated piece from
+   here. Growing: the new content ([data-ds-expand-content]) fades
+   opacity 0 → 1 in duration.sm 200 after the ladder's own 80 pre-show
+   delay (presence.enter-delay) with backwards fill — and the container's
+   own clip (the hook's measured inset with transition duration.md micro)
+   grows the box; the arrow rotates 0 → 180. Shrinking: the content fades
+   1 → 0 in exit.sm 120 with fill both (the hook waits exactly that long
+   before the clip runs), then the clip closes and the arrow returns to
+   0. The radius, the heights and the round are measured values — they
+   ride the inline clip style; only the fades and the arrow live here. */
+
+@keyframes mds-expand-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mds-expand-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+[data-ds-expand='growing'] [data-ds-expand-content] {
+  animation: mds-expand-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro)
+    var(--mds-motion-presence-enter-delay) backwards;
+}
+
+[data-ds-expand='shrinking'] [data-ds-expand-content] {
+  animation: mds-expand-out var(--mds-motion-exit-sm) var(--mds-motion-ease-exit) both;
+}
+
+/* the arrow: 0 collapsed → 180 open — one transition, both ways. */
+[data-ds-expand-arrow] {
+  transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
+  display: inline-flex;
+}
+
+[data-ds-expand='growing'] [data-ds-expand-arrow],
+[data-ds-expand='open'] [data-ds-expand-arrow] {
+  transform: rotate(180deg);
+}
+
+/* §3.9 ح39 row (light tier and reduced motion): the layout is instant
+   (the hook never clips), the content rides xs with no delay, the arrow
+   jumps — both channels. */
+[data-ds-motion-tier='light'] [data-ds-expand='growing'] [data-ds-expand-content],
+[data-ds-motion-reduced='true'] [data-ds-expand='growing'] [data-ds-expand-content],
+[data-ds-motion-tier='light'] [data-ds-expand='shrinking'] [data-ds-expand-content],
+[data-ds-motion-reduced='true'] [data-ds-expand='shrinking'] [data-ds-expand-content] {
+  animation: mds-expand-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+[data-ds-motion-tier='light'] [data-ds-expand='shrinking'] [data-ds-expand-content],
+[data-ds-motion-reduced='true'] [data-ds-expand='shrinking'] [data-ds-expand-content] {
+  animation-name: mds-expand-out;
+}
+
+[data-ds-motion-tier='light'] [data-ds-expand-arrow],
+[data-ds-motion-reduced='true'] [data-ds-expand-arrow] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ds-expand='growing'] [data-ds-expand-content],
+  [data-ds-expand='shrinking'] [data-ds-expand-content] {
+    animation: mds-expand-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  }
+
+  [data-ds-expand='shrinking'] [data-ds-expand-content] {
+    animation-name: mds-expand-out;
+  }
+
+  [data-ds-expand-arrow] {
+    transition: none;
+  }
+}

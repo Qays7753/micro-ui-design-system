@@ -10,7 +10,6 @@
  */
 import { ContextBarShell } from '../parts';
 import { useSim } from '../../state/store';
-import { SCREEN_NAMES } from '../../texts';
 import { DriverRequestsScreen, DriverWorkScreen, DriverLogScreen, DriverMineScreen } from './DriverScreens';
 
 export function DriverScreen() {
@@ -32,10 +31,10 @@ export function DriverScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body={bodyAttr}>
-      {/* 9.0: الشريط الرئيسي ولا PageHeader — h1 مخفي (اسم التبويب يعرفه). */}
+      {/* 9.0: الشريط الرئيسي ولا PageHeader — اسم التبويب في مربع الشريط
+          (القرار 39) وهو h1 الوحيد. */}
       <ContextBarShell variant="main" />
       <div className="sim-screen__body">
-        <h1 className="sim-screen__h1">{SCREEN_NAMES[screen]}</h1>
         {body}
       </div>
     </div>

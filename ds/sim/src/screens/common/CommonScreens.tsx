@@ -124,7 +124,7 @@ export function NotificationsSetupScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="notificationsSetup">
       <ContextBar
-        label="شريط السياق"
+        label="الإشعارات"
         leading={
           <IconButton label={`رجوع إلى ${prevName}`} onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />
@@ -198,7 +198,7 @@ export function QuickProjectScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="quickProject">
       <ContextBar
-        label="شريط السياق"
+        label="مشروع جديد بسرعة"
         leading={
           <IconButton label={`رجوع إلى ${prevName}`} onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />

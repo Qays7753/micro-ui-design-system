@@ -11,6 +11,7 @@
 import {
   ActionBar,
   BalanceRow,
+  ContextBar,
   Checkbox,
   Disclosure,
   IconButton,
@@ -77,12 +78,14 @@ export function BalancesScreen() {
     const waMessage = `مرحبا ${driverName}، معك صاحب مشروع ${state.project === 'yasmine' ? 'ورشة الياسمين للخياطة' : 'حلويات بيت الريف'}. بخصوص المبالغ اللي معك من توصيلاتنا على Micro: ${moneyD(net)} دينار، من الطلبات رقم ${waNumbers}.\n`;
     return (
       <div className="sim-screen" data-sim-screen-body="balances">
-        <div className="sim-balances-bar">
-          <IconButton label="رجوع إلى مبالغ السائقين" onPress={() => setOpenDriver(null)}>
-            <BackIcon size={20} />
-          </IconButton>
-          <h1 className="sim-bookingdetail-h1">{driverName}</h1>
-        </div>
+        <ContextBar
+          label={driverName}
+          leading={
+            <IconButton label="رجوع إلى مبالغ السائقين" onPress={() => setOpenDriver(null)}>
+              <BackIcon size={20} />
+            </IconButton>
+          }
+        />
         <div className="sim-screen__body">
           {/* ب3 (خطة 1.1 O-15): رأس القراءة داخل سطح واحد — لا رقم عائم
               على الأرضية. */}
@@ -127,12 +130,14 @@ export function BalancesScreen() {
   if (mine.length === 0 || rows.length === 0) {
     return (
       <div className="sim-screen" data-sim-screen-body="balances">
-        <div className="sim-balances-bar">
-          <IconButton label="رجوع إلى التوصيل" onPress={() => dispatch({ type: 'ui/back' })}>
-            <BackIcon size={20} />
-          </IconButton>
-          <h1 className="sim-bookingdetail-h1">مبالغ لدى السائقين</h1>
-        </div>
+        <ContextBar
+          label="مبالغ لدى السائقين"
+          leading={
+            <IconButton label="رجوع إلى التوصيل" onPress={() => dispatch({ type: 'ui/back' })}>
+              <BackIcon size={20} />
+            </IconButton>
+          }
+        />
         <div className="sim-screen__body">
           <p className="sim-delivery-empty__line">لا توجد مبالغ لك لدى أحد.</p>
         </div>
@@ -142,12 +147,14 @@ export function BalancesScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="balances">
-      <div className="sim-balances-bar">
-        <IconButton label="رجوع إلى التوصيل" onPress={() => dispatch({ type: 'ui/back' })}>
-          <BackIcon size={20} />
-        </IconButton>
-        <h1 className="sim-bookingdetail-h1">مبالغ لدى السائقين</h1>
-      </div>
+      <ContextBar
+        label="مبالغ لدى السائقين"
+        leading={
+          <IconButton label="رجوع إلى التوصيل" onPress={() => dispatch({ type: 'ui/back' })}>
+            <BackIcon size={20} />
+          </IconButton>
+        }
+      />
       <div className="sim-screen__body">
         {/* ب3/ب1 (خطة 1.1 O-15): الرأس داخل سطح واحد، والصفوف داخل سطح
             القائمة — عدد السائقين في caption القسم (ب1: العدد في

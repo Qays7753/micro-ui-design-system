@@ -44,7 +44,6 @@ import type { AgendaDay, Tone } from '@micro/ds';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, projectView } from '../parts';
-import { SCREEN_NAMES } from '../../texts';
 import { useMotionPrefs } from '../../motion/motionPrefs';
 import { MOTION } from '../../motion/tokens';
 import { SimEdgeBack } from '../../motion/edgeBack';
@@ -293,10 +292,10 @@ export function OrdersScreen() {
   return (
     <SimEdgeBack>
     <div className="sim-screen" data-sim-screen-body="orders">
-      {/* MAIN-SCREENS 1.2/2.1 (ج-محاكاة 1): الشريط الرئيسي ولا PageHeader. */}
+      {/* MAIN-SCREENS 1.2/2.1 (ج-محاكاة 1): الشريط الرئيسي ولا PageHeader —
+          اسم الشاشة في مربع الشريط (القرار 39) وهو h1 الوحيد. */}
       <ContextBarShell variant="main" />
       <div className="sim-screen__body" {...staggerRootAttrs(stagger)}>
-      <h1 className="sim-screen__h1">{SCREEN_NAMES.orders}</h1>
       {/* L6 (والقرار 3): سطر «اليوم» بدل البطل — Surface بdensity القائمة
           فيه ObjectRow واحد: نقطة «الآن» (dot-signal بالتراكوتا)، وتسمية
           «طلبات اليوم»، والعدد قيمة amount-row، وشارة المتأخرين (waiting)
