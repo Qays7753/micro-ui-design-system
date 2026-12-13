@@ -34,7 +34,7 @@ export function EmptyState({
       {...rest}
     >
       {icon ? (
-        <span className="mds-empty-state-mark" aria-hidden="true" data-ds-check="empty-mark">
+        <span className="mds-empty-state-mark mds-mark-circle" aria-hidden="true" data-ds-check="empty-mark">
           {icon}
         </span>
       ) : null}

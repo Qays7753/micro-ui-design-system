@@ -172,23 +172,19 @@ a.mds-quick-actions-tile {
 
 /* DECISION 55 (M-01/M-02): the CATEGORY tiles — rows=2 is the
    categories grid's own marker (2.1.2), and there the section icon
-   rides INSIDE the K6 circle: the same brand-signal-tint 48
-   (size.empty-mark) with the icon FORCED to size.category-icon (32)
-   in brand-signal-text (the K6 contrast pair), and the tile grows to
-   size.category-tile (96) to fit the circle + the label. */
+   rides INSIDE the shared K6 mark circle (.mds-mark-circle in
+   base.css — the same disc as EmptyState's, ds-dup owns it there
+   once): the icon is FORCED to size.category-icon (32) in the K6
+   contrast pair brand-signal-text on brand-signal-tint, and the tile
+   grows to size.category-tile (96) to fit the circle + the label.
+   Only the ink override lives here: the operations tile-icon rule
+   below (loaded after base.css) carries brand-text, the category
+   disc needs the K6 pair. */
 .mds-quick-actions-grid--rows-2 .mds-quick-actions-tile {
   min-height: var(--mds-size-category-tile);
 }
 
 .mds-quick-actions-grid--rows-2 .mds-quick-actions-tile-icon {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--mds-size-empty-mark);
-  height: var(--mds-size-empty-mark);
-  border-radius: var(--mds-radius-full);
-  background-color: var(--mds-color-brand-signal-tint);
   color: var(--mds-color-brand-signal-text);
 }
 

@@ -55,7 +55,7 @@
  *   ROW («اكتب كمية أكبر من {prev}») until the app fixes its order.
  */
 import { useRef, useState } from 'react';
-import { t, getMoneyTexts } from '../../i18n/ar';
+import { t, getMoneyTexts, pluralNouns } from '../../i18n/ar';
 import { pluralAr } from '../../i18n/plural';
 import { PlusIcon, TrashIcon } from '../../icons';
 import { formatMoney } from '../../lib/format-money';
@@ -429,9 +429,7 @@ export function PriceTierBuilder({
       </AmountVisibilityProvider>
       {underMin ? (
         <span className="mds-price-tier-min-hint mds-type-caption" role="status">
-          {t('tier.minItemsHint', { count: pluralAr(minItems!, {
-            zero: 'شريحة', one: 'شريحة', two: 'شريحتين', few: 'شرائح', many: 'شريحة',
-          }) })}
+          {t('tier.minItemsHint', { count: pluralAr(minItems!, pluralNouns.tiers) })}
         </span>
       ) : null}
       {state === 'idle' && !lockStructure && !tailOpen && !atMax && tiers.length > 0 ? (

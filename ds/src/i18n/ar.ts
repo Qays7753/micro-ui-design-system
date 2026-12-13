@@ -1280,6 +1280,10 @@ export const pluralNouns = {
   unread: { zero: 'لا شيء غير مقروء', one: 'غير مقروء واحد', two: 'غير مقروءان', few: 'غير مقروءة', many: 'غير مقروءة' },
   // MonthGrid (§3.5-7): the counted items of a day in a cell's name.
   dayItems: { zero: 'لا عناصر', one: 'عنصر واحد', two: 'عنصران', few: 'عناصر', many: 'عنصر' },
+  // PriceTierBuilder (السوق 2.1.11): the counted tier of the minimum
+  // hint «أضف {count} على الأقل» — the dual is the accusative after
+  // «أضف» (like movements' genitive after «من», BRIEF 24.8's own note).
+  tiers: { zero: 'شريحة', one: 'شريحة', two: 'شريحتين', few: 'شرائح', many: 'شريحة' },
 } as const satisfies Record<string, PluralForms>;
 
 export type PluralNoun = keyof typeof pluralNouns;
