@@ -163,7 +163,8 @@ function DriversDirectory() {
   const dispatch = useSimDispatch();
   const filters = state.delivery.filters;
   const selection = state.delivery.selection;
-  const suspended = state.toggles.deliverySuspended;
+  // ر-أ7: مفتاح المحاكاة أو إيقاف الإدارة الحقيقي من A-15.
+  const suspended = state.toggles.deliverySuspended || state.admin.suspendedProjects.includes(state.project);
 
   const directory = directoryDrivers([...state.bookingDrivers]);
   const matched = directory.filter((d) => driverMatchesFilters(d, filters));
@@ -444,7 +445,7 @@ function EmptyFilters() {
 function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDecisionRows>; upcomingCount: number }) {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const suspended = state.toggles.deliverySuspended;
+  const suspended = state.toggles.deliverySuspended || state.admin.suspendedProjects.includes(state.project);
   const mine = state.bookings.filter((b) => b.project === state.project);
   const [finishedOpen, setFinishedOpen] = useState(false);
   // قرار 34: «كل شيء سليم» و«استلمت» فوريتان، وبعدهما Toast «تراجع».

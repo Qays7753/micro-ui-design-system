@@ -500,6 +500,8 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
       return { ...state, delivery: { ...state.delivery, adminBookingId: action.id } };
     case 'admin/openProject':
       return { ...state, delivery: { ...state.delivery, adminProjectId: action.id } };
+    case 'admin/openHoldings':
+      return { ...state, delivery: { ...state.delivery, adminHoldingsFilter: action.filter } };
     case 'admin/docDecision':
       // A-03: قرار وثيقة واحدة — «مقبولة» أو «مرفوضة» (يُشترط الكل مقبول
       // قبل «اقبل السائق» — تتحقق به الشاشة لا بالمخفّض).
@@ -636,7 +638,7 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
     }
     case 'admin/stopProjectDelivery':
       // A-15: إيقاف حجز التوصيل للمشروع (ر-أ7) — طلباته المنتظرة تُلغى
-      // ويصل صاحبه السبب.
+      // ويصل صاحبه السبب، وصاحبه يرى اللافتة في شاشاته.
       return {
         ...state,
         bookings: state.bookings.map((b) =>
@@ -648,14 +650,58 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
               }
             : b,
         ),
+        admin: {
+          ...state.admin,
+          suspendedProjects: state.admin.suspendedProjects.includes(action.projectId)
+            ? state.admin.suspendedProjects
+            : [...state.admin.suspendedProjects, action.projectId],
+        },
         notifications: [
           ...state.notifications,
           { key: 'admin_suspend', role: 'owner', object: `أُوقف حجز التوصيل لمشروعك: ${action.reason}`, time: notifTime(), read: false },
         ],
       };
+    case 'admin/restoreProjectDelivery':
+      // «أعد حجز التوصيل» من A-15 — تأكيد ثم إشعار.
+      return {
+        ...state,
+        admin: { ...state.admin, suspendedProjects: state.admin.suspendedProjects.filter((p) => p !== action.projectId) },
+        notifications: [
+          ...state.notifications,
+          { key: 'admin_restore', role: 'owner', object: 'عاد حجز التوصيل لمشروعك — احجز متى شئت', time: notifTime(), read: false },
+        ],
+      };
     case 'admin/signalIgnore':
       // A-11 «تجاهل»: يخرج الاسم من الطابور حتى إشارة جديدة (ر-أ5).
       return { ...state, admin: { ...state.admin, ignoredSignals: [...state.admin.ignoredSignals, action.party] } };
+    case 'admin/roadRequest':
+      // O-03 «أريد سائقاً لطريق»: يُسجّل لدى الإدارة (A-13 تجمعه بالطريق).
+      return {
+        ...state,
+        admin: { ...state.admin, roadRequests: [...state.admin.roadRequests, { from: action.from, to: action.to, day: action.day, at: SIM_NOW }] },
+      };
+    case 'admin/driverAdmit': {
+      // A-03 قرار متقدم من دليل الحجوزات (مهند D-1061): قبوله يدخله الدليل،
+      // ورفضه يسجل سببه ويختفي من الطابور — ويصله إشعار في الحالين.
+      const driver = state.bookingDrivers.find((d) => d.id === action.driverId);
+      if (!driver || driver.status !== 'pendingReview') return state;
+      return {
+        ...state,
+        bookingDrivers: state.bookingDrivers.map((d) =>
+          d.id === action.driverId ? { ...d, status: action.admit ? ('receiving' as const) : ('rejected' as const) } : d,
+        ),
+        notifications: [
+          ...state.notifications,
+          {
+            key: 'driver_review_decision',
+            role: 'driver',
+            object: action.admit ? 'قُبل تقديمك — أهلاً بك سائقًا' : `رُفض تقديمك: ${action.reason ?? ''}`,
+            time: notifTime(),
+            read: false,
+          },
+        ],
+      };
+    }
     case 'admin/sendAlert':
       // A-16 «نبّه»: النص يصل الطرف إشعاراً (ر-أ5) ويسجّل.
       return {

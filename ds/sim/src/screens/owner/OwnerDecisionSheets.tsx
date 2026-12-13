@@ -608,6 +608,7 @@ export function FilterSheet({ onDismiss }: { onDismiss: () => void }) {
 
 export function RoadRequestSheet({ onDismiss }: { onDismiss: () => void }) {
   const state = useSim();
+  const dispatch = useSimDispatch();
   const [from, setFrom] = useState(state.delivery.filters.from || 'عمّان');
   const [to, setTo] = useState(state.delivery.filters.to || 'الزرقاء');
   const [day, setDay] = useState(state.delivery.filters.day[0] ?? '');
@@ -667,7 +668,15 @@ export function RoadRequestSheet({ onDismiss }: { onDismiss: () => void }) {
           <ObjectRow label={`اليوم: ${day || 'أي يوم'}`} onPress={() => setPicking('day')} />
         </div>
         <div className="sim-sheet__actions">
-          <Button variant="primary" disabled={!from || !to} onPress={() => setSent(true)}>
+          <Button
+            variant="primary"
+            disabled={!from || !to}
+            onPress={() => {
+              // S-مراجع (خطة 1.5): الطلب يسجل لدى الإدارة (A-13 تجمعه بالطريق).
+              dispatch({ type: 'admin/roadRequest', from, to, day });
+              setSent(true);
+            }}
+          >
             أرسل الطلب
           </Button>
         </div>

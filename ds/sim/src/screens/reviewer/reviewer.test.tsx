@@ -70,23 +70,46 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     expect(screen.getAllByText('معلومات مضللة').length).toBeGreaterThanOrEqual(1); // السبب في القائمة خلف الورقة وفي صفوفها
   });
 
-  test('السائقون: يزن القضاة — the row opens his approval sheet with data + attachments', async () => {
+  test('السائقون (A-05): كل السائقين بالدليل — الصف يفتح سجل السائق (A-06)', async () => {
     await enterReviewer();
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'السائقون')!;
     await press(tab);
-    expect(screen.getAllByText(/يزن القضاة/).length).toBeGreaterThanOrEqual(1); // الصف ومربع الحساب (1.2)
-    // ReviewQueueItem الحقيقي: العمر نهاية الصف بـ«منذ» مسبقة من المكتبة
-    expect(screen.getByText('بانتظار الاعتماد')).toBeTruthy();
-    expect(screen.getByText(/منذ يومين/)).toBeTruthy();
-    const yazenRow = screen
-      .getAllByText(/يزن القضاة/)
-      .find((el) => el.closest('.mds-project-switcher') === null)!; // لا مربع الحساب في الشريط
-    await press(yazenRow);
-    // DriverApprovalCard الحقيقية: بياناته ومرفقاته داخلها.
+    // الدليل كاملاً بحالاته (مواصفة A-05): عمر وسائد ومهند.
+    expect(screen.getAllByText(/عمر الزعبي/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/سائد الحوراني/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('مقبول').length).toBeGreaterThanOrEqual(1);
+    // رقاقة «قيد المراجعة»: مهند المتقدم في طابور A-02 ويظهر هنا بحالته.
+    await press(screen.getByText('قيد المراجعة'));
+    expect(screen.getAllByText(/مهند العامري/).length).toBeGreaterThanOrEqual(1);
+    await press(screen.getAllByText('مقبول')[0]!);
+    await press(screen.getAllByText(/سائد الحوراني/)[0]!);
+    // A-06 سجل السائق: رأسه بترقيمه وتبويباه.
+    expect(screen.getByText(/السائق 1055/)).toBeTruthy();
+    expect(screen.getByText(/الحجوزات \(/)).toBeTruthy();
+    expect(screen.getByText(/التقييمات \(/)).toBeTruthy();
+    expect(screen.getByText('نبّه')).toBeTruthy();
+    expect(screen.getByText('أوقف السائق')).toBeTruthy();
+  });
+
+  test('A-02/A-03: يزن — من «طلبات السائقين» إلى مراجعته بوثائقه وقرارها', async () => {
+    await enterReviewer();
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
+    await press(tab);
+    // A-01: صف «طلبات السائقين» يفتح A-02.
+    await press(screen.getByText('طلبات السائقين'));
+    expect(screen.getAllByText(/يزن القضاة/).length).toBeGreaterThanOrEqual(1);
+    // شارة التكرار حقيقية: هاتف يزن مسجّل لسائد (بيانات البذرة نفسها).
+    expect(screen.getByText('تكرار')).toBeTruthy();
+    await press(screen.getAllByText(/يزن القضاة/)[0]!);
+    // A-03 بترتيب ر-أ1: تنبيه التكرار أولًا، ثم المعلومات، ثم الوثائق الثلاث.
+    expect(screen.getByText(/مسجّل لسائق آخر/)).toBeTruthy();
     expect(screen.getByText('الهاتف')).toBeTruthy();
-    expect(screen.getByText('المركبة واللوحة')).toBeTruthy();
-    expect(document.querySelector('[data-ds-check="driver-approval-card"]')).toBeTruthy();
-    expect(screen.getByText('اعتمد السائق')).toBeTruthy();
+    expect(screen.getAllByText(/الهوية/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/رخصة القيادة/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/إثبات المركبة/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('اتصل')).toBeTruthy();
+    // «اقبل السائق» لا يعمل حتى تُقبل كل الوثائق.
+    expect(screen.getByText('افحص كل وثائقه وقبلها قبل قبول السائق.')).toBeTruthy();
   });
 
   test('the reviewer has no notifications — the real EmptyState', async () => {
