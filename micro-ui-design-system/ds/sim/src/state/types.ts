@@ -1,0 +1,434 @@
+/**
+ * The application state — ONE store (SA3), plain data, reducer-driven.
+ * Every action the simulation can perform (the addendum's §5.4 flows, the
+ * §9.أ journeys with the §4 corrections) is an action here; the screens only
+ * dispatch. What the experimenter records persists on the device (owner
+ * decision 2) through state/storage.ts.
+ */
+import type {
+  Debt,
+  Delivery,
+  Driver,
+  FundId,
+  Listing,
+  Movement,
+  Order,
+  ProjectId,
+  ReviewItem,
+  SimNotification,
+  SimRole,
+} from '../data/types';
+import type { AskResult } from '../ask/types';
+import type { Booking, BookingDriver } from '../data/bookings';
+import type { DeliveryAction, DeliveryUiState, DriverApplyState, DriverProfileEdit, DriverPriceBook } from '../delivery/types';
+
+/** A screen key (§5.1's map; navigation is plain internal state). */
+export type Screen =
+  | 'today' // مشروع اليوم
+  | 'finance' // المالية
+  | 'orders' // الطلبات — القائمة والتقويم طريقتا عرض لنفس الشاشة (بند 1)
+  | 'movements' // الحركات — المجموعة الكاملة (10.2 (3))، شاشة فرعية من المالية
+  | 'delivery' // التوصيل
+  | 'settingsProject' // إعدادات المشروع (P-11 — ACCOUNT-PANEL-1.0 §6)
+  | 'settingsApp' // إعدادات التطبيق (ACCOUNT-PANEL-1.0 §6)
+  | 'settingsAccount' // إعدادات الحساب (ACCOUNT-PANEL-1.0 §6)
+  | 'driverOrders' // التوصيل — تبويب «الطلبات» (D-05 — السائق)
+  | 'myJobs' // التوصيل — تبويب «عملي» (D-08 — السائق)
+  | 'driverLog' // التوصيل — تبويب «سجلّي» (D-11 — السائق)
+  | 'driverMine' // التوصيل — تبويب «ملفي» (D-13 — السائق)
+  | 'driverBooking' // تفاصيل الحجز للسائق (D-06/D-09)
+  | 'driverFile' // ملف السائق (O-04 — المالك)
+  | 'bookingDetail' // تفاصيل الحجز (O-10 — المالك)
+  | 'bookingForm' // نموذج الحجز بخطواته (O-05 — المالك، عمق: L1.1/خطة 1.2)
+  | 'balances' // مبالغ لدى السائقين (O-15 — المالك)
+  | 'deliveryAdmin' // التوصيل: المهام والبحث (A-01 — الإدارة)
+  | 'market' // السوق
+  | 'myListings' // عروضي (المورد)
+  | 'review' // المراجعة (المراجع)
+  | 'reports' // البلاغات (المراجع)
+  | 'driverPrices' // أسعاري (D-14 — السائق، خطة 1.3)
+  | 'driverApply' // قدّم كسائق (D-01 — المتقدم، خطة 1.3)
+  | 'driverApplyForm' // التقديم بثماني خطوات (D-02 — المتقدم، خطة 1.3)
+  | 'driverApplyStatus' // حالة التقديم (D-03 — المتقدم، خطة 1.3)
+  | 'driverWelcome' // مرحباً بك (D-04 — السائق المقبول، خطة 1.3)
+  | 'driverEdit' // عدّل معلوماتي (D-16 — السائق، خطة 1.3)
+  /* ── S-مراجع (خطة 1.5): شاشات الإدارة الفرعية (المراجع) ── */
+  | 'adminDriverRequests' // طلبات السائقين (A-02 — الإدارة)
+  | 'adminDriverReview' // مراجعة تقديم وتعديل (A-03/A-04 — الإدارة)
+  | 'adminDriverRecord' // سجل السائق بتبويباته (A-06 — الإدارة)
+  | 'adminSuspend' // إيقاف سائق (A-07 — الإدارة)
+  | 'adminHoldings' // حجوزات لدى الإدارة واعتراضاتها (A-08 — الإدارة)
+  | 'adminBooking' // حجز لدى الإدارة وورقة إغلاقه (A-09 — الإدارة)
+  | 'adminSignals' // الإشارات المتكررة (A-11 — الإدارة)
+  | 'adminDocs' // الوثائق المنتهية والقريبة (A-12 — الإدارة)
+  | 'adminRoad' // طلبات «أريد سائقاً» مجمّعة بالطريق (A-13 — الإدارة)
+  | 'adminProject' // المشروع (A-15 — الإدارة)
+  /* ── S-مراجع (خطة 1.4): الشاشات المشتركة والزائر ── */
+  | 'usageChoice' // كيف تريد استعمال Micro؟ (G-01 — المستخدم الجديد)
+  | 'notificationsSetup' // فعّل الإشعارات وجرّبها (G-05 — الإعدادات)
+  | 'quickProject' // مشروع جديد بسرعة (V-04 — مستخدم بلا مشروع)
+  | 'drivers'; // السائقون (المراجع)
+
+/** HOW the current screen arrived (M5 ح08/ح10: forward أو تبويب). */
+export type NavKind = 'tab' | 'forward' | 'back';
+
+/* ── S-مراجع (خطة 1.5): شريحة الإدارة — كلها بذور تجربة كما الحجوزات،
+   تُحفظ على الجهاز مع بقية الشرائح المسجّلة. ── */
+
+/** بلاغ وصل الإدارة من مستخدم (G-06). */
+export interface AdminReport {
+  from: 'owner' | 'driver';
+  /** سبب البلاغ كما اختاره المبلّغ. */
+  reason: string;
+  /** تفاصيله الحرة (اختياري). */
+  details: string;
+  /** الحجز الذي بلّغ عنه إن كان من داخل حجز. */
+  bookingId?: string;
+  /** وقت الإرسال (ساعة المحاكاة). */
+  at: string;
+}
+
+/** قرار إغلاق حجز لدى الإدارة (A-09). */
+export interface AdminCloseDecision {
+  outcome: 'done' | 'notDone';
+  /** على من يُحتسب؟ السائق أو المشروع أو لا أحد. */
+  charge: 'driver' | 'project' | 'none';
+  /** الملاحظة الإلزامية التي تصل الطرفين. */
+  note: string;
+}
+
+export interface AdminState {
+  /** A-03: قرار كل وثيقة متقدم — المفتاح `${driverId}:${kind}`. */
+  docDecisions: Record<string, 'accepted' | 'rejected'>;
+  /** A-11: أطراف تجاهلتها الإدارة — تخرج من الطابور حتى إشارة جديدة. */
+  ignoredSignals: string[];
+  /** G-06: البلاغات التي وصلت الإدارة ولم تُعالج بعد. */
+  reports: AdminReport[];
+  /** A-09: قرارات الإغلاق لكل حجز أُغلق. */
+  closed: Record<string, AdminCloseDecision>;
+  /** A-10: قرارات اعتراض «لم يحضر» لكل حجز — uphold يثبّته. */
+  noShowDecisions: Record<string, { uphold: boolean; note: string }>;
+  /** A-16: سجل التنبيهات المرسلة. */
+  alerts: { to: 'driver' | 'owner'; text: string; at: string }[];
+  /** G-05: إشعارات الجهاز مفعّلة (مفتاح المحاكاة — الافتراضي مفعّل). */
+  notificationsEnabled: boolean;
+  /** G-01/V-04: اسم المشروع الذي أنشأه المستخدم الجديد (بلا مشروع بعده). */
+  quickProjectName: string | null;
+}
+
+/** The transient UI slice — never persisted (the app opens at the role screen every time). */
+export interface UiState {
+  screen: Screen;
+  /** M5 — how this screen arrived: تبويب (الافتراضي) أو forward (شاشة فرعية) أو back. */
+  navKind: NavKind;
+  /** M5 — الشاشة الفرعية تعرف الشاشة التي جاءت منها ليرجع إليها (ui/back وuseEdgeBack):
+   *  رأس سلسلة الرجوع (#56) — آخر عنصر في navStack دائماً. */
+  prevScreen: Screen | null;
+  /** #56 (DIAGNOSIS) — سلسلة الرجوع الحقيقية: كل انتقال forward يدفع
+   *  الشاشة التي غادرها (أو `from` الصريح) على السلسلة، وكل ui/back يخرج
+   *  آخرها — فالرجوع يعمل بعد أي عمق (تبويب ← فرعية ← نموذج ← تفاصيل)
+   *  خطوة خطوة، لا مستوى واحداً فقط كما كان M5-أ. الرجوع إلى رأس السلسلة
+   *  هو prevScreen، والتبويب يصفّرها كلها. */
+  navStack: Screen[];
+  /** The calendar's selected day (ر3.2). */
+  selectedDate: string | null;
+  /** ملاحظات المالك 0.3.14 (بند 1) — «القائمة» و«التقويم» طريقتا عرض لنفس
+   *  شاشة الطلبات لا شاشتان: العنوان والمبدّل وشريط التبويبات ثابتة، والمحتوى
+   *  تحت المبدّل يتبدل بتلاشٍ فقط (ح10 بلا انزياح — بلا انزلاق ولا إزاحة).
+   *  لا زر رجوع في التقويم، ورجوع أندرويد يعود من التقويم إلى القائمة (ت6). */
+  ordersView: 'list' | 'calendar';
+  /** The market listing whose details are open (ر5.1). */
+  openListing: string | null;
+  /** The open object/form sheet id, or null. */
+  sheet: string | null;
+  /** المجموعة 3 (MAIN-SCREENS §5): لوحة الحساب الجانبية مفتوحة — مدخلها
+   *  مربع الحساب وحده، ولها مدخلها الخاص في التاريخ (ت6). */
+  accountPanel: boolean;
+  /** M7/ح26 — الوصل المعلّق: الحفظ يسجّله، وLandedWatcher يفعّله لحظة
+   *  onClosed (ت11 الجديد: بعد onSaveShown ثم إغلاق الورقة). */
+  landPending: LandState | null;
+  /** M7/ح26 — الإضاءة النشطة على الصفوف (فريكونت افتراضيًا) — تُطفأ عند
+   *  onLandedEnd من LandedWatcher. */
+  land: LandState | null;
+  /** M8/ح38 — آخر «حذف من المتتبّع»: الطلب وموضعه للتراجع (ح27 «تراجع»). */
+  lastDetrack: { order: Order; index: number } | null;
+  /** M8/ح16 — ما وصل والمستخدم بعيد عن الأعلى: محجوز حتى يضغط الشريط
+   *  أو يعود للأعلى بنفسه (ت12). */
+  heldNew: string[];
+  /** M11/ت17 — طلب Ask جارٍ: السؤال حتى يحسمه AskWatcher — يعبر إغلاق
+   *  اللوحة فتُظهر AskButton أن التفكير ما زال جاريًا (ت17). */
+  askPending: string | null;
+  /** M11/ت17 — جواب Ask الأخير (يُعرض في ورقة Ask). */
+  askResult: AskResult | null;
+  /** M11/4.2 — نقطة غير المقروء: جواب وصل واللوحة مغلقة؛ تُمسح عند فتح
+   *  ورقة Ask. النقطة الوحيدة على زر Ask (4.2). */
+  askUnread: boolean;
+  /** توصيل 3.3 §9.0 (تبويب «سجلّي»): نقطة إن وُجد تقييم جديد لم يره —
+   *  تُشعل عند تقييم حجز السائق، وتمسح بفتح «سجلّي». عابرة كنقطة Ask. */
+  driverRatingsUnread: boolean;
+  /** §7.10 — السؤال المعدّ من AskAboutThis: يصل حقل Ask قابلًا للتحرير
+   *  بلا إرسال (ق1) — يُمسح بعد أول قراءة للورقة. */
+  askPrefill: string | null;
+  /** ح41 (ملحق 1.1) — الدعوة مسلّحة على «مشروعي الآن» الآن: AskButton
+   *  ينتظر هدوء 3000 ثم يلعب مرة واحدة. يُسلَّح بواسطة InviteGate عند
+   *  الدخول، وينقشع عند onInviteEnd. عابر — لا يُحفظ. */
+  inviteArmed: boolean;
+  /** جولة الإعدادات (ACCOUNT-PANEL-1.0 §6، أمر المالك 2026-12-06):
+   *  تعديلات الصفحات الثلاث التي تُعرض في هذه الجلسة — الحفظ وتغيير
+   *  الصورة يُتظاهر بهما في المحاكاة فقط (المكتبة واجهة فقط) فتعيش
+   *  التعديلات في الشريط العابر وتقرأها شاشة الإعدادات وشريط السياق. */
+  settingsEdits: {
+    /** أسماء المشاريع المحرَّرة (P-11: الاسم الإلزامي). */
+    nameOverrides: Partial<Record<string, string>>;
+    /** شعار المشروع (data URL) — EntityMark lg بـsrc. */
+    projectLogo: string | null;
+    /** صورة الحساب الشخصية (data URL). */
+    personPhoto: string | null;
+    /** اسم الحساب المحرَّر. */
+    personName: string | null;
+  };
+}
+
+/** ح26 — صفوف تُضاء مرساةً واحدة بعد إغلاق ورقة الحفظ. */
+export interface LandState {
+  ids: string[];
+  kind: 'frequent' | 'rare';
+}
+
+/** One task's session record (§5.4.2: يُسجّل في الذاكرة: الزمن والضغطات والأخطاء). */
+export interface TasksState {
+  /** The index of the task marked «الحالية», or null. */
+  current: number | null;
+  /** Per task: أُنجزت / تُخطيت / لا شارة (null). */
+  statuses: ('done' | 'skipped' | null)[];
+  /** The current task's timer (ms since start). */
+  startedAt: number | null;
+  /** Presses since the current task started. */
+  taps: number;
+  /** Error messages that appeared since it started. */
+  errors: number;
+}
+
+/** The simulation toggles (addendum §5.7 item 2 — amounts hidden rides its own field). */
+export interface SimToggles {
+  /** بلا اتصال — every save fails and stays a draft. */
+  offline: boolean;
+  /** تحميل بطيء — every screen/sheet open waits sim.slow-ms with a skeleton. */
+  slow: boolean;
+  /** خطأ في الحفظ — every save fails while on. */
+  saveError: boolean;
+  /** وضع السائق — density="large" everywhere, all roles. */
+  driverMode: boolean;
+  /** O-16 (3.3 §7.3): حجز التوصيل موقوف للمشروع — حالة تصل من الإدارة
+   *  في الإنتاج؛ هنا مفتاح محاكاة لعرضها على O-01/O-04/O-09. */
+  deliverySuspended: boolean;
+  /** خط 200% — root font scale 200% (bound to the identity panel's font scale). */
+  font200: boolean;
+  /**
+   * م4 (تشخيص الهاتف 0.3.13 — قرار المالك): الشريط العلوي (التاريخ والنسخة
+   * والمهام) مخفي افتراضيًا في التجربة — يظهر فقط من لوحة المحاكاة بمفتاح
+   * «إظهار شريط المطوّر». رقم النسخة يبقى ظاهرًا صغيرًا أسفل شاشة الأدوار
+   * فقط ولوحة المحاكاة تفتح منه (ضغطة مطوّلة). الإعادة الافتراضية عند كل
+   * فتح — الأداة ليست جزءًا من التجربة.
+   */
+  devBar: boolean;
+  /**
+   * ملحق الحركة 1.1 — «وضع التقييم: أظهر حركات الهوية في كل فتح»
+   * (طلب المالك، البند 9): مفعّل افتراضيًا — ح32 بالشعار الكامل في كل
+   * فتح، و ح41 في كل دخول لـ«مشروعي الآن» بعد 3000ms هدوء بتخطي الأهلية،
+   * وتسمية «اسأل» دائمًا. بإطفائه: القواعد الحقيقية للملحق (ح32 أول فتح
+   * فقط و ح33 بعده، و أهلية ح41 كاملة). أداة المحاكاة وحدها — لا يمس
+   * ما ينتقل إلى المكتبة.
+   */
+  evaluation: boolean;
+}
+
+/** The identity panel's live overrides (§5.6) — applied in memory only. */
+export interface IdentityOverrides {
+  brandAnchor: string | null;
+  brandText: string | null;
+  brandData: string | null;
+  brandSignal: string | null;
+  canvas: string | null;
+  /** sim.radius-scale: 0.5 / 1 / 1.5. */
+  radiusScale: number;
+  /** sim.density-scale: 0.75 / 1 / 1.25. */
+  densityScale: number;
+  /** 100 / 150 / 200 (%). */
+  fontScale: number;
+}
+
+/** The store. */
+export interface SimState {
+  /** The data version this snapshot was written by (storage migration gate). */
+  version: number;
+  /** Ephemeral — the role screen shows at EVERY app open (§5.8); 'guest' = the visitor shell, null = the role screen. */
+  role: SimRole | null;
+  /** The owner's active project (switching projects §04). */
+  project: ProjectId;
+  /** Ephemeral — the guest pressed «دخول تجريبي» → a registered buyer with no project (§5.1/§5.8). */
+  buyer: boolean;
+  /** Amounts hidden (ر2.4) — persists across sections and reopens. */
+  amountsHidden: boolean;
+  movements: Movement[];
+  debts: Debt[];
+  orders: Order[];
+  deliveries: Delivery[];
+  drivers: Driver[];
+  /* ── المجموعة 4 (التوصيل 3.3): الحجوزات والسائقون الأحياء وشريحة
+     الواجهة — نسخ حية من BOOKINGS/BOOKING_DRIVERS تطبّق عليها أفعال
+     4.5، والقديم (المفهوم السابق) يبقى كما هو لرحلاته حتى حذفه لاحقًا. */
+  bookings: Booking[];
+  bookingDrivers: BookingDriver[];
+  delivery: DeliveryUiState;
+  /* ── S-سائق (خطة 1.3): تقديم السائق (ر-س1: D-01..D-04) وحالة ملف
+     السائق للتعديل المراجَع (D-16) وكتاب أسعاره (D-14). */
+  driverApply: DriverApplyState;
+  driverProfileEdit: DriverProfileEdit | null;
+  driverPrices: DriverPriceBook;
+  /* ── S-مراجع (خطة 1.5): شريحة الإدارة — قراراتها وسجلاتها وبلاغاتها. ── */
+  admin: AdminState;
+  listings: Listing[];
+  reviewQueue: ReviewItem[];
+  reportsQueue: ReviewItem[];
+  driversQueue: ReviewItem[];
+  notifications: SimNotification[];
+  /** التبويبات (§5.7 item 4): أ = اليوم أولاً، ب = مشروع اليوم في الوسط (default). */
+  tabOrder: 'a' | 'b';
+  toggles: SimToggles;
+  identity: IdentityOverrides;
+  /** Ephemeral — navigation and open overlays. */
+  ui: UiState;
+  /** Ephemeral — the 17 tasks' session (§5.4.2). */
+  tasks: TasksState;
+  /* ── ح41 (ملحق الحركة 1.1 §3) — سجلّ الأهلية (يُحفظ على الجهاز) ──
+     اليوم هنا تاريخ الجهاز المحلي (يوم الخادم في التطبيق الحقيقي)،
+     والمحاكاة تختبر الأهلية بساعة مصطنعة على دوال نقية (ق5). */
+  /** يوم التثبيت (أول تشغيل) — ح41: «ليس يوم التثبيت». */
+  installDay: string | null;
+  /** أيام فتح Ask المختلفة — ح41: «لم يُفتح Ask في الأيام السبعة الماضية»
+   *  و«فُتح Ask في أقل من 3 أيام مختلفة». */
+  askOpenDays: string[];
+  /** آخر يوم لُعبت فيه الدعوة — ح41: «مرة واحدة في اليوم كحد أقصى». */
+  lastInviteDay: string | null;
+  /** AskButton (ملحق 1.1 §2): showLabel=true حتى أول فتح لـAskPanel ثم
+   *  false إلى الأبد — «يحفظ أنه حدث». */
+  askLabelUsed: boolean;
+}
+
+/** What a new movement's save carries (ر2.1/ر2.2 and the Ask drafts س6/س7).
+ *  date: ISO; omitted = the simulation's today (the DateQuickChips default).
+ *  op: مانج's operation word — omitted = the mechanical fallback (المحوّل
+ *  تحويل، والداخل بيع أو طلب، والخارج مصروف أو شراء) حتى تُعاد بناء الورقة
+ *  (MC3) بأختيارات مانج الحقيقية. */
+export interface MovementInput {
+  type: Movement['type'];
+  op?: Movement['op'];
+  /** مانج §10.2: تصنيف المصروف من ChoiceGrid (اختياري). */
+  category?: Movement['category'];
+  fund?: FundId;
+  from?: FundId;
+  to?: FundId;
+  amount: number;
+  party: string | null;
+  note: string;
+  date?: string;
+}
+
+/** What a new order's save carries (ر3.1 — أ2: بداية الطلب «مجدول» دائمًا؛
+ *  بلا «مسودة» ولا «اتفاق مبدئي» في مانج، والناقص يُسجل بعلم missing). */
+export interface OrderInput {
+  customer: string;
+  content: string;
+  price: number | null;
+  dueDate: string | null;
+  time: string | null;
+  durationMinutes: number | null;
+  /** أ9: بنود الطلب (من LineItemRow في النموذج) — اختيارية. */
+  lines?: readonly { product: string; qty: number; unit: string; price: number }[];
+}
+
+/** What a new delivery request carries (ر4.1). */
+export interface DeliveryInput {
+  from: string;
+  to: string;
+  date: string;
+  time: string | null;
+  content: string;
+  driver: string;
+}
+
+/** What a new listing carries (ر5.2). */
+export interface ListingInput {
+  title: string;
+  unit: string;
+  imageCount: number;
+  tiers: ReadonlyArray<{ min: number; max: number | null; price: number }>;
+}
+
+export type SimAction =
+  | DeliveryAction
+  | { type: 'role/enter'; role: SimRole }
+  | { type: 'role/guestLogin' }
+  | { type: 'role/change'; role: SimRole }
+  | { type: 'role/exit' }
+  | { type: 'project/switch'; project: ProjectId }
+  | { type: 'amountsHidden/set'; hidden: boolean }
+  | { type: 'movement/save'; input: MovementInput }
+  | { type: 'draft/save' }
+  | { type: 'draft/discard' }
+  | { type: 'order/save'; input: OrderInput }
+  | { type: 'order/deliver'; id: string }
+  | { type: 'order/status'; id: string } // جولة المستخدم: اعتماد طلب «يحتاج مراجعة» — يرفع العلم فقط
+  | { type: 'debt/pay'; debtId: string; amount: number; fund: FundId }
+  | { type: 'delivery/create'; input: DeliveryInput }
+  | { type: 'quote/submit'; deliveryId: string; amount: number }
+  | { type: 'quote/accept'; deliveryId: string }
+  | { type: 'delivery/start'; deliveryId: string }
+  | { type: 'delivery/complete'; deliveryId: string; evidence: 'photo' }
+  | { type: 'issue/propose'; deliveryId: string; reason: string; action: string }
+  | { type: 'issue/resolve'; deliveryId: string; approve: boolean }
+  | { type: 'listing/create'; input: ListingInput }
+  | { type: 'listing/report'; listingId: string; reason: string }
+  | { type: 'listing/approve'; listingId: string }
+  | { type: 'listing/stop'; listingId: string; stop: boolean } // جولة المستخدم: «أبقِ العرض» / «أوقف العرض»
+  | { type: 'listing/edit'; listingId: string; price: number } // جولة المستخدم: تعديل سعر عرض منشور ← تعديل قيد المراجعة
+  | { type: 'listing/reject'; listingId: string; reason: string }
+  | { type: 'edit/approve'; listingId: string }
+  | { type: 'driver/approve'; driverId: string }
+  | { type: 'driver/reject'; driverId: string; reason: string } // جولة المستخدم: رفض السائق بسبب
+  | { type: 'notification/read'; key: SimNotification['key']; object: string }
+  | { type: 'tabOrder/set'; order: 'a' | 'b' }
+  | { type: 'toggles/set'; patch: Partial<SimToggles> }
+  | { type: 'identity/set'; patch: Partial<IdentityOverrides> }
+  | { type: 'ui/navigate'; screen: Screen; kind?: 'tab' | 'forward'
+      /** من أين جاءت الشاشة حين يكون الانتقال عمقًا فوق شاشة فرعية أخرى:
+       *  سلسلة الرجوع أحادية المستوى (M5) تربط أول forward وحده، فالعمق
+       *  الثاني (مثال: ملف السائق ← نموذج الحجز) يحدد أصله صراحة كي يصح
+       *  «رجوع» الشاشة الداخلة إلى الشاشة التي فتحتها. */; from?: Screen }
+  | { type: 'ui/back' }
+  | { type: 'ui/selectDate'; date: string | null }
+  | { type: 'ui/ordersView'; view: 'list' | 'calendar' } // بند 1: طريقة عرض نفس الشاشة
+  | { type: 'ui/askPrefill'; question: string | null } // §7.10: السؤال المعدّ من AskAboutThis
+  | { type: 'ui/openListing'; id: string | null }
+  | { type: 'ui/openSheet'; id: string | null }
+  | { type: 'ui/accountPanel'; open: boolean } // المجموعة 3: لوحة الحساب (MAIN-SCREENS §5)
+  | { type: 'settings/apply'; patch: Partial<UiState['settingsEdits']> }
+  | { type: 'ui/land/activate' } // ح26: LandedWatcher يفعّل المعلّق عند onClosed
+  | { type: 'ui/land/end' } // ح26: onLandedEnd يطفئ الإضاءة
+  | { type: 'ui/holdNew'; ids: string[] } // ح16: حجز الواصل بعيدًا عن الأعلى
+  | { type: 'ui/releaseNew' } // ح16: إدراج المحجوز عند العودة للأعلى (ح14)
+  | { type: 'ui/askSubmit'; question: string } // ت17: بدء طلب Ask (يعبر إغلاق اللوحة)
+  | { type: 'ui/askAnswered'; result: AskResult } // ت17: جواب AskWatcher — ونقطة غير المقروء إن كانت اللوحة مغلقة
+  | { type: 'ui/askClear' } // ت17: مسح الجواب المعروض
+  | { type: 'ask/openedDay'; day: string } // ح41: فتح Ask يسجّل يومه (أهلية: 7 أيام و3 أيام)
+  | { type: 'ask/labelUsed' } // ملحق 1.1 §2: أول فتح لـAskPanel — «اسأل» تنطوي إلى الأبد
+  | { type: 'invite/arm' } // ح41: InviteGate يسلّح الدعوة عند دخول «مشروعي الآن»
+  | { type: 'invite/end'; day: string } // ح41: onInviteEnd — آخر يوم للدعوة (مرة في اليوم)
+  | { type: 'order/detrack'; id: string } // ح38: حذف من المتتبّع
+  | { type: 'order/retrack'; id: string } // التراجع عن ح38
+  | { type: 'task/start'; index: number }
+  | { type: 'task/skip'; index: number }
+  | { type: 'task/succeed'; index?: number }
+  | { type: 'task/record'; taps?: number; errors?: number }
+  | { type: 'data/reset' };

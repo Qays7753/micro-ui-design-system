@@ -1,0 +1,50 @@
+/*
+ * EmptyState.css — BRIEF 23.7 as amended by 1.7 ت9 + K6 (Decision 48).
+ * Every value is a token reference; no raw hex/px/ms (ds-raw-values).
+ */
+
+/* The surface: symmetric r-lg, start-aligned content (ت9: EmptyState is
+   REMOVED from the 23.1(4) centering list — the mark and the sentence
+   read from the screen's start edge like every other content line). */
+.mds-empty-state {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-layout-empty-state-gap);
+  background-color: var(--mds-color-surface);
+  border-radius: var(--mds-radius-lg);
+  padding: var(--mds-space-16);
+  width: 100%;
+}
+
+/* K6 (ت6, Decision 48): the object's mark — the circle anatomy itself is
+   the shared `.mds-mark-circle` in base.css (the categories' Decision 55
+   tiles draw the same disc; ds-dup owns it there once). Here only the
+   mark's own icon rule stays: the icon (24, Regular) is enforced by the
+   mark whatever size the host passed — ONE terracotta position (T5);
+   aria-hidden — the sentence is the information (Y3). */
+.mds-empty-state-mark svg {
+  width: var(--mds-size-icon-24);
+  height: var(--mds-size-icon-24);
+}
+
+/* The ONE sentence (24) in text-primary (ت9: on this surface the sentence
+   IS the content — secondary said «caption», and ghost rows in skeleton
+   color used to flank it reading as a frozen loading). */
+.mds-empty-state-sentence {
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+  text-align: start;
+  margin: 0;
+  max-width: var(--mds-size-empty-state-content-max);
+}
+
+/* The ONE secondary action (9.1, و-1 item 14) — under the sentence,
+   start-aligned like the sentence. */
+.mds-empty-state-action {
+  display: inline-flex;
+  max-width: var(--mds-size-empty-state-content-max);
+}

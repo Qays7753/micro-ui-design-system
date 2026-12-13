@@ -1,0 +1,776 @@
+     1→/**
+     2→ * SidePanel — the account side panel (ACCOUNT-PANEL-1.0 §ج, ب2/ب3 —
+     3→ * PLAN-DELIVERY unit أ16).
+     4→ *
+     5→ * - Container only, like Sheet: the header (EntityMark lg, the name, the
+     6→ *   close IconButton) and the sections are the app's composition of
+     7→ *   existing components; the library renders the shell.
+     8→ * - From the inline-START edge (`inset-inline-start: 0`, the right in
+     9→ *   RTL — the entry's own side): width = 100% − size.side-panel-gap capped
+    10→ *   at size.side-panel-max-width, so the visible scrim strip stays wider
+    11→ *   than size.touch-min on every phone (the closing press); full height;
+    12→ *   the content-facing (inline-END) corner pair radius.xl, the edge pair
+    13→ *   flat; elevation-float; canvas background with white surfaces inside,
+    14→ *   exactly the Sheet anatomy; ONE scroll area — the whole panel scrolls,
+    15→ *   the header rides WITH it — with overscroll-behavior contain; safe
+    16→ *   areas + layout.sheet-padding on every side (ب2).
+    17→ * - Layers: the panel layer.sheet, the scrim layer.scrim; a sheet opened
+    18→ *   from the panel takes sheet-2/scrim-2 — Sheet.tsx reads the shared
+    19→ *   side-panel-live registry for that level.
+    20→ * - Open by PRESS only — never an edge swipe (the iOS back gesture stays
+    21→ *   the app's own): `open=true` mounts the entrance (translateX(hide)→0,
+    22→ *   the scrim fading with it, motion.emphasized — the library's 360ms
+    23→ *   family motion, h05's lg on the horizontal axis; the addendum's
+    24→ *   "micro" curve is not a token and the spec adds none); reduced motion
+    25→ *   fades opacity over the fade token instead.
+    26→ * - Closes FIVE ways (ب3): scrim press, drag, Escape, the app's own close
+    27→ *   button (its header) / Android back (its history entry — documented in
+    28→ *   the README: the APP pushes a history entry at open and closes on
+    29→ *   popstate through open=false or the node's close()) — the library's
+    30→ *   own paths (scrim/drag/Escape) ride requestDismiss: the exit motion
+    31→ *   plays FIRST (translateX→hide, exit tokens — Sheet's own exit
+    32→ *   numbers), THEN onDismiss fires (the app flips open), and onClosed
+    33→ *   fires when the exit has landed (fallback timer: a panel never
+    34→ *   orphans, #21's lesson).
+    35→ * - Drag (h07 on the horizontal axis): from ANYWHERE in the panel,
+    36→ *   horizontally, locked after 8px (motion.press-cancel-px) with no
+    37→ *   vertical lead — toward the start edge the panel follows the finger
+    38→ *   1:1 and the scrim dims with 1 − distance/width; toward the screen
+    39→ *   interior the rubber band rides gesture.overdrag-factor 0.25 capped
+    40→ *   at gesture.overdrag-max 24 (the MOTION-ADDENDUM h07 numbers the
+    41→ *   account spec names; tokens.json carries no gesture group and the
+    42→ *   spec adds none). Released past motion.sheet-dismiss-drag-ratio 0.3
+    43→ *   of the width or faster than velocity 0.6px/ms → dismiss; else the
+    44→ *   return springs with the `standard` motion (h07's return rule).
+    45→ *   Children's own use-press cancels at the same 8px, so rows
+    46→ *   pressed-turned-dragged never fire; a drag that locked suppresses
+    47→ *   its trailing click so releasing the finger on a row never
+    48→ *   activates it.
+    49→ * - While open: the background outside is inert (ق2's walk — the TabBar
+    50→ *   leaves the interaction tree) and Tab is trapped inside (ب3: the wrap
+    51→ *   is explicit on top of the inert screen); focus lands on the
+    52→ *   labelledBy title after the entrance's transitionend (immediately
+    53→ *   under reduced motion) and returns to the opener after onClosed.
+    54→ * - The scrim guards the Sheet discipline: the ghost click of the very
+    55→ *   tap that OPENED the panel is ignored (#17's module-level witness —
+    56→ *   pointer events were seen on the page, the bare click path never
+    57→ *   runs), and for motion.sheet-open-settle after the open the scrim
+    58→ *   ignores even the finger's own pair (#16's owner decision: two fast
+    59→ *   taps on the opener cannot close what the first opened).
+    60→ * - Escape: answered only when the panel is the TOP overlay — a real
+    61→ *   sheet mounted over it owns the keystroke instead (elementFromPoint
+    62→ *   at the panel's center: the sheet's scrim covers it), and the lab's
+    63→ *   inline SPECIMEN sheets (re-hosted static presentations) never do.
+    64→ */
+    65→import { useCallback, useEffect, useRef, useState } from 'react';
+    66→import {
+    67→  sidePanelClosed,
+    68→  sidePanelOpened,
+    69→} from '../../lib/side-panel-live';
+    70→import { useDensity } from '../../lib/density';
+    71→import { getToken } from '../../tokens/tokens';
+    72→import type { SidePanelHandle, SidePanelProps } from './SidePanel.types';
+    73→import './SidePanel.css';
+    74→
+    75→/** Live panel registry: mount order decides who answers Escape. */
+    76→const livePanels = new Set<symbol>();
+    77→
+    78→/** Ghost-click witness (DIAGNOSIS-PHONE #17, the Sheet discipline): has
+    79→ *  this page EVER delivered a pointerdown — a property of the PAGE, not
+    80→ *  of any one panel. Armed at MODULE level so it has already seen the
+    81→ *  pointerdown of the very tap that OPENS the first panel (it lands on
+    82→ *  the opener, before any scrim exists). The trailing ghost click of
+    83→ *  that tap arrives with no scrim pair of its own and is ignored. */
+    84→const pointerEventsLive = { seen: false };
+    85→if (typeof document !== 'undefined') {
+    86→  document.addEventListener(
+    87→    'pointerdown',
+    88→    () => {
+    89→      pointerEventsLive.seen = true;
+    90→    },
+    91→    true,
+    92→  );
+    93→}
+    94→
+    95→/** Movement (px) that locks a horizontal drag — motion.press-cancel-px
+    96→ *  (8) from tokens.json by name through getToken, no raw value. */
+    97→const PRESS_CANCEL_PX: number = getToken('motion.press-cancel-px');
+    98→
+    99→/** The scrim's own pointer pair (the Sheet #1 discipline): a real tap
+   100→ *  pairs pointerdown/up on the scrim itself. */
+   101→const scrimPointer = { current: null as number | null };
+   102→
+   103→export function SidePanel({
+   104→  open,
+   105→  presentation = false,
+   106→  onDismiss,
+   107→  onClosed,
+   108→  labelledBy,
+   109→  children,
+   110→  className,
+   111→  id,
+   112→  style,
+   113→  ref,
+   114→  ...rest
+   115→}: SidePanelProps) {
+   116→  const rootRef = useRef<HTMLDivElement | null>(null);
+   117→  const panelRef = useRef<HTMLDivElement | null>(null);
+   118→  const scrimRef = useRef<HTMLDivElement | null>(null);
+   119→
+   120→  /** Presence (the overlay's own lifetime, driven by `open` and by every
+   121→   *  close path): `hidden` = nothing in the DOM; `shown` = open; `closing`
+   122→   *  = the exit motion is on screen. Adjusted DURING RENDER on the prop's
+   123→   *  edge (React's own "adjust state when a prop changes" pattern): a
+   124→   *  false `open` — the app's own close, Android back's popstate —
+   125→   *  begins the exit instead of vanishing instantly, exactly the way the
+   126→   *  scrim/drag/Escape paths do. */
+   127→  const [presence, setPresence] = useState<'hidden' | 'shown' | 'closing'>(open ? 'shown' : 'hidden');
+   128→  const [prevOpen, setPrevOpen] = useState(open);
+   129→  if (open !== prevOpen) {
+   130→    setPrevOpen(open);
+   131→    if (open && presence !== 'shown') {
+   132→      // The rising edge: a fresh open, or a reopen that CANCELS an exit
+   133→      // still in flight (the panel comes back instead of dying under the
+   134→      // finger). A panel that already closed while `open` stayed true (the
+   135→      // app ignored onDismiss) does NOT spring back on its own — the app
+   136→      // cycles `open` to show it again.
+   137→      setPresence('shown');
+   138→    } else if (!open && presence === 'shown') {
+   139→      setPresence('closing');
+   140→    }
+   141→  }
+   142→  /** On the screen (shown OR the exit still playing): the overlay
+   143→   *  registration and the inert walk ride this whole span. */
+   144→  const onScreen = presence !== 'hidden';
+   145→  /** The exit is in flight (the exit class carries the exit transition). */
+   146→  const closing = presence === 'closing';
+   147→  /** The entrance class: applied one frame after mounting (the mount
+   148→   *  frame renders the panel at the hidden edge so the entrance actually
+   149→   *  transitions), removed the moment the exit starts. */
+   150→  const [entered, setEntered] = useState(false);
+   151→  /** A horizontal drag is locked: no transition while the finger is down. */
+   152→  const [dragging, setDragging] = useState(false);
+   153→  /** The drag-release return springs with the standard motion (h07). */
+   154→  const [returning, setReturning] = useState(false);
+   155→  /** The drag's physical translate (px, toward the hiding edge positive). */
+   156→  const [dragOffset, setDragOffset] = useState(0);
+   157→
+   158→  /** The latest callbacks — long-lived listeners must never hold stale
+   159→   *  closures (the Sheet discipline: write in effects, never in render). */
+   160→  const onDismissRef = useRef(onDismiss);
+   161→  useEffect(() => {
+   162→    onDismissRef.current = onDismiss;
+   163→  }, [onDismiss]);
+   164→  const onClosedRef = useRef(onClosed);
+   165→  useEffect(() => {
+   166→    onClosedRef.current = onClosed;
+   167→  }, [onClosed]);
+   168→
+   169→  const openerRef = useRef<HTMLElement | null>(null);
+   170→  /** The newborn settle window (#16, the owner's token read from CSS). */
+   171→  const openedAtRef = useRef(0);
+   172→  const quietMsRef = useRef(0);
+   173→  /** Whether a drag locked in this gesture (click suppression guard). */
+   174→  const dragLockedRef = useRef(false);
+   175→  /** The static-presentation opt-out (the lab's specimen stage): a
+   176→   *  re-hosted presentation shows the anatomy without taking the page
+   177→   *  hostage — no scrim close, no drag, no Escape, no focus, no
+   178→   *  registration, no inert (the Sheet stage discipline, ق2's guard).
+   179→   *  The prop is the ONLY switch — a computed-position probe cannot tell
+   180→   *  a re-hosted stage from a real overlay in every engine (jsdom
+   181→   *  computes 'static' for both), so the stage declares itself. */
+   182→  const presentationRef = useRef(false);
+   183→
+   184→  const [token] = useState(() => Symbol('side-panel'));
+   185→
+   186→  /** Direction sign: +1 in RTL (the panel rides the right edge, hiding
+   187→   *  is +X), −1 in LTR — read live from the panel's own computed style so
+   188→   *  a dir=rtl wrapper anywhere above switches the drag math correctly. */
+   189→  const dirSign = useCallback(() => {
+   190→    const el = panelRef.current;
+   191→    if (!el || typeof window === 'undefined') return 1;
+   192→    return (window.getComputedStyle as typeof getComputedStyle)(el).direction === 'ltr' ? -1 : 1;
+   193→  }, []);
+   194→
+   195→  /** Finish the close: the panel leaves the screen, focus returns to the
+   196→   *  opener (ب3), the dismiss intent (if any) and the completion signal
+   197→   *  fire together, and every state resets for the next open. Runs ONLY
+   198→   *  from async callbacks (the settle paths), never synchronously. */
+   199→  const finishClose = useCallback((fireDismiss: boolean) => {
+   200→    setPresence('hidden');
+   201→    setEntered(false);
+   202→    setDragOffset(0);
+   203→    setDragging(false);
+   204→    setReturning(false);
+   205→    dragLockedRef.current = false;
+   206→    openerRef.current?.focus?.();
+   207→    if (fireDismiss) onDismissRef.current?.();
+   208→    onClosedRef.current?.();
+   209→  }, []);
+   210→
+   211→  /** requestDismiss — every close the panel itself initiates (scrim,
+   212→   *  drag, Escape, the imperative close()): presence flips to `closing`
+   213→   *  and the exit effect below plays the motion, fires onDismiss WITH the
+   214→   *  completion (the Sheet contract) — the app flips `open` false
+   215→   *  whenever it hears it. A second request while closing is a no-op
+   216→   *  (presence is already `closing`).
+   217→   *
+   218→   *  `fireDismiss` rides a ref so the effect reads the intent of the
+   219→   *  close that STARTED it (the scrim/drag/Escape/close() paths fire it;
+   220→   *  the app's own `open=false` — its button, Android back — does not:
+   221→   *  the app already knows). */
+   222→  const fireDismissRef = useRef(false);
+   223→  const requestDismiss = useCallback(() => {
+   224→    // The static presentation never dismisses (the stage contract).
+   225→    if (presentationRef.current) return;
+   226→    fireDismissRef.current = true;
+   227→    setPresence((p) => (p === 'closing' ? p : 'closing'));
+   228→  }, []);
+   229→
+   230→  const requestDismissRef = useRef(() => {});
+   231→  useEffect(() => {
+   232→    requestDismissRef.current = requestDismiss;
+   233→  }, [requestDismiss]);
+   234→
+   235→  /** THE EXIT (ح06 — one effect, every trigger: the scrim/drag/Escape
+   236→   *  paths, the imperative close(), and the app's own `open=false`
+   237→   *  including Android back's popstate). Entering `closing` writes the
+   238→   *  exit target inline (fully past the start edge, from wherever a drag
+   239→   *  left the panel) and settles on ANY property's transitionend with a
+   240→   *  parsed-duration fallback (#21: opacity-only reduced exits never
+   241→   *  hang; no CSS at all → the fallback settles immediately — a panel
+   242→   *  never orphans). */
+   243→  const dirSignRef = useRef(dirSign);
+   244→  useEffect(() => {
+   245→    dirSignRef.current = dirSign;
+   246→  }, [dirSign]);
+   247→  useEffect(() => {
+   248→    if (presence !== 'closing') return undefined;
+   249→    const fireDismiss = fireDismissRef.current;
+   250→    fireDismissRef.current = false;
+   251→    const panel = panelRef.current;
+   252→    const scrim = scrimRef.current;
+   253→    if (panel) {
+   254→      // The exit target: fully past the start edge. Written inline (the
+   255→      // drag offset may still be smaller) so the transition animates from
+   256→      // wherever the finger left the panel toward the edge.
+   257→      panel.style.transform = `translateX(${100 * dirSignRef.current()}%)`;
+   258→    }
+   259→    if (scrim) scrim.style.opacity = '0';
+   260→    let cancelled = false;
+   261→    let el: HTMLElement | null = null;
+   262→    let onEnd: ((e: TransitionEvent) => void) | null = null;
+   263→    let fallback: ReturnType<typeof setTimeout> | null = null;
+   264→    const settle = () => {
+   265→      if (cancelled || settled) return;
+   266→      settled = true;
+   267→      if (el && onEnd) el.removeEventListener('transitionend', onEnd);
+   268→      if (fallback !== null) clearTimeout(fallback);
+   269→      finishClose(fireDismiss);
+   270→    };
+   271→    let settled = false;
+   272→    const schedule: (cb: () => void) => number =
+   273→      typeof requestAnimationFrame === 'function'
+   274→        ? (cb) => requestAnimationFrame(cb)
+   275→        : (cb) => setTimeout(cb, 0) as unknown as number;
+   276→    /* The orphan guard (the ds-states scan flake, this repair round): the
+   277→       precise arm — transitionend + the duration-matched fallback — rides
+   278→       a requestAnimationFrame that engine quirks under scan load can
+   279→       starve (the live panel measured stuck in --closing seconds after
+   280→       its exit transform had already landed). A COARSE synchronous
+   281→       ceiling settles the exit even when the rAF never fires: read from
+   282→       the exit token the same way the quiet window reads its own (#16's
+   283→       precedent), four spans plus a cross-frame cushion. The rAF
+   284→       callback REPLACES this timer with the precise one; the no-CSS
+   285→       world (NaN) keeps the window's own precedent — 0, the instant
+   286→       close the no-animation contract already settles on. */
+   287→    const rootCs =
+   288→      typeof document !== 'undefined' && typeof getComputedStyle === 'function'
+   289→        ? getComputedStyle(document.documentElement)
+   290→        : null;
+   291→    const exitToken = rootCs?.getPropertyValue?.('--mds-motion-exit-ms') ?? '';
+   292→    const exitV = parseFloat(exitToken);
+   293→    const exitCeil = Number.isNaN(exitV)
+   294→      ? 0
+   295→      : Math.ceil((exitToken.includes('ms') ? exitV : exitV * 1000) * 4) + 120;
+   296→    fallback = setTimeout(settle, exitCeil);
+   297→    schedule(() => {
+   298→      if (cancelled) return;
+   299→      el = panelRef.current;
+   300→      if (!el) {
+   301→        settle();
+   302→        return;
+   303→      }
+   304→      const cs = typeof getComputedStyle === 'function' ? getComputedStyle(el) : null;
+   305→      const duration = (cs as unknown as { transitionDuration?: string } | null)?.transitionDuration ?? '';
+   306→      const animated = duration && duration !== '0s' && duration !== '';
+   307→      if (!animated) {
+   308→        // prefers-reduced-motion (transition: none) or a non-CSS engine:
+   309→        // close immediately, never orphan the exit.
+   310→        settle();
+   311→        return;
+   312→      }
+   313→      const list = String(duration).split(',');
+   314→      let ms = 0;
+   315→      for (const part of list) {
+   316→        const v = parseFloat(part);
+   317→        if (!Number.isNaN(v)) ms = Math.max(ms, part.includes('ms') ? v : v * 1000);
+   318→      }
+   319→      onEnd = (e: TransitionEvent) => {
+   320→        if (e.target !== el) return;
+   321→        settle();
+   322→      };
+   323→      // the precise fallback replaces the coarse orphan guard
+   324→      if (fallback !== null) clearTimeout(fallback);
+   325→      fallback = setTimeout(settle, Math.ceil(ms * 1.25) + 40);
+   326→      el.addEventListener('transitionend', onEnd);
+   327→    });
+   328→    return () => {
+   329→      // A reopen (the open rising edge) cancels the exit: the pending
+   330→      // settle dies with the effect instead of closing the panel that
+   331→      // just came back.
+   332→      cancelled = true;
+   333→      if (el && onEnd) el.removeEventListener('transitionend', onEnd);
+   334→      if (fallback !== null) clearTimeout(fallback);
+   335→    };
+   336→  }, [presence, finishClose]);
+   337→
+   338→  // ---- The open session (shown=true): the panel registers in the shared
+   339→  // overlay registry (a sheet above takes level 2), the settle window
+   340→  // arms, and the REAL fixed overlay inerts everything outside itself
+   341→  // (ق2). Cleanup on the panel leaving the screen restores the page — the
+   342→  // lab's re-hosted static specimen (position: static) never takes the
+   343→  // page hostage and never registers.
+   344→  useEffect(() => {
+   345→    if (!onScreen) return;
+   346→    presentationRef.current = presentation;
+   347→    livePanels.add(token);
+   348→    if (!presentation) sidePanelOpened(token);
+   349→    openedAtRef.current = performance.now();
+   350→    if (typeof document !== 'undefined') {
+   351→      // #16's owner token — read from the computed style; a stubbed
+   352→      // getComputedStyle (some test environments) or a page without the
+   353→      // library CSS reads nothing and the window is simply off (0),
+   354→      // never a raw duration in the source.
+   355→      const cs = typeof getComputedStyle === 'function' ? getComputedStyle(document.documentElement) : null;
+   356→      const value =
+   357→        (cs as unknown as { getPropertyValue?: (n: string) => string } | null)?.getPropertyValue?.(
+   358→          '--mds-motion-sheet-open-settle-ms',
+   359→        ) ?? '';
+   360→      const v = parseFloat(value);
+   361→      quietMsRef.current = Number.isNaN(v) ? 0 : value.includes('ms') ? v : v * 1000;
+   362→    }
+   363→    let inerted: HTMLElement[] | null = null;
+   364→    const root = rootRef.current;
+   365→    if (
+   366→      !presentation &&
+   367→      root &&
+   368→      typeof window !== 'undefined' &&
+   369→      typeof document !== 'undefined' &&
+   370→      (window.getComputedStyle as typeof getComputedStyle)(root).position === 'fixed'
+   371→    ) {
+   372→      inerted = [];
+   373→      let node: HTMLElement | null = root.parentElement;
+   374→      while (node) {
+   375→        for (const sibling of Array.from(node.parentElement?.children ?? [])) {
+   376→          if (sibling === node) continue;
+   377→          if (sibling instanceof HTMLElement && !sibling.contains(root)) {
+   378→            sibling.setAttribute('inert', '');
+   379→            inerted.push(sibling);
+   380→          }
+   381→        }
+   382→        node = node.parentElement;
+   383→      }
+   384→    }
+   385→    return () => {
+   386→      livePanels.delete(token);
+   387→      if (!presentation) sidePanelClosed(token);
+   388→      if (inerted) for (const el of inerted) el.removeAttribute('inert');
+   389→    };
+   390→    // The session is the panel's own mount-to-screen lifetime (onScreen
+   391→    // spans shown AND the exit still playing).
+   392→    // eslint-disable-next-line react-hooks/exhaustive-deps
+   393→  }, [onScreen, token]);
+   394→
+   395→  // ---- The opener: the element focused OUTSIDE the panel when the open
+   396→  //  lands (ب3: the focus returns to the entry after the close).
+   397→  useEffect(() => {
+   398→    if (!onScreen || !open || presence === 'closing') return;
+   399→    const active = (document.activeElement as HTMLElement | null) ?? null;
+   400→    if (active && rootRef.current && !rootRef.current.contains(active)) {
+   401→      openerRef.current = active;
+   402→    }
+   403→    // eslint-disable-next-line react-hooks/exhaustive-deps
+   404→  }, [onScreen]);
+   405→
+   406→  // ---- The entrance's class flip: onScreen mounts the DOM at the hidden
+   407→  //  edge (no --open class), then two frames later the class lands so
+   408→  //  the slide actually transitions (the mount frame must paint first).
+   409→  useEffect(() => {
+   410→    if (!onScreen || presence === 'closing') return undefined;
+   411→    // A reopen that cancelled an exit in flight clears its inline
+   412→    // leftovers first (the exit wrote the edge target + the scrim's 0).
+   413→    const panel = panelRef.current;
+   414→    const scrim = scrimRef.current;
+   415→    if (panel) panel.style.transform = '';
+   416→    if (scrim) scrim.style.opacity = '';
+   417→    const raf: (cb: FrameRequestCallback) => number =
+   418→      typeof requestAnimationFrame === 'function'
+   419→        ? requestAnimationFrame
+   420→        : (cb) => setTimeout(() => cb(performance.now()), 0) as unknown as number;
+   421→    const outer = raf(() => {
+   422→      raf(() => setEntered(true));
+   423→    });
+   424→    return () => {
+   425→      if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(outer);
+   426→    };
+   427→  }, [onScreen, presence]);
+   428→
+   429→  // ---- The entrance's completion (h05: focus lands AFTER
+   430→  //  transitionend, never before). ANY property settles it (the reduced
+   431→  //  fade is opacity-only) and the parsed-duration fallback timer
+   432→  //  guarantees it even when the engine swallows the event.
+   433→  useEffect(() => {
+   434→    if (!entered || !onScreen || presence === 'closing') return;
+   435→    if (presentationRef.current) return;
+   436→    const panel = panelRef.current;
+   437→    if (!panel) return;
+   438→    const title = labelledBy
+   439→      ? (panel.querySelector(
+   440→          `#${typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(labelledBy) : labelledBy}`,
+   441→        ) as HTMLElement | null) ?? (document.getElementById?.(labelledBy) as HTMLElement | null) ?? null
+   442→      : null;
+   443→    const target = (title ?? panel) as HTMLElement;
+   444→    let settled = false;
+   445→    const land = () => {
+   446→      if (settled) return;
+   447→      settled = true;
+   448→      panel.removeEventListener('transitionend', onEnd);
+   449→      clearTimeout(fallback);
+   450→      target.focus?.();
+   451→    };
+   452→    const onEnd = (e: TransitionEvent) => {
+   453→      if (e.target !== panel) return;
+   454→      land();
+   455→    };
+   456→    const cs = typeof getComputedStyle === 'function' ? getComputedStyle(panel) : null;
+   457→    const duration = (cs as unknown as { transitionDuration?: string } | null)?.transitionDuration ?? '';
+   458→    const animated = duration && duration !== '0s' && duration !== '';
+   459→    let fallback: ReturnType<typeof setTimeout> = setTimeout(() => undefined, 0);
+   460→    if (!animated) {
+   461→      land();
+   462→      clearTimeout(fallback);
+   463→      return () => undefined;
+   464→    }
+   465→    let ms = 0;
+   466→    for (const part of String(duration).split(',')) {
+   467→      const v = parseFloat(part);
+   468→      if (!Number.isNaN(v)) ms = Math.max(ms, part.includes('ms') ? v : v * 1000);
+   469→    }
+   470→    fallback = setTimeout(land, Math.ceil(ms * 1.25) + 40);
+   471→    panel.addEventListener('transitionend', onEnd);
+   472→    return () => {
+   473→      settled = true;
+   474→      panel.removeEventListener('transitionend', onEnd);
+   475→      clearTimeout(fallback);
+   476→    };
+   477→    // eslint-disable-next-line react-hooks/exhaustive-deps
+   478→  }, [entered, closing, onScreen]);
+   479→
+   480→  // ---- The focus trap (ب3: Tab cycles INSIDE the panel; the screen
+   481→  //  outside is inert anyway — the wrap is explicit on top of it).
+   482→  useEffect(() => {
+   483→    if (!onScreen || presence === 'closing') return;
+   484→    const panel = panelRef.current;
+   485→    if (!panel) return;
+   486→    const onKey = (e: KeyboardEvent) => {
+   487→      if (e.key !== 'Tab') return;
+   488→      const focusables = Array.from(
+   489→        panel.querySelectorAll<HTMLElement>(
+   490→          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+   491→        ),
+   492→      ).filter(
+   493→        (el) =>
+   494→          el.getAttribute('aria-hidden') !== 'true' &&
+   495→          !el.hasAttribute('inert') &&
+   496→          (window.getComputedStyle as typeof getComputedStyle)(el).visibility !== 'hidden',
+   497→      );
+   498→      if (!focusables.length) return;
+   499→      const first = focusables[0];
+   500→      const last = focusables[focusables.length - 1];
+   501→      const active = document.activeElement as HTMLElement | null;
+   502→      const inside = active !== null && panel.contains(active);
+   503→      if (e.shiftKey && (!inside || active === first)) {
+   504→        e.preventDefault();
+   505→        last.focus();
+   506→      } else if (!e.shiftKey && (!inside || active === last)) {
+   507→        e.preventDefault();
+   508→        first.focus();
+   509→      }
+   510→    };
+   511→    panel.addEventListener('keydown', onKey);
+   512→    return () => panel.removeEventListener('keydown', onKey);
+   513→  }, [onScreen, presence]);
+   514→
+   515→  // ---- Escape (ب3): answered only while this panel is the TOP overlay —
+   516→  //  a real sheet mounted over it covers the panel's center and owns the
+   517→  //  keystroke itself (the re-hosted inline specimen sheets never cover
+   518→  //  anything), and among panels the last-mounted one answers.
+   519→  useEffect(() => {
+   520→    const onKey = (e: KeyboardEvent) => {
+   521→      if (e.key !== 'Escape') return;
+   522→      if (!onScreen || presence === 'closing' || presentationRef.current) return;
+   523→      const panel = panelRef.current;
+   524→      if (!panel) return;
+   525→      let top: symbol | null = null;
+   526→      for (const p of livePanels) top = p;
+   527→      if (top !== token) return;
+   528→      const rect = panel.getBoundingClientRect();
+   529→      if (rect.width > 0 && typeof document.elementFromPoint === 'function') {
+   530→        const cx = rect.left + rect.width / 2;
+   531→        const cy = rect.top + Math.min(rect.height / 2, 400);
+   532→        const at = document.elementFromPoint(cx, cy);
+   533→        // Something else covers the panel's center: a sheet above owns
+   534→        // the Escape — its own listener is the one that answers.
+   535→        if (at && !panel.contains(at) && !(rootRef.current?.contains(at) ?? false)) return;
+   536→      }
+   537→      requestDismiss();
+   538→    };
+   539→    window.addEventListener('keydown', onKey);
+   540→    return () => window.removeEventListener('keydown', onKey);
+   541→  }, [onScreen, presence, token, requestDismiss]);
+   542→
+   543→  // ---- The horizontal drag (h07 on the panel's axis): tracked with
+   544→  //  WINDOW listeners — the interactive children keep their own pointer
+   545→  //  capture (use-press), so panel-level React handlers would never see a
+   546→  //  move that a pressed row owns.
+   547→  const drag = useRef<{
+   548→    id: number | null;
+   549→    startX: number;
+   550→    startY: number;
+   551→    lastX: number;
+   552→    lastT: number;
+   553→    locked: boolean;
+   554→    velocity: number;
+   555→  } | null>(null);
+   556→
+   557→  const panelWidth = () => panelRef.current?.getBoundingClientRect().width ?? 0;
+   558→
+   559→  const onPanelPointerDown = (e: React.PointerEvent) => {
+   560→    if (presentationRef.current) return;
+   561→    if (e.pointerType === 'mouse' && e.button !== 0) return;
+   562→    drag.current = {
+   563→      id: e.pointerId,
+   564→      startX: e.clientX,
+   565→      startY: e.clientY,
+   566→      lastX: e.clientX,
+   567→      lastT: performance.now(),
+   568→      locked: false,
+   569→      velocity: 0,
+   570→    };
+   571→    // A new touch cancels the exit where the panel is (h07
+   572→    // interruptible — the Sheet discipline): the drag follows again.
+   573→    if (presence === 'closing') {
+   574→      const panel = panelRef.current;
+   575→      if (panel) panel.style.transform = dragOffset ? `translateX(${dragOffset}px)` : '';
+   576→      const scrim = scrimRef.current;
+   577→      if (scrim) scrim.style.opacity = '';
+   578→      fireDismissRef.current = false;
+   579→      setPresence('shown');
+   580→      setEntered(true);
+   581→    }
+   582→  };
+   583→
+   584→  useEffect(() => {
+   585→    const onMove = (e: PointerEvent) => {
+   586→      const d = drag.current;
+   587→      if (!d || d.id !== e.pointerId || presence === 'closing') return;
+   588→      const dx = e.clientX - d.startX;
+   589→      const dy = e.clientY - d.startY;
+   590→      const sign = dirSign();
+   591→      if (!d.locked) {
+   592→        // The lock: 8px of horizontal intent with no vertical lead —
+   593→        // the same press-cancel distance every child's use-press
+   594→        // cancels at, so a row pressed then dragged never fires.
+   595→        if (entered && Math.abs(dx) >= PRESS_CANCEL_PX && Math.abs(dx) > Math.abs(dy)) {
+   596→          d.locked = true;
+   597→          dragLockedRef.current = true;
+   598→          setDragging(true);
+   599→        } else {
+   600→          return;
+   601→        }
+   602→      }
+   603→      const now = performance.now();
+   604→      const dt = now - d.lastT;
+   605→      if (dt > 0) d.velocity = (sign * (e.clientX - d.lastX)) / dt;
+   606→      d.lastX = e.clientX;
+   607→      d.lastT = now;
+   608→      const closingDx = sign * dx;
+   609→      let offset: number;
+   610→      if (closingDx >= 0) {
+   611→        // Toward the start edge: 1:1 with the finger, the scrim dims.
+   612→        offset = closingDx;
+   613→      } else {
+   614→        // Into the screen's interior: the rubber band —
+   615→        // gesture.overdrag-factor 0.25 capped at gesture.overdrag-max 24
+   616→        // (the MOTION-ADDENDUM h07 numbers the account spec names; the
+   617→        // tokens carry no gesture group and the spec adds none).
+   618→        offset = Math.max(-24, closingDx * 0.25);
+   619→      }
+   620→      setDragOffset(offset);
+   621→      const w = panelWidth();
+   622→      const scrim = scrimRef.current;
+   623→      if (scrim && w > 0) {
+   624→        scrim.style.opacity = String(Math.max(0, Math.min(1, 1 - offset / w)));
+   625→      }
+   626→    };
+   627→    const onUp = () => {
+   628→      const d = drag.current;
+   629→      if (!d) return;
+   630→      drag.current = null;
+   631→      if (!d.locked) return;
+   632→      setDragging(false);
+   633→      const w = panelWidth();
+   634→      const distance = dragOffset;
+   635→      // motion.sheet-dismiss-drag-ratio (0.3) of the panel's width, or
+   636→      // motion.sheet-dismiss-velocity (0.6px/ms) — the Sheet family's
+   637→      // own thresholds, on the horizontal axis.
+   638→      const pastDistance = w > 0 && distance > w * 0.3;
+   639→      const fast = d.velocity > 0.6;
+   640→      if (pastDistance || fast) {
+   641→        // The exit starts from wherever the finger left the panel (the
+   642→        // inline offset stays until startExit writes the full target).
+   643→        requestDismiss();
+   644→      } else {
+   645→        // The return springs with the standard motion (h07) — the class
+   646→        // carries the transition, the offset clears.
+   647→        setDragOffset(0);
+   648→        setReturning(true);
+   649→        const scrim = scrimRef.current;
+   650→        if (scrim) scrim.style.opacity = '';
+   651→        const panel = panelRef.current;
+   652→        const clear = () => {
+   653→          setReturning(false);
+   654→          if (panel) panel.removeEventListener('transitionend', onReturnEnd);
+   655→        };
+   656→        const onReturnEnd = (ev: TransitionEvent) => {
+   657→          if (ev.target !== panel) return;
+   658→          clear();
+   659→        };
+   660→        if (panel && typeof panel.addEventListener === 'function') {
+   661→          panel.addEventListener('transitionend', onReturnEnd);
+   662→          setTimeout(clear, 400);
+   663→        }
+   664→      }
+   665→    };
+   666→    const onCancel = () => {
+   667→      const d = drag.current;
+   668→      if (!d) return;
+   669→      drag.current = null;
+   670→      if (!d.locked) return;
+   671→      setDragging(false);
+   672→      setDragOffset(0);
+   673→      setReturning(true);
+   674→      const scrim = scrimRef.current;
+   675→      if (scrim) scrim.style.opacity = '';
+   676→      setTimeout(() => setReturning(false), 400);
+   677→    };
+   678→    window.addEventListener('pointermove', onMove);
+   679→    window.addEventListener('pointerup', onUp);
+   680→    window.addEventListener('pointercancel', onCancel);
+   681→    return () => {
+   682→      window.removeEventListener('pointermove', onMove);
+   683→      window.removeEventListener('pointerup', onUp);
+   684→      window.removeEventListener('pointercancel', onCancel);
+   685→    };
+   686→  }, [presence, entered, dragOffset, dirSign, requestDismiss]);
+   687→
+   688→  // A drag gesture that locked suppresses its trailing click so releasing
+   689→  // the finger on a row never activates it — once, then rearmed.
+   690→  const onClickCapture = (e: React.MouseEvent) => {
+   691→    if (dragLockedRef.current) {
+   692→      e.preventDefault();
+   693→      e.stopPropagation();
+   694→      dragLockedRef.current = false;
+   695→    }
+   696→  };
+   697→
+   698→  // ج7 (MAIN-SCREENS-1.1 §5.3, السائق column): under the driver density
+   699→  // (the driver interface's DensityProvider large) every motion duration
+   700→  // rides × 0.75 — the CSS modifier carries the calc, and the component's
+   701→  // parsed-duration fallbacks read the SAME computed duration so every
+   702→  // settle path scales with it.
+   703→  const { density } = useDensity();
+   704→  const classes = [
+   705→    'mds-side-panel',
+   706→    density === 'large' ? 'mds-side-panel--driver' : '',
+   707→    entered && !closing ? 'mds-side-panel--open' : '',
+   708→    closing ? 'mds-side-panel--closing' : '',
+   709→    dragging ? 'mds-side-panel--dragging' : '',
+   710→    returning ? 'mds-side-panel--returning' : '',
+   711→    className,
+   712→  ]
+   713→    .filter(Boolean)
+   714→    .join(' ');
+   715→
+   716→  if (!onScreen) return null;
+   717→
+   718→  return (
+   719→    <div
+   720→      ref={(node) => {
+   721→        rootRef.current = node;
+   722→        if (node) (node as SidePanelHandle).close = () => requestDismissRef.current();
+   723→        if (typeof ref === 'function') ref(node as SidePanelHandle);
+   724→        else if (ref) (ref as { current: HTMLDivElement | SidePanelHandle | null }).current = node;
+   725→      }}
+   726→      id={id}
+   727→      style={style}
+   728→      className={classes}
+   729→      role="dialog"
+   730→      aria-modal="true"
+   731→      aria-labelledby={labelledBy}
+   732→      data-ds-check="side-panel"
+   733→      {...rest}
+   734→    >
+   735→      <div
+   736→        ref={scrimRef}
+   737→        className="mds-side-panel-scrim"
+   738→        aria-hidden="true"
+   739→        onPointerDown={(e) => {
+   740→          scrimPointer.current = e.pointerId;
+   741→        }}
+   742→        onPointerUp={(e) => {
+   743→          if (scrimPointer.current !== e.pointerId) return;
+   744→          scrimPointer.current = null;
+   745→          // #16: inside the newborn settle window the scrim ignores even
+   746→          // the finger's own pair — two fast taps on the opener land here.
+   747→          if (performance.now() - openedAtRef.current < quietMsRef.current) return;
+   748→          requestDismiss();
+   749→        }}
+   750→        onPointerCancel={() => {
+   751→          scrimPointer.current = null;
+   752→        }}
+   753→        onClick={() => {
+   754→          // The ghost-click guard (the Sheet #17 discipline): real taps
+   755→          // closed above on their own pair; a click with NO pair (the
+   756→          // synthesized ghost of the opening tap) is ignored outright —
+   757→          // the click path survives only in pointer-less environments.
+   758→          if (pointerEventsLive.seen) return;
+   759→          if (performance.now() - openedAtRef.current < quietMsRef.current) return;
+   760→          requestDismiss();
+   761→        }}
+   762→      />
+   763→      <div
+   764→        ref={panelRef}
+   765→        className="mds-side-panel-panel"
+   766→        tabIndex={-1}
+   767→        style={dragOffset !== 0 ? { transform: `translateX(${dragOffset}px)` } : undefined}
+   768→        onPointerDown={onPanelPointerDown}
+   769→        onClickCapture={onClickCapture}
+   770→      >
+   771→        {children}
+   772→      </div>
+   773→    </div>
+   774→  );
+   775→}
+   776→

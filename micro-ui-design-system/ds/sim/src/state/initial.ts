@@ -1,0 +1,163 @@
+/**
+ * The initial state — §5.2 verbatim, assembled by the data module, plus the
+ * neutral shell defaults (role screen, tab order ب, everything off).
+ */
+import { DEBTS, DELIVERIES, DRIVERS, LISTINGS, MOVEMENTS, NOTIFICATIONS, ORDERS, REEF, DRIVERS_QUEUE, REPORTS_QUEUE, REVIEW_QUEUE, BOOKINGS, BOOKING_DRIVERS } from '../data';
+import type { SimState, TasksState, UiState } from './types';
+import type { DeliveryUiState, DriverApplyState, DriverPriceBook } from '../delivery/types';
+import type { AdminState } from './types';
+import { todayISO } from './clock';
+
+export function initialUi(): UiState {
+  // MAIN-SCREENS 4.3: التقويم هو الافتراضي، والتطبيق يحفظ آخر عرض اختاره
+  // المستخدم — المحاكاة تحفظه على الجهاز (مسموح في المحاكاة وحدها) بجوار
+  // مفاتيح تفضيلات الواجهة الأخرى (خط 200%، وما الجديد).
+  let savedView: 'list' | 'calendar' = 'calendar';
+  try {
+    const stored = window.localStorage.getItem('micro-sim:orders-view');
+    if (stored === 'list' || stored === 'calendar') savedView = stored;
+  } catch {
+    // بيئة بلا تخزين: الافتراضي التقويم.
+  }
+  return { screen: 'today', navKind: 'tab', prevScreen: null, navStack: [], selectedDate: null, ordersView: savedView, openListing: null, sheet: null,
+    accountPanel: false, landPending: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false,
+    driverRatingsUnread: false, askPrefill: null, inviteArmed: false,
+    settingsEdits: { nameOverrides: {}, projectLogo: null, personPhoto: null, personName: null } };
+}
+
+export function initialTasks(): TasksState {
+  return { current: null, statuses: Array(17).fill(null), startedAt: null, taps: 0, errors: 0 };
+}
+
+/** S-سائق (ر-س1): مسودة التقديم فارغة، والصورة والوثائق غير مرفوعة. */
+export function initialDriverApply(): DriverApplyState {
+  return {
+    step: 0,
+    name: '',
+    phone: '',
+    nationalId: '',
+    photo: false,
+    vehicleKind: '',
+    plate: '',
+    docs: { id: false, license: false, vehicle: false },
+    governorate: '',
+    district: '',
+    provinces: [],
+    insidePrice: null,
+    prices: [],
+    fullDay: { enabled: false, price: null },
+    acceptMicro: false,
+    pledge: false,
+    status: 'none',
+    reason: null,
+  };
+}
+
+/** D-14 كتاب أسعار السائق الحي (D-1042) — من خطوطه المزروعة: عمّان ←
+ *  الزرقاء بـ 3 د؛ وداخل محافظته بلا سعر مزروع. */
+export function initialDriverPrices(): DriverPriceBook {
+  return { inside: null, rows: [{ from: 'عمّان', to: 'الزرقاء', amount: 3000 }] };
+}
+
+/** المجموعة 4 — شريحة واجهة التوصيل الابتدائية (O-01 يفتح على «السائقون»). */
+export function initialDeliveryUi(): DeliveryUiState {
+  return {
+    segment: 'drivers',
+    filters: { from: '', to: '', day: [], vehicle: '', favoritesOnly: false },
+    filterSheet: null,
+    openDriverId: null,
+    openBookingId: null,
+    driverSegment: 'requests',
+    selection: null,
+    draft: null,
+    editOf: null,
+    guestSegment: 'market',
+    guestFromShare: false,
+    // O-06: الياسمين مكتمل (موقعه في بياناتها)، والريف جديد بلا موقع
+    // بعد — أول حجز منه يفتح ورقة المعلومات الناقصة.
+    projectLocations: {
+      yasmine: { governorate: 'عمّان', area: 'ماركا الشمالية', address: 'مخزن الورشة خلف المخابز' },
+    },
+    /* S-مراجع (خطة 1.5): أهداف شاشات الإدارة — تُفتح من A-01/A-05. */
+    adminDriverId: null,
+    adminReviewMode: 'apply',
+    adminBookingId: null,
+    adminProjectId: null,
+  };
+}
+
+/** S-مراجع (خطة 1.5) — شريحة الإدارة الابتدائية: لا قرارات بعد، ولا
+ *  بلاغات، والإشعارات مفعّلة (مفتاح الجهاز الافتراضي). */
+export function initialAdmin(): AdminState {
+  return {
+    docDecisions: {},
+    ignoredSignals: [],
+    reports: [],
+    closed: {},
+    noShowDecisions: {},
+    alerts: [],
+    notificationsEnabled: true,
+    quickProjectName: null,
+  };
+}
+
+export function initialState(): SimState {
+  return {
+    version: 1,
+    role: null,
+    project: 'yasmine',
+    buyer: false,
+    amountsHidden: false,
+    movements: MOVEMENTS.map((m) => ({ ...m })),
+    debts: DEBTS.map((d) => ({ ...d })),
+    // جولة المستخدم ا-12: طلبا حلويات بيت الريف (2041 مؤكد، 2042 مسودة) عاشا
+    // في ثابت REEF.orders ولا يقرأهما أحد — شاشة الطلبات بعد التبديل كانت
+    // فارغة رغم وجود البيانات. الطلبات كلها تعيش في الحالة، وprojectView
+    // هو الذي يفصل المشروعين (الآن: المالك يرى طلبا الريف بعد التبديل،
+    // و«طلب جديد» في الريف يرقّم 2043).
+    orders: [...ORDERS, ...REEF.orders].map((o) => ({ ...o })),
+    deliveries: DELIVERIES.map((d) => ({ ...d, quotes: d.quotes.map((q) => ({ ...q })) })),
+    drivers: DRIVERS.map((d) => ({ ...d, areas: [...d.areas], attachments: [...d.attachments] })),
+    /* المجموعة 4 — الحجوزات الحية (نسخ عميقة من BOOKINGS وBOOKING_DRIVERS):
+       الأفعال تعدّلها في المخفّض، وثوابت البيانات نفسها لا تُمَس. */
+    bookings: BOOKINGS.map((b) => ({ ...b, events: { ...b.events }, cod: b.cod ? { ...b.cod } : null, load: b.load ? { ...b.load } : null })),
+    bookingDrivers: BOOKING_DRIVERS.map((d) => ({ ...d, home: { ...d.home }, vehicle: { ...d.vehicle }, routes: d.routes.map((r) => ({ ...r })), rating: 'isNew' in d.rating ? { isNew: true } : { ...d.rating } })),
+    delivery: initialDeliveryUi(),
+    driverApply: initialDriverApply(),
+    driverProfileEdit: null,
+    driverPrices: initialDriverPrices(),
+    /* S-مراجع (خطة 1.5): شريحة الإدارة. */
+    admin: initialAdmin(),
+    listings: LISTINGS.map((l) => ({
+      ...l,
+      tiers: l.tiers?.map((t) => ({ ...t })),
+      reports: l.reports ? [...l.reports] : undefined,
+    })),
+    reviewQueue: REVIEW_QUEUE.map((r) => ({ ...r })),
+    reportsQueue: REPORTS_QUEUE.map((r) => ({ ...r })),
+    driversQueue: DRIVERS_QUEUE.map((r) => ({ ...r })),
+    notifications: NOTIFICATIONS.map((n) => ({ ...n })),
+    tabOrder: 'b',
+    // وضع التقييم (ملحق الحركة 1.1 — أمر المالك، البند 9): حركات الهوية في
+    // كل فتح — الافتراضي مفعّل، والقواعد الحقيقية بإطفائه.
+    toggles: { offline: false, slow: false, saveError: false, driverMode: false, deliverySuspended: false, font200: false, devBar: false, evaluation: true },
+    identity: {
+      brandAnchor: null,
+      brandText: null,
+      brandData: null,
+      brandSignal: null,
+      canvas: null,
+      radiusScale: 1,
+      densityScale: 1,
+      fontScale: 100,
+    },
+    ui: initialUi(),
+    tasks: initialTasks(),
+    // ح41 (ملحق 1.1 §3) — سجلّ الأهلية: التثبيت اليوم عند أول تشغيل،
+    // واللقطات المحفوظة تحفظها عبرها (hydrate يملأ الناقص من الأساس).
+    installDay: todayISO(),
+    askOpenDays: [],
+    lastInviteDay: null,
+    askLabelUsed: false,
+  };
+}
