@@ -16,7 +16,7 @@
  */
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { motionCssVars } from './tokens';
+import { motionCssVars } from './css-vars';
 import { decideTier, measureWindowMs } from './tierMeasure';
 
 export type MotionTier = 'auto' | 'full' | 'light';

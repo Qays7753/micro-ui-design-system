@@ -576,7 +576,7 @@
     "unit": "د",
     "check_attr": "amount-hidden"
   },
-  "motion_fade_token": "motion.fade.ms",
+  "motion_fade_token": "motion.duration.xs",
   "banned_code_patterns": {
     "_note": "unit 15 static bans: rule 11 (the browser's native date field) and rule 55 (currency-symbol icons; the money icons are the named 23.23 set). Matched in the ds source with comments stripped, like ds-raw-values.",
     "patterns": [

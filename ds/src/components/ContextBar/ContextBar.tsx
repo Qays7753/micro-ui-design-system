@@ -43,10 +43,12 @@ import './ContextBar.css';
 /** quality.search-debounce-ms from tokens.json by name (K1.3). */
 const SEARCH_DEBOUNCE_MS: number = getToken('quality.search-debounce-ms');
 
-/** motion.exit.ms from tokens.json by name (K1.4 — the closing fallback
+/** motion.exit.md from tokens.json by name (K1.4 — the closing fallback
  *  timer that guarantees the state change even without transition events
- *  (jsdom, engines without the transition, interrupted frames). */
-const EXIT_MS: number = getToken('motion.exit.ms');
+ *  (jsdom, engines without the transition, interrupted frames). A8/F5.5:
+ *  the old flat motion.exit (200) is now the ladder's exit.md — same value,
+ *  the scale's name. */
+const EXIT_MS: number = getToken('motion.exit.md');
 
 /** The K1.4 clip phases: «from» plants the field at the box's own rect
  *  (measured, never guessed), «open» eases the clip to the full row, and

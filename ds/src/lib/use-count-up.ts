@@ -3,12 +3,19 @@
  * حين تتغير بفعل المستخدم، وتظهر بقيمتها مباشرة عند التحميل الأول»;
  * addendum 1.7 ت12 wires it to the landed row's affected number).
  *
- * `from` → `to` over motion.count (400ms, ease-out) while `active` is
+ * `from` → `to` over motion.value.in (200ms, ease-out) while `active` is
  * true — `active` is the CALLER's statement that THIS change came from a
  * user action (the save that just landed); data refreshes pass
  * active=false and snap straight to the value. First load shows the value
- * directly (on-first-load: false). With prefers-reduced-motion the number
- * snaps (no counting).
+ * directly. With prefers-reduced-motion the number snaps (no counting).
+ *
+ * **@deprecated (A8/F5.5, ح17 «تبدّل بلا عدّ») — transitional until A10:**
+ * the motion.count token (400) left the ladder — the ladder's ح17 swaps
+ * numbers instead of counting them (old fades out, new fades in, overlap).
+ * A10 builds the real swap in Money/Metric/HeroSurface/… and this hook (and
+ * its lab specimen) is deleted with it. Until then the count rides
+ * value.in (200) — the swap's entrance duration — so the specimen keeps
+ * the ladder's timing without inventing a value.
  *
  * The token's CSS easing curve is not callable from JS; easeOutCubic is
  * the standard reading of an "ease-out" curve (documented here — the
@@ -38,7 +45,12 @@ function prefersReducedMotion(): boolean {
   );
 }
 
-/** The number to display: `from` counting to `to` while `active`. */
+/**
+ * The number to display: `from` counting to `to` while `active`.
+ *
+ * @deprecated ح17 replaces counting with the swap (see the header); A10
+ * removes this hook with its specimen.
+ */
 export function useCountUp(from: number, to: number, active: boolean): number {
   // The internal mirror: the last number a frame actually drew. It starts
   // at `from` when the very first render is already mid-run, at `to`
@@ -58,7 +70,9 @@ export function useCountUp(from: number, to: number, active: boolean): number {
       return () => cancelAnimationFrame(id);
     }
     const started = performance.now();
-    const ms = tokens.motion.count.ms;
+    // A8/F5.5: the count left the ladder (ح17 swaps instead) — the
+    // transitional count rides the swap's entrance duration.
+    const ms = tokens.motion.value.in;
     const tick = (now: number) => {
       const t = Math.min(1, (now - started) / ms);
       setDisplayed(from + (to - from) * easeOutCubic(t));

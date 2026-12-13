@@ -996,8 +996,10 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 /* ح35 — التفكير: الدوران على svg نفسه (خطوة −90 بـmove من المكوّن عبر
    transition) — تقليل الحركة: لا دوران والرمز نبضه 1400 (قاعدة §3.9). */
 [data-ds-motion-reduced='true'] .sim-micro-symbol[data-sim-symbol-thinking='true'] {
-  animation: sim-fade-in calc(var(--mds-motion-skeleton-pulse-ms, 1400) * 1)
-    var(--mds-motion-skeleton-ease, ease-in-out) infinite alternate;
+  /* A8/F5.7: the ladder's real var now (motion.skeleton.pulse 1400ms) —
+     the old skeleton-pulse-ms bridge var is gone with the library's
+     migration; the ease stays the skeleton's ease-in-out (motion.skeleton). */
+  animation: sim-fade-in var(--mds-motion-skeleton-pulse, 1400) ease-in-out infinite alternate;
   transform: none !important;
 }
 
@@ -1316,8 +1318,9 @@ html[data-sim-motion='off'] [data-sim-ask-loading] .mds-ask-button svg,
 /* الضغط تحت تقليل الحركة: بلا تصغير — الخلفية واللون فقط (شيم متغيرات
    المكتبة — القاعدة «تقليل الحركة يتقدم على كل مستوى»). */
 html[data-ds-motion-reduced='true'] {
-  --mds-motion-press-in-scale-surface: 1;
-  --mds-motion-press-in-scale-button: 1;
+  /* A8/F5.7: press-scale.* are the ladder's names (motion.press-scale). */
+  --mds-motion-press-scale-surface: 1;
+  --mds-motion-press-scale-button: 1;
 }
 
 /* نبض Skeleton تحت تقليل الحركة: ثابت بشفافية 1 (قاعدة §3.9). */

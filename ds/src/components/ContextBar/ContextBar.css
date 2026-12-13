@@ -71,7 +71,7 @@
   display: flex;
   /* K1.4: the name fades by the xs step while the search is open (the
      h1 STAYS mounted — the screen never loses its only name, L7). */
-  transition: opacity var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 /* While searching: out of the flow (the K1.4 field takes the row),
@@ -83,8 +83,8 @@
   pointer-events: none;
   visibility: hidden;
   transition:
-    opacity var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
-    visibility 0s var(--mds-motion-quick-ms);
+    opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
+    visibility 0s var(--mds-motion-duration-xs);
 }
 
 .mds-context-bar-name {
@@ -128,7 +128,7 @@
      touch region rides the library's out-of-flow pseudo idiom to 48
      (touch-min) — the IconButton-zone pattern; the pill never grows. */
   position: relative;
-  transition: background-color var(--mds-motion-press-out-ms) var(--mds-motion-press-out-ease);
+  transition: background-color var(--mds-motion-duration-press-out) var(--mds-motion-ease-micro);
 }
 
 .mds-context-bar-box::before {
@@ -186,13 +186,13 @@
   pointer-events: none;
   visibility: hidden;
   transition:
-    opacity var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
-    visibility 0s var(--mds-motion-quick-ms);
+    opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
+    visibility 0s var(--mds-motion-duration-xs);
 }
 
 .mds-context-bar-start,
 .mds-context-bar-end {
-  transition: opacity var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
 .mds-context-bar-field {
@@ -216,11 +216,11 @@
  * them to the motion.duration.xs/md ladder (F5.4/F5.5).
  * ========================================================== */
 .mds-context-bar-field--open {
-  transition: clip-path var(--mds-motion-standard-ms) var(--mds-motion-standard-ease);
+  transition: clip-path var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
 }
 
 .mds-context-bar-field--closing {
-  transition: clip-path var(--mds-motion-exit-ms) var(--mds-motion-exit-ease);
+  transition: clip-path var(--mds-motion-exit-md) var(--mds-motion-ease-exit);
 }
 
 .mds-context-bar-back,
@@ -293,7 +293,7 @@
   padding-inline: var(--mds-layout-screen-margin-phone);
   padding-block: var(--mds-space-8);
   /* K1.4: the recents/results appear with a fade (motion.fade). */
-  animation: mds-context-bar-panel-in var(--mds-motion-fade-ms) ease-out both;
+  animation: mds-context-bar-panel-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
 }
 
 @keyframes mds-context-bar-panel-in {
@@ -316,7 +316,10 @@
   .mds-context-bar-h1--searching,
   .mds-context-bar--searching .mds-context-bar-start,
   .mds-context-bar--searching .mds-context-bar-end,
-  /* K1.4: reduced motion swaps instantly — no clip animation at all. */
+  /* K1.4: reduced motion swaps instantly — no clip animation at all. The
+     box itself joins (its pressed-colour transition is instant too — Y5:
+     the colour still arrives, only without animation). */
+  .mds-context-bar-box,
   .mds-context-bar-field--open,
   .mds-context-bar-field--closing {
     transition: none;

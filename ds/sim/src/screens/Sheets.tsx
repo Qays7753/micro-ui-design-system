@@ -1958,7 +1958,7 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
     return <CancelBookingSheet bookingId={sheet.slice('cancelBooking:'.length)} onDismiss={close} />;
   }
   if (sheet.startsWith('reportBooking:')) {
-    return <ReportBookingSheet onDismiss={close} />;
+    return <ReportBookingSheet bookingId={sheet.slice('reportBooking:'.length)} onDismiss={close} />;
   }
   if (sheet.startsWith('sameDriver:')) {
     return <SameDriverSheet bookingId={sheet.slice('sameDriver:'.length)} onDismiss={close} />;

@@ -8,8 +8,10 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-/** motion.count = 400ms (the token the hook rides). */
-const MS = 400;
+/** A8/F5.5 (ح17 «تبدّل بلا عدّ"): the count left the ladder — the hook
+ * (transitional, @deprecated) rides the ح17 swap's entrance duration
+ * motion.value.in = 200ms until A10 builds the real swap. */
+const MS = 200;
 
 function Probe({ from, to, active }: { from: number; to: number; active: boolean }) {
   const value = useCountUp(from, to, active);

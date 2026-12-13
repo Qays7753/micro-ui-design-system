@@ -119,7 +119,7 @@ export function AccountPanel() {
 
   // 5.5: الانتقال إلى صفحة إعدادات — اللوحة تُغلق (ح06) والصفحة تدخل
   // (ح08) معًا (نمط go() نفسه من الورقة المؤقتة سابقًا).
-  const go = (screen: 'settingsProject' | 'settingsApp' | 'settingsAccount') => {
+  const go = (screen: 'settingsProject' | 'settingsApp' | 'settingsAccount' | 'notificationsSetup') => {
     dispatch({ type: 'ui/accountPanel', open: false });
     dispatch({ type: 'ui/navigate', screen, kind: 'forward' });
   };
@@ -229,13 +229,15 @@ export function AccountPanel() {
             leading={<NotificationsIcon size={20} />}
             trailing={
               <>
-                <span className="mds-type-caption sim-account-notif">تعمل</span>
+                <span className="mds-type-caption sim-account-notif">
+                  {state.admin.notificationsEnabled ? 'تعمل' : 'مغلقة'}
+                </span>
                 <ForwardIcon size={16} />
               </>
             }
-            /* G-05 (تجربة الإشعار) يسكن صفحة إعدادات التطبيق — الوجهة
-               الصادقة الأقرب في المحاكاة. */
-            onPress={() => go('settingsApp')}
+            /* S-مراجع (خطة 1.4 — G-05): صفحة الإشعارات نفسها بكل أدوارها
+               (MAIN-SCREENS 1.1: الحالة، و«جرّب الإشعار»). */
+            onPress={() => go('notificationsSetup')}
           />
         </Surface>
 
