@@ -395,6 +395,9 @@ export function App() {
   /* K1.5 (A4): the tip's reason log — the host-side memory the rule
      demands (the library stores nothing). */
   const [askTipReasons, setAskTipReasons] = useState<string[]>([]);
+  /* K1.5 (A4): the compose bar's own invite arm — the honest demo world
+     (a phone frame at the page's top: no page scroll, the rule's strip). */
+  const [composeInvite, setComposeInvite] = useState(false);
   const [sourceOpen, setSourceOpen] = useState(false);
   const [objectOpen, setObjectOpen] = useState(false);
   const [allOpen, setAllOpen] = useState(false);
@@ -928,6 +931,7 @@ export function App() {
               label={name}
               caption={t('role.owner')}
               leading={<EntityMark size="md" value={name} />}
+              selected={i === accountProject}
               trailing={i === accountProject ? <SelectedIcon size={16} /> : undefined}
               onPress={() => {
                 setAccountProject(i);
@@ -940,6 +944,7 @@ export function App() {
               label={drivers[0]}
               caption={t('role.driver')}
               leading={<EntityMark size="md" src={accountPhoto ? DRIVER_PHOTO : undefined} value={drivers[0]} />}
+              selected={accountRole === 'driver'}
               trailing={accountRole === 'driver' ? <SelectedIcon size={16} /> : undefined}
               onPress={() => {
                 setAccountRole('driver');
@@ -1316,6 +1321,11 @@ export function App() {
     <>
 
             <Button variant="text" size="sm" data-ds-exempt="view-toggle" onClick={() => setView('catalog')}>{t('button.all')}</Button>
+            {/* K1.5 (A4): arms the compose bar's invite — the roll plays
+                after the page's quiet, then the tip names the symbol. */}
+            <Button variant="text" size="sm" data-ds-exempt="view-toggle" onClick={() => setComposeInvite((v) => !v)}>
+              {composeInvite ? 'أنزل الدعوة' : 'سلّح الدعوة'}
+            </Button>
             <AmountVisibilityToggle data-ds-check="amount-visibility-toggle" onChange={(visible) => setHidden(!visible)} />
             <span className="lab-tabular-pair">
               {/* G2 probes riding the lab strip: the money font's tabular
@@ -1366,7 +1376,21 @@ export function App() {
               trailing={
                 <>
                   <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
-                  <AskButton onPress={() => setAskOpen(true)} />
+                  {/* K1.5 (A4): the invite tip rides the compose bar — the
+                      honest K1.5.4 world (the strip under the bar, first
+                      content 16 below it). The reason lands in the page
+                      toast (the bubble is already gone by then). */}
+                  <AskButton
+                    invite={composeInvite}
+                    onInviteEnd={() => setComposeInvite(false)}
+                    inviteTip={t('ask.inviteTip')}
+                    inviteTipAllowed
+                    onInviteTipEnd={(reason) => {
+                      setToastText(`التلميح: ${reason}`);
+                      if (reason === 'opened') setAskOpen(true);
+                    }}
+                    onPress={() => setAskOpen(true)}
+                  />
                 </>
               }
             />
@@ -3156,7 +3180,7 @@ export function App() {
               quiet then plays once; the flip re-arms a fresh round. */}
           <div className="lab-row">
             <span className="lab-label">{t('ask.stateInvite')}</span>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: 'fit-content' }}>
               <AskButton
                 invite={askInviteArmed}
                 onInviteEnd={() => setAskInviteArmed(false)}
@@ -3168,6 +3192,11 @@ export function App() {
                 }}
                 onPress={() => setAskOpen(true)}
               />
+              {/* K1.5.4: الشريط الضعيف — الفراغ تحت الشريط الذي تجلس فيه
+                  الفقاعة (سهم 8 + جسم 24). بلا هذه المساحة تمنعها الحماية
+                  لأن أول المحتوى تحتها مباشرة — وهو سلوك القاعدة الصحيح
+                  في كل شاشة مكتظة. */}
+              <div aria-hidden="true" data-ds-exempt="" style={{ height: 40 }} />
               {/* K1.5: the host's own memory of the bubble's reasons —
                   the exact contract onInviteTipEnd gives it. */}
               <span className="lab-label" data-ds-exempt="">

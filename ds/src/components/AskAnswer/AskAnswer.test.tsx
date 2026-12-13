@@ -54,3 +54,23 @@ describe('AskAnswer (BATCH2-SPECS §7.4)', () => {
     expect(el.getAttribute('aria-live')).toBe('polite');
   });
 });
+
+describe('AskAnswer A6 (K2.4)', () => {
+  it('suggestions render as buttons; the press sends the text', () => {
+    const onSuggestion = vi.fn();
+    const { container } = render(
+      <AskAnswer suggestions={['كم الداخل هذا الأسبوع؟', 'هذا الشهر']} onSuggestion={onSuggestion}>
+        جواب
+      </AskAnswer>,
+    );
+    const chips = container.querySelectorAll('.mds-ask-suggestion');
+    expect(chips.length).toBe(2);
+    fireEvent.click(chips[0]);
+    expect(onSuggestion).toHaveBeenCalledWith('كم الداخل هذا الأسبوع؟');
+  });
+
+  it('no suggestions prop: no chips row', () => {
+    const { container } = render(<AskAnswer>جواب</AskAnswer>);
+    expect(container.querySelector('.mds-ask-suggestions')).toBeNull();
+  });
+});

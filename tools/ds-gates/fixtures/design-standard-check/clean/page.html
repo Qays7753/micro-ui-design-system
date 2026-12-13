@@ -5,9 +5,15 @@
 <style>
   * { margin: 0; box-sizing: border-box; }
   body { background: #E8ECEF; font-family: sans-serif; }
-  .mds-tab-bar { display: flex; gap: 8px; background: #fff; position: fixed; bottom: 0; inset-inline: 0; height: 64px; }
+  .mds-tab-bar { display: flex; gap: 8px; background: #fff; position: fixed; bottom: 0; inset-inline: 0; height: 64px; padding-block-end: env(safe-area-inset-bottom, 0px); }
   .mds-tab-bar button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: none; border: 0; font: inherit; }
-  .mds-context-bar { display: flex; align-items: center; background: #E8ECEF; height: 56px; }
+  .mds-tab { min-height: 64px; }
+  .mds-tab-bar .mds-tab-icon { display: inline-flex; }
+  .mds-context-bar { display: flex; align-items: center; background: #E8ECEF; min-height: calc(56px + env(safe-area-inset-top, 0px)); }
+  /* 41: a selected pair differing in TWO channels (fill + weight) */
+  .pair-row { display: flex; gap: 8px; margin: 0 16px; }
+  .mds-segmented-segment--selected { background: #0A2F35; color: #fff; font-weight: 600; }
+  .seg-base { background: #E6EFF1; color: #5A666C; font-weight: 500; }
   .mds-surface { background: #fff; border-radius: 16px; padding: 16px; box-sizing: border-box; }
   .mds-section { display: flex; flex-direction: column; gap: 12px; }
   .mds-section-header { display: flex; }
@@ -34,8 +40,8 @@
 </head>
 <body>
   <div class="mds-tab-bar">
-    <button type="button"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg><span>الرئيسية</span></button>
-    <button type="button"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/></svg><span>الطلبات</span></button>
+    <button type="button" class="mds-tab mds-tab--active"><span class="mds-tab-capsule"><span class="mds-tab-icon"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/></svg></span></span><span class="mds-tab-label">الرئيسية</span></button>
+    <button type="button" class="mds-tab"><span class="mds-tab-capsule"><span class="mds-tab-icon"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span></span><span class="mds-tab-label">الطلبات</span></button>
   </div>
 
   <main data-ds-check="fixture-screen" class="content-col" style="display:block">
@@ -43,6 +49,12 @@
     <button type="button" aria-label="رجوع">رجوع</button>
 
     <div class="mds-context-bar"><span>شاشة فيها شريط</span></div>
+
+    <!-- 41 — مختار وضده يفرقان بقناتين (التعبئة والوزن) -->
+    <div class="pair-row" style="margin-block: 12px;">
+      <button type="button" class="mds-segmented-segment--selected">السائقون</button>
+      <button type="button" class="seg-base">حجوزاتي</button>
+    </div>
 
     <div class="sticky-head">رأس ملتصق بخلفية معتمة</div>
 

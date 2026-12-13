@@ -689,6 +689,15 @@
   margin-block-end: var(--mds-space-8);
 }
 
+/* K1.5 (A4): the real app's own gap — first content sits a full
+   screen-margin below the bar (MAIN-SCREENS' own world), which is
+   exactly where the invite tip's strip ends (tile bottom + 24 = bar
+   bottom + margin). The head previously hugged the bar's bottom edge
+   (a 0 gap the real screens never have). */
+.lab-compose-head {
+  padding-block-start: var(--mds-layout-screen-margin-phone);
+}
+
 .lab-compose-screen {
   width: 100%;
   overflow: hidden;

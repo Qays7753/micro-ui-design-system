@@ -10,10 +10,14 @@
   justify-content: space-between;
   /* K1.1: between the tiles — layout.touch-gap-min by name. */
   gap: var(--mds-layout-touch-gap-min);
-  min-height: var(--mds-size-context-bar);
+  /* L11 (A14, Decision 49): the safe area rides OUTSIDE the 56 floor —
+     the min-height grows WITH the inset (calc), so the content keeps
+     its full 56 and never sticks to the notch on iPhone. Gallery's
+     content-box pattern. */
+  min-height: calc(var(--mds-size-context-bar) + var(--mds-safe-top));
   padding-inline: var(--mds-layout-screen-margin-phone);
   /* 27.3: the safe area rides the top padding (notches). */
-  padding-block-start: env(safe-area-inset-top);
+  padding-block-start: var(--mds-safe-top);
   background-color: var(--mds-color-canvas);
   z-index: var(--mds-layer-bars);
   /* K1.3: everything that rides UNDER the bar (scrim, recents, results,

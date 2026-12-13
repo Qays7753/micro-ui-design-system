@@ -435,6 +435,8 @@ export const arDomains = {
   'ask.recordVoice': { kind: 'screen-reader', text: 'سجّل صوتاً' },
   'ask.send': { kind: 'screen-reader', text: 'أرسل' },
   'ask.close': { kind: 'button', text: 'أغلق Ask Micro' },
+  'ask.historyTitle': { kind: 'button', text: 'المحادثات السابقة' },
+  'ask.button_name': { kind: 'button', text: 'اسأل مايكرو' },
   'ask.offline': { kind: 'error', text: 'الاتصال انقطع.' },
   'ask.thinkingSr': { kind: 'screen-reader', text: 'يعمل Micro على الجواب' },
   'sr.howCalculated': { kind: 'screen-reader', text: 'كيف حُسبت {label}' },

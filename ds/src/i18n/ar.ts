@@ -1091,6 +1091,7 @@ export const arBase = {
   'ask.showLabelAgain': { kind: 'button', text: 'أعد التسمية' },
   'ask.stateInvite': { kind: 'badge', text: 'الدعوة (ح41)' },
   'ask.armInvite': { kind: 'button', text: 'سلّح الدعوة' },
+  'ask.inviteTip': { kind: 'sentence', text: 'اسأل مايكرو' },
   'ask.disarmInvite': { kind: 'button', text: 'أنزل السلاح' },
   'sr.unread': { kind: 'screen-reader', text: 'غير مقروء' },
   'sr.close': { kind: 'screen-reader', text: 'إغلاق' },

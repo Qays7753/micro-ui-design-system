@@ -23,6 +23,8 @@ import './AskAnswer.css';
 export function AskAnswer({
   children,
   state = 'idle',
+  suggestions,
+  onSuggestion,
   onRetry,
   className,
   id,
@@ -69,6 +71,20 @@ export function AskAnswer({
           ) : null}
         </>
       )}
-    </div>
+    
+      {state !== 'loading' && suggestions && suggestions.length ? (
+        <div className="mds-ask-suggestions" role="group" aria-label="اقتراحات">
+          {suggestions.slice(0, 3).map((s) => (
+            <button
+              key={s}
+              type="button"
+              className="mds-ask-suggestion mds-button mds-button--secondary mds-button--sm"
+              onClick={() => onSuggestion?.(s)}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      ) : null}</div>
   );
 }

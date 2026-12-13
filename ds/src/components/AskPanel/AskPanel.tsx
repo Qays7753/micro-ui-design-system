@@ -21,7 +21,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
-import { CloseIcon, SendIcon } from '../../icons';
+import { CloseIcon, HistoryIcon, SendIcon } from '../../icons';
 import { AskContextChip } from '../AskContextChip/index';
 import { IconButton } from '../IconButton/index';
 import { InlineBanner } from '../InlineBanner/index';
@@ -34,6 +34,8 @@ export function AskPanel({
   label,
   value,
   state = 'idle',
+  busy = false,
+  onHistory,
   children,
   onChange,
   onSend,
@@ -99,8 +101,13 @@ export function AskPanel({
       {...rest}
     >
       <div className="mds-ask-panel">
-        <div className="mds-ask-panel-header">
+        <div className={['mds-ask-panel-header', busy ? 'mds-ask-panel-header--busy' : ''].filter(Boolean).join(' ')}>
           <AskContextChip label={label} />
+          {onHistory ? (
+            <IconButton label={t('ask.historyTitle')} onPress={onHistory} className="mds-ask-panel-history">
+              <HistoryIcon size={20} />
+            </IconButton>
+          ) : null}
           <IconButton label={t('ask.close')} onPress={onDismiss} className="mds-ask-panel-close">
             <CloseIcon size={20} />
           </IconButton>

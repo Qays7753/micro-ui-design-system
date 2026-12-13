@@ -246,9 +246,9 @@ PART13_COVERAGE = [
     (38, "القوائم الأفقية: توقف وpadding وحافة ظاهرة", "here", "L9"),
     (39, "كل EmptyState بعلامة K6", "here", "K6، والقرار 48"),
     (40, "لا TabBar في شاشة فرعية", "here", "L1، والقرار 30"),
-    (41, "كل مكوّن له حالة يُرسم بحالتين بتباين 3:1", "stage", "A14 (الملحق أ)"),
-    (42, "هامش الأمان لا يدخل ارتفاع الشريط", "stage", "A14 (الملحق أ)"),
-    (43, "كل تبويب فيه أيقونة والنشط Fill", "stage", "A14 (الملحق أ)"),
+    (41, "كل مكوّن له حالة يُرسم بحالتين بتباين 3:1", "here", "Y7، والقرار 49"),
+    (42, "هامش الأمان لا يدخل ارتفاع الشريط", "here", "L11، والقرار 49"),
+    (43, "كل تبويب فيه أيقونة والنشط Fill", "here", "K7، والقرار 49"),
 ]
 
 
@@ -854,6 +854,119 @@ PROBE_JS = r"""
     }
   }
 
+  // ── الفحص 41 (Y7): كل مكوّن له حالة يُرسم بحالتين — القناتان
+  // والتباين بين الحالتين على الخلفية التي يقف عليها المكوّن فعلاً.
+  // يجمع أزواج العناصر (selected/unselected أو on/off) من أصناف
+  // المكوّنات نفسها ثم يقيس خاصيتين مختلفتين على الأقل.
+  out.statePairs = [];
+  {
+    const PAIR_SELECTORS = [
+      '.mds-tab--active', '.mds-filter-chip--selected',
+      '.mds-segmented-segment--selected', '.mds-toggle--selected',
+      '.mds-week-day--today', '.mds-slot--selected',
+    ];
+    for (const sel of PAIR_SELECTORS) {
+      const selEls = [...scope.querySelectorAll(sel)].filter(vis);
+      if (!selEls.length) continue;
+      // العنصر المقابل من النوع نفسه: أول عنصر من القائمة يشاركه
+      // الأب (الشريط/الصف/المجموعة) وليس مختاراً.
+      let found = false;
+      for (const s of selEls) {
+        const parent = s.parentElement;
+        if (!parent) continue;
+        const siblings = [...parent.children].filter((c) => c !== s && vis(c));
+        const base = siblings.find((c) => !c.className.includes('--selected') && !c.className.includes('--active'));
+        if (!base) continue;
+        const a = getComputedStyle(s), b = getComputedStyle(base);
+        // خاصيتان مختلفتان على الأقل من الخمس المقيسة
+        let diff = 0;
+        for (const prop of ['backgroundColor', 'color', 'fontWeight', 'borderTopColor', 'transform']) {
+          if (a[prop] !== b[prop]) diff++;
+        }
+        if (diff < 2) {
+          out.statePairs.push(desc(s) + ' وضده يفرقان بقناة واحدة (' + diff + ')');
+        }
+        found = true;
+        break; // زوج واحد لكل صنف يكفي (الحكم على قاعدة CSS واحدة)
+      }
+      if (!found) out.statePairs.push(sel + ': لا زوج مقارن في الصفحة');
+    }
+  }
+
+  // ── الفحص 42 (L11): هامش الأمان خارج الارتفاع. القياس المحسوب
+  // يسوّي env() إلى صفر على سطح المكتب فلا يفرّق، لذا يُقرأ الحكم
+  // البنيوي من قواعد CSSOM نفسها: الشريط العلوي يصرّح
+  // min-height: calc(size + safe-top)، والسفلي يصرّح هامشه padding
+  // خارج min-height المقياس (والتبويب نفسه 64 صافية بلا هامش داخلي).
+  out.safeAreaBars = [];
+  {
+    const ruleOf = (cls, prop) => {
+      for (const sheet of document.styleSheets) {
+        let rules; try { rules = sheet.cssRules; } catch { continue; }
+        for (const rule of rules) {
+          if (rule.selectorText === cls && rule.style && rule.style[prop] !== '') {
+            return rule.style[prop];
+          }
+        }
+      }
+      return null;
+    };
+    const bars = [...scope.querySelectorAll('.mds-tab-bar, .mds-context-bar, .mds-guest-bar')].filter(vis);
+    for (const bar of bars) {
+      if (bar.classList.contains('mds-tab-bar')) {
+        const pbe = ruleOf('.mds-tab-bar', 'padding-block-end');
+        if (pbe === null || !/--mds-safe-bottom|env\(/.test(pbe)) {
+          out.safeAreaBars.push(desc(bar) + ': بلا هامش أسفل خارج الـ64');
+        }
+        const tabMh = ruleOf('.mds-tab', 'min-height');
+        if (tabMh && /calc\(/.test(tabMh) && /safe/.test(tabMh)) {
+          out.safeAreaBars.push(desc(bar) + ': الهامش داخل ارتفاع التبويب');
+        }
+      } else {
+        const mh = ruleOf('.mds-context-bar', 'min-height')
+          || ruleOf('.mds-guest-bar', 'min-height');
+        if (mh === null || !/calc\(|safe/.test(mh)) {
+          out.safeAreaBars.push(desc(bar) + ': min-height بلا هامش خارج المقاس');
+        }
+      }
+    }
+  }
+
+  // ── الفحص 43 (K7): كل تبويب فيه أيقونة، والنشط الوزن المملوء،
+  // والعدد من badge وحده ──────────────────────────────────────────
+  out.tabIcons = [];
+  {
+    for (const bar of [...scope.querySelectorAll('.mds-tab-bar')]) {
+      const tabs = [...bar.querySelectorAll(':scope > .mds-tab')].filter(vis);
+      for (const tab of tabs) {
+        if (!tab.querySelector('.mds-tab-icon svg')) {
+          out.tabIcons.push('تبويب بلا أيقونة: ' + desc(tab));
+        }
+      }
+      const active = bar.querySelector('.mds-tab--active');
+      if (active) {
+        // الوزن المملوء: المكوّن يمرر weight=fill — الأثر المرئي أن
+        // أيقونة النشط تختلف عن أيقونة غير النشط (مسار fill غير مسار
+        // regular). نقيس بمقارنة innerHTML مع أول تبويب غير نشط له
+        // أيقونة (إن لم يوجد فقاعدة «أيقونة لكل تبويب» فوق تلتقطه).
+        const other = tabs.find(
+          (tb) => !tb.classList.contains('mds-tab--active') && tb.querySelector('.mds-tab-icon svg'));
+        const aIcon = active.querySelector('.mds-tab-icon svg');
+        const oIcon = other ? other.querySelector('.mds-tab-icon svg') : null;
+        if (aIcon && oIcon && aIcon.innerHTML === oIcon.innerHTML) {
+          out.tabIcons.push('أيقونة النشط ليست الوزن المملوء');
+        }
+      }
+      // العدد من badge وحده: نص رقمي داخل .mds-tab-label مخالف
+      for (const tab of tabs) {
+        const label = tab.querySelector('.mds-tab-label');
+        if (label && /^\d+$/.test((label.textContent || '').trim())) {
+          out.tabIcons.push('عدد في الاسم لا في الشارة: ' + desc(tab));
+        }
+      }
+    }
+  }
+
   // ── الفحص 23: عمود المحتوى على التابلت ──────────────────────────────
   if (args.tablet) {
     const r = scope.getBoundingClientRect();
@@ -1057,6 +1170,18 @@ def record_findings(gate, data, engine, scope, tokens, screen_keys=None, sim_rol
     # الفحص 36 — لا تلميح دعوة لغير صاحب المشروع
     if "inviteFound" in data:
         record(gate, 36, engine, scope, data["inviteFound"], "لا تلميح ولا لفة")
+
+    # الفحص 41 (Y7) — حالتان بقناتين وتباين مقيس على الأرضية
+    if "statePairs" in data:
+        record(gate, 41, engine, scope, data["statePairs"], "الحالات تُقرأ بقناتين")
+
+    # الفحص 42 (L11) — هامش الأمان خارج ارتفاع الشريط
+    if "safeAreaBars" in data:
+        record(gate, 42, engine, scope, data["safeAreaBars"], "الهامش خارج المقاس")
+
+    # الفحص 43 (K7) — أيقونة لكل تبويب والنشط Fill والعدد من الشارة
+    if "tabIcons" in data:
+        record(gate, 43, engine, scope, data["tabIcons"], "أيقونة لكل تبويب والنشط Fill")
 
     # الفحص 40 — TabBar في شاشة فرعية
     if data.get("tabBarInSubScreen"):

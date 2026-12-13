@@ -36,16 +36,23 @@
   .signal-text { color: #AF4928; }     /* brand-signal-text */
   .signal-fill { background: #F6DDD5; } /* brand-signal-tint */
   .wide { width: 500px; height: 20px; background: #fff; }  /* الفحص 1 */
+  /* الفحص 42 — الهامش داخل الارتفاع (calc في min-height) */
+  .mds-tab-bar { min-height: calc(64px + env(safe-area-inset-bottom)); }
+  .mds-tab { display: flex; flex-direction: column; align-items: center; }
+  .mds-tab svg { width: 24px; height: 24px; }
+  /* الفحص 41 — حالتان تفرقان باللون وحده (قناة واحدة) */
+  .pair-row { display: flex; gap: 8px; margin: 0 16px; }
+  .mds-segmented-segment--selected { background: #E6EFF1; color: #164D59; font-weight: 500; }
+  .seg-base { background: #E6EFF1; color: #5A666C; font-weight: 500; }
 </style>
 </head>
 <body>
-  <!-- الفحص 33 — التبويبات لا تطابق المطلوب، وتبويب بلا أيقونة -->
-  <div class="mds-tab-bar">
-    <button type="button"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg><span>الرئيسية</span></button>
-    <button type="button"><span>الطلبات</span></button>
-  </div>
+  <!-- الفحص 33/43 — التبويبات لا تطابق المطلوب، وتبويب بلا أيقونة،
+       و43: min-height يحمل الهامش داخله (42) والنشط ليس Fill (نفس
+       مسار regular — innerHTML متطابق) -->
   <!-- الفحص 18 — عنصر ثابت آخر أسفل شاشة فيها TabBar -->
   <div class="fixed-banner">شريط ثابت زائد</div>
+
 
   <!-- سياق الشاهد: شاشة فرعية (الفحص 40) فيها TabBar، وزائر (الفحص 35) -->
   <div data-ds-sub-screen=""></div>
@@ -54,6 +61,16 @@
   <div data-ds-invite-tip="" style="display:block;height:24px">اسأل مايكرو</div>
 
   <main data-ds-check="fixture-screen" style="display:block">
+  <div class="mds-tab-bar">
+    <button type="button" class="mds-tab--active"><svg class="i1" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg><span>الرئيسية</span></button>
+    <button type="button" class="mds-tab"><span>الطلبات</span></button>
+    <button type="button" class="mds-tab"><span>3</span></button>
+  </div>
+  <!-- الفحص 41 — مختار وضده يفرقان باللون وحده -->
+  <div class="pair-row">
+    <button type="button" class="mds-segmented-segment--selected">السائقون</button>
+    <button type="button" class="seg-base">حجوزاتي</button>
+  </div>
     <h1>الشاشة</h1>
     <h1>عنوان ثانٍ زائد</h1>                                   <!-- الفحص 2 -->
     <button type="button" aria-label="رجوع">رجوع</button>
