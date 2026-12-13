@@ -283,4 +283,14 @@ describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
     expect(CSS).toMatch(/\.mds-listing-card--market:active[^{]*\{[^}]*var\(--mds-motion-press-in-scale-surface\)/);
     expect(CSS).toMatch(/\.mds-listing-card--market:focus-visible\s*\{[^}]*var\(--mds-color-role-focus-ring\)/);
   });
+
+  it('the save button presses and disables ON ITS ROOT (23.2 — the gate reads the element itself, never the ::before disc)', () => {
+    // The 48 touch box paints both channels (IconButton/#70 precedent:
+    // the zone owns the press paint); the circle keeps its own scale on
+    // :active, dims to disabled-bg when disabled, and never scales then.
+    expect(CSS).toMatch(/\.mds-listing-card-save:active\s*\{[^}]*var\(--mds-color-surface-pressed\)/);
+    expect(CSS).toMatch(/\.mds-listing-card-save:disabled\s*\{[^}]*var\(--mds-color-disabled-fg\)/);
+    expect(CSS).toMatch(/\.mds-listing-card-save:disabled::before\s*\{[^}]*var\(--mds-color-disabled-bg\)/);
+    expect(CSS).toMatch(/\.mds-listing-card-save:disabled:active::before\s*\{\s*transform: none/);
+  });
 });
