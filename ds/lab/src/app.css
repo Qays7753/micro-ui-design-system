@@ -1090,6 +1090,42 @@ button.lab-pending:disabled {
   width: 100%;
 }
 
+/* A9 (السوق 2.1.1): the market grid — two columns at tile-gap 12
+   (the spec's own geometry: 158-wide cards on 360, 138 on 320). The
+   200% collapse reads the GRID's container: two cards that just fit
+   are 2×(6em+24)+12 — under that the grid is one column and the cards
+   answer with their horizontal shape (their own query). The em tracks
+   the inherited font, so the two decisions always agree. */
+.lab-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-layout-tile-gap, 12px);
+  container-type: inline-size;
+}
+
+@container (max-width: calc(12em + 2 * var(--mds-space-24) + var(--mds-space-12))) {
+  .lab-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A9 (السوق 2.2.1): the mini rail — «شاهدتها مؤخراً» horizontal row at
+   space-8, starting and ending inside the row's own padding (the lab's
+   row is the content column; the app's screen-margin bleed is the
+   app's composition). */
+.lab-rail {
+  display: flex;
+  gap: var(--mds-space-8);
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.lab-rail::-webkit-scrollbar {
+  display: none;
+}
+
 /* ج4 (MAIN-SCREENS-1.1 §1.2.2): the main bar's bell — the unread dot on
    the TILE's top-START corner (the secondary tile is inset 4 in the 48
    touch; the dot rides the corner, protruding by its 2px ring — the

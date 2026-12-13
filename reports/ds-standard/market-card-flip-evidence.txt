@@ -1,0 +1,10 @@
+360@100%: vertical (expect vertical) OK | square ratio 1.000 OK | cardW=158 figW=142 | amount-in-card OK | unitBelowAmount=False
+360@150%: horizontal (expect horizontal) OK | square ratio 1.000 OK | cardW=158 figW=96 | amount-in-card OK | unitBelowAmount=True
+320@125%: horizontal (expect horizontal) OK | square ratio 1.000 OK | cardW=138 figW=96 | amount-in-card OK | unitBelowAmount=True
+320@100%: vertical (expect vertical) OK | square ratio 1.000 OK | cardW=138 figW=122 | amount-in-card OK | unitBelowAmount=True
+744@100%: vertical (expect vertical) OK | square ratio 1.000 OK | cardW=350 figW=334 | amount-in-card OK | unitBelowAmount=False
+360@100%: vertical (expect vertical) OK | square ratio 1.000 OK | cardW=158 figW=142 | amount-in-card OK | unitBelowAmount=False
+360@150%: horizontal (expect horizontal) OK | square ratio 1.000 OK | cardW=158 figW=96 | amount-in-card OK | unitBelowAmount=True
+320@125%: horizontal (expect horizontal) OK | square ratio 1.000 OK | cardW=138 figW=96 | amount-in-card OK | unitBelowAmount=True
+320@100%: vertical (expect vertical) OK | square ratio 1.000 OK | cardW=138 figW=122 | amount-in-card OK | unitBelowAmount=True
+744@100%: vertical (expect vertical) OK | square ratio 1.000 OK | cardW=350 figW=334 | amount-in-card OK | unitBelowAmount=False
