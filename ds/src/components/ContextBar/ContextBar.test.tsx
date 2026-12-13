@@ -322,7 +322,7 @@ describe('ContextBar title+search box (DESIGN-STANDARD-4.0 K1.2/K1.3, A4)', () =
     expect(field.style.clipPath).toMatch(/^inset\(0px/);
     expect(field.className).not.toContain('mds-context-bar-field--open');
     await waitFor(() => expect(field.className).toContain('mds-context-bar-field--open'));
-    expect(css).toMatch(/\.mds-context-bar-field--open \{[^}]*transition: clip-path var\(--mds-motion-standard-ms\)/s);
+    expect(css).toMatch(/\.mds-context-bar-field--open \{[^}]*transition: clip-path var\(--mds-motion-duration-md\)/s);
     // M4: no animated width anywhere in the expansion
     expect(css).not.toMatch(/transition:[^}]*width/s);
   });
@@ -343,7 +343,7 @@ describe('ContextBar title+search box (DESIGN-STANDARD-4.0 K1.2/K1.3, A4)', () =
     // transition, and the insets come back (the box’s own place)
     const closing = container.querySelector('.mds-context-bar-field') as HTMLElement;
     expect(closing.className).toContain('mds-context-bar-field--closing');
-    expect(css).toMatch(/\.mds-context-bar-field--closing \{[^}]*transition: clip-path var\(--mds-motion-exit-ms\)/s);
+    expect(css).toMatch(/\.mds-context-bar-field--closing \{[^}]*transition: clip-path var\(--mds-motion-exit-md\)/s);
     // the exit window (motion.exit.ms + the fallback slack) unmounts the
     // field and cancels the unsubmitted draft
     await waitFor(

@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""ds-motion — durations come from the tokens; reduced motion really reduces (BRIEF 23.14, task S2 #16).
+"""ds-motion — durations come from the tokens; reduced motion really reduces (BRIEF 23.14, task S2 #16; A8's F5 ladder).
 
 Pass A (motion allowed): every animation-duration and transition-duration on
-the page must equal a motion token duration (the set of motion.*.ms values in
-tokens.json — 80/160/240/360/200/150/400/300/1400/600/800/20/120/3000/5000).
-A 2000ms spin that is not a token is a violation.
+the page must equal a motion token duration (the numeric ms leaves of the
+motion family in tokens.json — the F5.4 ladder: 80/120/160/200/250/280/360/
+300/600/1000/1400/3000/5000/…). A 2000ms spin that is not a token is a
+violation.
 
 Pass B (prefers-reduced-motion: reduce, emulated): for every element that
 animates or transitions, the animation must stop (play-state paused, name
 none, or duration 0) and the transition-duration must be 0ms — or exactly the
-fade token (150ms), because BRIEF 23.14 says «reduced-motion: كل ما سبق يصير
-fade», and the brief wins over the literal "0ms" reading of the task (the
-documented resolution of that conflict; recorded in the S2 report).
+reduced fade step, because BRIEF 23.14 says «reduced-motion: كل ما سبق يصير
+fade». A8 (F5.4/F5.6 + addendum 3.9 + the standard's Y5) names that step:
+motion.duration.xs (120ms) — the ladder's «تلاشٍ xs» — so CONFIG's
+motion_fade_token points there (was motion.fade.ms 150, the pre-A8 flat
+token). Same rule, the scale's own value; not a widening.
 Both passes run on Chromium AND WebKit.
 """
 from common import CONFIG, Gate, gate_main, browser_session, DEFAULT_CONTEXT, resolve_page_target, \
@@ -57,16 +60,46 @@ def parse_ms(duration):
 
 
 def motion_durations(tokens):
-    """All numeric motion durations/periods from tokens.json (reference set)."""
+    """All numeric motion durations/periods from tokens.json (reference set).
+
+    A8/F5.4: the ladder carries the durations as bare numbers under the
+    duration/exit families and as time-marker leaves elsewhere — the same
+    leaves generate-tokens.mjs stamps with a 'ms' unit. The reference set
+    mirrors that rule exactly (including the F5.5 synonyms subtree, whose
+    old flat names keep resolving until A13), so every duration a CSS var
+    can emit is in the set and nothing else (press scales, ratios, frame
+    counts… are not)."""
+    # The generator's MOTION_MS_KEYS (ds/tools/generate-tokens.mjs) — keep in
+    # sync: a leaf here means the generator emits it as '<n>ms'.
+    ms_keys = {
+        'ms', 'show-after', 'min-visible', 'pause', 'with-action-ms',
+        'press', 'press-out', 'xs', 'sm', 'md', 'lg',
+        'forward', 'back', 'out', 'in', 'enter', 'enter-delay', 'leave', 'reflow',
+        'overlap', 'flash', 'appear', 'morph', 'labels-in',
+        'fill', 'dot', 'dot-delay', 'text', 'text-delay',
+        'step', 'duration', 'pulse', 'to-content',
+        'keyboard', 'tick', 'slow-frame', 'opened-fade',
+        'hold', 'fade', 'idle', 'max-wait', 'signal-extra', 'finish-step',
+        'caption-after', 'flight', 'layer-fade', 'total', 'wordmark-out',
+        'tile-in', 'tile-in-at', 'label-in-at', 'enter-android',
+        'attack', 'release', 'update',
+        'left', 'top', 'bottom', 'right',
+    }
+
+    def walk(node, path):
+        for key, value in node.items():
+            if isinstance(value, dict):
+                walk(value, path + [key])
+            elif isinstance(value, (int, float)) and not isinstance(value, bool):
+                in_duration_family = len(path) >= 1 and path[-1] in ('duration', 'exit')
+                # motion.duration.* / motion.exit.* (and the synonyms' flat
+                # 'duration'/'exit' never exists — synonyms mirrors are flat).
+                if in_duration_family or key in ms_keys or key.endswith('-ms'):
+                    values.add(float(value))
+
     values = set()
     motion = tokens.get("motion", {})
-    for key, value in motion.items():
-        if isinstance(value, dict):
-            for sub, v in value.items():
-                if isinstance(v, (int, float)) and (sub == "ms" or sub.endswith("-ms")):
-                    values.add(float(v))
-        elif isinstance(value, (int, float)) and key.endswith("ms"):
-            values.add(float(value))
+    walk(motion, [])
     return values
 
 

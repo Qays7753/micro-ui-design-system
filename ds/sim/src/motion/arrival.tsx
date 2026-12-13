@@ -42,7 +42,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Lockup, LOCKUP_GEOMETRY } from './Lockup';
-import { BRAND_FLIGHT_START, MOTION } from './tokens';
+import { MOTION } from './tokens';
+import { BRAND_FLIGHT_START } from './symbol-metrics';
 
 export type ArrivalKind = 'first-launch' | 'handoff';
 /** مضيف الطبقة: زر Ask (الأدوار) أو شعار الزائر (GuestShell). */

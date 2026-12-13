@@ -11,9 +11,11 @@
 }
 
 /* The track: size.progress (8) tall, r-full, the track colour; the paid
-   part grows from the START (RTL: the right) and stretches with
-   motion.standard as a save lands (§2.6 item 5 — scaleX from the start,
-   so transform-origin follows the writing direction). */
+   part grows from the START (RTL: the right). A8/F5.6 (ح22): the stretch
+   rides a TRANSFORM, never width — the layout width snaps to the new
+   share and the transform interpolates scaleX(old ÷ new) → 1 over
+   duration.md, so the first frame IS the old ratio (ق1) and the caps rest
+   round (the transform always settles at 1). */
 .mds-payment-progress-track {
   position: relative;
   height: var(--mds-size-progress);
@@ -29,7 +31,18 @@
   width: var(--mds-payment-progress-share, 0%);
   border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-brand-data);
-  transition: width var(--mds-motion-standard-ms) var(--mds-motion-standard-ease);
+  /* ح22/RTL map (§7): fills from the start — the right edge in RTL. */
+  transform: scaleX(var(--mds-payment-progress-from-scale, 1));
+  transform-origin: right;
+  transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
+}
+
+/* The inverted frame paints instantly (FLIP): no transition while the
+   from-scale lands, or the browser would animate the jump itself. The
+   component clears the attribute two frames later (data-fill-anim stays
+   on the element). */
+.mds-payment-progress-fill[data-fill-anim='from'] {
+  transition: none;
 }
 
 /* The caption line: «دُفع 35 د · بقي 45 د» in caption 13/20 — the Money
@@ -71,33 +84,41 @@
   inset: 0;
   border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-skeleton);
-  animation: mds-payment-progress-pulse var(--mds-motion-skeleton-pulse-ms)
-    var(--mds-motion-skeleton-pulse-ease) infinite;
+  animation: mds-payment-progress-pulse var(--mds-motion-skeleton-pulse)
+    /* motion.skeleton's curve — ease-in-out (F5.7's recorded reading). */
+    ease-in-out infinite;
 }
 
 @keyframes mds-payment-progress-pulse {
   0% {
-    opacity: var(--mds-motion-skeleton-pulse-from);
+    opacity: var(--mds-motion-skeleton-from);
   }
 
   50% {
-    opacity: var(--mds-motion-skeleton-pulse-to);
+    opacity: var(--mds-motion-skeleton-to);
   }
 
   100% {
-    opacity: var(--mds-motion-skeleton-pulse-from);
+    opacity: var(--mds-motion-skeleton-from);
   }
 }
 
-/* reduced-motion (BATCH2 §0.2 item 10): the stretch and the pulse both
-   fall back to the fade. */
+/* reduced-motion (addendum §3.9 + ح22): the pulse rests (skeleton stays at
+   opacity to) and the stretch is GONE — the final state arrives by the
+   ladder's xs fade, no transform at all. */
 @media (prefers-reduced-motion: reduce) {
   .mds-payment-progress-fill {
-    transition: opacity var(--mds-motion-fade-ms) linear;
+    transform: none;
+    transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-linear);
+  }
+
+  .mds-payment-progress-fill[data-fill-anim='from'] {
+    opacity: 0;
+    transition: none;
   }
 
   .mds-payment-progress--loading .mds-payment-progress-track::after {
     animation: none;
-    opacity: var(--mds-motion-skeleton-pulse-to);
+    opacity: var(--mds-motion-skeleton-to);
   }
 }

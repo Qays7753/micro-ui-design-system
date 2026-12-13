@@ -1,9 +1,16 @@
 /**
- * اختبار رموز الحركة — كل قيمة حرفيةً من ملحق الحركة 1.0 (§8.1، §8.3)
- * وبإضافات المواصفة §6.2-8 وإلغاءاتها §6.2-2 (بلا sync-spacing/sync-max).
+ * اختبار رموز الحركة — مصدرها الوحيد tokens.json منذ A8 (F5.4): الملف
+ * مولَّد من docs/design-system/tokens.json (عائلة motion)، والقيم الحرفية
+ * أدناه من ملحق الحركة 1.0 (§8.1، §8.3) وبإضافات المواصفة §6.2-8
+ * وإلغاءاتها §6.2-2 (بلا sync-spacing/sync-max). والاختبار الأخير يقارن
+ * المولَّد بـtokens.json نفسه فلا يختلف مصدر عن الآخر.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { MICRO_SYMBOL_SIZE, MOTION, MOTION_EXTRAS, MOTION_SYMBOL_U, motionCssVars } from './tokens';
+import { MOTION, MOTION_EXTRAS } from './tokens';
+import { MICRO_SYMBOL_SIZE, MOTION_SYMBOL_U } from './symbol-metrics';
+import { motionCssVars } from './css-vars';
 
 describe('رموز الحركة 8.1', () => {
   it('المدد الست للدخول', () => {
@@ -70,9 +77,9 @@ describe('رموز الحركة 8.1', () => {
     expect(MOTION['check-draw']).toBe(300);
   });
 
-  it('الإضاءة landed — اللون brand-selected-pressed والثلاث صيغ', () => {
+  it('الإضاءة landed — اللون brand-signal-tint (قرار المالك 20) والثلاث صيغ', () => {
     expect(MOTION.landed).toEqual({
-      color: 'brand-selected-pressed',
+      color: 'brand-signal-tint',
       frequent: { hold: 200, fade: 600 },
       rare: { hold: 400, fade: 800 },
       reduced: { hold: 1000, fade: 150 },
@@ -121,6 +128,9 @@ describe('رموز الحركة 8.1', () => {
       offset: 24,
       'open-at': 0.35,
       'close-at': 0.65,
+      /* المعيار §T3 (سطر «motion.brand.invite.tip-ms† 5000»): بقاء تلميح
+         «اسأل مايكرو» (K1.5) داخل عائلة الدعوة — ليس في ملحق 8.1. */
+      'tip-ms': 5000,
     });
     expect(MOTION.brand.assemble).toEqual({
       ms: 440,
@@ -184,10 +194,35 @@ describe('متغيرات CSS', () => {
     expect(vars['--ds-motion-ease-micro']).toBe('cubic-bezier(.22,1,.36,1)');
     expect(vars['--ds-motion-save-hold']).toBe('200ms');
     expect(vars['--ds-motion-swipe-slop']).toBe('8px');
-    expect(vars['--mds-motion-quick-ease']).toBe('cubic-bezier(.22,1,.36,1)');
+    /* F5.7: جسر --mds-motion-quick-ease حُذف — المكتبة تستعمل ease.micro
+       مباشرة بعد هجرة A8، فلا اسم قديم في الخريطة. */
+    expect('--mds-motion-quick-ease' in vars).toBe(false);
   });
 
   it('السكيل 1 هو الافتراضي الإنتاجي', () => {
     expect(motionCssVars(1)['--ds-motion-scale']).toBe('1');
+  });
+});
+
+describe('المصدر الواحد (F5.4)', () => {
+  it('MOTION المولَّد يساوي عائلة motion في tokens.json بلا مرادفات F5.5', () => {
+    const json = JSON.parse(
+      readFileSync(join(__dirname, '..', '..', '..', '..', 'docs', 'design-system', 'tokens.json'), 'utf8'),
+    );
+    const family = { ...json.motion };
+    delete family.synonyms; // F5.5 مرادفات مؤقتة — تحذف في A13
+    expect(MOTION).toEqual(family);
+  });
+
+  it('MOTION_EXTRAS مقيسة من عائلاتها في tokens.json', () => {
+    const json = JSON.parse(
+      readFileSync(join(__dirname, '..', '..', '..', '..', 'docs', 'design-system', 'tokens.json'), 'utf8'),
+    );
+    expect(MOTION_EXTRAS['size.splash-lockup']).toBe(json.size['splash-lockup']);
+    expect(MOTION_EXTRAS['size.ask-button']).toBe(json.size['ask-button']);
+    expect(MOTION_EXTRAS['size.ask-button-symbol']).toBe(json.size['ask-button-symbol']);
+    expect(MOTION_EXTRAS['size.micro-symbol']).toEqual(json.size['micro-symbol']);
+    expect(MOTION_EXTRAS['layer.brand']).toBe(json.layer.brand);
+    expect(MOTION_EXTRAS['color.value-flash-on-anchor']).toBe(json.color['value-flash-on-anchor']);
   });
 });

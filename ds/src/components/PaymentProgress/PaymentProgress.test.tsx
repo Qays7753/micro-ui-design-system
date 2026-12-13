@@ -54,6 +54,21 @@ describe('PaymentProgress (BATCH2-SPECS §2.6)', () => {
     expect(bar.getAttribute('aria-label')).toContain('80');
   });
 
+  it('ح22 (A8/F5.6): a change paints the OLD ratio first — scaleX(prev ÷ next) on the inverted frame (ق1)', () => {
+    const { container, rerender } = render(<PaymentProgress value={35} total={80} />);
+    const fill = container.querySelector<HTMLElement>('.mds-payment-progress-fill');
+    expect(fill).not.toBeNull();
+    // First render shows the value directly — no animation state.
+    expect(fill?.getAttribute('data-fill-anim')).toBeNull();
+    rerender(<PaymentProgress value={50} total={80} />);
+    // The layout width snaps to the NEW share…
+    expect(fill?.style.getPropertyValue('--mds-payment-progress-share')).toBe('62.5%');
+    // …and the inverted frame carries the OLD ratio exactly:
+    // 43.8 ÷ 62.5 = 0.7008 — width(new) × scaleX(from) = the old pixels (ق1).
+    expect(fill?.getAttribute('data-fill-anim')).toBe('from');
+    expect(fill?.style.getPropertyValue('--mds-payment-progress-from-scale')).toBe('0.7008');
+  });
+
   it('an invalid total renders an empty bar, never a fake ratio', () => {
     const { container } = render(<PaymentProgress value={35} total={0} />);
     const fill = container.querySelector<HTMLElement>('.mds-payment-progress-fill');

@@ -2,7 +2,10 @@
  * PaymentProgress — the financial progress of a debt (BATCH2-SPECS §2.6).
  *
  * - The bar: track 8 high (size.progress), r-full; the paid share in
- *   brand-data grows from the start with motion.standard (§2.6 item 5).
+ *   brand-data grows from the start. A8/F5.6 (ح22): the stretch is a
+ *   TRANSFORM — the layout width snaps to the new share and the fill
+ *   interpolates scaleX(old ÷ new) → 1 over motion.duration.md, so the
+ *   first frame is the OLD ratio (ق1) and the caps rest round.
  * - The caption line: «دُفع 35 د · بقي 45 د» — every amount through
  *   formatMoney (§0.2 item 2), so the unit «د» and the 23.22 hidden
  *   behaviour ride on the shared formatter.
@@ -15,6 +18,7 @@
  *   bar (§2.6 item 4). A non-positive total is invalid — the bar stays
  *   empty rather than lying with a fake ratio.
  */
+import { useLayoutEffect, useRef } from 'react';
 import { getMoneyTexts, t } from '../../i18n/ar';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { formatMoney } from '../../lib/format-money';
@@ -54,6 +58,34 @@ export function PaymentProgress({
   const share = Math.round((paidCapped / wholeSafe) * 1000) / 10;
   const remaining = Math.max(wholeSafe - paidCapped, 0);
 
+  /* A8/F5.6 (ح22): the FLIP driver. The fill's layout width carries the
+   * new share immediately; this pre-paint pass plants the INVERTED frame
+   * — scaleX(prev ÷ next), painted with no transition — so the frame the
+   * browser draws first shows the OLD ratio exactly (ق1), then two frames
+   * later the settled attribute lets CSS interpolate the transform to 1
+   * over duration.md. Under prefers-reduced-motion the CSS swaps the
+   * channel to an xs opacity fade of the same two frames (§3.9: the final
+   * state fades in — no stretch), so the driver runs identically. */
+  const fillRef = useRef<HTMLSpanElement | null>(null);
+  const prevShareRef = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const el = fillRef.current;
+    const prev = prevShareRef.current;
+    prevShareRef.current = share;
+    if (!el || prev === null || prev === share || prev <= 0 || share <= 0) {
+      if (el) el.removeAttribute('data-fill-anim');
+      return;
+    }
+    el.style.setProperty(
+      '--mds-payment-progress-from-scale',
+      String(Math.round((prev / share) * 10000) / 10000),
+    );
+    el.setAttribute('data-fill-anim', 'from');
+    const settle = () => el.setAttribute('data-fill-anim', 'settled');
+    const r2 = requestAnimationFrame(() => requestAnimationFrame(settle));
+    return () => cancelAnimationFrame(r2);
+  });
+
   const classes = [
     'mds-payment-progress',
     hidden ? 'mds-payment-progress--hidden' : '',
@@ -87,6 +119,7 @@ export function PaymentProgress({
         <>
           <span className="mds-payment-progress-track">
             <span
+              ref={fillRef}
               className="mds-payment-progress-fill"
               style={{ '--mds-payment-progress-share': `${share}%` } as React.CSSProperties}
             />
