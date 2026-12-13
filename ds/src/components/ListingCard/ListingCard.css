@@ -454,7 +454,7 @@
     flex: 0 0 auto;
     inline-size: var(--mds-size-photo-tile);
     aspect-ratio: 1 / 1;
-    border-radius: var(--mds-radius-inset);
+    border-radius: var(--mds-radius-md); /* radius.inset — same 12 — retired by A11/sh8 */
   }
 
   .mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-body {

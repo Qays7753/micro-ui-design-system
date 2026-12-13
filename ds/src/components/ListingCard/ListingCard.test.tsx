@@ -275,7 +275,7 @@ describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
 
   it('the horizontal flip rides the card: the 96 photo (radius.inset) + 12 + the text column', () => {
     expect(CSS).toMatch(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\) \.mds-listing-card-figure--square\s*\{[^}]*var\(--mds-size-photo-tile\)/);
-    expect(CSS).toMatch(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\) \.mds-listing-card-figure--square\s*\{[^}]*var\(--mds-radius-inset\)/);
+    expect(CSS).toMatch(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\) \.mds-listing-card-figure--square\s*\{[^}]*var\(--mds-radius-md\)/);
     expect(CSS).toMatch(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\) \.mds-listing-card-body\s*\{[^}]*var\(--mds-space-12\)/);
   });
 
