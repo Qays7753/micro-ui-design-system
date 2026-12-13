@@ -11,7 +11,11 @@ describe('DeliveryRequestCard (BATCH2-SPECS §4.1)', () => {
     );
     expect(screen.getByText(`${ar['delivery.to'].text} مرج الحمام`)).not.toBeNull();
     expect(screen.getByText('من طبربور · كرتونتا حلويات')).not.toBeNull();
-    expect(screen.getByText('اليوم 4:00 م')).not.toBeNull();
+    // R3 (#61): the time's digits ride the LTR isolation — the time span's
+    // own textContent is the assertable whole.
+    const timeSpan = document.querySelector('.mds-delivery-request-card-time > span:last-child');
+    expect(timeSpan?.textContent).toBe('اليوم 4:00 م');
+    expect(timeSpan?.querySelector('bdi[dir="ltr"]')?.textContent).toBe('4:00');
     expect(screen.queryByRole('button', { name: /مرج/ }) === null).toBe(false);
   });
 

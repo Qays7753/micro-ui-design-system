@@ -13,6 +13,7 @@
  *  legend rows stay readable text.
  */
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
 import type { ChartStackedPart, ChartStackedProps } from './ChartStacked.types';
 import './ChartStacked.css';
@@ -66,7 +67,8 @@ export function ChartStacked({
                 .join(' ')}
               aria-hidden="true"
             />
-            <span className="mds-chart-stacked-name mds-type-label">{d.label}</span>
+            {/* R3 (check 21): a dated row name rides the isolation. */}
+          <span className="mds-chart-stacked-name mds-type-label">{IsolatedText({ text: d.label })}</span>
             {hidden ? null : (
               <span className="mds-chart-stacked-value mds-type-amount-row">
                 <Money value={d.value} /> · {d.percent}%

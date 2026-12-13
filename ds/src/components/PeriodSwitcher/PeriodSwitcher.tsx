@@ -45,6 +45,7 @@ import {
   stepPeriod,
 } from '../../lib/format-period';
 import type { SimpleDate } from '../../lib/format-period';
+import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { ActionBar } from '../ActionBar/index';
 import { Button } from '../Button/index';
@@ -189,7 +190,9 @@ function PeriodLabelButton({
     <button type="button" className={classes} aria-label={name} {...pressProps}>
       {/* key = the text: the swap remount replays the fade (motion.fade). */}
       <span key={text} className="mds-period-label-text mds-type-label-strong">
-        {text}
+        {/* R3 (check 21): «12/2026» و«06/12 – 12/12» — each date side
+            isolated, the dash between them stays in the reading flow. */}
+        {IsolatedText({ text })}
       </span>
       <ExpandIcon size={16} className="mds-period-label-icon" />
     </button>
@@ -201,7 +204,7 @@ function PeriodLabelStatic({ text }: { text: string }) {
   return (
     <span className="mds-period-label">
       <span key={text} className="mds-period-label-text mds-type-label-strong">
-        {text}
+        {IsolatedText({ text })}
       </span>
     </span>
   );

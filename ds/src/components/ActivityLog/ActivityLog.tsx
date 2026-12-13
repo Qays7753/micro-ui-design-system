@@ -24,6 +24,7 @@ import { Fragment, useState } from 'react';
 import { Disclosure } from '../Disclosure/index';
 import { Skeleton } from '../Skeleton/index';
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import type { ActivityItem, ActivityLogProps } from './ActivityLog.types';
 import './ActivityLog.css';
 
@@ -57,7 +58,8 @@ function EventList({ events, keyPrefix }: { events: readonly ActivityItem[]; key
           >
             <Dot />
             <span className="mds-activity-text mds-type-body">{event.text}</span>
-            <span className="mds-activity-time mds-type-caption">{event.time}</span>
+            {/* R3 (check 21): the event's time («9:40 ص») isolated LTR. */}
+            <span className="mds-activity-time mds-type-caption">{IsolatedText({ text: event.time })}</span>
           </li>
         </Fragment>
       ))}

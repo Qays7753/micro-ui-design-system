@@ -18,6 +18,7 @@
  *   the card's padding corner. A passive card (no href/onPress) is a
  *   plain div.
  */
+import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { EntityMark } from '../EntityMark/index';
 import type { ObjectCardProps } from './ObjectCard.types';
@@ -72,7 +73,13 @@ export function ObjectCard({
         </span>
         <span className="mds-object-card-body">
           <span className="mds-object-card-title">{label}</span>
-          {caption ? <span className="mds-object-card-caption mds-type-caption">{caption}</span> : null}
+          {/* R3 (check 21): a string caption's time digits («10:24 ص»)
+              isolated LTR; a node caption owns its own spans. */}
+          {caption ? (
+            <span className="mds-object-card-caption mds-type-caption">
+              {typeof caption === 'string' ? IsolatedText({ text: caption }) : caption}
+            </span>
+          ) : null}
           {value !== undefined ? (
             <span className="mds-object-card-value mds-type-amount-row">
               {typeof value === 'string'

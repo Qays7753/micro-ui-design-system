@@ -16,6 +16,7 @@
  *   part of the deferred table view.
  */
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import { AskAboutThis } from '../AskAboutThis/index';
 import { Skeleton } from '../Skeleton/index';
 import { Surface } from '../Surface/index';
@@ -46,7 +47,11 @@ export function ChartCard({
       {...rest}
     >
       <span className="mds-chart-card-head">
-        <span className="mds-chart-card-summary mds-type-title-card">{label}</span>
+        {/* R3 (check 21): a string summary's date digits («بيانات
+            25/11 غير مكتملة») isolated; a node label owns its spans. */}
+        <span className="mds-chart-card-summary mds-type-title-card">
+          {typeof label === 'string' ? IsolatedText({ text: label }) : label}
+        </span>
         {onPress ? (
           <AskAboutThis label={caption ?? (typeof label === 'string' ? label : '')} onPress={onPress} />
         ) : null}
