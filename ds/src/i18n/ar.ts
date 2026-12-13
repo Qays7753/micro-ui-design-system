@@ -877,8 +877,8 @@ export const arBase = {
   'monthGrid.squareOrders': { kind: 'badge', text: 'الطلبات بالمربعات' },
   'monthGrid.squareOrdersAway': { kind: 'badge', text: 'خارج الشهر' },
   // K3.1/K3.2 (A5): the plain-shape gardens and the collapse garden.
-  'monthGrid.plainOrders': { kind: 'badge', text: 'الطلبات بالخلايا السادة' },
-  'monthGrid.plainView': { kind: 'badge', text: 'عرض سادة فقط' },
+  'monthGrid.plainOrders': { kind: 'badge', text: 'طلبات سادة' },
+  'monthGrid.plainView': { kind: 'badge', text: 'عرض سادة' },
   'monthGrid.collapsible': { kind: 'badge', text: 'قابل للطيّ' },
   'state.monthTitle': { kind: 'badge', text: 'عنوان الشهر' },
   'lab.periodDayRow': { kind: 'badge', text: 'تنقّل يومي' },
@@ -988,6 +988,7 @@ export const arBase = {
   'state.fourSegments': { kind: 'badge', text: 'أربعة أجزاء' },
   'title.filterChips': { kind: 'title', text: 'رقائق التصفية' },
   'filter.allFilters': { kind: 'title', text: 'كل الفلاتر' },
+  'ask.suggestions': { kind: 'title', text: 'اقتراحات' },
   'filter.clearFrom': { kind: 'option', text: 'أي محافظة' },
   'filter.clearTo': { kind: 'option', text: 'أي محافظة' },
   'filter.clearDay': { kind: 'option', text: 'أي يوم' },

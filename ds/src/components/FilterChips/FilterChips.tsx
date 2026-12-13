@@ -65,6 +65,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePress } from '../../lib/use-press';
 import { SelectedIcon, ExpandIcon } from '../../icons';
 import { tokens } from '../../tokens/tokens';
+import { t } from '../../i18n/ar';
 import type { ChipOption, FilterCell, FilterCellMenu, FilterMenuOption } from './FilterChips.types';
 import type { FilterChipsProps } from './FilterChips.types';
 import './FilterChips.css';
@@ -91,7 +92,7 @@ export function FilterChips({
 }: FilterChipsProps) {
   if (layout === 'cells') {
     if (allLabel === undefined) {
-      throw new Error('FilterChips: layout="cells" requires allLabel («الكل»).');
+      throw new Error('FilterChips: layout="cells" requires allLabel.');
     }
     return (
       <CellsRow
@@ -318,7 +319,11 @@ function Cell({
   const canOpen = !disabled && menu !== undefined && menu.options.length <= MENU_MAX;
   const chosen = selectedValue !== null;
   const name = cell.label;
-  const accessibleName = chosen && selectedLabel ? `${name}، ${selectedLabel}` : `${name}، ${allLabel}`;
+  // The accessible name joins through the dictionary's own list separator
+  // (24.2: no Arabic literal inside the component).
+  const accessibleName = chosen && selectedLabel
+    ? [name, selectedLabel].join(t('sr.listSeparator'))
+    : [name, allLabel].join(t('sr.listSeparator'));
   const classes = [
     'mds-filter-cell',
     chosen ? 'mds-filter-cell--selected' : '',
