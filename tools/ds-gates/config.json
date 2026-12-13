@@ -377,7 +377,8 @@
     "stale",
     "tag",
     "unitForms",
-    "verified"
+    "verified",
+    "onStop"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -668,7 +669,8 @@
     "content": "Sheet's page content nodes (A9, MARKET 2.1.12 Sheet pages†)",
     "pages": "Sheet's in-sheet navigation pages† (A9, MARKET 2.1.12)",
     "onPageChange": "Sheet's page change callback (A9, MARKET 2.1.12)",
-    "link": "SupplierHeader's external link (A9, MARKET 2.1.6)"
+    "link": "SupplierHeader's external link (A9, MARKET 2.1.6)",
+    "onStop": "AskPanel's busy stop button (K2.5/A6): the app stops the answer — the button keeps what was written; the app adds «أوقفت الإجابة.» and «أعد السؤال». Absent: no stop button (the answer lifecycle is the host's)"
   },
   "unified_props_notes": {
     "showNumber": "ContactBar's number line toggle (spec 3.1 §2.3.1, PLAN-DELIVERY أ5)",
