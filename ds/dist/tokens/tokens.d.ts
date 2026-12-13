@@ -198,6 +198,18 @@ export declare const tokens: {
                 readonly photo: 40;
             };
         };
+        readonly "tab-label": {
+            readonly font: "text";
+            readonly size: 12;
+            readonly line: 16;
+            readonly weight: 500;
+        };
+        readonly "tab-badge": {
+            readonly font: "text";
+            readonly size: 11;
+            readonly line: 16;
+            readonly weight: 600;
+        };
     };
     readonly space: readonly [4, 8, 12, 16, 20, 24, 32, 40, 56];
     readonly layout: {
@@ -252,6 +264,10 @@ export declare const tokens: {
         readonly "photo-columns": 3;
         readonly "timeline-hours": 48;
         readonly "statement-indent": 16;
+        readonly "tab-padding-top": 6;
+        readonly "tab-label-gap": 2;
+        readonly "tab-padding-bottom": 8;
+        readonly "tab-badge-padding": 4;
     };
     readonly radius: {
         readonly "2xs": 4;
@@ -383,6 +399,8 @@ export declare const tokens: {
         readonly "textfield-min-width": 160;
         readonly "switcher-min-width": 120;
         readonly "tab-item-max-width": 120;
+        readonly "tab-indicator": readonly [56, 32];
+        readonly "toggle-thumb-off": 16;
         readonly "entity-badge": 18;
         readonly "entity-badge-overlap": 4;
         readonly "line-item-stepper": 160;

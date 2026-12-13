@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ar } from '../../i18n/ar';
 import { MOTION_INVITE } from '../../motion/tokens';
+import { getToken } from '../../tokens/tokens';
 import { AskButton } from './AskButton';
 import { AskButtonStates } from './AskButton.states';
 
@@ -245,5 +246,282 @@ describe('AskButton invite (ح41 — ملحق الحركة 1.1 §3)', () => {
     expect(css).toContain('translateY(calc(var(--ds-motion-invite-offset) * -1))');
     // the units are the generated icon's own module paths (no wrapper was added)
     expect(css).toContain('#module-right path');
+  });
+});
+
+
+describe('AskButton invite tip (K1.5 — DESIGN-STANDARD-4.0, A4)', () => {
+  const TIP_MS: number = getToken('motion.brand.invite.tip-ms');
+  /** Drive the armed roll to its completed end (quiet → play → end(true)). */
+  const playTheRoll = () => {
+    act(() => {
+      vi.advanceTimersByTime(MOTION_INVITE.idle);
+      vi.advanceTimersByTime(MOTION_INVITE.ms + MOTION_INVITE['signal-extra'] + 20);
+    });
+  };
+
+  // K1.5.7 ق1 — after onInviteEnd(true), allowed, no blocker: the bubble
+  // appears (the roll plays first; M4: one motion at a time).
+  it('ق1: rides the completed roll — the bubble shows the host’s text and stays silent until its end', () => {
+    vi.useFakeTimers();
+    const onInviteEnd = vi.fn();
+    const onInviteTipEnd = vi.fn();
+    const { container } = render(
+      <AskButton
+        onPress={() => {}}
+        invite
+        onInviteEnd={onInviteEnd}
+        inviteTip="اسأل مايكرو"
+        inviteTipAllowed
+        onInviteTipEnd={onInviteTipEnd}
+      />,
+    );
+    expect(container.querySelector('[data-ds-ask-tip]')).toBeNull();
+    playTheRoll();
+    expect(onInviteEnd).toHaveBeenCalledWith(true);
+    const tip = container.querySelector('[data-ds-ask-tip]') as HTMLElement;
+    expect(tip).not.toBeNull();
+    // K1.5.6: aria-hidden — the screen reader hears the button's name
+    expect(tip.getAttribute('aria-hidden')).toBe('true');
+    expect(tip.querySelector('.mds-ask-tip-body')?.textContent).toBe('اسأل مايكرو');
+    expect(onInviteTipEnd).not.toHaveBeenCalled();
+    // its stay is motion.brand.invite.tip-ms — the timeout ends it
+    act(() => {
+      vi.advanceTimersByTime(TIP_MS);
+    });
+    expect(onInviteTipEnd).toHaveBeenCalledTimes(1);
+    expect(onInviteTipEnd).toHaveBeenCalledWith('timeout');
+  });
+
+  // K1.5.7 ق2 — a K1.5.1 blocker: never shows, onInviteTipEnd('blocked')
+  it('ق2: a focused field at the roll’s end blocks the show — «blocked», no bubble', () => {
+    vi.useFakeTimers();
+    const onInviteTipEnd = vi.fn();
+    const { container } = render(
+      <div>
+        <input aria-label="f" />
+        <AskButton
+          onPress={() => {}}
+          invite
+          onInviteEnd={() => {}}
+          inviteTip="اسأل مايكرو"
+          inviteTipAllowed
+          onInviteTipEnd={onInviteTipEnd}
+        />
+      </div>,
+    );
+    (container.querySelector('input') as HTMLInputElement).focus();
+    playTheRoll();
+    expect(container.querySelector('[data-ds-ask-tip]')).toBeNull();
+    expect(onInviteTipEnd).toHaveBeenCalledTimes(1);
+    expect(onInviteTipEnd).toHaveBeenCalledWith('blocked');
+  });
+
+  // K1.5.7 ق3 — a press that starts before the tap-guard: a normal
+  // touch — dismissed, opens nothing
+  it('ق3: a press on the body inside the 500ms guard dismisses and never opens Ask', () => {
+    vi.useFakeTimers();
+    const onPress = vi.fn();
+    const onInviteTipEnd = vi.fn();
+    const { container } = render(
+      <AskButton
+        onPress={onPress}
+        invite
+        onInviteEnd={() => {}}
+        inviteTip="اسأل مايكرو"
+        inviteTipAllowed
+        onInviteTipEnd={onInviteTipEnd}
+      />,
+    );
+    playTheRoll();
+    const body = container.querySelector('.mds-ask-tip-body') as HTMLElement;
+    expect(body).not.toBeNull();
+    // real performance.now: microseconds after the show — inside the guard
+    fireEvent.pointerDown(body, { pointerId: 9, clientX: 10, clientY: 10 });
+    expect(onInviteTipEnd).toHaveBeenCalledWith('dismissed');
+    expect(onPress).not.toHaveBeenCalled();
+  });
+
+  // K1.5.7 ق4 — a touch on a button OUTSIDE: that button's own press
+  // fires AND the bubble closes (dismissed) — the bubble swallows nothing
+  it('ق4: an outside touch reaches its target and closes the bubble', () => {
+    vi.useFakeTimers();
+    const otherPress = vi.fn();
+    const onInviteTipEnd = vi.fn();
+    const { container } = render(
+      <div>
+        <button type="button" onClick={otherPress}>خارج</button>
+        <AskButton
+          onPress={() => {}}
+          invite
+          onInviteEnd={() => {}}
+          inviteTip="اسأل مايكرو"
+          inviteTipAllowed
+          onInviteTipEnd={onInviteTipEnd}
+        />
+      </div>,
+    );
+    playTheRoll();
+    const outside = container.querySelector('button:not(.mds-ask-button)') as HTMLButtonElement;
+    fireEvent.pointerDown(outside, { pointerId: 5 });
+    expect(onInviteTipEnd).toHaveBeenCalledWith('dismissed');
+    fireEvent.click(outside);
+    expect(otherPress).toHaveBeenCalledTimes(1);
+  });
+
+  // K1.5.7 ق5 — the rect protection: anything interactive under one of
+  // the five points blocks the show
+  it('ق5: an interactive element under the body rect blocks it («blocked»)', () => {
+    vi.useFakeTimers();
+    const onInviteTipEnd = vi.fn();
+    const original = document.elementsFromPoint;
+    const target = document.createElement('button');
+    document.elementsFromPoint = (() => [target]) as unknown as typeof document.elementsFromPoint;
+    try {
+      const { container } = render(
+        <AskButton
+          onPress={() => {}}
+          invite
+          onInviteEnd={() => {}}
+          inviteTip="اسأل مايكرو"
+          inviteTipAllowed
+          onInviteTipEnd={onInviteTipEnd}
+        />,
+      );
+      playTheRoll();
+      expect(onInviteTipEnd).toHaveBeenCalledWith('blocked');
+      // the measuring frame never painted a bubble
+      const tip = container.querySelector('[data-ds-ask-tip]') as HTMLElement | null;
+      expect(tip === null || tip.style.visibility === 'hidden' || tip.className.includes('--out')).toBe(true);
+    } finally {
+      document.elementsFromPoint = original;
+    }
+  });
+
+  // K1.5.3 — the intentional press: after the guard, a pointerup on the
+  // body with < press-cancel-px of movement opens Ask ('opened')
+  it('after the guard, a still pointerup on the body opens Ask («opened»)', () => {
+    vi.useFakeTimers();
+    const onPress = vi.fn();
+    const onInviteTipEnd = vi.fn();
+    const nowSpy = vi.spyOn(performance, 'now');
+    let fakeNow = 1000;
+    nowSpy.mockImplementation(() => fakeNow);
+    try {
+      const { container } = render(
+        <AskButton
+          onPress={onPress}
+          invite
+          onInviteEnd={() => {}}
+          inviteTip="اسأل مايكرو"
+          inviteTipAllowed
+          onInviteTipEnd={onInviteTipEnd}
+        />,
+      );
+      playTheRoll();
+      fakeNow += getToken('quality.invite-tip-tap-guard-ms') + 10; // past the guard
+      const body = container.querySelector('.mds-ask-tip-body') as HTMLElement;
+      fireEvent.pointerDown(body, { pointerId: 3, clientX: 10, clientY: 10 });
+      fireEvent.pointerUp(body, { pointerId: 3, clientX: 11, clientY: 10 }); // moved 1 < 8
+      expect(onInviteTipEnd).toHaveBeenCalledWith('opened');
+      expect(onPress).toHaveBeenCalledTimes(1);
+    } finally {
+      nowSpy.mockRestore();
+    }
+  });
+
+  // K1.5.3 — a press on AskButton itself while the tip shows → 'opened'
+  it('a press on AskButton itself ends the bubble as «opened»', () => {
+    vi.useFakeTimers();
+    const onPress = vi.fn();
+    const onInviteTipEnd = vi.fn();
+    const { container } = render(
+      <AskButton
+        onPress={onPress}
+        invite
+        onInviteEnd={() => {}}
+        inviteTip="اسأل مايكرو"
+        inviteTipAllowed
+        onInviteTipEnd={onInviteTipEnd}
+      />,
+    );
+    playTheRoll();
+    const btn = container.querySelector('.mds-ask-button') as HTMLElement;
+    fireEvent.pointerDown(btn, { pointerId: 7 });
+    fireEvent.pointerUp(btn, { pointerId: 7 });
+    expect(onInviteTipEnd).toHaveBeenCalledWith('opened');
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  // K1.5.5 — the roll cancelled (a press during the play): no bubble
+  it('a cancelled roll never bubbles (K1.5.5)', () => {
+    vi.useFakeTimers();
+    const onInviteTipEnd = vi.fn();
+    const { container } = render(
+      <AskButton
+        onPress={() => {}}
+        invite
+        onInviteEnd={() => {}}
+        inviteTip="اسأل مايكرو"
+        inviteTipAllowed
+        onInviteTipEnd={onInviteTipEnd}
+      />,
+    );
+    act(() => {
+      vi.advanceTimersByTime(MOTION_INVITE.idle); // playing
+    });
+    const btn = container.querySelector('.mds-ask-button') as HTMLElement;
+    fireEvent.pointerDown(btn, { pointerId: 4 });
+    fireEvent.pointerUp(btn, { pointerId: 4 });
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(container.querySelector('[data-ds-ask-tip]')).toBeNull();
+    expect(onInviteTipEnd).not.toHaveBeenCalled();
+  });
+
+  // K1.5.2 — the host's closed gate: no bubble, no callback
+  it('inviteTipAllowed={false}: no bubble and no callback (the host owns its own stop)', () => {
+    vi.useFakeTimers();
+    const onInviteTipEnd = vi.fn();
+    const { container } = render(
+      <AskButton
+        onPress={() => {}}
+        invite
+        onInviteEnd={() => {}}
+        inviteTip="اسأل مايكرو"
+        inviteTipAllowed={false}
+        onInviteTipEnd={onInviteTipEnd}
+      />,
+    );
+    playTheRoll();
+    expect(container.querySelector('[data-ds-ask-tip]')).toBeNull();
+    expect(onInviteTipEnd).not.toHaveBeenCalled();
+  });
+
+  // K1.5.1 — a blocker APPEARING mid-show interrupts
+  it('a blocker appearing mid-show interrupts the bubble («interrupted»)', () => {
+    vi.useFakeTimers();
+    const onInviteTipEnd = vi.fn();
+    const { container } = render(
+      <div>
+        <input aria-label="later" />
+        <AskButton
+          onPress={() => {}}
+          invite
+          onInviteEnd={() => {}}
+          inviteTip="اسأل مايكرو"
+          inviteTipAllowed
+          onInviteTipEnd={onInviteTipEnd}
+        />
+      </div>,
+    );
+    playTheRoll();
+    expect(container.querySelector('[data-ds-ask-tip]')).not.toBeNull();
+    (container.querySelector('input') as HTMLInputElement).focus();
+    act(() => {
+      vi.advanceTimersByTime(300); // the 250ms heartbeat sees it
+    });
+    expect(onInviteTipEnd).toHaveBeenCalledWith('interrupted');
   });
 });
