@@ -19,7 +19,9 @@ describe('ReviewQueueItem (BATCH2-SPECS §6.1)', () => {
     expect(screen.getByText('عرض جديد · مخبز الأصيل للجملة')).not.toBeNull();
     expect(screen.getByText(ar['review.sinceAgo'].text.replace('{duration}', '3 ساعات'))).not.toBeNull();
     expect(container.querySelector('.mds-review-queue-item-dot')).not.toBeNull();
-    expect(container.querySelector('.mds-entity-mark')).not.toBeNull();
+    // C5 (#62): no mark by default — the queue row starts with its text;
+    // the host opts in with an explicit `leading`
+    expect(container.querySelector('.mds-entity-mark')).toBeNull();
   });
 
   it('an opened item carries no dot (§6.1 item 2)', () => {

@@ -71,6 +71,11 @@
 .mds-chart-stacked-value {
   color: var(--mds-color-text-primary);
   flex: none;
+  /* C2.4 (#67): «المبلغ · النسبة» وحدة واحدة لا تنكسر — at 200% the
+     old wrappable value let a line START with «· 60%» (check 9's own
+     reading). The whole value+percent rides one no-break line; the
+     row's grid column (auto) keeps sizing it as one unit. */
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {

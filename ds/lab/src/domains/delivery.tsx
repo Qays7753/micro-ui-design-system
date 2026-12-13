@@ -13,6 +13,7 @@ import {
   DriverCard,
   NextActionCard,
   PageHeader, FilterChips, ObjectRow, AgendaList, KeyValueList, EntityMark, OrderRow, StatusBadge,
+  Surface,
   SuggestionWell,
   Money,
   RatingStars,
@@ -282,7 +283,7 @@ function NextActionCardGarden() {
           explanation="البطاقة تتحدث عند تحدّث الحجز."
         />
       </div>
-      {fired.length ? <div className="lab-row lab-row--full"><span className="lab-label">{fired.join('، ')}</span></div> : null}
+      {fired.length ? <div className="lab-row lab-row--full"><span className="lab-label">{fired.join(' ، ')}</span></div> : null}
     </div>
   );
 }
@@ -383,7 +384,7 @@ function DriverCardGarden() {
           />
         </div>
       </div>
-      {favs.length ? <div className="lab-row lab-row--full"><span className="lab-label">{favs.join('، ')}</span></div> : null}
+      {favs.length ? <div className="lab-row lab-row--full"><span className="lab-label">{favs.join(' ، ')}</span></div> : null}
     </div>
   );
 }
@@ -708,9 +709,12 @@ function DeliveryCompose() {
               (Button.css's own note; ds-small-screen's floor stays 48
               everywhere else). */}
           <Section label={t('title.needsYou')} caption={2}>
+            {/* P1 (#67-3): the rows ride a Surface — a row never sits
+                outside its surface host (check 6). */}
+            <Surface density="list">
             <ObjectRow
               label={<>عمر الزعبي يطلب <Money value="5" /></>}
-              caption={<>بدل <Money value="4" /> · الحجز 20931</>}
+              caption={<>بدل <Money value="4" /> · الحجز 20931</>}
               leading={<StatusBadge tone="waiting" label={ar['delivery.priceChange'].text} />}
               trailing={<Button variant="secondary" size="sm" onPress={() => fire('وافق')}>{ar['delivery.approve'].text}</Button>}
               onPress={() => fire('O-10')}
@@ -722,6 +726,7 @@ function DeliveryCompose() {
               trailing={<Button variant="secondary" size="sm" onPress={() => fire('كل شيء سليم')}>{ar['delivery.allFine'].text}</Button>}
               onPress={() => {}}
             />
+            </Surface>
           </Section>
           {/* item 4: «القادمة» — AgendaList days with BookingRow (OrderRow route). */}
           <Section label={ar['delivery.upcoming'].text}>
@@ -789,7 +794,7 @@ function DeliveryCompose() {
             <ObjectRow
               label="عمر الزعبي"
               caption="السائق 1042"
-              leading={<EntityMark value="ع" />}
+              leading={false}
               trailing={<ContactBar value={PHONE} label="عمر الزعبي" showNumber message={ar['delivery.waMessage'].text} />}
             />
             {/* the driver's plate block (post-confirm states). */}
@@ -815,7 +820,7 @@ function DeliveryCompose() {
         </>
       )}
 
-      {fires.length ? <div className="lab-row lab-row--full"><span className="lab-label">{fires.join('، ')}</span></div> : null}
+      {fires.length ? <div className="lab-row lab-row--full"><span className="lab-label">{fires.join(' ، ')}</span></div> : null}
     </div>
   );
 }

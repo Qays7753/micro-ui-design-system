@@ -97,7 +97,7 @@ function OrderRowGarden() {
           />
         </Surface>
       </div>
-      {done.length ? <div className="lab-row lab-row--full"><span className="lab-label">{done.join('، ')}</span></div> : null}
+      {done.length ? <div className="lab-row lab-row--full"><span className="lab-label">{done.join(' ، ')}</span></div> : null}
     </div>
   );
 }
@@ -410,8 +410,11 @@ function ManageFinanceCompose() {
           </Surface>
         </div>
       </Surface>
-      {/* MB5 §2.9: the return-after-interruption review (P-12). */}
-      <Surface label="العودة بعد الانقطاع">
+      {/* MB5 §2.9: the return-after-interruption review (P-12).
+          L4.1 (#67-4): ReviewCard IS a surface itself (mds-review-card-
+          surface) — it never rides inside another Surface. The specimen
+          shows the card alone under its section title, as P2 cards do. */}
+      <Section label="العودة بعد الانقطاع">
         <div style={{ padding: '12px 16px' }}>
           <ReviewCard
             label="أبو محمد · طقم صلاة"
@@ -434,7 +437,7 @@ function ManageFinanceCompose() {
             onReopen={() => { setReviewValue(null); setReviewState('idle'); }}
           />
         </div>
-      </Surface>
+      </Section>
       <div className="lab-row lab-row--full" role="status"><span className="lab-label">{qaMsg ? `اختيار سريع: ${qaMsg} (${presses})` : 'لم يُختر بعد'}</span></div>
       <TabBar value={tab} onChange={setTab}>
         <TabBarTab label="مشروعي الآن" icon={NavTodayIcon} onPress={() => setTab(0)} selected={tab === 0} />

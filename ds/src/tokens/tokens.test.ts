@@ -26,7 +26,9 @@ describe('tokens', () => {
   });
 
   it('reads whole arrays as leaves', () => {
-    expect(getToken('space')).toEqual([4, 8, 12, 16, 20, 24, 32, 40, 56]);
+    // space.2 joined the ladder (#80, coordinator-approved token commit
+    // fe642d87) — the filter cell's two-line gap needed a real step.
+    expect(getToken('space')).toEqual([2, 4, 8, 12, 16, 20, 24, 32, 40, 56]);
     expect(getToken('size.icon')).toEqual([14, 16, 20, 24]);
     expect(getToken('size.entity')).toEqual([32, 44, 64]);
   });

@@ -41,7 +41,9 @@ import {
 import { EntityMark } from '../EntityMark/index';
 
 /** A ReactNode leading is the icon-row pattern (ت4); a string is the mark's
- *  value; undefined renders the mark from the label. */
+ *  value (the app's explicit opt-in); undefined/false render NO mark — C5
+ *  (#62, owner ruling 2026-12-13): an operational row starts with its
+ *  text, never an EntityMark grown from the label. */
 function isIconLead(leading: ReactNode): leading is ReactNode {
   return leading !== undefined && leading !== null && typeof leading !== 'string';
 }
@@ -106,15 +108,18 @@ export function ObjectRow({
       onAnimationEnd={rowMotionAnimationEnd(onPresenceEnd)}
       {...rest}
     >
-      {leading === false ? null : isIconLead(leading) ? (
+      {leading === undefined || leading === false ? null : isIconLead(leading) ? (
         /* ت4 (1.7): a NON-entity row (an action, a setting) starts with its
            icon 20 in text-secondary — no 44 mark box, a row-plain height. */
         <span className="mds-object-row-icon" aria-hidden="true">{leading}</span>
       ) : (
+        /* C5 (#62): the mark renders ONLY on the app's explicit opt-in (a
+           string leading = the letter) — an operational row never grows
+           an EntityMark from its label by default. */
         <EntityMark
           size="md"
           tone={tone}
-          value={typeof leading === 'string' ? leading : typeof label === 'string' ? label : undefined}
+          value={typeof leading === 'string' ? leading : undefined}
         />
       )}
       <span className="mds-object-row-text">
