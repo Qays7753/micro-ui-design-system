@@ -579,7 +579,8 @@ export function AskButton({
             tipPos
               ? { left: `${tipPos.left}px`, top: `${tipPos.top}px` }
               // hidden until positioned — the measuring frame never paints
-              : { visibility: 'hidden', left: '0px', top: '0px' }
+              // #72 (F12): unitless zeros — no raw 0px in a .tsx.
+              : { visibility: 'hidden', left: '0', top: '0' }
           }
         >
           {/* K1.5.4 — the arrow: a triangle of 8 riding the body's top

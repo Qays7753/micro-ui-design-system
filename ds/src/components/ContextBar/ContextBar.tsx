@@ -32,7 +32,7 @@
  * - layer.bars (23.15); the top safe area rides the padding (27.3).
  */
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { flushSync } from '../../lib/flush-sync';
 import { usePress } from '../../lib/use-press';
 import { BackIcon, ClearIcon, HistoryIcon, MoreIcon, SearchIcon } from '../../icons';
 import { t } from '../../i18n/ar';
@@ -352,10 +352,12 @@ export function ContextBar({
                      * open frame eases the SAME property to the full row
                      * (the class carries the transition); closing eases it
                      * back to the insets. One property, three phases. */
+                    /* #72 (F12): unitless zeros — the gate bans the raw
+                     * 0px literal in .tsx; inset() takes a bare 0. */
                     clipPath:
                       clip.mode === 'open'
-                        ? 'inset(0px 0px 0px 0px)'
-                        : `inset(0px ${Math.round(clip.R)}px 0px ${Math.round(clip.L)}px)`,
+                        ? 'inset(0 0 0 0)'
+                        : `inset(0 ${Math.round(clip.R)}px 0 ${Math.round(clip.L)}px)`,
                   }
                 : undefined
             }
