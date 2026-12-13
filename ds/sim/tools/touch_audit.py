@@ -93,10 +93,22 @@ class Audit:
         except Exception:
             # المحرك الأبطأ قد يفشل انتظار الثبات (العنصر يتحرك في حلقة
             # رسم) — اللمسة بإحداثيات مركز العنصر الحقيقي كما يفعل الإصبع.
+            # الإصبع ينتظر الهدف يسكن أولاً: قياسان متتاليان حتى يستقر
+            # المربع (حتى 4 قياسات) ثم اللمسة — لا لمسة على إحداثيات
+            # متقادمة من منتصف حركة.
             box = el.bounding_box(timeout=4000)
             if not box:
                 raise
-            print(f"!! tap[{label}] unstable — لمسة إحداثيات")
+            for _ in range(4):
+                time.sleep(0.35)
+                nxt = el.bounding_box(timeout=4000)
+                if not nxt:
+                    break
+                if abs(nxt["x"] - box["x"]) < 1 and abs(nxt["y"] - box["y"]) < 1:
+                    box = nxt
+                    break
+                box = nxt
+            print(f"!! tap[{label}] unstable — لمسة إحداثيات بعد سكون")
             self.page.touchscreen.tap(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
         time.sleep(0.15)
 
@@ -1170,6 +1182,49 @@ def main():
             mine_sent = a.has("اقترحت") and a.has("بانتظار الرد") and page.locator('.mds-next-action-card button', has_text="وافق").count() == 0
             a.record("G-08", "اقتراح السائق يسجَّل باسمه", f"البطاقة: «{a.first_text('.sim-suggestion__sentence')}»",
                      mine_sent)
+
+            # S-سائق (خطة 1.3) — شاشات التقديم والملف المبنية في المرحلة:
+            # من «ملفي»: أسعاري (D-14) وخط ثابت (D-15 ورقة) وعدّل معلوماتي
+            # (D-16)، ومن لوحة المالك «قدّم كسائق» (D-01) إلى نموذج الثماني
+            # خطوات (D-02).
+            # الرحلة السابقة انتهت في تفاصيل الحجز (شاشة فرعية بلا شريط)
+            # — رجوع إلى تبويبات السائق أولاً.
+            a.tap('button[aria-label*="رجوع"]', "رجوع من تفاصيل الحجز")
+            time.sleep(0.7)
+            a.tap('.mds-tab-bar button:has-text("ملفي")', "تبويب «ملفي» (شاشات 1.3)")
+            time.sleep(0.6)
+            a.tap('button:has-text("اعرض كل الأسعار وعدّلها")', "«اعرض كل الأسعار وعدّلها» (D-14)")
+            time.sleep(0.8)
+            a.record("S-سائق", "D-14 أسعاري", f"الشاشة {a.body()} · كتاب الأسعار",
+                     a.body() == "driverPrices" and a.has("داخل"))
+            a.shot("driver-prices")
+            a.tap('button[aria-label*="رجوع"]', "رجوع من أسعاري")
+            time.sleep(0.6)
+            a.tap('button:has-text("أضف خطًا")', "«أضف خطًا» (D-15)")
+            time.sleep(0.8)
+            s = a.wait_sheet()
+            a.record("S-سائق", "D-15 خط ثابت (ورقة كاملة)",
+                     f"ورقة «{s['label'] if s else '—'}»",
+                     bool(s and "خط" in s["label"]))
+            a.close_by_scrim("إغلاق ورقة الخط")
+            a.tap('button:has-text("عدّل معلوماتي")', "«عدّل معلوماتي» (D-16)")
+            time.sleep(0.8)
+            a.record("S-سائق", "D-16 عدّل معلوماتي", f"الشاشة {a.body()} · تعليق المراجعة",
+                     a.body() == "driverEdit" and a.has("مراجعة"))
+            a.shot("driver-edit")
+            # D-01/D-02 من لوحة المالك: «قدّم كسائق» ثم «ابدأ التقديم».
+            enter_role(page, "ورشة الياسمين للخياطة")
+            a.tap(".mds-project-switcher", "مربع الحساب (مالك — إلى التقديم)")
+            a.tap('.mds-side-panel .mds-object-row:has-text("قدّم كسائق")', "بند «قدّم كسائق» (D-01)")
+            time.sleep(0.9)
+            a.record("S-سائق", "D-01 قدّم كسائق", f"الشاشة {a.body()} · ما يلزم والزر",
+                     a.body() == "driverApply" and a.has("ابدأ التقديم"))
+            a.shot("driver-apply-intro")
+            a.tap('button:has-text("ابدأ التقديم")', "«ابدأ التقديم» (D-02)")
+            time.sleep(0.9)
+            a.record("S-سائق", "D-02 التقديم بثماني خطوات", f"الشاشة {a.body()} · رأس الخطوة وشريط التقدم",
+                     a.body() == "driverApplyForm" and a.has("الخطوة 1 من 8") and page.locator('[role="progressbar"]').count() == 1)
+            a.shot("driver-apply-form")
 
         # ═══ المورد ═══════════════════════════════════════════════════════
         if only in (None, "supplier"):
