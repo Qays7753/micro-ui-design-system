@@ -37,6 +37,8 @@ export type TextKind =
   | 'help'
   | 'placeholder'
   | 'screen-reader'
+  | 'option'
+  | 'caption'
   | 'sentence';
 
 export interface TextEntry {
