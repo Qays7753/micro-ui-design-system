@@ -80,7 +80,16 @@ export function DriverApplyIntroScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
   const apply = state.driverApply;
-  const draft = apply.status === 'draft' || apply.status === 'rejected';
+  /* S-مراجع (إصلاح أسلاك D-01/D-03/D-04): بعد الإرسال لا تعود صفحة
+     البدء — القيد/الرفض حالته (D-03)، والقبول ترحيبه (D-04). كانت
+     الحالات لا طريق إليها من المقدمة، وD-04 يتيمًا لا يفتحه شيء. */
+  if (apply.status === 'review' || apply.status === 'rejected') {
+    return <DriverApplyStatusScreen />;
+  }
+  if (apply.status === 'accepted') {
+    return <DriverWelcomeScreen />;
+  }
+  const draft = apply.status === 'draft';
 
   return (
     <>
@@ -139,6 +148,11 @@ export function DriverApplyStatusScreen() {
   const dispatch = useSimDispatch();
   const apply = state.driverApply;
   const [showSent, setShowSent] = useState(false);
+  /* S-مراجع (إصلاح أسلاك D-03/D-04): القبول يقلب الشاشة إلى الترحيب —
+     كان يعرض «قيد المراجعة» حتى بعد قبول الإدارة. */
+  if (apply.status === 'accepted') {
+    return <DriverWelcomeScreen />;
+  }
   const rejected = apply.status === 'rejected';
 
   return (

@@ -328,7 +328,10 @@ export type NotificationKey =
   | 'admin_suspend' // أُوقف السائق (A-07) — السائق
   | 'admin_restore' // أُعيد السائق — السائق
   | 'admin_profile_edit' // قرار تعديل الملف (A-04) — السائق
-  | 'admin_test_notification'; // «جرّب الإشعار» (G-05)
+  | 'admin_test_notification' // «جرّب الإشعار» (G-05)
+  /* ── S-سائق (خطة 1.3 — أسلاك D-03/D-04): قرار الإدارة في التقديم ── */
+  | 'driver_apply_accepted' // قُبل تقديمك — مرحباً بك (D-04)
+  | 'driver_apply_rejected'; // مرفوض تقديمك بسببه (D-03)
 
 export type SimRole = 'owner' | 'driver' | 'supplier' | 'reviewer' | 'guest';
 
