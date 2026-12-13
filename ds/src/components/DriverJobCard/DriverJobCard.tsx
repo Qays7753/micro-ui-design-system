@@ -18,6 +18,7 @@ import { ContactBar } from '../ContactBar/index';
 import { JobTrack } from '../JobTrack/index';
 import { LocationSlot } from '../LocationSlot/index';
 import { Skeleton } from '../Skeleton/index';
+import { rowMotionAnimationEnd, rowMotionAttrs, useRowLandedEnd } from '../../motion/row-motion';
 import type { DriverJobCardProps } from './DriverJobCard.types';
 import './DriverJobCard.css';
 
@@ -35,12 +36,19 @@ export function DriverJobCard({
   quote,
   proposal,
   state = 'idle',
+  landed,
+  onLandedEnd,
+  presence,
+  onPresenceEnd,
   className,
   id,
   style,
   ref,
   ...rest
 }: DriverJobCardProps) {
+  // ح26 (A10): the ladder's landing light (the addendum §2.2) — the
+  // timer owns onLandedEnd at hold+fade exactly (ق1).
+  useRowLandedEnd(landed, onLandedEnd);
   const loading = state === 'loading';
 
   if (loading) {
@@ -60,6 +68,8 @@ export function DriverJobCard({
       style={style}
       className={['mds-driver-job', className].filter(Boolean).join(' ')}
       data-ds-check="driver-job-card"
+      {...rowMotionAttrs({ id, landed, presence })}
+      onAnimationEnd={rowMotionAnimationEnd(onPresenceEnd)}
       {...rest}
     >
       <h3 className="mds-driver-job-title">{`${t('delivery.to')} ${label}`}</h3>

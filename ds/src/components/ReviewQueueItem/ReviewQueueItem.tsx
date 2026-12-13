@@ -25,6 +25,10 @@ export function ReviewQueueItem({
   age,
   unread = false,
   leading,
+  landed,
+  onLandedEnd,
+  presence,
+  onPresenceEnd,
   onPress,
   disabled,
   className,
@@ -55,6 +59,10 @@ export function ReviewQueueItem({
       }
       onPress={onPress}
       disabled={disabled}
+      landed={landed}
+      onLandedEnd={onLandedEnd}
+      presence={presence}
+      onPresenceEnd={onPresenceEnd}
       className={['mds-review-queue-item', unread ? 'mds-review-queue-item--unread' : '', className]
         .filter(Boolean)
         .join(' ')}

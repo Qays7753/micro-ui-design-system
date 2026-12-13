@@ -49,10 +49,10 @@ function MovementRowGarden() {
           (C5: the default stays the icon exactly, the gardens above). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
         <Surface>
-          <MovementRow label="أبو محمد (بقالة النور)" caption={CASH} value={35} direction="out" time="10:42 صباحاً" mark="أبو محمد" onPress={press} />
+          <MovementRow label="أبو محمد (بقالة النور)" caption={CASH} value={35} direction="out" time="10:42 صباحاً" onPress={press} />
         </Surface>
         <Surface>
-          <MovementRow label="سلمى الحوراني" caption={`${CASH} · فستان خطوبة`} value="145.750" direction="in" time="12:30 م" mark="سلمى الحوراني" onPress={press} />
+          <MovementRow label="سلمى الحوراني" caption={`${CASH} · فستان خطوبة`} value="145.750" direction="in" time="12:30 م" onPress={press} />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.pressed')} <bdi dir="ltr">{pressed}</bdi></span></div>
@@ -78,7 +78,7 @@ function TransferRowGarden() {
           the host opts in (the default stays the icon exactly). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
         <Surface>
-          <TransferRow from={CASH} to={BANK} value={45} time="أمس 9:15 مساءً" mark="سلمى الحوراني" onPress={() => setPressed(pressed + 1)} />
+          <TransferRow from={CASH} to={BANK} value={45} time="أمس 9:15 مساءً" onPress={() => setPressed(pressed + 1)} />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>

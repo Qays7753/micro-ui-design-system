@@ -59,6 +59,10 @@ describe('S-سائق · التقديم (ر-س1)', () => {
     const accepted = run(sent, { type: 'driver/applyOutcome', outcome: 'accepted' });
     expect(accepted.driverApply.status).toBe('accepted');
     expect(accepted.driverApply.reason).toBeNull();
+    /* القرار يصل السائق إشعاراً (D-03: «يصلك إشعار بالنتيجة») */
+    const accNotif = accepted.notifications.at(-1);
+    expect(accNotif?.role).toBe('driver');
+    expect(accNotif?.object).toBe('قُبل تقديمك كسائق — مرحباً بك');
   });
 
   it('الرفض بسببه الحرفي، و«صحّح وأعد» يعيد المسودة ويمحو السبب', () => {
@@ -66,6 +70,8 @@ describe('S-سائق · التقديم (ر-س1)', () => {
     const rejected = run(sent, { type: 'driver/applyOutcome', outcome: 'rejected', reason: 'الصورة غير واضحة.' });
     expect(rejected.driverApply.status).toBe('rejected');
     expect(rejected.driverApply.reason).toBe('الصورة غير واضحة.');
+    /* سبب الرفض يصل السائق إشعاراً كما كتبته الإدارة */
+    expect(rejected.notifications.at(-1)?.object).toBe('مرفوض تقديمك: الصورة غير واضحة.');
     const editing = run(rejected, { type: 'driver/applyEdit' });
     expect(editing.driverApply.status).toBe('draft');
     expect(editing.driverApply.reason).toBeNull();

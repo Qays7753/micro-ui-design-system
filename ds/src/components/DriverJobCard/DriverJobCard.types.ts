@@ -10,13 +10,14 @@
  * DeliveryRequestCard, NOT this.
  */
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
+import type { RowMotionProps } from '../../motion/row-motion';
 import type { DataState } from '../../lib/types';
 import type { Tone } from '../../tokens/tokens';
 
 /** The stage-appropriate action area (§4.8 item 2). */
 export type DriverJobStage = 'quoting' | 'active' | 'blocked' | 'awaiting-owner';
 
-export interface DriverJobCardProps extends HTMLAttributes<HTMLDivElement> {
+export interface DriverJobCardProps extends HTMLAttributes<HTMLDivElement>, RowMotionProps {
   /** The destination area («الزرقاء، حي معصوم»). */
   label: string;
   /** The origin address (LocationSlot «من»). */

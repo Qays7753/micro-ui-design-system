@@ -129,27 +129,18 @@
   padding-inline: calc(var(--mds-layout-row-padding-inline) - var(--mds-layout-pressed-row-inset));
 }
 
-/* Landed (1.7 ت12): after a save closes its sheet the affected row takes
-   motion.landed ONCE — brand-selected-bg (motion.landed.from) fading to
-   transparent (motion.landed.to) over 1200ms ease-out — riding the same
-   floating-inset geometry as the press. Reduced motion: no fade at all
-   (1.7 §3.1: the Toast alone signals). */
+/* Landed (ح26, A10 — Conflict 12 resolved on the ladder): the geometry
+   only lives here — the floating-inset shape the light rides; the light
+   itself is motion.css's mds-landed-hold + mds-landed-fade pair keyed by
+   data-ds-landed, in motion.landed.color (Decision 20: brand-signal-tint)
+   with the ladder's own reduced mark (landed.reduced — a static light
+   then a 150 fade), so no animation and no reduced override belongs to
+   this file anymore. */
 .mds-object-row--landed {
   border-radius: var(--mds-radius-sm);
   width: calc(100% - 2 * var(--mds-layout-pressed-row-inset));
   margin-inline: var(--mds-layout-pressed-row-inset);
   padding-inline: calc(var(--mds-layout-row-padding-inline) - var(--mds-layout-pressed-row-inset));
-  animation: mds-row-landed var(--mds-motion-landed-ms) var(--mds-motion-landed-ease) 1 both;
-}
-
-@keyframes mds-row-landed {
-  from {
-    background-color: var(--mds-color-brand-selected-bg);
-  }
-
-  to {
-    background-color: transparent;
-  }
 }
 
 .mds-object-row:focus-visible {
@@ -178,12 +169,6 @@
 @media (prefers-reduced-motion: reduce) {
   .mds-object-row {
     transition: none;
-  }
-
-  /* 1.7 §3.1 (motion.landed): with reduced motion there is no fade — the
-     Toast alone carries the signal. */
-  .mds-object-row--landed {
-    animation: none;
   }
 }
 

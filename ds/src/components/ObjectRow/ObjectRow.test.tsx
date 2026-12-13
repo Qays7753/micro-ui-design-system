@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { act, render, screen, fireEvent } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { EntityMark } from '../EntityMark/index';
@@ -163,18 +163,91 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     expect(css).not.toContain('padding-inline: var(--mds-layout-row-padding-inline)');
   });
 
-  it('landed plays motion.landed once and goes quiet under reduced motion (1.7 ت12)', () => {
+  it('landed lights once on the ladder (ح26, A10): the attribute arms motion.css, the timer owns onLandedEnd', () => {
+    vi.useFakeTimers();
+    try {
+      const onLandedEnd = vi.fn();
+      const { container, rerender } = render(
+        <ObjectRow label={ar['row.sampleTitle'].text} id="obj-1" landed="frequent" onLandedEnd={onLandedEnd} />,
+      );
+      const row = container.firstElementChild as HTMLElement;
+      expect(row.className).toContain('mds-object-row--landed');
+      expect(row.getAttribute('data-ds-landed')).toBe('frequent');
+      // ح14/ح15's channel: the row carries its id as the FLIP key.
+      expect(row.getAttribute('data-flip-key')).toBe('obj-1');
+      // the light itself lives in motion.css — the geometry stays here.
+      const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+      expect(css).toContain('margin-inline: var(--mds-layout-pressed-row-inset)');
+      expect(css).not.toContain('mds-row-landed');
+      const motionCss = readFileSync(join(__dirname, '../../motion/motion.css'), 'utf8');
+      expect(motionCss).toContain('@keyframes mds-landed-hold');
+      expect(motionCss).toContain('@keyframes mds-landed-fade');
+      expect(motionCss).toContain("[data-ds-landed='frequent']");
+      expect(motionCss).toContain("[data-ds-landed='rare']");
+      expect(motionCss).toContain('var(--mds-motion-landed-frequent-hold)');
+      expect(motionCss).toContain('var(--mds-motion-landed-frequent-fade)');
+      expect(motionCss).toContain('var(--mds-color-brand-signal-tint)');
+      // ق1 (آلي): onLandedEnd at 800 ±32 for frequent (200 hold + 600 fade).
+      act(() => {
+        vi.advanceTimersByTime(799);
+      });
+      expect(onLandedEnd).not.toHaveBeenCalled();
+      act(() => {
+        vi.advanceTimersByTime(2);
+      });
+      expect(onLandedEnd).toHaveBeenCalledTimes(1);
+      // rare rides its own ladder row (400 + 800).
+      const onRareEnd = vi.fn();
+      rerender(
+        <ObjectRow label={ar['row.sampleTitle'].text} landed="rare" onLandedEnd={onRareEnd} />,
+      );
+      expect((container.firstElementChild as HTMLElement).getAttribute('data-ds-landed')).toBe('rare');
+      act(() => {
+        vi.advanceTimersByTime(1199);
+      });
+      expect(onRareEnd).not.toHaveBeenCalled();
+      act(() => {
+        vi.advanceTimersByTime(2);
+      });
+      expect(onRareEnd).toHaveBeenCalledTimes(1);
+      // off is off.
+      rerender(<ObjectRow label={ar['row.sampleTitle'].text} landed={false} />);
+      expect((container.firstElementChild as HTMLElement).getAttribute('data-ds-landed')).toBeNull();
+      expect(ObjectRowStates).toContain('landed');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('presence rides the data channel and onPresenceEnd answers its own animation only (ح14/ح15)', () => {
+    // jsdom carries no AnimationEvent constructor, so React (vendor-prefix
+    // detection) listens under webkitAnimationEnd there — the name the
+    // listener actually reads rides the property assignment.
+    const fireAnimationEnd = (el: Element, name: string) => {
+      const ev = new Event('webkitAnimationEnd', { bubbles: true }) as unknown as AnimationEvent;
+      Object.defineProperty(ev, 'animationName', { value: name });
+      el.dispatchEvent(ev);
+    };
+    const onPresenceEnd = vi.fn();
     const { container } = render(
-      <ObjectRow label={ar['row.sampleTitle'].text} landed />,
+      <ObjectRow label={ar['row.sampleTitle'].text} presence="entering" onPresenceEnd={onPresenceEnd} />,
     );
     const row = container.firstElementChild as HTMLElement;
-    expect(row.className).toContain('mds-object-row--landed');
-    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
-    expect(css).toContain('animation: mds-row-landed var(--mds-motion-landed-ms) var(--mds-motion-landed-ease) 1 both');
-    expect(css).toContain('@keyframes mds-row-landed');
-    expect(css).toContain('var(--mds-color-brand-selected-bg)');
-    expect(css.match(/animation: none/g)?.length).toBeGreaterThanOrEqual(1);
-    expect(ObjectRowStates).toContain('landed');
+    expect(row.getAttribute('data-ds-presence')).toBe('entering');
+    // a bubbled child animation never counts.
+    fireAnimationEnd(row.querySelector('.mds-object-row-title')!, 'mds-presence-enter');
+    expect(onPresenceEnd).not.toHaveBeenCalled();
+    // the root's own presence animation ends → the callback.
+    fireAnimationEnd(row, 'mds-presence-enter');
+    expect(onPresenceEnd).toHaveBeenCalledTimes(1);
+    // another root animation (the landing fade) never triggers presence.
+    fireAnimationEnd(row, 'mds-landed-fade');
+    expect(onPresenceEnd).toHaveBeenCalledTimes(1);
+    // present settles: no attribute.
+    const { container: settled } = render(
+      <ObjectRow label={ar['row.sampleTitle'].text} presence="present" />,
+    );
+    expect((settled.firstElementChild as HTMLElement).getAttribute('data-ds-presence')).toBeNull();
   });
 
   it('landed defaults to off and stays off without the prop', () => {

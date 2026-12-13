@@ -8,8 +8,24 @@
    here. The mark: the movement icon 24 on the entity surface (§2.1).
    The loading state (§0.2 item 1) reuses the same anatomy classes —
    ObjectRow.css carries the whole layout once. */
+/* The party's real EntityMark (A7 `mark`†) keeps its shrink guard. */
 .mds-movement-row .mds-entity-mark {
   flex-shrink: 0;
+}
+
+/* C5 (owner decision 2026-12-13, DIAGNOSIS #62): the movement icon is
+   information — it rides bare, NO EntityMark around it, size 20 in
+   text-secondary. The icon carries no state of its own (the row's own
+   press paints); it only names the direction the text doesn't spell
+   out at a glance. */
+.mds-movement-row-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-movement-row--disabled .mds-movement-row-icon {
+  color: var(--mds-color-disabled-fg);
 }
 
 /* Loading end block (VISUAL-REVIEW-B item 6): the % skeleton inside the

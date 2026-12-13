@@ -9,6 +9,7 @@
  * movement. Picking a fund inside a form is FundPicker, NOT this card.
  */
 import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
+import type { RowMotionProps } from '../../motion/row-motion';
 import type { MoneyInput } from '../../lib/format-money';
 import type { DataState } from '../../lib/types';
 
@@ -16,7 +17,8 @@ import type { DataState } from '../../lib/types';
 export type FundType = 'cash' | 'bank' | 'wallet';
 
 export interface FundCardProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onPress' | 'onLongPress' | 'value' | 'type'> {
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onPress' | 'onLongPress' | 'value' | 'type'>,
+    RowMotionProps {
   /** The fund name, one line (body-strong). */
   label: string;
   /** The fund type; picks the mark's icon. */

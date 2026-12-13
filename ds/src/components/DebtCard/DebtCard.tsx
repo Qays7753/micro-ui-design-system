@@ -26,6 +26,7 @@ import { Money } from '../Money/index';
 import { PaymentProgress } from '../PaymentProgress/index';
 import { Skeleton } from '../Skeleton/index';
 import { StatusBadge } from '../StatusBadge/index';
+import { rowMotionAnimationEnd, rowMotionAttrs, useRowLandedEnd } from '../../motion/row-motion';
 import type { DebtCardProps } from './DebtCard.types';
 import './DebtCard.css';
 
@@ -42,6 +43,10 @@ export function DebtCard({
   action,
   onPress,
   state = 'idle',
+  landed,
+  onLandedEnd,
+  presence,
+  onPresenceEnd,
   className,
   id,
   style,
@@ -51,6 +56,9 @@ export function DebtCard({
   const { hidden: contextHidden } = useAmountVisibility();
   const loading = state === 'loading';
   const { isPressed, pressProps } = usePress({ onPress, disabled: loading });
+  // ح26 (A10): the ladder's landing light (the addendum §2.2) — the
+  // timer owns onLandedEnd at hold+fade exactly (ق1).
+  useRowLandedEnd(landed, onLandedEnd);
 
   const debtFlow = debt === 'owed-to-you' ? 'forYou' : 'againstYou';
 
@@ -103,6 +111,8 @@ export function DebtCard({
       className={classes}
       aria-label={ariaLabel}
       data-ds-check="debt-card"
+      {...rowMotionAttrs({ id, landed, presence })}
+      onAnimationEnd={rowMotionAnimationEnd(onPresenceEnd)}
       {...pressProps}
       {...rest}
     >

@@ -20,7 +20,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, t, useCountUp, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -84,6 +84,44 @@ function applyKeypadKey(value: string, key: KeypadKey): string {
   return next;
 }
 
+// ADDENDUM-B (1ج) filter menu data — the delivery directory's own
+// lists: 12 governorates (concept §11) + «محافظة مشروعك» second after
+// «أي محافظة» = 13 options; days with «اليوم» and «غداً»; cars with
+// «ما تحمله». Lab garden data only — the app owns its real lists.
+const GOVERNORATE_OPTIONS = [
+  { value: 'amman', label: 'عمّان', caption: t('filter.projectGovernorate') },
+  { value: 'irbid', label: 'إربد' },
+  { value: 'zarqa', label: 'الزرقاء' },
+  { value: 'mafraq', label: 'المفرق' },
+  { value: 'balqa', label: 'البلقاء' },
+  { value: 'madaba', label: 'مادبا' },
+  { value: 'karak', label: 'الكرك' },
+  { value: 'tafila', label: 'الطفيلة' },
+  { value: 'maan', label: 'معان' },
+  { value: 'aqaba', label: 'العقبة' },
+  { value: 'jarash', label: 'جرش' },
+  { value: 'ajloun', label: 'عجلون' },
+];
+const DAY_OPTIONS = [
+  { value: 'today', label: 'اليوم', caption: t('filter.todayWord') },
+  { value: 'tomorrow', label: 'غداً', caption: t('filter.tomorrow') },
+  { value: 'sat', label: 'السبت' },
+  { value: 'sun', label: 'الأحد' },
+  { value: 'mon', label: 'الاثنين' },
+  { value: 'tue', label: 'الثلاثاء' },
+  { value: 'wed', label: 'الأربعاء' },
+  { value: 'thu', label: 'الخميس' },
+];
+const CAR_OPTIONS = [
+  { value: 'sedan', label: 'سيدان', caption: t('filter.whatItCarries') },
+  { value: 'van', label: 'فان', caption: t('filter.whatItCarries') },
+  { value: 'pickup', label: 'بيك أب', caption: t('filter.whatItCarries') },
+  { value: 'truck', label: 'شاحنة صغيرة', caption: t('filter.whatItCarries') },
+  { value: 'motorcycle', label: 'دراجة نارية', caption: t('filter.whatItCarries') },
+  { value: 'bicycle', label: 'دراجة هوائية', caption: t('filter.whatItCarries') },
+  { value: 'none', label: 'بلا سيارة', caption: t('filter.whatItCarries') },
+];
+
 const SECTIONS: { id: string; name: string }[] = [
   { id: 'controls', name: t('title.amountToggle') },
   { id: 'text-override', name: t('title.textOverride') },
@@ -95,6 +133,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'text-field', name: t('title.textField') },
   { id: 'segmented-control', name: t('title.segmentedControl') },
   { id: 'filter-chips', name: t('title.filterChips') },
+  { id: 'filter-cells', name: t('lab.h.filterCells') },
   { id: 'surface', name: t('title.surface') },
   { id: 'well', name: t('title.well') },
   { id: 'section', name: t('title.section') },
@@ -174,7 +213,7 @@ const SECTIONS: { id: string; name: string }[] = [
  * searches, the states ride the live draft, and the applied row proves
  * the filtered screen.
  */
-function ContextBarSearchGarden({ onMenu }: { onMenu: () => void }) {
+function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: () => void }) {
   const [query, setQuery] = useState('');
   const [applied, setApplied] = useState<string | null>(null);
   const [state, setState] = useState<'idle' | 'loading' | 'empty' | 'error'>('idle');
@@ -208,7 +247,7 @@ function ContextBarSearchGarden({ onMenu }: { onMenu: () => void }) {
             searchState={state}
             applied={applied ?? undefined}
             onClearApplied={() => setApplied(null)}
-            trailing={<AskButton onPress={() => {}} />}
+            trailing={<AskButton onPress={onAsk} />}
           />
         </div>
       </div>
@@ -219,7 +258,7 @@ function ContextBarSearchGarden({ onMenu }: { onMenu: () => void }) {
             label="حجز 1042"
             leading={<IconButton label="رجوع" onPress={() => {}}><BackIcon /></IconButton>}
             onMore={() => {}}
-            trailing={<AskButton onPress={() => {}} />}
+            trailing={<AskButton onPress={onAsk} />}
           />
         </div>
       </div>
@@ -242,6 +281,12 @@ export function App() {
   const [chips, setChips] = useState<string[]>(['in']);
   const [chipsMulti, setChipsMulti] = useState<string[]>(['in', 'transfer']);
   const [chipsScroll, setChipsScroll] = useState<string[]>(['today']);
+  // ADDENDUM-B cells garden: the driver-directory filter row (1أ/1ج).
+  const [filterFrom, setFilterFrom] = useState<string[]>([]);
+  const [filterDay, setFilterDay] = useState<string[]>([]);
+  const [filterCar, setFilterCar] = useState<string[]>([]);
+  const [filterMany, setFilterMany] = useState<string[]>(['amman', 'sat']);
+  const [allFiltersToast, setAllFiltersToast] = useState('');
   const [tab, setTab] = useState(2);
   const [tabDemo, setTabDemo] = useState(0);
   /* جولة التصليح، عيب 40: the O-05 price line's own live value — the
@@ -277,13 +322,12 @@ export function App() {
   // ت11 + ت12 demo (compose): the movement sheet's save runs a REAL pending
   // phase — the button's spinner and «يُرسل…» wait out motion.pending-delay
   // (nothing flashes for the first 300ms), the response lands at 600ms, the
-  // sheet closes, the AFFECTED row takes motion.landed and its number
-  // counts to the new value with motion.count, and the Toast says it.
+  // sheet closes, the AFFECTED row takes motion.landed (ح26) and its
+  // number swaps to the new value (ح17 — the count-up transitional left
+  // with A10), and the Toast says it.
   const [saving, setSaving] = useState(false);
   const [rowValue, setRowValue] = useState(1245.75);
-  const [rowFrom, setRowFrom] = useState(1245.75);
   const [composeLanded, setComposeLanded] = useState(false);
-  const composeRowValue = useCountUp(rowFrom, rowValue, composeLanded);
   const saveMovement = () => {
     // 4.8 (§1.5-4): a movement with no type chosen is NOT saved — the line
     // appears under the control and the sheet stays open.
@@ -298,7 +342,6 @@ export function App() {
       // a save from the EMPTY state records the first item — the content
       // returns with the landed row.
       setPageState('normal');
-      setRowFrom(rowValue);
       setRowValue((v) => v + 45);
       setComposeLanded(true);
       setToastText(t('toast.movementSaved'));
@@ -1447,15 +1490,15 @@ export function App() {
               {/* خ2: THREE rows with the count as a waiting number badge. */}
               <Section label={t('title.needsYou')} caption={3} onPress={() => setAllOpen(true)}>
                 <Surface>
-                  {/* ت12 (1.7): the row the movement sheet's save lands on —
-                      motion.landed once + motion.count on the affected
-                      number. */}
+                  {/* ح26/ح17 (A10): the row the movement sheet's save lands
+                      on — the ladder's landing light once, and the affected
+                      number swaps (the count-up transitional left with A10). */}
                   <ObjectRow
                     label={parties[0]}
                     caption={t('row.sampleCaption')}
-                    value={<Money value={composeRowValue} />}
+                    value={<Money value={rowValue} />}
                     trailing={t('row.sampleTime')}
-                    landed={composeLanded}
+                    landed={composeLanded ? 'frequent' : false}
                     onPress={() => setObjectOpen(true)}
                   />
                   <ObjectRow
@@ -2107,6 +2150,162 @@ export function App() {
               onChange={setChipsScroll}
             />
           </div>
+        </section>
+
+        {/* ---- FilterChips layout="cells" (ADDENDUM-B 1أ/1ج, ب1/ب5/ب6): the
+             driver-directory filter row — four content-width cells, no
+             horizontal scroll, each opens its own dropdown ---- */}
+        <section className="lab-section" id="filter-cells">
+          <h2 className="lab-title">{t('lab.h.filterCells')}<span className="lab-tech">{t('title.filterChips')}</span></h2>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.default')}</span>
+            <FilterChips
+              layout="cells"
+              label={t('filter.groupName')}
+              leading={[]}
+              cells={[
+                {
+                  value: 'amman',
+                  label: t('filter.from'),
+                  menu: { clearLabel: t('filter.clearFrom'), options: GOVERNORATE_OPTIONS },
+                },
+                {
+                  value: 'to',
+                  label: t('filter.to'),
+                  menu: { clearLabel: t('filter.clearTo'), options: GOVERNORATE_OPTIONS },
+                },
+                {
+                  value: 'day',
+                  label: t('filter.day'),
+                  menu: { clearLabel: t('filter.clearDay'), options: DAY_OPTIONS },
+                },
+                {
+                  value: 'car',
+                  label: t('filter.car'),
+                  menu: { clearLabel: t('filter.clearCar'), options: CAR_OPTIONS },
+                },
+              ]}
+              value={[]}
+              onChange={() => {}}
+              allLabel={t('button.all')}
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.selected')}</span>
+            <FilterChips
+              layout="cells"
+              label={t('filter.groupName')}
+              leading={[]}
+              cells={[
+                {
+                  value: 'amman',
+                  label: t('filter.from'),
+                  selectedLabel: 'عمّان',
+                  menu: { clearLabel: t('filter.clearFrom'), options: GOVERNORATE_OPTIONS },
+                },
+                {
+                  value: 'to',
+                  label: t('filter.to'),
+                  selectedLabel: 'إربد',
+                  menu: { clearLabel: t('filter.clearTo'), options: GOVERNORATE_OPTIONS },
+                },
+                {
+                  value: 'day',
+                  label: t('filter.day'),
+                  selectedLabel: t('filter.todayWord'),
+                  menu: { clearLabel: t('filter.clearDay'), options: DAY_OPTIONS },
+                },
+                {
+                  value: 'car',
+                  label: t('filter.car'),
+                  menu: { clearLabel: t('filter.clearCar'), options: CAR_OPTIONS },
+                },
+              ]}
+              value={['amman', 'to', 'day']}
+              onChange={() => {}}
+              allLabel={t('button.all')}
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('filter.provinces')}</span>
+            <FilterChips
+              layout="cells"
+              label={t('filter.groupName')}
+              leading={[]}
+              cells={[
+                {
+                  value: 'amman',
+                  label: t('filter.from'),
+                  selectedLabel: filterFrom.length > 0 ? GOVERNORATE_OPTIONS.find((o) => o.value === filterFrom[0])?.label : undefined,
+                  menu: { clearLabel: t('filter.clearFrom'), options: GOVERNORATE_OPTIONS },
+                },
+              ]}
+              value={filterFrom}
+              onChange={setFilterFrom}
+              allLabel={t('button.all')}
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('filter.days')}</span>
+            <FilterChips
+              layout="cells"
+              label={t('filter.groupName')}
+              leading={[]}
+              cells={[
+                {
+                  value: 'day',
+                  label: t('filter.day'),
+                  selectedLabel: DAY_OPTIONS.find((o) => o.value === filterDay[0])?.label,
+                  menu: { clearLabel: t('filter.clearDay'), options: DAY_OPTIONS },
+                },
+              ]}
+              value={filterDay}
+              onChange={setFilterDay}
+              allLabel={t('button.all')}
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('filter.cars')}</span>
+            <FilterChips
+              layout="cells"
+              label={t('filter.groupName')}
+              leading={[]}
+              cells={[
+                {
+                  value: 'car',
+                  label: t('filter.car'),
+                  selectedLabel: CAR_OPTIONS.find((o) => o.value === filterCar[0])?.label,
+                  menu: { clearLabel: t('filter.clearCar'), options: CAR_OPTIONS },
+                },
+              ]}
+              value={filterCar}
+              onChange={setFilterCar}
+              allLabel={t('button.all')}
+            />
+          </div>
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{`${t('filter.allFilters')} · ${t('filter.applied')}`}</span>
+            <FilterChips
+              layout="cells"
+              label={t('filter.groupName')}
+              leading={[]}
+              cells={[
+                { value: 'from', label: t('filter.from'), menu: { clearLabel: t('filter.clearFrom'), options: GOVERNORATE_OPTIONS } },
+                { value: 'to', label: t('filter.to'), menu: { clearLabel: t('filter.clearTo'), options: GOVERNORATE_OPTIONS } },
+                { value: 'day', label: t('filter.day'), menu: { clearLabel: t('filter.clearDay'), options: DAY_OPTIONS } },
+                { value: 'car', label: t('filter.car'), menu: { clearLabel: t('filter.clearCar'), options: CAR_OPTIONS } },
+                { value: 'fav', label: 'المفضلون' },
+                { value: 'verified', label: 'موثّق' },
+              ]}
+              value={filterMany}
+              onChange={setFilterMany}
+              allLabel={t('button.all')}
+              allFiltersLabel={t('filter.allFilters')}
+              appliedCount={filterMany.length}
+              onAllFilters={() => setAllFiltersToast(t('filter.allFilters'))}
+            />
+          </div>
+          {allFiltersToast ? <span className="lab-note">{allFiltersToast}</span> : null}
         </section>
 
         {/* ---- Surface (BRIEF 9.2, 23.1(5), 23.21): the primary container ---- */}
@@ -2905,7 +3104,7 @@ export function App() {
               sub bar's «⋯» — live: typing drives the states, submitting
               pins the applied row and grows the recents, the recents and
               the panel all work. */}
-          <ContextBarSearchGarden onMenu={() => setAccountOpen(true)} />
+          <ContextBarSearchGarden onMenu={() => setAccountOpen(true)} onAsk={() => setAskOpen(true)} />
         </section>
 
         {/* ---- ProjectSwitcher (BRIEF 9.1 + 23.20): the project trigger ---- */}
@@ -4658,7 +4857,7 @@ export function App() {
                 label={t('row.sampleTitle')}
                 caption={t('row.sampleCaption')}
                 value={<Money value="1,290.750" />}
-                landed={rowLanded}
+                landed={rowLanded ? 'rare' : false}
                 onPress={() => {
                   setRowLanded(false);
                   window.setTimeout(() => setRowLanded(true), 60);
@@ -4843,7 +5042,7 @@ export function App() {
               <ObjectRow
                 label={t('op.expense')}
                 caption={mangFormLanded ? `${t('saveState.saved')} · ${t('row.sampleTime')}` : t('row.sampleCaption')}
-                landed={mangFormLanded}
+                landed={mangFormLanded ? 'frequent' : false}
                 onPress={openMangForm}
               />
             </Surface>

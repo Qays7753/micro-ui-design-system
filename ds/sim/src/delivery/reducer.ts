@@ -443,7 +443,8 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
         : state;
     case 'driver/applyOutcome':
       // قرار الإدارة (مفتاحا المحاكاة في لوحة المحاكاة): مقبول أو مرفوض
-      // بسبب حرفي. لا يعمل إلا في «قيد المراجعة».
+      // بسبب حرفي. لا يعمل إلا في «قيد المراجعة» — ويصل السائق إشعاراً
+      // بالنتيجة كما في التطبيق الحقيقي (D-03: «يصلك إشعار بالنتيجة»).
       if (state.driverApply.status !== 'review') return state;
       return {
         ...state,
@@ -451,6 +452,12 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
           action.outcome === 'accepted'
             ? { ...state.driverApply, status: 'accepted', reason: null }
             : { ...state.driverApply, status: 'rejected', reason: action.reason ?? 'معلومات ناقصة في تقديمك.' },
+        notifications: [
+          ...state.notifications,
+          action.outcome === 'accepted'
+            ? { key: 'driver_apply_accepted', role: 'driver', object: 'قُبل تقديمك كسائق — مرحباً بك', time: notifTime(), read: false }
+            : { key: 'driver_apply_rejected', role: 'driver', object: `مرفوض تقديمك: ${action.reason ?? 'معلومات ناقصة في تقديمك.'}`, time: notifTime(), read: false },
+        ],
       };
     case 'driver/applyEdit':
       // D-03 «صحّح وأعد التقديم» — المرفوض يعود مسودة قابلة للتعديل.

@@ -72,9 +72,10 @@ describe('MovementRow mark† (A7 — C5)', () => {
     const { container } = render(
       <MovementRow label="أبو محمد (بقالة النور)" caption="درج الكاش" value={35} direction="out" />,
     );
-    // the icon rides as the mark's content; no letter initial node
-    expect(container.querySelector('.mds-entity-mark-initial')).toBeNull();
-    expect(container.querySelector('.mds-entity-mark svg')).not.toBeNull();
+    // C5 (owner ruling 2026-12-13, #62): the icon rides BARE — no
+    // EntityMark wrapper at all, no letter initial node
+    expect(container.querySelector('.mds-entity-mark')).toBeNull();
+    expect(container.querySelector('.mds-movement-row-icon svg')).not.toBeNull();
   });
 
   it('mark: the party\'s letter replaces the movement icon', () => {

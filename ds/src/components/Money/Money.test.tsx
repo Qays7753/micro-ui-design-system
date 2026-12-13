@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
 import { getMoneyTexts } from '../../i18n/ar';
@@ -294,5 +294,96 @@ describe('Money MANAGE options (MANAGE-COMPONENTS-SPECS §3.1, PLAN-MANAGE MA3)'
     // The token itself exists (ن-ر6 = status-done-fg).
     const tokens = readFileSync(join(__dirname, '../../tokens/tokens.css'), 'utf8');
     expect(tokens).toContain('--mds-role-money-in: var(--mds-color-status-done-fg)');
+  });
+});
+
+describe('Money ح17 — the value swap (A10, the addendum §5-ب)', () => {
+  it('arms no swap on the first paint (ق3: no motion on mount)', () => {
+    const { container } = render(<Money value="35.5" />);
+    const visual = container.querySelector('.mds-money-visual')!;
+    expect(visual.getAttribute('data-ds-value-swap')).toBeNull();
+    expect(container.querySelector('.mds-value-swap-old')).toBeNull();
+    expect(container.querySelector('.mds-value-swap-flash')).toBeNull();
+  });
+
+  it('swaps on a real increase: the old layer paints the PREVIOUS value, the direction reads up (ق2)', () => {
+    const { container, rerender } = render(<Money value="35.5" />);
+    rerender(<Money value="40.25" />);
+    const visual = container.querySelector('.mds-money-visual')!;
+    expect(visual.getAttribute('data-ds-value-swap')).toBe('up');
+    const old = container.querySelector('.mds-value-swap-old')!;
+    const now = container.querySelector('.mds-value-swap-new')!;
+    expect(old.querySelector('.mds-money-value')?.textContent).toBe('35.500');
+    expect(now.querySelector('.mds-money-value')?.textContent).toBe('40.250');
+    expect(container.querySelector('.mds-value-swap-flash')).not.toBeNull();
+  });
+
+  it('swaps down on a decrease (ق2: the decrease comes from above)', () => {
+    const { container, rerender } = render(<Money value="40" />);
+    rerender(<Money value="30" />);
+    expect(container.querySelector('.mds-money-visual')!.getAttribute('data-ds-value-swap')).toBe('down');
+  });
+
+  it('never re-arms on an equal value (ق1: the text records the old and the new only)', () => {
+    const { container, rerender } = render(<Money value="40" />);
+    rerender(<Money value="40" />);
+    expect(container.querySelector('.mds-money-visual')!.getAttribute('data-ds-value-swap')).toBeNull();
+  });
+
+  it('keeps the previous FORMATTED value in the old layer — never the comparable number', () => {
+    const { container, rerender } = render(<Money value="12450.125" />);
+    rerender(<Money value="13000" />);
+    const old = container.querySelector('.mds-value-swap-old')!;
+    expect(old.querySelector('.mds-money-value')?.textContent).toBe('12,450.125');
+  });
+
+  it('does not swap while the amounts are hidden — ح18 owns that round (the trigger: «والمبالغ ظاهرة»)', () => {
+    const { container, rerender } = render(
+      <AmountVisibilityProvider hidden>
+        <Money value="40" />
+      </AmountVisibilityProvider>,
+    );
+    rerender(
+      <AmountVisibilityProvider hidden>
+        <Money value="55" />
+      </AmountVisibilityProvider>,
+    );
+    expect(container.querySelector('.mds-money-visual')!.getAttribute('data-ds-value-swap')).toBeNull();
+  });
+
+  it('a value that changed while hidden swaps from the CURRENT shown value, not the stale one', () => {
+    const { container, rerender } = render(
+      <AmountVisibilityProvider hidden>
+        <Money value="40" />
+      </AmountVisibilityProvider>,
+    );
+    rerender(
+      <AmountVisibilityProvider hidden>
+        <Money value="55" />
+      </AmountVisibilityProvider>,
+    );
+    rerender(
+      <AmountVisibilityProvider hidden={false}>
+        <Money value="55" />
+      </AmountVisibilityProvider>,
+    );
+    // the shown round paints 55 with no swap — the hidden change tracked silently.
+    expect(container.querySelector('.mds-money-visual')!.getAttribute('data-ds-value-swap')).toBeNull();
+    expect(container.querySelector('.mds-value-swap-old')).toBeNull();
+  });
+
+  it('clears the layers after the flash window — no old number stays in the DOM', () => {
+    vi.useFakeTimers();
+    try {
+      const { container, rerender } = render(<Money value="40" />);
+      rerender(<Money value="41" />);
+      act(() => {
+        vi.advanceTimersByTime(1040);
+      });
+      expect(container.querySelector('.mds-value-swap-old')).toBeNull();
+      expect(container.querySelector('.mds-value-swap-flash')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

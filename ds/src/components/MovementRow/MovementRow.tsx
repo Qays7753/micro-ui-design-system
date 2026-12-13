@@ -26,6 +26,11 @@ import { EntityMark } from '../EntityMark/index';
 import { Money } from '../Money/index';
 import { Skeleton } from '../Skeleton/index';
 import { StatusBadge } from '../StatusBadge/index';
+import {
+  rowMotionAnimationEnd,
+  rowMotionAttrs,
+  useRowLandedEnd,
+} from '../../motion/row-motion';
 import type { MovementRowProps } from './MovementRow.types';
 import './MovementRow.css';
 
@@ -39,6 +44,10 @@ export function MovementRow({
   time,
   onPress,
   onLongPress,
+  landed,
+  onLandedEnd,
+  presence,
+  onPresenceEnd,
   state = 'idle',
   disabled = false,
   trailing,
@@ -49,15 +58,20 @@ export function MovementRow({
   ...rest
 }: MovementRowProps) {
   const { isPressed, pressProps } = usePress({ onPress, onLongPress, disabled });
+  // ح26 (A10): the ladder's landing light (the addendum §2.2) — the
+  // timer owns onLandedEnd at hold+fade exactly (ق1).
+  useRowLandedEnd(landed, onLandedEnd);
 
   if (state === 'loading') {
     // §0.2 item 1: the skeleton takes the row's own shape — mark 44, a
     // title line, an amount block; nothing of the real numbers in the DOM.
     return (
       <div className="mds-movement-row mds-movement-row--loading mds-object-row" aria-busy="true" id={id} style={style} ref={ref as React.Ref<HTMLDivElement>}>
-        <EntityMark>
+        {/* C5 (#62): the loading row skeletons the BARE ICON slot (20,
+            text-secondary shape), not the entity surface. */}
+        <span className="mds-movement-row-icon mds-movement-row-icon--loading" aria-hidden="true">
           <Skeleton variant="mark" />
-        </EntityMark>
+        </span>
         {/* The shared object-row text/end classes (VISUAL-REVIEW-B item 6):
             the row's own -text/-end spans had no CSS, so with skeleton
             children (no intrinsic width) the flex row collapsed them to
@@ -105,21 +119,24 @@ export function MovementRow({
       aria-label={ariaLabel}
       data-ds-check="movement-row"
       {...pressProps}
+      {...rowMotionAttrs({ id, landed, presence })}
+      onAnimationEnd={rowMotionAnimationEnd(onPresenceEnd)}
       {...rest}
     >
-      <EntityMark
-        value={mark}
-      >
-        {/* A7 (`mark`†): the party's letter rides through `value` when the
-            host opts in; the movement icon (the default) stays C5's
-            operational form — `children` takes precedence, so the letter
-            must ride `value`. */}
-        {mark === undefined
-          ? direction === 'in'
-            ? <MovementInIcon size={24} />
-            : <MovementOutIcon size={24} />
-          : null}
-      </EntityMark>
+      {mark !== undefined ? (
+        /* A7 (`mark`†): the party's real entity mark when the host opts
+           in — the operational exception the app decides, not the
+           default. */
+        <EntityMark value={mark} />
+      ) : (
+        /* C5 (owner decision 2026-12-13, DIAGNOSIS #62): the movement
+           icon is INFORMATION — it rides bare, NO EntityMark around it,
+           size 20 in text-secondary. The 24-in-a-mark build was the
+           A7 default the owner's C5 ruling now replaces. */
+        <span className="mds-movement-row-icon" aria-hidden="true">
+          {direction === 'in' ? <MovementInIcon size={20} /> : <MovementOutIcon size={20} />}
+        </span>
+      )}
       <span className="mds-object-row-text">
         <span className="mds-object-row-title mds-type-body-strong">{label}</span>
         {caption ? <span className="mds-object-row-caption mds-type-caption">{caption}</span> : null}

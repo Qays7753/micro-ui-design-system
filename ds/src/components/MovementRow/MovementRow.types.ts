@@ -13,12 +13,14 @@
 import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 import type { MoneyInput } from '../../lib/format-money';
 import type { DataState } from '../../lib/types';
+import type { RowMotionProps } from '../../motion/row-motion';
 
 /** The movement direction drives the mark icon AND the Money sign. */
 export type MovementDirection = 'in' | 'out';
 
 export interface MovementRowProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onPress' | 'onLongPress' | 'value'> {
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onPress' | 'onLongPress' | 'value'>,
+    RowMotionProps {
   /** The title: the party when there is one, else the description. */
   label: string;
   /** The second line: «درج الكاش · وصف الحركة» (the description only when

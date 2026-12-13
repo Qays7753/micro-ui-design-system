@@ -103,3 +103,293 @@
     opacity: 0;
   }
 }
+
+/* === A10 (Decision 43, F5.6.1) — the simulation's library motions port
+   into the components. The shared schemas live here; every duration and
+   curve rides the ladder (--mds-motion-*), and the reduced levels are the
+   Y5 fade: cross-fades in duration.xs with no shift and no flash (the
+   addendum §3.9), for BOTH channels — the OS media query and the app
+   provider's data-ds-motion-reduced mirror (ت1: the provider reads
+   prefers-reduced-motion and plants the attribute). === */
+
+/* ح14/ح15 — presence: the entering element opacity 0→1 in
+   presence.enter 200 micro after presence.enter-delay 80; the leaving
+   one opacity 1→0 in presence.leave 120 with exit and pointer-events
+   none (rule 3.5-1). What follows flips through use-flip-rows (never
+   height). Light tier and reduced: the entering/leaving one rides xs
+   with no delay, and the flip never runs (§3.9). */
+@keyframes mds-presence-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mds-presence-leave {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+[data-ds-presence='entering'] {
+  animation: mds-presence-enter var(--mds-motion-presence-enter) var(--mds-motion-ease-micro);
+  animation-delay: var(--mds-motion-presence-enter-delay);
+}
+
+[data-ds-presence='leaving'] {
+  animation: mds-presence-leave var(--mds-motion-presence-leave) var(--mds-motion-ease-exit);
+  pointer-events: none;
+}
+
+[data-ds-motion-tier='light'] [data-ds-presence='entering'],
+[data-ds-motion-reduced='true'] [data-ds-presence='entering'] {
+  animation-duration: var(--mds-motion-duration-xs);
+  animation-delay: 0s;
+}
+
+[data-ds-motion-tier='light'] [data-ds-presence='leaving'],
+[data-ds-motion-reduced='true'] [data-ds-presence='leaving'] {
+  animation-duration: var(--mds-motion-duration-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ds-presence='entering'] {
+    animation-duration: var(--mds-motion-duration-xs);
+    animation-delay: 0s;
+  }
+
+  [data-ds-presence='leaving'] {
+    animation-duration: var(--mds-motion-duration-xs);
+  }
+}
+
+/* ح17 — the number swap: the old layer (absolute over the new one, same
+   start point) opacity 1→0 with translateY(0 → ∓value.shift) in
+   value.out 120 with exit; the new one opacity 0→1 with
+   translateY(±value.shift → 0) in value.in 200 with micro after
+   value.overlap 60; the flash behind the number from brand-selected-bg
+   to transparent in value.flash 800 ease-out (on the anchor: the
+   symbols-8.3 color). The paint keeps the NEW width from the first
+   frame. Reduced (§3.9): a cross-fade xs with no shift and no flash. */
+.mds-value-swap {
+  position: relative;
+  display: inline-flex;
+}
+
+.mds-value-swap-old {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.mds-value-swap-flash {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--mds-space-4));
+  border-radius: var(--mds-radius-2xs);
+  pointer-events: none;
+}
+
+@keyframes mds-value-out-up {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--mds-motion-value-shift)));
+  }
+}
+
+@keyframes mds-value-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--mds-motion-value-shift));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mds-value-out-down {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(var(--mds-motion-value-shift));
+  }
+}
+
+@keyframes mds-value-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--mds-motion-value-shift)));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mds-value-flash {
+  from {
+    background-color: var(--mds-color-brand-selected-bg);
+  }
+
+  to {
+    background-color: transparent;
+  }
+}
+
+/* the flash on the dark anchor (the HeroSurface number) — symbols 8.3. */
+@keyframes mds-value-flash-anchor {
+  from {
+    background-color: var(--mds-color-value-flash-on-anchor);
+  }
+
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes mds-value-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+[data-ds-value-swap='up'] .mds-value-swap-old {
+  animation: mds-value-out-up var(--mds-motion-value-out) var(--mds-motion-ease-exit);
+}
+
+[data-ds-value-swap='up'] .mds-value-swap-new {
+  animation: mds-value-in-up var(--mds-motion-value-in) var(--mds-motion-ease-micro);
+  animation-delay: var(--mds-motion-value-overlap);
+}
+
+[data-ds-value-swap='down'] .mds-value-swap-old {
+  animation: mds-value-out-down var(--mds-motion-value-out) var(--mds-motion-ease-exit);
+}
+
+[data-ds-value-swap='down'] .mds-value-swap-new {
+  animation: mds-value-in-down var(--mds-motion-value-in) var(--mds-motion-ease-micro);
+  animation-delay: var(--mds-motion-value-overlap);
+}
+
+[data-ds-value-swap] .mds-value-swap-flash {
+  animation: mds-value-flash var(--mds-motion-value-flash) ease-out;
+  background-color: transparent;
+}
+
+[data-ds-value-flash='anchor'] .mds-value-swap-flash {
+  animation-name: mds-value-flash-anchor;
+}
+
+/* the reduced levels — both channels: a cross-fade xs with no shift and
+   no flash (§3.9 ح17 row). */
+[data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap-old,
+[data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap-new {
+  animation: mds-value-fade var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  animation-delay: 0s;
+  transform: none;
+}
+
+[data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap-old {
+  animation-direction: reverse;
+}
+
+[data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap-flash {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ds-value-swap] .mds-value-swap-old,
+  [data-ds-value-swap] .mds-value-swap-new {
+    animation: mds-value-fade var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+    animation-delay: 0s;
+    transform: none;
+  }
+
+  [data-ds-value-swap] .mds-value-swap-old {
+    animation-direction: reverse;
+  }
+
+  [data-ds-value-swap] .mds-value-swap-flash {
+    animation: none;
+  }
+}
+
+/* ح26 — «وصل هنا»: the row its save touched lights ONCE after its sheet
+   closes — motion.landed.color (Decision 20: brand-signal-tint) held for
+   landed.<kind>.hold then fading to transparent for the row (a card
+   overrides --mds-landed-fade-to with its own surface). Conflict 12:
+   the original 1.7 ت12 single 1200 fade gives way to the ladder —
+   frequent 200+600, rare 400+800, reduced 1000+150 (§3.6/§3.9). Two
+   chained keyframes from the tokens; no raw value. */
+@keyframes mds-landed-hold {
+  from {
+    background-color: var(--mds-color-brand-signal-tint);
+  }
+
+  to {
+    background-color: var(--mds-color-brand-signal-tint);
+  }
+}
+
+@keyframes mds-landed-fade {
+  from {
+    background-color: var(--mds-color-brand-signal-tint);
+  }
+
+  to {
+    background-color: var(--mds-landed-fade-to, transparent);
+  }
+}
+
+[data-ds-landed='frequent'] {
+  animation: mds-landed-hold var(--mds-motion-landed-frequent-hold) linear both,
+    mds-landed-fade var(--mds-motion-landed-frequent-fade) ease-out
+      var(--mds-motion-landed-frequent-hold) both;
+}
+
+[data-ds-landed='rare'] {
+  animation: mds-landed-hold var(--mds-motion-landed-rare-hold) linear both,
+    mds-landed-fade var(--mds-motion-landed-rare-fade) ease-out
+      var(--mds-motion-landed-rare-hold) both;
+}
+
+/* the reduced mark (§3.9 ح26 row: «علامة ثابتة»): the ladder's own
+   landed.reduced pair — both channels. */
+[data-ds-motion-reduced='true'] [data-ds-landed] {
+  animation: mds-landed-hold var(--mds-motion-landed-reduced-hold) linear both,
+    mds-landed-fade var(--mds-motion-landed-reduced-fade) ease-out
+      var(--mds-motion-landed-reduced-hold) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ds-landed] {
+    animation: mds-landed-hold var(--mds-motion-landed-reduced-hold) linear both,
+      mds-landed-fade var(--mds-motion-landed-reduced-fade) ease-out
+        var(--mds-motion-landed-reduced-hold) both;
+  }
+}
