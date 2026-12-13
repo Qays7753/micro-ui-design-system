@@ -734,9 +734,11 @@ PROBE_JS = r"""
 
   // ── الفحص 38: القوائم الأفقية ────────────────────────────────────────
   // نطاقها أسطح المكوّنات والشاشات لا أدوات المختبر نفسها
+  // FilterChips استثناء L9 نصاً؛ FundChips استثناء بقرار المالك 2026-12-13
+  // (جنس FilterChips: الرقائق صغيرة والتوقف يقطع السحب) — موثق في L9.
   out.horizLists = [];
   for (const el of scope.querySelectorAll('*')) {
-    if (!vis(el) || el.classList.contains('mds-filter-chips')) continue;
+    if (!vis(el) || el.classList.contains('mds-filter-chips') || el.classList.contains('mds-fund-chips')) continue;
     if (el.closest('nav.lab-index, .lab-tools, .lab-header')) continue;
     const hasMds = [...(el.classList || [])].some((c) => c.startsWith('mds-'))
       || !!el.closest('[data-ds-check$="-compose"], [data-sim-screen]');
