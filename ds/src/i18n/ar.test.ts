@@ -11,6 +11,8 @@ const KINDS: readonly TextKind[] = [
   'help',
   'placeholder',
   'screen-reader',
+  'option',
+  'caption',
   'sentence',
 ];
 

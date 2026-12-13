@@ -25,8 +25,9 @@
  *   horizontal scroll; each is size.filter-cell (56) high with
  *   layout.filter-cell-padding (8) inline padding.
  * - Two lines: the filter name in `caption` + text-secondary with a
- *   CaretDown 16 (the closest token size to the spec's 12 — see README)
- *   at the end, and under it the value in `label-strong` or «الكل».
+ *   CaretDown 14 (the spec's 12 is not a token size — the coordinator
+ *   ruled the smallest token size rides; see README) at the end, and
+ *   under it the value in `label-strong` or «الكل».
  *   The caret hides when the cell's inner width drops below 56 (K1.2's
  *   hide pattern, the 320 case).
  * - Chosen cell: brand-anchor fill, both lines on-anchor; value one line
@@ -342,7 +343,10 @@ function Cell({
       >
         <span className="mds-filter-cell-name">
           <span className="mds-filter-cell-name-text">{name}</span>
-          <ExpandIcon size={16} className="mds-filter-cell-caret" aria-hidden="true" />
+          {/* The cell caret: the ADDENDUM-B text names 12, which is not a
+              token size — size.icon's smallest, 14, rides instead
+              (coordinator ruling 2026-12-13). */}
+          <ExpandIcon size={14} className="mds-filter-cell-caret" aria-hidden="true" />
         </span>
         <span className="mds-filter-cell-value">
           {chosen && selectedLabel ? selectedLabel : allLabel}
@@ -564,7 +568,7 @@ function AllFiltersCell({
     >
       <span className="mds-filter-cell-name">
         <span className="mds-filter-cell-name-text">{label}</span>
-        <ExpandIcon size={16} className="mds-filter-cell-caret" aria-hidden="true" />
+        <ExpandIcon size={14} className="mds-filter-cell-caret" aria-hidden="true" />
       </span>
       <span className="mds-filter-cell-value">
         {count > 0 ? `· ${count}` : allZeroLabel}
