@@ -489,7 +489,248 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
           ? { ...b, events: { ...b.events, rating: { ...b.events.rating, objection: action.decision } } }
           : null,
       );
+
+    /* ── S-مراجع (خطة 1.5): شاشات الإدارة — الأهداف والقرارات ── */
+    case 'admin/openDriver':
+      return {
+        ...state,
+        delivery: { ...state.delivery, adminDriverId: action.id, adminReviewMode: action.mode ?? state.delivery.adminReviewMode },
+      };
+    case 'admin/openBooking':
+      return { ...state, delivery: { ...state.delivery, adminBookingId: action.id } };
+    case 'admin/openProject':
+      return { ...state, delivery: { ...state.delivery, adminProjectId: action.id } };
+    case 'admin/docDecision':
+      // A-03: قرار وثيقة واحدة — «مقبولة» أو «مرفوضة» (يُشترط الكل مقبول
+      // قبل «اقبل السائق» — تتحقق به الشاشة لا بالمخفّض).
+      return {
+        ...state,
+        admin: {
+          ...state.admin,
+          docDecisions: { ...state.admin.docDecisions, [`${action.driverId}:${action.doc}`]: action.decision },
+        },
+      };
+    case 'driver/editDecision': {
+      // A-04: قبول التعديل يطبّقه على السائق الحي ويمحو المعلّق؛ والرفض
+      // يمحوه مع سببه الذي يصل السائق حرفياً (ر-أ2).
+      const edit = state.driverProfileEdit;
+      if (!edit) return state;
+      if (action.decision === 'rejected') {
+        return {
+          ...state,
+          driverProfileEdit: null,
+          notifications: [
+            ...state.notifications,
+            { key: 'admin_profile_edit', role: 'driver', object: 'رفض: سبب غير مذكور', time: notifTime(), read: false },
+          ],
+        };
+      }
+      return mapLiveDriver(
+        {
+          ...state,
+          driverProfileEdit: null,
+          notifications: [
+            ...state.notifications,
+            { key: 'admin_profile_edit', role: 'driver', object: 'قبِلت الإدارة تعديلك', time: notifTime(), read: false },
+          ],
+        },
+        (d) => ({
+          ...d,
+          name: edit.name,
+          phone: edit.phone,
+          vehicle: { ...d.vehicle, kind: edit.vehicleKind },
+          plate: edit.plate,
+        }),
+      );
+    }
+    case 'admin/closeBooking': {
+      // A-09 ورقة الإغلاق: النتيجة والملاحظة تصلان الطرفين، والحجز يغلق
+      // (مكتمل/لم يكتمل) — وعلى السائق إن احتُسب عليه يفتح التقييم للمالك.
+      const b = state.bookings.find((x) => x.id === action.bookingId);
+      if (!b || (b.state !== 'withAdmin' && !(b.state === 'notDone' && b.events.driverObjectionAt))) return state;
+      const notice = (role: 'owner' | 'driver') => ({
+        key: 'admin_closed' as const,
+        role,
+        object: `الحجز ${b.id.replace('B-', '')}: ${action.decision.outcome === 'done' ? 'مكتمل' : 'لم يكتمل'} — ${action.decision.note}`,
+        time: notifTime(),
+        read: false,
+      });
+      return {
+        ...state,
+        bookings: state.bookings.map((x) =>
+          x.id === b.id
+            ? {
+                ...x,
+                state: action.decision.outcome === 'done' ? 'done' : 'notDone',
+                notDoneReason: action.decision.outcome === 'done' ? undefined : x.notDoneReason ?? 'adminDecision',
+                events: { ...x.events, driverObjectionAt: undefined, adminAt: undefined },
+              }
+            : x,
+        ),
+        admin: { ...state.admin, closed: { ...state.admin.closed, [b.id]: action.decision } },
+        notifications: [...state.notifications, notice('owner'), notice('driver')],
+      };
+    }
+    case 'admin/noShowDecision': {
+      // A-10 على «لم يحضر»: التثبيت يبقيه محتسباً على السائق؛ والإلغاء
+      // يعيد الحجز «لم يكتمل» بلا إشارة ولا احتساب (ر-أ4) — كلاهما بملاحظة.
+      const b = state.bookings.find((x) => x.id === action.bookingId);
+      if (!b || b.state !== 'notDone' || !b.events.driverObjectionAt) return state;
+      const notice = (role: 'owner' | 'driver') => ({
+        key: 'admin_no_show_decision' as const,
+        role,
+        object: action.uphold
+          ? `ثبّتت الإدارة «لم يحضر» — ${action.note}`
+          : `ألغت الإدارة «لم يحضر» فلا يُحتسب — ${action.note}`,
+        time: notifTime(),
+        read: false,
+      });
+      return {
+        ...state,
+        bookings: state.bookings.map((x) =>
+          x.id === b.id
+            ? action.uphold
+              ? { ...x, events: { ...x.events, driverObjectionAt: undefined } }
+              : { ...x, events: { ...x.events, driverObjectionAt: undefined, noShowAt: undefined } }
+            : x,
+        ),
+        admin: { ...state.admin, noShowDecisions: { ...state.admin.noShowDecisions, [b.id]: { uphold: action.uphold, note: action.note } } },
+        notifications: [...state.notifications, notice('owner'), notice('driver')],
+      };
+    }
+    case 'admin/suspendDriver': {
+      // A-07: السائق يختفي من الدليل (ر-ص13)، وطلباته المنتظرة تُلغى،
+      // ويصله السبب حرفياً إشعاراً.
+      const driver = state.bookingDrivers.find((d) => d.id === action.driverId);
+      if (!driver || driver.status === 'suspended') return state;
+      return {
+        ...state,
+        bookingDrivers: state.bookingDrivers.map((d) => (d.id === action.driverId ? { ...d, status: 'suspended' as const } : d)),
+        bookings: state.bookings.map((b) =>
+          b.driverId === action.driverId && (b.state === 'awaitingDriver' || b.state === 'awaitingPriceApproval')
+            ? {
+                ...b,
+                state: 'cancelled',
+                events: { ...b.events, cancelledAt: SIM_NOW, cancelledBy: 'driverSuspended', cancelReason: 'أُوقف السائق' },
+              }
+            : b,
+        ),
+        notifications: [
+          ...state.notifications,
+          { key: 'admin_suspend', role: 'driver', object: `أُوقفت كسائق: ${action.reason}`, time: notifTime(), read: false },
+        ],
+      };
+    }
+    case 'admin/restoreDriver': {
+      // «أعد السائق» من السجل نفسه (ر-أ6) — تأكيد ثم إشعار.
+      const driver = state.bookingDrivers.find((d) => d.id === action.driverId);
+      if (!driver || driver.status !== 'suspended') return state;
+      return {
+        ...state,
+        bookingDrivers: state.bookingDrivers.map((d) => (d.id === action.driverId ? { ...d, status: 'receiving' as const } : d)),
+        notifications: [
+          ...state.notifications,
+          { key: 'admin_restore', role: 'driver', object: 'أُعدت إلى الدليل — استقبل الطلبات', time: notifTime(), read: false },
+        ],
+      };
+    }
+    case 'admin/stopProjectDelivery':
+      // A-15: إيقاف حجز التوصيل للمشروع (ر-أ7) — طلباته المنتظرة تُلغى
+      // ويصل صاحبه السبب.
+      return {
+        ...state,
+        bookings: state.bookings.map((b) =>
+          b.project === action.projectId && (b.state === 'awaitingDriver' || b.state === 'awaitingPriceApproval')
+            ? {
+                ...b,
+                state: 'cancelled',
+                events: { ...b.events, cancelledAt: SIM_NOW, cancelledBy: 'projectSuspended', cancelReason: 'أُوقف حجز التوصيل للمشروع' },
+              }
+            : b,
+        ),
+        notifications: [
+          ...state.notifications,
+          { key: 'admin_suspend', role: 'owner', object: `أُوقف حجز التوصيل لمشروعك: ${action.reason}`, time: notifTime(), read: false },
+        ],
+      };
+    case 'admin/signalIgnore':
+      // A-11 «تجاهل»: يخرج الاسم من الطابور حتى إشارة جديدة (ر-أ5).
+      return { ...state, admin: { ...state.admin, ignoredSignals: [...state.admin.ignoredSignals, action.party] } };
+    case 'admin/sendAlert':
+      // A-16 «نبّه»: النص يصل الطرف إشعاراً (ر-أ5) ويسجّل.
+      return {
+        ...state,
+        admin: { ...state.admin, alerts: [...state.admin.alerts, { to: action.to, text: action.text, at: SIM_NOW }] },
+        notifications: [
+          ...state.notifications,
+          { key: 'admin_alert', role: action.to, object: action.text, time: notifTime(), read: false },
+        ],
+      };
+    case 'admin/reportHandled': {
+      // معالجة بلاغ G-06: يخرج من طابور الإدارة ويصل المبلّغ الرد.
+      const report = state.admin.reports[action.index];
+      if (!report) return state;
+      return {
+        ...state,
+        admin: { ...state.admin, reports: state.admin.reports.filter((_, i) => i !== action.index) },
+        notifications: [
+          ...state.notifications,
+          { key: 'report_replied', role: report.from, object: 'عولج بلاغك', time: notifTime(), read: false },
+        ],
+      };
+    }
+
+    /* ── S-مراجع (خطة 1.4): الشاشات المشتركة ── */
+    case 'report/toAdmin':
+      // G-06: البلاغ يسجل لدى الإدارة (يراه المراجع في طابور البلاغات).
+      return {
+        ...state,
+        admin: {
+          ...state.admin,
+          reports: [
+            ...state.admin.reports,
+            { from: action.from, reason: action.reason, details: action.details, bookingId: action.bookingId, at: SIM_NOW },
+          ],
+        },
+        notifications: [
+          ...state.notifications,
+          { key: 'admin_report', role: 'reviewer', object: `${action.reason}${action.bookingId ? ` — الحجز ${action.bookingId.replace('B-', '')}` : ''}`, time: notifTime(), read: false },
+        ],
+      };
+    case 'admin/notificationsToggle':
+      // G-05: مفتاح إشعارات الجهاز (محاكاة المحاكاة — التخزين على الجهاز
+      // مسموح في المحاكاة وحدها).
+      return { ...state, admin: { ...state.admin, notificationsEnabled: action.enabled } };
+    case 'admin/testNotification':
+      // G-05 «جرّب الإشعار»: إشعار حقيقي يصل مركز الإشعارات للدور الحالي.
+      return {
+        ...state,
+        notifications: [
+          ...state.notifications,
+          {
+            key: 'admin_test_notification',
+            role: state.role && state.role !== 'guest' ? state.role : 'owner',
+            object: 'تجربة الإشعارات تعمل',
+            time: notifTime(),
+            read: false,
+          },
+        ],
+      };
+    case 'project/quickCreate':
+      // V-04 «مشروع جديد بسرعة»: المستخدم بلا مشروع يدخل واجهة المالك
+      // باسم مشروعه الجديد (المحاكاة: تعليق الاسم على المشروع الأول).
+      return {
+        ...state,
+        role: 'owner',
+        admin: { ...state.admin, quickProjectName: action.name },
+        ui: { ...state.ui, settingsEdits: { ...state.ui.settingsEdits, nameOverrides: { ...state.ui.settingsEdits.nameOverrides, yasmine: action.name } } },
+      };
     default:
       return state;
   }
+}
+
+/** وقت الإشعارات التي تولّده الإدارة — بعد ساعة المحاكاة بقليل. */
+function notifTime(): string {
+  return '11:05 ص';
 }

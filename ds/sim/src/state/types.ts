@@ -52,10 +52,69 @@ export type Screen =
   | 'driverApplyStatus' // حالة التقديم (D-03 — المتقدم، خطة 1.3)
   | 'driverWelcome' // مرحباً بك (D-04 — السائق المقبول، خطة 1.3)
   | 'driverEdit' // عدّل معلوماتي (D-16 — السائق، خطة 1.3)
+  /* ── S-مراجع (خطة 1.5): شاشات الإدارة الفرعية (المراجع) ── */
+  | 'adminDriverRequests' // طلبات السائقين (A-02 — الإدارة)
+  | 'adminDriverReview' // مراجعة تقديم وتعديل (A-03/A-04 — الإدارة)
+  | 'adminDriverRecord' // سجل السائق بتبويباته (A-06 — الإدارة)
+  | 'adminSuspend' // إيقاف سائق (A-07 — الإدارة)
+  | 'adminHoldings' // حجوزات لدى الإدارة واعتراضاتها (A-08 — الإدارة)
+  | 'adminBooking' // حجز لدى الإدارة وورقة إغلاقه (A-09 — الإدارة)
+  | 'adminSignals' // الإشارات المتكررة (A-11 — الإدارة)
+  | 'adminDocs' // الوثائق المنتهية والقريبة (A-12 — الإدارة)
+  | 'adminRoad' // طلبات «أريد سائقاً» مجمّعة بالطريق (A-13 — الإدارة)
+  | 'adminProject' // المشروع (A-15 — الإدارة)
+  /* ── S-مراجع (خطة 1.4): الشاشات المشتركة والزائر ── */
+  | 'usageChoice' // كيف تريد استعمال Micro؟ (G-01 — المستخدم الجديد)
+  | 'notificationsSetup' // فعّل الإشعارات وجرّبها (G-05 — الإعدادات)
+  | 'quickProject' // مشروع جديد بسرعة (V-04 — مستخدم بلا مشروع)
   | 'drivers'; // السائقون (المراجع)
 
 /** HOW the current screen arrived (M5 ح08/ح10: forward أو تبويب). */
 export type NavKind = 'tab' | 'forward' | 'back';
+
+/* ── S-مراجع (خطة 1.5): شريحة الإدارة — كلها بذور تجربة كما الحجوزات،
+   تُحفظ على الجهاز مع بقية الشرائح المسجّلة. ── */
+
+/** بلاغ وصل الإدارة من مستخدم (G-06). */
+export interface AdminReport {
+  from: 'owner' | 'driver';
+  /** سبب البلاغ كما اختاره المبلّغ. */
+  reason: string;
+  /** تفاصيله الحرة (اختياري). */
+  details: string;
+  /** الحجز الذي بلّغ عنه إن كان من داخل حجز. */
+  bookingId?: string;
+  /** وقت الإرسال (ساعة المحاكاة). */
+  at: string;
+}
+
+/** قرار إغلاق حجز لدى الإدارة (A-09). */
+export interface AdminCloseDecision {
+  outcome: 'done' | 'notDone';
+  /** على من يُحتسب؟ السائق أو المشروع أو لا أحد. */
+  charge: 'driver' | 'project' | 'none';
+  /** الملاحظة الإلزامية التي تصل الطرفين. */
+  note: string;
+}
+
+export interface AdminState {
+  /** A-03: قرار كل وثيقة متقدم — المفتاح `${driverId}:${kind}`. */
+  docDecisions: Record<string, 'accepted' | 'rejected'>;
+  /** A-11: أطراف تجاهلتها الإدارة — تخرج من الطابور حتى إشارة جديدة. */
+  ignoredSignals: string[];
+  /** G-06: البلاغات التي وصلت الإدارة ولم تُعالج بعد. */
+  reports: AdminReport[];
+  /** A-09: قرارات الإغلاق لكل حجز أُغلق. */
+  closed: Record<string, AdminCloseDecision>;
+  /** A-10: قرارات اعتراض «لم يحضر» لكل حجز — uphold يثبّته. */
+  noShowDecisions: Record<string, { uphold: boolean; note: string }>;
+  /** A-16: سجل التنبيهات المرسلة. */
+  alerts: { to: 'driver' | 'owner'; text: string; at: string }[];
+  /** G-05: إشعارات الجهاز مفعّلة (مفتاح المحاكاة — الافتراضي مفعّل). */
+  notificationsEnabled: boolean;
+  /** G-01/V-04: اسم المشروع الذي أنشأه المستخدم الجديد (بلا مشروع بعده). */
+  quickProjectName: string | null;
+}
 
 /** The transient UI slice — never persisted (the app opens at the role screen every time). */
 export interface UiState {
@@ -227,6 +286,8 @@ export interface SimState {
   driverApply: DriverApplyState;
   driverProfileEdit: DriverProfileEdit | null;
   driverPrices: DriverPriceBook;
+  /* ── S-مراجع (خطة 1.5): شريحة الإدارة — قراراتها وسجلاتها وبلاغاتها. ── */
+  admin: AdminState;
   listings: Listing[];
   reviewQueue: ReviewItem[];
   reportsQueue: ReviewItem[];
