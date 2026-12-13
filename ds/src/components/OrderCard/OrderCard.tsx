@@ -21,6 +21,7 @@
 import { getMoneyTexts, t } from '../../i18n/ar';
 import type { ArKey } from '../../i18n/ar';
 import type { Tone } from '../../tokens/tokens';
+import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { formatMoney } from '../../lib/format-money';
 import { ClockIcon } from '../../icons';
@@ -128,7 +129,9 @@ export function OrderCard({
               <ClockIcon size={16} />
             </span>
           ) : null}
-          <span>{time}</span>
+          {/* R3 (check 21): the card's time («التسليم اليوم 4:00 م»)
+              digits isolated, the words outside. */}
+          <span>{typeof time === 'string' ? IsolatedText({ text: time }) : time}</span>
           {badge ? <span className="mds-order-card-time-badge">{badge}</span> : tone ? (
             <span className="mds-order-card-time-badge">
               <StatusBadge tone={tone} />

@@ -18,6 +18,7 @@
 import { t } from '../../i18n/ar';
 import { BackIcon, ForwardIcon } from '../../icons';
 import { IconButton } from '../IconButton/index';
+import { IsolatedText } from '../../lib/isolate';
 import type { ArKey } from '../../i18n/ar';
 import type { WeekStripDay, WeekStripProps } from './WeekStrip.types';
 import './WeekStrip.css';
@@ -79,7 +80,8 @@ export function WeekStrip({
             aria-label={header.monthSr ?? header.monthLabel}
             onClick={header.onMonthPress}
           >
-            {header.monthLabel}
+            {/* R3 (check 21): the header's month/year («11/2026») isolated. */}
+            {IsolatedText({ text: header.monthLabel })}
           </button>
           <button
             type="button"

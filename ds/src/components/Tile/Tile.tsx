@@ -15,6 +15,7 @@
  *   max. The 24-high sparkline (draft) sits above the number.
  * - Press: scale(.98) (23.9). Tapping opens the filtered domain (onPress).
  */
+import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { getMoneyTexts } from '../../i18n/ar';
@@ -106,7 +107,9 @@ export function Tile({
         <span className="mds-tile-value">
           {isNodeValue ? number : <bdi dir="ltr">{number}</bdi>}
         </span>
-        {trailing ? <span className="mds-tile-line mds-type-caption">{trailing}</span> : null}
+        {/* R3 (check 21): the tile's line («اليوم · التالي 4:00 م») —
+            the time digits isolated, the words outside. */}
+        {trailing ? <span className="mds-tile-line mds-type-caption">{IsolatedText({ text: trailing })}</span> : null}
       </span>
     </button>
   );

@@ -16,6 +16,7 @@
  */
 import { useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import { tokens } from '../../tokens/tokens';
 import { Money } from '../Money/index';
 import type { ChartLinePoint, ChartLineProps } from './ChartLine.types';
@@ -137,7 +138,8 @@ export function ChartLine({
                     : { insetInlineStart: `${(x(i) / W) * 100}%` }
               }
             >
-              {items[i].label}
+              {/* R3 (check 21): the axis month/year («12/2026») isolated. */}
+              {IsolatedText({ text: items[i].label })}
             </span>
           ))}
         </span>

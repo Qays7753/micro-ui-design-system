@@ -16,6 +16,7 @@ import {
   SuggestionWell,
   Money,
   RatingStars,
+  IsolatedText,
   RouteLine,
   AmountField, AskButton, Button, ContactBar, ContextBar, DeliveryRequestCard, DriverApprovalStatus,
   DriverJobCard, EvidenceSlot, IssueProposalCard, JobTrack, LocationSlot, NotificationsButton,
@@ -124,7 +125,8 @@ function IssueProposalCardGarden() {
         />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['state.decided'].text}</span>
-        <IssueProposalCard items={items} decided={<span>وافقت · 10:42 ص</span>} />
+        {/* R3 (check 21): the decision's time digits isolated LTR. */}
+        <IssueProposalCard items={items} decided={<span>{IsolatedText({ text: 'وافقت · 10:42 ص' })}</span>} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.pressed')} <bdi dir="ltr">{presses}</bdi></span></div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.driver')}</span>

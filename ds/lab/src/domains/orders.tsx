@@ -11,7 +11,7 @@
  */
 import { useState } from 'react';
 import {
-  AgendaList, AskButton, Button, ContextBar, DayTimeline, FilterChips,
+  AgendaList, AskButton, Button, ContextBar, DayTimeline, FilterChips, IsolatedText,
   IconButton, NotificationsButton, OrderCard, PageHeader, ProjectSwitcher, SearchField,
   Section, SegmentedControl, SlotPicker, Surface, TabBar, TabBarTab, WeekStrip,
   ar, t, NavTodayIcon, NavOrdersIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
@@ -174,7 +174,8 @@ function SlotPickerGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
         <SlotPicker items={[{ label: ar['slot.morning'].text, slots: [] }]} value="" onChange={() => {}} />
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.selected')}: {slot}</span></div>
+      {/* R3 (check 21): the selected slot's time digits isolated LTR. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.selected')}: {IsolatedText({ text: slot })}</span></div>
     </div>
   );
 }

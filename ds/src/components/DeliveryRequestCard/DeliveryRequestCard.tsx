@@ -17,6 +17,7 @@
 import { t } from '../../i18n/ar';
 import type { ArKey } from '../../i18n/ar';
 import type { Tone } from '../../tokens/tokens';
+import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { ClockIcon, NavDeliveryIcon } from '../../icons';
 import { EntityMark } from '../EntityMark/index';
@@ -115,7 +116,8 @@ export function DeliveryRequestCard({
           <span className="mds-delivery-request-card-time-icon" aria-hidden="true">
             <ClockIcon size={16} />
           </span>
-          <span>{time}</span>
+          {/* R3 (check 21): the request's time («اليوم 4:00 م») isolated. */}
+          <span>{typeof time === 'string' ? IsolatedText({ text: time }) : time}</span>
         </span>
       ) : null}
       {action ? <span className="mds-delivery-request-card-action">{action}</span> : null}
