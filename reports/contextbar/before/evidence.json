@@ -1,0 +1,74 @@
+[
+ {
+  "engine": "chromium",
+  "label": "قبل",
+  "body": "bookingDetail",
+  "barName": "شريط السياق",
+  "barVisible": true,
+  "h1Count": 2,
+  "h1Texts": [
+   "شريط السياق",
+   "الحجز 20790"
+  ]
+ },
+ {
+  "engine": "chromium",
+  "label": "قبل",
+  "body": "driverBooking",
+  "barName": "شريط السياق",
+  "barVisible": true,
+  "h1Count": 2,
+  "h1Texts": [
+   "شريط السياق",
+   "الحجز 20801"
+  ]
+ },
+ {
+  "engine": "chromium",
+  "label": "قبل",
+  "body": "adminDriverRequests",
+  "barName": "شريط السياق",
+  "barVisible": true,
+  "h1Count": 2,
+  "h1Texts": [
+   "شريط السياق",
+   "طلبات السائقين"
+  ]
+ },
+ {
+  "engine": "webkit",
+  "label": "قبل",
+  "body": "bookingDetail",
+  "barName": "شريط السياق",
+  "barVisible": true,
+  "h1Count": 2,
+  "h1Texts": [
+   "شريط السياق",
+   "الحجز 20790"
+  ]
+ },
+ {
+  "engine": "webkit",
+  "label": "قبل",
+  "body": "driverBooking",
+  "barName": "شريط السياق",
+  "barVisible": true,
+  "h1Count": 2,
+  "h1Texts": [
+   "شريط السياق",
+   "الحجز 20801"
+  ]
+ },
+ {
+  "engine": "webkit",
+  "label": "قبل",
+  "body": "adminDriverRequests",
+  "barName": "شريط السياق",
+  "barVisible": true,
+  "h1Count": 2,
+  "h1Texts": [
+   "شريط السياق",
+   "طلبات السائقين"
+  ]
+ }
+]
