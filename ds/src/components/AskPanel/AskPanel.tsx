@@ -157,7 +157,7 @@ export function AskPanel({
                   <StopIcon size={24} />
                 </IconButton>
               ) : text.trim() === '' ? (
-                <VoiceInput value={undefined} onChange={set} />
+                <VoiceInput value={undefined} onChange={set} disabled={state === 'offline'} />
               ) : (
                 <IconButton
                   label={t('ask.send')}

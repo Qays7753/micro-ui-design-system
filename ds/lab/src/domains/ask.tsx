@@ -176,6 +176,18 @@ function AskPanelGarden() {
   const [sent, setSent] = useState<string | null>(null);
   const [screenKey, setScreenKey] = useState(0);
   const [screenBusy, setScreenBusy] = useState(false);
+  // The stage specimens keep their writing state after a send (the
+  // pressed send would otherwise empty the field into a LIVE mic and
+  // swap the specimen's tree mid-scan — DIAGNOSIS-PHONE #79's lesson:
+  // the lab measures states, the live recording lives in voice-input).
+  // The send press empties the field (the component's honest contract);
+  // the specimen then pushes a NEW ready question through `value`
+  // (§5.3's documented channel) so the writing state — the thing the
+  // specimen exists to show — stays on stage and measurable.
+  const [echo, setEcho] = useState('كم صافي الشهر؟');
+  const [echoScreen, setEchoScreen] = useState('قارن مع الشهر الماضي');
+  const nextEcho = () => setEcho((v) => (v === 'كم صافي الشهر؟' ? 'كم صافي العام؟' : 'كم صافي الشهر؟'));
+  const nextEchoScreen = () => setEchoScreen((v) => (v === 'قارن مع الشهر الماضي' ? 'قارن مع العام الماضي' : 'قارن مع الشهر الماضي'));
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
@@ -183,8 +195,9 @@ function AskPanelGarden() {
           <AskPanel
             key={sampleKey}
             label="المالية · ورشة الياسمين للخياطة · مالك"
+            value={echo}
             onDismiss={() => setSampleKey((k) => k + 1)}
-            onSend={(v) => setSent(v)}
+            onSend={(v) => { setSent(v); nextEcho(); }}
           >
             <AskUserMessage label="كم بعت هذا الأسبوع؟" />
             <AskAnswer
@@ -218,11 +231,12 @@ function AskPanelGarden() {
             key={'screen-' + screenKey}
             label="المالية · ورشة الياسمين للخياطة · مالك"
             presentation="screen"
+            value={echoScreen}
             busy={screenBusy}
             onHistory={() => setScreenBusy((b) => !b)}
             onStop={() => setScreenBusy(false)}
             onDismiss={() => setScreenKey((k) => k + 1)}
-            onSend={(v) => setSent(v)}
+            onSend={(v) => { setSent(v); nextEchoScreen(); }}
           >
             <AskUserMessage label="كم بعت هذا الأسبوع؟" />
             <AskAnswer
