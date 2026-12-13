@@ -301,3 +301,222 @@ describe('PriceTierBuilder (BATCH2-SPECS §1.14)', () => {
     expect(sheetCss).toContain('inset-inline-end: calc(var(--mds-layout-sheet-padding) + var(--mds-size-touch-min) + var(--mds-space-4))');
   });
 });
+
+describe('PriceTierBuilder market options (A9 — السوق 2.1.11)', () => {
+  const FORMS = { singular: 'كرتونة', plural: 'كراتين', defined: 'الكرتونة' };
+  const FROM_ITEMS: PriceTier[] = [
+    { value: 'f1', from: 10, price: 2.5 },
+    { value: 'f2', from: 50, price: 2.25 },
+    { value: 'f3', from: 100, price: 2 },
+  ];
+
+  it('model=from: the row reads «من 10 كراتين» — the count rule picks the unit form (3.6)', () => {
+    const { container } = render(
+      <PriceTierBuilder label={LABEL} unit={UNIT} model="from" unitForms={FORMS} items={FROM_ITEMS} />,
+    );
+    const texts = Array.from(container.querySelectorAll('.mds-price-tier-row-text'))
+      .map((el) => el.textContent);
+    // 10 (integer 3–10) → plural «كراتين»; 50 and 100 (11+) → singular «كرتونة»
+    expect(texts[0]).toContain('من 10 كراتين');
+    expect(texts[1]).toContain('من 50 كرتونة');
+    expect(texts[2]).toContain('من 100 كرتونة');
+  });
+
+  it('model=from without unitForms: the plain unit word rides every row', () => {
+    const { container } = render(
+      <PriceTierBuilder label={LABEL} unit={UNIT} model="from" items={FROM_ITEMS} />,
+    );
+    expect(container.querySelector('.mds-price-tier-row-text')?.textContent).toContain(UNIT);
+  });
+
+  it('model=from: Money rides detailed (decision 26) and the rows stay SORTED by quantity', () => {
+    const shuffled = [...FROM_ITEMS].reverse();
+    const { container } = render(
+      <PriceTierBuilder label={LABEL} unit={UNIT} model="from" items={shuffled} unitForms={FORMS} />,
+    );
+    const texts = Array.from(container.querySelectorAll('.mds-price-tier-row-text'))
+      .map((el) => el.textContent);
+    expect(texts[0]).toContain('من 10 كراتين');
+    expect(container.textContent).toContain('2.500');
+  });
+
+  it('model=from + firstFrom: tier 1 is LOCKED with the caption, the sheet carries NO «إلى» field', () => {
+    const { container } = render(
+      <PriceTierBuilder
+        label={LABEL} unit={UNIT} model="from" unitForms={FORMS}
+        items={FROM_ITEMS} firstFrom={10} minItems={2}
+      />,
+    );
+    fireEvent.click(rowButton(container, 0));
+    // the price field label carries the DEFINED form
+    expect(container.textContent).toContain(t('tier.priceOfUnit', { unit: FORMS.defined }));
+    // the first row is the minimum order — locked, its caption says it
+    const fromField = container.querySelectorAll('input')[1] as HTMLInputElement;
+    expect(fromField.value).toBe('10');
+    expect(fromField.disabled).toBe(true);
+    expect(container.textContent).toContain(t('tier.firstFromCaption'));
+    // NO «إلى» field in the from model
+    expect(container.textContent).not.toContain(ar['tier.to'].text);
+  });
+
+  it('the exit validation: quantity at/under the previous tier answers immediately (onBlur)', () => {
+    const { container } = render(
+      <PriceTierBuilder label={LABEL} unit={UNIT} model="from" items={FROM_ITEMS} firstFrom={10} />,
+    );
+    fireEvent.click(rowButton(container, 1)); // the second tier (from 50)
+    const fromInput = container.querySelectorAll('input')[1] as HTMLInputElement;
+    fireEvent.change(fromInput, { target: { value: '10' } });
+    fireEvent.blur(fromInput);
+    expect(container.textContent).toContain(t('tier.errorAbovePrev', { n: 10 }));
+  });
+
+  it('the exit validation: quantity at/over the next tier answers immediately (onBlur)', () => {
+    const { container } = render(
+      <PriceTierBuilder label={LABEL} unit={UNIT} model="from" items={FROM_ITEMS} firstFrom={10} />,
+    );
+    fireEvent.click(rowButton(container, 0)); // the first tier (10) — but locked with firstFrom…
+    // edit the SECOND tier toward the third
+    fireEvent.click(rowButton(container, 1));
+    const fromInput = container.querySelectorAll('input')[1] as HTMLInputElement;
+    fireEvent.change(fromInput, { target: { value: '100' } });
+    fireEvent.blur(fromInput);
+    expect(container.textContent).toContain(t('tier.errorBelowNext', { n: 100 }));
+  });
+
+  it('the exit validation: a price above the previous tier answers immediately (blur bubbles)', () => {
+    const { container } = render(
+      <PriceTierBuilder label={LABEL} unit={UNIT} model="from" items={FROM_ITEMS} firstFrom={10} />,
+    );
+    fireEvent.click(rowButton(container, 1)); // the second tier (2.250)
+    const priceInput = container.querySelectorAll('input')[0] as HTMLInputElement;
+    fireEvent.change(priceInput, { target: { value: '3' } });
+    fireEvent.blur(priceInput);
+    const prev = formatMoney(FROM_ITEMS[0].price, { texts: getMoneyTexts() }).display;
+    expect(container.textContent).toContain(t('tier.errorPriceAbove', { price: prev }));
+  });
+
+  it('minItems=2: under the floor the hint rides under the surface («أضف شريحتين على الأقل.»)', () => {
+    const { container } = render(
+      <PriceTierBuilder
+        label={LABEL} unit={UNIT} model="from" unitForms={FORMS}
+        items={[FROM_ITEMS[0]]} minItems={2}
+      />,
+    );
+    expect(container.querySelector('.mds-price-tier-min-hint')?.textContent)
+      .toContain('أضف شريحتين على الأقل');
+    // at the floor the hint disappears
+    cleanup();
+    const full = render(
+      <PriceTierBuilder
+        label={LABEL} unit={UNIT} model="from" unitForms={FORMS}
+        items={FROM_ITEMS} minItems={2}
+      />,
+    );
+    expect(full.container.querySelector('.mds-price-tier-min-hint')).toBeNull();
+  });
+
+  it('maxItems: at it «أضف شريحة» disappears', () => {
+    const atMax = render(
+      <PriceTierBuilder label={LABEL} unit={UNIT} model="from" items={FROM_ITEMS} maxItems={3} />,
+    );
+    expect(atMax.container.querySelector('.mds-price-tier-add')).toBeNull();
+    const below = render(
+      <PriceTierBuilder label={LABEL} unit={UNIT} model="from" items={FROM_ITEMS} maxItems={6} />,
+    );
+    expect(below.container.querySelector('.mds-price-tier-add')).not.toBeNull();
+  });
+
+  it('lockStructure (S-02): no add, no delete, no quantity change — the price alone answers', () => {
+    const { container } = render(
+      <PriceTierBuilder
+        label={LABEL} unit={UNIT} model="from" unitForms={FORMS}
+        items={FROM_ITEMS} lockStructure
+      />,
+    );
+    expect(container.querySelector('.mds-price-tier-add')).toBeNull();
+    fireEvent.click(rowButton(container, 1));
+    const fromInput = container.querySelectorAll('input')[1] as HTMLInputElement;
+    expect(fromInput.disabled).toBe(true);
+    // no trash in the sheet header
+    expect(container.querySelector('.mds-sheet-actions button')).toBeNull();
+  });
+
+  it('the trash hides for the FIRST tier and at the minItems floor (2.1.11)', () => {
+    // the first tier — never a trash
+    const first = render(
+      <PriceTierBuilder label={LABEL} unit={UNIT} model="from" items={FROM_ITEMS} firstFrom={10} minItems={2} />,
+    );
+    fireEvent.click(rowButton(first.container, 0));
+    expect(first.container.querySelector('.mds-sheet-actions button')).toBeNull();
+    // the second tier at the floor (2 tiers, minItems 2) — no trash either
+    cleanup();
+    const atFloor = render(
+      <PriceTierBuilder label={LABEL} unit={UNIT} model="from" items={FROM_ITEMS.slice(0, 2)} minItems={2} />,
+    );
+    fireEvent.click(rowButton(atFloor.container, 1));
+    expect(atFloor.container.querySelector('.mds-sheet-actions button')).toBeNull();
+    // the second tier with three rows (above the floor) — the trash is there
+    cleanup();
+    const above = render(
+      <PriceTierBuilder label={LABEL} unit={UNIT} model="from" items={FROM_ITEMS} minItems={2} />,
+    );
+    fireEvent.click(rowButton(above.container, 1));
+    expect(above.container.querySelector('.mds-sheet-actions button')).not.toBeNull();
+  });
+
+  it('a firstFrom that reaches the second tier: the error rides UNDER THE SECOND ROW', () => {
+    const { container } = render(
+      <PriceTierBuilder label={LABEL} unit={UNIT} model="from" items={FROM_ITEMS} firstFrom={50} />,
+    );
+    const errors = container.querySelectorAll('.mds-price-tier-row-error');
+    expect(errors.length).toBe(1);
+    expect(errors[0].textContent).toContain(t('tier.errorAbovePrev', { n: 50 }));
+  });
+
+  it('model=from saves a sorted list with tier 1 pinned to firstFrom', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <PriceTierBuilder
+        label={LABEL} unit={UNIT} model="from" unitForms={FORMS}
+        items={FROM_ITEMS} firstFrom={10} minItems={2} onChange={onChange}
+      />,
+    );
+    // edit the second tier's quantity to 30 — the saved list stays sorted
+    fireEvent.click(rowButton(container, 1));
+    const fromInput = container.querySelectorAll('input')[1] as HTMLInputElement;
+    fireEvent.change(fromInput, { target: { value: '30' } });
+    fireEvent.blur(fromInput);
+    // the price field keeps its value (2.25)
+    const priceInput = container.querySelectorAll('input')[0] as HTMLInputElement;
+    fireEvent.change(priceInput, { target: { value: '2.2' } });
+    const save = Array.from(container.querySelectorAll('button'))
+      .find((b) => b.textContent === ar['tier.saveRow'].text) as HTMLButtonElement;
+    fireEvent.pointerDown(save);
+    fireEvent.pointerUp(save);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    const saved = onChange.mock.calls[0][0] as PriceTier[];
+    expect(saved.map((tier) => tier.from)).toEqual([10, 30, 100]);
+    expect(saved[0].from).toBe(10); // pinned
+    expect(saved[0].to).toBeUndefined(); // no ends in the from model
+  });
+
+  it('a fractional quantity (up to 3 decimals) parses — «2.5 كيلو» is a legal start', () => {
+    const { container } = render(
+      <PriceTierBuilder label={LABEL} unit={UNIT} model="from" items={FROM_ITEMS} firstFrom={10} />,
+    );
+    fireEvent.click(rowButton(container, 1));
+    const fromInput = container.querySelectorAll('input')[1] as HTMLInputElement;
+    fireEvent.change(fromInput, { target: { value: '2.5' } });
+    fireEvent.blur(fromInput);
+    expect(container.textContent).not.toContain(t('tier.errorNeedStart'));
+  });
+
+  it('the batch-2 range model is untouched by the market options (no props = the old sheet)', () => {
+    const { container } = render(
+      <PriceTierBuilder label={LABEL} unit={UNIT} items={SPEC_ITEMS} />,
+    );
+    fireEvent.click(rowButton(container, 0));
+    expect(container.textContent).toContain(ar['tier.to'].text);
+    expect(container.textContent).not.toContain(t('tier.firstFromCaption'));
+  });
+});

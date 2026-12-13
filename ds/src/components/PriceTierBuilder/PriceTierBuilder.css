@@ -100,3 +100,41 @@
 
 /* Reduced motion: nothing of this component animates on its own (the
  * add's motion.fade rides the Sheet's own entry). */
+
+/* ============================================================
+ * MARKET 2.1.11 (A9) — the «from» model, the market limits, and
+ * the row-level error of the minimum-order change.
+ * ========================================================== */
+
+/* A row and its (rare) error line under it — the row keeps its own
+ * size.row-plain rhythm (the error rides INSIDE the wrap, the
+ * surface's rows stay gapless). */
+.mds-price-tier-row-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.mds-price-tier-row-wrap .mds-price-tier-row {
+  width: 100%;
+}
+
+/* The error under a row: the second tier when the app's minimum-order
+ * change reached it — caption size in the problem color (the sheet's
+ * own field errors read the same way). */
+.mds-price-tier-row-error {
+  padding-inline: var(--mds-layout-row-padding-inline);
+  padding-block-end: var(--mds-space-8);
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* The minItems hint under the surface («أضف شريحتين على الأقل.») —
+ * a status hint, right-aligned like the surface's own reading rows. */
+.mds-price-tier-min-hint {
+  color: var(--mds-color-text-secondary);
+}
+
+/* The price field's blur wrapper: focus events bubble here so the
+ * exit validation fires without touching AmountField itself. */
+.mds-price-tier-price-wrap {
+  display: block;
+}

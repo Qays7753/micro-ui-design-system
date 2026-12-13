@@ -381,6 +381,11 @@ export const arDomains = {
   'lab.h.marketCard': { kind: 'title', text: 'بطاقة السوق (2.1.1)' },
   'market.marketCard': { kind: 'help', text: 'المربعة بخياراتها وزر الحفظ الحي' },
   'market.miniRail': { kind: 'help', text: 'البطاقة المصغرة (شاهدتها مؤخراً)' },
+  // A9 (السوق 2.1.11): حديقة باني الشرائح
+  'lab.h.marketTierBuilder': { kind: 'title', text: 'باني شرائح السوق (2.1.11)' },
+  'market.tierFromModel': { kind: 'help', text: 'نموذج «من كمية» بحدود السوق (2 و6)' },
+  'market.tierMinOrder': { kind: 'badge', text: 'أقل طلب' },
+  'market.tierCount': { kind: 'badge', text: 'الشرائح:' },
 
   // -------------------------------------------------------- B5 review & admin
   'review.newListing': { kind: 'badge', text: 'عرض جديد' },
