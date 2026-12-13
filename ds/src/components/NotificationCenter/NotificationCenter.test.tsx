@@ -135,7 +135,7 @@ describe('NotificationCenter (BATCH2-SPECS §1.23)', () => {
     expect(after[2].className).not.toContain('--read');
   });
 
-  it('the dot extinguishes with motion.quick then leaves the tree (§1.23-5, ق1)', () => {
+  it('the dot extinguishes with duration.xs then leaves the tree (§1.23-5, ق1, A8/F5.6)', () => {
     vi.useFakeTimers();
     const { container } = render(
       <NotificationCenter items={items} onDismiss={() => {}} />,

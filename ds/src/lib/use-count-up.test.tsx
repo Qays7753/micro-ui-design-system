@@ -53,7 +53,7 @@ describe('useCountUp (BRIEF 675 + 1.7 ت12)', () => {
     expect(getByTestId('probe').textContent).toBe('1290.750');
   });
 
-  it('counts from → to over motion.count while active (the save sequence: value + activation together)', async () => {
+  it('counts from → to over the ح17 swap entrance (value.in) while active — transitional until A10 (the save sequence: value + activation together)', async () => {
     const raf = stubRaf();
     // the real sequence: the row sits at 1245.750, the save lands 1290.750
     const { getByTestId, rerender } = render(<Probe from={1245.75} to={1245.75} active={false} />);

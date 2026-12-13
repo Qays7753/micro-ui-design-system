@@ -184,7 +184,7 @@ describe('LinkedObjects (BATCH2-SPECS-ADDENDUM §3.6)', () => {
     expect(container.querySelector('.mds-money')).not.toBeNull();
   });
 
-  it('a new link appears with motion.fade; reduced motion stops it (§3.6-5, 23.14)', () => {
+  it('a new link appears with duration.sm; reduced motion stops it (§3.6-5, 23.14, A8/F5.6)', () => {
     const css = readFileSync(join(__dirname, 'LinkedObjects.css'), 'utf8');
     expect(css).toContain('mds-linked-fade');
     expect(css).toContain('var(--mds-motion-duration-sm)');

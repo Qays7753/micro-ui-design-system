@@ -91,7 +91,7 @@ describe('LockedDetails (BATCH2-SPECS §1.20)', () => {
     expect(css).toContain('overflow-wrap: break-word');
   });
 
-  it('the component itself is static — the app swaps it for the content at motion.fade (§1.20-5)', () => {
+  it('the component itself is static — the app swaps it for the content at duration.sm (§1.20-5, A8/F5.6)', () => {
     const css = readFileSync(join(__dirname, 'LockedDetails.css'), 'utf8');
     expect(css).not.toContain('transition');
   });

@@ -75,7 +75,7 @@ describe('Disclosure (BATCH2-SPECS §1.26)', () => {
     expect(css).toContain('var(--mds-color-text-secondary)');
   });
 
-  it('the icon rotates 180° over motion.quick; the content fades with NO height animation (§1.26-5)', () => {
+  it('the icon rotates 180° over duration.xs; the content fades with NO height animation (§1.26-5, A8/F5.6)', () => {
     const css = readFileSync(join(__dirname, 'Disclosure.css'), 'utf8');
     expect(css).toContain(
       'transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro)',

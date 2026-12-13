@@ -104,7 +104,7 @@ describe('ActivityLog (BATCH2-SPECS §1.18)', () => {
     expect(container.textContent).not.toContain('عرض سعر');
   });
 
-  it('a new event appears with motion.fade; no other motion (§1.18-5)', () => {
+  it('a new event appears with duration.sm; no other motion (§1.18-5, A8/F5.6)', () => {
     const css = readFileSync(join(__dirname, 'ActivityLog.css'), 'utf8');
     expect(css).toContain('mds-activity-fade');
     expect(css).toContain('var(--mds-motion-duration-sm)');

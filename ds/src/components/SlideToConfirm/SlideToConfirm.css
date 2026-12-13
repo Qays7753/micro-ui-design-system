@@ -51,7 +51,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--mds-color-brand-text);
-  transition: opacity var(--mds-motion-standard-ms) var(--mds-motion-standard-ease);
+  transition: opacity var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
 }
 
 .mds-slide-confirm--loading .mds-slide-confirm-label,
