@@ -211,3 +211,11 @@
   min-block-size: var(--mds-size-icon-20);
   color: var(--mds-color-text-secondary);
 }
+
+/* القرار 21 (#51): the accent word in the title and the plain-text
+   total paint brand-signal-text — «اليوم» و«المجموع بلونه» في سطر
+   اليوم (L6). The type itself never changes — only the color. */
+.mds-object-row-hl,
+.mds-object-row-value--hl {
+  color: var(--mds-color-brand-signal-text);
+}

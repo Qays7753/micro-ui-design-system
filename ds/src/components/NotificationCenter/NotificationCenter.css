@@ -116,3 +116,23 @@
     transition: none;
   }
 }
+
+/* DIAGNOSIS-PHONE #46: the unread DOT is decoration (aria-hidden — the
+   hidden «غير مقروء،» prefix in the label carries the state for the
+   screen reader), yet its end column took real flow: the 12 gap + the
+   8 dot left the title 178px on 360 while the spec's own §12 example
+   («وصل عرض سعر من عمر الزعبي») needs 188. The dot column rides OUT
+   of flow — the sentence reclaims the full row (198px measured) and
+   the dot keeps its exact visual place (the row's end padding,
+   vertically centered, over nothing). */
+.mds-notification-row {
+  position: relative;
+}
+
+.mds-notification-row .mds-object-row-end {
+  position: absolute;
+  inset-inline-end: calc((var(--mds-layout-row-padding-inline) - var(--mds-size-dot-unread)) / 2);
+  inset-block: 0;
+  display: flex;
+  align-items: center;
+}
