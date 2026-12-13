@@ -39,21 +39,9 @@
   flex-shrink: 0;
   color: var(--mds-color-text-secondary);
   transform: rotate(0deg);
-  /* ح39's dedicated tokens land with the motion addendum; the rotate
-     rides the press duration until then (recorded in REPORT-B). */
-  transition: transform var(--mds-motion-duration-press) ease-out;
-}
-
-.mds-date-line-chevron--open {
-  transform: rotate(180deg);
-}
-
-/* BRIEF 23.14 (reduced motion): the 80ms press rotate never survives
-   prefers-reduced-motion — ds-motion allows only 0 or the fade token. */
-@media (prefers-reduced-motion: reduce) {
-  .mds-date-line-chevron {
-    transition: none;
-  }
+  /* ح39 (A10, القرار 43) arrived: motion.css owns the rotation through
+     data-ds-expand-arrow — duration.md micro both ways, reduced jumps. */
+  transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
 }
 
 .mds-date-line-row--disabled {

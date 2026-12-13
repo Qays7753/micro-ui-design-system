@@ -21,10 +21,10 @@ export interface RadioOption {
    *  SELECTED, inset 36 from the start (the row's own inline padding plus
    *  the circle's width) — AmountField under «جزء» (the manage payment
    *  question). In the DOM ONLY while its item is the chosen one
-   *  (criterion 1); rides in with the in-place growth sweep (ح39: the
-   *  grid-rows sweep — never height, never max-height — the following
-   *  rows slide with the layout, the content fades in motion.quick after
-   *  80, reduced motion lands the layout instantly with the fade). */
+   *  (criterion 1); rides in with ح39's in-place growth (A10: the measured
+   *  clip-path inset — the addendum's 3.7(1) exception — the content fades
+   *  in duration.sm after the 80 pre-show delay, the rows after it flip
+   *  FLIP-style; «لا طي بعدها»: a deselect drops it instantly, no fold). */
   reveal?: ReactNode;
 }
 

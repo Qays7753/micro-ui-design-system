@@ -517,3 +517,90 @@
     animation: mds-track-text var(--mds-motion-duration-xs) var(--mds-motion-ease-micro) both;
   }
 }
+
+/* === ح39 — التوسيع والطي في المكان (A10, Decision 43): the phase the
+   container plants (data-ds-expand) drives every animated piece from
+   here. Growing: the new content ([data-ds-expand-content]) fades
+   opacity 0 → 1 in duration.sm 200 after the ladder's own 80 pre-show
+   delay (presence.enter-delay) with backwards fill — and the container's
+   own clip (the hook's measured inset with transition duration.md micro)
+   grows the box; the arrow rotates 0 → 180. Shrinking: the content fades
+   1 → 0 in exit.sm 120 with fill both (the hook waits exactly that long
+   before the clip runs), then the clip closes and the arrow returns to
+   0. The radius, the heights and the round are measured values — they
+   ride the inline clip style; only the fades and the arrow live here. */
+
+@keyframes mds-expand-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mds-expand-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+[data-ds-expand='growing'] [data-ds-expand-content] {
+  animation: mds-expand-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro)
+    var(--mds-motion-presence-enter-delay) backwards;
+}
+
+[data-ds-expand='shrinking'] [data-ds-expand-content] {
+  animation: mds-expand-out var(--mds-motion-exit-sm) var(--mds-motion-ease-exit) both;
+}
+
+/* the arrow: 0 collapsed → 180 open — one transition, both ways. */
+[data-ds-expand-arrow] {
+  transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
+  display: inline-flex;
+}
+
+[data-ds-expand='growing'] [data-ds-expand-arrow],
+[data-ds-expand='open'] [data-ds-expand-arrow] {
+  transform: rotate(180deg);
+}
+
+/* §3.9 ح39 row (light tier and reduced motion): the layout is instant
+   (the hook never clips), the content rides xs with no delay, the arrow
+   jumps — both channels. */
+[data-ds-motion-tier='light'] [data-ds-expand='growing'] [data-ds-expand-content],
+[data-ds-motion-reduced='true'] [data-ds-expand='growing'] [data-ds-expand-content],
+[data-ds-motion-tier='light'] [data-ds-expand='shrinking'] [data-ds-expand-content],
+[data-ds-motion-reduced='true'] [data-ds-expand='shrinking'] [data-ds-expand-content] {
+  animation: mds-expand-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+[data-ds-motion-tier='light'] [data-ds-expand='shrinking'] [data-ds-expand-content],
+[data-ds-motion-reduced='true'] [data-ds-expand='shrinking'] [data-ds-expand-content] {
+  animation-name: mds-expand-out;
+}
+
+[data-ds-motion-tier='light'] [data-ds-expand-arrow],
+[data-ds-motion-reduced='true'] [data-ds-expand-arrow] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ds-expand='growing'] [data-ds-expand-content],
+  [data-ds-expand='shrinking'] [data-ds-expand-content] {
+    animation: mds-expand-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  }
+
+  [data-ds-expand='shrinking'] [data-ds-expand-content] {
+    animation-name: mds-expand-out;
+  }
+
+  [data-ds-expand-arrow] {
+    transition: none;
+  }
+}

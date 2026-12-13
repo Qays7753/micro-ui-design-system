@@ -93,13 +93,34 @@ describe('Radio reveal (MANAGE §3.8 — PLAN-MANAGE MA3.8)', () => {
     expect(css).toContain('padding-inline: calc(var(--mds-layout-row-padding-inline) + var(--mds-size-checkbox))');
   });
 
-  it('ح39: the sweep animates grid-template-rows — never height, never max-height', () => {
+  it('ح39 (A10): the growth is the measured clip — the layout sweep is gone', () => {
     const css = readFileSync(join(__dirname, 'Radio.css'), 'utf8');
-    expect(css).toContain('grid-template-rows: 0fr');
-    expect(css).toContain('grid-template-rows: 1fr');
+    expect(css).not.toContain('grid-template-rows: 0fr');
+    expect(css).not.toContain('grid-template-rows: 1fr');
     expect(css).not.toContain('max-height:');
-    const transitionless = css.includes('transition: grid-template-rows');
-    expect(transitionless).toBe(false);
+    const motionCss = readFileSync(join(__dirname, '../../motion/motion.css'), 'utf8');
+    expect(motionCss).toContain("[data-ds-expand='growing'] [data-ds-expand-content]");
+    expect(motionCss).toContain("[data-ds-expand-arrow]");
+  });
+
+  it('ح39 (A10): selecting an item runs the growing round — no fold on deselect (لا طي بعدها)', () => {
+    const { container, rerender } = render(
+      <Radio label="هل استلمت دفعة؟" items={payItems} value="full" onChange={() => {}} />,
+    );
+    const items = container.querySelectorAll('.mds-radio-item');
+    // the FLIP keys ride every row (what follows a growing reveal flips).
+    expect(items[0].getAttribute('data-flip-key')).toBe('full');
+    expect(items[1].getAttribute('data-flip-key')).toBe('part');
+    rerender(<Radio label="هل استلمت دفعة؟" items={payItems} value="part" onChange={() => {}} />);
+    const grown = container.querySelectorAll('.mds-radio-item')[1] as HTMLElement;
+    expect(grown.getAttribute('data-ds-expand')).toBe('growing');
+    const content = grown.querySelector('[data-ds-expand-content]') as HTMLElement;
+    expect(content.className).toContain('mds-radio-reveal-content');
+    // a deselect lands instantly — never a shrinking phase on the reveal.
+    rerender(<Radio label="هل استلمت دفعة؟" items={payItems} value="none" onChange={() => {}} />);
+    const dropped = container.querySelectorAll('.mds-radio-item')[1] as HTMLElement;
+    expect(dropped.getAttribute('data-ds-expand')).toBe('collapsed');
+    expect(container.querySelector('.mds-radio-reveal')).toBeNull();
   });
 
   it('the selection really moves (the row press still works with a reveal present)', () => {

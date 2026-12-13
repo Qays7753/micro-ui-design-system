@@ -12,16 +12,19 @@
  * - Screen reader: the row button carries aria-expanded and a name of the
  *   visible text plus the date in words («التاريخ: اليوم، 28 تشرين الثاني
  *   2026») with the Shami month names from sr.month.*.
- * - The fold motion: the dedicated ح39 tokens land with the motion
- *   addendum («يُكمَّل بعد الدمج» — REPORT-B); until then the grid folds
- *   without animation and the icon rotates on the press duration.
+ * - The fold motion: ح39 (A10, القرار 43) — the grid expands and folds
+ *   IN PLACE: the root clips through the measured inset (the addendum's
+ *   own 3.7(1) exception), the grid fades in after the pre-show delay,
+ *   the chevron rotates 180° in duration.md micro; picking a day runs
+ *   the fold (the fade, then the clip) before the grid drops.
  */
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { CalendarIcon, ExpandIcon, FieldErrorIcon } from '../../icons';
 import { MonthGrid } from '../MonthGrid/index';
 import { formatDateParts } from '../../lib/format-period';
+import { useExpandInPlace } from '../../motion/use-expand-in-place';
 
 /** The component's contract is ISO (§2.4); the library's date strings are
  *  DD/MM/YYYY — the boundary convert lives here. */
@@ -51,6 +54,16 @@ export function DateLine({
   ref,
 }: DateLineProps) {
   const [open, setOpen] = useState(false);
+  // ح39 (A10, القرار 43): the fold is the in-place expand — the root clips
+  // (the measured inset rides the hook's clipStyle), the grid fades, the
+  // chevron rotates through motion.css's data-ds-expand-arrow.
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const { phase, clipStyle, holding } = useExpandInPlace({ open, containerRef });
+  const setRoot = (node: HTMLDivElement | null) => {
+    containerRef.current = node;
+    if (typeof ref === 'function') ref(node);
+    else if (ref) (ref as { current: HTMLDivElement | null }).current = node;
+  };
   if (hidden) {
     // ق3: nothing in the DOM — the app keeps the state.
     return null;
@@ -69,9 +82,10 @@ export function DateLine({
   return (
     <div
       data-ds-check="date-line"
-      ref={ref}
+      ref={setRoot}
       id={id}
-      style={style}
+      style={{ ...style, ...clipStyle }}
+      data-ds-expand={phase}
       className={[
         'mds-date-line',
         error ? 'mds-date-line--error' : '',
@@ -93,7 +107,8 @@ export function DateLine({
             isolated digits, the word outside. */}
         <span className="mds-date-line-text">{IsolatedText({ text })}</span>
         <span
-          className={['mds-date-line-chevron', open ? 'mds-date-line-chevron--open' : ''].join(' ')}
+          className="mds-date-line-chevron"
+          data-ds-expand-arrow=""
           aria-hidden="true"
         >
           <ExpandIcon size={20} weight="bold" />
@@ -105,8 +120,8 @@ export function DateLine({
           <span className="mds-type-caption-strong">{error}</span>
         </div>
       ) : null}
-      {open ? (
-        <div className="mds-date-line-grid">
+      {open || holding ? (
+        <div className="mds-date-line-grid" data-ds-expand-content="">
           <MonthGrid
             mode="single"
             month={parts ? `${String(parts.month).padStart(2, '0')}/${parts.year}` : `${value.slice(5, 7)}/${value.slice(0, 4)}`}
