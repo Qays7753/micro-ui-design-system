@@ -6,7 +6,9 @@
  * expected one (23.6) — the lab renders all five tones and the truncation.
  * MANAGE §3.7: the neutral badge may carry a passed icon (ن-خ23) — «مجدول»
  * rides a neutral calendar in every order row, outside the 6-badge
- * attention limit (the limit never counts the neutral ones).
+ * attention limit (the limit never counts the neutral ones). The neutral
+ * tone's own icon is the calm Minus (owner decision 2026-12-13) — the
+ * `neutralIcon` state keeps proving the passed-icon override on top of it.
  */
 export const StatusBadgeStates = [
   'neutral',
