@@ -43,6 +43,79 @@ function ListingCardGarden() {
   );
 }
 
+/* A9 (السوق 2.1.1): the market card garden — the square grid card with
+   every option, the live save button, the unavailable saved listing,
+   the preview, the stale/on-request rows, the mini rail, and the
+   market loading. Every pressable owns real state (the live
+   discipline: a press must leave a trace). */
+function MarketCardGarden() {
+  const [saved, setSaved] = useState(true);
+  const [savePresses, setSavePresses] = useState(0);
+  const [removed, setRemoved] = useState(0);
+  const BOX = 'https://picsum.photos/seed/box/288/288';
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('market.marketCard')} ({savePresses})</span>
+        <div className="lab-grid-2">
+          <ListingCard
+            label="كراتين شحن مضلعة 40×30 سم"
+            image={BOX}
+            aspect="square"
+            price={{ prefix: 'من', amount: 12.5, unit: 'الكرتونة' }}
+            lines={['أقل طلب: 10 كراتين', 'خلدا، عمان']}
+            postedAt="منذ 3 ساعات"
+            delivers
+            verified
+            tag={{ label: 'جديد', fullLabel: 'إعلان جديد' }}
+            saved={saved}
+            onSave={() => { setSaved((s) => !s); setSavePresses((n) => n + 1); }}
+            onPress={() => { setSavePresses((n) => n + 1); }}
+          />
+          <ListingCard
+            label="خيط بوليستر 5000 م"
+            image={BOX}
+            aspect="square"
+            price={{ byRequest: true }}
+            lines={['عمان']}
+            postedAt="منذ يوم"
+            stale
+            notice={{ label: 'تغيّر السعر', tone: 'waiting' }}
+            onPress={() => { setSavePresses((n) => n + 1); }}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['listing.noLonger'].text} ({removed})</span>
+        <div className="lab-grid-2">
+          <ListingCard
+            label="كراتين شحن مضلعة 40×30 سم"
+            image={BOX}
+            aspect="square"
+            state="unavailable"
+            onRemove={() => setRemoved((n) => n + 1)}
+          />
+          <ListingCard label="معاينة في المحرر" image={BOX} aspect="square" price={{ amount: 12.5 }} state="preview" />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['editor.photos'].text}</span>
+        <div className="lab-grid-2">
+          <ListingCard label="…" aspect="square" price={{ amount: 12.5 }} state="loading" />
+          <ListingCard label="…" aspect="square" price={{ amount: 12.5 }} state="loading" />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('market.miniRail')} ({savePresses + removed})</span>
+        <div className="lab-rail">
+          <ListingCard label="كراتين شحن مضلعة" image={BOX} size="mini" price={{ prefix: 'من', amount: 12.5 }} onPress={() => setSavePresses((n) => n + 1)} />
+          <ListingCard label="خيط بوليستر 5000 م" image={BOX} size="mini" price={{ amount: 2.75 }} onPress={() => setSavePresses((n) => n + 1)} />
+          <ListingCard label="أكياس تغليف شفافة" image={BOX} size="mini" price={{ prefix: 'من', amount: 4 }} onPress={() => setSavePresses((n) => n + 1)} />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full" role="status">
+        <span className="lab-label">{savePresses > 0 || removed > 0 ? `${t('state.opened')} ${savePresses + removed}` : t('state.empty')}</span>
+      </div>
+    </div>
+  );
+}
+
 function GalleryGarden() {
   const [idx, setIdx] = useState(0);
   const [navPresses, setNavPresses] = useState(0);
@@ -254,6 +327,8 @@ function MarketCompose() {
 
 export const marketSections: DomainSection[] = [
   { id: 'listing-card', name: t('lab.h.listingCard'), content: <ListingCardGarden /> },
+  /* A9 (السوق 2.1.1): بطاقة السوق بخياراتها */
+  { id: 'market-card', name: t('lab.h.marketCard'), content: <MarketCardGarden /> },
   { id: 'gallery', name: t('lab.h.gallery'), content: <GalleryGarden /> },
   { id: 'price-tier-table', name: t('lab.h.priceTierTable'), content: <PriceTierTableGarden /> },
   { id: 'supplier-header', name: t('lab.h.supplierHeader'), content: <SupplierHeaderGarden /> },

@@ -1,30 +1,67 @@
 /**
- * ListingCard — one offer in the market grid (BATCH2-SPECS §5.1).
+ * ListingCard — one offer in the market grid (BATCH2-SPECS §5.1 + MARKET
+ * 2.1.1).
  *
+ * Batch-2 form (button root) — unchanged:
  * - The 4:3 figure is reserved before load (ق1); photos crop center with
- *   the entity-image-edge inset; a small image centers on the well; none:
- *   the camera glyph in text-secondary centered on the well — an OWNER
- *   DECISION (REPORT-B fix round 2) amending §5.1's «EntityMark 44» well
- *   (the reviewer read the lone letter as an empty box; the supplier
- *   keeps its own mark in the line below, so nothing is lost).
+ *   the entity-image-edge inset; none: the camera glyph in text-secondary
+ *   centered on the well — an OWNER DECISION (REPORT-B fix round 2).
  * - Title body-strong 2 lines; the amount-row price (tiers say «من»);
- *   unavailable: a NEUTRAL badge replaces the price (no badge otherwise);
- *   visitor: LockedDetails — ق3: no number anywhere in the page.
- * - Screen reader: «طحين أبيض 50 كغ، 2 دينار و500 فلس للعبوة، مخبز
- *   الأصيل للجملة» (§5.1 item 7).
+ *   unavailable: a NEUTRAL badge replaces the price; visitor:
+ *   LockedDetails — ق3: no number anywhere in the page.
  * - Market prices are not project amounts: hidden mode leaves them.
+ *
+ * Market form (MARKET 2.1.1, A9 — any market option present) — a
+ * div role="link" root (the spec reads the card as a link with the full
+ * composed name) so the save button can nest over the photo:
+ * - aspect square: the square photo, ratio reserved before load (ق1);
+ *   failure/absence: the category icon 32 on the well — no empty space
+ *   (concept §8.6); at most THREE elements over the photo (decision 5):
+ *   the save button (top end, DriverCard's favorite pattern — 32
+ *   toast-bg circle, 48 touch zone, Fill alone carries the state, ق2:
+ *   never fires onPress), the verified badge (top start, the EntityMark
+ *   badge shape with its ring), the tag (bottom start, StatusBadge
+ *   neutral with the short label).
+ * - The price line's parts keep to themselves: the unit drops to its
+ *   own line alone, the amount is never clipped (ق3); «السعر عند
+ *   التواصل» replaces the whole line; `lines` ride one-line captions;
+ *   the time row ends with Truck 16 when it delivers; `stale` carries
+ *   ToneWaiting 14 + the hint; `notice` is a StatusBadge under.
+ * - `state="unavailable"`: the saved listing that is gone — grayscale
+ *   photo, the «لم يعد متاحاً» Prohibit tag, the price/lines/time rows
+ *   disappear, and «أزل» (a text sm button, only with `onRemove` — never
+ *   a dead button) takes their place; the card never opens (concept
+ *   §13.1). `state="preview"`: no press, no save, no focus.
+ * - `size="mini"`: the 120-wide card — photo 104, one-line title, the
+ *   prefix + amount alone in label-strong; nothing else rides it.
+ * - Large font: a container query on the CARD's width (never the font
+ *   ratio) turns it horizontal when the text column would drop under
+ *   size.listing-card-text-min (6em) — practically 360 at 150% and 320
+ *   at 125% (ق5); the em inside the query tracks the card's own
+ *   inherited font, proven on both engines.
+ * - Screen reader: «{title}، {price in words}، {lines}، {time}، {tag
+ *   fullLabel}، موثّق، يوصّل»; the save button: «احفظ الإعلان، {title}»
+ *   with aria-pressed.
  */
+import { useState } from 'react';
 import { t, getMoneyTexts } from '../../i18n/ar';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
 import { Money } from '../Money/index';
 import { formatMoney } from '../../lib/format-money';
 import { usePress } from '../../lib/use-press';
-import { CameraIcon } from '../../icons';
+import { CameraIcon, DeliveryIcon, EntityApprovedIcon, ProhibitIcon, SaveIcon, ToneWaitingIcon } from '../../icons';
+import { Button } from '../Button/index';
 import { EntityMark } from '../EntityMark/index';
 import { Skeleton } from '../Skeleton/index';
 import { StatusBadge } from '../StatusBadge/index';
-import type { ListingCardProps } from './ListingCard.types';
+import type { ListingCardProps, ListingPrice } from './ListingCard.types';
 import './ListingCard.css';
+
+/** The market price words: Money `detailed` (decision 26). */
+function priceAria(price: ListingPrice): string {
+  if (price.byRequest || price.amount === undefined) return t('listing.priceOnRequest');
+  return formatMoney(price.amount, { texts: getMoneyTexts() }).aria;
+}
 
 export function ListingCard({
   label,
@@ -33,10 +70,24 @@ export function ListingCard({
   tone = 'flat',
   supplier,
   image,
+  icon,
   unavailable = false,
   locked = false,
   onPress,
   state = 'idle',
+  aspect = '4:3',
+  price,
+  saved,
+  onSave,
+  verified = false,
+  tag,
+  lines,
+  postedAt,
+  delivers = false,
+  stale = false,
+  notice,
+  size = 'md',
+  onRemove,
   className,
   id,
   style,
@@ -44,9 +95,33 @@ export function ListingCard({
   ...rest
 }: ListingCardProps) {
   const loading = state === 'loading';
-  const { isPressed, pressProps } = usePress({ onPress, disabled: loading });
+  const marketUnavailable = state === 'unavailable';
+  const preview = state === 'preview';
+  const mini = size === 'mini';
+  const isSaved = saved ?? false;
+  /* The market form is active when any MARKET 2.1.1 option is present —
+     the batch-2 button form stays exactly as it was otherwise. */
+  const market = Boolean(
+    price
+    || tag
+    || notice
+    || saved !== undefined
+    || onSave
+    || verified
+    || lines !== undefined
+    || postedAt !== undefined
+    || delivers
+    || stale
+    || mini
+    || marketUnavailable
+    || preview,
+  );
+  const { isPressed, pressProps } = usePress({
+    onPress: () => onPress?.(),
+    disabled: loading || preview || marketUnavailable,
+  });
 
-  if (loading) {
+  if (loading && !market) {
     return (
       <div className="mds-listing-card mds-listing-card--loading" aria-busy="true" id={id} style={style}>
         <span className="mds-listing-card-figure"><Skeleton variant="body" /></span>
@@ -58,6 +133,196 @@ export function ListingCard({
     );
   }
 
+  /* ---------- the market form (MARKET 2.1.1) ---------- */
+  if (market) {
+    const rootClasses = [
+      'mds-listing-card',
+      'mds-listing-card--market',
+      aspect === 'square' || mini ? 'mds-listing-card--square' : '',
+      mini ? 'mds-listing-card--mini' : '',
+      marketUnavailable ? 'mds-listing-card--unavailable' : '',
+      preview ? 'mds-listing-card--preview' : '',
+      isPressed ? 'mds-listing-card--pressed' : '',
+      className,
+    ].filter(Boolean).join(' ');
+
+    /* Market loading: the square pulses in skeleton color, then FOUR
+       skeleton lines at the 72/48% widths (size.skeleton-widths). */
+    if (loading) {
+      return (
+        <div className={rootClasses} aria-busy="true" id={id} style={style} data-ds-check="listing-card" {...rest}>
+          <span className="mds-listing-card-figure mds-listing-card-figure--square">
+            <Skeleton variant="body" className="mds-listing-card-figure-filler" />
+          </span>
+          <span className="mds-listing-card-body">
+            <Skeleton variant="body" />
+            <Skeleton variant="body" />
+            <Skeleton variant="caption" />
+            <Skeleton variant="caption" />
+          </span>
+        </div>
+      );
+    }
+
+    const ariaName = [
+      label,
+      marketUnavailable ? t('listing.noLonger') : price ? priceAria(price) : '',
+      ...(marketUnavailable ? [] : (lines ?? [])),
+      marketUnavailable ? '' : (postedAt ?? ''),
+      tag && !marketUnavailable ? (tag.fullLabel ?? tag.label) : '',
+      verified ? t('listing.verifiedWord') : '',
+      delivers && !marketUnavailable ? t('listing.deliversWord') : '',
+    ].filter(Boolean).join(t('sr.listSeparator'));
+
+    /* The save button (the DriverCard favorite pattern): renders only
+       with an action or a saved state (#39: never a dead button), never
+       in preview or mini (mini has none by spec) — and not in the
+       unavailable card (its one action is «أزل»). ق2: its press never
+       fires the card's onPress. */
+    const saveButton = !preview && !mini && !marketUnavailable && (onSave || isSaved) ? (
+      <button
+        type="button"
+        className={['mds-listing-card-save', isSaved ? 'mds-listing-card-save--saved' : ''].filter(Boolean).join(' ')}
+        aria-pressed={isSaved}
+        aria-label={t('listing.saveOf', { name: label })}
+        onClick={(e) => {
+          e.stopPropagation();
+          onSave?.();
+        }}
+        onPointerDown={(e) => e.stopPropagation()}
+        onPointerUp={(e) => e.stopPropagation()}
+      >
+        {/* The Fill icon ALONE carries the saved state; the swap rides
+            opacity on the quick step (A8's motion.duration.xs). */}
+        <span className="mds-listing-card-save-icons" aria-hidden="true">
+          <SaveIcon size={20} className="mds-listing-card-save-icon-regular" />
+          <SaveIcon size={20} weight="fill" className="mds-listing-card-save-icon-filled" />
+        </span>
+      </button>
+    ) : null;
+
+    return (
+      <div
+        ref={ref as unknown as React.Ref<HTMLDivElement>}
+        id={id}
+        style={style}
+        className={rootClasses}
+        data-ds-check="listing-card"
+        {...(onPress && !marketUnavailable && !preview ? {
+          role: 'link',
+          tabIndex: 0,
+          'aria-label': ariaName,
+        } : {})}
+        {...pressProps}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && onPress && !marketUnavailable && !preview) {
+            e.preventDefault();
+            onPress?.();
+          }
+        }}
+        {...rest}
+      >
+        {/* The STACK carries the flip: the card is the container the query
+            reads (its own width), and a container query can never style
+            the container ITSELF — so the axis switch rides this inner
+            stack (the card keeps its padded shell around the row). */}
+        <span className="mds-listing-card-stack">
+          <span className={['mds-listing-card-figure', aspect === 'square' || mini ? 'mds-listing-card-figure--square' : ''].filter(Boolean).join(' ')}>
+          <MarketPhoto image={image} categoryIcon={icon} />
+          {saveButton}
+          {verified && !marketUnavailable && !preview && !mini ? (
+            /* The entity-approved badge — the EntityMark badge shape
+               (white circle + Fill 14 + surface ring), not a button. */
+            <span className="mds-listing-card-verified" aria-hidden="true">
+              <EntityApprovedIcon size={14} weight="fill" />
+            </span>
+          ) : null}
+          {(tag || marketUnavailable) && !preview && !mini ? (
+            <span className="mds-listing-card-tag">
+              <StatusBadge
+                tone="neutral"
+                label={marketUnavailable ? t('listing.noLonger') : tag!.label}
+                icon={marketUnavailable ? <ProhibitIcon size={14} /> : tag!.icon}
+              />
+            </span>
+          ) : null}
+        </span>
+        <span className="mds-listing-card-body">
+          {/* The tag's TWIN: the horizontal flip shows this one as the
+              text column's FIRST row (96 does not fit the tag over the
+              photo) and hides the one over the photo — one live node in
+              the a11y tree at a time (2.1.1's horizontal card). */}
+          {tag && !marketUnavailable && !preview && !mini ? (
+            <span className="mds-listing-card-tag-inline">
+              <StatusBadge tone="neutral" label={tag.label} icon={tag.icon} />
+            </span>
+          ) : null}
+          <span className="mds-listing-card-title">{label}</span>
+          {mini ? (
+            /* Mini: the prefix + amount alone (no unit) in label-strong. */
+            <span className="mds-listing-card-price mds-listing-card-price--mini">
+              {price?.prefix ? <span className="mds-listing-card-price-prefix mds-type-label-strong">{price.prefix}</span> : null}
+              {price?.amount !== undefined ? (
+                <span className="mds-listing-card-price-amount mds-type-label-strong" dir="ltr">
+                  {formatMoney(price.amount, { texts: getMoneyTexts() }).display}
+                </span>
+              ) : null}
+            </span>
+          ) : marketUnavailable ? (
+            /* The saved listing that is gone: the price/lines/time rows
+               disappear and «أزل» takes their place (concept §13.1) —
+               only with the app's action (#39). */
+            onRemove ? (
+              <Button variant="text" size="sm" className="mds-listing-card-remove" onPress={onRemove}>
+                {t('listing.remove')}
+              </Button>
+            ) : null
+          ) : price ? (
+            <span className="mds-listing-card-price mds-listing-card-price--market">
+              {price.byRequest || price.amount === undefined ? (
+                /* «السعر عند التواصل» replaces the whole line. */
+                <span className="mds-listing-card-price-onrequest mds-type-label-strong">{t('listing.priceOnRequest')}</span>
+              ) : (
+                <>
+                  {price.prefix ? <span className="mds-listing-card-price-prefix mds-type-caption">{price.prefix}</span> : null}
+                  {/* و-2 item 8: every amount rides Money — and market
+                      prices are NOT project amounts (9.9), so the
+                      provider reset keeps them visible (23.22). */}
+                  <AmountVisibilityProvider hidden={false}>
+                    <Money value={price.amount} mode="detailed" size="md" />
+                  </AmountVisibilityProvider>
+                  {price.unit ? <span className="mds-listing-card-price-unit mds-type-caption">{t('listing.perUnit', { unit: price.unit })}</span> : null}
+                </>
+              )}
+            </span>
+          ) : null}
+          {!mini && !marketUnavailable && lines ? lines.map((line, i) => (
+            <span className="mds-listing-card-line mds-type-caption" key={i}>{line}</span>
+          )) : null}
+          {!mini && !marketUnavailable && postedAt ? (
+            <span className="mds-listing-card-time mds-type-caption">
+              {postedAt}
+              {delivers ? <DeliveryIcon size={16} className="mds-listing-card-time-icon" aria-hidden="true" /> : null}
+            </span>
+          ) : null}
+          {!mini && !marketUnavailable && stale ? (
+            <span className="mds-listing-card-stale mds-type-caption">
+              <ToneWaitingIcon size={14} className="mds-listing-card-stale-icon" aria-hidden="true" />
+              {t('listing.staleHint')}
+            </span>
+          ) : null}
+          {!mini && !marketUnavailable && notice ? (
+            <span className="mds-listing-card-notice">
+              <StatusBadge tone={notice.tone} label={notice.label} icon={notice.icon} />
+            </span>
+          ) : null}
+        </span>
+        </span>
+      </div>
+    );
+  }
+
+  /* ---------- the batch-2 form (unchanged) ---------- */
   const ariaLabel = [
     label,
     unavailable ? t('listing.unavailable') : locked ? '' :
@@ -68,7 +333,7 @@ export function ListingCard({
 
   return (
     <button
-      ref={ref}
+      ref={ref as unknown as React.Ref<HTMLButtonElement>}
       type="button"
       id={id}
       style={style}
@@ -124,5 +389,41 @@ export function ListingCard({
         ) : null}
       </span>
     </button>
+  );
+}
+
+/** The market photo: rides until it FAILS; failure/absence carries the
+ *  category icon 32 on the well (concept §8.6: no empty space) — the
+ *  camera glyph only when the app passed no icon. */
+function MarketPhoto({ image, categoryIcon }: { image?: string; categoryIcon?: React.ReactNode }) {
+  const [photoState, setPhotoState] = useState<'loading' | 'loaded' | 'failed'>(
+    image ? 'loading' : 'failed',
+  );
+  const [lastSrc, setLastSrc] = useState(image);
+  if (lastSrc !== image) {
+    setLastSrc(image);
+    setPhotoState(image ? 'loading' : 'failed');
+  }
+  if (image && photoState !== 'failed') {
+    return (
+      <img
+        className="mds-media-fill"
+        src={image}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        onLoad={() => setPhotoState('loaded')}
+        onError={() => setPhotoState('failed')}
+      />
+    );
+  }
+  return (
+    <span className="mds-listing-card-figure-fallback" aria-hidden="true">
+      {categoryIcon ? (
+        <span className="mds-listing-card-figure-category">{categoryIcon}</span>
+      ) : (
+        <CameraIcon size={24} className="mds-listing-card-figure-empty" />
+      )}
+    </span>
   );
 }

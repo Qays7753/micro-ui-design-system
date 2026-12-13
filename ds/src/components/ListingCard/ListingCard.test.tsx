@@ -1,7 +1,29 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
+import { CatMaterialsIcon } from '../../icons';
 import { ListingCard } from './ListingCard';
+
+const CSS = readFileSync(join(__dirname, 'ListingCard.css'), 'utf8');
+
+/* The shared market specimen: every option at once (the concept §9's
+   product card). */
+const MARKET = {
+  label: 'كراتين شحن مضلعة 40×30 سم',
+  image: 'https://picsum.photos/seed/box/288/288',
+  aspect: 'square' as const,
+  price: { prefix: ar['listing.from'].text, amount: 12.5, unit: 'الكرتونة' },
+  lines: ['أقل طلب: 10 كراتين', 'خلدا، عمان'],
+  postedAt: 'منذ 3 ساعات',
+  delivers: true,
+  verified: true,
+  tag: { label: 'جديد', fullLabel: 'إعلان جديد', icon: undefined },
+  /* A pressable market card reads as a link; without onPress the card
+     renders inert (never a dead link). */
+  onPress: () => {},
+};
 
 describe('ListingCard (BATCH2-SPECS §5.1)', () => {
   it('renders title, price with unit and supplier', () => {
@@ -47,5 +69,218 @@ describe('ListingCard (BATCH2-SPECS §5.1)', () => {
     const label = screen.getByRole('button').getAttribute('aria-label') ?? '';
     expect(label).toContain('طحين أبيض 50 كغ');
     expect(label).toContain('مخبز الأصيل للجملة');
+  });
+
+  it('the batch-2 form keeps its BUTTON root when no market option is present', () => {
+    render(<ListingCard label="أ" value={2} caption="عبوة" />);
+    expect(screen.getByRole('button')).not.toBeNull();
+  });
+});
+
+describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
+  it('the market card reads as a LINK with the full composed name', () => {
+    render(<ListingCard {...MARKET} />);
+    const link = screen.getByRole('link');
+    const label = link.getAttribute('aria-label') ?? '';
+    expect(label).toContain('كراتين شحن مضلعة 40×30 سم');
+    // the price in words (detailed, decision 26)
+    expect(label).toContain('دينار');
+    expect(label).toContain('فلس');
+    // أقل طلب + المنطقة والمدينة + الوقت
+    expect(label).toContain('أقل طلب: 10 كراتين');
+    expect(label).toContain('خلدا، عمان');
+    expect(label).toContain('منذ 3 ساعات');
+    // the tag's fullLabel + موثّق + يوصّل
+    expect(label).toContain('إعلان جديد');
+    expect(label).toContain(ar['listing.verifiedWord'].text);
+    expect(label).toContain(ar['listing.deliversWord'].text);
+  });
+
+  it('ق2: the save button never fires the card onPress — onSave answers', () => {
+    const onPress = vi.fn();
+    const onSave = vi.fn();
+    const { container } = render(<ListingCard {...MARKET} onPress={onPress} onSave={onSave} />);
+    const save = container.querySelector('.mds-listing-card-save') as HTMLElement;
+    expect(save).not.toBeNull();
+    fireEvent.click(save);
+    expect(onSave).toHaveBeenCalledTimes(1);
+    expect(onPress).not.toHaveBeenCalled();
+  });
+
+  it('the save button: «احفظ الإعلان، {title}» + aria-pressed, the Fill alone carries the state', () => {
+    const { container } = render(<ListingCard {...MARKET} onSave={() => {}} saved />);
+    const save = container.querySelector('.mds-listing-card-save') as HTMLElement;
+    expect(save.getAttribute('aria-pressed')).toBe('true');
+    expect(save.getAttribute('aria-label')).toContain(ar['listing.saveOf'].text.replace('{name}', MARKET.label));
+    expect(save.className).toContain('mds-listing-card-save--saved');
+  });
+
+  it('no onSave and not saved: NO save button at all (#39: never a dead button)', () => {
+    const { container } = render(<ListingCard {...MARKET} />);
+    expect(container.querySelector('.mds-listing-card-save')).toBeNull();
+  });
+
+  it('ق4: at most THREE elements over the photo — save + verified + tag and nothing more', () => {
+    const { container } = render(<ListingCard {...MARKET} onSave={() => {}} />);
+    const figure = container.querySelector('.mds-listing-card-figure') as HTMLElement;
+    const overlays = Array.from(figure.children).filter(
+      (c) => !(c as HTMLElement).classList.contains('mds-media-fill'),
+    );
+    expect(overlays.length).toBe(3);
+  });
+
+  it('the verified badge and the tag are not buttons', () => {
+    const { container } = render(<ListingCard {...MARKET} onSave={() => {}} />);
+    expect(container.querySelectorAll('.mds-listing-card-figure button').length).toBe(1); // the save alone
+  });
+
+  it('the tag twin rides the text column for the horizontal card (both stay in the DOM; CSS picks one)', () => {
+    const { container } = render(<ListingCard {...MARKET} />);
+    expect(container.querySelectorAll('.mds-listing-card-tag').length).toBe(1);
+    expect(container.querySelectorAll('.mds-listing-card-tag-inline').length).toBe(1);
+  });
+
+  it('ق1: the square ratio is reserved by CSS before load — 1/1 on the square figure', () => {
+    const { container } = render(<ListingCard {...MARKET} />);
+    expect(container.querySelector('.mds-listing-card-figure--square')).not.toBeNull();
+    expect(CSS).toContain('.mds-listing-card-figure--square');
+    const rule = CSS.match(/\.mds-listing-card-figure--square\s*\{[^}]*aspect-ratio:\s*1\s*\/\s*1/);
+    expect(rule).not.toBeNull();
+  });
+
+  it('ق3: the price parts never break inside — nowrap parts, wrapping row, unit drops alone', () => {
+    const { container } = render(<ListingCard {...MARKET} />);
+    expect(container.querySelector('.mds-listing-card-price--market')).not.toBeNull();
+    // the parts carry nowrap and the row wraps (the unit drops alone)
+    expect(CSS).toMatch(/\.mds-listing-card-price--market\s*\{[^}]*flex-wrap:\s*wrap/);
+    expect(CSS).toMatch(/\.mds-listing-card-price-unit[^{]*\{[^}]*white-space:\s*nowrap/);
+    expect(CSS).toMatch(/\.mds-listing-card-price--market \.mds-money\s*\{[^}]*white-space:\s*nowrap/);
+  });
+
+  it('ق3: the Money amount rides Money detailed (decision 26) — three decimals', () => {
+    const { container } = render(<ListingCard {...MARKET} />);
+    expect(container.textContent).toContain('12.500');
+  });
+
+  it('«السعر عند التواصل» replaces the whole price line', () => {
+    const { container } = render(
+      <ListingCard {...MARKET} price={{ byRequest: true }} lines={undefined} />,
+    );
+    expect(container.textContent).toContain(ar['listing.priceOnRequest'].text);
+    expect(container.querySelector('.mds-money')).toBeNull();
+  });
+
+  it('the lines are one-line captions and the time row ends with Truck 16', () => {
+    const { container } = render(<ListingCard {...MARKET} />);
+    expect(container.textContent).toContain('أقل طلب: 10 كراتين');
+    const time = container.querySelector('.mds-listing-card-time') as HTMLElement;
+    expect(time.querySelector('svg')).not.toBeNull();
+  });
+
+  it('stale: ToneWaiting 14 + the hint caption', () => {
+    const { container } = render(<ListingCard {...MARKET} stale />);
+    expect(container.textContent).toContain(ar['listing.staleHint'].text);
+    expect(container.querySelector('.mds-listing-card-stale svg')).not.toBeNull();
+  });
+
+  it('notice: a StatusBadge under the price with its tone', () => {
+    const { container } = render(
+      <ListingCard {...MARKET} notice={{ label: 'تغيّر السعر', tone: 'waiting' }} />,
+    );
+    expect(container.textContent).toContain('تغيّر السعر');
+  });
+
+  it('the failed photo carries the category icon 32 on the well — no empty space (concept §8.6)', () => {
+    const { container } = render(<ListingCard {...MARKET} icon={<CatMaterialsIcon />} />);
+    const img = container.querySelector('.mds-listing-card-figure img');
+    fireEvent.error(img as HTMLElement);
+    expect(container.querySelector('.mds-listing-card-figure-category')).not.toBeNull();
+    // the forced 32 (the entity mark's 32 scale)
+    expect(CSS).toMatch(/\.mds-listing-card-figure-fallback svg\s*\{[^}]*var\(--mds-size-entity-32\)/);
+  });
+
+  it('state=unavailable: grayscale photo, the Prohibit tag «لم يعد متاحاً», the rows disappear, «أزل» replaces them — and the card NEVER opens', () => {
+    const onRemove = vi.fn();
+    const onPress = vi.fn();
+    const { container } = render(
+      <ListingCard {...MARKET} state="unavailable" onRemove={onRemove} onPress={onPress} />,
+    );
+    expect(container.querySelector('.mds-listing-card--unavailable')).not.toBeNull();
+    expect(container.textContent).toContain(ar['listing.noLonger'].text);
+    // the price/lines/time rows are gone
+    expect(container.querySelector('.mds-money')).toBeNull();
+    expect(container.textContent).not.toContain('أقل طلب');
+    expect(container.textContent).not.toContain('منذ 3 ساعات');
+    // no link role at all — the card does not open (concept §13.1)
+    expect(screen.queryByRole('link')).toBeNull();
+    // «أزل» answers (the ds Button rides pointer events — jsdom fires no
+    // pointer on click, so the press walks down/up like the Button tests)
+    const remove = screen.getByText(ar['listing.remove'].text).closest('button') as HTMLElement;
+    fireEvent.pointerDown(remove);
+    fireEvent.pointerUp(remove);
+    expect(onRemove).toHaveBeenCalledTimes(1);
+    expect(onPress).not.toHaveBeenCalled();
+  });
+
+  it('state=unavailable without onRemove: no dead «أزل» button (#39)', () => {
+    const { container } = render(<ListingCard {...MARKET} state="unavailable" />);
+    expect(container.querySelector('.mds-listing-card-remove')).toBeNull();
+  });
+
+  it('state=preview: no press, no save, no focus, no role', () => {
+    const { container } = render(<ListingCard {...MARKET} state="preview" onSave={() => {}} />);
+    expect(screen.queryByRole('link')).toBeNull();
+    expect(container.querySelector('.mds-listing-card-save')).toBeNull();
+    const root = container.querySelector('.mds-listing-card') as HTMLElement;
+    expect(root.getAttribute('tabindex')).toBeNull();
+  });
+
+  it('market loading: the SQUARE skeleton photo + four skeleton lines', () => {
+    const { container } = render(
+      <ListingCard {...MARKET} state="loading" label="…" />,
+    );
+    expect(container.querySelectorAll('.mds-skeleton').length).toBe(5);
+    expect(container.querySelector('.mds-listing-card-figure--square')).not.toBeNull();
+    expect(container.querySelector('.mds-listing-card-figure-filler')).not.toBeNull();
+  });
+
+  it('mini: 120 wide, no overlays, one-line title, prefix + amount alone in label-strong, no unit', () => {
+    const { container } = render(
+      <ListingCard {...MARKET} size="mini" verified tag={{ label: 'جديد' }} />,
+    );
+    const root = container.querySelector('.mds-listing-card') as HTMLElement;
+    expect(root.className).toContain('mds-listing-card--mini');
+    expect(container.querySelector('.mds-listing-card-save')).toBeNull();
+    expect(container.querySelector('.mds-listing-card-verified')).toBeNull();
+    expect(container.querySelector('.mds-listing-card-tag')).toBeNull();
+    expect(container.textContent).toContain('من');
+    expect(container.textContent).toContain('12.500');
+    expect(container.textContent).not.toContain('/ الكرتونة');
+    expect(CSS).toMatch(/\.mds-listing-card--mini\s*\{[^}]*var\(--mds-size-listing-mini-width\)/);
+    expect(CSS).toMatch(/\.mds-listing-card-price--mini\s*\{[^}]*var\(--mds-type-label-strong-font\)/);
+  });
+
+  it('ق5: the horizontal flip is a container query on the CARD width with the 6em threshold (never the font ratio)', () => {
+    expect(CSS).toContain('container-type: inline-size');
+    // the LITERAL threshold (no var(): an em through a custom property
+    // freezes at the declaring element's font — measured, the var form
+    // never flips); the literal tracks the card's own font. The 8px/4px
+    // are space-8/space-4 spelled out (the file's allowlisted values).
+    const query = CSS.match(/@container \(max-width: calc\(6em \+ 2 \* 8px \+ 2 \* 4px\)\)/);
+    expect(query).not.toBeNull();
+    // the flip never touches the mini card, and the axis switch rides the
+    // inner STACK (a container query can never style the container itself)
+    expect(CSS).toMatch(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\) \.mds-listing-card-stack\s*\{[^}]*flex-direction:\s*row/);
+  });
+
+  it('the horizontal flip rides the card: the 96 photo (radius.inset) + 12 + the text column', () => {
+    expect(CSS).toMatch(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\) \.mds-listing-card-figure--square\s*\{[^}]*var\(--mds-size-photo-tile\)/);
+    expect(CSS).toMatch(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\) \.mds-listing-card-figure--square\s*\{[^}]*var\(--mds-radius-inset\)/);
+    expect(CSS).toMatch(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\) \.mds-listing-card-body\s*\{[^}]*var\(--mds-space-12\)/);
+  });
+
+  it('the market root keeps the press paint and the focus ring of the shared rules', () => {
+    expect(CSS).toMatch(/\.mds-listing-card--market:active[^{]*\{[^}]*var\(--mds-motion-press-in-scale-surface\)/);
+    expect(CSS).toMatch(/\.mds-listing-card--market:focus-visible\s*\{[^}]*var\(--mds-color-role-focus-ring\)/);
   });
 });
