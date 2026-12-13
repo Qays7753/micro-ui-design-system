@@ -97,27 +97,27 @@
               border-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
 }
 
-/* The selected chip: brand-selected-bg fill, brand-anchor label-strong and
-   the ✓ 16 (SelectedIcon) — selection is never color alone (9.1, 23.2).
-   The closure round's repair: the TYPOGRAPHY and the anchor color ride
-   the chip's own box (the label inherits them — they never painted on
-   the empty ::after, so the selected label had lost its strong weight
-   and anchor color); the fill and the border stay on the drawn pill. */
+/* The selected chip (A14, Decision 49 / Y7): the anchor FILL with
+   on-anchor text and the ✓ 16 — «مختار» = brand-anchor background
+   everywhere in the library (SlotPicker, WeekStrip, MonthGrid — and
+   now the chips), pressed with brand-anchor-pressed, NO border on
+   the selected pill («بلا حد»). Two channels at least (Y7): the fill
+   change AND the ✓ glyph. */
 .mds-filter-chip--selected {
   font-family: var(--mds-type-label-strong-font);
   font-size: var(--mds-type-label-strong-size);
   line-height: var(--mds-type-label-strong-line);
   font-weight: var(--mds-type-label-strong-weight);
-  color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
 }
 
 .mds-filter-chip--selected::after {
-  border-color: var(--mds-color-brand-selected-bg);
-  background-color: var(--mds-color-brand-selected-bg);
+  border-color: var(--mds-color-brand-anchor);
+  background-color: var(--mds-color-brand-anchor);
 }
 
 .mds-filter-chip-check {
-  color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
 }
 
 /* The label and the ✓ paint ABOVE the drawn pill (the repair round):
@@ -161,7 +161,7 @@
 .mds-filter-chip--selected:active,
 .mds-filter-chip--selected[data-pressed],
 .mds-filter-chip--pressed.mds-filter-chip--selected {
-  background-color: var(--mds-color-brand-selected-pressed);
+  background-color: var(--mds-color-brand-anchor-pressed);
 }
 
 .mds-filter-chip:active::after,
@@ -173,8 +173,8 @@
 .mds-filter-chip--selected:active::after,
 .mds-filter-chip--selected[data-pressed]::after,
 .mds-filter-chip--pressed.mds-filter-chip--selected::after {
-  border-color: var(--mds-color-brand-selected-pressed);
-  background-color: var(--mds-color-brand-selected-pressed);
+  border-color: var(--mds-color-brand-anchor-pressed);
+  background-color: var(--mds-color-brand-anchor-pressed);
 }
 
 /* Hover only on fine pointers, same color as the press (23.2). */

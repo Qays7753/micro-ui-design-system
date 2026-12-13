@@ -41,21 +41,29 @@
     border-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
 }
 
-/* The thumb 24, offset 4 inside the track; slides motion.quick. */
+/* The thumb (A14/Y7, Decision 49): OFF is the SMALL 16 circle
+   (size.toggle-thumb-off) in border-field 8 from the track's start —
+   the old white-on-white 24 circle read as an empty field (1:1). The
+   switch to ON GROWS it 16→24 (white on brand-anchor) over
+   motion.quick, so the state change carries a SHAPE channel beside
+   color; it slides to the END with the same quick motion. */
 .mds-toggle-thumb {
   position: absolute;
-  inset-inline-start: var(--mds-space-4);
+  inset-inline-start: var(--mds-space-8);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: var(--mds-size-toggle-thumb);
-  block-size: var(--mds-size-toggle-thumb);
+  inline-size: var(--mds-size-toggle-thumb-off);
+  block-size: var(--mds-size-toggle-thumb-off);
   border-radius: var(--mds-radius-full);
-  background: var(--mds-color-surface);
+  background: var(--mds-color-border-field);
   box-shadow: none;
-  color: var(--mds-color-brand-anchor);
-  transition: inset-inline-start var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
-    background-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+  color: transparent;
+  transition: inline-size var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
+    block-size var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
+    inset-inline-start var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
+    background-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
+    color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
 }
 
 /* §1.7-2: the check rides the thumb ONLY on the ON state (the OFF thumb is
@@ -76,6 +84,10 @@
 
 .mds-toggle--selected .mds-toggle-thumb {
   inset-inline-start: calc(100% - var(--mds-size-toggle-thumb) - var(--mds-space-4));
+  inline-size: var(--mds-size-toggle-thumb);
+  block-size: var(--mds-size-toggle-thumb);
+  background: var(--mds-color-surface);
+  color: var(--mds-color-brand-anchor);
 }
 
 .mds-toggle:active .mds-toggle-track {

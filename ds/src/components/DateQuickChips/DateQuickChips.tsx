@@ -24,7 +24,7 @@
  */
 import { useState } from 'react';
 import { t } from '../../i18n/ar';
-import { CalendarIcon } from '../../icons';
+import { CalendarIcon, SelectedIcon } from '../../icons';
 import { usePress } from '../../lib/use-press';
 import { MonthSheet } from '../DatePicker/index';
 import type { DateQuickChipOption } from './DateQuickChips.types';
@@ -164,6 +164,9 @@ function QuickChip({
       data-ds-exempt={disabled ? undefined : ''}
       {...pressProps}
     >
+      {selected ? (
+        <SelectedIcon size={16} className="mds-filter-chip-check" />
+      ) : null}
       <span className="mds-filter-chip-label">{item.label}</span>
     </button>
   );
@@ -210,7 +213,10 @@ function OtherChip({
       {...pressProps}
     >
       {selected ? (
-        <span className="mds-filter-chip-label mds-date-quick-chip-date">{customDate}</span>
+        <>
+          <SelectedIcon size={16} className="mds-filter-chip-check" />
+          <span className="mds-filter-chip-label mds-date-quick-chip-date">{customDate}</span>
+        </>
       ) : (
         <>
           <CalendarIcon size={16} className="mds-date-quick-chip-icon" />

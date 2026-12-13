@@ -9,7 +9,10 @@
   gap: var(--mds-layout-segmented-padding);
   width: 100%;
   padding: var(--mds-layout-segmented-padding);
+  /* A14/Y7 (Decision 49): the track's frame is surface-edge — the old
+     track color melted into the page (1.1:1). */
   background-color: var(--mds-color-track);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-full);
 }
 
@@ -31,8 +34,11 @@
   font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);
   line-height: var(--mds-type-label-line);
+  /* A14/Y7: type.label is 12? no — label = 14/20/500: the unselected
+     name rides text-secondary at weight 500, the selected text-primary
+     at 600 — the 3.07:1 pair the addendum measured. */
   font-weight: var(--mds-type-label-weight);
-  color: var(--mds-color-text-primary);
+  color: var(--mds-color-text-secondary);
   cursor: pointer;
   transition: background-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease),
               border-color var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
@@ -79,6 +85,7 @@
   font-size: var(--mds-type-label-strong-size);
   line-height: var(--mds-type-label-strong-line);
   font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
 }
 
 /* Leading icon (20, at the start) inherits the segment color (23.3). */

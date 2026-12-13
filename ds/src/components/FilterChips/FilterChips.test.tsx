@@ -160,7 +160,8 @@ describe('FilterChips drawn-pill repairs (the closure round — measured after #
     const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
     const boxRule = css.match(/\.mds-filter-chip--selected \{[^}]*\}/s)?.[0] ?? '';
     expect(boxRule).toContain('font-weight: var(--mds-type-label-strong-weight)');
-    expect(boxRule).toContain('color: var(--mds-color-brand-anchor)');
+    // A14 (Decision 49): on-anchor text on the anchor fill.
+    expect(boxRule).toContain('color: var(--mds-color-on-anchor)');
     // the typography never sat on the empty ::after — it painted nothing
     const afterRule = css.match(/\.mds-filter-chip--selected::after \{[^}]*\}/s)?.[0] ?? '';
     expect(afterRule).not.toMatch(/^\s*(font-weight|font-family|color)\s*:/m);
@@ -178,7 +179,7 @@ describe('FilterChips press visibility (the closure round — ds-states measured
     const boxRule = css.match(/\.mds-filter-chip:active,([^}]*)\}/s)?.[0] ?? '';
     expect(boxRule).toContain('background-color: var(--mds-color-surface-pressed)');
     const selRule = css.match(/\.mds-filter-chip--selected:active,([^}]*)\}/s)?.[0] ?? '';
-    expect(selRule).toContain('background-color: var(--mds-color-brand-selected-pressed)');
+    expect(selRule).toContain('background-color: var(--mds-color-brand-anchor-pressed)');
   });
 
   it('the rest-selected box rule stays fill-free — the fill lives on the drawn pill', () => {
