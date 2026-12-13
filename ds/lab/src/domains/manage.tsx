@@ -124,7 +124,7 @@ function LedgerRowGarden() {
           row-with-mark anatomy (the default keeps NO mark exactly, C5). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
         <Surface>
-          <LedgerRow label="بيع أو طلب" caption={['سلمى الحوراني', 'نقد']} amount={{ value: 25, direction: 'in' }} mark="سلمى الحوراني" />
+          <LedgerRow label="بيع أو طلب" caption={['سلمى الحوراني', 'نقد']} amount={{ value: 25, direction: 'in' }} />
         </Surface>
       </div>
     </div>
@@ -149,7 +149,7 @@ function BalanceRowGarden() {
           default keeps NO mark exactly (C5). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
         <Surface>
-          <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} mark="سلمى الحوراني" />
+          <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} />
         </Surface>
       </div>
     </div>

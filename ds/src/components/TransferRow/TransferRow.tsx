@@ -44,9 +44,10 @@ export function TransferRow({
   if (state === 'loading') {
     return (
       <div className="mds-transfer-row mds-transfer-row--loading mds-object-row" aria-busy="true" id={id} style={style} ref={ref as React.Ref<HTMLDivElement>}>
-        <EntityMark>
+        {/* C5 (#62): the loading row skeletons the bare icon slot. */}
+        <span className="mds-transfer-row-icon mds-transfer-row-icon--loading" aria-hidden="true">
           <Skeleton variant="mark" />
-        </EntityMark>
+        </span>
         {/* Shared object-row text/end (VISUAL-REVIEW-B item 6): same
             loading-row collapse as MovementRow — the shared classes carry
             flex: 1 so the skeleton fills the row. */}
@@ -93,12 +94,16 @@ export function TransferRow({
       {...pressProps}
       {...rest}
     >
-      <EntityMark value={mark}>
-        {/* A7 (`mark`†): the party's letter through `value` when the host
-            opts in; the transfer icon (the default) stays C5's operational
-            form — `children` takes precedence, so the letter rides `value`. */}
-        {mark === undefined ? <TransferIcon size={24} /> : null}
-      </EntityMark>
+      {mark !== undefined ? (
+        /* A7 (`mark`†): the party's real entity mark when the host opts in. */
+        <EntityMark value={mark} />
+      ) : (
+        /* C5 (owner decision 2026-12-13, DIAGNOSIS #62): the transfer icon
+           is information — bare, NO EntityMark, size 20, text-secondary. */
+        <span className="mds-transfer-row-icon" aria-hidden="true">
+          <TransferIcon size={20} />
+        </span>
+      )}
       <span className="mds-object-row-text">
         <span className="mds-object-row-title mds-type-body-strong">
           {/* One line, ellipsized from the END: the first fund name stays
