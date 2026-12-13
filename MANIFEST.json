@@ -850,7 +850,7 @@
   "tools/ds-gates/ds-signal.py": "0b24f8d7e59a7f79d1d914935a896248a98712b383d7f1884dd55649bd6a3aa1",
   "tools/ds-gates/ds-small-screen.py": "0ff828a237101500d23d364572e4467bd1f3c3889a5d738ebf8fb8c369ec4805",
   "tools/ds-gates/ds-standalone-mode.py": "931a9a58bce7b893270b86f49326d09751d1985da2ed214cff04faa88b8c4e9f",
-  "tools/ds-gates/ds-states.py": "2ec195ac05cb0b51b04fae42964d51929bcdef128954a5af5241dc2a3df6b7c6",
+  "tools/ds-gates/ds-states.py": "4a894d25cd02c957a20923d3ec49c5627c1f6860f409a12962be6497e77118e9",
   "tools/ds-gates/ds-structure.py": "8ddaeb1d8986d78f73c7f373f72e9b0f298ad08c44abd94c95d2b5a4139d3872",
   "tools/ds-gates/ds-tabular.py": "b3c8d78a480401206a70467ffb2a5e66946edf6fa8a1fe574c062d580c65422a",
   "tools/ds-gates/fixtures/design-standard-check/bad/component-x/README.md": "046446b78308fce40b89145224f8e32f4bebbf08b90d53155d32cfce5b62ac33",
