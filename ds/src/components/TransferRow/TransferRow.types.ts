@@ -11,9 +11,11 @@
 import type { ButtonHTMLAttributes, Ref } from 'react';
 import type { MoneyInput } from '../../lib/format-money';
 import type { DataState } from '../../lib/types';
+import type { RowMotionProps } from '../../motion/row-motion';
 
 export interface TransferRowProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onPress' | 'onLongPress' | 'value'> {
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onPress' | 'onLongPress' | 'value'>,
+    RowMotionProps {
   /** The source fund name («درج الكاش»). */
   from: string;
   /** The destination fund name («الحساب البنكي»). */

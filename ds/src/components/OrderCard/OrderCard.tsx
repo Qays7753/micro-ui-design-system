@@ -29,6 +29,7 @@ import { EntityMark } from '../EntityMark/index';
 import { Money } from '../Money/index';
 import { Skeleton } from '../Skeleton/index';
 import { StatusBadge } from '../StatusBadge/index';
+import { rowMotionAnimationEnd, rowMotionAttrs, useRowLandedEnd } from '../../motion/row-motion';
 import type { OrderCardProps } from './OrderCard.types';
 import './OrderCard.css';
 
@@ -48,6 +49,10 @@ export function OrderCard({
   action,
   onPress,
   state = 'idle',
+  landed,
+  onLandedEnd,
+  presence,
+  onPresenceEnd,
   className,
   id,
   style,
@@ -60,6 +65,9 @@ export function OrderCard({
      (:disabled) answers, and usePress does not arm a dead card. */
   const dead = loading || cancelled;
   const { isPressed, pressProps } = usePress({ onPress, disabled: dead });
+  // ح26 (A10): the ladder's landing light (the addendum §2.2) — the
+  // timer owns onLandedEnd at hold+fade exactly (ق1).
+  useRowLandedEnd(landed, onLandedEnd);
 
   if (loading) {
     return (
@@ -106,6 +114,8 @@ export function OrderCard({
       className={classes}
       aria-label={ariaLabel}
       data-ds-check="order-card"
+      {...rowMotionAttrs({ id, landed, presence })}
+      onAnimationEnd={rowMotionAnimationEnd(onPresenceEnd)}
       disabled={dead || undefined}
       {...pressProps}
       {...rest}

@@ -302,8 +302,8 @@ describe('Money ح17 — the value swap (A10, the addendum §5-ب)', () => {
     const { container } = render(<Money value="35.5" />);
     const visual = container.querySelector('.mds-money-visual')!;
     expect(visual.getAttribute('data-ds-value-swap')).toBeNull();
-    expect(container.querySelector('.mds-value-swap__old')).toBeNull();
-    expect(container.querySelector('.mds-value-swap__flash')).toBeNull();
+    expect(container.querySelector('.mds-value-swap-old')).toBeNull();
+    expect(container.querySelector('.mds-value-swap-flash')).toBeNull();
   });
 
   it('swaps on a real increase: the old layer paints the PREVIOUS value, the direction reads up (ق2)', () => {
@@ -311,11 +311,11 @@ describe('Money ح17 — the value swap (A10, the addendum §5-ب)', () => {
     rerender(<Money value="40.25" />);
     const visual = container.querySelector('.mds-money-visual')!;
     expect(visual.getAttribute('data-ds-value-swap')).toBe('up');
-    const old = container.querySelector('.mds-value-swap__old')!;
-    const now = container.querySelector('.mds-value-swap__new')!;
+    const old = container.querySelector('.mds-value-swap-old')!;
+    const now = container.querySelector('.mds-value-swap-new')!;
     expect(old.querySelector('.mds-money-value')?.textContent).toBe('35.500');
     expect(now.querySelector('.mds-money-value')?.textContent).toBe('40.250');
-    expect(container.querySelector('.mds-value-swap__flash')).not.toBeNull();
+    expect(container.querySelector('.mds-value-swap-flash')).not.toBeNull();
   });
 
   it('swaps down on a decrease (ق2: the decrease comes from above)', () => {
@@ -333,7 +333,7 @@ describe('Money ح17 — the value swap (A10, the addendum §5-ب)', () => {
   it('keeps the previous FORMATTED value in the old layer — never the comparable number', () => {
     const { container, rerender } = render(<Money value="12450.125" />);
     rerender(<Money value="13000" />);
-    const old = container.querySelector('.mds-value-swap__old')!;
+    const old = container.querySelector('.mds-value-swap-old')!;
     expect(old.querySelector('.mds-money-value')?.textContent).toBe('12,450.125');
   });
 
@@ -369,7 +369,7 @@ describe('Money ح17 — the value swap (A10, the addendum §5-ب)', () => {
     );
     // the shown round paints 55 with no swap — the hidden change tracked silently.
     expect(container.querySelector('.mds-money-visual')!.getAttribute('data-ds-value-swap')).toBeNull();
-    expect(container.querySelector('.mds-value-swap__old')).toBeNull();
+    expect(container.querySelector('.mds-value-swap-old')).toBeNull();
   });
 
   it('clears the layers after the flash window — no old number stays in the DOM', () => {
@@ -380,8 +380,8 @@ describe('Money ح17 — the value swap (A10, the addendum §5-ب)', () => {
       act(() => {
         vi.advanceTimersByTime(1040);
       });
-      expect(container.querySelector('.mds-value-swap__old')).toBeNull();
-      expect(container.querySelector('.mds-value-swap__flash')).toBeNull();
+      expect(container.querySelector('.mds-value-swap-old')).toBeNull();
+      expect(container.querySelector('.mds-value-swap-flash')).toBeNull();
     } finally {
       vi.useRealTimers();
     }

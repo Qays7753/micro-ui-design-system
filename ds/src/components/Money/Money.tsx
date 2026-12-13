@@ -22,8 +22,7 @@ import { useEffect } from 'react';
 import { getMoneyTexts, t } from '../../i18n/ar';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { formatMoney, type MoneyInput, type MoneyResult } from '../../lib/format-money';
-import { normalizeAmount } from '../../lib/normalize-amount';
-import { useValueSwap } from '../../motion/use-value-swap';
+import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
 import type { ReactNode } from 'react';
 import type { MoneyProps } from './Money.types';
 import './Money.css';
@@ -77,7 +76,7 @@ export function Money({
   // loading skeleton own their own rounds and never re-arm the swap. The
   // old layer paints the PREVIOUS raw value (a formatted string stays
   // formatted; the comparable only reads the direction).
-  const swap = useValueSwap<MoneyInput>(swapComparable(value), {
+  const swap = useValueSwap<MoneyInput>(amountComparable(value), {
     enabled: !hidden && state !== 'loading',
     raw: value,
   });
@@ -135,35 +134,18 @@ export function Money({
         {...swap.attrs}
       >
         {swap.n !== null ? (
-          <span className="mds-money-visual mds-value-swap__old" key={`o${swap.n}`}>
+          <span className="mds-money-visual mds-value-swap-old" key={`o${swap.n}`}>
             {renderVisual(swap.from ?? null)}
           </span>
         ) : null}
-        <span className="mds-money-visual mds-value-swap__new" key={`n${swap.n ?? 0}`}>
+        <span className="mds-money-visual mds-value-swap-new" key={`n${swap.n ?? 0}`}>
           {renderVisual(value)}
         </span>
-        {swap.n !== null ? <span className="mds-value-swap__flash" key={`f${swap.n}`} /> : null}
+        {swap.n !== null ? <span className="mds-value-swap-flash" key={`f${swap.n}`} /> : null}
       </span>
       <span className="mds-visually-hidden">{hidden || !unknown ? result.aria : t('l.unknown_balance')}</span>
     </span>
   );
-}
-
-/**
- * ح17 (A10): the comparable for the swap's direction — a number as is, a
- * western-digit string through normalizeAmount (Arabic-Indic digits and
- * the «٫» decimal included), null when nothing numeric reads (missing and
- * unknown render their own states and never count a change up/down).
- */
-function swapComparable(v: MoneyInput): number | null | undefined {
-  if (typeof v === 'number') return v;
-  if (typeof v === 'string') {
-    const western = normalizeAmount(v);
-    if (western === '') return null;
-    const n = Number(western);
-    return Number.isFinite(n) ? n : null;
-  }
-  return v;
 }
 
 /**

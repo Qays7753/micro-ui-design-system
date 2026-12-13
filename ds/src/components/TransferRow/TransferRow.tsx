@@ -19,6 +19,11 @@ import { TransferIcon } from '../../icons';
 import { EntityMark } from '../EntityMark/index';
 import { Money } from '../Money/index';
 import { Skeleton } from '../Skeleton/index';
+import {
+  rowMotionAnimationEnd,
+  rowMotionAttrs,
+  useRowLandedEnd,
+} from '../../motion/row-motion';
 import type { TransferRowProps } from './TransferRow.types';
 import './TransferRow.css';
 
@@ -31,6 +36,10 @@ export function TransferRow({
   time,
   onPress,
   onLongPress,
+  landed,
+  onLandedEnd,
+  presence,
+  onPresenceEnd,
   state = 'idle',
   disabled = false,
   className,
@@ -40,6 +49,9 @@ export function TransferRow({
   ...rest
 }: TransferRowProps) {
   const { isPressed, pressProps } = usePress({ onPress, onLongPress, disabled });
+  // ح26 (A10): the ladder's landing light (the addendum §2.2) — the
+  // timer owns onLandedEnd at hold+fade exactly (ق1).
+  useRowLandedEnd(landed, onLandedEnd);
 
   if (state === 'loading') {
     return (
@@ -92,6 +104,8 @@ export function TransferRow({
       aria-label={ariaLabel}
       data-ds-check="transfer-row"
       {...pressProps}
+      {...rowMotionAttrs({ id, landed, presence })}
+      onAnimationEnd={rowMotionAnimationEnd(onPresenceEnd)}
       {...rest}
     >
       {mark !== undefined ? (

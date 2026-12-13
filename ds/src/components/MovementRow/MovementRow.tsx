@@ -26,6 +26,11 @@ import { EntityMark } from '../EntityMark/index';
 import { Money } from '../Money/index';
 import { Skeleton } from '../Skeleton/index';
 import { StatusBadge } from '../StatusBadge/index';
+import {
+  rowMotionAnimationEnd,
+  rowMotionAttrs,
+  useRowLandedEnd,
+} from '../../motion/row-motion';
 import type { MovementRowProps } from './MovementRow.types';
 import './MovementRow.css';
 
@@ -39,6 +44,10 @@ export function MovementRow({
   time,
   onPress,
   onLongPress,
+  landed,
+  onLandedEnd,
+  presence,
+  onPresenceEnd,
   state = 'idle',
   disabled = false,
   trailing,
@@ -49,6 +58,9 @@ export function MovementRow({
   ...rest
 }: MovementRowProps) {
   const { isPressed, pressProps } = usePress({ onPress, onLongPress, disabled });
+  // ح26 (A10): the ladder's landing light (the addendum §2.2) — the
+  // timer owns onLandedEnd at hold+fade exactly (ق1).
+  useRowLandedEnd(landed, onLandedEnd);
 
   if (state === 'loading') {
     // §0.2 item 1: the skeleton takes the row's own shape — mark 44, a
@@ -107,6 +119,8 @@ export function MovementRow({
       aria-label={ariaLabel}
       data-ds-check="movement-row"
       {...pressProps}
+      {...rowMotionAttrs({ id, landed, presence })}
+      onAnimationEnd={rowMotionAnimationEnd(onPresenceEnd)}
       {...rest}
     >
       {mark !== undefined ? (

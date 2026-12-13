@@ -24,6 +24,7 @@ import { FundBankIcon, FundCashIcon, FundWalletIcon } from '../../icons';
 import { EntityMark } from '../EntityMark/index';
 import { Money } from '../Money/index';
 import { Skeleton } from '../Skeleton/index';
+import { rowMotionAnimationEnd, rowMotionAttrs, useRowLandedEnd } from '../../motion/row-motion';
 import type { FundCardProps, FundType } from './FundCard.types';
 import './FundCard.css';
 
@@ -41,6 +42,10 @@ export function FundCard({
   draft = false,
   onPress,
   state = 'idle',
+  landed,
+  onLandedEnd,
+  presence,
+  onPresenceEnd,
   className,
   id,
   style,
@@ -51,6 +56,9 @@ export function FundCard({
   const loading = state === 'loading';
   const Icon = FUND_ICONS[variant];
   const { isPressed, pressProps } = usePress({ onPress, disabled: loading });
+  // ح26 (A10): the ladder's landing light (the addendum §2.2) — the
+  // timer owns onLandedEnd at hold+fade exactly (ق1).
+  useRowLandedEnd(landed, onLandedEnd);
 
   const ariaLabel = [
     label,
@@ -80,6 +88,8 @@ export function FundCard({
       aria-label={ariaLabel}
       disabled={loading}
       data-ds-check="fund-card"
+      {...rowMotionAttrs({ id, landed, presence })}
+      onAnimationEnd={rowMotionAnimationEnd(onPresenceEnd)}
       {...pressProps}
       {...rest}
     >

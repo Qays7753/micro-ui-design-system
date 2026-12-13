@@ -22,6 +22,7 @@ import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { EntityMark } from '../EntityMark/index';
 import type { ObjectCardProps } from './ObjectCard.types';
+import { rowMotionAnimationEnd, rowMotionAttrs, useRowLandedEnd } from '../../motion/row-motion';
 import './ObjectCard.css';
 
 export function ObjectCard({
@@ -34,6 +35,10 @@ export function ObjectCard({
   href,
   children,
   onPress,
+  landed,
+  onLandedEnd,
+  presence,
+  onPresenceEnd,
   disabled = false,
   className,
   id,
@@ -42,6 +47,9 @@ export function ObjectCard({
   ...rest
 }: ObjectCardProps) {
   const { isPressed, pressProps } = usePress({ onPress: () => onPress?.(), disabled });
+  // ح26 (A10): the ladder's landing light (the addendum §2.2) — the
+  // timer owns onLandedEnd at hold+fade exactly (ق1).
+  useRowLandedEnd(landed, onLandedEnd);
   const interactive = onPress !== undefined || href !== undefined;
   const hasAction = children !== undefined && children !== null;
   const Card = href ? 'a' : interactive ? 'button' : 'div';
@@ -57,7 +65,7 @@ export function ObjectCard({
     .join(' ');
 
   return (
-    <div ref={ref as React.Ref<HTMLDivElement>} id={id} style={style} className={['mds-object-card-wrap', disabled ? 'mds-object-card-wrap--disabled' : '', className].filter(Boolean).join(' ')} data-ds-check="object-card" {...rest}>
+    <div ref={ref as React.Ref<HTMLDivElement>} id={id} style={style} className={['mds-object-card-wrap', disabled ? 'mds-object-card-wrap--disabled' : '', className].filter(Boolean).join(' ')} data-ds-check="object-card" {...rowMotionAttrs({ id, landed, presence })} onAnimationEnd={rowMotionAnimationEnd(onPresenceEnd)} {...rest}>
       <Card
         className={classes}
         href={href}

@@ -10,12 +10,14 @@
  * text-secondary with a strikethrough value and NO button.
  */
 import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
+import type { RowMotionProps } from '../../motion/row-motion';
 import type { MoneyInput } from '../../lib/format-money';
 import type { DataState } from '../../lib/types';
 import type { Tone } from '../../tokens/tokens';
 
 export interface OrderCardProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onPress' | 'onLongPress' | 'value'> {
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onPress' | 'onLongPress' | 'value'>,
+    RowMotionProps {
   /** The customer name (the letter mark renders from it). */
   label: string;
   /** The content caption: «فستان سهرة × 2». */

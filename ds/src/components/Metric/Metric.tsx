@@ -25,8 +25,7 @@
  */
 import { getMoneyTexts } from '../../i18n/ar';
 import { useAmountVisibility } from '../../lib/amount-visibility';
-import { normalizeAmount } from '../../lib/normalize-amount';
-import { useValueSwap } from '../../motion/use-value-swap';
+import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
 import { usePress } from '../../lib/use-press';
 import type { ReactNode } from 'react';
 import type { MetricProps } from './Metric.types';
@@ -62,7 +61,7 @@ export function Metric({
   // paint, with the amount visible and not loading (the hidden round and
   // the skeleton own their own rendering). The old layer paints the
   // PREVIOUS raw string — the comparable only reads the direction.
-  const swap = useValueSwap<string | null | undefined>(metricComparable(value), {
+  const swap = useValueSwap<string | null | undefined>(amountComparable(value), {
     enabled: !hidden && !loading,
     raw: value,
   });
@@ -107,14 +106,14 @@ export function Metric({
               {...swap.attrs}
             >
               {swap.n !== null ? (
-                <span className="mds-metric-value mds-value-swap__old" key={`o${swap.n}`}>
+                <span className="mds-metric-value mds-value-swap-old" key={`o${swap.n}`}>
                   {renderMetricNumber(swap.from)}
                 </span>
               ) : null}
-              <span className="mds-metric-value mds-value-swap__new" key={`n${swap.n ?? 0}`}>
+              <span className="mds-metric-value mds-value-swap-new" key={`n${swap.n ?? 0}`}>
                 {renderMetricNumber(value)}
               </span>
-              {swap.n !== null ? <span className="mds-value-swap__flash" key={`f${swap.n}`} /> : null}
+              {swap.n !== null ? <span className="mds-value-swap-flash" key={`f${swap.n}`} /> : null}
             </span>
             {trailing ? <span className="mds-metric-unit">{trailing}</span> : null}
           </>
@@ -135,19 +134,6 @@ export function Metric({
       ) : null}
     </div>
   );
-}
-
-/**
- * ح17 (A10): the comparable for the swap's direction — a western-digit
- * string through normalizeAmount (Arabic-Indic digits included); null
- * when nothing numeric reads (the missing «—» never counts a change).
- */
-function metricComparable(v: string | null | undefined): number | null | undefined {
-  if (v === null || v === undefined) return v;
-  const western = normalizeAmount(v); // «—» normalizes to '' — no comparable
-  if (western === '') return null;
-  const n = Number(western);
-  return Number.isFinite(n) ? n : null;
 }
 
 /**

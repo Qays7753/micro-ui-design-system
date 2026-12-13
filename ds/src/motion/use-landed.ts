@@ -42,6 +42,7 @@ export function landedTotalMs(kind: LandedKind, reduced: boolean): number {
 export function useLandedTimer(active: boolean, kind: LandedKind, onEnd: () => void): void {
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return undefined;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const attr = () => setReduced(motionReduced());
     attr();
