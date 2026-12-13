@@ -14,8 +14,7 @@ import {
   AmountVisibilityProvider, AskButton, Button, ContextBar, DebtCard,
   DebtSummary, FundCard, HeroSurface, Money, MovementRow, NotificationsButton, PageHeader,
   PaymentProgress, ProjectSwitcher, Section, Surface, TabBar, TabBarTab, TransferRow,
-  ar, t,
-} from '@micro/ds';
+  ar, t, NavTodayIcon, NavOrdersIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
 import type { DomainSection } from './index';
 
 const CASH = ar['fund.cashDrawer'].text;
@@ -261,10 +260,10 @@ function FinanceCompose() {
         </div>
       </Section>
       <TabBar>
-        <TabBarTab label={t('nav.today')} onPress={() => undefined} />
-        <TabBarTab label={t('nav.orders')} onPress={() => undefined} />
-        <TabBarTab label={t('nav.finance')} onPress={() => undefined} />
-        <TabBarTab label={t('nav.market')} onPress={() => undefined} />
+        <TabBarTab label={t('nav.today')} icon={NavTodayIcon} onPress={() => undefined} />
+        <TabBarTab label={t('nav.orders')} icon={NavOrdersIcon} onPress={() => undefined} />
+        <TabBarTab label={t('nav.finance')} icon={NavFinanceIcon} onPress={() => undefined} />
+        <TabBarTab label={t('nav.market')} icon={NavMarketIcon} onPress={() => undefined} />
       </TabBar>
     </div>
     </AmountVisibilityProvider>

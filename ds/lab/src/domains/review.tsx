@@ -12,8 +12,7 @@ import { useState } from 'react';
 import {
   ContextBar, DecisionCard, DriverApprovalCard, EmptyState, ListingCard, NotificationsButton,
   KeyValueList, PriceTierTable, ProjectSwitcher, ReportItem, ReviewQueueItem, Surface, TabBar, TabBarTab,
-  ar, t,
-} from '@micro/ds';
+  ar, t, ReviewIcon, ReportIcon, DriverIcon } from '@micro/ds';
 import { PageHeader } from '@micro/ds';
 import type { DomainSection } from './index';
 
@@ -165,9 +164,9 @@ function ReviewCompose() {
         <ReportItem label="حلويات فاخرة 500 غ" caption="منتج مقلد" value={2} onPress={() => {}} />
       </Surface>
       <TabBar value={0} onChange={() => {}}>
-        <TabBarTab label="المراجعة" onPress={() => {}} selected />
-        <TabBarTab label="البلاغات" onPress={() => {}} />
-        <TabBarTab label="السائقون" onPress={() => {}} />
+        <TabBarTab label="المراجعة" icon={ReviewIcon} onPress={() => {}} selected />
+        <TabBarTab label="البلاغات" icon={ReportIcon} onPress={() => {}} />
+        <TabBarTab label="السائقون" icon={DriverIcon} onPress={() => {}} />
       </TabBar>
     </div>
   );

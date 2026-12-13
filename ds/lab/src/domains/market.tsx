@@ -13,8 +13,7 @@ import {
   CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, ContactBar, ContextBar, FilterChips,
   Gallery, ListingCard, ListingEditor, ListingStatusBadge, NotificationsButton, PriceTierTable,
   ProjectSwitcher, QuickActions, ReportSheet, SearchField, Section, SupplierHeader, TabBar, TabBarTab,
-  ar, t,
-} from '@micro/ds';
+  ar, t, NavTodayIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
 import type { DomainSection } from './index';
 
 const FLOUR = 'https://picsum.photos/seed/flour/288/216';
@@ -248,9 +247,9 @@ function MarketCompose() {
         <ContactBar value="079 123 4567" label="مخبز الأصيل للجملة" market />
       </Section>
       <TabBar value={2} onChange={() => {}}>
-        <TabBarTab label="اليوم" onPress={() => {}} />
-        <TabBarTab label="المالية" onPress={() => {}} />
-        <TabBarTab label="السوق" onPress={() => {}} />
+        <TabBarTab label="اليوم" icon={NavTodayIcon} onPress={() => {}} />
+        <TabBarTab label="المالية" icon={NavFinanceIcon} onPress={() => {}} />
+        <TabBarTab label="السوق" icon={NavMarketIcon} onPress={() => {}} />
       </TabBar>
     </div>
   );

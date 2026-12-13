@@ -1487,11 +1487,11 @@ export function App() {
             {/* خ7 (1.7): tab order ب — المالية، الطلبات، «مشروع اليوم»
                 in the MIDDLE (the default), التوصيل، السوق. */}
             <TabBar value={tab} onChange={setTab}>
-              <TabBarTab label={t('nav.finance')} leading={<NavFinanceIcon weight={tab === 0 ? 'fill' : 'regular'} />} onPress={() => setTab(0)} />
-              <TabBarTab label={t('nav.orders')} leading={<NavOrdersIcon weight={tab === 1 ? 'fill' : 'regular'} />} onPress={() => setTab(1)} />
-              <TabBarTab label={t('nav.todayLong')} leading={<NavTodayIcon weight={tab === 2 ? 'fill' : 'regular'} />} onPress={() => setTab(2)} />
-              <TabBarTab label={t('nav.delivery')} leading={<NavDeliveryIcon weight={tab === 3 ? 'fill' : 'regular'} />} onPress={() => setTab(3)} />
-              <TabBarTab label={t('nav.market')} leading={<NavMarketIcon weight={tab === 4 ? 'fill' : 'regular'} />} onPress={() => setTab(4)} />
+              <TabBarTab label={t('nav.finance')} icon={NavFinanceIcon} onPress={() => setTab(0)} />
+              <TabBarTab label={t('nav.orders')} icon={NavOrdersIcon} onPress={() => setTab(1)} />
+              <TabBarTab label={t('nav.todayLong')} icon={NavTodayIcon} onPress={() => setTab(2)} />
+              <TabBarTab label={t('nav.delivery')} icon={NavDeliveryIcon} onPress={() => setTab(3)} />
+              <TabBarTab label={t('nav.market')} icon={NavMarketIcon} onPress={() => setTab(4)} />
             </TabBar>
           </div>
         </div>
@@ -2767,11 +2767,11 @@ export function App() {
             <span className="lab-label">{t('state.fiveTabs')}</span>
             <div className="lab-bar-stage" data-ds-check="tab-bar">
               <TabBar value={tab} onChange={setTab}>
-                <TabBarTab label={t('nav.todayLong')} leading={<NavTodayIcon weight={tab === 0 ? 'fill' : 'regular'} />} onPress={() => setTab(0)} />
-                <TabBarTab label={t('nav.finance')} leading={<NavFinanceIcon weight={tab === 1 ? 'fill' : 'regular'} />} onPress={() => setTab(1)} />
-                <TabBarTab label={t('nav.orders')} leading={<NavOrdersIcon weight={tab === 2 ? 'fill' : 'regular'} />} onPress={() => setTab(2)} />
-                <TabBarTab label={t('nav.delivery')} leading={<NavDeliveryIcon weight={tab === 3 ? 'fill' : 'regular'} />} onPress={() => setTab(3)} />
-                <TabBarTab label={t('nav.market')} leading={<NavMarketIcon weight={tab === 4 ? 'fill' : 'regular'} />} onPress={() => setTab(4)} />
+                <TabBarTab label={t('nav.todayLong')} icon={NavTodayIcon} onPress={() => setTab(0)} />
+                <TabBarTab label={t('nav.finance')} icon={NavFinanceIcon} onPress={() => setTab(1)} />
+                <TabBarTab label={t('nav.orders')} icon={NavOrdersIcon} onPress={() => setTab(2)} />
+                <TabBarTab label={t('nav.delivery')} icon={NavDeliveryIcon} onPress={() => setTab(3)} />
+                <TabBarTab label={t('nav.market')} icon={NavMarketIcon} onPress={() => setTab(4)} />
               </TabBar>
             </div>
           </div>
@@ -2783,11 +2783,11 @@ export function App() {
             <span className="lab-label">{t('state.fiveTabsWide')}</span>
             <div className="lab-bar-stage lab-bar-stage--wide" data-ds-check="tab-bar-wide">
               <TabBar value={tab} onChange={setTab}>
-                <TabBarTab label={t('nav.todayLong')} leading={<NavTodayIcon weight={tab === 0 ? 'fill' : 'regular'} />} onPress={() => setTab(0)} />
-                <TabBarTab label={t('nav.finance')} leading={<NavFinanceIcon weight={tab === 1 ? 'fill' : 'regular'} />} onPress={() => setTab(1)} />
-                <TabBarTab label={t('nav.orders')} leading={<NavOrdersIcon weight={tab === 2 ? 'fill' : 'regular'} />} onPress={() => setTab(2)} />
-                <TabBarTab label={t('nav.delivery')} leading={<NavDeliveryIcon weight={tab === 3 ? 'fill' : 'regular'} />} onPress={() => setTab(3)} />
-                <TabBarTab label={t('nav.market')} leading={<NavMarketIcon weight={tab === 4 ? 'fill' : 'regular'} />} onPress={() => setTab(4)} />
+                <TabBarTab label={t('nav.todayLong')} icon={NavTodayIcon} onPress={() => setTab(0)} />
+                <TabBarTab label={t('nav.finance')} icon={NavFinanceIcon} onPress={() => setTab(1)} />
+                <TabBarTab label={t('nav.orders')} icon={NavOrdersIcon} onPress={() => setTab(2)} />
+                <TabBarTab label={t('nav.delivery')} icon={NavDeliveryIcon} onPress={() => setTab(3)} />
+                <TabBarTab label={t('nav.market')} icon={NavMarketIcon} onPress={() => setTab(4)} />
               </TabBar>
             </div>
           </div>
@@ -2795,8 +2795,8 @@ export function App() {
             <span className="lab-label">{t('state.default')}</span>
             <div className="lab-bar-stage">
               <TabBar value={tabDemo} onChange={setTabDemo}>
-                <TabBarTab label={t('nav.today')} leading={<NavTodayIcon weight={tabDemo === 0 ? 'fill' : 'regular'} />} onPress={() => setTabDemo(0)} />
-                <TabBarTab label={t('nav.finance')} leading={<NavFinanceIcon weight={tabDemo === 1 ? 'fill' : 'regular'} />} onPress={() => setTabDemo(1)} />
+                <TabBarTab label={t('nav.today')} icon={NavTodayIcon} onPress={() => setTabDemo(0)} />
+                <TabBarTab label={t('nav.finance')} icon={NavFinanceIcon} onPress={() => setTabDemo(1)} />
               </TabBar>
             </div>
           </div>

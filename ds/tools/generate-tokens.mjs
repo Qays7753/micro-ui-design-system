@@ -134,6 +134,13 @@ const SECTION_COMMENTS = {
 
 function generateTokensCss(json) {
   const lines = [HEADER('CSS custom properties on :root'), '', ':root {'];
+  // L11 (DESIGN-STANDARD-4.0, Decision 49): safe-area insets as LIBRARY
+  // variables — env() aliases so components never hardcode env() and the
+  // Part-13 checks can force phone insets (check 42) by overriding them.
+  // Not a tokens.json family: env() is not a design value.
+  lines.push('  --mds-safe-top: env(safe-area-inset-top, 0px);');
+  lines.push('  --mds-safe-bottom: env(safe-area-inset-bottom, 0px);');
+  lines.push('');
   for (const [section, sectionValue] of Object.entries(json)) {
     lines.push(`  /* ${SECTION_COMMENTS[section] ?? section} */`);
     emitSection(section, sectionValue, []);

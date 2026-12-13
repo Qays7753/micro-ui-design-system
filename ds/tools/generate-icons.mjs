@@ -102,8 +102,8 @@ const ICONS = [
   { semantic: 'order', phosphor: 'package', weights: ['regular'], size: 24, flip: false },
   { semantic: 'appointment', phosphor: 'calendar-blank', weights: ['regular'], size: 24, flip: false },
   { semantic: 'price-tier', phosphor: 'stack', weights: ['regular'], size: 24, flip: false },
-  { semantic: 'review', phosphor: 'shield-check', weights: ['regular'], size: 24, flip: false },
-  { semantic: 'report', phosphor: 'flag', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'review', phosphor: 'shield-check', weights: ['regular', 'fill'], size: 24, flip: false },
+  { semantic: 'report', phosphor: 'flag', weights: ['regular', 'fill'], size: 24, flip: false },
   // --- BATCH2-SPECS م-أ1..م-أ15 + ADDENDUM م-أ12..م-أ16 (order follows) ---
   { semantic: 'backspace', phosphor: 'backspace', weights: ['regular'], size: 24, flip: false },
   // #52 (DIAGNOSIS-PHONE): P6.1's tone=anchor leading icon carries the Fill weight; the steppers keep Regular.
@@ -155,13 +155,13 @@ const ICONS = [
   //     weights exactly as its table — sizes beyond the default ride the
   //     size prop on the IconSize scale) ---
   { semantic: 'menu', phosphor: 'list', weights: ['regular'], size: 24, flip: false },
-  { semantic: 'history', phosphor: 'clock-counter-clockwise', weights: ['regular'], size: 24, flip: false },
-  { semantic: 'driver', phosphor: 'steering-wheel', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'history', phosphor: 'clock-counter-clockwise', weights: ['regular', 'fill'], size: 24, flip: false },
+  { semantic: 'driver', phosphor: 'steering-wheel', weights: ['regular', 'fill'], size: 24, flip: false },
   { semantic: 'tasks', phosphor: 'list-checks', weights: ['regular'], size: 24, flip: true },
   { semantic: 'save', phosphor: 'bookmark-simple', weights: ['regular', 'fill'], size: 24, flip: false },
   { semantic: 'prohibit', phosphor: 'prohibit', weights: ['regular'], size: 24, flip: false },
   { semantic: 'listings', phosphor: 'clipboard-text', weights: ['regular', 'fill'], size: 24, flip: false },
-  { semantic: 'profile', phosphor: 'user-circle', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'profile', phosphor: 'user-circle', weights: ['regular', 'fill'], size: 24, flip: false },
   // --- micro-market-ux-spec-v1 §2.3.3 (A3: the market's new semantic
   //     icons, exactly its weights; save/listings shared with §2.4;
   //     report already exists — Regular, used at 16 via the size prop) ---

@@ -14,8 +14,7 @@ import {
   AgendaList, AskButton, Button, ContextBar, DayTimeline, FilterChips,
   IconButton, NotificationsButton, OrderCard, PageHeader, ProjectSwitcher, SearchField,
   Section, SegmentedControl, SlotPicker, Surface, TabBar, TabBarTab, WeekStrip,
-  ar, t,
-} from '@micro/ds';
+  ar, t, NavTodayIcon, NavOrdersIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
 import type { DomainSection } from './index';
 
 const WEEK = [
@@ -245,10 +244,10 @@ function OrdersCompose() {
         </>
       )}
       <TabBar>
-        <TabBarTab label={t('nav.today')} onPress={() => setView('list')} />
-        <TabBarTab label={t('nav.orders')} onPress={() => setView('calendar')} />
-        <TabBarTab label={t('nav.finance')} onPress={() => setView('list')} />
-        <TabBarTab label={t('nav.market')} onPress={() => setView('calendar')} />
+        <TabBarTab label={t('nav.today')} icon={NavTodayIcon} onPress={() => setView('list')} />
+        <TabBarTab label={t('nav.orders')} icon={NavOrdersIcon} onPress={() => setView('calendar')} />
+        <TabBarTab label={t('nav.finance')} icon={NavFinanceIcon} onPress={() => setView('list')} />
+        <TabBarTab label={t('nav.market')} icon={NavMarketIcon} onPress={() => setView('calendar')} />
       </TabBar>
     </div>
   );

@@ -1,26 +1,48 @@
 /**
- * TabBar — the bottom tab bar (BRIEF 9.1, 23.16, 23.20, 27.3).
+ * TabBar — the bottom tab bar (K7, Decision 49).
  *
- * - 64 (size.tab-bar) + the safe area below; 2 to 5 tabs as
- *   TabBarTab children, equal widths, max 120 each (23.20).
- * - White surface with the PERMANENT 1px `surface-edge` top hairline
- *   (23.16: «حده العلوي ثابت دائماً» — unlike ContextBar/ActionBar).
- * - Inactive: icon Regular `text-secondary`, label `micro`. Active:
- *   icon Fill `brand-logo`, label `text-primary`, NO background
- *   behind it. Label «مشروع اليوم» fits one line at 5 items on 360.
- * - The active tab carries aria-current="page" (23.17). The app owns
+ * - The bar: 64 (size.tab-bar) with the safe area OUTSIDE it (L11 —
+ *   padding-block-end on the bar, never inside the tab's height), the
+ *   permanent surface-edge top hairline (23.16), layer.bars (23.15).
+ * - The tab (64 anatomy, K7): 6 tab-padding-top, the 56×32 capsule
+ *   (size.tab-indicator), 2 tab-label-gap, the label, 8
+ *   tab-padding-bottom. Active: capsule in brand-selected-bg, Fill icon
+ *   in brand-logo, label micro text-primary. Inactive: Regular icon in
+ *   text-secondary, label type.tab-label (500). Press: the capsule
+ *   alone fills (surface-pressed under the normal tab,
+ *   brand-selected-pressed under the active one) — «لا يُلوَّن
+ *   مستطيل التبويب كله».
+ * - The capsule widens 24→56 over motion.quick; reduced motion shows
+ *   it instantly (K7).
+ * - The badge (K7): number → the 16-high pill in brand-anchor (99+
+ *   from 100), true → the 8×8 dot, on the icon's top END corner (the
+ *   left corner in Arabic), with badgeLabel for the screen reader.
+ * - The component picks the icon weight from `selected` itself
+ *   («والمكوّن يختار الوزن من selected»); icon is required.
+ * - The active tab carries aria-current="page" (23.17); the app owns
  *   the order — the component forces no tab position.
- * - layer.bars (23.15).
  */
 import { Children, type ReactElement } from 'react';
 import { usePress } from '../../lib/use-press';
 import type { TabBarProps, TabBarTabProps } from './TabBar.types';
 import './TabBar.css';
 
+function TabBadge({ value }: { value: number | boolean }) {
+  const numeric = typeof value === 'number' ? value : null;
+  const text = numeric === null ? null : numeric >= 100 ? '99+' : String(numeric);
+  return (
+    <span className="mds-tab-badge" aria-hidden="true">
+      {text === null ? null : <span className="mds-tab-badge-text">{text}</span>}
+    </span>
+  );
+}
+
 function TabBarTab({
   label,
   selected = false,
-  leading,
+  icon: Icon,
+  badge,
+  badgeLabel,
   onPress,
   className,
   ref,
@@ -45,11 +67,18 @@ function TabBarTab({
       className={classes}
       aria-selected={selected}
       aria-current={selected ? 'page' : undefined}
+      aria-label={badge !== undefined && badge !== false && badgeLabel ? badgeLabel : undefined}
       tabIndex={selected ? 0 : -1}
+      data-badge={badge !== undefined && badge !== false ? (typeof badge === 'number' ? 'number' : 'dot') : undefined}
       {...rest}
       {...pressProps}
     >
-      {leading ? <span className="mds-tab-icon" aria-hidden="true">{leading}</span> : null}
+      <span className="mds-tab-capsule" aria-hidden="true">
+        {badge !== undefined && badge !== false ? <TabBadge value={badge} /> : null}
+        <span className="mds-tab-icon">
+          <Icon size={24} weight={selected ? 'fill' : 'regular'} />
+        </span>
+      </span>
       <span className="mds-tab-label">{label}</span>
     </button>
   );

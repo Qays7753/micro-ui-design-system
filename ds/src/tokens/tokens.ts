@@ -214,6 +214,18 @@ export const tokens = {
         "64": 26,
         "photo": 40
       }
+    },
+    "tab-label": {
+      "font": "text",
+      "size": 12,
+      "line": 16,
+      "weight": 500
+    },
+    "tab-badge": {
+      "font": "text",
+      "size": 11,
+      "line": 16,
+      "weight": 600
     }
   },
   "space": [
@@ -278,7 +290,11 @@ export const tokens = {
     "scroll-end-padding": 16,
     "photo-columns": 3,
     "timeline-hours": 48,
-    "statement-indent": 16
+    "statement-indent": 16,
+    "tab-padding-top": 6,
+    "tab-label-gap": 2,
+    "tab-padding-bottom": 8,
+    "tab-badge-padding": 4
   },
   "radius": {
     "2xs": 4,
@@ -440,6 +456,11 @@ export const tokens = {
     "textfield-min-width": 160,
     "switcher-min-width": 120,
     "tab-item-max-width": 120,
+    "tab-indicator": [
+      56,
+      32
+    ],
+    "toggle-thumb-off": 16,
     "entity-badge": 18,
     "entity-badge-overlap": 4,
     "line-item-stepper": 160,

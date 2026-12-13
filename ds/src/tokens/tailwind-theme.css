@@ -130,4 +130,10 @@
   --text-micro--line-height: var(--mds-type-micro-line);
   --text-micro--font-weight: var(--mds-type-micro-weight);
   /* type.entity-initial: no single size (see --mds-type-entity-initial-size-by-mark-*). */
+  --text-tab-label: var(--mds-type-tab-label-size);
+  --text-tab-label--line-height: var(--mds-type-tab-label-line);
+  --text-tab-label--font-weight: var(--mds-type-tab-label-weight);
+  --text-tab-badge: var(--mds-type-tab-badge-size);
+  --text-tab-badge--line-height: var(--mds-type-tab-badge-line);
+  --text-tab-badge--font-weight: var(--mds-type-tab-badge-weight);
 }

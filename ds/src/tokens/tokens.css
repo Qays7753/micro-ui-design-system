@@ -7,6 +7,9 @@
 
 
 :root {
+  --mds-safe-top: env(safe-area-inset-top, 0px);
+  --mds-safe-bottom: env(safe-area-inset-bottom, 0px);
+
   /* Colors (BRIEF 5.2) — hex / rgb() values as written in tokens.json. */
   --mds-color-canvas: #E8ECEF;
   --mds-color-surface: #FFFFFF;
@@ -172,6 +175,14 @@
   --mds-type-entity-initial-size-by-mark-44: 1.125rem;
   --mds-type-entity-initial-size-by-mark-64: 1.625rem;
   --mds-type-entity-initial-size-by-mark-photo: 2.5rem;
+  --mds-type-tab-label-font: var(--mds-font-text);
+  --mds-type-tab-label-size: 0.75rem;
+  --mds-type-tab-label-line: 1rem;
+  --mds-type-tab-label-weight: 500;
+  --mds-type-tab-badge-font: var(--mds-font-text);
+  --mds-type-tab-badge-size: 0.6875rem;
+  --mds-type-tab-badge-line: 1rem;
+  --mds-type-tab-badge-weight: 600;
 
   /* Spacing scale (BRIEF 7) — the only allowed spacing values. */
   --mds-space-4: 4px;
@@ -236,6 +247,10 @@
   --mds-layout-photo-columns: 3px;
   --mds-layout-timeline-hours: 48px;
   --mds-layout-statement-indent: 16px;
+  --mds-layout-tab-padding-top: 6px;
+  --mds-layout-tab-label-gap: 2px;
+  --mds-layout-tab-padding-bottom: 8px;
+  --mds-layout-tab-badge-padding: 4px;
 
   /* Corner radii (BRIEF 5.4). */
   --mds-radius-2xs: 4px;
@@ -377,6 +392,9 @@
   --mds-size-textfield-min-width: 160px;
   --mds-size-switcher-min-width: 120px;
   --mds-size-tab-item-max-width: 120px;
+  --mds-size-tab-indicator-56: 56px;
+  --mds-size-tab-indicator-32: 32px;
+  --mds-size-toggle-thumb-off: 16px;
   --mds-size-entity-badge: 18px;
   --mds-size-entity-badge-overlap: 4px;
   --mds-size-line-item-stepper: 160px;

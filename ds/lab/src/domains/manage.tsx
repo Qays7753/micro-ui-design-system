@@ -12,8 +12,7 @@ import { useState } from 'react';
 import {
   BalanceRow, Button, ChartBars, ChartCard, ContextBar, InsightCard, LedgerRow,
   Money, NotificationsButton, OrderRow, ProjectSwitcher, Statement, StatusBadge, Surface,
-  TabBar, TabBarTab, WeekStrip, ar, t,
-} from '@micro/ds';
+  TabBar, TabBarTab, WeekStrip, ar, t, NavTodayIcon, NavFinanceIcon } from '@micro/ds';
 import { PageHeader } from '@micro/ds';
 /* MB5: the six new manage components land on this page at their journey
    positions (PLAN-MANAGE MB5: the row under the header in «مشروعي الآن»
@@ -438,9 +437,9 @@ function ManageFinanceCompose() {
       </Surface>
       <div className="lab-row lab-row--full" role="status"><span className="lab-label">{qaMsg ? `اختيار سريع: ${qaMsg} (${presses})` : 'لم يُختر بعد'}</span></div>
       <TabBar value={tab} onChange={setTab}>
-        <TabBarTab label="مشروعي الآن" onPress={() => setTab(0)} selected={tab === 0} />
-        <TabBarTab label="المالية" onPress={() => setTab(1)} selected={tab === 1} />
-        <TabBarTab label="الطلبات" onPress={() => setTab(2)} selected={tab === 2} />
+        <TabBarTab label="مشروعي الآن" icon={NavTodayIcon} onPress={() => setTab(0)} selected={tab === 0} />
+        <TabBarTab label="المالية" icon={NavFinanceIcon} onPress={() => setTab(1)} selected={tab === 1} />
+        <TabBarTab label="الطلبات" icon={NavOrdersIcon} onPress={() => setTab(2)} selected={tab === 2} />
       </TabBar>
       <div className="lab-row lab-row--full">
         <StatusBadge tone="neutral" label={ar['manage.stCancelled'].text} />

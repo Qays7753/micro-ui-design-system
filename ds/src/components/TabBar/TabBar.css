@@ -1,6 +1,7 @@
 /*
- * TabBar.css — BRIEF 9.1 + 23.16 + 23.20 + 27.3. Every value is a token
- * reference; no raw hex/px/ms in this file (ds-raw-values).
+ * TabBar.css — K7 (DESIGN-STANDARD-4.0, Decision 49) replaces BRIEF
+ * 9.1's shape. Every value is a token reference; no raw hex/px/ms in
+ * this file (ds-raw-values).
  */
 
 .mds-tab-bar {
@@ -8,25 +9,19 @@
   align-items: stretch;
   width: 100%;
   /* DIAGNOSIS-PHONE #14 (the 0.3.19 narrow-display round): the bar's own
-     width immunity. width: 100% resolves against the bar's CONTAINING
-     BLOCK — inside a transformed/expanding host (a phone frame widened by
-     any page overflow) the bar measured 402px on a 360 window and only
-     showed fully after horizontal scrolling. max-width: 100vw caps the bar
-     at the VISUAL viewport whatever the containing block does: a no-op
-     wherever the bar already fits (the normal app, the lab stages — the
-     cap never binds below the containing block's own width), the belt
-     where a host misbehaves. The tab labels' 200% story was the recorded
-     final-round design question (ج2) — decided by the owner 2026-12-09:
-     the label wraps to a second line and the bar grows (see
-     .mds-tab-label below). */
+     width immunity — max-width caps the bar at the VISUAL viewport
+     whatever a misbehaving host does. */
   max-width: 100vw;
   /* White surface with the PERMANENT top hairline (23.16: TabBar's
      border is always present, unlike ContextBar/ActionBar). */
   background-color: var(--mds-color-surface);
-  /* 64 on the bar root itself — the tabs' 64 + safe area sit inside it
-     (23.20 width table). */
-  min-height: var(--mds-size-tab-bar);
   border-top: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  /* 64 on the bar root — the tabs' own 64 sits inside it (K7). */
+  min-height: var(--mds-size-tab-bar);
+  /* K7 + L11 (Decision 49): the safe-area bottom padding rides THE BAR
+     itself, OUTSIDE the 64 — never inside a tab's height, so the tab
+     anatomy (6/capsule/2/label/8) is never eaten on iPhone. */
+  padding-block-end: var(--mds-safe-bottom);
   /* 23.15: the bottom bar sits in layer.bars. */
   z-index: var(--mds-layer-bars);
 }
@@ -35,14 +30,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: var(--mds-space-4);
+  /* K7 anatomy: 6 top, capsule 32, 2 gap, label, 8 bottom — the gap
+     itself replaces the old space-4 flex gap; the paddings are the
+     anatomy's own. */
+  gap: var(--mds-layout-tab-label-gap);
   flex: 1 1 0;
   min-width: 0;
   max-width: var(--mds-size-tab-item-max-width);
-  /* 64 (size.tab-bar) + the safe area below (27.3). */
+  /* 64 (size.tab-bar) — the tab's own height, with NO safe-area
+     padding inside it (K7: «يُحذف من .mds-tab»). */
   min-height: var(--mds-size-tab-bar);
-  padding-block-end: env(safe-area-inset-bottom);
+  padding-block-start: var(--mds-layout-tab-padding-top);
+  padding-block-end: var(--mds-layout-tab-padding-bottom);
   border: none;
   padding-inline: 0;
   background-color: transparent;
@@ -51,7 +50,25 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* The icon slot: 24 (23.23), Regular text-secondary inactive. */
+/* K7's capsule: 56×32, radius.full, brand-selected-bg behind the
+   ACTIVE icon; the press fills surface-pressed /
+   brand-selected-pressed — the tab rectangle itself is never colored
+   («لا يُلوَّن مستطيل التبويب كله»). The capsule is ALSO the icon's
+   48-touch zone (the icon rides centered in it). */
+.mds-tab-capsule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  inline-size: var(--mds-size-tab-indicator-56);
+  min-block-size: var(--mds-size-tab-indicator-32);
+  border-radius: var(--mds-radius-full);
+  /* K7's transition: the capsule widens 24→56 over motion.quick —
+     played by the active class below via the width; reduced motion
+     swaps instantly. */
+  transition: inline-size var(--mds-motion-quick-ms) var(--mds-motion-quick-ease);
+}
+
 .mds-tab-icon {
   display: inline-flex;
 }
@@ -61,36 +78,37 @@
   height: var(--mds-size-icon-24);
 }
 
-/* The label: micro, centered. «مشروع اليوم» rides ONE line at 5 items on
-   360 (23.20 — the standing contract). The owner decision 2026-12-09
-   (DIAGNOSIS-PHONE item 4 / ج2+#14, the repair round item 7د): a label
-   that outgrows its tab WRAPS to a second line — never the ellipsis —
-   and the bar GROWS with it: 64 is a FLOOR (min-height on the bar and
-   the tabs above), so the wrapped line pushes the tab and the bar rides
-   it (the batch text-scale rule ج2: heights are minimums that follow the
-   text). The wrap point is the tab's own content width (max-width 100%),
-   with overflow-wrap: anywhere — the ObjectRow caption's own 200%
-   mechanism (#13) — so even a single word wider than its share folds
-   instead of escaping. */
+/* The label: type.tab-label (12/16/500) centered, text-secondary. The
+   owner decision 2026-12-09 (ج2/#14) stands: a label that outgrows its
+   tab WRAPS to a second line — never the ellipsis — and the bar grows
+   with it (64 is a floor). */
 .mds-tab-label {
-  font-family: var(--mds-type-micro-font);
-  font-size: var(--mds-type-micro-size);
-  line-height: var(--mds-type-micro-line);
-  font-weight: var(--mds-type-micro-weight);
+  font-family: var(--mds-type-tab-label-font);
+  font-size: var(--mds-type-tab-label-size);
+  line-height: var(--mds-type-tab-label-line);
+  font-weight: var(--mds-type-tab-label-weight);
   text-align: center;
   max-width: 100%;
   overflow-wrap: anywhere;
 }
 
-/* Active: Fill icon brand-logo, label text-primary, NO background
-   behind it (9.1). The Fill weight is selected by the icon's own
-   weight prop at the call site; the colors land here. */
+/* Active (K7): capsule brand-selected-bg, Fill icon brand-logo (the
+   weight itself is picked by the component from `selected`), label
+   micro text-primary. */
 .mds-tab--active {
-  color: var(--mds-color-brand-logo);
+  color: var(--mds-color-text-primary);
   background-color: transparent;
 }
 
+.mds-tab--active .mds-tab-capsule {
+  background-color: var(--mds-color-brand-selected-bg);
+}
+
 .mds-tab--active .mds-tab-label {
+  font-family: var(--mds-type-micro-font);
+  font-size: var(--mds-type-micro-size);
+  line-height: var(--mds-type-micro-line);
+  font-weight: var(--mds-type-micro-weight);
   color: var(--mds-color-text-primary);
 }
 
@@ -98,10 +116,16 @@
   color: var(--mds-color-brand-logo);
 }
 
-/* Press (23.2): the tab's own subtle fill, no scale. */
-.mds-tab:active,
-.mds-tab[data-pressed] {
+/* Press (K7): the capsule alone answers — surface-pressed under a
+   normal tab, brand-selected-pressed under the active one. */
+.mds-tab:active .mds-tab-capsule,
+.mds-tab[data-pressed] .mds-tab-capsule {
   background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-tab--active:active .mds-tab-capsule,
+.mds-tab--active[data-pressed] .mds-tab-capsule {
+  background-color: var(--mds-color-brand-selected-pressed);
 }
 
 .mds-tab:focus-visible {
@@ -109,13 +133,61 @@
   outline-offset: calc(var(--mds-border-focus-ring-offset) * -1);
 }
 
-/* Disabled (23.2). */
+/* Disabled (23.2): the label dims; the capsule keeps its fill channels
+   distinct from the enabled state (Y7: two channels — color AND the
+   capsule's fill stays vs the icon weight). */
 .mds-tab:disabled {
   color: var(--mds-color-disabled-fg);
   cursor: default;
 }
 
-.mds-tab:disabled:active,
-.mds-tab:disabled[data-pressed] {
+.mds-tab:disabled:active .mds-tab-capsule,
+.mds-tab:disabled[data-pressed] .mds-tab-capsule {
   background-color: transparent;
+}
+
+.mds-tab--active:disabled .mds-tab-capsule {
+  background-color: var(--mds-color-brand-selected-bg);
+}
+
+/* K7's badge: number → the 16-high pill in brand-anchor, text on-anchor
+   in type.tab-badge (tabular figures), a 2px surface ring; true → the
+   8×8 dot in the same color. Sits on the icon's top END corner (the
+   left corner in Arabic). */
+.mds-tab-badge {
+  position: absolute;
+  inset-block-start: calc(var(--mds-space-4) * -1);
+  inset-inline-end: calc(var(--mds-space-4) * -1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--mds-type-micro-size);
+  min-block-size: var(--mds-type-micro-size);
+  padding-inline: var(--mds-layout-tab-badge-padding);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-anchor);
+  box-shadow: 0 0 0 calc(var(--mds-border-hairline) * 2) var(--mds-color-surface);
+}
+
+.mds-tab-badge-text {
+  font-family: var(--mds-type-tab-badge-font);
+  font-size: var(--mds-type-tab-badge-size);
+  line-height: var(--mds-type-tab-badge-line);
+  font-weight: var(--mds-type-tab-badge-weight);
+  color: var(--mds-color-on-anchor);
+  font-variant-numeric: var(--mds-font-numeric);
+}
+
+/* The dot form (badge=true): 8×8, same color and ring. */
+.mds-tab[data-badge='dot'] .mds-tab-badge {
+  min-inline-size: var(--mds-size-dot-attention);
+  min-block-size: var(--mds-size-dot-attention);
+  padding-inline: 0;
+}
+
+/* Reduced motion (K7): the capsule appears instantly, no transition. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-tab-capsule {
+    transition: none;
+  }
 }
