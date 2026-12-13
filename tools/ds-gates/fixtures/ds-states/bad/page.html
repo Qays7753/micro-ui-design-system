@@ -33,3 +33,12 @@
   <div class="panel"><button id="inside">داخلها</button></div>
 </div>
 </body></html>
+
+<!-- VIOLATION 5 (stuck filter menu): an mds-filter-menu-shaped floating
+     layer that ignores every close path. The covered button below is
+     honestly silent (its press lands on the stuck layer), and the gate
+     must FAIL it — an overlay that refuses to close is recorded, never
+     skipped, and what lies under it is never falsely cleared. -->
+<style>#stuck-menu { position: fixed; inset: 0; }</style>
+<div id="stuck-menu" class="mds-filter-menu"><div class="panel">قائمة عالقة</div></div>
+<button id="under-stuck">تحت القائمة العالقة</button>

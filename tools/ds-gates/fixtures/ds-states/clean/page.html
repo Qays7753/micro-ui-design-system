@@ -33,3 +33,18 @@ button:disabled { background: #f5f5f5; color: #999999; }
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.hidden = true; });
 </script>
 </body></html>
+
+<!-- The honest filter-menu anatomy (ADDENDUM-B 1ج): a transparent
+     full-inset layer; a pointerdown ON THE LAYER closes ONLY the menu
+     (never pressing what sits under it). The covered button is probed
+     after the opener — isolation must close the menu first, and then
+     the press reaches the button itself. -->
+<style>#filter-menu { position: fixed; inset: 0; }
+#filter-menu[hidden] { display: none; }</style>
+<button id="filter-opener" onclick="document.getElementById('filter-menu').hidden = false">يفتح القائمة</button>
+<button id="under-menu">تحت القائمة</button>
+<div id="filter-menu" class="mds-filter-menu" hidden><div class="panel">قائمة قابلة للإغلاق</div></div>
+<script>
+  const fmenu = document.getElementById('filter-menu');
+  fmenu.addEventListener('pointerdown', (e) => { if (e.target === e.currentTarget) fmenu.hidden = true; });
+</script>
