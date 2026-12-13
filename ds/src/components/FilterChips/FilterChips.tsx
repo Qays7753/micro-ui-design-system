@@ -475,30 +475,39 @@ function CellMenu({
   }
 
   return (
-    <div
-      className={[
-        'mds-filter-menu',
-        placement ? '' : 'mds-filter-menu--placing',
-        placement?.above ? 'mds-filter-menu--above' : '',
-      ]
-        .filter(Boolean)
-        .join(' ')}
-      ref={menuRef}
-      role="presentation"
-      style={
-        placement
-          ? { insetInlineStart: placement.inline, insetBlockStart: placement.block }
-          : undefined
-      }
-      // The outside press closes ONLY the menu — it never presses what
-      // sits under it (1ج): this transparent layer swallows the pointer
-      // and closes on its own pointerdown, before the page sees it.
-      onPointerDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      {body}
-    </div>
+    <>
+      {/* The outside press closes ONLY the menu (1ج، البند 87): a
+          transparent SCREEN-WIDE layer BEHIND the menu swallows the
+          pointer and closes — the press never reaches what sits under
+          it. The old box-only handler let an outside press fall through
+          to the page (and press a driver card on 320 — probe 87). */}
+      <div
+        className="mds-filter-menu-backdrop"
+        onPointerDown={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          onClose();
+        }}
+      />
+      <div
+        className={[
+          'mds-filter-menu',
+          placement ? '' : 'mds-filter-menu--placing',
+          placement?.above ? 'mds-filter-menu--above' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+        ref={menuRef}
+        role="presentation"
+        style={
+          placement
+            ? { insetInlineStart: placement.inline, insetBlockStart: placement.block }
+            : undefined
+        }
+      >
+        {body}
+      </div>
+    </>
   );
 }
 

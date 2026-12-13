@@ -388,6 +388,18 @@
    the cell's start; surface fill, hairline surface-edge border,
    elevation.float, radius.md, layer.sheet (#63: the layer token, no
    raw z-index). */
+/* The outside-press catcher (1ج، البند 87): transparent, screen-wide,
+   BEHIND the menu box — a press anywhere outside the menu lands HERE,
+   closes the menu, and never reaches the page under it. */
+.mds-filter-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mds-layer-sheet);
+  background: transparent;
+  /* the layer is invisible chrome, not content */
+  touch-action: none;
+}
+
 .mds-filter-menu {
   position: fixed;
   z-index: var(--mds-layer-sheet);
@@ -401,6 +413,8 @@
   box-shadow: var(--mds-elevation-float);
   cursor: default;
   transform-origin: top right;
+  /* ABOVE the backdrop layer (both ride layer.sheet; the box wins by
+     stacking order — same layer, later sibling). */
   animation: mds-filter-menu-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
 }
 
