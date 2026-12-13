@@ -38,6 +38,24 @@ button,
   outline-offset: var(--mds-border-focus-ring-offset);
 }
 
+/* The K6 object mark circle (ت6, Decision 48; reused verbatim by the
+   category tiles — Decision 55's «الدائرة نفسها»): a size.empty-mark
+   round brand-signal-tint disc with the icon riding in
+   brand-signal-text (the K6 contrast pair, F7/F8). One owner here —
+   EmptyState's mark and QuickActions' category tile icon keep only
+   their own svg sizing (ds-dup). */
+.mds-mark-circle {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mds-size-empty-mark);
+  height: var(--mds-size-empty-mark);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-signal-tint);
+  color: var(--mds-color-brand-signal-text);
+}
+
 /* The number-lg type quartet (BRIEF 23.8/23.6): shared by Money--lg and
    HeroSurface's long-number drop so component CSS keeps no duplicated
    type blocks (ds-dup). */

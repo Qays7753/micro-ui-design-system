@@ -54,18 +54,25 @@ describe('EmptyState (BRIEF 23.7 + 1.7 ت9)', () => {
   });
 
   it('K6 (Decision 48/ت6): the mark — size.empty-mark circle in brand-signal-tint, first element, aria-hidden, icon enforced 24', () => {
-    // القرار 48 يحل محل منع «أيقونة في دائرة» (ت9) — العلامة الآن واجبة
+    // القرار 48 يحل محل منع «أيقونة في دائرة» (ت9) — العلامة الآن واجبة.
+    // ds-dup: تشريح الدائرة نفسه مرة واحدة في base.css (.mds-mark-circle —
+    // دائرة القرار 55 نفسها للأقسام)، والعلامة تركبها من صنفيها معًا.
+    const baseCss = readFileSync(join(__dirname, '../../base.css'), 'utf8');
+    const circle = baseCss.slice(baseCss.indexOf('.mds-mark-circle {'));
+    expect(circle).toContain('border-radius: var(--mds-radius-full)');
+    expect(circle).toContain('background-color: var(--mds-color-brand-signal-tint)');
+    expect(circle).toContain('width: var(--mds-size-empty-mark)');
+    expect(circle).toContain('height: var(--mds-size-empty-mark)');
+    expect(circle).toContain('color: var(--mds-color-brand-signal-text)');
     const css = readFileSync(join(__dirname, 'EmptyState.css'), 'utf8');
-    expect(css).toContain('border-radius: var(--mds-radius-full)');
-    expect(css).toContain('background-color: var(--mds-color-brand-signal-tint)');
-    expect(css).toContain('width: var(--mds-size-empty-mark)');
-    expect(css).toContain('height: var(--mds-size-empty-mark)');
-    expect(css).toContain('color: var(--mds-color-brand-signal-text)');
+    expect(css).toContain('.mds-empty-state-mark svg');
+    expect(css).toContain('var(--mds-size-icon-24)');
     const { container } = render(
       <EmptyState label={ar['empty.movements'].text} icon={<span className="fake-icon" />} />,
     );
     const mark = container.querySelector('.mds-empty-state-mark');
     expect(mark).not.toBeNull();
+    expect(mark?.classList.contains('mds-mark-circle')).toBe(true);
     expect(mark?.getAttribute('aria-hidden')).toBe('true');
     const first = container.querySelector('.mds-empty-state > *');
     expect(first).toBe(mark);

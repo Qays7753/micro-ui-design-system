@@ -18,23 +18,12 @@
   width: 100%;
 }
 
-/* K6 (ت6, Decision 48): the object's mark — `size.empty-mark` circle in
-   brand-signal-tint, first element. The icon (24, Regular) rides in
-   brand-signal-text (4.26 on the tint circle — F7/F8) and is enforced
-   by the mark's own rule whatever size the host passed. ONE terracotta
-   position (T5); aria-hidden — the sentence is the information (Y3). */
-.mds-empty-state-mark {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--mds-size-empty-mark);
-  height: var(--mds-size-empty-mark);
-  border-radius: var(--mds-radius-full);
-  background-color: var(--mds-color-brand-signal-tint);
-  color: var(--mds-color-brand-signal-text);
-}
-
+/* K6 (ت6, Decision 48): the object's mark — the circle anatomy itself is
+   the shared `.mds-mark-circle` in base.css (the categories' Decision 55
+   tiles draw the same disc; ds-dup owns it there once). Here only the
+   mark's own icon rule stays: the icon (24, Regular) is enforced by the
+   mark whatever size the host passed — ONE terracotta position (T5);
+   aria-hidden — the sentence is the information (Y3). */
 .mds-empty-state-mark svg {
   width: var(--mds-size-icon-24);
   height: var(--mds-size-icon-24);

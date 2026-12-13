@@ -362,13 +362,46 @@ describe('QuickActions category mark (decision 55 — M-01/M-02)', () => {
     );
   });
 
-  it('rows=2: the section icon rides the K6 circle — size.empty-mark tint + the 32 forced', () => {
+  it('rows=2: the section icon rides the K6 circle — the shared disc + the 32 forced', () => {
+    // ds-dup: تشريح الدائرة مرة واحدة في base.css (.mds-mark-circle) — دائرة
+    // K6 نفسها التي تركبها علامة EmptyState (القرار 55: «الدائرة نفسها»)؛
+    // هنا يبقى حبر زوج K6 (لأن قاعدة أيقونة العمليات تُحمَّل بعده وتحمل
+    // brand-text) والأيقونة 32 المفروضة وحدهما.
+    const baseCss = readFileSync(join(__dirname, '../../base.css'), 'utf8');
+    expect(baseCss).toMatch(
+      /\.mds-mark-circle\s*\{[^}]*var\(--mds-size-empty-mark\)[^}]*var\(--mds-color-brand-signal-tint\)[^}]*var\(--mds-color-brand-signal-text\)/,
+    );
     expect(css).toMatch(
-      /\.mds-quick-actions-grid--rows-2 \.mds-quick-actions-tile-icon\s*\{[^}]*var\(--mds-size-empty-mark\)[^}]*var\(--mds-color-brand-signal-tint\)/,
+      /\.mds-quick-actions-grid--rows-2 \.mds-quick-actions-tile-icon\s*\{[^}]*var\(--mds-color-brand-signal-text\)/,
     );
     expect(css).toMatch(
       /\.mds-quick-actions-grid--rows-2 \.mds-quick-actions-tile-icon svg\s*\{[^}]*var\(--mds-size-category-icon\)/,
     );
+    // the rendered category icon carries the shared disc class…
+    const { container } = render(
+      <QuickActions
+        items={[
+          { value: 'cat-a', label: 'قسم أ', icon: <b /> },
+          { value: 'cat-b', label: 'قسم ب', icon: <b /> },
+        ]}
+        layout="grid"
+        rows={2}
+        onPress={() => {}}
+      />,
+    );
+    const icon = container.querySelector('.mds-quick-actions-tile-icon') as HTMLElement;
+    expect(icon.classList.contains('mds-mark-circle')).toBe(true);
+    // …and the operations grid keeps its plain icon — no disc class
+    cleanup();
+    const plain = render(
+      <QuickActions
+        items={[{ value: 'x', label: 'فعل', icon: <b /> }]}
+        layout="grid"
+        onPress={() => {}}
+      />,
+    );
+    const plainIcon = plain.container.querySelector('.mds-quick-actions-tile-icon') as HTMLElement;
+    expect(plainIcon.classList.contains('mds-mark-circle')).toBe(false);
   });
 
   it('the operations grid (rows=1) keeps its plain icon — no circle rules reach it', () => {

@@ -306,7 +306,10 @@ export const arDomains = {
   // A9 (السوق 2.1.4): عمودا from والصف المبرز (ت10 — القرار 23)
   'tier.quantity': { kind: 'badge', text: 'الكمية' },
   'tier.unitPrice': { kind: 'badge', text: 'سعر الوحدة' },
-  'tier.fromQty': { kind: 'badge', text: 'من {n} {unit}' },
+  // The quantity cell's reading «من {n} {unit}» — same phrase pattern
+  // and kind as the Builder's tier.fromRow (title): the counted quantity
+  // line, not a pill label (badge's two words cannot carry unit + count).
+  'tier.fromQty': { kind: 'title', text: 'من {n} {unit}' },
   'tier.yours': { kind: 'badge', text: 'كميتك' },
   'tier.highlightSr': { kind: 'screen-reader', text: 'الشريحة المطابقة لكميتك' },
   'supplier.oneOffer': { kind: 'badge', text: 'عرض واحد' },
@@ -382,7 +385,7 @@ export const arDomains = {
   'market.marketCard': { kind: 'help', text: 'المربعة بخياراتها وزر الحفظ الحي' },
   'market.miniRail': { kind: 'help', text: 'البطاقة المصغرة (شاهدتها مؤخراً)' },
   // A9 (السوق 2.1.11): حديقة باني الشرائح
-  'lab.h.marketTierBuilder': { kind: 'title', text: 'باني شرائح السوق (2.1.11)' },
+  'lab.h.marketTierBuilder': { kind: 'title', text: 'باني الشرائح (2.1.11)' },
   'market.tierFromModel': { kind: 'help', text: 'نموذج «من كمية» بحدود السوق (2 و6)' },
   'market.tierMinOrder': { kind: 'badge', text: 'أقل طلب' },
   'market.tierCount': { kind: 'badge', text: 'الشرائح:' },
