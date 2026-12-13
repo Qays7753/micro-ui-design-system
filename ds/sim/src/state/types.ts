@@ -126,6 +126,9 @@ export interface UiState {
   screen: Screen;
   /** M5 — how this screen arrived: تبويب (الافتراضي) أو forward (شاشة فرعية) أو back. */
   navKind: NavKind;
+  /** S-مراجع (خطة 1.4 — G-02): رأى صاحب المشروع نص المسؤولية عند أول
+   *  «راجع الطلب» (O-07) — عابر في الجلسة كما بقية شريحة الواجهة. */
+  responsibilitySeen: boolean;
   /** M5 — الشاشة الفرعية تعرف الشاشة التي جاءت منها ليرجع إليها (ui/back وuseEdgeBack):
    *  رأس سلسلة الرجوع (#56) — آخر عنصر في navStack دائماً. */
   prevScreen: Screen | null;
@@ -405,6 +408,8 @@ export type SimAction =
   | { type: 'notification/read'; key: SimNotification['key']; object: string }
   /* S-مراجع (خطة 1.5): إشعار عام من شاشات الإدارة (وقت ساعة المحاكاة). */
   | { type: 'notification/push'; key: SimNotification['key']; role: Exclude<SimRole, 'guest'>; object: string }
+  /* S-مراجع (خطة 1.4): G-02 — تسجيل رؤية نص المسؤولية. */
+  | { type: 'ui/responsibilitySeen' }
   | { type: 'tabOrder/set'; order: 'a' | 'b' }
   | { type: 'toggles/set'; patch: Partial<SimToggles> }
   | { type: 'identity/set'; patch: Partial<IdentityOverrides> }

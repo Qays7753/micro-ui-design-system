@@ -2150,3 +2150,16 @@ button.sim-later--tap {
   color: var(--mds-color-status-problem-fg);
   margin-bottom: var(--mds-space-4);
 }
+
+/* ── S-مراجع (خطة 1.4): لافتتا الحالة أعلى الشاشة (G-07 الانقطاع وG-05
+   إشعارات السائق) — سطر واحد أول المحتوى، بلا تكرار (U4). ── */
+.sim-status-banner {
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  padding-block-start: var(--mds-space-8);
+}
+
+.sim-usage-symbol {
+  margin: 0;
+  display: flex;
+  justify-content: flex-start;
+}

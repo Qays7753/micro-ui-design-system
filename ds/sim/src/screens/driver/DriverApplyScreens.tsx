@@ -233,7 +233,7 @@ export function DriverWelcomeScreen() {
   /* قائمة مهام أول يوم: تحدد وحدها عند الإنجاز (ر-س2). */
   const [done, setDone] = useState<Record<string, boolean>>({});
   const tasks = [
-    { key: 'notify', label: 'فعّل الإشعارات وجرّبها', later: 'G-05 فعّل الإشعارات — يُركّب في مرحلة الشاشات المشتركة (خطة 1.4)' },
+    { key: 'notify', label: 'فعّل الإشعارات وجرّبها', later: null },
     { key: 'share', label: 'شارك ملفي', later: null },
     { key: 'route', label: 'أضف خطاً ثابتاً', later: null },
   ];
@@ -256,6 +256,11 @@ export function DriverWelcomeScreen() {
                 onChange={(sel) => {
                   if (task.later) return; /* العلامة الصادقة: ما لم يُبن بعد لا يُنجز */
                   setDone((d) => ({ ...d, [task.key]: sel }));
+                  /* S-مراجع (خطة 1.4 — G-05): أول مهمة في يوم السائق
+                     تفتح صفحة الإشعارات بخطوتيها (ر-س2). */
+                  if (task.key === 'notify' && sel) {
+                    dispatch({ type: 'ui/navigate', screen: 'notificationsSetup', kind: 'forward' });
+                  }
                   if (task.key === 'route' && sel) {
                     dispatch({ type: 'ui/openSheet', id: 'driverRoute' });
                   }

@@ -479,6 +479,9 @@ export function reducer(state: SimState, action: SimAction): SimState {
           n.key === action.key && n.object === action.object ? { ...n, read: true } : n,
         ),
       };
+    case 'ui/responsibilitySeen':
+      // S-مراجع (G-02): موافقة واضحة مسجَّلة في الجلسة.
+      return { ...state, ui: { ...state.ui, responsibilitySeen: true } };
     case 'notification/push':
       // S-مراجع: إشعار عام من شاشات الإدارة (A-10 للتقييم، G-05 للتجربة…).
       return {
