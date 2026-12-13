@@ -131,7 +131,15 @@ export function GuestLoginSheet({ intent, onDismiss }: { intent: 'book' | 'seeNu
         >
           دخول تجريبي
         </Button>
-        <Button variant="text" onPress={onDismiss}>
+        {/* S-مراجع (خطة 1.4 — G-01): إنشاء الحساب يفتح «كيف تريد استعمال
+            Micro؟» قبل أي شيء. */}
+        <Button
+          variant="text"
+          onPress={() => {
+            dispatch({ type: 'ui/navigate', screen: 'usageChoice', kind: 'forward' });
+            onDismiss();
+          }}
+        >
           ليس لديك حساب؟ أنشئ حسابًا
         </Button>
       </div>

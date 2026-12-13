@@ -21,7 +21,7 @@ export function initialUi(): UiState {
   }
   return { screen: 'today', navKind: 'tab', prevScreen: null, navStack: [], selectedDate: null, ordersView: savedView, openListing: null, sheet: null,
     accountPanel: false, landPending: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false,
-    driverRatingsUnread: false, askPrefill: null, inviteArmed: false,
+    driverRatingsUnread: false, askPrefill: null, inviteArmed: false, responsibilitySeen: false,
     settingsEdits: { nameOverrides: {}, projectLogo: null, personPhoto: null, personName: null } };
 }
 

@@ -26,6 +26,7 @@ import {
   Sheet,
   TextArea,
   InlineBanner,
+  SaveState,
 } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -471,32 +472,58 @@ function bookingNumberOf(id: string): string {
 
 /* ── G-06: بلّغ الإدارة (من داخل حجز) ────────────────────────────────── */
 
-export function ReportBookingSheet({ onDismiss }: { onDismiss: () => void }) {
+export function ReportBookingSheet({ bookingId, onDismiss }: { bookingId?: string; onDismiss: () => void }) {
+  const state = useSim();
+  const dispatch = useSimDispatch();
   const [reason, setReason] = useState<string | undefined>(undefined);
   const [note, setNote] = useState('');
-  const [sent, setSent] = useState(false);
+  /* S-مراجع (خطة 1.4 — G-06/G-07): دورة الحفظ الحقيقية (U10) — متفائل
+   *  ثم يُؤكد أو يفشل؛ والفشل لا يخفي شيئاً: النموذج يبقى و«أعد
+   *  المحاولة» يعيد إرسال البلاغ نفسه. */
+  const [saveState, setSaveState] = useState<'idle' | 'sending' | 'saved' | 'failed'>('idle');
+
+  const send = () => {
+    if (reason === undefined || (reason === 'سبب آخر' && note.trim().length < 2)) return;
+    setSaveState('sending');
+    window.setTimeout(() => {
+      if (state.toggles.offline || state.toggles.saveError) {
+        // G-07: فشل الإرسال — البلاغ لا يختفي (W6) وإعادة المحاولة بيده.
+        setSaveState('failed');
+      } else {
+        dispatch({
+          type: 'report/toAdmin',
+          from: state.role === 'driver' ? 'driver' : 'owner',
+          reason: reason === 'سبب آخر' ? note.trim() : reason,
+          details: reason === 'سبب آخر' ? '' : note.trim(),
+          bookingId,
+        });
+        setSaveState('saved');
+        window.setTimeout(onDismiss, 900); /* ✓ في الزر ثم تُغلق (P14). */
+      }
+    }, 600);
+  };
+
   return (
     <Sheet label="بلّغ الإدارة" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
-        {sent ? (
-          <InlineBanner tone="info" label="وصل البلاغ إلى الإدارة، وستتواصل معكما." />
-        ) : (
-          <>
-            <Radio label="السبب" items={REPORT_REASONS.map((r) => ({ value: r, label: r }))} value={reason} onChange={setReason} />
-            {reason === 'سبب آخر' ? (
-              <TextArea label="ملاحظة" value={note} onChange={setNote} caption="الملاحظة إلزامية مع «سبب آخر»." />
-            ) : null}
-            <div className="sim-sheet__actions">
-              <Button
-                variant="primary"
-                disabled={reason === undefined || (reason === 'سبب آخر' && note.trim().length < 2)}
-                onPress={() => setSent(true)}
-              >
-                أرسل البلاغ
-              </Button>
-            </div>
-          </>
-        )}
+        {bookingId ? <p className="sim-form-section__caption">{`الحجز ${bookingId.replace(/^B-/, '')}`}</p> : null}
+        {state.toggles.offline ? <InlineBanner tone="waiting" label="لا يوجد اتصال بالإنترنت. تعرض آخر نسخة محفوظة." /> : null}
+        <Radio label="السبب" items={REPORT_REASONS.map((r) => ({ value: r, label: r }))} value={reason} onChange={setReason} />
+        {reason === 'سبب آخر' ? (
+          <TextArea label="ملاحظة" value={note} onChange={setNote} caption="الملاحظة إلزامية مع «سبب آخر»." />
+        ) : reason ? (
+          <TextArea label="ملاحظة" value={note} onChange={setNote} caption="اختيارية." />
+        ) : null}
+        <div className="sim-sheet__actions">
+          <Button
+            variant="primary"
+            disabled={reason === undefined || (reason === 'سبب آخر' && note.trim().length < 2)}
+            onPress={send}
+          >
+            {saveState === 'failed' ? 'أعد المحاولة' : 'أرسل البلاغ'}
+          </Button>
+          {saveState === 'failed' ? <SaveState saveState="failed" /> : saveState === 'sending' ? <SaveState saveState="sending" /> : null}
+        </div>
       </div>
     </Sheet>
   );

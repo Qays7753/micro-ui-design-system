@@ -10,7 +10,7 @@
  * measurement (§4.2), scale from مختبر الحركة, and the motion lab page.
  */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { AmountVisibilityProvider, Toast } from '@micro/ds';
+import { AmountVisibilityProvider, InlineBanner, Toast } from '@micro/ds';
 import { SimBar } from './shell/SimBar';
 import { SimPanel } from './shell/SimPanel';
 import { SimTabBar } from './shell/SimTabBar';
@@ -142,6 +142,29 @@ function Shell() {
             بعد التثبيت وhandoff بعده، والعودة من الخلفية لا تُركّب شيئًا. */}
         <SymbolArrivalGate />
         <main className="sim-shell-screen" data-sim-screen={state.ui.screen}>
+          {/* S-مراجع (خطة 1.4 — G-07): الانقطاع حالة ظاهرة في سطر واحد —
+              InlineBanner pinned في أول المحتوى ما دام المفتاح مضاء، ويختفي
+              وحده عند عودة الاتصال (U4). */}
+          {state.toggles.offline ? (
+            <div className="sim-status-banner" role="status">
+              <InlineBanner tone="waiting" label="لا يوجد اتصال بالإنترنت. تعرض آخر نسخة محفوظة." />
+            </div>
+          ) : null}
+          {/* S-مراجع (G-05): لافتة السائق ما دامت إشعاراته مغلقة — لا تُغلق. */}
+          {state.role === 'driver' && !state.admin.notificationsEnabled ? (
+            <div className="sim-status-banner" role="status">
+              <InlineBanner
+                tone="waiting"
+                label="الإشعارات مغلقة. قد تفوتك طلبات."
+                actions={[
+                  {
+                    label: 'فعّلها',
+                    onPress: () => dispatch({ type: 'ui/navigate', screen: 'notificationsSetup', kind: 'forward' }),
+                  },
+                ]}
+              />
+            </div>
+          ) : null}
           {/* M5 — ح08/ح10/ح09: غلاف الانتقال يبقي الشاشة الخارجة أثناء
               حركتها ويضع data-ds-screen على الطبقتين. */}
           <ScreenPresence screenKey={state.ui.screen} navKind={state.ui.navKind} labScale={motion.labScale}>

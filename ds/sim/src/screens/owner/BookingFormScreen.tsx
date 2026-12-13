@@ -61,6 +61,7 @@ import { draftSameAgain } from '../../delivery/drafts';
 import { SimActionBar } from '../../shell/SimActionBar';
 import type { BookingDraft } from '../../delivery/types';
 import { GOVERNORATES, LOAD_CATEGORIES } from '../../delivery/types';
+import { ResponsibilityNote } from '../common/CommonScreens';
 
 /* ── تحويلات الوقت والتاريخ ─────────────────────────────────────────── */
 
@@ -764,6 +765,11 @@ function ReviewSheet({
   return (
     <Sheet label="راجع الطلب" variant="detail" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
+        {/* S-مراجع (خطة 1.4 — G-02): نص مسؤولية Micro عند أول «راجع
+            الطلب» (مواصفة G-02) — يُقرأ مرة في الجلسة ثم يختفي. */}
+        {!state.ui.responsibilitySeen ? (
+          <ResponsibilityNote onAgree={() => dispatch({ type: 'ui/responsibilitySeen' })} />
+        ) : null}
         <ObjectRow
           leading={<EntityMark size="sm" src={driver ? driverPhoto(driver) : undefined} value={driverName} />}
           label={driverName}

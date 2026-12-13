@@ -24,6 +24,7 @@ import {
   AdminProjectScreen,
 } from './reviewer/AdminScreens';
 import { AdminSignalsScreen, AdminDocsScreen, AdminRoadScreen } from './reviewer/AdminTasks';
+import { UsageChoiceScreen, NotificationsSetupScreen, QuickProjectScreen } from './common/CommonScreens';
 import { DeliveryScreen } from './owner/DeliveryScreen';
 import { DriverFileScreen } from './owner/DriverFileScreen';
 import { BookingDetailScreen } from './owner/BookingDetailScreen';
@@ -43,6 +44,10 @@ export function ScreenRouter() {
   const screen = useScreenKey(useSim().ui.screen);
 
   if (role === 'guest') {
+    // S-مراجع (خطة 1.4): شاشات ما بعد إنشاء الحساب للزائر — G-01 ثم
+    // V-04 — قبل قوقعته الافتراضية.
+    if (screen === 'usageChoice') return <UsageChoiceScreen />;
+    if (screen === 'quickProject') return <QuickProjectScreen />;
     return <GuestMarket />;
   }
 
@@ -134,6 +139,9 @@ export function ScreenRouter() {
       return <AdminRoadScreen />;
     case 'adminProject':
       return <AdminProjectScreen />;
+    // S-مراجع (خطة 1.4): الشاشات المشتركة.
+    case 'notificationsSetup':
+      return <NotificationsSetupScreen />;
     default:
       return null;
   }
