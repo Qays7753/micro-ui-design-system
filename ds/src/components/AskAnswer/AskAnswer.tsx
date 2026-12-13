@@ -73,7 +73,7 @@ export function AskAnswer({
       )}
     
       {state !== 'loading' && suggestions && suggestions.length ? (
-        <div className="mds-ask-suggestions" role="group" aria-label="اقتراحات">
+        <div className="mds-ask-suggestions" role="group" aria-label={t('ask.suggestions')}>
           {suggestions.slice(0, 3).map((s) => (
             <button
               key={s}

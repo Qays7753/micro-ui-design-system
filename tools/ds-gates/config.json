@@ -415,7 +415,9 @@
       "help",
       "placeholder",
       "screen-reader",
-      "sentence"
+      "sentence",
+      "option",
+      "caption"
     ],
     "kind_word_limits": {
       "button": 3,
@@ -427,7 +429,9 @@
       "help": 8,
       "placeholder": null,
       "screen-reader": null,
-      "sentence": 16
+      "sentence": 16,
+      "option": 3,
+      "caption": 4
     },
     "_limits_note": "placeholder/screen-reader have no word-count ceiling in plan 8-و (the plan sets none for them); they are still checked for banned phrases and exclamation marks.",
     "banned_phrases": [
