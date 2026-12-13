@@ -101,15 +101,16 @@ describe('المجموعة 3 — لوحة الحساب (MAIN-SCREENS §5)', () =
     expect(document.querySelector('[data-sim-screen-body="today"]')).toBeTruthy();
   });
 
-  test('الإشعارات في السريعة تقود إلى إعدادات التطبيق (G-05 يسكنها) وتغلق اللوحة مع دخول الصفحة معًا', async () => {
+  test('الإشعارات في السريعة تقود إلى شاشة G-05 نفسها وتغلق اللوحة مع دخول الصفحة معًا', async () => {
     await ownerPanel();
     await press(screen.getByText('الإشعارات'));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 300));
     });
-    // صفحة إعدادات التطبيق دخلت (قسم الإشعارات G-05 فيها) واللوحة أُغلقت
-    expect(screen.getAllByText('الإشعارات').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('ثبّت Micro على هاتفك')).toBeTruthy();
+    // شاشة الإشعارات دخلت (G-05 — الخطوة الثانية «جرّب الإشعار» لأنها
+    // تعمل افتراضاً) واللوحة أُغلقت مع دخول الصفحة معًا (ح06/ح08)
+    expect(screen.getByText('جرّب الإشعار')).toBeTruthy();
+    expect(screen.getByText('أرسل إشعار تجربة')).toBeTruthy();
     expect(document.querySelector('.mds-side-panel')).toBeNull();
     // الرجوع من الصفحة (زر الرجوع الحقيقي) يعود إلى الشاشة الرئيسية لا
     // إلى اللوحة (5.5) — رجعة أندرويد تُفحص في جسر التاريخ بمفرده.
@@ -118,7 +119,7 @@ describe('المجموعة 3 — لوحة الحساب (MAIN-SCREENS §5)', () =
       await new Promise((r) => setTimeout(r, 350));
     });
     expect(document.querySelector('.mds-side-panel')).toBeNull();
-    expect(screen.queryByText('ثبّت Micro على هاتفك')).toBeNull();
+    expect(screen.queryByText('أرسل إشعار تجربة')).toBeNull();
     expect(document.querySelector('[data-sim-screen-body="today"], [data-sim-screen-body="finance"]')).toBeTruthy();
   });
 
