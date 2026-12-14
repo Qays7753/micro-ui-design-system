@@ -2,8 +2,13 @@
  * SupplierHeader — the supplier page/sheet header (BATCH2-SPECS §5.4).
  *
  * - EntityMark 64 with the approved badge when the supplier is; then 12;
- *   the name title-section (an h1 — §5.4 item 7) over the caption
+ *   the name title-section over the caption
  *   «<المنطقة> · <العدد> عرضاً».
+ * - The name is NOT a heading (market §2.1.6 قارئ الشاشة: «الاسم ليس
+ *   heading» — and L7: the screen's only h1 is the bar's box, so a
+ *   component-mounted h1 doubled it in every composed screen —
+ *   13.2 "h1 عدد 2" on market-compose). BATCH2 §5.4 item 7's h1 was
+ *   the page-era wording; the standard's L7 + the market spec rule.
  * - ق1: the count's wording follows 24.1(8) for 0/1/2/3/11.
  * - Screen reader: «مخبز الأصيل للجملة، معتمد، إربد، 12 عرضاً».
  */
@@ -104,7 +109,7 @@ export function SupplierHeader({
             <>
               <EntityMark value={label} src={src} size="lg" tone={approved ? 'done' : undefined} />
               <span className="mds-supplier-header-id">
-                <h1 className="mds-supplier-header-name">{label}</h1>
+                <p className="mds-supplier-header-name">{label}</p>
                 {caption || items !== undefined ? (
                   <span className="mds-supplier-header-caption mds-type-caption">
                     {[caption, items !== undefined ? offersCountWord(items) : '']
