@@ -421,6 +421,7 @@ export function OrdersScreen() {
               تذكر بلاطتي الحالتين معًا — في التقويم داخل المبدّل). */}
           <div className="sim-view-toggle-row">{switchToCalendar}</div>
           <AgendaList
+          mark={false}
             items={agendaDays}
             initialDate={SIM_TODAY}
             headerFormat="legacy"

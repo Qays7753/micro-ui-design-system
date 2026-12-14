@@ -600,6 +600,7 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
           <p className="sim-delivery-empty__line">لا توجد حجوزات قادمة.</p>
         ) : (
           <AgendaList
+          mark={false}
             items={days.map((d) => ({
               label: agendaDayLabel(d.day),
               rows: d.rows.map((b) => ({

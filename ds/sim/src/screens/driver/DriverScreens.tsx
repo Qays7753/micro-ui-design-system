@@ -168,6 +168,7 @@ export function DriverRequestsScreen() {
         </div>
       ) : (
         <AgendaList
+          mark={false}
           items={days.map(([day, rows]) => ({
             label: agendaDayLabel(day),
             rows: [
