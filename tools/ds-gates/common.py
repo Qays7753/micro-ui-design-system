@@ -407,7 +407,16 @@ def _open_browser_session(engine):
             browser = pw.webkit.launch()
         else:
             raise ValueError("unknown engine: " + engine)
+        # A launch can hand back a browser whose process dies on its first
+        # page (headless WebKit with no GPU when host validation was skipped
+        # externally): probe one blank page here so a broken launch surfaces
+        # as a launch failure and the documented fallback retry fires.
+        probe_ctx = browser.new_context()
+        probe_ctx.new_page()
+        probe_ctx.close()
     except Exception:
+        with contextlib.suppress(Exception):
+            browser.close()
         with contextlib.suppress(Exception):
             pw_cm.__exit__(None, None, None)
         raise
