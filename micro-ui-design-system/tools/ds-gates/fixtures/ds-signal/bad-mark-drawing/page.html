@@ -1,0 +1,45 @@
+<!doctype html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<title>ds-signal bad-mark-drawing fixture</title>
+<style>
+  body { margin: 0; background: #E8ECEF; }
+  .mds-ask-answer-symbol, .mds-ask-thinking-symbol, .mds-ask-about-this { padding: 8px; width: 96px; }
+  .terra-line { stroke: #D97757; stroke-width: 2; fill: none; }
+  .terra-dot { fill: #D97757; }
+</style>
+</head><body>
+  <!-- The mark classes are logo-exempt, but the exemption binds to the LOGO
+       DRAWING (the generated #micro-symbol-master-2 group). A rogue signal
+       drawing smuggled inside a mark is NOT the logo and must still fail. -->
+
+  <!-- rogue polyline inside .mds-ask-answer-symbol (not the logo) -->
+  <div class="mds-ask-answer-symbol">
+    <svg viewBox="0 0 80 24" width="80" height="24" aria-hidden="true">
+      <polyline class="terra-line" points="4,18 40,10 76,8"></polyline>
+    </svg>
+  </div>
+
+  <!-- rogue filled dot inside .mds-ask-thinking-symbol (not the logo) -->
+  <div class="mds-ask-thinking-symbol">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+      <circle class="terra-dot" cx="12" cy="12" r="6"></circle>
+    </svg>
+  </div>
+
+  <!-- rogue polyline inside .mds-ask-about-this (not the logo) -->
+  <div class="mds-ask-about-this">
+    <svg viewBox="0 0 80 24" width="80" height="24" aria-hidden="true">
+      <polyline class="terra-line" points="4,8 76,18"></polyline>
+    </svg>
+  </div>
+
+  <!-- the REAL frozen logo inside a mark: carries #micro-symbol-master-2,
+       stays exempt — one signal path that must NOT be counted -->
+  <div class="mds-ask-answer-symbol">
+    <svg viewBox="0 0 224 224" width="16" height="16" aria-hidden="true">
+      <g id="micro-symbol-master-2" transform="translate(16 16)">
+        <path d="M36 0 H108 Q116 0 116 8 V56 Q116 64 108 64 H12 Q0 64 0 52 V36 C0 16.1 16.1 0 36 0 Z" fill="#D97757"></path>
+      </g>
+    </svg>
+  </div>
+</body></html>

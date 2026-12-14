@@ -1,0 +1,13 @@
+/**
+ * error-row.css — the shared error row of the ask components (ds-dup, BRIEF 26-16).
+ * AskAnswer and AskUserMessage had the identical 4-declaration retry row
+ * copy-pasted; the rule belongs here (a shared class), not duplicated.
+ * The row is the retry/resend button's 48px touch zone (23.3): the sm text
+ * button's visual stays 44 inside it.
+ */
+.mds-error-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  min-block-size: var(--mds-size-touch-min);
+}

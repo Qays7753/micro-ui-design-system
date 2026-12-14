@@ -1,0 +1,8 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/labels-doc-build.py --check
+[exit 0 after 0.0s]
+
+--- stdout ---
+CHECK OK: docs/LABELS.md مطابق للمصدر
+
+--- stderr ---
+(empty)

@@ -1,0 +1,28 @@
+{
+  "chromium": {
+    "scrimClose": 238,
+    "escapeClose": 257,
+    "quietWindowHolds": true,
+    "escapeAfterQuiet": 240,
+    "rapidCycles": [
+      246,
+      243,
+      244,
+      245
+    ]
+  },
+  "webkit": {
+    "scrimClose": 690,
+    "escapeClose": 676,
+    "quietWindowHolds": true,
+    "escapeAfterQuiet": 556,
+    "rapidCycles": [
+      611,
+      612,
+      578,
+      624
+    ]
+  },
+  "problems": [],
+  "out": "/home/z/my-project/repo/reports/ds-repair-1/side-panel-orphan-after.json"
+}

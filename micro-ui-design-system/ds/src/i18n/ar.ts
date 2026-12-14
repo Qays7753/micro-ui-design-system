@@ -37,6 +37,8 @@ export type TextKind =
   | 'help'
   | 'placeholder'
   | 'screen-reader'
+  | 'option'
+  | 'caption'
   | 'sentence';
 
 export interface TextEntry {
@@ -875,8 +877,8 @@ export const arBase = {
   'monthGrid.squareOrders': { kind: 'badge', text: 'الطلبات بالمربعات' },
   'monthGrid.squareOrdersAway': { kind: 'badge', text: 'خارج الشهر' },
   // K3.1/K3.2 (A5): the plain-shape gardens and the collapse garden.
-  'monthGrid.plainOrders': { kind: 'badge', text: 'الطلبات بالخلايا السادة' },
-  'monthGrid.plainView': { kind: 'badge', text: 'عرض سادة فقط' },
+  'monthGrid.plainOrders': { kind: 'badge', text: 'طلبات سادة' },
+  'monthGrid.plainView': { kind: 'badge', text: 'عرض سادة' },
   'monthGrid.collapsible': { kind: 'badge', text: 'قابل للطيّ' },
   'state.monthTitle': { kind: 'badge', text: 'عنوان الشهر' },
   'lab.periodDayRow': { kind: 'badge', text: 'تنقّل يومي' },
@@ -985,6 +987,20 @@ export const arBase = {
   'state.threeSegments': { kind: 'badge', text: 'ثلاثة أجزاء' },
   'state.fourSegments': { kind: 'badge', text: 'أربعة أجزاء' },
   'title.filterChips': { kind: 'title', text: 'رقائق التصفية' },
+  'filter.allFilters': { kind: 'title', text: 'كل الفلاتر' },
+  'ask.suggestions': { kind: 'title', text: 'اقتراحات' },
+  'filter.clearFrom': { kind: 'option', text: 'أي محافظة' },
+  'filter.clearTo': { kind: 'option', text: 'أي محافظة' },
+  'filter.clearDay': { kind: 'option', text: 'أي يوم' },
+  'filter.clearCar': { kind: 'option', text: 'أي نوع' },
+  'filter.from': { kind: 'caption', text: 'من' },
+  'filter.to': { kind: 'caption', text: 'إلى' },
+  'filter.day': { kind: 'caption', text: 'اليوم' },
+  'filter.car': { kind: 'caption', text: 'السيارة' },
+  'filter.projectGovernorate': { kind: 'caption', text: 'محافظة مشروعك' },
+  'filter.tomorrow': { kind: 'caption', text: 'غداً' },
+  'filter.todayWord': { kind: 'caption', text: 'اليوم' },
+  'filter.whatItCarries': { kind: 'caption', text: 'ما تحمله' },
   'title.surface': { kind: 'title', text: 'السطح' },
   'state.withHeader': { kind: 'badge', text: 'برأس' },
   'state.list': { kind: 'badge', text: 'قائمة' },
@@ -1046,6 +1062,12 @@ export const arBase = {
   'state.longNumber': { kind: 'badge', text: 'رقم طويل' },
   'state.multiSelect': { kind: 'badge', text: 'تحديد متعدد' },
   'state.scrollRow': { kind: 'badge', text: 'قابل للتمرير' },
+  'lab.h.filterCells': { kind: 'title', text: 'نمط الفلتر — خلايا' },
+  'filter.groupName': { kind: 'title', text: 'فلاتر الدليل' },
+  'filter.provinces': { kind: 'sentence', text: 'المحافظات الثلاث عشرة' },
+  'filter.days': { kind: 'sentence', text: 'أيام الأسبوع' },
+  'filter.cars': { kind: 'sentence', text: 'أنواع السيارات' },
+  'filter.applied': { kind: 'badge', text: 'مطبّق' },
   'state.driver': { kind: 'badge', text: 'وضع السائق' },
   'state.default': { kind: 'badge', text: 'افتراضي' },
   'state.landed': { kind: 'badge', text: 'وصل محفوظ' },

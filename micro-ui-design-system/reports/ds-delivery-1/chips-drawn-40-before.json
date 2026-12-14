@@ -1,0 +1,35 @@
+{
+ "phase": "before",
+ "note": "measured live on the pre-repair standalone (the same probe method as the after file) — أ17/#24 shipped the ::after with a negative inset, so the drawn pill spanned 56 and the row scroller clipped it to the full 48; the box had also lost its radius and the selected typography sat on the empty ::after",
+ "engines": {
+  "chromium": {
+   "chipBox": [
+    85,
+    48
+   ],
+   "afterHeight": "54px",
+   "afterTop": "-4px",
+   "chipRadius": "0px",
+   "selectedLabel": {
+    "size": "14px",
+    "weight": "500",
+    "color": "rgb(16, 23, 25)"
+   },
+   "pixel_row_scan": "the white pill filled rows 0..47 of the 48-high row (no 4px breathing) — reports/ds-delivery-1/chips-drawn-40-before.png"
+  },
+  "webkit": {
+   "chipBox": [
+    85.1,
+    48
+   ],
+   "afterHeight": "54px",
+   "afterTop": "-4px",
+   "chipRadius": "0px",
+   "selectedLabel": {
+    "size": "14px",
+    "weight": "500",
+    "color": "rgb(16, 23, 25)"
+   }
+  }
+ }
+}

@@ -1,0 +1,6449 @@
+{
+  "tool": "design-standard-check",
+  "target": "/home/z/my-project/micro-ui-design-system",
+  "mode": "lab",
+  "exit": 1,
+  "checks": [
+    {
+      "id": "13.map/1",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا عنصر يتجاوز عرض الصفحة (K3.1، وL4)"
+    },
+    {
+      "id": "13.map/2",
+      "ok": true,
+      "detail": "منفَّذ هنا — h1 واحد بالضبط في كل شاشة (L7، وY3)"
+    },
+    {
+      "id": "13.map/3",
+      "ok": true,
+      "detail": "منفَّذ هنا — زر رجوع واحد كحد أقصى (L7)"
+    },
+    {
+      "id": "13.map/4",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا سطحين متجاورين بمسافة أقل من الحد (L4)"
+    },
+    {
+      "id": "13.map/5",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا Surface داخل Surface (L4)"
+    },
+    {
+      "id": "13.map/6",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا صف خارج Surface (L4، وP1)"
+    },
+    {
+      "id": "13.map/7",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا مسافة بين متتاليين أكبر من الحد (L5)"
+    },
+    {
+      "id": "13.map/8",
+      "ok": true,
+      "detail": "منفَّذ هنا — عنوان الصف في بيانات العينة غير مقصوص (C2)"
+    },
+    {
+      "id": "13.map/9",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا سطر يبدأ أو ينتهي بـ« · » أو «،» (C2، وC4)"
+    },
+    {
+      "id": "13.map/10",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا EntityMark في الصفوف التشغيلية (C5، والقرار 33)"
+    },
+    {
+      "id": "13.map/11",
+      "ok": true,
+      "detail": "منفَّذ هنا — كل StatusBadge بنصه وأيقونة نغمته (C6)"
+    },
+    {
+      "id": "13.map/12",
+      "ok": true,
+      "detail": "منفَّذ هنا — رأس المجموعة الملتصق بخلفية غير شفافة (P1)"
+    },
+    {
+      "id": "13.map/13",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا SearchField في محتوى شاشة لها بحث في الشريط (L8، والقراران 27 و40)"
+    },
+    {
+      "id": "13.map/14",
+      "ok": true,
+      "detail": "مرتبط — الفحص 14: B2/probe-k5-touch"
+    },
+    {
+      "id": "13.map/15",
+      "ok": true,
+      "detail": "مرتبط — ds-raw-values"
+    },
+    {
+      "id": "13.map/16",
+      "ok": true,
+      "detail": "مرتبط — ds-motion"
+    },
+    {
+      "id": "13.map/17",
+      "ok": true,
+      "detail": "منفَّذ هنا — بطل واحد وتركيز واحد وزر أساسي واحد كحد أقصى (T5 (البطل: ds-compose م17))"
+    },
+    {
+      "id": "13.map/18",
+      "ok": true,
+      "detail": "منفَّذ هنا — شاشة TabBar: لا عنصر ثابت آخر في أسفلها ولا ActionBar (L1، وL3)"
+    },
+    {
+      "id": "13.map/19",
+      "ok": true,
+      "detail": "منفَّذ هنا — صف الأفعال: زرّان كحد أقصى أولهما primary وسطر واحد على 320 (P6.1)"
+    },
+    {
+      "id": "13.map/20",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا left ولا right في CSS (R1)"
+    },
+    {
+      "id": "13.map/21",
+      "ok": true,
+      "detail": "منفَّذ هنا — كل مبلغ وتاريخ ووقت وهاتف داخل عزل LTR (R3 (المبالغ: ds-a11y))"
+    },
+    {
+      "id": "13.map/22",
+      "ok": true,
+      "detail": "مرتبط — ds-a11y"
+    },
+    {
+      "id": "13.map/23",
+      "ok": true,
+      "detail": "منفَّذ هنا — التابلت: عمود المحتوى بعرض content-max في الوسط (V2)"
+    },
+    {
+      "id": "13.map/24",
+      "ok": true,
+      "detail": "منفَّذ هنا — كل README.md مكوّن يبدأ بسطر الحالة (N2)"
+    },
+    {
+      "id": "13.map/25",
+      "ok": true,
+      "detail": "مرتبط — ds-raw-values (قيم بالرمز وحدها؛ اختيار الدرجة مراجعة)"
+    },
+    {
+      "id": "13.map/26",
+      "ok": true,
+      "detail": "مرتبط — ds-motion"
+    },
+    {
+      "id": "13.map/27",
+      "ok": true,
+      "detail": "مرتبط — ds-raw-values (قيم بالرمز وحدها؛ اختيار الدور مراجعة)"
+    },
+    {
+      "id": "13.map/28",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا box-shadow إلا elevation.float ولا z-index خارج layer.* (F12)"
+    },
+    {
+      "id": "13.map/29",
+      "ok": true,
+      "detail": "غير منطبق بعد — لا مكوّن جديد بعد القائمة المغلقة (الموجز §9): يُفحص أول مكوّن جديد — كل مكوّن جديد له SPEC.md من القالب"
+    },
+    {
+      "id": "13.map/30",
+      "ok": true,
+      "detail": "مرحلة A13 (بعد حذف المرادفات — القرار 46) تملكه (موثق، لا مسكوت عنه) — لا اسم مهجور يستعمله شيء"
+    },
+    {
+      "id": "13.map/31",
+      "ok": true,
+      "detail": "مرحلة A10 (صفحات مختبر الحركة) تملكه (موثق، لا مسكوت عنه) — 60 إطاراً ولا تحريك width/height/inset"
+    },
+    {
+      "id": "13.map/32",
+      "ok": true,
+      "detail": "مرحلة A4 (probe-ask-tile) تملكه (موثق، لا مسكوت عنه) — تلميح «اسأل مايكرو»: قبول K1.5.7"
+    },
+    {
+      "id": "13.map/33",
+      "ok": true,
+      "detail": "منفَّذ هنا — TabBar بثوابته في كل دور (القرار 49، وK7، و21.1)"
+    },
+    {
+      "id": "13.map/34",
+      "ok": true,
+      "detail": "منفَّذ هنا — مواضع التراكوتا الثلاث ≤ 4 في الشاشة (T5 (امتداد ds-signal لا استبداله))"
+    },
+    {
+      "id": "13.map/35",
+      "ok": true,
+      "detail": "منفَّذ هنا — الزائر: لا هاتف في DOM ولا أزرار الحساب (P15، و21.3)"
+    },
+    {
+      "id": "13.map/36",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا تلميح ولا لفة دعوة لغير صاحب المشروع (K1.5، و21.1)"
+    },
+    {
+      "id": "13.map/37",
+      "ok": true,
+      "detail": "منفَّذ هنا — محاذاة السطح: الرأس والنص على خط واحد (L10)"
+    },
+    {
+      "id": "13.map/38",
+      "ok": true,
+      "detail": "منفَّذ هنا — القوائم الأفقية: توقف وpadding وحافة ظاهرة (L9)"
+    },
+    {
+      "id": "13.map/39",
+      "ok": true,
+      "detail": "منفَّذ هنا — كل EmptyState بعلامة K6 (K6، والقرار 48)"
+    },
+    {
+      "id": "13.map/40",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا TabBar في شاشة فرعية (L1، والقرار 30)"
+    },
+    {
+      "id": "13.map/41",
+      "ok": true,
+      "detail": "منفَّذ هنا — كل مكوّن له حالة يُرسم بحالتين بتباين 3:1 (Y7، والقرار 49)"
+    },
+    {
+      "id": "13.map/42",
+      "ok": true,
+      "detail": "منفَّذ هنا — هامش الأمان لا يدخل ارتفاع الشريط (L11، والقرار 49)"
+    },
+    {
+      "id": "13.map/43",
+      "ok": true,
+      "detail": "منفَّذ هنا — كل تبويب فيه أيقونة والنشط Fill (K7، والقرار 49)"
+    },
+    {
+      "id": "13.20/physical-css",
+      "ok": true,
+      "detail": "0 موضعاً"
+    },
+    {
+      "id": "13.28/shadow-layer",
+      "ok": false,
+      "detail": "z-index خارج layer.*: ds/src/components/ContextBar/ContextBar.css:207 (1), ds/src/components/FilterChips/FilterChips.css:135 (1), ds/src/components/InlineBanner/InlineBanner.css:69 (auto), ds/src/components/NotificationCenter/NotificationCenter.css:16 (1), ds/src/components/ObjectCard/ObjectCard.css:107 (2), ds/src/components/PhotoUploader/PhotoUploader.css:161 (1)…"
+    },
+    {
+      "id": "13.24/readme-status",
+      "ok": true,
+      "detail": "128 مكوّناً، كل واحد بسطر حالة"
+    },
+    {
+      "id": "13.11/webkit@catalog-360-f100",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral…"
+    },
+    {
+      "id": "13.21/webkit@catalog-360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@catalog-360-f100",
+      "ok": false,
+      "detail": "div.mds-fund-card-list: scroll-padding=auto؛ div.mds-fund-card-list: scroll-padding=auto؛ div.mds-gallery-strip: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto؛ div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto؛ div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto"
+    },
+    {
+      "id": "13.39/webkit@catalog-360-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.2/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@finance-compose@360-f100",
+      "ok": false,
+      "detail": "· بقي؛ · بقي"
+    },
+    {
+      "id": "13.10/webkit@finance-compose@360-f100",
+      "ok": false,
+      "detail": "button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@finance-compose@360-f100",
+      "ok": false,
+      "detail": "div.mds-fund-card-list: scroll-padding=auto"
+    },
+    {
+      "id": "13.39/webkit@finance-compose@360-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@finance-compose@360-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": "1 مواضع"
+    },
+    {
+      "id": "13.37/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@orders-compose@360-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@orders-compose@360-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@delivery-compose@360-f100",
+      "ok": false,
+      "detail": "button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon"
+    },
+    {
+      "id": "13.7/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@delivery-compose@360-f100",
+      "ok": false,
+      "detail": "، 1؛ ، 1"
+    },
+    {
+      "id": "13.10/webkit@delivery-compose@360-f100",
+      "ok": false,
+      "detail": "div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@delivery-compose@360-f100",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral"
+    },
+    {
+      "id": "13.12/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@delivery-compose@360-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@delivery-compose@360-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@market-compose@360-f100",
+      "ok": false,
+      "detail": "h1 عدد 2"
+    },
+    {
+      "id": "13.3/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@market-compose@360-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@market-compose@360-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@review-compose@360-f100",
+      "ok": false,
+      "detail": "button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@review-compose@360-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@review-compose@360-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@ask-compose@360-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@ask-compose@360-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": "2 مواضع"
+    },
+    {
+      "id": "13.37/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@charts-compose@360-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@charts-compose@360-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@manage-compose@360-f100",
+      "ok": false,
+      "detail": "div.mds-surface؛ div.mds-surface.mds-review-card-surface"
+    },
+    {
+      "id": "13.6/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@manage-compose@360-f100",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral"
+    },
+    {
+      "id": "13.12/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@manage-compose@360-f100",
+      "ok": false,
+      "detail": "div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto"
+    },
+    {
+      "id": "13.39/webkit@manage-compose@360-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@manage-compose@360-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.11/webkit@catalog-320-f100",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral…"
+    },
+    {
+      "id": "13.21/webkit@catalog-320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@catalog-320-f100",
+      "ok": false,
+      "detail": "div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-week-strip.mds-week-strip--contained: العنصر التالي غير ظاهر عند الحافة؛ div.mds-week-strip.mds-week-strip--contained: العنصر التالي غير ظاهر عند الحافة؛ div.mds-gallery-strip: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-sheet-body: بلا توقف، بلا محاذاة بداية، scroll-padding=auto؛ div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto؛ div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto…"
+    },
+    {
+      "id": "13.39/webkit@catalog-320-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.2/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@finance-compose@320-f100",
+      "ok": false,
+      "detail": "· بقي؛ · بقي"
+    },
+    {
+      "id": "13.10/webkit@finance-compose@320-f100",
+      "ok": false,
+      "detail": "button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@finance-compose@320-f100",
+      "ok": false,
+      "detail": "div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة"
+    },
+    {
+      "id": "13.39/webkit@finance-compose@320-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@finance-compose@320-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": "1 مواضع"
+    },
+    {
+      "id": "13.37/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@orders-compose@320-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@orders-compose@320-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@delivery-compose@320-f100",
+      "ok": false,
+      "detail": "button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon"
+    },
+    {
+      "id": "13.7/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@delivery-compose@320-f100",
+      "ok": false,
+      "detail": "، 1؛ ، 1"
+    },
+    {
+      "id": "13.10/webkit@delivery-compose@320-f100",
+      "ok": false,
+      "detail": "div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@delivery-compose@320-f100",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral"
+    },
+    {
+      "id": "13.12/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@delivery-compose@320-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@delivery-compose@320-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@market-compose@320-f100",
+      "ok": false,
+      "detail": "h1 عدد 2"
+    },
+    {
+      "id": "13.3/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@market-compose@320-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@market-compose@320-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@review-compose@320-f100",
+      "ok": false,
+      "detail": "button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@review-compose@320-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@review-compose@320-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@ask-compose@320-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@ask-compose@320-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": "2 مواضع"
+    },
+    {
+      "id": "13.37/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@charts-compose@320-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@charts-compose@320-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@manage-compose@320-f100",
+      "ok": false,
+      "detail": "div.mds-surface؛ div.mds-surface.mds-review-card-surface"
+    },
+    {
+      "id": "13.6/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@manage-compose@320-f100",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral"
+    },
+    {
+      "id": "13.12/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@manage-compose@320-f100",
+      "ok": false,
+      "detail": "div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto"
+    },
+    {
+      "id": "13.39/webkit@manage-compose@320-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@manage-compose@320-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.11/webkit@catalog-360-f200",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral…"
+    },
+    {
+      "id": "13.21/webkit@catalog-360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@catalog-360-f200",
+      "ok": false,
+      "detail": "div.mds-fund-card-list: scroll-padding=auto؛ div.mds-fund-card-list: scroll-padding=auto؛ div.mds-gallery-strip: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-sheet-body: بلا توقف، بلا محاذاة بداية، scroll-padding=auto؛ div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto؛ div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto؛ div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto"
+    },
+    {
+      "id": "13.39/webkit@catalog-360-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.2/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@finance-compose@360-f200",
+      "ok": false,
+      "detail": "· بقي؛ · بقي"
+    },
+    {
+      "id": "13.10/webkit@finance-compose@360-f200",
+      "ok": false,
+      "detail": "button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@finance-compose@360-f200",
+      "ok": false,
+      "detail": "div.mds-fund-card-list: scroll-padding=auto"
+    },
+    {
+      "id": "13.39/webkit@finance-compose@360-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@finance-compose@360-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": "1 مواضع"
+    },
+    {
+      "id": "13.37/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@orders-compose@360-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@orders-compose@360-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@delivery-compose@360-f200",
+      "ok": false,
+      "detail": "button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon"
+    },
+    {
+      "id": "13.7/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@delivery-compose@360-f200",
+      "ok": false,
+      "detail": "، 1؛ ، 1"
+    },
+    {
+      "id": "13.10/webkit@delivery-compose@360-f200",
+      "ok": false,
+      "detail": "div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@delivery-compose@360-f200",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral"
+    },
+    {
+      "id": "13.12/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@delivery-compose@360-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@delivery-compose@360-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@market-compose@360-f200",
+      "ok": false,
+      "detail": "h1 عدد 2"
+    },
+    {
+      "id": "13.3/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@market-compose@360-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@market-compose@360-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@review-compose@360-f200",
+      "ok": false,
+      "detail": "button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@review-compose@360-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@review-compose@360-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@ask-compose@360-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@ask-compose@360-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": "2 مواضع"
+    },
+    {
+      "id": "13.37/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@charts-compose@360-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@charts-compose@360-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@manage-compose@360-f200",
+      "ok": false,
+      "detail": "div.mds-surface؛ div.mds-surface.mds-review-card-surface"
+    },
+    {
+      "id": "13.6/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@manage-compose@360-f200",
+      "ok": false,
+      "detail": "span.mds-line-item-row-label «فستان سهرة»"
+    },
+    {
+      "id": "13.9/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@manage-compose@360-f200",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral"
+    },
+    {
+      "id": "13.12/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@manage-compose@360-f200",
+      "ok": false,
+      "detail": "div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto"
+    },
+    {
+      "id": "13.39/webkit@manage-compose@360-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@manage-compose@360-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.11/webkit@catalog-320-f200",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral…"
+    },
+    {
+      "id": "13.21/webkit@catalog-320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@catalog-320-f200",
+      "ok": false,
+      "detail": "div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-week-strip.mds-week-strip--contained: العنصر التالي غير ظاهر عند الحافة؛ div.mds-week-strip.mds-week-strip--contained: العنصر التالي غير ظاهر عند الحافة؛ div.mds-gallery-strip: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-sheet-body: بلا توقف، بلا محاذاة بداية، scroll-padding=auto؛ div.mds-sheet-body: بلا توقف، بلا محاذاة بداية، scroll-padding=auto؛ div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto…"
+    },
+    {
+      "id": "13.39/webkit@catalog-320-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.2/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@finance-compose@320-f200",
+      "ok": false,
+      "detail": "· بقي؛ · بقي"
+    },
+    {
+      "id": "13.10/webkit@finance-compose@320-f200",
+      "ok": false,
+      "detail": "button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@finance-compose@320-f200",
+      "ok": false,
+      "detail": "div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة"
+    },
+    {
+      "id": "13.39/webkit@finance-compose@320-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@finance-compose@320-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": "1 مواضع"
+    },
+    {
+      "id": "13.37/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@orders-compose@320-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@orders-compose@320-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@delivery-compose@320-f200",
+      "ok": false,
+      "detail": "button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon"
+    },
+    {
+      "id": "13.7/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@delivery-compose@320-f200",
+      "ok": false,
+      "detail": "، 1؛ ، 1"
+    },
+    {
+      "id": "13.10/webkit@delivery-compose@320-f200",
+      "ok": false,
+      "detail": "div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@delivery-compose@320-f200",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral"
+    },
+    {
+      "id": "13.12/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@delivery-compose@320-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@delivery-compose@320-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@market-compose@320-f200",
+      "ok": false,
+      "detail": "h1 عدد 2"
+    },
+    {
+      "id": "13.3/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@market-compose@320-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@market-compose@320-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@review-compose@320-f200",
+      "ok": false,
+      "detail": "button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@review-compose@320-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@review-compose@320-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@ask-compose@320-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@ask-compose@320-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": "2 مواضع"
+    },
+    {
+      "id": "13.37/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@charts-compose@320-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@charts-compose@320-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@manage-compose@320-f200",
+      "ok": false,
+      "detail": "div.mds-surface؛ div.mds-surface.mds-review-card-surface"
+    },
+    {
+      "id": "13.6/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@manage-compose@320-f200",
+      "ok": false,
+      "detail": "span.mds-line-item-row-label «فستان سهرة»"
+    },
+    {
+      "id": "13.9/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@manage-compose@320-f200",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral"
+    },
+    {
+      "id": "13.12/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@manage-compose@320-f200",
+      "ok": false,
+      "detail": "div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto"
+    },
+    {
+      "id": "13.39/webkit@manage-compose@320-f200",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@manage-compose@320-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.11/webkit@catalog-744-f100",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral…"
+    },
+    {
+      "id": "13.21/webkit@catalog-744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@catalog-744-f100",
+      "ok": false,
+      "detail": "div.mds-fund-card-list: scroll-padding=auto؛ div.mds-fund-card-list: scroll-padding=auto؛ div.mds-gallery-strip: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة"
+    },
+    {
+      "id": "13.39/webkit@catalog-744-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.2/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@finance-compose@744-f100",
+      "ok": false,
+      "detail": "· بقي؛ · بقي"
+    },
+    {
+      "id": "13.10/webkit@finance-compose@744-f100",
+      "ok": false,
+      "detail": "button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@finance-compose@744-f100",
+      "ok": false,
+      "detail": "div.mds-fund-card-list: scroll-padding=auto"
+    },
+    {
+      "id": "13.39/webkit@finance-compose@744-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@finance-compose@744-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": "1 مواضع"
+    },
+    {
+      "id": "13.37/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@orders-compose@744-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@orders-compose@744-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@delivery-compose@744-f100",
+      "ok": false,
+      "detail": "button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon"
+    },
+    {
+      "id": "13.7/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@delivery-compose@744-f100",
+      "ok": false,
+      "detail": "، 1؛ ، 1"
+    },
+    {
+      "id": "13.10/webkit@delivery-compose@744-f100",
+      "ok": false,
+      "detail": "div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@delivery-compose@744-f100",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral"
+    },
+    {
+      "id": "13.12/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@delivery-compose@744-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@delivery-compose@744-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@market-compose@744-f100",
+      "ok": false,
+      "detail": "h1 عدد 2"
+    },
+    {
+      "id": "13.3/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@market-compose@744-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@market-compose@744-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@review-compose@744-f100",
+      "ok": false,
+      "detail": "button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@review-compose@744-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@review-compose@744-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@ask-compose@744-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@ask-compose@744-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": "2 مواضع"
+    },
+    {
+      "id": "13.37/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@charts-compose@744-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@charts-compose@744-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@manage-compose@744-f100",
+      "ok": false,
+      "detail": "div.mds-surface؛ div.mds-surface.mds-review-card-surface"
+    },
+    {
+      "id": "13.6/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@manage-compose@744-f100",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral"
+    },
+    {
+      "id": "13.12/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@manage-compose@744-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@manage-compose@744-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.11/webkit@catalog-1024-f100",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral…"
+    },
+    {
+      "id": "13.21/webkit@catalog-1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@catalog-1024-f100",
+      "ok": false,
+      "detail": "div.mds-gallery-strip: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة"
+    },
+    {
+      "id": "13.39/webkit@catalog-1024-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.2/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@finance-compose@1024-f100",
+      "ok": false,
+      "detail": "· بقي؛ · بقي"
+    },
+    {
+      "id": "13.10/webkit@finance-compose@1024-f100",
+      "ok": false,
+      "detail": "button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@finance-compose@1024-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@finance-compose@1024-f100",
+      "ok": false,
+      "detail": "عرض العمود 992 > 720"
+    },
+    {
+      "id": "13.41/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@finance-compose@1024-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": "1 مواضع"
+    },
+    {
+      "id": "13.37/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@orders-compose@1024-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@orders-compose@1024-f100",
+      "ok": false,
+      "detail": "عرض العمود 992 > 720"
+    },
+    {
+      "id": "13.41/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@orders-compose@1024-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@delivery-compose@1024-f100",
+      "ok": false,
+      "detail": "button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon"
+    },
+    {
+      "id": "13.7/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@delivery-compose@1024-f100",
+      "ok": false,
+      "detail": "، 1؛ ، 1"
+    },
+    {
+      "id": "13.10/webkit@delivery-compose@1024-f100",
+      "ok": false,
+      "detail": "div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@delivery-compose@1024-f100",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral"
+    },
+    {
+      "id": "13.12/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@delivery-compose@1024-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@delivery-compose@1024-f100",
+      "ok": false,
+      "detail": "عرض العمود 992 > 720"
+    },
+    {
+      "id": "13.41/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@delivery-compose@1024-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@market-compose@1024-f100",
+      "ok": false,
+      "detail": "h1 عدد 2"
+    },
+    {
+      "id": "13.3/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@market-compose@1024-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@market-compose@1024-f100",
+      "ok": false,
+      "detail": "عرض العمود 992 > 720"
+    },
+    {
+      "id": "13.41/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@market-compose@1024-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@review-compose@1024-f100",
+      "ok": false,
+      "detail": "button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@review-compose@1024-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@review-compose@1024-f100",
+      "ok": false,
+      "detail": "عرض العمود 992 > 720"
+    },
+    {
+      "id": "13.41/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@review-compose@1024-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@ask-compose@1024-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@ask-compose@1024-f100",
+      "ok": false,
+      "detail": "عرض العمود 992 > 720"
+    },
+    {
+      "id": "13.41/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@ask-compose@1024-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": "2 مواضع"
+    },
+    {
+      "id": "13.37/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@charts-compose@1024-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@charts-compose@1024-f100",
+      "ok": false,
+      "detail": "عرض العمود 992 > 720"
+    },
+    {
+      "id": "13.41/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@charts-compose@1024-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.2/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@manage-compose@1024-f100",
+      "ok": false,
+      "detail": "div.mds-surface؛ div.mds-surface.mds-review-card-surface"
+    },
+    {
+      "id": "13.6/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/webkit@manage-compose@1024-f100",
+      "ok": false,
+      "detail": "span.mds-status-badge.mds-status-badge--neutral"
+    },
+    {
+      "id": "13.12/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.39/webkit@manage-compose@1024-f100",
+      "ok": false,
+      "detail": "div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6"
+    },
+    {
+      "id": "13.1/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@manage-compose@1024-f100",
+      "ok": false,
+      "detail": "عرض العمود 992 > 720"
+    },
+    {
+      "id": "13.41/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@manage-compose@1024-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.11/webkit@compose-360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@compose-360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@compose-360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.2/webkit@compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@compose@360-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@compose@360-f100",
+      "ok": false,
+      "detail": "button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@compose@360-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.1/webkit@compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@compose@360-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@compose@360-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@compose@360-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@compose@360-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.11/webkit@compose-320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@compose-320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@compose-320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.2/webkit@compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@compose@320-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@compose@320-f100",
+      "ok": false,
+      "detail": "button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@compose@320-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.1/webkit@compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@compose@320-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@compose@320-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@compose@320-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@compose@320-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.11/webkit@compose-360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@compose-360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@compose-360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.2/webkit@compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@compose@360-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@compose@360-f200",
+      "ok": false,
+      "detail": "button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@compose@360-f200",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.1/webkit@compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@compose@360-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@compose@360-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@compose@360-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@compose@360-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.11/webkit@compose-320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@compose-320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@compose-320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.2/webkit@compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@compose@320-f200",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@compose@320-f200",
+      "ok": false,
+      "detail": "button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@compose@320-f200",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.1/webkit@compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@compose@320-f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@compose@320-f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@compose@320-f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@compose@320-f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.11/webkit@compose-744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@compose-744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@compose-744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.2/webkit@compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@compose@744-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@compose@744-f100",
+      "ok": false,
+      "detail": "button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@compose@744-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.1/webkit@compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@compose@744-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@compose@744-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@compose@744-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@compose@744-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.11/webkit@compose-1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@compose-1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@compose-1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.2/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": "رجوع 0"
+    },
+    {
+      "id": "13.4/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/webkit@compose@1024-f100",
+      "ok": false,
+      "detail": "button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md"
+    },
+    {
+      "id": "13.11/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.1/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.18/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.23/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.41/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/webkit@compose@1024-f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    }
+  ],
+  "failed": 152
+}

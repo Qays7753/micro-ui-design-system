@@ -1,0 +1,8 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/build-device-lab-standalone.py --check
+[exit 0 after 0.1s]
+
+--- stdout ---
+CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت
+
+--- stderr ---
+(empty)

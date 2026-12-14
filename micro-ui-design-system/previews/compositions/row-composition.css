@@ -1,0 +1,3 @@
+/* Historical preview entry only. Current examples consume the source directly.
+   Production consumers load components/organization/operational-row.css. */
+@import url("../../components/organization/operational-row.css");

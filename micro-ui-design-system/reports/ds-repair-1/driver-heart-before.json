@@ -1,0 +1,81 @@
+{
+  "chromium": {
+    "survey": {
+      "guest": {
+        "hasCard": true,
+        "heart": true,
+        "heartPressed": "false",
+        "heartLabel": "أضف رامي خطيب إلى المفضلين",
+        "photoButtons": 1,
+        "isPreview": false,
+        "initial": null
+      },
+      "normal": {
+        "hasCard": true,
+        "heart": true,
+        "heartPressed": "false",
+        "heartLabel": "أضف عمر الزعبي إلى المفضلين",
+        "photoButtons": 1,
+        "isPreview": false,
+        "initial": null
+      },
+      "failedPhoto": {
+        "hasCard": true,
+        "heart": true,
+        "heartPressed": "false",
+        "heartLabel": "أضف خالد سعيد إلى المفضلين",
+        "photoButtons": 1,
+        "isPreview": false,
+        "initial": "خ"
+      }
+    },
+    "normal": {
+      "found": true,
+      "heart": true,
+      "pressed": "false"
+    },
+    "tapFlipped": true
+  },
+  "webkit": {
+    "survey": {
+      "guest": {
+        "hasCard": true,
+        "heart": true,
+        "heartPressed": "false",
+        "heartLabel": "أضف رامي خطيب إلى المفضلين",
+        "photoButtons": 1,
+        "isPreview": false,
+        "initial": null
+      },
+      "normal": {
+        "hasCard": true,
+        "heart": true,
+        "heartPressed": "false",
+        "heartLabel": "أضف عمر الزعبي إلى المفضلين",
+        "photoButtons": 1,
+        "isPreview": false,
+        "initial": null
+      },
+      "failedPhoto": {
+        "hasCard": true,
+        "heart": true,
+        "heartPressed": "false",
+        "heartLabel": "أضف خالد سعيد إلى المفضلين",
+        "photoButtons": 1,
+        "isPreview": false,
+        "initial": "خ"
+      }
+    },
+    "normal": {
+      "found": true,
+      "heart": true,
+      "pressed": "false"
+    },
+    "tapFlipped": true
+  },
+  "problems": [
+    "chromium: DEFECT LIVE — the guest card draws the dead heart (label 'أضف رامي خطيب إلى المفضلين')",
+    "webkit: DEFECT LIVE — the guest card draws the dead heart (label 'أضف رامي خطيب إلى المفضلين')"
+  ],
+  "out": "/home/z/my-project/repo/reports/ds-repair-1/driver-heart-before.json"
+}

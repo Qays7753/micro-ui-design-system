@@ -1,0 +1,354 @@
+/**
+ * SA7أ — the owner's screens from the §5.1 map: every screen renders its
+ * real components (the live §5.2 numbers) and the internal marker at every
+ * unbuilt batch-2 component's place; the tabs navigate; the shared sheets
+ * open from the ContextBar and the screens' own buttons.
+ */
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { App } from '../App';
+import { SimProvider, useSim } from '../state/store';
+import { todayNeedsYouList, financeNeedsYou, moneyText, marketCount } from './parts';
+import { objectTitle } from './Sheets';
+
+afterEach(cleanup);
+// جلسة نظيفة لكل اختبار: الحالة المحفوظة على الجهاز (المشروع وإخفاء
+// المبالغ…) ترشح بين اختبارات الملف نفسه — تُمسح قبل كل اختبار كما في
+// ملفات الجولات الأخرى.
+beforeEach(() => {
+  window.localStorage.clear();
+  window.history.replaceState({}, '');
+});
+
+/** The established press pattern (App.test): each fireEvent flushes its own
+ *  act (a fresh pointerUp closure sees isPressed), then a tick. */
+async function press(el: Element) {
+  const target = el.closest('button') ?? el;
+  fireEvent.pointerDown(target, { pointerId: 1 });
+  fireEvent.pointerUp(target, { pointerId: 1 });
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 60));
+  });
+}
+
+/** M5 — تسوية الانتقال: الشاشة الخارجة تبقى مركّبةً نافذة خروجها
+    (tab.out 120 + هامش) فتُنتظر حتى تُحذف قبل الاستعلامات المفردة. */
+async function settleTransition() {
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 240));
+  });
+}
+
+function renderApp() {
+  return render(
+    <SimProvider>
+      <App />
+    </SimProvider>,
+  );
+}
+
+/** Renders and enters the owner role → «مشروع اليوم». */
+async function enterOwner() {
+  renderApp();
+  await press(screen.getByText('ورشة الياسمين للخياطة'));
+}
+
+describe('SA7أ — the owner screens (§5.1)', () => {
+  test('the §5.1 map covers every screen key with its pattern (بند 1: التقويم طريقة عرض داخل الطلبات لا شاشة)', async () => {
+    const { SCREEN_SPECS, laterParts } = await import('./map');
+    expect(SCREEN_SPECS.length).toBeGreaterThanOrEqual(12);
+    const keys = SCREEN_SPECS.map((s) => s.key);
+    for (const key of [
+      'today',
+      'finance',
+      'orders',
+      'movements',
+      'delivery',
+      'driverOrders',
+      'myJobs',
+      'myListings',
+      'review',
+      'reports',
+      'drivers',
+      'market',
+    ] as const) {
+      expect(keys).toContain(key);
+    }
+    // التركيب النهائي: لا شاشة تحمل علامة «يُركَّب لاحقًا» بعد — القائمة
+    // فارغة (الباقي في الأوراق: AskDraftCard وrecon-flow فقط).
+    expect(laterParts()).toEqual([]);
+  });
+
+  test('مشروعي الآن (MAIN-SCREENS-1.1 — النصف العلوي الموحد + و-1): بطل مبيعات اليوم وشبكة الأربع و«بيع» مميزة، ورصيدك بالمقياس، و«يحتاجك» حتى 3 بترتيبه، وبلا بلاطات (ق2)، والمتأخرة قبل اليوم والغد (ق3)', async () => {
+    await enterOwner();
+    // MAIN-SCREENS 1.2/1.3: لا PageHeader — h1 مخفي باسم الشاشة، والشريط
+    // الرئيسي مربع الحساب (الاسم والدور) ثم الجرس و«اسأل».
+    expect(screen.getAllByText('مشروعي الآن').length).toBeGreaterThanOrEqual(2); // h1 + center tab (ب)
+    expect(screen.getByText('مبيعات اليوم')).toBeTruthy(); // 2.3 (P-10)
+    // MAIN-SCREENS 3.3/3.5: شبكة العمليات الأربع بترتيبها و«بيع» أولًا.
+    expect(screen.getByText('بيع')).toBeTruthy();
+    expect(screen.getByText('تحصيل وسداد')).toBeTruthy();
+    expect(screen.getByText('مصروف')).toBeTruthy();
+    expect(screen.getByText('إيداع وسحب')).toBeTruthy();
+    expect(screen.queryByText('بيع أو طلب')).toBeNull(); // تسمية الصف القديمة رحلت
+    // رصيدك (و-1): المقياس number-lg بالكلي، وسطر نقد·حساب عبر Money،
+    // وصفّا المستحقات والالتزامات — بلا مبالغ في العناوين (ف-ت6).
+    // المقياس يفصل الكسور («595» أبيض + «.500» ثانوي 23.8) — نتحقق من الجزأين.
+    expect(screen.getAllByText(/^595$/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/\.500$/).length).toBeGreaterThanOrEqual(1);
+    // جولة ف-خ2: بلا تسمية تحت المقياس — و-1 (وصفة رصيدك) بلا تسمية،
+    // وعنوان القسم «رصيدك» يسمّي الرقم — التسمية كانت زوج نص تاسعًا (ف-خ2).
+    expect(screen.queryByText('إجمالي الصناديق')).toBeNull();
+    expect(screen.getByText('نقد')).toBeTruthy();
+    expect(screen.getByText('حساب')).toBeTruthy();
+    expect(screen.getByText('المستحقات لك')).toBeTruthy();
+    expect(screen.getByText('الالتزامات عليك')).toBeTruthy();
+    expect(screen.queryByText(/المستحقات لك 82\.500/)).toBeNull(); // ف-ت6
+    // ق2: البلاطات محذوفة من هذه الشاشة — لا آثار لها.
+    expect(screen.queryByText('في الصناديق الآن')).toBeNull();
+    expect(screen.queryByText('عروض')).toBeNull();
+    // «يحتاجك» حتى 3 بالترتيب الثابت — بالبطاقات الحقيقية:
+    // بطاقة العرض caption «عرض سعر ساري» من عمر الزعبي (بزر القبول
+    // الثانوي §4.2-2)، وOrderCard لطلب 1203، و1190.
+    // عيب جولة التصليح 7هـ: لا رمز ت1 الداخلي في العنوان.
+    expect(screen.getAllByText('عرض سعر ساري').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/طلب 1203/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/طلب 1190/).length).toBeGreaterThanOrEqual(1);
+    // ق3 + ف-ت4: المتأخرة قبل «طلبات اليوم والغد»، والطلب المتأخر معلَّم.
+    const body = document.querySelector('[data-sim-screen-body="today"]')!;
+    const kinds = [...body.querySelectorAll('[data-section-kind]')].map((el) => el.getAttribute('data-section-kind') ?? '');
+    const rank = { now: 0, 'needs-you': 1, data: 2, history: 3 } as Record<string, number>;
+    const seq = kinds.filter((k) => k in rank).map((k) => rank[k]!);
+    expect(seq).toEqual([...seq].sort((a, b) => a - b)); // ف-ت4
+    expect(screen.getByText('المستحقات المتأخرة')).toBeTruthy();
+    expect(screen.getAllByText(/أبو محمد \(بقالة النور\)/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/مستحق سابق · منذ يومين/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('طلبات اليوم والغد')).toBeTruthy();
+    // «الطلبات المتأخرة» (الطلبات لا المستحقات) — بها طلب متأخر إن وجد.
+    await press(screen.getAllByText('الكل')[0]!);
+    // ورقة «كل ما يحتاجك» ببطاقاتها الحقيقية: 1172 (بانتظار التحصيل)
+    // بOrderCard وشارة «مُسلّم – بانتظار الدفع».
+    expect(screen.getAllByText(/طلب 1172/).length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector('.mds-order-card')).toBeTruthy();
+    expect(screen.getAllByText('مُسلّم – بانتظار الدفع').length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector('[data-sim-later]')).toBeNull();
+  });
+
+  test('المالية: the hero with the live total and diff, the draft row, the markers at the batch-2 places', async () => {
+    await enterOwner();
+    // Enter via the finance tile (the bento is pressable).
+    await press(screen.getAllByText('المالية')[0]!);
+    await settleTransition();
+    // ملاحظات المالك 0.3.14 — المالية بلا زر عملية؛ الأزرار السريعة هي المدخل.
+    // MAIN-SCREENS 2.3 (P-30): التسمية «رصيدك» والسطر الثالث «في 3 صناديق»،
+    // وشبكة العمليات الأربع و«بيع» مميزة (3.3/3.5) بترتيبها الثابت.
+    expect(screen.getByText('بيع')).toBeTruthy();
+    expect(screen.getByText('رصيدك')).toBeTruthy();
+    // بيانات المحاكاة فيها صندوقان (نقد وحساب) فسطر البطل الحي «في
+    // صندوقين» — صيغة القاعدة نفسها بعدّ حي (2.3: «في N صناديق»).
+    expect(screen.getByText(/في صندوقين/)).toBeTruthy();
+    expect(screen.getByText(/أعلى من أمس/)).toBeTruthy();
+    // The draft row is a REAL ObjectRow (the map names it so).
+    expect(screen.getByText('مسودة · طباعة ملصق أسعار')).toBeTruthy();
+    // المرحلة 3 — البطاقات صارت مكوّنات المكتبة الحقيقية في القسم:
+    // FundCard ×2، وDebtCard للمستحقات، وMovementRow/TransferRow للحركات.
+    expect(document.querySelectorAll('.mds-fund-card').length).toBe(2);
+    expect(document.querySelectorAll('.mds-debt-card').length).toBeGreaterThanOrEqual(2);
+    expect(document.querySelector('.mds-movement-row, .mds-transfer-row')).toBeTruthy();
+    // «الكل» (the movements section's link) opens the movements sub-screen.
+    await press(screen.getByText('الكل'));
+    expect(screen.getByPlaceholderText('ابحث في الحركات')).toBeTruthy();
+    // S2 (L3/P6.2): فعل الإنشاء «عملية جديدة» في ActionBar ثابت أسفل
+    // الشاشة (لا TabBar فيها) — لا زر إنشاء في PageHeader (L3 بند 4)،
+    // وSimActionBar يقيسه فيحجز نهاية الجسم مساحته.
+    const newOperation = [...document.querySelectorAll<HTMLButtonElement>('.mds-action-bar button')]
+      .find((b) => b.textContent === 'عملية جديدة')!;
+    expect(newOperation).toBeTruthy();
+    expect(document.querySelector('.mds-action-bar')).toBeTruthy();
+    expect(document.querySelector('.sim-actionbar-host')).toBeTruthy();
+    await press(newOperation);
+    // ورقة «عملية جديدة» بقائمة العمليات الأربع (C-07).
+    expect(document.querySelector('.mds-sheet')).toBeTruthy();
+    expect(screen.getByText('بيع أو طلب')).toBeTruthy();
+  });
+
+  test('الطلبات: المجموعة 2 — التقويم الافتراضي (شبكة المربعات واليوم المحدد تحته)، وبلاطة التبديل، والقائمة أجندة من اليوم', async () => {
+    await enterOwner();
+    // Navigate via the owner's TabBar (المالية · الطلبات · اليوم · التوصيل · السوق).
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
+    await press(tab);
+    await settleTransition();
+    // L6 (S2): سطر «اليوم» بدل البطل — التسمية والعدد وشارة المتأخرين،
+    // وP6.1: صف الأفعال زرّاه «أضف طلباً لليوم» (اليوم المحدد) و«المنتجات».
+    expect(screen.getByText('طلبات اليوم')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'المنتجات' })).toBeTruthy();
+    // MAIN-SCREENS 4.1/4.3: التقويم هو الافتراضي — مبدّل الشهر وحده
+    // وبلاطة «اعرض كقائمة» في نهايته، وشبكة المربعات الحقيقية تحته، ثم
+    // طلبات اليوم المحدد (27/11 اليوم المثبّت: عنوانه بالاسم الكامل).
+    expect(document.querySelector('.mds-period-switcher')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'اعرض كقائمة' })).toBeTruthy();
+    expect(document.querySelector('.mds-month-grid')).toBeTruthy();
+    expect(document.querySelectorAll('.mds-month-grid .mds-month-cell, .mds-month-grid button').length).toBeGreaterThan(0);
+    // قرار المالك 2026-12-08 «التقويم بلا خط ساعات»: اليوم المحدد
+    // (الافتراضي اليوم 27/11) طلباته صفوف OrderRow بالوقت تحته — لا
+    // DayTimeline ولا خط ساعات في «الطلبات» أبدًا (1175 و1210 بوقتيهما).
+    expect(document.querySelector('.mds-day-timeline, [data-ds-check="day-timeline"]')).toBeNull();
+    expect(screen.getAllByText(/طلب 1175/).length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector('.mds-week-strip')).toBeNull();
+    // تبديل العرض إلى القائمة: أجندة من اليوم فصاعدًا بعناوين مانج.
+    await press(screen.getByRole('button', { name: 'اعرض كقائمة' }));
+    await settleTransition();
+    expect(document.querySelector('.mds-agenda-list, [data-ds-check="agenda-list"]')).toBeTruthy();
+    // أيام الأجندة من اليوم (27) فصاعدًا (قرار 36): «اليوم» ثم «28/11»
+    // رقماً — لا أسماء أيام في رؤوس المجموعات.
+    expect(screen.getAllByText(/اليوم/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/28\/11/).length).toBeGreaterThanOrEqual(1);
+    // العودة إلى التقويم ببلاطة القائمة نفسها.
+    await press(screen.getByRole('button', { name: 'اعرض كتقويم' }));
+    await settleTransition();
+    expect(document.querySelector('.mds-month-grid')).toBeTruthy();
+  });
+
+  test('التوصيل (المجموعة 4): حجوزاتي أولًا بأفعالها الثلاثة، والدليل شاشة فرعية بخلاياه (ب2/ب1)', async () => {
+    await enterOwner();
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
+    await press(tab);
+    // O-09 (ب2): الشاشة الأولى — البطل وصفوف القرار والأجندة، بلا مبدّل.
+    expect(screen.getAllByText('بانتظار قرارك').length).toBeGreaterThanOrEqual(1);
+    // أفعالها QuickActions grid من 3: «احجز توصيلاً» المميز أولًا (MAIN-SCREENS
+    // 3.3: البلاطة المميزة برسم التمييز لا بـtone-anchor — زرّا الصف مهجوران).
+    const book = screen.getByRole('button', { name: 'احجز توصيلاً' });
+    expect(book.className).toContain('mds-quick-actions-tile--featured');
+    expect(screen.getByRole('button', { name: 'دليل السائقين' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'مبالغ لدى السائقين' })).toBeTruthy();
+    expect(screen.getByText('يطلب عمر الزعبي 3.500 د')).toBeTruthy();
+    expect(screen.getAllByText('وافق').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('سلّم عمر الزعبي الغرض إلى سلمى الحوراني')).toBeTruthy();
+    expect(screen.getByText('القادمة')).toBeTruthy();
+    expect(screen.getByText('المنتهية')).toBeTruthy();
+    // O-01 (ب2): الدليل شاشة فرعية — الخلايا وسطر النتيجة وشبكة DriverCard
+    // الحقيقية، وبطاقة «قدّم كسائق» آخر القائمة.
+    // بلاطة QuickActions تعمل بالنقر (بلاطة دليل السائقين — ب2).
+    fireEvent.click(screen.getByRole('button', { name: 'دليل السائقين' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 60));
+    });
+    expect(screen.getByRole('button', { name: 'من، الكل' })).toBeTruthy();
+    expect(screen.getByText('سائقان يطابقان')).toBeTruthy();
+    expect(document.querySelectorAll('.mds-driver-card').length).toBe(2);
+    expect(screen.getByText('هل تعمل سائقاً؟')).toBeTruthy();
+  });
+
+  test('السوق: the 5 visible listings in the grid, the search narrows it', async () => {
+    await enterOwner();
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!;
+    await press(tab);
+    // §5.2.7: the market shows exactly 5 listings.
+    const cells = document.querySelectorAll('.mds-listing-card');
+    expect(cells.length).toBe(5);
+    expect(screen.getByText('طحين أبيض فاخر 50 كغ')).toBeTruthy();
+    // The search narrows the grid.
+    const field = screen.getByPlaceholderText('ابحث في السوق');
+    fireEvent.change(field, { target: { value: 'خيوط' } });
+    await waitFor(() => {
+      expect(document.querySelectorAll('.mds-listing-card').length).toBe(1);
+    });
+  });
+
+  test('المجموعة 3: لوحة الحساب (مربع الحساب وحده) — مشاريع المالك وإخفاء المبالغ والإعدادات والخروج والإصدار', async () => {
+    await enterOwner();
+    // المجموعة 3 (§5.1): مربع الحساب يفتح اللوحة الجانبية الحقيقية.
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await screen.findByText('مشاريعي');
+    expect(screen.getByText('حلويات بيت الريف')).toBeTruthy();
+    expect(screen.getAllByText('إخفاء المبالغ').length).toBeGreaterThanOrEqual(1); // صف المفتاح (Toggle هو الصف)
+    expect(screen.getByText('قدّم كسائق')).toBeTruthy();
+    expect(screen.getByText('إعدادات المشروع')).toBeTruthy();
+    expect(screen.getByText('إعدادات التطبيق')).toBeTruthy();
+    expect(screen.getByText('إعدادات الحساب')).toBeTruthy();
+    expect(screen.getByText('المساعدة')).toBeTruthy();
+    expect(screen.getByText('سجّل الخروج')).toBeTruthy();
+    expect(screen.getByText(/Micro، الإصدار/)).toBeTruthy();
+    // التبديل يغلق اللوحة (ح06) ويتبدل مربع الحساب والبطل معًا.
+    await press(screen.getByText('حلويات بيت الريف'));
+    await waitFor(() => {
+      expect(screen.getAllByText(/170/).length).toBeGreaterThanOrEqual(1); // حلويات بيت الريف: نقد 170
+    });
+    // إخفاء المبالغ من اللوحة يقلب الحالة فورًا (Toggle هو الصف ويكتب
+    // الحالة المحفوظة) — الحالة محفوظة على الجهاز فقد تكون سبقتها قيمة،
+    // فيُفحص الانقلاب لا القيمة المطلقة.
+    await press(document.querySelector('.mds-project-switcher')!);
+    await screen.findByText('مشاريعي');
+    const toggleClass = () => document.querySelector('.mds-side-panel .mds-toggle')?.className ?? '';
+    const before = toggleClass().includes('mds-toggle--selected');
+    // عقد Toggle: صندوق checkbox حقيقي — click واحد يقلبه (press هذه
+    // الجولة بpointer events وحدها لمكوّنات use-press).
+    fireEvent.click(document.querySelector('.mds-side-panel .mds-toggle-input')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 80));
+    });
+    await waitFor(() => {
+      expect(toggleClass().includes('mds-toggle--selected')).toBe(!before);
+    });
+  });
+
+  test('the object sheet titles resolve the live objects', () => {
+    const Probe = () => {
+      const state = useSim();
+      return (
+        <p data-testid="titles">
+          {[objectTitle('1175', state), objectTitle('cash', state), objectTitle('د2', state), objectTitle('ت3', state)].join('|')}
+        </p>
+      );
+    };
+    render(
+      <SimProvider>
+        <Probe />
+      </SimProvider>,
+    );
+    expect(screen.getByTestId('titles').textContent).toBe('طلب 1175|نقد|د2 · أبو محمد (بقالة النور)|ت3 · إلى الزرقاء، حي معصوم');
+  });
+
+  test('the needs-you selectors: the fixed order from the live data (كلمات مانج)', () => {
+    // The static trial data order: ت1 (quote), 1203 (needsReview flag), د2
+    // (overdue receivable), حساب سالب (synthetic), 1190 (incomplete),
+    // 1172 (deliveredUnpaid), ت3 (proposal), draft.
+    const state = {
+      deliveries: [
+        { id: 'ت1', status: 'quoteArrived', quotes: [{ amount: 3000, state: 'valid', time: '10:40' }] },
+        { id: 'ت3', status: 'failed', issueClosed: false },
+      ],
+      orders: [
+        { id: '1203', project: 'yasmine', status: 'scheduled', needsReview: true, content: 'بدلة كاملة', customer: 'خالد الزعبي' },
+        { id: '1190', project: 'yasmine', status: 'scheduled', missing: ['السعر'], content: 'تعديل فستان', customer: 'سلمى الحوراني' },
+        { id: '1172', project: 'yasmine', status: 'deliveredUnpaid', content: 'عباءة مطرزة', customer: 'سلمى الحوراني' },
+      ],
+      debts: [
+        { id: 'د2', party: 'أبو محمد (بقالة النور)', side: 'forYou', overdue: true, settled: false, remaining: 12500, since: '2026-11-25' },
+        { id: 'د1', party: 'سلمى الحوراني', side: 'forYou', overdue: false, settled: false, since: '2026-11-20' },
+      ],
+      movements: [
+        { id: 'ح1', saved: true, type: 'in', amount: 450000, fund: 'account', party: 'رنا', note: 'طقم' },
+        { id: 'ح9', saved: true, type: 'out', amount: 460000, fund: 'account', party: null, note: 'توصيل' },
+        { id: 'draft-1', saved: false, type: 'out', amount: 7000, fund: 'cash', party: null, note: 'طباعة' },
+      ],
+      listings: [],
+    } as unknown as Parameters<typeof todayNeedsYouList>[0];
+    const needs = todayNeedsYouList(state).map((n) => n.kind);
+    expect(needs).toEqual(['quote', 'needsReview', 'overdueReceivable', 'negativeFund', 'incomplete', 'deliveredUnpaid', 'proposal', 'draft']);
+    // مانج P-10's س.overdue_receivable: «{name}: {amount} منذ {age}».
+    const line = todayNeedsYouList(state).find((n) => n.kind === 'overdueReceivable')!.line;
+    expect(line).toContain('أبو محمد (بقالة النور): 12.500 د · منذ يومين');
+    const finance = financeNeedsYou(state).map((n) => n.kind);
+    expect(finance).toEqual(['draft', 'overdueReceivable']);
+  });
+
+  test('moneyText: the fils → Money-input string (the §5.2.3 reference values)', () => {
+    expect(moneyText(595500)).toBe('595.500');
+    expect(moneyText(271250)).toBe('271.250');
+    expect(moneyText(-3000)).toBe('-3');
+    expect(moneyText(1055500)).toBe('1055.500');
+    expect(marketCount({ listings: [] } as unknown as Parameters<typeof marketCount>[0])).toBe(0);
+  });
+});

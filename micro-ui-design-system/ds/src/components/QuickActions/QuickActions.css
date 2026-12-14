@@ -14,6 +14,10 @@
   scrollbar-width: none;
   overscroll-behavior-x: contain;
   min-height: var(--mds-size-touch-min);
+  /* L9 (#66): the actions strip stops on its chips — proximity (a short
+     drag never jumps) with each chip's start on the content line. */
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--mds-layout-screen-margin-phone);
 }
 
 /* iOS Safari ignores scrollbar-width — the WebKit rule hides it too. */
@@ -33,6 +37,12 @@
    hairline surface-edge. Content: icon 20 brand-text, 8 gap, one-line
    label-strong. */
 .mds-quick-actions-chip {
+  /* 92 (L9/البند 66): EACH chip is the strip's snap point — the snap used
+     to ride the ONE wrapper element (a single 499px child), so a wheel
+     flick always fell back to left=0 and a drag never settled on a chip
+     line; on the chips themselves the strip stops on the chip's start
+     (the probe's alignment read: −33 was never a chip start before). */
+  scroll-snap-align: start;
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -57,7 +67,7 @@
    the scroller absorbs the width (§2.1 item 6). */
 .mds-quick-actions-chip:active,
 .mds-quick-actions-chip[data-pressed] {
-  transform: scale(var(--mds-motion-press-in-scale-button));
+  transform: scale(var(--mds-motion-press-scale-button));
 }
 
 .mds-quick-actions-chip--disabled {
@@ -260,7 +270,7 @@ a.mds-quick-actions-tile {
    press-scale. Both via data-pressed (usePress) and :active. */
 .mds-quick-actions-tile:active,
 .mds-quick-actions-tile[data-pressed] {
-  transform: scale(var(--mds-motion-press-in-scale-button));
+  transform: scale(var(--mds-motion-press-scale-button));
 }
 
 .mds-quick-actions-tile:active:not(.mds-quick-actions-tile--featured),
@@ -341,7 +351,7 @@ a.mds-quick-actions-tile {
 .mds-quick-actions-pair-primary:active,
 .mds-quick-actions-pair-primary[data-pressed] {
   background-color: var(--mds-color-brand-selected-bg);
-  transform: scale(var(--mds-motion-press-in-scale-button));
+  transform: scale(var(--mds-motion-press-scale-button));
 }
 
 .mds-quick-actions-pair-primary:disabled,

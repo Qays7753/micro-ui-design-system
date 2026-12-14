@@ -1,0 +1,20 @@
+PASS 360: content scrolls internally and page does not
+PASS 360: last content element reachable and uncovered by bars
+PASS 360: keyboard opens → focused field stays visible above keyboard
+PASS 360: keyboard-follow actions bar rises above keyboard
+PASS 360: keyboard close resets state
+PASS 360: safe areas applied from simulated insets
+PASS 360: update() re-measures bars after content change
+PASS 360: destroy() clears state and instance
+PASS 360: init after destroy rebinds and re-measures
+PASS 320: content scrolls internally and page does not
+PASS 320: last content element reachable and uncovered by bars
+PASS 320: keyboard opens → focused field stays visible above keyboard
+PASS 320: keyboard-follow actions bar rises above keyboard
+PASS 320: keyboard close resets state
+PASS 320: safe areas applied from simulated insets
+PASS 320: update() re-measures bars after content change
+PASS 320: destroy() clears state and instance
+PASS 320: init after destroy rebinds and re-measures
+PASS no page, console, or resource errors
+19 PASS / 0 FAIL; output /tmp/jend-out/screen

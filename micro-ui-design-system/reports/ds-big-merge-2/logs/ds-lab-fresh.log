@@ -1,0 +1,9 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-lab-fresh.py
+[exit 0 after 2.8s]
+
+--- stdout ---
+PASS ds-lab-fresh/freshness | previews/ds-lab/standalone.html byte-identical to a fresh 'build:standalone' build (1317511 bytes)
+total: 1 ok, 0 failed
+
+--- stderr ---
+(empty)

@@ -1,0 +1,13 @@
+{
+  "gate": "ds-small-screen",
+  "target": "/home/z/my-project/micro-ui-design-system",
+  "exit": 0,
+  "checks": [
+    {
+      "id": "ds-small-screen/fit/webkit",
+      "ok": true,
+      "detail": "360×780: no horizontal scroll, 912 interactive elements >= 48px"
+    }
+  ],
+  "failed": 0
+}

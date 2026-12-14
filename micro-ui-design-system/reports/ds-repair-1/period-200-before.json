@@ -1,0 +1,193 @@
+{
+  "chromium": {
+    "360": {
+      "100": {
+        "labelText": "11/2026",
+        "labelW": 172,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": false,
+        "rowRight": -16,
+        "rowScrollW": 328,
+        "rowClientW": 328
+      },
+      "200": {
+        "labelText": "11/2026",
+        "labelW": 172,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": false,
+        "rowRight": -17,
+        "rowScrollW": 328,
+        "rowClientW": 328
+      }
+    },
+    "360_jump": {
+      "100": {
+        "labelText": "10/2026",
+        "labelW": 80,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": true,
+        "rowRight": -16,
+        "rowScrollW": 328,
+        "rowClientW": 328
+      },
+      "200": {
+        "labelText": "10/2026",
+        "labelW": 23,
+        "visibleChars": 1,
+        "ellipsis": "ellipsis",
+        "jump": true,
+        "rowRight": -17,
+        "rowScrollW": 328,
+        "rowClientW": 328
+      }
+    },
+    "320": {
+      "100": {
+        "labelText": "11/2026",
+        "labelW": 132,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": false,
+        "rowRight": -16,
+        "rowScrollW": 288,
+        "rowClientW": 288
+      },
+      "200": {
+        "labelText": "11/2026",
+        "labelW": 132,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": false,
+        "rowRight": -17,
+        "rowScrollW": 288,
+        "rowClientW": 288
+      }
+    },
+    "320_jump": {
+      "100": {
+        "labelText": "10/2026",
+        "labelW": 40,
+        "visibleChars": 5,
+        "ellipsis": "ellipsis",
+        "jump": true,
+        "rowRight": -16,
+        "rowScrollW": 288,
+        "rowClientW": 288
+      },
+      "200": {
+        "labelText": "10/2026",
+        "labelW": 0,
+        "visibleChars": 0,
+        "ellipsis": "ellipsis",
+        "jump": true,
+        "rowRight": -17,
+        "rowScrollW": 305,
+        "rowClientW": 288
+      }
+    }
+  },
+  "webkit": {
+    "360": {
+      "100": {
+        "labelText": "11/2026",
+        "labelW": 172,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": false,
+        "rowRight": -16,
+        "rowScrollW": 328,
+        "rowClientW": 328
+      },
+      "200": {
+        "labelText": "11/2026",
+        "labelW": 172,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": false,
+        "rowRight": -16,
+        "rowScrollW": 328,
+        "rowClientW": 328
+      }
+    },
+    "360_jump": {
+      "100": {
+        "labelText": "10/2026",
+        "labelW": 79.3,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": true,
+        "rowRight": -16,
+        "rowScrollW": 328,
+        "rowClientW": 328
+      },
+      "200": {
+        "labelText": "10/2026",
+        "labelW": 24.5,
+        "visibleChars": 1,
+        "ellipsis": "ellipsis",
+        "jump": true,
+        "rowRight": -16,
+        "rowScrollW": 328,
+        "rowClientW": 328
+      }
+    },
+    "320": {
+      "100": {
+        "labelText": "11/2026",
+        "labelW": 132,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": false,
+        "rowRight": -16,
+        "rowScrollW": 288,
+        "rowClientW": 288
+      },
+      "200": {
+        "labelText": "11/2026",
+        "labelW": 132,
+        "visibleChars": 7,
+        "ellipsis": "ellipsis",
+        "jump": false,
+        "rowRight": -16,
+        "rowScrollW": 288,
+        "rowClientW": 288
+      }
+    },
+    "320_jump": {
+      "100": {
+        "labelText": "10/2026",
+        "labelW": 39.3,
+        "visibleChars": 3,
+        "ellipsis": "ellipsis",
+        "jump": true,
+        "rowRight": -16,
+        "rowScrollW": 288,
+        "rowClientW": 288
+      },
+      "200": {
+        "labelText": "10/2026",
+        "labelW": 0,
+        "visibleChars": 0,
+        "ellipsis": "ellipsis",
+        "jump": true,
+        "rowRight": -16,
+        "rowScrollW": 303,
+        "rowClientW": 288
+      }
+    }
+  },
+  "problems": [
+    "chromium/360_jump@200%: the label starved to 23px (1 visible chars)",
+    "chromium/360_jump@200%: only 1 visible chars in «10/2026»",
+    "chromium/320_jump@200%: the label starved to 0px (0 visible chars)",
+    "chromium/320_jump@200%: only 0 visible chars in «10/2026»",
+    "webkit/360_jump@200%: the label starved to 24.5px (1 visible chars)",
+    "webkit/360_jump@200%: only 1 visible chars in «10/2026»",
+    "webkit/320_jump@200%: the label starved to 0px (0 visible chars)",
+    "webkit/320_jump@200%: only 0 visible chars in «10/2026»"
+  ],
+  "out": "/home/z/my-project/repo/reports/ds-repair-1/period-200-before.json"
+}

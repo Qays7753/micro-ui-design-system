@@ -1,0 +1,28 @@
+<!doctype html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<title>ds-signal bad fixture — the chart exemption must stay NARROW</title>
+<!--
+  This fixture PROVES the narrowing (owner 2026-11-29): the chart-data
+  exemption in ds-signal covers ONLY the five data-drawing roots
+  (.mds-chart-line-svg / .mds-chart-bars / .mds-chart-compare /
+  .mds-chart-stacked / .mds-chart-ranked) and only their svg elements.
+  A NON-chart svg with signal-colored fills (like agent-1's
+  SparklineSvg or any future icon) MUST still fail m18/m20.
+
+  expect: 1 violation (the off-surface signal fill on a gray box).
+-->
+<style>
+  body { margin: 0; background: #E8ECEF; }
+  .gray-box { background: #D5DCE0; padding: 8px; width: 100px; }
+  .spark-fill { fill: #D97757; }
+</style>
+</head><body>
+  <!-- m18: a NON-chart svg (no .mds-chart-* root) carrying a signal
+       fill on a gray (non-surface, non-anchor) box — the exemption
+       must NOT cover it, the gate must flag it. -->
+  <div class="gray-box">
+    <svg class="sparkline" viewBox="0 0 80 24" width="80" height="24" aria-hidden="true">
+      <path class="spark-fill" d="M4,18 L40,10 L76,8 Z"></path>
+    </svg>
+  </div>
+</body></html>

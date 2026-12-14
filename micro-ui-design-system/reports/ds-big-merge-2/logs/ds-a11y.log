@@ -1,0 +1,10 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-a11y.py
+[exit 0 after 4.7s]
+
+--- stdout ---
+PASS ds-a11y/floor/chromium | named buttons 625/625, 870 focusables, 2 contrast probes — clean
+PASS ds-a11y/floor/webkit | named buttons 625/625, 870 focusables, 2 contrast probes — clean
+total: 2 ok, 0 failed
+
+--- stderr ---
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.

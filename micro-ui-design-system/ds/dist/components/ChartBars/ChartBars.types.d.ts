@@ -1,0 +1,24 @@
+/**
+ * ChartBars.types.ts — props of the vertical bars chart
+ * (BATCH2-SPECS §8.1 + §8.2 + MANAGE 3.12).
+ */
+import type { HTMLAttributes, Ref } from 'react';
+/** One bar: the period label under it, the value, and the MANAGE 3.12
+ *  incomplete flag (ن-خ28). */
+export interface ChartBarItem {
+    /** The axis label — from the app via formatPeriod (3.12 item 1). */
+    readonly label: string;
+    /** The bar's value; a negative one draws BELOW the zero line (§8.2). */
+    readonly value: number;
+    /** MANAGE 3.12 (ن-خ28): incomplete data — no fill, an outline alone. */
+    readonly incomplete?: boolean;
+}
+export interface ChartBarsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
+    /** The bars, 2–12 (more is the app's aggregation — 8.1 item 2). */
+    items: readonly ChartBarItem[];
+    /** Hidden amounts: the written values and the touch badge hide; the
+     *  bars stay (§8.0 المخفية). */
+    hidden?: boolean;
+    /** React 19 ref-as-prop on the chart's root. */
+    ref?: Ref<HTMLDivElement>;
+}

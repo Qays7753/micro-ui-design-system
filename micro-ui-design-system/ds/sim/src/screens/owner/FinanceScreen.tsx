@@ -1,0 +1,301 @@
+/**
+ * FinanceScreen — «المالية» (م1 §2.7): the header (no operation button —
+ * ملاحظات المالك 0.3.14: the quick actions are the only entry here), the hero
+ * with the live total / diff / source (real HeroSurface, live §5.2 numbers),
+ * the REAL PeriodSwitcher (the visible week drives the chart), the real 8.1
+ * weekly bars, the needs-you rows (drafts real ObjectRow، المتأخرة DebtCard
+ * الحقيقية)، والصناديق FundCard والحركات MovementRow/TransferRow والمستحقات
+ * DebtSummary + DebtCard — كلها مكوّنات المكتبة الحقيقية الآن (المرحلة 3).
+ */
+import {
+  BalanceRow,
+  DebtCard,
+  DebtSummary,
+  DeltaDownIcon,
+  DeltaUpIcon,
+  DraftIcon,
+  FundCard,
+  HeroSurface,
+  Money,
+  MovementRow,
+  ObjectRow,
+  PeriodSwitcher,
+  Section,
+  Surface,
+  TransferRow,
+  pluralAr,
+} from '@micro/ds';
+import { useState } from 'react';
+import { useSim, useSimDispatch } from '../../state/store';
+import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
+import {
+  ContextBarShell,
+  QuickActionsGrid,
+  WeekBars,
+  moneyText,
+  whenLine,
+  projectView,
+} from '../parts';
+import { FINANCE_HERO } from '../../texts';
+import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, WEEK_START, endOfDayBalances, fundBalance, totalBalance, debtsSummary } from '../../data';
+import { dateDisplay } from '../../format';
+import { useOpenedMark } from '../../motion/useOpenedMark';
+
+/** ISO 'YYYY-MM-DD' → 'D/M/YYYY' (PeriodSwitcher's date words). */
+function isoToDmy(iso: string): string {
+  const [y, m, d] = iso.split('-');
+  return `${d}/${m}/${y}`; // DD/MM/YYYY بأرقام غربية (ف-ح4)
+}
+
+/** 'D/M/YYYY' → ISO 'YYYY-MM-DD'. */
+function dmyToIso(dmy: string): string {
+  const [d, m, y] = dmy.split('/');
+  return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+}
+
+/** نوع الصندوق بأيقونة FundCard (fund-cash/fund-account → cash/bank). */
+function fundVariant(kind: string): 'cash' | 'bank' | 'wallet' {
+  return kind === 'fund-cash' ? 'cash' : kind === 'fund-wallet' ? 'wallet' : 'bank';
+}
+
+/** آخر حركة على الصندوق (سطر FundCard.caption). */
+function lastMovementLine(fundId: string, movements: readonly { id: string; date: string; time: string; amount: number; type: string; fund?: string; from?: string; to?: string }[]): string | null {
+  const on = movements
+    .filter((m) => m.fund === fundId || m.from === fundId || m.to === fundId)
+    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const last = on[on.length - 1];
+  if (!last) return null;
+  const word = last.type === 'in' ? '+' : last.type === 'out' ? '−' : '';
+  return `${word}${moneyText(Math.abs(last.amount))} د · ${whenLine(last.date, last.time)}`;
+}
+
+export function FinanceScreen() {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const view = projectView(state);
+  const { amountsHidden } = state;
+
+  // ح04 — الصف المفتوح يبقى معلّمًا حتى onClosed ثم يتلاشى 600 ميكرو.
+  const openedMark = useOpenedMark(state.ui.sheet);
+
+  // ح26 — صفوف «وصل هنا»: الإضاءة النشطة بعد onClosed (يراقبها LandedWatcher).
+  const landedIds = state.ui.land?.ids ?? [];
+
+  // M8/ح13 — تتابع الأقسام أول زيارة للمالية في الجلسة فقط.
+  const stagger = useStaggerOnce('finance');
+
+  // الأسبوع الظاهر (PeriodSwitcher الحقيقي يطوّيه) — الأرقام كلها منه.
+  const [weekStartIso, setWeekStartIso] = useState(WEEK_START);
+  const weekDays = (() => {
+    const days: string[] = [];
+    const start = new Date(`${weekStartIso}T00:00:00`);
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(start);
+      d.setDate(start.getDate() + i);
+      days.push(d.toISOString().slice(0, 10));
+    }
+    return days;
+  })();
+
+  // The hero's live numbers (§5.1 HeroSurface المالية) — the project's own.
+  const total = totalBalance(view.movements);
+  const balances = endOfDayBalances(view.movements);
+  const yesterday = balances.length >= 2 ? balances[balances.length - 2]!.balance : total;
+  const diff = total - yesterday;
+  const percent = yesterday === 0 ? 0 : Math.round((Math.abs(diff) / yesterday) * 100);
+  const up = diff >= 0;
+  // MAIN-SCREENS 2.3 (P-30): الخط الصغير «الرصيد آخر 30 يومًا» (كان 7).
+  const spark = balances.slice(-30).map((d) => d.balance / 1000);
+
+  // The 8.1 chart's per-day income من الأسبوع الظاهر نفسه (حية لا مثبتة).
+  const daily = weekDays.map((date) =>
+    view.movements
+      .filter((m) => m.saved && m.date === date && m.type === 'in')
+      .reduce((s, m) => s + m.amount, 0),
+  );
+
+  // «يحتاجك» (2.7 item 5): drafts (real ObjectRow) + overdue receivables (DebtCard).
+  const drafts = view.movements.filter((m) => !m.saved);
+  const overdue = view.debts.filter((d) => d.side === 'forYou' && d.overdue && !d.settled);
+  // الأزرار السريعة تفتح ورقة الحركة بمفتاح العملية (C-07 بأ7).
+  const quick = (value: string) => dispatch({ type: 'ui/openSheet', id: `movement:${value}` });
+  // مانج s.receivables / s.payables — الأرقام حية من المحددات لا ثابتة.
+  const summary = debtsSummary(view.debts);
+
+  // The period's movements (this week), up to 5 rows.
+  const periodMovements = view.movements
+    .filter((m) => m.saved && m.date >= weekDays[0]! && m.date <= weekDays[6]!)
+    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const visibleMovements = periodMovements.slice(0, 5);
+
+  return (
+    <div className="sim-screen" data-sim-screen-body="finance">
+      {/* MAIN-SCREENS 1.2/2.1 (ج-محاكاة 1): الشريط الرئيسي ولا PageHeader —
+          اسم الشاشة في مربع الشريط (القرار 39) وهو h1 الوحيد. م5: البطل
+          داخل جسم الشاشة بهوامشه كما في المختبر. */}
+      <ContextBarShell variant="main" />
+      <div className="sim-screen__body" {...staggerRootAttrs(stagger)}>
+      <HeroSurface
+        data-section-kind="now"
+        data-primary=""
+        label={FINANCE_HERO.balanceLabel}
+        value={moneyText(total)}
+        trailing="د"
+        draft={spark}
+        direction={
+          <span className="sim-hero-delta">
+            {up ? <DeltaUpIcon /> : <DeltaDownIcon />}
+            <span>
+              {amountsHidden
+                ? up
+                  ? FINANCE_HERO.higherHidden
+                  : FINANCE_HERO.lowerHidden
+                : up
+                  ? FINANCE_HERO.higher(`${percent}%`)
+                  : FINANCE_HERO.lower(`${percent}%`)}
+            </span>
+          </span>
+        }
+        debt={FINANCE_HERO.fundsCount(FUNDS.length)}
+        onDismiss={() => {
+          // 2.3 (P-30): «في 3 صناديق» رابط إلى الصناديق — القسم نفسه في
+          // الشاشة (P-37 ليس شاشة مستقلة في المحاكاة) فالرابط ينزل إليه.
+          document.getElementById('finance-funds')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }}
+        onChange={(visible) => dispatch({ type: 'amountsHidden/set', hidden: !visible })}
+      />
+      {/* MAIN-SCREENS 2.1/§3.3: البطل ثم الإجراءات (الشبكة بالأربع و«بيع»
+          مميزة) ثم المحتوى — جزء من الصفحة وتصعد معها. */}
+      <QuickActionsGrid onPress={quick} />
+      <PeriodSwitcher
+        value={{ size: 'week', start: isoToDmy(weekStartIso) }}
+        items={['week']}
+        weekStart={0}
+        max="31/12/2027"
+        onChange={(v) => setWeekStartIso(dmyToIso(v.start))}
+      />
+      <WeekBars
+        values={daily}
+        label="دخل هذا الأسبوع"
+        ariaLabel="رسم دخل هذا الأسبوع اليومي من الأحد إلى الجمعة"
+        onAskAbout={(metric) => {
+          // AskAboutThis: اللوحة تفتح بالسؤال المعدّ في حقلها (ق1 بلا إرسال).
+          dispatch({ type: 'ui/askPrefill', question: `ما مصدر ${metric}؟` });
+          dispatch({ type: 'ui/openSheet', id: 'ask' });
+        }}
+      />
+      {drafts.length || overdue.length ? (
+        <Section label="يحتاجك" caption={drafts.length + overdue.length || undefined} data-section-kind="needs-you">
+          {/* أ14/ق1: سطح التركيز الواحد للشاشة — قسم needs-you بعد البطل
+              (البطل سطح brand-anchor وحده، ف-ل1). ر-02: ديون المتأخرة
+              تُرى في مكان واحد — سطر ملخص هنا يفتح أولها، وصفوفها في
+              «المستحقات والالتزامات» أدناه (نمط سطر الرصيد في و-1). */}
+          <Surface focus>
+            {drafts.map((m) => (
+              <ObjectRow
+                key={m.id}
+                label={`مسودة · ${m.note}`}
+                caption={`${m.type === 'in' ? 'داخل' : 'خارج'} · ${FUNDS.find((f) => f.id === m.fund)?.name} · ${whenLine(m.date, m.time)}`}
+                value={<Money value={moneyText(m.amount)} flow={m.type} />}
+                leading={<DraftIcon size={24} />}
+                {...openedMark(`object:${m.id}`)}
+                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
+              />
+            ))}
+            {overdue.length ? (
+              <BalanceRow
+                label="المستحقات المتأخرة"
+                caption={pluralAr(overdue.length, { zero: 'لا عملاء', one: 'من عميل واحد', two: 'من عميلين', few: `من ${overdue.length} عملاء`, many: `من ${overdue.length} عميل` })}
+                amount={moneyText(overdue.reduce((sum, d) => sum + d.remaining, 0))}
+                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${overdue[0]!.id}` })}
+              />
+            ) : null}
+          </Surface>
+        </Section>
+      ) : null}
+      <Section label="الصناديق" id="finance-funds" data-section-kind="data">
+        {/* ل4/ب2 (خطة 1.1): بطاقات مستقلة — كل بطاقة سطحها الخاص وبينها
+            layout.surface-to-surface (12) — لا بطاقات داخل سطح واحد
+            متلاصقة (كانت داخل Surface واحدة بفجوة 0). */}
+        <div className="sim-cards">
+          {FUNDS.map((fund) => (
+            <FundCard
+              key={fund.id}
+              label={fund.name}
+              variant={fundVariant(fund.kind)}
+              value={moneyText(fundBalance(view.movements, fund.id))}
+              caption={lastMovementLine(fund.id, view.movements) ?? undefined}
+              draft={view.movements.some((m) => !m.saved && (m.fund === fund.id || m.from === fund.id))}
+              className={landedIds.includes(fund.id) ? 'mds-object-row--landed' : undefined}
+              {...openedMark(`object:${fund.id}`)}
+              onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${fund.id}` })}
+            />
+          ))}
+        </div>
+      </Section>
+      <Section label="المستحقات والالتزامات" data-section-kind="data">
+        {/* ل4/ب2: الملخص (ج3) ثم البطاقات مستقلة بفجوة 12 — لا سطح داخل سطح. */}
+        <div className="sim-cards">
+          <DebtSummary
+            forYou={{ value: moneyText(summary.forYou), counted: pluralAr(summary.forYouParties, { zero: 'لا عملاء', one: 'من عميل واحد', two: 'من عميلين', few: `من ${summary.forYouParties} عملاء`, many: `من ${summary.forYouParties} عميل` }) }}
+            againstYou={{ value: moneyText(summary.againstYou), counted: pluralAr(summary.againstYouParties, { zero: 'لا موردين', one: 'من مورد واحد', two: 'من موردين', few: `من ${summary.againstYouParties} موردين`, many: `من ${summary.againstYouParties} مورد` }) }}
+          />
+          {/* ف-ب6/ر-11: المُسدَّد خارج النظرة العامة — سجله في ورقة الكائن والحركات */}
+          {view.debts.filter((d) => !d.settled).map((d) => (
+            <DebtCard
+              key={d.id}
+              label={d.party}
+              debt={d.side === 'forYou' ? 'owed-to-you' : 'you-owe'}
+              value={moneyText(d.remaining)}
+              caption={`${DEBT_KIND_WORDS[d.kind]}${d.dueDate ? ` · يستحق ${dateDisplay(d.dueDate)}` : ''}`}
+              paid={moneyText(d.paid)}
+              total={moneyText(d.total)}
+              tone={d.settled ? 'done' : d.overdue ? 'overdue' : undefined}
+              className={landedIds.includes(d.id) ? 'mds-object-row--landed' : undefined}
+              {...openedMark(`object:${d.id}`)}
+              onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
+            />
+          ))}
+        </div>
+      </Section>
+      <Section
+        label="الحركات"
+        data-section-kind="history"
+        caption={periodMovements.length}
+        onPress={() => dispatch({ type: 'ui/navigate', screen: 'movements', kind: 'forward' })}
+      >
+        <Surface>
+          {visibleMovements.map((m) =>
+            m.type === 'transfer' ? (
+              <TransferRow
+                key={m.id}
+                from={FUNDS.find((f) => f.id === m.from)?.name ?? '—'}
+                to={FUNDS.find((f) => f.id === m.to)?.name ?? '—'}
+                caption={m.note || MOVEMENT_OP_WORDS[m.op]}
+                value={moneyText(m.amount)}
+                time={whenLine(m.date, m.time)}
+                className={landedIds.includes(m.id) ? 'mds-object-row--landed' : undefined}
+                {...openedMark(`object:${m.id}`)}
+                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
+              />
+            ) : (
+              <MovementRow
+                key={m.id}
+                label={m.party ?? m.note ?? MOVEMENT_OP_WORDS[m.op]}
+                caption={m.party ? `${MOVEMENT_OP_WORDS[m.op]} · ${FUNDS.find((f) => f.id === m.fund)?.name}` : FUNDS.find((f) => f.id === m.fund)?.name}
+                value={moneyText(m.amount)}
+                direction={m.type === 'in' ? 'in' : 'out'}
+                time={whenLine(m.date, m.time)}
+                className={landedIds.includes(m.id) ? 'mds-object-row--landed' : undefined}
+                {...openedMark(`object:${m.id}`)}
+                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
+              />
+            ),
+          )}
+        </Surface>
+      </Section>
+
+      </div>
+    </div>
+  );
+}

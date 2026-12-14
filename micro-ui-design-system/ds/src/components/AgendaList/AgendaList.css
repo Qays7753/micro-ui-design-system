@@ -1,0 +1,64 @@
+/*
+ * AgendaList.css — BATCH2-SPECS §3.4. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-agenda-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-group-to-group);
+  width: 100%;
+}
+
+/* The pinned day heading (23.24 (5)): sticky under the strip, the label
+   with the count at its end, one baseline, surface background. The count
+   rides inside the label's single flow span (93/check 9) — the heading
+   itself stays flex (sticky, baseline) with ONE item, so its innerText is
+   the one drawn line and no flex-item boundary can start a «، » fragment. */
+.mds-agenda-list-heading {
+  position: sticky;
+  top: 0;
+  z-index: var(--mds-layer-bars);
+  display: flex;
+  align-items: baseline;
+  padding: var(--mds-space-8) 0;
+  background-color: var(--mds-color-canvas);
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* The day count («27/11، 1» — the comma is sr.listSeparator's own text):
+   flows right after the date — its caption TYPE rides the shared
+   .mds-type-caption class (the ds-dup rule's own pattern, #89-b), so this
+   rule keeps only the color. The old margin-inline-start: auto detached
+   the count (and its comma) to the row's far end — a comma 200px from
+   the date it punctuates. */
+.mds-agenda-list-count {
+  color: var(--mds-color-text-secondary);
+}
+
+/* The day group: heading then the Surface of rows. */
+.mds-agenda-list-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+/* MANAGE 3.11: the scroll region owns the days (pinned stays above it). */
+.mds-agenda-list-scroll {
+  overflow-y: auto;
+  /* DIAGNOSIS #48 (L9): contain only while the region ACTUALLY scrolls —
+     a container whose content fits must hand the drag to the page (the
+     header's sticky containment needs it exactly when it scrolls). The
+     component measures (scrollHeight > clientHeight) and toggles the
+     --scrolls class below; auto keeps overflow chaining off the axis
+     the region cannot scroll. */
+  overscroll-behavior: auto;
+}
+
+.mds-agenda-list-scroll--scrolls {
+  overscroll-behavior: contain;
+}

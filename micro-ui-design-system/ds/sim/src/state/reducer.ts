@@ -479,6 +479,18 @@ export function reducer(state: SimState, action: SimAction): SimState {
           n.key === action.key && n.object === action.object ? { ...n, read: true } : n,
         ),
       };
+    case 'ui/responsibilitySeen':
+      // S-مراجع (G-02): موافقة واضحة مسجَّلة في الجلسة.
+      return { ...state, ui: { ...state.ui, responsibilitySeen: true } };
+    case 'notification/push':
+      // S-مراجع: إشعار عام من شاشات الإدارة (A-10 للتقييم، G-05 للتجربة…).
+      return {
+        ...state,
+        notifications: [
+          ...state.notifications,
+          { key: action.key, role: action.role, object: action.object, time: '11:05 ص', read: false },
+        ],
+      };
 
     // ── Shell settings (§5.7 / §5.6) ─────────────────────────────────────
     case 'tabOrder/set':
@@ -688,10 +700,8 @@ export function reducer(state: SimState, action: SimAction): SimState {
 
     // ── المجموعة 4 (التوصيل 3.3 — PLAN-DELIVERY §4ب): الشريحة كاملة
     //    عند مخفّضها (انتقالات 4.5 + واجهة O/D/V العابرة). ──
-    case 'delivery/segment':
     case 'delivery/filters':
     case 'delivery/filtersClear':
-    case 'delivery/filterSheet':
     case 'delivery/openDriver':
     case 'delivery/openBooking':
     case 'delivery/driverSegment':
@@ -743,6 +753,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'admin/openDriver':
     case 'admin/openBooking':
     case 'admin/openProject':
+    case 'admin/openHoldings':
     case 'admin/docDecision':
     case 'driver/editDecision':
     case 'admin/closeBooking':
@@ -750,7 +761,10 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'admin/suspendDriver':
     case 'admin/restoreDriver':
     case 'admin/stopProjectDelivery':
+    case 'admin/restoreProjectDelivery':
     case 'admin/signalIgnore':
+    case 'admin/roadRequest':
+    case 'admin/driverAdmit':
     case 'admin/sendAlert':
     case 'admin/reportHandled':
     case 'report/toAdmin':

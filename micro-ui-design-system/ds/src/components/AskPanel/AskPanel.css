@@ -69,6 +69,10 @@
   min-block-size: var(--mds-type-body-line);
   max-block-size: calc(4 * var(--mds-type-body-line));
   overflow-y: auto;
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features --
+     iOS Safari ignores `resize` (feature flagged): the grip is unwanted
+     anyway (K2.5 growth is internal), so the value is a no-op there and
+     prevents the grip where honored — TextArea's own ratified pattern. */
   resize: none;
 }
 

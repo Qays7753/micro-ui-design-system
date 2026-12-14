@@ -115,14 +115,10 @@ function bookingFromDraft(state: SimState, draft: DeliveryAction & { type: 'book
 export function deliveryReducer(state: SimState, action: DeliveryAction): SimState {
   switch (action.type) {
     // ── الواجهة العابرة (O-01/O-02/O-05/D) ──
-    case 'delivery/segment':
-      return ui(state, { segment: action.segment });
     case 'delivery/filters':
       return ui(state, { filters: { ...state.delivery.filters, ...action.patch } });
     case 'delivery/filtersClear':
-      return ui(state, { filters: { from: '', to: '', day: [], vehicle: '', favoritesOnly: false } });
-    case 'delivery/filterSheet':
-      return ui(state, { filterSheet: action.which });
+      return ui(state, { filters: { from: '', to: '', day: '', vehicle: '', favoritesOnly: false } });
     case 'delivery/openDriver':
       return ui(state, { openDriverId: action.id });
     case 'delivery/openBooking':
@@ -443,7 +439,8 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
         : state;
     case 'driver/applyOutcome':
       // قرار الإدارة (مفتاحا المحاكاة في لوحة المحاكاة): مقبول أو مرفوض
-      // بسبب حرفي. لا يعمل إلا في «قيد المراجعة».
+      // بسبب حرفي. لا يعمل إلا في «قيد المراجعة» — ويصل السائق إشعاراً
+      // بالنتيجة كما في التطبيق الحقيقي (D-03: «يصلك إشعار بالنتيجة»).
       if (state.driverApply.status !== 'review') return state;
       return {
         ...state,
@@ -451,6 +448,12 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
           action.outcome === 'accepted'
             ? { ...state.driverApply, status: 'accepted', reason: null }
             : { ...state.driverApply, status: 'rejected', reason: action.reason ?? 'معلومات ناقصة في تقديمك.' },
+        notifications: [
+          ...state.notifications,
+          action.outcome === 'accepted'
+            ? { key: 'driver_apply_accepted', role: 'driver', object: 'قُبل تقديمك كسائق — مرحباً بك', time: notifTime(), read: false }
+            : { key: 'driver_apply_rejected', role: 'driver', object: `مرفوض تقديمك: ${action.reason ?? 'معلومات ناقصة في تقديمك.'}`, time: notifTime(), read: false },
+        ],
       };
     case 'driver/applyEdit':
       // D-03 «صحّح وأعد التقديم» — المرفوض يعود مسودة قابلة للتعديل.
@@ -500,6 +503,8 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
       return { ...state, delivery: { ...state.delivery, adminBookingId: action.id } };
     case 'admin/openProject':
       return { ...state, delivery: { ...state.delivery, adminProjectId: action.id } };
+    case 'admin/openHoldings':
+      return { ...state, delivery: { ...state.delivery, adminHoldingsFilter: action.filter } };
     case 'admin/docDecision':
       // A-03: قرار وثيقة واحدة — «مقبولة» أو «مرفوضة» (يُشترط الكل مقبول
       // قبل «اقبل السائق» — تتحقق به الشاشة لا بالمخفّض).
@@ -636,7 +641,7 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
     }
     case 'admin/stopProjectDelivery':
       // A-15: إيقاف حجز التوصيل للمشروع (ر-أ7) — طلباته المنتظرة تُلغى
-      // ويصل صاحبه السبب.
+      // ويصل صاحبه السبب، وصاحبه يرى اللافتة في شاشاته.
       return {
         ...state,
         bookings: state.bookings.map((b) =>
@@ -648,14 +653,58 @@ export function deliveryReducer(state: SimState, action: DeliveryAction): SimSta
               }
             : b,
         ),
+        admin: {
+          ...state.admin,
+          suspendedProjects: state.admin.suspendedProjects.includes(action.projectId)
+            ? state.admin.suspendedProjects
+            : [...state.admin.suspendedProjects, action.projectId],
+        },
         notifications: [
           ...state.notifications,
           { key: 'admin_suspend', role: 'owner', object: `أُوقف حجز التوصيل لمشروعك: ${action.reason}`, time: notifTime(), read: false },
         ],
       };
+    case 'admin/restoreProjectDelivery':
+      // «أعد حجز التوصيل» من A-15 — تأكيد ثم إشعار.
+      return {
+        ...state,
+        admin: { ...state.admin, suspendedProjects: state.admin.suspendedProjects.filter((p) => p !== action.projectId) },
+        notifications: [
+          ...state.notifications,
+          { key: 'admin_restore', role: 'owner', object: 'عاد حجز التوصيل لمشروعك — احجز متى شئت', time: notifTime(), read: false },
+        ],
+      };
     case 'admin/signalIgnore':
       // A-11 «تجاهل»: يخرج الاسم من الطابور حتى إشارة جديدة (ر-أ5).
       return { ...state, admin: { ...state.admin, ignoredSignals: [...state.admin.ignoredSignals, action.party] } };
+    case 'admin/roadRequest':
+      // O-03 «أريد سائقاً لطريق»: يُسجّل لدى الإدارة (A-13 تجمعه بالطريق).
+      return {
+        ...state,
+        admin: { ...state.admin, roadRequests: [...state.admin.roadRequests, { from: action.from, to: action.to, day: action.day, at: SIM_NOW }] },
+      };
+    case 'admin/driverAdmit': {
+      // A-03 قرار متقدم من دليل الحجوزات (مهند D-1061): قبوله يدخله الدليل،
+      // ورفضه يسجل سببه ويختفي من الطابور — ويصله إشعار في الحالين.
+      const driver = state.bookingDrivers.find((d) => d.id === action.driverId);
+      if (!driver || driver.status !== 'pendingReview') return state;
+      return {
+        ...state,
+        bookingDrivers: state.bookingDrivers.map((d) =>
+          d.id === action.driverId ? { ...d, status: action.admit ? ('receiving' as const) : ('rejected' as const) } : d,
+        ),
+        notifications: [
+          ...state.notifications,
+          {
+            key: 'driver_review_decision',
+            role: 'driver',
+            object: action.admit ? 'قُبل تقديمك — أهلاً بك سائقًا' : `رُفض تقديمك: ${action.reason ?? ''}`,
+            time: notifTime(),
+            read: false,
+          },
+        ],
+      };
+    }
     case 'admin/sendAlert':
       // A-16 «نبّه»: النص يصل الطرف إشعاراً (ر-أ5) ويسجّل.
       return {

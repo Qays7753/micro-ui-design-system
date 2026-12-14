@@ -1,0 +1,36 @@
+{
+  "tool": "manual-probe (الوكيل الأول)",
+  "date": "2026-12-14",
+  "subject": "الفحص 9 على charts-compose: «· 60%» اصطناع قراءة innerText على كروميوم — القيمة سطر واحد بصرياً",
+  "target": "previews/ds-lab/standalone.html?view=catalog&tools=1 (ds/lab/src/domains/charts.tsx — ChartStackedGarden)",
+  "engine": "chromium 153.0.8010.12",
+  "findings": {
+    "value_element": ".mds-chart-stacked-value.mds-type-amount-row (ChartsStacked legend row)",
+    "white_space": "nowrap",
+    "computed_display": "block (grid child blockified من .mds-chart-stacked-row)",
+    "rendered_width_px": 91,
+    "innerText_lines_chromium": ["180", "د", "180 دينار", "· 60%"],
+    "visual_line_count": 1,
+    "verdict_visual": "سطر واحد فعلياً — «180 د · 60%» لا ينكسر (إصلاح #67 nowrap يعمل بصرياً)",
+    "verdict_check9": "فحص 9 يقرأ innerText.split('\\n') — كروميوم يكسر innerText عند حدود صناديق inline-flex/عناصرها (أرقام المال ووحدته flex items) وعند نص القارئ المخفي (position: absolute) فيقرأ «· 60%» سطراً يبدأ بفاصل وهو ليس سطراً مرسوماً",
+    "webkit": "يمر (innerText ويبكِت لا يكسر عند هذه الحدود) — الجولة خضراء لcharts على ويبكِت وأحمر على كروميوم وحده",
+    "attempts": {
+      "hide_sr_text_css": {"css": ".mds-chart-stacked-value .mds-money .mds-visually-hidden { display: none }", "result": "lines = ['180','د','· 60%'] — الكسر باقٍ من حد صندوق المال نفسه", "verdict": "لا يصلح"},
+      "inline_display": {"css": ".mds-chart-stacked-value .mds-money, .mds-chart-stacked-value .mds-money-visual { display: inline }", "result": "lines = ['180د','180 دينار','· 60%'] — الكسر باقٍ + ضاعت فجوة الوحدة (91px→87px) فتغير بصري مرفوض", "verdict": "لا يصلح"}
+    },
+    "blockers": [
+      "ds-money القاعدة 1: كل مبلغ عبر Money — لا نص خام بدل المكوّن",
+      "المواصفة (ChartStacked): القيمة ثم النسبة في النهاية — لا يمكن وضع النسبة قبل المبلغ"
+    ],
+    "needed_ruling": "إما حكم مالك على قراءة الفحص 9 (حدود صناديق inline داخل سطر nowrap واحد ليست سطراً مرسوماً — قياس Range rects بدل innerText مثلاً)، أو تركيب DOM بديل من مالك الأداة يرضي innerText كروميوم بلا تغيير بصري"
+  },
+  "owner": {
+    "charts_wing": "الوكيل الثاني (جناح charts في المختبر — بند 93 سمّاه له)",
+    "check_9_tool": "الوكيل الرابع (tools/design-standard-check)",
+    "chartstacked_component": "الوكيل الأول (لكن قيمته سليمة بصرياً — لا خطأ في المكوّن)"
+  },
+  "rounds": {
+    "my_round_at": "50dd8bb8-era tree (13.9 charts أحمر على كروميوم في كل النطاقات الستة، أخضر على ويبكِت)",
+    "agent4_final_round": "reports/ds-a14/lab-final-round.json (بند 93 — رُوّت charts «· 60%» للوكيل الثاني)"
+  }
+}

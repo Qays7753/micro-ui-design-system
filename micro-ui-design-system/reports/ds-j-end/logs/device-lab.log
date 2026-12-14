@@ -1,0 +1,45 @@
+PASS coverage: every catalog family/variant/composition has a lab screen
+PASS lab has an index and screens
+PASS screen screen: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen screen: interaction scenario succeeds with no errors
+PASS screen buttons: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen buttons: interaction scenario succeeds with no errors
+PASS screen fields: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen fields: interaction scenario succeeds with no errors
+PASS screen selection: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen selection: interaction scenario succeeds with no errors
+PASS screen surfaces: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen surfaces: interaction scenario succeeds with no errors
+PASS screen data: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen data: interaction scenario succeeds with no errors
+PASS screen metric: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen metric: interaction scenario succeeds with no errors
+PASS screen info-strip: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen info-strip: interaction scenario succeeds with no errors
+PASS screen carousel: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen carousel: interaction scenario succeeds with no errors
+PASS screen organization: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen organization: interaction scenario succeeds with no errors
+PASS screen calendar: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen calendar: interaction scenario succeeds with no errors
+PASS screen navigation: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen navigation: interaction scenario succeeds with no errors
+PASS screen messages: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen messages: interaction scenario succeeds with no errors
+PASS screen account: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen account: interaction scenario succeeds with no errors
+PASS screen gateway: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen gateway: interaction scenario succeeds with no errors
+PASS screen product: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen product: interaction scenario succeeds with no errors
+PASS screen error: no errors/overflow/clipping, targets >= 48, last element reachable
+PASS screen error: interaction scenario succeeds with no errors
+PASS 320px: no horizontal overflow on navigation screen
+PASS LTR: no horizontal overflow on navigation screen
+PASS back from a screen returns to the index
+PASS back closes the open layer first, screen stays
+PASS tools sheet: 200% font scale applies without overflow
+PASS standalone works from file://: ready, no errors, zero network requests
+PASS standalone includes every lab screen
+PASS no page, console, or resource errors across the lab
+44 PASS / 0 FAIL; output /tmp/jend-out/device-lab

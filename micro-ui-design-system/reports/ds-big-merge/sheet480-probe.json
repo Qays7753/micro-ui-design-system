@@ -1,0 +1,54 @@
+{
+  "chromium": {
+    "stage": {
+      "top": 239,
+      "height": 422,
+      "bottom": 661
+    },
+    "panel": {
+      "top": 240,
+      "height": 420,
+      "bottom": 660
+    },
+    "panelInsideStage": true,
+    "back": {
+      "top": 242,
+      "height": 52,
+      "text": "رجوع"
+    },
+    "backCenterInsideStage": true,
+    "hitIsBack": true,
+    "hitTag": "SPAN.mds-button-label",
+    "pressRemount": {
+      "before": 420,
+      "after": 420,
+      "ok": true
+    }
+  },
+  "webkit": {
+    "stage": {
+      "top": 239,
+      "height": 422,
+      "bottom": 661
+    },
+    "panel": {
+      "top": 240,
+      "height": 419.984375,
+      "bottom": 659.984375
+    },
+    "panelInsideStage": true,
+    "back": {
+      "top": 242,
+      "height": 52,
+      "text": "رجوع"
+    },
+    "backCenterInsideStage": true,
+    "hitIsBack": true,
+    "hitTag": "SPAN.mds-button-label",
+    "pressRemount": {
+      "before": 419.984375,
+      "after": 419.984375,
+      "ok": true
+    }
+  }
+}

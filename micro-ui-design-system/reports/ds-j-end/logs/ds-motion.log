@@ -1,0 +1,5 @@
+PASS ds-motion/tokens/chromium | 618 animated elements, 19 token durations; reduce stops everything or fades
+PASS ds-motion/tokens/webkit | 618 animated elements, 19 token durations; reduce stops everything or fades
+total: 2 ok, 0 failed
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.

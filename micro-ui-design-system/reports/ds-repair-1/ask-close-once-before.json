@@ -1,0 +1,39 @@
+{
+  "chromium": {
+    "dialogFound": true,
+    "sheetCorner": true,
+    "panelRowClose": true,
+    "panelRowCloseRect": {
+      "x": 60,
+      "y": 69337,
+      "w": 48,
+      "h": 48
+    },
+    "closeCount": 2,
+    "closeLabels": [
+      "أغلق",
+      "أغلق Ask Micro"
+    ]
+  },
+  "webkit": {
+    "dialogFound": true,
+    "sheetCorner": true,
+    "panelRowClose": true,
+    "panelRowCloseRect": {
+      "x": 60,
+      "y": 69330,
+      "w": 48,
+      "h": 48
+    },
+    "closeCount": 2,
+    "closeLabels": [
+      "أغلق",
+      "أغلق Ask Micro"
+    ]
+  },
+  "problems": [
+    "chromium: DEFECT LIVE — ['أغلق', 'أغلق Ask Micro'] (corner + chip-row)",
+    "webkit: DEFECT LIVE — ['أغلق', 'أغلق Ask Micro'] (corner + chip-row)"
+  ],
+  "out": "/home/z/my-project/repo/reports/ds-repair-1/ask-close-once-before.json"
+}

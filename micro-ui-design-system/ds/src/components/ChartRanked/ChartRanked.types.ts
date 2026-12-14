@@ -1,0 +1,27 @@
+/**
+ * ChartRanked.types.ts — props of the ranked horizontal bars
+ * (BATCH2-SPECS §8.3 + MANAGE 3.12 item 2).
+ */
+import type { HTMLAttributes, Ref } from 'react';
+
+export interface ChartRankedItem {
+  /** The item's name — full, never clipped (ق1 of 8.3). */
+  readonly label: string;
+  /** The bar's value; the bar's length is its share of the top. */
+  readonly value: number;
+  /** MANAGE 3.12 item 2: the optional second line (like «0.900 د للوحدة»). */
+  readonly caption?: string;
+}
+
+export interface ChartRankedProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
+  /** The ranked items, descending — five at most from the app (8.3:
+   *  «5 عناصر كحد أقصى، والباقي «الكل»» — more than five renders five
+   *  plus the «الكل» action). */
+  items: readonly ChartRankedItem[];
+  /** Hidden amounts: the written values hide; the bars stay. */
+  hidden?: boolean;
+  /** The «الكل» press (the rest beyond five). */
+  onPress?: () => void;
+  /** React 19 ref-as-prop on the chart's root. */
+  ref?: Ref<HTMLDivElement>;
+}

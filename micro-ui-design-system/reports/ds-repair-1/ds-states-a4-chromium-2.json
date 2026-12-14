@@ -1,0 +1,23 @@
+{
+  "gate": "ds-states",
+  "target": "/home/z/my-project/micro-ui-design-system",
+  "exit": 1,
+  "checks": [
+    {
+      "id": "ds-states/interaction/chromium",
+      "ok": false,
+      "detail": "799 interactive elements, 1 violations"
+    },
+    {
+      "id": "ds-states/violation/chromium",
+      "ok": false,
+      "detail": "<button> «اسأل Micro» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)"
+    },
+    {
+      "id": "ds-states/exempt-scope-fixture",
+      "ok": true,
+      "detail": "bare data-ds-exempt stays scanned; view-toggle excluded"
+    }
+  ],
+  "failed": 2
+}

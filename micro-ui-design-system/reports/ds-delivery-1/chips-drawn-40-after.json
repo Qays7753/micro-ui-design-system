@@ -1,0 +1,28 @@
+{
+ "chromium": {
+  "chipBox": [
+   85,
+   48
+  ],
+  "afterHeight": "38px",
+  "chipRadius": "9999px",
+  "selectedLabel": {
+   "size": "14px",
+   "weight": "600",
+   "color": "rgb(14, 62, 70)"
+  }
+ },
+ "webkit": {
+  "chipBox": [
+   85.5,
+   48
+  ],
+  "afterHeight": "38px",
+  "chipRadius": "9999px",
+  "selectedLabel": {
+   "size": "14px",
+   "weight": "600",
+   "color": "rgb(14, 62, 70)"
+  }
+ }
+}

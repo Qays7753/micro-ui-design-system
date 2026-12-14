@@ -700,6 +700,17 @@
 
 .lab-compose-screen {
   width: 100%;
+  /* 13.23 (the tablet round, 2026-12-14): on screens wider than the
+     phone the compose screens must not ride a full-bleed column — the
+     tablet rule caps the content column at breakpoint.content-max and
+     centers it. At 360/320 the stage IS the column (well under the
+     cap), so the cap and the auto margins are a no-op there; at 744
+     the stage is 712 — still under; at 1024 the column becomes 720 in
+     the middle instead of the 992 the round measured. The calc gives
+     the unitless breakpoint token a length unit (tokens.json keeps
+     breakpoints as bare numbers for the media-query gates). */
+  max-width: calc(var(--mds-breakpoint-content-max) * 1px);
+  margin-inline: auto;
   overflow: hidden;
   background-color: var(--mds-color-canvas);
   /* A real app frame: bars pinned, the content column scrolls. In the
@@ -1099,6 +1110,41 @@ button.lab-pending:disabled {
   width: 100%;
 }
 
+/* #84 (ADDENDUM-B b2/P4): the result line — the count + clear + a
+   toggle chip at its end (P4: the toggle rides the result line's end);
+   and the sub-screen frame (O-01 directory) — its top border separates
+   the sub-screen's own context bar from the first screen above it. */
+.lab-result-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-space-2);
+  width: 100%;
+  padding-block: var(--mds-space-1);
+}
+.lab-sub-screen {
+  margin-block-start: var(--mds-space-4);
+  padding-block-start: var(--mds-space-2);
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+.lab-fav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-1);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+  cursor: pointer;
+}
+.lab-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--mds-color-brand-text);
+  cursor: pointer;
+  font: inherit;
+}
+
 /* A9 (السوق 2.1.1): the market grid — two columns at tile-gap 12
    (the spec's own geometry: 158-wide cards on 360, 138 on 320). The
    200% collapse reads the GRID's container: two cards that just fit
@@ -1226,4 +1272,135 @@ button.lab-pending:disabled {
      stage's content column scrolls beneath it in the real screen; the
      lab shows the bar's resting state over the canvas floor. */
   min-height: 160px;
+}
+
+/* ── القسم 6 (السوق M-09): عينة تفاصيل الإعلان ─────────────────────
+   إطار شاشة فرعية حقيقي: الشريط الفرعي أعلاه، وعمود المحتوى يتمرر
+   تحته، وشريط التواصل اللاصق على قاع الإطار (القرار 29). transform
+   يجعل الإطار الكتلة الحاضنة للعنصر الثابت (نفس انضباط
+   lab-contact-sticky-stage و#71) وclip يحصره على المحركين. */
+.lab-m09-stage {
+  position: relative;
+  transform: translateZ(0);
+  overflow: clip;
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-canvas);
+  height: 640px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* عمود المحتوى: هو الذي يتمرر (التمرير الداخلي وحده)، على هامش
+   الشاشة (L10)، والمعرض bleed يسحب عرضه الكامل بحاشيته السالبة. */
+.lab-m09-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: var(--mds-layout-screen-margin-phone);
+}
+
+/* الوسوم: صف ينكسر بفجوة chip-gap (M-09 الترتيب 2). */
+.lab-m09-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-layout-chip-gap);
+  margin-block-start: var(--mds-space-16);
+}
+
+/* العنوان الكامل h2 (M-09 قارئ الشاشة) — ثم سطر التعريف caption. */
+.lab-m09-title {
+  margin-block-start: var(--mds-space-12);
+}
+
+.lab-m09-caption {
+  color: var(--mds-color-text-secondary);
+  margin-block-start: var(--mds-space-8);
+}
+
+/* بطاقة السعر: سطح بحشوة السطح، والمبلغ number-lg مع «/ الوحدة»،
+   والحاسبة تحته (الكمية والقيمة التقديرية والسطر الثابت). */
+.lab-m09-price {
+  display: block;
+  margin-block-start: var(--mds-space-16);
+}
+
+.lab-m09-unit {
+  color: var(--mds-color-text-secondary);
+}
+
+.lab-m09-calc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-16);
+}
+
+/* الأقسام h3 (M-09 قارئ الشاشة: الأقسام h3) على نمط رأس القسم
+   نفسه، والمسافة section-to-section (المواصفة المادة 7 فما بعد). */
+.lab-m09-h3 {
+  margin-block-start: var(--mds-layout-section-to-section);
+}
+
+.lab-m09-supplier {
+  margin-block-start: var(--mds-layout-section-to-section);
+}
+
+/* الوصف: 6 أسطر ثم «عرض المزيد» (المادة 10) — القص بخط الطول. */
+.lab-m09-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+}
+
+.lab-m09-desc[data-open='true'] {
+  display: block;
+  overflow: visible;
+}
+
+/* إعلانات مشابهة: شريط mini بتوقف L9 (proximity ومحاذاة البداية
+   وجزء ظاهر من التالي) — الشريط داخل عمود المحتوى فخط المحتوى هو
+   حافته (حاشية التمرير صفر داخل العمود). */
+.lab-m09-rail {
+  display: flex;
+  gap: var(--mds-space-8);
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.lab-m09-rail > * {
+  scroll-snap-align: start;
+  flex: none;
+}
+
+/* السطر الثابت (2.2.7): أيقونة info 16 ثم 4 ثم caption بلا سطح. */
+.lab-m09-fixed {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+  margin-block-start: var(--mds-layout-section-to-section);
+  margin-block-end: 0;
+}
+
+/* المادة 14: مساحة محجوزة بارتفاع شريط التواصل (2.1.7: الزران 76 =
+   حشوتا الشريط + زر md 52) حتى لا يغطي آخر المحتوى. */
+.lab-m09-reserve {
+  flex: none;
+  block-size: calc(2 * var(--mds-layout-action-bar-padding-block) + var(--mds-size-button));
+}
+
+/* ورقة more†: الصفان بأيقونتيهما 24 (share/report) داخل جسم الورقة. */
+.lab-m09-more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
 }

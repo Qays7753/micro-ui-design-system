@@ -1,0 +1,102 @@
+/* NameField — MANAGE-COMPONENTS-SPECS §2.3.
+   The suggestion list lives INSIDE the form flow: a plain block under the
+   input that pushes what's under it — never a floating layer (ق2), so the
+   keyboard never covers the choices.
+   No element here is cropped today (the fields wrap with overflow-wrap:
+   anywhere). If a future version crops any element, the crop must be the
+   literal inset() clip-path form only — decision د7 (documented for the
+   phone diagnosis item 6, closure-b/item6-balance-320-200.log). */
+
+.mds-name-field-label {
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+  margin-block-end: var(--mds-layout-label-to-field);
+}
+
+/* The input: the TextField look — 56, r-md, hairline; the error state
+   rides the field-problem border. */
+.mds-name-field-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--mds-size-field);
+  border-radius: var(--mds-radius-md);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-surface);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-name-field--error .mds-name-field-input {
+  border: var(--mds-border-field-focus) solid var(--mds-color-status-problem-fg);
+}
+
+.mds-name-field-input:disabled {
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+}
+
+/* The error line: under the field (field-to-help), the bold caption in
+   status-problem-fg (C-08) — the shared mds-field-error-row +
+   mds-type-caption-strong (base.css) own the pattern. */
+
+/* The list: in-flow (static), a Surface look with r-md and the vertical
+   padding 4; at most five row-plain rows. NO absolute, NO fixed (ق2). */
+.mds-name-field-list {
+  display: block;
+  margin-block-start: var(--mds-layout-field-to-help);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  padding-block: var(--mds-space-4);
+}
+
+
+.mds-name-field-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--mds-space-8);
+  width: 100%;
+  min-height: var(--mds-size-row-plain);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  background: none;
+  border: none;
+  text-align: start;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-name-field-row--active,
+.mds-name-field-row:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-name-field-row-value {
+  /* the body rhythm rides the shared mds-type-body class (base.css) */
+  overflow-wrap: anywhere;
+}
+
+.mds-name-field-row-value strong,
+.mds-name-field-match {
+  font-family: var(--mds-type-body-strong-font);
+  font-weight: var(--mds-type-body-strong-weight);
+}
+
+.mds-name-field-row-caption {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* The suggestion row's native :disabled half (the probe sets the
+   attribute; the library style must answer it). */
+.mds-name-field-row:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+}

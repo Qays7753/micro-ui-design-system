@@ -1,0 +1,28 @@
+=== ds-props
+PASS ds-props/banned-aliases | no aliases among ['backgroundColor', 'color', 'height', 'kind', 'onClick', 'onLongTap', 'onTap', 'onTouchTap', 'padding', 'pressDelay', 'textColor', 'type', 'width']
+PASS ds-props/unified | 608 component files, every prop unified or passthrough
+total: 2 ok, 0 failed
+=== ds-copy
+PASS ds-copy/hardcoded-arabic | 715 files in components/lib/icons, zero hardcoded Arabic
+PASS ds-copy/bypasses-override | 502 component/lib files, zero direct `ar` imports — every text flows through the 3ج.1 mechanism
+PASS ds-copy/dictionary | 1338 entries (+1 domain file): nine kinds, word ceilings, 24.2/24.3 bans — clean
+total: 3 ok, 0 failed
+=== ds-raw-values
+PASS ds-raw-values/no-raw-values | 638 files scanned
+total: 1 ok, 0 failed
+=== ds-imports
+PASS ds-imports/legacy | zero imports from components/ shared/ previews/
+PASS ds-imports/self-contained | every relative import stays inside ds/
+PASS ds-imports/react-dom | no react-dom in component files
+PASS ds-imports/deep | icons and fonts via their indexes, components via folder indexes
+total: 4 ok, 0 failed
+=== ds-motion
+PASS ds-motion/tokens/chromium | 610 animated elements, 19 token durations; reduce stops everything or fades
+PASS ds-motion/tokens/webkit | 610 animated elements, 19 token durations; reduce stops everything or fades
+total: 2 ok, 0 failed
+=== ds-money
+/home/z/my-project/ods-check/tools/ds-gates/ds-money.py:46: SyntaxWarning: invalid escape sequence '\s'
+  const unitToken = /(^|[\s(«>])د(?=$|[\s»)،.…؟!<])/;
+PASS ds-money/page/chromium | rule1 outside=0, rule4 gap=4 on every visual, trio demonstrated
+PASS ds-money/page/webkit | rule1 outside=0, rule4 gap=4 on every visual, trio demonstrated
+total: 2 ok, 0 failed

@@ -36,6 +36,11 @@ export const ADMIN_DOCS: readonly AdminDoc[] = [
   { driverId: 'D-1061', kind: 'الهوية', expiresOn: '2027-11-26T00:00' },
   { driverId: 'D-1061', kind: 'رخصة القيادة', expiresOn: '2027-11-26T00:00' },
   { driverId: 'D-1061', kind: 'إثبات المركبة', expiresOn: '2027-11-26T00:00' },
+  /* يزن (طابور السوق — نموذج DRIVERS): وثائقه الثلاث المرفوعة بتقديمه،
+   *  سارية بعيدة فلا تدخل مراقبة A-12، وتُفحص في A-03. */
+  { driverId: 'yazan', kind: 'الهوية', expiresOn: '2027-05-01T00:00' },
+  { driverId: 'yazan', kind: 'رخصة القيادة', expiresOn: '2027-05-01T00:00' },
+  { driverId: 'yazan', kind: 'إثبات المركبة', expiresOn: '2027-05-01T00:00' },
 ];
 
 /** وثائق سائق بعينه بترتيب D-02.3 (الهوية ثم الرخصة ثم الإثبات). */

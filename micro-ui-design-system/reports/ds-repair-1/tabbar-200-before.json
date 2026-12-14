@@ -1,0 +1,970 @@
+{
+  "chromium": {
+    "360/tab-bar": {
+      "100": {
+        "barW": 320,
+        "barH": 65,
+        "maxTabH": 64,
+        "minTabH": 64,
+        "per": [
+          {
+            "text": "مشروع اليوم",
+            "full": 11,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 59,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "المالية",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 29,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "الطلبات",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 36,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "التوصيل",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 40,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "السوق",
+            "full": 5,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 31,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          }
+        ]
+      },
+      "200": {
+        "barW": 320,
+        "barH": 65,
+        "maxTabH": 64,
+        "minTabH": 64,
+        "per": [
+          {
+            "text": "مشروع اليوم",
+            "full": 11,
+            "clipped": 54,
+            "lines": 1,
+            "labelW": 64,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "المالية",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 61,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "الطلبات",
+            "full": 7,
+            "clipped": 10,
+            "lines": 1,
+            "labelW": 64,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "التوصيل",
+            "full": 7,
+            "clipped": 15,
+            "lines": 1,
+            "labelW": 64,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "السوق",
+            "full": 5,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 63,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          }
+        ]
+      }
+    },
+    "360/tab-bar-wide": {
+      "100": {
+        "barW": 328,
+        "barH": 65,
+        "maxTabH": 64,
+        "minTabH": 64,
+        "per": [
+          {
+            "text": "مشروع اليوم",
+            "full": 11,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 59,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "المالية",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 29,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "الطلبات",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 36,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "التوصيل",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 40,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "السوق",
+            "full": 5,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 31,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          }
+        ]
+      },
+      "200": {
+        "barW": 328,
+        "barH": 65,
+        "maxTabH": 64,
+        "minTabH": 64,
+        "per": [
+          {
+            "text": "مشروع اليوم",
+            "full": 11,
+            "clipped": 52,
+            "lines": 1,
+            "labelW": 65.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "المالية",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 61,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "الطلبات",
+            "full": 7,
+            "clipped": 8,
+            "lines": 1,
+            "labelW": 65.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "التوصيل",
+            "full": 7,
+            "clipped": 13,
+            "lines": 1,
+            "labelW": 65.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "السوق",
+            "full": 5,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 63,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          }
+        ]
+      }
+    },
+    "320/tab-bar": {
+      "100": {
+        "barW": 288,
+        "barH": 65,
+        "maxTabH": 64,
+        "minTabH": 64,
+        "per": [
+          {
+            "text": "مشروع اليوم",
+            "full": 11,
+            "clipped": 1,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "المالية",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 29,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "الطلبات",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 36,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "التوصيل",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 40,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "السوق",
+            "full": 5,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 31,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          }
+        ]
+      },
+      "200": {
+        "barW": 288,
+        "barH": 65,
+        "maxTabH": 64,
+        "minTabH": 64,
+        "per": [
+          {
+            "text": "مشروع اليوم",
+            "full": 11,
+            "clipped": 60,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "المالية",
+            "full": 7,
+            "clipped": 3,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "الطلبات",
+            "full": 7,
+            "clipped": 16,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "التوصيل",
+            "full": 7,
+            "clipped": 21,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "السوق",
+            "full": 5,
+            "clipped": 5,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 5.4
+          }
+        ]
+      }
+    },
+    "320/tab-bar-wide": {
+      "100": {
+        "barW": 288,
+        "barH": 65,
+        "maxTabH": 64,
+        "minTabH": 64,
+        "per": [
+          {
+            "text": "مشروع اليوم",
+            "full": 11,
+            "clipped": 1,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "المالية",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 29,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "الطلبات",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 36,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "التوصيل",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 40,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "السوق",
+            "full": 5,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 31,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          }
+        ]
+      },
+      "200": {
+        "barW": 288,
+        "barH": 65,
+        "maxTabH": 64,
+        "minTabH": 64,
+        "per": [
+          {
+            "text": "مشروع اليوم",
+            "full": 11,
+            "clipped": 60,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "المالية",
+            "full": 7,
+            "clipped": 3,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "الطلبات",
+            "full": 7,
+            "clipped": 16,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "التوصيل",
+            "full": 7,
+            "clipped": 21,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "السوق",
+            "full": 5,
+            "clipped": 5,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 5.4
+          }
+        ]
+      }
+    }
+  },
+  "webkit": {
+    "360/tab-bar": {
+      "100": {
+        "barW": 320,
+        "barH": 65,
+        "maxTabH": 64,
+        "minTabH": 64,
+        "per": [
+          {
+            "text": "مشروع اليوم",
+            "full": 11,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 58.7,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "المالية",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 30.1,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "الطلبات",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 36.5,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "التوصيل",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 39,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "السوق",
+            "full": 5,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 31,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          }
+        ]
+      },
+      "200": {
+        "barW": 320,
+        "barH": 65,
+        "maxTabH": 64,
+        "minTabH": 64,
+        "per": [
+          {
+            "text": "مشروع اليوم",
+            "full": 11,
+            "clipped": 53,
+            "lines": 1,
+            "labelW": 64,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "المالية",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 60.1,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "الطلبات",
+            "full": 7,
+            "clipped": 9,
+            "lines": 1,
+            "labelW": 64,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "التوصيل",
+            "full": 7,
+            "clipped": 14,
+            "lines": 1,
+            "labelW": 64,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "السوق",
+            "full": 5,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 62,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          }
+        ]
+      }
+    },
+    "360/tab-bar-wide": {
+      "100": {
+        "barW": 328,
+        "barH": 65,
+        "maxTabH": 64,
+        "minTabH": 64,
+        "per": [
+          {
+            "text": "مشروع اليوم",
+            "full": 11,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 58.7,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "المالية",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 30.1,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "الطلبات",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 36.5,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "التوصيل",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 39,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "السوق",
+            "full": 5,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 31,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          }
+        ]
+      },
+      "200": {
+        "barW": 328,
+        "barH": 65,
+        "maxTabH": 64,
+        "minTabH": 64,
+        "per": [
+          {
+            "text": "مشروع اليوم",
+            "full": 11,
+            "clipped": 51,
+            "lines": 1,
+            "labelW": 65.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 1
+          },
+          {
+            "text": "المالية",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 60.1,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "الطلبات",
+            "full": 7,
+            "clipped": 7,
+            "lines": 1,
+            "labelW": 65.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "التوصيل",
+            "full": 7,
+            "clipped": 12,
+            "lines": 1,
+            "labelW": 65.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "السوق",
+            "full": 5,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 62,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          }
+        ]
+      }
+    },
+    "320/tab-bar": {
+      "100": {
+        "barW": 288,
+        "barH": 65,
+        "maxTabH": 64,
+        "minTabH": 64,
+        "per": [
+          {
+            "text": "مشروع اليوم",
+            "full": 11,
+            "clipped": 1,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "المالية",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 30.1,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "الطلبات",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 36.5,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "التوصيل",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 39,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "السوق",
+            "full": 5,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 31,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          }
+        ]
+      },
+      "200": {
+        "barW": 288,
+        "barH": 65,
+        "maxTabH": 64,
+        "minTabH": 64,
+        "per": [
+          {
+            "text": "مشروع اليوم",
+            "full": 11,
+            "clipped": 59,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 1
+          },
+          {
+            "text": "المالية",
+            "full": 7,
+            "clipped": 2,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "الطلبات",
+            "full": 7,
+            "clipped": 15,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "التوصيل",
+            "full": 7,
+            "clipped": 20,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "السوق",
+            "full": 5,
+            "clipped": 4,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 4.4
+          }
+        ]
+      }
+    },
+    "320/tab-bar-wide": {
+      "100": {
+        "barW": 288,
+        "barH": 65,
+        "maxTabH": 64,
+        "minTabH": 64,
+        "per": [
+          {
+            "text": "مشروع اليوم",
+            "full": 11,
+            "clipped": 1,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "المالية",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 30.1,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "الطلبات",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 36.5,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "التوصيل",
+            "full": 7,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 39,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          },
+          {
+            "text": "السوق",
+            "full": 5,
+            "clipped": 0,
+            "lines": 1,
+            "labelW": 31,
+            "labelH": 16,
+            "lineH": 18,
+            "escapesBar": 0
+          }
+        ]
+      },
+      "200": {
+        "barW": 288,
+        "barH": 65,
+        "maxTabH": 64,
+        "minTabH": 64,
+        "per": [
+          {
+            "text": "مشروع اليوم",
+            "full": 11,
+            "clipped": 59,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 1
+          },
+          {
+            "text": "المالية",
+            "full": 7,
+            "clipped": 2,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "الطلبات",
+            "full": 7,
+            "clipped": 15,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "التوصيل",
+            "full": 7,
+            "clipped": 20,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 0
+          },
+          {
+            "text": "السوق",
+            "full": 5,
+            "clipped": 4,
+            "lines": 1,
+            "labelW": 57.6,
+            "labelH": 32,
+            "lineH": 36,
+            "escapesBar": 4.4
+          }
+        ]
+      }
+    }
+  },
+  "problems": [
+    "chromium/360/tab-bar@200%: clipped labels [('مشروع اليوم', 54), ('الطلبات', 10), ('التوصيل', 15)]",
+    "chromium/360/tab-bar-wide@200%: clipped labels [('مشروع اليوم', 52), ('الطلبات', 8), ('التوصيل', 13)]",
+    "chromium/320/tab-bar@100%: clipped labels [('مشروع اليوم', 1)]",
+    "chromium/320/tab-bar@200%: clipped labels [('مشروع اليوم', 60), ('المالية', 3), ('الطلبات', 16), ('التوصيل', 21), ('السوق', 5)]",
+    "chromium/320/tab-bar@200%: labels escaping the bar [('السوق', 5.4)]",
+    "chromium/320/tab-bar-wide@100%: clipped labels [('مشروع اليوم', 1)]",
+    "chromium/320/tab-bar-wide@200%: clipped labels [('مشروع اليوم', 60), ('المالية', 3), ('الطلبات', 16), ('التوصيل', 21), ('السوق', 5)]",
+    "chromium/320/tab-bar-wide@200%: labels escaping the bar [('السوق', 5.4)]",
+    "webkit/360/tab-bar@200%: clipped labels [('مشروع اليوم', 53), ('الطلبات', 9), ('التوصيل', 14)]",
+    "webkit/360/tab-bar-wide@200%: clipped labels [('مشروع اليوم', 51), ('الطلبات', 7), ('التوصيل', 12)]",
+    "webkit/360/tab-bar-wide@200%: labels escaping the bar [('مشروع اليوم', 1)]",
+    "webkit/320/tab-bar@100%: clipped labels [('مشروع اليوم', 1)]",
+    "webkit/320/tab-bar@200%: clipped labels [('مشروع اليوم', 59), ('المالية', 2), ('الطلبات', 15), ('التوصيل', 20), ('السوق', 4)]",
+    "webkit/320/tab-bar@200%: labels escaping the bar [('مشروع اليوم', 1), ('السوق', 4.4)]",
+    "webkit/320/tab-bar-wide@100%: clipped labels [('مشروع اليوم', 1)]",
+    "webkit/320/tab-bar-wide@200%: clipped labels [('مشروع اليوم', 59), ('المالية', 2), ('الطلبات', 15), ('التوصيل', 20), ('السوق', 4)]",
+    "webkit/320/tab-bar-wide@200%: labels escaping the bar [('مشروع اليوم', 1), ('السوق', 4.4)]"
+  ],
+  "out": "/home/z/my-project/repo/reports/ds-repair-1/tabbar-200-before.json"
+}

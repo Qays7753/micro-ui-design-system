@@ -1,0 +1,16 @@
+/*
+ * strong-line.css — the shared `body-strong` typography block (plan 4
+ * rule 7: صنف مشترك، لا نسخ). DIAGNOSIS-PHONE #89-ب (ds-dup): the same
+ * four body-strong declarations lived in FilterChips.css (the chosen
+ * menu option's value line, 1ج) and MonthGrid.css (the today square's
+ * number, §4.2). One class owns the type now; both components compose
+ * it beside their own rules. Component CSS files stay under components/
+ * (ds-dup scans those); this shared class lives beside one-line.css and
+ * card-shell.css and joins the bundle through styles.css.
+ */
+.mds-strong-line {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+}

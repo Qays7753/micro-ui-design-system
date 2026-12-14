@@ -1,0 +1,661 @@
+{
+  "chromium": {
+    "360": {
+      "100": {
+        "names": [
+          "أحد",
+          "اثنين",
+          "ثلاثاء",
+          "أربعاء",
+          "خميس",
+          "جمعة",
+          "سبت"
+        ],
+        "rowH": 24,
+        "maxNameH": 18,
+        "adjacentOverlaps": 0,
+        "overlapPairs": [],
+        "per": [
+          {
+            "name": "أحد",
+            "boxL": 308.6,
+            "boxR": 360,
+            "runL": 325.8,
+            "runR": 342.8,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "اثنين",
+            "boxL": 257.2,
+            "boxR": 308.6,
+            "runL": 271.9,
+            "runR": 293.9,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "ثلاثاء",
+            "boxL": 205.7,
+            "boxR": 257.2,
+            "runL": 220.9,
+            "runR": 241.9,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "أربعاء",
+            "boxL": 154.3,
+            "boxR": 205.7,
+            "runL": 168.5,
+            "runR": 191.5,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "خميس",
+            "boxL": 102.9,
+            "boxR": 154.3,
+            "runL": 112.1,
+            "runR": 145.1,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "جمعة",
+            "boxL": 51.4,
+            "boxR": 102.9,
+            "runL": 64.2,
+            "runR": 90.2,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "سبت",
+            "boxL": 0,
+            "boxR": 51.4,
+            "runL": 13.7,
+            "runR": 37.7,
+            "runH": 18,
+            "escapes": 0
+          }
+        ]
+      },
+      "200": {
+        "names": [
+          "أحد",
+          "اثنين",
+          "ثلاثاء",
+          "أربعاء",
+          "خميس",
+          "جمعة",
+          "سبت"
+        ],
+        "rowH": 24,
+        "maxNameH": 36,
+        "adjacentOverlaps": 0,
+        "overlapPairs": [],
+        "per": [
+          {
+            "name": "أحد",
+            "boxL": 310.8,
+            "boxR": 360,
+            "runL": 318.9,
+            "runR": 351.9,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "اثنين",
+            "boxL": 261.6,
+            "boxR": 310.8,
+            "runL": 265.7,
+            "runR": 306.7,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "ثلاثاء",
+            "boxL": 212.4,
+            "boxR": 261.6,
+            "runL": 216.5,
+            "runR": 257.5,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "أربعاء",
+            "boxL": 163.2,
+            "boxR": 212.4,
+            "runL": 165.8,
+            "runR": 209.8,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "خميس",
+            "boxL": 99.2,
+            "boxR": 163.2,
+            "runL": 99.2,
+            "runR": 163.2,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "جمعة",
+            "boxL": 49.2,
+            "boxR": 99.2,
+            "runL": 49.2,
+            "runR": 99.2,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "سبت",
+            "boxL": 0,
+            "boxR": 49.2,
+            "runL": 1.1,
+            "runR": 48.1,
+            "runH": 36,
+            "escapes": 0
+          }
+        ]
+      }
+    },
+    "320": {
+      "100": {
+        "names": [
+          "أحد",
+          "اثنين",
+          "ثلاثاء",
+          "أربعاء",
+          "خميس",
+          "جمعة",
+          "سبت"
+        ],
+        "rowH": 24,
+        "maxNameH": 18,
+        "adjacentOverlaps": 0,
+        "overlapPairs": [],
+        "per": [
+          {
+            "name": "أحد",
+            "boxL": 274.3,
+            "boxR": 320,
+            "runL": 288.7,
+            "runR": 305.7,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "اثنين",
+            "boxL": 228.6,
+            "boxR": 274.3,
+            "runL": 240.4,
+            "runR": 262.4,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "ثلاثاء",
+            "boxL": 182.9,
+            "boxR": 228.6,
+            "runL": 195.2,
+            "runR": 216.2,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "أربعاء",
+            "boxL": 137.2,
+            "boxR": 182.9,
+            "runL": 148.5,
+            "runR": 171.5,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "خميس",
+            "boxL": 91.4,
+            "boxR": 137.2,
+            "runL": 97.8,
+            "runR": 130.8,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "جمعة",
+            "boxL": 45.7,
+            "boxR": 91.4,
+            "runL": 55.6,
+            "runR": 81.6,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "سبت",
+            "boxL": 0,
+            "boxR": 45.7,
+            "runL": 10.9,
+            "runR": 34.9,
+            "runH": 18,
+            "escapes": 0
+          }
+        ]
+      },
+      "200": {
+        "names": [
+          "أحد",
+          "اثنين",
+          "ثلاثاء",
+          "أربعاء",
+          "خميس",
+          "جمعة",
+          "سبت"
+        ],
+        "rowH": 24,
+        "maxNameH": 36,
+        "adjacentOverlaps": 0,
+        "overlapPairs": [],
+        "per": [
+          {
+            "name": "أحد",
+            "boxL": 287,
+            "boxR": 320,
+            "runL": 287,
+            "runR": 320,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "اثنين",
+            "boxL": 246,
+            "boxR": 287,
+            "runL": 246,
+            "runR": 287,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "ثلاثاء",
+            "boxL": 205,
+            "boxR": 246,
+            "runL": 205,
+            "runR": 246,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "أربعاء",
+            "boxL": 161,
+            "boxR": 205,
+            "runL": 161,
+            "runR": 205,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "خميس",
+            "boxL": 97,
+            "boxR": 161,
+            "runL": 97,
+            "runR": 161,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "جمعة",
+            "boxL": 47,
+            "boxR": 97,
+            "runL": 47,
+            "runR": 97,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "سبت",
+            "boxL": 0,
+            "boxR": 47,
+            "runL": 0,
+            "runR": 47,
+            "runH": 36,
+            "escapes": 0
+          }
+        ]
+      }
+    }
+  },
+  "webkit": {
+    "360": {
+      "100": {
+        "names": [
+          "أحد",
+          "اثنين",
+          "ثلاثاء",
+          "أربعاء",
+          "خميس",
+          "جمعة",
+          "سبت"
+        ],
+        "rowH": 24,
+        "maxNameH": 18,
+        "adjacentOverlaps": 0,
+        "overlapPairs": [],
+        "per": [
+          {
+            "name": "أحد",
+            "boxL": 308.6,
+            "boxR": 360,
+            "runL": 326,
+            "runR": 342.6,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "اثنين",
+            "boxL": 257.2,
+            "boxR": 308.6,
+            "runL": 272.3,
+            "runR": 293.4,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "ثلاثاء",
+            "boxL": 205.7,
+            "boxR": 257.2,
+            "runL": 221.1,
+            "runR": 241.8,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "أربعاء",
+            "boxL": 154.3,
+            "boxR": 205.7,
+            "runL": 168.5,
+            "runR": 191.5,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "خميس",
+            "boxL": 102.9,
+            "boxR": 154.3,
+            "runL": 112.5,
+            "runR": 144.7,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "جمعة",
+            "boxL": 51.4,
+            "boxR": 102.9,
+            "runL": 64.5,
+            "runR": 89.8,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "سبت",
+            "boxL": 0,
+            "boxR": 51.4,
+            "runL": 13.9,
+            "runR": 37.6,
+            "runH": 18,
+            "escapes": 0
+          }
+        ]
+      },
+      "200": {
+        "names": [
+          "أحد",
+          "اثنين",
+          "ثلاثاء",
+          "أربعاء",
+          "خميس",
+          "جمعة",
+          "سبت"
+        ],
+        "rowH": 24,
+        "maxNameH": 36,
+        "adjacentOverlaps": 0,
+        "overlapPairs": [],
+        "per": [
+          {
+            "name": "أحد",
+            "boxL": 311,
+            "boxR": 360,
+            "runL": 318.8,
+            "runR": 352.2,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "اثنين",
+            "boxL": 262,
+            "boxR": 311,
+            "runL": 265.4,
+            "runR": 307.6,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "ثلاثاء",
+            "boxL": 213,
+            "boxR": 262,
+            "runL": 216.8,
+            "runR": 258.3,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "أربعاء",
+            "boxL": 164,
+            "boxR": 213,
+            "runL": 165.5,
+            "runR": 211.5,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "خميس",
+            "boxL": 99.7,
+            "boxR": 164,
+            "runL": 99.7,
+            "runR": 164,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "جمعة",
+            "boxL": 49,
+            "boxR": 99.7,
+            "runL": 49,
+            "runR": 99.7,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "سبت",
+            "boxL": 0,
+            "boxR": 49,
+            "runL": 0.8,
+            "runR": 48.3,
+            "runH": 36,
+            "escapes": 0
+          }
+        ]
+      }
+    },
+    "320": {
+      "100": {
+        "names": [
+          "أحد",
+          "اثنين",
+          "ثلاثاء",
+          "أربعاء",
+          "خميس",
+          "جمعة",
+          "سبت"
+        ],
+        "rowH": 24,
+        "maxNameH": 18,
+        "adjacentOverlaps": 0,
+        "overlapPairs": [],
+        "per": [
+          {
+            "name": "أحد",
+            "boxL": 274.3,
+            "boxR": 320,
+            "runL": 288.8,
+            "runR": 305.5,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "اثنين",
+            "boxL": 228.6,
+            "boxR": 274.3,
+            "runL": 240.9,
+            "runR": 262,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "ثلاثاء",
+            "boxL": 182.9,
+            "boxR": 228.6,
+            "runL": 195.4,
+            "runR": 216.1,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "أربعاء",
+            "boxL": 137.2,
+            "boxR": 182.9,
+            "runL": 148.5,
+            "runR": 171.5,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "خميس",
+            "boxL": 91.4,
+            "boxR": 137.2,
+            "runL": 98.2,
+            "runR": 130.4,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "جمعة",
+            "boxL": 45.7,
+            "boxR": 91.4,
+            "runL": 55.9,
+            "runR": 81.3,
+            "runH": 18,
+            "escapes": 0
+          },
+          {
+            "name": "سبت",
+            "boxL": 0,
+            "boxR": 45.7,
+            "runL": 11,
+            "runR": 34.7,
+            "runH": 18,
+            "escapes": 0
+          }
+        ]
+      },
+      "200": {
+        "names": [
+          "أحد",
+          "اثنين",
+          "ثلاثاء",
+          "أربعاء",
+          "خميس",
+          "جمعة",
+          "سبت"
+        ],
+        "rowH": 24,
+        "maxNameH": 36,
+        "adjacentOverlaps": 0,
+        "overlapPairs": [],
+        "per": [
+          {
+            "name": "أحد",
+            "boxL": 286.7,
+            "boxR": 320,
+            "runL": 286.7,
+            "runR": 320,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "اثنين",
+            "boxL": 244.5,
+            "boxR": 286.7,
+            "runL": 244.5,
+            "runR": 286.7,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "ثلاثاء",
+            "boxL": 203,
+            "boxR": 244.5,
+            "runL": 203,
+            "runR": 244.5,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "أربعاء",
+            "boxL": 157,
+            "boxR": 203,
+            "runL": 157,
+            "runR": 203,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "خميس",
+            "boxL": 92.7,
+            "boxR": 157,
+            "runL": 92.7,
+            "runR": 157,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "جمعة",
+            "boxL": 42,
+            "boxR": 92.7,
+            "runL": 42,
+            "runR": 92.7,
+            "runH": 36,
+            "escapes": 0
+          },
+          {
+            "name": "سبت",
+            "boxL": -5.5,
+            "boxR": 42,
+            "runL": -5.5,
+            "runR": 42,
+            "runH": 36,
+            "escapes": 0
+          }
+        ]
+      }
+    }
+  },
+  "problems": [
+    "chromium/360@200%: the names row 24px is shorter than its own text 36px",
+    "chromium/320@200%: the names row 24px is shorter than its own text 36px",
+    "webkit/360@200%: the names row 24px is shorter than its own text 36px",
+    "webkit/320@200%: the names row 24px is shorter than its own text 36px"
+  ],
+  "out": "/home/z/my-project/repo/reports/ds-repair-1/month-names-200-before.json"
+}

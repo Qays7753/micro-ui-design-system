@@ -1,0 +1,101 @@
+/**
+ * @micro/ds — public entry (batch 1 foundations: tokens, fonts, icons,
+ * Arabic i18n and shared logic). Components arrive from S3 (plan section 4).
+ *
+ * The CSS import keeps `dist/styles.css` in sync with the JS entry; apps that
+ * prefer explicit CSS can import '@micro/ds/styles.css' instead.
+ */
+import './styles.css';
+
+export * from './tokens/tokens';
+export * from './i18n/ar';
+export * from './i18n/plural';
+export * from './i18n/time';
+export * from './lib';
+export * from './icons';
+export * from './components/Money';
+export * from './components/AmountVisibilityToggle';
+export * from './components/Checkbox';
+export * from './components/Radio';
+export * from './components/Toggle';
+export * from './components/SearchField';
+export * from './components/TextArea';
+export * from './components/AmountField';
+export * from './components/AmountKeypad';
+export * from './components/MovementTypeControl';
+export * from './components/QuantityStepper';
+export * from './components/DateQuickChips';
+export * from './components/TimePicker';
+export * from './components/DurationPicker';
+export * from './components/PeriodSwitcher';
+export * from './components/MonthGrid';
+export * from './components/DatePicker';
+export * from './components/PartyPicker';
+export * from './components/FundPicker';
+export * from './components/PhotoUploader';
+export * from './components/VoiceInput';
+export * from './components/SlideToConfirm';
+export * from './components/PriceTierBuilder';
+export * from './components/KeyValueList';
+export * from './components/DataTable';
+export * from './components/Disclosure';
+export * from './components/ActivityLog';
+export * from './components/LinkedObjects';
+export * from './components/ErrorState';
+export * from './components/PermissionNotice';
+export * from './components/ObjectSheet';
+export * from './components/GoogleSignInSlot';
+export * from './components/LockedDetails';
+export * from './components/NotificationCenter';
+export * from './components/GuestShell';
+export * from './lib/format-time';
+export * from './lib/format-duration';
+export * from './lib/format-period';
+export * from './lib/normalize-amount';
+export * from './components/StatusBadge';
+export * from './components/EntityMark';
+export * from './components/Button';
+export * from './components/IconButton';
+export * from './components/TextField';
+export * from './components/SegmentedControl';
+export * from './components/FilterChips';
+export * from './components/Surface';
+export * from './components/Well';
+export * from './components/Section';
+export * from './components/Tile';
+export * from './components/HeroSurface';
+export * from './components/ObjectRow';
+export * from './components/ObjectCard';
+export * from './components/Metric';
+export * from './components/MetricSmall';
+export * from './components/Sheet';
+export * from './components/SidePanel';
+export * from './components/ConfirmSheet';
+export * from './components/ActionBar';
+export * from './components/AskButton';
+export * from './components/NotificationsButton';
+export * from './components/ProjectSwitcher';
+export * from './components/ContextBar';
+export * from './components/TabBar';
+export * from './components/PageHeader';
+export * from './components/SaveState';
+export * from './components/Toast';
+export * from './components/InlineBanner';
+export * from './components/EmptyState';
+export * from './components/Skeleton';
+/* Domains (plan B, stage 5) — agent-2 components, one linking line (PLAN-B). */
+export * from './domains';
+
+export * from './components/QuickActions';
+export * from './components/ChoiceGrid';
+export * from './components/NameField';
+export * from './components/DateLine';
+export * from './components/LineItemRow';
+export * from './components/ReviewCard';
+/* A10 (Decision 43, F5.6.1) — the motion addendum's app-facing tools: the
+ * §2.2 «(الاثنان)» contract gives the app the presence state machine (the
+ * entering/leaving hold with the undo paint) to compose with the presence
+ * props on the list elements; the FLIP itself rides the Surface `flip`
+ * prop and the landed light rides the `landed` props. */
+export { usePresence, PRESENCE_ENTER_TOTAL, PRESENCE_LEAVE_MS } from './motion/use-presence';
+export type { PresenceState, PresenceApi, PresenceOpts } from './motion/use-presence';

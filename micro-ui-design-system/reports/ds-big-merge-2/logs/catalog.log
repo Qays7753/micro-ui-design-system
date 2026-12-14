@@ -1,0 +1,8 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/component-catalog-build.py --check
+[exit 0 after 0.0s]
+
+--- stdout ---
+Catalog: 15 families, 8 explicit variants, 15 compositions, paths and inventory OK
+
+--- stderr ---
+(empty)

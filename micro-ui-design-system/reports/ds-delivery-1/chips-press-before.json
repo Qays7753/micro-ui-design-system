@@ -1,0 +1,39 @@
+{
+ "phase": "before",
+ "engines": {
+  "chromium": {
+   "rest": {
+    "box": "rgba(0, 0, 0, 0)",
+    "after": "rgb(230, 239, 241)",
+    "active": false
+   },
+   "held": {
+    "box": "rgba(0, 0, 0, 0)",
+    "after": "rgb(213, 228, 231)",
+    "active": true
+   },
+   "released": {
+    "box": "rgba(0, 0, 0, 0)",
+    "after": "rgb(238, 241, 243)",
+    "active": false
+   }
+  },
+  "webkit": {
+   "rest": {
+    "box": "rgba(0, 0, 0, 0)",
+    "after": "rgb(230, 239, 241)",
+    "active": false
+   },
+   "held": {
+    "box": "rgba(0, 0, 0, 0)",
+    "after": "rgb(213, 228, 231)",
+    "active": true
+   },
+   "released": {
+    "box": "rgba(0, 0, 0, 0)",
+    "after": "rgb(238, 241, 243)",
+    "active": false
+   }
+  }
+ }
+}

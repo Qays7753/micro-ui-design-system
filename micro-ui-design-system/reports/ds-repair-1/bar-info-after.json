@@ -1,0 +1,118 @@
+{
+  "chromium": {
+    "price100": {
+      "buttons": 1,
+      "hasInfo": true,
+      "infoFirst": true,
+      "infoButtons": 0,
+      "infoInteractiveCount": 0,
+      "infoLines": [
+        "السعر المتوقع",
+        "4د4 دينار"
+      ],
+      "infoOverflow": 0,
+      "captionOverflow": 0,
+      "hasCaptionSpan": false,
+      "captionTag": null,
+      "deadSecondary": false,
+      "moneyText": "4د",
+      "primaryW": 212,
+      "barW": 320
+    },
+    "caption100": {
+      "buttons": 1,
+      "hasInfo": false,
+      "infoFirst": false,
+      "infoButtons": null,
+      "infoInteractiveCount": null,
+      "infoLines": null,
+      "infoOverflow": 0,
+      "captionOverflow": 0,
+      "hasCaptionSpan": true,
+      "captionTag": "SPAN",
+      "deadSecondary": false,
+      "moneyText": null,
+      "primaryW": 162,
+      "barW": 320
+    },
+    "price200": {
+      "buttons": 1,
+      "hasInfo": true,
+      "infoFirst": true,
+      "infoButtons": 0,
+      "infoInteractiveCount": 0,
+      "infoLines": [
+        "السعر المتوقع",
+        "3.5د3 دينار و500 فلس"
+      ],
+      "infoOverflow": 0,
+      "captionOverflow": 0,
+      "hasCaptionSpan": false,
+      "captionTag": null,
+      "deadSecondary": false,
+      "moneyText": "3.5د",
+      "primaryW": 164.7,
+      "barW": 320
+    },
+    "tapRefreshed": true
+  },
+  "webkit": {
+    "price100": {
+      "buttons": 1,
+      "hasInfo": true,
+      "infoFirst": true,
+      "infoButtons": 0,
+      "infoInteractiveCount": 0,
+      "infoLines": [
+        "السعر المتوقع",
+        "4د4 دينار"
+      ],
+      "infoOverflow": 0,
+      "captionOverflow": 0,
+      "hasCaptionSpan": false,
+      "captionTag": null,
+      "deadSecondary": false,
+      "moneyText": "4د",
+      "primaryW": 213,
+      "barW": 320
+    },
+    "caption100": {
+      "buttons": 1,
+      "hasInfo": false,
+      "infoFirst": false,
+      "infoButtons": null,
+      "infoInteractiveCount": null,
+      "infoLines": null,
+      "infoOverflow": 0,
+      "captionOverflow": 0,
+      "hasCaptionSpan": true,
+      "captionTag": "SPAN",
+      "deadSecondary": false,
+      "moneyText": null,
+      "primaryW": 162.1,
+      "barW": 320
+    },
+    "price200": {
+      "buttons": 1,
+      "hasInfo": true,
+      "infoFirst": true,
+      "infoButtons": 0,
+      "infoInteractiveCount": 0,
+      "infoLines": [
+        "السعر المتوقع",
+        "3.5د3 دينار و500 فلس"
+      ],
+      "infoOverflow": 0,
+      "captionOverflow": 0,
+      "hasCaptionSpan": false,
+      "captionTag": null,
+      "deadSecondary": false,
+      "moneyText": "3.5د",
+      "primaryW": 164.8,
+      "barW": 320
+    },
+    "tapRefreshed": true
+  },
+  "problems": [],
+  "out": "/home/z/my-project/repo/reports/ds-repair-1/bar-info-after.json"
+}

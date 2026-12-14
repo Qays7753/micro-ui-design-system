@@ -1,0 +1,6 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-states/slice/webkit | --slice 283:: probing 282 of 565 collected elements (a partial diagnosis window, NOT the full gate verdict)
+FAIL ds-states/interaction/webkit | 565 interactive elements, 2 violations [slice 283:]
+FAIL ds-states/violation/webkit | <button> «بيع أو طلب» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+FAIL ds-states/violation/webkit | <button> «بيع أو طلب» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+total: 1 ok, 3 failed

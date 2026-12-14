@@ -1,0 +1,23 @@
+{
+  "gate": "ds-states",
+  "target": "/home/z/my-project/micro-ui-design-system",
+  "exit": 1,
+  "checks": [
+    {
+      "id": "ds-states/interaction/webkit",
+      "ok": false,
+      "detail": "785 interactive elements, 2 violations"
+    },
+    {
+      "id": "ds-states/violation/webkit",
+      "ok": false,
+      "detail": "<button> «اطوِ إلى أسبوع» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)"
+    },
+    {
+      "id": "ds-states/violation/webkit",
+      "ok": false,
+      "detail": "<button> «المنتجات» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)"
+    }
+  ],
+  "failed": 3
+}

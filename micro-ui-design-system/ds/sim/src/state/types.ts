@@ -38,12 +38,14 @@ export type Screen =
   | 'driverMine' // التوصيل — تبويب «ملفي» (D-13 — السائق)
   | 'driverBooking' // تفاصيل الحجز للسائق (D-06/D-09)
   | 'driverFile' // ملف السائق (O-04 — المالك)
+  | 'driverDirectory' // دليل السائقين (ب2 — شاشة فرعية بلا TabBar)
   | 'bookingDetail' // تفاصيل الحجز (O-10 — المالك)
   | 'bookingForm' // نموذج الحجز بخطواته (O-05 — المالك، عمق: L1.1/خطة 1.2)
   | 'balances' // مبالغ لدى السائقين (O-15 — المالك)
   | 'deliveryAdmin' // التوصيل: المهام والبحث (A-01 — الإدارة)
   | 'market' // السوق
   | 'myListings' // عروضي (المورد)
+  | 'savedListings' // المحفوظة (قرار 50 — المورد)
   | 'review' // المراجعة (المراجع)
   | 'reports' // البلاغات (المراجع)
   | 'driverPrices' // أسعاري (D-14 — السائق، خطة 1.3)
@@ -110,6 +112,11 @@ export interface AdminState {
   noShowDecisions: Record<string, { uphold: boolean; note: string }>;
   /** A-16: سجل التنبيهات المرسلة. */
   alerts: { to: 'driver' | 'owner'; text: string; at: string }[];
+  /** A-13: طلبات «أريد سائقاً» الحية التي أرسلها أصحاب المشاريع (O-03) —
+ *  فوق البذور، مجمّعة بالطريق في الشاشة. */
+  roadRequests: { from: string; to: string; day: string; at: string }[];
+  /** A-15: المشاريع الموقوفة عن حجز التوصيل (ر-أ7). */
+  suspendedProjects: string[];
   /** G-05: إشعارات الجهاز مفعّلة (مفتاح المحاكاة — الافتراضي مفعّل). */
   notificationsEnabled: boolean;
   /** G-01/V-04: اسم المشروع الذي أنشأه المستخدم الجديد (بلا مشروع بعده). */
@@ -121,6 +128,9 @@ export interface UiState {
   screen: Screen;
   /** M5 — how this screen arrived: تبويب (الافتراضي) أو forward (شاشة فرعية) أو back. */
   navKind: NavKind;
+  /** S-مراجع (خطة 1.4 — G-02): رأى صاحب المشروع نص المسؤولية عند أول
+   *  «راجع الطلب» (O-07) — عابر في الجلسة كما بقية شريحة الواجهة. */
+  responsibilitySeen: boolean;
   /** M5 — الشاشة الفرعية تعرف الشاشة التي جاءت منها ليرجع إليها (ui/back وuseEdgeBack):
    *  رأس سلسلة الرجوع (#56) — آخر عنصر في navStack دائماً. */
   prevScreen: Screen | null;
@@ -398,6 +408,10 @@ export type SimAction =
   | { type: 'driver/approve'; driverId: string }
   | { type: 'driver/reject'; driverId: string; reason: string } // جولة المستخدم: رفض السائق بسبب
   | { type: 'notification/read'; key: SimNotification['key']; object: string }
+  /* S-مراجع (خطة 1.5): إشعار عام من شاشات الإدارة (وقت ساعة المحاكاة). */
+  | { type: 'notification/push'; key: SimNotification['key']; role: Exclude<SimRole, 'guest'>; object: string }
+  /* S-مراجع (خطة 1.4): G-02 — تسجيل رؤية نص المسؤولية. */
+  | { type: 'ui/responsibilitySeen' }
   | { type: 'tabOrder/set'; order: 'a' | 'b' }
   | { type: 'toggles/set'; patch: Partial<SimToggles> }
   | { type: 'identity/set'; patch: Partial<IdentityOverrides> }

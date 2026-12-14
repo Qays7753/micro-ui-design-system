@@ -1,0 +1,205 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/api-lifecycle-check.py --out /tmp/bigmerge2-out/api-lifecycle
+[exit 0 after 3.6s]
+
+--- stdout ---
+PASS buttons | init(root) يعيد instance جذره النطاق (R4)
+PASS buttons | init مرتين يعيدان المثيل نفسه (لا ربط مضاعف)
+PASS buttons | a: تفعيل أصلي مرة واحدة، والتحميل يحرس التفعيل (لا click يتجاوز الزر)
+PASS buttons | b: update غير منطبق موثقًا (لا مفهوم بيانات — setLoading واجهة الحالة العابرة)
+PASS buttons | c: disconnect ينهي التحميل ويفك الحراسة — click واحد يصل بعده
+PASS fields | a: init مرتين ثم مسح واحد → micro-field:cleared مرة واحدة بالضبط
+PASS fields | b: update(root) يفوّض إلى sync (زر المسح عاد) والفعل بعدها يطلق حدثًا واحدًا
+PASS fields | c: بعد disconnect لا حدث مسح إطلاقًا
+PASS selection | a: init مرتين ثم اختيار مقطع → micro-selection:segment مرة واحدة
+PASS selection | b: update غير منطبق موثقًا (الحالة الأصلية checked/pressed يملكها المستهلك)
+PASS selection | c: بعد disconnect لا حدث ولا تغيير تحديد
+PASS picker | a: init مرتين ثم اختيار → micro-picker:change مرة واحدة
+PASS picker | b: update(root, items) يستبدل الخيارات عبر setOptions (حدث إزالة موثق واحد) والاختيار بعده يطلق حدثًا واحدًا
+PASS picker | b: الملخص يتبع الاختيار الجديد
+PASS picker | c: بعد destroy لا حدث change إطلاقًا
+PASS organization | a: init مرتين ثم طي/فتح → toggle مرة واحدة والحالة انقلبت مرة
+PASS organization | b: update غير منطبق موثقًا (تحديث source DOM عند المستهلك ثم init)
+PASS organization | c: بعد disconnect لا حدث ولا انقلاب حالة
+PASS data | a: init مرتين يعيدان التصيير (موثق v0.1.0) والإفصاح ينقلب مرة واحدة فقط
+PASS data | b: update(root) يعيد تصيير رسوم النطاق عبر render (حدث rendered واحد لكل رسم) والإفصاح بعدها ينقلب مرة
+PASS data | c: تغيير العرض قبل الفصل يعيد الرسم مرة، وبعد disconnect لا rendered إطلاقًا
+PASS packed-circle | a: init مرتين يرسمان الدوائر والجدول مرة واحدة (لا ازدواج)
+PASS packed-circle | b: update(root) يعيد التصيير عبر render (حدث rendered واحد لكل رسم)
+PASS packed-circle | c: disconnect يحرر مراقب العرض الوحيد للرسم
+PASS messages | a: init مرتين ثم إغلاق → note-closed مرة واحدة والرسالة اختفت
+PASS messages | b: update غير منطبق موثقًا (toast/announce/closeToast واجهات الحالة)
+PASS messages | c: بعد disconnect الإغلاق لا يطلق الحدث ولا يخفي
+PASS navigation | a: init مرتين ثم فتح الطبقة → micro-navigation:opened مرة واحدة والطبقة ظاهرة (والتبويب يبدّل لوحته)
+PASS navigation | b: update غير منطبق موثقًا (openLayer/closeLayer/setAppliedFilters واجهات الحالة)
+PASS navigation | c: بعد disconnect الفتح لا يطلق الحدث والطبقة تبقى مخفية
+PASS info-strip | a: init مرتين ثم «التالي» مرة → تقدم فهرس واحد فقط (لا ازدواج مستمعات)
+PASS info-strip | b: update(root) يفوّض إلى rescan (التقط البطاقة الرابعة) والتقدم بعدها فهرس واحد
+PASS info-strip | c: بعد disconnect «التالي» لا يغير الفهرس
+PASS info-peek | a: init مرتين ثم «التالي» → micro-info-peek:change مرة واحدة
+PASS info-peek | b: update(strip, index) يفوّض إلى goTo (حدث برمجي واحد) والفعل بعدها يطلق حدثًا واحدًا
+PASS info-peek | c: بعد disconnect لا حدث change إطلاقًا
+PASS metric-comparison | a: init مرتين يرسمان الصفوف مرة، والإفصاح ينقلب مرة واحدة فقط
+PASS metric-comparison | b: update(root) يعيد التصيير عبر render والإفصاح بعدها ينقلب مرة (لا ازدواج مستمعات)
+PASS metric-comparison | c: disconnect يزيل سمات الجاهزية ويحرر المراقب، والإفصاح المساعد يبقى ملك العرض (موثق)
+PASS account-settings | a: init مرتين ثم تبديل إعداد → micro-account-settings:change مرة واحدة
+PASS account-settings | b: update غير منطبق موثقًا (لا setData/save — الحالة أصلية عند المستهلك)
+PASS account-settings | c: بعد disconnect لا حدث تغيير إطلاقًا
+PASS access-gateway | a: init مرتين (تحديث callbacks موثق) ثم إرسال → micro-access:submitted مرة واحدة
+PASS access-gateway | a: رسالة النتيجة ظاهرة
+PASS access-gateway | b: update(root, handlers) يحدّث الـcallbacks بلا ربط مضاعف (حدث واحد جديد)
+PASS access-gateway | c: بعد destroy الإرسال لا يطلق الحدث
+PASS order-schedule | a: init مرتين على نفس الجذر يعيد المثيل نفسه (لا مستمعات جديدة)
+PASS order-schedule | a: اختيار يوم يطلق day-select مرة واحدة
+PASS order-schedule | b: update(root, orders) يفوّض إلى setData ويعيد المثيل، والاختيار بعده يطلق حدثًا واحدًا
+PASS order-schedule | c: destroy يفرغ الجذر وينزع المستمعات — فعل يوم بعده صفر أحداث
+PASS screen | init(root) يعيد instance (R4) بلا نصوص ولا بيانات
+PASS screen | init مرتين يعيدان المثيل نفسه (لا ربط مضاعف)
+PASS screen | update(root) يعيد قياس الأشرطة بعد تغيير المحتوى
+PASS screen | destroy يمحو الحالة ثم init يعيد الربط
+PASS carousel | a: init مرتين ثم «التالي» → micro-carousel:change مرة واحدة
+PASS carousel | b: update(carousel, index) يفوّض إلى goTo (حدث برمجي واحد) والفعل بعدها يطلق حدثًا واحدًا
+PASS carousel | c: بعد destroy لا حدث change إطلاقًا ( getIndex بلا حالة)
+PASS order-schedule | d: setLabels ثم update يُظهر النص البديل والاستعادة تعيد الأصل
+PASS data | f: setLabels ثم update يعيد تصيير النص البديل والاستعادة تعيد الأصل
+PASS carousel | e: setLabels يسري على التصييرات اللاحقة (مثيل جديد) والاستعادة تعيد الأصل
+PASS esm-unified | buttons: init يعيد instance له update/destroy
+PASS esm-unified | buttons: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | buttons: update بلا أخطاء
+PASS esm-unified | buttons: destroy مرتين لا يرمي
+PASS esm-unified | buttons: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | buttons: init من جديد بعد destroy يعمل
+PASS esm-unified | buttons: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | fields: init يعيد instance له update/destroy
+PASS esm-unified | fields: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | fields: update بلا أخطاء
+PASS esm-unified | fields: destroy مرتين لا يرمي
+PASS esm-unified | fields: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | fields: init من جديد بعد destroy يعمل
+PASS esm-unified | fields: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | selection: init يعيد instance له update/destroy
+PASS esm-unified | selection: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | selection: update بلا أخطاء
+PASS esm-unified | selection: destroy مرتين لا يرمي
+PASS esm-unified | selection: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | selection: init من جديد بعد destroy يعمل
+PASS esm-unified | selection: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | picker: init يعيد instance له update/destroy
+PASS esm-unified | picker: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | picker: update بلا أخطاء
+PASS esm-unified | picker: destroy مرتين لا يرمي
+PASS esm-unified | picker: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | picker: init من جديد بعد destroy يعمل
+PASS esm-unified | picker: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | organization: init يعيد instance له update/destroy
+PASS esm-unified | organization: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | organization: update بلا أخطاء
+PASS esm-unified | organization: destroy مرتين لا يرمي
+PASS esm-unified | organization: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | organization: init من جديد بعد destroy يعمل
+PASS esm-unified | organization: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | data: init يعيد instance له update/destroy
+PASS esm-unified | data: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | data: update بلا أخطاء
+PASS esm-unified | data: destroy مرتين لا يرمي
+PASS esm-unified | data: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | data: init من جديد بعد destroy يعمل
+PASS esm-unified | data: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | packed-circle: init يعيد instance له update/destroy
+PASS esm-unified | packed-circle: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | packed-circle: update بلا أخطاء
+PASS esm-unified | packed-circle: destroy مرتين لا يرمي
+PASS esm-unified | packed-circle: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | packed-circle: init من جديد بعد destroy يعمل
+PASS esm-unified | packed-circle: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | messages: init يعيد instance له update/destroy
+PASS esm-unified | messages: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | messages: update بلا أخطاء
+PASS esm-unified | messages: destroy مرتين لا يرمي
+PASS esm-unified | messages: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | messages: init من جديد بعد destroy يعمل
+PASS esm-unified | messages: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | navigation: init يعيد instance له update/destroy
+PASS esm-unified | navigation: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | navigation: update بلا أخطاء
+PASS esm-unified | navigation: destroy مرتين لا يرمي
+PASS esm-unified | navigation: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | navigation: init من جديد بعد destroy يعمل
+PASS esm-unified | navigation: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | action-sheet: init يعيد instance له update/destroy
+PASS esm-unified | action-sheet: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | action-sheet: update بلا أخطاء
+PASS esm-unified | action-sheet: destroy مرتين لا يرمي
+PASS esm-unified | action-sheet: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | action-sheet: init من جديد بعد destroy يعمل
+PASS esm-unified | action-sheet: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | info-strip: init يعيد instance له update/destroy
+PASS esm-unified | info-strip: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | info-strip: update بلا أخطاء
+PASS esm-unified | info-strip: destroy مرتين لا يرمي
+PASS esm-unified | info-strip: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | info-strip: init من جديد بعد destroy يعمل
+PASS esm-unified | info-strip: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | info-strip-peek: init يعيد instance له update/destroy
+PASS esm-unified | info-strip-peek: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | info-strip-peek: update بلا أخطاء
+PASS esm-unified | info-strip-peek: destroy مرتين لا يرمي
+PASS esm-unified | info-strip-peek: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | info-strip-peek: init من جديد بعد destroy يعمل
+PASS esm-unified | info-strip-peek: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | metric-comparison: init يعيد instance له update/destroy
+PASS esm-unified | metric-comparison: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | metric-comparison: update بلا أخطاء
+PASS esm-unified | metric-comparison: destroy مرتين لا يرمي
+PASS esm-unified | metric-comparison: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | metric-comparison: init من جديد بعد destroy يعمل
+PASS esm-unified | metric-comparison: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | account-settings: init يعيد instance له update/destroy
+PASS esm-unified | account-settings: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | account-settings: update بلا أخطاء
+PASS esm-unified | account-settings: destroy مرتين لا يرمي
+PASS esm-unified | account-settings: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | account-settings: init من جديد بعد destroy يعمل
+PASS esm-unified | account-settings: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | access-gateway: init يعيد instance له update/destroy
+PASS esm-unified | access-gateway: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | access-gateway: update بلا أخطاء
+PASS esm-unified | access-gateway: destroy مرتين لا يرمي
+PASS esm-unified | access-gateway: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | access-gateway: init من جديد بعد destroy يعمل
+PASS esm-unified | access-gateway: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | carousel: init يعيد instance له update/destroy
+PASS esm-unified | carousel: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | carousel: update بلا أخطاء
+PASS esm-unified | carousel: destroy مرتين لا يرمي
+PASS esm-unified | carousel: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | carousel: init من جديد بعد destroy يعمل
+PASS esm-unified | carousel: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | order-schedule: init يعيد instance له update/destroy
+PASS esm-unified | order-schedule: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | order-schedule: update بلا أخطاء
+PASS esm-unified | order-schedule: destroy مرتين لا يرمي
+PASS esm-unified | order-schedule: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | order-schedule: init من جديد بعد destroy يعمل
+PASS esm-unified | order-schedule: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | readings: init يعيد instance له update/destroy
+PASS esm-unified | readings: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | readings: update بلا أخطاء
+PASS esm-unified | readings: destroy مرتين لا يرمي
+PASS esm-unified | readings: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | readings: init من جديد بعد destroy يعمل
+PASS esm-unified | readings: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | product: init يعيد instance له update/destroy
+PASS esm-unified | product: init مكرر يعيد المثيل نفسه بلا ربط مضاعف
+PASS esm-unified | product: update بلا أخطاء
+PASS esm-unified | product: destroy مرتين لا يرمي
+PASS esm-unified | product: صفر متبقيات بعد destroy (مستمعات/مراقبات/مؤقتات)
+PASS esm-unified | product: init من جديد بعد destroy يعمل
+PASS esm-unified | product: إزالة الجذر بلا destroy — لا أخطاء لاحقة
+PASS esm-unified | IIFE: window.Micro* تعرض دوال المدخل نفسها + مهملات R-D10
+PASS esm-unified | IIFE: خاصيتا توافق locale وready
+PASS runtime | لا أخطاء صفحة (pageerror) خلال الدورة كاملة
+PASS runtime | لا أخطاء كونسول خلال الدورة كاملة
+197 PASS / 0 FAIL
+
+--- stderr ---
+(empty)

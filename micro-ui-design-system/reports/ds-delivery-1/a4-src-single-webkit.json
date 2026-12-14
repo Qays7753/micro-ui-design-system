@@ -1,0 +1,478 @@
+{
+  "360-100": {
+    "sample": {
+      "rootFontSize": "16px",
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "marks": [
+        {
+          "size": "sm",
+          "box": {
+            "w": 32,
+            "h": 32,
+            "radius": "8px",
+            "right": -16
+          },
+          "img": {
+            "w": 32,
+            "h": 32,
+            "radius": "8px",
+            "right": -16
+          },
+          "fit": "cover",
+          "complete": true
+        },
+        {
+          "size": "md",
+          "box": {
+            "w": 44,
+            "h": 44,
+            "radius": "10px",
+            "right": -131
+          },
+          "img": {
+            "w": 44,
+            "h": 44,
+            "radius": "10px",
+            "right": -131
+          },
+          "fit": "cover",
+          "complete": true
+        },
+        {
+          "size": "lg",
+          "box": {
+            "w": 64,
+            "h": 64,
+            "radius": "14px",
+            "right": -16
+          },
+          "img": {
+            "w": 64,
+            "h": 64,
+            "radius": "14px",
+            "right": -16
+          },
+          "fit": "cover",
+          "complete": true
+        }
+      ],
+      "fallback": {
+        "hasImg": false,
+        "initial": "ع"
+      },
+      "singleTile": {
+        "w": 160,
+        "h": 200,
+        "radius": "12px",
+        "right": -16
+      },
+      "singleImg": {
+        "w": 160,
+        "h": 200,
+        "radius": "12px",
+        "right": -16
+      },
+      "changeBtn": {
+        "text": "غيّر الصورة",
+        "box": {
+          "w": 88.6,
+          "h": 44,
+          "radius": "12px",
+          "right": -16
+        }
+      },
+      "addTile": {
+        "w": 160,
+        "h": 200,
+        "radius": "12px",
+        "right": -16
+      },
+      "emptyButtons": [
+        {
+          "text": "صوّر الآن",
+          "box": {
+            "w": 78.6,
+            "h": 44,
+            "radius": "12px",
+            "right": -16
+          },
+          "disabled": false
+        },
+        {
+          "text": "اختر من الهاتف",
+          "box": {
+            "w": 113.4,
+            "h": 44,
+            "radius": "12px",
+            "right": -102.6
+          },
+          "disabled": false
+        }
+      ],
+      "gap": 8,
+      "cameraCapture": "user",
+      "pickerCapture": null
+    },
+    "problems": []
+  },
+  "360-200": {
+    "sample": {
+      "rootFontSize": "32px",
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "marks": [
+        {
+          "size": "sm",
+          "box": {
+            "w": 32,
+            "h": 32,
+            "radius": "8px",
+            "right": -16
+          },
+          "img": {
+            "w": 32,
+            "h": 32,
+            "radius": "8px",
+            "right": -16
+          },
+          "fit": "cover",
+          "complete": true
+        },
+        {
+          "size": "md",
+          "box": {
+            "w": 44,
+            "h": 44,
+            "radius": "10px",
+            "right": -16
+          },
+          "img": {
+            "w": 44,
+            "h": 44,
+            "radius": "10px",
+            "right": -16
+          },
+          "fit": "cover",
+          "complete": true
+        },
+        {
+          "size": "lg",
+          "box": {
+            "w": 64,
+            "h": 64,
+            "radius": "14px",
+            "right": -16
+          },
+          "img": {
+            "w": 64,
+            "h": 64,
+            "radius": "14px",
+            "right": -16
+          },
+          "fit": "cover",
+          "complete": true
+        }
+      ],
+      "fallback": {
+        "hasImg": false,
+        "initial": "ع"
+      },
+      "singleTile": {
+        "w": 160,
+        "h": 200,
+        "radius": "12px",
+        "right": -16
+      },
+      "singleImg": {
+        "w": 160,
+        "h": 200,
+        "radius": "12px",
+        "right": -16
+      },
+      "changeBtn": {
+        "text": "غيّر الصورة",
+        "box": {
+          "w": 145.3,
+          "h": 44,
+          "radius": "12px",
+          "right": -16
+        }
+      },
+      "addTile": {
+        "w": 160,
+        "h": 200,
+        "radius": "12px",
+        "right": -16
+      },
+      "emptyButtons": [
+        {
+          "text": "صوّر الآن",
+          "box": {
+            "w": 125.1,
+            "h": 44,
+            "radius": "12px",
+            "right": -16
+          },
+          "disabled": false
+        },
+        {
+          "text": "اختر من الهاتف",
+          "box": {
+            "w": 194.7,
+            "h": 44,
+            "radius": "12px",
+            "right": -149.1
+          },
+          "disabled": false
+        }
+      ],
+      "gap": 8,
+      "cameraCapture": "user",
+      "pickerCapture": null
+    },
+    "problems": []
+  },
+  "320-100": {
+    "sample": {
+      "rootFontSize": "16px",
+      "viewport": {
+        "w": 320,
+        "h": 780
+      },
+      "marks": [
+        {
+          "size": "sm",
+          "box": {
+            "w": 32,
+            "h": 32,
+            "radius": "8px",
+            "right": -16
+          },
+          "img": {
+            "w": 32,
+            "h": 32,
+            "radius": "8px",
+            "right": -16
+          },
+          "fit": "cover",
+          "complete": true
+        },
+        {
+          "size": "md",
+          "box": {
+            "w": 44,
+            "h": 44,
+            "radius": "10px",
+            "right": -131
+          },
+          "img": {
+            "w": 44,
+            "h": 44,
+            "radius": "10px",
+            "right": -131
+          },
+          "fit": "cover",
+          "complete": true
+        },
+        {
+          "size": "lg",
+          "box": {
+            "w": 64,
+            "h": 64,
+            "radius": "14px",
+            "right": -16
+          },
+          "img": {
+            "w": 64,
+            "h": 64,
+            "radius": "14px",
+            "right": -16
+          },
+          "fit": "cover",
+          "complete": true
+        }
+      ],
+      "fallback": {
+        "hasImg": false,
+        "initial": "ع"
+      },
+      "singleTile": {
+        "w": 160,
+        "h": 200,
+        "radius": "12px",
+        "right": -16
+      },
+      "singleImg": {
+        "w": 160,
+        "h": 200,
+        "radius": "12px",
+        "right": -16
+      },
+      "changeBtn": {
+        "text": "غيّر الصورة",
+        "box": {
+          "w": 88.6,
+          "h": 44,
+          "radius": "12px",
+          "right": -16
+        }
+      },
+      "addTile": {
+        "w": 160,
+        "h": 200,
+        "radius": "12px",
+        "right": -16
+      },
+      "emptyButtons": [
+        {
+          "text": "صوّر الآن",
+          "box": {
+            "w": 78.6,
+            "h": 44,
+            "radius": "12px",
+            "right": -16
+          },
+          "disabled": false
+        },
+        {
+          "text": "اختر من الهاتف",
+          "box": {
+            "w": 113.4,
+            "h": 44,
+            "radius": "12px",
+            "right": -102.6
+          },
+          "disabled": false
+        }
+      ],
+      "gap": 8,
+      "cameraCapture": "user",
+      "pickerCapture": null
+    },
+    "problems": []
+  },
+  "320-200": {
+    "sample": {
+      "rootFontSize": "32px",
+      "viewport": {
+        "w": 320,
+        "h": 780
+      },
+      "marks": [
+        {
+          "size": "sm",
+          "box": {
+            "w": 32,
+            "h": 32,
+            "radius": "8px",
+            "right": -16
+          },
+          "img": {
+            "w": 32,
+            "h": 32,
+            "radius": "8px",
+            "right": -16
+          },
+          "fit": "cover",
+          "complete": true
+        },
+        {
+          "size": "md",
+          "box": {
+            "w": 44,
+            "h": 44,
+            "radius": "10px",
+            "right": -16
+          },
+          "img": {
+            "w": 44,
+            "h": 44,
+            "radius": "10px",
+            "right": -16
+          },
+          "fit": "cover",
+          "complete": true
+        },
+        {
+          "size": "lg",
+          "box": {
+            "w": 64,
+            "h": 64,
+            "radius": "14px",
+            "right": -16
+          },
+          "img": {
+            "w": 64,
+            "h": 64,
+            "radius": "14px",
+            "right": -16
+          },
+          "fit": "cover",
+          "complete": true
+        }
+      ],
+      "fallback": {
+        "hasImg": false,
+        "initial": "ع"
+      },
+      "singleTile": {
+        "w": 160,
+        "h": 200,
+        "radius": "12px",
+        "right": -16
+      },
+      "singleImg": {
+        "w": 160,
+        "h": 200,
+        "radius": "12px",
+        "right": -16
+      },
+      "changeBtn": {
+        "text": "غيّر الصورة",
+        "box": {
+          "w": 145.3,
+          "h": 44,
+          "radius": "12px",
+          "right": -16
+        }
+      },
+      "addTile": {
+        "w": 160,
+        "h": 200,
+        "radius": "12px",
+        "right": -16
+      },
+      "emptyButtons": [
+        {
+          "text": "صوّر الآن",
+          "box": {
+            "w": 110.6,
+            "h": 80,
+            "radius": "12px",
+            "right": -16
+          },
+          "disabled": false
+        },
+        {
+          "text": "اختر من الهاتف",
+          "box": {
+            "w": 169.4,
+            "h": 80,
+            "radius": "12px",
+            "right": -134.6
+          },
+          "disabled": false
+        }
+      ],
+      "gap": 8,
+      "cameraCapture": "user",
+      "pickerCapture": null
+    },
+    "problems": []
+  }
+}

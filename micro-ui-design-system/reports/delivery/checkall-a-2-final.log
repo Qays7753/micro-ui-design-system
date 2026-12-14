@@ -1,0 +1,21 @@
+=== ds-small-screen
+total: 2 ok, 0 failed
+=== ds-measure
+total: 2 ok, 0 failed
+=== ds-structure
+total: 2 ok, 0 failed
+=== ds-registry
+total: 3 ok, 0 failed
+=== ds-a11y
+total: 2 ok, 0 failed
+=== ds-bidi
+total: 2 ok, 0 failed
+=== ds-font-shift
+total: 2 ok, 0 failed
+=== ds-lab-fresh
+total: 1 ok, 0 failed
+=== ds-lab-open
+total: 2 ok, 0 failed
+=== ds-lab-live
+total: 2 ok, 8 failed
+=== ds-states

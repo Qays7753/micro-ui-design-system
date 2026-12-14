@@ -1,0 +1,134 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/mobile-experience-check.py --out /tmp/bigmerge2-out/mobile
+[exit 0 after 6.6s]
+
+--- stdout ---
+PASS Provider-only form exposes no password
+PASS Pending provider gates duplicate calls
+PASS Cancellation restores provider without claiming success
+PASS Failure is visible and retry enabled
+PASS Disconnect clears busy and ignores late result
+PASS Session restoring
+PASS Session expired
+PASS Session denied
+PASS Session offline
+PASS No horizontal overflow
+PASS Google welcome exposes one visible provider-owned slot
+PASS Production composition does not recreate the Google button
+PASS Google-only composition has no credential fields
+PASS Google welcome loads the official local Micro logo
+PASS Provider slot is accessibly named for Google
+PASS Status and host-owned session state are present
+PASS Welcome and session states can be toggled independently
+PASS Google welcome has no placeholder links or sign-up route
+PASS Google SDK and OAuth configuration stay host-owned
+PASS Google welcome fits the phone viewport
+PASS Host can reveal session after hiding welcome
+PASS Restoring session keeps its optional action hidden
+PASS splash uses Arabic RTL and loads its screen
+PASS splash has no external assets or credential inputs
+PASS splash has no horizontal overflow at 360px
+PASS splash remains inside the approved page composition
+PASS Splash loads the local v2 Micro logo
+PASS Splash example opens the canonical Google sign-in page
+PASS splash has no horizontal overflow at 320px
+PASS signin uses Arabic RTL and loads its screen
+PASS signin has no external assets or credential inputs
+PASS signin has no horizontal overflow at 360px
+PASS signin remains inside the approved page composition
+PASS Google sign-in exposes one visible host-owned GIS slot
+PASS Google sign-in loads the local v2 Micro logo
+PASS Google SDK, client configuration, and recreated buttons stay host-owned
+PASS Google sign-in has no secondary method or unowned links
+PASS Google sign-in uses the approved copy
+PASS Sign-in state loading shows host status text
+PASS Sign-in state loading announces through a live region
+PASS Sign-in state loading stays on the entry screen
+PASS Sign-in state loading has no horizontal overflow at 360px
+PASS Sign-in state loading has no horizontal overflow at 320px
+PASS Sign-in state error-network shows host status text
+PASS Sign-in state error-network announces through a live region
+PASS Sign-in state error-network stays on the entry screen
+PASS Sign-in state error-network uses the danger tone
+PASS Sign-in state error-network has no horizontal overflow at 360px
+PASS Sign-in state error-network has no horizontal overflow at 320px
+PASS Sign-in state error-cancelled shows host status text
+PASS Sign-in state error-cancelled announces through a live region
+PASS Sign-in state error-cancelled stays on the entry screen
+PASS Sign-in state error-cancelled uses the danger tone
+PASS Sign-in state error-cancelled has no horizontal overflow at 360px
+PASS Sign-in state error-cancelled has no horizontal overflow at 320px
+PASS Sign-in state error-auth shows host status text
+PASS Sign-in state error-auth announces through a live region
+PASS Sign-in state error-auth stays on the entry screen
+PASS Sign-in state error-auth uses the danger tone
+PASS Sign-in state error-auth has no horizontal overflow at 360px
+PASS Sign-in state error-auth has no horizontal overflow at 320px
+PASS signin has no horizontal overflow at 320px
+PASS new-user uses Arabic RTL and loads its screen
+PASS new-user has no external assets or credential inputs
+PASS new-user has no horizontal overflow at 360px
+PASS new-user remains inside the approved page composition
+PASS new-user preserves its distinct welcome heading
+PASS new-user does not claim account setup or prefill account data
+PASS new-user keeps optional account data hidden until host supplies it
+PASS new-user exposes only host-owned continue and account-switch actions
+PASS new-user renders host-provided account data without clipping horizontally
+PASS new-user keeps welcome actions fully visible at 360px
+PASS new-user wraps long host data within the account card
+PASS new-user has no horizontal overflow at 320px
+PASS returning-user uses Arabic RTL and loads its screen
+PASS returning-user has no external assets or credential inputs
+PASS returning-user has no horizontal overflow at 360px
+PASS returning-user remains inside the approved page composition
+PASS returning-user preserves its distinct welcome heading
+PASS returning-user does not claim account setup or prefill account data
+PASS returning-user keeps optional account data hidden until host supplies it
+PASS returning-user exposes only host-owned continue and account-switch actions
+PASS returning-user renders host-provided account data without clipping horizontally
+PASS returning-user keeps welcome actions fully visible at 360px
+PASS returning-user wraps long host data within the account card
+PASS returning-user has no horizontal overflow at 320px
+PASS Splash navigation reaches Google sign-in example
+PASS RTL drawer occupies right 80 percent
+PASS Application opens first and background is isolated
+PASS Account uses same layer and focuses its title
+PASS Close remains fixed between views
+PASS Back returns to app settings
+PASS Escape restores trigger and background
+PASS Backdrop closes drawer
+PASS LTR drawer follows inline start
+PASS Narrow drawer fits without page overflow
+PASS Focus remains inside drawer
+PASS Destroy releases layer and scroll lock
+PASS Legacy centered account default retained
+PASS finance renders source content
+PASS finance fits phone
+PASS orders renders source content
+PASS orders fits phone
+PASS market renders source content
+PASS market fits phone
+PASS delivery renders source content
+PASS delivery fits phone
+PASS assistant renders source content
+PASS assistant fits phone
+PASS review renders source content
+PASS review fits phone
+PASS Ask exposes interactive actions
+PASS Sensitive delivery action requires confirmation
+PASS Amounts and counts retain units
+PASS Shell owns top inset exactly once
+PASS Empty uses source state
+PASS Welcome uses existing entrance duration
+PASS Provider waiting preserves bounds
+PASS Provider mark retained while waiting
+PASS Restoring has truthful animated status
+PASS Reduced motion stops entrance and activity
+PASS Drawer uses shared motion token
+PASS Reopen during close remains visible
+PASS Reduced motion removes spatial drawer transition
+PASS Reduced motion still closes and restores focus
+PASS No script errors
+126 PASS / 0 FAIL
+
+--- stderr ---
+(empty)

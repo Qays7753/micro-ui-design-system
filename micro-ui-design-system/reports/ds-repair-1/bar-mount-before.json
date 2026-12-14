@@ -1,0 +1,51 @@
+{
+ "phase": "before",
+ "engines": {
+  "chromium": {
+   "ok": false,
+   "during": {
+    "x": 0,
+    "y": -77,
+    "w": 390,
+    "h": 77,
+    "vh": 844,
+    "vw": 390,
+    "bottomStyle": "calc(844px + env(safe-area-inset-bottom))",
+    "keyboardPin": true
+   },
+   "settled": {
+    "x": 0,
+    "y": -77,
+    "w": 390,
+    "h": 77,
+    "vh": 844,
+    "vw": 390,
+    "bottomStyle": "calc(844px + env(safe-area-inset-bottom))",
+    "keyboardPin": true
+   }
+  },
+  "webkit": {
+   "ok": false,
+   "during": {
+    "x": 0,
+    "y": -77,
+    "w": 390,
+    "h": 77,
+    "vh": 844,
+    "vw": 390,
+    "bottomStyle": "calc(844px + env(safe-area-inset-bottom))",
+    "keyboardPin": true
+   },
+   "settled": {
+    "x": 0,
+    "y": -77,
+    "w": 390,
+    "h": 77,
+    "vh": 844,
+    "vw": 390,
+    "bottomStyle": "calc(844px + env(safe-area-inset-bottom))",
+    "keyboardPin": true
+   }
+  }
+ }
+}

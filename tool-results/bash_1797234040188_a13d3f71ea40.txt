@@ -1,0 +1,393 @@
+13.28/shadow-layer | z-index خارج layer.*: ds/src/components/ContextBar/ContextBar.css:207 (1), ds/src/components/FilterChips/FilterChips.css:135 (1), ds/src/components/InlineBanner/InlineBanner.css:69 (auto), ds/src/components/NotificationC
+13.11/chromium@catalog-360-f100 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.md
+13.21/chromium@catalog-360-f100 | span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds
+13.38/chromium@catalog-360-f100 | div.mds-fund-card-list: scroll-padding=auto؛ div.mds-fund-card-list: scroll-padding=auto؛ div.mds-gallery-strip: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-quick-actions-scroller: بلا توقف، بلا محاذا
+13.39/chromium@catalog-360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/chromium@finance-compose@360-f100 | · اليوم؛ · اليوم؛ · بقي؛ · بقي
+13.10/chromium@finance-compose@360-f100 | button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span
+13.21/chromium@finance-compose@360-f100 | span.mds-object-row-time.mds-type-caption «11:05 ص»؛ span.mds-object-row-time.mds-type-caption «أمس 9:15 مساءً»؛ span.mds-object-row-time.mds-type-caption «12:10 م»؛ span.mds-object-row-time.mds-type-caption «9:40 ص»؛ sp
+13.38/chromium@finance-compose@360-f100 | div.mds-fund-card-list: scroll-padding=auto
+13.39/chromium@finance-compose@360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.21/chromium@orders-compose@360-f100 | div.mds-day-timeline-hour «08:00 ص»؛ div.mds-day-timeline-hour «09:00 ص»؛ div.mds-day-timeline-hour «10:00 ص»؛ div.mds-day-timeline-hour «11:00 ص»؛ div.mds-day-timeline-hour «12:00 م»؛ div.mds-day-timeline-hour «01:00 م»
+13.39/chromium@orders-compose@360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.6/chromium@delivery-compose@360-f100 | button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon
+13.9/chromium@delivery-compose@360-f100 | · الحجز 20931؛ ، 1؛ ، 1؛ الجلب 11:30 ص ·؛ · 20931؛ · الإعلان 20931
+13.10/chromium@delivery-compose@360-f100 | div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon 
+13.11/chromium@delivery-compose@360-f100 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral
+13.21/chromium@delivery-compose@360-f100 | span.mds-driver-card-route-time.mds-type-caption «10:00 ص»؛ span «اليوم · 06/12/2026»؛ span «غداً · 07/12/2026»؛ span.mds-order-row-caption-part «الجلب 11:30 ص»؛ span.mds-visually-hidden «مطلوب منك،عمر الزعبي،م»؛ span.md
+13.39/chromium@delivery-compose@360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.2/chromium@market-compose@360-f100 | h1 عدد 2
+13.39/chromium@market-compose@360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.10/chromium@review-compose@360-f100 | button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item 
+13.39/chromium@review-compose@360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.39/chromium@ask-compose@360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/chromium@charts-compose@360-f100 | · 60%؛ · 25%؛ · 15%
+13.21/chromium@charts-compose@360-f100 | span.mds-chart-bars-label-text.mds-type-caption «23/11»؛ span.mds-chart-bars-label-text.mds-type-caption «24/11»؛ span.mds-chart-bars-label-text.mds-type-caption «25/11»؛ span.mds-chart-bars-label-text.mds-type-caption «
+13.39/chromium@charts-compose@360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.5/chromium@manage-compose@360-f100 | div.mds-surface؛ div.mds-surface.mds-review-card-surface
+13.11/chromium@manage-compose@360-f100 | span.mds-status-badge.mds-status-badge--neutral
+13.38/chromium@manage-compose@360-f100 | div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto
+13.39/chromium@manage-compose@360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.11/chromium@catalog-320-f100 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.md
+13.21/chromium@catalog-320-f100 | span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds
+13.38/chromium@catalog-320-f100 | div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-week-strip.mds-week-strip--contained: العنصر التالي 
+13.39/chromium@catalog-320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/chromium@finance-compose@320-f100 | · اليوم؛ · اليوم؛ · بقي؛ · بقي
+13.10/chromium@finance-compose@320-f100 | button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span
+13.21/chromium@finance-compose@320-f100 | span.mds-object-row-time.mds-type-caption «11:05 ص»؛ span.mds-object-row-time.mds-type-caption «أمس 9:15 مساءً»؛ span.mds-object-row-time.mds-type-caption «12:10 م»؛ span.mds-object-row-time.mds-type-caption «9:40 ص»؛ sp
+13.38/chromium@finance-compose@320-f100 | div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة
+13.39/chromium@finance-compose@320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.21/chromium@orders-compose@320-f100 | div.mds-day-timeline-hour «08:00 ص»؛ div.mds-day-timeline-hour «09:00 ص»؛ div.mds-day-timeline-hour «10:00 ص»؛ div.mds-day-timeline-hour «11:00 ص»؛ div.mds-day-timeline-hour «12:00 م»؛ div.mds-day-timeline-hour «01:00 م»
+13.39/chromium@orders-compose@320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.6/chromium@delivery-compose@320-f100 | button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon
+13.9/chromium@delivery-compose@320-f100 | · الحجز 20931؛ ، 1؛ ، 1؛ الجلب 11:30 ص ·؛ · 20931؛ · الإعلان 20931
+13.10/chromium@delivery-compose@320-f100 | div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon 
+13.11/chromium@delivery-compose@320-f100 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral
+13.21/chromium@delivery-compose@320-f100 | span.mds-driver-card-route-time.mds-type-caption «10:00 ص»؛ span «اليوم · 06/12/2026»؛ span «غداً · 07/12/2026»؛ span.mds-order-row-caption-part «الجلب 11:30 ص»؛ span.mds-visually-hidden «مطلوب منك،عمر الزعبي،م»؛ span.md
+13.39/chromium@delivery-compose@320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.2/chromium@market-compose@320-f100 | h1 عدد 2
+13.39/chromium@market-compose@320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.10/chromium@review-compose@320-f100 | button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item 
+13.39/chromium@review-compose@320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.39/chromium@ask-compose@320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/chromium@charts-compose@320-f100 | · 60%؛ · 25%؛ · 15%
+13.21/chromium@charts-compose@320-f100 | span.mds-chart-bars-label-text.mds-type-caption «23/11»؛ span.mds-chart-bars-label-text.mds-type-caption «24/11»؛ span.mds-chart-bars-label-text.mds-type-caption «25/11»؛ span.mds-chart-bars-label-text.mds-type-caption «
+13.39/chromium@charts-compose@320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.5/chromium@manage-compose@320-f100 | div.mds-surface؛ div.mds-surface.mds-review-card-surface
+13.11/chromium@manage-compose@320-f100 | span.mds-status-badge.mds-status-badge--neutral
+13.38/chromium@manage-compose@320-f100 | div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto
+13.39/chromium@manage-compose@320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.11/chromium@catalog-360-f200 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.md
+13.21/chromium@catalog-360-f200 | span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds
+13.38/chromium@catalog-360-f200 | div.mds-fund-card-list: scroll-padding=auto؛ div.mds-fund-card-list: scroll-padding=auto؛ div.mds-gallery-strip: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-sheet-body: بلا توقف، بلا محاذاة بداية، scr
+13.39/chromium@catalog-360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/chromium@finance-compose@360-f200 | · اليوم؛ · اليوم؛ · بقي؛ · بقي
+13.10/chromium@finance-compose@360-f200 | button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span
+13.21/chromium@finance-compose@360-f200 | span.mds-object-row-time.mds-type-caption «11:05 ص»؛ span.mds-object-row-time.mds-type-caption «أمس 9:15 مساءً»؛ span.mds-object-row-time.mds-type-caption «12:10 م»؛ span.mds-object-row-time.mds-type-caption «9:40 ص»؛ sp
+13.38/chromium@finance-compose@360-f200 | div.mds-fund-card-list: scroll-padding=auto
+13.39/chromium@finance-compose@360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.21/chromium@orders-compose@360-f200 | div.mds-day-timeline-hour «08:00 ص»؛ div.mds-day-timeline-hour «09:00 ص»؛ div.mds-day-timeline-hour «10:00 ص»؛ div.mds-day-timeline-hour «11:00 ص»؛ div.mds-day-timeline-hour «12:00 م»؛ div.mds-day-timeline-hour «01:00 م»
+13.39/chromium@orders-compose@360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.6/chromium@delivery-compose@360-f200 | button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon
+13.9/chromium@delivery-compose@360-f200 | · الحجز 20931؛ ، 1؛ ، 1؛ الجلب 11:30 ص ·؛ · 20931؛ · الإعلان 20931
+13.10/chromium@delivery-compose@360-f200 | div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon 
+13.11/chromium@delivery-compose@360-f200 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral
+13.21/chromium@delivery-compose@360-f200 | span.mds-driver-card-route-time.mds-type-caption «10:00 ص»؛ span «اليوم · 06/12/2026»؛ span «غداً · 07/12/2026»؛ span.mds-order-row-caption-part «الجلب 11:30 ص»؛ span.mds-visually-hidden «مطلوب منك،عمر الزعبي،م»؛ span.md
+13.39/chromium@delivery-compose@360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.2/chromium@market-compose@360-f200 | h1 عدد 2
+13.39/chromium@market-compose@360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.10/chromium@review-compose@360-f200 | button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item 
+13.39/chromium@review-compose@360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.39/chromium@ask-compose@360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/chromium@charts-compose@360-f200 | · 60%؛ · 25%؛ · 15%
+13.21/chromium@charts-compose@360-f200 | span.mds-chart-bars-label-text.mds-type-caption «23/11»؛ span.mds-chart-bars-label-text.mds-type-caption «29/11»
+13.39/chromium@charts-compose@360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.5/chromium@manage-compose@360-f200 | div.mds-surface؛ div.mds-surface.mds-review-card-surface
+13.8/chromium@manage-compose@360-f200 | span.mds-line-item-row-label «فستان سهرة»
+13.11/chromium@manage-compose@360-f200 | span.mds-status-badge.mds-status-badge--neutral
+13.38/chromium@manage-compose@360-f200 | div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto
+13.39/chromium@manage-compose@360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.11/chromium@catalog-320-f200 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.md
+13.21/chromium@catalog-320-f200 | span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds
+13.38/chromium@catalog-320-f200 | div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-week-strip.mds-week-strip--contained: العنصر التالي 
+13.39/chromium@catalog-320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/chromium@finance-compose@320-f200 | · اليوم؛ · اليوم؛ · بقي؛ · بقي
+13.10/chromium@finance-compose@320-f200 | button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span
+13.21/chromium@finance-compose@320-f200 | span.mds-object-row-time.mds-type-caption «11:05 ص»؛ span.mds-object-row-time.mds-type-caption «أمس 9:15 مساءً»؛ span.mds-object-row-time.mds-type-caption «12:10 م»؛ span.mds-object-row-time.mds-type-caption «9:40 ص»؛ sp
+13.38/chromium@finance-compose@320-f200 | div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة
+13.39/chromium@finance-compose@320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.21/chromium@orders-compose@320-f200 | div.mds-day-timeline-hour «08:00 ص»؛ div.mds-day-timeline-hour «09:00 ص»؛ div.mds-day-timeline-hour «10:00 ص»؛ div.mds-day-timeline-hour «11:00 ص»؛ div.mds-day-timeline-hour «12:00 م»؛ div.mds-day-timeline-hour «01:00 م»
+13.39/chromium@orders-compose@320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.6/chromium@delivery-compose@320-f200 | button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon
+13.9/chromium@delivery-compose@320-f200 | · الحجز 20931؛ ، 1؛ ، 1؛ الجلب 11:30 ص ·؛ · 20931؛ · الإعلان 20931
+13.10/chromium@delivery-compose@320-f200 | div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon 
+13.11/chromium@delivery-compose@320-f200 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral
+13.21/chromium@delivery-compose@320-f200 | span.mds-driver-card-route-time.mds-type-caption «10:00 ص»؛ span «اليوم · 06/12/2026»؛ span «غداً · 07/12/2026»؛ span.mds-order-row-caption-part «الجلب 11:30 ص»؛ span.mds-visually-hidden «مطلوب منك،عمر الزعبي،م»؛ span.md
+13.39/chromium@delivery-compose@320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.2/chromium@market-compose@320-f200 | h1 عدد 2
+13.39/chromium@market-compose@320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.10/chromium@review-compose@320-f200 | button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item 
+13.39/chromium@review-compose@320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.39/chromium@ask-compose@320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/chromium@charts-compose@320-f200 | · 60%؛ · 25%؛ · 15%
+13.21/chromium@charts-compose@320-f200 | span.mds-chart-bars-label-text.mds-type-caption «23/11»؛ span.mds-chart-bars-label-text.mds-type-caption «29/11»
+13.39/chromium@charts-compose@320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.5/chromium@manage-compose@320-f200 | div.mds-surface؛ div.mds-surface.mds-review-card-surface
+13.8/chromium@manage-compose@320-f200 | span.mds-line-item-row-label «فستان سهرة»
+13.11/chromium@manage-compose@320-f200 | span.mds-status-badge.mds-status-badge--neutral
+13.38/chromium@manage-compose@320-f200 | div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto
+13.39/chromium@manage-compose@320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.11/chromium@catalog-744-f100 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.md
+13.21/chromium@catalog-744-f100 | span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds
+13.38/chromium@catalog-744-f100 | div.mds-fund-card-list: scroll-padding=auto؛ div.mds-fund-card-list: scroll-padding=auto؛ div.mds-gallery-strip: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة
+13.39/chromium@catalog-744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/chromium@finance-compose@744-f100 | · اليوم؛ · اليوم؛ · بقي؛ · بقي
+13.10/chromium@finance-compose@744-f100 | button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span
+13.21/chromium@finance-compose@744-f100 | span.mds-object-row-time.mds-type-caption «11:05 ص»؛ span.mds-object-row-time.mds-type-caption «أمس 9:15 مساءً»؛ span.mds-object-row-time.mds-type-caption «12:10 م»؛ span.mds-object-row-time.mds-type-caption «9:40 ص»؛ sp
+13.38/chromium@finance-compose@744-f100 | div.mds-fund-card-list: scroll-padding=auto
+13.39/chromium@finance-compose@744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.21/chromium@orders-compose@744-f100 | div.mds-day-timeline-hour «08:00 ص»؛ div.mds-day-timeline-hour «09:00 ص»؛ div.mds-day-timeline-hour «10:00 ص»؛ div.mds-day-timeline-hour «11:00 ص»؛ div.mds-day-timeline-hour «12:00 م»؛ div.mds-day-timeline-hour «01:00 م»
+13.39/chromium@orders-compose@744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.6/chromium@delivery-compose@744-f100 | button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon
+13.9/chromium@delivery-compose@744-f100 | · الحجز 20931؛ ، 1؛ ، 1؛ الجلب 11:30 ص ·؛ · 20931؛ · الإعلان 20931
+13.10/chromium@delivery-compose@744-f100 | div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon 
+13.11/chromium@delivery-compose@744-f100 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral
+13.21/chromium@delivery-compose@744-f100 | span.mds-driver-card-route-time.mds-type-caption «10:00 ص»؛ span «اليوم · 06/12/2026»؛ span «غداً · 07/12/2026»؛ span.mds-order-row-caption-part «الجلب 11:30 ص»؛ span.mds-visually-hidden «مطلوب منك،عمر الزعبي،م»؛ span.md
+13.39/chromium@delivery-compose@744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.2/chromium@market-compose@744-f100 | h1 عدد 2
+13.39/chromium@market-compose@744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.10/chromium@review-compose@744-f100 | button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item 
+13.39/chromium@review-compose@744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.39/chromium@ask-compose@744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/chromium@charts-compose@744-f100 | · 60%؛ · 25%؛ · 15%
+13.21/chromium@charts-compose@744-f100 | span.mds-chart-bars-label-text.mds-type-caption «23/11»؛ span.mds-chart-bars-label-text.mds-type-caption «24/11»؛ span.mds-chart-bars-label-text.mds-type-caption «25/11»؛ span.mds-chart-bars-label-text.mds-type-caption «
+13.39/chromium@charts-compose@744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.5/chromium@manage-compose@744-f100 | div.mds-surface؛ div.mds-surface.mds-review-card-surface
+13.11/chromium@manage-compose@744-f100 | span.mds-status-badge.mds-status-badge--neutral
+13.39/chromium@manage-compose@744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.11/chromium@catalog-1024-f100 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.md
+13.21/chromium@catalog-1024-f100 | span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds
+13.38/chromium@catalog-1024-f100 | div.mds-gallery-strip: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة
+13.39/chromium@catalog-1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/chromium@finance-compose@1024-f100 | · اليوم؛ · اليوم؛ · بقي؛ · بقي
+13.10/chromium@finance-compose@1024-f100 | button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span
+13.21/chromium@finance-compose@1024-f100 | span.mds-object-row-time.mds-type-caption «11:05 ص»؛ span.mds-object-row-time.mds-type-caption «أمس 9:15 مساءً»؛ span.mds-object-row-time.mds-type-caption «12:10 م»؛ span.mds-object-row-time.mds-type-caption «9:40 ص»؛ sp
+13.39/chromium@finance-compose@1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.23/chromium@finance-compose@1024-f100 | عرض العمود 992 > 720
+13.21/chromium@orders-compose@1024-f100 | div.mds-day-timeline-hour «08:00 ص»؛ div.mds-day-timeline-hour «09:00 ص»؛ div.mds-day-timeline-hour «10:00 ص»؛ div.mds-day-timeline-hour «11:00 ص»؛ div.mds-day-timeline-hour «12:00 م»؛ div.mds-day-timeline-hour «01:00 م»
+13.39/chromium@orders-compose@1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.23/chromium@orders-compose@1024-f100 | عرض العمود 992 > 720
+13.6/chromium@delivery-compose@1024-f100 | button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon
+13.9/chromium@delivery-compose@1024-f100 | · الحجز 20931؛ ، 1؛ ، 1؛ الجلب 11:30 ص ·؛ · 20931؛ · الإعلان 20931
+13.10/chromium@delivery-compose@1024-f100 | div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon 
+13.11/chromium@delivery-compose@1024-f100 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral
+13.21/chromium@delivery-compose@1024-f100 | span.mds-driver-card-route-time.mds-type-caption «10:00 ص»؛ span «اليوم · 06/12/2026»؛ span «غداً · 07/12/2026»؛ span.mds-order-row-caption-part «الجلب 11:30 ص»؛ span.mds-visually-hidden «مطلوب منك،عمر الزعبي،م»؛ span.md
+13.39/chromium@delivery-compose@1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.23/chromium@delivery-compose@1024-f100 | عرض العمود 992 > 720
+13.2/chromium@market-compose@1024-f100 | h1 عدد 2
+13.39/chromium@market-compose@1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.23/chromium@market-compose@1024-f100 | عرض العمود 992 > 720
+13.10/chromium@review-compose@1024-f100 | button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item 
+13.39/chromium@review-compose@1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.23/chromium@review-compose@1024-f100 | عرض العمود 992 > 720
+13.39/chromium@ask-compose@1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.23/chromium@ask-compose@1024-f100 | عرض العمود 992 > 720
+13.9/chromium@charts-compose@1024-f100 | · 60%؛ · 25%؛ · 15%
+13.21/chromium@charts-compose@1024-f100 | span.mds-chart-bars-label-text.mds-type-caption «23/11»؛ span.mds-chart-bars-label-text.mds-type-caption «24/11»؛ span.mds-chart-bars-label-text.mds-type-caption «25/11»؛ span.mds-chart-bars-label-text.mds-type-caption «
+13.39/chromium@charts-compose@1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.23/chromium@charts-compose@1024-f100 | عرض العمود 992 > 720
+13.5/chromium@manage-compose@1024-f100 | div.mds-surface؛ div.mds-surface.mds-review-card-surface
+13.11/chromium@manage-compose@1024-f100 | span.mds-status-badge.mds-status-badge--neutral
+13.39/chromium@manage-compose@1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.23/chromium@manage-compose@1024-f100 | عرض العمود 992 > 720
+13.21/chromium@compose-360-f100 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.10/chromium@compose@360-f100 | button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-ob
+13.21/chromium@compose@360-f100 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.21/chromium@compose-320-f100 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.10/chromium@compose@320-f100 | button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-ob
+13.21/chromium@compose@320-f100 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.21/chromium@compose-360-f200 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.10/chromium@compose@360-f200 | button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-ob
+13.21/chromium@compose@360-f200 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.21/chromium@compose-320-f200 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.10/chromium@compose@320-f200 | button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-ob
+13.21/chromium@compose@320-f200 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.21/chromium@compose-744-f100 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.10/chromium@compose@744-f100 | button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-ob
+13.21/chromium@compose@744-f100 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.21/chromium@compose-1024-f100 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.10/chromium@compose@1024-f100 | button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-ob
+13.21/chromium@compose@1024-f100 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.11/webkit@catalog-360-f100 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.md
+13.21/webkit@catalog-360-f100 | span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds
+13.38/webkit@catalog-360-f100 | div.mds-fund-card-list: scroll-padding=auto؛ div.mds-fund-card-list: scroll-padding=auto؛ div.mds-gallery-strip: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-quick-actions-scroller: بلا توقف، بلا محاذا
+13.39/webkit@catalog-360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/webkit@finance-compose@360-f100 | · بقي؛ · بقي
+13.10/webkit@finance-compose@360-f100 | button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span
+13.21/webkit@finance-compose@360-f100 | span.mds-object-row-time.mds-type-caption «11:05 ص»؛ span.mds-object-row-time.mds-type-caption «أمس 9:15 مساءً»؛ span.mds-object-row-time.mds-type-caption «12:10 م»؛ span.mds-object-row-time.mds-type-caption «9:40 ص»؛ sp
+13.38/webkit@finance-compose@360-f100 | div.mds-fund-card-list: scroll-padding=auto
+13.39/webkit@finance-compose@360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.21/webkit@orders-compose@360-f100 | div.mds-day-timeline-hour «08:00 ص»؛ div.mds-day-timeline-hour «09:00 ص»؛ div.mds-day-timeline-hour «10:00 ص»؛ div.mds-day-timeline-hour «11:00 ص»؛ div.mds-day-timeline-hour «12:00 م»؛ div.mds-day-timeline-hour «01:00 م»
+13.39/webkit@orders-compose@360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.6/webkit@delivery-compose@360-f100 | button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon
+13.9/webkit@delivery-compose@360-f100 | ، 1؛ ، 1
+13.10/webkit@delivery-compose@360-f100 | div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon 
+13.11/webkit@delivery-compose@360-f100 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral
+13.21/webkit@delivery-compose@360-f100 | span.mds-driver-card-route-time.mds-type-caption «10:00 ص»؛ span «اليوم · 06/12/2026»؛ span «غداً · 07/12/2026»؛ span.mds-order-row-caption-part «الجلب 11:30 ص»؛ span.mds-visually-hidden «مطلوب منك،عمر الزعبي،م»؛ span.md
+13.39/webkit@delivery-compose@360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.2/webkit@market-compose@360-f100 | h1 عدد 2
+13.39/webkit@market-compose@360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.10/webkit@review-compose@360-f100 | button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item 
+13.39/webkit@review-compose@360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.39/webkit@ask-compose@360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.21/webkit@charts-compose@360-f100 | span.mds-chart-bars-label-text.mds-type-caption «23/11»؛ span.mds-chart-bars-label-text.mds-type-caption «24/11»؛ span.mds-chart-bars-label-text.mds-type-caption «25/11»؛ span.mds-chart-bars-label-text.mds-type-caption «
+13.39/webkit@charts-compose@360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.5/webkit@manage-compose@360-f100 | div.mds-surface؛ div.mds-surface.mds-review-card-surface
+13.11/webkit@manage-compose@360-f100 | span.mds-status-badge.mds-status-badge--neutral
+13.38/webkit@manage-compose@360-f100 | div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto
+13.39/webkit@manage-compose@360-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.11/webkit@catalog-320-f100 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.md
+13.21/webkit@catalog-320-f100 | span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds
+13.38/webkit@catalog-320-f100 | div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-week-strip.mds-week-strip--contained: العنصر التالي 
+13.39/webkit@catalog-320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/webkit@finance-compose@320-f100 | · بقي؛ · بقي
+13.10/webkit@finance-compose@320-f100 | button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span
+13.21/webkit@finance-compose@320-f100 | span.mds-object-row-time.mds-type-caption «11:05 ص»؛ span.mds-object-row-time.mds-type-caption «أمس 9:15 مساءً»؛ span.mds-object-row-time.mds-type-caption «12:10 م»؛ span.mds-object-row-time.mds-type-caption «9:40 ص»؛ sp
+13.38/webkit@finance-compose@320-f100 | div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة
+13.39/webkit@finance-compose@320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.21/webkit@orders-compose@320-f100 | div.mds-day-timeline-hour «08:00 ص»؛ div.mds-day-timeline-hour «09:00 ص»؛ div.mds-day-timeline-hour «10:00 ص»؛ div.mds-day-timeline-hour «11:00 ص»؛ div.mds-day-timeline-hour «12:00 م»؛ div.mds-day-timeline-hour «01:00 م»
+13.39/webkit@orders-compose@320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.6/webkit@delivery-compose@320-f100 | button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon
+13.9/webkit@delivery-compose@320-f100 | ، 1؛ ، 1
+13.10/webkit@delivery-compose@320-f100 | div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon 
+13.11/webkit@delivery-compose@320-f100 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral
+13.21/webkit@delivery-compose@320-f100 | span.mds-driver-card-route-time.mds-type-caption «10:00 ص»؛ span «اليوم · 06/12/2026»؛ span «غداً · 07/12/2026»؛ span.mds-order-row-caption-part «الجلب 11:30 ص»؛ span.mds-visually-hidden «مطلوب منك،عمر الزعبي،م»؛ span.md
+13.39/webkit@delivery-compose@320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.2/webkit@market-compose@320-f100 | h1 عدد 2
+13.39/webkit@market-compose@320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.10/webkit@review-compose@320-f100 | button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item 
+13.39/webkit@review-compose@320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.39/webkit@ask-compose@320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.21/webkit@charts-compose@320-f100 | span.mds-chart-bars-label-text.mds-type-caption «23/11»؛ span.mds-chart-bars-label-text.mds-type-caption «24/11»؛ span.mds-chart-bars-label-text.mds-type-caption «25/11»؛ span.mds-chart-bars-label-text.mds-type-caption «
+13.39/webkit@charts-compose@320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.5/webkit@manage-compose@320-f100 | div.mds-surface؛ div.mds-surface.mds-review-card-surface
+13.11/webkit@manage-compose@320-f100 | span.mds-status-badge.mds-status-badge--neutral
+13.38/webkit@manage-compose@320-f100 | div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto
+13.39/webkit@manage-compose@320-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.11/webkit@catalog-360-f200 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.md
+13.21/webkit@catalog-360-f200 | span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds
+13.38/webkit@catalog-360-f200 | div.mds-fund-card-list: scroll-padding=auto؛ div.mds-fund-card-list: scroll-padding=auto؛ div.mds-gallery-strip: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-sheet-body: بلا توقف، بلا محاذاة بداية، scr
+13.39/webkit@catalog-360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/webkit@finance-compose@360-f200 | · بقي؛ · بقي
+13.10/webkit@finance-compose@360-f200 | button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span
+13.21/webkit@finance-compose@360-f200 | span.mds-object-row-time.mds-type-caption «11:05 ص»؛ span.mds-object-row-time.mds-type-caption «أمس 9:15 مساءً»؛ span.mds-object-row-time.mds-type-caption «12:10 م»؛ span.mds-object-row-time.mds-type-caption «9:40 ص»؛ sp
+13.38/webkit@finance-compose@360-f200 | div.mds-fund-card-list: scroll-padding=auto
+13.39/webkit@finance-compose@360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.21/webkit@orders-compose@360-f200 | div.mds-day-timeline-hour «08:00 ص»؛ div.mds-day-timeline-hour «09:00 ص»؛ div.mds-day-timeline-hour «10:00 ص»؛ div.mds-day-timeline-hour «11:00 ص»؛ div.mds-day-timeline-hour «12:00 م»؛ div.mds-day-timeline-hour «01:00 م»
+13.39/webkit@orders-compose@360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.6/webkit@delivery-compose@360-f200 | button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon
+13.9/webkit@delivery-compose@360-f200 | ، 1؛ ، 1
+13.10/webkit@delivery-compose@360-f200 | div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon 
+13.11/webkit@delivery-compose@360-f200 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral
+13.21/webkit@delivery-compose@360-f200 | span.mds-driver-card-route-time.mds-type-caption «10:00 ص»؛ span «اليوم · 06/12/2026»؛ span «غداً · 07/12/2026»؛ span.mds-order-row-caption-part «الجلب 11:30 ص»؛ span.mds-visually-hidden «مطلوب منك،عمر الزعبي،م»؛ span.md
+13.39/webkit@delivery-compose@360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.2/webkit@market-compose@360-f200 | h1 عدد 2
+13.39/webkit@market-compose@360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.10/webkit@review-compose@360-f200 | button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item 
+13.39/webkit@review-compose@360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.39/webkit@ask-compose@360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.21/webkit@charts-compose@360-f200 | span.mds-chart-bars-label-text.mds-type-caption «23/11»؛ span.mds-chart-bars-label-text.mds-type-caption «29/11»
+13.39/webkit@charts-compose@360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.5/webkit@manage-compose@360-f200 | div.mds-surface؛ div.mds-surface.mds-review-card-surface
+13.8/webkit@manage-compose@360-f200 | span.mds-line-item-row-label «فستان سهرة»
+13.11/webkit@manage-compose@360-f200 | span.mds-status-badge.mds-status-badge--neutral
+13.38/webkit@manage-compose@360-f200 | div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto
+13.39/webkit@manage-compose@360-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.11/webkit@catalog-320-f200 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.md
+13.21/webkit@catalog-320-f200 | span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds
+13.38/webkit@catalog-320-f200 | div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة؛ div.mds-week-strip.mds-week-strip--contained: العنصر التالي 
+13.39/webkit@catalog-320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/webkit@finance-compose@320-f200 | · بقي؛ · بقي
+13.10/webkit@finance-compose@320-f200 | button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span
+13.21/webkit@finance-compose@320-f200 | span.mds-object-row-time.mds-type-caption «11:05 ص»؛ span.mds-object-row-time.mds-type-caption «أمس 9:15 مساءً»؛ span.mds-object-row-time.mds-type-caption «12:10 م»؛ span.mds-object-row-time.mds-type-caption «9:40 ص»؛ sp
+13.38/webkit@finance-compose@320-f200 | div.mds-fund-card-list: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة
+13.39/webkit@finance-compose@320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.21/webkit@orders-compose@320-f200 | div.mds-day-timeline-hour «08:00 ص»؛ div.mds-day-timeline-hour «09:00 ص»؛ div.mds-day-timeline-hour «10:00 ص»؛ div.mds-day-timeline-hour «11:00 ص»؛ div.mds-day-timeline-hour «12:00 م»؛ div.mds-day-timeline-hour «01:00 م»
+13.39/webkit@orders-compose@320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.6/webkit@delivery-compose@320-f200 | button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon
+13.9/webkit@delivery-compose@320-f200 | ، 1؛ ، 1
+13.10/webkit@delivery-compose@320-f200 | div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon 
+13.11/webkit@delivery-compose@320-f200 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral
+13.21/webkit@delivery-compose@320-f200 | span.mds-driver-card-route-time.mds-type-caption «10:00 ص»؛ span «اليوم · 06/12/2026»؛ span «غداً · 07/12/2026»؛ span.mds-order-row-caption-part «الجلب 11:30 ص»؛ span.mds-visually-hidden «مطلوب منك،عمر الزعبي،م»؛ span.md
+13.39/webkit@delivery-compose@320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.2/webkit@market-compose@320-f200 | h1 عدد 2
+13.39/webkit@market-compose@320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.10/webkit@review-compose@320-f200 | button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item 
+13.39/webkit@review-compose@320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.39/webkit@ask-compose@320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.21/webkit@charts-compose@320-f200 | span.mds-chart-bars-label-text.mds-type-caption «23/11»؛ span.mds-chart-bars-label-text.mds-type-caption «29/11»
+13.39/webkit@charts-compose@320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.5/webkit@manage-compose@320-f200 | div.mds-surface؛ div.mds-surface.mds-review-card-surface
+13.8/webkit@manage-compose@320-f200 | span.mds-line-item-row-label «فستان سهرة»
+13.11/webkit@manage-compose@320-f200 | span.mds-status-badge.mds-status-badge--neutral
+13.38/webkit@manage-compose@320-f200 | div.mds-quick-actions-scroller: بلا توقف، بلا محاذاة بداية، scroll-padding=auto
+13.39/webkit@manage-compose@320-f200 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.11/webkit@catalog-744-f100 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.md
+13.21/webkit@catalog-744-f100 | span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds
+13.38/webkit@catalog-744-f100 | div.mds-fund-card-list: scroll-padding=auto؛ div.mds-fund-card-list: scroll-padding=auto؛ div.mds-gallery-strip: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة
+13.39/webkit@catalog-744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/webkit@finance-compose@744-f100 | · بقي؛ · بقي
+13.10/webkit@finance-compose@744-f100 | button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span
+13.21/webkit@finance-compose@744-f100 | span.mds-object-row-time.mds-type-caption «11:05 ص»؛ span.mds-object-row-time.mds-type-caption «أمس 9:15 مساءً»؛ span.mds-object-row-time.mds-type-caption «12:10 م»؛ span.mds-object-row-time.mds-type-caption «9:40 ص»؛ sp
+13.38/webkit@finance-compose@744-f100 | div.mds-fund-card-list: scroll-padding=auto
+13.39/webkit@finance-compose@744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.21/webkit@orders-compose@744-f100 | div.mds-day-timeline-hour «08:00 ص»؛ div.mds-day-timeline-hour «09:00 ص»؛ div.mds-day-timeline-hour «10:00 ص»؛ div.mds-day-timeline-hour «11:00 ص»؛ div.mds-day-timeline-hour «12:00 م»؛ div.mds-day-timeline-hour «01:00 م»
+13.39/webkit@orders-compose@744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.6/webkit@delivery-compose@744-f100 | button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon
+13.9/webkit@delivery-compose@744-f100 | ، 1؛ ، 1
+13.10/webkit@delivery-compose@744-f100 | div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon 
+13.11/webkit@delivery-compose@744-f100 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral
+13.21/webkit@delivery-compose@744-f100 | span.mds-driver-card-route-time.mds-type-caption «10:00 ص»؛ span «اليوم · 06/12/2026»؛ span «غداً · 07/12/2026»؛ span.mds-order-row-caption-part «الجلب 11:30 ص»؛ span.mds-visually-hidden «مطلوب منك،عمر الزعبي،م»؛ span.md
+13.39/webkit@delivery-compose@744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.2/webkit@market-compose@744-f100 | h1 عدد 2
+13.39/webkit@market-compose@744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.10/webkit@review-compose@744-f100 | button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item 
+13.39/webkit@review-compose@744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.39/webkit@ask-compose@744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.21/webkit@charts-compose@744-f100 | span.mds-chart-bars-label-text.mds-type-caption «23/11»؛ span.mds-chart-bars-label-text.mds-type-caption «24/11»؛ span.mds-chart-bars-label-text.mds-type-caption «25/11»؛ span.mds-chart-bars-label-text.mds-type-caption «
+13.39/webkit@charts-compose@744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.5/webkit@manage-compose@744-f100 | div.mds-surface؛ div.mds-surface.mds-review-card-surface
+13.11/webkit@manage-compose@744-f100 | span.mds-status-badge.mds-status-badge--neutral
+13.39/webkit@manage-compose@744-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.11/webkit@catalog-1024-f100 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.md
+13.21/webkit@catalog-1024-f100 | span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds
+13.38/webkit@catalog-1024-f100 | div.mds-gallery-strip: scroll-padding=auto، العنصر التالي غير ظاهر عند الحافة
+13.39/webkit@catalog-1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.9/webkit@finance-compose@1024-f100 | · بقي؛ · بقي
+13.10/webkit@finance-compose@1024-f100 | button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-movement-row.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-transfer-row.mds-object-row يحمل span
+13.21/webkit@finance-compose@1024-f100 | span.mds-object-row-time.mds-type-caption «11:05 ص»؛ span.mds-object-row-time.mds-type-caption «أمس 9:15 مساءً»؛ span.mds-object-row-time.mds-type-caption «12:10 م»؛ span.mds-object-row-time.mds-type-caption «9:40 ص»؛ sp
+13.39/webkit@finance-compose@1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.23/webkit@finance-compose@1024-f100 | عرض العمود 992 > 720
+13.21/webkit@orders-compose@1024-f100 | div.mds-day-timeline-hour «08:00 ص»؛ div.mds-day-timeline-hour «09:00 ص»؛ div.mds-day-timeline-hour «10:00 ص»؛ div.mds-day-timeline-hour «11:00 ص»؛ div.mds-day-timeline-hour «12:00 م»؛ div.mds-day-timeline-hour «01:00 م»
+13.39/webkit@orders-compose@1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.23/webkit@orders-compose@1024-f100 | عرض العمود 992 > 720
+13.6/webkit@delivery-compose@1024-f100 | button.mds-object-row.mds-object-row--icon؛ button.mds-object-row.mds-object-row--icon؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-order-row؛ div.mds-object-row.mds-object-row--icon
+13.9/webkit@delivery-compose@1024-f100 | ، 1؛ ، 1
+13.10/webkit@delivery-compose@1024-f100 | div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--passive يحمل span.mds-entity-mark.mds-entity-mark--md؛ div.mds-object-row.mds-object-row--icon 
+13.11/webkit@delivery-compose@1024-f100 | span.mds-status-badge.mds-status-badge--neutral؛ span.mds-status-badge.mds-status-badge--neutral
+13.21/webkit@delivery-compose@1024-f100 | span.mds-driver-card-route-time.mds-type-caption «10:00 ص»؛ span «اليوم · 06/12/2026»؛ span «غداً · 07/12/2026»؛ span.mds-order-row-caption-part «الجلب 11:30 ص»؛ span.mds-visually-hidden «مطلوب منك،عمر الزعبي،م»؛ span.md
+13.39/webkit@delivery-compose@1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.23/webkit@delivery-compose@1024-f100 | عرض العمود 992 > 720
+13.2/webkit@market-compose@1024-f100 | h1 عدد 2
+13.39/webkit@market-compose@1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.23/webkit@market-compose@1024-f100 | عرض العمود 992 > 720
+13.10/webkit@review-compose@1024-f100 | button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-review-queue-item يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row.mds-report-item 
+13.39/webkit@review-compose@1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.23/webkit@review-compose@1024-f100 | عرض العمود 992 > 720
+13.39/webkit@ask-compose@1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.23/webkit@ask-compose@1024-f100 | عرض العمود 992 > 720
+13.21/webkit@charts-compose@1024-f100 | span.mds-chart-bars-label-text.mds-type-caption «23/11»؛ span.mds-chart-bars-label-text.mds-type-caption «24/11»؛ span.mds-chart-bars-label-text.mds-type-caption «25/11»؛ span.mds-chart-bars-label-text.mds-type-caption «
+13.39/webkit@charts-compose@1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.23/webkit@charts-compose@1024-f100 | عرض العمود 992 > 720
+13.5/webkit@manage-compose@1024-f100 | div.mds-surface؛ div.mds-surface.mds-review-card-surface
+13.11/webkit@manage-compose@1024-f100 | span.mds-status-badge.mds-status-badge--neutral
+13.39/webkit@manage-compose@1024-f100 | div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6؛ div.mds-empty-state: بلا علامة K6
+13.23/webkit@manage-compose@1024-f100 | عرض العمود 992 > 720
+13.21/webkit@compose-360-f100 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.10/webkit@compose@360-f100 | button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-ob
+13.21/webkit@compose@360-f100 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.21/webkit@compose-320-f100 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.10/webkit@compose@320-f100 | button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-ob
+13.21/webkit@compose@320-f100 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.21/webkit@compose-360-f200 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.10/webkit@compose@360-f200 | button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-ob
+13.21/webkit@compose@360-f200 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.21/webkit@compose-320-f200 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.10/webkit@compose@320-f200 | button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-ob
+13.21/webkit@compose@320-f200 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.21/webkit@compose-744-f100 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.10/webkit@compose@744-f100 | button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-ob
+13.21/webkit@compose@744-f100 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.21/webkit@compose-1024-f100 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»
+13.10/webkit@compose@1024-f100 | button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-object-row يحمل span.mds-entity-mark.mds-entity-mark--md؛ button.mds-ob
+13.21/webkit@compose@1024-f100 | p.lab-compose-date «الجمعة 27/11/2026»؛ span.mds-object-row-time.mds-type-caption «10:24 ص»؛ span.mds-tile-line.mds-type-caption «اليوم · التالي 4:00 م»

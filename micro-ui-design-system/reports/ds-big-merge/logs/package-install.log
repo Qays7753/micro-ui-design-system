@@ -1,0 +1,17 @@
+$ node tools/package-install-check.mjs
+[exit 0 after 30.7s]
+
+--- stdout ---
+package-install: 0. بناء الحزمة (node tools/build-package.mjs)
+package-install: 1. npm pack إلى مجلد مؤقت
+package-install: 2. مشروع مؤقت + npm install <tarball>
+package-install: 3. استيراد 21 مدخلًا تحت Node (بلا DOM) والتحقق من الصادرات
+package-install: 4. أهداف exports موجودة وimport.meta.resolve يعمل لكل مدخل
+package-install: 5. tsc --noEmit على types-test.ts ضد الحزمة المثبتة
+package-install: 6. Chromium: importmap إلى dist/esm المثبتة + init يدوي + صفر أخطاء
+  button 48x112px، field=true، chart=true، product=true
+package-install: 7. npm install git+file://<repo>#<branch> — prepare يبني dist
+package-install: OK (7 خطوات)
+
+--- stderr ---
+(empty)

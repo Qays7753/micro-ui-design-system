@@ -1,0 +1,10 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-measure.py
+[exit 0 after 7.2s]
+
+--- stdout ---
+PASS ds-measure/dimensions/chromium | 40 spec checks, 209 elements within ±0.5px (spec: measure-spec-domains.json)
+PASS ds-measure/dimensions/webkit | 40 spec checks, 209 elements within ±0.5px (spec: measure-spec-domains.json)
+total: 2 ok, 0 failed
+
+--- stderr ---
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.

@@ -1,0 +1,120 @@
+/**
+ * FilterChips.types.ts — props of the FilterChips row (BRIEF 9.1, 23.16,
+ * 23.18) + the cells layout and per-cell menu (DESIGN-STANDARD-4.0
+ * ADDENDUM-B, owner decisions 2026-12-13: ب1/ب5).
+ *
+ * Two modes:
+ * - default (BRIEF 9.1): the horizontally scrolling multi-select chip row.
+ * - `layout="cells"`† (ADDENDUM-B 1أ): four content-width cells in one row,
+ *   no horizontal scroll; more than 4 filters render 3 + «كل الفلاتر · N».
+ *   Each cell is a single-select filter opening a `menu`† dropdown (1ج).
+ *
+ * Free design-value props banned (23.18); every value comes from tokens.
+ */
+import type { Ref } from 'react';
+
+export interface ChipOption {
+  /** The chip's stable identity — a value inside the selected array. */
+  value: string;
+  /** The visible label (`label`/`label-strong` type); dictionary text (24). */
+  label: string;
+  /** Disables one chip only (23.24(15): no motion, no color). */
+  disabled?: boolean;
+}
+
+/** One dropdown option inside a cell's `menu`† (ADDENDUM-B 1ج). */
+export interface FilterMenuOption {
+  /** The option's stable identity — the value written into the cell. */
+  value: string;
+  /** The visible value line (`body` type; `body-strong` when chosen). */
+  label: string;
+  /** The caption line under the value («محافظة مشروعك»، «غداً»، «ما تحمله») — omitted when absent. */
+  caption?: string;
+  /** Disables one option (23.2). */
+  disabled?: boolean;
+}
+
+/** Per-cell menu configuration (ADDENDUM-B 1ج — single select, ≤ 15). */
+export interface FilterCellMenu {
+  /**
+   * The dropdown options. First is always the clear choice «أي…» — the
+   * component prepends it from `clearLabel`; the array carries the rest.
+   * More than `quality.menu-max-options` (15) renders NO menu (P4.1).
+   */
+  options: readonly FilterMenuOption[];
+  /** «أي محافظة» — the clear option's label; dictionary text (24). */
+  clearLabel: string;
+  /**
+   * «امسح الكل» — the app-side behavior is owned by the app; this fires
+   * BEFORE the cell clears so the result line can reset its own state.
+   */
+  onClear?: () => void;
+}
+
+export interface FilterCell {
+  /** The cell's stable identity — its value inside the row's value array. */
+  value: string;
+  /** The filter's name line (`caption` type, `text-secondary` — 1أ). */
+  label: string;
+  /** The chosen option's label — renders «الكل» (allLabel) when unset. */
+  selectedLabel?: string;
+  /** The dropdown (1ج). Cells without a `menu`† never open anything. */
+  menu?: FilterCellMenu;
+  /** Disables one cell only (23.2). */
+  disabled?: boolean;
+}
+
+export interface FilterChipsProps {
+  /** The chips in display order — the app defines it (default layout). */
+  leading: readonly ChipOption[];
+  /**
+   * The selected values; the app owns them (BRIEF 11). Default layout:
+   * the multi-select array. Cells layout: at most one value per cell
+   * (single select, ADDENDUM-B ب6); an array keeps one shared API.
+   */
+  value: readonly string[];
+  /** Reports the next selected-value array (unified onChange, 23.18). */
+  onChange: (values: string[]) => void;
+  /** Disables the whole row (23.2). */
+  disabled?: boolean;
+  /** The row's accessible name (23.17: natural Arabic words). */
+  label: string;
+  /**
+   * `cells`† renders the ADDENDUM-B cell row instead of the scrolling
+   * chips. Requires `cells`; `leading` stays for the default layout.
+   */
+  layout?: 'cells';
+  /**
+   * The cells (ADDENDUM-B 1أ) — required when `layout="cells"`. More
+   * than 4 render 3 + «كل الفلاتر · N» (never hidden by scrolling).
+   */
+  cells?: readonly FilterCell[];
+  /**
+   * «الكل» — the empty cell's value line (1أ); dictionary text (24).
+   * Required when `layout="cells"`; unused by the default chip row.
+   */
+  allLabel?: string;
+  /**
+   * «كل الفلاتر» — the 4th cell when there are more than 4 filters
+   * (1أ). `appliedCount` paints «كل الفلاتر · {N}». Opening it is the
+   * app's own full-filters screen (M-06) — the library only renders
+   * the cell and reports the press.
+   */
+  allFiltersLabel?: string;
+  /** How many filters are applied — paints «كل الفلاتر · {N}». */
+  appliedCount?: number;
+  /** Fires when the «كل الفلاتر» cell is pressed. */
+  onAllFilters?: () => void;
+  /**
+   * Android back: the APP pushes a history entry at open and calls
+   * this on popstate (K1.3, exactly SidePanel's contract) — the library
+   * itself stores nothing.
+   */
+  onBack?: () => void;
+  /** React 19 ref-as-prop on the scroll container. */
+  ref?: Ref<HTMLDivElement>;
+  /** Standard pass-throughs. */
+  className?: string;
+  id?: string;
+  style?: React.CSSProperties;
+}

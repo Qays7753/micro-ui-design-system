@@ -1,0 +1,43 @@
+=== ds-raw-values
+PASS ds-raw-values/no-raw-values | 636 files scanned
+total: 1 ok, 0 failed
+=== ds-banned
+PASS ds-banned/machine-paths | 1035 files scanned, no machine-absolute paths
+total: 5 ok, 0 failed
+=== ds-structure
+PASS ds-structure/components | 123 component folders, all in the closed list with ('{name}.tsx', '{name}.css', 'index.ts') files
+total: 2 ok, 0 failed
+=== ds-props
+PASS ds-props/unified | 608 component files, every prop unified or passthrough
+total: 2 ok, 0 failed
+=== ds-imports
+PASS ds-imports/deep | icons and fonts via their indexes, components via folder indexes
+total: 4 ok, 0 failed
+=== ds-dup
+PASS ds-dup/css | 123 component css files, no block >3 declarations shared between two components
+total: 1 ok, 0 failed
+=== ds-copy
+PASS ds-copy/dictionary | 1321 entries (+1 domain file): nine kinds, word ceilings, 24.2/24.3 bans — clean
+total: 3 ok, 0 failed
+=== ds-browsers
+PASS ds-browsers/css-syntax | 130 css files scanned; ['@scope', 'light-dark(', 'mask-image'] absent (per-decision support: ds lint stylelint)
+total: 3 ok, 0 failed
+=== ds-lowend
+PASS ds-lowend/component-chunks | not applicable yet: 123 components — K12 per-component builds are exercised by the lab/consumer builds
+total: 3 ok, 0 failed
+=== ds-standalone-mode
+PASS ds-standalone-mode/file://-alone/webkit | opened file:// with 0 subresource requests, no absolute paths
+total: 2 ok, 0 failed
+=== ds-measure
+PASS ds-measure/dimensions/webkit | 38 spec checks, 44 elements within ±0.5px (spec: measure-spec-domains.json)
+total: 2 ok, 0 failed
+=== ds-a11y
+PASS ds-a11y/floor/webkit | named buttons 539/539, 757 focusables, 299 contrast probes — clean
+total: 2 ok, 0 failed
+=== ds-lab-fresh
+PASS ds-lab-fresh/freshness | previews/ds-lab/standalone.html byte-identical to a fresh 'build:standalone' build (1209514 bytes)
+total: 1 ok, 0 failed
+=== manifest
+تحقق ذاتي: صفر اختلافات
+=== labels-doc
+CHECK OK: docs/LABELS.md مطابق للمصدر

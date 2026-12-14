@@ -1,0 +1,76 @@
+{
+  "chromium": {
+    "badge-column-hug": [
+      {
+        "label": "مكتمل",
+        "badgeW": 66,
+        "badgeH": 24,
+        "inkW": 50,
+        "paddingInline": "8px",
+        "cssWidth": "50px",
+        "stretched": false
+      },
+      {
+        "label": "متأخر",
+        "badgeW": 59,
+        "badgeH": 24,
+        "inkW": 43,
+        "paddingInline": "8px",
+        "cssWidth": "43px",
+        "stretched": false
+      }
+    ],
+    "next-action-card": [
+      {
+        "label": "مؤكد",
+        "badgeW": 57,
+        "badgeH": 24,
+        "inkW": 41,
+        "paddingInline": "8px",
+        "cssWidth": "41px",
+        "stretched": false
+      }
+    ],
+    "column": {
+      "columnW": 220
+    }
+  },
+  "webkit": {
+    "badge-column-hug": [
+      {
+        "label": "مكتمل",
+        "badgeW": 65.4,
+        "badgeH": 24,
+        "inkW": 49.4,
+        "paddingInline": "8px",
+        "cssWidth": "49.421875px",
+        "stretched": false
+      },
+      {
+        "label": "متأخر",
+        "badgeW": 59.2,
+        "badgeH": 24,
+        "inkW": 43.2,
+        "paddingInline": "8px",
+        "cssWidth": "43.21875px",
+        "stretched": false
+      }
+    ],
+    "next-action-card": [
+      {
+        "label": "مؤكد",
+        "badgeW": 57.3,
+        "badgeH": 24,
+        "inkW": 41.3,
+        "paddingInline": "8px",
+        "cssWidth": "41.3125px",
+        "stretched": false
+      }
+    ],
+    "column": {
+      "columnW": 220
+    }
+  },
+  "problems": [],
+  "out": "/home/z/my-project/repo/reports/ds-repair-1/badge-hug-after.json"
+}

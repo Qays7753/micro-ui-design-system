@@ -1,0 +1,10 @@
+/*
+ * isolate.css — the shared LTR isolation class (R3: «وكل قيمة مركبة من
+ * أرقام ورموز … ولا تنكسر (white-space: nowrap)»). Component CSS files
+ * stay under components/ (ds-dup scans those); this shared class lives
+ * beside one-line.css and joins the bundle through styles.css — the same
+ * pattern the big merge #2 set for the shared one-line anatomy.
+ */
+.mds-isolated-value {
+  white-space: nowrap;
+}
