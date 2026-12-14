@@ -174,7 +174,10 @@ const ICONS = [
   { semantic: 'filters', phosphor: 'sliders-horizontal', weights: ['regular'], size: 16, flip: false },
   { semantic: 'sort', phosphor: 'arrows-down-up', weights: ['regular'], size: 16, flip: false },
   { semantic: 'safety', phosphor: 'shield-check', weights: ['regular'], size: 24, flip: false },
-  { semantic: 'recent-search', phosphor: 'clock-counter-clockwise', weights: ['regular'], size: 20, flip: false },
+  // --- recent-search DELETED (2026-12-14, القسم 6): the recent searches'
+  //     rows use `history` at 20 (market K1.3) — ClockCounterClockwise is
+  //     the same glyph, and BRIEF 5.5 + 23.23 already list history at
+  //     "24 (و20)". One name, one icon; the duplicate is gone. ---
   { semantic: 'verified', phosphor: 'seal-check', weights: ['fill'], size: 14, flip: false },
   { semantic: 'add', phosphor: 'plus', weights: ['fill'], size: 24, flip: false },
   { semantic: 'min-order', phosphor: 'package', weights: ['regular'], size: 20, flip: false },
