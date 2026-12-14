@@ -340,11 +340,36 @@ function MarketCompose() {
       />
       <h2 className="mds-type-title-section" style={{ margin: 0 }}>{t('nav.market')}</h2>
       <MarketSearch />
-      <FilterChips label={t('nav.market')} leading={[
-        { value: 'جملة', label: 'جملة' },
-        { value: 'أقمشة', label: 'أقمشة' },
-        { value: 'مواد غذائية', label: 'مواد غذائية' },
-      ]} value={[]} onChange={() => {}} />
+      {/* #84 (الملحق ب، M-03/b2): صف الأقسام الفرعية وصف الفلاتر صارا
+          صف خلايا واحدًا (P4.1) — لا صف رقائق يتمرر أفقياً عند 200%
+          (رصد الفحص 44: 52–92px فوق). «الفرع» قائمة منسدلة، والفلاتر
+          المتعددة ورقة M-05؛ «كل الفلاتر · 2» الخلية الرابعة. */}
+      <FilterChips
+        layout="cells"
+        label={t('nav.market')}
+        leading={[]}
+        cells={[
+          { value: 'branch', label: 'الفرع', menu: { clearLabel: 'أي فرع', options: [
+            { value: 'irbid', label: 'إربد' },
+            { value: 'amman', label: 'عمّان' },
+            { value: 'zarqa', label: 'الزرقاء' },
+          ] } },
+          { value: 'wholesale', label: 'جملة', menu: { clearLabel: 'أي نمط', options: [
+            { value: 'wholesale', label: 'جملة' },
+            { value: 'retail', label: 'مفرق' },
+          ] } },
+          { value: 'fabric', label: 'أقمشة', menu: { clearLabel: 'أي قسم', options: [
+            { value: 'fabric', label: 'أقمشة' },
+            { value: 'food', label: 'مواد غذائية' },
+          ] } },
+        ]}
+        allLabel="الكل"
+        allFiltersLabel="كل الفلاتر"
+        appliedCount={2}
+        onAllFilters={() => {}}
+        value={[]}
+        onChange={() => {}}
+      />
       <div className="lab-grid-2" style={{ marginBlockStart: 'var(--mds-space-12)' }}>
         <ListingCard label="طحين أبيض 50 كغ" value={2.5} caption="عبوة" supplier="مخبز الأصيل للجملة" image={FLOUR} />
         <ListingCard label="قماش ساتان، لفّة 25 م" value={4} caption="لفّة" supplier="مؤسسة الخطيب للأقمشة" image={SATIN} />

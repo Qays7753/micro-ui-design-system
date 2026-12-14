@@ -206,17 +206,28 @@ function OrdersCompose() {
           {search ? (
             <SearchField label={t('title.searchField')} value="" onChange={() => {}} />
           ) : (
-            <FilterChips
-              leading={[
-                { value: 'all', label: ar['orders.all'].text },
-                { value: 'needs', label: t('title.needsYou') },
-                { value: 'active', label: ar['orders.active'].text },
-                { value: 'log', label: ar['orders.log'].text },
-              ]}
-              value={chips}
-              onChange={setChips}
-              label={t('nav.orders')}
-            />
+            /* #84 (P4.1): فلاتر الحالة الأربعة صارت خلية «الحالة ▾» واحدة
+               في سطر النتيجة (سطر واحد بلا صف أدوات ثانٍ فوق البطاقات —
+               الفحص 45: التبديل لا يغيّر صف الأدوات)؛ العدد يسطر النتيجة. */
+            <div className="lab-result-line">
+              <FilterChips
+                layout="cells"
+                label={t('nav.orders')}
+                leading={[]}
+                cells={[
+                  { value: 'all', label: 'الحالة', menu: { clearLabel: 'كل الحالات', options: [
+                    { value: 'all', label: ar['orders.all'].text },
+                    { value: 'needs', label: t('title.needsYou') },
+                    { value: 'active', label: ar['orders.active'].text },
+                    { value: 'log', label: ar['orders.log'].text },
+                  ] } },
+                ]}
+                value={chips}
+                onChange={setChips}
+                allLabel={ar['orders.all'].text}
+              />
+              <span className="mds-type-caption">4 طلبات</span>
+            </div>
           )}
           <IconButton label={search ? ar['button.back'].text : t('title.searchField')} onPress={() => setSearch(!search)} className="lab-key" />
           <Section label={t('title.needsYou')} caption={2}>
