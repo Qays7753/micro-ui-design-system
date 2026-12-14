@@ -18,6 +18,12 @@
 }
 
 .mds-contact-bar-row > * {
+  /* #90 (probe-contactbar-sticky): the 50% basis rode a CONTENT box —
+     the button's 16×2 inline padding pushed the default size to 192
+     and the two buttons wrapped into two full-width rows in 100%.
+     border-box makes the basis the final box: 140 on 320, two equal
+     buttons side by side (التوصيل 4.5-2), and 200% wraps them. */
+  box-sizing: border-box;
   flex: 1 1 calc(50% - var(--mds-layout-chip-gap) / 2);
   min-width: 0;
   /* The 48 touch floor (م3) for the compact row; driver mode grows to
@@ -166,6 +172,14 @@
    The gap column stays (the status line and the number line ride
    it); the market note never rides the sticky bar (2.1.7: M-09
    passes no `market` — the details carry their own line). */
+/* #90 (M-09/2.1.7): the STICKY bar's two buttons ride size.md (52) —
+   12+52+12 = the documented 76 row height; the inline secondary row
+   keeps sm (48) = 72 (التوصيل 4.5-6). */
+.mds-contact-bar--sticky .mds-contact-bar-row .mds-button {
+  min-height: var(--mds-size-control-md);
+  font-size: var(--mds-type-label-strong-size);
+}
+
 .mds-contact-bar--sticky {
   position: fixed;
   inset-inline: 0;

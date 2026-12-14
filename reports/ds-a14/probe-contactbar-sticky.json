@@ -9,55 +9,55 @@
           "bottom": "0px",
           "insetInline": "0px",
           "zIndex": "20",
-          "height": 129,
+          "height": 77,
           "width": 352,
-          "topBeforeScroll": 48128.7,
+          "topBeforeScroll": 48344.7,
           "stageBottomGap": 1,
           "insideStage": true,
           "buttons": 2,
           "rowKids": [
             {
               "tag": "A",
-              "w": 320,
-              "h": 48,
-              "top": 48141.7
+              "w": 156,
+              "h": 52,
+              "top": 48357.7
             },
             {
               "tag": "A",
-              "w": 320,
-              "h": 48,
-              "top": 48197.7
+              "w": 156,
+              "h": 52,
+              "top": 48357.7
             }
           ],
-          "rowOneLine": false,
+          "rowOneLine": true,
           "spacer": null
         }
       ],
       "afterScroll": {
-        "topAfterScroll": 59657.7,
-        "height": 129,
+        "topAfterScroll": 59873.7,
+        "height": 77,
         "stageBottomGapAfter": 1
       },
-      "pass": false,
+      "pass": true,
       "measured": {
-        "height": 129,
+        "height": 77,
         "position": "fixed",
         "bottom": "0px",
         "stageBottomGap": 1,
         "stageBottomGapAfterScroll": 1,
-        "rowOneLine": false,
+        "rowOneLine": true,
         "rowKids": [
           {
             "tag": "A",
-            "w": 320,
-            "h": 48,
-            "top": 48141.7
+            "w": 156,
+            "h": 52,
+            "top": 48357.7
           },
           {
             "tag": "A",
-            "w": 320,
-            "h": 48,
-            "top": 48197.7
+            "w": 156,
+            "h": 52,
+            "top": 48357.7
           }
         ],
         "buttons": 2
@@ -71,55 +71,55 @@
           "bottom": "0px",
           "insetInline": "0px",
           "zIndex": "20",
-          "height": 129,
+          "height": 77,
           "width": 352,
-          "topBeforeScroll": 48088.2,
+          "topBeforeScroll": 48302.2,
           "stageBottomGap": 1,
           "insideStage": true,
           "buttons": 2,
           "rowKids": [
             {
               "tag": "A",
-              "w": 320,
-              "h": 48,
-              "top": 48101.2
+              "w": 156,
+              "h": 52,
+              "top": 48315.2
             },
             {
               "tag": "A",
-              "w": 320,
-              "h": 48,
-              "top": 48157.2
+              "w": 156,
+              "h": 52,
+              "top": 48315.2
             }
           ],
-          "rowOneLine": false,
+          "rowOneLine": true,
           "spacer": null
         }
       ],
       "afterScroll": {
-        "topAfterScroll": 59618.2,
-        "height": 129,
+        "topAfterScroll": 59832.2,
+        "height": 77,
         "stageBottomGapAfter": 1
       },
-      "pass": false,
+      "pass": true,
       "measured": {
-        "height": 129,
+        "height": 77,
         "position": "fixed",
         "bottom": "0px",
         "stageBottomGap": 1,
         "stageBottomGapAfterScroll": 1,
-        "rowOneLine": false,
+        "rowOneLine": true,
         "rowKids": [
           {
             "tag": "A",
-            "w": 320,
-            "h": 48,
-            "top": 48101.2
+            "w": 156,
+            "h": 52,
+            "top": 48315.2
           },
           {
             "tag": "A",
-            "w": 320,
-            "h": 48,
-            "top": 48157.2
+            "w": 156,
+            "h": 52,
+            "top": 48315.2
           }
         ],
         "buttons": 2
