@@ -736,7 +736,10 @@ function DeliveryCompose() {
           </div>
           {/* O-01's bottom row (ب2 wireframe): «هل تعمل سائقاً؟ قدّم
               كسائق» — the directory's own foot card. */}
-          <span className="lab-caption mds-type-caption">هل تعمل سائقاً؟ <button className="lab-link">قدّم كسائق</button></span>
+          {/* #90's ds-states lesson: a raw <button> without the press
+              contract is a silent 23.2 violation — the library's own
+              Button carries the pressed surface. */}
+          <span className="lab-caption mds-type-caption">هل تعمل سائقاً؟ <Button variant="text" size="sm" onPress={() => fire('قدّم كسائق')}>قدّم كسائق</Button></span>
       </div>
 
       {/* O-09's own sections (ب2: «حجوزاتي» هي الشاشة الأولى) — stacked
