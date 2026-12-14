@@ -522,6 +522,27 @@ def run(gate: Gate, target, args):
                                     "if (!el && args.path) { el = document.querySelector(args.path); }"
                                     "return el ? (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 32) + '/' + el.closest('section[id]')?.id : null; }", arg)
                                 print(f"  live   = {live}", flush=True)
+                                # #88's transient: WHO covered the press at
+                                # this very moment — the top element at the
+                                # press point, its rect and stage membership,
+                                # and the fixed dialogs alive right now.
+                                # Diagnosis only; no measurement changes.
+                                cover = page.evaluate(
+                                    "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
+                                    "if (!el && args.path) { el = document.querySelector(args.path); }"
+                                    "if (!el) return 'no-node';"
+                                    "const r = el.getBoundingClientRect();"
+                                    "const cx = r.x + r.width / 2, cy = r.y + r.height / 2;"
+                                    "const t = document.elementFromPoint(cx, cy);"
+                                    "if (!t) return 'no-top (point outside viewport — el rect y=' + Math.round(r.top) + '..' + Math.round(r.bottom) + ')';"
+                                    "const tr = t.getBoundingClientRect();"
+                                    "const stage = t.closest('.lab-sheet-stage');"
+                                    "const dialogs = Array.from(document.querySelectorAll('[role=\"dialog\"]').values())"
+                                    "  .filter((d) => d.getClientRects().length > 0 && getComputedStyle(d).position === 'fixed');"
+                                    "return t.tagName + '.' + String(t.className).slice(0, 44) + ' rect=[' + Math.round(tr.top) + ',' + Math.round(tr.bottom) + ']'"
+                                    "  + ' stage=' + (stage ? 'yes' : 'no') + ' fixedDialogs=' + dialogs.length;"
+                                    "}", arg)
+                                print(f"  cover  = {cover}", flush=True)
                         # --- Per-press isolation: a press that OPENED a new
                         # overlay must be closed the user's way (Escape, then
                         # the backdrop) and the exit motion waited out, so the
