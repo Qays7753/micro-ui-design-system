@@ -10,11 +10,7 @@
  * REPORT-B under «يُكمَّل بعد الدمج».
  */
 import { useState } from 'react';
-import {
-  AgendaList, AskButton, Button, ContextBar, DayTimeline, FilterChips, IsolatedText,
-  IconButton, NotificationsButton, OrderCard, PageHeader, ProjectSwitcher, SearchField,
-  Section, SegmentedControl, SlotPicker, Surface, TabBar, TabBarTab, WeekStrip,
-  ar, t, NavTodayIcon, NavOrdersIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
+import {AgendaList, AskButton, Button, ContextBar, DayTimeline, FilterChips, IsolatedText, IconButton, NotificationsButton, OrderCard, PageHeader, ProjectSwitcher, SearchField, Section, SlotPicker, Surface, TabBar, TabBarTab, WeekStrip, ar, t, NavTodayIcon, NavOrdersIcon, NavFinanceIcon, NavMarketIcon} from '@micro/ds';
 import type { DomainSection } from './index';
 
 const WEEK = [
@@ -183,7 +179,6 @@ function SlotPickerGarden() {
 function OrdersCompose() {
   const [calNote, setCalNote] = useState('');
   const [calPresses, setCalPresses] = useState(0);
-  const [view, setView] = useState<'list' | 'calendar'>('calendar');
   const [chips, setChips] = useState<string[]>(['all']);
   const [picked, setPicked] = useState('2026-11-27');
   const [search, setSearch] = useState(false);
@@ -191,41 +186,50 @@ function OrdersCompose() {
     <div className="lab-compose-screen" data-ds-check="orders-compose">
       <ContextBar
         label={t('sr.switchProject')}
-        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => setView(view)} />}
-        trailing={<><NotificationsButton value={3} onPress={() => setView(view)} /><AskButton onPress={() => setView(view)} /></>}
+        leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => {}} />}
+        trailing={<><NotificationsButton value={3} onPress={() => {}} /><AskButton onPress={() => {}} /></>}
       />
       <PageHeader label={t('nav.orders')} />
-      <SegmentedControl
-        label={t('nav.orders')}
-        leading={[{ value: 'list', label: ar['orders.listView'].text }, { value: 'calendar', label: ar['orders.calendarView'].text }]}
-        value={view}
-        onChange={(v) => setView(v as 'list' | 'calendar')}
-      />
-      {/* #84 (P4.1 + الفحص 45): صف الأدوات واحد وثابت عبر المنظرين —
-          فلاتر الحالة الأربعة صارت خلية «الحالة ▾» واحدة في سطر النتيجة
-          (سطر واحد في كلتا الصورتين: لا صف أدوات ثانٍ فوق المحتوى،
-          والتبديل لا يغيّر صف الأدوات). */}
-      <div className="lab-result-line">
-        <FilterChips
-          layout="cells"
-          label={t('nav.orders')}
-          leading={[]}
-          cells={[
-            { value: 'all', label: 'الحالة', menu: { clearLabel: 'كل الحالات', options: [
-              { value: 'all', label: ar['orders.all'].text },
-              { value: 'needs', label: t('title.needsYou') },
-              { value: 'active', label: ar['orders.active'].text },
-              { value: 'log', label: ar['orders.log'].text },
-            ] } },
-          ]}
-          value={chips}
-          onChange={setChips}
-          allLabel={ar['orders.all'].text}
-        />
-        {view === 'list' ? <span className="mds-type-caption">4 طلبات</span> : null}
-      </div>
-      {view === 'list' ? (
-        <>
+      {/* #84 (الملحق ب، P4 + الفحص 45): المبدّل «القائمة/التقويم» حُذف —
+          وجهتان بمحتوى مختلف لا عروضٌ للمحتوى نفسه (ليس SegmentedControl،
+          P4)، والمنظران يُعرضان مكدّسين على عرف الشاشات المجمدة في
+          المختبر: التقويم أولًا (WeekStrip وDayTimeline بلا صف أدوات
+          فوقهما)، ثم القائمة وخلية «الحالة ▾» وحدها فوق بطاقاتها —
+          صف أدوات واحد كحد أقصى فوق أي محتوى (L1). */}
+      <>
+          {/* PeriodSwitcher (stage 4) غير موجود بعد — موضعه يُكمَّل بعد الدمج */}
+          <WeekStrip items={WEEK} value={picked} today="2026-11-27" onChange={(v) => { setPicked(v); setCalPresses((n) => n + 1); }} />
+          <DayTimeline
+            now={11 * 60 + 10}
+            items={[
+              { hour: 10, minutes: 90, label: 'رنا العبادي', time: '10:00 ص – 11:30 ص', tone: 'waiting', onPress: () => { setCalNote('رنا العبادي'); setCalPresses((n) => n + 1); } },
+              { hour: 16, label: 'سلمى الحوراني', time: '4:00 م', onPress: () => { setCalNote('سلمى الحوراني'); setCalPresses((n) => n + 1); } },
+            ]}
+          />
+          <div role="status"><span className="lab-label">{calNote ? `فُتح: ${calNote} (${calPresses})` : 'لا موعد مفتوح'}</span></div>
+
+          {/* القائمة: خلية «الحالة ▾» في سطر النتيجة وحدها فوق البطاقات
+              (P4.1)؛ فلاتر الحالة الأربعة (الكل/تحتاج منك/نشطة/السجل)
+              خيارات قائمتها. */}
+          <div className="lab-result-line">
+            <FilterChips
+              layout="cells"
+              label={t('nav.orders')}
+              leading={[]}
+              cells={[
+                { value: 'all', label: 'الحالة', menu: { clearLabel: 'كل الحالات', options: [
+                  { value: 'all', label: ar['orders.all'].text },
+                  { value: 'needs', label: t('title.needsYou') },
+                  { value: 'active', label: ar['orders.active'].text },
+                  { value: 'log', label: ar['orders.log'].text },
+                ] } },
+              ]}
+              value={chips}
+              onChange={setChips}
+              allLabel={ar['orders.all'].text}
+            />
+            <span className="mds-type-caption">4 طلبات</span>
+          </div>
           {search ? (
             <SearchField label={t('title.searchField')} value="" onChange={() => {}} />
           ) : null}
@@ -240,26 +244,12 @@ function OrdersCompose() {
               <OrderCard label="أبو محمد (بقالة النور)" caption="مرايل عمل × 6" value={36} time="غداً" tone="waiting" />
             </Surface>
           </Section>
-        </>
-      ) : (
-        <>
-          {/* PeriodSwitcher (stage 4) غير موجود بعد — موضعه يُكمَّل بعد الدمج */}
-          <WeekStrip items={WEEK} value={picked} today="2026-11-27" onChange={(v) => { setPicked(v); setCalPresses((n) => n + 1); }} />
-          <DayTimeline
-            now={11 * 60 + 10}
-            items={[
-              { hour: 10, minutes: 90, label: 'رنا العبادي', time: '10:00 ص – 11:30 ص', tone: 'waiting', onPress: () => { setCalNote('رنا العبادي'); setCalPresses((n) => n + 1); } },
-              { hour: 16, label: 'سلمى الحوراني', time: '4:00 م', onPress: () => { setCalNote('سلمى الحوراني'); setCalPresses((n) => n + 1); } },
-            ]}
-          />
-          <div role="status"><span className="lab-label">{calNote ? `فُتح: ${calNote} (${calPresses})` : 'لا موعد مفتوح'}</span></div>
-        </>
-      )}
+      </>
       <TabBar>
-        <TabBarTab label={t('nav.today')} icon={NavTodayIcon} onPress={() => setView('list')} />
-        <TabBarTab label={t('nav.orders')} icon={NavOrdersIcon} onPress={() => setView('calendar')} />
-        <TabBarTab label={t('nav.finance')} icon={NavFinanceIcon} onPress={() => setView('list')} />
-        <TabBarTab label={t('nav.market')} icon={NavMarketIcon} onPress={() => setView('calendar')} />
+        <TabBarTab label={t('nav.today')} icon={NavTodayIcon} onPress={() => {}} />
+        <TabBarTab label={t('nav.orders')} icon={NavOrdersIcon} onPress={() => {}} />
+        <TabBarTab label={t('nav.finance')} icon={NavFinanceIcon} onPress={() => {}} />
+        <TabBarTab label={t('nav.market')} icon={NavMarketIcon} onPress={() => {}} />
       </TabBar>
     </div>
   );
