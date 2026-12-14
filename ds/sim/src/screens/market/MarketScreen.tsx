@@ -1,25 +1,34 @@
-import { FilterChips, ListingCard, SearchField } from '@micro/ds';
+import { Button, FilterChips, ListingCard, SearchField } from '@micro/ds';
 import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, moneyText } from '../parts';
 import { MARKET_SEARCH } from '../../texts';
 
-/** The market's search + chips + grid (the shared body of every variant). */
+/** The market's search + quick links + result line + grid (ب3 — the shared
+ * body of every variant).
+ *
+ * ب3 (الملحق ب، M-01): «فلاتر M-01 السريعة روابط تلتف في صفين» — لا
+ * فلاتر بحالة: كل رقاقة تنقل إلى نتائج قسمها ولا تبقى محددة في السوق
+ * (المواصفة: «ليست مفاتيح هنا»)، والمسح من سطر النتيجة (P4: ما يزيد
+ * يدخل سطر النتيجة). الصف يلتف (المكتبة: b3-wrap) فلا ممر أفقي على أي
+ * مقاس (الفحص 44). */
 export function MarketBody({ locked = false }: { locked?: boolean }) {
   const state = useSim();
   const dispatch = useSimDispatch();
   const [query, setQuery] = useState('');
-  const [categories, setCategories] = useState<string[]>([]);
+  // ب3: الرابط يعمل فورًا (فلتر القسم المعروض) والحالة في سطر النتيجة
+  // لا في الرقاقة — مصفوفة قيم الرقاقات تبقى فارغة دائمًا.
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
   const visible = useMemo(() => {
     const base = state.listings.filter((l) => l.status === 'approved' || l.status === 'approvedWithEdit');
     return base.filter((l) => {
-      if (categories.length && !categories.includes(l.category)) return false;
+      if (activeCategory !== null && l.category !== activeCategory) return false;
       if (query.trim()) return l.title.includes(query.trim()) || l.supplier.includes(query.trim());
       return true;
     });
-  }, [state.listings, categories, query]);
+  }, [state.listings, activeCategory, query]);
 
   const categoryOptions: readonly ChipOption[] = useMemo(() => {
     const cats = [
@@ -32,12 +41,40 @@ export function MarketBody({ locked = false }: { locked?: boolean }) {
     return cats.map((c) => ({ value: c, label: c }));
   }, [state.listings]);
 
+  const countWord =
+    visible.length === 0
+      ? 'لا إعلانات'
+      : visible.length === 1
+        ? 'إعلان واحد'
+        : visible.length === 2
+          ? 'إعلانان'
+          : `${visible.length} إعلانات`;
+
   return (
     <>
+      {/* البند 69 (L8 والقرار 27): البحث مكانه مربع الشريط — يزوله S3
+          (الشريط الجديد بعد الوسم)؛ يبقى هنا حتى وصوله. */}
       <SearchField label={MARKET_SEARCH} placeholder={MARKET_SEARCH} value={query} onChange={setQuery} />
         {categoryOptions.length > 1 ? (
-          <FilterChips leading={categoryOptions} value={categories} onChange={setCategories} label="تصنيفات السوق" />
+          <FilterChips
+            leading={categoryOptions}
+            value={[]}
+            onChange={(next) => setActiveCategory(next.length ? next[next.length - 1]! : null)}
+            label="فلاتر سريعة"
+          />
         ) : null}
+        {/* ب3/M-03: سطر النتيجة — العدد والمسح (المسح يظهر مع فلتر مفرد
+            أيضًا لأن الرقاقة نفسها لا تحمل حالة). */}
+        <div className="sim-result-line" role="status" aria-live="polite">
+          <p className="sim-result-line__count">
+            {activeCategory ? `${countWord} في ${activeCategory}` : countWord}
+          </p>
+          {activeCategory ? (
+            <Button variant="text" size="sm" onPress={() => setActiveCategory(null)}>
+              امسح الفلتر
+            </Button>
+          ) : null}
+        </div>
         {visible.length ? (
           <div className="sim-market-grid" role="list">
             {visible.map((l) => (

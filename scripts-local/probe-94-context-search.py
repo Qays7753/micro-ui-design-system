@@ -94,6 +94,24 @@ try:
               const top = document.elementFromPoint(br.x + br.width/2, br.y + br.height/2);
               return 'cover=' + (top ? top.tagName + '.' + String(top.className).slice(0,44) : 'null');
             }"""))
+            # ALSO: the m09-detail compose screen carries its OWN sub
+            # ContextBar — a press on ITS search tile (a probed element
+            # before ask in the same round) may leave it open. Try it.
+            m09box = page.evaluate("""() => {
+              const stage = document.querySelector('[data-ds-check="m09-detail"]');
+              if (!stage) return null;
+              const tile = stage.querySelector('.mds-context-bar-box');
+              if (!tile) return null;
+              tile.scrollIntoView({ block: 'center' });
+              return tile.getBoundingClientRect().toJSON();
+            }""")
+            if m09box:
+                cx2, cy2 = m09box['x'] + m09box['width'] / 2, m09box['y'] + m09box['height'] / 2
+                page.mouse.move(cx2, cy2)
+                page.mouse.down(); page.wait_for_timeout(120); page.mouse.up()
+                page.wait_for_timeout(700)
+                print('CHROMIUM: m09-after-press searching=',
+                      page.evaluate("() => document.querySelectorAll('.mds-context-bar--searching').length"))
             # THE gate's exact scenario: with the search still open, scroll
             # the ask section's close button into view (the gate scrolls to
             # each element) and ask elementFromPoint at its center.

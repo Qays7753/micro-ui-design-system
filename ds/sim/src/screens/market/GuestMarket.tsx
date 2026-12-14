@@ -25,6 +25,12 @@ export function GuestMarket() {
 
   return (
     <GuestShell className="sim-screen sim-screen--guest" data-sim-screen-body="market">
+      {/* L7/Y3 (الفحص 2): هيكل الزائر بلا مربع شريط يحمل اسم الشاشة —
+          فالعنوان نفسه h1 الشاشة الوحيد، باسم الجزء المعروض (السوق أو
+          دليل السائقين)، بطباعة title-screen نفسها. */}
+      <h1 className="sim-entity-title sim-guest-h1">
+        {segment === 'directory' ? 'دليل السائقين' : 'السوق'}
+      </h1>
       {!buyer ? (
         <div className="sim-guest-login">
           <Button variant="secondary" onPress={() => dispatch({ type: 'role/guestLogin' })}>

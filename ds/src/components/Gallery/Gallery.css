@@ -310,7 +310,15 @@
   pointer-events: none;
   position: absolute;
   inset-inline: 0;
-  z-index: var(--mds-layer-content);
+  /* The ring buttons must paint ABOVE the photos: each .mds-gallery-item
+     carries will-change: transform (its own stacking context), so the
+     LATER-in-DOM strip items beat a content (0) rung and elementFromPoint
+     at the button's center reads IMG.mds-gallery-photo — the button never
+     answers its press (ds-states, the m09-detail «احفظ الإعلان» probe:
+     cover IMG rect=[362,608]). The sticky rung (10) puts the row above
+     every photo; FilterChips' #28 precedent (a later ::after needed a
+     positive rung — 427a3c84/ContextBar). */
+  z-index: var(--mds-layer-sticky);
 }
 
 .mds-gallery-overlay {

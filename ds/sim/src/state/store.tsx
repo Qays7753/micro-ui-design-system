@@ -18,6 +18,33 @@ import { reducer } from './reducer';
 import { loadState, saveState } from './storage';
 import type { SimAction, SimState } from './types';
 
+/**
+ * البند 68 (DIAGNOSIS-PHONE): التركيز التسلسلي للمتصفح عند العودة
+ * بالرجوع يسحب موضع التمرير من الموضع المستعاد. آلية العطل: الزر
+ * المضغوط (زر الرجوع أو بطاقة الدخول الأمامي) يُزال من DOM أثناء
+ * الالتزام وهو مفعّل، فيبحث المتصفح عن «أقرب قابل للتركيز» من نقطة
+ * البدء التسلسلية ويركّزه ويسحب التمرير إليه (scrollY النهائي 75 لا
+ * 900، والمكدس بلا أي إطار تطبيق — تركيز أصلي من المتصفح). العلاج:
+ * تفريغ التركيز **قبل** الالتزام — إن لم يكن عنصر مفعّل أصلًا لحظة
+ * الإزالة فلا فقد تركيز فلا بحث تسلسلي فلا سحب.
+ *
+ * يشمل الرجوع (ui/back) والدخول الأمامي (ui/navigate بkind=forward):
+ * كلاهما يفكك الشاشة الحاملة للزر المضغوط. التبويب (kind=tab) مستثنى
+ * عمدًا: زر التبويب يبقى حيًا فيستقر فيه التركيز بلا سحب (شاهد البند
+ * 68 نفسه)، ولوحة الحساب والأوراق ليست انتقال شاشة فتدبيرها التركيزي
+ * الخاص (ت20 — K1.3) لا يُمس.
+ */
+const FOCUS_STEALING_NAV: ReadonlySet<string> = new Set(['ui/back', 'role/change']);
+
+function blurActiveElementBeforeScreenChange(action: SimAction): void {
+  const steals = FOCUS_STEALING_NAV.has(action.type)
+    || (action.type === 'ui/navigate' && (action.kind ?? 'tab') === 'forward');
+  if (!steals) return;
+  const el = document.activeElement;
+  if (el instanceof HTMLElement && el !== document.body) el.blur();
+}
+
+
 interface SimContextValue {
   state: SimState;
   dispatch: Dispatch<SimAction>;
@@ -34,7 +61,18 @@ export function SimProvider({ children }: { children: ReactNode }) {
     saveState(state);
   }, [state]);
 
-  const value = useMemo(() => ({ state, dispatch }), [state]);
+  // البند 68: تغليف الإرسال — تفريغ التركيز قبل انتقال الشاشة الذي يفكك
+  // حامل الزر المضغوط (الشرح أعلاه). التفريغ لا يمس ت20: القوائم
+  // والأوراق تدبر تركيزها بنفسها وليست انتقال شاشة.
+  const guardedDispatch = useMemo<Dispatch<SimAction>>(
+    () => (action) => {
+      blurActiveElementBeforeScreenChange(action);
+      dispatch(action);
+    },
+    [dispatch],
+  );
+
+  const value = useMemo(() => ({ state, dispatch: guardedDispatch }), [state, guardedDispatch]);
   return <SimContext.Provider value={value}>{children}</SimContext.Provider>;
 }
 
