@@ -230,18 +230,21 @@ export function DeliveryAdminScreen() {
               </div>
             </Surface>
             <div className="sim-admin-links">
-              <div className="sim-rows">
-                <ObjectRow
-                  label="كل السائقين"
-                  caption="دليل السائقين وشاراتهم (A-05)"
-                  onPress={() => dispatch({ type: 'ui/navigate', screen: 'drivers', kind: 'tab' })}
-                />
-                <ObjectRow
-                  label="دعوات السائقين"
-                  caption="دعوات على الطرق المطلوبة (A-17)"
-                  onPress={() => dispatch({ type: 'ui/openSheet', id: 'adminInvites' })}
-                />
-              </div>
+              {/* L4/P1 (الفحص 6): الصفوف داخل سطح — لا صف يتيم خارج Surface. */}
+              <Surface>
+                <div className="sim-rows">
+                  <ObjectRow
+                    label="كل السائقين"
+                    caption="دليل السائقين وشاراتهم (A-05)"
+                    onPress={() => dispatch({ type: 'ui/navigate', screen: 'drivers', kind: 'tab' })}
+                  />
+                  <ObjectRow
+                    label="دعوات السائقين"
+                    caption="دعوات على الطرق المطلوبة (A-17)"
+                    onPress={() => dispatch({ type: 'ui/openSheet', id: 'adminInvites' })}
+                  />
+                </div>
+              </Surface>
             </div>
           </>
         )}

@@ -262,16 +262,18 @@ export function BookingFormScreen() {
             ولا تكرار (ل7). */}
         <PageHeader label={FORM_STEPS[step - 1]!} />
 
-        {/* سطر السائق (غير قابل للتعديل). */}
-        <ObjectRow
-          leading={driver ? <EntityMark size="sm" src={driverPhoto(driver)} value={driverName} /> : undefined}
-          label={driverName}
-          caption={
-            driver && !('isNew' in driver.rating)
-              ? `${driver.rating.value.toFixed(1)} (${driver.rating.count} تقييماً)`
-              : 'سائق جديد'
-          }
-        />
+        {/* سطر السائق (غير قابل للتعديل) — L4/P1 (الفحص 6): داخل سطح. */}
+        <Surface>
+          <ObjectRow
+            leading={driver ? <EntityMark size="sm" src={driverPhoto(driver)} value={driverName} /> : undefined}
+            label={driverName}
+            caption={
+              driver && !('isNew' in driver.rating)
+                ? `${driver.rating.value.toFixed(1)} (${driver.rating.count} تقييماً)`
+                : 'سائق جديد'
+            }
+          />
+        </Surface>
 
         {/* شريط السياق — واحد فقط إن وُجد: تعديل، أو من طلب مانج (O-14)،
             أو من حجز قائم («أرسل لسائق آخر» و«احجز الطلب نفسه»). */}

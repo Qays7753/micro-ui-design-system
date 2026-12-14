@@ -96,6 +96,8 @@ export function ReportsScreen() {
       <div className="sim-screen__body">
         {items.length ? (
           <Section label="العروض المبلَّغ عنها" caption={items.length} data-section-kind="needs-you">
+            <Surface>
+            {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
             <div className="sim-rows">
               {items.map((item) => (
                 <ReportItem
@@ -107,6 +109,7 @@ export function ReportsScreen() {
                 />
               ))}
             </div>
+            </Surface>
           </Section>
         ) : (
           <EmptyState label="لا بلاغات." />
@@ -187,6 +190,8 @@ export function DriversScreen() {
         <SearchField label="ابحث" placeholder="اسم، أو هاتف، أو لوحة، أو رقم سائق" value={query} onChange={setQuery} />
         {filtered.length ? (
           <Section label="كل السائقين" caption={filtered.length} data-section-kind="nav">
+            <Surface>
+            {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
             <div className="sim-rows">
               {filtered.map((d) => {
                 const flagged = ADMIN_SIGNALS.find((s) => s.ref === d.id && s.kind === 'driver' && !state.admin.ignoredSignals.includes(s.ref));
@@ -217,6 +222,7 @@ export function DriversScreen() {
                 );
               })}
             </div>
+            </Surface>
           </Section>
         ) : (
           <EmptyState label="لا سائقين بهذا الفلتر." />

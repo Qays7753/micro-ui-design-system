@@ -639,12 +639,15 @@ export function AdminDriverRecordScreen() {
             <Surface>
             {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
             <div className="sim-rows">
+              {/* C6 + الفحص 1 عند 200%: كلمة الحالة شارة (chip) في الخاتمة
+                  لا نصًا في خانة القيمة — خانة amount-row لا تلتف تحت
+                  الضغط فكلمة فيها تفيض 16px عند 200% (رصد الجولة). */}
               {bookings.map((b) => (
                 <ObjectRow
                   key={b.id}
                   label={`الحجز ${bookingNumber(b.id)}`}
                   caption={`${projectNameOf(b)} · ${dayDisplay(b.events.requestedAt)}`}
-                  value={<span className="sim-money">{b.state === 'withAdmin' ? 'لدى الإدارة' : bookingStateWord(b)}</span>}
+                  trailing={<StatusBadge tone={b.state === 'withAdmin' ? 'waiting' : 'neutral'} label={b.state === 'withAdmin' ? 'لدى الإدارة' : bookingStateWord(b)} />}
                   onPress={
                     b.state === 'withAdmin'
                       ? () => {
