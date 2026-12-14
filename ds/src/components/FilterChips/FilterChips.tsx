@@ -257,9 +257,17 @@ function CellsRow({
       data-ds-check="filter-chips-cells"
       {...rest}
     >
-      {visible.map((cell) => (
+      {visible.map((cell, index) => (
         <Cell
-          key={cell.value}
+          /* The key is the CELL'S OWN IDENTITY, never its (selected)
+             value: hosts like the sim's adminDocs rebuild the array
+             with `status:تنتهي قريباً` as the value on choose — a value
+             key would remount the cell and the close-time focus return
+             (cellRef.focus()) would land on a dead node (check 46's
+             focus-restored). The index is the one identity that
+             survives a value swap; cells themselves are static within
+             a screen (the app owns the array). */
+          key={`cell-${index}`}
           cell={cell}
           selectedValue={value.find((v) => v === cell.value) ?? null}
           selectedLabel={cell.selectedLabel}

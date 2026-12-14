@@ -136,7 +136,12 @@
 .mds-filter-chip-check,
 .mds-filter-chip-label {
   position: relative;
-  z-index: 1;
+  /* 28/F12 (check 28, after 427a3c84's ContextBar precedent): the raw 1
+     rode no token. The drawn pill is a ::after — a LATER sibling in
+     paint order — so a content (0) rung would let the fill draw OVER
+     the label; the sticky rung keeps the content on top exactly as
+     raw 1 did, by name. */
+  z-index: var(--mds-layer-sticky);
 }
 
 /* The label truncates inside the 200 cap (23.20). */
