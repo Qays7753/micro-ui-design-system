@@ -61,11 +61,19 @@ describe('ContextBar variant="main" (MAIN-SCREENS-1.1 §1.2/§7.1, unit ج4)', (
     expect(ContextBarStates).toContain('mainVariant');
   });
 
-  it('the BOX grows — the title+search box fills the remaining width (K1.1; the standard supersedes §1.2’s start-slot growth)', () => {
+  it('the start slot SHRINKS at 200% — the squeeze splits, the h1 center never dies alone (this item; the 81 discipline)', () => {
     const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
     expect(css).toContain('.mds-context-bar--main .mds-context-bar-start');
-    // the start tile is FIXED now; the center (the box) is the one that grows
-    expect(css).toMatch(/\.mds-context-bar--main \.mds-context-bar-start \{[^}]*flex: 0 0 auto/s);
+    // the slot yields with the row (0 1 auto — NOT 0 0 auto: a content-sized
+    // start refused to shrink at 200%, the only-shrinkable center collapsed
+    // to 0 and the screen's h1 died with a spilling bar — 13.1/13.2), the
+    // box inside floors at the touch minimum (the 81 rule), and the center
+    // keeps its grow for the free space (K1.1 — the box fills what remains).
+    expect(css).toMatch(/\.mds-context-bar--main \.mds-context-bar-start \{[^}]*flex: 0 1 auto/s);
+    expect(css).not.toMatch(/\.mds-context-bar--main \.mds-context-bar-start \{[^}]*flex: 0 0 auto/s);
+    expect(css).toMatch(
+      /\.mds-context-bar-start \.mds-project-switcher \{[^}]*min-width: var\(--mds-size-touch-min\);/s,
+    );
     expect(css).toMatch(/\.mds-context-bar-center \{[^}]*flex: 1 1 auto/s);
     expect(ContextBarStates).toContain('mainVariant');
   });

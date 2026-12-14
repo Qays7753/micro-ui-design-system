@@ -542,7 +542,20 @@
 }
 
 .mds-context-bar--main .mds-context-bar-start {
-  flex: 0 0 auto;
+  /* The main-bar 200% report (this DIAGNOSIS entry): 0 0 auto sized the slot
+     to the box's CONTENT, and at 200% the doubled type (the box's name after
+     its own measurer yielded the role line, and the end's Ask label) took
+     309 + 165 = 474 on a 328 row — the only shrinkable child left was the
+     center (flex:1, min-width:0): it collapsed to 0, the screen's only h1
+     (L7/القرار 39) died with its rect (13.2 «لا h1»), and the bar spilled
+     past the viewport (13.1). The 81 discipline, verbatim, for the main row:
+     the slot SHRINKS (0 1 auto — the box inside already floors at
+     size.touch-min by the 81 rule and its name/role ride their one-line
+     ellipses), so the squeeze splits between the box and the center name
+     instead of killing the h1 alone. A menu IconButton leading (the
+     component's own contract, K4) never shrinks below its 48 tile anyway —
+     nothing changes for it. */
+  flex: 0 1 auto;
 }
 
 .mds-context-bar--main .mds-context-bar-end {
