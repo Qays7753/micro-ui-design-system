@@ -900,6 +900,30 @@ export function App() {
                 />
                 <NotificationsButton value={notifUnread} onPress={() => setNotifOpen(true)} />
               </ContextBar>
+              {/* 81 (DIAGNOSIS): the sub bar's own account-box row — the
+                  settings screens' shape: the back IconButton and the box
+                  share the START slot, the screen's name owns the center.
+                  At 200% the slot runs under the box's 23.20 symbol-min;
+                  the box now floors at the touch minimum and ellipsizes
+                  (23.20's narrow column) so it never overflows its slot —
+                  the touch reaches the box and opens the SAME panel.
+                  probe-81-account-200 measures this row on both engines. */}
+              <ContextBar label={t('account.settingsApp')} data-ds-check="context-bar-sub-account">
+                <IconButton label={t('sr.back')} onPress={() => setToastText(t('button.back'))}>
+                  <BackIcon />
+                </IconButton>
+                <ProjectSwitcher
+                  label={accountName}
+                  caption={accountCaption}
+                  subject={accountSubject}
+                  src={accountSubject === 'person' && accountPhoto ? accountPhotoSrc : undefined}
+                  appearance="bar"
+                  unread={accountUnread}
+                  expanded={accountOpen}
+                  onPress={() => setAccountOpen(true)}
+                  data-ds-check="side-panel-entry"
+                />
+              </ContextBar>
               <div className="lab-account-behind">
                 <Surface>
                   <ObjectRow label={parties[0]} caption={t('row.sampleCaption')} value="1,245.750" trailing={t('row.sampleTime')} />

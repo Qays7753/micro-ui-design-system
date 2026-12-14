@@ -52,13 +52,20 @@
   overflow: hidden;
 }
 
-/* The role line: micro 12/16/600, text-secondary (9.1). */
+/* The role line: micro 12/16/600, text-secondary (9.1). 81 (DIAGNOSIS):
+   one-line ellipsis like the name — without it the column's min-content
+   is the role's full word and the box could never shrink under it in
+   the bar's narrow start slot (23.20's narrow column: the name — and
+   here the role too — truncates, the box floors at the touch minimum). */
 .mds-project-switcher-role {
   font-family: var(--mds-type-micro-font);
   font-size: var(--mds-type-micro-size);
   line-height: var(--mds-type-micro-line);
   font-weight: var(--mds-type-micro-weight);
   color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 
 /* ============================================================

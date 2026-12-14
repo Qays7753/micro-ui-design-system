@@ -403,3 +403,41 @@ describe('ContextBar title+search box (DESIGN-STANDARD-4.0 K1.2/K1.3, A4)', () =
     expect(box.hasAttribute('inert')).toBe(true);
   });
 });
+
+describe('81 (DIAGNOSIS): the account box in the sub bar\'s start slot at 200%', () => {
+  it('the start slot floors the switcher at the touch minimum — 23.20\'s narrow column, never an overflow', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    // the start slot may shrink (min-width: 0) and the switcher inside it
+    // floors at size.touch-min instead of its 23.20 symbol-min: at 200%
+    // the box fits its slot and the center name can never cover its touch zone.
+    expect(css).toContain('.mds-context-bar-start .mds-project-switcher');
+    expect(css).toMatch(/\.mds-context-bar-start \.mds-project-switcher\s*\{[^}]*min-width:\s*var\(--mds-size-touch-min\)/);
+  });
+
+  it('the box\'s own 23.20 symbol-min stays for every use OUTSIDE the start slot', () => {
+    const switcherCss = readFileSync(join(__dirname, '../ProjectSwitcher/ProjectSwitcher.css'), 'utf8');
+    expect(switcherCss).toMatch(/\.mds-project-switcher\s*\{[^}]*min-width:\s*var\(--mds-size-switcher-min-width\)/);
+  });
+
+  it('the role line ellipsizes one line — the column\'s min-content never blocks the shrink', () => {
+    const switcherCss = readFileSync(join(__dirname, '../ProjectSwitcher/ProjectSwitcher.css'), 'utf8');
+    const role = switcherCss.match(/\.mds-project-switcher-role\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(role).toContain('text-overflow: ellipsis');
+    expect(role).toContain('overflow: hidden');
+  });
+
+  it('the sub-bar row keeps the box inside the start slot (the box precedes the center in DOM order)', () => {
+    const { container } = render(
+      <ContextBar label={NAME} data-ds-check="context-bar-sub-account">
+        <span data-testid="back" />
+        <span data-testid="box" className="mds-project-switcher" />
+      </ContextBar>,
+    );
+    const start = container.querySelector('.mds-context-bar-start') as HTMLElement;
+    const center = container.querySelector('.mds-context-bar-center') as HTMLElement;
+    expect(start.contains(container.querySelector('[data-testid="box"]'))).toBe(true);
+    // DOM order: the start slot paints BEFORE the center — an overflowing
+    // child would be covered by it; with the touch floor it never overflows.
+    expect(start.compareDocumentPosition(center) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});

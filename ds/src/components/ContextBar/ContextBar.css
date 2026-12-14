@@ -44,6 +44,19 @@
   flex: 0 1 auto;
 }
 
+/* 81 (DIAGNOSIS): the account box inside the start slot shrinks under its
+   23.20 symbol-min when the bar runs narrow — the sub bar's back button
+   plus the 200% font scale squeezed the slot below 120, the box overflowed
+   it, and the center name (flex:1, painted after it in order) covered the
+   box's touch zone, so the panel never opened. 23.20's own narrow column
+   («في المساحة الضيقة: الاسم يُقص بـ…») is the rule here: the name rides
+   its one-line ellipsis (the switcher owns that clamp) and the box floors
+   at the touch minimum instead of the content minimum — still a full
+   press target, never an overflow. */
+.mds-context-bar-start .mds-project-switcher {
+  min-width: var(--mds-size-touch-min);
+}
+
 /* End: NotificationsButton then AskButton — Ask is the LAST element
    in the corner (9.1 confirmed order); the pair never shrinks. */
 .mds-context-bar-end {
