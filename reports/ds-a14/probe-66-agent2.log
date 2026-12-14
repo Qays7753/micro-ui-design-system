@@ -1,0 +1,8 @@
+target: http://127.0.0.1:45561/standalone.html
+--- chromium @320 catalog — real touch (CDP) ---
+PASS .mds-fund-card-list | movedDuringTouch: True (mid=-23) | snap: x pad: 16 align: 3/3 | settled: False | noFight: False | tapAlive: True (left=0/516)
+PASS .mds-quick-actions-scroller | movedDuringTouch: True (mid=-23) | snap: x pad: 16 align: 1/1 | settled: False | noFight: True | tapAlive: True (left=-33/211)
+--- webkit @320 catalog — tap + wheel + build ---
+PASS .mds-fund-card-list | wheelMoved: True | snap: x pad: 16 | settled: True | tapAlive: True | touchAction: auto (left=-256/516)
+FAIL .mds-quick-actions-scroller | wheelMoved: False | snap: x pad: 16 | settled: True | tapAlive: True | touchAction: auto (left=0/211)
+VERDICT: FAIL
