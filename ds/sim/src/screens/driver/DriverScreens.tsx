@@ -408,15 +408,17 @@ export function DriverLogScreen() {
   const mine = driverBookings(state);
   const driver = liveDriver(state.bookingDrivers, SIM_DRIVER_ID);
   const [part, setPart] = useState<'deliveries' | 'ratings' | 'balances'>('deliveries');
-  const [filter, setFilter] = useState<string[]>(['الكل']);
+  // الملحق ب (سجلّي): رقائق الحالة تحت المبدّل صارت خلية «الحالة ▾» في
+  // سطر النتيجة — صف أدوات واحد (المبدّل لأجزاء السجل صحيح كما هو).
+  const [statusFilter, setStatusFilter] = useState('الكل');
   const [feePeriod, setFeePeriod] = useState<'month' | 'prevMonth' | 'all'>('month');
 
   const finished = mine.filter((b) => ['done', 'notDone', 'cancelled', 'declined', 'expired'].includes(b.state));
   const filtered = finished.filter((b) => {
-    if (filter.includes('الكل')) return true;
-    if (filter.includes('مكتمل')) return b.state === 'done';
-    if (filter.includes('لم يكتمل')) return b.state === 'notDone';
-    if (filter.includes('ملغى')) return b.state === 'cancelled';
+    if (statusFilter === 'الكل') return true;
+    if (statusFilter === 'مكتمل') return b.state === 'done';
+    if (statusFilter === 'لم يكتمل') return b.state === 'notDone';
+    if (statusFilter === 'ملغى') return b.state === 'cancelled';
     return true;
   });
 
@@ -467,17 +469,44 @@ export function DriverLogScreen() {
       <SegmentedControl leading={parts} value={part} onChange={(v) => setPart(v as typeof part)} label="أجزاء سجلّي" />
       {part === 'deliveries' ? (
         <>
-          <FilterChips
-            leading={[
-              { value: 'الكل', label: 'الكل' },
-              { value: 'مكتمل', label: 'مكتمل' },
-              { value: 'لم يكتمل', label: 'لم يكتمل' },
-              { value: 'ملغى', label: 'ملغى' },
-            ]}
-            value={filter}
-            onChange={(v) => setFilter(v.length ? [v[v.length - 1]!] : ['الكل'])}
-            label="فلتر التوصيلات"
-          />
+          {/* سطر النتيجة: العدد وخلية «الحالة ▾» (الملحق ب) — المبدّل فوقه
+              هو صف الأدوات الوحيد في الشاشة. */}
+          <div className="sim-result-line" role="status" aria-live="polite">
+            <p className="sim-result-line__count">
+              {filtered.length === 0
+                ? 'لا توصيلات'
+                : filtered.length === 1
+                  ? 'توصيلة واحدة'
+                  : filtered.length === 2
+                    ? 'توصيلتان'
+                    : `${filtered.length} توصيلات`}
+            </p>
+            <FilterChips leading={[]}
+              layout="cells"
+              cells={[
+                {
+                  value: statusFilter !== 'الكل' ? `status:${statusFilter}` : 'status',
+                  label: 'الحالة',
+                  selectedLabel: statusFilter !== 'الكل' ? statusFilter : undefined,
+                  menu: {
+                    clearLabel: 'الكل',
+                    options: [
+                      { value: 'status:مكتمل', label: 'مكتمل' },
+                      { value: 'status:لم يكتمل', label: 'لم يكتمل' },
+                      { value: 'status:ملغى', label: 'ملغى' },
+                    ],
+                  },
+                },
+              ]}
+              value={statusFilter !== 'الكل' ? [`status:${statusFilter}`] : []}
+              onChange={(next) => {
+                const hit = next.find((x) => x.startsWith('status:'));
+                setStatusFilter(hit ? hit.slice('status:'.length) : 'الكل');
+              }}
+              label="فلتر حالة التوصيلات"
+              allLabel="الكل"
+            />
+          </div>
           {filtered.length === 0 ? (
             <p className="sim-delivery-empty__line">لا توجد توصيلات بعد.</p>
           ) : (

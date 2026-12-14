@@ -74,14 +74,18 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     await enterReviewer();
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'السائقون')!;
     await press(tab);
-    // الدليل كاملاً بحالاته (مواصفة A-05): عمر وسائد ومهند.
+    // الدليل كاملاً بحالاته (مواصفة A-05): عمر وسائد ومهند — وفلتر الحالة
+    // خلية «الحالة ▾» في سطر النتيجة (الملحق ب) مختارة «مقبول» افتراضاً.
     expect(screen.getAllByText(/عمر الزعبي/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/سائد الحوراني/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('مقبول').length).toBeGreaterThanOrEqual(1);
-    // رقاقة «قيد المراجعة»: مهند المتقدم في طابور A-02 ويظهر هنا بحالته.
-    await press(screen.getByText('قيد المراجعة'));
+    expect(screen.getByRole('button', { name: 'الحالة، مقبول' })).toBeTruthy();
+    // خيار «قيد المراجعة»: مهند المتقدم في طابور A-02 ويظهر هنا بحالته.
+    await press(screen.getByRole('button', { name: 'الحالة، مقبول' }));
+    await press(screen.getByRole('option', { name: /قيد المراجعة/ }));
     expect(screen.getAllByText(/مهند العامري/).length).toBeGreaterThanOrEqual(1);
-    await press(screen.getAllByText('مقبول')[0]!);
+    // الاختيار أغلق القائمة — إعادة فتحها للمسح من أول خيار (الكل).
+    await press(screen.getByRole('button', { name: 'الحالة، قيد المراجعة' }));
+    await press(screen.getByRole('option', { name: 'الكل' }));
     await press(screen.getAllByText(/سائد الحوراني/)[0]!);
     // A-06 سجل السائق: رأسه بترقيمه وتبويباه.
     expect(screen.getByText(/السائق 1055/)).toBeTruthy();

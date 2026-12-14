@@ -73,6 +73,11 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
     // إلى التوصيل ← ملف عمر ← نموذج الحجز (رحلة ر-ص1 نفسها) حتى O-07.
     const tab = screen.getAllByRole('tab').find((b) => b.textContent?.includes('التوصيل'))!;
     await press(tab);
+    // بلاطة QuickActions تعمل بالنقر (بلاطة دليل السائقين — ب2).
+    fireEvent.click(screen.getByRole('button', { name: 'دليل السائقين' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 60));
+    });
     await press(screen.getByText('عمر الزعبي'));
     await press(screen.getByText('احجز عمر الزعبي'));
     const type = (label: RegExp, value: string) => {

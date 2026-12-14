@@ -1761,7 +1761,6 @@ import {
   ApprovePriceSheet,
   ArrivedSheet,
   CancelBookingSheet,
-  FilterSheet,
   NoShowSheet,
   NotArrivedSheet,
   ProblemSheet,
@@ -1793,10 +1792,6 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   // O-02 (خطة 1.2): ورقة الفلاتر الموحدة — ChoiceGrid وCheckbox و«اعرض
   //  {N} سائقاً»؛ الرقاقة التي فتحتها تحدد القسم المقصود فقط (الورقة
   //  واحدة تتناولها كلها).
-  if (state.delivery.filterSheet) {
-    return <FilterSheet onDismiss={() => dispatch({ type: 'delivery/filterSheet', which: null })} />;
-  }
-
   if (listing) {
     return (
       <ListingSheet listing={listing} onDismiss={() => dispatch({ type: 'ui/openListing', id: null })} />

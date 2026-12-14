@@ -38,8 +38,12 @@ async function enterSupplier() {
 describe('SA7ج — the supplier screens (§5.1)', () => {
   test('إعلاناتي: his five listings as real rows with their badge words, and the ActionBar «أضف إعلاناً» (القراران 31 و32)', async () => {
     await enterSupplier();
-    // القرار 32: «عروضي» ← «إعلاناتي» في كل مواضعها.
-    expect(screen.getAllByText('إعلاناتي').length).toBeGreaterThanOrEqual(2); // header + segment
+    // قرار 50 (الملحق ب): المورد بثلاثة تبويبات — «السوق» أولًا (دخول
+    // الدور)، و«إعلاناتي» بشارة العدد، و«المحفوظة».
+    const tabs = screen.getAllByRole('tab');
+    expect(tabs.map((b) => b.textContent?.replace(/[0-9]+/g, ''))).toEqual(['السوق', 'إعلاناتي', 'المحفوظة']);
+    expect(screen.getByRole('tab', { name: /إعلاناتي/ }).getAttribute('aria-label')).toContain('5 إعلاناً');
+    await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
     // القرار 31: فعل الإنشاء في ActionBar أسفل الشاشة (P6.2) لا في الترويسة.
     expect(screen.queryByRole('button', { name: 'عرض جديد' })).toBeNull();
     expect(screen.getByRole('button', { name: 'أضف إعلاناً' })).toBeTruthy();
@@ -53,13 +57,17 @@ describe('SA7ج — the supplier screens (§5.1)', () => {
     expect(screen.getAllByText(/قيد المراجعة/).length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByText(/مرفوض/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('الصور غير واضحة')).toBeTruthy();
-    // No TabBar for the supplier.
-    expect(screen.queryByRole('tablist')).toBeNull();
+    // قرار 50: للمورد TabBar بثلاثة تبويبات (كان بلا شريط).
   });
 
   test('«أضف إعلاناً» (ActionBar) opens the REAL ListingEditor with the real PhotoUploader inside', async () => {
     await enterSupplier();
-    await press(screen.getByRole('button', { name: 'أضف إعلاناً' }));
+    await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
+    // قرار 50 + P6.2: فعل الإنشاء بلاطة QuickActions (تعمل بالنقر).
+    fireEvent.click(screen.getByRole('button', { name: 'أضف إعلاناً' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 60));
+    });
     // المحرر الحقيقي (م1 §5.6): حقوله ومفاتيحه.
     expect(screen.getByText('اسم العرض')).toBeTruthy();
     expect(screen.getByText('العبوة')).toBeTruthy();
@@ -78,14 +86,14 @@ describe('SA7ج — the supplier screens (§5.1)', () => {
     expect(screen.getByText('أضف صورة واحدة على الأقل.')).toBeTruthy();
   });
 
-  test('«السوق» segment: the shared market body with the supplier segments', async () => {
+  test('«السوق» tab (قرار 50): the shared market body, first screen of the role', async () => {
     await enterSupplier();
-    await press(screen.getByText('السوق'));
-    // The 5 visible listings of the shared market.
+    // قرار 50: أفتح على «السوق» — جسم السوق المشترك (بلا مبدّل).
     expect(document.querySelectorAll('.mds-listing-card').length).toBe(5);
     expect(screen.getByPlaceholderText('ابحث في السوق')).toBeTruthy();
-    // The segments stay for the way back to إعلاناتي.
-    await press(screen.getAllByText('إعلاناتي').find((b) => b.closest('button'))!);
+    expect(screen.queryByRole('button', { name: 'أجزاء السوق' })).toBeNull();
+    // والعودة إلى إعلاناته من تبويبه.
+    await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
     expect(screen.getByText('معمول تمر فاخر — علبة 24')).toBeTruthy();
   });
 

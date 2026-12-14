@@ -1,25 +1,17 @@
 /**
- * SupplierScreen — «إعلاناتي» (م1 §5.8 + قاموس السوق، القرار 32: «عروضي»
- * ← «إعلاناتي» و«عرض جديد» ← «أضف إعلاناً»): the SegmentedControl
- * «إعلاناتي» / «السوق» under the header (no TabBar), the supplier's own
- * listings as REAL ObjectRows with the real ListingStatusBadge at each
- * row's end, and the REAL ListingEditor sheet opened from the ActionBar
- * «أضف إعلاناً» (P6.2 — الشاشة فرعية بلا TabBar، فأسفلها لفعلها؛
- * القرار 31). «السوق» reuses the shared market screen without the owner's
- * TabBar.
+ * SupplierScreen — قرار 50 (الملحق أ): المورد بلا مشروع بثلاثة تبويبات
+ * («السوق» أولًا، و«إعلاناتي»، و«المحفوظة») — المبدّل «إعلاناتي /
+ * السوق» حُذف (الملحق ب: ما بقي منه). إعلاناته REAL ObjectRows مع
+ * ListingStatusBadge الحقيقية في نهاية كل صف، وListingEditor الحقيقية
+ * من ActionBar «أضف إعلاناً» (P6.2). «السوق» جسم السوق المشترك.
+ * «المحفوظة» (2.3.3) ليست مبنية بعد — علامة يُركَّب لاحقًا (SA7):
+ * تبويبها موجود والعدد شارة على «إعلاناتي».
  */
-import { ActionBar, EntityMark, ListingStatusBadge, ObjectRow, Section, SegmentedControl, Surface, useAmountVisibility } from '@micro/ds';
-import type { SegmentOption } from '@micro/ds';
+import { EntityMark, ListingStatusBadge, ObjectRow, PlusIcon, QuickActions, Section, Surface, useAmountVisibility } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, moneyText } from '../parts';
+import { ContextBarShell, LaterMark, moneyText } from '../parts';
 import { MarketBody } from '../market/MarketScreen';
-import { SimActionBar } from '../../shell/SimActionBar';
 import type { ListingStatus } from '../../data/types';
-
-const SEGMENTS: readonly SegmentOption[] = [
-  { value: 'myListings', label: 'إعلاناتي' },
-  { value: 'market', label: 'السوق' },
-];
 
 /** The ListingStatusBadge word+tone per status (م1 §5.7). ملاحظة التعديل
  * تحمل المبلغين نصًا، فتُبنى عند الرسم لتتبع إخفاء المبالغ (ف-ح6). */
@@ -33,7 +25,8 @@ const STATUS: Record<ListingStatus, { label: string; note: string }> = {
 export function SupplierScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const part = state.ui.screen === 'market' ? 'market' : 'myListings';
+  const screen = state.ui.screen;
+  const part = screen === 'market' ? 'market' : screen === 'savedListings' ? 'savedListings' : 'myListings';
   // ف-ح6: إخفاء المبالغ يسري على أرقام سطور العروض النصية أيضًا (23.22).
   const { hidden } = useAmountVisibility();
   const hideText = (t: string): string => (hidden ? '••••' : t);
@@ -42,18 +35,25 @@ export function SupplierScreen() {
   const mine = state.listings.filter((l) => l.supplier === 'مخبز الأصيل للجملة');
 
   if (part === 'market') {
-    // §5.1: «السوق» كتبويب السوق عند المالك — with the supplier's segments.
+    // §5.1 + قرار 50: «السوق» تبويب المورد الأول — بلا مبدّل.
     return (
       <div className="sim-screen" data-sim-screen-body="market">
-        <ContextBarShell />
-        <SegmentedControl
-          leading={SEGMENTS}
-          value={part}
-          onChange={(v) => dispatch({ type: 'ui/navigate', screen: v === 'market' ? 'market' : 'myListings' })}
-          label="أجزاء السوق"
-        />
+        <ContextBarShell variant="main" />
         <div className="sim-screen__body">
           <MarketBody />
+        </div>
+      </div>
+    );
+  }
+
+  if (part === 'savedListings') {
+    // قرار 50: تبويب «المحفوظة» (2.3.3) — شاشة السوق تُبنى في S-سوق؛
+    // علامة يُركَّب لاحقًا في مكانها (SA7 — لا بديل مبتدع).
+    return (
+      <div className="sim-screen" data-sim-screen-body="savedListings">
+        <ContextBarShell backTo="السوق" />
+        <div className="sim-screen__body">
+          <LaterMark name="saved-listings" note="قائمة «المحفوظة» من شاشات السوق (2.3.3) — تُبنى في S-سوق" />
         </div>
       </div>
     );
@@ -65,12 +65,6 @@ export function SupplierScreen() {
       {/* القرار 39 (L7): اسم الشاشة في مربع الشريط (h1 الوحيد) — بلا
           PageHeader يكرره. فعل الإنشاء في ActionBar أسفل الشاشة (P6.2،
           والقراران 31 و32: «أضف إعلاناً»). */}
-      <SegmentedControl
-        leading={SEGMENTS}
-        value={part}
-        onChange={(v) => dispatch({ type: 'ui/navigate', screen: v === 'market' ? 'market' : 'myListings' })}
-        label="أجزاء السوق"
-      />
       <div className="sim-screen__body">
         <Section label="إعلاناتي" caption={mine.length} data-section-kind="now" data-primary="">
           {/* أ14/ق1: سطح التركيز الواحد للشاشة المحورية على قسم now —
@@ -114,15 +108,18 @@ export function SupplierScreen() {
               تفاصيل الإعلان نفسها (editListing) — وActionBar «أضف
               إعلاناً» أسفل الشاشة يفتح إنشاءه الكامل. */}
         </Section>
-        {/* P6.2 (القراران 31 و32): فعل إنشاء الإعلان في شريط ثابت أسفل
-            الشاشة — الشاشة فرعية بلا TabBar. SimActionBar يقيس ارتفاعه
-            فيحجز نهاية الجسم مساحته (آخر المحتوى فوقه بها). */}
-        <SimActionBar>
-          <ActionBar
-            label="أضف إعلاناً"
-            onPress={() => dispatch({ type: 'ui/openSheet', id: 'newListing' })}
-          />
-        </SimActionBar>
+        {/* P6.2 (القراران 31 و32) + قرار 50: إعلاناتي صارت تبويبًا، وشاشة
+            التبويب لا تحمل ActionBar (P6.2) — فعل الإنشاء بلاطة مميزة في
+            شبكة QuickActions (MAIN-SCREENS 3.3) حتى تبني S-سوق شبكة M-01
+            الثلاثية على جسم السوق. */}
+        <QuickActions
+          layout="grid"
+          label="أفعال إعلاناتي"
+          items={[
+            { value: 'new', label: 'أضف إعلاناً', icon: <PlusIcon />, featured: true },
+          ]}
+          onPress={() => dispatch({ type: 'ui/openSheet', id: 'newListing' })}
+        />
       </div>
     </div>
   );

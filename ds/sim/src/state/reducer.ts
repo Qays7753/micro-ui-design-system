@@ -700,10 +700,8 @@ export function reducer(state: SimState, action: SimAction): SimState {
 
     // ── المجموعة 4 (التوصيل 3.3 — PLAN-DELIVERY §4ب): الشريحة كاملة
     //    عند مخفّضها (انتقالات 4.5 + واجهة O/D/V العابرة). ──
-    case 'delivery/segment':
     case 'delivery/filters':
     case 'delivery/filtersClear':
-    case 'delivery/filterSheet':
     case 'delivery/openDriver':
     case 'delivery/openBooking':
     case 'delivery/driverSegment':

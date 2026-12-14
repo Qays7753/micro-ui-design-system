@@ -210,28 +210,34 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(document.querySelector('.mds-month-grid')).toBeTruthy();
   });
 
-  test('التوصيل (المجموعة 4): المبدّل والدليل ثم حجوزاتي بصفوف القرار والأجندة', async () => {
+  test('التوصيل (المجموعة 4): حجوزاتي أولًا بأفعالها الثلاثة، والدليل شاشة فرعية بخلاياه (ب2/ب1)', async () => {
     await enterOwner();
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
     await press(tab);
-    // O-01: شاشة تصفح — المبدّل «السائقون/حجوزاتي» والفلاتر وسطر النتيجة
-    // وشبكة DriverCard الحقيقية، وبطاقة «قدّم كسائق» آخر القائمة.
-    expect(screen.getAllByText('السائقون').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('حجوزاتي')).toBeTruthy();
-    expect(screen.getByText('من: أي محافظة')).toBeTruthy();
-    expect(document.querySelectorAll('.mds-driver-card').length).toBe(2);
-    expect(screen.getByText('هل تعمل سائقاً؟')).toBeTruthy();
-    // O-09: البطل «بانتظار قرارك» والأساسي «احجز توصيلاً» وصفوف القرار
-    // بأزرارها المباشرة وأجندة القادمة.
-    await press(screen.getAllByText('حجوزاتي').find((b) => b.closest('button'))!);
+    // O-09 (ب2): الشاشة الأولى — البطل وصفوف القرار والأجندة، بلا مبدّل.
     expect(screen.getAllByText('بانتظار قرارك').length).toBeGreaterThanOrEqual(1);
-    // P6.1 + القرار 37: الأول secondary tone="anchor" (في الشاشة بطلاً).
-    expect(screen.getByRole('button', { name: 'احجز توصيلاً' }).className).toContain('mds-button--tone-anchor');
+    // أفعالها QuickActions grid من 3: «احجز توصيلاً» المميز أولًا (MAIN-SCREENS
+    // 3.3: البلاطة المميزة برسم التمييز لا بـtone-anchor — زرّا الصف مهجوران).
+    const book = screen.getByRole('button', { name: 'احجز توصيلاً' });
+    expect(book.className).toContain('mds-quick-actions-tile--featured');
+    expect(screen.getByRole('button', { name: 'دليل السائقين' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'مبالغ لدى السائقين' })).toBeTruthy();
     expect(screen.getByText('يطلب عمر الزعبي 3.500 د')).toBeTruthy();
     expect(screen.getAllByText('وافق').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('سلّم عمر الزعبي الغرض إلى سلمى الحوراني')).toBeTruthy();
     expect(screen.getByText('القادمة')).toBeTruthy();
     expect(screen.getByText('المنتهية')).toBeTruthy();
+    // O-01 (ب2): الدليل شاشة فرعية — الخلايا وسطر النتيجة وشبكة DriverCard
+    // الحقيقية، وبطاقة «قدّم كسائق» آخر القائمة.
+    // بلاطة QuickActions تعمل بالنقر (بلاطة دليل السائقين — ب2).
+    fireEvent.click(screen.getByRole('button', { name: 'دليل السائقين' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 60));
+    });
+    expect(screen.getByRole('button', { name: 'من، الكل' })).toBeTruthy();
+    expect(screen.getByText('سائقان يطابقان')).toBeTruthy();
+    expect(document.querySelectorAll('.mds-driver-card').length).toBe(2);
+    expect(screen.getByText('هل تعمل سائقاً؟')).toBeTruthy();
   });
 
   test('السوق: the 5 visible listings in the grid, the search narrows it', async () => {

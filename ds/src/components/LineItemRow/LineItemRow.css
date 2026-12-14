@@ -20,9 +20,16 @@
   line-height: var(--mds-type-body-strong-line);
   font-weight: var(--mds-type-body-strong-weight);
   color: var(--mds-color-text-primary);
-  white-space: nowrap;
+  /* C2.1 (#67-5): the row's title rides quality.title-max-lines (2)
+     lines before «…» — MANAGE §2.5's one-line-at-100% reading yielded to
+     the standard's own rule (the standard supersedes item by item), and
+     the measured 200% clip («فستان سهرة» cut at 92px on 320) hid the
+     sample's own information before exhausting the two lines the title
+     owns. Two lines, then «…»; the DOM text stays whole for AT. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--mds-quality-title-max-lines);
   overflow: hidden;
-  text-overflow: ellipsis;
   flex: 1;
   min-width: 0;
 }

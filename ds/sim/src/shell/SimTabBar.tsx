@@ -16,7 +16,7 @@ import { useEffect, useRef, type ComponentType, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { OwnerTabBar, ReviewerTabBar } from '../screens/parts';
 import type { Screen } from '../state/types';
-import { TabBar, TabBarTab, HistoryIcon, NavDeliveryIcon, NavOrdersIcon, ProfileIcon } from '@micro/ds';
+import { TabBar, TabBarTab, HistoryIcon, ListingsIcon, NavDeliveryIcon, NavMarketIcon, NavOrdersIcon, ProfileIcon, SaveIcon } from '@micro/ds';
 import type { IconSize } from '@micro/ds';
 import { needsDriverUpdate } from '../delivery/parts';
 import { scrollToTopOf } from '../motion/scrollRestore';
@@ -26,6 +26,8 @@ import { scrollToTopOf } from '../motion/scrollRestore';
 const OWNER_TABS: readonly Screen[] = ['today', 'finance', 'orders', 'delivery', 'market'];
 /** شاشات المراجع ذات التبويبات. */
 const REVIEWER_TABS: readonly Screen[] = ['review', 'reports', 'drivers', 'deliveryAdmin'];
+/** شاشات المورد ذات التبويبات (قرار 50: ثلاثة تبويبات — «السوق» أولًا). */
+const SUPPLIER_TABS: readonly Screen[] = ['market', 'myListings', 'savedListings'];
 /** شاشات السائق ذات التبويبات (المجموعة 4 — 9.0: أربعة تبويبات). */
 const DRIVER_TABS: readonly Screen[] = ['driverOrders', 'myJobs', 'driverLog', 'driverMine'];
 
@@ -71,6 +73,51 @@ function DriverTabBar() {
       badgeLabel: state.ui.driverRatingsUnread ? 'سجلّي، تقييم جديد لم تره' : undefined,
     },
     { key: 'driverMine', label: 'ملفي', icon: ProfileIcon },
+  ];
+  const index = Math.max(0, items.findIndex((i) => i.key === state.ui.screen));
+  return (
+    <TabBar value={index} onChange={(i) => dispatch({ type: 'ui/navigate', screen: items[i]!.key })}>
+      {items.map((item, i) => (
+        <TabBarTab
+          key={item.key}
+          label={item.label}
+          icon={item.icon}
+          badge={item.badge}
+          badgeLabel={item.badgeLabel}
+          selected={i === index}
+          onPress={() => {
+            if (item.key === state.ui.screen) scrollToTopOf(item.key);
+            else dispatch({ type: 'ui/navigate', screen: item.key });
+          }}
+        />
+      ))}
+    </TabBar>
+  );
+}
+
+/** شريط تبويبات المورد (قرار 50): «السوق» و«إعلاناتي» و«المحفوظة» —
+ *  العدد شارة على «إعلاناتي» (تُرى من أي شاشة)، وبلا أي شارة على
+ *  الباقيين. */
+function SupplierTabBar() {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const mine = state.listings.filter((l) => l.supplier === 'مخبز الأصيل للجملة');
+  const items: Array<{
+    key: Screen;
+    label: string;
+    icon: ComponentType<{ size?: IconSize; weight?: 'regular' | 'fill'; className?: string }>;
+    badge?: number;
+    badgeLabel?: string;
+  }> = [
+    { key: 'market', label: 'السوق', icon: NavMarketIcon },
+    {
+      key: 'myListings',
+      label: 'إعلاناتي',
+      icon: ListingsIcon,
+      badge: mine.length || undefined,
+      badgeLabel: mine.length ? `إعلاناتي، ${mine.length} إعلاناً` : undefined,
+    },
+    { key: 'savedListings', label: 'المحفوظة', icon: SaveIcon },
   ];
   const index = Math.max(0, items.findIndex((i) => i.key === state.ui.screen));
   return (
@@ -141,6 +188,9 @@ export function SimTabBar() {
   }
   if (role === 'reviewer' && REVIEWER_TABS.includes(ui.screen)) {
     return <TabBarHost key="reviewer"><ReviewerTabBar /></TabBarHost>;
+  }
+  if (role === 'supplier' && SUPPLIER_TABS.includes(ui.screen)) {
+    return <TabBarHost key="supplier"><SupplierTabBar /></TabBarHost>;
   }
   return null;
 }

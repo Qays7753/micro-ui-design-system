@@ -297,7 +297,15 @@ OVERLAYS_JS = """
   const searching = Array.from(document.querySelectorAll('.mds-context-bar--searching'))
     .filter(vis)
     .map(() => 'context-search@');
-  return searching.concat(
+  // The filter dropdown (ADDENDUM-B 1ج): role="presentation" by design —
+  // a transparent full-inset layer whose own pointerdown closes ONLY the
+  // menu (it never presses what sits under it). It covers the page below,
+  // so a probe under it can never answer; it joins the overlay set and the
+  // isolation below closes it the USER'S way (the outside press).
+  const menus = Array.from(document.querySelectorAll('.mds-filter-menu'))
+    .filter(vis)
+    .map(() => 'filter-menu@');
+  return searching.concat(menus,
     Array.from(document.querySelectorAll('[role="dialog"], [class*="mds-confirm"]'))
     .filter(el => el.closest('.lab-sheet-stage') === null && vis(el))
     .map(el => {
@@ -317,7 +325,7 @@ ISOLATE_JS = """
 async () => {
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   const vis = (el) => el.getClientRects().length > 0;
-  const openOverlays = () => Array.from(document.querySelectorAll('[role="dialog"], .mds-side-panel, [class*="mds-confirm"], .mds-context-bar--searching'))
+  const openOverlays = () => Array.from(document.querySelectorAll('[role="dialog"], .mds-side-panel, [class*="mds-confirm"], .mds-context-bar--searching, .mds-filter-menu'))
     .filter(el => el.closest('.lab-sheet-stage') === null && vis(el));
   // Order matters (the flapping-violations lesson): a window-level
   // Escape is heard by EVERY mounted Sheet — including the lab's inline
@@ -351,6 +359,16 @@ async () => {
         await sleep(450);
       }
     }
+    // 0) The filter dropdown closes the USER'S way first: a pointerdown
+    //    on its transparent layer (the component's own close path — the
+    //    layer swallows the press and closes ONLY the menu, never
+    //    pressing what sits under it). No scrim, no Escape needed.
+    for (const menu of Array.from(document.querySelectorAll('.mds-filter-menu')).filter(vis)) {
+      const o = { bubbles: true, cancelable: true, composed: true, pointerId: 1, isPrimary: true, pointerType: 'touch', clientX: 1, clientY: 1 };
+      menu.dispatchEvent(new PointerEvent('pointerdown', o));
+      menu.dispatchEvent(new PointerEvent('pointerup', o));
+    }
+    await sleep(200);
     // 1) A real tap on the BACKDROP — the scrim is a CHILD of the dialog
     //    (the real sheet anatomy: fixed full-inset root, the scrim child
     //    behind the panel). React's handler sits on the scrim child, so
@@ -494,6 +512,16 @@ def run(gate: Gate, target, args):
                             problems.append(
                                 f"<{el['tag']}> «{el['text']}» shows no :active style change "
                                 "(23.2: الضغط يغيّر الخلفية/الشكل)")
+                            if os.environ.get("DS_STATES_DEBUG"):
+                                # diagnosis only — no measurement changes
+                                print(f"DBG active «{el['text']}» i={el['i']} sec={el['sec']} tag={el['tag']}", flush=True)
+                                print(f"  base   = {base}", flush=True)
+                                print(f"  active = {active}", flush=True)
+                                live = page.evaluate(
+                                    "(args) => { let el = document.querySelector(`[data-ds-state-probe=\"${args.i}\"]`);"
+                                    "if (!el && args.path) { el = document.querySelector(args.path); }"
+                                    "return el ? (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 32) + '/' + el.closest('section[id]')?.id : null; }", arg)
+                                print(f"  live   = {live}", flush=True)
                         # --- Per-press isolation: a press that OPENED a new
                         # overlay must be closed the user's way (Escape, then
                         # the backdrop) and the exit motion waited out, so the

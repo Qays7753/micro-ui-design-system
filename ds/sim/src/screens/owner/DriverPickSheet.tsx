@@ -75,9 +75,8 @@ export function openOrderSelection(
     type: 'delivery/filters',
     patch: { from: fromGovernorate, to: order.location?.governorate ?? '' },
   });
-  dispatch({ type: 'delivery/segment', segment: 'drivers' });
-  // الطريق من شاشة الطلبات: التبويب نفسه يفتح الدليل بوضع الاختيار.
-  dispatch({ type: 'ui/navigate', screen: 'delivery', kind: 'tab' });
+  // ب2: الدليل شاشة فرعية — يفتح بوضع الاختيار من طريق الطلب.
+  dispatch({ type: 'ui/navigate', screen: 'driverDirectory', kind: 'forward' });
 }
 
 /** صف سائق واحد في O-14: صورة واسم وتقييم، وسعر الطريق إن عُرف. */

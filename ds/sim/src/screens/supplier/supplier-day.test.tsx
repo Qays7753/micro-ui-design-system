@@ -37,7 +37,11 @@ async function supplier() {
 describe('جولة المستخدم — المورد ينشر ويعدّل', () => {
   test('ر5.2: إعلان جديد (ActionBar «أضف إعلاناً» — القراران 31 و32) بشرائحه وصورته يذهب قيد المراجعة', async () => {
     await supplier();
-    await press(screen.getByRole('button', { name: 'أضف إعلاناً' }));
+    await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'أضف إعلاناً' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 60));
+    });
     // المحرر الحقيقي: حقوله بمعجمه، والصور برافعها، والشرائح بمنشئها.
     type(/اسم العرض/, 'طحين أسمر 25 كغ');
     type(/العبوة/, 'كيس');
@@ -72,6 +76,7 @@ describe('جولة المستخدم — المورد ينشر ويعدّل', () 
 
   test('تعديل سعر عرض منشور — المحرر الحقيقي معبأ والتعديل للمراجعة', async () => {
     await supplier();
+    await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
     // افتح ع1 (معتمد) ثم «عدّل العرض»
     await press(screen.getAllByText('طحين أبيض فاخر 50 كغ')[0]!);
     await press(screen.getByText('عدّل العرض'));
