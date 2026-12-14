@@ -29,8 +29,6 @@
   display: flex;
   align-items: center;
   gap: var(--mds-layout-chip-gap);
-  /* L9 (#66): the chip's start is the strip's snap point. */
-  scroll-snap-align: start;
   width: max-content;
 }
 
@@ -39,6 +37,12 @@
    hairline surface-edge. Content: icon 20 brand-text, 8 gap, one-line
    label-strong. */
 .mds-quick-actions-chip {
+  /* 92 (L9/البند 66): EACH chip is the strip's snap point — the snap used
+     to ride the ONE wrapper element (a single 499px child), so a wheel
+     flick always fell back to left=0 and a drag never settled on a chip
+     line; on the chips themselves the strip stops on the chip's start
+     (the probe's alignment read: −33 was never a chip start before). */
+  scroll-snap-align: start;
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
