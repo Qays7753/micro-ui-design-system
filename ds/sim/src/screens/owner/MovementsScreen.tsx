@@ -7,7 +7,7 @@
  * S2 (L3/P6.2): «عملية جديدة» في ActionBar أسفل الشاشة — الشاشة بلا
  * TabBar فأسفلها لفعلها؛ لا فعل إنشاء في PageHeader (L3 بند 4).
  */
-import { ActionBar, FilterChips, Money, MovementRow, SearchField, TransferRow } from '@micro/ds';
+import { ActionBar, FilterChips, Money, MovementRow, SearchField, Surface, TransferRow } from '@micro/ds';
 import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -88,7 +88,9 @@ export function MovementsScreen() {
               <span className="sim-mov-head__date">{dateDisplay(group.date) ?? group.date}</span>
               <Money className="sim-mov-head__sum" value={moneyText(groupNet(group.list))} />
             </div>
-            <div className="sim-rows">
+            {/* L4/P1 (الفحص 6): الصفوف داخل سطح — لا صف يتيم خارج Surface. */}
+            <Surface>
+              <div className="sim-rows">
               {group.list.map((m) =>
                 m.type === 'transfer' ? (
                   <TransferRow
@@ -112,7 +114,8 @@ export function MovementsScreen() {
                   />
                 ),
               )}
-            </div>
+              </div>
+            </Surface>
           </div>
         ))
       ) : null}

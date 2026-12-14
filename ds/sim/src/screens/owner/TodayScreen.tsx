@@ -378,13 +378,14 @@ export function TodayScreen() {
                 </Surface>
               }
               bare={
-                <OrderRow
+                <Surface><OrderRow
                   mode="compact"
                   label={overdueOrders[0]!.customer}
                   caption={[overdueOrders[0]!.content, `طلب ${overdueOrders[0]!.id}`, overdueOrders[0]!.dueDate ? dateDisplay(overdueOrders[0]!.dueDate)! : '—'].filter(Boolean)}
                   status={{ label: 'متأخر', tone: 'waiting' }}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${overdueOrders[0]!.id}` })}
                 />
+              </Surface>
               }
             />
           </Section>
@@ -407,12 +408,13 @@ export function TodayScreen() {
                 </Surface>
               }
               bare={
-                <BalanceRow
+                <Surface><BalanceRow
                   label={overdueReceivables[0]!.party}
                   caption={`${DEBT_KIND_WORDS[overdueReceivables[0]!.kind]} · ${debtAgeWord(overdueReceivables[0]!.since)}`}
                   amount={moneyText(overdueReceivables[0]!.remaining)}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${overdueReceivables[0]!.id}` })}
                 />
+              </Surface>
               }
             />
           </Section>
@@ -440,13 +442,14 @@ export function TodayScreen() {
                 </Surface>
               }
               bare={
-                <OrderRow
+                <Surface><OrderRow
                   mode="compact"
                   label={todayAndTomorrow[0]!.customer}
                   caption={[todayAndTomorrow[0]!.content, `طلب ${todayAndTomorrow[0]!.id}`, todayAndTomorrow[0]!.time ? time12(todayAndTomorrow[0]!.time)! : '—'].filter(Boolean)}
                   status={{ label: 'مجدول', tone: 'info' }}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${todayAndTomorrow[0]!.id}` })}
                 />
+              </Surface>
               }
             />
           </Section>

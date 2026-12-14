@@ -6,6 +6,8 @@
  * internal marker with its live queue data; the TabBar carries the three
  * tabs.
  */
+// C5/القرار 33 (الفحص 10): صفوف طابور المراجعة والبلاغات تشغيلية —
+// لا علامة كيان حرفية فيها (الأدلة والحساب وحدها).
 import { EmptyState, EntityMark, FilterChips, ObjectRow, ReportItem, ReviewQueueItem, SearchField, Section, StatusBadge, Surface, useAmountVisibility } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -63,8 +65,7 @@ export function ReviewScreen() {
                     caption={item.line.split(' · ').slice(1, -1).join(' · ')}
                     age={item.line.split(' · ').at(-1)}
                     unread
-                    leading={<EntityMark value={item.ref} />}
-                    onPress={() => dispatch({ type: 'ui/openSheet', id: `decision:${item.ref}` })}
+                                        onPress={() => dispatch({ type: 'ui/openSheet', id: `decision:${item.ref}` })}
                   />
                 ))}
               </div>
@@ -102,8 +103,7 @@ export function ReportsScreen() {
                   label={item.line.split(' · ')[0]!}
                   caption={item.line.split(' · ')[1] ?? ''}
                   value={3}
-                  leading={<EntityMark value={item.ref} />}
-                  onPress={() => dispatch({ type: 'ui/openSheet', id: `reports:${item.ref}` })}
+                                    onPress={() => dispatch({ type: 'ui/openSheet', id: `reports:${item.ref}` })}
                 />
               ))}
             </div>

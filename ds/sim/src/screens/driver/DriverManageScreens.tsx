@@ -78,16 +78,19 @@ export function DriverPricesScreen() {
           </div>
         </Surface>
         {rows.length ? (
-          <div className="sim-rows">
-            {rows.map((r, i) => (
-              <ObjectRow
-                key={`${r.from}-${r.to}-${i}`}
-                label={`${r.from} ← ${r.to}`}
-                value={<Money value={moneyText(r.amount)} mode="compact" />}
-                onPress={() => setRows(rows.filter((_, x) => x !== i))}
-              />
-            ))}
-          </div>
+          /* L4/P1 (الفحص 6): الصفوف داخل سطح — لا صف يتيم خارج Surface. */
+          <Surface>
+            <div className="sim-rows">
+              {rows.map((r, i) => (
+                <ObjectRow
+                  key={`${r.from}-${r.to}-${i}`}
+                  label={`${r.from} ← ${r.to}`}
+                  value={<Money value={moneyText(r.amount)} mode="compact" />}
+                  onPress={() => setRows(rows.filter((_, x) => x !== i))}
+                />
+              ))}
+            </div>
+          </Surface>
         ) : (
           <p className="sim-apply-line">لا أسعار لطرق بعد.</p>
         )}

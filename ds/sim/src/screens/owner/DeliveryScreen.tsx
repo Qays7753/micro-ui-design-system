@@ -574,21 +574,24 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
 
       {past.length ? (
         <Section label="مضى يومها">
-          <div className="sim-rows">
-            {past.map((b) => (
-              <BookingRowView
-                key={b.id}
-                b={b}
-                viewer="owner"
-                drivers={state.bookingDrivers}
-                attention={needsIds.has(b.id)}
-                onPress={() => {
-                  dispatch({ type: 'delivery/openBooking', id: b.id });
-                  dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
-                }}
-              />
-            ))}
-          </div>
+          {/* L4/P1 (الفحص 6): الصفوف داخل سطح — لا صف يتيم خارج Surface. */}
+          <Surface>
+            <div className="sim-rows">
+              {past.map((b) => (
+                <BookingRowView
+                  key={b.id}
+                  b={b}
+                  viewer="owner"
+                  drivers={state.bookingDrivers}
+                  attention={needsIds.has(b.id)}
+                  onPress={() => {
+                    dispatch({ type: 'delivery/openBooking', id: b.id });
+                    dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
+                  }}
+                />
+              ))}
+            </div>
+          </Surface>
         </Section>
       ) : null}
 
@@ -675,8 +678,11 @@ function NeedsRow({ row, driver, decision }: { row: ReturnType<typeof needsDecis
   const isRatingRow = row.action === null && row.card === 'ص13';
   return (
     <div className="sim-needs-row">
+      {/* C5/القرار 33 (الفحص 10): صورة الشخص في صفوف القرار هي الاستثناء
+          الموثق — وبلا صورة لا علامة أصلا (لا حرفا): العلامة الحرفية
+          احتُسبت مخالفة في الجولة الختامية. */}
       <ObjectRow
-        leading={<EntityMark src={driver ? driverPhoto(driver) : undefined} value={name} />}
+        leading={driver ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
         label={row.sentence}
         caption={row.under ?? undefined}
         trailing={isRatingRow ? <RatingStars mode="display" value={0} /> : undefined}

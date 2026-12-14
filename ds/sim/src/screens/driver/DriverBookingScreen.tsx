@@ -10,13 +10,13 @@
 import {
   ContextBar,
   ContactBar,
-  EntityMark,
   IconButton,
   MoreIcon,
   ObjectRow,
   Section,
   Sheet,
   StatusBadge,
+  Surface,
   Well,
   BackIcon,
 } from '@micro/ds';
@@ -137,13 +137,16 @@ export function DriverBookingScreen() {
           </p>
         ) : null}
 
-        {/* قسم المشروع أولًا (13.4.2). */}
+        {/* قسم المشروع أولًا (13.4.2) — L4/P1 (الفحص 6): الصف داخل سطح؛
+            وC5/القرار 33 (الفحص 10): صف تشغيلي بلا علامة كيان (لا حرف
+            المشروع — الأدلة والحساب وحدها). */}
         <Section label="المشروع">
-          <ObjectRow
-            leading={<EntityMark value={project} />}
-            label={project}
-            caption="صاحب المشروع"
-          />
+          <Surface>
+            <ObjectRow
+              label={project}
+              caption="صاحب المشروع"
+            />
+          </Surface>
           <ContactBarOf phone={projectPhoneOf(b)} name={project} message={waMessage} density="large" />
         </Section>
 

@@ -226,7 +226,6 @@ export function AdminDriverRequestsScreen() {
                   'source' in a ? (
                     <ObjectRow
                       key={a.id}
-                      leading={<EntityMark value={a.name} />}
                       label={a.name}
                       caption={`مقدّم ${a.since} · ${a.vehicleKind} · ${a.region}`}
                       trailing={
@@ -244,7 +243,6 @@ export function AdminDriverRequestsScreen() {
                   ) : (
                     <ObjectRow
                       key={a.id}
-                      leading={<EntityMark value={a.name} />}
                       label={a.name}
                       caption={a.line}
                       trailing={<StatusBadge tone="waiting" label="تعديل" />}
@@ -440,7 +438,7 @@ export function AdminDriverReviewScreen() {
           <Surface>
             <div className="sim-rows">
               <ObjectRow
-                leading={<EntityMark src={photoDriver ? driverPhoto(photoDriver) : undefined} value={applicant.name} />}
+                leading={photoDriver ? <EntityMark src={driverPhoto(photoDriver)} value={applicant.name} /> : undefined}
                 label={applicant.source === 'simApply' && state.driverApply.photo ? 'صورة شخصية مرفوعة' : applicant.source === 'simApply' ? 'بلا صورة بعد' : 'صورة شخصية'}
                 caption={applicant.source === 'simApply' && !state.driverApply.photo ? 'يمكن قبوله وإكمالها لاحقاً.' : undefined}
               />
@@ -638,6 +636,8 @@ export function AdminDriverRecordScreen() {
           bookings.length === 0 ? (
             <EmptyState label="لا حجوزات لهذا السائق." />
           ) : (
+            <Surface>
+            {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
             <div className="sim-rows">
               {bookings.map((b) => (
                 <ObjectRow
@@ -656,10 +656,13 @@ export function AdminDriverRecordScreen() {
                 />
               ))}
             </div>
+            </Surface>
           )
         ) : reviews.length === 0 ? (
           <EmptyState label="لا تقييمات بعد." />
         ) : (
+          <Surface>
+          {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
           <div className="sim-rows">
             {reviews.map((r, i) => (
               <ObjectRow
@@ -670,6 +673,7 @@ export function AdminDriverRecordScreen() {
               />
             ))}
           </div>
+          </Surface>
         )}
       </div>
       {confirmRestore ? (
@@ -860,6 +864,8 @@ export function AdminHoldingsScreen() {
         {total === 0 ? (
           <EmptyState label="لا شيء لدى الإدارة الآن." />
         ) : (
+          <Surface>
+          {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
           <div className="sim-rows">
             {showHoldings
               ? holdings.map((b) => (
@@ -909,6 +915,7 @@ export function AdminHoldingsScreen() {
                 ))
               : null}
           </div>
+          </Surface>
         )}
       </div>
       {openReport !== null && reports[openReport] ? (
@@ -1236,6 +1243,8 @@ export function AdminProjectScreen() {
           bookings.length === 0 ? (
             <EmptyState label="لا حجوزات لهذا المشروع." />
           ) : (
+            <Surface>
+            {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
             <div className="sim-rows">
               {bookings.map((b) => (
                 <ObjectRow
@@ -1253,6 +1262,7 @@ export function AdminProjectScreen() {
                 />
               ))}
             </div>
+            </Surface>
           )
         ) : part === 'signals' ? (
           signal && !ignored ? (
@@ -1270,11 +1280,14 @@ export function AdminProjectScreen() {
         ) : log.length === 0 ? (
           <EmptyState label="لا سجل إدارة بعد." />
         ) : (
+          <Surface>
+          {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
           <div className="sim-rows">
             {log.map((line, i) => (
               <ObjectRow key={i} label={line} />
             ))}
           </div>
+          </Surface>
         )}
 
         {/* صفحة فحص الإيقاف (بمنطق A-07 — مواصفة A-15). */}

@@ -7,7 +7,7 @@
  * «المحفوظة» (2.3.3) ليست مبنية بعد — علامة يُركَّب لاحقًا (SA7):
  * تبويبها موجود والعدد شارة على «إعلاناتي».
  */
-import { EntityMark, ListingStatusBadge, ObjectRow, PlusIcon, QuickActions, Section, Surface, useAmountVisibility } from '@micro/ds';
+import { ListingStatusBadge, ObjectRow, PlusIcon, QuickActions, Section, Surface, useAmountVisibility } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, LaterMark, moneyText } from '../parts';
 import { MarketBody } from '../market/MarketScreen';
@@ -83,8 +83,7 @@ export function SupplierScreen() {
                     <ObjectRow
                       label={l.title}
                       caption={`${price} / ${l.minOrder}${l.since ? ` · منذ ${l.since}` : ''}`}
-                      leading={<EntityMark value={l.title} />}
-                      onPress={() => dispatch({ type: 'ui/openListing', id: l.id })}
+                                            onPress={() => dispatch({ type: 'ui/openListing', id: l.id })}
                     />
                     {/* ListingStatusBadge الحقيقية: حالة الإشراف بنغمتها،
                         وسبب الرفض سطرها الإلزامي، وملاحظة التعديل تظل نصية. */}

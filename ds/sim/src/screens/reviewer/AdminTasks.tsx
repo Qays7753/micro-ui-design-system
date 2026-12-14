@@ -40,6 +40,8 @@ import { driverPhoto, liveDriver } from '../../delivery/parts';
 /* ── A-11: الإشارات المتكررة ────────────────────────────────────────── */
 
 export function AdminSignalsScreen() {
+  // C5/القرار 33 (الفحص 10): صورة الشخص هي الاستثناء الموثق في صفوف
+  // الإشارة — وبلا صورة لا علامة أصلا (لا حرفا).
   const state = useSim();
   const dispatch = useSimDispatch();
   const rows = ADMIN_SIGNALS.filter((s) => !state.admin.ignoredSignals.includes(s.ref));
@@ -68,7 +70,7 @@ export function AdminSignalsScreen() {
                 return (
                   <ObjectRow
                     key={s.ref}
-                    leading={<EntityMark src={driver ? driverPhoto(driver) : undefined} value={name} />}
+                    leading={driver ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
                     label={name}
                     caption={`${s.signals} إشارة خلال 30 يوماً · ${s.bookings} حجزاً في الفترة`}
                     trailing={<StatusBadge tone={s.signals >= 3 ? 'problem' : 'waiting'} label={`${s.signals} إشارات`} />}
@@ -161,7 +163,7 @@ export function AdminDocsScreen() {
                 return (
                   <ObjectRow
                     key={`${d.driverId}:${d.kind}`}
-                    leading={<EntityMark src={driver ? driverPhoto(driver) : undefined} value={driver?.name ?? d.driverId} />}
+                    leading={driver ? <EntityMark src={driverPhoto(driver)} value={driver.name} /> : undefined}
                     label={`${driver?.name ?? d.driverId} · ${d.kind}`}
                     caption={d.days < 0 ? `منتهية منذ ${Math.abs(d.days)} يوماً` : `تنتهي ${dayDisplay(d.expiresOn)}`}
                     trailing={<StatusBadge tone={d.days < 0 ? 'problem' : 'waiting'} label={d.days < 0 ? 'منتهية' : `${d.days} يوماً`} />}
@@ -238,11 +240,14 @@ export function AdminRoadScreen() {
           </Surface>
         )}
         <Section label="التالي">
-          <ObjectRow
-            label="دعوات السائقين"
-            caption="أرسل دعوات للسائقين على هذه الطرق (A-17)."
-            onPress={() => dispatch({ type: 'ui/openSheet', id: 'adminInvites' })}
-          />
+          {/* L4/P1 (الفحص 6): الصف داخل سطح. */}
+          <Surface>
+            <ObjectRow
+              label="دعوات السائقين"
+              caption="أرسل دعوات للسائقين على هذه الطرق (A-17)."
+              onPress={() => dispatch({ type: 'ui/openSheet', id: 'adminInvites' })}
+            />
+          </Surface>
         </Section>
       </div>
     </div>

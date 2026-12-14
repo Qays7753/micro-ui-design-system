@@ -263,7 +263,7 @@ export function BookingFormScreen() {
 
         {/* سطر السائق (غير قابل للتعديل). */}
         <ObjectRow
-          leading={<EntityMark size="sm" src={driver ? driverPhoto(driver) : undefined} value={driverName} />}
+          leading={driver ? <EntityMark size="sm" src={driverPhoto(driver)} value={driverName} /> : undefined}
           label={driverName}
           caption={
             driver && !('isNew' in driver.rating)
@@ -771,7 +771,7 @@ function ReviewSheet({
           <ResponsibilityNote onAgree={() => dispatch({ type: 'ui/responsibilitySeen' })} />
         ) : null}
         <ObjectRow
-          leading={<EntityMark size="sm" src={driver ? driverPhoto(driver) : undefined} value={driverName} />}
+          leading={driver ? <EntityMark size="sm" src={driverPhoto(driver)} value={driverName} /> : undefined}
           label={driverName}
           caption={driver && !('isNew' in driver.rating) ? `${driver.rating.value.toFixed(1)}` : 'سائق جديد'}
         />
@@ -826,7 +826,7 @@ export function SameDriverSheet({ bookingId, onDismiss }: { bookingId: string; o
       <div className="sim-sheet__body">
         <div className="sim-rows">
           <ObjectRow
-            leading={<EntityMark src={driver ? driverPhoto(driver) : undefined} value={driverName} />}
+            leading={driver ? <EntityMark src={driverPhoto(driver)} value={driverName} /> : undefined}
             label={`للسائق نفسه: ${driverName}`}
             caption={unavailable ? `${driverName} غير متاح الآن.` : undefined}
             disabled={unavailable}

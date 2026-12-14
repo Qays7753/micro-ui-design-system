@@ -193,7 +193,7 @@ export function BookingDetailScreen() {
         {/* قسم السائق تحت البطاقة مباشرة (2.2.11 البند 1). */}
         <Section label="السائق">
           <ObjectRow
-            leading={<EntityMark src={driver ? driverPhoto(driver) : undefined} value={driverName} />}
+            leading={driver ? <EntityMark src={driverPhoto(driver)} value={driverName} /> : undefined}
             label={`${driverName} · السائق ${driverNumber(b.driverId)}`}
             caption={
               driver && !('isNew' in driver.rating)

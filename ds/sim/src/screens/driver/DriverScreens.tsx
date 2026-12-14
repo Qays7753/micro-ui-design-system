@@ -207,6 +207,8 @@ export function DriverRequestsScreen() {
       )}
       {awaitingApproval.length ? (
         <Section label="بانتظار موافقتهم على السعر" caption={String(awaitingApproval.length)}>
+          <Surface>
+          {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
           <div className="sim-rows">
             {awaitingApproval.map((b) => (
               <BookingRowView
@@ -221,6 +223,7 @@ export function DriverRequestsScreen() {
               />
             ))}
           </div>
+          </Surface>
         </Section>
       ) : null}
     </>
@@ -338,6 +341,8 @@ export function DriverWorkScreen() {
         <>
           {needsUpdateCount && !needsOnly ? (
             <Section label="مضى وقتها" caption={String(needsUpdateCount)}>
+              <Surface>
+              {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
               <div className="sim-rows">
                 {mine
                   .filter((b) => needsDriverUpdate(b))
@@ -356,10 +361,13 @@ export function DriverWorkScreen() {
                     />
                   ))}
               </div>
+              </Surface>
             </Section>
           ) : null}
           {days.map(({ day, rows }) => (
             <Section key={day} label={agendaDayLabel(day)}>
+              <Surface>
+              {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
               <div className="sim-rows">
                 {rows.map((b) => (
                   <BookingRowView
@@ -375,6 +383,7 @@ export function DriverWorkScreen() {
                   />
                 ))}
               </div>
+              </Surface>
             </Section>
           ))}
         </>
@@ -510,6 +519,8 @@ export function DriverLogScreen() {
           {filtered.length === 0 ? (
             <p className="sim-delivery-empty__line">لا توجد توصيلات بعد.</p>
           ) : (
+            <Surface>
+            {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
             <div className="sim-rows">
               {filtered.map((b) => (
                 <BookingRowView
@@ -524,12 +535,15 @@ export function DriverLogScreen() {
                 />
               ))}
             </div>
+            </Surface>
           )}
         </>
       ) : part === 'ratings' ? (
         rated.length === 0 ? (
           <p className="sim-delivery-empty__line">لا توجد تقييمات بعد.</p>
         ) : (
+          <Surface>
+          {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
           <div className="sim-rows">
             {rated.map((b) => {
               /* D-12 (خطة 1.3): زر نصي «اعترض» يفتح الورقة، وحالات
@@ -565,12 +579,15 @@ export function DriverLogScreen() {
               );
             })}
           </div>
+          </Surface>
         )
       ) : codPending.length === 0 ? (
         <p className="sim-delivery-empty__line">لا توجد لديك مبالغ لأحد.</p>
       ) : (
         <>
           <Metric label="لدى أصحاب المشاريع" value={moneyText(codTotal)} trailing="د" />
+          <Surface>
+          {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
           <div className="sim-rows">
             {codPending.map((b) => (
               <ObjectRow
@@ -585,6 +602,7 @@ export function DriverLogScreen() {
               />
             ))}
           </div>
+          </Surface>
         </>
       )}
     </>
