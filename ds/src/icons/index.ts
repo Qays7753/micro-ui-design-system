@@ -215,8 +215,6 @@ export { SortIcon } from './SortIcon';
 export type { SortIconProps } from './SortIcon';
 export { SafetyIcon } from './SafetyIcon';
 export type { SafetyIconProps } from './SafetyIcon';
-export { RecentSearchIcon } from './RecentSearchIcon';
-export type { RecentSearchIconProps } from './RecentSearchIcon';
 export { VerifiedIcon } from './VerifiedIcon';
 export type { VerifiedIconProps } from './VerifiedIcon';
 export { AddIcon } from './AddIcon';

@@ -1435,7 +1435,6 @@
 | `filters`† | SlidersHorizontal | Regular، 16 | لا | «كل الفلاتر» في السوق |
 | `sort`† | ArrowsDownUp | Regular، 16 | لا | زر الترتيب في السوق |
 | `safety`† | ShieldCheck | Regular، 24 | لا | نصيحة الأمان (M-13) |
-| `recent-search`† | ClockCounterClockwise | Regular، 20 | لا | عمليات البحث الأخيرة في السوق |
 | `verified`† | SealCheck | Fill، 14 | لا | شارة «موثّق» النصية في السوق |
 | `add`† | Plus | Fill، 24 | لا | «أضف إعلاناً» المميزة في السوق |
 | `plus` | Plus | Regular / Fill، 20 | لا | صف الأفعال الأول (P6.1 — Fill مع `tone="anchor"`، #52) و`QuantityStepper` و`AmountKeypad` |
