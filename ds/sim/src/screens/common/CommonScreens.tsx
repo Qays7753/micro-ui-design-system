@@ -65,12 +65,15 @@ export function UsageChoiceScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="usageChoice">
-      {/* G-01: بلا شريط رئيسي — الرمز ثم العنوان. */}
+      {/* G-01: بلا شريط رئيسي — الرمز ثم العنوان. L7/Y3 (الفحص 2): شاشة
+          بلا مربع شريط يحمل الاسم، فالعنوان نفسه h1 الشاشة الوحيد —
+          بطباعة title-screen نفسها التي كان يحملها PageHeader (لا تغيير
+          بصري). */}
       <div className="sim-screen__body">
         <p className="sim-usage-symbol">
           <MicroSymbol size={28} />
         </p>
-        <PageHeader label="كيف تريد استعمال Micro؟" />
+        <h1 className="sim-entity-title">كيف تريد استعمال Micro؟</h1>
         <p className="sim-delivery-empty__line">يمكنك تغيير هذا الاختيار لاحقاً من الإعدادات.</p>
         <Radio label="استعمال Micro" items={USAGE_OPTIONS} value={choice} onChange={setChoice} />
         <ActionBar label="متابعة" disabled={choice === undefined} onPress={proceed} />

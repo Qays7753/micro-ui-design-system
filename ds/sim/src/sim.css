@@ -1948,6 +1948,13 @@ button.sim-later--tap {
 
 /* ── المجموعة 4: مبدّل الزائر (V-01 داخل GuestShell) ────────────────── */
 
+/* عنوان شاشة الزائر (L7/Y3 — الفحص 2): هيكل الزائر بلا مربع شريط، فالاسم
+   يتصدر المحتوى بطباعة title-screen، والفجوة تحته بمقدار عنوان القسم
+   قبل مبدّل الجزء. */
+.sim-guest-h1 {
+  margin-block: 0 var(--mds-space-8);
+}
+
 .sim-guest-seg {
   margin-block: var(--mds-space-8) 0;
 }
