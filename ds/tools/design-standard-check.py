@@ -692,9 +692,16 @@ PROBE_JS = r"""
       const rb = b.getBoundingClientRect(), r0 = buttons[0].getBoundingClientRect();
       return rb.top < r0.bottom - 2 && rb.bottom > r0.top + 2;
     });
+    // سطر واحد على المقاس الأساسي (P6.1 «سطر واحد على 320») — وعند خط
+    // 200% يُسمح بالالتفاف لسطرين ويزيد الارتفاع (عمود 23.20 نفسه الذي
+    // بُني عليه إصلاح ActionBar للوكيل الأول 427a3c84: الزر ينكسر لسطرين
+    // لا يفيض أفقياً). القراءة من الخط المحسوب للجذر — المختبر والمحاكاة
+    // يضبطانه بالطريقة نفسها (fontSize %).
+    const rootFont = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const font200 = rootFont / 16 >= 1.99;
     const problems = [];
     if (!firstOk) problems.push('الأول ليس primary/tone-anchor');
-    if (!oneLine) problems.push('ملتف على سطرين');
+    if (!oneLine && !font200) problems.push('ملتف على سطرين');
     if (problems.length) out.actionRows.push({ desc: desc(row), problem: problems.join(' و') });
   }
 
@@ -905,11 +912,20 @@ PROBE_JS = r"""
     if (!bar) {
       out.tabBar = { present: false, expected: args.expectedTabs.length };
     } else {
+      // اسم التبويب بلا شارة العدد: الشارة (K7) aria-hidden فلا تدخل
+      // الاسم المتاح للقارئ — والقراءة كانت تلتقطها مع النص فتفشل
+      // المطابقة ('1الطلبات' ≠ 'الطلبات') وهي سليمة (التعديل للرابع
+      // بالدليل — بند المراجعة مسجّل).
+      const labelOf = (t) => {
+        const c = t.cloneNode(true);
+        c.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+        return c.textContent.trim();
+      };
       const tabs = [...bar.querySelectorAll('button')].filter(vis);
       out.tabBar = {
         present: true,
-        labels: tabs.map((t) => t.textContent.trim()),
-        iconless: tabs.filter((t) => !t.querySelector('svg')).map((t) => t.textContent.trim()),
+        labels: tabs.map(labelOf),
+        iconless: tabs.filter((t) => !t.querySelector('svg')).map(labelOf),
         expected: args.expectedTabs,
       };
     }
