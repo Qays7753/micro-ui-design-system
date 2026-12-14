@@ -4,7 +4,7 @@ import { ar } from '../../i18n/ar';
 import { Gallery } from './Gallery';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { BackIcon, SaveIcon, ShareIcon } from '../../icons';
+import { BackIcon, SaveIcon } from '../../icons';
 
 
 /** A press = pointerdown+up (use-press) and click (onClick buttons). */
@@ -177,18 +177,27 @@ describe('Gallery market options (A9 — السوق 2.1.3)', () => {
     expect(css).toContain('margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone))');
   });
 
-  it('overlays: زرا البداية والنهاية فوق الصورة قبلها في ترتيب التركيز', () => {
+  it('overlays: زرا البداية والنهاية فوق الصورة قبلها في ترتيب التركيز — النهاية `save` وحده (قرار المالك 2026-12-13)', () => {
     const { container } = render(
       <Gallery
         items={FOUR}
         value={0}
         bleed
-        overlays={{ start: <BackIcon size={24} />, end: <><SaveIcon size={24} /><ShareIcon size={24} /></> }}
+        overlays={{ start: <BackIcon size={24} />, end: <SaveIcon size={24} /> }}
       />,
     );
     const overlays = container.querySelector('.mds-gallery-overlays');
     expect(overlays).toBeTruthy();
-    expect(overlays?.querySelectorAll('svg')).toHaveLength(3);
+    expect(overlays?.querySelectorAll('svg')).toHaveLength(2);
+    // الموضع من أعلى الصورة نفسها space-8 (المعرض تحت الشريط الفرعي في M-09)
+    const css = readFileSync(join(__dirname, 'Gallery.css'), 'utf8');
+    expect(css).toContain('padding-block-start: var(--mds-space-8)');
+    // كتلة overlays نفسها بلا حافة الأمان (العارض الكامل يحتفظ بها — طبقة بملء الشاشة)
+    const overlaysBlock = css.slice(
+      css.indexOf('.mds-gallery-overlays {'),
+      css.indexOf('.mds-gallery-overlay {'),
+    );
+    expect(overlaysBlock).not.toContain('safe-area-inset-top');
     // الأزرار قبل الصور في ترتيب التركيز (DOM قبل الشريط)
     const strip = container.querySelector('.mds-gallery-strip');
     expect(overlays?.compareDocumentPosition(strip!)).toBe(4 /* FOLLOWING */);

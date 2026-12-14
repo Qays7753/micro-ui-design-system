@@ -24,7 +24,8 @@ export interface GalleryItem {
 export interface GalleryOverlays {
   /** The start-side button (back in M-09's detail) — rendered content. */
   start?: ReactNode;
-  /** The end-side buttons (save, share) — up to two rendered nodes. */
+  /** The end-side button — `save` ALONE in M-09 (owner decision
+   *  2026-12-13): share and report ride the sub bar's `more`† sheet. */
   end?: ReactNode;
 }
 
@@ -38,8 +39,10 @@ export interface GalleryProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onCh
   bleed?: boolean;
   /** Market §2.1.3 (A9): buttons over the photo — each host-rendered
    *  node rides its own `size.bar-button` (40) toast-bg circle with a
-   *  48 touch zone, from the top safe area + space-8 and the screen
-   *  margin from the sides; they scroll WITH the photo (never fixed). */
+   *  48 touch zone, space-8 from the top OF THE IMAGE (M-09's gallery
+   *  rides under the sub bar, which owns the top safe area) and the
+   *  screen margin from the sides; they scroll WITH the photo
+   *  (never fixed). */
   overlays?: GalleryOverlays;
   /** The current photo's index. */
   value?: number;

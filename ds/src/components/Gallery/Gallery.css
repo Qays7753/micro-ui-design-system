@@ -281,19 +281,21 @@
 }
 
 /* A9 (§2.1.3): the overlay buttons — each rides its own circle slot
-   (the host's node), placed from the top safe area + space-8 and the
-   screen margin from the sides. They live INSIDE the scrolling
-   surface's parent and move WITH the photo (never fixed — ح42 handles
-   the bar that appears after). The circle shape itself rides the
-   overlay slot so the host passes a bare icon node. */
+   (the host's node), placed space-8 from the top OF THE PHOTO and the
+   screen margin from the sides: M-09's gallery rides UNDER the sub
+   bar (the bar owns the top safe area), so the overlays measure from
+   the image's own top — never the viewport's safe-area. They live
+   INSIDE the scrolling surface's parent and move WITH the photo
+   (never fixed). The circle shape itself rides the overlay slot so
+   the host passes a bare icon node. */
 .mds-gallery-overlays {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: var(--mds-space-8);
-  padding-block-start: calc(env(safe-area-inset-top) + var(--mds-space-8));
+  padding-block-start: var(--mds-space-8);
   padding-inline: var(--mds-layout-screen-margin-phone);
-  margin-block-end: calc(-1 * (env(safe-area-inset-top) + var(--mds-space-8) + var(--mds-size-bar-button)));
+  margin-block-end: calc(-1 * (var(--mds-space-8) + var(--mds-size-bar-button)));
   pointer-events: none;
   position: relative;
   z-index: var(--mds-layer-content);
