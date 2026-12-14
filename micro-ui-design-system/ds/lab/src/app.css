@@ -1127,14 +1127,128 @@ button.lab-pending:disabled {
   padding-block-start: var(--mds-space-2);
   border-block-start: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
 }
+/* رقاقة المفضلين في سطر نتيجة O-01 — بنمط رقاقة المكتبة نفسه
+   (mds-filter-chip في FilterChips.css) لا عنصراً خاماً (بند 102): صندوق
+   الزر هو أرضية اللمس 48 (size.touch-min — م3) والحبة المرسومة 40
+   (size.chip) عبر ::after داخل الصندوق، والحشوة الجانبية والفجوة
+   layout.chip-padding/chip-gap. الموضع بقرار الملحق ب (أ): رقاقة واحدة
+   في نهاية سطر النتيجة. الحالتان قناتان (Y7): امتلاء الحبة brand-anchor
+   + قلب Phosphor regular→fill (2.1.5). */
 .lab-fav-toggle {
   display: inline-flex;
+  flex: 0 0 auto;
+  position: relative;
   align-items: center;
-  gap: var(--mds-space-1);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-  color: var(--mds-color-text-secondary);
+  justify-content: center;
+  gap: var(--mds-layout-chip-gap);
+  max-width: var(--mds-size-chip-max-width);
+  box-sizing: border-box;
+  min-height: var(--mds-size-touch-min);
+  padding-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
+  padding-inline: var(--mds-layout-chip-padding);
+  border: none;
+  border-radius: var(--mds-radius-full);
+  background-color: transparent;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* الحبة المرسومة: 40 داخل صندوق اللمس 48 — مثل رقاقة المكتبة حرفياً. */
+.lab-fav-toggle::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  transition: background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
+              border-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+/* المختارة: امتلاء brand-anchor بلا حد (Y7) وخط label-strong —
+   والقلب fill هو القناة الثانية. */
+.lab-fav-toggle--selected {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-on-anchor);
+}
+
+.lab-fav-toggle--selected::after {
+  border-color: var(--mds-color-brand-anchor);
+  background-color: var(--mds-color-brand-anchor);
+}
+
+/* الضغط يطلي صندوق الزر نفسه والحبة معاً (نمط 23.2 — عنصر صامت مخالفة). */
+.lab-fav-toggle:active,
+.lab-fav-toggle[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.lab-fav-toggle:active::after,
+.lab-fav-toggle[data-pressed]::after {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.lab-fav-toggle--selected:active,
+.lab-fav-toggle--selected[data-pressed] {
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+.lab-fav-toggle--selected:active::after,
+.lab-fav-toggle--selected[data-pressed]::after {
+  border-color: var(--mds-color-brand-anchor-pressed);
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+/* التحويم على المؤشر الدقيق فقط، بلون الضغط نفسه (23.2). */
+@media (hover: hover) and (pointer: fine) {
+  .lab-fav-toggle:not(:disabled):hover::after {
+    background-color: var(--mds-color-surface-pressed);
+  }
+
+  .lab-fav-toggle--selected:not(:disabled):hover::after {
+    border-color: var(--mds-color-brand-selected-pressed);
+    background-color: var(--mds-color-brand-selected-pressed);
+  }
+}
+
+/* القلب بلون text-secondary ساكناً (الأيقونات الديكورية هادئة)،
+   وعلى الامتلاء on-anchor؛ والنص والقلب يرسمان فوق الحبة (::after
+   أحدث في ترتيب الرسم) بطبقة sticky — درس رقاقة المكتبة نفسه. */
+.lab-fav-toggle svg {
+  color: var(--mds-color-text-secondary);
+}
+
+.lab-fav-toggle--selected svg {
+  color: var(--mds-color-on-anchor);
+}
+
+.lab-fav-toggle svg,
+.lab-fav-toggle-label {
+  position: relative;
+  z-index: var(--mds-layer-sticky);
+}
+
+/* النص يقتطع داخل سقف 200 (23.20) إن ضاق. */
+.lab-fav-toggle-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* حلقة التركيز: لوحة المفاتيح فقط (23.2)، على استدارة الصندوق. */
+.lab-fav-toggle:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
 }
 .lab-link {
   background: none;

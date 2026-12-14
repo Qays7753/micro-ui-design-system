@@ -72,7 +72,7 @@ function ListingCardGarden() {
     <div>
       <div className="lab-grid-2">
         <ListingCard label="طحين أبيض 50 كغ" value={2.5} caption="عبوة" supplier="مخبز الأصيل للجملة" image={FLOUR} />
-        <ListingCard label="قماش ساتان، لفّة 25 م" value={4} caption="لفّة" supplier="مؤسسة الخطيب للأقمشة" image={SATIN} />
+        <ListingCard label={'قماش ساتان،\u00A0لفّة 25 م'} value={4} caption="لفّة" supplier="مؤسسة الخطيب للأقمشة" image={SATIN} />
       </div>
       <div className="lab-grid-2" style={{ marginBlockStart: 12 }}>
         <ListingCard label="طحين أبيض 50 كغ" value={2} caption="عبوة" tone="tiers" supplier="مخبز الأصيل للجملة" />
@@ -374,7 +374,7 @@ function MarketCompose() {
       />
       <div className="lab-grid-2" style={{ marginBlockStart: 'var(--mds-space-12)' }}>
         <ListingCard label="طحين أبيض 50 كغ" value={2.5} caption="عبوة" supplier="مخبز الأصيل للجملة" image={FLOUR} />
-        <ListingCard label="قماش ساتان، لفّة 25 م" value={4} caption="لفّة" supplier="مؤسسة الخطيب للأقمشة" image={SATIN} />
+        <ListingCard label={'قماش ساتان،\u00A0لفّة 25 م'} value={4} caption="لفّة" supplier="مؤسسة الخطيب للأقمشة" image={SATIN} />
         <ListingCard label="خميرة فورية 500 غ" value={1.75} caption="كيس" supplier="مخبز الأصيل للجملة" />
         <ListingCard label="خيط بوليستر 5000 م" value={0.9} caption="بكرة" supplier="مؤسسة الخطيب للأقمشة" />
       </div>

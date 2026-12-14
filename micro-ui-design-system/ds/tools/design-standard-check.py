@@ -40,7 +40,10 @@ PASS/FAIL لكل فحص، ومحركان Chromium وWebKit، و`--target`، و`-
   6  لا صف خارج Surface
   7  لا مسافة رأسية بين متتاليين أكبر من layout.section-to-section
   8  عنوان الصف في بيانات العينة غير مقصوص
-  9  لا سطر يبدأ أو ينتهي بـ« · » أو «،»
+  9  لا سطر مرسوم يبدأ أو ينتهي بـ« · » أو «،» — القراءة بالقياس
+     (Range.getClientRects للفاصل وجيرانه في جذر السطر، لا innerText
+     الذي يكسره كروميوم عند حدود الصناديق داخل سطر nowrap واحد —
+     البند 95)
   10 لا EntityMark في صفوف المال والطلبات والحركات والحجوزات (استثناءا
      القرار 33: صورة الشخص في صفوف القرار وصورة غلاف الإعلان — علامة
      تحمل صورة `mds-entity-mark-image`)
@@ -73,7 +76,11 @@ PASS/FAIL لكل فحص، ومحركان Chromium وWebKit، و`--target`، و`-
   37 في كل سطح: بداية رأس القسم وبداية السطح على خط واحد (±1)، وبداية
      نص صفوفه على خط واحد (±1)، ولا صفوف بأيقونة وبلا أيقونة معاً
   38 كل قائمة أفقية فيها scroll-snap-align: start وscroll-padding-inline
-     = هامش الشاشة (إلا FilterChips)، والعنصر التالي ظاهر عند الحافة
+     = هامش الشاشة (إلا FilterChips وFundChips)، والعنصر التالي ظاهر عند
+     الحافة — إلا بقرارَي المالك 2026-12-14 (الرقمان 69 و70): ممر
+     gallery-strip وحده (صورة كاملة دائماً مع عدّاد أو نقاط، ومعه
+     scroll-padding)، وعلى 320 فقط ممر يملؤه عنصره بأرضية لمس 48
+     (بالقياس: عرض العنصر × عدده يملأ 288، لا إعفاء بالاسم)
   39 كل EmptyState له علامة K6: أيقونة 24 بلون brand-signal-text داخل
      دائرة size.empty-mark بلون brand-signal-tint، أول عنصر، محاذاة
      البداية
@@ -525,7 +532,7 @@ PROBE_JS = r"""
   const startOf = (el) => { const r = el.getBoundingClientRect(); return isRtl() ? r.right : r.left; };
 
   const T = args.tokens;   // {signal, signalText, signalTint, surfaceToSurface, sectionToSection,
-                           //  emptyMark, screenMargin, contentMax, scrollPeekMin}
+                           //  emptyMark, screenMargin, contentMax, scrollPeekMin, touchMin}
   const SIGNALS = [T.signal, T.signalText, T.signalTint];
   const isSignalColor = (rgb) => SIGNALS.some((s) => same(s, rgb));
 
@@ -635,14 +642,90 @@ PROBE_JS = r"""
     }
   }
 
-  // ── الفحص 9: سطر يبدأ أو ينتهي بفاصل ───────────────────────────────
+  // ── الفحص 9: فاصل يبدأ أو ينهي سطراً مرسوماً ────────────────────────
+  // C2.4: القراءة بالقياس لا innerText (حكم المالك في البند 95): كروميوم
+  // يكسر innerText عند حدود الصناديق داخل سطر مرسوم واحد (عناصر المال
+  // المرنة ونص القارئ المقصوص) فتظهر فواصل سليمة «سطوراً» زوراً. هنا
+  // يُقاس السطر المرسوم فعلاً: صندوق الفاصل نفسه بRange.getClientRects
+  // يقارن بما حوله في النطاق — بالشريط الرأسي (نفس السطر) ومعه جهة
+  // البداية (RTL: ما على يمينه قبل وما على يساره بعد): فاصل لا شيء
+  // مرسوم قبله على سطره يبدأ السطر، ولا شيء بعده ينهيه. النمط المقصوص
+  // (mds-visually-hidden) ليس حبراً فلا يُحسب، والقياس هندسي صرف فلا
+  // يكسره تجبير display للعناصر المرنة داخل inline.
   out.badLines = [];
-  const lines = (scope.innerText || '').split('\n');
-  for (const raw of lines) {
-    const ln = raw.trim();
-    if (!ln) continue;
-    const bad = ln.startsWith('·') || ln.endsWith('·') || ln.startsWith('،') || ln.endsWith('،');
-    if (bad) out.badLines.push(ln.slice(0, 28));
+  {
+    const drawnEl = (el) => {
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') return false;
+      if ((cs.position === 'absolute' || cs.position === 'fixed')
+          && el.getBoundingClientRect().width <= 2) return false;
+      return true;
+    };
+    const drawnNode = (node) => {
+      let el = node.parentElement;
+      while (el && el !== scope.parentElement) {
+        if (!drawnEl(el)) return false;
+        el = el.parentElement;
+      }
+      return true;
+    };
+    const rectsOf = (node, from, to) => {
+      try {
+        const r = document.createRange();
+        r.setStart(node, from); r.setEnd(node, to);
+        return [...r.getClientRects()].filter((x) => x.width > 0 && x.height > 0);
+      } catch { return []; }
+    };
+    const rtl = isRtl();
+    const sameBand = (a, b) => a.top < b.bottom - 1 && b.top < a.bottom - 1;
+    const isBefore = (a, s) => rtl ? a.right > s.right - 1 : a.left < s.left + 1;
+    const isAfter = (a, s) => rtl ? a.left < s.left + 1 : a.right > s.right - 1;
+    // كل العقد النصية المرسومة في النطاق بصناديقها (كل سطر مرسوم صندوق)
+    const texts = [];
+    {
+      const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = walker.nextNode())) {
+        if (!n.textContent || !n.textContent.trim()) continue;
+        if (!drawnNode(n)) continue;
+        texts.push({ node: n, rects: rectsOf(n, 0, n.textContent.length) });
+      }
+    }
+    for (const { node, rects } of texts) {
+      const txt = node.textContent;
+      for (let i = 0; i < txt.length; i++) {
+        const ch = txt[i];
+        if (ch !== '·' && ch !== '،') continue;
+        const sepRects = rectsOf(node, i, i + 1);
+        if (!sepRects.length) continue;                     // غير مرسوم
+        let hasBefore = false, hasAfter = false;
+        for (const { node: n2, rects: r2 } of texts) {
+          if (n2 === node) continue;                         // العقدة نفسها أدناه بأجزائها
+          for (const x of r2) {
+            for (const s of sepRects) {
+              if (!sameBand(x, s)) continue;
+              if (!hasBefore && isBefore(x, s)) hasBefore = true;
+              if (!hasAfter && isAfter(x, s)) hasAfter = true;
+            }
+          }
+        }
+        // أجزاء العقدة نفسها قبل الفاصل وبعده (بلا صندوق الفاصل نفسه)
+        const pre = txt.slice(0, i), post = txt.slice(i + 1);
+        if (pre.trim()) {
+          for (const x of rectsOf(node, 0, i)) for (const s of sepRects) {
+            if (sameBand(x, s) && isBefore(x, s)) hasBefore = true;
+          }
+        }
+        if (post.trim()) {
+          for (const x of rectsOf(node, i + 1, txt.length)) for (const s of sepRects) {
+            if (sameBand(x, s) && isAfter(x, s)) hasAfter = true;
+          }
+        }
+        const clean = (s) => s.replace(/\s+/g, ' ').trim().slice(0, 28);
+        if (!hasBefore) out.badLines.push('«' + clean(ch + post) + '» يبدأ سطراً مرسوماً');
+        if (!hasAfter) out.badLines.push('«' + clean(pre + ch) + '» ينهي سطراً مرسوماً');
+      }
+    }
   }
 
   // ── الفحص 17: تركيز واحد وزر أساسي واحد ─────────────────────────────
@@ -824,7 +907,17 @@ PROBE_JS = r"""
   // نطاقها أسطح المكوّنات والشاشات لا أدوات المختبر نفسها
   // FilterChips استثناء L9 نصاً؛ FundChips استثناء بقرار المالك 2026-12-13
   // (جنس FilterChips: الرقائق صغيرة والتوقف يقطع السحب) — موثق في L9.
+  // قرارا المالك 2026-12-14 (الرقمان 69 و70):
+  // (69) ممر المعرض gallery-strip وحده: صورة كاملة دائماً في كل سحبة،
+  //      مع عدّاد أو نقاط — مستثنى من الحافة الظاهرة ومن scroll-padding
+  //      (التوقف عند هامش يزيح الصورة الكاملة عن حافة الممر)؛ والتوقف
+  //      mandatory والمحاذاة يبقيان — هما حارس «صورة كاملة دائماً».
+  // (70) على 320 فقط: الممر الذي يملؤه عنصره (عرض العنصر × عدده يملأ
+  //      288 = عرض المحتوى) بأرضية لمس 48 لكل عنصر لا يتسع لطرف العنصر
+  //      التالي (24) دون كسر الأرضية — إعفاء بالقياس لا بالاسم (مثاله
+  //      fund-card-list وquick-actions)؛ وعلى 360 فأعلى القاعدة كما هي.
   out.horizLists = [];
+  const touchMin = T.touchMin || 48;
   for (const el of scope.querySelectorAll('*')) {
     if (!vis(el) || el.classList.contains('mds-filter-chips') || el.classList.contains('mds-fund-chips')) continue;
     if (el.closest('nav.lab-index, .lab-tools, .lab-header')) continue;
@@ -834,22 +927,43 @@ PROBE_JS = r"""
     const cs = getComputedStyle(el);
     if (cs.overflowX !== 'auto' && cs.overflowX !== 'scroll') continue;
     if (el.scrollWidth <= el.clientWidth + 2) continue;      // لا يفيض — لا حاجة لحافة
+    const isGalleryStrip = el.classList.contains('mds-gallery-strip');
     const problems = [];
     if (cs.scrollSnapType === 'none') problems.push('بلا توقف');
     const items = [...el.children].filter(vis);
-    if (items.some((it) => getComputedStyle(it).scrollSnapAlign === 'none')) problems.push('بلا محاذاة بداية');
-    const sp = px(cs.scrollPaddingLeft);
-    if (sp === null || Math.abs(sp - T.screenMargin) > 0.5) problems.push('scroll-padding=' + cs.scrollPaddingLeft);
-    const r = el.getBoundingClientRect();
-    // حافة ظاهرة في أي من الطرفين: عنصر مقطوع عند حافة الممر بجزء ≥
-    // layout.scroll-peek-min (في RTL التالي يُقطع عند اليسار)
-    const peek = items.some((it) => {
-      const ri = it.getBoundingClientRect();
-      const cutLeft = ri.left < r.left - 1 && (ri.right - r.left) >= T.scrollPeekMin;
-      const cutRight = (r.right - ri.left) >= T.scrollPeekMin && ri.right > r.right + 1;
-      return cutLeft || cutRight;
-    });
-    if (!peek && items.length > 1) problems.push('العنصر التالي غير ظاهر عند الحافة');
+    // المحاذاة تقرأ أهداف التوقف الفعلية: الأبناء المباشرين، ومعها أحفاد
+    // أي ابن بلا محاذاة (نمط الغلاف الواحد — QuickActions بعد إصلاح 92:
+    // المحاذاة على كل رقاقة داخل الغلاف). ابن بلا محاذاة وبلا أبناء يبقى
+    // هو الهدف — لا إعفاء بل قراءة الهدف الصحيح.
+    const snapTargets = [];
+    for (const it of items) {
+      if (getComputedStyle(it).scrollSnapAlign !== 'none') { snapTargets.push(it); continue; }
+      const kids = [...it.children].filter(vis);
+      snapTargets.push(...(kids.length ? kids : [it]));
+    }
+    if (snapTargets.some((t) => getComputedStyle(t).scrollSnapAlign === 'none')) problems.push('بلا محاذاة بداية');
+    if (!isGalleryStrip) {
+      const sp = px(cs.scrollPaddingLeft);
+      if (sp === null || Math.abs(sp - T.screenMargin) > 0.5) problems.push('scroll-padding=' + cs.scrollPaddingLeft);
+    }
+    // استثناء الحافة الظاهرة (69): ممر المعرض وحده؛ (70): بالقياس على
+    // 320 فقط — كل عنصر على أرضية اللمس ومجموعها يملأ عرض المحتوى 288
+    const itemWs = items.map((it) => it.getBoundingClientRect().width);
+    const fullAt320 = vw === 320 && items.length > 1
+      && itemWs.every((w) => w >= touchMin - 0.5)
+      && itemWs.reduce((a, b) => a + b, 0) >= vw - 2 * T.screenMargin - 0.5;
+    if (!isGalleryStrip && !fullAt320) {
+      const r = el.getBoundingClientRect();
+      // حافة ظاهرة في أي من الطرفين: عنصر مقطوع عند حافة الممر بجزء ≥
+      // layout.scroll-peek-min (في RTL التالي يُقطع عند اليسار)
+      const peek = items.some((it) => {
+        const ri = it.getBoundingClientRect();
+        const cutLeft = ri.left < r.left - 1 && (ri.right - r.left) >= T.scrollPeekMin;
+        const cutRight = (r.right - ri.left) >= T.scrollPeekMin && ri.right > r.right + 1;
+        return cutLeft || cutRight;
+      });
+      if (!peek && items.length > 1) problems.push('العنصر التالي غير ظاهر عند الحافة');
+    }
     if (problems.length) out.horizLists.push(desc(el) + ': ' + problems.join('، '));
   }
 
@@ -1324,6 +1438,7 @@ def probe_args(tokens, classes, sim=False, guest=False, no_invite=False, expecte
             "screenMargin": tokens["layout"]["screen-margin-phone"],
             "contentMax": tokens["breakpoint"]["content-max"],
             "scrollPeekMin": tokens["layout"]["scroll-peek-min"],
+            "touchMin": tokens["size"]["touch-min"],
         },
         "operationalRows": ["." + c for c in OPERATIONAL_ROWS],
         "rowClasses": ["." + c for c in OPERATIONAL_ROWS],

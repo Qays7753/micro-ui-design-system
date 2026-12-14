@@ -93,8 +93,13 @@ export function KeyValueList({
             <div
               key={item.label}
               className="mds-key-value-pair"
-              data-ds-check={index === 0 ? 'key-value-pair' : undefined}
+              data-ds-check={index === 0 ? (variant === 'icon' ? 'key-value-pair-icon' : 'key-value-pair') : undefined}
             >
+              {/* بند 103: قياس مستقل موثق لنمط الأيقونة — نمط icon سطر واحد
+                  (مواصفة السوق §2.1.5: أيقونة 20
+                  ثم space-12 ثم القيمة)، فارتفاع الزوج سطر القيمة body لا
+                  إيقاع الزوج الافتراضي 50؛ غطاس ds-measure يحتاج هوية
+                  مستقلة (key-value-pair-icon في measure-spec.json). */}
               {variant === 'icon' && item.icon ? (
                 /* §2.1.5: الأيقونة مكان المفتاح المرئي — المفتاح نفسه
                  * يبقى كلمة قارئ الشاشة، والأيقونة زخرفة دلالية مخفاة. */
