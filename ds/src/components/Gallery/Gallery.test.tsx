@@ -189,15 +189,21 @@ describe('Gallery market options (A9 — السوق 2.1.3)', () => {
     const overlays = container.querySelector('.mds-gallery-overlays');
     expect(overlays).toBeTruthy();
     expect(overlays?.querySelectorAll('svg')).toHaveLength(2);
-    // الموضع من أعلى الصورة نفسها space-8 (المعرض تحت الشريط الفرعي في M-09)
+    // الموضع من أعلى الصورة نفسها: الحلقة على space-8 (حشوة الصف تنقص
+    // نصف فرق الصندوق 48 عن الحلقة 40 — المعرض تحت الشريط الفرعي في M-09)
     const css = readFileSync(join(__dirname, 'Gallery.css'), 'utf8');
-    expect(css).toContain('padding-block-start: var(--mds-space-8)');
+    expect(css).toContain('padding-block-start: calc(var(--mds-space-8) - (var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2)');
     // كتلة overlays نفسها بلا حافة الأمان (العارض الكامل يحتفظ بها — طبقة بملء الشاشة)
     const overlaysBlock = css.slice(
       css.indexOf('.mds-gallery-overlays {'),
       css.indexOf('.mds-gallery-overlay {'),
     );
     expect(overlaysBlock).not.toContain('safe-area-inset-top');
+    // صندوق اللمس 48 على الحلقة 40 (م3 — #70: الصندوق يرسم الضغط والتعطيل)
+    const slotBlock = css.slice(css.indexOf('.mds-gallery-overlay > * {'));
+    expect(slotBlock).toContain('inline-size: var(--mds-size-touch-min)');
+    expect(slotBlock).toContain(':disabled::before');
+    expect(slotBlock).toContain(':active::before');
     // الأزرار قبل الصور في ترتيب التركيز (DOM قبل الشريط)
     const strip = container.querySelector('.mds-gallery-strip');
     expect(overlays?.compareDocumentPosition(strip!)).toBe(4 /* FOLLOWING */);

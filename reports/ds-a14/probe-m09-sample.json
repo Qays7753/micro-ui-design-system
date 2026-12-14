@@ -1,0 +1,108 @@
+{
+  "engines": {
+    "chromium": {
+      "pass": true,
+      "checks": {
+        "barH1": true,
+        "titleH2": true,
+        "sectionsH3": true,
+        "galleryBleed43": true,
+        "saveTouch48": true,
+        "saveCircle40": true,
+        "saveBoxTop4CircleAt8": true,
+        "stickyAtStageBottom": true,
+        "moreSheetRows": true,
+        "shareReport24": true
+      },
+      "structure": {
+        "h1": "تفاصيل الإعلان",
+        "h1Count": 1,
+        "h2": "طحين أبيض 50 كغ — كراتين مضلعة",
+        "h3s": [
+          "معلومات التعامل",
+          "الوصف",
+          "إعلانات مشابهة"
+        ],
+        "galleryFullWidth": true,
+        "galleryUnderBar": 57,
+        "galleryHeight": 302,
+        "ratio": 1.333,
+        "saveButton": {
+          "w": 48,
+          "h": 48,
+          "circle": "40px / rgb(16, 23, 25)",
+          "cursor": "pointer",
+          "topInGallery": 4
+        },
+        "stickyBar": {
+          "atStageBottom": true,
+          "h": 129
+        },
+        "reserve": 76
+      },
+      "sheet": {
+        "rows": [
+          "شارك",
+          "أبلغ عن الإعلان"
+        ],
+        "iconSizes": [
+          "24",
+          "24"
+        ],
+        "srText": []
+      }
+    },
+    "webkit": {
+      "pass": true,
+      "checks": {
+        "barH1": true,
+        "titleH2": true,
+        "sectionsH3": true,
+        "galleryBleed43": true,
+        "saveTouch48": true,
+        "saveCircle40": true,
+        "saveBoxTop4CircleAt8": true,
+        "stickyAtStageBottom": true,
+        "moreSheetRows": true,
+        "shareReport24": true
+      },
+      "structure": {
+        "h1": "تفاصيل الإعلان",
+        "h1Count": 1,
+        "h2": "طحين أبيض 50 كغ — كراتين مضلعة",
+        "h3s": [
+          "معلومات التعامل",
+          "الوصف",
+          "إعلانات مشابهة"
+        ],
+        "galleryFullWidth": true,
+        "galleryUnderBar": 57,
+        "galleryHeight": 302,
+        "ratio": 1.333,
+        "saveButton": {
+          "w": 48,
+          "h": 48,
+          "circle": "40px / rgb(16, 23, 25)",
+          "cursor": "pointer",
+          "topInGallery": 4
+        },
+        "stickyBar": {
+          "atStageBottom": true,
+          "h": 129
+        },
+        "reserve": 76
+      },
+      "sheet": {
+        "rows": [
+          "شارك",
+          "أبلغ عن الإعلان"
+        ],
+        "iconSizes": [
+          "24",
+          "24"
+        ],
+        "srText": []
+      }
+    }
+  }
+}

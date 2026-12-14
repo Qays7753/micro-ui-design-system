@@ -1445,6 +1445,8 @@
 | `payment`† | Wallet | Regular، 20 | لا | طرق الدفع في السوق |
 | `install`† | DeviceMobile | Regular، 24 | لا | S-10 في السوق |
 | `views`† | Eye | Regular، 20 | لا | سطر الفائدة في S-01 |
+| `used`† | ArrowsCounterClockwise | Regular، 14 | لا | وسم «مستعمل» في السوق (وسوم 2.3.3) |
+| `made-in-jordan`† | Factory | Regular، 14 | لا | وسم «صنع في الأردن» في السوق (وسوم 2.3.3) |
 | `category-packaging`† | Package | Regular، 24 (و32) | لا | قسم التغليف والتعبئة (السوق 3.7) |
 | `category-food`† | Basket | Regular، 24 (و32) | لا | قسم المواد الغذائية |
 | `category-produce`† | Plant | Regular، 24 (و32) | لا | قسم الخضار والفواكه |

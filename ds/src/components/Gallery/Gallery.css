@@ -269,6 +269,11 @@
 .mds-gallery--bleed {
   padding-inline: 0;
   margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  /* auto لا 100%: الجذر عنده width:100% من عمود المحتوى المحشوّ، فالهامش
+     السالب مع 100% يزيح المعرض ولا يوسّعه (الصورة 296 على 328)؛ auto
+     يملأ عرض العمود كاملاً مع الهامشين السالبين = عرض الشاشة (2.1.3:
+     الصورة بعرض الشاشة). */
+  width: auto;
 }
 
 .mds-gallery--bleed .mds-gallery-photo,
@@ -287,17 +292,24 @@
    the image's own top — never the viewport's safe-area. They live
    INSIDE the scrolling surface's parent and move WITH the photo
    (never fixed). The circle shape itself rides the overlay slot so
-   the host passes a bare icon node. */
+   the host passes a real button node with its 24 icon. */
 .mds-gallery-overlays {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: var(--mds-space-8);
-  padding-block-start: var(--mds-space-8);
-  padding-inline: var(--mds-layout-screen-margin-phone);
-  margin-block-end: calc(-1 * (var(--mds-space-8) + var(--mds-size-bar-button)));
+  /* الحلقة (40) هي التي تلامس موضع المواصفة — من أعلى الصورة
+     space-8 ومن الجانبين هامش الشاشة — وصندوق اللمس 48 يتمركز
+     عليها فينزل نصف الفرق (4) من كل جهة، فحشوة الصف تنقصه
+     (سابقة زر الحفظ في بطاقة السوق). */
+  padding-block-start: calc(var(--mds-space-8) - (var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2);
+  padding-inline: calc(var(--mds-layout-screen-margin-phone) - (var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2);
+  /* مطلقة فوق الجذر (position: relative عليه): الجذر شبكة — صورة
+     فنقاط — والصفوف لا تُلغى هوامشها السالبة في الشبكة، فالوضع
+     الثابت كان يضيف صفاً بارتفاع الصندوق (48+8) فوق الصورة. */
   pointer-events: none;
-  position: relative;
+  position: absolute;
+  inset-inline: 0;
   z-index: var(--mds-layer-content);
 }
 
@@ -308,14 +320,53 @@
 }
 
 .mds-gallery-overlay > * {
-  /* الحلقة: قطر size.bar-button بخلفية toast-bg — المضيف يمرر الأيقونة
-     وحدها والفتحة ترسم الحلقة (لمسها 48 متمركز عليها). */
+  /* الحلقة: قطر size.bar-button (40) بخلفية toast-bg — وصندوق اللمس
+     48 يتمركز عليها (م3: منطقة اللمس أكبر من المرئي؛ سابقة زر الحفظ
+     في بطاقة السوق). الصندوق يرسم الضغط والتعطيل (#70: الصندوق يملك
+     طلاء الضغط) والحلقة تسكن فيه، فالمضيف يمرر زراً حقيقياً
+     بأيقونته 24. */
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: var(--mds-size-bar-button);
-  block-size: var(--mds-size-bar-button);
+  inline-size: var(--mds-size-touch-min);
+  block-size: var(--mds-size-touch-min);
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--mds-color-on-dark);
+  cursor: pointer;
+}
+
+.mds-gallery-overlay > *::before {
+  /* الحلقة المرئية 40 داخل الصندوق 48 — الحلقة في موضعها الحرفي:
+     من أعلى الصورة space-8 ومن الجانبين هامش الشاشة (حشوة الصف
+     أعلاه تنقص نصف الفرق من كل جهة). */
+  content: '';
+  position: absolute;
+  inset: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2);
   border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-toast-bg);
-  color: var(--mds-color-on-dark);
+  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+.mds-gallery-overlay > *:active::before {
+  transform: scale(var(--mds-motion-press-scale-button));
+}
+
+.mds-gallery-overlay > *:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-gallery-overlay > *:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-gallery-overlay > *:disabled::before {
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-gallery-overlay > *:disabled:active::before {
+  transform: none;
 }
