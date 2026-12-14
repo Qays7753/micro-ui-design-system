@@ -4,9 +4,11 @@ import { ar } from '../../i18n/ar';
 import { offersCountWord, SupplierHeader } from './SupplierHeader';
 
 describe('SupplierHeader (BATCH2-SPECS §5.4)', () => {
-  it('renders the h1 name and the area/count caption', () => {
-    render(<SupplierHeader label="مخبز الأصيل للجملة" caption="إربد" items={12} />);
-    expect(screen.getByRole('heading', { level: 1, name: 'مخبز الأصيل للجملة' })).not.toBeNull();
+  it('renders the name (NOT a heading — السوق 2.1.6/L7) and the area/count caption', () => {
+    const { container } = render(<SupplierHeader label="مخبز الأصيل للجملة" caption="إربد" items={12} />);
+    // الاسم ليس heading (السوق 2.1.6 قارئ الشاشة؛ وL7: مربع الشريط هو h1 الوحيد)
+    expect(container.querySelector('h1, h2, h3, h4, h5, h6')).toBeNull();
+    expect(container.querySelector('.mds-supplier-header-name')?.textContent).toBe('مخبز الأصيل للجملة');
     expect(screen.getByText(/إربد/).textContent).toContain('12');
   });
 
@@ -51,12 +53,14 @@ describe('SupplierHeader market options (A9 — السوق 2.1.6)', () => {
     expect(link?.querySelector('svg')).toBeTruthy();
   });
 
-  it('الافتراضي md كما كان: العنوان h1 ولا شارة موثّق ولا سطر رابط', () => {
+  it('الافتراضي md كما كان: الاسم بنمط title-section وليس heading، ولا شارة موثّق ولا سطر رابط', () => {
     const { container } = render(
       <SupplierHeader label="مخبز الأصيل للجملة" caption="إربد" items={12} approved />,
     );
     expect(container.querySelector('.mds-supplier-header--sm')).toBeNull();
-    expect(container.querySelector('h1')).toBeTruthy();
+    expect(container.querySelector('h1')).toBeNull();
+    // النمط المرئي title-section يطبقه صنف الاسم نفسه في CSS (5.4)
+    expect(container.querySelector('p.mds-supplier-header-name')).toBeTruthy();
     expect(container.querySelector('.mds-supplier-header-verified')).toBeNull();
     expect(container.querySelector('.mds-supplier-header-link')).toBeNull();
   });
