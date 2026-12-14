@@ -204,7 +204,7 @@ export function needsDecisionRows(bookings: readonly Booking[], drivers: readonl
         push(
           'ص13',
           `قيّم ${name}`,
-          `الحجز ${bookingNumber(b.id)} · قبل ${dayDisplay(closeAt)} ${clockOf(closeAt)}`,
+          `الحجز ${bookingNumber(b.id)} · قبل ${dayDisplay(closeAt)} ${clockOf(closeAt)}`,
           null,
         );
         break;
