@@ -13,7 +13,10 @@
 .mds-notification-head {
   position: sticky;
   top: 0;
-  z-index: 1;
+  /* F12 (13.28): the pinned sticky rung (10) — over every content-level
+     peer exactly as raw 1 was, and the later group's own header still
+     wins the hand-off (same rung, later DOM). */
+  z-index: var(--mds-layer-sticky);
   display: flex;
   align-items: baseline;
   justify-content: space-between;

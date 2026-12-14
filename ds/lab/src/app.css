@@ -700,6 +700,17 @@
 
 .lab-compose-screen {
   width: 100%;
+  /* 13.23 (the tablet round, 2026-12-14): on screens wider than the
+     phone the compose screens must not ride a full-bleed column — the
+     tablet rule caps the content column at breakpoint.content-max and
+     centers it. At 360/320 the stage IS the column (well under the
+     cap), so the cap and the auto margins are a no-op there; at 744
+     the stage is 712 — still under; at 1024 the column becomes 720 in
+     the middle instead of the 992 the round measured. The calc gives
+     the unitless breakpoint token a length unit (tokens.json keeps
+     breakpoints as bare numbers for the media-query gates). */
+  max-width: calc(var(--mds-breakpoint-content-max) * 1px);
+  margin-inline: auto;
   overflow: hidden;
   background-color: var(--mds-color-canvas);
   /* A real app frame: bars pinned, the content column scrolls. In the

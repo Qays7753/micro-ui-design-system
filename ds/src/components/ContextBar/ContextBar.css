@@ -215,9 +215,13 @@
   flex: 1 1 auto;
   min-width: 0;
   min-height: var(--mds-size-touch-min);
-  /* The field rides above the faded h1 (K1.4 — the box's own face). */
+  /* The field rides above the faded h1 (K1.4 — the box's own face).
+     F12 (13.28): the sticky rung (10) — the h1--searching paints at the
+     content level and the field is EARLIER in DOM order, so a content
+     (0) rung would let the fading name draw OVER the expanding box; the
+     sticky rung keeps the box's face on top exactly as raw 1 did. */
   position: relative;
-  z-index: 1;
+  z-index: var(--mds-layer-sticky);
 }
 
 /* ============================================================

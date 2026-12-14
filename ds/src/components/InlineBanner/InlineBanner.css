@@ -66,7 +66,9 @@
    the tone carried by its icon (the surface itself stays white). */
 .mds-inline-banner--inline {
   position: static;
-  z-index: auto;
+  /* F12 (13.28): no z-index at all — on a static in-flow banner the old
+     raw `auto` was a no-op, and the layer vocabulary is for elements
+     that actually stack. */
   background-color: var(--mds-color-surface);
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-lg);

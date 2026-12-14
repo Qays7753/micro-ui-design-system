@@ -158,7 +158,9 @@
   position: absolute;
   inset-block-end: var(--mds-space-4);
   inset-inline-start: var(--mds-space-4);
-  z-index: 1;
+  /* F12 (13.28): positioned over the plain photo tile — the content
+     rung (0) paints above every non-positioned peer as raw 1 did. */
+  z-index: var(--mds-layer-content);
 }
 
 /* The more button: top-end corner on the 32 toast-bg circle; its touch
@@ -167,7 +169,8 @@
   position: absolute;
   inset-block-start: var(--mds-space-4);
   inset-inline-end: var(--mds-space-4);
-  z-index: 1;
+  /* F12 (13.28): the content rung (0) — same as the cover badge. */
+  z-index: var(--mds-layer-content);
 }
 
 /* The 32 toast-bg circle rides INSIDE the IconButton's own 48 touch
@@ -203,7 +206,10 @@
 .mds-photo-photo--dragging {
   transform: scale(var(--mds-motion-drag-lift-scale));
   box-shadow: var(--mds-elevation-float);
-  z-index: 2;
+  /* F12 (13.28): the sticky rung (10) — the dragged tile must clear
+     the NEIGHBOR tiles' own positioned badges (content rung) even when
+     it is earlier in DOM order, exactly as raw 2 cleared their raw 1. */
+  z-index: var(--mds-layer-sticky);
   transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 

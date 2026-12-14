@@ -104,7 +104,10 @@
   position: absolute;
   inset-inline-start: var(--mds-layout-surface-padding-phone);
   inset-block-end: var(--mds-layout-surface-padding-phone);
-  z-index: 2;
+  /* F12 (13.28): the content rung (0) — the action is a LATER positioned
+     sibling than the card, so it still paints above the press surface
+     exactly as raw 2 did. */
+  z-index: var(--mds-layer-content);
   display: inline-flex;
 }
 

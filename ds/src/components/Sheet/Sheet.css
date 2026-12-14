@@ -192,7 +192,11 @@
   position: absolute;
   top: calc(var(--mds-size-handle-offset) + var(--mds-size-handle-height) + var(--mds-space-4));
   inset-inline-end: var(--mds-layout-sheet-padding);
-  z-index: 1;
+  /* F12 (13.28): the escape hatch rides above the body's content — the
+     sticky rung (10) keeps it over every content-level peer exactly as
+     the old raw 1 did, and loses only to token users above it (scrim,
+     sheet, toast) as before. */
+  z-index: var(--mds-layer-sticky);
 }
 
 .mds-sheet-body {
@@ -247,7 +251,8 @@
   position: absolute;
   top: calc(var(--mds-size-handle-offset) + var(--mds-size-handle-height) + var(--mds-space-4));
   inset-inline-end: calc(var(--mds-layout-sheet-padding) + var(--mds-size-touch-min) + var(--mds-space-4));
-  z-index: 1;
+  /* F12 (13.28): the same sticky rung as the close escape hatch beside it. */
+  z-index: var(--mds-layer-sticky);
 }
 
 /* A9 (market §2.1.12): the inner navigation stack — all pages ride one

@@ -14,6 +14,17 @@
   display: flex;
   align-items: center;
   gap: var(--mds-layout-action-bar-gap);
+  /* 13.38 (the L9 round, 2026-12-14): under font-scale 200% a bar
+     hosted in a NARROW context (a sheet body's specimen stage, a
+     320-wide phone) cannot host the two buttons side by side — the
+     primary's size.row-min-width (96) plus the secondary's single-line
+     label spilled the primary OUT of the bar and sideways out of the
+     sheet's body (a horizontal corridor the gates rightly refuse).
+     The row now folds DOWNWARD, 23.20's own big-font direction
+     («بخط 200% تنكسر لسطرين ويزيد الارتفاع»): at 100% nothing wraps
+     (room to spare — zero change); under pressure the buttons stack
+     and each keeps its full touch size. */
+  flex-wrap: wrap;
   padding-block: var(--mds-layout-action-bar-padding-block);
   /* 1.7 §3.1: the bar's own inline padding token (16). */
   padding-inline: var(--mds-layout-action-bar-padding-inline);
@@ -34,9 +45,14 @@
 }
 
 /* The secondary action: Button variant=text keeps its own press/
-   focus/disabled styles (23.2); here it only refuses to shrink. */
+   focus/disabled styles (23.2); here it only folds under pressure.
+   The old flex: 0 0 auto refused to shrink, so at 200% its single-line
+   label pushed the primary out of the bar (13.38's root) — 23.20's own
+   big-font rule («تنكسر لسطرين ويزيد الارتفاع») makes the LABEL wrap
+   instead, and the row above stacks the buttons when even the folded
+   pair cannot fit. At 100% nothing shrinks (identical rendering). */
 .mds-action-bar-secondary {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
 }
 
 /* #40 (DIAGNOSIS-PHONE, the repair round): the leading INFO block — the
