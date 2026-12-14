@@ -62,6 +62,30 @@ export function useScrollRestore(
   useLayoutEffect(() => {
     const el = scroller(opts?.element?.());
     const saved = memory.get(key);
+    // البند 68 (DIAGNOSIS-PHONE): إجراء اللمسة الافتراضي يركّز بعد الإزالة —
+    // المتصفح يبدأ البحث التسلسلي من نقطة الضغط، والزر المضغوط غادر DOM
+    // مع الانتقال، فيهبط التركيز على صفّ/بطاقة قريبة ويُسحب التمرير إليها
+    // (القياس: 1700←810 و2311←2081 محركين). أي إطارين بعد الاستعادة
+    // نُبطل السرقة: التركيز المسروق يُفرَّغ (إن كان داخل الشاشة — زر
+    // التبويب الحي خارجها فيستقر فيه التركيز كما يجب، شاهد البند نفسه)،
+    // والموضع يُعاد تثبيته على قيمة ت9 المستعادة. ت20 سليم: هذا يقع مرة
+    // واحدة بعد انتقال الشاشة فقط، لا في القوائم والأوراق.
+    const settle = (target: number) => {
+      const raf2 = requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const cur = scroller(opts?.element?.());
+          const active = document.activeElement;
+          const screenEl = document.querySelector('[data-sim-screen]');
+          if (active instanceof HTMLElement && active !== document.body
+              && screenEl !== null && screenEl.contains(active)) {
+            active.blur();
+          }
+          if (cur) cur.scrollTop = target;
+        });
+      });
+      return raf2;
+    };
+    let raf = 0;
     if (el) {
       if (opts?.resetOnEnter) {
         // الوجهة الجديدة تبدأ من الأعلى: يُصفَّر المفتاح نفسه فلا يعود
@@ -69,15 +93,18 @@ export function useScrollRestore(
         memory.set(key, 0);
         el.scrollTop = 0;
         last.current = 0;
+        raf = settle(0);
       } else if (saved !== undefined) {
         // قبل أول رسم: الموضع يعاد فورًا — بلا حركة دخول مرتبطة (appear=false).
         el.scrollTop = saved;
         last.current = el.scrollTop;
+        raf = settle(saved);
       } else {
         // ف-ح9: التبويب الذي يُفتح أول مرة يبدأ من صفر — لا يرث موضع
         // الشاشة السابقة من حاوي التمرير نفسه.
         el.scrollTop = 0;
         last.current = 0;
+        raf = settle(0);
       }
     }
     const onScroll = () => {
@@ -85,6 +112,9 @@ export function useScrollRestore(
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
+      // البند 68: إلغاء تثبيت ما بعد الاستعادة إن غادر المفتاح قبل إطاره
+      // (انتقال أسرع من إطارين).
+      if (raf) cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);
       // عند مغادرة المفتاح: آخر موضع يُحفظ في الذاكرة. الترتيب مضبوط:
       // تنظيف الأثر القديم يسبق تركيب الأثر الجديد في الالتزام نفسه،
