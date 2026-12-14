@@ -1,0 +1,966 @@
+{
+ "check": "pswitch-main-200 — the main bar's account box at 200%",
+ "results": [
+  {
+   "engine": "chromium",
+   "width": 360,
+   "screens": [
+    {
+     "font": 100,
+     "screen": "today",
+     "data": {
+      "docScrollW": 360,
+      "vw": 360,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 360,
+       "h": 56
+      },
+      "start": {
+       "x": 209.34375,
+       "y": 3.5,
+       "w": 134.65625,
+       "h": 48
+      },
+      "box": {
+       "x": 209.34375,
+       "y": 3.5,
+       "w": 134.65625,
+       "h": 48
+      },
+      "center": {
+       "x": 153,
+       "y": 1.5,
+       "w": 56.34375,
+       "h": 52
+      },
+      "h1Rect": {
+       "x": 153,
+       "y": 1.5,
+       "w": 56.34375,
+       "h": 52
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 1 auto",
+      "boxMinWidth": "48px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar",
+       "div.sim-screen"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 276.671875,
+       "y": 27.5
+      }
+     }
+    },
+    {
+     "font": 100,
+     "screen": "finance",
+     "data": {
+      "docScrollW": 360,
+      "vw": 360,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 360,
+       "h": 56
+      },
+      "start": {
+       "x": 184.984375,
+       "y": 3.5,
+       "w": 159.015625,
+       "h": 48
+      },
+      "box": {
+       "x": 184.984375,
+       "y": 3.5,
+       "w": 159.015625,
+       "h": 48
+      },
+      "center": {
+       "x": 153,
+       "y": 14.5,
+       "w": 31.984375,
+       "h": 26
+      },
+      "h1Rect": {
+       "x": 153,
+       "y": 14.5,
+       "w": 31.984375,
+       "h": 26
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 1 auto",
+      "boxMinWidth": "48px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar",
+       "div.sim-screen"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 264.4921875,
+       "y": 27.5
+      }
+     }
+    },
+    {
+     "font": 200,
+     "screen": "today",
+     "data": {
+      "docScrollW": 360,
+      "vw": 360,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 360,
+       "h": 105
+      },
+      "start": {
+       "x": 234.984375,
+       "y": 28,
+       "w": 109.015625,
+       "h": 48
+      },
+      "box": {
+       "x": 234.984375,
+       "y": 28,
+       "w": 109.015625,
+       "h": 48
+      },
+      "center": {
+       "x": 181,
+       "y": 0,
+       "w": 53.984375,
+       "h": 104
+      },
+      "h1Rect": {
+       "x": 181,
+       "y": 0,
+       "w": 53.984375,
+       "h": 104
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 1 auto",
+      "boxMinWidth": "48px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-name",
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 289.4921875,
+       "y": 52
+      }
+     },
+     "press": {
+      "expanded": "true",
+      "panel": true
+     }
+    },
+    {
+     "font": 200,
+     "screen": "finance",
+     "data": {
+      "docScrollW": 360,
+      "vw": 360,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 360,
+       "h": 105
+      },
+      "start": {
+       "x": 234.984375,
+       "y": 28,
+       "w": 109.015625,
+       "h": 48
+      },
+      "box": {
+       "x": 234.984375,
+       "y": 28,
+       "w": 109.015625,
+       "h": 48
+      },
+      "center": {
+       "x": 181,
+       "y": 0,
+       "w": 53.984375,
+       "h": 104
+      },
+      "h1Rect": {
+       "x": 181,
+       "y": 0,
+       "w": 53.984375,
+       "h": 104
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 1 auto",
+      "boxMinWidth": "48px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "div.mds-sheet-scrim",
+       "div.mds-sheet",
+       "span.mds-entity-mark",
+       "button.sim-account-mark",
+       "div.sim-account-head-row"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 289.4921875,
+       "y": 52
+      }
+     },
+     "press": {
+      "expanded": "true",
+      "panel": true
+     }
+    }
+   ],
+   "problems": [],
+   "ok": true
+  },
+  {
+   "engine": "chromium",
+   "width": 320,
+   "screens": [
+    {
+     "font": 100,
+     "screen": "today",
+     "data": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 320,
+       "h": 56
+      },
+      "start": {
+       "x": 168.640625,
+       "y": 3.5,
+       "w": 135.359375,
+       "h": 48
+      },
+      "box": {
+       "x": 168.640625,
+       "y": 3.5,
+       "w": 135.359375,
+       "h": 48
+      },
+      "center": {
+       "x": 112,
+       "y": 1.5,
+       "w": 56.640625,
+       "h": 52
+      },
+      "h1Rect": {
+       "x": 112,
+       "y": 1.5,
+       "w": 56.640625,
+       "h": 52
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 1 auto",
+      "boxMinWidth": "48px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar",
+       "div.sim-screen"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 236.3203125,
+       "y": 27.5
+      }
+     }
+    },
+    {
+     "font": 100,
+     "screen": "finance",
+     "data": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 320,
+       "h": 56
+      },
+      "start": {
+       "x": 144.140625,
+       "y": 3.5,
+       "w": 159.859375,
+       "h": 48
+      },
+      "box": {
+       "x": 144.140625,
+       "y": 3.5,
+       "w": 159.859375,
+       "h": 48
+      },
+      "center": {
+       "x": 112,
+       "y": 14.5,
+       "w": 32.140625,
+       "h": 26
+      },
+      "h1Rect": {
+       "x": 112,
+       "y": 14.5,
+       "w": 32.140625,
+       "h": 26
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 1 auto",
+      "boxMinWidth": "48px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar",
+       "div.sim-screen"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 224.0703125,
+       "y": 27.5
+      }
+     }
+    },
+    {
+     "font": 200,
+     "screen": "today",
+     "data": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 320,
+       "h": 105
+      },
+      "start": {
+       "x": 175.578125,
+       "y": 28,
+       "w": 128.421875,
+       "h": 48
+      },
+      "box": {
+       "x": 175.578125,
+       "y": 28,
+       "w": 128.421875,
+       "h": 48
+      },
+      "center": {
+       "x": 112,
+       "y": 0,
+       "w": 63.578125,
+       "h": 104
+      },
+      "h1Rect": {
+       "x": 112,
+       "y": 0,
+       "w": 63.578125,
+       "h": 104
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 1 auto",
+      "boxMinWidth": "48px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-name",
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 239.7890625,
+       "y": 52
+      }
+     },
+     "press": {
+      "expanded": "true",
+      "panel": true
+     }
+    },
+    {
+     "font": 200,
+     "screen": "finance",
+     "data": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 320,
+       "h": 105
+      },
+      "start": {
+       "x": 175.578125,
+       "y": 28,
+       "w": 128.421875,
+       "h": 48
+      },
+      "box": {
+       "x": 175.578125,
+       "y": 28,
+       "w": 128.421875,
+       "h": 48
+      },
+      "center": {
+       "x": 112,
+       "y": 0,
+       "w": 63.578125,
+       "h": 104
+      },
+      "h1Rect": {
+       "x": 112,
+       "y": 0,
+       "w": 63.578125,
+       "h": 104
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 1 auto",
+      "boxMinWidth": "48px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "div.mds-sheet-scrim",
+       "div.mds-sheet",
+       "span.mds-entity-mark",
+       "button.sim-account-mark",
+       "div.sim-account-head-row"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 239.7890625,
+       "y": 52
+      }
+     },
+     "press": {
+      "expanded": "true",
+      "panel": true
+     }
+    }
+   ],
+   "problems": [],
+   "ok": true
+  },
+  {
+   "engine": "webkit",
+   "width": 360,
+   "screens": [
+    {
+     "font": 100,
+     "screen": "today",
+     "data": {
+      "docScrollW": 360,
+      "vw": 360,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 360,
+       "h": 56
+      },
+      "start": {
+       "x": 209.265625,
+       "y": 3.5,
+       "w": 134.734375,
+       "h": 48
+      },
+      "box": {
+       "x": 209.265625,
+       "y": 3.5,
+       "w": 134.734375,
+       "h": 48
+      },
+      "center": {
+       "x": 153.0625,
+       "y": 1.5,
+       "w": 56.203125,
+       "h": 52
+      },
+      "h1Rect": {
+       "x": 153.0625,
+       "y": 1.5,
+       "w": 56.203125,
+       "h": 52
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 1 auto",
+      "boxMinWidth": "48px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar",
+       "div.sim-screen"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 276.6328125,
+       "y": 27.5
+      }
+     }
+    },
+    {
+     "font": 100,
+     "screen": "finance",
+     "data": {
+      "docScrollW": 360,
+      "vw": 360,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 360,
+       "h": 56
+      },
+      "start": {
+       "x": 185.5625,
+       "y": 3.5,
+       "w": 158.4375,
+       "h": 48
+      },
+      "box": {
+       "x": 185.5625,
+       "y": 3.5,
+       "w": 158.4375,
+       "h": 48
+      },
+      "center": {
+       "x": 153.0625,
+       "y": 14.5,
+       "w": 32.5,
+       "h": 26
+      },
+      "h1Rect": {
+       "x": 153.0625,
+       "y": 14.5,
+       "w": 32.5,
+       "h": 26
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 1 auto",
+      "boxMinWidth": "48px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar",
+       "div.sim-screen"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 264.78125,
+       "y": 27.5
+      }
+     }
+    },
+    {
+     "font": 200,
+     "screen": "today",
+     "data": {
+      "docScrollW": 360,
+      "vw": 360,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 360,
+       "h": 105
+      },
+      "start": {
+       "x": 234.203125,
+       "y": 28,
+       "w": 109.796875,
+       "h": 48
+      },
+      "box": {
+       "x": 234.203125,
+       "y": 28,
+       "w": 109.796875,
+       "h": 48
+      },
+      "center": {
+       "x": 180.125,
+       "y": 0,
+       "w": 54.078125,
+       "h": 104
+      },
+      "h1Rect": {
+       "x": 180.125,
+       "y": 0,
+       "w": 54.078125,
+       "h": 104
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 1 auto",
+      "boxMinWidth": "48px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-name",
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 289.1015625,
+       "y": 52
+      }
+     },
+     "press": {
+      "expanded": "true",
+      "panel": true
+     }
+    },
+    {
+     "font": 200,
+     "screen": "finance",
+     "data": {
+      "docScrollW": 360,
+      "vw": 360,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 360,
+       "h": 105
+      },
+      "start": {
+       "x": 234.203125,
+       "y": 28,
+       "w": 109.796875,
+       "h": 48
+      },
+      "box": {
+       "x": 234.203125,
+       "y": 28,
+       "w": 109.796875,
+       "h": 48
+      },
+      "center": {
+       "x": 180.125,
+       "y": 0,
+       "w": 54.078125,
+       "h": 104
+      },
+      "h1Rect": {
+       "x": 180.125,
+       "y": 0,
+       "w": 54.078125,
+       "h": 104
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 1 auto",
+      "boxMinWidth": "48px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "div.mds-sheet-scrim",
+       "div.mds-sheet",
+       "span.mds-entity-mark",
+       "button.sim-account-mark",
+       "div.sim-account-head-row"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 289.1015625,
+       "y": 52
+      }
+     },
+     "press": {
+      "expanded": "true",
+      "panel": true
+     }
+    }
+   ],
+   "problems": [],
+   "ok": true
+  },
+  {
+   "engine": "webkit",
+   "width": 320,
+   "screens": [
+    {
+     "font": 100,
+     "screen": "today",
+     "data": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 320,
+       "h": 56
+      },
+      "start": {
+       "x": 168.515625,
+       "y": 3.5,
+       "w": 135.484375,
+       "h": 48
+      },
+      "box": {
+       "x": 168.515625,
+       "y": 3.5,
+       "w": 135.484375,
+       "h": 48
+      },
+      "center": {
+       "x": 112,
+       "y": 1.5,
+       "w": 56.515625,
+       "h": 52
+      },
+      "h1Rect": {
+       "x": 112,
+       "y": 1.5,
+       "w": 56.515625,
+       "h": 52
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 1 auto",
+      "boxMinWidth": "48px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar",
+       "div.sim-screen"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 236.2578125,
+       "y": 27.5
+      }
+     }
+    },
+    {
+     "font": 100,
+     "screen": "finance",
+     "data": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 320,
+       "h": 56
+      },
+      "start": {
+       "x": 144.6875,
+       "y": 3.5,
+       "w": 159.3125,
+       "h": 48
+      },
+      "box": {
+       "x": 144.6875,
+       "y": 3.5,
+       "w": 159.3125,
+       "h": 48
+      },
+      "center": {
+       "x": 112,
+       "y": 14.5,
+       "w": 32.6875,
+       "h": 26
+      },
+      "h1Rect": {
+       "x": 112,
+       "y": 14.5,
+       "w": 32.6875,
+       "h": 26
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 1 auto",
+      "boxMinWidth": "48px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar",
+       "div.sim-screen"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 224.34375,
+       "y": 27.5
+      }
+     }
+    },
+    {
+     "font": 200,
+     "screen": "today",
+     "data": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 320,
+       "h": 105
+      },
+      "start": {
+       "x": 175.359375,
+       "y": 28,
+       "w": 128.640625,
+       "h": 48
+      },
+      "box": {
+       "x": 175.359375,
+       "y": 28,
+       "w": 128.640625,
+       "h": 48
+      },
+      "center": {
+       "x": 112,
+       "y": 0,
+       "w": 63.359375,
+       "h": 104
+      },
+      "h1Rect": {
+       "x": 112,
+       "y": 0,
+       "w": 63.359375,
+       "h": 104
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 1 auto",
+      "boxMinWidth": "48px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-name",
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 239.6796875,
+       "y": 52
+      }
+     },
+     "press": {
+      "expanded": "true",
+      "panel": true
+     }
+    },
+    {
+     "font": 200,
+     "screen": "finance",
+     "data": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 320,
+       "h": 105
+      },
+      "start": {
+       "x": 175.359375,
+       "y": 28,
+       "w": 128.640625,
+       "h": 48
+      },
+      "box": {
+       "x": 175.359375,
+       "y": 28,
+       "w": 128.640625,
+       "h": 48
+      },
+      "center": {
+       "x": 112,
+       "y": 0,
+       "w": 63.359375,
+       "h": 104
+      },
+      "h1Rect": {
+       "x": 112,
+       "y": 0,
+       "w": 63.359375,
+       "h": 104
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 1 auto",
+      "boxMinWidth": "48px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "div.mds-sheet-scrim",
+       "div.mds-sheet",
+       "span.mds-entity-mark",
+       "button.sim-account-mark",
+       "div.sim-account-head-row"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 239.6796875,
+       "y": 52
+      }
+     },
+     "press": {
+      "expanded": "true",
+      "panel": true
+     }
+    }
+   ],
+   "problems": [],
+   "ok": true
+  }
+ ],
+ "ok": true
+}
