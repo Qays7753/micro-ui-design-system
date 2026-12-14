@@ -20,6 +20,7 @@ import {
   ObjectRow,
   Section,
   StatusBadge,
+  Surface,
   Well,
   BackIcon,
   Sheet,
@@ -190,8 +191,10 @@ export function BookingDetailScreen() {
           }
         />
 
-        {/* قسم السائق تحت البطاقة مباشرة (2.2.11 البند 1). */}
+        {/* قسم السائق تحت البطاقة مباشرة (2.2.11 البند 1) — L4/P1
+            (الفحص 6): الصف داخل سطح. */}
         <Section label="السائق">
+          <Surface>
           <ObjectRow
             leading={driver ? <EntityMark src={driverPhoto(driver)} value={driverName} /> : undefined}
             label={`${driverName} · السائق ${driverNumber(b.driverId)}`}
@@ -205,6 +208,7 @@ export function BookingDetailScreen() {
               dispatch({ type: 'ui/navigate', screen: 'driverFile', kind: 'forward' });
             }}
           />
+          </Surface>
           <ContactBarOf phone={driver?.phone ?? ''} name={driverName} message={waMessage} />
           {showPlate ? (
             <Well>

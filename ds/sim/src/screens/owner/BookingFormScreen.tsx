@@ -45,6 +45,7 @@ import {
   SelectedIcon,
   Sheet,
   StatusBadge,
+  Surface,
   TextArea,
   TextField,
   TimePicker,
@@ -770,11 +771,14 @@ function ReviewSheet({
         {!state.ui.responsibilitySeen ? (
           <ResponsibilityNote onAgree={() => dispatch({ type: 'ui/responsibilitySeen' })} />
         ) : null}
-        <ObjectRow
-          leading={driver ? <EntityMark size="sm" src={driverPhoto(driver)} value={driverName} /> : undefined}
-          label={driverName}
-          caption={driver && !('isNew' in driver.rating) ? `${driver.rating.value.toFixed(1)}` : 'سائق جديد'}
-        />
+        {/* L4/P1 (الفحص 6): الصف داخل سطح — حتى داخل ورقة المراجعة. */}
+        <Surface>
+          <ObjectRow
+            leading={driver ? <EntityMark size="sm" src={driverPhoto(driver)} value={driverName} /> : undefined}
+            label={driverName}
+            caption={driver && !('isNew' in driver.rating) ? `${driver.rating.value.toFixed(1)}` : 'سائق جديد'}
+          />
+        </Surface>
         <StatusBadge tone="neutral" label={kindLabel} />
         <RouteLineOf b={b} variant="full" />
         <ScheduleBlock b={b} />
