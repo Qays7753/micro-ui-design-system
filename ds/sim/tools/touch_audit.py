@@ -1406,11 +1406,16 @@ def main():
             # بعرض الشاشة والمهام الثمانية بالترتيب الأخطر أولًا.
             a.tap('.mds-tab-bar button:has-text("التوصيل")', "تبويب «التوصيل» (A-01)")
             time.sleep(0.7)
-            tasks = a.count('.mds-surface .sim-rows .mds-object-row')
-            # S-مراجع: الروابط أسفل الشاشة (كل السائقين ودعوات السائقين)
-            # صارت في .sim-rows أيضاً — العدّ الموقّع على سطح المهام وحده.
-            a.record("A-01", "تبويب «التوصيل»", f"الشاشة {a.body()} · {tasks} صفوف مهام والبحث بعرض الشاشة",
-                     a.body() == "deliveryAdmin" and a.has("حجوزات لدى الإدارة") and a.count('input[type="search"]') == 1 and tasks == 8)
+            # عدد المهام الثماني بالترتيب الأخطر أولًا. الروابط أسفل الشاشة
+            # (كل السائقين ودعوات السائقين) صارت هي أيضاً داخل Surface بعد
+            # إصلاح 13.6 (a6c963de — «صفوف الشاشات الأخيرة داخل أسطح»)، فصار
+            # العدّ الشامل يلتقطها — العدّ الموقّع يطرح سطح الروابط ويوقّع
+            # عليه هو أيضاً (روابطان داخل سطحها، لا صف يتيم).
+            all_rows = a.count('.mds-surface .sim-rows .mds-object-row')
+            link_rows = a.count('.sim-admin-links .mds-surface .sim-rows .mds-object-row')
+            tasks = all_rows - link_rows
+            a.record("A-01", "تبويب «التوصيل»", f"الشاشة {a.body()} · {tasks} صفوف مهام و{link_rows} رابطي الأسفل داخل سطحهما والبحث بعرض الشاشة",
+                     a.body() == "deliveryAdmin" and a.has("حجوزات لدى الإدارة") and a.count('input[type="search"]') == 1 and tasks == 8 and link_rows == 2)
             a.shot("reviewer-delivery-admin")
             # البحث برقم السائق.
             a.fill('input[type="search"]', "1042")
