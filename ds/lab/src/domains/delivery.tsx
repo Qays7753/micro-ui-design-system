@@ -23,7 +23,7 @@ import {
   DriverJobCard, EvidenceSlot, IssueProposalCard, JobTrack, LocationSlot, NotificationsButton,
   ProjectSwitcher, QuoteCard, Section, StatusTrack,
   HeroSurface, QuickActions,
-  DriverIcon, NavDeliveryIcon, DebtIcon,
+  DriverIcon, NavDeliveryIcon, DebtIcon, FavoriteIcon,
   ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
@@ -824,19 +824,26 @@ function DeliveryCompose() {
       onChange={(vals) => { if (vals.includes('favs')) toggleFav('favs'); }}
       allLabel={t('button.all')}
     />
-    {/* سطر النتيجة (O-01): العدد + المسح (فلتران+) + تبديل المفضلين
-        رقاقة في نهاية السطر (P4 «التشغيل والإطفاء»). */}
+    {/* سطر النتيجة (O-01): العدد + المسح (فلتران+) + تبديل المفضلين.
+        رقاقة المفضلين في نهاية السطر بقرار الملحق ب (أ): «التشغيل والإطفاء
+        (المفضلون) ليس خلية — رقاقة واحدة في نهاية سطر النتيجة». الرقاقة
+        بنمط المكتبة نفسه (mds-filter-chip): صندوق الزر أرضية اللمس 48 (م3)
+        والحبة المرسومة 40 داخله عبر ::after، والقلب Phosphor 2.1.5 —
+        لا مدخل خام بعد اليوم (بند 102). */}
     <div className="lab-result-line">
       <span className="mds-type-caption">{'12 ' + (ar['delivery.resultCount'].text)}</span>
       <span className="lab-caption mds-type-caption">امسح الكل</span>
-      <label className="lab-fav-toggle">
-        <input
-          type="checkbox"
-          checked={favs.includes('favs')}
-          onChange={() => toggleFav('favs')}
-        />
-        {'♡ ' + ar['delivery.fFavorites'].text}
-      </label>
+      <button
+        type="button"
+        className={['lab-fav-toggle', favs.includes('favs') ? 'lab-fav-toggle--selected' : '']
+          .filter(Boolean)
+          .join(' ')}
+        aria-pressed={favs.includes('favs')}
+        onClick={() => toggleFav('favs')}
+      >
+        <FavoriteIcon size={20} weight={favs.includes('favs') ? 'fill' : 'regular'} />
+        <span className="lab-fav-toggle-label">{ar['delivery.fFavorites'].text}</span>
+      </button>
     </div>
       {/* item 6: the two-column directory grid (2.1.1 item 6). */}
       <div className="lab-driver-grid">

@@ -281,6 +281,13 @@
       "_note": "§1.15-2's rhythm: caption line 20 + row-line-gap 4 + body line 26 (type.body-line 1.625rem) = 50 per pair (criterion 2's spacing, verified as the pair's own height)"
     },
     {
+      "id": "key-value-pair-icon",
+      "height": {
+        "token": "type.body.line"
+      },
+      "_note": "بند 103 (قياس مستقل موثق لنمط الأيقونة، خيار البند نفسه الأول): نمط icon للزوج سطر واحد بطبيعته — مواصفة السوق §2.1.5 : «في البداية الأيقونة 20 بلون text-secondary ثم space-12 ثم القيمة body» — فالزوج (أيقونة 20 من سلّم الأيقونات size.icon بحجمها الرمزي، وعينة M-09 في المختبر على الحرف) ارتفاعه سطر القيمة نفسه (type.body.line = 26 عند 100%، يتبع الخط عند 200%) لا إيقاع الزوج الافتراضي 50 (كابتن 20 + فجوة 4 + جسم 26). الهوية المستقلة key-value-pair-icon تحفظ القياسين صارمين معاً: الافتراضي على 50 حرفياً كما كان، والأيقونة على سطر القيمة — بلا data-ds-exempt ولا إضعاف؛ أي انحراف (سطر مشطور أو قيمة مقصوصة) يبقى أحمر."
+    },
+    {
       "id": "hero",
       "height": {
         "px": 192
