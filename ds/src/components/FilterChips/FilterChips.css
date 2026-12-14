@@ -13,12 +13,16 @@
   box-sizing: border-box;
   width: 100%;
   min-height: var(--mds-size-touch-min);
-  /* أ17 (#24): the chip itself now rides a size.touch-min box (see the
-     chip rule) — the row's own block padding would stack on top of it
-     and grow every filter row past its 48-high contract (23.16). */
+  /* #84 (الملحق ب، P4 + الفحص 44): لا صف فلاتر يتمرر أفقياً — «الحركات:
+     ثلاث رقائق تتسع في صف بلا تمرير». عند الضيق (320، أو خط 200%)
+     الرقاقات تلتف لسطرين بدل الفيض: wrap يمنع scrollWidth > clientWidth
+     من الأساس، وصف التمرير القديم (9.1) حلّ محلّه قرار الملحق ب. */
+  flex-wrap: wrap;
+  /* أ17 (#24): the row's own block padding would stack on the chip's
+     touch box and grow the row past 48 — it stays 0. */
   padding-block: 0;
   padding-inline: 0;
-  overflow-x: auto;
+  overflow-x: visible;
   /* iOS Safari (16.4+, a target) ignores scrollbar-width — the WebKit rule
      below hides the bar there; documented deviation like TextField's
      ::selection (REPORT S4-3). */
