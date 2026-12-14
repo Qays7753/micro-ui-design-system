@@ -173,6 +173,8 @@ function AskPanelGarden() {
   // history button), suggestions under the LAST answer, offline, and
   // the presentation="screen" depth.
   const [sampleKey, setSampleKey] = useState(0);
+  // #100: the offline specimen's own remount key (see the stage below).
+  const [offlineKey, setOfflineKey] = useState(0);
   const [sent, setSent] = useState<string | null>(null);
   const [screenKey, setScreenKey] = useState(0);
   const [screenBusy, setScreenBusy] = useState(false);
@@ -250,10 +252,23 @@ function AskPanelGarden() {
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.offline')}</span>
         <div className="lab-sheet-stage">
+          {/* #100 (the 727 leak): a stage specimen's press must never
+              wreck the specimens after it (the lab's own rule, the
+              full-sheet-stage lesson). The empty onDismiss left the
+              sheet mounted with .mds-sheet--closing and its exit
+              translateY(100%) written inline FOREVER — the stage's
+              scrollHeight doubled (960 vs 480) and the overflow
+              (visible, by design for inline measurement) spilled 480px
+              over ask-compose: elementFromPoint at 727's center read
+              ask-compose's bubble/context-bar and the press never
+              reached the button. Like every sibling specimen, the
+              close remounts the sample: the exit motion plays, the app
+              removes, a fresh one takes its place. */}
           <AskPanel
+            key={'offline-' + offlineKey}
             label="المالية · ورشة الياسمين للخياطة · مالك"
             state="offline"
-            onDismiss={() => {}}
+            onDismiss={() => setOfflineKey((k) => k + 1)}
           >
             <AskUserMessage label="كم بعت هذا الأسبوع؟" />
           </AskPanel>
