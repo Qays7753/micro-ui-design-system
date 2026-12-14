@@ -1099,6 +1099,41 @@ button.lab-pending:disabled {
   width: 100%;
 }
 
+/* #84 (ADDENDUM-B b2/P4): the result line — the count + clear + a
+   toggle chip at its end (P4: the toggle rides the result line's end);
+   and the sub-screen frame (O-01 directory) — its top border separates
+   the sub-screen's own context bar from the first screen above it. */
+.lab-result-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-space-2);
+  width: 100%;
+  padding-block: var(--mds-space-1);
+}
+.lab-sub-screen {
+  margin-block-start: var(--mds-space-4);
+  padding-block-start: var(--mds-space-2);
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+.lab-fav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-1);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+  cursor: pointer;
+}
+.lab-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--mds-color-brand-text);
+  cursor: pointer;
+  font: inherit;
+}
+
 /* A9 (السوق 2.1.1): the market grid — two columns at tile-gap 12
    (the spec's own geometry: 158-wide cards on 360, 138 on 320). The
    200% collapse reads the GRID's container: two cards that just fit

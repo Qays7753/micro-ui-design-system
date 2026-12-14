@@ -487,13 +487,10 @@
 }
 
 /* The chosen option (1ج): body-strong + selected 20 at the end — the
-   bold AND the mark are the two channels (Y7). */
-.mds-filter-menu-option--selected .mds-filter-menu-option-value {
-  font-family: var(--mds-type-body-strong-font);
-  font-size: var(--mds-type-body-strong-size);
-  line-height: var(--mds-type-body-strong-line);
-  font-weight: var(--mds-type-body-strong-weight);
-}
+   bold AND the mark are the two channels (Y7). The body-strong type
+   rides the shared class `mds-strong-line` on the value node
+   (ds/src/strong-line.css — #89-ب: صنف مشترك، لا نسخ); this file
+   keeps only the selected mark's own rules. */
 
 .mds-filter-menu-option-check {
   flex: 0 0 auto;

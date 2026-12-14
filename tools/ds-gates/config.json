@@ -379,7 +379,18 @@
     "tag",
     "unitForms",
     "verified",
-    "onStop"
+    "onStop",
+    "options",
+    "clearLabel",
+    "onClear",
+    "selectedLabel",
+    "menu",
+    "cells",
+    "allLabel",
+    "allFiltersLabel",
+    "appliedCount",
+    "onAllFilters",
+    "onBack"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -676,7 +687,18 @@
     "onPageChange": "Sheet's page change callback (A9, MARKET 2.1.12)",
     "link": "SupplierHeader's external link (A9, MARKET 2.1.6)",
     "onStop": "AskPanel's busy stop button (K2.5/A6): the app stops the answer — the button keeps what was written; the app adds «أوقفت الإجابة.» and «أعد السؤال». Absent: no stop button (the answer lifecycle is the host's)",
-    "flip": "Surface's list-FLIP switch (A10, MOTION-ADDENDUM §5-أ + تعارض 5 + القرار 43/F5.6.1: «FLIP في Surface» — the container measures its data-flip-key children and what follows an insertion/drop translates ±the gap → 0 in presence.reflow, never height; light tier and reduced motion: fade only; default off so an ordinary list pays nothing)"
+    "flip": "Surface's list-FLIP switch (A10, MOTION-ADDENDUM §5-أ + تعارض 5 + القرار 43/F5.6.1: «FLIP في Surface» — the container measures its data-flip-key children and what follows an insertion/drop translates ±the gap → 0 in presence.reflow, never height; light tier and reduced motion: fade only; default off so an ordinary list pays nothing)",
+    "options": "FilterCellMenu's dropdown option rows (ADDENDUM-B 1ج/Decision 43: the per-cell menu's FilterMenuOption[] — first row is ALWAYS the clear «أي…» which the component prepends from clearLabel; > quality.menu-max-options (15) renders NO menu, P4.1's sheet path)",
+    "clearLabel": "FilterCellMenu's clear-row label «أي…» (ADDENDUM-B 1ج: first option is always the clear — «أي محافظة»؛ dictionary text 24)",
+    "onClear": "FilterCellMenu's pre-clear callback (ADDENDUM-B 1ج: «امسح الكل» behavior is the app's; fires BEFORE the cell clears so the result line can reset its own state)",
+    "selectedLabel": "FilterCell's chosen-option label line (ADDENDUM-B 1أ: renders «الكل» (allLabel) when unset; one line then «…», Y7)",
+    "menu": "FilterCell's dropdown config (ADDENDUM-B 1ج, Decision ب1: NO new Menu component — the dropdown lives inside FilterChips; single select ≤ 15; outside press/system back/Escape close and the outside press does NOT press what sits under it)",
+    "cells": "FilterChips' cells-layout row (ADDENDUM-B 1أ, Decision ب1: layout=\"cells\" renders four content-width cells, no horizontal scroll; > 4 filters render 3 + «كل الفلاتر · N» — never hidden by scrolling)",
+    "allLabel": "FilterChips' empty-cell value line «الكل» (ADDENDUM-B 1أ; required when layout=\"cells\"; dictionary text 24)",
+    "allFiltersLabel": "FilterChips' 4th cell when > 4 filters (ADDENDUM-B 1أ: «كل الفلاتر»; appliedCount paints «· {N}»; opening it is the app's own full-filters screen M-06 — the library renders the cell and reports the press)",
+    "appliedCount": "FilterChips' applied-filters count (ADDENDUM-B 1أ: paints «كل الفلاتر · {N}» on the 4th cell)",
+    "onAllFilters": "FilterChips' «كل الفلاتر» cell press callback (ADDENDUM-B 1أ: the app opens its own full-filters screen M-06)",
+    "onBack": "FilterChips' Android-back callback (ADDENDUM-B 1ج + K1.3, exactly SidePanel's contract: the APP pushes the history entry at open and calls this on popstate — the library itself stores nothing)"
   },
   "unified_props_notes": {
     "showNumber": "ContactBar's number line toggle (spec 3.1 §2.3.1, PLAN-DELIVERY أ5)",

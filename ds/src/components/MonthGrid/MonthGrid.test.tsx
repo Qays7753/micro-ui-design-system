@@ -327,10 +327,25 @@ describe('MonthGrid cellShape="square" + items[].attention (MAIN-SCREENS-1.1 §4
   });
 
   it('today rides body-strong inside the square (§4.2)', () => {
+    // #89-ب: the four body-strong declarations live in the shared class
+    // (ds/src/strong-line.css — صنف مشترك، لا نسخ); this file must NOT
+    // repeat them. The node carries the shared class when today.
     const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
-    expect(css).toMatch(
-      /--square \.mds-month-cell-button--today \.mds-month-mark-number \{[^}]*var\(--mds-type-body-strong-weight\)/s,
+    expect(css).not.toMatch(/--mds-type-body-strong-weight/s);
+    const shared = readFileSync(join(__dirname, '../../strong-line.css'), 'utf8');
+    expect(shared).toMatch(/var\(--mds-type-body-strong-weight\)/s);
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="square" today="2026-11-27" />,
     );
+    const btn = container.querySelector('.mds-month-cell-button--today .mds-month-mark-number');
+    expect(btn).not.toBeNull();
+    expect(btn?.className).toContain('mds-strong-line');
+    expect(btn?.className).not.toContain('mds-type-body');
+    const other = Array.from(
+      container.querySelectorAll('.mds-month-cell-button:not(.mds-month-cell-button--today) .mds-month-mark-number'),
+    )[0];
+    expect(other?.className).toContain('mds-type-body');
+    expect(other?.className).not.toContain('mds-strong-line');
   });
 
   it('view mode + squares renders the static square with the dot inside (§4.1–4.2)', () => {

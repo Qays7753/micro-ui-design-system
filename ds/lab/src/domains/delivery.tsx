@@ -21,10 +21,13 @@ import {
   RouteLine,
   AmountField, AskButton, Button, ContactBar, ContextBar, DeliveryRequestCard, DriverApprovalStatus,
   DriverJobCard, EvidenceSlot, IssueProposalCard, JobTrack, LocationSlot, NotificationsButton,
-  ProjectSwitcher, QuoteCard, Section, SegmentedControl, StatusTrack,
+  ProjectSwitcher, QuoteCard, Section, StatusTrack,
+  HeroSurface, QuickActions,
+  DriverIcon, NavDeliveryIcon, DebtIcon,
   ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
+import { GOVERNORATE_OPTIONS as GOVERNORATES, DAY_OPTIONS as DAYS, CAR_OPTIONS as CARS } from '../filter-options';
 
 const PHONE = '079 123 4567';
 const STAGES = [{ label: 'أُنشئ' }, { label: 'عُيّن السائق' }, { label: 'قيد التنفيذ' }, { label: 'تمّ' }];
@@ -624,41 +627,75 @@ function DeliveryCompose() {
 
   return (
     <div className="lab-compose-screen" data-ds-check="delivery-compose">
-      {/* O-01's context row + header + segmented (the entry screen). */}
+      {/* #84 (الملحق ب، ب2): O-09 «حجوزاتي» هي الشاشة الأولى لتبويب
+          «التوصيل» — ContextBar + HeroSurface + QuickActions grid من 3
+          (المميز «احجز توصيلاً» أولاً، ثم «دليل السائقين» بأيقونة driver†
+          بلا شارة، ثم «مبالغ لدى السائقين»)، وأسفلها أقسام O-09. المبدّل
+          «السائقون / حجوزاتي» حُذف (ب2) — التبديل بين عملين ليس
+          SegmentedControl (P4). */}
       <ContextBar
         label={t('sr.switchProject')}
         leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption="متصل" onPress={() => {}} />}
         trailing={<><NotificationsButton value={3} onPress={() => {}} /><AskButton onPress={() => {}} /></>}
       />
-      <PageHeader label={t('nav.delivery')} />
-      <SegmentedControl
-        label={t('nav.delivery')}
-        leading={[
-          { value: 'drivers', label: ar['delivery.drivers'].text },
-          { value: 'bookings', label: ar['delivery.myBookings'].text },
-          { value: 'detail', label: ar['delivery.bookingDetail'].text },
+      <PageHeader label={ar['delivery.myBookings'].text} />
+      {/* ب2 wireframe: «بانتظار قرارك 6 / 11 حجوزات قادمة» — the hero
+          carries the decision count (variant=status words at
+          title-screen); the upcoming count rides the section caption
+          below, exactly the O-09 spec's own two numbers. */}
+      <HeroSurface
+        label={t('title.needsYou')}
+        variant="status"
+        value={'6 ' + ar['delivery.priceChange'].text}
+      />
+      <QuickActions
+        layout="grid"
+        label={ar['delivery.myBookings'].text}
+        items={[
+          { value: 'book', label: 'احجز توصيلاً', fullLabel: 'احجز توصيلاً', featured: true, icon: <NavDeliveryIcon weight="fill" /> },
+          { value: 'drivers', label: ar['delivery.drivers'].text, fullLabel: 'دليل السائقين', icon: <DriverIcon /> },
+          { value: 'driver-amounts', label: 'مبالغ لدى السائقين', fullLabel: 'مبالغ لدى السائقين', icon: <DebtIcon /> },
         ]}
-        value={view}
-        onChange={() => {}}
+        onPress={(v) => fire(v)}
       />
 
-      {(true || view === 'drivers') && (
-        <>
-          {/* O-01 item 4: the filter row (favorites chip is a toggle). */}
-          <FilterChips
-            label={t('nav.delivery')}
-            leading={[
-              { value: 'from', label: ar['delivery.fFrom'].text },
-              { value: 'to', label: ar['delivery.fTo'].text },
-              { value: 'today', label: ar['delivery.fToday'].text },
-              { value: 'car', label: ar['delivery.fCar'].text },
-              { value: 'favs', label: ar['delivery.fFavorites'].text },
-            ]}
-            value={favs.includes('favs') ? ['favs'] : []}
-            onChange={(vals) => { if (vals.includes('favs')) toggleFav('favs'); }}
-          />
-          {/* item 5: the result line. */}
-          <span className="lab-caption mds-type-caption">{ar['delivery.resultCount'].text}</span>
+      {/* O-01 «دليل السائقين» — شاشة فرعية (ب2): ContextBar sub بلا بحث،
+          بلا TabBar وبلا مبدّل؛ صف الفلاتر وحده: أربع خلايا cells (P4.1)
+          بلا تمرير، ثم سطر النتيجة (العدد + المسح + تبديل المفضلين). */}
+      <div className="lab-sub-screen" data-ds-check="delivery-drivers-sub">
+        <ContextBar
+          label={t('sr.back')}
+          leading={<Button variant="text" size="sm" onPress={() => fire('رجوع')}>{'→ ' + ar['delivery.drivers'].text}</Button>}
+          trailing={<AskButton onPress={() => {}} />}
+        />
+        <FilterChips
+          layout="cells"
+          label={ar['delivery.drivers'].text}
+          leading={[]}
+          cells={[
+            { value: 'from', label: ar['delivery.fFrom'].text, menu: { clearLabel: 'أي محافظة', options: GOVERNORATES.slice(0, 13) } },
+            { value: 'to', label: ar['delivery.fTo'].text, menu: { clearLabel: 'أي محافظة', options: GOVERNORATES.slice(0, 13) } },
+            { value: 'today', label: ar['delivery.fToday'].text, menu: { clearLabel: 'أي يوم', options: DAYS } },
+            { value: 'car', label: ar['delivery.fCar'].text, menu: { clearLabel: 'أي نوع', options: CARS } },
+          ]}
+          value={favs.includes('favs') ? ['favs'] : []}
+          onChange={(vals) => { if (vals.includes('favs')) toggleFav('favs'); }}
+          allLabel={t('button.all')}
+        />
+        {/* سطر النتيجة (O-01): العدد + المسح (فلتران+) + تبديل المفضلين
+            رقاقة في نهاية السطر (P4 «التشغيل والإطفاء»). */}
+        <div className="lab-result-line">
+          <span className="mds-type-caption">{'12 ' + (ar['delivery.resultCount'].text)}</span>
+          <span className="lab-caption mds-type-caption">امسح الكل</span>
+          <label className="lab-fav-toggle">
+            <input
+              type="checkbox"
+              checked={favs.includes('favs')}
+              onChange={() => toggleFav('favs')}
+            />
+            {'♡ ' + ar['delivery.fFavorites'].text}
+          </label>
+        </div>
           {/* item 6: the two-column directory grid (2.1.1 item 6). */}
           <div className="lab-driver-grid">
             <DriverCard
@@ -697,9 +734,13 @@ function DeliveryCompose() {
               onPress={() => {}}
             />
           </div>
-        </>
-      )}
+          {/* O-01's bottom row (ب2 wireframe): «هل تعمل سائقاً؟ قدّم
+              كسائق» — the directory's own foot card. */}
+          <span className="lab-caption mds-type-caption">هل تعمل سائقاً؟ <button className="lab-link">قدّم كسائق</button></span>
+      </div>
 
+      {/* O-09's own sections (ب2: «حجوزاتي» هي الشاشة الأولى) — stacked
+          per the lab's frozen-compose pattern. */}
       {(true || view === 'bookings') && (
         <>
           {/* O-09 item 2: «بانتظار قرارك» — ObjectRow decision rows. */}
