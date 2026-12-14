@@ -31,12 +31,18 @@
 
 .mds-status-track-dot-row {
   /* m24: every step's dot row is the SAME fixed height; the current's
-     bigger dot is CENTERED inside it, never growing the step box. */
+     bigger dot is CENTERED inside it, never growing the step box.
+     ح21's connector is absolute inside it — the row is its anchor, so it
+     STRETCHES to the step's full width (the step centers its column
+     children, which would otherwise shrink the row to the dot's own
+     width and the connector's 50%+gap+50% would resolve against 8px). */
   display: flex;
   align-items: center;
   justify-content: center;
   block-size: var(--mds-size-dot-attention);
   flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
 }
 
 .mds-status-track-dot {
@@ -65,19 +71,21 @@
   background-color: var(--mds-color-status-problem-fg);
 }
 
-/* The connectors (rendered with ح21, A10): the segment between two
-   steps, done (brand-data) up to and INTO the current step. The row
-   centers its children, so the line pins to the top instead and lands
-   its center on the dot row's center (dot-attention / 2) — the old
-   margin formula predated the step boxes' taller label column and
-   never met the dots. */
+/* The connectors (rendered with ح21, A10): the segment from THIS step's
+   dot center to the NEXT one — absolute inside the dot row, so it takes
+   no layout space: the steps keep their equal flex shares (m24) and
+   their one-line labels (a row-sibling line squeezed every step to a
+   seventh of the row and the labels reflowed — the ds-layout catch of
+   this round). Equal step boxes make the next box's half exactly this
+   one's half, so the span is precisely 50% + the row gap + 50%. */
 .mds-status-track-line {
-  flex: 1;
-  min-width: var(--mds-space-8);
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-inline-end: calc(-50% - var(--mds-space-8));
+  top: calc(var(--mds-size-dot-attention) / 2 - var(--mds-border-track-line) / 2);
   height: 0;
   border-top: var(--mds-border-track-line) solid var(--mds-color-surface-track);
-  align-self: flex-start;
-  margin-block-start: calc(var(--mds-size-dot-attention) / 2 - var(--mds-border-track-line) / 2);
+  pointer-events: none;
 }
 
 .mds-status-track-line--done {

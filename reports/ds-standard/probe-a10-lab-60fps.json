@@ -6,36 +6,36 @@
    "row": "ح21 advance (StatusTrack)",
    "stats": {
     "frames": 6,
-    "slow": 4,
-    "longestMs": "183",
-    "totalMs": "701"
+    "slow": 5,
+    "longestMs": "200",
+    "totalMs": "847"
    }
   },
   {
    "row": "ح14 enter (rows+flip)",
    "stats": {
-    "frames": 6,
-    "slow": 5,
+    "frames": 5,
+    "slow": 4,
     "longestMs": "250",
-    "totalMs": "938"
+    "totalMs": "840"
    }
   },
   {
    "row": "ح15 leave (rows+flip)",
    "stats": {
-    "frames": 5,
-    "slow": 4,
-    "longestMs": "200",
-    "totalMs": "712"
+    "frames": 4,
+    "slow": 3,
+    "longestMs": "208",
+    "totalMs": "591"
    }
   },
   {
    "row": "ح26 landed frequent",
    "stats": {
-    "frames": 8,
-    "slow": 7,
-    "longestMs": "200",
-    "totalMs": "1166"
+    "frames": 7,
+    "slow": 6,
+    "longestMs": "233",
+    "totalMs": "1060"
    }
   },
   {
@@ -43,17 +43,17 @@
    "stats": {
     "frames": 4,
     "slow": 3,
-    "longestMs": "200",
-    "totalMs": "567"
+    "longestMs": "186",
+    "totalMs": "536"
    }
   },
   {
    "row": "ح17 swap (Money)",
    "stats": {
     "frames": 7,
-    "slow": 6,
-    "longestMs": "217",
-    "totalMs": "1123"
+    "slow": 7,
+    "longestMs": "200",
+    "totalMs": "1101"
    }
   }
  ],
@@ -61,19 +61,19 @@
   {
    "row": "ح21 advance (StatusTrack)",
    "stats": {
-    "frames": 34,
+    "frames": 35,
     "slow": 0,
     "longestMs": "33",
-    "totalMs": "674"
+    "totalMs": "677"
    }
   },
   {
    "row": "ح14 enter (rows+flip)",
    "stats": {
-    "frames": 38,
+    "frames": 37,
     "slow": 1,
     "longestMs": "50",
-    "totalMs": "729"
+    "totalMs": "712"
    }
   },
   {
@@ -82,16 +82,16 @@
     "frames": 28,
     "slow": 0,
     "longestMs": "33",
-    "totalMs": "545"
+    "totalMs": "528"
    }
   },
   {
    "row": "ح26 landed frequent",
    "stats": {
-    "frames": 57,
-    "slow": 0,
-    "longestMs": "33",
-    "totalMs": "1027"
+    "frames": 56,
+    "slow": 1,
+    "longestMs": "50",
+    "totalMs": "1026"
    }
   },
   {
@@ -100,24 +100,24 @@
     "frames": 31,
     "slow": 0,
     "longestMs": "17",
-    "totalMs": "510"
+    "totalMs": "508"
    }
   },
   {
    "row": "ح17 swap (Money)",
    "stats": {
-    "frames": 54,
-    "slow": 1,
-    "longestMs": "50",
-    "totalMs": "1011"
+    "frames": 57,
+    "slow": 0,
+    "longestMs": "33",
+    "totalMs": "1027"
    }
   }
  ],
  "evidence_mid_animation": {
   "track_midfill": {
    "transform": "none",
-   "transformOrigin": "35.1406px 0px",
-   "segmentWidth": 35.140625,
+   "transformOrigin": "75.5px 0px",
+   "segmentWidth": 75.5,
    "fillName": "mds-track-fill",
    "fillDuration": "0.28s",
    "dotTransform": "matrix(0.999985, 0, 0, 0.999985, 0, 0)"
@@ -128,9 +128,9 @@
   },
   "expand_midclip": {
    "phase": "growing",
-   "clipPath": "inset(0px 0px 0.036245px round 16px)",
+   "clipPath": "inset(0px 0px 0.397894px round 16px)",
    "height": 268,
-   "transitionDuration": "0.12s, 0.08s"
+   "transitionDuration": "0.28s"
   }
  },
  "reduced_motion_both_channels": {

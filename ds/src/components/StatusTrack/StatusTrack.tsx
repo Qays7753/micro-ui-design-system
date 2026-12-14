@@ -24,7 +24,7 @@
  * - Screen reader: «مراحل التوصيل: المرحلة 4 من 6، قيد التنفيذ» — an
  *   aria-label composed from value/items, the row itself aria-hidden.
  */
-import { Fragment, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { MOTION } from '../../motion/tokens';
 import type { StatusTrackProps, StatusTrackStep } from './StatusTrack.types';
@@ -48,7 +48,15 @@ type TrackAnim =
   | null;
 
 /** The visual row — shared by the live paint and the settling overlay
- * (the previous paint), so the crossfade draws the SAME anatomy. */
+ * (the previous paint), so the crossfade draws the SAME anatomy.
+ *
+ * The connector lives INSIDE each step's dot row: an absolute segment
+ * from THIS step's dot center to the NEXT one (equal step boxes make the
+ * next box's half exactly this one's half, so the span is precisely
+ * 50% + the row gap + 50%). It takes NO layout space — the steps keep
+ * their equal flex shares (m24) and their one-line labels; rendering the
+ * connector as a row sibling squeezed every step to a seventh of the
+ * row and the labels reflowed (the ds-layout catch of this round). */
 function TrackRow({
   items,
   current,
@@ -66,35 +74,34 @@ function TrackRow({
         const state = i === current ? 'current' : i < current ? 'done' : '';
         const problem = i === current && step.tone === 'problem';
         return (
-          <Fragment key={`${step.label}-${i}`}>
-            {i > 0 ? (
-              <span
-                className={[
-                  'mds-status-track-line',
-                  i <= current ? 'mds-status-track-line--done' : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-                data-ds-fill={
-                  fillFrom !== undefined && i > fillFrom && i <= current ? 'new' : undefined
-                }
-              />
-            ) : null}
-            <div
-              className={[
-                'mds-status-track-step',
-                state ? `mds-status-track-step--${state}` : '',
-                problem ? 'mds-status-track-step--problem' : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-            >
-              <span className="mds-status-track-dot-row">
-                <span className="mds-status-track-dot" />
-              </span>
-              <span className="mds-status-track-label mds-type-micro">{step.label}</span>
-            </div>
-          </Fragment>
+          <div
+            key={`${step.label}-${i}`}
+            className={[
+              'mds-status-track-step',
+              state ? `mds-status-track-step--${state}` : '',
+              problem ? 'mds-status-track-step--problem' : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+          >
+            <span className="mds-status-track-dot-row">
+              {i < items.length - 1 ? (
+                <span
+                  className={[
+                    'mds-status-track-line',
+                    i < current ? 'mds-status-track-line--done' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  data-ds-fill={
+                    fillFrom !== undefined && i >= fillFrom && i < current ? 'new' : undefined
+                  }
+                />
+              ) : null}
+              <span className="mds-status-track-dot" />
+            </span>
+            <span className="mds-status-track-label mds-type-micro">{step.label}</span>
+          </div>
         );
       })}
     </div>
