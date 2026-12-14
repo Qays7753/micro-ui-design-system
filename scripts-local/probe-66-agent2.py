@@ -41,9 +41,12 @@ SETTLE_JS = """
   const padR = parseFloat(cs.scrollPaddingRight) || 0;
   const er = el.getBoundingClientRect();
   const kids = [...el.querySelectorAll(':scope > *')].filter((k) => k.getBoundingClientRect().width > 0);
-  // QuickActions: الأبناء صنفان (chips + ربما spacer)؛ التوقف على الرقاقات —
-  // نبحث بين كل الأبناء الأحفاد المباشرين أيضاً (chips هي المضيف)
-  const snapKids = kids.length ? kids : [...el.children].flatMap(k => [...k.children]);
+  // QuickActions: التوقف على الرقاقات والأبناء معاً — الغلاف الوحيد
+  // (mds-quick-actions-chips) لا يحمل المحاذاة بعد إصلاح البند 92 (هي
+  // على كل mds-quick-actions-chip)، فنبحث في الأبناء وأحفادهم المباشرين
+  // معاً: كلا البنيتين (بطاقات FundCard مباشرة، ورقائق QuickActions
+  // داخل الغلاف) تُفحص نقاط تثبيتها الفعلية.
+  const snapKids = [...kids, ...kids.flatMap((k) => [...k.children])];
   const onLine = snapKids.some((k) => {
     const kr = k.getBoundingClientRect();
     return Math.abs((er.right - padR) - kr.right) <= 1.5

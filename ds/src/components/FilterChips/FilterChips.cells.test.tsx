@@ -1,4 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { FilterChips } from './FilterChips';
@@ -193,6 +194,60 @@ describe('FilterChips layout="cells" (ADDENDUM-B 1أ, decisions ب1/ب5/ب6)', (
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('listbox')).toBeNull();
     expect(cell.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('choosing rebuilds the cell with a NEW value yet the focus returns to the SAME cell node (adminDocs/فحص 46: the key is the identity, never the value)', () => {
+    // The sim's adminDocs host pattern: choosing writes the selection INTO
+    // the cell's own value (`status:المنتهية`), so the array arrives with a
+    // different value — a value key would remount the cell and the close
+    // focus return would land on a dead node. The cell's identity is its
+    // position; the chosen value rides selectedValue/selectedLabel.
+    let values: string[] = [];
+    const Wrapper = () => {
+      const [chosen, setChosen] = useState<string | null>(null);
+      return (
+        <FilterChips
+          layout="cells"
+          leading={[]}
+          cells={[
+            {
+              // the adminDocs host pattern EXACTLY: the option VALUES carry
+              // the cell's own prefix, and choosing swaps the cell's own
+              // value — the key must survive that swap.
+              value: chosen !== null ? `status:${chosen}` : 'status',
+              label: 'الحالة',
+              selectedLabel: chosen ?? undefined,
+              menu: {
+                clearLabel: ALL,
+                options: [
+                  { value: 'status:المنتهية', label: 'المنتهية' },
+                  { value: 'status:قريباً', label: 'تنتهي قريباً' },
+                ],
+              },
+            },
+          ]}
+          value={values}
+          onChange={(next) => {
+            values = next;
+            const hit = next.find((x) => x.startsWith('status:'));
+            setChosen(hit ? hit.slice('status:'.length) : null);
+          }}
+          label={GROUP}
+          allLabel={ALL}
+        />
+      );
+    };
+    render(<Wrapper />);
+    const firstCell = screen.getByRole('button', { name: `الحالة، ${ALL}` });
+    press(firstCell);
+    const option = screen.getByRole('option', { name: 'المنتهية' });
+    press(option);
+    // the menu closed and the SAME DOM node kept the focus: its value line
+    // now reads the choice, and document.activeElement is still the cell.
+    expect(screen.queryByRole('listbox')).toBeNull();
+    expect(firstCell.getAttribute('aria-expanded')).toBe('false');
+    expect(firstCell.querySelector('.mds-filter-cell-value')?.textContent).toBe('المنتهية');
+    expect(document.activeElement).toBe(firstCell);
   });
 
   it('a cell with aria-haspopup="listbox" and aria-expanded (1ج, فحص 46)', () => {

@@ -201,7 +201,10 @@ describe('FilterChips paint order (the repair round — the label above the pill
       /\.mds-filter-chip-check,\n\.mds-filter-chip-label \{[^}]*\}/s,
     )?.[0] ?? '';
     expect(raised).toContain('position: relative');
-    expect(raised).toContain('z-index: 1');
+    // 28/F12 (after 427a3c84's ContextBar precedent): the raw 1 became the
+    // sticky rung by name — the ::after pill is a LATER paint sibling, so
+    // the content needs a positive rung to stay on top (content's 0 loses).
+    expect(raised).toContain('z-index: var(--mds-layer-sticky)');
     // the drawn pill itself stays z-auto — the press states repaint the
     // same box (the closure round), never the label's raised layer
     const afterRule = css.match(/\.mds-filter-chip::after \{[^}]*\}/s)?.[0] ?? '';
