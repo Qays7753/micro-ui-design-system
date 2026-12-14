@@ -154,7 +154,7 @@ export function AgendaList({
                 line, the comma never apart from what it separates. */}
             <span>
               {IsolatedText({ text: day.label })}
-              <span className="mds-agenda-list-count">
+              <span className="mds-agenda-list-count mds-type-caption">
                 {t('sr.listSeparator')}{day.rows.length}
               </span>
             </span>

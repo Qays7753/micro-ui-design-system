@@ -31,13 +31,12 @@
 }
 
 /* The day count («27/11، 1» — the comma is sr.listSeparator's own text):
-   flows right after the date, caption style, secondary color. The old
-   margin-inline-start: auto detached the count (and its comma) to the
-   row's far end — a comma 200px from the date it punctuates. */
+   flows right after the date — its caption TYPE rides the shared
+   .mds-type-caption class (the ds-dup rule's own pattern, #89-b), so this
+   rule keeps only the color. The old margin-inline-start: auto detached
+   the count (and its comma) to the row's far end — a comma 200px from
+   the date it punctuates. */
 .mds-agenda-list-count {
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
   color: var(--mds-color-text-secondary);
 }
 
