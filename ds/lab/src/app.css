@@ -1262,3 +1262,134 @@ button.lab-pending:disabled {
      lab shows the bar's resting state over the canvas floor. */
   min-height: 160px;
 }
+
+/* ── القسم 6 (السوق M-09): عينة تفاصيل الإعلان ─────────────────────
+   إطار شاشة فرعية حقيقي: الشريط الفرعي أعلاه، وعمود المحتوى يتمرر
+   تحته، وشريط التواصل اللاصق على قاع الإطار (القرار 29). transform
+   يجعل الإطار الكتلة الحاضنة للعنصر الثابت (نفس انضباط
+   lab-contact-sticky-stage و#71) وclip يحصره على المحركين. */
+.lab-m09-stage {
+  position: relative;
+  transform: translateZ(0);
+  overflow: clip;
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-canvas);
+  height: 640px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* عمود المحتوى: هو الذي يتمرر (التمرير الداخلي وحده)، على هامش
+   الشاشة (L10)، والمعرض bleed يسحب عرضه الكامل بحاشيته السالبة. */
+.lab-m09-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: var(--mds-layout-screen-margin-phone);
+}
+
+/* الوسوم: صف ينكسر بفجوة chip-gap (M-09 الترتيب 2). */
+.lab-m09-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-layout-chip-gap);
+  margin-block-start: var(--mds-space-16);
+}
+
+/* العنوان الكامل h2 (M-09 قارئ الشاشة) — ثم سطر التعريف caption. */
+.lab-m09-title {
+  margin-block-start: var(--mds-space-12);
+}
+
+.lab-m09-caption {
+  color: var(--mds-color-text-secondary);
+  margin-block-start: var(--mds-space-8);
+}
+
+/* بطاقة السعر: سطح بحشوة السطح، والمبلغ number-lg مع «/ الوحدة»،
+   والحاسبة تحته (الكمية والقيمة التقديرية والسطر الثابت). */
+.lab-m09-price {
+  display: block;
+  margin-block-start: var(--mds-space-16);
+}
+
+.lab-m09-unit {
+  color: var(--mds-color-text-secondary);
+}
+
+.lab-m09-calc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-16);
+}
+
+/* الأقسام h3 (M-09 قارئ الشاشة: الأقسام h3) على نمط رأس القسم
+   نفسه، والمسافة section-to-section (المواصفة المادة 7 فما بعد). */
+.lab-m09-h3 {
+  margin-block-start: var(--mds-layout-section-to-section);
+}
+
+.lab-m09-supplier {
+  margin-block-start: var(--mds-layout-section-to-section);
+}
+
+/* الوصف: 6 أسطر ثم «عرض المزيد» (المادة 10) — القص بخط الطول. */
+.lab-m09-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+}
+
+.lab-m09-desc[data-open='true'] {
+  display: block;
+  overflow: visible;
+}
+
+/* إعلانات مشابهة: شريط mini بتوقف L9 (proximity ومحاذاة البداية
+   وجزء ظاهر من التالي) — الشريط داخل عمود المحتوى فخط المحتوى هو
+   حافته (حاشية التمرير صفر داخل العمود). */
+.lab-m09-rail {
+  display: flex;
+  gap: var(--mds-space-8);
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.lab-m09-rail > * {
+  scroll-snap-align: start;
+  flex: none;
+}
+
+/* السطر الثابت (2.2.7): أيقونة info 16 ثم 4 ثم caption بلا سطح. */
+.lab-m09-fixed {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+  margin-block-start: var(--mds-layout-section-to-section);
+  margin-block-end: 0;
+}
+
+/* المادة 14: مساحة محجوزة بارتفاع شريط التواصل (2.1.7: الزران 76 =
+   حشوتا الشريط + زر md 52) حتى لا يغطي آخر المحتوى. */
+.lab-m09-reserve {
+  flex: none;
+  block-size: calc(2 * var(--mds-layout-action-bar-padding-block) + var(--mds-size-button));
+}
+
+/* ورقة more†: الصفان بأيقونتيهما 24 (share/report) داخل جسم الورقة. */
+.lab-m09-more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}

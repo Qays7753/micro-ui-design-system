@@ -7,10 +7,12 @@
 
 import { useState } from 'react';
 import {
-  AskButton, Button, CatAdsIcon, CatGasIcon, CatMaterialsIcon,
-  CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, ContactBar, ContextBar, FilterChips,
-  Gallery, ListingCard, ListingEditor, ListingStatusBadge, NotificationsButton, PriceTierBuilder, PriceTierTable,
-  ProjectSwitcher, QuickActions, ReportSheet, SearchField, Section, SupplierHeader, TabBar, TabBarTab,
+  AskButton, AvailabilityIcon, BackIcon, Button, CatAdsIcon, CatGasIcon, CatMaterialsIcon,
+  CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, CategoryFoodIcon, ContactBar, ContextBar, DeliveryIcon,
+  FilterChips, Gallery, IconButton, InfoIcon, KeyValueList, ListingCard, ListingEditor, ListingStatusBadge,
+  MadeInJordanIcon, MapPinIcon, MinOrderIcon, Money, NotificationsButton, ObjectRow, PriceTierBuilder, PriceTierTable,
+  ProjectSwitcher, QuantityStepper, QuickActions, ReportIcon, ReportSheet, SaveIcon, SearchField, Section,
+  SelectedIcon, ShareIcon, Sheet, StatusBadge, SupplierHeader, Surface, TabBar, TabBarTab, UsedIcon,
   ar, t, NavTodayIcon, NavFinanceIcon, NavMarketIcon } from '@micro/ds';
 import type { PriceTier } from '@micro/ds';
 import type { DomainSection } from './index';
@@ -391,6 +393,168 @@ function MarketCompose() {
   );
 }
 
+/* القسم 6 (السوق M-09): عينة تفاصيل الإعلان — الشريط الفرعي بورقة more†
+   (القرار 35/62: «شارك» و«أبلغ عن الإعلان»)، والمربع «تفاصيل الإعلان» هو
+   h1 الشاشة الوحيد (K1.2) والعنوان h2 والأقسام h3 (M-09 قارئ الشاشة)،
+   والمعرض bleed تحت الشريط والحفظ وحده فوق الصورة (القرار 52)، وسطر
+   المورد بعد معلومات التعامل (القرار 6)، والشريط اللاصق بلا TabBar
+   (2.1.7) مع مساحة محجوزة تحته. كل ضغطة حية (انضباط المختبر). */
+function M09Detail() {
+  const [saved, setSaved] = useState(false);
+  const [presses, setPresses] = useState(0);
+  const [idx, setIdx] = useState(0);
+  const [qty, setQty] = useState(10);
+  const [more, setMore] = useState(false);
+  const [shared, setShared] = useState(false);
+  const [reported, setReported] = useState(false);
+  const [descOpen, setDescOpen] = useState(false);
+  const NAME = 'طحين أبيض 50 كغ — كراتين مضلعة';
+  const photos = [FLOUR, SATIN, FLOUR, SATIN].map((v) => ({ value: v, caption: NAME }));
+  const estimate = qty * 2.5;
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('market.m09Hint')} ({presses})</span>
+        <div className="lab-m09-stage" data-ds-check="m09-detail">
+          <ContextBar
+            variant="sub"
+            label={t('market.detailTitle')}
+            leading={<IconButton label={t('button.back')} onPress={() => setPresses((n) => n + 1)}><BackIcon /></IconButton>}
+            onMore={() => { setPresses((n) => n + 1); setShared(false); setMore(true); }}
+            trailing={<AskButton onPress={() => setPresses((n) => n + 1)} />}
+          />
+          <div className="lab-m09-body">
+            <Gallery
+              items={photos}
+              value={idx}
+              onChange={setIdx}
+              bleed
+              overlays={{
+                end: (
+                  <button
+                    type="button"
+                    aria-label={t('listing.saveOf', { name: NAME })}
+                    aria-pressed={saved}
+                    onClick={() => { setSaved((s) => !s); setPresses((n) => n + 1); }}
+                  >
+                    <SaveIcon size={24} weight={saved ? 'fill' : 'regular'} />
+                  </button>
+                ),
+              }}
+            />
+            <div className="lab-m09-tags">
+              <StatusBadge tone="neutral" icon={<CategoryFoodIcon size={14} />} label="مواد غذائية" />
+              <StatusBadge tone="neutral" icon={<UsedIcon size={14} />} label="مستعمل" />
+              <StatusBadge tone="neutral" icon={<MadeInJordanIcon size={14} />} label="صنع في الأردن" />
+            </div>
+            <h2 className="mds-section-title mds-type-title-section lab-m09-title">{NAME}</h2>
+            <p className="mds-type-caption lab-m09-caption">الإعلان 20931 · منذ 3 ساعات · شوهد 320 مرة</p>
+            <Surface className="lab-m09-price">
+              <Money value={12.5} mode="detailed" size="lg" />
+              <span className="mds-type-body lab-m09-unit">/ كرتونة</span>
+              <div className="lab-m09-calc">
+                <QuantityStepper
+                  label={t('market.quantityLabel', { unit: 'كرتونة' })}
+                  value={qty}
+                  min={10}
+                  step={10}
+                  onChange={setQty}
+                />
+                <p className="mds-type-body-strong">
+                  {t('market.estimate')} <Money value={estimate} mode="detailed" />
+                </p>
+                <p className="mds-type-caption lab-m09-caption">{t('market.nonBinding')}</p>
+              </div>
+            </Surface>
+            <h3 className="mds-section-title mds-type-title-section lab-m09-h3">{t('market.dealInfo')}</h3>
+            <Surface>
+              <KeyValueList
+                variant="icon"
+                items={[
+                  { label: 'الموقع', icon: <MapPinIcon size={20} />, value: 'خلدا، عمان' },
+                  { label: 'أقل طلب', icon: <MinOrderIcon size={20} />, value: 'أقل طلب: 10 كراتين' },
+                  { label: 'التوفر', icon: <AvailabilityIcon size={20} />, value: 'متوفر' },
+                  { label: 'التوصيل', icon: <DeliveryIcon size={20} />, value: 'يوصّل إلى: عمان، الزرقاء' },
+                ]}
+              />
+            </Surface>
+            <div className="lab-m09-supplier">
+              <SupplierHeader
+                size="sm"
+                label="مخبز الأصيل للجملة"
+                caption="إربد · شارع الجامعة"
+                items={12}
+                approved
+                link={{ label: 'إعلانات أخرى من مخبز الأصيل للجملة (12)', href: '#market-compose' }}
+              />
+            </div>
+            <h3 className="mds-section-title mds-type-title-section lab-m09-h3">{ar['editor.description'].text}</h3>
+            <p className="mds-type-body lab-m09-desc" data-open={descOpen}>
+              طحين أبيض فاخر للخبز والمخبوزات، عبوات 50 كغ داخل كراتين مضلعة تحفظه من الرطوبة.
+              مطحون في معمل عائلي في إربد يعمل منذ 1998، ويمر على غربال دقيق قبل التعبئة.
+              يُطلب بمضاعفات 10 كراتين، ويوصل التوصيل إلى عمان والزرقاء خلال يومين من الاتفاق.
+              الأسعار تخص الكمية المتفق عليها مع المورد مباشرة، والفاتورة تصدر مع كل شحنة.
+              يوجد توفير في الكميات فوق 100 كرتونة بأسعار خاصة تُتفق عليها مع المورد.
+              تخزين مثالي في مكان جاف بعيداً عن الشمس حتى سنة كاملة من تاريخ التعبئة.
+              للاستفسار عن مواصفات المطحنة أو شهادات الجودة تواصل مع المورد قبل الطلب.
+              عينة مجانية لأول تعامل داخل المحافظة عند طلب 20 كرتوناً أو أكثر.
+            </p>
+            <Button variant="text" size="sm" onPress={() => { setDescOpen((o) => !o); setPresses((n) => n + 1); }}>
+              {descOpen ? t('market.showLess') : t('market.showMore')}
+            </Button>
+            <h3 className="mds-section-title mds-type-title-section lab-m09-h3">{t('market.similar')}</h3>
+            <div className="lab-m09-rail">
+              <ListingCard label="طحين أسمر 50 كغ" size="mini" price={{ amount: 2.25 }} onPress={() => setPresses((n) => n + 1)} />
+              <ListingCard label="خميرة فورية 500 غ" size="mini" price={{ amount: 1.75 }} onPress={() => setPresses((n) => n + 1)} />
+              <ListingCard label="سكر ناعم 10 كغ" size="mini" price={{ amount: 9.5 }} onPress={() => setPresses((n) => n + 1)} />
+            </div>
+            <p className="mds-type-caption lab-m09-fixed">
+              <InfoIcon size={16} aria-hidden="true" />
+              {t('market.bridgeNote')}
+            </p>
+          </div>
+          {/* المادة 14 من M-09: مساحة بارتفاع شريط التواصل حتى لا يغطي آخر
+              المحتوى (2.1.7: الزران 76 = حشوتا الشريط + زر md 52). */}
+          <div className="lab-m09-reserve" aria-hidden="true" />
+          <ContactBar value="079 123 4567" label="مخبز الأصيل للجملة" placement="sticky" />
+        </div>
+      </div>
+      {more ? (
+        <div className="lab-row lab-row--full"><span className="lab-label">{t('market.moreOptions')} ({presses})</span>
+          <div className="lab-sheet-stage">
+            <Sheet label={t('market.moreOptions')} onDismiss={() => setMore(false)}>
+              <div className="mds-sheet-body lab-m09-more">
+                {shared ? (
+                  <p className="mds-type-caption lab-m09-caption" role="status">
+                    <SelectedIcon size={14} aria-hidden="true" />
+                    {t('market.shared')}
+                  </p>
+                ) : null}
+                <ObjectRow
+                  label={t('market.share')}
+                  leading={<ShareIcon size={24} />}
+                  onPress={() => { setShared(true); setPresses((n) => n + 1); }}
+                />
+                {reported ? (
+                  <p className="mds-type-caption lab-m09-caption">
+                    <SelectedIcon size={14} aria-hidden="true" />
+                    {t('market.reported')}
+                  </p>
+                ) : (
+                  <ObjectRow
+                    label={t('market.reportListing')}
+                    leading={<ReportIcon size={24} />}
+                    onPress={() => { setReported(true); setPresses((n) => n + 1); }}
+                  />
+                )}
+              </div>
+            </Sheet>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export const marketSections: DomainSection[] = [
   { id: 'listing-card', name: t('lab.h.listingCard'), content: <ListingCardGarden /> },
   /* A9 (السوق 2.1.1): بطاقة السوق بخياراتها */
@@ -405,5 +569,7 @@ export const marketSections: DomainSection[] = [
   { id: 'listing-status-badge', name: t('lab.h.listingStatusBadge'), content: <ListingStatusBadgeGarden /> },
   /* B3 (السوق 2.1.2): the M-01 categories grid — rows=2 + moreHref. */
   { id: 'categories-grid', name: t('lab.h.categoriesGrid'), content: <CategoriesGridGarden /> },
+  /* القسم 6 (السوق M-09): تفاصيل الإعلان — الشريط الفرعي والمعرض واللاصق */
+  { id: 'm09-detail', name: t('lab.h.m09'), content: <M09Detail /> },
   { id: 'market-compose', name: t('lab.h.marketCompose'), content: <MarketCompose /> },
 ];

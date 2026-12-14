@@ -186,6 +186,10 @@ const ICONS = [
   { semantic: 'service-area', phosphor: 'map-trifold', weights: ['regular'], size: 20, flip: false },
   { semantic: 'payment', phosphor: 'wallet', weights: ['regular'], size: 20, flip: false },
   { semantic: 'install', phosphor: 'device-mobile', weights: ['regular'], size: 24, flip: false },
+  // --- the M-09 listing tags (market §2.3.3's StatusBadge table, 14):
+  //     «مستعمل» ArrowsCounterClockwise and «صنع في الأردن» Factory ---
+  { semantic: 'used', phosphor: 'arrows-counter-clockwise', weights: ['regular'], size: 14, flip: false },
+  { semantic: 'made-in-jordan', phosphor: 'factory', weights: ['regular'], size: 14, flip: false },
   { semantic: 'views', phosphor: 'eye', weights: ['regular'], size: 20, flip: false },
   // --- micro-market-ux-spec-v1 §3.7 (A3: the twenty category icons,
   //     DESIGN-STANDARD-4.0 §2.4 `category-*`; Regular, 24 default and 32
