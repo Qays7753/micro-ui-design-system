@@ -141,10 +141,22 @@ export function AgendaList({
         <div className="mds-agenda-list-group" key={day.label} data-agenda-date={day.label}>
           <h4 className="mds-agenda-list-heading">
             {/* R3 (check 21): the pinned heading («اليوم · 06/12/2026») —
-                the date isolated, the word outside. */}
-            <span>{IsolatedText({ text: day.label })}</span>
-            <span className="mds-agenda-list-count">
-              {t('sr.listSeparator')}{day.rows.length}
+                the date isolated, the word outside. The count rides INSIDE
+                the label's own flow (93/check 9, both engines): as a flex
+                SIBLING it was a blockified item of its own — the heading's
+                innerText split into «اليوم · 06/12/2026» + «، 1», a flagged
+                line starting with the separator, while on the drawn row the
+                count sat 200px away from its comma (margin-inline-start:
+                auto pushed it) — the comma binds the count to the date
+                («27/11، 1» — the spec's own «وفي نهايته العدد» is the
+                heading TEXT's end), so the count flows right after the
+                date in the same inline run: one visual line, one innerText
+                line, the comma never apart from what it separates. */}
+            <span>
+              {IsolatedText({ text: day.label })}
+              <span className="mds-agenda-list-count">
+                {t('sr.listSeparator')}{day.rows.length}
+              </span>
             </span>
           </h4>
           <Surface>

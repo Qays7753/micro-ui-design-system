@@ -392,31 +392,35 @@ function ManageFinanceCompose() {
           <div role="status"><span className="lab-label">{cat ? `فئة المصروف: ${cat} (${catPresses})` : 'لا فئة مختارة'}</span></div>
         </div>
       </Surface>
+      {/* MB5 §2.1: the sale form's line items ride the FORM's own surface
+          directly — L4.1/P2: no Surface inside a Surface (#93/check 5);
+          the outer form surface IS the row's host (check 6's own contract). */}
       <Surface label="نموذج بيع">
         <div style={{ padding: '12px 16px' }}>
           <NameField label={ar['manage.fCustomer'].text} value={customer} onChange={setCustomer} suggestions={[{ value: 'سلمى الحوراني' }, { value: 'سامر عودة' }, { value: 'أحمد الخطيب' }]} />
           <div style={{ height: 12 }} />
           <DateLine value={saleDay} today="2026-11-27" onChange={setSaleDay} />
           <div style={{ height: 12 }} />
-          <Surface>
-            <LineItemRow
-              label="فستان سهرة"
-              quantity={lineQty}
-              unit={ar['manage.qtyUnitPiece'].text}
-              caption={<Money value="25" />}
-              onQuantityChange={setLineQty}
-              onEdit={() => setQaMsg(ar['manage.aEdit'].text)}
-            />
-          </Surface>
+          <LineItemRow
+            label="فستان سهرة"
+            quantity={lineQty}
+            unit={ar['manage.qtyUnitPiece'].text}
+            caption={<Money value="25" />}
+            onQuantityChange={setLineQty}
+            onEdit={() => setQaMsg(ar['manage.aEdit'].text)}
+          />
         </div>
       </Surface>
       {/* MB5 §2.9: the return-after-interruption review (P-12).
           L4.1 (#67-4): ReviewCard IS a surface itself (mds-review-card-
           surface) — it never rides inside another Surface. The specimen
-          shows the card alone under its section title, as P2 cards do. */}
+          shows the card alone under its section title, as P2 cards do —
+          and the card's edge sits on the title's own line (#93/check 37:
+          the old 16px padding wrapper pushed the card off its surface's
+          start — the alignment rule wants the section title and its
+          first surface on ONE start line). */}
       <Section label="العودة بعد الانقطاع">
-        <div style={{ padding: '12px 16px' }}>
-          <ReviewCard
+        <ReviewCard
             label="أبو محمد · طقم صلاة"
             caption="مراجعة حالة الطلب"
             amount={{ value: 18 }}
@@ -435,8 +439,7 @@ function ManageFinanceCompose() {
               setQaMsg(`اختيار المراجعة: ${v}`);
             }}
             onReopen={() => { setReviewValue(null); setReviewState('idle'); }}
-          />
-        </div>
+        />
       </Section>
       <div className="lab-row lab-row--full" role="status"><span className="lab-label">{qaMsg ? `اختيار سريع: ${qaMsg} (${presses})` : 'لم يُختر بعد'}</span></div>
       <TabBar value={tab} onChange={setTab}>

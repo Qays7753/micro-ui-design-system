@@ -626,6 +626,7 @@ function DeliveryCompose() {
   const toggleFav = (n: string) => setFavs((f) => (f.includes(n) ? f.filter((x) => x !== n) : [...f, n]));
 
   return (
+    <>
     <div className="lab-compose-screen" data-ds-check="delivery-compose">
       {/* #84 (الملحق ب، ب2): O-09 «حجوزاتي» هي الشاشة الأولى لتبويب
           «التوصيل» — ContextBar + HeroSurface + QuickActions grid من 3
@@ -658,89 +659,6 @@ function DeliveryCompose() {
         ]}
         onPress={(v) => fire(v)}
       />
-
-      {/* O-01 «دليل السائقين» — شاشة فرعية (ب2): ContextBar sub بلا بحث،
-          بلا TabBar وبلا مبدّل؛ صف الفلاتر وحده: أربع خلايا cells (P4.1)
-          بلا تمرير، ثم سطر النتيجة (العدد + المسح + تبديل المفضلين). */}
-      <div className="lab-sub-screen" data-ds-check="delivery-drivers-sub">
-        <ContextBar
-          label={t('sr.back')}
-          leading={<Button variant="text" size="sm" onPress={() => fire('رجوع')}>{'→ ' + ar['delivery.drivers'].text}</Button>}
-          trailing={<AskButton onPress={() => {}} />}
-        />
-        <FilterChips
-          layout="cells"
-          label={ar['delivery.drivers'].text}
-          leading={[]}
-          cells={[
-            { value: 'from', label: ar['delivery.fFrom'].text, menu: { clearLabel: 'أي محافظة', options: GOVERNORATES.slice(0, 13) } },
-            { value: 'to', label: ar['delivery.fTo'].text, menu: { clearLabel: 'أي محافظة', options: GOVERNORATES.slice(0, 13) } },
-            { value: 'today', label: ar['delivery.fToday'].text, menu: { clearLabel: 'أي يوم', options: DAYS } },
-            { value: 'car', label: ar['delivery.fCar'].text, menu: { clearLabel: 'أي نوع', options: CARS } },
-          ]}
-          value={favs.includes('favs') ? ['favs'] : []}
-          onChange={(vals) => { if (vals.includes('favs')) toggleFav('favs'); }}
-          allLabel={t('button.all')}
-        />
-        {/* سطر النتيجة (O-01): العدد + المسح (فلتران+) + تبديل المفضلين
-            رقاقة في نهاية السطر (P4 «التشغيل والإطفاء»). */}
-        <div className="lab-result-line">
-          <span className="mds-type-caption">{'12 ' + (ar['delivery.resultCount'].text)}</span>
-          <span className="lab-caption mds-type-caption">امسح الكل</span>
-          <label className="lab-fav-toggle">
-            <input
-              type="checkbox"
-              checked={favs.includes('favs')}
-              onChange={() => toggleFav('favs')}
-            />
-            {'♡ ' + ar['delivery.fFavorites'].text}
-          </label>
-        </div>
-          {/* item 6: the two-column directory grid (2.1.1 item 6). */}
-          <div className="lab-driver-grid">
-            <DriverCard
-              name="عمر الزعبي"
-              rating={{ value: '4.8', count: 23 }}
-              meta="بكب · ماركا · 200 طلب"
-              favorite={favs.includes('عمر')}
-              onFavorite={() => toggleFav('عمر')}
-              onPress={() => fire('O-10')}
-            />
-            <DriverCard
-              name="خالد سعيد"
-              rating={{ isNew: true }}
-              meta="فان · عمّان · 12 طلباً"
-              favorite={favs.includes('خالد')}
-              onFavorite={() => toggleFav('خالد')}
-              onPress={() => {}}
-            />
-            <DriverCard
-              name="سامي حماد"
-              rating={{ value: '4.7', count: 31 }}
-              meta="بكب · ماركا"
-              routeHint={{ day: 'الثلاثاء', time: '10:00 ص' }}
-              favorite={favs.includes('سامي')}
-              onFavorite={() => toggleFav('سامي')}
-              onPress={() => {}}
-            />
-            <DriverCard name="أنت" rating={{ value: '4.9', count: 40 }} meta="بكب · عمّان" isSelf onPress={() => {}} />
-            <DriverCard name="معاينة" rating={{ value: '4.8', count: 8 }} preview />
-            <DriverCard
-              name="عمر الزعبي"
-              initial="ع"
-              rating={{ value: '4.8', count: 23 }}
-              favorite={favs.includes('عمر-أولي')}
-              onFavorite={() => toggleFav('عمر-أولي')}
-              onPress={() => {}}
-            />
-          </div>
-          {/* O-01's bottom row (ب2 wireframe): «هل تعمل سائقاً؟ قدّم
-              كسائق» — the directory's own foot card. */}
-          {/* #90's ds-states lesson: a raw <button> without the press
-              contract is a silent 23.2 violation — the library's own
-              Button carries the pressed surface. */}
-          <span className="lab-caption mds-type-caption">هل تعمل سائقاً؟ <Button variant="text" size="sm" onPress={() => fire('قدّم كسائق')}>قدّم كسائق</Button></span>
-      </div>
 
       {/* O-09's own sections (ب2: «حجوزاتي» هي الشاشة الأولى) — stacked
           per the lab's frozen-compose pattern. */}
@@ -776,6 +694,12 @@ function DeliveryCompose() {
           <Section label={ar['delivery.upcoming'].text}>
             <AgendaList
               headerFormat="numeric"
+              /* #93/check 10 (C5 + Decision 33 + #86): O-09's upcoming
+                 rows are OPERATIONAL booking rows — no entity mark. The
+                 component's default letter mark (A7) stays for the
+                 calendar-agenda context; the wing opts out here, the same
+                 opt-out A7's own gardens use (دين، أجندة). */
+              mark={false}
               items={[
                 {
                   label: 'اليوم · 06/12/2026',
@@ -791,7 +715,11 @@ function DeliveryCompose() {
                 },
               ]}
             />
-            {/* the BookingRow itself (2.2.12): OrderRow + route + attention. */}
+            {/* the BookingRow itself (2.2.12): OrderRow + route + attention.
+                #93/check 6: the rows ride a Surface — a row never sits
+                outside its surface host (the #67-3 lesson, same as the
+                decision rows above). */}
+            <Surface>
             <OrderRow
               label="عمر الزعبي"
               caption={['الجلب 11:30 ص', { label: '', money: 25 }, '20931']}
@@ -818,6 +746,7 @@ function DeliveryCompose() {
               action={{ label: 'تم التسليم', onPress: () => fire('استلم السوق') }}
               more={{ label: 'خيارات أخرى', onPress: () => fire('خيارات') }}
             />
+            </Surface>
           </Section>
         </>
       )}
@@ -833,17 +762,21 @@ function DeliveryCompose() {
             secondary={{ label: 'أرسل لسائق آخر', variant: 'text', onPress: () => fire('O-01') }}
             deadline={ar['delivery.deadlineLine'].text}
           />
-          {/* item 4: the driver section — EntityMark row + ContactBar showNumber. */}
+          {/* item 4: the driver section — EntityMark row + ContactBar showNumber.
+              #93/check 6: the row (and its plate block) ride a Surface —
+              the row never sits outside its surface host. */}
           <Section label={t('lab.h.driverApprovalStatus')}>
-            <ObjectRow
-              label="عمر الزعبي"
-              caption="السائق 1042"
-              leading={false}
-              trailing={<ContactBar value={PHONE} label="عمر الزعبي" showNumber message={ar['delivery.waMessage'].text} />}
-            />
-            {/* the driver's plate block (post-confirm states). */}
-            <span className="mds-type-body-strong">{ar['delivery.plateLabel'].text}</span>
-            <span className="mds-type-caption">{ar['delivery.plateHint'].text}</span>
+            <Surface>
+              <ObjectRow
+                label="عمر الزعبي"
+                caption="السائق 1042"
+                leading={false}
+                trailing={<ContactBar value={PHONE} label="عمر الزعبي" showNumber message={ar['delivery.waMessage'].text} />}
+              />
+              {/* the driver's plate block (post-confirm states). */}
+              <span className="mds-type-body-strong">{ar['delivery.plateLabel'].text}</span>
+              <span className="mds-type-caption">{ar['delivery.plateHint'].text}</span>
+            </Surface>
           </Section>
           {/* item 5: the order type badge + RouteLine full with the progress paint. */}
           <StatusBadge tone="neutral" label={ar['delivery.orderType'].text} />
@@ -866,6 +799,91 @@ function DeliveryCompose() {
 
       {fires.length ? <div className="lab-row lab-row--full"><span className="lab-label">{fires.join(' ، ')}</span></div> : null}
     </div>
+
+    {/* O-01 «دليل السائقين» (ب2) — its OWN compose scope (#93/check 2:
+        one screen = one h1 — as a nested div the tool counted both bars
+        h1s in one scope). The sub bar carries the SCREEN NAME (Decision
+        39/L7: the box is the screen's only h1), not «رجوع». */}
+    <div className="lab-compose-screen lab-sub-screen" data-ds-check="delivery-drivers-compose">
+    <ContextBar
+      label={ar['delivery.drivers'].text}
+      leading={<Button variant="text" size="sm" onPress={() => fire('رجوع')}>{'→ ' + ar['delivery.drivers'].text}</Button>}
+      trailing={<AskButton onPress={() => {}} />}
+    />
+    <FilterChips
+      layout="cells"
+      label={ar['delivery.drivers'].text}
+      leading={[]}
+      cells={[
+        { value: 'from', label: ar['delivery.fFrom'].text, menu: { clearLabel: 'أي محافظة', options: GOVERNORATES.slice(0, 13) } },
+        { value: 'to', label: ar['delivery.fTo'].text, menu: { clearLabel: 'أي محافظة', options: GOVERNORATES.slice(0, 13) } },
+        { value: 'today', label: ar['delivery.fToday'].text, menu: { clearLabel: 'أي يوم', options: DAYS } },
+        { value: 'car', label: ar['delivery.fCar'].text, menu: { clearLabel: 'أي نوع', options: CARS } },
+      ]}
+      value={favs.includes('favs') ? ['favs'] : []}
+      onChange={(vals) => { if (vals.includes('favs')) toggleFav('favs'); }}
+      allLabel={t('button.all')}
+    />
+    {/* سطر النتيجة (O-01): العدد + المسح (فلتران+) + تبديل المفضلين
+        رقاقة في نهاية السطر (P4 «التشغيل والإطفاء»). */}
+    <div className="lab-result-line">
+      <span className="mds-type-caption">{'12 ' + (ar['delivery.resultCount'].text)}</span>
+      <span className="lab-caption mds-type-caption">امسح الكل</span>
+      <label className="lab-fav-toggle">
+        <input
+          type="checkbox"
+          checked={favs.includes('favs')}
+          onChange={() => toggleFav('favs')}
+        />
+        {'♡ ' + ar['delivery.fFavorites'].text}
+      </label>
+    </div>
+      {/* item 6: the two-column directory grid (2.1.1 item 6). */}
+      <div className="lab-driver-grid">
+        <DriverCard
+          name="عمر الزعبي"
+          rating={{ value: '4.8', count: 23 }}
+          meta="بكب · ماركا · 200 طلب"
+          favorite={favs.includes('عمر')}
+          onFavorite={() => toggleFav('عمر')}
+          onPress={() => fire('O-10')}
+        />
+        <DriverCard
+          name="خالد سعيد"
+          rating={{ isNew: true }}
+          meta="فان · عمّان · 12 طلباً"
+          favorite={favs.includes('خالد')}
+          onFavorite={() => toggleFav('خالد')}
+          onPress={() => {}}
+        />
+        <DriverCard
+          name="سامي حماد"
+          rating={{ value: '4.7', count: 31 }}
+          meta="بكب · ماركا"
+          routeHint={{ day: 'الثلاثاء', time: '10:00 ص' }}
+          favorite={favs.includes('سامي')}
+          onFavorite={() => toggleFav('سامي')}
+          onPress={() => {}}
+        />
+        <DriverCard name="أنت" rating={{ value: '4.9', count: 40 }} meta="بكب · عمّان" isSelf onPress={() => {}} />
+        <DriverCard name="معاينة" rating={{ value: '4.8', count: 8 }} preview />
+        <DriverCard
+          name="عمر الزعبي"
+          initial="ع"
+          rating={{ value: '4.8', count: 23 }}
+          favorite={favs.includes('عمر-أولي')}
+          onFavorite={() => toggleFav('عمر-أولي')}
+          onPress={() => {}}
+        />
+      </div>
+      {/* O-01's bottom row (ب2 wireframe): «هل تعمل سائقاً؟ قدّم
+          كسائق» — the directory's own foot card. */}
+      {/* #90's ds-states lesson: a raw <button> without the press
+          contract is a silent 23.2 violation — the library's own
+          Button carries the pressed surface. */}
+      <span className="lab-caption mds-type-caption">هل تعمل سائقاً؟ <Button variant="text" size="sm" onPress={() => fire('قدّم كسائق')}>قدّم كسائق</Button></span>
+    </div>
+    </>
   );
 }
 

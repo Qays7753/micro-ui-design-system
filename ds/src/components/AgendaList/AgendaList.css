@@ -11,14 +11,16 @@
 }
 
 /* The pinned day heading (23.24 (5)): sticky under the strip, the label
-   with the count at its end, one baseline, surface background. */
+   with the count at its end, one baseline, surface background. The count
+   rides inside the label's single flow span (93/check 9) — the heading
+   itself stays flex (sticky, baseline) with ONE item, so its innerText is
+   the one drawn line and no flex-item boundary can start a «، » fragment. */
 .mds-agenda-list-heading {
   position: sticky;
   top: 0;
   z-index: var(--mds-layer-bars);
   display: flex;
   align-items: baseline;
-  gap: var(--mds-space-8);
   padding: var(--mds-space-8) 0;
   background-color: var(--mds-color-canvas);
   font-family: var(--mds-type-label-strong-font);
@@ -28,8 +30,11 @@
   color: var(--mds-color-text-primary);
 }
 
+/* The day count («27/11، 1» — the comma is sr.listSeparator's own text):
+   flows right after the date, caption style, secondary color. The old
+   margin-inline-start: auto detached the count (and its comma) to the
+   row's far end — a comma 200px from the date it punctuates. */
 .mds-agenda-list-count {
-  margin-inline-start: auto;
   font-family: var(--mds-type-caption-font);
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
