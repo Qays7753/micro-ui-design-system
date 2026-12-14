@@ -269,11 +269,13 @@
   border-width: var(--mds-border-signal-line);
 }
 
+/* Today's number turns body-strong (§4.2): the type rides the shared
+   class `mds-strong-line` on the number node (ds/src/strong-line.css —
+   #89-ب: صنف مشترك، لا نسخ; MonthGrid.tsx swaps mds-type-body for it
+   when the square cell is today). */
 .mds-month-grid--square .mds-month-cell-button--today .mds-month-mark-number {
-  font-family: var(--mds-type-body-strong-font);
-  font-size: var(--mds-type-body-strong-size);
-  line-height: var(--mds-type-body-strong-line);
-  font-weight: var(--mds-type-body-strong-weight);
+  /* #89-ب: block deduplicated — the four body-strong declarations live
+     in the shared class now; nothing component-specific remains here. */
 }
 
 /* Selected (§4.2): the square fills brand-anchor, the number and

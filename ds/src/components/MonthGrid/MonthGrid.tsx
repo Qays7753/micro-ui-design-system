@@ -411,7 +411,17 @@ function DayCell({
      no drawn circle, no fill, no border. */
   const mark = square ? (
     <span className="mds-month-square" data-ds-check="month-grid-day-square">
-      <span className="mds-month-mark-number mds-type-body">{day.day}</span>
+      {/* #89-ب: today's number rides the shared body-strong class
+          (ds/src/strong-line.css — صنف مشترك، لا نسخ); other days
+          keep the plain body type. */}
+      <span
+        className={[
+          'mds-month-mark-number',
+          isToday ? 'mds-strong-line' : 'mds-type-body',
+        ].join(' ')}
+      >
+        {day.day}
+      </span>
       {dots}
     </span>
   ) : plain ? (

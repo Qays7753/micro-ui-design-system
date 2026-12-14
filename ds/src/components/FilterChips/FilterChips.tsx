@@ -538,7 +538,18 @@ function MenuOption({
       className={classes}
       {...pressProps}
     >
-      <span className="mds-filter-menu-option-value">{option.label}</span>
+      <span
+        className={[
+          'mds-filter-menu-option-value',
+          // #89-ب: the chosen option's body-strong type rides the shared
+          // class (ds/src/strong-line.css — صنف مشترك، لا نسخ).
+          selected ? 'mds-strong-line' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
+        {option.label}
+      </span>
       {option.caption ? (
         <span className="mds-filter-menu-option-caption">{option.caption}</span>
       ) : null}

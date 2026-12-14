@@ -18,6 +18,7 @@
  *   package dictionary, lab data comes from ./data (BRIEF 25).
  */
 import { useEffect, useRef, useState } from 'react';
+import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { IsolatedText, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
@@ -88,40 +89,6 @@ function applyKeypadKey(value: string, key: KeypadKey): string {
 // lists: 12 governorates (concept §11) + «محافظة مشروعك» second after
 // «أي محافظة» = 13 options; days with «اليوم» and «غداً»; cars with
 // «ما تحمله». Lab garden data only — the app owns its real lists.
-const GOVERNORATE_OPTIONS = [
-  { value: 'amman', label: 'عمّان', caption: t('filter.projectGovernorate') },
-  { value: 'irbid', label: 'إربد' },
-  { value: 'zarqa', label: 'الزرقاء' },
-  { value: 'mafraq', label: 'المفرق' },
-  { value: 'balqa', label: 'البلقاء' },
-  { value: 'madaba', label: 'مادبا' },
-  { value: 'karak', label: 'الكرك' },
-  { value: 'tafila', label: 'الطفيلة' },
-  { value: 'maan', label: 'معان' },
-  { value: 'aqaba', label: 'العقبة' },
-  { value: 'jarash', label: 'جرش' },
-  { value: 'ajloun', label: 'عجلون' },
-];
-const DAY_OPTIONS = [
-  { value: 'today', label: 'اليوم', caption: t('filter.todayWord') },
-  { value: 'tomorrow', label: 'غداً', caption: t('filter.tomorrow') },
-  { value: 'sat', label: 'السبت' },
-  { value: 'sun', label: 'الأحد' },
-  { value: 'mon', label: 'الاثنين' },
-  { value: 'tue', label: 'الثلاثاء' },
-  { value: 'wed', label: 'الأربعاء' },
-  { value: 'thu', label: 'الخميس' },
-];
-const CAR_OPTIONS = [
-  { value: 'sedan', label: 'سيدان', caption: t('filter.whatItCarries') },
-  { value: 'van', label: 'فان', caption: t('filter.whatItCarries') },
-  { value: 'pickup', label: 'بيك أب', caption: t('filter.whatItCarries') },
-  { value: 'truck', label: 'شاحنة صغيرة', caption: t('filter.whatItCarries') },
-  { value: 'motorcycle', label: 'دراجة نارية', caption: t('filter.whatItCarries') },
-  { value: 'bicycle', label: 'دراجة هوائية', caption: t('filter.whatItCarries') },
-  { value: 'none', label: 'بلا سيارة', caption: t('filter.whatItCarries') },
-];
-
 const SECTIONS: { id: string; name: string }[] = [
   { id: 'controls', name: t('title.amountToggle') },
   { id: 'text-override', name: t('title.textOverride') },
@@ -280,7 +247,6 @@ export function App() {
 
   const [chips, setChips] = useState<string[]>(['in']);
   const [chipsMulti, setChipsMulti] = useState<string[]>(['in', 'transfer']);
-  const [chipsScroll, setChipsScroll] = useState<string[]>(['today']);
   // ADDENDUM-B cells garden: the driver-directory filter row (1أ/1ج).
   const [filterFrom, setFilterFrom] = useState<string[]>([]);
   const [filterDay, setFilterDay] = useState<string[]>([]);
@@ -2159,21 +2125,10 @@ export function App() {
               onChange={setChipsMulti}
             />
           </div>
-          <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('state.scrollRow')}</span>
-            <FilterChips
-              label={t('title.filterChips')}
-              leading={[
-                { value: 'in', label: t('movement.in') },
-                { value: 'out', label: t('movement.out') },
-                { value: 'transfer', label: t('movement.transfer') },
-                { value: 'all', label: t('button.all') },
-                { value: 'today', label: t('nav.todayLong') },
-              ]}
-              value={chipsScroll}
-              onChange={setChipsScroll}
-            />
-          </div>
+          {/* #84 (الملحق ب، P4): عينة «قابل للتمرير» حُذفت — لا صف فلاتر
+              يتمرر أفقياً؛ الصف المتمرر نمط محظور (الفحص 44)، والاختيار
+              المتعدد أعلاه يعرض الوضع الافتراضي كاملاً. حالات الخلية
+              والقائمة (cells + menu†) في قسم filter-cells تحته. */}
         </section>
 
         {/* ---- FilterChips layout="cells" (ADDENDUM-B 1أ/1ج, ب1/ب5/ب6): the
