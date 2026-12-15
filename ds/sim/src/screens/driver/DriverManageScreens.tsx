@@ -13,6 +13,7 @@
  */
 import {
   ActionBar,
+  AskButton,
   BackIcon,
   Button,
   ContextBar,
@@ -51,12 +52,20 @@ export function DriverPricesScreen() {
 
   return (
     <>
+      {/* K1.1 الفرعي لكل الأدوار (21.1): رجوع، والمربع، و«اسأل». بلا
+          more† — لا أفعال ثانوية للكائن هنا (القرار 35 خيار لا واجب). */}
       <ContextBar
         label="أسعاري"
         leading={
           <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />
           </IconButton>
+        }
+        trailing={
+          <AskButton
+            selected={state.ui.askUnread}
+            onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+          />
         }
       />
       <div className="sim-screen__body">
@@ -196,12 +205,20 @@ export function DriverEditScreen() {
 
   return (
     <>
+      {/* K1.1 الفرعي لكل الأدوار (21.1): رجوع، والمربع، و«اسأل». بلا
+          more† — الإرسال فعل الشاشة في ActionBar (L3) لا فعل ثانوي. */}
       <ContextBar
         label="عدّل معلوماتي"
         leading={
           <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />
           </IconButton>
+        }
+        trailing={
+          <AskButton
+            selected={state.ui.askUnread}
+            onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+          />
         }
       />
       <div className="sim-screen__body">
