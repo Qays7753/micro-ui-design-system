@@ -15,11 +15,10 @@
  * - Press: ح02 on the row chip (press-in scale), ح03 on the list row
  *   (surface-pressed) — the Button recipe, shared.
  */
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { Surface } from '../Surface/index';
 import { Sheet } from '../Sheet/index';
-import { Button } from '../Button/index';
 import { usePress } from '../../lib/use-press';
 import type { QuickActionItem, QuickActionsProps } from './QuickActions.types';
 import './QuickActions.css';
@@ -314,131 +313,6 @@ function GridActions({
   );
 }
 
-/**
- * MAIN-SCREENS 3.4 — the pair: a primary box + a bare secondary link.
- *
- * - Primary (the first item, featured by definition): a wide box taking
- *   the remaining width, height `size.button`, radius `radius.md`,
- *   surface + border.draft in brand-anchor; HORIZONTAL centered content
- *   — Fill-24 icon in brand-anchor, `layout.button-icon-gap`, then a
- *   `button`-type label in brand-anchor.
- * - Secondary (the second item): `Button variant="text" size="sm"`
- *   content-width, touch 48, vertically centered with the primary;
- *   Regular-20 icon + label-strong in brand-text — no border, no fill.
- * - `space-8` between; if the two do not fit one row (320 with a long
- *   secondary label, or 200%), the secondary drops under the primary
- *   after `space-4`, start-aligned, the primary full-width — decided
- *   by MEASURED widths, not by a label list.
- * - Single item: the primary alone, full width.
- * - Reader: role="group" named «الإجراءات»; DOM order preserved.
- */
-function PairActions({
-  items,
-  groupName,
-  onPress,
-  className,
-  id,
-  style,
-  ref,
-}: {
-  items: QuickActionItem[];
-  groupName: string;
-  onPress?: (value: string) => void;
-  className?: string;
-  id?: string;
-  style?: React.CSSProperties;
-  ref?: React.Ref<HTMLDivElement>;
-}) {
-  const primary = items[0];
-  const secondary = items[1];
-  const { pressProps: primaryPress } = usePress({ disabled: primary.disabled });
-  const rowRef = useRef<HTMLDivElement>(null);
-  const [wrapped, setWrapped] = useState(false);
-  useEffect(() => {
-    const node = rowRef.current;
-    if (!node || !secondary || typeof ResizeObserver === 'undefined') return;
-    // 3.4's fit rule, MEASURED: the pair fits one row while the secondary
-    // keeps its content width and the primary still holds ITS content-min
-    // (label + icon + padding) in the remaining space (the 8 gap included).
-    // When the primary's content overflows its box — the row would have to
-    // shrink it under its text — the secondary drops under instead.
-    const measure = () => {
-      const box = node.querySelector('.mds-quick-actions-pair-primary') as HTMLElement | null;
-      const sec = node.querySelector('.mds-quick-actions-pair-secondary') as HTMLElement | null;
-      if (!box || !sec) return;
-      const gap = 8; // space-8 between the two (3.4)
-      // «الأساسي يملأ العرض المتبقي» — the wide box must keep the
-      // MAJORITY of the row: under 50% it is no longer the wide box
-      // the pair is (measured: 105/328 = 32% at 360/200% reads as two
-      // equal chips, exactly what 3.4 says a pair must never look like).
-      // That majority loss is the «لم يتسعا» the rule measures.
-      const fits = box.offsetWidth >= node.clientWidth / 2
-        && box.offsetWidth + gap + sec.offsetWidth <= node.clientWidth + 1;
-      setWrapped(!fits);
-    };
-    const observer = new ResizeObserver(measure);
-    observer.observe(node);
-    measure();
-    return () => observer.disconnect();
-  }, [secondary, primary.label]);
-  return (
-    <div
-      data-ds-check="quick-actions"
-      ref={ref}
-      id={id}
-      style={style}
-      className={['mds-quick-actions-pair', className].filter(Boolean).join(' ')}
-    >
-      <div
-        ref={rowRef}
-        className={['mds-quick-actions-pair-row', wrapped ? 'mds-quick-actions-pair-row--wrapped' : ''].filter(Boolean).join(' ')}
-        role="group"
-        aria-label={groupName}
-      >
-        <button
-          type="button"
-          className={[
-            'mds-quick-actions-pair-primary',
-            primary.disabled ? 'mds-quick-actions-pair-primary--disabled' : '',
-          ].filter(Boolean).join(' ')}
-          aria-label={primary.fullLabel ?? primary.label}
-          disabled={primary.disabled}
-          onClick={primary.disabled ? undefined : () => onPress?.(primary.value)}
-          {...primaryPress}
-        >
-          {primary.icon ? (
-            <span className="mds-quick-actions-pair-primary-icon" aria-hidden="true">{primary.icon}</span>
-          ) : null}
-          <span className="mds-quick-actions-pair-primary-label mds-type-button">{primary.label}</span>
-        </button>
-        {secondary ? (
-          /* ج.end (the union's measured row): the sm visual (44) rides a
-             48 touch zone — م3's own container rule (the lab-touch-row
-             pattern) — vertically centered with the primary (§3.4:
-             «بعرض محتواه، ولمس 48، ومتمركز رأسيًا مع الأساسي»). */
-          <span className="mds-quick-actions-pair-secondary-zone">
-            <Button
-              variant="text"
-              size="sm"
-              className="mds-quick-actions-pair-secondary"
-              /* The sm visual (44) rides the zone's 48 — م3's documented
-                 container exemption (the lab-touch-row pattern). */
-              data-ds-exempt=""
-              aria-label={secondary.fullLabel ?? secondary.label}
-              onPress={() => onPress?.(secondary.value)}
-            >
-              {secondary.icon ? (
-                <span className="mds-quick-actions-pair-secondary-icon" aria-hidden="true">{secondary.icon}</span>
-              ) : null}
-              <span className="mds-quick-actions-pair-secondary-label mds-type-label-strong">{secondary.label}</span>
-            </Button>
-          </span>
-        ) : null}
-      </div>
-    </div>
-  );
-}
-
 function ListRow({ item, onPress }: { item: QuickActionItem; onPress?: (value: string) => void }) {
   const { pressProps } = usePress({ disabled: item.disabled });
   return (
@@ -490,19 +364,6 @@ export function QuickActions({
         moreLabel={moreLabel}
         rows={rows}
         moreHref={moreHref}
-        onPress={onPress}
-        className={className}
-        id={id}
-        style={style}
-        ref={ref}
-      />
-    );
-  }
-  if (layout === 'pair') {
-    return (
-      <PairActions
-        items={items}
-        groupName={groupName}
         onPress={onPress}
         className={className}
         id={id}
