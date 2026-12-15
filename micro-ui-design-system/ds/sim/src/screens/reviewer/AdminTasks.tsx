@@ -72,7 +72,7 @@ export function AdminSignalsScreen() {
                     key={s.ref}
                     leading={driver ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
                     label={name}
-                    caption={`${s.signals} إشارة خلال 30 يوماً · ${s.bookings} حجزاً في الفترة`}
+                    caption={`${s.signals} إشارة خلال 30 يوماً\u00A0·\u00A0${s.bookings} حجزاً في الفترة`}
                     trailing={<StatusBadge tone={s.signals >= 3 ? 'problem' : 'waiting'} label={`${s.signals} إشارات`} />}
                     onPress={() => {
                       if (s.kind === 'driver') {
@@ -124,7 +124,9 @@ export function AdminDocsScreen() {
         }
       />
       <div className="sim-screen__body">
-        <p className="sim-delivery-empty__line">تنتهي خلال 30 يوماً أو منتهية — لا إيقاف تلقائي، التواصل بيد الإدارة.</p>
+        {/* C2.4/البند 104: الفاصلة ملحومة nbsp بما بعدها (تعبير JSX — \u00A0
+            الحرفي في نص JSX يُرسم نصاً مرئياً لا مسافة). */}
+        <p className="sim-delivery-empty__line">تنتهي خلال 30 يوماً أو منتهية — لا إيقاف تلقائي،{'\u00A0'}التواصل بيد الإدارة.</p>
         <div className="sim-result-line" role="status" aria-live="polite">
           <p className="sim-result-line__count">{show.length === 0 ? 'لا وثائق' : show.length === 1 ? 'وثيقة واحدة' : show.length === 2 ? 'وثيقتان' : `${show.length} وثائق`}</p>
           <FilterChips
@@ -164,7 +166,7 @@ export function AdminDocsScreen() {
                   <ObjectRow
                     key={`${d.driverId}:${d.kind}`}
                     leading={driver ? <EntityMark src={driverPhoto(driver)} value={driver.name} /> : undefined}
-                    label={`${driver?.name ?? d.driverId} · ${d.kind}`}
+                    label={`${driver?.name ?? d.driverId}\u00A0·\u00A0${d.kind}`}
                     caption={d.days < 0 ? `منتهية منذ ${Math.abs(d.days)} يوماً` : `تنتهي ${dayDisplay(d.expiresOn)}`}
                     trailing={<StatusBadge tone={d.days < 0 ? 'problem' : 'waiting'} label={d.days < 0 ? 'منتهية' : `${d.days} يوماً`} />}
                     onPress={() => setOpenDoc(i)}

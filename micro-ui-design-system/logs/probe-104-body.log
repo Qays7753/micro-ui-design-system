@@ -1,0 +1,90 @@
+{
+ "vw": 360,
+ "scrollX": -13,
+ "htmlSW": 373,
+ "bodySW": 373,
+ "bodyL": 13,
+ "rootKids": [
+  {
+   "tag": "DIV.",
+   "l": 13,
+   "rgt": 373,
+   "sw": 373
+  }
+ ],
+ "wideCount": 9,
+ "wide": [
+  {
+   "l": 13,
+   "rgt": 373,
+   "w": 360,
+   "ovx": "visible",
+   "tag": "DIV.",
+   "text": "سجل السائقعمر الزعبي · ا"
+  },
+  {
+   "l": 13,
+   "rgt": 373,
+   "w": 360,
+   "ovx": "visible",
+   "tag": "DIV.ds-motion-root",
+   "text": "سجل السائقعمر الزعبي · ا"
+  },
+  {
+   "l": 13,
+   "rgt": 373,
+   "w": 360,
+   "ovx": "visible",
+   "tag": "DIV.sim-app",
+   "text": "سجل السائقعمر الزعبي · ا"
+  },
+  {
+   "l": 13,
+   "rgt": 373,
+   "w": 360,
+   "ovx": "visible",
+   "tag": "MAIN.sim-shell-screen",
+   "text": "سجل السائقعمر الزعبي · ا"
+  },
+  {
+   "l": 13,
+   "rgt": 373,
+   "w": 360,
+   "ovx": "visible",
+   "tag": "DIV.sim-screen-host",
+   "text": "سجل السائقعمر الزعبي · ا"
+  },
+  {
+   "l": 13,
+   "rgt": 373,
+   "w": 360,
+   "ovx": "visible",
+   "tag": "DIV.sim-screen-layer",
+   "text": "سجل السائقعمر الزعبي · ا"
+  },
+  {
+   "l": 13,
+   "rgt": 373,
+   "w": 360,
+   "ovx": "visible",
+   "tag": "DIV.sim-screen",
+   "text": "سجل السائقعمر الزعبي · ا"
+  },
+  {
+   "l": 13,
+   "rgt": 373,
+   "w": 360,
+   "ovx": "visible",
+   "tag": "DIV.mds-context-bar",
+   "text": "سجل السائق"
+  },
+  {
+   "l": 13,
+   "rgt": 373,
+   "w": 360,
+   "ovx": "visible",
+   "tag": "DIV.sim-screen__body",
+   "text": "عمر الزعبي · السائق 1042"
+  }
+ ]
+}

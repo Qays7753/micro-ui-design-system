@@ -31,7 +31,6 @@ import {
   ConfirmSheet,
   ContextBar,
   DateQuickChips,
-  EntityMark,
   FilterChips,
   IconButton,
   InlineBanner,
@@ -57,7 +56,7 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { bookingNumber, driverNumber, moneyD } from '../../data/bookings';
 import { moneyText } from '../parts';
 import type { Booking } from '../../data/bookings';
-import { liveDriver, driverPhoto, ScheduleBlock, loadSentence, RouteLineOf } from '../../delivery/parts';
+import { liveDriver, ScheduleBlock, loadSentence, RouteLineOf } from '../../delivery/parts';
 import { draftSameAgain } from '../../delivery/drafts';
 import { SimActionBar } from '../../shell/SimActionBar';
 import type { BookingDraft } from '../../delivery/types';
@@ -265,7 +264,6 @@ export function BookingFormScreen() {
         {/* سطر السائق (غير قابل للتعديل) — L4/P1 (الفحص 6): داخل سطح. */}
         <Surface>
           <ObjectRow
-            leading={driver ? <EntityMark size="sm" src={driverPhoto(driver)} value={driverName} /> : undefined}
             label={driverName}
             caption={
               driver && !('isNew' in driver.rating)
@@ -776,7 +774,6 @@ function ReviewSheet({
         {/* L4/P1 (الفحص 6): الصف داخل سطح — حتى داخل ورقة المراجعة. */}
         <Surface>
           <ObjectRow
-            leading={driver ? <EntityMark size="sm" src={driverPhoto(driver)} value={driverName} /> : undefined}
             label={driverName}
             caption={driver && !('isNew' in driver.rating) ? `${driver.rating.value.toFixed(1)}` : 'سائق جديد'}
           />
@@ -832,7 +829,6 @@ export function SameDriverSheet({ bookingId, onDismiss }: { bookingId: string; o
       <div className="sim-sheet__body">
         <div className="sim-rows">
           <ObjectRow
-            leading={driver ? <EntityMark src={driverPhoto(driver)} value={driverName} /> : undefined}
             label={`للسائق نفسه: ${driverName}`}
             caption={unavailable ? `${driverName} غير متاح الآن.` : undefined}
             disabled={unavailable}

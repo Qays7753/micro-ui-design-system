@@ -62,7 +62,7 @@ export function ReviewScreen() {
                   <ReviewQueueItem
                     key={item.ref + item.since}
                     label={item.line.split(' · ')[0]!}
-                    caption={item.line.split(' · ').slice(1, -1).join(' · ')}
+                    caption={item.line.split(' · ').slice(1, -1).join(' ')}
                     age={item.line.split(' · ').at(-1)}
                     unread
                                         onPress={() => dispatch({ type: 'ui/openSheet', id: `decision:${item.ref}` })}
@@ -199,11 +199,11 @@ export function DriversScreen() {
                   <ObjectRow
                     key={d.id}
                     leading={<EntityMark src={driverPhoto(d)} value={d.name} />}
-                    label={`${d.name} · السائق ${d.id.replace(/^D-/, '')}`}
+                    label={`${d.name}\u00A0·\u00A0السائق ${d.id.replace(/^D-/, '')}`}
                     caption={
-                      `${d.vehicle.kind} · ${d.home.governorate}` +
-                      (flagged ? ` · ${flagged.signals} إشارات` : '') +
-                      (d.rating && !('isNew' in d.rating) ? ` · ${d.rating.value.toFixed(1)} (${d.rating.count} تقييماً)` : ' · سائق جديد')
+                      `${d.vehicle.kind}\u00A0·\u00A0${d.home.governorate}` +
+                      (flagged ? `\u00A0·\u00A0${flagged.signals} إشارات` : '') +
+                      (d.rating && !('isNew' in d.rating) ? `\u00A0·\u00A0${d.rating.value.toFixed(1)} (${d.rating.count} تقييماً)` : '\u00A0·\u00A0سائق جديد')
                     }
                     trailing={
                       d.status === 'receiving' ? (

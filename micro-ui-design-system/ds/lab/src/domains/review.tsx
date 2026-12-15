@@ -30,7 +30,7 @@ function ReviewQueueItemGarden() {
   // demonstrates the contract with three live ages).
   const [opened, setOpened] = useState<string | null>(null);
   const queue = [
-    { label: 'طحين أبيض 50 كغ', caption: 'عرض جديد · مخبز الأصيل للجملة', age: '3 ساعات', unread: true },
+    { label: 'طحين أبيض 50 كغ', caption: 'عرض جديد\u00A0·\u00A0مخبز الأصيل للجملة', age: '3 ساعات', unread: true },
     { label: 'قماش ساتان، لفّة 25 م', caption: 'تعديل عرض · مؤسسة الخطيب للأقمشة', age: 'ساعة', unread: true },
     { label: 'يزن القضاة', caption: 'سائق جديد · الزرقاء', age: '10 دقائق', unread: false },
   ];
@@ -160,7 +160,10 @@ function ReviewCompose() {
       />
       <PageHeader label="المراجعة" />
       <Surface>
-        <ReviewQueueItem label="طحين أبيض 50 كغ" caption="عرض جديد · مخبز الأصيل للجملة" age="3 ساعات" unread onPress={() => {}} />
+        {/* البند 104/2 (فحص 9، C2.4): الفاصل ملحم بما قبله وبما بعده —
+            وحدة «جديد · مخبز» تلتف كوحدة فلا يبدأ الفاصل سطراً ولا
+            ينهيه (قياس 119px عمود مقابل 117px الوحدة). */}
+        <ReviewQueueItem label="طحين أبيض 50 كغ" caption={'عرض جديد\u00A0·\u00A0مخبز الأصيل للجملة'} age="3 ساعات" unread onPress={() => {}} />
         <ReviewQueueItem label="قماش ساتان، لفّة 25 م" caption="تعديل عرض · مؤسسة الخطيب للأقمشة" age="ساعة" unread onPress={() => {}} />
         <ReportItem label="حلويات فاخرة 500 غ" caption="منتج مقلد" value={2} onPress={() => {}} />
       </Surface>

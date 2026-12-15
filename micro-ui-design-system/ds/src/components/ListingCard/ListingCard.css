@@ -104,9 +104,15 @@
   line-height: var(--mds-type-body-strong-line);
   font-weight: var(--mds-type-body-strong-weight);
   color: var(--mds-color-text-primary);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  /* ق2 (C2.1: سطران ثم «…»). البند 104/4: الكلامب القياسي line-clamp
+     بدل الثلاثية القديمة display:-webkit-box مع -webkit-box-orient و
+     -webkit-line-clamp — القديمة على ويبكِت تكسر السطر عند nbsp داخل
+     الوحدة الملحومة (لحم C2.4 في نص العنوان) فتنهي «،» سطراً مرسوماً
+     (فحص 9)، والقياسي يحترم اللحم على المحركين معاً — بالقياس على
+     320/360-f200: القديمة كروميوم صامدة وويبكِت مكسورة، والقياسية
+     صامدة على الاثنين. */
+  display: block;
+  line-clamp: 2;
   overflow: hidden;
   /* ق2: the 2-line box reserves BOTH lines even for one-word titles. */
   min-block-size: calc(2 * var(--mds-type-body-strong-line));

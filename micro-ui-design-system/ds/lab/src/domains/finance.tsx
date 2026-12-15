@@ -237,10 +237,10 @@ function FinanceCompose() {
       </Section>
       <Section label={t('title.movements')} caption={5}>
         <Surface>
-          <MovementRow label="خالد الزعبي" caption={`${CASH} · تفصيل قميص`} value={40} direction="in" time="11:05 ص" />
+          <MovementRow label="خالد الزعبي" caption={`${CASH} · تفصيل قميص`} value={40} direction="in" time="11:05 ص" />
           <TransferRow from={CASH} to={BANK} value={45} time="أمس 9:15 مساءً" />
-          <MovementRow label="مؤسسة الخطيب للأقمشة" caption={`${BANK} · خيوط وإبر`} value="18.500" direction="out" time="12:10 م" />
-          <MovementRow label="خالد الزعبي" caption={`${CASH} · تعديل بنطال`} value="12.500" direction="in" time="9:40 ص" />
+          <MovementRow label="مؤسسة الخطيب للأقمشة" caption={`${BANK} · خيوط وإبر`} value="18.500" direction="out" time="12:10 م" />
+          <MovementRow label="خالد الزعبي" caption={`${CASH} · تعديل بنطال`} value="12.500" direction="in" time="9:40 ص" />
           <MovementRow label="عمر الزعبي" caption={`${CASH} · توصيل`} value={3} direction="out" time="5:30 م" />
         </Surface>
       </Section>

@@ -1,0 +1,13 @@
+vw=360 docW=373 scrollX=-13
+  {'l': 70, 'rgt': 196, 'w': 126, 'sw': 131, 'scrollOf': True, 'tag': 'SPAN.mds-status-badge-label', 'text': 'بانتظار السائق', 'd': 17}
+  {'l': 70, 'rgt': 196, 'w': 126, 'sw': 248, 'scrollOf': True, 'tag': 'SPAN.mds-status-badge-label', 'text': 'بانتظار الموافقة على السعر', 'd': 17}
+  {'l': 125, 'rgt': 251, 'w': 126, 'sw': 151, 'scrollOf': True, 'tag': 'SPAN.mds-status-badge-label', 'text': 'يستقبل الطلبات', 'd': 15}
+  {'l': 205, 'rgt': 324, 'w': 119, 'sw': 172, 'scrollOf': True, 'tag': 'SPAN.mds-object-row-title', 'text': 'الحجز 20931', 'd': 14}
+  {'l': 205, 'rgt': 324, 'w': 119, 'sw': 148, 'scrollOf': True, 'tag': 'SPAN.mds-object-row-caption', 'text': 'ورشة الياسمين للخياطة\xa0·\xa027/11/', 'd': 14}
+  {'l': 205, 'rgt': 324, 'w': 119, 'sw': 172, 'scrollOf': True, 'tag': 'SPAN.mds-object-row-title', 'text': 'الحجز 20925', 'd': 14}
+  {'l': 205, 'rgt': 324, 'w': 119, 'sw': 148, 'scrollOf': True, 'tag': 'SPAN.mds-object-row-caption', 'text': 'ورشة الياسمين للخياطة\xa0·\xa026/11/', 'd': 14}
+  {'l': 155, 'rgt': 324, 'w': 169, 'sw': 172, 'scrollOf': True, 'tag': 'SPAN.mds-object-row-title', 'text': 'الحجز 20912', 'd': 14}
+  {'l': 155, 'rgt': 324, 'w': 169, 'sw': 172, 'scrollOf': True, 'tag': 'SPAN.mds-object-row-title', 'text': 'الحجز 20897', 'd': 14}
+  {'l': 155, 'rgt': 324, 'w': 169, 'sw': 172, 'scrollOf': True, 'tag': 'SPAN.mds-object-row-title', 'text': 'الحجز 20880', 'd': 14}
+  {'l': 205, 'rgt': 324, 'w': 119, 'sw': 172, 'scrollOf': True, 'tag': 'SPAN.mds-object-row-title', 'text': 'الحجز 20876', 'd': 14}
+  {'l': 205, 'rgt': 324, 'w': 119, 'sw': 148, 'scrollOf': True, 'tag': 'SPAN.mds-object-row-caption', 'text': 'ورشة الياسمين للخياطة\xa0·\xa025/11/', 'd': 14}

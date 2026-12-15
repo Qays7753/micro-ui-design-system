@@ -373,3 +373,48 @@
 - **الفحص 38 (L9 — البند 66 المفتوح):** 12 على كل محرك: gallery-strip (scroll-padding) وfund-card-list وweek-strip وsheet-body (سؤال المالك المسجل في 66)، **+ جديد بعد #92: mds-quick-actions-scroller «بلا محاذاة بداية»** — محاذاة التوقف انتقلت إلى الرقاقات داخل الغلاف فلم يجدها الفحص على أبناء الممر المباشرين (نفس درس مسبار 96 مع الأحفاد) — **للرابع (مالك الأداة والقرار) بإشراك الثاني**.
 
 **أحمر جدولي أنا سببه: صفر** — بنودي في الأداة كلها خضراء محركين (97: الشريط الرئيسي في المحاكاة، و98: فحوص 2 و5 و6 و10 و37 و«، 1» في أجنحة المختبر)، وما كان أحمر من عملي (ds-dup بعد 98) أُغلق في الجولة نفسها (`a51c1df4`).
+
+## جولة الوسم ds-v0.8.0 — الإكمال بعد الانقطاع والنجاح الكامل (15/12/2026، الوكيل الأول)
+
+الجولة الختامية بعد إغلاق الصفوف 1-7 للبند 104 (`26da2cbb`): انقطعت `check-all` المنفصلة داخل بوابة ds-states بعد 42 بوابة خضراء (`logs/check-all-104.log`). قبل الإكمال تحقق شرط صلاحيتها: `git diff --stat 26da2cbb origin/main -- ds/src ds/lab ds/tools tools docs/design-system/tokens.json package.json ds/package.json` — **فارغ**، فبقيت الـ42 صالحة وأُكملت البوابات الـ12 الباقية منفردة بنفس أوامر `tools/check-all.py` لها وبالترتيب نفسه (بوابة واحدة بعد الأخرى، لا توازٍ)، لكل بوابة سجلها المرفوع فور انتهائها، وبوابات المحركين سجلت النتيجة لكل محرك على حدة.
+
+### البوابات الـ42 الأولى — سجلها الواحد `logs/check-all-104.log`، كلها OK
+
+| البوابات | النتيجة | البوابات | النتيجة |
+|---|---|---|---|
+| build (الحزمة، خطوة ما قبل البوابات) | OK | clone-lifecycle | OK (31) |
+| standalone، catalog، manifest، package | OK كلها | api-lifecycle | OK (197) |
+| static، lint، link-check، hardcoded-text، labels-doc | OK كلها | screen، text-scale | OK (19 و21) |
+| ds-raw-values، ds-banned، ds-structure، ds-props، ds-imports | OK كلها | device-lab-standalone، device-lab | OK (بايت-ببايت و44) |
+| ds-dup، ds-copy، ds-browsers، ds-consumer، ds-lowend | OK كلها | numeric-geometry، ui-system-showcase | OK (51/51 و126) |
+| package-install، labels-override، audit | OK كلها | preview-runtime | OK (119/119) |
+| product-context، light-release، mobile-experience | OK (301 و35 و126) | ds-standalone-mode، ds-lab-fresh | OK كلها |
+| light-calendar، light-data، component-consumption | OK (164 و185 و50) | ds-measure | OK (292 عنصراً محركين ±0.5px) |
+| integration-boundaries | OK (77) | ds-a11y | OK محركين |
+
+### البوابات الـ12 المكتملة منفردة + الفحص الختامي
+
+| البوابة | النتيجة | السجل |
+|---|---|---|
+| ds-states | **أخضر محركين: كروميوم 847 عنصراً صفر مخالفات، ويبكِت 847 صفر — لا «مخبوزات»** (جولة ويبكِت الخضراء الكاملة هي البراءة الموثقة للبند 105: لا عيب مكوّن) | `logs/gate-104-ds-states.log` |
+| ds-motion | أخضر محركين (1087 عنصراً متحركاً، reduce-motion يوقف الكل) | `logs/gate-104-ds-motion.log` |
+| ds-hidden-amounts | أخضر محركين (4 مبالغ مخفية «•••• + د»، صفر تسريب أرقام) | `logs/gate-104-ds-hidden-amounts.log` |
+| ds-lab-live | أخضر محركين (كروميوم 986+21 وويبكِت 984+21 ضغطة، كل ضغطة غيّرت عنصرها أو الصفحة) | `logs/gate-104-ds-lab-live.log` |
+| ds-lab-open | أخضر محركين (العرضان فُتحا نظيفين وكل الأقسام مرسومة) | `logs/gate-104-ds-lab-open.log` |
+| ds-font-shift | أخضر محركين (انزياح 0.00px ≤ 2px عبر 30 مؤشراً) | `logs/gate-104-ds-font-shift.log` |
+| ds-tabular | أخضر محركين (عنصران جدوليان، أعراض متساوية، tabular-nums مطبق) | `logs/gate-104-ds-tabular.log` |
+| ds-bidi | أخضر محركين (5 عناصر و14 مقطعاً رقمياً، الترتيب البصري = المنطقي) | `logs/gate-104-ds-bidi.log` |
+| ds-small-screen | أخضر محركين (360×780: لا تمرير أفقي، 987 عنصراً ≥48px) | `logs/gate-104-ds-small-screen.log` |
+| ds-signal | أخضر محركين (m17-m20 نظيفة) | `logs/gate-104-ds-signal.log` |
+| ds-layout | أخضر محركين (m21-m24 نظيفة) | `logs/gate-104-ds-layout.log` |
+| visual-regression | أخضر (63 مقارنة: 53 ناجحة، 10 فروق مسموحة موثقة في docs/DECISIONS.md، صفر فشل؛ المرجع v0.2.0) | `logs/gate-104-visual-regression.log` |
+| git-diff-check (الختامي) | أخضر (صفر ملاحظات مسافة) | على الشجرة الموسومة نفسها |
+
+### مجموع الجولة
+
+- **check-all: 55/55 خضراء** (42 من سجل الانقطاع + 12 منفردة بسجلاتها + git-diff-check) — **صفر أحمر**.
+- **أداة الجزء 13 على المختبر:** كروميوم **صفر فشل** وويبكِت **صفر فشل** — كتالوج 1393 فحصاً لكل محرك وتركيب 225 فحصاً لكل محرك (`reports/ds-a14/lab-104-chromium.json` و`lab-104-webkit.json` و`lab-104-compose-chromium.json` و`lab-104-compose-webkit.json`، بجولة `26da2cbb`).
+- **ds-states:** كروميوم **صفر مخالفات** وويبكِت **صفر مخالفات** (847 عنصراً لكل محرك).
+- شرط الوسم تحقق: لا تغيير في `ds/src` أو `ds/lab` بعد `26da2cbb` (الفرق فارغ على الشجرة الموسومة)، ومحاكاة البند 104 للوكيل الثالث أُغلقت بقرار المنسّق (`c4915367`) ولا تعيق الوسم.
+
+**وُسم ds-v0.8.0 على `e434f1f2`** — وسم معنون (annotated) ومرفوع إلى origin، على آخر commit في main لحظة الوسم، بعد جولة كاملة خضراء على المحركين في كل بواباتها وأدلتها أعلاه.

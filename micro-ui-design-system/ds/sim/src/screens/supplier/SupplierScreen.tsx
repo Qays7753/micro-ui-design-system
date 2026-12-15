@@ -82,7 +82,7 @@ export function SupplierScreen() {
                         تحمل العمر مجردًا (صف المراجعة يسلفها بنفسه). */}
                     <ObjectRow
                       label={l.title}
-                      caption={`${price} / ${l.minOrder}${l.since ? ` · منذ ${l.since}` : ''}`}
+                      caption={`${price} / ${l.minOrder}${l.since ? `\u00A0·\u00A0منذ ${l.since}` : ''}`}
                                             onPress={() => dispatch({ type: 'ui/openListing', id: l.id })}
                     />
                     {/* ListingStatusBadge الحقيقية: حالة الإشراف بنغمتها،

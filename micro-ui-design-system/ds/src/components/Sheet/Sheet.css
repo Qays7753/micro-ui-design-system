@@ -205,6 +205,13 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  /* البند 104/7 (فحص 38): الجسم كومة عمودية أبداً — overflow-y: auto
+     وحده يجعل المحور الأفقي auto محسوبة (قاعدة «المرئي يصير auto»)،
+     فصناديق absolute غير المرئية (نص المال المقروء للقارئ داخل مكونات
+     المحتوى) تنزلق 19px خارج الجسم فيصير «ممراً» بلا توقف ولا محاذاة
+     ولا padding على 320-f200. المحور الأفقي مقصوص: كل محتوى الجسم
+     المرئي داخل عرضه بالقياس، والمقصوص صناديق لا ترسم. */
+  overflow-x: hidden;
   overscroll-behavior: contain;
   padding: var(--mds-layout-sheet-padding);
   padding-top: 0;

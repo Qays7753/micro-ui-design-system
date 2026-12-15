@@ -37,6 +37,7 @@ import {
   StatusBadge,
   Surface,
   Toast,
+  IsolatedText,
   Section,
   ViewListIcon,
 } from '@micro/ds';
@@ -54,7 +55,7 @@ import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import { useToastExit } from '../../motion/toastMotion';
 import { scrollToTopOf } from '../../motion/scrollRestore';
 import { SIM_TODAY, orderStatusOf } from '../../data';
-import { agendaDayLabel, nextDayIso } from '../../delivery/parts';
+import { nextDayIso } from '../../delivery/parts';
 import { dateDisplay, time12 } from '../../format';
 import type { Order, OrderStatus } from '../../data/types';
 
@@ -200,7 +201,8 @@ export function OrdersScreen() {
   // بالوقت تحت اليوم المحدد دائمًا، هذا كل شيء.
 
   // §4.3: القائمة — AgendaList من اليوم فصاعدًا، أيامها غير الفارغة فقط
-  // (ق1)، بعناوين مانج القديمة «اليوم · خميس 27/11».
+  // (ق1)، بعناوين numeric (مانج 3.11 ن-خ26 والخطة 1.1): التاريخ رقماً
+  // «27/11/2026» وقبله «اليوم · » لليوم الحالي، بلا اسم يوم (قرار 36).
   const agendaDays: readonly AgendaDay[] = (() => {
     const byDay = new Map<string, Order[]>();
     for (const o of orders) {
@@ -212,15 +214,21 @@ export function OrdersScreen() {
     return [...byDay.entries()]
       .sort((a, b) => a[0].localeCompare(b[0]))
       .map(([date, dayOrders]) => ({
-        // قرار 36: «اليوم» و«غداً» و«أمس» في رؤوس المجموعات، وباقي الأيام
-        // تاريخ رقماً «28/11» — لا اسم يوم.
-        label: agendaDayLabel(date),
+        // numeric (ن-خ26): «اليوم · 27/11/2026» لليوم، و«غداً · » للغد،
+        // والباقي التاريخ وحده رقماً كاملاً — بلا اسم يوم (قرار 36).
+        label: date === SIM_TODAY
+          ? `اليوم · ${dateDisplay(date) ?? date}`
+          : date === nextDayIso(SIM_TODAY)
+            ? `غداً · ${dateDisplay(date) ?? date}`
+            : dateDisplay(date) ?? date,
         rows: dayOrders
           .sort((a, b) => (a.time ?? 'zz:zz').localeCompare(b.time ?? 'zz:zz'))
           .map((o) => ({
             label: o.customer,
             caption: `${o.content} · طلب ${o.id}`,
-            time: time12(o.time) ?? dateDisplay(o.dueDate)?.split('/').slice(0, 2).join('/') ?? '—',
+            // الخطة 1.1: النهاية الوقت، أو لا شيء إن لم يُحدد — لا تاريخ
+            // بديل (كان التاريخ يسد مكان الوقت فيفقد اليوم دلالته).
+            time: time12(o.time) ?? '',
             // ج6: الشارة الحقيقية بنغمة حالتها وأيقونتها — لا نص رمادي عادي
             // (كان badge نصًا فيرسمه العامود نصًا عاديًا).
             badge: <StatusBadge tone={statusOf(o).tone} label={statusOf(o).label} />,
@@ -305,6 +313,7 @@ export function OrdersScreen() {
         <ObjectRow
           leading={<span className="sim-today-dot" aria-hidden="true" />}
           label="طلبات اليوم"
+          highlight="اليوم"
           value={String(todayCount)}
           trailing={
             lateCount ? (
@@ -352,14 +361,24 @@ export function OrdersScreen() {
             items={['month']}
             weekStart={0}
             max={MAX_DMY}
+            today={SIM_TODAY}
             trailing={switchToList}
             onChange={(v) => setMonthStartIso(dmyToIso(v.start))}
           />
+          {/* K3.3 سطر 4 + K3.1: الشبكة cellShape="plain" (خلايا بلا
+              تعبئة — القرار في سجل المعيار «MAIN-SCREENS §4.1: خلايا بلا
+              تعبئة (plain)، وطيّ الشهر إلى أسبوع») وcollapsible (K3.2:
+              المقبض تحت الشبكة، والضغط يطوي إلى صف أسبوع اليوم المحدد
+              بتشريح WeekStrip نفسه) وtoday مثبت على ساعة المحاكاة
+              (SIM_TODAY) فتظهر حلقة اليوم في شهر المحاكاة المجمد لا بساعة
+              الجهاز (عيب ج6 الموثق — وهنا المضيف يملك الحل). */}
           <MonthGrid
             className="sim-month-strip"
             month={isoToDmy(monthStartIso).slice(3)}
             mode="single"
-            cellShape="square"
+            cellShape="plain"
+            collapsible
+            today={SIM_TODAY}
             value={isoToDmy(selected)}
             items={monthItems}
             weekStart={0}
@@ -369,17 +388,21 @@ export function OrdersScreen() {
               if (typeof v === 'string') dispatch({ type: 'ui/selectDate', date: dmyToIso(v) });
             }}
           />
-          {/* §4.1: طلبات اليوم المحدد — عنوانه بالتاريخ رقماً (قرار 36:
-              أسماء الأيام في رؤوس أعمدة التقويم وساعات العمل وحدها) وعدده
-              رقماً، وصفوفه بالوقت (قرار المالك 2026-12-08: لا DayTimeline
-              ولا خط ساعات في «الطلبات» أبدًا). */}
+          {/* §4.1/K3.3 عنصر 5: طلبات اليوم المحدد — عنوانه بالتاريخ رقماً
+              (قرار 36: أسماء الأيام في رؤوس أعمدة التقويم وساعات العمل
+              وحدها) والعدد في caption رقماً وحده. التاريخ معزول LTR
+              (الفحص 21) — برأس محلي role=heading كسابقة رؤوس الحركات
+              (sim-mov-head): Section يرسم تسميته نصًا خامًا بلا عزل
+              (فجوة مكتبة موثقة للوكيل الأول في DIAGNOSIS) — «عنصري
+              أنا» حتى يعزل هو. */}
           {/* (رابط «طلب جديد لهذا اليوم» حُذف — L3 بند 2: صف الأفعال فوق
               الشبكة يفتح النموذج بتاريخ اليوم المحدد نفسه، فلا فعل في
               مكانين.) */}
-          <Section
-            label={dateDisplay(selected)?.split('/').slice(0, 2).join('/') ?? ''}
-            caption={selectedOrders.length}
-          >
+          <div className="sim-ord-day-head" role="heading" aria-level={2}>
+            <span className="sim-ord-day-head__date"><IsolatedText text={dateDisplay(selected)?.split('/').slice(0, 2).join('/') ?? ''} /></span>
+            <span className="sim-ord-day-head__count mds-type-caption">{selectedOrders.length}</span>
+          </div>
+          <div className="sim-ord-day">
             {heldSelected.length ? (
               /* heldSelected لا selectedOrders: الخارج الأخير يظل مرسومًا
                  يلفح 120 (ح15) قبل أن يسقط القسم — وإلا اختفى فورًا. */
@@ -411,7 +434,7 @@ export function OrdersScreen() {
                  الأفعال فوق الشبكة (بالتاريخ المحدد). */
               <p className="sim-orders-empty">لا طلبات في هذا اليوم.</p>
             )}
-          </Section>
+          </div>
 
             </>
           ),
@@ -424,7 +447,7 @@ export function OrdersScreen() {
           mark={false}
             items={agendaDays}
             initialDate={SIM_TODAY}
-            headerFormat="legacy"
+            headerFormat="numeric"
             pinned={
               overdueRows.length ? (
                 /* مانج 3.11 ن-خ27: القسم المثبّت فوق الأيام — وجهة رابط

@@ -26,6 +26,7 @@ import {
   EntityMark,
   FilterChips,
   HeroSurface,
+  IsolatedText,
   KeyValueList,
   Metric,
   MetricSmall,
@@ -290,7 +291,9 @@ export function DriverWorkScreen() {
               {today.length === 0
                 ? 'لا عمل اليوم'
                 : firstPickup
-                  ? `أول جلب ${time12(firstPickup.split('T')[1])}`
+                  ? /* R3/الفحص 21: وقت أول جلب معزول LTR (direction عقدة
+                     React في HeroSurface). */
+                    <IsolatedText text={`أول جلب ${time12(firstPickup.split('T')[1])}`} />
                   : 'لا جلب اليوم'}
             </span>
           </span>

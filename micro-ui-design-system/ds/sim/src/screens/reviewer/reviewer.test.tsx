@@ -42,9 +42,10 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     const queue = document.querySelectorAll('.mds-review-queue-item');
     expect(queue.length).toBe(3);
     expect(screen.getByText('خبز صاج طازج — ربطة 10')).toBeTruthy();
-    // السطر الثاني مقسوم: caption «عرض جديد · 1.5 د · مخبز الأصيل للجملة»
+    // السطر الثاني مقسوم: caption «عرض جديد 1.5 د مخبز الأصيل للجملة»
+    //  (بلا فواصل — البند 104: الوحدة الملحومة أعرض من عمود caption على f200)
     //  والعمر نهاية الصف «منذ 5 ساعات» (ReviewQueueItem الحقيقي)
-    expect(screen.getByText('عرض جديد · 1.5 د · مخبز الأصيل للجملة')).toBeTruthy();
+    expect(screen.getByText('عرض جديد 1.5 د مخبز الأصيل للجملة')).toBeTruthy();
     expect(screen.getByText(/منذ 5 ساعات/)).toBeTruthy();
     expect(screen.getByText('مقلوبة مجمدة — صينية 4 أشخاص')).toBeTruthy();
     expect(screen.getByText('كعك بالسمسم — كيس 1 كغ')).toBeTruthy();
@@ -59,7 +60,8 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
 
   test('البلاغات: ع6 with its most-common reason — the row opens أبقِ/أوقف', async () => {
     await enterReviewer();
-    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'البلاغات')!;
+    // القرار 49: شارة العدد تسبق الاسم في نص زر التبويب — المطابقة بلاحقة.
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent?.endsWith('البلاغات'))!;
     await press(tab);
     expect(screen.getByText(/قماش ساتان أبيض — لفّة 25 م/)).toBeTruthy();
     expect(screen.getByText(/السبب الأكثر تكرارًا: معلومات مضللة/)).toBeTruthy();
@@ -72,7 +74,7 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
 
   test('السائقون (A-05): كل السائقين بالدليل — الصف يفتح سجل السائق (A-06)', async () => {
     await enterReviewer();
-    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'السائقون')!;
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent?.endsWith('السائقون'))!;
     await press(tab);
     // الدليل كاملاً بحالاته (مواصفة A-05): عمر وسائد ومهند — وفلتر الحالة
     // خلية «الحالة ▾» في سطر النتيجة (الملحق ب) مختارة «مقبول» افتراضاً.

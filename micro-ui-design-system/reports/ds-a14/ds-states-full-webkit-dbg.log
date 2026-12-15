@@ -5,3 +5,6 @@ DBG active «مخبوزات» i=424 sec=guest-shell tag=button
   active = rgba(0, 0, 0, 0)|rgb(16, 23, 25)|rgb(16, 23, 25)|1|none
   live   = مخبوزات/guest-shell
   cover  = no-top (point outside viewport — el rect y=13435..13483)
+FAIL ds-states/interaction/webkit | 846 interactive elements, 1 violations
+FAIL ds-states/violation/webkit | <button> «مخبوزات» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+total: 0 ok, 2 failed

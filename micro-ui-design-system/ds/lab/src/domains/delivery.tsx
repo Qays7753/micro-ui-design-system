@@ -676,7 +676,7 @@ function DeliveryCompose() {
             <Surface density="list">
             <ObjectRow
               label={<>عمر الزعبي يطلب <Money value="5" /></>}
-              caption={<>بدل <Money value="4" /> · الحجز 20931</>}
+              caption={<>بدل <Money value="4" /> في الحجز 20931</>}
               leading={<StatusBadge tone="waiting" label={ar['delivery.priceChange'].text} />}
               trailing={<Button variant="secondary" size="sm" onPress={() => fire('وافق')}>{ar['delivery.approve'].text}</Button>}
               onPress={() => fire('O-10')}
@@ -742,7 +742,7 @@ function DeliveryCompose() {
               leading={<EntityMark size="lg" src={FLOUR_COVER} />}
               status={{ label: 'منشور', tone: 'done' }}
               extraStatus={{ label: 'بانتظار المراجعة', tone: 'waiting' }}
-              meta={['السبورة، خلدا · الجملة', 'المشتري لم يظهر لاستلام الشحنة رغم تكرار الاتصال به على الرقم المسجل في الطلب']}
+              meta={['السبورة،\u00A0خلدا', 'الجملة', 'المشتري لم يظهر لاستلام الشحنة رغم تكرار الاتصال به على الرقم المسجل في الطلب']}
               action={{ label: 'تم التسليم', onPress: () => fire('استلم السوق') }}
               more={{ label: 'خيارات أخرى', onPress: () => fire('خيارات') }}
             />

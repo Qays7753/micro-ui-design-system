@@ -227,7 +227,7 @@ export function AdminDriverRequestsScreen() {
                     <ObjectRow
                       key={a.id}
                       label={a.name}
-                      caption={`مقدّم ${a.since} · ${a.vehicleKind} · ${a.region}`}
+                      caption={`مقدّم ${a.since} ${a.vehicleKind} ${a.region.replace(/، /g, '،\u00A0')}`}
                       trailing={
                         duplicateOf(a.phone, a.plate, state, a.id) ? (
                           <StatusBadge tone="problem" label="تكرار" />
@@ -589,11 +589,20 @@ export function AdminDriverRecordScreen() {
         <div className="sim-entity-header">
           <EntityMark size="lg" src={driverPhoto(driver)} value={driver.name} />
           <div className="sim-entity-header__col">
+            {/* البند 104/الفحص 9 (سابقة O-10): بلا فاصل — سطر الاسم كبير
+                (يُضاعف عند f200) وأي زوج ملحم «الزعبي · السائق» (~250px) يفيض
+                العمود (~250px) فيظهر 13.1، وبدونه يلتفت عند «·» فيظهر 13.9؛
+                بالمسافة يلتف نظيفاً «عمر الزعبي / السائق 1042». */}
             <p className="sim-entity-header__name">
-              {driver.name} · السائق {driverNumber(driver.id)}
+              {driver.name} السائق {driverNumber(driver.id)}
             </p>
             <p className="sim-delivery-empty__line">
-              {driver.home.area}، {driver.home.governorate} ·{' '}
+              {/* البند 104: الفاصلة ملحومة بما يليها (C2.4) والفاصل «·» قبل
+                  التقييم صار مسافة — سلسلة اللحم «طبربور، عمّان · 4.5» كاملة
+                  (~230px على f200) كانت ترفع min-content العمود فيفيض 13px
+                  (13.1، قياسان)، وبالمسافة تلتف نظيفة. */}
+              {driver.home.area}{"،\u00A0"}
+              {driver.home.governorate}{" "}
               {driver.status === 'receiving'
                 ? driver.rating && !('isNew' in driver.rating)
                   ? `${driver.rating.value.toFixed(1)} (${driver.rating.count} تقييماً)`
@@ -646,7 +655,7 @@ export function AdminDriverRecordScreen() {
                 <ObjectRow
                   key={b.id}
                   label={`الحجز ${bookingNumber(b.id)}`}
-                  caption={`${projectNameOf(b)} · ${dayDisplay(b.events.requestedAt)}`}
+                  caption={`${projectNameOf(b)} ${dayDisplay(b.events.requestedAt)}`}
                   trailing={<StatusBadge tone={b.state === 'withAdmin' ? 'waiting' : 'neutral'} label={b.state === 'withAdmin' ? 'لدى الإدارة' : bookingStateWord(b)} />}
                   onPress={
                     b.state === 'withAdmin'
@@ -757,28 +766,28 @@ export function AdminSuspendScreen() {
             <div className="sim-rows">
               <ObjectRow
                 label="أغراض معه الآن"
-                caption={withGoods.length ? withGoods.map((b) => `الحجز ${bookingNumber(b.id)}`).join(' · ') : 'لا شيء معه.'}
+                caption={withGoods.length ? withGoods.map((b) => `الحجز ${bookingNumber(b.id)}`).join(' ') : 'لا شيء معه.'}
                 value={String(withGoods.length)}
               />
               <ObjectRow
                 label="مبالغ لم يسلّمها"
                 caption={
                   codPending.length
-                    ? codPending.map((b) => `الحجز ${bookingNumber(b.id)}: ${moneyD(b.cod?.amount ?? 0)} د`).join(' · ')
+                    ? codPending.map((b) => `الحجز ${bookingNumber(b.id)}: ${moneyD(b.cod?.amount ?? 0)} د`).join(' ')
                     : 'لا مبالغ معلّقة.'
                 }
                 value={String(codPending.length)}
               />
               <ObjectRow
                 label="حجوزات ستُلغى"
-                caption={toCancel.length ? toCancel.map((b) => `الحجز ${bookingNumber(b.id)}`).join(' · ') : 'لا حجوزات ستُلغى.'}
+                caption={toCancel.length ? toCancel.map((b) => `الحجز ${bookingNumber(b.id)}`).join(' ') : 'لا حجوزات ستُلغى.'}
                 value={String(toCancel.length)}
               />
               <ObjectRow
                 label="حجوزات تستمر"
                 caption={
                   confirmed.length
-                    ? confirmed.map((b) => `الحجز ${bookingNumber(b.id)}`).join(' · ') + ' — مؤكدة، يلغيها سائقها بنفسه'
+                    ? confirmed.map((b) => `الحجز ${bookingNumber(b.id)}`).join(' ') + ' — مؤكدة،\u00A0يلغيها سائقها بنفسه'
                     : 'لا حجوزات مؤكدة.'
                 }
                 value={String(confirmed.length)}
@@ -875,7 +884,7 @@ export function AdminHoldingsScreen() {
                   <ObjectRow
                     key={b.id}
                     label={`الحجز ${bookingNumber(b.id)}`}
-                    caption={`${projectNameOf(b)} · ${dayDisplay(b.events.adminAt ?? b.events.requestedAt)}`}
+                    caption={`${projectNameOf(b)} ${dayDisplay(b.events.adminAt ?? b.events.requestedAt)}`}
                     trailing={<StatusBadge tone="waiting" label="بانتظار الإدارة" />}
                     onPress={() => {
                       dispatch({ type: 'admin/openBooking', id: b.id });
@@ -889,7 +898,7 @@ export function AdminHoldingsScreen() {
                   <ObjectRow
                     key={b.id}
                     label={`اعتراض الحجز ${bookingNumber(b.id)}`}
-                    caption={`${projectNameOf(b)} · اعترض السائق على «لم يحضر»`}
+                    caption={`${projectNameOf(b)} ${'اعترض السائق على «لم يحضر»'}`}
                     trailing={<StatusBadge tone="problem" label="اعتراض" />}
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `adminObjection:${b.id}` })}
                   />

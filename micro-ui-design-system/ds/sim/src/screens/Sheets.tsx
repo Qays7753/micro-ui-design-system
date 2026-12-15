@@ -460,7 +460,7 @@ export function SourceSheet({ onDismiss }: { onDismiss: () => void }) {
               label={f.name}
               caption="رصيد الصندوق"
               value={<Money value={moneyText(fundBalance(state.movements, f.id))} />}
-              leading={<EntityMark value={f.name} />}
+              
             />
           ))}
         </Surface>
@@ -621,7 +621,9 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
 
   if (movement) {
     const isDraft = sticky.draft;
-    const kindLine = movement.type === 'transfer' ? `${MOVEMENT_OP_WORDS[movement.op]} · ${FUNDS.find((f) => f.id === movement.from)?.name} ← ${FUNDS.find((f) => f.id === movement.to)?.name}` : `${MOVEMENT_OP_WORDS[movement.op]} · ${movement.type === 'in' ? 'داخل' : 'خارج'} · ${FUNDS.find((f) => f.id === movement.fund)?.name}`;
+    // C2.4/البند 104 (الفحص 9): فاصلا سطر النوع ملحومان بما حولهما nbsp
+    // (فشل movements f200: «مصروف أو شراء ·» ينهي سطراً و«·» يبدأ آخر).
+    const kindLine = movement.type === 'transfer' ? `${MOVEMENT_OP_WORDS[movement.op]}\u00A0·\u00A0${FUNDS.find((f) => f.id === movement.from)?.name} ← ${FUNDS.find((f) => f.id === movement.to)?.name}` : `${MOVEMENT_OP_WORDS[movement.op]}\u00A0·\u00A0${movement.type === 'in' ? 'داخل' : 'خارج'}\u00A0·\u00A0${FUNDS.find((f) => f.id === movement.fund)?.name}`;
     return (
       <ObjectSheet
         label={title}
@@ -633,7 +635,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
       >
         <SheetBody>
           <Surface>
-            <ObjectRow label={kindLine} caption={`التاريخ · ${whenLine(movement.date, movement.time)}`} value={<Money value={moneyText(movement.amount)} />} />
+            <ObjectRow label={kindLine} caption={`التاريخ ${whenLine(movement.date, movement.time)}`} value={<Money value={moneyText(movement.amount)} />} />
             <ObjectRow label={movement.party ?? '—'} caption={movement.party ? 'الطرف' : 'الطرف: —'} />
             <ObjectRow label={movement.note || '—'} caption={movement.note ? 'الوصف' : 'الوصف: —'} />
             {movement.linkedOrderId ? <ObjectRow label={`طلب ${movement.linkedOrderId}`} caption="مرتبط بـ" /> : null}
@@ -681,7 +683,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
       >
         <SheetBody>
           <Surface>
-            <ObjectRow label={debt.party} caption={debt.side === 'forYou' ? 'مستحق لك' : 'التزام عليك'} leading={<EntityMark value={debt.party} />} />
+            <ObjectRow label={debt.party} caption={debt.side === 'forYou' ? 'مستحق لك' : 'التزام عليك'} />
             <ObjectRow label={DEBT_KIND_WORDS[debt.kind]} caption="النوع" />
             <ObjectRow label="الإجمالي" value={<Money value={moneyText(debt.total)} />} />
             <ObjectRow label="المدفوع" value={<Money value={moneyText(debt.paid)} />} />
@@ -747,7 +749,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
       >
         <SheetBody>
           <Surface>
-            <ObjectRow label={order.customer} caption="العميل" leading={<EntityMark value={order.customer} />} />
+            <ObjectRow label={order.customer} caption="العميل" />
             <ObjectRow label={order.content || '—'} caption={order.content ? 'المحتوى' : 'المحتوى: —'} />
             <ObjectRow label="السعر" value={order.price !== null ? <Money value={moneyText(order.price)} /> : <span>—</span>} />
             <ObjectRow
@@ -818,7 +820,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
       >
         <SheetBody>
           <Surface>
-            <ObjectRow label={delivery.owner} caption="المالك" leading={<EntityMark value={delivery.owner} />} />
+            <ObjectRow label={delivery.owner} caption="المالك" />
             <ObjectRow label={`${delivery.from} ← ${delivery.to}`} caption="من ← إلى" />
             <ObjectRow label="الموعد" value={<span>{`${dateDisplay(delivery.date)}${delivery.time ? ` · ${time12(delivery.time)}` : ''}`}</span>} />
             <ObjectRow label={delivery.driver ?? '—'} caption={delivery.driver ? 'السائق' : 'السائق: —'} />
