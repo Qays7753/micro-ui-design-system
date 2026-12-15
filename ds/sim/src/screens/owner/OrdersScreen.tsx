@@ -37,6 +37,7 @@ import {
   StatusBadge,
   Surface,
   Toast,
+  IsolatedText,
   Section,
   ViewListIcon,
 } from '@micro/ds';
@@ -387,17 +388,21 @@ export function OrdersScreen() {
               if (typeof v === 'string') dispatch({ type: 'ui/selectDate', date: dmyToIso(v) });
             }}
           />
-          {/* §4.1: طلبات اليوم المحدد — عنوانه بالتاريخ رقماً (قرار 36:
-              أسماء الأيام في رؤوس أعمدة التقويم وساعات العمل وحدها) وعدده
-              رقماً، وصفوفه بالوقت (قرار المالك 2026-12-08: لا DayTimeline
-              ولا خط ساعات في «الطلبات» أبدًا). */}
+          {/* §4.1/K3.3 عنصر 5: طلبات اليوم المحدد — عنوانه بالتاريخ رقماً
+              (قرار 36: أسماء الأيام في رؤوس أعمدة التقويم وساعات العمل
+              وحدها) والعدد في caption رقماً وحده. التاريخ معزول LTR
+              (الفحص 21) — برأس محلي role=heading كسابقة رؤوس الحركات
+              (sim-mov-head): Section يرسم تسميته نصًا خامًا بلا عزل
+              (فجوة مكتبة موثقة للوكيل الأول في DIAGNOSIS) — «عنصري
+              أنا» حتى يعزل هو. */}
           {/* (رابط «طلب جديد لهذا اليوم» حُذف — L3 بند 2: صف الأفعال فوق
               الشبكة يفتح النموذج بتاريخ اليوم المحدد نفسه، فلا فعل في
               مكانين.) */}
-          <Section
-            label={dateDisplay(selected)?.split('/').slice(0, 2).join('/') ?? ''}
-            caption={selectedOrders.length}
-          >
+          <div className="sim-ord-day-head" role="heading" aria-level={2}>
+            <span className="sim-ord-day-head__date"><IsolatedText text={dateDisplay(selected)?.split('/').slice(0, 2).join('/') ?? ''} /></span>
+            <span className="sim-ord-day-head__count mds-type-caption">{selectedOrders.length}</span>
+          </div>
+          <div className="sim-ord-day">
             {heldSelected.length ? (
               /* heldSelected لا selectedOrders: الخارج الأخير يظل مرسومًا
                  يلفح 120 (ح15) قبل أن يسقط القسم — وإلا اختفى فورًا. */
@@ -429,7 +434,7 @@ export function OrdersScreen() {
                  الأفعال فوق الشبكة (بالتاريخ المحدد). */
               <p className="sim-orders-empty">لا طلبات في هذا اليوم.</p>
             )}
-          </Section>
+          </div>
 
             </>
           ),
