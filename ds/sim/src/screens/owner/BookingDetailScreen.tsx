@@ -13,7 +13,6 @@
 import {
   ContextBar,
   ContactBar,
-  EntityMark,
   IconButton,
   KeyValueList,
   MoreIcon,
@@ -37,7 +36,6 @@ import {
   NextActionView,
   RouteLineOf,
   ScheduleBlock,
-  driverPhoto,
   liveDriver,
 } from '../../delivery/parts';
 import { initialDraftFor } from './DriverFileScreen';
@@ -196,7 +194,6 @@ export function BookingDetailScreen() {
         <Section label="السائق">
           <Surface>
           <ObjectRow
-            leading={driver ? <EntityMark src={driverPhoto(driver)} value={driverName} /> : undefined}
             label={`${driverName} · السائق ${driverNumber(b.driverId)}`}
             caption={
               driver && !('isNew' in driver.rating)

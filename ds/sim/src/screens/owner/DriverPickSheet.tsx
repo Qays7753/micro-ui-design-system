@@ -14,7 +14,6 @@
  */
 import {
   Button,
-  EntityMark,
   Money,
   ObjectRow,
   Section,
@@ -26,7 +25,6 @@ import { moneyText } from '../parts';
 import { directoryDrivers } from '../../data/bookings';
 import type { Booking, BookingDriver } from '../../data/bookings';
 import type { Order } from '../../data/types';
-import { driverPhoto } from '../../delivery/parts';
 import { draftFromOrder } from '../../delivery/drafts';
 
 /** سعر السائق لهذا الطريق إن كان لخطوطه سعر مطابق (بأي اتجاه). */
@@ -96,7 +94,6 @@ function PickRow({
   const rating = 'isNew' in d.rating ? 'سائق جديد' : `${d.rating.value.toFixed(1)} (${d.rating.count} تقييماً)`;
   return (
     <ObjectRow
-      leading={<EntityMark src={driverPhoto(d)} value={d.name} />}
       label={d.name}
       caption={rating}
       value={price != null ? <Money value={moneyText(price)} mode="compact" /> : undefined}
