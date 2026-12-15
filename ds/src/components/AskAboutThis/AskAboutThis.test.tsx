@@ -11,7 +11,7 @@ const press = (el: Element) => {
 };
 
 describe('AskAboutThis (BATCH2-SPECS §7.10)', () => {
-  it('names itself «اسأل Micro عن <label>» (§7.10 item 7)', () => {
+  it('names itself «اسأل مايكرو عن <label>» (§7.10 item 7, Decision 22)', () => {
     render(<AskAboutThis label="مبيعات الأسبوع" />);
     expect(
       screen.getByRole('button', { name: ar['sr.askAbout'].text.replace('{label}', 'مبيعات الأسبوع') }),

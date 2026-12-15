@@ -21,8 +21,8 @@
  * - Press ح02 on the WHOLE tile (scale 0.96 + surface-pressed, the
  *   8px move cancel — usePress); long-press = direct voice recording
  *   (9.1); Enter/Space fire the press too (23.2).
- * - Screen reader (§2-6): «اسأل Micro» and with the dot «اسأل
- *   Micro، فيه جواب جديد».
+ * - Screen reader (§2-6, Decision 22): «اسأل مايكرو» and with the
+ *   dot «اسأل مايكرو، فيه جواب جديد».
  * - The invite ح41 (§3): with `invite` armed the button waits for the
  *   page's quiet (MOTION_INVITE.idle with no pointerdown/scroll/
  *   keydown anywhere — any interaction restarts the count), plays
