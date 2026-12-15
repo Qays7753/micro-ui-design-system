@@ -58,7 +58,11 @@ export interface FilterCell {
   label: string;
   /** The chosen option's label — renders «الكل» (allLabel) when unset. */
   selectedLabel?: string;
-  /** The dropdown (1ج). Cells without a `menu`† never open anything. */
+  /**
+   * The dropdown (1ج). A cell without a `menu`† (or over 15 options)
+   * has no dropdown — its press fires the row's `onCellOpen` instead
+   * (P4.1 1ب, DIAGNOSIS #107) and the app opens the filter's sheet.
+   */
   menu?: FilterCellMenu;
   /** Disables one cell only (23.2). */
   disabled?: boolean;
@@ -105,6 +109,15 @@ export interface FilterChipsProps {
   appliedCount?: number;
   /** Fires when the «كل الفلاتر» cell is pressed. */
   onAllFilters?: () => void;
+  /**
+   * P4.1 جدول 1ب (DIAGNOSIS #107): a cell whose press has NO dropdown of
+   * its own — no `menu`†, or more than `quality.menu-max-options` (15)
+   * options — fires this INSTEAD of doing nothing, and the app opens the
+   * filter's SHEET (M-05 multi/count, or M-08 search/many). The dropdown
+   * path (`menu`† within 15) is untouched: each cell still opens its own
+   * menu alone (owner decision) and never calls this.
+   */
+  onCellOpen?: (cell: FilterCell) => void;
   /**
    * Android back: the APP pushes a history entry at open and calls
    * this on popstate (K1.3, exactly SidePanel's contract) — the library
