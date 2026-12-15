@@ -177,7 +177,8 @@ export function initialMarket(): MarketState {
     savedPrices: { '20932': 26500 } as Record<string, number>,
     seenIds: [...SEEN_RECENT],
     myArea: { city: 'عمان', area: null },
-    supplierTab: 'published',
+    // S-01: الافتراضي «تحتاج إجراء» إن لم يكن صفراً (الأصيل عنده أربعة).
+    supplierTab: 'needsAction',
     // بيانات المورد (S-03) — الاسم من القرار 56، والنوع من بياناته،
     // والشروط موافق عليها (محاكاة مورد مكتمل)، والتوثيق موثّق (شارة
     // «موثّق» على إعلاناته في بيانات الشبكة).

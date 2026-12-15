@@ -9,6 +9,7 @@
 import type { MarketListing } from '../data/marketTypes';
 import type { ListingDraft, MarketState, SimAction, SimState } from './types';
 import { emptyListingDraft } from './initial';
+import { MARKET_CITY_NAMES } from '../data/marketLocations';
 
 /** كل أفعال السوق (market/*). */
 export type MarketAction = Extract<SimAction, { type: `market/${string}` }>;
@@ -269,6 +270,22 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
         // رقم الاتصال معبأ من الحساب إن وجد (S-05.3).
         draft.phone = '0791234567';
         draft.whatsappMode = 'same';
+        // القرار 10: من له إعلان سابق تفتح خطوته الثالثة ملخصاً معبأ من
+        // إعلانه السابق (8.5: بيانات التعامل تعبأ من آخر إعلان).
+        const previous = state.market.listings.find((l) => l.supplierId === 'aseel' && l.status === 'published');
+        if (previous) {
+          draft.city = previous.city;
+          draft.area = previous.area;
+          draft.pickup = previous.delivers === 'pickup' ? 'pickup' : 'deliver';
+          draft.deliverCities = Array.isArray(previous.delivers) ? [...previous.delivers] : previous.delivers === 'all' ? [...MARKET_CITY_NAMES] : [];
+          draft.payments = [...previous.payments];
+          draft.whatsappMode = previous.whatsapp ? 'same' : 'none';
+          draft.preferredChannel = previous.preferredChannel;
+          draft.hoursMode = previous.hours.mode;
+          draft.hoursDays = previous.hours.days ? [...previous.hours.days] : [];
+          draft.hoursFrom = previous.hours.from ?? null;
+          draft.hoursTo = previous.hours.to ?? null;
+        }
       }
       const step = action.step ?? (action.mode === 'continue' ? 1 : existing && action.mode === 'edit' ? 1 : 1);
       return forwardTo(

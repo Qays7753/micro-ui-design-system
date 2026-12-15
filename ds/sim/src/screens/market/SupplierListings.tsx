@@ -122,7 +122,7 @@ export function SupplierListingsScreen() {
       case 'resend':
         return { label: 'عدّل وأعد الإرسال', onPress: () => dispatch({ type: 'market/editorStart', mode: 'resend', listingId: l.id }) };
       case 'quickUpdate':
-        return { label: 'تحديث سريع', onPress: () => dispatch({ type: 'ui/openSheet', id: 'market-quick' }) };
+        return { label: 'تحديث سريع', onPress: () => dispatch({ type: 'ui/openSheet', id: `market-quick:${l.id}` }) };
       case 'confirm':
         return { label: 'أكّد التوفر', onPress: () => dispatch({ type: 'market/confirmAvailability', id: l.id }) };
       case 'republish':
@@ -186,7 +186,7 @@ export function SupplierListingsScreen() {
               { value: 'paused', label: MK.mine.tabs.paused(counts.paused) },
             ]}
             value={[tab]}
-            onChange={(next) => dispatch({ type: 'market/supplierTab', tab: (next[0] ?? 'published') as typeof tab })}
+            onChange={(next) => dispatch({ type: 'market/supplierTab', tab: (next[next.length - 1] ?? 'published') as typeof tab })}
             label="تبويبات إعلاناتي"
           />
         </div>

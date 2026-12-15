@@ -245,34 +245,38 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('هل تعمل سائقاً؟')).toBeTruthy();
   });
 
-  test('السوق: the 5 visible listings in the grid, the bar search filters it (S3)', async () => {
+  test('السوق (مواصفة السوق M-01): الأفعال الثلاثة والفلاتر السريعة والأقسام بصفين والشبكة، وبحث المربع يفلتر', async () => {
     await enterOwner();
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!;
     await press(tab);
-    // §5.2.7: the market shows exactly 5 listings.
-    const cells = document.querySelectorAll('.mds-listing-card');
-    expect(cells.length).toBe(5);
-    expect(screen.getByText('طحين أبيض فاخر 50 كغ')).toBeTruthy();
-    // S3 (K1.3، والقرار 27): البحث في مربع الشريط — الضغط على المربع
-    // يفتح البحث في الصفحة نفسها، والاعتماد (Enter) يفلتر الشبكة ويرفع
-    // سطر «بحث: …» تحت الشريط.
+    // القرار 4: أفعال من ثلاث — «أضف إعلاناً» المميزة أولاً ثم إعلاناتي والمحفوظة.
+    expect(screen.getAllByText('أضف إعلاناً').length).toBeGreaterThan(0);
+    expect(screen.getByText('المحفوظة')).toBeTruthy();
+    // ب3: الفلاتر السريعة روابط (المدينة، يوصّل لمنطقتي، موثّق، دفع آجل، صنع في الأردن).
+    expect(screen.getByText('يوصّل لمنطقتي')).toBeTruthy();
+    expect(screen.getByText('دفع آجل')).toBeTruthy();
+    // القراران 17 و55: ثمان بلاطات أقسام بالاسم المختصر و«كل الأقسام».
+    expect(screen.getByText('كل الأقسام')).toBeTruthy();
+    expect(screen.getByText('التغليف')).toBeTruthy();
+    expect(screen.getByText('مواد غذائية')).toBeTruthy();
+    // الشبكة: إعلانات السوق الحية المنشورة (16 منشوراً + البذور).
+    const grid = document.querySelectorAll('.sim-market-grid2 .mds-listing-card');
+    expect(grid.length).toBeGreaterThan(5);
+    // S3 (K1.3): البحث من مربع الشريط يفلتر الشبكة (البند 111).
     const box = document.querySelector<HTMLButtonElement>('.mds-context-bar-box');
-    expect(box).toBeTruthy();
     expect(box!.getAttribute('aria-label')).toBe('السوق');
     await press(box!);
     const input = screen.getByPlaceholderText('ابحث في السوق');
-    fireEvent.change(input, { target: { value: 'خيوط' } });
+    fireEvent.change(input, { target: { value: 'زيت زيتون' } });
     fireEvent.keyDown(input, { key: 'Enter' });
     await waitFor(() => {
-      expect(document.querySelectorAll('.mds-listing-card').length).toBe(1);
+      expect(document.querySelectorAll('.sim-market-grid2 .mds-listing-card').length).toBe(1);
     });
-    // الخروج من البحث (زر الرجوع داخل الحقل) يعيد الشريط عادياً ويسطر
-    // البحث المعتمد «بحث: خيوط» تحت الشريط (K1.3).
     const back = document.querySelector<HTMLButtonElement>('.mds-context-bar-back');
     expect(back).toBeTruthy();
     await press(back!);
     await waitFor(() => {
-      expect(screen.getByText('بحث: خيوط')).toBeTruthy();
+      expect(screen.getByText('بحث: زيت زيتون')).toBeTruthy();
     });
   });
 

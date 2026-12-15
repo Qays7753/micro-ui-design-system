@@ -122,43 +122,46 @@ describe('S3 — بحث مربع الشريط (K1.3) في المحاكاة', () 
     await enterOwner();
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!;
     await press(tab);
-    expect(document.querySelectorAll('.mds-listing-card').length).toBe(5);
+    // S-سوق: شبكة أحدث الإعلانات من إعلانات السوق الحية (شريط المصغرة فوقها).
+    const grid = '.sim-market-grid2 .mds-listing-card';
+    const fullCount = document.querySelectorAll(grid).length;
+    expect(fullCount).toBeGreaterThan(5);
     await press(boxButton());
     const input = screen.getByPlaceholderText('ابحث في السوق');
-    fireEvent.change(input, { target: { value: 'خيوط' } });
+    fireEvent.change(input, { target: { value: 'ساتان' } });
     fireEvent.keyDown(input, { key: 'Enter' });
     await waitFor(() => {
-      expect(document.querySelectorAll('.mds-listing-card').length).toBe(1);
+      expect(document.querySelectorAll(grid).length).toBe(1);
     });
     // الخروج من البحث (زر الرجوع) والسطر المعتمد تحت الشريط.
     await press(document.querySelector('.mds-context-bar-back')!);
     await waitFor(() => {
-      expect(screen.getByText('بحث: خيوط')).toBeTruthy();
+      expect(screen.getByText('بحث: ساتان')).toBeTruthy();
     });
     // المسح من السطر يعيد الشاشة كاملة (لا فلترة صامتة تبقى).
     const appliedClear = document.querySelector('.mds-context-bar-applied-clear') as HTMLButtonElement;
     expect(appliedClear).toBeTruthy();
     await press(appliedClear);
     await waitFor(() => {
-      expect(document.querySelectorAll('.mds-listing-card').length).toBe(5);
+      expect(document.querySelectorAll(grid).length).toBe(fullCount);
     });
     // مغادرة الشاشة تمسح البحث المعتمد (K1.3): ابحث ثم غادر ثم عُد.
     await press(boxButton());
     const input2 = screen.getByPlaceholderText('ابحث في السوق');
-    fireEvent.change(input2, { target: { value: 'خيوط' } });
+    fireEvent.change(input2, { target: { value: 'ساتان' } });
     fireEvent.keyDown(input2, { key: 'Enter' });
     await press(document.querySelector('.mds-context-bar-back')!);
     await waitFor(() => {
-      expect(screen.getByText('بحث: خيوط')).toBeTruthy();
+      expect(screen.getByText('بحث: ساتان')).toBeTruthy();
     });
     const todayTab = screen.getAllByRole('tab').find((b) => b.textContent?.includes('مشروعي الآن'))!;
     await press(todayTab);
     const marketTab = screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!;
     await press(marketTab);
     await waitFor(() => {
-      expect(document.querySelectorAll('.mds-listing-card').length).toBe(5);
+      expect(document.querySelectorAll(grid).length).toBe(fullCount);
     });
-    expect(screen.queryByText('بحث: خيوط')).toBeNull();
+    expect(screen.queryByText('بحث: ساتان')).toBeNull();
   });
 
   it('الكتابة بلا اعتماد ثم الخروج = إلغاء: لا فلترة صامتة تخفي البيانات', async () => {
@@ -167,13 +170,13 @@ describe('S3 — بحث مربع الشريط (K1.3) في المحاكاة', () 
     await press(tab);
     await press(boxButton());
     const input = screen.getByPlaceholderText('ابحث في السوق');
-    fireEvent.change(input, { target: { value: 'خيوط' } });
-    // الخروج بلا Enter: الشاشة تعود كاملة.
+    fireEvent.change(input, { target: { value: 'ساتان' } });
+    // الخروج بلا Enter: الشاشة تعود كاملة (شبكة أحدث الإعلانات).
     await press(document.querySelector('.mds-context-bar-back')!);
     await waitFor(() => {
-      expect(document.querySelectorAll('.mds-listing-card').length).toBe(5);
+      expect(document.querySelectorAll('.sim-market-grid2 .mds-listing-card').length).toBeGreaterThan(5);
     });
-    expect(screen.queryByText('بحث: خيوط')).toBeNull();
+    expect(screen.queryByText('بحث: ساتان')).toBeNull();
   });
 
   it('الصفحة التي لا بحث فيها: لا بحث في شريطها — دليل السائقين (O-01) مربعه عنوان عارٍ لا زر', async () => {

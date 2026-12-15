@@ -1,9 +1,10 @@
 /**
- * SA7ج — the supplier's screens (§5.1 المورد): the SegmentedControl
- * «إعلاناتي» / «السوق» (القرار 32), his own listings as REAL ObjectRows
- * with the ListingStatusBadge's place, the ListingEditor form sheet's real
- * fields opened from the ActionBar «أضف إعلاناً» (القرار 31), and the
- * market part reusing the shared body.
+ * SA7ج — شاشات المورد في مواصفة السوق (S-01 إعلاناتي والقرار 50):
+ * ثلاثة تبويبات لTabBar المورد، وإعلاناتي بشاشتها الجديدة: صفّا بيانات
+ * المورد والتوثيق، و«آخر 30 يوماً»، والتبويبات الخمسة بأعدادها،
+ * وصفوف OrderRow بشاراتها التسع وأزرارها السريعة، وActionBar
+ * «أضف إعلاناً» يفتح محرر S-05 (الخطوة الأولى)، و«السوق» جسم M-01
+ * المشترك بلا بحث للمورد (21.1).
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, test } from 'vitest';
@@ -29,89 +30,84 @@ function renderApp() {
   );
 }
 
-/** Renders and enters the supplier role → «إعلاناتي». */
 async function enterSupplier() {
   renderApp();
   await press(screen.getByText('مخبز الأصيل للجملة'));
 }
 
-describe('SA7ج — the supplier screens (§5.1)', () => {
-  test('إعلاناتي: his five listings as real rows with their badge words, and the ActionBar «أضف إعلاناً» (القراران 31 و32)', async () => {
+describe('SA7ج — المورد في مواصفة السوق (S-01)', () => {
+  test('إعلاناتي: التبويبات الخمسة بأعدادها وصفوفه بشاراتها وأزرارها السريعة (قرار 11)', async () => {
     await enterSupplier();
-    // قرار 50 (الملحق ب): المورد بثلاثة تبويبات — «السوق» أولًا (دخول
-    // الدور)، و«إعلاناتي» بشارة العدد، و«المحفوظة».
     const tabs = screen.getAllByRole('tab');
-    expect(tabs.map((b) => b.textContent?.replace(/[0-9]+/g, ''))).toEqual(['السوق', 'إعلاناتي', 'المحفوظة']);
-    expect(screen.getByRole('tab', { name: /إعلاناتي/ }).getAttribute('aria-label')).toContain('5 إعلاناً');
+    expect(tabs.map((b) => b.textContent?.replace(/[0-9]/g, ''))).toEqual(['السوق', 'إعلاناتي', 'المحفوظة']);
     await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
-    // القرار 31: فعل الإنشاء في ActionBar أسفل الشاشة (P6.2) لا في الترويسة.
-    expect(screen.queryByRole('button', { name: 'عرض جديد' })).toBeNull();
+    // ActionBar الإنشاء أسفل الشاشة (P6.2).
     expect(screen.getByRole('button', { name: 'أضف إعلاناً' })).toBeTruthy();
-    // ع1–ع5: his own listings only (not ع6–ع8 of other suppliers).
-    expect(screen.getByText('طحين أبيض فاخر 50 كغ')).toBeTruthy();
-    expect(screen.getByText('معمول تمر فاخر — علبة 24')).toBeTruthy();
-    expect(screen.getAllByRole('button').filter((b) => /خبز صاج/.test(b.textContent ?? '')).length).toBe(1);
-    // المرحلة 3: الشارة ListingStatusBadge الحقيقية في كل صف بكلمات
-    //  قاموس المكتبة، والسبب الإلزامي مع المرفوض.
-    expect(document.querySelectorAll('.mds-listing-status').length).toBe(5);
-    expect(screen.getAllByText(/قيد المراجعة/).length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText(/مرفوض/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('الصور غير واضحة')).toBeTruthy();
-    // قرار 50: للمورد TabBar بثلاثة تبويبات (كان بلا شريط).
+    // صفّا المورد والتوثيق.
+    expect(screen.getByText('بيانات المورد')).toBeTruthy();
+    expect(screen.getByText('التوثيق')).toBeTruthy();
+    // التبويبات الخمسة بأعدادها.
+    expect(screen.getByText(/منشورة \(/)).toBeTruthy();
+    expect(screen.getByText(/تحتاج إجراء \(/)).toBeTruthy();
+    expect(screen.getByText(/مسودات \(/)).toBeTruthy();
+    // S-01: الافتراضي «تحتاج إجراء» (عنده أربعة) — أزراره السريعة
+    // (أكّد التوفر، وعدّل وأعد الإرسال، وأعد النشر) وسبب الإدارة بلا حد.
+    expect(screen.getAllByText('أكّد التوفر').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('عدّل وأعد الإرسال').length).toBeGreaterThan(0);
+    expect(screen.getByText(/غير واضحة/)).toBeTruthy();
+    // تبويب «منشورة»: زر «منشور» الوحيد هو «تحديث سريع» (قرار 11)،
+    // ومعه «تعديل قيد المراجعة» الشارة الثانية (3.1 — 20941).
+    await press(screen.getByText(/منشورة \(/).closest('button') ?? screen.getByText(/منشورة \(/));
+    await waitFor(() => {
+      expect(screen.getAllByText('تحديث سريع').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('تعديل قيد المراجعة').length).toBeGreaterThan(0);
+    });
   });
 
-  test('«أضف إعلاناً» (ActionBar) opens the REAL ListingEditor with the real PhotoUploader inside', async () => {
+  test('«أضف إعلاناً» يفتح محرر S-05 بثلاث خطوات (القرار 10)، والصور أولاً', async () => {
     await enterSupplier();
     await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
-    // قرار 50 + P6.2: فعل الإنشاء بلاطة QuickActions (تعمل بالنقر).
-    fireEvent.click(screen.getByRole('button', { name: 'أضف إعلاناً' }));
+    await press(screen.getByRole('button', { name: 'أضف إعلاناً' }));
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 60));
+      await new Promise((r) => setTimeout(r, 80));
     });
-    // المحرر الحقيقي (م1 §5.6): حقوله ومفاتيحه.
-    expect(screen.getByText('اسم العرض')).toBeTruthy();
-    expect(screen.getByText('العبوة')).toBeTruthy();
-    expect(screen.getByText('متوفر')).toBeTruthy();
-    expect(screen.getByText('أرسل للمراجعة')).toBeTruthy();
-    // الرافع الحقيقي داخل المحرر: بلاطة الإضافة (بلا علامات).
+    // المحرر الثلاثي: الخطوة 1 «الإعلان» و«التالي» و«احفظ كمسودة».
+    expect(screen.getByText('الخطوة 1 من 3')).toBeTruthy();
+    expect(screen.getByText('الإعلان')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'التالي' })).toBeTruthy();
+    expect(screen.getByText('احفظ كمسودة')).toBeTruthy();
+    // رافع الصور الحقيقي وأداة المحاكاة.
     expect(document.querySelectorAll('.mds-photo-uploader').length).toBe(1);
-    expect(screen.getByText('أضف صورة')).toBeTruthy();
     expect(document.querySelector('[data-sim-later]')).toBeNull();
-    // بلا صورة: المحرر يصادق اسمه وعبوته وسعره أولًا (معطّل بلاها)، وبعد
-    // امتلائها يصل الإرسال إلى بوابة الصور — خطأ الرافع نفسه (ق2).
-    fireEvent.change(screen.getByLabelText(/اسم العرض/) as HTMLInputElement, { target: { value: 'طحين أسمر' } });
-    fireEvent.change(screen.getByLabelText(/العبوة/) as HTMLInputElement, { target: { value: 'كيس' } });
-    fireEvent.change(screen.getByLabelText(/السعر للعبوة/) as HTMLInputElement, { target: { value: '2' } });
-    await press(screen.getByText('أرسل للمراجعة'));
-    expect(screen.getByText('أضف صورة واحدة على الأقل.')).toBeTruthy();
+    // «التالي» بلا صور ولا عنوان ولا قسم ولا وصف: أخطاء الحلول (23.17).
+    await press(screen.getByRole('button', { name: 'التالي' }));
+    await waitFor(() => {
+      expect(screen.getAllByText('أضف صورة واحدة على الأقل.').length).toBeGreaterThan(0);
+    });
+    expect(screen.getAllByText('اكتب عنواناً من 8 أحرف على الأقل.').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('اختر القسم.').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('اكتب وصفاً من 20 حرفاً على الأقل.').length).toBeGreaterThan(0);
   });
 
-  test('«السوق» tab (قرار 50): the shared market body, first screen of the role', async () => {
+  test('«السوق» tab (قرار 50): جسم M-01 المشترك بلا بحث للمورد (21.1)', async () => {
     await enterSupplier();
-    // قرار 50: أفتح على «السوق» — جسم السوق المشترك (بلا مبدّل).
-    expect(document.querySelectorAll('.mds-listing-card').length).toBe(5);
-    // S3 (L8 والقرار 27، و21.1 عمود المورد): لا بحث في سوق المورد —
-    // لا SearchField في المحتوى ولا مربع بحث في الشريط (المربع عنوان
-    // عارٍ، بحث المورد في «إعلاناتي» وحدها).
+    // قرار 50: أفتح على «السوق» — جسم M-01 (بلا مبدّل).
+    expect(document.querySelectorAll('.sim-market-grid2 .mds-listing-card').length).toBeGreaterThan(5);
+    // 21.1 عمود المورد: لا بحث في سوق المورد — لا SearchField في
+    // المحتوى (بحثه في «إعلاناتي» وحدها من مربع الشريط).
     expect(document.querySelector('.mds-search-field')).toBeNull();
     expect(document.querySelector('.mds-context-bar-box')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'أجزاء السوق' })).toBeNull();
-    // والعودة إلى إعلاناته من تبويبه.
     await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
-    expect(screen.getByText('معمول تمر فاخر — علبة 24')).toBeTruthy();
+    expect(screen.getByText(/تحتاج إجراء \(/)).toBeTruthy();
   });
 
   test('القرار 56: مربع حساب المورد اسم عمله لا مشروع المالك، ورأس اللوحة كذلك', async () => {
     await enterSupplier();
-    // مربع الحساب في الشريط الفرعي: «مخبز الأصيل للجملة · مورد» — لا «ورشة
-    // الياسمين» (مشروع المالك الذي تتركه الحالة عليه).
     const box = document.querySelector('.mds-project-switcher') as HTMLElement | null;
     expect(box).not.toBeNull();
     expect(box!.textContent).toContain('مخبز الأصيل للجملة');
     expect(box!.textContent).toContain('مورد');
     expect(box!.textContent).not.toContain('ورشة الياسمين');
-    // وفتحه يعرض رأس اللوحة نفسه: الاسم عملُه (h2 بمعرّف العنوان) والواجهة
-    // «كمورد» لا اسم مشروع المالك.
     await press(box!);
     const head = await waitFor(() => {
       const el = document.getElementById('sim-account-panel-title');
@@ -120,8 +116,6 @@ describe('SA7ج — the supplier screens (§5.1)', () => {
     });
     expect(head.textContent).toBe('مخبز الأصيل للجملة');
     expect(screen.getByText('كمورد')).toBeTruthy();
-    // سطر الدور في رأس اللوحة «مورد» (الاستعلام بالفئة: الكلمة في مربع
-    // الشريط أيضًا).
     expect(document.querySelector('.sim-account-role')?.textContent).toBe('مورد');
   });
 });

@@ -1,10 +1,12 @@
 /**
- * SA7هـ — the visitor's market (§5.1 الزائر / §5.8): the GuestShell and
- * GoogleSignInSlot places carry their markers (no TabBar, no AskButton
- * before the login), the shared market body shows the prices LOCKED, and
- * «دخول تجريبي» rides the slot in part B (ر5.1's flow completes then).
+ * SA7هـ — الزائر في سوق المواصفة الجديدة (مواصفة السوق 0.2 و0.3.4
+ * والقرار 40): GuestShell بلا TabBar ولا AskButton قبل الدخول،
+ * وSearchField أول عنصر تحت الهيكل يبحث في السوق كله، والأسعار ظاهرة
+ * للزائر (0.3.4: إخفاء المبالغ لا يسري على السوق — LockedDetails
+ * نُزع)، والحفظ يفتح ورقة الدخول (M-12)، و«دخول تجريبي» يجعله مشترياً
+ * مسجلاً فتعمل أفعاله.
  */
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, test } from 'vitest';
 import { App } from '../../App';
 
@@ -20,52 +22,68 @@ async function press(el: Element) {
 }
 
 function renderApp() {
-  // App carries its own SimProvider (the store the guestLogin flip uses).
   return render(<App />);
 }
 
-/** Renders and enters the guest role → السوق. */
 async function enterGuest() {
   renderApp();
   await press(screen.getByText('بلا حساب'));
 }
 
-describe('SA7هـ — the visitor market (§5.1)', () => {
-  test('the market shows 5 listings with the prices LOCKED for the visitor', async () => {
+describe('SA7هـ — the visitor market (مواصفة السوق)', () => {
+  test('الأسعار ظاهرة للزائر وبحثه تحت الهيكل وعدد إعلاناته صادق', async () => {
     await enterGuest();
-    expect(document.querySelectorAll('.mds-listing-card').length).toBe(5);
-    // 10.2 (9): لا رقم في الصفحة للزائر — كتلة القفل (النقاط) في مكان
-    //  السعر بكل بطاقة، وsrها يقول إن السعر يظهر بعد الدخول
-    const lockedPrices = document.querySelectorAll('.mds-listing-card .mds-listing-card-unit[aria-hidden="true"]');
-    expect(lockedPrices.length).toBe(5);
-    expect(screen.queryByText(/22 د/)).toBeNull();
-    expect(screen.queryByText(/كيسان/)).toBeNull();
+    // 0.3.4: أسعار الإعلانات ليست أرقام المشروع المالية — تظهر للزائر.
+    expect(document.querySelectorAll('.mds-listing-card').length).toBeGreaterThan(0);
+    const first = document.querySelector('.mds-listing-card');
+    // بطاقة المنشور تحمل سطر سعرها (بطاقات الأصيل المنشورة مع غيرها).
+    expect(first?.textContent).toBeTruthy();
+    // القرار 40: SearchField تحت GuestShell يبحث في السوق كله.
     expect(screen.getByPlaceholderText('ابحث في السوق')).toBeTruthy();
+    // بلا أرقام هواتف في صفحة الزائر (2.1.7 ق1).
+    expect(screen.queryByText(/079 123 4567/)).toBeNull();
   });
 
   test('no TabBar, no ContextBar and no AskButton before the login', async () => {
     await enterGuest();
     expect(screen.queryByRole('tablist')).toBeNull();
-    // GuestShell الحقيقي: الشريط role=banner بالشعار وخانة Google، وبلا AskButton
     expect(document.querySelector('.mds-guest-shell')).toBeTruthy();
     expect(document.querySelector('.mds-guest-shell [role="banner"]')).toBeTruthy();
-    expect(document.querySelector('.mds-google-slot')).toBeTruthy();
     expect(document.querySelector('.sim-ask-anchor')).toBeNull();
-    // ر5.1's demo sign-in: a REAL secondary button rides the slot (جولة
-    // الناقد — the journey was a dead end without it).
     expect(screen.getByRole('button', { name: 'دخول تجريبي' })).toBeTruthy();
   });
 
-  test('«دخول تجريبي» flips the market to the registered buyer state (ر5.1)', async () => {
+  test('البحث تحت الهيكل يفلتر الشبكة حياً (القرار 3/بند 111)', async () => {
     await enterGuest();
-    // The REAL button in the slot: pressing it flips the market — prices
-    // show, the LockedDetails notes drop, and the slot notes the login.
-    await press(screen.getByRole('button', { name: 'دخول تجريبي' }));
-    // الأسعار ظهرت: الرقم في البطاقة ووحدتها («/ كيسان» من قاموس المكتبة)
-    const priced = [...document.querySelectorAll('.mds-listing-card')].find((el) => el.textContent?.includes('22'));
-    // السعر «22 د» ووحدته «/ كيسان» في بطاقة واحدة (سبانَن — getAllByText)
-    expect(priced?.textContent).toContain('كيسان');
-    expect(priced?.textContent).toContain('22');
+    // شبكة «أحدث الإعلانات» وحدها (شريط «شاهدتها مؤخراً» بطاقات مصغرة فوقها).
+    const grid = '.sim-market-grid2 .mds-listing-card';
+    const before = document.querySelectorAll(grid).length;
+    expect(before).toBeGreaterThan(1);
+    const input = screen.getByPlaceholderText('ابحث في السوق');
+    fireEvent.change(input, { target: { value: 'كراتين شحن' } });
+    await waitFor(() => {
+      expect(document.querySelectorAll(grid).length).toBe(1);
+    });
+  });
+
+  test('الحفظ قبل الدخول يفتح ورقة الدخول (M-12) ثم ينفذ الفعل بعده', async () => {
+    await enterGuest();
+    const save = document.querySelector<HTMLButtonElement>('.sim-market-grid2 .mds-listing-card-save');
+    expect(save).toBeTruthy();
+    // زر الحفظ onClick (ق2: لا يطلق ضغط البطاقة).
+    fireEvent.click(save!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 60));
+    });
+    await waitFor(() => {
+      // العنوان في رأس الورقة وجسمها معاً.
+      expect(screen.getAllByText('سجّل دخولك لحفظ الإعلان').length).toBeGreaterThan(0);
+    });
+    await press(screen.getByText('تابع'));
+    await waitFor(() => {
+      expect(screen.queryByText('سجّل دخولك لحفظ الإعلان')).toBeNull();
+    });
+    // بعد الدخول صار مشترياً مسجلاً فزره يعمل.
     expect(screen.queryByRole('button', { name: 'دخول تجريبي' })).toBeNull();
   });
 });

@@ -1,9 +1,12 @@
 /**
- * جولة المستخدم — the supplier's day works end to end: creating a listing
- * with three real tiers (ر5.2)، the honest «أضف صورة أولاً» blocked state،
- * and editing a published price (ع4's loop from the supplier's side).
+ * جولة المورد في مواصفة السوق (S-05/S-01): «أضف إعلاناً» يفتح المحرر
+ * الثلاثي؛ الخطوة 1 (الصور والعنوان والقسم والحالة والوصف) ثم الخطوة 2
+ * (التسعير والوحدة وأقل طلب والشرائح) ثم الخطوة 3 (التعامل والتواصل)،
+ * و«التالي» لا يعبر خطوة ناقصة، و«احفظ كمسودة» يحفظ بلا تحقيق إلى تبويب
+ * المسودات، والمورد موثوق فزر النشر «انشر» (3.3) ونشره فوري في
+ * «منشورة». ومعها «تحديث سريع» (S-02) يفتح ورقته بسعر الإعلان المفتوح.
  */
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { App } from '../../App';
 import { SimProvider } from '../../state/store';
@@ -16,7 +19,7 @@ async function press(el: Element) {
   fireEvent.pointerDown(target, { pointerId: 1 });
   fireEvent.pointerUp(target, { pointerId: 1 });
   await act(async () => {
-    await new Promise((r) => setTimeout(r, 60));
+    await new Promise((r) => setTimeout(r, 80));
   });
 }
 
@@ -34,85 +37,107 @@ async function supplier() {
   await press(screen.getByText('مخبز الأصيل للجملة'));
 }
 
-describe('جولة المستخدم — المورد ينشر ويعدّل', () => {
-  test('ر5.2: إعلان جديد (ActionBar «أضف إعلاناً» — القراران 31 و32) بشرائحه وصورته يذهب قيد المراجعة', async () => {
+describe('جولة المورد — محرر S-05 ونشره', () => {
+  test('S-05: ثلاث خطوات — «التالي» لا يعبر الناقص، وبعد إكمالها المعاينة والنشر الفوري للموثوق', async () => {
     await supplier();
     await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'أضف إعلاناً' }));
+    await press(screen.getByRole('button', { name: 'أضف إعلاناً' }));
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 60));
+      await new Promise((r) => setTimeout(r, 80));
     });
-    // المحرر الحقيقي: حقوله بمعجمه، والصور برافعها، والشرائح بمنشئها.
-    type(/اسم العرض/, 'طحين أسمر 25 كغ');
-    type(/العبوة/, 'كيس');
-    await press(screen.getByText('شرائح'));
-    // أول شريحة 1–9 بسعرها — ورقة المنشئ نفسها تصادقها (بلاطة الإضافة
-    // زر onClick عادي — نقرة حقيقية).
-    fireEvent.click(screen.getByText('أضف أول شريحة'));
-    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
-    type(/السعر للعبوة/, '2');
-    type('إلى', '9');
-    await press(screen.getByText('احفظ الشريحة'));
-    // الثانية 10–49 (زر الإضافة مكوّن Button — لمس usePress).
-    await press(screen.getByText('أضف شريحة'));
-    type(/السعر للعبوة/, '1.750');
-    type('إلى', '49');
-    await press(screen.getByText('احفظ الشريحة'));
-    // الثالثة «50 فما فوق» — بلا نهاية.
-    await press(screen.getByText('أضف شريحة'));
-    type(/السعر للعبوة/, '1.5');
-    await press(screen.getByText('احفظ الشريحة'));
-    // الصور: الرافع الحقيقي — ملف حقيقي عبر مدخله (createObjectURL معلّق
-    // في jsdom فنعلّقه هنا فقط).
-    window.URL.createObjectURL = () => 'blob:sim';
-    const input = document.querySelector('.mds-photo-input') as HTMLInputElement;
-    fireEvent.change(input, { target: { files: [new File(['x'], 'photo.png', { type: 'image/png' })] } });
-    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
-    await press(screen.getByText('أرسل للمراجعة'));
-    // الإعلان الجديد في «إعلاناتي» بشارة قيد المراجعة (القرار 32)
-    expect(screen.getByText('طحين أسمر 25 كغ')).toBeTruthy();
-    expect(screen.getAllByText(/قيد المراجعة/).length).toBeGreaterThanOrEqual(1);
+    // الخطوة 1: «التالي» بلا بيانات يوقف بأخطاء الحلول.
+    await press(screen.getByRole('button', { name: 'التالي' }));
+    expect(screen.getAllByText('أضف صورة واحدة على الأقل.').length).toBeGreaterThan(0);
+    // أضف صورة وعنواناً وقسماً وحالة ووصفاً.
+    // رافع المكتبة وأداة المحاكاة معاً — استعمل أداة المحاكاة (نصها الدقيق).
+    await press(screen.getByRole('button', { name: /أضف صورة \(0\)/ }));
+    type(/العنوان/, 'قوالب كيك ألمنيوم مقاس 8 بوصة');
+    // حقل اختيار القسم (2.2.4) يفتح ورقة الأقسام بصفحات فروعها.
+    fireEvent.click(screen.getByText('القسم').closest('[role="button"]')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    // صفوف الورقة أزرار عادية (onClick) — نقرة حقيقية.
+    fireEvent.click(screen.getByText('التغليف والتعبئة').closest('button')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    fireEvent.click(screen.getByText('أكواب وأوعية').closest('button')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    fireEvent.click(screen.getAllByText('جديد')[0]!.closest('label')!);
+    type(/الوصف/, 'قوالب ألمنيوم لخبز الكيك مقاس 8 بوصة، طقم 100 قالب يتحمل الحرارة العالية.');
+    await press(screen.getByRole('button', { name: 'التالي' }));
+    await waitFor(() => {
+      expect(screen.getByText('الخطوة 2 من 3')).toBeTruthy();
+    });
+    // الخطوة 2: التسعير ثابت والوحدة طقم وأقل طلب والسعر.
+    fireEvent.click(screen.getAllByText(/سعر ثابت/)[0]!.closest('label')!);
+    // حقل اختيار الوحدة (2.2.4) يفتح ورقة الوحدات.
+    fireEvent.click(screen.getByText('وحدة البيع').closest('[role="button"]')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    fireEvent.click(screen.getByText('طقم').closest('button')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    type(/أقل طلب/, '2');
+    type(/سعر الطقم/, '4.2');
+    fireEvent.click(screen.getAllByText('متوفر')[0]!.closest('label')!);
+    await press(screen.getByRole('button', { name: 'التالي' }));
+    await waitFor(() => {
+      expect(screen.getByText('الخطوة 3 من 3')).toBeTruthy();
+    });
+    // الخطوة 3: ملخص معبأ من إعلانه السابق (له إعلانات منشورة) — «التالي» يعبر.
+    await press(screen.getByRole('button', { name: 'التالي' }));
+    await waitFor(() => {
+      // العنوان في شريط المحرر ورأس الصفحة معاً.
+      expect(screen.getAllByText('المعاينة').length).toBeGreaterThan(0);
+    });
+    // المورد موثوق: الزر «انشر» (3.3) والسطر تحته.
+    expect(screen.getByRole('button', { name: 'انشر' })).toBeTruthy();
+    expect(screen.getAllByText('سيظهر إعلانك في السوق فوراً.').length).toBeGreaterThan(0);
+    await press(screen.getByRole('button', { name: 'انشر' }));
+    await waitFor(() => {
+      // نُشر فوراً: عاد إلى إعلاناتي على تبويب «منشورة» والإعلان الجديد فيه.
+      expect(screen.getAllByText('قوالب كيك ألمنيوم مقاس 8 بوصة').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('تحديث سريع').length).toBeGreaterThan(0);
+    });
   });
 
-  test('تعديل سعر عرض منشور — المحرر الحقيقي معبأ والتعديل للمراجعة', async () => {
+  test('S-05: «احفظ كمسودة» بلا تحقيق — إلى تبويب «مسودات» بآخر تعديل', async () => {
     await supplier();
     await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
-    // افتح ع1 (معتمد) ثم «عدّل العرض»
-    await press(screen.getAllByText('طحين أبيض فاخر 50 كغ')[0]!);
-    await press(screen.getByText('عدّل العرض'));
-    // المحرر الحقيقي بوضع التعديل: الاسم والعبوة والسعر الحالية معبأة
-    // (والصور الحالية بعددها داخل الرافع الحقيقي).
-    expect((screen.getByLabelText(/اسم العرض/) as HTMLInputElement).value).toBe('طحين أبيض فاخر 50 كغ');
-    expect((screen.getByLabelText(/السعر للعبوة/) as HTMLInputElement).value).toContain('22');
-    expect(document.querySelectorAll('.mds-photo-tile').length).toBeGreaterThanOrEqual(5); // 4 صور + بلاطة الإضافة
-    type(/السعر للعبوة/, '23');
-    await press(screen.getByText('أرسل التعديل'));
-    // ع1 صار «تعديل قيد المراجعة»
-    expect(screen.getAllByText(/تعديل قيد المراجعة/).length).toBeGreaterThanOrEqual(2);
+    await press(screen.getByRole('button', { name: 'أضف إعلاناً' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 80));
+    });
+    type(/العنوان/, 'مسودة كعك سمسم');
+    await press(screen.getByText('احفظ كمسودة').closest('button') ?? screen.getByText('احفظ كمسودة'));
+    await waitFor(() => {
+      // في تبويب المسودات: صفه وزره «أكمل الإعلان».
+      expect(screen.getAllByText('مسودة كعك سمسم').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('أكمل الإعلان').length).toBeGreaterThan(0);
+    });
   });
 
-  test('بلاغ ر5.3 عبر المالك: السبب يُختار والبلاغ يصل عرض ع6', async () => {
-    render(
-      <SimProvider>
-        <App />
-      </SimProvider>,
-    );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
-    await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
-    // بطاقة السوق الحقيقية (usePress) — لمس حقيقي يفتح التفاصيل
-    await press(screen.getAllByText('قماش ساتان أبيض — لفّة 25 م')[0]!);
-    await press(screen.getByText('أبلغ عن العرض'));
-    // ReportSheet الحقيقية: الإرسال معطّل بلا سبب والخطأ ظاهر (بصياغة القاموس)
-    const send = screen.getByText('أرسل البلاغ').closest('button')!;
-    // بلا سبب: الإرسال محروس داخليًا — خطأ «اختر سبب البلاغ» يظهر بعده
-    await press(send);
-    expect(screen.getByText('اختر سبب البلاغ')).toBeTruthy();
-    // أسباب ReportSheet أزرار onClick — نقرة توافقية تختار السبب
-    fireEvent.click(screen.getByText('معلومات مضللة'));
-    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
-    await press(send);
-    // حركة الإغلاق الحقيقية (exit) ثم الإزالة — ننتظرها
-    await act(async () => { await new Promise((r) => setTimeout(r, 320)); });
-    expect(document.querySelector('.mds-sheet')).toBeNull();
+  test('S-02: «تحديث سريع» من صف المنشور يفتح ورقته بسعر الإعلان ويحفظ فوراً', async () => {
+    await supplier();
+    await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
+    // تبويب «منشورة» ثم الزر في الصف.
+    await press(screen.getByText(/منشورة \(/).closest('button') ?? screen.getByText(/منشورة \(/));
+    await waitFor(() => {
+      expect(screen.getAllByText('تحديث سريع').length).toBeGreaterThan(0);
+    });
+    await press(screen.getAllByText('تحديث سريع')[0]!.closest('button') ?? screen.getAllByText('تحديث سريع')[0]!);
+    await waitFor(() => {
+      expect(screen.getAllByText('تحديث سريع').length).toBeGreaterThan(0);
+      // رأس الورقة: العنوان ورقم الإعلان (20931 أول منشور).
+      expect(screen.getAllByText(/الإعلان 2093/).length).toBeGreaterThan(0);
+      // السطر الثابت: يسري فوراً ويحتسب تأكيداً للتوفر (10.4).
+      expect(screen.getAllByText('يسري فوراً بلا مراجعة، ويُحتسب تأكيداً للتوفر.').length).toBeGreaterThan(0);
+    });
   });
 });

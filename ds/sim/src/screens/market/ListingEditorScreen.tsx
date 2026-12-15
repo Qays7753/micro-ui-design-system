@@ -28,7 +28,7 @@ import {
   Surface,
 } from '@micro/ds';
 import type { PhotoItem } from '@micro/ds';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { MK, isJordanianPhone, marketCardProps, unitOfForm, unitSingular, unitWithCount } from './marketParts';
 import { marketUnitById } from '../../data/marketData';
@@ -114,6 +114,11 @@ export function ListingEditorScreen() {
   const [showErrors, setShowErrors] = useState(false);
   const [exitAsk, setExitAsk] = useState(false);
   const [optionSheet, setOptionSheet] = useState<number | 'new' | null>(null);
+  // القرار 10: خطوة 3 تفتح ملخصاً لمن له إعلان سابق — حتى يضغط «عدّل».
+  const [summaryOpen, setSummaryOpen] = useState(true);
+  useEffect(() => {
+    setSummaryOpen(true);
+  }, [state.market.editorEditId, state.market.editorMode]);
   const editing = state.market.editorEditId != null ? state.market.listings.find((l) => l.id === state.market.editorEditId) : undefined;
   const hasPrevious = state.market.listings.some((l) => l.supplierId === 'aseel' && l.status === 'published' && l.id !== state.market.editorEditId);
   const trusted = state.market.vendor.verification === 'verified';
@@ -369,7 +374,7 @@ export function ListingEditorScreen() {
         {step === 3 ? (
           <>
             <PageHeader label={MK.editor.stepNames[3]} />
-            {hasPrevious && !state.market.editorDirty ? (
+            {hasPrevious && summaryOpen ? (
               /* القرار 10: ملخص معبأ من الإعلان السابق قابل للتعديل. */
               <div className="sim-editor-summary">
                 <div className="sim-editor-note">
@@ -382,7 +387,7 @@ export function ListingEditorScreen() {
                   <p className="sim-editor-summary__value">{d.payments.map((p) => MK.payments[p]).join(' · ')}</p>
                   <p className="sim-editor-summary__group">{MK.editor.summaryGroups.contact}</p>
                   <p className="sim-editor-summary__value">{`${d.phone} · ${d.whatsappMode === 'none' ? 'بلا واتساب' : 'واتساب'} · ${MK.editor.hoursAny}`}</p>
-                  <Button variant="text" size="sm" onPress={() => dispatch({ type: 'market/editorField', patch: {} })}>
+                  <Button variant="text" size="sm" onPress={() => setSummaryOpen(false)}>
                     {MK.editor.editGroup}
                   </Button>
                 </Surface>
