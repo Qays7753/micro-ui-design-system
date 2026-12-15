@@ -11,7 +11,7 @@ import {
   ContextBar,
   ContactBar,
   IconButton,
-  MoreIcon,
+  AskButton,
   ObjectRow,
   Section,
   Sheet,
@@ -84,6 +84,11 @@ export function DriverBookingScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="driverBooking">
+      {/* K1.1 الفرعي + القرار 35: رجوع، والمربع، و«اسأل» (القرار 2)،
+          وmore† في الزاوية من المكتبة — يفتح ورقة أفعال الحجز الثانوية
+          (اقتراح التعديل والإلغاء والتبليغ ونسخ الرقم — كانت يدوية
+          IconButton في الزاوية فصارت من وسيط المكوّن نفسه، كما D-09
+          في ت-ع12). */}
       <ContextBar
         label="تفاصيل الحجز"
         leading={
@@ -92,10 +97,12 @@ export function DriverBookingScreen() {
           </IconButton>
         }
         trailing={
-          <IconButton label="خيارات الحجز" onPress={() => setMenuOpen(true)}>
-            <MoreIcon size={20} />
-          </IconButton>
+          <AskButton
+            selected={state.ui.askUnread}
+            onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+          />
         }
+        onMore={() => setMenuOpen(true)}
       />
       <div className="sim-screen__body">
         <p className="sim-entity-title">الحجز {bookingNumber(b.id)}</p>

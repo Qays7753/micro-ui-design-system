@@ -25,8 +25,10 @@ import { useSim, useSimDispatch } from '../state/store';
 import type { SimAction, SimState } from '../state/types';
 import type { Screen } from '../state/types';
 import { bookingNumber } from '../data/bookings';
-import { REEF, FUNDS } from '../data/workspace';
-import { codNetOf, liveDriver } from '../delivery/parts';
+import type { ReviewItem } from '../data/types';
+import { PROJECTS, REEF, FUNDS } from '../data/workspace';
+import { codNetOf, liveDriver, projectNameOf } from '../delivery/parts';
+import { SIM_DRIVER_ID } from '../delivery/reducer';
 
 /* ── عمليات البحث الأخيرة على الجهاز (23.18 — المحاكاة وحدها) ─────────── */
 
@@ -119,6 +121,18 @@ export function listingSearchText(l: { id: string; title: string }): string {
   return `${l.title} ${l.id}`;
 }
 
+/** حجز السائق (21.1 عمود السائق): رقم الحجز، أو المشروع، أو المستلم. */
+export function driverBookingSearchText(b: { id: string; project: string; to?: { contact?: { label: string; name: string } } | null }): string {
+  const recipient = b.to?.contact?.label === 'recipient' ? b.to.contact.name : '';
+  const project = PROJECTS.find((p) => p.id === b.project)?.name ?? b.project;
+  return `${bookingNumber(b.id)} ${project} ${recipient}`;
+}
+
+/** سائق الدليل (21.1 عمود المراجع — السائقون): الاسم أو الهاتف أو اللوحة أو الرقم. */
+export function driverDirectorySearchText(d: { id: string; name: string; phone: string; plate: string }): string {
+  return `${d.name} ${d.phone} ${d.plate} ${d.id.replace(/^D-/, '')} ${d.id}`;
+}
+
 /* عرض المشروع الحالي (نسخة محلية بلا استيراد دائري مع parts — نفس منطق
  * projectView هناك). */
 function projectViewOf(state: SimState): { movements: readonly SimState['movements'][number][]; orders: SimState['orders']; debts: SimState['debts'] } {
@@ -151,8 +165,10 @@ export interface BarSearchItem {
   label: string;
   /** سطر صغير تحت التسمية. */
   caption?: string;
-  /** فتح النتيجة يفتح الكائن نفسه (ويُحفظ البحث — K1.3 «بفتح نتيجة»). */
-  open: SimAction;
+  /** فتح النتيجة يفتح الكائن نفسه (ويُحفظ البحث — K1.3 «بفتح نتيجة»).
+   *  مصفوفة حين يحتاج الفتح أكثر من فعل (فتح الكائن ثم الانتقال إلى
+   *  شاشته — تفاصيل الحجز لدى السائق مثلاً). */
+  open: SimAction | SimAction[];
 }
 
 function financeItems(state: SimState): BarSearchItem[] {
@@ -262,6 +278,72 @@ function deliveryItems(state: SimState): BarSearchItem[] {
     });
 }
 
+/* ── السائق (21.1): الطلبات وعملي وسجلّي — رقم الحجز أو المشروع أو
+   المستلم. «ملفي» بلا بحث. ── */
+
+/** الطلب الجديد بانتظار رد السائق (س1) أو بانتظار موافقتهم على السعر (س2). */
+function driverOrdersItems(state: SimState): BarSearchItem[] {
+  const openBooking = (id: string): SimAction[] => [
+    { type: 'delivery/openBooking', id },
+    { type: 'ui/navigate', screen: 'driverBooking', kind: 'forward' as const },
+  ];
+  return state.bookings
+    .filter((b) => b.driverId === SIM_DRIVER_ID && ['awaitingDriver', 'awaitingPriceApproval'].includes(b.state))
+    .map((b) => ({
+      key: `dbooking:${b.id}`,
+      text: driverBookingSearchText(b),
+      label: bookingNumber(b.id),
+      caption: b.state === 'awaitingDriver' ? 'طلب جديد' : 'بانتظار موافقتهم على السعر',
+      open: openBooking(b.id),
+    }));
+}
+
+/** عملي (D-08): الحجوزات المؤكدة والقائمة — حالات العمل. */
+function driverWorkItems(state: SimState): BarSearchItem[] {
+  const openBooking = (id: string): SimAction[] => [
+    { type: 'delivery/openBooking', id },
+    { type: 'ui/navigate', screen: 'driverBooking', kind: 'forward' as const },
+  ];
+  return state.bookings
+    .filter((b) => b.driverId === SIM_DRIVER_ID && ['confirmed', 'withDriver', 'failed', 'awaitingPriceApproval', 'withAdmin'].includes(b.state))
+    .map((b) => ({
+      key: `dbooking:${b.id}`,
+      text: driverBookingSearchText(b),
+      label: bookingNumber(b.id),
+      caption: projectNameOf(b),
+      open: openBooking(b.id),
+    }));
+}
+
+/** سجلّي (D-11): الأجزاء الثلاثة — التوصيلات المنتهية، والمقيَّمة،
+ *  والمبالغ القائمة (اتحادها — الشاشة نفسها تعرضها بأجزائها). */
+function driverLogItems(state: SimState): BarSearchItem[] {
+  const mine = state.bookings.filter((b) => b.driverId === SIM_DRIVER_ID);
+  const finished = mine.filter((b) => ['done', 'notDone', 'cancelled', 'declined', 'expired'].includes(b.state));
+  const rated = mine.filter((b) => b.events.rating);
+  const codPending = mine.filter((b) => (codNetOf(b) ?? 0) > 0);
+  const seen = new Set<string>();
+  const out: BarSearchItem[] = [];
+  const push = (b: (typeof mine)[number], caption: string) => {
+    if (seen.has(b.id)) return;
+    seen.add(b.id);
+    out.push({
+      key: `dlog:${b.id}`,
+      text: driverBookingSearchText(b),
+      label: bookingNumber(b.id),
+      caption,
+      open: [
+        { type: 'delivery/openBooking', id: b.id },
+        { type: 'ui/navigate', screen: 'driverBooking', kind: 'forward' as const },
+      ],
+    });
+  };
+  for (const b of finished) push(b, 'توصيلاتي');
+  for (const b of rated) push(b, 'تقييماتي');
+  for (const b of codPending) push(b, 'مبالغ لديك');
+  return out;
+}
+
 /** خريطة البحث الأساسية (بدون مشروعي الآن — عناصره في parts لأن
  *  مصادرها هناك): (الدور، الشاشة) → العناصر. الشاشة الغائبة لا بحث في
  *  شريطها (K1.3). ملاحظة السوق: للمالك وحده (عمود المورد في 21.1 لا
@@ -277,6 +359,113 @@ function myListingsItems(state: SimState): BarSearchItem[] {
       caption: l.id,
       open: { type: 'ui/openListing', id: l.id } as SimAction,
     }));
+}
+
+/* ── المراجع والإدارة (21.1): المراجعة والبلاغات والسائقون والتوصيل ── */
+
+/** سطر عنصر الطابور كما يعرضه (اللوحة والشاشة سواء). */
+export function reviewItemRow(state: SimState, r: ReviewItem): { label: string; caption: string; text: string } {
+  if (r.kind === 'driver') {
+    const driver = state.drivers.find((d) => d.id === r.ref);
+    const name = driver?.name ?? r.ref;
+    return { label: name, caption: 'سائق جديد', text: `${name} سائق جديد` };
+  }
+  const listing = state.listings.find((l) => l.id === r.ref);
+  const kind = r.kind === 'listingEdit' ? 'تعديل إعلان' : 'إعلان جديد';
+  const title = listing?.title ?? r.ref;
+  const supplier = listing?.supplier ?? '';
+  return { label: title, caption: `${kind} · ${supplier}`, text: `${title} ${kind} ${supplier}` };
+}
+
+/** المراجعة (21.1 عمود المراجع): الطابور — عنوان الإعلان أو نوعه أو
+ *  مورده، واسم السائق المتقدم. ترتيبها ترتيب الطابور نفسه (1:1) فتفلتر
+ *  الشاشة بها بالدليل نفسه. */
+export function reviewQueueItems(state: SimState): BarSearchItem[] {
+  return state.reviewQueue.map((r) => {
+    const row = reviewItemRow(state, r);
+    return {
+      key: `review:${r.ref}:${r.since}`,
+      text: row.text,
+      label: row.label,
+      caption: row.caption,
+      open: { type: 'ui/openSheet', id: `decision:${r.ref}` } as SimAction,
+    };
+  });
+}
+
+/** البلاغات (21.1 عمود المراجع): الإعلانات المبلَّغ عنها — عنوانها. */
+export function reportsItems(state: SimState): BarSearchItem[] {
+  return state.reportsQueue.map((r) => {
+    const listing = state.listings.find((l) => l.id === r.ref);
+    const mostCommon = listing?.reports?.[0] ?? '';
+    return {
+      key: `report:${r.ref}`,
+      text: `${listing?.title ?? r.ref} ${mostCommon}`,
+      label: listing?.title ?? r.ref,
+      caption: `السبب الأكثر تكرارًا: ${mostCommon}`,
+      open: { type: 'ui/openSheet', id: `reports:${r.ref}` } as SimAction,
+    };
+  });
+}
+
+/** السائقون (A-05/21.1): الاسم أو الهاتف أو اللوحة أو الرقم — الدليل كله. */
+function driversDirectoryItems(state: SimState): BarSearchItem[] {
+  return [...state.bookingDrivers]
+    .sort((a, b) => Number(b.id.replace('D-', '')) - Number(a.id.replace('D-', '')))
+    .map((d) => ({
+      key: `driver:${d.id}`,
+      text: driverDirectorySearchText(d),
+      label: d.name,
+      caption: `السائق ${d.id.replace(/^D-/, '')} · ${d.vehicle.kind} · ${d.home.governorate}`,
+      open: [
+        { type: 'admin/openDriver', id: d.id },
+        { type: 'ui/navigate', screen: 'adminDriverRecord', kind: 'forward' as const },
+      ] as SimAction[],
+    }));
+}
+
+/** التوصيل (A-01/21.1): كل حقول البحث — الحجز برقمه ومساره، والسائق
+ *  باسمه ورقمه وهاتفه ولوحته، والمشروع باسمه (يفتح A-15). */
+export function deliveryAdminItems(state: SimState): BarSearchItem[] {
+  const out: BarSearchItem[] = [];
+  for (const b of state.bookings) {
+    const route = `${b.from.governorate} ${b.from.area} ${b.to ? `${b.to.governorate} ${b.to.area}` : 'يوم كامل'}`;
+    const project = PROJECTS.find((p) => p.id === b.project)?.name ?? b.project;
+    out.push({
+      key: `abooking:${b.id}`,
+      text: `${bookingNumber(b.id)} ${b.id} ${project} ${route}`,
+      label: `الحجز ${bookingNumber(b.id)}`,
+      caption: `${project} · ${route}`,
+      open: b.state === 'withAdmin'
+        ? ([{ type: 'admin/openBooking', id: b.id }, { type: 'ui/navigate', screen: 'adminBooking', kind: 'forward' as const }] as SimAction[])
+        : ([{ type: 'delivery/openBooking', id: b.id }, { type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' as const }] as SimAction[]),
+    });
+  }
+  for (const d of state.bookingDrivers) {
+    out.push({
+      key: `adriver:${d.id}`,
+      text: driverDirectorySearchText(d),
+      label: `${d.name} · السائق ${d.id.replace(/^D-/, '')}`,
+      caption: `${d.vehicle.kind} · ${d.home.governorate}`,
+      open: [
+        { type: 'admin/openDriver', id: d.id },
+        { type: 'ui/navigate', screen: 'adminDriverRecord', kind: 'forward' as const },
+      ],
+    });
+  }
+  for (const p of PROJECTS) {
+    out.push({
+      key: `aproject:${p.id}`,
+      text: p.name,
+      label: p.name,
+      caption: 'مشروع',
+      open: [
+        { type: 'admin/openProject', id: p.id },
+        { type: 'ui/navigate', screen: 'adminProject', kind: 'forward' as const },
+      ],
+    });
+  }
+  return out;
 }
 
 export function baseBarSearchItems(state: SimState, todayItems: BarSearchItem[]): BarSearchItem[] | null {
@@ -302,6 +491,34 @@ export function baseBarSearchItems(state: SimState, todayItems: BarSearchItem[])
   }
   if (state.role === 'supplier') {
     return state.ui.screen === 'myListings' ? myListingsItems(state) : null;
+  }
+  if (state.role === 'driver') {
+    // 21.1 عمود السائق: «الطلبات» و«عملي» و«سجلّي» — «ملفي» بلا بحث.
+    switch (state.ui.screen) {
+      case 'driverOrders':
+        return driverOrdersItems(state);
+      case 'myJobs':
+        return driverWorkItems(state);
+      case 'driverLog':
+        return driverLogItems(state);
+      default:
+        return null;
+    }
+  }
+  if (state.role === 'reviewer') {
+    // 21.1 عمود المراجع: «المراجعة» و«البلاغات» و«السائقون» و«التوصيل».
+    switch (state.ui.screen) {
+      case 'review':
+        return reviewQueueItems(state);
+      case 'reports':
+        return reportsItems(state);
+      case 'drivers':
+        return driversDirectoryItems(state);
+      case 'deliveryAdmin':
+        return deliveryAdminItems(state);
+      default:
+        return null;
+    }
   }
   return null;
 }
@@ -373,9 +590,14 @@ export function useBarSearch(getItems: (state: SimState) => BarSearchItem[] | nu
               caption={it.caption}
               leading={false}
               onPress={() => {
-                // فتح نتيجة = بحث فعلي (K1.3: يُحفظ) ثم فتح الكائن.
+                // فتح نتيجة = بحث فعلي (K1.3: يُحفظ) ثم فتح الكائن
+                // (المركّب: فتح الكائن ثم الانتقال إلى شاشته).
                 setRecents(pushRecentSearch(screen, q));
-                dispatch(it.open);
+                if (Array.isArray(it.open)) {
+                  for (const a of it.open) dispatch(a);
+                } else {
+                  dispatch(it.open);
+                }
               }}
             />
           ))}

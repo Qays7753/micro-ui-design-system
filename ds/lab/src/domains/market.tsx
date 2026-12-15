@@ -333,6 +333,11 @@ function MarketSearch() {
 
 function MarketCompose() {
   // Frozen like every compose page: both wings stacked, no view swaps.
+  // #107 (P4.1 جدول 1ب): the sheet-path cell — multi-select areas, no
+  // `menu`† — fires onCellOpen and the host opens its M-05 sheet; the
+  // dropdown cells («الفرع», «جملة», «أقمشة») keep their own menus alone.
+  const [areaSheetOpen, setAreaSheetOpen] = useState(false);
+  const [areas, setAreas] = useState<string[]>([]);
   return (
     <div className="lab-compose-screen" data-ds-check="market-compose">
       <ContextBar
@@ -342,6 +347,17 @@ function MarketCompose() {
       />
       <h2 className="mds-type-title-section" style={{ margin: 0 }}>{t('nav.market')}</h2>
       <MarketSearch />
+      {areaSheetOpen ? (
+        <Sheet label="المناطق" size="auto" onDismiss={() => setAreaSheetOpen(false)}>
+          <p className="mds-type-body">M-05: ورقة فلتر واحد للاختيار المتعدد.</p>
+          <FilterChips
+            label="المناطق"
+            leading={['مكة', 'وسط البلد', 'طريق صويلح', 'تلاع العلي'].map((a) => ({ value: a, label: a }))}
+            value={areas}
+            onChange={setAreas}
+          />
+        </Sheet>
+      ) : null}
       {/* #84 (الملحق ب، M-03/b2): صف الأقسام الفرعية وصف الفلاتر صارا
           صف خلايا واحدًا (P4.1) — لا صف رقائق يتمرر أفقياً عند 200%
           (رصد الفحص 44: 52–92px فوق). «الفرع» قائمة منسدلة، والفلاتر
@@ -356,10 +372,7 @@ function MarketCompose() {
             { value: 'amman', label: 'عمّان' },
             { value: 'zarqa', label: 'الزرقاء' },
           ] } },
-          { value: 'wholesale', label: 'جملة', menu: { clearLabel: 'أي نمط', options: [
-            { value: 'wholesale', label: 'جملة' },
-            { value: 'retail', label: 'مفرق' },
-          ] } },
+          { value: 'areas', label: 'الموقع', selectedLabel: areas.length ? `${areas.length} مناطق` : undefined },
           { value: 'fabric', label: 'أقمشة', menu: { clearLabel: 'أي قسم', options: [
             { value: 'fabric', label: 'أقمشة' },
             { value: 'food', label: 'مواد غذائية' },
@@ -369,8 +382,9 @@ function MarketCompose() {
         allFiltersLabel="كل الفلاتر"
         appliedCount={2}
         onAllFilters={() => {}}
-        value={[]}
-        onChange={() => {}}
+        onCellOpen={(cell) => { if (cell.value === 'areas') setAreaSheetOpen(true); }}
+        value={areas.length ? ['areas'] : []}
+        onChange={(v) => { if (!v.includes('areas')) setAreas([]); }}
       />
       <div className="lab-grid-2" style={{ marginBlockStart: 'var(--mds-space-12)' }}>
         <ListingCard label="طحين أبيض 50 كغ" value={2.5} caption="عبوة" supplier="مخبز الأصيل للجملة" image={FLOUR} />

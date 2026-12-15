@@ -93,13 +93,23 @@ describe('جولة الإدارة — S-مراجع (خطة 1.5)', () => {
 
   test('A-15: المشروع من البحث — معلوماته وحجوزاته وإيقاف حجز التوصيل بفحصه', async () => {
     await enterAdmin();
-    // البحث باسم المشروع يفتح A-15 (ر-أ10: النتائج مقسمة ومشاريع).
-    const search = screen.getByPlaceholderText(/رقم سائق/);
+    // البحث باسم المشروع يفتح A-15 (ر-أ10) — من مربع الشريط (K1.3،
+    // L8/القرار 27): لا SearchField في المحتوى؛ الضغط على المربع يفتح
+    // البحث في الصفحة نفسها، والنتائج الحية تحت الشريط، وفتح نتيجة
+    // المشروع يفتح شاشته.
+    const box = document.querySelector('.mds-context-bar-box') as HTMLButtonElement;
+    expect(box.getAttribute('aria-label')).toBe('التوصيل — المهام والبحث');
+    await press(box);
+    const search = screen.getByPlaceholderText('ابحث في التوصيل — المهام والبحث');
     fireEvent.change(search, { target: { value: 'حلويات' } });
     await act(async () => {
       await new Promise((r) => setTimeout(r, 400));
     });
-    await press(screen.getByText('حلويات بيت الريف'));
+    const projectRow = [...document.querySelectorAll('.mds-context-bar-panel .mds-object-row')].find(
+      (r) => !r.textContent!.includes('الحجز') && r.textContent!.includes('حلويات بيت الريف'),
+    );
+    expect(projectRow).toBeTruthy();
+    await press(projectRow!);
     // A-15: الرأس والحالة وتبويباته الثلاثة.
     expect(screen.getByText(/حلويات بيت الريف/)).toBeTruthy();
     expect(screen.getByText('يعمل')).toBeTruthy();

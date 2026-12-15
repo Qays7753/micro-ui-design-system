@@ -84,6 +84,7 @@ export function FilterChips({
   allFiltersLabel,
   appliedCount,
   onAllFilters,
+  onCellOpen,
   className,
   id,
   style,
@@ -106,6 +107,7 @@ export function FilterChips({
         allFiltersLabel={allFiltersLabel}
         appliedCount={appliedCount}
         onAllFilters={onAllFilters}
+        onCellOpen={onCellOpen}
         className={className}
         id={id}
         style={style}
@@ -200,6 +202,7 @@ type CellsRowProps = {
   allFiltersLabel?: string;
   appliedCount?: number;
   onAllFilters?: () => void;
+  onCellOpen?: (cell: FilterCell) => void;
   className?: string;
   id?: string;
   style?: React.CSSProperties;
@@ -217,6 +220,7 @@ function CellsRow({
   allFiltersLabel,
   appliedCount,
   onAllFilters,
+  onCellOpen,
   className,
   id,
   style,
@@ -276,6 +280,7 @@ function CellsRow({
           open={open === cell.value}
           onOpenChange={(next) => setOpen(next ? cell.value : null)}
           onChoose={(optionValue) => choose(cell, optionValue)}
+          onCellOpen={onCellOpen}
         />
       ))}
       {over && allFiltersLabel ? (
@@ -301,6 +306,7 @@ function Cell({
   open,
   onOpenChange,
   onChoose,
+  onCellOpen,
 }: {
   cell: FilterCell;
   selectedValue: string | null;
@@ -310,20 +316,25 @@ function Cell({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onChoose: (optionValue: string) => void;
+  onCellOpen?: (cell: FilterCell) => void;
 }) {
   const { isPressed, pressProps } = usePress({
     onPress: () => {
-      // P4.1: a cell above quality.menu-max-options (or without a menu)
-      // never opens anything — the sheet path is the app's.
+      // P4.1 جدول 1ب (#107): a cell WITH a within-15 menu still opens
+      // its own dropdown alone (owner decision, untouched). A cell
+      // WITHOUT one (no menu, or > 15 options) fires onCellOpen so the
+      // app opens the filter's SHEET (M-05 / M-08) — never a dead press.
       if (canOpen) onOpenChange(!open);
+      else onCellOpen?.(cell);
     },
     disabled,
   });
   const cellRef = useRef<HTMLButtonElement | null>(null);
   const menu = cell.menu;
-  // P4.1: more than quality.menu-max-options (15) → no menu at all; a
-  // cell without `menu` never opens anything (1ب: sheet paths are the
-  // app's, chosen by what the filter needs).
+  // P4.1: more than quality.menu-max-options (15) → no dropdown; a cell
+  // without `menu` has no dropdown either — both instead fire
+  // onCellOpen (1ب: the sheet path is the app's, chosen by what the
+  // filter needs — multi/count → M-05, many/search → M-08).
   const canOpen = !disabled && menu !== undefined && menu.options.length <= MENU_MAX;
   const chosen = selectedValue !== null;
   const name = cell.label;

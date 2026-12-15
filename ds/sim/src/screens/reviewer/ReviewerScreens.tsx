@@ -8,12 +8,13 @@
  */
 // C5/القرار 33 (الفحص 10): صفوف طابور المراجعة والبلاغات تشغيلية —
 // لا علامة كيان حرفية فيها (الأدلة والحساب وحدها).
-import { EmptyState, EntityMark, FilterChips, ObjectRow, ReportItem, ReviewQueueItem, SearchField, Section, StatusBadge, Surface, useAmountVisibility } from '@micro/ds';
+import { EmptyState, EntityMark, FilterChips, ObjectRow, ReportItem, ReviewQueueItem, Section, StatusBadge, Surface, useAmountVisibility } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ADMIN_SIGNALS } from '../../data/admin';
 import { driverPhoto } from '../../delivery/parts';
 import { ContextBarShell } from '../parts';
+import { driverDirectorySearchText, reportsItems, reviewQueueItems } from '../barSearch';
 
 /** A queue item's line (§6.1: the title + the type · sender + the age). */
 function queueLine(title: string, type: string, sender: string, since: string): string {
@@ -26,6 +27,10 @@ export function ReviewScreen() {
   // ف-ح6: إخفاء المبالغ يسري على أرقام السطور النصية أيضًا (23.22) —
   // السعر في سطر الطابور يُبدَّل بالنقاط حين تُخفى المبالغ.
   const { hidden } = useAmountVisibility();
+  // S3 (K1.3، 21.1 عمود المراجع): البحث المعتمد من مربع الشريط يفلتر
+  //  الطابور — عناصر اللوحة والشاشة واحدة (نص كل عنصر بترتيبه).
+  const searchQuery = state.ui.search.trim();
+  const barItems = reviewQueueItems(state);
   const items = state.reviewQueue.map((r) => {
     if (r.kind === 'driver') {
       const driver = state.drivers.find((d) => d.id === r.ref);
@@ -44,7 +49,8 @@ export function ReviewScreen() {
       since: r.since,
       line: queueLine(listing?.title ?? r.ref, `${kind} · ${price}`, listing?.supplier ?? '', r.since),
     };
-  });
+  })
+    .filter((_, i) => !searchQuery || (barItems[i]?.text ?? '').includes(searchQuery));
 
   return (
     <div className="sim-screen" data-sim-screen-body="review">
@@ -82,11 +88,17 @@ export function ReviewScreen() {
 export function ReportsScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const items = state.reportsQueue.map((r) => {
-    const listing = state.listings.find((l) => l.id === r.ref);
-    const mostCommon = listing?.reports?.[0] ?? '';
-    return { ref: r.ref, line: `${listing?.title ?? r.ref} · السبب الأكثر تكرارًا: ${mostCommon} · ${r.since}` };
-  });
+  // S3 (K1.3، 21.1 عمود المراجع): البحث المعتمد يفلتر البلاغات —
+  //  عناصر اللوحة والشاشة واحدة (نص كل بلاغ بترتيبه).
+  const searchQuery = state.ui.search.trim();
+  const barItems = reportsItems(state);
+  const items = state.reportsQueue
+    .map((r) => {
+      const listing = state.listings.find((l) => l.id === r.ref);
+      const mostCommon = listing?.reports?.[0] ?? '';
+      return { ref: r.ref, line: `${listing?.title ?? r.ref} · السبب الأكثر تكرارًا: ${mostCommon} · ${r.since}` };
+    })
+    .filter((_, i) => !searchQuery || (barItems[i]?.text ?? '').includes(searchQuery));
 
   return (
     <div className="sim-screen" data-sim-screen-body="reports">
@@ -122,7 +134,10 @@ export function ReportsScreen() {
 export function DriversScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const [query, setQuery] = useState('');
+  // S3 (K1.3، وL8/القرار 27): البحث من مربع الشريط — حُذف SearchField
+  //  من المحتوى، والفلترة بالنص المشترك نفسه (الاسم أو الهاتف أو اللوحة
+  //  أو الرقم — 21.1 عمود المراجع).
+  const q = state.ui.search.trim();
   // الملحق ب (P4): فلتر الحالة خلية «الحالة ▾» في سطر النتيجة — لا صف
   // رقائق يتمرر أفقياً.
   const [statusFilter, setStatusFilter] = useState('مقبول');
@@ -137,11 +152,10 @@ export function DriversScreen() {
     paused: 'أوقف الاستقبال',
   };
   const all = [...state.bookingDrivers].sort((a, b) => Number(b.id.replace('D-', '')) - Number(a.id.replace('D-', '')));
-  const q = query.trim();
   const filtered = all.filter((d) => {
     const word = statusWord[d.status] ?? d.status;
     if (statusFilter !== 'الكل' && word !== statusFilter) return false;
-    if (q && !(d.name.includes(q) || d.phone.includes(q) || d.plate.includes(q) || d.id.replace(/^D-/, '').includes(q))) return false;
+    if (q && !driverDirectorySearchText(d).includes(q)) return false;
     return true;
   });
 
@@ -187,7 +201,6 @@ export function DriversScreen() {
             allLabel="الكل"
           />
         </div>
-        <SearchField label="ابحث" placeholder="اسم، أو هاتف، أو لوحة، أو رقم سائق" value={query} onChange={setQuery} />
         {filtered.length ? (
           <Section label="كل السائقين" caption={filtered.length} data-section-kind="nav">
             <Surface>

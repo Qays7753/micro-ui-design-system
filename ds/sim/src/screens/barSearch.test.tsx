@@ -43,6 +43,45 @@ async function enterOwner() {
   await press(screen.getByText('ورشة الياسمين للخياطة'));
 }
 
+/** دخول السائق → تبويب «الطلبات». */
+async function enterDriver() {
+  render(
+    <SimProvider>
+      <App />
+    </SimProvider>,
+  );
+  await press(screen.getByText('عمر الزعبي'));
+}
+
+/** دخول المراجع → تبويب «المراجعة». */
+async function enterReviewer() {
+  render(
+    <SimProvider>
+      <App />
+    </SimProvider>,
+  );
+  await press(screen.getByText('مراجعة المنصة'));
+}
+
+/** فتح تبويب من شريط الأدوار. */
+async function openTab(label: string) {
+  const tab = screen.getAllByRole('tab').find((b) => b.textContent?.includes(label));
+  expect(tab).toBeTruthy();
+  await press(tab!);
+}
+
+/** يعتمد بحثاً من مربع الشريط في الشاشة الحالية ويعود من البحث. */
+async function commitBarSearch(placeholder: string, query: string) {
+  await press(boxButton());
+  const input = screen.getByPlaceholderText(placeholder);
+  fireEvent.change(input, { target: { value: query } });
+  fireEvent.keyDown(input, { key: 'Enter' });
+  await press(document.querySelector('.mds-context-bar-back')!);
+  await waitFor(() => {
+    expect(screen.getByText(`بحث: ${query}`)).toBeTruthy();
+  });
+}
+
 function boxButton(): HTMLButtonElement {
   return document.querySelector('.mds-context-bar-box') as HTMLButtonElement;
 }
@@ -203,5 +242,111 @@ describe('S3 — بحث مربع الشريط (K1.3) في المحاكاة', () 
     expect(loadRecentSearches(key)).not.toContain('ز');
     clearRecentSearches(key);
     expect(loadRecentSearches(key)).toEqual([]);
+  });
+});
+
+describe('S3 — السائق والمراجع (21.1 عموداهما)', () => {
+  it('السائق «الطلبات»: النتائج الحية بالمستلم (21.1: رقم الحجز أو المشروع أو المستلم)، والاعتماد يفلتر ويُسطر، والمسح يعيد', async () => {
+    await enterDriver();
+    const box = boxButton();
+    expect(box.getAttribute('aria-label')).toBe('التوصيل — الطلبات');
+    await press(box);
+    const input = screen.getByPlaceholderText('ابحث في التوصيل — الطلبات');
+    // المستلمة سلمى الحوراني في B-20931 وحدها (طلب جديد س1).
+    fireEvent.change(input, { target: { value: 'سلمى' } });
+    await waitFor(() => {
+      expect(document.querySelectorAll('.mds-context-bar-panel .mds-object-row').length).toBe(1);
+      expect(document.querySelector('.mds-context-bar-panel .mds-object-row')!.textContent).toContain('20931');
+    });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    await press(document.querySelector('.mds-context-bar-back')!);
+    await waitFor(() => {
+      expect(screen.getByText('بحث: سلمى')).toBeTruthy();
+    });
+    // الاعتماد يفلتر: طلبها يبقى، و«بانتظار موافقتهم على السعر» (B-20925 بلا سلمى) يسقط.
+    await waitFor(() => {
+      expect(screen.getAllByText('20931').length).toBeGreaterThanOrEqual(1);
+      expect(screen.queryByText('بانتظار موافقتهم على السعر')).toBeNull();
+    });
+    // المسح من السطر يعيد الشاشة كاملة.
+    await press(document.querySelector('.mds-context-bar-applied-clear')!);
+    await waitFor(() => {
+      expect(screen.getByText('بانتظار موافقتهم على السعر')).toBeTruthy();
+    });
+  });
+
+  it('السائق «عملي» و«سجلّي»: الاعتماد برقم الحجز يفلترهما بالنص المشترك نفسه', async () => {
+    await enterDriver();
+    await openTab('عملي');
+    await commitBarSearch('ابحث في التوصيل — عملي', '20912');
+    // عملي: بقي حجز 20912 وحده (بقية حجوزات العمل تسقط).
+    await waitFor(() => {
+      expect(screen.getAllByText('20912').length).toBeGreaterThanOrEqual(1);
+      expect(screen.queryByText('20897')).toBeNull();
+      expect(screen.queryByText('20876')).toBeNull();
+    });
+    await press(document.querySelector('.mds-context-bar-applied-clear')!);
+    await waitFor(() => {
+      expect(screen.getAllByText('20897').length).toBeGreaterThanOrEqual(1);
+    });
+    // سجلّي: الجزء الأول (توصيلاتي) يفلتر بالبحث المعتمد كذلك.
+    await openTab('سجلّي');
+    await commitBarSearch('ابحث في التوصيل — سجلّي', '20801');
+    await waitFor(() => {
+      expect(screen.getAllByText('20801').length).toBeGreaterThanOrEqual(1);
+      expect(screen.queryByText('20790')).toBeNull();
+    });
+  });
+
+  it('السائق «ملفي» بلا بحث (21.1): مربعه عنوان عارٍ لا زر، ولا SearchField في المحتوى', async () => {
+    await enterDriver();
+    await openTab('ملفي');
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="driverMine"]')).toBeTruthy();
+    });
+    expect(document.querySelector('.mds-context-bar-box')).toBeNull();
+    expect(document.querySelector('.mds-search-field')).toBeNull();
+  });
+
+  it('المراجع «المراجعة»: الاعتماد بعنوان الإعلان يفلتر الطابور، والمسح يعيده', async () => {
+    await enterReviewer();
+    await commitBarSearch('ابحث في المراجعة', 'خبز صاج');
+    await waitFor(() => {
+      expect(screen.getByText('خبز صاج طازج — ربطة 10')).toBeTruthy();
+      expect(screen.queryByText('مقلوبة مجمدة — صينية 4 أشخاص')).toBeNull();
+      expect(screen.queryByText('كعك بالسمسم — كيس 1 كغ')).toBeNull();
+    });
+    await press(document.querySelector('.mds-context-bar-applied-clear')!);
+    await waitFor(() => {
+      expect(screen.getByText('مقلوبة مجمدة — صينية 4 أشخاص')).toBeTruthy();
+      expect(screen.getByText('كعك بالسمسم — كيس 1 كغ')).toBeTruthy();
+    });
+  });
+
+  it('المراجع «البلاغات»: الاعتماد بعنوان الإعلان المبلَّغ عنه يفلتر البلاغات', async () => {
+    await enterReviewer();
+    await openTab('البلاغات');
+    await commitBarSearch('ابحث في البلاغات', 'قماش ساتان');
+    await waitFor(() => {
+      expect(screen.getByText(/قماش ساتان أبيض — لفّة 25 م/)).toBeTruthy();
+    });
+    const rows = document.querySelectorAll('[data-sim-screen-body="reports"] .mds-report-item');
+    expect(rows.length).toBe(1);
+  });
+
+  it('المراجع «السائقون»: لا SearchField في المحتوى (L8/القرار 27)، والاعتماد بالاسم يفلتر الدليل (21.1: الاسم أو الهاتف أو اللوحة أو الرقم)', async () => {
+    await enterReviewer();
+    await openTab('السائقون');
+    expect(document.querySelector('.mds-search-field')).toBeNull();
+    await commitBarSearch('ابحث في السائقون', 'سائد');
+    await waitFor(() => {
+      expect(screen.getAllByText(/سائد الحوراني/).length).toBeGreaterThanOrEqual(1);
+      expect(screen.queryByText(/عمر الزعبي/)).toBeNull();
+    });
+    await press(document.querySelector('.mds-context-bar-applied-clear')!);
+    await waitFor(() => {
+      expect(screen.getAllByText(/عمر الزعبي/).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText(/سائد الحوراني/).length).toBeGreaterThanOrEqual(1);
+    });
   });
 });

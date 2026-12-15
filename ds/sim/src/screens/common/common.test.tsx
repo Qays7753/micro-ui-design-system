@@ -137,7 +137,9 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    const more = screen.getByRole('button', { name: 'خيارات الحجز' });
+    // more† من وسيط المكوّن (القرار 35): زر «⋯» المكتبة باسم «المزيد»
+    // يفتح ورقة أفعال الحجز الثانوية (كانت يدوية «خيارات الحجز»).
+    const more = screen.getByRole('button', { name: 'المزيد' });
     await press(more);
     const reportItem = await screen.findByText('بلّغ الإدارة', undefined, { timeout: 2000 });
     await press(reportItem);

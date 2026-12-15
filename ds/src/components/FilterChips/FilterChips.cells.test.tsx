@@ -322,3 +322,106 @@ describe('FilterChips layout="cells" (ADDENDUM-B 1أ, decisions ب1/ب5/ب6)', (
     ).toThrow();
   });
 });
+
+describe('FilterChips onCellOpen (P4.1 جدول 1ب, DIAGNOSIS #107)', () => {
+  const SHEET_CELL: FilterCell = { value: 'areas', label: 'الموقع' };
+
+  it('a cell WITHOUT a menu fires onCellOpen with the cell — the app opens its sheet', () => {
+    const onCellOpen = vi.fn();
+    render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={[SHEET_CELL]}
+        value={[]}
+        onChange={() => {}}
+        label={GROUP}
+        allLabel={ALL}
+        onCellOpen={onCellOpen}
+      />,
+    );
+    press(screen.getByRole('button', { name: `الموقع، ${ALL}` }));
+    expect(onCellOpen).toHaveBeenCalledTimes(1);
+    expect(onCellOpen).toHaveBeenCalledWith(SHEET_CELL);
+    // never a dropdown from the sheet-path cell
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
+  it('a cell with MORE THAN 15 options fires onCellOpen too (M-08 many/search)', () => {
+    const onCellOpen = vi.fn();
+    const many: FilterCellMenu = {
+      clearLabel: CLEAR_FROM,
+      options: Array.from({ length: 16 }, (_, i) => ({ value: `a${i}`, label: `منطقة ${i}` })),
+    };
+    render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={[{ value: 'areas', label: 'الموقع', menu: many }]}
+        value={[]}
+        onChange={() => {}}
+        label={GROUP}
+        allLabel={ALL}
+        onCellOpen={onCellOpen}
+      />,
+    );
+    press(screen.getByRole('button', { name: `الموقع، ${ALL}` }));
+    expect(onCellOpen).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
+  it('a cell WITH a within-15 menu NEVER fires onCellOpen — its own menu alone (owner decision)', () => {
+    const onCellOpen = vi.fn();
+    render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={threeCells()}
+        value={[]}
+        onChange={() => {}}
+        label={GROUP}
+        allLabel={ALL}
+        onCellOpen={onCellOpen}
+      />,
+    );
+    press(screen.getByRole('button', { name: `${FROM}، ${ALL}` }));
+    expect(onCellOpen).not.toHaveBeenCalled();
+    expect(screen.getByRole('listbox')).toBeTruthy();
+  });
+
+  it('the disabled sheet-path cell fires nothing (23.2: no press at all)', () => {
+    const onCellOpen = vi.fn();
+    render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={[{ ...SHEET_CELL, disabled: true }]}
+        value={[]}
+        onChange={() => {}}
+        label={GROUP}
+        allLabel={ALL}
+        onCellOpen={onCellOpen}
+      />,
+    );
+    const cell = screen.getByRole('button', { name: `الموقع، ${ALL}` }) as HTMLButtonElement;
+    expect(cell.disabled).toBe(true);
+    press(cell);
+    expect(onCellOpen).not.toHaveBeenCalled();
+  });
+
+  it('without onCellOpen the no-menu press stays inert (no throw, no dropdown)', () => {
+    render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={[SHEET_CELL]}
+        value={[]}
+        onChange={() => {}}
+        label={GROUP}
+        allLabel={ALL}
+      />,
+    );
+    press(screen.getByRole('button', { name: `الموقع، ${ALL}` }));
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+});
