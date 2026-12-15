@@ -36,6 +36,14 @@ export const SCREEN_NAMES = {
   balances: 'مبالغ لدى السائقين',
   deliveryAdmin: 'التوصيل — المهام والبحث',
   market: 'السوق',
+  // S-سوق (مواصفة السوق): أسماء الشاشات الجديدة — الثابتة منها؛ أما
+  // اسم القسم (M-03) وعنوان النتائج (M-04) وخطوة المحرر (S-05) فتجاوزها
+  // الشاشة نفسها بوسيط title (القرار 39: المربع يحمل اسم الشاشة).
+  marketAllCats: 'كل الأقسام',
+  marketCategory: 'القسم',
+  marketResults: 'النتائج',
+  marketListing: 'تفاصيل الإعلان',
+  listingEditor: 'إعلان جديد',
   myListings: 'إعلاناتي',
   review: 'المراجعة',
   reports: 'البلاغات',

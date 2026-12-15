@@ -190,13 +190,16 @@ const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
  * والضغط خارجه يعيده كما كان، والصفحة التي لا بحث فيها لا بحث في
  * شريطها (سجلّ simBarSearchItems هو الحكم). البحث المعتمد (ui.search)
  * يفلتر الشاشة ويعرض سطره تحت الشريط حتى المسح أو مغادرة الشاشة. */
-export function ContextBarShell({ backTo, variant = 'sub' }: { backTo?: string; variant?: 'main' | 'sub' } = {}) {
+export function ContextBarShell({ backTo, variant = 'sub', title }: { backTo?: string; variant?: 'main' | 'sub'; title?: string } = {}) {
   const dispatch = useSimDispatch();
   const { notifications, project, role, ui, toggles, askLabelUsed } = useSim();
   // S3: ربط البحث — null حين الشاشة الحالية بلا بحث (K1.3).
   const barSearch = useBarSearch(simBarSearchItems);
   // اسم الشاشة الحالية للمربع (القرار 39) — احتياط «Micro» إن خرج المفتاح.
-  const barName = SCREEN_NAMES[ui.screen as keyof typeof SCREEN_NAMES] ?? 'Micro';
+  // S-سوق (M-03/M-04/S-05): اسم الشاشة الحالي — التجاوز من الشاشة نفسها
+  // حين يكون الاسم سياقاً (اسم القسم، أو عنوان النتائج، أو خطوة المحرر).
+  const barName =
+    title ?? SCREEN_NAMES[ui.screen as keyof typeof SCREEN_NAMES] ?? 'Micro';
   const current = PROJECTS.find((p) => p.id === project) ?? PROJECTS[0]!;
   // جولة الإعدادات: الاسم المحرَّر (P-11) في هذه الجلسة يظهر في المبدّل.
   const currentName = ui.settingsEdits.nameOverrides[current.id] ?? current.name;

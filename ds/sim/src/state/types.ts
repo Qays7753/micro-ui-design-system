@@ -21,6 +21,7 @@ import type {
 import type { AskResult } from '../ask/types';
 import type { Booking, BookingDriver } from '../data/bookings';
 import type { DeliveryAction, DeliveryUiState, DriverApplyState, DriverProfileEdit, DriverPriceBook } from '../delivery/types';
+import type { MarketAvailability, MarketCondition, MarketOption, MarketPayment, MarketPricing, MarketTier } from '../data/marketTypes';
 
 /** A screen key (§5.1's map; navigation is plain internal state). */
 export type Screen =
@@ -43,7 +44,12 @@ export type Screen =
   | 'bookingForm' // نموذج الحجز بخطواته (O-05 — المالك، عمق: L1.1/خطة 1.2)
   | 'balances' // مبالغ لدى السائقين (O-15 — المالك)
   | 'deliveryAdmin' // التوصيل: المهام والبحث (A-01 — الإدارة)
-  | 'market' // السوق
+  | 'market' // السوق (S-سوق M-01 — الرئيسية)
+  | 'marketAllCats' // كل الأقسام (S-سوق M-02 — فرعية)
+  | 'marketCategory' // القسم (S-سوق M-03 — فرعية)
+  | 'marketResults' // النتائج (S-سوق M-04 — فرعية)
+  | 'marketListing' // تفاصيل الإعلان (S-سوق M-09 — فرعية بشريط تواصل)
+  | 'listingEditor' // محرر الإعلان (S-سوق S-05 — عمق بثلاث خطوات ومعاينة)
   | 'myListings' // عروضي (المورد)
   | 'savedListings' // المحفوظة (قرار 50 — المورد)
   | 'review' // المراجعة (المراجع)
@@ -308,6 +314,10 @@ export interface SimState {
   reportsQueue: ReviewItem[];
   driversQueue: ReviewItem[];
   notifications: SimNotification[];
+  /* ── S-سوق (مواصفة السوق 1): شريحة السوق — الفلاتر والمحفوظة
+     والمشاهدة ومنطقتي وإعلاناتي وبيانات المورد والمحرر والأرقام
+     المكشوفة والتواصل. ── */
+  market: MarketState;
   /** التبويبات (§5.7 item 4): أ = اليوم أولاً، ب = مشروع اليوم في الوسط (default). */
   tabOrder: 'a' | 'b';
   toggles: SimToggles;
@@ -452,4 +462,154 @@ export type SimAction =
   | { type: 'task/skip'; index: number }
   | { type: 'task/succeed'; index?: number }
   | { type: 'task/record'; taps?: number; errors?: number }
-  | { type: 'data/reset' };
+  | { type: 'data/reset' }
+  /* ── S-سوق (مواصفة السوق): أفعال السوق كلها — فلاتر (M-05..M-08)،
+     وحفظ ومشاهدة (M-09/M-11)، وتنقل الشاشات، وإعلاناتي (S-01)،
+     والمحرر (S-05/S-06)، والتواصل (M-09/M-13/M-15)، والبلاغ (M-14). ── */
+  | { type: 'market/openHome' }
+  | { type: 'market/openCategory'; categoryId: string }
+  | { type: 'market/openResults'; scope: MarketResultsScope; supplierId?: string; title?: string; seed?: Partial<MarketFilters> }
+  | { type: 'market/openListing'; id: string }
+  | { type: 'market/setSub'; sub: string | null }
+  | { type: 'market/setFilters'; patch: Partial<MarketFilters> }
+  | { type: 'market/clearFilters' }
+  | { type: 'market/setSort'; sort: MarketFilters['sort'] }
+  | { type: 'market/toggleSave'; id: string }
+  | { type: 'market/unsave'; id: string }
+  | { type: 'market/seen'; id: string }
+  | { type: 'market/setMyArea'; city: string; area?: string | null }
+  | { type: 'market/supplierTab'; tab: MarketSupplierTab }
+  | { type: 'market/vendorSet'; patch: Partial<MarketVendorProfile> }
+  | { type: 'market/vendorVerify'; docKind: 'registry' | 'license' }
+  | { type: 'market/quickUpdate'; id: string; patch: { price?: number; minOrderQty?: number; multiple?: number; availability?: MarketAvailability; tierPrices?: Readonly<Record<number, number>> } }
+  | { type: 'market/confirmAvailability'; id: string }
+  | { type: 'market/listingAction'; id: string; action: 'pause' | 'resume' | 'delete' | 'toDrafts' | 'republish' | 'reedit' }
+  | { type: 'market/editorStart'; mode: 'new' | 'edit' | 'continue' | 'resend'; listingId?: string; step?: 1 | 2 | 3 }
+  | { type: 'market/editorField'; patch: Partial<ListingDraft> }
+  | { type: 'market/editorTierSave'; index: number; tier: MarketTier }
+  | { type: 'market/editorTierRemove'; index: number }
+  | { type: 'market/editorOptionSave'; index: number | null; option: MarketOption }
+  | { type: 'market/editorOptionRemove'; index: number }
+  | { type: 'market/editorStep'; step: 1 | 2 | 3 | 'preview' }
+  | { type: 'market/editorDraftSave' }
+  | { type: 'market/editorDiscard' }
+  | { type: 'market/editorSubmit' }
+  | { type: 'market/numberReveal'; id: string }
+  | { type: 'market/safetySeen' }
+  | { type: 'market/installShown' }
+  | { type: 'market/report'; id: string; reason: string; details?: string }
+  | { type: 'market/reached'; id: string; yes: boolean; reason?: string }
+  | { type: 'market/contact'; id: string };
+
+/* ── S-سوق (مواصفة السوق): شريحة الحالة ── */
+
+/** ترتيب النتائج (3.10). */
+export type MarketSort = 'newest' | 'nearest' | 'mostContacted';
+
+/** فلاتر السوق (3.9) — داخل الفلتر «أو» وبين الفلاتر «و». */
+export interface MarketFilters {
+  /** القسم الرئيسي (مفتاح marketCategories) — M-04. */
+  category: string | null;
+  /** القسم الفرعي — M-03 وحده (وسم فوق صف الفلاتر). */
+  sub: string | null;
+  /** الموقع: أسماء مدن («عمان») أو «مدينة:منطقة» («عمان:خلدا»). */
+  locations: string[];
+  /** يوصّل إلى / يخدم في: مدن، أو «منطقتي». */
+  delivers: string[];
+  payments: MarketPayment[];
+  pricing: MarketPricing[];
+  condition: MarketCondition[];
+  availability: MarketAvailability[];
+  /** وقت النشر (3.9 فلتر 9): اختيار واحد. */
+  postedWithin: 'day' | 'week' | 'month' | null;
+  /** المفتاحان (قرار 8): تبديل مباشر بلا ورقة. */
+  verifiedOnly: boolean;
+  madeInJordan: boolean;
+  sort: MarketSort;
+}
+
+/** مصدر شاشة النتائج (M-04 — الجدول). */
+export type MarketResultsScope = 'latest' | 'all' | 'search' | 'supplier';
+
+/** تبويبات إعلاناتي الخمسة (S-01). */
+export type MarketSupplierTab = 'published' | 'needsAction' | 'inReview' | 'drafts' | 'paused';
+
+/** بيانات المورد (S-03) — تظهر على كل الإعلانات. */
+export interface MarketVendorProfile {
+  /** الاسم المعروض — معبأ من اسم المشروع إن وُجد. */
+  name: string;
+  kind: string;
+  termsAccepted: boolean;
+  verification: 'none' | 'inReview' | 'verified' | 'rejected';
+  verifyReason?: string;
+}
+
+/** مسودة المحرر (S-05) — الأرقام نصية كما في الحقول، والتحويل عند الحفظ. */
+export interface ListingDraft {
+  photos: number;
+  title: string;
+  categoryId: string | null;
+  sub: string | null;
+  /** «منتج أم خدمة؟» في «أخرى» وحدها (قرار 20). */
+  otherKind: 'product' | 'service' | null;
+  condition: MarketCondition | null;
+  madeInJordan: boolean;
+  description: string;
+  pricing: MarketPricing | null;
+  unit: string | null;
+  unitOther: string;
+  minOrderQty: string;
+  multiple: string;
+  price: string;
+  tiers: MarketTier[];
+  priceNote: string;
+  availability: MarketAvailability | null;
+  options: MarketOption[];
+  city: string | null;
+  area: string | null;
+  pickup: 'deliver' | 'pickup' | null;
+  deliverCities: string[];
+  payments: MarketPayment[];
+  phone: string;
+  whatsappMode: 'same' | 'other' | 'none' | null;
+  whatsappNumber: string;
+  preferredChannel: 'call' | 'whatsapp' | null;
+  hoursMode: 'any' | 'set' | null;
+  hoursDays: string[];
+  hoursFrom: string | null;
+  hoursTo: string | null;
+}
+
+/** شريحة السوق. */
+export interface MarketState {
+  filters: MarketFilters;
+  /** رأس M-04 بحسب المصدر (الجدول) — null يعني الاسم الحسابي. */
+  resultsTitle: string | null;
+  resultsScope: MarketResultsScope;
+  resultsSupplierId: string | null;
+  /** نص البحث الذي جاء من المربع إلى M-04 (سطر «بحث: {النص}»). */
+  resultsQuery: string | null;
+  /** المحفوظة (M-11) — أحدث حفظاً أولاً. */
+  savedIds: string[];
+  /** شاهدتها مؤخراً (13.2) — أحدثها أولاً حتى 10. */
+  seenIds: string[];
+  /** منطقتي (3.8) — تُعرف من محافظة الحساب. */
+  myArea: { city: string | null; area: string | null };
+  supplierTab: MarketSupplierTab;
+  vendor: MarketVendorProfile;
+  editor: ListingDraft | null;
+  editorStep: 1 | 2 | 3 | 'preview';
+  editorMode: 'new' | 'edit' | 'continue' | 'resend';
+  editorEditId: string | null;
+  editorDirty: boolean;
+  /** الأرقام المكشوفة (2.1.7: على الجهاز بعد أول ضغطة). */
+  revealedNumbers: string[];
+  /** نصيحة الأمان مرة واحدة للحساب (M-13). */
+  safetySeen: boolean;
+  /** S-10 ظهرت مرة. */
+  installPromptShown: boolean;
+  /** البلاغات المرسلة (M-14: مرة لكل إعلان). */
+  reported: string[];
+  /** تواصل اليوم (الحد الخفي 3.2) — أرقام الإعلانات. */
+  contactedToday: string[];
+}
