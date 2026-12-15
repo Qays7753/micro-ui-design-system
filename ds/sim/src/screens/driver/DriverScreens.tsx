@@ -61,6 +61,7 @@ import {
 } from '../../delivery/parts';
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
 import { PROJECTS } from '../../data';
+import { driverBookingSearchText } from '../barSearch';
 
 /** حجوزات السائق الحي (D-1042 عمر الزعبي). */
 export function driverBookings(state: ReturnType<typeof useSim>): Booking[] {
@@ -89,7 +90,13 @@ export function DriverPinnedBanner() {
 export function DriverRequestsScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const mine = driverBookings(state);
+  // S3 (K1.3، 21.1 عمود السائق): البحث المعتمد من مربع الشريط يفلتر
+  //  الطلبات الجديدة وبانتظار الموافقتهم (نص الحجز المشترك — رقمه
+  //  أو مشروعه أو مستلمه)؛ البطل وأفعاله فوق الفلترة كالعادة.
+  const searchQuery = state.ui.search.trim();
+  const mine = driverBookings(state).filter(
+    (b) => !searchQuery || driverBookingSearchText(b).includes(searchQuery),
+  );
   const requests = mine.filter((b) => b.state === 'awaitingDriver');
   const awaitingApproval = mine.filter((b) => b.state === 'awaitingPriceApproval');
   const paused = liveDriver(state.bookingDrivers, SIM_DRIVER_ID)?.status === 'paused';
@@ -239,7 +246,12 @@ const WORK_STATES = ['confirmed', 'withDriver', 'failed', 'awaitingPriceApproval
 export function DriverWorkScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const mine = driverBookings(state).filter((b) => WORK_STATES.includes(b.state));
+  // S3 (K1.3، 21.1 عمود السائق): البحث المعتمد يفلتر حجوزات العمل
+  //  (النص المشترك نفسه) — «مضى وقتها» والأيام كلها بعده.
+  const searchQuery = state.ui.search.trim();
+  const mine = driverBookings(state)
+    .filter((b) => WORK_STATES.includes(b.state))
+    .filter((b) => !searchQuery || driverBookingSearchText(b).includes(searchQuery));
   const [needsOnly, setNeedsOnly] = useState(false);
   const needsUpdateCount = mine.filter((b) => needsDriverUpdate(b)).length;
   const today = mine.filter((b) => b.deliveryDate.split('T')[0] === '2026-11-27');
@@ -425,8 +437,14 @@ export function DriverLogScreen() {
   // سطر النتيجة — صف أدوات واحد (المبدّل لأجزاء السجل صحيح كما هو).
   const [statusFilter, setStatusFilter] = useState('الكل');
   const [feePeriod, setFeePeriod] = useState<'month' | 'prevMonth' | 'all'>('month');
+  // S3 (K1.3، 21.1 عمود السائق): البحث المعتمد يفلتر الأجزاء الثلاثة
+  //  (النص المشترك نفسه — توصيلاتي وتقييماتي ومبالغ لديك).
+  const searchQuery = state.ui.search.trim();
+  const searched = mine.filter(
+    (b) => !searchQuery || driverBookingSearchText(b).includes(searchQuery),
+  );
 
-  const finished = mine.filter((b) => ['done', 'notDone', 'cancelled', 'declined', 'expired'].includes(b.state));
+  const finished = searched.filter((b) => ['done', 'notDone', 'cancelled', 'declined', 'expired'].includes(b.state));
   const filtered = finished.filter((b) => {
     if (statusFilter === 'الكل') return true;
     if (statusFilter === 'مكتمل') return b.state === 'done';
@@ -435,8 +453,8 @@ export function DriverLogScreen() {
     return true;
   });
 
-  const rated = mine.filter((b) => b.events.rating);
-  const codPending = mine.filter((b) => codNetOf(b) !== null && codNetOf(b)! > 0);
+  const rated = searched.filter((b) => b.events.rating);
+  const codPending = searched.filter((b) => codNetOf(b) !== null && codNetOf(b)! > 0);
   const codTotal = codPending.reduce((s, b) => s + (codNetOf(b) ?? 0), 0);
 
   // الأجور المسجّلة في الحجوزات المكتملة بفترتها.

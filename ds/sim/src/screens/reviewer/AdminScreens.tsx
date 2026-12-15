@@ -29,6 +29,7 @@
  */
 import {
   ActionBar,
+  AskButton,
   BackIcon,
   Button,
   ConfirmSheet,
@@ -63,8 +64,12 @@ import { SIM_DRIVER_ID } from '../../delivery/reducer';
 
 /* ── مساعدات مشتركة ─────────────────────────────────────────────────── */
 
-/** شريط فرعي برجوع — نمط الشاشات الفرعية (L4). */
+/** شريط فرعي برجوع و«اسأل» — نمط الشاشات الفرعية (L4) وتشريح K1.1
+ *  لكل الأدوار (21.1: الفرعي = رجوع، والمربع، و«اسأل» — القرار 2).
+ *  بلا more†: قرارات الإدارة في الكائن نفسه (P11/21.2) فلا أفعال
+ *  ثانوية في الزاوية. */
 function SubBar({ name }: { name: string }) {
+  const state = useSim();
   const dispatch = useSimDispatch();
   return (
     <ContextBar
@@ -73,6 +78,12 @@ function SubBar({ name }: { name: string }) {
         <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
           <BackIcon size={20} />
         </IconButton>
+      }
+      trailing={
+        <AskButton
+          selected={state.ui.askUnread}
+          onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+        />
       }
     />
   );

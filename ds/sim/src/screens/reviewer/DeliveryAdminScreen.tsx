@@ -1,24 +1,28 @@
 /**
  * DeliveryAdminScreen — A-01 التوصيل: المهام والبحث (المجموعة 4، مواصفة
- * 3.3 الجزء 10): حقل بحث بعرض الشاشة (رقم سائق أو حجز أو اسم أو هاتف أو
- * رقم وطني أو لوحة — واسم مشروع أيضاً يفتح A-15)، وقسم المهام بصفوفه
- * الثمانية بالترتيب الأخطر أولًا (أغراض ومبالغ ثم أشخاص ثم متابعة)، وكل
- * صف يفتح شاشته (S-مراجع: A-02/A-04/A-08/A-10/A-11/A-12/A-13)، وأقدم
- * «حجوزات لدى الإدارة» فوق 24 ساعة بلون المشكلة، ورابطا الأسفل «كل
- * السائقين» (تبويب A-05) و«دعوات السائقين» (A-17).
+ * 3.3 الجزء 10): بحث من مربع الشريط (رقم سائق أو حجز أو اسم أو هاتف أو
+ * لوحة — واسم مشروع أيضاً يفتح A-15)، وقسم المهام بصفوفه الثمانية
+ * بالترتيب الأخطر أولًا (أغراض ومبالغ ثم أشخاص ثم متابعة)، وكل صف يفتح
+ * شاشته (S-مراجع: A-02/A-04/A-08/A-10/A-11/A-12/A-13)، وأقدم «حجوزات
+ * لدى الإدارة» فوق 24 ساعة بلون المشكلة، ورابطا الأسفل «كل السائقين»
+ * (تبويب A-05) و«دعوات السائقين» (A-17).
+ *
+ * S3 (K1.3، وL8/القرار 27): حُذف SearchField من المحتوى — النتائج
+ * الحية في لوحة المربع، والبحث المعتمد يعرض نتائجه في الشاشة بعناصر
+ * 21.1 نفسها (deliveryAdminItems في barSearch.tsx) فلا تفترق المطابقة.
  *
  * S-مراجع (خطة 1.4 — G-07): حين ينقطع الاتصال (مفتاح «بلا اتصال») تظهر
  * النتائج في حالة فشل التحميل الحقيقية (ErrorState) بلا نتائج مزيفة —
  * البحث في الإدارة يذهب إلى الخادم في التطبيق الحقيقي.
  */
-import { ErrorState, ObjectRow, SearchField, Section, StatusBadge, Surface } from '@micro/ds';
+import { ErrorState, ObjectRow, Section, StatusBadge, Surface } from '@micro/ds';
 import { useState } from 'react';
 import { ContextBarShell } from '../parts';
 import { useSim, useSimDispatch } from '../../state/store';
-import { SIM_NOW, bookingNumber, dayDisplay, isPast } from '../../data/bookings';
+import { SIM_NOW, dayDisplay, isPast } from '../../data/bookings';
 import { ADMIN_DOCS, ADMIN_SIGNALS, ROAD_REQUESTS, docDaysLeft } from '../../data/admin';
-import { PROJECTS } from '../../data/workspace';
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
+import { deliveryAdminItems } from '../barSearch';
 
 /** 24 ساعة على لحظة ISO محلية (عتبة «لدى الإدارة»). */
 function shiftIsoAdmin(iso: string, hours: number): string {
@@ -31,7 +35,6 @@ function shiftIsoAdmin(iso: string, hours: number): string {
 export function DeliveryAdminScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const [query, setQuery] = useState('');
   const [searchNonce, setSearchNonce] = useState(0);
 
   // المهام من البيانات الحية (الأخطر أولًا — A-01 جدول المهام).
@@ -116,18 +119,10 @@ export function DeliveryAdminScreen() {
   ];
   const anyTask = tasks.some((t) => t.count > 0);
 
-  // البحث: رقم سائق أو حجز أو اسم أو هاتف أو رقم وطني أو لوحة أو مشروع.
-  const results = (() => {
-    const q = query.trim();
-    if (!q) return null;
-    const clean = q.replace(/^[DB]-/, '');
-    const byBooking = state.bookings.filter((b) => bookingNumber(b.id) === clean || b.id === q);
-    const byDriver = state.bookingDrivers.filter(
-      (d) => d.id.replace(/^D-/, '') === clean || d.name.includes(q) || d.phone === q || d.plate === q,
-    );
-    const byProject = PROJECTS.filter((p) => p.name.includes(q));
-    return { byBooking, byDriver, byProject, empty: !byBooking.length && !byDriver.length && !byProject.length };
-  })();
+  // S3 (K1.3، وL8/القراران 27 و40): البحث المعتمد من مربع الشريط —
+  //  النتائج الحية في لوحة المربع، والمعتمد يعرض نتائجه في الشاشة.
+  const applied = state.ui.search.trim();
+  const results = applied ? deliveryAdminItems(state).filter((it) => it.text.includes(applied)) : null;
 
   return (
     <div className="sim-screen" data-sim-screen-body="deliveryAdmin">
@@ -135,12 +130,6 @@ export function DeliveryAdminScreen() {
           مربع الشريط (h1 الوحيد) بدل رأس h1 يدوي. */}
       <ContextBarShell variant="main" />
       <div className="sim-screen__body">
-        <SearchField
-          label="ابحث"
-          placeholder="رقم سائق، أو رقم حجز، أو اسم، أو هاتف، أو رقم وطني، أو لوحة"
-          value={query}
-          onChange={setQuery}
-        />
         {results ? (
           state.toggles.offline ? (
             // G-07 (خطة 1.4): فشل تحميل النتائج والاتصال مقطوع — الصادق
@@ -151,54 +140,31 @@ export function DeliveryAdminScreen() {
               key={searchNonce}
             />
           ) : (
-            <>
-              <Section label="نتائج البحث">
-                {results.empty ? (
-                  <p className="sim-delivery-empty__line">لا نتائج تطابق «{query}».</p>
-                ) : (
-                  <div className="sim-rows">
-                    {results.byBooking.map((b) => (
-                      <ObjectRow
-                        key={b.id}
-                        label={`الحجز ${bookingNumber(b.id)}`}
-                        caption={`${dayDisplay(b.events.requestedAt)} · ${b.from.governorate} ← ${b.to?.governorate ?? 'يوم كامل'}`}
-                        onPress={() => {
-                          if (b.state === 'withAdmin') {
-                            dispatch({ type: 'admin/openBooking', id: b.id });
-                            dispatch({ type: 'ui/navigate', screen: 'adminBooking', kind: 'forward' });
-                          } else {
-                            dispatch({ type: 'delivery/openBooking', id: b.id });
-                            dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
-                          }
-                        }}
-                      />
-                    ))}
-                    {results.byDriver.map((d) => (
-                      <ObjectRow
-                        key={d.id}
-                        label={`${d.name} · السائق ${d.id.replace(/^D-/, '')}`}
-                        caption={`${d.vehicle.kind} · ${d.home.governorate}`}
-                        onPress={() => {
-                          dispatch({ type: 'admin/openDriver', id: d.id });
-                          dispatch({ type: 'ui/navigate', screen: 'adminDriverRecord', kind: 'forward' });
-                        }}
-                      />
-                    ))}
-                    {results.byProject.map((p) => (
-                      <ObjectRow
-                        key={p.id}
-                        label={p.name}
-                        caption="مشروع"
-                        onPress={() => {
-                          dispatch({ type: 'admin/openProject', id: p.id });
-                          dispatch({ type: 'ui/navigate', screen: 'adminProject', kind: 'forward' });
-                        }}
-                      />
-                    ))}
-                  </div>
-                )}
-              </Section>
-            </>
+            <Section label="نتائج البحث">
+              {results.length === 0 ? (
+                <p className="sim-delivery-empty__line">لا نتائج تطابق «{applied}».</p>
+              ) : (
+                <Surface>
+                {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
+                <div className="sim-rows">
+                  {results.map((it) => (
+                    <ObjectRow
+                      key={it.key}
+                      label={it.label}
+                      caption={it.caption}
+                      onPress={() => {
+                        if (Array.isArray(it.open)) {
+                          for (const a of it.open) dispatch(a);
+                        } else {
+                          dispatch(it.open);
+                        }
+                      }}
+                    />
+                  ))}
+                </div>
+                </Surface>
+              )}
+            </Section>
           )
         ) : (
           <>
