@@ -1484,6 +1484,36 @@ button.sim-later--tap {
   font: var(--mds-type-caption);
 }
 
+/* ── S5: رأس اليوم المحدد في «الطلبات» (K3.3 عنصر 5) ──────────────────
+   رأس محلي role=heading كسابقة رؤوس الحركات (sim-mov-head): عنوان
+   Section نفسه نص خام بلا عزل LTR (فجوة مكتبة — بند للوكيل الأول)،
+   والتاريخ رقماً يجب أن يكون معزولاً (الفحص 21). أنماط Section نفسها:
+   title-section والتاريخ، والعدد caption-strong بلون ثانوي على خط
+   أساس واحد، ومسافة القسم section-to-section فوق السطح. */
+.sim-ord-day-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--mds-space-8);
+  padding-block: var(--mds-space-4);
+}
+
+.sim-ord-day-head__date {
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+}
+
+.sim-ord-day-head__count {
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-ord-day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-title-to-surface);
+}
+
 /* ── S2: صف الأفعال (P6.1) وسطر «اليوم» (L6) ──────────────────────── */
 
 /* P6.1: زرّا Button على الأرضية مباشرة — الأول (الفعل) في البداية،
