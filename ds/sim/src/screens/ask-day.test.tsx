@@ -1,16 +1,21 @@
 /**
- * جولة المستخدم — Ask works: the owner's س1 answers from the live data with
- * its computed result and table، س3 names the overdue debt، س9 (ربح) is the
- * polite limit، an unknown question lists the role's ready questions، and
- * the driver asking about finance hits the scope limit.
+ * جولة المستخدم — Ask works (S4: «اسأل مايكرو» شاشة كاملة — K2):
+ * الترحيب والاقتراحات في المحادثة الفارغة، س1 يجيب من البيانات الحية
+ * بنتيجته المحسوبة وجدوله، س3 يسمّي المتأخر، س9 (ربح) الرفض المهذب،
+ * سؤال مجهول يعرض اقتراحات الدور (تُرسل بالضغط مباشرة — K2.4)،
+ * السائق عن المالية خارج صلاحيته، إخفاء المبالغ يسري على الأجوبة،
+ * وبلا زر «ابدأ الاستماع» في المحتوى (K2.5: الصوت في مربع الكتابة
+ * وحده).
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { App } from '../App';
 import { SimProvider } from '../state/store';
+import { __resetAskSession } from '../ask/AskScreen';
 
 afterEach(cleanup);
 beforeEach(() => {
+  __resetAskSession();
   window.localStorage.clear();
   vi.useFakeTimers({ shouldAdvanceTime: true });
 });
@@ -37,11 +42,14 @@ async function openAsk(row: string) {
     </SimProvider>,
   );
   await press(screen.getByText(row));
-  await press(screen.getAllByRole('button', { name: 'اسأل Micro' })[0]!);
+  await press(screen.getAllByRole('button', { name: 'اسأل مايكرو' })[0]!);
+  // K2.1: شاشة كاملة (القرار 47) — وبلا زر «ابدأ الاستماع» في المحتوى (K2.5)
+  expect(document.querySelector('.mds-ask-panel-sheet--screen')).not.toBeNull();
+  expect(screen.queryByRole('button', { name: 'ابدأ الاستماع' })).toBeNull();
 }
 
 async function askQuestion(q: string) {
-  type(/اسأل Micro/, q, 'textarea');
+  type(/اكتب سؤالك لمايكرو/, q, 'textarea');
   await press(screen.getByRole('button', { name: 'أرسل' }));
   // §5.3: the AskThinking delay (1200ms) then the answer.
   await act(async () => {
@@ -49,7 +57,16 @@ async function askQuestion(q: string) {
   });
 }
 
-describe('جولة المستخدم — Ask يجيب من البيانات الحية', () => {
+describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', () => {
+  test('K2.4: المحادثة الفارغة — الترحيب واقتراحات الدور', async () => {
+    await openAsk('ورشة الياسمين للخياطة');
+    expect(
+      (document.querySelector('.mds-ask-answer-body') as HTMLElement)?.textContent,
+    ).toContain('كيف أساعدك في ورشة الياسمين للخياطة اليوم؟');
+    // اقتراحات المحادثة الفارغة: حتى 4 (K2.4)
+    expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(4);
+  });
+
   test('س1: دخل هذا الأسبوع 294.750 د من 7 حركات + الجدول اليومي', async () => {
     await openAsk('ورشة الياسمين للخياطة');
     await askQuestion('كم دخل هذا الأسبوع؟');
@@ -76,31 +93,33 @@ describe('جولة المستخدم — Ask يجيب من البيانات ال�
     expect(screen.getByText('لا أملك بيانات كافية لهذا السؤال.')).toBeTruthy();
   });
 
-  test('سؤال غير موجود: يسرّد أسئلة الدور ويكتبها في الحقل', async () => {
+  test('سؤال غير موجود: يعرض 3 اقتراحات للدور — والضغط يُرسلها مباشرة (K2.4)', async () => {
     await openAsk('ورشة الياسمين للخياطة');
     await askQuestion('كيف الطقس اليوم؟');
     expect(screen.getAllByText('لا أعرف جواب هذا السؤال في هذه النسخة.').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('كم دخل هذا الأسبوع؟').length).toBeGreaterThanOrEqual(1);
-    await press(screen.getAllByText('كم دخل هذا الأسبوع؟').at(-1)!);
-    // اللوحة أعيد تركيبها بالسؤال المكتوب في حقلها (AskPanel بقيمة أولية)
-    const field = screen.getByLabelText(/اسأل Micro/, { selector: 'textarea' }) as HTMLInputElement;
-    expect(field.value).toBe('كم دخل هذا الأسبوع؟');
+    const chips = document.querySelectorAll('.mds-ask-suggestion');
+    expect(chips.length).toBe(3);
+    // K2.4: الضغط يُرسل السؤال مباشرة — لا يكتبه في الحقل
+    const field = screen.getByLabelText(/اكتب سؤالك لمايكرو/, { selector: 'textarea' }) as HTMLInputElement;
+    fireEvent.click(chips[0]!);
+    await act(async () => { await vi.advanceTimersByTimeAsync(60); });
+    expect(field.value).toBe('');
+    await act(async () => { await vi.advanceTimersByTimeAsync(1300); });
+    // السؤال أُرسل فأُجيب (لم يعد نص الرفض وحده آخر شيء)
+    expect(screen.getAllByText(/دخل هذا الأسبوع|على السائق|المطلوب|توصيل/).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('س6: «سجّل مصروف 7 دنانير طباعة» → بطاقة مسودة تُحفظ فتتغير الأرصدة', async () => {
+  test('س6: «سجّل مصروف 7 دنانير طباعة» → بطاقة مسودة تُحفظ فتُغلق الشاشة', async () => {
     await openAsk('ورشة الياسمين للخياطة');
     await askQuestion('سجّل مصروف 7 دنانير طباعة من الدرج');
     expect(screen.getByText(/هذه مسودة/)).toBeTruthy();
     expect(screen.getByText(/خارج · طباعة/)).toBeTruthy();
     await press(screen.getByText('احفظ المسودة'));
-    // ح40: ✓ 300 + ثبات 200 فـonSaveShown يغلق الورقة، ثم حركة الإغلاق.
-    // داخل act: القفزة الواحدة بلا flush تسبق رسم React (مجدول MessageChannel
-    // غير مزيّف) فتبقى الورقة في طور الإغلاق عند القراءة — سباق بيئة، والملف
-    // نفسه يستعمل هذا اللف في سطر 61.
+    // ح40: ✓ 300 + ثبات 200 فـonSaveShown يغلق الشاشة (ورقة المسودة)، ثم حركة الإغلاق.
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1200);
     });
-    // الورقة أُغلقت والحركة دخلت البيانات (رصيد الدرج 271.250 − 7 = 264.250)
+    // الشاشة أُغلقت والحركة دخلت البيانات (رصيد الدرج 271.250 − 7 = 264.250)
     expect(document.querySelector('.mds-sheet')).toBeNull();
   });
 
@@ -120,7 +139,7 @@ describe('جولة المستخدم — Ask يجيب من البيانات ال�
     await act(async () => {
       await new Promise((r) => setTimeout(r, 80));
     });
-    await press(screen.getAllByRole('button', { name: 'اسأل Micro' })[0]!);
+    await press(screen.getAllByRole('button', { name: 'اسأل مايكرو' })[0]!);
     await askQuestion('كم في الصناديق الآن؟');
     expect(screen.queryByText(/595\.500/)).toBeNull();
     // إصلاح سجل #5: المخفي يعرضه Money «•••• د» (قاعدة الصدق §8) لا «—».

@@ -74,7 +74,10 @@ export function AskAnswer({
     
       {state !== 'loading' && suggestions && suggestions.length ? (
         <div className="mds-ask-suggestions" role="group" aria-label={t('ask.suggestions')}>
-          {suggestions.slice(0, 3).map((s) => (
+          {/* K2.4: up to 4 in the EMPTY conversation, up to 3 after each
+              answer — the channel's own max is 4 (the spec's ceiling);
+              the host passes the conversation's own count. */}
+          {suggestions.slice(0, 4).map((s) => (
             <button
               key={s}
               type="button"

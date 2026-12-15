@@ -24,13 +24,16 @@
   flex: none;
 }
 
-/* The conversation: scrolls alone, contained (§7.1 item 2). */
+/* The conversation: scrolls alone, contained (§7.1 item 2). K2.3: the
+   conversation rides GLUED to the BOTTOM of its area — the top stays
+   quiet for reading and the answers sit right above the writing box. */
 .mds-ask-panel-conversation {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   flex: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
-  display: flex;
-  flex-direction: column;
   gap: var(--mds-layout-section-to-section);
   padding-inline: var(--mds-layout-sheet-padding);
   min-block-size: 0;
@@ -124,6 +127,16 @@
   padding-block-start: var(--mds-safe-top);
 }
 
+/* K2.1 (القرار 47's screen depth): no WRITTEN title and no handle bar.
+   K2.7 keeps the screen NAME «اسأل مايكرو» for assistive tech — the grab
+   (handle + header + h2) collapses to the visually-hidden pattern (the
+   clip technique keeps it in the accessibility tree; display:none would
+   strip the name with it). */
 .mds-ask-panel-sheet--screen.mds-sheet .mds-sheet-grab {
-  display: none;
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

@@ -449,8 +449,8 @@ export const arDomains = {
   'lab.h.reviewCompose': { kind: 'title', text: 'تركيب شاشة المراجعة' },
 
   // ------------------------------------------------------------------ B6 Ask
-  'ask.title': { kind: 'title', text: 'Ask Micro' },
-  'ask.askMicro': { kind: 'badge', text: 'اسأل Micro' },
+  'ask.title': { kind: 'title', text: 'اسأل مايكرو' },
+  'ask.askMicro': { kind: 'badge', text: 'اكتب سؤالك لمايكرو' },
   'ask.contextPrefix': { kind: 'help', text: 'تسأل عن: {context}' },
   'ask.you': { kind: 'screen-reader', text: 'أنت:' },
   'ask.notSent': { kind: 'error', text: 'لم يُرسل' },
@@ -466,7 +466,7 @@ export const arDomains = {
   'ask.limitData': { kind: 'help', text: 'لا أملك بيانات كافية لهذا السؤال.' },
   'ask.recordVoice': { kind: 'screen-reader', text: 'سجّل صوتاً' },
   'ask.send': { kind: 'screen-reader', text: 'أرسل' },
-  'ask.close': { kind: 'button', text: 'أغلق Ask Micro' },
+  'ask.close': { kind: 'button', text: 'أغلق اسأل مايكرو' },
   'ask.historyTitle': { kind: 'button', text: 'المحادثات السابقة' },
   'ask.button_name': { kind: 'button', text: 'اسأل مايكرو' },
   'ask.fieldPlaceholder': { kind: 'placeholder', text: 'اكتب سؤالك…' },
@@ -477,7 +477,7 @@ export const arDomains = {
   'ask.offline': { kind: 'error', text: 'الاتصال انقطع.' },
   'ask.thinkingSr': { kind: 'screen-reader', text: 'يعمل Micro على الجواب' },
   'sr.howCalculated': { kind: 'screen-reader', text: 'كيف حُسبت {label}' },
-  'sr.askAbout': { kind: 'screen-reader', text: 'اسأل Micro عن {label}' },
+  'sr.askAbout': { kind: 'screen-reader', text: 'اسأل مايكرو عن {label}' },
   'lab.h.askPanel': { kind: 'title', text: 'لوحة المساعد Ask' },
   'lab.h.askContextChip': { kind: 'title', text: 'رقاقة سياق السؤال' },
   'lab.h.askUserMessage': { kind: 'title', text: 'رسالة المستخدم' },

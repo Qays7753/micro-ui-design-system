@@ -7,7 +7,7 @@
  *   the gates).
  * - The press opens the AskPanel with the prepared question in its
  *   field — editable, NOT sent (ق1: the send is the user's press).
- * - Screen reader (§7.10 item 7): «اسأل Micro عن <label>».
+ * - Screen reader (§7.10 item 7, Decision 22): «اسأل مايكرو عن <label>».
  */
 import { t } from '../../i18n/ar';
 import { AskSymbolIcon } from '../../icons';

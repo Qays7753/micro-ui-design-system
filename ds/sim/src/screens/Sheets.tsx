@@ -89,6 +89,7 @@ import { MicroSymbol } from '../motion/MicroSymbol';
 import { minutesSinceOpen } from '../clock';
 import { todayISO } from '../state/clock';
 import { askRoleOf, availableQuestions } from '../ask/ask';
+import { AskScreen } from '../ask/AskScreen';
 import { DecisionSheet, DriverDecisionSheet } from './reviewer/ReviewerSheets';
 import { ObjectionDecisionSheet } from './reviewer/AdminScreens';
 import { AdminAlertSheet, DriverInvitesSheet } from './reviewer/AdminTasks';
@@ -1802,7 +1803,11 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
     );
   }
   if (!sheet) return null;
-  if (sheet === 'ask') return <AskSheet onDismiss={close} />;
+  /* S4 (خطة 1.8): «اسأل مايكرو» شاشة كاملة — الشاشة في ds/sim/src/ask
+     (AskScreen) تركّب هنا على المسار الموجود نفسه (زر «اسأل» في الشريط
+     يفتح ui/openSheet 'ask')، والورقة القديمة (AskSheet) بعدها بلا
+     مستهلك — للوكيل الثالث حذفها. */
+  if (sheet === 'ask') return <AskScreen onDismiss={close} />;
   if (sheet === 'notifications') return <NotificationsSheet onDismiss={close} />;
   // المجموعة 3 (§5.4): ورقات اللوحة — صورة الحساب وصفحة المساعدة.
   // (D-01 تقديم كسائق صار شاشة يفتحها زرها في اللوحة مباشرة، وD-16

@@ -57,7 +57,7 @@ describe('AskButton — the bar tile (MAIN-SCREENS-1.1 §1.2 + ملحق الحر
     expect(AskButtonStates).toContain('unreadDot');
   });
 
-  it('carries the screen-reader names (§2-6): «اسأل Micro» and with the dot «اسأل Micro، فيه جواب جديد»', () => {
+  it('carries the screen-reader names (§2-6, Decision 22): «اسأل مايكرو» and with the dot «اسأل مايكرو، فيه جواب جديد»', () => {
     const first = render(<AskButton onPress={() => {}} />);
     expect(first.container.querySelector('.mds-ask-button')?.getAttribute('aria-label')).toBe(
       ar['sr.ask'].text,
@@ -67,8 +67,8 @@ describe('AskButton — the bar tile (MAIN-SCREENS-1.1 §1.2 + ملحق الحر
     expect(second.container.querySelector('.mds-ask-button')?.getAttribute('aria-label')).toBe(
       ar['sr.askUnread'].text,
     );
-    expect(ar['sr.ask'].text).toBe('اسأل Micro');
-    expect(ar['sr.askUnread'].text).toBe('اسأل Micro، فيه جواب جديد');
+    expect(ar['sr.ask'].text).toBe('اسأل مايكرو');
+    expect(ar['sr.askUnread'].text).toBe('اسأل مايكرو، فيه جواب جديد');
   });
 
   it('showLabel rides the capsule: «اسأل» in label-strong with the tile’s own paddings (§2-2)', () => {

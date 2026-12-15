@@ -19,7 +19,14 @@
 
 .mds-ask-context-chip-text {
   color: var(--mds-color-text-secondary);
-  /* VISUAL-REVIEW-B item 20: nowrap truncated 302px of the context at
-     the 200% zoom — the sentence wraps instead; at the default size it
-     still sits on one line. */
+  /* K2.1 (Decision 47's screen): the chip's text is ONE line — it
+     ellipsizes whatever the zoom, never wrapping (a wrapped « · »
+     separator starts/ends a drawn line — check 9, the sim's ask round
+     S4). VISUAL-REVIEW-B item 20 had relaxed this for the sheet-era
+     panel; the standard's own letter governs now, and the full sentence
+     stays in the DOM for the screen reader (§7.2 item 7). */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-inline-size: 0;
 }
