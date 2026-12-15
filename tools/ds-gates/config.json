@@ -679,7 +679,7 @@
     "bleed": "Gallery's edge-bleed mode (A9, MARKET 2.1.3: the photo bleeds to the screen edges)",
     "overlays": "Gallery's photo overlay set (A9, MARKET 2.1.3)",
     "columns": "PriceTierTable's column config (A9, MARKET 2.1.4)",
-    "highlight": "PriceTierTable's highlighted tier (A9, ت10/Decision 23: brand-signal-tint with «كميتك»)",
+    "highlight": "PriceTierTable's highlighted tier (A9, ت10/Decision 23: brand-signal-tint with «كميتك») || ObjectRow's Decision-21 accent word (#51: the word paints brand-signal-text in a plain-string label — L6's «اليوم» — and the plain-text value rides the same accent) || AgendaList's Decision-21 opening word (#108: when the passed word OPENS a day's label («اليوم · خميس 27/11», numeric «اليوم · 27/11/2026») it paints brand-signal-text on the group heads (P1) — the same ObjectRow channel; the count and the isolated date never paint, and a mid-label word never does)",
     "successMode": "ReportSheet's success shape switch (A9, MARKET 2.1.8)",
     "detailsRequiredFor": "ReportSheet's required-details switch (A9, MARKET 2.1.8)",
     "content": "Sheet's page content nodes (A9, MARKET 2.1.12 Sheet pages†)",

@@ -185,3 +185,38 @@ describe('AgendaList mark† (A7 — C5)', () => {
     expect(screen.getByText('خالد الزعبي')).not.toBeNull();
   });
 });
+
+describe('AgendaList highlight (القرار 21 — DIAGNOSIS #108, نمط ObjectRow #51)', () => {
+  it('the OPENING word paints brand-signal-text; the date stays isolated and the count stays plain', () => {
+    const { container } = render(<AgendaList items={DAYS} highlight="اليوم" />);
+    const headings = [...container.querySelectorAll('.mds-agenda-list-heading > span')];
+    const painted = headings[0]!.querySelector('.mds-agenda-list-hl');
+    expect(painted?.textContent).toBe('اليوم');
+    // the heading's text is whole (word + label + count) and the date still rides LTR isolation
+    expect(headings[0]!.textContent).toBe('اليوم · خميس 27/11، 2');
+    expect(headings[0]!.querySelector('bdi[dir="ltr"]')?.textContent).toBe('27/11');
+    // the count is NEVER painted — only the word
+    expect(headings[0]!.querySelector('.mds-agenda-list-count')?.className).not.toContain('mds-agenda-list-hl');
+    // the CSS carries the Decision-21 accent on the painted word alone
+    const css = readFileSync(join(__dirname, 'AgendaList.css'), 'utf8');
+    expect(css).toMatch(/\.mds-agenda-list-hl\s*\{\s*color:\s*var\(--mds-color-brand-signal-text\);?\s*\}/);
+  });
+
+  it('the word paints ONLY when it opens the label — «غداً» stays plain, mid-label never paints, no prop never paints', () => {
+    const { container } = render(<AgendaList items={DAYS} highlight="اليوم" />);
+    const headings = [...container.querySelectorAll('.mds-agenda-list-heading > span')];
+    // «غداً · جمعة 28/11» does not OPEN with the word → nothing paints in it
+    expect(headings[1]!.querySelector('.mds-agenda-list-hl')).toBeNull();
+    // a word appearing mid-label does not paint either
+    const mid = render(
+      <AgendaList
+        items={[{ label: 'موعد اليوم · خميس 27/11', rows: [{ label: 'أ', caption: 'ب', time: '1:00 ص' }] }]}
+        highlight="اليوم"
+      />,
+    );
+    expect(mid.container.querySelectorAll('.mds-agenda-list-hl').length).toBe(0);
+    // without the prop nothing paints anywhere (the composition opts in)
+    const plain = render(<AgendaList items={DAYS} />);
+    expect(plain.container.querySelectorAll('.mds-agenda-list-hl').length).toBe(0);
+  });
+});

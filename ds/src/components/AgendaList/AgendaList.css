@@ -40,6 +40,14 @@
   color: var(--mds-color-text-secondary);
 }
 
+/* القرار 21 (DESIGN-STANDARD-4.0، DIAGNOSIS #108): the heading's opening
+   word paints brand-signal-text (P1's group heads) — the same accent as
+   ObjectRow's highlight (#51) and L6's «اليوم». Only the color; the type
+   itself never changes, and the count («، 1») stays text-secondary. */
+.mds-agenda-list-hl {
+  color: var(--mds-color-brand-signal-text);
+}
+
 /* The day group: heading then the Surface of rows. */
 .mds-agenda-list-group {
   display: flex;

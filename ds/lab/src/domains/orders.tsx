@@ -110,7 +110,11 @@ function AgendaListGarden() {
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+        {/* القرار 21 (#108): الكلمة الافتتاحية «اليوم» بالتراكوتا
+            (brand-signal-text) — قناة highlight نفسها في ObjectRow #51،
+            والعدد بلا لون، والتاريخ معزولاً. */}
         <AgendaList
+          highlight="اليوم"
           items={[
             {
               label: 'اليوم · الجمعة 27/11',
@@ -137,6 +141,7 @@ function AgendaListGarden() {
           the customer letter exactly). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOff')}</span>
         <AgendaList
+          highlight="اليوم"
           mark={false}
           items={[
             {

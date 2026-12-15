@@ -31,6 +31,7 @@ export function AgendaList({
   initialDate,
   onReachStart,
   mark = true,
+  highlight,
   state = 'idle',
   className,
   id,
@@ -153,7 +154,18 @@ export function AgendaList({
                 date in the same inline run: one visual line, one innerText
                 line, the comma never apart from what it separates. */}
             <span>
-              {IsolatedText({ text: day.label })}
+              {/* القرار 21 (#108، نمط highlight نفسه في ObjectRow #51):
+                  حين تفتتح الكلمة المُمرّرة تسمية اليوم، تُطلى بـ
+                  brand-signal-text — والبقية بعزل LTR كالعادة، والعدد
+                  بلا لون. الكلمة في غير الافتتاح لا تُطلى. */}
+              {typeof day.label === 'string' && highlight && day.label.startsWith(highlight) ? (
+                <>
+                  <span className="mds-agenda-list-hl">{highlight}</span>
+                  {IsolatedText({ text: day.label.slice(highlight.length) })}
+                </>
+              ) : (
+                IsolatedText({ text: day.label })
+              )}
               <span className="mds-agenda-list-count mds-type-caption">
                 {t('sr.listSeparator')}{day.rows.length}
               </span>
