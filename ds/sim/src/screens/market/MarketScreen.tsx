@@ -1,126 +1,203 @@
-import { Button, FilterChips, ListingCard, SearchField } from '@micro/ds';
+/**
+ * M-01 — الرئيسية (مواصفة السوق §6/M-01): تبويب السوق لكل الأدوار.
+ * الشريط الرئيسي ومربع «السوق» يبحث في السوق كله (القرار 1/16 — والزائر
+ * SearchField تحت GuestShell بالقرار 40)، ثم الأفعال شبكة من ثلاث
+ * («أضف إعلاناً» المميزة أولاً — القرار 4)، ثم الفلاتر السريعة روابط
+ * تلتف في صفين تنقل إلى M-04 ولا تبقى محددة (ب3)، ثم الأقسام بلاطات
+ * 96 بصفين وسبعة أقسام بالاسم المختصر و«كل الأقسام» (القراران 17 و55)،
+ * ثم «شاهدتها مؤخراً» بطاقات مصغرة، ثم «أحدث الإعلانات» شبكة عمودين.
+ * المورد بلا بحث (21.1)؛ المالك بحثه من مربع الشريط (ui.search — البند 111).
+ */
+import { Button, EmptyState, FilterChips, ListingCard, QuickActions, SearchField, Section } from '@micro/ds';
 import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, moneyText } from '../parts';
+import { ContextBarShell } from '../parts';
 import { MARKET_SEARCH } from '../../texts';
-/** The market's search + quick links + result line + grid (ب3 — the shared
- * body of every variant).
- *
- * ب3 (الملحق ب، M-01): «فلاتر M-01 السريعة روابط تلتف في صفين» — لا
- * فلاتر بحالة: كل رقاقة تنقل إلى نتائج قسمها ولا تبقى محددة في السوق
- * (المواصفة: «ليست مفاتيح هنا»)، والمسح من سطر النتيجة (P4: ما يزيد
- * يدخل سطر النتيجة). الصف يلتف (المكتبة: b3-wrap) فلا ممر أفقي على أي
- * مقاس (الفحص 44). */
-export function MarketBody({ locked = false }: { locked?: boolean }) {
+import { AddIcon, SaveIcon, ListingsIcon, ViewListIcon } from '@micro/ds';
+import { HOME_CATEGORY_ORDER, marketCategoryById } from '../../data/marketCategories';
+import { MK, categoryIcon, marketCardProps, marketListingSearchText, normalizeMarketText, countedListings } from './marketParts';
+import type { MarketListing } from '../../data/marketTypes';
+
+/** جسم M-01 المشترك (المالك والمورد) — الزائر يبنيه في GuestMarket. */
+export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
+  void locked;
   const state = useSim();
   const dispatch = useSimDispatch();
-  // S3 (L8 والقراران 27 و40): SearchField يبقى للزائر وحده تحت GuestShell
-  // (القرار 40) — للمالك البحث في مربع الشريط (ui.search)، وللمورد لا
-  // بحث في السوق أصلاً (عمود المورد في 21.1: «إعلاناتي» وحدها).
   const isGuest = state.role === 'guest';
+  // الزائر: بحث المحتوى تحته (القرار 40) — يفلتر الشبكة حياً.
   const [guestQuery, setGuestQuery] = useState('');
   const query = isGuest ? guestQuery : state.ui.search;
-  // ب3: الرابط يعمل فورًا (فلتر القسم المعروض) والحالة في سطر النتيجة
-  // لا في الرقاقة — مصفوفة قيم الرقاقات تبقى فارغة دائمًا.
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
+  const listings = state.market.listings;
+  const published = useMemo(() => listings.filter((l) => l.status === 'published'), [listings]);
   const visible = useMemo(() => {
-    const base = state.listings.filter((l) => l.status === 'approved' || l.status === 'approvedWithEdit');
-    return base.filter((l) => {
-      if (activeCategory !== null && l.category !== activeCategory) return false;
-      if (query.trim()) return l.title.includes(query.trim()) || l.supplier.includes(query.trim());
-      return true;
-    });
-  }, [state.listings, activeCategory, query]);
+    const q = normalizeMarketText(query.trim());
+    if (!q) return published;
+    return published.filter((l) => marketListingSearchText(l).includes(q));
+  }, [published, query]);
 
-  const categoryOptions: readonly ChipOption[] = useMemo(() => {
-    const cats = [
-      ...new Set(
-        state.listings
-          .filter((l) => l.status === 'approved' || l.status === 'approvedWithEdit')
-          .map((l) => l.category),
-      ),
-    ];
-    return cats.map((c) => ({ value: c, label: c }));
-  }, [state.listings]);
+  const seen = state.market.seenIds
+    .map((id) => listings.find((l) => l.id === id))
+    .filter((l): l is MarketListing => l != null && l.status === 'published')
+    .slice(0, 10);
 
-  const countWord =
-    visible.length === 0
-      ? 'لا إعلانات'
-      : visible.length === 1
-        ? 'إعلان واحد'
-        : visible.length === 2
-          ? 'إعلانان'
-          : `${visible.length} إعلانات`;
+  // ب3: الفلاتر السريعة روابط تنقل إلى M-04 ولا تبقى محددة هنا.
+  const quickFilters: readonly ChipOption[] = [
+    { value: 'city', label: 'المدينة' },
+    { value: 'delivers', label: 'يوصّل لمنطقتي' },
+    { value: 'verified', label: 'موثّق' },
+    { value: 'credit', label: 'دفع آجل' },
+    { value: 'jordan', label: 'صنع في الأردن' },
+  ];
+
+  const tiles = HOME_CATEGORY_ORDER.map((id) => marketCategoryById(id)).filter((c): c is NonNullable<typeof c> => c != null);
+  const categoryTiles = [
+    ...tiles.map((c) => ({
+      value: `cat:${c.id}`,
+      label: c.short,
+      icon: categoryIcon(c.id, 24),
+    })),
+    { value: 'all', label: MK.allCategories, icon: <ViewListIcon size={24} />, onPress: () => dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' }) },
+  ];
+
+  const openListing = (id: string) => dispatch({ type: 'market/openListing', id });
+  const saveOrLogin = (id: string) => {
+    if (isGuest && !state.buyer) {
+      dispatch({ type: 'ui/openSheet', id: 'market-login:save' });
+      return;
+    }
+    dispatch({ type: 'market/toggleSave', id });
+  };
+
+  const emptyMarket = published.length === 0;
 
   return (
     <>
-      {/* S3 (L8 والقرار 40): بحث المحتوى للزائر وحده — صاحب المشروع
-          يبحث من مربع الشريط، والمورد بلا بحث في السوق (21.1). */}
+      {/* القرار 40: SearchField للزائر وحده تحت الهيكل (بلا بحث المورد 21.1). */}
       {isGuest ? (
-        <SearchField label={MARKET_SEARCH} placeholder={MARKET_SEARCH} value={query} onChange={setGuestQuery} />
-      ) : null}
-        {categoryOptions.length > 1 ? (
-          <FilterChips
-            leading={categoryOptions}
-            value={[]}
-            onChange={(next) => setActiveCategory(next.length ? next[next.length - 1]! : null)}
-            label="فلاتر سريعة"
-          />
-        ) : null}
-        {/* ب3/M-03: سطر النتيجة — العدد والمسح (المسح يظهر مع فلتر مفرد
-            أيضًا لأن الرقاقة نفسها لا تحمل حالة). */}
-        <div className="sim-result-line" role="status" aria-live="polite">
-          <p className="sim-result-line__count">
-            {activeCategory ? `${countWord} في ${activeCategory}` : countWord}
-          </p>
-          {activeCategory ? (
-            <Button variant="text" size="sm" onPress={() => setActiveCategory(null)}>
-              امسح الفلتر
-            </Button>
-          ) : null}
+        <div className="sim-market-guest-search">
+          <SearchField label={MARKET_SEARCH} placeholder={MK.searchInMarket} value={query} onChange={setGuestQuery} />
         </div>
-        {visible.length ? (
-          <div className="sim-market-grid" role="list">
-            {visible.map((l) => (
-              /* ListingCard الحقيقية: السعر بشرائطه أو المفرد، والمورد،
-                  والصورة (بلا صور في المحاكاة فعلامة المورد)، وقفل الزائر
-                  LockedDetails sm في مكان السعر، والضغط يفتح التفاصيل. */
-              <ListingCard
-                key={l.id}
-                label={l.title}
-                value={locked || l.price === null ? undefined : l.tiers ? moneyText(l.tiers[0]?.price ?? 0) : moneyText(l.price)}
-                caption={l.minOrder}
-                tone={l.tiers ? 'tiers' : 'flat'}
-                supplier={l.supplier}
-                locked={locked}
-                unavailable={!locked && l.availability === 'temporarilyUnavailable'}
-                onPress={() => dispatch({ type: 'ui/openListing', id: l.id })}
-              />
-            ))}
-          </div>
-        ) : null}
+      ) : null}
+
+      {/* القرار 4: شبكة من ثلاث — المميزة «أضف إعلاناً» أولاً. */}
+      <QuickActions
+        layout="grid"
+        label="أفعال السوق"
+        items={[
+          { value: 'add', label: MK.actions.add, icon: <AddIcon size={24} weight="fill" />, featured: true },
+          { value: 'mine', label: MK.actions.mine, icon: <ListingsIcon size={24} /> },
+          { value: 'saved', label: MK.actions.saved, icon: <SaveIcon size={24} weight="fill" /> },
+        ]}
+        onPress={(v) => {
+          if (v === 'add') {
+            if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:add' });
+            else if (state.market.vendor.verification === 'verified' || state.market.vendor.termsAccepted) dispatch({ type: 'market/editorStart', mode: 'new' });
+            else dispatch({ type: 'ui/openSheet', id: 'market-vendor' });
+          } else if (v === 'mine') {
+            if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:mine' });
+            else dispatch({ type: 'ui/navigate', screen: 'myListings', kind: 'forward' });
+          } else if (v === 'saved') {
+            if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:saved' });
+            else dispatch({ type: 'ui/navigate', screen: 'savedListings', kind: 'forward' });
+          }
+        }}
+      />
+
+      {/* ب3: الفلاتر السريعة — روابط إلى M-04 (أو M-08 للموقع أولاً). */}
+      <div className="sim-market-quick" data-market-quick="">
+        <FilterChips
+          leading={quickFilters}
+          value={[]}
+          onChange={(next) => {
+            const v = next[next.length - 1] ?? '';
+            if (v === 'city') dispatch({ type: 'ui/openSheet', id: 'market-location:filter' });
+            else if (v === 'delivers') dispatch({ type: 'market/openResults', scope: 'all', seed: { delivers: ['myArea'] } });
+            else if (v === 'verified') dispatch({ type: 'market/openResults', scope: 'all', seed: { verifiedOnly: true } });
+            else if (v === 'credit') dispatch({ type: 'market/openResults', scope: 'all', seed: { payments: ['credit'] } });
+            else if (v === 'jordan') dispatch({ type: 'market/openResults', scope: 'all', seed: { madeInJordan: true } });
+          }}
+          label={MK.quickFiltersLabel}
+        />
+      </div>
+
+      {/* القراران 17 و55: بلاطات 96 بالاسم المختصر وصفّان وثمانية عناصر. */}
+      <QuickActions
+        layout="grid"
+        rows={2}
+        label={MK.categoriesLabel}
+        items={categoryTiles}
+        onPress={(v) => {
+          if (v === 'all') dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' });
+          else if (v.startsWith('cat:')) dispatch({ type: 'market/openCategory', categoryId: v.slice(4) });
+        }}
+      />
+
+      {emptyMarket ? (
+        <div className="sim-market-empty">
+          <EmptyState label={`${MK.results.marketEmpty} ${MK.results.addFirst}`} />
+          <Button variant="secondary" onPress={() => dispatch({ type: 'market/editorStart', mode: 'new' })}>
+            {MK.actions.add}
+          </Button>
+        </div>
+      ) : (
+        <>
+          {/* 13.2: شاهدتها مؤخراً — بطاقات مصغرة بلا غير المتاح. */}
+          {seen.length > 0 ? (
+            <Section label={MK.recentSection}>
+              <div className="sim-market-strip" role="list">
+                {seen.map((l) => (
+                  <ListingCard
+                    key={l.id}
+                    {...marketCardProps(l, { saved: state.market.savedIds.includes(l.id), onOpen: () => openListing(l.id), mini: true })}
+                  />
+                ))}
+              </div>
+            </Section>
+          ) : null}
+
+          {/* أحدث الإعلانات — الشبكة و«الكل» (رابط القسم الثابت في المكتبة). */}
+          <Section
+            label={MK.latestSection}
+            caption={visible.length}
+            onPress={() => dispatch({ type: 'market/openResults', scope: 'latest', title: MK.latestSection })}
+          >
+            <div className="sim-result-line" role="status" aria-live="polite">
+              <p className="sim-result-line__count">{countedListings(visible.length)}</p>
+              {query.trim() ? (
+                <Button variant="text" size="sm" onPress={() => (isGuest ? setGuestQuery('') : dispatch({ type: 'ui/searchClear' }))}>
+                  {MK.results.clearFilter}
+                </Button>
+              ) : null}
+            </div>
+            <div className="sim-market-grid2" role="list">
+              {visible.map((l) => (
+                <ListingCard
+                  key={l.id}
+                  {...marketCardProps(l, {
+                    saved: state.market.savedIds.includes(l.id),
+                    onSave: () => saveOrLogin(l.id),
+                    onOpen: () => openListing(l.id),
+                    mine: l.supplierId === 'aseel' && !isGuest,
+                  })}
+                />
+              ))}
+            </div>
+          </Section>
+        </>
+      )}
     </>
   );
 }
 
-/**
- * MarketScreen — «السوق» (م1 §5.8 / 10.2 (8)): the header, the search, the
- * category chips (real, from the listings' own categories), and the two-
- * column grid of ListingCard places — the batch-2 card is still unbuilt, so
- * each visible listing's place carries the internal marker with its live
- * data (title · price · supplier). م6: التبويبات خارج الشاشات (SimTabBar
- * على مستوى الهيكل) — لا شريط داخل الشاشة أصلًا.
- */
+/** M-01 — شاشة تبويب السوق: الشريط الرئيسي ثم الجسم. */
 export function MarketScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="market">
-      {/* MAIN-SCREENS 1.2/2.1 (ج-محاكاة 1): شاشة تصفح — الشريط الرئيسي ثم
-          البحث مباشرة، بلا HeroSurface ولا PageHeader (2.1 شاشات التصفح). */}
       <ContextBarShell variant="main" />
       <div className="sim-screen__body">
-        <MarketBody />
+        <MarketHomeBody />
       </div>
     </div>
   );

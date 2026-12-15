@@ -10,7 +10,7 @@
 import { ListingStatusBadge, ObjectRow, PlusIcon, QuickActions, Section, Surface, useAmountVisibility } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, LaterMark, moneyText } from '../parts';
-import { MarketBody } from '../market/MarketScreen';
+import { MarketHomeBody } from '../market/MarketScreen';
 import { listingSearchText } from '../barSearch';
 import type { ListingStatus } from '../../data/types';
 
@@ -46,7 +46,7 @@ export function SupplierScreen() {
       <div className="sim-screen" data-sim-screen-body="market">
         <ContextBarShell variant="main" />
         <div className="sim-screen__body">
-          <MarketBody />
+          <MarketHomeBody />
         </div>
       </div>
     );

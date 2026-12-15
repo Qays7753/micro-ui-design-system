@@ -1,0 +1,764 @@
+/**
+ * S-سوق — محرك السوق المشترك (مواصفة السوق): كتالوج النصوص (mk.*)،
+ * وتطبيع البحث (M-16)، ومحرك الفلاتر (3.9: «أو» داخل الفلتر و«و» بين
+ * الفلاتر، وغير المتوفر في آخر النتائج دائماً)، والترتيب الثلاثي
+ * (3.10)، وبنود البطاقة (2.1.1) من الإعلان، وخريطة أيقونات الأقسام،
+ * وحالات الإعلان التسع بأزرارها السريعة وقوائمها (3.1)، وصيغ العدد
+ * (10.6)، والهاتف ورسائل التواصل والمشاركة (10.1/10.2/0.5.8).
+ */
+import type { ReactNode } from 'react';
+import {
+  AddIcon,
+  CategoryBusinessIcon,
+  CategoryCleaningIcon,
+  CategoryConstructionIcon,
+  CategoryContractingIcon,
+  CategoryCosmeticsIcon,
+  CategoryFoodIcon,
+  CategoryIndustrialIcon,
+  CategoryMaintenanceIcon,
+  CategoryOtherIcon,
+  CategoryPackagingIcon,
+  CategoryPrintingIcon,
+  CategoryProduceIcon,
+  CategoryRestaurantIcon,
+  CategorySalonIcon,
+  CategoryStoreIcon,
+  CategoryTechIcon,
+  CategoryTextilesIcon,
+  CategoryToolsIcon,
+  CategoryTransportIcon,
+  CategoryWoodIcon,
+  MadeInJordanIcon,
+  ProhibitIcon,
+  UsedIcon,
+} from '@micro/ds';
+import type { MarketListing } from '../../data/marketTypes';
+import { MARKET_CATEGORIES, marketCategoryById, type MarketCategory } from '../../data/marketCategories';
+import { MARKET_CITIES, MARKET_CITY_NAMES } from '../../data/marketLocations';
+import { marketSupplierById, marketUnitById, MARKET_SUPPLIERS } from '../../data/marketData';
+import type { MarketFilters, MarketState, MarketSupplierTab } from '../../state/types';
+
+/* ── كتالوج نصوص السوق (0.4.7: كل نص برمزه mk.*) ── */
+export const MK = {
+  market: 'السوق',
+  searchInMarket: 'ابحث في السوق',
+  actions: { add: 'أضف إعلاناً', mine: 'إعلاناتي', saved: 'المحفوظة' },
+  quickFiltersLabel: 'فلاتر سريعة',
+  categoriesLabel: 'الأقسام',
+  allCategories: 'كل الأقسام',
+  recentSection: 'شاهدتها مؤخراً',
+  latestSection: 'أحدث الإعلانات',
+  viewAll: 'عرض الكل',
+  filtersAll: 'كل الفلاتر',
+  filtersApplied: (n: number) => `كل الفلاتر · ${n}`,
+  filter: {
+    location: 'الموقع',
+    delivers: 'يوصّل إلى',
+    serves: 'يخدم في',
+    payments: 'طرق الدفع',
+    pricing: 'التسعير',
+    condition: 'الحالة',
+    availability: 'التوفر',
+    posted: 'وقت النشر',
+    verified: 'موثّق',
+    jordan: 'صنع في الأردن',
+    category: 'القسم',
+    sub: 'القسم الفرعي',
+    sort: 'الترتيب',
+  },
+  sub: { all: 'الكل' },
+  sort: { newest: 'الأحدث', nearest: 'الأقرب', mostContacted: 'الأكثر تواصلاً' },
+  postedWithin: { day: 'آخر 24 ساعة', week: 'آخر أسبوع', month: 'آخر شهر' },
+  condition: { new: 'جديد', used: 'مستعمل' },
+  availability: { available: 'متوفر', onDemand: 'حسب الطلب', temporarilyUnavailable: 'غير متوفر مؤقتاً', busy: 'مشغول حالياً', availableService: 'متاح' },
+  pricing: { fixed: 'سعر ثابت', tiered: 'حسب الكمية', startsAt: 'يبدأ من', byRequest: 'السعر عند التواصل' },
+  payments: { cash: 'نقداً', cliq: 'CliQ أو تحويل', credit: 'آجل', cheque: 'شيكات' },
+  paymentLabel: 'طرق الدفع',
+  price: { tiersTitle: 'سعر الوحدة حسب الكمية', byRequest: 'السعر عند التواصل', startsAt: 'يبدأ من', estimate: 'القيمة التقديرية', estimateNote: 'تقدير غير ملزم، السعر النهائي يُتفق عليه مع المورد.' },
+  minOrder: (n: number, unit: string) => `أقل طلب: ${n} ${unit}`,
+  multiples: (n: number) => `بمضاعفات ${n}`,
+  minOrderLine: (n: number, unit: string) => `أقل طلب لهذا الإعلان ${n} ${unit}.`,
+  multiplesLine: (n: number) => `يُطلب بمضاعفات ${n}.`,
+  quantity: (unit: string) => `الكمية (${unit})`,
+  details: {
+    title: 'تفاصيل الإعلان',
+    listingNo: (id: string) => `الإعلان ${id}`,
+    views: (n: number) => (n === 0 ? '' : n === 1 ? 'شوهد مرة واحدة' : n === 2 ? 'شوهد مرتين' : n <= 10 ? `شوهد ${n} مرات` : `شوهد ${n} مرة`),
+    dealing: 'معلومات التعامل',
+    supplier: 'المورد',
+    options: (n: number) => `الخيارات المتاحة (${n})`,
+    description: 'الوصف',
+    similar: 'إعلانات مشابهة',
+    noticeLine: 'Micro يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.',
+    staleFresh: 'قد لا يكون محدّثاً. أكّد التوفر مع المورد قبل الالتزام.',
+    staleTemp: 'غير متوفر مؤقتاً. يمكنك السؤال عن موعد التوفر.',
+    staleBusy: 'مشغول حالياً. يمكنك السؤال عن أقرب موعد.',
+    more: { share: 'شارك', report: 'أبلغ عن الإعلان', reported: 'أبلغت عن هذا الإعلان.' },
+    otherFrom: (name: string, n: number) => `إعلانات أخرى من ${name} (${n})`,
+    call: 'اتصل',
+    whatsapp: 'واتساب',
+    copyNumber: 'انسخ الرقم',
+    copied: 'نُسخ الرقم',
+    offHours: (hours: string) => `خارج ساعات التواصل (${hours})، قد يتأخر الرد.`,
+    dailyLimit: 'تجاوزت حد التواصل اليومي. حاول غداً.',
+    numberFailed: 'تعذّر الوصول للرقم. حاول مرة أخرى.',
+    supplierBar: { quickUpdate: 'تحديث سريع', edit: 'عدّل' },
+    stats: { period7: '7 أيام', period30: '30 يوماً', views: 'مشاهدات', contacts: 'تواصل', callN: (n: number) => `اتصال ${n}`, whatsappN: (n: number) => `واتساب ${n}`, saves: 'حفظ' },
+  },
+  saved: {
+    title: 'المحفوظة',
+    count: (n: number) => countedListings(n, false),
+    empty: { title: 'لا إعلانات محفوظة بعد.', body: 'احفظ الإعلانات لترجع إليها بسرعة.', action: 'تصفح السوق' },
+    remove: 'أزل',
+    unavailable: 'لم يعد متاحاً',
+    priceChanged: 'تغيّر السعر',
+  },
+  login: {
+    call: 'سجّل دخولك للتواصل مع المورد',
+    save: 'سجّل دخولك لحفظ الإعلان',
+    report: 'سجّل دخولك للإبلاغ عن الإعلان',
+    add: 'سجّل دخولك لتضيف إعلاناً',
+    mine: 'سجّل دخولك لترى إعلاناتك',
+    saved: 'سجّل دخولك لترى المحفوظة',
+    body: 'تدخل بحساب Google، ثم نكمل من حيث توقفت.',
+  },
+  safety: { title: 'نصيحة قبل التواصل', body: 'قبل ما تتفق: تأكد من المورد والبضاعة قبل أي دفعة، وتجنب تحويل دفعات مقدمة لمورد لا تعرفه.', ok: 'فهمت، تابع' },
+  report: { title: 'أبلغ عن الإعلان', send: 'أرسل البلاغ', details: 'تفاصيل', optional: 'اختياري', reasons: ['معلومات مضللة', 'خارج نطاق السوق', 'محتوى مزعج أو مكرر', 'الرقم لا يعمل', 'احتيال', 'سبب آخر'] },
+  reached: { title: 'هل وصلت للمورد؟', yes: 'نعم', no: 'لا', whatHappened: 'ما الذي حدث؟', send: 'أرسل', reasons: ['لم يرد', 'الرقم غير صحيح', 'غير متوفر', 'سبب آخر'] },
+  editor: {
+    step: (n: number) => `الخطوة ${n} من 3`,
+    editPrefix: 'عدّل الإعلان · ',
+    preview: 'المعاينة',
+    stepNames: { 1: 'الإعلان', 2: 'السعر', 3: 'التعامل والتواصل' },
+    previewBody: 'هكذا يظهر إعلانك.',
+    previewInMarket: 'في السوق',
+    showFull: 'اعرض الإعلان كما سيظهر',
+    previewOnly: 'للمعاينة فقط.',
+    next: 'التالي',
+    saveDraft: 'احفظ كمسودة',
+    photos: 'الصور',
+    photosHelpProduct: 'صور واضحة لما تبيعه.',
+    photosHelpService: 'صور من أعمال سابقة.',
+    photosError: 'أضف صورة واحدة على الأقل.',
+    titleField: 'العنوان',
+    titlePlaceholder: 'كراتين شحن مضلعة 40×30 سم',
+    titleError: 'اكتب عنواناً من 8 أحرف على الأقل.',
+    categoryField: 'القسم',
+    categoryError: 'اختر القسم.',
+    otherKindField: 'منتج أم خدمة؟',
+    otherKindError: 'اختر منتجاً أو خدمة.',
+    product: 'منتج',
+    service: 'خدمة',
+    conditionField: 'الحالة',
+    conditionError: 'اختر حالة المنتج.',
+    jordanField: 'صنع في الأردن',
+    descriptionField: 'الوصف',
+    descriptionHelpProduct: 'اذكر المقاسات، والمواصفات، ومدة التجهيز، وأي شرط للطلب.',
+    descriptionHelpService: 'اذكر ما تشمله الخدمة، ومدة التنفيذ، وخبرتك.',
+    descriptionError: 'اكتب وصفاً من 20 حرفاً على الأقل.',
+    pricingField: 'طريقة التسعير',
+    pricingError: 'اختر طريقة التسعير.',
+    pricingFixedHelp: 'سعر واحد للوحدة',
+    pricingTieredHelp: 'سعر الوحدة يقل مع الكمية',
+    pricingStartsAtHelp: 'أقل سعر، والنهائي حسب العمل',
+    pricingByRequestHelp: 'تتفق على السعر مع كل مشترٍ',
+    unitField: 'وحدة البيع',
+    unitError: 'اختر وحدة البيع.',
+    unitOtherField: 'اسم الوحدة',
+    minOrderField: 'أقل طلب',
+    minOrderError: 'اكتب أقل كمية تقبلها.',
+    multipleField: 'المضاعف',
+    multipleHelp: 'مثلاً 10 إن كنت تبيع بالعشرات.',
+    multipleMustDivide: (n: number) => `أقل طلب يجب أن يكون من مضاعفات ${n}.`,
+    priceField: (unit: string) => `سعر ${unit}`,
+    priceServiceField: 'سعر الخدمة',
+    priceStartsAtField: 'يبدأ من',
+    priceError: 'اكتب السعر.',
+    tiers: 'الشرائح',
+    tiersMin: 'أضف شريحتين على الأقل.',
+    tierQty: 'من كمية',
+    tierQtyLocked: 'تبدأ من أقل طلب.',
+    tierQtyBelowPrev: (n: number) => `اكتب كمية أكبر من ${n}.`,
+    tierQtyAboveNext: (n: number) => `اكتب كمية أقل من ${n}.`,
+    tierPriceAbovePrev: (p: string) => `سعر الوحدة هنا يجب ألا يزيد عن ${p}.`,
+    tierSave: 'احفظ الشريحة',
+    addTier: 'أضف شريحة',
+    priceNoteField: 'ملاحظة السعر',
+    priceNotePlaceholder: 'يختلف حسب الكمية والمقاس',
+    availabilityField: 'التوفر',
+    availabilityError: 'اختر التوفر.',
+    optionsTitle: 'للمنتج أحجام أو أنواع بأسعار مختلفة؟',
+    optionsSection: 'الخيارات',
+    addOption: 'أضف خياراً',
+    optionName: 'اسم الخيار',
+    optionNameDup: 'هذا الاسم مستعمل في خيار آخر.',
+    optionMinOrder: 'أقل طلب',
+    optionAvailability: 'التوفر',
+    optionSave: 'احفظ الخيار',
+    locationField: 'الموقع',
+    locationError: 'اختر المدينة والمنطقة.',
+    pickupField: 'التوصيل',
+    deliver: 'يوصّل',
+    pickupOnly: 'استلام فقط',
+    pickupError: 'اختر طريقة الاستلام.',
+    deliverToField: 'يوصّل إلى',
+    servesInField: 'يخدم في',
+    deliverCitiesError: 'اختر مدينة واحدة على الأقل.',
+    paymentsField: 'طرق الدفع',
+    paymentsError: 'اختر طريقة دفع واحدة على الأقل.',
+    phoneField: 'رقم الاتصال',
+    phoneError: 'اكتب رقماً أردنياً صحيحاً، مثل 0791234567.',
+    whatsappField: 'واتساب',
+    whatsappSame: 'نفس رقم الاتصال',
+    whatsappOther: 'رقم آخر',
+    whatsappNone: 'لا يوجد',
+    whatsappLandline: 'الرقم الأرضي لا يعمل على واتساب.',
+    whatsappNumberField: 'رقم واتساب',
+    channelField: 'القناة المفضلة',
+    channelHelp: 'تظهر أولاً في إعلانك.',
+    hoursField: 'ساعات التواصل',
+    hoursAny: 'في أي وقت',
+    hoursSet: 'أوقات محددة',
+    hoursDaysError: 'اختر يوماً واحداً على الأقل.',
+    hoursRangeError: 'اجعل وقت النهاية بعد وقت البداية.',
+    summaryBanner: 'معبأة من إعلانك السابق، عدّل ما تحتاج.',
+    summaryGroups: { place: 'المكان والتوصيل', payment: 'الدفع', contact: 'التواصل' },
+    editGroup: 'عدّل',
+    submitReview: 'أرسل للمراجعة',
+    submitTrusted: 'انشر',
+    submitLineReview: 'نراجع الإعلانات عادةً خلال ساعات، ونبلغك فور النشر.',
+    submitLineTrusted: 'سيظهر إعلانك في السوق فوراً.',
+    submitLineVerify: (phone: string) => `سنتصل بك على ${phone} للتحقق قبل النشر.`,
+    offline: 'أنت غير متصل. نحفظ إعلانك على هذا الجهاز، ونرفعه عند عودة الاتصال.',
+    exitTitle: 'لديك تغييرات لم تُحفظ.',
+    exitSave: 'احفظ كمسودة',
+    exitContinue: 'تابع التعديل',
+    exitDiscard: 'تجاهل التغييرات',
+    adminNote: (reason: string) => `طلبت الإدارة تعديلاً: ${reason}.`,
+    editKeepsPublished: 'إعلانك المنشور يبقى ظاهراً كما هو حتى نقبل التعديل.',
+  },
+  mine: {
+    title: 'إعلاناتي',
+    startTitle: 'ابدأ البيع في السوق.',
+    start1: 'اعرض ما تبيعه لأصحاب المشاريع في الأردن.',
+    start2: 'يتواصلون معك مباشرة باتصال أو واتساب.',
+    start3: 'ترى كم شخصاً شاهد إعلانك وتواصل معك.',
+    vendorRow: 'بيانات المورد',
+    verifyRow: 'التوثيق',
+    verifyRows: { none: 'وثّق نشاطك لتظهر شارة "موثّق" على إعلاناتك.', inReview: 'نراجع الوثيقة.', rejected: 'السبب' },
+    verifyStates: { none: 'غير موثّق', inReview: 'قيد المراجعة', verified: 'موثّق', rejected: 'لم يُقبل' },
+    stats30: 'آخر 30 يوماً',
+    stats: { published: 'منشورة', views: 'مشاهدات', contacts: 'تواصل' },
+    tabs: { published: (n: number) => `منشورة (${n})`, needsAction: (n: number) => `تحتاج إجراء (${n})`, inReview: (n: number) => `قيد المراجعة (${n})`, drafts: (n: number) => `مسودات (${n})`, paused: (n: number) => `موقوفة (${n})` },
+    tabsEmpty: { published: 'لا إعلانات منشورة.', needsAction: 'لا شيء يحتاج إجراء.', inReview: 'لا إعلانات قيد المراجعة.', drafts: 'لا مسودات.', paused: 'لا إعلانات موقوفة.' },
+    noMatch: (q: string) => `لا إعلانات تطابق "${q}".`,
+    meta: { needsAvailability: (days: number) => `يُخفى بعد ${days} أيام إن لم تؤكد توفره.`, hidden: (date: string) => `أُخفي ${date}.`, reason: (r: string) => `السبب: ${r}`, lastEdit: (t: string) => `آخر تعديل ${t}.`, stats: (v: number, c: number) => `المشاهدات ${v} · التواصل ${c}` },
+    searchPlaceholder: 'ابحث في إعلاناتك',
+    options: 'خيارات أخرى',
+  },
+  vendor: {
+    title: 'بيانات المورد',
+    body: 'تظهر على كل إعلاناتك.',
+    nameField: 'الاسم المعروض',
+    nameHelp: 'اسم نشاطك أو اسمك.',
+    nameError: 'اكتب اسماً من حرفين على الأقل.',
+    kinds: ['مصنّع', 'مستورد', 'موزّع', 'تاجر جملة', 'محل', 'منتج محلي', 'مقدم خدمة'],
+    kindError: 'اختر نوعاً.',
+    terms: 'أوافق على شروط السوق',
+    readTerms: 'اقرأ الشروط',
+    termsError: 'وافق على الشروط لتنشر.',
+    termsUpdated: 'تحدّثت شروط السوق. وافق عليها لتنشر.',
+    next: 'تابع',
+    save: 'احفظ',
+    renameVerified: 'تغيير الاسم يعيد التوثيق إلى المراجعة.',
+    verify: 'التوثيق',
+  },
+  verifySheet: {
+    title: 'وثّق نشاطك',
+    body: 'ارفع صورة السجل التجاري أو رخصة المهن. تراجعها الإدارة، ولا يراها أحد غيرها. بعد القبول تظهر شارة "موثّق" على إعلاناتك.',
+    docKind: 'نوع الوثيقة',
+    registry: 'السجل التجاري',
+    license: 'رخصة المهن',
+    photo: 'صورة الوثيقة',
+    submit: 'أرسل للتوثيق',
+    resubmit: 'أعد الرفع',
+    inReview: 'قيد المراجعة',
+    inReviewBody: 'نراجع الوثيقة، ونبلغك بالنتيجة.',
+    verifiedBody: 'تظهر الشارة على كل إعلاناتك.',
+    rejectedBanner: (reason: string) => `لم تُقبل الوثيقة: ${reason}.`,
+  },
+  quick: {
+    title: 'تحديث سريع',
+    sub: (title: string, id: string) => `${title} · الإعلان ${id}`,
+    note: 'يسري فوراً بلا مراجعة، ويُحتسب تأكيداً للتوفر.',
+    minOrderField: 'أقل طلب',
+    multipleField: 'المضاعف',
+    otherNote: 'لتغيير غير ذلك، استعمل "عدّل".',
+    save: 'احفظ',
+  },
+  confirm: {
+    pauseTitle: 'أوقف الإعلان؟',
+    pauseBody: 'يختفي من السوق حتى تعيد إظهاره.',
+    pause: 'أوقف',
+    keep: 'ابقِه ظاهراً',
+    deleteTitle: 'احذف الإعلان نهائياً؟',
+    deleteBody: 'سيُحذف الإعلان نهائياً ولن يظهر لأحد. لا يمكن التراجع.',
+    delete: 'احذف نهائياً',
+    noDelete: 'لا تحذف',
+  },
+  limit: {
+    title: 'وصلت إلى حد الإعلانات.',
+    body: 'لديك 50 إعلاناً فعالاً، وهو الحد. أوقف إعلاناً قديماً أو احذفه لتضيف جديداً.',
+    openMine: 'افتح إعلاناتي',
+    dupTitle: 'لديك إعلان مطابق.',
+    openListing: 'افتح الإعلان',
+    backEdit: 'ارجع للتعديل',
+  },
+  install: {
+    title: 'أضف Micro لشاشتك الرئيسية',
+    body: 'لتصلك تنبيهات إعلاناتك.',
+    steps: ['اضغط زر المشاركة في أسفل Safari.', 'اختر "إضافة إلى الشاشة الرئيسية".', 'افتح Micro من الأيقونة الجديدة.'],
+    androidNoPrompt: 'افتح قائمة المتصفح ⋮، ثم اختر "إضافة إلى الشاشة الرئيسية".',
+    addNow: 'أضف الآن',
+    notNow: 'ليس الآن',
+  },
+  location: {
+    searchPlaceholder: 'ابحث عن مدينة أو منطقة',
+    searchCityOnly: 'ابحث عن مدينة',
+    searchIn: (city: string) => `ابحث في مناطق ${city}`,
+    topAreas: 'الأكثر إعلانات',
+    allAreas: 'كل المناطق',
+    showEmpty: (n: number) => `عرض المناطق التي لا إعلانات فيها (${n})`,
+    wholeCity: (city: string) => `كل ${city}`,
+    allCities: 'كل المدن',
+    apply: 'اعتمد',
+    clear: 'امسح',
+    noResults: 'لا مكان بهذا الاسم.',
+    myArea: (city: string) => `منطقتي (${city})`,
+    myAreaPlain: 'منطقتي',
+    change: 'غيّر',
+    cityLabel: 'مدينة',
+    whereProject: 'أين مشروعك؟',
+  },
+  results: {
+    title: 'النتائج',
+    all: 'كل الإعلانات',
+    latest: 'أحدث الإعلانات',
+    searchLine: (q: string) => `بحث: ${q}`,
+    inCategoryOnly: (c: string) => `النتائج في ${c} فقط.`,
+    searchAll: 'ابحث في كل السوق',
+    noSearch: (q: string) => `لا نتائج لـ"${q}".`,
+    noSearchBody: 'جرّب كلمة أخرى أو تصفح الأقسام.',
+    noneWithFilters: 'لا نتائج بهذه الفلاتر.',
+    removeOne: (f: string, n: number) => `أزل "${f}" لترى ${n} إعلاناً`,
+    clearAll: 'امسح الفلاتر',
+    browseCats: 'تصفح الأقسام',
+    emptyCat: (c: string) => `لا إعلانات في ${c} بعد.`,
+    addFirst: 'كن من أول الموردين واعرض ما تبيعه لأصحاب المشاريع.',
+    marketEmpty: 'السوق في بدايته.',
+    emptySub: (s: string) => `لا إعلانات في ${s} بعد.`,
+    showAllOf: (c: string) => `اعرض كل ${c}`,
+    viewN: (n: number) => (n === 1 ? 'عرض إعلان واحد' : n === 2 ? 'عرض إعلانين' : n <= 10 ? `عرض ${n} إعلانات` : `عرض ${n} إعلاناً`),
+    noResultsBtn: 'لا نتائج',
+    viewResults: 'عرض النتائج',
+    clearFilter: 'امسح الفلتر',
+    showAll: (n: number) => `عرض الكل (${n})`,
+    hideAll: 'اعرض أقل',
+    supplierTitle: (name: string) => `إعلانات ${name}`,
+  },
+  more: { options: 'خيارات أخرى' },
+} as const;
+
+/* ── تطبيع البحث (M-16: أ إ آ ا، ة ه، ى ي، بلا تشكيل، والرقمان متكافئان) ── */
+export function normalizeMarketText(s: string): string {
+  return s
+    .replace(/[\u064B-\u0652\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .toLowerCase()
+    .trim();
+}
+
+/** نص بحث الإعلان: العنوان والوصف والقسم والمورد والمنطقة (M-16). */
+export function marketListingSearchText(l: MarketListing): string {
+  const cat = marketCategoryById(l.category);
+  const supplier = marketSupplierById(l.supplierId);
+  return normalizeMarketText(
+    [l.title, l.description, cat?.name ?? '', l.sub, cat?.short ?? '', supplier?.name ?? '', l.area, l.city, cat ? latinOfCategory(cat) : ''].join(' '),
+  );
+}
+
+function latinOfCategory(_c: MarketCategory): string {
+  return '';
+}
+void latinOfCategory;
+
+/** بحث المواقع (M-08: العربي واللاتيني معاً). */
+export function locationSearchText(city: string, area?: string): string {
+  const c = MARKET_CITIES.find((x: { name: string }) => x.name === city);
+  if (!area) return normalizeMarketText(`${city} ${c?.latin ?? ''} مدينة`);
+  return normalizeMarketText(`${area} ${city} ${c?.latin ?? ''} ${(c && c.areaLatin[area]) || ''}`);
+}
+
+/* ── صيغ العدد (10.6 و0.5) ── */
+export function countedListings(n: number, withView = false): string {
+  const base = n === 0 ? 'لا إعلانات' : n === 1 ? 'إعلان واحد' : n === 2 ? 'إعلانان' : n <= 10 ? `${n} إعلانات` : n <= 99 ? `${n} إعلاناً` : `${n} إعلان`;
+  return withView ? base : base;
+}
+
+/** صيغة الوحدة مع العدد (3.6: 3-10 جمع، وما عداه مفرد). */
+export function unitWithCount(n: number, unitId: string | undefined): string {
+  if (!unitId) return '';
+  if (unitId === 'other') return '';
+  const u = marketUnitById(unitId);
+  if (!u) return '';
+  return Number.isInteger(n) && n >= 3 && n <= 10 ? u.few : u.one;
+}
+
+/** «/ كرتونة» بعد السعر — المفرد دائماً (0.5). */
+export function unitSingular(unitId: string | undefined): string {
+  if (!unitId) return '';
+  if (unitId === 'other') return '';
+  return marketUnitById(unitId)?.one ?? '';
+}
+
+/** «سعر الكرتونة» — المعرّف. */
+export function unitOfForm(unitId: string | undefined): string {
+  if (!unitId) return '';
+  if (unitId === 'other') return 'الوحدة';
+  return marketUnitById(unitId)?.of ?? '';
+}
+
+/* ── أيقونات الأقسام (3.7) ── */
+export function categoryIcon(id: string, size: 14 | 16 | 20 | 24 = 24): ReactNode {
+  switch (id) {
+    case 'packaging': return <CategoryPackagingIcon size={size} />;
+    case 'food': return <CategoryFoodIcon size={size} />;
+    case 'produce': return <CategoryProduceIcon size={size} />;
+    case 'textiles': return <CategoryTextilesIcon size={size} />;
+    case 'wood': return <CategoryWoodIcon size={size} />;
+    case 'construction': return <CategoryConstructionIcon size={size} />;
+    case 'printing': return <CategoryPrintingIcon size={size} />;
+    case 'cleaning': return <CategoryCleaningIcon size={size} />;
+    case 'cosmetics': return <CategoryCosmeticsIcon size={size} />;
+    case 'tools': return <CategoryToolsIcon size={size} />;
+    case 'restaurant': return <CategoryRestaurantIcon size={size} />;
+    case 'industrial': return <CategoryIndustrialIcon size={size} />;
+    case 'store': return <CategoryStoreIcon size={size} />;
+    case 'salon': return <CategorySalonIcon size={size} />;
+    case 'tech': return <CategoryTechIcon size={size} />;
+    case 'maintenance': return <CategoryMaintenanceIcon size={size} />;
+    case 'transport': return <CategoryTransportIcon size={size} />;
+    case 'contracting': return <CategoryContractingIcon size={size} />;
+    case 'business': return <CategoryBusinessIcon size={size} />;
+    default: return <CategoryOtherIcon size={size} />;
+  }
+}
+
+/* ── ساعة الإعلان: رتبة الوقت للترتيب وفلتر النشر ── */
+const RECENT_ORDER: readonly string[] = ['الآن', 'منذ دقيقة', 'منذ ساعة', 'منذ ساعتين', 'منذ 3 ساعات', 'منذ 4 ساعات', 'منذ 5 ساعات', 'منذ 6 ساعات'];
+
+function postedRank(postedAt: string): number {
+  const r = RECENT_ORDER.indexOf(postedAt);
+  if (r >= 0) return r;
+  if (postedAt === 'أمس') return 10;
+  if (postedAt.startsWith('منذ يومين')) return 11;
+  const days = Number.parseInt(postedAt.replace(/[^\d]/g, ''), 10);
+  if (postedAt.includes('يوم') && Number.isFinite(days)) return 10 + days;
+  if (postedAt.includes('أسبوع')) return 20;
+  if (postedAt.includes('شهر')) return 32;
+  return 30; // تاريخ
+}
+
+function postedBucket(postedAt: string): 'day' | 'week' | 'month' {
+  const rank = postedRank(postedAt);
+  if (rank <= 9) return 'day';
+  if (rank <= 13) return 'week';
+  return 'month';
+}
+
+/* ── محرك الفلاتر (3.9) ── */
+export function applyMarketFilters(listings: readonly MarketListing[], filters: MarketFilters, myArea: MarketState['myArea']): MarketListing[] {
+  let out = listings.filter((l) => l.status === 'published');
+  if (filters.category) out = out.filter((l) => l.category === filters.category);
+  if (filters.sub) out = out.filter((l) => l.sub === filters.sub);
+  if (filters.locations.length) {
+    out = out.filter((l) =>
+      filters.locations.some((loc) => {
+        const [city, area] = loc.split(':');
+        if (area) return l.city === city && l.area === area;
+        return l.city === city;
+      }),
+    );
+  }
+  if (filters.delivers.length) {
+    out = out.filter((l) => {
+      const cities = Array.isArray(l.delivers) ? l.delivers : l.delivers === 'all' ? MARKET_CITY_NAMES : [];
+      return filters.delivers.some((d) => (d === 'myArea' ? myArea.city != null && (cities.includes(myArea.city) || l.city === myArea.city) : cities.includes(d)));
+    });
+  }
+  if (filters.payments.length) out = out.filter((l) => filters.payments.some((p) => l.payments.includes(p)));
+  if (filters.pricing.length) out = out.filter((l) => filters.pricing.includes(l.pricing));
+  if (filters.condition.length) out = out.filter((l) => l.condition != null && filters.condition.includes(l.condition));
+  if (filters.availability.length) out = out.filter((l) => filters.availability.includes(l.availability));
+  if (filters.postedWithin) out = out.filter((l) => postedBucket(l.postedAt) === filters.postedWithin);
+  if (filters.verifiedOnly) out = out.filter((l) => marketSupplierById(l.supplierId)?.verified ?? false);
+  if (filters.madeInJordan) out = out.filter((l) => l.madeInJordan === true);
+  // الترتيب (3.10): الأحدث، أو الأقرب (منطقتي ثم مدينتها ثم من يوصّل إليها ثم البقية)، أو الأكثر تواصلاً.
+  const rank = (l: MarketListing): number[] => {
+    if (filters.sort === 'mostContacted') return [-l.contacts30d, postedRank(l.postedAt)];
+    if (filters.sort === 'nearest') {
+      const cities = Array.isArray(l.delivers) ? l.delivers : l.delivers === 'all' ? MARKET_CITY_NAMES : [];
+      const inMyArea = myArea.city != null && l.city === myArea.city && (myArea.area == null || l.area === myArea.area);
+      const inMyCity = myArea.city != null && l.city === myArea.city;
+      const deliversToMe = myArea.city != null && cities.includes(myArea.city);
+      return [inMyArea ? 0 : inMyCity ? 1 : deliversToMe ? 2 : 3, postedRank(l.postedAt)];
+    }
+    return [postedRank(l.postedAt)];
+  };
+  const sorted = [...out].sort((a, b) => {
+    const ra = rank(a);
+    const rb = rank(b);
+    for (let i = 0; i < ra.length; i++) {
+      const d = (ra[i] ?? 0) - (rb[i] ?? 0);
+      if (d !== 0) return d;
+    }
+    return 0;
+  });
+  // «غير متوفر» و«مشغول» في آخر النتائج دائماً (3.9).
+  return [...sorted.filter((l) => l.availability === 'available' || l.availability === 'onDemand'), ...sorted.filter((l) => l.availability !== 'available' && l.availability !== 'onDemand')];
+}
+
+/** عدد الإعلانات مع فلتر واحد معدّل — أعداد القيم في ورقة الفلتر (M-05). */
+export function countWithFilter(listings: readonly MarketListing[], filters: MarketFilters, key: keyof MarketFilters, value: unknown, myArea: MarketState['myArea']): number {
+  const next: MarketFilters = { ...filters, [key]: value } as MarketFilters;
+  return applyMarketFilters(listings, next, myArea).length;
+}
+
+/** ما فلاتر الشاشة الحالية بحسب نوع القسم (3.9: الفلاتر الخاصة بنوع واحد تختفي). */
+export function marketFilterIds(categoryId: string | null): string[] {
+  const cat = categoryId ? marketCategoryById(categoryId) : null;
+  const isProduct = cat ? (cat.kind === 'both' ? true : cat.kind === 'product') : true;
+  const base = ['location', 'delivers', 'payments', 'verified', 'posted', 'pricing', 'availability'];
+  return isProduct ? [...base.slice(0, 5), 'condition', ...base.slice(5)] : base;
+}
+
+/* ── حالات الإعلان التسع (3.1) ── */
+export interface ListingStatusMeta {
+  label: string;
+  tone: 'neutral' | 'info' | 'waiting' | 'problem' | 'done';
+  icon: string;
+  tab: MarketSupplierTab | null;
+  quick: 'complete' | 'resend' | 'quickUpdate' | 'confirm' | 'republish' | 'resume' | null;
+  more: readonly string[];
+}
+
+export const LISTING_STATUS_META: Record<string, ListingStatusMeta> = {
+  draft: { label: 'مسودة', tone: 'neutral', icon: 'draft', tab: 'drafts', quick: 'complete', more: ['delete'] },
+  inReview: { label: 'قيد المراجعة', tone: 'info', icon: 'inReview', tab: 'inReview', quick: null, more: ['edit', 'toDrafts', 'delete'] },
+  needsEdits: { label: 'يحتاج تعديلاً', tone: 'waiting', icon: 'needsEdits', tab: 'needsAction', quick: 'resend', more: ['delete'] },
+  rejected: { label: 'مرفوض', tone: 'problem', icon: 'rejected', tab: 'needsAction', quick: 'resend', more: ['delete'] },
+  published: { label: 'منشور', tone: 'done', icon: 'published', tab: 'published', quick: 'quickUpdate', more: ['confirm', 'edit', 'share', 'pause', 'delete'] },
+  needsAvailability: { label: 'يحتاج تأكيد التوفر', tone: 'waiting', icon: 'needsAvailability', tab: 'needsAction', quick: 'confirm', more: ['quickUpdate', 'edit', 'pause', 'delete'] },
+  hidden: { label: 'مخفي لعدم التأكيد', tone: 'waiting', icon: 'hidden', tab: 'needsAction', quick: 'republish', more: ['edit', 'delete'] },
+  paused: { label: 'موقوف', tone: 'neutral', icon: 'paused', tab: 'paused', quick: 'resume', more: ['edit', 'delete'] },
+  pausedByAdmin: { label: 'موقوف من الإدارة', tone: 'problem', icon: 'pausedAdmin', tab: 'paused', quick: null, more: [] },
+};
+
+/** أفعال قائمة «⋯» بأسمائها (S-01). */
+export const LISTING_ACTION_LABELS: Record<string, string> = {
+  edit: 'عدّل',
+  share: 'شارك',
+  pause: 'أوقف',
+  delete: 'احذف',
+  toDrafts: 'اسحب إلى المسودات',
+  confirm: 'أكّد التوفر',
+  quickUpdate: 'تحديث سريع',
+};
+
+/** وسم البطاقة الواحد فوق الصورة (قرار 5) — أول وسائل الأسبقية. */
+export function listingCardTag(l: MarketListing, isMine: boolean): { label: string; fullLabel: string; kind: 'used' | 'jordan' | 'unavailable' | 'busy' | 'mine' } | null {
+  if (isMine) return { label: 'إعلانك', fullLabel: 'إعلانك', kind: 'mine' };
+  if (l.availability === 'temporarilyUnavailable') return { label: 'غير متوفر', fullLabel: 'غير متوفر مؤقتاً', kind: 'unavailable' };
+  if (l.availability === 'busy') return { label: 'مشغول', fullLabel: 'مشغول حالياً', kind: 'busy' };
+  if (l.condition === 'used') return { label: 'مستعمل', fullLabel: 'مستعمل', kind: 'used' };
+  if (l.madeInJordan) return { label: 'صنع في الأردن', fullLabel: 'صنع في الأردن', kind: 'jordan' };
+  return null;
+}
+
+/** وسم أيقونة (2.1.1: أيقونة الوسم StatusBadge). */
+export function cardTagIcon(kind: 'used' | 'jordan' | 'unavailable' | 'busy' | 'mine'): ReactNode {
+  switch (kind) {
+    case 'used': return <UsedIcon size={14} />;
+    case 'jordan': return <MadeInJordanIcon size={14} />;
+    case 'unavailable':
+    case 'busy': return <ProhibitIcon size={14} />;
+    default: return <AddIcon size={14} />;
+  }
+}
+
+/** الهاتف المنسق (0.5.8: «079 123 4567» بأرقام متساوية العرض). */
+export function formatPhone(p: string): string {
+  const d = p.replace(/\D/g, '');
+  if (d.length === 10) return `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}`;
+  if (d.length === 9) return `${d.slice(0, 2)} ${d.slice(2, 5)} ${d.slice(5)}`;
+  return p;
+}
+
+/** هل رقم أردني صحيح (S-05.3)؟ */
+export function isJordanianPhone(p: string): boolean {
+  const d = p.replace(/[\s-]/g, '');
+  if (!/^\d+$/.test(d)) return false;
+  if (d.length === 10 && /^07[789]/.test(d)) return true;
+  return d.length === 9 && /^0[2-6]/.test(d);
+}
+
+/** رسالة واتساب الجاهزة (10.1 — بلهجة الكلام حرفياً). */
+export function whatsappMessage(l: MarketListing, qty?: { n: number; unit: string }): string {
+  const base = `مرحبا، شفت إعلانك "${l.title}" (الإعلان ${l.id}) على سوق Micro وحابب أستفسر عنه. https://micro.app/market/listing/${l.id}`;
+  if (qty && qty.n > 0) return `${base} الكمية اللي بدي إياها تقريباً ${qty.n} ${qty.unit}.`;
+  return base;
+}
+
+/** نص المشاركة (10.2). */
+export function shareText(l: MarketListing, priceLine: string): string {
+  return `${l.title}، ${priceLine}، على سوق Micro: https://micro.app/market/listing/${l.id}`;
+}
+
+/** ساعات التواصل نصاً (M-09: «السبت إلى الخميس، 9:00 ص إلى 5:00 م»). */
+export function hoursText(l: MarketListing): string {
+  if (l.hours.mode === 'any') return 'في أي وقت';
+  const days = l.hours.days ?? [];
+  const range = `${l.hours.from ?? ''} إلى ${l.hours.to ?? ''}`;
+  if (days.length === 0) return range;
+  return `${days[0]} إلى ${days[days.length - 1]}، ${range}`;
+}
+
+/** «متاح الآن» أم «خارج ساعات التواصل» — ساعة المحاكاة 12:30. */
+export function isWithinHours(_l: MarketListing): boolean {
+  return true; // المحاكاة في ساعات العمل دائماً (12:30 ظهراً)
+}
+
+/** مدن التوصيل نصاً (M-09: «يوصّل إلى: عمان، الزرقاء»). */
+export function deliversText(l: MarketListing): string {
+  if (l.delivers === 'pickup') return 'استلام من المورد فقط';
+  if (l.delivers === 'all') return 'يوصّل إلى كل المدن';
+  return `يوصّل إلى: ${l.delivers.join('، ')}`;
+}
+
+export function servesText(l: MarketListing): string {
+  const cities = l.serves ?? [];
+  if (!cities.length) return 'يخدم في كل المدن';
+  return `يخدم في: ${cities.join('، ')}`;
+}
+
+/** إعلانات المورد المسجّل (الأصيل) — كل ما له. */
+export function mySupplierId(): string {
+  return 'aseel';
+}
+
+export function allSuppliers() {
+  return MARKET_SUPPLIERS;
+}
+
+export const MARKET_CATEGORY_LIST = MARKET_CATEGORIES;
+
+/* ── بطاقة الإعلان (2.1.1): بناء الدعائم من الإعلان ── */
+import { PriceTierIcon } from '@micro/ds';
+import type { ListingCardProps } from '@micro/ds';
+
+/** دعائم البطاقة الكاملة من الإعلان (M-01/M-03/M-04/M-11/المعاينة S-06). */
+export function marketCardProps(
+  l: MarketListing,
+  opts: {
+    saved: boolean;
+    onSave?: () => void;
+    mine?: boolean;
+    onOpen: () => void;
+    /** M-11: الوسم «تغيّر السعر» تحت السعر. */
+    priceChanged?: boolean;
+    /** M-11: البطاقة غير المتاحة مع زر «أزل». */
+    unavailableRemove?: () => void;
+    /** المعاينة (S-06): بلا ضغط ولا حفظ. */
+    preview?: boolean;
+    /** mini (شاهدتها مؤخراً وإعلانات مشابهة). */
+    mini?: boolean;
+  },
+): ListingCardProps {
+  const tag = listingCardTag(l, opts.mine ?? false);
+  const cat = marketCategoryById(l.category);
+  const unit = unitSingular(l.unit);
+  const isService = cat?.kind === 'service';
+  const price = cardPriceLine(l);
+  const unavailable = l.availability === 'temporarilyUnavailable' || l.availability === 'busy';
+  const props: ListingCardProps = {
+    label: l.title,
+    aspect: 'square',
+    icon: categoryIcon(l.category, 24),
+    supplier: marketSupplierById(l.supplierId)?.name,
+    postedAt: opts.mini ? undefined : l.postedAt,
+    delivers: opts.mini ? undefined : (l.delivers !== 'pickup' && !isService),
+    onPress: opts.preview ? undefined : opts.onOpen,
+    state: opts.preview ? 'preview' : unavailable ? 'unavailable' : 'idle',
+  };
+  if (opts.mini) {
+    props.size = 'mini';
+    if (price.byRequest) props.price = { byRequest: true };
+    else props.price = { prefix: price.prefix, amount: price.amount };
+    return props;
+  }
+  if (price.byRequest) props.price = { byRequest: true };
+  else props.price = { prefix: price.prefix, amount: price.amount, unit: unit || undefined };
+  if (!unavailable) {
+    props.lines = isService ? [`${l.area}، ${l.city}`] : [`أقل طلب: ${l.minOrderQty ?? ''} ${unitWithCount(l.minOrderQty ?? 0, l.unit)}`, `${l.area}، ${l.city}`];
+  }
+  if (tag) props.tag = { label: tag.label, fullLabel: tag.fullLabel, icon: cardTagIcon(tag.kind) };
+  if (!unavailable) props.verified = (marketSupplierById(l.supplierId)?.verified ?? false) && !opts.mine;
+  if (opts.onSave) {
+    props.saved = opts.saved;
+    props.onSave = opts.onSave;
+  }
+  // «يحتاج تأكيد التوفر» للعامة بتنبيه (3.1): سطر «قد لا يكون محدّثاً».
+  if (l.status === 'published' && l.availability !== 'temporarilyUnavailable' && l.availability !== 'busy') props.stale = false;
+  if (opts.priceChanged && !unavailable) {
+    props.notice = { label: MK.saved.priceChanged, tone: 'info', icon: <PriceTierIcon size={14} /> };
+  }
+  if (unavailable && opts.unavailableRemove) {
+    props.onRemove = opts.unavailableRemove;
+    props.tag = { label: MK.saved.unavailable, fullLabel: MK.saved.unavailable, icon: <ProhibitIcon size={14} /> };
+  }
+  return props;
+}
+
+/** سطر سعر البطاقة (3.4: خيارات بأسعار مختلفة — أقل سعر بـ«من»). */
+export function cardPriceLine(l: MarketListing): { prefix?: string; amount?: number; unit?: string; byRequest?: boolean } {
+  if (l.pricing === 'byRequest') return { byRequest: true };
+  const unit = unitSingular(l.unit);
+  if (l.pricing === 'tiered') {
+    const t = l.tiers ?? [];
+    const base = t.length ? Math.min(...t.map((x) => x.price)) : undefined;
+    const opt = l.options?.length ? Math.min(...l.options.map((o) => o.price)) : undefined;
+    const amount = base !== undefined && opt !== undefined ? Math.min(base, opt) : (opt ?? base);
+    return amount === undefined ? { byRequest: true } : { prefix: 'من', amount, unit: unit || undefined };
+  }
+  if (l.pricing === 'startsAt') {
+    const opt = l.options?.length ? Math.min(...l.options.map((o) => o.price)) : undefined;
+    const amount = opt !== undefined && l.price != null ? Math.min(l.price, opt) : (opt ?? l.price);
+    return amount === undefined ? { byRequest: true } : { prefix: MK.price.startsAt, amount };
+  }
+  const opt = l.options?.length ? Math.min(...l.options.map((o) => o.price)) : undefined;
+  const amount = opt !== undefined && l.price != null ? Math.min(l.price, opt) : (opt ?? l.price);
+  return amount === undefined ? { byRequest: true } : { amount, unit: unit || undefined };
+}
+
+/** الشبكة بعمودين (2.2.1) — فئة CSS من market.css. */
+export function MarketCardGrid({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="sim-market-grid2" role="list">
+      {children}
+    </div>
+  );
+}

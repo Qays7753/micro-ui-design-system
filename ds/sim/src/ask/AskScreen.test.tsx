@@ -1,0 +1,168 @@
+/**
+ * AskScreen (S4 / خطة 1.8) — اختبارات K2 كاملة:
+ * - K2.1: شاشة كاملة (mds-ask-panel-sheet--screen)، رقاقة السياق، وبلا
+ *   زر «ابدأ الاستماع» في المحتوى (K2.5: الصوت له مكان واحد — مربع
+ *   الكتابة)، والاسم «اسأل مايكرو» يبقى للقارئ (القرار 22).
+ * - K2.4: المحادثة الفارغة ترحيب + 4 اقتراحات، والاقتراح يُرسل مباشرة،
+ *   وسؤال مجهول يعرض 3 اقتراحات لدور المستخدم.
+ * - K2.5: الإيقاف يضيف «أوقفت الإجابة.» و«أعد السؤال» — والحقل يبقي ما
+ *   كُتب بعده.
+ * - K2.6: ورقة المحادثات السابقة — «محادثة جديدة» وصف الجلسة.
+ * - 21.1: الزائر بلا أسئلة أصلاً (availableQuestions فارغة) فلا اقتراحات.
+ */
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { useEffect } from 'react';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { SimProvider, useSimDispatch } from '../state/store';
+import { AskWatcher } from '../motion/askWatcher';
+import { AskScreen, __resetAskSession } from './AskScreen';
+import { availableQuestions, askRoleOf } from './ask';
+
+afterEach(cleanup);
+beforeEach(() => {
+  __resetAskSession();
+  window.localStorage.clear();
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+});
+afterEach(() => vi.useRealTimers());
+
+/** تركّب الشاشة داخل المخزن ويضبط الدور (الحالة الابتدائية بلا دور — شاشة
+ *  الأدوار — فالدور يُدخل بالفعل نفسه كما تفعله شاشة الأدوار). */
+function renderAskScreen(role: 'owner' | 'driver' | null = 'owner') {
+  function Harness() {
+    const dispatch = useSimDispatch();
+    useEffect(() => {
+      if (role) dispatch({ type: 'role/change', role });
+    }, []);
+    return (
+      <>
+        {/* ت17: المراقب يحسم الطلب — الشاشة وحدها لا تحسم شيئاً (كما في التطبيق) */}
+        <AskWatcher />
+        <AskScreen onDismiss={() => {}} />
+      </>
+    );
+  }
+  render(
+    <SimProvider>
+      <Harness />
+    </SimProvider>,
+  );
+}
+
+async function settle() {
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(1400);
+  });
+}
+
+function typeAndSend(q: string) {
+  const field = screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement;
+  fireEvent.change(field, { target: { value: q } });
+  const send = screen.getByRole('button', { name: 'أرسل' });
+  fireEvent.pointerDown(send, { pointerId: 1 });
+  fireEvent.pointerUp(send, { pointerId: 1 });
+}
+
+describe('AskScreen — K2 (S4، خطة 1.8)', () => {
+  test('K2.1: شاشة كاملة برقاقة السياق، وبلا زر «ابدأ الاستماع» في المحتوى', () => {
+    renderAskScreen('owner');
+    expect(document.querySelector('.mds-ask-panel-sheet--screen')).not.toBeNull();
+    // رقاقة السياق: الشاشة · المشروع · الدور
+    expect(document.querySelector('.mds-ask-context-chip')?.textContent).toContain('مالك');
+    // K2.5: الصوت له مكان واحد — لا زر استماع في المحتوى
+    expect(screen.queryByRole('button', { name: 'ابدأ الاستماع' })).toBeNull();
+    // أزرار الرأس: المحادثات السابقة + الإغلاق (K2.1)
+    expect(screen.getByRole('button', { name: 'المحادثات السابقة' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'أغلق اسأل مايكرو' })).toBeTruthy();
+    // الاسم للقارئ (القرار 22/K2.7) — عنوان الورقة «اسأل مايكرو»
+    expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('اسأل مايكرو');
+  });
+
+  test('K2.4: المحادثة الفارغة — الترحيب و4 اقتراحات لدور المالك، والاقتراح يُرسل مباشرة', async () => {
+    renderAskScreen('owner');
+    expect(
+      (document.querySelector('.mds-ask-answer-body') as HTMLElement)?.textContent,
+    ).toContain('كيف أساعدك في ورشة الياسمين للخياطة اليوم؟');
+    const chips = document.querySelectorAll('.mds-ask-suggestion');
+    expect(chips.length).toBe(4);
+    // الضغط يُرسل مباشرة (K2.4) — لا يكتب في الحقل
+    const field = screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement;
+    const first = chips[0]!.textContent!;
+    fireEvent.click(chips[0]!);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(60);
+    });
+    expect(field.value).toBe('');
+    expect(screen.getByText(first)).toBeTruthy();
+    await settle();
+    // الجواب وصل من محرك SA4 (سؤال س1 أو ما يقابله للاقتراح الأول)
+    expect(screen.queryByText('لا أعرف جواب هذا السؤال في هذه النسخة.')).toBeNull();
+  });
+
+  test('K2.5: الإيقاف أثناء التفكير يضيف «أوقفت الإجابة.» و«أعد السؤال» — والحقل يبقي ما كُتب بعده', async () => {
+    renderAskScreen('owner');
+    typeAndSend('كم دخل هذا الأسبوع؟');
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(60);
+    });
+    // busy: زر الإيقاف ظاهر (K2.5)
+    const stop = screen.getByRole('button', { name: 'أوقف الإجابة' });
+    fireEvent.pointerDown(stop, { pointerId: 1 });
+    fireEvent.pointerUp(stop, { pointerId: 1 });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(120);
+    });
+    expect(screen.getByText('أوقفت الإجابة.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'أعد السؤال' })).toBeTruthy();
+    // «يُبقي ما كُتب» (K2.5): نص كُتب بعد الإيقاف لا يمسحه «أعد السؤال»
+    const field = screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement;
+    fireEvent.change(field, { target: { value: 'سؤال جديد بعده' } });
+    fireEvent.click(screen.getByRole('button', { name: 'أعد السؤال' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(60);
+    });
+    expect((screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement).value).toBe('سؤال جديد بعده');
+  });
+
+  test('سؤال مجهول: نص الرفض و3 اقتراحات لدور المستخدم', async () => {
+    renderAskScreen('owner');
+    typeAndSend('كيف الطقس اليوم؟');
+    await settle();
+    expect(screen.getByText('لا أعرف جواب هذا السؤال في هذه النسخة.')).toBeTruthy();
+    expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(3);
+  });
+
+  test('السائق: سؤال المالية خارج صلاحياته (س9/محرك SA4)', async () => {
+    renderAskScreen('driver');
+    typeAndSend('كم دخل هذا الأسبوع؟');
+    await settle();
+    expect(screen.getByText('هذا خارج صلاحياتك في هذا المشروع.')).toBeTruthy();
+  });
+
+  test('K2.6: المحادثات السابقة — ورقة بـ«محادثة جديدة» وصف الجلسة', async () => {
+    renderAskScreen('owner');
+    typeAndSend('كم دخل هذا الأسبوع؟');
+    await settle();
+    const history = screen.getByRole('button', { name: 'المحادثات السابقة' });
+    fireEvent.pointerDown(history, { pointerId: 1 });
+    fireEvent.pointerUp(history, { pointerId: 1 });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(80);
+    });
+    expect(screen.getByText('المحادثات السابقة')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /محادثة جديدة/ })).toBeTruthy();
+    // صف الجلسة يحمل أول سؤالها — والدورة المفتوحة تحمله كذلك (اثنان)
+    expect(screen.getAllByText('كم دخل هذا الأسبوع؟').length).toBeGreaterThanOrEqual(2);
+  });
+
+  test('21.1/P15: الزائر بلا «اسأل» أصلاً — لا اقتراحات على شاشته', () => {
+    // المحرك يعرف س9 لكل دور إلا السائق (حتى الزائر) — لكن الزائر لا يصل
+    // الشاشة أصلاً (P15: بلا AskButton)، والشاشة لا تقترح له شيئاً.
+    expect(availableQuestions(askRoleOf({ role: 'guest' } as never)).length).toBe(1);
+    renderAskScreen(null);
+    expect(
+      (document.querySelector('.mds-ask-answer-body') as HTMLElement)?.textContent,
+    ).toContain('كيف أساعدك في');
+    expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
+  });
+});
