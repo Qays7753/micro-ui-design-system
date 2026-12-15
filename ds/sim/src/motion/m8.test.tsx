@@ -9,7 +9,7 @@
  */
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { usePresence } from './usePresence';
+import { usePresence } from '@micro/ds';
 import { useStaggerOnce } from './stagger';
 import { useSwipeAction } from './useSwipeAction';
 import { MotionLab } from './lab/MotionLab';

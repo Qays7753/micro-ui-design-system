@@ -13,7 +13,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useScrollRestore, scrollPositionOf } from './scrollRestore';
 import { focusNextInList } from './focusNext';
-import { usePresence } from './usePresence';
+import { usePresence } from '@micro/ds';
 
 beforeEach(() => {
   vi.useFakeTimers();

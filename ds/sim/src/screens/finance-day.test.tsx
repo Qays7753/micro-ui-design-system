@@ -201,7 +201,9 @@ describe('جولة المستخدم — المالية تعمل من أولها 
       </SimProvider>,
     );
     await press(screen.getByText('ورشة الياسمين للخياطة'));
-    await clickEl(screen.getByText(/عرض سعر ساري/));
+    // S-نقل: بطاقة العرض NextActionCard — الفعل الأساسي «افتح التوصيلة»
+    // هو الذي يفتح ورقة الكائن (الشارة نصها «عرض سعر ساري» لا زر).
+    await press(screen.getByRole('button', { name: 'افتح التوصيلة' }));
     // ورقة الكائن تُفتح على ت1 (محتوى التوصيل الكامل يأتي في وحدة التوصيل SU3)
     const sheet = document.querySelector('.mds-sheet');
     expect(sheet).toBeTruthy();

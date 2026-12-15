@@ -1,1 +1,9 @@
 Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-states/interaction/chromium | 847 interactive elements, every :active and :disabled differs from rest
+FAIL ds-states/interaction/webkit | 847 interactive elements, 1 violations
+FAIL ds-states/violation/webkit | <button> «اسأل Micro» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)
+PASS ds-states/exempt-scope-fixture | bare data-ds-exempt stays scanned; view-toggle excluded
+total: 2 ok, 2 failed
