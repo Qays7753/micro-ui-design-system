@@ -582,6 +582,9 @@ export interface ListingDraft {
 
 /** شريحة السوق. */
 export interface MarketState {
+  /** الإعلانات الحية — نسخة عميقة من MARKET_LISTINGS تطبّق عليها أفعال
+   *  المورد (S-01/S-02/S-05) وقرأتها كل شاشات التصفح. */
+  listings: import('../data/marketTypes').MarketListing[];
   filters: MarketFilters;
   /** رأس M-04 بحسب المصدر (الجدول) — null يعني الاسم الحسابي. */
   resultsTitle: string | null;
@@ -591,6 +594,8 @@ export interface MarketState {
   resultsQuery: string | null;
   /** المحفوظة (M-11) — أحدث حفظاً أولاً. */
   savedIds: string[];
+  /** سعر كل محفوظ وقت حفظه — وسم «تغيّر السعر» خلال سبعة أيام (3.2). */
+  savedPrices: Record<string, number>;
   /** شاهدتها مؤخراً (13.2) — أحدثها أولاً حتى 10. */
   seenIds: string[];
   /** منطقتي (3.8) — تُعرف من محافظة الحساب. */

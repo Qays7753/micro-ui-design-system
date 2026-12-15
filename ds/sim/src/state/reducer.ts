@@ -11,6 +11,7 @@ import { initialState, initialTasks, initialUi } from './initial';
 import { TASKS } from '../tasks/tasks';
 import type { SimAction, SimState } from './types';
 import { deliveryReducer } from '../delivery/reducer';
+import { marketReducer } from './marketReducer';
 
 const nowTime = (): string => '12:30';
 
@@ -786,7 +787,10 @@ export function reducer(state: SimState, action: SimAction): SimState {
       return deliveryReducer(state, action);
 
     default:
-      return state;
+      // S-سوق (مواصفة السوق): كل أفعال السوق في مخفّضها الخاص؛ وما تبقى
+      // (أفعال التوصيل غير المذكورة أعلاه مثل delivery/projectLocation)
+      // يبقى كما كان — لا فعل.
+      return action.type.startsWith('market/') ? marketReducer(state, action as Parameters<typeof marketReducer>[1]) : state;
   }
 }
 
