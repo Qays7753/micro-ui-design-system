@@ -390,6 +390,7 @@
     "allFiltersLabel",
     "appliedCount",
     "onAllFilters",
+    "onCellOpen",
     "onBack"
   ],
   "banned_props_jsx": [
@@ -698,6 +699,7 @@
     "allFiltersLabel": "FilterChips' 4th cell when > 4 filters (ADDENDUM-B 1أ: «كل الفلاتر»; appliedCount paints «· {N}»; opening it is the app's own full-filters screen M-06 — the library renders the cell and reports the press)",
     "appliedCount": "FilterChips' applied-filters count (ADDENDUM-B 1أ: paints «كل الفلاتر · {N}» on the 4th cell)",
     "onAllFilters": "FilterChips' «كل الفلاتر» cell press callback (ADDENDUM-B 1أ: the app opens its own full-filters screen M-06)",
+    "onCellOpen": "FilterChips' sheet-path cell press callback (P4.1 جدول 1ب, DIAGNOSIS #107/B4 round): the cell WITHOUT a menu† (or over 15 options) fires it with its FilterCell so the APP opens the filter's own sheet (M-05 multi/counts, M-08 many/search) — the dropdown path never calls it",
     "onBack": "FilterChips' Android-back callback (ADDENDUM-B 1ج + K1.3, exactly SidePanel's contract: the APP pushes the history entry at open and calls this on popstate — the library itself stores nothing)"
   },
   "unified_props_notes": {
