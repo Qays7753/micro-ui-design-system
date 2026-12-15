@@ -62,7 +62,7 @@ export function ReviewScreen() {
                   <ReviewQueueItem
                     key={item.ref + item.since}
                     label={item.line.split(' · ')[0]!}
-                    caption={item.line.split(' · ').slice(1, -1).join('\u00A0·\u00A0')}
+                    caption={item.line.split(' · ').slice(1, -1).join(' ')}
                     age={item.line.split(' · ').at(-1)}
                     unread
                                         onPress={() => dispatch({ type: 'ui/openSheet', id: `decision:${item.ref}` })}
