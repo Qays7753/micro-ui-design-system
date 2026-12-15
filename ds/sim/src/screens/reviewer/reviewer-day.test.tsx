@@ -34,7 +34,9 @@ async function reviewer(tab: 'المراجعة' | 'البلاغات' | 'السا
     </SimProvider>,
   );
   await press(screen.getByText('مراجعة المنصة'));
-  const tabEl = screen.getAllByRole('tab').find((b) => b.textContent === tab)!;
+  // القرار 49: تبويبا «المراجعة» و«البلاغات» يحملان شارة العدد، ورقمها
+  // يتقدم الاسم في نص الزر («4المراجعة») — فالمطابقة بلاحقة الاسم.
+  const tabEl = screen.getAllByRole('tab').find((b) => b.textContent?.endsWith(tab))!;
   await press(tabEl);
 }
 

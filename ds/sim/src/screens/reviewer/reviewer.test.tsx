@@ -60,7 +60,8 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
 
   test('البلاغات: ع6 with its most-common reason — the row opens أبقِ/أوقف', async () => {
     await enterReviewer();
-    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'البلاغات')!;
+    // القرار 49: شارة العدد تسبق الاسم في نص زر التبويب — المطابقة بلاحقة.
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent?.endsWith('البلاغات'))!;
     await press(tab);
     expect(screen.getByText(/قماش ساتان أبيض — لفّة 25 م/)).toBeTruthy();
     expect(screen.getByText(/السبب الأكثر تكرارًا: معلومات مضللة/)).toBeTruthy();
@@ -73,7 +74,7 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
 
   test('السائقون (A-05): كل السائقين بالدليل — الصف يفتح سجل السائق (A-06)', async () => {
     await enterReviewer();
-    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'السائقون')!;
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent?.endsWith('السائقون'))!;
     await press(tab);
     // الدليل كاملاً بحالاته (مواصفة A-05): عمر وسائد ومهند — وفلتر الحالة
     // خلية «الحالة ▾» في سطر النتيجة (الملحق ب) مختارة «مقبول» افتراضاً.
