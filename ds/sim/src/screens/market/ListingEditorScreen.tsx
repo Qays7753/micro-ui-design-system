@@ -1,0 +1,552 @@
+/**
+ * S-05/S-06 — محرر الإعلان (مواصفة السوق §7): عمق بثلاث خطوات ثم
+ * المعاينة (القرار 10). الرأس: رجوع و«الخطوة N من 3» و«✕» وشريط تقدم
+ * بأربعة أجزاء. الخطوة 1 «الإعلان»: الصور (PhotoUploader ستّة) والعنوان
+ * والقسم وخصائصه والحالة وصنع في الأردن والوصف؛ الخطوة 2 «السعر»:
+ * طريقة التسعير والوحدة وأقل طلب والمضاعف والسعر أو الشرائح
+ * (PriceTierBuilder بـ«من كمية» وأولها من أقل طلب) والخيارات؛ الخطوة 3
+ * «التعامل والتواصل»: ملخص معبأ من الإعلان السابق لمن له إعلان
+ * (القرار 10) وإلا الحقول: الموقع والتوصيل والدفع والرقم والواتساب
+ * والقناة المفضلة والساعات. S-06 المعاينة: البطاقة بحالة preview وزر
+ * العرض الكامل والنشر بحسب الثقة (3.3). S-07 الخروج بتغييرات. «التالي»
+ * يتحقق من حقول الخطوة الحالية فقط، و«احفظ كمسودة» بلا تحقق.
+ */
+import {
+  AmountField,
+  Button,
+  Checkbox,
+  Disclosure,
+  PhotoUploader,
+  PriceTierBuilder,
+  Radio,
+  TextArea,
+  TextField,
+  Toggle,
+  ActionBar,
+  ListingCard,
+  PageHeader,
+  Surface,
+} from '@micro/ds';
+import type { PhotoItem } from '@micro/ds';
+import { useMemo, useState } from 'react';
+import { useSim, useSimDispatch } from '../../state/store';
+import { MK, isJordanianPhone, marketCardProps, unitOfForm, unitSingular, unitWithCount } from './marketParts';
+import { marketUnitById } from '../../data/marketData';
+import { marketCategoryById } from '../../data/marketCategories';
+import type { ListingDraft } from '../../state/types';
+import { AddIcon, InfoIcon, ToneWaitingIcon } from '@micro/ds';
+
+/** خطأ الحقل. */
+interface FieldError {
+  text: string;
+}
+
+/** التحقق من الخطوة (S-05: حقول الخطوة الحالية وحدها عند «التالي»). */
+function step1Errors(d: ListingDraft): Record<string, FieldError> {
+  const e: Record<string, FieldError> = {};
+  if (d.photos < 1) e.photos = { text: MK.editor.photosError };
+  if (d.title.trim().length < 8) e.title = { text: MK.editor.titleError };
+  if (!d.categoryId) e.category = { text: MK.editor.categoryError };
+  const cat = d.categoryId ? marketCategoryById(d.categoryId) : undefined;
+  if (cat?.kind === 'both' && !d.otherKind) e.otherKind = { text: MK.editor.otherKindError };
+  if (cat?.subs.length && !d.sub) e.category = { text: MK.editor.categoryError };
+  const isProduct = cat ? (cat.kind === 'product' || (cat.kind === 'both' && d.otherKind === 'product')) : false;
+  if (isProduct && !d.condition) e.condition = { text: MK.editor.conditionError };
+  if (d.description.trim().length < 20) e.description = { text: MK.editor.descriptionError };
+  return e;
+}
+
+function step2Errors(d: ListingDraft): Record<string, FieldError> {
+  const e: Record<string, FieldError> = {};
+  const cat = d.categoryId ? marketCategoryById(d.categoryId) : undefined;
+  const isProduct = cat ? (cat.kind === 'product' || (cat.kind === 'both' && d.otherKind === 'product')) : true;
+  if (!d.pricing) e.pricing = { text: MK.editor.pricingError };
+  if (isProduct) {
+    if (!d.unit) e.unit = { text: MK.editor.unitError };
+    if (d.unit === 'other' && !d.unitOther.trim()) e.unit = { text: MK.editor.unitError };
+    const min = Number(d.minOrderQty);
+    if (!d.minOrderQty.trim() || !Number.isFinite(min) || min <= 0) e.minOrder = { text: MK.editor.minOrderError };
+    const mult = Number(d.multiple || '1') || 1;
+    if (Number.isFinite(min) && min % mult !== 0) e.minOrder = { text: MK.editor.multipleMustDivide(mult) };
+    if (d.pricing === 'tiered' && d.tiers.length < 2) e.tiers = { text: MK.editor.tiersMin };
+    if (d.pricing === 'fixed' && (!d.price.trim() || !(Number(d.price) > 0))) e.price = { text: MK.editor.priceError };
+  } else if (d.pricing === 'startsAt' && (!d.price.trim() || !(Number(d.price) > 0))) {
+    e.price = { text: MK.editor.priceError };
+  }
+  if (!d.availability) e.availability = { text: MK.editor.availabilityError };
+  return e;
+}
+
+function step3Errors(d: ListingDraft): Record<string, FieldError> {
+  const e: Record<string, FieldError> = {};
+  if (!d.city || !d.area) e.location = { text: MK.editor.locationError };
+  const cat = d.categoryId ? marketCategoryById(d.categoryId) : undefined;
+  const isProduct = cat ? (cat.kind === 'product' || (cat.kind === 'both' && d.otherKind === 'product')) : true;
+  if (isProduct) {
+    if (!d.pickup) e.pickup = { text: MK.editor.pickupError };
+    if (d.pickup === 'deliver' && d.deliverCities.length === 0) e.deliverCities = { text: MK.editor.deliverCitiesError };
+  }
+  if (d.payments.length === 0) e.payments = { text: MK.editor.paymentsError };
+  if (!isJordanianPhone(d.phone)) e.phone = { text: MK.editor.phoneError };
+  if (d.whatsappMode === 'other' && !isJordanianPhone(d.whatsappNumber)) e.whatsapp = { text: MK.editor.phoneError };
+  if (d.hoursMode === 'set') {
+    if (d.hoursDays.length === 0) e.hours = { text: MK.editor.hoursDaysError };
+    else if ((d.hoursFrom ?? '') >= (d.hoursTo ?? '')) e.hours = { text: MK.editor.hoursRangeError };
+  }
+  return e;
+}
+
+/** حقل الاختيار (2.2.4): TextField بوضع القراءة يفتح الورقة. */
+function PickerField({ label, value, error, onPress }: { label: string; value: string; error?: FieldError; onPress: () => void }) {
+  return (
+    <div className="sim-picker-field" onClick={onPress} onKeyDown={(e) => e.key === 'Enter' && onPress()} role="button" tabIndex={0} aria-haspopup="dialog">
+      <TextField label={label} value={value} onChange={() => undefined} readOnly state={error ? 'error' : 'idle'} caption={error?.text} />
+    </div>
+  );
+}
+
+export function ListingEditorScreen() {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const d = state.market.editor;
+  const step = state.market.editorStep;
+  const mode = state.market.editorMode;
+  const [showErrors, setShowErrors] = useState(false);
+  const [exitAsk, setExitAsk] = useState(false);
+  const [optionSheet, setOptionSheet] = useState<number | 'new' | null>(null);
+  const editing = state.market.editorEditId != null ? state.market.listings.find((l) => l.id === state.market.editorEditId) : undefined;
+  const hasPrevious = state.market.listings.some((l) => l.supplierId === 'aseel' && l.status === 'published' && l.id !== state.market.editorEditId);
+  const trusted = state.market.vendor.verification === 'verified';
+
+  const photos: PhotoItem[] = useMemo(
+    () => Array.from({ length: d?.photos ?? 0 }, (_, i) => ({ value: `p${i}`, url: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="#eceff1"/><text x="60" y="70" font-size="40" text-anchor="middle" fill="#9aa3a7">${i + 1}</text></svg>`)}` })),
+    [d?.photos],
+  );
+
+  if (d === null) return null;
+
+  const cat = d.categoryId ? marketCategoryById(d.categoryId) : undefined;
+  const isProduct = cat ? (cat.kind === 'product' || (cat.kind === 'both' && d.otherKind === 'product')) : true;
+  const errors = step === 1 ? step1Errors(d) : step === 2 ? step2Errors(d) : step3Errors(d);
+  const stepNum = step === 'preview' ? 4 : step;
+  const set = (patch: Partial<ListingDraft>) => dispatch({ type: 'market/editorField', patch });
+
+  const next = () => {
+    if (Object.keys(errors).length > 0) {
+      setShowErrors(true);
+      return;
+    }
+    setShowErrors(false);
+    if (step === 1) dispatch({ type: 'market/editorStep', step: 2 });
+    else if (step === 2) dispatch({ type: 'market/editorStep', step: 3 });
+    else if (step === 3) dispatch({ type: 'market/editorStep', step: 'preview' });
+  };
+
+  const exit = () => {
+    if (state.market.editorDirty) setExitAsk(true);
+    else dispatch({ type: 'market/editorDiscard' });
+  };
+
+  const err = (k: string): FieldError | undefined => (showErrors ? errors[k] : undefined);
+
+  const title = step === 'preview' ? MK.editor.preview : mode === 'edit' ? `${MK.editor.editPrefix}${MK.editor.step(stepNum)}` : MK.editor.step(stepNum);
+
+  return (
+    <div className="sim-screen sim-screen--editor" data-sim-screen-body="listingEditor">
+      <div className="sim-editor-bar">
+        <button
+          type="button"
+          className="sim-editor-bar__back"
+          onClick={() => {
+            if (step === 1) exit();
+            else if (step === 'preview') dispatch({ type: 'market/editorStep', step: 3 });
+            else if (step === 2) dispatch({ type: 'market/editorStep', step: 1 });
+            else dispatch({ type: 'market/editorStep', step: 2 });
+          }}
+        >
+          رجوع
+        </button>
+        <p className="sim-editor-bar__title">{title}</p>
+        <button type="button" className="sim-editor-bar__close" onClick={exit} aria-label="إغلاق">
+          ✕
+        </button>
+      </div>
+      {/* شريط التقدم بأربعة أجزاء (ح22). */}
+      <div className="sim-editor-progress" role="progressbar" aria-valuenow={stepNum} aria-valuemin={1} aria-valuemax={4}>
+        {[1, 2, 3, 4].map((i) => (
+          <span key={i} className={`sim-editor-progress__part${i <= stepNum ? ' is-done' : ''}`} />
+        ))}
+      </div>
+
+      {/* ملاحظة الإدارة على الخطوة المعنية (يحتاج تعديلاً/مرفوض). */}
+      {editing?.adminNote && (step === 1 || showErrors) ? (
+        <div className="sim-editor-note">
+          <ToneWaitingIcon size={20} /> {MK.editor.adminNote(editing.adminNote)}
+        </div>
+      ) : null}
+
+      <div className="sim-screen__body sim-editor-body">
+        {step === 1 ? (
+          <>
+            <PageHeader label={MK.editor.stepNames[1]} />
+            <div className="sim-editor-photos">
+              <PhotoUploader
+                label={MK.editor.photos}
+                items={photos}
+                max={6}
+                onChange={(items) => set({ photos: items.length })}
+              />
+              {/* المحاكاة بلا ملفات: بلاطة إضافة بعدد الصور. */}
+              <div className="sim-editor-photos__tools">
+                <Button variant="secondary" size="sm" onPress={() => set({ photos: Math.min((d.photos ?? 0) + 1, 6) })}>
+                  <AddIcon size={16} /> أضف صورة ({d.photos})
+                </Button>
+                {d.photos > 0 ? (
+                  <Button variant="text" size="sm" onPress={() => set({ photos: d.photos - 1 })}>
+                    أزل الأخيرة
+                  </Button>
+                ) : null}
+                {err('photos') ? <p className="sim-editor-error">{err('photos')?.text}</p> : null}
+              </div>
+            </div>
+            <TextField
+              label={MK.editor.titleField}
+              value={d.title}
+              onChange={(v) => set({ title: v })}
+              placeholder={MK.editor.titlePlaceholder}
+              state={err('title') ? 'error' : 'idle'}
+              caption={err('title')?.text ?? `${d.title.length}/80`}
+            />
+            <PickerField
+              label={MK.editor.categoryField}
+              value={cat ? (d.sub ? `${cat.name} · ${d.sub}` : cat.name) : ''}
+              error={err('category')}
+              onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-category-picker' })}
+            />
+            {cat?.kind === 'both' ? (
+              <Radio
+                label={MK.editor.otherKindField}
+                items={[
+                  { value: 'product', label: MK.editor.product },
+                  { value: 'service', label: MK.editor.service },
+                ]}
+                value={d.otherKind ?? undefined}
+                onChange={(v) => set({ otherKind: v as 'product' | 'service' })}
+              />
+            ) : null}
+            {isProduct ? (
+              <>
+                <Radio
+                  label={MK.editor.conditionField}
+                  items={[
+                    { value: 'new', label: MK.condition.new },
+                    { value: 'used', label: MK.condition.used },
+                  ]}
+                  value={d.condition ?? undefined}
+                  onChange={(v) => set({ condition: v as 'new' | 'used' })}
+                />
+                <Toggle label={MK.editor.jordanField} selected={d.madeInJordan} onChange={(v) => set({ madeInJordan: v })} />
+              </>
+            ) : null}
+            <TextArea
+              label={MK.editor.descriptionField}
+              value={d.description}
+              onChange={(v) => set({ description: v })}
+              caption={err('description')?.text ?? (isProduct ? MK.editor.descriptionHelpProduct : MK.editor.descriptionHelpService)}
+              state={err('description') ? 'error' : 'idle'}
+            />
+          </>
+        ) : null}
+
+        {step === 2 ? (
+          <>
+            <PageHeader label={MK.editor.stepNames[2]} />
+            <Radio
+              label={MK.editor.pricingField}
+              items={
+                isProduct
+                  ? [
+                      { value: 'fixed', label: `${MK.pricing.fixed} — ${MK.editor.pricingFixedHelp}` },
+                      { value: 'tiered', label: `${MK.pricing.tiered} — ${MK.editor.pricingTieredHelp}` },
+                      { value: 'byRequest', label: `${MK.pricing.byRequest} — ${MK.editor.pricingByRequestHelp}` },
+                    ]
+                  : [
+                      { value: 'fixed', label: `${MK.pricing.fixed} — سعر واحد للخدمة` },
+                      { value: 'startsAt', label: `${MK.pricing.startsAt} — ${MK.editor.pricingStartsAtHelp}` },
+                      { value: 'byRequest', label: `${MK.pricing.byRequest} — ${MK.editor.pricingByRequestHelp}` },
+                    ]
+              }
+              value={d.pricing ?? undefined}
+              onChange={(v) => set({ pricing: v as ListingDraft['pricing'] })}
+            />
+            {err('pricing') ? <p className="sim-editor-error">{err('pricing')?.text}</p> : null}
+            {isProduct ? (
+              <>
+                <PickerField
+                  label={MK.editor.unitField}
+                  value={d.unit === 'other' ? `أخرى: ${d.unitOther}` : (marketUnitById(d.unit ?? '') ? `${unitSingular(d.unit ?? '')}` : '')}
+                  error={err('unit')}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-unit-picker' })}
+                />
+                <TextField
+                  label={MK.editor.minOrderField}
+                  value={d.minOrderQty}
+                  onChange={(v) => set({ minOrderQty: v })}
+                  caption={err('minOrder')?.text ?? `ب${unitOfForm(d.unit ?? '') || 'الوحدة'}`}
+                  state={err('minOrder') ? 'error' : 'idle'}
+                  inputMode="decimal"
+                />
+                <TextField label={MK.editor.multipleField} value={d.multiple} onChange={(v) => set({ multiple: v })} caption={MK.editor.multipleHelp} inputMode="decimal" />
+              </>
+            ) : null}
+            {d.pricing === 'fixed' ? (
+              <AmountField label={isProduct ? `سعر ${unitOfForm(d.unit ?? '') || 'الوحدة'}` : MK.editor.priceServiceField} value={d.price} onChange={(v) => set({ price: v })} caption={err('price')?.text} state={err('price') ? 'error' : 'idle'} />
+            ) : null}
+            {d.pricing === 'startsAt' ? (
+              <AmountField label={MK.editor.priceStartsAtField} value={d.price} onChange={(v) => set({ price: v })} caption={err('price')?.text} state={err('price') ? 'error' : 'idle'} />
+            ) : null}
+            {d.pricing === 'tiered' && isProduct ? (
+              <>
+                <PriceTierBuilder
+                  label={MK.editor.tiers}
+                  unit={unitWithCount(Number(d.minOrderQty || '1'), d.unit ?? undefined)}
+                  items={d.tiers.map((t, i) => ({ value: `t${i}`, from: t.from, price: t.price }))}
+                  onChange={(items) =>
+                    set({
+                      tiers: items.map((t) => ({ from: t.from, price: Number(t.price) })),
+                    })
+                  }
+                  model="from"
+                  firstFrom={Number(d.minOrderQty || '1')}
+                  minItems={2}
+                  maxItems={6}
+                />
+                {err('tiers') ? <p className="sim-editor-error">{err('tiers')?.text}</p> : null}
+              </>
+            ) : null}
+            {d.pricing === 'byRequest' ? (
+              <TextField label={MK.editor.priceNoteField} value={d.priceNote} onChange={(v) => set({ priceNote: v })} placeholder={MK.editor.priceNotePlaceholder} />
+            ) : null}
+            <Radio
+              label={MK.editor.availabilityField}
+              items={
+                isProduct
+                  ? [
+                      { value: 'available', label: MK.availability.available },
+                      { value: 'onDemand', label: MK.availability.onDemand },
+                      { value: 'temporarilyUnavailable', label: MK.availability.temporarilyUnavailable },
+                    ]
+                  : [
+                      { value: 'available', label: MK.availability.availableService },
+                      { value: 'busy', label: MK.availability.busy },
+                    ]
+              }
+              value={d.availability ?? undefined}
+              onChange={(v) => set({ availability: v as ListingDraft['availability'] })}
+            />
+            {err('availability') ? <p className="sim-editor-error">{err('availability')?.text}</p> : null}
+            {isProduct ? (
+              <Disclosure label={MK.editor.optionsTitle} caption={String(d.options.length)}>
+                <div className="sim-rows">
+                  {d.options.map((o, i) => (
+                    <p key={o.name} className="sim-market-option">
+                      <span className="sim-market-option__name">{o.name}</span>
+                      <span>{(o.price / 1000).toFixed(3)} د</span>
+                      <button type="button" onClick={() => setOptionSheet(i)}>
+                        عدّل
+                      </button>
+                    </p>
+                  ))}
+                </div>
+                <Button variant="secondary" onPress={() => setOptionSheet('new')}>
+                  <AddIcon size={16} /> {MK.editor.addOption}
+                </Button>
+              </Disclosure>
+            ) : null}
+          </>
+        ) : null}
+
+        {step === 3 ? (
+          <>
+            <PageHeader label={MK.editor.stepNames[3]} />
+            {hasPrevious && !state.market.editorDirty ? (
+              /* القرار 10: ملخص معبأ من الإعلان السابق قابل للتعديل. */
+              <div className="sim-editor-summary">
+                <div className="sim-editor-note">
+                  <InfoIcon size={20} /> {MK.editor.summaryBanner}
+                </div>
+                <Surface>
+                  <p className="sim-editor-summary__group">{MK.editor.summaryGroups.place}</p>
+                  <p className="sim-editor-summary__value">{`${d.area ?? ''}، ${d.city ?? ''} · ${d.pickup === 'pickup' ? MK.editor.pickupOnly : `${MK.editor.deliverToField}: ${d.deliverCities.join('، ')}`}`}</p>
+                  <p className="sim-editor-summary__group">{MK.editor.summaryGroups.payment}</p>
+                  <p className="sim-editor-summary__value">{d.payments.map((p) => MK.payments[p]).join(' · ')}</p>
+                  <p className="sim-editor-summary__group">{MK.editor.summaryGroups.contact}</p>
+                  <p className="sim-editor-summary__value">{`${d.phone} · ${d.whatsappMode === 'none' ? 'بلا واتساب' : 'واتساب'} · ${MK.editor.hoursAny}`}</p>
+                  <Button variant="text" size="sm" onPress={() => dispatch({ type: 'market/editorField', patch: {} })}>
+                    {MK.editor.editGroup}
+                  </Button>
+                </Surface>
+              </div>
+            ) : (
+              <>
+                <PickerField label={MK.editor.locationField} value={d.city ? `${d.area ?? ''}، ${d.city}` : ''} error={err('location')} onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-location:picker' })} />
+                {isProduct ? (
+                  <>
+                    <Radio
+                      label={MK.editor.pickupField}
+                      items={[
+                        { value: 'deliver', label: MK.editor.deliver },
+                        { value: 'pickup', label: MK.editor.pickupOnly },
+                      ]}
+                      value={d.pickup ?? undefined}
+                      onChange={(v) => set({ pickup: v as 'deliver' | 'pickup' })}
+                    />
+                    {d.pickup === 'deliver' ? (
+                      <PickerField label={MK.editor.deliverToField} value={d.deliverCities.join('، ')} error={err('deliverCities')} onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-location:cities' })} />
+                    ) : null}
+                  </>
+                ) : (
+                  <PickerField label={MK.editor.servesInField} value={d.deliverCities.join('، ')} error={err('deliverCities')} onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-location:cities' })} />
+                )}
+                <div className="sim-editor-payments">
+                  {(['cash', 'cliq', 'credit', 'cheque'] as const).map((p) => (
+                    <Checkbox key={p} label={MK.payments[p]} selected={d.payments.includes(p)} onChange={(v) => set({ payments: v ? [...d.payments, p] : d.payments.filter((x) => x !== p) })} />
+                  ))}
+                </div>
+                {err('payments') ? <p className="sim-editor-error">{err('payments')?.text}</p> : null}
+                <TextField label={MK.editor.phoneField} value={d.phone} onChange={(v) => set({ phone: v })} state={err('phone') ? 'error' : 'idle'} caption={err('phone')?.text} inputMode="tel" />
+                <Radio
+                  label={MK.editor.whatsappField}
+                  items={[
+                    { value: 'same', label: MK.editor.whatsappSame },
+                    { value: 'other', label: MK.editor.whatsappOther },
+                    { value: 'none', label: MK.editor.whatsappNone },
+                  ]}
+                  value={d.whatsappMode ?? undefined}
+                  onChange={(v) => set({ whatsappMode: v as ListingDraft['whatsappMode'] })}
+                />
+                {d.whatsappMode === 'other' ? <TextField label={MK.editor.whatsappNumberField} value={d.whatsappNumber} onChange={(v) => set({ whatsappNumber: v })} state={err('whatsapp') ? 'error' : 'idle'} caption={err('whatsapp')?.text} inputMode="tel" /> : null}
+                <Radio
+                  label={MK.editor.channelField}
+                  items={[
+                    { value: 'call', label: 'الاتصال' },
+                    { value: 'whatsapp', label: MK.details.whatsapp },
+                  ]}
+                  value={d.preferredChannel ?? undefined}
+                  onChange={(v) => set({ preferredChannel: v as 'call' | 'whatsapp' })}
+                />
+                <p className="sim-editor-help">{MK.editor.channelHelp}</p>
+                <Radio
+                  label={MK.editor.hoursField}
+                  items={[
+                    { value: 'any', label: MK.editor.hoursAny },
+                    { value: 'set', label: MK.editor.hoursSet },
+                  ]}
+                  value={d.hoursMode ?? undefined}
+                  onChange={(v) => set({ hoursMode: v as 'any' | 'set' })}
+                />
+                {d.hoursMode === 'set' ? (
+                  <div className="sim-editor-hours">
+                    <div className="sim-editor-hours__days">
+                      {['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'].map((day) => (
+                        <Checkbox key={day} label={day} selected={d.hoursDays.includes(day)} onChange={(v) => set({ hoursDays: v ? [...d.hoursDays, day] : d.hoursDays.filter((x) => x !== day) })} />
+                      ))}
+                    </div>
+                    <div className="sim-editor-hours__range">
+                      <TextField label="من" value={d.hoursFrom ?? ''} onChange={(v) => set({ hoursFrom: v })} placeholder="9:00 ص" />
+                      <TextField label="إلى" value={d.hoursTo ?? ''} onChange={(v) => set({ hoursTo: v })} placeholder="5:00 م" />
+                    </div>
+                    {err('hours') ? <p className="sim-editor-error">{err('hours')?.text}</p> : null}
+                  </div>
+                ) : null}
+              </>
+            )}
+          </>
+        ) : null}
+
+        {step === 'preview' ? (
+          <div className="sim-editor-preview">
+            <PageHeader label={MK.editor.preview} />
+            <p className="sim-editor-preview__label">{MK.editor.previewInMarket}</p>
+            <div className="sim-editor-preview__card">
+              <ListingCard
+                {...marketCardProps(
+                  {
+                    id: 'معاينة',
+                    supplierId: 'aseel',
+                    title: d.title,
+                    photos: d.photos,
+                    category: d.categoryId ?? 'other',
+                    sub: d.sub ?? '',
+                    otherKind: d.otherKind ?? undefined,
+                    condition: d.condition ?? undefined,
+                    madeInJordan: d.madeInJordan || undefined,
+                    description: d.description,
+                    pricing: d.pricing ?? 'byRequest',
+                    unit: d.unit === 'other' ? undefined : (d.unit ?? undefined),
+                    unitOther: d.unit === 'other' ? d.unitOther : undefined,
+                    minOrderQty: d.minOrderQty ? Number(d.minOrderQty) : undefined,
+                    multiple: d.multiple ? Number(d.multiple) || 1 : 1,
+                    price: d.price ? Number(d.price) : undefined,
+                    tiers: d.tiers,
+                    priceNote: d.priceNote || undefined,
+                    availability: d.availability ?? 'available',
+                    options: d.options,
+                    city: d.city ?? 'عمان',
+                    area: d.area ?? 'أخرى',
+                    delivers: d.pickup === 'pickup' ? 'pickup' : d.deliverCities.length ? d.deliverCities : 'all',
+                    payments: d.payments,
+                    phone: d.phone,
+                    whatsapp: d.whatsappMode !== 'none',
+                    preferredChannel: (d.preferredChannel as 'call' | 'whatsapp') ?? 'call',
+                    hours: { mode: d.hoursMode ?? 'any' },
+                    status: 'published',
+                    views: 0,
+                    contacts30d: 0,
+                    saves: 0,
+                    postedAt: 'الآن',
+                  },
+                  { saved: false, preview: true, onOpen: () => undefined },
+                )}
+              />
+            </div>
+            <Button variant="secondary" onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-preview' })}>
+              {MK.editor.showFull}
+            </Button>
+            <p className="sim-editor-preview__line">{trusted ? MK.editor.submitLineTrusted : MK.editor.submitLineVerify(d.phone || '0791234567')}</p>
+          </div>
+        ) : null}
+      </div>
+
+      {/* ActionBar: احفظ كمسودة + التالي (أو النشر في المعاينة). */}
+      {step !== 'preview' ? (
+        <ActionBar label={MK.editor.next} onPress={next} caption={MK.editor.saveDraft} onRetry={() => dispatch({ type: 'market/editorDraftSave' })} />
+      ) : (
+        <ActionBar
+          label={trusted ? MK.editor.submitTrusted : MK.editor.submitReview}
+          onPress={() => dispatch({ type: 'market/editorSubmit' })}
+          caption={MK.editor.saveDraft}
+          onRetry={() => dispatch({ type: 'market/editorDraftSave' })}
+        />
+      )}
+
+      {/* S-07: الخروج بتغييرات — ثلاثة أزرار. */}
+      {exitAsk ? (
+        <div className="sim-editor-exit" role="dialog" aria-label={MK.editor.exitTitle}>
+          <p className="sim-editor-exit__title">{MK.editor.exitTitle}</p>
+          <Button variant="primary" onPress={() => dispatch({ type: 'market/editorDraftSave' })}>
+            {MK.editor.exitSave}
+          </Button>
+          <Button variant="secondary" onPress={() => setExitAsk(false)}>
+            {MK.editor.exitContinue}
+          </Button>
+          <Button variant="text" onPress={() => dispatch({ type: 'market/editorDiscard' })}>
+            {MK.editor.exitDiscard}
+          </Button>
+        </div>
+      ) : null}
+      <span hidden>{optionSheet}</span>
+    </div>
+  );
+}
+
