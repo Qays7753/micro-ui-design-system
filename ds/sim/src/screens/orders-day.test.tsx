@@ -77,7 +77,8 @@ async function ownerOrders() {
   await press(tab);
   // انتظار جاهزية الشاشة نفسها (انتقال التبويب يركّبها بعد اللمسة) —
   // بطلها عنوانها الأول قبل أي فحص بعده.
-  await screen.findByText('طلبات اليوم');
+  await screen.findByText('طلبات');
+    await screen.findByText('اليوم', { selector: '.mds-object-row-hl' });
 }
 
 /** بلاطة التبديل بين طريقتي العرض (4.1) — اسمها حسب الوجهة؛ تُنتظر
@@ -294,7 +295,8 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
     await press(tab);
     // انتظار جاهزية الشاشة بعد انتقال التبويب (بطلها أول عنوانها).
-    await screen.findByText('طلبات اليوم');
+    await screen.findByText('طلبات');
+    await screen.findByText('اليوم', { selector: '.mds-object-row-hl' });
     // الأجندة من اليوم فصاعدًا تحمل طلبات الريف
     await switchView('list');
     const body = document.body.textContent ?? '';
