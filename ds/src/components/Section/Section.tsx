@@ -16,6 +16,7 @@
 import { usePress } from '../../lib/use-press';
 import { ForwardIcon } from '../../icons';
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
 import type { SectionProps } from './Section.types';
 import './Section.css';
@@ -47,7 +48,12 @@ export function Section({
   return (
     <section ref={ref} id={id} style={style} className={classes} data-ds-check="section" {...rest}>
       <header className="mds-section-header">
-        <h2 className="mds-section-title mds-type-title-section">{label}</h2>
+        <h2 className="mds-section-title mds-type-title-section">
+          {/* R3 (check 21): the label («27/11» — a calendar day header,
+              decision 36) — its date digits ride the shared LTR
+              isolation like the rest of the row components. */}
+          {IsolatedText({ text: label })}
+        </h2>
         {caption !== undefined ? (
           <span
             className={['mds-section-count', countTone === 'waiting' ? 'mds-section-count--waiting' : '', captionSwap.n !== null ? 'mds-value-swap' : '']

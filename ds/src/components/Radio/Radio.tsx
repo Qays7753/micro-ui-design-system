@@ -21,6 +21,7 @@
  */
 import { useId, useRef } from 'react';
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import { useFlipRows } from '../../motion/use-flip-rows';
 import { useExpandInPlace } from '../../motion/use-expand-in-place';
 import type { RadioOption, RadioProps } from './Radio.types';
@@ -71,7 +72,10 @@ function RadioRow({
           <span className="mds-radio-dot" />
         </span>
         <span className="mds-radio-text mds-control-text">
-          <span className="mds-radio-row-label mds-type-body">{item.label}</span>
+          {/* R3 (check 21): the option's label («الهوية — تنتهي
+              01/05/2027») — its date digits ride the shared LTR
+              isolation; the Arabic words stay outside it. */}
+          <span className="mds-radio-row-label mds-type-body">{IsolatedText({ text: item.label })}</span>
           {item.caption ? (
             <span className="mds-radio-caption mds-type-caption">{item.caption}</span>
           ) : null}
@@ -119,7 +123,10 @@ export function Radio({
 
   return (
     <div ref={ref} id={id} style={style} className={classes} data-ds-check="radio" {...rest}>
-      <span className="mds-radio-label mds-type-label">{label}</span>
+      {/* R3 (check 21): the group's label («الهوية — تنتهي 01/05/2027»
+          — the driver docs review shape) — its date digits ride the
+          shared LTR isolation; the aria-label keeps the raw string. */}
+      <span className="mds-radio-label mds-type-label">{IsolatedText({ text: label })}</span>
       <div className="mds-radio-surface" role="radiogroup" aria-label={label} ref={surfaceRef}>
         {items.map((item) => (
           <RadioRow

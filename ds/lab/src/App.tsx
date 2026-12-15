@@ -2407,6 +2407,22 @@ export function App() {
             <span className="lab-label">{t('state.emptySection')}</span>
             <Section label={t('title.needsYou')} onPress={() => setAllOpen(true)} />
           </div>
+          {/* R3 (DIAGNOSIS #106): a DATE label («27/11» — the calendar day
+              header, decision 36) — its digits ride the shared LTR
+              isolation. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.customRow')}</span>
+            <Section label="27/11" caption={2}>
+              <Surface>
+                <Well>
+                  <div className="lab-row-entity">
+                    <span className="lab-name">{parties[0]}</span>
+                    <Money value={amounts[0]} />
+                  </div>
+                </Well>
+              </Surface>
+            </Section>
+          </div>
         </section>
 
         {/* ---- HeroSurface (BRIEF 1.5 + 23.8 + 23.25): the screen's single hero ---- */}
@@ -3500,6 +3516,20 @@ export function App() {
               onChange={setAvail}
             />
           </div>
+          {/* R3 (DIAGNOSIS #106): the group label carrying a date — the
+              digits ride the shared LTR isolation (the driver docs review
+              shape: «الهوية — تنتهي 01/05/2027»), and the options stay
+              plain words as in the review screen. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.driver')}</span>
+            <Radio
+              label="الهوية — تنتهي 01/05/2027"
+              items={[
+                { value: 'accepted', label: 'مقبولة' },
+                { value: 'rejected', label: 'مرفوضة' },
+              ]}
+            />
+          </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.errorRow')}</span>
             <Radio
@@ -4503,9 +4533,22 @@ export function App() {
               <ActivityLog items={[]} state="loading" />
             </div>
           </div>
+          {/* R3 (DIAGNOSIS #106): dated day headers — the digits ride the
+              shared LTR isolation, and every header rides visibly (three
+              events, no Disclosure). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('state.customRow')}</span>
+            <div style={{ maxWidth: '328px' }}>
+              <ActivityLog
+                items={[
+                  { day: 'الجمعة 27/11/2026', text: 'السائق استلم الحجز', time: '7:30 ص' },
+                  { day: 'الجمعة 27/11/2026', text: 'أنت أكّدت الجلب', time: '9:05 ص' },
+                  { day: 'السبت 28/11/2026', text: 'الطلب في الطريق', time: '11:40 ص' },
+                ]}
+              />
+            </div>
+          </div>
         </section>
-
-        {/* ---- LinkedObjects (ADDENDUM §3.6): the linked objects ---- */}
         <section className="lab-section" id="linked-objects">
           <h2 className="lab-title">{t('lab.h.linkedObjects')}<span className="lab-tech">{t('title.linkedObjects')}</span></h2>
           <p className="lab-note">{t('lab.linkedObjectsHint')}</p>

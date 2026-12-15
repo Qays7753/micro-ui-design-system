@@ -124,4 +124,24 @@ describe('Section (BRIEF 9.2, 23.24(16), owner decision 2026-11-25)', () => {
     );
     expect(container.querySelector('[data-ds-check="section"]')).not.toBeNull();
   });
+
+  it('R3 (DIAGNOSIS #106): a date label («27/11» — a calendar day header, decision 36) isolates its digits LTR', () => {
+    const { container } = render(
+      <Section label="27/11">
+        <p>{BODY}</p>
+      </Section>,
+    );
+    const title = container.querySelector('.mds-section-title');
+    const bdi = title?.querySelector('bdi.mds-isolated-value');
+    expect(bdi?.getAttribute('dir')).toBe('ltr');
+    expect(bdi?.textContent).toBe('27/11');
+    expect(title?.textContent).toBe('27/11');
+    // a word-only label rides no bdi at all
+    const plain = render(
+      <Section label={TITLE}>
+        <p>{BODY}</p>
+      </Section>,
+    );
+    expect(plain.container.querySelector('.mds-section-title bdi')).toBeNull();
+  });
 });

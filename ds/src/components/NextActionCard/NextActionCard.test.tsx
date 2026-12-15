@@ -136,4 +136,21 @@ describe('NextActionCard label line (ت8, B3)', () => {
     const card = container.querySelector('.mds-next-action-card')!;
     expect(card.firstElementChild!.className).toContain('mds-status-badge');
   });
+
+  it('R3 (DIAGNOSIS #106): the sentence isolates its date/time digits LTR («الجلب 27/11/2026 الساعة 7:30 ص»)', () => {
+    const { container } = render(
+      <NextActionCard
+        status={{ label: 'مؤكد', tone: 'waiting' }}
+        sentence="الجلب 27/11/2026 الساعة 7:30 ص"
+      />,
+    );
+    const h3 = container.querySelector('.mds-next-action-sentence');
+    const bdis = h3?.querySelectorAll('bdi.mds-isolated-value');
+    expect(bdis?.length).toBe(2);
+    expect(bdis?.[0].getAttribute('dir')).toBe('ltr');
+    expect(bdis?.[0].textContent).toBe('27/11/2026');
+    expect(bdis?.[1].textContent).toBe('7:30');
+    expect(h3?.textContent).toContain('الجلب ');
+    expect(h3?.textContent).toContain('الساعة ');
+  });
 });
