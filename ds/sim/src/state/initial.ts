@@ -6,7 +6,8 @@ import { DEBTS, DELIVERIES, DRIVERS, LISTINGS, MOVEMENTS, NOTIFICATIONS, ORDERS,
 import type { SimState, TasksState, UiState } from './types';
 import type { DeliveryUiState, DriverApplyState, DriverPriceBook } from '../delivery/types';
 import type { AdminState, MarketState, ListingDraft } from './types';
-import { SEED_SAVED, SEEN_RECENT } from '../data/marketData';
+import { SEED_SAVED, SEEN_RECENT, MARKET_LISTINGS } from '../data/marketData';
+import type { MarketListing } from '../data/marketTypes';
 import { todayISO } from './clock';
 
 export function initialUi(): UiState {
@@ -163,12 +164,17 @@ export function emptyListingDraft(): ListingDraft {
  * من محافظة الحساب (3.8: عمّان ← عمان بلا سؤال)، وبلا فلاتر. */
 export function initialMarket(): MarketState {
   return {
+    // نسخة عميقة من الإعلانات (المخفض يعدّلها فلا تُمَسّ الثوابت).
+    listings: MARKET_LISTINGS.map(deepListing) as MarketListing[],
     filters: initialMarketFilters(),
     resultsTitle: null,
     resultsScope: 'latest',
     resultsSupplierId: null,
     resultsQuery: null,
     savedIds: [...SEED_SAVED],
+    // سعر وقت الحفظ: 20932 حُفظ بـ26.500 د والسعر الآن 27.500 د — وسم
+    // «تغيّر السعر» في المحفوظة (3.2: خلال سبعة أيام).
+    savedPrices: { '20932': 26500 } as Record<string, number>,
     seenIds: [...SEEN_RECENT],
     myArea: { city: 'عمان', area: null },
     supplierTab: 'published',
@@ -186,6 +192,19 @@ export function initialMarket(): MarketState {
     installPromptShown: false,
     reported: [],
     contactedToday: [],
+  };
+}
+
+/** نسخة عميقة لإعلان سوق (الشرائح والخيارات مصفوفات حية). */
+function deepListing(l: MarketListing): MarketListing {
+  return {
+    ...l,
+    tiers: l.tiers?.map((t) => ({ ...t })),
+    options: l.options?.map((o) => ({ ...o })),
+    payments: [...l.payments],
+    delivers: Array.isArray(l.delivers) ? [...l.delivers] : l.delivers,
+    serves: l.serves ? [...l.serves] : undefined,
+    hours: { ...l.hours, days: l.hours.days ? [...l.hours.days] : undefined },
   };
 }
 
