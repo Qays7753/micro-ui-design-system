@@ -635,7 +635,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
       >
         <SheetBody>
           <Surface>
-            <ObjectRow label={kindLine} caption={`التاريخ\u00A0·\u00A0${whenLine(movement.date, movement.time)}`} value={<Money value={moneyText(movement.amount)} />} />
+            <ObjectRow label={kindLine} caption={`التاريخ ${whenLine(movement.date, movement.time)}`} value={<Money value={moneyText(movement.amount)} />} />
             <ObjectRow label={movement.party ?? '—'} caption={movement.party ? 'الطرف' : 'الطرف: —'} />
             <ObjectRow label={movement.note || '—'} caption={movement.note ? 'الوصف' : 'الوصف: —'} />
             {movement.linkedOrderId ? <ObjectRow label={`طلب ${movement.linkedOrderId}`} caption="مرتبط بـ" /> : null}

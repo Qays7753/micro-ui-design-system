@@ -228,7 +228,7 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
                 <ObjectRow
                   key={`${rev.reviewer}-${rev.date}`}
                   label={rev.text}
-                  caption={`${rev.reviewer}\u00A0·\u00A0${rev.date}`}
+                  caption={`${rev.reviewer} ${rev.date}`}
                   trailing={<RatingStars mode="display" value={rev.stars} />}
                 />
               ))}

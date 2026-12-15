@@ -711,11 +711,12 @@ export function ordersTodayTile(s: SimState): { count: number; next: string | nu
 export function whenLine(date: string | null | undefined, time: string | null | undefined): string {
   const d = dateDisplay(date);
   const t = time12(time);
-  // C2.4/البند 104 (الفحص 9): الفاصل ملحم بما قبله وبما بعده nbsp —
-  // الاستعمالات كلها في أعمدة ضيقة (وقت الصف وcaption الصندوق) والالتفاف
-  // عند الفاصل كان يترك «·» على حافة سطر مرسوم؛ والتاريخ والوقت يعزلهما
-  // المضيف (IsolatedText داخل صفوف المكتبة أو من جهتي في FundCard).
-  if (d && t) return `${d}\u00A0·\u00A0${t}`;
+  // البند 104/الفحص 9: بلا فاصل «·» بين التاريخ والوقت — العمود الزمني في
+  // الصفوف ضيق (100-148px على f200) وأي زوج ملحم nbsp يكسره
+  // overflow-wrap:anywhere عند حدود العناصر أو يفيض (قياس الجولة)؛ والمسافة
+  // العادية تلتف نظيفة: التاريخ سطراً والوقت تحته. كلاهما معزول LTR عند
+  // المضيف (صفوف المكتبة تعزل time داخلياً، وFundCard من جهتي).
+  if (d && t) return `${d} ${t}`;
   if (d) return d;
   if (t) return t;
   return '—';

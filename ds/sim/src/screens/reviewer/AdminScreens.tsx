@@ -227,7 +227,7 @@ export function AdminDriverRequestsScreen() {
                     <ObjectRow
                       key={a.id}
                       label={a.name}
-                      caption={`مقدّم ${a.since}\u00A0·\u00A0${a.vehicleKind}\u00A0·\u00A0${a.region}`}
+                      caption={`مقدّم ${a.since} ${a.vehicleKind} ${a.region}`}
                       trailing={
                         duplicateOf(a.phone, a.plate, state, a.id) ? (
                           <StatusBadge tone="problem" label="تكرار" />
@@ -646,7 +646,7 @@ export function AdminDriverRecordScreen() {
                 <ObjectRow
                   key={b.id}
                   label={`الحجز ${bookingNumber(b.id)}`}
-                  caption={`${projectNameOf(b)}\u00A0·\u00A0${dayDisplay(b.events.requestedAt)}`}
+                  caption={`${projectNameOf(b)} ${dayDisplay(b.events.requestedAt)}`}
                   trailing={<StatusBadge tone={b.state === 'withAdmin' ? 'waiting' : 'neutral'} label={b.state === 'withAdmin' ? 'لدى الإدارة' : bookingStateWord(b)} />}
                   onPress={
                     b.state === 'withAdmin'
@@ -757,28 +757,28 @@ export function AdminSuspendScreen() {
             <div className="sim-rows">
               <ObjectRow
                 label="أغراض معه الآن"
-                caption={withGoods.length ? withGoods.map((b) => `الحجز ${bookingNumber(b.id)}`).join('\u00A0·\u00A0') : 'لا شيء معه.'}
+                caption={withGoods.length ? withGoods.map((b) => `الحجز ${bookingNumber(b.id)}`).join(' ') : 'لا شيء معه.'}
                 value={String(withGoods.length)}
               />
               <ObjectRow
                 label="مبالغ لم يسلّمها"
                 caption={
                   codPending.length
-                    ? codPending.map((b) => `الحجز ${bookingNumber(b.id)}: ${moneyD(b.cod?.amount ?? 0)} د`).join('\u00A0·\u00A0')
+                    ? codPending.map((b) => `الحجز ${bookingNumber(b.id)}: ${moneyD(b.cod?.amount ?? 0)} د`).join(' ')
                     : 'لا مبالغ معلّقة.'
                 }
                 value={String(codPending.length)}
               />
               <ObjectRow
                 label="حجوزات ستُلغى"
-                caption={toCancel.length ? toCancel.map((b) => `الحجز ${bookingNumber(b.id)}`).join('\u00A0·\u00A0') : 'لا حجوزات ستُلغى.'}
+                caption={toCancel.length ? toCancel.map((b) => `الحجز ${bookingNumber(b.id)}`).join(' ') : 'لا حجوزات ستُلغى.'}
                 value={String(toCancel.length)}
               />
               <ObjectRow
                 label="حجوزات تستمر"
                 caption={
                   confirmed.length
-                    ? confirmed.map((b) => `الحجز ${bookingNumber(b.id)}`).join('\u00A0·\u00A0') + ' — مؤكدة،\u00A0يلغيها سائقها بنفسه'
+                    ? confirmed.map((b) => `الحجز ${bookingNumber(b.id)}`).join(' ') + ' — مؤكدة،\u00A0يلغيها سائقها بنفسه'
                     : 'لا حجوزات مؤكدة.'
                 }
                 value={String(confirmed.length)}
@@ -875,7 +875,7 @@ export function AdminHoldingsScreen() {
                   <ObjectRow
                     key={b.id}
                     label={`الحجز ${bookingNumber(b.id)}`}
-                    caption={`${projectNameOf(b)}\u00A0·\u00A0${dayDisplay(b.events.adminAt ?? b.events.requestedAt)}`}
+                    caption={`${projectNameOf(b)} ${dayDisplay(b.events.adminAt ?? b.events.requestedAt)}`}
                     trailing={<StatusBadge tone="waiting" label="بانتظار الإدارة" />}
                     onPress={() => {
                       dispatch({ type: 'admin/openBooking', id: b.id });
@@ -889,7 +889,7 @@ export function AdminHoldingsScreen() {
                   <ObjectRow
                     key={b.id}
                     label={`اعتراض الحجز ${bookingNumber(b.id)}`}
-                    caption={`${projectNameOf(b)}\u00A0·\u00A0اعترض السائق على «لم يحضر»`}
+                    caption={`${projectNameOf(b)} ${'اعترض السائق على «لم يحضر»'}`}
                     trailing={<StatusBadge tone="problem" label="اعتراض" />}
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `adminObjection:${b.id}` })}
                   />

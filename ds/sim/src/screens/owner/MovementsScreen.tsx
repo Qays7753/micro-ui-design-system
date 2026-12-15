@@ -11,11 +11,11 @@ import { ActionBar, FilterChips, IsolatedText, Money, MovementRow, SearchField, 
 import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, moneyText, whenLine } from '../parts';
+import { ContextBarShell, moneyText } from '../parts';
+import { dateDisplay, time12 } from '../../format';
 import { SimActionBar } from '../../shell/SimActionBar';
 import { SCREEN_NAMES } from '../../texts';
 import { FUNDS, MOVEMENT_OP_WORDS } from '../../data';
-import { dateDisplay } from '../../format';
 import { SimEdgeBack } from '../../motion/edgeBack';
 
 const TYPE_FILTERS: readonly ChipOption[] = [
@@ -100,17 +100,17 @@ export function MovementsScreen() {
                     to={FUNDS.find((f) => f.id === m.to)?.name ?? '—'}
                     caption={m.note || MOVEMENT_OP_WORDS[m.op]}
                     value={moneyText(m.amount)}
-                    time={whenLine(m.date, m.time)}
+                    time={time12(m.time) ?? undefined}
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
                   />
                 ) : (
                   <MovementRow
                     key={m.id}
                     label={m.party ?? m.note ?? MOVEMENT_OP_WORDS[m.op]}
-                    caption={m.party ? `${MOVEMENT_OP_WORDS[m.op]}\u00A0·\u00A0${FUNDS.find((f) => f.id === m.fund)?.name}` : FUNDS.find((f) => f.id === m.fund)?.name}
+                    caption={FUNDS.find((f) => f.id === m.fund)?.name}
                     value={moneyText(m.amount)}
                     direction={m.type === 'in' ? 'in' : 'out'}
-                    time={whenLine(m.date, m.time)}
+                    time={time12(m.time) ?? undefined}
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
                   />
                 ),

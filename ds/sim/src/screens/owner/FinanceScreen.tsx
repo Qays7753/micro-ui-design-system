@@ -66,9 +66,10 @@ function lastMovementLine(fundId: string, movements: readonly { id: string; date
   const last = on[on.length - 1];
   if (!last) return null;
   const word = last.type === 'in' ? '+' : last.type === 'out' ? '−' : '';
-  // C2.4/البند 104: الفاصل ملحم بما قبله وبما بعده nbsp — عند الالتفاف
-  // تظل الوحدة «د · التاريخ» معاً ولا يبدأ «·» سطراً ولا ينهيه.
-  return `${word}${moneyText(Math.abs(last.amount))} د\u00A0·\u00A0${whenLine(last.date, last.time)}`;
+  // البند 104/الفحص 9: بلا فاصل — زوج «د · التاريخ» الملحم (~150px على
+  // f200) لا يتسع عرض caption البطاقة (~130px) فيكسره anywhere عند الnbsp؛
+  // بالمسافة يلتف نظيفاً والمبلغ يتميز بإشارته ووحدته.
+  return `${word}${moneyText(Math.abs(last.amount))} د ${whenLine(last.date, last.time)}`;
 }
 
 export function FinanceScreen() {
@@ -201,7 +202,7 @@ export function FinanceScreen() {
               <ObjectRow
                 key={m.id}
                 label={`مسودة\u00A0·\u00A0${m.note}`}
-                caption={`${m.type === 'in' ? 'داخل' : 'خارج'}\u00A0·\u00A0${FUNDS.find((f) => f.id === m.fund)?.name}\u00A0·\u00A0${whenLine(m.date, m.time)}`}
+                caption={`${m.type === 'in' ? 'داخل' : 'خارج'}\u00A0·\u00A0${FUNDS.find((f) => f.id === m.fund)?.name} ${whenLine(m.date, m.time)}`}
                 value={<Money value={moneyText(m.amount)} flow={m.type} />}
                 {...openedMark(`object:${m.id}`)}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
