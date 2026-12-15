@@ -20,7 +20,7 @@ import { PageHeader } from '@micro/ds';
    the forms, the lines in the sale form, the review on the return). */
 import { ChoiceGrid, DateLine, LineItemRow, NameField, QuickActions, ReviewCard, Section } from '@micro/ds';
 import {
-  DebtIcon, NavDeliveryIcon, NavOrdersIcon, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon, OrderIcon,
+  NavOrdersIcon, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon,
 } from '@micro/ds';
 import type { DomainSection } from './index';
 
@@ -252,9 +252,10 @@ function ManageFinanceCompose() {
   // MB5 journeys: the quick-operation row, the expense category, the sale
   // form's name/date/lines, and the return-after-interruption review.
   const [qaMsg, setQaMsg] = useState('');
-  // ج9/ج10 gardens: the grid and the pair report their last press.
+  // ج9 garden: the grid reports its last press (the pair garden was
+  // deleted with its layout — B4, القرار 47; the P6.1 action row has
+  // its own page: action-row.tsx).
   const [gridMsg, setGridMsg] = useState('');
-  const [pairMsg, setPairMsg] = useState('');
   const [presses, setPresses] = useState(0);
   const [cat, setCat] = useState<string | null>(null);
   const [catPresses, setCatPresses] = useState(0);
@@ -311,34 +312,6 @@ function ManageFinanceCompose() {
             { value: 'withdraw', label: 'سحب', fullLabel: 'سحب نقدي', icon: <OpOwnerIcon /> },
           ]}
           onPress={(v) => setGridMsg(v)}
-        />
-      </Section>
-      {/* MAIN-SCREENS 3.4 — ج10: the pair (the primary box with the
-          petroleum border + the bare text secondary; the wrap-under
-          is measured at 320/200% — the long secondary label forces it). */}
-      <Section label="زوج الإجراءات (ج10)" caption={pairMsg ? `آخر ضغطة: ${pairMsg}` : undefined}>
-        <QuickActions
-          layout="pair"
-          items={[
-            { value: 'new-order', label: 'طلب جديد', fullLabel: 'إنشاء طلب جديد', icon: <NavOrdersIcon weight="fill" /> },
-            { value: 'products', label: 'المنتجات', fullLabel: 'تصفح المنتجات', icon: <OrderIcon /> },
-          ]}
-          onPress={(v) => setPairMsg(v)}
-        />
-        <QuickActions
-          layout="pair"
-          label="زوج لا يتسع (320/200%)"
-          items={[
-            { value: 'book', label: 'احجز توصيلاً', fullLabel: 'احجز توصيلاً', icon: <NavDeliveryIcon weight="fill" /> },
-            { value: 'driver-amounts', label: 'مبالغ لدى السائقين', fullLabel: 'مبالغ لدى السائقين', icon: <DebtIcon /> },
-          ]}
-          onPress={(v) => setPairMsg(v)}
-        />
-        <QuickActions
-          layout="pair"
-          label="زوج بعنصر واحد"
-          items={[{ value: 'new-order', label: 'طلب جديد', fullLabel: 'إنشاء طلب جديد', icon: <NavOrdersIcon weight="fill" /> }]}
-          onPress={(v) => setPairMsg(v)}
         />
       </Section>
       <InsightCard
