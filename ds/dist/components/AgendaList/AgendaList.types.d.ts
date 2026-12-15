@@ -42,6 +42,14 @@ export interface AgendaListProps extends HTMLAttributes<HTMLDivElement> {
     /** MANAGE 3.11 (ن-خ27): a Section pinned ABOVE the days (like «الطلبات
      *  المتأخرة») — the app's rows inside it. */
     pinned?: React.ReactNode;
+    /** القرار 21 (DESIGN-STANDARD-4.0، DIAGNOSIS #108): كلمة التمييز —
+     *  حين تفتتح تسمية اليوم النصية (legacy «اليوم · خميس 27/11» أو
+     *  numeric «اليوم · 27/11/2026»)، تُطلى الكلمة الافتتاحية بـ
+     *  brand-signal-text (رؤوس المجموعات، P1) — بنمط highlight نفسه في
+     *  ObjectRow (#51): نص بسيط يُقسم، والكلمة خارج العزل LTR (لا أرقام
+     *  فيها)، والعدّ («، 1») بلا لون. الكلمة في وسط التسمية أو آخرها لا
+     *  تُطلى — الافتتاح وحده. */
+    highlight?: string;
     /** MANAGE 3.11: the list opens with this day's heading at the top of
      *  the visible region (under pinned) — the scroll target. */
     initialDate?: string;
