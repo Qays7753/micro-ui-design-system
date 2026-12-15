@@ -13,12 +13,11 @@ import {
   DeltaDownIcon,
   DeltaUpIcon,
   HeroSurface,
-  IssueProposalCard,
   MetricSmall,
   Money,
+  NextActionCard,
   ObjectRow,
   OrderRow,
-  QuoteCard,
   Section,
   Surface,
   useAmountVisibility,
@@ -281,51 +280,34 @@ export function TodayScreen() {
                 const validQuote = quoteDelivery?.quotes.find((q) => q.state === 'valid');
                 const open = () => dispatch({ type: 'ui/openSheet', id: `object:${item.ref}` });
                 // بطاقات يحتاجك الحقيقية حسب نوع العنصر (خريطة needsCard):
-                // العرض QuoteCard بزري القائمة §4.2 (قبول ثانوي يفتح ورقة
-                // الكائن حيث الأساسي — ولا رفض هنا فلا دلالة رفض للعرض
-                // في المحاكاة، انتهاؤه بالزمن §5.2)، وطلبات مانج
-                // OrderCard، ومقترح التعذّر IssueProposalCard، والمسودة
-                // ObjectRow الحقيقي.
+                // العرض والمقترح NextActionCard (S-نقل: QuoteCard
+                // وIssueProposalCard هُجرا — القرار 42)، وطلبات مانج
+                // OrderCard، والمسودة ObjectRow الحقيقي.
                 let card: React.ReactNode;
                 if (item.kind === 'quote') {
+                  // S-نقل (القرار 42، الجزء 20): QuoteCard هُجر — «الخطوة
+                  // التالية» NextActionCard: الفعل الأساسي يفتح ورقة
+                  // الكائن حيث المال والقبول (§4.2 — لا رفض قائمة فلا
+                  // دلالة رفض للعرض في المحاكاة، انتهاؤه بالزمن §5.2).
                   card = (
-                    <QuoteCard
-                      label={quoteDelivery?.driver ?? 'سائق'}
-                      caption="عرض سعر ساري"
-                      value={validQuote ? moneyText(validQuote.amount) : '—'}
-                      accept={
-                        validQuote ? (
-                          /* §4.2-2: القبول الثانوي في القائمة — فتح ورقة
-                             الكائن حيث الأساسي؛ لا رفض قائمة فلا دلالة رفض
-                             للعرض في المحاكاة (انتهاؤه بالزمن §5.2). */
-                          <span onClick={(e) => e.stopPropagation()}>
-                            <Button size="sm" variant="secondary" onPress={() => dispatch({ type: 'quote/accept', deliveryId: item.ref })}>
-                              اقبل
-                            </Button>
-                          </span>
-                        ) : undefined
-                      }
-                      onClick={open}
+                    <NextActionCard
+                      status={{ label: 'عرض سعر ساري', tone: 'info' }}
+                      label="الخطوة التالية"
+                      sentence={`${quoteDelivery?.driver ?? 'سائق'} · ${item.ref}`}
+                      explanation={validQuote ? `عرضه ${moneyText(validQuote.amount)} د` : 'بلا عرض ساري بعد'}
+                      primary={{ label: 'افتح التوصيلة', variant: 'primary', onPress: open }}
                     />
                   );
                 } else if (item.kind === 'proposal') {
+                  // S-نقل (القرار 42): IssueProposalCard هُجر — قرار
+                  // «بانتظار قرارك» في NextActionCard (2.2.6).
                   card = (
-                    <IssueProposalCard
-                      items={[
-                        // عيب جولة التصليح 7هـ: عنوان إنساني بلا رمز ت3 الداخلي.
-                        { key: 'الحالة', value: 'مقترح تعذّر ينتظر موافقتك' },
-                      ]}
-                      audience="owner"
-                      accept={
-                        <Button size="sm" variant="secondary" onPress={() => dispatch({ type: 'issue/resolve', deliveryId: item.ref, approve: true })}>
-                          وافق
-                        </Button>
-                      }
-                      reject={
-                        <Button size="sm" variant="text" onPress={() => dispatch({ type: 'issue/resolve', deliveryId: item.ref, approve: false })}>
-                          ارفض
-                        </Button>
-                      }
+                    <NextActionCard
+                      status={{ label: 'بانتظار قرارك', tone: 'waiting' }}
+                      label="الخطوة التالية"
+                      sentence="مقترح تعذّر ينتظر موافقتك"
+                      primary={{ label: 'وافق', variant: 'primary', onPress: () => dispatch({ type: 'issue/resolve', deliveryId: item.ref, approve: true }) }}
+                      secondary={{ label: 'ارفض', variant: 'text', onPress: () => dispatch({ type: 'issue/resolve', deliveryId: item.ref, approve: false }) }}
                     />
                   );
                 }
