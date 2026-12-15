@@ -114,6 +114,11 @@ export function orderSearchText(o: { id: string; customer: string; content: stri
   return `${o.customer} ${o.content} ${o.id}`;
 }
 
+/** إعلان المورد (21.1 عمود المورد): العنوان أو رقم الإعلان. */
+export function listingSearchText(l: { id: string; title: string }): string {
+  return `${l.title} ${l.id}`;
+}
+
 /* عرض المشروع الحالي (نسخة محلية بلا استيراد دائري مع parts — نفس منطق
  * projectView هناك). */
 function projectViewOf(state: SimState): { movements: readonly SimState['movements'][number][]; orders: SimState['orders']; debts: SimState['debts'] } {
@@ -261,26 +266,44 @@ function deliveryItems(state: SimState): BarSearchItem[] {
  *  مصادرها هناك): (الدور، الشاشة) → العناصر. الشاشة الغائبة لا بحث في
  *  شريطها (K1.3). ملاحظة السوق: للمالك وحده (عمود المورد في 21.1 لا
  *  يذكر السوق)، والزائر استثناء القرار 40 أصلاً. */
+function myListingsItems(state: SimState): BarSearchItem[] {
+  // إعلاناتي (21.1 عمود المورد): العنوان أو رقم الإعلان — إعلاناته وحده.
+  return state.listings
+    .filter((l) => l.supplier === 'مخبز الأصيل للجملة')
+    .map((l) => ({
+      key: `mylisting:${l.id}`,
+      text: listingSearchText(l),
+      label: l.title,
+      caption: l.id,
+      open: { type: 'ui/openListing', id: l.id } as SimAction,
+    }));
+}
+
 export function baseBarSearchItems(state: SimState, todayItems: BarSearchItem[]): BarSearchItem[] | null {
-  if (state.role !== 'owner') return null;
-  switch (state.ui.screen) {
-    case 'today':
-      return todayItems;
-    case 'finance':
-      return financeItems(state);
-    case 'orders':
-      return ordersItems(state);
-    case 'delivery':
-      return deliveryItems(state);
-    case 'market':
-      return marketItems(state);
-    case 'movements':
-      return movementsItems(state);
-    case 'balances':
-      return balancesItems(state);
-    default:
-      return null;
+  if (state.role === 'owner') {
+    switch (state.ui.screen) {
+      case 'today':
+        return todayItems;
+      case 'finance':
+        return financeItems(state);
+      case 'orders':
+        return ordersItems(state);
+      case 'delivery':
+        return deliveryItems(state);
+      case 'market':
+        return marketItems(state);
+      case 'movements':
+        return movementsItems(state);
+      case 'balances':
+        return balancesItems(state);
+      default:
+        return null;
+    }
   }
+  if (state.role === 'supplier') {
+    return state.ui.screen === 'myListings' ? myListingsItems(state) : null;
+  }
+  return null;
 }
 
 /* ── الخطاف: كل ما يمرره المضيف لمربع ContextBar (K1.2) ──────────────── */

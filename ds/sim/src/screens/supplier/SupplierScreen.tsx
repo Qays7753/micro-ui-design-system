@@ -11,6 +11,7 @@ import { ListingStatusBadge, ObjectRow, PlusIcon, QuickActions, Section, Surface
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, LaterMark, moneyText } from '../parts';
 import { MarketBody } from '../market/MarketScreen';
+import { listingSearchText } from '../barSearch';
 import type { ListingStatus } from '../../data/types';
 
 /** The ListingStatusBadge word+tone per status (م1 §5.7). ملاحظة التعديل
@@ -32,7 +33,12 @@ export function SupplierScreen() {
   const hideText = (t: string): string => (hidden ? '••••' : t);
 
   // §5.2.7: his own listings — ع1 ع2 ع3 ع4 ع5.
-  const mine = state.listings.filter((l) => l.supplier === 'مخبز الأصيل للجملة');
+  // S3 (K1.3، 21.1 عمود المورد): «إعلاناتي» (العنوان، أو رقم الإعلان)
+  // من مربع الشريط — النص المشترك نفسه (listingSearchText).
+  const searchQuery = state.ui.search.trim();
+  const mine = state.listings
+    .filter((l) => l.supplier === 'مخبز الأصيل للجملة')
+    .filter((l) => !searchQuery || listingSearchText(l).includes(searchQuery));
 
   if (part === 'market') {
     // §5.1 + قرار 50: «السوق» تبويب المورد الأول — بلا مبدّل.
