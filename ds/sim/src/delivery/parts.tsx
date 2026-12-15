@@ -12,6 +12,7 @@
 import {
   ActivityLog,
   ContactBar,
+  IsolatedText,
   KeyValueList,
   Money,
   NextActionCard,
@@ -201,10 +202,14 @@ export function needsDecisionRows(bookings: readonly Booking[], drivers: readonl
         const closeAt = shiftIsoLike(b.events.ratingOpenedAt!, 48);
         // عيب جولة التصليح 8: سطران «قيّم {السائق}» لسائق واحد تُميَّزان
         // برقم الحجز و«قبل {الوقت}» (نافذة التقييم) — لا صورتان متطابقتان.
+        // البند 104/الفحص 9 (سابقة O-10 في 26da2cbb): الوحدة الملحومة
+        // «20770⍽·⍽قبل» 116px على f200 لا تتسع عمود caption المقيس 108px
+        // فيكسرها overflow-wrap:anywhere عند الnbsp — فالكلمة «قبل» تحمل
+        // العلاقة وحدها بلا فاصل، وأقصى وحدة تبقى «الحجز» (~90px).
         push(
           'ص13',
           `قيّم ${name}`,
-          `الحجز ${bookingNumber(b.id)} · قبل ${dayDisplay(closeAt)} ${clockOf(closeAt)}`,
+          `الحجز ${bookingNumber(b.id)} قبل ${dayDisplay(closeAt)} ${clockOf(closeAt)}`,
           null,
         );
         break;
@@ -337,8 +342,13 @@ export function BookingRowView({
 
 /** نقطة مسار من بيانات الحجز إلى نقطة المكوّن (2.1.2). */
 export function routeStopOf(stop: BookingRouteStop, driver: boolean): RouteStop {
+  // البند 104/الفحص 9: نقطة بلا محافظة ولا منطقة (مسودة نموذج الحجز قبل
+  // اختيار الوجهة) كانت ترسم عنواناً «،» وحيداً على سطره — فالأجزاء
+  // الفارغة تُسقط، والفاصلة تلحم بما بعدها nbsp (C2.4)، والانعدام كله
+  // «—» (C3: قيمة مفقودة «—»).
+  const place = [stop.governorate, stop.area].filter(Boolean).join('،\u00A0');
   return {
-    title: `${stop.governorate}، ${stop.area}`,
+    title: place || '—',
     address: stop.address,
     contactLabel: stop.contact ? (stop.contact.label === 'askFor' ? `اسأل عن: ${stop.contact.name}` : `المستلم: ${stop.contact.name}`) : undefined,
     ...(driver && stop.contact
@@ -496,12 +506,19 @@ export function ActivityLogOf({ b, viewer }: { b: Booking; viewer: BookingViewer
     const price = b.offeredPrice ?? b.expectedPrice;
     const pickupT = resolveTimes(b).pickup;
     items.push({
-      text:
-        b.state === 'declined'
-          ? `اعتذر ${driverNameText}`
-          : `وافق ${driverNameText}${price != null ? ` بـ ${moneyD(price)} د` : ''}${
-              pickupT ? `، والجلب ${time12(pickupT.split('T')[1])}` : ''
-            }`,
+      text: (
+        // R3 (الفحص 21): نص الحدث يُعزل (text عقدة React في ActivityLog)
+        // والفاصلة العربية ملحومة بما بعدها nbsp (C2.4) فلا تنهي سطراً.
+        <IsolatedText
+          text={
+            b.state === 'declined'
+              ? `اعتذر ${driverNameText}`
+              : `وافق ${driverNameText}${price != null ? ` بـ ${moneyD(price)} د` : ''}${
+                  pickupT ? `،\u00A0والجلب ${time12(pickupT.split('T')[1])}` : ''
+                }`
+          }
+        />
+      ),
       time: clockOf(e.driverRespondedAt),
       day: day(e.driverRespondedAt),
     });
