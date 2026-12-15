@@ -187,4 +187,15 @@ describe('ContactBar — MARKET 2.1.7 options (B3, M-09)', () => {
     });
     expect(screen.getByLabelText(/واتساب/).getAttribute('aria-busy')).toBeNull();
   });
+
+  it('R3 (DIAGNOSIS #106): the top number line isolates the digits LTR — the phone rides bdi dir="ltr" like the bottom line', () => {
+    const { container } = render(<ContactBar value="0791234567" label="أ" showNumber />);
+    const line = container.querySelector('.mds-contact-bar-number--top .mds-contact-bar-number-text, .mds-contact-bar-number .mds-contact-bar-number-text');
+    const bdi = line?.querySelector('bdi.mds-isolated-value');
+    expect(bdi?.getAttribute('dir')).toBe('ltr');
+    expect(bdi?.textContent).toBe('0791234567');
+    expect(line?.textContent).toBe('0791234567');
+    // the copy button still carries the raw number in its aria-label
+    expect(screen.getByLabelText(ar['contact.copyNumber'].text.replace('{name}', 'أ'))).not.toBeNull();
+  });
 });

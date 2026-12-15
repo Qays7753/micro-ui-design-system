@@ -233,6 +233,17 @@ function NextActionCardGarden() {
           deadline="ينتهي الرد بعد ساعتين"
         />
       </div>
+      {/* R3 (DIAGNOSIS #106): the step sentence carrying a date and a
+          time — the digits ride the shared LTR isolation (the driver's
+          booking card shape: «الجلب 27/11/2026 الساعة 7:30 ص»). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.driver')}</span>
+        <NextActionCard
+          status={{ label: 'مؤكد', tone: 'waiting' }}
+          sentence="الجلب 27/11/2026 الساعة 7:30 ص"
+          explanation="من متجر المالك إلى المشتري."
+          primary={{ label: 'أكّد الجلب', onPress: () => fire('أكّد-موعد') }}
+        />
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['nextAction.a10Suggest'].text}</span>
         <NextActionCard
           status={{ label: 'اقتراح', tone: 'info' }}

@@ -132,4 +132,43 @@ describe('Radio reveal (MANAGE §3.8 — PLAN-MANAGE MA3.8)', () => {
     part.click();
     expect(onChange).toHaveBeenCalledWith('part');
   });
+
+  it('R3 (DIAGNOSIS #106): the GROUP label with a date isolates its digits LTR («الهوية — تنتهي 01/05/2027» — the docs review shape)', () => {
+    const { container } = render(
+      <Radio
+        label="الهوية — تنتهي 01/05/2027"
+        items={[
+          { value: 'accepted', label: 'مقبولة' },
+          { value: 'rejected', label: 'مرفوضة' },
+        ]}
+      />,
+    );
+    const group = container.querySelector('.mds-radio-label');
+    const bdi = group?.querySelector('bdi.mds-isolated-value');
+    expect(bdi?.getAttribute('dir')).toBe('ltr');
+    expect(bdi?.textContent).toBe('01/05/2027');
+    expect(group?.textContent).toContain('الهوية — تنتهي ');
+    // the radiogroup's accessible name keeps the raw string
+    expect(container.querySelector('[role="radiogroup"]')?.getAttribute('aria-label'))
+      .toBe('الهوية — تنتهي 01/05/2027');
+  });
+
+  it('R3 (DIAGNOSIS #106): an option label with a date isolates its digits LTR the same way', () => {
+    const { container } = render(
+      <Radio
+        label="التوثيق"
+        items={[
+          { value: 'id', label: 'الهوية — تنتهي 01/05/2027' },
+          { value: 'license', label: 'رخصة القيادة — تنتهي 30/09/2027' },
+        ]}
+        onChange={() => {}}
+      />,
+    );
+    const row = Array.from(container.querySelectorAll('.mds-radio-row-label'))
+      .find((el) => el.textContent?.includes('الهوية'));
+    const bdi = row?.querySelector('bdi.mds-isolated-value');
+    expect(bdi?.getAttribute('dir')).toBe('ltr');
+    expect(bdi?.textContent).toBe('01/05/2027');
+    expect(row?.textContent).toContain('الهوية — تنتهي ');
+  });
 });

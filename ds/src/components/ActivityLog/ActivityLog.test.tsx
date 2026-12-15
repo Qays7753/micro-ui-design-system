@@ -117,4 +117,21 @@ describe('ActivityLog (BATCH2-SPECS §1.18)', () => {
     const { container } = render(<ActivityLog items={EVENTS} />);
     expect(container.querySelector('.mds-money')).not.toBeNull();
   });
+
+  it('R3 (DIAGNOSIS #106): the day header isolates its date digits LTR («الجمعة 27/11/2026») — like the time in the same row', () => {
+    const { container } = render(<ActivityLog items={EVENTS} />);
+    // the dated day header rides the collapsed «السجل كاملاً» — open it first
+    fireEvent.click(container.querySelector('button.mds-disclosure-head')!);
+    const dated = Array.from(container.querySelectorAll('.mds-activity-day'))
+      .find((el) => el.textContent?.includes('27/11/2026'));
+    expect(dated).toBeDefined();
+    const bdi = dated?.querySelector('bdi.mds-isolated-value');
+    expect(bdi?.getAttribute('dir')).toBe('ltr');
+    expect(bdi?.textContent).toBe('27/11/2026');
+    expect(dated?.textContent).toContain('الجمعة ');
+    // a word-only day («اليوم») rides no bdi at all
+    const today = Array.from(container.querySelectorAll('.mds-activity-day'))
+      .find((el) => el.textContent === 'اليوم');
+    expect(today?.querySelector('bdi')).toBeNull();
+  });
 });

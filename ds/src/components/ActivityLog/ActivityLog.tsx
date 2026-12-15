@@ -50,7 +50,12 @@ function EventList({ events, keyPrefix }: { events: readonly ActivityItem[]; key
       {events.map((event, index) => (
         <Fragment key={`${keyPrefix}-${index}-${event.day ?? ''}`}>
           {showDay[index] ? (
-            <li className="mds-activity-day mds-type-label-strong">{event.day}</li>
+            <li className="mds-activity-day mds-type-label-strong">
+              {/* R3 (check 21): the day header («الجمعة 27/11/2026») — its
+                  date digits ride the shared LTR isolation like the event's
+                  time in the very same row (its own witness). */}
+              {event.day ? IsolatedText({ text: event.day }) : null}
+            </li>
           ) : null}
           <li
             className="mds-activity-item"

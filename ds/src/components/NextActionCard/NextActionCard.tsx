@@ -90,7 +90,12 @@ export function NextActionCard({
           card keep the card as it was. */}
       {label ? <span className="mds-next-action-label mds-type-caption-strong">{label}</span> : null}
       <StatusBadge tone={status.tone} label={status.label} icon={status.icon} />
-      <h3 className="mds-next-action-sentence mds-type-title-section">{sentence}</h3>
+      <h3 className="mds-next-action-sentence mds-type-title-section">
+        {/* R3 (check 21): the step sentence («الجلب 27/11/2026 الساعة
+            7:30 ص») — its date/time digits ride the shared LTR isolation
+            like the explanation below; the Arabic words stay outside it. */}
+        {IsolatedText({ text: sentence })}
+      </h3>
       {/* R3 (check 21): the explanation sentence («الجلب 11:30 ص من …») —
           its time digits ride the shared LTR isolation. */}
       {explanation ? (

@@ -61,6 +61,7 @@
  */
 import { useState } from 'react';
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import { PhoneIcon, WhatsappIcon, CopyIcon, SelectedIcon } from '../../icons';
 import { Button } from '../Button/index';
 import { Sheet } from '../Sheet/index';
@@ -259,7 +260,9 @@ export function ContactBar({
       ) : null}
       {showNumber && numberLine === 'top' ? (
         <div className="mds-contact-bar-number">
-          <span className="mds-contact-bar-number-text mds-type-body-strong">{value}</span>
+          {/* R3 (check 21): the number line — digits ride the shared LTR
+              isolation like the bottom line (its own witness, dir="ltr"). */}
+          <span className="mds-contact-bar-number-text mds-type-body-strong">{IsolatedText({ text: value })}</span>
           <button
             type="button"
             className="mds-contact-bar-copy"
