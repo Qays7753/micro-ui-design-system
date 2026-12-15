@@ -665,3 +665,100 @@ export function allSuppliers() {
 }
 
 export const MARKET_CATEGORY_LIST = MARKET_CATEGORIES;
+
+/* ── بطاقة الإعلان (2.1.1): بناء الدعائم من الإعلان ── */
+import { PriceTierIcon } from '@micro/ds';
+import type { ListingCardProps } from '@micro/ds';
+
+/** دعائم البطاقة الكاملة من الإعلان (M-01/M-03/M-04/M-11/المعاينة S-06). */
+export function marketCardProps(
+  l: MarketListing,
+  opts: {
+    saved: boolean;
+    onSave?: () => void;
+    mine?: boolean;
+    onOpen: () => void;
+    /** M-11: الوسم «تغيّر السعر» تحت السعر. */
+    priceChanged?: boolean;
+    /** M-11: البطاقة غير المتاحة مع زر «أزل». */
+    unavailableRemove?: () => void;
+    /** المعاينة (S-06): بلا ضغط ولا حفظ. */
+    preview?: boolean;
+    /** mini (شاهدتها مؤخراً وإعلانات مشابهة). */
+    mini?: boolean;
+  },
+): ListingCardProps {
+  const tag = listingCardTag(l, opts.mine ?? false);
+  const cat = marketCategoryById(l.category);
+  const unit = unitSingular(l.unit);
+  const isService = cat?.kind === 'service';
+  const price = cardPriceLine(l);
+  const unavailable = l.availability === 'temporarilyUnavailable' || l.availability === 'busy';
+  const props: ListingCardProps = {
+    label: l.title,
+    aspect: 'square',
+    icon: categoryIcon(l.category, 24),
+    supplier: marketSupplierById(l.supplierId)?.name,
+    postedAt: opts.mini ? undefined : l.postedAt,
+    delivers: opts.mini ? undefined : (l.delivers !== 'pickup' && !isService),
+    onPress: opts.preview ? undefined : opts.onOpen,
+    state: opts.preview ? 'preview' : unavailable ? 'unavailable' : 'idle',
+  };
+  if (opts.mini) {
+    props.size = 'mini';
+    if (price.byRequest) props.price = { byRequest: true };
+    else props.price = { prefix: price.prefix, amount: price.amount };
+    return props;
+  }
+  if (price.byRequest) props.price = { byRequest: true };
+  else props.price = { prefix: price.prefix, amount: price.amount, unit: unit || undefined };
+  if (!unavailable) {
+    props.lines = isService ? [`${l.area}، ${l.city}`] : [`أقل طلب: ${l.minOrderQty ?? ''} ${unitWithCount(l.minOrderQty ?? 0, l.unit)}`, `${l.area}، ${l.city}`];
+  }
+  if (tag) props.tag = { label: tag.label, fullLabel: tag.fullLabel, icon: cardTagIcon(tag.kind) };
+  if (!unavailable) props.verified = (marketSupplierById(l.supplierId)?.verified ?? false) && !opts.mine;
+  if (opts.onSave) {
+    props.saved = opts.saved;
+    props.onSave = opts.onSave;
+  }
+  // «يحتاج تأكيد التوفر» للعامة بتنبيه (3.1): سطر «قد لا يكون محدّثاً».
+  if (l.status === 'published' && l.availability !== 'temporarilyUnavailable' && l.availability !== 'busy') props.stale = false;
+  if (opts.priceChanged && !unavailable) {
+    props.notice = { label: MK.saved.priceChanged, tone: 'info', icon: <PriceTierIcon size={14} /> };
+  }
+  if (unavailable && opts.unavailableRemove) {
+    props.onRemove = opts.unavailableRemove;
+    props.tag = { label: MK.saved.unavailable, fullLabel: MK.saved.unavailable, icon: <ProhibitIcon size={14} /> };
+  }
+  return props;
+}
+
+/** سطر سعر البطاقة (3.4: خيارات بأسعار مختلفة — أقل سعر بـ«من»). */
+export function cardPriceLine(l: MarketListing): { prefix?: string; amount?: number; unit?: string; byRequest?: boolean } {
+  if (l.pricing === 'byRequest') return { byRequest: true };
+  const unit = unitSingular(l.unit);
+  if (l.pricing === 'tiered') {
+    const t = l.tiers ?? [];
+    const base = t.length ? Math.min(...t.map((x) => x.price)) : undefined;
+    const opt = l.options?.length ? Math.min(...l.options.map((o) => o.price)) : undefined;
+    const amount = base !== undefined && opt !== undefined ? Math.min(base, opt) : (opt ?? base);
+    return amount === undefined ? { byRequest: true } : { prefix: 'من', amount, unit: unit || undefined };
+  }
+  if (l.pricing === 'startsAt') {
+    const opt = l.options?.length ? Math.min(...l.options.map((o) => o.price)) : undefined;
+    const amount = opt !== undefined && l.price != null ? Math.min(l.price, opt) : (opt ?? l.price);
+    return amount === undefined ? { byRequest: true } : { prefix: MK.price.startsAt, amount };
+  }
+  const opt = l.options?.length ? Math.min(...l.options.map((o) => o.price)) : undefined;
+  const amount = opt !== undefined && l.price != null ? Math.min(l.price, opt) : (opt ?? l.price);
+  return amount === undefined ? { byRequest: true } : { amount, unit: unit || undefined };
+}
+
+/** الشبكة بعمودين (2.2.1) — فئة CSS من market.css. */
+export function MarketCardGrid({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="sim-market-grid2" role="list">
+      {children}
+    </div>
+  );
+}

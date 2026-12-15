@@ -9,7 +9,7 @@
 import { Button, GuestShell, SegmentedControl } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
-import { MarketBody } from './MarketScreen';
+import { MarketHomeBody } from './MarketScreen';
 import { GuestDelivery } from './GuestDelivery';
 
 const SEGMENTS: readonly SegmentOption[] = [
@@ -50,7 +50,7 @@ export function GuestMarket() {
       {segment === 'directory' ? (
         <GuestDelivery />
       ) : (
-        <MarketBody locked={!buyer} />
+        <MarketHomeBody locked={!buyer} />
       )}
     </GuestShell>
   );
