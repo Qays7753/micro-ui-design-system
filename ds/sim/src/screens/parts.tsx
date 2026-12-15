@@ -190,7 +190,7 @@ const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
  * والضغط خارجه يعيده كما كان، والصفحة التي لا بحث فيها لا بحث في
  * شريطها (سجلّ simBarSearchItems هو الحكم). البحث المعتمد (ui.search)
  * يفلتر الشاشة ويعرض سطره تحت الشريط حتى المسح أو مغادرة الشاشة. */
-export function ContextBarShell({ backTo, variant = 'sub', title }: { backTo?: string; variant?: 'main' | 'sub'; title?: string } = {}) {
+export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { backTo?: string; variant?: 'main' | 'sub'; title?: string; onMore?: () => void } = {}) {
   const dispatch = useSimDispatch();
   const { notifications, project, role, ui, toggles, askLabelUsed } = useSim();
   // S3: ربط البحث — null حين الشاشة الحالية بلا بحث (K1.3).
@@ -231,6 +231,9 @@ export function ContextBarShell({ backTo, variant = 'sub', title }: { backTo?: s
       <ContextBar
         label={barName}
         variant={variant === 'main' ? 'main' : undefined}
+        /* S-سوق (M-09 — القرار 35): «⋯» في الشريط الفرعي حين للكائن
+           أفعال ثانوية (المشاركة والبلاغ في التفاصيل). */
+        onMore={onMore}
         {...(barSearch
           ? {
               search: barSearch.search,
