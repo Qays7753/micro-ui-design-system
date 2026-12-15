@@ -224,7 +224,8 @@ describe('S-توصيل — O-14 ووضع الاختيار في الدليل', ()
     await enterRole('ورشة الياسمين للخياطة');
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
     await press(tab);
-    await screen.findByText('طلبات اليوم');
+    await screen.findByText('طلبات');
+    await screen.findByText('اليوم', { selector: '.mds-object-row-hl' });
     // القائمة: طلب رنا 1192 (فستان الخطوبة) مجدول وله موقع.
     await press(await screen.findByRole('button', { name: 'اعرض كقائمة' }));
     const row = (await screen.findAllByText(/فستان خطوبة مقاس 38/))[0]!;
@@ -255,7 +256,8 @@ describe('S-توصيل — O-14 ووضع الاختيار في الدليل', ()
     await enterRole('ورشة الياسمين للخياطة');
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
     await press(tab);
-    await screen.findByText('طلبات اليوم');
+    await screen.findByText('طلبات');
+    await screen.findByText('اليوم', { selector: '.mds-object-row-hl' });
     await press(await screen.findByRole('button', { name: 'اعرض كقائمة' }));
     const row = (await screen.findAllByText(/فستان خطوبة مقاس 38/))[0]!;
     await press(row);
