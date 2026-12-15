@@ -41,6 +41,7 @@ import {
   Section,
   ViewListIcon,
 } from '@micro/ds';
+import { usePresence } from '@micro/ds';
 import type { AgendaDay, Tone } from '@micro/ds';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -48,9 +49,7 @@ import { ContextBarShell, projectView } from '../parts';
 import { useMotionPrefs } from '../../motion/motionPrefs';
 import { MOTION } from '../../motion/tokens';
 import { SimEdgeBack } from '../../motion/edgeBack';
-import { usePresence } from '../../motion/usePresence';
 import { focusNextInList } from '../../motion/focusNext';
-import { useFlipRows } from '../../motion/flipRows';
 import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import { useToastExit } from '../../motion/toastMotion';
 import { scrollToTopOf } from '../../motion/scrollRestore';
@@ -188,7 +187,6 @@ export function OrdersScreen() {
     onLeaveEnd: (id, index) => setFocusNextId({ id, index }),
   });
   const selectedRowsRef = useRef<HTMLDivElement | null>(null);
-  useFlipRows(selectedRowsRef);
   useEffect(() => {
     if (!focusNextId) return undefined;
     const t = window.setTimeout(() => {
@@ -424,8 +422,11 @@ export function OrdersScreen() {
           <div className="sim-ord-day">
             {heldSelected.length ? (
               /* heldSelected لا selectedOrders: الخارج الأخير يظل مرسومًا
-                 يلفح 120 (ح15) قبل أن يسقط القسم — وإلا اختفى فورًا. */
-              <Surface>
+                 يلفح 120 (ح15) قبل أن يسقط القسم — وإلا اختفى فورًا.
+                 S-نقل (F5.6.1): الFLIP ملك السطح — flip† عليه، وحضور
+                 العناصر من usePresence المكتبية (المصدرة من @micro/ds)،
+                 وأغلفة المحاكاة flipRows/usePresence حُذفت. */
+              <Surface flip>
                 <div className="sim-rows" ref={selectedRowsRef}>
                   {heldSelected.map((o) => (
                     <div

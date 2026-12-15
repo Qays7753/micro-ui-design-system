@@ -252,7 +252,7 @@ export function FinanceScreen() {
                 return line ? <IsolatedText text={line} /> : undefined;
               })()}
               draft={view.movements.some((m) => !m.saved && (m.fund === fund.id || m.from === fund.id))}
-              className={landedIds.includes(fund.id) ? 'mds-object-row--landed' : undefined}
+              landed={landedIds.includes(fund.id) ? 'frequent' : undefined}
               {...openedMark(`object:${fund.id}`)}
               onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${fund.id}` })}
             />
@@ -283,7 +283,7 @@ export function FinanceScreen() {
               paid={moneyText(d.paid)}
               total={moneyText(d.total)}
               tone={d.settled ? 'done' : d.overdue ? 'overdue' : undefined}
-              className={landedIds.includes(d.id) ? 'mds-object-row--landed' : undefined}
+              landed={landedIds.includes(d.id) ? 'frequent' : undefined}
               {...openedMark(`object:${d.id}`)}
               onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
             />
@@ -307,7 +307,7 @@ export function FinanceScreen() {
                 caption={m.note || MOVEMENT_OP_WORDS[m.op]}
                 value={moneyText(m.amount)}
                 time={whenLine(m.date, m.time)}
-                className={landedIds.includes(m.id) ? 'mds-object-row--landed' : undefined}
+                landed={landedIds.includes(m.id) ? 'frequent' : undefined}
                 {...openedMark(`object:${m.id}`)}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
               />
@@ -319,7 +319,7 @@ export function FinanceScreen() {
                 value={moneyText(m.amount)}
                 direction={m.type === 'in' ? 'in' : 'out'}
                 time={whenLine(m.date, m.time)}
-                className={landedIds.includes(m.id) ? 'mds-object-row--landed' : undefined}
+                landed={landedIds.includes(m.id) ? 'frequent' : undefined}
                 {...openedMark(`object:${m.id}`)}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
               />

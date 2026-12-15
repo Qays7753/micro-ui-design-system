@@ -35,11 +35,9 @@ import {
   ChoiceGrid,
   DateLine,
   EntityMark,
-  EvidenceSlot,
   FundCard,
   FundPicker,
   Gallery,
-  IssueProposalCard,
   LineItemRow,
   ListingEditor,
   Money,
@@ -47,6 +45,7 @@ import {
   OrderCard,
   PartyPicker,
   NotificationCenter,
+  NextActionCard,
   ObjectRow,
   ObjectSheet,
   OpCollectPayIcon,
@@ -57,7 +56,6 @@ import {
   PriceTierBuilder,
   PriceTierTable,
   QuickActions,
-  QuoteCard,
   ReportSheet,
   ReviewCard,
   StatusBadge,
@@ -470,9 +468,10 @@ export function SourceSheet({ onDismiss }: { onDismiss: () => void }) {
 }
 
 /** «كل ما يحتاجك» (§5.1: «الكل» ← ورقة بكل عناصر «يحتاجك») — كل عنصر
- *  ببطاقته الحقيقية (نفس خريطة needsCard): العرض QuoteCard، والدين
- *  المتأخر DebtCard، والصندوق السالب FundCard، ومقترح التعذّر
- *  IssueProposalCard، والطلبات OrderCard بشاراتها، والمسودة ObjectRow. */
+ *  ببطاقته الحقيقية (نفس خريطة needsCard): العرض والمقترح
+ *  NextActionCard (S-نقل: QuoteCard وIssueProposalCard هُجرا — القرار
+ *  42)، والدين المتأخر DebtCard، والصندوق السالب FundCard، والطلبات
+ *  OrderCard بشاراتها، والمسودة ObjectRow. */
 export function NeedsYouAllSheet({ onDismiss }: { onDismiss: () => void }) {
   const state = useSim();
   const needs = todayNeedsYouList(state);
@@ -497,14 +496,17 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
   if (item.kind === 'quote') {
     const quoteDelivery = state.deliveries.find((d) => d.id === item.ref);
     const valid = quoteDelivery?.quotes.find((q) => q.state === 'valid');
+    // S-نقل (القرار 42، الجزء 20): QuoteCard هُجر — «الخطوة التالية»
+    // NextActionCard بفعل واحد أساسي (فتح ورقة الكائن حيث المال
+    // والتفاصيل والقبول §4.2). المبلغ في السطر لا خانة قيمة.
     return (
-      <button type="button" className="sim-card-tap" onClick={open} aria-label={`${quoteDelivery?.driver ?? 'سائق'}، ${item.ref}، عرض سعر ساري`}>
-        <QuoteCard
-          label={quoteDelivery?.driver ?? 'سائق'}
-          caption={`${item.ref} · عرض سعر ساري`}
-          value={valid ? moneyText(valid.amount) : '—'}
-        />
-      </button>
+      <NextActionCard
+        status={{ label: 'عرض سعر ساري', tone: 'info' }}
+        label="الخطوة التالية"
+        sentence={`${quoteDelivery?.driver ?? 'سائق'} · ${item.ref}`}
+        explanation={valid ? `عرضه ${moneyText(valid.amount)} د` : 'بلا عرض ساري بعد'}
+        primary={{ label: 'افتح التوصيلة', variant: 'primary', onPress: open }}
+      />
     );
   }
   if (item.kind === 'overdueReceivable') {
@@ -535,20 +537,16 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
     );
   }
   if (item.kind === 'proposal') {
+    // S-نقل (القرار 42، الجزء 20): IssueProposalCard هُجر — قرار
+    // «بانتظار قرارك» في NextActionCard: الفعل الأساسي وافق، والبديل
+    // ارفض (2.2.6: القرار داخل البطاقة لا بجانبها).
     return (
-      <IssueProposalCard
-        items={[{ key: 'الحالة', value: `${item.ref} · مقترح تعذّر ينتظر موافقتك` }]}
-        audience="owner"
-        accept={
-          <Button size="sm" variant="secondary" onPress={() => dispatch({ type: 'issue/resolve', deliveryId: item.ref, approve: true })}>
-            وافق
-          </Button>
-        }
-        reject={
-          <Button size="sm" variant="text" onPress={() => dispatch({ type: 'issue/resolve', deliveryId: item.ref, approve: false })}>
-            ارفض
-          </Button>
-        }
+      <NextActionCard
+        status={{ label: 'بانتظار قرارك', tone: 'waiting' }}
+        label="الخطوة التالية"
+        sentence={`${item.ref} · مقترح تعذّر ينتظر موافقتك`}
+        primary={{ label: 'وافق', variant: 'primary', onPress: () => dispatch({ type: 'issue/resolve', deliveryId: item.ref, approve: true }) }}
+        secondary={{ label: 'ارفض', variant: 'text', onPress: () => dispatch({ type: 'issue/resolve', deliveryId: item.ref, approve: false }) }}
       />
     );
   }
@@ -1682,10 +1680,14 @@ function DriverCompleteForm({ deliveryId }: { deliveryId: string }) {
   const [photo, setPhoto] = useState<string | undefined>(undefined);
   return (
     <>
-      <EvidenceSlot
-        mode="photo"
-        value={photo}
-        onChange={(v) => setPhoto(v ? simPhotoDataUrl() : undefined)}
+      {/* S-نقل (القرار 42): EvidenceSlot هُجر — الإثبات PhotoUploader
+          single (صورة واحدة). في المحاكاة الكاميرا SVG بيانات: الإضافة
+          تضع صورة المحاكاة والإزالة تمسحها. */}
+      <PhotoUploader
+        label="صورة الإثبات"
+        single
+        items={photo ? [{ value: 'evidence', url: photo }] : []}
+        onChange={(items) => setPhoto(items.length ? items[0]!.url ?? items[0]!.value : undefined)}
       />
       <ActionBar
         label="تمّ التسليم"

@@ -34,8 +34,7 @@ import {
 } from '@micro/ds';
 import { setMotionPrefs, useMotionPrefs } from '../motionPrefs';
 import { landedTotalMs, useLandedTimer } from '../landed';
-import { useFlipRows } from '../flipRows';
-import { PRESENCE_ENTER_TOTAL, PRESENCE_LEAVE_MS, usePresence } from '../usePresence';
+import { PRESENCE_ENTER_TOTAL, PRESENCE_LEAVE_MS, usePresence } from '@micro/ds';
 import { swipeTransitionStyle, useSwipeAction } from '../useSwipeAction';
 import { staggerRootAttrs, useStaggerOnce } from '../stagger';
 import { useChartMorph, type BarDatum } from '../chartMorph';
@@ -154,8 +153,6 @@ function PresenceListDemo() {
     { id: 'p1', label: 'صف 1 — يستقر' },
     { id: 'p2', label: 'صف 2 — يستقر' },
   ]);
-  const ref = useRef<HTMLDivElement | null>(null);
-  useFlipRows(ref);
   const { held, presenceOf, leavingCount, enteringCount } = usePresence(rows);
   const next = useRef(3);
   const add = () => {
@@ -165,7 +162,7 @@ function PresenceListDemo() {
   const remove = (id: string) => setRows((r) => r.filter((x) => x.id !== id));
   return (
     <span data-lab-presence data-lab-presence-leaving={leavingCount} data-lab-presence-entering={enteringCount}>
-      <div ref={ref} className="sim-motion-lab__presence-list">
+      <Surface flip density="list" className="sim-motion-lab__presence-list">
         {held.map((r) => (
           <div
             key={r.id}
@@ -179,7 +176,7 @@ function PresenceListDemo() {
             </button>
           </div>
         ))}
-      </div>
+      </Surface>
       <button type="button" className="sim-motion-lab__run" data-testid="presence-add" data-lab-presence-add="yes" onClick={add}>
         أضف صفًا (ح14)
       </button>
