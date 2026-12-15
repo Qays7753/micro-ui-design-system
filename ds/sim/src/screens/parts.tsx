@@ -311,13 +311,37 @@ export function OwnerTabBar() {
 
 /** The reviewer's TabBar (§5.1 + A-01: المراجعة، البلاغات، السائقون،
  *  التوصيل — رابعًا في المجموعة 4: مهام التوصيل للمشرف) — K7: أيقونة
- *  لكل تبويب كما في المختبر (review/report/driver/nav-delivery). */
+ *  لكل تبويب كما في المختبر (review/report/driver/nav-delivery) —
+ *  وشارات العدد على «المراجعة» و«البلاغات» (القرار 49: المراجع من
+ *  الأدوار التي لا قسم «يحتاجك» لها، فالطابور والبلاغات شارة على
+ *  تبويبهما، تُرى من أي شاشة، وتسقط بقرار كل عنصر). */
 export function ReviewerTabBar() {
-  const { ui } = useSim();
+  const state = useSim();
+  const { ui } = state;
   const dispatch = useSimDispatch();
-  const items: Array<{ key: Screen; label: string; icon: ComponentType<{ size?: IconSize; weight?: 'regular' | 'fill'; className?: string }> }> = [
-    { key: 'review', label: 'المراجعة', icon: ReviewIcon },
-    { key: 'reports', label: 'البلاغات', icon: ReportIcon },
+  const reviewCount = state.reviewQueue.length;
+  const reportsCount = state.reportsQueue.length;
+  const items: Array<{
+    key: Screen;
+    label: string;
+    icon: ComponentType<{ size?: IconSize; weight?: 'regular' | 'fill'; className?: string }>;
+    badge?: number;
+    badgeLabel?: string;
+  }> = [
+    {
+      key: 'review',
+      label: 'المراجعة',
+      icon: ReviewIcon,
+      badge: reviewCount || undefined,
+      badgeLabel: reviewCount ? `المراجعة، ${reviewCount} بانتظار قرارك` : undefined,
+    },
+    {
+      key: 'reports',
+      label: 'البلاغات',
+      icon: ReportIcon,
+      badge: reportsCount || undefined,
+      badgeLabel: reportsCount ? `البلاغات، ${reportsCount} بلاغاً مفتوحاً` : undefined,
+    },
     { key: 'drivers', label: 'السائقون', icon: DriverIcon },
     { key: 'deliveryAdmin', label: 'التوصيل', icon: NavDeliveryIcon },
   ];
@@ -334,6 +358,8 @@ export function ReviewerTabBar() {
           key={item.key}
           label={item.label}
           icon={item.icon}
+          badge={item.badge}
+          badgeLabel={item.badgeLabel}
           selected={i === index}
           onPress={active(item.key)}
         />
