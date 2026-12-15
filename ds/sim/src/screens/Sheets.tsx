@@ -503,7 +503,7 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
       <NextActionCard
         status={{ label: 'عرض سعر ساري', tone: 'info' }}
         label="الخطوة التالية"
-        sentence={`${quoteDelivery?.driver ?? 'سائق'} · ${item.ref}`}
+        sentence={`${quoteDelivery?.driver ?? 'سائق'} ${item.ref}`}
         explanation={valid ? `عرضه ${moneyText(valid.amount)} د` : 'بلا عرض ساري بعد'}
         primary={{ label: 'افتح التوصيلة', variant: 'primary', onPress: open }}
       />
