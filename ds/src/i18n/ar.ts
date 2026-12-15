@@ -1076,7 +1076,7 @@ export const arBase = {
   'section.now': { kind: 'title', text: 'الآن' },
   'now.in40': { kind: 'help', text: 'بعد 40 دقيقة' },
   'tile.fundsNow': { kind: 'help', text: 'في الصناديق الآن' },
-  'tile.todayNext': { kind: 'help', text: 'اليوم · التالي 4:00 م' },
+  'tile.todayNext': { kind: 'help', text: 'اليوم\u00A0·\u00A0التالي 4:00 م' },
   'tile.running': { kind: 'badge', text: 'جارية' },
   'tile.offers': { kind: 'badge', text: 'عروض' },
   'state.debt': { kind: 'badge', text: 'دين' },

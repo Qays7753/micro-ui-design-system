@@ -42,15 +42,19 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     expect(titleBlock).toContain('text-overflow: ellipsis');
   });
 
-  it('DIAGNOSIS-PHONE #2: the end column\'s secondary line wraps under pressure (23.4 item 5 intact — nothing truncates), the money value keeps nowrap', () => {
+  it('DIAGNOSIS-PHONE #2 + C2.2 (البند 104): the end keeps its content width and DROPS BELOW the text when the row cannot hold both — nothing truncates, the money value keeps nowrap', () => {
     // The library decision recorded in the diagnosis: long REAL text in
     // the end column would re-overflow 320 screens again — the trailing
-    // secondary line joins the caption\'s own wrap story (min-content =
-    // one word kills the push), while the VALUE above keeps the money
-    // discipline (the number never breaks — the documented
-    // horizontal-scroll contract carries a wider number). The browser
-    // proof (both engines, 200%, zero row overflow) lives in the
-    // closure round\'s verify script.
+    // secondary line joins the caption\'s own wrap story, while the VALUE
+    // above keeps the money discipline (the number never breaks — the
+    // documented horizontal-scroll contract carries a wider number). The
+    // browser proof (both engines, 200%, zero row overflow) lives in the
+    // closure round\'s verify script. البند 104 (C2.2): the squeeze
+    // mechanism changed — under width pressure the end no longer shrinks
+    // below its content (23.4: «بعرض محتواه» literally) but the ROW
+    // wraps it below the text («إن لم يتسعا تنزل النهاية تحت النص»),
+    // because a shrunk end kept the text column at 77px on 320-f200 and
+    // check 9\'s separator units could never fit.
     const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
     const timeBlock = css.split('.mds-object-row-time {')[1]?.split('}')[0] ?? '';
     expect(timeBlock).toContain('white-space: normal');
@@ -59,18 +63,19 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     const valueBlock = css.split('.mds-object-row-value {')[1]?.split('}')[0] ?? '';
     expect(valueBlock).toContain('white-space: nowrap');
     const endBlock = css.split('.mds-object-row-end {')[1]?.split('}')[0] ?? '';
-    // the decision's mechanism: the column's basis is capped at half the
-    // row (a long secondary line's uncapped basis starved the title's
-    // column to 0px — the title vanished, the caption stacked 36 lines),
-    // it may shrink (the old flex-shrink: 0 forbade it, so the wrap could
-    // never engage — the trailing rode 579px over a 360 screen), floored
-    // by the value's own nowrap line (the number never breaks — 23.4 item
-    // 5 intact for the value).
-    expect(endBlock).toContain('flex-shrink: 1');
+    // the mechanism now: the column's basis is capped at half the row (a
+    // long secondary line's uncapped basis starved the title's column to
+    // 0px — the title vanished, the caption stacked 36 lines), it never
+    // shrinks below its content (the value's nowrap line IS its floor —
+    // 23.4 item 5's "never truncated" holds exactly), and the ROW wraps
+    // it below the text when the text's own C2.2 floor cannot hold the
+    // same line.
+    expect(endBlock).toContain('flex-shrink: 0');
     expect(endBlock).toContain('max-inline-size: 50%');
-    expect(endBlock).not.toContain('flex-shrink: 0');
-    expect(endBlock).not.toContain('min-inline-size: 0');
-    expect(endBlock).not.toContain('min-width: 0');
+    const rowBlock = css.split('.mds-object-row {')[1]?.split('}')[0] ?? '';
+    expect(rowBlock).toContain('flex-wrap: wrap');
+    const textBlock = css.split('.mds-object-row-text {')[1]?.split('}')[0] ?? '';
+    expect(textBlock).toContain('min-inline-size: var(--mds-size-row-text-min-width)');
   });
 
   it('renders a passive div when no onPress is given (no fake buttons)', () => {

@@ -20,6 +20,14 @@
   font: inherit;
   color: inherit;
   text-align: start;
+  /* C2.2 (البند 104): the text column's floor (min-inline-size below) and
+     the end's content width (flex-shrink: 0 below) share one line; when
+     they cannot («إن لم يتسعا»)، the END wraps below the text («تنزل
+     النهاية تحت النص») — the row grows a line, nothing is cut. Without
+     this, a squeezed caption column (77px on 320-f200) broke every
+     separator-bearing unit mid-unit (overflow-wrap: anywhere above) and
+     check 9's separators dangled at drawn line edges. */
+  flex-wrap: wrap;
 }
 
 /* The text column takes the remaining space and gives its overflow to
@@ -29,7 +37,10 @@
   flex-direction: column;
   gap: var(--mds-layout-row-line-gap);
   flex: 1;
-  min-width: 0;
+  /* C2.2: the text column never shrinks under the row-text floor; the end
+     column wraps below instead (flex-wrap on the row). The title's
+     ellipsis keeps working above the floor. */
+  min-inline-size: var(--mds-size-row-text-min-width);
 }
 
 .mds-object-row-title {
@@ -68,21 +79,22 @@
    so a long secondary trailing line can never claim more than half the
    row and starve the title's column to zero (the uncapped basis of a
    650px one-line trailing collapsed the main column to 0px — the title
-   vanished and the caption stacked 36 lines); under width pressure the
-   column may SHRINK toward its own floor — the money number never
-   breaks (its nowrap line IS the minimum, so 23.4 item 5's "never
-   truncated" holds for the value exactly as before) — while the
-   secondary trailing line wraps inside whatever space remains
-   (word-scale min-content kills the push past the viewport — the #13
-   caption precedent, now for the end column). At normal widths real
-   end columns (value + time) sit far below half the row: the cap binds
-   only the pathological line the diagnosis warned about. */
+   vanished and the caption stacked 36 lines); the pathological line
+   wraps inside the capped box exactly as before (the #13 caption
+   precedent, now for the end column). C2.2 (#104): the column no longer
+   SHRINKS below its content («بعرض محتواه» literally) — under width
+   pressure it keeps its width and the ROW wraps the end below the text
+   instead (the row's flex-wrap), so the value's nowrap line and the
+   time's one line are preserved exactly, never truncated. At normal
+   widths real end columns (value + time) sit far below half the row:
+   the cap binds only the pathological line the diagnosis warned
+   about. */
 .mds-object-row-end {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: var(--mds-layout-row-line-gap);
-  flex-shrink: 1;
+  flex-shrink: 0;
   max-inline-size: 50%;
 }
 

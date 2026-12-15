@@ -21,6 +21,14 @@
   gap: var(--mds-layout-row-gap);
   inline-size: 100%;
   min-inline-size: 0;
+  /* C2.2 (البند 104): the text column's floor (min-inline-size on the
+     text below) and the action's content width share one line; when they
+     cannot («إن لم يتسعا»)، the ACTION wraps below the text («تنزل
+     النهاية تحت النص») — the row grows a line, nothing is cut. Without
+     this, the S-01 sample (mark 64 + two badges + two buttons) crushed
+     the meta-line column to 14px on 320-f200 and its separators dangled
+     at drawn line edges (check 9). */
+  flex-wrap: wrap;
   transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
@@ -33,7 +41,9 @@
   flex-direction: column;
   gap: var(--mds-layout-row-line-gap);
   flex: 1 1 auto;
-  min-inline-size: 0;
+  /* C2.2: the text column never shrinks under the row-text floor; the
+     action wraps below instead (flex-wrap on the content above). */
+  min-inline-size: var(--mds-size-row-text-min-width);
   align-self: stretch;
 }
 
