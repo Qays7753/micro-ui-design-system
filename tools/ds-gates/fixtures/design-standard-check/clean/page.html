@@ -42,6 +42,11 @@
   .mds-floor-strip { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 16px; margin: 12px 0; }
   .mds-floor-strip > div { flex: 0 0 48px; height: 48px; background: #fff; border-radius: 9999px; scroll-snap-align: start; }
   .signal-today { color: #AF4928; font-weight: 600; }
+  /* القرار 71 (الفحص 34) — سطر L6 السليم: ثلاثة مواضع تراكوتا على
+     ObjectRow واحد بالعلامة الثابتة، فيُحسب وحدة إشارة واحدة:
+     النقطة brand-signal، وكلمة «اليوم» والمجموع brand-signal-text */
+  .l6-today-dot { display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #D97757; }
+  .l6-word, .l6-value { color: #AF4928; font-weight: 600; }
   /* عمود المحتوى (V2): بعرض content-max في الوسط على التابلت */
   .content-col { max-width: 720px; margin-inline: auto; }
   .screen-pad { margin: 0 16px; }
@@ -159,6 +164,21 @@
         <div class="mds-section-header"><h2 class="mds-section-title">اليوم</h2></div>
         <div class="mds-surface">
           <div class="mds-object-row"><span class="mds-object-row-label">الطلبات تظهر هنا</span></div>
+        </div>
+      </div>
+
+      <!-- القرار 71 (الفحص 34): سطر L6 «طلبات اليوم» بثلاثة مواضع تراكوتا
+           (النقطة، وكلمة «اليوم»، والمجموع) على ObjectRow واحد بالعلامة
+           الثابتة data-ds-signal-line="l6-today" — يُحسب وحدة إشارة
+           واحدة فيمر، وأي صف آخر بمواضع متعددة يفشل (شاهد bad) -->
+      <div class="mds-section">
+        <div class="mds-section-header"><h2 class="mds-section-title">الآن</h2></div>
+        <div class="mds-surface">
+          <div class="mds-object-row" data-ds-signal-line="l6-today">
+            <span class="l6-today-dot" aria-hidden="true"></span>
+            <span class="mds-object-row-label">طلبات <span class="l6-word">اليوم</span></span>
+            <span class="l6-value"><bdi dir="ltr">2</bdi></span>
+          </div>
         </div>
       </div>
 

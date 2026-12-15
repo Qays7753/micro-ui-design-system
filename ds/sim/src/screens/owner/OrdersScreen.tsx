@@ -326,11 +326,14 @@ export function OrdersScreen() {
           أو «لا متأخرة» في النهاية. ارتفاعه row-plain (صف الأيقونة)،
           ورقمه لا يتكرر في ملخص آخر. */}
       <Surface density="list" data-section-kind="now">
+        {/* القرار 71: العلامة الثابتة لسطر L6 — الفحص 34 يحسب السطر
+            وحدة إشارة واحدة بمواضع تراكوتا الثلاثة (النقطة والكلمة والمجموع). */}
         <ObjectRow
           leading={<span className="sim-today-dot" aria-hidden="true" />}
           label="طلبات اليوم"
           highlight="اليوم"
           value={String(todayCount)}
+          data-ds-signal-line="l6-today"
           trailing={
             lateCount ? (
               <StatusBadge tone="waiting" label={`${lateCount} متأخر`} />
