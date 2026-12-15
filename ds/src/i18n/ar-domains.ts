@@ -391,7 +391,13 @@ export const arDomains = {
   'market.tierCount': { kind: 'badge', text: 'الشرائح:' },
   // القسم 6 (السوق M-09): عينة تفاصيل الإعلان — أفعال الشاشة وورقة more†
   'lab.h.m09': { kind: 'title', text: 'تفاصيل الإعلان (M-09)' },
-  'market.m09Hint': { kind: 'help', text: 'الشريط الفرعي بـmore†، والمعرض تحت الشريط، والحفظ وحده فوق الصورة، واللاصق بلا TabBar' },
+  // بند 103 (نمط إصلاح #73 — «جُمل المواصفة الحرفية تتقدم على التخمين»،
+  // ملاحظة تصنيف رأس ar.ts): الثلاثة جُمل وصفية تامة لا تلميحات تشغيل ≤8،
+  // فجنسها الصحيح sentence (≤16، كسوابق d.cancel_op وd.undo_delivery):
+  // m09Hint وصف عينة المختبر، وnonBinding وbridgeNote «السطر الثابت»
+  // حرفياً من مواصفة السوق §2.2.7 (سطرا 1299 و1321) فلا يُقصّان — النص
+  // كما هو والجنس يتبع طبيعته.
+  'market.m09Hint': { kind: 'sentence', text: 'الشريط الفرعي بـmore†، والمعرض تحت الشريط، والحفظ وحده فوق الصورة، واللاصق بلا TabBar' },
   'market.detailTitle': { kind: 'title', text: 'تفاصيل الإعلان' },
   'market.moreOptions': { kind: 'title', text: 'خيارات الإعلان' },
   'market.share': { kind: 'button', text: 'شارك' },
@@ -401,9 +407,9 @@ export const arDomains = {
   'market.dealInfo': { kind: 'title', text: 'معلومات التعامل' },
   'market.quantityLabel': { kind: 'title', text: 'الكمية ({unit})' },
   'market.estimate': { kind: 'help', text: 'القيمة التقديرية:' },
-  'market.nonBinding': { kind: 'help', text: 'تقدير غير ملزم، السعر النهائي يُتفق عليه مع المورد.' },
+  'market.nonBinding': { kind: 'sentence', text: 'تقدير غير ملزم، السعر النهائي يُتفق عليه مع المورد.' },
   'market.similar': { kind: 'title', text: 'إعلانات مشابهة' },
-  'market.bridgeNote': { kind: 'help', text: 'Micro يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.' },
+  'market.bridgeNote': { kind: 'sentence', text: 'Micro يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.' },
   'market.showMore': { kind: 'button', text: 'عرض المزيد' },
   'market.showLess': { kind: 'button', text: 'اعرض أقل' },
   'market.saveToggled': { kind: 'screen-reader', text: 'محفوظ' },

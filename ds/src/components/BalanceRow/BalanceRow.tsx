@@ -99,7 +99,10 @@ export function BalanceRow({
         <span className="mds-balance-row-name mds-type-body-strong">{label}</span>
         <span className="mds-balance-row-caption mds-type-caption">
           {caption}
-          {caption && ageDays !== undefined ? ' · ' : ''}
+          {/* C2.4 (#104/5، الفحص 9): الفاصل ملحم بما قبله وبما بعده —
+              «طلب · 5» وحدة واحدة تلتف معاً فلا يبدأ «·» سطراً مرسوماً
+              ولا ينهيه في أي عرض مضيف. */}
+          {caption && ageDays !== undefined ? '\u00A0·\u00A0' : ''}
           {ageDays !== undefined ? ageWords(ageDays) : ''}
         </span>
       </span>

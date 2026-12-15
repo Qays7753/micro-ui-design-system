@@ -23,7 +23,7 @@ import {
   DriverJobCard, EvidenceSlot, IssueProposalCard, JobTrack, LocationSlot, NotificationsButton,
   ProjectSwitcher, QuoteCard, Section, StatusTrack,
   HeroSurface, QuickActions,
-  DriverIcon, NavDeliveryIcon, DebtIcon,
+  DriverIcon, NavDeliveryIcon, DebtIcon, FavoriteIcon,
   ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
@@ -676,7 +676,7 @@ function DeliveryCompose() {
             <Surface density="list">
             <ObjectRow
               label={<>عمر الزعبي يطلب <Money value="5" /></>}
-              caption={<>بدل <Money value="4" /> · الحجز 20931</>}
+              caption={<>بدل <Money value="4" /> في الحجز 20931</>}
               leading={<StatusBadge tone="waiting" label={ar['delivery.priceChange'].text} />}
               trailing={<Button variant="secondary" size="sm" onPress={() => fire('وافق')}>{ar['delivery.approve'].text}</Button>}
               onPress={() => fire('O-10')}
@@ -742,7 +742,7 @@ function DeliveryCompose() {
               leading={<EntityMark size="lg" src={FLOUR_COVER} />}
               status={{ label: 'منشور', tone: 'done' }}
               extraStatus={{ label: 'بانتظار المراجعة', tone: 'waiting' }}
-              meta={['السبورة، خلدا · الجملة', 'المشتري لم يظهر لاستلام الشحنة رغم تكرار الاتصال به على الرقم المسجل في الطلب']}
+              meta={['السبورة،\u00A0خلدا', 'الجملة', 'المشتري لم يظهر لاستلام الشحنة رغم تكرار الاتصال به على الرقم المسجل في الطلب']}
               action={{ label: 'تم التسليم', onPress: () => fire('استلم السوق') }}
               more={{ label: 'خيارات أخرى', onPress: () => fire('خيارات') }}
             />
@@ -824,19 +824,26 @@ function DeliveryCompose() {
       onChange={(vals) => { if (vals.includes('favs')) toggleFav('favs'); }}
       allLabel={t('button.all')}
     />
-    {/* سطر النتيجة (O-01): العدد + المسح (فلتران+) + تبديل المفضلين
-        رقاقة في نهاية السطر (P4 «التشغيل والإطفاء»). */}
+    {/* سطر النتيجة (O-01): العدد + المسح (فلتران+) + تبديل المفضلين.
+        رقاقة المفضلين في نهاية السطر بقرار الملحق ب (أ): «التشغيل والإطفاء
+        (المفضلون) ليس خلية — رقاقة واحدة في نهاية سطر النتيجة». الرقاقة
+        بنمط المكتبة نفسه (mds-filter-chip): صندوق الزر أرضية اللمس 48 (م3)
+        والحبة المرسومة 40 داخله عبر ::after، والقلب Phosphor 2.1.5 —
+        لا مدخل خام بعد اليوم (بند 102). */}
     <div className="lab-result-line">
       <span className="mds-type-caption">{'12 ' + (ar['delivery.resultCount'].text)}</span>
       <span className="lab-caption mds-type-caption">امسح الكل</span>
-      <label className="lab-fav-toggle">
-        <input
-          type="checkbox"
-          checked={favs.includes('favs')}
-          onChange={() => toggleFav('favs')}
-        />
-        {'♡ ' + ar['delivery.fFavorites'].text}
-      </label>
+      <button
+        type="button"
+        className={['lab-fav-toggle', favs.includes('favs') ? 'lab-fav-toggle--selected' : '']
+          .filter(Boolean)
+          .join(' ')}
+        aria-pressed={favs.includes('favs')}
+        onClick={() => toggleFav('favs')}
+      >
+        <FavoriteIcon size={20} weight={favs.includes('favs') ? 'fill' : 'regular'} />
+        <span className="lab-fav-toggle-label">{ar['delivery.fFavorites'].text}</span>
+      </button>
     </div>
       {/* item 6: the two-column directory grid (2.1.1 item 6). */}
       <div className="lab-driver-grid">
