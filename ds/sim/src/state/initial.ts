@@ -5,7 +5,8 @@
 import { DEBTS, DELIVERIES, DRIVERS, LISTINGS, MOVEMENTS, NOTIFICATIONS, ORDERS, REEF, DRIVERS_QUEUE, REPORTS_QUEUE, REVIEW_QUEUE, BOOKINGS, BOOKING_DRIVERS } from '../data';
 import type { SimState, TasksState, UiState } from './types';
 import type { DeliveryUiState, DriverApplyState, DriverPriceBook } from '../delivery/types';
-import type { AdminState } from './types';
+import type { AdminState, MarketState, ListingDraft } from './types';
+import { SEED_SAVED, SEEN_RECENT } from '../data/marketData';
 import { todayISO } from './clock';
 
 export function initialUi(): UiState {
@@ -102,6 +103,92 @@ export function initialAdmin(): AdminState {
   };
 }
 
+/** S-سوق — الفلاتر الابتدائية: بلا فلاتر، والترتيب الأحدث (3.10). */
+export function initialMarketFilters(): MarketState['filters'] {
+  return {
+    category: null,
+    sub: null,
+    locations: [],
+    delivers: [],
+    payments: [],
+    pricing: [],
+    condition: [],
+    availability: [],
+    postedWithin: null,
+    verifiedOnly: false,
+    madeInJordan: false,
+    sort: 'newest',
+  };
+}
+
+/** S-سوق — مسودة المحرر الفارغة (S-05: أول إعلان فارغ عدا الرقم). */
+export function emptyListingDraft(): ListingDraft {
+  return {
+    photos: 0,
+    title: '',
+    categoryId: null,
+    sub: null,
+    otherKind: null,
+    condition: null,
+    madeInJordan: false,
+    description: '',
+    pricing: null,
+    unit: null,
+    unitOther: '',
+    minOrderQty: '',
+    multiple: '',
+    price: '',
+    tiers: [],
+    priceNote: '',
+    availability: null,
+    options: [],
+    city: null,
+    area: null,
+    pickup: null,
+    deliverCities: [],
+    payments: [],
+    phone: '',
+    whatsappMode: null,
+    whatsappNumber: '',
+    preferredChannel: null,
+    hoursMode: null,
+    hoursDays: [],
+    hoursFrom: null,
+    hoursTo: null,
+  };
+}
+
+/** S-سوق — شريحة السوق الابتدائية: المحفوظة والمشاهدة من البذور،
+ * والمورد «مخبز الأصيل للجملة» موثّق (بياناته من marketData)، ومنطقتي
+ * من محافظة الحساب (3.8: عمّان ← عمان بلا سؤال)، وبلا فلاتر. */
+export function initialMarket(): MarketState {
+  return {
+    filters: initialMarketFilters(),
+    resultsTitle: null,
+    resultsScope: 'latest',
+    resultsSupplierId: null,
+    resultsQuery: null,
+    savedIds: [...SEED_SAVED],
+    seenIds: [...SEEN_RECENT],
+    myArea: { city: 'عمان', area: null },
+    supplierTab: 'published',
+    // بيانات المورد (S-03) — الاسم من القرار 56، والنوع من بياناته،
+    // والشروط موافق عليها (محاكاة مورد مكتمل)، والتوثيق موثّق (شارة
+    // «موثّق» على إعلاناته في بيانات الشبكة).
+    vendor: { name: 'مخبز الأصيل للجملة', kind: 'منتج محلي', termsAccepted: true, verification: 'verified' },
+    editor: null,
+    editorStep: 1,
+    editorMode: 'new',
+    editorEditId: null,
+    editorDirty: false,
+    revealedNumbers: [],
+    safetySeen: false,
+    installPromptShown: false,
+    reported: [],
+    contactedToday: [],
+  };
+}
+
 export function initialState(): SimState {
   return {
     version: 1,
@@ -138,6 +225,8 @@ export function initialState(): SimState {
     reportsQueue: REPORTS_QUEUE.map((r) => ({ ...r })),
     driversQueue: DRIVERS_QUEUE.map((r) => ({ ...r })),
     notifications: NOTIFICATIONS.map((n) => ({ ...n })),
+    /* S-سوق (مواصفة السوق): شريحة السوق. */
+    market: initialMarket(),
     tabOrder: 'b',
     // وضع التقييم (ملحق الحركة 1.1 — أمر المالك، البند 9): حركات الهوية في
     // كل فتح — الافتراضي مفعّل، والقواعد الحقيقية بإطفائه.
