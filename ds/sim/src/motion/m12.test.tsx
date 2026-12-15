@@ -10,8 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MicroSymbol } from './MicroSymbol';
 import { SymbolArrivalGate, arrivalKindForLaunch } from './arrivalGate';
 import { SimProvider } from '../state/store';
-import { useFlipRows } from './flipRows';
-import { useRef } from 'react';
+import { Surface } from '@micro/ds';
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -93,17 +92,18 @@ describe('الخفيف — طبقة الوصول (§3.9)', () => {
 });
 
 describe('الخفيف/تقليل الحركة — لا قلب FLIP (§3.9)', () => {
-  it('under light: useFlipRows لا يكتب تحويلات قلب على الصفوف المتحركة', () => {
+  it('under light: Surface flip لا يكتب تحويلات قلب على الصفوف المتحركة', () => {
+    // S-نقل: الغلاف المحلي flipRows حُذف — القاعدة نفسها في سطح
+    // المكتبة (ds/src/motion/use-flip-rows: الخفيف وتقليل الحركة
+    // تلاشٍ فقط). الاختبار يبقى من المحاكاة على السطح الحقيقي.
     document.documentElement.setAttribute('data-ds-motion-tier', 'light');
     function Rows({ gen }: { gen: string }) {
-      const ref = useRef<HTMLDivElement | null>(null);
-      useFlipRows(ref);
       return (
-        <div ref={ref} data-gen={gen}>
+        <Surface flip density="list" data-gen={gen}>
           {gen === 'a'
             ? ['x1', 'x2', 'x3'].map((k) => <div key={k} data-flip-key={k}>{k}</div>)
             : ['x1', 'x3'].map((k) => <div key={k} data-flip-key={k}>{k}</div>)}
-        </div>
+        </Surface>
       );
     }
     const a = render(<Rows gen="a" />);
