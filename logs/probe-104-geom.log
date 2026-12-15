@@ -1,0 +1,14 @@
+=== drivers === scrollX=0
+  chain: {'tag': 'DIV.sim-screen-host', 'l': 0, 'rgt': 360, 'w': 360, 'scrollW': 360, 'ovx': 'visible', 'ml': '0px', 'mr': '0px', 'pad': '0px'}
+  chain: {'tag': 'MAIN.sim-shell-screen', 'l': 0, 'rgt': 360, 'w': 360, 'scrollW': 360, 'ovx': 'visible', 'ml': '0px', 'mr': '0px', 'pad': '0px'}
+  chain: {'tag': 'DIV.sim-app', 'l': 0, 'rgt': 360, 'w': 360, 'scrollW': 360, 'ovx': 'visible', 'ml': '0px', 'mr': '0px', 'pad': '0px'}
+  chain: {'tag': 'DIV.ds-motion-root', 'l': 0, 'rgt': 360, 'w': 360, 'scrollW': 360, 'ovx': 'visible', 'ml': '0px', 'mr': '0px', 'pad': '0px'}
+  chain: {'tag': 'DIV.', 'l': 0, 'rgt': 360, 'w': 360, 'scrollW': 360, 'ovx': 'visible', 'ml': '0px', 'mr': '0px', 'pad': '0px'}
+  layer: {'tag': 'DIV.sim-screen-layer', 'l': 0, 'rgt': 360, 'w': 360}
+=== adminDriverRecord === scrollX=-13
+  chain: {'tag': 'DIV.sim-screen-host', 'l': 13, 'rgt': 373, 'w': 360, 'scrollW': 373, 'ovx': 'visible', 'ml': '0px', 'mr': '0px', 'pad': '0px'}
+  chain: {'tag': 'MAIN.sim-shell-screen', 'l': 13, 'rgt': 373, 'w': 360, 'scrollW': 373, 'ovx': 'visible', 'ml': '0px', 'mr': '0px', 'pad': '0px'}
+  chain: {'tag': 'DIV.sim-app', 'l': 13, 'rgt': 373, 'w': 360, 'scrollW': 373, 'ovx': 'visible', 'ml': '0px', 'mr': '0px', 'pad': '0px'}
+  chain: {'tag': 'DIV.ds-motion-root', 'l': 13, 'rgt': 373, 'w': 360, 'scrollW': 373, 'ovx': 'visible', 'ml': '0px', 'mr': '0px', 'pad': '0px'}
+  chain: {'tag': 'DIV.', 'l': 13, 'rgt': 373, 'w': 360, 'scrollW': 373, 'ovx': 'visible', 'ml': '0px', 'mr': '0px', 'pad': '0px'}
+  layer: {'tag': 'DIV.sim-screen-layer', 'l': 13, 'rgt': 373, 'w': 360}
