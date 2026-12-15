@@ -1727,7 +1727,7 @@
 
 | ما هُجر | البديل | السبب |
 |---|---|---|
-| `QuickActions` `layout="pair"` | صف الأفعال (P6.1) | بلاطات كبيرة لفعلين (L3) |
+| `QuickActions` `layout="pair"` — **حُذف (B4)** | صف الأفعال (P6.1) | بلاطات كبيرة لفعلين (L3) |
 | `Money` `trimZeros` | `compact` (C3) | معيار مال واحد (القراران 1 و25) |
 | `AskPanel` `presentation="sheet"` | `presentation="screen"` (K2)، وهو الوحيد بعد الحذف | المحادثة شاشة كاملة |
 | `ProjectSwitcher` `appearance="bar"` | `IconButton` `menu`، و`target="panel"` (K4) | مدخل اللوحة صار زر القائمة |
@@ -2863,7 +2863,7 @@
 | 92 | `PriceTierTable` | سوق | المراجع، الإطار | P13 | — | `surface-well` | — | خيارا السوق `columns`† و`highlight`†، والمبرز على `brand-signal-tint`† (ت10، القرار 23) | مسودة |
 | 93 | `ProjectSwitcher` | الحساب | الإطار | K4 | xs | `canvas` أو اللوحة | F5.6 | `target="panel"`. `appearance="bar"` يُحذف (القرار 47). **A14:** الحالي في اللوحة بعلامة `SelectedIcon` مقاس 20 بوزن عريض بلون `brand-text`، واسم المشروع بخط `body-strong`، و`aria-current="true"` (Y7، والقرار 49). | مسودة، وفيه خيار يُحذف في A13 (القرار 47) |
 | 94 | `QuantityStepper` | مشترك | صاحب المشروع | P9 | sm | `surface` | — | K5 | مسودة |
-| 95 | `QuickActions` | مانج، وسوق | صاحب المشروع، الإطار | P6.3 | خاص (`size.quick-action`) | `canvas` | F5.6 | `pair` يُحذف (القرار 47). خيارا السوق `rows`† و`moreHref`†. ش3: السبب في `README.md`. K5 | مسودة، وفيه خيار يُحذف في A13 (القرار 47) |
+| 95 | `QuickActions` | مانج، وسوق | صاحب المشروع، الإطار | P6.3 | خاص (`size.quick-action`) | `canvas` | F5.6 | `pair` حُذف (B4، القرار 47). خيارا السوق `rows`† و`moreHref`†. ش3: السبب في `README.md`. K5 | مسودة (`pair` حُذف في B4، القرار 47) |
 | 96 | `QuoteCard` | توصيل قديم (د2) | صاحب المشروع، الإطار | P11 | سطح | `surface` | — | **يُحذف** (القرار 42). البديل: `NextActionCard` (P11) | مهجور، **يُحذف في A13** (القرار 42) |
 | 97 | `Radio` | مشترك | السائق، صاحب المشروع، الإطار | P9 | خاص 20 (لمس 48) | `surface` | F5.6 | ح39 في المكوّن (القرار 43) | مسودة |
 | 98 | `RatingStars` | توصيل | التوصيل، صاحب المشروع | P12 | خاص (`size.rating-star`) | `surface` | — | K5 | مسودة |

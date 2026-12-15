@@ -146,7 +146,7 @@
 }
 
 /* ============================================================
- * MAIN-SCREENS 3.3 — the grid (ج9) and 3.4 — the pair (ج10).
+ * MAIN-SCREENS 3.3 — the grid (ج9). (3.4 — the pair (ج10) was deleted in B4, القرار 47.)
  * Both sit INSIDE the page's content width — no edge bleeding
  * (that is the row's), no horizontal scroll anywhere.
  * ========================================================== */
@@ -299,92 +299,4 @@ a.mds-quick-actions-tile {
 
 .mds-quick-actions-tile:disabled .mds-quick-actions-tile-icon {
   color: var(--mds-color-disabled-fg);
-}
-
-/* ------------------------------------------------------------
- * 3.4 — the pair: the primary box + the bare secondary link.
- * ---------------------------------------------------------- */
-.mds-quick-actions-pair-row {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-8);
-}
-
-.mds-quick-actions-pair-row--wrapped {
-  /* Measured no-fit (320 long secondary, 200%): the secondary drops
-     under the primary after space-4, start-aligned, the primary is
-     full-width. Decided by measured widths in the component. */
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--mds-space-4);
-}
-
-/* The primary: a wide box — remaining width, height size.button (52),
-   radius.md, surface + border.draft in brand-anchor; HORIZONTAL
-   centered content: Fill-24 brand-anchor icon, button-icon-gap, then
-   a `button` label in brand-anchor. */
-.mds-quick-actions-pair-primary {
-  display: inline-flex;
-  flex: 1 1 auto;
-  align-items: center;
-  justify-content: center;
-  gap: var(--mds-layout-button-icon-gap);
-  min-height: var(--mds-size-button);
-  padding-inline: var(--mds-space-12);
-  border-radius: var(--mds-radius-md);
-  background-color: var(--mds-color-surface);
-  border: var(--mds-border-draft) solid var(--mds-color-brand-anchor);
-  color: var(--mds-color-brand-anchor);
-  -webkit-tap-highlight-color: transparent;
-}
-
-.mds-quick-actions-pair-row--wrapped .mds-quick-actions-pair-primary {
-  /* Full width once wrapped (3.4). */
-  width: 100%;
-}
-
-.mds-quick-actions-pair-primary-icon svg {
-  width: var(--mds-size-icon-24);
-  height: var(--mds-size-icon-24);
-}
-
-.mds-quick-actions-pair-primary:active,
-.mds-quick-actions-pair-primary[data-pressed] {
-  background-color: var(--mds-color-brand-selected-bg);
-  transform: scale(var(--mds-motion-press-scale-button));
-}
-
-.mds-quick-actions-pair-primary:disabled,
-.mds-quick-actions-pair-primary--disabled {
-  color: var(--mds-color-disabled-fg);
-  border-color: var(--mds-color-surface-edge);
-}
-
-/* The secondary: Button text sm carries the touch floor and its own
-   text state (surface-pressed, no scale); here only the content
-   composition — Regular-20 brand-text icon + label-strong, no
-   border, no background. */
-.mds-quick-actions-pair-secondary-icon svg {
-  width: var(--mds-size-icon-20);
-  height: var(--mds-size-icon-20);
-}
-
-.mds-quick-actions-pair-secondary {
-  color: var(--mds-color-brand-text);
-}
-
-.mds-quick-actions-pair-secondary .mds-quick-actions-pair-secondary-icon {
-  display: inline-flex;
-  color: var(--mds-color-brand-text);
-}
-
-/* ج.end (MAIN-SCREENS 3.4 — the union's measured row): the secondary's
-   sm visual (44) rides its 48 touch zone — م3's own container rule
-   (the lab-touch-row pattern); the button keeps its content width and
-   centers vertically with the primary. */
-.mds-quick-actions-pair-secondary-zone {
-  display: inline-flex;
-  align-items: center;
-  align-self: center;
-  min-height: var(--mds-size-touch-min);
 }
