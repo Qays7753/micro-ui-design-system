@@ -148,9 +148,12 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
       );
     }
     case 'market/openListing': {
-      // المشاهدة تُسجل مع الفتح (13.2: أحدثها أولاً حتى 10).
+      // المشاهدة تُسجل مع الفتح (13.2: أحدثها أولاً حتى 10)، وui.openListing
+      // يحمل رقم إعلان السوق (تفاصيل السوق تقرؤه؛ أرقام السوق ليست في
+      // إعلانات المراجعة القديمة فلا ورقة قديمة تفتح).
       const seen = [action.id, ...state.market.seenIds.filter((x) => x !== action.id)].slice(0, 10);
-      return forwardTo(withMarket(state, { seenIds: seen }), 'marketListing');
+      const next = forwardTo(withMarket(state, { seenIds: seen }), 'marketListing');
+      return { ...next, ui: { ...next.ui, openListing: action.id } };
     }
     /* ── الفلاتر ── */
     case 'market/setSub':

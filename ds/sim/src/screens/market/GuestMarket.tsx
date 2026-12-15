@@ -1,10 +1,12 @@
 /**
- * GuestMarket — هيكل الزائر (§5.1 الزائر / م1 §5.8 / 10.2 (9)) مع
- * المجموعة 4: GuestShell الحقيقي (بلا TabBar ولا ContextBar ولا AskButton
- * قبل الدخول)، ومبدّل المحتوى «السوق / دليل السائقين» (V-01 ليس له شريط
- * تبويب — مبدّل داخل المحتوى بأسلوب O-01 نفسه)، والسوق بأسعاره مقفلة
- * للزائر (LockedDetails)، وبعد «دخول تجريبي» يسجّل مشتريًا مسجلًا بلا
- * مشروع فتنكشف الأسعار.
+ * S-سوق — هيكل الزائر (مواصفة السوق 0.2 والقرار 40): GuestShell بلا
+ * TabBar ولا مربع شريط، والسوق بأسعاره الظاهرة للزائر (0.3.4: إخفاء
+ * المبالغ لا يسري على السوق)، وSearchField أول عنصر تحت الهيكل يبحث
+ * في السوق كله (القرار 3: الضغط يفتح M-16 — المحاكاة: بحث حي في
+ * المحتوى، بند 111)، وكل فعل يحتاج دخولاً يفتح M-12 (الحفظ، وإعلاناتي،
+ * والمحفوظة، والتواصل في M-09). مبدّل «السوق / دليل السائقين» استثناء
+ * مكتوب: شاشات دليل السائقين القديمة (V-01) خارج مواصفة السوق، وتبقى
+ * كما هي حتى جولتها؛ لا أرقام هواتف في السوق للزائر (2.1.7 ق1).
  */
 import { Button, GuestShell, SegmentedControl } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
@@ -25,9 +27,7 @@ export function GuestMarket() {
 
   return (
     <GuestShell className="sim-screen sim-screen--guest" data-sim-screen-body="market">
-      {/* L7/Y3 (الفحص 2): هيكل الزائر بلا مربع شريط يحمل اسم الشاشة —
-          فالعنوان نفسه h1 الشاشة الوحيد، باسم الجزء المعروض (السوق أو
-          دليل السائقين)، بطباعة title-screen نفسها. */}
+      {/* L7/Y3: هيكل الزائر بلا مربع شريط — العنوان h1 باسم الجزء المعروض. */}
       <h1 className="sim-entity-title sim-guest-h1">
         {segment === 'directory' ? 'دليل السائقين' : 'السوق'}
       </h1>
@@ -38,8 +38,9 @@ export function GuestMarket() {
           </Button>
         </div>
       ) : null}
-      {/* مبدّل الزائر: السوق أو دليل السائقين (V-01 داخل GuestShell). */}
-      <div className="sim-guest-seg">
+      {/* استثناء مكتوب (قرار المالك): المبدّل يبقى لشاشات دليل السائقين
+          القديمة (V-01) التي لم تدخل مواصفة السوق بعد. */}
+      <div className="sim-guest-seg" data-market-switch-exception="دليل السائقين — خارج مواصفة السوق، يبقى حتى جولته">
         <SegmentedControl
           leading={SEGMENTS}
           value={segment}
@@ -47,11 +48,7 @@ export function GuestMarket() {
           label="أجزاء الزائر"
         />
       </div>
-      {segment === 'directory' ? (
-        <GuestDelivery />
-      ) : (
-        <MarketHomeBody locked={!buyer} />
-      )}
+      {segment === 'directory' ? <GuestDelivery /> : <MarketHomeBody />}
     </GuestShell>
   );
 }

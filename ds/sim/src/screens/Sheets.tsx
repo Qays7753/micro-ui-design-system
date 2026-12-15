@@ -39,7 +39,6 @@ import {
   FundPicker,
   Gallery,
   LineItemRow,
-  ListingEditor,
   Money,
   MovementTypeControl,
   OrderCard,
@@ -53,7 +52,6 @@ import {
   OpOwnerIcon,
   OpSaleIcon,
   PhotoUploader,
-  PriceTierBuilder,
   PriceTierTable,
   QuickActions,
   ReportSheet,
@@ -70,7 +68,6 @@ import {
   VoiceInput,
 } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
-import type { PhotoItem, PriceTier as BuilderTier, ListingEditorDraft } from '@micro/ds';
 import { useEffect, useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, OTHER_PARTIES, PROJECTS, SIM_TODAY, fundBalance, orderStatusOf } from '../data';
@@ -915,56 +912,6 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
   );
 }
 
-/** جولة المستخدم: «عدّل العرض» — المحرر الحقيقي (م1 §5.6) بوضع التعديل:
- *  الصور بمكوّنها الحقيقي (صور العرض الحالية بلا عناوين في المحاكاة —
- *  تعديلها يبقى محليًا؛ مخفّض المحاكاة يحفظ السعر فقط كما في الجولة
- *  السابقة)، والسعر المعدَّل يذهب للمراجعة كع4 تمامًا (listing/edit). */
-export function EditListingSheet({ listingId, onDismiss }: { listingId: string; onDismiss: () => void }) {
-  const state = useSim();
-  const dispatch = useSimDispatch();
-  const listing = state.listings.find((l) => l.id === listingId);
-  // الصور الحالية بعددها (بلا عناوين — المحاكاة بلا صور حقيقية)، وحالتها
-  // محلية في الورقة.
-  const [photos, setPhotos] = useState<readonly PhotoItem[]>(() =>
-    listing
-      ? Array.from({ length: listing.imageCount }, (_, i): PhotoItem => ({ value: `photo-${listing.id}-${i}` }))
-      : [],
-  );
-  if (!listing) return null;
-  return (
-    <ListingEditor
-      editing
-      draft={{
-        label: listing.title,
-        unit: listing.minOrder,
-        price: moneyText(listing.price ?? 0),
-        mode: 'single',
-        items: [],
-      }}
-      onDismiss={onDismiss}
-      onChange={(draft: ListingEditorDraft) => {
-        // ق2 — بلا صورة أصلًا: خطأ الرافع نفسه ولا إرسال.
-        if (photos.length === 0) return;
-        const price = Math.round(Number(draft.price ?? 0) * 1000);
-        if (!Number.isFinite(price) || price <= 0) return;
-        dispatch({ type: 'listing/edit', listingId: listing.id, price });
-        dispatch({ type: 'ui/openSheet', id: null });
-      }}
-      photos={
-        <PhotoUploader
-          label={`صور ${listing.title}`}
-          items={photos}
-          onChange={(items) => setPhotos(items.map((p) => ({ ...p, state: 'idle' })))}
-        />
-      }
-      save={<SaveState saveState="draft" />}
-    />
-  );
-}
-
-/** ورقة الدفعة (ر2.3): amount + fund + the «اكتب مبلغاً حتى … د» error —
- *  الصندوق بـFundPicker الحقيقي (كورقة الحركة نفسها: خيارات بأرصدتها
- *  الحية). */
 export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
@@ -1097,69 +1044,6 @@ export function ReportSheetShell({ listing, onDismiss, onSent }: { listing: List
         // التطبيق (عقد المكتبة في docstring ReportSheet) لا من الورقة.
         onSent?.();
       }}
-    />
-  );
-}
-
-/** ورقة «عرض جديد» — المحرر الحقيقي نفسه (م1 §5.6): الصور برافعها الحقيقي
- *  (مدخل الملف يعمل على الجهاز — على الهاتف تُضاف صور حقيقية)، والشرائح
- *  بمنشئها الحقيقي (يضيف صفوفه بأسعارها المصادَقة داخله)، والتطبيق
- *  يبني الإرسال: بلا صورة خطأ الرافع نفسه (ق2) ولا إرسال. */
-export function NewListingSheet({ onDismiss }: { onDismiss: () => void }) {
-  const dispatch = useSimDispatch();
-  // الصور بيد التطبيق — الرافع الحقيقي يبلّغ الإضافات والحذف والترتيب.
-  const [photos, setPhotos] = useState<readonly PhotoItem[]>([]);
-  const [photoError, setPhotoError] = useState<'idle' | 'error'>('idle');
-  // الشرائح بيد التطبيق — المنشئ الحقيقي يطبّع الحدود ويصادق سعر كل صف.
-  const [tiers, setTiers] = useState<readonly BuilderTier[]>([]);
-  const tiersReady = tiers.length > 0 && tiers.every((t) => Number(t.price) > 0);
-  return (
-    <ListingEditor
-      editing={false}
-      draft={{ items: tiers }}
-      onDismiss={onDismiss}
-      onChange={(draft: ListingEditorDraft) => {
-        // ق2 — بلا صورة: خطأ الرافع نفسه ولا إرسال.
-        if (photos.length === 0) {
-          setPhotoError('error');
-          return;
-        }
-        // شرائح بلا صف كامل: سطر التطبيق تحت المنشئ ظاهر — لا إرسال.
-        if (draft.mode === 'tiers' && !tiersReady) return;
-        const single = Math.round(Number(draft.price ?? 0) * 1000);
-        if (draft.mode === 'single' && (!Number.isFinite(single) || single <= 0)) return;
-        dispatch({
-          type: 'listing/create',
-          input: {
-            title: draft.label ?? '',
-            unit: draft.unit ?? '',
-            imageCount: photos.length,
-            tiers:
-              draft.mode === 'single'
-                ? [{ min: 1, max: null, price: single }]
-                : tiers.map((t) => ({ min: t.from, max: t.to ?? null, price: Math.round(Number(t.price) * 1000) })),
-          },
-        });
-        dispatch({ type: 'ui/openSheet', id: null });
-      }}
-      photos={
-        <PhotoUploader
-          label="صور العرض"
-          items={photos}
-          state={photoError}
-          onChange={(items) => {
-            setPhotoError('idle');
-            setPhotos(items.map((p) => ({ ...p, state: 'idle' })));
-          }}
-        />
-      }
-      tiers={
-        <>
-          <PriceTierBuilder label="شرائح السعر" unit="عبوة" items={tiers} onChange={(items) => setTiers(items)} />
-          {!tiersReady ? <p className="sim-form-help">أضف شريحة واحدة على الأقل بسعرها.</p> : null}
-        </>
-      }
-      save={<SaveState saveState="draft" />}
     />
   );
 }
@@ -1748,6 +1632,7 @@ function IssueSheet({ deliveryId, onDismiss }: { deliveryId: string; onDismiss: 
 import { SameDriverSheet } from './owner/BookingFormScreen';
 import { DriverPickSheet, openOrderSelection, pickSectionsFor } from './owner/DriverPickSheet';
 import { GuestLoginSheet } from './market/GuestDelivery';
+import { MarketSheets } from './market/MarketSheets';
 import { ReturnFeeSheet, SuggestSheet } from './owner/SuggestSheet';
 import { ReceivedMultiSheet } from './owner/BalancesScreen';
 import {
@@ -1802,6 +1687,9 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
       <ListingSheet listing={listing} onDismiss={() => dispatch({ type: 'ui/openListing', id: null })} />
     );
   }
+  /* S-سوق: أوراق السوق كلها (M-05..M-08 وM-12..M-15 وS-02..S-10) —
+     موزعها الخاص في شاشات السوق. */
+  if (sheet !== null && sheet.startsWith('market-')) return <MarketSheets />;
   if (!sheet) return null;
   /* S4 (خطة 1.8): «اسأل مايكرو» شاشة كاملة — الشاشة في ds/sim/src/ask
      (AskScreen) تركّب هنا على المسار الموجود نفسه (زر «اسأل» في الشريط
@@ -1844,7 +1732,6 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
     if (action) return <MovementSheet onDismiss={close} preset={{ op: action.op, type: action.type }} />;
   }
   if (sheet === 'newOrder') return <NewOrderSheet onDismiss={close} />;
-  if (sheet === 'newListing') return <NewListingSheet onDismiss={close} />;
   if (sheet === 'newDelivery') return <NewDeliverySheet onDismiss={close} />;
   if (sheet === 'products') {
     // MAIN-SCREENS 3.4/3.5: زوج «الطلبات» — الثانوي «المنتجات» (P-21).
@@ -1864,9 +1751,6 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   }
   if (sheet.startsWith('pay:')) {
     return <PaymentSheet debtId={sheet.slice('pay:'.length)} onDismiss={close} />;
-  }
-  if (sheet.startsWith('editListing:')) {
-    return <EditListingSheet listingId={sheet.slice('editListing:'.length)} onDismiss={close} />;
   }
   if (sheet.startsWith('issue:')) {
     return <IssueSheet deliveryId={sheet.slice('issue:'.length)} onDismiss={close} />;

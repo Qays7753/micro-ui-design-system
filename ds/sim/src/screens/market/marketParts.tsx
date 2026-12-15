@@ -34,6 +34,7 @@ import {
   UsedIcon,
 } from '@micro/ds';
 import type { MarketListing } from '../../data/marketTypes';
+import './market.css';
 import { MARKET_CATEGORIES, marketCategoryById, type MarketCategory } from '../../data/marketCategories';
 import { MARKET_CITIES, MARKET_CITY_NAMES } from '../../data/marketLocations';
 import { marketSupplierById, marketUnitById, MARKET_SUPPLIERS } from '../../data/marketData';

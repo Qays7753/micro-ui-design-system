@@ -116,6 +116,18 @@ export function orderSearchText(o: { id: string; customer: string; content: stri
   return `${o.customer} ${o.content} ${o.id}`;
 }
 
+/** خريطة مفاتيح الموردين إلى أسمائهم (بيانات السوق). */
+const MARKET_SUPPLIER_BY_ID: Record<string, string> = {
+  aseel: 'مخبز الأصيل للجملة',
+  khatib: 'مؤسسة الخطيب للتغليف',
+  ramadan: 'مستودر رمضان للمواد الغذائية',
+  matareq: 'الشركة الحديثة لمعدات المطاعم',
+  zayn: 'ورشة زين للخياطة',
+  bina: 'مؤسسة البناء للمواد الإنشائية',
+  masbh: 'مصباح للصيانة العامة',
+  waraq: 'مطبعة الورق الحديثة',
+};
+
 /** إعلان المورد (21.1 عمود المورد): العنوان أو رقم الإعلان. */
 export function listingSearchText(l: { id: string; title: string }): string {
   return `${l.title} ${l.id}`;
@@ -202,16 +214,21 @@ function financeItems(state: SimState): BarSearchItem[] {
 }
 
 function marketItems(state: SimState): BarSearchItem[] {
-  // السوق كله (21.1): العنوان والمورد — المنشور وحده.
-  return state.listings
-    .filter((l) => l.status === 'approved' || l.status === 'approvedWithEdit')
-    .map((l) => ({
-      key: `listing:${l.id}`,
-      text: `${l.title} ${l.supplier}`,
-      label: l.title,
-      caption: l.supplier,
-      open: { type: 'ui/openListing', id: l.id } as SimAction,
-    }));
+  // السوق كله (21.1): العنوان والمورد — المنشور وحده. S-سوق: المصدر
+  // صار إعلانات السوق الحية (state.market.listings — البند 111: سجّل
+  // عناصر سوقك إن تغيرت مصادرها)، والفتح شاشة التفاصيل M-09.
+  return state.market.listings
+    .filter((l) => l.status === 'published')
+    .map((l) => {
+      const supplier = MARKET_SUPPLIER_BY_ID[l.supplierId] ?? '';
+      return {
+        key: `listing:${l.id}`,
+        text: `${l.title} ${supplier}`,
+        label: l.title,
+        caption: supplier,
+        open: { type: 'market/openListing', id: l.id } as SimAction,
+      };
+    });
 }
 
 function movementsItems(state: SimState): BarSearchItem[] {
@@ -349,15 +366,16 @@ function driverLogItems(state: SimState): BarSearchItem[] {
  *  شريطها (K1.3). ملاحظة السوق: للمالك وحده (عمود المورد في 21.1 لا
  *  يذكر السوق)، والزائر استثناء القرار 40 أصلاً. */
 function myListingsItems(state: SimState): BarSearchItem[] {
-  // إعلاناتي (21.1 عمود المورد): العنوان أو رقم الإعلان — إعلاناته وحده.
-  return state.listings
-    .filter((l) => l.supplier === 'مخبز الأصيل للجملة')
+  // إعلاناتي (21.1 عمود المورد): العنوان أو رقم الإعلان — إعلاناته
+  // وحده. S-سوق: مصدرها إعلانات السوق الحية للمورد (aseel).
+  return state.market.listings
+    .filter((l) => l.supplierId === 'aseel')
     .map((l) => ({
       key: `mylisting:${l.id}`,
       text: listingSearchText(l),
       label: l.title,
       caption: l.id,
-      open: { type: 'ui/openListing', id: l.id } as SimAction,
+      open: { type: 'market/openListing', id: l.id } as SimAction,
     }));
 }
 

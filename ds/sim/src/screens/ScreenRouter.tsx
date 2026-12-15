@@ -12,7 +12,6 @@ import { DriverScreen } from './driver/DriverScreen';
 import { DriverBookingScreen } from './driver/DriverBookingScreen';
 import { DriverApplyFormScreen, DriverApplyIntroScreen, DriverApplyStatusScreen, DriverWelcomeScreen } from './driver/DriverApplyScreens';
 import { DriverEditScreen, DriverPricesScreen } from './driver/DriverManageScreens';
-import { SupplierScreen } from './supplier/SupplierScreen';
 import { ReviewScreen, ReportsScreen, DriversScreen } from './reviewer/ReviewerScreens';
 import {
   AdminDriverRequestsScreen,
@@ -36,6 +35,10 @@ import { MovementsScreen } from './owner/MovementsScreen';
 import { OrdersScreen } from './owner/OrdersScreen';
 import { TodayScreen } from './owner/TodayScreen';
 import { MarketScreen } from './market/MarketScreen';
+import { MarketAllCategoriesScreen, MarketCategoryScreen, MarketResultsScreen, MarketSavedScreen } from './market/MarketScreens';
+import { ListingDetailScreen } from './market/ListingDetailScreen';
+import { ListingEditorScreen } from './market/ListingEditorScreen';
+import { SupplierListingsScreen } from './market/SupplierListings';
 import { GuestMarket } from './market/GuestMarket';
 import { ProjectSettingsScreen, AppSettingsScreen, AccountSettingsScreen } from './settings/SettingsScreens';
 
@@ -48,6 +51,13 @@ export function ScreenRouter() {
     // V-04 — قبل قوقعته الافتراضية.
     if (screen === 'usageChoice') return <UsageChoiceScreen />;
     if (screen === 'quickProject') return <QuickProjectScreen />;
+    // S-سوق: شاشات السوق الفرعية للزائر (الرابط المشارك يفتح M-09 بلا
+    // دخول — الكونسبت §3.4) بشريطها الفرعي داخل هيكله.
+    if (screen === 'marketListing') return <ListingDetailScreen />;
+    if (screen === 'marketCategory') return <MarketCategoryScreen />;
+    if (screen === 'marketResults') return <MarketResultsScreen />;
+    if (screen === 'marketAllCats') return <MarketAllCategoriesScreen />;
+    if (screen === 'listingEditor') return <ListingEditorScreen />;
     return <GuestMarket />;
   }
 
@@ -61,8 +71,26 @@ export function ScreenRouter() {
     case 'driverBooking':
       return <DriverBookingScreen />;
     case 'myListings':
+      // S-سوق (S-01): إعلاناتي بشاشتها الجديدة.
+      return <SupplierListingsScreen />;
     case 'savedListings':
-      return <SupplierScreen />;
+      // S-سوق (M-11): المحفوظة.
+      return <MarketSavedScreen />;
+    case 'marketAllCats':
+      // S-سوق (M-02): كل الأقسام.
+      return <MarketAllCategoriesScreen />;
+    case 'marketCategory':
+      // S-سوق (M-03): القسم.
+      return <MarketCategoryScreen />;
+    case 'marketResults':
+      // S-سوق (M-04): النتائج.
+      return <MarketResultsScreen />;
+    case 'marketListing':
+      // S-سوق (M-09): تفاصيل الإعلان وشريط التواصل.
+      return <ListingDetailScreen />;
+    case 'listingEditor':
+      // S-سوق (S-05): المحرر الثلاثي بالمعاينة.
+      return <ListingEditorScreen />;
     case 'driverDirectory':
       return <DriverDirectoryScreen />;
     case 'review':
@@ -72,7 +100,8 @@ export function ScreenRouter() {
     case 'drivers':
       return <DriversScreen />;
     case 'market':
-      return role === 'supplier' ? <SupplierScreen /> : <MarketScreen />;
+      // قرار 50: سوق المورد تبويبه الأول بلا بحث (21.1) — جسم M-01 نفسه.
+      return <MarketScreen />;
     case 'today':
       return <TodayScreen />;
     case 'finance':

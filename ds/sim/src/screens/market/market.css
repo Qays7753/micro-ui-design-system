@@ -1,0 +1,445 @@
+/**
+ * S-سوق — أنماط شاشات السوق (قرار المالك: ملف مستقل يستورده
+ * marketParts، لا تضخيم sim.css). كل الألوان والمسافات من رموز
+ * المكتبة (--mds-*) بلا قيمة جديدة (0.3.1).
+ */
+
+/* الشبكة بعمودين (2.1.1: فجوة layout.tile-gap). */
+.sim-market-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-space-12);
+}
+
+/* الشريط الأفقي للبطاقات المصغرة (2.2.1: تمرير مغناطيسي على الهامش). */
+.sim-market-strip {
+  display: flex;
+  gap: var(--mds-space-8);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-block: var(--mds-space-4);
+}
+
+/* بحث الزائر تحت الهيكل (القرار 40). */
+.sim-market-guest-search {
+  margin-block: var(--mds-space-8);
+}
+
+/* الفلاتر السريعة (ب3: روابط تلتف في صفين). */
+.sim-market-quick {
+  margin-block: var(--mds-space-16) var(--mds-space-12);
+}
+
+/* الفراغ: جملة وزر الخطوة التالية (0.7). */
+.sim-market-empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+  align-items: flex-start;
+  padding-block: var(--mds-space-16);
+}
+.sim-market-empty__actions {
+  display: flex;
+  gap: var(--mds-space-8);
+  flex-wrap: wrap;
+}
+
+/* الوسوم فوق العنوان في التفاصيل. */
+.sim-market-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+  margin-block: var(--mds-space-16) var(--mds-space-12);
+}
+
+/* التفاصيل. */
+.sim-market-detail__title {
+  font-size: var(--mds-font-title-section-size, 22px);
+  line-height: 30px;
+  font-weight: 600;
+  margin: 0;
+}
+.sim-market-detail__meta,
+.sim-market-detail__note,
+.sim-market-count-line,
+.sim-market-detail__desc {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--mds-color-text-secondary);
+  margin: var(--mds-space-4) 0 0;
+}
+.sim-market-detail__desc {
+  color: var(--mds-color-text-primary);
+}
+.sim-market-detail__fixed {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  font-size: 14px;
+  color: var(--mds-color-text-secondary);
+  margin-block: var(--mds-space-8);
+}
+/* مساحة شريط التواصل الثابت (2.1.7: حتى لا يغطي آخر المحتوى). */
+.sim-market-contact-space {
+  height: calc(112px + var(--mds-safe-bottom));
+}
+
+/* بطاقة السعر والحاسبة. */
+.sim-market-price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--mds-space-4);
+  margin: 0;
+}
+.sim-market-price__unit,
+.sim-market-price__prefix {
+  font-size: 14px;
+  color: var(--mds-color-text-secondary);
+}
+.sim-market-price__label {
+  font-weight: 600;
+  margin: 0 0 var(--mds-space-8);
+}
+.sim-market-calc {
+  margin-top: var(--mds-space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+.sim-market-calc__estimate {
+  font-weight: 600;
+  margin: 0;
+}
+.sim-market-calc__hint {
+  font-size: 14px;
+  color: var(--mds-color-text-secondary);
+  margin: 0;
+}
+
+/* الإحصاءات الثلاثة (عرض المورد وS-01). */
+.sim-market-stats {
+  display: flex;
+  gap: var(--mds-space-16);
+  justify-content: space-between;
+  padding: var(--mds-space-12);
+}
+
+/* خيار بسعره. */
+.sim-market-option {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  align-items: baseline;
+  margin: 0;
+  padding-block: var(--mds-space-8);
+}
+.sim-market-option__name {
+  font-weight: 600;
+}
+
+/* شريطا المورد في التفاصيل والبوابة قبل الدخول/النصيحة. */
+.sim-market-supplier-bar,
+.sim-market-gate-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  gap: var(--mds-space-8);
+  padding: var(--mds-space-12) var(--mds-space-16) calc(var(--mds-space-12) + var(--mds-safe-bottom));
+  background: var(--mds-color-surface);
+  border-top: 1px solid var(--mds-color-surface-edge);
+}
+.sim-market-gate-bar > * {
+  flex: 1;
+}
+.sim-market-supplier-bar > * {
+  flex: 1;
+}
+.sim-market-supplier-link {
+  margin-top: var(--mds-space-8);
+}
+.sim-market-unavailable {
+  color: var(--mds-color-text-secondary);
+}
+
+/* العارض (M-10) فوق الشاشة. */
+.sim-market-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+
+/* صف الفلاتر وسطر المطبق (2.2.3). */
+.sim-market-filters {
+  margin-block: var(--mds-space-8);
+}
+.sim-market-applied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+  align-items: center;
+  margin-block: var(--mds-space-8);
+}
+.sim-market-applied__chip {
+  border: 1px solid var(--mds-color-surface-edge);
+  background: var(--mds-color-surface);
+  border-radius: 999px;
+  padding: var(--mds-space-4) var(--mds-space-12);
+  font-size: 14px;
+  min-height: 40px;
+}
+.sim-market-subs {
+  margin-block: var(--mds-space-12) var(--mds-space-4);
+}
+.sim-market-search-line {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  font-size: 14px;
+  color: var(--mds-color-text-secondary);
+}
+.sim-market-tabempty {
+  padding: var(--mds-space-16);
+  color: var(--mds-color-text-secondary);
+}
+.sim-market-tabs {
+  margin-block: var(--mds-space-12);
+}
+
+/* بطاقة البدء (S-01 للمبتدئ). */
+.sim-market-start {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-16);
+}
+.sim-market-start__title {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 600;
+  margin: 0;
+}
+.sim-market-verify-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+
+/* المحرر (S-05). */
+.sim-editor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding-inline: var(--mds-space-16);
+  background: var(--mds-color-canvas);
+  border-bottom: 1px solid var(--mds-color-surface-edge);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.sim-editor-bar__title {
+  font-weight: 600;
+  margin: 0;
+}
+.sim-editor-bar__back,
+.sim-editor-bar__close {
+  border: none;
+  background: none;
+  font-size: 16px;
+  color: var(--mds-color-text-primary);
+  min-width: 48px;
+  min-height: 48px;
+  cursor: pointer;
+}
+.sim-editor-progress {
+  display: flex;
+  gap: 4px;
+  padding: var(--mds-space-8) var(--mds-space-16);
+  background: var(--mds-color-canvas);
+}
+.sim-editor-progress__part {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--mds-color-surface-edge);
+}
+.sim-editor-progress__part.is-done {
+  background: var(--mds-color-brand-anchor);
+}
+.sim-editor-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-16);
+  padding-bottom: 120px;
+}
+.sim-editor-photos__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  margin-top: var(--mds-space-8);
+}
+.sim-editor-error {
+  color: var(--mds-color-status-problem-fg, #a3352a);
+  font-size: 14px;
+  margin: 0;
+}
+.sim-editor-help {
+  font-size: 14px;
+  color: var(--mds-color-text-secondary);
+  margin: 0;
+}
+.sim-editor-note {
+  display: flex;
+  gap: var(--mds-space-4);
+  align-items: flex-start;
+  font-size: 14px;
+  color: var(--mds-color-text-secondary);
+  padding: var(--mds-space-8) var(--mds-space-16);
+  background: var(--mds-color-canvas);
+}
+.sim-editor-payments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-12);
+}
+.sim-editor-hours__days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-12);
+}
+.sim-editor-hours__range {
+  display: flex;
+  gap: var(--mds-space-12);
+}
+.sim-editor-summary__group {
+  font-weight: 600;
+  margin: var(--mds-space-12) 0 0;
+}
+.sim-editor-summary__value {
+  font-size: 14px;
+  color: var(--mds-color-text-secondary);
+  margin: var(--mds-space-4) 0 0;
+  padding-inline: var(--mds-space-12);
+}
+.sim-editor-preview__label {
+  font-weight: 600;
+  margin: 0;
+}
+.sim-editor-preview__card {
+  max-width: 354px;
+}
+.sim-editor-preview__line {
+  font-size: 14px;
+  color: var(--mds-color-text-secondary);
+}
+.sim-editor-exit {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  padding: var(--mds-space-24);
+  align-items: stretch;
+  justify-content: center;
+  z-index: 80;
+}
+.sim-editor-exit__title {
+  background: var(--mds-color-surface);
+  border-radius: var(--mds-radius-lg);
+  padding: var(--mds-space-16);
+  text-align: center;
+  font-weight: 600;
+  margin: 0 0 var(--mds-space-8);
+}
+
+/* أوراق السوق: صفوف القيم والمربعات. */
+.sim-sheet-rows {
+  display: flex;
+  flex-direction: column;
+}
+.sim-sheet-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  padding: 14px 0;
+  min-height: 48px;
+  border: none;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+  font: inherit;
+  color: var(--mds-color-text-primary);
+}
+.sim-sheet-row__label {
+  font-size: 16px;
+  flex: 1;
+}
+.sim-sheet-row__value {
+  font-size: 14px;
+  color: var(--mds-color-text-secondary);
+}
+.sim-check {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--mds-color-surface-edge);
+  border-radius: 4px;
+  display: inline-block;
+  flex: none;
+}
+.sim-check.is-on {
+  background: var(--mds-color-brand-anchor);
+  border-color: var(--mds-color-brand-anchor);
+}
+.sim-allfilters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-16);
+}
+.sim-allfilters__group-label {
+  font-weight: 600;
+  margin: 0;
+}
+.sim-login-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+  align-items: flex-start;
+  padding: var(--mds-space-8) 0;
+}
+.sim-login-sheet__title {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+}
+.sim-login-sheet__body {
+  font-size: 16px;
+  color: var(--mds-color-text-secondary);
+  margin: 0;
+}
+.sim-login-sheet__buttons {
+  display: flex;
+  gap: var(--mds-space-8);
+  width: 100%;
+}
+.sim-market-reported {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+  font-size: 14px;
+  padding: var(--mds-space-12) 0;
+}
+.sim-location {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+.sim-report-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+.sim-picker-field {
+  cursor: pointer;
+}
