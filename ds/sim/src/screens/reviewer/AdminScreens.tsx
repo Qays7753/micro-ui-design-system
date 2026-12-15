@@ -227,7 +227,7 @@ export function AdminDriverRequestsScreen() {
                     <ObjectRow
                       key={a.id}
                       label={a.name}
-                      caption={`مقدّم ${a.since} ${a.vehicleKind} ${a.region}`}
+                      caption={`مقدّم ${a.since} ${a.vehicleKind} ${a.region.replace(/، /g, '،\u00A0')}`}
                       trailing={
                         duplicateOf(a.phone, a.plate, state, a.id) ? (
                           <StatusBadge tone="problem" label="تكرار" />
@@ -589,11 +589,20 @@ export function AdminDriverRecordScreen() {
         <div className="sim-entity-header">
           <EntityMark size="lg" src={driverPhoto(driver)} value={driver.name} />
           <div className="sim-entity-header__col">
+            {/* البند 104/الفحص 9 (سابقة O-10): بلا فاصل — سطر الاسم كبير
+                (يُضاعف عند f200) وأي زوج ملحم «الزعبي · السائق» (~250px) يفيض
+                العمود (~250px) فيظهر 13.1، وبدونه يلتفت عند «·» فيظهر 13.9؛
+                بالمسافة يلتف نظيفاً «عمر الزعبي / السائق 1042». */}
             <p className="sim-entity-header__name">
-              {`${driver.name}\u00A0·\u00A0السائق ${driverNumber(driver.id)}`}
+              {driver.name} السائق {driverNumber(driver.id)}
             </p>
             <p className="sim-delivery-empty__line">
-              {`${driver.home.area}،\u00A0${driver.home.governorate}\u00A0·\u00A0`}
+              {/* البند 104: الفاصلة ملحومة بما يليها (C2.4) والفاصل «·» قبل
+                  التقييم صار مسافة — سلسلة اللحم «طبربور، عمّان · 4.5» كاملة
+                  (~230px على f200) كانت ترفع min-content العمود فيفيض 13px
+                  (13.1، قياسان)، وبالمسافة تلتف نظيفة. */}
+              {driver.home.area}{"،\u00A0"}
+              {driver.home.governorate}{" "}
               {driver.status === 'receiving'
                 ? driver.rating && !('isNew' in driver.rating)
                   ? `${driver.rating.value.toFixed(1)} (${driver.rating.count} تقييماً)`
