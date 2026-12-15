@@ -145,9 +145,10 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
           ) : (
             <p className="sim-entity-header__ratingcount">سائق جديد — لا تقييمات كافية بعد.</p>
           )}
-          {/* نوع السيارة والمنزل — رقم اللوحة لا يظهر. */}
+          {/* نوع السيارة والمنزل — رقم اللوحة لا يظهر. C2.4/البند 104:
+              الفاصل والفاصلة ملحومان nbsp بما حولهما فلا يبدأ أحدهما سطراً. */}
           <p className="sim-driverfile-meta">
-            {driver.vehicle.kind} · من {driver.home.area}، {driver.home.governorate}
+            {`${driver.vehicle.kind}\u00A0·\u00A0من ${driver.home.area}،\u00A0${driver.home.governorate}`}
           </p>
         </div>
       </div>
@@ -227,7 +228,7 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
                 <ObjectRow
                   key={`${rev.reviewer}-${rev.date}`}
                   label={rev.text}
-                  caption={`${rev.reviewer} · ${rev.date}`}
+                  caption={`${rev.reviewer}\u00A0·\u00A0${rev.date}`}
                   trailing={<RatingStars mode="display" value={rev.stars} />}
                 />
               ))}

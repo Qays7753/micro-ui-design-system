@@ -621,7 +621,9 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
 
   if (movement) {
     const isDraft = sticky.draft;
-    const kindLine = movement.type === 'transfer' ? `${MOVEMENT_OP_WORDS[movement.op]} · ${FUNDS.find((f) => f.id === movement.from)?.name} ← ${FUNDS.find((f) => f.id === movement.to)?.name}` : `${MOVEMENT_OP_WORDS[movement.op]} · ${movement.type === 'in' ? 'داخل' : 'خارج'} · ${FUNDS.find((f) => f.id === movement.fund)?.name}`;
+    // C2.4/البند 104 (الفحص 9): فاصلا سطر النوع ملحومان بما حولهما nbsp
+    // (فشل movements f200: «مصروف أو شراء ·» ينهي سطراً و«·» يبدأ آخر).
+    const kindLine = movement.type === 'transfer' ? `${MOVEMENT_OP_WORDS[movement.op]}\u00A0·\u00A0${FUNDS.find((f) => f.id === movement.from)?.name} ← ${FUNDS.find((f) => f.id === movement.to)?.name}` : `${MOVEMENT_OP_WORDS[movement.op]}\u00A0·\u00A0${movement.type === 'in' ? 'داخل' : 'خارج'}\u00A0·\u00A0${FUNDS.find((f) => f.id === movement.fund)?.name}`;
     return (
       <ObjectSheet
         label={title}
@@ -633,7 +635,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
       >
         <SheetBody>
           <Surface>
-            <ObjectRow label={kindLine} caption={`التاريخ · ${whenLine(movement.date, movement.time)}`} value={<Money value={moneyText(movement.amount)} />} />
+            <ObjectRow label={kindLine} caption={`التاريخ\u00A0·\u00A0${whenLine(movement.date, movement.time)}`} value={<Money value={moneyText(movement.amount)} />} />
             <ObjectRow label={movement.party ?? '—'} caption={movement.party ? 'الطرف' : 'الطرف: —'} />
             <ObjectRow label={movement.note || '—'} caption={movement.note ? 'الوصف' : 'الوصف: —'} />
             {movement.linkedOrderId ? <ObjectRow label={`طلب ${movement.linkedOrderId}`} caption="مرتبط بـ" /> : null}

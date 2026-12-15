@@ -7,7 +7,7 @@
  * S2 (L3/P6.2): «عملية جديدة» في ActionBar أسفل الشاشة — الشاشة بلا
  * TabBar فأسفلها لفعلها؛ لا فعل إنشاء في PageHeader (L3 بند 4).
  */
-import { ActionBar, FilterChips, Money, MovementRow, SearchField, Surface, TransferRow } from '@micro/ds';
+import { ActionBar, FilterChips, IsolatedText, Money, MovementRow, SearchField, Surface, TransferRow } from '@micro/ds';
 import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -85,7 +85,8 @@ export function MovementsScreen() {
               والمجموع معلومة جديدة في مكانه. */
           <div key={group.date} className="sim-mov-group">
             <div className="sim-mov-head" role="heading" aria-level={2}>
-              <span className="sim-mov-head__date">{dateDisplay(group.date) ?? group.date}</span>
+              {/* R3/الفحص 21: تاريخ رأس المجموعة معزول LTR (عنصري أنا). */}
+              <span className="sim-mov-head__date"><IsolatedText text={dateDisplay(group.date) ?? group.date} /></span>
               <Money className="sim-mov-head__sum" value={moneyText(groupNet(group.list))} />
             </div>
             {/* L4/P1 (الفحص 6): الصفوف داخل سطح — لا صف يتيم خارج Surface. */}
@@ -106,7 +107,7 @@ export function MovementsScreen() {
                   <MovementRow
                     key={m.id}
                     label={m.party ?? m.note ?? MOVEMENT_OP_WORDS[m.op]}
-                    caption={m.party ? `${MOVEMENT_OP_WORDS[m.op]} · ${FUNDS.find((f) => f.id === m.fund)?.name}` : FUNDS.find((f) => f.id === m.fund)?.name}
+                    caption={m.party ? `${MOVEMENT_OP_WORDS[m.op]}\u00A0·\u00A0${FUNDS.find((f) => f.id === m.fund)?.name}` : FUNDS.find((f) => f.id === m.fund)?.name}
                     value={moneyText(m.amount)}
                     direction={m.type === 'in' ? 'in' : 'out'}
                     time={whenLine(m.date, m.time)}

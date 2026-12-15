@@ -711,7 +711,11 @@ export function ordersTodayTile(s: SimState): { count: number; next: string | nu
 export function whenLine(date: string | null | undefined, time: string | null | undefined): string {
   const d = dateDisplay(date);
   const t = time12(time);
-  if (d && t) return `${d} · ${t}`;
+  // C2.4/البند 104 (الفحص 9): الفاصل ملحم بما قبله وبما بعده nbsp —
+  // الاستعمالات كلها في أعمدة ضيقة (وقت الصف وcaption الصندوق) والالتفاف
+  // عند الفاصل كان يترك «·» على حافة سطر مرسوم؛ والتاريخ والوقت يعزلهما
+  // المضيف (IsolatedText داخل صفوف المكتبة أو من جهتي في FundCard).
+  if (d && t) return `${d}\u00A0·\u00A0${t}`;
   if (d) return d;
   if (t) return t;
   return '—';

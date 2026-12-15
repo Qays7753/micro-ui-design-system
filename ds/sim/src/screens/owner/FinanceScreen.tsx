@@ -13,9 +13,9 @@ import {
   DebtSummary,
   DeltaDownIcon,
   DeltaUpIcon,
-  DraftIcon,
   FundCard,
   HeroSurface,
+  IsolatedText,
   Money,
   MovementRow,
   ObjectRow,
@@ -66,7 +66,9 @@ function lastMovementLine(fundId: string, movements: readonly { id: string; date
   const last = on[on.length - 1];
   if (!last) return null;
   const word = last.type === 'in' ? '+' : last.type === 'out' ? '−' : '';
-  return `${word}${moneyText(Math.abs(last.amount))} د · ${whenLine(last.date, last.time)}`;
+  // C2.4/البند 104: الفاصل ملحم بما قبله وبما بعده nbsp — عند الالتفاف
+  // تظل الوحدة «د · التاريخ» معاً ولا يبدأ «·» سطراً ولا ينهيه.
+  return `${word}${moneyText(Math.abs(last.amount))} د\u00A0·\u00A0${whenLine(last.date, last.time)}`;
 }
 
 export function FinanceScreen() {
@@ -191,13 +193,16 @@ export function FinanceScreen() {
               تُرى في مكان واحد — سطر ملخص هنا يفتح أولها، وصفوفها في
               «المستحقات والالتزامات» أدناه (نمط سطر الرصيد في و-1). */}
           <Surface focus>
+            {/* الفحص 37 (خلط أيقونة/بلا أيقونة في سطح واحد): أيقونة المسودة
+                حُذفت — التسمية تحمل «مسودة» أصلاً (C1/C5: لا معلومة مرتين
+                وما لا يحمل معلومة لا يأخذ مساحة)، وصف المتأخرة بلا علامة
+                فتوحّد الصفان. */}
             {drafts.map((m) => (
               <ObjectRow
                 key={m.id}
-                label={`مسودة · ${m.note}`}
-                caption={`${m.type === 'in' ? 'داخل' : 'خارج'} · ${FUNDS.find((f) => f.id === m.fund)?.name} · ${whenLine(m.date, m.time)}`}
+                label={`مسودة\u00A0·\u00A0${m.note}`}
+                caption={`${m.type === 'in' ? 'داخل' : 'خارج'}\u00A0·\u00A0${FUNDS.find((f) => f.id === m.fund)?.name}\u00A0·\u00A0${whenLine(m.date, m.time)}`}
                 value={<Money value={moneyText(m.amount)} flow={m.type} />}
-                leading={<DraftIcon size={24} />}
                 {...openedMark(`object:${m.id}`)}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
               />
@@ -219,12 +224,17 @@ export function FinanceScreen() {
             متلاصقة (كانت داخل Surface واحدة بفجوة 0). */}
         <div className="sim-cards">
           {FUNDS.map((fund) => (
+            /* R3/الفحص 21: caption في FundCard عقدة React ولا يعزل السلاسل
+               داخلياً (بخلاف ObjectRow/DebtCard) — فالعزل من جهة المضيف. */
             <FundCard
               key={fund.id}
               label={fund.name}
               variant={fundVariant(fund.kind)}
               value={moneyText(fundBalance(view.movements, fund.id))}
-              caption={lastMovementLine(fund.id, view.movements) ?? undefined}
+              caption={(() => {
+                const line = lastMovementLine(fund.id, view.movements);
+                return line ? <IsolatedText text={line} /> : undefined;
+              })()}
               draft={view.movements.some((m) => !m.saved && (m.fund === fund.id || m.from === fund.id))}
               className={landedIds.includes(fund.id) ? 'mds-object-row--landed' : undefined}
               {...openedMark(`object:${fund.id}`)}
@@ -240,14 +250,16 @@ export function FinanceScreen() {
             forYou={{ value: moneyText(summary.forYou), counted: pluralAr(summary.forYouParties, { zero: 'لا عملاء', one: 'من عميل واحد', two: 'من عميلين', few: `من ${summary.forYouParties} عملاء`, many: `من ${summary.forYouParties} عميل` }) }}
             againstYou={{ value: moneyText(summary.againstYou), counted: pluralAr(summary.againstYouParties, { zero: 'لا موردين', one: 'من مورد واحد', two: 'من موردين', few: `من ${summary.againstYouParties} موردين`, many: `من ${summary.againstYouParties} مورد` }) }}
           />
-          {/* ف-ب6/ر-11: المُسدَّد خارج النظرة العامة — سجله في ورقة الكائن والحركات */}
+          {/* ف-ب6/ر-11: المُسدَّد خارج النظرة العامة — سجله في ورقة الكائن والحركات.
+              C2.4 في caption أدناه: الفاصل ملحم — «· يستحق» لا يبدأ سطراً؛
+              والتاريخ معزول داخل DebtCard نفسها (تعزل السلاسل داخلياً). */}
           {view.debts.filter((d) => !d.settled).map((d) => (
             <DebtCard
               key={d.id}
               label={d.party}
               debt={d.side === 'forYou' ? 'owed-to-you' : 'you-owe'}
               value={moneyText(d.remaining)}
-              caption={`${DEBT_KIND_WORDS[d.kind]}${d.dueDate ? ` · يستحق ${dateDisplay(d.dueDate)}` : ''}`}
+              caption={`${DEBT_KIND_WORDS[d.kind]}${d.dueDate ? `\u00A0·\u00A0يستحق ${dateDisplay(d.dueDate)}` : ''}`}
               paid={moneyText(d.paid)}
               total={moneyText(d.total)}
               tone={d.settled ? 'done' : d.overdue ? 'overdue' : undefined}
