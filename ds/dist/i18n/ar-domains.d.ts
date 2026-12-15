@@ -1113,7 +1113,7 @@ export declare const arDomains: {
         readonly text: "سعر الوحدة";
     };
     readonly 'tier.fromQty': {
-        readonly kind: "badge";
+        readonly kind: "title";
         readonly text: "من {n} {unit}";
     };
     readonly 'tier.yours': {
@@ -1388,6 +1388,90 @@ export declare const arDomains: {
         readonly kind: "help";
         readonly text: "البطاقة المصغرة (شاهدتها مؤخراً)";
     };
+    readonly 'lab.h.marketTierBuilder': {
+        readonly kind: "title";
+        readonly text: "باني الشرائح (2.1.11)";
+    };
+    readonly 'market.tierFromModel': {
+        readonly kind: "help";
+        readonly text: "نموذج «من كمية» بحدود السوق (2 و6)";
+    };
+    readonly 'market.tierMinOrder': {
+        readonly kind: "badge";
+        readonly text: "أقل طلب";
+    };
+    readonly 'market.tierCount': {
+        readonly kind: "badge";
+        readonly text: "الشرائح:";
+    };
+    readonly 'lab.h.m09': {
+        readonly kind: "title";
+        readonly text: "تفاصيل الإعلان (M-09)";
+    };
+    readonly 'market.m09Hint': {
+        readonly kind: "sentence";
+        readonly text: "الشريط الفرعي بـmore†، والمعرض تحت الشريط، والحفظ وحده فوق الصورة، واللاصق بلا TabBar";
+    };
+    readonly 'market.detailTitle': {
+        readonly kind: "title";
+        readonly text: "تفاصيل الإعلان";
+    };
+    readonly 'market.moreOptions': {
+        readonly kind: "title";
+        readonly text: "خيارات الإعلان";
+    };
+    readonly 'market.share': {
+        readonly kind: "button";
+        readonly text: "شارك";
+    };
+    readonly 'market.reportListing': {
+        readonly kind: "button";
+        readonly text: "أبلغ عن الإعلان";
+    };
+    readonly 'market.shared': {
+        readonly kind: "success";
+        readonly text: "نُسخ الرابط";
+    };
+    readonly 'market.reported': {
+        readonly kind: "success";
+        readonly text: "أبلغت عن هذا الإعلان.";
+    };
+    readonly 'market.dealInfo': {
+        readonly kind: "title";
+        readonly text: "معلومات التعامل";
+    };
+    readonly 'market.quantityLabel': {
+        readonly kind: "title";
+        readonly text: "الكمية ({unit})";
+    };
+    readonly 'market.estimate': {
+        readonly kind: "help";
+        readonly text: "القيمة التقديرية:";
+    };
+    readonly 'market.nonBinding': {
+        readonly kind: "sentence";
+        readonly text: "تقدير غير ملزم، السعر النهائي يُتفق عليه مع المورد.";
+    };
+    readonly 'market.similar': {
+        readonly kind: "title";
+        readonly text: "إعلانات مشابهة";
+    };
+    readonly 'market.bridgeNote': {
+        readonly kind: "sentence";
+        readonly text: "Micro يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.";
+    };
+    readonly 'market.showMore': {
+        readonly kind: "button";
+        readonly text: "عرض المزيد";
+    };
+    readonly 'market.showLess': {
+        readonly kind: "button";
+        readonly text: "اعرض أقل";
+    };
+    readonly 'market.saveToggled': {
+        readonly kind: "screen-reader";
+        readonly text: "محفوظ";
+    };
     readonly 'review.newListing': {
         readonly kind: "badge";
         readonly text: "عرض جديد";
@@ -1595,6 +1679,26 @@ export declare const arDomains: {
     readonly 'ask.button_name': {
         readonly kind: "button";
         readonly text: "اسأل مايكرو";
+    };
+    readonly 'ask.fieldPlaceholder': {
+        readonly kind: "placeholder";
+        readonly text: "اكتب سؤالك…";
+    };
+    readonly 'ask.stopAnswer': {
+        readonly kind: "button";
+        readonly text: "أوقف الإجابة";
+    };
+    readonly 'ask.stateBusy': {
+        readonly kind: "badge";
+        readonly text: "مايكرو يعمل";
+    };
+    readonly 'ask.stateScreen': {
+        readonly kind: "badge";
+        readonly text: "الشاشة الكاملة";
+    };
+    readonly 'state.offline': {
+        readonly kind: "badge";
+        readonly text: "بلا اتصال";
     };
     readonly 'ask.offline': {
         readonly kind: "error";

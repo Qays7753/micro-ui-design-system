@@ -23,6 +23,17 @@ export interface PriceTier {
     /** The price per unit for this range (§1.14's data: 2.5 → «2.500 د»). */
     price: MoneyInput;
 }
+/** MARKET 2.1.11 (A9): the unit's three catalog forms (the market
+ *  spec 3.6) — the count rule picks the form: an INTEGER 3–10 takes
+ *  the plural, everything else (1, 2, 11+, fractions) the singular. */
+export interface PriceTierUnitForms {
+    /** المفرد — «كرتونة». */
+    singular: string;
+    /** الجمع (3 إلى 10) — «كراتين». */
+    plural: string;
+    /** المعرّف («سعر …») — «الكرتونة». */
+    defined: string;
+}
 export interface PriceTierBuilderProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'children'> {
     /** The group's name (screen reader: names the tier list region). */
     label: string;
@@ -37,6 +48,32 @@ export interface PriceTierBuilderProps extends Omit<HTMLAttributes<HTMLDivElemen
     disabled?: boolean;
     /** idle · loading — loading rests the list on row skeletons. */
     state?: 'idle' | 'loading';
+    /** MARKET 2.1.11: `range` (default — the batch-2 contiguous ranges:
+     *  from₁ = 1, fromₙ = toₙ₋₁ + 1) or `from` — the market's «من كمية»
+     *  anchors: each tier is a start quantity at a unit price, sorted by
+     *  quantity, with NO end and NO chain. */
+    model?: 'range' | 'from';
+    /** MARKET 2.1.11 (`from` model): tier 1's start = the minimum order,
+     *  LOCKED (the caption says it); the first tier's trash stays hidden
+     *  whatever this says. A change from the app updates the start — if
+     *  it reaches the second tier's start, the error shows under the
+     *  second row. */
+    firstFrom?: number;
+    /** MARKET 2.1.11: the fewest tiers the listing may carry (the market
+     *  passes 2 — concept §8.3); under it a hint rides under the surface
+     *  («أضف شريحتين على الأقل.») and a tier's trash hides at the floor. */
+    minItems?: number;
+    /** MARKET 2.1.11: the most tiers (the market passes 6); at it the
+     *  «أضف شريحة» button disappears. */
+    maxItems?: number;
+    /** MARKET 2.1.11 (S-02): prices-only editing — no add, no delete, no
+     *  quantity change; the rows still open the sheet (the price alone
+     *  answers). Default false. */
+    lockStructure?: boolean;
+    /** MARKET 2.1.11: the unit's three catalog forms (the spec's 3.6) —
+     *  the count rule picks the form on every quantity, and the defined
+     *  form rides the price field's label («سعر الكرتونة»). */
+    unitForms?: PriceTierUnitForms;
     /** React 19 ref-as-prop on the root. */
     ref?: Ref<HTMLDivElement>;
     /** Standard pass-throughs. */
