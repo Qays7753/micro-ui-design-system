@@ -165,6 +165,9 @@ SIM_SCREENS = [
     "adminDriverRequests", "adminDriverReview", "adminDriverRecord",
     "adminSuspend", "adminHoldings", "adminBooking", "adminSignals",
     "adminDocs", "adminRoad", "adminProject",
+    # ── S4 (خطة 1.8 — أضافها الوكيل الأول مع رحلتها): «اسأل مايكرو»
+    #    شاشة كاملة (عمق K2.1) لكل دور فيه «اسأل» (21.1) — لا الزائر. ──
+    "ask",
 ]
 
 # شاشات التبويب لكل دور (خارجها: فرعية/عمق — الفحص 40: بلا TabBar) مع
@@ -553,7 +556,11 @@ PROBE_JS = r"""
   // data-ds-signal-line="l6-today" — ولا تُكرَّم إلا على ObjectRow،
   // فأي صف آخر بمواضع متعددة يبقى يُحسبها كلها ويفشل.
   const L6_TODAY = '.mds-object-row[data-ds-signal-line="l6-today"]';
-  const UNIT_GROUP = CHART_ROOTS + ', .mds-empty-state-mark, ' + L6_TODAY;
+  // K2.4 (القرار 17): صف اقتراحات «اسأل مايكرو» موضع إشارة واحداً —
+  // الأزرار الثلاثة/الأربعة كلها brand-signal-tint كقناة واحدة تحت
+  // آخر جواب، لا أربعة مواضع (نمط تجميع الرسوم وعلامة الفراغ نفسه).
+  const ASK_SUGGESTIONS = '.mds-ask-suggestions';
+  const UNIT_GROUP = CHART_ROOTS + ', .mds-empty-state-mark, ' + L6_TODAY + ', ' + ASK_SUGGESTIONS;
 
   const out = {};
 
@@ -1510,7 +1517,14 @@ def record_findings(gate, data, engine, scope, tokens, screen_keys=None, sim_rol
 
     # الفحص 2 — h1 واحد
     h1 = data.get("h1Count", 0)
-    record(gate, 2, engine, scope, [] if h1 == 1 else [f"h1 عدد {h1}"] if h1 else ["لا h1"])
+    if ":ask:" in scope:
+        # S4 (خطة 1.8): شاشة «اسأل مايكرو» عمق (K2.1: «بلا عنوان مكتوب
+        # للشاشة») — لا h1 فيه بقرار المعيار، والاسم «اسأل مايكرو»
+        # للقارئ في حوار الورقة (K2.7، القرار 22). تسجيل فئة العمق، لا
+        # إعفاء لفحص الشاشات ذات الأشرطة (L7 يحكم مربعها وحده).
+        record(gate, 2, engine, scope, [], "العمق بلا h1 (K2.1: بلا عنوان مكتوب)")
+    else:
+        record(gate, 2, engine, scope, [] if h1 == 1 else [f"h1 عدد {h1}"] if h1 else ["لا h1"])
 
     # الفحص 3 — رجوع واحد
     record(gate, 3, engine, scope, data.get("backButtons", []) if len(data.get("backButtons", [])) > 1 else [],
@@ -1902,13 +1916,18 @@ def run_sim(gate, page, tokens, classes, args, engine):
                             unreached.append(screen)
                             continue
                         tab_keys = list(ROLE_TAB_SCREENS.get(role, {}).keys())
+                        is_ask = screen == "ask"
                         pargs = probe_args(
                             tokens, classes, sim=True,
                             guest=(role == "guest"),
                             no_invite=(role in ("driver", "reviewer", "supplier")),
                             expected_tabs=(ROLE_TABS.get(role) if screen in tab_keys else None),
-                            sub_screen=(screen not in tab_keys),
-                            scope_selector=".sim-screen-layer:not(.sim-screen-layer--leaving) main, [data-sim-screen]",
+                            # S4: العمق (L1.1) يغطي TabBar ولا يرفعه من الشجرة —
+                            # الفحص 40 للشاشات الفرعية وحدها (بلا TabBar أصلاً)،
+                            # والعمق ليس فرعية.
+                            sub_screen=(screen not in tab_keys) and not is_ask,
+                            scope_selector=('[data-ds-check="ask-panel"]' if is_ask
+                                            else ".sim-screen-layer:not(.sim-screen-layer--leaving) main, [data-sim-screen]"),
                         )
                         data = page.evaluate(PROBE_JS, pargs)
                         # الملحق ب: الجولة التفاعلية على الشاشة نفسها —
@@ -1941,17 +1960,17 @@ def _role_has_screen(role, screen):
     if role == "owner":
         return screen in ("movements", "balances", "driverFile", "bookingDetail",
                           "bookingForm", "settingsProject", "settingsApp", "settingsAccount",
-                          "driverApply", "driverApplyForm", "notificationsSetup")
+                          "driverApply", "driverApplyForm", "notificationsSetup", "ask")
     if role == "driver":
         return screen in ("driverBooking", "settingsApp", "settingsAccount",
-                          "driverPrices", "driverEdit", "notificationsSetup")
+                          "driverPrices", "driverEdit", "notificationsSetup", "ask")
     if role == "supplier":
-        return screen in ("settingsApp", "settingsAccount", "myListings", "market")
+        return screen in ("settingsApp", "settingsAccount", "myListings", "market", "ask")
     if role == "reviewer":
         return screen in ("settingsApp", "settingsAccount", "notificationsSetup",
                           "adminDriverRequests", "adminDriverReview", "adminDriverRecord",
                           "adminSuspend", "adminHoldings", "adminBooking", "adminSignals",
-                          "adminDocs", "adminRoad", "adminProject")
+                          "adminDocs", "adminRoad", "adminProject", "ask")
     if role == "guest":
         return screen in ("market", "usageChoice", "quickProject")
     return False
@@ -2007,6 +2026,23 @@ def _goto_screen(page, role, screen):
         tap(page, f'.mds-side-panel .mds-object-row:has-text("{row}"), '
                   f'.mds-sheet .mds-object-row:has-text("{row}")', row)
         return wait_screen(page, screen)
+    # S4 (خطة 1.8): «اسأل مايكرو» عمق يفتح من زر الشريط (المسار الموجود
+    # نفسه: ui/openSheet 'ask') — الوصول حضور اللوحة المفتوحة فوق
+    # الشاشة، لا مفتاح شاشة في الرئيس (العمق يغطيه).
+    if screen == "ask":
+        if tab_keys and current_screen(page) not in tab_keys:
+            if not _goto_screen(page, role, tab_keys[0]):
+                return False
+        try:
+            tap(page, ".mds-ask-button", "زر اسأل")
+        except Exception:
+            return False
+        try:
+            page.wait_for_selector('[data-ds-check="ask-panel"]', timeout=6000)
+        except Exception:
+            return False
+        page.wait_for_timeout(700)   # تهدئة حركة دخول العمق قبل القياس
+        return True
     # الشاشة غير التبويبية التي نحن فيها أصلاً (كمستقر الدخول للمورد):
     # الرحلة لاحقة قد تترك المستخدم في شاشته — الوصول تحقق لا يحتاج لمسة.
     if current_screen(page) == screen:
