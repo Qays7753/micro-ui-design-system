@@ -165,6 +165,11 @@ export interface UiState {
   /** M8/ح16 — ما وصل والمستخدم بعيد عن الأعلى: محجوز حتى يضغط الشريط
    *  أو يعود للأعلى بنفسه (ت12). */
   heldNew: string[];
+  /** S3 (K1.3 — L8 والقرار 27): البحث المعتمد في الشاشة الحالية (مربع
+   *  الشريط). يصفّر مع كل انتقال (ui/navigate وui/back وrole/change):
+   *  «البحث المعتمد يبقى حتى clear في سطره، أو مغادرة الشاشة». الشاشة
+   *  تقرؤه وتفلتر قوائمها به، والشريط يعرضه في سطر «بحث: {النص}». */
+  search: string;
   /** M11/ت17 — طلب Ask جارٍ: السؤال حتى يحسمه AskWatcher — يعبر إغلاق
    *  اللوحة فتُظهر AskButton أن التفكير ما زال جاريًا (ت17). */
   askPending: string | null;
@@ -421,6 +426,8 @@ export type SimAction =
        *  الثاني (مثال: ملف السائق ← نموذج الحجز) يحدد أصله صراحة كي يصح
        *  «رجوع» الشاشة الداخلة إلى الشاشة التي فتحتها. */; from?: Screen }
   | { type: 'ui/back' }
+  | { type: 'ui/searchApply'; query: string } // S3 (K1.3): البحث المعتمد في الشاشة الحالية
+  | { type: 'ui/searchClear' }
   | { type: 'ui/selectDate'; date: string | null }
   | { type: 'ui/ordersView'; view: 'list' | 'calendar' } // بند 1: طريقة عرض نفس الشاشة
   | { type: 'ui/askPrefill'; question: string | null } // §7.10: السؤال المعدّ من AskAboutThis

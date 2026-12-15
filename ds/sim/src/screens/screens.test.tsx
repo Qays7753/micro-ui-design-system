@@ -157,7 +157,11 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(document.querySelector('.mds-movement-row, .mds-transfer-row')).toBeTruthy();
     // «الكل» (the movements section's link) opens the movements sub-screen.
     await press(screen.getByText('الكل'));
-    expect(screen.getByPlaceholderText('ابحث في الحركات')).toBeTruthy();
+    // S3 (K1.3، والقرار 27): البحث انتقل إلى مربع الشريط — المربع زر
+    // يفتح البحث في الصفحة نفسها (لا SearchField في المحتوى — L8).
+    const movBox = document.querySelector<HTMLButtonElement>('.mds-context-bar-box');
+    expect(movBox).toBeTruthy();
+    expect(movBox!.getAttribute('aria-label')).toBe('الحركات');
     // S2 (L3/P6.2): فعل الإنشاء «عملية جديدة» في ActionBar ثابت أسفل
     // الشاشة (لا TabBar فيها) — لا زر إنشاء في PageHeader (L3 بند 4)،
     // وSimActionBar يقيسه فيحجز نهاية الجسم مساحته.
@@ -241,7 +245,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('هل تعمل سائقاً؟')).toBeTruthy();
   });
 
-  test('السوق: the 5 visible listings in the grid, the search narrows it', async () => {
+  test('السوق: the 5 visible listings in the grid, the bar search filters it (S3)', async () => {
     await enterOwner();
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!;
     await press(tab);
@@ -249,11 +253,26 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const cells = document.querySelectorAll('.mds-listing-card');
     expect(cells.length).toBe(5);
     expect(screen.getByText('طحين أبيض فاخر 50 كغ')).toBeTruthy();
-    // The search narrows the grid.
-    const field = screen.getByPlaceholderText('ابحث في السوق');
-    fireEvent.change(field, { target: { value: 'خيوط' } });
+    // S3 (K1.3، والقرار 27): البحث في مربع الشريط — الضغط على المربع
+    // يفتح البحث في الصفحة نفسها، والاعتماد (Enter) يفلتر الشبكة ويرفع
+    // سطر «بحث: …» تحت الشريط.
+    const box = document.querySelector<HTMLButtonElement>('.mds-context-bar-box');
+    expect(box).toBeTruthy();
+    expect(box!.getAttribute('aria-label')).toBe('السوق');
+    await press(box!);
+    const input = screen.getByPlaceholderText('ابحث في السوق');
+    fireEvent.change(input, { target: { value: 'خيوط' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
     await waitFor(() => {
       expect(document.querySelectorAll('.mds-listing-card').length).toBe(1);
+    });
+    // الخروج من البحث (زر الرجوع داخل الحقل) يعيد الشريط عادياً ويسطر
+    // البحث المعتمد «بحث: خيوط» تحت الشريط (K1.3).
+    const back = document.querySelector<HTMLButtonElement>('.mds-context-bar-back');
+    expect(back).toBeTruthy();
+    await press(back!);
+    await waitFor(() => {
+      expect(screen.getByText('بحث: خيوط')).toBeTruthy();
     });
   });
 

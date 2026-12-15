@@ -57,6 +57,7 @@ import { SIM_TODAY, orderStatusOf } from '../../data';
 import { nextDayIso } from '../../delivery/parts';
 import { dateDisplay, time12 } from '../../format';
 import type { Order, OrderStatus } from '../../data/types';
+import { orderSearchText } from '../barSearch';
 
 /** The order-status words — مانج's five (§4.1) حرفيًا؛ د3: التمييز
  *  بالنغمة والأيقونة والمكان والعمر. */
@@ -202,10 +203,16 @@ export function OrdersScreen() {
   // §4.3: القائمة — AgendaList من اليوم فصاعدًا، أيامها غير الفارغة فقط
   // (ق1)، بعناوين numeric (مانج 3.11 ن-خ26 والخطة 1.1): التاريخ رقماً
   // «27/11/2026» وقبله «اليوم · » لليوم الحالي، بلا اسم يوم (قرار 36).
+  // S3 (K1.3): البحث المعتمد من مربع الشريط يفلتر أيام القائمة
+  //  وصفوفها (نص الطلب المشترك — orderSearchText)، واليوم الفارغ بعد
+  //  الفلترة يسقط (ق1 نفسها). التقويم طريقة عرض: حين يُعتمد بحث
+  //  والعرض تقويم، ينتقل العرض إلى القائمة — النتائج صفوف.
+  const searchQuery = state.ui.search.trim();
   const agendaDays: readonly AgendaDay[] = (() => {
     const byDay = new Map<string, Order[]>();
     for (const o of orders) {
       if (!o.dueDate || o.dueDate < SIM_TODAY) continue;
+      if (searchQuery && !orderSearchText(o).includes(searchQuery)) continue;
       const list = byDay.get(o.dueDate) ?? [];
       list.push(o);
       byDay.set(o.dueDate, list);
@@ -237,13 +244,22 @@ export function OrdersScreen() {
   })();
 
   // §4.3: المتأخرة قسم مثبّت فوق الأيام في القائمة (مانج 3.11 ن-خ27).
+  // S3: تُفلتر بالبحث المعتمد كذلك.
   const overdueRows = orders
     .filter((o) => orderStatusOf(o) === 'overdue')
+    .filter((o) => !searchQuery || orderSearchText(o).includes(searchQuery))
     .sort((a, b) => (a.dueDate ?? '').localeCompare(b.dueDate ?? ''));
 
   // §4.3: بلاطة التبديل في نهاية سطر المبدّل (التقويم)، وفي القائمة
   // وحدها بنهاية سطرها (المواصفة تذكر بلاطتي الحالتين معًا — 4.1).
   const view = state.ui.ordersView;
+  // S3: نتائج البحث صفوف — اعتماد البحث في عرض التقويم ينقل إلى القائمة.
+  useEffect(() => {
+    if (searchQuery && state.ui.ordersView === 'calendar') {
+      dispatch({ type: 'ui/ordersView', view: 'list' });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchQuery]);
   // §4.3: التطبيق يحفظ آخر عرض اختاره المستخدم (قراءته في initialUi).
   useEffect(() => {
     try {

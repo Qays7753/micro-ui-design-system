@@ -2181,3 +2181,16 @@ button.sim-later--tap {
   display: flex;
   justify-content: flex-start;
 }
+
+/* ── S3 (K1.3): نتائج البحث في لوحة الشريط ──────────────────────────────
+   الجزء المطابق بوزن 600 (المكوّن لا يعرف البحث — المضيف يركّب نتائجه
+   من P1)، وصفوف النتائج داخل اللوحة بلا علامة كيان (C5/القرار 33). */
+.sim-barsearch-hit {
+  font-weight: 600;
+}
+
+.sim-barsearch-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}

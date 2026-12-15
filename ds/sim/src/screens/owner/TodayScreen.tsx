@@ -35,6 +35,7 @@ import {
 import { DEBT_KIND_WORDS, FUNDS, SIM_TODAY, debtAgeWord, fundBalance, orderStatusOf, totalBalance } from '../../data';
 import { dateDisplay, time12 } from '../../format';
 import { NOW_SECTIONS } from '../../texts';
+import { orderSearchText } from '../barSearch';
 
 /** كلمات الحالات الخمس ونغماتها (ج6: كل حالة شارة بأيقونة نغمتها —
  *  النغمات نفسها في شاشة الطلبات §4.1: «مجدول» info بأيقونتها لا نص
@@ -124,16 +125,26 @@ export function TodayScreen() {
   })();
 
   // القسم مانج الفارغ يختفي كله (مانج 3.6) — فالأقسام تُبنى من بيانات حية.
+  // S3 (K1.3): البحث المعتمد من مربع الشريط يفلتر طلبات الشاشة وقوائمها
+  // (نص الطلب المشترك نفسه — orderSearchText)؛ الأقسام الفارغة تختفي
+  // كعادتها (مانج 3.6) ولا يبقى إلا ما طابقه البحث.
+  const searchQuery = state.ui.search.trim();
+  const orderMatches = (o: { id: string; customer: string; content: string }) =>
+    !searchQuery || orderSearchText(o).includes(searchQuery);
   const todayAndTomorrow = viewOrders
     .filter((o) => orderStatusOf(o) === 'scheduled' && (o.dueDate === SIM_TODAY || o.dueDate === tomorrowIso(SIM_TODAY)))
+    .filter(orderMatches)
     .sort((a, b) => (a.dueDate + (a.time ?? '')).localeCompare(b.dueDate + (b.time ?? '')));
-  const overdueOrders = viewOrders.filter((o) => orderStatusOf(o) === 'overdue');
+  const overdueOrders = viewOrders.filter((o) => orderStatusOf(o) === 'overdue').filter(orderMatches);
   const openReceivables = view.debts.filter((d) => d.side === 'forYou' && !d.settled);
-  const overdueReceivables = openReceivables.filter((d) => d.overdue);
+  const overdueReceivables = openReceivables.filter((d) => d.overdue)
+    .filter((d) => !searchQuery || d.party.includes(searchQuery));
   const openPayables = view.debts.filter((d) => d.side === 'againstYou' && !d.settled);
 
   // «يحتاجك» لجانب التوصيل وحده (العرض الساري ومقترح التعذّر والناقص).
-  const needs = todayNeedsAfterManag(state);
+  // S3: يُفلتر بالبحث المعتمد كذلك (نص سطره هو نصه في سجلّ البحث).
+  const needs = todayNeedsAfterManag(state)
+    .filter((n) => !searchQuery || n.line.includes(searchQuery));
   const visibleNeeds = needs.slice(0, 3);
 
   // و-1/أ14: بطاقة الموقف (الرصيد السالب) هي سطح التركيز حين تُرى —

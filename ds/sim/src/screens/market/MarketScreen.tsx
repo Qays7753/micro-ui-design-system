@@ -4,7 +4,6 @@ import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, moneyText } from '../parts';
 import { MARKET_SEARCH } from '../../texts';
-
 /** The market's search + quick links + result line + grid (ب3 — the shared
  * body of every variant).
  *
@@ -16,7 +15,12 @@ import { MARKET_SEARCH } from '../../texts';
 export function MarketBody({ locked = false }: { locked?: boolean }) {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const [query, setQuery] = useState('');
+  // S3 (L8 والقراران 27 و40): SearchField يبقى للزائر وحده تحت GuestShell
+  // (القرار 40) — للمالك البحث في مربع الشريط (ui.search)، وللمورد لا
+  // بحث في السوق أصلاً (عمود المورد في 21.1: «إعلاناتي» وحدها).
+  const isGuest = state.role === 'guest';
+  const [guestQuery, setGuestQuery] = useState('');
+  const query = isGuest ? guestQuery : state.ui.search;
   // ب3: الرابط يعمل فورًا (فلتر القسم المعروض) والحالة في سطر النتيجة
   // لا في الرقاقة — مصفوفة قيم الرقاقات تبقى فارغة دائمًا.
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
@@ -52,9 +56,11 @@ export function MarketBody({ locked = false }: { locked?: boolean }) {
 
   return (
     <>
-      {/* البند 69 (L8 والقرار 27): البحث مكانه مربع الشريط — يزوله S3
-          (الشريط الجديد بعد الوسم)؛ يبقى هنا حتى وصوله. */}
-      <SearchField label={MARKET_SEARCH} placeholder={MARKET_SEARCH} value={query} onChange={setQuery} />
+      {/* S3 (L8 والقرار 40): بحث المحتوى للزائر وحده — صاحب المشروع
+          يبحث من مربع الشريط، والمورد بلا بحث في السوق (21.1). */}
+      {isGuest ? (
+        <SearchField label={MARKET_SEARCH} placeholder={MARKET_SEARCH} value={query} onChange={setGuestQuery} />
+      ) : null}
         {categoryOptions.length > 1 ? (
           <FilterChips
             leading={categoryOptions}

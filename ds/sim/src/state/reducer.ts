@@ -61,7 +61,8 @@ export function reducer(state: SimState, action: SimAction): SimState {
       return { ...state, buyer: true };
     case 'role/change':
       // From the sim panel: switch the role WITHOUT touching the data (§5.7 item 5).
-      return { ...state, role: action.role };
+      // S3 (K1.3): تبديل الدور مغادرة للشاشة — البحث المعتمد يُمسح.
+      return { ...state, role: action.role, ui: { ...state.ui, search: '' } };
     case 'role/exit':
       // «غيّر الدور» (§5.7 item 5): the role screen opens, the data STAYS.
       return { ...state, role: null, ui: initialUi() };
@@ -519,10 +520,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
       const kind = action.kind ?? 'tab';
       // §9.0 (تبويب «سجلّي»): فتح السجل يمسح نقطة «تقييم جديد لم يره».
       const seenLog = action.screen === 'driverLog' ? { driverRatingsUnread: false } : {};
+      // S3 (K1.3): مغادرة الشاشة تمسح البحث المعتمد — لا فلترة صامتة
+      // تلاحق الشاشة التالية.
       if (kind === 'tab') {
         return {
           ...state,
-          ui: { ...state.ui, screen: action.screen, navKind: 'tab', prevScreen: null, navStack: [], ...seenLog },
+          ui: { ...state.ui, screen: action.screen, navKind: 'tab', prevScreen: null, navStack: [], ...seenLog, search: '' },
         };
       }
       // forward — دفع الشاشة المغادَرة (أو from الصريح) على السلسلة.
@@ -536,6 +539,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
           prevScreen: from,
           navStack: [...state.ui.navStack, from],
           ...seenLog,
+          search: '',
         },
       };
     }
@@ -554,9 +558,17 @@ export function reducer(state: SimState, action: SimAction): SimState {
           navKind: 'back',
           prevScreen,
           navStack,
+          // S3 (K1.3): مغادرة الشاشة تمسح البحث المعتمد.
+          search: '',
         },
       };
     }
+    case 'ui/searchApply':
+      // S3 (K1.3): اعتماد البحث — الشاشة تُفلتر وسطر «بحث: {النص}» تحت
+      // الشريط حتى المسح أو مغادرة الشاشة.
+      return { ...state, ui: { ...state.ui, search: action.query } };
+    case 'ui/searchClear':
+      return state.ui.search ? { ...state, ui: { ...state.ui, search: '' } } : state;
     case 'ui/askPrefill':
       return { ...state, ui: { ...state.ui, askPrefill: action.question } };
     case 'settings/apply':

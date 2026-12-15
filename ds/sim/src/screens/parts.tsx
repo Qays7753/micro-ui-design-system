@@ -56,6 +56,40 @@ import { QUICK_ACTIONS, SCREEN_NAMES, TODAY_LINE } from '../texts';
 // ds/src/components/AskButton — الغلاف يبقى هنا للجسور المحاكاة فقط
 // (data-sim-ask-target لطبقة الوصول و data-sim-ask-loading للتفكير ت17).
 import { todayISO } from '../state/clock';
+import { baseBarSearchItems, useBarSearch } from './barSearch';
+import type { BarSearchItem } from './barSearch';
+import type { SimAction, SimState as SimStateT } from '../state/types';
+
+/** S3 (K1.3، 21.1): سجلّ بحث الشريط الكامل — عناصر «مشروعي الآن»
+ *  مصادرها هنا (todayNeedsYouList وprojectView)، والباقي من
+ *  baseBarSearchItems في barSearch.tsx (بلا استيراد دائري). الشاشة
+ *  الغائبة لا بحث في شريطها. */
+function simBarSearchItems(state: SimStateT): BarSearchItem[] | null {
+  if (state.role === 'owner' && state.ui.screen === 'today') {
+    const needs = todayNeedsYouList(state);
+    const soon = projectView(state)
+      .orders.filter((o) => o.dueDate === '2026-11-27' || o.dueDate === '2026-11-28')
+      .map((o) => ({ id: o.id, customer: o.customer, content: o.content }));
+    const todayItems: BarSearchItem[] = [
+      ...needs.map((n) => ({
+        key: `need:${n.ref}`,
+        text: n.line,
+        label: n.line,
+        caption: 'يحتاجك',
+        open: { type: 'ui/openSheet', id: 'needsYouAll' } as SimAction,
+      })),
+      ...soon.map((o) => ({
+        key: `order:${o.id}`,
+        text: `${o.customer} ${o.content} ${o.id}`,
+        label: o.customer,
+        caption: o.content,
+        open: { type: 'ui/navigate', screen: 'orders' } as SimAction,
+      })),
+    ];
+    return todayItems;
+  }
+  return baseBarSearchItems(state, []);
+}
 
 /** The internal marker at an unbuilt component's place (SA7's rule).
  *  جولة المستخدم: an optional onPress makes the card's place tappable to the
@@ -149,10 +183,18 @@ const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
  * القرار 39 (L7، 2026-12-11): مربع الشريط يحمل اسم الشاشة في كل
  * الشاشات — وهو h1 الوحيد (ي3) — والاسم من خريطة SCREEN_NAMES
  * للشاشة الحالية (نفس مصدر صحيفة السياق في Sheets.tsx). الاسم المخفي
- * بصريًا (sim-screen__h1) حُذف من كل الشاشات: لا h1 مخفي بدل المربع. */
+ * بصريًا (sim-screen__h1) حُذف من كل الشاشات: لا h1 مخفي بدل المربع.
+ *
+ * S3 (K1.3، وL8، والقراران 27 و40): المربع يصبح مدخل البحث في الشاشات
+ * التي لها بحث (21.1) — الضغط عليه يفتح البحث في الصفحة نفسها فقط،
+ * والضغط خارجه يعيده كما كان، والصفحة التي لا بحث فيها لا بحث في
+ * شريطها (سجلّ simBarSearchItems هو الحكم). البحث المعتمد (ui.search)
+ * يفلتر الشاشة ويعرض سطره تحت الشريط حتى المسح أو مغادرة الشاشة. */
 export function ContextBarShell({ backTo, variant = 'sub' }: { backTo?: string; variant?: 'main' | 'sub' } = {}) {
   const dispatch = useSimDispatch();
   const { notifications, project, role, ui, toggles, askLabelUsed } = useSim();
+  // S3: ربط البحث — null حين الشاشة الحالية بلا بحث (K1.3).
+  const barSearch = useBarSearch(simBarSearchItems);
   // اسم الشاشة الحالية للمربع (القرار 39) — احتياط «Micro» إن خرج المفتاح.
   const barName = SCREEN_NAMES[ui.screen as keyof typeof SCREEN_NAMES] ?? 'Micro';
   const current = PROJECTS.find((p) => p.id === project) ?? PROJECTS[0]!;
@@ -186,6 +228,19 @@ export function ContextBarShell({ backTo, variant = 'sub' }: { backTo?: string; 
       <ContextBar
         label={barName}
         variant={variant === 'main' ? 'main' : undefined}
+        {...(barSearch
+          ? {
+              search: barSearch.search,
+              query: barSearch.query,
+              results: barSearch.results,
+              recent: barSearch.recent,
+              onRecentPress: barSearch.onRecentPress,
+              onRecentRemove: barSearch.onRecentRemove,
+              searchState: barSearch.searchState,
+              applied: barSearch.applied,
+              onClearApplied: barSearch.onClearApplied,
+            }
+          : {})}
         leading={
           variant === 'main' ? (
             /* MAIN-SCREENS 1.2: مربع الحساب يملأ البداية — بلاطة عائلة

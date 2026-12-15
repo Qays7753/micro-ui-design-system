@@ -90,7 +90,11 @@ describe('SA7ج — the supplier screens (§5.1)', () => {
     await enterSupplier();
     // قرار 50: أفتح على «السوق» — جسم السوق المشترك (بلا مبدّل).
     expect(document.querySelectorAll('.mds-listing-card').length).toBe(5);
-    expect(screen.getByPlaceholderText('ابحث في السوق')).toBeTruthy();
+    // S3 (L8 والقرار 27، و21.1 عمود المورد): لا بحث في سوق المورد —
+    // لا SearchField في المحتوى ولا مربع بحث في الشريط (المربع عنوان
+    // عارٍ، بحث المورد في «إعلاناتي» وحدها).
+    expect(document.querySelector('.mds-search-field')).toBeNull();
+    expect(document.querySelector('.mds-context-bar-box')).toBeNull();
     expect(screen.queryByRole('button', { name: 'أجزاء السوق' })).toBeNull();
     // والعودة إلى إعلاناته من تبويبه.
     await press(screen.getByRole('tab', { name: /إعلاناتي/ }));

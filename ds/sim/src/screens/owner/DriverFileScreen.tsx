@@ -33,7 +33,10 @@ import {
   MetricSmall,
   BackIcon,
   FavoriteIcon,
+  AskButton,
+  Sheet,
 } from '@micro/ds';
+import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { DRIVER_REVIEWS, driverNumber } from '../../data/bookings';
 import { moneyText } from '../parts';
@@ -52,6 +55,7 @@ export { initialDraftFor } from '../../delivery/drafts';
 export function DriverFileScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
+  const [moreOpen, setMoreOpen] = useState(false);
   const driver = state.bookingDrivers.find((d) => d.id === state.delivery.openDriverId);
   const prevName = SCREEN_NAMES[state.ui.prevScreen ?? 'delivery'] ?? 'التوصيل';
 
@@ -77,8 +81,9 @@ export function DriverFileScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="driverFile">
-      {/* O-04 البند 1: رجوع، والقلب في النهاية (يعيش في PageHeader
-          trailing — تركيب من خانات المكتبة الحقيقية). */}
+      {/* K1.1 الفرعي + القرار 35: رجوع، والمربع، والقلب (O-04 في النهاية
+          ما عدا الزاوية)، و«اسأل»، وmore† في الزاوية من المكتبة — يفتح
+          ورقة أفعال الملف الثانوية (مشاركة الملف بنمط D-13). */}
       <ContextBar
         label="ملف السائق"
         leading={
@@ -87,14 +92,44 @@ export function DriverFileScreen() {
           </IconButton>
         }
         trailing={
-          <IconButton
-            label={driver.favorite ? `أزل ${driver.name} من المفضلين` : `أضف ${driver.name} إلى المفضلين`}
-            onPress={() => dispatch({ type: 'driver/favorite', driverId: driver.id })}
-          >
-            <FavoriteIcon size={24} weight={driver.favorite ? 'fill' : 'regular'} />
-          </IconButton>
+          <>
+            <IconButton
+              label={driver.favorite ? `أزل ${driver.name} من المفضلين` : `أضف ${driver.name} إلى المفضلين`}
+              onPress={() => dispatch({ type: 'driver/favorite', driverId: driver.id })}
+            >
+              <FavoriteIcon size={24} weight={driver.favorite ? 'fill' : 'regular'} />
+            </IconButton>
+            <AskButton
+              selected={state.ui.askUnread}
+              onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+            />
+          </>
         }
+        onMore={() => setMoreOpen(true)}
       />
+      {moreOpen ? (
+        <Sheet label="أفعال الملف" onDismiss={() => setMoreOpen(false)}>
+          <div className="sim-sheet__body">
+            <ObjectRow
+              label="شارك ملف السائق"
+              caption={driver.name}
+              leading={false}
+              onPress={() => {
+                setMoreOpen(false);
+                void (async () => {
+                  const text = `ملف السائق ${driver.name} (${driverNumber(driver.id)}) على Micro.`;
+                  try {
+                    if (navigator.share) await navigator.share({ text });
+                    else await navigator.clipboard.writeText(text);
+                  } catch {
+                    // المشاركة اختيارية — الإلغاء ليس خطأ.
+                  }
+                })();
+              }}
+            />
+          </div>
+        </Sheet>
+      ) : null}
       <div className="sim-screen__body">
         {/* ل7/القرار 28: لا `PageHeader` — رأس الكيان يحمل الاسم وحده. */}
         {unavailable ? (

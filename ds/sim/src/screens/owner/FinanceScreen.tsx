@@ -40,6 +40,7 @@ import { FINANCE_HERO } from '../../texts';
 import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, WEEK_START, endOfDayBalances, fundBalance, totalBalance, debtsSummary } from '../../data';
 import { dateDisplay } from '../../format';
 import { useOpenedMark } from '../../motion/useOpenedMark';
+import { movementSearchText } from '../barSearch';
 
 /** ISO 'YYYY-MM-DD' → 'D/M/YYYY' (PeriodSwitcher's date words). */
 function isoToDmy(iso: string): string {
@@ -118,8 +119,16 @@ export function FinanceScreen() {
   );
 
   // «يحتاجك» (2.7 item 5): drafts (real ObjectRow) + overdue receivables (DebtCard).
-  const drafts = view.movements.filter((m) => !m.saved);
-  const overdue = view.debts.filter((d) => d.side === 'forYou' && d.overdue && !d.settled);
+  // S3 (K1.3): البحث المعتمد من مربع الشريط يفلتر مسودات «يحتاجك»
+  //  والمستحقات المفتوحة وصناديق الشاشة وحركات الأسبوع — بالنصوص
+  //  المشتركة نفسها (movementSearchText واسم الصندوق واسم الطرف).
+  const searchQuery = state.ui.search.trim();
+  const movementMatches = (m: { id: string; party: string | null; note: string }) =>
+    !searchQuery || movementSearchText(m).includes(searchQuery);
+  const drafts = view.movements.filter((m) => !m.saved).filter(movementMatches);
+  const overdue = view.debts.filter(
+    (d) => d.side === 'forYou' && d.overdue && !d.settled && (!searchQuery || d.party.includes(searchQuery)),
+  );
   // الأزرار السريعة تفتح ورقة الحركة بمفتاح العملية (C-07 بأ7).
   const quick = (value: string) => dispatch({ type: 'ui/openSheet', id: `movement:${value}` });
   // مانج s.receivables / s.payables — الأرقام حية من المحددات لا ثابتة.
@@ -128,8 +137,13 @@ export function FinanceScreen() {
   // The period's movements (this week), up to 5 rows.
   const periodMovements = view.movements
     .filter((m) => m.saved && m.date >= weekDays[0]! && m.date <= weekDays[6]!)
+    .filter(movementMatches)
     .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   const visibleMovements = periodMovements.slice(0, 5);
+  // S3: الصناديق والمستحقات المفتوحة تُفلتر بالبحث المعتمد (قسم فارغ
+  // يختفي كعادته — الأقسام تُبنى من بيانات حية).
+  const visibleFunds = FUNDS.filter((f) => !searchQuery || f.name.includes(searchQuery));
+  const openDebts = view.debts.filter((d) => !d.settled && (!searchQuery || d.party.includes(searchQuery)));
 
   return (
     <div className="sim-screen" data-sim-screen-body="finance">
@@ -219,12 +233,13 @@ export function FinanceScreen() {
           </Surface>
         </Section>
       ) : null}
-      <Section label="الصناديق" id="finance-funds" data-section-kind="data">
+      {visibleFunds.length ? (
+        <Section label="الصناديق" id="finance-funds" data-section-kind="data">
         {/* ل4/ب2 (خطة 1.1): بطاقات مستقلة — كل بطاقة سطحها الخاص وبينها
             layout.surface-to-surface (12) — لا بطاقات داخل سطح واحد
-            متلاصقة (كانت داخل Surface واحدة بفجوة 0). */}
+            متلاصقة (كانت داخل Surface واحدة بفجوة 0). S3: تُفلتر بالبحث. */}
         <div className="sim-cards">
-          {FUNDS.map((fund) => (
+          {visibleFunds.map((fund) => (
             /* R3/الفحص 21: caption في FundCard عقدة React ولا يعزل السلاسل
                داخلياً (بخلاف ObjectRow/DebtCard) — فالعزل من جهة المضيف. */
             <FundCard
@@ -244,6 +259,10 @@ export function FinanceScreen() {
           ))}
         </div>
       </Section>
+      ) : null}
+      {/* S3: الملخص يختفي مع البحث المعتمد إن لم يطابق شيء — لا نظرة
+          عامة بلا صفوفها تحت بحث نشط. */}
+      {openDebts.length || !searchQuery ? (
       <Section label="المستحقات والالتزامات" data-section-kind="data">
         {/* ل4/ب2: الملخص (ج3) ثم البطاقات مستقلة بفجوة 12 — لا سطح داخل سطح. */}
         <div className="sim-cards">
@@ -254,7 +273,7 @@ export function FinanceScreen() {
           {/* ف-ب6/ر-11: المُسدَّد خارج النظرة العامة — سجله في ورقة الكائن والحركات.
               C2.4 في caption أدناه: الفاصل ملحم — «· يستحق» لا يبدأ سطراً؛
               والتاريخ معزول داخل DebtCard نفسها (تعزل السلاسل داخلياً). */}
-          {view.debts.filter((d) => !d.settled).map((d) => (
+          {openDebts.map((d) => (
             <DebtCard
               key={d.id}
               label={d.party}
@@ -271,6 +290,7 @@ export function FinanceScreen() {
           ))}
         </div>
       </Section>
+      ) : null}
       <Section
         label="الحركات"
         data-section-kind="history"

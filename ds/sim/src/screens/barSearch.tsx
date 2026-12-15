@@ -1,0 +1,393 @@
+/**
+ * barSearch.ts — S3 (K1.3، وL8، والقراران 27 و40): بحث مربع الشريط في
+ * المحاكاة.
+ *
+ * المعمارية (K1.2: المكتبة لا تحفظ شيئاً — المضيف يملك كل شيء):
+ * - **البحث المعتمد** في المخزن (`ui.search`): الشاشة تقرؤه وتفلتر
+ *   قوائمها به، والشريط يعرض سطر «بحث: {النص}» حتى المسح أو مغادرة
+ *   الشاشة (المسح في ui/navigate وui/back وrole/change).
+ * - **عمليات البحث الأخيرة** على الجهاز (التخزين مسموح في المحاكاة
+ *   وحدها — 23.18): لكل شاشة حتى 5 (quality.recent-searches-max)، يُحفظ
+ *   منها ما بُحث به فعلاً (بمفتاح البحث أو بفتح نتيجة)، ولكل صف ×
+ *   (onRecentRemove)، ومعها «امسح الكل» (قرار المالك 62).
+ * - **سجلّ البحث** (BAR_SEARCH): خريطة (الدور، الشاشة) → عناصرها
+ *   القابلة للبحث بنصوصها (21.1: ما يبحث فيه المربع لكل دور) — منها
+ *   تُركّب نتائج اللوحة الحية (حتى 5 ثم «عرض الكل ({N})»، والجزء
+ *   المطابق بوزن 600)، ومنها تُفلتر الشاشة نفسها بالمساعدات المشتركة
+ *   نفسها فلا يفترق المطابقة بين اللوحة والشاشة.
+ * - **الصفحة التي لا بحث فيها: لا بحث في شريطها** (K1.3) — الخريطة
+ *   هي الحكم. والزائر استثناء القرار 40: بحثه SearchField في المحتوى
+ *   تحت GuestShell (يبقى في MarketBody)، لا مربع له أصلاً.
+ */
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Button, ObjectRow } from '@micro/ds';
+import { useSim, useSimDispatch } from '../state/store';
+import type { SimAction, SimState } from '../state/types';
+import type { Screen } from '../state/types';
+import { bookingNumber } from '../data/bookings';
+import { REEF, FUNDS } from '../data/workspace';
+import { codNetOf, liveDriver } from '../delivery/parts';
+
+/* ── عمليات البحث الأخيرة على الجهاز (23.18 — المحاكاة وحدها) ─────────── */
+
+const RECENTS_KEY = 'sim.recentSearches.v1';
+/** quality.recent-searches-max (K1.3). */
+const RECENTS_MAX = 5;
+
+type RecentsMap = Record<string, string[]>;
+
+function readRecentsMap(): RecentsMap {
+  try {
+    const raw = localStorage.getItem(RECENTS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as RecentsMap;
+    return typeof parsed === 'object' && parsed !== null ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeRecentsMap(map: RecentsMap): void {
+  try {
+    localStorage.setItem(RECENTS_KEY, JSON.stringify(map));
+  } catch {
+    // بيئة بلا تخزين: القائمة تعيش في الذاكرة لهذه الجلسة فقط.
+  }
+}
+
+/** مفتاح الشاشة في سجلّ الجهاز — الشاشة وحدها (البحث داخلها). */
+function recentsKey(screen: Screen): string {
+  return screen;
+}
+
+export function loadRecentSearches(screen: Screen): string[] {
+  return readRecentsMap()[recentsKey(screen)] ?? [];
+}
+
+/** يُحفظ ما بُحث به فعلاً (K1.3): مقدَّماً، بلا تكرار، حتى الحد. */
+export function pushRecentSearch(screen: Screen, text: string): string[] {
+  const q = text.trim();
+  if (!q) return loadRecentSearches(screen);
+  const map = readRecentsMap();
+  const next = [q, ...(map[recentsKey(screen)] ?? []).filter((t) => t !== q)].slice(0, RECENTS_MAX);
+  map[recentsKey(screen)] = next;
+  writeRecentsMap(map);
+  return next;
+}
+
+export function removeRecentSearch(screen: Screen, text: string): string[] {
+  const map = readRecentsMap();
+  const next = (map[recentsKey(screen)] ?? []).filter((t) => t !== text);
+  map[recentsKey(screen)] = next;
+  writeRecentsMap(map);
+  return next;
+}
+
+/** «امسح الكل» (قرار المالك 62). */
+export function clearRecentSearches(screen: Screen): string[] {
+  const map = readRecentsMap();
+  delete map[recentsKey(screen)];
+  writeRecentsMap(map);
+  return [];
+}
+
+/* ── المساعدات المشتركة: نص البحث لكل نوع (اللوحة والشاشة سواء) ───────── */
+
+export function textIncludes(haystack: string, query: string): boolean {
+  const q = query.trim();
+  return !q || haystack.includes(q);
+}
+
+/** الحركات: الطرف والملاحظة والرقم (سلوك البحث القائم نفسه). */
+export function movementSearchText(m: { id: string; party: string | null; note: string }): string {
+  return `${m.party ?? ''} ${m.note} ${m.id}`;
+}
+
+/** الحجز: رقمه وسائقه ووجهته (21.1: كل حقول A-01 عند الإدارة). */
+export function bookingSearchText(b: { id: string; driverId: string; from: { governorate: string; area: string }; to?: { governorate: string; area: string } | null }, state: SimState): string {
+  const driver = liveDriver(state.bookingDrivers, b.driverId);
+  return `${bookingNumber(b.id)} ${driver?.name ?? ''} ${b.from.governorate} ${b.from.area} ${b.to ? `${b.to.governorate} ${b.to.area}` : ''}`;
+}
+
+/** الطلب في شاشة الطلبات: العميل والمحتوى والرقم. */
+export function orderSearchText(o: { id: string; customer: string; content: string }): string {
+  return `${o.customer} ${o.content} ${o.id}`;
+}
+
+/* عرض المشروع الحالي (نسخة محلية بلا استيراد دائري مع parts — نفس منطق
+ * projectView هناك). */
+function projectViewOf(state: SimState): { movements: readonly SimState['movements'][number][]; orders: SimState['orders']; debts: SimState['debts'] } {
+  if (state.project === 'reef') {
+    return {
+      movements: REEF.movements,
+      orders: state.orders.filter((o) => o.project === 'reef'),
+      debts: [],
+    };
+  }
+  return {
+    movements: state.movements,
+    orders: state.orders.filter((o) => o.project === 'yasmine'),
+    debts: state.debts,
+  };
+}
+
+function ordersOf(state: SimState): SimState['orders'] {
+  return projectViewOf(state).orders;
+}
+
+/* ── سجلّ البحث: (الدور، الشاشة) → العناصر (21.1) ─────────────────────── */
+
+/** عنصر قابل للبحث: نصه ونتيجته وفتحه. */
+export interface BarSearchItem {
+  key: string;
+  /** الحصادة: كل الحقول التي يغطيها البحث. */
+  text: string;
+  /** سطر النتيجة (P1). */
+  label: string;
+  /** سطر صغير تحت التسمية. */
+  caption?: string;
+  /** فتح النتيجة يفتح الكائن نفسه (ويُحفظ البحث — K1.3 «بفتح نتيجة»). */
+  open: SimAction;
+}
+
+function financeItems(state: SimState): BarSearchItem[] {
+  // المالية: الصناديق والمسودات والمستحقات المفتوحة.
+  const view = projectViewOf(state);
+  const drafts = view.movements.filter((m) => !m.saved);
+  const openDebts = view.debts.filter((d) => !d.settled);
+  return [
+    ...FUNDS.map((f) => ({
+      key: `fund:${f.id}`,
+      text: f.name,
+      label: f.name,
+      caption: 'صندوق',
+      open: { type: 'ui/navigate', screen: 'finance' } as SimAction,
+    })),
+    ...drafts.map((m) => ({
+      key: `draft:${m.id}`,
+      text: movementSearchText(m),
+      label: m.note,
+      caption: 'مسودة',
+      open: { type: 'ui/navigate', screen: 'finance' } as SimAction,
+    })),
+    ...openDebts.map((d) => ({
+      key: `debt:${d.party}`,
+      text: d.party,
+      label: d.party,
+      caption: 'لك وعليك',
+      open: { type: 'ui/navigate', screen: 'finance' } as SimAction,
+    })),
+  ];
+}
+
+function marketItems(state: SimState): BarSearchItem[] {
+  // السوق كله (21.1): العنوان والمورد — المنشور وحده.
+  return state.listings
+    .filter((l) => l.status === 'approved' || l.status === 'approvedWithEdit')
+    .map((l) => ({
+      key: `listing:${l.id}`,
+      text: `${l.title} ${l.supplier}`,
+      label: l.title,
+      caption: l.supplier,
+      open: { type: 'ui/openListing', id: l.id } as SimAction,
+    }));
+}
+
+function movementsItems(state: SimState): BarSearchItem[] {
+  // الحركات: الطرف والملاحظة والرقم.
+  return state.movements
+    .filter((m) => m.saved)
+    .map((m) => ({
+      key: `movement:${m.id}`,
+      text: movementSearchText(m),
+      label: m.party ?? m.note,
+      caption: m.note,
+      open: { type: 'ui/navigate', screen: 'movements' } as SimAction,
+    }));
+}
+
+function balancesItems(state: SimState): BarSearchItem[] {
+  // لك وعليك (O-15): مجموعات السائقين — اسم السائق وأرقام حجوزاته
+  // (نفس تجزئة BalancesScreen: حجوزات الدفع عند الاستلام قيد التحصيل).
+  const mine = state.bookings.filter((b) => b.project === state.project);
+  const withCod = mine.filter((b) => b.cod && codNetOf(b) !== null);
+  const byDriver = new Map<string, typeof withCod>();
+  for (const b of withCod) {
+    const list = byDriver.get(b.driverId) ?? [];
+    list.push(b);
+    byDriver.set(b.driverId, list);
+  }
+  return [...byDriver.entries()].map(([driverId, list]) => {
+    const driver = liveDriver(state.bookingDrivers, driverId);
+    const nums = list.map((b) => bookingNumber(b.id)).join('، ');
+    return {
+      key: `balance:${driverId}`,
+      text: `${driver?.name ?? ''} ${nums}`,
+      label: driver?.name ?? driverId,
+      caption: nums,
+      open: { type: 'ui/navigate', screen: 'balances' } as SimAction,
+    };
+  });
+}
+
+function ordersItems(state: SimState): BarSearchItem[] {
+  // الطلبات: العميل والمحتوى والرقم (طريقتا العرض تريان القائمة نفسها).
+  return ordersOf(state).map((o) => ({
+    key: `order:${o.id}`,
+    text: orderSearchText(o),
+    label: o.customer,
+    caption: o.content,
+    open: { type: 'ui/navigate', screen: 'orders' } as SimAction,
+  }));
+}
+
+function deliveryItems(state: SimState): BarSearchItem[] {
+  // حجوزاتي (O-09): رقم الحجز والسائق والوجهة.
+  return state.bookings
+    .filter((b) => b.project === state.project)
+    .map((b) => {
+      const text = bookingSearchText(b, state);
+      return {
+        key: `booking:${b.id}`,
+        text,
+        label: bookingNumber(b.id),
+        caption: liveDriver(state.bookingDrivers, b.driverId)?.name,
+        open: { type: 'ui/navigate', screen: 'delivery' } as SimAction,
+      };
+    });
+}
+
+/** خريطة البحث الأساسية (بدون مشروعي الآن — عناصره في parts لأن
+ *  مصادرها هناك): (الدور، الشاشة) → العناصر. الشاشة الغائبة لا بحث في
+ *  شريطها (K1.3). ملاحظة السوق: للمالك وحده (عمود المورد في 21.1 لا
+ *  يذكر السوق)، والزائر استثناء القرار 40 أصلاً. */
+export function baseBarSearchItems(state: SimState, todayItems: BarSearchItem[]): BarSearchItem[] | null {
+  if (state.role !== 'owner') return null;
+  switch (state.ui.screen) {
+    case 'today':
+      return todayItems;
+    case 'finance':
+      return financeItems(state);
+    case 'orders':
+      return ordersItems(state);
+    case 'delivery':
+      return deliveryItems(state);
+    case 'market':
+      return marketItems(state);
+    case 'movements':
+      return movementsItems(state);
+    case 'balances':
+      return balancesItems(state);
+    default:
+      return null;
+  }
+}
+
+/* ── الخطاف: كل ما يمرره المضيف لمربع ContextBar (K1.2) ──────────────── */
+
+/** الجزء المطابق بوزن 600 (K1.3). */
+function MatchedLabel({ label, query }: { label: string; query: string }): ReactNode {
+  const q = query.trim();
+  const i = q ? label.indexOf(q) : -1;
+  if (i < 0) return label;
+  return (
+    <>
+      {label.slice(0, i)}
+      <span className="sim-barsearch-hit">{q}</span>
+      {label.slice(i + q.length)}
+    </>
+  );
+}
+
+export interface BarSearchProps {
+  search: { onOpen: () => void; onQueryChange: (query: string) => void; onSubmit: (query: string) => void; onCancel: () => void };
+  query: string;
+  results: ReactNode;
+  recent: string[];
+  onRecentPress: (text: string) => void;
+  onRecentRemove: (text: string) => void;
+  searchState: 'idle' | 'loading' | 'empty' | 'error';
+  applied: string | undefined;
+  onClearApplied: () => void;
+}
+
+/** الخطاف المشترك: يقرأ الشاشة الحالية من المخزن ويربط البحث كله.
+ *  `getItems` من parts (سجلّ البحث الكامل — عناصر «مشروعي الآن» مصادرها
+ *  هناك فلا استيراد دائري). */
+export function useBarSearch(getItems: (state: SimState) => BarSearchItem[] | null): BarSearchProps | null {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const screen = state.ui.screen;
+  const items = useMemo(() => getItems(state), [state, getItems]);
+  const [draft, setDraft] = useState('');
+  const [recents, setRecents] = useState<string[]>(() => loadRecentSearches(screen));
+
+  // مغادرة الشاشة: قائمة جديدة (لكل شاشة سجلّها) ومسح المسودة.
+  useEffect(() => {
+    setDraft('');
+    setRecents(loadRecentSearches(screen));
+  }, [screen]);
+
+  if (items === null) return null;
+
+  const q = draft.trim();
+  const matches = q ? items.filter((it) => it.text.includes(q)) : [];
+  const commit = (text: string) => {
+    const clean = text.trim();
+    if (!clean) return;
+    dispatch({ type: 'ui/searchApply', query: clean });
+    setRecents(pushRecentSearch(screen, clean));
+  };
+
+  const results: ReactNode = q ? (
+    matches.length ? (
+      <div className="sim-barsearch-results">
+        <div className="sim-rows">
+          {matches.slice(0, 5).map((it) => (
+            <ObjectRow
+              key={it.key}
+              label={<MatchedLabel label={it.label} query={q} />}
+              caption={it.caption}
+              leading={false}
+              onPress={() => {
+                // فتح نتيجة = بحث فعلي (K1.3: يُحفظ) ثم فتح الكائن.
+                setRecents(pushRecentSearch(screen, q));
+                dispatch(it.open);
+              }}
+            />
+          ))}
+        </div>
+        {matches.length > 5 ? (
+          <Button variant="text" size="sm" onPress={() => commit(q)}>
+            عرض الكل ({matches.length})
+          </Button>
+        ) : null}
+      </div>
+    ) : null
+  ) : recents.length ? (
+    // «امسح الكل» (قرار المالك 62) — تحت القائمة حتى يبني المكوّن رأسها.
+    <Button variant="text" size="sm" onPress={() => setRecents(clearRecentSearches(screen))}>
+      امسح الكل
+    </Button>
+  ) : null;
+
+  return {
+    search: {
+      onOpen: () => setDraft(state.ui.search),
+      onQueryChange: (next) => setDraft(next),
+      onSubmit: commit,
+      onCancel: () => setDraft(''),
+    },
+    query: state.ui.search,
+    results,
+    recent: recents,
+    onRecentPress: (text) => {
+      dispatch({ type: 'ui/searchApply', query: text });
+      setRecents(pushRecentSearch(screen, text));
+    },
+    onRecentRemove: (text) => setRecents(removeRecentSearch(screen, text)),
+    searchState: q && matches.length === 0 ? 'empty' : 'idle',
+    applied: state.ui.search || undefined,
+    onClearApplied: () => dispatch({ type: 'ui/searchClear' }),
+  };
+}

@@ -42,6 +42,7 @@ import {
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
+import { bookingSearchText } from '../barSearch';
 import { bookingNumber, directoryDrivers, driverNumber, resolveTimes } from '../../data/bookings';
 import { time12 } from '../../format';
 import type { BookingDriver } from '../../data/bookings';
@@ -482,7 +483,13 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
   const state = useSim();
   const dispatch = useSimDispatch();
   const suspended = state.toggles.deliverySuspended || state.admin.suspendedProjects.includes(state.project);
-  const mine = state.bookings.filter((b) => b.project === state.project);
+  // S3 (K1.3، 21.1 «حجوزاتي»): البحث المعتمد من مربع الشريط يفلتر
+  //  الحجوزات (رقم الحجز والسائق والوجهة — النص المشترك نفسه)؛ والبطل
+  //  وأفعاله فوق الفلترة كالعادة.
+  const searchQuery = state.ui.search.trim();
+  const mine = state.bookings
+    .filter((b) => b.project === state.project)
+    .filter((b) => !searchQuery || bookingSearchText(b, state).includes(searchQuery));
   const [finishedOpen, setFinishedOpen] = useState(false);
   // قرار 34: «كل شيء سليم» و«استلمت» فوريتان، وبعدهما Toast «تراجع».
   const decision = useDecisionToast();

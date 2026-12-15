@@ -7,9 +7,10 @@
  * S2 (L3/P6.2): «عملية جديدة» في ActionBar أسفل الشاشة — الشاشة بلا
  * TabBar فأسفلها لفعلها؛ لا فعل إنشاء في PageHeader (L3 بند 4).
  */
-import { ActionBar, FilterChips, IsolatedText, Money, MovementRow, SearchField, Surface, TransferRow } from '@micro/ds';
+import { ActionBar, FilterChips, IsolatedText, Money, MovementRow, Surface, TransferRow } from '@micro/ds';
 import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
+import { movementSearchText } from '../barSearch';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, moneyText } from '../parts';
 import { dateDisplay, time12 } from '../../format';
@@ -36,17 +37,17 @@ export function MovementsScreen() {
   // إصلاح جولة المراجعة 0.10.4 (سجل #4): تسمية الرجوع من الشاشة التي جاء
   // منها فعليًا (اليوم أو المالية) — نمط SettingsScreens نفسه.
   const prevName = SCREEN_NAMES[state.ui.prevScreen ?? 'finance'] ?? 'المالية';
-  const [query, setQuery] = useState('');
+  // S3 (K1.3، وL8، والقرار 27): البحث المعتمد من مربع الشريط
+  // (ui.search) — حُذف SearchField من المحتوى، والفلترة بالنص المشترك
+  // نفسه (movementSearchText) فلا يفترق مطابق اللوحة عن الشاشة.
+  const query = state.ui.search;
   const [types, setTypes] = useState<string[]>([]);
 
   const groups = useMemo(() => {
     const saved = state.movements.filter((m) => m.saved);
     const filtered = saved.filter((m) => {
       if (types.length && !types.includes(m.type)) return false;
-      if (query.trim()) {
-        const q = query.trim();
-        return m.party?.includes(q) || m.note.includes(q) || m.id.includes(q);
-      }
+      if (query.trim()) return movementSearchText(m).includes(query.trim());
       return true;
     });
     const byDate = new Map<string, typeof filtered>();
@@ -67,14 +68,9 @@ export function MovementsScreen() {
           كان الشريط يحمل واحداً والصفحة آخر تحته). */}
       <ContextBarShell backTo={prevName} />
       {/* القرار 39 (L7): اسم الشاشة في مربع الشريط (h1 الوحيد) — بلا
-          PageHeader يكرره. الفعل في ActionBar أسفل الشاشة (P6.2). */}
+          PageHeader يكرره. الفعل في ActionBar أسفل الشاشة (P6.2).
+          S3: البحث في مربع الشريط — لا SearchField في المحتوى (L8). */}
       <div className="sim-screen__body">
-        <SearchField
-          label="ابحث في الحركات"
-          placeholder="ابحث في الحركات"
-          value={query}
-          onChange={setQuery}
-        />
         <FilterChips leading={TYPE_FILTERS} value={types} onChange={setTypes} label="نوع الحركة" />
       {groups.length ? (
         groups.map((group) => (
