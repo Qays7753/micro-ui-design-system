@@ -22,7 +22,7 @@
  * and the fixed lexicon of 24.3.
  */
 import type { MoneyAriaTexts } from '../lib/format-money';
-export type TextKind = 'button' | 'title' | 'badge' | 'success' | 'error' | 'empty' | 'help' | 'placeholder' | 'screen-reader' | 'sentence';
+export type TextKind = 'button' | 'title' | 'badge' | 'success' | 'error' | 'empty' | 'help' | 'placeholder' | 'screen-reader' | 'option' | 'caption' | 'sentence';
 export interface TextEntry {
     readonly kind: TextKind;
     readonly text: string;
@@ -1243,6 +1243,38 @@ export declare const arBase: {
     readonly 'tier.errorNeedEnd': {
         readonly kind: "error";
         readonly text: "اكتب نهاية هذه الشريحة";
+    };
+    readonly 'tier.fromRow': {
+        readonly kind: "title";
+        readonly text: "من {from} {unit}";
+    };
+    readonly 'tier.priceOfUnit': {
+        readonly kind: "badge";
+        readonly text: "سعر {unit}";
+    };
+    readonly 'tier.firstFromCaption': {
+        readonly kind: "help";
+        readonly text: "تبدأ من أقل طلب.";
+    };
+    readonly 'tier.errorNeedStart': {
+        readonly kind: "error";
+        readonly text: "اكتب كمية البداية";
+    };
+    readonly 'tier.errorAbovePrev': {
+        readonly kind: "error";
+        readonly text: "اكتب كمية أكبر من {n}.";
+    };
+    readonly 'tier.errorBelowNext': {
+        readonly kind: "error";
+        readonly text: "اكتب كمية أقل من {n}.";
+    };
+    readonly 'tier.errorPriceAbove': {
+        readonly kind: "error";
+        readonly text: "سعر الوحدة هنا يجب ألا يزيد عن {price}.";
+    };
+    readonly 'tier.minItemsHint': {
+        readonly kind: "help";
+        readonly text: "أضف {count} على الأقل.";
     };
     readonly 'tier.confirmTitle': {
         readonly kind: "title";
@@ -2934,11 +2966,11 @@ export declare const arBase: {
     };
     readonly 'monthGrid.plainOrders': {
         readonly kind: "badge";
-        readonly text: "الطلبات بالخلايا السادة";
+        readonly text: "طلبات سادة";
     };
     readonly 'monthGrid.plainView': {
         readonly kind: "badge";
-        readonly text: "عرض سادة فقط";
+        readonly text: "عرض سادة";
     };
     readonly 'monthGrid.collapsible': {
         readonly kind: "badge";
@@ -3368,6 +3400,62 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "رقائق التصفية";
     };
+    readonly 'filter.allFilters': {
+        readonly kind: "title";
+        readonly text: "كل الفلاتر";
+    };
+    readonly 'ask.suggestions': {
+        readonly kind: "title";
+        readonly text: "اقتراحات";
+    };
+    readonly 'filter.clearFrom': {
+        readonly kind: "option";
+        readonly text: "أي محافظة";
+    };
+    readonly 'filter.clearTo': {
+        readonly kind: "option";
+        readonly text: "أي محافظة";
+    };
+    readonly 'filter.clearDay': {
+        readonly kind: "option";
+        readonly text: "أي يوم";
+    };
+    readonly 'filter.clearCar': {
+        readonly kind: "option";
+        readonly text: "أي نوع";
+    };
+    readonly 'filter.from': {
+        readonly kind: "caption";
+        readonly text: "من";
+    };
+    readonly 'filter.to': {
+        readonly kind: "caption";
+        readonly text: "إلى";
+    };
+    readonly 'filter.day': {
+        readonly kind: "caption";
+        readonly text: "اليوم";
+    };
+    readonly 'filter.car': {
+        readonly kind: "caption";
+        readonly text: "السيارة";
+    };
+    readonly 'filter.projectGovernorate': {
+        readonly kind: "caption";
+        readonly text: "محافظة مشروعك";
+    };
+    readonly 'filter.tomorrow': {
+        readonly kind: "caption";
+        readonly text: "غداً";
+    };
+    readonly 'filter.todayWord': {
+        readonly kind: "caption";
+        readonly text: "اليوم";
+    };
+    readonly 'filter.whatItCarries': {
+        readonly kind: "caption";
+        readonly text: "ما تحمله";
+    };
     readonly 'title.surface': {
         readonly kind: "title";
         readonly text: "السطح";
@@ -3596,6 +3684,30 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "قابل للتمرير";
     };
+    readonly 'lab.h.filterCells': {
+        readonly kind: "title";
+        readonly text: "نمط الفلتر — خلايا";
+    };
+    readonly 'filter.groupName': {
+        readonly kind: "title";
+        readonly text: "فلاتر الدليل";
+    };
+    readonly 'filter.provinces': {
+        readonly kind: "sentence";
+        readonly text: "المحافظات الثلاث عشرة";
+    };
+    readonly 'filter.days': {
+        readonly kind: "sentence";
+        readonly text: "أيام الأسبوع";
+    };
+    readonly 'filter.cars': {
+        readonly kind: "sentence";
+        readonly text: "أنواع السيارات";
+    };
+    readonly 'filter.applied': {
+        readonly kind: "badge";
+        readonly text: "مطبّق";
+    };
     readonly 'state.driver': {
         readonly kind: "badge";
         readonly text: "وضع السائق";
@@ -3630,7 +3742,7 @@ export declare const arBase: {
     };
     readonly 'tile.todayNext': {
         readonly kind: "help";
-        readonly text: "اليوم · التالي 4:00 م";
+        readonly text: "اليوم · التالي 4:00 م";
     };
     readonly 'tile.running': {
         readonly kind: "badge";
@@ -5247,7 +5359,7 @@ export declare const ar: {
         readonly text: "سعر الوحدة";
     };
     'tier.fromQty': {
-        readonly kind: "badge";
+        readonly kind: "title";
         readonly text: "من {n} {unit}";
     };
     'tier.yours': {
@@ -5522,6 +5634,90 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "البطاقة المصغرة (شاهدتها مؤخراً)";
     };
+    'lab.h.marketTierBuilder': {
+        readonly kind: "title";
+        readonly text: "باني الشرائح (2.1.11)";
+    };
+    'market.tierFromModel': {
+        readonly kind: "help";
+        readonly text: "نموذج «من كمية» بحدود السوق (2 و6)";
+    };
+    'market.tierMinOrder': {
+        readonly kind: "badge";
+        readonly text: "أقل طلب";
+    };
+    'market.tierCount': {
+        readonly kind: "badge";
+        readonly text: "الشرائح:";
+    };
+    'lab.h.m09': {
+        readonly kind: "title";
+        readonly text: "تفاصيل الإعلان (M-09)";
+    };
+    'market.m09Hint': {
+        readonly kind: "sentence";
+        readonly text: "الشريط الفرعي بـmore†، والمعرض تحت الشريط، والحفظ وحده فوق الصورة، واللاصق بلا TabBar";
+    };
+    'market.detailTitle': {
+        readonly kind: "title";
+        readonly text: "تفاصيل الإعلان";
+    };
+    'market.moreOptions': {
+        readonly kind: "title";
+        readonly text: "خيارات الإعلان";
+    };
+    'market.share': {
+        readonly kind: "button";
+        readonly text: "شارك";
+    };
+    'market.reportListing': {
+        readonly kind: "button";
+        readonly text: "أبلغ عن الإعلان";
+    };
+    'market.shared': {
+        readonly kind: "success";
+        readonly text: "نُسخ الرابط";
+    };
+    'market.reported': {
+        readonly kind: "success";
+        readonly text: "أبلغت عن هذا الإعلان.";
+    };
+    'market.dealInfo': {
+        readonly kind: "title";
+        readonly text: "معلومات التعامل";
+    };
+    'market.quantityLabel': {
+        readonly kind: "title";
+        readonly text: "الكمية ({unit})";
+    };
+    'market.estimate': {
+        readonly kind: "help";
+        readonly text: "القيمة التقديرية:";
+    };
+    'market.nonBinding': {
+        readonly kind: "sentence";
+        readonly text: "تقدير غير ملزم، السعر النهائي يُتفق عليه مع المورد.";
+    };
+    'market.similar': {
+        readonly kind: "title";
+        readonly text: "إعلانات مشابهة";
+    };
+    'market.bridgeNote': {
+        readonly kind: "sentence";
+        readonly text: "Micro يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.";
+    };
+    'market.showMore': {
+        readonly kind: "button";
+        readonly text: "عرض المزيد";
+    };
+    'market.showLess': {
+        readonly kind: "button";
+        readonly text: "اعرض أقل";
+    };
+    'market.saveToggled': {
+        readonly kind: "screen-reader";
+        readonly text: "محفوظ";
+    };
     'review.newListing': {
         readonly kind: "badge";
         readonly text: "عرض جديد";
@@ -5729,6 +5925,26 @@ export declare const ar: {
     'ask.button_name': {
         readonly kind: "button";
         readonly text: "اسأل مايكرو";
+    };
+    'ask.fieldPlaceholder': {
+        readonly kind: "placeholder";
+        readonly text: "اكتب سؤالك…";
+    };
+    'ask.stopAnswer': {
+        readonly kind: "button";
+        readonly text: "أوقف الإجابة";
+    };
+    'ask.stateBusy': {
+        readonly kind: "badge";
+        readonly text: "مايكرو يعمل";
+    };
+    'ask.stateScreen': {
+        readonly kind: "badge";
+        readonly text: "الشاشة الكاملة";
+    };
+    'state.offline': {
+        readonly kind: "badge";
+        readonly text: "بلا اتصال";
     };
     'ask.offline': {
         readonly kind: "error";
@@ -7486,6 +7702,38 @@ export declare const ar: {
         readonly kind: "error";
         readonly text: "اكتب نهاية هذه الشريحة";
     };
+    'tier.fromRow': {
+        readonly kind: "title";
+        readonly text: "من {from} {unit}";
+    };
+    'tier.priceOfUnit': {
+        readonly kind: "badge";
+        readonly text: "سعر {unit}";
+    };
+    'tier.firstFromCaption': {
+        readonly kind: "help";
+        readonly text: "تبدأ من أقل طلب.";
+    };
+    'tier.errorNeedStart': {
+        readonly kind: "error";
+        readonly text: "اكتب كمية البداية";
+    };
+    'tier.errorAbovePrev': {
+        readonly kind: "error";
+        readonly text: "اكتب كمية أكبر من {n}.";
+    };
+    'tier.errorBelowNext': {
+        readonly kind: "error";
+        readonly text: "اكتب كمية أقل من {n}.";
+    };
+    'tier.errorPriceAbove': {
+        readonly kind: "error";
+        readonly text: "سعر الوحدة هنا يجب ألا يزيد عن {price}.";
+    };
+    'tier.minItemsHint': {
+        readonly kind: "help";
+        readonly text: "أضف {count} على الأقل.";
+    };
     'tier.confirmTitle': {
         readonly kind: "title";
         readonly text: "حذف الشريحة";
@@ -9092,11 +9340,11 @@ export declare const ar: {
     };
     'monthGrid.plainOrders': {
         readonly kind: "badge";
-        readonly text: "الطلبات بالخلايا السادة";
+        readonly text: "طلبات سادة";
     };
     'monthGrid.plainView': {
         readonly kind: "badge";
-        readonly text: "عرض سادة فقط";
+        readonly text: "عرض سادة";
     };
     'monthGrid.collapsible': {
         readonly kind: "badge";
@@ -9526,6 +9774,62 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "رقائق التصفية";
     };
+    'filter.allFilters': {
+        readonly kind: "title";
+        readonly text: "كل الفلاتر";
+    };
+    'ask.suggestions': {
+        readonly kind: "title";
+        readonly text: "اقتراحات";
+    };
+    'filter.clearFrom': {
+        readonly kind: "option";
+        readonly text: "أي محافظة";
+    };
+    'filter.clearTo': {
+        readonly kind: "option";
+        readonly text: "أي محافظة";
+    };
+    'filter.clearDay': {
+        readonly kind: "option";
+        readonly text: "أي يوم";
+    };
+    'filter.clearCar': {
+        readonly kind: "option";
+        readonly text: "أي نوع";
+    };
+    'filter.from': {
+        readonly kind: "caption";
+        readonly text: "من";
+    };
+    'filter.to': {
+        readonly kind: "caption";
+        readonly text: "إلى";
+    };
+    'filter.day': {
+        readonly kind: "caption";
+        readonly text: "اليوم";
+    };
+    'filter.car': {
+        readonly kind: "caption";
+        readonly text: "السيارة";
+    };
+    'filter.projectGovernorate': {
+        readonly kind: "caption";
+        readonly text: "محافظة مشروعك";
+    };
+    'filter.tomorrow': {
+        readonly kind: "caption";
+        readonly text: "غداً";
+    };
+    'filter.todayWord': {
+        readonly kind: "caption";
+        readonly text: "اليوم";
+    };
+    'filter.whatItCarries': {
+        readonly kind: "caption";
+        readonly text: "ما تحمله";
+    };
     'title.surface': {
         readonly kind: "title";
         readonly text: "السطح";
@@ -9754,6 +10058,30 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "قابل للتمرير";
     };
+    'lab.h.filterCells': {
+        readonly kind: "title";
+        readonly text: "نمط الفلتر — خلايا";
+    };
+    'filter.groupName': {
+        readonly kind: "title";
+        readonly text: "فلاتر الدليل";
+    };
+    'filter.provinces': {
+        readonly kind: "sentence";
+        readonly text: "المحافظات الثلاث عشرة";
+    };
+    'filter.days': {
+        readonly kind: "sentence";
+        readonly text: "أيام الأسبوع";
+    };
+    'filter.cars': {
+        readonly kind: "sentence";
+        readonly text: "أنواع السيارات";
+    };
+    'filter.applied': {
+        readonly kind: "badge";
+        readonly text: "مطبّق";
+    };
     'state.default': {
         readonly kind: "badge";
         readonly text: "افتراضي";
@@ -9784,7 +10112,7 @@ export declare const ar: {
     };
     'tile.todayNext': {
         readonly kind: "help";
-        readonly text: "اليوم · التالي 4:00 م";
+        readonly text: "اليوم · التالي 4:00 م";
     };
     'tile.running': {
         readonly kind: "badge";
@@ -10358,6 +10686,13 @@ export declare const pluralNouns: {
         readonly two: "عنصران";
         readonly few: "عناصر";
         readonly many: "عنصر";
+    };
+    readonly tiers: {
+        readonly zero: "شريحة";
+        readonly one: "شريحة";
+        readonly two: "شريحتين";
+        readonly few: "شرائح";
+        readonly many: "شريحة";
     };
 };
 export type PluralNoun = keyof typeof pluralNouns;

@@ -10,12 +10,13 @@
  * badge under the amount. Loans do not exist in Micro — never here.
  */
 import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
+import type { RowMotionProps } from '../../motion/row-motion';
 import type { MoneyInput } from '../../lib/format-money';
 import type { DataState } from '../../lib/types';
 import type { Tone } from '../../tokens/tokens';
 /** Who owes whom — drives the Money debt word (لك / عليك). */
 export type DebtSideProp = 'owed-to-you' | 'you-owe';
-export interface DebtCardProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onPress' | 'onLongPress' | 'value'> {
+export interface DebtCardProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onPress' | 'onLongPress' | 'value'>, RowMotionProps {
     /** The party name (the letter mark renders from it). */
     label: string;
     /** The remaining amount; Money renders it in the debt form «لك 45 د». */

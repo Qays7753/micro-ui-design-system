@@ -49,6 +49,7 @@ export declare const tokens: {
         readonly "toast-bg": "#101719";
         readonly "on-dark": "#FFFFFF";
         readonly "on-dark-action": "#8CCFD6";
+        readonly "value-flash-on-anchor": "rgb(255 255 255 / 14%)";
     };
     readonly role: {
         readonly "focus-ring": "brand-text";
@@ -211,7 +212,7 @@ export declare const tokens: {
             readonly weight: 600;
         };
     };
-    readonly space: readonly [4, 8, 12, 16, 20, 24, 32, 40, 56];
+    readonly space: readonly [2, 4, 8, 12, 16, 20, 24, 32, 40, 56];
     readonly layout: {
         readonly "screen-margin-phone": 16;
         readonly "screen-margin-tablet": 24;
@@ -247,6 +248,7 @@ export declare const tokens: {
         readonly "amount-unit-gap": 4;
         readonly "chip-padding": 16;
         readonly "chip-gap": 8;
+        readonly "filter-cell-padding": 8;
         readonly "touch-gap-min": 8;
         readonly "touch-gap-driver": 12;
         readonly "month-grid-margin": 0;
@@ -311,6 +313,7 @@ export declare const tokens: {
         readonly "sheet-2": 60;
         readonly toast: 70;
         readonly "max-stacked-sheets": 2;
+        readonly brand: 80;
     };
     readonly size: {
         readonly "touch-min": 48;
@@ -332,9 +335,11 @@ export declare const tokens: {
         readonly "amount-field": 72;
         readonly search: 52;
         readonly chip: 40;
+        readonly "menu-min-width": 200;
         readonly "chip-max-width": 200;
         readonly "choice-cell": 72;
         readonly "choice-grid-2col-max": 279;
+        readonly "filter-cell": 56;
         readonly segmented: 48;
         readonly "segment-min-width": 72;
         readonly "context-bar": 56;
@@ -439,124 +444,315 @@ export declare const tokens: {
         readonly "dot-attention-inset": 6;
         readonly "route-column": 20;
         readonly "category-tile": 96;
+        readonly "category-icon": 32;
         readonly "listing-card-text-min": "6em";
         readonly "listing-mini-width": 120;
         readonly "empty-state-content-max": 280;
+        readonly "splash-lockup": 240;
+        readonly "ask-button": 40;
+        readonly "ask-button-symbol": 24;
+        readonly "micro-symbol": {
+            readonly sm: 28;
+            readonly lg: 96;
+        };
     };
     readonly motion: {
-        readonly "press-in": {
-            readonly ms: 80;
-            readonly ease: "ease-out";
-            readonly "scale-surface": 0.98;
-            readonly "scale-button": 0.96;
-        };
-        readonly "press-out": {
-            readonly ms: 160;
-            readonly ease: "cubic-bezier(.2,0,0,1)";
-        };
-        readonly quick: {
-            readonly ms: 160;
-            readonly ease: "cubic-bezier(.2,0,0,1)";
-        };
-        readonly standard: {
-            readonly ms: 240;
-            readonly ease: "cubic-bezier(.2,0,0,1)";
-        };
-        readonly emphasized: {
-            readonly ms: 360;
-            readonly ease: "cubic-bezier(.32,.72,0,1)";
+        readonly duration: {
+            readonly press: 80;
+            readonly "press-out": 160;
+            readonly xs: 120;
+            readonly sm: 200;
+            readonly md: 280;
+            readonly lg: 360;
         };
         readonly exit: {
-            readonly ms: 200;
-            readonly ease: "cubic-bezier(.4,0,1,1)";
+            readonly xs: 80;
+            readonly sm: 120;
+            readonly md: 200;
+            readonly lg: 250;
         };
-        readonly fade: {
-            readonly ms: 150;
-            readonly "tab-shift": 8;
+        readonly ease: {
+            readonly micro: "cubic-bezier(.22,1,.36,1)";
+            readonly exit: "cubic-bezier(.4,0,1,1)";
+            readonly move: "cubic-bezier(.65,0,.35,1)";
+            readonly linear: "linear";
         };
-        readonly count: {
-            readonly ms: 400;
-            readonly ease: "ease-out";
-            readonly "on-first-load": false;
-        };
-        readonly "check-draw": {
-            readonly ms: 300;
-            readonly ease: "ease-out";
-        };
-        readonly "reveal-delay": {
-            readonly ms: 80;
-        };
-        readonly growth: {
-            readonly ms: 400;
-            readonly ease: "ease-out";
-            readonly once: true;
-        };
-        readonly stagger: {
-            readonly ms: 20;
-            readonly "max-items": 6;
-            readonly "only-first-entry": true;
-        };
-        readonly "ask-think-step": {
-            readonly ms: 240;
-            readonly pause: 120;
-        };
-        readonly splash: {
-            readonly ms: 600;
-        };
-        readonly spinner: {
-            readonly ms: 800;
-            readonly ease: "linear";
-        };
-        readonly "skeleton-pulse": {
-            readonly ms: 1400;
-            readonly ease: "ease-in-out";
-            readonly from: 1;
-            readonly to: 0.55;
-            readonly "show-after": 300;
-            readonly "min-visible": 500;
-        };
-        readonly toast: {
-            readonly ms: 3000;
-            readonly "with-action-ms": 5000;
-            readonly "enter-shift": 16;
-        };
-        readonly "sheet-dismiss": {
-            readonly "drag-ratio": 0.3;
-            readonly "velocity-px-per-ms": 0.6;
-        };
-        readonly "sheet-open-settle": {
-            readonly ms: 350;
+        readonly "press-scale": {
+            readonly surface: 0.98;
+            readonly button: 0.96;
         };
         readonly "press-cancel-px": 8;
         readonly "response-max-ms": 100;
+        readonly gesture: {
+            readonly "release-slope": 4.55;
+            readonly "release-min": 160;
+            readonly "release-max": 420;
+            readonly "velocity-floor": 0.3;
+            readonly "sheet-dismiss-ratio": 0.3;
+            readonly "sheet-dismiss-velocity": 0.6;
+            readonly "overdrag-factor": 0.25;
+            readonly "overdrag-max": 24;
+            readonly "back-edge": 24;
+            readonly "back-commit-ratio": 0.35;
+            readonly "back-commit-velocity": 0.5;
+        };
+        readonly screen: {
+            readonly forward: 280;
+            readonly back: 200;
+            readonly "underlay-shift": 0.3;
+            readonly "underlay-opacity": 0.6;
+        };
+        readonly tab: {
+            readonly out: 120;
+            readonly in: 200;
+            readonly shift: 8;
+        };
+        readonly stagger: {
+            readonly step: 30;
+            readonly "max-index": 5;
+            readonly shift: 8;
+            readonly duration: 200;
+        };
+        readonly presence: {
+            readonly enter: 200;
+            readonly "enter-delay": 80;
+            readonly leave: 120;
+            readonly reflow: 200;
+        };
+        readonly value: {
+            readonly shift: 6;
+            readonly out: 120;
+            readonly in: 200;
+            readonly overlap: 60;
+            readonly flash: 800;
+        };
+        readonly chart: {
+            readonly appear: 200;
+            readonly morph: 280;
+            readonly "labels-in": 120;
+        };
+        readonly track: {
+            readonly fill: 280;
+            readonly dot: 160;
+            readonly "dot-delay": 200;
+            readonly "dot-from-scale": 0.6;
+            readonly text: 160;
+            readonly "text-delay": 280;
+        };
         readonly "pending-delay": 300;
+        readonly "check-draw": 300;
         readonly landed: {
-            readonly ms: 1200;
-            readonly ease: "ease-out";
-            readonly from: "brand-signal-tint";
-            readonly to: "transparent";
-            readonly once: true;
+            readonly color: "brand-signal-tint";
+            readonly frequent: {
+                readonly hold: 200;
+                readonly fade: 600;
+            };
+            readonly rare: {
+                readonly hold: 400;
+                readonly fade: 800;
+            };
+            readonly reduced: {
+                readonly hold: 1000;
+                readonly fade: 150;
+            };
+        };
+        readonly toast: {
+            readonly in: 200;
+            readonly out: 120;
+            readonly shift: 16;
+            readonly ms: 3000;
+            readonly "with-action-ms": 5000;
+        };
+        readonly skeleton: {
+            readonly "show-after": 300;
+            readonly "min-visible": 500;
+            readonly pulse: 1400;
+            readonly from: 1;
+            readonly to: 0.55;
+            readonly "to-content": 200;
+        };
+        readonly spinner: 800;
+        readonly dot: 120;
+        readonly "opened-fade": 600;
+        readonly time: {
+            readonly tick: 60000;
+        };
+        readonly keyboard: 280;
+        readonly brand: {
+            readonly "offset-max": 32;
+            readonly welcome: {
+                readonly ms: 900;
+                readonly ease: "cubic-bezier(.65,0,.35,1)";
+            };
+            readonly "first-launch": {
+                readonly "enter-android": 120;
+                readonly split: {
+                    readonly ms: 240;
+                    readonly offset: 16;
+                    readonly ease: "move";
+                };
+                readonly join: {
+                    readonly ms: 240;
+                    readonly delay: {
+                        readonly left: 0;
+                        readonly top: 40;
+                        readonly bottom: 80;
+                        readonly right: 160;
+                    };
+                };
+                readonly "wordmark-out": 120;
+                readonly flight: 360;
+                readonly "layer-fade": 200;
+                readonly "tile-in": 120;
+                readonly "tile-in-at": 880;
+                readonly "label-in-at": 1000;
+                readonly total: 1000;
+            };
+            readonly handoff: {
+                readonly flight: 360;
+                readonly "layer-fade": 200;
+                readonly total: 360;
+            };
+            readonly invite: {
+                readonly idle: 3000;
+                readonly "max-wait": 20000;
+                readonly turn: -360;
+                readonly ms: 1200;
+                readonly "signal-extra": 80;
+                readonly offset: 24;
+                readonly "open-at": 0.35;
+                readonly "close-at": 0.65;
+                readonly "tip-ms": 5000;
+            };
+            readonly assemble: {
+                readonly ms: 440;
+                readonly offset: 32;
+                readonly "opacity-end": 0.4;
+                readonly delay: {
+                    readonly left: 0;
+                    readonly top: 60;
+                    readonly bottom: 120;
+                    readonly right: 200;
+                };
+                readonly total: 640;
+            };
+            readonly think: {
+                readonly step: 240;
+                readonly pause: 120;
+                readonly "finish-step": 160;
+                readonly angle: -90;
+                readonly "caption-after": 6000;
+            };
+            readonly listen: {
+                readonly attack: 50;
+                readonly release: 200;
+                readonly update: 80;
+                readonly "reduced-offset": 8;
+            };
+        };
+        readonly tier: {
+            readonly "slow-frame": 34;
+            readonly "slow-max": 3;
+            readonly "min-frames": 15;
+        };
+        readonly "driver-factor": 0.75;
+        readonly "max-concurrent": 12;
+        readonly "event-wait-max": 400;
+        readonly scale: 1;
+        readonly "save-hold": 200;
+        readonly "save-hold-reduced": 500;
+        readonly swipe: {
+            readonly slop: 8;
+            readonly "axis-ratio": 1.5;
+            readonly "open-ratio": 0.5;
+            readonly velocity: 0.5;
+        };
+        readonly "hold-confirm": {
+            readonly ms: 600;
         };
         readonly "drag-lift": {
             readonly scale: 1.04;
             readonly elevation: "float";
         };
-        readonly "hold-confirm": {
-            readonly ms: 600;
-        };
-        readonly "save-hold": {
-            readonly ms: 200;
-        };
-        readonly "save-hold-reduced": {
-            readonly ms: 500;
-        };
-        readonly brand: {
-            readonly welcome: {
-                readonly ms: 900;
-                readonly ease: "cubic-bezier(.65,0,.35,1)";
+        readonly synonyms: {
+            readonly "press-in": {
+                readonly ms: 80;
+                readonly ease: "ease-out";
+                readonly "scale-surface": 0.98;
+                readonly "scale-button": 0.96;
             };
-            readonly invite: {
-                readonly "tip-ms": 5000;
+            readonly "press-out": {
+                readonly ms: 160;
+                readonly ease: "cubic-bezier(.22,1,.36,1)";
+            };
+            readonly quick: {
+                readonly ms: 120;
+                readonly ease: "cubic-bezier(.22,1,.36,1)";
+            };
+            readonly standard: {
+                readonly ms: 280;
+                readonly ease: "cubic-bezier(.22,1,.36,1)";
+            };
+            readonly emphasized: {
+                readonly ms: 360;
+                readonly ease: "cubic-bezier(.22,1,.36,1)";
+            };
+            readonly exit: {
+                readonly ms: 200;
+                readonly ease: "cubic-bezier(.4,0,1,1)";
+            };
+            readonly fade: {
+                readonly ms: 200;
+                readonly "tab-shift": 8;
+            };
+            readonly count: {
+                readonly out: 120;
+                readonly in: 200;
+            };
+            readonly "reveal-delay": {
+                readonly ms: 80;
+            };
+            readonly growth: {
+                readonly ms: 200;
+                readonly ease: "ease-out";
+                readonly once: true;
+            };
+            readonly stagger: {
+                readonly ms: 30;
+                readonly "max-items": 5;
+                readonly "only-first-entry": true;
+            };
+            readonly "ask-think-step": {
+                readonly ms: 240;
+                readonly pause: 120;
+            };
+            readonly splash: {
+                readonly ms: 1000;
+            };
+            readonly "skeleton-pulse": {
+                readonly ms: 1400;
+                readonly ease: "ease-in-out";
+                readonly from: 1;
+                readonly to: 0.55;
+                readonly "show-after": 300;
+                readonly "min-visible": 500;
+            };
+            readonly toast: {
+                readonly "enter-shift": 16;
+            };
+            readonly "sheet-dismiss": {
+                readonly "drag-ratio": 0.3;
+                readonly "velocity-px-per-ms": 0.6;
+            };
+            readonly "sheet-open-settle": {
+                readonly ms: 360;
+            };
+            readonly landed: {
+                readonly ms: 1200;
+                readonly ease: "ease-out";
+                readonly from: "brand-signal-tint";
+                readonly to: "transparent";
+                readonly once: true;
             };
         };
     };
@@ -595,6 +791,8 @@ export declare const tokens: {
         readonly "row-trailing-max-ratio": 0.5;
         readonly "title-max-lines": 2;
         readonly "toast-max-lines": 2;
+        readonly "menu-visible-rows": 8;
+        readonly "menu-max-options": 15;
         readonly "max-segments": 4;
         readonly "max-wells-per-surface": 2;
         readonly "textarea-max-lines": 6;
