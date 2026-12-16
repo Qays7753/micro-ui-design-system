@@ -1,0 +1,90 @@
+{
+  "goto_ok": true,
+  "f200": {
+    "vw": 360,
+    "ancestors": [
+      {
+        "cls": "mds-sheet-panel",
+        "x": 0,
+        "right": 360,
+        "w": 360,
+        "pos": "relative",
+        "transform": "none",
+        "overflow": "hidden",
+        "minw": "auto",
+        "maxw": "560px",
+        "display": "flex"
+      },
+      {
+        "cls": "mds-sheet mds-ask-panel-sheet--screen",
+        "x": 0,
+        "right": 360,
+        "w": 360,
+        "pos": "fixed",
+        "transform": "none",
+        "overflow": "visible",
+        "minw": "0px",
+        "maxw": "none",
+        "display": "flex"
+      },
+      {
+        "cls": "ds-motion-root",
+        "x": 0,
+        "right": 360,
+        "w": 360,
+        "pos": "static",
+        "transform": "none",
+        "overflow": "visible",
+        "minw": "0px",
+        "maxw": "none",
+        "display": "block"
+      },
+      {
+        "cls": "DIV",
+        "x": 0,
+        "right": 360,
+        "w": 360,
+        "pos": "static",
+        "transform": "none",
+        "overflow": "visible",
+        "minw": "0px",
+        "maxw": "none",
+        "display": "block"
+      },
+      {
+        "cls": "BODY",
+        "x": 0,
+        "right": 360,
+        "w": 360,
+        "pos": "static",
+        "transform": "none",
+        "overflow": "visible",
+        "minw": "0px",
+        "maxw": "none",
+        "display": "block"
+      },
+      {
+        "cls": "HTML",
+        "x": 0,
+        "right": 360,
+        "w": 360,
+        "pos": "static",
+        "transform": "none",
+        "overflow": "visible",
+        "minw": "0px",
+        "maxw": "none",
+        "display": "block"
+      }
+    ]
+  },
+  "fix_suggest": {
+    "sheetW": 360,
+    "sheetPos": "fixed",
+    "sheetParentCls": "ds-motion-root",
+    "sheetParentW": 360,
+    "sheetParentPos": "static",
+    "sheetParentTransform": "none",
+    "panelMinW": "auto",
+    "panelOverflow": "hidden"
+  }
+}
