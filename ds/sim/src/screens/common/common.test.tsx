@@ -4,7 +4,7 @@
  * أول «راجع الطلب»)، وG-05 (فعّل الإشعارات وجرّبها)، وG-06/G-07 (البلاغ
  * ودورة إرساله مع الانقطاع)، وV-04 (مشروع جديد بسرعة).
  */
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { App } from '../../App';
 import { SimProvider } from '../../state/store';
@@ -57,9 +57,14 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
       expect(await screen.findByText('مشروعك')).toBeTruthy();
       fireEvent.change(screen.getByLabelText('اسم المشروع'), { target: { value: 'مخبز الساحل' } });
       await press(screen.getByText('أنشئ المشروع'));
-      // دخل واجهة المالك باسم مشروعه الجديد.
+      // دخل واجهة المالك باسم مشروعه الجديد. الاسم صار في رأس اللوحة
+      // (115/K4) فتُفتح للتأكد منه.
       expect(screen.getAllByText('مشروعي الآن').length).toBeGreaterThanOrEqual(1);
-      expect(screen.getAllByText(/مخبز الساحل/).length).toBeGreaterThanOrEqual(1);
+      await press(screen.getByRole('button', { name: 'القائمة' }));
+      // الاسم يظهر في رأس اللوحة وصف المشروع معًا — يكفي ظهوره (115/K4).
+      await waitFor(() => {
+        expect(screen.getAllByText(/مخبز الساحل/).length).toBeGreaterThanOrEqual(1);
+      });
     }
   });
 
@@ -110,7 +115,8 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
     );
     await enterRole('عمر الزعبي');
     // اللوحة ← صف «الإشعارات» (تعمل افتراضاً فالخطوة الثانية).
-    await press(screen.getByRole('button', { name: /الحساب/ }));
+    // 115/K4: زر القائمة يفتح اللوحة (مربع الحساب حُذف من الشريط).
+    await press(screen.getByRole('button', { name: 'القائمة' }));
     await press(screen.getAllByText('الإشعارات')[0]!);
     expect(screen.getByText('جرّب الإشعار')).toBeTruthy();
     await press(screen.getByText('أرسل إشعار تجربة'));
