@@ -20,6 +20,7 @@ import {
   IconButton,
   Money,
   NotificationsButton,
+  MenuIcon,
   NotificationsIcon,
   OpCollectPayIcon,
   OpExpenseIcon,
@@ -163,12 +164,6 @@ const ROLE_CAPTIONS: Record<string, string> = {
   guest: 'زائر',
 };
 
-/** أسماء أصحاب الأدوار الشخصية (مربع الحساب في الدور الشخصي — 1.2). */
-const PERSON_OF_ROLE: Record<string, { name: string }> = {
-  driver: { name: 'عمر الزعبي' },
-  reviewer: { name: 'يزن القضاة' },
-};
-
 /** القرار 56 (الملحق أ، 2026-12-11): المورد بلا مشروع — مربع حسابه يحمل
  *  اسم عمله «مخبز الأصيل للجملة» لا مشروع المالك الذي تتركه الحالة
  *  عليه (كان يعرض «ورشة الياسمين للخياطة»). يبقى علامة كيان لا صورة
@@ -212,8 +207,6 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
   // آخر غير الحالي (بيانات المحاكاة تحمل الدور لا المشروع، فالنقطة
   // على غير المقروء في دور آخر).
   const otherRoleUnread = notifications.some((n) => !n.read && n.role !== role);
-  // الأدوار الشخصية تعرض صورة الشخص بدل شعار المشروع (1.2 جدول المحتوى).
-  const isPersonal = role === 'driver' || role === 'reviewer';
   // القرار 56: المورد بلا مشروع — مربعه باسم عمله لا مشروع المالك.
   const ownBusiness = role === 'supplier' ? SUPPLIER_BUSINESS_NAME : null;
 
@@ -249,25 +242,25 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
           : {})}
         leading={
           variant === 'main' ? (
-            /* MAIN-SCREENS 1.2: مربع الحساب يملأ البداية — بلاطة عائلة
-               الشريط (appearance="bar") تفتح لوحة الحساب (مؤقتًا ورقة
-               التبديل حتى تُركّب SidePanel في المجموعة 3)، والدور الشخصي
-               (سائق/مراجع) يعرض صورة الشخص لا شعار المشروع. */
-            <ProjectSwitcher
-              label={ownBusiness ?? (isPersonal ? PERSON_OF_ROLE[role ?? 'owner']?.name ?? currentName : currentName)}
-              caption={ROLE_CAPTIONS[role ?? 'owner'] ?? current.role}
-              appearance="bar"
-              subject={isPersonal ? 'person' : undefined}
-              src={isPersonal ? simPhotoDataUrl(2) : undefined}
-              unread={otherRoleUnread}
-              /* المجموعة 3 (§5.1): مربع الحساب هو المدخل الوحيد للحساب
-                 والإعدادات — لكل الأدوار؛ اللوحة تحمل مشاريع المالك وحده
-                 وتريح سائر الأدوار بأقسامها. target="panel" يظهر السهم
-                 دائمًا ويعلن haspopup=dialog (ب1/ب8). */
-              target="panel"
-              expanded={ui.accountPanel}
+            /* A13 (البند 115، والقرار 47/N4): مربع الحساب حُذف من
+               الشريط — مدخل اللوحة صار زر القائمة (K4/K1.1): بلاطة
+               bar-button ولمس 48، يفتح لوحة الحساب بالأمر نفسه؛
+               target="panel" يعني haspopup=dialog وexpanded (ب1/ب8،
+               كما كان يعلنها مربع الحساب). النقطة غير المقروءة التي
+               كانت على المربع تنتقل إلى الزر بالشكل نفسه (K4:
+               size.dot-unread، الموجز §23.24 البند 2) — والصورة
+               الشخصية واسم المشروع والدور أصبحوا في رأس اللوحة
+               (K4/21.1)، فلا شيء منها في الشريط. */
+            <IconButton
+              variant="secondary"
+              label="القائمة"
+              aria-haspopup="dialog"
+              aria-expanded={ui.accountPanel}
               onPress={() => dispatch({ type: 'ui/accountPanel', open: true })}
-            />
+            >
+              <MenuIcon />
+              {otherRoleUnread ? <span className="sim-bell-dot" aria-hidden="true" /> : null}
+            </IconButton>
           ) : (
             <>
               {ui.prevScreen !== null && backTo ? (

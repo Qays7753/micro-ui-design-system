@@ -29,7 +29,7 @@ async function openSwitcher() {
   );
   await press(screen.getByText('ورشة الياسمين للخياطة'));
   // المجموعة 3 (§5.1): مربع الحساب يفتح لوحة الحساب الجانبية
-  await press(document.querySelector('.mds-project-switcher')!);
+  await press(screen.getByRole('button', { name: 'القائمة' }));
   // اللوحة تركب ويرسم جسمها (الرأس أولًا)
   await screen.findByText('مشاريعي');
 }

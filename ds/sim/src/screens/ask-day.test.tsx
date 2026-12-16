@@ -131,9 +131,10 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
 
   test('إخفاء المبالغ يسري على الأجوبة', async () => {
     await openAsk('ورشة الياسمين للخياطة');
-    // المجموعة 3: أخفِ المبالغ من لوحة الحساب (Toggle هو الصف نفسه —
-    // checkbox حقيقي يقلبه click واحد)
-    await press(screen.getAllByRole('button', { name: /ورشة الياسمين/ })[0]!);
+    // المجموعة 3 مع 115/K4: زر القائمة يفتح اللوحة (مربع الحساب حُذف
+    // من الشريط). أخفِ المبالغ منها (Toggle هو الصف نفسه — checkbox
+    // حقيقي يقلبه click واحد)
+    await press(screen.getByRole('button', { name: 'القائمة' }));
     await screen.findByText('مشاريعي');
     fireEvent.click(document.querySelector('.mds-side-panel .mds-toggle-input')!);
     await act(async () => {

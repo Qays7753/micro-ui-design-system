@@ -216,12 +216,12 @@ SIM_JOURNEYS = {
                         '.sim-actionbar-host .mds-action-bar button'),
         # S-سائق (خطة 1.3): التقديم من لوحة المالك — والإشعارات من صفّها
         # في اللوحة (G-05 — خطة 1.4).
-        "driverApply": ('.mds-project-switcher',
+        "driverApply": ('button[aria-label="القائمة"]',
                         '.mds-side-panel .mds-object-row:has-text("قدّم كسائق")'),
-        "driverApplyForm": ('.mds-project-switcher',
+        "driverApplyForm": ('button[aria-label="القائمة"]',
                             '.mds-side-panel .mds-object-row:has-text("قدّم كسائق")',
                             'button:has-text("ابدأ التقديم")'),
-        "notificationsSetup": ('.mds-project-switcher',
+        "notificationsSetup": ('button[aria-label="القائمة"]',
                                 '.mds-side-panel .mds-object-row:has-text("الإشعارات")'),
     },
     "driver": {
@@ -233,7 +233,7 @@ SIM_JOURNEYS = {
                          'button:has-text("اعرض كل الأسعار وعدّلها")'),
         "driverEdit": ('.mds-tab-bar button:has-text("ملفي")',
                        'button:has-text("عدّل معلوماتي")'),
-        "notificationsSetup": ('.mds-project-switcher',
+        "notificationsSetup": ('button[aria-label="القائمة"]',
                                 '.mds-side-panel .mds-object-row:has-text("الإشعارات")'),
     },
     "supplier": {
@@ -270,7 +270,7 @@ SIM_JOURNEYS = {
         "adminSuspend": ('.mds-tab-bar button:has-text("السائقون")',
                          '.sim-rows .mds-object-row:has-text("عمر الزعبي")',
                          'button:has-text("أوقف السائق")'),
-        "notificationsSetup": ('.mds-project-switcher',
+        "notificationsSetup": ('button[aria-label="القائمة"]',
                                 '.mds-side-panel .mds-object-row:has-text("الإشعارات")'),
     },
     "guest": {
@@ -2083,7 +2083,7 @@ def _goto_screen(page, role, screen):
         page.evaluate(
             "() => { const s = document.querySelector('.mds-sheet'); if (s) { const b = s.querySelector('.mds-sheet-close button') || [...s.querySelectorAll('button')].find((x) => /إغلاق|رجوع/.test(x.textContent)); if (b) b.click(); } }")
         page.wait_for_timeout(700)
-        tap(page, ".mds-project-switcher", "مربع الحساب")
+        tap(page, 'button[aria-label="القائمة"]', "زر القائمة (فتح اللوحة — 115/K4)")
         page.wait_for_selector(".mds-side-panel, .mds-sheet", timeout=6000)
         page.wait_for_timeout(600)
         row = {"settingsApp": "إعدادات التطبيق",

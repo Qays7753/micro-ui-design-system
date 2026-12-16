@@ -340,7 +340,7 @@ describe('S-توصيل — O-06 وO-16', () => {
   test('O-06: موقع مشروع الريف ناقص — الإرسال يفتح «نحتاج بعض المعلومات»، والحفظ يعبّئ المسودة ويكمل إلى O-07 ولا يُسأل ثانية', async () => {
     await enterRole('ورشة الياسمين للخياطة');
     // التبديل إلى مشروع الريف من لوحة الحساب (مجموعة 3).
-    await press(document.querySelector('.mds-project-switcher')!);
+    await press(screen.getByRole('button', { name: 'القائمة' }));
     await screen.findByText('مشاريعي');
     await press(screen.getByText('حلويات بيت الريف').closest('button') ?? screen.getByText('حلويات بيت الريف'));
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
