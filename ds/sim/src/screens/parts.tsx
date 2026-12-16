@@ -209,6 +209,11 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
   const otherRoleUnread = notifications.some((n) => !n.read && n.role !== role);
   // القرار 56: المورد بلا مشروع — مربعه باسم عمله لا مشروع المالك.
   const ownBusiness = role === 'supplier' ? SUPPLIER_BUSINESS_NAME : null;
+  // البند 127 (القرار 35، والجدول 21.1): الزائر بلا إشعارات وبلا «اسأل»
+  // في شريطه الفرعي — الشاشات الفرعية للزائر (M-09 وM-03 وM-04 وM-02)
+  // تدخل هنا فتُسقط الزرين؛ فرع الشريط الرئيسي وزر القائمة كما هما
+  // (شاشات الزائر الرئيسية GuestShell أصلاً فلا تمر من هنا).
+  const isGuest = role === 'guest';
 
   // 23.16: the bottom hairline shows ONLY while content scrolled under.
   const [scrolled, setScrolled] = useState(false);
@@ -294,7 +299,7 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
                 <NotificationsIcon />
                 {unread ? <span className="sim-bell-dot" aria-hidden="true" /> : null}
               </IconButton>
-            ) : (
+            ) : isGuest ? null : (
               <NotificationsButton
                 value={unread}
                 label={unread ? `الإشعارات، ${unread} غير مقروءة` : 'الإشعارات'}
@@ -306,17 +311,21 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
                 data-sim-ask-target: هدف طبقة الوصول ح32/ح33 (ت4).
                 ملحق 1.1: البلاطة 40 والتسمية «اسأل» (showLabel — تنطوي
                 بعد أول فتح Ask، ووضع التقييم يبقيها دائمًا)، و ح41
-                الدعوة بسلح InviteGate (الأهلية عند التقييم مُخطّاة). */}
-            <span className="sim-ask-anchor" data-sim-ask-target="" data-sim-ask-loading={ui.askPending ? '' : undefined}>
-              <AskButton
-                selected={ui.askUnread}
-                onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
-                showLabel={toggles.evaluation || !askLabelUsed}
-                invite={ui.inviteArmed}
-                inviteAllowed={() => ui.sheet === null && ui.askPending === null}
-                onInviteEnd={() => dispatch({ type: 'invite/end', day: todayISO() })}
-              />
-            </span>
+                الدعوة بسلح InviteGate (الأهلية عند التقييم مُخطّاة).
+                البند 127 (القرار 35): لا «اسأل» للزائر — المرساة كلها
+                تسقط في فرعه (طبقة الوصول تعالج غيابها). */}
+            {isGuest ? null : (
+              <span className="sim-ask-anchor" data-sim-ask-target="" data-sim-ask-loading={ui.askPending ? '' : undefined}>
+                <AskButton
+                  selected={ui.askUnread}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+                  showLabel={toggles.evaluation || !askLabelUsed}
+                  invite={ui.inviteArmed}
+                  inviteAllowed={() => ui.sheet === null && ui.askPending === null}
+                  onInviteEnd={() => dispatch({ type: 'invite/end', day: todayISO() })}
+                />
+              </span>
+            )}
           </>
         }
         caption={scrolled}
