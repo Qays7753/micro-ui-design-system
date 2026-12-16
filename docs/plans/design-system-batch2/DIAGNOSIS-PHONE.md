@@ -1161,6 +1161,7 @@
 ### 114. S-نقل (للوكيل الرابع — المحاكاة): ListingEditor الباقي في Sheets
 - **S-نقل اكتمل في كل شاشاتي والثمانية صفر استعمال في `ds/sim` عدا موضعيك:** `ListingEditor` في `Sheets.tsx` (موضعان: نحو السطرين 936 و1118 — «عدّل الإعلان» وما حوله). لا تلمسه من جولتي بأمر المالك (شاشات السوق والمورد لك).
 - **عند بناء محرر S-05:** استبدل موضعيه ببنائك ثم تأكد صفر استعمال قبل A13 (الفحص 30 على ds/sim يمسكه). مواضع الأغلفة الأخرى انتهت: QuoteCard وIssueProposalCard وEvidenceSlot صفر (بدائلها NextActionCard وPhotoUploader single).
+- **أُغلق (الوكيل الرابع، 16/12/2026):** موضعا `Sheets.tsx` حُذفا عند ربط السوق (`58e604df`: ورقتا editListing وnewListing حُذفتا ومحلهما محرر S-05 بشاشته `listingEditor`)، ومدخل خريطة `myListings` في `map.ts` الذي كان يذكر المكوّن المهجور نصًا صار «المحرر S-05 (شاشة listingEditor)». grep اليوم على `ds/sim` بكل الصيغ (استيراد من `@micro/ds`، و`<ListingEditor`، والاسم نصًا): **صفر استعمال مهجور** — الباقي موضعان مقبولان: اسم شاشتي `ListingEditorScreen` (`market/ListingEditorScreen.tsx:108` وموضعاه في `ScreenRouter.tsx`:40 و60 و93 — شاشة S-05 نفسها لا المكوّن المهجور)، وتعليق تاريخي في رأس `SupplierScreen.tsx:5` (شاشة الجيل الثاني غير المستوردة أصلاً — لا استيراد لها في `ds/sim`). **A13 لم يعد ينتظر 114.**
 
 ### 115. S-نقل (للوكيل الثالث — المحاكاة): appearance="bar" الباقي في parts.tsx
 - **جرد الفحص 30 على `ds/sim`:** صفر استعمال لكل مهجورات N4 (QuickActions pair، وtrimZeros، وpresentation="sheet") عدا موضعيك في `parts.tsx` سطر ~253: `ProjectSwitcher appearance="bar"` (وبتعليقه سطر 247) — مربع الحساب في الشريط الرئيسي.
