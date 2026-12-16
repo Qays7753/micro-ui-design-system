@@ -464,7 +464,7 @@ def main():
             # AskPanel صار حقيقيًا (المجموعة د): اللوحة الحقيقية بحقل السؤال
             # (textarea) داخل الورقة — لا علامة «يُركَّب لاحقًا».
             panel = a.count(".mds-ask-panel textarea")
-            a.record("اليوم", "زر Ask", f"ورقة «{s['label'] if s else '—'}» + AskPanel الحقيقي بحقل سؤال ({panel})", bool(s and s["label"] == "Ask Micro" and panel >= 1))
+            a.record("اليوم", "زر Ask", f"ورقة «{s['label'] if s else '—'}» + AskPanel الحقيقي بحقل سؤال ({panel})", bool(s and s["label"] == "اسأل مايكرو" and panel >= 1))
             a.close_by_scrim("إغلاق Ask")
 
             # SimBar: the tasks button opens the tasks sheet (no current task
@@ -1234,7 +1234,7 @@ def main():
             a.close_by_scrim("إغلاق")
             a.tap('.mds-context-bar [aria-label*="اسأل مايكرو"]', "زر Ask (K2: الاسم «اسأل مايكرو»)")
             s = a.wait_sheet()
-            a.record("التوصيل", "زر Ask", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "Ask Micro")
+            a.record("التوصيل", "زر Ask", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "اسأل مايكرو")
             a.close_by_scrim("إغلاق")
             # المجموعة 4 (9.0): التبويبات الأربعة — الطلبات (D-05) وعملي
             # (D-08) وسجلّي (D-11) وملفي (D-13).
