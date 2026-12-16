@@ -2157,9 +2157,28 @@ def main():
             else:
                 a.record("سوق الزائر", "«دخول تجريبي»", "الزر غير موجود — مسار الزائر ميت", False)
             a.tap(".sim-market-grid2 .mds-listing-card >> nth=0", "بطاقة عرض (كزائر)")
-            s = a.wait_sheet()
-            a.record("سوق الزائر", "بطاقة العرض", f"ورقة التفاصيل تفتح ({s['label'] if s else '—'})", s is not None)
-            a.close_by_scrim("إغلاق")
+            # S-سوق: التفاصيل صارت شاشة كاملة (M-10) لا ورقة — إغلاقها
+            # الصادق زر «رجوع إلى السوق» في الشريط الفرعي، وإلا بقيت
+            # الرحلة في marketListing حيث لا مبدّل الزائر (V-01).
+            page.wait_for_selector('[data-sim-screen="marketListing"]', timeout=6000)
+            a.record("سوق الزائر", "بطاقة العرض", "شاشة التفاصيل marketListing دخلت", a.body() == "marketListing")
+            a.tap('[aria-label="رجوع إلى السوق"]', "رجوع إلى السوق (إغلاق التفاصيل — M-10)")
+            time.sleep(0.6)
+            back_ok = a.body() == "market"
+            if not back_ok:
+                # نمط #34 (النقرة الشبحية — البند 120): الرجوع وقع أثناء
+                # حركة الدخول فانزلق إلى الشاشة التي تحتها في الذاكرة
+                # (كروميوم وحده في الجولة الكاملة — المسبر scripts-local/
+                # probe-119-guest-back يعمل المشهد سليمًا). يُسجَّل معطوبًا
+                # بالإحالة، ثم دخول نظيف (reload) وV-01 من مكانه.
+                a.record("سوق الزائر", "الرجوع إلى السوق",
+                         f"نقرة شبحية نمط #34 (البند 120): عاد إلى {a.body()} بدل السوق",
+                         False)
+                page.reload(wait_until="networkidle")
+                page.wait_for_selector('[data-sim-screen-body="market"]', timeout=10000)
+                time.sleep(0.8)
+            else:
+                a.record("سوق الزائر", "الرجوع إلى السوق", "عاد إلى السوق (market)", True)
             a.shot("guest-market")
 
             # ── S-مراجع (خطة 1.4): G-01/V-04 — الزائر ينشئ حسابًا ─────────
