@@ -90,8 +90,9 @@ export function AccountPanel() {
   const role = state.role ?? 'owner';
   const isPersonal = role === 'driver' || role === 'reviewer';
   const isOwner = role === 'owner';
-  // المالك والمورد فقط لهما «إعدادات المشروع» (5.7).
-  const hasProjectSettings = isOwner || role === 'supplier';
+  // الخطة 1.7 و21.1: «إعدادات المشروع» لصاحب المشروع وحده — المورد
+  // بلا مشروع لا يراها (كانت تعرض له باسم مشروع المالك).
+  const hasProjectSettings = isOwner;
   const current = PROJECTS.find((p) => p.id === state.project) ?? PROJECTS[0]!;
   const currentName = state.ui.settingsEdits.nameOverrides[current.id] ?? current.name;
   // الاسم: الشخص للأدوار المسمّاة (مع تعديل الجلسة personName)، واسم
@@ -240,6 +241,23 @@ export function AccountPanel() {
             onPress={() => go('notificationsSetup')}
           />
         </Surface>
+
+        {/* القرار 50: المورد بلا مشروع — «ابدأ مشروعاً في مايكرو»
+            بالعربية (لا «Micro») يفتح إنشاء المشروع السريع V-04. */}
+        {role === 'supplier' ? (
+          <Surface>
+            <ObjectRow
+              label="ابدأ مشروعاً في مايكرو"
+              className="sim-account-driver-apply"
+              leading={<NavDeliveryIcon size={24} />}
+              trailing={<ForwardIcon size={16} />}
+              onPress={() => {
+                dispatch({ type: 'ui/accountPanel', open: false });
+                dispatch({ type: 'ui/navigate', screen: 'quickProject', kind: 'forward' });
+              }}
+            />
+          </Surface>
+        ) : null}
 
         {/* 5.5ج الإعدادات */}
         <Surface>

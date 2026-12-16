@@ -365,10 +365,17 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
     case 'market/reached':
       // M-15 — إشارة جودة للإدارة؛ لا شيء يظهر علناً فلا حالة تبقى.
       return state;
+    case 'market/reachedAsk': {
+      // M-15: فتح السؤال — يُسجَّل فوراً (مرة لكل إعلان في اليوم).
+      const asked = state.market.reachedAsked.includes(action.id) ? state.market.reachedAsked : [...state.market.reachedAsked, action.id];
+      return withMarket(state, { reachedAsked: asked, reachedFor: action.id });
+    }
     case 'market/contact': {
       const contactedToday = state.market.contactedToday.includes(action.id) ? state.market.contactedToday : [...state.market.contactedToday, action.id];
+      // M-15: وقت الضغطة — شرط الثلاثين ثانية قبل السؤال.
+      const contactedAt = { ...state.market.contactedAt, [action.id]: action.at ?? Date.now() };
       const listings = state.market.listings.map((l) => (l.id === action.id ? { ...l, contacts30d: l.contacts30d + 1 } : l));
-      return withMarket(state, { contactedToday, listings });
+      return withMarket(state, { contactedToday, contactedAt, listings });
     }
     default:
       return state;

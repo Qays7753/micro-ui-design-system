@@ -420,8 +420,9 @@ export function ListingDetailScreen() {
             showNumber={revealed}
             message={whatsappMessage(listing, needsQty && qty > (listing.minOrderQty ?? 0) ? { n: qty, unit: unitWithCount(qty, listing.unit) } : undefined)}
             onBeforeOpen={async () => {
-              // الرقم عند أول ضغطة (2.1.7): يُطلب ويُسجَّل التواصل.
-              dispatch({ type: 'market/contact', id: listing.id });
+              // الرقم عند أول ضغطة (2.1.7): يُطلب ويُسجَّل التواصل —
+              // ومعه وقت الضغطة لمشغّل M-15 (الثلاثون ثانية).
+              dispatch({ type: 'market/contact', id: listing.id, at: Date.now() });
               dispatch({ type: 'market/numberReveal', id: listing.id });
               return listing.phone;
             }}

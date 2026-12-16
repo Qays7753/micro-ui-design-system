@@ -39,6 +39,10 @@
 }
 
 .mds-ask-computed-link:active {
+  /* 23.2 (الجنس المحال من جولة 117): الضغط يغيّر الخلفية/الشكل —
+     قناة اللون وحدها (#0E3E46→#0A2F35) لا تلتقطها الأداة؛ تعبئة
+     surface-pressed تصل قناة الخلفية كأزرار المكتبة كلها. */
+  background-color: var(--mds-color-surface-pressed);
   color: var(--mds-color-brand-anchor-pressed);
 }
 
