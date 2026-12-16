@@ -8,6 +8,16 @@ const LABEL = ar['button.all'].text;
 const HINT = ar['placeholder.phone'].text;
 
 describe('TextField (BRIEF 9.3, 23.24(10))', () => {
+  it('125(ج)/#106: the caption counter isolates — «0/80» rides one bdi dir=ltr (S-05 live counter from the host)', () => {
+    const { container } = render(<TextField label="عنوان الإعلان" value="" onChange={() => {}} caption="0/80" />);
+    const cap = container.querySelector('.mds-text-field-caption') as HTMLElement;
+    expect(cap).not.toBeNull();
+    const bdi = cap.querySelector('bdi.mds-isolated-value') as HTMLElement;
+    expect(bdi).not.toBeNull();
+    expect(bdi.getAttribute('dir')).toBe('ltr');
+    expect(bdi.textContent).toBe('0/80');
+  });
+
   it('pairs the label with the input via htmlFor (29.1-m4)', () => {
     render(<TextField id="name" label={LABEL} />);
     const input = screen.getByLabelText(LABEL);

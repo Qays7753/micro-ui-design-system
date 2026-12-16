@@ -17,6 +17,7 @@
 import { ToneProblemIcon } from '../../icons';
 import { t } from '../../i18n/ar';
 import type { TextFieldProps } from './TextField.types';
+import { IsolatedText } from '../../lib/isolate';
 import './TextField.css';
 
 export function TextField({
@@ -68,7 +69,9 @@ export function TextField({
       {caption ? (
         <span className={state === 'error' ? 'mds-text-field-caption mds-text-field-caption--error' : 'mds-text-field-caption'}>
           {state === 'error' ? <ToneProblemIcon size={14} /> : null}
-          {caption}
+          {/* 125(ج)/#106: المضيف يمرر العداد الحي «0/80» في caption
+              (S-05) — الأرقام تعزل LTR بأداة #61، والنص العربي كما هو. */}
+          {IsolatedText({ text: caption })}
         </span>
       ) : null}
     </span>

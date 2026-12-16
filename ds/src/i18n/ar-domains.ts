@@ -281,15 +281,8 @@ export const arDomains = {
   'delivery.arriveBy': { kind: 'help', text: 'الوصول' },
   'delivery.loadLabel': { kind: 'help', text: 'الحمولة' },
   'delivery.driverView': { kind: 'badge', text: 'وضع السائق' },
-  'lab.h.deliveryRequestCard': { kind: 'title', text: 'بطاقة طلب توصيل' },
-  'lab.h.quoteCard': { kind: 'title', text: 'بطاقة عرض سعر' },
   'lab.h.statusTrack': { kind: 'title', text: 'مسار الحالة' },
-  'lab.h.jobTrack': { kind: 'title', text: 'مسار مراحل التوصيل' },
-  'lab.h.issueProposalCard': { kind: 'title', text: 'مقترح تعذّر التسليم' },
   'lab.h.contactBar': { kind: 'title', text: 'اتصال وواتساب' },
-  'lab.h.evidenceSlot': { kind: 'title', text: 'إثبات التسليم' },
-  'lab.h.locationSlot': { kind: 'title', text: 'عنوانا من وإلى' },
-  'lab.h.driverJobCard': { kind: 'title', text: 'مهمة السائق الحالية' },
   'lab.h.driverApprovalStatus': { kind: 'title', text: 'حالة اعتماد السائق' },
   'lab.h.deliveryCompose': { kind: 'title', text: 'تركيب شاشة التوصيل' },
 
@@ -371,7 +364,6 @@ export const arDomains = {
   'lab.h.priceTierTable': { kind: 'title', text: 'جدول شرائح السعر' },
   'lab.h.supplierHeader': { kind: 'title', text: 'رأس صفحة المورد' },
   'lab.h.reportSheet': { kind: 'title', text: 'ورقة الإبلاغ' },
-  'lab.h.listingEditor': { kind: 'title', text: 'نموذج إنشاء عرض' },
   'lab.h.listingStatusBadge': { kind: 'title', text: 'شارة حالة العرض' },
   'lab.h.marketCompose': { kind: 'title', text: 'تركيب شاشة السوق' },
 

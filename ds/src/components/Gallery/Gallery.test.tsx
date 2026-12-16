@@ -4,8 +4,6 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { Gallery } from './Gallery';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { BackIcon, SaveIcon } from '../../icons';
 
 
