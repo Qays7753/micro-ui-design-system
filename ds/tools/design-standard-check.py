@@ -158,6 +158,9 @@ SIM_SCREENS = [
     "driverOrders", "myJobs", "driverLog", "driverMine", "driverBooking",
     "driverFile", "bookingDetail", "bookingForm", "balances",
     "deliveryAdmin", "market", "myListings", "review", "reports", "drivers",
+    # ── S-سوق (مواصفة السوق — الوكيل الرابع): الشاشات الجديدة برحلاتها ──
+    "marketAllCats", "marketCategory", "marketResults", "marketListing",
+    "listingEditor", "savedListings",
     # ── S-سائق (خطة 1.3 — أضافها الوكيل الثالث مع رحلاتها) ──
     "driverApply", "driverApplyForm", "driverPrices", "driverEdit",
     # ── S-مراجع (خطة 1.4 و1.5 — أضافها الوكيل الثالث مع رحلاتها) ──
@@ -1363,8 +1366,19 @@ async (args) => {
       await sleep(400);
       const sheet = openSheet();
       if (sheet) {
-        problems.menuProblems.push(desc(cell) + ' فتح ورقة التطبيق — لا خلية تفتح فلاتر غير فلترها');
-        const btn = sheet.querySelector('button');
+        // البند 112 (DIAGNOSIS #107/#112 — خلايا السوق بلا قائمة): الخلية
+        // التي لا قائمة لها (> 15 خياراً أو متعددة) تفتح ورقة فلتر التطبيق
+        // من onCellOpen. صادقة إذا كانت الورقة ورقةَ فلتر حقيقية (بحث
+        // الموقع M-08، أو مربعات/راديو القيم M-05) — وأي ورقة أخرى عيب.
+        const isFilterSheet = Boolean(
+          sheet.querySelector('.mds-search-field')
+          || sheet.querySelector('.sim-check')
+          || sheet.querySelector('[role="radiogroup"]')
+          || /عرض \d+ إعلان/.test(sheet.textContent || ''));
+        if (!isFilterSheet) {
+          problems.menuProblems.push(desc(cell) + ' فتح ورقة غير ورقة فلتره — لا خلية تفتح فلاتر غير فلترها');
+        }
+        const btn = sheet.querySelector('.mds-sheet-close button') || sheet.querySelector('button');
         if (btn) { await press(btn); await sleep(400); }
         continue;
       }
@@ -1960,19 +1974,27 @@ def _role_has_screen(role, screen):
     if role == "owner":
         return screen in ("movements", "balances", "driverFile", "bookingDetail",
                           "bookingForm", "settingsProject", "settingsApp", "settingsAccount",
-                          "driverApply", "driverApplyForm", "notificationsSetup", "ask")
+                          "driverApply", "driverApplyForm", "notificationsSetup", "ask",
+                          # S-سوق: فرعيات السوق للمالك
+                          "marketAllCats", "marketCategory", "marketResults",
+                          "marketListing", "savedListings")
     if role == "driver":
         return screen in ("driverBooking", "settingsApp", "settingsAccount",
                           "driverPrices", "driverEdit", "notificationsSetup", "ask")
     if role == "supplier":
-        return screen in ("settingsApp", "settingsAccount", "myListings", "market", "ask")
+        return screen in ("settingsApp", "settingsAccount", "myListings", "market", "ask",
+                          # S-سوق: فرعيات السوق للمورد (المحرر عمقه)
+                          "marketAllCats", "marketCategory", "marketResults",
+                          "marketListing", "listingEditor", "savedListings")
     if role == "reviewer":
         return screen in ("settingsApp", "settingsAccount", "notificationsSetup",
                           "adminDriverRequests", "adminDriverReview", "adminDriverRecord",
                           "adminSuspend", "adminHoldings", "adminBooking", "adminSignals",
                           "adminDocs", "adminRoad", "adminProject", "ask")
     if role == "guest":
-        return screen in ("market", "usageChoice", "quickProject")
+        return screen in ("market", "usageChoice", "quickProject",
+                          # S-سوق: الرابط المشارك يفتح M-09 للزائر
+                          "marketListing", "marketCategory", "marketResults")
     return False
 
 
@@ -2008,6 +2030,50 @@ def _goto_screen(page, role, screen):
             except Exception:
                 return False
         return wait_screen(page, screen)
+    # ── S-سوق (مواصفة السوق): رحلات شاشات السوق ──
+    if screen in ("marketAllCats", "marketCategory", "marketResults", "marketListing", "savedListings"):
+        # من تبويب السوق نفسه (أو شاشة الزائر الأساسية).
+        base_tab = "market" if "market" in tab_map else (tab_keys[0] if tab_keys else "market")
+        if current_screen(page) != base_tab:
+            if not _goto_screen(page, role, base_tab):
+                return False
+        page.wait_for_timeout(600)
+        if screen == "marketAllCats":
+            page.evaluate(
+                "() => { const b = [...document.querySelectorAll('button')]"
+                ".find((x) => x.textContent === 'كل الأقسام'); if (b) b.click(); }")
+        elif screen == "marketCategory":
+            page.evaluate(
+                "() => { const b = [...document.querySelectorAll('button')]"
+                ".find((x) => (x.textContent || '').includes('التغليف')); if (b) b.click(); }")
+        elif screen == "marketResults":
+            # «أحدث الإعلانات» ثم رابط «الكل» في القسم.
+            page.evaluate(
+                "() => { const sec = [...document.querySelectorAll('.mds-section')]"
+                ".find((s) => (s.textContent || '').includes('أحدث الإعلانات'));"
+                " const b = sec && [...sec.querySelectorAll('button')]"
+                ".find((x) => (x.textContent || '').includes('الكل')); if (b) b.click(); }")
+        elif screen == "marketListing":
+            page.evaluate(
+                "() => { const c = document.querySelector('.sim-market-grid2 .mds-listing-card');"
+                " if (c) c.click(); }")
+        elif screen == "savedListings":
+            page.evaluate(
+                "() => { const b = [...document.querySelectorAll('button')]"
+                ".find((x) => x.textContent === 'المحفوظة'); if (b) b.click(); }")
+        page.wait_for_timeout(900)
+        return wait_screen(page, screen)
+    if screen == "listingEditor":
+        # المورد وحده: «أضف إعلاناً» من إعلاناتي يفتح المحرر (عمق S-05).
+        if not _goto_screen(page, role, "myListings"):
+            return False
+        page.wait_for_timeout(600)
+        page.evaluate(
+            "() => { const b = [...document.querySelectorAll('button')]"
+            ".find((x) => (x.textContent || '').includes('أضف إعلاناً')); if (b) b.click(); }")
+        page.wait_for_timeout(900)
+        return wait_screen(page, screen)
+
     if screen in ("settingsApp", "settingsAccount", "settingsProject"):
         if tab_keys and current_screen(page) not in tab_keys:
             if not _goto_screen(page, role, tab_keys[0]):

@@ -36,9 +36,24 @@ export function MarketFilterRow({ withCategory }: { withCategory?: boolean }) {
   const dispatch = useSimDispatch();
   const { filters, myArea } = state.market;
   const appliedCount = countApplied(filters);
+  // سياق M-03: القسم محدد من الشاشة — فروعه خلية «الفرع» بقائمتها
+  // (قرار المالك: كل خانة تفتح قائمتها وحدها؛ الفروع ≤ 8 ≤ 15).
+  const cat = filters.category ? marketCategoryById(filters.category) : undefined;
+  const withSub = !withCategory && cat != null && cat.subs.length > 0;
 
   const cells: FilterCell[] = useMemo(() => {
     const list: FilterCell[] = [];
+    if (withSub) {
+      list.push({
+        value: 'sub',
+        label: MK.filter.sub,
+        selectedLabel: filters.sub ?? undefined,
+        menu: {
+          options: cat.subs.map((sub) => ({ value: sub, label: sub })),
+          clearLabel: MK.sub.all,
+        },
+      });
+    }
     if (withCategory) {
       const cat = filters.category ? marketCategoryById(filters.category) : undefined;
       list.push({
@@ -61,7 +76,7 @@ export function MarketFilterRow({ withCategory }: { withCategory?: boolean }) {
       selectedLabel: deliversSelectedLabel(filters.delivers, myArea.city),
     });
     return list;
-  }, [withCategory, filters, myArea.city]);
+  }, [withSub, withCategory, filters, myArea.city, cat]);
 
   return (
     <div className="sim-market-filters" data-market-filters="">
@@ -70,12 +85,17 @@ export function MarketFilterRow({ withCategory }: { withCategory?: boolean }) {
         leading={[]}
         cells={cells}
         value={[]}
-        onChange={() => undefined}
         label="فلاتر السوق"
         allLabel="الكل"
         allFiltersLabel={MK.filtersAll}
         appliedCount={appliedCount}
         onAllFilters={() => dispatch({ type: 'ui/openSheet', id: 'market-all-filters' })}
+        onChange={(values) => {
+          // خلية «الفرع» (وقائمتها): الاختيار الواحد يصل آخر قيمة.
+          const v = values[values.length - 1];
+          if (v && v.startsWith('sub:')) dispatch({ type: 'market/setSub', sub: v.slice(4) || null });
+          else if (v === undefined) dispatch({ type: 'market/setSub', sub: null });
+        }}
         onCellOpen={(cell) => {
           // البند 112: الخلية التي لا قائمة لها تفتح ورقتها هنا.
           if (cell.value === 'location') dispatch({ type: 'ui/openSheet', id: 'market-location:filter' });
@@ -241,27 +261,13 @@ export function MarketCategoryScreen() {
   );
   const isGuest = state.role === 'guest' && !state.buyer;
 
-  const subChips = [
-    { value: 'all', label: MK.sub.all },
-    ...(cat?.subs ?? []).map((s) => ({ value: s, label: s })),
-  ];
   const openListing = (id: string) => dispatch({ type: 'market/openListing', id });
 
   return (
     <div className="sim-screen sim-screen--sub" data-sim-screen-body="marketCategory">
       <ContextBarShell backTo="السوق" title={cat?.name ?? MK.market} />
       <div className="sim-screen__body">
-        {/* الأقسام الفرعية: وسوم باختيار واحد أولها «الكل» (3.9 فلتر 1). */}
-        {cat?.subs.length ? (
-          <div className="sim-market-subs">
-            <FilterChips
-              leading={subChips}
-              value={filters.sub ? [filters.sub] : ['all']}
-              onChange={(next) => dispatch({ type: 'market/setSub', sub: next[0] === 'all' ? null : (next[0] ?? null) })}
-              label="الأقسام الفرعية"
-            />
-          </div>
-        ) : null}
+        {/* الفرع خلية في صف الفلاتر نفسه (قرار المالك: خانات مثل التوصيل). */}
         {unfiltered.length === 0 ? (
           <div className="sim-market-empty">
             <EmptyState label={MK.results.emptyCat(cat?.name ?? MK.market)} />
