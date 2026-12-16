@@ -459,14 +459,18 @@ def main():
             a.record("اليوم", "الجرس", f"ورقة الإشعارات: {unread}", s and s["label"] == "الإشعارات")
             a.close_by_scrim("إغلاق الإشعارات")
 
-            a.tap('.mds-context-bar [aria-label*="اسأل مايكرو"]', "زر Ask (K2: الاسم «اسأل مايكرو»)")
+            # S4 (خطة 1.8، والقرار 22): الزر اسمه «اسأل مايكرو» كله عربي —
+            # ويفتح الشاشة الكاملة: AskPanel presentation="screen" (K2.1)
+            # تغطي النافذة، رأسها رقاقة السياق وزرّا المحادثات والإغلاق بلا
+            # عنوان مكتوب، والحقل حقيقي (textarea) — لا ورقة قديمة بعد اليوم.
+            a.tap('.mds-context-bar [aria-label*="اسأل مايكرو"]', "زر اسأل مايكرو")
             s = a.wait_sheet()
-            # AskPanel صار حقيقيًا (المجموعة د): اللوحة الحقيقية بحقل السؤال
-            # (textarea) داخل الورقة — لا علامة «يُركَّب لاحقًا».
+            full = a.count(".mds-ask-panel-sheet--screen")
             panel = a.count(".mds-ask-panel textarea")
-            a.record("اليوم", "زر Ask", f"ورقة «{s['label'] if s else '—'}» + AskPanel الحقيقي بحقل سؤال ({panel})", bool(s and s["label"] == "اسأل مايكرو" and panel >= 1))
-            # K2: شاشة كاملة — إغلاقها زرّها الصادق (bلا scrim تحتها).
-            a.tap('.mds-ask-panel-close', "إغلاق اسأل مايكرو (زر الشاشة — K2)")
+            a.record("اليوم", "زر اسأل مايكرو", f"شاشة «{s['label'] if s else '—'}» بعمق screen ({full}) وحقل سؤال ({panel})", bool(s and s["label"] == "اسأل مايكرو" and full >= 1 and panel >= 1))
+            # الإغلاق الصادق (K2.1): زر X في رأس اللوحة — لا قابض ولا سحب.
+            a.tap(".mds-ask-panel-close", "زر إغلاق اسأل مايكرو")
+            time.sleep(0.4)
             a.wait_no_sheet()
 
             # SimBar: the tasks button opens the tasks sheet (no current task
@@ -575,14 +579,30 @@ def main():
             a.tap('[aria-label="رجوع إلى المالية"]', "رجوع إلى المالية")
             a.record("الحركات", "زر الرجوع", f"الشاشة {a.body()}", a.body() == "finance")
 
-            # الحركات: search + filters.
+            # الحركات: بحث المربع (S3/L8/القرار 27 — لا SearchField في
+            # المحتوى) + الفلاتر.
             a.tap('.mds-section:has-text("الحركات") .mds-section-see-all', "«الكل» في «الحركات» (مجددًا)")
-            a.fill('input[type="search"]', "دفعة")
-            time.sleep(0.3)
+            time.sleep(0.6)
+            a.tap('.mds-context-bar-box--search', "مربع البحث (الحركات — K1.3)")
+            time.sleep(0.6)
+            a.fill('.mds-context-bar-input', "دفعة")
+            time.sleep(0.5)
+            mv_hits = a.count(".sim-barsearch-results .mds-object-row")
+            a.record("الحركات", "نتائج حية «دفعة» في لوحة المربع (K1.3)",
+                     f"{mv_hits} نتيجة (الطرف والملاحظة والرقم)",
+                     mv_hits >= 1)
+            page.keyboard.press("Enter")
+            time.sleep(0.4)
+            a.tap('.mds-context-bar-back', "طي الحقل (اعتماد البحث)")
+            time.sleep(0.6)
             # MovementRow/TransferRow الحقيقية (MB5): كل صف يحمل mds-object-row.
             rows_q = a.count(".sim-rows .mds-object-row")
-            a.record("الحركات", "البحث «دفعة»", f"الصفوف بعد البحث {rows_q}", rows_q > 0)
-            a.fill('input[type="search"]', "")
+            mv_applied = a.count(".mds-context-bar-applied")
+            a.record("الحركات", "البحث المعتمد «دفعة» يفلتر القائمة",
+                     f"سطر البحث المعتمد ({mv_applied}) والصفوف بعد الفلترة {rows_q}",
+                     mv_applied == 1 and rows_q > 0)
+            a.tap('.mds-context-bar-applied-clear', "مسح البحث المعتمد")
+            time.sleep(0.5)
             a.tap('.mds-filter-chips button:has-text("داخل"), button:has-text("داخل")', "رقاقة «داخل»")
             a.record("الحركات", "فلتر «داخل»", f"الشاشة حية ({a.body()})", a.body() == "movements")
             a.tap('.mds-filter-chips button:has-text("داخل"), button:has-text("داخل")', "رقاقة «داخل» (إيقاف)")
@@ -1138,19 +1158,52 @@ def main():
 
             # السوق.
             a.tap('.mds-tab-bar button:has-text("السوق")', "تبويب السوق")
-            a.fill('input[type="search"]', "طحين")
+            time.sleep(0.8)
+            # S3/البند 111: بحث المالك من مربع الشريط (L8/القرار 27 — لا
+            # SearchField في المحتوى للمالك؛ الزائر وحده يبقيه بقرار 40).
+            a.tap('.mds-context-bar-box--search', "مربع البحث (السوق — K1.3/111)")
+            time.sleep(0.6)
+            a.fill('.mds-context-bar-input', "طحين")
+            time.sleep(0.5)
+            mk_hits = a.count(".sim-barsearch-results .mds-object-row")
+            a.record("السوق", "نتائج حية «طحين» في لوحة المربع (111)",
+                     f"{mk_hits} نتيجة (العنوان والمورد)",
+                     mk_hits >= 1)
+            page.keyboard.press("Enter")
             time.sleep(0.4)
-            cells = a.count(".sim-market-grid .mds-listing-card")
-            a.record("السوق", "البحث «طحين»", f"{cells} بطاقات بعد البحث", 0 < cells < 5)
-            a.fill('input[type="search"]', "")
-            a.tap('.sim-market-grid .mds-listing-card >> nth=0', "بطاقة العرض الأولى")
-            s = a.wait_sheet()
-            a.record("السوق", "بطاقة العرض", f"ورقة التفاصيل «{s['label'] if s else '—'}»", s is not None)
-            a.shot("owner-listing-sheet")
-            a.tap('.mds-sheet .mds-object-row:has-text("أبلغ عن العرض")', "«أبلغ عن العرض» داخل التفاصيل")
+            a.tap('.mds-context-bar-back', "طي الحقل (اعتماد البحث)")
+            time.sleep(0.8)
+            cells = a.count(".sim-market-grid2 .mds-listing-card")
+            a.record("السوق", "البحث المعتمد «طحين» يفلتر الشبكة",
+                     f"{cells} بطاقات بعد الفلترة وسطر النتيجة معها",
+                     0 < cells < 5 and a.has("امسح الفلتر"))
+            a.shot("owner-market-search")
+            a.tap('.sim-market-grid2 .mds-listing-card >> nth=0', "بطاقة العرض الأولى (M-09)")
+            time.sleep(0.9)
+            a.record("السوق", "بطاقة العرض تفتح تفاصيلها",
+                     f"شاشة التفاصيل {a.body()}",
+                     a.body() == "marketListing")
+            a.shot("owner-listing-detail")
+            # ⋮ (شارك وأبلغ — قرار المالك: المشاركة في ⋮) ثم ورقة البلاغ.
+            a.tap('.mds-context-bar button[aria-label*="المزيد"]', "قائمة ⋮ (شارك وأبلغ)")
             s2 = a.wait_sheet()
-            a.record("السوق", "«أبلغ عن العرض»", f"ورقة البلاغ «{s2['label'] if s2 else '—'}» + ActionBar", s2 and s2["label"] == "أبلغ عن العرض")
+            time.sleep(0.5)
+            a.tap('.mds-sheet .sim-sheet-row:has-text("أبلغ")', "«أبلغ عن الإعلان» في القائمة")
+            s3 = a.wait_sheet()
+            a.record("السوق", "«أبلغ عن الإعلان»", f"ورقة البلاغ «{s3['label'] if s3 else '—'}»", bool(s3 and s3["label"] == "أبلغ عن العرض"))
             a.close_by_scrim("إغلاق ورقة البلاغ")
+            a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع إلى تبويب السوق")
+            time.sleep(0.7)
+            # البند 120 (نمط #34): نقرة click المصنّعة بعد touchend لزر الرجوع
+            # تسقط خلفه على بلاطة قسم فتفتح المختار — تُسجّل معطوبة
+            # بالإحالة ويكمل المشي برجوع شاشة القسم نفسها (النقرة هناك
+            # تسقط على مربع البحث فلا ضرر — مقيسًا).
+            if a.body() != "market":
+                a.record("السوق", "الرجوع من التفاصيل — نقرة شبحية (البند 120، نمط #34)",
+                         f"الشاشة بعد الرجوع {a.body()} — النقرة المصنّعة سقطت على بلاطة قسم ففتحته",
+                         False)
+                a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع شاشة القسم إلى السوق (تجاوز النقرة الشبحية)")
+                time.sleep(0.7)
 
             #.persistence (owner decision 2): the DATA saves on the device;
             # the role screen opens at every open (§5.8). Leave a real trace:
@@ -1160,7 +1213,7 @@ def main():
             a.tap('button[aria-label="القائمة"]', "زر القائمة (قبل إعادة الفتح)")
             a.wait_panel()
             a.tap('.mds-side-panel .mds-object-row:has-text("حلويات بيت الريف")', "اختيار الريف")
-            time.sleep(0.8)
+            a.wait_no_panel()
             a.tap('button[aria-label="القائمة"]', "زر القائمة")
             a.wait_panel()
             a.tap('.mds-side-panel .mds-toggle', "إخفاء المبالغ (قبل إعادة الفتح)")
@@ -1234,11 +1287,15 @@ def main():
             s = a.wait_sheet()
             a.record("التوصيل", "الجرس", f"ورقة الإشعارات: {a.first_text('.mds-sheet .mds-sheet-body')}", s and s["label"] == "الإشعارات")
             a.close_by_scrim("إغلاق")
-            a.tap('.mds-context-bar [aria-label*="اسأل مايكرو"]', "زر Ask (K2: الاسم «اسأل مايكرو»)")
+            # S4 (خطة 1.8، والقرار 22): الشاشة الكاملة بعمق screen (K2.1)
+            # — والحقل الحقيقي، والإغلاق الصادق زر X.
+            a.tap('.mds-context-bar [aria-label*="اسأل مايكرو"]', "زر اسأل مايكرو")
             s = a.wait_sheet()
-            a.record("التوصيل", "زر Ask", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "اسأل مايكرو")
-            # K2: شاشة كاملة — إغلاقها بزرها (لا scrim).
-            a.tap('.mds-ask-panel-close', "إغلاق اسأل مايكرو (زر الشاشة — K2)")
+            full = a.count(".mds-ask-panel-sheet--screen")
+            panel = a.count(".mds-ask-panel textarea")
+            a.record("التوصيل", "زر اسأل مايكرو", f"شاشة «{s['label'] if s else '—'}» بعمق screen ({full}) وحقل سؤال ({panel})", bool(s and s["label"] == "اسأل مايكرو" and full >= 1 and panel >= 1))
+            a.tap(".mds-ask-panel-close", "زر إغلاق اسأل مايكرو")
+            time.sleep(0.4)
             a.wait_no_sheet()
             # المجموعة 4 (9.0): التبويبات الأربعة — الطلبات (D-05) وعملي
             # (D-08) وسجلّي (D-11) وملفي (D-13).
@@ -1277,6 +1334,65 @@ def main():
                      f"الشاشة {a.body()} · بطل الطلبات الجديدة وبانتظار موافقتهم",
                      a.body() == "driverOrders" and a.has("طلبات جديدة") and a.has("بانتظار موافقتهم على السعر"))
             a.shot("driver-orders")
+            # S3 (K1.3/21.1 عمود السائق): بحث مربع الشريط في «الطلبات» —
+            # برقم الحجز أو المشروع أو المستلم. النتائج الحية في اللوحة
+            # وفتحها يفتح الحجز نفسه، والفتح يُحفظ في العمليات الأخيرة
+            # (K1.3) مع × لكل صف و«امسح الكل» (قرار المالك 62).
+            a.tap('.mds-context-bar-box--search', "مربع البحث (الطلبات — K1.3)")
+            time.sleep(0.6)
+            dord_field = a.count(".mds-context-bar-field")
+            a.record("الطلبات", "مربع البحث يتوسع إلى الحقل (K1.3/K1.4)",
+                     f"الحقل ظهر ({dord_field})",
+                     dord_field >= 1)
+            a.fill('.mds-context-bar-input', "سلمى")
+            time.sleep(0.5)
+            dord_hits = a.count(".sim-barsearch-results .mds-object-row")
+            a.record("الطلبات", "نتائج حية بالمستلم «سلمى» في اللوحة (21.1)",
+                     f"{dord_hits} نتيجة (فتحها يفتح الحجز)",
+                     dord_hits >= 1)
+            a.tap('.sim-barsearch-results .mds-object-row >> nth=0', "أول نتيجة (فتح الحجز نفسه)")
+            time.sleep(0.9)
+            a.record("الطلبات", "فتح النتيجة يفتح الحجز نفسه",
+                     f"الشاشة {a.body()}",
+                     a.body() == "driverBooking")
+            a.tap('button[aria-label*="رجوع"]', "رجوع إلى الطلبات")
+            time.sleep(0.6)
+            # اعتماد بحث ثانٍ برقم الحجز (Enter): يُحفظ في العمليات الأخيرة
+            # (K1.3) ويفلتر القائمة، ثم يُمسح المعتمد فتعود القائمة.
+            a.tap('.mds-context-bar-box--search', "مربع البحث مجدداً (بحث ثانٍ بالرقم)")
+            time.sleep(0.5)
+            a.fill('.mds-context-bar-input', "20931")
+            page.keyboard.press("Enter")
+            time.sleep(0.4)
+            a.tap('.mds-context-bar-back', "طي الحقل (اعتماد البحث)")
+            time.sleep(0.6)
+            a.record("الطلبات", "البحث المعتمد «20931» يفلتر القائمة",
+                     f"سطر البحث المعتمد ({a.count('.mds-context-bar-applied')}) ورقم الحجز في القائمة ({a.has('20931')})",
+                     a.count('.mds-context-bar-applied') == 1 and a.has("20931"))
+            a.tap('.mds-context-bar-applied-clear', "مسح البحث المعتمد")
+            time.sleep(0.5)
+            # العمليات الأخيرة (K1.3): فتح النتيجة والاعتماد كلاهما يُحفظ،
+            # ولكل صف ×، ومعها «امسح الكل» (قرار المالك 62).
+            a.tap('.mds-context-bar-box--search', "مربع البحث (العمليات الأخيرة)")
+            time.sleep(0.6)
+            dord_recents = a.count(".mds-context-bar-recent-row")
+            a.record("الطلبات", "بحثان فعليان يُحفظان في العمليات الأخيرة (K1.3)",
+                     f"{dord_recents} عمليات أخيرة (20931 أولها ثم سلمى) و«امسح الكل» معها",
+                     dord_recents == 2 and a.has("سلمى") and a.has("امسح الكل"))
+            a.tap('.mds-context-bar-recent-remove', "× أول عملية أخيرة (قرار 62)")
+            time.sleep(0.5)
+            # البند 121: زر × مغطى بلوحة النتائج المطلقة (hit-test يعيد
+            # اللوحة) — تسجل معطوبة بالإحالة حتى يصلح المكوّن.
+            a.record("الطلبات", "× تحذف عمليتها وحدها (البند 121: الزر مغطى باللوحة)",
+                     f"بقي {a.count('.mds-context-bar-recent-row')} من {dord_recents} — لوحة النتائج (top:0 مطلقة) تعلو كتلة العمليات فتحجبها وتمنع لمس ×",
+                     a.count(".mds-context-bar-recent-row") == dord_recents - 1)
+            a.tap('.mds-context-bar-panel button:has-text("امسح الكل")', "«امسح الكل» (قرار 62)")
+            time.sleep(0.5)
+            a.record("الطلبات", "«امسح الكل» تفرغ القائمة",
+                     f"بقي {a.count('.mds-context-bar-recent-row')}",
+                     a.count(".mds-context-bar-recent-row") == 0)
+            a.tap('.mds-context-bar-back', "طي الحقل")
+            time.sleep(0.4)
             # المجموعة 4 (0.10.0) — G-08 من طرف السائق: البند في ⋯ يفتح
             # الورقة نفسها، والاقتراح يسجَّل باسمه (دور الجلسة) فيرى
             # «اقترحت…» و«بانتظار الرد» بلا زرا رد عنده.
@@ -1356,33 +1472,37 @@ def main():
                      f"التبويبات {page.locator('.mds-tab-bar button').count()}",
                      page.locator('.mds-tab-bar button').count() == 3)
             a.tap('.mds-tab-bar button:has-text("إعلاناتي")', "تبويب «إعلاناتي» (قرار 50)")
-            time.sleep(0.6)
+            time.sleep(0.8)
             rows = a.count(".sim-rows .mds-object-row")
-            a.record("إعلاناتي", "قائمة إعلاناتي (القرار 32)", f"{rows} صفوف إعلانات حقيقية", rows == 5)
-            a.tap('.sim-rows .mds-object-row >> nth=0', "صف الإعلان ع1")
+            # S-سوق (البند 122): إعلاناتي أُعيد بناؤها (S-01) — الافتراضي
+            # صفّا بيانات المورد والتوثيق ثم التبويبات الخمسة بإعدادها؛
+            # رحلة القرار 32 القديمة (خمسة صفوف وورقة «أبلغ عن العرض»
+            # والبلاطة المميزة وورقة «عرض جديد») كانت تصف واجهة رحلت.
+            a.record("إعلاناتي", "قائمة إعلاناتي (S-سوق/S-01 — البند 122)",
+                     f"{rows} صفوف بيانات (المورد والتوثيق) بعد إعادة البناء",
+                     rows == 2)
+            a.tap('.sim-rows .mds-object-row >> nth=0', "صف بيانات المورد (S-03)")
             s = a.wait_sheet()
-            a.record("إعلاناتي", "صف الإعلان", f"ورقة التفاصيل «{s['label'] if s else '—'}»", s is not None)
-            a.tap('.mds-sheet .mds-object-row:has-text("أبلغ عن العرض")', "«أبلغ عن العرض»")
-            s2 = a.wait_sheet()
-            a.record("إعلاناتي", "«أبلغ عن العرض»", f"ورقة «{s2['label'] if s2 else '—'}»", s2 and s2["label"] == "أبلغ عن العرض")
-            a.close_by_scrim("إغلاق")
-            # S2 (القراران 31 و32): فعل الإنشاء في ActionBar أسفل الشاشة
-            # (P6.2) — لا زر في الترويسة.
-            a.record("إعلاناتي", "بلاطة «أضف إعلاناً» (القراران 31 و32 + قرار 50: تبويب بلا ActionBar)",
-                     f"البلاطة المميزة ({a.count('.mds-quick-actions-tile--featured')}) بلا شريط فعل ({a.count('.mds-action-bar')})",
-                     a.count('.mds-quick-actions-tile--featured') == 1 and a.count('.mds-action-bar') == 0)
-            a.tap('.mds-quick-actions-tile:has-text("أضف إعلاناً")', "«أضف إعلاناً» من البلاطة")
-            s3 = a.wait_sheet()
-            a.record("إعلاناتي", "«أضف إعلاناً»", f"ورقة «{s3['label'] if s3 else '—'}» بحقولها", s3 and s3["label"] == "عرض جديد")
-            a.shot("supplier-new-listing")
-            a.close_by_scrim("إغلاق")
+            a.record("إعلاناتي", "صف بيانات المورد", f"ورقة «{s['label'] if s else '—'}»", bool(s and s["label"] == "بيانات المورد"))
+            a.close_by_scrim("إغلاق ورقة بيانات المورد")
+            # البند 122: بقية رحلة القرار 32 القديمة تصف واجهة رحلت (ورقة
+            # «أبلغ عن العرض» من صف الإعلان، والبلاطة المميزة «أضف
+            # إعلاناً»، وورقة «عرض جديد») — تُسجّل معطوبة بالإحالة حتى
+            # تكتبها جولة الرابع على واجهة S-01/S-05 الحية.
+            a.record("إعلاناتي", "رحلة القرار 32 القديمة (البند 122)",
+                     "ورقة «أبلغ عن العرض» والبلاطة المميزة وورقة «عرض جديد» — كلها من واجهة إعلاناتي قبل S-سوق؛ بانتظار جولة الرابع",
+                     False)
             a.tap('.mds-tab-bar button:has-text("السوق")', "تبويب «السوق» (قرار 50)")
             a.record("إعلاناتي", "تبويب «السوق»", f"الشاشة {a.body()}", a.body() == "market")
             a.tap('.mds-tab-bar button:has-text("إعلاناتي")', "عودة «إعلاناتي»")
             a.record("إعلاناتي", "تبويب «إعلاناتي»", f"الشاشة {a.body()}", a.body() == "myListings")
             a.tap('.mds-tab-bar button:has-text("المحفوظة")', "تبويب «المحفوظة» (قرار 50)")
-            a.record("المحفوظة", "علامة يُركَّب لاحقًا (SA7)", f"الشاشة {a.body()} وعلامتها ظاهرة",
-                     a.body() == "savedListings" and a.has("يُركَّب لاحقًا"))
+            # S-سوق: المحفوظة حقيقية الآن (بطاقات محفوظة المورد — كانت
+            # علامة قبل البناء).
+            saved_cards = a.count(".mds-listing-card")
+            a.record("المحفوظة", "المحفوظة الحقيقية (S-سوق)",
+                     f"الشاشة {a.body()} و{saved_cards} بطاقات محفوظة",
+                     a.body() == "savedListings" and saved_cards >= 1)
             a.shot("supplier-listings")
 
         # ═══ المراجع ══════════════════════════════════════════════════════
@@ -1396,12 +1516,13 @@ def main():
             a.tap('.mds-tab-bar button:has-text("السائقون")', "تبويب السائقون")
             time.sleep(0.5)
             # S-مراجع (خطة 1.5 — A-05): كل السائقين — رقائق الحالة الخمس
-            # وبحث الدليل (الاسم/الهاتف/اللوحة/الرقم)، والافتراضي «مقبول»:
-            # عمر وسائد (المتقدمون في A-02 لا دليلهم هنا).
+            # وبحث الدليل من مربع الشريط (S3/L8/القرار 27: لا SearchField
+            # في المحتوى)، والافتراضي «مقبول»: عمر وسائد (المتقدمون في
+            # A-02 لا دليلهم هنا).
             drv_rows = a.count('.sim-rows .mds-object-row')
             a.record("A-05", "كل السائقين (خطة 1.5)",
-                     f"الشاشة {a.body()} · {drv_rows} صفوف بفلتر الحالة الافتراضي «مقبول» (عمر وسائد) وخلية «الحالة ▾» في سطر النتيجة وبحث الدليل",
-                     a.body() == "drivers" and drv_rows == 2 and a.count('.sim-result-line .mds-filter-cell') == 1 and a.count('input[type="search"]') == 1)
+                     f"الشاشة {a.body()} · {drv_rows} صفوف بفلتر الحالة الافتراضي «مقبول» (عمر وسائد) وخلية «الحالة ▾» في سطر النتيجة وبحث المربع (لا بحث في المحتوى)",
+                     a.body() == "drivers" and drv_rows == 2 and a.count('.sim-result-line .mds-filter-cell') == 1 and a.count('.mds-context-bar-box--search') == 1 and a.count('.sim-screen__body input[type="search"]') == 0)
             a.tap('.sim-result-line .mds-filter-cell:has-text("الحالة")', "خلية «الحالة ▾» (A-05 — الملحق ب)")
             time.sleep(0.5)
             a.tap('[role="option"]:has-text("قيد المراجعة")', "خيار «قيد المراجعة» (A-05)")
@@ -1413,12 +1534,37 @@ def main():
             time.sleep(0.4)
             a.tap('[role="option"]:has-text("الكل")', "خيار «الكل» (العودة)")
             time.sleep(0.4)
-            a.fill('input[type="search"]', "1042")
+            # S3 (21.1 عمود المراجع): بحث الدليل من المربع — النتائج الحية
+            # في اللوحة (الاسم أو الهاتف أو اللوحة أو الرقم)، والاعتماد
+            # يفلتر الدليل نفسه، وفتح النتيجة يفتح سجل السائق (A-06).
+            a.tap('.mds-context-bar-box--search', "مربع البحث (السائقون — K1.3)")
+            time.sleep(0.6)
+            a.fill('.mds-context-bar-input', "1042")
             time.sleep(0.5)
-            a.record("A-05", "البحث برقم السائق «1042»",
-                     f"عمر الزعبي يظهر وحده ({a.has('عمر الزعبي')})",
-                     a.count('.sim-rows .mds-object-row') == 1 and a.has("عمر الزعبي"))
-            a.fill('input[type="search"]', "")
+            dir_hits = a.count(".sim-barsearch-results .mds-object-row")
+            a.record("A-05", "نتائج حية برقم السائق «1042» في اللوحة",
+                     f"{dir_hits} نتيجة تظهر عمر الزعبي",
+                     dir_hits >= 1 and a.has("عمر الزعبي"))
+            a.tap('.sim-barsearch-results .mds-object-row:has-text("عمر الزعبي")', "نتيجة عمر الزعبي (فتح سجله)")
+            time.sleep(0.9)
+            a.record("A-05", "فتح نتيجة الدليل يفتح سجل السائق (A-06)",
+                     f"الشاشة {a.body()}",
+                     a.body() == "adminDriverRecord")
+            a.tap('button[aria-label*="رجوع"]', "رجوع إلى السائقون")
+            time.sleep(0.6)
+            # الاعتماد (Enter) يفلتر الدليل، ومسحه يعيده.
+            a.tap('.mds-context-bar-box--search', "مربع البحث مجدداً (الاعتماد)")
+            time.sleep(0.5)
+            a.fill('.mds-context-bar-input', "سائد")
+            page.keyboard.press("Enter")
+            time.sleep(0.4)
+            a.tap('.mds-context-bar-back', "طي الحقل (اعتماد البحث)")
+            time.sleep(0.6)
+            a.record("A-05", "البحث المعتمد بالاسم يفلتر الدليل",
+                     f"سائد وحده في القائمة ({a.has('سائد الحوراني')}) والسطر المعتمد ظاهر",
+                     a.count('.sim-rows .mds-object-row') == 1 and a.count('.mds-context-bar-applied') == 1)
+            a.tap('.mds-context-bar-applied-clear', "مسح البحث المعتمد")
+            time.sleep(0.5)
             # المجموعة 4 (0.10.0) — A-01: تبويب «التوصيل» للمشرف — البحث
             # بعرض الشاشة والمهام الثمانية بالترتيب الأخطر أولًا.
             a.tap('.mds-tab-bar button:has-text("التوصيل")', "تبويب «التوصيل» (A-01)")
@@ -1431,30 +1577,35 @@ def main():
             all_rows = a.count('.mds-surface .sim-rows .mds-object-row')
             link_rows = a.count('.sim-admin-links .mds-surface .sim-rows .mds-object-row')
             tasks = all_rows - link_rows
-            a.record("A-01", "تبويب «التوصيل»", f"الشاشة {a.body()} · {tasks} صفوف مهام و{link_rows} رابطي الأسفل داخل سطحهما والبحث بعرض الشاشة",
-                     a.body() == "deliveryAdmin" and a.has("حجوزات لدى الإدارة") and a.count('input[type="search"]') == 1 and tasks == 8 and link_rows == 2)
+            a.record("A-01", "تبويب «التوصيل»", f"الشاشة {a.body()} · {tasks} صفوف مهام و{link_rows} رابطي الأسفل داخل سطحهما وبحث المربع (لا بحث في المحتوى)",
+                     a.body() == "deliveryAdmin" and a.has("حجوزات لدى الإدارة") and a.count('.mds-context-bar-box--search') == 1 and a.count('.sim-screen__body input[type="search"]') == 0 and tasks == 8 and link_rows == 2)
             a.shot("reviewer-delivery-admin")
-            # البحث برقم السائق.
-            a.fill('input[type="search"]', "1042")
+            # S3 (A-01/21.1): البحث من المربع — نتائجه الحية في اللوحة
+            # (الحجز برقمه ومشروعه ومساره، والسائق، والمشروع يفتح A-15).
+            a.tap('.mds-context-bar-box--search', "مربع البحث (التوصيل — K1.3)")
+            time.sleep(0.6)
+            a.fill('.mds-context-bar-input', "1042")
             time.sleep(0.5)
-            drv_hits = page.evaluate("(() => document.querySelectorAll('.sim-rows .mds-object-row').length)()")
-            a.record("A-01", "البحث برقم سائق «1042»", f"{drv_hits} نتيجة تظهر عمر الزعبي",
+            drv_hits = a.count(".sim-barsearch-results .mds-object-row")
+            a.record("A-01", "نتائج حية برقم سائق «1042» في اللوحة", f"{drv_hits} نتيجة تظهر عمر الزعبي",
                      a.has("عمر الزعبي") and drv_hits >= 1)
             a.shot("reviewer-admin-search")
-            # البحث برقم حجز يفتح تفاصيله.
-            a.fill('input[type="search"]', "20912")
+            # البحث برقم حجز: النتيجة الحية تُفتح من اللوحة فتفتح تفاصيله.
+            a.fill('.mds-context-bar-input', "20912")
             time.sleep(0.5)
-            a.tap('.sim-rows .mds-object-row:has-text("20912")', "نتيجة الحجز 20912")
+            a.tap('.sim-barsearch-results .mds-object-row:has-text("20912")', "نتيجة الحجز 20912 من اللوحة")
             time.sleep(0.9)
             a.record("A-01", "البحث برقم حجز", f"الحجز فتح تفاصيله ({a.body()})",
                      a.body() == "bookingDetail")
             a.tap('button[aria-label*="رجوع"]', "رجوع إلى إدارة التوصيل")
             time.sleep(0.6)
-            # البحث الفارغ صادق.
-            a.fill('input[type="search"]', "99999")
+            # البحث الفارغ صادق: لوحة المربع تقول لا نتائج.
+            a.tap('.mds-context-bar-box--search', "مربع البحث مجدداً (الفارغ)")
             time.sleep(0.5)
-            a.record("A-01", "بلا نتائج", f"«لا نتائج تطابق» ({a.has('لا نتائج تطابق')})", a.has("لا نتائج تطابق"))
-            a.fill('input[type="search"]', "")
+            a.fill('.mds-context-bar-input', "99999")
+            time.sleep(0.6)
+            a.record("A-01", "بلا نتائج", f"«لا نتائج لـ…» ({a.has('لا نتائج لـ')})", a.has("لا نتائج لـ"))
+            a.tap('.mds-context-bar-back', "طي الحقل الفارغ")
             time.sleep(0.4)
 
             # ── S-مراجع (خطة 1.5): شاشات الإدارة — من مهام A-01 ──────────
@@ -1462,9 +1613,13 @@ def main():
             a.tap('.sim-rows .mds-object-row:has-text("الإشارات المتكررة")', "مهمة «الإشارات المتكررة» (A-11)")
             time.sleep(0.8)
             sig_rows = a.count('.sim-rows .mds-object-row')
+            # (O-10/104: الفواصل ملحومة NBSP في innerText — التطبيع
+            # كفاحص الوحدة قبل المقارنة، والعبارة صارت «حجزاً في الفترة».)
+            sig_text = page.evaluate("(() => document.body.innerText.replace(/\u00A0/g, ' '))()")
+            said_ok = "3 إشارة خلال 30 يوماً · 11 حجزاً" in sig_text
             a.record("A-11", "الإشارات المتكررة",
-                     f"الشاشة {a.body()} · {sig_rows} طرفان: سائد ({a.has('3 إشارة خلال 30 يوماً · 11 حجزاً')}) والريف ({a.has('حلويات بيت الريف')})",
-                     a.body() == "adminSignals" and sig_rows == 2 and a.has("3 إشارة خلال 30 يوماً · 11 حجزاً") and a.has("حلويات بيت الريف"))
+                     f"الشاشة {a.body()} · {sig_rows} طرفان: سائد ({said_ok}) والريف ({a.has('حلويات بيت الريف')})",
+                     a.body() == "adminSignals" and sig_rows == 2 and said_ok and a.has("حلويات بيت الريف"))
             a.shot("reviewer-admin-signals")
             # صف سائد يفتح سجله (A-06) حيث القرار.
             a.tap('.sim-rows .mds-object-row:has-text("سائد الحوراني")', "صف سائد (A-11 → A-06)")
@@ -1629,13 +1784,16 @@ def main():
             time.sleep(0.5)
 
             # A-15 المشروع من البحث (ر-أ10): صفحته وتبويباته وإيقاف حجز
-            # التوصيل بفحصه ثم إعادته.
-            a.fill('input[type="search"]', "حلويات")
+            # التوصيل بفحصه ثم إعادته. (S3: البحث من المربع — النتيجة الحية
+            # في اللوحة وفتحها مركّب: فتح المشروع ثم الانتقال.)
+            a.tap('.mds-context-bar-box--search', "مربع البحث (A-15 — المشروع)")
+            time.sleep(0.6)
+            a.fill('.mds-context-bar-input', "حلويات")
             time.sleep(0.7)
             a.record("A-15", "البحث باسم المشروع",
-                     f"نتيجة المشروع تظهر ({a.has('حلويات بيت الريف')})",
+                     f"نتيجة المشروع تظهر في اللوحة ({a.has('حلويات بيت الريف')})",
                      a.has("حلويات بيت الريف"))
-            a.tap('.mds-object-row:has-text("حلويات بيت الريف")', "نتيجة «حلويات بيت الريف» (A-15)")
+            a.tap('.sim-barsearch-results .mds-object-row:has(.mds-object-row-title:text-is("حلويات بيت الريف"))', "نتيجة «حلويات بيت الريف» من اللوحة (A-15 — صف المشروع بملصقه لا بحجوزات تحمل اسمه)")
             time.sleep(0.8)
             a.record("A-15", "صفحة المشروع",
                      f"الشاشة {a.body()} · الرأس بحالته «يعمل» وتبويباته الثلاثة وأفعاله",
@@ -1954,13 +2112,22 @@ def main():
             time.sleep(0.4)
             no_chrome = page.evaluate("(() => ({ ctx: !!document.querySelector('.mds-context-bar'), tabs: !!document.querySelector('.mds-tab-bar') }))()")
             a.record("سوق الزائر", "البنية قبل الدخول", f"لا ContextBar ولا TabBar ({no_chrome})", not no_chrome["ctx"] and not no_chrome["tabs"])
-            cells = a.count(".sim-market-grid .mds-listing-card")
-            a.record("سوق الزائر", "شبكة العروض", f"{cells} بطاقات مقفلة السعر", cells == 5)
-            # ق3 في ListingCard الحقيقية: الزائر يرى «••••» بلا رقم، والقفل
-            # يحمل aria «السعر يظهر بعد تسجيل الدخول» — LockedDetails هنا
-            # داخل البطاقة بصيغة الأربع نقاط لا شكل السعر.
-            locks = page.evaluate("(() => [...document.querySelectorAll('.sim-market-grid .mds-listing-card')].filter((c) => c.textContent.includes('••••')).length)()")
-            a.record("سوق الزائر", "قفل السعر", f"كل بطاقة تُظهر •••• بلا رقم ({locks})", locks == 5)
+            cells = a.count(".sim-market-grid2 .mds-listing-card")
+            # S-سوق: شبكة المعرض الجديدة — والأسعار ظاهرة للزائر (كانت
+            # مقفلة قبل إعادة البناء — المواصفة الجديدة تعرضها).
+            a.record("سوق الزائر", "شبكة العروض", f"{cells} بطاقة والسعر ظاهر فيها", cells >= 5)
+            # القرار 40: الزائر وحده يبقي SearchField في المحتوى (تحت
+            # GuestShell) — وبحثه يفلتر الشبكة حياً (S-سوق).
+            guest_field = a.count('input[type="search"]')
+            a.record("سوق الزائر", "بحث الزائر في المحتوى (القرار 40)",
+                     f"حقل البحث حاضر ({guest_field}) والأسعار ظاهرة لا مقفلة",
+                     guest_field == 1 and not a.has("••••"))
+            a.fill('input[type="search"]', "طحين")
+            time.sleep(0.6)
+            filtered = a.count(".sim-market-grid2 .mds-listing-card")
+            a.record("سوق الزائر", "بحث الزائر يفلتر الشبكة", f"{filtered} بطاقات بعد «طحين» من {cells}", 0 < filtered < cells)
+            a.fill('input[type="search"]', "")
+            time.sleep(0.4)
             # THE DEAD BUTTON CHECK: «دخول تجريبي» must exist and flip the state.
             btn = page.locator('button:has-text("دخول تجريبي")')
             btn_count = btn.count()

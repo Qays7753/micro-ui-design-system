@@ -1,15 +1,16 @@
 /**
  * The shared sheets (§5.1 عام لكل الأدوار + the screens' own actions): the
- * ask panel's place (AskPanel — batch-2 marker; SA4's engine mounts inside
- * it in part B), the notification center's place (marker; the reviewer's
- * empty state is real), the REAL project switcher sheet (Sheet + ObjectRows
- * + إخفاء المبالغ — all built), the hero's source sheet (the three live
- * fund rows), the «كل ما يحتاجك» sheet, the object sheets' places
- * (ObjectSheet markers), and the three creation forms (movement / order /
- * delivery) whose built fields really type and whose unbuilt fields are
- * markers — ActionBar + SaveState are real, and the save dispatches only
- * when the required fields exist (in part A the type/date/party controls
- * are markers, so the form honestly stays a draft «مسودة · لم تُحفظ»).
+ * notification center's place (marker; the reviewer's empty state is real),
+ * the REAL project switcher sheet (Sheet + ObjectRows + إخفاء المبالغ —
+ * all built), the hero's source sheet (the three live fund rows), the
+ * «كل ما يحتاجك» sheet, the object sheets' places (ObjectSheet markers),
+ * and the three creation forms (movement / order / delivery) whose built
+ * fields really type and whose unbuilt fields are markers — ActionBar +
+ * SaveState are real, and the save dispatches only when the required
+ * fields exist (in part A the type/date/party controls are markers, so the
+ * form honestly stays a draft «مسودة · لم تُحفظ»). «اسأل مايكرو» شاشة
+ * كاملة منذ S4 (AskScreen في ../ask تركّب في الموزع أدناه على المسار
+ * نفسه) — والورقة القديمة AskSheet حُذفت في جولة الثالث (بلا مستهلك).
  */
 import {
   ActionBar,
@@ -17,13 +18,6 @@ import {
   KeyValueList,
   ConfirmSheet,
   FilterChips,
-  AskAnswer,
-  AskComputedResult,
-  AskLimit,
-  AskNavResult,
-  AskPanel,
-  AskThinking,
-  AskUserMessage,
   AmountKeypad,
   Button,
   ContactBar,
@@ -65,7 +59,6 @@ import {
   TextArea,
   TextField,
   TimePicker,
-  VoiceInput,
 } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useEffect, useRef, useState } from 'react';
@@ -75,76 +68,20 @@ import { bookingNumber } from '../data/bookings';
 import { SIM_DRIVER_ID } from '../delivery/reducer';
 import { WEEK_DAYS } from '../delivery/types';
 import type { Movement } from '../data/types';
-import { EXPENSE_CATEGORIES, QUICK_ACTIONS, SCREEN_NAMES } from '../texts';
+import { EXPENSE_CATEGORIES, QUICK_ACTIONS } from '../texts';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../state/types';
 import { LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList, whenLine } from './parts';
 import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
 import { useExpandInPlace } from '../motion/expandInPlace';
-import { MicroSymbol } from '../motion/MicroSymbol';
 import { minutesSinceOpen } from '../clock';
-import { todayISO } from '../state/clock';
-import { askRoleOf, availableQuestions } from '../ask/ask';
 import { AskScreen } from '../ask/AskScreen';
 import { DecisionSheet, DriverDecisionSheet } from './reviewer/ReviewerSheets';
 import { ObjectionDecisionSheet } from './reviewer/AdminScreens';
 import { AdminAlertSheet, DriverInvitesSheet } from './reviewer/AdminTasks';
 import { liveDriver } from '../delivery/parts';
 import { dateDisplay, minutesToClock, displayToIso, isoToDisplay, time12 } from '../format';
-
-/** ت16 — الصوت (الملحق قسم 9): مستوى الميكروفون يُغذى كل 50ms أو أقل
- *  (ح36: التنعيم τ=50/200 على الرمز) — مولّد مستوى مصطنع (محاكاة لا
- *  ميكروفون حقيقي) يُقرأ في رد المؤقت لا في الرسم، والنص المصطلح يتجمع
- *  كلمةً كلمة في VoiceInput. */
-const VOICE_TICK_MS = 50;
-
-export function AskVoiceRow() {
-  const [recording, setRecording] = useState(false);
-  const [level, setLevel] = useState(0);
-  const [transcript, setTranscript] = useState('');
-  const tick = useRef(0);
-  useEffect(() => {
-    if (!recording) return undefined;
-    const t = window.setInterval(() => {
-      tick.current += 1;
-      // مستوى متناوب محدد 0.9/0.2 — قابل للقياس (ت16: كل 50ms).
-      setLevel(tick.current % 2 === 0 ? 0.9 : 0.2);
-      if (tick.current % 6 === 0) {
-        setTranscript((prev) => {
-          const words = ['دخل', 'الأسبوع', 'أعلى', 'من', 'الأسبوع الماضي', 'بنسبة اثنين بالمئة'];
-          const next = words[prev.split(' ').filter(Boolean).length % words.length];
-          return prev ? `${prev} ${next}` : next;
-        });
-      }
-    }, VOICE_TICK_MS);
-    return () => window.clearInterval(t);
-  }, [recording]);
-  const stop = () => {
-    setRecording(false);
-    setLevel(0);
-  };
-  return (
-    <Surface>
-      {/* عيب جولة التصليح 9: جملة «محاكاة مستوى الميكروفون…» انتقلت إلى
-          لوحة المحاكاة (SimPanel) عند مختبر الحركة — لا خطاب أداة في
-          وجه المستخدم. */}
-      <div className="sim-ask-voice" data-sim-voice={recording ? 'recording' : 'idle'} data-sim-voice-level={recording ? level : undefined}>
-        <MicroSymbol size={28} motion={recording ? 'listen' : 'none'} level={level} />
-        {/* إصلاح جولة المراجعة 0.10.4 (سجل #9): الزر مع الرمز في السطر الأول،
-            والحقل سطر كامل بعده — الترتيب السابق كان يلقي الزر لسطر ثالث. */}
-        <Button
-          size="sm"
-          variant={recording ? 'secondary' : 'primary'}
-          onPress={() => (recording ? stop() : setRecording(true))}
-        >
-          {recording ? 'أوقف الاستماع' : 'ابدأ الاستماع'}
-        </Button>
-        <VoiceInput value={transcript || undefined} state={recording ? 'loading' : 'idle'} supported={false} className="sim-ask-voice__input" />
-      </div>
-    </Surface>
-  );
-}
 
 /** The sheet's own body rhythm. م2-أ: كان هذا الغلاف يقيس ارتفاع آخر
  * .mds-action-bar بـResizeObserver ويحجز بنفسه لأن عقد المكتبة القديم
@@ -155,212 +92,6 @@ export function AskVoiceRow() {
  */
 function SheetBody({ children }: { children: React.ReactNode }) {
   return <div className="sim-sheet__body">{children}</div>;
-}
-
-/** جولة المستخدم: Ask works — SA4's engine answers from the LIVE data with
- *  the built components standing in for the Ask vocabulary (AskAnswer،
- *  AskComputedResult، AskInlineTable، AskNavResult، AskLimit، AskDraftCard —
- *  each part's real component rides as a marker) and the hidden-amounts rule
- *  applies to every amount. The ready questions list per §5.3's
- *  unknown-question flow; pressing one fills the field. */
-export function AskSheet({ onDismiss }: { onDismiss: () => void }) {
-  const state = useSim();
-  const dispatch = useSimDispatch();
-  // §7.10: السؤال المعدّ من AskAboutThis يصل الحقل قابلًا للتحرير بلا
-  //  إرسال — يُقرأ مرة واحدة ثم يُمسح من الحالة.
-  const [question, setQuestion] = useState(() => {
-    const prefill = state.ui.askPrefill;
-    if (prefill) dispatch({ type: 'ui/askPrefill', question: null });
-    return prefill ?? '';
-  });
-  // سؤال المستخدم المعروض (AskUserMessage) — من آخر إرسال حي.
-  const [lastQuestion, setLastQuestion] = useState('');
-  // مفتاح اللوحة: ضغط سؤال جاهز يعيد تركيب AskPanel بقيمته (حقولها
-  //  غير متحكم بها من الخارج — التعارض مسجّل للوكيل الأول).
-  const [panelKey, setPanelKey] = useState(0);
-  const [draftFund, setDraftFund] = useState<FundId | undefined>(undefined);
-  // ح41 (ملحق 1.1 §3): فتح Ask يسجّل يومه لأهلية الدعوة (7 أيام و3 أيام)
-  // — وأول فتح ينطوي تسمية «اسأل» (§2-3: «يحفظ أنه حدث»).
-  useEffect(() => {
-    dispatch({ type: 'ask/openedDay', day: todayISO() });
-  }, [dispatch]);
-  // ت17 — حالة الطلب في المخزن (لا محليًا): إغلاق اللوحة أثناء التفكير
-  // لا يلغي الطلب — AskWatcher يحسمه فتظهر نقطة غير المقروء على زر Ask.
-  const thinking = state.ui.askPending !== null;
-  const result = state.ui.askResult;
-  const askQs = availableQuestions(askRoleOf(state));
-  const hidden = state.amountsHidden;
-  // رقاقة السياق (§7.2): الشاشة · المشروع · الدور — من الحالة الحية.
-    // كلمات الأدوار (كلمات مبدّل المشروع نفسها في ContextBarShell).
-  const roleWord: Record<string, string> = { owner: 'مالك', driver: 'سائق', supplier: 'مورد', reviewer: 'مراجعة المنصة', guest: 'زائر' };
-  const contextLabel = `${SCREEN_NAMES[state.ui.screen as keyof typeof SCREEN_NAMES] ?? 'المشروع'} · ${PROJECTS.find((pr) => pr.id === state.project)?.name ?? ''} · ${roleWord[state.role ?? 'owner'] ?? 'مالك'}`;
-
-  const ask = (text: string) => {
-    const q = text.trim();
-    if (!q || thinking) return;
-    // §5.3/ت17: AskThinking طوال الطلب (ASK_DELAY_MS) ثم الجواب.
-    setLastQuestion(q);
-    dispatch({ type: 'ui/askSubmit', question: q });
-  };
-
-  const amountNode = (fils: number): React.ReactNode =>
-    /* إصلاح جولة المراجعة 0.10.4 (سجل #5): المبالغ عبر Money — المخفي «••••»
-       لا «—» (قاعدة الصدق §8: ناقص يُعرض —)، والمخفي يقرأه Money نفسه. */
-    <Money value={moneyText(fils)} />;
-
-  return (
-    <AskPanel
-      key={panelKey}
-      label={contextLabel}
-      value={question}
-      state={state.toggles.offline ? 'offline' : 'idle'}
-      onChange={setQuestion}
-      onSend={ask}
-      onDismiss={onDismiss}
-      // ح26 — مسودة Ask تُحفظ داخل هذه الورقة فتمرر onClosed (يصل Sheet عبر
-      // ما تنقله AskPanel في rest — الخاصية غير معلنة على المضيف بعد؛
-      // مسجلة للوكيل الأول في DIAGNOSIS) لتفعيل الوصل المعلّق عند الخروج.
-      {...landedOnClosed(dispatch)}
-    >
-      {/* المحادثة الحية: سؤال المستخدم، ثم التفكير، ثم الجواب بمكوّناته. */}
-      {lastQuestion ? <AskUserMessage label={lastQuestion} /> : null}
-      {thinking ? <AskThinking /> : null}
-      {result?.status === 'limit' ? <AskLimit label={result.text} /> : null}
-      {result?.status === 'unknown' ? (
-        <AskAnswer>
-          <p className="sim-form-help">{result.text}</p>
-          <p className="sim-form-help">الأسئلة المتاحة لدورك — الضغط يكتبها في الحقل:</p>
-          {result.available.map((q) => (
-            <ObjectRow
-              key={q.question}
-              label={q.question}
-              onPress={() => {
-                setQuestion(q.question);
-                setPanelKey((k) => k + 1);
-              }}
-            />
-          ))}
-        </AskAnswer>
-      ) : null}
-      {result?.status === 'answer' ? (
-        <AskAnswer>
-          {result.parts.map((part, i) => {
-            if (part.kind === 'answer') {
-              return (
-                <p key={i} className="sim-ask-sentence">
-                  {part.inline.map((piece, j) =>
-                    piece.t === 'word' ? (
-                      <span key={j}>{piece.text}</span>
-                    ) : piece.t === 'amount' ? (
-                      <bdi key={j} dir="ltr">{hidden ? '—' : moneyText(piece.fils)} د</bdi>
-                    ) : (
-                      <bdi key={j} dir="ltr">{piece.signed > 0 ? `+${piece.signed}` : piece.signed}%</bdi>
-                    ),
-                  )}
-                </p>
-              );
-            }
-            if (part.kind === 'computed') {
-              return (
-                <AskComputedResult
-                  key={i}
-                  label="النتيجة"
-                  value={hidden ? '—' : moneyText(part.fils)}
-                  trailing="د"
-                  items={{ caption: part.source, rows: [] }}
-                />
-              );
-            }
-            if (part.kind === 'table') {
-              return (
-                <div key={i} className="sim-ask-table">
-                  {/* ترويسة الجدول المضمّن (AskInlineTable غير مبني — الجدول
-                      يركب صفوف المكتبة الحقيقية داخل AskAnswer). */}
-                  <ObjectRow label={part.headers.join(' · ')} />
-                  {part.rows.map((row, r) => (
-                    <ObjectRow
-                      key={r}
-                      label={'text' in row[0]! ? row[0].text : ''}
-                      value={row[1] ? ('amount' in row[1] ? amountNode(row[1].amount) : <span>{row[1].text}</span>) : undefined}
-                    />
-                  ))}
-                </div>
-              );
-            }
-            if (part.kind === 'nav') {
-              return (
-                <AskNavResult
-                  key={i}
-                  label={part.label}
-                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${part.target}` })}
-                >
-                  <span className="sim-form-help">اضغط لفتح الكائن</span>
-                </AskNavResult>
-              );
-            }
-            if (part.kind === 'draft') {
-              return (
-                <div key={i}>
-                  {/* AskDraftCard غير مبني في المكتبة — علامته تبقى فوق التحكم
-                      الحقيقي بالمسودة (قاعدة لا بدل مبتدع). */}
-                  <LaterMark name="AskDraftCard" />
-                  <ObjectRow label={`${part.type === 'in' ? 'داخل' : 'خارج'} · ${part.note || '—'}`} caption={part.party ?? '—'} value={amountNode(part.amount)} />
-                  {part.fund === null ? (
-                    <>
-                      <p className="sim-form-help">الصندوق فارغ — اختر الصندوق ثم احفظ.</p>
-                      <SegmentedControl
-                        leading={FUNDS.map((f) => ({ value: f.id, label: f.name }))}
-                        value={draftFund ?? ''}
-                        onChange={(v) => setDraftFund(v as FundId)}
-                        label="الصندوق"
-                      />
-                    </>
-                  ) : null}
-                  <SaveButton
-                    label="احفظ المسودة"
-                    disabled={part.fund === null && draftFund === undefined}
-                    save={() => {
-                      const fund = part.fund === null ? draftFund : (FUNDS.find((f) => f.name === part.fund)?.id ?? undefined);
-                      if (part.fund === null && !fund) return;
-                      dispatch({
-                        type: 'movement/save',
-                        input: {
-                          type: part.type,
-                          fund: fund as FundId | undefined,
-                          amount: part.amount,
-                          party: part.party,
-                          note: part.note,
-                        },
-                      });
-                    }}
-                    closeSheetOnShown
-                  />
-                </div>
-              );
-            }
-            return null;
-          })}
-        </AskAnswer>
-      ) : null}
-      {/* ت16 — صف الصوت (أداة قياس المحاكاة ح36) عاد إلى مكانه داخل
-          اللوحة الحقيقية: تركيبة AskPanel الحقيقية (د-2) أسقطته ففقد
-          فحص الاستماع موضوعه — الأداة نفسها بلا بناء جديد. */}
-      <AskVoiceRow />
-      <p className="sim-form-help">أسئلة جاهزة لدورك — الضغط يكتبها في الحقل:</p>
-      <Surface>
-        {askQs.map((q) => (
-          <ObjectRow
-            key={q.question}
-            label={q.question}
-            onPress={() => {
-              setQuestion(q.question);
-              setPanelKey((k) => k + 1);
-            }}
-          />
-        ))}
-      </Surface>
-    </AskPanel>
-  );
 }
 
 /** The notification center's place (the reviewer's empty state is real). */
@@ -1693,8 +1424,9 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   if (!sheet) return null;
   /* S4 (خطة 1.8): «اسأل مايكرو» شاشة كاملة — الشاشة في ds/sim/src/ask
      (AskScreen) تركّب هنا على المسار الموجود نفسه (زر «اسأل» في الشريط
-     يفتح ui/openSheet 'ask')، والورقة القديمة (AskSheet) بعدها بلا
-     مستهلك — للوكيل الثالث حذفها. */
+     يفتح ui/openSheet 'ask'). الورقة القديمة (AskSheet) وصف استماعها
+     (AskVoiceRow — ت16) حُذفا في جولة الثالث بعد S4: بلا مستهلك،
+     والصوت في مربع الكتابة وحده (K2.5). */
   if (sheet === 'ask') return <AskScreen onDismiss={close} />;
   if (sheet === 'notifications') return <NotificationsSheet onDismiss={close} />;
   // المجموعة 3 (§5.4): ورقات اللوحة — صورة الحساب وصفحة المساعدة.

@@ -3,12 +3,12 @@
  *  - ت17 رفع حالة Ask للمخزن: الطلب يعبر إغلاق اللوحة (AskWatcher يحسمه)،
  *    ونقطة غير المقروء تُسجَّل عند وصول الجواب واللوحة مغلقة (4.2) وتُمسح
  *    عند فتح ورقة Ask، والجسر data-sim-ask-loading على زر Ask.
- *  - ت16 الصوت: المستوى يُغذى كل 50ms بالضبط (VOICE_TICK_MS) ويقف عند
- *    الإيقاف — ق1 الملحق: لا حلقة زمن ولا تحديث أسرع من التكة.
+ *  - ت16 الصوت: آليته (صف الاستماع ومولّد المستوى) حُذفت مع الورقة
+ *    القديمة بعد S4 (K2.5: الصوت في مربع الكتابة وحده — يقفلها ask-day)
+ *    في جولة الثالث.
  */
 import { act, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { AskVoiceRow } from '../screens/Sheets';
 import { AskWatcher } from './askWatcher';
 import { SimProvider, useSim, useSimDispatch } from '../state/store';
 import { initialState } from '../state/initial';
@@ -111,47 +111,6 @@ describe('ت17 — حالة Ask في المخزن', () => {
     // اللوحة مغلقة (لا ورقة) — الجواب وصل: الجسر زال والنقطة مسجلة.
     expect(a.getByTestId('anchor').hasAttribute('data-sim-ask-loading')).toBe(false);
     expect(a.getByTestId('askbtn').hasAttribute('data-sim-selected')).toBe(true);
-    a.unmount();
-  });
-});
-
-function pressButton(el: HTMLElement) {
-  fireEvent.pointerDown(el, { pointerId: 1 });
-  fireEvent.pointerUp(el, { pointerId: 1 });
-}
-
-function pressByText(a: ReturnType<typeof render>, text: string) {
-  const el = [...a.container.querySelectorAll('button')].find((b) => b.textContent?.includes(text));
-  if (!el) throw new Error(`لا زر: ${text}`);
-  pressButton(el);
-}
-
-describe('ت16 — مستوى الميكروفون كل 50ms', () => {
-  it('البداية تغذي الرمز بمستوى متناوب كل 50ms بالضبط والإيقاف يقف', () => {
-    const a = render(
-      <SimProvider>
-        <AskVoiceRow />
-      </SimProvider>,
-    );
-    const row = a.container.querySelector('[data-sim-voice]') as HTMLElement;
-    expect(row.getAttribute('data-sim-voice')).toBe('idle');
-    expect(row.hasAttribute('data-sim-voice-level')).toBe(false);
-    pressByText(a, 'ابدأ الاستماع');
-    expect(row.getAttribute('data-sim-voice')).toBe('recording');
-    // تكة واحدة 50ms: المستوى الأول 0.2 (tick=1).
-    act(() => {
-      vi.advanceTimersByTime(50);
-    });
-    expect(row.getAttribute('data-sim-voice-level')).toBe('0.2');
-    // تكتان: 100ms — المستوى الثاني 0.9 (tick=2) — أي أسرع من 50 ممنوع.
-    act(() => {
-      vi.advanceTimersByTime(50);
-    });
-    expect(row.getAttribute('data-sim-voice-level')).toBe('0.9');
-    // الإيقاف: التغذية تقف والمستوى يصفَر.
-    pressByText(a, 'أوقف الاستماع');
-    expect(row.getAttribute('data-sim-voice')).toBe('idle');
-    expect(row.hasAttribute('data-sim-voice-level')).toBe(false);
     a.unmount();
   });
 });
