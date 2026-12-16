@@ -4,6 +4,17 @@ import { ar } from '../../i18n/ar';
 import { offersCountWord, SupplierHeader } from './SupplierHeader';
 
 describe('SupplierHeader (BATCH2-SPECS §5.4)', () => {
+  it('125(ب)/#106: the caption isolates its date run — «عضو منذ 03/2025» keeps 03/2025 in one bdi dir=ltr', () => {
+    const { container } = render(<SupplierHeader label="مخبز الأصيل" caption="منتج محلي · عضو منذ 03/2025" />);
+    const cap = container.querySelector('.mds-supplier-header-caption') as HTMLElement;
+    expect(cap).not.toBeNull();
+    const bdi = cap.querySelector('bdi.mds-isolated-value') as HTMLElement;
+    expect(bdi).not.toBeNull();
+    expect(bdi.getAttribute('dir')).toBe('ltr');
+    expect(bdi.textContent).toBe('03/2025');
+    expect(cap.textContent).toContain('منتج محلي');
+  });
+
   it('renders the name (NOT a heading — السوق 2.1.6/L7) and the area/count caption', () => {
     const { container } = render(<SupplierHeader label="مخبز الأصيل للجملة" caption="إربد" items={12} />);
     // الاسم ليس heading (السوق 2.1.6 قارئ الشاشة؛ وL7: مربع الشريط هو h1 الوحيد)

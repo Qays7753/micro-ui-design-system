@@ -15,6 +15,7 @@ import { useId, useMemo } from 'react';
 import { FieldErrorIcon } from '../../icons';
 import { t } from '../../i18n/ar';
 import type { TextAreaProps } from './TextArea.types';
+import { IsolatedText } from '../../lib/isolate';
 import './TextArea.css';
 
 export function TextArea({
@@ -76,11 +77,13 @@ export function TextArea({
       {state === 'error' ? (
         <span id={errorId} className="mds-text-area-help mds-type-caption">
           <FieldErrorIcon size={16} />
-          <span>{caption}</span>
+          {/* 125(ج)/#106: عداد المضيف الحي «0/160» في caption يعزل
+              LTR بأداة #61 — النص العربي خارج العزل. */}
+          <span>{caption ? IsolatedText({ text: caption }) : null}</span>
         </span>
       ) : caption ? (
         <span className="mds-text-area-help mds-type-caption">
-          <span>{caption}</span>
+          <span>{IsolatedText({ text: caption })}</span>
         </span>
       ) : null}
     </div>

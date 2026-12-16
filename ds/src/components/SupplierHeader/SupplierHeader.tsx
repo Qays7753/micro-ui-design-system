@@ -16,6 +16,7 @@ import { t } from '../../i18n/ar';
 import { EntityMark } from '../EntityMark/index';
 import { ForwardIcon } from '../../icons';
 import { Skeleton } from '../Skeleton/index';
+import { IsolatedText } from '../../lib/isolate';
 import type { SupplierHeaderProps } from './SupplierHeader.types';
 import './SupplierHeader.css';
 
@@ -92,9 +93,14 @@ export function SupplierHeader({
                 </span>
                 {caption || items !== undefined ? (
                   <span className="mds-supplier-header-caption mds-type-caption">
-                    {[caption, items !== undefined ? offersCountWord(items) : '']
-                      .filter(Boolean)
-                      .join(` ${t('sr.listSeparator')} `)}
+                    {/* 125(ب)/#106: «عضو منذ 03/2025» نص في المواصفة (0.5.4)
+                        والصيغة تعزل LTR بأداة #61 — الكلمات العربية خارج
+                        العزل كما في تشريح Money. */}
+                    {IsolatedText({
+                      text: [caption, items !== undefined ? offersCountWord(items) : '']
+                        .filter(Boolean)
+                        .join(` ${t('sr.listSeparator')} `),
+                    })}
                   </span>
                 ) : null}
                 {link ? (
@@ -112,9 +118,14 @@ export function SupplierHeader({
                 <p className="mds-supplier-header-name">{label}</p>
                 {caption || items !== undefined ? (
                   <span className="mds-supplier-header-caption mds-type-caption">
-                    {[caption, items !== undefined ? offersCountWord(items) : '']
-                      .filter(Boolean)
-                      .join(` ${t('sr.listSeparator')} `)}
+                    {/* 125(ب)/#106: «عضو منذ 03/2025» نص في المواصفة (0.5.4)
+                        والصيغة تعزل LTR بأداة #61 — الكلمات العربية خارج
+                        العزل كما في تشريح Money. */}
+                    {IsolatedText({
+                      text: [caption, items !== undefined ? offersCountWord(items) : '']
+                        .filter(Boolean)
+                        .join(` ${t('sr.listSeparator')} `),
+                    })}
                   </span>
                 ) : null}
                 {link ? (

@@ -49,6 +49,7 @@ import { AmountVisibilityProvider } from '../../lib/amount-visibility';
 import { Money } from '../Money/index';
 import { formatMoney } from '../../lib/format-money';
 import { usePress } from '../../lib/use-press';
+import { IsolatedText } from '../../lib/isolate';
 import { CameraIcon, DeliveryIcon, EntityApprovedIcon, ProhibitIcon, SaveIcon, ToneWaitingIcon } from '../../icons';
 import { Button } from '../Button/index';
 import { EntityMark } from '../EntityMark/index';
@@ -301,7 +302,9 @@ export function ListingCard({
           )) : null}
           {!mini && !marketUnavailable && postedAt ? (
             <span className="mds-listing-card-time mds-type-caption">
-              {postedAt}
+              {/* 125(أ)/#106: التاريخ بعد 7 أيام نص في المواصفة (0.5.7.6) —
+                  القيمة تعزل LTR بأداة #61 المشتركة، لا خامًا. */}
+              {IsolatedText({ text: postedAt })}
               {delivers ? <DeliveryIcon size={16} className="mds-listing-card-time-icon" aria-hidden="true" /> : null}
             </span>
           ) : null}
