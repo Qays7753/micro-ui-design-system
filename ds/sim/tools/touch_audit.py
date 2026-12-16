@@ -465,7 +465,9 @@ def main():
             # (textarea) داخل الورقة — لا علامة «يُركَّب لاحقًا».
             panel = a.count(".mds-ask-panel textarea")
             a.record("اليوم", "زر Ask", f"ورقة «{s['label'] if s else '—'}» + AskPanel الحقيقي بحقل سؤال ({panel})", bool(s and s["label"] == "اسأل مايكرو" and panel >= 1))
-            a.close_by_scrim("إغلاق Ask")
+            # K2: شاشة كاملة — إغلاقها زرّها الصادق (bلا scrim تحتها).
+            a.tap('.mds-ask-panel-close', "إغلاق اسأل مايكرو (زر الشاشة — K2)")
+            a.wait_no_sheet()
 
             # SimBar: the tasks button opens the tasks sheet (no current task
             # yet — the sheet says so honestly); the version's long press
@@ -1235,7 +1237,9 @@ def main():
             a.tap('.mds-context-bar [aria-label*="اسأل مايكرو"]', "زر Ask (K2: الاسم «اسأل مايكرو»)")
             s = a.wait_sheet()
             a.record("التوصيل", "زر Ask", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "اسأل مايكرو")
-            a.close_by_scrim("إغلاق")
+            # K2: شاشة كاملة — إغلاقها بزرها (لا scrim).
+            a.tap('.mds-ask-panel-close', "إغلاق اسأل مايكرو (زر الشاشة — K2)")
+            a.wait_no_sheet()
             # المجموعة 4 (9.0): التبويبات الأربعة — الطلبات (D-05) وعملي
             # (D-08) وسجلّي (D-11) وملفي (D-13).
             a.tap('.mds-tab-bar button:has-text("عملي")', "تبويب «عملي» (D-08)")
