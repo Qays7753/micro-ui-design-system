@@ -3,7 +3,7 @@
 <title>ds-signal bad-mark-drawing fixture</title>
 <style>
   body { margin: 0; background: #E8ECEF; }
-  .mds-ask-answer-symbol, .mds-ask-thinking-symbol, .mds-ask-about-this { padding: 8px; width: 96px; }
+  .mds-ask-answer-symbol, .mds-ask-thinking-symbol, .mds-ask-about-this, .mds-ask-panel-symbol { padding: 8px; width: 96px; }
   .terra-line { stroke: #D97757; stroke-width: 2; fill: none; }
   .terra-dot { fill: #D97757; }
 </style>
@@ -30,6 +30,14 @@
   <div class="mds-ask-about-this">
     <svg viewBox="0 0 80 24" width="80" height="24" aria-hidden="true">
       <polyline class="terra-line" points="4,8 76,18"></polyline>
+    </svg>
+  </div>
+
+  <!-- 117 (K2.2): rogue dot inside the NEW header mark .mds-ask-panel-symbol
+       (not the logo) — the extended mark scope still can't hide it -->
+  <div class="mds-ask-panel-symbol">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <circle class="terra-dot" cx="12" cy="12" r="6"></circle>
     </svg>
   </div>
 
