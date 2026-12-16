@@ -205,21 +205,6 @@
 .sim-market-filters {
   margin-block: var(--mds-space-8);
 }
-.sim-market-applied {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--mds-space-8);
-  align-items: center;
-  margin-block: var(--mds-space-8);
-}
-.sim-market-applied__chip {
-  border: 1px solid var(--mds-color-surface-edge);
-  background: var(--mds-color-surface);
-  border-radius: 999px;
-  padding: var(--mds-space-4) var(--mds-space-12);
-  font-size: 14px;
-  min-height: 40px;
-}
 .sim-market-subs {
   margin-block: var(--mds-space-12) var(--mds-space-4);
 }
@@ -474,4 +459,9 @@
 }
 .sim-picker-field {
   cursor: pointer;
+}
+
+/* سطر النتائج بعد قرار 28: حاوية منطقة معلنة حول PageHeader ‏h2. */
+.sim-market-result-head {
+  margin-block: var(--mds-space-4) var(--mds-space-8);
 }
