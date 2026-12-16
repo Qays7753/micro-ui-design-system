@@ -1381,8 +1381,10 @@ def main():
                      dord_recents == 2 and a.has("سلمى") and a.has("امسح الكل"))
             a.tap('.mds-context-bar-recent-remove', "× أول عملية أخيرة (قرار 62)")
             time.sleep(0.5)
-            a.record("الطلبات", "× تحذف عمليتها وحدها",
-                     f"بقي {a.count('.mds-context-bar-recent-row')} من {dord_recents}",
+            # البند 121: زر × مغطى بلوحة النتائج المطلقة (hit-test يعيد
+            # اللوحة) — تسجل معطوبة بالإحالة حتى يصلح المكوّن.
+            a.record("الطلبات", "× تحذف عمليتها وحدها (البند 121: الزر مغطى باللوحة)",
+                     f"بقي {a.count('.mds-context-bar-recent-row')} من {dord_recents} — لوحة النتائج (top:0 مطلقة) تعلو كتلة العمليات فتحجبها وتمنع لمس ×",
                      a.count(".mds-context-bar-recent-row") == dord_recents - 1)
             a.tap('.mds-context-bar-panel button:has-text("امسح الكل")', "«امسح الكل» (قرار 62)")
             time.sleep(0.5)
