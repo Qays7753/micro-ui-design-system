@@ -21,7 +21,6 @@ export * from './components/SlotPicker';
 export * from './components/StatusTrack';
 export * from './components/DeliveryRequestCard';
 export * from './components/QuoteCard';
-export * from './components/JobTrack';
 export * from './components/IssueProposalCard';
 export * from './components/ContactBar';
 export * from './components/EvidenceSlot';

@@ -1,6 +1,6 @@
 /**
  * StatusTrack.types.ts — props of the status track (BATCH2-SPECS §1.17,
- * needed by JobTrack §4.3; BRIEF 23.18 unified vocabulary; م-خ1 items).
+ * the track vocabulary of the delivery progress, BRIEF 23.18; م-خ1 items).
  *
  * A horizontal multi-step progress: one row of dots connected by lines
  * (done segments brand-data, the rest track), the CURRENT step's dot
