@@ -351,6 +351,111 @@ function SortSheet({ onDismiss }: { onDismiss: () => void }) {
 }
 
 /* ── M-08: المدينة والمنطقة (ثلاثة أوضاع وصفحات وبحث) ── */
+
+/** عدادات الموقع (M-08 filter): نتائج كل مدينة ومنطقة بفلاتر الشاشة
+ * كلها عدا فلتر الموقع نفسه — الصفرية تُخفى في المناطق وتُعطّل في المدن. */
+function locationCounts(listings: readonly MarketListing[], filters: MarketFilters, myArea: MarketState['myArea']) {
+  const base = applyMarketFilters(listings, { ...filters, locations: [] }, myArea);
+  const byCity = new Map<string, number>();
+  const byArea = new Map<string, number>();
+  for (const l of base) {
+    byCity.set(l.city, (byCity.get(l.city) ?? 0) + 1);
+    byArea.set(`${l.city}:${l.area}`, (byArea.get(`${l.city}:${l.area}`) ?? 0) + 1);
+  }
+  return { byCity, byArea };
+}
+
+/** ملخص المختار من مدينة في صف المدينة (المواصفة M-08/3): «كل المدينة»
+ * أو «{N} مناطق» بقواعد العدد. */
+function citySelectedSummary(c: string, selected: readonly string[]): string | undefined {
+  if (selected.includes(c)) return MK.location.wholeCity(c);
+  const n = selected.filter((k) => k.startsWith(`${c}:`)).length;
+  if (n === 1) return 'منطقة واحدة';
+  if (n === 2) return 'منطقتان';
+  return n > 0 ? `${n} مناطق` : undefined;
+}
+
+/** مناطق مدينة (M-08/4): «الأكثر إعلانات» (8) ثم «كل المناطق» أبجدياً
+ * بعناوين حروف — «أخرى» آخرها — والصفرية مخفية ورابط كشفها معطلة. */
+function CityAreaRows({
+  city,
+  counts,
+  selected,
+  onToggle,
+}: {
+  city: string;
+  counts: { byArea: Map<string, number> };
+  selected: readonly string[];
+  onToggle: (value: string, next: boolean) => void;
+}) {
+  const [showZeros, setShowZeros] = useState(false);
+  const areas = MARKET_CITIES.find((c) => c.name === city)?.areas ?? [];
+  const withN = areas.map((a) => ({ a, n: counts.byArea.get(`${city}:${a}`) ?? 0 }));
+  const active = withN.filter((x) => x.n > 0);
+  const zeros = withN.filter((x) => x.n === 0);
+  // «الأكثر إعلانات»: أكثر 8 مناطق (quality.location-top-areas).
+  const top = [...active].sort((x, y) => y.n - x.n).slice(0, 8);
+  // «كل المناطق»: أبجدياً بعناوين حروف، و«أخرى» آخرها.
+  const alpha = active.filter((x) => x.a !== 'أخرى').sort((x, y) => x.a.localeCompare(y.a, 'ar'));
+  const other = active.filter((x) => x.a === 'أخرى');
+  const ordered = [...alpha, ...other];
+  const letters: { letter: string; rows: typeof ordered }[] = [];
+  for (const x of ordered) {
+    const letter = x.a.charAt(0);
+    const last = letters[letters.length - 1];
+    if (last && last.letter === letter) last.rows.push(x);
+    else letters.push({ letter, rows: [x] });
+  }
+
+  const row = (x: { a: string; n: number }, key: string) => (
+    <div key={key} className="sim-filter-row">
+      <Checkbox
+        label={x.a}
+        selected={selected.includes(`${city}:${x.a}`)}
+        onChange={(on) => onToggle(`${city}:${x.a}`, on)}
+      />
+      <span className="sim-filter-row__count mds-type-caption">({x.n})</span>
+    </div>
+  );
+
+  return (
+    <>
+      {top.length > 0 ? (
+        <div className="sim-location-section">
+          <p className="sim-allfilters__group-label">{MK.location.topAreas}</p>
+          {top.map((x) => row(x, `top:${x.a}`))}
+        </div>
+      ) : null}
+      {letters.length > 0 ? (
+        <div className="sim-location-section">
+          <p className="sim-allfilters__group-label">{MK.location.allAreas}</p>
+          {letters.map(({ letter, rows }) => (
+            <div key={letter}>
+              <p className="sim-location-letter mds-type-caption-strong" aria-hidden="true">{letter}</p>
+              {rows.map((x) => row(x, x.a))}
+            </div>
+          ))}
+          {/* الصفرية مخفية — يكشفها الرابط معطلة (M-08/4.4). */}
+          {zeros.length > 0 ? (
+            showZeros ? (
+              zeros.map((x) => (
+                <div key={`zero:${x.a}`} className="sim-filter-row sim-filter-row--zero">
+                  <Checkbox label={x.a} selected={false} disabled />
+                  <span className="sim-filter-row__count mds-type-caption">(0)</span>
+                </div>
+              ))
+            ) : (
+              <Button variant="text" size="sm" onPress={() => setShowZeros(true)}>
+                {MK.location.showEmpty(zeros.length)}
+              </Button>
+            )
+          ) : null}
+        </div>
+      ) : null}
+    </>
+  );
+}
+
 function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
@@ -367,6 +472,10 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
           ? [`${state.market.editor.city}:${state.market.editor.area}`]
           : [],
   );
+  const counts = useMemo(
+    () => (mode === 'filter' ? locationCounts(state.market.listings, state.market.filters, state.market.myArea) : null),
+    [state.market.listings, state.market.filters, state.market.myArea, mode],
+  );
 
   const results = useMemo(() => {
     const q = normalizeMarketText(query.trim());
@@ -380,6 +489,11 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
     }
     return out.slice(0, 30);
   }, [query]);
+
+  /** تعيين قيمة موقع (filter/cities) أو مسحها من المختار. */
+  const pickValue = (value: string, next: boolean) => {
+    setSelected(next ? [...selected, value] : selected.filter((x) => x !== value));
+  };
 
   const toggle = (c: string, area?: string) => {
     const key = area ? `${c}:${area}` : c;
@@ -396,7 +510,13 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
       setCity(c);
       return;
     }
-    setSelected(selected.includes(key) ? selected.filter((x) => x !== key) : [...selected, key]);
+    if (!area && mode === 'filter') {
+      // «كل {المدينة}» (M-08/4.1): تحديده يلغي مناطقها المختارة.
+      if (selected.includes(c)) setSelected(selected.filter((x) => x !== c));
+      else setSelected([...selected.filter((x) => !x.startsWith(`${c}:`)), c]);
+      return;
+    }
+    pickValue(key, !selected.includes(key));
   };
 
   const count = useMemo(
@@ -410,6 +530,13 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
     onDismiss();
   };
 
+  // الصفحة الأولى (filter): المدن بترتيبها بعداداتها، والصفرية معطلة آخراً.
+  const firstPageCities = useMemo(() => {
+    if (mode !== 'filter') return null;
+    const list = MARKET_CITY_NAMES.map((c) => ({ city: c, n: counts?.byCity.get(c) ?? 0 }));
+    return [...list.filter((x) => x.n > 0), ...list.filter((x) => x.n === 0)];
+  }, [mode, counts]);
+
   return (
     <Sheet label={mode === 'cities' ? MK.filter.delivers : MK.filter.location} onDismiss={onDismiss} variant="full">
       <div className="sim-location">
@@ -419,6 +546,22 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
           value={query}
           onChange={setQuery}
         />
+        {/* سطر المختار رقائق بـ«✕» (2.2.3 — يظهر حين في الاختيار شيء). */}
+        {(mode === 'filter' || mode === 'cities') && selected.length > 0 ? (
+          <div className="sim-location-chips" role="group" aria-label="الموقع المختار">
+            {selected.map((k) => (
+              <button
+                key={k}
+                type="button"
+                className="sim-location-chip"
+                onClick={() => pickValue(k, false)}
+                aria-label={`أزل ${k.includes(':') ? k.split(':').reverse().join('، ') : k}`}
+              >
+                {k.includes(':') ? k.split(':').reverse().join('، ') : k} ✕
+              </button>
+            ))}
+          </div>
+        ) : null}
         {/* الصفحة الثانية داخلية: زر رجوع الصفحة ثم اسمها (2.1.12). */}
         {city && !results ? (
           <button type="button" className="sim-sheet-row" onClick={() => setCity(null)}>
@@ -443,32 +586,49 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
                   picker موقع الإعلان منطقته إلزامية فلا صف لكل المدينة
                   (المواصفة M-08/4.1). */}
               {mode !== 'picker' ? (
-                <button type="button" className="sim-sheet-row" onClick={() => toggle(city)}>
-                  <span className={`sim-check${selected.includes(city) ? ' is-on' : ''}`} aria-hidden="true" />
-                  <span className="sim-sheet-row__label">{MK.location.wholeCity(city)}</span>
-                </button>
+                mode === 'filter' ? (
+                  <div className="sim-filter-row">
+                    <Checkbox label={MK.location.wholeCity(city)} selected={selected.includes(city)} onChange={() => toggle(city)} />
+                  </div>
+                ) : (
+                  <button type="button" className="sim-sheet-row" onClick={() => toggle(city)}>
+                    <span className={`sim-check${selected.includes(city) ? ' is-on' : ''}`} aria-hidden="true" />
+                    <span className="sim-sheet-row__label">{MK.location.wholeCity(city)}</span>
+                  </button>
+                )
               ) : null}
-              {(MARKET_CITIES.find((c) => c.name === city)?.areas ?? []).map((a) => (
-                <button key={a} type="button" className="sim-sheet-row" onClick={() => toggle(city, a)}>
-                  <span className={`sim-check${mode === 'filter' && selected.includes(`${city}:${a}`) ? ' is-on' : ''}`} aria-hidden="true" />
-                  <span className="sim-sheet-row__label">{a}</span>
-                  {mode === 'picker' && selected.includes(`${city}:${a}`) ? <SelectedIcon size={16} /> : null}
-                </button>
-              ))}
+              {mode === 'filter' ? (
+                <CityAreaRows city={city} counts={counts ?? { byArea: new Map() }} selected={selected} onToggle={pickValue} />
+              ) : (
+                (MARKET_CITIES.find((c) => c.name === city)?.areas ?? []).map((a) => (
+                  <button key={a} type="button" className="sim-sheet-row" onClick={() => toggle(city, a)}>
+                    <span className={`sim-check${selected.includes(`${city}:${a}`) ? ' is-on' : ''}`} aria-hidden="true" />
+                    <span className="sim-sheet-row__label">{a}</span>
+                    {mode === 'picker' && selected.includes(`${city}:${a}`) ? <SelectedIcon size={16} /> : null}
+                  </button>
+                ))
+              )}
             </>
           ) : mode === 'cities' ? (
             <>
-              <button type="button" className="sim-sheet-row" onClick={() => setSelected([])}>
-                <span className={`sim-check${selected.length === 0 ? ' is-on' : ''}`} aria-hidden="true" />
-                <span className="sim-sheet-row__label">{MK.location.allCities}</span>
-              </button>
+              <div className="sim-filter-row">
+                <Checkbox label={MK.location.allCities} selected={selected.length === 0} onChange={() => setSelected([])} />
+              </div>
               {MARKET_CITY_NAMES.map((c) => (
-                <button key={c} type="button" className="sim-sheet-row" onClick={() => toggle(c)}>
-                  <span className={`sim-check${selected.includes(c) ? ' is-on' : ''}`} aria-hidden="true" />
-                  <span className="sim-sheet-row__label">{c}</span>
-                </button>
+                <div key={c} className="sim-filter-row">
+                  <Checkbox label={c} selected={selected.includes(c)} onChange={(on) => pickValue(c, on)} />
+                </div>
               ))}
             </>
+          ) : firstPageCities ? (
+            firstPageCities.map(({ city: c, n }) => (
+              <button key={c} type="button" className="sim-sheet-row" disabled={n === 0} onClick={() => setCity(c)}>
+                <span className="sim-sheet-row__label">{c}</span>
+                {citySelectedSummary(c, selected) ? <span className="sim-sheet-row__value">{citySelectedSummary(c, selected)}</span> : null}
+                <span className="sim-filter-row__count mds-type-caption">({n})</span>
+                <ForwardIcon size={20} />
+              </button>
+            ))
           ) : (
             MARKET_CITY_NAMES.map((c) => (
               <button key={c} type="button" className="sim-sheet-row" onClick={() => setCity(c)}>
