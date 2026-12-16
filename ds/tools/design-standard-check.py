@@ -176,13 +176,15 @@ SIM_SCREENS = [
 # شاشات التبويب لكل دور (خارجها: فرعية/عمق — الفحص 40: بلا TabBar) مع
 # تسمية كل تبويب (خريطة قاموسية لا قائمة موضعية)، مأخوذة من SimTabBar.tsx
 # وparts.tsx. المورد بثلاثة تبويبات منذ 0.16.0 (القرار 50) — «المحفوظة»
-# (savedListings) علامة SA7 خارج قائمة الجولة (SIM_SCREENS) فلا تُمشى.
+# (savedListings) كانت علامة SA7 خارج الجولة، ثم بُنيت (S-سوق M-11)
+# فصارت تبويباً ثالثاً تمشي الجولة إليه.
 ROLE_TAB_SCREENS = {
     "owner": {"today": "مشروعي الآن", "finance": "المالية", "orders": "الطلبات",
               "delivery": "التوصيل", "market": "السوق"},
     "driver": {"driverOrders": "الطلبات", "myJobs": "عملي",
                "driverLog": "سجلّي", "driverMine": "ملفي"},
-    "supplier": {"market": "السوق", "myListings": "إعلاناتي"},
+    "supplier": {"market": "السوق", "myListings": "إعلاناتي",
+                 "savedListings": "المحفوظة"},
     "reviewer": {"review": "المراجعة", "reports": "البلاغات",
                  "drivers": "السائقون", "deliveryAdmin": "التوصيل"},
     "guest": {},
@@ -1120,7 +1122,63 @@ PROBE_JS = r"""
         found = true;
         break; // زوج واحد لكل صنف يكفي (الحكم على قاعدة CSS واحدة)
       }
-      if (!found) out.statePairs.push(sel + ': لا زوج مقارن في الصفحة');
+      if (!found) {
+        // 13.41 (البند 119/الجولة 106): لا شقيق في الصفحة — Toggle وحيد
+        // في شاشته سليم بنص د4 (إذن الإشعارات يملكه النظام فلا مفتاح
+        // له)، وحالته من جهاز المستخدم (selected={hidden}) فظهر مختارًا
+        // وحده. نص Y7 يحكم على قاعدتي حالة المكوّن («تختلف عن ضدها
+        // بقناتين... مقاساً على الخلفية التي يوضع عليها فعلاً») لا على
+        // وجود زوج في الصفحة — فتُبنى الحالة المضادة استنساخًا في الأب
+        // نفسه بحذف صنف الحالة (القاعدة نفسها على الخلفية الفعلية)،
+        // والنسخة عرضها صفر فلا تدخل أي فحص آخر، وتُقاس الأشجار
+        // المتوازية (الجذر وكل فرع — قنوات Toggle على الأبناء:
+        // المسار والإبهام) فتبقى قناتا الحد نصًّا: الفحص بلا إرخاء
+        // يمسك مخالفة قناة واحدة أينما سكنت في الشجرة.
+        let measured = false;
+        for (const s of selEls) {
+          const parent = s.parentElement;
+          if (!parent) continue;
+          let anti;
+          try {
+            anti = s.cloneNode(true);
+          } catch (e) { continue; }
+          anti.classList.remove(sel.slice(1));
+          anti.style.width = '0';
+          anti.style.height = '0';
+          anti.style.position = 'absolute';
+          anti.style.pointerEvents = 'none';
+          anti.removeAttribute('id');
+          anti.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+          parent.appendChild(anti);
+          try {
+            // قناتان مختلفتان على الأقل — في أي فرع متوازٍ من الشجرتين
+            const branch = (root) => ({
+              root,
+              track: root.querySelector('.mds-toggle-track') || root.querySelector('.mds-tab-capsule') || root,
+              thumb: root.querySelector('.mds-toggle-thumb') || root,
+            });
+            const A = branch(s), B = branch(anti);
+            let diff = 0; const where = [];
+            for (const prop of ['backgroundColor', 'color', 'fontWeight', 'borderTopColor', 'transform']) {
+              let hit = false;
+              for (let i = 0; i < 3; i++) {
+                const a = getComputedStyle([A.root, A.track, A.thumb][i]);
+                const b = getComputedStyle([B.root, B.track, B.thumb][i]);
+                if (a[prop] !== b[prop]) { hit = true; break; }
+              }
+              if (hit) { diff++; where.push(prop); }
+            }
+            if (diff < 2) {
+              out.statePairs.push(desc(s) + ' وحالته المضادة (استنساخ بلا شقيق) تفرقان بقناة واحدة (' + diff + ': ' + where.join(',') + ')');
+            }
+            measured = true;
+            break; // قاعدة واحدة تُقاس (نفس منطق الزوج)
+          } finally {
+            anti.remove();
+          }
+        }
+        if (!measured) out.statePairs.push(sel + ': لا زوج مقارن في الصفحة');
+      }
     }
   }
 
@@ -2047,16 +2105,15 @@ def _goto_screen(page, role, screen):
                 "() => { const b = [...document.querySelectorAll('button')]"
                 ".find((x) => (x.textContent || '').includes('التغليف')); if (b) b.click(); }")
         elif screen == "marketResults":
-            # «أحدث الإعلانات» ثم رابط «الكل» في القسم.
-            page.evaluate(
-                "() => { const sec = [...document.querySelectorAll('.mds-section')]"
-                ".find((s) => (s.textContent || '').includes('أحدث الإعلانات'));"
-                " const b = sec && [...sec.querySelectorAll('button')]"
-                ".find((x) => (x.textContent || '').includes('الكل')); if (b) b.click(); }")
+            # «أحدث الإعلانات» ثم رابط «الكل» في القسم — لمسة حقيقية:
+            # زر القسم usePress (K5) لا يستقبل click الصناعي.
+            tap(page, '.mds-section:has-text("أحدث الإعلانات") .mds-section-see-all',
+                "رابط «الكل» في «أحدث الإعلانات»")
         elif screen == "marketListing":
-            page.evaluate(
-                "() => { const c = document.querySelector('.sim-market-grid2 .mds-listing-card');"
-                " if (c) c.click(); }")
+            # أول بطاقة في شبكة «أحدث الإعلانات» — البطاقة usePress
+            # (بطاقة الرابط — 5.1) فلا يكفيها click الصناعي.
+            tap(page, '.sim-market-grid2 .mds-listing-card',
+                "أول بطاقة إعلان في «أحدث الإعلانات»")
         elif screen == "savedListings":
             page.evaluate(
                 "() => { const b = [...document.querySelectorAll('button')]"
@@ -2064,13 +2121,13 @@ def _goto_screen(page, role, screen):
         page.wait_for_timeout(900)
         return wait_screen(page, screen)
     if screen == "listingEditor":
-        # المورد وحده: «أضف إعلاناً» من إعلاناتي يفتح المحرر (عمق S-05).
+        # المورد وحده: «أضف إعلاناً» من إعلاناتي يفتح المحرر (عمق S-05) —
+        # زر المكتبة usePress فلمسة حقيقية (لا click صناعي).
         if not _goto_screen(page, role, "myListings"):
             return False
         page.wait_for_timeout(600)
-        page.evaluate(
-            "() => { const b = [...document.querySelectorAll('button')]"
-            ".find((x) => (x.textContent || '').includes('أضف إعلاناً')); if (b) b.click(); }")
+        tap(page, '[data-sim-screen] button:has-text("أضف إعلاناً")',
+            "زر «أضف إعلاناً»")
         page.wait_for_timeout(900)
         return wait_screen(page, screen)
 

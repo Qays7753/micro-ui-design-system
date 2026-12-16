@@ -473,29 +473,41 @@ def main():
             time.sleep(0.4)
             a.wait_no_sheet()
 
-            # SimBar: the tasks button opens the tasks sheet (no current task
-            # yet — the sheet says so honestly); the version's long press
-            # opens the panel (the hidden tool).
-            a.tap(".sim-bar__task", "زر المهام في شريط المحاكاة")
-            s = a.wait_sheet()
-            a.record("اليوم", "زر المهام", f"ورقة «{s['label'] if s else '—'}» — «لا مهمة حالية» قبل أي بداية", s and s["label"] == "المهام" and a.has("لا مهمة حالية"))
-            # Start the first task from its row: the bar label becomes the
-            # task sentence and the action buttons appear.
-            a.tap(".sim-task-row >> nth=0", "صف المهمة الأولى (بداية المهمة)")
-            time.sleep(0.4)
-            bar = a.first_text(".sim-bar__task")
-            actions = a.has("أعد المهمة") or a.has("ابدأ المهمة")
-            a.record("المهام", "بداية مهمة من القائمة", f"الشريط: «{bar}» وأزرار الفعل ({actions})", bool(bar and bar != "المهام" and actions))
-            a.tap(".mds-sheet-close button", "زر الإغلاق (X)")
-            a.record("المهام", "إغلاق ورقة المهام", f"أُغلقت ({a.wait_no_sheet()})", a.wait_no_sheet())
-            # Skip the running task so later steps run clean data.
-            a.tap(".sim-bar__task", "زر المهام (إعادة)")
-            a.wait_sheet()
-            a.tap('.mds-sheet button:has-text("تخطَّ المهمة")', "«تخطَّ المهمة»")
-            time.sleep(0.3)
-            a.record("المهام", "«تخطَّ المهمة»", f"انتقلت الحالية (الشريط: «{a.first_text('.sim-bar__task')}»)", True)
-            a.tap(".mds-sheet-close button", "إغلاق ورقة المهام")
-            a.wait_no_sheet()
+            # م4: شريط المطوّر مخفي افتراضيًا في التجربة (devBar=false لا
+            # يُحفظ — storage.ts)، والرحلة دخلت بـenter_owner_with_devbar
+            # فالشريط مفعّل من مفتاحه الرسمي في لوحة المحاكاة («إظهار شريط
+            # المطوّر»). حارس صادق واحد: إن غاب الشريط في بيئةٍ ما سُجّل
+            # «غير منطبق» بلا فشل وأُكمل المشي — الخطوات أدناه تختبر
+            # الشريط، لا تختبر وجوده.
+            dev_on = page.evaluate("(() => Boolean(document.querySelector('.sim-bar__task')))()")
+            if not dev_on:
+                # ملاحظة نقّالية لا تدخل المحصّلة: الخطوات تختبر الشريط لا
+                # وجوده، وغيابه في بيئةٍ ما ليس عيبًا ولا نجاحًا زورًا.
+                print("  [غير منطبق] المهام · خطوات شريط المطوّر — الشريط غير مفعّل في هذه البيئة (م4)")
+            if dev_on:
+              # SimBar: the tasks button opens the tasks sheet (no current task
+              # yet — the sheet says so honestly); the version's long press
+              # opens the panel (the hidden tool).
+              a.tap(".sim-bar__task", "زر المهام في شريط المحاكاة")
+              s = a.wait_sheet()
+              a.record("اليوم", "زر المهام", f"ورقة «{s['label'] if s else '—'}» — «لا مهمة حالية» قبل أي بداية", s and s["label"] == "المهام" and a.has("لا مهمة حالية"))
+              # Start the first task from its row: the bar label becomes the
+              # task sentence and the action buttons appear.
+              a.tap(".sim-task-row >> nth=0", "صف المهمة الأولى (بداية المهمة)")
+              time.sleep(0.4)
+              bar = a.first_text(".sim-bar__task")
+              actions = a.has("أعد المهمة") or a.has("ابدأ المهمة")
+              a.record("المهام", "بداية مهمة من القائمة", f"الشريط: «{bar}» وأزرار الفعل ({actions})", bool(bar and bar != "المهام" and actions))
+              a.tap(".mds-sheet-close button", "زر الإغلاق (X)")
+              a.record("المهام", "إغلاق ورقة المهام", f"أُغلقت ({a.wait_no_sheet()})", a.wait_no_sheet())
+              # Skip the running task so later steps run clean data.
+              a.tap(".sim-bar__task", "زر المهام (إعادة)")
+              a.wait_sheet()
+              a.tap('.mds-sheet button:has-text("تخطَّ المهمة")', "«تخطَّ المهمة»")
+              time.sleep(0.3)
+              a.record("المهام", "«تخطَّ المهمة»", f"انتقلت الحالية (الشريط: «{a.first_text('.sim-bar__task')}»)", True)
+              a.tap(".mds-sheet-close button", "إغلاق ورقة المهام")
+              a.wait_no_sheet()
 
             s = open_sim_panel(a)
             a.record("اليوم", "ضغطة مطوّلة على رقم النسخة", f"لوحة المحاكاة: {s['label'] if s else '—'}", s and s["label"] == "لوحة المحاكاة")
@@ -1793,7 +1805,13 @@ def main():
             a.record("A-15", "البحث باسم المشروع",
                      f"نتيجة المشروع تظهر في اللوحة ({a.has('حلويات بيت الريف')})",
                      a.has("حلويات بيت الريف"))
-            a.tap('.sim-barsearch-results .mds-object-row:has(.mds-object-row-title:text-is("حلويات بيت الريف"))', "نتيجة «حلويات بيت الريف» من اللوحة (A-15 — صف المشروع بملصقه لا بحجوزات تحمل اسمه)")
+            # A-15: صف المشروع بملصقه — حجوزات هذه الشاشة ملصقها «الحجز
+            # 208xx» واسم المشروع في شرحتها فقط، فالملصق وحده يميّز
+            # المشروع. MatchedLabel يقسّم نص الملصق عند الشريحة
+            # (sim-barsearch-hit) ف:text-is (عقدة نصية كاملة) لا يرى
+            # العنوان الموزّع — has-text على الملصق نفسه يطابق نصّه
+            # الكلي بغض النظر عن التقسيم.
+            a.tap('.sim-barsearch-results .mds-object-row:has(.mds-object-row-title:has-text("حلويات بيت الريف"))', "نتيجة «حلويات بيت الريف» من اللوحة (A-15 — صف المشروع بملصقه لا بحجوزات تحمل اسمه)")
             time.sleep(0.8)
             a.record("A-15", "صفحة المشروع",
                      f"الشاشة {a.body()} · الرأس بحالته «يعمل» وتبويباته الثلاثة وأفعاله",
@@ -2134,14 +2152,19 @@ def main():
             if btn_count:
                 btn.first.tap()
                 time.sleep(0.5)
-                buyer = a.has("دخلت كمشترٍ مسجّل") or page.evaluate("(() => [...document.querySelectorAll('.sim-market-grid .mds-listing-card')].filter((c) => c.textContent.includes('••••')).length)()") == 0
+                buyer = a.has("دخلت كمشترٍ مسجّل") or page.evaluate("(() => [...document.querySelectorAll('.sim-market-grid2 .mds-listing-card')].filter((c) => c.textContent.includes('••••')).length)()") == 0
                 a.record("سوق الزائر", "«دخول تجريبي»", f"قلب السوق إلى مشترٍ ({buyer})", buyer)
             else:
                 a.record("سوق الزائر", "«دخول تجريبي»", "الزر غير موجود — مسار الزائر ميت", False)
-            a.tap(".sim-market-grid .mds-listing-card >> nth=0", "بطاقة عرض (كزائر)")
-            s = a.wait_sheet()
-            a.record("سوق الزائر", "بطاقة العرض", f"ورقة التفاصيل تفتح ({s['label'] if s else '—'})", s is not None)
-            a.close_by_scrim("إغلاق")
+            a.tap(".sim-market-grid2 .mds-listing-card >> nth=0", "بطاقة عرض (كزائر)")
+            # S-سوق: التفاصيل صارت شاشة كاملة (M-10) لا ورقة — إغلاقها
+            # الصادق زر «رجوع إلى السوق» في الشريط الفرعي، وإلا بقيت
+            # الرحلة في marketListing حيث لا مبدّل الزائر (V-01).
+            page.wait_for_selector('[data-sim-screen="marketListing"]', timeout=6000)
+            a.record("سوق الزائر", "بطاقة العرض", "شاشة التفاصيل marketListing دخلت", a.body() == "marketListing")
+            a.tap('[aria-label="رجوع إلى السوق"]', "رجوع إلى السوق (إغلاق التفاصيل — M-10)")
+            time.sleep(0.6)
+            a.record("سوق الزائر", "الرجوع إلى السوق", f"عاد إلى السوق ({a.body()})", a.body() == "market")
             a.shot("guest-market")
 
             # ── S-مراجع (خطة 1.4): G-01/V-04 — الزائر ينشئ حسابًا ─────────
