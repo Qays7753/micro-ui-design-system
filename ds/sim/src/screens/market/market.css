@@ -486,3 +486,33 @@
 .sim-filter-row--zero .sim-filter-row__count {
   color: var(--mds-color-disabled-fg);
 }
+
+/* M-08: رقائق المختار تحت البحث (2.2.3) وعناوين الحروف المثبتة. */
+.sim-location-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+  margin-block: var(--mds-space-8);
+}
+.sim-location-chip {
+  border: 1px solid var(--mds-color-surface-edge);
+  background: var(--mds-color-surface);
+  border-radius: 999px;
+  padding: var(--mds-space-4) var(--mds-space-12);
+  font-size: 14px;
+  min-height: var(--mds-size-touch-min);
+  display: inline-flex;
+  align-items: center;
+}
+.sim-location-section {
+  margin-block: var(--mds-space-8);
+}
+.sim-location-letter {
+  position: sticky;
+  top: 0;
+  background: var(--mds-color-canvas);
+  color: var(--mds-color-text-secondary);
+  padding: var(--mds-space-4) 0;
+  border-bottom: 1px solid var(--mds-color-surface-edge);
+  margin-block: var(--mds-space-4);
+}
