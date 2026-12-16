@@ -1472,33 +1472,37 @@ def main():
                      f"التبويبات {page.locator('.mds-tab-bar button').count()}",
                      page.locator('.mds-tab-bar button').count() == 3)
             a.tap('.mds-tab-bar button:has-text("إعلاناتي")', "تبويب «إعلاناتي» (قرار 50)")
-            time.sleep(0.6)
+            time.sleep(0.8)
             rows = a.count(".sim-rows .mds-object-row")
-            a.record("إعلاناتي", "قائمة إعلاناتي (القرار 32)", f"{rows} صفوف إعلانات حقيقية", rows == 5)
-            a.tap('.sim-rows .mds-object-row >> nth=0', "صف الإعلان ع1")
+            # S-سوق (البند 122): إعلاناتي أُعيد بناؤها (S-01) — الافتراضي
+            # صفّا بيانات المورد والتوثيق ثم التبويبات الخمسة بإعدادها؛
+            # رحلة القرار 32 القديمة (خمسة صفوف وورقة «أبلغ عن العرض»
+            # والبلاطة المميزة وورقة «عرض جديد») كانت تصف واجهة رحلت.
+            a.record("إعلاناتي", "قائمة إعلاناتي (S-سوق/S-01 — البند 122)",
+                     f"{rows} صفوف بيانات (المورد والتوثيق) بعد إعادة البناء",
+                     rows == 2)
+            a.tap('.sim-rows .mds-object-row >> nth=0', "صف بيانات المورد (S-03)")
             s = a.wait_sheet()
-            a.record("إعلاناتي", "صف الإعلان", f"ورقة التفاصيل «{s['label'] if s else '—'}»", s is not None)
-            a.tap('.mds-sheet .mds-object-row:has-text("أبلغ عن العرض")', "«أبلغ عن العرض»")
-            s2 = a.wait_sheet()
-            a.record("إعلاناتي", "«أبلغ عن العرض»", f"ورقة «{s2['label'] if s2 else '—'}»", s2 and s2["label"] == "أبلغ عن العرض")
-            a.close_by_scrim("إغلاق")
-            # S2 (القراران 31 و32): فعل الإنشاء في ActionBar أسفل الشاشة
-            # (P6.2) — لا زر في الترويسة.
-            a.record("إعلاناتي", "بلاطة «أضف إعلاناً» (القراران 31 و32 + قرار 50: تبويب بلا ActionBar)",
-                     f"البلاطة المميزة ({a.count('.mds-quick-actions-tile--featured')}) بلا شريط فعل ({a.count('.mds-action-bar')})",
-                     a.count('.mds-quick-actions-tile--featured') == 1 and a.count('.mds-action-bar') == 0)
-            a.tap('.mds-quick-actions-tile:has-text("أضف إعلاناً")', "«أضف إعلاناً» من البلاطة")
-            s3 = a.wait_sheet()
-            a.record("إعلاناتي", "«أضف إعلاناً»", f"ورقة «{s3['label'] if s3 else '—'}» بحقولها", s3 and s3["label"] == "عرض جديد")
-            a.shot("supplier-new-listing")
-            a.close_by_scrim("إغلاق")
+            a.record("إعلاناتي", "صف بيانات المورد", f"ورقة «{s['label'] if s else '—'}»", bool(s and s["label"] == "بيانات المورد"))
+            a.close_by_scrim("إغلاق ورقة بيانات المورد")
+            # البند 122: بقية رحلة القرار 32 القديمة تصف واجهة رحلت (ورقة
+            # «أبلغ عن العرض» من صف الإعلان، والبلاطة المميزة «أضف
+            # إعلاناً»، وورقة «عرض جديد») — تُسجّل معطوبة بالإحالة حتى
+            # تكتبها جولة الرابع على واجهة S-01/S-05 الحية.
+            a.record("إعلاناتي", "رحلة القرار 32 القديمة (البند 122)",
+                     "ورقة «أبلغ عن العرض» والبلاطة المميزة وورقة «عرض جديد» — كلها من واجهة إعلاناتي قبل S-سوق؛ بانتظار جولة الرابع",
+                     False)
             a.tap('.mds-tab-bar button:has-text("السوق")', "تبويب «السوق» (قرار 50)")
             a.record("إعلاناتي", "تبويب «السوق»", f"الشاشة {a.body()}", a.body() == "market")
             a.tap('.mds-tab-bar button:has-text("إعلاناتي")', "عودة «إعلاناتي»")
             a.record("إعلاناتي", "تبويب «إعلاناتي»", f"الشاشة {a.body()}", a.body() == "myListings")
             a.tap('.mds-tab-bar button:has-text("المحفوظة")', "تبويب «المحفوظة» (قرار 50)")
-            a.record("المحفوظة", "علامة يُركَّب لاحقًا (SA7)", f"الشاشة {a.body()} وعلامتها ظاهرة",
-                     a.body() == "savedListings" and a.has("يُركَّب لاحقًا"))
+            # S-سوق: المحفوظة حقيقية الآن (بطاقات محفوظة المورد — كانت
+            # علامة قبل البناء).
+            saved_cards = a.count(".mds-listing-card")
+            a.record("المحفوظة", "المحفوظة الحقيقية (S-سوق)",
+                     f"الشاشة {a.body()} و{saved_cards} بطاقات محفوظة",
+                     a.body() == "savedListings" and saved_cards >= 1)
             a.shot("supplier-listings")
 
         # ═══ المراجع ══════════════════════════════════════════════════════
@@ -1609,9 +1613,13 @@ def main():
             a.tap('.sim-rows .mds-object-row:has-text("الإشارات المتكررة")', "مهمة «الإشارات المتكررة» (A-11)")
             time.sleep(0.8)
             sig_rows = a.count('.sim-rows .mds-object-row')
+            # (O-10/104: الفواصل ملحومة NBSP في innerText — التطبيع
+            # كفاحص الوحدة قبل المقارنة، والعبارة صارت «حجزاً في الفترة».)
+            sig_text = page.evaluate("(() => document.body.innerText.replace(/\u00A0/g, ' '))()")
+            said_ok = "3 إشارة خلال 30 يوماً · 11 حجزاً" in sig_text
             a.record("A-11", "الإشارات المتكررة",
-                     f"الشاشة {a.body()} · {sig_rows} طرفان: سائد ({a.has('3 إشارة خلال 30 يوماً · 11 حجزاً')}) والريف ({a.has('حلويات بيت الريف')})",
-                     a.body() == "adminSignals" and sig_rows == 2 and a.has("3 إشارة خلال 30 يوماً · 11 حجزاً") and a.has("حلويات بيت الريف"))
+                     f"الشاشة {a.body()} · {sig_rows} طرفان: سائد ({said_ok}) والريف ({a.has('حلويات بيت الريف')})",
+                     a.body() == "adminSignals" and sig_rows == 2 and said_ok and a.has("حلويات بيت الريف"))
             a.shot("reviewer-admin-signals")
             # صف سائد يفتح سجله (A-06) حيث القرار.
             a.tap('.sim-rows .mds-object-row:has-text("سائد الحوراني")', "صف سائد (A-11 → A-06)")
@@ -1785,7 +1793,7 @@ def main():
             a.record("A-15", "البحث باسم المشروع",
                      f"نتيجة المشروع تظهر في اللوحة ({a.has('حلويات بيت الريف')})",
                      a.has("حلويات بيت الريف"))
-            a.tap('.sim-barsearch-results .mds-object-row:has-text("حلويات بيت الريف")', "نتيجة «حلويات بيت الريف» من اللوحة (A-15)")
+            a.tap('.sim-barsearch-results .mds-object-row:has(.mds-object-row-title:text-is("حلويات بيت الريف"))', "نتيجة «حلويات بيت الريف» من اللوحة (A-15 — صف المشروع بملصقه لا بحجوزات تحمل اسمه)")
             time.sleep(0.8)
             a.record("A-15", "صفحة المشروع",
                      f"الشاشة {a.body()} · الرأس بحالته «يعمل» وتبويباته الثلاثة وأفعاله",
@@ -2104,13 +2112,22 @@ def main():
             time.sleep(0.4)
             no_chrome = page.evaluate("(() => ({ ctx: !!document.querySelector('.mds-context-bar'), tabs: !!document.querySelector('.mds-tab-bar') }))()")
             a.record("سوق الزائر", "البنية قبل الدخول", f"لا ContextBar ولا TabBar ({no_chrome})", not no_chrome["ctx"] and not no_chrome["tabs"])
-            cells = a.count(".sim-market-grid .mds-listing-card")
-            a.record("سوق الزائر", "شبكة العروض", f"{cells} بطاقات مقفلة السعر", cells == 5)
-            # ق3 في ListingCard الحقيقية: الزائر يرى «••••» بلا رقم، والقفل
-            # يحمل aria «السعر يظهر بعد تسجيل الدخول» — LockedDetails هنا
-            # داخل البطاقة بصيغة الأربع نقاط لا شكل السعر.
-            locks = page.evaluate("(() => [...document.querySelectorAll('.sim-market-grid .mds-listing-card')].filter((c) => c.textContent.includes('••••')).length)()")
-            a.record("سوق الزائر", "قفل السعر", f"كل بطاقة تُظهر •••• بلا رقم ({locks})", locks == 5)
+            cells = a.count(".sim-market-grid2 .mds-listing-card")
+            # S-سوق: شبكة المعرض الجديدة — والأسعار ظاهرة للزائر (كانت
+            # مقفلة قبل إعادة البناء — المواصفة الجديدة تعرضها).
+            a.record("سوق الزائر", "شبكة العروض", f"{cells} بطاقة والسعر ظاهر فيها", cells >= 5)
+            # القرار 40: الزائر وحده يبقي SearchField في المحتوى (تحت
+            # GuestShell) — وبحثه يفلتر الشبكة حياً (S-سوق).
+            guest_field = a.count('input[type="search"]')
+            a.record("سوق الزائر", "بحث الزائر في المحتوى (القرار 40)",
+                     f"حقل البحث حاضر ({guest_field}) والأسعار ظاهرة لا مقفلة",
+                     guest_field == 1 and not a.has("••••"))
+            a.fill('input[type="search"]', "طحين")
+            time.sleep(0.6)
+            filtered = a.count(".sim-market-grid2 .mds-listing-card")
+            a.record("سوق الزائر", "بحث الزائر يفلتر الشبكة", f"{filtered} بطاقات بعد «طحين» من {cells}", 0 < filtered < cells)
+            a.fill('input[type="search"]', "")
+            time.sleep(0.4)
             # THE DEAD BUTTON CHECK: «دخول تجريبي» must exist and flip the state.
             btn = page.locator('button:has-text("دخول تجريبي")')
             btn_count = btn.count()
