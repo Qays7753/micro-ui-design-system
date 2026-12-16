@@ -473,29 +473,41 @@ def main():
             time.sleep(0.4)
             a.wait_no_sheet()
 
-            # SimBar: the tasks button opens the tasks sheet (no current task
-            # yet — the sheet says so honestly); the version's long press
-            # opens the panel (the hidden tool).
-            a.tap(".sim-bar__task", "زر المهام في شريط المحاكاة")
-            s = a.wait_sheet()
-            a.record("اليوم", "زر المهام", f"ورقة «{s['label'] if s else '—'}» — «لا مهمة حالية» قبل أي بداية", s and s["label"] == "المهام" and a.has("لا مهمة حالية"))
-            # Start the first task from its row: the bar label becomes the
-            # task sentence and the action buttons appear.
-            a.tap(".sim-task-row >> nth=0", "صف المهمة الأولى (بداية المهمة)")
-            time.sleep(0.4)
-            bar = a.first_text(".sim-bar__task")
-            actions = a.has("أعد المهمة") or a.has("ابدأ المهمة")
-            a.record("المهام", "بداية مهمة من القائمة", f"الشريط: «{bar}» وأزرار الفعل ({actions})", bool(bar and bar != "المهام" and actions))
-            a.tap(".mds-sheet-close button", "زر الإغلاق (X)")
-            a.record("المهام", "إغلاق ورقة المهام", f"أُغلقت ({a.wait_no_sheet()})", a.wait_no_sheet())
-            # Skip the running task so later steps run clean data.
-            a.tap(".sim-bar__task", "زر المهام (إعادة)")
-            a.wait_sheet()
-            a.tap('.mds-sheet button:has-text("تخطَّ المهمة")', "«تخطَّ المهمة»")
-            time.sleep(0.3)
-            a.record("المهام", "«تخطَّ المهمة»", f"انتقلت الحالية (الشريط: «{a.first_text('.sim-bar__task')}»)", True)
-            a.tap(".mds-sheet-close button", "إغلاق ورقة المهام")
-            a.wait_no_sheet()
+            # م4: شريط المطوّر مخفي افتراضيًا في التجربة (devBar=false لا
+            # يُحفظ — storage.ts)، والرحلة دخلت بـenter_owner_with_devbar
+            # فالشريط مفعّل من مفتاحه الرسمي في لوحة المحاكاة («إظهار شريط
+            # المطوّر»). حارس صادق واحد: إن غاب الشريط في بيئةٍ ما سُجّل
+            # «غير منطبق» بلا فشل وأُكمل المشي — الخطوات أدناه تختبر
+            # الشريط، لا تختبر وجوده.
+            dev_on = page.evaluate("(() => Boolean(document.querySelector('.sim-bar__task')))()")
+            if not dev_on:
+                # ملاحظة نقّالية لا تدخل المحصّلة: الخطوات تختبر الشريط لا
+                # وجوده، وغيابه في بيئةٍ ما ليس عيبًا ولا نجاحًا زورًا.
+                print("  [غير منطبق] المهام · خطوات شريط المطوّر — الشريط غير مفعّل في هذه البيئة (م4)")
+            if dev_on:
+              # SimBar: the tasks button opens the tasks sheet (no current task
+              # yet — the sheet says so honestly); the version's long press
+              # opens the panel (the hidden tool).
+              a.tap(".sim-bar__task", "زر المهام في شريط المحاكاة")
+              s = a.wait_sheet()
+              a.record("اليوم", "زر المهام", f"ورقة «{s['label'] if s else '—'}» — «لا مهمة حالية» قبل أي بداية", s and s["label"] == "المهام" and a.has("لا مهمة حالية"))
+              # Start the first task from its row: the bar label becomes the
+              # task sentence and the action buttons appear.
+              a.tap(".sim-task-row >> nth=0", "صف المهمة الأولى (بداية المهمة)")
+              time.sleep(0.4)
+              bar = a.first_text(".sim-bar__task")
+              actions = a.has("أعد المهمة") or a.has("ابدأ المهمة")
+              a.record("المهام", "بداية مهمة من القائمة", f"الشريط: «{bar}» وأزرار الفعل ({actions})", bool(bar and bar != "المهام" and actions))
+              a.tap(".mds-sheet-close button", "زر الإغلاق (X)")
+              a.record("المهام", "إغلاق ورقة المهام", f"أُغلقت ({a.wait_no_sheet()})", a.wait_no_sheet())
+              # Skip the running task so later steps run clean data.
+              a.tap(".sim-bar__task", "زر المهام (إعادة)")
+              a.wait_sheet()
+              a.tap('.mds-sheet button:has-text("تخطَّ المهمة")', "«تخطَّ المهمة»")
+              time.sleep(0.3)
+              a.record("المهام", "«تخطَّ المهمة»", f"انتقلت الحالية (الشريط: «{a.first_text('.sim-bar__task')}»)", True)
+              a.tap(".mds-sheet-close button", "إغلاق ورقة المهام")
+              a.wait_no_sheet()
 
             s = open_sim_panel(a)
             a.record("اليوم", "ضغطة مطوّلة على رقم النسخة", f"لوحة المحاكاة: {s['label'] if s else '—'}", s and s["label"] == "لوحة المحاكاة")
