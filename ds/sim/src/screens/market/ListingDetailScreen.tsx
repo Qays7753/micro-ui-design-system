@@ -290,7 +290,7 @@ export function ListingDetailScreen() {
                     {
                       icon: <MinOrderIcon size={20} />,
                       label: 'أقل طلب',
-                      value: `${MK.minOrder(listing.minOrderQty, unitWithCount(listing.minOrderQty, listing.unit))}${(listing.multiple ?? 1) > 1 ? ` · ${MK.multiples(listing.multiple ?? 1)}` : ''}`,
+                      value: `${MK.minOrder(listing.minOrderQty, unitWithCount(listing.minOrderQty, listing.unit))}${(listing.multiple ?? 1) > 1 ? `\u00A0·\u00A0${MK.multiples(listing.multiple ?? 1)}` : ''}`,
                     },
                   ]
                 : []),
