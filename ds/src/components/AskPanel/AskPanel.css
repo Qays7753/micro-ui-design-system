@@ -24,11 +24,14 @@
 }
 
 /* The lead cluster: the chip shrinks with its ellipsis (its own
-   min-inline-size: 0) when the row is tight; the symbol never flexes. */
+   min-inline-size: 0) when the row is tight; the symbol never flexes.
+   The symbol-chip gap rides layout.chip-gap — the chip-row token (8),
+   the region's own semantic: it is a chip cluster beside the symbol,
+   not free spacing (ds-dup keeps one identity per component). */
 .mds-ask-panel-header-lead {
   display: flex;
   align-items: center;
-  gap: var(--mds-space-8);
+  gap: var(--mds-layout-chip-gap);
   min-inline-size: 0;
 }
 

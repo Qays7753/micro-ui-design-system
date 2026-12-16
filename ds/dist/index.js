@@ -1192,7 +1192,10 @@ const dr = {
   "lab.h.reviewCompose": { kind: "title", text: "تركيب شاشة المراجعة" },
   // ------------------------------------------------------------------ B6 Ask
   "ask.title": { kind: "title", text: "اسأل مايكرو" },
-  "ask.askMicro": { kind: "badge", text: "اكتب سؤالك لمايكرو" },
+  // screen-reader لا badge: مدخل القارئ هو aria-label لمربع الكتابة (AskPanel.tsx)،
+  // قناة القارئ الحقيقية كجيرانه ask.you وask.microPrefix — بلا سقف كلمات
+  // لأنه ليس شارة مرسومة أصلاً (بقي التصنيف القديم من عهد «اسأل Micro»).
+  "ask.askMicro": { kind: "screen-reader", text: "اكتب سؤالك لمايكرو" },
   "ask.contextPrefix": { kind: "help", text: "تسأل عن: {context}" },
   "ask.you": { kind: "screen-reader", text: "أنت:" },
   "ask.notSent": { kind: "error", text: "لم يُرسل" },

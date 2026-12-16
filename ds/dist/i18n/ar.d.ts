@@ -5799,7 +5799,7 @@ export declare const ar: {
         readonly text: "اسأل مايكرو";
     };
     'ask.askMicro': {
-        readonly kind: "badge";
+        readonly kind: "screen-reader";
         readonly text: "اكتب سؤالك لمايكرو";
     };
     'ask.contextPrefix': {

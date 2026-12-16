@@ -14,18 +14,18 @@ dist/assets/plex-arabic-400-LKaNGYxW.woff2     48.55 kB
 dist/assets/plex-arabic-500-CI4p0xhr.woff2     51.68 kB
 dist/assets/plex-arabic-600-l3E0dGFD.woff2     52.14 kB
 dist/assets/rubik-var-B1pdkv-F.woff2           56.40 kB
-dist/assets/index-CuO6X9Hp.css                332.93 kB │ gzip:  44.41 kB
-dist/assets/index-Dpizgbom.js               1,409.49 kB │ gzip: 375.24 kB
+dist/assets/index-DmLP4nnr.css                332.94 kB │ gzip:  44.42 kB
+dist/assets/index-jrG-LFtk.js               1,409.50 kB │ gzip: 375.24 kB
 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 4.13s
+✓ built in 4.01s
 
 PWA v2.0.0
 mode      generateSW
-precache  38 entries (2432.80 KiB)
+precache  38 entries (2432.82 KiB)
 files generated
   dist/sw.js
   dist/workbox-9c191d2f.js
