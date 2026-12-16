@@ -9,10 +9,16 @@
  * القاعدة 3.5-1: الشاشة الخارجة pointer-events:none — لا تعترض اللمس.
  * الالتقاط بالنمط الموثق «adjusting state on prop change» — تعديل حالة
  * وقت الرسم بلا مراجع، فيصير الرسم التالي يحمل الطبقتين معًا.
+ *
+ * البند 120 (نمط #34 — درع المكتبة): كروميوم يولّد بعد كل لمسة نقرة
+ * مصنّعة، ولمسة زر «رجوع» على الشاشة الخارجة تصل نقرتها إلى بلاطة في
+ * الشاشة الداخلة فتفتحها. درع المكتبة useGhostClickShield على الطبقة
+ * الداخلة يبتلع كل نقرة بلا زوج هبوطها على طبقتها (نمط شواهد Sheet).
  */
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { createContext, useContext } from 'react';
+import { useGhostClickShield } from '@micro/ds';
 import type { NavKind } from '../state/types';
 import { MOTION } from './tokens';
 
@@ -82,6 +88,9 @@ export function ScreenPresence({
   }, [leaving, labScale]);
 
   const enterAttr = navCount === 0 ? 'idle' : ENTER_ATTR[navKind];
+  // البند 120: الدرع مسلّح في نافذة الانتقال وحدها («حتى تستقر») —
+  // الطبقة الخارجة ما زالت معلّقة والمصنّعة تلحق اللمسة فوراً
+  const ghostShield = useGhostClickShield(Boolean(leaving));
   return (
     <div className="sim-screen-host">
       {leaving ? (
@@ -93,7 +102,7 @@ export function ScreenPresence({
           <PinnedScreenContext.Provider value={leaving.key}>{children}</PinnedScreenContext.Provider>
         </div>
       ) : null}
-      <div className="sim-screen-layer" data-ds-screen={enterAttr}>
+      <div ref={ghostShield} className="sim-screen-layer" data-ds-screen={enterAttr}>
         {children}
       </div>
     </div>
