@@ -171,7 +171,7 @@ function AskPanelGarden() {
   // removes and remounts the sample at once. A6 adds the K2 states:
   // busy (the stop button + the busy header), onHistory (the header's
   // history button), suggestions under the LAST answer, offline, and
-  // the presentation="screen" depth. 117 adds the K2.2 motion states:
+  // the depth. 117 adds the K2.2 motion states:
   // open (the welcome cycle) → rest, busy (the think rotation), and
   // reduced motion (the opacity pulse).
   const [sampleKey, setSampleKey] = useState(0);
@@ -242,7 +242,7 @@ function AskPanelGarden() {
           <AskPanel
             key={'screen-' + screenKey}
             label="المالية · ورشة الياسمين للخياطة · مالك"
-            presentation="screen"
+           
             value={echoScreen}
             busy={screenBusy}
             onHistory={() => setScreenBusy((b) => !b)}
@@ -263,7 +263,7 @@ function AskPanelGarden() {
       {/* K2.2 (117) — the header symbol's motion states: open (the welcome
           cycle) → rest, busy (the think rotation), reduced motion. The
           screen specimen above already carries the symbol too (every
-          presentation="screen" panel does); these rows stage each state
+          panel does); these rows stage each state
           of the table so the motion is inspectable on its own. */}
       <div className="lab-row lab-row--full"><span className="lab-label">K2.2 فتح: دورة ترحيب واحدة (motion.brand.welcome) ثم راحة — مرة لكل فتح</span>
         <div className="lab-sheet-stage">
@@ -277,7 +277,7 @@ function AskPanelGarden() {
           <AskPanel
             key={'welcome-' + welcomeKey}
             label="المالية · ورشة الياسمين للخياطة · مالك"
-            presentation="screen"
+           
             onDismiss={() => setWelcomeKey((k) => k + 1)}
           >
             <AskUserMessage label="كم بعت هذا الأسبوع؟" />
@@ -292,7 +292,7 @@ function AskPanelGarden() {
           <AskPanel
             key={'think-' + thinkKey}
             label="المالية · ورشة الياسمين للخياطة · مالك"
-            presentation="screen"
+           
             busy={thinkBusy}
             onStop={() => setThinkBusy(false)}
             onDismiss={() => setThinkKey((k) => k + 1)}
@@ -313,7 +313,7 @@ function AskPanelGarden() {
           <AskPanel
             key={'pulse-' + pulseKey}
             label="المالية · ورشة الياسمين للخياطة · مالك"
-            presentation="screen"
+           
             busy={pulseBusy}
             onStop={() => setPulseBusy(false)}
             onDismiss={() => setPulseKey((k) => k + 1)}

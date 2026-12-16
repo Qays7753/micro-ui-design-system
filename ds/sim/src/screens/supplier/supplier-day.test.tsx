@@ -57,12 +57,12 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    // صفوف الورقة أزرار عادية (onClick) — نقرة حقيقية.
-    fireEvent.click(screen.getByText('التغليف والتعبئة').closest('button')!);
+    // صفوف الورقة ObjectRow (usePress) — ضغط أحداث المؤشر كالرحلات.
+    await press(screen.getByText('التغليف والتعبئة').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    fireEvent.click(screen.getByText('أكواب وأوعية').closest('button')!);
+    await press(screen.getByText('أكواب وأوعية').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
@@ -137,11 +137,11 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    fireEvent.click(screen.getByText('التغليف والتعبئة').closest('button')!);
+    await press(screen.getByText('التغليف والتعبئة').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    fireEvent.click(screen.getByText('أكواب وأوعية').closest('button')!);
+    await press(screen.getByText('أكواب وأوعية').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });

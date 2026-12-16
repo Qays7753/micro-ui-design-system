@@ -280,6 +280,53 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     });
   });
 
+  test('M-03/M-05: خلية «يوصّل إلى» تفتح ورقة الفلتر — مربعات مكتبية بعدادات والصفرية معطلة آخراً وزر «عرض N» يطبق', async () => {
+    await enterOwner();
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!;
+    await press(tab);
+    // بلاطة قسم إلى M-03 — البلاطة onClick (ق1: بلاطات QuickActions
+    // تفتح بأثر رجعي click لا بأحداث المؤشر وحدها في jsdom).
+    fireEvent.click(screen.getByText('التغليف').closest('button')!);
+    await settleTransition();
+    expect(document.querySelector('[data-sim-screen-body="marketCategory"]')).toBeTruthy();
+    // خلية «يوصّل إلى» (بلا قائمة — متعدد) تفتح ورقة M-05 (البند 112).
+    const cell = [...document.querySelectorAll('button.mds-filter-cell')].find((b) => b.textContent?.includes('يوصّل إلى'))!;
+    await press(cell);
+    await settleTransition();
+    // الصفوف: مربع مكتب في البداية والقيمة ثم العدد «(N)» في النهاية.
+    const rows = [...document.querySelectorAll('.sim-filter-row')];
+    expect(rows.length).toBeGreaterThan(5);
+    expect(document.querySelectorAll('.sim-filter-row .mds-checkbox').length).toBe(rows.length);
+    expect(document.querySelectorAll('.sim-filter-row__count').length).toBe(rows.length);
+    // القيم الصفرية معطلة آخر القائمة — بيانات اليوم تغطي «يوصّل إلى
+    // الكل» كل مدينة، فالتحقق شرطي: إن وُجد صف صفري فهو معطّل وكل ما
+    // بعده صفري (لا صف فعّال بعده).
+    const counts = rows.map((r) => r.querySelector('.sim-filter-row__count')!.textContent ?? '');
+    const firstZero = counts.findIndex((t) => t === '(0)');
+    if (firstZero >= 0) {
+      const zeroRow = rows[firstZero]!;
+      expect(zeroRow.querySelector('.mds-checkbox--disabled')).toBeTruthy();
+      expect(counts.slice(firstZero).every((t) => t === '(0)')).toBe(true);
+    }
+    // اختيار قيمة فعالة: يحدّث زر «عرض {N} إعلاناً» بعددها ثم يطبق ويغلق.
+    const activeRow = rows.find((r) => !r.className.includes('--zero'))!;
+    const activeLabel = activeRow.querySelector('.mds-checkbox-label')!.textContent ?? '';
+    const activeCount = activeRow.querySelector('.sim-filter-row__count')!.textContent ?? '';
+    fireEvent.click(activeRow.querySelector('.mds-checkbox')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 80));
+    });
+    const applyBtn = screen.getAllByRole('button').find((b) => new RegExp(`^عرض .*إعلان`).test(b.textContent ?? ''))!;
+    expect(applyBtn.textContent).toContain(activeCount.slice(1, -1));
+    void activeLabel;
+    await press(applyBtn);
+    await settleTransition();
+    // الورقة أغلقت والفلتر مطبق: الخلية تحمل قيمتها المختارة.
+    expect(document.querySelector('.sim-filter-row')).toBeNull();
+    const cellAfter = [...document.querySelectorAll('button.mds-filter-cell')].find((b) => b.textContent?.includes('يوصّل إلى'))!;
+    expect(cellAfter.textContent).not.toBe('يوصّل إلى');
+  });
+
   test('المجموعة 3: لوحة الحساب (مربع الحساب وحده) — مشاريع المالك وإخفاء المبالغ والإعدادات والخروج والإصدار', async () => {
     await enterOwner();
     // المجموعة 3 (§5.1) مع 115/K4: زر القائمة يفتح اللوحة الجانبية
