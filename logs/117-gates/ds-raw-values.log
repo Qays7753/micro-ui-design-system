@@ -1,0 +1,5 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS ds-raw-values/no-raw-values | 677 files scanned, 2 allowlisted (reason + refs in config.json)
+PASS ds-raw-values/allowlisted | ds/src/components/ListingCard/ListingCard.css:475 '8px' — السوق 2.1.1 ق5؛ size.listing-card-text-min؛ space-8/space-4؛ قياس المحركين في تقرير A9
+PASS ds-raw-values/allowlisted | ds/src/components/ListingCard/ListingCard.css:475 '4px' — السوق 2.1.1 ق5؛ size.listing-card-text-min؛ space-4
+total: 3 ok, 0 failed
