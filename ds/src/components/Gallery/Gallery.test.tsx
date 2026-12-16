@@ -1,4 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { Gallery } from './Gallery';
@@ -57,6 +59,27 @@ describe('Gallery viewer (ADDENDUM §1.2)', () => {
     const dlg = screen.getByRole('dialog');
     expect(dlg.getAttribute('aria-label')).toBe(ar['editor.photos'].text);
     expect(dlg.getAttribute('data-ds-sheet-level')).toBe('2');
+  });
+
+  it('130: the bg and the bars SAY their layer order with tokens — the close button rides above the background (layer.content vs layer.bars)', () => {
+    // jsdom does not load the component CSS, so the proof here is the
+    // contract the CSS pins: the rules exist IN THE SOURCE with exactly
+    // the layer tokens (the engine hit-test proves the paint order live
+    // — scripts-local/probe-130-sim.py, both engines).
+    const css = readFileSync(join(__dirname, 'Gallery.css'), 'utf8');
+    const bgBlock = css.split('.mds-gallery-viewer-bg {')[1].split('}')[0];
+    expect(bgBlock).toContain('z-index: var(--mds-layer-content)');
+    const topBlock = css.split('.mds-gallery-viewer-topbar {')[1].split('}')[0];
+    expect(topBlock).toContain('z-index: var(--mds-layer-bars)');
+    const bottomBlock = css.split('.mds-gallery-viewer-bottombar {')[1].split('}')[0];
+    expect(bottomBlock).toContain('z-index: var(--mds-layer-bars)');
+    // and the DOM keeps the bars AFTER the bg (both paint in the same
+    // stacking context; the tokens break the tie above it).
+    render(<Gallery items={FOUR} value={1} mode="viewer" onDismiss={() => {}} />);
+    const viewer = document.querySelector('.mds-gallery-viewer') as HTMLElement;
+    const classes = [...viewer.children].map((c) => (c as HTMLElement).className);
+    expect(classes.indexOf('mds-gallery-viewer-bg')).toBeLessThan(classes.indexOf('mds-gallery-viewer-topbar'));
+    expect(screen.getByRole('button', { name: ar['gallery.close'].text })).not.toBeNull();
   });
 
   it('the counter reads «2 / 4» and the close button names itself', () => {

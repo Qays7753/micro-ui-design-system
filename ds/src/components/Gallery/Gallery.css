@@ -161,10 +161,14 @@
   to { opacity: 0; }
 }
 
-/* toast-bg, full opacity, no transparency (§1.2 item 2). */
+/* toast-bg, full opacity, no transparency (§1.2 item 2). 130 (البند 130):
+   the layer ORDER is said with the layer tokens, not left to DOM order —
+   the bg paints at layer.content and the bars at layer.bars, so the
+   close button can never end up UNDER the background on any engine. */
 .mds-gallery-viewer-bg {
   position: absolute;
   inset: 0;
+  z-index: var(--mds-layer-content);
   background-color: var(--mds-color-toast-bg);
 }
 
@@ -173,8 +177,10 @@
 .mds-gallery-viewer-topbar {
   /* DOM order puts this bar after the stage/bottombar (the close button's
      press unmounts the viewer — probing it LAST); order restores the
-     visual place at the top. */
+     visual place at the top. 130: the bar rides ABOVE the background by
+     its layer token (layer.bars), not by DOM luck. */
   order: -1;
+  z-index: var(--mds-layer-bars);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -248,6 +254,8 @@
   padding-block-end: env(safe-area-inset-bottom);
   flex: none;
   position: relative;
+  /* 130: same layer token as the top bar — both bars above the bg. */
+  z-index: var(--mds-layer-bars);
 }
 
 @media (prefers-reduced-motion: reduce) {
