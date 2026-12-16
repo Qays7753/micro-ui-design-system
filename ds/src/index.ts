@@ -99,3 +99,8 @@ export * from './components/ReviewCard';
  * prop and the landed light rides the `landed` props. */
 export { usePresence, PRESENCE_ENTER_TOTAL, PRESENCE_LEAVE_MS } from './motion/use-presence';
 export type { PresenceState, PresenceApi, PresenceOpts } from './motion/use-presence';
+/* 120 (نمط #34): درع النقرة المصنّعة على طبقات دخول الشاشات — كروميوم
+ * يولّد بعد كل لمسة نقرة تلحقها، ولمسة الشاشة الخارجة تصل نقرتها على
+ * الطاشة الداخلة فتفتح ما تحتها. الدرع يبتلع كل نقرة بلا زوج هبوطها
+ * على طبقتها (نمط شواهد Sheet #17 محصوراً بالطبقة). */
+export { useGhostClickShield } from './motion/use-ghost-click-shield';

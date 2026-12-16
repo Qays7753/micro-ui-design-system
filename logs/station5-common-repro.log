@@ -1,0 +1,124 @@
+
+ RUN  v5.1.2 /home/z/my-project/micro-ui-design-system/ds/sim
+
+stderr | src/screens/common/common.test.tsx > S-مراجع — الشاشات المشتركة (خطة 1.4) > G-01/V-04: الزائر ينشئ حسابًا فيختار استعماله ويبني مشروعه بسرعة
+In HTML, <div> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  ...
+    <div className="sim-app si..." style={{}} data-sim-app="ready" data-sim-font={undefined} data-sim-dev-bar={undefined}>
+      <SymbolArrivalGate>
+      <main className="sim-shell-..." data-sim-screen="market">
+        <ScreenPresence screenKey="market" navKind="tab" labScale={1}>
+          <div className="sim-screen...">
+            <div className="sim-screen..." data-ds-screen="idle">
+              <ScreenRouter>
+                <GuestMarket>
+                  <GuestShell className="sim-screen..." data-sim-screen-body="market">
+                    <div ref={undefined} id={undefined} style={undefined} className="mds-guest-..." ...>
+                      <header>
+                      <div className="mds-guest-..." ref={{...}}>
+                        <h1>
+                        <div>
+                        <div>
+                        <GuestDelivery>
+                          <DriverFileBody driver={{id:"D-1042", ...}} guest={true}>
+                            <div className="sim-entity...">
+                              <EntityMark>
+                              <div className="sim-entity...">
+                                <p>
+>                               <p className="sim-entity-header__rating">
+                                  <RatingStars mode="display" value={4.8}>
+>                                   <div
+>                                     ref={undefined}
+>                                     id={undefined}
+>                                     style={undefined}
+>                                     className="mds-rating-stars mds-rating-stars--display"
+>                                     data-ds-check="rating-stars"
+>                                     role="img"
+>                                     aria-label="4.8 من 5"
+>                                   >
+                                  ...
+                                ...
+                            ...
+      ...
+    ...
+
+<p> cannot contain a nested <div>.
+See this log for the ancestor stack trace.
+
+stderr | src/screens/common/common.test.tsx > S-مراجع — الشاشات المشتركة (خطة 1.4) > G-02: نص المسؤولية عند أول «راجع الطلب» ثم لا يتكرر
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/common/common.test.tsx > S-مراجع — الشاشات المشتركة (خطة 1.4) > G-02: نص المسؤولية عند أول «راجع الطلب» ثم لا يتكرر
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+ ✓ src/screens/common/common.test.tsx (4 tests) 4118ms
+   ✓ S-مراجع — الشاشات المشتركة (خطة 1.4) (4)
+     ✓ G-01/V-04: الزائر ينشئ حسابًا فيختار استعماله ويبني مشروعه بسرعة 1007ms
+     ✓ G-02: نص المسؤولية عند أول «راجع الطلب» ثم لا يتكرر 977ms
+     ✓ G-05: من لوحة الحساب إلى «جرّب الإشعار» بإشعار حقيقي يصل المركز 383ms
+     ✓ G-06/G-07: البلاغ يسجل لدى الإدارة — وبلا اتصال يفشل ويبقى بأعد المحاولة 1750ms
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/common/common.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "G-02: نص المسؤولية عند أول «راجع الطلب» ثم لا يتكرر". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/common/common.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "G-02: نص المسؤولية عند أول «راجع الطلب» ثم لا يتكرر". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+     Errors  2 errors
+   Start at  15:45:19
+   Duration  5.77s (tests 73%, transform 10%, import 8%, environment 7%, setup 1%)
+
