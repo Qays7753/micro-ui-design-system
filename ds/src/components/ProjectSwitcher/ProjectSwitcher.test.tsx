@@ -99,120 +99,19 @@ describe('ProjectSwitcher subject and target (ACCOUNT-PANEL-1.0 §ج, أ16)', ()
   });
 });
 
-describe('ProjectSwitcher appearance="bar" (MAIN-SCREENS-1.1 §1.2/§1.5, unit ج3)', () => {
-  it('renders the bar tile + mark + two lines, and NO caret (§1.2: «بلا سهم»)', () => {
-    const { container } = render(
-      <ProjectSwitcher label={NAME} caption={ROLE} appearance="bar" onPress={() => {}} />,
-    );
-    expect(container.querySelector('.mds-project-switcher-tile')).not.toBeNull();
-    expect(container.querySelector('.mds-entity-mark')).not.toBeNull();
-    expect(container.querySelector('.mds-project-switcher-name')?.textContent).toBe(NAME);
-    expect(container.querySelector('.mds-project-switcher-role')?.textContent).toBe(ROLE);
-    expect(container.querySelector('.mds-project-switcher-caret')).toBeNull();
-    expect(ProjectSwitcherStates).toContain('barAppearance');
-  });
-
-  it('carries the panel-entry aria contract (§1.5) — haspopup dialog + expanded', () => {
-    const { container, rerender } = render(
-      <ProjectSwitcher label={NAME} caption={ROLE} appearance="bar" onPress={() => {}} />,
-    );
-    const btn = container.querySelector('.mds-project-switcher') as HTMLElement;
-    expect(btn.getAttribute('aria-haspopup')).toBe('dialog');
-    expect(btn.getAttribute('aria-expanded')).toBeNull();
-    rerender(
-      <ProjectSwitcher label={NAME} caption={ROLE} appearance="bar" expanded onPress={() => {}} />,
-    );
-    expect((btn as HTMLElement).getAttribute('aria-expanded')).toBe('true');
-  });
-
-  it('names itself «{line1}، {line2}. الحساب والإعدادات» and the dot adds the other-interface phrase (§1.5)', () => {
-    const { container, rerender } = render(
-      <ProjectSwitcher label={NAME} caption={ROLE} appearance="bar" onPress={() => {}} />,
-    );
-    const btn = container.querySelector('.mds-project-switcher') as HTMLElement;
-    const plain = ar['account.entryName'].text
-      .replaceAll('{line1}', NAME)
-      .replaceAll('{line2}', ROLE);
-    expect(btn.getAttribute('aria-label')).toBe(plain);
-    // without the dot: no dot element at all (§1.2)
-    expect(container.querySelector('.mds-project-switcher-dot')).toBeNull();
-    rerender(
-      <ProjectSwitcher label={NAME} caption={ROLE} appearance="bar" unread onPress={() => {}} />,
-    );
-    const withDot = ar['account.entryNameUnread'].text.replaceAll('{name}', plain);
-    expect((btn as HTMLElement).getAttribute('aria-label')).toBe(withDot);
-    expect(container.querySelector('.mds-project-switcher-dot')).not.toBeNull();
-    expect(ProjectSwitcherStates).toContain('barUnread');
-  });
-
-  it('the default appearance is untouched: no tile, no aria-label, the caret rule intact', () => {
+describe('ProjectSwitcher after A13 (the bar box deleted — K4: the panel entry is the menu button)', () => {
+  it('the default form carries NO own aria-label and the deleted box leaves no traces', () => {
     const { container } = render(
       <ProjectSwitcher label={NAME} caption={ROLE} locked onPress={() => {}} />,
     );
     const btn = container.querySelector('.mds-project-switcher') as HTMLElement;
+    expect(btn.getAttribute('aria-label')).toBeNull();
     expect(container.querySelector('.mds-project-switcher-tile')).toBeNull();
     expect(container.querySelector('.mds-project-switcher-dot')).toBeNull();
-    expect(btn.getAttribute('aria-label')).toBeNull();
-    expect(btn.getAttribute('aria-haspopup')).toBeNull();
     expect(container.querySelector('.mds-project-switcher-caret')).toBeNull();
-  });
-
-  it('the tile is a drawn 40 box inside the 48 touch (§1.1/§1.5): geometry by tokens in the CSS', () => {
     const css = readFileSync(join(__dirname, 'ProjectSwitcher.css'), 'utf8');
-    expect(css).toContain('height: var(--mds-size-bar-button)');
-    expect(css).toContain('inset-inline: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2)');
-    expect(css).toContain('box-sizing: border-box');
-    expect(css).toContain('border: var(--mds-border-hairline) solid var(--mds-color-surface-edge)');
-    expect(css).toContain('border-radius: var(--mds-radius-md)');
-    expect(css).toContain('background-color: var(--mds-color-surface-pressed)');
-    expect(css).toContain('scale(var(--mds-motion-press-scale-surface))');
-    expect(css).toContain('min-height: var(--mds-size-touch-min)');
-  });
-
-  it('the other-interface dot is drawn from its own tokens (§1.2): size, role, ring, position', () => {
-    const css = readFileSync(join(__dirname, 'ProjectSwitcher.css'), 'utf8');
-    expect(css).toContain('width: var(--mds-size-dot-unread)');
-    expect(css).toContain('background-color: var(--mds-role-dot-unread)');
-    expect(css).toContain('box-shadow: 0 0 0 var(--mds-size-dot-unread-ring) var(--mds-color-surface)');
-    expect(css).toContain('inset-inline-end: calc(-1 * var(--mds-size-dot-unread-ring))');
-  });
-
-  it('the settled DOM never carries the fit measurer — the 200% yield decides out of the flow', () => {
-    const { container } = render(
-      <ProjectSwitcher label={NAME} caption={ROLE} appearance="bar" onPress={() => {}} />,
-    );
-    expect(container.querySelector('.mds-project-switcher-measure')).toBeNull();
-    expect(container.querySelector('.mds-project-switcher-role')).not.toBeNull();
-    expect(ProjectSwitcherStates).toContain('barFont200');
-  });
-
-  it('the bar presses on the tile with the wide square\'s own scale (§1.1)', () => {
-    const onPress = vi.fn();
-    const { container } = render(
-      <ProjectSwitcher label={NAME} caption={ROLE} appearance="bar" onPress={onPress} />,
-    );
-    const btn = container.querySelector('.mds-project-switcher') as HTMLElement;
-    fireEvent.pointerDown(btn, { pointerId: 1, clientX: 5, clientY: 5 });
-    fireEvent.pointerUp(btn, { pointerId: 1 });
-    expect(onPress).toHaveBeenCalledTimes(1);
-  });
-
-  it('the bar\'s text paints ABOVE the positioned tile — never an empty account box (the repair round)', () => {
-    const css = readFileSync(join(__dirname, 'ProjectSwitcher.css'), 'utf8');
-    // the tile is a positioned layer with a surface fill; a STATIC text
-    // column painted under it (the account box rendered empty — no name,
-    // no role). IconButton's own discipline (ج2) applies verbatim: the
-    // tile is the FIRST positioned child, so positioning the text
-    // (a later sibling) wins the paint by tree order.
-    const textRule = css.match(
-      /\.mds-project-switcher--bar \.mds-project-switcher-text \{[^}]*\}/s,
-    )?.[0] ?? '';
-    expect(textRule).toContain('position: relative');
-    // the tile keeps its own discipline: no z-index of its own, still
-    // transparent to pointer events (the box, not the tile, is the hit)
-    const tileRule = css.match(/\.mds-project-switcher-tile \{[^}]*\}/s)?.[0] ?? '';
-    expect(tileRule).not.toMatch(/z-index/);
-    expect(tileRule).toContain('pointer-events: none');
+    expect(css).not.toContain('--bar');
+    expect(css).not.toContain('switcher-tile');
   });
 });
 

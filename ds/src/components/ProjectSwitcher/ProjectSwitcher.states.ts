@@ -6,10 +6,7 @@
  * without it (single project + single role), plus the account-panel
  * entry axes: the person subject (ب1's personal roles) and the panel
  * target (the caret always shows — ب1: «السهم ظاهر، لأن اللوحة فيها
- * إعداداته»), and the main screens' bar appearance (ج3): the account
- * box tile at rest, with the other-interface dot, the person subject
- * with and without the photo, and the font-200% yield (the role line
- * drops by measured fit — the box keeps its 40 tile).
+ * إعداداته»).
  */
 export const ProjectSwitcherStates = [
   'default',
@@ -19,10 +16,6 @@ export const ProjectSwitcherStates = [
   'singleRoleNoCaret',
   'subjectPerson',
   'targetPanel',
-  'barAppearance',
-  'barUnread',
-  'barNoPhoto',
-  'barFont200',
 ] as const;
 
 export type ProjectSwitcherStateId = (typeof ProjectSwitcherStates)[number];

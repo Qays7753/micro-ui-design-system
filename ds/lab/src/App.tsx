@@ -836,7 +836,6 @@ export function App() {
      lab proves in both directions: the toggle flips it). */
   const [accountUnread, setAccountUnread] = useState(true);
   /* The project-switcher section's own bar garden dot (its own toggle). */
-  const [barUnread, setBarUnread] = useState(true);
   const accountRef = useRef<SidePanelHandle | null>(null);
   useEffect(() => {
     if (!accountOpen) return;
@@ -845,7 +844,6 @@ export function App() {
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, [accountOpen]);
-  const accountSubject = accountRole === 'owner' ? 'project' : 'person';
   const accountName =
     accountRole === 'owner' ? projects[accountProject] : accountRole === 'driver' ? drivers[0] : parties[0];
   const accountCaption =
@@ -858,26 +856,25 @@ export function App() {
      screen (the bar, the content, and the panel). */
   const accountScreen = (
     <>
-              {/* ج4: the live account screen rides the MAIN bar — the grown
-                  start slot carries the account box (which fills it), the
-                  bell and Ask ride the flush pair. */}
+              {/* ج4: the live account screen rides the MAIN bar — the menu
+                  button opens the panel (K4/A13), the bell and Ask ride the
+                  flush pair. */}
               <ContextBar label={t('lab.h.contextBar')} variant="main">
-                {/* ج3 (MAIN-SCREENS-1.1 §1.2/§5.1): the main screens' account
-                    box — appearance="bar" IS the panel's entry (the flexible
-                    tile, no caret, the other-interface dot, the dialog
-                    semantics). The panel exits from the box's own side. */}
-                <ProjectSwitcher
-                  label={accountName}
-                  caption={accountCaption}
-                  subject={accountSubject}
-                  src={accountSubject === 'person' && accountPhoto ? accountPhotoSrc : undefined}
-                  appearance="bar"
-                  unread={accountUnread}
-                  expanded={accountOpen}
+                {/* K4 (A13 حذف مربع الحساب — القرار 47/N4): مدخل اللوحة
+                    صار زر القائمة — بلاطة بلمس 48 وhaspopup وexpanded
+                    بالنقطة غير المقروءة عليه بالشكل نفسه، والهوية كلها
+                    في رأس اللوحة (21.1). */}
+                <IconButton
+                  variant="secondary"
+                  label="القائمة"
+                  aria-haspopup="dialog"
+                  aria-expanded={accountOpen}
                   onPress={() => setAccountOpen(true)}
                   data-ds-check="side-panel-entry"
-                />
-                <NotificationsButton value={notifUnread} onPress={() => setNotifOpen(true)} />
+                >
+                  <MenuIcon />
+                  {accountUnread ? <span className="lab-bell-dot" aria-hidden="true" /> : null}
+                </IconButton>                <NotificationsButton value={notifUnread} onPress={() => setNotifOpen(true)} />
               </ContextBar>
               {/* 81 (DIAGNOSIS): the sub bar's own account-box row — the
                   settings screens' shape: the back IconButton and the box
@@ -891,18 +888,17 @@ export function App() {
                 <IconButton label={t('sr.back')} onPress={() => setToastText(t('button.back'))}>
                   <BackIcon />
                 </IconButton>
-                <ProjectSwitcher
-                  label={accountName}
-                  caption={accountCaption}
-                  subject={accountSubject}
-                  src={accountSubject === 'person' && accountPhoto ? accountPhotoSrc : undefined}
-                  appearance="bar"
-                  unread={accountUnread}
-                  expanded={accountOpen}
+                <IconButton
+                  variant="secondary"
+                  label="القائمة"
+                  aria-haspopup="dialog"
+                  aria-expanded={accountOpen}
                   onPress={() => setAccountOpen(true)}
                   data-ds-check="side-panel-entry"
-                />
-              </ContextBar>
+                >
+                  <MenuIcon />
+                  {accountUnread ? <span className="lab-bell-dot" aria-hidden="true" /> : null}
+                </IconButton>              </ContextBar>
               <div className="lab-account-behind">
                 <Surface>
                   <ObjectRow label={parties[0]} caption={t('row.sampleCaption')} value="1,245.750" trailing={t('row.sampleTime')} />
@@ -3033,13 +3029,12 @@ export function App() {
         <section className="lab-section" id="context-bar">
           <h2 className="lab-title">{t('lab.h.contextBar')}<span className="lab-tech">{t('title.contextBar')}</span></h2>
           {/* ج4 (MAIN-SCREENS-1.1 §1.2): the MAIN screens' bar — variant="main":
-              the account box fills the row's remaining width (the grown
-              start slot), the touch boxes sit FLUSH (the visual 8 between
-              tiles is the pair of 4 tile insets — §1.5: 192+48+48 = 288 on
-              320), the bell rides its ج2 secondary tile with the unread
-              dot on the tile's top-START corner (§1.2.2), and NO PageHeader
-              rides the main screens (§1.2 — the box IS the identity). The
-              dot's own toggle proves the unread axis both ways. */}
+              the menu button (K4/A13: the panel's entry after the account
+              box deletion) starts the row, the touch boxes sit FLUSH, the
+              bell rides its ج2 secondary tile with the unread dot on the
+              tile's top-START corner (§1.2.2), and NO PageHeader rides the
+              main screens (§1.2). The dot's own toggle proves the unread
+              axis both ways. */}
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('state.mainScreens')}</span>
             <div className="lab-bar-stage">
@@ -3049,14 +3044,17 @@ export function App() {
                 caption={barCaption}
                 data-ds-check="context-bar-main"
                 leading={
-                  <ProjectSwitcher
-                    label={projects[0]}
-                    caption={t('role.owner')}
-                    appearance="bar"
-                    unread={bellUnread}
+                  <IconButton
+                    variant="secondary"
+                    label="القائمة"
+                    aria-haspopup="dialog"
+                    aria-expanded={accountOpen}
                     onPress={() => setAccountOpen(true)}
                     data-ds-check="side-panel-entry"
-                  />
+                  >
+                    <MenuIcon />
+                    {bellUnread ? <span className="lab-bell-dot" aria-hidden="true" /> : null}
+                  </IconButton>
                 }
                 trailing={
                   <>
@@ -3159,60 +3157,6 @@ export function App() {
               onPress={() => setProjectOpen(true)}
             />
           </div>
-          {/* ج3 (MAIN-SCREENS-1.1 §1.2): the account box — appearance="bar" in
-              the main-screen bar itself (ج4's variant="main"): the flexible
-              tile fills the row's remaining width, no caret, the
-              other-interface dot, and the press opens the account panel
-              (§1.2/§5.1). The dot's own toggle proves it in both directions. */}
-          <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('state.accountBar')}</span>
-            <div className="lab-bar-stage">
-              <ContextBar
-                variant="main"
-                label={t('lab.h.contextBar')}
-                leading={
-                  <ProjectSwitcher
-                    label={projects[0]}
-                    caption={t('role.owner')}
-                    appearance="bar"
-                    unread={barUnread}
-                    expanded={accountOpen}
-                    onPress={() => setAccountOpen(true)}
-                    data-ds-check="side-panel-entry"
-                  />
-                }
-                trailing={
-                  <>
-                    <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
-                    <AskButton onPress={() => setAskOpen(true)} />
-                  </>
-                }
-              />
-              <div className="lab-account-tools">
-                <Button variant="text" onClick={() => setBarUnread((v) => !v)}>{t('account.otherInterface')}</Button>
-              </div>
-            </div>
-          </div>
-          <div className="lab-row">
-            <span className="lab-label">{t('account.otherInterface')}</span>
-            <ProjectSwitcher
-              label={projects[1]}
-              caption={t('role.owner')}
-              appearance="bar"
-              unread
-              onPress={() => setAccountOpen(true)}
-            />
-          </div>
-          {/* The label-strong name line on the two-line column (§1.2) —
-              the person subject bar with and without the photo. */}
-          <div className="lab-row">
-            <span className="lab-label">{t('account.subjectPerson')}</span>
-            <ProjectSwitcher label={drivers[0]} caption={t('role.driver')} subject="person" src={DRIVER_PHOTO} appearance="bar" onPress={() => setAccountOpen(true)} />
-          </div>
-          <div className="lab-row">
-            <span className="lab-label">{t('account.state.noPhoto')}</span>
-            <ProjectSwitcher label={drivers[1]} caption={t('role.driver')} subject="person" appearance="bar" onPress={() => setAccountOpen(true)} />
-          </div>
         </section>
 
         {/* ---- SidePanel (ACCOUNT-PANEL-1.0 §ج + ب1–ب8, unit أ16): the
@@ -3239,24 +3183,6 @@ export function App() {
                 </DensityProvider>
               ) : accountScreen}
             </div>
-          </div>
-          {/* The entry states (§1.2): the bar anatomy's own axes — the
-              person subject with and without the photo, and the project
-              subject. MAIN-SCREENS 5.1: the account panel's ONLY entry is
-              the account box, so every state rides appearance="bar"
-              (the a16 target="panel" caret anatomy stays the default
-              appearance's own contract, covered by its unit tests). */}
-          <div className="lab-row">
-            <span className="lab-label">{t('account.subjectPerson')}</span>
-            <ProjectSwitcher label={drivers[0]} caption={t('role.driver')} subject="person" src={DRIVER_PHOTO} appearance="bar" onPress={() => setAccountOpen(true)} />
-          </div>
-          <div className="lab-row">
-            <span className="lab-label">{t('account.state.noPhoto')}</span>
-            <ProjectSwitcher label={drivers[0]} caption={t('role.driver')} subject="person" appearance="bar" onPress={() => setAccountOpen(true)} />
-          </div>
-          <div className="lab-row">
-            <span className="lab-label">{t('account.subjectProject')}</span>
-            <ProjectSwitcher label={projects[0]} caption={t('role.owner')} appearance="bar" unread onPress={() => setAccountOpen(true)} />
           </div>
           {/* The static specimen (the same stage discipline as the
               sheets): the full panel re-hosted inline at the phone
