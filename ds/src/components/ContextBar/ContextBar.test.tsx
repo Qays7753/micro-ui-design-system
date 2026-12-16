@@ -284,6 +284,47 @@ describe('ContextBar title+search box (DESIGN-STANDARD-4.0 K1.2/K1.3, A4)', () =
     expect(onRecentRemove).toHaveBeenCalledWith('فستان');
   });
 
+  it('121 (K1.3/القرار 62): recents and results STACK — the panel flows under the recents, the × of each row stays pressable', async () => {
+    const onRecentRemove = vi.fn();
+    const { container } = render(
+      <ContextBar
+        label="المالية"
+        search={search}
+        recent={['فستان', 'خمر']}
+        onRecentRemove={onRecentRemove}
+        results={
+          <div className="host-results">
+            <button type="button">امسح الكل</button>
+          </div>
+        }
+      />,
+    );
+    const box = container.querySelector('.mds-context-bar-box') as HTMLButtonElement;
+    fireEvent.pointerDown(box, { pointerId: 21 });
+      fireEvent.pointerUp(box, { pointerId: 21 });
+    const below = container.querySelector('.mds-context-bar-below') as HTMLElement;
+    const recent = container.querySelector('.mds-context-bar-recent') as HTMLElement;
+    const panel = container.querySelector('.mds-context-bar-panel') as HTMLElement;
+    expect(recent).not.toBeNull();
+    expect(panel).not.toBeNull();
+    /* 121: one stacking column — both blocks live in the same
+       below-column with the panel AFTER the recents. The CSS
+       (position:relative + the below flex column) makes DOM order the
+       visual order, so this order IS the stacking proof: the panel
+       starts where the recents end and can never cover them. */
+    expect(recent.parentElement).toBe(below);
+    expect(panel.parentElement).toBe(below);
+    expect([...below.children].indexOf(panel)).toBeGreaterThan([...below.children].indexOf(recent));
+    /* The recents stay fully visible with results shown — the × of the
+       first row rides INSIDE the recents block, pressable. */
+    const rows = container.querySelectorAll('.mds-context-bar-recent-row');
+    expect(rows.length).toBe(2);
+    const remove = rows[0].querySelector('.mds-context-bar-recent-remove') as HTMLButtonElement;
+    fireEvent.pointerDown(remove, { pointerId: 21 });
+      fireEvent.pointerUp(remove, { pointerId: 21 });
+    expect(onRecentRemove).toHaveBeenCalledWith('فستان');
+  });
+
   it('K1.3: the applied row shows the filtered screen — «بحث: {النص}» with the clear', async () => {
     const onClearApplied = vi.fn();
     const { container } = render(
