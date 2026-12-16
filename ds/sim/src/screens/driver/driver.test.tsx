@@ -167,7 +167,7 @@ test('D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفع
     await new Promise((r) => setTimeout(r, 120));
   });
   // الخروج ثم دخول السائق.
-  await press(document.querySelector('.mds-project-switcher')!);
+  await press(screen.getByRole('button', { name: 'القائمة' }));
   await press(screen.getByText('سجّل الخروج'));
   await act(async () => {
     await new Promise((r) => setTimeout(r, 250));
@@ -196,7 +196,7 @@ test('D-03/D-04 (إصلاح الأسلاك): بعد الإرسال المقدم�
   window.localStorage.setItem('micro-sim:v2', JSON.stringify({ version: 2, state: { driverApply: applyOf('review') } }));
   renderApp();
   await press(screen.getByText('ورشة الياسمين للخياطة'));
-  await press(document.querySelector('.mds-project-switcher')!);
+  await press(screen.getByRole('button', { name: 'القائمة' }));
   await press(screen.getByText('قدّم كسائق'));
   expect(screen.getByText('طلبك لدى الإدارة')).toBeTruthy();
   expect(screen.getByText('قيد المراجعة')).toBeTruthy();
@@ -206,7 +206,7 @@ test('D-03/D-04 (إصلاح الأسلاك): بعد الإرسال المقدم�
   window.localStorage.setItem('micro-sim:v2', JSON.stringify({ version: 2, state: { driverApply: applyOf('accepted') } }));
   renderApp();
   await press(screen.getByText('ورشة الياسمين للخياطة'));
-  await press(document.querySelector('.mds-project-switcher')!);
+  await press(screen.getByRole('button', { name: 'القائمة' }));
   await press(screen.getByText('قدّم كسائق'));
   expect(screen.getByText('أنت سائق في Micro')).toBeTruthy();
   expect(screen.getAllByText(/رقمك/).length).toBeGreaterThanOrEqual(1);

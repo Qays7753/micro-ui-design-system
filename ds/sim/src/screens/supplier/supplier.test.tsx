@@ -101,14 +101,9 @@ describe('SA7ج — المورد في مواصفة السوق (S-01)', () => {
     expect(screen.getByText(/تحتاج إجراء \(/)).toBeTruthy();
   });
 
-  test('القرار 56: مربع حساب المورد اسم عمله لا مشروع المالك، ورأس اللوحة كذلك', async () => {
+  test('القرار 56: رأس لوحة المورد اسم عمله لا مشروع المالك (115/K4 — مربع الحساب حُذف من الشريط)', async () => {
     await enterSupplier();
-    const box = document.querySelector('.mds-project-switcher') as HTMLElement | null;
-    expect(box).not.toBeNull();
-    expect(box!.textContent).toContain('مخبز الأصيل للجملة');
-    expect(box!.textContent).toContain('مورد');
-    expect(box!.textContent).not.toContain('ورشة الياسمين');
-    await press(box!);
+    await press(screen.getByRole('button', { name: 'القائمة' }));
     const head = await waitFor(() => {
       const el = document.getElementById('sim-account-panel-title');
       if (!el) throw new Error('panel head not mounted yet');

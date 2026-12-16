@@ -26,7 +26,8 @@ async function press(el: Element) {
   });
 }
 
-/** المالك أولًا ثم يفتح اللوحة من مربع الحساب. */
+/** المالك أولًا ثم يفتح اللوحة من زر القائمة (115/K4 — مربع الحساب
+ * حُذف من الشريط). */
 async function ownerPanel() {
   render(
     <SimProvider>
@@ -34,7 +35,7 @@ async function ownerPanel() {
     </SimProvider>,
   );
   await press(screen.getByText('ورشة الياسمين للخياطة'));
-  await press(document.querySelector('.mds-project-switcher')!);
+  await press(screen.getByRole('button', { name: 'القائمة' }));
   await screen.findByText('مشاريعي');
 }
 
@@ -67,7 +68,7 @@ describe('المجموعة 3 — لوحة الحساب (MAIN-SCREENS §5)', () =
     await act(async () => {
       await new Promise((r) => setTimeout(r, 150));
     });
-    await press(document.querySelector('.mds-project-switcher')!);
+    await press(screen.getByRole('button', { name: 'القائمة' }));
     await screen.findByText('مشاريعي');
     await press(document.querySelector('.sim-account-mark')!);
     expect(screen.getByText('احذف الصورة')).toBeTruthy();
@@ -79,7 +80,7 @@ describe('المجموعة 3 — لوحة الحساب (MAIN-SCREENS §5)', () =
       </SimProvider>,
     );
     await press(screen.getByText('عمر الزعبي'));
-    await press(document.querySelector('.mds-project-switcher')!);
+    await press(screen.getByRole('button', { name: 'القائمة' }));
     await screen.findByText('سجّل الخروج');
     await press(document.querySelector('.sim-account-mark')!);
     expect(screen.queryByText('صوّر الآن')).toBeNull();
@@ -123,10 +124,10 @@ describe('المجموعة 3 — لوحة الحساب (MAIN-SCREENS §5)', () =
     expect(document.querySelector('[data-sim-screen-body="today"], [data-sim-screen-body="finance"]')).toBeTruthy();
   });
 
-  test('مربع الحساب يعلن اللوحة (haspopup=dialog) وحالته expanded أثناء فتحها', async () => {
+  test('زر القائمة يعلن اللوحة (haspopup=dialog) وحالته expanded أثناء فتحها (115/K4)', async () => {
     await ownerPanel();
-    const square = document.querySelector('.mds-project-switcher')!;
-    expect(square.getAttribute('aria-haspopup')).toBe('dialog');
-    expect(square.getAttribute('aria-expanded')).toBe('true');
+    const menu = screen.getByRole('button', { name: 'القائمة' });
+    expect(menu.getAttribute('aria-haspopup')).toBe('dialog');
+    expect(menu.getAttribute('aria-expanded')).toBe('true');
   });
 });

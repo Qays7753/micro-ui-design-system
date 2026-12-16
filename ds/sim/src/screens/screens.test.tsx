@@ -282,8 +282,9 @@ describe('SA7أ — the owner screens (§5.1)', () => {
 
   test('المجموعة 3: لوحة الحساب (مربع الحساب وحده) — مشاريع المالك وإخفاء المبالغ والإعدادات والخروج والإصدار', async () => {
     await enterOwner();
-    // المجموعة 3 (§5.1): مربع الحساب يفتح اللوحة الجانبية الحقيقية.
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    // المجموعة 3 (§5.1) مع 115/K4: زر القائمة يفتح اللوحة الجانبية
+    // الحقيقية (مربع الحساب حُذف من الشريط).
+    await press(screen.getByRole('button', { name: 'القائمة' }));
     await screen.findByText('مشاريعي');
     expect(screen.getByText('حلويات بيت الريف')).toBeTruthy();
     expect(screen.getAllByText('إخفاء المبالغ').length).toBeGreaterThanOrEqual(1); // صف المفتاح (Toggle هو الصف)
@@ -302,7 +303,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // إخفاء المبالغ من اللوحة يقلب الحالة فورًا (Toggle هو الصف ويكتب
     // الحالة المحفوظة) — الحالة محفوظة على الجهاز فقد تكون سبقتها قيمة،
     // فيُفحص الانقلاب لا القيمة المطلقة.
-    await press(document.querySelector('.mds-project-switcher')!);
+    await press(screen.getByRole('button', { name: 'القائمة' }));
     await screen.findByText('مشاريعي');
     const toggleClass = () => document.querySelector('.mds-side-panel .mds-toggle')?.className ?? '';
     const before = toggleClass().includes('mds-toggle--selected');
