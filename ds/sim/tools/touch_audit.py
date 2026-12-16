@@ -2229,9 +2229,18 @@ def main():
             time.sleep(0.4)
             a.tap('button:has-text("أنشئ المشروع")', "«أنشئ المشروع» (V-04)")
             time.sleep(1.2)
+            # 115/K4: مربع الحساب حُذف من الشريط — اسم المشروع صار في
+            # رأس اللوحة (سطر الواجهة) فتُفتح للتأكد منه.
+            proj_ok = False
+            if a.body() == "today":
+                a.tap('button[aria-label="القائمة"]', "زر القائمة (رأس اللوحة بعد الإنشاء)")
+                a.wait_panel()
+                time.sleep(0.4)
+                proj_ok = page.evaluate("(() => document.querySelector('.mds-side-panel .sim-account-line')?.textContent.includes('مخبز الساحل') ?? false)()")
+                a.close_panel("إغلاق اللوحة بعد فحص الرأس")
             a.record("G-01/V-04", "دخل واجهة المالك باسم مشروعه",
-                     f"الشاشة {a.body()} والمشروع «مخبز الساحل» في رأسها ({a.has('مخبز الساحل')})",
-                     a.body() == "today" and a.has("مخبز الساحل"))
+                     f"الشاشة {a.body()} والمشروع «مخبز الساحل» في رأس اللوحة ({proj_ok})",
+                     a.body() == "today" and proj_ok)
             a.shot("guest-v04-owner")
 
         # ═══ تغيير الدور من اللوحة + «ابدأ من جديد» ═══════════════════════
