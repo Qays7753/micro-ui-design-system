@@ -4,6 +4,16 @@
  * - Sheet 92% (the phone): surface background (ق1). The header: the
  *   handle (Sheet's own) + a row of AskContextChip at the start and
  *   the close IconButton at the end.
+ * - presentation="screen" (K2.1/K2.2): the full-screen depth — the
+ *   header's FIRST item is the Micro symbol (AskSymbolIcon at
+ *   size.ask-symbol, a solid decorative body — aria-hidden, the panel
+ *   keeps the reader's name, K2.7) with the K2.2 motion table riding
+ *   the wrapper's classes: a ONE-cycle welcome on the open
+ *   (motion.brand.welcome, inside the 1000 symbol-moment budget), the
+ *   busy quarter-turn steps REUSING AskThinking's own class/logic
+ *   (motion.brand.think — one copy in the codebase), and reduced
+ *   motion: no rotation at all, the busy opacity pulse
+ *   (motion.skeleton.pulse).
  * - The conversation scrolls (overscroll contained): the app's message
  *   nodes as children, section-spaced between question and answer.
  * - The writing area at the panel's bottom: the hairline top border in
@@ -21,12 +31,20 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
-import { CloseIcon, HistoryIcon, SendIcon, StopIcon } from '../../icons';
+import { AskSymbolIcon, CloseIcon, HistoryIcon, SendIcon, StopIcon } from '../../icons';
+import { motionReduced } from '../../motion/motion-level';
 import { AskContextChip } from '../AskContextChip/index';
 import { IconButton } from '../IconButton/index';
 import { InlineBanner } from '../InlineBanner/index';
 import { Sheet } from '../Sheet/index';
 import { VoiceInput } from '../VoiceInput/index';
+// K2.2 (117): the busy rotation REUSES AskThinking's logic — one copy
+// in the codebase, never a second. The folder index is the sanctioned
+// door (ds-imports): it loads AskThinking's module and with it
+// AskThinking.css, where BOTH halves of the think motion live — the
+// quarter-turn steps (motion.brand.think) and the reduced-motion dim
+// (motion.skeleton.pulse). The header's symbol carries the CLASS below.
+import '../AskThinking/index';
 import type { AskPanelProps } from './AskPanel.types';
 import './AskPanel.css';
 
@@ -52,6 +70,26 @@ export function AskPanel({
   const [text, setText] = useState(value ?? '');
   const lastProp = useRef(value ?? '');
   const field = useRef<HTMLTextAreaElement>(null);
+
+  // K2.2 (117): the header symbol rides the SCREEN presentation only.
+  const screen = presentation === 'screen';
+  // The welcome: ONE cycle per OPEN (the element mounts with the panel;
+  // a CSS animation never restarts on a re-render that never changes
+  // it — «مرة لكل فتح، لا مع كل رسالة»). animationend retires the class;
+  // the sheet never mounts one at all.
+  const [welcomeDone, setWelcomeDone] = useState(!screen);
+  // Reduced motion honors BOTH channels (§3.6 — degrade on either
+  // signal): motionReduced() reads the OS query + the ROOT attribute at
+  // render; the FORCED channel can also reach this panel from any
+  // ancestor (the sim's MotionProvider plants it on its root, a lab
+  // stage on its wrapper) — read once per mount from inside the effect,
+  // where refs are legal (never during render).
+  const symbolRef = useRef<HTMLSpanElement>(null);
+  const [ancestorReduced, setAncestorReduced] = useState(false);
+  useEffect(() => {
+    setAncestorReduced(!!symbolRef.current?.closest("[data-ds-motion-reduced='true']"));
+  }, []);
+  const reduced = motionReduced() || ancestorReduced;
 
   // Semi-controlled (§5.3 «الأسئلة الجاهزة تُكتب في الحقل»): the app writes
   // a ready question by changing `value` — the field follows. Manual
@@ -114,15 +152,57 @@ export function AskPanel({
     >
       <div className="mds-ask-panel">
         <div className={['mds-ask-panel-header', busy ? 'mds-ask-panel-header--busy' : ''].filter(Boolean).join(' ')}>
-          <AskContextChip label={label} />
-          {onHistory ? (
-            <IconButton label={t('ask.historyTitle')} onPress={onHistory} className="mds-ask-panel-history">
-              <HistoryIcon size={20} />
+          {/* K2.1's two zones: the LEAD cluster at the start (the symbol
+              BESIDE the chip — never split by the row's spacing) and the
+              TRAIL group at the end (history then close in the corner).
+              space-between now spaces exactly the two zones, so the
+              anatomy holds at every width, not only packed phone rows. */}
+          <div className="mds-ask-panel-header-lead">
+            {screen ? (
+              <span
+                ref={symbolRef}
+                /* K2.1 (117): the lead's FIRST item (the rightmost in
+                   RTL), beside — never after — the context chip. Solid
+                   body at size.ask-symbol, decorative: aria-hidden, no
+                   reader name (the panel's own title carries it, K2.7).
+                   AskSymbolIcon is already aria-hidden itself; the
+                   wrapper joins it so nothing leaks. */
+                className={[
+                  /* K2.2 — busy: AskThinking's OWN class, no second copy.
+                     FIRST in the list — the probe tools read the class
+                     string's start (ds-motion's exemption is keyed to
+                     this class by name; its steps land only on quarter
+                     multiples at every instant, so busy ending never
+                     cuts a step mid-flight: the 4-fold symmetric body
+                     rests looking exactly like 0 — «لا قفز»). The class
+                     waits for the welcome to land: swapping mid-cycle
+                     would jump the rotation. */
+                  busy && (welcomeDone || reduced) ? 'mds-ask-thinking-symbol' : '',
+                  'mds-ask-panel-symbol',
+                  /* K2.2 — the open's ONE welcome cycle (off the class on
+                     animationend; never applied under reduce). */
+                  !welcomeDone && !reduced ? 'mds-ask-panel-symbol--welcome' : '',
+                ].filter(Boolean).join(' ')}
+                aria-hidden="true"
+                onAnimationEnd={(e) => {
+                  if (e.animationName === 'mds-ask-symbol-welcome') setWelcomeDone(true);
+                }}
+              >
+                <AskSymbolIcon size={28} />
+              </span>
+            ) : null}
+            <AskContextChip label={label} />
+          </div>
+          <div className="mds-ask-panel-header-trail">
+            {onHistory ? (
+              <IconButton label={t('ask.historyTitle')} onPress={onHistory} className="mds-ask-panel-history">
+                <HistoryIcon size={20} />
+              </IconButton>
+            ) : null}
+            <IconButton label={t('ask.close')} onPress={onDismiss} className="mds-ask-panel-close">
+              <CloseIcon size={20} />
             </IconButton>
-          ) : null}
-          <IconButton label={t('ask.close')} onPress={onDismiss} className="mds-ask-panel-close">
-            <CloseIcon size={20} />
-          </IconButton>
+          </div>
         </div>
         <div className="mds-ask-panel-conversation">
           {state === 'offline' ? (

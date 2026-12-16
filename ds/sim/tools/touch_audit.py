@@ -399,16 +399,17 @@ def main():
                      panel_open and all(panel_has.values()))
             a.shot("owner-account-panel")
             # التبديل من اللوحة: يغلقها (ح06). الاسم صار في رأس اللوحة
-            # (115/K4) فلا مربع في الشريط يتبدل — نفتحها ونتحقق من الرأس.
-            # (انتظار الإغلاق أولاً: اللوحة القديمة تبقى في DOM أثناء
-            # حركة خروجها فيلتقطها wait_panel فيُقرأ رأسها القديم.)
+            # (115/K4) فلا مربع في الشريط يتبدل — ننتظر خروجها فعلًا ثم
+            # نفتحها بالزر ونقرأ الرأس بعد استقراره.
             a.tap('.mds-side-panel .mds-object-row:has-text("حلويات بيت الريف")', "صف مشروع الريف داخل اللوحة")
             a.wait_no_panel()
+            time.sleep(0.3)
             a.tap('button[aria-label="القائمة"]', "زر القائمة (رأس اللوحة بعد التبديل)")
             a.wait_panel()
+            time.sleep(0.4)
             a.record("اليوم", "صف «حلويات بيت الريف» داخل اللوحة",
-                     "سطر الواجهة الحالية في رأس اللوحة اسمه الحلويات (115/K4 — عنوان اللوحة اسم الشخص «مها الفايز» لا المشروع)",
-                     page.evaluate("document.querySelector('.sim-account-line')?.textContent.includes('الريف') ?? false"))
+                     "سطر الواجهة في رأس اللوحة اسمه الحلويات (115/K4: h2 اسم الشخص، والمشروع في السطر تحته — 5.4)",
+                     page.evaluate("document.querySelector('.mds-side-panel .sim-account-line')?.textContent.includes('الريف') ?? false"))
             a.close_panel("إغلاق اللوحة بعد فحص الرأس")
             # DIAGNOSIS #34 (للوكيل الأول): على ويب‌كِت، النقرة اللاحقة لصفٍّ
             # يُغلق لوحته تسقط على بلاطة خلفها فتفتح ورقة «سجّل حركة» — عيب
@@ -1045,7 +1046,7 @@ def main():
             time.sleep(0.8)
             a.record("G-09", "صف الحجز المؤكد", f"تفاصيل الحجز ({a.body()}) ببطاقة خطوته",
                      a.body() == "bookingDetail" and a.count(".mds-next-action-card") == 1)
-            a.tap('.mds-context-bar button[aria-label*="المزيد"]', "قائمة ⋯ (خيارات الحجز)")
+            a.tap('.mds-context-bar button[aria-label="المزيد"]', "قائمة ⋯ (خيارات الحجز)")
             time.sleep(0.6)
             a.record("G-09", "بنود ⋯ في المؤكد", f"الاقتراح والإلغاء في القائمة",
                      a.has("اقترح تغيير السعر أو الموعد") and a.has("ألغِ الحجز") and a.has("ألغِ الطلب"))
@@ -1072,7 +1073,7 @@ def main():
             # «ألغِ الطلب» قبل رد السائق: خطوة واحدة بلا سبب (قرار 11) — B-20931.
             a.tap('.mds-agenda-list .mds-object-row:has-text("20931")', "صف الحجز 20931 (بانتظار السائق)")
             time.sleep(0.8)
-            a.tap('.mds-context-bar button[aria-label*="المزيد"]', "قائمة ⋯ (بانتظار السائق)")
+            a.tap('.mds-context-bar button[aria-label="المزيد"]', "قائمة ⋯ (بانتظار السائق)")
             time.sleep(0.6)
             a.tap('.mds-sheet .mds-object-row:has-text("ألغِ الطلب")', "بند «ألغِ الطلب» (G-09)")
             time.sleep(0.7)
@@ -1095,7 +1096,7 @@ def main():
             # G-08: اقتراح السعر من قائمة ⋯ في الحجز المؤكد 20912.
             a.tap('.mds-agenda-list .mds-object-row:has-text("20912")', "صف الحجز 20912 (G-08)")
             time.sleep(0.8)
-            a.tap('.mds-context-bar button[aria-label*="المزيد"]', "قائمة ⋯ (للاقتراح)")
+            a.tap('.mds-context-bar button[aria-label="المزيد"]', "قائمة ⋯ (للاقتراح)")
             time.sleep(0.6)
             a.tap('.mds-sheet .mds-object-row:has-text("اقترح تغيير السعر أو الموعد")', "بند «اقترح تغيير السعر أو الموعد»")
             time.sleep(0.7)
@@ -1113,7 +1114,7 @@ def main():
             a.record("G-08", "إرسال الاقتراح", f"البطاقة: «{a.first_text('.sim-suggestion__sentence')}»",
                      a.has("اقترحت") and a.has("بانتظار الرد"))
             # البند يسقط من ⋯ ما دام الاقتراح مفتوحًا.
-            a.tap('.mds-context-bar button[aria-label*="المزيد"]', "قائمة ⋯ مجددًا (اقتراح مفتوح)")
+            a.tap('.mds-context-bar button[aria-label="المزيد"]', "قائمة ⋯ مجددًا (اقتراح مفتوح)")
             time.sleep(0.6)
             gone = not a.has("اقترح تغيير السعر أو الموعد")
             a.record("G-08", "البند معطّل مع اقتراح مفتوح", f"بند الاقتراح اختفى ({gone})", gone)
@@ -1230,9 +1231,7 @@ def main():
             # box is gone. Re-open the panel and read the head instead.
             a.tap('button[aria-label="القائمة"]', "زر القائمة (رأس اللوحة بعد إعادة الفتح)")
             a.wait_panel()
-            # (115/K4: عنوان اللوحة اسم الشخص — اسم المشروع في سطر الواجهة
-            # الحالية تحته مباشرة.)
-            proj = page.evaluate("(() => document.querySelector('.sim-account-line')?.textContent ?? '')()")
+            proj = page.evaluate("(() => document.querySelector('.mds-side-panel .sim-account-line')?.textContent ?? '')()")
             a.close_panel("إغلاق اللوحة بعد قراءة الرأس")
             # The amounts-hidden state shows on the finance hero.
             page.locator('.mds-tab-bar button:has-text("المالية")').first.tap()
@@ -1402,7 +1401,7 @@ def main():
             a.record("G-08", "صف عمل السائق → حجزه", f"الشاشة {a.body()} ببطاقة خطوته",
                      a.body() == "driverBooking" and a.count(".mds-next-action-card") == 1)
             a.shot("driver-booking-detail")
-            a.tap('.mds-context-bar button[aria-label*="المزيد"]', "قائمة ⋯ (خيارات السائق)")
+            a.tap('.mds-context-bar button[aria-label="المزيد"]', "قائمة ⋯ (خيارات السائق)")
             time.sleep(0.6)
             a.tap('.mds-sheet .mds-object-row:has-text("اقترح تغيير السعر أو الموعد")', "بند «اقترح تغيير السعر أو الموعد» (السائق)")
             time.sleep(0.7)
@@ -1936,7 +1935,7 @@ def main():
             time.sleep(0.7)
             a.tap('.mds-order-row:has-text("20912")', "صف عمل الحجز 20912 (G-06)")
             time.sleep(0.9)
-            a.tap('.mds-context-bar button[aria-label*="المزيد"]', "قائمة ⋯ (بلّغ الإدارة)")
+            a.tap('.mds-context-bar button[aria-label="المزيد"]', "قائمة ⋯ (بلّغ الإدارة)")
             time.sleep(0.6)
             a.tap('.mds-sheet .mds-object-row:has-text("بلّغ الإدارة")', "بند «بلّغ الإدارة» (G-06)")
             time.sleep(0.8)
@@ -1977,7 +1976,7 @@ def main():
                      f"اللافتة اختفت ({banner_gone})",
                      banner_gone)
             # البلاغ نفسه يُرسل بعد عودة الاتصال — فينجح وتُغلق الورقة.
-            a.tap('.mds-context-bar button[aria-label*="المزيد"]', "قائمة ⋯ (إبلاغ ثانٍ)")
+            a.tap('.mds-context-bar button[aria-label="المزيد"]', "قائمة ⋯ (إبلاغ ثانٍ)")
             time.sleep(0.6)
             a.tap('.mds-sheet .mds-object-row:has-text("بلّغ الإدارة")', "بند «بلّغ الإدارة» (بعد عودة الاتصال)")
             time.sleep(0.8)

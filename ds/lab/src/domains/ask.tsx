@@ -171,13 +171,23 @@ function AskPanelGarden() {
   // removes and remounts the sample at once. A6 adds the K2 states:
   // busy (the stop button + the busy header), onHistory (the header's
   // history button), suggestions under the LAST answer, offline, and
-  // the presentation="screen" depth.
+  // the presentation="screen" depth. 117 adds the K2.2 motion states:
+  // open (the welcome cycle) → rest, busy (the think rotation), and
+  // reduced motion (the opacity pulse).
   const [sampleKey, setSampleKey] = useState(0);
   // #100: the offline specimen's own remount key (see the stage below).
   const [offlineKey, setOfflineKey] = useState(0);
   const [sent, setSent] = useState<string | null>(null);
   const [screenKey, setScreenKey] = useState(0);
   const [screenBusy, setScreenBusy] = useState(false);
+  // K2.2 (117): the motion-state stages — the welcome replays per remount,
+  // busy toggles the think rotation, and the reduced specimen keeps its
+  // own busy flag (its stage carries the forced-reduce attribute).
+  const [welcomeKey, setWelcomeKey] = useState(0);
+  const [thinkKey, setThinkKey] = useState(0);
+  const [thinkBusy, setThinkBusy] = useState(true);
+  const [pulseKey, setPulseKey] = useState(0);
+  const [pulseBusy, setPulseBusy] = useState(true);
   // The stage specimens keep their writing state after a send (the
   // pressed send would otherwise empty the field into a LIVE mic and
   // swap the specimen's tree mid-scan — DIAGNOSIS-PHONE #79's lesson:
@@ -247,6 +257,68 @@ function AskPanelGarden() {
             >
               <p>بعت <Money value={1280} /> هذا الأسبوع.</p>
             </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      {/* K2.2 (117) — the header symbol's motion states: open (the welcome
+          cycle) → rest, busy (the think rotation), reduced motion. The
+          screen specimen above already carries the symbol too (every
+          presentation="screen" panel does); these rows stage each state
+          of the table so the motion is inspectable on its own. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">K2.2 فتح: دورة ترحيب واحدة (motion.brand.welcome) ثم راحة — مرة لكل فتح</span>
+        <div className="lab-sheet-stage">
+          {/* Every reopen (this button, or the panel's own X — the stage's
+              remount rule) plays the welcome again. The live count keeps
+              the sample honest for the live gate (ds-lab-live): the
+              press's page change is visible, not just the animation. */}
+          <Button size="sm" variant="secondary" onPress={() => setWelcomeKey((k) => k + 1)}>
+            أعد فتح الترحيب (فتح #<span>{welcomeKey + 1}</span>)
+          </Button>
+          <AskPanel
+            key={'welcome-' + welcomeKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            presentation="screen"
+            onDismiss={() => setWelcomeKey((k) => k + 1)}
+          >
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+          </AskPanel>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">K2.2 busy: دوران بخطوات ربع دورة (motion.brand.think — منطق AskThinking نفسه)؛ الإيقاف يسكن بلا قفز</span>
+        <div className="lab-sheet-stage">
+          <Button size="sm" variant="secondary" onPress={() => setThinkBusy((b) => !b)}>
+            {thinkBusy ? 'أنهِ التفكير' : 'أعد التفكير'}
+          </Button>
+          <AskPanel
+            key={'think-' + thinkKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            presentation="screen"
+            busy={thinkBusy}
+            onStop={() => setThinkBusy(false)}
+            onDismiss={() => setThinkKey((k) => k + 1)}
+          >
+            <AskUserMessage label="لخّص مبيعات الأسبوع" />
+          </AskPanel>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">K2.2 تقليل الحركة: لا دوران إطلاقًا؛ أثناء busy نبض شفافية (motion.skeleton.pulse)</span>
+        {/* The provider channel (§3.6): the stage itself carries the
+            forced-reduce attribute — the specimen honestly shows the
+            branch without touching the page's root or any other
+            specimen. */}
+        <div className="lab-sheet-stage" data-ds-motion-reduced="true">
+          <Button size="sm" variant="secondary" onPress={() => setPulseBusy((b) => !b)}>
+            {pulseBusy ? 'أنهِ النبض' : 'أعد النبض'}
+          </Button>
+          <AskPanel
+            key={'pulse-' + pulseKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            presentation="screen"
+            busy={pulseBusy}
+            onStop={() => setPulseBusy(false)}
+            onDismiss={() => setPulseKey((k) => k + 1)}
+          >
+            <AskUserMessage label="لخّص مبيعات الأسبوع" />
           </AskPanel>
         </div>
       </div>

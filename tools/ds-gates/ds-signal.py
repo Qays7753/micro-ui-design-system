@@ -55,8 +55,9 @@ SIGNAL_JS = """
   // logo wherever the library renders it, scoped to the marks' own
   // classes (union: my ask-button scope + origin's guest-mark scope +
   // the B6/MB5 wings' own marks: AskAnswer's answer-symbol, AskThinking's
-  // thinking-symbol, AskAboutThis's icon chip — all render the frozen
-  // AskSymbolIcon and nothing else).
+  // thinking-symbol, AskAboutThis's icon chip — and K2.2's own header mark
+  // (117): AskPanel's panel-symbol, the AskSymbolIcon at size.ask-symbol
+  // — all render the frozen AskSymbolIcon and nothing else).
   // AND the exemption is bound to the LOGO DRAWING itself, not just the
   // mark: an exempt element must sit inside an svg carrying the generated
   // master group (#micro-symbol-master-2). A rogue drawing smuggled into
@@ -68,7 +69,7 @@ SIGNAL_JS = """
     // scope — its svg is the origin's own frozen drawing, not the
     // generated master group (a first-agent file; not edited here).
     if (el.closest('.mds-guest-mark')) return true;
-    if (!el.closest('.mds-ask-button, .mds-ask-answer-symbol, .mds-ask-thinking-symbol, .mds-ask-about-this')) return false;
+    if (!el.closest('.mds-ask-button, .mds-ask-answer-symbol, .mds-ask-thinking-symbol, .mds-ask-about-this, .mds-ask-panel-symbol')) return false;
     const svg = el.ownerSVGElement || (el.tagName && el.tagName.toLowerCase() === 'svg' ? el : null);
     return !!svg && !!svg.querySelector('#micro-symbol-master-2');
   };

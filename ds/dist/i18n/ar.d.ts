@@ -3850,7 +3850,7 @@ export declare const arBase: {
     };
     readonly 'sr.askUnread': {
         readonly kind: "screen-reader";
-        readonly text: "اسأل Micro، فيه جواب جديد";
+        readonly text: "اسأل مايكرو، فيه جواب جديد";
     };
     readonly 'sr.financeNeedsYou': {
         readonly kind: "screen-reader";
@@ -3874,7 +3874,7 @@ export declare const arBase: {
     };
     readonly 'sr.ask': {
         readonly kind: "screen-reader";
-        readonly text: "اسأل Micro";
+        readonly text: "اسأل مايكرو";
     };
     readonly 'ask.label': {
         readonly kind: "button";
@@ -5848,11 +5848,11 @@ export declare const ar: {
     };
     'ask.title': {
         readonly kind: "title";
-        readonly text: "Ask Micro";
+        readonly text: "اسأل مايكرو";
     };
     'ask.askMicro': {
         readonly kind: "badge";
-        readonly text: "اسأل Micro";
+        readonly text: "اكتب سؤالك لمايكرو";
     };
     'ask.contextPrefix': {
         readonly kind: "help";
@@ -5916,7 +5916,7 @@ export declare const ar: {
     };
     'ask.close': {
         readonly kind: "button";
-        readonly text: "أغلق Ask Micro";
+        readonly text: "أغلق اسأل مايكرو";
     };
     'ask.historyTitle': {
         readonly kind: "button";
@@ -5960,7 +5960,7 @@ export declare const ar: {
     };
     'sr.askAbout': {
         readonly kind: "screen-reader";
-        readonly text: "اسأل Micro عن {label}";
+        readonly text: "اسأل مايكرو عن {label}";
     };
     'lab.h.askPanel': {
         readonly kind: "title";
@@ -10220,7 +10220,7 @@ export declare const ar: {
     };
     'sr.askUnread': {
         readonly kind: "screen-reader";
-        readonly text: "اسأل Micro، فيه جواب جديد";
+        readonly text: "اسأل مايكرو، فيه جواب جديد";
     };
     'sr.financeNeedsYou': {
         readonly kind: "screen-reader";
@@ -10244,7 +10244,7 @@ export declare const ar: {
     };
     'sr.ask': {
         readonly kind: "screen-reader";
-        readonly text: "اسأل Micro";
+        readonly text: "اسأل مايكرو";
     };
     'ask.label': {
         readonly kind: "button";

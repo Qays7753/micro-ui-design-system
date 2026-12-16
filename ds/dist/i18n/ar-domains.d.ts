@@ -1602,11 +1602,11 @@ export declare const arDomains: {
     };
     readonly 'ask.title': {
         readonly kind: "title";
-        readonly text: "Ask Micro";
+        readonly text: "اسأل مايكرو";
     };
     readonly 'ask.askMicro': {
         readonly kind: "badge";
-        readonly text: "اسأل Micro";
+        readonly text: "اكتب سؤالك لمايكرو";
     };
     readonly 'ask.contextPrefix': {
         readonly kind: "help";
@@ -1670,7 +1670,7 @@ export declare const arDomains: {
     };
     readonly 'ask.close': {
         readonly kind: "button";
-        readonly text: "أغلق Ask Micro";
+        readonly text: "أغلق اسأل مايكرو";
     };
     readonly 'ask.historyTitle': {
         readonly kind: "button";
@@ -1714,7 +1714,7 @@ export declare const arDomains: {
     };
     readonly 'sr.askAbout': {
         readonly kind: "screen-reader";
-        readonly text: "اسأل Micro عن {label}";
+        readonly text: "اسأل مايكرو عن {label}";
     };
     readonly 'lab.h.askPanel': {
         readonly kind: "title";

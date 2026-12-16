@@ -1,0 +1,26 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS ds-signal/prove/bad | tools/ds-gates/fixtures/ds-signal/bad -> exit 1 (expected 1); FAIL ds-signal/terracotta/chromium | 4 violations
+PASS ds-signal/prove/clean | tools/ds-gates/fixtures/ds-signal/clean -> exit 0 (expected 0)
+PASS ds-signal/prove/compose | tools/ds-gates/fixtures/ds-signal/compose -> exit 1 (expected 1); FAIL ds-signal/terracotta/chromium | 1 violations
+PASS ds-signal/prove/bad-chart-exempt | tools/ds-gates/fixtures/ds-signal/bad-chart-exempt -> exit 1 (expected 1); FAIL ds-signal/terracotta/chromium | 1 violations
+PASS ds-signal/prove/bad-mark-drawing | tools/ds-gates/fixtures/ds-signal/bad-mark-drawing -> exit 1 (expected 1); FAIL ds-signal/terracotta/chromium | 1 violations
+total: 5 ok, 0 failed
+PROVEN ds-signal — fails on its violation fixture and passes the clean one
+
+== negative control (117): the clean fixture WITHOUT the union extension
+   (temporarily reverted) — proves the extension is REQUIRED, not cosmetic:
+FAIL ds-signal/terracotta/chromium | 2 violations
+FAIL ds-signal/violation/chromium | m18: 1 signal(s) off surface/brand-anchor: path (fill) on rgb(232, 236, 239)
+FAIL ds-signal/violation/chromium | m20: signal + status-problem in the same surface: body (carries path)
+FAIL ds-signal/terracotta/webkit | 2 violations
+FAIL ds-signal/violation/webkit | m18: 1 signal(s) off surface/brand-anchor: path (fill) on rgb(232, 236, 239)
+FAIL ds-signal/violation/webkit | m20: signal + status-problem in the same surface: body (carries path)
+== extension restored right after; prove (both) re-run green above/below
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS ds-signal/prove/bad | tools/ds-gates/fixtures/ds-signal/bad -> exit 1 (expected 1); FAIL ds-signal/terracotta/chromium | 4 violations
+PASS ds-signal/prove/clean | tools/ds-gates/fixtures/ds-signal/clean -> exit 0 (expected 0)
+PASS ds-signal/prove/compose | tools/ds-gates/fixtures/ds-signal/compose -> exit 1 (expected 1); FAIL ds-signal/terracotta/chromium | 1 violations
+PASS ds-signal/prove/bad-chart-exempt | tools/ds-gates/fixtures/ds-signal/bad-chart-exempt -> exit 1 (expected 1); FAIL ds-signal/terracotta/chromium | 1 violations
+PASS ds-signal/prove/bad-mark-drawing | tools/ds-gates/fixtures/ds-signal/bad-mark-drawing -> exit 1 (expected 1); FAIL ds-signal/terracotta/chromium | 1 violations
+total: 5 ok, 0 failed
+PROVEN ds-signal — fails on its violation fixture and passes the clean one
