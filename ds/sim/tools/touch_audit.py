@@ -1393,10 +1393,10 @@ def main():
                      dord_recents == 2 and a.has("سلمى") and a.has("امسح الكل"))
             a.tap('.mds-context-bar-recent-remove', "× أول عملية أخيرة (قرار 62)")
             time.sleep(0.5)
-            # البند 121: زر × مغطى بلوحة النتائج المطلقة (hit-test يعيد
-            # اللوحة) — تسجل معطوبة بالإحالة حتى يصلح المكوّن.
-            a.record("الطلبات", "× تحذف عمليتها وحدها (البند 121: الزر مغطى باللوحة)",
-                     f"بقي {a.count('.mds-context-bar-recent-row')} من {dord_recents} — لوحة النتائج (top:0 مطلقة) تعلو كتلة العمليات فتحجبها وتمنع لمس ×",
+            # البند 121 أُغلق (تكديس القائمة واللوحة): النتيجة نفسها
+            # بلا إرخاء — × تحذف صفها وحده والعدد ينقص واحدًا.
+            a.record("الطلبات", "× تحذف عمليتها وحدها (قرار 62 — بعد إصلاح 121)",
+                     f"بقي {a.count('.mds-context-bar-recent-row')} من {dord_recents}",
                      a.count(".mds-context-bar-recent-row") == dord_recents - 1)
             a.tap('.mds-context-bar-panel button:has-text("امسح الكل")', "«امسح الكل» (قرار 62)")
             time.sleep(0.5)
@@ -1574,16 +1574,15 @@ def main():
             a.tap('.sim-market-gallery', "صورة المعرض (M-10 العارض)")
             time.sleep(0.8)
             viewer = a.count('.mds-gallery-viewer')
-            # بند للأول (مكتبة Gallery): زر إغلاق العارض مغطى بطبقة الخلفية
-            # (hit-test: elementFromPoint عند مركزه يرد mds-gallery-viewer-bg
-            # لا الزر) فلمسته لا تصله — يُسجَّل معطوبًا بالإحالة، والإغلاق
-            # بمسار الهروب (ق3: Esc) يكمل الرحلة.
+            # البند 130 أُغلق (طبقات العارض بالرموز): الزر نفسه يستقبل
+            # اللمسة — hit-test عند مركزه يرد داخله (أيقونته SVG داخل
+            # الزر)، فاللمسة الحقيقية تغلق العارض (ق3 يبقى للطوارئ).
             close_hit = page.evaluate("(() => { const b = document.querySelector('.mds-gallery-viewer-close');"
                                      " if (!b) return null; const r = b.getBoundingClientRect();"
                                      " const el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);"
-                                     " return el === b; })()")
-            a.record("M-10", "العارض بملء الشاشة (وزر إغلاقه معطوب — بند للأول)",
-                     f"العارض مفتوح ({viewer == 1}) وزر الإغلاق مغطى بطبقة الخلفية (hit-test: {close_hit}) — الإغلاق يكمل بالهروب (ق3)",
+                                     " return !!el && (el === b || b.contains(el)); })()")
+            a.record("M-10", "العارض بملء الشاشة وزر إغلاقه يُلمس (بعد إصلاح 130)",
+                     f"العارض مفتوح ({viewer == 1}) وزر الإغلاق يستقبل اللمسة (hit-test: {close_hit})",
                      viewer == 1 and close_hit is True)
             page.keyboard.press("Escape")
             time.sleep(0.8)
