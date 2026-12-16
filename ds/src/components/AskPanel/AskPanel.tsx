@@ -52,7 +52,6 @@ export function AskPanel({
   label,
   value,
   state = 'idle',
-  presentation = 'sheet',
   busy = false,
   onHistory,
   onStop,
@@ -71,13 +70,12 @@ export function AskPanel({
   const lastProp = useRef(value ?? '');
   const field = useRef<HTMLTextAreaElement>(null);
 
-  // K2.2 (117): the header symbol rides the SCREEN presentation only.
-  const screen = presentation === 'screen';
+  // K2.1 (A13): the screen depth is the panel's ONLY presentation.
   // The welcome: ONE cycle per OPEN (the element mounts with the panel;
   // a CSS animation never restarts on a re-render that never changes
   // it — «مرة لكل فتح، لا مع كل رسالة»). animationend retires the class;
   // the sheet never mounts one at all.
-  const [welcomeDone, setWelcomeDone] = useState(!screen);
+  const [welcomeDone, setWelcomeDone] = useState(false);
   // Reduced motion honors BOTH channels (§3.6 — degrade on either
   // signal): motionReduced() reads the OS query + the ROOT attribute at
   // render; the FORCED channel can also reach this panel from any
@@ -131,11 +129,7 @@ export function AskPanel({
          back). Sheet's size=full owns a «رجوع» header — not the ask
          anatomy — so the ask panel grows the SHEET by its own root
          modifier instead (mds-ask-panel--screen on .mds-sheet). */
-      className={
-        presentation === 'screen'
-          ? ['mds-ask-panel-sheet--screen', className].filter(Boolean).join(' ')
-          : className
-      }
+      className={['mds-ask-panel-sheet--screen', className].filter(Boolean).join(' ')}
       /* #42 (DIAGNOSIS-PHONE, the repair round): the ask sheet's close is
          THIS panel's own chip-row IconButton — its spec's §7.1 letter
          («a row of AskContextChip at the start and the close IconButton at
@@ -158,9 +152,8 @@ export function AskPanel({
               space-between now spaces exactly the two zones, so the
               anatomy holds at every width, not only packed phone rows. */}
           <div className="mds-ask-panel-header-lead">
-            {screen ? (
-              <span
-                ref={symbolRef}
+            <span
+              ref={symbolRef}
                 /* K2.1 (117): the lead's FIRST item (the rightmost in
                    RTL), beside — never after — the context chip. Solid
                    body at size.ask-symbol, decorative: aria-hidden, no
@@ -189,8 +182,7 @@ export function AskPanel({
                 }}
               >
                 <AskSymbolIcon size={28} />
-              </span>
-            ) : null}
+            </span>
             <AskContextChip label={label} />
           </div>
           <div className="mds-ask-panel-header-trail">

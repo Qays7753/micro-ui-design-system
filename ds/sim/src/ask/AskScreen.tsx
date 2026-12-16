@@ -4,7 +4,7 @@
  * K2 كاملة (DESIGN-STANDARD-4.0 K2) بالتراكوتا (القرار 17) — زر الإرسال
  * والإيقاف والميكروفون brand-signal-text والاقتراحات على brand-signal-tint
  * كلها من مكوّنات المكتبة (AskPanel A6 وAskAnswer suggestions†):
- * - K2.1: AskPanel presentation="screen" — عمق يغطي النافذة كلها ويخفي
+ * - K2.1: AskPanel شاشةً كاملة (العرض الوحيد بعد A13) — عمق يغطي النافذة كلها ويخفي
  *   TabBar؛ الاسم «اسأل مايكرو» (القرار 22) يبقى للقارئ (K2.7) والرأس
  *   رقاقة السياق «{الشاشة} · {المشروع} · {الدور}» (21.1) بلا عنوان مكتوب.
  * - K2.3: المحادثة ملتصقة بأسفل منطقتها — رسالة المستخدم، ثم التفكير
@@ -344,7 +344,6 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         onChange={setQuestion}
         onSend={send}
         onDismiss={onDismiss}
-        presentation="screen"
         busy={thinking}
         onStop={thinking ? stopAnswer : undefined}
         onHistory={() => setHistoryOpen(true)}
