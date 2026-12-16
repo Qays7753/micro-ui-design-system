@@ -26,7 +26,6 @@ export * from './components/Gallery';
 export * from './components/PriceTierTable';
 export * from './components/SupplierHeader';
 export * from './components/ReportSheet';
-export * from './components/ListingEditor';
 export * from './components/ListingStatusBadge';
 export * from './components/ReviewQueueItem';
 export * from './components/DecisionCard';
