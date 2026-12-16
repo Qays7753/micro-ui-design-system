@@ -123,6 +123,76 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     });
   });
 
+  test('M-08 picker: الضغط على المنطقة يختار ويغلق ويكتب الموقع في المسودة (المنطقة إلزامية)', async () => {
+    await supplier();
+    await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
+    await press(screen.getByRole('button', { name: 'أضف إعلاناً' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 80));
+    });
+    // الخطوتان 1 و2 كما في الاختبار الأول حتى الخطوة 3 (ملخص معبأ).
+    await press(screen.getByRole('button', { name: /أضف صورة \(0\)/ }));
+    type(/العنوان/, 'قوالب كيك ألمنيوم مقاس 8 بوصة');
+    fireEvent.click(screen.getByText('القسم').closest('[role="button"]')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    fireEvent.click(screen.getByText('التغليف والتعبئة').closest('button')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    fireEvent.click(screen.getByText('أكواب وأوعية').closest('button')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    fireEvent.click(screen.getAllByText('جديد')[0]!.closest('label')!);
+    type(/الوصف/, 'قوالب ألمنيوم لخبز الكيك مقاس 8 بوصة، طقم 100 قالب يتحمل الحرارة العالية.');
+    await press(screen.getByRole('button', { name: 'التالي' }));
+    await waitFor(() => {
+      expect(screen.getByText('الخطوة 2 من 3')).toBeTruthy();
+    });
+    fireEvent.click(screen.getAllByText(/سعر ثابت/)[0]!.closest('label')!);
+    fireEvent.click(screen.getByText('وحدة البيع').closest('[role="button"]')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    fireEvent.click(screen.getByText('طقم').closest('button')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    type(/أقل طلب/, '2');
+    type(/سعر الطقم/, '4.2');
+    fireEvent.click(screen.getAllByText('متوفر')[0]!.closest('label')!);
+    await press(screen.getByRole('button', { name: 'التالي' }));
+    await waitFor(() => {
+      expect(screen.getByText('الخطوة 3 من 3')).toBeTruthy();
+    });
+    // «عدّل» يفتح الحقول، ثم حقل الموقع يفتح M-08 بوضع picker.
+    await press(screen.getAllByText('عدّل')[0]!.closest('button') ?? screen.getAllByText('عدّل')[0]!);
+    fireEvent.click(screen.getByText('الموقع').closest('[role="button"]')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    // الصفحة الأولى: المدن — «إربد» تنقل إلى مناطقها.
+    fireEvent.click(screen.getByText('إربد').closest('button')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    // بلا صف «كل إربد»: منطقة موقع الإعلان إلزامية (المواصفة M-08/4.1).
+    expect(screen.queryByText(/كل إربد/)).toBeNull();
+    // الضغط على منطقة يختار ويغلق الورقة فوراً ويكتب المسودة.
+    fireEvent.click(screen.getByText('ابان').closest('button')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    await waitFor(() => {
+      // الحقل (TextField بوضع القراءة) يعكس الموقع الجديد «ابان، إربد».
+      expect(screen.getAllByDisplayValue('ابان، إربد').length).toBeGreaterThan(0);
+    });
+    // والورقة أغلقت: صفوف مناطقها غابت.
+    expect(screen.queryByText('ابان')).toBeNull();
+  });
+
   test('S-02: «تحديث سريع» من صف المنشور يفتح ورقته بسعر الإعلان ويحفظ فوراً', async () => {
     await supplier();
     await press(screen.getByRole('tab', { name: /إعلاناتي/ }));

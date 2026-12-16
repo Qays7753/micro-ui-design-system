@@ -228,7 +228,16 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
   const mode = (id.split(':')[1] ?? 'filter') as 'filter' | 'picker' | 'cities';
   const [city, setCity] = useState<string | null>(null);
   const [query, setQuery] = useState('');
-  const [selected, setSelected] = useState<string[]>(mode === 'filter' ? state.market.filters.locations : mode === 'cities' ? (state.market.editor?.deliverCities ?? []) : []);
+  // picker: المختار الحالي من مسودة المحرر نفسها (city:area) ليُرى عليه selected.
+  const [selected, setSelected] = useState<string[]>(
+    mode === 'filter'
+      ? state.market.filters.locations
+      : mode === 'cities'
+        ? (state.market.editor?.deliverCities ?? [])
+        : state.market.editor?.city && state.market.editor?.area
+          ? [`${state.market.editor.city}:${state.market.editor.area}`]
+          : [],
+  );
 
   const results = useMemo(() => {
     const q = normalizeMarketText(query.trim());
@@ -246,7 +255,16 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
   const toggle = (c: string, area?: string) => {
     const key = area ? `${c}:${area}` : c;
     if (mode === 'picker') {
+      if (area) {
+        // M-08 picker: الضغط يختار ويغلق فوراً (المنطقة إلزامية لموقع
+        // الإعلان) — يكتب المدينة والمنطقة في مسودة المحرر.
+        dispatch({ type: 'market/editorField', patch: { city: c, area } });
+        onDismiss();
+        return;
+      }
+      // مدينة بلا منطقة (نتيجة بحث أو صفحة المدن): ينقل إلى مناطقها.
       setSelected([key]);
+      setCity(c);
       return;
     }
     setSelected(selected.includes(key) ? selected.filter((x) => x !== key) : [...selected, key]);
@@ -292,10 +310,15 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
             </>
           ) : city ? (
             <>
-              <button type="button" className="sim-sheet-row" onClick={() => toggle(city)}>
-                <span className={`sim-check${selected.includes(city) ? ' is-on' : ''}`} aria-hidden="true" />
-                <span className="sim-sheet-row__label">{MK.location.wholeCity(city)}</span>
-              </button>
+              {/* «كل {المدينة}»: في filter وحدها (تبادل اختيار مناطقها)؛
+                  picker موقع الإعلان منطقته إلزامية فلا صف لكل المدينة
+                  (المواصفة M-08/4.1). */}
+              {mode !== 'picker' ? (
+                <button type="button" className="sim-sheet-row" onClick={() => toggle(city)}>
+                  <span className={`sim-check${selected.includes(city) ? ' is-on' : ''}`} aria-hidden="true" />
+                  <span className="sim-sheet-row__label">{MK.location.wholeCity(city)}</span>
+                </button>
+              ) : null}
               {(MARKET_CITIES.find((c) => c.name === city)?.areas ?? []).map((a) => (
                 <button key={a} type="button" className="sim-sheet-row" onClick={() => toggle(city, a)}>
                   <span className={`sim-check${mode === 'filter' && selected.includes(`${city}:${a}`) ? ' is-on' : ''}`} aria-hidden="true" />
