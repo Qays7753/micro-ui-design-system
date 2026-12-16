@@ -57,8 +57,10 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
       expect(await screen.findByText('مشروعك')).toBeTruthy();
       fireEvent.change(screen.getByLabelText('اسم المشروع'), { target: { value: 'مخبز الساحل' } });
       await press(screen.getByText('أنشئ المشروع'));
-      // دخل واجهة المالك باسم مشروعه الجديد.
+      // دخل واجهة المالك باسم مشروعه الجديد. (K4/A13 — البند 118: بقية
+      // تنظيف cc565b1d: الاسم صار في رأس اللوحة — لا مربع في الشريط.)
       expect(screen.getAllByText('مشروعي الآن').length).toBeGreaterThanOrEqual(1);
+      await press(screen.getByRole('button', { name: 'القائمة' }));
       expect(screen.getAllByText(/مخبز الساحل/).length).toBeGreaterThanOrEqual(1);
     }
   });
@@ -110,7 +112,8 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
     );
     await enterRole('عمر الزعبي');
     // اللوحة ← صف «الإشعارات» (تعمل افتراضاً فالخطوة الثانية).
-    await press(screen.getByRole('button', { name: /الحساب/ }));
+    // (K4/A13 — البند 118: مدخل اللوحة زر «القائمة» لا مربع الحساب.)
+    await press(screen.getByRole('button', { name: 'القائمة' }));
     await press(screen.getAllByText('الإشعارات')[0]!);
     expect(screen.getByText('جرّب الإشعار')).toBeTruthy();
     await press(screen.getByText('أرسل إشعار تجربة'));
