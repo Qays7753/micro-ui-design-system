@@ -2164,7 +2164,21 @@ def main():
             a.record("سوق الزائر", "بطاقة العرض", "شاشة التفاصيل marketListing دخلت", a.body() == "marketListing")
             a.tap('[aria-label="رجوع إلى السوق"]', "رجوع إلى السوق (إغلاق التفاصيل — M-10)")
             time.sleep(0.6)
-            a.record("سوق الزائر", "الرجوع إلى السوق", f"عاد إلى السوق ({a.body()})", a.body() == "market")
+            back_ok = a.body() == "market"
+            if not back_ok:
+                # نمط #34 (النقرة الشبحية — البند 120): الرجوع وقع أثناء
+                # حركة الدخول فانزلق إلى الشاشة التي تحتها في الذاكرة
+                # (كروميوم وحده في الجولة الكاملة — المسبر scripts-local/
+                # probe-119-guest-back يعمل المشهد سليمًا). يُسجَّل معطوبًا
+                # بالإحالة، ثم دخول نظيف (reload) وV-01 من مكانه.
+                a.record("سوق الزائر", "الرجوع إلى السوق",
+                         f"نقرة شبحية نمط #34 (البند 120): عاد إلى {a.body()} بدل السوق",
+                         False)
+                page.reload(wait_until="networkidle")
+                page.wait_for_selector('[data-sim-screen-body="market"]', timeout=10000)
+                time.sleep(0.8)
+            else:
+                a.record("سوق الزائر", "الرجوع إلى السوق", "عاد إلى السوق (market)", True)
             a.shot("guest-market")
 
             # ── S-مراجع (خطة 1.4): G-01/V-04 — الزائر ينشئ حسابًا ─────────
