@@ -14,6 +14,8 @@ import {
   ActionBar,
   Button,
   Checkbox,
+  Disclosure,
+  ObjectRow,
   GoogleSignInSlot,
   InlineBanner,
   Radio,
@@ -188,23 +190,87 @@ function AllFiltersSheet({ onDismiss }: { onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
   const f = state.market.filters;
+  // «الإغلاق بلا ضغط الزر لا يطبّق شيئاً» (M-06): كل شيء مسودة محلية
+  // حتى «عرض {N} إعلاناً» — عدا الموقع (ورقة M-08 فوقها تملك تطبيقها).
   const [sort, setSort] = useState(f.sort);
   const [verifiedOnly, setVerifiedOnly] = useState(f.verifiedOnly);
   const [madeInJordan, setMadeInJordan] = useState(f.madeInJordan);
+  const [draft, setDraft] = useState({
+    delivers: f.delivers,
+    payments: f.payments,
+    pricing: f.pricing,
+    condition: f.condition,
+    availability: f.availability,
+    postedWithin: f.postedWithin,
+  });
+
+  // «صنع في الأردن» في أقسام المنتجات وحدها (3.9 بند 12): في M-03
+  // لقسم خدمة تختفي، وفي M-04 (بلا قسم محدد) يظهر — الفلاتر الخاصة
+  // بنوع واحد تختفي حين لا تنطبق.
+  const cat = f.category ? marketCategoryById(f.category) : undefined;
+  const showJordan = cat == null || cat.kind === 'product';
+
+  const merged = useMemo(
+    () => ({ ...f, ...draft, sort, verifiedOnly, madeInJordan }),
+    [f, draft, sort, verifiedOnly, madeInJordan],
+  );
   const count = useMemo(
-    () => applyMarketFilters(state.market.listings, { ...f, verifiedOnly, madeInJordan, sort }, state.market.myArea).length,
-    [state.market.listings, f, verifiedOnly, madeInJordan, sort, state.market.myArea],
+    () => applyMarketFilters(state.market.listings, merged, state.market.myArea).length,
+    [state.market.listings, state.market.myArea, merged],
   );
-  const group = (label: string, patchKey: 'payments' | 'pricing' | 'condition' | 'availability', values: { value: string; label: string }[], current: string[]) => (
-    <div className="sim-allfilters__group">
-      <p className="sim-allfilters__group-label">{label}</p>
-      <div className="sim-editor-payments">
-        {values.map((v) => (
-          <Checkbox key={v.value} label={v.label} selected={current.includes(v.value)} onChange={(on) => dispatch({ type: 'market/setFilters', patch: { [patchKey]: on ? [...current, v.value] : current.filter((x) => x !== v.value) } as never })} />
-        ))}
-      </div>
-    </div>
-  );
+
+  const valueLabels: Record<keyof typeof draft, (v: string) => string> = {
+    delivers: (v) => (v === 'myArea' && state.market.myArea.city ? MK.location.myArea(state.market.myArea.city) : v),
+    payments: (v) => MK.payments[v as keyof typeof MK.payments] ?? v,
+    pricing: (v) => MK.pricing[v as keyof typeof MK.pricing] ?? v,
+    condition: (v) => MK.condition[v as keyof typeof MK.condition] ?? v,
+    availability: (v) => MK.availability[v as keyof typeof MK.availability] ?? v,
+    postedWithin: (v) => MK.postedWithin[v as keyof typeof MK.postedWithin] ?? v,
+  };
+  const groupValues: Record<keyof typeof draft, { value: string; label: string }[]> = {
+    delivers: [
+      ...(state.market.myArea.city ? [{ value: 'myArea', label: MK.location.myArea(state.market.myArea.city) }] : []),
+      ...MARKET_CITY_NAMES.map((c: string) => ({ value: c, label: c })),
+    ],
+    payments: (['cash', 'cliq', 'credit', 'cheque'] as const).map((p) => ({ value: p, label: MK.payments[p] })),
+    pricing: (['fixed', 'tiered', 'startsAt', 'byRequest'] as const).map((p) => ({ value: p, label: MK.pricing[p] })),
+    condition: [
+      { value: 'new', label: MK.condition.new },
+      { value: 'used', label: MK.condition.used },
+    ],
+    availability: (['available', 'onDemand', 'temporarilyUnavailable', 'busy'] as const).map((a) => ({ value: a, label: MK.availability[a] })),
+    postedWithin: [
+      { value: 'day', label: MK.postedWithin.day },
+      { value: 'week', label: MK.postedWithin.week },
+      { value: 'month', label: MK.postedWithin.month },
+    ],
+  };
+
+  /** مجمع Disclosure (M-06/3): عنوان الفلتر وتحته ملخص المختار، وداخله
+   * صفوف M-05 نفسها (مربعات بعدادات والصفرية معطلة آخراً). */
+  const group = (key: keyof typeof draft, label: string, isRadio = false) => {
+    const current = isRadio ? (draft.postedWithin ? [draft.postedWithin] : []) : (draft[key] as string[]);
+    const summary = current.length ? current.map(valueLabels[key]).join('، ') : MK.sub.all;
+    return (
+      <Disclosure label={label} caption={summary}>
+        <div className="sim-sheet-rows">
+          <FilterValueRows
+            rows={countedFilterValues(state, key, groupValues[key], isRadio)}
+            draft={current}
+            isRadio={isRadio}
+            onToggle={(value, on) =>
+              setDraft((d) => {
+                if (isRadio) return { ...d, postedWithin: (value as typeof d.postedWithin) ?? null };
+                const list = d[key] as string[];
+                return { ...d, [key]: on ? [...list, value] : list.filter((x) => x !== value) };
+              })
+            }
+          />
+        </div>
+      </Disclosure>
+    );
+  };
+
   return (
     <Sheet label={MK.filtersAll} onDismiss={onDismiss} variant="full">
       <div className="sim-allfilters">
@@ -219,35 +285,38 @@ function AllFiltersSheet({ onDismiss }: { onDismiss: () => void }) {
           value={sort}
           onChange={(v) => setSort(v as typeof sort)}
         />
-        {/* الموقع: صف يفتح M-08 ورقة ثانية فوق هذه. */}
+        {/* الموقع: صف بلا Disclosure يفتح M-08 ورقة ثانية فوق هذه (M-06). */}
         <button type="button" className="sim-sheet-row" onClick={() => dispatch({ type: 'ui/openSheet', id: 'market-location:filter' })}>
           <span className="sim-sheet-row__label">{MK.filter.location}</span>
-          <span className="sim-sheet-row__value">{f.locations.length ? f.locations.map((l) => l.replace(':', '، ')).join('، ') : 'الكل'}</span>
+          <span className="sim-sheet-row__value">{f.locations.length ? f.locations.map((l) => l.replace(':', '، ')).join('، ') : MK.sub.all}</span>
           <ForwardIcon size={20} />
         </button>
-        {group(MK.filter.payments, 'payments', (['cash', 'cliq', 'credit', 'cheque'] as const).map((p) => ({ value: p, label: MK.payments[p] })), f.payments)}
-        {group(MK.filter.pricing, 'pricing', (['fixed', 'tiered', 'startsAt', 'byRequest'] as const).map((p) => ({ value: p, label: MK.pricing[p] })), f.pricing)}
-        {group(MK.filter.condition, 'condition', [{ value: 'new', label: MK.condition.new }, { value: 'used', label: MK.condition.used }], f.condition)}
-        {group(MK.filter.availability, 'availability', (['available', 'onDemand', 'temporarilyUnavailable', 'busy'] as const).map((a) => ({ value: a, label: MK.availability[a] })), f.availability)}
-        <div className="sim-allfilters__group">
-          <p className="sim-allfilters__group-label">{MK.filter.posted}</p>
-          <div className="sim-editor-payments">
-            {[{ value: 'day', label: MK.postedWithin.day }, { value: 'week', label: MK.postedWithin.week }, { value: 'month', label: MK.postedWithin.month }].map((v) => (
-              <Checkbox key={v.value} label={v.label} selected={f.postedWithin === v.value} onChange={(on) => dispatch({ type: 'market/setFilters', patch: { postedWithin: on ? (v.value as 'day' | 'week' | 'month') : null } })} />
-            ))}
-          </div>
-        </div>
-        {/* المفتاحان داخل «كل الفلاتر» (قرار المالك). */}
-        <Toggle label={MK.filter.verified} selected={verifiedOnly} onChange={setVerifiedOnly} />
-        <Toggle label={MK.filter.jordan} selected={madeInJordan} onChange={setMadeInJordan} />
+        {/* المجمعات بترتيب الصف (3.9): يوصّل إلى ثم طرق الدفع ثم وقت
+            النشر ثم البقية بترتيب الجدول. */}
+        {group('delivers', MK.filter.delivers)}
+        {group('payments', MK.filter.payments)}
+        {group('postedWithin', MK.filter.posted, true)}
+        {group('pricing', MK.filter.pricing)}
+        {group('condition', MK.filter.condition)}
+        {group('availability', MK.filter.availability)}
+        {/* المفتاحان داخل «كل الفلاتر» (ب3/قرار المالك) — «موثّق فقط»
+            بنص المواصفة، و«صنع في الأردن» في أقسام المنتجات وحدها. */}
+        <Toggle label={MK.filter.verifiedOnly} selected={verifiedOnly} onChange={setVerifiedOnly} />
+        {showJordan ? <Toggle label={MK.filter.jordan} selected={madeInJordan} onChange={setMadeInJordan} /> : null}
       </div>
       <ActionBar
         label={count === 0 ? MK.results.noResultsBtn : MK.results.viewN(count)}
         disabled={count === 0}
         caption="امسح الكل"
-        onRetry={() => dispatch({ type: 'market/clearFilters' })}
+        onRetry={() => {
+          dispatch({ type: 'market/clearFilters' });
+          setDraft({ delivers: [], payments: [], pricing: [], condition: [], availability: [], postedWithin: null });
+          setSort('newest');
+          setVerifiedOnly(false);
+          setMadeInJordan(false);
+        }}
         onPress={() => {
-          dispatch({ type: 'market/setFilters', patch: { verifiedOnly, madeInJordan, sort } });
+          dispatch({ type: 'market/setFilters', patch: { ...draft, sort, verifiedOnly, madeInJordan } });
           onDismiss();
         }}
       />
@@ -255,29 +324,26 @@ function AllFiltersSheet({ onDismiss }: { onDismiss: () => void }) {
   );
 }
 
-/* ── M-07: الترتيب ── */
+/* ── M-07: الترتيب (ورقة اختيار واحد 2.2.5: صفوف ObjectRow والمختار
+ * عليه selected، والضغط يختار ويغلق فوراً بلا زر تطبيق). */
 function SortSheet({ onDismiss }: { onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
-  void dispatch;
   return (
     <Sheet label="ترتيب النتائج" onDismiss={onDismiss}>
-      <div className="sim-sheet-rows">
+      <div className="sim-rows">
         {(['newest', 'nearest', 'mostContacted'] as const).map((s) => (
-          <button
+          <ObjectRow
             key={s}
-            type="button"
-            className="sim-sheet-row"
-            onClick={() => {
+            label={MK.sort[s]}
+            caption={s === 'nearest' ? (state.market.myArea.city ? `إلى ${state.market.myArea.city}` : 'حدّد منطقتك أولاً') : s === 'mostContacted' ? 'في آخر 30 يوماً' : undefined}
+            selected={state.market.filters.sort === s}
+            trailing={state.market.filters.sort === s ? <SelectedIcon size={16} /> : undefined}
+            onPress={() => {
               dispatch({ type: 'market/setSort', sort: s });
               onDismiss();
             }}
-          >
-            <span className="sim-sheet-row__label">{MK.sort[s]}</span>
-            {s === 'nearest' ? <span className="sim-sheet-row__value">{state.market.myArea.city ?? 'حدّد منطقتك أولاً'}</span> : null}
-            {s === 'mostContacted' ? <span className="sim-sheet-row__value">في آخر 30 يوماً</span> : null}
-            {state.market.filters.sort === s ? <SelectedIcon size={16} /> : null}
-          </button>
+          />
         ))}
       </div>
     </Sheet>
@@ -792,7 +858,9 @@ function InstallSheet({ onDismiss }: { onDismiss: () => void }) {
   );
 }
 
-/* ── ورقة اختيار القسم (2.2.5): الصفحة الثانية فروع القسم داخلياً ── */
+/* ── ورقة اختيار القسم (2.2.5): صفوف ObjectRow بأيقونة القسم 24
+ * والاسم الكامل، والمختار عليه selected، والضغط يختار ويغلق فوراً —
+ * واختيار قسم له فروع ينقل إلى صفحة فروعه ولا يغلق الورقة. */
 function CategoryPickerSheet({ onDismiss }: { onDismiss: () => void }) {
   const dispatch = useSimDispatch();
   const state = useSim();
@@ -812,6 +880,7 @@ function CategoryPickerSheet({ onDismiss }: { onDismiss: () => void }) {
   return (
     <Sheet label={MK.filter.category} onDismiss={onDismiss} variant="full">
       <div className="sim-location">
+        {/* الصفحة الثانية داخلية: زر رجوع الصفحة ثم اسمها (2.1.12). */}
         {current ? (
           <button type="button" className="sim-sheet-row" onClick={() => setParent(null)}>
             <span className="sim-sheet-row__label">{`← ${current.name}`}</span>
@@ -820,30 +889,30 @@ function CategoryPickerSheet({ onDismiss }: { onDismiss: () => void }) {
         <div className="sim-sheet-rows">
           {current ? (
             <>
-              <button type="button" className="sim-sheet-row" onClick={() => choose(current.id, '')}>
-                <span className="sim-sheet-row__label">{`كل ${current.name}`}</span>
-              </button>
+              <ObjectRow
+                label={`كل ${current.name}`}
+                onPress={() => choose(current.id, '')}
+              />
               {current.subs.map((sub) => (
-                <button key={sub} type="button" className="sim-sheet-row" onClick={() => choose(current.id, sub)}>
-                  <span className="sim-sheet-row__label">{sub}</span>
-                </button>
+                <ObjectRow
+                  key={sub}
+                  label={sub}
+                  onPress={() => choose(current.id, sub)}
+                />
               ))}
             </>
           ) : (
             MARKET_CATEGORIES.map((c) => (
-              <button
+              <ObjectRow
                 key={c.id}
-                type="button"
-                className="sim-sheet-row"
-                onClick={() => {
+                label={c.name}
+                leading={categoryIcon(c.id, 24)}
+                trailing={<ForwardIcon size={20} />}
+                onPress={() => {
                   if (c.subs.length) setParent(c.id);
                   else choose(c.id, '');
                 }}
-              >
-                {categoryIcon(c.id, 24)}
-                <span className="sim-sheet-row__label">{c.name}</span>
-                <ForwardIcon size={20} />
-              </button>
+              />
             ))
           )}
         </div>
