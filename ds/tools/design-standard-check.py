@@ -176,13 +176,15 @@ SIM_SCREENS = [
 # شاشات التبويب لكل دور (خارجها: فرعية/عمق — الفحص 40: بلا TabBar) مع
 # تسمية كل تبويب (خريطة قاموسية لا قائمة موضعية)، مأخوذة من SimTabBar.tsx
 # وparts.tsx. المورد بثلاثة تبويبات منذ 0.16.0 (القرار 50) — «المحفوظة»
-# (savedListings) علامة SA7 خارج قائمة الجولة (SIM_SCREENS) فلا تُمشى.
+# (savedListings) كانت علامة SA7 خارج الجولة، ثم بُنيت (S-سوق M-11)
+# فصارت تبويباً ثالثاً تمشي الجولة إليه.
 ROLE_TAB_SCREENS = {
     "owner": {"today": "مشروعي الآن", "finance": "المالية", "orders": "الطلبات",
               "delivery": "التوصيل", "market": "السوق"},
     "driver": {"driverOrders": "الطلبات", "myJobs": "عملي",
                "driverLog": "سجلّي", "driverMine": "ملفي"},
-    "supplier": {"market": "السوق", "myListings": "إعلاناتي"},
+    "supplier": {"market": "السوق", "myListings": "إعلاناتي",
+                 "savedListings": "المحفوظة"},
     "reviewer": {"review": "المراجعة", "reports": "البلاغات",
                  "drivers": "السائقون", "deliveryAdmin": "التوصيل"},
     "guest": {},
@@ -2047,16 +2049,15 @@ def _goto_screen(page, role, screen):
                 "() => { const b = [...document.querySelectorAll('button')]"
                 ".find((x) => (x.textContent || '').includes('التغليف')); if (b) b.click(); }")
         elif screen == "marketResults":
-            # «أحدث الإعلانات» ثم رابط «الكل» في القسم.
-            page.evaluate(
-                "() => { const sec = [...document.querySelectorAll('.mds-section')]"
-                ".find((s) => (s.textContent || '').includes('أحدث الإعلانات'));"
-                " const b = sec && [...sec.querySelectorAll('button')]"
-                ".find((x) => (x.textContent || '').includes('الكل')); if (b) b.click(); }")
+            # «أحدث الإعلانات» ثم رابط «الكل» في القسم — لمسة حقيقية:
+            # زر القسم usePress (K5) لا يستقبل click الصناعي.
+            tap(page, '.mds-section:has-text("أحدث الإعلانات") .mds-section-see-all',
+                "رابط «الكل» في «أحدث الإعلانات»")
         elif screen == "marketListing":
-            page.evaluate(
-                "() => { const c = document.querySelector('.sim-market-grid2 .mds-listing-card');"
-                " if (c) c.click(); }")
+            # أول بطاقة في شبكة «أحدث الإعلانات» — البطاقة usePress
+            # (بطاقة الرابط — 5.1) فلا يكفيها click الصناعي.
+            tap(page, '.sim-market-grid2 .mds-listing-card',
+                "أول بطاقة إعلان في «أحدث الإعلانات»")
         elif screen == "savedListings":
             page.evaluate(
                 "() => { const b = [...document.querySelectorAll('button')]"
@@ -2064,13 +2065,13 @@ def _goto_screen(page, role, screen):
         page.wait_for_timeout(900)
         return wait_screen(page, screen)
     if screen == "listingEditor":
-        # المورد وحده: «أضف إعلاناً» من إعلاناتي يفتح المحرر (عمق S-05).
+        # المورد وحده: «أضف إعلاناً» من إعلاناتي يفتح المحرر (عمق S-05) —
+        # زر المكتبة usePress فلمسة حقيقية (لا click صناعي).
         if not _goto_screen(page, role, "myListings"):
             return False
         page.wait_for_timeout(600)
-        page.evaluate(
-            "() => { const b = [...document.querySelectorAll('button')]"
-            ".find((x) => (x.textContent || '').includes('أضف إعلاناً')); if (b) b.click(); }")
+        tap(page, '[data-sim-screen] button:has-text("أضف إعلاناً")',
+            "زر «أضف إعلاناً»")
         page.wait_for_timeout(900)
         return wait_screen(page, screen)
 
