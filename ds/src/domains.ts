@@ -24,7 +24,6 @@ export * from './components/QuoteCard';
 export * from './components/IssueProposalCard';
 export * from './components/ContactBar';
 export * from './components/EvidenceSlot';
-export * from './components/LocationSlot';
 export * from './components/DriverApprovalStatus';
 export * from './components/ListingCard';
 export * from './components/Gallery';
