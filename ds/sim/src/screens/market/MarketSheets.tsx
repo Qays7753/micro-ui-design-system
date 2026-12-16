@@ -431,14 +431,17 @@ function ReachedSheet({ onDismiss }: { onDismiss: () => void }) {
 }
 
 /* ── قائمة ⋮ في التفاصيل ── */
-function MoreSheet({ onDismiss }: { onDismiss: () => void }) {
+function MoreSheet({ id, onDismiss }: { id?: string; onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const reported = state.ui.openListing ? state.market.reported.includes(state.ui.openListing) : false;
+  // من صف إعلاناتي: الرقم في معرف الورقة؛ ومن تفاصيل الإعلان: الرقم المفتوح
+  // (نمط QuickUpdateSheet نفسه — كان يتجاهل رقم الصف فيشارك لا شيء).
+  const targetId = id && id.includes(':') ? id.slice('market-more:'.length) : state.ui.openListing;
+  const reported = targetId ? state.market.reported.includes(targetId) : false;
   return (
     <Sheet label={MK.more.options} onDismiss={onDismiss}>
       <div className="sim-sheet-rows">
-        <button type="button" className="sim-sheet-row" onClick={() => { onDismiss(); window.alert(shareTextOf(state.ui.openListing, state.market.listings)); }}>
+        <button type="button" className="sim-sheet-row" onClick={() => { onDismiss(); window.alert(shareTextOf(targetId, state.market.listings)); }}>
           <span className="sim-sheet-row__label">شارك</span>
         </button>
         {reported ? (
@@ -823,7 +826,7 @@ export function MarketSheets() {
   if (sheet.startsWith('market-login:')) return <LoginSheet id={sheet} onDismiss={dismiss} />;
   if (sheet === 'market-safety') return <SafetySheet onDismiss={dismiss} />;
   if (sheet === 'market-reached') return <ReachedSheet onDismiss={dismiss} />;
-  if (sheet === 'market-more' || sheet.startsWith('market-more:')) return <MoreSheet onDismiss={dismiss} />;
+  if (sheet === 'market-more' || sheet.startsWith('market-more:')) return <MoreSheet id={sheet} onDismiss={dismiss} />;
   if (sheet === 'market-report') return <ReportMarketSheet onDismiss={dismiss} />;
   if (sheet === 'market-sort') return <SortSheet onDismiss={dismiss} />;
   if (sheet.startsWith('market-filter:')) return <MarketFilterSheet id={sheet} onDismiss={dismiss} />;

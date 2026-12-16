@@ -29,15 +29,15 @@ try:
         page.goto(url, wait_until='load')
         page.evaluate("async () => { try { const regs = await navigator.serviceWorker.getRegistrations();"
                      " for (const r of regs) await r.unregister(); } catch {} }")
-        dsc.enter_role(page, 'owner', 200)
-        ok = dsc._goto_screen(page, 'owner', 'today')
+        dsc.enter_role(page, 'supplier', 200)
+        ok = dsc._goto_screen(page, 'supplier', 'myListings')
         page.wait_for_timeout(800)
         host1 = page.evaluate("() => { const h = document.querySelector('.sim-tabbar-host');"
                               " if (!h) return null; const r = h.getBoundingClientRect();"
                               " return {l: Math.round(r.left), rt: Math.round(r.right), w: Math.round(r.width),"
                               " sw: document.documentElement.scrollWidth, sx: window.scrollX}; }")
         print(f"HOST@today: {host1}")
-        ok = dsc._goto_screen(page, 'owner', 'market')
+        pass  # myListings فقط
         page.wait_for_timeout(900)
         bisect = page.evaluate("""() => {
           const body = document.querySelector('.sim-screen[data-sim-screen-body="market"] .sim-screen__body')
@@ -67,6 +67,36 @@ try:
           }
           return {sw0, results, off: off.slice(0, 14)};
         }""")
+        print(f"BISECT base scrollW={bisect['sw0']}")
+        for o in bisect.get('off', []): print(f"GRIDOFF {o['l']}..{o['rt']} <{o['t']}> {o['c']}")
+        for r in bisect['results']: print(f"HIDE {r['cls'][:44]} -> scrollW={r['swWithHidden']}")
+        page.wait_for_timeout(400)
+        sx0 = page.evaluate("() => window.scrollX")
+        wide0 = page.evaluate("() => { const vw = document.documentElement.clientWidth; const out = [];"
+                              " for (const el of document.querySelectorAll('body *')) {"
+                              "  const r = el.getBoundingClientRect();"
+                              "  if (r.width > 0 && (r.left < -1 || r.right > vw + 1)) {"
+                              "   let host = null; let n = el.parentElement;"
+                              "   while (n) { const pcs = getComputedStyle(n); if (pcs.overflowX !== 'visible') { host = true; break; } n = n.parentElement; }"
+                              "   if (!host) out.push({t: el.tagName, c: (el.className || '').toString().slice(0, 50), l: Math.round(r.left), rt: Math.round(r.right)});"
+                              "  } }"
+                              " out.sort((a, b) => a.l - b.l); return out.slice(0, 10); }")
+        print(f"AT-SCROLL-0 scrollX={sx0} scrollW={page.evaluate('() => document.documentElement.scrollWidth')}")
+        for a in wide0: print(f"OVERFLOW {a['l']}..{a['rt']} <{a['t']}> {a['c']}")
+        wide = page.evaluate("() => { const vw = document.documentElement.clientWidth; const sx = window.scrollX;"
+                             " const out = [];"
+                             " for (const el of document.querySelectorAll('.sim-screen__body *')) {"
+                             "  let host = null; let n = el.parentElement;"
+                             "  while (n) { const pcs = getComputedStyle(n); if (pcs.overflowX !== 'visible') { host = true; break; } n = n.parentElement; }"
+                             "  if (host) continue;"
+                             "  const r = el.getBoundingClientRect();"
+                             "  const l = Math.round(r.left + sx), rt = Math.round(r.right + sx);"
+                             "  if (l < -1 || rt > vw + 1) out.push({t: el.tagName, c: (el.className || '').toString().slice(0, 52), l, rt});"
+                             " } return out.slice(0, 12); }")
+        print(f"MYLISTINGS-F200 scrollW={page.evaluate('() => document.documentElement.scrollWidth')} reached={ok}")
+        for a in wide: print(f"WIDE {a['l']}..{a['rt']} <{a['t']}> {a['c']}")
+        hostw = page.evaluate("() => Math.round(document.querySelector('.sim-tabbar-host')?.getBoundingClientRect().width || 0)")
+        print(f"hostW={hostw}")
         print(f"BISECT base scrollW={bisect['sw0']}")
         for o in bisect.get('off', []): print(f"GRIDOFF {o['l']}..{o['rt']} <{o['t']}> {o['c']}")
         for r in bisect['results']: print(f"HIDE {r['cls'][:44]} -> scrollW={r['swWithHidden']}")

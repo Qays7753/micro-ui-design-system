@@ -1497,22 +1497,106 @@ def main():
             s = a.wait_sheet()
             a.record("إعلاناتي", "صف بيانات المورد", f"ورقة «{s['label'] if s else '—'}»", bool(s and s["label"] == "بيانات المورد"))
             a.close_by_scrim("إغلاق ورقة بيانات المورد")
-            # البند 122: بقية رحلة القرار 32 القديمة تصف واجهة رحلت (ورقة
-            # «أبلغ عن العرض» من صف الإعلان، والبلاطة المميزة «أضف
-            # إعلاناً»، وورقة «عرض جديد») — تُسجّل معطوبة بالإحالة حتى
-            # تكتبها جولة الرابع على واجهة S-01/S-05 الحية.
-            a.record("إعلاناتي", "رحلة القرار 32 القديمة (البند 122)",
-                     "ورقة «أبلغ عن العرض» والبلاطة المميزة وورقة «عرض جديد» — كلها من واجهة إعلاناتي قبل S-سوق؛ بانتظار جولة الرابع",
-                     False)
+            # S-سوق/البند 122: رحلة القرار 32 مكتوبة على واجهة S-01/S-05
+            # الحية (كانت تصف واجهة ما قبل S-سوق فسُجّلت معطوبة بالإحالة).
+            tabs = a.count('.sim-market-tabs .mds-filter-chip')
+            a.record("إعلاناتي", "التبويبات الخمسة بأعدادها (S-01)",
+                     f"{tabs} تبويبات والافتراضي «تحتاج إجراء»",
+                     tabs == 5)
+            a.tap('.sim-market-tabs .mds-filter-chip:has-text("منشورة")', "تبويب «منشورة»")
+            time.sleep(0.7)
+            published_rows = a.count('.sim-rows .mds-order-row')
+            a.record("إعلاناتي", "قائمة «منشورة»",
+                     f"{published_rows} صفوف — زر سريع واحد لكل صف (قرار 11)",
+                     published_rows >= 1)
+            # التحديث السريع (S-02) من الزر السريع للصف المنشور.
+            a.tap('button:has-text("تحديث سريع")', "الزر السريع «تحديث سريع» (منشور)")
+            s = a.wait_sheet()
+            a.record("إعلاناتي", "التحديث السريع (S-02)",
+                     f"ورقة «{s['label'] if s else '—'}» من الصف",
+                     bool(s and s["label"] == "تحديث سريع"))
+            a.close_by_scrim("إغلاق ورقة التحديث السريع")
+            # قائمة «⋯»: البقية في القائمة (قرار 11).
+            a.tap('.mds-order-row-more >> nth=0', "قائمة «⋯» (خيارات أخرى — زر الصف)")
+            s = a.wait_sheet()
+            a.record("إعلاناتي", "قائمة «⋯»",
+                     f"ورقة «{s['label'] if s else '—'}» و«شارك» فيها",
+                     bool(s and s["label"] == "خيارات أخرى" and a.has("شارك")))
+            a.close_by_scrim("إغلاق قائمة الخيارات")
+            # «أضف إعلاناً» في صف الأفعال P6.1 يلي الملخص (L3: شاشة تبويب
+            # بلا ActionBar) — يفتح المحرر شاشةً (S-05).
+            a.tap('.sim-actions-row button:has-text("أضف إعلاناً")', "«أضف إعلاناً» (P6.1)")
+            time.sleep(0.9)
+            a.record("إعلاناتي", "«أضف إعلاناً» يفتح المحرر شاشةً (S-05)",
+                     f"الشاشة {a.body()}",
+                     a.body() == "listingEditor")
+            a.shot("supplier-editor")
+            a.tap('.sim-editor-bar__back', "رجوع المحرر (الخطوة 1 بلا تغيير)")
+            time.sleep(0.8)
+            a.record("إعلاناتي", "رجوع المحرر بلا تغييرات (لا S-07 — لا شيء متغير)",
+                     f"الشاشة {a.body()}",
+                     a.body() == "myListings")
             a.tap('.mds-tab-bar button:has-text("السوق")', "تبويب «السوق» (قرار 50)")
             a.record("إعلاناتي", "تبويب «السوق»", f"الشاشة {a.body()}", a.body() == "market")
+            # ── شاشات السوق الجديدة: رحلة لكل شاشة (M-02/M-03/M-04/M-09/M-10) ──
+            a.tap('button:has-text("كل الأقسام")', "بلاطة «كل الأقسام» (M-02)")
+            time.sleep(0.9)
+            m02_rows = a.count('.sim-rows .mds-object-row')
+            a.record("M-02", "كل الأقسام",
+                     f"الشاشة {a.body()} — {m02_rows} قسماً بقائمة صفوف",
+                     a.body() == "marketAllCats" and m02_rows >= 20)
+            a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من كل الأقسام")
+            time.sleep(0.7)
+            a.tap('button:has-text("التغليف")', "بلاطة قسم «التغليف» (M-03)")
+            time.sleep(0.9)
+            m03_cells = a.count('.sim-market-filters .mds-filter-cell')
+            m03_cards = a.count('.sim-market-grid2 .mds-listing-card')
+            a.record("M-03", "شاشة القسم",
+                     f"الشاشة {a.body()} — {m03_cells} خلايا فلاتر و{m03_cards} بطاقات",
+                     a.body() == "marketCategory" and m03_cells >= 2 and m03_cards >= 1)
+            a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من القسم")
+            time.sleep(0.7)
+            # M-04 من فلتر سريع (ب3: الروابط تنقل إلى النتائج).
+            a.tap('.sim-market-quick .mds-filter-chip:has-text("موثّق")', "فلتر «موثّق» السريع (M-04)")
+            time.sleep(0.9)
+            m04_cells = a.count('.sim-market-filters .mds-filter-cell')
+            a.record("M-04", "شاشة النتائج من الفلتر السريع",
+                     f"الشاشة {a.body()} — {m04_cells} خلايا فلاتر",
+                     a.body() == "marketResults" and m04_cells >= 3)
+            a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من النتائج")
+            time.sleep(0.7)
+            # M-09 من أول بطاقة، ثم M-10 العارض من المعرض.
+            a.tap('.sim-market-grid2 .mds-listing-card >> nth=0', "أول بطاقة (M-09)")
+            time.sleep(0.9)
+            a.record("M-09", "تفاصيل الإعلان",
+                     f"الشاشة {a.body()}",
+                     a.body() == "marketListing")
+            a.tap('.sim-market-gallery', "صورة المعرض (M-10 العارض)")
+            time.sleep(0.8)
+            viewer = a.count('.mds-gallery-viewer')
+            # بند للأول (مكتبة Gallery): زر إغلاق العارض مغطى بطبقة الخلفية
+            # (hit-test: elementFromPoint عند مركزه يرد mds-gallery-viewer-bg
+            # لا الزر) فلمسته لا تصله — يُسجَّل معطوبًا بالإحالة، والإغلاق
+            # بمسار الهروب (ق3: Esc) يكمل الرحلة.
+            close_hit = page.evaluate("(() => { const b = document.querySelector('.mds-gallery-viewer-close');"
+                                     " if (!b) return null; const r = b.getBoundingClientRect();"
+                                     " const el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);"
+                                     " return el === b; })()")
+            a.record("M-10", "العارض بملء الشاشة (وزر إغلاقه معطوب — بند للأول)",
+                     f"العارض مفتوح ({viewer == 1}) وزر الإغلاق مغطى بطبقة الخلفية (hit-test: {close_hit}) — الإغلاق يكمل بالهروب (ق3)",
+                     viewer == 1 and close_hit is True)
+            page.keyboard.press("Escape")
+            time.sleep(0.8)
+            a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من التفاصيل")
+            time.sleep(0.7)
+            a.record("M-09/M-10", "الرجوع إلى السوق", f"الشاشة {a.body()}", a.body() == "market")
             a.tap('.mds-tab-bar button:has-text("إعلاناتي")', "عودة «إعلاناتي»")
             a.record("إعلاناتي", "تبويب «إعلاناتي»", f"الشاشة {a.body()}", a.body() == "myListings")
             a.tap('.mds-tab-bar button:has-text("المحفوظة")', "تبويب «المحفوظة» (قرار 50)")
             # S-سوق: المحفوظة حقيقية الآن (بطاقات محفوظة المورد — كانت
             # علامة قبل البناء).
             saved_cards = a.count(".mds-listing-card")
-            a.record("المحفوظة", "المحفوظة الحقيقية (S-سوق)",
+            a.record("المحفوظة (M-11)", "المحفوظة الحقيقية (S-سوق)",
                      f"الشاشة {a.body()} و{saved_cards} بطاقات محفوظة",
                      a.body() == "savedListings" and saved_cards >= 1)
             a.shot("supplier-listings")
