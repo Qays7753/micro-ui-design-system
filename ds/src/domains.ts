@@ -20,7 +20,6 @@ export * from './components/AgendaList';
 export * from './components/SlotPicker';
 export * from './components/StatusTrack';
 export * from './components/DeliveryRequestCard';
-export * from './components/IssueProposalCard';
 export * from './components/ContactBar';
 export * from './components/EvidenceSlot';
 export * from './components/DriverApprovalStatus';
