@@ -193,6 +193,9 @@ export function initialMarket(): MarketState {
     installPromptShown: false,
     reported: [],
     contactedToday: [],
+    contactedAt: {},
+    reachedAsked: [],
+    reachedFor: null,
   };
 }
 

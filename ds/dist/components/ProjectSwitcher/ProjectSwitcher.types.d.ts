@@ -1,8 +1,7 @@
 /**
  * ProjectSwitcher.types.ts — props of the project switcher (BRIEF 9.1,
  * 23.20 width table, 23.23 expand/selected rows + ACCOUNT-PANEL-1.0 §ج:
- * the subject and target options, unit أ16 + MAIN-SCREENS-1.1 §1.2/§1.5:
- * the bar appearance and the other-interface dot, unit ج3).
+ * the subject and target options, unit أ16).
  *
  * A button: EntityMark 32 + project name `body-strong` + role `micro`
  * in `text-secondary` + the expand caret (CaretDown Bold 16) — the
@@ -15,13 +14,6 @@
  * panel (the host owns both; this is the trigger). Free design-value
  * props banned (23.18).
  *
- * MAIN-SCREENS-1.1 §1.2 (unit ج3): `appearance="bar"` — the account box
- * of the main screens' bar: the bar's tile family (§1.1 — a size.bar-button
- * 40 tile of surface + hairline inside the 48 touch), EntityMark 32 +
- * `label-strong` name + `micro` role + NO caret (§1.2: «بلا سهم»), the
- * other-interface dot (unread), and the panel-entry aria contract
- * (§1.5). At font 200% the role line yields by MEASURED fit — the box
- * never grows past its 40 tile (§1.5: «المربع يبقى 40 مرئياً»).
  */
 import type { Ref } from 'react';
 export interface ProjectSwitcherProps {
@@ -68,12 +60,7 @@ export interface ProjectSwitcherProps {
      *  place — P1 with no title — never a second sheet; choosing another
      *  project closes the panel through the same onPress; the host owns
      *  the list itself). */
-    appearance?: 'default' | 'bar' | 'panel';
-    /** MAIN-SCREENS-1.1 §1.2 (ج3): the other-interface dot — true when
-     *  something waits in another project or role: the size.dot-unread dot
-     *  (role.dot-unread, surface ring) on the mark's top-END corner, and
-     *  the screen-reader name gains «فيه جديد في واجهة أخرى» (§1.5). */
-    unread?: boolean;
+    appearance?: 'default' | 'panel';
     /** Fires when the switcher is pressed (opens the projects sheet or the
      *  account panel — the host owns both). */
     onPress: () => void;

@@ -32,6 +32,7 @@ import { readSavedLight, saveTierLight, setMotionPrefs, useMotionPrefs } from '.
 import { installReducedSim } from './motion/reducedSim';
 import { useScrollRestore } from './motion/scrollRestore';
 import { AskWatcher } from './motion/askWatcher';
+import { MarketReachedWatcher } from './screens/market/MarketSheets';
 import { InviteGate } from './motion/inviteGate';
 import { HistoryBridge } from './motion/historyBridge';
 import { SymbolArrivalGate } from './motion/arrivalGate';
@@ -189,6 +190,9 @@ function Shell() {
       {/* ت17 — مراقب Ask: يحسم الطلب بعد ASK_DELAY_MS فور أن يُقدّم —
           إغلاق اللوحة أثناء التفكير لا يلغي الطلب. */}
       <AskWatcher />
+      {/* M-15 — مراقب «هل وصلت للمورد؟»: عودة التطبيق للواجهة بعد
+          تواصل بثلاثين ثانية، مرة لكل إعلان يومياً، فوق أي شاشة. */}
+      <MarketReachedWatcher />
       {/* ح41 (ملحق 1.1 §3) — سلاح الدعوة عند دخول «مشروعي الآن»:
           وضع التقييم يسلّح في كل دخول، والأهلية الحقيقية بإطفائه. */}
       <InviteGate />

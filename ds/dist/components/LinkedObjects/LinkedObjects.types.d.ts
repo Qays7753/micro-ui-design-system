@@ -3,7 +3,7 @@
  * (BATCH2-SPECS-ADDENDUM §3.6).
  *
  * Shows the objects LINKED to one object (a linked delivery, a debt) in
- * OrderCard / DeliveryRequestCard (the chips row) and in ObjectSheet (the
+ * OrderCard (the chips row) and in ObjectSheet (the
  * «مرتبط بـ» section with rows and the link button). NEVER unrelated
  * objects — no link registered, nothing renders (in the card) / the button
  * rides alone (in the sheet, §3.6-4).

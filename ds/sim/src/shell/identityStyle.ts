@@ -8,12 +8,12 @@ import type { CSSProperties } from 'react';
 import { tokens } from '@micro/ds';
 import type { IdentityOverrides } from '../state/types';
 
-/** Every r-* token EXCEPT r-full (§5.6: «عدا r-full»). */
+/** Every r-* token EXCEPT r-full (§5.6: «عدا r-full») — A13: r-inset
+ * حُذف من الجدول (ش8: الاسم الثاني لradius.md). */
 const RADIUS_KEYS = [
   '2xs',
   'xs',
   'sm',
-  'inset',
   'md',
   'lg',
   'signature-outer',

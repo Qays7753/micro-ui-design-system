@@ -115,5 +115,9 @@ describe('SA7ج — المورد في مواصفة السوق (S-01)', () => {
     expect(head.textContent).toBe('مخبز الأصيل للجملة');
     expect(screen.getByText('كمورد')).toBeTruthy();
     expect(document.querySelector('.sim-account-role')?.textContent).toBe('مورد');
+    // القرار 50: «ابدأ مشروعاً في مايكرو» بالعربية — والخطة 1.7: لا
+    // «إعدادات المشروع» للمورد بلا مشروع (كانت تعرض باسم مشروع المالك).
+    expect(screen.getByText('ابدأ مشروعاً في مايكرو')).toBeTruthy();
+    expect(screen.queryByText('إعدادات المشروع')).toBeNull();
   });
 });

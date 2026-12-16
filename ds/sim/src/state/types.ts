@@ -499,7 +499,8 @@ export type SimAction =
   | { type: 'market/installShown' }
   | { type: 'market/report'; id: string; reason: string; details?: string }
   | { type: 'market/reached'; id: string; yes: boolean; reason?: string }
-  | { type: 'market/contact'; id: string };
+  | { type: 'market/contact'; id: string; at?: number }
+  | { type: 'market/reachedAsk'; id: string };
 
 /* ── S-سوق (مواصفة السوق): شريحة الحالة ── */
 
@@ -617,4 +618,10 @@ export interface MarketState {
   reported: string[];
   /** تواصل اليوم (الحد الخفي 3.2) — أرقام الإعلانات. */
   contactedToday: string[];
+  /** M-15: وقت كل ضغطة تواصل اليوم (إبوك ms) — الشرط 30 ثانية. */
+  contactedAt: Record<string, number>;
+  /** M-15: الإعلانات التي سُئل عنها اليوم (مرة لكل إعلان يومياً). */
+  reachedAsked: string[];
+  /** M-15: إعلان السؤال المفتوح (عنوانه في الورقة). */
+  reachedFor: string | null;
 }

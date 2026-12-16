@@ -50,9 +50,8 @@ const HEADER = (target) => `/* GENERATED FILE — DO NOT EDIT.
 // Unit rules
 // ---------------------------------------------------------------------------
 
-// A8 (F5.4): the motion ladder's new family keys. Old flat keys (now under
-// motion.synonyms, F5.5) keep their original rules; the new scale adds the
-// duration/exit/... leaf names. Units follow the addendum §8.1 exactly:
+// A8 (F5.4): the motion ladder's family keys. Units follow the addendum §8.1
+// exactly:
 // durations and time markers are ms; the tab/value/stagger/toast shifts and
 // the swipe slop are px; ratios, scales, grid-unit offsets (brand.offset) and
 // angles stay unitless.
@@ -86,13 +85,7 @@ function motionLeafUnit(key) {
   return '';
 }
 
-/** A8/F5.5: motion.synonyms.* emits with the segment dropped, so the legacy
- * flat names keep their original --mds-motion-* variable names until A13
- * removes the synonyms object (and this rule) wholesale. */
 function cssVarName(path) {
-  if (path[0] === 'motion' && path[1] === 'synonyms') {
-    return `--mds-${[path[0], ...path.slice(2)].join('-')}`;
-  }
   return `--mds-${path.join('-')}`;
 }
 
@@ -336,13 +329,10 @@ export type SaveStateValue = 'draft' | 'sending' | 'saved' | 'failed';
 // A8 (F5.4): motion tokens trees for the library and the simulation
 // ---------------------------------------------------------------------------
 
-/** The motion family WITHOUT the F5.5 synonyms: the two tokens.ts trees carry
- * the ladder only — legacy names live on as CSS variables (check 30's A13
- * half deletes them together with the synonyms object). */
+/** The motion family (A13: the legacy synonyms are deleted from
+ * tokens.json — the ladder is the whole family now). */
 function motionLadder(json) {
-  const motion = JSON.parse(JSON.stringify(json.motion));
-  delete motion.synonyms;
-  return motion;
+  return JSON.parse(JSON.stringify(json.motion));
 }
 
 const MOTION_HEADER = (target) => `/* GENERATED FILE — مولَّد من tokens.json، لا تعدّله (F5.4).
@@ -362,9 +352,8 @@ function generateLibMotionTokensTs(json) {
 /**
  * The motion ladder (F5.4). Durations reach CSS through --mds-motion-* custom
  * properties (tokens.css); this module is the TypeScript view of the same
- * source. The F5.5 legacy synonyms are NOT here by design: library code uses
- * the ladder names (check 26/30); the old --mds-motion-* variable names keep
- * resolving from motion.synonyms until A13 deletes them.
+ * source — the ladder names alone (check 26/30; A13 deleted the legacy
+ * aliases from tokens.json, so no old names resolve anymore).
  */
 export const MOTION = ${JSON.stringify(motionLadder(json), null, 2)} as const;
 

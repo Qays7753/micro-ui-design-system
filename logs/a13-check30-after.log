@@ -1,0 +1,43 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+
+== الثمانية (القرار 42) — استيراد/JSX/نص ==
+  [توثيقي] ds/src/card-shell.css:3: * §2.3/2.4/3.1): QuoteCard, OrderCard, DebtCard, FundCard (and
+  [توثيقي] ds/src/card-shell.css:4: * DeliveryRequestCard) compose this chrome instead of duplicating it —
+  [توثيقي] ds/src/motion/motion.css:397: /* === ح21 — تقدّم المسار (A10, Decision 43): StatusTrack (and JobTrack
+  [فعلي] ds/lab/src/App.tsx:4304: {/* ---- PriceTierBuilder (§1.14): ListingEditor's tiers ---- */}
+  [توثيقي] ds/sim/src/motion/useLiveExpiry.ts:2: * motion/useLiveExpiry.ts — ح23 «الوقت الحي» (الملحق §5-ب): `QuoteCard`
+  [فعلي] ds/sim/src/screens/map.ts:81: { component: 'QuoteCard', note: '«يحتاجك» عرض سعر ساري من السائق — بقبول القائمة الثانوي §4.2-2 (عيب جولة التصليح 7هـ: بلا رمز ت1 الداخلي)' },
+  [فعلي] ds/sim/src/screens/map.ts:149: { component: 'DeliveryRequestCard', note: 'قسم «يحتاجك»: ت1 (عرض سارٍ 3 د ينتهي بعد ساعتين)' },
+  [فعلي] ds/sim/src/screens/map.ts:150: { component: 'DriverJobCard', note: 'قسم «الجارية»: ت3 قيد التنفيذ' },
+  [فعلي] ds/sim/src/screens/map.ts:163: { component: 'DriverJobCard', note: 'ت4 (بانتظار عرضه) وت1 (عرضه بانتظار المالك: «بانتظار قرار المالك»)' },
+  [فعلي] ds/sim/src/screens/map.ts:174: { component: 'DriverJobCard', note: 'ت3 قيد التنفيذ (الإثبات المطلوب: صورة)' },
+  [فعلي] ds/sim/src/screens/parts.tsx:592: return 'QuoteCard';
+  [فعلي] ds/sim/src/screens/parts.tsx:598: return 'IssueProposalCard';
+  [توثيقي] ds/sim/src/screens/parts.tsx:626: *  (EvidenceSlot وPhotoUploader وGallery) بلا ملفات: المحاكاة بلا كاميرا
+  [توثيقي] ds/sim/src/screens/Sheets.tsx:201: *  NextActionCard (S-نقل: QuoteCard وIssueProposalCard هُجرا — القرار
+  [توثيقي] ds/sim/src/screens/Sheets.tsx:228: // S-نقل (القرار 42، الجزء 20): QuoteCard هُجر — «الخطوة التالية»
+  [توثيقي] ds/sim/src/screens/Sheets.tsx:269: // S-نقل (القرار 42، الجزء 20): IssueProposalCard هُجر — قرار
+  [توثيقي] ds/sim/src/screens/Sheets.tsx:1177: *  «LocationSlot «من» و«إلى» (حقلا نص)»)، واليوم بـDateQuickChips الحقيقية
+  [توثيقي] ds/sim/src/screens/Sheets.tsx:1290: *  الالتقاط الحقيقية (EvidenceSlot §4.6 — التعذير/السحب الحقيقيان على
+  [فعلي] ds/sim/src/screens/Sheets.tsx:1299: {/* S-نقل (القرار 42): EvidenceSlot هُجر — الإثبات PhotoUploader
+  [توثيقي] ds/sim/src/screens/owner/TodayScreen.tsx:283: // العرض والمقترح NextActionCard (S-نقل: QuoteCard
+  [توثيقي] ds/sim/src/screens/owner/TodayScreen.tsx:288: // S-نقل (القرار 42، الجزء 20): QuoteCard هُجر — «الخطوة
+  [توثيقي] ds/sim/src/screens/owner/TodayScreen.tsx:302: // S-نقل (القرار 42): IssueProposalCard هُجر — قرار
+
+== QuickActions layout="pair" — استعمال فعلي ==
+
+== Money trimZeros — استعمال فعلي (خارج Money نفسها) ==
+  [فعلي] ds/sim/src/data/bookings.test.ts:575: it('المال بالفلس (ج3 compact): فلوس بثلاث خانات حين توجد وبلا خانات حين صفراً، بفاصل آلاف وبلا د (الوحدة عند من يستدعيها، قرار 25: trimZeros مهجور)', () => {
+  [توثيقي] ds/sim/src/data/bookings.ts:359: *  يُقرَّب أبدًا (قرار 25: trimZeros مهجور — كان يحذف أصفار الفلوس:
+
+== AskPanel presentation="sheet" — استعمال فعلي (خارج AskPanel نفسها) ==
+
+== ProjectSwitcher appearance="bar" — استعمال فعلي (خارج ProjectSwitcher نفسها) ==
+
+== مرادفات tokens.json — متغيرات CSS القديمة (المولدة من synonyms والش4 والش7 وinset وbutton-compact) ==
+  [فعلي] ds/src/components/Button/Button.test.tsx:440: expect(css).not.toContain('min-height: var(--mds-size-button-compact)');
+  [فعلي] ds/src/components/Button/Button.test.tsx:443: expect(css).not.toContain('var(--mds-radius-inset)');
+
+== أسماء الحركة القديمة على مستوى TS (مفاتيح synonyms فقط) ==
+
+== انتهى الفحص 30 ==

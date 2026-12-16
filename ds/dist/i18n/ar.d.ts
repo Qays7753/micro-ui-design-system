@@ -1580,10 +1580,6 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "مختصر";
     };
-    readonly 'lab.trimZeros': {
-        readonly kind: "badge";
-        readonly text: "حذف الأصفار";
-    };
     readonly 'lab.muted': {
         readonly kind: "badge";
         readonly text: "مكتوم";
@@ -3160,21 +3156,9 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "افتح الحساب والإعدادات";
     };
-    readonly 'account.entryName': {
-        readonly kind: "screen-reader";
-        readonly text: "{line1}، {line2}. الحساب والإعدادات";
-    };
-    readonly 'account.entryNameUnread': {
-        readonly kind: "screen-reader";
-        readonly text: "{name}، فيه جديد في واجهة أخرى";
-    };
     readonly 'account.otherInterface': {
         readonly kind: "badge";
         readonly text: "واجهة أخرى";
-    };
-    readonly 'account.subjectPerson': {
-        readonly kind: "badge";
-        readonly text: "بصفتك شخصًا";
     };
     readonly 'account.subjectProject': {
         readonly kind: "badge";
@@ -3191,10 +3175,6 @@ export declare const arBase: {
     readonly 'account.state.driverRole': {
         readonly kind: "help";
         readonly text: "دور شخصي (سائق)";
-    };
-    readonly 'state.accountBar': {
-        readonly kind: "badge";
-        readonly text: "مربع الحساب";
     };
     readonly 'hero.stateLabel': {
         readonly kind: "badge";
@@ -5270,41 +5250,13 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "وضع السائق";
     };
-    'lab.h.deliveryRequestCard': {
-        readonly kind: "title";
-        readonly text: "بطاقة طلب توصيل";
-    };
-    'lab.h.quoteCard': {
-        readonly kind: "title";
-        readonly text: "بطاقة عرض سعر";
-    };
     'lab.h.statusTrack': {
         readonly kind: "title";
         readonly text: "مسار الحالة";
     };
-    'lab.h.jobTrack': {
-        readonly kind: "title";
-        readonly text: "مسار مراحل التوصيل";
-    };
-    'lab.h.issueProposalCard': {
-        readonly kind: "title";
-        readonly text: "مقترح تعذّر التسليم";
-    };
     'lab.h.contactBar': {
         readonly kind: "title";
         readonly text: "اتصال وواتساب";
-    };
-    'lab.h.evidenceSlot': {
-        readonly kind: "title";
-        readonly text: "إثبات التسليم";
-    };
-    'lab.h.locationSlot': {
-        readonly kind: "title";
-        readonly text: "عنوانا من وإلى";
-    };
-    'lab.h.driverJobCard': {
-        readonly kind: "title";
-        readonly text: "مهمة السائق الحالية";
     };
     'lab.h.driverApprovalStatus': {
         readonly kind: "title";
@@ -5593,10 +5545,6 @@ export declare const ar: {
     'lab.h.reportSheet': {
         readonly kind: "title";
         readonly text: "ورقة الإبلاغ";
-    };
-    'lab.h.listingEditor': {
-        readonly kind: "title";
-        readonly text: "نموذج إنشاء عرض";
     };
     'lab.h.listingStatusBadge': {
         readonly kind: "title";
@@ -8038,10 +7986,6 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "مختصر";
     };
-    'lab.trimZeros': {
-        readonly kind: "badge";
-        readonly text: "حذف الأصفار";
-    };
     'lab.muted': {
         readonly kind: "badge";
         readonly text: "مكتوم";
@@ -9534,21 +9478,9 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "افتح الحساب والإعدادات";
     };
-    'account.entryName': {
-        readonly kind: "screen-reader";
-        readonly text: "{line1}، {line2}. الحساب والإعدادات";
-    };
-    'account.entryNameUnread': {
-        readonly kind: "screen-reader";
-        readonly text: "{name}، فيه جديد في واجهة أخرى";
-    };
     'account.otherInterface': {
         readonly kind: "badge";
         readonly text: "واجهة أخرى";
-    };
-    'account.subjectPerson': {
-        readonly kind: "badge";
-        readonly text: "بصفتك شخصًا";
     };
     'account.subjectProject': {
         readonly kind: "badge";
@@ -9565,10 +9497,6 @@ export declare const ar: {
     'account.state.driverRole': {
         readonly kind: "help";
         readonly text: "دور شخصي (سائق)";
-    };
-    'state.accountBar': {
-        readonly kind: "badge";
-        readonly text: "مربع الحساب";
     };
     'hero.stateLabel': {
         readonly kind: "badge";
