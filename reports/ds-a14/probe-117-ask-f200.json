@@ -7,48 +7,48 @@
     "chain": [
       {
         "sel": "div.mds-sheet-panel",
-        "x": -157,
+        "x": 0,
         "right": 360,
-        "w": 517,
+        "w": 360,
         "maxw": "560px",
         "minw": "auto",
-        "scrollW": 517
+        "scrollW": 360
       },
       {
         "sel": "div.mds-sheet-scrim",
-        "x": -157,
+        "x": 0,
         "right": 360,
-        "w": 517,
+        "w": 360,
         "maxw": "none",
         "minw": "0px",
-        "scrollW": 517
+        "scrollW": 360
       },
       {
         "sel": "div.mds-ask-panel",
-        "x": -137,
+        "x": 20,
         "right": 340,
-        "w": 477,
+        "w": 320,
         "maxw": "none",
         "minw": "auto",
-        "scrollW": 477
+        "scrollW": 320
       },
       {
         "sel": "div.mds-ask-panel-header",
-        "x": -137,
+        "x": 20,
         "right": 340,
-        "w": 477,
+        "w": 320,
         "maxw": "none",
         "minw": "auto",
-        "scrollW": 477
+        "scrollW": 320
       },
       {
         "sel": "div.mds-ask-panel-header-lead",
-        "x": -5,
+        "x": 152,
         "right": 320,
-        "w": 325,
+        "w": 168,
         "maxw": "none",
         "minw": "0px",
-        "scrollW": 325
+        "scrollW": 168
       },
       {
         "sel": "span.mds-ask-panel-symbol",
@@ -61,26 +61,26 @@
       },
       {
         "sel": "div.mds-ask-context-chip",
-        "x": -5,
+        "x": 152,
         "right": 284,
-        "w": 289,
+        "w": 132,
         "maxw": "100%",
         "minw": "0px",
-        "scrollW": 289
+        "scrollW": 132
       },
       {
         "sel": "span.mds-ask-context-chip-text.mds-type-caption-strong",
-        "x": 11,
+        "x": 168,
         "right": 268,
-        "w": 257,
+        "w": 100,
         "maxw": "none",
         "minw": "0px",
         "scrollW": 494
       },
       {
         "sel": "div.mds-ask-panel-header-trail",
-        "x": -117,
-        "right": -13,
+        "x": 40,
+        "right": 144,
         "w": 104,
         "maxw": "none",
         "minw": "auto",
@@ -88,142 +88,15 @@
       },
       {
         "sel": "div.mds-ask-panel-box",
-        "x": -117,
+        "x": 40,
         "right": 320,
-        "w": 437,
+        "w": 280,
         "maxw": "none",
         "minw": "0px",
-        "scrollW": 435
+        "scrollW": 278
       }
     ],
-    "overflows": [
-      {
-        "sel": "div.mds-sheet-scrim",
-        "x": -157,
-        "right": 360,
-        "w": 517,
-        "maxw": "none",
-        "minw": "0px",
-        "scrollW": 517
-      },
-      {
-        "sel": "div.mds-sheet-panel",
-        "x": -157,
-        "right": 360,
-        "w": 517,
-        "maxw": "560px",
-        "minw": "auto",
-        "scrollW": 517
-      },
-      {
-        "sel": "div.mds-sheet-body",
-        "x": -157,
-        "right": 360,
-        "w": 517,
-        "maxw": "none",
-        "minw": "auto",
-        "scrollW": 517
-      },
-      {
-        "sel": "div.mds-ask-panel",
-        "x": -137,
-        "right": 340,
-        "w": 477,
-        "maxw": "none",
-        "minw": "auto",
-        "scrollW": 477
-      },
-      {
-        "sel": "div.mds-ask-panel-header",
-        "x": -137,
-        "right": 340,
-        "w": 477,
-        "maxw": "none",
-        "minw": "auto",
-        "scrollW": 477
-      },
-      {
-        "sel": "div.mds-ask-panel-header-lead",
-        "x": -5,
-        "right": 320,
-        "w": 325,
-        "maxw": "none",
-        "minw": "0px",
-        "scrollW": 325
-      },
-      {
-        "sel": "div.mds-ask-context-chip",
-        "x": -5,
-        "right": 284,
-        "w": 289,
-        "maxw": "100%",
-        "minw": "0px",
-        "scrollW": 289
-      },
-      {
-        "sel": "div.mds-ask-panel-header-trail",
-        "x": -117,
-        "right": -13,
-        "w": 104,
-        "maxw": "none",
-        "minw": "auto",
-        "scrollW": 104
-      },
-      {
-        "sel": "button.mds-icon-button.mds-ask-panel-history",
-        "x": -61,
-        "right": -13,
-        "w": 48,
-        "maxw": "none",
-        "minw": "48px",
-        "scrollW": 48
-      },
-      {
-        "sel": "svg.[object.SVGAnimatedString]",
-        "x": -47,
-        "right": -27,
-        "w": 20,
-        "maxw": "none",
-        "minw": "auto",
-        "scrollW": 20
-      },
-      {
-        "sel": "path.[object.SVGAnimatedString]",
-        "x": -45,
-        "right": -30,
-        "w": 16,
-        "maxw": "none",
-        "minw": "0px",
-        "scrollW": 0
-      },
-      {
-        "sel": "button.mds-icon-button.mds-ask-panel-close",
-        "x": -117,
-        "right": -69,
-        "w": 48,
-        "maxw": "none",
-        "minw": "48px",
-        "scrollW": 48
-      },
-      {
-        "sel": "svg.[object.SVGAnimatedString]",
-        "x": -103,
-        "right": -83,
-        "w": 20,
-        "maxw": "none",
-        "minw": "auto",
-        "scrollW": 20
-      },
-      {
-        "sel": "path.[object.SVGAnimatedString]",
-        "x": -99,
-        "right": -87,
-        "w": 13,
-        "maxw": "none",
-        "minw": "0px",
-        "scrollW": 0
-      }
-    ]
+    "overflows": []
   },
   "measure_f100": {
     "vw": 360,

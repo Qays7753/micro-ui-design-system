@@ -1,0 +1,117 @@
+{
+  "landing": {
+    "vw": 360,
+    "scrollW": 360,
+    "clientW": 360,
+    "scrollL": 0,
+    "screen": "market",
+    "overflows": [
+      {
+        "cls": "mds-listing-card mds-listing-card--market mds-listing-card--square mds",
+        "x": -40,
+        "right": 80,
+        "w": 120,
+        "pos": "static",
+        "z": "auto"
+      },
+      {
+        "cls": "mds-listing-card-stack",
+        "x": -32,
+        "right": 72,
+        "w": 104,
+        "pos": "static",
+        "z": "auto"
+      },
+      {
+        "cls": "mds-listing-card-figure mds-listing-card-figure--square",
+        "x": -32,
+        "right": 72,
+        "w": 104,
+        "pos": "relative",
+        "z": "auto"
+      },
+      {
+        "cls": "mds-listing-card-figure-fallback",
+        "x": -32,
+        "right": 72,
+        "w": 104,
+        "pos": "static",
+        "z": "auto"
+      },
+      {
+        "cls": "mds-listing-card-body",
+        "x": -32,
+        "right": 72,
+        "w": 104,
+        "pos": "static",
+        "z": "auto"
+      },
+      {
+        "cls": "mds-listing-card-title",
+        "x": -28,
+        "right": 68,
+        "w": 96,
+        "pos": "static",
+        "z": "auto"
+      }
+    ]
+  },
+  "goto_ok": true,
+  "ask": {
+    "vw": 360,
+    "scrollW": 360,
+    "clientW": 360,
+    "scrollL": 0,
+    "screen": "market",
+    "overflows": [
+      {
+        "cls": "mds-listing-card mds-listing-card--market mds-listing-card--square mds",
+        "x": -40,
+        "right": 80,
+        "w": 120,
+        "pos": "static",
+        "z": "auto"
+      },
+      {
+        "cls": "mds-listing-card-stack",
+        "x": -32,
+        "right": 72,
+        "w": 104,
+        "pos": "static",
+        "z": "auto"
+      },
+      {
+        "cls": "mds-listing-card-figure mds-listing-card-figure--square",
+        "x": -32,
+        "right": 72,
+        "w": 104,
+        "pos": "relative",
+        "z": "auto"
+      },
+      {
+        "cls": "mds-listing-card-figure-fallback",
+        "x": -32,
+        "right": 72,
+        "w": 104,
+        "pos": "static",
+        "z": "auto"
+      },
+      {
+        "cls": "mds-listing-card-body",
+        "x": -32,
+        "right": 72,
+        "w": 104,
+        "pos": "static",
+        "z": "auto"
+      },
+      {
+        "cls": "mds-listing-card-title",
+        "x": -28,
+        "right": 68,
+        "w": 96,
+        "pos": "static",
+        "z": "auto"
+      }
+    ]
+  }
+}
