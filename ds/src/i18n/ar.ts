@@ -515,7 +515,6 @@ export const arBase = {
   // MA3 lab labels (the manage options' garden).
   'lab.modeDetailed': { kind: 'badge', text: 'تفصيلي' },
   'lab.modeCompact': { kind: 'badge', text: 'مختصر' },
-  'lab.trimZeros': { kind: 'badge', text: 'حذف الأصفار' },
   'lab.muted': { kind: 'badge', text: 'مكتوم' },
   'lab.balance': { kind: 'badge', text: 'الرصيد' },
   'lab.fractionalQty': { kind: 'badge', text: 'كمية كسرية' },

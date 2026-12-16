@@ -1689,17 +1689,6 @@ export function App() {
             <span className="lab-label">{t('lab.modeCompact')}</span>
             <Money value="1250" mode="compact" data-ds-check="money-compact" />
           </div>
-          <div className="lab-row" data-ds-check="money-trim">
-            <span className="lab-label">{t('lab.trimZeros')}</span>
-            {/* أ3 (spec 2.3.2): trimZeros — the fraction sheds its trailing
-                zeros (3.500 → 3.5، 0.750 → 0.75، 2.125 stays), never rounds;
-                the default compact row beside it keeps its «.350». */}
-            <Money value="3.500" trimZeros />
-            <Money value="0.750" trimZeros />
-            <Money value="2.125" trimZeros />
-            <span className="lab-label">{t('lab.modeCompact')}</span>
-            <Money value="12.350" />
-          </div>
           <div className="lab-row">
             <span className="lab-label">{t('op.collect')}</span>
             <Money value="350" direction="in" data-ds-check="money-in" />
@@ -2739,7 +2728,7 @@ export function App() {
                 leadingContent={
                   <>
                     <span className="mds-type-caption">{t('booking.expectedPrice')}</span>
-                    <Money value={priceHint} trimZeros />
+                    <Money value={priceHint} />
                   </>
                 }
               />
