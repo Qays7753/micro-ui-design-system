@@ -2174,8 +2174,9 @@ def main():
                 a.record("سوق الزائر", "الرجوع إلى السوق",
                          f"نقرة شبحية نمط #34 (البند 120): عاد إلى {a.body()} بدل السوق",
                          False)
-                page.reload(wait_until="networkidle")
-                page.wait_for_selector('[data-sim-screen-body="market"]', timeout=10000)
+                # إعادة الدخول الصادقة: الجلسة الحية لا تعيش التحميل
+                # (شاشة الأدوار تعود — §5.8)، فيُلمس صف «بلا حساب» ثانية.
+                enter_role(page, "بلا حساب", wait='[data-sim-screen-body="market"]')
                 time.sleep(0.8)
             else:
                 a.record("سوق الزائر", "الرجوع إلى السوق", "عاد إلى السوق (market)", True)
