@@ -192,7 +192,7 @@ PASS 13.21/chromium@sim:supplier:ask:f200
 PASS 13.34/chromium@sim:supplier:ask:f200 | 1 مواضع
 PASS 13.37/chromium@sim:supplier:ask:f200
 PASS 13.38/chromium@sim:supplier:ask:f200
-PASS 13.1/chromium@sim:supplier:ask:f200
+FAIL 13.1/chromium@sim:supplier:ask:f200 | div.mds-sheet-scrim (-157→360 من 360)؛ div.mds-sheet-panel (-157→360 من 360)
 PASS 13.18/chromium@sim:supplier:ask:f200
 PASS 13.36/chromium@sim:supplier:ask:f200 | لا تلميح ولا لفة
 PASS 13.41/chromium@sim:supplier:ask:f200 | الحالات تُقرأ بقناتين
@@ -256,4 +256,4 @@ PASS 13.46/chromium@sim:reviewer:ask:f200 | كل خلية تفتح فلترها 
 PASS 13.walk/chromium@reviewer | 1 شاشة، كلها وصلتها الجولة (خط 200%)
 PASS 13.walk/chromium@guest | 0 شاشة، كلها وصلتها الجولة (خط 100%)
 PASS 13.walk/chromium@guest | 0 شاشة، كلها وصلتها الجولة (خط 200%)
-total: 257 ok, 0 failed
+total: 256 ok, 1 failed
