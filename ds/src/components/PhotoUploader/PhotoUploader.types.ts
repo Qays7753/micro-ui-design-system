@@ -2,8 +2,8 @@
  * PhotoUploader.types.ts — props of the photo uploader (BATCH2-SPECS
  * §1.11 + ADDENDUM §2.3, 23.18).
  *
- * The display photos of ListingEditor — NOT for delivery proof
- * (EvidenceSlot). The grid of square 3-column tiles: the ADD tile first,
+ * The display photos of the market listing editor — NOT for delivery proof
+ * (the deleted EvidenceSlot). The grid of square 3-column tiles: the ADD tile first,
  * then the photos (the first is the COVER). Rejection rules live here
  * (§2.3: 5MB per image, JPEG/PNG/WebP, 6 max) — a rejected file never
  * enters the grid; its reason shows once per cause under the grid and

@@ -4,12 +4,12 @@
  * (قرار المالك: «القسم» في M-04 وحده، وأهم فلترين «الموقع» و«يوصّل
  * إلى»، و«كل الفلاتر») — الخلايا الثلاث بلا قائمة منسدلة فتفتح
  * أوراقها من onCellOpen (البند 112: الموقع ← M-08، ويوصّل إلى ← M-05،
- * والقسم ← ورقة الأقسام)، و«كل الفلاتر» تفتح M-06. سطر الفلاتر
- * المطبقة تحت الصف مع «امسح الكل» (2.2.3)، وسطر النتائج بعدد قواعد
+ * والقسم ← ورقة الأقسام)، و«كل الفلاتر» تفتح M-06. لا سطر فلاتر
+ * مطبقة تحت الصف (ب3/قرار 65: الخلايا تحل محله)، وسطر النتائج بعدد قواعد
  * العدد (10.6) وزر الترتيب (M-07)، والشبكة عمودين. المفتاحان
  * «موثّق» و«صنع في الأردن» داخل «كل الفلاتر» (قرار المالك).
  */
-import { Button, EmptyState, FilterChips, ListingCard, Surface, ObjectRow } from '@micro/ds';
+import { Button, EmptyState, FilterChips, ListingCard, PageHeader, Surface, ObjectRow } from '@micro/ds';
 import type { FilterChipsProps } from '@micro/ds';
 
 /** نوع الخلية من دعائم الصف (المكتبة لا تصدره بمفرده). */
@@ -103,8 +103,9 @@ export function MarketFilterRow({ withCategory }: { withCategory?: boolean }) {
           else if (cell.value === 'category') dispatch({ type: 'ui/openSheet', id: 'market-category-picker' });
         }}
       />
-      {/* سطر الفلاتر المطبقة — يظهر مع فلتر مطبق، ومعه «امسح الكل». */}
-      {appliedCount > 0 ? <AppliedFiltersLine /> : null}
+      {/* ب3/قرار 65: الخلايا (ومعها «كل الفلاتر · N») تحل محل سطر
+          الفلاتر المطبقة في المواصفة — لا سطر تحتها. المسح من أول خيار
+          في كل قائمة، ومن «امسح الكل» في كل الفلاتر (M-06). */}
     </div>
   );
 }
@@ -140,56 +141,23 @@ function deliversSelectedLabel(delivers: string[], myCity: string | null): strin
   return `${MK.filter.delivers} · ${delivers.length}`;
 }
 
-/** سطر الفلاتر المطبقة (2.2.3): قيمة بكل اختيار مطبق و«امسح الكل». */
-function AppliedFiltersLine() {
-  const state = useSim();
-  const dispatch = useSimDispatch();
-  const f = state.market.filters;
-  const chips: { key: string; label: string; clear: () => void }[] = [];
-  f.locations.forEach((loc) =>
-    chips.push({
-      key: `loc:${loc}`,
-      label: loc.includes(':') ? loc.replace(':', '، ') : loc,
-      clear: () => dispatch({ type: 'market/setFilters', patch: { locations: f.locations.filter((x) => x !== loc) } }),
-    }),
-  );
-  if (f.delivers.length) chips.push({ key: 'del', label: MK.filter.delivers, clear: () => dispatch({ type: 'market/setFilters', patch: { delivers: [] } }) });
-  if (f.category) {
-    const cat = marketCategoryById(f.category);
-    if (cat) chips.push({ key: 'cat', label: cat.name, clear: () => dispatch({ type: 'market/setFilters', patch: { category: null } }) });
-  }
-  f.payments.forEach((p) =>
-    chips.push({ key: `pay:${p}`, label: MK.payments[p], clear: () => dispatch({ type: 'market/setFilters', patch: { payments: f.payments.filter((x) => x !== p) } }) }),
-  );
-  f.pricing.forEach((p) => chips.push({ key: `prc:${p}`, label: MK.pricing[p], clear: () => dispatch({ type: 'market/setFilters', patch: { pricing: f.pricing.filter((x) => x !== p) } }) }));
-  if (f.condition.length) chips.push({ key: 'cond', label: f.condition.map((c) => MK.condition[c]).join(' · '), clear: () => dispatch({ type: 'market/setFilters', patch: { condition: [] } }) });
-  if (f.availability.length) chips.push({ key: 'av', label: f.availability.map((a) => MK.availability[a]).join(' · '), clear: () => dispatch({ type: 'market/setFilters', patch: { availability: [] } }) });
-  if (f.postedWithin) chips.push({ key: 'posted', label: MK.postedWithin[f.postedWithin], clear: () => dispatch({ type: 'market/setFilters', patch: { postedWithin: null } }) });
-  if (f.verifiedOnly) chips.push({ key: 'v', label: MK.filter.verified, clear: () => dispatch({ type: 'market/setFilters', patch: { verifiedOnly: false } }) });
-  if (f.madeInJordan) chips.push({ key: 'j', label: MK.filter.jordan, clear: () => dispatch({ type: 'market/setFilters', patch: { madeInJordan: false } }) });
-  return (
-    <div className="sim-market-applied" role="group" aria-label="الفلاتر المطبقة">
-      {chips.map((c) => (
-        <button key={c.key} type="button" className="sim-market-applied__chip" onClick={c.clear}>
-          {c.label} ✕
-        </button>
-      ))}
-      <Button variant="text" size="sm" onPress={() => dispatch({ type: 'market/clearFilters' })}>
-        امسح الكل
-      </Button>
-    </div>
-  );
-}
-
-/** سطر النتائج (2.2.2): العدد وزر الترتيب. */
+/** سطر النتائج (2.2.2): العدد وزر الترتيب — القرار 28: «{N} إعلاناً»
+ * سطر تحت العنوان فيصير PageHeader ‏h2، وزر الترتيب في نهايته،
+ * والعدد منطقة معلنة (قارئ الشاشة 2.2.2). */
 function ResultsLine({ count, onSort }: { count: number; onSort: () => void }) {
   const state = useSim();
   return (
-    <div className="sim-result-line" role="status" aria-live="polite">
-      <p className="sim-result-line__count">{countedListings(count)}</p>
-      <Button variant="text" size="sm" onPress={onSort}>
-        {MK.sort[state.market.filters.sort]}
-      </Button>
+    // العدد منطقة معلنة (قارئ الشاشة 2.2.2) — الحاوية تحمل role لأن
+    // دعائم PageHeader المقننة (23.18) لا تمرر role.
+    <div className="sim-market-result-head" role="status" aria-live="polite">
+      <PageHeader
+        label={countedListings(count)}
+        trailing={
+          <Button variant="text" size="sm" onPress={onSort}>
+            {MK.sort[state.market.filters.sort]}
+          </Button>
+        }
+      />
     </div>
   );
 }
@@ -259,6 +227,14 @@ export function MarketCategoryScreen() {
     () => listings.filter((l) => l.status === 'published' && l.category === filters.category),
     [listings, filters.category],
   );
+  // حالة «فرع فارغ» (المواصفة M-03): للفرع المحدد بلا إعلانات أصلاً —
+  // تختلف عن «لا نتائج بالفلاتر»: زرها يعيد الوسم إلى «الكل» لا مسح كل
+  // الفلاتر، والقسم نفسه بلا إعلانات له حالة القسم الفارغ أعلاه.
+  const subUnfiltered = useMemo(
+    () => (filters.sub ? unfiltered.filter((l) => l.sub === filters.sub) : unfiltered),
+    [unfiltered, filters.sub],
+  );
+  const subEmpty = filters.sub != null && subUnfiltered.length === 0;
   const isGuest = state.role === 'guest' && !state.buyer;
 
   const openListing = (id: string) => dispatch({ type: 'market/openListing', id });
@@ -285,12 +261,21 @@ export function MarketCategoryScreen() {
             <MarketFilterRow />
             <ResultsLine count={visible.length} onSort={() => dispatch({ type: 'ui/openSheet', id: 'market-sort' })} />
             {visible.length === 0 ? (
-              <div className="sim-market-empty">
-                <EmptyState label={MK.results.noneWithFilters} />
-                <Button variant="text" onPress={() => dispatch({ type: 'market/clearFilters' })}>
-                  {MK.results.clearAll}
-                </Button>
-              </div>
+              subEmpty ? (
+                <div className="sim-market-empty">
+                  <EmptyState label={MK.results.emptySub(filters.sub!)} />
+                  <Button variant="text" onPress={() => dispatch({ type: 'market/setSub', sub: null })}>
+                    {MK.results.showAllOf(cat?.name ?? MK.market)}
+                  </Button>
+                </div>
+              ) : (
+                <div className="sim-market-empty">
+                  <EmptyState label={MK.results.noneWithFilters} />
+                  <Button variant="text" onPress={() => dispatch({ type: 'market/clearFilters' })}>
+                    {MK.results.clearAll}
+                  </Button>
+                </div>
+              )
             ) : (
               <div className="sim-market-grid2" role="list">
                 {visible.map((l) => (
@@ -396,7 +381,11 @@ export function MarketSavedScreen() {
     <div className="sim-screen sim-screen--sub" data-sim-screen-body="savedListings">
       <ContextBarShell backTo="السوق" title={MK.saved.title} />
       <div className="sim-screen__body">
-        <p className="sim-market-count-line">{MK.saved.count(saved.filter((l) => l.status === 'published').length)}</p>
+        {/* القرار 28: «{N} إعلاناً» سطر تحت العنوان — PageHeader ‏h2،
+            والعدد منطقة معلنة. */}
+        <div className="sim-market-result-head" role="status" aria-live="polite">
+          <PageHeader label={MK.saved.count(saved.filter((l) => l.status === 'published').length)} />
+        </div>
         {saved.length === 0 ? (
           <div className="sim-market-empty">
             <EmptyState label={MK.saved.empty.title} />

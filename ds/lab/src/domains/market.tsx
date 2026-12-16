@@ -9,7 +9,7 @@ import { useState } from 'react';
 import {
   AskButton, AvailabilityIcon, BackIcon, Button, CatAdsIcon, CatGasIcon, CatMaterialsIcon,
   CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, CategoryFoodIcon, ContactBar, ContextBar, DeliveryIcon,
-  FilterChips, Gallery, IconButton, InfoIcon, KeyValueList, ListingCard, ListingEditor, ListingStatusBadge,
+  FilterChips, Gallery, IconButton, InfoIcon, KeyValueList, ListingCard, ListingStatusBadge,
   MadeInJordanIcon, MapPinIcon, MinOrderIcon, Money, NotificationsButton, ObjectRow, PriceTierBuilder, PriceTierTable,
   ProjectSwitcher, QuantityStepper, QuickActions, ReportIcon, ReportSheet, SaveIcon, SearchField, Section,
   SelectedIcon, ShareIcon, Sheet, StatusBadge, SupplierHeader, Surface, TabBar, TabBarTab, UsedIcon,
@@ -264,22 +264,6 @@ function ReportSheetGarden() {
   );
 }
 
-function ListingEditorGarden() {
-  // Both specimens ride the honest close loop: the X press plays the
-  // exit motion, then the app removes and remounts the sample at once.
-  const [newKey, setNewKey] = useState(0);
-  const [editKey, setEditKey] = useState(0);
-  return (
-    <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['editor.newTitle'].text}</span>
-        <div className="lab-sheet-stage"><ListingEditor key={newKey} onDismiss={() => setNewKey((k) => k + 1)} /></div>
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['editor.editTitle'].text}</span>
-        <div className="lab-sheet-stage"><ListingEditor key={editKey} editing onDismiss={() => setEditKey((k) => k + 1)} draft={{ label: 'طحين أبيض 50 كغ', unit: 'كيس 50 كغ', mode: 'tiers', items: TIERS }} /></div>
-      </div>
-    </div>
-  );
-}
 
 /* B3 (MARKET 2.1.2): the M-01 categories grid — rows=2 with
    moreHref: two rows of 4, the 7 categories + «المزيد» as a
@@ -579,7 +563,6 @@ export const marketSections: DomainSection[] = [
   { id: 'price-tier-table', name: t('lab.h.priceTierTable'), content: <PriceTierTableGarden /> },
   { id: 'supplier-header', name: t('lab.h.supplierHeader'), content: <SupplierHeaderGarden /> },
   { id: 'report-sheet', name: t('lab.h.reportSheet'), content: <ReportSheetGarden /> },
-  { id: 'listing-editor', name: t('lab.h.listingEditor'), content: <ListingEditorGarden /> },
   { id: 'listing-status-badge', name: t('lab.h.listingStatusBadge'), content: <ListingStatusBadgeGarden /> },
   /* B3 (السوق 2.1.2): the M-01 categories grid — rows=2 + moreHref. */
   { id: 'categories-grid', name: t('lab.h.categoriesGrid'), content: <CategoriesGridGarden /> },

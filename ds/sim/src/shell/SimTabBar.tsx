@@ -101,7 +101,10 @@ function DriverTabBar() {
 function SupplierTabBar() {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const mine = state.listings.filter((l) => l.supplier === 'مخبز الأصيل للجملة');
+  // القرار 50 «العدد شارة على إعلاناتي»: مصدرها إعلانات السوق نفسها
+  // (aseel — المصدر نفسه الذي تعدّه شاشة S-01: SupplierListings.tsx)،
+  // لا إعلانات عروض ما قبل S-سوق (كانت 5 قديمة مقابل 12 حقيقية).
+  const mine = state.market.listings.filter((l) => l.supplierId === 'aseel');
   const items: Array<{
     key: Screen;
     label: string;

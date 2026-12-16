@@ -40,6 +40,9 @@ describe('SA7ج — المورد في مواصفة السوق (S-01)', () => {
     await enterSupplier();
     const tabs = screen.getAllByRole('tab');
     expect(tabs.map((b) => b.textContent?.replace(/[0-9]/g, ''))).toEqual(['السوق', 'إعلاناتي', 'المحفوظة']);
+    // القرار 50: شارة «إعلاناتي» بعدد إعلانات السوق نفسها (aseel — 12)،
+    // لا الإعلانات القديمة ما قبل السوق (كانت 5).
+    expect(tabs[1]!.textContent).toContain('12');
     await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
     // ActionBar الإنشاء أسفل الشاشة (P6.2).
     expect(screen.getByRole('button', { name: 'أضف إعلاناً' })).toBeTruthy();
