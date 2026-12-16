@@ -26,6 +26,17 @@ const MARKET = {
 };
 
 describe('ListingCard (BATCH2-SPECS §5.1)', () => {
+  it('125(أ)/#106: postedAt rides LTR-isolated — «08/12/2026» sits in one bdi dir=ltr, never raw', () => {
+    const { container } = render(<ListingCard label="طحين" price={4.5} unit="ربطة" postedAt="08/12/2026" />);
+    const time = container.querySelector('.mds-listing-card-time') as HTMLElement;
+    expect(time).not.toBeNull();
+    const bdi = time.querySelector('bdi.mds-isolated-value') as HTMLElement;
+    expect(bdi).not.toBeNull();
+    expect(bdi.getAttribute('dir')).toBe('ltr');
+    expect(bdi.textContent).toBe('08/12/2026');
+    expect(time.textContent).toContain('08/12/2026');
+  });
+
   it('renders title, price with unit and supplier', () => {
     render(<ListingCard label="طحين أبيض 50 كغ" value={2.5} caption="عبوة" supplier="مخبز الأصيل للجملة" />);
     expect(screen.getByText('طحين أبيض 50 كغ')).not.toBeNull();
