@@ -19,7 +19,6 @@ export * from './components/DayTimeline';
 export * from './components/AgendaList';
 export * from './components/SlotPicker';
 export * from './components/StatusTrack';
-export * from './components/DeliveryRequestCard';
 export * from './components/ContactBar';
 export * from './components/DriverApprovalStatus';
 export * from './components/ListingCard';
