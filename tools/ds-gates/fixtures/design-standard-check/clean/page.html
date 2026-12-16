@@ -15,6 +15,15 @@
   .pair-row { display: flex; gap: 8px; margin: 0 16px; }
   .mds-segmented-segment--selected { background: #0A2F35; color: #fff; font-weight: 600; }
   .seg-base { background: #E6EFF1; color: #5A666C; font-weight: 500; }
+  /* 41 (البند 119): مفتاح وحيد سليم — قاعدة حالته تفرق بقناتين على
+     الأقل كالمكتبة الحقيقية (تعبئة المسار وحدّه، وتعبئة الإبهام
+     وانزلاقه). بلا شقيق في الصفحة فتُقاس حالته المضادة استنساخًا */
+  .mds-toggle { display: flex; align-items: center; gap: 12px; min-height: 56px; margin: 0 16px; }
+  .mds-toggle-text { font-weight: 500; }
+  .mds-toggle-track { display: inline-flex; width: 52px; height: 32px; border-radius: 9999px; border-top: 2px solid #C9D2D6; background: #fff; }
+  .mds-toggle-thumb { display: inline-flex; width: 24px; height: 24px; border-radius: 9999px; background: #C9D2D6; }
+  .mds-toggle--selected .mds-toggle-track { background: #0A2F35; border-top-color: #0A2F35; }
+  .mds-toggle--selected .mds-toggle-thumb { background: #fff; transform: translateX(-20px); }
   .mds-surface { background: #fff; border-radius: 16px; padding: 16px; box-sizing: border-box; }
   .mds-section { display: flex; flex-direction: column; gap: 12px; }
   .mds-section-header { display: flex; }
@@ -79,6 +88,17 @@
     <div class="pair-row" style="margin-block: 12px;">
       <button type="button" class="mds-segmented-segment--selected">السائقون</button>
       <button type="button" class="seg-base">حجوزاتي</button>
+    </div>
+
+    <!-- 41 (البند 119) — مفتاح وحيد مختار بلا شقيق (settingsApp
+         للمورد): سليم لأن قاعدة حالته تفرق بقناتين (استنساخ الحالة
+         المضادة يقيسها)، وشاهد lone-toggle هو هذه الصفحة نفسها بقناة
+         واحدة فيفشل — الفرق الوحيد بين الشاهدين هو المخالفة -->
+    <div class="mds-surface">
+      <label class="mds-toggle mds-toggle--selected">
+        <span class="mds-toggle-text">ابدأ والمبالغ مخفية</span>
+        <span class="mds-toggle-switch"><span class="mds-toggle-track"><span class="mds-toggle-thumb"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"/></svg></span></span></span>
+      </label>
     </div>
 
     <div class="sticky-head">رأس ملتصق بخلفية معتمة</div>
