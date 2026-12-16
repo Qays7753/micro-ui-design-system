@@ -1,0 +1,7 @@
+chromium marketCategory exit=0
+chromium marketResults exit=1
+chromium savedListings exit=0
+webkit marketCategory exit=1
+webkit marketResults exit=1
+webkit savedListings exit=0
+DONE
