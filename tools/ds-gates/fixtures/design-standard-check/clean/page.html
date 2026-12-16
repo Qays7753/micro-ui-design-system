@@ -63,6 +63,8 @@
   .gap32 { margin-block: 32px; }
   /* الملحق ب — النمط الصحيح (P4/P4.1): خلايا ثابتة وقائمة صادقة */
   .mds-filter-cells { display: flex; gap: 8px; margin: 8px 16px; }
+  /* 128: ورقة الاختيار الواحد (2.2.5) — هندسة الورقة الكاملة عند فحص openSheet */
+  .single-choice-sheet { position: fixed; inset: 0; background: #fff; z-index: 60; padding: 16px; }
   .mds-filter-cell { flex: 1 1 0; min-width: 0; min-height: 56px; border-radius: 8px; border: 0; background: #fff; display: flex; flex-direction: column; align-items: flex-start; padding: 6px 8px; }
   .mds-filter-cell-name { font-size: 11px; color: #5B666C; }
   .mds-filter-cell-value { font-size: 13px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -119,6 +121,20 @@
         <span class="mds-filter-cell-name">السيارة</span><span class="mds-filter-cell-value">الكل</span>
       </button>
     </div>
+
+    <!-- 128 (الدياغنوزس): خلية «القسم» بلا قائمة (20 قسماً فوق حد 15) تفتح
+         ورقة الاختيار الواحد كما تبنيها مواصفة السوق 2.2.5: صفوف ObjectRow
+         والضغط على صف يختار ويغلق فوراً — لا معايير فلترة داخلها -->
+    <button type="button" class="mds-filter-cell" id="single-choice-cell" aria-haspopup="listbox" aria-expanded="false">
+      <span class="mds-filter-cell-name">القسم</span><span class="mds-filter-cell-value">الكل</span>
+    </button>
+    <div class="mds-sheet single-choice-sheet" id="single-choice-sheet" hidden>
+      <div class="sim-sheet-rows">
+        <button type="button" class="mds-object-row sc-row">تنظيف</button>
+        <button type="button" class="mds-object-row sc-row">نقل أثاث</button>
+        <button type="button" class="mds-object-row sc-row">تغليف وتعبئة</button>
+      </div>
+    </div>
     <div class="mds-filter-menu" id="clean-menu" hidden>
       <div class="mds-filter-menu-list" role="listbox">
         <div role="option" aria-selected="true" class="mds-filter-menu-option">أي محافظة</div>
@@ -133,6 +149,15 @@
       // القائمة الصادقة (1ج): تفتح تحت خليتها، والاختيار يغلق ويعيد
       // التركيز إلى الخلية، والخارج يغلق فقط ولا يضغط ما تحته (الطبقة
       // تبلع pointerdown قبل أن يراه ما تحتها).
+      // 128: الخلية بلا قائمة تفتح ورقة الاختيار الواحد — والصف يغلقها فوراً
+      (function () {
+        var scSheet = document.getElementById('single-choice-sheet');
+        var scCell = document.getElementById('single-choice-cell');
+        scCell.addEventListener('click', function () { scSheet.hidden = false; });
+        scSheet.querySelectorAll('.sc-row').forEach(function (row) {
+          row.addEventListener('click', function () { scSheet.hidden = true; });
+        });
+      })();
       (function () {
         var menu = document.getElementById('clean-menu');
         var underlay = document.getElementById('clean-underlay');
