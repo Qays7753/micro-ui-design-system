@@ -13,7 +13,6 @@ const RADIUS_KEYS = [
   '2xs',
   'xs',
   'sm',
-  'inset',
   'md',
   'lg',
   'signature-outer',
