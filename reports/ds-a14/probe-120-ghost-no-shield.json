@@ -1,0 +1,156 @@
+{
+  "chromium": {
+    "goto_market": true,
+    "m09": {
+      "vw": 360,
+      "screen": "marketListing",
+      "layerAttr": "enter-forward",
+      "h1": "تفاصيل الإعلان",
+      "tiles": [],
+      "barText": "وورشة الياسمين للخياطةمالكتفاصيل الإعلاناسأل"
+    },
+    "back_visible": true,
+    "after_back": {
+      "vw": 360,
+      "screen": "marketCategory",
+      "layerAttr": "enter-forward",
+      "h1": "التنظيف ومستلزمات التشغيل",
+      "tiles": [],
+      "barText": "وورشة الياسمين للخياطةمالكالتنظيف ومستلزمات التشغيلاسأل"
+    },
+    "events": [
+      {
+        "type": "pointerdown",
+        "cls": "[object SVGAnimatedString]",
+        "pid": 5,
+        "x": 320,
+        "y": 28,
+        "t": 7764,
+        "dt": 7764
+      },
+      {
+        "type": "touchstart",
+        "cls": "[object SVGAnimatedString]",
+        "pid": null,
+        "x": NaN,
+        "y": NaN,
+        "t": 7765,
+        "dt": 7765
+      },
+      {
+        "type": "pointerup",
+        "cls": "[object SVGAnimatedString]",
+        "pid": 5,
+        "x": 320,
+        "y": 28,
+        "t": 7766,
+        "dt": 7766
+      },
+      {
+        "type": "mousedown",
+        "cls": "mds-quick-actions-tile",
+        "pid": null,
+        "x": 320,
+        "y": 28,
+        "t": 7813,
+        "dt": 7813
+      },
+      {
+        "type": "mouseup",
+        "cls": "mds-quick-actions-tile",
+        "pid": null,
+        "x": 320,
+        "y": 28,
+        "t": 7813,
+        "dt": 7813
+      },
+      {
+        "type": "click",
+        "cls": "mds-quick-actions-tile",
+        "pid": 5,
+        "x": 320,
+        "y": 28,
+        "t": 7813,
+        "dt": 7813
+      }
+    ],
+    "t0": 7737.399999999441
+  },
+  "webkit": {
+    "goto_market": true,
+    "m09": {
+      "vw": 360,
+      "screen": "marketListing",
+      "layerAttr": "enter-forward",
+      "h1": "تفاصيل الإعلان",
+      "tiles": [],
+      "barText": "وورشة الياسمين للخياطةمالكتفاصيل الإعلاناسأل"
+    },
+    "back_visible": true,
+    "after_back": {
+      "vw": 360,
+      "screen": "marketCategory",
+      "layerAttr": "enter-forward",
+      "h1": "التنظيف ومستلزمات التشغيل",
+      "tiles": [],
+      "barText": "وورشة الياسمين للخياطةمالكالتنظيف ومستلزمات التشغيلاسأل"
+    },
+    "events": [
+      {
+        "type": "pointerdown",
+        "cls": "[object SVGAnimatedString]",
+        "pid": 2,
+        "x": 320,
+        "y": 27,
+        "t": 8120,
+        "dt": 8120
+      },
+      {
+        "type": "touchstart",
+        "cls": "[object SVGAnimatedString]",
+        "pid": null,
+        "x": NaN,
+        "y": NaN,
+        "t": 8121,
+        "dt": 8121
+      },
+      {
+        "type": "pointerup",
+        "cls": "[object SVGAnimatedString]",
+        "pid": 2,
+        "x": 320,
+        "y": 27,
+        "t": 8121,
+        "dt": 8121
+      },
+      {
+        "type": "mousedown",
+        "cls": "mds-quick-actions-tile",
+        "pid": null,
+        "x": 320,
+        "y": 27,
+        "t": 8283,
+        "dt": 8283
+      },
+      {
+        "type": "mouseup",
+        "cls": "mds-quick-actions-tile",
+        "pid": null,
+        "x": 320,
+        "y": 27,
+        "t": 8285,
+        "dt": 8285
+      },
+      {
+        "type": "click",
+        "cls": "mds-quick-actions-tile",
+        "pid": 1,
+        "x": 320,
+        "y": 27,
+        "t": 8285,
+        "dt": 8285
+      }
+    ],
+    "t0": 8081
+  }
+}
