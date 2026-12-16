@@ -27,7 +27,7 @@ const MARKET = {
 
 describe('ListingCard (BATCH2-SPECS §5.1)', () => {
   it('125(أ)/#106: postedAt rides LTR-isolated — «08/12/2026» sits in one bdi dir=ltr, never raw', () => {
-    const { container } = render(<ListingCard label="طحين" price={4.5} unit="ربطة" postedAt="08/12/2026" />);
+    const { container } = render(<ListingCard label="طحين" supplier="مخبز" postedAt="08/12/2026" />);
     const time = container.querySelector('.mds-listing-card-time') as HTMLElement;
     expect(time).not.toBeNull();
     const bdi = time.querySelector('bdi.mds-isolated-value') as HTMLElement;
