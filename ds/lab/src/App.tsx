@@ -4301,7 +4301,7 @@ export function App() {
           </div>
         </section>
 
-        {/* ---- PriceTierBuilder (§1.14): ListingEditor's tiers ---- */}
+        {/* ---- PriceTierBuilder (§1.14): the market listing editor's tiers ---- */}
         <section className="lab-section" id="price-tier-builder">
           <h2 className="lab-title">{t('lab.h.priceTierBuilder')}<span className="lab-tech">{t('title.priceTierBuilder')}</span></h2>
           <p className="lab-note">{t('lab.priceTierBuilderHint')}</p>

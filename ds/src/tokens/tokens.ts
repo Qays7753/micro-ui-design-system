@@ -285,14 +285,11 @@ export const tokens = {
     "action-bar-gap": 8,
     "segmented-padding": 4,
     "empty-state-gap": 16,
-    "empty-state-content-max": 280,
     "pressed-row-inset": 8,
     "overlay-inset": 4,
     "scroll-peek-min": 24,
     "route-stop-gap": 20,
     "scroll-end-padding": 16,
-    "photo-columns": 3,
-    "timeline-hours": 48,
     "statement-indent": 16,
     "tab-padding-top": 6,
     "tab-label-gap": 2,
@@ -303,7 +300,6 @@ export const tokens = {
     "2xs": 4,
     "xs": 6,
     "sm": 8,
-    "inset": 12,
     "md": 12,
     "lg": 16,
     "signature-outer": 28,
@@ -352,8 +348,6 @@ export const tokens = {
     "control-lg": 56,
     "empty-mark": 48,
     "button": 52,
-    "button-compact": 44,
-    "button-compact-large": 48,
     "button-min-width": 96,
     "icon-button": 48,
     "overlay-button": 32,
@@ -404,10 +398,6 @@ export const tokens = {
     "handle-width": 36,
     "handle-height": 5,
     "handle-offset": 8,
-    "sheet-height": [
-      "50%",
-      "92%"
-    ],
     "sheet-tablet-width": 560,
     "side-panel-max-width": 360,
     "side-panel-gap": 56,
@@ -415,10 +405,8 @@ export const tokens = {
     "chart-height": 160,
     "chart-label-height": 20,
     "bar-max-width": 24,
-    "bar-width-ratio": 0.6,
     "sparkline-height": 24,
     "hero-sparkline-height": 32,
-    "chart-area-opacity": 0.08,
     "keypad-key": [
       64,
       56
@@ -430,18 +418,12 @@ export const tokens = {
     "timeline-hour": 64,
     "spinner": 20,
     "spinner-stroke": 2,
-    "spinner-arc": 0.75,
     "skeleton-line-body": 12,
     "skeleton-line-caption": 10,
-    "skeleton-widths": [
-      "72%",
-      "48%"
-    ],
     "skeleton-hero": [
       160,
       32
     ],
-    "amount-hidden-glyphs": 4,
     "min-content-width-phone": 328,
     "content-width-phone": [
       328,
@@ -456,7 +438,6 @@ export const tokens = {
     "driver-photo-tile": 160,
     "photo-tile": 96,
     "row-min-width": 288,
-    "row-trailing-max-ratio": 0.5,
     "tile-min-width": 158,
     "tile-max-width": 354,
     "textfield-min-width": 160,
@@ -472,10 +453,6 @@ export const tokens = {
     "line-item-stepper": 160,
     "review-card-1col-max": 239,
     "rating-star": 32,
-    "title-max-lines": 2,
-    "toast-max-lines": 2,
-    "max-segments": 4,
-    "max-wells-per-surface": 2,
     "toggle-track": [
       52,
       32
@@ -494,8 +471,6 @@ export const tokens = {
     "day-mark": 36,
     "day-square": 44,
     "dot-event": 6,
-    "textarea-max-lines": 6,
-    "ask-input-max-lines": 4,
     "checkbox": 20,
     "incomplete-stroke": 1.5,
     "swatch": 12,
@@ -737,87 +712,6 @@ export const tokens = {
     "drag-lift": {
       "scale": 1.04,
       "elevation": "float"
-    },
-    "synonyms": {
-      "press-in": {
-        "ms": 80,
-        "ease": "ease-out",
-        "scale-surface": 0.98,
-        "scale-button": 0.96
-      },
-      "press-out": {
-        "ms": 160,
-        "ease": "cubic-bezier(.22,1,.36,1)"
-      },
-      "quick": {
-        "ms": 120,
-        "ease": "cubic-bezier(.22,1,.36,1)"
-      },
-      "standard": {
-        "ms": 280,
-        "ease": "cubic-bezier(.22,1,.36,1)"
-      },
-      "emphasized": {
-        "ms": 360,
-        "ease": "cubic-bezier(.22,1,.36,1)"
-      },
-      "exit": {
-        "ms": 200,
-        "ease": "cubic-bezier(.4,0,1,1)"
-      },
-      "fade": {
-        "ms": 200,
-        "tab-shift": 8
-      },
-      "count": {
-        "out": 120,
-        "in": 200
-      },
-      "reveal-delay": {
-        "ms": 80
-      },
-      "growth": {
-        "ms": 200,
-        "ease": "ease-out",
-        "once": true
-      },
-      "stagger": {
-        "ms": 30,
-        "max-items": 5,
-        "only-first-entry": true
-      },
-      "ask-think-step": {
-        "ms": 240,
-        "pause": 120
-      },
-      "splash": {
-        "ms": 1000
-      },
-      "skeleton-pulse": {
-        "ms": 1400,
-        "ease": "ease-in-out",
-        "from": 1,
-        "to": 0.55,
-        "show-after": 300,
-        "min-visible": 500
-      },
-      "toast": {
-        "enter-shift": 16
-      },
-      "sheet-dismiss": {
-        "drag-ratio": 0.3,
-        "velocity-px-per-ms": 0.6
-      },
-      "sheet-open-settle": {
-        "ms": 360
-      },
-      "landed": {
-        "ms": 1200,
-        "ease": "ease-out",
-        "from": "brand-signal-tint",
-        "to": "transparent",
-        "once": true
-      }
     }
   },
   "breakpoint": {
