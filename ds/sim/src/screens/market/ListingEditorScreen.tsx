@@ -171,7 +171,9 @@ export function ListingEditorScreen() {
         >
           رجوع
         </button>
-        <p className="sim-editor-bar__title">{title}</p>
+        {/* L7/Y3: عنوان الشاشة هو h1 الوحيد فيها — المحرر عمق بلا
+            ContextBar فرعي، فرأسه الخاص يحمل h1. */}
+        <h1 className="sim-editor-bar__title">{title}</h1>
         <button type="button" className="sim-editor-bar__close" onClick={exit} aria-label="إغلاق">
           ✕
         </button>
