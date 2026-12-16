@@ -17,11 +17,10 @@ import {
   SuggestionWell,
   Money,
   RatingStars,
-  IsolatedText,
   RouteLine,
-  AmountField, AskButton, Button, ContactBar, ContextBar, DeliveryRequestCard, DriverApprovalStatus,
-  DriverJobCard, EvidenceSlot, IssueProposalCard, JobTrack, LocationSlot, NotificationsButton,
-  ProjectSwitcher, QuoteCard, Section, StatusTrack,
+  AskButton, Button, ContactBar, ContextBar, DriverApprovalStatus,
+  NotificationsButton,
+  ProjectSwitcher, Section, StatusTrack,
   HeroSurface, QuickActions,
   DriverIcon, NavDeliveryIcon, DebtIcon, FavoriteIcon,
   ar, t,
@@ -35,55 +34,7 @@ const STAGES = [{ label: 'أُنشئ' }, { label: 'عُيّن السائق' }, {
    EntityMark src specimen (أ4's own pattern, a flour-sack stand-in). */
 const FLOUR_COVER = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 fill=%27%23e8d5b5%27/%3E%3Crect x=%2720%27 y=%2726%27 width=%2756%27 height=%2744%27 rx=%276%27 fill=%27%23c9a978%27/%3E%3Ctext x=%2748%27 y=%2752%27 font-size=%2712%27 text-anchor=%27middle%27 fill=%27%236b4a2a%27%3E50%3C/text%3E%3C/svg%3E';
 
-function DeliveryRequestCardGarden() {
-  // The states gate presses every button: presses stay side-effect-free
-  // (no re-render mid-scan); the counts are display-only.
-  const [opened] = useState(0);
-  return (
-    <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <DeliveryRequestCard
-          label="مرج الحمام"
-          caption="من طبربور · كرتونتا حلويات"
-          time="اليوم 4:00 م"
-          tone="waiting"
-          action={<Button variant="secondary" size="sm">{ar['delivery.reviewQuotes'].text}</Button>}
-        />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['state.assigned'].text}</span>
-        <DeliveryRequestCard label="الزرقاء، حي معصوم" caption="من طبربور · فستان خطوبة" time="غداً 10:00 ص" driver="عمر الزعبي" tone="done" />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
-        <DeliveryRequestCard label="…" state="loading" />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.opened')} <bdi dir="ltr">{opened}</bdi></span></div>
-    </div>
-  );
-}
 
-function QuoteCardGarden() {
-  const [accepted] = useState(0);
-  return (
-    <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-        <QuoteCard
-          label="عمر الزعبي"
-          caption="أصل خلال 20 دقيقة"
-          value={3}
-          accept={<Button variant="secondary" size="sm">{ar['quote.accept'].text}</Button>}
-          reject={<Button variant="text" size="sm">{ar['quote.reject'].text}</Button>}
-        />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['orders.active'].text}</span>
-        <QuoteCard label="يزن القضاة" caption="أوصلك أول طريق" value="3.500" />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['quote.rejected'].text}</span>
-        <QuoteCard label="عمر الزعبي" caption="أصل خلال 20 دقيقة" value={3} state="rejected" />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['quote.accept'].text}: <bdi dir="ltr">{accepted}</bdi></span></div>
-    </div>
-  );
-}
 
 function StatusTrackGarden() {
   return (
@@ -101,44 +52,7 @@ function StatusTrackGarden() {
   );
 }
 
-function JobTrackGarden() {
-  return (
-    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
-      <JobTrack items={STAGES} value={2} />
-    </div>
-  );
-}
 
-function IssueProposalCardGarden() {
-  // The gate scan presses every button: the decision must NOT unmount the
-  // pressed pair mid-scan, so the garden keeps both copies side by side
-  // and only counts the presses.
-  const [presses] = useState(0);
-  const items = [
-    { key: ar['issue.reason'].text, value: 'المستلم لا يرد' },
-    { key: ar['issue.proposed'].text, value: 'إعادة المحاولة غداً' },
-  ];
-  return (
-    <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['role.owner'].text}</span>
-        <IssueProposalCard
-          items={items}
-          accept={<Button variant="secondary" size="sm">وافق</Button>}
-          reject={<Button variant="text" size="sm">ارفض</Button>}
-          result={ar['quote.resultSentence'].text}
-        />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['state.decided'].text}</span>
-        {/* R3 (check 21): the decision's time digits isolated LTR. */}
-        <IssueProposalCard items={items} decided={<span>{IsolatedText({ text: 'وافقت · 10:42 ص' })}</span>} />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.pressed')} <bdi dir="ltr">{presses}</bdi></span></div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.driver')}</span>
-        <IssueProposalCard items={items} audience="driver" />
-      </div>
-    </div>
-  );
-}
 
 function ContactBarGarden() {
   return (
@@ -473,136 +387,8 @@ function RatingStarsGarden() {
   );
 }
 
-function EvidenceSlotGarden() {
-  // Real state with real handlers (ds-lab-live round 2): the frozen state
-  // made the tile/redo/code presses deliberate no-ops and the gate read
-  // them inert. The press changes the slot's OWN content — the other rows
-  // keep their DOM (stable keys), so the scan's handles stay valid.
-  // Captured at rest: a probe press on the empty tile remounts the
-  // specimen mid-measurement (the wire flips value='pending' -> loading).
-  // The empty-tile state stays reachable through the redo press.
-  const [photo, setPhoto] = useState('https://picsum.photos/seed/evidence/288/216');
-  const [code, setCode] = useState('12');
-  // The taken-photo specimen rides its own state too: its «أعد الالتقاط»
-  // press now really re-captures — it swaps to the alternate photo (round
-  // 2's clear-to-empty unmounted the button under the ds-states probe: the
-  // press emptied the photo, the redo vanished mid-measure, and the
-  // :disabled snapshot read None — a violation on an honest component).
-  const TAKEN_A = 'https://picsum.photos/seed/delivery/288/216';
-  const TAKEN_B = 'https://picsum.photos/seed/delivery2/288/216';
-  const [taken, setTaken] = useState(TAKEN_A);
-  // The visible trace of the retake (the gallery's own counter pattern):
-  // the img swap alone changes no text, no label, no class — the press
-  // stays real but invisible to the page signatures.
-  const [retakes, setRetakes] = useState(0);
-  return (
-    <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['evidence.title'].text} — photo</span>
-        <EvidenceSlot mode="photo" value={photo} onChange={(v) => setPhoto(v)} />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['evidence.photoTaken'].text}</span>
-        <EvidenceSlot mode="photo" value={taken} onChange={(v) => { setTaken(v === '' ? (taken === TAKEN_A ? TAKEN_B : TAKEN_A) : v); if (v === '') setRetakes((n) => n + 1); }} />
-        <span className="lab-label">({retakes})</span>
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.code')}</span>
-        <EvidenceSlot mode="code" value={code} onChange={(v) => setCode(v)} error={ar['evidence.codeError'].text} />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.owner')}</span>
-        <EvidenceSlot mode="owner" action={<Button variant="secondary" size="sm">{ar['evidence.confirm'].text}</Button>} />
-      </div>
-    </div>
-  );
-}
 
-function LocationSlotGarden() {
-  return (
-    <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['delivery.fromWord'].text}</span>
-        <LocationSlot label={ar['delivery.fromWord'].text} value="طبربور" />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['delivery.to'].text}</span>
-        <LocationSlot label={ar['delivery.to'].text} value="الزرقاء، حي معصوم" />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.empty')}</span>
-        <LocationSlot label={ar['delivery.to'].text} value="" />
-      </div>
-    </div>
-  );
-}
 
-function DriverJobCardGarden() {
-  // Frozen stages: the four action areas render as four separate cards so
-  // the scan sees every state without any press mutating the DOM.
-  // ds-lab-live round 2: the quote amount was frozen state with no
-  // setter — the fill had nowhere to land and the gate read the field
-  // inert. Real state now.
-  const [price, setPrice] = useState('');
-  return (
-    <div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{t('state.driver')}</span>
-        <DriverJobCard
-          label="الزرقاء، حي معصوم"
-          origin="طبربور"
-          destination="الزرقاء، حي معصوم"
-          owner="ورشة الياسمين للخياطة"
-          phone={PHONE}
-          items={STAGES}
-          value={1}
-          stage="quoting"
-          quote={<AmountField label={ar['job.priceLabel'].text} value={price} onChange={setPrice} />}
-          action={<Button variant="primary">{ar['job.sendQuote'].text}</Button>}
-        />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['state.driverActive'].text}</span>
-        <DriverJobCard
-          label="الزرقاء، حي معصوم"
-          origin="طبربور"
-          destination="الزرقاء، حي معصوم"
-          owner="ورشة الياسمين للخياطة"
-          phone="079 123 4567"
-          items={STAGES}
-          value={2}
-          stage="active"
-          action={<Button variant="primary">{ar['job.slideDelivered'].text}</Button>}
-        />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['state.driverBlocked'].text}</span>
-        <DriverJobCard
-          label="الزرقاء، حي معصوم"
-          origin="طبربور"
-          destination="الزرقاء، حي معصوم"
-          owner="ورشة الياسمين للخياطة"
-          phone="079 123 4567"
-          items={STAGES}
-          value={2}
-          stage="blocked"
-          action={<Button variant="secondary">{ar['job.cannotDeliver'].text}</Button>}
-        />
-      </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['state.awaitingOwner'].text}</span>
-        <DriverJobCard
-          label="الزرقاء، حي معصوم"
-          origin="طبربور"
-          destination="الزرقاء، حي معصوم"
-          owner="ورشة الياسمين للخياطة"
-          phone="079 123 4567"
-          items={STAGES}
-          value={2}
-          stage="awaiting-owner"
-          proposal={
-            <IssueProposalCard
-              items={[
-                { key: ar['issue.reason'].text, value: 'المستلم لا يرد' },
-                { key: ar['issue.proposed'].text, value: 'إعادة المحاولة غداً' },
-              ]}
-              audience="driver"
-            />
-          }
-        />
-      </div>
-    </div>
-  );
-}
 
 function DriverApprovalStatusGarden() {
   return (
@@ -906,19 +692,12 @@ function DeliveryCompose() {
 }
 
 export const deliverySections: DomainSection[] = [
-  { id: 'delivery-request-card', name: t('lab.h.deliveryRequestCard'), content: <DeliveryRequestCardGarden /> },
-  { id: 'quote-card', name: t('lab.h.quoteCard'), content: <QuoteCardGarden /> },
   { id: 'status-track', name: t('lab.h.statusTrack'), content: <StatusTrackGarden /> },
-  { id: 'job-track', name: t('lab.h.jobTrack'), content: <JobTrackGarden /> },
-  { id: 'issue-proposal-card', name: t('lab.h.issueProposalCard'), content: <IssueProposalCardGarden /> },
   { id: 'contact-bar', name: t('lab.h.contactBar'), content: <ContactBarGarden /> },
   { id: 'next-action-card', name: ar['nextAction.a10Title'].text, content: <NextActionCardGarden /> },
   { id: 'driver-card', name: ar['driver.a9Title'].text, content: <DriverCardGarden /> },
   { id: 'route-line', name: ar['route.a8Title'].text, content: <RouteLineGarden /> },
   { id: 'rating-stars', name: ar['rating.a7Title'].text, content: <RatingStarsGarden /> },
-  { id: 'evidence-slot', name: t('lab.h.evidenceSlot'), content: <EvidenceSlotGarden /> },
-  { id: 'location-slot', name: t('lab.h.locationSlot'), content: <LocationSlotGarden /> },
-  { id: 'driver-job-card', name: t('lab.h.driverJobCard'), content: <DriverJobCardGarden /> },
   { id: 'driver-approval-status', name: t('lab.h.driverApprovalStatus'), content: <DriverApprovalStatusGarden /> },
   { id: 'delivery-compose', name: t('lab.h.deliveryCompose'), content: <DeliveryCompose /> },
 ];
