@@ -2152,11 +2152,11 @@ def main():
             if btn_count:
                 btn.first.tap()
                 time.sleep(0.5)
-                buyer = a.has("دخلت كمشترٍ مسجّل") or page.evaluate("(() => [...document.querySelectorAll('.sim-market-grid .mds-listing-card')].filter((c) => c.textContent.includes('••••')).length)()") == 0
+                buyer = a.has("دخلت كمشترٍ مسجّل") or page.evaluate("(() => [...document.querySelectorAll('.sim-market-grid2 .mds-listing-card')].filter((c) => c.textContent.includes('••••')).length)()") == 0
                 a.record("سوق الزائر", "«دخول تجريبي»", f"قلب السوق إلى مشترٍ ({buyer})", buyer)
             else:
                 a.record("سوق الزائر", "«دخول تجريبي»", "الزر غير موجود — مسار الزائر ميت", False)
-            a.tap(".sim-market-grid .mds-listing-card >> nth=0", "بطاقة عرض (كزائر)")
+            a.tap(".sim-market-grid2 .mds-listing-card >> nth=0", "بطاقة عرض (كزائر)")
             s = a.wait_sheet()
             a.record("سوق الزائر", "بطاقة العرض", f"ورقة التفاصيل تفتح ({s['label'] if s else '—'})", s is not None)
             a.close_by_scrim("إغلاق")
