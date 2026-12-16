@@ -33,10 +33,73 @@ import { MK, applyMarketFilters, categoryIcon, locationSearchText, normalizeMark
 import { MARKET_CATEGORIES, marketCategoryById } from '../../data/marketCategories';
 import { MARKET_CITIES, MARKET_CITY_NAMES } from '../../data/marketLocations';
 import { MARKET_UNITS } from '../../data/marketData';
-import type { MarketAvailability } from '../../data/marketTypes';
+import type { MarketAvailability, MarketListing } from '../../data/marketTypes';
+import type { MarketFilters, MarketState } from '../../state/types';
 import { SelectedIcon, ForwardIcon, InfoIcon, InstallIcon, SafetyIcon } from '@micro/ds';
 
 const closeSheet = { type: 'ui/openSheet', id: null } as const;
+
+/* ── صفوف قيم الفلتر (M-05): المربع/الراديو في البداية والقيمة body
+ * ثم العدد caption في النهاية، والقيم الصفرية معطلة آخر القائمة —
+ * العدد نتائج القيمة وحدها مع فلاتر الشاشة (قرار 8: يتحدث مع كل
+ * اختيار). مكون واحد تشترك فيه أوراق M-05 والمجمعات داخل M-06. */
+function FilterValueRows({
+  rows,
+  draft,
+  onToggle,
+  isRadio,
+}: {
+  rows: { value: string; label: string; n: number }[];
+  draft: readonly string[];
+  onToggle: (value: string, next: boolean) => void;
+  isRadio?: boolean;
+}) {
+  if (isRadio) {
+    // اختيار واحد (وقت النشر): Radio مكتبية بالعدادات في caption كل
+    // خيار (دعائم الخيار لا تحمل خانة نهاية — التعداد يظهر تحت القيمة).
+    return (
+      <Radio
+        label=""
+        items={rows.map((r) => ({ value: r.value, label: r.label, caption: `(${r.n})` }))}
+        value={draft[0]}
+        onChange={(v) => onToggle(v, true)}
+      />
+    );
+  }
+  return (
+    <>
+      {rows.map((r) => (
+        <div key={r.value} className={`sim-filter-row${r.n === 0 ? ' sim-filter-row--zero' : ''}`}>
+          <Checkbox
+            label={r.label}
+            selected={draft.includes(r.value)}
+            disabled={r.n === 0}
+            onChange={(on) => onToggle(r.value, on)}
+          />
+          <span className="sim-filter-row__count mds-type-caption">({r.n})</span>
+        </div>
+      ))}
+    </>
+  );
+}
+
+/** قيم فلتر بعداداتها: القيم الفعالة بترتيبها ثم الصفرية معطلة آخراً. */
+function countedFilterValues(
+  state: { market: { listings: readonly MarketListing[]; filters: MarketFilters; myArea: MarketState['myArea'] } },
+  key: string,
+  values: readonly { value: string; label: string }[],
+  isRadio: boolean,
+): { value: string; label: string; n: number }[] {
+  const counted = values.map((v) => ({
+    ...v,
+    n: applyMarketFilters(
+      state.market.listings,
+      { ...state.market.filters, [key]: isRadio ? v.value : [v.value] } as typeof state.market.filters,
+      state.market.myArea,
+    ).length,
+  }));
+  return [...counted.filter((r) => r.n > 0), ...counted.filter((r) => r.n === 0)];
+}
 
 /* ── M-05: ورقة فلتر واحد ── */
 function MarketFilterSheet({ id, onDismiss }: { id: string; onDismiss: () => void }) {
@@ -51,7 +114,7 @@ function MarketFilterSheet({ id, onDismiss }: { id: string; onDismiss: () => voi
     availability: MK.filter.availability,
     posted: MK.filter.posted,
   };
-  const values: Record<string, { value: string; label: string; count?: number }[]> = {
+  const values: Record<string, { value: string; label: string }[]> = {
     delivers: [
       ...(state.market.myArea.city ? [{ value: 'myArea', label: MK.location.myArea(state.market.myArea.city) }] : []),
       ...MARKET_CITY_NAMES.map((c: string) => ({ value: c, label: c })),
@@ -73,6 +136,12 @@ function MarketFilterSheet({ id, onDismiss }: { id: string; onDismiss: () => voi
   const selected: string[] = Array.isArray(current) ? (current as string[]) : current ? [String(current)] : [];
   const [draft, setDraft] = useState<string[]>(selected);
   const isRadio = key === 'posted';
+  // العدادات (قرار 8): نتائج كل قيمة وحدها — والصفرية معطلة آخراً.
+  const rows = useMemo(
+    () => countedFilterValues(state, key, values[key] ?? [], isRadio),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [state.market.listings, state.market.filters, state.market.myArea, key, isRadio],
+  );
   const count = useMemo(
     () =>
       applyMarketFilters(
@@ -86,21 +155,15 @@ function MarketFilterSheet({ id, onDismiss }: { id: string; onDismiss: () => voi
   return (
     <Sheet label={labels[key] ?? ''} onDismiss={onDismiss} variant="full">
       <div className="sim-sheet-rows">
-        {values[key]?.map((v) => (
-          <button
-            key={v.value}
-            type="button"
-            className="sim-sheet-row"
-            onClick={() => {
-              if (isRadio) setDraft([v.value]);
-              else setDraft(draft.includes(v.value) ? draft.filter((x) => x !== v.value) : [...draft, v.value]);
-            }}
-          >
-            {isRadio ? null : <span className={`sim-check${draft.includes(v.value) ? ' is-on' : ''}`} aria-hidden="true" />}
-            <span className="sim-sheet-row__label">{v.label}</span>
-            {draft.includes(v.value) ? <SelectedIcon size={16} /> : null}
-          </button>
-        ))}
+        <FilterValueRows
+          rows={rows}
+          draft={draft}
+          isRadio={isRadio}
+          onToggle={(value, on) => {
+            if (isRadio) setDraft([value]);
+            else setDraft(on ? [...draft, value] : draft.filter((x) => x !== value));
+          }}
+        />
       </div>
       <ActionBar
         label={count === 0 ? MK.results.noResultsBtn : MK.results.viewN(count)}

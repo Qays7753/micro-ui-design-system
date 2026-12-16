@@ -465,3 +465,24 @@
 .sim-market-result-head {
   margin-block: var(--mds-space-4) var(--mds-space-8);
 }
+
+/* صفوف قيم الفلتر (M-05): المربع في البداية والقيمة ثم العدد في
+   النهاية — والصف الصفري معطيل (العدد (0) بعد القيمة). */
+.sim-filter-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-height: var(--mds-size-row-plain);
+}
+.sim-filter-row .mds-checkbox {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-inline: 0;
+}
+.sim-filter-row__count {
+  color: var(--mds-color-text-secondary);
+  flex: none;
+}
+.sim-filter-row--zero .sim-filter-row__count {
+  color: var(--mds-color-disabled-fg);
+}
