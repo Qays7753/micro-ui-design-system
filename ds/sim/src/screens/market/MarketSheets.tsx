@@ -29,7 +29,7 @@ import {
   PhotoUploader,
   Toggle,
 } from '@micro/ds';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { MK, applyMarketFilters, categoryIcon, locationSearchText, normalizeMarketText, unitOfForm } from './marketParts';
 import { MARKET_CATEGORIES, marketCategoryById } from '../../data/marketCategories';
@@ -700,10 +700,16 @@ function ReachedSheet({ onDismiss }: { onDismiss: () => void }) {
   const dispatch = useSimDispatch();
   const [no, setNo] = useState(false);
   const [reason, setReason] = useState<string | null>(null);
+  // M-15: العنوان تعليقًا تحت السؤال — إعلان آخر تواصل مسجَّل.
+  const target = state.market.reachedFor
+    ? state.market.listings.find((l) => l.id === state.market.reachedFor)
+    : undefined;
+  const targetId = target?.id ?? state.ui.openListing ?? '';
   return (
     <Sheet label={MK.reached.title} onDismiss={onDismiss}>
       <div className="sim-login-sheet">
         <p className="sim-login-sheet__title">{MK.reached.title}</p>
+        {target ? <p className="sim-market-count-line">{target.title}</p> : null}
         {no ? (
           <>
             <p className="sim-allfilters__group-label">{MK.reached.whatHappened}</p>
@@ -718,7 +724,7 @@ function ReachedSheet({ onDismiss }: { onDismiss: () => void }) {
           </>
         ) : null}
         <div className="sim-login-sheet__buttons">
-          <Button variant="secondary" onPress={() => { dispatch({ type: 'market/reached', id: state.ui.openListing ?? '', yes: true }); onDismiss(); }}>
+          <Button variant="secondary" onPress={() => { dispatch({ type: 'market/reached', id: targetId, yes: true }); onDismiss(); }}>
             {MK.reached.yes}
           </Button>
           {!no ? (
@@ -733,7 +739,7 @@ function ReachedSheet({ onDismiss }: { onDismiss: () => void }) {
           label={MK.reached.send}
           disabled={!reason}
           onPress={() => {
-            dispatch({ type: 'market/reached', id: state.ui.openListing ?? '', yes: false, reason: reason ?? undefined });
+            dispatch({ type: 'market/reached', id: targetId, yes: false, reason: reason ?? undefined });
             onDismiss();
           }}
         />
@@ -1129,6 +1135,35 @@ function PreviewSheet({ onDismiss }: { onDismiss: () => void }) {
       </div>
     </Sheet>
   );
+}
+
+/* ── M-15: مشغّل «هل وصلت للمورد؟» — عند عودة التطبيق إلى الواجهة
+ * (visibilitychange) بعد ضغطة تواصل بمرور 30 ثانية على الأقل، مرة
+ * لكل إعلان في اليوم، فوق أي شاشة مفتوحة (المواصفة M-15/متى). */
+export const REACHED_MIN_MS = 30_000;
+
+export function MarketReachedWatcher() {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState !== 'visible') return;
+      const now = Date.now();
+      const due = state.market.contactedToday.find(
+        (id) =>
+          !state.market.reachedAsked.includes(id) &&
+          (state.market.contactedAt[id] ?? 0) > 0 &&
+          now - state.market.contactedAt[id] >= REACHED_MIN_MS,
+      );
+      if (due) {
+        dispatch({ type: 'market/reachedAsk', id: due });
+        dispatch({ type: 'ui/openSheet', id: 'market-reached' });
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, [state.market.contactedToday, state.market.contactedAt, state.market.reachedAsked, dispatch]);
+  return null;
 }
 
 /* ── الموزّع: أي ورقة سوق مفتوحة ── */
