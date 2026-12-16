@@ -257,14 +257,11 @@ export declare const tokens: {
         readonly "action-bar-gap": 8;
         readonly "segmented-padding": 4;
         readonly "empty-state-gap": 16;
-        readonly "empty-state-content-max": 280;
         readonly "pressed-row-inset": 8;
         readonly "overlay-inset": 4;
         readonly "scroll-peek-min": 24;
         readonly "route-stop-gap": 20;
         readonly "scroll-end-padding": 16;
-        readonly "photo-columns": 3;
-        readonly "timeline-hours": 48;
         readonly "statement-indent": 16;
         readonly "tab-padding-top": 6;
         readonly "tab-label-gap": 2;
@@ -275,7 +272,6 @@ export declare const tokens: {
         readonly "2xs": 4;
         readonly xs: 6;
         readonly sm: 8;
-        readonly inset: 12;
         readonly md: 12;
         readonly lg: 16;
         readonly "signature-outer": 28;
@@ -324,8 +320,6 @@ export declare const tokens: {
         readonly "control-lg": 56;
         readonly "empty-mark": 48;
         readonly button: 52;
-        readonly "button-compact": 44;
-        readonly "button-compact-large": 48;
         readonly "button-min-width": 96;
         readonly "icon-button": 48;
         readonly "overlay-button": 32;
@@ -367,7 +361,6 @@ export declare const tokens: {
         readonly "handle-width": 36;
         readonly "handle-height": 5;
         readonly "handle-offset": 8;
-        readonly "sheet-height": readonly ["50%", "92%"];
         readonly "sheet-tablet-width": 560;
         readonly "side-panel-max-width": 360;
         readonly "side-panel-gap": 56;
@@ -375,21 +368,16 @@ export declare const tokens: {
         readonly "chart-height": 160;
         readonly "chart-label-height": 20;
         readonly "bar-max-width": 24;
-        readonly "bar-width-ratio": 0.6;
         readonly "sparkline-height": 24;
         readonly "hero-sparkline-height": 32;
-        readonly "chart-area-opacity": 0.08;
         readonly "keypad-key": readonly [64, 56];
         readonly "weekstrip-cell": readonly [44, 56];
         readonly "timeline-hour": 64;
         readonly spinner: 20;
         readonly "spinner-stroke": 2;
-        readonly "spinner-arc": 0.75;
         readonly "skeleton-line-body": 12;
         readonly "skeleton-line-caption": 10;
-        readonly "skeleton-widths": readonly ["72%", "48%"];
         readonly "skeleton-hero": readonly [160, 32];
-        readonly "amount-hidden-glyphs": 4;
         readonly "min-content-width-phone": 328;
         readonly "content-width-phone": readonly [328, 398];
         readonly "lab-viewport": readonly [360, 780];
@@ -398,7 +386,6 @@ export declare const tokens: {
         readonly "driver-photo-tile": 160;
         readonly "photo-tile": 96;
         readonly "row-min-width": 288;
-        readonly "row-trailing-max-ratio": 0.5;
         readonly "tile-min-width": 158;
         readonly "tile-max-width": 354;
         readonly "textfield-min-width": 160;
@@ -411,10 +398,6 @@ export declare const tokens: {
         readonly "line-item-stepper": 160;
         readonly "review-card-1col-max": 239;
         readonly "rating-star": 32;
-        readonly "title-max-lines": 2;
-        readonly "toast-max-lines": 2;
-        readonly "max-segments": 4;
-        readonly "max-wells-per-surface": 2;
         readonly "toggle-track": readonly [52, 32];
         readonly "toggle-thumb": 24;
         readonly "voice-bar": {
@@ -430,8 +413,6 @@ export declare const tokens: {
         readonly "day-mark": 36;
         readonly "day-square": 44;
         readonly "dot-event": 6;
-        readonly "textarea-max-lines": 6;
-        readonly "ask-input-max-lines": 4;
         readonly checkbox: 20;
         readonly "incomplete-stroke": 1.5;
         readonly swatch: 12;
@@ -673,87 +654,6 @@ export declare const tokens: {
         readonly "drag-lift": {
             readonly scale: 1.04;
             readonly elevation: "float";
-        };
-        readonly synonyms: {
-            readonly "press-in": {
-                readonly ms: 80;
-                readonly ease: "ease-out";
-                readonly "scale-surface": 0.98;
-                readonly "scale-button": 0.96;
-            };
-            readonly "press-out": {
-                readonly ms: 160;
-                readonly ease: "cubic-bezier(.22,1,.36,1)";
-            };
-            readonly quick: {
-                readonly ms: 120;
-                readonly ease: "cubic-bezier(.22,1,.36,1)";
-            };
-            readonly standard: {
-                readonly ms: 280;
-                readonly ease: "cubic-bezier(.22,1,.36,1)";
-            };
-            readonly emphasized: {
-                readonly ms: 360;
-                readonly ease: "cubic-bezier(.22,1,.36,1)";
-            };
-            readonly exit: {
-                readonly ms: 200;
-                readonly ease: "cubic-bezier(.4,0,1,1)";
-            };
-            readonly fade: {
-                readonly ms: 200;
-                readonly "tab-shift": 8;
-            };
-            readonly count: {
-                readonly out: 120;
-                readonly in: 200;
-            };
-            readonly "reveal-delay": {
-                readonly ms: 80;
-            };
-            readonly growth: {
-                readonly ms: 200;
-                readonly ease: "ease-out";
-                readonly once: true;
-            };
-            readonly stagger: {
-                readonly ms: 30;
-                readonly "max-items": 5;
-                readonly "only-first-entry": true;
-            };
-            readonly "ask-think-step": {
-                readonly ms: 240;
-                readonly pause: 120;
-            };
-            readonly splash: {
-                readonly ms: 1000;
-            };
-            readonly "skeleton-pulse": {
-                readonly ms: 1400;
-                readonly ease: "ease-in-out";
-                readonly from: 1;
-                readonly to: 0.55;
-                readonly "show-after": 300;
-                readonly "min-visible": 500;
-            };
-            readonly toast: {
-                readonly "enter-shift": 16;
-            };
-            readonly "sheet-dismiss": {
-                readonly "drag-ratio": 0.3;
-                readonly "velocity-px-per-ms": 0.6;
-            };
-            readonly "sheet-open-settle": {
-                readonly ms: 360;
-            };
-            readonly landed: {
-                readonly ms: 1200;
-                readonly ease: "ease-out";
-                readonly from: "brand-signal-tint";
-                readonly to: "transparent";
-                readonly once: true;
-            };
         };
     };
     readonly breakpoint: {

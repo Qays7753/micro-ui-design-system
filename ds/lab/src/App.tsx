@@ -1891,7 +1891,7 @@ export function App() {
             <span className="lab-label">{t('state.driverDensity')}</span>
             {/* أ2 (spec 2.3.3): the driver density — md+large rides 56
                 (size.touch-driver), sm+large rides 48 visual
-                (size.button-compact-large, its 56 touch from the row);
+                (size.control-sm — A13 حذف الاسم القديم — its 56 touch from the row);
                 the font never grows. The right half is the same pair under
                 the DensityProvider (the screen's context — what the driver
                 interface root will carry); every press answers (lab-live).
