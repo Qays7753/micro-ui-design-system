@@ -1,0 +1,514 @@
+{
+  "tool": "design-standard-check",
+  "target": "/home/z/my-project/micro-ui-design-system",
+  "mode": "sim",
+  "exit": 0,
+  "checks": [
+    {
+      "id": "13.map/1",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا عنصر يتجاوز عرض الصفحة (K3.1، وL4)"
+    },
+    {
+      "id": "13.map/2",
+      "ok": true,
+      "detail": "منفَّذ هنا — h1 واحد بالضبط في كل شاشة (L7، وY3)"
+    },
+    {
+      "id": "13.map/3",
+      "ok": true,
+      "detail": "منفَّذ هنا — زر رجوع واحد كحد أقصى (L7)"
+    },
+    {
+      "id": "13.map/4",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا سطحين متجاورين بمسافة أقل من الحد (L4)"
+    },
+    {
+      "id": "13.map/5",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا Surface داخل Surface (L4)"
+    },
+    {
+      "id": "13.map/6",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا صف خارج Surface (L4، وP1)"
+    },
+    {
+      "id": "13.map/7",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا مسافة بين متتاليين أكبر من الحد (L5)"
+    },
+    {
+      "id": "13.map/8",
+      "ok": true,
+      "detail": "منفَّذ هنا — عنوان الصف في بيانات العينة غير مقصوص (C2)"
+    },
+    {
+      "id": "13.map/9",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا سطر يبدأ أو ينتهي بـ« · » أو «،» (C2، وC4)"
+    },
+    {
+      "id": "13.map/10",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا EntityMark في الصفوف التشغيلية (C5، والقرار 33)"
+    },
+    {
+      "id": "13.map/11",
+      "ok": true,
+      "detail": "منفَّذ هنا — كل StatusBadge بنصه وأيقونة نغمته (C6)"
+    },
+    {
+      "id": "13.map/12",
+      "ok": true,
+      "detail": "منفَّذ هنا — رأس المجموعة الملتصق بخلفية غير شفافة (P1)"
+    },
+    {
+      "id": "13.map/13",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا SearchField في محتوى شاشة لها بحث في الشريط (L8، والقراران 27 و40)"
+    },
+    {
+      "id": "13.map/14",
+      "ok": true,
+      "detail": "مرتبط — الفحص 14: B2/probe-k5-touch"
+    },
+    {
+      "id": "13.map/15",
+      "ok": true,
+      "detail": "مرتبط — ds-raw-values"
+    },
+    {
+      "id": "13.map/16",
+      "ok": true,
+      "detail": "مرتبط — ds-motion"
+    },
+    {
+      "id": "13.map/17",
+      "ok": true,
+      "detail": "منفَّذ هنا — بطل واحد وتركيز واحد وزر أساسي واحد كحد أقصى (T5 (البطل: ds-compose م17))"
+    },
+    {
+      "id": "13.map/18",
+      "ok": true,
+      "detail": "منفَّذ هنا — شاشة TabBar: لا عنصر ثابت آخر في أسفلها ولا ActionBar (L1، وL3)"
+    },
+    {
+      "id": "13.map/19",
+      "ok": true,
+      "detail": "منفَّذ هنا — صف الأفعال: زرّان كحد أقصى أولهما primary وسطر واحد على 320 (P6.1)"
+    },
+    {
+      "id": "13.map/20",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا left ولا right في CSS (R1)"
+    },
+    {
+      "id": "13.map/21",
+      "ok": true,
+      "detail": "منفَّذ هنا — كل مبلغ وتاريخ ووقت وهاتف داخل عزل LTR (R3 (المبالغ: ds-a11y))"
+    },
+    {
+      "id": "13.map/22",
+      "ok": true,
+      "detail": "مرتبط — ds-a11y"
+    },
+    {
+      "id": "13.map/23",
+      "ok": true,
+      "detail": "منفَّذ هنا — التابلت: عمود المحتوى بعرض content-max في الوسط (V2)"
+    },
+    {
+      "id": "13.map/24",
+      "ok": true,
+      "detail": "منفَّذ هنا — كل README.md مكوّن يبدأ بسطر الحالة (N2)"
+    },
+    {
+      "id": "13.map/25",
+      "ok": true,
+      "detail": "مرتبط — ds-raw-values (قيم بالرمز وحدها؛ اختيار الدرجة مراجعة)"
+    },
+    {
+      "id": "13.map/26",
+      "ok": true,
+      "detail": "مرتبط — ds-motion"
+    },
+    {
+      "id": "13.map/27",
+      "ok": true,
+      "detail": "مرتبط — ds-raw-values (قيم بالرمز وحدها؛ اختيار الدور مراجعة)"
+    },
+    {
+      "id": "13.map/28",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا box-shadow إلا elevation.float ولا z-index خارج layer.* (F12)"
+    },
+    {
+      "id": "13.map/29",
+      "ok": true,
+      "detail": "غير منطبق بعد — لا مكوّن جديد بعد القائمة المغلقة (الموجز §9): يُفحص أول مكوّن جديد — كل مكوّن جديد له SPEC.md من القالب"
+    },
+    {
+      "id": "13.map/30",
+      "ok": true,
+      "detail": "مرحلة A13 (بعد حذف المرادفات — القرار 46) تملكه (موثق، لا مسكوت عنه) — لا اسم مهجور يستعمله شيء"
+    },
+    {
+      "id": "13.map/31",
+      "ok": true,
+      "detail": "مرحلة A10 (صفحات مختبر الحركة) تملكه (موثق، لا مسكوت عنه) — 60 إطاراً ولا تحريك width/height/inset"
+    },
+    {
+      "id": "13.map/32",
+      "ok": true,
+      "detail": "مرحلة A4 (probe-ask-tile) تملكه (موثق، لا مسكوت عنه) — تلميح «اسأل مايكرو»: قبول K1.5.7"
+    },
+    {
+      "id": "13.map/33",
+      "ok": true,
+      "detail": "منفَّذ هنا — TabBar بثوابته في كل دور (القرار 49، وK7، و21.1)"
+    },
+    {
+      "id": "13.map/34",
+      "ok": true,
+      "detail": "منفَّذ هنا — مواضع التراكوتا الثلاث ≤ 4 في الشاشة، وسطر L6 وحدة واحدة (القرار 71) (T5 (امتداد ds-signal لا استبداله)، والقرار 71)"
+    },
+    {
+      "id": "13.map/35",
+      "ok": true,
+      "detail": "منفَّذ هنا — الزائر: لا هاتف في DOM ولا أزرار الحساب (P15، و21.3)"
+    },
+    {
+      "id": "13.map/36",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا تلميح ولا لفة دعوة لغير صاحب المشروع (K1.5، و21.1)"
+    },
+    {
+      "id": "13.map/37",
+      "ok": true,
+      "detail": "منفَّذ هنا — محاذاة السطح: الرأس والنص على خط واحد (L10)"
+    },
+    {
+      "id": "13.map/38",
+      "ok": true,
+      "detail": "منفَّذ هنا — القوائم الأفقية: توقف وpadding وحافة ظاهرة (L9)"
+    },
+    {
+      "id": "13.map/39",
+      "ok": true,
+      "detail": "منفَّذ هنا — كل EmptyState بعلامة K6 (K6، والقرار 48)"
+    },
+    {
+      "id": "13.map/40",
+      "ok": true,
+      "detail": "منفَّذ هنا — لا TabBar في شاشة فرعية (L1، والقرار 30)"
+    },
+    {
+      "id": "13.map/41",
+      "ok": true,
+      "detail": "منفَّذ هنا — كل مكوّن له حالة يُرسم بحالتين بتباين 3:1 (Y7، والقرار 49)"
+    },
+    {
+      "id": "13.map/42",
+      "ok": true,
+      "detail": "منفَّذ هنا — هامش الأمان لا يدخل ارتفاع الشريط (L11، والقرار 49)"
+    },
+    {
+      "id": "13.map/43",
+      "ok": true,
+      "detail": "منفَّذ هنا — كل تبويب فيه أيقونة والنشط Fill (K7، والقرار 49)"
+    },
+    {
+      "id": "13.map/44",
+      "ok": true,
+      "detail": "منفَّذ هنا — صفوف الفلاتر لا تتمرر أفقياً وكل خلية ظاهرة كاملة (P4.1 (الملحق ب))"
+    },
+    {
+      "id": "13.map/45",
+      "ok": true,
+      "detail": "منفَّذ هنا — صف أدوات واحد فوق المحتوى، والمبدّل للعروض وحدها، والزائر في GuestShell استثناء بالاسم (ب4) (P4، وب4 (الملحق ب))"
+    },
+    {
+      "id": "13.map/46",
+      "ok": true,
+      "detail": "منفَّذ هنا — كل خلية قائمة: haspopup، وفتح فلترها وحده، وإغلاق صادق، وخياراتها ≤ 15 (P4.1 (الملحق ب))"
+    },
+    {
+      "id": "13.20/physical-css",
+      "ok": true,
+      "detail": "0 موضعاً"
+    },
+    {
+      "id": "13.28/shadow-layer",
+      "ok": true,
+      "detail": "كل الظلال ارتفاع وكل الطبقات رموز"
+    },
+    {
+      "id": "13.24/readme-status",
+      "ok": true,
+      "detail": "128 مكوّناً، كل واحد بسطر حالة"
+    },
+    {
+      "id": "13.2/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": "رجوع 1"
+    },
+    {
+      "id": "13.4/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.1/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.35/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": "لا هاتف ولا أزرار حساب"
+    },
+    {
+      "id": "13.41/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.40/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": "بلا TabBar"
+    },
+    {
+      "id": "13.44/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": "صفوف الفلاتر كلها ظاهرة بلا تمرير"
+    },
+    {
+      "id": "13.45/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": "صف أدوات واحد والمبدّل للعروض وحدها (والزائر استثناء بب4)"
+    },
+    {
+      "id": "13.46/chromium@sim:guest:marketCategory:f100",
+      "ok": true,
+      "detail": "كل خلية تفتح فلترها وحده بقائمة صادقة"
+    },
+    {
+      "id": "13.walk/chromium@guest",
+      "ok": true,
+      "detail": "1 شاشة، كلها وصلتها الجولة (خط 100%)"
+    },
+    {
+      "id": "13.2/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.3/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": "رجوع 1"
+    },
+    {
+      "id": "13.4/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.5/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.6/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.7/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.8/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.9/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.10/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.11/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.12/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.17/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.21/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.34/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": "0 مواضع"
+    },
+    {
+      "id": "13.37/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.38/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.1/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "13.35/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": "لا هاتف ولا أزرار حساب"
+    },
+    {
+      "id": "13.41/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": "الحالات تُقرأ بقناتين"
+    },
+    {
+      "id": "13.42/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": "الهامش خارج المقاس"
+    },
+    {
+      "id": "13.43/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": "أيقونة لكل تبويب والنشط Fill"
+    },
+    {
+      "id": "13.40/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": "بلا TabBar"
+    },
+    {
+      "id": "13.44/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": "صفوف الفلاتر كلها ظاهرة بلا تمرير"
+    },
+    {
+      "id": "13.45/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": "صف أدوات واحد والمبدّل للعروض وحدها (والزائر استثناء بب4)"
+    },
+    {
+      "id": "13.46/chromium@sim:guest:marketCategory:f200",
+      "ok": true,
+      "detail": "كل خلية تفتح فلترها وحده بقائمة صادقة"
+    },
+    {
+      "id": "13.walk/chromium@guest",
+      "ok": true,
+      "detail": "1 شاشة، كلها وصلتها الجولة (خط 200%)"
+    }
+  ],
+  "failed": 0
+}

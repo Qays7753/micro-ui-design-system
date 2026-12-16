@@ -2,7 +2,7 @@
   "tool": "design-standard-check",
   "target": "/home/z/my-project",
   "mode": "sim",
-  "exit": 1,
+  "exit": 0,
   "checks": [
     {
       "id": "13.map/1",
@@ -971,8 +971,8 @@
     },
     {
       "id": "13.1/chromium@sim:supplier:ask:f200",
-      "ok": false,
-      "detail": "div.mds-sheet-scrim (-157→360 من 360)؛ div.mds-sheet-panel (-157→360 من 360)"
+      "ok": true,
+      "detail": ""
     },
     {
       "id": "13.18/chromium@sim:supplier:ask:f200",
@@ -1290,5 +1290,5 @@
       "detail": "0 شاشة، كلها وصلتها الجولة (خط 200%)"
     }
   ],
-  "failed": 1
+  "failed": 0
 }
