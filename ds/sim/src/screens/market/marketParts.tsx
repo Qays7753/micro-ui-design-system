@@ -63,6 +63,8 @@ export const MK = {
     availability: 'التوفر',
     posted: 'وقت النشر',
     verified: 'موثّق',
+    /** M-06: المفتاح داخل «كل الفلاتر» (المواصفة: «موثّق فقط»). */
+    verifiedOnly: 'موثّق فقط',
     jordan: 'صنع في الأردن',
     category: 'القسم',
     sub: 'القسم الفرعي',
