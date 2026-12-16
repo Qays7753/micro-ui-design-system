@@ -187,7 +187,7 @@ export const SCREEN_SPECS: readonly ScreenSpec[] = [
       { component: 'ObjectRow', note: 'صفوف إعلاناته (ع1 ع2 ع3 ع4 ع5)' },
       { component: 'ListingStatusBadge', note: 'نهاية كل صف: معتمد/قيد المراجعة/مرفوض/تعديل قيد المراجعة' },
       { component: 'ActionBar', note: '«أضف إعلاناً» أسفل الشاشة يفتح المحرر' },
-      { component: 'ListingEditor', note: '«عدّل الإعلان»' },
+      { component: 'المحرر S-05 (شاشة listingEditor)', note: '«عدّل الإعلان» و«أضف إعلاناً» — محرر ثلاثي الخطوات بمعاينة (القرار 10)، شاشة مستقلة تُفتح من ActionBar وأزرار الصفوف، لا مكوّنًا داخل الصفحة' },
     ],
   },
   // ── المراجع ────────────────────────────────────────────────────────────
