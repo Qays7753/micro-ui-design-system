@@ -1,0 +1,18 @@
+== 117 gates START 2026-12-16T05:24:13Z
+== ds-structure 2026-12-16T05:24:13Z
+ds-structure: PASS (exit 0) 2026-12-16T05:24:13Z
+== ds-dup 2026-12-16T05:24:13Z
+ds-dup: PASS (exit 0) 2026-12-16T05:24:13Z
+== ds-imports 2026-12-16T05:24:13Z
+ds-imports: PASS (exit 0) 2026-12-16T05:24:14Z
+== ds-registry 2026-12-16T05:24:14Z
+ds-registry: FAIL (exit 1) 2026-12-16T05:24:20Z
+== ds-raw-values 2026-12-16T05:24:20Z
+ds-raw-values: FAIL (exit 1) 2026-12-16T05:24:20Z
+== ds-props 2026-12-16T05:24:20Z
+ds-props: PASS (exit 0) 2026-12-16T05:24:21Z
+== ds-compose 2026-12-16T05:24:21Z
+ds-compose: PASS (exit 0) 2026-12-16T05:24:27Z
+== ds-lab-fresh 2026-12-16T05:24:27Z
+ds-lab-fresh: PASS (exit 0) 2026-12-16T05:24:30Z
+== ds-lab-live 2026-12-16T05:24:30Z

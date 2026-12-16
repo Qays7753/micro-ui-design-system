@@ -1,0 +1,8 @@
+[PASS] ds-structure
+[PASS] ds-dup
+[PASS] ds-imports
+[FAIL] ds-registry
+[FAIL] ds-raw-values
+[PASS] ds-props
+[PASS] ds-compose
+[PASS] ds-lab-fresh
