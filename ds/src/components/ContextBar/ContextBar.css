@@ -284,11 +284,17 @@
 
 /* The under-bar overlay: from the bar's bottom edge, full bar width.
    The scrim reaches a viewport down — the visible screen under the
-   bar (color.scrim at layer.scrim). */
+   bar (color.scrim at layer.scrim). 121 (K1.3/القرار 62): the recents
+   and the panel STACK in one column — the panel starts under the
+   recents block, never both at top:0 covering each other (the × of a
+   recent row must stay touchable while results are shown). */
 .mds-context-bar-below {
   position: absolute;
   inset-inline: 0;
   top: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
 }
 
 .mds-context-bar-scrim {
@@ -300,11 +306,14 @@
   z-index: var(--mds-layer-scrim);
 }
 
+/* 121 (K1.3): one canvas column under the bar — the recents first
+   (K1.3: «قبل الكتابة: عمليات البحث الأخيرة…»), then the panel with
+   the states/results stacked UNDER them (the scrim keeps its own
+   layer; both blocks sit above it). No absolute stacking: each block
+   flows where the previous one ends. */
 .mds-context-bar-recent,
 .mds-context-bar-panel {
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
+  position: relative;
   z-index: calc(var(--mds-layer-scrim) + 1);
   background-color: var(--mds-color-canvas);
   padding-inline: var(--mds-layout-screen-margin-phone);

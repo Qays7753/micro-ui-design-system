@@ -190,10 +190,15 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
     setState('loading');
     setTimeout(() => setState(text.includes('؟') ? 'error' : 'empty'), 400);
   };
+  /* 121: the × of a recent row must stay pressable WHILE results show —
+     the garden opens with results rendered (the clear-all row) so the
+     stacking is visible on the page itself: the recents first, then the
+     panel with «امسح الكل» UNDER them, never covering them. */
+  const [withResults, setWithResults] = useState(true);
   return (
     <div>
       <div className="lab-row lab-row--full">
-        <span className="lab-label">مربع العنوان والبحث (K1)</span>
+        <span className="lab-label">مربع العنوان والبحث (K1) — مع نتائج (121: القائمة ثم اللوحة مكدستين) — النتائج {withResults ? 'معروضة' : 'مخفية'}</span>
         <div className="lab-bar-stage" data-ds-check="context-bar-search">
           <ContextBar
             variant="main"
@@ -214,9 +219,17 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
             searchState={state}
             applied={applied ?? undefined}
             onClearApplied={() => setApplied(null)}
+            results={withResults ? (
+              <div className="lab-search-results">
+                <button type="button" onClick={() => setRecents([])}>امسح الكل</button>
+              </div>
+            ) : undefined}
             trailing={<AskButton onPress={onAsk} />}
           />
         </div>
+        <button type="button" className="lab-key" onClick={() => setWithResults((v) => !v)}>
+          {withResults ? 'أخفِ النتائج' : 'أظهر النتائج'}
+        </button>
       </div>
       <div className="lab-row lab-row--full">
         <span className="lab-label">الفرعي مع «⋯» (القرار 35)</span>
