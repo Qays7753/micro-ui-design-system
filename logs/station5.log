@@ -1,0 +1,17 @@
+=== root typecheck 15:38:39 ===
+root typecheck exit=0
+=== root lint 15:38:40 ===
+root lint exit=0
+=== ds typecheck 15:38:41 ===
+ds typecheck exit=0
+=== ds lint 15:38:52 ===
+ds lint exit=0
+=== ds tests 15:39:07 ===
+ds tests exit=0
+=== sim typecheck 15:41:04 ===
+sim typecheck exit=0
+=== sim lint 15:41:15 ===
+sim lint exit=1
+=== sim tests 15:41:29 ===
+sim tests exit=1
+=== STATION5 DONE 15:43:45 ===

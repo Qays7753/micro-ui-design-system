@@ -21,7 +21,7 @@ import type {
 import type { AskResult } from '../ask/types';
 import type { Booking, BookingDriver } from '../data/bookings';
 import type { DeliveryAction, DeliveryUiState, DriverApplyState, DriverProfileEdit, DriverPriceBook } from '../delivery/types';
-import type { MarketAvailability, MarketCondition, MarketOption, MarketPayment, MarketPricing, MarketTier } from '../data/marketTypes';
+import type { MarketAvailability, MarketCondition, MarketListing, MarketOption, MarketPayment, MarketPricing, MarketTier } from '../data/marketTypes';
 
 /** A screen key (§5.1's map; navigation is plain internal state). */
 export type Screen =
@@ -585,7 +585,7 @@ export interface ListingDraft {
 export interface MarketState {
   /** الإعلانات الحية — نسخة عميقة من MARKET_LISTINGS تطبّق عليها أفعال
    *  المورد (S-01/S-02/S-05) وقرأتها كل شاشات التصفح. */
-  listings: import('../data/marketTypes').MarketListing[];
+  listings: MarketListing[];
   filters: MarketFilters;
   /** رأس M-04 بحسب المصدر (الجدول) — null يعني الاسم الحسابي. */
   resultsTitle: string | null;

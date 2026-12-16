@@ -27,7 +27,7 @@ import {
   SupplierHeader,
   Surface,
 } from '@micro/ds';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
 import {
@@ -70,15 +70,20 @@ export function ListingDetailScreen() {
   const [viewer, setViewer] = useState(false);
   const [photoIndex, setPhotoIndex] = useState(0);
   // الحاسبة (قرار 8): القيمة الأولى أقل طلب.
-  const [qty, setQty] = useState(1);
+  const [qty, setQty] = useState(listing?.minOrderQty ?? 1);
   const [qtyHint, setQtyHint] = useState<string | null>(null);
-
-  useEffect(() => {
+  // جلسة الإعلان: تغيّره (إعلان آخر أو أقل طلب مختلف) يعيد ضبط الحاسبة
+  // والعارض — إعداد الحالة أثناء الرسم (النمط الرسمي) لا بأثر:
+  // setState داخل أثر يمنعه react-hooks/set-state-in-effect.
+  const detailSession = `${listing?.id ?? 'none'}:${listing?.minOrderQty ?? ''}`;
+  const [detailSessionSeen, setDetailSessionSeen] = useState(detailSession);
+  if (detailSessionSeen !== detailSession) {
+    setDetailSessionSeen(detailSession);
     setQty(listing?.minOrderQty ?? 1);
     setQtyHint(null);
     setPhotoIndex(0);
     setViewer(false);
-  }, [listing?.id, listing?.minOrderQty]);
+  }
 
   if (listing === null) {
     return (

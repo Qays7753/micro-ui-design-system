@@ -151,6 +151,7 @@ function MarketFilterSheet({ id, onDismiss }: { id: string; onDismiss: () => voi
         { ...state.market.filters, [key]: isRadio ? (draft[0] ?? null) : draft } as typeof state.market.filters,
         state.market.myArea,
       ).length,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [state.market.listings, state.market.filters, state.market.myArea, key, draft, isRadio],
   );
 

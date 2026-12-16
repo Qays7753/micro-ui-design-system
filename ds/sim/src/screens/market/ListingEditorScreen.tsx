@@ -28,7 +28,7 @@ import {
   Surface,
 } from '@micro/ds';
 import type { PhotoItem } from '@micro/ds';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { MK, isJordanianPhone, marketCardProps, unitOfForm, unitSingular, unitWithCount } from './marketParts';
 import { marketUnitById } from '../../data/marketData';
@@ -115,10 +115,16 @@ export function ListingEditorScreen() {
   const [exitAsk, setExitAsk] = useState(false);
   const [optionSheet, setOptionSheet] = useState<number | 'new' | null>(null);
   // القرار 10: خطوة 3 تفتح ملخصاً لمن له إعلان سابق — حتى يضغط «عدّل».
+  // جلسة تحرير جديدة (إعلان آخر أو وضع جديد) تفتحه مجدداً — إعداد الحالة
+  // أثناء الرسم (النمط الرسمي) لا بأثر: setState داخل أثر يمنعه
+  // react-hooks/set-state-in-effect.
   const [summaryOpen, setSummaryOpen] = useState(true);
-  useEffect(() => {
+  const summarySession = `${state.market.editorEditId ?? 'new'}:${state.market.editorMode}`;
+  const [summarySessionSeen, setSummarySessionSeen] = useState(summarySession);
+  if (summarySessionSeen !== summarySession) {
+    setSummarySessionSeen(summarySession);
     setSummaryOpen(true);
-  }, [state.market.editorEditId, state.market.editorMode]);
+  }
   const editing = state.market.editorEditId != null ? state.market.listings.find((l) => l.id === state.market.editorEditId) : undefined;
   const hasPrevious = state.market.listings.some((l) => l.supplierId === 'aseel' && l.status === 'published' && l.id !== state.market.editorEditId);
   const trusted = state.market.vendor.verification === 'verified';
