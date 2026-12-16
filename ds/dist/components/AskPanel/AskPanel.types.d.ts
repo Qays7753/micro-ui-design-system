@@ -18,11 +18,6 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
     onChange?: (value: string) => void;
     /** The send press («أرسل») — the ONLY send path (no auto-send). */
     onSend?: (value: string) => void;
-    /** K2.1: the panel's presentation. "screen" (Decision 47's target):
-     *  a FULL-SCREEN depth covering the app and hiding the TabBar — the
-     *  conversation + writing box own the whole window. Default "sheet":
-     *  today's 92% sheet (deleted by A13). */
-    presentation?: 'screen' | 'sheet';
     /** K2.1: Micro is working right now — the header symbol plays the
      *  quarter-turn think rotation (motion.brand.think; reduced motion:
      *  an opacity pulse). The app owns the truth of this flag. */

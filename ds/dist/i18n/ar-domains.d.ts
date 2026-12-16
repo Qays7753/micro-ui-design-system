@@ -1024,41 +1024,13 @@ export declare const arDomains: {
         readonly kind: "badge";
         readonly text: "وضع السائق";
     };
-    readonly 'lab.h.deliveryRequestCard': {
-        readonly kind: "title";
-        readonly text: "بطاقة طلب توصيل";
-    };
-    readonly 'lab.h.quoteCard': {
-        readonly kind: "title";
-        readonly text: "بطاقة عرض سعر";
-    };
     readonly 'lab.h.statusTrack': {
         readonly kind: "title";
         readonly text: "مسار الحالة";
     };
-    readonly 'lab.h.jobTrack': {
-        readonly kind: "title";
-        readonly text: "مسار مراحل التوصيل";
-    };
-    readonly 'lab.h.issueProposalCard': {
-        readonly kind: "title";
-        readonly text: "مقترح تعذّر التسليم";
-    };
     readonly 'lab.h.contactBar': {
         readonly kind: "title";
         readonly text: "اتصال وواتساب";
-    };
-    readonly 'lab.h.evidenceSlot': {
-        readonly kind: "title";
-        readonly text: "إثبات التسليم";
-    };
-    readonly 'lab.h.locationSlot': {
-        readonly kind: "title";
-        readonly text: "عنوانا من وإلى";
-    };
-    readonly 'lab.h.driverJobCard': {
-        readonly kind: "title";
-        readonly text: "مهمة السائق الحالية";
     };
     readonly 'lab.h.driverApprovalStatus': {
         readonly kind: "title";
@@ -1347,10 +1319,6 @@ export declare const arDomains: {
     readonly 'lab.h.reportSheet': {
         readonly kind: "title";
         readonly text: "ورقة الإبلاغ";
-    };
-    readonly 'lab.h.listingEditor': {
-        readonly kind: "title";
-        readonly text: "نموذج إنشاء عرض";
     };
     readonly 'lab.h.listingStatusBadge': {
         readonly kind: "title";

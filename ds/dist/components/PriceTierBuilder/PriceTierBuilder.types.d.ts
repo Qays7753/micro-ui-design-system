@@ -2,7 +2,7 @@
  * PriceTierBuilder.types.ts — props of the quantity price-tier builder
  * (BATCH2-SPECS §1.14).
  *
- * Inside ListingEditor when «شرائح» is chosen — NEVER for displaying
+ * Inside the market listing editor when «شرائح» is chosen — NEVER for displaying
  * tiers (PriceTierTable, stage 5.4). The tiers arrive from the app and
  * leave through onChange NORMALIZED: tier 1's «من» is 1, every other
  * «من» is the previous tier's «إلى» + 1 (criterion 1) — the builder

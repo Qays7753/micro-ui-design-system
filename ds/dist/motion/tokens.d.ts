@@ -1,9 +1,8 @@
 /**
  * The motion ladder (F5.4). Durations reach CSS through --mds-motion-* custom
  * properties (tokens.css); this module is the TypeScript view of the same
- * source. The F5.5 legacy synonyms are NOT here by design: library code uses
- * the ladder names (check 26/30); the old --mds-motion-* variable names keep
- * resolving from motion.synonyms until A13 deletes them.
+ * source — the ladder names alone (check 26/30; A13 deleted the legacy
+ * aliases from tokens.json, so no old names resolve anymore).
  */
 export declare const MOTION: {
     readonly duration: {

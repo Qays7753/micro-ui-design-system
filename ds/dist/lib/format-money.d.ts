@@ -72,7 +72,6 @@ export interface MoneyFormatOptions {
      *  NEVER rounds (the displayed value is the stored value); `detailed`
      *  is untouched (3 decimals always); default false — compact without it
      *  stays «12.350». The screen-reader words keep the full fils. */
-    readonly trimZeros?: boolean;
     /** Required for display and aria strings. */
     readonly texts: MoneyAriaTexts;
 }

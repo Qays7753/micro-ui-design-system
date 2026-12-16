@@ -497,7 +497,7 @@
 .sim-location-chip {
   border: 1px solid var(--mds-color-surface-edge);
   background: var(--mds-color-surface);
-  border-radius: 999px;
+  border-radius: var(--mds-radius-full);
   padding: var(--mds-space-4) var(--mds-space-12);
   font-size: 14px;
   min-height: var(--mds-size-touch-min);
