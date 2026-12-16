@@ -399,11 +399,14 @@ def main():
                      panel_open and all(panel_has.values()))
             a.shot("owner-account-panel")
             # التبديل من اللوحة: يغلقها (ح06). الاسم صار في رأس اللوحة
-            # (115/K4) فلا مربع في الشريط يتبدل — نفتحها ونتحقق من الرأس.
+            # (115/K4) فلا مربع في الشريط يتبدل — ننتظر خروجها فعلًا ثم
+            # نفتحها بالزر ونقرأ الرأس بعد استقراره.
             a.tap('.mds-side-panel .mds-object-row:has-text("حلويات بيت الريف")', "صف مشروع الريف داخل اللوحة")
-            time.sleep(0.8)
+            a.wait_no_panel()
+            time.sleep(0.3)
             a.tap('button[aria-label="القائمة"]', "زر القائمة (رأس اللوحة بعد التبديل)")
             a.wait_panel()
+            time.sleep(0.4)
             a.record("اليوم", "صف «حلويات بيت الريف» داخل اللوحة",
                      "رأس اللوحة اسمه الحلويات (115/K4)",
                      page.evaluate("document.getElementById('sim-account-panel-title')?.textContent.includes('الريف') ?? false"))
@@ -456,7 +459,7 @@ def main():
             a.record("اليوم", "الجرس", f"ورقة الإشعارات: {unread}", s and s["label"] == "الإشعارات")
             a.close_by_scrim("إغلاق الإشعارات")
 
-            a.tap('.mds-context-bar [aria-label*="اسأل Micro"]', "زر Ask")
+            a.tap('.mds-context-bar [aria-label*="اسأل مايكرو"]', "زر Ask (K2: الاسم «اسأل مايكرو»)")
             s = a.wait_sheet()
             # AskPanel صار حقيقيًا (المجموعة د): اللوحة الحقيقية بحقل السؤال
             # (textarea) داخل الورقة — لا علامة «يُركَّب لاحقًا».
@@ -1229,7 +1232,7 @@ def main():
             s = a.wait_sheet()
             a.record("التوصيل", "الجرس", f"ورقة الإشعارات: {a.first_text('.mds-sheet .mds-sheet-body')}", s and s["label"] == "الإشعارات")
             a.close_by_scrim("إغلاق")
-            a.tap('.mds-context-bar [aria-label*="اسأل Micro"]', "زر Ask")
+            a.tap('.mds-context-bar [aria-label*="اسأل مايكرو"]', "زر Ask (K2: الاسم «اسأل مايكرو»)")
             s = a.wait_sheet()
             a.record("التوصيل", "زر Ask", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "Ask Micro")
             a.close_by_scrim("إغلاق")
