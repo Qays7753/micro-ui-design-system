@@ -4,20 +4,49 @@
  * المكتبة (--mds-*) بلا قيمة جديدة (0.3.1).
  */
 
-/* الشبكة بعمودين (2.1.1: فجوة layout.tile-gap). */
+/* الشبكة (2.1.1: فجوة layout.tile-gap، وبطاقتان ما وسع). عند الخط
+   الكبير تعمّل المكتبة انقلاب البطاقة أفقياً حين يهبط عمود نصها تحت
+   size.listing-card-text-min (6em من body — container query على عرض
+   البطاقة)، وحكم المواصفة نفسها: «الشكـل: الشبكة عمود واحد، والبطاقة
+   بعرض المحتوى» فلا تبقى شبكة عمودين تعطي بطاقة أضيق من عتبة
+   الانقلاب (عمود نص ~26px يفضي المبلغَ الذي لا يُقص أبداً خارج
+   الصفحة — 13.1). الحد الأدنى للعمود هو العتبة نفسها (6em + قشرة 8+8
+   وحشوة 4+4 = 6em + 24px، حرفية بلا var كما في قاعدة المكتبة):
+   ما دام العمودان يتسعان تنطبق البطاقتان عمودياً، وحين تضيق الشبكة
+   دونهما تنطبّ الشبكة إلى عمود واحد بالضبط عند نقطة انقلاب البطاقة
+   (المعيار: المعيار 4.0 — لا سطحين متجاورين تحت surface-to-surface،
+   والمواصفة: البطاقة الأفقية عند الخط الكبير). */
 .sim-market-grid2 {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(6em + 24px)), 1fr));
   gap: var(--mds-space-12);
 }
 
-/* الشريط الأفقي للبطاقات المصغرة (2.2.1: تمرير مغناطيسي على الهامش). */
+/* الشريط الأفقي للبطاقات المصغرة (2.2.1: تمرير مغناطيسي على الهامش).
+   الفجوة surface-to-surface (12) لا space-8: المواصفة 2.2.1 قالت
+   space-8، لكن المعيار (سطر 372) يسمّي ListingCard صراحة في «لا سطحين
+   متجاورين تحت layout.surface-to-surface»، والمعيار يقدم على المواصفة
+   فيما تعارضا فيه (أولوية الملفات في رأس هذه المواصفة) — والفحص 4
+   يمسكه (8.0px < 11px الحد). سابقة المكتبة نفسها: fund-card-list
+   بفجوة 12. */
 .sim-market-strip {
   display: flex;
-  gap: var(--mds-space-8);
+  gap: var(--mds-layout-surface-to-surface);
   overflow-x: auto;
+  max-width: 100%;
   scroll-snap-type: x mandatory;
+  /* L9 (#66): حافة البطاقة الأولى على سطر المحتوى — والبطاقة المطلّة
+     تحفظ حافتها المرئية (وصفة c366ae51 — نمط fund-card-list نفسه). */
+  scroll-padding-inline: var(--mds-layout-screen-margin-phone);
   padding-block: var(--mds-space-4);
+  /* حارس الفيض الأيسر RTL (K21): الاحتواء يبقي المحتوى المتمرر خارج
+     منطقة تمرير المستند. */
+  contain: layout;
+}
+
+.sim-market-strip > * {
+  flex-shrink: 0;
+  scroll-snap-align: start;
 }
 
 /* بحث الزائر تحت الهيكل (القرار 40). */
@@ -116,11 +145,14 @@
   margin: 0;
 }
 
-/* الإحصاءات الثلاثة (عرض المورد وS-01). */
+/* الإحصاءات الثلاثة (عرض المورد وS-01) — شبكة auto-fit بعتبة تتبع الخط
+   (em): ثلاثة في صف بخط 100%، وتلتف (2+1) عند 200% بدل الفيض يساراً
+   (13.1: أول مقياس يخرج 10px — الفليكس بلا التفاف يفيض يساراً في RTL).
+   نمط sim-driverfile-metrics نفسه عند الثاني، بعتبة em لتتبع الخط. */
 .sim-market-stats {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(4.5em), 1fr));
   gap: var(--mds-space-16);
-  justify-content: space-between;
   padding: var(--mds-space-12);
 }
 

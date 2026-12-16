@@ -1,0 +1,59 @@
+# الفحص 30 — ds/sim (شاشات الوكيل الرابع وds/sim كاملة) — 2026-12-16
+# المهجورات الثمانية (القرار 42) + خيارات N4، بكل الصيغ.
+# التصنيف (كسابقة تقرير S-نقل: «صفر استعمال — ذكره التعليقي تعليق توثيقي فقط»):
+# - كل البقايا أدناه سلاسل توثيق لا استعمال (استيراد أو JSX أو تمرير قيمة): صفر استخدام فعلي.
+# - تعليق SupplierScreen.tsx:5 تاريخي (شاشة غير مستوردة أصلاً) — مقبول في إغلاق البند 114.
+# - مدخلات map.ts لشاشات التوصيل (DriverJobCard وDeliveryRequestCard) توثيق جيل S-2 القديم
+#   لشاشات ليست من ملك الرابع (S-نقل حل محلها OrderRow) — تُحدَّث عند صاحبها؛ مداخل السوق
+#   والمورد (ملك الرابع) نظيفة بعد تصحيح myListings (إغلاق 114).
+# - تعليق bookings.ts التوثيقي على trimZeros مقبول بتقرير الثاني نفسه.
+
+== QuoteCard ==
+ds/sim/src/motion/useLiveExpiry.ts:2: * motion/useLiveExpiry.ts — ح23 «الوقت الحي» (الملحق §5-ب): `QuoteCard`
+ds/sim/src/screens/map.ts:81:      { component: 'QuoteCard', note: '«يحتاجك» عرض سعر ساري من السائق — بقبول القائمة الثانوي §4.2-2 (عيب جولة التصليح 7هـ: بلا رمز ت1 الداخلي)' },
+ds/sim/src/screens/parts.tsx:583:      return 'QuoteCard';
+ds/sim/src/screens/owner/TodayScreen.tsx:283:                // العرض والمقترح NextActionCard (S-نقل: QuoteCard
+ds/sim/src/screens/owner/TodayScreen.tsx:288:                  // S-نقل (القرار 42، الجزء 20): QuoteCard هُجر — «الخطوة
+ds/sim/src/screens/Sheets.tsx:201: *  NextActionCard (S-نقل: QuoteCard وIssueProposalCard هُجرا — القرار
+ds/sim/src/screens/Sheets.tsx:228:    // S-نقل (القرار 42، الجزء 20): QuoteCard هُجر — «الخطوة التالية»
+
+== IssueProposalCard ==
+ds/sim/src/screens/parts.tsx:589:      return 'IssueProposalCard';
+ds/sim/src/screens/owner/TodayScreen.tsx:284:                // وIssueProposalCard هُجرا — القرار 42)، وطلبات مانج
+ds/sim/src/screens/owner/TodayScreen.tsx:302:                  // S-نقل (القرار 42): IssueProposalCard هُجر — قرار
+ds/sim/src/screens/Sheets.tsx:201: *  NextActionCard (S-نقل: QuoteCard وIssueProposalCard هُجرا — القرار
+ds/sim/src/screens/Sheets.tsx:269:    // S-نقل (القرار 42، الجزء 20): IssueProposalCard هُجر — قرار
+
+== EvidenceSlot ==
+ds/sim/src/screens/parts.tsx:617: *  (EvidenceSlot وPhotoUploader وGallery) بلا ملفات: المحاكاة بلا كاميرا
+ds/sim/src/screens/Sheets.tsx:1290: *  الالتقاط الحقيقية (EvidenceSlot §4.6 — التعذير/السحب الحقيقيان على
+ds/sim/src/screens/Sheets.tsx:1299:      {/* S-نقل (القرار 42): EvidenceSlot هُجر — الإثبات PhotoUploader
+
+== LocationSlot ==
+ds/sim/src/screens/Sheets.tsx:1177: *  «LocationSlot «من» و«إلى» (حقلا نص)»)، واليوم بـDateQuickChips الحقيقية
+
+== ListingEditor ==
+ds/sim/src/screens/supplier/SupplierScreen.tsx:5: * ListingStatusBadge الحقيقية في نهاية كل صف، وListingEditor الحقيقية
+
+== DriverJobCard ==
+ds/sim/src/screens/map.ts:150:      { component: 'DriverJobCard', note: 'قسم «الجارية»: ت3 قيد التنفيذ' },
+ds/sim/src/screens/map.ts:163:      { component: 'DriverJobCard', note: 'ت4 (بانتظار عرضه) وت1 (عرضه بانتظار المالك: «بانتظار قرار المالك»)' },
+ds/sim/src/screens/map.ts:174:      { component: 'DriverJobCard', note: 'ت3 قيد التنفيذ (الإثبات المطلوب: صورة)' },
+
+== DeliveryRequestCard ==
+ds/sim/src/screens/map.ts:149:      { component: 'DeliveryRequestCard', note: 'قسم «يحتاجك»: ت1 (عرض سارٍ 3 د ينتهي بعد ساعتين)' },
+
+== JobTrack ==
+صفر استعمال
+
+== QuickActions layout="pair" ==
+صفر استعمال
+
+== Money trimZeros ==
+ds/sim/src/data/bookings.ts:359: *  يُقرَّب أبدًا (قرار 25: trimZeros مهجور — كان يحذف أصفار الفلوس:
+
+== AskPanel presentation="sheet" ==
+صفر استعمال
+
+== ProjectSwitcher appearance="bar" ==
+صفر استعمال

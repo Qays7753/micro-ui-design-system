@@ -1,15 +1,20 @@
 /**
  * S-01 — إعلاناتي (مواصفة السوق §7/S-01): صفحة المورد بحالات إعلاناته.
- * للبادئ بلا بيانات مورد: بطاقة البدء (العنوان وثلاثة أسطر وActionBar
+ * للبادئ بلا بيانات مورد: بطاقة البدء (العنوان وثلاثة أسطر وفعل P6.1
  * «أضف إعلاناً»)، وللمكتمل: صفّا بيانات المورد (S-03) والتوثيق (S-04)،
  * و«آخر 30 يوماً» بثلاثة أرقام، والتبويبات الخمسة بأعدادها (FilterChips
  * باختيار واحد — الافتراضي «تحتاج إجراء» إن لم يكن صفراً)، وصفوف
  * OrderRow بعلامة الغلاف والشارة التسع وملاحظاتها وأزرارها السريعة
  * الواحدة لكل حالة والبقية في «⋯» (قرار 11: «منشور» زره «تحديث سريع»)،
- * وActionBar «أضف إعلاناً» (S-08 عند الحد). بحث الشريط للوحة (21.1)
+ * وفعل «أضف إعلاناً» (P6.1 مع S-08 عند الحد). بحث الشريط للوحة (21.1)
  * يفلتر القائمة ويبدّل أعداد التبويبات (البند 111 — ui.search).
+ *
+ * L3 (بند 4): إعلاناتي تبويب (القرار 50) وشاشات التبويب لا تحمل
+ * ActionBar أسفلها أبداً («لا يجتمعان») — الفعل الرئيسي يلي الملخص
+ * مباشرة في صف أفعال P6.1 يتمرر مع المحتوى، والقرار 31 الذي أبقى
+ * ActionBar قيد نطاقه المكتوب «(شاشة فرعية)» لمن له مشروع.
  */
-import { ActionBar, FilterChips, KeyValueList, ListingStatusBadge, MetricSmall, ObjectRow, OrderRow, Section, Surface } from '@micro/ds';
+import { Button, FilterChips, KeyValueList, ListingStatusBadge, MetricSmall, ObjectRow, OrderRow, PlusIcon, Section, Surface } from '@micro/ds';
 import { useMemo } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
@@ -31,6 +36,14 @@ import {
   ViewsIcon,
 } from '@micro/ds';
 import type { MarketListing } from '../../data/marketTypes';
+
+/** صورة الغلاف للصف — بديل SVG مرقّم كصور المعرض (M-09)، فبيانات
+ * المحاكاة بلا صور حقيقية. القرار 33: صورة غلاف الإعلان EntityMark 64
+ * (يستثنيها الفحص 10: العلامة الحاملة صورة mds-entity-mark-image). */
+function coverUrl(l: MarketListing): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128" fill="#eceff1"/><rect x="6" y="6" width="116" height="116" fill="none" stroke="#c8cdd0" stroke-width="2" rx="12"/><text x="64" y="82" font-size="44" text-anchor="middle" fill="#9aa3a7" font-family="sans-serif">${l.id}</text></svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
 
 /** أيقونة الحالة التسع (2.1.10) لصفوف إعلاناتي. */
 function statusIcon(status: MarketListing['status']) {
@@ -99,8 +112,14 @@ export function SupplierListingsScreen() {
               { icon: <ViewsIcon size={20} />, label: 'المشاهدات', value: MK.mine.start3 },
             ]}
           />
+          {/* L3 (بند 4): الفعل الرئيسي يلي الملخص مباشرة (P6.1) — بلا
+              ActionBar في شاشة التبويب. */}
+          <div className="sim-actions-row" role="group" aria-label="إجراءات إعلاناتي">
+            <Button variant="primary" size="sm" mode="canvas" leading={<PlusIcon size={20} />} onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-vendor' })}>
+              {MK.actions.add}
+            </Button>
+          </div>
         </div>
-        <ActionBar label={MK.actions.add} onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-vendor' })} />
       </div>
     );
   }
@@ -175,6 +194,25 @@ export function SupplierListingsScreen() {
           </Surface>
         </Section>
 
+        {/* L3 (بند 4): الفعل الرئيسي يلي الملخص مباشرة (P6.1) يُرى في أول
+            نظرة دون تمرير — شاشة التبويب بلا ActionBar (S-08 عند الحد: 50
+            فعالةً يفتح الورقة، وإلا المحرر مباشرة). */}
+        <div className="sim-actions-row" role="group" aria-label="إجراءات إعلاناتي">
+          <Button
+            variant="primary"
+            size="sm"
+            mode="canvas"
+            leading={<PlusIcon size={20} />}
+            onPress={() => {
+              const active = allMine.filter((l) => l.status === 'published' || l.status === 'inReview' || l.status === 'needsAvailability').length;
+              if (active >= 50) dispatch({ type: 'ui/openSheet', id: 'market-limit' });
+              else dispatch({ type: 'market/editorStart', mode: 'new' });
+            }}
+          >
+            {MK.actions.add}
+          </Button>
+        </div>
+
         {/* التبويبات الخمسة بأعدادها (الافتراضي «تحتاج إجراء» إن لم يكن صفراً). */}
         <div className="sim-market-tabs">
           <FilterChips
@@ -212,7 +250,7 @@ export function SupplierListingsScreen() {
                     key={l.id}
                     label={l.title}
                     caption={[priceCaption(l), MK.details.listingNo(l.id)]}
-                    leading={<EntityMark value={l.title} size="lg" />}
+                    leading={<EntityMark src={coverUrl(l)} size="lg" />}
                     status={{
                       label: meta?.label ?? '',
                       tone: meta?.tone ?? 'neutral',
@@ -240,15 +278,8 @@ export function SupplierListingsScreen() {
           </Surface>
         )}
       </div>
-      {/* S-08 عند الحد (50 فعالاً) وإلا المحرر مباشرة. */}
-      <ActionBar
-        label={MK.actions.add}
-        onPress={() => {
-          const active = allMine.filter((l) => l.status === 'published' || l.status === 'inReview' || l.status === 'needsAvailability').length;
-          if (active >= 50) dispatch({ type: 'ui/openSheet', id: 'market-limit' });
-          else dispatch({ type: 'market/editorStart', mode: 'new' });
-        }}
-      />
+      {/* لا ActionBar في شاشة التبويب (L3/القرار 50): فعل الإضافة في
+          صف الأفعال أعلاه يلي الملخص. */}
     </div>
   );
 }

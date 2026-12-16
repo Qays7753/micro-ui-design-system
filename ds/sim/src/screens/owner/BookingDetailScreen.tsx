@@ -14,6 +14,7 @@ import {
   ContextBar,
   ContactBar,
   IconButton,
+  IsolatedText,
   KeyValueList,
   ObjectRow,
   Section,
@@ -247,8 +248,10 @@ export function BookingDetailScreen() {
         <Section label="السجل">
           <ActivityLogOf b={b} viewer="owner" />
         </Section>
+        {/* S3 (الفحص 21/R3): تاريخ الإرسال داخل عزل LTR — سطر خام كان
+            والتاريخ ينقلب مع الجملة RTL (نمط #61 نفسه: المكوّن يملك العزل). */}
         <p className="sim-delivery-empty__line">
-          أُرسل {dayDisplay(b.events.requestedAt)} من {projectNameOf(b)}
+          <IsolatedText text={`أُرسل ${dayDisplay(b.events.requestedAt)} من ${projectNameOf(b)}`} />
         </p>
       </div>
       {menuOpen ? (
