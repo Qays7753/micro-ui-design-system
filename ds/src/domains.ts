@@ -21,7 +21,6 @@ export * from './components/SlotPicker';
 export * from './components/StatusTrack';
 export * from './components/DeliveryRequestCard';
 export * from './components/ContactBar';
-export * from './components/EvidenceSlot';
 export * from './components/DriverApprovalStatus';
 export * from './components/ListingCard';
 export * from './components/Gallery';
