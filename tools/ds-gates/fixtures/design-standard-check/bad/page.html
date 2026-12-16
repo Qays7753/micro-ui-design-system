@@ -65,6 +65,10 @@
   .mds-filter-menu-list { display: flex; flex-direction: column; }
   .mds-filter-menu-option { min-height: 56px; padding: 0 16px; display: flex; align-items: center; }
   .mds-sheet { position: fixed; inset: 20% 0 0 0; background: #fff; border-radius: 24px 24px 0 0; padding: 16px; z-index: 50; }
+  /* 128: ورقة كاملة الطول صفوفها ObjectRow لكن الضغط لا يغلق — ليست
+     اختياراً واحداً فورياً (2.2.5) ولا ورقة فلتر: مخالفة قائمة */
+  .bad-sheet-2 { position: fixed; inset: 0; background: #fff; z-index: 55; padding: 16px; }
+  .bad-sheet-2 .mds-object-row { height: 56px; display: flex; align-items: center; }
 </style>
 </head>
 <body>
@@ -103,6 +107,20 @@
       <span class="mds-filter-cell-value">الكل</span>
     </button>
   </div>
+  <!-- 128: خلية تفتح ورقة صفوفها ObjectRow لكن الضغط لا يغلقها — الأداة
+       بعد تعلم 2.2.5 يجب أن ترفضها (البصمة: يغلق باختيار فوري) -->
+  <div class="mds-filter-cells" role="group" aria-label="فلاتر القسم">
+    <button type="button" class="mds-filter-cell" id="bad-cell-2" aria-haspopup="listbox" aria-expanded="false">
+      <span class="mds-filter-cell-name">القسم</span>
+      <span class="mds-filter-cell-value">الكل</span>
+    </button>
+  </div>
+  <div class="mds-sheet bad-sheet-2" id="bad-sheet-2" hidden>
+    <button type="button" class="mds-object-row">تنظيف لا يغلق</button>
+    <button type="button" class="mds-object-row">نقل أثاث لا يغلق</button>
+    <button type="button" class="mds-object-row">تغليف لا يغلق</button>
+    <button type="button" id="bad-sheet-2-close">إغلاق</button>
+  </div>
   <div class="mds-sheet" id="bad-sheet" hidden>
     <h3>كل الفلاتر</h3>
     <div role="listbox"><div role="option">أي محافظة</div><div role="option">عمّان</div></div>
@@ -110,6 +128,16 @@
     <button type="button" id="bad-sheet-close">إغلاق</button>
   </div>
   <script>
+    // 128: الخلية تفتح ورقة صفوفها لا تغلق بالاختيار — مثال مخالف للبصمة
+    (function () {
+      var sheet2 = document.getElementById('bad-sheet-2');
+      document.getElementById('bad-cell-2').addEventListener('click', function () {
+        sheet2.hidden = false;
+      });
+      document.getElementById('bad-sheet-2-close').addEventListener('click', function () {
+        sheet2.hidden = true;
+      });
+    })();
     // الفحص 46: الخلية تفتح ورقة كاملة الفلاتر — مثال مخالف
     (function () {
       var cell = document.getElementById('bad-cell');

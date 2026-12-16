@@ -1438,10 +1438,34 @@ async (args) => {
           || sheet.querySelector('[role="radiogroup"]')
           || /عرض \d+ إعلان/.test(sheet.textContent || ''));
         if (!isFilterSheet) {
-          problems.menuProblems.push(desc(cell) + ' فتح ورقة غير ورقة فلتره — لا خلية تفتح فلاتر غير فلترها');
+          /* 128 (الدياغنوزس): ورقة الاختيار الواحد التي تبنيها مواصفة السوق
+             نفسها (2.2.5: «صفوف ObjectRow… الضغط يختار ويغلق فوراً» —
+             وللأقسام ذات الفروع صفحة داخلية قبل الإغلاق). البصمة بالنص:
+             صفوف ObjectRow بلا معايير فلترة، والضغط على أحدها (حتى ثلاثة —
+             الأول قد يكون قسماً بفروع ينقل إلى صفحته الداخلية فلا يغلق)
+             يغلق الورقة فوراً. لا إرخاء: ورقة بلا صفوف ObjectRow أو لا تغلق
+             بالاختيار تبقى «غير ورقة فلتره». */
+          let choseNow = false;
+          for (let attempt = 0; attempt < 3 && !choseNow; attempt++) {
+            /* الصفوف تُقرأ طازجة كل مرة: القسم ذو الفروع ينقل إلى صفحته
+               الداخلية فيعيد الورقة تركيب صفوفها — والمرجع القديم مات */
+            const rows = [...sheet.querySelectorAll('.mds-object-row')].filter(vis);
+            if (!rows.length) break;
+            const rowBtn = rows[0].closest('button') || rows[0].querySelector('button');
+            if (!rowBtn) break;
+            await press(rowBtn);
+            await sleep(400);
+            if (!openSheet()) choseNow = true;
+          }
+          if (!choseNow) {
+            problems.menuProblems.push(desc(cell) + ' فتح ورقة غير ورقة فلتره — لا خلية تفتح فلاتر غير فلترها');
+            const btn = sheet.querySelector('.mds-sheet-close button') || sheet.querySelector('button');
+            if (btn) { await press(btn); await sleep(400); }
+          }
+        } else {
+          const btn = sheet.querySelector('.mds-sheet-close button') || sheet.querySelector('button');
+          if (btn) { await press(btn); await sleep(400); }
         }
-        const btn = sheet.querySelector('.mds-sheet-close button') || sheet.querySelector('button');
-        if (btn) { await press(btn); await sleep(400); }
         continue;
       }
       let menu = openMenu();
