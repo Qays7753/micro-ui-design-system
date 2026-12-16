@@ -408,8 +408,8 @@ def main():
             a.wait_panel()
             time.sleep(0.4)
             a.record("اليوم", "صف «حلويات بيت الريف» داخل اللوحة",
-                     "رأس اللوحة اسمه الحلويات (115/K4)",
-                     page.evaluate("document.getElementById('sim-account-panel-title')?.textContent.includes('الريف') ?? false"))
+                     "سطر الواجهة في رأس اللوحة اسمه الحلويات (115/K4: h2 اسم الشخص، والمشروع في السطر تحته — 5.4)",
+                     page.evaluate("document.querySelector('.mds-side-panel .sim-account-line')?.textContent.includes('الريف') ?? false"))
             a.close_panel("إغلاق اللوحة بعد فحص الرأس")
             # DIAGNOSIS #34 (للوكيل الأول): على ويب‌كِت، النقرة اللاحقة لصفٍّ
             # يُغلق لوحته تسقط على بلاطة خلفها فتفتح ورقة «سجّل حركة» — عيب
@@ -1176,7 +1176,7 @@ def main():
             # box is gone. Re-open the panel and read the head instead.
             a.tap('button[aria-label="القائمة"]', "زر القائمة (رأس اللوحة بعد إعادة الفتح)")
             a.wait_panel()
-            proj = page.evaluate("(() => document.getElementById('sim-account-panel-title')?.textContent ?? '')()")
+            proj = page.evaluate("(() => document.querySelector('.mds-side-panel .sim-account-line')?.textContent ?? '')()")
             a.close_panel("إغلاق اللوحة بعد قراءة الرأس")
             # The amounts-hidden state shows on the finance hero.
             page.locator('.mds-tab-bar button:has-text("المالية")').first.tap()
