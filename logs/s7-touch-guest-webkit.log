@@ -1,4 +1,3 @@
-warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
 Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
   [سليم] سوق الزائر · البنية قبل الدخول — لا ContextBar ولا TabBar ({'ctx': False, 'tabs': False})
   [سليم] سوق الزائر · شبكة العروض — 19 بطاقة والسعر ظاهر فيها
