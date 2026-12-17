@@ -522,3 +522,15 @@ describe('138 (مراجعة الهاتف): the bare title keeps its flex basis a
     expect(css).toMatch(/\.mds-context-bar-name\s*\{[^}]*min-width:\s*0/s);
   });
 });
+
+describe('138 (تكملة): the box name is ONE LINE then «…» — K1.2\'s own crop inside the pill', () => {
+  it('the box-scoped name rule carries the honest ellipsis trio, not the bare title\'s clamp', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    // movements «الحركات» on 390@130%: the pill sat on its 48 floor and
+    // the single wide word was cut 41px mid-glyph with no «…» — the clamp
+    // belongs to the BARE title; inside the pill the name is one line
+    // then «…» (K1.2's own words).
+    expect(css).toMatch(/\.mds-context-bar-box \.mds-context-bar-name\s*\{[^}]*white-space:\s*nowrap/s);
+    expect(css).toMatch(/\.mds-context-bar-box \.mds-context-bar-name\s*\{[^}]*text-overflow:\s*ellipsis/s);
+  });
+});

@@ -147,3 +147,14 @@ describe('140 (مراجعة الهاتف): the title floors at its longest word 
     expect(css).toMatch(/\.mds-page-header-title\s*\{[^}]*min-width:\s*min-content/s);
   });
 });
+
+describe('140 (تكملة): the end slot yields the last pixels before anything escapes', () => {
+  it('the end slot rule carries min-width: 0 — a couple of deficit pixels, never an edge escape', () => {
+    const css = readFileSync(join(__dirname, 'PageHeader.css'), 'utf8');
+    // on 320@200% (webkit) the results header stood exactly at its floor:
+    // the title's longest word 180 + the sort button ~100 + the gap > 288
+    // by 2px and the end slot escaped to −2 past the edge; with min-width
+    // 0 it absorbs those 2px (its content stays above its own minimum).
+    expect(css).toMatch(/\.mds-page-header-end\s*\{[^}]*min-width:\s*0/s);
+  });
+});

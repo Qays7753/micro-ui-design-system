@@ -148,6 +148,9 @@
      menu 48 + box 48 + bell 48 + «اسأل» بملصقها ≈ 256 + فجوات ≤ 288
      content on 320). */
   min-width: var(--mds-size-touch-min);
+  /* #138: the pill already fills its line (width: 100% below) and never
+     exceeds it (max-width: 100%) — the name inside ellipsizes when the
+     slot is tighter than the pill's own content. */
   padding-inline: var(--mds-layout-row-gap);
   padding-block: var(--mds-space-4);
   border-radius: var(--mds-radius-full);
@@ -202,6 +205,17 @@
 
 .mds-context-bar-box .mds-context-bar-name {
   flex: 0 1 auto;
+  /* #138 (تكملة مراجعة الهاتف): داخل المربّع الاسم سطر واحد ثم «…» —
+     اقتصاص K1.2 نفسه. التثبيت (clamp) للسطرين يعود للعنوان العاري؛ أما
+     الكلمة الواسعة الواحدة داخل المربّع (movements «الحركات» على
+     390×130%: المربع على أرضيته 48 والاسم مقصوص 41px بلا نقاط) فتحتاج
+     «…» الصادقة بدل القص وسط الحرف. المربع نفسه يسقف بسطره.
+     */
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 /* ============================================================

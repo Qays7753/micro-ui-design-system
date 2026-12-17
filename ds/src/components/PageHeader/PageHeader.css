@@ -27,12 +27,10 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-  /* #140 (مراجعة الهاتف): the LONGEST WORD is the floor — the flex row
-     may squeeze the title down to it and no further, so a single wide
-     word is never cut mid-glyph («5 إعلانات» on 320@200% was clipped
-     33px inside «إعلانات» while the row itself fits: word 180 + end
-     slot 100 ≤ 288). The basis stays auto — normal rows keep their
-     one-line distribution untouched. */
+  /* #140 (مراجعة الهاتف): أطول كلمة أرضية العنوان — لا قص وسط
+     الحرف حين يضيق السطر («5 إعلانات» على 320×200% كانت تقص 33px
+     داخل «إعلانات»)، والأساس يبقى معيارياً فلا يتغير توزيع الأسطر
+     العادية. */
   min-width: min-content;
   flex: 1 1 auto;
 }
@@ -41,6 +39,12 @@
 .mds-page-header-end {
   display: inline-flex;
   align-items: center;
+  /* #140 (تكملة): حين يقف العنوان على أرضيته (أطول كلمة) يقبض السطر
+     الفائض القليل من خانة النهاية قبل أي شيء — انكماش بضعة بكسلات
+     تحت حدها التلقائي (قياس 320×200%: بكسلان على ويبكِت كانت تهرب
+     فيهما الخانة إلى −2 خارج الحافة). المحتوى يبقى فوق حده الأدنى
+     فلا يقص. */
+  min-width: 0;
 }
 
 /* Collapsed sub-screen form (9.1): the label-strong compact title beside
