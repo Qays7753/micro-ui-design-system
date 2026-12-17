@@ -490,3 +490,35 @@ describe('81 (DIAGNOSIS): the account box in the sub bar\'s start slot at 200%',
     expect(start.compareDocumentPosition(center) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
+
+describe('138 (مراجعة الهاتف): the bare title keeps its flex basis and the box its touch floor', () => {
+  it('the bare title carries the flex trio — one-line basis, longest-word floor, slot ceiling', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    // before #138 the base name rule's min-width: 0 gave the CENTER a ~0
+    // flex basis: on 390@100% the sub bar measured the switcher at 158px
+    // and the title at 39px — «كل الأقسام» cut to «كل/الأقسـ» with no «…».
+    // the trio: width: max-content (basis = its one line), min-width:
+    // min-content (floor = the longest word), max-width: 100% (ceiling =
+    // the slot) — a tight bar wraps the title to two readable lines and
+    // the deficit lands on the start slot's switcher (its ellipsis and
+    // its 48 floor are #81's own).
+    expect(css).toMatch(/\.mds-context-bar-name--bare\s*\{[^}]*width:\s*max-content/s);
+    expect(css).toMatch(/\.mds-context-bar-name--bare\s*\{[^}]*min-width:\s*min-content/s);
+    expect(css).toMatch(/\.mds-context-bar-name--bare\s*\{[^}]*max-width:\s*100%/s);
+  });
+
+  it('the search box floors its WIDTH at size.touch-min — the same 48 as the switcher (#81)', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    // at 200% on the narrow phones the end tiles squeezed the box to
+    // 35-43px wide — under the touch minimum and under its own #81
+    // principle («the box floors at the touch minimum»).
+    expect(css).toMatch(/\.mds-context-bar-box\s*\{[^}]*min-width:\s*var\(--mds-size-touch-min\)/s);
+  });
+
+  it('the base name rule keeps min-width: 0 — the BOX variant stays freely shrinkable inside its own pill', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    // the floor belongs to the BARE title alone; the search pill's name
+    // keeps the legacy shrink (the pill is the crop context there).
+    expect(css).toMatch(/\.mds-context-bar-name\s*\{[^}]*min-width:\s*0/s);
+  });
+});

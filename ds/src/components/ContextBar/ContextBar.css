@@ -116,6 +116,20 @@
    NO border, NO icon — never a button (K1.2). */
 .mds-context-bar-name--bare {
   display: -webkit-box;
+  /* #138 (مراجعة الهاتف): the bare title's own box in the flex row —
+     its basis is its ONE-LINE width (width: max-content), its floor is
+     the longest WORD (min-width: min-content), and its ceiling is the
+     slot (max-width: 100%). Before, the base rule's min-width: 0 made
+     the center's flex basis ~0 while the start's switcher kept its full
+     content width (measured on 390@100%: switcher 158px vs title 39px)
+     — «كل الأقسام» was cut to «كل/الأقسـ» with no «…» on every sub
+     screen. With the title floored at its longest word, a tight bar
+     wraps the title to two readable lines and the DEFICIT lands on the
+     start slot, whose switcher owns the one-line ellipsis and the 48
+     floor (#81) — the screen's only h1 (ي3) never loses to a control. */
+  width: max-content;
+  min-width: min-content;
+  max-width: 100%;
 }
 
 /* With `search`: the surface pill — size.bar-button high, radius.full,
@@ -127,6 +141,13 @@
   align-items: center;
   gap: var(--mds-layout-button-icon-gap);
   min-height: var(--mds-size-bar-button);
+  /* #138 (مراجعة الهاتف): the box's WIDTH floor — the same touch
+     minimum #81 gave the switcher (the box is its own press target:
+     K1.3 opens the search). At 200% on the narrow phones the end tiles
+     squeezed it to 35-43px; floored at 48 the bar still fits (measured:
+     menu 48 + box 48 + bell 48 + «اسأل» بملصقها ≈ 256 + فجوات ≤ 288
+     content on 320). */
+  min-width: var(--mds-size-touch-min);
   padding-inline: var(--mds-layout-row-gap);
   padding-block: var(--mds-space-4);
   border-radius: var(--mds-radius-full);
