@@ -72,9 +72,11 @@ MEASURE_JS = r"""
     }
     return false;
   };
-  // 2) النص المقصوص
+  // 2) النص المقصوص (تجاوز عناصر قارئ الشاشة: صناديق ≤2px مخفية
+  // بالتصميم — mds-visually-hidden وcontext-bar-hint ونحوها)
   for (const el of els) {
     if (!hasDirectText(el)) continue;
+    if (el.clientWidth <= 2) continue;
     const cs = getComputedStyle(el);
     const hiddenX = /hidden|clip/.test(cs.overflowX);
     const clamped = cs.webkitLineClamp && cs.webkitLineClamp !== 'none' && cs.webkitLineClamp !== '0';
@@ -91,10 +93,12 @@ MEASURE_JS = r"""
       }
     }
   }
-  // 3) الأهداف المرئية دون 48
+  // 3) الأهداف المرئية دون 48 — والمعفاة الموثقة (data-ds-exempt)
+  // لا تُسجل (اتفاقية المستودع للانحرافات المقصودة).
   const interactive = 'button, a, [role="button"], [role="link"], [role="tab"], [role="switch"], [role="checkbox"], [role="menuitem"], input, select, textarea';
   for (const el of els) {
     if (!el.matches(interactive)) continue;
+    if (el.closest('[data-ds-exempt]')) continue;
     const r = el.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0) continue;
     const cs = getComputedStyle(el);
@@ -152,6 +156,9 @@ MEASURE_JS = r"""
   out.ellipsized = out.ellipsized.slice(0, 8);
   out.smallTargets = out.smallTargets.slice(0, 10);
   out.offscreen = out.offscreen.slice(0, 10);
+  // الهدف دون 48 في البعدين معاً هو المعلم الحقيقي (ما دون 48 في بعد
+  // واحد له منطقة لمس 48 موثقة في المعيار 23.2 — كأزرار الشريط 40).
+  out.tinyTargets = out.smallTargets.filter((t) => t.w < 48 && t.h < 48);
   return out;
 }
 """
@@ -228,7 +235,8 @@ def sweep_role(role, engines, results_dir, flagged_dir, ref_dir, supplier_projec
                                     ok = False
                             data = page.evaluate(MEASURE_JS) if ok else None
                             flagged = bool(data and (data["hscrollDoc"] > 0 or data["clipped"]
-                                                     or data["smallTargets"] or data["offscreen"]
+                                                     or data["offscreen"]
+                                                     or data.get("tinyTargets")
                                                      or any(g.get("expect") == "bad" for g in data["grids"])))
                             shot_dir = results_dir / "sweep"
                             shot_dir.mkdir(parents=True, exist_ok=True)
