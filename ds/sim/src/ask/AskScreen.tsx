@@ -30,7 +30,7 @@
  * «اسأل» لكل دور في سياقه (21.1)؛ الزائر بلا «اسأل» أصلاً (P15/35) فلا
  * طريق إليها.
  */
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import {
   AskAnswer,
   AskComputedResult,
@@ -70,21 +70,58 @@ export interface AskConversationRecord {
 }
 
 /**
- * جلسة «اسأل» خارج المركّب: المحادثة المفتوحة وسجل المحادثات يعيشان
- * إغلاق الشاشة وفتحها والنقلة والعودة (K2.3: «المحادثة محفوظة») —
+ * جلسة «اسأل» (K2.3): المحادثة المفتوحة وسجل المحادثات يعيشان إغلاق
+ * الشاشة وفتحها والنقلة والعودة («المحادثة محفوظة») — بالنمط الرسمي
+ * للمخزن الخارجي (useSyncExternalStore): كائن الجلسة على مستوى الوحدة
+ * يُستبدل كاملاً بكل تغيير (لا تعديل من داخل المكوّن — react-hooks
+ * immutability)، وكل استبدال يُبث للمشتركين فتُعاد قراءته في الرسم.
  * المحرك نفسه بلا حالات (ui.askResult متجر واحد) وكل دورة تحمل جوابها.
  */
-const session: {
+interface AskSession {
   open: AskTurn[];
   history: AskConversationRecord[];
   active: AskConversationRecord | null;
-} = { open: [], history: [], active: null };
+}
+
+let session: AskSession = { open: [], history: [], active: null };
+const listeners = new Set<() => void>();
+
+/** استبدال كائن الجلسة كاملاً — من خارج المكوّنات (النمط الرسمي للقيمة الخارجية). */
+function writeSession(next: AskSession) {
+  session = next;
+  for (const l of listeners) l();
+}
+
+function subscribeSession(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+/** الجلسة الحالية كقيمة معلنة للمكوّن — تتحدث مع كل writeSession. */
+export function useAskSession(): AskSession {
+  return useSyncExternalStore(subscribeSession, () => session);
+}
 
 /** للاختبارات وحدها: جلسة الوحدة تعاد بين حالات الاختبار. */
 export function __resetAskSession() {
-  session.open = [];
-  session.history = [];
-  session.active = null;
+  writeSession({ open: [], history: [], active: null });
+}
+
+/** إلحاق جواب المخزن بدورته (من آخرها تنازلياً) — بنسخة جديدة بلا تعديل. */
+function attachResult(prev: AskSession, q: string, result: AskResult): AskSession {
+  const open = [...prev.open];
+  for (let i = open.length - 1; i >= 0; i -= 1) {
+    if (open[i]!.question === q && open[i]!.result === null) {
+      open[i] = { ...open[i]!, result };
+      break;
+    }
+  }
+  const active = prev.active ? { ...prev.active, turns: open } : null;
+  return {
+    open,
+    active,
+    history: active ? prev.history.map((r) => (r === prev.active ? active : r)) : prev.history,
+  };
 }
 
 function clockTime(): string {
@@ -121,18 +158,23 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     if (prefill) dispatch({ type: 'ui/askPrefill', question: null });
     return prefill ?? '';
   });
-  const [turns, setTurns] = useState<AskTurn[]>(session.open);
   const [draftFund, setDraftFund] = useState<FundId | undefined>(undefined);
   // K2.6: ورقة المحادثات السابقة فوق الشاشة (sheet-2).
   const [historyOpen, setHistoryOpen] = useState(false);
   const [resumed, setResumed] = useState<AskConversationRecord | null>(null);
+  const session = useAskSession();
+  const turns = session.open;
 
   /** Commit the open conversation once: the module session AND the record
-   *  of the conversation it belongs to (K2.6's resume reads the turns). */
+   *  of the conversation it belongs to (K2.6's resume reads the turns) —
+   *  بنسخ كاملة عبر writeSession (لا تعديل كائن خارج المكوّن). */
   const commit = (next: AskTurn[]) => {
-    session.open = next;
-    if (session.active) session.active.turns = next;
-    setTurns(next);
+    const active = session.active ? { ...session.active, turns: next } : null;
+    writeSession({
+      open: next,
+      active,
+      history: active ? session.history.map((r) => (r === session.active ? active : r)) : session.history,
+    });
   };
 
   // ح41 (ملحق 1.1 §3): فتح «اسأل» يسجّل يومه لأهلية الدعوة.
@@ -157,19 +199,8 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     const entry = answeredRef.current;
     if (!entry || entry.done) return;
     entry.done = true;
-    setTurns((current) => {
-      const next = [...current];
-      for (let i = next.length - 1; i >= 0; i -= 1) {
-        if (next[i]!.question === entry.q && next[i]!.result === null) {
-          next[i] = { ...next[i]!, result: storeResult };
-          break;
-        }
-      }
-      session.open = next;
-      if (session.active) session.active.turns = next;
-      return next;
-    });
-  }, [storeResult]);
+    writeSession(attachResult(session, entry.q, storeResult));
+  }, [storeResult, session]);
 
   const role = askRoleOf(state);
   const roleWord = ROLE_WORD[state.role ?? 'owner'] ?? 'مالك';
@@ -185,17 +216,21 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     // K2.6: أول سؤال في محادثة جديدة يسجّلها — محادثة مستأنفة تسجل
     // مستأنفها (تُفتح دورة سؤالها الجديد فوق دوراتها المستعادة).
     if (turns.length === 0) {
-      const record = resumed ?? { first: q, at: clockTime(), turns: next };
-      if (resumed) {
-        record.at = clockTime();
-      }
-      session.active = record;
-      if (!session.history.includes(record)) {
-        session.history = [...session.history, record];
-      }
+      const record: AskConversationRecord = resumed
+        ? { ...resumed, at: clockTime(), turns: next }
+        : { first: q, at: clockTime(), turns: next };
+      writeSession({
+        open: next,
+        active: record,
+        history: resumed
+          ? session.history.map((r) => (r === resumed ? record : r))
+          : [...session.history, record],
+      });
+      setResumed(record);
+    } else {
+      commit(next);
     }
     answeredRef.current = { q, done: false };
-    commit(next);
     dispatch({ type: 'ui/askSubmit', question: q });
   };
 
@@ -224,15 +259,13 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
 
   // K2.6: «محادثة جديدة» تبدأ محادثة فارغة، وصف محادثة سابقة يستعيدها.
   const startNewConversation = () => {
-    session.active = null;
-    commit([]);
+    writeSession({ ...session, open: [], active: null });
     setResumed(null);
     setHistoryOpen(false);
     dispatch({ type: 'ui/askClear' });
   };
   const resumeConversation = (record: AskConversationRecord) => {
-    session.active = record;
-    commit([...record.turns]);
+    writeSession({ ...session, open: [...record.turns], active: record });
     setResumed(record);
     setHistoryOpen(false);
   };

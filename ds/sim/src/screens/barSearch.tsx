@@ -19,7 +19,7 @@
  *   هي الحكم. والزائر استثناء القرار 40: بحثه SearchField في المحتوى
  *   تحت GuestShell (يبقى في MarketBody)، لا مربع له أصلاً.
  */
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Button, ObjectRow } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
 import type { SimAction, SimState } from '../state/types';
@@ -580,11 +580,17 @@ export function useBarSearch(getItems: (state: SimState) => BarSearchItem[] | nu
   const [draft, setDraft] = useState('');
   const [recents, setRecents] = useState<string[]>(() => loadRecentSearches(screen));
 
-  // مغادرة الشاشة: قائمة جديدة (لكل شاشة سجلّها) ومسح المسودة.
-  useEffect(() => {
+  // مغادرة الشاشة: قائمة جديدة (لكل شاشة سجلّها) ومسح المسودة — بالنمط
+  // الرسمي «إعداد الحالة أثناء الرسم عند تغيّر المدخل» (react.dev:
+  // You Might Not Need an Effect) لا بأثر داخل useEffect: مقارنة الشاشة
+  // السابقة ثم الضبط في الرسم نفسه — بلا أثر جانبي غير مسموح وبلا
+  // إعادة رسم متسلسلة (React يتخلص من الرسم الحالي ويعيد فوراً).
+  const [prevScreen, setPrevScreen] = useState(screen);
+  if (prevScreen !== screen) {
+    setPrevScreen(screen);
     setDraft('');
     setRecents(loadRecentSearches(screen));
-  }, [screen]);
+  }
 
   if (items === null) return null;
 
