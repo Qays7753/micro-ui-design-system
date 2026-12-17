@@ -168,7 +168,7 @@ def run_case(session, engine, url, role, screen, w, h, font, phase, shot_dir, ro
     rows.append({"phase": phase, "engine": engine, "role": role, "screen": screen,
                  "viewport": w, "font": font, "reached": bool(ok), "data": data})
     n = data.get("name") if ok and not data.get("missing") else None
-    sw = data.get("switcher") if ok and not data.get("missing") else "n/a"
+    sw = data.get("switcher") if ok and not data.get("missing") else None
     print(f"  [{phase}] {engine} v{w} f{font} {role}:{screen}: reached={ok} "
           + (f"switcher={'نعم(' + str(sw['w']) + 'px)' if sw else 'لا'} "
              f"name={'مقصوص' if n and n['truncated'] else 'كامل'} w={n['w'] if n else '-'}"
@@ -238,7 +238,7 @@ def main():
                                              "screen": screen, "viewport": w, "font": font,
                                              "reached": bool(ok), "data": data})
                                 n = data.get("name") if ok and not data.get("missing") else None
-                                sw = data.get("switcher") if ok and not data.get("missing") else "n/a"
+                                sw = data.get("switcher") if ok and not data.get("missing") else None
                                 print(f"  [after] {engine} {vname} f{font} {screen}: reached={ok} "
                                       + (f"switcher={'نعم' if sw else 'لا'} "
                                          f"name={'مقصوص' if n and n['truncated'] else 'كامل'}"
