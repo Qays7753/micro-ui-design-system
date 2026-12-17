@@ -1,0 +1,18 @@
+== builds START
+build-ds: exit=0
+build-standalone-ds-lab: exit=0
+build-sim: exit=0
+build-device-lab: exit=0
+device-lab-check: exit=0
+manifest-build: exit=0
+== builds DONE
+== static gates START
+vitest-ds: exit=0
+vitest-sim: exit=0
+typecheck-ds: exit=0
+typecheck-sim: exit=0
+typecheck-root: exit=0
+lint-ds: exit=0
+lint-sim: exit=0
+== static gates DONE
+== tool-13 sim START
