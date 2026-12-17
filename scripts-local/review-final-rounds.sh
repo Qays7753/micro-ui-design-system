@@ -16,9 +16,9 @@ note() { echo "$1 $(date -u +%FT%TZ)" >> "$SUM"; echo "$1"; }
 
 # ── 0) محطة البناء: المكتبة، والمحاكاة، وstandalone.html ──────────────
 note "== builds START"
-(cd ds && npm run build > ../../logs/review-final/build-ds.log 2>&1); note "build-ds: exit=$?"
-(cd ds && npm run build:standalone > ../../logs/review-final/build-standalone.log 2>&1); note "build-standalone-ds-lab: exit=$?"
-(cd ds/sim && npm run build > ../../../logs/review-final/build-sim.log 2>&1); note "build-sim: exit=$?"
+(cd ds && npm run build > /home/z/my-project/logs/review-final/build-ds.log 2>&1); note "build-ds: exit=$?"
+(cd ds && npm run build:standalone > /home/z/my-project/logs/review-final/build-standalone.log 2>&1); note "build-standalone-ds-lab: exit=$?"
+(cd ds/sim && npm run build > /home/z/my-project/logs/review-final/build-sim.log 2>&1); note "build-sim: exit=$?"
 (uv run python tools/build-device-lab-standalone.py > logs/review-final/build-device-lab.log 2>&1); note "build-device-lab: exit=$?"
 (uv run python tools/build-device-lab-standalone.py --check > logs/review-final/build-device-lab-check.log 2>&1); note "device-lab-check: exit=$?"
 (uv run python tools/manifest-build.py > logs/review-final/manifest.log 2>&1); note "manifest-build: exit=$?"
@@ -26,13 +26,13 @@ note "== builds DONE"
 
 # ── 1) الاختبارات الثابتة: vitest وtypecheck وlint للمكتبة وللمحاكاة ────
 note "== static gates START"
-(cd ds && npx vitest run > ../../logs/review-final/vitest-ds.log 2>&1); note "vitest-ds: exit=$?"
-(cd ds/sim && npx vitest run > ../../../logs/review-final/vitest-sim.log 2>&1); note "vitest-sim: exit=$?"
-(cd ds && npx tsc --noEmit > ../../logs/review-final/typecheck-ds.log 2>&1); note "typecheck-ds: exit=$?"
-(cd ds/sim && npx tsc --noEmit > ../../../logs/review-final/typecheck-sim.log 2>&1); note "typecheck-sim: exit=$?"
+(cd ds && npx vitest run > /home/z/my-project/logs/review-final/vitest-ds.log 2>&1); note "vitest-ds: exit=$?"
+(cd ds/sim && npx vitest run > /home/z/my-project/logs/review-final/vitest-sim.log 2>&1); note "vitest-sim: exit=$?"
+(cd ds && npx tsc --noEmit > /home/z/my-project/logs/review-final/typecheck-ds.log 2>&1); note "typecheck-ds: exit=$?"
+(cd ds/sim && npx tsc --noEmit > /home/z/my-project/logs/review-final/typecheck-sim.log 2>&1); note "typecheck-sim: exit=$?"
 (npm run typecheck > logs/review-final/typecheck-root.log 2>&1); note "typecheck-root: exit=$?"
-(cd ds && npm run lint > ../../logs/review-final/lint-ds.log 2>&1); note "lint-ds: exit=$?"
-(cd ds/sim && npm run lint > ../../../logs/review-final/lint-sim.log 2>&1); note "lint-sim: exit=$?"
+(cd ds && npm run lint > /home/z/my-project/logs/review-final/lint-ds.log 2>&1); note "lint-ds: exit=$?"
+(cd ds/sim && npm run lint > /home/z/my-project/logs/review-final/lint-sim.log 2>&1); note "lint-sim: exit=$?"
 note "== static gates DONE"
 
 # ── 2) أداة 13 --mode sim: المحركان، كل الأدوار، شاشة شاشة ─────────────
