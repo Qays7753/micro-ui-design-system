@@ -27,7 +27,13 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-  min-width: 0;
+  /* #140 (مراجعة الهاتف): the LONGEST WORD is the floor — the flex row
+     may squeeze the title down to it and no further, so a single wide
+     word is never cut mid-glyph («5 إعلانات» on 320@200% was clipped
+     33px inside «إعلانات» while the row itself fits: word 180 + end
+     slot 100 ≤ 288). The basis stays auto — normal rows keep their
+     one-line distribution untouched. */
+  min-width: min-content;
   flex: 1 1 auto;
 }
 

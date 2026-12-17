@@ -137,3 +137,13 @@ describe('PageHeader (BRIEF 9.1, 23.16, 23.20)', () => {
     expect(title.textContent).toBe(ar['nav.orders'].text);
   });
 });
+
+describe('140 (مراجعة الهاتف): the title floors at its longest word — never a mid-glyph clip', () => {
+  it('the title rule carries min-width: min-content (the wide-word floor)', () => {
+    const css = readFileSync(join(__dirname, 'PageHeader.css'), 'utf8');
+    // before #140 the rule carried min-width: 0: on 320@200% the results
+    // header «5 إعلانات» was clipped 33px INSIDE «إعلانات» while the row
+    // itself could fit (word 180 + end slot 100 ≤ 288 content).
+    expect(css).toMatch(/\.mds-page-header-title\s*\{[^}]*min-width:\s*min-content/s);
+  });
+});
