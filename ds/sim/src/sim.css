@@ -1409,11 +1409,17 @@ button.sim-later--tap {
   flex: none;
 }
 
-/* رابط داخل صف للقراءة («غيّر الرقم»). */
+/* رابط داخل صف للقراءة («غيّر الرقم») — البند 141 (مراجعة الهاتف):
+   الصندوق كله منطقة لمس 48 (نمط الأزرار الشفافة في المكتبة: الصندوق
+   يبنى 48 والمرئي يصغر داخله) — كان padding: 0 فحمل 20px ارتفاعاً
+   فقط دون أرضية اللمس. صف ObjectRow (≥72) يستوعبها بلا تمدد. */
 .sim-settings-link {
   background: none;
   border: none;
   padding: 0;
+  min-block-size: var(--mds-size-touch-min);
+  display: inline-flex;
+  align-items: center;
   color: var(--mds-color-brand-text);
   font-family: var(--mds-type-label-strong-font);
   font-size: var(--mds-type-label-strong-size);
