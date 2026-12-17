@@ -1,0 +1,19 @@
+== review-final START 2026-12-17T22:11:07Z
+== builds START 2026-12-17T22:11:07Z
+build-ds: exit=0 2026-12-17T22:11:15Z
+build-standalone-ds-lab: exit=0 2026-12-17T22:11:18Z
+build-sim: exit=0 2026-12-17T22:11:35Z
+build-device-lab: exit=0 2026-12-17T22:11:35Z
+device-lab-check: exit=0 2026-12-17T22:11:35Z
+manifest-build: exit=0 2026-12-17T22:11:38Z
+== builds DONE 2026-12-17T22:11:38Z
+== static gates START 2026-12-17T22:11:38Z
+vitest-ds: exit=0 2026-12-17T22:13:35Z
+vitest-sim: exit=0 2026-12-17T22:15:51Z
+typecheck-ds: exit=0 2026-12-17T22:16:02Z
+typecheck-sim: exit=0 2026-12-17T22:16:14Z
+typecheck-root: exit=0 2026-12-17T22:16:15Z
+lint-ds: exit=0 2026-12-17T22:16:30Z
+lint-sim: exit=0 2026-12-17T22:16:44Z
+== static gates DONE 2026-12-17T22:16:44Z
+== tool-13 sim START 2026-12-17T22:16:44Z
