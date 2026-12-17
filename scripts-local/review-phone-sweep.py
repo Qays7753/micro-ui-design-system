@@ -191,7 +191,7 @@ def enter_role_font(page, role, font):
         page.wait_for_timeout(700)
 
 
-def sweep_role(role, engines, results_dir, flagged_dir, ref_dir, supplier_project_pass=False):
+def sweep_role(role, engines, results_dir, flagged_dir, ref_dir, supplier_project_pass=False, viewports=None):
     """جولة دور واحد: المحركان × العروض الأربعة × الخطوط الأربعة × شاشاته."""
     sim_dist = REPO / "ds" / "sim" / "dist"
     if not sim_dist.is_dir():
@@ -200,6 +200,8 @@ def sweep_role(role, engines, results_dir, flagged_dir, ref_dir, supplier_projec
     screens = [s for s in dsc.SIM_SCREENS if dsc._role_has_screen(role, s)]
     if role != "guest" and "ask" not in screens:
         screens.append("ask")
+    # الجزء 5 (الجولة الأخيرة): حصر العروض عند الطلب (مثال: 390 و384 فقط).
+    viewports = viewports or VIEWPORTS
     tabs = list(dsc.ROLE_TAB_SCREENS.get(role, {}).keys())
     rows = []
     serve_root = Path(tempfile.mkdtemp(prefix="ds-sim-serve-"))
@@ -211,7 +213,7 @@ def sweep_role(role, engines, results_dir, flagged_dir, ref_dir, supplier_projec
         url = base + "/micro-ui-design-system/"
         for engine in engines:
             with browser_session(engine) as session:
-                for (w, h, vname) in VIEWPORTS:
+                for (w, h, vname) in viewports:
                     page = session.page(viewport={"width": w, "height": h},
                                         device_scale_factor=3, has_touch=True, is_mobile=True)
                     page.goto(url, wait_until="load")
@@ -279,6 +281,7 @@ def main():
     ap.add_argument("--roles", required=True)
     ap.add_argument("--engines", default="chromium,webkit")
     ap.add_argument("--supplier-project-pass", action="store_true")
+    ap.add_argument("--viewports", default=None, help="حصر العروض بأسمائها مفصولة بفواصل، مثال: v390,v384")
     args = ap.parse_args()
 
     out_root = REPO / "reports" / "review-phone"
@@ -286,7 +289,10 @@ def main():
     ref_dir = out_root / "reference"
     engines = args.engines.split(",")
     for role in args.roles.split(","):
-        rows = sweep_role(role, engines, out_root, flagged_dir, ref_dir)
+        vps = args.viewports.split(",") if args.viewports else None
+        chosen = [v for v in VIEWPORTS if not vps or v[2] in vps]
+        rows = sweep_role(role, engines, out_root, flagged_dir, ref_dir,
+                          viewports=chosen)
         out = out_root / f"sweep-{role}.json"
         out.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
         n = len(rows)
