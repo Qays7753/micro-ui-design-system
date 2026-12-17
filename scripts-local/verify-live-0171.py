@@ -19,11 +19,11 @@ URL = "https://qays7753.github.io/micro-ui-design-system/"
 
 # علامة شاشة الدور الأولى بعد الدخول (تبويب أو عنوان يعرفه كل دور).
 ROLE_MARKER = {
-    "owner": "اليوم",
+    "owner": "مشروعي الآن",  # تبويب شاشة اليوم عند المالك
     "driver": "الطلبات",
     "reviewer": "المراجعة",
     "supplier": "السوق",
-    "guest": "السوق",
+    "guest": "",  # الزائر بلا TabBar — يُثبت ببطاقات السوق أسفل
 }
 
 errors = []
@@ -48,7 +48,9 @@ with browser_session("chromium") as session:
               return { tabs, head: h ? h.textContent.trim() : null,
                        screen: Boolean(document.querySelector('[data-sim-screen]')) };
             }""", ROLE_MARKER[role])
-        ok = marker["screen"] and (ROLE_MARKER[role] in (marker["tabs"] or []) or ROLE_MARKER[role] == (marker["head"] or ""))
+        # شارات الأعداد تلتصق بنص التبويب («1الطلبات») فالمطابقة احتواء في النص المجمع.
+        joined = " | ".join(marker["tabs"] or []) + " | " + (marker["head"] or "")
+        ok = marker["screen"] and (not ROLE_MARKER[role] or ROLE_MARKER[role] in joined)
         print(f"ROLE {role}: screen={marker['screen']} tabs={marker['tabs'][:6]} head={marker['head']} opens_ok={ok}")
 
     # البند 127 على المنشور: الزائر في تفاصيل الإعلان (M-09) بلا زر إشعارات
@@ -57,7 +59,7 @@ with browser_session("chromium") as session:
     page.wait_for_timeout(800)
     cards = page.eval_on_selector_all(
         ".sim-market-grid2 .mds-listing-card:not(.mds-listing-card--unavailable)", "els => els.length")
-    print("GUEST_MARKET_CARDS:", cards)
+    print("GUEST_MARKET_CARDS:", cards, "— شاشة الزائر " + ("فتحت" if cards else "فارغة!"))
     if cards:
         dsc.tap(page, ".sim-market-grid2 .mds-listing-card:not(.mds-listing-card--unavailable)", "guest first listing")
         page.wait_for_selector('[data-sim-screen-body="marketListing"]', timeout=8000)
