@@ -88,13 +88,20 @@
    time's one line are preserved exactly, never truncated. At normal
    widths real end columns (value + time) sit far below half the row:
    the cap binds only the pathological line the diagnosis warned
-   about. */
+   about.
+   #144 (مراجعة الهاتف): الحد الأدنى الصريح — السقف (50%) كان يقبض
+   «الحد الأدنى التلقائي» للخانة نفسه (اقتراح الحجم يُثبَّط بالسقف)،
+   ففي 320×200% قيمة «+145.750 د» (163px، nowrap) اقتُطعت داخل خانة
+   111px وخرجت عن حافة العرض بلا تمرير يسترجعها (RTL). الحد الصريح
+   min-content يرجع للقاعدة أصلها: سطر القيمة هو الأرضية، والسقف
+   يبقى للسطر الزائف الطويل وحده (حدّه الأدنى صغير). */
 .mds-object-row-end {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: var(--mds-layout-row-line-gap);
   flex-shrink: 0;
+  min-inline-size: min-content;
   max-inline-size: 50%;
 }
 
