@@ -1347,10 +1347,17 @@ PROBE_JS = r"""
   });
   // شبكة بطاقات السوق (2.1.1): عمودان، وعمود واحد فقط حين تعجز الشبكة
   // عن عمودين (حد أدنى 6em+24 للبطاقة — قرار auto-fill) فتصير البطاقة
-  // بعرض المحتوى.
+  // بعرض المحتوى. القرار 72أ (17/12/2026): بطاقة الشبكة تبقى عمودية
+  // عند أي خط — القلب الأفقي نمط القوائم خارج الشبكة وحدها (opt-in
+  // عبر الصنف mds-listing-card--flip) فوجوده داخل شبكة السوق خطأ.
   scope.querySelectorAll('.sim-market-grid2').forEach((grid, gi) => {
     const cards = [...grid.children];
     if (cards.length === 0) return;
+    const flipped = cards.filter((c) => c.classList.contains('mds-listing-card--flip')).length;
+    if (flipped > 0) {
+      out.gridColumns.push('شبكة بطاقات السوق ' + (gi + 1) + ': ' + flipped
+        + ' بطاقة تحمل صنف القلب الأفقي (flip) داخل الشبكة — القرار 72أ: بطاقة الشبكة عمودية دائماً');
+    }
     const xs = [...new Set(cards.map((c) => Math.round(c.getBoundingClientRect().x)))].length;
     const font = parseFloat(getComputedStyle(grid).fontSize) || 16;
     const contentW = (grid.parentElement && grid.parentElement.clientWidth) || grid.clientWidth;
@@ -1358,7 +1365,7 @@ PROBE_JS = r"""
     if (xs !== expected) {
       out.gridColumns.push('شبكة بطاقات السوق ' + (gi + 1) + ': ' + xs
         + ' أعمدة والمواصفة (2.1.1) تقول ' + expected
-        + (expected === 1 ? ' (بطاقة أفقية بعرض المحتوى)' : ' (عمودان)'));
+        + (expected === 1 ? ' (بطاقة عمودية بعرض المحتوى — القرار 72أ)' : ' (عمودان)'));
     }
   });
 
