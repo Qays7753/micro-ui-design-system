@@ -125,6 +125,14 @@ export interface ListingCardProps
    *  saved listing that is no longer available — renders the «أزل»
    *  text button; without it only the tag and grayscale stay. */
   onRemove?: () => void;
+  /** القرار 72أ (2026-12-17): بطاقة الشبكة لا تنقلب أبداً — عمودية بعرض
+   *  المحتوى عند أي خط، والقرار يحل محل «البطاقة الأفقية عند الخط
+   *  الكبير» في 2.1.1 للشبكة. `flip`† هو نمط القوائم خارج الشبكة
+   *  وحدها (بطاقة بعرض المحتوى في قائمة): حين يهبط عمود النص دون
+   *  `size.listing-card-text-min` (6em من body) تقلب الصورة إلى صف
+   *  — دون الصنف لا تنقلب بطاقة في أي مكان (الشبكة لا تمرّره أبداً).
+   *  لا أثر مع `size="mini"` ولا مع بطاقة الدفعة الثانية. */
+  flip?: boolean;
   /** React 19 ref-as-prop on the root element. */
   ref?: Ref<HTMLElement>;
   /** Arbitrary data attributes ride the root (the gates' data-ds-check). */

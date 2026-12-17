@@ -271,30 +271,50 @@ describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
     expect(CSS).toMatch(/\.mds-listing-card-price--mini\s*\{[^}]*var\(--mds-type-label-strong-font\)/);
   });
 
-  it('ق5: the horizontal flip is a container query on the CARD width with the 6em threshold (never the font ratio)', () => {
+  it('ق5 (القرار 72أ): بطاقة الشبكة لا تنقلب أبداً — عمودية بعرض المحتوى عند أي خط، والقلب نمط القوائم خارج الشبكة وحدها (opt-in)', () => {
+    // القرار 72أ (17/12/2026): the market-GRID card stays VERTICAL at
+    // content width at every font — the decision replaces «البطاقة
+    // الأفقية عند الخط الكبير» FOR THE GRID. The horizontal pattern
+    // survives for LISTS outside the grid, gated by the `flip`† option
+    // (mds-listing-card--flip); without the class NO card flips.
+    // تشديد ق5 بنص القرار: على 360×150% و320×125% البطاقة في الشبكة
+    // عمودية بلا قص وبلا تمرير أفقي — مسبار scripts-local/probe-q5-
+    // decision72.py يقيسها على المحركين، وهذا الاختبار يثبّت البوابة:
+    const { container } = render(<ListingCard {...MARKET} />);
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.classList.contains('mds-listing-card--market')).toBe(true);
+    expect(root.classList.contains('mds-listing-card--flip')).toBe(false);
+    const flipRoot = render(<ListingCard {...MARKET} flip />).container.firstElementChild as HTMLElement;
+    expect(flipRoot.classList.contains('mds-listing-card--flip')).toBe(true);
     expect(CSS).toContain('container-type: inline-size');
     // the LITERAL threshold (no var(): an em through a custom property
     // freezes at the declaring element's font — measured, the var form
     // never flips); the literal tracks the card's own font.
     // #137 (مراجعة الهاتف): the query measures the container's CONTENT
-    // box (border − the 8+8 shell), and the spec's flip condition is
+    // box (border − the 8+8 shell), and the list pattern's flip condition is
     // «text < 6em» where text = border − 16 shell − 8 body padding, so
     //   text < 6em ⇔ border < 6em + 24 ⇔ content < 6em + 8.
     // The 2*4px is space-4 spelled out (the file's allowlisted value):
-    // 6em + 8 on the content box restores the spec's exact boundary
-    // (360@130%: content 142 ≥ 132.8 → stays vertical; the old 6em+24
-    // literal flipped it 16px early and starved the text column).
+    // 6em + 8 on the content box keeps the list pattern's exact boundary
+    // (360@150% and 320@125% flip a LIST card; the grid never does).
     const query = CSS.match(/@container \(max-width: calc\(6em \+ 2 \* 4px\)\)/);
     expect(query).not.toBeNull();
-    // the flip never touches the mini card, and the axis switch rides the
-    // inner STACK (a container query can never style the container itself)
-    expect(CSS).toMatch(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\) \.mds-listing-card-stack\s*\{[^}]*flex-direction:\s*row/);
+    const block = query ? CSS.slice(query.index) : '';
+    // every flip rule is GATED by the opt-in class (the mini card stays
+    // excluded) and the axis switch rides the inner STACK (a container
+    // query can never style the container itself)
+    expect(block).toMatch(/\.mds-listing-card--market\.mds-listing-card--flip:not\(\.mds-listing-card--mini\) \.mds-listing-card-stack\s*\{[^}]*flex-direction:\s*row/);
+    // تشديد: لا قاعدة قلب بلا البوابة — كل flex-direction:row داخل
+    // الاستعلام يقف خلف الصنف --flip (بطاقة الشبكة عمودية دائماً).
+    const rows = (block.match(/flex-direction:\s*row/g) || []).length;
+    const gatedBlocks = block.match(/\.mds-listing-card--flip[^{]*\{[^}]*flex-direction:\s*row/g) || [];
+    expect(rows).toBe(gatedBlocks.length);
   });
 
   it('the horizontal flip rides the card: the 96 photo (radius.inset) + 12 + the text column', () => {
-    expect(CSS).toMatch(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\) \.mds-listing-card-figure--square\s*\{[^}]*var\(--mds-size-photo-tile\)/);
-    expect(CSS).toMatch(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\) \.mds-listing-card-figure--square\s*\{[^}]*var\(--mds-radius-md\)/);
-    expect(CSS).toMatch(/\.mds-listing-card--market:not\(\.mds-listing-card--mini\) \.mds-listing-card-body\s*\{[^}]*var\(--mds-space-12\)/);
+    expect(CSS).toMatch(/\.mds-listing-card--market\.mds-listing-card--flip:not\(\.mds-listing-card--mini\) \.mds-listing-card-figure--square\s*\{[^}]*var\(--mds-size-photo-tile\)/);
+    expect(CSS).toMatch(/\.mds-listing-card--market\.mds-listing-card--flip:not\(\.mds-listing-card--mini\) \.mds-listing-card-figure--square\s*\{[^}]*var\(--mds-radius-md\)/);
+    expect(CSS).toMatch(/\.mds-listing-card--market\.mds-listing-card--flip:not\(\.mds-listing-card--mini\) \.mds-listing-card-body\s*\{[^}]*var\(--mds-space-12\)/);
   });
 
   it('the market root keeps the press paint and the focus ring of the shared rules', () => {
