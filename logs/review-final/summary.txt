@@ -17,3 +17,7 @@ lint-ds: exit=0 2026-12-17T22:16:30Z
 lint-sim: exit=0 2026-12-17T22:16:44Z
 == static gates DONE 2026-12-17T22:16:44Z
 == tool-13 sim START 2026-12-17T22:16:44Z
+13-sim-chromium: exit=1 2026-12-17T22:29:55Z
+13-sim-webkit: exit=1 2026-12-17T22:43:09Z
+== tool-13 sim DONE 2026-12-17T22:43:09Z
+== touch_audit START 2026-12-17T22:43:09Z
