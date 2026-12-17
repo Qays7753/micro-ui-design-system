@@ -255,7 +255,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
                كانت على المربع تنتقل إلى الزر بالشكل نفسه (K4:
                size.dot-unread، الموجز §23.24 البند 2) — والصورة
                الشخصية واسم المشروع والدور أصبحوا في رأس اللوحة
-               (K4/21.1)، فلا شيء منها في الشريط. */
+               (K4/21.1)، فلا شيء منها في الشريط.
+               القرار 35 (ملاحظة البند 127 عند إغلاقه): «الزائر: لا
+               رقم هاتف في DOM، ولا NotificationsButton ولا AskButton
+               ولا زر قائمة» — الزائر شاشاته الرئيسية GuestShell بلا
+               شريط أصلاً، وهذا الحارس يطبق النص لو دخل الزائر يومًا
+               شاشة رئيسية من هنا. */
+            isGuest ? null : (
             <IconButton
               variant="secondary"
               label="القائمة"
@@ -266,6 +272,7 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
               <MenuIcon />
               {otherRoleUnread ? <span className="sim-bell-dot" aria-hidden="true" /> : null}
             </IconButton>
+            )
           ) : (
             <>
               {ui.prevScreen !== null && backTo ? (
@@ -276,13 +283,22 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
                   <BackIcon size={20} />
                 </IconButton>
               ) : null}
-              <ProjectSwitcher
-                label={ownBusiness ?? currentName}
-                caption={ROLE_CAPTIONS[role ?? 'owner'] ?? current.role}
-                target="panel"
-                expanded={ui.accountPanel}
-                onPress={() => dispatch({ type: 'ui/accountPanel', open: true })}
-              />
+              {/* القرار 35 (ملاحظة البند 127 المعلقة لصاحب البند 115):
+                 «الزائر: … ولا زر قائمة» — المبدّل في الشريط الفرعي
+                 (target="panel") هو المدخل الثاني للوحة الحساب، والزائر
+                 شاشاته الفرعية (M-09/M-03/M-04/M-02/S-05) تمر من هنا
+                 فيراه ويفتح اللوحة ببيانات المالك — يسقط في فرع الزائر
+                 وحده (زر الرجوع فوقه يبقى، والمالك والسائق والمراجع
+                 والمورد في الشاشات نفسها يرونه كاملًا). */}
+              {!isGuest ? (
+                <ProjectSwitcher
+                  label={ownBusiness ?? currentName}
+                  caption={ROLE_CAPTIONS[role ?? 'owner'] ?? current.role}
+                  target="panel"
+                  expanded={ui.accountPanel}
+                  onPress={() => dispatch({ type: 'ui/accountPanel', open: true })}
+                />
+              ) : null}
             </>
           )
         }
