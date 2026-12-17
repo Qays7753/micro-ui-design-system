@@ -174,6 +174,13 @@ export function ScreenRouter() {
     // S-مراجع (خطة 1.4): الشاشات المشتركة.
     case 'notificationsSetup':
       return <NotificationsSetupScreen />;
+    // البند 146 (مراجعة الهاتف): الشاشتان المشتركتان خارج فرع الزائر أيضاً —
+    // قرار 56 أضاف مدخل «ابدأ مشروعاً في مايكرو» إلى لوحة المورد فكان
+    // default: null يرسم له شاشة فارغة (قيس ثلاث مرات: طبقة صفر أبناد).
+    case 'usageChoice':
+      return <UsageChoiceScreen />;
+    case 'quickProject':
+      return <QuickProjectScreen />;
     default:
       return null;
   }
