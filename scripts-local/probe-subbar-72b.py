@@ -57,6 +57,9 @@ OWNER_SUBS = ["movements", "settingsProject", "settingsApp", "settingsAccount",
               "savedListings", "driverApply", "driverApplyForm", "notificationsSetup"]
 ROLE_SPOTS = {"driver": ["driverBooking"], "supplier": ["listingEditor"],
               "reviewer": ["adminDocs"]}
+# شاشات بلا شريط سياق بالتصميم (رأسها الخاص PageHeader يحمل h1 —
+# تعليق ListingEditorScreen نفسه): القياس لا ينطبق عليها ولا تسجل فشلاً.
+NO_BAR_SCREENS = {"listingEditor"}
 VIEWPORTS = [(390, 844, "v390"), (384, 832, "v384")]
 FONTS = [100, 130, 200]
 BEFORE_CASES = [("owner", "marketCategory", 390, 844, 130),
@@ -275,6 +278,9 @@ def main():
             continue
         d = r["data"]
         if d.get("missing"):
+            if r["screen"] in NO_BAR_SCREENS:
+                print(f"  NOTE {tag}: بلا شريط سياق بالتصميم (PageHeader يحمل h1) — لا ينطبق القياس", flush=True)
+                continue
             fails.append(f"{tag}: لا شريط سياق في الصفحة")
             continue
         if d.get("switcher"):
