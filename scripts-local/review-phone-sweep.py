@@ -228,6 +228,16 @@ def sweep_role(role, engines, results_dir, flagged_dir, ref_dir, supplier_projec
                             except Exception as exc:
                                 print(f"  [walk] {screen}: EXCEPTION {type(exc).__name__}", flush=True)
                             if not ok:
+                                # لمسة تحت الشريط السفلي الثابت (نمط 320@100
+                                # driverBooking): ارفع المحتوى عن الشريط ثم أعد
+                                # المحاولة قبل hard_reset — رحلة أقوى لا إرخاء.
+                                try:
+                                    page.evaluate("() => window.scrollBy(0, 240)")
+                                    page.wait_for_timeout(300)
+                                    ok = dsc._goto_screen(page, role, screen)
+                                except Exception:
+                                    ok = False
+                            if not ok:
                                 dsc.hard_reset(page, role, font)
                                 try:
                                     ok = dsc._goto_screen(page, role, screen)
