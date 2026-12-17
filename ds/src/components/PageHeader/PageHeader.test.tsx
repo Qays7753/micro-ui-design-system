@@ -158,3 +158,13 @@ describe('140 (تكملة): the end slot yields the last pixels before anything 
     expect(css).toMatch(/\.mds-page-header-end\s*\{[^}]*min-width:\s*0/s);
   });
 });
+
+describe('140 (ختام): the end slot\'s children follow its shrink', () => {
+  it('every child of the end slot caps at the slot — the «رتب» button never escapes the edge', () => {
+    const css = readFileSync(join(__dirname, 'PageHeader.css'), 'utf8');
+    // after min-width: 0 on the slot, the text button inside kept its own
+    // 112px box in the 110px slot and escaped 2px past the edge; the cap
+    // makes it trim from its own padding instead of the document edge.
+    expect(css).toMatch(/\.mds-page-header-end > \*\s*\{[^}]*max-width:\s*100%/s);
+  });
+});

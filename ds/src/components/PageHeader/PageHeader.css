@@ -47,6 +47,14 @@
   min-width: 0;
 }
 
+/* #140 (ختام): أبناء خانة النهاية يتبعون انكماشها — سقف 100%: الزر
+   النصي («رتب») عند 320×200% بقي بعرضه 112 في خانة 110 فهرب 2px
+   خارج الحافة بعدما فتحنا للخانة الانكماش؛ بالمتابعة (max-width)
+   يقصّ الزر من حشوته لا من حافة المستند. */
+.mds-page-header-end > * {
+  max-width: 100%;
+}
+
 /* Collapsed sub-screen form (9.1): the label-strong compact title beside
    the back IconButton; the row keeps the 48 touch floor. */
 .mds-page-header--collapsed .mds-page-header-title {
