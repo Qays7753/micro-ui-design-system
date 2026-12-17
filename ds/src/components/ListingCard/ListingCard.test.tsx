@@ -275,9 +275,16 @@ describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
     expect(CSS).toContain('container-type: inline-size');
     // the LITERAL threshold (no var(): an em through a custom property
     // freezes at the declaring element's font — measured, the var form
-    // never flips); the literal tracks the card's own font. The 8px/4px
-    // are space-8/space-4 spelled out (the file's allowlisted values).
-    const query = CSS.match(/@container \(max-width: calc\(6em \+ 2 \* 8px \+ 2 \* 4px\)\)/);
+    // never flips); the literal tracks the card's own font.
+    // #137 (مراجعة الهاتف): the query measures the container's CONTENT
+    // box (border − the 8+8 shell), and the spec's flip condition is
+    // «text < 6em» where text = border − 16 shell − 8 body padding, so
+    //   text < 6em ⇔ border < 6em + 24 ⇔ content < 6em + 8.
+    // The 2*4px is space-4 spelled out (the file's allowlisted value):
+    // 6em + 8 on the content box restores the spec's exact boundary
+    // (360@130%: content 142 ≥ 132.8 → stays vertical; the old 6em+24
+    // literal flipped it 16px early and starved the text column).
+    const query = CSS.match(/@container \(max-width: calc\(6em \+ 2 \* 4px\)\)/);
     expect(query).not.toBeNull();
     // the flip never touches the mini card, and the axis switch rides the
     // inner STACK (a container query can never style the container itself)

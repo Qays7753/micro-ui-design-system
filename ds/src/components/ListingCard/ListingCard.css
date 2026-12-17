@@ -468,11 +468,20 @@
    WebKit): an em routed through a custom property — even a registered
    one — freezes at its declaring element's font and the query never
    re-evaluates, while the literal tracks the query container's own
-   font (the host's scale). The 8px/4px are space-8/space-4 spelled
-   out — the allowlisted raw values of this file, with the evidence
-   above. So 360 at 150% and 320 at 125% flip (ق5) while 100% never
-   does. The mini card never flips. */
-@container (max-width: calc(6em + 2 * 8px + 2 * 4px)) {
+   font (the host's scale). The 4px is space-4 spelled out (the
+   allowlisted raw value of this file, with the evidence above).
+   MEASURED BOX (#137, مراجعة الهاتف): a container query evaluates the
+   container's CONTENT box (border − the 8+8 shell), while the spec's
+   «عرض النص» is the border-box arithmetic: text = border − 16 − 8,
+   so «text < 6em» ⇔ «border < 6em + 24» ⇔ «content < 6em + 8». The
+   old literal 6em + 24 measured the CONTENT box — 16px too eager:
+   360 at 130% (content 142 < 148.8) flipped and starved the text
+   column to 34px while the spec's own numbers (134 ≥ 124.8) say it
+   must NOT flip — the money (ق3: never clipped) then escaped the
+   document edge (page hscroll 90px). With 6em + 8 on the content box:
+   360 at 150% and 320 at 125% flip (ق5) while 100%–130% never does.
+   The mini card never flips. */
+@container (max-width: calc(6em + 2 * 4px)) {
   .mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-stack {
     flex-direction: row;
     align-items: flex-start;
