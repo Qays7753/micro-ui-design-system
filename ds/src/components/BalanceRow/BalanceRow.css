@@ -33,13 +33,12 @@
 }
 
 .mds-balance-row-name {
-  /* The single-line crop through clip-path (the ds-dup discipline: the
-     LedgerRow owns the twin overflow-ellipsis crop). Same visual. */
+  /* #139 (مراجعة الهاتف): القص الواحد ب«…» يركب الصنف المشترك
+     mds-truncate (الرباعية بمالكها الواحد في base.css — انضباط ds-dup:
+     LedgerRow التوأم يملكها نصاً وهنا بالصنف المشترك نفسه)؛ تبقى
+     هنا هندسة الموضع واللون وحدها. */
   color: var(--mds-color-text-primary);
-  white-space: nowrap;
-  min-inline-size: 0;
   justify-self: start;
-  overflow: hidden;
   max-inline-size: 100%;
 }
 
