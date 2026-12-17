@@ -26,7 +26,6 @@ import {
   OpExpenseIcon,
   OpOwnerIcon,
   OpSaleIcon,
-  ProjectSwitcher,
   QuickActions,
   ReportIcon,
   ReviewIcon,
@@ -43,7 +42,7 @@ import {
   NavTodayIcon,
 } from '@micro/ds';
 import type { IconSize } from '@micro/ds';
-import { PROJECTS, REEF, SIM_TODAY, FUNDS, debtAgeWord, fundBalance, orderStatusOf, totalBalance, visibleListings } from '../data';
+import { REEF, SIM_TODAY, FUNDS, debtAgeWord, fundBalance, orderStatusOf, totalBalance, visibleListings } from '../data';
 import type { Debt, Delivery, Movement, Order } from '../data/types';
 import { dateDisplay, time12 } from '../format';
 import { useSim, useSimDispatch } from '../state/store';
@@ -155,21 +154,6 @@ export function ScreenDate() {
   return <p className="sim-screen__date"> {TODAY_LINE} </p>;
 }
 
-/** The role's line in the switcher (the driver serves one project — locked). */
-const ROLE_CAPTIONS: Record<string, string> = {
-  owner: 'مالك',
-  driver: 'سائق',
-  supplier: 'مورد',
-  reviewer: 'مراجعة المنصة',
-  guest: 'زائر',
-};
-
-/** القرار 56 (الملحق أ، 2026-12-11): المورد بلا مشروع — مربع حسابه يحمل
- *  اسم عمله «مخبز الأصيل للجملة» لا مشروع المالك الذي تتركه الحالة
- *  عليه (كان يعرض «ورشة الياسمين للخياطة»). يبقى علامة كيان لا صورة
- *  شخص (المورد عمل لا شخص — الفرق عن السائق والمراجع في 1.2). */
-const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
-
 /** The shared ContextBar (§5.1: المشترك لكل الأدوار) + MAIN-SCREENS-1.1 §1.2
  *  (ج-محاكاة 1): الشاشات الرئيسية بـvariant="main" — مربع الحساب يملأ
  *  البداية، ثم الإشعارات على البلاطة الثانوية، ثم «اسأل» في الزاوية،
@@ -187,7 +171,7 @@ const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
  * يفلتر الشاشة ويعرض سطره تحت الشريط حتى المسح أو مغادرة الشاشة. */
 export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { backTo?: string; variant?: 'main' | 'sub'; title?: string; onMore?: () => void } = {}) {
   const dispatch = useSimDispatch();
-  const { notifications, project, role, ui, toggles, askLabelUsed } = useSim();
+  const { notifications, role, ui, toggles, askLabelUsed } = useSim();
   // S3: ربط البحث — null حين الشاشة الحالية بلا بحث (K1.3).
   const barSearch = useBarSearch(simBarSearchItems);
   // اسم الشاشة الحالية للمربع (القرار 39) — احتياط «Micro» إن خرج المفتاح.
@@ -195,9 +179,6 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
   // حين يكون الاسم سياقاً (اسم القسم، أو عنوان النتائج، أو خطوة المحرر).
   const barName =
     title ?? SCREEN_NAMES[ui.screen as keyof typeof SCREEN_NAMES] ?? 'Micro';
-  const current = PROJECTS.find((p) => p.id === project) ?? PROJECTS[0]!;
-  // جولة الإعدادات: الاسم المحرَّر (P-11) في هذه الجلسة يظهر في المبدّل.
-  const currentName = ui.settingsEdits.nameOverrides[current.id] ?? current.name;
   // المجموعة 3 (§5.1): مربع الحساب يفتح لوحة الحساب لكل الأدوار (كان
   // تلميح القفل ا-11 للدور الواحد — رجعت الإجابة لوحةً حقيقية بأقسامها).
   // §5.2.9: the notifications carry their own role — the bell shows the
@@ -207,8 +188,6 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
   // آخر غير الحالي (بيانات المحاكاة تحمل الدور لا المشروع، فالنقطة
   // على غير المقروء في دور آخر).
   const otherRoleUnread = notifications.some((n) => !n.read && n.role !== role);
-  // القرار 56: المورد بلا مشروع — مربعه باسم عمله لا مشروع المالك.
-  const ownBusiness = role === 'supplier' ? SUPPLIER_BUSINESS_NAME : null;
   // البند 127 (القرار 35، والجدول 21.1): الزائر بلا إشعارات وبلا «اسأل»
   // في شريطه الفرعي — الشاشات الفرعية للزائر (M-09 وM-03 وM-04 وM-02)
   // تدخل هنا فتُسقط الزرين؛ فرع الشريط الرئيسي وزر القائمة كما هما
@@ -283,22 +262,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
                   <BackIcon size={20} />
                 </IconButton>
               ) : null}
-              {/* القرار 35 (ملاحظة البند 127 المعلقة لصاحب البند 115):
-                 «الزائر: … ولا زر قائمة» — المبدّل في الشريط الفرعي
-                 (target="panel") هو المدخل الثاني للوحة الحساب، والزائر
-                 شاشاته الفرعية (M-09/M-03/M-04/M-02/S-05) تمر من هنا
-                 فيراه ويفتح اللوحة ببيانات المالك — يسقط في فرع الزائر
-                 وحده (زر الرجوع فوقه يبقى، والمالك والسائق والمراجع
-                 والمورد في الشاشات نفسها يرونه كاملًا). */}
-              {!isGuest ? (
-                <ProjectSwitcher
-                  label={ownBusiness ?? currentName}
-                  caption={ROLE_CAPTIONS[role ?? 'owner'] ?? current.role}
-                  target="panel"
-                  expanded={ui.accountPanel}
-                  onPress={() => dispatch({ type: 'ui/accountPanel', open: true })}
-                />
-              ) : null}
+              {/* القرار 72ب (17/12/2026، البند 145-ب): مبدّل المشروع لا
+                 يظهر في الشريط الفرعي لأي دور — مدخل لوحة الحساب في
+                 الشاشات الرئيسية وحدها (زر القائمة في فرع main أعلاه).
+                 البند 134 أسقطه للزائر (قرار 35)؛ هذا عمّمه لكل الأدوار:
+                 خانة البداية في الفرعي زر الرجوع وحده، فاسم الشاشة يأخذ
+                 عرضه كاملاً (المالكان 91px اللذان كانا للمبدّل عادا
+                 للاسم). */}
             </>
           )
         }
