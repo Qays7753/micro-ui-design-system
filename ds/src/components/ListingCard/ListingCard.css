@@ -461,9 +461,17 @@
   border-radius: 0;
 }
 
-/* --- The horizontal flip (2.1.1, large font): a container query on
-   the CARD's width — the text column (card − the 8+8 shell − the 4+4
-   body padding) drops under size.listing-card-text-min (6em of body).
+/* --- The horizontal flip (2.1.1, large font) — LIST-ONLY after the
+   owner's Decision 72أ (17/12/2026): بطاقة الشبكة تبقى عمودية بعرض
+   المحتوى عند أي خط — the decision replaces «البطاقة الأفقية عند
+   الخط الكبير» FOR THE GRID (the old spec text stays the pattern of
+   lists OUTSIDE the grid: DriverCard-style rows and any card rendered
+   at content width in a list). The flip is OPT-IN: the `flip`† option
+   sets the mds-listing-card--flip class — no class, no flip anywhere
+   (the sim's market grid never passes it; check 13.47 guards that).
+   The measured geometry below is unchanged (#137's threshold): a
+   container query on the CARD's width — the text column (card − the
+   8+8 shell − the 4+4 body padding) drops under size.listing-card-text-min (6em of body).
    The condition is a PURE LITERAL (no var(), measured on Chromium AND
    WebKit): an em routed through a custom property — even a registered
    one — freezes at its declaring element's font and the query never
@@ -482,20 +490,20 @@
    360 at 150% and 320 at 125% flip (ق5) while 100%–130% never does.
    The mini card never flips. */
 @container (max-width: calc(6em + 2 * 4px)) {
-  .mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-stack {
+  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-stack {
     flex-direction: row;
     align-items: flex-start;
   }
 
   /* The photo: square at size.photo-tile (96), radius.inset. */
-  .mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-figure--square {
+  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-figure--square {
     flex: 0 0 auto;
     inline-size: var(--mds-size-photo-tile);
     aspect-ratio: 1 / 1;
     border-radius: var(--mds-radius-md); /* radius.inset — same 12 — retired by A11/sh8 */
   }
 
-  .mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-body {
+  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-body {
     margin-block-start: 0;
     margin-inline-start: var(--mds-space-12);
     min-width: 0;
@@ -504,11 +512,11 @@
 
   /* 96 does not fit the tag over the photo — the twin in the text
      column becomes its FIRST row. */
-  .mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-tag {
+  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-tag {
     display: none;
   }
 
-  .mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-tag-inline {
+  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-tag-inline {
     display: inline-flex;
     max-inline-size: 100%;
   }
