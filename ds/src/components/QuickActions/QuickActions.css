@@ -153,7 +153,11 @@
 
 /* The grid track: equal columns by the visible count (2/3/4), gap
    chip-gap (8). The inline style carries gridTemplateColumns from the
-   measured collapse (200% → 2×2 under size.quick-action-min). */
+   measured collapse — rows=2 rests at TWO ROWS of the per-row count
+   (4×2 for the market's eight, البند 136) and collapses to 2 columns
+   only when the widest short name cannot fit its per-row tile within
+   two lines (نحو 200%) or the column breaks the touch floor;
+   rows=1 keeps 1.1's size.quick-action-min rule unchanged. */
 .mds-quick-actions-grid-track {
   display: grid;
   /* Both gaps ride chip-gap (8) — the shorthand, like AmountKeypad. */
@@ -164,13 +168,15 @@
 /* MARKET 2.1.2 (B3): the categories grid — rows=2 is TWO rows of 4
    (M-01's own exception to 1.1(11)'s «no second row»: categories
    navigate, they are not actions; two rows show the concept's 7).
-   The track's own column arithmetic carries both rows; the modifier
-   is the pages' marker (and the lab's specimen hook). */
+   The track's inline gridTemplateColumns carries the per-row column
+   count (#136); this rule documents the two-row resting flow. */
 .mds-quick-actions-grid--rows-2 .mds-quick-actions-grid-track {
   /* 2.1.2: at 200% under size.quick-action-min the grid becomes two
      columns (4 rows) — as in 1.1. The collapse decision itself reads
-     the container (the #35 fixed-point rule) and needs no override
-     here; this rule only documents the two-row resting state. */
+     the container and the labels' own widths (the #35 fixed-point
+     rule, refined by #136: two columns only when the short names
+     really do not fit at two lines, or the column under-runs
+     size.touch-min); no override is needed here. */
   grid-auto-flow: row;
 }
 
