@@ -30,6 +30,7 @@ import {
   CategoryTransportIcon,
   CategoryWoodIcon,
   MadeInJordanIcon,
+  ListingsIcon,
   ProhibitIcon,
   UsedIcon,
 } from '@micro/ds';
@@ -613,6 +614,9 @@ export function cardTagIcon(kind: 'used' | 'jordan' | 'unavailable' | 'busy' | '
     case 'jordan': return <MadeInJordanIcon size={14} />;
     case 'unavailable':
     case 'busy': return <ProhibitIcon size={14} />;
+    // R2-D6: وسم «إعلانك» أيقونة ملكية محايدة — الزائد «+» إشارة إضافة
+    // على وسم يعني «هذا إعلانك منشور» فيوحي بأن هنا زر إضافة.
+    case 'mine': return <ListingsIcon size={14} />;
     default: return <AddIcon size={14} />;
   }
 }

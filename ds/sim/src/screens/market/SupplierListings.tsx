@@ -163,15 +163,17 @@ export function SupplierListingsScreen() {
         {/* صفّا المورد والتوثيق (S-03 وS-04). */}
         <Surface>
           <div className="sim-rows">
+            {/* R2-D4: فاصل « · » بين مقاطع السطر — ObjectRow يرسم
+                المصفوفة بلا فاصل فتلتصق «مخبز الأصيل للجملةمنتج محلي». */}
             <ObjectRow
               label={MK.mine.vendorRow}
-              caption={[vendor.name, vendor.kind]}
+              caption={[vendor.name, vendor.kind].filter(Boolean).join(' · ')}
               trailing={<ForwardIcon size={20} />}
               onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-vendor' })}
             />
             <ObjectRow
               label={MK.vendor.verify}
-              caption={[vendor.verification === 'verified' ? '' : (MK.mine.verifyRows[vendor.verification] ?? '')]}
+              caption={vendor.verification === 'verified' ? '' : (MK.mine.verifyRows[vendor.verification] ?? '')}
               trailing={
                 <span className="sim-market-verify-badge">
                   <ListingStatusBadge

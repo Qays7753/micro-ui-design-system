@@ -96,3 +96,15 @@ describe('R4-39 — نصوص البدء الصادقة', () => {
     expect(MK.vendor.body).toBe('تظهر على كل إعلاناتك.');
   });
 });
+
+describe('R2-D4 — فاصل المقاطع في صفوف بيانات المورد', () => {
+  test('وصف صف «بيانات المورد» مفصول بـ« · » — «مخبز الأصيل للجملة · منتج محلي»', async () => {
+    await enterSupplierMine();
+    const vendorRow = [...document.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('بيانات المورد'));
+    expect(vendorRow).toBeTruthy();
+    const caption = vendorRow!.querySelector('.mds-object-row-caption')?.textContent ?? '';
+    expect(caption).toContain('مخبز الأصيل للجملة · منتج محلي');
+    // الالتصاق القديم «للجملةمنتج محلي» لم يبقَ.
+    expect(caption).not.toContain('للجملةمنتج');
+  });
+});
