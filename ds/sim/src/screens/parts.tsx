@@ -56,6 +56,7 @@ import { QUICK_ACTIONS, SCREEN_NAMES, TODAY_LINE } from '../texts';
 // ds/src/components/AskButton — الغلاف يبقى هنا للجسور المحاكاة فقط
 // (data-sim-ask-target لطبقة الوصول و data-sim-ask-loading للتفكير ت17).
 import { todayISO } from '../state/clock';
+import { ADMIN_DOCS, ADMIN_SIGNALS, ROAD_REQUESTS, docDaysLeft } from '../data/admin';
 import { baseBarSearchItems, useBarSearch } from './barSearch';
 import type { BarSearchItem } from './barSearch';
 import type { SimAction, SimState as SimStateT } from '../state/types';
@@ -174,11 +175,12 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
   const { notifications, role, ui, toggles, askLabelUsed } = useSim();
   // S3: ربط البحث — null حين الشاشة الحالية بلا بحث (K1.3).
   const barSearch = useBarSearch(simBarSearchItems);
-  // اسم الشاشة الحالية للمربع (القرار 39) — احتياط «Micro» إن خرج المفتاح.
+  // اسم الشاشة الحالية للمربع (القرار 39) — احتياط «مايكرو» (القرار 73و)
+  //  إن خرج المفتاح.
   // S-سوق (M-03/M-04/S-05): اسم الشاشة الحالي — التجاوز من الشاشة نفسها
   // حين يكون الاسم سياقاً (اسم القسم، أو عنوان النتائج، أو خطوة المحرر).
   const barName =
-    title ?? SCREEN_NAMES[ui.screen as keyof typeof SCREEN_NAMES] ?? 'Micro';
+    title ?? SCREEN_NAMES[ui.screen as keyof typeof SCREEN_NAMES] ?? 'مايكرو';
   // المجموعة 3 (§5.1): مربع الحساب يفتح لوحة الحساب لكل الأدوار (كان
   // تلميح القفل ا-11 للدور الواحد — رجعت الإجابة لوحةً حقيقية بأقسامها).
   // §5.2.9: the notifications carry their own role — the bell shows the
@@ -283,7 +285,15 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
                 onPress={() => dispatch({ type: 'ui/openSheet', id: 'notifications' })}
               >
                 <NotificationsIcon />
-                {unread ? <span className="sim-bell-dot" aria-hidden="true" /> : null}
+                {/* R2-B10: لغة شارات واحدة — الجرس بشارة عددية بنمط شارة
+                    التبويبات نفسه (كانت نقطة بلا عدد بينما التبويبات تحمل
+                    الأعداد). نقطة «واجهة أخرى» على زر القائمة فوق تبقى
+                    نقطة فهي بلا عدد حقاً. */}
+                {unread ? (
+                  <span className="mds-tab-badge" aria-hidden="true">
+                    <span className="mds-tab-badge-text">{unread}</span>
+                  </span>
+                ) : null}
               </IconButton>
             ) : isGuest ? null : (
               <NotificationsButton
@@ -370,6 +380,30 @@ export function ReviewerTabBar() {
   const dispatch = useSimDispatch();
   const reviewCount = state.reviewQueue.length;
   const reportsCount = state.reportsQueue.length;
+  // R4-27: شارة تبويب «التوصيل» بمجموع مهامه المفتوحة — المصدر نفسه الذي
+  //  تحسب منه شاشة إدارة التوصيل مهامها الثماني (A-01)، فترى المهام
+  //  العاجلة من أي تبويب كما يرى السائق شارات شاشاته.
+  const deliveryTasks = (() => {
+    const withAdmin = state.bookings.filter((b) => b.state === 'withAdmin').length;
+    const objections = state.bookings.filter(
+      (b) => (b.state === 'notDone' && b.events.driverObjectionAt) || b.events.rating?.objection === 'pending',
+    ).length;
+    const driverRequests =
+      state.bookingDrivers.filter((d) => d.status === 'pendingReview').length +
+      state.driversQueue.length +
+      (state.driverApply.status === 'review' ? 1 : 0);
+    const fileEdits = state.driverProfileEdit ? 1 : 0;
+    const signals = ADMIN_SIGNALS.filter((s) => !state.admin.ignoredSignals.includes(s.ref)).length;
+    const docs = ADMIN_DOCS.filter((d) => {
+      const driver = state.bookingDrivers.find((x) => x.id === d.driverId);
+      return driver && driver.status !== 'pendingReview' && driver.status !== 'rejected' && docDaysLeft(d) <= 30;
+    }).length;
+    const roadRequests = ROAD_REQUESTS.length + state.admin.roadRequests.length;
+    return (
+      state.admin.reports.length + withAdmin + objections + driverRequests +
+      fileEdits + signals + docs + roadRequests
+    );
+  })();
   const items: Array<{
     key: Screen;
     label: string;
@@ -392,7 +426,13 @@ export function ReviewerTabBar() {
       badgeLabel: reportsCount ? `البلاغات، ${reportsCount} بلاغاً مفتوحاً` : undefined,
     },
     { key: 'drivers', label: 'السائقون', icon: DriverIcon },
-    { key: 'deliveryAdmin', label: 'التوصيل', icon: NavDeliveryIcon },
+    {
+      key: 'deliveryAdmin',
+      label: 'التوصيل',
+      icon: NavDeliveryIcon,
+      badge: deliveryTasks || undefined,
+      badgeLabel: deliveryTasks ? `التوصيل، ${deliveryTasks} مهمة مفتوحة` : undefined,
+    },
   ];
   const index = Math.max(0, items.findIndex((i) => i.key === ui.screen));
   // ر-17: الضغط على التبويب النشط يعيد إلى الأعلى.
