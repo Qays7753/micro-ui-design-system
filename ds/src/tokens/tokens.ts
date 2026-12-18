@@ -294,7 +294,8 @@ export const tokens = {
     "tab-padding-top": 6,
     "tab-label-gap": 2,
     "tab-padding-bottom": 8,
-    "tab-badge-padding": 4
+    "tab-badge-padding": 4,
+    "ask-turn-gap": 24
   },
   "radius": {
     "2xs": 4,

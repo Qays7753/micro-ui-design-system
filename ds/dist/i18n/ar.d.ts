@@ -4188,6 +4188,14 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "{count} نتائج في {screen}";
     };
+    readonly 'search.recentTitle': {
+        readonly kind: "title";
+        readonly text: "عمليات البحث الأخيرة";
+    };
+    readonly 'sr.removeRecent': {
+        readonly kind: "screen-reader";
+        readonly text: "إزالة «{text}» من عمليات البحث الأخيرة";
+    };
     readonly 'search.in': {
         readonly kind: "placeholder";
         readonly text: "ابحث في {area}";
@@ -10505,6 +10513,14 @@ export declare const ar: {
     'search.resultsCount': {
         readonly kind: "screen-reader";
         readonly text: "{count} نتائج في {screen}";
+    };
+    'search.recentTitle': {
+        readonly kind: "title";
+        readonly text: "عمليات البحث الأخيرة";
+    };
+    'sr.removeRecent': {
+        readonly kind: "screen-reader";
+        readonly text: "إزالة «{text}» من عمليات البحث الأخيرة";
     };
     'search.in': {
         readonly kind: "placeholder";

@@ -251,6 +251,7 @@
   --mds-layout-tab-label-gap: 2px;
   --mds-layout-tab-padding-bottom: 8px;
   --mds-layout-tab-badge-padding: 4px;
+  --mds-layout-ask-turn-gap: 24px;
 
   /* Corner radii (BRIEF 5.4). */
   --mds-radius-2xs: 4px;

@@ -378,4 +378,45 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
     expect(css).toMatch(/\.mds-ask-panel-conversation--empty > :first-child\s*\{[^}]*margin-block-start:\s*auto/s);
     expect(css).toMatch(/\.mds-ask-panel-conversation--empty > :last-child\s*\{[^}]*margin-block-end:\s*auto/s);
   });
+
+  it('القرار 74 (د) — the turn rhythm from the tokens: 24 above every question (layout.ask-turn-gap), 16 under it to its answer, 12 inside the answer body; the container gap is zero so wrapped and flat turns measure the same; no time rides any message', () => {
+    const css = readFileSync(join(__dirname, 'AskPanel.css'), 'utf8');
+    expect(css).toMatch(/\.mds-ask-panel-conversation\s*\{[^}]*gap:\s*0/s);
+    expect(css).toMatch(
+      /\.mds-ask-panel-conversation \.mds-ask-user-message\s*\{[^}]*margin-block-start:\s*var\(--mds-layout-ask-turn-gap\)[^}]*margin-block-end:\s*var\(--mds-space-16\)/s,
+    );
+    const tokensCss = readFileSync(join(__dirname, '../../tokens/tokens.css'), 'utf8');
+    expect(tokensCss).toContain('--mds-layout-ask-turn-gap: 24px');
+    const answerCss = readFileSync(join(__dirname, '../AskAnswer/AskAnswer.css'), 'utf8');
+    expect(answerCss).toMatch(/\.mds-ask-answer-body\s*\{[^}]*gap:\s*var\(--mds-space-12\)/s);
+    // the reach: the descendant selector finds the question BOTH as a
+    // flat child and inside a host wrapper (the sim wraps its turns in
+    // .sim-ask-turn) — the same 24/16 in every app composition.
+    const flat = render(
+      <AskPanel label="المالية · مالك" onDismiss={() => {}}>
+        <AskUserMessage label="كم الداخل هذا الأسبوع؟" />
+        <AskAnswer><p>الداخل هذا الأسبوع مرتفع.</p></AskAnswer>
+        <AskUserMessage label="وكم الخارج؟" />
+        <AskAnswer><p>الخارج طبيعي.</p></AskAnswer>
+      </AskPanel>,
+    );
+    expect(flat.container.querySelectorAll('.mds-ask-panel-conversation .mds-ask-user-message').length).toBe(2);
+    const wrapped = render(
+      <AskPanel label="المالية · مالك" onDismiss={() => {}}>
+        <div>
+          <AskUserMessage label="كم الداخل هذا الأسبوع؟" />
+          <AskAnswer><p>مرتفع.</p></AskAnswer>
+        </div>
+        <div>
+          <AskUserMessage label="وكم الخارج؟" />
+          <AskAnswer><p>طبيعي.</p></AskAnswer>
+        </div>
+      </AskPanel>,
+    );
+    expect(wrapped.container.querySelectorAll('.mds-ask-panel-conversation .mds-ask-user-message').length).toBe(2);
+    // and the «no time on any message» half: the question renders its
+    // text ALONE — the history sheet is the only place that dates (K2.6).
+    const q = flat.container.querySelector('.mds-ask-user-message') as HTMLElement;
+    expect(q.textContent).toBe('كم الداخل هذا الأسبوع؟');
+  });
 });

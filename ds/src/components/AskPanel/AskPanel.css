@@ -118,9 +118,26 @@
   flex: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
-  gap: var(--mds-layout-section-to-section);
+  /* القرار 74 (د) — the turn rhythm no longer rides the container's
+     gap: it is the QUESTION's own margins below (24 above it, 16 under
+     it), so a wrapped turn (the sim's .sim-ask-turn host boxes) and a
+     flat turn (the lab's bare messages) measure the SAME 24/16 —
+     margins cannot collapse through a flex item's box, and the
+     descendant match reaches the question inside any host wrapper. */
+  gap: 0;
   padding-inline: var(--mds-layout-sheet-padding);
   min-block-size: 0;
+}
+
+/* القرار 74 (د) — the turn rhythm, from the tokens: every question
+   starts its turn with layout.ask-turn-gap (the decision's new 24
+   token) above it, and leaves space-16 under it to its answer; the
+   answer's own body keeps its 12 (§7.4). No time on any message (the
+   history sheet alone dates conversations — K2.6). Scoped to the
+   conversation: the standalone message gardens stay metric-clean. */
+.mds-ask-panel-conversation .mds-ask-user-message {
+  margin-block-start: var(--mds-layout-ask-turn-gap);
+  margin-block-end: var(--mds-space-16);
 }
 
 /* R4-9 (العين الجديدة): the EMPTY conversation is a special state — the

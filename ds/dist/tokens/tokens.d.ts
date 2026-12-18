@@ -267,6 +267,7 @@ export declare const tokens: {
         readonly "tab-label-gap": 2;
         readonly "tab-padding-bottom": 8;
         readonly "tab-badge-padding": 4;
+        readonly "ask-turn-gap": 24;
     };
     readonly radius: {
         readonly "2xs": 4;
