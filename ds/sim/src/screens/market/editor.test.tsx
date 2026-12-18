@@ -131,3 +131,60 @@ describe('R4-40 — التحديث السريع بقواعد المحرر نفس
     });
   });
 });
+
+describe('دفعة المحرر — R4-43/R4-44/R4-45/R2-D14', () => {
+  test('R4-45: شريط التقدم ثلاثة أجزاء كما يقول «الخطوة N من 3»، وR4-44: الإغلاق أيقونة X لا حرف', async () => {
+    await openOwnListingDetails();
+    await press(screen.getAllByText('عدّل').find((b) => b.closest('button'))!);
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="listingEditor"]')).toBeTruthy();
+    });
+    // R4-45: ثلاثة أجزاء وحدّ أقصى 3 — الأولى مكتملة في الخطوة 1.
+    const bar = document.querySelector('.sim-editor-progress')!;
+    expect(bar.getAttribute('aria-valuemax')).toBe('3');
+    expect(bar.getAttribute('aria-valuenow')).toBe('1');
+    const parts = bar.querySelectorAll('.sim-editor-progress__part');
+    expect(parts.length).toBe(3);
+    expect(bar.querySelectorAll('.is-done').length).toBe(1);
+    // R4-44: زر الإغلاق يحمل أيقونة (svg) لا الحرف النصي «✕».
+    const close = document.querySelector<HTMLButtonElement>('.sim-editor-bar__close')!;
+    expect(close.querySelector('svg')).toBeTruthy();
+    expect(close.textContent).not.toContain('✕');
+  });
+
+  test('R4-43: زر حذف الصور الفوري «أزل الأخيرة» حُذف — الحذف من قائمة البلاطة بتأكيدها', async () => {
+    await openOwnListingDetails();
+    await press(screen.getAllByText('عدّل').find((b) => b.closest('button'))!);
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="listingEditor"]')).toBeTruthy();
+    });
+    // بلاطات الصور موجودة وزر الإضافة الواحد (بديل منتقي الملفات) باقٍ.
+    expect(document.querySelectorAll('.mds-photo-tile').length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/أضف صورة \(/).length).toBe(1);
+    // المسرب الثاني للحذف الفوري بلا تأكيد لم يبقَ له وجود.
+    expect(screen.queryByText('أزل الأخيرة')).toBeNull();
+  });
+
+  test('R2-D14: ورقة الخروج تُغلق بحالة مغادرة (تلاشٍ) لا تختفي قفزةً', async () => {
+    await openOwnListingDetails();
+    await press(screen.getAllByText('عدّل').find((b) => b.closest('button'))!);
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="listingEditor"]')).toBeTruthy();
+    });
+    // تعديل يجعل المسودة «متسخة» فيفتح «✕» حوار الخروج.
+    fireEvent.change(screen.getByLabelText('العنوان'), { target: { value: 'طحين فاخر مخصص للمخابز — كيس 50 كغ + جودة أعلى' } });
+    fireEvent.click(document.querySelector('.sim-editor-bar__close')!);
+    await waitFor(() => {
+      expect(document.querySelector('.sim-editor-exit')).toBeTruthy();
+    });
+    // «تابع التعديل» (زر مكتبة — أحداث المؤشر): حالة المغادرة (is-leaving)
+    // ثم الإخفاء — والمحرر باقٍ. المغادرة 80ms وضغط المؤشر ينتظر 60ms
+    // فتُلحق الحالة قبل انقضائها.
+    await press(screen.getByText('تابع التعديل'));
+    expect(document.querySelector('.sim-editor-exit')!.classList.contains('is-leaving')).toBe(true);
+    await waitFor(() => {
+      expect(document.querySelector('.sim-editor-exit')).toBeNull();
+    });
+    expect(document.querySelector('[data-sim-screen-body="listingEditor"]')).toBeTruthy();
+  });
+});

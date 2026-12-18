@@ -269,6 +269,12 @@
   min-height: 48px;
   cursor: pointer;
 }
+/* R4-44: أيقونة الإغلاق (Phosphor X 20) داخل صندوق اللمس 48. */
+.sim-editor-bar__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 .sim-editor-progress {
   display: flex;
   gap: 4px;
@@ -350,10 +356,12 @@
   font-size: 14px;
   color: var(--mds-color-text-secondary);
 }
+/* R2-D14: ورقة الخروج من المحرر تدخل بتلاشٍ (ستارة xs بمنحنى micro)
+   وتخرج به (exit-xs) — وصفة الأوراق نفسها، كانت تظهر وتختفي قفزةً. */
 .sim-editor-exit {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--mds-color-scrim);
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-8);
@@ -361,6 +369,20 @@
   align-items: stretch;
   justify-content: center;
   z-index: 80;
+  animation: sim-editor-exit-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+.sim-editor-exit.is-leaving {
+  animation: sim-editor-exit-out var(--mds-motion-exit-xs) var(--mds-motion-ease-exit);
+}
+@keyframes sim-editor-exit-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sim-editor-exit-out {
+  to {
+    opacity: 0;
+  }
 }
 .sim-editor-exit__title {
   background: var(--mds-color-surface);
