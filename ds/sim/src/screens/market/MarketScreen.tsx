@@ -42,13 +42,14 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
     .filter((l): l is MarketListing => l != null && l.status === 'published')
     .slice(0, 10);
 
-  // ب3: الفلاتر السريعة روابط تنقل إلى M-04 ولا تبقى محددة هنا.
+  // ب3: الفلاتر السريعة روابط تنقل إلى M-04 ولا تبقى محددة هنا
+  // (كلماتها من الكتالوج 0.4.7 — الموصوفة في §6/M-01 البند 4).
   const quickFilters: readonly ChipOption[] = [
-    { value: 'city', label: 'المدينة' },
-    { value: 'delivers', label: 'يوصّل لمنطقتي' },
-    { value: 'verified', label: 'موثّق' },
-    { value: 'credit', label: 'دفع آجل' },
-    { value: 'jordan', label: 'صنع في الأردن' },
+    { value: 'city', label: MK.quickLinks.city },
+    { value: 'delivers', label: MK.quickLinks.deliversMyArea },
+    { value: 'verified', label: MK.filter.verified },
+    { value: 'credit', label: MK.quickLinks.credit },
+    { value: 'jordan', label: MK.filter.jordan },
   ];
 
   const tiles = HOME_CATEGORY_ORDER.map((id) => marketCategoryById(id)).filter((c): c is NonNullable<typeof c> => c != null);
@@ -79,7 +80,7 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
   const sellerActions = (
     <QuickActions
       layout="grid"
-      label="أفعال السوق"
+      label={MK.actionsLabel}
       items={[
         { value: 'add', label: MK.actions.add, icon: <AddIcon size={24} weight="fill" />, featured: true },
         { value: 'mine', label: MK.actions.mine, icon: <ListingsIcon size={24} /> },

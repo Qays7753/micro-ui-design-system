@@ -13,10 +13,11 @@ import type { SegmentOption } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { MarketHomeBody } from './MarketScreen';
 import { GuestDelivery } from './GuestDelivery';
+import { MK } from './marketParts';
 
 const SEGMENTS: readonly SegmentOption[] = [
-  { value: 'market', label: 'السوق' },
-  { value: 'directory', label: 'دليل السائقين' },
+  { value: 'market', label: MK.market },
+  { value: 'directory', label: MK.guestDirectory },
 ];
 
 export function GuestMarket() {
@@ -28,7 +29,7 @@ export function GuestMarket() {
     <GuestShell className="sim-screen sim-screen--guest" data-sim-screen-body="market">
       {/* L7/Y3: هيكل الزائر بلا مربع شريط — العنوان h1 باسم الجزء المعروض. */}
       <h1 className="sim-entity-title sim-guest-h1">
-        {segment === 'directory' ? 'دليل السائقين' : 'السوق'}
+        {segment === 'directory' ? MK.guestDirectory : MK.market}
       </h1>
       {/* القرار 73ز (R4-48): مدخل دخول واحد في الرأس — خانة Google في
           شريط الهيكل وحدها، وحُذف زر «دخول تجريبي» المكرر تحتها. دخول
@@ -41,7 +42,7 @@ export function GuestMarket() {
           leading={SEGMENTS}
           value={segment}
           onChange={(v) => dispatch({ type: 'delivery/guestSegment', segment: v as 'market' | 'directory' })}
-          label="أجزاء الزائر"
+          label={MK.guestSegmentsLabel}
         />
       </div>
       {segment === 'directory' ? <GuestDelivery /> : <MarketHomeBody />}

@@ -109,15 +109,15 @@ export function SupplierListingsScreen() {
           <KeyValueList
             variant="icon"
             items={[
-              { icon: <ListingsIcon size={20} />, label: 'إعلاناتك', value: MK.mine.start1 },
-              { icon: <PhoneIcon size={20} />, label: 'التواصل', value: MK.mine.start2 },
-              { icon: <ViewsIcon size={20} />, label: 'المشاهدات', value: MK.mine.start3 },
+              { icon: <ListingsIcon size={20} />, label: MK.mine.startRows.listings, value: MK.mine.start1 },
+              { icon: <PhoneIcon size={20} />, label: MK.mine.startRows.contact, value: MK.mine.start2 },
+              { icon: <ViewsIcon size={20} />, label: MK.mine.startRows.views, value: MK.mine.start3 },
             ]}
           />
           {/* L3 (بند 4): الفعل الرئيسي يلي الملخص مباشرة (P6.1) — بلا
               ActionBar في شاشة التبويب. R4-39: التسمية صادقة — الزر يفتح
               بيانات المورد (خطوة «ابدأ البيع») لا محرر الإعلان. */}
-          <div className="sim-actions-row" role="group" aria-label="إجراءات إعلاناتي">
+          <div className="sim-actions-row" role="group" aria-label={MK.mine.actionsLabel}>
             <Button variant="primary" size="sm" mode="canvas" leading={<PlusIcon size={20} />} onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-vendor' })}>
               {MK.mine.startCta}
             </Button>
@@ -140,17 +140,17 @@ export function SupplierListingsScreen() {
     const meta = LISTING_STATUS_META[l.status];
     switch (meta?.quick) {
       case 'complete':
-        return { label: 'أكمل الإعلان', onPress: () => dispatch({ type: 'market/editorStart', mode: 'continue', listingId: l.id }) };
+        return { label: MK.mine.quick.complete, onPress: () => dispatch({ type: 'market/editorStart', mode: 'continue', listingId: l.id }) };
       case 'resend':
-        return { label: 'عدّل وأعد الإرسال', onPress: () => dispatch({ type: 'market/editorStart', mode: 'resend', listingId: l.id }) };
+        return { label: MK.mine.quick.resend, onPress: () => dispatch({ type: 'market/editorStart', mode: 'resend', listingId: l.id }) };
       case 'quickUpdate':
-        return { label: 'تحديث سريع', onPress: () => dispatch({ type: 'ui/openSheet', id: `market-quick:${l.id}` }) };
+        return { label: MK.mine.quick.quickUpdate, onPress: () => dispatch({ type: 'ui/openSheet', id: `market-quick:${l.id}` }) };
       case 'confirm':
-        return { label: 'أكّد التوفر', onPress: () => dispatch({ type: 'market/confirmAvailability', id: l.id }) };
+        return { label: MK.mine.quick.confirm, onPress: () => dispatch({ type: 'market/confirmAvailability', id: l.id }) };
       case 'republish':
-        return { label: 'أعد النشر', onPress: () => dispatch({ type: 'market/listingAction', id: l.id, action: 'republish' }) };
+        return { label: MK.mine.quick.republish, onPress: () => dispatch({ type: 'market/listingAction', id: l.id, action: 'republish' }) };
       case 'resume':
-        return { label: 'أعد الإظهار', onPress: () => dispatch({ type: 'market/listingAction', id: l.id, action: 'resume' }) };
+        return { label: MK.mine.quick.resume, onPress: () => dispatch({ type: 'market/listingAction', id: l.id, action: 'resume' }) };
       default:
         return undefined;
     }
@@ -205,7 +205,7 @@ export function SupplierListingsScreen() {
         {/* L3 (بند 4): الفعل الرئيسي يلي الملخص مباشرة (P6.1) يُرى في أول
             نظرة دون تمرير — شاشة التبويب بلا ActionBar (S-08 عند الحد: 50
             فعالةً يفتح الورقة، وإلا المحرر مباشرة). */}
-        <div className="sim-actions-row" role="group" aria-label="إجراءات إعلاناتي">
+        <div className="sim-actions-row" role="group" aria-label={MK.mine.actionsLabel}>
           <Button
             variant="primary"
             size="sm"
@@ -233,7 +233,7 @@ export function SupplierListingsScreen() {
             ]}
             value={[tab]}
             onChange={(next) => dispatch({ type: 'market/supplierTab', tab: (next[next.length - 1] ?? 'published') as typeof tab })}
-            label="تبويبات إعلاناتي"
+            label={MK.mine.tabsLabel}
           />
         </div>
 
@@ -264,7 +264,7 @@ export function SupplierListingsScreen() {
                       tone: meta?.tone ?? 'neutral',
                       icon: statusIcon(l.status),
                     }}
-                    extraStatus={l.editPending ? { label: 'تعديل قيد المراجعة', tone: 'info', icon: <ListingInReviewIcon size={16} /> } : undefined}
+                    extraStatus={l.editPending ? { label: MK.mine.editPendingReview, tone: 'info', icon: <ListingInReviewIcon size={16} /> } : undefined}
                     meta={metaLines}
                     action={quickAction(l)}
                     more={

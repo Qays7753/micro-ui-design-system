@@ -85,8 +85,8 @@ export function MarketFilterRow({ withCategory }: { withCategory?: boolean }) {
         leading={[]}
         cells={cells}
         value={[]}
-        label="فلاتر السوق"
-        allLabel="الكل"
+        label={MK.filtersRowLabel}
+        allLabel={MK.sub.all}
         allFiltersLabel={MK.filtersAll}
         appliedCount={appliedCount}
         onAllFilters={() => dispatch({ type: 'ui/openSheet', id: 'market-all-filters' })}
@@ -158,30 +158,6 @@ function ResultsLine({ count, onSort }: { count: number; onSort: () => void }) {
           </Button>
         }
       />
-    </div>
-  );
-}
-
-/** الشبكة بعمودين. */
-export function MarketGrid({ items, onOpen }: { items: readonly MarketListing[]; onOpen: (id: string) => void }) {
-  const state = useSim();
-  const isGuest = state.role === 'guest' && !state.buyer;
-  return (
-    <div className="sim-market-grid2" role="list">
-      {items.map((l) => (
-        <ListingCard
-          key={l.id}
-          {...marketCardProps(l, {
-            saved: state.market.savedIds.includes(l.id),
-            onSave: () =>
-              isGuest
-                ? (undefined as never, state.ui)
-                : undefined,
-            onOpen: () => onOpen(l.id),
-            mine: l.supplierId === 'aseel' && state.role === 'supplier',
-          })}
-        />
-      ))}
     </div>
   );
 }
@@ -260,7 +236,7 @@ export function MarketCategoryScreen() {
                 {MK.actions.add}
               </Button>
               <Button variant="text" onPress={() => dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' })}>
-                تصفح أقساماً أخرى
+                {MK.results.browseOtherCats}
               </Button>
             </div>
           </div>
@@ -339,7 +315,7 @@ export function MarketResultsScreen() {
             <p>{MK.results.searchLine(resultsQuery)}</p>
             <span>{countedListings(scoped.length)}</span>
             <Button variant="text" size="sm" onPress={() => dispatch({ type: 'market/setFilters', patch: {} })}>
-              امسح البحث
+              {MK.results.clearSearch}
             </Button>
           </div>
         ) : null}

@@ -46,7 +46,16 @@ export const MK = {
   market: 'السوق',
   searchInMarket: 'ابحث في السوق',
   actions: { add: 'أضف إعلاناً', mine: 'إعلاناتي', saved: 'المحفوظة' },
+  actionsLabel: 'أفعال السوق',
+  filtersRowLabel: 'فلاتر السوق',
+  guestSegmentsLabel: 'أجزاء الزائر',
+  guestDirectory: 'دليل السائقين',
+  /* ب3: روابط M-01 السريعة — كلماتها غير كلمات خلايا M-03/M-04
+     (المواصفة §6/M-01 البند 4: «المدينة» و«يوصّل لمنطقتي»). */
+  quickLinks: { city: 'المدينة', deliversMyArea: 'يوصّل لمنطقتي', credit: 'دفع آجل' },
   quickFiltersLabel: 'فلاتر سريعة',
+  /* تعليق أوراق الفلتر (M-05 وM-06 وM-08: «امسح» و«امسح الكل»). */
+  filterSheet: { clear: 'امسح', clearAll: 'امسح الكل' },
   categoriesLabel: 'الأقسام',
   allCategories: 'كل الأقسام',
   recentSection: 'شاهدتها مؤخراً',
@@ -72,7 +81,14 @@ export const MK = {
     sort: 'الترتيب',
   },
   sub: { all: 'الكل' },
-  sort: { newest: 'الأحدث', nearest: 'الأقرب', mostContacted: 'الأكثر تواصلاً' },
+  /* M-07: ورقة الترتيب — عنوانها وتعليقا صفّيها. */
+  sort: {
+    newest: 'الأحدث', nearest: 'الأقرب', mostContacted: 'الأكثر تواصلاً',
+    sheetTitle: 'ترتيب النتائج',
+    nearestCity: (city: string) => `إلى ${city}`,
+    setAreaFirst: 'حدّد منطقتك أولاً',
+    last30d: 'في آخر 30 يوماً',
+  },
   postedWithin: { day: 'آخر 24 ساعة', week: 'آخر أسبوع', month: 'آخر شهر' },
   condition: { new: 'جديد', used: 'مستعمل' },
   availability: { available: 'متوفر', onDemand: 'حسب الطلب', temporarilyUnavailable: 'غير متوفر مؤقتاً', busy: 'مشغول حالياً', availableService: 'متاح' },
@@ -86,6 +102,14 @@ export const MK = {
   multiplesLine: (n: number) => `يُطلب بمضاعفات ${n}.`,
   quantity: (unit: string) => `الكمية (${unit})`,
   details: {
+    priceLabel: 'السعر',
+    minOrderLabel: 'أقل طلب',
+    deliversLabel: 'التوصيل',
+    hoursLabel: 'ساعات التواصل',
+    nowAvailable: 'متاح الآن',
+    offHoursBadge: 'خارج ساعات التواصل',
+    saveLabel: 'احفظ الإعلان',
+    removeSaveLabel: 'إزالة الحفظ',
     title: 'تفاصيل الإعلان',
     listingNo: (id: string) => `الإعلان ${id}`,
     views: (n: number) => (n === 0 ? '' : n === 1 ? 'شوهد مرة واحدة' : n === 2 ? 'شوهد مرتين' : n <= 10 ? `شوهد ${n} مرات` : `شوهد ${n} مرة`),
@@ -130,9 +154,25 @@ export const MK = {
     createAccount: 'ليس لديك حساب؟ أنشئ حسابًا',
   },
   safety: { title: 'نصيحة قبل التواصل', body: 'قبل ما تتفق: تأكد من المورد والبضاعة قبل أي دفعة، وتجنب تحويل دفعات مقدمة لمورد لا تعرفه.', ok: 'فهمت، تابع' },
-  report: { title: 'أبلغ عن الإعلان', send: 'أرسل البلاغ', details: 'تفاصيل', optional: 'اختياري', reasons: ['معلومات مضللة', 'خارج نطاق السوق', 'محتوى مزعج أو مكرر', 'الرقم لا يعمل', 'احتيال', 'سبب آخر'] },
+  report: { title: 'أبلغ عن الإعلان', send: 'أرسل البلاغ', details: 'تفاصيل', optional: 'اختياري', reasons: ['معلومات مضللة', 'خارج نطاق السوق', 'محتوى مزعج أو مكرر', 'الرقم لا يعمل', 'احتيال', 'سبب آخر'], otherReason: 'سبب آخر' },
   reached: { title: 'هل وصلت للمورد؟', yes: 'نعم', no: 'لا', whatHappened: 'ما الذي حدث؟', send: 'أرسل', reasons: ['لم يرد', 'الرقم غير صحيح', 'غير متوفر', 'سبب آخر'] },
   editor: {
+    back: 'رجوع',
+    close: 'إغلاق',
+    addPhotoWithCount: (n: number) => `أضف صورة (${n})`,
+    /* تسمية سعر الوحدة وشرحها المجرور (المحرر S-05 والتحديث السريع S-02). */
+    pricePerUnit: (unit: string) => `سعر ${unit || 'الوحدة'}`,
+    minOrderUnitHelp: (unit: string) => `ب${unit || 'الوحدة'}`,
+    /* ورقة الوحدة (S-05): صف «أخرى» وحقل الاسم. */
+    unitOtherRow: (v: string) => `أخرى: ${v || 'اكتب اسم الوحدة'}`,
+    unitOtherPlaceholder: 'اكتب اسم الوحدة',
+    unitNameField: 'اسم الوحدة',
+    unitCharsLimit: 'حتى 15 حرفاً',
+    from: 'من',
+    to: 'إلى',
+    /* القاموس 0.4.1: «الاتصال» القناة (الزر «اتصل»). */
+    callChannel: 'الاتصال',
+    noWhatsapp: 'بلا واتساب',
     step: (n: number) => `الخطوة ${n} من 3`,
     editPrefix: 'عدّل الإعلان · ',
     preview: 'المعاينة',
@@ -267,12 +307,19 @@ export const MK = {
     meta: { needsAvailability: (days: number) => `يُخفى بعد ${days} أيام إن لم تؤكد توفره.`, hidden: (date: string) => `أُخفي ${date}.`, reason: (r: string) => `السبب: ${r}`, lastEdit: (t: string) => `آخر تعديل ${t}.`, stats: (v: number, c: number) => `المشاهدات ${v} · التواصل ${c}` },
     searchPlaceholder: 'ابحث في إعلاناتك',
     options: 'خيارات أخرى',
+    /* أزرار الصف السريعة (قرار 11 وقاموس 0.4.1: الفعل باسمه في كل مكان). */
+    quick: { complete: 'أكمل الإعلان', resend: 'عدّل وأعد الإرسال', quickUpdate: 'تحديث سريع', confirm: 'أكّد التوفر', republish: 'أعد النشر', resume: 'أعد الإظهار' },
+    editPendingReview: 'تعديل قيد المراجعة',
+    actionsLabel: 'إجراءات إعلاناتي',
+    tabsLabel: 'تبويبات إعلاناتي',
+    startRows: { listings: 'إعلاناتك', contact: 'التواصل', views: 'المشاهدات' },
   },
   vendor: {
     title: 'بيانات المورد',
     body: 'تظهر على كل إعلاناتك.',
     // R4-39: سياق أول مرة — لماذا يُسأل عن اسمه ونوعه قبل الإعلان.
     bodyFirst: 'قبل أول إعلان: تظهر بياناتك على كل إعلاناتك.',
+    kindField: 'نوع المورد',
     nameField: 'الاسم المعروض',
     nameHelp: 'اسم نشاطك أو اسمك.',
     nameError: 'اكتب اسماً من حرفين على الأقل.',
@@ -299,6 +346,9 @@ export const MK = {
     inReview: 'قيد المراجعة',
     inReviewBody: 'نراجع الوثيقة، ونبلغك بالنتيجة.',
     verifiedBody: 'تظهر الشارة على كل إعلاناتك.',
+    badgeVerified: 'موثّق',
+    removePhoto: 'أزل الصورة',
+    addPhoto: 'أضف صورة الوثيقة',
     rejectedBanner: (reason: string) => `لم تُقبل الوثيقة: ${reason}.`,
   },
   quick: {
@@ -353,6 +403,12 @@ export const MK = {
     change: 'غيّر',
     cityLabel: 'مدينة',
     whereProject: 'أين مشروعك؟',
+    /* ملخص المختار من مدينة (M-08/3) بقواعد العدد 10.6. */
+    oneArea: 'منطقة واحدة',
+    twoAreas: 'منطقتان',
+    nAreas: (n: number) => `${n} مناطق`,
+    selectedChips: 'الموقع المختار',
+    removeArea: (name: string) => `أزل ${name}`,
   },
   results: {
     title: 'النتائج',
@@ -372,6 +428,8 @@ export const MK = {
     marketEmpty: 'السوق في بدايته.',
     emptySub: (s: string) => `لا إعلانات في ${s} بعد.`,
     showAllOf: (c: string) => `اعرض كل ${c}`,
+    browseOtherCats: 'تصفح أقساماً أخرى',
+    clearSearch: 'امسح البحث',
     viewN: (n: number) => (n === 1 ? 'عرض إعلان واحد' : n === 2 ? 'عرض إعلانين' : n <= 10 ? `عرض ${n} إعلانات` : `عرض ${n} إعلاناً`),
     noResultsBtn: 'لا نتائج',
     viewResults: 'عرض النتائج',
@@ -380,7 +438,7 @@ export const MK = {
     hideAll: 'اعرض أقل',
     supplierTitle: (name: string) => `إعلانات ${name}`,
   },
-  more: { options: 'خيارات أخرى' },
+  more: { options: 'خيارات أخرى', share: 'شارك' },
 } as const;
 
 /* ── تطبيع البحث (M-16: أ إ آ ا، ة ه، ى ي، بلا تشكيل، والرقمان متكافئان) ── */
