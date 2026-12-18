@@ -332,3 +332,37 @@ describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
     expect(CSS).toMatch(/\.mds-listing-card-save:disabled:active::before\s*\{\s*transform: none/);
   });
 });
+
+describe('R2-D3 (العين الجديدة): «من 35,000 د» بعزل صحيح في البطاقة المصغرة — والوحدة تدفق نص لا داخل الجزيرة', () => {
+  it('the digits ride ALONE in the LTR island and «د» flows after it as a separate span (Money\'s own anatomy)', () => {
+    const { container } = render(
+      <ListingCard {...MARKET} size="mini" price={{ prefix: 'من', amount: 35000 }} />,
+    );
+    const digits = container.querySelector('.mds-listing-card-price-digits') as HTMLElement;
+    const unit = container.querySelector('.mds-listing-card-price-unit-mini') as HTMLElement;
+    expect(digits).not.toBeNull();
+    expect(unit).not.toBeNull();
+    // the island carries the NUMBER ONLY — never the unit (the old
+    // whole-display island glued «د» inside and RTL read «من د 35,000»)
+    expect(digits.getAttribute('dir')).toBe('ltr');
+    expect(digits.textContent.replace(/\u00A0/g, ' ')).toBe('35,000');
+    expect(unit.textContent).toBe('د');
+    // DOM order: prefix → digits island → unit (RTL flow then paints
+    // «من» rightmost, the digits, and «د» left of them — like the full card)
+    const price = container.querySelector('.mds-listing-card-price--mini') as HTMLElement;
+    const order = [...price.children].map((c) => (c as HTMLElement).className);
+    expect(order[0]).toContain('mds-listing-card-price-prefix');
+    expect(order[1]).toContain('mds-listing-card-price-amount');
+  });
+
+  it('the unit gap is Money\'s own token by name — and the VALUE passes through as-is (R4-49 belongs to the data layer, never the card)', () => {
+    const css = readFileSync(join(__dirname, 'ListingCard.css'), 'utf8');
+    expect(css).toMatch(/\.mds-listing-card-price-amount\s*\{[^}]*gap:\s*var\(--mds-layout-amount-unit-gap\)/s);
+    const { container } = render(
+      <ListingCard {...MARKET} size="mini" price={{ prefix: 'من', amount: 12.5 }} />,
+    );
+    // 12.5 arrives as dinars-decimal and renders 12.500 — the card never
+    // multiplies or divides the host's value
+    expect(container.querySelector('.mds-listing-card-price-digits')?.textContent).toBe('12.500');
+  });
+});

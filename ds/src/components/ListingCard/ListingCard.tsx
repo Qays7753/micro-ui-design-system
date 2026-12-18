@@ -118,6 +118,17 @@ export function ListingCard({
     || marketUnavailable
     || preview,
   );
+  /* R2-D3 (العين الجديدة): the mini card's money — the digits ride ALONE
+   * in their LTR island and «د» flows after them as plain text, exactly
+   * the full card's Money anatomy (measured live: the whole-display
+   * island glued «د» INSIDE, so RTL read «من د 35,000» with the unit
+   * stuck between the prefix and the number). The VALUE is the host's
+   * own — passed to formatMoney as-is (the fils→dinars conversion is
+   * the data layer's contract, R4-49 — never the card's). */
+  const miniMoney =
+    mini && price && price.amount !== undefined
+      ? formatMoney(price.amount, { texts: getMoneyTexts() })
+      : null;
   const { isPressed, pressProps } = usePress({
     onPress: () => onPress?.(),
     disabled: loading || preview || marketUnavailable,
@@ -262,12 +273,18 @@ export function ListingCard({
           ) : null}
           <span className="mds-listing-card-title">{label}</span>
           {mini ? (
-            /* Mini: the prefix + amount alone (no unit) in label-strong. */
+            /* Mini: the prefix + the digits island + the unit as plain
+               flow (R2-D3 — Money's own anatomy at label-strong size). */
             <span className="mds-listing-card-price mds-listing-card-price--mini">
               {price?.prefix ? <span className="mds-listing-card-price-prefix mds-type-label-strong">{price.prefix}</span> : null}
-              {price?.amount !== undefined ? (
-                <span className="mds-listing-card-price-amount mds-type-label-strong" dir="ltr">
-                  {formatMoney(price.amount, { texts: getMoneyTexts() }).display}
+              {miniMoney ? (
+                <span className="mds-listing-card-price-amount mds-type-label-strong">
+                  <bdi className="mds-listing-card-price-digits" dir="ltr">
+                    {miniMoney.sign}
+                    {miniMoney.int}
+                    {miniMoney.frac ? <span className="mds-listing-card-price-frac">{miniMoney.frac}</span> : null}
+                  </bdi>
+                  {miniMoney.unit ? <span className="mds-listing-card-price-unit-mini">{miniMoney.unit}</span> : null}
                 </span>
               ) : null}
             </span>

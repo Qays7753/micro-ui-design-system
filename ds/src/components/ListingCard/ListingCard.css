@@ -371,6 +371,27 @@
   white-space: nowrap;
 }
 
+/* R2-D3 (العين الجديدة): the mini card's amount — the digits ride ALONE
+   in their LTR island and the unit «د» flows AFTER them as plain text
+   with Money's own unit gap (--mds-layout-amount-unit-gap by name), so
+   RTL reads «من 35,000 د» exactly like the full card (measured live:
+   the old whole-display island glued «د» inside and RTL read
+   «من د 35,000»). */
+.mds-listing-card-price-amount {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--mds-layout-amount-unit-gap);
+}
+
+.mds-listing-card-price-digits {
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+.mds-listing-card-price-unit-mini {
+  white-space: nowrap;
+}
+
 /* The on-request price replaces the whole line (label-strong). */
 .mds-listing-card-price-onrequest {
   color: var(--mds-color-text-primary);
