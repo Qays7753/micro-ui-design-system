@@ -45,6 +45,7 @@ with browser_session("chromium") as session:
 
     for role in ("owner", "driver", "reviewer", "supplier", "guest"):
         dsc.enter_role(page, role, 100)
+        page.wait_for_timeout(700)
         marker = page.evaluate(
             """(m) => {
               const tabs = [...document.querySelectorAll('[role=tab]')].map(t => t.textContent.trim());
@@ -73,7 +74,9 @@ with browser_session("chromium") as session:
     print("SEARCH_LENS:", lens, "— العدسة ظاهرة " + ("محققة" if lens_ok else "غير محققة!"))
 
     # ── (2) التقويم يطوي للأسبوع بالسحب لأعلى ويعود بالسحب لأسفل (القرار 73أ) ──
-    # الطلبات هي شاشة المالك الأولى والتقويم عرضها الافتراضي (§4.3).
+    # التقويم في تبويب «الطلبات» (شاشة المالك الأولى هي «مشروعي الآن»).
+    dsc.tap(page, '[role="tab"]:has-text("الطلبات")', "تبويب الطلبات (التقويم)")
+    page.wait_for_timeout(1200)
     grid_before = page.evaluate(
         "() => { const g = document.querySelector('.sim-month-strip.mds-month-grid');"
         " return { rows: g ? g.querySelectorAll('.mds-month-week').length : -1,"
@@ -151,14 +154,24 @@ with browser_session("chromium") as session:
     guest = page.evaluate(
         """() => {
           const t = document.body.innerText || '';
-          const addBtn = [...document.querySelectorAll('button')].some(b => (b.textContent || '').includes('أضف إعلاناً'));
-          const search = Boolean(document.querySelector('.mds-context-bar-box--search, .mds-context-bar-box'));
+          // الزائر: SearchField أول الجسم (القرار 40) لا مربع شريط.
+          const search = Boolean(document.querySelector('[data-ds-check="search-field"]'));
+          const sections = t.includes('الأقسام');
           const latest = t.includes('أحدث الإعلانات');
-          // ترتيب التصفح: أول ظهور للبحث/الأقسام قبل موضع أفعال البائع
-          const posBrowse = Math.min(t.indexOf('الأقسام'), t.indexOf('ابحث'));
-          const posSeller = Math.min(t.indexOf('أضف إعلاناً'), t.indexOf('إعلاناتي'));
-          return { search, sections: t.includes('الأقسام'), latest, addBtn,
-                   browseFirst: posBrowse >= 0 && (posSeller < 0 || posBrowse < posSeller) };
+          const addBtn = [...document.querySelectorAll('button')].some(b => (b.textContent || '').includes('أضف إعلاناً'));
+          // القرار 73ب: التصفح (البحث والأقسام والإعلانات) قبل أفعال البائع —
+          // موضع الحقل قبل «أحدث الإعلانات»، وموضع «أضف إعلاناً» بعده.
+          const sf = document.querySelector('[data-ds-check="search-field"]');
+          const posSearch = sf ? sf.getBoundingClientRect().top : -1;
+          const posLatest = t.indexOf('أحدث الإعلانات');
+          const latestEl = [...document.querySelectorAll('h2,h3,section,div')].find(e => (e.textContent || '') === 'أحدث الإعلانات');
+          const posLatestTop = latestEl ? latestEl.getBoundingClientRect().top : -1;
+          const addEl = [...document.querySelectorAll('button')].find(b => (b.textContent || '').includes('أضف إعلاناً'));
+          const posAdd = addEl ? addEl.getBoundingClientRect().top : -1;
+          const browseFirst = posSearch >= 0 && posLatestTop > posSearch && (posAdd < 0 || posAdd > posLatestTop);
+          return { search, sections, latest, addBtn,
+                   posSearch: Math.round(posSearch), posLatest: Math.round(posLatestTop), posAdd: Math.round(posAdd),
+                   browseFirst };
         }""")
     guest_ok = guest["search"] and guest["sections"] and guest["browseFirst"]
     print("GUEST_BROWSE_FIRST:", guest, "— التصفح أولاً " + ("محقق" if guest_ok else "غير محقق!"))
