@@ -36,6 +36,7 @@ import { dayDisplay } from '../../data/bookings';
 import { ADMIN_DOCS, ADMIN_SIGNALS, ROAD_REQUESTS, docDaysLeft } from '../../data/admin';
 import { PROJECTS } from '../../data/workspace';
 import { driverPhoto, liveDriver } from '../../delivery/parts';
+import { arabicCount } from '../../lib/arabicCount';
 
 /* ── A-11: الإشارات المتكررة ────────────────────────────────────────── */
 
@@ -74,7 +75,7 @@ export function AdminSignalsScreen() {
                     label={name}
                     // R4-29: العدد في الشارة وحدها — الشرح يحمل الأيام والفترة.
                     caption={`خلال 30 يوماً · ${s.bookings} حجزاً في الفترة`}
-                    trailing={<StatusBadge tone={s.signals >= 3 ? 'problem' : 'waiting'} label={`${s.signals} إشارات`} />}
+                    trailing={<StatusBadge tone={s.signals >= 3 ? 'problem' : 'waiting'} label={arabicCount(s.signals, { one: 'إشارة', two: 'إشارتان', few: 'إشارات', many: 'إشارةً' })} />}
                     onPress={() => {
                       if (s.kind === 'driver') {
                         dispatch({ type: 'admin/openDriver', id: s.ref });

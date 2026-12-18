@@ -50,7 +50,11 @@ describe('SA7هـ — the visitor market (مواصفة السوق)', () => {
     expect(document.querySelector('.mds-guest-shell')).toBeTruthy();
     expect(document.querySelector('.mds-guest-shell [role="banner"]')).toBeTruthy();
     expect(document.querySelector('.sim-ask-anchor')).toBeNull();
-    expect(screen.getByRole('button', { name: 'دخول تجريبي' })).toBeTruthy();
+    // القرار 73ز (R4-48): مدخل الدخول الوحيد في الرأس هو خانة Google
+    // في شريط الهيكل — وزر «دخول تجريبي» المكرر حُذف (الدخول من
+    // الأفعال المسوّرة — ورقة M-12 وزر «تابع» فيها).
+    expect(document.querySelector('.mds-guest-shell [role="banner"] [data-ds-check="google-slot"]')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'دخول تجريبي' })).toBeNull();
   });
 
   test('البحث تحت الهيكل يفلتر الشبكة حياً (القرار 3/بند 111)', async () => {
@@ -82,7 +86,31 @@ describe('SA7هـ — the visitor market (مواصفة السوق)', () => {
     expect(follows(search, cats)).toBe(true);
   });
 
-  test('الحفظ قبل الدخول يفتح ورقة الدخول (M-12) ثم ينفذ الفعل بعده', async () => {
+  test('R4-46: «أضف إعلاناً» في القسم الفارغ يفتح بوابة الدخول لا المحرر — وR4-47: مسار إنشاء الحساب في الورقة', async () => {
+    await enterGuest();
+    // قسم «العدد» لا إعلانات فيه من البذرة: بلاطته في شبكة الأقسام تفتح M-03 الفارغ.
+    fireEvent.click(screen.getByRole('button', { name: 'العدد' }));
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="marketCategory"]')).toBeTruthy();
+      expect(screen.getByText(/لا إعلانات في العدد والأدوات بعد/)).toBeTruthy();
+    });
+    // زر الإضافة في الحالة الفارغة مسوّر: يفتح M-12 لا المحرر (R4-46).
+    // (زر المكتبة يعمل بأحداث المؤشر — لا click.)
+    await press(screen.getByRole('button', { name: 'أضف إعلاناً' }));
+    await waitFor(() => {
+      expect(screen.getAllByText('سجّل دخولك لتضيف إعلاناً').length).toBeGreaterThan(0);
+    });
+    expect(document.querySelector('[data-sim-screen-body="listingEditor"]')).toBeNull();
+    // R4-47: رابط إنشاء الحساب في وجه الورقة — يفتح G-01 «كيف تريد استعمال مايكرو؟».
+    await press(screen.getByText('ليس لديك حساب؟ أنشئ حسابًا'));
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="usageChoice"]')).toBeTruthy();
+    });
+    // الورقة أُغلقت خلفه.
+    expect(screen.queryByText('سجّل دخولك لتضيف إعلاناً')).toBeNull();
+  });
+
+  test('الحفظ قبل الدخول يفتح ورقة الدخول (M-12) ثم ينفذ الفعل بعده — والقرار 73ز: الدخول من الورقة لا من الرأس', async () => {
     await enterGuest();
     const save = document.querySelector<HTMLButtonElement>('.sim-market-grid2 .mds-listing-card-save');
     expect(save).toBeTruthy();

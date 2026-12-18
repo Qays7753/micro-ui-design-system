@@ -62,6 +62,7 @@ import {
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
 import { PROJECTS } from '../../data';
 import { driverBookingSearchText } from '../barSearch';
+import { arabicCount } from '../../lib/arabicCount';
 
 /** حجوزات السائق الحي (D-1042 عمر الزعبي). */
 export function driverBookings(state: ReturnType<typeof useSim>): Booking[] {
@@ -192,7 +193,7 @@ export function DriverRequestsScreen() {
                 return [...byProject.entries()].flatMap(([project, list]) => [
                   {
                     label: PROJECTS.find((p) => p.id === project)?.name ?? project,
-                    time: `${list.length} طلبات`,
+                    time: arabicCount(list.length, { one: 'طلب', two: 'طلبان', few: 'طلبات', many: 'طلبًا' }),
                     // خطة 1.3: رأس المجموعة بلا ضغط — «وافق على الكل»
                     // في صف الأفعال وحده تحت البطل.
                   },

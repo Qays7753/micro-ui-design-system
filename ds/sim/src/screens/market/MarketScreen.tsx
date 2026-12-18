@@ -147,7 +147,15 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
       {emptyMarket ? (
         <div className="sim-market-empty">
           <EmptyState label={`${MK.results.marketEmpty} ${MK.results.addFirst}`} />
-          <Button variant="secondary" onPress={() => dispatch({ type: 'market/editorStart', mode: 'new' })}>
+          {/* R4-46: الحالة الفارغة نفسها مسوّرة — زائر بلا حساب يرى بوابة
+              الدخول (M-12) لا محرر النشر، كبقية أفعال الإضافة. */}
+          <Button
+            variant="secondary"
+            onPress={() => {
+              if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:add' });
+              else dispatch({ type: 'market/editorStart', mode: 'new' });
+            }}
+          >
             {MK.actions.add}
           </Button>
         </div>
