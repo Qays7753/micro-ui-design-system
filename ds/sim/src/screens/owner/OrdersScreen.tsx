@@ -12,12 +12,19 @@
  *    «أضف طلباً ليوم {اليوم المحدد}» أساسي بأيقونة plus، و«المنتجات»
  *    ثانوي في نهاية الصف. بلا QuickActions pair (مهجور — N4).
  * - **التقويم (الافتراضي):** `PeriodSwitcher` بوضع الشهر وحده وفي نهايته
- *   بلاطة التبديل، ثم `MonthGrid` `mode="single"` `cellShape="square"`،
- *   ثم طلبات اليوم المحدد تحته بعنوانه رقماً وعدده.
+ *   بلاطة التبديل، ثم `MonthGrid` `mode="single"` `cellShape="square"`
+ *   ← **القرار 73أ (العين الجديدة):** الشهر المضغوط (خلايا plain على
+ *   درجة weekstrip-cell-44 في المكتبة) `cellShape="plain"`، وطيّه
+ *   محكوم من الشاشة ومخزّن مع العرض (`micro-sim:orders-collapse`)،
+ *   والسحب لأعلى على منطقة قائمة اليوم المحدد يطويه إلى صف أسبوع
+ *   ثابت والسحب لأسفل يعيده (قذفة عمودية — حركة K3.2 من رموز الحركة)،
+ *   ثم طلبات اليوم المحدد تحت الشبكة مباشرة فوق الطية.
  * - **قرار المالك 2026-12-08 «التقويم بلا خط ساعات»:** لا DayTimeline في
  *   «الطلبات» أبدًا.
- * - **القائمة:** بلاطة التبديل وحدها ثم `AgendaList` من اليوم فصاعدًا،
- *   و«الطلبات المتأخرة» قسم مثبّت فوقها إن وُجدت (مانج 3.11 ن-خ27).
+ * - **القائمة:** بلاطة التبديل في نهاية صف الأفعال (لا صف يتيم — R4-5
+ *   وR2-A13: صف واحد يحمل الفعلين والتبديل معاً)، ثم `AgendaList` من
+ *   اليوم فصاعدًا، و«الطلبات المتأخرة» قسم مثبّت فوقها إن وُجدت (مانج
+ *   3.11 ن-خ27).
  * - **رابط «طلب جديد لهذا اليوم» تحت اليوم الفارغ حُذف** (L3 بند 2:
  *   الفعل نفسه في مكانين) — صف الأفعال يفتح النموذج بتاريخ اليوم
  *   المحدد (K3.3).
@@ -71,6 +78,50 @@ const STATUS: Record<OrderStatus, { tone: Tone; label: string }> = {
 
 function statusOf(o: Order) {
   return STATUS[orderStatusOf(o)];
+}
+
+/** القرار 73أ: السحب لأعلى يطوي الشهر إلى صف أسبوع ثابت، ولأسفل يعيده.
+ *  الكشف «قذفة» عمودية: مسافة عمودية غالبة (لا يسرق سحب OrderRow
+ *  الأفقي) وبسرعة (dt ≤ 500 وdy ≥ 32) — فتمرير الصفحة البطيء لا يطوي
+ *  شيئاً. المصير: المتصفح يسرق السحب العمودي للتمرير (pointercancel)،
+ *  فالتقييم يقرأ آخر موضع تتبّعته الحركة عند الرفع أو الإلغاء معاً —
+ *  وعلى الشريط نفسه touch-action: pan-x يحجز الإيماءة للمكوّن (نمط
+ *  One UI: السحب على التقويم يطويه) بينما صفحة المحتوى تتمرر بحرية.
+ *  الحركة انتقال K3.2 من رموز الحركة، والشاشة تملك الحالة فتشترك فيها
+ *  القذفة والمقبض معاً. */
+function useCollapseSwipe(onSetCollapsed: (next: boolean) => void) {
+  const start = useRef<{ x: number; y: number; lastY: number; t: number; vertical: boolean } | null>(null);
+  const settle = () => {
+    const s = start.current;
+    start.current = null;
+    if (!s) return;
+    const dy = s.y - s.lastY; /* موجب = لأعلى */
+    const dt = performance.now() - s.t;
+    if (!s.vertical || dt > 500 || Math.abs(dy) < 32) return;
+    if (dy > 0) onSetCollapsed(true);
+    else onSetCollapsed(false);
+  };
+  return {
+    onPointerDown: (e: React.PointerEvent) => {
+      start.current = { x: e.clientX, y: e.clientY, lastY: e.clientY, t: performance.now(), vertical: false };
+    },
+    onPointerMove: (e: React.PointerEvent) => {
+      const s = start.current;
+      if (!s) return;
+      s.lastY = e.clientY;
+      if (!s.vertical) {
+        const dy = Math.abs(e.clientY - s.y);
+        const dx = Math.abs(e.clientX - s.x);
+        if (dy > 10 && dy > dx) s.vertical = true;
+      }
+    },
+    onPointerUp: () => {
+      settle();
+    },
+    onPointerCancel: () => {
+      settle();
+    },
+  };
 }
 
 /** ISO 'YYYY-MM-DD' → 'D/M/YYYY' (PeriodSwitcher's date words). */
@@ -157,6 +208,26 @@ export function OrdersScreen() {
   // وزر «هذا الشهر» يسلكان التاريخ الحقيقي) — عيب ج6 الموثّق في
   // DIAGNOSIS-PHONE #36، لا يُتحايل عليه.
   const [monthStartIso, setMonthStartIso] = useState(`${SIM_TODAY.slice(0, 7)}-01`);
+
+  // القرار 73أ + R2-S6: حالة طي الشهر — الشاشة تملكها وتخزّنها مع
+  // العرض (micro-sim:orders-collapse) فيبقى قرار المستخدم بين الزيارات؛
+  // القذفة والمقبض معاً عبرها (MonthGrid مضبوط بها)، والافتراضي الشهر
+  // المضغوط كاملاً (القرار: «شهر مضغوط… والسحب لأعلى يطوي»).
+  const [monthCollapsed, setMonthCollapsed] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('micro-sim:orders-collapse') === 'week';
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('micro-sim:orders-collapse', monthCollapsed ? 'week' : 'month');
+    } catch {
+      // بيئة بلا تخزين: لا حفظ.
+    }
+  }, [monthCollapsed]);
+  const collapseSwipe = useCollapseSwipe(setMonthCollapsed);
 
   const orders = projectView(state).orders;
 
@@ -365,6 +436,10 @@ export function OrdersScreen() {
         >
           المنتجات
         </Button>
+        {/* R4-5 + R2-A13 (العين الجديدة): في القائمة يجلس زر التبديل في صف
+            الأفعال نفسه في نهايته — لا صف كامل يتيم لأيقونة واحدة (في
+            التقويم يجلس في نهاية سطر المبدّل كما هو). */}
+        {view === 'list' ? switchToCalendar : null}
       </div>
       <OrdersViewFade
         activeKey={view}
@@ -389,6 +464,10 @@ export function OrdersScreen() {
               بتشريح WeekStrip نفسه) وtoday مثبت على ساعة المحاكاة
               (SIM_TODAY) فتظهر حلقة اليوم في شهر المحاكاة المجمد لا بساعة
               الجهاز (عيب ج6 الموثق — وهنا المضيف يملك الحل). */}
+          {/* القرار 73أ (نمط One UI): السحب على الشريط نفسه يطوي ويعيد —
+              touch-action: pan-x يحجز الإيماءة العمودية للمكوّن (الصفحة
+              تتمرر من المحتوى تحته)، فالقذفة تصل كاملة على اللمس الحقيقي
+              لا يسرقها تمرير المتصفح. */}
           <MonthGrid
             className="sim-month-strip"
             month={isoToDmy(monthStartIso).slice(3)}
@@ -399,25 +478,40 @@ export function OrdersScreen() {
             value={isoToDmy(selected)}
             items={monthItems}
             weekStart={0}
+            style={{ touchAction: 'pan-x' }}
+            {...collapseSwipe}
+            /* القرار 73أ: الشاشة تملك حالة الطي (تخزين R2-S6) — المقبض
+                والقذفة معاً من نفس البوابة، والحركة انتقال K3.2. */
+            collapsed={monthCollapsed}
+            onCollapsedChange={setMonthCollapsed}
             onChange={(v) => {
               // بلا تمرير تلقائي عند ضغط يوم (§4.2) — تحديث القائمة
               // تحته ح04 (التلاشي على الطبقة نفسها).
               if (typeof v === 'string') dispatch({ type: 'ui/selectDate', date: dmyToIso(v) });
             }}
           />
+          {/* القرار 73أ: منطقة قائمة اليوم المحدد — القذفة لأعلى هنا تطوي
+              الشهر إلى صف أسبوع ثابت، والقذفة لأسفل تعيده (الكشف
+              useCollapseSwipe فوق). */}
+          <div className="sim-ord-day-region" {...collapseSwipe}>
           {/* §4.1/K3.3 عنصر 5: طلبات اليوم المحدد — عنوانه بالتاريخ رقماً
               (قرار 36: أسماء الأيام في رؤوس أعمدة التقويم وساعات العمل
-              وحدها) والعدد في caption رقماً وحده. التاريخ معزول LTR
-              (الفحص 21) — برأس محلي role=heading كسابقة رؤوس الحركات
-              (sim-mov-head): Section يرسم تسميته نصًا خامًا بلا عزل
-              (فجوة مكتبة موثقة للوكيل الأول في DIAGNOSIS) — «عنصري
-              أنا» حتى يعزل هو. */}
+              وحدها). التاريخ معزول LTR (الفحص 21) — برأس محلي
+              role=heading كسابقة رؤوس الحركات (sim-mov-head): Section
+              يرسم تسميته نصًا خامًا بلا عزل (فجوة مكتبة موثقة للوكيل
+              الأول في DIAGNOSIS) — «عنصري أنا» حتى يعزل هو. */}
           {/* (رابط «طلب جديد لهذا اليوم» حُذف — L3 بند 2: صف الأفعال فوق
               الشبكة يفتح النموذج بتاريخ اليوم المحدد نفسه، فلا فعل في
               مكانين.) */}
+          {/* R4-6 (العين الجديدة): العدد لا يتكرر — يوم «اليوم» المحدد
+              يقرأ عدده من سطر L6 فوق الشبكة، فرأس اليوم تسمية التاريخ
+              وحدها؛ ويوم آخر مختار يبقى عدده هنا (L6 عدد اليوم وحده
+              فلا تكرار). */}
           <div className="sim-ord-day-head" role="heading" aria-level={2}>
             <span className="sim-ord-day-head__date"><IsolatedText text={dateDisplay(selected)?.split('/').slice(0, 2).join('/') ?? ''} /></span>
-            <span className="sim-ord-day-head__count mds-type-caption">{selectedOrders.length}</span>
+            {selected !== SIM_TODAY ? (
+              <span className="sim-ord-day-head__count mds-type-caption">{selectedOrders.length}</span>
+            ) : null}
           </div>
           <div className="sim-ord-day">
             {heldSelected.length ? (
@@ -455,14 +549,15 @@ export function OrdersScreen() {
               <p className="sim-orders-empty">لا طلبات في هذا اليوم.</p>
             )}
           </div>
+          </div>
 
             </>
           ),
           list: (
             <>
-          {/* §4.1: بلاطة التبديل وحدها في نهاية سطر القائمة (المواصفة
-              تذكر بلاطتي الحالتين معًا — في التقويم داخل المبدّل). */}
-          <div className="sim-view-toggle-row">{switchToCalendar}</div>
+          {/* R4-5 + R2-A13 (العين الجديدة): حُذف صف التبديل اليتيم —
+              زر «اعرض كتقويم» يجلس في نهاية صف الأفعال فوق (مثل نظيره
+              في نهاية سطر المبدّل في التقويم). */}
           <AgendaList
           mark={false}
             items={agendaDays}

@@ -311,3 +311,121 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     expect(document.body.textContent ?? '').toContain('2042');
   });
 });
+
+describe('القرار 73أ (العين الجديدة): الشهر المضغوط والسحب والطي المخزّن والعدد غير المكرر', () => {
+  function flickRaw(el: Element, ys: number[], end: 'up' | 'cancel') {
+    const target = el.closest('button') ?? el;
+    fireEvent.pointerDown(target, { pointerId: 7, clientX: 200, clientY: ys[0] });
+    for (const y of ys.slice(1)) {
+      fireEvent.pointerMove(target, { pointerId: 7, clientX: 200, clientY: y });
+    }
+    if (end === 'up') {
+      fireEvent.pointerUp(target, { pointerId: 7, clientX: 200, clientY: ys[ys.length - 1] });
+    } else {
+      fireEvent.pointerCancel(target, { pointerId: 7, clientX: 200, clientY: ys[ys.length - 1] });
+    }
+  }
+
+  async function flick(el: Element, fromY: number, toY: number) {
+    flickRaw(el, [fromY, (fromY + toY) / 2, toY], 'up');
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 80));
+    });
+  }
+
+  test('السحب لأعلى على منطقة قائمة اليوم يطوي الشهر إلى صف أسبوع، والسحب لأسفل يعيده — والحالة تخزّن مع العرض', async () => {
+    await ownerOrders();
+    const region = document.querySelector('.sim-ord-day-region') as HTMLElement;
+    expect(region).toBeTruthy();
+    // الشهر مضغوط كاملاً أولاً (خلايا plain على درجة 44 — عقدها في
+    // المكتبة؛ هنا سلوك الشاشة): 5 أسابيع معروضة
+    expect(document.querySelectorAll('.mds-month-week').length).toBe(5);
+    await flick(region, 400, 330);
+    expect(document.querySelector('.mds-month-grid--collapsed')).toBeTruthy();
+    expect(document.querySelectorAll('.mds-month-week').length).toBe(1);
+    expect(window.localStorage.getItem('micro-sim:orders-collapse')).toBe('week');
+    // السحب لأسفل يعيد الشهر كاملاً
+    await flick(region, 330, 410);
+    expect(document.querySelector('.mds-month-grid--collapsed')).toBeNull();
+    expect(document.querySelectorAll('.mds-month-week').length).toBe(5);
+    expect(window.localStorage.getItem('micro-sim:orders-collapse')).toBe('month');
+  });
+
+  test('القرار 73أ (نمط One UI): السحب على الشريط نفسه يطوي ويعيد — touch-action: pan-x يحجز الإيماءة', async () => {
+    await ownerOrders();
+    const strip = document.querySelector('.sim-month-strip') as HTMLElement;
+    expect(strip).toBeTruthy();
+    // touch-action: pan-x على الشريط — الإيماءة العمودية للمكوّن والصفحة
+    // تتمرر من المحتوى وحده
+    expect(strip.style.touchAction).toBe('pan-x');
+    await flick(strip, 400, 320);
+    expect(document.querySelector('.mds-month-grid--collapsed')).toBeTruthy();
+    await flick(strip, 320, 410);
+    expect(document.querySelector('.mds-month-grid--collapsed')).toBeNull();
+  });
+
+  test('pointercancel يُعامل رفعاً: القذفة المسروقة من تمرير المتصفح تُقيَّم من آخر موضع تتبعته', async () => {
+    await ownerOrders();
+    const strip = document.querySelector('.sim-month-strip') as HTMLElement;
+    // لمسة على الشريط ألغاها المتصفح بعد تجاوز العتبة — التقييم من
+    // آخر move لا من الإلغاء (المتصفح لا يعدل clientY)
+    flickRaw(strip, [400, 370, 350], 'cancel');
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 80));
+    });
+    expect(document.querySelector('.mds-month-grid--collapsed')).toBeTruthy();
+  });
+
+  test('مقبض الطي والقذفة من بوابة واحدة: ضغطة المقبض تكتب التخزين نفسه', async () => {
+    await ownerOrders();
+    const handle = document.querySelector('[data-ds-check="month-grid-collapse"]') as HTMLElement;
+    await press(handle);
+    expect(document.querySelector('.mds-month-grid--collapsed')).toBeTruthy();
+    expect(window.localStorage.getItem('micro-sim:orders-collapse')).toBe('week');
+  });
+
+  test('القذفة العمودية وحدها — التمرير البطيء (بلا سرعة) لا يطوي شيئاً', async () => {
+    await ownerOrders();
+    const region = document.querySelector('.sim-ord-day-region') as HTMLElement;
+    // انجرار عمودي لكن مسافته دون العتبة: لا طي
+    fireEvent.pointerDown(region, { pointerId: 7, clientX: 200, clientY: 400 });
+    fireEvent.pointerMove(region, { pointerId: 7, clientX: 200, clientY: 390 });
+    fireEvent.pointerUp(region, { pointerId: 7, clientX: 200, clientY: 385 });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 60));
+    });
+    expect(document.querySelector('.mds-month-grid--collapsed')).toBeNull();
+    // أفقي (سحب OrderRow): لا طي
+    fireEvent.pointerDown(region, { pointerId: 7, clientX: 100, clientY: 400 });
+    fireEvent.pointerUp(region, { pointerId: 7, clientX: 160, clientY: 398 });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 60));
+    });
+    expect(document.querySelector('.mds-month-grid--collapsed')).toBeNull();
+  });
+
+  test('R4-5 + R2-A13: لا صف يتيم للتبديل في القائمة — الزر في نهاية صف الأفعال نفسه', async () => {
+    await ownerOrders();
+    await switchView('list');
+    // الصف اليتيم حُذف
+    expect(document.querySelector('.sim-view-toggle-row')).toBeNull();
+    // والزر موجود داخل صف الأفعال
+    const actionsRow = document.querySelector('.sim-actions-row') as HTMLElement;
+    expect(actionsRow).toBeTruthy();
+    const toggle = screen.getByRole('button', { name: 'اعرض كتقويم' });
+    expect(actionsRow.contains(toggle)).toBe(true);
+  });
+
+  test('R4-6: العدد لا يتكرر — رأس اليوم المحدد (اليوم) تسمية التاريخ وحدها وعدد اليوم يقرأه سطر L6', async () => {
+    await ownerOrders();
+    const head = document.querySelector('.sim-ord-day-head') as HTMLElement;
+    expect(head).toBeTruthy();
+    // اليوم المحدد هو «اليوم»: لا عدد في الرأس (سطر L6 فوق يحمله)
+    expect(head.querySelector('.sim-ord-day-head__count')).toBeNull();
+    expect(head.textContent).toContain('27/11');
+    // سطر L6 يحمل العدد
+    const l6 = document.querySelector('[data-ds-signal-line="l6-today"]') as HTMLElement;
+    expect(l6).toBeTruthy();
+    expect(l6.textContent).toContain('2');
+  });
+});

@@ -126,6 +126,26 @@ class Audit:
         el.click(delay=hold)  # pointerdown + hold + pointerup → long-press fires
         time.sleep(0.2)
 
+    def flick_y(self, sel, label, dy):
+        """القرار 73أ: قذفة عمودية على منطقة — نفس مسار pointerdown→move→up
+        الذي يغذي سحب الشرائح أعلاه (لمسة بمسار سريع على المحرك نفسه)؛
+        dy موجب لأسفل وسالب لأعلى. تصل أحداثها React onPointerMove/Up
+        فتنطلق قذفة الطي في «الطلبات» بشرطها نفسه (عمودية غالبة + عتبة 32)."""
+        scoped = f".sim-screen-layer:not(.sim-screen-layer--leaving) {sel}"
+        el = self.page.locator(scoped).first
+        if el.count() == 0:
+            el = self.page.locator(sel).first
+        el.scroll_into_view_if_needed()
+        el.wait_for(state="visible", timeout=5000)
+        box = el.bounding_box()
+        x = box["x"] + box["width"] / 2
+        y0 = box["y"] + box["height"] / 2
+        self.page.mouse.move(x, y0)
+        self.page.mouse.down()
+        self.page.mouse.move(x, y0 + dy, steps=3)
+        self.page.mouse.up()
+        time.sleep(0.25)
+
     def fill(self, sel, text):
         el = self.page.locator(sel).first
         el.scroll_into_view_if_needed()
@@ -695,6 +715,26 @@ def main():
                 "اليوم ذو المواعيد بمدة بلا خط ساعات (قرار 2026-12-08)",
                 f"طلبات 27/11 صفوف OrderRow تحته ({today_rows}) · لا DayTimeline ({no_timeline})",
                 today_rows >= 1 and no_timeline == 0,
+            )
+            # القرار 73أ (العين الجديدة، 2026-12-18): السحب لأعلى على منطقة
+            # قائمة اليوم المحدد يطوي الشهر إلى صف أسبوع ثابت (أسبوع اليوم
+            # المحدد)، والسحب لأسفل يعيده — بحركة من رموز الحركة.
+            a.flick_y('.sim-month-strip', "قذفة لأعلى على شريط الشهر — طي الشهر (73أ)", -70)
+            collapsed_grid = a.count('.mds-month-grid--collapsed')
+            collapsed_weeks = a.count('.mds-month-grid--collapsed .mds-month-week')
+            a.record(
+                "الطلبات",
+                "قذفة لأعلى تطوي الشهر إلى صف أسبوع (القرار 73أ)",
+                f"الشبكة مطوية ({collapsed_grid}) · أسبوع واحد ظاهر ({collapsed_weeks})",
+                collapsed_grid == 1 and collapsed_weeks == 1,
+            )
+            a.flick_y('.sim-month-strip', "قذفة لأسفل على الشريط المطوي — إعادة الشهر (73أ)", 80)
+            open_weeks = a.count('.mds-month-grid:not(.mds-month-grid--collapsed) .mds-month-week')
+            a.record(
+                "الطلبات",
+                "قذفة لأسفل تعيد الشهر كاملاً (القرار 73أ)",
+                f"أسابيع الشهر ظاهرة ({open_weeks})",
+                open_weeks == 5,
             )
             # بلاطة «اعرض كقائمة» في نهاية المبدّل: القائمة أجندة من اليوم.
             a.tap('[aria-label="اعرض كقائمة"]', "بلاطة «اعرض كقائمة»")
