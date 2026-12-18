@@ -34,7 +34,7 @@ import { MK, isJordanianPhone, marketCardProps, unitOfForm, unitSingular, unitWi
 import { marketUnitById } from '../../data/marketData';
 import { marketCategoryById } from '../../data/marketCategories';
 import type { ListingDraft } from '../../state/types';
-import { AddIcon, InfoIcon, ToneWaitingIcon } from '@micro/ds';
+import { AddIcon, InfoIcon, Money, ToneWaitingIcon } from '@micro/ds';
 
 /** خطأ الحقل. */
 interface FieldError {
@@ -364,7 +364,8 @@ export function ListingEditorScreen() {
                   {d.options.map((o, i) => (
                     <p key={o.name} className="sim-market-option">
                       <span className="sim-market-option__name">{o.name}</span>
-                      <span>{(o.price / 1000).toFixed(3)} د</span>
+                      {/* R4-49: سعر الخيار بالدينار العشري عبر Money — لا قسمة يدوية. */}
+                      <Money value={o.price} mode="detailed" />
                       <button type="button" onClick={() => setOptionSheet(i)}>
                         عدّل
                       </button>

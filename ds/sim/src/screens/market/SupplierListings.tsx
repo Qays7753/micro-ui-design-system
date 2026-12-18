@@ -72,13 +72,13 @@ function tabCounts(mine: readonly MarketListing[]) {
   };
 }
 
-/** سطر السعر بصيغة البطاقة (3.4). */
-function priceCaption(l: MarketListing): string {
+/** سطر سعر الصف عبر نظام المال (3.4 وR4-50): جزء caption من OrderRow
+ * يرسم Money — الفاصل الآلاف والعزل وفجوة الوحدة من المكتبة، بعد أن
+ * صار المبلغ ديناراً عشرياً جاهزاً (R4-49). */
+function priceCaptionPart(l: MarketListing): string | { label?: string; money: number; mode: 'detailed' } {
   const p = cardPriceLine(l);
   if (p.byRequest) return MK.price.byRequest;
-  const amount = p.amount != null ? `${(p.amount / 1000).toFixed(3)} د` : '';
-  if (p.prefix) return p.unit ? `${p.prefix} ${amount} / ${p.unit}` : `${p.prefix} ${amount}`;
-  return p.unit ? `${amount} / ${p.unit}` : amount;
+  return { label: p.prefix, money: p.amount ?? 0, mode: 'detailed' };
 }
 
 export function SupplierListingsScreen() {
@@ -249,7 +249,7 @@ export function SupplierListingsScreen() {
                   <OrderRow
                     key={l.id}
                     label={l.title}
-                    caption={[priceCaption(l), MK.details.listingNo(l.id)]}
+                    caption={[priceCaptionPart(l), MK.details.listingNo(l.id)]}
                     leading={<EntityMark src={coverUrl(l)} size="lg" />}
                     status={{
                       label: meta?.label ?? '',

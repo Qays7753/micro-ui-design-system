@@ -189,6 +189,16 @@
   transition-duration: calc(var(--mds-motion-exit-lg) * var(--mds-motion-driver-factor));
 }
 
+/* R2-A2 (العين الجديدة؛ قرار المنسّق التنفيذي): the focus-landing
+   CONTAINER paints no ring. The panel opens by a TOUCH, focus() lands
+   on this container for the reader's announcement — a Chromium
+   :focus-visible match there would wrap the WHOLE panel in the keyboard
+   ring. The container is never a Tab target (tabIndex=-1), so the
+   keyboard path keeps its rings on the real focusables inside. */
+.mds-side-panel-panel:focus-visible {
+  outline: none;
+}
+
 .mds-side-panel--driver.mds-side-panel--returning .mds-side-panel-panel {
   transition-duration: calc(var(--mds-motion-duration-md) * var(--mds-motion-driver-factor));
 }

@@ -32,6 +32,7 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { MK, applyMarketFilters, categoryIcon, locationSearchText, normalizeMarketText, unitOfForm } from './marketParts';
+import { formatMoney, getMoneyTexts } from '@micro/ds';
 import { MARKET_CATEGORIES, marketCategoryById } from '../../data/marketCategories';
 import { MARKET_CITIES, MARKET_CITY_NAMES } from '../../data/marketLocations';
 import { MARKET_UNITS } from '../../data/marketData';
@@ -780,8 +781,11 @@ function MoreSheet({ id, onDismiss }: { id?: string; onDismiss: () => void }) {
 function shareTextOf(id: string | null, listings: { title: string; id: string; pricing: string; price?: number; unit?: string }[]): string {
   const l = listings.find((x) => x.id === id);
   if (!l) return '';
-  const price = l.pricing === 'byRequest' ? MK.price.byRequest : l.price != null ? `${(l.price / 1000).toFixed(3)} د${l.unit ? ` / ${l.unit}` : ''}` : '';
-  return `${l.title}، ${price}، على سوق Micro: https://micro.app/market/listing/${l.id}`;
+  // R4-49: السعر بالدينار العشري يمر على نظام المال نفسه (الفاصل
+  // والوحدة من formatMoney) — لا سلسلة يدوية.
+  const unitName = l.unit ? (MARKET_UNITS.find((u) => u.id === l.unit)?.one ?? l.unit) : '';
+  const price = l.pricing === 'byRequest' ? MK.price.byRequest : l.price != null ? `${formatMoney(l.price, { texts: getMoneyTexts() }).display}${unitName ? ` / ${unitName}` : ''}` : '';
+  return `${l.title}، ${price}، على سوق مايكرو: https://micro.app/market/listing/${l.id}`;
 }
 
 /* ── M-14: البلاغ ── */

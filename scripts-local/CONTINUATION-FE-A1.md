@@ -6,7 +6,7 @@
 > الملفات لي وحدي: ds/src/**؛ ds/sim/src/screens/owner/OrdersScreen.tsx؛ الملحق أ؛ المختبر وstandalone.html؛ DIAGNOSIS؛ تقريري. باقي الشاشات للوكلاء الآخرين الآن.
 > قبل أي إصلاح: تحقق أن البند ما زال قائماً على آخر main (المراجعة كانت على 5df20901 قبل إصلاحات 136-146 والقرار 72). ما لم يعد قائماً يُكتب «لم يعد قائماً» بالدليل.
 
-## الجزء الحالي: **0 — البيئة** (فرع coord مجلوب، الدمج إلى eaef4452 تم، هذا الملف يُرفع ثم الجزء 1)
+## الجزء الحالي: **2 — المكتبة** (ContextBar الأربعة مرفوعة؛ التالي: AgendaList ثم SidePanel ثم OrderRow ثم StatusBadge ثم Gallery ثم ListingCard ثم ObjectRow ثم AskPanel)
 
 ## حالة الجزء 0 (2026-12-18)
 - المستودع المحلي /home/z/my-project (لا استنساخ ولا reset ولا checkout ولا stash drop). git status نظيف على 44d3a4e7، ثم fetch لفرع coord (origin/coord) ودمج origin/main إلى **eaef4452**.
@@ -20,10 +20,10 @@
 | # | البند | الملف | الوصف | الحالة |
 |---|---|---|---|---|
 | 1 | القرار 73 | الملحق أ | يُنسخ حرفياً من MERGED-FRESH-EYES.md بعد القرار 72 وبصيغة الجدول نفسها | مفتوح |
-| 2 | R2-S1 = R4-1 (×2) | ds/src/components/ContextBar | العدسة دائمة في مربع الشريط — شرط الإخفاء يقيس العرض الطبيعي للاسم لا المتاح (iconHidden على الأسماء القصيرة كلها) | مفتوح |
-| 3 | R2-S2 = R4-2 (×2) | ds/src/components/ContextBar | ستارة البحث تتلاشى برموز الحركة (motion.duration-xs/ease-micro دخولاً وmotion-exit خروجاً) — bلا transition اليوم | مفتوح |
-| 4 | R2-S3 | ds/src/components/ContextBar | زر مسح واحد: كتم ✕ المتصفح الأصلية لحقل type=search — يبقى زر المكتبة وحده | مفتوح |
-| 5 | R4-3 | ds/src/components/ContextBar | حالة أولى إرشادية عند فتح البحث الخالي (فرع idle بلا محتوى اليوم: showPanel يمنع اللوحة حتى أول حرف) | مفتوح |
+| 2 | R2-S1 = R4-1 (×2) | ds/src/components/ContextBar | العدسة دائمة — عقدها الجديد: تُخفى فقط عند القصّ الفعلي (scrollWidth > clientWidth) وترجع بهستيريسا (مساحة الأيقونة 20+فجوة 8) | **مُصلح — مع الاختبارات، يُرفع الآن** |
+| 3 | R2-S2 = R4-2 (×2) | ds/src/components/ContextBar | ستارة البحث تتلاشى: دخول duration-xs/ease-micro وخروج exit-xs/ease-exit على صنف --closing أثناء عكس clip الحقل | **مُصلح — مع الاختبارات، يُرفع الآن** |
+| 4 | R2-S3 | ds/src/components/ContextBar | زر مسح واحد: كتم ✕ المتصفح (::-webkit-search-cancel-button بلا مظهر) — زر المكتبة وحده | **مُصلح — يُرفع الآن** |
+| 5 | R4-3 | ds/src/components/ContextBar | حالة أولى إرشادية: سطر «اكتب للبحث في {screen} — تظهر النتائج هنا مع الكتابة.» حين لا عمليات ولا نتائج | **مُصلح — مع الاختبارات، يُرفع الآن** |
 | 6 | R2-S4 | ds/src/components/AgendaList | رأس الأجندة اللاصق تحت ستارة البحث: z-index من --mds-layer-bars (20) إلى --mds-layer-sticky (10) | مفتوح |
 | 7 | R2-A2 + R2-C4 | ds/src/components/SidePanel + Sheet | هبوط التركيز على حاوية اللوحة/الورقة (tabIndex=-1 بلا حلقة مرئية عند اللمس) بدل العنوان المسمّى — قرار تنفيذي من المنسّق | مفتوح |
 | 8 | R2-B1 | ds/src/components/OrderRow | انضباط الالتفاف: العنوان كامل السطر ثم الشارة تلتف — لا قصّ مبكر مع سطر شبه فارغ | مفتوح |
