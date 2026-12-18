@@ -488,4 +488,68 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
     const lastQuestion = conv.querySelectorAll('.mds-ask-user-message');
     expect(lastQuestion.length).toBe(4);
   });
+
+  it('القرار 74(ج) — the keyboard: the writing box follows the board\'s edge (the visualViewport inset on the box\'s margin), a tap on inert conversation text never blurs the field, a suggestion keeps its own path, and a deliberate downward swipe closes the board', () => {
+    const realViewport = window.visualViewport ?? null;
+    Object.defineProperty(window, 'visualViewport', {
+      value: {
+        height: window.innerHeight - 300,
+        offsetTop: 0,
+        scale: 1,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      } as unknown as VisualViewport,
+      configurable: true,
+      writable: true,
+    });
+    try {
+      const { container } = render(
+        <AskPanel label="المالية · مالك" onDismiss={() => {}}>
+          <AskUserMessage label="كم الداخل؟" />
+          <AskAnswer suggestions={['وكم الخارج؟']} onSuggestion={() => {}}>
+            <p>الداخل مرتفع هذا الأسبوع.</p>
+          </AskAnswer>
+        </AskPanel>,
+      );
+      // (ج) the box rides the board's edge: the inset = the visual
+      // viewport's missing height (300 here) on the writing area's end.
+      const writing = container.querySelector('.mds-ask-panel-writing') as HTMLElement;
+      expect(writing.style.marginBlockEnd).toBe('300px');
+      // (ج) the tap on INERT text: the press's default is prevented so
+      // the board never closes (the real-device keyboard timing stays
+      // the owner's eye check; the guard IS the automatable contract).
+      const inertP = container.querySelector('.mds-ask-answer-body p') as HTMLElement;
+      const inertEvt = new window.Event('pointerdown', { bubbles: true, cancelable: true });
+      inertP.dispatchEvent(inertEvt);
+      expect(inertEvt.defaultPrevented).toBe(true);
+      // (ج) interactive children keep their own path: a suggestion's
+      // press is never guarded.
+      const chip = container.querySelector('.mds-ask-suggestion') as HTMLElement;
+      const chipEvt = new window.Event('pointerdown', { bubbles: true, cancelable: true });
+      chip.dispatchEvent(chipEvt);
+      expect(chipEvt.defaultPrevented).toBe(false);
+      // (ج) the deliberate downward touch swipe (≥ the gesture overdrag
+      // bar, 24) blurs the field: the board closes.
+      const conv = container.querySelector('.mds-ask-panel-conversation') as HTMLElement;
+      const field = container.querySelector('.mds-ask-panel-field') as HTMLTextAreaElement;
+      field.focus();
+      expect(document.activeElement).toBe(field);
+      fireEvent.pointerDown(conv, { pointerType: 'touch', clientY: 100 });
+      fireEvent.pointerMove(conv, { pointerType: 'touch', clientY: 124 });
+      expect(document.activeElement).not.toBe(field);
+      // and a shallow drift (under the bar) keeps the board.
+      field.focus();
+      expect(document.activeElement).toBe(field);
+      fireEvent.pointerDown(conv, { pointerType: 'touch', clientY: 100 });
+      fireEvent.pointerMove(conv, { pointerType: 'touch', clientY: 110 });
+      fireEvent.pointerUp(conv, { pointerType: 'touch' });
+      expect(document.activeElement).toBe(field);
+    } finally {
+      Object.defineProperty(window, 'visualViewport', {
+        value: realViewport,
+        configurable: true,
+        writable: true,
+      });
+    }
+  });
 });

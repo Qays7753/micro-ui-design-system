@@ -33,6 +33,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { AskSymbolIcon, CloseIcon, HistoryIcon, SendIcon, StopIcon } from '../../icons';
 import { motionReduced } from '../../motion/motion-level';
+import { useVisualViewport } from '../../lib/use-visual-viewport';
+import { getToken } from '../../tokens/tokens';
 import { AskContextChip } from '../AskContextChip/index';
 import { IconButton } from '../IconButton/index';
 import { InlineBanner } from '../InlineBanner/index';
@@ -93,6 +95,19 @@ export function AskPanel({
    * the spacer's size (the honest clamp — the reader's answer text
    * stays on screen; only the seat above it may slide toward the
    * K2.3 bottom glue the completed conversation returns to). */
+  /* Decision 74(ج) — the keyboard: the writing box follows the
+   * keyboard's edge through the visual viewport (the layout viewport
+   * extends beneath the board; ActionBar's own 27.4 channel), and a
+   * reader who was at the bottom keeps the last message visible above
+   * the box when the board opens. Tapping the conversation's inert
+   * text never closes the board (the press's focus shift is
+   * prevented); a deliberate DOWNWARD swipe (the gesture token's own
+   * overdrag bar) closes it — the field blurs. The real-board timing
+   * on a physical device stays the owner's eye check. */
+  const viewport = useVisualViewport();
+  const keyboardInset = viewport.keyboardHeight > 0 ? viewport.keyboardHeight : 0;
+  const atBottom = useRef(true);
+  const swipeDown = useRef<{ y: number; active: boolean }>({ y: 0, active: false });
 
   // K2.1 (A13): the screen depth is the panel's ONLY presentation.
   // The welcome: ONE cycle per OPEN (the element mounts with the panel;
@@ -167,6 +182,69 @@ export function AskPanel({
       conv.scrollTop = target;
     }
   });
+
+  /* (ج) — the board opening over the reading area: if the user was at
+   * the bottom, pin the conversation's new bottom so the last message
+   * stays visible above the following box. A LAYOUT effect placed
+   * BEFORE the flag's own refresh: it must read the PRE-shrink flag
+   * (the flag's updater below re-measures after this pin lands).
+   * Engines that clamp the shrunken range at once find the pin a
+   * no-op; engines that clamp lazily get it from us. */
+  useLayoutEffect(() => {
+    const conv = conversationRef.current;
+    if (!conv || keyboardInset <= 0 || !atBottom.current) return;
+    const target = Math.max(0, conv.scrollHeight - conv.clientHeight);
+    if (conv.scrollTop >= target - 1) return;
+    if (typeof conv.scrollTo === 'function') {
+      conv.scrollTo({ top: target, behavior: 'auto' });
+    } else {
+      conv.scrollTop = target;
+    }
+  }, [keyboardInset]);
+
+  /* (ج) — the bottom-reader flag, refreshed on every layout pass AFTER
+   * the pin above: at the board's open it still carries the PRE-shrink
+   * reading while the pin consumes it. */
+  useLayoutEffect(() => {
+    const conv = conversationRef.current;
+    if (!conv) return;
+    atBottom.current = conv.scrollTop + conv.clientHeight >= conv.scrollHeight - 1;
+  });
+
+  /* (ج) — a tap on the conversation's INERT text never blurs the field
+   * (the board stays); interactive children — suggestions, nav cards,
+   * the copy row — keep their own focus path. tabindex="-1" containers
+   * (the sheet panel's own programmatic-focus node) are NOT user
+   * controls and never swallow the guard. The same press arms the
+   * swipe tracker (touch alone). */
+  const guardConversationPress = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') swipeDown.current = { y: e.clientY, active: true };
+    const el = e.target as HTMLElement;
+    if (
+      el.closest(
+        'button, a, input, textarea, select, [role="button"], [tabindex]:not([tabindex="-1"])',
+      )
+    ) {
+      return;
+    }
+    e.preventDefault();
+  };
+
+  /* (ج) — a deliberate downward TOUCH swipe on the conversation closes
+   * the board: the field blurs once the gesture crosses the overdrag
+   * bar (the Sheet's own gesture token — one intent bar for the app);
+   * pointer events carry it so every engine synthesizes it honestly. */
+  const onConversationPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!swipeDown.current.active || e.pointerType !== 'touch') return;
+    const dy = e.clientY - swipeDown.current.y;
+    if (dy >= getToken('motion.gesture.overdrag-max')) {
+      swipeDown.current.active = false;
+      if (document.activeElement === field.current) field.current?.blur();
+    }
+  };
+  const onConversationPointerUp = () => {
+    swipeDown.current.active = false;
+  };
 
   const send = () => {
     if (!text.trim() || state === 'offline') return;
@@ -254,6 +332,10 @@ export function AskPanel({
         </div>
         <div
           ref={conversationRef}
+          onPointerDown={guardConversationPress}
+          onPointerMove={onConversationPointerMove}
+          onPointerUp={onConversationPointerUp}
+          onPointerCancel={onConversationPointerUp}
           className={[
             'mds-ask-panel-conversation',
             /* R4-9 (العين الجديدة): the empty conversation distributes its
@@ -278,7 +360,10 @@ export function AskPanel({
             to quality.ask-input-max-lines inside, and the trailing
             button flips empty→mic (VoiceInput), text→send (terracotta
             fill), busy→stop. Send by press alone; Enter a newline. */}
-        <div className="mds-ask-panel-writing">
+        <div
+          className="mds-ask-panel-writing"
+          style={keyboardInset > 0 ? { marginBlockEnd: `${keyboardInset}px` } : undefined}
+        >
           <div className="mds-ask-panel-box" data-ask-recording={recording || undefined}>
             <textarea
               ref={field}
