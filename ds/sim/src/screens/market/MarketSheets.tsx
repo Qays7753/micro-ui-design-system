@@ -676,6 +676,18 @@ function LoginSheet({ id, onDismiss }: { id: string; onDismiss: () => void }) {
         <Button variant="primary" onPress={() => { dispatch({ type: 'role/guestLogin' }); onDismiss(); }}>
           تابع
         </Button>
+        {/* R4-47: مسار إنشاء الحساب في وجه الدخول نفسه — نمط بوابة دليل
+            السائقين (V-03) بالحرف: يفتح «كيف تريد استعمال مايكرو؟» (G-01)
+            قبل أي شيء (خطة 1.4)، والورقة تُغلق خلفه. */}
+        <Button
+          variant="text"
+          onPress={() => {
+            dispatch({ type: 'ui/navigate', screen: 'usageChoice', kind: 'forward' });
+            onDismiss();
+          }}
+        >
+          {MK.login.createAccount}
+        </Button>
       </div>
     </Sheet>
   );
