@@ -248,6 +248,9 @@ export const MK = {
   mine: {
     title: 'إعلاناتي',
     startTitle: 'ابدأ البيع في السوق.',
+    // R4-39: فعل بطاقة البدء صادق — يفتح بيانات المورد (الخطوة الأولى
+    // للبيع) لا محرر الإعلان مباشرة.
+    startCta: 'ابدأ البيع',
     start1: 'اعرض ما تبيعه لأصحاب المشاريع في الأردن.',
     start2: 'يتواصلون معك مباشرة باتصال أو واتساب.',
     start3: 'ترى كم شخصاً شاهد إعلانك وتواصل معك.',
@@ -267,6 +270,8 @@ export const MK = {
   vendor: {
     title: 'بيانات المورد',
     body: 'تظهر على كل إعلاناتك.',
+    // R4-39: سياق أول مرة — لماذا يُسأل عن اسمه ونوعه قبل الإعلان.
+    bodyFirst: 'قبل أول إعلان: تظهر بياناتك على كل إعلاناتك.',
     nameField: 'الاسم المعروض',
     nameHelp: 'اسم نشاطك أو اسمك.',
     nameError: 'اكتب اسماً من حرفين على الأقل.',
@@ -468,13 +473,18 @@ export function categoryIcon(id: string, size: 14 | 16 | 20 | 24 = 24): ReactNod
 /* ── ساعة الإعلان: رتبة الوقت للترتيب وفلتر النشر ── */
 const RECENT_ORDER: readonly string[] = ['الآن', 'منذ دقيقة', 'منذ ساعة', 'منذ ساعتين', 'منذ 3 ساعات', 'منذ 4 ساعات', 'منذ 5 ساعات', 'منذ 6 ساعات'];
 
-function postedRank(postedAt: string): number {
+/** R4-37: رتبة الوقت نسبياً (الأحدث أصغر) — مرتبة «إعلاناتي» الزمني
+ * نفسه الذي ترتب به شبكة «أحدث الإعلانات»، مرصودة للشاشات. */
+export function postedRank(postedAt: string): number {
   const r = RECENT_ORDER.indexOf(postedAt);
   if (r >= 0) return r;
   if (postedAt === 'أمس') return 10;
   if (postedAt.startsWith('منذ يومين')) return 11;
-  const days = Number.parseInt(postedAt.replace(/[^\d]/g, ''), 10);
-  if (postedAt.includes('يوم') && Number.isFinite(days)) return 10 + days;
+  const days = Number.parseInt(postedAt.replace(/[^٠-٩0-9]/g, ''), 10);
+  // R4-37: «يوم» و«يوماً» و«يومين» والجمع «أيام» كلها أيام النسب
+  // (كان الجمع «منذ 4 أيام» يسقط إلى خانة التواريخ 30 فيتقدم عليها ما
+  // هو أقدم منه) — والأرقام العربية تُقرأ أيضاً.
+  if ((postedAt.includes('يوم') || postedAt.includes('أيام')) && Number.isFinite(days)) return 10 + days;
   if (postedAt.includes('أسبوع')) return 20;
   if (postedAt.includes('شهر')) return 32;
   return 30; // تاريخ

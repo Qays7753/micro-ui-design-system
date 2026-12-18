@@ -922,7 +922,8 @@ function VendorSheet({ onDismiss }: { onDismiss: () => void }) {
   return (
     <Sheet label={MK.vendor.title} onDismiss={onDismiss} variant="full">
       <div className="sim-login-sheet">
-        <p className="sim-login-sheet__body">{MK.vendor.body}</p>
+        {/* R4-39: أول مرة تحمل سياق «قبل أول إعلان» — لماذا تُطلب البيانات. */}
+        <p className="sim-login-sheet__body">{v.termsAccepted ? MK.vendor.body : MK.vendor.bodyFirst}</p>
         <TextField label={MK.vendor.nameField} value={name} onChange={setName} caption={nameError ?? MK.vendor.nameHelp} state={nameError ? 'error' : 'idle'} />
         <Radio label="نوع المورد" items={MK.vendor.kinds.map((k) => ({ value: k, label: k }))} value={kind} onChange={setKind} />
         {!v.termsAccepted ? (

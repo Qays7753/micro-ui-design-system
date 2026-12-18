@@ -236,6 +236,12 @@
   font-weight: 600;
   margin: 0;
 }
+/* R4-16: الفعل الوحيد في صف أفعال إعلاناتي يُمدد بعرض الصف (P6.1 —
+   «الفرد الوحيد يتمدد»)، فلا يجلس وحده بثلثي الصف شارداً. */
+.sim-market-mine .sim-actions-row > .mds-button:only-child,
+.sim-market-start .sim-actions-row > .mds-button:only-child {
+  flex: 1;
+}
 .sim-market-verify-badge {
   display: inline-flex;
   align-items: center;
