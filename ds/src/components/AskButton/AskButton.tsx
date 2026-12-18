@@ -17,7 +17,11 @@
  *   resize; 200% changes the effective room as much as the width
  *   does). The label FOLDS after the app drops showLabel (§2-3:
  *   exit.sm on the label alone; the app owns the «it happened»
- *   memory).
+ *   memory). Decision 74(أ) (18/12): the tile rides the SYMBOL ALONE
+ *   from day one — showLabel=false ALWAYS, the K1.5 tip alone
+ *   identifies it — replacing «label until the first open» in
+ *   MOTION-ADDENDUM 1.1 §2. The option and its fold STAY (a library
+ *   capability with its own states/tests); no host arms them anymore.
  * - Press ح02 on the WHOLE tile (scale 0.96 + surface-pressed, the
  *   8px move cancel — usePress); long-press = direct voice recording
  *   (9.1); Enter/Space fire the press too (23.2).

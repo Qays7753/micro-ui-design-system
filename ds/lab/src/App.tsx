@@ -428,9 +428,10 @@ export function App() {
   const marketListings = ['طحين أبيض 50 كغ', 'خبز عربي 10 أرغفة', 'سميد ناعم 25 كغ'];
   const [askOpen, setAskOpen] = useState(false);
   const [askText, setAskText] = useState('');
-  /* The repair round, item 8: the labeled capsule's own memory (§2-2 —
-     showLabel until the first Ask open) and the invite's arm (§3) — both
-     are the APP's state, exactly as the host owns them in production. */
+  /* Decision 74(أ): the app never arms the label anymore — icon alone
+     from day one. askLabelShown stays the FOLD MOTION's own stage lever
+     (§2-3's capability specimen, its row says so), and the invite's arm
+     (§3) stays the app's state exactly as the host owns it. */
   const [askLabelShown, setAskLabelShown] = useState(true);
   const [askInviteArmed, setAskInviteArmed] = useState(false);
   /* K1.5 (A4): the tip's reason log — the host-side memory the rule
@@ -3288,11 +3289,14 @@ export function App() {
             <span className="lab-label">{t('state.unread')}</span>
             <AskButton selected onPress={() => setAskOpen(true)} />
           </div>
-          {/* the repair round, item 8: the labeled capsule (§2-2) — the
-              app stops showLabel after the first Ask open; the fold rides
-              the transition itself (§2-3). */}
+          {/* Decision 74(أ) (18/12): the tile rides the SYMBOL ALONE from
+              day one — showLabel=false ALWAYS, the K1.5 tip alone
+              identifies it — replacing «label until the first open»
+              (MOTION-ADDENDUM 1.1 §2). The staged specimen below keeps the
+              label's fold MOTION inspectable (a library capability with
+              its own states); no host flow arms it anymore. */}
           <div className="lab-row">
-            <span className="lab-label">{t('ask.stateLabeled')}</span>
+            <span className="lab-label">{t('ask.stateLabeled')} — {t('ask.foldAfterOpen')}</span>
             <AskButton
               showLabel={askLabelShown}
               onPress={() => {

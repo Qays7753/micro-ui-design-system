@@ -172,7 +172,7 @@ export function ScreenDate() {
  * يفلتر الشاشة ويعرض سطره تحت الشريط حتى المسح أو مغادرة الشاشة. */
 export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { backTo?: string; variant?: 'main' | 'sub'; title?: string; onMore?: () => void } = {}) {
   const dispatch = useSimDispatch();
-  const { notifications, role, ui, toggles, askLabelUsed } = useSim();
+  const { notifications, role, ui } = useSim();
   // S3: ربط البحث — null حين الشاشة الحالية بلا بحث (K1.3).
   const barSearch = useBarSearch(simBarSearchItems);
   // اسم الشاشة الحالية للمربع (القرار 39) — احتياط «مايكرو» (القرار 73و)
@@ -305,8 +305,10 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
             {/* ت17 — التفكير يعبر إغلاق اللوحة: الجسر يظهر التحميل على
                 الزر، ونقطة غير المقروء (4.2) بعد جواب وصل واللوحة مغلقة.
                 data-sim-ask-target: هدف طبقة الوصول ح32/ح33 (ت4).
-                ملحق 1.1: البلاطة 40 والتسمية «اسأل» (showLabel — تنطوي
-                بعد أول فتح Ask، ووضع التقييم يبقيها دائمًا)، و ح41
+                ملحق 1.1 ثم القرار 74(أ): البلاطة 40 بالرمز وحده
+                من أول يوم (showLabel=false دائماً) والتعريف بالفقاعة
+                K1.5 وحدها — حلّ محل «التسمية حتى أول فتح» في §2 (لا
+                استثناء للتقييم أيضاً)، و ح41
                 الدعوة بسلح InviteGate (الأهلية عند التقييم مُخطّاة).
                 البند 127 (القرار 35): لا «اسأل» للزائر — المرساة كلها
                 تسقط في فرعه (طبقة الوصول تعالج غيابها). */}
@@ -315,7 +317,7 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
                 <AskButton
                   selected={ui.askUnread}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
-                  showLabel={toggles.evaluation || !askLabelUsed}
+                  showLabel={false}
                   invite={ui.inviteArmed}
                   inviteAllowed={() => ui.sheet === null && ui.askPending === null}
                   onInviteEnd={() => dispatch({ type: 'invite/end', day: todayISO() })}
