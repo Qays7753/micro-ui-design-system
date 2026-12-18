@@ -210,6 +210,21 @@
   flex: none;
 }
 
+/* القرار 74(هـ) — while the inline recording plays, the VoiceInput
+   cluster (the wave + «يسجّل» + the clock + its trailing stop) takes
+   the FIELD's own place: the textarea steps out of the row (the wave
+   sits where the placeholder sat) and the actions slot stretches so
+   the cluster fills the box. Idle keeps the one-row anatomy. */
+.mds-ask-panel-box[data-ask-recording] .mds-ask-panel-field {
+  display: none;
+}
+
+.mds-ask-panel-box[data-ask-recording] .mds-ask-panel-actions {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  justify-content: flex-end;
+}
+
 /* The K2.5 trailing buttons: mic and stop ride the SAME terracotta
    fill (Decision 17); send fills brand-signal-text with an on-anchor
    icon. The 48 touch stays the IconButton's own. */

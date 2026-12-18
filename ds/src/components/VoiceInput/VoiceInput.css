@@ -91,6 +91,31 @@
   min-width: 0;
 }
 
+/* القرار 74(هـ) — the ask panel's inline presentation: while recording
+   the component turns into ONE row — the flat cluster (the wave, then
+   «يسجّل», then the clock) filling the HOST's field place, and the
+   trailing stop glued to the row's end. No bar floor of its own: the
+   host's box is the surface (AskPanel hides its textarea and seats
+   this row where the placeholder sat). Idle keeps the column so the
+   mic and any note stack as before. */
+.mds-voice-input--inline.mds-voice-input--recording {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--mds-space-8);
+  width: 100%;
+  min-block-size: var(--mds-type-body-line);
+}
+
+/* The inline cluster itself: the wave at the row's start (exactly where
+   the placeholder text began), then the live word, then the clock. */
+.mds-voice-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
 .mds-voice-note {
   color: var(--mds-color-status-problem-fg);
   margin-block-start: var(--mds-layout-field-to-help);

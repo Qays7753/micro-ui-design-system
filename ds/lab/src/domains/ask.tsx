@@ -11,7 +11,7 @@
 import { useEffect, useState } from 'react';
 import {
   AskAnswer, AskAboutThis, AskButton, AskComputedResult, AskContextChip, AskLimit, AskNavResult,
-  AskPanel, AskUserMessage, Button, ContextBar, Metric, Money, MovementRow,
+  AskPanel, AskUserMessage, Button, ContextBar, CopyIcon, Metric, Money, MovementRow,
   NotificationsButton, ObjectCard, ProjectSwitcher, Surface, ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
@@ -417,6 +417,8 @@ function AskDecision74Garden() {
     setDraft74('');
     setStreaming(true);
   };
+  const words74 = (turn: { full: string; shown: number }) =>
+    turn.shown >= turn.full.split(' ').length || turn.shown === 99;
   return (
     <div>
       {/* (د) — the rhythm by the numbers: 24 above every question
@@ -456,16 +458,72 @@ function AskDecision74Garden() {
             onSend={send74}
             onDismiss={() => {}}
           >
-            {turns74.map((turn, i) => (
-              <div key={`${turn.q}-${i}`}>
-                <AskUserMessage label={turn.q} />
-                <AskAnswer>
-                  <p>{turn.full.split(' ').slice(0, turn.shown === 99 ? undefined : turn.shown).join(' ')}</p>
-                </AskAnswer>
-              </div>
-            ))}
+            {turns74.map((turn, i) => {
+              const last74 = i === turns74.length - 1;
+              const complete74 = words74(turn);
+              /* 74(هـ) — the copy row rides the LAST COMPLETED answer
+                 ALONE and only AFTER its stream: while a newer turn
+                 plays, the previous answer is OLD (no actions anywhere);
+                 on completion «انسخ» appears with the sm-faded
+                 suggestions under the same completed answer. */
+              const actions74 = last74 && complete74 && !streaming
+                ? [{ label: ar['ask.copyAnswer'].text, icon: <CopyIcon size={20} />, onPress: () => {} }]
+                : undefined;
+              const sugg74 = last74 && complete74 && !streaming
+                ? ['كم الداخل هذا الشهر؟', 'أعلى يوم مبيعًا؟']
+                : undefined;
+              return (
+                <div key={`${turn.q}-${i}`}>
+                  <AskUserMessage label={turn.q} />
+                  <AskAnswer actions={actions74} suggestions={sugg74} onSuggestion={() => {}}>
+                    <p>{turn.full.split(' ').slice(0, turn.shown === 99 ? undefined : turn.shown).join(' ')}</p>
+                  </AskAnswer>
+                </div>
+              );
+            })}
           </AskPanel>
           <span className="lab-label">{streaming ? 'البث جارٍ' : 'اكتمال'}</span>
+        </div>
+      </div>
+      {/* (هـ) — «انسخ» (IconButton copy) under the LAST completed answer
+          ALONE (nothing under the old answers), and the suggestions'
+          first appearance fades in on motion.duration.sm. The static
+          triple keeps both contracts measurable at a glance. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">74(هـ) «انسخ» تحت آخر جواب مكتمل وحده، والاقتراحات بشفافية sm بعد اكتماله</span>
+        <div className="lab-sheet-stage" data-ds-check="ask-74-actions">
+          <AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}}>
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+            <AskAnswer>
+              <p>بعت هذا الأسبوع <Money value={1280} /> من 32 حركة.</p>
+            </AskAnswer>
+            <AskUserMessage label="وكم الخارج؟" />
+            <AskAnswer>
+              <p>الخارج طبيعي.</p>
+            </AskAnswer>
+            <AskUserMessage label="وما أعلى يوم؟" />
+            <AskAnswer
+              actions={[{ label: ar['ask.copyAnswer'].text, icon: <CopyIcon size={20} />, onPress: () => {} }]}
+              suggestions={['كم الداخل هذا الشهر؟', 'أعلى يوم مبيعًا؟', 'قارن بالأسبوع الماضي']}
+              onSuggestion={() => {}}
+            >
+              <p>الخميس بفارق واضح.</p>
+            </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      {/* (هـ/ج) — the voice wave INSIDE the field itself: press the mic
+          and the recording cluster (the wave + «يسجّل» + the clock + the
+          trailing stop) takes the field's own place — the placeholder's
+          place — never a separate bar. The panel below is live: the
+          mic, the stop, the send are all real. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">74(هـ) موجة الصوت داخل الحقل نفسه مكان النص الإرشادي — و(ج) مربع الكتابة يتبع حافة لوحة المفاتيح عبر visualViewport (على جهاز حقيقي؛ «تنتظر عين المالك»)</span>
+        <div className="lab-sheet-stage" data-ds-check="ask-74-voice">
+          <AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}}>
+            <AskUserMessage label="كم الداخل هذا الأسبوع؟" />
+            <AskAnswer>
+              <p>الداخل مرتفع قليلاً.</p>
+            </AskAnswer>
+          </AskPanel>
         </div>
       </div>
     </div>

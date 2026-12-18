@@ -1,0 +1,120 @@
+{
+  "target": "ds-lab standalone / القرار 74 (هـ)",
+  "engines": {
+    "chromium": {
+      "pass": true,
+      "static": {
+        "answers": [
+          {
+            "actions": 0,
+            "suggestions": 0
+          },
+          {
+            "actions": 0,
+            "suggestions": 0
+          },
+          {
+            "actions": 1,
+            "suggestions": 3
+          }
+        ],
+        "copyLabeled": 1
+      },
+      "during": {
+        "turns": 3,
+        "totalActions": 0,
+        "totalSuggestions": 0,
+        "lastHasActions": 0,
+        "sugAnim": null
+      },
+      "after": {
+        "turns": 3,
+        "totalActions": 1,
+        "totalSuggestions": 2,
+        "lastHasActions": 1,
+        "sugAnim": {
+          "name": "mds-ask-suggestions-in",
+          "duration": "0.2s",
+          "prop": "cubic-bezier(0.22, 1, 0.36, 1)"
+        }
+      },
+      "voiceIdle": {
+        "micLabel": "ابدأ التسجيل",
+        "fieldDisplay": "block",
+        "cluster": {
+          "exists": false
+        },
+        "bar": false,
+        "boxHasRecording": null
+      },
+      "voiceRecording": {
+        "micLabel": "أنهِ التسجيل",
+        "fieldDisplay": "none",
+        "cluster": {
+          "exists": true,
+          "bars": 5
+        },
+        "bar": false,
+        "boxHasRecording": "true"
+      }
+    },
+    "webkit": {
+      "pass": true,
+      "static": {
+        "answers": [
+          {
+            "actions": 0,
+            "suggestions": 0
+          },
+          {
+            "actions": 0,
+            "suggestions": 0
+          },
+          {
+            "actions": 1,
+            "suggestions": 3
+          }
+        ],
+        "copyLabeled": 1
+      },
+      "during": {
+        "turns": 3,
+        "totalActions": 0,
+        "totalSuggestions": 0,
+        "lastHasActions": 0,
+        "sugAnim": null
+      },
+      "after": {
+        "turns": 3,
+        "totalActions": 1,
+        "totalSuggestions": 2,
+        "lastHasActions": 1,
+        "sugAnim": {
+          "name": "mds-ask-suggestions-in",
+          "duration": "0.2s",
+          "prop": "cubic-bezier(0.22, 1, 0.36, 1)"
+        }
+      },
+      "voiceIdle": {
+        "micLabel": "ابدأ التسجيل",
+        "fieldDisplay": "block",
+        "cluster": {
+          "exists": false
+        },
+        "bar": false,
+        "boxHasRecording": null
+      },
+      "voiceRecording": {
+        "micLabel": "أنهِ التسجيل",
+        "fieldDisplay": "none",
+        "cluster": {
+          "exists": true,
+          "bars": 5
+        },
+        "bar": false,
+        "boxHasRecording": "true"
+      }
+    }
+  },
+  "pass": true
+}

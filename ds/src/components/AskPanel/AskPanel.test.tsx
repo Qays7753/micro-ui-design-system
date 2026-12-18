@@ -419,4 +419,35 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
     const q = flat.container.querySelector('.mds-ask-user-message') as HTMLElement;
     expect(q.textContent).toBe('كم الداخل هذا الأسبوع؟');
   });
+
+  it('القرار 74(هـ) — the inline voice takes the FIELD\'s place: the mic press flags the box (data-ask-recording), the stop clears it, and the field\'s placeholder steps out only while the flag rides', () => {
+    const { container } = render(<AskPanel label="المالية · مالك" onDismiss={() => {}} />);
+    const box = container.querySelector('.mds-ask-panel-box') as HTMLElement;
+    expect(box.getAttribute('data-ask-recording')).toBeNull();
+    const css = readFileSync(join(__dirname, 'AskPanel.css'), 'utf8');
+    expect(css).toMatch(/\.mds-ask-panel-box\[data-ask-recording\] \.mds-ask-panel-field\s*\{[^}]*display:\s*none/s);
+    expect(css).toMatch(/\.mds-ask-panel-box\[data-ask-recording\] \.mds-ask-panel-actions\s*\{[^}]*flex:\s*1 1 auto/s);
+    // the mic press starts the inline recording: the box carries the flag
+    // (jsdom never lays CSS out; the flag IS the swap's contract) and the
+    // VoiceInput cluster — not the bar — renders in the actions slot.
+    const mic = container.querySelector('.mds-voice-input button[aria-label]') as HTMLElement;
+    const micBtn = Array.from(container.querySelectorAll('button')).find(
+      (b) => b.getAttribute('aria-label') === ar['voice.start'].text,
+    ) as HTMLElement;
+    expect(micBtn).not.toBeNull();
+    expect(mic).not.toBeNull();
+    press(micBtn);
+    expect(box.getAttribute('data-ask-recording')).not.toBeNull();
+    expect(container.querySelector('.mds-voice-inline')).not.toBeNull();
+    expect(container.querySelector('.mds-voice-bar')).toBeNull();
+    // the trailing stop ends the recording: the flag clears, the cluster
+    // goes, and the mic returns (nothing heard keeps the field empty).
+    const stopBtn = Array.from(container.querySelectorAll('button')).find(
+      (b) => b.getAttribute('aria-label') === ar['voice.stop'].text,
+    ) as HTMLElement;
+    expect(stopBtn).not.toBeNull();
+    press(stopBtn);
+    expect(box.getAttribute('data-ask-recording')).toBeNull();
+    expect(container.querySelector('.mds-voice-inline')).toBeNull();
+  });
 });
