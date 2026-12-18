@@ -592,10 +592,19 @@ export function useBarSearch(getItems: (state: SimState) => BarSearchItem[] | nu
     setRecents(loadRecentSearches(screen));
   }
 
+  // الجزء 1أ (تدقيق R2): المطابقة بخطاف مذكّر — كانت تُحسب في كل رسم
+  // (matches.filter حي)، فكل رسم للمضيف (المخزن المشترك يرسم
+  // ContextBarShell مع كل تغيير حالة في الشاشة) يعيد الترشيح كاملاً.
+  // الخطاف هنا قبل أي return كي يبقى ترتيب الخطافات ثابتًا بين
+  // الشاشات (ببحثها وبلا بحثها) — React تشترط ذلك.
+  const q = useMemo(() => draft.trim(), [draft]);
+  const matches = useMemo(
+    () => (items && q ? items.filter((it) => it.text.includes(q)) : []),
+    [q, items],
+  );
+
   if (items === null) return null;
 
-  const q = draft.trim();
-  const matches = q ? items.filter((it) => it.text.includes(q)) : [];
   const commit = (text: string) => {
     const clean = text.trim();
     if (!clean) return;
