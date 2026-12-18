@@ -55,9 +55,11 @@
   margin-block: var(--mds-space-8);
 }
 
-/* الفلاتر السريعة (ب3: روابط تلتف في صفين). */
+/* ب3: الفلاتر السريعة (روابط تلتف في صفين) — R2-A9: إيقاع الأقسام من
+   فجوة الجسم الموحدة (layout.section-to-section) وحدها بلا هوامش
+   إضافية خارج سلّم الرموز (كانت 16/12 تتراكب فوقها فتصير 44–48). */
 .sim-market-quick {
-  margin-block: var(--mds-space-16) var(--mds-space-12);
+  margin-block: 0;
 }
 
 /* الفراغ: جملة وزر الخطوة التالية (0.7). */
@@ -281,16 +283,18 @@
   align-items: center;
   justify-content: center;
 }
+/* R2-D7: شريط تقدم المحرر بثلاثة أجزاء — فجوة وارتفاع واستدارة من
+   السلّم (كانت 4/4/2 خاماً). */
 .sim-editor-progress {
   display: flex;
-  gap: 4px;
+  gap: var(--mds-space-2);
   padding: var(--mds-space-8) var(--mds-space-16);
   background: var(--mds-color-canvas);
 }
 .sim-editor-progress__part {
   flex: 1;
-  height: 4px;
-  border-radius: 2px;
+  height: var(--mds-space-4);
+  border-radius: var(--mds-radius-full);
   background: var(--mds-color-surface-edge);
 }
 .sim-editor-progress__part.is-done {
@@ -300,7 +304,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-16);
-  padding-bottom: 120px;
+  /* R2-D7: حجز شريط فعل المحرر بصيغة M-09 نفسها (calc بالرمزين)
+     بدل 120px ثابتة تختلف عن حجز شريط التواصل بـ8. */
+  padding-bottom: calc(112px + var(--mds-safe-bottom));
 }
 .sim-editor-photos__tools {
   display: flex;
@@ -355,9 +361,8 @@
   font-weight: 600;
   margin: 0;
 }
-.sim-editor-preview__card {
-  max-width: 354px;
-}
+/* R2-D7: بطاقة المعاينة تملأ عمود المحتوى (المقيد بbreakpoint-content-max
+   من الجسم) — بلا رقم سحري 354px. */
 .sim-editor-preview__line {
   font-size: 14px;
   color: var(--mds-color-text-secondary);
@@ -408,7 +413,8 @@
   display: flex;
   align-items: center;
   gap: var(--mds-space-12);
-  padding: 14px 0;
+  /* R2-D7: الحشوة من درجات السلّم (كانت 14px خاماً). */
+  padding: var(--mds-space-12) 0;
   min-height: 48px;
   border: none;
   background: none;
