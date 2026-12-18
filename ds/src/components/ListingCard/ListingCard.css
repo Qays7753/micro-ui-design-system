@@ -384,7 +384,10 @@
 }
 
 .mds-listing-card-price-digits {
-  unicode-bidi: isolate;
+  /* the isolation rides the BDI ELEMENT itself (dir="ltr") — the CSS
+     property unicode-bidi is only partially supported on the iOS
+     Safari 16.4 browserslist target (the AmountField isolation's own
+     precedent: the element, not the property). */
   white-space: nowrap;
 }
 
