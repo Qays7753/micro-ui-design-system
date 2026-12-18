@@ -8,10 +8,10 @@
  * not on this branch: its place stays empty and is listed in REPORT-B
  * under «يُكمَّل بعد الدمج».
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AskAnswer, AskAboutThis, AskButton, AskComputedResult, AskContextChip, AskLimit, AskNavResult,
-  AskPanel, AskUserMessage, Button, ContextBar, Metric, Money, MovementRow,
+  AskPanel, AskUserMessage, Button, ContextBar, CopyIcon, Metric, Money, MovementRow,
   NotificationsButton, ObjectCard, ProjectSwitcher, Surface, ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
@@ -375,6 +375,161 @@ function AskCompose() {
   );
 }
 
+/**
+ * Decision 74 (the owner, 18/12, after Claude Design's
+ * MICRO-CONCEPTS-ASK-TOOLS-1.0): the Ask conversation's own stage —
+ * each row stages one letter of the ruling so the numbers and the
+ * behaviors stay inspectable: (د) the 24/16/12 rhythm, (ب) the send
+ * pass and the frozen stream, (هـ) «انسخ» under the last completed
+ * answer and the suggestions' sm fade, (ج) the keyboard follow, and
+ * (أ) the icon-alone tile. 360×780 states at both font steps — the
+ * lab-sheet-stage keeps every specimen measurable inline.
+ */
+function AskDecision74Garden() {
+  // (ب) the streaming specimen's own clock: one word per tick so the
+  // answer visibly GROWS in its reserved place (the frozen-scroll
+  // contract the probe measures); the send rides the panel's real
+  // onSend.
+  const [turns74, setTurns74] = useState<Array<{ q: string; full: string; shown: number }>>([
+    { q: 'كم بعت هذا الأسبوع؟', full: 'بعت هذا الأسبوع 1,280 د من 32 حركة، وأعلى يوم كان الخميس.', shown: 99 },
+    { q: 'وكم الداخل مقارنة بالشهر الماضي؟', full: 'الداخل أعلى بـ5% من الشهر الماضي.', shown: 99 },
+  ]);
+  const [draft74, setDraft74] = useState('');
+  const [streaming, setStreaming] = useState(false);
+  useEffect(() => {
+    if (!streaming) return undefined;
+    const timer = window.setInterval(() => {
+      setTurns74((prev) => {
+        const last = prev[prev.length - 1]!;
+        if (last.shown >= last.full.split(' ').length) {
+          setStreaming(false);
+          return prev;
+        }
+        return [...prev.slice(0, -1), { ...last, shown: last.shown + 1 }];
+      });
+    }, 260);
+    return () => window.clearInterval(timer);
+  }, [streaming]);
+  const send74 = (text: string) => {
+    const q = text.trim();
+    if (!q) return;
+    setTurns74((prev) => [...prev, { q, full: 'صافي هذا الأسبوع أفضل من سابقه بفارق واضح، والخميس أعلى أيامه.', shown: 0 }]);
+    setDraft74('');
+    setStreaming(true);
+  };
+  const words74 = (turn: { full: string; shown: number }) =>
+    turn.shown >= turn.full.split(' ').length || turn.shown === 99;
+  return (
+    <div>
+      {/* (د) — the rhythm by the numbers: 24 above every question
+          (layout.ask-turn-gap — the decision's new token), 16 under it
+          to its answer, 12 inside the answer's body; no time on any
+          message. Three flat turns: the probe reads the exact px. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">74(د) المسافات: 24 بين دور ودور، 16 بين السؤال وجوابه، 12 داخل الجواب — بلا وقت على أي رسالة</span>
+        <div className="lab-sheet-stage">
+          <AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}}>
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+            <AskAnswer>
+              <p>بعت هذا الأسبوع <Money value={1280} /> من 32 حركة.</p>
+              <p>أعلى يوم كان الخميس.</p>
+            </AskAnswer>
+            <AskUserMessage label="وكم الخارج؟" />
+            <AskAnswer>
+              <p>الخارج طبيعي، والصافي أفضل من الأسبوع الماضي.</p>
+            </AskAnswer>
+            <AskUserMessage label="وما أعلى يوم؟" />
+            <AskAnswer>
+              <p>الخميس بفارق واضح.</p>
+            </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      {/* (ب) — the send moment: the question appears at once, ONE pass
+          carries it to the top of the conversation area with the
+          answer's place reserved under it, and DURING the stream the
+          answer grows downward with scrollTop frozen (no scroll at
+          all). Send from the field and watch the freeze. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">74(ب) لحظة الإرسال: السؤال في الأعلى بتمريرة واحدة، والبث يكبر للأسفل بلا أي تمرير</span>
+        <div className="lab-sheet-stage" data-ds-check="ask-74-stream">
+          <AskPanel
+            label="المالية · ورشة الياسمين · مالك"
+            value={draft74}
+            onChange={setDraft74}
+            onSend={send74}
+            onDismiss={() => {}}
+          >
+            {turns74.map((turn, i) => {
+              const last74 = i === turns74.length - 1;
+              const complete74 = words74(turn);
+              /* 74(هـ) — the copy row rides the LAST COMPLETED answer
+                 ALONE and only AFTER its stream: while a newer turn
+                 plays, the previous answer is OLD (no actions anywhere);
+                 on completion «انسخ» appears with the sm-faded
+                 suggestions under the same completed answer. */
+              const actions74 = last74 && complete74 && !streaming
+                ? [{ label: ar['ask.copyAnswer'].text, icon: <CopyIcon size={20} />, onPress: () => {} }]
+                : undefined;
+              const sugg74 = last74 && complete74 && !streaming
+                ? ['كم الداخل هذا الشهر؟', 'أعلى يوم مبيعًا؟']
+                : undefined;
+              return (
+                <div key={`${turn.q}-${i}`}>
+                  <AskUserMessage label={turn.q} />
+                  <AskAnswer actions={actions74} suggestions={sugg74} onSuggestion={() => {}}>
+                    <p>{turn.full.split(' ').slice(0, turn.shown === 99 ? undefined : turn.shown).join(' ')}</p>
+                  </AskAnswer>
+                </div>
+              );
+            })}
+          </AskPanel>
+          <span className="lab-label">{streaming ? 'البث جارٍ' : 'اكتمال'}</span>
+        </div>
+      </div>
+      {/* (هـ) — «انسخ» (IconButton copy) under the LAST completed answer
+          ALONE (nothing under the old answers), and the suggestions'
+          first appearance fades in on motion.duration.sm. The static
+          triple keeps both contracts measurable at a glance. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">74(هـ) «انسخ» تحت آخر جواب مكتمل وحده، والاقتراحات بشفافية sm بعد اكتماله</span>
+        <div className="lab-sheet-stage" data-ds-check="ask-74-actions">
+          <AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}}>
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+            <AskAnswer>
+              <p>بعت هذا الأسبوع <Money value={1280} /> من 32 حركة.</p>
+            </AskAnswer>
+            <AskUserMessage label="وكم الخارج؟" />
+            <AskAnswer>
+              <p>الخارج طبيعي.</p>
+            </AskAnswer>
+            <AskUserMessage label="وما أعلى يوم؟" />
+            <AskAnswer
+              actions={[{ label: ar['ask.copyAnswer'].text, icon: <CopyIcon size={20} />, onPress: () => {} }]}
+              suggestions={['كم الداخل هذا الشهر؟', 'أعلى يوم مبيعًا؟', 'قارن بالأسبوع الماضي']}
+              onSuggestion={() => {}}
+            >
+              <p>الخميس بفارق واضح.</p>
+            </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      {/* (هـ/ج) — the voice wave INSIDE the field itself: press the mic
+          and the recording cluster (the wave + «يسجّل» + the clock + the
+          trailing stop) takes the field's own place — the placeholder's
+          place — never a separate bar. The panel below is live: the
+          mic, the stop, the send are all real. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">74(هـ) موجة الصوت داخل الحقل نفسه مكان النص الإرشادي — و(ج) مربع الكتابة يتبع حافة لوحة المفاتيح عبر visualViewport (على جهاز حقيقي؛ «تنتظر عين المالك»)</span>
+        <div className="lab-sheet-stage" data-ds-check="ask-74-voice">
+          <AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}}>
+            <AskUserMessage label="كم الداخل هذا الأسبوع؟" />
+            <AskAnswer>
+              <p>الداخل مرتفع قليلاً.</p>
+            </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const askSections: DomainSection[] = [
   { id: 'ask-context-chip', name: t('lab.h.askContextChip'), content: <AskContextChipGarden /> },
   { id: 'ask-user-message', name: t('lab.h.askUserMessage'), content: <AskUserMessageGarden /> },
@@ -385,5 +540,6 @@ export const askSections: DomainSection[] = [
   { id: 'ask-thinking', name: t('lab.h.askThinking'), content: <AskThinkingGarden /> },
   { id: 'ask-about-this', name: t('lab.h.askAboutThis'), content: <AskAboutThisGarden /> },
   { id: 'ask-panel', name: t('lab.h.askPanel'), content: <AskPanelGarden /> },
+  { id: 'ask-decision-74', name: 'القرار 74 — إيقاع الإرسال والمسافات', content: <AskDecision74Garden /> },
   { id: 'ask-compose', name: t('lab.h.askCompose'), content: <AskCompose /> },
 ];

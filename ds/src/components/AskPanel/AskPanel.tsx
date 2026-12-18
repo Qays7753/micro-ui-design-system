@@ -70,6 +70,11 @@ export function AskPanel({
   const [text, setText] = useState(value ?? '');
   const lastProp = useRef(value ?? '');
   const field = useRef<HTMLTextAreaElement>(null);
+  /* Decision 74(هـ): the inline voice recording's flag — while the mic
+   *  records, the VoiceInput cluster (the wave + «يسجّل» + the clock +
+   *  the trailing stop) takes the FIELD's own place in the box and the
+   *  textarea (with its placeholder) steps out of the row. */
+  const [recording, setRecording] = useState(false);
 
   // K2.1 (A13): the screen depth is the panel's ONLY presentation.
   // The welcome: ONE cycle per OPEN (the element mounts with the panel;
@@ -218,7 +223,7 @@ export function AskPanel({
             button flips empty→mic (VoiceInput), text→send (terracotta
             fill), busy→stop. Send by press alone; Enter a newline. */}
         <div className="mds-ask-panel-writing">
-          <div className="mds-ask-panel-box">
+          <div className="mds-ask-panel-box" data-ask-recording={recording || undefined}>
             <textarea
               ref={field}
               className="mds-ask-panel-field mds-text-field-input mds-type-body"
@@ -239,7 +244,17 @@ export function AskPanel({
                   <StopIcon size={24} />
                 </IconButton>
               ) : text.trim() === '' ? (
-                <VoiceInput value={undefined} onChange={set} disabled={state === 'offline'} />
+                /* Decision 74(هـ): the mic rides the INLINE presentation —
+                   its recording visual takes the field's own place (the
+                   wave sits where the placeholder sat), the cluster's
+                   own trailing stop at the row's end. */
+                <VoiceInput
+                  value={undefined}
+                  onChange={set}
+                  disabled={state === 'offline'}
+                  presentation="inline"
+                  onRecordingChange={setRecording}
+                />
               ) : (
                 <IconButton
                   label={t('ask.send')}

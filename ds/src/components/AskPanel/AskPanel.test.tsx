@@ -378,4 +378,76 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
     expect(css).toMatch(/\.mds-ask-panel-conversation--empty > :first-child\s*\{[^}]*margin-block-start:\s*auto/s);
     expect(css).toMatch(/\.mds-ask-panel-conversation--empty > :last-child\s*\{[^}]*margin-block-end:\s*auto/s);
   });
+
+  it('القرار 74 (د) — the turn rhythm from the tokens: 24 above every question (layout.ask-turn-gap), 16 under it to its answer, 12 inside the answer body; the container gap is zero so wrapped and flat turns measure the same; no time rides any message', () => {
+    const css = readFileSync(join(__dirname, 'AskPanel.css'), 'utf8');
+    expect(css).toMatch(/\.mds-ask-panel-conversation\s*\{[^}]*gap:\s*0/s);
+    expect(css).toMatch(
+      /\.mds-ask-panel-conversation \.mds-ask-user-message\s*\{[^}]*margin-block-start:\s*var\(--mds-layout-ask-turn-gap\)[^}]*margin-block-end:\s*var\(--mds-space-16\)/s,
+    );
+    const tokensCss = readFileSync(join(__dirname, '../../tokens/tokens.css'), 'utf8');
+    expect(tokensCss).toContain('--mds-layout-ask-turn-gap: 24px');
+    const answerCss = readFileSync(join(__dirname, '../AskAnswer/AskAnswer.css'), 'utf8');
+    expect(answerCss).toMatch(/\.mds-ask-answer-body\s*\{[^}]*gap:\s*var\(--mds-space-12\)/s);
+    // the reach: the descendant selector finds the question BOTH as a
+    // flat child and inside a host wrapper (the sim wraps its turns in
+    // .sim-ask-turn) — the same 24/16 in every app composition.
+    const flat = render(
+      <AskPanel label="المالية · مالك" onDismiss={() => {}}>
+        <AskUserMessage label="كم الداخل هذا الأسبوع؟" />
+        <AskAnswer><p>الداخل هذا الأسبوع مرتفع.</p></AskAnswer>
+        <AskUserMessage label="وكم الخارج؟" />
+        <AskAnswer><p>الخارج طبيعي.</p></AskAnswer>
+      </AskPanel>,
+    );
+    expect(flat.container.querySelectorAll('.mds-ask-panel-conversation .mds-ask-user-message').length).toBe(2);
+    const wrapped = render(
+      <AskPanel label="المالية · مالك" onDismiss={() => {}}>
+        <div>
+          <AskUserMessage label="كم الداخل هذا الأسبوع؟" />
+          <AskAnswer><p>مرتفع.</p></AskAnswer>
+        </div>
+        <div>
+          <AskUserMessage label="وكم الخارج؟" />
+          <AskAnswer><p>طبيعي.</p></AskAnswer>
+        </div>
+      </AskPanel>,
+    );
+    expect(wrapped.container.querySelectorAll('.mds-ask-panel-conversation .mds-ask-user-message').length).toBe(2);
+    // and the «no time on any message» half: the question renders its
+    // text ALONE — the history sheet is the only place that dates (K2.6).
+    const q = flat.container.querySelector('.mds-ask-user-message') as HTMLElement;
+    expect(q.textContent).toBe('كم الداخل هذا الأسبوع؟');
+  });
+
+  it('القرار 74(هـ) — the inline voice takes the FIELD\'s place: the mic press flags the box (data-ask-recording), the stop clears it, and the field\'s placeholder steps out only while the flag rides', () => {
+    const { container } = render(<AskPanel label="المالية · مالك" onDismiss={() => {}} />);
+    const box = container.querySelector('.mds-ask-panel-box') as HTMLElement;
+    expect(box.getAttribute('data-ask-recording')).toBeNull();
+    const css = readFileSync(join(__dirname, 'AskPanel.css'), 'utf8');
+    expect(css).toMatch(/\.mds-ask-panel-box\[data-ask-recording\] \.mds-ask-panel-field\s*\{[^}]*display:\s*none/s);
+    expect(css).toMatch(/\.mds-ask-panel-box\[data-ask-recording\] \.mds-ask-panel-actions\s*\{[^}]*flex:\s*1 1 auto/s);
+    // the mic press starts the inline recording: the box carries the flag
+    // (jsdom never lays CSS out; the flag IS the swap's contract) and the
+    // VoiceInput cluster — not the bar — renders in the actions slot.
+    const mic = container.querySelector('.mds-voice-input button[aria-label]') as HTMLElement;
+    const micBtn = Array.from(container.querySelectorAll('button')).find(
+      (b) => b.getAttribute('aria-label') === ar['voice.start'].text,
+    ) as HTMLElement;
+    expect(micBtn).not.toBeNull();
+    expect(mic).not.toBeNull();
+    press(micBtn);
+    expect(box.getAttribute('data-ask-recording')).not.toBeNull();
+    expect(container.querySelector('.mds-voice-inline')).not.toBeNull();
+    expect(container.querySelector('.mds-voice-bar')).toBeNull();
+    // the trailing stop ends the recording: the flag clears, the cluster
+    // goes, and the mic returns (nothing heard keeps the field empty).
+    const stopBtn = Array.from(container.querySelectorAll('button')).find(
+      (b) => b.getAttribute('aria-label') === ar['voice.stop'].text,
+    ) as HTMLElement;
+    expect(stopBtn).not.toBeNull();
+    press(stopBtn);
+    expect(box.getAttribute('data-ask-recording')).toBeNull();
+    expect(container.querySelector('.mds-voice-inline')).toBeNull();
+  });
 });

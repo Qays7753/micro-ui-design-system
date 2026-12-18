@@ -1115,6 +1115,9 @@ export const arBase = {
   'ask.stateLabeled': { kind: 'badge', text: 'بلاطة بتسمية' },
   'ask.foldAfterOpen': { kind: 'button', text: 'أوقف التسمية' },
   'ask.showLabelAgain': { kind: 'button', text: 'أعد التسمية' },
+  /* القرار 74(هـ): أفعال الجواب — «انسخ» تحت آخر جواب مكتمل وحده. */
+  'ask.actions': { kind: 'title', text: 'أفعال الجواب' },
+  'ask.copyAnswer': { kind: 'button', text: 'انسخ' },
   'ask.stateInvite': { kind: 'badge', text: 'الدعوة (ح41)' },
   'ask.armInvite': { kind: 'button', text: 'سلّح الدعوة' },
   'ask.inviteTip': { kind: 'sentence', text: 'اسأل مايكرو' },
