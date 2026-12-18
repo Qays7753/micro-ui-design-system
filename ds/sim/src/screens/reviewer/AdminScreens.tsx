@@ -36,6 +36,7 @@ import {
   ContactBar,
   ContextBar,
   DriverIcon,
+  ProfileIcon,
   TasksIcon,
   EmptyState,
   EntityMark,
@@ -245,7 +246,7 @@ export function AdminDriverRequestsScreen() {
                     <ObjectRow
                       key={a.id}
                       label={a.name}
-                      caption={`مقدّم ${a.since} · ${a.vehicleKind} · ${a.region.replace(/، /g, '،\u00A0')}`}
+                      caption={`مقدّم ${a.since}\u00A0·\u00A0${a.vehicleKind}\u00A0·\u00A0${a.region.replace(/، /g, '،\u00A0')}`}
                       trailing={
                         duplicateOf(a.phone, a.plate, state, a.id) ? (
                           <StatusBadge tone="problem" label="تكرار" />
@@ -460,7 +461,7 @@ export function AdminDriverReviewScreen() {
           <Surface>
             <div className="sim-rows">
               <ObjectRow
-                leading={<EntityMark src={photoDriver ? driverPhoto(photoDriver) : undefined} value={applicant.name} />}
+                leading={photoDriver ? <EntityMark src={driverPhoto(photoDriver)} value={applicant.name} /> : <span className="mds-empty-state-mark mds-mark-circle" aria-hidden="true"><ProfileIcon size={24} /></span>}
                 label={applicant.source === 'simApply' && state.driverApply.photo ? 'صورة شخصية مرفوعة' : applicant.source === 'simApply' ? 'بلا صورة بعد' : 'صورة شخصية'}
                 caption={applicant.source === 'simApply' && !state.driverApply.photo ? 'يمكن قبوله وإكمالها لاحقاً.' : undefined}
               />
