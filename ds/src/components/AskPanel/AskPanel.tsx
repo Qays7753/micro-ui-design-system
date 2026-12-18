@@ -29,7 +29,7 @@
  * - Screen reader: the dialog «Ask Micro»; the focus lands in the
  *   field on the first open.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { AskSymbolIcon, CloseIcon, HistoryIcon, SendIcon, StopIcon } from '../../icons';
 import { motionReduced } from '../../motion/motion-level';
@@ -75,6 +75,24 @@ export function AskPanel({
    *  the trailing stop) takes the FIELD's own place in the box and the
    *  textarea (with its placeholder) steps out of the row. */
   const [recording, setRecording] = useState(false);
+  /* Decision 74(ب): the send moment's ONE pass. The conversation
+   * container's ref + the last question the pass already carried — a
+   * pass fires when a NEW question node arrives (the host's send or a
+   * resumed conversation) and NEVER on anything else: the stream's
+   * growth, the suggestions' arrival, the actions row — none of them
+   * scrolls, so the answer grows DOWNWARD in the place reserved under
+   * the seated question (no scroll at all during the stream). */
+  const conversationRef = useRef<HTMLDivElement>(null);
+  const seatedQuestion = useRef<HTMLElement | null>(null);
+  /* Decision 74(ب) — the reserved place: while the panel is busy (the
+   * answer is pending/streaming) the conversation carries a spacer
+   * under the turns the size of its own reading area, so the last
+   * question can truly SIT at the top of the conversation area with
+   * the whole area below as the answer's reserved place. When busy
+   * ends the spacer leaves: the browser closes the scroll range by
+   * the spacer's size (the honest clamp — the reader's answer text
+   * stays on screen; only the seat above it may slide toward the
+   * K2.3 bottom glue the completed conversation returns to). */
 
   // K2.1 (A13): the screen depth is the panel's ONLY presentation.
   // The welcome: ONE cycle per OPEN (the element mounts with the panel;
@@ -117,6 +135,38 @@ export function AskPanel({
     setText(v);
     onChange?.(v);
   };
+
+  /* Decision 74(ب) — the send moment's single pass: when a NEW question
+   * node enters the conversation, ONE scroll seats it at the TOP of the
+   * conversation area (its border-box top flush with the container's
+   * content top; the 24 turn margin rides above, out of view), so the
+   * whole viewport below is the answer's reserved place. The measured
+   * top subtracts the ح37 entrance's `translate` (the layout position,
+   * not the animated one) so the seat survives the entrance; reduce
+   * motion lands the pass at once. The pass runs for the question's
+   * arrival ALONE — nothing scrolls while the answer streams (the
+   * last-question ref stays put), which is the frozen-scroll contract. */
+  useLayoutEffect(() => {
+    const conv = conversationRef.current;
+    if (!conv) return;
+    const questions = conv.querySelectorAll<HTMLElement>('.mds-ask-user-message');
+    const q = questions.length > 0 ? questions[questions.length - 1] : null;
+    if (!q || q === seatedQuestion.current) return;
+    seatedQuestion.current = q;
+    const seat =
+      q.getBoundingClientRect().top - conv.getBoundingClientRect().top + conv.scrollTop - conv.clientTop;
+    const animT = getComputedStyle(q).translate;
+    const ty = animT && animT !== 'none' ? parseFloat(animT.split(/\s+/)[1] ?? animT.split(/\s+/)[0]) || 0 : 0;
+    const target = Math.max(0, Math.min(seat - ty, conv.scrollHeight - conv.clientHeight));
+    // jsdom (the unit bench) carries no Element.scrollTo — scrollTop's own
+    // assignment is the same single pass there; every real engine rides
+    // the smooth scrollTo.
+    if (typeof conv.scrollTo === 'function') {
+      conv.scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' });
+    } else {
+      conv.scrollTop = target;
+    }
+  });
 
   const send = () => {
     if (!text.trim() || state === 'offline') return;
@@ -203,6 +253,7 @@ export function AskPanel({
           </div>
         </div>
         <div
+          ref={conversationRef}
           className={[
             'mds-ask-panel-conversation',
             /* R4-9 (العين الجديدة): the empty conversation distributes its
@@ -216,6 +267,11 @@ export function AskPanel({
             <InlineBanner tone="offline" label={t('ask.offline')} />
           ) : null}
           {children}
+          {/* Decision 74(ب) — the reserved place under the turns while
+              the answer is pending/streaming: a spacer the size of the
+              reading area itself, so the seated question owns the top
+              and the answer streams into a WHOLE area below it. */}
+          {busy ? <div className="mds-ask-panel-reserve" aria-hidden="true" /> : null}
         </div>
         {/* K2.5 (A6, Decision 17): the writing box — surface floor,
             surface-edge hairline, radius.xl, ONE row: the field grows

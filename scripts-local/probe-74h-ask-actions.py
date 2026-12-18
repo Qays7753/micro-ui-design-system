@@ -105,8 +105,14 @@ def main():
                 page.locator('[data-ds-check="ask-74-stream"] .mds-ask-panel-send').click()
                 page.wait_for_timeout(700)  # mid-stream (a word per 260ms)
                 during = page.evaluate(STREAM_JS)
-                page.wait_for_timeout(4200)  # the stream completes (13 words)
-                after = page.evaluate(STREAM_JS)
+                # poll until the stream truly completes (the longer answer
+                # takes ~9s of words) — then measure «انسخ» + the fade.
+                after = None
+                for _ in range(40):
+                    page.wait_for_timeout(400)
+                    after = page.evaluate(STREAM_JS)
+                    if after.get("totalActions") == 1 and after.get("totalSuggestions", 0) >= 1:
+                        break
 
                 # 4 — the voice wave in the field
                 voice_idle = page.evaluate(VOICE_JS)
@@ -122,7 +128,7 @@ def main():
                     and all(a.get("actions") == 0 for a in static.get("answers", [])[:-1])
                     and during.get("totalActions") == 0
                     and during.get("totalSuggestions") == 0
-                    and during.get("turns") == 3
+                    and during.get("turns") == 9
                     and after.get("totalActions") == 1
                     and after.get("lastHasActions") == 1
                     and after.get("totalSuggestions") >= 1

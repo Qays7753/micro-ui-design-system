@@ -332,6 +332,16 @@
   min-height: 0;
 }
 
+/* K2.3 + القرار 74(ب) — the ask screen's own rule (height:100%,
+   max-height:none) would strip the stage's clamp and let the specimen
+   grow past it; the ask panel NEEDS the bounded stage exactly like the
+   app's bounded window (the conversation alone scrolls — the pass's
+   seat). The stage's clamp wins for every ask specimen too. */
+.lab-sheet-stage .mds-ask-panel-sheet--screen.mds-sheet .mds-sheet-panel {
+  block-size: 480px;
+  max-block-size: 480px;
+}
+
 /* Lab-only: the specimen's honest close flow (exit motion THEN remount)
    is compressed — the remount is immediate on dismiss, so the next
    press scan never races a mid-flight enter transition. The component's

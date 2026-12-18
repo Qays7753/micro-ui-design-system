@@ -371,9 +371,9 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
     expect(plain.className).not.toContain('mds-ask-panel-conversation--empty');
   });
 
-  it('the CSS contract: the empty state centers by auto margins (the overflow-safe center), the base keeps flex-end', () => {
+  it('the CSS contract: the empty state centers by auto margins (the overflow-safe center), the base keeps the SAFE bottom glue (74ب: flex-start the moment it overflows)', () => {
     const css = readFileSync(join(__dirname, 'AskPanel.css'), 'utf8');
-    expect(css).toMatch(/\.mds-ask-panel-conversation\s*\{[^}]*justify-content:\s*flex-end/s);
+    expect(css).toMatch(/\.mds-ask-panel-conversation\s*\{[^}]*justify-content:\s*safe flex-end/s);
     expect(css).toMatch(/\.mds-ask-panel-conversation--empty\s*\{[^}]*justify-content:\s*flex-start/s);
     expect(css).toMatch(/\.mds-ask-panel-conversation--empty > :first-child\s*\{[^}]*margin-block-start:\s*auto/s);
     expect(css).toMatch(/\.mds-ask-panel-conversation--empty > :last-child\s*\{[^}]*margin-block-end:\s*auto/s);
@@ -449,5 +449,43 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
     press(stopBtn);
     expect(box.getAttribute('data-ask-recording')).toBeNull();
     expect(container.querySelector('.mds-voice-inline')).toBeNull();
+  });
+
+  it('القرار 74(ب) — the send moment: ONE pass seats a NEW question (scrollTo fires for its arrival alone, smooth); the stream\'s growth and the panel\'s own rerenders never scroll; the next question fires the next single pass', () => {
+    const threeTurns = (turns: Array<{ q: string; a: string }>) => (
+      <AskPanel label="المالية · مالك" onDismiss={() => {}}>
+        {turns.map((turn, i) => (
+          <div key={`${turn.q}-${i}`}>
+            <AskUserMessage label={turn.q} />
+            <AskAnswer><p>{turn.a}</p></AskAnswer>
+          </div>
+        ))}
+      </AskPanel>
+    );
+    const turns = [
+      { q: 'كم الداخل؟', a: 'مرتفع.' },
+      { q: 'وكم الخارج؟', a: 'طبيعي.' },
+    ];
+    const { container, rerender } = render(threeTurns(turns));
+    const conv = container.querySelector('.mds-ask-panel-conversation') as HTMLElement;
+    const scrollSpy = vi.fn();
+    conv.scrollTo = scrollSpy;
+    // jsdom's zero geometry: the seat clamps to 0 — the CONTRACT here is
+    // the pass's shape: { top: 0 }, smooth (no ancestor forced reduce).
+    scrollSpy.mockClear();
+    rerender(threeTurns([...turns, { q: 'وما أعلى يوم؟', a: 'الخميس.' }]));
+    expect(scrollSpy).toHaveBeenCalledTimes(1);
+    expect(scrollSpy).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
+    // the stream GROWS the last answer (and rerenders land with it): no
+    // new question → NO pass at all — the frozen-scroll contract.
+    const grown = [...turns, { q: 'وما أعلى يوم؟', a: 'الخميس بفارق واضح عن بقية الأيام.' }];
+    rerender(threeTurns(grown));
+    rerender(threeTurns([...grown.slice(0, -1), { q: 'وما أعلى يوم؟', a: 'الخميس بفارق واضح جداً عن كل بقية أيام الأسبوع.' }]));
+    expect(scrollSpy).toHaveBeenCalledTimes(1);
+    // the next NEW question fires exactly ONE more pass.
+    rerender(threeTurns([...grown, { q: 'وما الصافي؟', a: 'جيد.' }]));
+    expect(scrollSpy).toHaveBeenCalledTimes(2);
+    const lastQuestion = conv.querySelectorAll('.mds-ask-user-message');
+    expect(lastQuestion.length).toBe(4);
   });
 });

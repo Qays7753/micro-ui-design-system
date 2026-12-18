@@ -21,14 +21,14 @@
         "copyLabeled": 1
       },
       "during": {
-        "turns": 3,
+        "turns": 9,
         "totalActions": 0,
         "totalSuggestions": 0,
         "lastHasActions": 0,
         "sugAnim": null
       },
       "after": {
-        "turns": 3,
+        "turns": 9,
         "totalActions": 1,
         "totalSuggestions": 2,
         "lastHasActions": 1,
@@ -78,14 +78,14 @@
         "copyLabeled": 1
       },
       "during": {
-        "turns": 3,
+        "turns": 9,
         "totalActions": 0,
         "totalSuggestions": 0,
         "lastHasActions": 0,
         "sugAnim": null
       },
       "after": {
-        "turns": 3,
+        "turns": 9,
         "totalActions": 1,
         "totalSuggestions": 2,
         "lastHasActions": 1,

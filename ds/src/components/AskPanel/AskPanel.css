@@ -109,12 +109,18 @@
 }
 
 /* The conversation: scrolls alone, contained (§7.1 item 2). K2.3: the
-   conversation rides GLUED to the BOTTOM of its area — the top stays
-   quiet for reading and the answers sit right above the writing box. */
+   conversation rides GLUED to the BOTTOM of its area while it FITS —
+   and the القرار 74(ب) seat needs the honest DOCUMENT flow the moment
+   it overflows: `safe flex-end` falls back to flex-start when the
+   content no longer fits, so the overflow lands on the START side
+   (scrollable — never the unreachable END side a plain flex-end pushes
+   new content into), the seated question STAYS at its seat while the
+   streamed answer grows DOWNWARD below it, and the manual reader
+   reaches every older turn. */
 .mds-ask-panel-conversation {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: safe flex-end;
   flex: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -138,6 +144,18 @@
 .mds-ask-panel-conversation .mds-ask-user-message {
   margin-block-start: var(--mds-layout-ask-turn-gap);
   margin-block-end: var(--mds-space-16);
+}
+
+/* القرار 74 (ب) — the reserved place: while the panel is busy the
+   conversation carries a spacer under the turns the size of its own
+   reading area (min-block-size against the scroll container itself),
+   so the pass can seat the new question at the TOP of the conversation
+   area with a WHOLE area reserved below it for the answer's stream.
+   Invisible (aria-hidden in the DOM, nothing painted here), inert, and
+   gone the moment busy ends. */
+.mds-ask-panel-reserve {
+  flex: none;
+  min-block-size: 100%;
 }
 
 /* R4-9 (العين الجديدة): the EMPTY conversation is a special state — the
@@ -263,6 +281,23 @@
   border-top-left-radius: 0;
   border-top-right-radius: 0;
   padding-block-start: var(--mds-safe-top);
+}
+
+/* K2.3 + القرار 74(ب) — the screen owns its viewport: the sheet body's
+   own scroll and padding STEP ASIDE (the general Sheet keeps them —
+   ت6) so the panel is EXACTLY the body's height, the CONVERSATION alone
+   scrolls (bounded, bottom-glued, the pass's seat), and the writing
+   box rides the panel's own bottom edge (K2.5). This also kills the
+   doubled side margin (the body's 20 + the conversation's 20): the
+   screen's margins ride the conversation's padding-inline alone —
+   K2.3's «بين هامشي الشاشة». */
+.mds-ask-panel-sheet--screen.mds-sheet .mds-sheet-body {
+  padding: 0;
+  overflow: hidden;
+}
+
+.mds-ask-panel-sheet--screen.mds-sheet .mds-ask-panel {
+  block-size: 100%;
 }
 
 /* K2.1 (القرار 47's screen depth): no WRITTEN title and no handle bar.
