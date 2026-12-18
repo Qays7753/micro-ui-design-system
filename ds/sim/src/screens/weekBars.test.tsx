@@ -32,7 +32,10 @@ describe('WeekBars — الجزء 3: عمود اليوم فوق اسم يومه'
     const { container } = render(
       <WeekBars values={[30, 10, 0, 35, 170, 0, 0]} todayIndex={5} label="دخل هذا الأسبوع" ariaLabel="رسم" onAskAbout={() => {}} />,
     );
-    const [, d2, d5, d6] = bars(container);
+    const all = bars(container);
+    const d2 = all[2]!; // ثلاثاء — يوم عادي صفر الدخل
+    const d5 = all[5]!; // الجمعة — «اليوم» صفر الدخل
+    const d6 = all[6]!; // سبت — مستقبل لم يأتِ
     expect(d5.style.height).toBe('6%'); // اليوم صفر الدخل — عمود حاضر
     expect(d2.style.height).toBe('0%'); // يوم عادي صفر — صادق بلا عمود
     expect(d6.style.height).toBe('0%'); // مستقبل — لا عمود
