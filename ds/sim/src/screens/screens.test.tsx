@@ -87,7 +87,10 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('مبيعات اليوم')).toBeTruthy(); // 2.3 (P-10)
     // MAIN-SCREENS 3.3/3.5: شبكة العمليات الأربع بترتيبها و«بيع» أولًا.
     expect(screen.getByText('بيع')).toBeTruthy();
-    expect(screen.getByText('تحصيل وسداد')).toBeTruthy();
+    // R4-14: تسمية البلاطة سطر واحد — «تحصيل» — والاسم الكامل يبقى
+    //  للقارئ (aria-label البلاطة) كما في المكتبة.
+    expect(screen.getByText('تحصيل')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'تحصيل وسداد' })).toBeTruthy();
     expect(screen.getByText('مصروف')).toBeTruthy();
     expect(screen.getByText('إيداع وسحب')).toBeTruthy();
     expect(screen.queryByText('بيع أو طلب')).toBeNull(); // تسمية الصف القديمة رحلت
@@ -416,11 +419,13 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(finance).toEqual(['draft', 'overdueReceivable']);
   });
 
-  test('moneyText: the fils → Money-input string (the §5.2.3 reference values)', () => {
+  test('moneyText: the fils → Money-input string (the §5.2.3 reference values + R2-A8 comma grouping)', () => {
     expect(moneyText(595500)).toBe('595.500');
     expect(moneyText(271250)).toBe('271.250');
     expect(moneyText(-3000)).toBe('-3');
-    expect(moneyText(1055500)).toBe('1055.500');
+    // R2-A8: الآلاف بفاصلة كمنسق المكتبة formatMoney وmoneyD — قاعدة واحدة.
+    expect(moneyText(1055500)).toBe('1,055.500');
+    expect(moneyText(1472000)).toBe('1,472');
     expect(marketCount({ listings: [] } as unknown as Parameters<typeof marketCount>[0])).toBe(0);
   });
 });

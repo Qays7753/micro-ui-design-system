@@ -532,7 +532,9 @@ export function QuickActionsRow({ onPress }: { onPress: (value: string) => void 
  *  تُركت Regular حتى يصل وزن Fill فتُستبدل خاصية واحدة. */
 const GRID_ACTION_LABELS: Record<string, { label: string; fullLabel: string }> = {
   sale: { label: 'بيع', fullLabel: 'بيع أو طلب' },
-  collect_pay: { label: 'تحصيل وسداد', fullLabel: 'تحصيل وسداد' },
+  // R4-14: التسمية على البلاطة سطر واحد — «تحصيل» — والكاملة «تحصيل وسداد»
+  //  تبقى للقارئ والورقة (كانت «تحصيل وسداد» تلتف سطرين وتكسر إيقاع الشبكة).
+  collect_pay: { label: 'تحصيل', fullLabel: 'تحصيل وسداد' },
   expense: { label: 'مصروف', fullLabel: 'مصروف أو شراء' },
   owner: { label: 'إيداع وسحب', fullLabel: 'إيداع أو سحب شخصي' },
 };
@@ -600,12 +602,17 @@ export function financeNeedsYou(s: SimState): NeedsItem[] {
 
 /** A money string for Money's input (fils → the western-decimal string). */
 export function moneyText(fils: number): string {
+  // R2-A8 (توحيد الفواصل): الآلاف بفاصلة غربية والعشري نقطة — القاعدة
+  //  نفسها في كل مكان: منسق المكتبة formatMoney (كل مكوّن Money) ودالة
+  //  moneyD (ج3: «فاصل آلاف يمنع التباس 82.500 بثمانين ألفاً») — فلا
+  //  يظهر «1472» نصاً خام بجوار «1,472» عبر المكوّن في شاشة واحدة.
   const sign = fils < 0 ? '-' : '';
   const abs = Math.abs(fils);
   const int = Math.floor(abs / 1000);
   const frac = abs % 1000;
-  if (frac === 0) return `${sign}${int}`;
-  return `${sign}${int}.${String(frac).padStart(3, '0')}`;
+  const intGrouped = int.toLocaleString('en-US');
+  if (frac === 0) return `${sign}${intGrouped}`;
+  return `${sign}${intGrouped}.${String(frac).padStart(3, '0')}`;
 }
 
 /** صورة المحاكاة (SVG بيانات 4:3) — تملأ عناصر الإثبات والصور الحقيقية
@@ -656,7 +663,9 @@ export function moneyNode(fils: number): ReactNode {
 
 // ── The 8.1 weekly-bars drawing (BATCH2-SPECS §8 — the app owns the chart) ─
 
-const DAY_LABELS = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة'];
+/** أسماء أيام الأسبوع الأردني (أحد–سبت) — R2-A1: السبعة كاملة حتى
+ *  لا يقف العمود المضيء (اليوم) بلا اسم في رسم الأسبوع. */
+const DAY_LABELS = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
 
 export interface WeekBarsProps {
   /** The week's per-day values, fils (the latest bar = today, highlighted). */
