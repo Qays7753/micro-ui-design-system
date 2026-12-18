@@ -820,20 +820,25 @@ body {
 }
 
 .sim-bars__cell {
+  /* الجزء 3 (مراجعة الهاتف 18/12): نطاق اسم اليوم محجوز ثابتاً
+     (بنمط مكتبة الرسم نفسه — النطاق داخل القالب): المكدس ينتهي عند
+     خط واحد لكل خلية، فالتفاف اسم أو خط جهاز أعرض لا يرفع عموده عن
+     السطر الأساسي المشترك أبداً. */
+  position: relative;
   flex: 1 1 0;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-8);
 }
 
 .sim-bars__stack {
-  flex: 1;
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  /* فوق نطاق التسمية المحجوز — قاع الأعمدة كله على هذا الخط. */
+  block-size: calc(100% - var(--mds-size-chart-label-height));
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  position: relative;
 }
 
 .sim-bars__bar {
@@ -851,7 +856,18 @@ body {
 }
 
 .sim-bars__day {
+  /* الجزء 3: الاسم داخل نطاقه المحجوز، مطلق التموضع فلا يمدّ طول
+     الخلية بسطره — كاسم الرسم في المكتبة: سطر واحد، توسّط، قص. */
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: var(--mds-size-chart-label-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
   font-family: var(--mds-type-caption-font);
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);

@@ -718,6 +718,12 @@ export interface WeekBarsProps {
   ariaLabel: string;
   /** يفتح لوحة Ask بالسؤال المعدّ من AskAboutThis. */
   onAskAbout: (metric: string) => void;
+  /** الجزء 3 (مراجعة هاتف المالك 18/12): فتحة «اليوم» في الأسبوع الظاهر —
+   *  التراكوتا توقُف فوق اسم اليوم نفسه، لا فوق آخر فتحة عمياءً؛ واليوم
+   *  يُرسم دائماً ولو كان دخلُه صفراً (قاعدة ٦٪ له وحده). لا اليوم في
+   *  هذا الأسبوع (أسبوع ماضٍ): الإضاءة لأحدث يوم فيه دخل فعلاً (§8.0
+   *  «الأحدث»)، ولا إضاءة إن خلا الرسم من دخل. */
+  todayIndex?: number;
 }
 
 /**
@@ -727,10 +733,20 @@ export interface WeekBarsProps {
  * table toggle swaps to the DataTable marker (unbuilt). Hidden amounts: the
  * bars stay, no value is written anywhere (8.0).
  */
-export function WeekBars({ values, label, ariaLabel, onAskAbout }: WeekBarsProps) {
+export function WeekBars({ values, label, ariaLabel, onAskAbout, todayIndex }: WeekBarsProps) {
   const [table, setTable] = useState(false);
   const [scrub, setScrub] = useState<number | null>(null);
   const max = Math.max(...values, 1);
+  // الجزء 3: الإضاءة الجذرية — اليوم إن كان في الأسبوع الظاهر؛ وإلا
+  // فأحدث يوم فيه دخل فعلاً (لا آخر فتحة بلا دخل فتختفي التراكوتا).
+  const todayIdx = typeof todayIndex === 'number' ? todayIndex : -1;
+  const lastDataIdx = (() => {
+    for (let i = values.length - 1; i >= 0; i -= 1) {
+      if ((values[i] ?? 0) > 0) return i;
+    }
+    return -1;
+  })();
+  const highlightIdx = todayIdx >= 0 ? todayIdx : lastDataIdx;
   // م3 — القصّ الأفقي (مواصفة §8.0: «السحب يبرز العنصر تحت الإصبع
   // وشارة القيمة» — قصّ أفقي): خريطة x→عمود، والعنصر يلتقط المؤشر فتستمر
   // السحبة الأفقية ولو خرجت عن الرسم. `touch-action: pan-y` في sim.css
@@ -788,9 +804,13 @@ export function WeekBars({ values, label, ariaLabel, onAskAbout }: WeekBarsProps
             onPointerLeave={() => setScrub(null)}
           >
             {values.map((v, i) => {
-              const latest = i === values.length - 1;
+              const latest = i === highlightIdx;
               const active = scrub === i;
               const ratio = v / max;
+              // الجزء 3: اليوم يُرسم دائماً — ولو صفراً دخلُه — فلا يقف اسم
+              // يو م بلا عمود فوقه؛ بقية الأيام الصفرية تبقى صادقة (لا دخل
+              // فلا عمود)، والصغير غير الصفري يحتفظ بأرضه ٦٪.
+              const floor = v === 0 ? (i === todayIdx ? 6 : 0) : 6;
               return (
                 <div key={i} className="sim-bars__cell">
                   <span className="sim-bars__stack">
@@ -801,7 +821,7 @@ export function WeekBars({ values, label, ariaLabel, onAskAbout }: WeekBarsProps
                     ) : null}
                     <div
                       className={`sim-bars__bar${latest ? ' sim-bars__bar--latest' : ''}${active ? ' sim-bars__bar--active' : ''}`}
-                      style={{ height: `${Math.max(ratio * 100, v === 0 ? 0 : 6)}%` }}
+                      style={{ height: `${Math.max(ratio * 100, floor)}%` }}
                     />
                   </span>
                   <span className="sim-bars__day">{DAY_LABELS[i]}</span>

@@ -37,7 +37,7 @@ import {
   projectView,
 } from '../parts';
 import { FINANCE_HERO } from '../../texts';
-import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, WEEK_START, endOfDayBalances, fundBalance, totalBalance, debtsSummary } from '../../data';
+import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, SIM_TODAY, WEEK_START, endOfDayBalances, fundBalance, totalBalance, debtsSummary } from '../../data';
 import { dateDisplay } from '../../format';
 import { useOpenedMark } from '../../motion/useOpenedMark';
 import { movementSearchText } from '../barSearch';
@@ -193,6 +193,10 @@ export function FinanceScreen() {
       />
       <WeekBars
         values={daily}
+        /* الجزء 3 (مراجعة الهاتف 18/12): التراكوتا فوق اسم اليوم نفسه —
+           فتحة SIM_TODAY في الأسبوع الظاهر (الجمعة في البذرة)، لا آخر
+           فتحة عمياء، فيرى المالك عموده المضيء فوق يومه. */
+        todayIndex={weekDays.indexOf(SIM_TODAY)}
         label="دخل هذا الأسبوع"
         ariaLabel="رسم دخل هذا الأسبوع اليومي من الأحد إلى الجمعة"
         onAskAbout={(metric) => {
