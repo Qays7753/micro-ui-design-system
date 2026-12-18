@@ -14,6 +14,14 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
     /** The conversation: AskUserMessage / AskThinking / AskAnswer /
      *  AskLimit nodes — the app composes them. */
     children?: ReactNode;
+    /** R4-9 (العين الجديدة): the conversation holds NO messages yet —
+     *  the first open's welcome + suggestions DISTRIBUTE (auto margins
+     *  center them, and the cluster starts from the top when it
+     *  overflows) instead of gluing to the bottom above the writing
+     *  box. The first message flips it off and the bottom glue (K2.3's
+     *  own chat behaviour) returns. The app owns the truth of the flag
+     *  (its turns list) — the welcome content stays its own. */
+    empty?: boolean;
     /** Reports the field's text as it changes. */
     onChange?: (value: string) => void;
     /** The send press («أرسل») — the ONLY send path (no auto-send). */

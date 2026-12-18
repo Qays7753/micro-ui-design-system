@@ -92,10 +92,14 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
           else dispatch({ type: 'ui/openSheet', id: 'market-vendor' });
         } else if (v === 'mine') {
           if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:mine' });
-          else dispatch({ type: 'ui/navigate', screen: 'myListings', kind: 'forward' });
+          // R4-38: إعلاناتي والمحفوظة تبويبان أصيلان في شريط المورد — البلاطة
+          // تبدّل التبويب (kind: 'tab') فلا سهم «رجوع إلى السوق» في رأسها
+          // مهما كان طريق الوصول. لغير المورد (مالك أو مشترٍ) ليست تبويبات
+          // شريطه فتبقى عمقاً بسهم رجوع — وإلا انحشر بلا شريط ولا سهم.
+          else dispatch({ type: 'ui/navigate', screen: 'myListings', kind: state.role === 'supplier' ? 'tab' : 'forward' });
         } else if (v === 'saved') {
           if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:saved' });
-          else dispatch({ type: 'ui/navigate', screen: 'savedListings', kind: 'forward' });
+          else dispatch({ type: 'ui/navigate', screen: 'savedListings', kind: state.role === 'supplier' ? 'tab' : 'forward' });
         }
       }}
     />
@@ -132,17 +136,21 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
         />
       </div>
 
-      {/* القراران 17 و55: بلاطات 96 بالاسم المختصر وصفّان وثمانية عناصر. */}
-      <QuickActions
-        layout="grid"
-        rows={2}
-        label={MK.categoriesLabel}
-        items={categoryTiles}
-        onPress={(v) => {
-          if (v === 'all') dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' });
-          else if (v.startsWith('cat:')) dispatch({ type: 'market/openCategory', categoryId: v.slice(4) });
-        }}
-      />
+      {/* القراران 17 و55: بلاطات 96 بالاسم المختصر وصفّان وثمانية عناصر —
+          وR2-A9: رأس «الأقسام» الظاهر فوقها كرؤوس بقية الأقسام، فلا تنزل
+          البلاطات رأساً بلا تمهيد. */}
+      <Section label={MK.categoriesLabel}>
+        <QuickActions
+          layout="grid"
+          rows={2}
+          label={MK.categoriesLabel}
+          items={categoryTiles}
+          onPress={(v) => {
+            if (v === 'all') dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' });
+            else if (v.startsWith('cat:')) dispatch({ type: 'market/openCategory', categoryId: v.slice(4) });
+          }}
+        />
+      </Section>
 
       {emptyMarket ? (
         <div className="sim-market-empty">
@@ -175,10 +183,12 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
             </Section>
           ) : null}
 
-          {/* أحدث الإعلانات — الشبكة و«الكل» (رابط القسم الثابت في المكتبة). */}
+          {/* أحدث الإعلانات — الشبكة و«الكل» (رابط القسم الثابت في
+              المكتبة). R2-D15: العدد مرة واحدة — بصيغته الملفوظة في سطر
+              النتائج تحت الرأس (كما M-04)، لا رقماً عارياً في الرأس
+              فوقه سطر العدد نفسه. */}
           <Section
             label={MK.latestSection}
-            caption={visible.length}
             onPress={() => dispatch({ type: 'market/openResults', scope: 'latest', title: MK.latestSection })}
           >
             <div className="sim-result-line" role="status" aria-live="polite">

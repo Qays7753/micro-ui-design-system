@@ -71,4 +71,42 @@ describe('R2-D9 — القرار 73ج: هوية المورد قبل معلوما
     expect(whatsappMessage(l)).not.toContain('سوق Micro');
     expect(shareText(l, '18.900 د')).toContain('على سوق مايكرو');
   });
+
+  test('R2-D5: سطر «تقدير غير ملزم» مع الحاسبة وحدها — لا مع «السعر عند التواصل»', async () => {
+    renderApp();
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
+    // إعلان بتسعير «عند التواصل» (زيت زيتون بكر — منشور): لا حاسبة ولا تقدير.
+    const byRequest = [...document.querySelectorAll('.mds-listing-card')].find((c) => c.textContent?.includes('زيت زيتون بكر'));
+    expect(byRequest).toBeTruthy();
+    await press(byRequest!);
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="marketListing"]')).toBeTruthy();
+    });
+    expect(screen.getAllByText('السعر عند التواصل').length).toBeGreaterThan(0);
+    // السطر كان يظهر بلا أي تقدير في الشاشة — الآن مع الحاسبة وحدها.
+    expect(screen.queryByText('تقدير غير ملزم، السعر النهائي يُتفق عليه مع المورد.')).toBeNull();
+
+    // وبالمقابل: إعلان ثابت بوحدة (شرنك التغليف) حاسبته موجودة فالسطر معها.
+    await press(document.querySelector('[aria-label="رجوع إلى السوق"]')!);
+    const fixed = [...document.querySelectorAll('.mds-listing-card')].find((c) => c.textContent?.includes('شرنك تغليف شفاف 50 سم'));
+    await press(fixed!);
+    await waitFor(() => {
+      expect(screen.getAllByText(/القيمة التقديرية/).length).toBeGreaterThan(0);
+    });
+    expect(screen.getAllByText('تقدير غير ملزم، السعر النهائي يُتفق عليه مع المورد.').length).toBeGreaterThan(0);
+  });
+
+  test('R2-D6: وسم «إعلانك» بأيقونة ملكية محايدة لا زائد «+»', async () => {
+    renderApp();
+    await press(screen.getByText('مخبز الأصيل للجملة'));
+    await press(screen.getByRole('tab', { name: /السوق/ }));
+    // بطاقة إعلانه المنشور تحمل وسم «إعلانك» — بأيقونة قائمة لا إشارة إضافة.
+    const mine = [...document.querySelectorAll('.mds-listing-card')].find((c) => c.textContent?.includes('إعلانك'));
+    expect(mine).toBeTruthy();
+    const tagIconPath = mine!.querySelector('.mds-status-badge svg path')?.getAttribute('d') ?? '';
+    // مسار أيقونة الإضافة (مربع وفوقه زائد) لم يبقَ على الوسم.
+    expect(tagIconPath).not.toContain('M208,32H48');
+    expect(tagIconPath.startsWith('M168,152')).toBe(true);
+  });
 });

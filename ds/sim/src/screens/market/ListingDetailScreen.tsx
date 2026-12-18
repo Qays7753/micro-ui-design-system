@@ -276,11 +276,13 @@ export function ListingDetailScreen() {
                   </p>
                 ) : null}
                 {qtyHint ? <p className="sim-market-calc__hint">{qtyHint}</p> : null}
+                {/* R2-D5: سطر «تقدير غير ملزم» مع الحاسبة وحدها — لا مع
+                    «السعر عند التواصل» حيث لا تقدير في الشاشة أصلاً. */}
+                <p className="sim-market-detail__fixed">
+                  <InfoIcon size={16} /> {MK.price.estimateNote}
+                </p>
               </div>
             ) : null}
-            <p className="sim-market-detail__fixed">
-              <InfoIcon size={16} /> {MK.price.estimateNote}
-            </p>
           </Surface>
         </Section>
 

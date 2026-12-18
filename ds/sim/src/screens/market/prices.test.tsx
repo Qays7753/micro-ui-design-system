@@ -106,4 +106,49 @@ describe('R4-49 — أنبوب سعر السوق: الفلس لم يعد يصل 
       expect(row?.textContent).not.toContain('18,900');
     });
   });
+
+  test('R4-38: تبويبا المورد بلا سهم رجوع — وR4-51: عدّ المحفوظة صادق', async () => {
+    // المورد: إعلاناتي والمحفوظة تبويبان أصيلان في شريطه — البلاطة تبدّل
+    // التبويب فلا سهم «رجوع إلى السوق» في رأس الشاشة، وشريط التبويبات باقٍ.
+    renderApp();
+    await press(screen.getByText('مخبز الأصيل للجملة'));
+    await press(screen.getByRole('tab', { name: /السوق/ }));
+    // «إعلاناتي» هنا مرتان (بلاطة الفعل وتبويب الشريط) — نضغط البلاطة.
+    const mineTile = [...document.querySelectorAll('.mds-quick-actions-tile')].find((t) => t.textContent?.includes('إعلاناتي'))!;
+    fireEvent.click(mineTile.querySelector('button') ?? mineTile);
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="myListings"]')).toBeTruthy();
+    });
+    // تبويب المورد: لا سهم «رجوع إلى السوق» في رأسه.
+    expect(document.querySelector('[aria-label="رجوع إلى السوق"]')).toBeNull();
+    expect(screen.getByRole('tablist')).toBeTruthy();
+    // المحفوظة كذلك — مع شريط التبويبات (تبويبه الثالث).
+    await press(screen.getByRole('tab', { name: /السوق/ }));
+    const savedTile = [...document.querySelectorAll('.mds-quick-actions-tile')].find((t) => t.textContent?.includes('المحفوظة'))!;
+    fireEvent.click(savedTile.querySelector('button') ?? savedTile);
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="savedListings"]')).toBeTruthy();
+    });
+    expect(document.querySelector('[aria-label="رجوع إلى السوق"]')).toBeNull();
+    expect(screen.getByRole('tablist')).toBeTruthy();
+
+    // R4-51: سطر العد يطابق البطاقات المعروضة كلها — أربع بطاقات
+    // (منها فرن كهربائي غير المتاح) فالسطر «4 إعلانات» لا «3 إعلانات».
+    const cards = document.querySelectorAll('.sim-market-grid2 .mds-listing-card');
+    expect(cards.length).toBe(4);
+    expect(screen.getByText('4 إعلانات')).toBeTruthy();
+    expect(screen.queryByText('3 إعلانات')).toBeNull();
+
+    // المالك: ليست تبويبات شريطه فتبقى عمقاً بسهم رجوع (لا انحشار).
+    cleanup();
+    renderApp();
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
+    fireEvent.click(screen.getByText('المحفوظة'));
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="savedListings"]')).toBeTruthy();
+    });
+    // عمق حقيقي عند المالك — سهم الرجوع ظاهر فلا انحشار.
+    expect(document.querySelector('[aria-label="رجوع إلى السوق"]')).toBeTruthy();
+  });
 });
