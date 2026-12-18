@@ -25,13 +25,15 @@ import {
   StatusBadge,
   Surface,
   TextField,
+  Toast,
   Well,
 } from '@micro/ds';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { moneyText } from '../parts';
 import { SimActionBar } from '../../shell/SimActionBar';
 import { liveDriver } from '../../delivery/parts';
+import { useToastExit } from '../../motion/toastMotion';
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
 import { APPLY_VEHICLES } from './DriverApplyScreens';
 import type { DriverPriceBook } from '../../delivery/types';
@@ -46,6 +48,16 @@ export function DriverPricesScreen() {
   const [rows, setRows] = useState(saved.rows);
   const [inside, setInside] = useState<number | null>(saved.inside);
   const [addOpen, setAddOpen] = useState(false);
+  // R4-17 (HIG — الأفعال المدمرة ليست فعل الضغط الأول): حذف صف السعر
+  // صار زرًّا صريحًا بنغمة المشكلة في طرف الصف، والحذف يوقظ Toast
+  // «تراجع» (5000 كما في 23.12 — النمط المعتمد في «حذف من المتتبّع»
+  // في الطلبات) يعيد الصف إلى مكانه حتى «احفظ الأسعار». لمسة الصف
+  // نفسها لم تعد تحذف — الحذف قرار معلن لا فعل خفي.
+  const [deletedToast, setDeletedToast] = useState<string | null>(null);
+  const deletedExit = useToastExit(deletedToast !== null ? 5000 : Infinity);
+  // الصف المحذوف الأخير — يمسكه ref لا state حتى لا يُعاد رسم التوست
+  // عند تحديث قيمته أثناء دورة حياة التوست نفسها.
+  const deletedRowRef = useRef<DriverPriceBook['rows'][number] | null>(null);
   const governorate = driver?.home.governorate ?? 'محافظتك';
   const dirty =
     inside !== saved.inside || JSON.stringify(rows) !== JSON.stringify(saved.rows);
@@ -95,7 +107,23 @@ export function DriverPricesScreen() {
                   key={`${r.from}-${r.to}-${i}`}
                   label={`${r.from} ← ${r.to}`}
                   value={<Money value={moneyText(r.amount)} mode="compact" />}
-                  onPress={() => setRows(rows.filter((_, x) => x !== i))}
+                  trailing={
+                    <Button
+                      variant="danger"
+                      size="sm"
+                      aria-label={`احذف سعر ${r.from} ← ${r.to}`}
+                      onPress={() => {
+                        const removed = rows[i]!;
+                        setRows(rows.filter((_, x) => x !== i));
+                        setDeletedToast(`${r.from} ← ${r.to}`);
+                        // «تراجع» يعيد الصف نفسه إلى موضعه (الأعمدة لا
+                        // تُرتَّب، فالإلحاق كافٍ) حتى «احفظ الأسعار».
+                        deletedRowRef.current = removed;
+                      }}
+                    >
+                      حذف
+                    </Button>
+                  }
                 />
               ))}
             </div>
@@ -103,7 +131,6 @@ export function DriverPricesScreen() {
         ) : (
           <p className="sim-apply-line">لا أسعار لطرق بعد.</p>
         )}
-        <p className="sim-form-section__caption">اضغط سعراً في القائمة لحذفه.</p>
         <Button variant="secondary" onPress={() => setAddOpen(true)}>
           أضف سعراً
         </Button>
@@ -120,6 +147,26 @@ export function DriverPricesScreen() {
         </SimActionBar>
       ) : null}
       {addOpen ? <AddPriceSheet rows={rows} onAdd={(row) => setRows([...rows, row])} onDismiss={() => setAddOpen(false)} /> : null}
+      {deletedToast !== null && deletedExit.visible ? (
+        <Toast
+          label={`حُذف سعر ${deletedToast}.`}
+          onDismiss={deletedExit.dismiss}
+          trailing={
+            <button
+              type="button"
+              className="sim-toast-undo"
+              onClick={() => {
+                const back = deletedRowRef.current;
+                if (back) setRows((rs) => [...rs, back]);
+                setDeletedToast(null);
+              }}
+            >
+              تراجع
+            </button>
+          }
+          className={deletedExit.closing ? 'sim-toast--closing' : undefined}
+        />
+      ) : null}
     </>
   );
 }
