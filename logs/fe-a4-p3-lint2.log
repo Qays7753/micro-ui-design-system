@@ -1,0 +1,10 @@
+
+> micro-ds-sim@0.1.0 lint
+> eslint src
+
+
+/home/z/my-project/micro-ui-design-system/ds/sim/src/ask/AskScreen.test.tsx
+  36:8  warning  React Hook useEffect has a missing dependency: 'dispatch'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+✖ 1 problem (0 errors, 1 warning)
+
