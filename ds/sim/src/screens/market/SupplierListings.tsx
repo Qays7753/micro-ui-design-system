@@ -164,10 +164,13 @@ export function SupplierListingsScreen() {
         <Surface>
           <div className="sim-rows">
             {/* R2-D4: فاصل « · » بين مقاطع السطر — ObjectRow يرسم
-                المصفوفة بلا فاصل فتلتصق «مخبز الأصيل للجملةمنتج محلي». */}
+                المصفوفة بلا فاصل فتلتصق «مخبز الأصيل للجملةمنتج محلي».
+                فحص 13.9 (جولة الجزء 3): الفاصل بفراغين غير قابلين للكسر
+                (nbsp حول «·») فلا ينهي سطراً عند الخط 200% — كسر السطر
+                يبقى ممكناً بين كلمات المقطع نفسه فلا يفيض الصف. */}
             <ObjectRow
               label={MK.mine.vendorRow}
-              caption={[vendor.name, vendor.kind].filter(Boolean).join(' · ')}
+              caption={[vendor.name, vendor.kind].filter(Boolean).join('\u00A0·\u00A0')}
               trailing={<ForwardIcon size={20} />}
               onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-vendor' })}
             />

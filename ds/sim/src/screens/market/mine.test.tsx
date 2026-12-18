@@ -98,13 +98,16 @@ describe('R4-39 — نصوص البدء الصادقة', () => {
 });
 
 describe('R2-D4 — فاصل المقاطع في صفوف بيانات المورد', () => {
-  test('وصف صف «بيانات المورد» مفصول بـ« · » — «مخبز الأصيل للجملة · منتج محلي»', async () => {
+  test('وصف صف «بيانات المورد» مفصول بـ« · » — «مخبز الأصيل للجملة · منتج محلي» — والفاصل غير قابل لكسر السطر (13.9)', async () => {
     await enterSupplierMine();
     const vendorRow = [...document.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('بيانات المورد'));
     expect(vendorRow).toBeTruthy();
     const caption = vendorRow!.querySelector('.mds-object-row-caption')?.textContent ?? '';
-    expect(caption).toContain('مخبز الأصيل للجملة · منتج محلي');
+    // nbsp حول «·» (فحص 13.9): الفاصل ملتصق بجيرتيه فلا ينهي سطراً عند 200%.
+    expect(caption).toContain('مخبز الأصيل للجملة\u00A0·\u00A0منتج محلي');
     // الالتصاق القديم «للجملةمنتج محلي» لم يبقَ.
     expect(caption).not.toContain('للجملةمنتج');
+    // ولا فاصل بفراغ قابل للكسر يبقى في هذا الصف.
+    expect(caption).not.toContain(' · ');
   });
 });
