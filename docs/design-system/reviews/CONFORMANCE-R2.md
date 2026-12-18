@@ -74,8 +74,13 @@
 
 - `npx vitest run src/screens/driver src/screens/reviewer`: **22/22 نجحت**.
 - `npm run typecheck`: صفر أخطاء. `npm run lint`: 0 أخطاء، تحذير واحد قديم خارج ملفاتي (`src/ask/AskScreen.test.tsx:36` exhaustive-deps — ملف الوكيل الأول).
-- touch_audit للسائق (كروميوم): **exit=0** (`logs/conf-r2-touch-driver-chromium.log`).
-- جولات أداة 13 (capture_simcritic) للسائق والمراجع على المحركين: أعيد إطلاقها بعد تحرير المنفذ الذي كانت مسباراتي تحتله — نتائجها في `logs/conf-r2-13-*.log` وسطر الختام أدناه.
+- touch_audit للسائق (كروميوم): **exit=0، 29/29 سليم** (`logs/conf-r2-touch-driver-chromium.log`).
+- **أداة 13 — `ds/tools/design-standard-check.py --mode sim`** (التصحيح في أمر الاستئناف: أداة الجولة هي هذه، لا capture_simcritic؛ الجولة الأولى جرت على بيئة بلا متصفحات 1243 بعد التدوير فانهارت، وبعد `sandbox-setup` اكتملت). الجولات الأربع (سجل `logs/conf-r2-r13-rounds.log`، وتقارير JSON في `reports/ds-standard/conf-r2-13-*.json`):
+  - السائق، كروميوم: **635/0** (exit=0).
+  - السائق، ويبكِت: **635/0** (exit=0) — لا فشل لإعادته (نمط 102 لم يُطلق).
+  - المراجع، كروميوم: **999/0** (exit=0).
+  - المراجع، ويبكِت: **999/0** (exit=0) — لا فشل لإعادته.
+  - لا إصلاحات مستنبطة من الجولة: صفر بنود حمراء في driver/* وreviewer/* وغيرهما.
 
 ## الأدلة (كلها مرفوعة)
 
