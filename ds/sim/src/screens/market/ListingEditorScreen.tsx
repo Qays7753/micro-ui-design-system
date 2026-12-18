@@ -30,7 +30,7 @@ import {
 import type { PhotoItem } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { MK, isJordanianPhone, marketCardProps, unitOfForm, unitSingular, unitWithCount } from './marketParts';
+import { MK, isJordanianPhone, marketCardProps, parseArabicTimeMinutes, unitOfForm, unitSingular, unitWithCount } from './marketParts';
 import { marketUnitById } from '../../data/marketData';
 import { marketCategoryById } from '../../data/marketCategories';
 import type { ListingDraft } from '../../state/types';
@@ -91,7 +91,14 @@ function step3Errors(d: ListingDraft): Record<string, FieldError> {
   if (d.whatsappMode === 'other' && !isJordanianPhone(d.whatsappNumber)) e.whatsapp = { text: MK.editor.phoneError };
   if (d.hoursMode === 'set') {
     if (d.hoursDays.length === 0) e.hours = { text: MK.editor.hoursDaysError };
-    else if ((d.hoursFrom ?? '') >= (d.hoursTo ?? '')) e.hours = { text: MK.editor.hoursRangeError };
+    else {
+      // R4-36: مقارنة رقمية بالدقائق تقبل «9:00 ص إلى 5:00 م» — كانت
+      // مقارنة معجمية ترفض أطول نطاق عمل طبيعي.
+      const from = parseArabicTimeMinutes(d.hoursFrom ?? '');
+      const to = parseArabicTimeMinutes(d.hoursTo ?? '');
+      if (from === null || to === null) e.hours = { text: MK.editor.hoursFormatError };
+      else if (from >= to) e.hours = { text: MK.editor.hoursRangeError };
+    }
   }
   return e;
 }
