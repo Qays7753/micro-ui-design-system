@@ -236,7 +236,8 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('القادمة')).toBeTruthy();
     expect(screen.getByText('المنتهية')).toBeTruthy();
     // O-01 (ب2): الدليل شاشة فرعية — الخلايا وسطر النتيجة وشبكة DriverCard
-    // الحقيقية، وبطاقة «قدّم كسائق» آخر القائمة.
+    // الحقيقية. القرار 73د (R2-A11): بطاقة «قدّم كسائق» حُذفت من الدليل
+    //  وتبقى في لوحة الحساب وحدها.
     // بلاطة QuickActions تعمل بالنقر (بلاطة دليل السائقين — ب2).
     fireEvent.click(screen.getByRole('button', { name: 'دليل السائقين' }));
     await act(async () => {
@@ -245,7 +246,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByRole('button', { name: 'من، الكل' })).toBeTruthy();
     expect(screen.getByText('سائقان يطابقان')).toBeTruthy();
     expect(document.querySelectorAll('.mds-driver-card').length).toBe(2);
-    expect(screen.getByText('هل تعمل سائقاً؟')).toBeTruthy();
+    expect(screen.queryByText('هل تعمل سائقاً؟')).toBeNull(); // القرار 73د
   });
 
   test('السوق (مواصفة السوق M-01): الأفعال الثلاثة والفلاتر السريعة والأقسام بصفين والشبكة، وبحث المربع يفلتر', async () => {

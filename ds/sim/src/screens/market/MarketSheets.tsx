@@ -676,6 +676,18 @@ function LoginSheet({ id, onDismiss }: { id: string; onDismiss: () => void }) {
         <Button variant="primary" onPress={() => { dispatch({ type: 'role/guestLogin' }); onDismiss(); }}>
           تابع
         </Button>
+        {/* R4-47: مسار إنشاء الحساب في وجه الدخول نفسه — نمط بوابة دليل
+            السائقين (V-03) بالحرف: يفتح «كيف تريد استعمال مايكرو؟» (G-01)
+            قبل أي شيء (خطة 1.4)، والورقة تُغلق خلفه. */}
+        <Button
+          variant="text"
+          onPress={() => {
+            dispatch({ type: 'ui/navigate', screen: 'usageChoice', kind: 'forward' });
+            onDismiss();
+          }}
+        >
+          {MK.login.createAccount}
+        </Button>
       </div>
     </Sheet>
   );
@@ -823,6 +835,19 @@ function QuickUpdateSheet({ id, onDismiss }: { id: string; onDismiss: () => void
   const [availability, setAvailability] = useState(l?.availability ?? 'available');
   if (!l) return null;
   const unit = unitOfForm(l.unit ?? '');
+  // R4-40: قواعد المحرر نفسها (S-05 الخطوة 2): أقل طلب أكبر من صفر ومن
+  // مضاعفات المضاعف — بالرسائل نفسها — فلا يصل للإعلان المنشور من الورقة
+  // ما يرفضه المحرر.
+  const mult = Number(multiple || '1') || 1;
+  const minNum = Number(minOrder);
+  const minOrderError =
+    minOrder.trim() === ''
+      ? undefined
+      : !Number.isFinite(minNum) || minNum <= 0
+        ? MK.editor.minOrderError
+        : minNum % mult !== 0
+          ? MK.editor.multipleMustDivide(mult)
+          : undefined;
   return (
     <Sheet label={MK.quick.title} onDismiss={onDismiss} variant="full">
       <div className="sim-login-sheet">
@@ -834,7 +859,14 @@ function QuickUpdateSheet({ id, onDismiss }: { id: string; onDismiss: () => void
         {l.pricing === 'startsAt' ? <AmountField label={MK.editor.priceStartsAtField} value={price} onChange={setPrice} /> : null}
         {l.unit ? (
           <>
-            <TextField label={MK.quick.minOrderField} value={minOrder} onChange={setMinOrder} inputMode="decimal" />
+            <TextField
+              label={MK.quick.minOrderField}
+              value={minOrder}
+              onChange={setMinOrder}
+              inputMode="decimal"
+              state={minOrderError ? 'error' : 'idle'}
+              caption={minOrderError}
+            />
             <TextField label={MK.quick.multipleField} value={multiple} onChange={setMultiple} inputMode="decimal" />
           </>
         ) : null}
@@ -859,6 +891,7 @@ function QuickUpdateSheet({ id, onDismiss }: { id: string; onDismiss: () => void
       </div>
       <ActionBar
         label={MK.quick.save}
+        disabled={minOrderError != null}
         onPress={() => {
           dispatch({
             type: 'market/quickUpdate',

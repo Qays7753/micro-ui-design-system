@@ -125,6 +125,8 @@ export const MK = {
     mine: 'سجّل دخولك لترى إعلاناتك',
     saved: 'سجّل دخولك لترى المحفوظة',
     body: 'تدخل بحساب Google، ثم نكمل من حيث توقفت.',
+    // R4-47: مسار إنشاء الحساب في وجه الدخول نفسه (نمط بوابة الدليل V-03).
+    createAccount: 'ليس لديك حساب؟ أنشئ حسابًا',
   },
   safety: { title: 'نصيحة قبل التواصل', body: 'قبل ما تتفق: تأكد من المورد والبضاعة قبل أي دفعة، وتجنب تحويل دفعات مقدمة لمورد لا تعرفه.', ok: 'فهمت، تابع' },
   report: { title: 'أبلغ عن الإعلان', send: 'أرسل البلاغ', details: 'تفاصيل', optional: 'اختياري', reasons: ['معلومات مضللة', 'خارج نطاق السوق', 'محتوى مزعج أو مكرر', 'الرقم لا يعمل', 'احتيال', 'سبب آخر'] },
@@ -225,6 +227,8 @@ export const MK = {
     hoursSet: 'أوقات محددة',
     hoursDaysError: 'اختر يوماً واحداً على الأقل.',
     hoursRangeError: 'اجعل وقت النهاية بعد وقت البداية.',
+    // R4-36: تحليل رقمي يقبل «9:00 ص إلى 5:00 م» — لا مقارنة نصية.
+    hoursFormatError: 'اكتب وقتاً بالأرقام، مثل 9:00 ص.',
     summaryBanner: 'معبأة من إعلانك السابق، عدّل ما تحتاج.',
     summaryGroups: { place: 'المكان والتوصيل', payment: 'الدفع', contact: 'التواصل' },
     editGroup: 'عدّل',
@@ -638,6 +642,29 @@ export function hoursText(l: MarketListing): string {
   const range = `${l.hours.from ?? ''} إلى ${l.hours.to ?? ''}`;
   if (days.length === 0) return range;
   return `${days[0]} إلى ${days[days.length - 1]}، ${range}`;
+}
+
+/** R4-36: تحليل وقت عربي إلى دقائق من منتصف الليل — يقبل «9:00 ص» و«5:00 م»
+ * و«21:30» و«9»، والأرقام العربية ٠-٩، ويرفض كل ما عداه بـnull — فمقارنة
+ * النطاق تصبح رقمية («9:00 ص إلى 5:00 م» نطاق صحيح لا مقارنة معجمية). */
+export function parseArabicTimeMinutes(text: string): number | null {
+  const t = text.trim().replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  const m = /^(\d{1,2})(?::(\d{1,2}))?\s*(ص|صباحاً|م|مساءً)?$/.exec(t);
+  if (!m) return null;
+  const h = Number(m[1]);
+  const min = m[2] !== undefined ? Number(m[2]) : 0;
+  const mer = m[3];
+  if (min > 59) return null;
+  if (mer === 'ص' || mer === 'صباحاً') {
+    if (h < 1 || h > 12) return null;
+    return (h === 12 ? 0 : h) * 60 + min;
+  }
+  if (mer === 'م' || mer === 'مساءً') {
+    if (h < 1 || h > 12) return null;
+    return (h === 12 ? 12 : h + 12) * 60 + min;
+  }
+  if (h > 23) return null;
+  return h * 60 + min;
 }
 
 /** «متاح الآن» أم «خارج ساعات التواصل» — ساعة المحاكاة 12:30. */

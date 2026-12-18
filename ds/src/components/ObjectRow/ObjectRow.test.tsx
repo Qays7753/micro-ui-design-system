@@ -344,3 +344,30 @@ describe('144 (مراجعة الهاتف): the end column\'s explicit floor — 
     expect(css).toMatch(/\.mds-object-row-end\s*\{[^}]*max-inline-size:\s*50%/s);
   });
 });
+
+describe('R2-C5 = R4-30 (العين الجديدة): الصف غير القابل للفتح بلا هيئة ضغط — الشكل يعد بالسلوك', () => {
+  it('the press face EXCLUDES the passive row: :active/[data-pressed]/--pressed all skip :not(--passive)', () => {
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    // The component already emitted mds-object-row--passive for rows with
+    // no onPress (a div, no pressProps, no arrow by construction), but the
+    // :active rule still painted the pressed surface on a dead row — the
+    // driver record measured identical-looking rows where only «لدى
+    // الإدارة» opens. The rule now skips the passive row entirely.
+    expect(css).toMatch(
+      /\.mds-object-row:not\(\.mds-object-row--passive\):active,\s*\n\.mds-object-row:not\(\.mds-object-row--passive\)\[data-pressed\],/s,
+    );
+    expect(css).toMatch(/\.mds-object-row:not\(\.mds-object-row--passive\)\.mds-object-row--pressed\s*\{/s);
+    expect(css).not.toMatch(/^\.mds-object-row:active,/m);
+  });
+
+  it('the passive row carries the passive class on a div — the interactive twin is a button', () => {
+    const passive = render(<ObjectRow label="الحجز 20931" caption="بانتظار السائق" />);
+    const passiveRow = passive.container.querySelector('.mds-object-row') as HTMLElement;
+    expect(passiveRow.className).toContain('mds-object-row--passive');
+    expect(passiveRow.tagName).toBe('DIV');
+    const live = render(<ObjectRow label="الحجز 20925" caption="لدى الإدارة" onPress={() => {}} />);
+    const liveRow = live.container.querySelector('.mds-object-row') as HTMLElement;
+    expect(liveRow.className).not.toContain('mds-object-row--passive');
+    expect(liveRow.tagName).toBe('BUTTON');
+  });
+});

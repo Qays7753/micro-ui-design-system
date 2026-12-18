@@ -248,7 +248,15 @@ export function MarketCategoryScreen() {
           <div className="sim-market-empty">
             <EmptyState label={MK.results.emptyCat(cat?.name ?? MK.market)} />
             <div className="sim-market-empty__actions">
-              <Button variant="secondary" onPress={() => dispatch({ type: 'market/editorStart', mode: 'new' })}>
+              {/* R4-46: قسم فارغ وزائر بلا حساب — بوابة الدخول (M-12)
+                  قبل المحرر، كنمط شبكة أفعال السوق نفسها. */}
+              <Button
+                variant="secondary"
+                onPress={() => {
+                  if (isGuest) dispatch({ type: 'ui/openSheet', id: 'market-login:add' });
+                  else dispatch({ type: 'market/editorStart', mode: 'new' });
+                }}
+              >
                 {MK.actions.add}
               </Button>
               <Button variant="text" onPress={() => dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' })}>
