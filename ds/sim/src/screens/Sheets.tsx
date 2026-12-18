@@ -1683,7 +1683,7 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   // D-13: شارك ملفي (13.3) — مشاركة الهاتف إن وُجدت وإلا نسخ الرابط.
   if (sheet === 'driverShare') {
     void (async () => {
-      const text = 'هاد ملفي كسائق على Micro. بتقدر تشوف أسعاري وخطوطي وتحجز معي من هون: /d/1042';
+      const text = 'هاد ملفي كسائق على مايكرو. بتقدر تشوف أسعاري وخطوطي وتحجز معي من هون: /d/1042';
       try {
         if (navigator.share) await navigator.share({ text });
         else await navigator.clipboard.writeText(text);
