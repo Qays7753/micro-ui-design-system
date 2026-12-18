@@ -1,0 +1,109 @@
+/**
+ * R4-49/R4-50 — أنبوب سعر السوق (دفعة العين الجديدة): وحدة البيانات
+ * صارت الدينار العشري (وحدة نظام المال Money نفسها)، فالقيمة 18.9 تصل
+ * Money كما هي فتُعرض «18.900 د» — لا «18,900.000 د» متضخمة ألف مرة
+ * (كانت البذرة بالفلس تمر خاماً). الدليل على السطوح الأربعة: بطاقة
+ * الشبكة، وتفاصيل الإعلان، والمحفوظة، وصفوف «إعلاناتي» (سطر السعر فيها
+ * يُرسم بMoney عبر جزء caption — R4-50).
+ */
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, test } from 'vitest';
+import { App } from '../../App';
+import { SimProvider } from '../../state/store';
+
+afterEach(cleanup);
+
+async function press(el: Element) {
+  const target = el.closest('button') ?? el;
+  fireEvent.pointerDown(target, { pointerId: 1 });
+  fireEvent.pointerUp(target, { pointerId: 1 });
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 60));
+  });
+}
+
+function renderApp() {
+  return render(
+    <SimProvider>
+      <App />
+    </SimProvider>,
+  );
+}
+
+/** الإعلان 20943 «شرنك تغليف شفاف 50 سم» — سعر ثابت 18.9 د (كان 18900
+ *  فلس يُعرض «18,900.000 د»)، وهو في المحفوظة من البذرة. */
+const ROLL_TITLE = 'شرنك تغليف شفاف 50 سم';
+
+function cardByTitle(title: string): Element | null {
+  return [...document.querySelectorAll('.mds-listing-card')].find((c) => c.textContent?.includes(title)) ?? null;
+}
+
+describe('R4-49 — أنبوب سعر السوق: الفلس لم يعد يصل Money خاماً', () => {
+  test('«18.900 د» في البطاقة والمحفوظة والتفاصيل عند المالك', async () => {
+    renderApp();
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
+
+    // (1) البطاقة: شبكة «أحدث الإعلانات» تحمل السعر بالمقياس الصحيح.
+    const card = cardByTitle(ROLL_TITLE);
+    expect(card).toBeTruthy();
+    expect(card!.textContent).toContain('18.900');
+    // المتضخم القديم «18,900» (فاصل آلاف على قيمة فلس) لا يظهر.
+    expect(card!.textContent).not.toContain('18,900');
+
+    // (2) المحفوظة: نفس الإعلان محفوظ من البذرة (SEED_SAVED).
+    // بلاطات QuickActions تُطلق بـonClick الأصلي (لا بأحداث المؤشر).
+    fireEvent.click(screen.getByText('المحفوظة'));
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="savedListings"]')).toBeTruthy();
+    });
+    const savedCard = cardByTitle(ROLL_TITLE);
+    expect(savedCard).toBeTruthy();
+    expect(savedCard!.textContent).toContain('18.900');
+
+    // (3) التفاصيل: السعر الثابت بحجم lg فوق الحاسبة.
+    await press(savedCard!);
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="marketListing"]')).toBeTruthy();
+    });
+    const priceLine = document.querySelector('.sim-market-price');
+    expect(priceLine?.textContent).toContain('18.900');
+    expect(priceLine?.textContent).not.toContain('18,900');
+  });
+
+  test('«18.900 د» في صف «إعلاناتي» بعد التحديث السريع (سطر السعر بMoney — R4-50)', async () => {
+    renderApp();
+    await press(screen.getByText('مخبز الأصيل للجملة'));
+    await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
+    // تبويب «منشورة» ثم صف 20937 «صواني تغليف» — ثابت 9.6 د بلا خيارات،
+    // فسطر سعره هو سعره الصحيح «9.600 د» (لا «9,600.000 د» متضخمة).
+    await press(screen.getByText(/منشورة \(/).closest('button')!);
+    await waitFor(() => {
+      expect(screen.getAllByText('تحديث سريع').length).toBeGreaterThan(0);
+    });
+    const trayRow = [...document.querySelectorAll('.mds-order-row')].find((r) => r.textContent?.includes('صواني تغليف'));
+    expect(trayRow).toBeTruthy();
+    // الفاصل الآلاف وعزل الرقم من Money: «9.600 د» لا «9,600.000 د».
+    expect(trayRow!.textContent).toContain('9.600');
+    expect(trayRow!.textContent).not.toContain('9,600');
+    expect(trayRow!.textContent).not.toContain('9600');
+
+    // التحديث السريع: كتابة 18.900 ديناراً فتُعرض في الصف «18.900 د».
+    const quickBtn = [...trayRow!.querySelectorAll('button')].find((b) => b.textContent === 'تحديث سريع');
+    expect(quickBtn).toBeTruthy();
+    await press(quickBtn!);
+    await waitFor(() => {
+      expect(document.querySelector('.mds-sheet')).toBeTruthy();
+    });
+    const priceInput = document.querySelector<HTMLInputElement>('.mds-amount-field input');
+    expect(priceInput).toBeTruthy();
+    fireEvent.change(priceInput!, { target: { value: '' } });
+    fireEvent.change(priceInput!, { target: { value: '18.900' } });
+    await press(screen.getByText('احفظ'));
+    await waitFor(() => {
+      const row = [...document.querySelectorAll('.mds-order-row')].find((r) => r.textContent?.includes('صواني تغليف'));
+      expect(row?.textContent).toContain('18.900');
+      expect(row?.textContent).not.toContain('18,900');
+    });
+  });
+});
