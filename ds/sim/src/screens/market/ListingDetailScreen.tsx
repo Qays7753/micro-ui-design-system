@@ -36,6 +36,7 @@ import {
   hoursText,
   isWithinHours,
   marketCardProps,
+  marketPhotoUrl,
   servesText,
   unitSingular,
   unitWithCount,
@@ -56,7 +57,9 @@ import {
   ServiceAreaIcon,
 } from '@micro/ds';
 
-/** صورة المحاكاة: بديل SVG عن صور الإعلان الحقيقية (المعرض يطلب صوراً). */
+/** بديل المعرض الرقمي (الجزء 4): لمن photos: 0 وحده — بطاقة رمادية
+ * برقم الموضع. الإعلانات ذات الصور تأخذ ملفاتها الحقيقية من
+ * public/market عبر marketPhotoUrl. */
 function photoUrl(n: number): string {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="270"><rect width="360" height="270" fill="#eceff1"/><rect x="8" y="8" width="344" height="254" fill="none" stroke="#c8cdd0" stroke-width="2" rx="16"/><text x="180" y="160" font-size="72" text-anchor="middle" fill="#9aa3a7" font-family="sans-serif">${n}</text></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -105,7 +108,7 @@ export function ListingDetailScreen() {
   const isGuest = state.role === 'guest' && !state.buyer;
   const publicVisible = listing.status === 'published';
   const unit = unitSingular(listing.unit);
-  const photos = Array.from({ length: Math.max(listing.photos, 1) }, (_, i) => ({ value: photoUrl(i + 1), caption: listing.title }));
+  const photos = Array.from({ length: Math.max(listing.photos, 1) }, (_, i) => ({ value: i < listing.photos ? marketPhotoUrl(listing.id, i + 1) : photoUrl(i + 1), caption: listing.title }));
   const within = isWithinHours(listing);
   const offHours = !within && listing.hours.mode === 'set';
   const needsQty = (listing.pricing === 'fixed' || listing.pricing === 'tiered') && listing.unit != null;

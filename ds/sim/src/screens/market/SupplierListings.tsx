@@ -18,7 +18,7 @@ import { Button, FilterChips, KeyValueList, ListingStatusBadge, MetricSmall, Obj
 import { useMemo } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
-import { MK, LISTING_STATUS_META, cardPriceLine, normalizeMarketText, postedRank } from './marketParts';
+import { MK, LISTING_STATUS_META, cardPriceLine, marketCoverUrl, normalizeMarketText, postedRank } from './marketParts';
 import {
   EntityMark,
   ForwardIcon,
@@ -37,10 +37,12 @@ import {
 } from '@micro/ds';
 import type { MarketListing } from '../../data/marketTypes';
 
-/** صورة الغلاف للصف — بديل SVG مرقّم كصور المعرض (M-09)، فبيانات
- * المحاكاة بلا صور حقيقية. القرار 33: صورة غلاف الإعلان EntityMark 64
+/** غلاف صف إعلاناتي: أول صورة الإعلان (الجزء 4)، أو البديل الرقمي
+ * المرقّم لمن photos: 0. القرار 33: صورة غلاف الإعلان EntityMark 64
  * (يستثنيها الفحص 10: العلامة الحاملة صورة mds-entity-mark-image). */
 function coverUrl(l: MarketListing): string {
+  const real = marketCoverUrl(l);
+  if (real) return real;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128" fill="#eceff1"/><rect x="6" y="6" width="116" height="116" fill="none" stroke="#c8cdd0" stroke-width="2" rx="12"/><text x="64" y="82" font-size="44" text-anchor="middle" fill="#9aa3a7" font-family="sans-serif">${l.id}</text></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }

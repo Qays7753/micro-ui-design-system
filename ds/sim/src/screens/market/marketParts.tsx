@@ -768,6 +768,22 @@ export function allSuppliers() {
 
 export const MARKET_CATEGORY_LIST = MARKET_CATEGORIES;
 
+/* ── صور الإعلانات الحقيقية (الجزء 4 — MARKET-POLISH-R4) ──
+ * الملفات في ds/sim/public/market/{id}-{n}.webp (توليد المشهد، ≤800px
+ * و≤80KB للصورة، والمصدر في CREDITS.md في المجلد نفسه). الرابط عبر
+ * BASE_URL (النشر تحت مسار GitHub Pages الفرعي) فلا روابط خارجية وقت
+ * التشغيل. الإعلان photos:0 يبقى بلا صورة: بطاقته تعود لأيقونة قسمه
+ * (بديل المكتبة عند الفشل/الغياب)، وصفّه في إعلاناتي على الغلاف الرقمي،
+ * ومعرضه على البديل الرقمي. */
+export function marketPhotoUrl(listingId: string, n: number): string {
+  return `${import.meta.env.BASE_URL}market/${listingId}-${n}.webp`;
+}
+
+/** أول صورة الإعلان (البطاقات والغلاف)، أو undefined لمن photos: 0. */
+export function marketCoverUrl(l: MarketListing): string | undefined {
+  return l.photos > 0 ? marketPhotoUrl(l.id, 1) : undefined;
+}
+
 /* ── بطاقة الإعلان (2.1.1): بناء الدعائم من الإعلان ── */
 import { PriceTierIcon } from '@micro/ds';
 import type { ListingCardProps } from '@micro/ds';
@@ -799,6 +815,7 @@ export function marketCardProps(
   const props: ListingCardProps = {
     label: l.title,
     aspect: 'square',
+    image: marketCoverUrl(l),
     icon: categoryIcon(l.category, 24),
     supplier: marketSupplierById(l.supplierId)?.name,
     postedAt: opts.mini ? undefined : l.postedAt,
