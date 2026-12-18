@@ -188,12 +188,12 @@ export function ListingEditorScreen() {
             else dispatch({ type: 'market/editorStep', step: 2 });
           }}
         >
-          رجوع
+          {MK.editor.back}
         </button>
         {/* L7/Y3: عنوان الشاشة هو h1 الوحيد فيها — المحرر عمق بلا
             ContextBar فرعي، فرأسه الخاص يحمل h1. */}
         <h1 className="sim-editor-bar__title">{title}</h1>
-        <button type="button" className="sim-editor-bar__close" onClick={exit} aria-label="إغلاق">
+        <button type="button" className="sim-editor-bar__close" onClick={exit} aria-label={MK.editor.close}>
           {/* R4-44: أيقونة Phosphor X بدل الحرف النصي «✕». */}
           <CloseIcon size={20} />
         </button>
@@ -231,7 +231,7 @@ export function ListingEditorScreen() {
                   «أزل الأخيرة» الفوري الذي يسقط صورة بنقرة. */}
               <div className="sim-editor-photos__tools">
                 <Button variant="secondary" size="sm" onPress={() => set({ photos: Math.min((d.photos ?? 0) + 1, 6) })}>
-                  <AddIcon size={16} /> أضف صورة ({d.photos})
+                  <AddIcon size={16} /> {MK.editor.addPhotoWithCount(d.photos)}
                 </Button>
                 {err('photos') ? <p className="sim-editor-error">{err('photos')?.text}</p> : null}
               </div>
@@ -311,7 +311,7 @@ export function ListingEditorScreen() {
               <>
                 <PickerField
                   label={MK.editor.unitField}
-                  value={d.unit === 'other' ? `أخرى: ${d.unitOther}` : (marketUnitById(d.unit ?? '') ? `${unitSingular(d.unit ?? '')}` : '')}
+                  value={d.unit === 'other' ? MK.editor.unitOtherRow(d.unitOther) : (marketUnitById(d.unit ?? '') ? `${unitSingular(d.unit ?? '')}` : '')}
                   error={err('unit')}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-unit-picker' })}
                 />
@@ -319,7 +319,7 @@ export function ListingEditorScreen() {
                   label={MK.editor.minOrderField}
                   value={d.minOrderQty}
                   onChange={(v) => set({ minOrderQty: v })}
-                  caption={err('minOrder')?.text ?? `ب${unitOfForm(d.unit ?? '') || 'الوحدة'}`}
+                  caption={err('minOrder')?.text ?? MK.editor.minOrderUnitHelp(unitOfForm(d.unit ?? ''))}
                   state={err('minOrder') ? 'error' : 'idle'}
                   inputMode="decimal"
                 />
@@ -327,7 +327,7 @@ export function ListingEditorScreen() {
               </>
             ) : null}
             {d.pricing === 'fixed' ? (
-              <AmountField label={isProduct ? `سعر ${unitOfForm(d.unit ?? '') || 'الوحدة'}` : MK.editor.priceServiceField} value={d.price} onChange={(v) => set({ price: v })} caption={err('price')?.text} state={err('price') ? 'error' : 'idle'} />
+              <AmountField label={isProduct ? MK.editor.pricePerUnit(unitOfForm(d.unit ?? '')) : MK.editor.priceServiceField} value={d.price} onChange={(v) => set({ price: v })} caption={err('price')?.text} state={err('price') ? 'error' : 'idle'} />
             ) : null}
             {d.pricing === 'startsAt' ? (
               <AmountField label={MK.editor.priceStartsAtField} value={d.price} onChange={(v) => set({ price: v })} caption={err('price')?.text} state={err('price') ? 'error' : 'idle'} />

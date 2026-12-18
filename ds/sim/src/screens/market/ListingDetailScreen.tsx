@@ -163,7 +163,7 @@ export function ListingDetailScreen() {
                   role="button"
                   tabIndex={0}
                   aria-pressed={saved}
-                  aria-label={saved ? 'إزالة الحفظ' : 'احفظ الإعلان'}
+                  aria-label={saved ? MK.details.removeSaveLabel : MK.details.saveLabel}
                   onClick={(e) => {
                     e.stopPropagation();
                     toggleSave();
@@ -223,7 +223,7 @@ export function ListingDetailScreen() {
         {listing.availability === 'busy' ? <InlineBanner tone="info" label={MK.details.staleBusy} /> : null}
 
         {/* بطاقة السعر + الحاسبة (قرارا 6 و8). */}
-        <Section label="السعر">
+        <Section label={MK.details.priceLabel}>
           <Surface>
             {listing.pricing === 'fixed' ? (
               <p className="sim-market-price">
@@ -320,30 +320,30 @@ export function ListingDetailScreen() {
           <KeyValueList
             variant="icon"
             items={[
-              { icon: <MapPinIcon size={20} />, label: 'الموقع', value: `${listing.area}، ${listing.city}` },
+              { icon: <MapPinIcon size={20} />, label: MK.filter.location, value: `${listing.area}، ${listing.city}` },
               ...(listing.unit && listing.minOrderQty != null
                 ? [
                     {
                       icon: <MinOrderIcon size={20} />,
-                      label: 'أقل طلب',
+                      label: MK.details.minOrderLabel,
                       value: `${MK.minOrder(listing.minOrderQty, unitWithCount(listing.minOrderQty, listing.unit))}${(listing.multiple ?? 1) > 1 ? `\u00A0·\u00A0${MK.multiples(listing.multiple ?? 1)}` : ''}`,
                     },
                   ]
                 : []),
-              { icon: <AvailabilityIcon size={20} />, label: 'التوفر', value: MK.availability[listing.availability] },
-              ...(cat?.kind === 'service' ? [{ icon: <ServiceAreaIcon size={20} />, label: 'يخدم في', value: servesText(listing) }] : []),
-              ...(listing.unit ? [{ icon: <DeliveryIcon size={20} />, label: 'التوصيل', value: deliversText(listing) }] : []),
+              { icon: <AvailabilityIcon size={20} />, label: MK.filter.availability, value: MK.availability[listing.availability] },
+              ...(cat?.kind === 'service' ? [{ icon: <ServiceAreaIcon size={20} />, label: MK.filter.serves, value: servesText(listing) }] : []),
+              ...(listing.unit ? [{ icon: <DeliveryIcon size={20} />, label: MK.details.deliversLabel, value: deliversText(listing) }] : []),
               { icon: <PaymentIcon size={20} />, label: MK.paymentLabel, value: listing.payments.map((p) => MK.payments[p]).join(' · ') },
               {
                 icon: <ClockIcon size={20} />,
-                label: 'ساعات التواصل',
+                label: MK.details.hoursLabel,
                 value: hoursText(listing),
                 trailing: within ? (
                   <StatusBadge tone="done">
-                    <SelectedIcon size={14} /> متاح الآن
+                    <SelectedIcon size={14} /> {MK.details.nowAvailable}
                   </StatusBadge>
                 ) : (
-                  <StatusBadge tone="neutral">خارج ساعات التواصل</StatusBadge>
+                  <StatusBadge tone="neutral">{MK.details.offHoursBadge}</StatusBadge>
                 ),
               },
             ]}
