@@ -35,8 +35,8 @@ import {
   ObjectRow,
   PlusIcon,
   QuickActions,
-  RatingStars,
   Section,
+  StatusBadge,
   Surface,
 } from '@micro/ds';
 import { useState } from 'react';
@@ -317,17 +317,9 @@ function DriversDirectory() {
 
       )}
 
-      {/* آخر القائمة (البند 7): هل تعمل سائقاً؟ */}
-      <Surface className="sim-delivery-cta">
-        <p>هل تعمل سائقاً؟</p>
-        <Button
-          variant="text"
-          size="sm"
-          onPress={() => dispatch({ type: 'ui/openSheet', id: 'driverApply' })}
-        >
-          قدّم كسائق
-        </Button>
-      </Surface>
+      {/* القرار 73د (R2-A11): بطاقة «هل تعمل سائقاً؟» حُذفت من دليل
+          السائقين — دعوة التقدم للمالك تبقى من لوحة الحساب وحدها
+          (مسارها هناك لم يتغير). */}
     </>
   );
 }
@@ -564,10 +556,11 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
         }}
       />
 
+      {/* رأس القسم (R2-A4 = R4-10): التسمية وحدها — العدد في البطلة
+          فوقه، فلا يتكرر الرقم نفسه مرتين في أول الشاشة. */}
       {needs.length ? (
         <Section
           label="بانتظار قرارك"
-          caption={String(needs.length)}
           data-section-kind="needs-you"
         >
           <Surface>
@@ -693,11 +686,13 @@ function NeedsRow({ row, driver, decision }: { row: ReturnType<typeof needsDecis
       {/* C5/القرار 33 (الفحص 10): صورة الشخص في صفوف القرار هي الاستثناء
           الموثق — وبلا صورة لا علامة أصلا (لا حرفا): العلامة الحرفية
           احتُسبت مخالفة في الجولة الختامية. */}
+      {/* R4-11: النجوم الفارغة كانت تُقرأ «تقييمه 0 من 5» — صارت دعوة
+          صريحة بنغمة معلومات، والصف نفسه يفتح ورقة التقييم. */}
       <ObjectRow
         leading={driver ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
         label={row.sentence}
         caption={row.under ?? undefined}
-        trailing={isRatingRow ? <RatingStars mode="display" value={0} /> : undefined}
+        trailing={isRatingRow ? <StatusBadge tone="info" label="قيّم التوصيل" /> : undefined}
         onPress={() => {
           if (isRatingRow) {
             dispatch({ type: 'ui/openSheet', id: `rate:${b.id}` });
