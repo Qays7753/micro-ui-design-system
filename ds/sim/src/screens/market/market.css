@@ -501,6 +501,26 @@
   margin-block: var(--mds-space-4) var(--mds-space-8);
 }
 
+/* R2-D11 (الوكيل الرابع): مخرج ظاهر أعلى «كيف تريد استعمال مايكرو؟»
+   (G-01) — زر إغلاق ثابت بمنطقة لمس 48 يعيد الزائر من حيث جاء. الشاشة
+   بلا شريط أصلاً وزرها الوحيد «متابعة» معطلاً قبل الاختيار. */
+.sim-usage-exit {
+  position: fixed;
+  top: calc(var(--mds-space-16) + env(safe-area-inset-top, 0px));
+  inset-inline-end: var(--mds-space-16);
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: var(--mds-layer-bars, 20);
+}
+
 /* صفوف قيم الفلتر (M-05): المربع في البداية والقيمة ثم العدد في
    النهاية — والصف الصفري معطيل (العدد (0) بعد القيمة). */
 .sim-filter-row {

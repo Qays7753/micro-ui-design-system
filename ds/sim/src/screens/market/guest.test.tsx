@@ -108,6 +108,17 @@ describe('SA7هـ — the visitor market (مواصفة السوق)', () => {
     });
     // الورقة أُغلقت خلفه.
     expect(screen.queryByText('سجّل دخولك لتضيف إعلاناً')).toBeNull();
+    // R2-D11: مخرج ظاهر أعلى الشاشة — زر إغلاق يعيد الزائر من حيث جاء:
+    // إلى القسم الفارغ نفسه (M-03) الذي فتح ورقة الدخول منه.
+    const exit = document.querySelector<HTMLButtonElement>('.sim-usage-exit');
+    expect(exit).toBeTruthy();
+    expect(exit!.getAttribute('aria-label')).toBe('إغلاق');
+    fireEvent.click(exit!);
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="usageChoice"]')).toBeNull();
+      expect(document.querySelector('[data-sim-screen-body="marketCategory"]')).toBeTruthy();
+      expect(screen.getByText(/لا إعلانات في العدد والأدوات بعد/)).toBeTruthy();
+    });
   });
 
   test('الحفظ قبل الدخول يفتح ورقة الدخول (M-12) ثم ينفذ الفعل بعده — والقرار 73ز: الدخول من الورقة لا من الرأس', async () => {
