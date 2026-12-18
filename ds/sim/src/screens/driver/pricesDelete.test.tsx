@@ -54,10 +54,8 @@ describe('R4-17 — حذف سعر في «أسعاري» صريح بتراجع', 
   test('لمسة الصف لا تحذف؛ زر «حذف» يحذف ويعطي تراجعًا يعيد الصف', async () => {
     await openPrices();
 
-    // بذرة البيانات تحمل أسعار طرق — أول صف قابل للحذف.
-    const firstRow = screen.getAllByRole('button').find((b) => b.textContent?.includes('←'));
-    // الصف نفسه ليس زرًّا بعد الآن (الحذف فعل معلن لا ضغطة خفية):
-    // صفوف الأسعار بلا onPress — Root عندها div. نجد زر الحذف في طرفه.
+    // بذرة البيانات تحمل أسعار طرق — الصفوف بلا onPress الآن (الحذف فعل
+    // معلن في طرف الصف، لا ضغطة خفية على الصف كله).
     const rowsBefore = document.querySelectorAll('.mds-object-row').length;
     expect(rowsBefore).toBeGreaterThan(0);
 

@@ -18,9 +18,9 @@ import {
   Button,
   ContextBar,
   IconButton,
-  KeyValueList,
   Money,
   ObjectRow,
+  SelectedIcon,
   Sheet,
   StatusBadge,
   Surface,
@@ -282,30 +282,39 @@ export function DriverEditScreen() {
           onChange={setPhone}
           caption={phone !== driver?.phone ? 'يصير الرقم الجديد رقم حسابك بعد القبول.' : undefined}
         />
-        <KeyValueList
-          items={[
-            { label: 'نوع السيارة', value: vehicleKind || '—' },
-            { label: 'رقم اللوحة', value: plate || '—' },
-          ]}
-        />
+        {/* R4-22: قائمة السيارات وحدها تعرض «نوع السيارة» — KeyValueList
+            المكرر (نوع السيارة ورقم اللوحة مرتين في الشاشة) حُذف؛ حقل
+            اللوحة الواحد تحته هو العرض الوحيد لقيمتها. */}
         <div className="sim-rows">
           {APPLY_VEHICLES.map((v) => (
             <button
               key={v.value}
               type="button"
               className="sim-apply-doc"
+              aria-pressed={vehicleKind === v.value}
               onClick={() => setVehicleKind(v.value)}
             >
               <span>{v.label}</span>
-              {vehicleKind === v.value ? <StatusBadge label="تغيّر" tone="info" /> : null}
+              {/* R4-22: مؤشر الاختيار الحقيقي (SelectedIcon كما في
+                  «مشاريعي») على المختار، وشارة «تغيّر» فقط حين اختار
+                  نوعًا يخالف المسجّل — لا على المختار لمجرد كونه مختارًا. */}
+              {vehicleKind === v.value ? <SelectedIcon size={16} /> : null}
+              {vehicleKind === v.value && v.value !== (driver?.vehicle.kind ?? '') ? (
+                <StatusBadge label="تغيّر" tone="info" />
+              ) : null}
             </button>
           ))}
         </div>
         <TextField label="رقم اللوحة" value={plate} onChange={setPlate} />
+        {/* R4-18: سبب تعطيل «أرسل للمراجعة» معلن بجواره (describedBy —
+            نمط «اقبل السائق») لا زر صامت يبدو مفعّلًا. */}
+        {!changed ? <p id="driver-edit-note" className="sim-form-section__caption">غيّر حقلاً لتفعيل الإرسال.</p> : null}
       </div>
       <SimActionBar>
         <ActionBar
           label="أرسل للمراجعة"
+          disabled={!changed}
+          describedBy="driver-edit-note"
           onPress={() => {
             if (!changed) return;
             dispatch({ type: 'driver/profileEdit', patch: { name, phone, vehicleKind, plate } });
