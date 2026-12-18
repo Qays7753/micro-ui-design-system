@@ -93,7 +93,7 @@ export const MK = {
     options: (n: number) => `الخيارات المتاحة (${n})`,
     description: 'الوصف',
     similar: 'إعلانات مشابهة',
-    noticeLine: 'Micro يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.',
+    noticeLine: 'مايكرو يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.',
     staleFresh: 'قد لا يكون محدّثاً. أكّد التوفر مع المورد قبل الالتزام.',
     staleTemp: 'غير متوفر مؤقتاً. يمكنك السؤال عن موعد التوفر.',
     staleBusy: 'مشغول حالياً. يمكنك السؤال عن أقرب موعد.',
@@ -319,9 +319,9 @@ export const MK = {
     backEdit: 'ارجع للتعديل',
   },
   install: {
-    title: 'أضف Micro لشاشتك الرئيسية',
+    title: 'أضف مايكرو لشاشتك الرئيسية',
     body: 'لتصلك تنبيهات إعلاناتك.',
-    steps: ['اضغط زر المشاركة في أسفل Safari.', 'اختر "إضافة إلى الشاشة الرئيسية".', 'افتح Micro من الأيقونة الجديدة.'],
+    steps: ['اضغط زر المشاركة في أسفل Safari.', 'اختر "إضافة إلى الشاشة الرئيسية".', 'افتح مايكرو من الأيقونة الجديدة.'],
     androidNoPrompt: 'افتح قائمة المتصفح ⋮، ثم اختر "إضافة إلى الشاشة الرئيسية".',
     addNow: 'أضف الآن',
     notNow: 'ليس الآن',
@@ -621,14 +621,14 @@ export function isJordanianPhone(p: string): boolean {
 
 /** رسالة واتساب الجاهزة (10.1 — بلهجة الكلام حرفياً). */
 export function whatsappMessage(l: MarketListing, qty?: { n: number; unit: string }): string {
-  const base = `مرحبا، شفت إعلانك "${l.title}" (الإعلان ${l.id}) على سوق Micro وحابب أستفسر عنه. https://micro.app/market/listing/${l.id}`;
+  const base = `مرحبا، شفت إعلانك "${l.title}" (الإعلان ${l.id}) على سوق مايكرو وحابب أستفسر عنه. https://micro.app/market/listing/${l.id}`;
   if (qty && qty.n > 0) return `${base} الكمية اللي بدي إياها تقريباً ${qty.n} ${qty.unit}.`;
   return base;
 }
 
 /** نص المشاركة (10.2). */
 export function shareText(l: MarketListing, priceLine: string): string {
-  return `${l.title}، ${priceLine}، على سوق Micro: https://micro.app/market/listing/${l.id}`;
+  return `${l.title}، ${priceLine}، على سوق مايكرو: https://micro.app/market/listing/${l.id}`;
 }
 
 /** ساعات التواصل نصاً (M-09: «السبت إلى الخميس، 9:00 ص إلى 5:00 م»). */

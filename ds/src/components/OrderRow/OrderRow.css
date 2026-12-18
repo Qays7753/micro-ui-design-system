@@ -47,11 +47,20 @@
   align-self: stretch;
 }
 
-/* The first line: the name (one line, ellipsized — the badge never
-   clips) then 8 then the badge. */
+/* The first line: the name (one line, ellipsized ONLY after the wrap is
+   exhausted — R2-B1) then 8 then the badge. */
 .mds-order-row-first {
   display: flex;
   align-items: center;
+  /* R2-B1 (العين الجديدة): one coherent wrap — the name keeps its full
+     content width first and the BADGE wraps below when the two cannot
+     share the line; the name ellipsizes only when it ALONE overflows the
+     line («القصّ عند اكتمال السطر لا قبل الالتفاف»). Before: no wrap
+     here meant the name carried the whole squeeze alone (measured live:
+     driver orders 390×100% — «ورشة الياسمين للخياطة» cut 141→130 so the
+     154px badge «بانتظار موافقته على السعر» kept its line; at 200% the
+     name was cut 286→124, a dead truncation on a line the badge owned). */
+  flex-wrap: wrap;
   gap: var(--mds-space-8);
   min-inline-size: 0;
 }
@@ -62,7 +71,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
   min-inline-size: 0;
-  flex: 0 1 auto;
+  /* R2-B1: grows into the free line, shrinks ONLY after the badge had
+     its chance to wrap — the truncation is the LAST resort, never the
+     first (the badge is flex: none below and yields by wrapping). */
+  flex: 1 1 auto;
 }
 
 .mds-order-row-first .mds-status-badge {

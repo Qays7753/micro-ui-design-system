@@ -8,6 +8,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, describe, expect, test } from 'vitest';
 import { App } from '../../App';
 import { SimProvider } from '../../state/store';
+import { shareText, whatsappMessage } from './marketParts';
 
 afterEach(cleanup);
 
@@ -50,5 +51,24 @@ describe('R2-D9 — القرار 73ج: هوية المورد قبل معلوما
     expect(follows(supplierHead, dealingHead)).toBe(true);
     // وهوية المورد نفسها تظهر (اسم المورد على الشاشة).
     expect(screen.getAllByText('مؤسسة الخطيب للتغليف').length).toBeGreaterThan(0);
+  });
+
+  test('القرار 73و (R2-D10): «مايكرو» بالعربية في نصوص السوق الظاهرة — لا «Micro» اللاتينية', async () => {
+    renderApp();
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
+    const card = [...document.querySelectorAll('.mds-listing-card')].find((c) => c.textContent?.includes('شرنك تغليف شفاف 50 سم'));
+    await press(card!);
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="marketListing"]')).toBeTruthy();
+    });
+    // سطر أسفل التفاصيل: «مايكرو يربطك بالمورد فقط…».
+    expect(screen.getAllByText('مايكرو يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.').length).toBeGreaterThan(0);
+    expect(screen.queryByText(/Micro يربطك/)).toBeNull();
+    // رسالة واتساب ونص المشاركة: «على سوق مايكرو» والرابط اللاتيني كما هو.
+    const l = { id: '20943', title: 'شرنك تغليف شفاف 50 سم' } as Parameters<typeof whatsappMessage>[0];
+    expect(whatsappMessage(l)).toContain('على سوق مايكرو');
+    expect(whatsappMessage(l)).not.toContain('سوق Micro');
+    expect(shareText(l, '18.900 د')).toContain('على سوق مايكرو');
   });
 });
