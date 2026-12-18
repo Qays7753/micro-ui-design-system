@@ -345,7 +345,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('إعدادات الحساب')).toBeTruthy();
     expect(screen.getByText('المساعدة')).toBeTruthy();
     expect(screen.getByText('سجّل الخروج')).toBeTruthy();
-    expect(screen.getByText(/Micro، الإصدار/)).toBeTruthy();
+    expect(screen.getByText(/مايكرو، الإصدار/)).toBeTruthy(); // القرار 73و
     // التبديل يغلق اللوحة (ح06) ويتبدل مربع الحساب والبطل معًا.
     await press(screen.getByText('حلويات بيت الريف'));
     await waitFor(() => {

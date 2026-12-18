@@ -100,7 +100,7 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
 
   test('A-02/A-03: يزن — من «طلبات السائقين» إلى مراجعته بوثائقه وقرارها', async () => {
     await enterReviewer();
-    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent?.includes('التوصيل'))!; // R4-27: الشارة تلحق عدد المهام قبل الاسم
     await press(tab);
     // A-01: صف «طلبات السائقين» يفتح A-02.
     await press(screen.getByText('طلبات السائقين'));

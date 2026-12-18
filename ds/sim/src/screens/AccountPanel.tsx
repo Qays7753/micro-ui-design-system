@@ -103,13 +103,14 @@ export function AccountPanel() {
     ?? PERSON_OF_ROLE[role]?.name
     ?? currentName;
   // الواجهة الحالية (5.4 بند 4): اسم المشروع، أو الدور الشخصي — والقرار 56:
-  // واجهة المورد دورُه («كمورد») لا مشروع المالك.
+  // واجهة المورد دورُه («كمورد») لا مشروع المالك. R2-C3: المراجع لا يكرر
+  //  «مراجعة المنصة» في سطرين — سطر الواجهة يسقط له وحده ويبقى سطر الدور.
   const interfaceLine = role === 'driver'
     ? 'كسائق'
-    : role === 'reviewer'
-      ? 'مراجعة المنصة'
-      : role === 'supplier'
-        ? 'كمورد'
+    : role === 'supplier'
+      ? 'كمورد'
+      : role === 'reviewer'
+        ? null
         : currentName;
   const roleCaption = ROLE_CAPTIONS[role] ?? current.role;
   // صورة الشخص للأدوار الشخصية (5.4: صورتك، أو حرف اسمك).
@@ -174,10 +175,20 @@ export function AccountPanel() {
               <CloseIcon />
             </IconButton>
           </div>
-          <h2 id={PANEL_TITLE_ID} className="mds-type-title-card sim-account-name" tabIndex={-1}>
+          {/* R2-C4 (حكم المنسّق: هبوط التركيز باقٍ والرسم مكتوم): الحلقة
+              الزرقاء حول الاسم كانت تبدو حقل إدخال — outline مكتوم على
+              العنوان والهبوط للقارئ كما هو (هدف الهبوط نفسه شأن المكتبة).
+              R2-C3: سطر الواجهة لا يُرسم للمراجع (كان يكرر «مراجعة المنصة»
+              مع سطر الدور تحته). */}
+          <h2
+            id={PANEL_TITLE_ID}
+            className="mds-type-title-card sim-account-name"
+            tabIndex={-1}
+            style={{ outline: 'none' }}
+          >
             {accountName}
           </h2>
-          <div className="mds-type-body sim-account-line">{interfaceLine}</div>
+          {interfaceLine ? <div className="mds-type-body sim-account-line">{interfaceLine}</div> : null}
           <div className="mds-type-caption sim-account-role">{roleCaption}</div>
         </div>
 
@@ -299,7 +310,7 @@ export function AccountPanel() {
         </Surface>
 
         <p className="mds-type-caption sim-account-version">
-          {`Micro، الإصدار ${SIM_VERSION.split('·')[0]?.trim()}`}
+          {`مايكرو، الإصدار ${SIM_VERSION.split('·')[0]?.trim()}`}
         </p>
       </div>
     </SidePanel>
