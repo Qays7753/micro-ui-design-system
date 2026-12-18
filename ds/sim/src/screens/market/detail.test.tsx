@@ -1,0 +1,54 @@
+/**
+ * R2-D9 — القرار 73ج: في تفاصيل الإعلان (M-09) هوية المورد وتوثيقه
+ * تقرآن قبل «معلومات التعامل» — قرار «هل أتعامل مع هذا؟» يسبق شروط
+ * العرض. تُفتح تفاصيل إعلان مورد آخر (شرنك تغليف — الخطيب موثّق) من سوق
+ * المالك، فيقرأ اسم المورد وشارة توثيقه قبل الموقع وأقل الطلب.
+ */
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, test } from 'vitest';
+import { App } from '../../App';
+import { SimProvider } from '../../state/store';
+
+afterEach(cleanup);
+
+async function press(el: Element) {
+  const target = el.closest('button') ?? el;
+  fireEvent.pointerDown(target, { pointerId: 1 });
+  fireEvent.pointerUp(target, { pointerId: 1 });
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 60));
+  });
+}
+
+function renderApp() {
+  return render(
+    <SimProvider>
+      <App />
+    </SimProvider>,
+  );
+}
+
+describe('R2-D9 — القرار 73ج: هوية المورد قبل معلومات التعامل في M-09', () => {
+  test('قسم «المورد» يسبق «معلومات التعامل» بعد بطاقة السعر', async () => {
+    renderApp();
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
+    const card = [...document.querySelectorAll('.mds-listing-card')].find((c) => c.textContent?.includes('شرنك تغليف شفاف 50 سم'));
+    expect(card).toBeTruthy();
+    await press(card!);
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="marketListing"]')).toBeTruthy();
+    });
+
+    const follows = (a: Element, b: Element) =>
+      (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+    const priceHead = screen.getAllByText('السعر')[0]!;
+    const supplierHead = screen.getAllByText('المورد')[0]!;
+    const dealingHead = screen.getAllByText('معلومات التعامل')[0]!;
+    // المورد بعد بطاقة السعر ومعلومات التعامل بعده.
+    expect(follows(priceHead, supplierHead)).toBe(true);
+    expect(follows(supplierHead, dealingHead)).toBe(true);
+    // وهوية المورد نفسها تظهر (اسم المورد على الشاشة).
+    expect(screen.getAllByText('مؤسسة الخطيب للتغليف').length).toBeGreaterThan(0);
+  });
+});
