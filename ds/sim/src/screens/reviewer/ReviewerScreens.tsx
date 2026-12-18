@@ -8,7 +8,7 @@
  */
 // C5/القرار 33 (الفحص 10): صفوف طابور المراجعة والبلاغات تشغيلية —
 // لا علامة كيان حرفية فيها (الأدلة والحساب وحدها).
-import { EmptyState, EntityMark, FilterChips, ObjectRow, ReportItem, ReviewQueueItem, Section, StatusBadge, Surface, useAmountVisibility, usePresence } from '@micro/ds';
+import { EmptyState, EntityMark, FilterChips, ObjectRow, ReportIcon, ReportItem, ReviewIcon, ReviewQueueItem, Section, StatusBadge, Surface, useAmountVisibility, usePresence } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ADMIN_SIGNALS } from '../../data/admin';
@@ -94,7 +94,11 @@ export function ReviewScreen() {
             </Surface>
           </Section>
         ) : (
-          <EmptyState label="لا شيء ينتظر المراجعة." />
+          <EmptyState
+            icon={<ReviewIcon size={24} />}
+            label="لا شيء ينتظر المراجعة."
+            trailing={<p className="sim-delivery-empty__line">تصل هنا طلبات الانضمام والعروض الجديدة وتعديلاتها.</p>}
+          />
         )}
       </div>
     </div>
@@ -147,7 +151,11 @@ export function ReportsScreen() {
             </Surface>
           </Section>
         ) : (
-          <EmptyState label="لا بلاغات." />
+          <EmptyState
+            icon={<ReportIcon size={24} />}
+            label="لا بلاغات."
+            trailing={<p className="sim-delivery-empty__line">بلاغات المستخدمين عن العروض تظهر هنا.</p>}
+          />
         )}
       </div>
     </div>

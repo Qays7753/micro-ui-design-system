@@ -29,7 +29,7 @@ import {
   Surface,
   TextArea,
   Well,
-} from '@micro/ds';
+SafetyIcon, RouteIcon } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { dayDisplay } from '../../data/bookings';
@@ -59,7 +59,7 @@ export function AdminSignalsScreen() {
       <div className="sim-screen__body">
         <p className="sim-delivery-empty__line">علامات من المستخدمين خلال 30 يوماً، بجانب حجوزات الطرف في الفترة نفسها.</p>
         {rows.length === 0 ? (
-          <EmptyState label="لا إشارات متكررة الآن." />
+          <EmptyState icon={<SafetyIcon size={24} />} label="لا إشارات متكررة الآن." trailing={<p className="sim-delivery-empty__line">علامات المستخدمين المتكررة خلال 30 يوماً تجتمع هنا.</p>} />
         ) : (
           <Surface>
             <div className="sim-rows">
@@ -72,7 +72,8 @@ export function AdminSignalsScreen() {
                     key={s.ref}
                     leading={driver ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
                     label={name}
-                    caption={`${s.signals} إشارة خلال 30 يوماً\u00A0·\u00A0${s.bookings} حجزاً في الفترة`}
+                    // R4-29: العدد في الشارة وحدها — الشرح يحمل الأيام والفترة.
+                    caption={`خلال 30 يوماً · ${s.bookings} حجزاً في الفترة`}
                     trailing={<StatusBadge tone={s.signals >= 3 ? 'problem' : 'waiting'} label={`${s.signals} إشارات`} />}
                     onPress={() => {
                       if (s.kind === 'driver') {
@@ -226,7 +227,7 @@ export function AdminRoadScreen() {
       <div className="sim-screen__body">
         <p className="sim-delivery-empty__line">طلبات «أريد سائقاً لهذا الطريق» مجمّعة بالطريق — منها إلى دعوات السائقين.</p>
         {rows.length === 0 ? (
-          <EmptyState label="لا طلبات طرق الآن." />
+          <EmptyState icon={<RouteIcon size={24} />} label="لا طلبات طرق الآن." trailing={<p className="sim-delivery-empty__line">طلبات «أريد سائقاً لهذا الطريق» تُجمَّع هنا بالطريق.</p>} />
         ) : (
           <Surface>
             <div className="sim-rows">
@@ -234,7 +235,9 @@ export function AdminRoadScreen() {
                 <ObjectRow
                   key={`${r.from}→${r.to}`}
                   label={`${r.from} ← ${r.to}`}
-                  caption={`${r.count} طلبات · آخرها ${dayDisplay(r.lastAt)}${r.days.size ? ` · ${[...r.days].join(' و')}` : ''}`}
+                  // R4-29: العدد مرة واحدة في خانة النهاية البارزة —
+                  // الشرح يحمل الزمن والأيام فقط.
+                  caption={`آخرها ${dayDisplay(r.lastAt)}${r.days.size ? ` · ${[...r.days].join(' و')}` : ''}`}
                   value={String(r.count)}
                 />
               ))}
