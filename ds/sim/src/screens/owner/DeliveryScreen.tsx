@@ -44,6 +44,7 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
 import { bookingSearchText } from '../barSearch';
 import { bookingNumber, directoryDrivers, driverNumber, resolveTimes } from '../../data/bookings';
+import { arabicCount } from '../../lib/arabicCount';
 import { time12 } from '../../format';
 import type { BookingDriver } from '../../data/bookings';
 import {
@@ -499,14 +500,17 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
   const finished = finishedBookings(mine);
   const needsIds = new Set(needs.map((n) => n.bookingId));
 
+  /* R2-A5 (قرار المنسّق): صياغة العدد بالدالة المشتركة — «حجز قادم
+     واحد»، و«حجزان قادمان»، و«3 حجوزات قادمة»، و«11 حجزاً قادماً»
+     (كانت 11+ تُجمع خطأً «11 حجوزات قادمة»). */
   const upcomingWord =
     upcomingCount === 0
       ? 'لا حجوزات قادمة'
-      : upcomingCount === 1
-        ? 'حجز قادم واحد'
-        : upcomingCount === 2
-          ? 'حجزان قادمان'
-          : `${upcomingCount} حجوزات قادمة`;
+      : arabicCount(
+          upcomingCount,
+          { one: 'حجز', two: 'حجزان', few: 'حجوزات', many: 'حجزاً' },
+          { one: 'قادم', two: 'قادمان', few: 'قادمة', many: 'قادماً' },
+        );
 
   if (mine.length === 0) {
     return (

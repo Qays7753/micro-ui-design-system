@@ -1978,7 +1978,10 @@ button.sim-later--tap {
   gap: var(--mds-space-8);
 }
 
-/* رابط داخل البطل (أوقف/استأنف الاستقبال). */
+/* رابط داخل البطل (أوقف/استأنف الاستقبال). R4-19: هدف اللمس يوسَّع إلى
+   size.touch-min (48) بصندوق ::before خارج التدفق — نفس هندسة رابط
+   المصدر في البطل (mds-hero-source::before): الخط المرسوم يبقى بحجمه،
+   ومنطقة اللمس 48 متناظرة حوله. */
 .sim-hero-link {
   all: unset;
   cursor: pointer;
@@ -1988,6 +1991,14 @@ button.sim-later--tap {
   line-height: var(--mds-type-label-strong-line);
   font-weight: var(--mds-type-label-strong-weight);
   text-decoration: underline;
+  position: relative;
+}
+
+.sim-hero-link::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--mds-type-label-strong-line) - var(--mds-size-touch-min)) / 2);
 }
 
 /* صفوف وافق على الكل. */
