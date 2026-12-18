@@ -413,7 +413,7 @@ def main():
             a.tap('button[aria-label="القائمة"]', "زر القائمة (فتح اللوحة — 115/K4)")
             a.wait_panel()
             panel_open = page.evaluate("Boolean(document.querySelector('.mds-side-panel'))")
-            panel_has = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel')?.textContent ?? ''; return { projects: t.includes('مشاريعي'), reef: t.includes('حلويات بيت الريف'), settings: t.includes('إعدادات التطبيق'), signOut: t.includes('سجّل الخروج'), version: t.includes('Micro، الإصدار') }; })()")
+            panel_has = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel')?.textContent ?? ''; return { projects: t.includes('مشاريعي'), reef: t.includes('حلويات بيت الريف'), settings: t.includes('إعدادات التطبيق'), signOut: t.includes('سجّل الخروج'), version: t.includes('مايكرو، الإصدار') }; })()")
             a.record("اليوم", "لوحة الحساب تفتح من زر القائمة (115/K4)",
                      f"اللوحة مفتوحة ({panel_open}) · مشاريعي ({panel_has['projects']}) · الريف ({panel_has['reef']}) · الإعدادات ({panel_has['settings']}) · الخروج ({panel_has['signOut']}) · الإصدار ({panel_has['version']})",
                      panel_open and all(panel_has.values()))
@@ -1012,14 +1012,16 @@ def main():
             # S-مراجع (خطة 1.4 — G-02): نص مسؤولية Micro عند أول «راجع
             # الطلب» — يُقرأ ويُوافق عليه ثم لا يتكرر في الجلسة (الفحص
             # بإغلاق O-07 وإعادة فتحه من النموذج نفسه — المسودة باقية).
-            resp_note = a.has("Micro وسيط يوصل") and a.has("أوافق وأتابع")
+            # القرار 73و (جولة العين الجديدة): نص المسؤولية صار
+            # «مايكرو وسيط يوصل...» — التحديث على النص المقرر لا إرخاء.
+            resp_note = a.has("مايكرو وسيط يوصل") and a.has("أوافق وأتابع")
             a.record("G-02", "نص المسؤولية عند أول «راجع الطلب»",
                      f"النص ظاهر في O-07 مع «أوافق وأتابع» ({resp_note})",
                      review_ok and resp_note)
             a.shot("owner-o07-responsibility")
             a.tap('.mds-sheet button:has-text("أوافق وأتابع")', "«أوافق وأتابع» (G-02)")
             time.sleep(0.6)
-            gone_note = not a.has("Micro وسيط يوصل")
+            gone_note = not a.has("مايكرو وسيط يوصل")
             a.record("G-02", "الموافقة تخفي النص",
                      f"النص اختفى ({gone_note}) والورقة بمحتواها ({a.has('تلاع العلي')})",
                      gone_note and a.has("تلاع العلي"))
@@ -1028,7 +1030,7 @@ def main():
             a.tap('.mds-action-bar button:has-text("أرسل الطلب")', "«أرسل الطلب» مجددًا (O-07 ثانية)")
             time.sleep(0.8)
             s = a.wait_sheet()
-            again_note = a.has("Micro وسيط يوصل")
+            again_note = a.has("مايكرو وسيط يوصل")
             a.record("G-02", "النص لا يتكرر في الجلسة",
                      f"O-07 فُتحت ثانية ({bool(s and s.get('label') == 'راجع الطلب')}) والنص غير ظاهر ({not again_note})",
                      bool(s and s.get("label") == "راجع الطلب" and not again_note))
@@ -1652,12 +1654,13 @@ def main():
             time.sleep(0.5)
             # S-مراجع (خطة 1.5 — A-05): كل السائقين — رقائق الحالة الخمس
             # وبحث الدليل من مربع الشريط (S3/L8/القرار 27: لا SearchField
-            # في المحتوى)، والافتراضي «مقبول»: عمر وسائد (المتقدمون في
-            # A-02 لا دليلهم هنا).
+            # في المحتوى)، والافتراضي «الكل» (R4-31: عنوان «كل السائقين»
+            # يصدق من أول فتح): عمر وسائد في الدليل ومهند المتقدم في A-02
+            # بحالته.
             drv_rows = a.count('.sim-rows .mds-object-row')
             a.record("A-05", "كل السائقين (خطة 1.5)",
-                     f"الشاشة {a.body()} · {drv_rows} صفوف بفلتر الحالة الافتراضي «مقبول» (عمر وسائد) وخلية «الحالة ▾» في سطر النتيجة وبحث المربع (لا بحث في المحتوى)",
-                     a.body() == "drivers" and drv_rows == 2 and a.count('.sim-result-line .mds-filter-cell') == 1 and a.count('.mds-context-bar-box--search') == 1 and a.count('.sim-screen__body input[type="search"]') == 0)
+                     f"الشاشة {a.body()} · {drv_rows} صفوف بلا فلتر (R4-31: الكل افتراضياً — عمر وسائد ومهند) وخلية «الحالة ▾» في سطر النتيجة وبحث المربع (لا بحث في المحتوى)",
+                     a.body() == "drivers" and drv_rows == 3 and a.count('.sim-result-line .mds-filter-cell') == 1 and a.count('.mds-context-bar-box--search') == 1 and a.count('.sim-screen__body input[type="search"]') == 0)
             a.tap('.sim-result-line .mds-filter-cell:has-text("الحالة")', "خلية «الحالة ▾» (A-05 — الملحق ب)")
             time.sleep(0.5)
             a.tap('[role="option"]:has-text("قيد المراجعة")', "خيار «قيد المراجعة» (A-05)")
@@ -1751,7 +1754,8 @@ def main():
             # (O-10/104: الفواصل ملحومة NBSP في innerText — التطبيع
             # كفاحص الوحدة قبل المقارنة، والعبارة صارت «حجزاً في الفترة».)
             sig_text = page.evaluate("(() => document.body.innerText.replace(/\u00A0/g, ' '))()")
-            said_ok = "3 إشارة خلال 30 يوماً · 11 حجزاً" in sig_text
+            # R4-29: العدد مرة واحدة (الشارة) — الشرح بلا عدد الإشارة.
+            said_ok = "خلال 30 يوماً · 11 حجزاً" in sig_text
             a.record("A-11", "الإشارات المتكررة",
                      f"الشاشة {a.body()} · {sig_rows} طرفان: سائد ({said_ok}) والريف ({a.has('حلويات بيت الريف')})",
                      a.body() == "adminSignals" and sig_rows == 2 and said_ok and a.has("حلويات بيت الريف"))
@@ -2269,16 +2273,35 @@ def main():
             a.record("سوق الزائر", "بحث الزائر يفلتر الشبكة", f"{filtered} بطاقات بعد «طحين» من {cells}", 0 < filtered < cells)
             a.fill('input[type="search"]', "")
             time.sleep(0.4)
-            # THE DEAD BUTTON CHECK: «دخول تجريبي» must exist and flip the state.
-            btn = page.locator('button:has-text("دخول تجريبي")')
-            btn_count = btn.count()
-            if btn_count:
-                btn.first.tap()
-                time.sleep(0.5)
-                buyer = a.has("دخلت كمشترٍ مسجّل") or page.evaluate("(() => [...document.querySelectorAll('.sim-market-grid2 .mds-listing-card')].filter((c) => c.textContent.includes('••••')).length)()") == 0
-                a.record("سوق الزائر", "«دخول تجريبي»", f"قلب السوق إلى مشترٍ ({buyer})", buyer)
-            else:
-                a.record("سوق الزائر", "«دخول تجريبي»", "الزر غير موجود — مسار الزائر ميت", False)
+            # القرار 73ز (R4-48): مدخل دخول واحد — خانة Google في رأس
+            # الهيكل وحدها، وزر «دخول تجريبي» المكرر حُذف. الدخول الصادق
+            # من فعل مسوّر: «أضف إعلاناً» يفتح M-12 (R4-46)، وورقتها بخانة
+            # Google و«أنشئ حسابًا» في وجهها (R4-47)، و«تابع» تقلب الزائر
+            # إلى مشترٍ مسجّل فتصعد أفعال البائع فوق «أحدث الإعلانات»
+            # (73ب معكوسة بعد الدخول — sellerActionsLast = زائر بلا حساب).
+            btn_gone = page.locator('button:has-text("دخول تجريبي")').count() == 0
+            header_slot = page.evaluate(
+                "(() => { const b = document.querySelector('.mds-guest-shell [role=\"banner\"]');"
+                " return !!b && !!b.querySelector('[data-ds-check=\"google-slot\"]'); })()")
+            a.record("سوق الزائر", "مدخل دخول واحد (73ز/R4-48)",
+                     f"خانة Google في الرأس ({header_slot}) ولا زر «دخول تجريبي» مكرراً ({btn_gone})",
+                     bool(header_slot) and btn_gone)
+            a.tap('button:has-text("أضف إعلاناً")', "«أضف إعلاناً» مسوّراً (زائر — M-12)")
+            s = a.wait_sheet()
+            m12 = bool(s and s["label"] == "سجّل دخولك لتضيف إعلاناً" and a.has("نكمل من حيث توقفت"))
+            create_link = a.has("أنشئ حسابًا")
+            a.record("سوق الزائر", "بوابة الدخول من الفعل المسوّر (M-12/R4-46)",
+                     f"ورقة «{s['label'] if s else '—'}» و«أنشئ حسابًا» في وجهها ({create_link})",
+                     m12 and create_link)
+            a.tap('.mds-sheet button:has-text("تابع")', "«تابع» → مشترٍ مسجّل")
+            time.sleep(0.8)
+            order = page.evaluate(
+                "(() => { const t = document.body.innerText;"
+                " const act = t.indexOf('أضف إعلاناً'); const latest = t.indexOf('أحدث الإعلانات');"
+                " return (act === -1 || latest === -1) ? null : act < latest; })()")
+            a.record("سوق الزائر", "«تابع» تقلب الزائر إلى مشترٍ مسجّل",
+                     f"أفعال البائع فوق «أحدث الإعلانات» بعد الدخول ({order})",
+                     order is True)
             a.tap(".sim-market-grid2 .mds-listing-card >> nth=0", "بطاقة عرض (كزائر)")
             # S-سوق: التفاصيل صارت شاشة كاملة (M-10) لا ورقة — إغلاقها
             # الصادق زر «رجوع إلى السوق» في الشريط الفرعي، وإلا بقيت

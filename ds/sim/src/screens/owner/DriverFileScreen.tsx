@@ -117,7 +117,7 @@ export function DriverFileScreen() {
               onPress={() => {
                 setMoreOpen(false);
                 void (async () => {
-                  const text = `ملف السائق ${driver.name} (${driverNumber(driver.id)}) على Micro.`;
+                  const text = `ملف السائق ${driver.name} (${driverNumber(driver.id)}) على مايكرو.`;
                   try {
                     if (navigator.share) await navigator.share({ text });
                     else await navigator.clipboard.writeText(text);
