@@ -198,7 +198,7 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
   return (
     <div>
       <div className="lab-row lab-row--full">
-        <span className="lab-label">مربع العنوان والبحث (K1) — مع نتائج (121: القائمة ثم اللوحة مكدستين) — النتائج {withResults ? 'معروضة' : 'مخفية'}</span>
+        <span className="lab-label">مربع العنوان والبحث (K1) — مع نتائج (121: القائمة ثم اللوحة مكدستين)، والعمليات الأخيرة برأس قسمها «عمليات البحث الأخيرة» وزر حذفها الهادئ بلا دائرة (R2-S5) — النتائج {withResults ? 'معروضة' : 'مخفية'}</span>
         <div className="lab-bar-stage" data-ds-check="context-bar-search">
           <ContextBar
             variant="main"

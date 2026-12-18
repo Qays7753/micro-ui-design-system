@@ -39,7 +39,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from '../../lib/flush-sync';
 import { usePress } from '../../lib/use-press';
-import { BackIcon, ClearIcon, HistoryIcon, MoreIcon, SearchIcon } from '../../icons';
+import { BackIcon, ClearIcon, CloseIcon, HistoryIcon, MoreIcon, SearchIcon } from '../../icons';
 import { t } from '../../i18n/ar';
 import { getToken } from '../../tokens/tokens';
 import type { ContextBarProps } from './ContextBar.types';
@@ -463,6 +463,15 @@ export function ContextBar({
           <div className="mds-context-bar-scrim" {...scrimPress} />
           {showRecent ? (
             <div className="mds-context-bar-recent">
+              {/* R2-S5 (العين الجديدة): the recents' own section header — the
+                  rows floated nameless under the bar (a «سلمى» row read as
+                  a RESULT, not a record). The library's small section
+                  header style: caption-strong in text-secondary, the rows
+                  it names right under it. «امسح الكل» stays Decision 62's
+                  own text in the host's results slot. */}
+              <p className="mds-context-bar-recent-title mds-type-caption-strong">
+                {t('search.recentTitle')}
+              </p>
               {recent!.slice(0, 5).map((text) => (
                 <RecentRow key={text} text={text} onPress={onRecentPress} onRemove={onRecentRemove} />
               ))}
@@ -524,8 +533,11 @@ export function ContextBar({
   );
 }
 
-/** The recent row (K1.3): the history icon 20, the text, the clear
- *  IconButton for removing it — the host stores the list, not us. */
+/** The recent row (K1.3): the history icon 20, the text, the remove —
+ *  the host stores the list, not us. R2-S5 (العين الجديدة): the remove
+ *  is the CALM Phosphor X (no disc) in text-secondary — never the
+ *  field's own x-circle fill, so a row's delete never reads as the
+ *  field's clear; its SR label names the row it removes. */
 function RecentRow({
   text,
   onPress,
@@ -549,10 +561,10 @@ function RecentRow({
         <button
           type="button"
           className="mds-context-bar-recent-remove"
-          aria-label={t('sr.clearSearch')}
+          aria-label={t('sr.removeRecent', { text })}
           {...removePress}
         >
-          <ClearIcon size={20} />
+          <CloseIcon size={20} />
         </button>
       ) : null}
     </div>
