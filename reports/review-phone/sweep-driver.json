@@ -14,13 +14,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 118
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -42,26 +36,8 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 119
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 2
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 49,
-     "h": 20
-    }
-   ],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -365,18 +341,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 142
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 10
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -398,26 +363,8 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 144
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 12
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 56,
-     "h": 23
-    }
-   ],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -440,6 +387,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-name",
+     "over": 14
+    },
+    {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-order-row-name.mds-type-body-strong",
      "over": 37
@@ -450,7 +402,14 @@
      "over": 15
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 172.5,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -511,8 +470,21 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-name",
+     "over": 5
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 170.5,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -709,32 +681,15 @@
   "font": 130,
   "screen": "settingsApp",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 390,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 8
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 176
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 20
-    }
-   ],
+   "clipped": [],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -748,40 +703,16 @@
   "font": 130,
   "screen": "settingsAccount",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 390,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 9
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 177
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 21
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 61,
-     "h": 26
-    }
-   ],
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -804,6 +735,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-name",
+     "over": 37
+    },
+    {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-order-row-name.mds-type-body-strong",
      "over": 65
@@ -819,7 +755,14 @@
      "over": 6
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 173.4,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -841,6 +784,11 @@
    "sheetOpen": false,
    "clipped": [],
    "ellipsized": [
+    {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-name",
+     "over": 19
+    },
     {
      "t": "توصيل طبربور ← الزرقاء، حي م",
      "cls": "mds-object-row-title.mds-type-body-strong",
@@ -875,14 +823,16 @@
      "t": "ماركا الشمالية، عمّان",
      "cls": "mds-route-line-side",
      "over": 6
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 65
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 169.9,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -905,6 +855,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-name",
+     "over": 27
+    },
+    {
      "t": "ماركا الشمالية، عمّان",
      "cls": "mds-route-line-side",
      "over": 6
@@ -920,7 +875,14 @@
      "over": 6
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 171.4,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -1086,20 +1048,14 @@
   "font": 200,
   "screen": "settingsApp",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 390,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 40
-    }
-   ],
+   "clipped": [],
    "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
@@ -1114,20 +1070,14 @@
   "font": 200,
   "screen": "settingsAccount",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 390,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 43
-    }
-   ],
+   "clipped": [],
    "ellipsized": [
     {
      "t": "079 123 4567",
@@ -1135,14 +1085,7 @@
      "over": 22
     }
    ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 96,
-     "h": 40
-    }
-   ],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -1164,6 +1107,11 @@
    "sheetOpen": false,
    "clipped": [],
    "ellipsized": [
+    {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-name",
+     "over": 123
+    },
     {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-object-row-title.mds-type-body-strong",
@@ -1213,6 +1161,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-name",
+     "over": 95
+    },
+    {
      "t": "توصيل طبربور ← الزرقاء، حي م",
      "cls": "mds-object-row-title.mds-type-body-strong",
      "over": 172
@@ -1246,11 +1199,6 @@
      "t": "ماركا الشمالية، عمّان",
      "cls": "mds-route-line-side",
      "over": 89
-    },
-    {
-     "t": "القبليات، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 30
     }
    ],
    "smallTargets": [],
@@ -1275,6 +1223,11 @@
    "sheetOpen": false,
    "clipped": [],
    "ellipsized": [
+    {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-name",
+     "over": 107
+    },
     {
      "t": "مبالغ لديك",
      "cls": "mds-segmented-segment-label.mds-one-line",
@@ -1309,11 +1262,6 @@
      "t": "حي معصوم، الزرقاء",
      "cls": "mds-route-line-side",
      "over": 79
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 124
     }
    ],
    "smallTargets": [],
@@ -1489,18 +1437,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 122
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 5
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -1522,26 +1459,8 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 124
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 7
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 49,
-     "h": 20
-    }
-   ],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -1564,12 +1483,24 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-name",
+     "over": 2
+    },
+    {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-order-row-name.mds-type-body-strong",
      "over": 17
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 167.7,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -1838,18 +1769,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 147
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 15
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -1863,40 +1783,16 @@
   "font": 115,
   "screen": "settingsAccount",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 384,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 2
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 148
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 16
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 56,
-     "h": 23
-    }
-   ],
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -1919,6 +1815,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-name",
+     "over": 18
+    },
+    {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-order-row-name.mds-type-body-strong",
      "over": 43
@@ -1929,7 +1830,14 @@
      "over": 15
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 167.7,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -1952,6 +1860,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-name",
+     "over": 5
+    },
+    {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-order-row-name.mds-type-body-strong",
      "over": 43
@@ -1962,7 +1875,14 @@
      "over": 15
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 164.3,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -1983,8 +1903,21 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-name",
+     "over": 10
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 165.8,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -2181,32 +2114,15 @@
   "font": 130,
   "screen": "settingsApp",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 384,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 10
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 180
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 24
-    }
-   ],
+   "clipped": [],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -2220,40 +2136,16 @@
   "font": 130,
   "screen": "settingsAccount",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 384,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 10
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 182
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 26
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 61,
-     "h": 26
-    }
-   ],
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -2276,6 +2168,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-name",
+     "over": 42
+    },
+    {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-order-row-name.mds-type-body-strong",
      "over": 71
@@ -2291,7 +2188,14 @@
      "over": 9
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 168.5,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -2313,6 +2217,11 @@
    "sheetOpen": false,
    "clipped": [],
    "ellipsized": [
+    {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-name",
+     "over": 24
+    },
     {
      "t": "توصيل طبربور ← الزرقاء، حي م",
      "cls": "mds-object-row-title.mds-type-body-strong",
@@ -2347,14 +2256,16 @@
      "t": "ماركا الشمالية، عمّان",
      "cls": "mds-route-line-side",
      "over": 9
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 71
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 165.1,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -2377,6 +2288,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-name",
+     "over": 31
+    },
+    {
      "t": "ماركا الشمالية، عمّان",
      "cls": "mds-route-line-side",
      "over": 9
@@ -2397,7 +2313,14 @@
      "over": 9
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 166.6,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -2563,20 +2486,14 @@
   "font": 200,
   "screen": "settingsApp",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 384,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 42
-    }
-   ],
+   "clipped": [],
    "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
@@ -2591,20 +2508,14 @@
   "font": 200,
   "screen": "settingsAccount",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 384,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 45
-    }
-   ],
+   "clipped": [],
    "ellipsized": [
     {
      "t": "079 123 4567",
@@ -2612,14 +2523,7 @@
      "over": 28
     }
    ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 96,
-     "h": 40
-    }
-   ],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -2641,6 +2545,11 @@
    "sheetOpen": false,
    "clipped": [],
    "ellipsized": [
+    {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-name",
+     "over": 128
+    },
     {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-object-row-title.mds-type-body-strong",
@@ -2690,6 +2599,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-name",
+     "over": 100
+    },
+    {
      "t": "توصيل طبربور ← الزرقاء، حي م",
      "cls": "mds-object-row-title.mds-type-body-strong",
      "over": 178
@@ -2723,11 +2637,6 @@
      "t": "ماركا الشمالية، عمّان",
      "cls": "mds-route-line-side",
      "over": 92
-    },
-    {
-     "t": "القبليات، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 33
     }
    ],
    "smallTargets": [],
@@ -2752,6 +2661,11 @@
    "sheetOpen": false,
    "clipped": [],
    "ellipsized": [
+    {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-name",
+     "over": 112
+    },
     {
      "t": "مبالغ لديك",
      "cls": "mds-segmented-segment-label.mds-one-line",
@@ -2786,11 +2700,6 @@
      "t": "حي معصوم، الزرقاء",
      "cls": "mds-route-line-side",
      "over": 82
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 130
     }
    ],
    "smallTargets": [],
@@ -2932,3137 +2841,6 @@
   "flagged": false,
   "data": {
    "vw": 384,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 170,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 3
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 2
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 49,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "driverOrders",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 41
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "التوصيل — الطلبات",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 143,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "myJobs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 41
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "driverLog",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "التوصيل — سجلّي",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 143,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "driverMine",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 85,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "driverBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "driverPrices",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "سعر داخل عمّان",
-     "cls": "sim-apply-price",
-     "w": 96,
-     "h": 34
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "driverEdit",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "بكبتغيّر",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 42
-    },
-    {
-     "t": "فان صغير",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 42
-    },
-    {
-     "t": "سيارة صغيرة",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 42
-    },
-    {
-     "t": "فان كبير",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 42
-    },
-    {
-     "t": "شاحنة صغيرة",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 42
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 85,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 8
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 9
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 56,
-     "h": 23
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "driverOrders",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 67
-    },
-    {
-     "t": "بانتظار موافقته على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 15
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 2
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "myJobs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 2
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 11
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 2
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 2
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 2
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 2
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 67
-    },
-    {
-     "t": "بانتظار موافقته على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 15
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "driverLog",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 2
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 2
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 2
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "driverMine",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 98,
-     "h": 23
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "driverBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "driverPrices",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "سعر داخل عمّان",
-     "cls": "sim-apply-price",
-     "w": 96,
-     "h": 37.9
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "driverEdit",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "بكبتغيّر",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 45.9
-    },
-    {
-     "t": "فان صغير",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 45.9
-    },
-    {
-     "t": "سيارة صغيرة",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 45.9
-    },
-    {
-     "t": "فان كبير",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 45.9
-    },
-    {
-     "t": "شاحنة صغيرة",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 45.9
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 98,
-     "h": 23
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 17
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 18
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 61,
-     "h": 26
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "driverOrders",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 9
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 95
-    },
-    {
-     "t": "بانتظار موافقته على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 35
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 21
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 10
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "myJobs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "توصيل طبربور ← الزرقاء، حي م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 43
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 21
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 10
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 10
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 47
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 21
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 21
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 21
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "driverLog",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 11
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 21
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 13
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 11
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 13
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 27
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 21
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 21
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "driverMine",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 108,
-     "h": 26
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "driverBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "driverPrices",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "سعر داخل عمّان",
-     "cls": "sim-apply-price",
-     "w": 96,
-     "h": 41.8
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "driverEdit",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 108,
-     "h": 26
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 50
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "ثبّت Micro على هاتفك",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 25
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 53
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "079 123 4567",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 52
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 96,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "driverOrders",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 142
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 192
-    },
-    {
-     "t": "بانتظار موافقته على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 115
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 104
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 86
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "myJobs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "توصيل طبربور ← الزرقاء، حي م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 202
-    },
-    {
-     "t": "تحتاج تحديثًا (3)",
-     "cls": "mds-filter-chip-label",
-     "over": 10
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 113
-    },
-    {
-     "t": "طبربور، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 24
-    },
-    {
-     "t": "الجديدة، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 53
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 113
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 104
-    },
-    {
-     "t": "القبليات، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 45
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "driverLog",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "مبالغ لديك",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 19
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 129
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 104
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 94
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 129
-    },
-    {
-     "t": "طبربور، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 24
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 94
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 154
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "driverMine",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 170,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "driverBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 24
-    },
-    {
-     "t": "توصيل لعميل",
-     "cls": "mds-status-badge-label",
-     "over": 3
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "driverPrices",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمّان ← الزرقاء",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 21
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "driverEdit",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 170,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 3
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 2
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 49,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "driverOrders",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 81
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 8
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "التوصيل — الطلبات",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "myJobs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "توصيل طبربور ← الزرقاء، حي م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 7
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 8
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 19
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 8
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 8
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 8
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 8
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 81
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "driverLog",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 8
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 4
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 8
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 8
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "التوصيل — سجلّي",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "driverMine",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 85,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "driverBooking",
-  "reached": false,
-  "flagged": false,
-  "data": null
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "driverPrices",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "سعر داخل عمّان",
-     "cls": "sim-apply-price",
-     "w": 96,
-     "h": 34
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "driverEdit",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "بكبتغيّر",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    },
-    {
-     "t": "فان صغير",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    },
-    {
-     "t": "سيارة صغيرة",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    },
-    {
-     "t": "فان كبير",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    },
-    {
-     "t": "شاحنة صغيرة",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 85,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 7
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 8
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 56,
-     "h": 23
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "driverOrders",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 11
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 107
-    },
-    {
-     "t": "بانتظار موافقته على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 15
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 22
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 16
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "myJobs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "توصيل طبربور ← الزرقاء، حي م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 37
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 8
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 8
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 22
-    },
-    {
-     "t": "تلاع العلي، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 2
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 16
-    },
-    {
-     "t": "تلاع العلي، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 2
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 16
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "driverLog",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 18
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 22
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 17
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 18
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 17
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 32
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 22
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 10
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "driverMine",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 98,
-     "h": 23
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "driverBooking",
-  "reached": false,
-  "flagged": false,
-  "data": null
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "driverPrices",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "سعر داخل عمّان",
-     "cls": "sim-apply-price",
-     "w": 96,
-     "h": 34
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "driverEdit",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "بكبتغيّر",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    },
-    {
-     "t": "فان صغير",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    },
-    {
-     "t": "سيارة صغيرة",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    },
-    {
-     "t": "فان كبير",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    },
-    {
-     "t": "شاحنة صغيرة",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 85,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 14
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 15
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 61,
-     "h": 26
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "driverOrders",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 49
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 135
-    },
-    {
-     "t": "بانتظار موافقته على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 35
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 41
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 30
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "myJobs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "توصيل طبربور ← الزرقاء، حي م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 83
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 40
-    },
-    {
-     "t": "الجديدة، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 8
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 40
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 41
-    },
-    {
-     "t": "القبليات، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 4
-    },
-    {
-     "t": "حلويات بيت الريف",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 2
-    },
-    {
-     "t": "تلاع العلي، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 15
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "driverLog",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 51
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 41
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 33
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 51
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 33
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 67
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 41
-    },
-    {
-     "t": "الجديدة، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 8
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "driverMine",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 108,
-     "h": 26
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "driverBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "driverPrices",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "سعر داخل عمّان",
-     "cls": "sim-apply-price",
-     "w": 96,
-     "h": 41.8
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "driverEdit",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 108,
-     "h": 26
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 41
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "ثبّت Micro على هاتفك",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 65
-    },
-    {
-     "t": "سياسة الخصوصية",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 3
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 43
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "079 123 4567",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 92
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 96,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "driverOrders",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 182
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 232
-    },
-    {
-     "t": "بانتظار موافقته على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 115
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 124
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 106
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "myJobs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "توصيل طبربور ← الزرقاء، حي م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 242
-    },
-    {
-     "t": "تحتاج تحديثًا (3)",
-     "cls": "mds-filter-chip-label",
-     "over": 10
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 153
-    },
-    {
-     "t": "طبربور، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 44
-    },
-    {
-     "t": "الجديدة، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 73
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 153
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 124
-    },
-    {
-     "t": "القبليات، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 65
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "driverLog",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "توصيلاتي",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 5
-    },
-    {
-     "t": "مبالغ لديك",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 32
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 169
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 124
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 114
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 169
-    },
-    {
-     "t": "طبربور، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 44
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 114
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "driverMine",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 170,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "driverBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 64
-    },
-    {
-     "t": "توصيل لعميل",
-     "cls": "mds-status-badge-label",
-     "over": 3
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "driverPrices",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمّان ← الزرقاء",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 28
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "driverEdit",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
@@ -6097,13 +2875,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 119
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -6117,7 +2889,7 @@
   "font": 100,
   "screen": "settingsAccount",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 390,
    "sx": 0,
@@ -6125,36 +2897,18 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 121
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 3
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [
     {
      "t": "غيّر الرقم",
      "cls": "sim-settings-link",
      "w": 47.8,
-     "h": 20
+     "h": 48
     }
    ],
    "offscreen": [],
    "grids": [],
-   "tinyTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 47.8,
-     "h": 20
-    }
-   ]
+   "tinyTargets": []
   }
  },
  {
@@ -6455,18 +3209,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 145
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 9
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -6488,26 +3231,8 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 147
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 11
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 55,
-     "h": 23
-    }
-   ],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -6530,6 +3255,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-name",
+     "over": 15
+    },
+    {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-order-row-name.mds-type-body-strong",
      "over": 40
@@ -6540,7 +3270,14 @@
      "over": 11
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 172.8,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -6563,6 +3300,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-name",
+     "over": 2
+    },
+    {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-order-row-name.mds-type-body-strong",
      "over": 40
@@ -6573,7 +3315,14 @@
      "over": 11
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 169.4,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -6594,8 +3343,21 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-name",
+     "over": 8
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 171,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -6800,23 +3562,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 172
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 18
-    },
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 7
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -6838,31 +3584,8 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 174
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 20
-    },
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 7
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 62.1,
-     "h": 26
-    }
-   ],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -6885,6 +3608,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-name",
+     "over": 33
+    },
+    {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-order-row-name.mds-type-body-strong",
      "over": 62
@@ -6900,7 +3628,14 @@
      "over": 6
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 172.5,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -6922,6 +3657,11 @@
    "sheetOpen": false,
    "clipped": [],
    "ellipsized": [
+    {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-name",
+     "over": 18
+    },
     {
      "t": "توصيل طبربور ← الزرقاء، حي م",
      "cls": "mds-object-row-title.mds-type-body-strong",
@@ -6956,14 +3696,16 @@
      "t": "ماركا الشمالية، عمّان",
      "cls": "mds-route-line-side",
      "over": 6
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 62
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 169.3,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -6986,6 +3728,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-name",
+     "over": 24
+    },
+    {
      "t": "ماركا الشمالية، عمّان",
      "cls": "mds-route-line-side",
      "over": 6
@@ -7001,7 +3748,14 @@
      "over": 6
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 170.8,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -7175,13 +3929,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 41
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -7205,24 +3953,12 @@
    "clipped": [],
    "ellipsized": [
     {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 42
-    },
-    {
      "t": "079 123 4567",
      "cls": "mds-object-row-title.mds-type-body-strong",
      "over": 23
     }
    ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 95.6,
-     "h": 40
-    }
-   ],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -7244,6 +3980,11 @@
    "sheetOpen": false,
    "clipped": [],
    "ellipsized": [
+    {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-name",
+     "over": 121
+    },
     {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-object-row-title.mds-type-body-strong",
@@ -7293,6 +4034,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-name",
+     "over": 95
+    },
+    {
      "t": "توصيل طبربور ← الزرقاء، حي م",
      "cls": "mds-object-row-title.mds-type-body-strong",
      "over": 168
@@ -7326,11 +4072,6 @@
      "t": "ماركا الشمالية، عمّان",
      "cls": "mds-route-line-side",
      "over": 86
-    },
-    {
-     "t": "القبليات، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 29
     }
    ],
    "smallTargets": [],
@@ -7355,6 +4096,11 @@
    "sheetOpen": false,
    "clipped": [],
    "ellipsized": [
+    {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-name",
+     "over": 106
+    },
     {
      "t": "مبالغ لديك",
      "cls": "mds-segmented-segment-label.mds-one-line",
@@ -7389,11 +4135,6 @@
      "t": "حي معصوم، الزرقاء",
      "cls": "mds-route-line-side",
      "over": 76
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 122
     }
    ],
    "smallTargets": [],
@@ -7569,18 +4310,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 123
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 5
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -7594,7 +4324,7 @@
   "font": 100,
   "screen": "settingsAccount",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 384,
    "sx": 0,
@@ -7602,36 +4332,18 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 125
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 7
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [
     {
      "t": "غيّر الرقم",
      "cls": "sim-settings-link",
      "w": 47.8,
-     "h": 20
+     "h": 48
     }
    ],
    "offscreen": [],
    "grids": [],
-   "tinyTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 47.8,
-     "h": 20
-    }
-   ]
+   "tinyTargets": []
   }
  },
  {
@@ -7651,12 +4363,24 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-name",
+     "over": 3
+    },
+    {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-order-row-name.mds-type-body-strong",
      "over": 18
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 167.7,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -7925,23 +4649,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 150
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 14
-    },
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 2
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -7963,31 +4671,8 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 151
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 15
-    },
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 3
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 55,
-     "h": 23
-    }
-   ],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -8010,6 +4695,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-name",
+     "over": 20
+    },
+    {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-order-row-name.mds-type-body-strong",
      "over": 46
@@ -8020,7 +4710,14 @@
      "over": 11
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 168,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -8043,6 +4740,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-name",
+     "over": 6
+    },
+    {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-order-row-name.mds-type-body-strong",
      "over": 46
@@ -8053,7 +4755,14 @@
      "over": 11
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 164.7,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -8074,8 +4783,21 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-name",
+     "over": 13
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 166.3,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -8280,23 +5002,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 176
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 22
-    },
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 9
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -8318,31 +5024,8 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 178
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 24
-    },
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 9
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 62.1,
-     "h": 26
-    }
-   ],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -8365,6 +5048,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-name",
+     "over": 38
+    },
+    {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-order-row-name.mds-type-body-strong",
      "over": 68
@@ -8380,7 +5068,14 @@
      "over": 9
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 167.7,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -8402,6 +5097,11 @@
    "sheetOpen": false,
    "clipped": [],
    "ellipsized": [
+    {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-name",
+     "over": 22
+    },
     {
      "t": "توصيل طبربور ← الزرقاء، حي م",
      "cls": "mds-object-row-title.mds-type-body-strong",
@@ -8436,14 +5136,16 @@
      "t": "حي معصوم، الزرقاء",
      "cls": "mds-route-line-side",
      "over": 2
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 9
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 164.5,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -8466,6 +5168,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-name",
+     "over": 29
+    },
+    {
      "t": "ماركا الشمالية، عمّان",
      "cls": "mds-route-line-side",
      "over": 9
@@ -8496,7 +5203,14 @@
      "over": 2
     }
    ],
-   "smallTargets": [],
+   "smallTargets": [
+    {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 166,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -8670,13 +5384,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 43
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -8700,24 +5408,12 @@
    "clipped": [],
    "ellipsized": [
     {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 44
-    },
-    {
      "t": "079 123 4567",
      "cls": "mds-object-row-title.mds-type-body-strong",
      "over": 29
     }
    ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 95.6,
-     "h": 40
-    }
-   ],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -8739,6 +5435,11 @@
    "sheetOpen": false,
    "clipped": [],
    "ellipsized": [
+    {
+     "t": "التوصيل — الطلبات",
+     "cls": "mds-context-bar-name",
+     "over": 126
+    },
     {
      "t": "ورشة الياسمين للخياطة",
      "cls": "mds-object-row-title.mds-type-body-strong",
@@ -8788,6 +5489,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "التوصيل — عملي",
+     "cls": "mds-context-bar-name",
+     "over": 100
+    },
+    {
      "t": "توصيل طبربور ← الزرقاء، حي م",
      "cls": "mds-object-row-title.mds-type-body-strong",
      "over": 174
@@ -8821,11 +5527,6 @@
      "t": "ماركا الشمالية، عمّان",
      "cls": "mds-route-line-side",
      "over": 89
-    },
-    {
-     "t": "القبليات، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 32
     }
    ],
    "smallTargets": [],
@@ -8850,6 +5551,11 @@
    "sheetOpen": false,
    "clipped": [],
    "ellipsized": [
+    {
+     "t": "التوصيل — سجلّي",
+     "cls": "mds-context-bar-name",
+     "over": 111
+    },
     {
      "t": "مبالغ لديك",
      "cls": "mds-segmented-segment-label.mds-one-line",
@@ -8884,11 +5590,6 @@
      "t": "حي معصوم، الزرقاء",
      "cls": "mds-route-line-side",
      "over": 79
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 128
     }
    ],
    "smallTargets": [],
@@ -9030,3158 +5731,6 @@
   "flagged": false,
   "data": {
    "vw": 384,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 169,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 3
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 3
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 47.8,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 47.8,
-     "h": 20
-    }
-   ]
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "driverOrders",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 42
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "myJobs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 42
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "التوصيل — عملي",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 142.9,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "driverLog",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "التوصيل — سجلّي",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 142.9,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "driverMine",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 84.5,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "driverBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "driverPrices",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "سعر داخل عمّان",
-     "cls": "sim-apply-price",
-     "w": 96,
-     "h": 34
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "driverEdit",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "بكبتغيّر",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 42
-    },
-    {
-     "t": "فان صغير",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 42
-    },
-    {
-     "t": "سيارة صغيرة",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 42
-    },
-    {
-     "t": "فان كبير",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 42
-    },
-    {
-     "t": "شاحنة صغيرة",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 42
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 84.5,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 9
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 10
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 55,
-     "h": 23
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "driverOrders",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 70
-    },
-    {
-     "t": "بانتظار موافقته على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 11
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 4
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "myJobs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "توصيل طبربور ← الزرقاء، حي م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 2
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 4
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 12
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 4
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 4
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 4
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 4
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 70
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "driverLog",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 4
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 4
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 4
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "driverMine",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 97.1,
-     "h": 23
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "driverBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "driverPrices",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "سعر داخل عمّان",
-     "cls": "sim-apply-price",
-     "w": 96,
-     "h": 37.9
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "driverEdit",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "بكبتغيّر",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 45.9
-    },
-    {
-     "t": "فان صغير",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 45.9
-    },
-    {
-     "t": "سيارة صغيرة",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 45.9
-    },
-    {
-     "t": "فان كبير",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 45.9
-    },
-    {
-     "t": "شاحنة صغيرة",
-     "cls": "sim-apply-doc",
-     "w": 328,
-     "h": 45.9
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 97.1,
-     "h": 23
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 16
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 16
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 62.1,
-     "h": 26
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "driverOrders",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 5
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 92
-    },
-    {
-     "t": "بانتظار موافقته على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 29
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 21
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 10
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "myJobs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "توصيل طبربور ← الزرقاء، حي م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 37
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 21
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 10
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 10
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 43
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 21
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 21
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 21
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "driverLog",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 7
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 21
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 14
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 7
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 14
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 22
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 21
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 21
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "driverMine",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 109.8,
-     "h": 26
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "driverBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "driverPrices",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "سعر داخل عمّان",
-     "cls": "sim-apply-price",
-     "w": 96,
-     "h": 41.8
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "driverEdit",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 109.8,
-     "h": 26
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 51
-    },
-    {
-     "t": "ثبّت Micro على هاتفك",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 23
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 52
-    },
-    {
-     "t": "079 123 4567",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 53
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 95.6,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "driverOrders",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 143
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 192
-    },
-    {
-     "t": "بانتظار موافقته على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 113
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 101
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 84
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "myJobs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "التوصيل — عملي",
-     "cls": "mds-context-bar-name",
-     "over": 16
-    },
-    {
-     "t": "توصيل طبربور ← الزرقاء، حي م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 198
-    },
-    {
-     "t": "تحتاج تحديثًا (3)",
-     "cls": "mds-filter-chip-label",
-     "over": 7
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 113
-    },
-    {
-     "t": "طبربور، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 24
-    },
-    {
-     "t": "الجديدة، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 50
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 113
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 101
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "driverLog",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "التوصيل — سجلّي",
-     "cls": "mds-context-bar-name",
-     "over": 15
-    },
-    {
-     "t": "مبالغ لديك",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 17
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 129
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 101
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 91
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 129
-    },
-    {
-     "t": "طبربور، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 24
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 91
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "driverMine",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 169,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "driverBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 24
-    },
-    {
-     "t": "توصيل لعميل",
-     "cls": "mds-status-badge-label",
-     "over": 2
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "driverPrices",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "driverEdit",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 169,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 140
-    },
-    {
-     "t": "سائق",
-     "cls": "mds-project-switcher-role",
-     "over": 22
-    },
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 3
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 2
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 47.8,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 47.8,
-     "h": 20
-    }
-   ]
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "driverOrders",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 82
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 6
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "التوصيل — الطلبات",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "myJobs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "توصيل طبربور ← الزرقاء، حي م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 8
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 6
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 22
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 6
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 6
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 6
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 6
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 82
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "driverLog",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 6
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 6
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 6
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 6
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "التوصيل — سجلّي",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "driverMine",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 84.5,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "driverBooking",
-  "reached": false,
-  "flagged": false,
-  "data": null
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "driverPrices",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "سعر داخل عمّان",
-     "cls": "sim-apply-price",
-     "w": 96,
-     "h": 34
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "driverEdit",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "بكبتغيّر",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    },
-    {
-     "t": "فان صغير",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    },
-    {
-     "t": "سيارة صغيرة",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    },
-    {
-     "t": "فان كبير",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    },
-    {
-     "t": "شاحنة صغيرة",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 84.5,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 8
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 8
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 55,
-     "h": 23
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "driverOrders",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 15
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 110
-    },
-    {
-     "t": "بانتظار موافقته على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 11
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 24
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 14
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "myJobs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "توصيل طبربور ← الزرقاء، حي م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 42
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 11
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 11
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 24
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 14
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 14
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 52
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 24
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "التوصيل — عملي",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "driverLog",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 20
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 24
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 18
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 20
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 18
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 34
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 24
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 12
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "driverMine",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 97.1,
-     "h": 23
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "driverBooking",
-  "reached": false,
-  "flagged": false,
-  "data": null
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "driverPrices",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "سعر داخل عمّان",
-     "cls": "sim-apply-price",
-     "w": 96,
-     "h": 34
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "driverEdit",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "بكبتغيّر",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    },
-    {
-     "t": "فان صغير",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    },
-    {
-     "t": "سيارة صغيرة",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    },
-    {
-     "t": "فان كبير",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    },
-    {
-     "t": "شاحنة صغيرة",
-     "cls": "sim-apply-doc",
-     "w": 288,
-     "h": 42
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 84.5,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 13
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 13
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 62.1,
-     "h": 26
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "driverOrders",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 45
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 132
-    },
-    {
-     "t": "بانتظار موافقته على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 29
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 41
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 30
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "myJobs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "توصيل طبربور ← الزرقاء، حي م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 77
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 36
-    },
-    {
-     "t": "الجديدة، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 7
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 36
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 41
-    },
-    {
-     "t": "القبليات، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 4
-    },
-    {
-     "t": "تلاع العلي، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 15
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 30
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "driverLog",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 47
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 41
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 34
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 47
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 34
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 62
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 41
-    },
-    {
-     "t": "الجديدة، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 7
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "driverMine",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 109.8,
-     "h": 26
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "driverBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "driverPrices",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "سعر داخل عمّان",
-     "cls": "sim-apply-price",
-     "w": 96,
-     "h": 41.8
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "driverEdit",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 109.8,
-     "h": 26
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 42
-    },
-    {
-     "t": "ثبّت Micro على هاتفك",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 63
-    },
-    {
-     "t": "سياسة الخصوصية",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 4
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 43
-    },
-    {
-     "t": "079 123 4567",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 93
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 95.6,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "driverOrders",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 183
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 232
-    },
-    {
-     "t": "بانتظار موافقته على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 113
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 121
-    },
-    {
-     "t": "شارع الجامعة، إربد",
-     "cls": "mds-route-line-side",
-     "over": 104
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "myJobs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "توصيل طبربور ← الزرقاء، حي م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 238
-    },
-    {
-     "t": "تحتاج تحديثًا (3)",
-     "cls": "mds-filter-chip-label",
-     "over": 7
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 153
-    },
-    {
-     "t": "طبربور، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 44
-    },
-    {
-     "t": "الجديدة، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 70
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 153
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 121
-    },
-    {
-     "t": "القبليات، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 64
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "driverLog",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "توصيلاتي",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 5
-    },
-    {
-     "t": "مبالغ لديك",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 30
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 169
-    },
-    {
-     "t": "ماركا الشمالية، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 121
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 111
-    },
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-order-row-name.mds-type-body-strong",
-     "over": 169
-    },
-    {
-     "t": "طبربور، عمّان",
-     "cls": "mds-route-line-side",
-     "over": 44
-    },
-    {
-     "t": "حي معصوم، الزرقاء",
-     "cls": "mds-route-line-side",
-     "over": 111
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "driverMine",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "أوقف الاستقبال",
-     "cls": "sim-hero-link",
-     "w": 169,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "driverBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 64
-    },
-    {
-     "t": "توصيل لعميل",
-     "cls": "mds-status-badge-label",
-     "over": 2
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "driverPrices",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمّان ← الزرقاء",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 26
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "driverEdit",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "driver",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,

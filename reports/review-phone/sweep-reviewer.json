@@ -14,18 +14,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 118
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 47
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -47,26 +36,8 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 119
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 48
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 49,
-     "h": 20
-    }
-   ],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -87,8 +58,21 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 30
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.9,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -450,8 +434,21 @@
    "hscrollBody": 0,
    "sheetOpen": true,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 30
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.9,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -472,18 +469,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 142
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 62
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -505,26 +491,8 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 144
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 64
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 56,
-     "h": 23
-    }
-   ],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -545,8 +513,21 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 50
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.5,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -925,8 +906,21 @@
    "hscrollBody": 0,
    "sheetOpen": true,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 50
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.5,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -939,32 +933,15 @@
   "font": 130,
   "screen": "settingsApp",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 390,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 8
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 176
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 80
-    }
-   ],
+   "clipped": [],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -978,40 +955,16 @@
   "font": 130,
   "screen": "settingsAccount",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 390,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 9
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 177
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 81
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 61,
-     "h": 26
-    }
-   ],
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -1032,8 +985,21 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 83
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 180.1,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -1433,8 +1399,21 @@
    "hscrollBody": 0,
    "sheetOpen": true,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 83
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 180.1,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -1447,20 +1426,14 @@
   "font": 200,
   "screen": "settingsApp",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 390,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 40
-    }
-   ],
+   "clipped": [],
    "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
@@ -1475,20 +1448,14 @@
   "font": 200,
   "screen": "settingsAccount",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 390,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 43
-    }
-   ],
+   "clipped": [],
    "ellipsized": [
     {
      "t": "079 123 4567",
@@ -1496,14 +1463,7 @@
      "over": 22
     }
    ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 96,
-     "h": 40
-    }
-   ],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -1524,7 +1484,13 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 197
+    }
+   ],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -1604,21 +1570,20 @@
   "font": 200,
   "screen": "drivers",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 390,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
+   "clipped": [],
+   "ellipsized": [
     {
      "t": "السائقون",
      "cls": "mds-context-bar-name",
      "over": 13
-    }
-   ],
-   "ellipsized": [
+    },
     {
      "t": "سائد الحوراني · السائق 1055",
      "cls": "mds-object-row-title.mds-type-body-strong",
@@ -1677,7 +1642,7 @@
     {
      "t": "مهند العامري",
      "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 27
+     "over": 41
     },
     {
      "t": "بانتظار المراجعة",
@@ -1737,7 +1702,7 @@
     {
      "t": "الحجز 20931",
      "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 38
+     "over": 52
     },
     {
      "t": "بانتظار السائق",
@@ -1747,7 +1712,7 @@
     {
      "t": "الحجز 20925",
      "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 38
+     "over": 52
     },
     {
      "t": "بانتظار الموافقة على السعر",
@@ -1817,7 +1782,7 @@
     {
      "t": "الحجز 20815",
      "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 38
+     "over": 47
     }
    ],
    "smallTargets": [],
@@ -1989,7 +1954,13 @@
    "hscrollBody": 0,
    "sheetOpen": true,
    "clipped": [],
-   "ellipsized": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 197
+    }
+   ],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -2011,18 +1982,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 122
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 51
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -2044,26 +2004,8 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 124
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 53
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 49,
-     "h": 20
-    }
-   ],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -2084,8 +2026,21 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 35
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 175,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -2458,8 +2413,21 @@
    "hscrollBody": 0,
    "sheetOpen": true,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 35
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 175,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -2480,18 +2448,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 147
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 67
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -2505,40 +2462,16 @@
   "font": 115,
   "screen": "settingsAccount",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 384,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 2
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 148
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 68
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 56,
-     "h": 23
-    }
-   ],
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -2559,8 +2492,21 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 55
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 174.6,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -2945,8 +2891,21 @@
    "hscrollBody": 0,
    "sheetOpen": true,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 55
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 174.6,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -2959,32 +2918,15 @@
   "font": 130,
   "screen": "settingsApp",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 384,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 10
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 180
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 84
-    }
-   ],
+   "clipped": [],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -2998,40 +2940,16 @@
   "font": 130,
   "screen": "settingsAccount",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 384,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 10
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 182
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 86
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 61,
-     "h": 26
-    }
-   ],
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -3052,8 +2970,21 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 88
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 175,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -3262,6 +3193,11 @@
    "clipped": [],
    "ellipsized": [
     {
+     "t": "الحجز 20925",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 2
+    },
+    {
      "t": "بانتظار الموافقة على السعر",
      "cls": "mds-status-badge-label",
      "over": 40
@@ -3453,8 +3389,21 @@
    "hscrollBody": 0,
    "sheetOpen": true,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 88
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 175,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -3466,75 +3415,6 @@
   "viewport": "v384",
   "font": 200,
   "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 384,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 42
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v384",
-  "font": 200,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 384,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 45
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "079 123 4567",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 28
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 96,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v384",
-  "font": 200,
-  "screen": "deliveryAdmin",
   "reached": true,
   "flagged": false,
   "data": {
@@ -3556,23 +3436,78 @@
   "engine": "chromium",
   "viewport": "v384",
   "font": 200,
-  "screen": "review",
+  "screen": "settingsAccount",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 384,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "079 123 4567",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 28
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 203
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
     {
      "t": "المراجعة",
      "cls": "mds-context-bar-name",
      "over": 11
-    }
-   ],
-   "ellipsized": [
+    },
     {
      "t": "خبز صاج طازج — ربطة 10",
      "cls": "mds-object-row-title.mds-type-body-strong",
@@ -3630,21 +3565,20 @@
   "font": 200,
   "screen": "drivers",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 384,
    "sx": 0,
    "hscrollDoc": 0,
    "hscrollBody": 0,
    "sheetOpen": false,
-   "clipped": [
+   "clipped": [],
+   "ellipsized": [
     {
      "t": "السائقون",
      "cls": "mds-context-bar-name",
      "over": 18
-    }
-   ],
-   "ellipsized": [
+    },
     {
      "t": "سائد الحوراني · السائق 1055",
      "cls": "mds-object-row-title.mds-type-body-strong",
@@ -3703,7 +3637,7 @@
     {
      "t": "مهند العامري",
      "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 30
+     "over": 47
     },
     {
      "t": "بانتظار المراجعة",
@@ -3763,7 +3697,7 @@
     {
      "t": "الحجز 20931",
      "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 41
+     "over": 58
     },
     {
      "t": "بانتظار السائق",
@@ -3773,7 +3707,7 @@
     {
      "t": "الحجز 20925",
      "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 41
+     "over": 58
     },
     {
      "t": "بانتظار الموافقة على السعر",
@@ -3843,7 +3777,7 @@
     {
      "t": "الحجز 20815",
      "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 41
+     "over": 53
     }
    ],
    "smallTargets": [],
@@ -4015,4145 +3949,11 @@
    "hscrollBody": 0,
    "sheetOpen": true,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 3
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 2
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 49,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "deliveryAdmin",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "review",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
    "ellipsized": [
-    {
-     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 46
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "المراجعة",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 143,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "reports",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "البلاغات",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 143,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "drivers",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "سائد الحوراني · السائق 1055",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 49
-    },
-    {
-     "t": "عمر الزعبي · السائق 1042",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 31
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "السائقون",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 143,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminDriverRequests",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminDriverReview",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminDriverRecord",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminSuspend",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminHoldings",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminSignals",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminDocs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمر الزعبي · رخصة القيادة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 29
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminRoad",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminProject",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 8
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 9
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 56,
-     "h": 23
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "deliveryAdmin",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "review",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "خبز صاج طازج — ربطة 10",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 20
-    },
-    {
-     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 82
-    },
-    {
-     "t": "كعك بالسمسم — كيس 1 كغ",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 14
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "المراجعة",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 139,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "reports",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "قماش ساتان أبيض — لفّة 25 م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 27
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "البلاغات",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 139,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "drivers",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "سائد الحوراني · السائق 1055",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 73
-    },
-    {
-     "t": "عمر الزعبي · السائق 1042",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 54
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "السائقون",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 139,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminDriverRequests",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminDriverReview",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminDriverRecord",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "بانتظار الموافقة على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 18
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminSuspend",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminHoldings",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminSignals",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminDocs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمر الزعبي · رخصة القيادة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 55
-    },
-    {
-     "t": "سائد الحوراني · الهوية",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 19
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminRoad",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminProject",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 17
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 18
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 61,
-     "h": 26
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "deliveryAdmin",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "review",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "خبز صاج طازج — ربطة 10",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 61
-    },
-    {
-     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 133
-    },
-    {
-     "t": "كعك بالسمسم — كيس 1 كغ",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 57
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "المراجعة",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 135,
-     "h": 43.8
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "reports",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "قماش ساتان أبيض — لفّة 25 م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 77
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "البلاغات",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 135,
-     "h": 43.8
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "drivers",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "سائد الحوراني · السائق 1055",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 117
-    },
-    {
-     "t": "عمر الزعبي · السائق 1042",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 94
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "السائقون",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 135,
-     "h": 43.8
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminDriverRequests",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminDriverReview",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminDriverRecord",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "بانتظار الموافقة على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 40
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminSuspend",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminHoldings",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminSignals",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "سائد الحوراني",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 5
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminDocs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمر الزعبي · رخصة القيادة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 97
-    },
-    {
-     "t": "سائد الحوراني · الهوية",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 50
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminRoad",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminProject",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 50
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "ثبّت Micro على هاتفك",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 25
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 53
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "079 123 4567",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 52
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 96,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "deliveryAdmin",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
     {
      "t": "التوصيل — المهام والبحث",
      "cls": "mds-context-bar-name",
-     "over": 9
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "حجوزات لدى الإدارة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 7
-    },
-    {
-     "t": "طلبات سائق لطريق",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 6
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "review",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "المراجعة",
-     "cls": "mds-context-bar-name",
-     "over": 8
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "خبز صاج طازج — ربطة 10",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 201
-    },
-    {
-     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 311
-    },
-    {
-     "t": "كعك بالسمسم — كيس 1 كغ",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 209
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "reports",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "البلاغات",
-     "cls": "mds-context-bar-name",
-     "over": 4
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "قماش ساتان أبيض — لفّة 25 م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 249
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "drivers",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "السائقون",
-     "cls": "mds-context-bar-name",
-     "over": 14
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "سائد الحوراني · السائق 1055",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 254
-    },
-    {
-     "t": "عمر الزعبي · السائق 1042",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 222
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminDriverRequests",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "مهند العامري",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 42
-    },
-    {
-     "t": "بانتظار المراجعة",
-     "cls": "mds-status-badge-label",
-     "over": 21
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminDriverReview",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminDriverRecord",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "يستقبل الطلبات",
-     "cls": "mds-status-badge-label",
-     "over": 25
-    },
-    {
-     "t": "الحجوزات (14)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 9
-    },
-    {
-     "t": "الحجز 20931",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 53
-    },
-    {
-     "t": "بانتظار السائق",
-     "cls": "mds-status-badge-label",
-     "over": 5
-    },
-    {
-     "t": "الحجز 20925",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 53
-    },
-    {
-     "t": "بانتظار الموافقة على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 122
-    },
-    {
-     "t": "الحجز 20912",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 3
-    },
-    {
-     "t": "الحجز 20897",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 3
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminSuspend",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminHoldings",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "الحجز 20815",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 53
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminSignals",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "حلويات بيت الريف",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 97
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminDocs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمر الزعبي · رخصة القيادة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 111
-    },
-    {
-     "t": "سائد الحوراني · الهوية",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 160
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminRoad",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminProject",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "الحجوزات (2)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 46
-    },
-    {
-     "t": "الإشارات (2)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 28
-    },
-    {
-     "t": "السجل (0)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 16
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "حجوزات لدى الإدارة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 7
-    },
-    {
-     "t": "طلبات سائق لطريق",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 6
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 3
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 2
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 49,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "deliveryAdmin",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "review",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "خبز صاج طازج — ربطة 10",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 31
-    },
-    {
-     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 86
-    },
-    {
-     "t": "كعك بالسمسم — كيس 1 كغ",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 28
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "المراجعة",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "reports",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "قماش ساتان أبيض — لفّة 25 م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 39
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "البلاغات",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "drivers",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "سائد الحوراني · السائق 1055",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 13
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "السائقون",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminDriverRequests",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminDriverReview",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminDriverRecord",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminSuspend",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminHoldings",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminSignals",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminDocs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminRoad",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminProject",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 7
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 8
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 56,
-     "h": 23
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "deliveryAdmin",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "review",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "خبز صاج طازج — ربطة 10",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 60
-    },
-    {
-     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 122
-    },
-    {
-     "t": "كعك بالسمسم — كيس 1 كغ",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 54
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "المراجعة",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "reports",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "قماش ساتان أبيض — لفّة 25 م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 67
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "البلاغات",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "drivers",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "سائد الحوراني · السائق 1055",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 32
-    },
-    {
-     "t": "عمر الزعبي · السائق 1042",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 13
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "السائقون",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminDriverRequests",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminDriverReview",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminDriverRecord",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "بانتظار الموافقة على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 18
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminSuspend",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminHoldings",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminSignals",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminDocs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمر الزعبي · رخصة القيادة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 8
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminRoad",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminProject",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 14
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 15
-    }
-   ],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 61,
-     "h": 26
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "deliveryAdmin",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "review",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "خبز صاج طازج — ربطة 10",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 101
-    },
-    {
-     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 173
-    },
-    {
-     "t": "كعك بالسمسم — كيس 1 كغ",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 97
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "المراجعة",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 43.8
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "reports",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "قماش ساتان أبيض — لفّة 25 م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 117
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "البلاغات",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 43.8
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "drivers",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "سائد الحوراني · السائق 1055",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 71
-    },
-    {
-     "t": "عمر الزعبي · السائق 1042",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 48
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "السائقون",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 43.8
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminDriverRequests",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "مهند العامري",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 5
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminDriverReview",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminDriverRecord",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "الحجز 20931",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 17
-    },
-    {
-     "t": "الحجز 20925",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 17
-    },
-    {
-     "t": "بانتظار الموافقة على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 40
-    },
-    {
-     "t": "الحجز 20876",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 5
-    },
-    {
-     "t": "الحجز 20844",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 5
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminSuspend",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminHoldings",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "الحجز 20815",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 17
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminSignals",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "حلويات بيت الريف",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 33
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminDocs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمر الزعبي · رخصة القيادة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 42
-    },
-    {
-     "t": "سائد الحوراني · الهوية",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 5
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminRoad",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminProject",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "الحجوزات (2)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 5
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 41
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "ثبّت Micro على هاتفك",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 65
-    },
-    {
-     "t": "سياسة الخصوصية",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 3
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 43
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "079 123 4567",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 92
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 96,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "deliveryAdmin",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "حجوزات لدى الإدارة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 47
-    },
-    {
-     "t": "طلبات السائقين",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 3
-    },
-    {
-     "t": "تعديلات الملفات",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 10
-    },
-    {
-     "t": "الإشارات المتكررة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 12
-    },
-    {
-     "t": "طلبات سائق لطريق",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 46
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "review",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "خبز صاج طازج — ربطة 10",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 221
-    },
-    {
-     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 331
-    },
-    {
-     "t": "كعك بالسمسم — كيس 1 كغ",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 249
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "reports",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "قماش ساتان أبيض — لفّة 25 م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 289
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "drivers",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [
-    {
-     "t": "السائقون",
-     "cls": "mds-context-bar-name",
-     "over": 14
-    }
-   ],
-   "ellipsized": [
-    {
-     "t": "سائد الحوراني · السائق 1055",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 189
-    },
-    {
-     "t": "عمر الزعبي · السائق 1042",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 157
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminDriverRequests",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "مهند العامري",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 62
-    },
-    {
-     "t": "بانتظار المراجعة",
-     "cls": "mds-status-badge-label",
-     "over": 21
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminDriverReview",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminDriverRecord",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "يستقبل الطلبات",
-     "cls": "mds-status-badge-label",
-     "over": 25
-    },
-    {
-     "t": "الحجوزات (14)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 29
-    },
-    {
-     "t": "التقييمات (1)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 8
-    },
-    {
-     "t": "الحجز 20931",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 73
-    },
-    {
-     "t": "بانتظار السائق",
-     "cls": "mds-status-badge-label",
-     "over": 5
-    },
-    {
-     "t": "الحجز 20925",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 73
-    },
-    {
-     "t": "بانتظار الموافقة على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 122
-    },
-    {
-     "t": "الحجز 20912",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 43
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminSuspend",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "أغراض معه الآن",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 3
-    },
-    {
-     "t": "مبالغ لم يسلّمها",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 8
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminHoldings",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "الحجز 20815",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 73
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminSignals",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "حلويات بيت الريف",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 129
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminDocs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمر الزعبي · رخصة القيادة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 151
-    },
-    {
-     "t": "سائد الحوراني · الهوية",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 94
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminRoad",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمّان ← الزرقاء",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 8
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminProject",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "الحجوزات (2)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 59
-    },
-    {
-     "t": "الإشارات (2)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 41
-    },
-    {
-     "t": "السجل (0)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 29
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "chromium",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "حجوزات لدى الإدارة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 47
-    },
-    {
-     "t": "طلبات السائقين",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 3
-    },
-    {
-     "t": "تعديلات الملفات",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 10
-    },
-    {
-     "t": "الإشارات المتكررة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 12
-    },
-    {
-     "t": "طلبات سائق لطريق",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 46
+     "over": 203
     }
    ],
    "smallTargets": [],
@@ -8177,18 +3977,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 119
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 46
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -8202,7 +3991,7 @@
   "font": 100,
   "screen": "settingsAccount",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 390,
    "sx": 0,
@@ -8210,36 +3999,18 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 121
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 48
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [
     {
      "t": "غيّر الرقم",
      "cls": "sim-settings-link",
      "w": 47.8,
-     "h": 20
+     "h": 48
     }
    ],
    "offscreen": [],
    "grids": [],
-   "tinyTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 47.8,
-     "h": 20
-    }
-   ]
+   "tinyTargets": []
   }
  },
  {
@@ -8257,8 +4028,21 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 30
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.9,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -8626,8 +4410,21 @@
    "hscrollBody": 0,
    "sheetOpen": true,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 30
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.9,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -8648,18 +4445,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 145
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 61
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -8681,26 +4467,8 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 147
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 63
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 55,
-     "h": 23
-    }
-   ],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -8721,8 +4489,21 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 53
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.9,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -9107,8 +4888,21 @@
    "hscrollBody": 0,
    "sheetOpen": true,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 53
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.9,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -9129,23 +4923,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 172
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 77
-    },
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 7
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -9167,31 +4945,8 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 174
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 79
-    },
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 7
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 62.1,
-     "h": 26
-    }
-   ],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -9212,8 +4967,21 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 78
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.3,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -9613,8 +5381,21 @@
    "hscrollBody": 0,
    "sheetOpen": true,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 78
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.3,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -9635,13 +5416,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 41
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -9665,24 +5440,12 @@
    "clipped": [],
    "ellipsized": [
     {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 42
-    },
-    {
      "t": "079 123 4567",
      "cls": "mds-object-row-title.mds-type-body-strong",
      "over": 23
     }
    ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 95.6,
-     "h": 40
-    }
-   ],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -9703,7 +5466,13 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 195
+    }
+   ],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -9726,6 +5495,11 @@
    "sheetOpen": false,
    "clipped": [],
    "ellipsized": [
+    {
+     "t": "المراجعة",
+     "cls": "mds-context-bar-name",
+     "over": 7
+    },
     {
      "t": "خبز صاج طازج — ربطة 10",
      "cls": "mds-object-row-title.mds-type-body-strong",
@@ -9850,7 +5624,7 @@
     {
      "t": "مهند العامري",
      "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 25
+     "over": 39
     },
     {
      "t": "بانتظار المراجعة",
@@ -9910,7 +5684,7 @@
     {
      "t": "الحجز 20931",
      "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 39
+     "over": 53
     },
     {
      "t": "بانتظار السائق",
@@ -9920,7 +5694,7 @@
     {
      "t": "الحجز 20925",
      "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 39
+     "over": 53
     },
     {
      "t": "بانتظار الموافقة على السعر",
@@ -9990,7 +5764,7 @@
     {
      "t": "الحجز 20815",
      "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 39
+     "over": 45
     }
    ],
    "smallTargets": [],
@@ -10162,7 +5936,13 @@
    "hscrollBody": 0,
    "sheetOpen": true,
    "clipped": [],
-   "ellipsized": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 195
+    }
+   ],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -10184,18 +5964,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 123
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 50
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -10209,7 +5978,7 @@
   "font": 100,
   "screen": "settingsAccount",
   "reached": true,
-  "flagged": true,
+  "flagged": false,
   "data": {
    "vw": 384,
    "sx": 0,
@@ -10217,36 +5986,18 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 125
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 52
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [
     {
      "t": "غيّر الرقم",
      "cls": "sim-settings-link",
      "w": 47.8,
-     "h": 20
+     "h": 48
     }
    ],
    "offscreen": [],
    "grids": [],
-   "tinyTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 47.8,
-     "h": 20
-    }
-   ]
+   "tinyTargets": []
   }
  },
  {
@@ -10264,8 +6015,21 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 35
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 175,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -10638,8 +6402,21 @@
    "hscrollBody": 0,
    "sheetOpen": true,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 35
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 175,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -10660,23 +6437,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 150
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 66
-    },
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 2
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -10698,31 +6459,8 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 151
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 67
-    },
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 3
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 55,
-     "h": 23
-    }
-   ],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -10743,8 +6481,21 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 58
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 174.9,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -11129,8 +6880,21 @@
    "hscrollBody": 0,
    "sheetOpen": true,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 58
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 174.9,
+     "h": 40
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -11151,23 +6915,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 176
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 81
-    },
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 9
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -11189,31 +6937,8 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 178
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 83
-    },
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 9
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 62.1,
-     "h": 26
-    }
-   ],
+   "ellipsized": [],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -11234,8 +6959,21 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 83
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 174.3,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -11635,8 +7373,21 @@
    "hscrollBody": 0,
    "sheetOpen": true,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 83
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 174.3,
+     "h": 43.8
+    }
+   ],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -11657,13 +7408,7 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 43
-    }
-   ],
+   "ellipsized": [],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -11687,24 +7432,12 @@
    "clipped": [],
    "ellipsized": [
     {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 44
-    },
-    {
      "t": "079 123 4567",
      "cls": "mds-object-row-title.mds-type-body-strong",
      "over": 29
     }
    ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 95.6,
-     "h": 40
-    }
-   ],
+   "smallTargets": [],
    "offscreen": [],
    "grids": [],
    "tinyTargets": []
@@ -11725,7 +7458,13 @@
    "hscrollBody": 0,
    "sheetOpen": false,
    "clipped": [],
-   "ellipsized": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 200
+    }
+   ],
    "smallTargets": [],
    "offscreen": [],
    "grids": [],
@@ -11815,11 +7554,6 @@
    "clipped": [],
    "ellipsized": [
     {
-     "t": "السائقون",
-     "cls": "mds-context-bar-name",
-     "over": 18
-    },
-    {
      "t": "سائد الحوراني · السائق 1055",
      "cls": "mds-object-row-title.mds-type-body-strong",
      "over": 230
@@ -11877,7 +7611,7 @@
     {
      "t": "مهند العامري",
      "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 28
+     "over": 45
     },
     {
      "t": "بانتظار المراجعة",
@@ -11937,7 +7671,7 @@
     {
      "t": "الحجز 20931",
      "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 42
+     "over": 59
     },
     {
      "t": "بانتظار السائق",
@@ -11947,7 +7681,7 @@
     {
      "t": "الحجز 20925",
      "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 42
+     "over": 59
     },
     {
      "t": "بانتظار الموافقة على السعر",
@@ -12017,7 +7751,7 @@
     {
      "t": "الحجز 20815",
      "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 42
+     "over": 51
     }
    ],
    "smallTargets": [],
@@ -12189,4150 +7923,11 @@
    "hscrollBody": 0,
    "sheetOpen": true,
    "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 3
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 3
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 47.8,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 47.8,
-     "h": 20
-    }
-   ]
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "deliveryAdmin",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "review",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 45
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "المراجعة",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 142.9,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "reports",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [
-    {
-     "t": "البلاغات",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 142.9,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "drivers",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "سائد الحوراني · السائق 1055",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 46
-    },
-    {
-     "t": "عمر الزعبي · السائق 1042",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 29
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "السائقون",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 142.9,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminDriverRequests",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminDriverReview",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminDriverRecord",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminSuspend",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminHoldings",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminSignals",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminDocs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمر الزعبي · رخصة القيادة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 32
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminRoad",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "adminProject",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 100,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 9
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 10
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 55,
-     "h": 23
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "deliveryAdmin",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "review",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "خبز صاج طازج — ربطة 10",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 23
-    },
-    {
-     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 86
-    },
-    {
-     "t": "كعك بالسمسم — كيس 1 كغ",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 20
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "المراجعة",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 138.9,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "reports",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "قماش ساتان أبيض — لفّة 25 م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 34
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "البلاغات",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 138.9,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "drivers",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "سائد الحوراني · السائق 1055",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 78
-    },
-    {
-     "t": "عمر الزعبي · السائق 1042",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 58
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "السائقون",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 138.9,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminDriverRequests",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminDriverReview",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminDriverRecord",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "بانتظار الموافقة على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 15
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminSuspend",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminHoldings",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminSignals",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminDocs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمر الزعبي · رخصة القيادة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 61
-    },
-    {
-     "t": "سائد الحوراني · الهوية",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 23
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminRoad",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "adminProject",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 115,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 16
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 16
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 62.1,
-     "h": 26
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "deliveryAdmin",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "review",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "خبز صاج طازج — ربطة 10",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 57
-    },
-    {
-     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 129
-    },
-    {
-     "t": "كعك بالسمسم — كيس 1 كغ",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 53
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "المراجعة",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 134.8,
-     "h": 43.8
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "reports",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "قماش ساتان أبيض — لفّة 25 م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 71
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "البلاغات",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 134.8,
-     "h": 43.8
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "drivers",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "سائد الحوراني · السائق 1055",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 109
-    },
-    {
-     "t": "عمر الزعبي · السائق 1042",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 87
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "السائقون",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 134.8,
-     "h": 43.8
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminDriverRequests",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminDriverReview",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminDriverRecord",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "بانتظار الموافقة على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 33
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminSuspend",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminHoldings",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminSignals",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminDocs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمر الزعبي · رخصة القيادة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 90
-    },
-    {
-     "t": "سائد الحوراني · الهوية",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 47
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminRoad",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "adminProject",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 130,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 51
-    },
-    {
-     "t": "ثبّت Micro على هاتفك",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 23
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 52
-    },
-    {
-     "t": "079 123 4567",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 53
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 95.6,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "deliveryAdmin",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "حجوزات لدى الإدارة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 6
-    },
-    {
-     "t": "طلبات سائق لطريق",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 5
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "review",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "المراجعة",
-     "cls": "mds-context-bar-name",
-     "over": 8
-    },
-    {
-     "t": "خبز صاج طازج — ربطة 10",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 198
-    },
-    {
-     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 308
-    },
-    {
-     "t": "كعك بالسمسم — كيس 1 كغ",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 207
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "reports",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "البلاغات",
-     "cls": "mds-context-bar-name",
-     "over": 4
-    },
-    {
-     "t": "قماش ساتان أبيض — لفّة 25 م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 245
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "drivers",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "السائقون",
-     "cls": "mds-context-bar-name",
-     "over": 14
-    },
-    {
-     "t": "سائد الحوراني · السائق 1055",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 254
-    },
-    {
-     "t": "عمر الزعبي · السائق 1042",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 220
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminDriverRequests",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "مهند العامري",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 40
-    },
-    {
-     "t": "بانتظار المراجعة",
-     "cls": "mds-status-badge-label",
-     "over": 19
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminDriverReview",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminDriverRecord",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "يستقبل الطلبات",
-     "cls": "mds-status-badge-label",
-     "over": 24
-    },
-    {
-     "t": "الحجوزات (14)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 8
-    },
-    {
-     "t": "الحجز 20931",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 54
-    },
-    {
-     "t": "بانتظار السائق",
-     "cls": "mds-status-badge-label",
-     "over": 3
-    },
-    {
-     "t": "الحجز 20925",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 54
-    },
-    {
-     "t": "بانتظار الموافقة على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 119
-    },
-    {
-     "t": "الحجز 20912",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 4
-    },
-    {
-     "t": "الحجز 20897",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 4
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminSuspend",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminHoldings",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "الحجز 20815",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 54
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminSignals",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "حلويات بيت الريف",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 94
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminDocs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمر الزعبي · رخصة القيادة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 107
-    },
-    {
-     "t": "سائد الحوراني · الهوية",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 159
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminRoad",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "adminProject",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "الحجوزات (2)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 45
-    },
-    {
-     "t": "الإشارات (2)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 28
-    },
-    {
-     "t": "السجل (0)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 16
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v360",
-  "font": 200,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 360,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
    "ellipsized": [
     {
      "t": "التوصيل — المهام والبحث",
      "cls": "mds-context-bar-name",
-     "over": 9
-    },
-    {
-     "t": "حجوزات لدى الإدارة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 6
-    },
-    {
-     "t": "طلبات سائق لطريق",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 5
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "ورشة الياسمين للخياطة",
-     "cls": "mds-project-switcher-name.mds-type-body-strong",
-     "over": 140
-    },
-    {
-     "t": "مراجعة المنصة",
-     "cls": "mds-project-switcher-role",
-     "over": 67
-    },
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 3
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": true,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 2
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 47.8,
-     "h": 20
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 47.8,
-     "h": 20
-    }
-   ]
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "deliveryAdmin",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "review",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "خبز صاج طازج — ربطة 10",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 29
-    },
-    {
-     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 85
-    },
-    {
-     "t": "كعك بالسمسم — كيس 1 كغ",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 27
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "المراجعة",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "reports",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "قماش ساتان أبيض — لفّة 25 م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 40
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "البلاغات",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "drivers",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "سائد الحوراني · السائق 1055",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 11
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "السائقون",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminDriverRequests",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminDriverReview",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminDriverRecord",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminSuspend",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminHoldings",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminSignals",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminDocs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminRoad",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "adminProject",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 100,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 8
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 8
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 55,
-     "h": 23
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "deliveryAdmin",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "review",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "خبز صاج طازج — ربطة 10",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 63
-    },
-    {
-     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 126
-    },
-    {
-     "t": "كعك بالسمسم — كيس 1 كغ",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 60
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "المراجعة",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "reports",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "قماش ساتان أبيض — لفّة 25 م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 74
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "البلاغات",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "drivers",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "سائد الحوراني · السائق 1055",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 38
-    },
-    {
-     "t": "عمر الزعبي · السائق 1042",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 18
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "السائقون",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminDriverRequests",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminDriverReview",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminDriverRecord",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "بانتظار الموافقة على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 15
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminSuspend",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminHoldings",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminSignals",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "حلويات بيت الريف",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 2
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminDocs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمر الزعبي · رخصة القيادة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 14
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminRoad",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "adminProject",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 115,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 13
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 13
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 62.1,
-     "h": 26
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "deliveryAdmin",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "review",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "خبز صاج طازج — ربطة 10",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 97
-    },
-    {
-     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 169
-    },
-    {
-     "t": "كعك بالسمسم — كيس 1 كغ",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 93
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "المراجعة",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 43.8
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "reports",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "قماش ساتان أبيض — لفّة 25 م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 111
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "البلاغات",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 43.8
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "drivers",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "سائد الحوراني · السائق 1055",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 65
-    },
-    {
-     "t": "عمر الزعبي · السائق 1042",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 43
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "السائقون",
-     "cls": "mds-context-bar-box.mds-context-bar-box--search",
-     "w": 144,
-     "h": 43.8
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminDriverRequests",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "مهند العامري",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 4
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminDriverReview",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminDriverRecord",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "الحجز 20931",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 14
-    },
-    {
-     "t": "الحجز 20925",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 14
-    },
-    {
-     "t": "بانتظار الموافقة على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 33
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminSuspend",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminHoldings",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "الحجز 20815",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 14
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminSignals",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "حلويات بيت الريف",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 26
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminDocs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمر الزعبي · رخصة القيادة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 37
-    },
-    {
-     "t": "سائد الحوراني · الهوية",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 2
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminRoad",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "adminProject",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "الحجوزات (2)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 6
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 130,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "settingsApp",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات التطبيق",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 42
-    },
-    {
-     "t": "ثبّت Micro على هاتفك",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 63
-    },
-    {
-     "t": "سياسة الخصوصية",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 4
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "settingsAccount",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "إعدادات الحساب",
-     "cls": "mds-context-bar-name.mds-context-bar-name--bare",
-     "over": 43
-    },
-    {
-     "t": "079 123 4567",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 93
-    }
-   ],
-   "smallTargets": [
-    {
-     "t": "غيّر الرقم",
-     "cls": "sim-settings-link",
-     "w": 95.6,
-     "h": 40
-    }
-   ],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "deliveryAdmin",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "حجوزات لدى الإدارة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 46
-    },
-    {
-     "t": "طلبات السائقين",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 2
-    },
-    {
-     "t": "تعديلات الملفات",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 10
-    },
-    {
-     "t": "الإشارات المتكررة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 12
-    },
-    {
-     "t": "طلبات سائق لطريق",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 45
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "review",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "المراجعة",
-     "cls": "mds-context-bar-name",
-     "over": 8
-    },
-    {
-     "t": "خبز صاج طازج — ربطة 10",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 218
-    },
-    {
-     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 328
-    },
-    {
-     "t": "كعك بالسمسم — كيس 1 كغ",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 247
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "reports",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "قماش ساتان أبيض — لفّة 25 م",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 285
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "drivers",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "السائقون",
-     "cls": "mds-context-bar-name",
-     "over": 15
-    },
-    {
-     "t": "سائد الحوراني · السائق 1055",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 189
-    },
-    {
-     "t": "عمر الزعبي · السائق 1042",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 155
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "notificationsSetup",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminDriverRequests",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "مهند العامري",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 60
-    },
-    {
-     "t": "بانتظار المراجعة",
-     "cls": "mds-status-badge-label",
-     "over": 19
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminDriverReview",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminDriverRecord",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "يستقبل الطلبات",
-     "cls": "mds-status-badge-label",
-     "over": 24
-    },
-    {
-     "t": "الحجوزات (14)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 28
-    },
-    {
-     "t": "التقييمات (1)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 8
-    },
-    {
-     "t": "الحجز 20931",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 74
-    },
-    {
-     "t": "بانتظار السائق",
-     "cls": "mds-status-badge-label",
-     "over": 3
-    },
-    {
-     "t": "الحجز 20925",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 74
-    },
-    {
-     "t": "بانتظار الموافقة على السعر",
-     "cls": "mds-status-badge-label",
-     "over": 119
-    },
-    {
-     "t": "الحجز 20912",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 44
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminSuspend",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "مبالغ لم يسلّمها",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 6
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminHoldings",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "الحجز 20815",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 74
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminBooking",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminSignals",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "حلويات بيت الريف",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 127
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminDocs",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمر الزعبي · رخصة القيادة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 147
-    },
-    {
-     "t": "سائد الحوراني · الهوية",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 93
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminRoad",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "عمّان ← الزرقاء",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 6
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "adminProject",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": false,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "الحجوزات (2)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 58
-    },
-    {
-     "t": "الإشارات (2)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 41
-    },
-    {
-     "t": "السجل (0)",
-     "cls": "mds-segmented-segment-label.mds-one-line",
-     "over": 29
-    }
-   ],
-   "smallTargets": [],
-   "offscreen": [],
-   "grids": [],
-   "tinyTargets": []
-  }
- },
- {
-  "role": "reviewer",
-  "engine": "webkit",
-  "viewport": "v320",
-  "font": 200,
-  "screen": "ask",
-  "reached": true,
-  "flagged": false,
-  "data": {
-   "vw": 320,
-   "sx": 0,
-   "hscrollDoc": 0,
-   "hscrollBody": 0,
-   "sheetOpen": true,
-   "clipped": [],
-   "ellipsized": [
-    {
-     "t": "حجوزات لدى الإدارة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 46
-    },
-    {
-     "t": "طلبات السائقين",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 2
-    },
-    {
-     "t": "تعديلات الملفات",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 10
-    },
-    {
-     "t": "الإشارات المتكررة",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 12
-    },
-    {
-     "t": "طلبات سائق لطريق",
-     "cls": "mds-object-row-title.mds-type-body-strong",
-     "over": 45
+     "over": 200
     }
    ],
    "smallTargets": [],
