@@ -138,9 +138,18 @@
    parent) while the row's own inline padding absorbs the same 8px: the
    CONTENT box stays byte-identical — every child sits exactly where it
    was, only the painted highlight narrows. */
-.mds-object-row:active,
-.mds-object-row[data-pressed],
-.mds-object-row--pressed {
+/* R2-C5 = R4-30 (العين الجديدة؛ قرار المنسّق التنفيذي: «الصف غير
+   القابل للفتح: بلا سهم وبلا هيئة ضغط»): the component already emits
+   mds-object-row--passive for a row without onPress (a div, no
+   pressProps, and no arrow by construction), but the :active face below
+   still painted on it — a tap on a dead row answered with the pressed
+   surface and nothing else, so the driver-record rows that do not open
+   looked exactly like the one that does. The press rule now skips the
+   passive row entirely: the shape promises the behaviour, and a row
+   that opens nothing never promises opening. */
+.mds-object-row:not(.mds-object-row--passive):active,
+.mds-object-row:not(.mds-object-row--passive)[data-pressed],
+.mds-object-row:not(.mds-object-row--passive).mds-object-row--pressed {
   background-color: var(--mds-color-surface-pressed);
   border-radius: var(--mds-radius-sm);
   width: calc(100% - 2 * var(--mds-layout-pressed-row-inset));
