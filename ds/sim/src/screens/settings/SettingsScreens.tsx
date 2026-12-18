@@ -14,10 +14,9 @@
  *   ورقة)، الهاتف وطريقة الدخول للقراءة، و«احذف الحساب» بخطوتين
  *   (ConfirmSheet) — معطَّل للسائق عنده تسليم معلّق مع السبب.
  *
- * الفتح مؤقتًا من ورقة ProjectSwitcher الحالية (9.1): اللوحة الجانبية
- * نفسها (SidePanel ومدخلها المدمج والرأس والأقسام) تنتظر أ16 من الوكيل
- * الأول ولا تُقلَّد هنا (قرار المالك) — والصفحات نفسها مستقلة عنها فتبقى
- * صحيحة بعد وصولها. الحفظ وتغيير الصورة يُتظاهر بهما في المحاكاة فقط
+ * الفتح من لوحة الحساب الجانبية (أ16 وصلت): مدخلها زر القائمة في
+ * الشاشات الرئيسية وحده (القرار 72ب — لا مبدّل في الشريط الفرعي)،
+ * والصفحات نفسها مستقلة عنها فتبقى صحيحة في كل حال. الحفظ وتغيير الصورة يُتظاهر بهما في المحاكاة فقط
  * («المكتبة واجهة فقط») — التعديلات تعيش في شريط ui العابر.
  */
 import {
@@ -238,7 +237,7 @@ export function AppSettingsScreen() {
         <Section label="التثبيت" data-section-kind="data">
           <Surface>
             <ObjectRow
-              label="ثبّت Micro على هاتفك"
+              label="ثبّت مايكرو على هاتفك"
               caption="الإشعارات تعمل للتطبيق المثبّت فقط"
               onPress={() => setInstallSheet(true)}
             />
@@ -255,7 +254,7 @@ export function AppSettingsScreen() {
           />
         </Surface>
       </Section>
-      <Section label="حول Micro" data-section-kind="data">
+      <Section label="حول مايكرو" data-section-kind="data">
         <Surface>
           <ObjectRow label="الإصدار" trailing={<span className="sim-settings-value">{SIM_VERSION.split(' · ')[0]}</span>} />
           <ObjectRow label="شروط الاستخدام" onPress={() => setAboutSheet('شروط الاستخدام')} />
@@ -263,7 +262,7 @@ export function AppSettingsScreen() {
         </Surface>
       </Section>
       {installSheet ? (
-        <Sheet label="ثبّت Micro على هاتفك" onDismiss={() => setInstallSheet(false)}>
+        <Sheet label="ثبّت مايكرو على هاتفك" onDismiss={() => setInstallSheet(false)}>
           <div className="sim-sheet__body">
             <Surface>
               {INSTALL_STEPS.map((step, i) => (
@@ -340,7 +339,7 @@ export function AccountSettingsScreen() {
       <Section label="رقم الهاتف" data-section-kind="data">
         <Surface>
           <ObjectRow
-            label={ACCOUNT_PHONE}
+            label={<bdi className="mds-isolated-value" dir="ltr">{ACCOUNT_PHONE}</bdi>}
             caption="للتواصل — للقراءة"
             trailing={<button type="button" className="sim-settings-link" onClick={() => setPhoneSheet(true)}>غيّر الرقم</button>}
           />

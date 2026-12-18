@@ -32,6 +32,7 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { MK, applyMarketFilters, categoryIcon, locationSearchText, normalizeMarketText, unitOfForm } from './marketParts';
+import { formatMoney, getMoneyTexts } from '@micro/ds';
 import { MARKET_CATEGORIES, marketCategoryById } from '../../data/marketCategories';
 import { MARKET_CITIES, MARKET_CITY_NAMES } from '../../data/marketLocations';
 import { MARKET_UNITS } from '../../data/marketData';
@@ -675,6 +676,18 @@ function LoginSheet({ id, onDismiss }: { id: string; onDismiss: () => void }) {
         <Button variant="primary" onPress={() => { dispatch({ type: 'role/guestLogin' }); onDismiss(); }}>
           تابع
         </Button>
+        {/* R4-47: مسار إنشاء الحساب في وجه الدخول نفسه — نمط بوابة دليل
+            السائقين (V-03) بالحرف: يفتح «كيف تريد استعمال مايكرو؟» (G-01)
+            قبل أي شيء (خطة 1.4)، والورقة تُغلق خلفه. */}
+        <Button
+          variant="text"
+          onPress={() => {
+            dispatch({ type: 'ui/navigate', screen: 'usageChoice', kind: 'forward' });
+            onDismiss();
+          }}
+        >
+          {MK.login.createAccount}
+        </Button>
       </div>
     </Sheet>
   );
@@ -780,8 +793,11 @@ function MoreSheet({ id, onDismiss }: { id?: string; onDismiss: () => void }) {
 function shareTextOf(id: string | null, listings: { title: string; id: string; pricing: string; price?: number; unit?: string }[]): string {
   const l = listings.find((x) => x.id === id);
   if (!l) return '';
-  const price = l.pricing === 'byRequest' ? MK.price.byRequest : l.price != null ? `${(l.price / 1000).toFixed(3)} د${l.unit ? ` / ${l.unit}` : ''}` : '';
-  return `${l.title}، ${price}، على سوق Micro: https://micro.app/market/listing/${l.id}`;
+  // R4-49: السعر بالدينار العشري يمر على نظام المال نفسه (الفاصل
+  // والوحدة من formatMoney) — لا سلسلة يدوية.
+  const unitName = l.unit ? (MARKET_UNITS.find((u) => u.id === l.unit)?.one ?? l.unit) : '';
+  const price = l.pricing === 'byRequest' ? MK.price.byRequest : l.price != null ? `${formatMoney(l.price, { texts: getMoneyTexts() }).display}${unitName ? ` / ${unitName}` : ''}` : '';
+  return `${l.title}، ${price}، على سوق مايكرو: https://micro.app/market/listing/${l.id}`;
 }
 
 /* ── M-14: البلاغ ── */
@@ -819,6 +835,19 @@ function QuickUpdateSheet({ id, onDismiss }: { id: string; onDismiss: () => void
   const [availability, setAvailability] = useState(l?.availability ?? 'available');
   if (!l) return null;
   const unit = unitOfForm(l.unit ?? '');
+  // R4-40: قواعد المحرر نفسها (S-05 الخطوة 2): أقل طلب أكبر من صفر ومن
+  // مضاعفات المضاعف — بالرسائل نفسها — فلا يصل للإعلان المنشور من الورقة
+  // ما يرفضه المحرر.
+  const mult = Number(multiple || '1') || 1;
+  const minNum = Number(minOrder);
+  const minOrderError =
+    minOrder.trim() === ''
+      ? undefined
+      : !Number.isFinite(minNum) || minNum <= 0
+        ? MK.editor.minOrderError
+        : minNum % mult !== 0
+          ? MK.editor.multipleMustDivide(mult)
+          : undefined;
   return (
     <Sheet label={MK.quick.title} onDismiss={onDismiss} variant="full">
       <div className="sim-login-sheet">
@@ -830,7 +859,14 @@ function QuickUpdateSheet({ id, onDismiss }: { id: string; onDismiss: () => void
         {l.pricing === 'startsAt' ? <AmountField label={MK.editor.priceStartsAtField} value={price} onChange={setPrice} /> : null}
         {l.unit ? (
           <>
-            <TextField label={MK.quick.minOrderField} value={minOrder} onChange={setMinOrder} inputMode="decimal" />
+            <TextField
+              label={MK.quick.minOrderField}
+              value={minOrder}
+              onChange={setMinOrder}
+              inputMode="decimal"
+              state={minOrderError ? 'error' : 'idle'}
+              caption={minOrderError}
+            />
             <TextField label={MK.quick.multipleField} value={multiple} onChange={setMultiple} inputMode="decimal" />
           </>
         ) : null}
@@ -855,6 +891,7 @@ function QuickUpdateSheet({ id, onDismiss }: { id: string; onDismiss: () => void
       </div>
       <ActionBar
         label={MK.quick.save}
+        disabled={minOrderError != null}
         onPress={() => {
           dispatch({
             type: 'market/quickUpdate',
@@ -885,7 +922,8 @@ function VendorSheet({ onDismiss }: { onDismiss: () => void }) {
   return (
     <Sheet label={MK.vendor.title} onDismiss={onDismiss} variant="full">
       <div className="sim-login-sheet">
-        <p className="sim-login-sheet__body">{MK.vendor.body}</p>
+        {/* R4-39: أول مرة تحمل سياق «قبل أول إعلان» — لماذا تُطلب البيانات. */}
+        <p className="sim-login-sheet__body">{v.termsAccepted ? MK.vendor.body : MK.vendor.bodyFirst}</p>
         <TextField label={MK.vendor.nameField} value={name} onChange={setName} caption={nameError ?? MK.vendor.nameHelp} state={nameError ? 'error' : 'idle'} />
         <Radio label="نوع المورد" items={MK.vendor.kinds.map((k) => ({ value: k, label: k }))} value={kind} onChange={setKind} />
         {!v.termsAccepted ? (

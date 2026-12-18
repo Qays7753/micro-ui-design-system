@@ -1573,7 +1573,7 @@ export declare const arDomains: {
         readonly text: "اسأل مايكرو";
     };
     readonly 'ask.askMicro': {
-        readonly kind: "badge";
+        readonly kind: "screen-reader";
         readonly text: "اكتب سؤالك لمايكرو";
     };
     readonly 'ask.contextPrefix': {

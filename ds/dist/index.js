@@ -1,4 +1,4 @@
-import { useMemo as Ie, useContext as Dt, createContext as bn, useState as C, useRef as H, useCallback as me, useEffect as G, useReducer as sr, useId as et, useLayoutEffect as Le, isValidElement as ba, Fragment as ka, Children as or } from "react";
+import { useMemo as Ee, useContext as Dt, createContext as bn, useState as C, useRef as T, useCallback as ue, useEffect as X, useReducer as or, useId as et, useLayoutEffect as Le, Children as ka, isValidElement as kn, Fragment as va } from "react";
 import { jsx as t, Fragment as J, jsxs as c } from "react/jsx-runtime";
 import { flushSync as lr } from "react-dom";
 const je = {
@@ -766,7 +766,7 @@ const je = {
     "timeline-hours": 48
   }
 };
-function Ve(e) {
+function Ie(e) {
   let n = je;
   for (const a of e.split("."))
     n = n[a];
@@ -1192,7 +1192,10 @@ const dr = {
   "lab.h.reviewCompose": { kind: "title", text: "تركيب شاشة المراجعة" },
   // ------------------------------------------------------------------ B6 Ask
   "ask.title": { kind: "title", text: "اسأل مايكرو" },
-  "ask.askMicro": { kind: "badge", text: "اكتب سؤالك لمايكرو" },
+  // screen-reader لا badge: مدخل القارئ هو aria-label لمربع الكتابة (AskPanel.tsx)،
+  // قناة القارئ الحقيقية كجيرانه ask.you وask.microPrefix — بلا سقف كلمات
+  // لأنه ليس شارة مرسومة أصلاً (بقي التصنيف القديم من عهد «اسأل Micro»).
+  "ask.askMicro": { kind: "screen-reader", text: "اكتب سؤالك لمايكرو" },
   "ask.contextPrefix": { kind: "help", text: "تسأل عن: {context}" },
   "ask.you": { kind: "screen-reader", text: "أنت:" },
   "ask.notSent": { kind: "error", text: "لم يُرسل" },
@@ -2507,6 +2510,10 @@ const dr = {
   "search.searching": { kind: "help", text: "جارٍ البحث…" },
   "search.empty": { kind: "empty", text: "لا نتائج لـ«{query}» في {screen}." },
   "search.emptyHint": { kind: "help", text: "جرّب كلمة أقصر أو تحقق من الإملاء." },
+  /* R4-3 (العين الجديدة): the first open with nothing to show — a light
+     guidance line instead of a wordless dark scrim (one line, the field's
+     own placeholder tone). */
+  "search.idleHint": { kind: "help", text: "اكتب للبحث في {screen} — تظهر النتائج هنا مع الكتابة." },
   "search.error": { kind: "error", text: "تعذّر البحث." },
   "search.applied": { kind: "badge", text: "بحث: {query}" },
   "search.resultsCount": { kind: "screen-reader", text: "{count} نتائج في {screen}" },
@@ -2527,13 +2534,13 @@ const dr = {
   // ---------------------------------------------------------------------------
 }, ur = { ...mr, ...dr };
 let Ft = {};
-function b0(e) {
+function x0(e) {
   Ft = { ...e };
 }
-function k0() {
+function y0() {
   Ft = {};
 }
-function v0(e) {
+function w0(e) {
   return Ft[e];
 }
 function l(e, n) {
@@ -2543,7 +2550,7 @@ function l(e, n) {
       a = a.replaceAll(`{${r}}`, String(i));
   return a;
 }
-const kn = {
+const vn = {
   movements: { zero: "لا حركات", one: "حركة واحدة", two: "حركتين", few: "حركات", many: "حركة" },
   orders: { zero: "لا طلبات", one: "طلب واحد", two: "طلتان", few: "طلبات", many: "طلب" },
   quotes: { zero: "لا عروض", one: "عرض واحد", two: "عرضان", few: "عروض", many: "عرض" },
@@ -2556,7 +2563,7 @@ const kn = {
   // «أضف» (like movements' genitive after «من», BRIEF 24.8's own note).
   tiers: { zero: "شريحة", one: "شريحة", two: "شريحتين", few: "شرائح", many: "شريحة" }
 };
-function ue() {
+function he() {
   return {
     unit: l("money.unit"),
     minus: l("money.ariaMinus"),
@@ -2591,7 +2598,7 @@ function Ot(e, n) {
   }
 }
 const pr = "ص", fr = "م";
-function Zn(e) {
+function Ln(e) {
   return `${e < 10 ? "0" : ""}${e}`;
 }
 function gr(e) {
@@ -2599,9 +2606,9 @@ function gr(e) {
 }
 function br(e) {
   const { h: n, m: a } = gr(e), r = n < 12 ? pr : fr, i = n % 12 === 0 ? 12 : n % 12;
-  return `${Zn(i)}:${Zn(a)} ${r}`;
+  return `${Ln(i)}:${Ln(a)} ${r}`;
 }
-const Gt = "−", kr = "+", kt = 3;
+const Yt = "−", kr = "+", kt = 3;
 function vr(e) {
   const n = String(e).trim(), a = n.startsWith("-"), r = a ? n.slice(1) : n, [i = "0", s = ""] = r.split("."), o = i.replace(/[^0-9]/g, "") || "0", d = (s + "000").slice(0, kt), m = BigInt(o) * 10n ** BigInt(kt) + BigInt(d || "0");
   return { negative: a, fils: m };
@@ -2635,7 +2642,7 @@ function Me(e, n) {
       aria: a.missing
     };
   if (n.hidden) {
-    const b = n.debt === "forYou" ? a.forYou : n.debt === "againstYou" ? a.againstYou : "", g = b ? `${b} ${a.hiddenGlyph} ${a.unit}` : `${a.hiddenGlyph} ${a.unit}`;
+    const g = n.debt === "forYou" ? a.forYou : n.debt === "againstYou" ? a.againstYou : "", b = g ? `${g} ${a.hiddenGlyph} ${a.unit}` : `${a.hiddenGlyph} ${a.unit}`;
     return {
       missing: !1,
       hidden: !0,
@@ -2644,14 +2651,14 @@ function Me(e, n) {
       int: "",
       frac: "",
       unit: a.unit,
-      debtWord: b,
-      display: g,
+      debtWord: g,
+      display: b,
       aria: a.hidden
     };
   }
-  const { negative: i, fils: s } = vr(e), o = yr(s, n.mode), d = n.debt === "forYou" ? a.forYou : n.debt === "againstYou" ? a.againstYou : "", m = d ? "" : n.flow === "in" ? kr : n.flow === "out" ? Gt : n.flow === "transfer" ? "" : i ? Gt : "", u = `${m}${o.int}${o.frac}`, f = d ? `${d} ${u} ${a.unit}` : `${u} ${a.unit}`;
-  let h;
-  return d ? h = `${d} ${pt(s, a)}` : n.flow === "in" ? h = `${a.inWord} ${pt(s, a)}` : n.flow === "out" ? h = `${a.outWord} ${pt(s, a)}` : m === Gt ? h = `${a.minus} ${pt(s, a)}` : h = pt(s, a), {
+  const { negative: i, fils: s } = vr(e), o = yr(s, n.mode), d = n.debt === "forYou" ? a.forYou : n.debt === "againstYou" ? a.againstYou : "", m = d ? "" : n.flow === "in" ? kr : n.flow === "out" ? Yt : n.flow === "transfer" ? "" : i ? Yt : "", u = `${m}${o.int}${o.frac}`, h = d ? `${d} ${u} ${a.unit}` : `${u} ${a.unit}`;
+  let p;
+  return d ? p = `${d} ${pt(s, a)}` : n.flow === "in" ? p = `${a.inWord} ${pt(s, a)}` : n.flow === "out" ? p = `${a.outWord} ${pt(s, a)}` : m === Yt ? p = `${a.minus} ${pt(s, a)}` : p = pt(s, a), {
     missing: !1,
     hidden: !1,
     debt: n.debt ?? null,
@@ -2660,69 +2667,69 @@ function Me(e, n) {
     frac: o.frac,
     unit: a.unit,
     debtWord: d,
-    display: f,
-    aria: h
+    display: h,
+    aria: p
   };
 }
-const va = bn({ hidden: !1 });
+const xa = bn({ hidden: !1 });
 function ln({ children: e, hidden: n = !1 }) {
-  const a = Ie(() => ({ hidden: n }), [n]);
-  return /* @__PURE__ */ t(va.Provider, { value: a, children: e });
-}
-function We() {
-  const { hidden: e } = Dt(va);
-  return { hidden: e, visible: !e };
-}
-const xa = bn({ density: "regular" });
-function x0({ children: e, density: n = "regular" }) {
-  const a = Ie(() => ({ density: n }), [n]);
+  const a = Ee(() => ({ hidden: n }), [n]);
   return /* @__PURE__ */ t(xa.Provider, { value: a, children: e });
 }
-function vn() {
-  return Dt(xa);
+function We() {
+  const { hidden: e } = Dt(xa);
+  return { hidden: e, visible: !e };
 }
-const wr = 500, Nr = Ve("motion.press-cancel-px");
-function U(e = {}) {
-  const { onPress: n, onLongPress: a, disabled: r } = e, [i, s] = C(!1), o = H(null), d = H(null), m = H(!1), u = me(() => {
+const ya = bn({ density: "regular" });
+function N0({ children: e, density: n = "regular" }) {
+  const a = Ee(() => ({ density: n }), [n]);
+  return /* @__PURE__ */ t(ya.Provider, { value: a, children: e });
+}
+function xn() {
+  return Dt(ya);
+}
+const wr = 500, Nr = Ie("motion.press-cancel-px");
+function W(e = {}) {
+  const { onPress: n, onLongPress: a, disabled: r } = e, [i, s] = C(!1), o = T(null), d = T(null), m = T(!1), u = ue(() => {
     d.current !== null && (clearTimeout(d.current), d.current = null);
-  }, []), f = me(() => {
+  }, []), h = ue(() => {
     u(), o.current = null, m.current = !1, s(!1);
-  }, [u]), h = me(
-    (p) => {
-      if (!r && !(p.pointerType === "mouse" && p.button !== 0)) {
-        if (p.pointerType !== "touch" && typeof p.currentTarget.setPointerCapture == "function")
+  }, [u]), p = ue(
+    (f) => {
+      if (!r && !(f.pointerType === "mouse" && f.button !== 0)) {
+        if (f.pointerType !== "touch" && typeof f.currentTarget.setPointerCapture == "function")
           try {
-            p.currentTarget.setPointerCapture(p.pointerId);
+            f.currentTarget.setPointerCapture(f.pointerId);
           } catch {
           }
-        o.current = { x: p.clientX, y: p.clientY }, m.current = !1, s(!0), a && (d.current = setTimeout(() => {
+        o.current = { x: f.clientX, y: f.clientY }, m.current = !1, s(!0), a && (d.current = setTimeout(() => {
           m.current = !0, a();
         }, wr));
       }
     },
     [r, a]
-  ), b = me(
-    (p) => {
+  ), g = ue(
+    (f) => {
       if (!i || o.current === null) return;
-      const x = p.clientX - o.current.x, w = p.clientY - o.current.y;
-      Math.hypot(x, w) > Nr && f();
+      const x = f.clientX - o.current.x, w = f.clientY - o.current.y;
+      Math.hypot(x, w) > Nr && h();
     },
-    [i, f]
-  ), g = me(
-    (p) => {
+    [i, h]
+  ), b = ue(
+    (f) => {
       if (!i) return;
       const x = m.current;
-      f(), !x && !r && n?.();
+      h(), !x && !r && n?.();
     },
-    [i, r, n, f]
+    [i, r, n, h]
   );
   return {
     isPressed: i,
     pressProps: {
-      onPointerDown: h,
-      onPointerMove: b,
-      onPointerUp: g,
-      onPointerCancel: f
+      onPointerDown: p,
+      onPointerMove: g,
+      onPointerUp: b,
+      onPointerCancel: h
     }
   };
 }
@@ -2736,7 +2743,7 @@ function Sr(e) {
   }
   return a < e.length && n.push({ text: e.slice(a), isolated: !1 }), n;
 }
-function se({ text: e }) {
+function de({ text: e }) {
   const n = Sr(e);
   let a = !1;
   for (const r of n)
@@ -2761,27 +2768,27 @@ function dn(e) {
 }
 function Hr() {
   const [e, n] = C(Cr);
-  return G(() => {
+  return X(() => {
     const a = window.visualViewport;
     if (!a) return;
     const r = () => n(dn(a));
     let i = 0, s = 0, o = 0, d = null, m = null;
     const u = () => {
-      const f = dn(a);
-      (!m || f.height !== m.height || f.offsetTop !== m.offsetTop || f.keyboardHeight !== m.keyboardHeight || f.scale !== m.scale) && (m = f, n(f));
-      const h = `${f.height}|${f.offsetTop}|${f.keyboardHeight}`;
-      s = h === d ? s + 1 : 0, d = h, o += 1;
-      const b = window.innerHeight === f.height + f.offsetTop;
-      !(f.keyboardHeight > 0 ? s >= Mr : b && s >= Pr) && o < Br && (i = requestAnimationFrame(u));
+      const h = dn(a);
+      (!m || h.height !== m.height || h.offsetTop !== m.offsetTop || h.keyboardHeight !== m.keyboardHeight || h.scale !== m.scale) && (m = h, n(h));
+      const p = `${h.height}|${h.offsetTop}|${h.keyboardHeight}`;
+      s = p === d ? s + 1 : 0, d = p, o += 1;
+      const g = window.innerHeight === h.height + h.offsetTop;
+      !(h.keyboardHeight > 0 ? s >= Mr : g && s >= Pr) && o < Br && (i = requestAnimationFrame(u));
     };
     return i = requestAnimationFrame(u), a.addEventListener("resize", r), a.addEventListener("scroll", r), window.addEventListener("resize", r), window.addEventListener("orientationchange", r), () => {
       cancelAnimationFrame(i), a.removeEventListener("resize", r), a.removeEventListener("scroll", r), window.removeEventListener("resize", r), window.removeEventListener("orientationchange", r);
     };
   }, []), e;
 }
-function ya(e) {
+function wa(e) {
   const [n, a] = C(!1);
-  return G(() => {
+  return X(() => {
     if (!e) return;
     const r = window.setTimeout(() => a(!0), je.motion["pending-delay"]);
     return () => {
@@ -2789,7 +2796,7 @@ function ya(e) {
     };
   }, [e]), e && n;
 }
-const xn = bn({
+const yn = bn({
   sheetIds: [],
   registerSheet: () => {
   },
@@ -2806,15 +2813,15 @@ function Tr(e, n) {
       return e;
   }
 }
-function y0({ children: e }) {
-  const [n, a] = sr(Tr, []), r = me((o) => a({ type: "register", id: o }), []), i = me((o) => a({ type: "unregister", id: o }), []), s = Ie(
+function A0({ children: e }) {
+  const [n, a] = or(Tr, []), r = ue((o) => a({ type: "register", id: o }), []), i = ue((o) => a({ type: "unregister", id: o }), []), s = Ee(
     () => ({ sheetIds: n, registerSheet: r, unregisterSheet: i }),
     [n, r, i]
   );
-  return /* @__PURE__ */ t(xn.Provider, { value: s, children: e });
+  return /* @__PURE__ */ t(yn.Provider, { value: s, children: e });
 }
-function w0() {
-  const { sheetIds: e, registerSheet: n, unregisterSheet: a } = Dt(xn), r = et();
+function S0() {
+  const { sheetIds: e, registerSheet: n, unregisterSheet: a } = Dt(yn), r = et();
   Le(() => (n(r), () => a(r)), [r, n, a]);
   const i = e.indexOf(r) + 1 || e.length + 1, s = Math.min(i, 2), o = i === e.length;
   return {
@@ -2825,25 +2832,25 @@ function w0() {
     isTop: o
   };
 }
-function N0() {
-  const { sheetIds: e } = Dt(xn);
+function P0() {
+  const { sheetIds: e } = Dt(yn);
   return e.length;
 }
-function A0(e) {
+function M0(e) {
   return l(e.key, e.vars);
 }
-const wa = "−", jr = "–";
+const Na = "−", jr = "–";
 function Zr(e) {
-  const n = String(e).trim(), a = n.startsWith("-") || n.startsWith(wa), r = a ? n.slice(1) : n, [i = "0", s = ""] = r.split("."), o = i.replace(/[^0-9]/g, "") || "0", d = (s + "000").slice(0, 3), m = BigInt(o) * 10n ** 3n + BigInt(d || "0");
+  const n = String(e).trim(), a = n.startsWith("-") || n.startsWith(Na), r = a ? n.slice(1) : n, [i = "0", s = ""] = r.split("."), o = i.replace(/[^0-9]/g, "") || "0", d = (s + "000").slice(0, 3), m = BigInt(o) * 10n ** 3n + BigInt(d || "0");
   return { negative: a, thousandths: m };
 }
 function Lr(e) {
   return e.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
-function S0(e, n = "compact") {
+function B0(e, n = "compact") {
   const { negative: a, thousandths: r } = Zr(e), i = r / 1000n, s = r % 1000n, o = Lr(i.toString());
   let d;
-  return n === "detailed" ? d = `.${s.toString().padStart(3, "0")}` : d = s === 0n ? "" : `.${s.toString().padStart(3, "0")}`, `${a ? wa : ""}${o}${d}`;
+  return n === "detailed" ? d = `.${s.toString().padStart(3, "0")}` : d = s === 0n ? "" : `.${s.toString().padStart(3, "0")}`, `${a ? Na : ""}${o}${d}`;
 }
 function cn(e) {
   const n = /^(\d{4})-(\d{2})-(\d{2})$/.exec(e.trim());
@@ -2853,17 +2860,17 @@ function cn(e) {
     return { year: a, month: r, day: i };
 }
 const mn = (e) => e < 10 ? `0${e}` : String(e);
-function Ln(e) {
+function $n(e) {
   const n = cn(e);
   return n ? `${mn(n.day)}/${mn(n.month)}/${n.year}` : e;
 }
-function P0(e) {
-  const n = Ln(e.start);
+function C0(e) {
+  const n = $n(e.start);
   switch (e.kind) {
     case "day":
       return n;
     case "week":
-      return `${n} ${jr} ${Ln(e.end ?? e.start)}`;
+      return `${n} ${jr} ${$n(e.end ?? e.start)}`;
     case "month": {
       const a = cn(e.start);
       return a ? `${mn(a.month)}/${a.year}` : n;
@@ -2874,7 +2881,7 @@ function P0(e) {
     }
   }
 }
-function M0(e) {
+function H0(e) {
   const n = Math.max(0, Math.floor(e));
   if (n === 0) return { key: "a.today" };
   if (n === 1) return { key: "l.age_day1" };
@@ -2912,7 +2919,7 @@ const Vr = {
   regular: /* @__PURE__ */ t("path", { d: "M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z" }),
   fill: /* @__PURE__ */ t("path", { d: "M120,56v48a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40h48A16,16,0,0,1,120,56Zm80-16H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm-96,96H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm96,0H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Z" })
 };
-function B0({
+function T0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -2936,7 +2943,7 @@ const Ir = {
   regular: /* @__PURE__ */ t("path", { d: "M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z" }),
   fill: /* @__PURE__ */ t("path", { d: "M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm-36,80a12,12,0,1,1,12-12A12,12,0,0,1,180,144Z" })
 };
-function C0({
+function j0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -2960,7 +2967,7 @@ const Er = {
   regular: /* @__PURE__ */ t("path", { d: "M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z" }),
   fill: /* @__PURE__ */ t("path", { d: "M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.35,44L178.57,92.29l-80.35-44Zm0,88L47.65,76,81.56,57.43l80.35,44Zm88,55.85h0l-80,43.79V133.83l32-17.51V152a8,8,0,0,0,16,0V107.56l32-17.51v85.76Z" })
 };
-function H0({
+function Z0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -2984,7 +2991,7 @@ const Rr = {
   regular: /* @__PURE__ */ t("path", { d: "M255.42,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A7.94,7.94,0,0,0,255.42,117ZM192,88h34.58l9.6,24H192ZM32,72H176v64H32ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208Zm81-24H111a32,32,0,0,0-62,0H32V152H176v12.31A32.11,32.11,0,0,0,161,184Zm31,24a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm48-24H223a32.06,32.06,0,0,0-31-24V128h48Z" }),
   fill: /* @__PURE__ */ t("path", { d: "M255.43,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A8.13,8.13,0,0,0,255.43,117ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208ZM32,136V72H176v64Zm160,72a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm0-96V88h34.58l9.6,24Z" })
 };
-function T0({
+function L0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3008,7 +3015,7 @@ const _r = {
   regular: /* @__PURE__ */ t("path", { d: "M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z" }),
   fill: /* @__PURE__ */ t("path", { d: "M231.69,93.81,217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.81A7.94,7.94,0,0,0,24,96v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96A7.94,7.94,0,0,0,231.69,93.81ZM88,112a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8H88Zm64,0a24,24,0,0,1-48,0v-8h48Zm64,0a24,24,0,0,1-11.07,20.2,8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48Z" })
 };
-function j0({
+function $0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3120,7 +3127,7 @@ function ut({
     }
   );
 }
-const Yr = {
+const Gr = {
   bold: /* @__PURE__ */ t("path", { d: "M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z" })
 };
 function at({
@@ -3139,11 +3146,11 @@ function at({
       "aria-hidden": "true",
       className: ["mds-icon", "mds-icon-flip", a].filter(Boolean).join(" "),
       ...r,
-      children: Yr[n]
+      children: Gr[n]
     }
   );
 }
-const Gr = {
+const Yr = {
   bold: /* @__PURE__ */ t("path", { d: "M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z" })
 };
 function ht({
@@ -3162,14 +3169,14 @@ function ht({
       "aria-hidden": "true",
       className: ["mds-icon", a].filter(Boolean).join(" "),
       ...r,
-      children: Gr[n]
+      children: Yr[n]
     }
   );
 }
 const Xr = {
   regular: /* @__PURE__ */ t("path", { d: "M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z" })
 };
-function yn({
+function wn({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3215,7 +3222,7 @@ function $e({
 const Qr = {
   regular: /* @__PURE__ */ t("path", { d: "M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z" })
 };
-function Na({
+function Aa({
   size: e = 20,
   weight: n = "regular",
   className: a,
@@ -3284,7 +3291,7 @@ function Je({
 const ti = {
   regular: /* @__PURE__ */ t("path", { d: "M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V72H40V56Zm0,144H40V88H216V200Zm-40-88a48,48,0,0,1-96,0,8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0Z" })
 };
-function Z0({
+function V0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3307,7 +3314,7 @@ function Z0({
 const ni = {
   regular: /* @__PURE__ */ t("path", { d: "M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z" })
 };
-function L0({
+function I0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3330,7 +3337,7 @@ function L0({
 const ai = {
   regular: /* @__PURE__ */ t("path", { d: "M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z" })
 };
-function $0({
+function E0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3353,7 +3360,7 @@ function $0({
 const ri = {
   regular: /* @__PURE__ */ t("path", { d: "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z" })
 };
-function V0({
+function R0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3376,7 +3383,7 @@ function V0({
 const ii = {
   regular: /* @__PURE__ */ t("path", { d: "M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z" })
 };
-function I0({
+function _0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3399,7 +3406,7 @@ function I0({
 const si = {
   regular: /* @__PURE__ */ t("path", { d: "M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z" })
 };
-function E0({
+function D0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3422,7 +3429,7 @@ function E0({
 const oi = {
   regular: /* @__PURE__ */ t("path", { d: "M183.89,153.34a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68ZM216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z" })
 };
-function R0({
+function F0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3445,7 +3452,7 @@ function R0({
 const li = {
   regular: /* @__PURE__ */ t("path", { d: "M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z" })
 };
-function _0({
+function O0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3468,7 +3475,7 @@ function _0({
 const di = {
   regular: /* @__PURE__ */ t("path", { d: "M240,104H229.2L201.42,41.5A16,16,0,0,0,186.8,32H69.2a16,16,0,0,0-14.62,9.5L26.8,104H16a8,8,0,0,0,0,16h8v80a16,16,0,0,0,16,16H64a16,16,0,0,0,16-16V184h96v16a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V120h8a8,8,0,0,0,0-16ZM69.2,48H186.8l24.89,56H44.31ZM64,200H40V184H64Zm128,0V184h24v16Zm24-32H40V120H216ZM56,144a8,8,0,0,1,8-8H80a8,8,0,0,1,0,16H64A8,8,0,0,1,56,144Zm112,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,144Z" })
 };
-function D0({
+function q0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3491,7 +3498,7 @@ function D0({
 const ci = {
   regular: /* @__PURE__ */ t("path", { d: "M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z" })
 };
-function F0({
+function z0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3514,7 +3521,7 @@ function F0({
 const mi = {
   regular: /* @__PURE__ */ t("path", { d: "M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z" })
 };
-function O0({
+function W0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3537,7 +3544,7 @@ function O0({
 const ui = {
   regular: /* @__PURE__ */ t("path", { d: "M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm88-29.84q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.21,107.21,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186,40.54a8,8,0,0,0-3.94-6,107.71,107.71,0,0,0-26.25-10.87,8,8,0,0,0-7.06,1.49L130.16,40Q128,40,125.84,40L107.2,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.89,34.51a8,8,0,0,0-3.93,6L67.32,64.27q-1.56,1.49-3,3L40.54,70a8,8,0,0,0-6,3.94,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.49,7.06L40,125.84Q40,128,40,130.16L25.11,148.8a8,8,0,0,0-1.48,7.06,107.21,107.21,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3,3L70,215.46a8,8,0,0,0,3.94,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.49L125.84,216q2.16.06,4.32,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3-3L215.46,186a8,8,0,0,0,6-3.94,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.49-7.06Zm-16.1-6.5a73.93,73.93,0,0,1,0,8.68,8,8,0,0,0,1.74,5.48l14.19,17.73a91.57,91.57,0,0,1-6.23,15L187,173.11a8,8,0,0,0-5.1,2.64,74.11,74.11,0,0,1-6.14,6.14,8,8,0,0,0-2.64,5.1l-2.51,22.58a91.32,91.32,0,0,1-15,6.23l-17.74-14.19a8,8,0,0,0-5-1.75h-.48a73.93,73.93,0,0,1-8.68,0,8,8,0,0,0-5.48,1.74L100.45,215.8a91.57,91.57,0,0,1-15-6.23L82.89,187a8,8,0,0,0-2.64-5.1,74.11,74.11,0,0,1-6.14-6.14,8,8,0,0,0-5.1-2.64L46.43,170.6a91.32,91.32,0,0,1-6.23-15l14.19-17.74a8,8,0,0,0,1.74-5.48,73.93,73.93,0,0,1,0-8.68,8,8,0,0,0-1.74-5.48L40.2,100.45a91.57,91.57,0,0,1,6.23-15L69,82.89a8,8,0,0,0,5.1-2.64,74.11,74.11,0,0,1,6.14-6.14A8,8,0,0,0,82.89,69L85.4,46.43a91.32,91.32,0,0,1,15-6.23l17.74,14.19a8,8,0,0,0,5.48,1.74,73.93,73.93,0,0,1,8.68,0,8,8,0,0,0,5.48-1.74L155.55,40.2a91.57,91.57,0,0,1,15,6.23L173.11,69a8,8,0,0,0,2.64,5.1,74.11,74.11,0,0,1,6.14,6.14,8,8,0,0,0,5.1,2.64l22.58,2.51a91.32,91.32,0,0,1,6.23,15l-14.19,17.74A8,8,0,0,0,199.87,123.66Z" })
 };
-function q0({
+function U0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3560,7 +3567,7 @@ function q0({
 const hi = {
   regular: /* @__PURE__ */ t("path", { d: "M128,96a32,32,0,1,0,32,32A32,32,0,0,0,128,96Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,128,144ZM48,96a32,32,0,1,0,32,32A32,32,0,0,0,48,96Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,48,144ZM208,96a32,32,0,1,0,32,32A32,32,0,0,0,208,96Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,208,144Z" })
 };
-function z0({
+function G0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3583,7 +3590,7 @@ function z0({
 const pi = {
   regular: /* @__PURE__ */ t("path", { d: "M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z" })
 };
-function W0({
+function Y0({
   size: e = 20,
   weight: n = "regular",
   className: a,
@@ -3629,7 +3636,7 @@ function gi({
 const bi = {
   bold: /* @__PURE__ */ t("path", { d: "M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z" })
 };
-function U0({
+function X0({
   size: e = 14,
   weight: n = "bold",
   className: a,
@@ -3652,7 +3659,7 @@ function U0({
 const ki = {
   bold: /* @__PURE__ */ t("path", { d: "M208.49,152.49l-72,72a12,12,0,0,1-17,0l-72-72a12,12,0,0,1,17-17L116,187V40a12,12,0,0,1,24,0V187l51.51-51.52a12,12,0,0,1,17,17Z" })
 };
-function Y0({
+function K0({
   size: e = 14,
   weight: n = "bold",
   className: a,
@@ -3675,7 +3682,7 @@ function Y0({
 const vi = {
   bold: /* @__PURE__ */ t("path", { d: "M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" })
 };
-function Aa({
+function Sa({
   size: e = 14,
   weight: n = "bold",
   className: a,
@@ -3698,7 +3705,7 @@ function Aa({
 const xi = {
   bold: /* @__PURE__ */ t("path", { d: "M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm68-84a12,12,0,0,1-12,12H128a12,12,0,0,1-12-12V72a12,12,0,0,1,24,0v44h44A12,12,0,0,1,196,128Z" })
 };
-function Sa({
+function Pa({
   size: e = 14,
   weight: n = "bold",
   className: a,
@@ -3721,7 +3728,7 @@ function Sa({
 const yi = {
   bold: /* @__PURE__ */ t("path", { d: "M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm-12-80V80a12,12,0,0,1,24,0v52a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,172Z" })
 };
-function wn({
+function Nn({
   size: e = 14,
   weight: n = "bold",
   className: a,
@@ -3813,7 +3820,7 @@ function Mi({
 const Bi = {
   regular: /* @__PURE__ */ t("path", { d: "M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z" })
 };
-function Pa({
+function Ma({
   size: e = 20,
   weight: n = "regular",
   className: a,
@@ -3836,7 +3843,7 @@ function Pa({
 const Ci = {
   regular: /* @__PURE__ */ t("path", { d: "M213.92,210.62a8,8,0,1,1-11.84,10.76l-52-57.15a60,60,0,0,0-57.41,7.24,8,8,0,1,1-9.42-12.93A75.43,75.43,0,0,1,128,144c1.28,0,2.55,0,3.82.1L104.9,114.49A108,108,0,0,0,61,135.31,8,8,0,0,1,49.73,134,8,8,0,0,1,51,122.77a124.27,124.27,0,0,1,41.71-21.66L69.37,75.4a155.43,155.43,0,0,0-40.29,24A8,8,0,0,1,18.92,87,171.87,171.87,0,0,1,58,62.86L42.08,45.38A8,8,0,1,1,53.92,34.62ZM128,192a12,12,0,1,0,12,12A12,12,0,0,0,128,192ZM237.08,87A172.3,172.3,0,0,0,106,49.4a8,8,0,1,0,2,15.87A158.33,158.33,0,0,1,128,64a156.25,156.25,0,0,1,98.92,35.37A8,8,0,0,0,237.08,87ZM195,135.31a8,8,0,0,0,11.24-1.3,8,8,0,0,0-1.3-11.24,124.25,124.25,0,0,0-51.73-24.2A8,8,0,1,0,150,114.24,108.12,108.12,0,0,1,195,135.31Z" })
 };
-function Ma({
+function Ba({
   size: e = 20,
   weight: n = "regular",
   className: a,
@@ -3882,7 +3889,7 @@ function $t({
 const Ti = {
   regular: /* @__PURE__ */ t("path", { d: "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z" })
 };
-function Ba({
+function Ca({
   size: e = 20,
   weight: n = "regular",
   className: a,
@@ -3905,7 +3912,7 @@ function Ba({
 const ji = {
   regular: /* @__PURE__ */ t("path", { d: "M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z" })
 };
-function Nn({
+function An({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -3928,7 +3935,7 @@ function Nn({
 const Zi = {
   fill: /* @__PURE__ */ t("path", { d: "M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-52.2,6.84-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z" })
 };
-function Ca({
+function Ha({
   size: e = 14,
   weight: n = "fill",
   className: a,
@@ -3974,7 +3981,7 @@ function $i({
 const Vi = {
   regular: /* @__PURE__ */ t("path", { d: "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z" })
 };
-function An({
+function Sn({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4089,7 +4096,7 @@ function qi({
 const zi = {
   regular: /* @__PURE__ */ t("path", { d: "M230.33,141.06a24.43,24.43,0,0,0-21.24-4.23l-41.84,9.62A28,28,0,0,0,140,112H89.94a31.82,31.82,0,0,0-22.63,9.37L44.69,144H16A16,16,0,0,0,0,160v40a16,16,0,0,0,16,16H120a7.93,7.93,0,0,0,1.94-.24l64-16a6.94,6.94,0,0,0,1.19-.4L226,182.82l.44-.2a24.6,24.6,0,0,0,3.93-41.56ZM16,160H40v40H16Zm203.43,8.21-38,16.18L119,200H56V155.31l22.63-22.62A15.86,15.86,0,0,1,89.94,128H140a12,12,0,0,1,0,24H112a8,8,0,0,0,0,16h32a8.32,8.32,0,0,0,1.79-.2l67-15.41.31-.08a8.6,8.6,0,0,1,6.3,15.9ZM164,96a36,36,0,0,0,5.9-.48,36,36,0,1,0,28.22-47A36,36,0,1,0,164,96Zm60-12a20,20,0,1,1-20-20A20,20,0,0,1,224,84ZM164,40a20,20,0,0,1,19.25,14.61,36,36,0,0,0-15,24.93A20.42,20.42,0,0,1,164,80a20,20,0,0,1,0-40Z" })
 };
-function G0({
+function Q0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4112,7 +4119,7 @@ function G0({
 const Wi = {
   regular: /* @__PURE__ */ t("path", { d: "M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63Zm-96,96L48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z" })
 };
-function X0({
+function J0({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4135,7 +4142,7 @@ function X0({
 const Ui = {
   regular: /* @__PURE__ */ t("path", { d: "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z" })
 };
-function K0({
+function e1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4155,33 +4162,10 @@ function K0({
     }
   );
 }
-const Yi = {
+const Gi = {
   regular: /* @__PURE__ */ t("path", { d: "M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z" })
 };
-function Q0({
-  size: e = 24,
-  weight: n = "regular",
-  className: a,
-  ...r
-}) {
-  return /* @__PURE__ */ t(
-    "svg",
-    {
-      viewBox: "0 0 256 256",
-      fill: "currentColor",
-      width: e,
-      height: e,
-      "aria-hidden": "true",
-      className: ["mds-icon", a].filter(Boolean).join(" "),
-      ...r,
-      children: Yi[n]
-    }
-  );
-}
-const Gi = {
-  regular: /* @__PURE__ */ t("path", { d: "M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z" })
-};
-function J0({
+function t1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4201,10 +4185,33 @@ function J0({
     }
   );
 }
+const Yi = {
+  regular: /* @__PURE__ */ t("path", { d: "M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z" })
+};
+function n1({
+  size: e = 24,
+  weight: n = "regular",
+  className: a,
+  ...r
+}) {
+  return /* @__PURE__ */ t(
+    "svg",
+    {
+      viewBox: "0 0 256 256",
+      fill: "currentColor",
+      width: e,
+      height: e,
+      "aria-hidden": "true",
+      className: ["mds-icon", a].filter(Boolean).join(" "),
+      ...r,
+      children: Yi[n]
+    }
+  );
+}
 const Xi = {
   regular: /* @__PURE__ */ t("path", { d: "M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z" })
 };
-function e1({
+function a1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4228,7 +4235,7 @@ const Ki = {
   regular: /* @__PURE__ */ t("path", { d: "M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z" }),
   fill: /* @__PURE__ */ t("path", { d: "M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm-34.32,69.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z" })
 };
-function t1({
+function r1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4252,7 +4259,7 @@ const Qi = {
   regular: /* @__PURE__ */ t("path", { d: "M42.76,50A8,8,0,0,0,40,56V224a8,8,0,0,0,16,0V179.77c26.79-21.16,49.87-9.75,76.45,3.41,16.4,8.11,34.06,16.85,53,16.85,13.93,0,28.54-4.75,43.82-18a8,8,0,0,0,2.76-6V56A8,8,0,0,0,218.76,50c-28,24.23-51.72,12.49-79.21-1.12C111.07,34.76,78.78,18.79,42.76,50ZM216,172.25c-26.79,21.16-49.87,9.74-76.45-3.41-25-12.35-52.81-26.13-83.55-8.4V59.79c26.79-21.16,49.87-9.75,76.45,3.4,25,12.35,52.82,26.13,83.55,8.4Z" }),
   fill: /* @__PURE__ */ t("path", { d: "M232,56V176a8,8,0,0,1-2.76,6c-15.28,13.23-29.89,18-43.82,18-18.91,0-36.57-8.74-53-16.85C105.87,170,82.79,158.61,56,179.77V224a8,8,0,0,1-16,0V56a8,8,0,0,1,2.77-6h0c36-31.18,68.31-15.21,96.79-1.12C167,62.46,190.79,74.2,218.76,50A8,8,0,0,1,232,56Z" })
 };
-function n1({
+function i1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4368,7 +4375,7 @@ function qt({
 const is = {
   regular: /* @__PURE__ */ t("path", { d: "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z" })
 };
-function Sn({
+function Pn({
   size: e = 20,
   weight: n = "regular",
   className: a,
@@ -4391,7 +4398,7 @@ function Sn({
 const ss = {
   regular: /* @__PURE__ */ t("path", { d: "M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z" })
 };
-function Pn({
+function Mn({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4414,7 +4421,7 @@ function Pn({
 const os = {
   regular: /* @__PURE__ */ t("path", { d: "M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V240a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z" })
 };
-function Ha({
+function Ta({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4437,7 +4444,7 @@ function Ha({
 const ls = {
   regular: /* @__PURE__ */ t("path", { d: "M200,40H56A16,16,0,0,0,40,56V200a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,160H56V56H200V200Z" })
 };
-function Ta({
+function ja({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4575,7 +4582,7 @@ function ks({
 const vs = {
   regular: /* @__PURE__ */ t("path", { d: "M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z" })
 };
-function a1({
+function s1({
   size: e = 20,
   weight: n = "regular",
   className: a,
@@ -4621,7 +4628,7 @@ function ys({
 const ws = {
   regular: /* @__PURE__ */ t("path", { d: "M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM216,64V96H40V64ZM40,160H80v32H40Zm176,32H96V160H216v32Z" })
 };
-function r1({
+function o1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4644,7 +4651,7 @@ function r1({
 const Ns = {
   regular: /* @__PURE__ */ t("path", { d: "M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z" })
 };
-function i1({
+function l1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4713,7 +4720,7 @@ function Ms({
 const Bs = {
   regular: /* @__PURE__ */ t("path", { d: "M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z" })
 };
-function s1({
+function d1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4759,7 +4766,7 @@ function Hs({
 const Ts = {
   regular: /* @__PURE__ */ t("path", { d: "M229.66,58.34l-32-32a8,8,0,0,0-11.32,0l-96,96A8,8,0,0,0,88,128v32a8,8,0,0,0,8,8h32a8,8,0,0,0,5.66-2.34l96-96A8,8,0,0,0,229.66,58.34ZM124.69,152H104V131.31l64-64L188.69,88ZM200,76.69,179.31,56,192,43.31,212.69,64ZM224,128v80a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32h80a8,8,0,0,1,0,16H48V208H208V128a8,8,0,0,1,16,0Z" })
 };
-function o1({
+function c1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4782,7 +4789,7 @@ function o1({
 const js = {
   regular: /* @__PURE__ */ t("path", { d: "M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z" })
 };
-function l1({
+function m1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4805,7 +4812,7 @@ function l1({
 const Zs = {
   bold: /* @__PURE__ */ t("path", { d: "M200,28H160a20,20,0,0,0-20,20V208a20,20,0,0,0,20,20h40a20,20,0,0,0,20-20V48A20,20,0,0,0,200,28Zm-4,176H164V52h32ZM96,28H56A20,20,0,0,0,36,48V208a20,20,0,0,0,20,20H96a20,20,0,0,0,20-20V48A20,20,0,0,0,96,28ZM92,204H60V52H92Z" })
 };
-function d1({
+function u1({
   size: e = 14,
   weight: n = "bold",
   className: a,
@@ -4877,7 +4884,7 @@ function un({
 const Is = {
   regular: /* @__PURE__ */ t("path", { d: "M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z" })
 };
-function $n({
+function Vn({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4923,7 +4930,7 @@ function Rs({
 const _s = {
   regular: /* @__PURE__ */ t("path", { d: "M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z" })
 };
-function c1({
+function h1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4946,7 +4953,7 @@ function c1({
 const Ds = {
   regular: /* @__PURE__ */ t("path", { d: "M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z" })
 };
-function m1({
+function p1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4969,7 +4976,7 @@ function m1({
 const Fs = {
   regular: /* @__PURE__ */ t("path", { d: "M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z" })
 };
-function u1({
+function f1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -4992,7 +4999,7 @@ function u1({
 const Os = {
   regular: /* @__PURE__ */ t("path", { d: "M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z" })
 };
-function h1({
+function g1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5015,7 +5022,7 @@ function h1({
 const qs = {
   regular: /* @__PURE__ */ t("path", { d: "M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z" })
 };
-function p1({
+function b1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5038,7 +5045,7 @@ function p1({
 const zs = {
   regular: /* @__PURE__ */ t("path", { d: "M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z" })
 };
-function f1({
+function k1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5061,7 +5068,7 @@ function f1({
 const Ws = {
   regular: /* @__PURE__ */ t("path", { d: "M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z" })
 };
-function g1({
+function v1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5085,7 +5092,7 @@ const Us = {
   regular: /* @__PURE__ */ t("path", { d: "M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm-8-48A95.44,95.44,0,0,0,60.08,60.15C52.81,67.51,46.35,74.59,40,82V64a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16H49c7.15-8.42,14.27-16.35,22.39-24.57a80,80,0,1,1,1.66,114.75,8,8,0,1,0-11,11.64A96,96,0,1,0,128,32Z" }),
   fill: /* @__PURE__ */ t("path", { d: "M224,128A96,96,0,0,1,62.11,197.82a8,8,0,1,1,11-11.64A80,80,0,1,0,71.43,71.43C67.9,75,64.58,78.51,61.35,82L77.66,98.34A8,8,0,0,1,72,112H32a8,8,0,0,1-8-8V64a8,8,0,0,1,13.66-5.66L50,70.7c3.22-3.49,6.54-7,10.06-10.55A96,96,0,0,1,224,128ZM128,72a8,8,0,0,0-8,8v48a8,8,0,0,0,3.88,6.86l40,24a8,8,0,1,0,8.24-13.72L136,123.47V80A8,8,0,0,0,128,72Z" })
 };
-function ja({
+function Za({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5105,11 +5112,11 @@ function ja({
     }
   );
 }
-const Ys = {
+const Gs = {
   regular: /* @__PURE__ */ t("path", { d: "M128,152a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm104-24A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128ZM40,128v.33a135.93,135.93,0,0,1,176,0V128a88,88,0,0,0-176,0Zm67.5,85.58L90.45,168H49.63A88.35,88.35,0,0,0,107.5,213.58ZM128,216c.83,0,1.66,0,2.49,0l20.07-53.57a16.07,16.07,0,0,1,15-10.39h47.12c.38-1.31.72-2.64,1-4a120,120,0,0,0-171.4,0c.31,1.34.65,2.67,1,4H90.45a16.08,16.08,0,0,1,15,10.4l20,53.56C126.31,216,127.15,216,128,216Zm78.37-48H165.55l-17.09,45.59A88.34,88.34,0,0,0,206.37,168Z" }),
   fill: /* @__PURE__ */ t("path", { d: "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM49.63,168H90.45l17,45.58A88.35,88.35,0,0,1,49.63,168ZM128,156a16,16,0,1,1,16-16A16,16,0,0,1,128,156Zm20.46,57.59L165.55,168h40.82A88.34,88.34,0,0,1,148.46,213.59ZM128,96a136.38,136.38,0,0,0-88,32.33V128a88,88,0,0,1,176,0v.33A136.38,136.38,0,0,0,128,96Z" })
 };
-function b1({
+function x1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5125,14 +5132,14 @@ function b1({
       "aria-hidden": "true",
       className: ["mds-icon", a].filter(Boolean).join(" "),
       ...r,
-      children: Ys[n]
+      children: Gs[n]
     }
   );
 }
-const Gs = {
+const Ys = {
   regular: /* @__PURE__ */ t("path", { d: "M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z" })
 };
-function k1({
+function y1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5148,7 +5155,7 @@ function k1({
       "aria-hidden": "true",
       className: ["mds-icon", "mds-icon-flip", a].filter(Boolean).join(" "),
       ...r,
-      children: Gs[n]
+      children: Ys[n]
     }
   );
 }
@@ -5156,7 +5163,7 @@ const Xs = {
   regular: /* @__PURE__ */ t("path", { d: "M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z" }),
   fill: /* @__PURE__ */ t("path", { d: "M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Z" })
 };
-function Vn({
+function In({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5203,7 +5210,7 @@ const Js = {
   regular: /* @__PURE__ */ t("path", { d: "M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z" }),
   fill: /* @__PURE__ */ t("path", { d: "M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm32,128H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Z" })
 };
-function v1({
+function w1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5227,7 +5234,7 @@ const eo = {
   regular: /* @__PURE__ */ t("path", { d: "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z" }),
   fill: /* @__PURE__ */ t("path", { d: "M172,120a44,44,0,1,1-44-44A44.05,44.05,0,0,1,172,120Zm60,8A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.09,88.09,0,0,0-91.47-87.93C77.43,41.89,39.87,81.12,40,128.25a87.65,87.65,0,0,0,22.24,58.16A79.71,79.71,0,0,1,84,165.1a4,4,0,0,1,4.83.32,59.83,59.83,0,0,0,78.28,0,4,4,0,0,1,4.83-.32,79.71,79.71,0,0,1,21.79,21.31A87.62,87.62,0,0,0,216,128Z" })
 };
-function x1({
+function N1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5250,7 +5257,7 @@ function x1({
 const to = {
   regular: /* @__PURE__ */ t("path", { d: "M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z" })
 };
-function y1({
+function A1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5273,7 +5280,7 @@ function y1({
 const no = {
   regular: /* @__PURE__ */ t("path", { d: "M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z" })
 };
-function w1({
+function S1({
   size: e = 16,
   weight: n = "regular",
   className: a,
@@ -5296,7 +5303,7 @@ function w1({
 const ao = {
   regular: /* @__PURE__ */ t("path", { d: "M117.66,170.34a8,8,0,0,1,0,11.32l-32,32a8,8,0,0,1-11.32,0l-32-32a8,8,0,0,1,11.32-11.32L72,188.69V48a8,8,0,0,1,16,0V188.69l18.34-18.35A8,8,0,0,1,117.66,170.34Zm96-96-32-32a8,8,0,0,0-11.32,0l-32,32a8,8,0,0,0,11.32,11.32L168,67.31V208a8,8,0,0,0,16,0V67.31l18.34,18.35a8,8,0,0,0,11.32-11.32Z" })
 };
-function N1({
+function P1({
   size: e = 16,
   weight: n = "regular",
   className: a,
@@ -5319,7 +5326,7 @@ function N1({
 const ro = {
   regular: /* @__PURE__ */ t("path", { d: "M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z" })
 };
-function A1({
+function M1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5342,7 +5349,7 @@ function A1({
 const io = {
   fill: /* @__PURE__ */ t("path", { d: "M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-52.2,6.84-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z" })
 };
-function S1({
+function B1({
   size: e = 14,
   weight: n = "fill",
   className: a,
@@ -5365,7 +5372,7 @@ function S1({
 const so = {
   fill: /* @__PURE__ */ t("path", { d: "M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM184,136H136v48a8,8,0,0,1-16,0V136H72a8,8,0,0,1,0-16h48V72a8,8,0,0,1,16,0v48h48a8,8,0,0,1,0,16Z" })
 };
-function P1({
+function C1({
   size: e = 24,
   weight: n = "fill",
   className: a,
@@ -5388,7 +5395,7 @@ function P1({
 const oo = {
   regular: /* @__PURE__ */ t("path", { d: "M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z" })
 };
-function M1({
+function H1({
   size: e = 20,
   weight: n = "regular",
   className: a,
@@ -5411,7 +5418,7 @@ function M1({
 const lo = {
   regular: /* @__PURE__ */ t("path", { d: "M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z" })
 };
-function B1({
+function T1({
   size: e = 20,
   weight: n = "regular",
   className: a,
@@ -5457,7 +5464,7 @@ function mo({
 const uo = {
   regular: /* @__PURE__ */ t("path", { d: "M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z" })
 };
-function C1({
+function j1({
   size: e = 20,
   weight: n = "regular",
   className: a,
@@ -5480,7 +5487,7 @@ function C1({
 const ho = {
   regular: /* @__PURE__ */ t("path", { d: "M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z" })
 };
-function H1({
+function Z1({
   size: e = 20,
   weight: n = "regular",
   className: a,
@@ -5503,7 +5510,7 @@ function H1({
 const po = {
   regular: /* @__PURE__ */ t("path", { d: "M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z" })
 };
-function T1({
+function L1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5526,7 +5533,7 @@ function T1({
 const fo = {
   regular: /* @__PURE__ */ t("path", { d: "M88,104H40a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V76.69L62.63,62.06A95.43,95.43,0,0,1,130,33.94h.53a95.36,95.36,0,0,1,67.07,27.33,8,8,0,0,1-11.18,11.44,79.52,79.52,0,0,0-55.89-22.77h-.45A79.56,79.56,0,0,0,73.94,73.37L59.31,88H88a8,8,0,0,1,0,16Zm128,48H168a8,8,0,0,0,0,16h28.69l-14.63,14.63a79.56,79.56,0,0,1-56.13,23.43h-.45a79.52,79.52,0,0,1-55.89-22.77,8,8,0,1,0-11.18,11.44,95.36,95.36,0,0,0,67.07,27.33H126a95.43,95.43,0,0,0,67.36-28.12L208,179.31V208a8,8,0,0,0,16,0V160A8,8,0,0,0,216,152Z" })
 };
-function j1({
+function $1({
   size: e = 14,
   weight: n = "regular",
   className: a,
@@ -5549,7 +5556,7 @@ function j1({
 const go = {
   regular: /* @__PURE__ */ t("path", { d: "M116,176a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h28A8,8,0,0,1,116,176Zm60-8H148a8,8,0,0,0,0,16h28a8,8,0,0,0,0-16Zm64,48a8,8,0,0,1-8,8H24a8,8,0,0,1,0-16h8V88a8,8,0,0,1,12.8-6.4L96,120V88a8,8,0,0,1,12.8-6.4l38.74,29.05L159.1,29.74A16.08,16.08,0,0,1,174.94,16h18.12A16.08,16.08,0,0,1,208.9,29.74l15,105.13s.08.78.08,1.13v72h8A8,8,0,0,1,240,216Zm-77.86-94.4,8.53,6.4h36.11L193.06,32H174.94ZM48,208H208V144H168a8,8,0,0,1-4.8-1.6l-14.4-10.8,0,0L112,104v32a8,8,0,0,1-12.8,6.4L48,104Z" })
 };
-function Z1({
+function V1({
   size: e = 14,
   weight: n = "regular",
   className: a,
@@ -5572,7 +5579,7 @@ function Z1({
 const bo = {
   regular: /* @__PURE__ */ t("path", { d: "M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z" })
 };
-function L1({
+function I1({
   size: e = 20,
   weight: n = "regular",
   className: a,
@@ -5595,7 +5602,7 @@ function L1({
 const ko = {
   regular: /* @__PURE__ */ t("path", { d: "M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z" })
 };
-function $1({
+function E1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5618,7 +5625,7 @@ function $1({
 const vo = {
   regular: /* @__PURE__ */ t("path", { d: "M136,120v56a8,8,0,0,1-16,0V120a8,8,0,0,1,16,0Zm36.84-.8-5.6,56A8,8,0,0,0,174.4,184a7.32,7.32,0,0,0,.81,0,8,8,0,0,0,7.95-7.2l5.6-56a8,8,0,0,0-15.92-1.6Zm-89.68,0a8,8,0,0,0-15.92,1.6l5.6,56a8,8,0,0,0,8,7.2,7.32,7.32,0,0,0,.81,0,8,8,0,0,0,7.16-8.76ZM239.93,89.06,224.86,202.12A16.06,16.06,0,0,1,209,216H47a16.06,16.06,0,0,1-15.86-13.88L16.07,89.06A8,8,0,0,1,24,80H68.37L122,18.73a8,8,0,0,1,12,0L187.63,80H232a8,8,0,0,1,7.93,9.06ZM89.63,80h76.74L128,36.15ZM222.86,96H33.14L47,200H209Z" })
 };
-function V1({
+function R1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5641,7 +5648,7 @@ function V1({
 const xo = {
   regular: /* @__PURE__ */ t("path", { d: "M247.63,47.89a8,8,0,0,0-7.52-7.52c-51.76-3-93.32,12.74-111.18,42.22-11.8,19.49-11.78,43.16-.16,65.74a71.34,71.34,0,0,0-14.17,27L98.33,159c7.82-16.33,7.52-33.35-1-47.49-13.2-21.79-43.67-33.47-81.5-31.25a8,8,0,0,0-7.52,7.52c-2.23,37.83,9.46,68.3,31.25,81.5A45.82,45.82,0,0,0,63.44,176,54.58,54.58,0,0,0,87,170.33l25,25V224a8,8,0,0,0,16,0V194.51a55.61,55.61,0,0,1,12.27-35,73.91,73.91,0,0,0,33.31,8.4,60.9,60.9,0,0,0,31.83-8.86C234.89,141.21,250.67,99.65,247.63,47.89ZM47.81,155.6C32.47,146.31,23.79,124.32,24,96c28.32-.24,50.31,8.47,59.6,23.81,4.85,8,5.64,17.33,2.46,26.94L61.65,122.34a8,8,0,0,0-11.31,11.31l24.41,24.41C65.14,161.24,55.82,160.45,47.81,155.6Zm149.31-10.22c-13.4,8.11-29.15,8.73-45.15,2l53.69-53.7a8,8,0,0,0-11.31-11.31L140.65,136c-6.76-16-6.15-31.76,2-45.15,13.94-23,47-35.82,89.33-34.83C232.94,98.34,220.14,131.44,197.12,145.38Z" })
 };
-function I1({
+function _1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5664,7 +5671,7 @@ function I1({
 const yo = {
   regular: /* @__PURE__ */ t("path", { d: "M247.59,61.22,195.83,33A8,8,0,0,0,192,32H160a8,8,0,0,0-8,8,24,24,0,0,1-48,0,8,8,0,0,0-8-8H64a8,8,0,0,0-3.84,1L8.41,61.22A15.76,15.76,0,0,0,1.82,82.48l19.27,36.81A16.37,16.37,0,0,0,35.67,128H56v80a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V128h20.34a16.37,16.37,0,0,0,14.58-8.71l19.27-36.81A15.76,15.76,0,0,0,247.59,61.22ZM35.67,112a.62.62,0,0,1-.41-.13L16.09,75.26,56,53.48V112ZM184,208H72V48h16.8a40,40,0,0,0,78.38,0H184Zm36.75-96.14a.55.55,0,0,1-.41.14H200V53.48l39.92,21.78Z" })
 };
-function E1({
+function D1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5687,7 +5694,7 @@ function E1({
 const wo = {
   regular: /* @__PURE__ */ t("path", { d: "M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z" })
 };
-function R1({
+function F1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5710,7 +5717,7 @@ function R1({
 const No = {
   regular: /* @__PURE__ */ t("path", { d: "M224,48H32a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H224a8,8,0,0,0,8-8V56A8,8,0,0,0,224,48ZM88,144V112h80v32Zm-48,0V112H72v32Zm144-32h32v32H184Zm32-16H136V64h80ZM120,64V96H40V64ZM40,160h80v32H40Zm96,32V160h80v32Z" })
 };
-function _1({
+function O1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5733,7 +5740,7 @@ function _1({
 const Ao = {
   regular: /* @__PURE__ */ t("path", { d: "M214.67,72H200V40a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8V72H41.33C27.36,72,16,82.77,16,96v80a8,8,0,0,0,8,8H56v32a8,8,0,0,0,8,8H192a8,8,0,0,0,8-8V184h32a8,8,0,0,0,8-8V96C240,82.77,228.64,72,214.67,72ZM72,48H184V72H72ZM184,208H72V160H184Zm40-40H200V152a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8v16H32V96c0-4.41,4.19-8,9.33-8H214.67c5.14,0,9.33,3.59,9.33,8Zm-24-52a12,12,0,1,1-12-12A12,12,0,0,1,200,116Z" })
 };
-function D1({
+function q1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5756,7 +5763,7 @@ function D1({
 const So = {
   regular: /* @__PURE__ */ t("path", { d: "M235.5,216.81c-22.56-11-35.5-34.58-35.5-64.8V134.73a15.94,15.94,0,0,0-10.09-14.87L165,110a8,8,0,0,1-4.48-10.34l21.32-53a28,28,0,0,0-16.1-37,28.14,28.14,0,0,0-35.82,16,.61.61,0,0,0,0,.12L108.9,79a8,8,0,0,1-10.37,4.49L73.11,73.14A15.89,15.89,0,0,0,55.74,76.8C34.68,98.45,24,123.75,24,152a111.45,111.45,0,0,0,31.18,77.53A8,8,0,0,0,61,232H232a8,8,0,0,0,3.5-15.19ZM67.14,88l25.41,10.3a24,24,0,0,0,31.23-13.45l21-53c2.56-6.11,9.47-9.27,15.43-7a12,12,0,0,1,6.88,15.92L145.69,93.76a24,24,0,0,0,13.43,31.14L184,134.73V152c0,.33,0,.66,0,1L55.77,101.71A108.84,108.84,0,0,1,67.14,88Zm48,128a87.53,87.53,0,0,1-24.34-42,8,8,0,0,0-15.49,4,105.16,105.16,0,0,0,18.36,38H64.44A95.54,95.54,0,0,1,40,152a85.9,85.9,0,0,1,7.73-36.29l137.8,55.12c3,18,10.56,33.48,21.89,45.16Z" })
 };
-function F1({
+function z1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5779,7 +5786,7 @@ function F1({
 const Po = {
   regular: /* @__PURE__ */ t("path", { d: "M174,47.75a254.19,254.19,0,0,0-41.45-38.3,8,8,0,0,0-9.18,0A254.19,254.19,0,0,0,82,47.75C54.51,79.32,40,112.6,40,144a88,88,0,0,0,176,0C216,112.6,201.49,79.32,174,47.75ZM128,216a72.08,72.08,0,0,1-72-72c0-57.23,55.47-105,72-118,16.53,13,72,60.75,72,118A72.08,72.08,0,0,1,128,216Zm55.89-62.66a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68Z" })
 };
-function O1({
+function W1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5802,7 +5809,7 @@ function O1({
 const Mo = {
   regular: /* @__PURE__ */ t("path", { d: "M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z" })
 };
-function q1({
+function U1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5825,7 +5832,7 @@ function q1({
 const Bo = {
   regular: /* @__PURE__ */ t("path", { d: "M88,48V16a8,8,0,0,1,16,0V48a8,8,0,0,1-16,0Zm40,8a8,8,0,0,0,8-8V16a8,8,0,0,0-16,0V48A8,8,0,0,0,128,56Zm32,0a8,8,0,0,0,8-8V16a8,8,0,0,0-16,0V48A8,8,0,0,0,160,56Zm92.8,46.4L224,124v60a32,32,0,0,1-32,32H64a32,32,0,0,1-32-32V124L3.2,102.4a8,8,0,0,1,9.6-12.8L32,104V80a8,8,0,0,1,8-8H216a8,8,0,0,1,8,8v24l19.2-14.4a8,8,0,0,1,9.6,12.8ZM208,88H48v96a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16Z" })
 };
-function z1({
+function G1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5848,7 +5855,7 @@ function z1({
 const Co = {
   regular: /* @__PURE__ */ t("path", { d: "M240,104H227.31L192,68.69A15.86,15.86,0,0,0,180.69,64H140V40h24a8,8,0,0,0,0-16H100a8,8,0,0,0,0,16h24V64H64A16,16,0,0,0,48,80v52H24V108a8,8,0,0,0-16,0v64a8,8,0,0,0,16,0V148H48v20.69A15.86,15.86,0,0,0,52.69,180L92,219.31A15.86,15.86,0,0,0,103.31,224h77.38A15.86,15.86,0,0,0,192,219.31L227.31,184H240a16,16,0,0,0,16-16V120A16,16,0,0,0,240,104Zm0,64H224a8,8,0,0,0-5.66,2.34L180.69,208H103.31L64,168.69V80H180.69l37.65,37.66A8,8,0,0,0,224,120h16Z" })
 };
-function W1({
+function Y1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5871,7 +5878,7 @@ function W1({
 const Ho = {
   regular: /* @__PURE__ */ t("path", { d: "M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z" })
 };
-function U1({
+function X1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5894,7 +5901,7 @@ function U1({
 const To = {
   regular: /* @__PURE__ */ t("path", { d: "M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,200H40V72H216V200Zm-56-64a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V144H104a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,136Z" })
 };
-function Y1({
+function K1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5917,7 +5924,7 @@ function Y1({
 const jo = {
   regular: /* @__PURE__ */ t("path", { d: "M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z" })
 };
-function G1({
+function Q1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5940,7 +5947,7 @@ function G1({
 const Zo = {
   regular: /* @__PURE__ */ t("path", { d: "M224,64H176V56a24,24,0,0,0-24-24H104A24,24,0,0,0,80,56v8H32A16,16,0,0,0,16,80V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V80A16,16,0,0,0,224,64ZM96,56a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM224,80v32H192v-8a8,8,0,0,0-16,0v8H80v-8a8,8,0,0,0-16,0v8H32V80Zm0,112H32V128H64v8a8,8,0,0,0,16,0v-8h96v8a8,8,0,0,0,16,0v-8h32v64Z" })
 };
-function X1({
+function J1({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5963,7 +5970,7 @@ function X1({
 const Lo = {
   regular: /* @__PURE__ */ t("path", { d: "M224,96.8V96a56.06,56.06,0,0,0-56-56h-8a16,16,0,0,0-16,16V176H128V72a8,8,0,0,0-8-8H16A16,16,0,0,0,0,80V184a32,32,0,0,0,56,21.13A32,32,0,0,0,111,192h82a32,32,0,0,0,63-8V136A40.07,40.07,0,0,0,224,96.8ZM160,56h8a40,40,0,0,1,40,40v8a8,8,0,0,0,8,8,24,24,0,0,1,24,24v20.31A31.71,31.71,0,0,0,224,152a32.06,32.06,0,0,0-31,24H160ZM112,80v96h-1a32,32,0,0,0-55-13.13,31.9,31.9,0,0,0-40-6.56V80ZM32,200a16,16,0,1,1,16-16A16,16,0,0,1,32,200Zm48,0a16,16,0,1,1,16-16A16,16,0,0,1,80,200Zm144,0a16,16,0,1,1,16-16A16,16,0,0,1,224,200Z" })
 };
-function K1({
+function em({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -5986,7 +5993,7 @@ function K1({
 const $o = {
   regular: /* @__PURE__ */ t("path", { d: "M224,152V136a96.37,96.37,0,0,0-64-90.51V40a16,16,0,0,0-16-16H112A16,16,0,0,0,96,40v5.49A96.37,96.37,0,0,0,32,136v16a16,16,0,0,0-16,16v24a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V168A16,16,0,0,0,224,152Zm-16-16v16H160V62.67A80.36,80.36,0,0,1,208,136ZM144,40V152H112V40ZM48,136A80.36,80.36,0,0,1,96,62.67V152H48Zm176,56H32V168H224v24Z" })
 };
-function Q1({
+function tm({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -6009,7 +6016,7 @@ function Q1({
 const Vo = {
   regular: /* @__PURE__ */ t("path", { d: "M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200ZM104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112Z" })
 };
-function J1({
+function nm({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -6032,7 +6039,7 @@ function J1({
 const Io = {
   regular: /* @__PURE__ */ t("path", { d: "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm12-88a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,128Zm-88,0a12,12,0,1,1-12-12A12,12,0,0,1,96,128Z" })
 };
-function em({
+function am({
   size: e = 24,
   weight: n = "regular",
   className: a,
@@ -6167,10 +6174,10 @@ function Uo({
     }
   );
 }
-const Yo = {
+const Go = {
   bold: /* @__PURE__ */ t("path", { d: "M236,137A108.13,108.13,0,1,1,119,20,12,12,0,0,1,121,44,84.12,84.12,0,1,0,212,135,12,12,0,1,1,236,137ZM116,76v52a12,12,0,0,0,12,12h52a12,12,0,0,0,0-24H140V76a12,12,0,0,0-24,0Zm92,20a16,16,0,1,0-16-16A16,16,0,0,0,208,96ZM176,64a16,16,0,1,0-16-16A16,16,0,0,0,176,64Z" })
 };
-function Go({
+function Yo({
   size: e = 14,
   weight: n = "bold",
   className: a,
@@ -6186,7 +6193,7 @@ function Go({
       "aria-hidden": "true",
       className: ["mds-icon", a].filter(Boolean).join(" "),
       ...r,
-      children: Yo[n]
+      children: Go[n]
     }
   );
 }
@@ -6259,13 +6266,13 @@ function tl({
     }
   );
 }
-const tm = ["nav-delivery", "back", "forward", "transfer", "movement-in", "movement-out", "send", "tasks", "delivery", "category-transport"], In = 1632, nl = 1641, al = 1643;
-function Za(e) {
+const rm = ["nav-delivery", "back", "forward", "transfer", "movement-in", "movement-out", "send", "tasks", "delivery", "category-transport"], En = 1632, nl = 1641, al = 1643;
+function La(e) {
   let n = "", a = !1;
   for (const i of e) {
     const s = i.codePointAt(0);
-    if (s >= In && s <= nl) {
-      const o = String(s - In);
+    if (s >= En && s <= nl) {
+      const o = String(s - En);
       n = r(n, o);
       continue;
     }
@@ -6283,7 +6290,7 @@ function Za(e) {
     return i.includes(".") && i.length - i.indexOf(".") - 1 >= 3 || i === "0" && s === "0" ? i : i === "0" ? s : i + s;
   }
 }
-const we = {
+const Ne = {
   duration: {
     xs: 120,
     sm: 200,
@@ -6332,7 +6339,7 @@ const we = {
       offset: 24
     }
   }
-}, ze = we.brand.invite, Zt = we.exit.sm;
+}, ze = Ne.brand.invite, Zt = Ne.exit.sm;
 function rl() {
   return {
     "--ds-motion-invite-idle": `${ze.idle}ms`,
@@ -6344,20 +6351,20 @@ function rl() {
   };
 }
 function yt(e, n = {}) {
-  const { onAnchor: a = !1, enabled: r = !0, raw: i } = n, [s, o] = C(e), [d, m] = C(i), [u, f] = C(null);
+  const { onAnchor: a = !1, enabled: r = !0, raw: i } = n, [s, o] = C(e), [d, m] = C(i), [u, h] = C(null);
   if (s !== e) {
     if (r) {
-      const b = e != null && s !== null && s !== void 0 ? e > s ? "up" : "down" : "up", g = d ?? null;
-      f((p) => ({ n: (p?.n ?? 0) + 1, dir: b, from: g }));
+      const g = e != null && s !== null && s !== void 0 ? e > s ? "up" : "down" : "up", b = d ?? null;
+      h((f) => ({ n: (f?.n ?? 0) + 1, dir: g, from: b }));
     }
     o(e), m(i);
   }
-  const h = u?.n ?? null;
-  return G(() => {
-    if (h === null) return;
-    const b = window.setTimeout(() => f(null), we.value.flash + 240);
-    return () => window.clearTimeout(b);
-  }, [h]), u ? {
+  const p = u?.n ?? null;
+  return X(() => {
+    if (p === null) return;
+    const g = window.setTimeout(() => h(null), Ne.value.flash + 240);
+    return () => window.clearTimeout(g);
+  }, [p]), u ? {
     n: u.n,
     dir: u.dir,
     from: u.from,
@@ -6370,12 +6377,12 @@ function yt(e, n = {}) {
 }
 function wt(e) {
   if (typeof e == "number" || e == null) return e;
-  const n = Za(e);
+  const n = La(e);
   if (n === "") return null;
   const a = Number(n);
   return Number.isFinite(a) ? a : null;
 }
-function be({
+function fe({
   value: e,
   flow: n,
   debt: a,
@@ -6386,19 +6393,19 @@ function be({
   size: d = "md",
   state: m = "idle",
   disabled: u = !1,
-  className: f,
-  id: h,
-  style: b,
-  ref: g,
-  ...p
+  className: h,
+  id: p,
+  style: g,
+  ref: b,
+  ...f
 }) {
   const { hidden: x } = We(), w = x && e !== null && e !== void 0, N = typeof e == "number" ? e < 0 : typeof e == "string" ? e.trim().startsWith("-") || e.trim().startsWith("−") : !1;
   let v = i;
   i !== "none" && (N || w) && (N && process.env.NODE_ENV !== "production" && console.warn("Money: a negative value with direction renders without it (spec 3.1: the value must be >= 0)."), v = "none");
-  const k = v === "in" ? "in" : v === "out" ? "out" : n, A = Me(e, { flow: k, debt: a, hidden: w, mode: r, texts: ue() }), y = yt(wt(e), {
+  const k = v === "in" ? "in" : v === "out" ? "out" : n, A = Me(e, { flow: k, debt: a, hidden: w, mode: r, texts: he() }), y = yt(wt(e), {
     enabled: !w && m !== "loading",
     raw: e
-  }), M = [
+  }), P = [
     "mds-money",
     `mds-money--${d}`,
     d === "lg" ? "mds-number-lg" : "",
@@ -6406,18 +6413,18 @@ function be({
     s ? "mds-money--muted" : "",
     o ? "mds-money--unknown" : "",
     u ? "mds-money--disabled" : "",
-    f
+    h
   ].filter(Boolean).join(" ");
-  if (G(() => {
-    if (v !== "in" || !g || typeof g == "function") return;
-    g.current?.closest(".mds-hero-surface") && process.env.NODE_ENV !== "production" && console.warn("Money: direction=in is ignored on HeroSurface - the green does not read on brand-anchor (spec 3.1, criterion 2).");
-  }, [v, g]), m === "loading")
-    return /* @__PURE__ */ t("span", { ref: g, id: h, style: b, className: M, "aria-busy": "true", "data-ds-check": "money", ...p, children: /* @__PURE__ */ t("span", { className: "mds-money-skeleton", "aria-hidden": "true" }) });
-  const S = (P) => {
-    const B = P === e ? A : Me(P, { flow: k, debt: a, hidden: w, mode: r, texts: ue() });
+  if (X(() => {
+    if (v !== "in" || !b || typeof b == "function") return;
+    b.current?.closest(".mds-hero-surface") && process.env.NODE_ENV !== "production" && console.warn("Money: direction=in is ignored on HeroSurface - the green does not read on brand-anchor (spec 3.1, criterion 2).");
+  }, [v, b]), m === "loading")
+    return /* @__PURE__ */ t("span", { ref: b, id: p, style: g, className: P, "aria-busy": "true", "data-ds-check": "money", ...f, children: /* @__PURE__ */ t("span", { className: "mds-money-skeleton", "aria-hidden": "true" }) });
+  const S = (M) => {
+    const B = M === e ? A : Me(M, { flow: k, debt: a, hidden: w, mode: r, texts: he() });
     return il(B, { hidden: w, unknown: o });
   };
-  return /* @__PURE__ */ c("span", { ref: g, id: h, style: b, className: M, "data-ds-check": "money", ...p, children: [
+  return /* @__PURE__ */ c("span", { ref: b, id: p, style: g, className: P, "data-ds-check": "money", ...f, children: [
     /* @__PURE__ */ c(
       "span",
       {
@@ -6438,8 +6445,8 @@ function be({
 function il(e, n) {
   return /* @__PURE__ */ c(J, { children: [
     e.debtWord ? /* @__PURE__ */ t("span", { className: "mds-money-debt", children: e.debtWord }) : null,
-    !n.hidden && n.unknown ? /* @__PURE__ */ t("span", { className: "mds-money-unknown-text", children: l("l.unknown_balance") }) : e.missing ? /* @__PURE__ */ t("span", { className: "mds-money-missing", children: ue().missingGlyph }) : /* @__PURE__ */ c(J, { children: [
-      /* @__PURE__ */ t("bdi", { className: "mds-money-value", dir: "ltr", children: e.hidden ? ue().hiddenGlyph : /* @__PURE__ */ c(J, { children: [
+    !n.hidden && n.unknown ? /* @__PURE__ */ t("span", { className: "mds-money-unknown-text", children: l("l.unknown_balance") }) : e.missing ? /* @__PURE__ */ t("span", { className: "mds-money-missing", children: he().missingGlyph }) : /* @__PURE__ */ c(J, { children: [
+      /* @__PURE__ */ t("bdi", { className: "mds-money-value", dir: "ltr", children: e.hidden ? he().hiddenGlyph : /* @__PURE__ */ c(J, { children: [
         /* @__PURE__ */ c("span", { className: "mds-money-integer", children: [
           e.sign,
           e.int
@@ -6450,7 +6457,7 @@ function il(e, n) {
     ] })
   ] });
 }
-const nm = [
+const im = [
   "default",
   "signedIn",
   "signedOut",
@@ -6474,7 +6481,7 @@ function sl({
   ref: o,
   ...d
 }) {
-  const { hidden: m, visible: u } = We(), f = m ? Wr : qr, h = l(m ? "button.showAmounts" : "button.hideAmounts"), b = [
+  const { hidden: m, visible: u } = We(), h = m ? Wr : qr, p = l(m ? "button.showAmounts" : "button.hideAmounts"), g = [
     "mds-amount-visibility-toggle",
     a === "large" ? "mds-amount-visibility-toggle--large" : "",
     r
@@ -6488,15 +6495,15 @@ function sl({
       "data-ds-check": "amount-visibility-toggle",
       ...d,
       type: "button",
-      className: b,
-      "aria-label": h,
+      className: g,
+      "aria-label": p,
       disabled: n,
       onClick: () => e?.(!u),
-      children: /* @__PURE__ */ t(f, { size: 24 })
+      children: /* @__PURE__ */ t(h, { size: 24 })
     }
   );
 }
-const am = [
+const sm = [
   "default",
   "pressed",
   "focused",
@@ -6504,7 +6511,7 @@ const am = [
   "amountsShown",
   "amountsHidden"
 ];
-function rm({
+function om({
   label: e,
   caption: n,
   selected: a = !1,
@@ -6515,10 +6522,10 @@ function rm({
   id: d,
   style: m,
   ref: u,
-  "aria-label": f,
-  ...h
+  "aria-label": h,
+  ...p
 }) {
-  const b = [
+  const g = [
     // .mds-control-row (base.css): the shared row-plain anatomy; the box
     // aligns to the FIRST text line, so the alignment overrides to start.
     "mds-control-row",
@@ -6528,7 +6535,7 @@ function rm({
     s === "error" ? "mds-checkbox--error" : "",
     o
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("label", { ref: u, id: d, style: m, className: b, "data-ds-check": "checkbox", ...h, children: [
+  return /* @__PURE__ */ c("label", { ref: u, id: d, style: m, className: g, "data-ds-check": "checkbox", ...p, children: [
     /* @__PURE__ */ t(
       "input",
       {
@@ -6536,8 +6543,8 @@ function rm({
         className: "mds-checkbox-input mds-sr-input",
         checked: a,
         disabled: i,
-        onChange: (g) => r?.(g.target.checked),
-        "aria-label": f,
+        onChange: (b) => r?.(b.target.checked),
+        "aria-label": h,
         "aria-invalid": s === "error" || void 0
       }
     ),
@@ -6549,7 +6556,7 @@ function rm({
     s === "error" ? /* @__PURE__ */ t("span", { className: "mds-checkbox-error mds-type-caption", children: l("checkbox.tickThis") }) : null
   ] });
 }
-const im = [
+const lm = [
   "default",
   "selected",
   "pressed",
@@ -6560,15 +6567,15 @@ const im = [
 function zt() {
   return typeof document < "u" && document.documentElement.getAttribute("data-ds-motion-reduced") === "true" ? !0 : typeof window < "u" && typeof window.matchMedia == "function" ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : !1;
 }
-function La() {
+function $a() {
   return typeof document < "u" ? document.documentElement.getAttribute("data-ds-motion-tier") === "light" : !1;
 }
-function $a(e) {
-  const n = H(/* @__PURE__ */ new Map());
+function Va(e) {
+  const n = T(/* @__PURE__ */ new Map());
   Le(() => {
     const a = e.current;
     if (!a) return;
-    if (zt() || La()) {
+    if (zt() || $a()) {
       const o = /* @__PURE__ */ new Map();
       a.querySelectorAll("[data-flip-key]").forEach((d) => {
         const m = d.getAttribute("data-flip-key");
@@ -6587,20 +6594,20 @@ function $a(e) {
       if (!d) return;
       const m = s.get(d), u = r.get(d);
       if (m === void 0 || u === void 0) return;
-      const f = m - u;
-      if (Math.abs(f) < 0.5) return;
-      o.style.transition = "none", o.style.transform = `translateY(${f}px)`, (typeof requestAnimationFrame == "function" ? requestAnimationFrame : (g) => window.setTimeout(() => g(performance.now()), 0))(() => {
+      const h = m - u;
+      if (Math.abs(h) < 0.5) return;
+      o.style.transition = "none", o.style.transform = `translateY(${h}px)`, (typeof requestAnimationFrame == "function" ? requestAnimationFrame : (b) => window.setTimeout(() => b(performance.now()), 0))(() => {
         o.style.transition = "transform var(--mds-motion-presence-reflow) var(--mds-motion-ease-micro)", o.style.transform = "";
       });
-      const b = (g) => {
-        g.propertyName === "transform" && (o.style.transition = "", o.style.transform = "", o.removeEventListener("transitionend", b));
+      const g = (b) => {
+        b.propertyName === "transform" && (o.style.transition = "", o.style.transform = "", o.removeEventListener("transitionend", g));
       };
-      o.addEventListener("transitionend", b);
+      o.addEventListener("transitionend", g);
     }), n.current = r;
   });
 }
 const ol = "clip-path var(--mds-motion-duration-md) var(--mds-motion-ease-micro)";
-function En(e) {
+function Rn(e) {
   if (typeof requestAnimationFrame == "function") {
     const a = requestAnimationFrame(e);
     return () => window.cancelAnimationFrame(a);
@@ -6614,66 +6621,66 @@ function Wt({
   collapsible: a = !0,
   clipRadiusVar: r
 }) {
-  const [i, s] = C(null), [o, d] = C(null), [m, u] = C(null), f = H(null), h = H(null);
+  const [i, s] = C(null), [o, d] = C(null), [m, u] = C(null), h = T(null), p = T(null);
   if (o !== e) {
-    const p = o === null;
-    d(e), p || s(e ? "grow" : a ? "shrink" : null);
+    const f = o === null;
+    d(e), f || s(e ? "grow" : a ? "shrink" : null);
   }
   Le(() => {
     if (i === null) {
-      const p = n.current;
-      p && (f.current = p.getBoundingClientRect().height);
+      const f = n.current;
+      f && (h.current = f.getBoundingClientRect().height);
     }
   }), Le(() => {
     if (i === null) return;
-    const p = n.current, x = zt() || La(), w = (P, B) => `inset(0 0 ${Math.max(Math.round(B), 0)}px 0${P})`;
+    const f = n.current, x = zt() || $a(), w = (M, B) => `inset(0 0 ${Math.max(Math.round(B), 0)}px 0${M})`;
     if (x) {
-      const P = window.setTimeout(() => s(null), we.duration.xs + 80);
-      return () => window.clearTimeout(P);
+      const M = window.setTimeout(() => s(null), Ne.duration.xs + 80);
+      return () => window.clearTimeout(M);
     }
-    if (!p) {
-      const P = window.setTimeout(() => s(null), we.duration.sm + 60);
-      return () => window.clearTimeout(P);
+    if (!f) {
+      const M = window.setTimeout(() => s(null), Ne.duration.sm + 60);
+      return () => window.clearTimeout(M);
     }
     if (i === "grow") {
-      const P = f.current ?? p.getBoundingClientRect().height, B = p.getBoundingClientRect().height;
-      h.current = { h0: P, h1: B };
-      const j = Math.max(B - P, 0), _ = r ? ` round var(${r})` : "";
-      if (j < 1) {
-        const D = window.setTimeout(() => s(null), we.duration.sm + 80);
-        return () => window.clearTimeout(D);
+      const M = h.current ?? f.getBoundingClientRect().height, B = f.getBoundingClientRect().height;
+      p.current = { h0: M, h1: B };
+      const H = Math.max(B - M, 0), _ = r ? ` round var(${r})` : "";
+      if (H < 1) {
+        const G = window.setTimeout(() => s(null), Ne.duration.sm + 80);
+        return () => window.clearTimeout(G);
       }
-      u({ inset: w(_, j), animate: !1 });
-      let I = () => {
-      }, F = 0;
-      return I = En(() => {
-        u({ inset: w(_, 0), animate: !0 }), F = window.setTimeout(() => {
+      u({ inset: w(_, H), animate: !1 });
+      let F = () => {
+      }, V = 0;
+      return F = Rn(() => {
+        u({ inset: w(_, 0), animate: !0 }), V = window.setTimeout(() => {
           u(null), s(null);
-        }, we.duration.md + 40);
+        }, Ne.duration.md + 40);
       }), () => {
-        I(), window.clearTimeout(F);
+        F(), window.clearTimeout(V);
       };
     }
-    const N = p.getBoundingClientRect().height, v = h.current?.h0 ?? N, k = Math.max(N - v, 0), A = r ? ` round var(${r})` : "";
+    const N = f.getBoundingClientRect().height, v = p.current?.h0 ?? N, k = Math.max(N - v, 0), A = r ? ` round var(${r})` : "";
     let y = () => {
-    }, M = 0, S = 0;
-    return k < 1 ? (M = window.setTimeout(() => {
+    }, P = 0, S = 0;
+    return k < 1 ? (P = window.setTimeout(() => {
       u(null), s(null);
-    }, we.exit.sm + 40), () => window.clearTimeout(M)) : (M = window.setTimeout(() => {
-      u({ inset: w(A, 0), animate: !1 }), y = En(() => {
+    }, Ne.exit.sm + 40), () => window.clearTimeout(P)) : (P = window.setTimeout(() => {
+      u({ inset: w(A, 0), animate: !1 }), y = Rn(() => {
         u({ inset: w(A, k), animate: !0 }), S = window.setTimeout(() => {
           u(null), s(null);
-        }, we.duration.md + 40);
+        }, Ne.duration.md + 40);
       });
-    }, we.exit.sm), () => {
-      window.clearTimeout(M), y(), window.clearTimeout(S);
+    }, Ne.exit.sm), () => {
+      window.clearTimeout(P), y(), window.clearTimeout(S);
     });
   }, [i, n, r]);
-  const b = m ? {
+  const g = m ? {
     clipPath: m.inset,
     ...m.animate ? { transition: ol } : { transition: "none" }
   } : void 0;
-  return { phase: i === "grow" ? "growing" : i === "shrink" ? "shrinking" : e ? "open" : "collapsed", clipStyle: b, holding: i === "shrink" };
+  return { phase: i === "grow" ? "growing" : i === "shrink" ? "shrinking" : e ? "open" : "collapsed", clipStyle: g, holding: i === "shrink" };
 }
 function ll({
   item: e,
@@ -6682,7 +6689,7 @@ function ll({
   groupName: r,
   onChange: i
 }) {
-  const s = H(null), o = n && e.reveal !== void 0, { phase: d, clipStyle: m } = Wt({
+  const s = T(null), o = n && e.reveal !== void 0, { phase: d, clipStyle: m } = Wt({
     open: o,
     containerRef: s,
     collapsible: !1
@@ -6711,7 +6718,7 @@ function ll({
           ),
           /* @__PURE__ */ t("span", { className: "mds-radio-circle", "aria-hidden": "true", children: /* @__PURE__ */ t("span", { className: "mds-radio-dot" }) }),
           /* @__PURE__ */ c("span", { className: "mds-radio-text mds-control-text", children: [
-            /* @__PURE__ */ t("span", { className: "mds-radio-row-label mds-type-body", children: se({ text: e.label }) }),
+            /* @__PURE__ */ t("span", { className: "mds-radio-row-label mds-type-body", children: de({ text: e.label }) }),
             e.caption ? /* @__PURE__ */ t("span", { className: "mds-radio-caption mds-type-caption", children: e.caption }) : null
           ] })
         ] }),
@@ -6720,7 +6727,7 @@ function ll({
     }
   );
 }
-function sm({
+function dm({
   label: e,
   items: n,
   value: a,
@@ -6731,33 +6738,33 @@ function sm({
   id: d,
   style: m,
   ref: u,
-  ...f
+  ...h
 }) {
-  const h = et(), b = H(null);
-  $a(b);
-  const g = [
+  const p = et(), g = T(null);
+  Va(g);
+  const b = [
     "mds-radio",
     i ? "mds-radio--disabled" : "",
     s === "error" ? "mds-radio--error" : "",
     o
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("div", { ref: u, id: d, style: m, className: g, "data-ds-check": "radio", ...f, children: [
-    /* @__PURE__ */ t("span", { className: "mds-radio-label mds-type-label", children: se({ text: e }) }),
-    /* @__PURE__ */ t("div", { className: "mds-radio-surface", role: "radiogroup", "aria-label": e, ref: b, children: n.map((p) => /* @__PURE__ */ t(
+  return /* @__PURE__ */ c("div", { ref: u, id: d, style: m, className: b, "data-ds-check": "radio", ...h, children: [
+    /* @__PURE__ */ t("span", { className: "mds-radio-label mds-type-label", children: de({ text: e }) }),
+    /* @__PURE__ */ t("div", { className: "mds-radio-surface", role: "radiogroup", "aria-label": e, ref: g, children: n.map((f) => /* @__PURE__ */ t(
       ll,
       {
-        item: p,
-        selected: p.value === a,
+        item: f,
+        selected: f.value === a,
         disabled: i,
-        groupName: h,
+        groupName: p,
         onChange: r
       },
-      p.value
+      f.value
     )) }),
     s === "error" ? /* @__PURE__ */ t("span", { className: "mds-radio-error mds-type-caption", children: l("radio.choose").replace("{label}", e) }) : null
   ] });
 }
-const om = [
+const cm = [
   "default",
   "selected",
   "pressed",
@@ -6766,7 +6773,7 @@ const om = [
   "error",
   "revealed"
 ];
-function lm({
+function mm({
   label: e,
   caption: n,
   selected: a = !1,
@@ -6778,7 +6785,7 @@ function lm({
   ref: m,
   ...u
 }) {
-  const f = [
+  const h = [
     // .mds-control-row (base.css): the whole row is the switch's press zone.
     "mds-control-row",
     "mds-toggle",
@@ -6786,7 +6793,7 @@ function lm({
     i ? "mds-toggle--disabled" : "",
     s
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("label", { ref: m, id: o, style: d, className: f, "data-ds-check": "toggle", ...u, children: [
+  return /* @__PURE__ */ c("label", { ref: m, id: o, style: d, className: h, "data-ds-check": "toggle", ...u, children: [
     /* @__PURE__ */ t(
       "input",
       {
@@ -6795,7 +6802,7 @@ function lm({
         role: "switch",
         checked: a,
         disabled: i,
-        onChange: (h) => r?.(h.target.checked),
+        onChange: (p) => r?.(p.target.checked),
         "aria-checked": a
       }
     ),
@@ -6806,14 +6813,14 @@ function lm({
     /* @__PURE__ */ t("span", { className: "mds-toggle-switch", "aria-hidden": "true", children: /* @__PURE__ */ t("span", { className: "mds-toggle-track", children: /* @__PURE__ */ t("span", { className: "mds-toggle-thumb", children: /* @__PURE__ */ t($e, { size: 14 }) }) }) })
   ] });
 }
-const dm = [
+const um = [
   "default",
   "selected",
   "pressed",
   "focused",
   "disabled"
 ];
-function Va({
+function Ia({
   label: e,
   placeholder: n,
   value: a = "",
@@ -6825,13 +6832,13 @@ function Va({
   ref: m,
   ...u
 }) {
-  const f = a.length > 0, h = [
+  const h = a.length > 0, p = [
     "mds-search-field",
     i ? "mds-search-field--disabled" : "",
     s
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("div", { ref: m, id: o, style: d, className: h, "data-ds-check": "search-field", ...u, children: [
-    /* @__PURE__ */ t(Na, { size: 20 }),
+  return /* @__PURE__ */ c("div", { ref: m, id: o, style: d, className: p, "data-ds-check": "search-field", ...u, children: [
+    /* @__PURE__ */ t(Aa, { size: 20 }),
     /* @__PURE__ */ t(
       "input",
       {
@@ -6843,10 +6850,10 @@ function Va({
         value: a,
         disabled: i,
         enterKeyHint: "search",
-        onChange: (b) => r?.(b.target.value)
+        onChange: (g) => r?.(g.target.value)
       }
     ),
-    f ? /* @__PURE__ */ t(
+    h ? /* @__PURE__ */ t(
       dl,
       {
         onClear: () => {
@@ -6857,7 +6864,7 @@ function Va({
   ] });
 }
 function dl({ onClear: e }) {
-  const { isPressed: n, pressProps: a } = U({ onPress: e });
+  const { isPressed: n, pressProps: a } = W({ onPress: e });
   return /* @__PURE__ */ t(
     "button",
     {
@@ -6871,7 +6878,7 @@ function dl({ onClear: e }) {
     }
   );
 }
-const cm = [
+const hm = [
   "default",
   "focused",
   "disabled",
@@ -6888,27 +6895,27 @@ function Ut({
   optional: d = !1,
   className: m,
   id: u,
-  style: f,
-  ref: h,
-  ...b
+  style: h,
+  ref: p,
+  ...g
 }) {
-  const g = et(), p = Ie(() => `${g}-error`, [g]), x = [
+  const b = et(), f = Ee(() => `${b}-error`, [b]), x = [
     "mds-field",
     "mds-text-area",
     s === "error" ? "mds-text-area--error" : "",
     o ? "mds-text-area--disabled mds-field--disabled" : "",
     m
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("div", { id: u, style: f, className: x, "data-ds-check": "text-area", ...b, children: [
-    /* @__PURE__ */ c("label", { className: "mds-text-area-label mds-type-label", htmlFor: u ?? g, children: [
+  return /* @__PURE__ */ c("div", { id: u, style: h, className: x, "data-ds-check": "text-area", ...g, children: [
+    /* @__PURE__ */ c("label", { className: "mds-text-area-label mds-type-label", htmlFor: u ?? b, children: [
       e,
       d ? /* @__PURE__ */ t("span", { className: "mds-text-area-optional mds-type-caption", children: l("field.optional") }) : null
     ] }),
     /* @__PURE__ */ t(
       "textarea",
       {
-        ref: h,
-        id: u ?? g,
+        ref: p,
+        id: u ?? b,
         className: "mds-text-area-input mds-field-input",
         rows: 1,
         value: a,
@@ -6916,7 +6923,7 @@ function Ut({
         placeholder: i,
         "aria-multiline": "true",
         "aria-invalid": s === "error" || void 0,
-        "aria-describedby": s === "error" ? p : void 0,
+        "aria-describedby": s === "error" ? f : void 0,
         enterKeyHint: "enter",
         onChange: (w) => r?.(w.target.value),
         onInput: (w) => {
@@ -6925,13 +6932,13 @@ function Ut({
         }
       }
     ),
-    s === "error" ? /* @__PURE__ */ c("span", { id: p, className: "mds-text-area-help mds-type-caption", children: [
+    s === "error" ? /* @__PURE__ */ c("span", { id: f, className: "mds-text-area-help mds-type-caption", children: [
       /* @__PURE__ */ t(Je, { size: 16 }),
-      /* @__PURE__ */ t("span", { children: n ? se({ text: n }) : null })
-    ] }) : n ? /* @__PURE__ */ t("span", { className: "mds-text-area-help mds-type-caption", children: /* @__PURE__ */ t("span", { children: se({ text: n }) }) }) : null
+      /* @__PURE__ */ t("span", { children: n ? de({ text: n }) : null })
+    ] }) : n ? /* @__PURE__ */ t("span", { className: "mds-text-area-help mds-type-caption", children: /* @__PURE__ */ t("span", { children: de({ text: n }) }) }) : null
   ] });
 }
-const mm = [
+const pm = [
   "default",
   "focused",
   "error",
@@ -6949,29 +6956,29 @@ function cl({
   className: d,
   id: m,
   style: u,
-  ref: f,
-  useSystemKeyboard: h = !0,
-  allowZero: b = !1,
-  ...g
+  ref: h,
+  useSystemKeyboard: p = !0,
+  allowZero: g = !1,
+  ...b
 }) {
-  const [p, x] = C(!1), w = [
+  const [f, x] = C(!1), w = [
     "mds-amount-field",
     i ? "mds-amount-field--disabled" : "",
     s === "error" ? "mds-amount-field--error" : "",
     o ? "mds-amount-field--draft" : "",
     d
-  ].filter(Boolean).join(" "), N = p || a === "" ? a : Me(a, { mode: "detailed", texts: ue() }).int + Me(a, { mode: "detailed", texts: ue() }).frac, v = (A) => A === "" || !/^[0.]+$/.test(A) ? !1 : !b, k = (A) => {
+  ].filter(Boolean).join(" "), N = f || a === "" ? a : Me(a, { mode: "detailed", texts: he() }).int + Me(a, { mode: "detailed", texts: he() }).frac, v = (A) => A === "" || !/^[0.]+$/.test(A) ? !1 : !g, k = (A) => {
     if (A.includes("-") || A.includes("−")) return;
-    const y = Za(A);
+    const y = La(A);
     v(y) || r?.(y);
   };
-  return /* @__PURE__ */ c("div", { id: m, style: u, className: w, "data-ds-check": "amount-field", ...g, children: [
+  return /* @__PURE__ */ c("div", { id: m, style: u, className: w, "data-ds-check": "amount-field", ...b, children: [
     /* @__PURE__ */ t("span", { className: "mds-amount-field-label mds-type-label", children: e }),
     /* @__PURE__ */ c("div", { className: "mds-amount-field-box", children: [
       /* @__PURE__ */ t(
         "input",
         {
-          ref: f,
+          ref: h,
           className: [
             "mds-amount-field-input",
             // ADDENDUM 2.1: past 13 characters the type drops in ONE step to
@@ -6979,7 +6986,7 @@ function cl({
             // the Money/HeroSurface drop (23.20).
             N.length > 13 ? "mds-number-lg" : ""
           ].filter(Boolean).join(" "),
-          inputMode: h ? "decimal" : "none",
+          inputMode: p ? "decimal" : "none",
           enterKeyHint: "next",
           value: N,
           disabled: i,
@@ -6991,12 +6998,12 @@ function cl({
           onChange: (A) => k(A.target.value)
         }
       ),
-      /* @__PURE__ */ t("span", { className: "mds-amount-field-unit", children: ue().unit })
+      /* @__PURE__ */ t("span", { className: "mds-amount-field-unit", children: he().unit })
     ] }),
     s === "error" && n ? /* @__PURE__ */ t("span", { className: "mds-amount-field-help", children: n }) : n ? /* @__PURE__ */ t("span", { className: "mds-amount-field-help", children: n }) : null
   ] });
 }
-const um = [
+const fm = [
   "default",
   "focused",
   "error",
@@ -7017,7 +7024,7 @@ const um = [
   ".": "keypad.srDecimal"
 };
 function Fe({ value: e, label: n, style: a, disabled: r, onPress: i }) {
-  const { isPressed: s, pressProps: o } = U({ onPress: i, disabled: r }), d = [
+  const { isPressed: s, pressProps: o } = W({ onPress: i, disabled: r }), d = [
     "mds-keypad-key",
     "mds-keypad-key--glyph",
     s ? "mds-keypad-key--pressed" : "",
@@ -7039,7 +7046,7 @@ function Fe({ value: e, label: n, style: a, disabled: r, onPress: i }) {
   );
 }
 function ml({ style: e, disabled: n, onPress: a, onLongPress: r }) {
-  const { isPressed: i, pressProps: s } = U({ onPress: a, onLongPress: r, disabled: n }), o = [
+  const { isPressed: i, pressProps: s } = W({ onPress: a, onLongPress: r, disabled: n }), o = [
     "mds-keypad-key",
     "mds-keypad-key--backspace",
     i ? "mds-keypad-key--pressed" : "",
@@ -7070,14 +7077,14 @@ function ul({
   ref: d,
   ...m
 }) {
-  const u = e.includes("."), f = u ? (e.split(".")[1] ?? "").length : 0, h = u && f >= 3, b = ["mds-keypad", r ? "mds-keypad--disabled" : "", i].filter(Boolean).join(" "), g = (p) => r || p === "." && u || p !== "." && h;
+  const u = e.includes("."), h = u ? (e.split(".")[1] ?? "").length : 0, p = u && h >= 3, g = ["mds-keypad", r ? "mds-keypad--disabled" : "", i].filter(Boolean).join(" "), b = (f) => r || f === "." && u || f !== "." && p;
   return /* @__PURE__ */ c(
     "div",
     {
       ref: d,
       id: s,
       style: o,
-      className: b,
+      className: g,
       dir: "ltr",
       role: "group",
       "aria-label": l("keypad.srGroup"),
@@ -7085,9 +7092,9 @@ function ul({
       "data-ds-check": "amount-keypad",
       ...m,
       children: [
-        /* @__PURE__ */ t(Fe, { value: "1", label: De[1], style: { gridArea: "1 / 1 / 2 / 2" }, disabled: g("1"), onPress: () => n?.("1") }),
-        /* @__PURE__ */ t(Fe, { value: "2", label: De[2], style: { gridArea: "1 / 2 / 2 / 3" }, disabled: g("2"), onPress: () => n?.("2") }),
-        /* @__PURE__ */ t(Fe, { value: "3", label: De[3], style: { gridArea: "1 / 3 / 2 / 4" }, disabled: g("3"), onPress: () => n?.("3") }),
+        /* @__PURE__ */ t(Fe, { value: "1", label: De[1], style: { gridArea: "1 / 1 / 2 / 2" }, disabled: b("1"), onPress: () => n?.("1") }),
+        /* @__PURE__ */ t(Fe, { value: "2", label: De[2], style: { gridArea: "1 / 2 / 2 / 3" }, disabled: b("2"), onPress: () => n?.("2") }),
+        /* @__PURE__ */ t(Fe, { value: "3", label: De[3], style: { gridArea: "1 / 3 / 2 / 4" }, disabled: b("3"), onPress: () => n?.("3") }),
         /* @__PURE__ */ t(
           ml,
           {
@@ -7097,20 +7104,20 @@ function ul({
             onLongPress: () => a?.()
           }
         ),
-        /* @__PURE__ */ t(Fe, { value: "4", label: De[4], style: { gridArea: "2 / 1 / 3 / 2" }, disabled: g("4"), onPress: () => n?.("4") }),
-        /* @__PURE__ */ t(Fe, { value: "5", label: De[5], style: { gridArea: "2 / 2 / 3 / 3" }, disabled: g("5"), onPress: () => n?.("5") }),
-        /* @__PURE__ */ t(Fe, { value: "6", label: De[6], style: { gridArea: "2 / 3 / 3 / 4" }, disabled: g("6"), onPress: () => n?.("6") }),
-        /* @__PURE__ */ t(Fe, { value: "7", label: De[7], style: { gridArea: "3 / 1 / 4 / 2" }, disabled: g("7"), onPress: () => n?.("7") }),
-        /* @__PURE__ */ t(Fe, { value: "8", label: De[8], style: { gridArea: "3 / 2 / 4 / 3" }, disabled: g("8"), onPress: () => n?.("8") }),
-        /* @__PURE__ */ t(Fe, { value: "9", label: De[9], style: { gridArea: "3 / 3 / 4 / 4" }, disabled: g("9"), onPress: () => n?.("9") }),
-        /* @__PURE__ */ t(Fe, { value: ".", label: De["."], style: { gridArea: "3 / 4 / 4 / 5" }, disabled: g("."), onPress: () => n?.(".") }),
-        /* @__PURE__ */ t(Fe, { value: "0", label: De[0], style: { gridArea: "4 / 1 / 5 / 3" }, disabled: g("0"), onPress: () => n?.("0") }),
-        /* @__PURE__ */ t(Fe, { value: "000", label: De["000"], style: { gridArea: "4 / 3 / 5 / 5" }, disabled: g("000"), onPress: () => n?.("000") })
+        /* @__PURE__ */ t(Fe, { value: "4", label: De[4], style: { gridArea: "2 / 1 / 3 / 2" }, disabled: b("4"), onPress: () => n?.("4") }),
+        /* @__PURE__ */ t(Fe, { value: "5", label: De[5], style: { gridArea: "2 / 2 / 3 / 3" }, disabled: b("5"), onPress: () => n?.("5") }),
+        /* @__PURE__ */ t(Fe, { value: "6", label: De[6], style: { gridArea: "2 / 3 / 3 / 4" }, disabled: b("6"), onPress: () => n?.("6") }),
+        /* @__PURE__ */ t(Fe, { value: "7", label: De[7], style: { gridArea: "3 / 1 / 4 / 2" }, disabled: b("7"), onPress: () => n?.("7") }),
+        /* @__PURE__ */ t(Fe, { value: "8", label: De[8], style: { gridArea: "3 / 2 / 4 / 3" }, disabled: b("8"), onPress: () => n?.("8") }),
+        /* @__PURE__ */ t(Fe, { value: "9", label: De[9], style: { gridArea: "3 / 3 / 4 / 4" }, disabled: b("9"), onPress: () => n?.("9") }),
+        /* @__PURE__ */ t(Fe, { value: ".", label: De["."], style: { gridArea: "3 / 4 / 4 / 5" }, disabled: b("."), onPress: () => n?.(".") }),
+        /* @__PURE__ */ t(Fe, { value: "0", label: De[0], style: { gridArea: "4 / 1 / 5 / 3" }, disabled: b("0"), onPress: () => n?.("0") }),
+        /* @__PURE__ */ t(Fe, { value: "000", label: De["000"], style: { gridArea: "4 / 3 / 5 / 5" }, disabled: b("000"), onPress: () => n?.("000") })
       ]
     }
   );
 }
-const hm = [
+const gm = [
   "default",
   "pressed",
   "disabled",
@@ -7121,7 +7128,7 @@ const hm = [
   { value: "out", word: "movement.out" },
   { value: "transfer", word: "movement.transfer" }
 ];
-function pm({
+function bm({
   value: e,
   onChange: n,
   disabled: a = !1,
@@ -7136,9 +7143,9 @@ function pm({
     "mds-movement-type",
     r === "error" ? "mds-movement-type--error" : "",
     i
-  ].filter(Boolean).join(" "), f = (h, b) => {
-    const g = h === void 0 ? -1 : tt.findIndex((p) => p.value === h);
-    return tt[(g + b + tt.length) % tt.length] ?? tt[0];
+  ].filter(Boolean).join(" "), h = (p, g) => {
+    const b = p === void 0 ? -1 : tt.findIndex((f) => f.value === p);
+    return tt[(b + g + tt.length) % tt.length] ?? tt[0];
   };
   return /* @__PURE__ */ c(
     "div",
@@ -7153,16 +7160,16 @@ function pm({
       "data-ds-check": "movement-type-control",
       ...m,
       children: [
-        /* @__PURE__ */ t("div", { className: "mds-segmented", children: tt.map((h) => /* @__PURE__ */ t(
+        /* @__PURE__ */ t("div", { className: "mds-segmented", children: tt.map((p) => /* @__PURE__ */ t(
           hl,
           {
-            segment: h,
-            selected: h.value === e,
+            segment: p,
+            selected: p.value === e,
             disabled: a,
             onChange: n,
-            walk: f
+            walk: h
           },
-          h.value
+          p.value
         )) }),
         r === "error" ? /* @__PURE__ */ t("span", { className: "mds-movement-type-error mds-type-caption", children: l("movementType.choose") }) : null
       ]
@@ -7176,7 +7183,7 @@ function hl({
   onChange: r,
   walk: i
 }) {
-  const { isPressed: s, pressProps: o } = U({ onPress: () => r?.(e.value), disabled: a }), d = [
+  const { isPressed: s, pressProps: o } = W({ onPress: () => r?.(e.value), disabled: a }), d = [
     "mds-segmented-segment",
     n ? "mds-segmented-segment--selected" : "",
     s ? "mds-segmented-segment--pressed" : ""
@@ -7196,17 +7203,17 @@ function hl({
         const u = m.key === "ArrowLeft" || m.key === "ArrowDown" ? 1 : m.key === "ArrowRight" || m.key === "ArrowUp" ? -1 : 0;
         if (u === 0) return;
         m.preventDefault();
-        const f = i(e.value, u);
-        r?.(f.value);
-        const h = m.currentTarget.parentElement;
-        (h ? Array.from(h.querySelectorAll('[role="radio"]')) : [])[tt.findIndex((g) => g.value === f.value)]?.focus();
+        const h = i(e.value, u);
+        r?.(h.value);
+        const p = m.currentTarget.parentElement;
+        (p ? Array.from(p.querySelectorAll('[role="radio"]')) : [])[tt.findIndex((b) => b.value === h.value)]?.focus();
       },
       ...o,
       children: /* @__PURE__ */ t("span", { className: "mds-segmented-segment-label", children: l(e.word) })
     }
   );
 }
-const fm = [
+const km = [
   "default",
   "selected",
   "pressed",
@@ -7224,14 +7231,14 @@ function ye({
   id: d,
   style: m,
   ref: u,
-  children: f,
-  ...h
+  children: h,
+  ...p
 }) {
-  const { isPressed: b, pressProps: g } = U({ onPress: n, onLongPress: a, disabled: r }), { density: p } = vn(), w = [
+  const { isPressed: g, pressProps: b } = W({ onPress: n, onLongPress: a, disabled: r }), { density: f } = xn(), w = [
     "mds-icon-button",
-    (i ?? p) === "large" ? "mds-icon-button--large" : "",
+    (i ?? f) === "large" ? "mds-icon-button--large" : "",
     s === "secondary" ? "mds-icon-button--secondary" : "",
-    b ? "mds-icon-button--pressed" : "",
+    g ? "mds-icon-button--pressed" : "",
     o
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ c(
@@ -7241,27 +7248,27 @@ function ye({
       id: d,
       style: m,
       "data-ds-check": "icon-button",
-      ...h,
-      ...g,
+      ...p,
+      ...b,
       type: "button",
       className: w,
       "aria-label": e,
       disabled: r,
       children: [
         s === "secondary" ? /* @__PURE__ */ t("span", { className: "mds-icon-button-tile", "aria-hidden": "true", "data-ds-check": "icon-button-secondary" }) : null,
-        f
+        h
       ]
     }
   );
 }
-const gm = [
+const vm = [
   "default",
   "pressed",
   "focused",
   "disabled",
   "large"
 ];
-function ke({
+function ve({
   variant: e = "primary",
   mode: n = "surface",
   tone: a,
@@ -7272,59 +7279,59 @@ function ke({
   onSaveShown: d,
   leading: m,
   trailing: u,
-  onPress: f,
-  onLongPress: h,
-  disabled: b = !1,
-  className: g,
-  id: p,
+  onPress: h,
+  onLongPress: p,
+  disabled: g = !1,
+  className: b,
+  id: f,
   style: x,
   ref: w,
   children: N,
   ...v
 }) {
-  const k = o === "sending", A = s || k, { isPressed: y, pressProps: M } = U({
-    onPress: f,
-    onLongPress: h,
-    disabled: b || A
-  }), S = ya(A), P = o === "saved", B = H(d);
-  G(() => {
+  const k = o === "sending", A = s || k, { isPressed: y, pressProps: P } = W({
+    onPress: h,
+    onLongPress: p,
+    disabled: g || A
+  }), S = wa(A), M = o === "saved", B = T(d);
+  X(() => {
     B.current = d;
   }, [d]);
-  const j = H({ timer: null, fired: !0 });
-  G(() => {
-    if (!P || j.current.timer !== null && !j.current.fired) return;
-    const D = typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches, O = D ? je.motion["save-hold-reduced"] : je.motion["save-hold"], z = D ? O : je.motion["check-draw"] + O, $ = { timer: null, fired: !1 };
-    $.timer = window.setTimeout(() => {
-      $.fired = !0, j.current = { timer: null, fired: !0 }, B.current?.();
-    }, z), j.current = $;
-  }, [P]), G(() => {
-    o === "failed" && j.current.timer !== null && !j.current.fired && (window.clearTimeout(j.current.timer), j.current = { timer: null, fired: !0 });
+  const H = T({ timer: null, fired: !0 });
+  X(() => {
+    if (!M || H.current.timer !== null && !H.current.fired) return;
+    const G = typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches, E = G ? je.motion["save-hold-reduced"] : je.motion["save-hold"], q = G ? E : je.motion["check-draw"] + E, j = { timer: null, fired: !1 };
+    j.timer = window.setTimeout(() => {
+      j.fired = !0, H.current = { timer: null, fired: !0 }, B.current?.();
+    }, q), H.current = j;
+  }, [M]), X(() => {
+    o === "failed" && H.current.timer !== null && !H.current.fired && (window.clearTimeout(H.current.timer), H.current = { timer: null, fired: !0 });
   }, [o]);
-  const _ = vn().density, I = i ?? _, F = [
+  const _ = xn().density, F = i ?? _, V = [
     "mds-button",
     `mds-button--${e}`,
     `mds-button--${r}`,
-    I === "large" ? "mds-button--large" : "",
+    F === "large" ? "mds-button--large" : "",
     n === "canvas" ? "mds-button--on-canvas" : "",
     n === "focus" ? "mds-button--on-focus" : "",
     a === "anchor" && e === "secondary" ? "mds-button--tone-anchor" : "",
     y ? "mds-button--pressed" : "",
     k ? "mds-button--saving" : "",
-    P ? "mds-button--saved" : "",
-    g
+    M ? "mds-button--saved" : "",
+    b
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ c(
     "button",
     {
       ref: w,
-      id: p,
+      id: f,
       style: x,
       "data-ds-check": "button",
       ...v,
-      ...M,
+      ...P,
       type: "button",
-      className: F,
-      disabled: b,
+      className: V,
+      disabled: g,
       "aria-busy": A || void 0,
       children: [
         S && !k ? /* @__PURE__ */ t("span", { className: "mds-button-spinner", "aria-hidden": "true" }) : m ? /* @__PURE__ */ t("span", { className: "mds-button-icon", children: m }) : null,
@@ -7335,7 +7342,7 @@ function ke({
               (hidden) so the width never moves (criterion 1). */
           /* @__PURE__ */ t("span", { className: "mds-button-savefx", "aria-hidden": "true", children: /* @__PURE__ */ t("span", { className: "mds-button-spinner" }) })
         ) : null,
-        P ? (
+        M ? (
           /* ح25: ✓ (the selected icon 20 Bold, the button's own text color)
               revealed by the check-draw clip — left to right, never
               mirrored; reduced motion lands it complete. The polite
@@ -7349,7 +7356,7 @@ function ke({
     }
   );
 }
-const bm = [
+const xm = [
   "default",
   "primary",
   "secondary",
@@ -7362,21 +7369,21 @@ const bm = [
   "sm",
   "withIcon",
   "large"
-], Mn = /* @__PURE__ */ new Set();
+], Bn = /* @__PURE__ */ new Set();
 function pl(e) {
-  Mn.add(e);
+  Bn.add(e);
 }
 function fl(e) {
-  Mn.delete(e);
+  Bn.delete(e);
 }
 function gl() {
-  return Mn.size;
+  return Bn.size;
 }
-const At = /* @__PURE__ */ new Set(), Ia = { seen: !1 };
+const At = /* @__PURE__ */ new Set(), Ea = { seen: !1 };
 typeof document < "u" && document.addEventListener(
   "pointerdown",
   () => {
-    Ia.seen = !0;
+    Ea.seen = !0;
   },
   !0
 );
@@ -7405,173 +7412,173 @@ function xe({
   headerActions: d,
   hideClose: m = !1,
   onDismiss: u,
-  onClosed: f,
-  className: h,
-  id: b,
-  style: g,
-  ref: p,
+  onClosed: h,
+  className: p,
+  id: g,
+  style: b,
+  ref: f,
   ...x
 }) {
-  const w = a === "full", N = H(null), v = H(null), [k, A] = C(0), [y, M] = C(!1), [S, P] = C(!1), [B, j] = C(!1), _ = H(0), I = H(0), F = H(0), D = H(null), O = H(null), z = H(null), {
-    onPointerDownCapture: $,
-    onPointerUpCapture: T,
-    ...V
-  } = x, X = H(u);
-  G(() => {
-    X.current = u;
+  const w = a === "full", N = T(null), v = T(null), [k, A] = C(0), [y, P] = C(!1), [S, M] = C(!1), [B, H] = C(!1), _ = T(0), F = T(0), V = T(0), G = T(null), E = T(null), q = T(null), {
+    onPointerDownCapture: j,
+    onPointerUpCapture: Z,
+    ...I
+  } = x, U = T(u);
+  X(() => {
+    U.current = u;
   }, [u]);
-  const re = H(f);
-  G(() => {
-    re.current = f;
-  }, [f]);
-  const te = me(() => {
-    D.current?.focus?.(), X.current(), re.current?.();
-  }, []), oe = me(() => {
-    w && (D.current = document.activeElement ?? null);
-  }, [w]), [he] = C(() => /* @__PURE__ */ Symbol("sheet")), [ce] = C(() => (At.add(he), At.size >= 2 || gl() > 0 ? 2 : 1));
-  G(
+  const ne = T(h);
+  X(() => {
+    ne.current = h;
+  }, [h]);
+  const K = ue(() => {
+    G.current?.focus?.(), U.current(), ne.current?.();
+  }, []), se = ue(() => {
+    w && (G.current = document.activeElement ?? null);
+  }, [w]), [ce] = C(() => /* @__PURE__ */ Symbol("sheet")), [be] = C(() => (At.add(ce), At.size >= 2 || gl() > 0 ? 2 : 1));
+  X(
     () => () => {
-      At.delete(he);
+      At.delete(ce);
     },
-    [he]
+    [ce]
   );
-  const ae = () => {
+  const re = () => {
     const R = N.current?.querySelector(".mds-sheet-panel");
-    return R ? R.getBoundingClientRect().height * Ve("motion.gesture.sheet-dismiss-ratio") : 0;
-  }, [de, Se] = C(0), Pe = H(0), Ce = i !== void 0 && i.length > 0;
-  G(() => {
-    Pe.current = de, s?.(de);
-  }, [de, s]);
-  const Ze = me(() => {
+    return R ? R.getBoundingClientRect().height * Ie("motion.gesture.sheet-dismiss-ratio") : 0;
+  }, [ie, we] = C(0), Pe = T(0), Ce = i !== void 0 && i.length > 0;
+  X(() => {
+    Pe.current = ie, s?.(ie);
+  }, [ie, s]);
+  const Ze = ue(() => {
     if (S) return;
-    w || (D.current = document.activeElement ?? null), P(!0), (typeof requestAnimationFrame == "function" ? requestAnimationFrame : (L) => setTimeout(() => L(performance.now()), 0))(() => {
-      const L = N.current?.querySelector(".mds-sheet-panel");
-      if (!L) {
-        te();
+    w || (G.current = document.activeElement ?? null), M(!0), (typeof requestAnimationFrame == "function" ? requestAnimationFrame : ($) => setTimeout(() => $(performance.now()), 0))(() => {
+      const $ = N.current?.querySelector(".mds-sheet-panel");
+      if (!$) {
+        K();
         return;
       }
-      const K = getComputedStyle(L).transitionDuration, ee = K && K !== "0s" && K !== "";
-      if (L.style.transform = "translateY(100%)", !ee) {
-        te();
+      const te = getComputedStyle($).transitionDuration, ee = te && te !== "0s" && te !== "";
+      if ($.style.transform = "translateY(100%)", !ee) {
+        K();
         return;
       }
-      const ie = String(K).split(",");
-      let ve = 0;
-      for (const _e of ie) {
+      const le = String(te).split(",");
+      let ke = 0;
+      for (const _e of le) {
         const lt = parseFloat(_e);
-        Number.isNaN(lt) || (ve = Math.max(ve, _e.includes("ms") ? lt : lt * 1e3));
+        Number.isNaN(lt) || (ke = Math.max(ke, _e.includes("ms") ? lt : lt * 1e3));
       }
-      let Ee = !1;
-      const Ye = () => {
-        Ee || (Ee = !0, L.removeEventListener("transitionend", Re), clearTimeout(Ge), te());
+      let Ve = !1;
+      const Ge = () => {
+        Ve || (Ve = !0, $.removeEventListener("transitionend", Re), clearTimeout(Ye), K());
       }, Re = (_e) => {
-        _e.target === L && Ye();
-      }, Ge = setTimeout(Ye, Math.ceil(ve * 1.25) + 40);
-      L.addEventListener("transitionend", Re);
+        _e.target === $ && Ge();
+      }, Ye = setTimeout(Ge, Math.ceil(ke * 1.25) + 40);
+      $.addEventListener("transitionend", Re);
     });
-  }, [S, te, w]), q = me(() => {
+  }, [S, K, w]), O = ue(() => {
     if (Ce && Pe.current > 0) {
-      Se((R) => Math.max(0, R - 1));
+      we((R) => Math.max(0, R - 1));
       return;
     }
     Ze();
-  }, [Ce, Ze]), fe = H(() => {
+  }, [Ce, Ze]), pe = T(() => {
   });
-  G(() => {
-    fe.current = q;
-  }, [q]);
-  const le = (R) => {
+  X(() => {
+    pe.current = O;
+  }, [O]);
+  const oe = (R) => {
     if (!y) return;
-    const L = performance.now(), K = L - F.current;
-    K > 0 && (_.current = (R.clientY - I.current) / K), I.current = R.clientY, F.current = L, A(Math.max(0, R.clientY - ne.current));
-  }, ne = H(0), Q = (R) => {
-    const L = R.target, K = N.current?.querySelector(".mds-sheet-body");
-    if (!(K?.contains(L) && K && K.scrollTop > 0)) {
+    const $ = performance.now(), te = $ - V.current;
+    te > 0 && (_.current = (R.clientY - F.current) / te), F.current = R.clientY, V.current = $, A(Math.max(0, R.clientY - ae.current));
+  }, ae = T(0), Q = (R) => {
+    const $ = R.target, te = N.current?.querySelector(".mds-sheet-body");
+    if (!(te?.contains($) && te && te.scrollTop > 0)) {
       if (S) {
-        const ie = N.current?.querySelector(".mds-sheet-panel");
-        ie && (ie.style.transform = k ? `translateY(${k}px)` : ""), P(!1);
+        const le = N.current?.querySelector(".mds-sheet-panel");
+        le && (le.style.transform = k ? `translateY(${k}px)` : ""), M(!1);
       }
-      _.current = 0, I.current = R.clientY, F.current = performance.now(), M(!0), R.currentTarget.setPointerCapture?.(R.pointerId);
+      _.current = 0, F.current = R.clientY, V.current = performance.now(), P(!0), R.currentTarget.setPointerCapture?.(R.pointerId);
     }
-  }, pe = () => {
+  }, ge = () => {
     if (!y) return;
-    M(!1);
-    const R = k > ae(), L = _.current > Ve("motion.gesture.sheet-dismiss-velocity");
-    R || L ? q() : A(0);
+    P(!1);
+    const R = k > re(), $ = _.current > Ie("motion.gesture.sheet-dismiss-velocity");
+    R || $ ? O() : A(0);
   };
-  G(() => {
-    const R = (L) => {
-      if (L.key !== "Escape") return;
-      let K = null;
-      for (const ee of At) K = ee;
-      K === he && q();
+  X(() => {
+    const R = ($) => {
+      if ($.key !== "Escape") return;
+      let te = null;
+      for (const ee of At) te = ee;
+      te === ce && O();
     };
     return window.addEventListener("keydown", R), () => window.removeEventListener("keydown", R);
-  }, [q, he]), G(() => {
+  }, [O, ce]), X(() => {
     if (!w) return;
     const R = N.current?.querySelector(".mds-sheet-body");
     if (!R) return;
-    const L = () => j(R.scrollTop > 0);
-    return R.addEventListener("scroll", L, { passive: !0 }), () => R.removeEventListener("scroll", L);
-  }, [w]), G(() => {
+    const $ = () => H(R.scrollTop > 0);
+    return R.addEventListener("scroll", $, { passive: !0 }), () => R.removeEventListener("scroll", $);
+  }, [w]), X(() => {
     if (!w) return;
-    oe();
-    const R = typeof requestAnimationFrame == "function" ? (ee) => requestAnimationFrame(() => ee()) : (ee) => setTimeout(ee, 0), L = typeof cancelAnimationFrame == "function" ? (ee) => cancelAnimationFrame(ee) : (ee) => clearTimeout(ee), K = R(() => v.current?.focus());
-    return () => L(K);
-  }, []), G(() => {
+    se();
+    const R = typeof requestAnimationFrame == "function" ? (ee) => requestAnimationFrame(() => ee()) : (ee) => setTimeout(ee, 0), $ = typeof cancelAnimationFrame == "function" ? (ee) => cancelAnimationFrame(ee) : (ee) => clearTimeout(ee), te = R(() => q.current?.focus());
+    return () => $(te);
+  }, []), X(() => {
     if (!w) return;
     const R = N.current;
     if (!R || typeof window > "u" || typeof document > "u" || getComputedStyle(R).position !== "fixed") return;
-    const L = [];
-    let K = R.parentElement;
-    for (; K; ) {
-      for (const ee of Array.from(K.parentElement?.children ?? []))
-        ee !== K && ee instanceof HTMLElement && !ee.contains(R) && (ee.setAttribute("inert", ""), L.push(ee));
-      K = K.parentElement;
+    const $ = [];
+    let te = R.parentElement;
+    for (; te; ) {
+      for (const ee of Array.from(te.parentElement?.children ?? []))
+        ee !== te && ee instanceof HTMLElement && !ee.contains(R) && (ee.setAttribute("inert", ""), $.push(ee));
+      te = te.parentElement;
     }
     return () => {
-      for (const ee of L) ee.removeAttribute("inert");
+      for (const ee of $) ee.removeAttribute("inert");
     };
   }, []);
-  const ge = H(null), E = H(0), Z = H(0);
-  G(() => {
-    if (E.current = performance.now(), typeof document > "u") return;
+  const me = T(null), D = T(0), L = T(0);
+  X(() => {
+    if (D.current = performance.now(), typeof document > "u") return;
     const R = getComputedStyle(document.documentElement).getPropertyValue?.(
       "--mds-motion-duration-lg"
-    ) ?? "", L = parseFloat(R);
-    Z.current = Number.isNaN(L) ? 0 : R.includes("ms") ? L : L * 1e3;
+    ) ?? "", $ = parseFloat(R);
+    L.current = Number.isNaN($) ? 0 : R.includes("ms") ? $ : $ * 1e3;
   }, []);
-  const W = [
+  const z = [
     "mds-sheet",
     n === "form" ? "mds-sheet--form" : "",
     n === "full" ? "mds-sheet--full" : "",
     w ? "mds-sheet--size-full" : "",
-    ce === 2 ? "mds-sheet--stacked" : "",
+    be === 2 ? "mds-sheet--stacked" : "",
     y ? "mds-sheet--dragging" : "",
     S ? "mds-sheet--closing" : "",
-    h
+    p
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ c(
     "div",
     {
       ref: (R) => {
-        N.current = R, R && (R.close = () => fe.current()), typeof p == "function" ? p(R) : p && (p.current = R);
+        N.current = R, R && (R.close = () => pe.current()), typeof f == "function" ? f(R) : f && (f.current = R);
       },
-      id: b,
-      style: g,
-      className: W,
-      "data-ds-sheet-level": String(ce),
+      id: g,
+      style: b,
+      className: z,
+      "data-ds-sheet-level": String(be),
       role: "dialog",
       "aria-modal": "true",
-      "aria-label": Ce ? i[de].title : e,
+      "aria-label": Ce ? i[ie].title : e,
       "data-ds-check": "sheet",
       onPointerDownCapture: (R) => {
-        O.current = z.current?.contains(R.target) ? R.pointerId : null, $?.(R);
+        E.current = q.current?.contains(R.target) ? R.pointerId : null, j?.(R);
       },
       onPointerUpCapture: (R) => {
-        O.current === R.pointerId && (Lt.until = performance.now() + bl), O.current = null, T?.(R);
+        E.current === R.pointerId && (Lt.until = performance.now() + bl), E.current = null, Z?.(R);
       },
-      ...V,
+      ...I,
       children: [
         /* @__PURE__ */ t(
           "div",
@@ -7579,24 +7586,25 @@ function xe({
             className: "mds-sheet-scrim",
             "aria-hidden": "true",
             onPointerDown: (R) => {
-              ge.current = R.pointerId;
+              me.current = R.pointerId;
             },
             onPointerUp: (R) => {
-              ge.current === R.pointerId && (ge.current = null, !(performance.now() - E.current < Z.current) && q());
+              me.current === R.pointerId && (me.current = null, !(performance.now() - D.current < L.current) && O());
             },
             onPointerCancel: () => {
-              ge.current = null;
+              me.current = null;
             },
             onClick: () => {
-              Ia.seen || performance.now() - E.current < Z.current || q();
+              Ea.seen || performance.now() - D.current < L.current || O();
             }
           }
         ),
         /* @__PURE__ */ c(
           "div",
           {
-            ref: z,
+            ref: q,
             className: "mds-sheet-panel",
+            tabIndex: -1,
             style: k ? { transform: `translateY(${k}px)` } : void 0,
             children: [
               w ? (
@@ -7605,7 +7613,7 @@ function xe({
                    label-strong title. No handle, no drag zone, no corner
                    close (ق3: the header's first button is «رجوع»). */
                 /* @__PURE__ */ c("header", { className: B ? "mds-sheet-contextbar mds-sheet-contextbar--scrolled" : "mds-sheet-contextbar", children: [
-                  /* @__PURE__ */ c(ke, { variant: "text", className: "mds-sheet-back", onPress: q, children: [
+                  /* @__PURE__ */ c(ve, { variant: "text", className: "mds-sheet-back", onPress: O, children: [
                     /* @__PURE__ */ t(ut, {}),
                     l("a.back")
                   ] }),
@@ -7614,7 +7622,6 @@ function xe({
                     {
                       ref: v,
                       className: "mds-sheet-title-full mds-type-label-strong",
-                      tabIndex: -1,
                       children: e
                     }
                   )
@@ -7625,24 +7632,24 @@ function xe({
                   {
                     className: "mds-sheet-grab",
                     onPointerDown: (R) => {
-                      ne.current = R.clientY - k, Q(R);
+                      ae.current = R.clientY - k, Q(R);
                     },
-                    onPointerMove: le,
-                    onPointerUp: pe,
-                    onPointerCancel: pe,
+                    onPointerMove: oe,
+                    onPointerUp: ge,
+                    onPointerCancel: ge,
                     children: [
                       /* @__PURE__ */ t("span", { className: "mds-sheet-handle", "aria-hidden": "true" }),
                       /* @__PURE__ */ c("header", { className: "mds-sheet-header", children: [
-                        Ce && de > 0 ? (
+                        Ce && ie > 0 ? (
                           /* §2.1.12: في الصفحة الثانية زر رجوع في البداية —
                            * requestDismiss نفسه يرجع صفحة أولاً ولا يغلق إلا من
                            * الأولى. */
                           /* @__PURE__ */ c(
-                            ke,
+                            ve,
                             {
                               variant: "text",
                               className: "mds-sheet-page-back",
-                              onPress: q,
+                              onPress: O,
                               children: [
                                 /* @__PURE__ */ t(ut, {}),
                                 l("a.back")
@@ -7650,30 +7657,30 @@ function xe({
                             }
                           )
                         ) : null,
-                        o !== void 0 ? o : /* @__PURE__ */ t("h2", { className: "mds-sheet-title mds-type-title-section", children: Ce ? i[de].title : e })
+                        o !== void 0 ? o : /* @__PURE__ */ t("h2", { className: "mds-sheet-title mds-type-title-section", children: Ce ? i[ie].title : e })
                       ] })
                     ]
                   }
                 ),
-                m ? null : /* @__PURE__ */ t("div", { className: "mds-sheet-close", children: /* @__PURE__ */ t(ye, { label: l("sheet.close"), onPress: q, children: /* @__PURE__ */ t(yn, {}) }) }),
+                m ? null : /* @__PURE__ */ t("div", { className: "mds-sheet-close", children: /* @__PURE__ */ t(ye, { label: l("sheet.close"), onPress: O, children: /* @__PURE__ */ t(wn, {}) }) }),
                 d ? /* @__PURE__ */ t("div", { className: "mds-sheet-actions", children: d }) : null
               ] }),
               /* @__PURE__ */ t("div", { className: "mds-sheet-body", children: Ce ? /* @__PURE__ */ t(
                 "div",
                 {
                   className: "mds-sheet-pages",
-                  "data-ds-sheet-page": String(de),
-                  children: i.map((R, L) => /* @__PURE__ */ t(
+                  "data-ds-sheet-page": String(ie),
+                  children: i.map((R, $) => /* @__PURE__ */ t(
                     "section",
                     {
                       className: [
                         "mds-sheet-page",
-                        L === de ? "mds-sheet-page--current" : "",
-                        L < de ? "mds-sheet-page--before" : ""
+                        $ === ie ? "mds-sheet-page--current" : "",
+                        $ < ie ? "mds-sheet-page--before" : ""
                       ].filter(Boolean).join(" "),
-                      style: { "--ds-page-offset": String(L - de) },
+                      style: { "--ds-page-offset": String($ - ie) },
                       "aria-label": R.title,
-                      "aria-hidden": L === de ? void 0 : !0,
+                      "aria-hidden": $ === ie ? void 0 : !0,
                       tabIndex: -1,
                       ref: void 0,
                       children: R.content
@@ -7689,15 +7696,15 @@ function xe({
     }
   );
 }
-const km = [
+const ym = [
   "default",
   "open",
   "dragging",
   "pastThreshold",
   "stacked",
   "fullscreen"
-], kl = Ve("motion.response-max-ms");
-function Ea({
+], kl = Ie("motion.response-max-ms");
+function Ra({
   label: e,
   value: n,
   onChange: a,
@@ -7708,66 +7715,66 @@ function Ea({
   unit: d,
   disabled: m = !1,
   className: u,
-  id: f,
-  style: h,
-  ref: b,
-  ...g
+  id: h,
+  style: p,
+  ref: g,
+  ...b
 }) {
-  const p = r ?? (o ? 1 : 0), x = n ?? p, w = m || (o ? x - 1 < p : x <= p), N = m || i !== void 0 && x >= i, v = () => String(o ? parseFloat(x.toFixed(3)) : x), [k, A] = C(!1), [y, M] = C(null), S = (T) => {
-    const V = y ?? String(parseFloat(x.toFixed(3)));
-    let X;
-    if (T === "backspace")
-      X = V.slice(0, -1);
+  const f = r ?? (o ? 1 : 0), x = n ?? f, w = m || (o ? x - 1 < f : x <= f), N = m || i !== void 0 && x >= i, v = () => String(o ? parseFloat(x.toFixed(3)) : x), [k, A] = C(!1), [y, P] = C(null), S = (Z) => {
+    const I = y ?? String(parseFloat(x.toFixed(3)));
+    let U;
+    if (Z === "backspace")
+      U = I.slice(0, -1);
     else {
-      X = V + T;
-      const te = X.split(".");
-      if (te.length > 2 || te[1] !== void 0 && te[1].length > 3) return;
+      U = I + Z;
+      const K = U.split(".");
+      if (K.length > 2 || K[1] !== void 0 && K[1].length > 3) return;
     }
-    M(X);
-    const re = Number.parseFloat(X);
-    Number.isFinite(re) && (re < p || i !== void 0 && re > i || a?.(parseFloat(re.toFixed(3))));
-  }, [P, B] = C(null), j = P ?? String(x), _ = H(null), I = H(() => {
-  }), F = H(n), D = me(() => {
+    P(U);
+    const ne = Number.parseFloat(U);
+    Number.isFinite(ne) && (ne < f || i !== void 0 && ne > i || a?.(parseFloat(ne.toFixed(3))));
+  }, [M, B] = C(null), H = M ?? String(x), _ = T(null), F = T(() => {
+  }), V = T(n), G = ue(() => {
     _.current !== null && (clearInterval(_.current), _.current = null);
-  }, []), O = me(
-    (T) => {
+  }, []), E = ue(
+    (Z) => {
       B(null);
-      const V = F.current ?? p, X = o ? V + T : V + T * s;
-      X < p || i !== void 0 && X > i || a?.(Number.isInteger(X) ? X : Number(X.toFixed(3)));
+      const I = V.current ?? f, U = o ? I + Z : I + Z * s;
+      U < f || i !== void 0 && U > i || a?.(Number.isInteger(U) ? U : Number(U.toFixed(3)));
     },
-    [p, i, s, a, o]
+    [f, i, s, a, o]
   );
-  G(() => {
-    I.current = O, F.current = n;
+  X(() => {
+    F.current = E, V.current = n;
   });
-  const z = me((T) => {
-    D(), I.current(T), _.current = setInterval(() => I.current(T), kl);
-  }, [D]);
-  G(() => D, [D]);
-  const $ = ["mds-quantity-stepper", m ? "mds-quantity-stepper--disabled" : "", u].filter(Boolean).join(" ");
+  const q = ue((Z) => {
+    G(), F.current(Z), _.current = setInterval(() => F.current(Z), kl);
+  }, [G]);
+  X(() => G, [G]);
+  const j = ["mds-quantity-stepper", m ? "mds-quantity-stepper--disabled" : "", u].filter(Boolean).join(" ");
   return /* @__PURE__ */ c(
     "div",
     {
-      ref: b,
-      id: f,
-      style: h,
-      className: $,
+      ref: g,
+      id: h,
+      style: p,
+      className: j,
       dir: "ltr",
       role: "group",
       "aria-label": e,
       "data-value": x,
       "data-ds-check": "quantity-stepper",
-      ...g,
+      ...b,
       children: [
         /* @__PURE__ */ t(
-          Rn,
+          _n,
           {
             icon: /* @__PURE__ */ t(as, { size: 20 }),
             name: l("quantity.decrease"),
             disabled: w,
-            step: () => O(-1),
-            startRepeat: () => z(-1),
-            stopRepeat: D
+            step: () => E(-1),
+            startRepeat: () => q(-1),
+            stopRepeat: G
           }
         ),
         o ? (
@@ -7797,32 +7804,32 @@ function Ea({
               className: "mds-quantity-stepper-input mds-type-amount-row",
               inputMode: "numeric",
               "aria-label": e,
-              value: j,
+              value: H,
               disabled: m,
               onFocus: () => B(String(x)),
-              onChange: (T) => {
-                const V = T.currentTarget.value;
-                B(V);
-                const X = Number.parseInt(V, 10);
-                Number.isFinite(X) && X >= p && (i === void 0 || X <= i) && a?.(X);
+              onChange: (Z) => {
+                const I = Z.currentTarget.value;
+                B(I);
+                const U = Number.parseInt(I, 10);
+                Number.isFinite(U) && U >= f && (i === void 0 || U <= i) && a?.(U);
               },
               onBlur: () => {
-                const T = Number.parseInt(P ?? "", 10), V = Number.isFinite(T) ? Math.min(Math.max(T, p), i ?? Number.MAX_SAFE_INTEGER) : x, X = Math.round(V / s) * s, re = Math.min(Math.max(X, p), i ?? Number.MAX_SAFE_INTEGER);
-                re !== x && a?.(re), B(null);
+                const Z = Number.parseInt(M ?? "", 10), I = Number.isFinite(Z) ? Math.min(Math.max(Z, f), i ?? Number.MAX_SAFE_INTEGER) : x, U = Math.round(I / s) * s, ne = Math.min(Math.max(U, f), i ?? Number.MAX_SAFE_INTEGER);
+                ne !== x && a?.(ne), B(null);
               }
             }
           ),
           d ? /* @__PURE__ */ t("span", { className: "mds-quantity-stepper-unit mds-type-body", children: d }) : null
         ] }),
         /* @__PURE__ */ t(
-          Rn,
+          _n,
           {
             icon: /* @__PURE__ */ t(Vt, { size: 20 }),
             name: l("quantity.increase"),
             disabled: N,
-            step: () => O(1),
-            startRepeat: () => z(1),
-            stopRepeat: D
+            step: () => E(1),
+            startRepeat: () => q(1),
+            stopRepeat: G
           }
         ),
         o && k ? (
@@ -7834,7 +7841,7 @@ function Ea({
               label: e,
               variant: "form",
               onDismiss: () => {
-                A(!1), M(null);
+                A(!1), P(null);
               },
               children: /* @__PURE__ */ t(
                 ul,
@@ -7842,7 +7849,7 @@ function Ea({
                   value: y ?? String(parseFloat(x.toFixed(3))),
                   onChange: S,
                   onLongPress: () => {
-                    M(null), a?.(p);
+                    P(null), a?.(f);
                   }
                 }
               )
@@ -7853,7 +7860,7 @@ function Ea({
     }
   );
 }
-function Rn({
+function _n({
   icon: e,
   name: n,
   disabled: a,
@@ -7861,7 +7868,7 @@ function Rn({
   startRepeat: i,
   stopRepeat: s
 }) {
-  const { isPressed: o, pressProps: d } = U({
+  const { isPressed: o, pressProps: d } = W({
     onPress: r,
     onLongPress: i,
     disabled: a
@@ -7894,7 +7901,7 @@ function Rn({
     }
   );
 }
-const vm = [
+const wm = [
   "default",
   "pressed",
   "at-min",
@@ -7920,13 +7927,13 @@ function Ue(e) {
   const n = e.split("/");
   if (n.length !== 3) return;
   const a = Number.parseInt(n[0], 10), r = Number.parseInt(n[1], 10), i = Number.parseInt(n[2], 10);
-  if (!(!Number.isFinite(a) || !Number.isFinite(r) || !Number.isFinite(i)) && !(r < 1 || r > 12 || a < 1 || a > Bn(i, r)))
+  if (!(!Number.isFinite(a) || !Number.isFinite(r) || !Number.isFinite(i)) && !(r < 1 || r > 12 || a < 1 || a > Cn(i, r)))
     return { year: i, month: r, day: a };
 }
-function Bn(e, n) {
+function Cn(e, n) {
   return new Date(Date.UTC(e, n, 0)).getUTCDate();
 }
-function Ne(e) {
+function Ae(e) {
   return `${vt(e.day)}/${vt(e.month)}/${e.year}`;
 }
 function Te(e) {
@@ -7946,54 +7953,54 @@ function vt(e) {
 function xl(e) {
   return new Date(Date.UTC(e.year, e.month - 1, e.day)).getUTCDay();
 }
-function Ra(e, n) {
+function _a(e, n) {
   const a = (xl(e) - n + 7) % 7;
   return nt(Te(e) - a);
 }
-function _a(e) {
+function Da(e) {
   return { year: e.year, month: e.month, day: 1 };
 }
 function yl(e) {
-  return { year: e.year, month: e.month, day: Bn(e.year, e.month) };
+  return { year: e.year, month: e.month, day: Cn(e.year, e.month) };
 }
-function Yt(e, n) {
+function Gt(e, n) {
   const a = Ue(e.start);
   if (!a) return e;
   if (e.size === "week")
-    return { ...e, start: Ne(Ra(a, n)) };
+    return { ...e, start: Ae(_a(a, n)) };
   if (e.size === "month")
-    return { ...e, start: Ne(_a(a)) };
+    return { ...e, start: Ae(Da(a)) };
   if (e.size === "custom") {
     const r = Ue(e.end ?? e.start) ?? a, [i, s] = Te(a) <= Te(r) ? [a, r] : [r, a];
-    return { size: "custom", start: Ne(i), end: Ne(s) };
+    return { size: "custom", start: Ae(i), end: Ae(s) };
   }
-  return { ...e, start: Ne(a) };
+  return { ...e, start: Ae(a) };
 }
 function It(e) {
   const n = Ue(e.start);
   return n ? e.size === "day" ? n : e.size === "week" ? nt(Te(n) + 6) : e.size === "month" ? yl(n) : Ue(e.end ?? e.start) ?? n : Nt();
 }
-function _n(e, n, a) {
-  const r = Yt(e, n), i = Ue(r.start);
+function Dn(e, n, a) {
+  const r = Gt(e, n), i = Ue(r.start);
   if (!i) return r;
   if (r.size === "month") {
     const s = i.month + a, o = s < 1 ? { year: i.year - 1, month: 12, day: 1 } : s > 12 ? { year: i.year + 1, month: 1, day: 1 } : { year: i.year, month: s, day: 1 };
-    return { size: "month", start: Ne(o) };
+    return { size: "month", start: Ae(o) };
   }
   if (r.size === "week")
-    return { size: "week", start: Ne(nt(Te(i) + a * 7)) };
+    return { size: "week", start: Ae(nt(Te(i) + a * 7)) };
   if (r.size === "custom") {
     const s = Te(It(r)) - Te(i) + 1, o = a * s;
     return {
       size: "custom",
-      start: Ne(nt(Te(i) + o)),
-      end: Ne(nt(Te(It(r)) + o))
+      start: Ae(nt(Te(i) + o)),
+      end: Ae(nt(Te(It(r)) + o))
     };
   }
-  return { size: "day", start: Ne(nt(Te(i) + a)) };
+  return { size: "day", start: Ae(nt(Te(i) + a)) };
 }
 function wl(e, n, a) {
-  return e === "month" ? { size: "month", start: Ne(_a(a)) } : e === "week" ? { size: "week", start: Ne(Ra(a, n)) } : { size: "day", start: Ne(a) };
+  return e === "month" ? { size: "month", start: Ae(Da(a)) } : e === "week" ? { size: "week", start: Ae(_a(a, n)) } : { size: "day", start: Ae(a) };
 }
 function Nl(e, n) {
   return qe(e.start) === qe(n.start) && e.size === n.size;
@@ -8008,28 +8015,28 @@ function Et(e) {
 function Rt(e) {
   return `${e.day} ${Et(e.month)}`;
 }
-function Da(e, n, a = Nt()) {
-  const r = Yt(e, n), i = Ue(r.start);
+function Fa(e, n, a = Nt()) {
+  const r = Gt(e, n), i = Ue(r.start);
   if (!i) return { text: "", spoken: "" };
   const s = It(r);
   return r.size === "month" ? {
     text: `${vt(i.month)}/${i.year}`,
     spoken: `${Et(i.month)} ${i.year}`
   } : r.size === "week" ? {
-    text: `${Dn(i)} – ${Dn(s)}`,
-    spoken: `${Rt(i)} ${l("period.spokenTo")} ${Fn(s, i)}`
+    text: `${Fn(i)} – ${Fn(s)}`,
+    spoken: `${Rt(i)} ${l("period.spokenTo")} ${On(s, i)}`
   } : r.size === "custom" ? {
-    text: `${Ne(i)} – ${Ne(s)}`,
-    spoken: `${Rt(i)} ${l("period.spokenTo")} ${Fn(s, i)}`
+    text: `${Ae(i)} – ${Ae(s)}`,
+    spoken: `${Rt(i)} ${l("period.spokenTo")} ${On(s, i)}`
   } : {
-    text: Te(i) === Te(a) ? l("dateWord.today") : Ne(i),
+    text: Te(i) === Te(a) ? l("dateWord.today") : Ae(i),
     spoken: `${i.day} ${Et(i.month)} ${i.year}`
   };
 }
-function Dn(e) {
+function Fn(e) {
   return `${vt(e.day)}/${vt(e.month)}`;
 }
-function Fn(e, n) {
+function On(e, n) {
   return e.year !== n.year ? `${Rt(e)} ${e.year} ${n.year}` : e.month !== n.month ? `${Rt(e)} ${e.year}` : `${e.day} ${Et(e.month)} ${e.year}`;
 }
 const hn = [
@@ -8040,7 +8047,7 @@ const hn = [
   "day.4",
   "day.5",
   "day.6"
-], Fa = {
+], Oa = {
   1: "month.1",
   2: "month.2",
   3: "month.3",
@@ -8054,10 +8061,10 @@ const hn = [
   11: "month.11",
   12: "month.12"
 };
-function On(e) {
+function qn(e) {
   return e === void 0 ? { count: 0, attention: !1 } : typeof e == "number" ? { count: e, attention: !1 } : { count: 1, attention: e.attention === !0 };
 }
-function Oa({
+function qa({
   month: e,
   value: n,
   items: a,
@@ -8068,126 +8075,126 @@ function Oa({
   cellShape: d = "circle",
   today: m,
   collapsible: u = !1,
-  collapsed: f,
-  onCollapsedChange: h,
-  onChange: b,
-  className: g,
-  id: p,
+  collapsed: h,
+  onCollapsedChange: p,
+  onChange: g,
+  className: b,
+  id: f,
   style: x,
   ref: w,
   ...N
 }) {
-  const v = Ie(() => {
+  const v = Ee(() => {
     if (m !== void 0) {
-      const $ = /^(\d{4})-(\d{2})-(\d{2})$/.exec(m);
-      if ($) return { year: +$[1], month: +$[2], day: +$[3] };
+      const j = /^(\d{4})-(\d{2})-(\d{2})$/.exec(m);
+      if (j) return { year: +j[1], month: +j[2], day: +j[3] };
     }
     return Nt();
-  }, [m]), k = Ie(() => {
-    const $ = e.split("/");
-    if ($.length === 2) {
-      const T = Number.parseInt($[1], 10), V = Number.parseInt($[0], 10);
-      if (Number.isFinite(T) && Number.isFinite(V) && V >= 1 && V <= 12)
-        return { year: T, month: V };
+  }, [m]), k = Ee(() => {
+    const j = e.split("/");
+    if (j.length === 2) {
+      const Z = Number.parseInt(j[1], 10), I = Number.parseInt(j[0], 10);
+      if (Number.isFinite(Z) && Number.isFinite(I) && I >= 1 && I <= 12)
+        return { year: Z, month: I };
     }
     return { year: v.year, month: v.month };
-  }, [e, v.year, v.month]), A = Ie(
+  }, [e, v.year, v.month]), A = Ee(
     () => Pl(k.year, k.month, s),
     [k.year, k.month, s]
-  ), y = o === "single" && typeof n == "string" ? n : void 0, M = o === "range" && n !== void 0 && typeof n != "string" ? n : void 0, [S, P] = C(!1), B = f ?? S, j = ($) => {
-    f === void 0 && P($), h?.($);
-  }, _ = y ?? M?.start ?? void 0, I = Ie(() => {
-    const $ = _ ?? Ne(v);
-    return A.findIndex((T) => T.some((V) => V !== null && V.date === $));
-  }, [A, _, v]), F = A.flat().find(($) => $ !== null)?.date, D = [
+  ), y = o === "single" && typeof n == "string" ? n : void 0, P = o === "range" && n !== void 0 && typeof n != "string" ? n : void 0, [S, M] = C(!1), B = h ?? S, H = (j) => {
+    h === void 0 && M(j), p?.(j);
+  }, _ = y ?? P?.start ?? void 0, F = Ee(() => {
+    const j = _ ?? Ae(v);
+    return A.findIndex((Z) => Z.some((I) => I !== null && I.date === j));
+  }, [A, _, v]), V = A.flat().find((j) => j !== null)?.date, G = [
     "mds-month-grid",
     `mds-month-grid--${o}`,
     `mds-month-grid--${d}`,
     u ? "mds-month-grid--collapsible" : "",
     B ? "mds-month-grid--collapsed" : "",
-    g
-  ].filter(Boolean).join(" "), O = l("month.srGrid", { month: l(Fa[k.month]), year: k.year }), z = ($) => {
+    b
+  ].filter(Boolean).join(" "), E = l("month.srGrid", { month: l(Oa[k.month]), year: k.year }), q = (j) => {
     if (o === "single") {
-      b?.($.date);
+      g?.(j.date);
       return;
     }
     if (o === "range") {
-      if (M === void 0 || M.start === void 0 || M.end !== void 0) {
-        b?.({ start: $.date });
+      if (P === void 0 || P.start === void 0 || P.end !== void 0) {
+        g?.({ start: j.date });
         return;
       }
-      if (qe($.date) <= qe(M.start)) {
-        b?.({ start: $.date });
+      if (qe(j.date) <= qe(P.start)) {
+        g?.({ start: j.date });
         return;
       }
-      b?.({ start: M.start, end: $.date });
+      g?.({ start: P.start, end: j.date });
     }
   };
   return /* @__PURE__ */ c(
     "div",
     {
       ref: w,
-      id: p,
+      id: f,
       style: x,
-      className: D,
+      className: G,
       role: "grid",
-      "aria-label": O,
+      "aria-label": E,
       "data-month": `${String(k.month).padStart(2, "0")}/${k.year}`,
-      onKeyDown: o === "view" ? void 0 : ($) => Cl($),
+      onKeyDown: o === "view" ? void 0 : (j) => Cl(j),
       "data-ds-check": "month-grid",
       ...N,
       children: [
-        /* @__PURE__ */ t("div", { className: "mds-month-days", role: "row", children: hn.map(($, T) => /* @__PURE__ */ t("span", { className: "mds-month-day-name mds-type-micro", role: "columnheader", children: l(hn[(T + s) % 7]) }, T)) }),
+        /* @__PURE__ */ t("div", { className: "mds-month-days", role: "row", children: hn.map((j, Z) => /* @__PURE__ */ t("span", { className: "mds-month-day-name mds-type-micro", role: "columnheader", children: l(hn[(Z + s) % 7]) }, Z)) }),
         /* @__PURE__ */ t(
           "div",
           {
             className: "mds-month-body",
-            ...B ? { "data-collapsed-week": I } : {},
-            children: (B ? [A[I >= 0 ? I : 0]] : A).map(
-              ($, T) => /* @__PURE__ */ t(
+            ...B ? { "data-collapsed-week": F } : {},
+            children: (B ? [A[F >= 0 ? F : 0]] : A).map(
+              (j, Z) => /* @__PURE__ */ t(
                 "div",
                 {
                   className: ["mds-month-week", B ? "mds-month-week--collapsed" : ""].filter(Boolean).join(" "),
                   role: "row",
-                  style: B && T === 0 && I > 0 ? { transform: "translateY(0)" } : void 0,
-                  children: $.map((V, X) => {
-                    if (!V)
-                      return /* @__PURE__ */ t("span", { className: "mds-month-cell mds-month-cell--empty", role: "gridcell" }, X);
-                    const re = V.date === F;
+                  style: B && Z === 0 && F > 0 ? { transform: "translateY(0)" } : void 0,
+                  children: j.map((I, U) => {
+                    if (!I)
+                      return /* @__PURE__ */ t("span", { className: "mds-month-cell mds-month-cell--empty", role: "gridcell" }, U);
+                    const ne = I.date === V;
                     return /* @__PURE__ */ t(
                       Sl,
                       {
-                        day: V,
-                        selected: y === V.date,
-                        rangeStart: M?.start === V.date,
-                        rangeEnd: M?.end === V.date,
-                        inRange: M?.start !== void 0 && M?.end !== void 0 && qe(M.start) <= qe(V.date) && qe(V.date) <= qe(M.end),
-                        count: On(a?.[V.date]).count,
-                        attention: On(a?.[V.date]).attention,
+                        day: I,
+                        selected: y === I.date,
+                        rangeStart: P?.start === I.date,
+                        rangeEnd: P?.end === I.date,
+                        inRange: P?.start !== void 0 && P?.end !== void 0 && qe(P.start) <= qe(I.date) && qe(I.date) <= qe(P.end),
+                        count: qn(a?.[I.date]).count,
+                        attention: qn(a?.[I.date]).attention,
                         cellShape: d,
                         collapsed: B,
-                        disabled: r !== void 0 && qe(V.date) < qe(r) || i !== void 0 && qe(V.date) > qe(i),
-                        focusable: re,
+                        disabled: r !== void 0 && qe(I.date) < qe(r) || i !== void 0 && qe(I.date) > qe(i),
+                        focusable: ne,
                         mode: o,
-                        isToday: Te(V) === Te(v),
-                        onPick: z
+                        isToday: Te(I) === Te(v),
+                        onPick: q
                       },
-                      V.date
+                      I.date
                     );
                   })
                 },
-                T
+                Z
               )
             )
           }
         ),
-        u ? /* @__PURE__ */ t(Al, { collapsed: B, onToggle: () => j(!B) }) : null
+        u ? /* @__PURE__ */ t(Al, { collapsed: B, onToggle: () => H(!B) }) : null
       ]
     }
   );
 }
 function Al({ collapsed: e, onToggle: n }) {
-  const { isPressed: a, pressProps: r } = U({ onPress: n }), i = l(e ? "month.expandToMonth" : "month.collapseToWeek");
+  const { isPressed: a, pressProps: r } = W({ onPress: n }), i = l(e ? "month.expandToMonth" : "month.collapseToWeek");
   return /* @__PURE__ */ t(
     "button",
     {
@@ -8215,24 +8222,24 @@ function Sl({
   cellShape: d,
   collapsed: m,
   disabled: u,
-  focusable: f,
-  mode: h,
-  isToday: b,
-  onPick: g
+  focusable: h,
+  mode: p,
+  isToday: g,
+  onPick: b
 }) {
-  const p = h !== "view" && !u, { isPressed: x, pressProps: w } = U({
-    onPress: () => g(e),
-    disabled: !p
-  }), N = d === "square", v = d === "plain", k = N ? 1 : s, A = Ml(e, b, s, o, N), y = [
+  const f = p !== "view" && !u, { isPressed: x, pressProps: w } = W({
+    onPress: () => b(e),
+    disabled: !f
+  }), N = d === "square", v = d === "plain", k = N ? 1 : s, A = Ml(e, g, s, o, N), y = [
     "mds-month-cell-button",
     m ? "mds-month-cell-button--weekstrip" : "",
     n || a || r ? "mds-month-cell-button--selected" : "",
     i ? "mds-month-cell-button--in-range" : "",
     a ? "mds-month-cell-button--range-start" : "",
     r ? "mds-month-cell-button--range-end" : "",
-    b ? "mds-month-cell-button--today" : "",
+    g ? "mds-month-cell-button--today" : "",
     x ? "mds-month-cell-button--pressed" : ""
-  ].filter(Boolean).join(" "), M = v && k < 1 ? null : /* @__PURE__ */ c(
+  ].filter(Boolean).join(" "), P = v && k < 1 ? null : /* @__PURE__ */ c(
     "span",
     {
       className: [
@@ -8253,16 +8260,16 @@ function Sl({
       {
         className: [
           "mds-month-mark-number",
-          b ? "mds-strong-line" : "mds-type-body"
+          g ? "mds-strong-line" : "mds-type-body"
         ].join(" "),
         children: e.day
       }
     ),
-    M
+    P
   ] }) : v ? /* @__PURE__ */ t("span", { className: "mds-month-mark mds-month-mark--plain", children: /* @__PURE__ */ t("span", { className: "mds-month-mark-number mds-type-body", children: e.day }) }) : /* @__PURE__ */ t("span", { className: "mds-month-mark", children: /* @__PURE__ */ t("span", { className: "mds-month-mark-number mds-type-body", children: e.day }) });
-  return /* @__PURE__ */ t("span", { className: "mds-month-cell", role: "gridcell", "aria-selected": n || a || r || i ? !0 : void 0, children: h === "view" ? /* @__PURE__ */ c("span", { className: "mds-month-cell-static", "data-day": e.date, children: [
+  return /* @__PURE__ */ t("span", { className: "mds-month-cell", role: "gridcell", "aria-selected": n || a || r || i ? !0 : void 0, children: p === "view" ? /* @__PURE__ */ c("span", { className: "mds-month-cell-static", "data-day": e.date, children: [
     S,
-    N ? null : M
+    N ? null : P
   ] }) : /* @__PURE__ */ c(
     "button",
     {
@@ -8270,21 +8277,21 @@ function Sl({
       className: y,
       "aria-label": A,
       disabled: u,
-      tabIndex: f ? 0 : -1,
+      tabIndex: h ? 0 : -1,
       "data-day": e.date,
-      ...p ? w : {},
+      ...f ? w : {},
       children: [
         S,
-        N ? null : M
+        N ? null : P
       ]
     }
   ) });
 }
 function Pl(e, n, a) {
-  const r = Bn(e, n), i = (new Date(Date.UTC(e, n - 1, 1)).getUTCDay() - a + 7) % 7, s = [];
+  const r = Cn(e, n), i = (new Date(Date.UTC(e, n - 1, 1)).getUTCDay() - a + 7) % 7, s = [];
   for (let d = 0; d < i; d += 1) s.push(null);
   for (let d = 1; d <= r; d += 1)
-    s.push({ year: e, month: n, day: d, date: Ne({ year: e, month: n, day: d }) });
+    s.push({ year: e, month: n, day: d, date: Ae({ year: e, month: n, day: d }) });
   for (; s.length % 7 !== 0; ) s.push(null);
   const o = [];
   for (let d = 0; d < s.length; d += 7) o.push(s.slice(d, d + 7));
@@ -8293,10 +8300,10 @@ function Pl(e, n, a) {
 function Ml(e, n, a, r = !1, i = !1) {
   let s = l("month.srCell", {
     day: e.day,
-    month: l(Fa[e.month]),
+    month: l(Oa[e.month]),
     weekday: l(hn[Bl(e)])
   });
-  return n && (s = l("month.srCellToday", { name: s, today: l("dateWord.today") })), i && r ? l("month.srCellAttention", { name: s }) : (a > 0 && (s = l("month.srCellCount", { name: s, counted: Ot(a, kn.dayItems) })), s);
+  return n && (s = l("month.srCellToday", { name: s, today: l("dateWord.today") })), i && r ? l("month.srCellAttention", { name: s }) : (a > 0 && (s = l("month.srCellCount", { name: s, counted: Ot(a, vn.dayItems) })), s);
 }
 function Bl(e) {
   return new Date(Date.UTC(e.year, e.month - 1, e.day)).getUTCDay();
@@ -8308,7 +8315,7 @@ function Cl(e) {
   const a = Hl(n.dataset.day);
   if (!a) return;
   e.preventDefault();
-  const r = e.key === "ArrowRight" ? -1 : e.key === "ArrowLeft" ? 1 : e.key === "ArrowUp" ? -7 : 7, i = Ne(nt(Te(a) + r)), s = e.currentTarget.querySelector(`button[data-day="${i}"]`);
+  const r = e.key === "ArrowRight" ? -1 : e.key === "ArrowLeft" ? 1 : e.key === "ArrowUp" ? -7 : 7, i = Ae(nt(Te(a) + r)), s = e.currentTarget.querySelector(`button[data-day="${i}"]`);
   s && !s.disabled && s.focus();
 }
 function Hl(e) {
@@ -8318,7 +8325,7 @@ function Hl(e) {
   if (!(!Number.isFinite(a) || !Number.isFinite(r) || !Number.isFinite(i)))
     return { year: i, month: r, day: a };
 }
-const xm = [
+const Nm = [
   "default",
   "month-data",
   "today-ring",
@@ -8346,23 +8353,23 @@ function Xe({
   caption: d,
   onRetry: m,
   leadingContent: u,
-  leading: f = !0,
-  trailing: h,
-  className: b,
-  id: g,
-  style: p,
+  leading: h = !0,
+  trailing: p,
+  className: g,
+  id: b,
+  style: f,
   ref: x,
   ...w
 }) {
   const N = Hr(), v = N.keyboardHeight > 0 ? {
     bottom: `calc(${N.keyboardHeight}px + env(safe-area-inset-bottom))`
-  } : void 0, k = ["mds-action-bar", f ? "mds-action-bar--more" : "", b].filter(Boolean).join(" ");
+  } : void 0, k = ["mds-action-bar", h ? "mds-action-bar--more" : "", g].filter(Boolean).join(" ");
   return /* @__PURE__ */ c(
     "div",
     {
       ref: x,
-      id: g,
-      style: { ...v, ...p },
+      id: b,
+      style: { ...v, ...f },
       className: k,
       role: "group",
       "aria-label": e,
@@ -8370,14 +8377,14 @@ function Xe({
       ...w,
       children: [
         u ? /* @__PURE__ */ t("div", { className: "mds-action-bar-info", children: u }) : null,
-        d ? m ? /* @__PURE__ */ t(ke, { variant: "text", onPress: m, className: "mds-action-bar-secondary", children: d }) : (
+        d ? m ? /* @__PURE__ */ t(ve, { variant: "text", onPress: m, className: "mds-action-bar-secondary", children: d }) : (
           /* #40: caption without onRetry is INFORMATION — the text
              Button's own look, but never a focusable dead button
              (the #39 trap). */
           /* @__PURE__ */ t("span", { className: "mds-action-bar-caption", children: d })
         ) : null,
         /* @__PURE__ */ t(
-          ke,
+          ve,
           {
             variant: "primary",
             onPress: n,
@@ -8386,7 +8393,7 @@ function Xe({
             onSaveShown: i,
             disabled: s,
             "aria-describedby": o,
-            leading: h,
+            leading: p,
             className: "mds-action-bar-primary",
             children: e
           }
@@ -8395,7 +8402,7 @@ function Xe({
     }
   );
 }
-const ym = [
+const Am = [
   "default",
   "pressed",
   "focused",
@@ -8405,7 +8412,7 @@ const ym = [
   "scrolledToEnd",
   "keyboardOpen"
 ];
-function Cn({
+function Hn({
   leading: e,
   value: n,
   onChange: a,
@@ -8417,8 +8424,8 @@ function Cn({
   ref: m,
   ...u
 }) {
-  let f = e;
-  return e.length > 4 && (process.env.NODE_ENV !== "production" && console.warn("SegmentedControl: at most four segments render (MANAGE 3.8) — the rest are cut. Long or field-revealing choices belong to Radio."), f = e.slice(0, 4)), /* @__PURE__ */ t(
+  let h = e;
+  return e.length > 4 && (process.env.NODE_ENV !== "production" && console.warn("SegmentedControl: at most four segments render (MANAGE 3.8) — the rest are cut. Long or field-revealing choices belong to Radio."), h = e.slice(0, 4)), /* @__PURE__ */ t(
     "div",
     {
       ref: m,
@@ -8429,15 +8436,15 @@ function Cn({
       "aria-label": i,
       "data-ds-check": "segmented-control",
       ...u,
-      children: f.map((h) => /* @__PURE__ */ t(
+      children: h.map((p) => /* @__PURE__ */ t(
         Tl,
         {
-          segment: h,
-          selected: h.value === n,
-          disabled: r || h.disabled === !0,
+          segment: p,
+          selected: p.value === n,
+          disabled: r || p.disabled === !0,
           onChange: a
         },
-        h.value
+        p.value
       ))
     }
   );
@@ -8448,7 +8455,7 @@ function Tl({
   disabled: a,
   onChange: r
 }) {
-  const { isPressed: i, pressProps: s } = U({ onPress: () => r(e.value), disabled: a }), o = [
+  const { isPressed: i, pressProps: s } = W({ onPress: () => r(e.value), disabled: a }), o = [
     "mds-segmented-segment",
     n ? "mds-segmented-segment--selected" : "",
     i ? "mds-segmented-segment--pressed" : ""
@@ -8470,7 +8477,7 @@ function Tl({
     }
   );
 }
-const wm = [
+const Sm = [
   "default",
   "selected",
   "pressed",
@@ -8479,10 +8486,10 @@ const wm = [
   "threeSegments",
   "fourSegments",
   "withIcon"
-], qa = ["day", "week", "month"];
+], za = ["day", "week", "month"];
 function jl({
   value: e,
-  items: n = qa,
+  items: n = za,
   max: a,
   weekStart: r = 0,
   today: i,
@@ -8491,22 +8498,22 @@ function jl({
   className: d,
   id: m,
   style: u,
-  ref: f,
-  ...h
+  ref: h,
+  ...p
 }) {
-  const [b, g] = C(!1), p = Yt(e, r), x = Ie(() => {
+  const [g, b] = C(!1), f = Gt(e, r), x = Ee(() => {
     if (i !== void 0) {
       const S = /^(\d{4})-(\d{2})-(\d{2})$/.exec(i);
       if (S) return { year: +S[1], month: +S[2], day: +S[3] };
     }
     return Nt();
-  }, [i]), w = Da(p, r, x), N = _n(p, r, 1), v = Ue(a), k = v !== void 0 && Te(It(N)) > Te(v), A = p.size === "day" || p.size === "week" || p.size === "month" ? wl(p.size, r, x) : void 0, y = A !== void 0 && !Nl(p, A), M = ["mds-period-switcher", d].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("div", { ref: f, id: m, style: u, className: M, "data-size": p.size, "data-ds-check": "period-switcher", ...h, children: [
+  }, [i]), w = Fa(f, r, x), N = Dn(f, r, 1), v = Ue(a), k = v !== void 0 && Te(It(N)) > Te(v), A = f.size === "day" || f.size === "week" || f.size === "month" ? wl(f.size, r, x) : void 0, y = A !== void 0 && !Nl(f, A), P = ["mds-period-switcher", d].filter(Boolean).join(" ");
+  return /* @__PURE__ */ c("div", { ref: h, id: m, style: u, className: P, "data-size": f.size, "data-ds-check": "period-switcher", ...p, children: [
     /* @__PURE__ */ t(
       ye,
       {
-        label: l(qn(p.size, -1)),
-        onPress: () => o?.(_n(p, r, -1)),
+        label: l(zn(f.size, -1)),
+        onPress: () => o?.(Dn(f, r, -1)),
         children: /* @__PURE__ */ t(ut, {})
       }
     ),
@@ -8515,20 +8522,20 @@ function jl({
       {
         name: l("period.srName", { spoken: w.spoken }),
         text: w.text,
-        onOpen: () => g(!0)
+        onOpen: () => b(!0)
       }
     ),
     /* @__PURE__ */ t(
       ye,
       {
-        label: l(qn(p.size, 1)),
+        label: l(zn(f.size, 1)),
         onPress: () => o?.(N),
         disabled: k,
         children: /* @__PURE__ */ t(at, { size: 24 })
       }
     ),
     y && A ? /* @__PURE__ */ t(
-      ke,
+      ve,
       {
         variant: "secondary",
         mode: "canvas",
@@ -8536,21 +8543,21 @@ function jl({
         className: "mds-period-jump",
         "data-ds-exempt": "",
         onPress: () => o?.(A),
-        children: l(El(p.size))
+        children: l(El(f.size))
       }
     ) : null,
     s,
     /* @__PURE__ */ t("span", { className: "mds-visually-hidden", "aria-live": "polite", children: w.spoken }),
-    b && n.length > 1 ? /* @__PURE__ */ t(
+    g && n.length > 1 ? /* @__PURE__ */ t(
       $l,
       {
-        value: p,
+        value: f,
         items: n,
         weekStart: r,
         onResize: (S) => {
-          o?.(S), g(!1);
+          o?.(S), b(!1);
         },
-        onDismiss: () => g(!1)
+        onDismiss: () => b(!1)
       }
     ) : null
   ] });
@@ -8560,18 +8567,18 @@ function Zl({
   text: n,
   onOpen: a
 }) {
-  const { isPressed: r, pressProps: i } = U({ onPress: a }), s = [
+  const { isPressed: r, pressProps: i } = W({ onPress: a }), s = [
     "mds-period-label",
     "mds-period-label--button",
     r ? "mds-period-label--pressed" : ""
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ c("button", { type: "button", className: s, "aria-label": e, ...i, children: [
-    /* @__PURE__ */ t("span", { className: "mds-period-label-text mds-type-label-strong", children: se({ text: n }) }, n),
+    /* @__PURE__ */ t("span", { className: "mds-period-label-text mds-type-label-strong", children: de({ text: n }) }, n),
     /* @__PURE__ */ t(ht, { size: 16, className: "mds-period-label-icon" })
   ] });
 }
 function Ll({ text: e }) {
-  return /* @__PURE__ */ t("span", { className: "mds-period-label", children: /* @__PURE__ */ t("span", { className: "mds-period-label-text mds-type-label-strong", children: se({ text: e }) }, e) });
+  return /* @__PURE__ */ t("span", { className: "mds-period-label", children: /* @__PURE__ */ t("span", { className: "mds-period-label-text mds-type-label-strong", children: de({ text: e }) }, e) });
 }
 function $l({
   value: e,
@@ -8580,19 +8587,19 @@ function $l({
   onResize: r,
   onDismiss: i
 }) {
-  const [s, o] = C(!1), d = qa.filter((m) => n.includes(m)).map((m) => ({
+  const [s, o] = C(!1), d = za.filter((m) => n.includes(m)).map((m) => ({
     value: m,
     label: l(Il(m))
   }));
   return /* @__PURE__ */ c(xe, { label: l("period.sheetTitle"), onDismiss: i, children: [
     d.length > 1 ? /* @__PURE__ */ t(
-      Cn,
+      Hn,
       {
         label: l("period.sizeGroup"),
         leading: d,
         value: e.size === "custom" ? "" : e.size,
         onChange: (m) => {
-          r(Yt({ size: m, start: e.start }, a));
+          r(Gt({ size: m, start: e.start }, a));
         }
       }
     ) : null,
@@ -8602,7 +8609,7 @@ function $l({
   ] });
 }
 function Vl({ armed: e, onArm: n }) {
-  const { isPressed: a, pressProps: r } = U({ onPress: n }), i = [
+  const { isPressed: a, pressProps: r } = W({ onPress: n }), i = [
     "mds-period-custom",
     e ? "mds-period-custom--armed" : "",
     a ? "mds-period-custom--pressed" : ""
@@ -8612,13 +8619,13 @@ function Vl({ armed: e, onArm: n }) {
 function Il(e) {
   return e === "day" ? "period.day" : e === "week" ? "period.week" : e === "month" ? "period.month" : "period.custom";
 }
-function qn(e, n) {
+function zn(e, n) {
   return e === "day" ? n === -1 ? "period.srDayPrev" : "period.srDayNext" : e === "week" ? n === -1 ? "period.srWeekPrev" : "period.srWeekNext" : e === "month" ? n === -1 ? "period.srMonthPrev" : "period.srMonthNext" : n === -1 ? "period.srCustomPrev" : "period.srCustomNext";
 }
 function El(e) {
   return e === "week" ? "period.thisWeek" : e === "month" ? "period.thisMonth" : "period.today";
 }
-const Nm = [
+const Pm = [
   "default",
   "month-current",
   "stepped-back",
@@ -8630,7 +8637,7 @@ const Nm = [
   "month-only",
   "trailing-tile"
 ];
-function za({ label: e, value: n, min: a, max: r, onChange: i, onDismiss: s }) {
+function Wa({ label: e, value: n, min: a, max: r, onChange: i, onDismiss: s }) {
   const [o, d] = C(() => {
     const u = Ue(n) ?? Nt();
     return { size: "month", start: `01/${String(u.month).padStart(2, "0")}/${u.year}` };
@@ -8638,7 +8645,7 @@ function za({ label: e, value: n, min: a, max: r, onChange: i, onDismiss: s }) {
   return /* @__PURE__ */ c(xe, { label: e, onDismiss: s, children: [
     /* @__PURE__ */ t(jl, { items: ["month"], value: o, onChange: d }),
     /* @__PURE__ */ t(
-      Oa,
+      qa,
       {
         className: "mds-date-sheet-grid",
         month: m,
@@ -8657,7 +8664,7 @@ function Rl(e, n) {
   const a = Ue(e);
   return a ? `${String(a.month).padStart(2, "0")}/${a.year}` === n : !1;
 }
-function Am({
+function Mm({
   label: e,
   value: n,
   min: a,
@@ -8668,17 +8675,17 @@ function Am({
   state: d = "idle",
   className: m,
   id: u,
-  style: f,
-  ref: h,
-  ...b
+  style: h,
+  ref: p,
+  ...g
 }) {
-  const [g, p] = C(!1), x = [
+  const [b, f] = C(!1), x = [
     "mds-date-field",
     d === "error" ? "mds-date-field--error" : "",
     o ? "mds-date-field--disabled" : "",
     m
-  ].filter(Boolean).join(" "), w = n !== void 0 ? Da({ size: "day", start: n }, 0).spoken : void 0, N = w !== void 0 ? l("datePicker.srName", { label: e, date: w }) : e;
-  return /* @__PURE__ */ c("span", { ref: h, id: u, style: f, className: x, "data-ds-check": "date-picker", ...b, children: [
+  ].filter(Boolean).join(" "), w = n !== void 0 ? Fa({ size: "day", start: n }, 0).spoken : void 0, N = w !== void 0 ? l("datePicker.srName", { label: e, date: w }) : e;
+  return /* @__PURE__ */ c("span", { ref: p, id: u, style: h, className: x, "data-ds-check": "date-picker", ...g, children: [
     /* @__PURE__ */ t("span", { className: "mds-date-field-label mds-type-label", children: e }),
     /* @__PURE__ */ t(
       _l,
@@ -8687,24 +8694,24 @@ function Am({
         text: n,
         disabled: o,
         error: d === "error",
-        onOpen: () => p(!0),
+        onOpen: () => f(!0),
         hasValue: n !== void 0,
         optional: s,
         onClearValue: () => i?.(void 0)
       }
     ),
     d === "error" ? /* @__PURE__ */ t("span", { className: "mds-date-field-error mds-type-caption", children: l("dateQuick.choose") }) : null,
-    g ? /* @__PURE__ */ t(
-      za,
+    b ? /* @__PURE__ */ t(
+      Wa,
       {
         label: e,
         value: n,
         min: a,
         max: r,
         onChange: (v) => {
-          i?.(v), p(!1);
+          i?.(v), f(!1);
         },
-        onDismiss: () => p(!1)
+        onDismiss: () => f(!1)
       }
     ) : null
   ] });
@@ -8719,7 +8726,7 @@ function _l({
   optional: o,
   onClearValue: d
 }) {
-  const { isPressed: m, pressProps: u } = U({ onPress: i, disabled: a }), f = [
+  const { isPressed: m, pressProps: u } = W({ onPress: i, disabled: a }), h = [
     "mds-text-field-input",
     "mds-picker-field-box",
     m ? "mds-picker-field-box--pressed" : "",
@@ -8730,14 +8737,14 @@ function _l({
       "button",
       {
         type: "button",
-        className: f,
+        className: h,
         "aria-label": e,
         disabled: a,
         ...u,
         children: [
           n ? (
             // R3 (check 21): the field's date («30/11/2026») isolated LTR.
-            /* @__PURE__ */ t("span", { className: "mds-date-field-text", children: se({ text: n }) })
+            /* @__PURE__ */ t("span", { className: "mds-date-field-text", children: de({ text: n }) })
           ) : /* @__PURE__ */ t("span", { className: "mds-date-field-text mds-date-field-text--empty" }),
           /* @__PURE__ */ t(qt, { size: 20, className: "mds-date-field-icon" })
         ]
@@ -8746,7 +8753,7 @@ function _l({
     o && s ? /* @__PURE__ */ t(ye, { label: l("sr.clear"), disabled: a, onPress: d, children: /* @__PURE__ */ t(Qe, { size: 20 }) }) : null
   ] });
 }
-const Sm = [
+const Bm = [
   "default",
   "empty",
   "chosen",
@@ -8764,7 +8771,7 @@ function Xt(e) {
   const a = Number.parseInt(n[0], 10), r = Number.parseInt(n[1], 10), i = Number.parseInt(n[2], 10);
   return !Number.isFinite(a) || !Number.isFinite(r) || !Number.isFinite(i) ? Number.NaN : i * 1e4 + r * 100 + a;
 }
-function Pm({
+function Cm({
   label: e,
   value: n,
   items: a,
@@ -8775,13 +8782,13 @@ function Pm({
   state: d = "idle",
   className: m,
   id: u,
-  style: f,
-  ref: h,
-  ...b
+  style: h,
+  ref: p,
+  ...g
 }) {
-  const [g, p] = C(!1), x = a.some((k) => k.value === n), w = n !== void 0 && !x ? n : void 0, N = (k) => {
-    const A = Xt(k), y = Xt(r), M = Xt(i);
-    return !!(Number.isFinite(A) && Number.isFinite(y) && A < y || Number.isFinite(A) && Number.isFinite(M) && A > M);
+  const [b, f] = C(!1), x = a.some((k) => k.value === n), w = n !== void 0 && !x ? n : void 0, N = (k) => {
+    const A = Xt(k), y = Xt(r), P = Xt(i);
+    return !!(Number.isFinite(A) && Number.isFinite(y) && A < y || Number.isFinite(A) && Number.isFinite(P) && A > P);
   }, v = [
     "mds-date-quick",
     d === "error" ? "mds-date-quick--error" : "",
@@ -8790,15 +8797,15 @@ function Pm({
   return /* @__PURE__ */ c(
     "div",
     {
-      ref: h,
+      ref: p,
       id: u,
-      style: f,
+      style: h,
       className: v,
       role: "radiogroup",
       "aria-label": e,
       "data-value": n ?? "",
       "data-ds-check": "date-quick-chips",
-      ...b,
+      ...g,
       children: [
         /* @__PURE__ */ c("div", { className: "mds-date-quick-row", children: [
           a.map((k) => /* @__PURE__ */ t(
@@ -8817,22 +8824,22 @@ function Pm({
               customDate: w,
               disabled: o,
               onChange: s,
-              onOpenSheet: () => p(!0)
+              onOpenSheet: () => f(!0)
             }
           )
         ] }),
         d === "error" ? /* @__PURE__ */ t("span", { className: "mds-date-quick-error mds-type-caption", children: l("dateQuick.choose") }) : null,
-        g ? /* @__PURE__ */ t(
-          za,
+        b ? /* @__PURE__ */ t(
+          Wa,
           {
             label: l("dateQuick.other"),
             value: w,
             min: r,
             max: i,
             onChange: (k) => {
-              s?.(k), p(!1);
+              s?.(k), f(!1);
             },
-            onDismiss: () => p(!1)
+            onDismiss: () => f(!1)
           }
         ) : null
       ]
@@ -8845,7 +8852,7 @@ function Dl({
   disabled: a,
   onChange: r
 }) {
-  const { isPressed: i, pressProps: s } = U({ onPress: () => r?.(e.value), disabled: a }), o = [
+  const { isPressed: i, pressProps: s } = W({ onPress: () => r?.(e.value), disabled: a }), o = [
     "mds-filter-chip",
     "mds-date-quick-chip",
     n ? "mds-filter-chip--selected" : "",
@@ -8875,7 +8882,7 @@ function Fl({
   onChange: a,
   onOpenSheet: r
 }) {
-  const i = e !== void 0, { isPressed: s, pressProps: o } = U({
+  const i = e !== void 0, { isPressed: s, pressProps: o } = W({
     onPress: () => i ? a?.(e) : r(),
     disabled: n
   }), d = [
@@ -8898,7 +8905,7 @@ function Fl({
       ...o,
       children: i ? /* @__PURE__ */ c(J, { children: [
         /* @__PURE__ */ t($e, { size: 16, className: "mds-filter-chip-check" }),
-        /* @__PURE__ */ t("span", { className: "mds-filter-chip-label mds-date-quick-chip-date", children: se({ text: e }) })
+        /* @__PURE__ */ t("span", { className: "mds-filter-chip-label mds-date-quick-chip-date", children: de({ text: e }) })
       ] }) : /* @__PURE__ */ c(J, { children: [
         /* @__PURE__ */ t(qt, { size: 16, className: "mds-date-quick-chip-icon" }),
         /* @__PURE__ */ t("span", { className: "mds-filter-chip-label", children: l("dateQuick.other") })
@@ -8906,7 +8913,7 @@ function Fl({
     }
   );
 }
-const Mm = [
+const Hm = [
   "default",
   "selected",
   "custom-date",
@@ -8917,15 +8924,15 @@ const Mm = [
 function Ol(e) {
   return e < 10 ? `0${e}` : String(e);
 }
-function Wa(e) {
+function Ua(e) {
   const n = Math.max(0, Math.min(1439, Math.round(e))), a = Math.floor(n / 60), r = n % 60, i = a < 12, o = `${a % 12 === 0 ? 12 : a % 12}:${Ol(r)}`;
   return {
     text: `${o} ${l(i ? "time.am" : "time.pm")}`,
     spoken: `${o} ${l(i ? "time.amSpoken" : "time.pmSpoken")}`
   };
 }
-const zn = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-function Bm({
+const Wn = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+function Tm({
   label: e,
   value: n,
   step: a = 15,
@@ -8936,17 +8943,17 @@ function Bm({
   state: d = "idle",
   className: m,
   id: u,
-  style: f,
-  ref: h,
-  ...b
+  style: h,
+  ref: p,
+  ...g
 }) {
-  const [g, p] = C(!1), x = n !== void 0 ? Wa(n) : void 0, w = [
+  const [b, f] = C(!1), x = n !== void 0 ? Ua(n) : void 0, w = [
     "mds-time-field",
     d === "error" ? "mds-time-field--error" : "",
     o ? "mds-time-field--disabled" : "",
     m
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("span", { ref: h, id: u, style: f, className: w, "data-ds-check": "time-picker", ...b, children: [
+  return /* @__PURE__ */ c("span", { ref: p, id: u, style: h, className: w, "data-ds-check": "time-picker", ...g, children: [
     /* @__PURE__ */ t("span", { className: "mds-time-field-label mds-type-label", children: e }),
     /* @__PURE__ */ t(
       ql,
@@ -8955,13 +8962,13 @@ function Bm({
         formatted: x,
         disabled: o,
         error: d === "error",
-        onOpen: () => p(!0),
+        onOpen: () => f(!0),
         hasValue: n !== void 0,
         onClearValue: () => s?.(void 0)
       }
     ),
     d === "error" ? /* @__PURE__ */ t("span", { className: "mds-time-field-error mds-type-caption", children: l("timePicker.choose") }) : null,
-    g ? /* @__PURE__ */ t(
+    b ? /* @__PURE__ */ t(
       zl,
       {
         label: e,
@@ -8970,9 +8977,9 @@ function Bm({
         min: r,
         max: i,
         onApply: (N) => {
-          s?.(N), p(!1);
+          s?.(N), f(!1);
         },
-        onDismiss: () => p(!1)
+        onDismiss: () => f(!1)
       }
     ) : null
   ] });
@@ -8986,7 +8993,7 @@ function ql({
   hasValue: s,
   onClearValue: o
 }) {
-  const { isPressed: d, pressProps: m } = U({ onPress: i, disabled: a }), u = n ? l("timePicker.srName", { label: e, time: n.spoken }) : e, f = [
+  const { isPressed: d, pressProps: m } = W({ onPress: i, disabled: a }), u = n ? l("timePicker.srName", { label: e, time: n.spoken }) : e, h = [
     "mds-text-field-input",
     "mds-picker-field-box",
     d ? "mds-picker-field-box--pressed" : "",
@@ -8997,14 +9004,14 @@ function ql({
       "button",
       {
         type: "button",
-        className: f,
+        className: h,
         "aria-label": u,
         disabled: a,
         "data-ds-exempt": "",
         ...m,
         children: [
           n ? /* @__PURE__ */ t("span", { className: "mds-time-field-text", children: n.text }) : /* @__PURE__ */ t("span", { className: "mds-time-field-text mds-time-field-text--empty" }),
-          /* @__PURE__ */ t(Sn, { size: 20, className: "mds-time-field-icon" })
+          /* @__PURE__ */ t(Pn, { size: 20, className: "mds-time-field-icon" })
         ]
       }
     ),
@@ -9020,13 +9027,13 @@ function zl({
   onApply: s,
   onDismiss: o
 }) {
-  const [d, m] = C(n), [u, f] = C(n !== void 0 && n >= 720 ? "pm" : "am"), h = d !== void 0 ? Wa(d) : void 0, b = u === "am", g = Wl(a), p = (v) => (r === void 0 || v >= r) && (i === void 0 || v <= i), x = (v) => g.some((k) => p(Kt(v, k, b))), w = (v) => zn.some((k) => p(Kt(k, v, b))), N = () => {
+  const [d, m] = C(n), [u, h] = C(n !== void 0 && n >= 720 ? "pm" : "am"), p = d !== void 0 ? Ua(d) : void 0, g = u === "am", b = Wl(a), f = (v) => (r === void 0 || v >= r) && (i === void 0 || v <= i), x = (v) => b.some((k) => f(Kt(v, k, g))), w = (v) => Wn.some((k) => f(Kt(k, v, g))), N = () => {
     d !== void 0 && s(d);
   };
   return /* @__PURE__ */ c(xe, { variant: "form", label: e, onDismiss: o, children: [
-    /* @__PURE__ */ t("div", { className: "mds-picker-sheet-head", children: /* @__PURE__ */ t("span", { className: "mds-time-sheet-value mds-type-number-lg", children: h ? h.text : l("money.missing") }) }),
+    /* @__PURE__ */ t("div", { className: "mds-picker-sheet-head", children: /* @__PURE__ */ t("span", { className: "mds-time-sheet-value mds-type-number-lg", children: p ? p.text : l("money.missing") }) }),
     /* @__PURE__ */ t(
-      Cn,
+      Hn,
       {
         label: l("time.periodGroup"),
         leading: [
@@ -9035,17 +9042,17 @@ function zl({
         ],
         value: u,
         onChange: (v) => {
-          if (f(v === "pm" ? "pm" : "am"), d === void 0) return;
-          const k = Math.floor(d / 60), A = k % 12 === 0 ? 12 : k % 12, y = v === "pm" ? 12 : 0, M = A % 12 + y;
-          m(M * 60 + d % 60);
+          if (h(v === "pm" ? "pm" : "am"), d === void 0) return;
+          const k = Math.floor(d / 60), A = k % 12 === 0 ? 12 : k % 12, y = v === "pm" ? 12 : 0, P = A % 12 + y;
+          m(P * 60 + d % 60);
         }
       }
     ),
     /* @__PURE__ */ t(
-      Wn,
+      Un,
       {
         title: l("time.hour"),
-        options: zn.map((v) => ({
+        options: Wn.map((v) => ({
           value: String(v),
           label: String(v),
           disabled: !x(v)
@@ -9053,15 +9060,15 @@ function zl({
         selected: d === void 0 ? void 0 : String(Math.floor(d / 60) % 12 === 0 ? 12 : Math.floor(d / 60) % 12),
         onChange: (v) => {
           const k = Number.parseInt(v, 10), A = d === void 0 ? 0 : d % 60;
-          m(Kt(k, A, b));
+          m(Kt(k, A, g));
         }
       }
     ),
     /* @__PURE__ */ t(
-      Wn,
+      Un,
       {
         title: l("time.minutes"),
-        options: g.map((v) => ({
+        options: b.map((v) => ({
           value: String(v),
           label: v < 10 ? `0${v}` : String(v),
           disabled: !w(v)
@@ -9083,7 +9090,7 @@ function Wl(e) {
   const n = e > 0 && 60 % e === 0 ? e : 15;
   return Array.from({ length: 60 / n }, (a, r) => r * n);
 }
-function Wn({
+function Un({
   title: e,
   options: n,
   selected: a,
@@ -9107,7 +9114,7 @@ function Ul({
   selected: n,
   onChange: a
 }) {
-  const { isPressed: r, pressProps: i } = U({ onPress: () => a(e.value), disabled: e.disabled }), s = [
+  const { isPressed: r, pressProps: i } = W({ onPress: () => a(e.value), disabled: e.disabled }), s = [
     "mds-filter-chip",
     "mds-time-slot-chip",
     n ? "mds-filter-chip--selected" : "",
@@ -9129,7 +9136,7 @@ function Ul({
     }
   );
 }
-const Cm = [
+const jm = [
   "default",
   "empty",
   "chosen",
@@ -9138,18 +9145,18 @@ const Cm = [
   "disabled",
   "error"
 ];
-function Yl(e) {
+function Gl(e) {
   return e === 1 ? l("duration.hourOne") : e === 2 ? l("duration.hourTwo") : `${e} ${e >= 3 && e <= 10 ? l("duration.hourFew") : l("duration.hourMany")}`;
 }
-function Gl(e) {
+function Yl(e) {
   return e === 1 ? l("duration.minuteOne") : e === 2 ? l("duration.minuteTwo") : `${e} ${e >= 3 && e <= 10 ? l("duration.minuteFew") : l("duration.minuteMany")}`;
 }
 function pn(e) {
   const n = Math.max(0, Math.min(1440, Math.round(e))), a = Math.floor(n / 60), r = n % 60, i = [];
-  return a > 0 && i.push(Yl(a)), r === 30 && a > 0 ? i.push(l("duration.half")) : r > 0 && i.push(`${a > 0 ? l("duration.and") : ""}${Gl(r)}`), i.join(" ");
+  return a > 0 && i.push(Gl(a)), r === 30 && a > 0 ? i.push(l("duration.half")) : r > 0 && i.push(`${a > 0 ? l("duration.and") : ""}${Yl(r)}`), i.join(" ");
 }
 const Xl = [15, 30, 45, 60, 90, 120, 180, 240];
-function Hm({
+function Zm({
   label: e,
   value: n,
   min: a = 15,
@@ -9160,15 +9167,15 @@ function Hm({
   className: d,
   id: m,
   style: u,
-  ref: f,
-  ...h
+  ref: h,
+  ...p
 }) {
-  const [b, g] = C(!1), p = [
+  const [g, b] = C(!1), f = [
     "mds-duration-field",
     o ? "mds-duration-field--disabled" : "",
     d
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("span", { ref: f, id: m, style: u, className: p, "data-ds-check": "duration-picker", ...h, children: [
+  return /* @__PURE__ */ c("span", { ref: h, id: m, style: u, className: f, "data-ds-check": "duration-picker", ...p, children: [
     /* @__PURE__ */ t("span", { className: "mds-duration-field-label mds-type-label", children: e }),
     /* @__PURE__ */ t(
       Kl,
@@ -9176,12 +9183,12 @@ function Hm({
         label: e,
         text: n !== void 0 ? pn(n) : void 0,
         disabled: o,
-        onOpen: () => g(!0),
+        onOpen: () => b(!0),
         hasValue: n !== void 0,
         onClearValue: () => s?.(void 0)
       }
     ),
-    b ? /* @__PURE__ */ t(
+    g ? /* @__PURE__ */ t(
       Ql,
       {
         label: e,
@@ -9190,9 +9197,9 @@ function Hm({
         max: r,
         step: i,
         onApply: (x) => {
-          s?.(x), g(!1);
+          s?.(x), b(!1);
         },
-        onDismiss: () => g(!1)
+        onDismiss: () => b(!1)
       }
     ) : null
   ] });
@@ -9205,7 +9212,7 @@ function Kl({
   hasValue: i,
   onClearValue: s
 }) {
-  const { isPressed: o, pressProps: d } = U({ onPress: r, disabled: a }), m = n ? l("durationPicker.srName", { label: e, duration: n }) : e, u = [
+  const { isPressed: o, pressProps: d } = W({ onPress: r, disabled: a }), m = n ? l("durationPicker.srName", { label: e, duration: n }) : e, u = [
     "mds-text-field-input",
     "mds-picker-field-box",
     o ? "mds-picker-field-box--pressed" : ""
@@ -9238,26 +9245,26 @@ function Ql({
   const [d, m] = C(n), u = d !== void 0 ? pn(d) : void 0;
   return /* @__PURE__ */ c(xe, { label: e, onDismiss: o, children: [
     /* @__PURE__ */ t("div", { className: "mds-picker-sheet-head", children: /* @__PURE__ */ t("span", { className: "mds-duration-sheet-value mds-type-number-lg", children: u ?? l("money.missing") }) }),
-    /* @__PURE__ */ t("div", { className: "mds-duration-common", role: "radiogroup", "aria-label": l("duration.common"), children: Xl.map((f) => /* @__PURE__ */ t(
+    /* @__PURE__ */ t("div", { className: "mds-duration-common", role: "radiogroup", "aria-label": l("duration.common"), children: Xl.map((h) => /* @__PURE__ */ t(
       Jl,
       {
-        label: pn(f),
-        selected: d === f,
-        onChange: () => m(f)
+        label: pn(h),
+        selected: d === h,
+        onChange: () => m(h)
       },
-      f
+      h
     )) }),
     /* @__PURE__ */ c("div", { className: "mds-duration-other", children: [
       /* @__PURE__ */ t("span", { className: "mds-duration-other-title mds-type-label-strong", children: l("duration.other") }),
       /* @__PURE__ */ t(
-        Ea,
+        Ra,
         {
           label: l("duration.other"),
           value: d,
           min: a,
           max: r,
           step: i,
-          onChange: (f) => m(Math.min(Math.max(f, a), r))
+          onChange: (h) => m(Math.min(Math.max(h, a), r))
         }
       ),
       /* @__PURE__ */ t("span", { className: "mds-visually-hidden", "aria-live": "polite", children: u ?? "" }),
@@ -9279,7 +9286,7 @@ function Jl({
   selected: n,
   onChange: a
 }) {
-  const { isPressed: r, pressProps: i } = U({ onPress: a }), s = [
+  const { isPressed: r, pressProps: i } = W({ onPress: a }), s = [
     "mds-filter-chip",
     "mds-duration-common-chip",
     n ? "mds-filter-chip--selected" : "",
@@ -9299,7 +9306,7 @@ function Jl({
     }
   );
 }
-const Tm = [
+const Lm = [
   "default",
   "empty",
   "chosen",
@@ -9308,7 +9315,7 @@ const Tm = [
   "stepper-typing",
   "disabled"
 ];
-function Hn({
+function Tn({
   label: e,
   icon: n,
   trailing: a,
@@ -9335,8 +9342,8 @@ function Hn({
     }
   );
 }
-const jm = ["default", "withIcon", "withAction"], ed = {
-  done: Ca,
+const $m = ["default", "withIcon", "withAction"], ed = {
+  done: Ha,
   waiting: $i
 };
 function td(e) {
@@ -9355,19 +9362,19 @@ function He({
   id: d,
   style: m,
   ref: u,
-  ...f
+  ...h
 }) {
-  const h = i === "done" || i === "waiting" ? ed[i] : null, [b, g] = C(
+  const p = i === "done" || i === "waiting" ? ed[i] : null, [g, b] = C(
     r ? "loading" : "loaded"
-  ), [p, x] = C(r);
-  p !== r && (x(r), g(r ? "loading" : "loaded"));
-  const w = !!r && b !== "failed", N = s ? void 0 : a ? td(a) : void 0, v = [
+  ), [f, x] = C(r);
+  f !== r && (x(r), b(r ? "loading" : "loaded"));
+  const w = !!r && g !== "failed", N = s ? void 0 : a ? td(a) : void 0, v = [
     "mds-entity-mark",
     `mds-entity-mark--${e}`,
     n === "canvas" ? "mds-entity-mark--canvas" : "",
     o
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("span", { ref: u, id: d, style: m, className: v, "aria-hidden": "true", "data-ds-check": "entity-mark", ...f, children: [
+  return /* @__PURE__ */ c("span", { ref: u, id: d, style: m, className: v, "aria-hidden": "true", "data-ds-check": "entity-mark", ...h, children: [
     w ? /* @__PURE__ */ t(
       "img",
       {
@@ -9375,14 +9382,14 @@ function He({
         alt: "",
         draggable: !1,
         className: "mds-entity-mark-image",
-        onLoad: () => g("loaded"),
-        onError: () => g("failed")
+        onLoad: () => b("loaded"),
+        onError: () => b("failed")
       }
     ) : s ?? (N ? /* @__PURE__ */ t("span", { className: "mds-entity-mark-initial", children: N }) : null),
-    h ? /* @__PURE__ */ t("span", { className: "mds-entity-mark-badge", children: /* @__PURE__ */ t(h, { size: 14 }) }) : null
+    p ? /* @__PURE__ */ t("span", { className: "mds-entity-mark-badge", children: /* @__PURE__ */ t(p, { size: 14 }) }) : null
   ] });
 }
-const Zm = [
+const Vm = [
   "initial",
   "sizes",
   "fundTypes",
@@ -9391,22 +9398,22 @@ const Zm = [
   "withImage"
 ];
 function nd(e, n) {
-  if (n) return we.landed.reduced.hold + we.landed.reduced.fade;
-  const a = we.landed[e];
+  if (n) return Ne.landed.reduced.hold + Ne.landed.reduced.fade;
+  const a = Ne.landed[e];
   return a.hold + a.fade;
 }
 function ad(e, n, a) {
   const [r, i] = C(!1);
-  G(() => {
+  X(() => {
     if (typeof window.matchMedia != "function") return;
     const o = window.matchMedia("(prefers-reduced-motion: reduce)"), d = () => i(zt());
     return d(), o.addEventListener("change", d), () => o.removeEventListener("change", d);
   }, []);
-  const s = H(() => {
+  const s = T(() => {
   });
-  G(() => {
+  X(() => {
     s.current = a;
-  }, [a]), G(() => {
+  }, [a]), X(() => {
     if (!e) return;
     const o = nd(n, r), d = window.setTimeout(() => s.current(), o);
     return () => window.clearTimeout(d);
@@ -9424,7 +9431,7 @@ function ot(e) {
     n.target === n.currentTarget && (n.animationName === "mds-presence-enter" || n.animationName === "mds-presence-leave") && e?.();
   };
 }
-function Un(e) {
+function Gn(e) {
   return e != null && typeof e != "string";
 }
 function Ke({
@@ -9438,27 +9445,27 @@ function Ke({
   selected: d = !1,
   onPress: m,
   landed: u = !1,
-  onLandedEnd: f,
-  presence: h,
-  onPresenceEnd: b,
-  disabled: g = !1,
-  className: p,
+  onLandedEnd: h,
+  presence: p,
+  onPresenceEnd: g,
+  disabled: b = !1,
+  className: f,
   id: x,
   style: w,
   ref: N,
   ...v
 }) {
-  const { isPressed: k, pressProps: A } = U({ onPress: () => m?.(), disabled: g }), y = m !== void 0;
-  it(u, f);
-  const M = [
+  const { isPressed: k, pressProps: A } = W({ onPress: () => m?.(), disabled: b }), y = m !== void 0;
+  it(u, h);
+  const P = [
     "mds-object-row",
-    Un(e) ? "mds-object-row--icon" : "",
+    Gn(e) ? "mds-object-row--icon" : "",
     k ? "mds-object-row--pressed" : "",
     u ? "mds-object-row--landed" : "",
     d ? "mds-object-row--current" : "",
-    g ? "mds-object-row--disabled" : "",
+    b ? "mds-object-row--disabled" : "",
     y ? "" : "mds-object-row--passive",
-    p
+    f
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ c(
     y ? "button" : "div",
@@ -9467,16 +9474,16 @@ function Ke({
       id: x,
       style: w,
       type: y ? "button" : void 0,
-      className: M,
-      disabled: y ? g : void 0,
+      className: P,
+      disabled: y ? b : void 0,
       ...y ? A : {},
       "aria-current": d ? "true" : void 0,
       "data-ds-check": "object-row",
-      ...st({ id: x, landed: u, presence: h }),
-      onAnimationEnd: ot(b),
+      ...st({ id: x, landed: u, presence: p }),
+      onAnimationEnd: ot(g),
       ...v,
       children: [
-        e === void 0 || e === !1 ? null : Un(e) ? (
+        e === void 0 || e === !1 ? null : Gn(e) ? (
           /* ت4 (1.7): a NON-entity row (an action, a setting) starts with its
              icon 20 in text-secondary — no 44 mark box, a row-plain height. */
           /* @__PURE__ */ t("span", { className: "mds-object-row-icon", "aria-hidden": "true", children: e })
@@ -9494,11 +9501,11 @@ function Ke({
           )
         ),
         /* @__PURE__ */ c("span", { className: "mds-object-row-text", children: [
-          /* @__PURE__ */ t("span", { className: "mds-object-row-title mds-type-body-strong", children: typeof a == "string" && s && a.includes(s) ? a.split(s).flatMap((P, B, j) => [
-            P,
-            B < j.length - 1 ? /* @__PURE__ */ t("span", { className: "mds-object-row-hl", children: s }, B) : null
+          /* @__PURE__ */ t("span", { className: "mds-object-row-title mds-type-body-strong", children: typeof a == "string" && s && a.includes(s) ? a.split(s).flatMap((M, B, H) => [
+            M,
+            B < H.length - 1 ? /* @__PURE__ */ t("span", { className: "mds-object-row-hl", children: s }, B) : null
           ]) : a }),
-          r ? /* @__PURE__ */ t("span", { className: "mds-object-row-caption mds-type-caption", children: typeof r == "string" ? se({ text: r }) : r }) : null
+          r ? /* @__PURE__ */ t("span", { className: "mds-object-row-caption mds-type-caption", children: typeof r == "string" ? de({ text: r }) : r }) : null
         ] }),
         i !== void 0 || o ? /* @__PURE__ */ c("span", { className: "mds-object-row-end", children: [
           i !== void 0 ? /* @__PURE__ */ t(
@@ -9518,13 +9525,13 @@ function Ke({
               )
             }
           ) : null,
-          o ? /* @__PURE__ */ t("span", { className: "mds-object-row-time mds-type-caption", children: typeof o == "string" ? se({ text: o }) : o }) : null
+          o ? /* @__PURE__ */ t("span", { className: "mds-object-row-time mds-type-caption", children: typeof o == "string" ? de({ text: o }) : o }) : null
         ] }) : null
       ]
     }
   );
 }
-const Lm = [
+const Im = [
   "default",
   "oneLine",
   "withBadge",
@@ -9554,8 +9561,8 @@ function Y({
     }
   );
 }
-const $m = ["body", "caption", "hero", "mark"], rd = [0, 1, 2];
-function Vm({
+const Em = ["body", "caption", "hero", "mark"], rd = [0, 1, 2];
+function Rm({
   label: e,
   value: n,
   items: a = [],
@@ -9566,17 +9573,17 @@ function Vm({
   state: d = "idle",
   className: m,
   id: u,
-  style: f,
-  ref: h,
-  ...b
+  style: h,
+  ref: p,
+  ...g
 }) {
-  const [g, p] = C(!1), x = [
+  const [b, f] = C(!1), x = [
     "mds-party-field",
     d === "error" ? "mds-party-field--error" : "",
     o ? "mds-party-field--disabled" : "",
     m
   ].filter(Boolean).join(" "), w = n !== void 0 ? l("party.srName", { label: e, name: n.label }) : l("party.srNone", { label: e });
-  return /* @__PURE__ */ c("span", { ref: h, id: u, style: f, className: x, "data-ds-check": "party-picker", ...b, children: [
+  return /* @__PURE__ */ c("span", { ref: p, id: u, style: h, className: x, "data-ds-check": "party-picker", ...g, children: [
     /* @__PURE__ */ t("span", { className: "mds-party-field-label mds-type-label", children: e }),
     /* @__PURE__ */ t(
       id,
@@ -9585,13 +9592,13 @@ function Vm({
         party: n,
         disabled: o,
         error: d === "error",
-        onOpen: () => p(!0),
+        onOpen: () => f(!0),
         hasValue: n !== void 0,
         onClearValue: () => s?.(void 0)
       }
     ),
     d === "error" ? /* @__PURE__ */ t("span", { className: "mds-party-field-error mds-type-caption", children: l("party.choose") }) : null,
-    g ? /* @__PURE__ */ t(
+    b ? /* @__PURE__ */ t(
       sd,
       {
         label: e,
@@ -9600,9 +9607,9 @@ function Vm({
         mode: r,
         loading: i,
         onPick: (N) => {
-          s?.(N), p(!1);
+          s?.(N), f(!1);
         },
-        onDismiss: () => p(!1)
+        onDismiss: () => f(!1)
       }
     ) : null
   ] });
@@ -9616,7 +9623,7 @@ function id({
   hasValue: s,
   onClearValue: o
 }) {
-  const { isPressed: d, pressProps: m } = U({ onPress: i, disabled: a }), u = [
+  const { isPressed: d, pressProps: m } = W({ onPress: i, disabled: a }), u = [
     "mds-text-field-input",
     "mds-picker-field-box",
     "mds-party-field-box",
@@ -9650,14 +9657,14 @@ function sd({
   onPick: s,
   onDismiss: o
 }) {
-  const [d, m] = C(""), u = H(null);
-  G(() => {
+  const [d, m] = C(""), u = T(null);
+  X(() => {
     u.current?.querySelector("input")?.focus();
   }, []);
-  const f = d.trim().toLowerCase(), h = f ? a.filter((x) => x.label.toLowerCase().includes(f)) : a, b = f && a.some((x) => x.label.trim().toLowerCase() === f), g = d.trim(), p = g !== "" && !b;
+  const h = d.trim().toLowerCase(), p = h ? a.filter((x) => x.label.toLowerCase().includes(h)) : a, g = h && a.some((x) => x.label.trim().toLowerCase() === h), b = d.trim(), f = b !== "" && !g;
   return /* @__PURE__ */ t(xe, { label: e, onDismiss: o, children: /* @__PURE__ */ c("div", { ref: u, className: "mds-party-sheet", children: [
     /* @__PURE__ */ t(
-      Va,
+      Ia,
       {
         label: e,
         placeholder: l("search.in", { area: e }),
@@ -9671,16 +9678,16 @@ function sd({
         /* @__PURE__ */ t(Y, { variant: "body" }),
         /* @__PURE__ */ t(Y, { variant: "caption" })
       ] })
-    ] }, x)) }) : h.length === 0 && !p ? a.length === 0 ? /* @__PURE__ */ t(Hn, { label: l("party.empty") }) : null : /* @__PURE__ */ c("div", { className: "mds-party-rows", role: "listbox", "aria-label": e, children: [
-      p ? /* @__PURE__ */ t(
+    ] }, x)) }) : p.length === 0 && !f ? a.length === 0 ? /* @__PURE__ */ t(Tn, { label: l("party.empty") }) : null : /* @__PURE__ */ c("div", { className: "mds-party-rows", role: "listbox", "aria-label": e, children: [
+      f ? /* @__PURE__ */ t(
         ld,
         {
-          name: g,
+          name: b,
           role: r,
-          onPick: () => s({ value: g, label: g })
+          onPick: () => s({ value: b, label: b })
         }
       ) : null,
-      h.map((x) => /* @__PURE__ */ t(
+      p.map((x) => /* @__PURE__ */ t(
         od,
         {
           party: x,
@@ -9697,7 +9704,7 @@ function od({
   selected: n,
   onPick: a
 }) {
-  const { isPressed: r, pressProps: i } = U({ onPress: a }), s = [
+  const { isPressed: r, pressProps: i } = W({ onPress: a }), s = [
     "mds-party-row",
     r ? "mds-party-row--pressed" : ""
   ].filter(Boolean).join(" ");
@@ -9707,7 +9714,7 @@ function od({
       label: e.label,
       caption: e.caption,
       leading: e.label,
-      value: e.debt !== void 0 ? /* @__PURE__ */ t(be, { value: e.debt, debt: "forYou" }) : void 0,
+      value: e.debt !== void 0 ? /* @__PURE__ */ t(fe, { value: e.debt, debt: "forYou" }) : void 0,
       trailing: n ? /* @__PURE__ */ t($e, { size: 20, className: "mds-party-row-selected" }) : void 0,
       onPress: a,
       ...i
@@ -9719,7 +9726,7 @@ function ld({
   role: n,
   onPick: a
 }) {
-  const { isPressed: r, pressProps: i } = U({ onPress: a }), s = [
+  const { isPressed: r, pressProps: i } = W({ onPress: a }), s = [
     "mds-party-add",
     r ? "mds-party-add--pressed" : ""
   ].filter(Boolean).join(" "), o = n === "supplier" ? "party.roleSupplier" : n === "party" ? "party.roleParty" : "party.roleClient", d = l("party.add", { name: e, role: l(o) }), m = l("party.srAdd", { name: e, role: l(o) });
@@ -9738,7 +9745,7 @@ function ld({
     }
   );
 }
-const Im = [
+const _m = [
   "default",
   "empty",
   "chosen",
@@ -9751,7 +9758,7 @@ const Im = [
   "error",
   "disabled"
 ];
-function Em({
+function Dm({
   label: e,
   items: n,
   value: a,
@@ -9762,17 +9769,17 @@ function Em({
   className: d,
   id: m,
   style: u,
-  ref: f,
-  ...h
+  ref: h,
+  ...p
 }) {
-  const [b, g] = C(!1), p = [
+  const [g, b] = C(!1), f = [
     "mds-fund-picker",
     o === "error" ? "mds-fund-picker--error" : "",
     s ? "mds-fund-picker--disabled" : "",
     d
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("div", { ref: f, id: m, style: u, className: p, "data-count": n.length, "data-ds-check": "fund-picker", ...h, children: [
-    n.length === 1 ? /* @__PURE__ */ t(dd, { fund: n[0], direction: r, disabled: s, onOpen: () => g(!0) }) : n.length <= 4 ? /* @__PURE__ */ t(
+  return /* @__PURE__ */ c("div", { ref: h, id: m, style: u, className: f, "data-count": n.length, "data-ds-check": "fund-picker", ...p, children: [
+    n.length === 1 ? /* @__PURE__ */ t(dd, { fund: n[0], direction: r, disabled: s, onOpen: () => b(!0) }) : n.length <= 4 ? /* @__PURE__ */ t(
       cd,
       {
         label: e,
@@ -9787,20 +9794,20 @@ function Em({
         label: e,
         fund: n.find((x) => x.value === a),
         disabled: s,
-        onOpen: () => g(!0)
+        onOpen: () => b(!0)
       }
     ) }),
     o === "error" && n.length > 1 && a === void 0 ? /* @__PURE__ */ t("span", { className: "mds-fund-picker-error mds-type-caption", children: l("fund.choose") }) : null,
-    b ? /* @__PURE__ */ t(
+    g ? /* @__PURE__ */ t(
       hd,
       {
         label: e,
         items: n,
         value: a,
         onPick: (x) => {
-          i?.(x), g(!1);
+          i?.(x), b(!1);
         },
-        onDismiss: () => g(!1)
+        onDismiss: () => b(!1)
       }
     ) : null
   ] });
@@ -9811,7 +9818,7 @@ function dd({
   disabled: a,
   onOpen: r
 }) {
-  const { isPressed: i, pressProps: s } = U({ onPress: r, disabled: a }), o = [
+  const { isPressed: i, pressProps: s } = W({ onPress: r, disabled: a }), o = [
     "mds-fund-single",
     i ? "mds-fund-single--pressed" : ""
   ].filter(Boolean).join(" ");
@@ -9851,7 +9858,7 @@ function md({
   disabled: r,
   onChange: i
 }) {
-  const { isPressed: s, pressProps: o } = U({ onPress: i, disabled: r || e.disabled }), d = [
+  const { isPressed: s, pressProps: o } = W({ onPress: i, disabled: r || e.disabled }), d = [
     "mds-filter-chip",
     "mds-fund-chip",
     n ? "mds-filter-chip--selected" : "",
@@ -9859,7 +9866,7 @@ function md({
   ].filter(Boolean).join(" ");
   let m = e.label;
   if (e.balance !== void 0) {
-    const u = Me(e.balance, { hidden: a, texts: ue() });
+    const u = Me(e.balance, { hidden: a, texts: he() });
     m = l("fund.srChip", { name: m, balance: u.aria });
   }
   return e.disabled && (m = l("fund.srChipDisabled", { name: m })), /* @__PURE__ */ c(
@@ -9876,7 +9883,7 @@ function md({
       children: [
         /* @__PURE__ */ t("span", { className: "mds-fund-chip-icon", "aria-hidden": "true", children: e.leading }),
         /* @__PURE__ */ t("span", { className: "mds-filter-chip-label mds-fund-chip-name", children: e.label }),
-        e.balance !== void 0 ? /* @__PURE__ */ t("span", { className: "mds-fund-chip-balance", children: /* @__PURE__ */ t(be, { value: e.balance }) }) : null
+        e.balance !== void 0 ? /* @__PURE__ */ t("span", { className: "mds-fund-chip-balance", children: /* @__PURE__ */ t(fe, { value: e.balance }) }) : null
       ]
     }
   );
@@ -9887,7 +9894,7 @@ function ud({
   disabled: a,
   onOpen: r
 }) {
-  const { isPressed: i, pressProps: s } = U({ onPress: r, disabled: a }), o = [
+  const { isPressed: i, pressProps: s } = W({ onPress: r, disabled: a }), o = [
     "mds-text-field-input",
     "mds-picker-field-box",
     i ? "mds-picker-field-box--pressed" : ""
@@ -9914,7 +9921,7 @@ function hd({
       {
         label: s.label,
         leading: s.leading,
-        value: s.balance !== void 0 ? /* @__PURE__ */ t(be, { value: s.balance }) : void 0,
+        value: s.balance !== void 0 ? /* @__PURE__ */ t(fe, { value: s.balance }) : void 0,
         trailing: s.value === a ? /* @__PURE__ */ t($e, { size: 20, className: "mds-fund-row-selected" }) : void 0,
         disabled: o,
         onPress: o ? void 0 : () => r(s.value)
@@ -9923,7 +9930,7 @@ function hd({
     );
   }) }) });
 }
-const Rm = [
+const Fm = [
   "default",
   "single-fund",
   "chips-selected",
@@ -9933,7 +9940,7 @@ const Rm = [
   "no-choice-error",
   "disabled"
 ];
-function Tn({
+function jn({
   label: e,
   caption: n,
   value: a,
@@ -9944,11 +9951,11 @@ function Tn({
   id: d,
   style: m,
   ref: u,
-  ...f
+  ...h
 }) {
-  const h = H(null);
-  return G(() => {
-    h.current?.focus();
+  const p = T(null);
+  return X(() => {
+    p.current?.focus();
   }, []), /* @__PURE__ */ t(
     "div",
     {
@@ -9956,7 +9963,7 @@ function Tn({
       id: d,
       style: m,
       className: ["mds-confirm-sheet", o].filter(Boolean).join(" "),
-      ...f,
+      ...h,
       children: /* @__PURE__ */ c(
         xe,
         {
@@ -9968,15 +9975,15 @@ function Tn({
           "data-ds-check": "confirm-sheet",
           children: [
             /* @__PURE__ */ c("div", { className: "mds-confirm-sheet-head", children: [
-              r ? /* @__PURE__ */ t("span", { className: "mds-confirm-sheet-icon", children: /* @__PURE__ */ t(An, {}) }) : null,
+              r ? /* @__PURE__ */ t("span", { className: "mds-confirm-sheet-icon", children: /* @__PURE__ */ t(Sn, {}) }) : null,
               /* @__PURE__ */ t("h2", { className: "mds-confirm-sheet-title mds-type-title-section", children: e }),
               /* @__PURE__ */ t("p", { className: "mds-confirm-sheet-sentence", children: n })
             ] }),
             /* @__PURE__ */ c("div", { className: "mds-confirm-sheet-actions", children: [
               /* @__PURE__ */ t(
-                ke,
+                ve,
                 {
-                  ref: h,
+                  ref: p,
                   variant: "secondary",
                   className: "mds-confirm-sheet-back",
                   onPress: s,
@@ -9984,7 +9991,7 @@ function Tn({
                 }
               ),
               /* @__PURE__ */ t(
-                ke,
+                ve,
                 {
                   variant: r ? "danger" : "primary",
                   className: "mds-confirm-sheet-confirm",
@@ -9999,14 +10006,14 @@ function Tn({
     }
   );
 }
-const _m = [
+const Om = [
   "default",
   "focused",
   "pressed"
 ], pd = {
-  done: Aa,
-  waiting: Sa,
-  problem: wn,
+  done: Sa,
+  waiting: Pa,
+  problem: Nn,
   info: Ni,
   // The owner decision 2026-12-13: the neutral tone's own icon — the calm
   // Minus, Regular 14 in the tone's color (C6 literally; it replaced the
@@ -10019,7 +10026,7 @@ const _m = [
   info: "badge.info",
   neutral: "badge.neutral"
 };
-function Ae({
+function Se({
   tone: e,
   label: n,
   icon: a,
@@ -10027,15 +10034,28 @@ function Ae({
   id: i,
   style: s,
   ref: o,
-  ...d
+  children: d,
+  ...m
 }) {
-  const m = pd[e], u = a !== void 0 ? a : m ? /* @__PURE__ */ t(m, { size: 14 }) : null, f = ["mds-status-badge", `mds-status-badge--${e}`, r].filter(Boolean).join(" ");
-  return /* @__PURE__ */ t("span", { ref: o, id: i, style: s, className: f, "data-ds-check": "status-badge", ...d, children: /* @__PURE__ */ c("span", { className: "mds-status-badge-content", children: [
-    u,
-    /* @__PURE__ */ t("span", { className: "mds-status-badge-label", children: n ?? l(fd[e]) })
+  const u = pd[e], h = ["mds-status-badge", `mds-status-badge--${e}`, r].filter(Boolean).join(" ");
+  let p, g;
+  if (n === void 0 && d !== null && d !== void 0) {
+    const x = [];
+    let w;
+    ka.forEach(d, (N) => {
+      if (typeof N == "string" || typeof N == "number") {
+        const v = String(N).trim();
+        v && x.push(v);
+      } else w === void 0 && kn(N) && (w = N);
+    }), x.length && (p = x.join(" "), g = w);
+  }
+  const b = n ?? p ?? l(fd[e]);
+  return /* @__PURE__ */ t("span", { ref: o, id: i, style: s, className: h, "data-ds-check": "status-badge", ...m, children: /* @__PURE__ */ c("span", { className: "mds-status-badge-content", children: [
+    a !== void 0 ? a : g !== void 0 ? g : u ? /* @__PURE__ */ t(u, { size: 14 }) : null,
+    /* @__PURE__ */ t("span", { className: "mds-status-badge-label", children: b })
   ] }, e) });
 }
-const Dm = [
+const qm = [
   "neutral",
   "info",
   "done",
@@ -10048,7 +10068,7 @@ const Dm = [
   "photo.badType": "photo.badType",
   "photo.tooMany": "photo.tooMany"
 };
-function Fm({
+function zm({
   label: e,
   items: n,
   max: a = 6,
@@ -10059,50 +10079,50 @@ function Fm({
   className: d,
   id: m,
   style: u,
-  ref: f,
-  ...h
+  ref: h,
+  ...p
 }) {
-  const [b, g] = C([]), [p, x] = C(void 0), [w, N] = C(void 0), [v, k] = C(void 0), A = H(null), y = H(null), M = ["mds-photo-uploader", s ? "mds-photo-uploader--disabled" : "", d].filter(Boolean).join(" "), S = H(""), [P, B] = C(""), j = (F) => {
-    if (!F || F.length === 0) return;
-    const D = [], O = [];
-    for (const z of Array.from(F)) {
-      if (z.size > gd) {
-        D.includes("photo.tooBig") || D.push("photo.tooBig");
+  const [g, b] = C([]), [f, x] = C(void 0), [w, N] = C(void 0), [v, k] = C(void 0), A = T(null), y = T(null), P = ["mds-photo-uploader", s ? "mds-photo-uploader--disabled" : "", d].filter(Boolean).join(" "), S = T(""), [M, B] = C(""), H = (V) => {
+    if (!V || V.length === 0) return;
+    const G = [], E = [];
+    for (const q of Array.from(V)) {
+      if (q.size > gd) {
+        G.includes("photo.tooBig") || G.push("photo.tooBig");
         continue;
       }
-      if (!bd.includes(z.type)) {
-        D.includes("photo.badType") || D.push("photo.badType");
+      if (!bd.includes(q.type)) {
+        G.includes("photo.badType") || G.push("photo.badType");
         continue;
       }
-      if (!r && n.length + O.length >= a) {
-        D.includes("photo.tooMany") || D.push("photo.tooMany");
+      if (!r && n.length + E.length >= a) {
+        G.includes("photo.tooMany") || G.push("photo.tooMany");
         continue;
       }
-      O.push({ value: `${z.name}-${z.size}`, url: URL.createObjectURL(z), state: "uploading" });
+      E.push({ value: `${q.name}-${q.size}`, url: URL.createObjectURL(q), state: "uploading" });
     }
-    O.length > 0 ? (g(D.filter((z) => z !== "photo.tooMany" || O.length === 0)), S.current = l("photo.srUploading"), B(S.current), i?.(r ? [O[0]] : [...n, ...O]), D.length > 0 && g(D)) : g(D);
-  }, _ = (F, D) => {
-    const O = n.findIndex((T) => T.value === F), z = O + D;
-    if (O < 0 || z < 0 || z >= n.length) return n;
-    const $ = [...n];
-    return [$[O], $[z]] = [$[z], $[O]], $;
-  }, I = n.find((F) => F.value === p);
+    E.length > 0 ? (b(G.filter((q) => q !== "photo.tooMany" || E.length === 0)), S.current = l("photo.srUploading"), B(S.current), i?.(r ? [E[0]] : [...n, ...E]), G.length > 0 && b(G)) : b(G);
+  }, _ = (V, G) => {
+    const E = n.findIndex((Z) => Z.value === V), q = E + G;
+    if (E < 0 || q < 0 || q >= n.length) return n;
+    const j = [...n];
+    return [j[E], j[q]] = [j[q], j[E]], j;
+  }, F = n.find((V) => V.value === f);
   if (r) {
-    const F = n[0], D = F && F.state !== "uploading" && F.state !== "failed";
-    return /* @__PURE__ */ c("div", { ref: f, id: m, style: u, className: M, ...h, children: [
+    const V = n[0], G = V && V.state !== "uploading" && V.state !== "failed";
+    return /* @__PURE__ */ c("div", { ref: h, id: m, style: u, className: P, ...p, children: [
       /* @__PURE__ */ c("div", { className: "mds-photo-single", children: [
-        F ? /* @__PURE__ */ t(
-          Xn,
+        V ? /* @__PURE__ */ t(
+          Kn,
           {
-            item: F,
+            item: V,
             index: 0,
             total: 1,
             disabled: s,
             dragging: !1,
             single: !0,
-            onMenu: () => x(F.value),
+            onMenu: () => x(V.value),
             onRetry: () => i?.(
-              n.map((O) => O.value === F.value ? { ...O, state: "uploading" } : O)
+              n.map((E) => E.value === V.value ? { ...E, state: "uploading" } : E)
             ),
             onDragStart: () => {
             },
@@ -10111,9 +10131,9 @@ function Fm({
             onDragEnd: () => {
             }
           }
-        ) : /* @__PURE__ */ t(Gn, { disabled: s, onOpen: () => A.current?.click(), single: !0 }),
-        D ? /* @__PURE__ */ t("div", { className: "mds-photo-single-actions", children: /* @__PURE__ */ t(
-          ke,
+        ) : /* @__PURE__ */ t(Xn, { disabled: s, onOpen: () => A.current?.click(), single: !0 }),
+        G ? /* @__PURE__ */ t("div", { className: "mds-photo-single-actions", children: /* @__PURE__ */ t(
+          ve,
           {
             variant: "secondary",
             size: "sm",
@@ -10122,9 +10142,9 @@ function Fm({
             onPress: () => A.current?.click(),
             children: l("photo.changePhoto")
           }
-        ) }) : F ? null : /* @__PURE__ */ c("div", { className: "mds-photo-single-actions", children: [
+        ) }) : V ? null : /* @__PURE__ */ c("div", { className: "mds-photo-single-actions", children: [
           /* @__PURE__ */ t(
-            ke,
+            ve,
             {
               variant: "secondary",
               size: "sm",
@@ -10135,7 +10155,7 @@ function Fm({
             }
           ),
           /* @__PURE__ */ t(
-            ke,
+            ve,
             {
               variant: "secondary",
               size: "sm",
@@ -10147,9 +10167,9 @@ function Fm({
           )
         ] })
       ] }),
-      b.length > 0 ? /* @__PURE__ */ t("div", { className: "mds-photo-rejections", children: b.map((O) => /* @__PURE__ */ t("span", { className: "mds-photo-rejection mds-type-caption", children: l(Yn[O]) }, O)) }) : null,
+      g.length > 0 ? /* @__PURE__ */ t("div", { className: "mds-photo-rejections", children: g.map((E) => /* @__PURE__ */ t("span", { className: "mds-photo-rejection mds-type-caption", children: l(Yn[E]) }, E)) }) : null,
       o === "error" && n.length === 0 ? /* @__PURE__ */ t("span", { className: "mds-photo-error mds-type-caption", children: l("photo.needOne") }) : null,
-      /* @__PURE__ */ t("span", { className: "mds-visually-hidden", "aria-live": "polite", children: P }),
+      /* @__PURE__ */ t("span", { className: "mds-visually-hidden", "aria-live": "polite", children: M }),
       /* @__PURE__ */ t(
         "input",
         {
@@ -10161,8 +10181,8 @@ function Fm({
           "aria-hidden": "true",
           "data-ds-exempt": "",
           disabled: s,
-          onChange: (O) => {
-            j(O.target.files), O.target.value = "";
+          onChange: (E) => {
+            H(E.target.files), E.target.value = "";
           }
         }
       ),
@@ -10178,52 +10198,52 @@ function Fm({
           "aria-hidden": "true",
           "data-ds-exempt": "",
           disabled: s,
-          onChange: (O) => {
-            j(O.target.files), O.target.value = "";
+          onChange: (E) => {
+            H(E.target.files), E.target.value = "";
           }
         }
       )
     ] });
   }
-  return /* @__PURE__ */ c("div", { ref: f, id: m, style: u, className: M, ...h, children: [
+  return /* @__PURE__ */ c("div", { ref: h, id: m, style: u, className: P, ...p, children: [
     /* @__PURE__ */ c("div", { className: "mds-photo-grid", role: "list", "aria-label": e, children: [
       n.length < a ? /* @__PURE__ */ t(
-        Gn,
+        Xn,
         {
           disabled: s,
           onOpen: () => A.current?.click()
         }
       ) : null,
-      n.map((F, D) => /* @__PURE__ */ t(
-        Xn,
+      n.map((V, G) => /* @__PURE__ */ t(
+        Kn,
         {
-          item: F,
-          index: D,
+          item: V,
+          index: G,
           total: n.length,
           disabled: s,
-          dragging: v === F.value,
-          onMenu: () => x(F.value),
+          dragging: v === V.value,
+          onMenu: () => x(V.value),
           onRetry: () => i?.(
-            n.map((O) => O.value === F.value ? { ...O, state: "uploading" } : O)
+            n.map((E) => E.value === V.value ? { ...E, state: "uploading" } : E)
           ),
-          onDragStart: () => k(F.value),
-          onDragOver: (O) => {
-            if (O !== F.value) {
-              const z = n.findIndex((T) => T.value === F.value), $ = n.findIndex((T) => T.value === O);
-              if (z >= 0 && $ >= 0) {
-                const T = [...n];
-                [T[z], T[$]] = [T[$], T[z]], i?.(T);
+          onDragStart: () => k(V.value),
+          onDragOver: (E) => {
+            if (E !== V.value) {
+              const q = n.findIndex((Z) => Z.value === V.value), j = n.findIndex((Z) => Z.value === E);
+              if (q >= 0 && j >= 0) {
+                const Z = [...n];
+                [Z[q], Z[j]] = [Z[j], Z[q]], i?.(Z);
               }
             }
           },
           onDragEnd: () => k(void 0)
         },
-        F.value
+        V.value
       ))
     ] }),
-    b.length > 0 ? /* @__PURE__ */ t("div", { className: "mds-photo-rejections", children: b.map((F) => /* @__PURE__ */ t("span", { className: "mds-photo-rejection mds-type-caption", children: l(Yn[F]) }, F)) }) : null,
+    g.length > 0 ? /* @__PURE__ */ t("div", { className: "mds-photo-rejections", children: g.map((V) => /* @__PURE__ */ t("span", { className: "mds-photo-rejection mds-type-caption", children: l(Yn[V]) }, V)) }) : null,
     o === "error" && n.length === 0 ? /* @__PURE__ */ t("span", { className: "mds-photo-error mds-type-caption", children: l("photo.needOne") }) : null,
-    /* @__PURE__ */ t("span", { className: "mds-visually-hidden", "aria-live": "polite", children: P }),
+    /* @__PURE__ */ t("span", { className: "mds-visually-hidden", "aria-live": "polite", children: M }),
     /* @__PURE__ */ t(
       "input",
       {
@@ -10236,33 +10256,33 @@ function Fm({
         "aria-hidden": "true",
         "data-ds-exempt": "",
         disabled: s,
-        onChange: (F) => {
-          j(F.target.files), F.target.value = "";
+        onChange: (V) => {
+          H(V.target.files), V.target.value = "";
         }
       }
     ),
-    I ? /* @__PURE__ */ t(xe, { label: e, onDismiss: () => x(void 0), children: /* @__PURE__ */ c("div", { className: "mds-photo-menu", role: "menu", "aria-label": e, children: [
-      Jt(I, n) > 0 ? /* @__PURE__ */ t(St, { label: l("photo.makeCover"), onPress: () => {
-        i?.([I, ...n.filter((F) => F.value !== I.value)]), x(void 0);
+    F ? /* @__PURE__ */ t(xe, { label: e, onDismiss: () => x(void 0), children: /* @__PURE__ */ c("div", { className: "mds-photo-menu", role: "menu", "aria-label": e, children: [
+      Jt(F, n) > 0 ? /* @__PURE__ */ t(St, { label: l("photo.makeCover"), onPress: () => {
+        i?.([F, ...n.filter((V) => V.value !== F.value)]), x(void 0);
       } }) : null,
-      Jt(I, n) > 0 ? /* @__PURE__ */ t(St, { label: l("photo.moveEarlier"), onPress: () => {
-        i?.(_(I.value, -1)), x(void 0);
+      Jt(F, n) > 0 ? /* @__PURE__ */ t(St, { label: l("photo.moveEarlier"), onPress: () => {
+        i?.(_(F.value, -1)), x(void 0);
       } }) : null,
-      Jt(I, n) < n.length - 1 ? /* @__PURE__ */ t(St, { label: l("photo.moveLater"), onPress: () => {
-        i?.(_(I.value, 1)), x(void 0);
+      Jt(F, n) < n.length - 1 ? /* @__PURE__ */ t(St, { label: l("photo.moveLater"), onPress: () => {
+        i?.(_(F.value, 1)), x(void 0);
       } }) : null,
       /* @__PURE__ */ t(St, { label: l("photo.delete"), danger: !0, onPress: () => {
-        N(I.value), x(void 0);
+        N(F.value), x(void 0);
       } })
     ] }) }) : null,
     w ? /* @__PURE__ */ t(
-      Tn,
+      jn,
       {
         label: l("photo.confirmTitle"),
         caption: l("photo.confirmCaption"),
         value: l("photo.delete"),
         onPress: () => {
-          i?.(n.filter((F) => F.value !== w)), N(void 0);
+          i?.(n.filter((V) => V.value !== w)), N(void 0);
         },
         onDismiss: () => N(void 0)
       }
@@ -10272,8 +10292,8 @@ function Fm({
 function Jt(e, n) {
   return n.findIndex((a) => a.value === e.value);
 }
-function Gn({ disabled: e, onOpen: n, single: a }) {
-  const { isPressed: r, pressProps: i } = U({ onPress: n, disabled: e }), s = [
+function Xn({ disabled: e, onOpen: n, single: a }) {
+  const { isPressed: r, pressProps: i } = W({ onPress: n, disabled: e }), s = [
     "mds-photo-tile",
     "mds-photo-add",
     a ? "mds-photo-tile--single" : "",
@@ -10289,13 +10309,13 @@ function Gn({ disabled: e, onOpen: n, single: a }) {
       "data-ds-check": a ? "photo-single-add" : "photo-uploader",
       ...i,
       children: [
-        /* @__PURE__ */ t(Pn, { size: 24, className: "mds-photo-add-icon" }),
+        /* @__PURE__ */ t(Mn, { size: 24, className: "mds-photo-add-icon" }),
         /* @__PURE__ */ t("span", { className: "mds-photo-add-label mds-type-caption-strong", children: l("photo.add") })
       ]
     }
   );
 }
-function Xn({
+function Kn({
   item: e,
   index: n,
   total: a,
@@ -10306,23 +10326,23 @@ function Xn({
   onRetry: d,
   onDragStart: m,
   onDragOver: u,
-  onDragEnd: f
+  onDragEnd: h
 }) {
-  const h = n === 0 && !s, b = e.state === "uploading", g = e.state === "failed", p = s ? l("photo.srSingle") : h ? l("photo.srTileCover", { index: n + 1, total: a, cover: l("photo.cover") }) : l("photo.srTile", { index: n + 1, total: a }), { pressProps: x } = U({
+  const p = n === 0 && !s, g = e.state === "uploading", b = e.state === "failed", f = s ? l("photo.srSingle") : p ? l("photo.srTileCover", { index: n + 1, total: a, cover: l("photo.cover") }) : l("photo.srTile", { index: n + 1, total: a }), { pressProps: x } = W({
     onPress: () => {
     },
     onLongPress: s ? void 0 : m,
-    disabled: r || b
+    disabled: r || g
   }), w = [
     "mds-photo-tile",
     s ? "mds-photo-tile--single" : "",
     "mds-photo-photo",
-    b ? "mds-photo-photo--uploading" : "",
-    g ? "mds-photo-photo--failed" : "",
+    g ? "mds-photo-photo--uploading" : "",
+    b ? "mds-photo-photo--failed" : "",
     i ? "mds-photo-photo--dragging" : ""
   ].filter(Boolean).join(" ");
-  return G(() => {
-    if (g) {
+  return X(() => {
+    if (b) {
       const N = document.createElement("span");
       N.className = "mds-visually-hidden", N.setAttribute("role", "alert"), N.textContent = l("photo.srFailed"), document.body.appendChild(N);
       const v = window.setTimeout(() => N.remove(), 100);
@@ -10330,35 +10350,35 @@ function Xn({
         window.clearTimeout(v), N.remove();
       };
     }
-  }, [g]), /* @__PURE__ */ c(
+  }, [b]), /* @__PURE__ */ c(
     "div",
     {
       className: w,
       role: s ? void 0 : "listitem",
-      "aria-label": g ? l("photo.srTileFailed", { name: p }) : p,
+      "aria-label": b ? l("photo.srTileFailed", { name: f }) : f,
       onPointerOver: !s && i ? (N) => {
         const v = N.currentTarget.dataset.photo;
         v && u(v);
       } : void 0,
       "data-photo": e.value,
       children: [
-        /* @__PURE__ */ t("div", { className: "mds-photo-frame", ...i ? {} : x, onPointerUp: i ? f : void 0, children: e.url ? /* @__PURE__ */ t("img", { src: e.url, alt: "", className: "mds-photo-image", draggable: !1 }) : /* @__PURE__ */ t("div", { className: "mds-photo-image mds-photo-image--missing" }) }),
-        h ? /* @__PURE__ */ t("span", { className: "mds-photo-cover", children: /* @__PURE__ */ t(Ae, { tone: "neutral", label: l("photo.cover") }) }) : null,
-        !b && !g && !s ? /* @__PURE__ */ t("span", { className: "mds-photo-more", children: /* @__PURE__ */ t(ye, { label: l("photo.more"), onPress: o, disabled: r, children: /* @__PURE__ */ t("span", { className: "mds-photo-circle", "aria-hidden": "true", children: /* @__PURE__ */ t(Nn, { size: 20, className: "mds-photo-more-icon" }) }) }) }) : null,
-        g ? /* @__PURE__ */ t("span", { className: "mds-photo-retry", children: /* @__PURE__ */ t(ye, { label: l("photo.retry"), onPress: d, disabled: r, children: /* @__PURE__ */ t("span", { className: "mds-photo-circle", "aria-hidden": "true", children: /* @__PURE__ */ t(Pa, { size: 20, className: "mds-photo-retry-icon" }) }) }) }) : null
+        /* @__PURE__ */ t("div", { className: "mds-photo-frame", ...i ? {} : x, onPointerUp: i ? h : void 0, children: e.url ? /* @__PURE__ */ t("img", { src: e.url, alt: "", className: "mds-photo-image", draggable: !1 }) : /* @__PURE__ */ t("div", { className: "mds-photo-image mds-photo-image--missing" }) }),
+        p ? /* @__PURE__ */ t("span", { className: "mds-photo-cover", children: /* @__PURE__ */ t(Se, { tone: "neutral", label: l("photo.cover") }) }) : null,
+        !g && !b && !s ? /* @__PURE__ */ t("span", { className: "mds-photo-more", children: /* @__PURE__ */ t(ye, { label: l("photo.more"), onPress: o, disabled: r, children: /* @__PURE__ */ t("span", { className: "mds-photo-circle", "aria-hidden": "true", children: /* @__PURE__ */ t(An, { size: 20, className: "mds-photo-more-icon" }) }) }) }) : null,
+        b ? /* @__PURE__ */ t("span", { className: "mds-photo-retry", children: /* @__PURE__ */ t(ye, { label: l("photo.retry"), onPress: d, disabled: r, children: /* @__PURE__ */ t("span", { className: "mds-photo-circle", "aria-hidden": "true", children: /* @__PURE__ */ t(Ma, { size: 20, className: "mds-photo-retry-icon" }) }) }) }) : null
       ]
     }
   );
 }
 function St({ label: e, danger: n, onPress: a }) {
-  const { isPressed: r, pressProps: i } = U({ onPress: a }), s = [
+  const { isPressed: r, pressProps: i } = W({ onPress: a }), s = [
     "mds-photo-menu-row",
     n ? "mds-photo-menu-row--danger" : "",
     r ? "mds-photo-menu-row--pressed" : ""
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ t("button", { type: "button", role: "menuitem", className: s, ...i, children: /* @__PURE__ */ t("span", { className: "mds-photo-menu-label mds-type-body-strong", children: e }) });
 }
-const Om = [
+const Wm = [
   "default",
   "empty",
   "cover-first",
@@ -10371,7 +10391,7 @@ const Om = [
   "error",
   "disabled",
   "single"
-], Kn = 60, kd = 50, vd = [0.4, 0.7, 1, 0.6, 0.35];
+], Qn = 60, kd = 50, vd = [0.4, 0.7, 1, 0.6, 0.35];
 function xd({
   value: e,
   state: n = "idle",
@@ -10383,35 +10403,35 @@ function xd({
   id: d,
   style: m,
   ref: u,
-  ...f
+  ...h
 }) {
-  const [h, b] = C(!1), [g, p] = C(0), [x, w] = C(!0), [N, v] = C(void 0), k = H(null), A = ["mds-voice-input", r ? "mds-voice-input--disabled" : "", o].filter(Boolean).join(" "), [y, M] = C("");
-  G(() => {
-    if (!h) return;
+  const [p, g] = C(!1), [b, f] = C(0), [x, w] = C(!0), [N, v] = C(void 0), k = T(null), A = ["mds-voice-input", r ? "mds-voice-input--disabled" : "", o].filter(Boolean).join(" "), [y, P] = C("");
+  X(() => {
+    if (!p) return;
     const _ = window.setInterval(() => {
-      p((I) => I + 1 >= Kn ? (b(!1), v(l("voice.endedAtMinute")), M(l("voice.endedAtMinute")), Kn) : I + 1);
+      f((F) => F + 1 >= Qn ? (g(!1), v(l("voice.endedAtMinute")), P(l("voice.endedAtMinute")), Qn) : F + 1);
     }, 1e3);
     return () => window.clearInterval(_);
-  }, [h]), G(() => {
-    !h && g > 0 && k.current?.focus();
-  }, [h, g]);
+  }, [p]), X(() => {
+    !p && b > 0 && k.current?.focus();
+  }, [p, b]);
   const S = () => {
-    p(0), w(!0), v(void 0), b(!0), M(l("voice.started"));
-  }, P = () => {
-    b(!1), (e === void 0 || e === "") && w(!1), M(l("voice.ended"));
-  }, B = `${Math.floor(g / 60)}:${String(g % 60).padStart(2, "0")}`, j = g >= kd;
-  return /* @__PURE__ */ c("div", { ref: u, id: d, style: m, className: A, "data-ds-check": "voice-input", ...f, children: [
-    h ? /* @__PURE__ */ c("div", { className: "mds-voice-bar", role: "status", "aria-label": l("voice.recording"), children: [
-      /* @__PURE__ */ t("span", { className: "mds-voice-wave", "aria-hidden": "true", children: vd.map((_, I) => /* @__PURE__ */ t("span", { className: "mds-voice-wave-bar", style: { height: "var(--mds-size-voice-bar-max)" }, "data-level": _ }, I)) }),
+    f(0), w(!0), v(void 0), g(!0), P(l("voice.started"));
+  }, M = () => {
+    g(!1), (e === void 0 || e === "") && w(!1), P(l("voice.ended"));
+  }, B = `${Math.floor(b / 60)}:${String(b % 60).padStart(2, "0")}`, H = b >= kd;
+  return /* @__PURE__ */ c("div", { ref: u, id: d, style: m, className: A, "data-ds-check": "voice-input", ...h, children: [
+    p ? /* @__PURE__ */ c("div", { className: "mds-voice-bar", role: "status", "aria-label": l("voice.recording"), children: [
+      /* @__PURE__ */ t("span", { className: "mds-voice-wave", "aria-hidden": "true", children: vd.map((_, F) => /* @__PURE__ */ t("span", { className: "mds-voice-wave-bar", style: { height: "var(--mds-size-voice-bar-max)" }, "data-level": _ }, F)) }),
       /* @__PURE__ */ t("span", { className: "mds-voice-live mds-type-body", children: l("voice.recordingWord") }),
-      /* @__PURE__ */ c("span", { className: j ? "mds-voice-clock mds-type-caption mds-voice-clock--warning" : "mds-voice-clock mds-type-caption", children: [
+      /* @__PURE__ */ c("span", { className: H ? "mds-voice-clock mds-type-caption mds-voice-clock--warning" : "mds-voice-clock mds-type-caption", children: [
         B,
-        j ? ` ${l("voice.tenLeft")}` : ""
+        H ? ` ${l("voice.tenLeft")}` : ""
       ] }),
-      /* @__PURE__ */ t(ye, { label: l("voice.stop"), onPress: P, children: /* @__PURE__ */ t(Ta, { size: 24 }) })
+      /* @__PURE__ */ t(ye, { label: l("voice.stop"), onPress: M, children: /* @__PURE__ */ t(ja, { size: 24 }) })
     ] }) : /* @__PURE__ */ c("div", { className: "mds-voice-row", children: [
-      s ? /* @__PURE__ */ t(ye, { label: l("voice.start"), onPress: S, disabled: r || n === "loading", children: /* @__PURE__ */ t(Ha, { size: 24 }) }) : null,
-      e !== void 0 || !x || g > 0 ? /* @__PURE__ */ c("span", { className: "mds-voice-review", children: [
+      s ? /* @__PURE__ */ t(ye, { label: l("voice.start"), onPress: S, disabled: r || n === "loading", children: /* @__PURE__ */ t(Ta, { size: 24 }) }) : null,
+      e !== void 0 || !x || b > 0 ? /* @__PURE__ */ c("span", { className: "mds-voice-review", children: [
         /* @__PURE__ */ t(
           Ut,
           {
@@ -10422,7 +10442,7 @@ function xd({
             ref: k
           }
         ),
-        /* @__PURE__ */ t(ke, { variant: "primary", onPress: () => {
+        /* @__PURE__ */ t(ve, { variant: "primary", onPress: () => {
         }, disabled: e === void 0 || e === "", children: l("voice.send") })
       ] }) : null
     ] }),
@@ -10432,7 +10452,7 @@ function xd({
     /* @__PURE__ */ t("span", { className: "mds-visually-hidden", "aria-live": "polite", children: y })
   ] });
 }
-const qm = [
+const Um = [
   "default",
   "idle",
   "recording",
@@ -10443,12 +10463,12 @@ const qm = [
   "permission-denied",
   "unsupported",
   "disabled"
-], Qn = Ve("quality.slide-confirm-ratio"), yd = Ve("motion.hold-confirm.ms"), wd = Ve("motion.press-cancel-px");
+], Jn = Ie("quality.slide-confirm-ratio"), yd = Ie("motion.hold-confirm.ms"), wd = Ie("motion.press-cancel-px");
 function Nd() {
   return typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 const Ad = { max: 0, direction: "rtl" };
-function zm({
+function Gm({
   label: e,
   onChange: n,
   disabled: a = !1,
@@ -10459,88 +10479,88 @@ function zm({
   ref: d,
   ...m
 }) {
-  const u = H(null), f = H(null), [h, b] = C(0), [g, p] = C(!1), [x, w] = C(!1), [N, v] = C(!1), [k, A] = C(Ad), [y, M] = C(!1), S = H({ x: 0, moved: !1 }), P = H(void 0), B = me(() => {
-    const ae = u.current?.getBoundingClientRect(), de = f.current?.getBoundingClientRect();
-    if (!ae || !de || ae.width <= de.width) return k;
-    const Se = {
-      max: ae.width - de.width,
+  const u = T(null), h = T(null), [p, g] = C(0), [b, f] = C(!1), [x, w] = C(!1), [N, v] = C(!1), [k, A] = C(Ad), [y, P] = C(!1), S = T({ x: 0, moved: !1 }), M = T(void 0), B = ue(() => {
+    const re = u.current?.getBoundingClientRect(), ie = h.current?.getBoundingClientRect();
+    if (!re || !ie || re.width <= ie.width) return k;
+    const we = {
+      max: re.width - ie.width,
       direction: window.getComputedStyle(u.current).direction === "rtl" ? "rtl" : "ltr"
     };
-    return (Se.max !== k.max || Se.direction !== k.direction) && A(Se), Se;
+    return (we.max !== k.max || we.direction !== k.direction) && A(we), we;
   }, [k]);
   Le(() => {
     B();
   }), Le(() => {
     if (typeof ResizeObserver > "u") return;
-    const ae = new ResizeObserver(() => B());
-    return u.current && ae.observe(u.current), () => ae.disconnect();
+    const re = new ResizeObserver(() => B());
+    return u.current && re.observe(u.current), () => re.disconnect();
   }, [B]);
-  const j = r !== "idle", [_, I] = C(j);
-  _ !== j && (I(j), j || (b(0), M(!1))), G(
-    () => () => window.clearTimeout(P.current),
+  const H = r !== "idle", [_, F] = C(H);
+  _ !== H && (F(H), H || (g(0), P(!1))), X(
+    () => () => window.clearTimeout(M.current),
     []
   );
-  const F = () => {
-    window.clearTimeout(P.current), w(!1), v(!1), M(!0), S.current.moved = !0;
-    const ae = B();
-    b(ae.max), n?.();
-  }, D = () => {
-    w(!0), P.current = window.setTimeout(() => {
-      F();
+  const V = () => {
+    window.clearTimeout(M.current), w(!1), v(!1), P(!0), S.current.moved = !0;
+    const re = B();
+    g(re.max), n?.();
+  }, G = () => {
+    w(!0), M.current = window.setTimeout(() => {
+      V();
     }, yd);
-  }, O = () => {
-    window.clearTimeout(P.current), w(!1);
-  }, z = (ae) => {
-    a || r !== "idle" || (B(), S.current = { x: ae.clientX, moved: !1 }, M(!1), p(!0), ae.currentTarget.setPointerCapture?.(ae.pointerId), D());
-  }, $ = (ae) => {
-    if (!g) return;
-    const de = ae.clientX - S.current.x;
-    Math.abs(de) > wd && (S.current.moved = !0, O());
-    const Se = k.direction === "rtl" ? -de : de, Pe = Math.min(Math.max(Se, 0), k.max);
-    b(Pe);
-  }, T = (ae, de) => {
-    if (!g || (ae.currentTarget.releasePointerCapture?.(ae.pointerId), p(!1), O(), y)) return;
-    const Se = k.max > 0 ? h / k.max : 0;
-    de && Se >= Qn ? (b(k.max), F()) : (de || (S.current.moved = !1), b(0));
-  }, V = () => {
+  }, E = () => {
+    window.clearTimeout(M.current), w(!1);
+  }, q = (re) => {
+    a || r !== "idle" || (B(), S.current = { x: re.clientX, moved: !1 }, P(!1), f(!0), re.currentTarget.setPointerCapture?.(re.pointerId), G());
+  }, j = (re) => {
+    if (!b) return;
+    const ie = re.clientX - S.current.x;
+    Math.abs(ie) > wd && (S.current.moved = !0, E());
+    const we = k.direction === "rtl" ? -ie : ie, Pe = Math.min(Math.max(we, 0), k.max);
+    g(Pe);
+  }, Z = (re, ie) => {
+    if (!b || (re.currentTarget.releasePointerCapture?.(re.pointerId), f(!1), E(), y)) return;
+    const we = k.max > 0 ? p / k.max : 0;
+    ie && we >= Jn ? (g(k.max), V()) : (ie || (S.current.moved = !1), g(0));
+  }, I = () => {
     if (S.current.moved) {
       S.current.moved = !1;
       return;
     }
-    a || r !== "idle" || g || y || (O(), v(!0));
-  }, X = (ae) => {
-    u.current = ae, typeof d == "function" ? d(ae) : d && (d.current = ae);
-  }, re = j || y ? k.max : h, te = k.max > 0 ? re / k.max : 0, oe = [
+    a || r !== "idle" || b || y || (E(), v(!0));
+  }, U = (re) => {
+    u.current = re, typeof d == "function" ? d(re) : d && (d.current = re);
+  }, ne = H || y ? k.max : p, K = k.max > 0 ? ne / k.max : 0, se = [
     "mds-slide-confirm",
     /* The state modifier rides the busy states only (its CSS rules are
      * real; idle is the unmodified base — the registry's rule). */
     r !== "idle" ? `mds-slide-confirm--${r}` : "",
     a ? "mds-slide-confirm--disabled" : "",
-    g ? "mds-slide-confirm--dragging" : "",
+    b ? "mds-slide-confirm--dragging" : "",
     x ? "mds-slide-confirm--holding" : "",
-    !j && !y && te >= Qn && k.max > 0 ? "mds-slide-confirm--past-ratio" : "",
+    !H && !y && K >= Jn && k.max > 0 ? "mds-slide-confirm--past-ratio" : "",
     i
-  ].filter(Boolean).join(" "), ce = {
-    transform: `translateX(${(k.direction === "rtl" ? -1 : 1) * re}px)`,
+  ].filter(Boolean).join(" "), be = {
+    transform: `translateX(${(k.direction === "rtl" ? -1 : 1) * ne}px)`,
     /* While dragging: the finger drives it 1:1; every other move (the
      * confirm's completion, the return, the sheet's confirm) slides —
      * unless the user asked for no motion (23.14: instant). */
-    transition: g || Nd() ? "none" : "transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro)"
+    transition: b || Nd() ? "none" : "transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro)"
   };
   return /* @__PURE__ */ c(J, { children: [
     /* @__PURE__ */ c(
       "button",
       {
-        ref: X,
+        ref: U,
         type: "button",
         id: s,
         style: o,
-        className: oe,
+        className: se,
         disabled: a,
-        "aria-disabled": j || void 0,
+        "aria-disabled": H || void 0,
         "aria-busy": r === "loading" || void 0,
         "aria-label": l("slide.srName", { label: e }),
-        onClick: V,
+        onClick: I,
         "data-ds-check": "slide-to-confirm",
         ...m,
         children: [
@@ -10549,20 +10569,20 @@ function zm({
             {
               className: "mds-slide-confirm-label mds-type-label-strong",
               "aria-hidden": "true",
-              style: { opacity: String(Math.max(1 - te, 0)) },
+              style: { opacity: String(Math.max(1 - K, 0)) },
               children: e
             }
           ),
           /* @__PURE__ */ c(
             "span",
             {
-              ref: f,
+              ref: h,
               className: "mds-slide-confirm-handle",
-              style: ce,
-              onPointerDown: z,
-              onPointerMove: $,
-              onPointerUp: (ae) => T(ae, !0),
-              onPointerCancel: (ae) => T(ae, !1),
+              style: be,
+              onPointerDown: q,
+              onPointerMove: j,
+              onPointerUp: (re) => Z(re, !0),
+              onPointerCancel: (re) => Z(re, !1),
               children: [
                 x ? /* @__PURE__ */ t("svg", { className: "mds-slide-confirm-ring", viewBox: "0 0 56 56", "aria-hidden": "true", children: /* @__PURE__ */ t("circle", { cx: "28", cy: "28", r: "26" }) }) : null,
                 r === "loading" ? /* @__PURE__ */ t("span", { className: "mds-slide-confirm-spinner", "aria-hidden": "true" }) : r === "done" ? /* @__PURE__ */ t("span", { className: "mds-slide-confirm-check", "aria-hidden": "true", children: /* @__PURE__ */ t($e, { size: 24 }) }) : /* @__PURE__ */ t(at, { size: 24, className: "mds-slide-confirm-icon" })
@@ -10573,18 +10593,18 @@ function zm({
       }
     ),
     N ? /* @__PURE__ */ t(
-      Tn,
+      jn,
       {
         label: e,
         caption: l("slide.confirmCaption"),
         value: l("slide.confirmValue"),
-        onPress: F,
+        onPress: V,
         onDismiss: () => v(!1)
       }
     ) : null
   ] });
 }
-const Wm = [
+const Ym = [
   "default",
   "idle",
   "dragging",
@@ -10605,19 +10625,19 @@ function Be({
   id: d,
   style: m,
   ref: u,
-  ...f
+  ...h
 }) {
-  const h = H(null);
-  $a(h);
-  const b = (p) => {
-    h.current = s ? p : null, typeof u == "function" ? u(p) : u && (u.current = p);
-  }, g = [
+  const p = T(null);
+  Va(p);
+  const g = (f) => {
+    p.current = s ? f : null, typeof u == "function" ? u(f) : u && (u.current = f);
+  }, b = [
     "mds-surface",
     r ? "mds-surface--focus" : "",
     i === "list" ? "mds-surface--list" : "",
     o
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("div", { ref: s ? b : u, id: d, style: m, className: g, "data-ds-check": "surface", ...f, children: [
+  return /* @__PURE__ */ c("div", { ref: s ? g : u, id: d, style: m, className: b, "data-ds-check": "surface", ...h, children: [
     n || a ? /* @__PURE__ */ c("div", { className: "mds-surface-header", children: [
       n ? /* @__PURE__ */ t("h3", { className: "mds-surface-title", children: n }) : null,
       a ? /* @__PURE__ */ t("div", { className: "mds-surface-action", children: a }) : null
@@ -10625,7 +10645,7 @@ function Be({
     e
   ] });
 }
-const Um = [
+const Xm = [
   "default",
   "withHeader",
   "withAction",
@@ -10644,26 +10664,26 @@ function en({
   optional: d = !1,
   className: m,
   id: u,
-  style: f,
-  ref: h,
-  ...b
+  style: h,
+  ref: p,
+  ...g
 }) {
-  const g = [
+  const b = [
     "mds-field",
     "mds-text-field",
     s === "error" ? "mds-text-field--error" : "",
     o ? "mds-text-field--disabled mds-field--disabled" : "",
     m
-  ].filter(Boolean).join(" "), p = u ? `${u}-input` : void 0;
-  return /* @__PURE__ */ c("span", { ref: h, id: u, style: f, className: g, "data-ds-check": "text-field", ...b, children: [
-    /* @__PURE__ */ c("label", { className: "mds-text-field-label mds-type-label", htmlFor: p, children: [
+  ].filter(Boolean).join(" "), f = u ? `${u}-input` : void 0;
+  return /* @__PURE__ */ c("span", { ref: p, id: u, style: h, className: b, "data-ds-check": "text-field", ...g, children: [
+    /* @__PURE__ */ c("label", { className: "mds-text-field-label mds-type-label", htmlFor: f, children: [
       e,
       d ? /* @__PURE__ */ t("span", { className: "mds-text-field-optional mds-type-caption", children: l("field.optional") }) : null
     ] }),
     /* @__PURE__ */ t(
       "input",
       {
-        id: p,
+        id: f,
         className: "mds-text-field-input mds-field-input",
         type: "text",
         value: a,
@@ -10675,12 +10695,12 @@ function en({
       }
     ),
     n ? /* @__PURE__ */ c("span", { className: s === "error" ? "mds-text-field-caption mds-text-field-caption--error" : "mds-text-field-caption", children: [
-      s === "error" ? /* @__PURE__ */ t(wn, { size: 14 }) : null,
-      se({ text: n })
+      s === "error" ? /* @__PURE__ */ t(Nn, { size: 14 }) : null,
+      de({ text: n })
     ] }) : null
   ] });
 }
-const Ym = [
+const Km = [
   "default",
   "focused",
   "disabled",
@@ -10709,10 +10729,10 @@ function Bd(e) {
   const a = Number(n);
   return Number.isFinite(a) && a > 0 ? a : void 0;
 }
-function Jn(e, n, a) {
+function ea(e, n, a) {
   return a ? Number.isInteger(e) && e >= 3 && e <= 10 ? a.plural : a.singular : n;
 }
-function Gm({
+function Qm({
   label: e,
   unit: n,
   items: a,
@@ -10723,150 +10743,150 @@ function Gm({
   firstFrom: d,
   minItems: m,
   maxItems: u,
-  lockStructure: f = !1,
-  unitForms: h,
-  className: b,
-  id: g,
-  style: p,
+  lockStructure: h = !1,
+  unitForms: p,
+  className: g,
+  id: b,
+  style: f,
   ref: x,
   ...w
 }) {
-  const N = o === "from", v = N ? a.map((E) => ({ ...E, to: void 0 })).sort((E, Z) => E.from - Z.from).map((E, Z) => Z === 0 && d !== void 0 ? { ...E, from: d } : E) : tn(a), [k, A] = C(null), [y, M] = C(!1), [S, P] = C(""), [B, j] = C(""), [_, I] = C(""), [F, D] = C(void 0), [O, z] = C(void 0), [$, T] = C(void 0), V = H(0), X = u !== void 0 && v.length >= u, re = m !== void 0 && v.length > 0 && v.length < m, te = !N && (k === "new" || typeof k == "number" && k === v.length - 1), oe = k === "new" ? v.length > 0 && v[v.length - 1]?.to !== void 0 ? v[v.length - 1]?.to + 1 : 1 : typeof k == "number" ? v[k]?.from ?? 1 : 1, he = N && (k === 0 || k === "new" && v.length === 0), ce = (E) => {
-    const Z = typeof E == "number" ? v[E] : void 0;
-    P(Z?.to !== void 0 ? String(Z.to) : ""), j(Z ? String(Z.from) : ""), I(Z && Z.price !== null && Z.price !== void 0 ? String(Z.price) : ""), D(void 0), z(void 0), T(void 0), M(!1), A(E);
-  }, ae = () => {
-    A(null), M(!1);
-  }, de = l(k === "new" ? "tier.addRow" : "tier.editRow"), Se = () => k === null || k === "new" ? {} : { prev: v[k - 1], next: v[k + 1] }, Pe = () => {
-    const E = Bd(B);
-    if (E === void 0) {
-      z(l("tier.errorNeedStart"));
+  const N = o === "from", v = N ? a.map((D) => ({ ...D, to: void 0 })).sort((D, L) => D.from - L.from).map((D, L) => L === 0 && d !== void 0 ? { ...D, from: d } : D) : tn(a), [k, A] = C(null), [y, P] = C(!1), [S, M] = C(""), [B, H] = C(""), [_, F] = C(""), [V, G] = C(void 0), [E, q] = C(void 0), [j, Z] = C(void 0), I = T(0), U = u !== void 0 && v.length >= u, ne = m !== void 0 && v.length > 0 && v.length < m, K = !N && (k === "new" || typeof k == "number" && k === v.length - 1), se = k === "new" ? v.length > 0 && v[v.length - 1]?.to !== void 0 ? v[v.length - 1]?.to + 1 : 1 : typeof k == "number" ? v[k]?.from ?? 1 : 1, ce = N && (k === 0 || k === "new" && v.length === 0), be = (D) => {
+    const L = typeof D == "number" ? v[D] : void 0;
+    M(L?.to !== void 0 ? String(L.to) : ""), H(L ? String(L.from) : ""), F(L && L.price !== null && L.price !== void 0 ? String(L.price) : ""), G(void 0), q(void 0), Z(void 0), P(!1), A(D);
+  }, re = () => {
+    A(null), P(!1);
+  }, ie = l(k === "new" ? "tier.addRow" : "tier.editRow"), we = () => k === null || k === "new" ? {} : { prev: v[k - 1], next: v[k + 1] }, Pe = () => {
+    const D = Bd(B);
+    if (D === void 0) {
+      q(l("tier.errorNeedStart"));
       return;
     }
-    const { prev: Z, next: W } = Se();
-    if (Z && E <= Z.from) {
-      z(l("tier.errorAbovePrev", { n: Z.from }));
+    const { prev: L, next: z } = we();
+    if (L && D <= L.from) {
+      q(l("tier.errorAbovePrev", { n: L.from }));
       return;
     }
-    if (W && E >= W.from) {
-      z(l("tier.errorBelowNext", { n: W.from }));
+    if (z && D >= z.from) {
+      q(l("tier.errorBelowNext", { n: z.from }));
       return;
     }
-    return z(void 0), E;
+    return q(void 0), D;
   }, Ce = () => {
-    const E = Number(_);
-    if (_ === "" || !Number.isFinite(E) || E <= 0) {
-      T(l("amount.biggerThanZero"));
+    const D = Number(_);
+    if (_ === "" || !Number.isFinite(D) || D <= 0) {
+      Z(l("amount.biggerThanZero"));
       return;
     }
-    const { prev: Z } = Se();
-    if (Z && E > Number(Z.price)) {
-      T(l("tier.errorPriceAbove", { price: Me(Z.price, { texts: ue() }).display }));
+    const { prev: L } = we();
+    if (L && D > Number(L.price)) {
+      Z(l("tier.errorPriceAbove", { price: Me(L.price, { texts: he() }).display }));
       return;
     }
-    return T(void 0), E;
+    return Z(void 0), D;
   }, Ze = () => {
     if (N) {
-      const Z = Pe(), W = Ce();
-      return { ok: Z !== void 0 && W !== void 0 };
+      const L = Pe(), z = Ce();
+      return { ok: L !== void 0 && z !== void 0 };
     }
-    const E = Pd(S);
-    return E === void 0 ? (D(te ? void 0 : l("tier.errorNeedEnd")), T(_ === "" || Number(_) <= 0 ? l("amount.biggerThanZero") : void 0), { ok: !1 }) : E <= oe ? (D(l("tier.errorBelow", { min: oe })), T(_ === "" || Number(_) <= 0 ? l("amount.biggerThanZero") : void 0), { ok: !1 }) : _ === "" || Number(_) <= 0 ? (D(void 0), T(l("amount.biggerThanZero")), { ok: !1 }) : (D(void 0), T(void 0), { to: E, ok: !0 });
-  }, q = () => {
+    const D = Pd(S);
+    return D === void 0 ? (G(K ? void 0 : l("tier.errorNeedEnd")), Z(_ === "" || Number(_) <= 0 ? l("amount.biggerThanZero") : void 0), { ok: !1 }) : D <= se ? (G(l("tier.errorBelow", { min: se })), Z(_ === "" || Number(_) <= 0 ? l("amount.biggerThanZero") : void 0), { ok: !1 }) : _ === "" || Number(_) <= 0 ? (G(void 0), Z(l("amount.biggerThanZero")), { ok: !1 }) : (G(void 0), Z(void 0), { to: D, ok: !0 });
+  }, O = () => {
     if (N) {
-      const L = Pe(), K = Ce();
-      if (L === void 0 || K === void 0 || k === null) return;
+      const $ = Pe(), te = Ce();
+      if ($ === void 0 || te === void 0 || k === null) return;
       let ee;
-      k === "new" ? (V.current += 1, ee = [...v, { value: `tier-${V.current}`, from: 1, price: K }]) : ee = v.map((ie, ve) => ve === k ? { ...ie, from: L, price: K } : ie), ee = ee.sort((ie, ve) => ie.from - ve.from).map((ie, ve) => ve === 0 && d !== void 0 ? { ...ie, from: d } : ie), r?.(ee), ae();
+      k === "new" ? (I.current += 1, ee = [...v, { value: `tier-${I.current}`, from: 1, price: te }]) : ee = v.map((le, ke) => ke === k ? { ...le, from: $, price: te } : le), ee = ee.sort((le, ke) => le.from - ke.from).map((le, ke) => ke === 0 && d !== void 0 ? { ...le, from: d } : le), r?.(ee), re();
       return;
     }
-    const { to: E, ok: Z } = Ze();
-    if (!Z || k === null) return;
-    const W = Number(_);
+    const { to: D, ok: L } = Ze();
+    if (!L || k === null) return;
+    const z = Number(_);
     let R;
-    k === "new" ? (V.current += 1, R = [
+    k === "new" ? (I.current += 1, R = [
       ...v,
-      { value: `tier-${V.current}`, from: 1, to: E, price: W }
-    ]) : R = v.map((L, K) => K === k ? { ...L, to: E, price: W } : L), r?.(tn(R)), ae();
-  }, fe = () => {
+      { value: `tier-${I.current}`, from: 1, to: D, price: z }
+    ]) : R = v.map(($, te) => te === k ? { ...$, to: D, price: z } : $), r?.(tn(R)), re();
+  }, pe = () => {
     if (k === null || k === "new" || N && k === 0) return;
-    const E = v.filter((Z, W) => W !== k);
-    r?.(N ? E.sort((Z, W) => Z.from - W.from) : tn(E)), ae();
-  }, le = (E) => N ? l("tier.fromRow", { from: E.from, unit: Jn(E.from, n, h) }) : E.to === void 0 ? l("tier.rangeUp", { from: E.from }) : `${l("tier.range", { from: E.from, to: E.to })} ${n}`, ne = (E) => {
+    const D = v.filter((L, z) => z !== k);
+    r?.(N ? D.sort((L, z) => L.from - z.from) : tn(D)), re();
+  }, oe = (D) => N ? l("tier.fromRow", { from: D.from, unit: ea(D.from, n, p) }) : D.to === void 0 ? l("tier.rangeUp", { from: D.from }) : `${l("tier.range", { from: D.from, to: D.to })} ${n}`, ae = (D) => {
     if (N) {
-      const R = l("tier.fromRow", { from: E.from, unit: Jn(E.from, n, h) }), L = Me(E.price, { texts: ue() }).aria;
-      return l("tier.srRow", { range: R, price: L });
+      const R = l("tier.fromRow", { from: D.from, unit: ea(D.from, n, p) }), $ = Me(D.price, { texts: he() }).aria;
+      return l("tier.srRow", { range: R, price: $ });
     }
-    const Z = E.to === void 0 ? l("tier.srRangeUp", { from: E.from }) : `${l("tier.srRange", { from: E.from, to: E.to })} ${n}`, W = Me(E.price, { texts: ue() }).aria;
-    return l("tier.srRow", { range: Z, price: W });
-  }, Q = (E) => {
-    if (!N || E === 0) return;
-    const Z = v[E - 1], W = v[E];
-    if (Z && W && W.from <= Z.from)
-      return l("tier.errorAbovePrev", { n: Z.from });
-  }, pe = !N && v.length > 0 && v[v.length - 1]?.to === void 0, ge = [
+    const L = D.to === void 0 ? l("tier.srRangeUp", { from: D.from }) : `${l("tier.srRange", { from: D.from, to: D.to })} ${n}`, z = Me(D.price, { texts: he() }).aria;
+    return l("tier.srRow", { range: L, price: z });
+  }, Q = (D) => {
+    if (!N || D === 0) return;
+    const L = v[D - 1], z = v[D];
+    if (L && z && z.from <= L.from)
+      return l("tier.errorAbovePrev", { n: L.from });
+  }, ge = !N && v.length > 0 && v[v.length - 1]?.to === void 0, me = [
     "mds-price-tier",
     /* The state modifier rides the non-idle states only (its CSS rules
      * are real; idle is the unmodified base — the registry's rule). */
     s !== "idle" ? `mds-price-tier--${s}` : "",
     i ? "mds-price-tier--disabled" : "",
-    b
+    g
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ c(
     "div",
     {
       ref: x,
-      id: g,
-      style: p,
-      className: ge,
+      id: b,
+      style: f,
+      className: me,
       role: "group",
       "aria-label": e,
       "aria-busy": s === "loading" || void 0,
       "data-ds-check": "price-tier-builder",
       ...w,
       children: [
-        /* @__PURE__ */ t(ln, { hidden: !1, children: s === "loading" ? /* @__PURE__ */ t("div", { className: "mds-price-tier-loading", "aria-busy": "true", children: [0, 1, 2].map((E) => /* @__PURE__ */ c("div", { className: "mds-price-tier-skeleton", children: [
+        /* @__PURE__ */ t(ln, { hidden: !1, children: s === "loading" ? /* @__PURE__ */ t("div", { className: "mds-price-tier-loading", "aria-busy": "true", children: [0, 1, 2].map((D) => /* @__PURE__ */ c("div", { className: "mds-price-tier-skeleton", children: [
           /* @__PURE__ */ t(Y, { variant: "body" }),
           /* @__PURE__ */ t(Y, { variant: "caption" })
-        ] }, E)) }) : v.length === 0 ? /* @__PURE__ */ c(
+        ] }, D)) }) : v.length === 0 ? /* @__PURE__ */ c(
           "button",
           {
             type: "button",
             className: "mds-price-tier-row mds-price-tier-row--add-first",
-            disabled: i || f,
+            disabled: i || h,
             "aria-label": l("tier.addFirst"),
-            onClick: () => ce("new"),
+            onClick: () => be("new"),
             children: [
               /* @__PURE__ */ t(Vt, { size: 20, className: "mds-price-tier-row-icon" }),
               /* @__PURE__ */ t("span", { className: "mds-price-tier-row-text mds-type-body", children: l("tier.addFirst") })
             ]
           }
-        ) : /* @__PURE__ */ t(Be, { children: v.map((E, Z) => /* @__PURE__ */ c("div", { className: "mds-price-tier-row-wrap", children: [
+        ) : /* @__PURE__ */ t(Be, { children: v.map((D, L) => /* @__PURE__ */ c("div", { className: "mds-price-tier-row-wrap", children: [
           /* @__PURE__ */ c(
             "button",
             {
               type: "button",
               className: "mds-price-tier-row",
               disabled: i,
-              "aria-label": ne(E),
-              "data-ds-check": Z === 0 ? "price-tier-row" : void 0,
-              onClick: () => ce(Z),
+              "aria-label": ae(D),
+              "data-ds-check": L === 0 ? "price-tier-row" : void 0,
+              onClick: () => be(L),
               children: [
-                /* @__PURE__ */ t("span", { className: "mds-price-tier-row-text mds-type-body-strong", children: le(E) }),
-                /* @__PURE__ */ t(be, { value: E.price, mode: N ? "detailed" : void 0 })
+                /* @__PURE__ */ t("span", { className: "mds-price-tier-row-text mds-type-body-strong", children: oe(D) }),
+                /* @__PURE__ */ t(fe, { value: D.price, mode: N ? "detailed" : void 0 })
               ]
             }
           ),
-          Q(Z) ? /* @__PURE__ */ t("span", { className: "mds-price-tier-row-error mds-type-caption", children: Q(Z) }) : null
-        ] }, E.value)) }) }),
-        re ? /* @__PURE__ */ t("span", { className: "mds-price-tier-min-hint mds-type-caption", role: "status", children: l("tier.minItemsHint", { count: Ot(m, kn.tiers) }) }) : null,
-        s === "idle" && !f && !pe && !X && v.length > 0 ? /* @__PURE__ */ t(
-          ke,
+          Q(L) ? /* @__PURE__ */ t("span", { className: "mds-price-tier-row-error mds-type-caption", children: Q(L) }) : null
+        ] }, D.value)) }) }),
+        ne ? /* @__PURE__ */ t("span", { className: "mds-price-tier-min-hint mds-type-caption", role: "status", children: l("tier.minItemsHint", { count: Ot(m, vn.tiers) }) }) : null,
+        s === "idle" && !h && !ge && !U && v.length > 0 ? /* @__PURE__ */ t(
+          ve,
           {
             variant: "secondary",
             className: "mds-price-tier-add",
             disabled: i,
             leading: /* @__PURE__ */ t(Vt, { size: 20 }),
-            onPress: () => ce("new"),
+            onPress: () => be("new"),
             children: l("tier.addRow")
           }
         ) : null,
@@ -10874,16 +10894,16 @@ function Gm({
           xe,
           {
             variant: "form",
-            label: de,
-            headerActions: k !== "new" && !f && !he && !(m !== void 0 && v.length <= m) ? /* @__PURE__ */ t(
+            label: ie,
+            headerActions: k !== "new" && !h && !ce && !(m !== void 0 && v.length <= m) ? /* @__PURE__ */ t(
               ye,
               {
                 label: l("tier.deleteRow"),
-                onPress: () => M(!0),
+                onPress: () => P(!0),
                 children: /* @__PURE__ */ t(cs, { size: 24 })
               }
             ) : void 0,
-            onDismiss: ae,
+            onDismiss: re,
             children: /* @__PURE__ */ c("div", { className: "mds-price-tier-sheet", children: [
               /* @__PURE__ */ t(
                 "span",
@@ -10893,12 +10913,12 @@ function Gm({
                   children: /* @__PURE__ */ t(
                     cl,
                     {
-                      label: N && h ? l("tier.priceOfUnit", { unit: h.defined }) : l("tier.price"),
+                      label: N && p ? l("tier.priceOfUnit", { unit: p.defined }) : l("tier.price"),
                       value: _,
-                      state: $ ? "error" : "idle",
-                      caption: $,
-                      onChange: (E) => {
-                        I(E), T(void 0);
+                      state: j ? "error" : "idle",
+                      caption: j,
+                      onChange: (D) => {
+                        F(D), Z(void 0);
                       }
                     }
                   )
@@ -10908,13 +10928,13 @@ function Gm({
                 en,
                 {
                   label: l("tier.from"),
-                  value: he && d !== void 0 ? String(d) : B,
-                  disabled: he || f,
+                  value: ce && d !== void 0 ? String(d) : B,
+                  disabled: ce || h,
                   inputMode: "decimal",
-                  state: O ? "error" : "idle",
-                  caption: O ?? (he && d !== void 0 ? l("tier.firstFromCaption") : void 0),
-                  onChange: (E) => {
-                    j(E), z(void 0);
+                  state: E ? "error" : "idle",
+                  caption: E ?? (ce && d !== void 0 ? l("tier.firstFromCaption") : void 0),
+                  onChange: (D) => {
+                    H(D), q(void 0);
                   },
                   onBlur: Pe
                 }
@@ -10923,7 +10943,7 @@ function Gm({
                   en,
                   {
                     label: l("tier.from"),
-                    value: String(oe),
+                    value: String(se),
                     disabled: !0,
                     inputMode: "numeric"
                   }
@@ -10933,34 +10953,34 @@ function Gm({
                   {
                     label: l("tier.to"),
                     value: S,
-                    state: F ? "error" : "idle",
-                    caption: F ?? (te ? l("tier.upTo") : void 0),
+                    state: V ? "error" : "idle",
+                    caption: V ?? (K ? l("tier.upTo") : void 0),
                     inputMode: "numeric",
-                    onChange: (E) => {
-                      P(E), D(void 0);
+                    onChange: (D) => {
+                      M(D), G(void 0);
                     }
                   }
                 )
               ] }),
-              /* @__PURE__ */ t(Xe, { label: l("tier.saveRow"), onPress: q })
+              /* @__PURE__ */ t(Xe, { label: l("tier.saveRow"), onPress: O })
             ] })
           }
         ) : null,
         y ? /* @__PURE__ */ t(
-          Tn,
+          jn,
           {
             label: l("tier.confirmTitle"),
             caption: l("tier.confirmCaption"),
             value: l("tier.deleteRow"),
-            onPress: fe,
-            onDismiss: () => M(!1)
+            onPress: pe,
+            onDismiss: () => P(!1)
           }
         ) : null
       ]
     }
   );
 }
-const Xm = [
+const Jm = [
   "default",
   "idle",
   "empty",
@@ -11029,14 +11049,14 @@ function jd({
       "aria-busy": a === "loading" || void 0,
       "data-ds-check": "key-value-list",
       ...d,
-      children: a === "loading" ? Array.from({ length: Hd }, (u, f) => /* @__PURE__ */ c("div", { className: "mds-key-value-pair", children: [
+      children: a === "loading" ? Array.from({ length: Hd }, (u, h) => /* @__PURE__ */ c("div", { className: "mds-key-value-pair", children: [
         /* @__PURE__ */ t("dt", { className: "mds-key-value-term mds-type-caption", "aria-hidden": "true", children: /* @__PURE__ */ t(Y, { variant: "caption" }) }),
         /* @__PURE__ */ t("dd", { className: "mds-key-value-value mds-type-body", "aria-hidden": "true", children: /* @__PURE__ */ t(Y, { variant: "body" }) })
-      ] }, f)) : e.map((u, f) => /* @__PURE__ */ c(
+      ] }, h)) : e.map((u, h) => /* @__PURE__ */ c(
         "div",
         {
           className: "mds-key-value-pair",
-          "data-ds-check": f === 0 ? n === "icon" ? "key-value-pair-icon" : "key-value-pair" : void 0,
+          "data-ds-check": h === 0 ? n === "icon" ? "key-value-pair-icon" : "key-value-pair" : void 0,
           children: [
             n === "icon" && u.icon ? (
               /* §2.1.5: الأيقونة مكان المفتاح المرئي — المفتاح نفسه
@@ -11052,16 +11072,16 @@ function jd({
     }
   );
 }
-const Km = [
+const eu = [
   "default",
   "idle",
   "value-missing",
   "value-string",
   "value-node",
   "loading"
-], Ua = "—", Zd = 3;
+], Ga = "—", Zd = 3;
 function Ya(e) {
-  return typeof e == "number" ? !0 : ba(e) && e.type === be;
+  return typeof e == "number" ? !0 : kn(e) && e.type === fe;
 }
 function Ld(e) {
   const n = e.reduce((r, i) => Math.max(r, i.length), 0), a = [];
@@ -11080,9 +11100,9 @@ function Ld(e) {
 }
 function $d({ cell: e, numeric: n }) {
   const a = n ? "mds-data-table-cell mds-data-table-cell--numeric" : "mds-data-table-cell";
-  return e == null || e === "" ? /* @__PURE__ */ t("td", { className: `${a} mds-data-table-cell--missing`, children: Ua }) : typeof e == "number" ? /* @__PURE__ */ t("td", { className: a, children: /* @__PURE__ */ t("bdi", { dir: "ltr", className: "mds-data-table-number mds-type-amount-row", children: e }) }) : typeof e == "string" ? /* @__PURE__ */ t("td", { className: a, children: /* @__PURE__ */ t("bdi", { dir: "auto", className: "mds-data-table-text", children: e }) }) : /* @__PURE__ */ t("td", { className: a, children: e });
+  return e == null || e === "" ? /* @__PURE__ */ t("td", { className: `${a} mds-data-table-cell--missing`, children: Ga }) : typeof e == "number" ? /* @__PURE__ */ t("td", { className: a, children: /* @__PURE__ */ t("bdi", { dir: "ltr", className: "mds-data-table-number mds-type-amount-row", children: e }) }) : typeof e == "string" ? /* @__PURE__ */ t("td", { className: a, children: /* @__PURE__ */ t("bdi", { dir: "auto", className: "mds-data-table-text", children: e }) }) : /* @__PURE__ */ t("td", { className: a, children: e });
 }
-function Qm({
+function tu({
   label: e,
   items: n,
   state: a = "idle",
@@ -11092,20 +11112,20 @@ function Qm({
   ref: o,
   ...d
 }) {
-  const [m, u] = C(!1), f = [
+  const [m, u] = C(!1), h = [
     "mds-data-table",
     /* The scrolled modifier rides the sticky column's END hairline only
      * while the table is horizontally scrolled (23.16). */
     m ? "mds-data-table--scrolled" : "",
     r
-  ].filter(Boolean).join(" "), h = n.length > 0, b = h ? n[0] : [], g = a === "loading" || a === "empty" ? [] : n.slice(1), p = Ld(g), x = a === "empty" || a === "idle" && n.length <= 1, w = Math.max(b.length, 3), N = b.length > 0 ? b.length : 1, v = g.length > 0 && g[0].every((k) => Ya(k));
+  ].filter(Boolean).join(" "), p = n.length > 0, g = p ? n[0] : [], b = a === "loading" || a === "empty" ? [] : n.slice(1), f = Ld(b), x = a === "empty" || a === "idle" && n.length <= 1, w = Math.max(g.length, 3), N = g.length > 0 ? g.length : 1, v = b.length > 0 && b[0].every((k) => Ya(k));
   return /* @__PURE__ */ t(
     "div",
     {
       ref: o,
       id: i,
       style: s,
-      className: f,
+      className: h,
       "aria-busy": a === "loading" || void 0,
       "data-ds-check": "data-table",
       ...d,
@@ -11116,21 +11136,21 @@ function Qm({
           onScroll: (k) => u(k.currentTarget.scrollLeft !== 0),
           children: /* @__PURE__ */ c("table", { className: "mds-data-table-table", children: [
             /* @__PURE__ */ t("caption", { className: "mds-visually-hidden", children: e }),
-            h ? /* @__PURE__ */ t("thead", { children: /* @__PURE__ */ t("tr", { children: b.map((k) => /* @__PURE__ */ t("th", { scope: "col", className: "mds-data-table-head mds-type-label-strong", children: /* @__PURE__ */ t("bdi", { dir: "auto", children: String(k) }) }, String(k))) }) }) : null,
-            /* @__PURE__ */ t("tbody", { children: a === "loading" ? Array.from({ length: Zd }, (k, A) => /* @__PURE__ */ t("tr", { className: "mds-data-table-row", "aria-hidden": "true", children: Array.from({ length: w }, (y, M) => /* @__PURE__ */ t("td", { className: "mds-data-table-cell", children: /* @__PURE__ */ t(Y, { variant: "body" }) }, M)) }, A)) : x ? /* @__PURE__ */ t("tr", { className: "mds-data-table-row", children: /* @__PURE__ */ t(
+            p ? /* @__PURE__ */ t("thead", { children: /* @__PURE__ */ t("tr", { children: g.map((k) => /* @__PURE__ */ t("th", { scope: "col", className: "mds-data-table-head mds-type-label-strong", children: /* @__PURE__ */ t("bdi", { dir: "auto", children: String(k) }) }, String(k))) }) }) : null,
+            /* @__PURE__ */ t("tbody", { children: a === "loading" ? Array.from({ length: Zd }, (k, A) => /* @__PURE__ */ t("tr", { className: "mds-data-table-row", "aria-hidden": "true", children: Array.from({ length: w }, (y, P) => /* @__PURE__ */ t("td", { className: "mds-data-table-cell", children: /* @__PURE__ */ t(Y, { variant: "body" }) }, P)) }, A)) : x ? /* @__PURE__ */ t("tr", { className: "mds-data-table-row", children: /* @__PURE__ */ t(
               "td",
               {
                 colSpan: N,
                 className: "mds-data-table-cell mds-data-table-cell--missing",
                 "data-ds-check": "data-table-empty",
-                children: Ua
+                children: Ga
               }
-            ) }) : g.map((k, A) => /* @__PURE__ */ t(
+            ) }) : b.map((k, A) => /* @__PURE__ */ t(
               "tr",
               {
                 className: "mds-data-table-row",
                 "data-ds-check": A === 0 && v ? "data-table-row" : void 0,
-                children: k.map((y, M) => /* @__PURE__ */ t($d, { cell: y, numeric: p[M] ?? !1 }, M))
+                children: k.map((y, P) => /* @__PURE__ */ t($d, { cell: y, numeric: f[P] ?? !1 }, P))
               },
               `${A}-${k.map((y) => typeof y == "object" ? "" : String(y)).join("→")}`
             )) })
@@ -11140,7 +11160,7 @@ function Qm({
     }
   );
 }
-const Jm = [
+const nu = [
   "default",
   "idle",
   "loading",
@@ -11161,19 +11181,19 @@ function Vd({
   ref: m,
   ...u
 }) {
-  const f = et(), h = [
+  const h = et(), p = [
     "mds-disclosure",
     a ? "mds-disclosure--open" : "",
     s
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("div", { ref: m, id: o, style: d, className: h, "data-ds-check": "disclosure", ...u, children: [
+  return /* @__PURE__ */ c("div", { ref: m, id: o, style: d, className: p, "data-ds-check": "disclosure", ...u, children: [
     /* @__PURE__ */ c(
       "button",
       {
         type: "button",
         className: "mds-disclosure-head",
         "aria-expanded": a,
-        "aria-controls": f,
+        "aria-controls": h,
         onClick: () => r?.(!a),
         children: [
           /* @__PURE__ */ t("span", { className: "mds-disclosure-title mds-type-body-strong", children: e }),
@@ -11182,40 +11202,40 @@ function Vd({
         ]
       }
     ),
-    a ? /* @__PURE__ */ t("div", { className: "mds-disclosure-content", id: f, children: i }) : null
+    a ? /* @__PURE__ */ t("div", { className: "mds-disclosure-content", id: h, children: i }) : null
   ] });
 }
-const eu = [
+const au = [
   "default",
   "closed",
   "open",
   "open-with-count"
-], ea = 5, Id = 3;
-function Ga() {
+], ta = 5, Id = 3;
+function Xa() {
   return /* @__PURE__ */ t("span", { className: "mds-activity-dot", "aria-hidden": "true" });
 }
-function ta({ events: e, keyPrefix: n }) {
+function na({ events: e, keyPrefix: n }) {
   const a = [];
   let r;
   for (const i of e)
     a.push(i.day !== void 0 && i.day !== r), r = i.day;
-  return /* @__PURE__ */ t(J, { children: e.map((i, s) => /* @__PURE__ */ c(ka, { children: [
-    a[s] ? /* @__PURE__ */ t("li", { className: "mds-activity-day mds-type-label-strong", children: i.day ? se({ text: i.day }) : null }) : null,
+  return /* @__PURE__ */ t(J, { children: e.map((i, s) => /* @__PURE__ */ c(va, { children: [
+    a[s] ? /* @__PURE__ */ t("li", { className: "mds-activity-day mds-type-label-strong", children: i.day ? de({ text: i.day }) : null }) : null,
     /* @__PURE__ */ c(
       "li",
       {
         className: "mds-activity-item",
         "data-ds-check": s === 0 && n === "top" ? "activity-item" : void 0,
         children: [
-          /* @__PURE__ */ t(Ga, {}),
+          /* @__PURE__ */ t(Xa, {}),
           /* @__PURE__ */ t("span", { className: "mds-activity-text mds-type-body", children: i.text }),
-          /* @__PURE__ */ t("span", { className: "mds-activity-time mds-type-caption", children: se({ text: i.time }) })
+          /* @__PURE__ */ t("span", { className: "mds-activity-time mds-type-caption", children: de({ text: i.time }) })
         ]
       }
     )
   ] }, `${n}-${s}-${i.day ?? ""}`)) });
 }
-function tu({
+function ru({
   items: e,
   state: n = "idle",
   className: a,
@@ -11227,7 +11247,7 @@ function tu({
   const [d, m] = C(!1);
   if (n === "empty" || n === "idle" && e.length === 0)
     return null;
-  const u = ["mds-activity-log", a].filter(Boolean).join(" "), f = n === "loading" ? [] : e.slice(0, ea), h = n === "loading" ? [] : e.slice(ea);
+  const u = ["mds-activity-log", a].filter(Boolean).join(" "), h = n === "loading" ? [] : e.slice(0, ta), p = n === "loading" ? [] : e.slice(ta);
   return /* @__PURE__ */ c(
     "ol",
     {
@@ -11239,26 +11259,26 @@ function tu({
       "data-ds-check": "activity-log",
       ...o,
       children: [
-        n === "loading" ? Array.from({ length: Id }, (b, g) => /* @__PURE__ */ c("li", { className: "mds-activity-item", "aria-hidden": "true", children: [
-          /* @__PURE__ */ t(Ga, {}),
+        n === "loading" ? Array.from({ length: Id }, (g, b) => /* @__PURE__ */ c("li", { className: "mds-activity-item", "aria-hidden": "true", children: [
+          /* @__PURE__ */ t(Xa, {}),
           /* @__PURE__ */ t("span", { className: "mds-activity-text", children: /* @__PURE__ */ t(Y, { variant: "body" }) }),
           /* @__PURE__ */ t("span", { className: "mds-activity-time", children: /* @__PURE__ */ t(Y, { variant: "caption" }) })
-        ] }, g)) : /* @__PURE__ */ t(ta, { events: f, keyPrefix: "top" }),
-        h.length > 0 ? /* @__PURE__ */ t("li", { className: "mds-activity-more", children: /* @__PURE__ */ t(
+        ] }, b)) : /* @__PURE__ */ t(na, { events: h, keyPrefix: "top" }),
+        p.length > 0 ? /* @__PURE__ */ t("li", { className: "mds-activity-more", children: /* @__PURE__ */ t(
           Vd,
           {
             label: l("activity.fullLog"),
-            caption: String(h.length),
+            caption: String(p.length),
             selected: d,
             onChange: m,
-            children: /* @__PURE__ */ t("ol", { className: "mds-activity-log mds-activity-log--rest", children: /* @__PURE__ */ t(ta, { events: h, keyPrefix: "rest" }) })
+            children: /* @__PURE__ */ t("ol", { className: "mds-activity-log mds-activity-log--rest", children: /* @__PURE__ */ t(na, { events: p, keyPrefix: "rest" }) })
           }
         ) }) : null
       ]
     }
   );
 }
-const nu = [
+const iu = [
   "default",
   "idle",
   "loading",
@@ -11266,7 +11286,7 @@ const nu = [
   "day-header",
   "full-log-disclosure"
 ];
-function Xa({
+function Ka({
   label: e,
   caption: n,
   countTone: a = "neutral",
@@ -11278,31 +11298,31 @@ function Xa({
   ref: m,
   ...u
 }) {
-  const f = i == null, { isPressed: h, pressProps: b } = U({ onPress: () => r?.(), disabled: f }), g = !f && r !== void 0, p = yt(wt(n), {
+  const h = i == null, { isPressed: p, pressProps: g } = W({ onPress: () => r?.(), disabled: h }), b = !h && r !== void 0, f = yt(wt(n), {
     raw: n
   }), x = ["mds-section", s].filter(Boolean).join(" ");
   return /* @__PURE__ */ c("section", { ref: m, id: o, style: d, className: x, "data-ds-check": "section", ...u, children: [
     /* @__PURE__ */ c("header", { className: "mds-section-header", children: [
-      /* @__PURE__ */ t("h2", { className: "mds-section-title mds-type-title-section", children: se({ text: e }) }),
+      /* @__PURE__ */ t("h2", { className: "mds-section-title mds-type-title-section", children: de({ text: e }) }),
       n !== void 0 ? /* @__PURE__ */ c(
         "span",
         {
-          className: ["mds-section-count", a === "waiting" ? "mds-section-count--waiting" : "", p.n !== null ? "mds-value-swap" : ""].filter(Boolean).join(" "),
-          ...p.attrs,
+          className: ["mds-section-count", a === "waiting" ? "mds-section-count--waiting" : "", f.n !== null ? "mds-value-swap" : ""].filter(Boolean).join(" "),
+          ...f.attrs,
           children: [
-            p.n !== null ? /* @__PURE__ */ t("span", { className: "mds-value-swap-old", children: p.from ?? n }, `o${p.n}`) : null,
-            /* @__PURE__ */ t("span", { className: "mds-value-swap-new", children: n }, `n${p.n ?? 0}`),
-            p.n !== null ? /* @__PURE__ */ t("span", { className: "mds-value-swap-flash" }, `f${p.n}`) : null
+            f.n !== null ? /* @__PURE__ */ t("span", { className: "mds-value-swap-old", children: f.from ?? n }, `o${f.n}`) : null,
+            /* @__PURE__ */ t("span", { className: "mds-value-swap-new", children: n }, `n${f.n ?? 0}`),
+            f.n !== null ? /* @__PURE__ */ t("span", { className: "mds-value-swap-flash" }, `f${f.n}`) : null
           ]
         }
       ) : null,
-      g ? /* @__PURE__ */ c(
+      b ? /* @__PURE__ */ c(
         "button",
         {
           type: "button",
-          className: ["mds-section-see-all", h ? "mds-section-see-all--pressed" : ""].filter(Boolean).join(" "),
+          className: ["mds-section-see-all", p ? "mds-section-see-all--pressed" : ""].filter(Boolean).join(" "),
           "data-ds-exempt": "",
-          ...b,
+          ...g,
           children: [
             /* @__PURE__ */ t("span", { className: "mds-section-see-all-label", children: l("button.all") }),
             /* @__PURE__ */ t(at, { size: 16, className: "mds-section-see-all-icon" })
@@ -11313,7 +11333,7 @@ function Xa({
     i
   ] });
 }
-const au = [
+const su = [
   "default",
   "withCount",
   "waitingCount",
@@ -11321,7 +11341,7 @@ const au = [
   "empty"
 ];
 function rt(e) {
-  return e == null || typeof e == "boolean" ? "" : typeof e == "string" || typeof e == "number" ? String(e) : Array.isArray(e) ? e.map(rt).join(" ") : ba(e) ? rt(e.props.children) : "";
+  return e == null || typeof e == "boolean" ? "" : typeof e == "string" || typeof e == "number" ? String(e) : Array.isArray(e) ? e.map(rt).join(" ") : kn(e) ? rt(e.props.children) : "";
 }
 function Ed({
   item: e,
@@ -11329,7 +11349,7 @@ function Ed({
   onPress: a,
   probe: r
 }) {
-  const { isPressed: i, pressProps: s } = U({ onPress: () => a?.(e), disabled: n }), o = ["mds-linked-chip", i ? "mds-linked-chip--pressed" : ""].filter(Boolean).join(" ");
+  const { isPressed: i, pressProps: s } = W({ onPress: () => a?.(e), disabled: n }), o = ["mds-linked-chip", i ? "mds-linked-chip--pressed" : ""].filter(Boolean).join(" ");
   return /* @__PURE__ */ c(
     "button",
     {
@@ -11354,7 +11374,7 @@ function Rd({
   onPress: a,
   onLongPress: r
 }) {
-  const { isPressed: i, pressProps: s } = U({
+  const { isPressed: i, pressProps: s } = W({
     onPress: () => a?.(e),
     onLongPress: () => r?.(e),
     disabled: n
@@ -11383,19 +11403,19 @@ function _d({
   onDismiss: r,
   onLink: i
 }) {
-  const [s, o] = C(e[0]?.value ?? ""), [d, m] = C(""), u = d.trim().toLowerCase(), f = n.filter((h) => e.length > 0 && s !== "" && h.mode !== void 0 && h.mode !== s ? !1 : u === "" || rt(h.label).toLowerCase().includes(u));
+  const [s, o] = C(e[0]?.value ?? ""), [d, m] = C(""), u = d.trim().toLowerCase(), h = n.filter((p) => e.length > 0 && s !== "" && p.mode !== void 0 && p.mode !== s ? !1 : u === "" || rt(p.label).toLowerCase().includes(u));
   return /* @__PURE__ */ t(xe, { label: l("linked.add"), onDismiss: r, children: /* @__PURE__ */ c("div", { className: "mds-linked-sheet", children: [
     e.length > 0 ? /* @__PURE__ */ t(
-      Cn,
+      Hn,
       {
-        leading: e.map((h) => ({ value: h.value, label: h.label })),
+        leading: e.map((p) => ({ value: p.value, label: p.label })),
         value: s,
         onChange: o,
         label: l("linked.types")
       }
     ) : null,
     n.length >= 6 ? /* @__PURE__ */ t(
-      Va,
+      Ia,
       {
         label: l("linked.add"),
         placeholder: l("search.in", { area: l("linked.section") }),
@@ -11403,14 +11423,14 @@ function _d({
         onChange: m
       }
     ) : null,
-    f.length === 0 ? /* @__PURE__ */ t("p", { className: "mds-linked-empty mds-type-body", children: l("linked.nothing") }) : /* @__PURE__ */ t("div", { className: "mds-linked-candidates", role: "list", "aria-label": l("linked.add"), children: f.map((h) => /* @__PURE__ */ t(ka, { children: /* @__PURE__ */ t(
+    h.length === 0 ? /* @__PURE__ */ t("p", { className: "mds-linked-empty mds-type-body", children: l("linked.nothing") }) : /* @__PURE__ */ t("div", { className: "mds-linked-candidates", role: "list", "aria-label": l("linked.add"), children: h.map((p) => /* @__PURE__ */ t(va, { children: /* @__PURE__ */ t(
       Dd,
       {
-        item: h,
-        linked: a.some((b) => b.value === h.value),
-        onPick: () => i(h)
+        item: p,
+        linked: a.some((g) => g.value === p.value),
+        onPick: () => i(p)
       }
-    ) }, h.value)) })
+    ) }, p.value)) })
   ] }) });
 }
 function Dd({
@@ -11418,7 +11438,7 @@ function Dd({
   linked: n,
   onPick: a
 }) {
-  const { isPressed: r, pressProps: i } = U({ onPress: a }), s = [
+  const { isPressed: r, pressProps: i } = W({ onPress: a }), s = [
     "mds-linked-row",
     "mds-linked-candidate",
     r ? "mds-linked-row--pressed" : "",
@@ -11458,7 +11478,7 @@ function Fd({
     }
   ) }) });
 }
-function ru({
+function ou({
   items: e,
   size: n = "sm",
   types: a = [],
@@ -11469,10 +11489,10 @@ function ru({
   className: d,
   id: m,
   style: u,
-  ref: f,
-  ...h
+  ref: h,
+  ...p
 }) {
-  const [b, g] = C(!1), [p, x] = C(null);
+  const [g, b] = C(!1), [f, x] = C(null);
   if (n === "sm" && e.length === 0)
     return null;
   const w = [
@@ -11484,12 +11504,12 @@ function ru({
   return n === "sm" ? /* @__PURE__ */ t(
     "div",
     {
-      ref: f,
+      ref: h,
       id: m,
       style: u,
       className: w,
       "data-ds-check": "linked-objects",
-      ...h,
+      ...p,
       children: /* @__PURE__ */ t("div", { className: "mds-linked-scroll", role: "list", "aria-label": l("linked.section"), children: e.map((N, v) => /* @__PURE__ */ t(
         Ed,
         {
@@ -11504,14 +11524,14 @@ function ru({
   ) : /* @__PURE__ */ c(
     "div",
     {
-      ref: f,
+      ref: h,
       id: m,
       style: u,
       className: w,
       "data-ds-check": "linked-objects",
-      ...h,
+      ...p,
       children: [
-        e.length > 0 ? /* @__PURE__ */ t(Xa, { label: l("linked.section"), caption: e.length, children: /* @__PURE__ */ t(Be, { children: e.map((N) => /* @__PURE__ */ t(
+        e.length > 0 ? /* @__PURE__ */ t(Ka, { label: l("linked.section"), caption: e.length, children: /* @__PURE__ */ t(Be, { children: e.map((N) => /* @__PURE__ */ t(
           Rd,
           {
             item: N,
@@ -11522,36 +11542,36 @@ function ru({
           N.value
         )) }) }) : null,
         /* @__PURE__ */ t("div", { className: "mds-linked-add", children: /* @__PURE__ */ t(
-          ke,
+          ve,
           {
             variant: "secondary",
             size: "sm",
             leading: /* @__PURE__ */ t(Hs, { size: 20 }),
             disabled: o,
             "data-ds-exempt": o ? void 0 : "",
-            onPress: () => g(!0),
+            onPress: () => b(!0),
             children: l("linked.add")
           }
         ) }),
-        b ? /* @__PURE__ */ t(
+        g ? /* @__PURE__ */ t(
           _d,
           {
             types: a,
             linkable: r,
             linked: e,
-            onDismiss: () => g(!1),
+            onDismiss: () => b(!1),
             onLink: (N) => {
-              g(!1), s?.([...e, N]);
+              b(!1), s?.([...e, N]);
             }
           }
         ) : null,
-        p ? /* @__PURE__ */ t(
+        f ? /* @__PURE__ */ t(
           Fd,
           {
-            item: p,
+            item: f,
             onDismiss: () => x(null),
             onUnlink: () => {
-              x(null), s?.(e.filter((N) => N.value !== p.value));
+              x(null), s?.(e.filter((N) => N.value !== f.value));
             }
           }
         ) : null
@@ -11559,7 +11579,7 @@ function ru({
     }
   );
 }
-const iu = [
+const lu = [
   "default",
   "idle",
   "empty",
@@ -11568,22 +11588,22 @@ const iu = [
   "link-sheet",
   "actions-menu"
 ], Od = {
-  offline: Ma,
+  offline: Ba,
   locked: $t,
-  info: Ba,
+  info: Ca,
   // The waiting tone's own drawing (23.23's tone-waiting = Clock) at the
   // banner's Regular 20 register.
-  waiting: Sn,
+  waiting: Pn,
   /* The delivery reference's problem tone (O-16, DIAGNOSIS-PHONE #55):
    * WarningCircle — the tone-problem drawing — at the banner's own
    * Regular 20 register (the waiting-clock precedent; the Bold 14
    * register belongs to the badges' F8). Never the waiting clock for a
    * suspended state. */
-  problem: An
+  problem: Sn
   // neutral carries no icon (23.23's tone-neutral — the StatusBadge
   // precedent): the reminder card's text starts the card.
 };
-function Ka({
+function Qa({
   tone: e,
   label: n,
   placement: a = "pinned",
@@ -11595,29 +11615,29 @@ function Ka({
   ref: m,
   ...u
 }) {
-  const f = Od[e];
-  let h = r;
-  r && r.length > 2 && (process.env.NODE_ENV !== "production" && console.warn("InlineBanner: at most two actions render (MANAGE 3.6) — the rest are cut."), h = r.slice(0, 2));
-  const b = [
+  const h = Od[e];
+  let p = r;
+  r && r.length > 2 && (process.env.NODE_ENV !== "production" && console.warn("InlineBanner: at most two actions render (MANAGE 3.6) — the rest are cut."), p = r.slice(0, 2));
+  const g = [
     "mds-inline-banner",
     `mds-inline-banner--${e}`,
     a === "inline" ? "mds-inline-banner--inline" : "",
-    h && h.length > 0 ? "mds-inline-banner--actions" : "",
+    p && p.length > 0 ? "mds-inline-banner--actions" : "",
     s
-  ].filter(Boolean).join(" "), g = f ? /* @__PURE__ */ t(f, {}) : null, p = /* @__PURE__ */ t("span", { className: "mds-inline-banner-text", children: typeof n == "string" ? se({ text: n }) : n });
-  return !h || h.length === 0 ? /* @__PURE__ */ c(
+  ].filter(Boolean).join(" "), b = h ? /* @__PURE__ */ t(h, {}) : null, f = /* @__PURE__ */ t("span", { className: "mds-inline-banner-text", children: typeof n == "string" ? de({ text: n }) : n });
+  return !p || p.length === 0 ? /* @__PURE__ */ c(
     "div",
     {
       ref: m,
       id: o,
       style: d,
-      className: b,
+      className: g,
       role: "status",
       "data-ds-check": "inline-banner",
       ...u,
       children: [
-        g,
-        p,
+        b,
+        f,
         i ? /* @__PURE__ */ t("span", { className: "mds-inline-banner-action", children: i }) : null
       ]
     }
@@ -11627,18 +11647,18 @@ function Ka({
       ref: m,
       id: o,
       style: d,
-      className: b,
+      className: g,
       role: "status",
       "data-ds-check": "inline-banner",
       ...u,
       children: [
         /* @__PURE__ */ c("div", { className: "mds-inline-banner-row", children: [
-          g,
-          p,
+          b,
+          f,
           i ? /* @__PURE__ */ t("span", { className: "mds-inline-banner-action", children: i }) : null
         ] }),
-        /* @__PURE__ */ t("div", { className: "mds-inline-banner-actions", children: h.map((x, w) => /* @__PURE__ */ t(
-          ke,
+        /* @__PURE__ */ t("div", { className: "mds-inline-banner-actions", children: p.map((x, w) => /* @__PURE__ */ t(
+          ve,
           {
             variant: w === 0 ? "secondary" : "text",
             size: "sm",
@@ -11652,7 +11672,7 @@ function Ka({
     }
   );
 }
-const su = [
+const du = [
   "offline",
   "locked",
   "info",
@@ -11675,23 +11695,23 @@ function qd({
   ref: m,
   ...u
 }) {
-  const f = ["mds-error", s].filter(Boolean).join(" ");
+  const h = ["mds-error", s].filter(Boolean).join(" ");
   return n !== void 0 ? /* @__PURE__ */ t(
     "div",
     {
       ref: m,
       id: o,
       style: d,
-      className: f,
+      className: h,
       "data-ds-check": "error-state",
       ...u,
       children: /* @__PURE__ */ t(
-        Ka,
+        Qa,
         {
           tone: "locked",
           label: `${l("errorState.updateFailed")} · ${n}`,
           trailing: r ? /* @__PURE__ */ t(
-            ke,
+            ve,
             {
               variant: "text",
               size: "sm",
@@ -11710,20 +11730,20 @@ function qd({
       ref: m,
       id: o,
       style: d,
-      className: f,
+      className: h,
       role: "status",
       "aria-live": "polite",
       "data-ds-check": "error-state",
       ...u,
       children: [
-        /* @__PURE__ */ t("span", { className: "mds-error-icon", "aria-hidden": "true", children: a ?? /* @__PURE__ */ t(Ma, { size: 24 }) }),
+        /* @__PURE__ */ t("span", { className: "mds-error-icon", "aria-hidden": "true", children: a ?? /* @__PURE__ */ t(Ba, { size: 24 }) }),
         /* @__PURE__ */ t("p", { className: "mds-error-sentence", children: e ?? l("errorState.offline") }),
         r ? /* @__PURE__ */ t("div", { className: "mds-error-action", children: /* @__PURE__ */ t(
-          ke,
+          ve,
           {
             variant: "secondary",
             "data-ds-exempt": "",
-            leading: /* @__PURE__ */ t(Pa, { size: 20 }),
+            leading: /* @__PURE__ */ t(Ma, { size: 20 }),
             loading: i === "loading",
             onPress: r,
             children: l("errorState.retry")
@@ -11733,7 +11753,7 @@ function qd({
     }
   );
 }
-const ou = [
+const cu = [
   "default",
   "standalone",
   "with-previous-data",
@@ -11766,11 +11786,11 @@ function zd({
     }
   );
 }
-const lu = [
+const mu = [
   "default",
   "inSurface"
 ];
-function du({
+function uu({
   label: e,
   leading: n,
   value: a,
@@ -11781,33 +11801,33 @@ function du({
   onDismiss: d,
   onClosed: m,
   children: u,
-  className: f,
-  id: h,
-  style: b,
-  ref: g,
-  ...p
+  className: h,
+  id: p,
+  style: g,
+  ref: b,
+  ...f
 }) {
-  const x = H(null);
-  G(() => {
+  const x = T(null);
+  X(() => {
     if (i !== "idle") return;
     const v = x.current;
     if (!v || typeof document > "u" || typeof v.animate != "function" || typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const y = document.activeElement?.querySelector(".mds-entity-mark");
     if (!y || y === v) return;
-    const M = y.getBoundingClientRect(), S = v.getBoundingClientRect();
-    if (M.width < 1 || M.height < 1 || S.width < 1 || S.height < 1) return;
-    const P = M.left + M.width / 2 - (S.left + S.width / 2), B = M.top + M.height / 2 - (S.top + S.height / 2), j = M.width / S.width, _ = M.height / S.height;
-    if (Math.abs(P) < 1 && Math.abs(B) < 1 && Math.abs(j - 1) < 0.02) return;
-    const I = getComputedStyle(document.documentElement), F = parseFloat(I.getPropertyValue("--mds-motion-duration-lg")) || 360, D = I.getPropertyValue("--mds-motion-ease-micro").trim() || "ease";
+    const P = y.getBoundingClientRect(), S = v.getBoundingClientRect();
+    if (P.width < 1 || P.height < 1 || S.width < 1 || S.height < 1) return;
+    const M = P.left + P.width / 2 - (S.left + S.width / 2), B = P.top + P.height / 2 - (S.top + S.height / 2), H = P.width / S.width, _ = P.height / S.height;
+    if (Math.abs(M) < 1 && Math.abs(B) < 1 && Math.abs(H - 1) < 0.02) return;
+    const F = getComputedStyle(document.documentElement), V = parseFloat(F.getPropertyValue("--mds-motion-duration-lg")) || 360, G = F.getPropertyValue("--mds-motion-ease-micro").trim() || "ease";
     v.animate(
       [
-        { transform: `translate(${P}px, ${B}px) scale(${j}, ${_})` },
+        { transform: `translate(${M}px, ${B}px) scale(${H}, ${_})` },
         { transform: "translate(0, 0) scale(1, 1)" }
       ],
-      { duration: F, easing: D, fill: "backwards" }
+      { duration: V, easing: G, fill: "backwards" }
     );
   }, [i]);
-  const w = ["mds-object-sheet", f].filter(Boolean).join(" ");
+  const w = ["mds-object-sheet", h].filter(Boolean).join(" ");
   return i === "error" ? /* @__PURE__ */ t(
     xe,
     {
@@ -11815,11 +11835,11 @@ function du({
       onDismiss: d,
       onClosed: m,
       className: w,
-      id: h,
-      style: b,
-      ref: g,
+      id: p,
+      style: g,
+      ref: b,
       "data-ds-check": "object-sheet",
-      ...p,
+      ...f,
       children: /* @__PURE__ */ t(qd, { onRetry: s })
     }
   ) : i === "loading" ? /* @__PURE__ */ c(
@@ -11829,11 +11849,11 @@ function du({
       onDismiss: d,
       onClosed: m,
       className: w,
-      id: h,
-      style: b,
-      ref: g,
+      id: p,
+      style: g,
+      ref: b,
       "data-ds-check": "object-sheet",
-      ...p,
+      ...f,
       children: [
         /* @__PURE__ */ c("div", { className: "mds-object-header mds-object-header--loading", "aria-busy": "true", children: [
           /* @__PURE__ */ t(Y, { variant: "mark" }),
@@ -11869,11 +11889,11 @@ function du({
       onDismiss: d,
       onClosed: m,
       className: w,
-      id: h,
-      style: b,
-      ref: g,
+      id: p,
+      style: g,
+      ref: b,
       "data-ds-check": "object-sheet",
-      ...p,
+      ...f,
       children: i === "locked" ? (
         // §1.19-4: PermissionNotice in place of the content — inside a
         // Surface (the Well's composition rule, 23.21).
@@ -11882,7 +11902,7 @@ function du({
     }
   );
 }
-const cu = [
+const hu = [
   "default",
   "loading",
   "error",
@@ -11890,7 +11910,7 @@ const cu = [
   "with-track",
   "with-actions"
 ];
-function Qa({
+function Ja({
   size: e = "md",
   state: n = "loading",
   onRetry: a,
@@ -11948,14 +11968,14 @@ function Qa({
     }
   );
 }
-const mu = [
+const pu = [
   "default",
   "loading",
   "busy",
   "error",
   "bar-mode"
 ];
-function uu({
+function fu({
   size: e = "md",
   className: n,
   id: a,
@@ -12008,17 +12028,17 @@ function uu({
           /* @__PURE__ */ t($t, { size: 20, className: "mds-locked-icon" }),
           /* @__PURE__ */ t("p", { className: "mds-locked-sentence", children: l("lockedDetails.sentence") }),
           /* @__PURE__ */ t("span", { className: "mds-visually-hidden", children: l("lockedDetails.srFull") }),
-          /* @__PURE__ */ t("div", { className: "mds-locked-slot", children: /* @__PURE__ */ t(Qa, {}) })
+          /* @__PURE__ */ t("div", { className: "mds-locked-slot", children: /* @__PURE__ */ t(Ja, {}) })
         ] })
       ]
     }
   );
 }
-const hu = [
+const gu = [
   "default",
   "compact"
-], na = ["today", "earlier"];
-function aa() {
+], aa = ["today", "earlier"];
+function ra() {
   return /* @__PURE__ */ c("div", { className: "mds-notification-skel-row", children: [
     /* @__PURE__ */ t(Y, { variant: "mark" }),
     /* @__PURE__ */ c("span", { className: "mds-notification-skel-lines", children: [
@@ -12028,7 +12048,7 @@ function aa() {
     /* @__PURE__ */ t("span", { className: "mds-notification-skel-time", children: /* @__PURE__ */ t(Y, { variant: "caption" }) })
   ] });
 }
-function pu({
+function bu({
   items: e,
   state: n = "idle",
   onPress: a,
@@ -12039,33 +12059,33 @@ function pu({
   ref: d,
   ...m
 }) {
-  const [u, f] = C(() => /* @__PURE__ */ new Set()), [h, b] = C(() => /* @__PURE__ */ new Set()), g = H(/* @__PURE__ */ new Set());
-  G(
+  const [u, h] = C(() => /* @__PURE__ */ new Set()), [p, g] = C(() => /* @__PURE__ */ new Set()), b = T(/* @__PURE__ */ new Set());
+  X(
     () => () => {
-      for (const v of g.current) clearTimeout(v);
+      for (const v of b.current) clearTimeout(v);
     },
     []
   );
-  const p = (v) => {
+  const f = (v) => {
     if (v.unread === !0 && !u.has(v.value)) {
       const k = new Set(u);
-      if (k.add(v.value), f(k), !(typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-        const y = new Set(h);
-        y.add(v.value), b(y);
-        const M = typeof document < "u" && parseFloat(
+      if (k.add(v.value), h(k), !(typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        const y = new Set(p);
+        y.add(v.value), g(y);
+        const P = typeof document < "u" && parseFloat(
           getComputedStyle(document.documentElement).getPropertyValue("--mds-motion-duration-xs")
         ) || 120, S = setTimeout(() => {
-          g.current.delete(S), b((P) => {
-            const B = new Set(P);
+          b.current.delete(S), g((M) => {
+            const B = new Set(M);
             return B.delete(v.value), B;
           });
-        }, M);
-        g.current.add(S);
+        }, P);
+        b.current.add(S);
       }
     }
     a?.(v);
-  }, x = H(null);
-  G(() => {
+  }, x = T(null);
+  X(() => {
     if (n === "loading") return;
     const v = x.current;
     if (!v) return;
@@ -12073,9 +12093,9 @@ function pu({
     if (!k) return;
     const A = () => {
       const y = k.getBoundingClientRect().top;
-      for (const M of v.querySelectorAll(".mds-notification-head")) {
-        const S = k.scrollTop > 0 && M.getBoundingClientRect().top <= y + 1;
-        M.classList.toggle("mds-notification-head--stuck", S);
+      for (const P of v.querySelectorAll(".mds-notification-head")) {
+        const S = k.scrollTop > 0 && P.getBoundingClientRect().top <= y + 1;
+        P.classList.toggle("mds-notification-head--stuck", S);
       }
     };
     return A(), k.addEventListener("scroll", A, { passive: !0 }), window.addEventListener("resize", A), () => {
@@ -12096,7 +12116,7 @@ function pu({
         ref: d,
         "data-ds-check": "notification-center",
         ...m,
-        children: /* @__PURE__ */ t(Hn, { label: l("notify.empty") })
+        children: /* @__PURE__ */ t(Tn, { label: l("notify.empty") })
       }
     );
   if (n === "loading")
@@ -12112,16 +12132,16 @@ function pu({
         ref: d,
         "data-ds-check": "notification-center",
         ...m,
-        children: /* @__PURE__ */ t("div", { "aria-busy": "true", className: "mds-notification-center-content", children: na.map((v) => /* @__PURE__ */ c("div", { className: "mds-notification-group", children: [
+        children: /* @__PURE__ */ t("div", { "aria-busy": "true", className: "mds-notification-center-content", children: aa.map((v) => /* @__PURE__ */ c("div", { className: "mds-notification-group", children: [
           /* @__PURE__ */ t("div", { className: "mds-notification-head mds-notification-head--skeleton", "aria-hidden": "true", children: /* @__PURE__ */ t(Y, { variant: "caption" }) }),
           /* @__PURE__ */ c(Be, { "aria-hidden": "true", children: [
-            /* @__PURE__ */ t(aa, {}),
-            /* @__PURE__ */ t(aa, {})
+            /* @__PURE__ */ t(ra, {}),
+            /* @__PURE__ */ t(ra, {})
           ] })
         ] }, v)) })
       }
     );
-  const N = na.map((v) => ({
+  const N = aa.map((v) => ({
     key: v,
     items: e.filter((k) => (k.mode ?? "today") === v)
   })).filter((v) => v.items.length > 0);
@@ -12143,7 +12163,7 @@ function pu({
           /* @__PURE__ */ t("span", { className: "mds-notification-head-count mds-type-amount-row", children: v.items.length })
         ] }),
         /* @__PURE__ */ t(Be, { children: v.items.map((k) => {
-          const A = k.unread === !0 && !u.has(k.value), y = h.has(k.value);
+          const A = k.unread === !0 && !u.has(k.value), y = p.has(k.value);
           return (
             /* §1.23-7: the unread state rides the row's own NAME —
                a visually-hidden prefix inside the title (the
@@ -12169,7 +12189,7 @@ function pu({
                 ) : void 0,
                 caption: k.time,
                 className: "mds-notification-row" + (A ? "" : " mds-notification-row--read"),
-                onPress: () => p(k)
+                onPress: () => f(k)
               },
               k.value
             )
@@ -12179,7 +12199,7 @@ function pu({
     }
   );
 }
-const fu = [
+const ku = [
   "default",
   "loading",
   "empty",
@@ -12203,7 +12223,7 @@ function Wd() {
     }
   );
 }
-function gu({
+function vu({
   children: e,
   className: n,
   id: a,
@@ -12211,12 +12231,12 @@ function gu({
   ref: i,
   ...s
 }) {
-  const o = H(null), [d, m] = C(!1);
-  G(() => {
-    const f = o.current;
-    if (!f) return;
-    const h = () => m(f.scrollTop > 0);
-    return h(), f.addEventListener("scroll", h, { passive: !0 }), () => f.removeEventListener("scroll", h);
+  const o = T(null), [d, m] = C(!1);
+  X(() => {
+    const h = o.current;
+    if (!h) return;
+    const p = () => m(h.scrollTop > 0);
+    return p(), h.addEventListener("scroll", p, { passive: !0 }), () => h.removeEventListener("scroll", p);
   }, []);
   const u = ["mds-guest-shell", n].filter(Boolean).join(" ");
   return /* @__PURE__ */ c(
@@ -12236,7 +12256,7 @@ function gu({
             role: "banner",
             children: [
               /* @__PURE__ */ t(Wd, {}),
-              /* @__PURE__ */ t(Qa, { size: "sm" })
+              /* @__PURE__ */ t(Ja, { size: "sm" })
             ]
           }
         ),
@@ -12245,11 +12265,11 @@ function gu({
     }
   );
 }
-const bu = [
+const xu = [
   "default",
   "scrolled"
 ], Ud = je.quality["menu-max-options"];
-function Ja({
+function er({
   leading: e,
   value: n,
   onChange: a,
@@ -12260,11 +12280,11 @@ function Ja({
   allLabel: d,
   allFiltersLabel: m,
   appliedCount: u,
-  onAllFilters: f,
-  onCellOpen: h,
-  className: b,
-  id: g,
-  style: p,
+  onAllFilters: h,
+  onCellOpen: p,
+  className: g,
+  id: b,
+  style: f,
   ref: x,
   ...w
 }) {
@@ -12272,7 +12292,7 @@ function Ja({
     if (d === void 0)
       throw new Error('FilterChips: layout="cells" requires allLabel.');
     return /* @__PURE__ */ t(
-      Gd,
+      Yd,
       {
         ref: x,
         cells: o ?? [],
@@ -12283,11 +12303,11 @@ function Ja({
         allLabel: d,
         allFiltersLabel: m,
         appliedCount: u,
-        onAllFilters: f,
-        onCellOpen: h,
-        className: b,
-        id: g,
-        style: p,
+        onAllFilters: h,
+        onCellOpen: p,
+        className: g,
+        id: b,
+        style: f,
         rest: w
       }
     );
@@ -12300,15 +12320,15 @@ function Ja({
     "div",
     {
       ref: x,
-      id: g,
-      style: p,
-      className: ["mds-filter-chips", b].filter(Boolean).join(" "),
+      id: b,
+      style: f,
+      className: ["mds-filter-chips", g].filter(Boolean).join(" "),
       role: "group",
       "aria-label": i,
       "data-ds-check": "filter-chips",
       ...w,
       children: e.map((v) => /* @__PURE__ */ t(
-        Yd,
+        Gd,
         {
           chip: v,
           selected: n.includes(v.value),
@@ -12320,13 +12340,13 @@ function Ja({
     }
   );
 }
-function Yd({
+function Gd({
   chip: e,
   selected: n,
   disabled: a,
   onToggle: r
 }) {
-  const { isPressed: i, pressProps: s } = U({ onPress: () => r(e.value), disabled: a }), o = [
+  const { isPressed: i, pressProps: s } = W({ onPress: () => r(e.value), disabled: a }), o = [
     "mds-filter-chip",
     n ? "mds-filter-chip--selected" : "",
     i ? "mds-filter-chip--pressed" : ""
@@ -12347,7 +12367,7 @@ function Yd({
     }
   );
 }
-function Gd({
+function Yd({
   ref: e,
   cells: n,
   value: a,
@@ -12358,14 +12378,14 @@ function Gd({
   allFiltersLabel: d,
   appliedCount: m,
   onAllFilters: u,
-  onCellOpen: f,
-  className: h,
-  id: b,
-  style: g,
-  rest: p
+  onCellOpen: h,
+  className: p,
+  id: g,
+  style: b,
+  rest: f
 }) {
-  const x = n.length > 4, w = x ? n.slice(0, 3) : n, [N, v] = C(null), k = H(null), A = (y, M) => {
-    M === "" ? (r(a.filter((S) => S !== y.value)), y.menu?.onClear?.()) : r([...a.filter((S) => S !== y.value), M]), v(null);
+  const x = n.length > 4, w = x ? n.slice(0, 3) : n, [N, v] = C(null), k = T(null), A = (y, P) => {
+    P === "" ? (r(a.filter((S) => S !== y.value)), y.menu?.onClear?.()) : r([...a.filter((S) => S !== y.value), P]), v(null);
   };
   return /* @__PURE__ */ c(
     "div",
@@ -12373,15 +12393,15 @@ function Gd({
       ref: (y) => {
         k.current = y, typeof e == "function" ? e(y) : e && (e.current = y);
       },
-      id: b,
-      style: g,
-      className: ["mds-filter-cells", h].filter(Boolean).join(" "),
+      id: g,
+      style: b,
+      className: ["mds-filter-cells", p].filter(Boolean).join(" "),
       role: "group",
       "aria-label": s,
       "data-ds-check": "filter-chips-cells",
-      ...p,
+      ...f,
       children: [
-        w.map((y, M) => /* @__PURE__ */ t(
+        w.map((y, P) => /* @__PURE__ */ t(
           Xd,
           {
             cell: y,
@@ -12392,9 +12412,9 @@ function Gd({
             open: N === y.value,
             onOpenChange: (S) => v(S ? y.value : null),
             onChoose: (S) => A(y, S),
-            onCellOpen: f
+            onCellOpen: h
           },
-          `cell-${M}`
+          `cell-${P}`
         )),
         x && d ? /* @__PURE__ */ t(
           Jd,
@@ -12421,14 +12441,14 @@ function Xd({
   onChoose: d,
   onCellOpen: m
 }) {
-  const { isPressed: u, pressProps: f } = U({
+  const { isPressed: u, pressProps: h } = W({
     onPress: () => {
-      g ? o(!s) : m?.(e);
+      b ? o(!s) : m?.(e);
     },
     disabled: i
-  }), h = H(null), b = e.menu, g = !i && b !== void 0 && b.options.length <= Ud, p = n !== null, x = e.label, w = p && a ? [x, a].join(l("sr.listSeparator")) : [x, r].join(l("sr.listSeparator")), N = [
+  }), p = T(null), g = e.menu, b = !i && g !== void 0 && g.options.length <= Ud, f = n !== null, x = e.label, w = f && a ? [x, a].join(l("sr.listSeparator")) : [x, r].join(l("sr.listSeparator")), N = [
     "mds-filter-cell",
-    p ? "mds-filter-cell--selected" : "",
+    f ? "mds-filter-cell--selected" : "",
     u ? "mds-filter-cell--pressed" : "",
     s ? "mds-filter-cell--open" : ""
   ].filter(Boolean).join(" ");
@@ -12436,7 +12456,7 @@ function Xd({
     /* @__PURE__ */ c(
       "button",
       {
-        ref: h,
+        ref: p,
         type: "button",
         className: N,
         disabled: i,
@@ -12444,21 +12464,21 @@ function Xd({
         "aria-expanded": s,
         "aria-label": w,
         "data-ds-check": "filter-cell",
-        ...f,
+        ...h,
         children: [
           /* @__PURE__ */ c("span", { className: "mds-filter-cell-name", children: [
             /* @__PURE__ */ t("span", { className: "mds-filter-cell-name-text", children: x }),
             /* @__PURE__ */ t(ht, { size: 14, className: "mds-filter-cell-caret", "aria-hidden": "true" })
           ] }),
-          /* @__PURE__ */ t("span", { className: "mds-filter-cell-value", children: p && a ? a : r })
+          /* @__PURE__ */ t("span", { className: "mds-filter-cell-value", children: f && a ? a : r })
         ]
       }
     ),
-    g && s ? /* @__PURE__ */ t(
+    b && s ? /* @__PURE__ */ t(
       Kd,
       {
-        cellRef: h,
-        menu: b,
+        cellRef: p,
+        menu: g,
         selectedValue: n,
         onChoose: d,
         onClose: () => o(!1)
@@ -12473,48 +12493,48 @@ function Kd({
   onChoose: r,
   onClose: i
 }) {
-  const s = H(null), o = H(null), [d, m] = C(null), [u, f] = C(!1);
+  const s = T(null), o = T(null), [d, m] = C(null), [u, h] = C(!1);
   Le(() => {
-    const p = e.current, x = s.current;
-    if (!p || !x) return;
-    const w = p.getBoundingClientRect(), N = window.innerWidth, v = window.innerHeight, k = je.layout["screen-margin-phone"], A = je.size["menu-min-width"], y = je.layout["chip-gap"];
-    let M = w.left;
+    const f = e.current, x = s.current;
+    if (!f || !x) return;
+    const w = f.getBoundingClientRect(), N = window.innerWidth, v = window.innerHeight, k = je.layout["screen-margin-phone"], A = je.size["menu-min-width"], y = je.layout["chip-gap"];
+    let P = w.left;
     const S = Math.max(w.width, A);
-    M + S > N - k && (M = Math.max(k, N - k - S));
-    const P = v - w.bottom, B = x.offsetHeight, j = P < B + y && w.top > B + y, _ = j ? v - w.top + y : w.bottom + y;
-    m({ inline: M, block: _, above: j }), f(B > v * 0.7);
-  }, [e, n]), G(() => {
+    P + S > N - k && (P = Math.max(k, N - k - S));
+    const M = v - w.bottom, B = x.offsetHeight, H = M < B + y && w.top > B + y, _ = H ? v - w.top + y : w.bottom + y;
+    m({ inline: P, block: _, above: H }), h(B > v * 0.7);
+  }, [e, n]), X(() => {
     d !== null && o.current && (o.current.querySelector('[aria-selected="true"]') ?? o.current.querySelector('[role="option"]'))?.focus();
-  }, [d]), G(() => {
-    const p = (x) => {
+  }, [d]), X(() => {
+    const f = (x) => {
       x.key === "Escape" && i();
     };
-    return window.addEventListener("keydown", p), () => window.removeEventListener("keydown", p);
+    return window.addEventListener("keydown", f), () => window.removeEventListener("keydown", f);
   }, [i]);
-  const h = [
+  const p = [
     { value: "", label: n.clearLabel },
     ...n.options
-  ], b = (p) => {
-    r(p), e.current?.focus();
-  }, g = /* @__PURE__ */ t(J, { children: /* @__PURE__ */ t("div", { className: "mds-filter-menu-list", ref: o, role: "listbox", tabIndex: -1, children: h.map((p) => {
-    const x = p.value !== "" && p.value === a;
+  ], g = (f) => {
+    r(f), e.current?.focus();
+  }, b = /* @__PURE__ */ t(J, { children: /* @__PURE__ */ t("div", { className: "mds-filter-menu-list", ref: o, role: "listbox", tabIndex: -1, children: p.map((f) => {
+    const x = f.value !== "" && f.value === a;
     return /* @__PURE__ */ t(
       Qd,
       {
-        option: p,
+        option: f,
         selected: x,
-        onChoose: () => b(p.value)
+        onChoose: () => g(f.value)
       },
-      p.value
+      f.value
     );
   }) }) });
-  return u ? /* @__PURE__ */ t("div", { className: "mds-filter-menu mds-filter-menu--sheet", ref: s, role: "presentation", children: /* @__PURE__ */ t("div", { className: "mds-filter-menu-sheet-surface", children: g }) }) : /* @__PURE__ */ c(J, { children: [
+  return u ? /* @__PURE__ */ t("div", { className: "mds-filter-menu mds-filter-menu--sheet", ref: s, role: "presentation", children: /* @__PURE__ */ t("div", { className: "mds-filter-menu-sheet-surface", children: b }) }) : /* @__PURE__ */ c(J, { children: [
     /* @__PURE__ */ t(
       "div",
       {
         className: "mds-filter-menu-backdrop",
-        onPointerDown: (p) => {
-          p.preventDefault(), p.stopPropagation(), i();
+        onPointerDown: (f) => {
+          f.preventDefault(), f.stopPropagation(), i();
         }
       }
     ),
@@ -12529,7 +12549,7 @@ function Kd({
         ref: s,
         role: "presentation",
         style: d ? { insetInlineStart: d.inline, insetBlockStart: d.block } : void 0,
-        children: g
+        children: b
       }
     )
   ] });
@@ -12539,7 +12559,7 @@ function Qd({
   selected: n,
   onChoose: a
 }) {
-  const { isPressed: r, pressProps: i } = U({ onPress: a, disabled: e.disabled === !0 }), s = [
+  const { isPressed: r, pressProps: i } = W({ onPress: a, disabled: e.disabled === !0 }), s = [
     "mds-filter-menu-option",
     n ? "mds-filter-menu-option--selected" : "",
     r ? "mds-filter-menu-option--pressed" : ""
@@ -12579,7 +12599,7 @@ function Jd({
   disabled: r,
   onPress: i
 }) {
-  const { isPressed: s, pressProps: o } = U({ onPress: () => i?.(), disabled: r }), d = [
+  const { isPressed: s, pressProps: o } = W({ onPress: () => i?.(), disabled: r }), d = [
     "mds-filter-cell",
     "mds-filter-cell--all",
     n > 0 ? "mds-filter-cell--selected" : "",
@@ -12603,7 +12623,7 @@ function Jd({
     }
   );
 }
-const ku = [
+const yu = [
   "default",
   "selected",
   "pressed",
@@ -12611,7 +12631,7 @@ const ku = [
   "disabled",
   "manyChips"
 ];
-function jn({ children: e, className: n, id: a, style: r, ref: i, ...s }) {
+function Zn({ children: e, className: n, id: a, style: r, ref: i, ...s }) {
   return /* @__PURE__ */ t(
     "div",
     {
@@ -12625,15 +12645,15 @@ function jn({ children: e, className: n, id: a, style: r, ref: i, ...s }) {
     }
   );
 }
-const vu = [
+const wu = [
   "default",
   "inSurface"
-], _t = 80, er = je.size["dot-signal"] / 2, ec = je.border["signal-line"], ft = er + ec / 2;
+], _t = 80, tr = je.size["dot-signal"] / 2, ec = je.border["signal-line"], ft = tr + ec / 2;
 function tc(e, n) {
   const a = e.length, r = Math.min(...e), s = Math.max(...e) - r, o = (u) => a === 1 ? _t - ft : ft + u / (a - 1) * (_t - 2 * ft), d = (u) => s === 0 ? n / 2 : ft + (1 - (u - r) / s) * (n - 2 * ft);
-  return { points: e.map((u, f) => `${o(f).toFixed(2)},${d(u).toFixed(2)}`).join(" "), endX: o(a - 1), endY: d(e[a - 1]) };
+  return { points: e.map((u, h) => `${o(h).toFixed(2)},${d(u).toFixed(2)}`).join(" "), endX: o(a - 1), endY: d(e[a - 1]) };
 }
-function tr({
+function nr({
   values: e,
   lineClassName: n,
   dotClassName: a,
@@ -12675,12 +12695,12 @@ function tr({
               fill: "none"
             }
           )
-        ) : /* @__PURE__ */ t("circle", { className: a, cx: m.endX, cy: m.endY, r: er }) : null
+        ) : /* @__PURE__ */ t("circle", { className: a, cx: m.endX, cy: m.endY, r: tr }) : null
       ]
     }
   );
 }
-function xu({
+function Nu({
   leading: e,
   label: n,
   state: a = !1,
@@ -12691,35 +12711,35 @@ function xu({
   tone: d = "start",
   onPress: m,
   disabled: u = !1,
-  className: f,
-  id: h,
-  style: b,
-  ref: g,
-  ...p
+  className: h,
+  id: p,
+  style: g,
+  ref: b,
+  ...f
 }) {
-  const { isPressed: x, pressProps: w } = U({ onPress: () => m?.(), disabled: u }), { hidden: N } = We(), v = o !== void 0, k = i != null && typeof i != "string", A = i === void 0 ? ue().missingGlyph : k ? i : N && v ? ue().hiddenGlyph : i, y = yt(wt(typeof i == "string" ? i : void 0), {
+  const { isPressed: x, pressProps: w } = W({ onPress: () => m?.(), disabled: u }), { hidden: N } = We(), v = o !== void 0, k = i != null && typeof i != "string", A = i === void 0 ? he().missingGlyph : k ? i : N && v ? he().hiddenGlyph : i, y = yt(wt(typeof i == "string" ? i : void 0), {
     enabled: !k && !(N && v),
     raw: typeof i == "string" ? i : void 0
-  }), M = (P) => P === void 0 ? ue().missingGlyph : N && v ? ue().hiddenGlyph : P, S = [
+  }), P = (M) => M === void 0 ? he().missingGlyph : N && v ? he().hiddenGlyph : M, S = [
     "mds-tile",
     `mds-tile--${d}`,
     x ? "mds-tile--pressed" : "",
     u ? "mds-tile--disabled" : "",
-    f
+    h
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ c(
     "button",
     {
-      ref: g,
-      id: h,
-      style: b,
+      ref: b,
+      id: p,
+      style: g,
       type: "button",
       className: S,
       disabled: u,
       "data-ds-exempt": u ? void 0 : "",
       ...w,
       "data-ds-check": "tile",
-      ...p,
+      ...f,
       children: [
         /* @__PURE__ */ c("span", { className: "mds-tile-header", children: [
           e ? /* @__PURE__ */ t("span", { className: "mds-tile-header-icon", "aria-hidden": "true", children: e }) : null,
@@ -12728,7 +12748,7 @@ function xu({
         ] }),
         /* @__PURE__ */ c("span", { className: "mds-tile-content", children: [
           o ? /* @__PURE__ */ t("span", { className: "mds-tile-sparkline", "aria-hidden": "true", children: /* @__PURE__ */ t(
-            tr,
+            nr,
             {
               values: o,
               hidden: N,
@@ -12742,19 +12762,19 @@ function xu({
               className: ["mds-tile-value", y.n !== null ? "mds-value-swap" : ""].filter(Boolean).join(" "),
               ...k ? {} : y.attrs,
               children: k ? A : /* @__PURE__ */ c(J, { children: [
-                y.n !== null ? /* @__PURE__ */ t("span", { className: "mds-value-swap-old", children: /* @__PURE__ */ t("bdi", { dir: "ltr", children: M(y.from ?? void 0) }) }, `o${y.n}`) : null,
-                /* @__PURE__ */ t("span", { className: "mds-value-swap-new", children: /* @__PURE__ */ t("bdi", { dir: "ltr", children: M(typeof i == "string" ? i : void 0) }) }, `n${y.n ?? 0}`),
+                y.n !== null ? /* @__PURE__ */ t("span", { className: "mds-value-swap-old", children: /* @__PURE__ */ t("bdi", { dir: "ltr", children: P(y.from ?? void 0) }) }, `o${y.n}`) : null,
+                /* @__PURE__ */ t("span", { className: "mds-value-swap-new", children: /* @__PURE__ */ t("bdi", { dir: "ltr", children: P(typeof i == "string" ? i : void 0) }) }, `n${y.n ?? 0}`),
                 y.n !== null ? /* @__PURE__ */ t("span", { className: "mds-value-swap-flash" }, `f${y.n}`) : null
               ] })
             }
           ),
-          s ? /* @__PURE__ */ t("span", { className: "mds-tile-line mds-type-caption", children: se({ text: s }) }) : null
+          s ? /* @__PURE__ */ t("span", { className: "mds-tile-line mds-type-caption", children: de({ text: s }) }) : null
         ] })
       ]
     }
   );
 }
-const yu = [
+const Au = [
   "default",
   "withDot",
   "withSparkline",
@@ -12766,17 +12786,17 @@ function nc(e) {
   const n = e.indexOf(".");
   return n === -1 ? { whole: e, cents: "" } : { whole: e.slice(0, n), cents: e.slice(n) };
 }
-function ra({ value: e }) {
-  const { hidden: n } = We(), r = e === void 0 ? ue().missingGlyph : n ? ue().hiddenGlyph : null, { whole: i, cents: s } = nc(e ?? ue().missingGlyph), o = (e ?? "").length > 9, [d, m] = C(!1), u = H(null);
+function ia({ value: e }) {
+  const { hidden: n } = We(), r = e === void 0 ? he().missingGlyph : n ? he().hiddenGlyph : null, { whole: i, cents: s } = nc(e ?? he().missingGlyph), o = (e ?? "").length > 9, [d, m] = C(!1), u = T(null);
   return Le(() => {
-    const b = u.current, g = b?.closest(".mds-hero-amount") ?? b?.parentElement;
-    if (!g || !b) return;
-    const p = document.createElement("span");
-    p.className = "mds-hero-value-measure mds-hero-value mds-type-display-hero", p.setAttribute("aria-hidden", "true"), p.dir = "ltr", p.textContent = r !== null ? r : `${i}${s}`;
-    const x = b.parentElement?.querySelector(":scope > .mds-hero-unit");
-    x && p.appendChild(x.cloneNode(!0)), b.appendChild(p);
-    const w = p.offsetWidth > g.clientWidth + 1;
-    p.remove(), m((N) => N === w ? N : w);
+    const g = u.current, b = g?.closest(".mds-hero-amount") ?? g?.parentElement;
+    if (!b || !g) return;
+    const f = document.createElement("span");
+    f.className = "mds-hero-value-measure mds-hero-value mds-type-display-hero", f.setAttribute("aria-hidden", "true"), f.dir = "ltr", f.textContent = r !== null ? r : `${i}${s}`;
+    const x = g.parentElement?.querySelector(":scope > .mds-hero-unit");
+    x && f.appendChild(x.cloneNode(!0)), g.appendChild(f);
+    const w = f.offsetWidth > b.clientWidth + 1;
+    f.remove(), m((N) => N === w ? N : w);
   }), /* @__PURE__ */ t("span", { ref: u, className: `mds-hero-value ${o || d ? "mds-hero-value--lg mds-number-lg" : "mds-hero-value--hero mds-type-display-hero"}`, children: /* @__PURE__ */ t("bdi", { dir: "ltr", children: r !== null ? /* @__PURE__ */ t("span", { className: "mds-hero-value-glyph", children: r }) : /* @__PURE__ */ c(J, { children: [
     /* @__PURE__ */ t("span", { className: "mds-hero-value-whole", children: i }),
     s ? /* @__PURE__ */ t("span", { className: "mds-hero-value-cents", children: s }) : null
@@ -12785,7 +12805,7 @@ function ra({ value: e }) {
 function ac({ values: e }) {
   const { hidden: n } = We();
   return /* @__PURE__ */ t("span", { className: "mds-hero-sparkline", "aria-hidden": "true", children: /* @__PURE__ */ t(
-    tr,
+    nr,
     {
       values: e,
       hidden: n,
@@ -12797,7 +12817,7 @@ function ac({ values: e }) {
     }
   ) });
 }
-function wu({
+function Su({
   label: e,
   value: n,
   variant: a = "number",
@@ -12808,31 +12828,31 @@ function wu({
   draft: d,
   onDismiss: m,
   onChange: u,
-  className: f,
-  id: h,
-  style: b,
-  ref: g,
-  ...p
+  className: h,
+  id: p,
+  style: g,
+  ref: b,
+  ...f
 }) {
-  const { isPressed: x, pressProps: w } = U({ onPress: () => m?.() }), { hidden: N } = We(), v = a === "status", k = N && n !== void 0 && !v, A = yt(wt(n), {
+  const { isPressed: x, pressProps: w } = W({ onPress: () => m?.() }), { hidden: N } = We(), v = a === "status", k = N && n !== void 0 && !v, A = yt(wt(n), {
     enabled: !v && !k && !r,
     raw: n,
     onAnchor: !0
   }), y = [
     "mds-hero-surface",
     v ? "mds-hero-surface--status" : "",
-    f
+    h
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ c(
     "section",
     {
-      ref: g,
-      id: h,
-      style: b,
+      ref: b,
+      id: p,
+      style: g,
       className: y,
       "data-ds-check": "hero-surface",
       "aria-busy": r || void 0,
-      ...p,
+      ...f,
       children: [
         /* @__PURE__ */ c("header", { className: "mds-hero-header", children: [
           /* @__PURE__ */ t("span", { className: "mds-hero-label", children: e }),
@@ -12860,15 +12880,15 @@ function wu({
                   className: ["mds-hero-value-swap", A.n !== null ? "mds-value-swap" : ""].filter(Boolean).join(" "),
                   ...A.attrs,
                   children: [
-                    A.n !== null ? /* @__PURE__ */ t("span", { className: "mds-value-swap-old", children: /* @__PURE__ */ t(ra, { value: A.from ?? void 0 }) }, `o${A.n}`) : null,
-                    /* @__PURE__ */ t("span", { className: "mds-value-swap-new", children: /* @__PURE__ */ t(ra, { value: n }) }, `n${A.n ?? 0}`),
+                    A.n !== null ? /* @__PURE__ */ t("span", { className: "mds-value-swap-old", children: /* @__PURE__ */ t(ia, { value: A.from ?? void 0 }) }, `o${A.n}`) : null,
+                    /* @__PURE__ */ t("span", { className: "mds-value-swap-new", children: /* @__PURE__ */ t(ia, { value: n }) }, `n${A.n ?? 0}`),
                     A.n !== null ? /* @__PURE__ */ t("span", { className: "mds-value-swap-flash" }, `f${A.n}`) : null
                   ]
                 }
               ),
               i && n !== void 0 ? /* @__PURE__ */ t("span", { className: "mds-hero-unit", children: i }) : null
             ] }, k ? "hidden" : "shown"),
-            k ? /* @__PURE__ */ t("span", { className: "mds-visually-hidden", children: ue().hidden }) : null
+            k ? /* @__PURE__ */ t("span", { className: "mds-visually-hidden", children: he().hidden }) : null
           ] }),
           s || o ? (
             /* 1.7 ت2.3 + §2.2.3 (ج5): ONE line — the diff (caption 13/20/400
@@ -12896,7 +12916,7 @@ function wu({
     }
   );
 }
-const Nu = [
+const Pu = [
   "default",
   "withCents",
   "missing",
@@ -12908,7 +12928,7 @@ const Nu = [
   "loading",
   "errorLine"
 ];
-function Au({
+function Mu({
   leading: e,
   tone: n,
   label: a,
@@ -12919,34 +12939,34 @@ function Au({
   children: d,
   onPress: m,
   landed: u,
-  onLandedEnd: f,
-  presence: h,
-  onPresenceEnd: b,
-  disabled: g = !1,
-  className: p,
+  onLandedEnd: h,
+  presence: p,
+  onPresenceEnd: g,
+  disabled: b = !1,
+  className: f,
   id: x,
   style: w,
   ref: N,
   ...v
 }) {
-  const { isPressed: k, pressProps: A } = U({ onPress: () => m?.(), disabled: g });
-  it(u, f);
-  const y = m !== void 0 || o !== void 0, M = d != null, S = o ? "a" : y ? "button" : "div", P = [
+  const { isPressed: k, pressProps: A } = W({ onPress: () => m?.(), disabled: b });
+  it(u, h);
+  const y = m !== void 0 || o !== void 0, P = d != null, S = o ? "a" : y ? "button" : "div", M = [
     "mds-object-card",
     k ? "mds-object-card--pressed" : "",
-    g ? "mds-object-card--disabled" : "",
-    M ? "mds-object-card--with-action" : "",
+    b ? "mds-object-card--disabled" : "",
+    P ? "mds-object-card--with-action" : "",
     y ? "" : "mds-object-card--passive",
-    p
+    f
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("div", { ref: N, id: x, style: w, className: ["mds-object-card-wrap", g ? "mds-object-card-wrap--disabled" : "", p].filter(Boolean).join(" "), "data-ds-check": "object-card", ...st({ id: x, landed: u, presence: h }), onAnimationEnd: ot(b), ...v, children: [
+  return /* @__PURE__ */ c("div", { ref: N, id: x, style: w, className: ["mds-object-card-wrap", b ? "mds-object-card-wrap--disabled" : "", f].filter(Boolean).join(" "), "data-ds-check": "object-card", ...st({ id: x, landed: u, presence: p }), onAnimationEnd: ot(g), ...v, children: [
     /* @__PURE__ */ c(
       S,
       {
-        className: P,
+        className: M,
         href: o,
         type: S === "button" ? "button" : void 0,
-        disabled: S === "button" ? g : void 0,
+        disabled: S === "button" ? b : void 0,
         ...y ? A : {},
         children: [
           /* @__PURE__ */ c("span", { className: "mds-object-card-mark", children: [
@@ -12955,7 +12975,7 @@ function Au({
           ] }),
           /* @__PURE__ */ c("span", { className: "mds-object-card-body", children: [
             /* @__PURE__ */ t("span", { className: "mds-object-card-title", children: a }),
-            r ? /* @__PURE__ */ t("span", { className: "mds-object-card-caption mds-type-caption", children: typeof r == "string" ? se({ text: r }) : r }) : null,
+            r ? /* @__PURE__ */ t("span", { className: "mds-object-card-caption mds-type-caption", children: typeof r == "string" ? de({ text: r }) : r }) : null,
             i !== void 0 ? /* @__PURE__ */ t("span", { className: "mds-object-card-value mds-type-amount-row", children: typeof i == "string" ? /* @__PURE__ */ t("bdi", { dir: "ltr", children: i }) : (
               /* A Money node renders itself (its own isolation, sign,
                  unit and hidden-amounts behaviour) — never re-wrapped. */
@@ -12965,10 +12985,10 @@ function Au({
         ]
       }
     ),
-    M ? /* @__PURE__ */ t("span", { className: "mds-object-card-action", children: d }) : null
+    P ? /* @__PURE__ */ t("span", { className: "mds-object-card-action", children: d }) : null
   ] });
 }
-const Su = [
+const Bu = [
   "default",
   "withBadge",
   "withButton",
@@ -12991,15 +13011,15 @@ function ic({
   loading: d = !1,
   className: m,
   id: u,
-  style: f,
-  ref: h,
-  ...b
+  style: h,
+  ref: p,
+  ...g
 }) {
-  const { isPressed: g, pressProps: p } = U({ onPress: () => o?.() }), { hidden: x } = We(), w = x && a !== void 0 && a !== null && !d, N = yt(wt(a), {
+  const { isPressed: b, pressProps: f } = W({ onPress: () => o?.() }), { hidden: x } = We(), w = x && a !== void 0 && a !== null && !d, N = yt(wt(a), {
     enabled: !w && !d,
     raw: a
   }), v = ["mds-metric", m].filter(Boolean).join(" ");
-  return /* @__PURE__ */ c("div", { ref: h, id: u, style: f, className: v, "data-ds-check": "metric", ...b, children: [
+  return /* @__PURE__ */ c("div", { ref: p, id: u, style: h, className: v, "data-ds-check": "metric", ...g, children: [
     /* @__PURE__ */ t("span", { className: "mds-metric-label mds-type-label", children: e }),
     /* @__PURE__ */ t("p", { className: "mds-metric-amount", children: d ? /* @__PURE__ */ t("span", { className: "mds-metric-skeleton", "aria-busy": "true" }) : w ? /* @__PURE__ */ c(J, { children: [
       /* @__PURE__ */ c(
@@ -13012,12 +13032,12 @@ function ic({
           "data-ds-check": "amount-hidden",
           "aria-hidden": "true",
           children: [
-            /* @__PURE__ */ t("bdi", { dir: "ltr", children: /* @__PURE__ */ t("span", { className: "mds-metric-value-whole", children: ue().hiddenGlyph }) }),
+            /* @__PURE__ */ t("bdi", { dir: "ltr", children: /* @__PURE__ */ t("span", { className: "mds-metric-value-whole", children: he().hiddenGlyph }) }),
             r ? /* @__PURE__ */ t("span", { className: "mds-metric-unit", children: r }) : null
           ]
         }
       ),
-      /* @__PURE__ */ t("span", { className: "mds-visually-hidden", children: ue().hidden })
+      /* @__PURE__ */ t("span", { className: "mds-visually-hidden", children: he().hidden })
     ] }) : /* @__PURE__ */ c(J, { children: [
       /* @__PURE__ */ c(
         "span",
@@ -13029,8 +13049,8 @@ function ic({
           ].filter(Boolean).join(" "),
           ...N.attrs,
           children: [
-            N.n !== null ? /* @__PURE__ */ t("span", { className: "mds-metric-value mds-value-swap-old", children: ia(N.from) }, `o${N.n}`) : null,
-            /* @__PURE__ */ t("span", { className: "mds-metric-value mds-value-swap-new", children: ia(a) }, `n${N.n ?? 0}`),
+            N.n !== null ? /* @__PURE__ */ t("span", { className: "mds-metric-value mds-value-swap-old", children: sa(N.from) }, `o${N.n}`) : null,
+            /* @__PURE__ */ t("span", { className: "mds-metric-value mds-value-swap-new", children: sa(a) }, `n${N.n ?? 0}`),
             N.n !== null ? /* @__PURE__ */ t("span", { className: "mds-value-swap-flash" }, `f${N.n}`) : null
           ]
         }
@@ -13042,22 +13062,22 @@ function ic({
       "button",
       {
         type: "button",
-        className: ["mds-metric-source", g ? "mds-metric-source--pressed" : ""].filter(Boolean).join(" "),
+        className: ["mds-metric-source", b ? "mds-metric-source--pressed" : ""].filter(Boolean).join(" "),
         "data-ds-exempt": "",
-        ...p,
+        ...f,
         children: s
       }
     ) : null
   ] });
 }
-function ia(e) {
+function sa(e) {
   const { whole: n, cents: a } = rc(e ?? "—");
   return /* @__PURE__ */ c("bdi", { dir: "ltr", children: [
     /* @__PURE__ */ t("span", { className: "mds-metric-value-whole", children: n }),
     a ? /* @__PURE__ */ t("span", { className: "mds-metric-value-cents", children: a }) : null
   ] });
 }
-const Pu = [
+const Cu = [
   "default",
   "withCents",
   "missing",
@@ -13075,22 +13095,22 @@ function sc({ size: e, ...n }) {
     }
   );
 }
-const Mu = [
+const Hu = [
   "default",
   "withCents",
   "missing",
   "loading",
   "noDiff"
-], nn = /* @__PURE__ */ new Set(), nr = { seen: !1 };
+], nn = /* @__PURE__ */ new Set(), ar = { seen: !1 };
 typeof document < "u" && document.addEventListener(
   "pointerdown",
   () => {
-    nr.seen = !0;
+    ar.seen = !0;
   },
   !0
 );
-const oc = Ve("motion.press-cancel-px"), Mt = { current: null };
-function Bu({
+const oc = Ie("motion.press-cancel-px"), Mt = { current: null };
+function Tu({
   open: e,
   presentation: n = !1,
   onDismiss: a,
@@ -13101,243 +13121,241 @@ function Bu({
   id: d,
   style: m,
   ref: u,
-  ...f
+  ...h
 }) {
-  const h = H(null), b = H(null), g = H(null), [p, x] = C(e ? "shown" : "hidden"), [w, N] = C(e);
-  e !== w && (N(e), e && p !== "shown" ? x("shown") : !e && p === "shown" && x("closing"));
-  const v = p !== "hidden", k = p === "closing", [A, y] = C(!1), [M, S] = C(!1), [P, B] = C(!1), [j, _] = C(0), I = H(a);
-  G(() => {
-    I.current = a;
+  const p = T(null), g = T(null), b = T(null), [f, x] = C(e ? "shown" : "hidden"), [w, N] = C(e);
+  e !== w && (N(e), e && f !== "shown" ? x("shown") : !e && f === "shown" && x("closing"));
+  const v = f !== "hidden", k = f === "closing", [A, y] = C(!1), [P, S] = C(!1), [M, B] = C(!1), [H, _] = C(0), F = T(a);
+  X(() => {
+    F.current = a;
   }, [a]);
-  const F = H(r);
-  G(() => {
-    F.current = r;
+  const V = T(r);
+  X(() => {
+    V.current = r;
   }, [r]);
-  const D = H(null), O = H(0), z = H(0), $ = H(!1), T = H(!1), [V] = C(() => /* @__PURE__ */ Symbol("side-panel")), X = me(() => {
-    const q = b.current;
-    return !q || typeof window > "u" ? 1 : window.getComputedStyle(q).direction === "ltr" ? -1 : 1;
-  }, []), re = me((q) => {
-    x("hidden"), y(!1), _(0), S(!1), B(!1), $.current = !1, D.current?.focus?.(), q && I.current?.(), F.current?.();
-  }, []), te = H(!1), oe = me(() => {
-    T.current || (te.current = !0, x((q) => q === "shown" ? "closing" : q));
-  }, []), he = H(() => {
+  const G = T(null), E = T(0), q = T(0), j = T(!1), Z = T(!1), [I] = C(() => /* @__PURE__ */ Symbol("side-panel")), U = ue(() => {
+    const O = g.current;
+    return !O || typeof window > "u" ? 1 : window.getComputedStyle(O).direction === "ltr" ? -1 : 1;
+  }, []), ne = ue((O) => {
+    x("hidden"), y(!1), _(0), S(!1), B(!1), j.current = !1, G.current?.focus?.(), O && F.current?.(), V.current?.();
+  }, []), K = T(!1), se = ue(() => {
+    Z.current || (K.current = !0, x((O) => O === "shown" ? "closing" : O));
+  }, []), ce = T(() => {
   });
-  G(() => {
-    he.current = oe;
-  }, [oe]);
-  const ce = H(X);
-  G(() => {
-    ce.current = X;
-  }, [X]), G(() => {
-    if (p !== "closing") return;
-    const q = te.current;
-    te.current = !1;
-    const fe = b.current, le = g.current;
-    fe && (fe.style.transform = `translateX(${100 * ce.current()}%)`), le && (le.style.opacity = "0");
-    let ne = !1, Q = null, pe = null, ge = null;
-    const E = () => {
-      ne || Z || (Z = !0, Q && pe && Q.removeEventListener("transitionend", pe), ge !== null && clearTimeout(ge), re(q));
+  X(() => {
+    ce.current = se;
+  }, [se]);
+  const be = T(U);
+  X(() => {
+    be.current = U;
+  }, [U]), X(() => {
+    if (f !== "closing") return;
+    const O = K.current;
+    K.current = !1;
+    const pe = g.current, oe = b.current;
+    pe && (pe.style.transform = `translateX(${100 * be.current()}%)`), oe && (oe.style.opacity = "0");
+    let ae = !1, Q = null, ge = null, me = null;
+    const D = () => {
+      ae || L || (L = !0, Q && ge && Q.removeEventListener("transitionend", ge), me !== null && clearTimeout(me), ne(O));
     };
-    let Z = !1;
-    const W = typeof requestAnimationFrame == "function" ? (ie) => requestAnimationFrame(ie) : (ie) => setTimeout(ie, 0), L = (typeof document < "u" && typeof getComputedStyle == "function" ? getComputedStyle(document.documentElement) : null)?.getPropertyValue?.("--mds-motion-exit-lg") ?? "", K = parseFloat(L), ee = Number.isNaN(K) ? 0 : Math.ceil((L.includes("ms") ? K : K * 1e3) * 4) + 120;
-    return ge = setTimeout(E, ee), W(() => {
-      if (ne) return;
-      if (Q = b.current, !Q) {
-        E();
+    let L = !1;
+    const z = typeof requestAnimationFrame == "function" ? (le) => requestAnimationFrame(le) : (le) => setTimeout(le, 0), $ = (typeof document < "u" && typeof getComputedStyle == "function" ? getComputedStyle(document.documentElement) : null)?.getPropertyValue?.("--mds-motion-exit-lg") ?? "", te = parseFloat($), ee = Number.isNaN(te) ? 0 : Math.ceil(($.includes("ms") ? te : te * 1e3) * 4) + 120;
+    return me = setTimeout(D, ee), z(() => {
+      if (ae) return;
+      if (Q = g.current, !Q) {
+        D();
         return;
       }
-      const ve = (typeof getComputedStyle == "function" ? getComputedStyle(Q) : null)?.transitionDuration ?? "";
-      if (!(ve && ve !== "0s" && ve !== "")) {
-        E();
+      const ke = (typeof getComputedStyle == "function" ? getComputedStyle(Q) : null)?.transitionDuration ?? "";
+      if (!(ke && ke !== "0s" && ke !== "")) {
+        D();
         return;
       }
-      const Ye = String(ve).split(",");
+      const Ge = String(ke).split(",");
       let Re = 0;
-      for (const Ge of Ye) {
-        const _e = parseFloat(Ge);
-        Number.isNaN(_e) || (Re = Math.max(Re, Ge.includes("ms") ? _e : _e * 1e3));
+      for (const Ye of Ge) {
+        const _e = parseFloat(Ye);
+        Number.isNaN(_e) || (Re = Math.max(Re, Ye.includes("ms") ? _e : _e * 1e3));
       }
-      pe = (Ge) => {
-        Ge.target === Q && E();
-      }, ge !== null && clearTimeout(ge), ge = setTimeout(E, Math.ceil(Re * 1.25) + 40), Q.addEventListener("transitionend", pe);
+      ge = (Ye) => {
+        Ye.target === Q && D();
+      }, me !== null && clearTimeout(me), me = setTimeout(D, Math.ceil(Re * 1.25) + 40), Q.addEventListener("transitionend", ge);
     }), () => {
-      ne = !0, Q && pe && Q.removeEventListener("transitionend", pe), ge !== null && clearTimeout(ge);
+      ae = !0, Q && ge && Q.removeEventListener("transitionend", ge), me !== null && clearTimeout(me);
     };
-  }, [p, re]), G(() => {
+  }, [f, ne]), X(() => {
     if (!v) return;
-    if (T.current = n, nn.add(V), n || pl(V), O.current = performance.now(), typeof document < "u") {
-      const ne = (typeof getComputedStyle == "function" ? getComputedStyle(document.documentElement) : null)?.getPropertyValue?.(
+    if (Z.current = n, nn.add(I), n || pl(I), E.current = performance.now(), typeof document < "u") {
+      const ae = (typeof getComputedStyle == "function" ? getComputedStyle(document.documentElement) : null)?.getPropertyValue?.(
         "--mds-motion-duration-lg"
-      ) ?? "", Q = parseFloat(ne);
-      z.current = Number.isNaN(Q) ? 0 : ne.includes("ms") ? Q : Q * 1e3;
+      ) ?? "", Q = parseFloat(ae);
+      q.current = Number.isNaN(Q) ? 0 : ae.includes("ms") ? Q : Q * 1e3;
     }
-    let q = null;
-    const fe = h.current;
-    if (!n && fe && typeof window < "u" && typeof document < "u" && window.getComputedStyle(fe).position === "fixed") {
-      q = [];
-      let le = fe.parentElement;
-      for (; le; ) {
-        for (const ne of Array.from(le.parentElement?.children ?? []))
-          ne !== le && ne instanceof HTMLElement && !ne.contains(fe) && (ne.setAttribute("inert", ""), q.push(ne));
-        le = le.parentElement;
+    let O = null;
+    const pe = p.current;
+    if (!n && pe && typeof window < "u" && typeof document < "u" && window.getComputedStyle(pe).position === "fixed") {
+      O = [];
+      let oe = pe.parentElement;
+      for (; oe; ) {
+        for (const ae of Array.from(oe.parentElement?.children ?? []))
+          ae !== oe && ae instanceof HTMLElement && !ae.contains(pe) && (ae.setAttribute("inert", ""), O.push(ae));
+        oe = oe.parentElement;
       }
     }
     return () => {
-      if (nn.delete(V), n || fl(V), q) for (const le of q) le.removeAttribute("inert");
+      if (nn.delete(I), n || fl(I), O) for (const oe of O) oe.removeAttribute("inert");
     };
-  }, [v, V]), G(() => {
-    if (!v || !e || p === "closing") return;
-    const q = document.activeElement ?? null;
-    q && h.current && !h.current.contains(q) && (D.current = q);
-  }, [v]), G(() => {
-    if (!v || p === "closing") return;
-    const q = b.current, fe = g.current;
-    q && (q.style.transform = ""), fe && (fe.style.opacity = "");
-    const le = typeof requestAnimationFrame == "function" ? requestAnimationFrame : (Q) => setTimeout(() => Q(performance.now()), 0), ne = le(() => {
-      le(() => y(!0));
+  }, [v, I]), X(() => {
+    if (!v || !e || f === "closing") return;
+    const O = document.activeElement ?? null;
+    O && p.current && !p.current.contains(O) && (G.current = O);
+  }, [v]), X(() => {
+    if (!v || f === "closing") return;
+    const O = g.current, pe = b.current;
+    O && (O.style.transform = ""), pe && (pe.style.opacity = "");
+    const oe = typeof requestAnimationFrame == "function" ? requestAnimationFrame : (Q) => setTimeout(() => Q(performance.now()), 0), ae = oe(() => {
+      oe(() => y(!0));
     });
     return () => {
-      typeof cancelAnimationFrame == "function" && cancelAnimationFrame(ne);
+      typeof cancelAnimationFrame == "function" && cancelAnimationFrame(ae);
     };
-  }, [v, p]), G(() => {
-    if (!A || !v || p === "closing" || T.current) return;
-    const q = b.current;
-    if (!q) return;
-    const le = (i ? q.querySelector(
-      `#${typeof CSS < "u" && CSS.escape ? CSS.escape(i) : i}`
-    ) ?? document.getElementById?.(i) ?? null : null) ?? q;
-    let ne = !1;
-    const Q = () => {
-      ne || (ne = !0, q.removeEventListener("transitionend", pe), clearTimeout(W), le.focus?.());
-    }, pe = (L) => {
-      L.target === q && Q();
-    }, E = (typeof getComputedStyle == "function" ? getComputedStyle(q) : null)?.transitionDuration ?? "", Z = E && E !== "0s" && E !== "";
-    let W = setTimeout(() => {
+  }, [v, f]), X(() => {
+    if (!A || !v || f === "closing" || Z.current) return;
+    const O = g.current;
+    if (!O) return;
+    const pe = O;
+    let oe = !1;
+    const ae = () => {
+      oe || (oe = !0, O.removeEventListener("transitionend", Q), clearTimeout(L), pe.focus?.());
+    }, Q = (R) => {
+      R.target === O && ae();
+    }, me = (typeof getComputedStyle == "function" ? getComputedStyle(O) : null)?.transitionDuration ?? "", D = me && me !== "0s" && me !== "";
+    let L = setTimeout(() => {
     }, 0);
-    if (!Z)
-      return Q(), clearTimeout(W), () => {
+    if (!D)
+      return ae(), clearTimeout(L), () => {
       };
-    let R = 0;
-    for (const L of String(E).split(",")) {
-      const K = parseFloat(L);
-      Number.isNaN(K) || (R = Math.max(R, L.includes("ms") ? K : K * 1e3));
+    let z = 0;
+    for (const R of String(me).split(",")) {
+      const $ = parseFloat(R);
+      Number.isNaN($) || (z = Math.max(z, R.includes("ms") ? $ : $ * 1e3));
     }
-    return W = setTimeout(Q, Math.ceil(R * 1.25) + 40), q.addEventListener("transitionend", pe), () => {
-      ne = !0, q.removeEventListener("transitionend", pe), clearTimeout(W);
+    return L = setTimeout(ae, Math.ceil(z * 1.25) + 40), O.addEventListener("transitionend", Q), () => {
+      oe = !0, O.removeEventListener("transitionend", Q), clearTimeout(L);
     };
-  }, [A, k, v]), G(() => {
-    if (!v || p === "closing") return;
-    const q = b.current;
-    if (!q) return;
-    const fe = (le) => {
-      if (le.key !== "Tab") return;
-      const ne = Array.from(
-        q.querySelectorAll(
+  }, [A, k, v]), X(() => {
+    if (!v || f === "closing") return;
+    const O = g.current;
+    if (!O) return;
+    const pe = (oe) => {
+      if (oe.key !== "Tab") return;
+      const ae = Array.from(
+        O.querySelectorAll(
           'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
         )
       ).filter(
-        (Z) => Z.getAttribute("aria-hidden") !== "true" && !Z.hasAttribute("inert") && window.getComputedStyle(Z).visibility !== "hidden"
+        (L) => L.getAttribute("aria-hidden") !== "true" && !L.hasAttribute("inert") && window.getComputedStyle(L).visibility !== "hidden"
       );
-      if (!ne.length) return;
-      const Q = ne[0], pe = ne[ne.length - 1], ge = document.activeElement, E = ge !== null && q.contains(ge);
-      le.shiftKey && (!E || ge === Q) ? (le.preventDefault(), pe.focus()) : !le.shiftKey && (!E || ge === pe) && (le.preventDefault(), Q.focus());
+      if (!ae.length) return;
+      const Q = ae[0], ge = ae[ae.length - 1], me = document.activeElement, D = me !== null && O.contains(me);
+      oe.shiftKey && (!D || me === Q) ? (oe.preventDefault(), ge.focus()) : !oe.shiftKey && (!D || me === ge) && (oe.preventDefault(), Q.focus());
     };
-    return q.addEventListener("keydown", fe), () => q.removeEventListener("keydown", fe);
-  }, [v, p]), G(() => {
-    const q = (fe) => {
-      if (fe.key !== "Escape" || !v || p === "closing" || T.current) return;
-      const le = b.current;
-      if (!le) return;
-      let ne = null;
-      for (const pe of nn) ne = pe;
-      if (ne !== V) return;
-      const Q = le.getBoundingClientRect();
+    return O.addEventListener("keydown", pe), () => O.removeEventListener("keydown", pe);
+  }, [v, f]), X(() => {
+    const O = (pe) => {
+      if (pe.key !== "Escape" || !v || f === "closing" || Z.current) return;
+      const oe = g.current;
+      if (!oe) return;
+      let ae = null;
+      for (const ge of nn) ae = ge;
+      if (ae !== I) return;
+      const Q = oe.getBoundingClientRect();
       if (Q.width > 0 && typeof document.elementFromPoint == "function") {
-        const pe = Q.left + Q.width / 2, ge = Q.top + Math.min(Q.height / 2, 400), E = document.elementFromPoint(pe, ge);
-        if (E && !le.contains(E) && !(h.current?.contains(E) ?? !1)) return;
+        const ge = Q.left + Q.width / 2, me = Q.top + Math.min(Q.height / 2, 400), D = document.elementFromPoint(ge, me);
+        if (D && !oe.contains(D) && !(p.current?.contains(D) ?? !1)) return;
       }
-      oe();
+      se();
     };
-    return window.addEventListener("keydown", q), () => window.removeEventListener("keydown", q);
-  }, [v, p, V, oe]);
-  const ae = H(null), de = () => b.current?.getBoundingClientRect().width ?? 0, Se = (q) => {
-    if (!T.current && !(q.pointerType === "mouse" && q.button !== 0) && (ae.current = {
-      id: q.pointerId,
-      startX: q.clientX,
-      startY: q.clientY,
-      lastX: q.clientX,
+    return window.addEventListener("keydown", O), () => window.removeEventListener("keydown", O);
+  }, [v, f, I, se]);
+  const re = T(null), ie = () => g.current?.getBoundingClientRect().width ?? 0, we = (O) => {
+    if (!Z.current && !(O.pointerType === "mouse" && O.button !== 0) && (re.current = {
+      id: O.pointerId,
+      startX: O.clientX,
+      startY: O.clientY,
+      lastX: O.clientX,
       lastT: performance.now(),
       locked: !1,
       velocity: 0
-    }, p === "closing")) {
-      const fe = b.current;
-      fe && (fe.style.transform = j ? `translateX(${j}px)` : "");
-      const le = g.current;
-      le && (le.style.opacity = ""), te.current = !1, x("shown"), y(!0);
+    }, f === "closing")) {
+      const pe = g.current;
+      pe && (pe.style.transform = H ? `translateX(${H}px)` : "");
+      const oe = b.current;
+      oe && (oe.style.opacity = ""), K.current = !1, x("shown"), y(!0);
     }
   };
-  G(() => {
-    const q = (ne) => {
-      const Q = ae.current;
-      if (!Q || Q.id !== ne.pointerId || p === "closing") return;
-      const pe = ne.clientX - Q.startX, ge = ne.clientY - Q.startY, E = X();
+  X(() => {
+    const O = (ae) => {
+      const Q = re.current;
+      if (!Q || Q.id !== ae.pointerId || f === "closing") return;
+      const ge = ae.clientX - Q.startX, me = ae.clientY - Q.startY, D = U();
       if (!Q.locked)
-        if (A && Math.abs(pe) >= oc && Math.abs(pe) > Math.abs(ge))
-          Q.locked = !0, $.current = !0, S(!0);
+        if (A && Math.abs(ge) >= oc && Math.abs(ge) > Math.abs(me))
+          Q.locked = !0, j.current = !0, S(!0);
         else
           return;
-      const Z = performance.now(), W = Z - Q.lastT;
-      W > 0 && (Q.velocity = E * (ne.clientX - Q.lastX) / W), Q.lastX = ne.clientX, Q.lastT = Z;
-      const R = E * pe;
-      let L;
-      R >= 0 ? L = R : L = Math.max(-24, R * 0.25), _(L);
-      const K = de(), ee = g.current;
-      ee && K > 0 && (ee.style.opacity = String(Math.max(0, Math.min(1, 1 - L / K))));
-    }, fe = () => {
-      const ne = ae.current;
-      if (!ne || (ae.current = null, !ne.locked)) return;
+      const L = performance.now(), z = L - Q.lastT;
+      z > 0 && (Q.velocity = D * (ae.clientX - Q.lastX) / z), Q.lastX = ae.clientX, Q.lastT = L;
+      const R = D * ge;
+      let $;
+      R >= 0 ? $ = R : $ = Math.max(-24, R * 0.25), _($);
+      const te = ie(), ee = b.current;
+      ee && te > 0 && (ee.style.opacity = String(Math.max(0, Math.min(1, 1 - $ / te))));
+    }, pe = () => {
+      const ae = re.current;
+      if (!ae || (re.current = null, !ae.locked)) return;
       S(!1);
-      const Q = de(), pe = j, ge = Q > 0 && pe > Q * 0.3, E = ne.velocity > 0.6;
-      if (ge || E)
-        oe();
+      const Q = ie(), ge = H, me = Q > 0 && ge > Q * 0.3, D = ae.velocity > 0.6;
+      if (me || D)
+        se();
       else {
         _(0), B(!0);
-        const Z = g.current;
-        Z && (Z.style.opacity = "");
-        const W = b.current, R = () => {
-          B(!1), W && W.removeEventListener("transitionend", L);
-        }, L = (K) => {
-          K.target === W && R();
+        const L = b.current;
+        L && (L.style.opacity = "");
+        const z = g.current, R = () => {
+          B(!1), z && z.removeEventListener("transitionend", $);
+        }, $ = (te) => {
+          te.target === z && R();
         };
-        W && typeof W.addEventListener == "function" && (W.addEventListener("transitionend", L), setTimeout(R, 400));
+        z && typeof z.addEventListener == "function" && (z.addEventListener("transitionend", $), setTimeout(R, 400));
       }
-    }, le = () => {
-      const ne = ae.current;
-      if (!ne || (ae.current = null, !ne.locked)) return;
+    }, oe = () => {
+      const ae = re.current;
+      if (!ae || (re.current = null, !ae.locked)) return;
       S(!1), _(0), B(!0);
-      const Q = g.current;
+      const Q = b.current;
       Q && (Q.style.opacity = ""), setTimeout(() => B(!1), 400);
     };
-    return window.addEventListener("pointermove", q), window.addEventListener("pointerup", fe), window.addEventListener("pointercancel", le), () => {
-      window.removeEventListener("pointermove", q), window.removeEventListener("pointerup", fe), window.removeEventListener("pointercancel", le);
+    return window.addEventListener("pointermove", O), window.addEventListener("pointerup", pe), window.addEventListener("pointercancel", oe), () => {
+      window.removeEventListener("pointermove", O), window.removeEventListener("pointerup", pe), window.removeEventListener("pointercancel", oe);
     };
-  }, [p, A, j, X, oe]);
-  const Pe = (q) => {
-    $.current && (q.preventDefault(), q.stopPropagation(), $.current = !1);
-  }, { density: Ce } = vn(), Ze = [
+  }, [f, A, H, U, se]);
+  const Pe = (O) => {
+    j.current && (O.preventDefault(), O.stopPropagation(), j.current = !1);
+  }, { density: Ce } = xn(), Ze = [
     "mds-side-panel",
     Ce === "large" ? "mds-side-panel--driver" : "",
     A && !k ? "mds-side-panel--open" : "",
     k ? "mds-side-panel--closing" : "",
-    M ? "mds-side-panel--dragging" : "",
-    P ? "mds-side-panel--returning" : "",
+    P ? "mds-side-panel--dragging" : "",
+    M ? "mds-side-panel--returning" : "",
     o
   ].filter(Boolean).join(" ");
   return v ? /* @__PURE__ */ c(
     "div",
     {
-      ref: (q) => {
-        h.current = q, q && (q.close = () => he.current()), typeof u == "function" ? u(q) : u && (u.current = q);
+      ref: (O) => {
+        p.current = O, O && (O.close = () => ce.current()), typeof u == "function" ? u(O) : u && (u.current = O);
       },
       id: d,
       style: m,
@@ -13346,36 +13364,36 @@ function Bu({
       "aria-modal": "true",
       "aria-labelledby": i,
       "data-ds-check": "side-panel",
-      ...f,
+      ...h,
       children: [
         /* @__PURE__ */ t(
           "div",
           {
-            ref: g,
+            ref: b,
             className: "mds-side-panel-scrim",
             "aria-hidden": "true",
-            onPointerDown: (q) => {
-              Mt.current = q.pointerId;
+            onPointerDown: (O) => {
+              Mt.current = O.pointerId;
             },
-            onPointerUp: (q) => {
-              Mt.current === q.pointerId && (Mt.current = null, !(performance.now() - O.current < z.current) && oe());
+            onPointerUp: (O) => {
+              Mt.current === O.pointerId && (Mt.current = null, !(performance.now() - E.current < q.current) && se());
             },
             onPointerCancel: () => {
               Mt.current = null;
             },
             onClick: () => {
-              nr.seen || performance.now() - O.current < z.current || oe();
+              ar.seen || performance.now() - E.current < q.current || se();
             }
           }
         ),
         /* @__PURE__ */ t(
           "div",
           {
-            ref: b,
+            ref: g,
             className: "mds-side-panel-panel",
             tabIndex: -1,
-            style: j !== 0 ? { transform: `translateX(${j}px)` } : void 0,
-            onPointerDown: Se,
+            style: H !== 0 ? { transform: `translateX(${H}px)` } : void 0,
+            onPointerDown: we,
             onClickCapture: Pe,
             children: s
           }
@@ -13384,7 +13402,7 @@ function Bu({
     }
   ) : null;
 }
-const Cu = [
+const ju = [
   "default",
   "opening",
   "open",
@@ -13393,13 +13411,13 @@ const Cu = [
   "closing",
   "reducedMotion",
   "driverMotion"
-], lc = Ve("motion.brand.invite.tip-ms"), dc = Ve("quality.invite-tip-tap-guard-ms"), cc = Ve("motion.press-cancel-px"), mc = [
+], lc = Ie("motion.brand.invite.tip-ms"), dc = Ie("quality.invite-tip-tap-guard-ms"), cc = Ie("motion.press-cancel-px"), mc = [
   ".mds-sheet",
   ".mds-side-panel",
   ".mds-toast",
   '[role="dialog"]'
 ];
-function sa() {
+function oa() {
   if (typeof document > "u") return !1;
   const e = document.activeElement;
   if (e && (e.tagName === "INPUT" || e.tagName === "TEXTAREA" || e.tagName === "SELECT" || e.isContentEditable) || typeof window < "u" && window.scrollY > 8 || typeof navigator < "u" && navigator.onLine === !1) return !0;
@@ -13428,7 +13446,7 @@ function uc(e, n) {
     }
   return !1;
 }
-function Hu({
+function Zu({
   selected: e = !1,
   onPress: n,
   onLongPress: a,
@@ -13439,190 +13457,190 @@ function Hu({
   inviteTip: d,
   inviteTipAllowed: m,
   onInviteTipEnd: u,
-  className: f,
-  id: h,
-  style: b,
-  ref: g,
-  ...p
+  className: h,
+  id: p,
+  style: g,
+  ref: b,
+  ...f
 }) {
-  const x = H(null), [w, N] = C("idle"), [v, k] = C(null), A = H(null), y = H({ inviteTip: d, inviteTipAllowed: m, onInviteTipEnd: u, onPress: n });
-  G(() => {
+  const x = T(null), [w, N] = C("idle"), [v, k] = C(null), A = T(null), y = T({ inviteTip: d, inviteTipAllowed: m, onInviteTipEnd: u, onPress: n });
+  X(() => {
     y.current = { inviteTip: d, inviteTipAllowed: m, onInviteTipEnd: u, onPress: n };
   });
-  const M = H([]), S = H(0), P = H(!0), B = H(!1), j = H(null), _ = me(() => {
-    M.current.forEach((Z) => window.clearTimeout(Z)), M.current = [];
-  }, []), I = me(
-    (Z) => {
-      if (!(!B.current && Z !== "blocked") && (_(), !P.current)) {
-        if (P.current = !0, B.current = !1, y.current.onInviteTipEnd?.(Z), Z === "opened" && y.current.onPress?.(), Z === "blocked") {
+  const P = T([]), S = T(0), M = T(!0), B = T(!1), H = T(null), _ = ue(() => {
+    P.current.forEach((L) => window.clearTimeout(L)), P.current = [];
+  }, []), F = ue(
+    (L) => {
+      if (!(!B.current && L !== "blocked") && (_(), !M.current)) {
+        if (M.current = !0, B.current = !1, y.current.onInviteTipEnd?.(L), L === "opened" && y.current.onPress?.(), L === "blocked") {
           N("idle"), k(null);
           return;
         }
-        N((W) => W === "idle" ? W : "leaving"), M.current.push(window.setTimeout(() => {
+        N((z) => z === "idle" ? z : "leaving"), P.current.push(window.setTimeout(() => {
           N("idle"), k(null);
         }, Zt + 60));
       }
     },
     [_]
-  ), F = me(() => {
-    const Z = y.current;
-    if (Z.inviteTip && Z.inviteTipAllowed !== !1) {
-      if (sa()) {
-        Z.onInviteTipEnd?.("blocked");
+  ), V = ue(() => {
+    const L = y.current;
+    if (L.inviteTip && L.inviteTipAllowed !== !1) {
+      if (oa()) {
+        L.onInviteTipEnd?.("blocked");
         return;
       }
-      P.current = !1, B.current = !0, k(null), N("measuring");
+      M.current = !1, B.current = !0, k(null), N("measuring");
     }
   }, []);
-  G(() => _, [_]);
-  const [D, O] = C(!0);
-  G(() => {
-    const Z = () => {
-      const W = x.current?.closest(".mds-context-bar"), R = W ? W.getBoundingClientRect().width : document.documentElement.clientWidth || 390;
-      O((L) => L === R >= 360 ? L : R >= 360);
+  X(() => _, [_]);
+  const [G, E] = C(!0);
+  X(() => {
+    const L = () => {
+      const z = x.current?.closest(".mds-context-bar"), R = z ? z.getBoundingClientRect().width : document.documentElement.clientWidth || 390;
+      E(($) => $ === R >= 360 ? $ : R >= 360);
     };
-    return Z(), window.addEventListener("resize", Z), () => window.removeEventListener("resize", Z);
+    return L(), window.addEventListener("resize", L), () => window.removeEventListener("resize", L);
   }, []);
-  const [z, $] = C(!1), T = H(r);
-  G(() => {
-    const Z = T.current;
-    if (T.current = r, !Z || r) return;
-    $(!0);
-    const W = window.setTimeout(() => $(!1), Zt);
-    return () => window.clearTimeout(W);
+  const [q, j] = C(!1), Z = T(r);
+  X(() => {
+    const L = Z.current;
+    if (Z.current = r, !L || r) return;
+    j(!0);
+    const z = window.setTimeout(() => j(!1), Zt);
+    return () => window.clearTimeout(z);
   }, [r]);
-  const V = D && (r || z), [X, re] = C(!1), te = H(!1);
-  G(() => {
-    te.current = X;
+  const I = G && (r || q), [U, ne] = C(!1), K = T(!1);
+  X(() => {
+    K.current = U;
   });
-  const [oe, he] = C(!1), [ce, ae] = C(i);
-  ce !== i && (ae(i), i || he(!1));
-  const de = H(!1), Se = !i || oe ? "idle" : X ? "playing" : "waiting", Pe = H([]), Ce = me(() => {
-    Pe.current.forEach((Z) => window.clearTimeout(Z)), Pe.current = [];
-  }, []), Ze = me(
-    (Z) => {
+  const [se, ce] = C(!1), [be, re] = C(i);
+  be !== i && (re(i), i || ce(!1));
+  const ie = T(!1), we = !i || se ? "idle" : U ? "playing" : "waiting", Pe = T([]), Ce = ue(() => {
+    Pe.current.forEach((L) => window.clearTimeout(L)), Pe.current = [];
+  }, []), Ze = ue(
+    (L) => {
       Ce();
-      const W = x.current?.querySelector("svg");
-      if (W)
-        if (Z)
-          W.style.transition = "none", W.style.transform = "";
+      const z = x.current?.querySelector("svg");
+      if (z)
+        if (L)
+          z.style.transition = "none", z.style.transform = "";
         else {
-          const R = getComputedStyle(W).transform;
-          W.style.transition = "none", W.style.transform = R === "none" ? "" : R, W.getBoundingClientRect(), W.style.transition = `transform ${Zt}ms var(--ds-motion-ease-move, ease)`, W.style.transform = "rotate(0deg)";
+          const R = getComputedStyle(z).transform;
+          z.style.transition = "none", z.style.transform = R === "none" ? "" : R, z.getBoundingClientRect(), z.style.transition = `transform ${Zt}ms var(--ds-motion-ease-move, ease)`, z.style.transform = "rotate(0deg)";
         }
-      re(!1), te.current = !1, de.current = !1, he(!0), s?.(Z), Z && F();
+      ne(!1), K.current = !1, ie.current = !1, ce(!0), s?.(L), L && V();
     },
-    [Ce, s, F]
+    [Ce, s, V]
   );
-  G(() => {
+  X(() => {
     if (!i) return;
-    de.current = !0;
-    let Z = 0;
-    const W = () => (Z = window.setTimeout(() => {
+    ie.current = !0;
+    let L = 0;
+    const z = () => (L = window.setTimeout(() => {
       if (o && !o()) {
-        Pe.current.push(W());
+        Pe.current.push(z());
         return;
       }
       R();
-    }, ze.idle), Z), R = () => {
-      re(!0), te.current = !0;
+    }, ze.idle), L), R = () => {
+      ne(!0), K.current = !0;
       const ee = x.current?.querySelector("svg");
       ee && (ee.style.transition = `transform ${ze.ms}ms var(--ds-motion-ease-move, ease)`, ee.style.transform = `rotate(${ze.turn}deg)`);
-      const ie = ze.ms + ze["signal-extra"];
-      Pe.current.push(window.setTimeout(() => Ze(!0), ie + 20));
-    }, L = () => {
-      !de.current || te.current || (window.clearTimeout(Z), Pe.current.push(W()));
-    }, K = () => {
-      de.current && document.hidden && Ze(!1);
+      const le = ze.ms + ze["signal-extra"];
+      Pe.current.push(window.setTimeout(() => Ze(!0), le + 20));
+    }, $ = () => {
+      !ie.current || K.current || (window.clearTimeout(L), Pe.current.push(z()));
+    }, te = () => {
+      ie.current && document.hidden && Ze(!1);
     };
-    return Pe.current.push(W()), Pe.current.push(
+    return Pe.current.push(z()), Pe.current.push(
       window.setTimeout(() => {
-        de.current && !te.current && Ze(!1);
+        ie.current && !K.current && Ze(!1);
       }, ze["max-wait"])
-    ), window.addEventListener("pointerdown", L, !0), window.addEventListener("scroll", L, !0), window.addEventListener("keydown", L, !0), document.addEventListener("visibilitychange", K), () => {
-      window.removeEventListener("pointerdown", L, !0), window.removeEventListener("scroll", L, !0), window.removeEventListener("keydown", L, !0), document.removeEventListener("visibilitychange", K), Ce(), de.current = !1, te.current = !1;
+    ), window.addEventListener("pointerdown", $, !0), window.addEventListener("scroll", $, !0), window.addEventListener("keydown", $, !0), document.addEventListener("visibilitychange", te), () => {
+      window.removeEventListener("pointerdown", $, !0), window.removeEventListener("scroll", $, !0), window.removeEventListener("keydown", $, !0), document.removeEventListener("visibilitychange", te), Ce(), ie.current = !1, K.current = !1;
     };
   }, [i]), Le(() => {
     if (w !== "measuring") return;
-    const Z = x.current, W = A.current, R = W?.querySelector(".mds-ask-tip-body");
-    if (!Z || !W || !R) {
-      P.current = !0, B.current = !1, N("idle");
+    const L = x.current, z = A.current, R = z?.querySelector(".mds-ask-tip-body");
+    if (!L || !z || !R) {
+      M.current = !0, B.current = !1, N("idle");
       return;
     }
-    const L = Z.querySelector(".mds-ask-symbol"), ee = (Z.querySelector(".mds-ask-face") ?? Z).getBoundingClientRect(), ie = L ? L.getBoundingClientRect() : ee, ve = document.documentElement.clientWidth || ee.right, Ee = getComputedStyle(Z), Ye = parseFloat(Ee.getPropertyValue("--mds-layout-screen-margin-phone")) || 16, Re = R.offsetWidth, Ge = ie.left + ie.width / 2, _e = Math.max(Ye, Math.min(Ge - Re / 2, ve - Ye - Re)), lt = ee.bottom, rr = Math.max(0, Ge - _e), ir = W.offsetHeight || 24;
-    if (uc({ left: _e, top: lt + 4, width: Math.max(Re, 1), height: Math.max(ir - 4, 1) }, W)) {
-      I("blocked");
+    const $ = L.querySelector(".mds-ask-symbol"), ee = (L.querySelector(".mds-ask-face") ?? L).getBoundingClientRect(), le = $ ? $.getBoundingClientRect() : ee, ke = document.documentElement.clientWidth || ee.right, Ve = getComputedStyle(L), Ge = parseFloat(Ve.getPropertyValue("--mds-layout-screen-margin-phone")) || 16, Re = R.offsetWidth, Ye = le.left + le.width / 2, _e = Math.max(Ge, Math.min(Ye - Re / 2, ke - Ge - Re)), lt = ee.bottom, ir = Math.max(0, Ye - _e), sr = z.offsetHeight || 24;
+    if (uc({ left: _e, top: lt + 4, width: Math.max(Re, 1), height: Math.max(sr - 4, 1) }, z)) {
+      F("blocked");
       return;
     }
-    k({ left: _e, top: lt, arrowX: rr }), N("showing"), S.current = performance.now(), M.current.push(window.setTimeout(() => I("timeout"), lc));
-  }, [w, I]), G(() => {
+    k({ left: _e, top: lt, arrowX: ir }), N("showing"), S.current = performance.now(), P.current.push(window.setTimeout(() => F("timeout"), lc));
+  }, [w, F]), X(() => {
     if (w !== "showing") return;
-    const Z = (ee) => {
-      const ie = ee.target;
-      if (!ie) return;
-      const Ee = A.current?.querySelector(".mds-ask-tip-body");
-      Ee instanceof Node && (Ee === ie || Ee.contains(ie)) || x.current?.contains(ie) || I("dismissed");
-    }, W = () => I("dismissed"), R = () => I("dismissed"), L = (ee) => {
-      const ie = ee.target;
-      ie && (ie.tagName === "INPUT" || ie.tagName === "TEXTAREA" || ie.tagName === "SELECT" || ie.isContentEditable) && I("interrupted");
-    }, K = window.setInterval(() => {
-      sa() && I("interrupted");
+    const L = (ee) => {
+      const le = ee.target;
+      if (!le) return;
+      const Ve = A.current?.querySelector(".mds-ask-tip-body");
+      Ve instanceof Node && (Ve === le || Ve.contains(le)) || x.current?.contains(le) || F("dismissed");
+    }, z = () => F("dismissed"), R = () => F("dismissed"), $ = (ee) => {
+      const le = ee.target;
+      le && (le.tagName === "INPUT" || le.tagName === "TEXTAREA" || le.tagName === "SELECT" || le.isContentEditable) && F("interrupted");
+    }, te = window.setInterval(() => {
+      oa() && F("interrupted");
     }, 250);
-    return window.addEventListener("pointerdown", Z, !0), window.addEventListener("scroll", W, !0), window.addEventListener("keydown", R, !0), document.addEventListener("focusin", L, !0), () => {
-      window.clearInterval(K), window.removeEventListener("pointerdown", Z, !0), window.removeEventListener("scroll", W, !0), window.removeEventListener("keydown", R, !0), document.removeEventListener("focusin", L, !0);
+    return window.addEventListener("pointerdown", L, !0), window.addEventListener("scroll", z, !0), window.addEventListener("keydown", R, !0), document.addEventListener("focusin", $, !0), () => {
+      window.clearInterval(te), window.removeEventListener("pointerdown", L, !0), window.removeEventListener("scroll", z, !0), window.removeEventListener("keydown", R, !0), document.removeEventListener("focusin", $, !0);
     };
-  }, [w, I]);
-  const q = (Z) => {
-    if (Z.stopPropagation(), j.current = { x: Z.clientX, y: Z.clientY }, performance.now() - S.current < dc) {
-      I("dismissed");
+  }, [w, F]);
+  const O = (L) => {
+    if (L.stopPropagation(), H.current = { x: L.clientX, y: L.clientY }, performance.now() - S.current < dc) {
+      F("dismissed");
       return;
     }
-  }, fe = (Z) => {
-    Z.stopPropagation();
-    const W = j.current;
-    if (j.current = null, !W) return;
-    Math.hypot(Z.clientX - W.x, Z.clientY - W.y) < cc ? I("opened") : I("dismissed");
-  }, le = me(() => {
+  }, pe = (L) => {
+    L.stopPropagation();
+    const z = H.current;
+    if (H.current = null, !z) return;
+    Math.hypot(L.clientX - z.x, L.clientY - z.y) < cc ? F("opened") : F("dismissed");
+  }, oe = ue(() => {
     if (B.current) {
-      I("opened");
+      F("opened");
       return;
     }
-    te.current && Ze(!1), n?.();
-  }, [Ze, n, I]), { isPressed: ne, pressProps: Q } = U({ onPress: le, onLongPress: a }), pe = me(
-    (Z) => {
-      Z.key !== "Enter" && Z.key !== " " || (Z.preventDefault(), te.current && Ze(!1), n?.());
+    K.current && Ze(!1), n?.();
+  }, [Ze, n, F]), { isPressed: ae, pressProps: Q } = W({ onPress: oe, onLongPress: a }), ge = ue(
+    (L) => {
+      L.key !== "Enter" && L.key !== " " || (L.preventDefault(), K.current && Ze(!1), n?.());
     },
     [Ze, n]
-  ), ge = l(e ? "sr.askUnread" : "sr.ask"), E = me(
-    (Z) => {
-      x.current = Z, typeof g == "function" ? g(Z) : g && (g.current = Z);
+  ), me = l(e ? "sr.askUnread" : "sr.ask"), D = ue(
+    (L) => {
+      x.current = L, typeof b == "function" ? b(L) : b && (b.current = L);
     },
-    [g]
+    [b]
   );
   return /* @__PURE__ */ c(
     "button",
     {
-      ref: E,
-      id: h,
+      ref: D,
+      id: p,
       type: "button",
-      className: ["mds-ask-button", f].filter(Boolean).join(" "),
-      "aria-label": ge,
+      className: ["mds-ask-button", h].filter(Boolean).join(" "),
+      "aria-label": me,
       "data-ds-check": "ask-button",
-      "data-pressed": ne ? "" : void 0,
-      "data-ds-invite": Se === "idle" ? void 0 : Se,
-      "data-ds-ask-labeled": V ? "" : void 0,
-      "data-ds-ask-label-fold": z ? "true" : void 0,
-      style: { ...rl(), ...b },
-      onKeyDown: pe,
+      "data-pressed": ae ? "" : void 0,
+      "data-ds-invite": we === "idle" ? void 0 : we,
+      "data-ds-ask-labeled": I ? "" : void 0,
+      "data-ds-ask-label-fold": q ? "true" : void 0,
+      style: { ...rl(), ...g },
+      onKeyDown: ge,
       ...Q,
-      ...p,
+      ...f,
       children: [
         /* @__PURE__ */ c("span", { className: "mds-ask-face", children: [
           /* @__PURE__ */ c("span", { className: "mds-ask-symbol", children: [
             /* @__PURE__ */ t(xt, { size: 24 }),
             e ? /* @__PURE__ */ t("span", { className: "mds-ask-dot", "aria-hidden": "true" }) : null
           ] }),
-          V ? /* @__PURE__ */ t("span", { className: "mds-ask-label", children: l("ask.label") }) : null
+          I ? /* @__PURE__ */ t("span", { className: "mds-ask-label", children: l("ask.label") }) : null
         ] }),
         w !== "idle" ? /* @__PURE__ */ c(
           "span",
@@ -13650,8 +13668,8 @@ function Hu({
                 "span",
                 {
                   className: "mds-ask-tip-body mds-type-micro",
-                  onPointerDown: q,
-                  onPointerUp: fe,
+                  onPointerDown: O,
+                  onPointerUp: pe,
                   children: d
                 }
               )
@@ -13662,7 +13680,7 @@ function Hu({
     }
   );
 }
-const Tu = [
+const Lu = [
   "default",
   "pressed",
   "focused",
@@ -13674,7 +13692,7 @@ const Tu = [
   "inviteTip",
   "longPressRecording"
 ];
-function ju({
+function $u({
   value: e = 0,
   label: n,
   onPress: a,
@@ -13684,7 +13702,7 @@ function ju({
   ref: o,
   ...d
 }) {
-  const { isPressed: m, pressProps: u } = U({ onPress: a }), f = Ot(e, kn.unread), h = n ?? (e > 0 ? l("sr.notificationsCount", { counted: f }) : l("sr.notifications")), b = [
+  const { isPressed: m, pressProps: u } = W({ onPress: a }), h = Ot(e, vn.unread), p = n ?? (e > 0 ? l("sr.notificationsCount", { counted: h }) : l("sr.notifications")), g = [
     "mds-notifications-button",
     m ? "mds-notifications-button--pressed" : "",
     e > 0 ? "mds-notifications-button--unread" : "",
@@ -13697,8 +13715,8 @@ function ju({
       id: i,
       style: s,
       type: "button",
-      className: b,
-      "aria-label": h,
+      className: g,
+      "aria-label": p,
       "data-ds-check": "notifications-button",
       ...d,
       ...u,
@@ -13709,13 +13727,13 @@ function ju({
     }
   );
 }
-const Zu = [
+const Vu = [
   "default",
   "pressed",
   "focused",
   "unreadDot"
 ];
-function Lu({
+function Iu({
   label: e,
   caption: n,
   locked: a = !1,
@@ -13726,29 +13744,29 @@ function Lu({
   expanded: d,
   onPress: m,
   className: u,
-  id: f,
-  style: h,
-  ref: b,
-  ...g
+  id: h,
+  style: p,
+  ref: g,
+  ...b
 }) {
-  const { isPressed: p, pressProps: x } = U({ onPress: m }), w = o === "panel", N = [
+  const { isPressed: f, pressProps: x } = W({ onPress: m }), w = o === "panel", N = [
     "mds-project-switcher",
     w ? "mds-project-switcher--panel" : "",
-    p ? "mds-project-switcher--pressed" : "",
+    f ? "mds-project-switcher--pressed" : "",
     u
   ].filter(Boolean).join(" "), v = s === "panel" || w ? !0 : !a;
   return /* @__PURE__ */ c(
     "button",
     {
-      ref: b,
-      id: f,
-      style: h,
+      ref: g,
+      id: h,
+      style: p,
       type: "button",
       className: N,
       "data-ds-check": "project-switcher",
       "aria-haspopup": s === "panel" ? "dialog" : void 0,
       "aria-expanded": d,
-      ...g,
+      ...b,
       ...x,
       children: [
         /* @__PURE__ */ t("span", { className: "mds-project-switcher-mark", children: /* @__PURE__ */ t(
@@ -13797,7 +13815,7 @@ function Lu({
     }
   );
 }
-const $u = [
+const Eu = [
   "default",
   "pressed",
   "focused",
@@ -13805,8 +13823,8 @@ const $u = [
   "singleRoleNoCaret",
   "subjectPerson",
   "targetPanel"
-], hc = Ve("quality.search-debounce-ms"), pc = Ve("motion.exit.md");
-function Vu({
+], hc = Ie("quality.search-debounce-ms"), pc = Ie("motion.exit.md");
+function Ru({
   leading: e,
   trailing: n,
   variant: a = "sub",
@@ -13817,11 +13835,11 @@ function Vu({
   results: d,
   recent: m,
   onRecentPress: u,
-  onRecentRemove: f,
-  searchState: h = "idle",
-  applied: b,
-  onClearApplied: g,
-  onMore: p,
+  onRecentRemove: h,
+  searchState: p = "idle",
+  applied: g,
+  onClearApplied: b,
+  onMore: f,
   className: x,
   id: w,
   style: N,
@@ -13829,85 +13847,92 @@ function Vu({
   children: k,
   ...A
 }) {
-  const [y, M] = C(!1), [S, P] = C(""), [B, j] = C(null), _ = H(null), I = H(null), F = H(null), D = H(null), O = H(null), z = H(null), $ = H({ L: 0, R: 0 }), T = H(null), V = H(!0), X = et(), [re, te] = C(!1);
+  const [y, P] = C(!1), [S, M] = C(""), [B, H] = C(null), _ = T(null), F = T(null), V = T(null), G = T(null), E = T(null), q = T(null), j = T({ L: 0, R: 0 }), Z = T(null), I = T(!0), U = et(), [ne, K] = C(!1);
   Le(() => {
-    const L = I.current;
-    if (!L || typeof ResizeObserver > "u") return;
-    const K = Ve("size.row-text-min-width"), ee = () => te(L.getBoundingClientRect().width < K);
+    const $ = F.current;
+    if (!$ || typeof ResizeObserver > "u") return;
+    const te = 20 + Ie("layout.button-icon-gap"), ee = () => {
+      const ke = $.clientWidth - $.scrollWidth;
+      K((Ve) => Ve ? ke < te : ke < 0);
+    };
     ee();
-    const ie = new ResizeObserver(ee);
-    return ie.observe(L), () => ie.disconnect();
+    const le = new ResizeObserver(ee);
+    return le.observe($), typeof document < "u" && document.fonts?.ready && document.fonts.ready.then(() => ee()).catch(() => {
+    }), () => le.disconnect();
   }, [y, i]);
-  const oe = me(
-    (L) => {
-      M(!1), j(null), P(""), z.current !== null && clearTimeout(z.current), L && s?.onCancel?.();
+  const se = ue(
+    ($) => {
+      P(!1), H(null), M(""), q.current !== null && clearTimeout(q.current), $ && s?.onCancel?.();
     },
     [s]
-  ), he = me(() => {
-    T.current !== null && (window.clearTimeout(T.current), T.current = null), oe(V.current);
-  }, [oe]), ce = me(
-    (L) => {
+  ), ce = ue(() => {
+    Z.current !== null && (window.clearTimeout(Z.current), Z.current = null), se(I.current);
+  }, [se]), be = ue(
+    ($) => {
       if (!y) return;
-      if (V.current = L, typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        oe(L);
+      if (I.current = $, typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        se($);
         return;
       }
-      const { L: ee, R: ie } = $.current;
-      j({ mode: "closing", L: ee, R: ie }), T.current !== null && window.clearTimeout(T.current), T.current = window.setTimeout(he, pc + 120);
+      const { L: ee, R: le } = j.current;
+      H({ mode: "closing", L: ee, R: le }), Z.current !== null && window.clearTimeout(Z.current), Z.current = window.setTimeout(ce, pc + 120);
     },
-    [y, oe, he]
+    [y, se, ce]
   );
-  G(
+  X(
     () => () => {
-      T.current !== null && window.clearTimeout(T.current);
+      Z.current !== null && window.clearTimeout(Z.current);
     },
     []
-  ), G(() => {
+  ), X(() => {
     if (!y) return;
-    const L = (K) => {
-      K.key === "Escape" && ce(!0);
+    const $ = (te) => {
+      te.key === "Escape" && be(!0);
     };
-    return window.addEventListener("keydown", L), () => window.removeEventListener("keydown", L);
-  }, [y, ce]);
-  const ae = () => {
-    S && (z.current !== null && clearTimeout(z.current), s?.onQueryChange?.(S), s?.onSubmit?.(S));
-  }, de = () => {
+    return window.addEventListener("keydown", $), () => window.removeEventListener("keydown", $);
+  }, [y, be]);
+  const re = () => {
+    S && (q.current !== null && clearTimeout(q.current), s?.onQueryChange?.(S), s?.onSubmit?.(S));
+  }, ie = () => {
     if (y) return;
-    let L = 0, K = 0;
-    const ee = F.current?.getBoundingClientRect(), ie = O.current;
-    if (ee && ie) {
-      const ve = window.getComputedStyle(ie), Ee = ie.getBoundingClientRect(), Ye = parseFloat(ve.paddingLeft) || 0, Re = parseFloat(ve.paddingRight) || 0;
-      L = Math.max(0, ee.left - (Ee.left + Ye)), K = Math.max(0, Ee.right - Re - ee.right);
+    let $ = 0, te = 0;
+    const ee = V.current?.getBoundingClientRect(), le = E.current;
+    if (ee && le) {
+      const ke = window.getComputedStyle(le), Ve = le.getBoundingClientRect(), Ge = parseFloat(ke.paddingLeft) || 0, Re = parseFloat(ke.paddingRight) || 0;
+      $ = Math.max(0, ee.left - (Ve.left + Ge)), te = Math.max(0, Ve.right - Re - ee.right);
     }
-    $.current = { L, R: K }, P(o ?? ""), lr(() => {
-      M(!0), j({ mode: "from", L, R: K });
+    j.current = { L: $, R: te }, M(o ?? ""), lr(() => {
+      P(!0), H({ mode: "from", L: $, R: te });
     }), s?.onOpen?.(), _.current?.focus(), requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        j((ve) => ve && ve.mode === "from" ? { ...ve, mode: "open" } : ve);
+        H((ke) => ke && ke.mode === "from" ? { ...ke, mode: "open" } : ke);
       });
     });
-  }, Se = (L) => {
-    P(L), z.current !== null && clearTimeout(z.current), z.current = setTimeout(() => s?.onQueryChange?.(L), hc);
-  }, { isPressed: Pe, pressProps: Ce } = U({ onPress: de }), { isPressed: Ze, pressProps: q } = U({ onPress: () => ce(!0) }), { isPressed: fe, pressProps: le } = U({ onPress: p }), { pressProps: ne } = U({ onPress: () => ce(!0) }), { isPressed: Q, pressProps: pe } = U({
+  }, we = ($) => {
+    M($), q.current !== null && clearTimeout(q.current), q.current = setTimeout(() => s?.onQueryChange?.($), hc);
+  }, { isPressed: Pe, pressProps: Ce } = W({ onPress: ie }), { isPressed: Ze, pressProps: O } = W({ onPress: () => be(!0) }), { isPressed: pe, pressProps: oe } = W({ onPress: f }), { pressProps: ae } = W({ onPress: () => be(!0) }), { isPressed: Q, pressProps: ge } = W({
     onPress: () => {
-      P(""), z.current !== null && clearTimeout(z.current), s?.onQueryChange?.(""), _.current?.focus();
+      M(""), q.current !== null && clearTimeout(q.current), s?.onQueryChange?.(""), _.current?.focus();
     }
-  }), { pressProps: ge } = U({ onPress: () => s?.onQueryChange?.(S) }), { pressProps: E } = U({ onPress: () => g?.() }), Z = [
+  }), { pressProps: me } = W({ onPress: () => s?.onQueryChange?.(S) }), { pressProps: D } = W({ onPress: () => b?.() }), L = [
     "mds-context-bar",
     a === "main" ? "mds-context-bar--main" : "",
     r ? "mds-context-bar--scrolled" : "",
     y ? "mds-context-bar--searching" : "",
+    /* R2-S2 (العين الجديدة): the closing phase is on the root too — the
+     * scrim rides its own exit fade while the field reverses its clip. */
+    y && B?.mode === "closing" ? "mds-context-bar--closing" : "",
     x
-  ].filter(Boolean).join(" "), W = y && (h !== "idle" || !!d), R = y && !S && !!m?.length;
+  ].filter(Boolean).join(" "), z = y && (p !== "idle" || !!d), R = y && !S && !!m?.length;
   return /* @__PURE__ */ c(
     "div",
     {
-      ref: (L) => {
-        O.current = L, typeof v == "function" ? v(L) : v && (v.current = L);
+      ref: ($) => {
+        E.current = $, typeof v == "function" ? v($) : v && (v.current = $);
       },
       id: w,
       style: N,
-      className: Z,
+      className: L,
       role: "banner",
       "aria-label": i,
       "data-ds-check": "context-bar",
@@ -13925,32 +13950,32 @@ function Vu({
               children: /* @__PURE__ */ c(
                 "button",
                 {
-                  ref: F,
+                  ref: V,
                   type: "button",
                   className: [
                     "mds-context-bar-box",
                     "mds-context-bar-box--search",
-                    re ? "mds-context-bar-box--icon-hidden" : "",
+                    ne ? "mds-context-bar-box--icon-hidden" : "",
                     Pe ? "mds-context-bar-box--pressed" : ""
                   ].filter(Boolean).join(" "),
                   "aria-label": i,
-                  "aria-describedby": X,
+                  "aria-describedby": U,
                   "aria-hidden": y || void 0,
                   inert: y || void 0,
                   ...Ce,
                   children: [
-                    re ? null : /* @__PURE__ */ t(Na, { size: 20 }),
-                    /* @__PURE__ */ t("span", { ref: I, className: "mds-context-bar-name", children: i }),
-                    /* @__PURE__ */ t("span", { id: X, className: "mds-context-bar-hint", children: l("search.openHint", { screen: i }) })
+                    ne ? null : /* @__PURE__ */ t(Aa, { size: 20 }),
+                    /* @__PURE__ */ t("span", { ref: F, className: "mds-context-bar-name", children: i }),
+                    /* @__PURE__ */ t("span", { id: U, className: "mds-context-bar-hint", children: l("search.openHint", { screen: i }) })
                   ]
                 }
               )
             }
-          ) : /* @__PURE__ */ t("h1", { className: "mds-context-bar-h1", children: /* @__PURE__ */ t("span", { ref: I, className: "mds-context-bar-name mds-context-bar-name--bare", children: i }) }),
+          ) : /* @__PURE__ */ t("h1", { className: "mds-context-bar-h1", children: /* @__PURE__ */ t("span", { ref: F, className: "mds-context-bar-name mds-context-bar-name--bare", children: i }) }),
           y ? /* @__PURE__ */ c(
             "div",
             {
-              ref: D,
+              ref: G,
               role: "search",
               className: [
                 "mds-context-bar-field",
@@ -13966,8 +13991,8 @@ function Vu({
                  * 0px literal in .tsx; inset() takes a bare 0. */
                 clipPath: B.mode === "open" ? "inset(0 0 0 0)" : `inset(0 ${Math.round(B.R)}px 0 ${Math.round(B.L)}px)`
               } : void 0,
-              onTransitionEnd: (L) => {
-                L.propertyName === "clip-path" && B?.mode === "closing" && he();
+              onTransitionEnd: ($) => {
+                $.propertyName === "clip-path" && B?.mode === "closing" && ce();
               },
               children: [
                 /* @__PURE__ */ t(
@@ -13979,7 +14004,7 @@ function Vu({
                       Ze ? "mds-context-bar-back--pressed" : ""
                     ].filter(Boolean).join(" "),
                     "aria-label": l("button.back"),
-                    ...q,
+                    ...O,
                     children: /* @__PURE__ */ t(ut, {})
                   }
                 ),
@@ -13992,9 +14017,9 @@ function Vu({
                     enterKeyHint: "search",
                     placeholder: l("search.placeholder", { screen: i }),
                     value: S,
-                    onChange: (L) => Se(L.target.value),
-                    onKeyDown: (L) => {
-                      L.key === "Enter" && ae();
+                    onChange: ($) => we($.target.value),
+                    onKeyDown: ($) => {
+                      $.key === "Enter" && re();
                     },
                     "aria-label": l("search.placeholder", { screen: i })
                   }
@@ -14008,7 +14033,7 @@ function Vu({
                       Q ? "mds-context-bar-clear--pressed" : ""
                     ].filter(Boolean).join(" "),
                     "aria-label": l("sr.clearSearch"),
-                    ...pe,
+                    ...ge,
                     children: /* @__PURE__ */ t(Qe, {})
                   }
                 ) : null
@@ -14018,52 +14043,53 @@ function Vu({
         ] }),
         /* @__PURE__ */ c("div", { className: "mds-context-bar-end", "aria-hidden": y || void 0, children: [
           n,
-          a === "sub" && p ? /* @__PURE__ */ t(
+          a === "sub" && f ? /* @__PURE__ */ t(
             "button",
             {
               type: "button",
               className: [
                 "mds-context-bar-more",
-                fe ? "mds-context-bar-more--pressed" : ""
+                pe ? "mds-context-bar-more--pressed" : ""
               ].filter(Boolean).join(" "),
               "aria-label": l("sr.more"),
-              ...le,
-              children: /* @__PURE__ */ t(Nn, {})
+              ...oe,
+              children: /* @__PURE__ */ t(An, {})
             }
           ) : null
         ] }),
         y ? /* @__PURE__ */ c("div", { className: "mds-context-bar-below", children: [
-          /* @__PURE__ */ t("div", { className: "mds-context-bar-scrim", ...ne }),
-          R ? /* @__PURE__ */ t("div", { className: "mds-context-bar-recent", children: m.slice(0, 5).map((L) => /* @__PURE__ */ t(fc, { text: L, onPress: u, onRemove: f }, L)) }) : null,
-          W ? /* @__PURE__ */ c("div", { className: "mds-context-bar-panel", "aria-live": "polite", children: [
-            h === "loading" ? /* @__PURE__ */ t("p", { className: "mds-context-bar-state mds-type-caption", children: l("search.searching") }) : null,
-            h === "empty" ? /* @__PURE__ */ c("div", { className: "mds-context-bar-state", children: [
+          /* @__PURE__ */ t("div", { className: "mds-context-bar-scrim", ...ae }),
+          R ? /* @__PURE__ */ t("div", { className: "mds-context-bar-recent", children: m.slice(0, 5).map(($) => /* @__PURE__ */ t(fc, { text: $, onPress: u, onRemove: h }, $)) }) : null,
+          z ? /* @__PURE__ */ c("div", { className: "mds-context-bar-panel", "aria-live": "polite", children: [
+            p === "loading" ? /* @__PURE__ */ t("p", { className: "mds-context-bar-state mds-type-caption", children: l("search.searching") }) : null,
+            p === "empty" ? /* @__PURE__ */ c("div", { className: "mds-context-bar-state", children: [
               /* @__PURE__ */ t("p", { className: "mds-type-body", children: l("search.empty", { query: S, screen: i }) }),
               /* @__PURE__ */ t("p", { className: "mds-type-caption", children: l("search.emptyHint") })
             ] }) : null,
-            h === "error" ? /* @__PURE__ */ c("div", { className: "mds-context-bar-state", children: [
+            p === "error" ? /* @__PURE__ */ c("div", { className: "mds-context-bar-state", children: [
               /* @__PURE__ */ t("p", { className: "mds-type-body", children: l("search.error") }),
               /* @__PURE__ */ t(
                 "button",
                 {
                   type: "button",
                   className: "mds-context-bar-retry",
-                  ...ge,
+                  ...me,
                   children: l("button.retry")
                 }
               )
             ] }) : null,
             d
-          ] }) : null
-        ] }) : b ? /* @__PURE__ */ c("div", { className: "mds-context-bar-applied", children: [
-          /* @__PURE__ */ t("span", { className: "mds-context-bar-applied-text mds-type-caption", children: l("search.applied", { query: b }) }),
+          ] }) : null,
+          !z && !R ? /* @__PURE__ */ t("div", { className: "mds-context-bar-panel", "aria-live": "polite", children: /* @__PURE__ */ t("p", { className: "mds-context-bar-state mds-type-caption", children: l("search.idleHint", { screen: i }) }) }) : null
+        ] }) : g ? /* @__PURE__ */ c("div", { className: "mds-context-bar-applied", children: [
+          /* @__PURE__ */ t("span", { className: "mds-context-bar-applied-text mds-type-caption", children: l("search.applied", { query: g }) }),
           /* @__PURE__ */ t(
             "button",
             {
               type: "button",
               className: "mds-context-bar-applied-clear",
               "aria-label": l("sr.clearSearch"),
-              ...E,
+              ...D,
               children: /* @__PURE__ */ t(Qe, { size: 20 })
             }
           )
@@ -14077,10 +14103,10 @@ function fc({
   onPress: n,
   onRemove: a
 }) {
-  const { isPressed: r, pressProps: i } = U({ onPress: () => n?.(e) }), { pressProps: s } = U({ onPress: () => a?.(e) });
+  const { isPressed: r, pressProps: i } = W({ onPress: () => n?.(e) }), { pressProps: s } = W({ onPress: () => a?.(e) });
   return /* @__PURE__ */ c("div", { className: ["mds-context-bar-recent-row", r ? "mds-context-bar-recent-row--pressed" : ""].filter(Boolean).join(" "), children: [
     /* @__PURE__ */ c("button", { type: "button", className: "mds-context-bar-recent-hit", ...i, children: [
-      /* @__PURE__ */ t("span", { className: "mds-context-bar-recent-icon", "aria-hidden": "true", children: /* @__PURE__ */ t(ja, { size: 20 }) }),
+      /* @__PURE__ */ t("span", { className: "mds-context-bar-recent-icon", "aria-hidden": "true", children: /* @__PURE__ */ t(Za, { size: 20 }) }),
       /* @__PURE__ */ t("span", { className: "mds-context-bar-recent-text", children: e })
     ] }),
     a ? /* @__PURE__ */ t(
@@ -14095,7 +14121,7 @@ function fc({
     ) : null
   ] });
 }
-const Iu = [
+const _u = [
   "default",
   "mainScreenSwitcher",
   "subScreenBack",
@@ -14109,7 +14135,7 @@ function gc({ value: e }) {
   const n = typeof e == "number" ? e : null, a = n === null ? null : n >= 100 ? "99+" : String(n);
   return /* @__PURE__ */ t("span", { className: "mds-tab-badge", "aria-hidden": "true", children: a === null ? null : /* @__PURE__ */ t("span", { className: "mds-tab-badge-text", children: a }) });
 }
-function Eu({
+function Du({
   label: e,
   selected: n = !1,
   icon: a,
@@ -14120,7 +14146,7 @@ function Eu({
   ref: d,
   ...m
 }) {
-  const { isPressed: u, pressProps: f } = U({ onPress: s }), h = [
+  const { isPressed: u, pressProps: h } = W({ onPress: s }), p = [
     "mds-tab",
     n ? "mds-tab--active" : "",
     u ? "mds-tab--pressed" : "",
@@ -14132,14 +14158,14 @@ function Eu({
       ref: d,
       type: "button",
       role: "tab",
-      className: h,
+      className: p,
       "aria-selected": n,
       "aria-current": n ? "page" : void 0,
       "aria-label": r !== void 0 && r !== !1 && i ? i : void 0,
       tabIndex: n ? 0 : -1,
       "data-badge": r !== void 0 && r !== !1 ? typeof r == "number" ? "number" : "dot" : void 0,
       ...m,
-      ...f,
+      ...h,
       children: [
         /* @__PURE__ */ c("span", { className: "mds-tab-capsule", "aria-hidden": "true", children: [
           r !== void 0 && r !== !1 ? /* @__PURE__ */ t(gc, { value: r }) : null,
@@ -14150,7 +14176,7 @@ function Eu({
     }
   );
 }
-function Ru({
+function Fu({
   children: e,
   value: n,
   onChange: a,
@@ -14160,9 +14186,9 @@ function Ru({
   ref: o,
   ...d
 }) {
-  const m = or.toArray(e), u = m.some(
-    (h) => h && typeof h == "object" && "props" in h && h.props.selected !== void 0
-  ), f = n ?? 0;
+  const m = ka.toArray(e), u = m.some(
+    (p) => p && typeof p == "object" && "props" in p && p.props.selected !== void 0
+  ), h = n ?? 0;
   return /* @__PURE__ */ t(
     "div",
     {
@@ -14173,22 +14199,22 @@ function Ru({
       role: "tablist",
       "data-ds-check": "tab-bar",
       ...d,
-      children: m.map((h, b) => {
-        if (h && typeof h == "object" && "props" in h) {
-          const g = h.props, p = u ? g.selected === !0 : b === f;
+      children: m.map((p, g) => {
+        if (p && typeof p == "object" && "props" in p) {
+          const b = p.props, f = u ? b.selected === !0 : g === h;
           return {
-            ...h,
-            props: { ...g, selected: p, onPress: () => {
-              g.onPress?.(), a?.(b);
+            ...p,
+            props: { ...b, selected: f, onPress: () => {
+              b.onPress?.(), a?.(g);
             } }
           };
         }
-        return h;
+        return p;
       })
     }
   );
 }
-const _u = [
+const Ou = [
   "default",
   "activeFill",
   "pressed",
@@ -14196,7 +14222,7 @@ const _u = [
   "fiveTabs",
   "twoTabs"
 ];
-function Du({
+function qu({
   label: e,
   leading: n,
   caption: a = !1,
@@ -14218,7 +14244,7 @@ function Du({
     r ? /* @__PURE__ */ t("div", { className: "mds-page-header-end", children: r }) : null
   ] });
 }
-const Fu = [
+const zu = [
   "default",
   "mainScreen",
   "subScreenBack",
@@ -14230,7 +14256,7 @@ const Fu = [
   saved: l("saveState.saved"),
   failed: l("saveState.failed")
 };
-function Ou({
+function Wu({
   saveState: e,
   className: n,
   id: a,
@@ -14238,7 +14264,7 @@ function Ou({
   ref: i,
   ...s
 }) {
-  const o = ya(e === "sending"), d = [
+  const o = wa(e === "sending"), d = [
     "mds-save-state",
     `mds-save-state--${e}`,
     e === "sending" && !o ? "mds-save-state--pending-delay" : "",
@@ -14256,7 +14282,7 @@ function Ou({
       "data-ds-check": "save-state",
       ...s,
       children: [
-        e === "draft" ? /* @__PURE__ */ t(Mi, { size: 14 }) : e === "saved" ? /* @__PURE__ */ t("span", { className: "mds-save-state-icon", children: /* @__PURE__ */ t(Aa, { size: 14 }) }) : e === "failed" ? /* @__PURE__ */ t(wn, { size: 14 }) : null,
+        e === "draft" ? /* @__PURE__ */ t(Mi, { size: 14 }) : e === "saved" ? /* @__PURE__ */ t("span", { className: "mds-save-state-icon", children: /* @__PURE__ */ t(Sa, { size: 14 }) }) : e === "failed" ? /* @__PURE__ */ t(Nn, { size: 14 }) : null,
         /* @__PURE__ */ t("span", { className: "mds-save-state-text", children: bc[e] }),
         e === "saved" ? /* @__PURE__ */ t("span", { className: "mds-visually-hidden", children: l("sr.saveSaved") }) : null,
         e === "failed" ? /* @__PURE__ */ t("span", { className: "mds-visually-hidden", children: l("sr.saveFailed") }) : null
@@ -14264,13 +14290,13 @@ function Ou({
     }
   );
 }
-const qu = [
+const Uu = [
   "draft",
   "sending",
   "saved",
   "failed"
 ];
-function zu({
+function Gu({
   label: e,
   trailing: n,
   onDismiss: a,
@@ -14280,14 +14306,14 @@ function zu({
   ref: o,
   ...d
 }) {
-  const m = H(null), u = H(0), f = H(0), h = n ? 5e3 : 3e3;
-  G(() => (u.current = h, f.current = Date.now(), m.current = window.setTimeout(() => a?.(), h), () => {
+  const m = T(null), u = T(0), h = T(0), p = n ? 5e3 : 3e3;
+  X(() => (u.current = p, h.current = Date.now(), m.current = window.setTimeout(() => a?.(), p), () => {
     m.current && window.clearTimeout(m.current), m.current = null;
-  }), [e, h]);
-  const b = () => {
-    m.current && (window.clearTimeout(m.current), m.current = null, u.current -= Date.now() - f.current);
-  }, g = () => {
-    m.current || (f.current = Date.now(), m.current = window.setTimeout(() => a?.(), Math.max(0, u.current)));
+  }), [e, p]);
+  const g = () => {
+    m.current && (window.clearTimeout(m.current), m.current = null, u.current -= Date.now() - h.current);
+  }, b = () => {
+    m.current || (h.current = Date.now(), m.current = window.setTimeout(() => a?.(), Math.max(0, u.current)));
   };
   return /* @__PURE__ */ c(
     "div",
@@ -14297,8 +14323,8 @@ function zu({
       style: s,
       className: ["mds-toast", r].filter(Boolean).join(" "),
       role: "status",
-      onFocus: b,
-      onBlur: g,
+      onFocus: g,
+      onBlur: b,
       "data-ds-check": "toast",
       ...d,
       children: [
@@ -14308,8 +14334,8 @@ function zu({
     }
   );
 }
-const Wu = ["default", "withAction", "focusedPaused"];
-function Uu({
+const Yu = ["default", "withAction", "focusedPaused"];
+function Xu({
   label: e,
   caption: n,
   value: a,
@@ -14320,11 +14346,11 @@ function Uu({
   onPress: d,
   onLongPress: m,
   landed: u,
-  onLandedEnd: f,
-  presence: h,
-  onPresenceEnd: b,
-  state: g = "idle",
-  disabled: p = !1,
+  onLandedEnd: h,
+  presence: p,
+  onPresenceEnd: g,
+  state: b = "idle",
+  disabled: f = !1,
   trailing: x,
   className: w,
   id: N,
@@ -14332,8 +14358,8 @@ function Uu({
   ref: k,
   ...A
 }) {
-  const { isPressed: y, pressProps: M } = U({ onPress: d, onLongPress: m, disabled: p });
-  if (it(u, f), g === "loading")
+  const { isPressed: y, pressProps: P } = W({ onPress: d, onLongPress: m, disabled: f });
+  if (it(u, h), b === "loading")
     return /* @__PURE__ */ c("div", { className: "mds-movement-row mds-movement-row--loading mds-object-row", "aria-busy": "true", id: N, style: v, ref: k, children: [
       /* @__PURE__ */ t("span", { className: "mds-movement-row-icon mds-movement-row-icon--loading", "aria-hidden": "true", children: /* @__PURE__ */ t(Y, { variant: "mark" }) }),
       /* @__PURE__ */ c("span", { className: "mds-object-row-text", children: [
@@ -14346,10 +14372,10 @@ function Uu({
     "mds-movement-row",
     "mds-object-row",
     y ? "mds-object-row--pressed" : "",
-    p ? "mds-object-row--disabled" : "",
+    f ? "mds-object-row--disabled" : "",
     "mds-movement-row--" + r,
     w
-  ].filter(Boolean).join(" "), P = [
+  ].filter(Boolean).join(" "), M = [
     l(r === "out" ? "sr.movementRowOut" : "sr.movementRowIn"),
     e,
     n,
@@ -14364,12 +14390,12 @@ function Uu({
       style: v,
       type: "button",
       className: S,
-      disabled: p,
-      "aria-label": P,
+      disabled: f,
+      "aria-label": M,
       "data-ds-check": "movement-row",
-      ...M,
-      ...st({ id: N, landed: u, presence: h }),
-      onAnimationEnd: ot(b),
+      ...P,
+      ...st({ id: N, landed: u, presence: p }),
+      onAnimationEnd: ot(g),
       ...A,
       children: [
         i !== void 0 ? (
@@ -14389,21 +14415,21 @@ function Uu({
           n ? /* @__PURE__ */ t("span", { className: "mds-object-row-caption mds-type-caption", children: n }) : null
         ] }),
         /* @__PURE__ */ c("span", { className: "mds-object-row-end", children: [
-          /* @__PURE__ */ t("span", { className: "mds-object-row-value mds-type-amount-row", children: /* @__PURE__ */ t(be, { value: a, flow: r }) }),
-          /* @__PURE__ */ t("span", { className: "mds-object-row-time mds-type-caption", children: s ? /* @__PURE__ */ t(Ae, { tone: "waiting", label: l("state.draft") }) : typeof (x ?? o) == "string" ? se({ text: x ?? o }) : x ?? o })
+          /* @__PURE__ */ t("span", { className: "mds-object-row-value mds-type-amount-row", children: /* @__PURE__ */ t(fe, { value: a, flow: r }) }),
+          /* @__PURE__ */ t("span", { className: "mds-object-row-time mds-type-caption", children: s ? /* @__PURE__ */ t(Se, { tone: "waiting", label: l("state.draft") }) : typeof (x ?? o) == "string" ? de({ text: x ?? o }) : x ?? o })
         ] })
       ]
     }
   );
 }
-const Yu = [
+const Ku = [
   "in",
   "out",
   "draft",
   "hidden",
   "loading"
 ];
-function Gu({
+function Qu({
   from: e,
   to: n,
   caption: a,
@@ -14414,18 +14440,18 @@ function Gu({
   onLongPress: d,
   landed: m,
   onLandedEnd: u,
-  presence: f,
-  onPresenceEnd: h,
-  state: b = "idle",
-  disabled: g = !1,
-  className: p,
+  presence: h,
+  onPresenceEnd: p,
+  state: g = "idle",
+  disabled: b = !1,
+  className: f,
   id: x,
   style: w,
   ref: N,
   ...v
 }) {
-  const { isPressed: k, pressProps: A } = U({ onPress: o, onLongPress: d, disabled: g });
-  if (it(m, u), b === "loading")
+  const { isPressed: k, pressProps: A } = W({ onPress: o, onLongPress: d, disabled: b });
+  if (it(m, u), g === "loading")
     return /* @__PURE__ */ c("div", { className: "mds-transfer-row mds-transfer-row--loading mds-object-row", "aria-busy": "true", id: x, style: w, ref: N, children: [
       /* @__PURE__ */ t("span", { className: "mds-transfer-row-icon mds-transfer-row-icon--loading", "aria-hidden": "true", children: /* @__PURE__ */ t(Y, { variant: "mark" }) }),
       /* @__PURE__ */ c("span", { className: "mds-object-row-text", children: [
@@ -14438,9 +14464,9 @@ function Gu({
     "mds-transfer-row",
     "mds-object-row",
     k ? "mds-object-row--pressed" : "",
-    g ? "mds-object-row--disabled" : "",
-    p
-  ].filter(Boolean).join(" "), M = [
+    b ? "mds-object-row--disabled" : "",
+    f
+  ].filter(Boolean).join(" "), P = [
     l("sr.transferFrom", { from: e, to: n }),
     a,
     r == null ? l("money.ariaMissing") : "",
@@ -14454,12 +14480,12 @@ function Gu({
       id: x,
       style: w,
       className: y,
-      disabled: g,
-      "aria-label": M,
+      disabled: b,
+      "aria-label": P,
       "data-ds-check": "transfer-row",
       ...A,
-      ...st({ id: x, landed: m, presence: f }),
-      onAnimationEnd: ot(h),
+      ...st({ id: x, landed: m, presence: h }),
+      onAnimationEnd: ot(p),
       ...v,
       children: [
         i !== void 0 ? (
@@ -14479,14 +14505,14 @@ function Gu({
           a ? /* @__PURE__ */ t("span", { className: "mds-object-row-caption mds-type-caption", children: a }) : null
         ] }),
         /* @__PURE__ */ c("span", { className: "mds-object-row-end", children: [
-          /* @__PURE__ */ t("span", { className: "mds-object-row-value mds-type-amount-row", children: /* @__PURE__ */ t(be, { value: r, flow: "transfer" }) }),
-          s ? /* @__PURE__ */ t("span", { className: "mds-object-row-time mds-type-caption", children: se({ text: s }) }) : null
+          /* @__PURE__ */ t("span", { className: "mds-object-row-value mds-type-amount-row", children: /* @__PURE__ */ t(fe, { value: r, flow: "transfer" }) }),
+          s ? /* @__PURE__ */ t("span", { className: "mds-object-row-time mds-type-caption", children: de({ text: s }) }) : null
         ] })
       ]
     }
   );
 }
-const Xu = [
+const Ju = [
   "default",
   "noCaption",
   "hidden",
@@ -14496,7 +14522,7 @@ const Xu = [
   bank: _i,
   wallet: Fi
 };
-function Ku({
+function eh({
   label: e,
   variant: n = "cash",
   value: a,
@@ -14507,39 +14533,39 @@ function Ku({
   landed: d,
   onLandedEnd: m,
   presence: u,
-  onPresenceEnd: f,
-  className: h,
-  id: b,
-  style: g,
-  ref: p,
+  onPresenceEnd: h,
+  className: p,
+  id: g,
+  style: b,
+  ref: f,
   ...x
 }) {
-  const { hidden: w } = We(), N = o === "loading", v = kc[n], { isPressed: k, pressProps: A } = U({ onPress: s, disabled: N });
+  const { hidden: w } = We(), N = o === "loading", v = kc[n], { isPressed: k, pressProps: A } = W({ onPress: s, disabled: N });
   it(d, m);
   const y = [
     e,
     l("fund.balanceWord"),
     i ? l("sr.fundHasDraft") : ""
-  ].filter(Boolean).join(l("sr.listSeparator")), M = [
+  ].filter(Boolean).join(l("sr.listSeparator")), P = [
     "mds-card-shell",
     "mds-fund-card",
     k ? "mds-card-shell--pressed" : "",
     N ? "mds-fund-card--loading" : "",
-    h
+    p
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ c(
     "button",
     {
-      ref: p,
+      ref: f,
       type: "button",
-      id: b,
-      style: g,
-      className: M,
+      id: g,
+      style: b,
+      className: P,
       "aria-label": y,
       disabled: N,
       "data-ds-check": "fund-card",
-      ...st({ id: b, landed: d, presence: u }),
-      onAnimationEnd: ot(f),
+      ...st({ id: g, landed: d, presence: u }),
+      onAnimationEnd: ot(h),
       ...A,
       ...x,
       children: [
@@ -14551,15 +14577,15 @@ function Ku({
         /* @__PURE__ */ t("span", { className: "mds-fund-card-balance", children: N ? /* @__PURE__ */ c(J, { children: [
           /* @__PURE__ */ t(Y, { variant: "hero" }),
           /* @__PURE__ */ t(Y, { variant: "caption" })
-        ] }) : w ? /* @__PURE__ */ t(be, { value: a, size: "lg" }) : /* @__PURE__ */ c(J, { children: [
-          /* @__PURE__ */ t(be, { value: a, size: "lg" }),
+        ] }) : w ? /* @__PURE__ */ t(fe, { value: a, size: "lg" }) : /* @__PURE__ */ c(J, { children: [
+          /* @__PURE__ */ t(fe, { value: a, size: "lg" }),
           r ? /* @__PURE__ */ t("span", { className: "mds-fund-card-last mds-type-caption", children: r }) : null
         ] }) })
       ]
     }
   );
 }
-const Qu = [
+const th = [
   "cash",
   "bank",
   "wallet",
@@ -14567,7 +14593,7 @@ const Qu = [
   "draft",
   "loading"
 ];
-function oa(e) {
+function la(e) {
   if (e == null) return null;
   const n = String(e).replace(/[^0-9.]/g, "");
   if (!n || n === ".") return null;
@@ -14584,24 +14610,24 @@ function vc({
   ref: o,
   ...d
 }) {
-  const { hidden: m } = We(), u = m && a !== "loading", f = a === "loading", h = oa(e), b = oa(n), g = b !== null && b > 0 && h !== null && h >= 0, p = g ? Math.min(h, b) : 0, x = g ? b : 1, w = Math.round(p / x * 1e3) / 10, N = Math.max(x - p, 0), v = H(null), k = H(null);
+  const { hidden: m } = We(), u = m && a !== "loading", h = a === "loading", p = la(e), g = la(n), b = g !== null && g > 0 && p !== null && p >= 0, f = b ? Math.min(p, g) : 0, x = b ? g : 1, w = Math.round(f / x * 1e3) / 10, N = Math.max(x - f, 0), v = T(null), k = T(null);
   Le(() => {
-    const y = v.current, M = k.current;
-    if (k.current = w, !y || M === null || M === w || M <= 0 || w <= 0) {
+    const y = v.current, P = k.current;
+    if (k.current = w, !y || P === null || P === w || P <= 0 || w <= 0) {
       y && y.removeAttribute("data-fill-anim");
       return;
     }
     y.style.setProperty(
       "--mds-payment-progress-from-scale",
-      String(Math.round(M / w * 1e4) / 1e4)
+      String(Math.round(P / w * 1e4) / 1e4)
     ), y.setAttribute("data-fill-anim", "from");
-    const S = () => y.setAttribute("data-fill-anim", "settled"), P = requestAnimationFrame(() => requestAnimationFrame(S));
-    return () => cancelAnimationFrame(P);
+    const S = () => y.setAttribute("data-fill-anim", "settled"), M = requestAnimationFrame(() => requestAnimationFrame(S));
+    return () => cancelAnimationFrame(M);
   });
   const A = [
     "mds-payment-progress",
     u ? "mds-payment-progress--hidden" : "",
-    f ? "mds-payment-progress--loading" : "",
+    h ? "mds-payment-progress--loading" : "",
     r
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ t(
@@ -14612,17 +14638,17 @@ function vc({
       id: i,
       style: s,
       className: A,
-      role: u || f ? void 0 : "progressbar",
+      role: u || h ? void 0 : "progressbar",
       "aria-label": l("sr.debtProgress", {
-        paid: Me(e, { texts: ue() }).aria,
-        total: Me(n, { texts: ue() }).aria
+        paid: Me(e, { texts: he() }).aria,
+        total: Me(n, { texts: he() }).aria
       }),
-      "aria-valuenow": u || f ? void 0 : w,
-      "aria-valuemin": u || f ? void 0 : 0,
-      "aria-valuemax": u || f ? void 0 : 100,
-      "aria-busy": f || void 0,
+      "aria-valuenow": u || h ? void 0 : w,
+      "aria-valuemin": u || h ? void 0 : 0,
+      "aria-valuemax": u || h ? void 0 : 100,
+      "aria-busy": h || void 0,
       ...d,
-      children: u ? /* @__PURE__ */ t("span", { className: "mds-payment-progress-hidden mds-type-caption", children: ue().hidden }) : /* @__PURE__ */ c(J, { children: [
+      children: u ? /* @__PURE__ */ t("span", { className: "mds-payment-progress-hidden mds-type-caption", children: he().hidden }) : /* @__PURE__ */ c(J, { children: [
         /* @__PURE__ */ t("span", { className: "mds-payment-progress-track", children: /* @__PURE__ */ t(
           "span",
           {
@@ -14634,23 +14660,23 @@ function vc({
         /* @__PURE__ */ c("span", { className: "mds-payment-progress-line", children: [
           l("payment.paid"),
           " ",
-          /* @__PURE__ */ t("span", { className: "mds-payment-progress-amount", children: /* @__PURE__ */ t(be, { value: p / 1e3 }) }),
+          /* @__PURE__ */ t("span", { className: "mds-payment-progress-amount", children: /* @__PURE__ */ t(fe, { value: f / 1e3 }) }),
           " · ",
           l("payment.remaining"),
           " ",
-          /* @__PURE__ */ t("span", { className: "mds-payment-progress-amount", children: /* @__PURE__ */ t(be, { value: N / 1e3 }) })
+          /* @__PURE__ */ t("span", { className: "mds-payment-progress-amount", children: /* @__PURE__ */ t(fe, { value: N / 1e3 }) })
         ] })
       ] })
     }
   );
 }
-const Ju = [
+const nh = [
   "partial",
   "zero",
   "complete",
   "hidden"
 ];
-function eh({
+function ah({
   label: e,
   value: n,
   debt: a,
@@ -14661,11 +14687,11 @@ function eh({
   markTone: d,
   mark: m = !0,
   action: u,
-  onPress: f,
-  state: h = "idle",
-  landed: b,
-  onLandedEnd: g,
-  presence: p,
+  onPress: h,
+  state: p = "idle",
+  landed: g,
+  onLandedEnd: b,
+  presence: f,
   onPresenceEnd: x,
   className: w,
   id: N,
@@ -14673,10 +14699,10 @@ function eh({
   ref: k,
   ...A
 }) {
-  const { hidden: y } = We(), M = h === "loading", { isPressed: S, pressProps: P } = U({ onPress: f, disabled: M });
-  it(b, g);
+  const { hidden: y } = We(), P = p === "loading", { isPressed: S, pressProps: M } = W({ onPress: h, disabled: P });
+  it(g, b);
   const B = a === "owed-to-you" ? "forYou" : "againstYou";
-  if (M)
+  if (P)
     return /* @__PURE__ */ t("div", { className: "mds-debt-card mds-debt-card--loading", "aria-busy": "true", id: N, style: v, ref: k, children: /* @__PURE__ */ c("span", { className: "mds-debt-card-head", children: [
       /* @__PURE__ */ t(He, { children: /* @__PURE__ */ t(Y, { variant: "mark" }) }),
       /* @__PURE__ */ c("span", { className: "mds-debt-card-id", children: [
@@ -14685,13 +14711,13 @@ function eh({
       ] }),
       /* @__PURE__ */ t("span", { className: "mds-debt-card-end", children: /* @__PURE__ */ t(Y, { variant: "caption" }) })
     ] }) });
-  const j = [
+  const H = [
     e,
-    Me(n, { debt: B, texts: ue() }).aria,
+    Me(n, { debt: B, texts: he() }).aria,
     r,
     i !== void 0 && s !== void 0 ? l("sr.debtProgress", {
-      paid: Me(i, { texts: ue() }).aria,
-      total: Me(s, { texts: ue() }).aria
+      paid: Me(i, { texts: he() }).aria,
+      total: Me(s, { texts: he() }).aria
     }) : "",
     o === "overdue" ? l("debt.overdue") : "",
     o === "done" ? l("debt.settled") : ""
@@ -14709,23 +14735,23 @@ function eh({
       id: N,
       style: v,
       className: _,
-      "aria-label": j,
+      "aria-label": H,
       "data-ds-check": "debt-card",
-      ...st({ id: N, landed: b, presence: p }),
+      ...st({ id: N, landed: g, presence: f }),
       onAnimationEnd: ot(x),
-      ...P,
+      ...M,
       ...A,
       children: [
         /* @__PURE__ */ c("span", { className: "mds-debt-card-head", children: [
           m ? /* @__PURE__ */ t(He, { tone: d, value: e }) : null,
           /* @__PURE__ */ c("span", { className: "mds-debt-card-id", children: [
             /* @__PURE__ */ t("span", { className: "mds-type-body-strong", children: e }),
-            r ? /* @__PURE__ */ t("span", { className: "mds-type-caption", children: typeof r == "string" ? se({ text: r }) : r }) : null
+            r ? /* @__PURE__ */ t("span", { className: "mds-type-caption", children: typeof r == "string" ? de({ text: r }) : r }) : null
           ] }),
           /* @__PURE__ */ c("span", { className: "mds-debt-card-end", children: [
-            /* @__PURE__ */ t("span", { className: "mds-type-amount-row", children: /* @__PURE__ */ t(be, { value: n, debt: B }) }),
-            o === "overdue" ? /* @__PURE__ */ t(Ae, { tone: "waiting", label: l("debt.overdue") }) : null,
-            o === "done" ? /* @__PURE__ */ t(Ae, { tone: "done", label: l("debt.settled") }) : null
+            /* @__PURE__ */ t("span", { className: "mds-type-amount-row", children: /* @__PURE__ */ t(fe, { value: n, debt: B }) }),
+            o === "overdue" ? /* @__PURE__ */ t(Se, { tone: "waiting", label: l("debt.overdue") }) : null,
+            o === "done" ? /* @__PURE__ */ t(Se, { tone: "done", label: l("debt.settled") }) : null
           ] })
         ] }),
         !y && i !== void 0 && s !== void 0 && o !== "done" ? /* @__PURE__ */ t("span", { className: "mds-debt-card-progress", children: /* @__PURE__ */ t(vc, { value: i, total: s }) }) : null,
@@ -14734,7 +14760,7 @@ function eh({
     }
   );
 }
-const th = [
+const rh = [
   "forYou",
   "againstYou",
   "overdue",
@@ -14742,7 +14768,7 @@ const th = [
   "hidden",
   "loading"
 ];
-function la({
+function da({
   label: e,
   counted: n,
   value: a,
@@ -14756,12 +14782,12 @@ function la({
       /* Owner decision (REPORT-B, fix round 2): a number that cannot fit
          the card drops ONE size step (money-lg → money-md) — the digits
          themselves never break (§2.5 ق1). */
-      /* @__PURE__ */ t(be, { value: a, size: i ? "md" : "lg" })
+      /* @__PURE__ */ t(fe, { value: a, size: i ? "md" : "lg" })
     ),
     r ? /* @__PURE__ */ t(Y, { variant: "caption" }) : /* @__PURE__ */ t("span", { className: "mds-debt-summary-count mds-type-caption", children: n })
   ] });
 }
-function nh({
+function ih({
   forYou: e,
   againstYou: n,
   state: a = "idle",
@@ -14771,23 +14797,23 @@ function nh({
   ref: o,
   ...d
 }) {
-  const m = a === "loading", [u, f] = C([!1, !1]), h = H([null, null]), b = H(null), g = H(""), p = H(0), x = H(() => {
-  }), w = me(() => {
-    const k = b.current;
+  const m = a === "loading", [u, h] = C([!1, !1]), p = T([null, null]), g = T(null), b = T(""), f = T(0), x = T(() => {
+  }), w = ue(() => {
+    const k = g.current;
     if (!k || m) return;
-    const y = `${getComputedStyle(document.documentElement).fontSize}|${Math.round(k.clientWidth)}`, M = y !== g.current;
-    if (g.current = y, M) {
-      p.current = 0, f([!1, !1]), p.current < 4 && (p.current += 1, requestAnimationFrame(() => x.current()));
+    const y = `${getComputedStyle(document.documentElement).fontSize}|${Math.round(k.clientWidth)}`, P = y !== b.current;
+    if (b.current = y, P) {
+      f.current = 0, h([!1, !1]), f.current < 4 && (f.current += 1, requestAnimationFrame(() => x.current()));
       return;
     }
     let S = !1;
-    const P = [!1, !1];
-    h.current.forEach((B, j) => {
-      B && B.getBoundingClientRect().width > k.clientWidth + 1 && (P[j] = !0, S = !0);
-    }), f((B) => {
-      const j = [B[0] || P[0], B[1] || P[1]];
-      return j[0] === B[0] && j[1] === B[1] ? B : j;
-    }), S && p.current < 4 ? (p.current += 1, requestAnimationFrame(() => x.current())) : p.current = 0;
+    const M = [!1, !1];
+    p.current.forEach((B, H) => {
+      B && B.getBoundingClientRect().width > k.clientWidth + 1 && (M[H] = !0, S = !0);
+    }), h((B) => {
+      const H = [B[0] || M[0], B[1] || M[1]];
+      return H[0] === B[0] && H[1] === B[1] ? B : H;
+    }), S && f.current < 4 ? (f.current += 1, requestAnimationFrame(() => x.current())) : f.current = 0;
   }, [m]);
   Le(() => {
     x.current = w;
@@ -14798,18 +14824,18 @@ function nh({
   }, [w]);
   const N = [
     l("debt.forYou"),
-    Me(e.value, { texts: ue() }).aria,
+    Me(e.value, { texts: he() }).aria,
     e.counted
   ].join(" "), v = [
     l("debt.againstYou"),
-    Me(n.value, { texts: ue() }).aria,
+    Me(n.value, { texts: he() }).aria,
     n.counted
   ].join(" ");
   return /* @__PURE__ */ c(
     "div",
     {
       ref: (k) => {
-        b.current = k, typeof o == "function" ? o(k) : o && typeof o == "object" && (o.current = k);
+        g.current = k, typeof o == "function" ? o(k) : o && typeof o == "object" && (o.current = k);
       },
       id: i,
       style: s,
@@ -14820,7 +14846,7 @@ function nh({
       ...d,
       children: [
         /* @__PURE__ */ t(
-          la,
+          da,
           {
             label: l("debt.forYou"),
             counted: e.counted,
@@ -14828,12 +14854,12 @@ function nh({
             loading: m,
             compact: u[0],
             colRef: (k) => {
-              h.current[0] = k;
+              p.current[0] = k;
             }
           }
         ),
         /* @__PURE__ */ t(
-          la,
+          da,
           {
             label: l("debt.againstYou"),
             counted: n.counted,
@@ -14841,7 +14867,7 @@ function nh({
             loading: m,
             compact: u[1],
             colRef: (k) => {
-              h.current[1] = k;
+              p.current[1] = k;
             }
           }
         )
@@ -14849,7 +14875,7 @@ function nh({
     }
   );
 }
-const ah = [
+const sh = [
   "columns",
   "zero",
   "wrapped",
@@ -14859,7 +14885,7 @@ const ah = [
 function xc(e) {
   return l(`badge.${e}`);
 }
-function rh({
+function oh({
   label: e,
   caption: n,
   value: a,
@@ -14870,18 +14896,18 @@ function rh({
   action: d,
   onPress: m,
   state: u = "idle",
-  landed: f,
-  onLandedEnd: h,
-  presence: b,
-  onPresenceEnd: g,
-  className: p,
+  landed: h,
+  onLandedEnd: p,
+  presence: g,
+  onPresenceEnd: b,
+  className: f,
   id: x,
   style: w,
   ref: N,
   ...v
 }) {
-  const k = u === "loading", A = k || o, { isPressed: y, pressProps: M } = U({ onPress: m, disabled: A });
-  if (it(f, h), k)
+  const k = u === "loading", A = k || o, { isPressed: y, pressProps: P } = W({ onPress: m, disabled: A });
+  if (it(h, p), k)
     return /* @__PURE__ */ t("div", { className: "mds-order-card mds-order-card--loading", "aria-busy": "true", id: x, style: w, ref: N, children: /* @__PURE__ */ c("span", { className: "mds-order-card-head", children: [
       /* @__PURE__ */ t(He, { children: /* @__PURE__ */ t(Y, { variant: "mark" }) }),
       /* @__PURE__ */ c("span", { className: "mds-order-card-id", children: [
@@ -14893,16 +14919,16 @@ function rh({
   const S = [
     e,
     n,
-    a != null ? Me(a, { texts: ue() }).aria : "",
+    a != null ? Me(a, { texts: he() }).aria : "",
     r,
     s ? s.props.label ?? "" : i ? xc(i) : "",
     o ? l("badge.cancelled") : ""
-  ].filter(Boolean).join(l("sr.listSeparator")), P = [
+  ].filter(Boolean).join(l("sr.listSeparator")), M = [
     "mds-card-shell",
     "mds-order-card",
     y ? "mds-card-shell--pressed" : "",
     o ? "mds-order-card--cancelled" : "",
-    p
+    f
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ c(
     "button",
@@ -14911,13 +14937,13 @@ function rh({
       type: "button",
       id: x,
       style: w,
-      className: P,
+      className: M,
       "aria-label": S,
       "data-ds-check": "order-card",
-      ...st({ id: x, landed: f, presence: b }),
-      onAnimationEnd: ot(g),
+      ...st({ id: x, landed: h, presence: g }),
+      onAnimationEnd: ot(b),
       disabled: A || void 0,
-      ...M,
+      ...P,
       ...v,
       children: [
         /* @__PURE__ */ c("span", { className: "mds-order-card-head", children: [
@@ -14926,19 +14952,19 @@ function rh({
             /* @__PURE__ */ t("span", { className: "mds-order-card-title mds-type-body-strong", children: e }),
             n ? /* @__PURE__ */ t("span", { className: "mds-object-row-caption mds-type-caption", children: n }) : null
           ] }),
-          a !== void 0 ? /* @__PURE__ */ t("span", { className: "mds-type-amount-row", children: /* @__PURE__ */ t(be, { value: a }) }) : null
+          a !== void 0 ? /* @__PURE__ */ t("span", { className: "mds-type-amount-row", children: /* @__PURE__ */ t(fe, { value: a }) }) : null
         ] }),
         r || i || s ? /* @__PURE__ */ c("span", { className: "mds-order-card-time", children: [
-          r ? /* @__PURE__ */ t("span", { className: "mds-order-card-time-icon", "aria-hidden": "true", children: /* @__PURE__ */ t(Sn, { size: 16 }) }) : null,
-          /* @__PURE__ */ t("span", { children: typeof r == "string" ? se({ text: r }) : r }),
-          s ? /* @__PURE__ */ t("span", { className: "mds-order-card-time-badge", children: s }) : i ? /* @__PURE__ */ t("span", { className: "mds-order-card-time-badge", children: /* @__PURE__ */ t(Ae, { tone: i }) }) : null
+          r ? /* @__PURE__ */ t("span", { className: "mds-order-card-time-icon", "aria-hidden": "true", children: /* @__PURE__ */ t(Pn, { size: 16 }) }) : null,
+          /* @__PURE__ */ t("span", { children: typeof r == "string" ? de({ text: r }) : r }),
+          s ? /* @__PURE__ */ t("span", { className: "mds-order-card-time-badge", children: s }) : i ? /* @__PURE__ */ t("span", { className: "mds-order-card-time-badge", children: /* @__PURE__ */ t(Se, { tone: i }) }) : null
         ] }) : null,
         !o && d ? /* @__PURE__ */ t("span", { className: "mds-order-card-action", children: d }) : null
       ]
     }
   );
 }
-const ih = [
+const lh = [
   "moment",
   "duration",
   "cancelled",
@@ -14953,7 +14979,7 @@ function wc(e, n, a) {
   const r = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4], i = n < 3 ? e - 1 : e;
   return (i + Math.floor(i / 4) - Math.floor(i / 100) + Math.floor(i / 400) + r[n - 1] + a) % 7;
 }
-function sh({
+function dh({
   items: e,
   value: n,
   today: a,
@@ -14964,20 +14990,20 @@ function sh({
   className: d,
   id: m,
   style: u,
-  ref: f,
-  ...h
+  ref: h,
+  ...p
 }) {
-  const b = o === "loading";
+  const g = o === "loading";
   return /* @__PURE__ */ c(
     "div",
     {
-      ref: f,
+      ref: h,
       id: m,
       style: u,
       role: "radiogroup",
       className: ["mds-week-strip", s ? "mds-week-strip--manage" : "", d].filter(Boolean).join(" "),
       "data-ds-check": "week-strip",
-      ...h,
+      ...p,
       children: [
         s ? (
           /* MANAGE 3.9: the tracker header — a touch-min row on surface
@@ -14999,7 +15025,7 @@ function sh({
                 className: "mds-week-strip-header-month mds-type-label-strong",
                 "aria-label": s.monthSr ?? s.monthLabel,
                 onClick: s.onMonthPress,
-                children: se({ text: s.monthLabel })
+                children: de({ text: s.monthLabel })
               }
             ),
             /* @__PURE__ */ t(
@@ -15023,11 +15049,11 @@ function sh({
             )
           ] })
         ) : null,
-        e.map((g) => {
-          const p = yc(g.date);
-          if (!p) return null;
-          const x = wc(p.y, p.m, p.d), w = n === g.date, N = a === g.date, v = g.items ?? 0, k = l(`day.${x}`) ?? String(x), A = l(`month.${p.m}`) ?? String(p.m), y = [
-            `${k} ${p.d} ${A}`,
+        e.map((b) => {
+          const f = yc(b.date);
+          if (!f) return null;
+          const x = wc(f.y, f.m, f.d), w = n === b.date, N = a === b.date, v = b.items ?? 0, k = l(`day.${x}`) ?? String(x), A = l(`month.${f.m}`) ?? String(f.m), y = [
+            `${k} ${f.d} ${A}`,
             N ? l("sr.weekStripToday") : "",
             v > 0 ? l("sr.weekStripItems", { counted: v }) : ""
           ].filter(Boolean).join(l("sr.listSeparator"));
@@ -15043,26 +15069,26 @@ function sh({
                 w ? "mds-week-strip-day--selected" : "",
                 N ? "mds-week-strip-day--today" : ""
               ].filter(Boolean).join(" "),
-              disabled: b || void 0,
-              onClick: () => i?.(g.date),
+              disabled: g || void 0,
+              onClick: () => i?.(b.date),
               children: [
                 /* @__PURE__ */ t("span", { className: "mds-week-strip-name mds-type-micro", children: k }),
-                /* @__PURE__ */ t("span", { className: "mds-week-strip-mark", children: p.d }),
-                !b && v > 0 ? /* @__PURE__ */ t("span", { className: "mds-week-strip-dots", "aria-hidden": "true", children: s ? (
+                /* @__PURE__ */ t("span", { className: "mds-week-strip-mark", children: f.d }),
+                !g && v > 0 ? /* @__PURE__ */ t("span", { className: "mds-week-strip-dots", "aria-hidden": "true", children: s ? (
                   /* MANAGE 3.9: ONE dot under the day, no count — however
                      many orders the day carries (ن-خ25's dots). */
                   /* @__PURE__ */ t("span", { className: "mds-week-strip-dot" })
-                ) : v <= 3 ? Array.from({ length: v }, (M, S) => /* @__PURE__ */ t("span", { className: "mds-week-strip-dot" }, S)) : /* @__PURE__ */ t("span", { className: "mds-week-strip-count mds-type-micro", children: v }) }) : /* @__PURE__ */ t("span", { className: "mds-week-strip-dots", "aria-hidden": "true" })
+                ) : v <= 3 ? Array.from({ length: v }, (P, S) => /* @__PURE__ */ t("span", { className: "mds-week-strip-dot" }, S)) : /* @__PURE__ */ t("span", { className: "mds-week-strip-count mds-type-micro", children: v }) }) : /* @__PURE__ */ t("span", { className: "mds-week-strip-dots", "aria-hidden": "true" })
               ]
             },
-            g.date
+            b.date
           );
         })
       ]
     }
   );
 }
-const oh = [
+const ch = [
   "plain",
   "todaySelected",
   "dots",
@@ -15076,7 +15102,7 @@ const dt = 64;
 function Ac(e) {
   return br({ h: e, m: 0 });
 }
-function lh({
+function mh({
   items: e,
   min: n = 8,
   max: a = 20,
@@ -15088,33 +15114,33 @@ function lh({
   ref: m,
   ...u
 }) {
-  const f = i === "loading", h = Array.from({ length: Math.max(0, a - n) }, (x, w) => n + w), b = (x) => (x / 60 - n) * dt;
-  if (!f && e.length === 0)
+  const h = i === "loading", p = Array.from({ length: Math.max(0, a - n) }, (x, w) => n + w), g = (x) => (x / 60 - n) * dt;
+  if (!h && e.length === 0)
     return /* @__PURE__ */ t("span", { className: "mds-day-timeline-empty mds-type-body", children: l("agenda.emptyDay") });
-  const g = [...e].sort((x, w) => x.hour * 60 + (x.startMinutes ?? 0) - (w.hour * 60 + (w.startMinutes ?? 0))), p = [];
-  return g.forEach((x, w) => {
-    const N = x.hour * 60 + (x.startMinutes ?? 0), v = x.minutes ? N + x.minutes : N, k = p.find((A) => N < A.end && v > A.start);
-    k ? (k.items.push(w), k.end = Math.max(k.end, v)) : p.push({ start: N, end: v, items: [w] });
+  const b = [...e].sort((x, w) => x.hour * 60 + (x.startMinutes ?? 0) - (w.hour * 60 + (w.startMinutes ?? 0))), f = [];
+  return b.forEach((x, w) => {
+    const N = x.hour * 60 + (x.startMinutes ?? 0), v = x.minutes ? N + x.minutes : N, k = f.find((A) => N < A.end && v > A.start);
+    k ? (k.items.push(w), k.end = Math.max(k.end, v)) : f.push({ start: N, end: v, items: [w] });
   }), /* @__PURE__ */ c(
     "div",
     {
       ref: m,
       id: o,
       style: d,
-      className: ["mds-day-timeline", f ? "mds-day-timeline--loading" : "", s].filter(Boolean).join(" "),
+      className: ["mds-day-timeline", h ? "mds-day-timeline--loading" : "", s].filter(Boolean).join(" "),
       "data-ds-check": "day-timeline",
       ...u,
       children: [
-        /* @__PURE__ */ t("div", { className: "mds-day-timeline-hours", "aria-hidden": "true", children: h.map((x) => /* @__PURE__ */ t("div", { className: "mds-day-timeline-hour", children: se({ text: Ac(x) }) }, x)) }),
+        /* @__PURE__ */ t("div", { className: "mds-day-timeline-hours", "aria-hidden": "true", children: p.map((x) => /* @__PURE__ */ t("div", { className: "mds-day-timeline-hour", children: de({ text: Ac(x) }) }, x)) }),
         /* @__PURE__ */ t(
           "div",
           {
             className: "mds-day-timeline-area",
             role: "list",
             "aria-label": l("sr.timelineItems"),
-            style: { height: h.length * dt },
-            children: f ? /* @__PURE__ */ t("span", { className: "mds-day-timeline-block mds-day-timeline-block--neutral", style: { insetBlockStart: dt, insetInline: 0, height: dt * 1.5 }, children: /* @__PURE__ */ t(Y, { variant: "body" }) }) : /* @__PURE__ */ c(J, { children: [
-              p.map((x) => {
+            style: { height: p.length * dt },
+            children: h ? /* @__PURE__ */ t("span", { className: "mds-day-timeline-block mds-day-timeline-block--neutral", style: { insetBlockStart: dt, insetInline: 0, height: dt * 1.5 }, children: /* @__PURE__ */ t(Y, { variant: "body" }) }) : /* @__PURE__ */ c(J, { children: [
+              f.map((x) => {
                 const w = 100 / x.items.length;
                 return /* @__PURE__ */ t(
                   "div",
@@ -15123,11 +15149,11 @@ function lh({
                     style: {
                       insetInlineStart: 0,
                       width: "100%",
-                      top: b(x.start),
+                      top: g(x.start),
                       height: Math.max(x.end - x.start, 0) * (dt / 60)
                     },
                     children: x.items.map((N, v) => {
-                      const k = g[N], A = k.hour * 60 + (k.startMinutes ?? 0), y = k.minutes ? A + k.minutes : A, M = [
+                      const k = b[N], A = k.hour * 60 + (k.startMinutes ?? 0), y = k.minutes ? A + k.minutes : A, P = [
                         k.time,
                         k.label,
                         k.tone && k.tone !== "neutral" ? Nc(k.tone) : ""
@@ -15137,7 +15163,7 @@ function lh({
                         {
                           type: "button",
                           role: "listitem",
-                          "aria-label": M,
+                          "aria-label": P,
                           className: [
                             "mds-day-timeline-block",
                             `mds-day-timeline-block--${k.tone ?? "neutral"}`
@@ -15148,7 +15174,7 @@ function lh({
                                m24 passes because siblings in one horizontal
                                band are same-duration only when the app says so
                                — mixed heights here are the data, not the row. */
-                            top: b(A) - b(x.start),
+                            top: g(A) - g(x.start),
                             insetInlineStart: `${v * w}%`,
                             width: `calc(${w}% - ${v === 0 ? 0 : 4}px)`,
                             height: Math.max((y - A) * (dt / 60), 32)
@@ -15156,7 +15182,7 @@ function lh({
                           onClick: () => k.onPress?.(),
                           children: [
                             /* @__PURE__ */ t("span", { className: "mds-day-timeline-block-title mds-type-label-strong mds-truncate", children: k.label }),
-                            /* @__PURE__ */ t("span", { className: "mds-day-timeline-block-time", children: k.time ? se({ text: k.time }) : null })
+                            /* @__PURE__ */ t("span", { className: "mds-day-timeline-block-time", children: k.time ? de({ text: k.time }) : null })
                           ]
                         },
                         N
@@ -15165,10 +15191,10 @@ function lh({
                         {
                           type: "button",
                           role: "listitem",
-                          "aria-label": M,
+                          "aria-label": P,
                           className: "mds-day-timeline-moment",
                           style: {
-                            top: b(A) - b(x.start),
+                            top: g(A) - g(x.start),
                             insetInlineStart: `${v * w}%`,
                             maxWidth: `${w}%`
                           },
@@ -15176,7 +15202,7 @@ function lh({
                           children: [
                             /* @__PURE__ */ t("span", { className: "mds-day-timeline-moment-dot", "aria-hidden": "true" }),
                             /* @__PURE__ */ c("span", { className: "mds-day-timeline-moment-chip", children: [
-                              k.time ? /* @__PURE__ */ t(J, { children: se({ text: `${k.time} · ` }) }) : null,
+                              k.time ? /* @__PURE__ */ t(J, { children: de({ text: `${k.time} · ` }) }) : null,
                               k.label
                             ] })
                           ]
@@ -15188,7 +15214,7 @@ function lh({
                   x.start
                 );
               }),
-              r !== void 0 && r >= n * 60 && r <= a * 60 ? /* @__PURE__ */ t("div", { className: "mds-day-timeline-now", style: { top: b(r) }, "aria-hidden": "true", children: /* @__PURE__ */ t("span", { className: "mds-day-timeline-now-dot" }) }) : null
+              r !== void 0 && r >= n * 60 && r <= a * 60 ? /* @__PURE__ */ t("div", { className: "mds-day-timeline-now", style: { top: g(r) }, "aria-hidden": "true", children: /* @__PURE__ */ t("span", { className: "mds-day-timeline-now-dot" }) }) : null
             ] })
           }
         )
@@ -15196,7 +15222,7 @@ function lh({
     }
   );
 }
-const dh = [
+const uh = [
   "duration",
   "moment",
   "overlap",
@@ -15204,7 +15230,7 @@ const dh = [
   "empty",
   "loading"
 ];
-function ch({
+function hh({
   items: e,
   headerFormat: n = "legacy",
   pinned: a,
@@ -15215,22 +15241,22 @@ function ch({
   state: d = "idle",
   className: m,
   id: u,
-  style: f,
-  ref: h,
-  ...b
+  style: h,
+  ref: p,
+  ...g
 }) {
-  const g = d === "loading", p = e.filter((k) => k.rows.length > 0), x = H(null), [w, N] = C(!1);
+  const b = d === "loading", f = e.filter((k) => k.rows.length > 0), x = T(null), [w, N] = C(!1);
   Le(() => {
     const k = x.current;
     if (!k) return;
     const A = () => {
-      const M = k.scrollHeight > k.clientHeight + 1;
-      N((S) => S === M ? S : M);
+      const P = k.scrollHeight > k.clientHeight + 1;
+      N((S) => S === P ? S : P);
     };
     if (A(), typeof ResizeObserver > "u") return;
     const y = new ResizeObserver(A);
-    return y.observe(k), Array.from(k.children).forEach((M) => y.observe(M)), () => y.disconnect();
-  }, [p.length, g]), G(() => {
+    return y.observe(k), Array.from(k.children).forEach((P) => y.observe(P)), () => y.disconnect();
+  }, [f.length, b]), X(() => {
     if (!r || !x.current) return;
     const k = x.current.querySelector(
       `[data-agenda-date="${r}"]`
@@ -15240,14 +15266,14 @@ function ch({
   const v = () => {
     !i || !x.current || x.current.scrollTop < x.current.clientHeight && i();
   };
-  return g ? /* @__PURE__ */ t("div", { className: "mds-agenda-list mds-agenda-list--loading", "aria-busy": "true", id: u, style: f, ref: h, ...b, children: [0, 1].map((k) => /* @__PURE__ */ c("div", { className: "mds-agenda-list-group", children: [
+  return b ? /* @__PURE__ */ t("div", { className: "mds-agenda-list mds-agenda-list--loading", "aria-busy": "true", id: u, style: h, ref: p, ...g, children: [0, 1].map((k) => /* @__PURE__ */ c("div", { className: "mds-agenda-list-group", children: [
     /* @__PURE__ */ t("span", { children: /* @__PURE__ */ t(Y, { variant: "caption" }) }),
     /* @__PURE__ */ c(Be, { children: [
       /* @__PURE__ */ t(Ke, { label: "…", leading: /* @__PURE__ */ t(Y, { variant: "mark" }), value: /* @__PURE__ */ t(Y, { variant: "caption" }) }),
       /* @__PURE__ */ t(Ke, { label: "…", leading: /* @__PURE__ */ t(Y, { variant: "mark" }), value: /* @__PURE__ */ t(Y, { variant: "caption" }) })
     ] })
-  ] }, k)) }) : p.length === 0 ? /* @__PURE__ */ t(
-    Hn,
+  ] }, k)) }) : f.length === 0 ? /* @__PURE__ */ t(
+    Tn,
     {
       label: l("agenda.emptyAll"),
       icon: /* @__PURE__ */ t(qt, { size: 24 })
@@ -15255,12 +15281,12 @@ function ch({
   ) : /* @__PURE__ */ c(
     "div",
     {
-      ref: h,
+      ref: p,
       id: u,
-      style: f,
+      style: h,
       className: ["mds-agenda-list", n === "numeric" ? "mds-agenda-list--numeric" : "", m].filter(Boolean).join(" "),
       "data-ds-check": "agenda-list",
-      ...b,
+      ...g,
       children: [
         a,
         /* @__PURE__ */ t(
@@ -15269,12 +15295,12 @@ function ch({
             className: ["mds-agenda-list-scroll", w ? "mds-agenda-list-scroll--scrolls" : ""].filter(Boolean).join(" "),
             ref: x,
             onScroll: v,
-            children: p.map((k) => /* @__PURE__ */ c("div", { className: "mds-agenda-list-group", "data-agenda-date": k.label, children: [
+            children: f.map((k) => /* @__PURE__ */ c("div", { className: "mds-agenda-list-group", "data-agenda-date": k.label, children: [
               /* @__PURE__ */ t("h4", { className: "mds-agenda-list-heading", children: /* @__PURE__ */ c("span", { children: [
                 typeof k.label == "string" && o && k.label.startsWith(o) ? /* @__PURE__ */ c(J, { children: [
                   /* @__PURE__ */ t("span", { className: "mds-agenda-list-hl", children: o }),
-                  se({ text: k.label.slice(o.length) })
-                ] }) : se({ text: k.label }),
+                  de({ text: k.label.slice(o.length) })
+                ] }) : de({ text: k.label }),
                 /* @__PURE__ */ c("span", { className: "mds-agenda-list-count mds-type-caption", children: [
                   l("sr.listSeparator"),
                   k.rows.length
@@ -15286,7 +15312,7 @@ function ch({
                   label: A.label,
                   caption: A.caption,
                   value: /* @__PURE__ */ t("bdi", { dir: "ltr", children: A.time }),
-                  trailing: A.badge ?? (A.tone ? /* @__PURE__ */ t(Ae, { tone: A.tone }) : void 0),
+                  trailing: A.badge ?? (A.tone ? /* @__PURE__ */ t(Se, { tone: A.tone }) : void 0),
                   onPress: A.onPress,
                   leading: s === !1 ? !1 : A.label
                 },
@@ -15299,13 +15325,13 @@ function ch({
     }
   );
 }
-const mh = [
+const ph = [
   "multiDay",
   "singleDay",
   "empty",
   "loading"
 ];
-function uh({
+function fh({
   items: e,
   value: n,
   step: a,
@@ -15317,8 +15343,8 @@ function uh({
   ref: m,
   ...u
 }) {
-  const f = i === "loading", h = e.some((b) => b.slots.length > 0);
-  return !f && !h ? /* @__PURE__ */ t("span", { className: "mds-slot-picker-empty mds-type-body", children: l("slot.empty") }) : /* @__PURE__ */ t(
+  const h = i === "loading", p = e.some((g) => g.slots.length > 0);
+  return !h && !p ? /* @__PURE__ */ t("span", { className: "mds-slot-picker-empty mds-type-body", children: l("slot.empty") }) : /* @__PURE__ */ t(
     "div",
     {
       ref: m,
@@ -15327,41 +15353,41 @@ function uh({
       className: ["mds-slot-picker", s].filter(Boolean).join(" "),
       "data-ds-check": "slot-picker",
       ...u,
-      children: e.map((b) => /* @__PURE__ */ c("div", { className: "mds-slot-picker-group", children: [
-        /* @__PURE__ */ t("p", { className: "mds-slot-picker-group-label", children: b.label }),
-        f ? /* @__PURE__ */ t("div", { className: "mds-slot-picker-grid", "aria-hidden": "true", children: Array.from({ length: 3 }, (g, p) => /* @__PURE__ */ t(Y, { variant: "caption" }, p)) }) : /* @__PURE__ */ t("div", { className: "mds-slot-picker-grid", role: "radiogroup", "aria-label": b.label, children: b.slots.map((g) => {
-          const p = b.disabled?.includes(g) ?? !1, x = n === g;
+      children: e.map((g) => /* @__PURE__ */ c("div", { className: "mds-slot-picker-group", children: [
+        /* @__PURE__ */ t("p", { className: "mds-slot-picker-group-label", children: g.label }),
+        h ? /* @__PURE__ */ t("div", { className: "mds-slot-picker-grid", "aria-hidden": "true", children: Array.from({ length: 3 }, (b, f) => /* @__PURE__ */ t(Y, { variant: "caption" }, f)) }) : /* @__PURE__ */ t("div", { className: "mds-slot-picker-grid", role: "radiogroup", "aria-label": g.label, children: g.slots.map((b) => {
+          const f = g.disabled?.includes(b) ?? !1, x = n === b;
           return /* @__PURE__ */ t(
             "button",
             {
               type: "button",
               role: "radio",
               "aria-checked": x,
-              "aria-label": p ? `${g} ${l("sr.slotUnavailable")}` : g,
-              disabled: p,
+              "aria-label": f ? `${b} ${l("sr.slotUnavailable")}` : b,
+              disabled: f,
               className: ["mds-slot-picker-slot", x ? "mds-slot-picker-slot--selected" : ""].filter(Boolean).join(" "),
-              onClick: () => r(g),
-              children: /* @__PURE__ */ t("bdi", { dir: "ltr", children: g })
+              onClick: () => r(b),
+              children: /* @__PURE__ */ t("bdi", { dir: "ltr", children: b })
             },
-            g
+            b
           );
         }) })
-      ] }, b.label))
+      ] }, g.label))
     }
   );
 }
-const hh = [
+const gh = [
   "groups",
   "selected",
   "unavailable",
   "empty",
   "loading"
 ], Sc = Math.max(
-  we.track.fill,
-  we.track["dot-delay"] + we.track.dot,
-  we.track["text-delay"] + we.track.text
-), Pc = we.duration.sm;
-function da({
+  Ne.track.fill,
+  Ne.track["dot-delay"] + Ne.track.dot,
+  Ne.track["text-delay"] + Ne.track.text
+), Pc = Ne.duration.sm;
+function ca({
   items: e,
   current: n,
   fillFrom: a
@@ -15397,7 +15423,7 @@ function da({
     );
   }) });
 }
-function ph({
+function bh({
   items: e,
   value: n,
   className: a,
@@ -15410,20 +15436,20 @@ function ph({
     l("sr.statusTrackStages"),
     l("sr.statusTrackStep", { n: d + 1, m: e.length }),
     m
-  ].join(l("sr.listSeparator")), [f, h] = C(null), [b, g] = C(null), p = e[d]?.tone, x = `${d}|${p ?? ""}|${e.map((N) => `${N.label}|${N.tone ?? ""}`).join("§")}`;
-  if (f === null || f.sig !== x) {
-    const N = (b?.key ?? 0) + 1, v = f !== null && d > f.value && p !== "problem" && p !== "neutral", k = f === null ? null : v ? { kind: "advance", from: f.value, key: N } : (
+  ].join(l("sr.listSeparator")), [h, p] = C(null), [g, b] = C(null), f = e[d]?.tone, x = `${d}|${f ?? ""}|${e.map((N) => `${N.label}|${N.tone ?? ""}`).join("§")}`;
+  if (h === null || h.sig !== x) {
+    const N = (g?.key ?? 0) + 1, v = h !== null && d > h.value && f !== "problem" && f !== "neutral", k = h === null ? null : v ? { kind: "advance", from: h.value, key: N } : (
       // the settle keeps the previous paint for the crossfade's
       // out-half: the old current on the items it was painted with.
-      { kind: "settle", from: f.value, items: f.items, key: N }
+      { kind: "settle", from: h.value, items: h.items, key: N }
     );
-    h({ sig: x, value: d, tone: p, items: e }), k !== null ? g(k) : b !== null && g(null);
+    p({ sig: x, value: d, tone: f, items: e }), k !== null ? b(k) : g !== null && b(null);
   }
-  return G(() => {
-    if (!b) return;
-    const N = b.kind === "advance" ? Sc : Pc, v = window.setTimeout(() => g(null), N + 80);
+  return X(() => {
+    if (!g) return;
+    const N = g.kind === "advance" ? Sc : Pc, v = window.setTimeout(() => b(null), N + 80);
     return () => window.clearTimeout(v);
-  }, [b]), /* @__PURE__ */ c(
+  }, [g]), /* @__PURE__ */ c(
     "div",
     {
       ref: s,
@@ -15433,27 +15459,27 @@ function ph({
       "aria-label": u,
       className: ["mds-status-track", a].filter(Boolean).join(" "),
       "data-ds-check": "status-track",
-      "data-ds-track": b ? b.kind === "advance" ? "advancing" : "settling" : void 0,
+      "data-ds-track": g ? g.kind === "advance" ? "advancing" : "settling" : void 0,
       ...o,
       children: [
-        b?.kind === "settle" ? /* @__PURE__ */ t("div", { className: "mds-status-track-settle-old", "aria-hidden": "true", children: /* @__PURE__ */ t(da, { items: b.items, current: b.from }) }) : null,
+        g?.kind === "settle" ? /* @__PURE__ */ t("div", { className: "mds-status-track-settle-old", "aria-hidden": "true", children: /* @__PURE__ */ t(ca, { items: g.items, current: g.from }) }) : null,
         /* @__PURE__ */ t(
-          da,
+          ca,
           {
             items: e,
             current: d,
-            fillFrom: b?.kind === "advance" ? b.from : void 0
+            fillFrom: g?.kind === "advance" ? g.from : void 0
           }
         )
       ]
     }
   );
 }
-const fh = ["early", "mid", "last", "problem"];
+const kh = ["early", "mid", "last", "problem"];
 function Bt(e) {
   return `+962${e.replace(/[^\d]/g, "").replace(/^0/, "")}`;
 }
-function ca(e, n) {
+function ma(e, n) {
   const a = `https://wa.me/${e.replace("+", "")}`;
   if (!n) return a;
   const r = encodeURIComponent(n).slice(0, 1e3);
@@ -15470,11 +15496,11 @@ function Mc({
   whatsAppLabel: d,
   channels: m = "both",
   canCall: u = !0,
-  placement: f = "inline",
-  primaryChannel: h,
-  status: b,
-  disabled: g = !1,
-  numberLine: p = "top",
+  placement: h = "inline",
+  primaryChannel: p,
+  status: g,
+  disabled: b = !1,
+  numberLine: f = "top",
   onBeforeOpen: x,
   className: w,
   id: N,
@@ -15482,7 +15508,7 @@ function Mc({
   ref: k,
   ...A
 }) {
-  const y = Bt(e), [M, S] = C(!1), [P, B] = C(!1), [j, _] = C(null), [I, F] = C(null), [D, O] = C(!1), z = async () => {
+  const y = Bt(e), [P, S] = C(!1), [M, B] = C(!1), [H, _] = C(null), [F, V] = C(null), [G, E] = C(!1), q = async () => {
     try {
       await navigator.clipboard.writeText(e.replace(/[^\d]/g, ""));
     } catch {
@@ -15509,51 +15535,51 @@ function Mc({
         ]
       }
     );
-  const $ = I ? Bt(I) : y, T = j !== null, V = D ? { text: l("contact.numberError"), icon: null } : b ?? null, X = (oe) => (he) => {
-    !x || I || (he.preventDefault(), _(oe), O(!1), x().then((ce) => {
-      F(ce), _(null);
-      const ae = oe === "call" ? `tel:${Bt(ce)}` : ca(Bt(ce), o);
-      window.open(ae, oe === "whatsapp" ? "_blank" : "_self");
+  const j = F ? Bt(F) : y, Z = H !== null, I = G ? { text: l("contact.numberError"), icon: null } : g ?? null, U = (se) => (ce) => {
+    !x || F || (ce.preventDefault(), _(se), E(!1), x().then((be) => {
+      V(be), _(null);
+      const re = se === "call" ? `tel:${Bt(be)}` : ma(Bt(be), o);
+      window.open(re, se === "whatsapp" ? "_blank" : "_self");
     }).catch(() => {
-      _(null), O(!0);
+      _(null), E(!0);
     }));
-  }, re = /* @__PURE__ */ c(
+  }, ne = /* @__PURE__ */ c(
     "a",
     {
       className: [
         "mds-button",
-        h === "call" ? "mds-button--primary" : "mds-button--secondary",
+        p === "call" ? "mds-button--primary" : "mds-button--secondary",
         "mds-button--sm",
         "mds-contact-bar-link"
       ].join(" "),
-      href: u ? `tel:${$}` : void 0,
+      href: u ? `tel:${j}` : void 0,
       role: u ? void 0 : "button",
-      onClick: u ? X("call") : (oe) => {
-        oe.preventDefault(), B(!0);
+      onClick: u ? U("call") : (se) => {
+        se.preventDefault(), B(!0);
       },
-      "aria-disabled": g || T ? "true" : void 0,
-      "aria-busy": j === "call" ? "true" : void 0,
+      "aria-disabled": b || Z ? "true" : void 0,
+      "aria-busy": H === "call" ? "true" : void 0,
       "aria-label": l("sr.contactCall", { name: n }),
       children: [
         /* @__PURE__ */ t("span", { className: "mds-contact-bar-icon", "aria-hidden": "true", children: /* @__PURE__ */ t(gs, { size: 20 }) }),
         l("contact.call")
       ]
     }
-  ), te = /* @__PURE__ */ c(
+  ), K = /* @__PURE__ */ c(
     "a",
     {
       className: [
         "mds-button",
-        h === "whatsapp" ? "mds-button--primary" : "mds-button--secondary",
+        p === "whatsapp" ? "mds-button--primary" : "mds-button--secondary",
         "mds-button--sm",
         "mds-contact-bar-link"
       ].join(" "),
-      href: ca($, o),
+      href: ma(j, o),
       target: "_blank",
       rel: "noreferrer",
-      onClick: X("whatsapp"),
-      "aria-disabled": g || T ? "true" : void 0,
-      "aria-busy": j === "whatsapp" ? "true" : void 0,
+      onClick: U("whatsapp"),
+      "aria-disabled": b || Z ? "true" : void 0,
+      "aria-busy": H === "whatsapp" ? "true" : void 0,
       "aria-label": l("sr.contactWhatsapp", { name: n }),
       children: [
         /* @__PURE__ */ t("span", { className: "mds-contact-bar-icon", "aria-hidden": "true", children: /* @__PURE__ */ t(ks, { size: 20 }) }),
@@ -15571,57 +15597,57 @@ function Mc({
         "mds-contact-bar",
         a === "large" ? "mds-contact-bar--large" : "",
         m === "call" ? "mds-contact-bar--call-only" : "",
-        f === "sticky" ? "mds-contact-bar--sticky" : "",
+        h === "sticky" ? "mds-contact-bar--sticky" : "",
         w
       ].filter(Boolean).join(" "),
       "data-ds-check": "contact-bar",
       ...A,
       children: [
-        V ? (
+        I ? (
           /* 2.1.7: the status line above the buttons — icon 16
               text-secondary, 4, caption ≤2 lines, then space-8. The
               fetch-error sentence replaces the app's line (the buttons
               returned, the reason rides the same line). */
           /* @__PURE__ */ c("p", { className: "mds-contact-bar-status", children: [
-            V.icon ? /* @__PURE__ */ t("span", { className: "mds-contact-bar-status-icon", "aria-hidden": "true", children: V.icon }) : null,
-            /* @__PURE__ */ t("span", { className: "mds-type-caption", children: V.text })
+            I.icon ? /* @__PURE__ */ t("span", { className: "mds-contact-bar-status-icon", "aria-hidden": "true", children: I.icon }) : null,
+            /* @__PURE__ */ t("span", { className: "mds-type-caption", children: I.text })
           ] })
         ) : null,
-        s && p === "top" ? /* @__PURE__ */ c("div", { className: "mds-contact-bar-number", children: [
-          /* @__PURE__ */ t("span", { className: "mds-contact-bar-number-text mds-type-body-strong", children: se({ text: e }) }),
+        s && f === "top" ? /* @__PURE__ */ c("div", { className: "mds-contact-bar-number", children: [
+          /* @__PURE__ */ t("span", { className: "mds-contact-bar-number-text mds-type-body-strong", children: de({ text: e }) }),
           /* @__PURE__ */ t(
             "button",
             {
               type: "button",
               className: "mds-contact-bar-copy",
-              onClick: z,
+              onClick: q,
               "aria-label": l("contact.copyNumber", { name: n }),
               "data-ds-check": "contact-copy",
-              children: M ? /* @__PURE__ */ t($e, { size: 20, "aria-hidden": "true" }) : /* @__PURE__ */ t($n, { size: 20, "aria-hidden": "true" })
+              children: P ? /* @__PURE__ */ t($e, { size: 20, "aria-hidden": "true" }) : /* @__PURE__ */ t(Vn, { size: 20, "aria-hidden": "true" })
             }
           ),
-          M ? /* @__PURE__ */ t("span", { role: "status", className: "mds-contact-bar-copied mds-type-caption", children: l("contact.copied") }) : null
+          P ? /* @__PURE__ */ t("span", { role: "status", className: "mds-contact-bar-copied mds-type-caption", children: l("contact.copied") }) : null
         ] }) : null,
-        /* @__PURE__ */ t("div", { className: "mds-contact-bar-row", children: m === "call" ? re : h === "whatsapp" ? (
+        /* @__PURE__ */ t("div", { className: "mds-contact-bar-row", children: m === "call" ? ne : p === "whatsapp" ? (
           /* 2.1.7 ق2: the primary channel's button is first and filled */
           /* @__PURE__ */ c(J, { children: [
-            te,
-            re
+            K,
+            ne
           ] })
-        ) : h === "call" ? /* @__PURE__ */ c(J, { children: [
-          re,
-          te
+        ) : p === "call" ? /* @__PURE__ */ c(J, { children: [
+          ne,
+          K
         ] }) : d ? (
           /* 2.3.1 order rule: a custom WhatsApp label comes FIRST */
           /* @__PURE__ */ c(J, { children: [
-            te,
-            re
+            K,
+            ne
           ] })
         ) : /* @__PURE__ */ c(J, { children: [
-          re,
-          te
+          ne,
+          K
         ] }) }),
-        s && p === "bottom" ? (
+        s && f === "bottom" ? (
           /* 2.1.7 (M-09): the compact number line UNDER the pair —
               space-12 above it; a 24-visible row (the number
               caption-strong bdi + the copy text button (sm) with copy 16); the
@@ -15630,26 +15656,26 @@ function Mc({
               copying: SelectedIcon (check-draw), no Toast, «نُسخ الرقم»
               announced politely. */
           /* @__PURE__ */ c("div", { className: "mds-contact-bar-number mds-contact-bar-number--bottom", children: [
-            /* @__PURE__ */ t("span", { className: "mds-contact-bar-number-text mds-type-caption-strong", dir: "ltr", children: I ?? e }),
+            /* @__PURE__ */ t("span", { className: "mds-contact-bar-number-text mds-type-caption-strong", dir: "ltr", children: F ?? e }),
             /* @__PURE__ */ c(
-              ke,
+              ve,
               {
                 variant: "text",
                 size: "sm",
                 className: "mds-contact-bar-number-copy",
                 "aria-label": l("contact.copyNumber", { name: n }),
-                onPress: z,
+                onPress: q,
                 children: [
-                  /* @__PURE__ */ t("span", { className: "mds-contact-bar-status-icon", "aria-hidden": "true", children: M ? /* @__PURE__ */ t($e, { size: 16 }) : /* @__PURE__ */ t($n, { size: 16 }) }),
+                  /* @__PURE__ */ t("span", { className: "mds-contact-bar-status-icon", "aria-hidden": "true", children: P ? /* @__PURE__ */ t($e, { size: 16 }) : /* @__PURE__ */ t(Vn, { size: 16 }) }),
                   l("contact.copyNumberAction")
                 ]
               }
             ),
-            M ? /* @__PURE__ */ t("span", { role: "status", className: "mds-visually-hidden", children: l("contact.copiedSr") }) : null
+            P ? /* @__PURE__ */ t("span", { role: "status", className: "mds-visually-hidden", children: l("contact.copiedSr") }) : null
           ] })
         ) : null,
         r ? /* @__PURE__ */ t("span", { className: "mds-contact-bar-note mds-type-caption", children: l("contact.marketNote") }) : null,
-        P ? (
+        M ? (
           /* 2.3.1 ق4: a real Sheet (the house pattern — Escape and the
              backdrop close it THE USER'S WAY, 23.11); the copy button
              keeps the sheet open (the user may still read the number). */
@@ -15664,15 +15690,15 @@ function Mc({
                 /* @__PURE__ */ t("span", { className: "mds-contact-bar-sheet-hint mds-type-body", children: l("contact.cannotCallHere") }),
                 /* @__PURE__ */ c("div", { className: "mds-contact-bar-sheet-actions", children: [
                   /* @__PURE__ */ t(
-                    ke,
+                    ve,
                     {
                       variant: "primary",
-                      onPress: z,
-                      children: l(M ? "contact.copied" : "contact.copyNumberAction")
+                      onPress: q,
+                      children: l(P ? "contact.copied" : "contact.copyNumberAction")
                     }
                   ),
                   /* @__PURE__ */ t(
-                    ke,
+                    ve,
                     {
                       variant: "secondary",
                       onPress: () => B(!1),
@@ -15688,7 +15714,7 @@ function Mc({
     }
   );
 }
-const gh = ["plain", "market", "driver", "locked"], Bc = {
+const vh = ["plain", "market", "driver", "locked"], Bc = {
   waiting: "driver.pending",
   approved: "driver.approved",
   rejected: "driver.rejected"
@@ -15697,7 +15723,7 @@ const gh = ["plain", "market", "driver", "locked"], Bc = {
   approved: "done",
   rejected: "problem"
 };
-function bh({
+function xh({
   tone: e,
   caption: n,
   children: a,
@@ -15720,18 +15746,18 @@ function bh({
       "data-ds-check": "driver-approval-status",
       ...d,
       children: [
-        /* @__PURE__ */ t(Ae, { tone: Cc[e], label: m }),
+        /* @__PURE__ */ t(Se, { tone: Cc[e], label: m }),
         u ? /* @__PURE__ */ t("p", { className: "mds-driver-approval-sentence mds-type-body", children: u }) : null,
-        e === "rejected" ? /* @__PURE__ */ t(jn, { children: /* @__PURE__ */ t("span", { className: "mds-type-body", children: n }) }) : null
+        e === "rejected" ? /* @__PURE__ */ t(Zn, { children: /* @__PURE__ */ t("span", { className: "mds-type-body", children: n }) }) : null
       ]
     }
   );
 }
-const kh = ["waiting", "approved", "rejected"];
+const yh = ["waiting", "approved", "rejected"];
 function Hc(e) {
-  return e.byRequest || e.amount === void 0 ? l("listing.priceOnRequest") : Me(e.amount, { texts: ue() }).aria;
+  return e.byRequest || e.amount === void 0 ? l("listing.priceOnRequest") : Me(e.amount, { texts: he() }).aria;
 }
-function vh({
+function wh({
   label: e,
   value: n,
   caption: a,
@@ -15742,11 +15768,11 @@ function vh({
   unavailable: d = !1,
   locked: m = !1,
   onPress: u,
-  state: f = "idle",
-  aspect: h = "4:3",
-  price: b,
-  saved: g,
-  onSave: p,
+  state: h = "idle",
+  aspect: p = "4:3",
+  price: g,
+  saved: b,
+  onSave: f,
   verified: x = !1,
   tag: w,
   lines: N,
@@ -15754,39 +15780,41 @@ function vh({
   delivers: k = !1,
   stale: A = !1,
   notice: y,
-  size: M = "md",
-  onRemove: S,
-  className: P,
-  id: B,
-  style: j,
-  ref: _,
-  ...I
+  size: P = "md",
+  flip: S = !1,
+  onRemove: M,
+  className: B,
+  id: H,
+  style: _,
+  ref: F,
+  ...V
 }) {
-  const F = f === "loading", D = f === "unavailable", O = f === "preview", z = M === "mini", $ = g ?? !1, T = !!(b || w || y || g !== void 0 || p || x || N !== void 0 || v !== void 0 || k || A || z || D || O), { isPressed: V, pressProps: X } = U({
+  const G = h === "loading", E = h === "unavailable", q = h === "preview", j = P === "mini", Z = b ?? !1, I = !!(g || w || y || b !== void 0 || f || x || N !== void 0 || v !== void 0 || k || A || j || E || q), U = j && g && g.amount !== void 0 ? Me(g.amount, { texts: he() }) : null, { isPressed: ne, pressProps: K } = W({
     onPress: () => u?.(),
-    disabled: F || O || D
+    disabled: G || q || E
   });
-  if (F && !T)
-    return /* @__PURE__ */ c("div", { className: "mds-listing-card mds-listing-card--loading", "aria-busy": "true", id: B, style: j, children: [
+  if (G && !I)
+    return /* @__PURE__ */ c("div", { className: "mds-listing-card mds-listing-card--loading", "aria-busy": "true", id: H, style: _, children: [
       /* @__PURE__ */ t("span", { className: "mds-listing-card-figure", children: /* @__PURE__ */ t(Y, { variant: "body" }) }),
       /* @__PURE__ */ c("span", { className: "mds-listing-card-body", children: [
         /* @__PURE__ */ t(Y, { variant: "body" }),
         /* @__PURE__ */ t(Y, { variant: "caption" })
       ] })
     ] });
-  if (T) {
-    const te = [
+  if (I) {
+    const ce = [
       "mds-listing-card",
       "mds-listing-card--market",
-      h === "square" || z ? "mds-listing-card--square" : "",
-      z ? "mds-listing-card--mini" : "",
-      D ? "mds-listing-card--unavailable" : "",
-      O ? "mds-listing-card--preview" : "",
-      V ? "mds-listing-card--pressed" : "",
-      P
+      p === "square" || j ? "mds-listing-card--square" : "",
+      j ? "mds-listing-card--mini" : "",
+      S ? "mds-listing-card--flip" : "",
+      E ? "mds-listing-card--unavailable" : "",
+      q ? "mds-listing-card--preview" : "",
+      ne ? "mds-listing-card--pressed" : "",
+      B
     ].filter(Boolean).join(" ");
-    if (F)
-      return /* @__PURE__ */ c("div", { className: te, "aria-busy": "true", id: B, style: j, "data-ds-check": "listing-card", ...I, children: [
+    if (G)
+      return /* @__PURE__ */ c("div", { className: ce, "aria-busy": "true", id: H, style: _, "data-ds-check": "listing-card", ...V, children: [
         /* @__PURE__ */ t("span", { className: "mds-listing-card-figure mds-listing-card-figure--square", children: /* @__PURE__ */ t(Y, { variant: "body", className: "mds-listing-card-figure-filler" }) }),
         /* @__PURE__ */ c("span", { className: "mds-listing-card-body", children: [
           /* @__PURE__ */ t(Y, { variant: "body" }),
@@ -15795,127 +15823,135 @@ function vh({
           /* @__PURE__ */ t(Y, { variant: "caption" })
         ] })
       ] });
-    const oe = [
+    const be = [
       e,
-      D ? l("listing.noLonger") : b ? Hc(b) : "",
-      ...D ? [] : N ?? [],
-      D ? "" : v ?? "",
-      w && !D ? w.fullLabel ?? w.label : "",
+      E ? l("listing.noLonger") : g ? Hc(g) : "",
+      ...E ? [] : N ?? [],
+      E ? "" : v ?? "",
+      w && !E ? w.fullLabel ?? w.label : "",
       x ? l("listing.verifiedWord") : "",
-      k && !D ? l("listing.deliversWord") : ""
-    ].filter(Boolean).join(l("sr.listSeparator")), he = !O && !z && !D && (p || $) ? /* @__PURE__ */ t(
+      k && !E ? l("listing.deliversWord") : ""
+    ].filter(Boolean).join(l("sr.listSeparator")), re = !q && !j && !E && (f || Z) ? /* @__PURE__ */ t(
       "button",
       {
         type: "button",
-        className: ["mds-listing-card-save", $ ? "mds-listing-card-save--saved" : ""].filter(Boolean).join(" "),
-        "aria-pressed": $,
+        className: ["mds-listing-card-save", Z ? "mds-listing-card-save--saved" : ""].filter(Boolean).join(" "),
+        "aria-pressed": Z,
         "aria-label": l("listing.saveOf", { name: e }),
-        onClick: (ce) => {
-          ce.stopPropagation(), p?.();
+        onClick: (ie) => {
+          ie.stopPropagation(), f?.();
         },
-        onPointerDown: (ce) => ce.stopPropagation(),
-        onPointerUp: (ce) => ce.stopPropagation(),
+        onPointerDown: (ie) => ie.stopPropagation(),
+        onPointerUp: (ie) => ie.stopPropagation(),
         children: /* @__PURE__ */ c("span", { className: "mds-listing-card-save-icons", "aria-hidden": "true", children: [
-          /* @__PURE__ */ t(Vn, { size: 20, className: "mds-listing-card-save-icon-regular" }),
-          /* @__PURE__ */ t(Vn, { size: 20, weight: "fill", className: "mds-listing-card-save-icon-filled" })
+          /* @__PURE__ */ t(In, { size: 20, className: "mds-listing-card-save-icon-regular" }),
+          /* @__PURE__ */ t(In, { size: 20, weight: "fill", className: "mds-listing-card-save-icon-filled" })
         ] })
       }
     ) : null;
     return /* @__PURE__ */ t(
       "div",
       {
-        ref: _,
-        id: B,
-        style: j,
-        className: te,
+        ref: F,
+        id: H,
+        style: _,
+        className: ce,
         "data-ds-check": "listing-card",
-        ...u && !D && !O ? {
+        ...u && !E && !q ? {
           role: "link",
           tabIndex: 0,
-          "aria-label": oe
+          "aria-label": be
         } : {},
-        ...X,
-        onKeyDown: (ce) => {
-          ce.key === "Enter" && u && !D && !O && (ce.preventDefault(), u?.());
+        ...K,
+        onKeyDown: (ie) => {
+          ie.key === "Enter" && u && !E && !q && (ie.preventDefault(), u?.());
         },
-        ...I,
+        ...V,
         children: /* @__PURE__ */ c("span", { className: "mds-listing-card-stack", children: [
-          /* @__PURE__ */ c("span", { className: ["mds-listing-card-figure", h === "square" || z ? "mds-listing-card-figure--square" : ""].filter(Boolean).join(" "), children: [
+          /* @__PURE__ */ c("span", { className: ["mds-listing-card-figure", p === "square" || j ? "mds-listing-card-figure--square" : ""].filter(Boolean).join(" "), children: [
             /* @__PURE__ */ t(Tc, { image: s, categoryIcon: o }),
-            he,
-            x && !D && !O && !z ? (
+            re,
+            x && !E && !q && !j ? (
               /* The entity-approved badge — the EntityMark badge shape
                  (white circle + Fill 14 + surface ring), not a button. */
-              /* @__PURE__ */ t("span", { className: "mds-listing-card-verified", "aria-hidden": "true", children: /* @__PURE__ */ t(Ca, { size: 14, weight: "fill" }) })
+              /* @__PURE__ */ t("span", { className: "mds-listing-card-verified", "aria-hidden": "true", children: /* @__PURE__ */ t(Ha, { size: 14, weight: "fill" }) })
             ) : null,
-            (w || D) && !O && !z ? /* @__PURE__ */ t("span", { className: "mds-listing-card-tag", children: /* @__PURE__ */ t(
-              Ae,
+            (w || E) && !q && !j ? /* @__PURE__ */ t("span", { className: "mds-listing-card-tag", children: /* @__PURE__ */ t(
+              Se,
               {
                 tone: "neutral",
-                label: D ? l("listing.noLonger") : w.label,
-                icon: D ? /* @__PURE__ */ t(Qs, { size: 14 }) : w.icon
+                label: E ? l("listing.noLonger") : w.label,
+                icon: E ? /* @__PURE__ */ t(Qs, { size: 14 }) : w.icon
               }
             ) }) : null
           ] }),
           /* @__PURE__ */ c("span", { className: "mds-listing-card-body", children: [
-            w && !D && !O && !z ? /* @__PURE__ */ t("span", { className: "mds-listing-card-tag-inline", children: /* @__PURE__ */ t(Ae, { tone: "neutral", label: w.label, icon: w.icon }) }) : null,
+            w && !E && !q && !j ? /* @__PURE__ */ t("span", { className: "mds-listing-card-tag-inline", children: /* @__PURE__ */ t(Se, { tone: "neutral", label: w.label, icon: w.icon }) }) : null,
             /* @__PURE__ */ t("span", { className: "mds-listing-card-title", children: e }),
-            z ? (
-              /* Mini: the prefix + amount alone (no unit) in label-strong. */
+            j ? (
+              /* Mini: the prefix + the digits island + the unit as plain
+                 flow (R2-D3 — Money's own anatomy at label-strong size). */
               /* @__PURE__ */ c("span", { className: "mds-listing-card-price mds-listing-card-price--mini", children: [
-                b?.prefix ? /* @__PURE__ */ t("span", { className: "mds-listing-card-price-prefix mds-type-label-strong", children: b.prefix }) : null,
-                b?.amount !== void 0 ? /* @__PURE__ */ t("span", { className: "mds-listing-card-price-amount mds-type-label-strong", dir: "ltr", children: Me(b.amount, { texts: ue() }).display }) : null
+                g?.prefix ? /* @__PURE__ */ t("span", { className: "mds-listing-card-price-prefix mds-type-label-strong", children: g.prefix }) : null,
+                U ? /* @__PURE__ */ c("span", { className: "mds-listing-card-price-amount mds-type-label-strong", children: [
+                  /* @__PURE__ */ c("bdi", { className: "mds-listing-card-price-digits", dir: "ltr", children: [
+                    U.sign,
+                    U.int,
+                    U.frac ? /* @__PURE__ */ t("span", { className: "mds-listing-card-price-frac", children: U.frac }) : null
+                  ] }),
+                  U.unit ? /* @__PURE__ */ t("span", { className: "mds-listing-card-price-unit-mini", children: U.unit }) : null
+                ] }) : null
               ] })
-            ) : D ? (
+            ) : E ? (
               /* The saved listing that is gone: the price/lines/time rows
                  disappear and «أزل» takes their place (concept §13.1) —
                  only with the app's action (#39). */
-              S ? /* @__PURE__ */ t(ke, { variant: "text", size: "sm", className: "mds-listing-card-remove", onPress: S, children: l("listing.remove") }) : null
-            ) : b ? /* @__PURE__ */ t("span", { className: "mds-listing-card-price mds-listing-card-price--market", children: b.byRequest || b.amount === void 0 ? (
+              M ? /* @__PURE__ */ t(ve, { variant: "text", size: "sm", className: "mds-listing-card-remove", onPress: M, children: l("listing.remove") }) : null
+            ) : g ? /* @__PURE__ */ t("span", { className: "mds-listing-card-price mds-listing-card-price--market", children: g.byRequest || g.amount === void 0 ? (
               /* «السعر عند التواصل» replaces the whole line. */
               /* @__PURE__ */ t("span", { className: "mds-listing-card-price-onrequest mds-type-label-strong", children: l("listing.priceOnRequest") })
             ) : /* @__PURE__ */ c(J, { children: [
-              b.prefix ? /* @__PURE__ */ t("span", { className: "mds-listing-card-price-prefix mds-type-caption", children: b.prefix }) : null,
-              /* @__PURE__ */ t(ln, { hidden: !1, children: /* @__PURE__ */ t(be, { value: b.amount, mode: "detailed", size: "md" }) }),
-              b.unit ? /* @__PURE__ */ t("span", { className: "mds-listing-card-price-unit mds-type-caption", children: l("listing.perUnit", { unit: b.unit }) }) : null
+              g.prefix ? /* @__PURE__ */ t("span", { className: "mds-listing-card-price-prefix mds-type-caption", children: g.prefix }) : null,
+              /* @__PURE__ */ t(ln, { hidden: !1, children: /* @__PURE__ */ t(fe, { value: g.amount, mode: "detailed", size: "md" }) }),
+              g.unit ? /* @__PURE__ */ t("span", { className: "mds-listing-card-price-unit mds-type-caption", children: l("listing.perUnit", { unit: g.unit }) }) : null
             ] }) }) : null,
-            !z && !D && N ? N.map((ce, ae) => /* @__PURE__ */ t("span", { className: "mds-listing-card-line mds-type-caption", children: ce }, ae)) : null,
-            !z && !D && v ? /* @__PURE__ */ c("span", { className: "mds-listing-card-time mds-type-caption", children: [
-              se({ text: v }),
+            !j && !E && N ? N.map((ie, we) => /* @__PURE__ */ t("span", { className: "mds-listing-card-line mds-type-caption", children: ie }, we)) : null,
+            !j && !E && v ? /* @__PURE__ */ c("span", { className: "mds-listing-card-time mds-type-caption", children: [
+              de({ text: v }),
               k ? /* @__PURE__ */ t(mo, { size: 16, className: "mds-listing-card-time-icon", "aria-hidden": "true" }) : null
             ] }) : null,
-            !z && !D && A ? /* @__PURE__ */ c("span", { className: "mds-listing-card-stale mds-type-caption", children: [
-              /* @__PURE__ */ t(Sa, { size: 14, className: "mds-listing-card-stale-icon", "aria-hidden": "true" }),
+            !j && !E && A ? /* @__PURE__ */ c("span", { className: "mds-listing-card-stale mds-type-caption", children: [
+              /* @__PURE__ */ t(Pa, { size: 14, className: "mds-listing-card-stale-icon", "aria-hidden": "true" }),
               l("listing.staleHint")
             ] }) : null,
-            !z && !D && y ? /* @__PURE__ */ t("span", { className: "mds-listing-card-notice", children: /* @__PURE__ */ t(Ae, { tone: y.tone, label: y.label, icon: y.icon }) }) : null
+            !j && !E && y ? /* @__PURE__ */ t("span", { className: "mds-listing-card-notice", children: /* @__PURE__ */ t(Se, { tone: y.tone, label: y.label, icon: y.icon }) }) : null
           ] })
         ] })
       }
     );
   }
-  const re = [
+  const se = [
     e,
-    d ? l("listing.unavailable") : m ? "" : n !== void 0 ? Me(n, { texts: ue() }).aria : "",
+    d ? l("listing.unavailable") : m ? "" : n !== void 0 ? Me(n, { texts: he() }).aria : "",
     d || m || n !== void 0 ? `${a ?? ""}` : "",
     i ?? ""
   ].filter(Boolean).join(l("sr.listSeparator"));
   return /* @__PURE__ */ c(
     "button",
     {
-      ref: _,
+      ref: F,
       type: "button",
-      id: B,
-      style: j,
+      id: H,
+      style: _,
       className: [
         "mds-listing-card",
-        V ? "mds-listing-card--pressed" : "",
-        P
+        ne ? "mds-listing-card--pressed" : "",
+        B
       ].filter(Boolean).join(" "),
-      "aria-label": re,
+      "aria-label": se,
       "data-ds-check": "listing-card",
-      ...X,
-      ...I,
+      ...K,
+      ...V,
       children: [
         /* @__PURE__ */ t("span", { className: "mds-listing-card-figure", children: s ? /* @__PURE__ */ t(
           "img",
@@ -15930,16 +15966,16 @@ function vh({
             "aria-hidden": "true",
             loading: "lazy"
           }
-        ) : /* @__PURE__ */ t(Pn, { size: 24, className: "mds-listing-card-figure-empty", "aria-hidden": "true" }) }),
+        ) : /* @__PURE__ */ t(Mn, { size: 24, className: "mds-listing-card-figure-empty", "aria-hidden": "true" }) }),
         /* @__PURE__ */ c("span", { className: "mds-listing-card-body", children: [
           /* @__PURE__ */ t("span", { className: "mds-listing-card-title", children: e }),
-          d ? /* @__PURE__ */ t(Ae, { tone: "neutral", label: l("listing.unavailable") }) : m ? (
+          d ? /* @__PURE__ */ t(Se, { tone: "neutral", label: l("listing.unavailable") }) : m ? (
             /* ق3: the visitor sees NO number — the locked block carries no
                digits; its aria says the price is hidden. */
             /* @__PURE__ */ t("span", { className: "mds-listing-card-unit", "aria-hidden": "true", children: "••••" })
           ) : n !== void 0 ? /* @__PURE__ */ c("span", { className: "mds-listing-card-price", children: [
             r === "tiers" ? /* @__PURE__ */ t("span", { className: "mds-listing-card-unit", children: l("listing.from") }) : null,
-            /* @__PURE__ */ t(ln, { hidden: !1, children: /* @__PURE__ */ t(be, { value: n, size: "lg" }) }),
+            /* @__PURE__ */ t(ln, { hidden: !1, children: /* @__PURE__ */ t(fe, { value: n, size: "lg" }) }),
             a ? /* @__PURE__ */ t("span", { className: "mds-listing-card-unit", children: l("listing.perUnit", { unit: a }) }) : null
           ] }) : null,
           i ? /* @__PURE__ */ c("span", { className: "mds-listing-card-supplier", children: [
@@ -15966,9 +16002,9 @@ function Tc({ image: e, categoryIcon: n }) {
       onLoad: () => r("loaded"),
       onError: () => r("failed")
     }
-  ) : /* @__PURE__ */ t("span", { className: "mds-listing-card-figure-fallback", "aria-hidden": "true", children: n ? /* @__PURE__ */ t("span", { className: "mds-listing-card-figure-category", children: n }) : /* @__PURE__ */ t(Pn, { size: 24, className: "mds-listing-card-figure-empty" }) });
+  ) : /* @__PURE__ */ t("span", { className: "mds-listing-card-figure-fallback", "aria-hidden": "true", children: n ? /* @__PURE__ */ t("span", { className: "mds-listing-card-figure-category", children: n }) : /* @__PURE__ */ t(Mn, { size: 24, className: "mds-listing-card-figure-empty" }) });
 }
-const xh = [
+const Nh = [
   "photo",
   "smallPhoto",
   "noPhoto",
@@ -15986,7 +16022,7 @@ const xh = [
   "marketByRequest",
   "mini"
 ], Oe = 1, an = 4, Ct = 1.5, jc = 2, Zc = 8, Ht = (e, n, a) => Math.min(a, Math.max(n, e));
-function yh({
+function Ah({
   items: e,
   value: n,
   onChange: a,
@@ -15997,14 +16033,14 @@ function yh({
   className: d,
   id: m,
   style: u,
-  ref: f,
-  ...h
+  ref: h,
+  ...p
 }) {
-  const b = H(null), g = Math.max(0, Math.min(n ?? 0, e.length - 1)), p = e.length <= 1, x = H(!1);
-  G(() => {
-    const v = b.current;
+  const g = T(null), b = Math.max(0, Math.min(n ?? 0, e.length - 1)), f = e.length <= 1, x = T(!1);
+  X(() => {
+    const v = g.current;
     if (!v) return;
-    const k = v.children[g];
+    const k = v.children[b];
     if (k && typeof v.scrollTo == "function") {
       x.current = !0;
       const A = v.children[0].offsetLeft;
@@ -16012,45 +16048,45 @@ function yh({
         x.current = !1;
       }, 420);
     }
-  }, [g]);
+  }, [b]);
   const w = () => {
-    const v = b.current;
+    const v = g.current;
     if (!v || !a || x.current) return;
     const k = Math.round(Math.abs(v.scrollLeft) / Math.max(v.clientWidth, 1));
-    k !== g && k >= 0 && k < e.length && a(k);
+    k !== b && k >= 0 && k < e.length && a(k);
   }, N = (v) => {
-    const k = e.length, A = ((g + v) % k + k) % k;
+    const k = e.length, A = ((b + v) % k + k) % k;
     a?.(A);
   };
   return r === "viewer" ? /* @__PURE__ */ t(
     Lc,
     {
       items: e,
-      current: g,
+      current: b,
       onChange: a,
       onDismiss: o,
       className: d,
       id: m,
       style: u,
-      ref: f,
-      ...h
+      ref: h,
+      ...p
     }
   ) : /* @__PURE__ */ c(
     "div",
     {
-      ref: f,
+      ref: h,
       id: m,
       style: u,
       role: "region",
       "aria-roledescription": l("sr.galleryRegion"),
       className: [
         "mds-gallery",
-        p ? "mds-gallery--single" : "",
+        f ? "mds-gallery--single" : "",
         i ? "mds-gallery--bleed" : "",
         d
       ].filter(Boolean).join(" "),
       "data-ds-check": "gallery",
-      ...h,
+      ...p,
       children: [
         s && (s.start || s.end) ? (
           /* §2.1.3: أزرار فوق الصورة — تتحرك معها (لا تثبت)؛ الأزرار
@@ -16060,7 +16096,7 @@ function yh({
             /* @__PURE__ */ t("span", { className: "mds-gallery-overlay mds-gallery-overlay--end", children: s.end })
           ] })
         ) : null,
-        /* @__PURE__ */ t("div", { className: "mds-gallery-strip", ref: b, onScroll: p ? void 0 : w, children: e.map((v, k) => /* @__PURE__ */ t(
+        /* @__PURE__ */ t("div", { className: "mds-gallery-strip", ref: g, onScroll: f ? void 0 : w, children: e.map((v, k) => /* @__PURE__ */ t(
           "div",
           {
             className: "mds-gallery-item",
@@ -16070,11 +16106,11 @@ function yh({
           },
           `${v.value}-${k}`
         )) }),
-        p ? null : /* @__PURE__ */ c(J, { children: [
+        f ? null : /* @__PURE__ */ c(J, { children: [
           /* @__PURE__ */ t("div", { className: "mds-gallery-dots", "aria-hidden": "true", children: e.map((v, k) => /* @__PURE__ */ t(
             "span",
             {
-              className: ["mds-gallery-dot", k === g ? "mds-gallery-dot--active" : ""].filter(Boolean).join(" ")
+              className: ["mds-gallery-dot", k === b ? "mds-gallery-dot--active" : ""].filter(Boolean).join(" ")
             },
             `${v.value}-dot-${k}`
           )) }),
@@ -16096,74 +16132,74 @@ function Lc({
   ref: d,
   ...m
 }) {
-  const [u, f] = C(Oe), [h, b] = C({ x: 0, y: 0 }), [g, p] = C("loading"), [x, w] = C(0), [N, v] = C(!1), k = H(null), A = H(null), y = H(/* @__PURE__ */ new Map()), M = H(0), S = H(Oe), P = H(0), B = H(null);
-  G(() => (A.current = document.activeElement, k.current?.focus(), () => {
-    const T = A.current;
-    T instanceof HTMLElement && T.focus();
+  const [u, h] = C(Oe), [p, g] = C({ x: 0, y: 0 }), [b, f] = C("loading"), [x, w] = C(0), [N, v] = C(!1), k = T(null), A = T(null), y = T(/* @__PURE__ */ new Map()), P = T(0), S = T(Oe), M = T(0), B = T(null);
+  X(() => (A.current = document.activeElement, k.current?.focus(), () => {
+    const Z = A.current;
+    Z instanceof HTMLElement && Z.focus();
   }), []);
-  const j = (T) => {
+  const H = (Z) => {
     if (u !== Oe) return;
-    const V = n + T;
-    V >= 0 && V < e.length && (a?.(V), p("loading"));
-  }, _ = (T) => {
-    f((V) => {
-      const X = Ht(V * T, Oe, an);
-      return X === Oe && b({ x: 0, y: 0 }), X;
+    const I = n + Z;
+    I >= 0 && I < e.length && (a?.(I), f("loading"));
+  }, _ = (Z) => {
+    h((I) => {
+      const U = Ht(I * Z, Oe, an);
+      return U === Oe && g({ x: 0, y: 0 }), U;
     });
-  }, I = () => {
+  }, F = () => {
     N || (v(!0), window.setTimeout(() => r?.(), 200));
   };
-  G(() => {
-    const T = (V) => {
-      V.key === "Escape" ? (V.stopPropagation(), I()) : V.key === "+" || V.key === "=" ? _(Ct) : V.key === "-" ? _(1 / Ct) : V.key === "ArrowLeft" ? j(1) : V.key === "ArrowRight" && j(-1);
+  X(() => {
+    const Z = (I) => {
+      I.key === "Escape" ? (I.stopPropagation(), F()) : I.key === "+" || I.key === "=" ? _(Ct) : I.key === "-" ? _(1 / Ct) : I.key === "ArrowLeft" ? H(1) : I.key === "ArrowRight" && H(-1);
     };
-    return window.addEventListener("keydown", T), () => window.removeEventListener("keydown", T);
+    return window.addEventListener("keydown", Z), () => window.removeEventListener("keydown", Z);
   }, [u, n]);
-  const F = (T) => {
-    if (y.current.set(T.pointerId, { x: T.clientX, y: T.clientY }), y.current.size === 2) {
-      const [V, X] = Array.from(y.current.values());
-      M.current = Math.hypot(V.x - X.x, V.y - X.y), S.current = u, B.current = null;
+  const V = (Z) => {
+    if (y.current.set(Z.pointerId, { x: Z.clientX, y: Z.clientY }), y.current.size === 2) {
+      const [I, U] = Array.from(y.current.values());
+      P.current = Math.hypot(I.x - U.x, I.y - U.y), S.current = u, B.current = null;
     } else
-      B.current = { x: T.clientX, y: T.clientY, zoom: u, pan: h, t: performance.now() };
-  }, D = (T) => {
-    if (!y.current.has(T.pointerId)) return;
-    if (y.current.set(T.pointerId, { x: T.clientX, y: T.clientY }), y.current.size >= 2 && M.current > Zc) {
-      const [te, oe] = Array.from(y.current.values()), he = Math.hypot(te.x - oe.x, te.y - oe.y);
-      f(Ht(S.current * he / M.current, Oe, an));
+      B.current = { x: Z.clientX, y: Z.clientY, zoom: u, pan: p, t: performance.now() };
+  }, G = (Z) => {
+    if (!y.current.has(Z.pointerId)) return;
+    if (y.current.set(Z.pointerId, { x: Z.clientX, y: Z.clientY }), y.current.size >= 2 && P.current > Zc) {
+      const [K, se] = Array.from(y.current.values()), ce = Math.hypot(K.x - se.x, K.y - se.y);
+      h(Ht(S.current * ce / P.current, Oe, an));
       return;
     }
-    const V = B.current;
-    if (!V) return;
-    const X = T.clientX - V.x, re = T.clientY - V.y;
-    if (V.zoom > Oe) {
-      const te = (V.zoom - 1) * 160, oe = (V.zoom - 1) * 120;
-      b({ x: Ht(V.pan.x + X, -te, te), y: Ht(V.pan.y + re, -oe, oe) });
+    const I = B.current;
+    if (!I) return;
+    const U = Z.clientX - I.x, ne = Z.clientY - I.y;
+    if (I.zoom > Oe) {
+      const K = (I.zoom - 1) * 160, se = (I.zoom - 1) * 120;
+      g({ x: Ht(I.pan.x + U, -K, K), y: Ht(I.pan.y + ne, -se, se) });
       return;
     }
-    Math.abs(re) > Math.abs(X) && w(Math.max(0, re));
-  }, O = (T) => {
-    const V = y.current.delete(T.pointerId);
+    Math.abs(ne) > Math.abs(U) && w(Math.max(0, ne));
+  }, E = (Z) => {
+    const I = y.current.delete(Z.pointerId);
     if (y.current.size > 0) return;
-    const X = B.current;
-    if (B.current = null, !V || !X) return;
-    const re = T.clientX - X.x, te = T.clientY - X.y;
-    if (X.zoom > Oe) return;
-    if (Math.abs(te) > Math.abs(re)) {
-      const he = Math.max(1, performance.now() - X.t), ce = te > 0 && te / he >= 0.6;
-      te > 0 && (te > 234 || ce) && I(), w(0);
+    const U = B.current;
+    if (B.current = null, !I || !U) return;
+    const ne = Z.clientX - U.x, K = Z.clientY - U.y;
+    if (U.zoom > Oe) return;
+    if (Math.abs(K) > Math.abs(ne)) {
+      const ce = Math.max(1, performance.now() - U.t), be = K > 0 && K / ce >= 0.6;
+      K > 0 && (K > 234 || be) && F(), w(0);
       return;
     }
-    if (Math.abs(re) > 40) {
-      j(re > 0 ? 1 : -1);
+    if (Math.abs(ne) > 40) {
+      H(ne > 0 ? 1 : -1);
       return;
     }
-    const oe = performance.now();
-    if (oe - P.current < 300) {
-      const he = u === Oe ? jc : Oe;
-      f(he), b(he === Oe ? { x: 0, y: 0 } : h), P.current = 0;
+    const se = performance.now();
+    if (se - M.current < 300) {
+      const ce = u === Oe ? jc : Oe;
+      h(ce), g(ce === Oe ? { x: 0, y: 0 } : p), M.current = 0;
     } else
-      P.current = oe;
-  }, z = e[n], $ = x > 0 ? `translateY(${x}px)` : "";
+      M.current = se;
+  }, q = e[n], j = x > 0 ? `translateY(${x}px)` : "";
   return /* @__PURE__ */ c(
     "div",
     {
@@ -16187,33 +16223,33 @@ function Lc({
           "div",
           {
             className: "mds-gallery-viewer-stage",
-            style: { transform: $ },
-            onPointerDown: F,
-            onPointerMove: D,
-            onPointerUp: O,
-            onPointerCancel: O,
+            style: { transform: j },
+            onPointerDown: V,
+            onPointerMove: G,
+            onPointerUp: E,
+            onPointerCancel: E,
             children: [
-              g === "failed" ? /* @__PURE__ */ c("div", { className: "mds-gallery-viewer-failed", role: "alert", children: [
-                /* @__PURE__ */ t(An, { size: 24 }),
+              b === "failed" ? /* @__PURE__ */ c("div", { className: "mds-gallery-viewer-failed", role: "alert", children: [
+                /* @__PURE__ */ t(Sn, { size: 24 }),
                 /* @__PURE__ */ t("span", { className: "mds-type-caption", children: l("gallery.loadFailed") })
               ] }) : /* @__PURE__ */ t(
                 "img",
                 {
                   className: "mds-gallery-viewer-photo",
-                  src: z?.value,
-                  alt: l("gallery.imageOf", { current: n + 1, total: e.length }) + (z?.caption ? `${l("sr.listSeparator")}${z.caption}` : ""),
-                  style: { transform: `translate(${h.x}px, ${h.y}px) scale(${u})` },
-                  onLoad: () => p("loaded"),
-                  onError: () => p("failed")
+                  src: q?.value,
+                  alt: l("gallery.imageOf", { current: n + 1, total: e.length }) + (q?.caption ? `${l("sr.listSeparator")}${q.caption}` : ""),
+                  style: { transform: `translate(${p.x}px, ${p.y}px) scale(${u})` },
+                  onLoad: () => f("loaded"),
+                  onError: () => f("failed")
                 }
               ),
-              g === "loading" ? /* @__PURE__ */ t("div", { className: "mds-gallery-viewer-skeleton", "aria-hidden": "true" }) : null
+              b === "loading" ? /* @__PURE__ */ t("div", { className: "mds-gallery-viewer-skeleton", "aria-hidden": "true" }) : null
             ]
           }
         ),
         /* @__PURE__ */ c("div", { className: "mds-gallery-viewer-topbar", children: [
           /* @__PURE__ */ t("span", { className: "mds-gallery-viewer-count mds-type-caption-strong", children: `${n + 1} / ${e.length}` }),
-          /* @__PURE__ */ t(ye, { label: l("gallery.close"), onPress: I, className: "mds-gallery-viewer-close", ref: k, children: /* @__PURE__ */ t(yn, { size: 20 }) })
+          /* @__PURE__ */ t(ye, { label: l("gallery.close"), onPress: F, className: "mds-gallery-viewer-close", ref: k, children: /* @__PURE__ */ t(wn, { size: 20 }) })
         ] }),
         /* @__PURE__ */ c("div", { className: "mds-gallery-viewer-bottombar", children: [
           /* @__PURE__ */ t(
@@ -16239,8 +16275,8 @@ function Lc({
     }
   );
 }
-const wh = ["four", "two", "single", "loading", "viewer", "viewer-zoomed", "viewer-failed"];
-function Nh({
+const Sh = ["four", "two", "single", "loading", "viewer", "viewer-zoomed", "viewer-failed"];
+function Ph({
   items: e,
   columns: n = "range",
   unit: a,
@@ -16287,40 +16323,40 @@ function Nh({
           /* @__PURE__ */ t("th", { scope: "col", children: l("tier.to") }),
           /* @__PURE__ */ t("th", { scope: "col", children: l("tier.pricePerUnit") })
         ] }) }) }),
-        /* @__PURE__ */ t("tbody", { children: e.map((f, h) => {
-          const b = h === e.length - 1, g = r === h;
+        /* @__PURE__ */ t("tbody", { children: e.map((h, p) => {
+          const g = p === e.length - 1, b = r === p;
           return /* @__PURE__ */ t(
             "tr",
             {
-              className: g ? "mds-price-tier-table-row--yours" : void 0,
-              "aria-label": g ? l("tier.highlightSr") : void 0,
+              className: b ? "mds-price-tier-table-row--yours" : void 0,
+              "aria-label": b ? l("tier.highlightSr") : void 0,
               children: n === "from" ? /* @__PURE__ */ c(J, { children: [
                 /* @__PURE__ */ t("td", { children: /* @__PURE__ */ c("span", { className: "mds-price-tier-table-qty", children: [
-                  g ? /* @__PURE__ */ t("span", { className: "mds-price-tier-table-yours", children: l("tier.yours") }) : null,
-                  /* @__PURE__ */ t("span", { children: l("tier.fromQty", { n: f.from, unit: a ?? "" }) })
+                  b ? /* @__PURE__ */ t("span", { className: "mds-price-tier-table-yours", children: l("tier.yours") }) : null,
+                  /* @__PURE__ */ t("span", { children: l("tier.fromQty", { n: h.from, unit: a ?? "" }) })
                 ] }) }),
-                /* @__PURE__ */ t("td", { children: /* @__PURE__ */ t(be, { value: f.price, mode: "detailed" }) })
+                /* @__PURE__ */ t("td", { children: /* @__PURE__ */ t(fe, { value: h.price, mode: "detailed" }) })
               ] }) : /* @__PURE__ */ c(J, { children: [
                 /* @__PURE__ */ t("td", { children: /* @__PURE__ */ c("span", { className: "mds-price-tier-table-qty", children: [
-                  g ? /* @__PURE__ */ t("span", { className: "mds-price-tier-table-yours", children: l("tier.yours") }) : null,
-                  /* @__PURE__ */ t("span", { children: f.from })
+                  b ? /* @__PURE__ */ t("span", { className: "mds-price-tier-table-yours", children: l("tier.yours") }) : null,
+                  /* @__PURE__ */ t("span", { children: h.from })
                 ] }) }),
-                /* @__PURE__ */ t("td", { children: b || f.to === void 0 ? l("tier.andAbove") : f.to }),
-                /* @__PURE__ */ t("td", { children: /* @__PURE__ */ t(be, { value: f.price }) })
+                /* @__PURE__ */ t("td", { children: g || h.to === void 0 ? l("tier.andAbove") : h.to }),
+                /* @__PURE__ */ t("td", { children: /* @__PURE__ */ t(fe, { value: h.price }) })
               ] })
             },
-            `${f.from}-${h}`
+            `${h.from}-${p}`
           );
         }) })
       ]
     }
   );
 }
-const Ah = ["plain", "locked"];
+const Mh = ["plain", "locked"];
 function rn(e) {
   return e === 1 ? l("supplier.oneOffer") : e === 2 ? l("supplier.twoOffers") : e >= 3 && e <= 10 ? l("supplier.offers", { n: e }) : l("supplier.offersMany", { n: e });
 }
-function Sh({
+function Bh({
   label: e,
   caption: n,
   items: a,
@@ -16331,11 +16367,11 @@ function Sh({
   state: d = "idle",
   className: m,
   id: u,
-  style: f,
-  ref: h,
-  ...b
+  style: h,
+  ref: p,
+  ...g
 }) {
-  const g = d === "loading", p = [
+  const b = d === "loading", f = [
     e,
     r ? l("quote.approved") : "",
     n ?? "",
@@ -16344,19 +16380,19 @@ function Sh({
   return /* @__PURE__ */ t(
     "div",
     {
-      ref: h,
+      ref: p,
       id: u,
-      style: f,
-      "aria-label": p,
+      style: h,
+      "aria-label": f,
       className: [
         "mds-supplier-header",
         s === "sm" ? "mds-supplier-header--sm" : "",
-        g ? "mds-supplier-header--loading" : "",
+        b ? "mds-supplier-header--loading" : "",
         m
       ].filter(Boolean).join(" "),
       "data-ds-check": "supplier-header",
-      ...b,
-      children: g ? /* @__PURE__ */ c(J, { children: [
+      ...g,
+      children: b ? /* @__PURE__ */ c(J, { children: [
         /* @__PURE__ */ t(He, { children: /* @__PURE__ */ t(Y, { variant: "mark" }) }),
         /* @__PURE__ */ c("span", { className: "mds-supplier-header-id", children: [
           /* @__PURE__ */ t(Y, { variant: "body" }),
@@ -16373,7 +16409,7 @@ function Sh({
               e,
               r ? /* @__PURE__ */ t("span", { className: "mds-supplier-header-verified", children: l("supplier.verified") }) : null
             ] }),
-            n || a !== void 0 ? /* @__PURE__ */ t("span", { className: "mds-supplier-header-caption mds-type-caption", children: se({
+            n || a !== void 0 ? /* @__PURE__ */ t("span", { className: "mds-supplier-header-caption mds-type-caption", children: de({
               text: [n, a !== void 0 ? rn(a) : ""].filter(Boolean).join(` ${l("sr.listSeparator")} `)
             }) }) : null,
             o ? /* @__PURE__ */ c("a", { className: "mds-supplier-header-link", href: o.href, children: [
@@ -16386,7 +16422,7 @@ function Sh({
         /* @__PURE__ */ t(He, { value: e, src: i, size: "lg", tone: r ? "done" : void 0 }),
         /* @__PURE__ */ c("span", { className: "mds-supplier-header-id", children: [
           /* @__PURE__ */ t("p", { className: "mds-supplier-header-name", children: e }),
-          n || a !== void 0 ? /* @__PURE__ */ t("span", { className: "mds-supplier-header-caption mds-type-caption", children: se({
+          n || a !== void 0 ? /* @__PURE__ */ t("span", { className: "mds-supplier-header-caption mds-type-caption", children: de({
             text: [n, a !== void 0 ? rn(a) : ""].filter(Boolean).join(` ${l("sr.listSeparator")} `)
           }) }) : null,
           o ? /* @__PURE__ */ c("a", { className: "mds-supplier-header-link", href: o.href, children: [
@@ -16398,8 +16434,8 @@ function Sh({
     }
   );
 }
-const Ph = ["plain", "approved", "loading"];
-function Mh({
+const Ch = ["plain", "approved", "loading"];
+function Hh({
   items: e,
   value: n,
   caption: a,
@@ -16410,12 +16446,12 @@ function Mh({
   save: d,
   className: m,
   id: u,
-  style: f,
-  ref: h,
-  ...b
+  style: h,
+  ref: p,
+  ...g
 }) {
-  const [g, p] = C(n ?? -1), [x, w] = C(a ?? ""), [N, v] = C(!1), [k, A] = C(!1), [y, M] = C("idle"), S = i !== void 0 && g >= 0 && e[g] === i, P = () => {
-    if (g < 0) {
+  const [b, f] = C(n ?? -1), [x, w] = C(a ?? ""), [N, v] = C(!1), [k, A] = C(!1), [y, P] = C("idle"), S = i !== void 0 && b >= 0 && e[b] === i, M = () => {
+    if (b < 0) {
       v(!0);
       return;
     }
@@ -16424,10 +16460,10 @@ function Mh({
       return;
     }
     if (r === "button") {
-      o?.(g, x), M("saved");
+      o?.(b, x), P("saved");
       return;
     }
-    o?.(g, x);
+    o?.(b, x);
   };
   return /* @__PURE__ */ t(
     xe,
@@ -16436,10 +16472,10 @@ function Mh({
       onDismiss: s,
       className: m,
       id: u,
-      style: f,
-      ref: h,
+      style: h,
+      ref: p,
       "data-ds-check": "report-sheet",
-      ...b,
+      ...g,
       children: /* @__PURE__ */ c("div", { className: "mds-sheet-body", children: [
         /* @__PURE__ */ t(
           "div",
@@ -16447,19 +16483,19 @@ function Mh({
             className: "mds-report-sheet-reasons",
             role: "radiogroup",
             "aria-label": l("report.title"),
-            children: e.map((B, j) => /* @__PURE__ */ c(
+            children: e.map((B, H) => /* @__PURE__ */ c(
               "button",
               {
                 type: "button",
                 role: "radio",
-                "aria-checked": g === j,
+                "aria-checked": b === H,
                 className: "mds-report-sheet-reason",
                 onClick: () => {
-                  p(j), v(!1);
+                  f(H), v(!1);
                 },
                 children: [
                   /* @__PURE__ */ t("span", { className: "mds-report-sheet-reason-label mds-type-body", children: B }),
-                  g === j ? /* @__PURE__ */ t("span", { className: "mds-report-sheet-reason-icon", "aria-hidden": "true", children: /* @__PURE__ */ t($e, { size: 20 }) }) : null
+                  b === H ? /* @__PURE__ */ t("span", { className: "mds-report-sheet-reason-icon", "aria-hidden": "true", children: /* @__PURE__ */ t($e, { size: 20 }) }) : null
                 ]
               },
               B
@@ -16484,7 +16520,7 @@ function Mh({
           Xe,
           {
             label: l("report.send"),
-            onPress: P,
+            onPress: M,
             saveState: y,
             onSaveShown: r === "button" ? s : void 0
           }
@@ -16493,7 +16529,7 @@ function Mh({
     }
   );
 }
-const Bh = ["idle", "chosen", "error"], $c = {
+const Th = ["idle", "chosen", "error"], $c = {
   waiting: "listing.reviewPending",
   done: "listing.approved",
   rejected: "listing.rejected"
@@ -16501,18 +16537,18 @@ const Bh = ["idle", "chosen", "error"], $c = {
   waiting: "waiting",
   done: "done",
   rejected: "problem"
-}, ma = {
+}, ua = {
   draft: { tone: "neutral", icon: Ro },
   inReview: { tone: "info", icon: Do },
   needsEdits: { tone: "waiting", icon: Oo },
   rejected: { tone: "problem", icon: zo },
   published: { tone: "done", icon: Uo },
-  needsAvailability: { tone: "waiting", icon: Go },
+  needsAvailability: { tone: "waiting", icon: Yo },
   hiddenUnconfirmed: { tone: "waiting", icon: Ko },
   paused: { tone: "neutral", icon: Jo },
   pausedByAdmin: { tone: "problem", icon: tl }
 }, Ic = /* @__PURE__ */ new Set(["needsEdits", "rejected", "pausedByAdmin"]);
-function Ch({
+function jh({
   tone: e,
   state: n,
   label: a,
@@ -16527,7 +16563,7 @@ function Ch({
     throw new Error("ListingStatusBadge: pass tone or state (one of the two is required)");
   if (n ? Ic.has(n) && !r : e === "rejected" && !r)
     throw new Error("ListingStatusBadge: this state requires its reason caption (rule Q1)");
-  const u = n ? a ?? "" : l($c[e]), f = n ? ma[n].tone : Vc[e], h = n || e === "rejected" ? r : void 0;
+  const u = n ? a ?? "" : l($c[e]), h = n ? ua[n].tone : Vc[e], p = n || e === "rejected" ? r : void 0;
   return /* @__PURE__ */ c(
     "div",
     {
@@ -16535,22 +16571,22 @@ function Ch({
       id: s,
       style: o,
       role: "status",
-      "aria-label": [u, h ?? ""].filter(Boolean).join(l("sr.listSeparator")),
+      "aria-label": [u, p ?? ""].filter(Boolean).join(l("sr.listSeparator")),
       className: ["mds-listing-status", i].filter(Boolean).join(" "),
       "data-ds-check": "listing-status-badge",
       ...m,
       children: [
-        n ? /* @__PURE__ */ t(Ae, { tone: f, label: u, icon: (() => {
-          const b = ma[n].icon;
-          return /* @__PURE__ */ t(b, {});
-        })() }) : /* @__PURE__ */ t(Ae, { tone: f, label: u }),
-        h ? /* @__PURE__ */ t("span", { className: "mds-listing-status-reason mds-type-caption", children: h }) : null
+        n ? /* @__PURE__ */ t(Se, { tone: h, label: u, icon: (() => {
+          const g = ua[n].icon;
+          return /* @__PURE__ */ t(g, {});
+        })() }) : /* @__PURE__ */ t(Se, { tone: h, label: u }),
+        p ? /* @__PURE__ */ t("span", { className: "mds-listing-status-reason mds-type-caption", children: p }) : null
       ]
     }
   );
 }
-const Hh = ["waiting", "done", "rejected"];
-function Th({
+const Zh = ["waiting", "done", "rejected"];
+function Lh({
   label: e,
   caption: n,
   age: a,
@@ -16561,11 +16597,11 @@ function Th({
   presence: d,
   onPresenceEnd: m,
   onPress: u,
-  disabled: f,
-  className: h,
-  id: b,
-  style: g,
-  ref: p,
+  disabled: h,
+  className: p,
+  id: g,
+  style: b,
+  ref: f,
   ...x
 }) {
   const w = [
@@ -16585,23 +16621,23 @@ function Th({
         r ? /* @__PURE__ */ t("span", { className: "mds-review-queue-item-dot", "aria-hidden": "true" }) : null
       ] }),
       onPress: u,
-      disabled: f,
+      disabled: h,
       landed: s,
       onLandedEnd: o,
       presence: d,
       onPresenceEnd: m,
-      className: ["mds-review-queue-item", r ? "mds-review-queue-item--unread" : "", h].filter(Boolean).join(" "),
-      id: b,
-      style: g,
-      ref: p,
+      className: ["mds-review-queue-item", r ? "mds-review-queue-item--unread" : "", p].filter(Boolean).join(" "),
+      id: g,
+      style: b,
+      ref: f,
       "data-ds-check": "review-queue-item",
       "aria-label": w,
       ...x
     }
   );
 }
-const jh = ["unread", "opened", "no-age"];
-function Zh({
+const $h = ["unread", "opened", "no-age"];
+function Vh({
   items: e,
   preview: n,
   state: a = "idle",
@@ -16612,11 +16648,11 @@ function Zh({
   id: d,
   style: m,
   ref: u,
-  ...f
+  ...h
 }) {
-  const [h, b] = C(() => e.checks.map(() => !1)), [g, p] = C("review"), [x, w] = C([]), [N, v] = C(""), [k, A] = C(!1), y = et(), M = h.length > 0 && h.every(Boolean), S = () => {
+  const [p, g] = C(() => e.checks.map(() => !1)), [b, f] = C("review"), [x, w] = C([]), [N, v] = C(""), [k, A] = C(!1), y = et(), P = p.length > 0 && p.every(Boolean), S = () => {
     s?.("approve", { reasons: [], text: "" });
-  }, P = () => {
+  }, M = () => {
     if (x.length === 0 && !N.trim()) {
       A(!0);
       return;
@@ -16633,44 +16669,44 @@ function Zh({
       style: m,
       ref: u,
       "data-ds-check": "decision-card",
-      ...f,
-      children: /* @__PURE__ */ t("div", { className: "mds-sheet-body", children: g === "review" ? /* @__PURE__ */ c("div", { className: "mds-decision-card-review", children: [
+      ...h,
+      children: /* @__PURE__ */ t("div", { className: "mds-sheet-body", children: b === "review" ? /* @__PURE__ */ c("div", { className: "mds-decision-card-review", children: [
         n ? /* @__PURE__ */ t("div", { className: "mds-decision-card-preview", children: n }) : null,
-        /* @__PURE__ */ t(Xa, { label: l("decision.before"), children: /* @__PURE__ */ t(Be, { children: e.checks.map((B, j) => /* @__PURE__ */ c(
+        /* @__PURE__ */ t(Ka, { label: l("decision.before"), children: /* @__PURE__ */ t(Be, { children: e.checks.map((B, H) => /* @__PURE__ */ c(
           "button",
           {
             type: "button",
             role: "checkbox",
-            "aria-checked": h[j] ?? !1,
+            "aria-checked": p[H] ?? !1,
             className: "mds-decision-card-check",
             onClick: () => {
-              b((_) => _.map((I, F) => F === j ? !I : I));
+              g((_) => _.map((F, V) => V === H ? !F : F));
             },
             children: [
               /* @__PURE__ */ t("span", { className: "mds-decision-card-check-label mds-type-body", children: B }),
-              h[j] ? /* @__PURE__ */ t("span", { className: "mds-decision-card-check-icon", "aria-hidden": "true", children: /* @__PURE__ */ t($e, { size: 20 }) }) : null
+              p[H] ? /* @__PURE__ */ t("span", { className: "mds-decision-card-check-icon", "aria-hidden": "true", children: /* @__PURE__ */ t($e, { size: 20 }) }) : null
             ]
           },
           B
         )) }) }),
-        M ? null : /* @__PURE__ */ t("span", { id: y, className: "mds-decision-card-reason mds-type-caption", children: l("review.tickAllFirst") }),
+        P ? null : /* @__PURE__ */ t("span", { id: y, className: "mds-decision-card-reason mds-type-caption", children: l("review.tickAllFirst") }),
         /* @__PURE__ */ t(
           Xe,
           {
             label: l("review.approve"),
             onPress: S,
-            disabled: !M,
+            disabled: !P,
             loading: a === "sending",
-            describedBy: M ? void 0 : y,
+            describedBy: P ? void 0 : y,
             caption: l("review.reject"),
             onRetry: () => {
-              i?.(), p("reject");
+              i?.(), f("reject");
             }
           }
         )
       ] }, "review") : /* @__PURE__ */ c("div", { className: "mds-decision-card-reject", children: [
         /* @__PURE__ */ t(
-          Ja,
+          er,
           {
             label: l("review.reject"),
             leading: e.reasons.map((B) => ({ value: B, label: B })),
@@ -16696,7 +16732,7 @@ function Zh({
           Xe,
           {
             label: l("review.sendRejection"),
-            onPress: P,
+            onPress: M,
             loading: a === "sending"
           }
         )
@@ -16704,8 +16740,8 @@ function Zh({
     }
   );
 }
-const Lh = ["fresh", "all-checked", "reject", "reject-error"];
-function $h({
+const Ih = ["fresh", "all-checked", "reject", "reject-error"];
+function Eh({
   items: e,
   label: n,
   caption: a,
@@ -16716,12 +16752,12 @@ function $h({
   onRetry: d,
   onChange: m,
   className: u,
-  id: f,
-  style: h,
-  ref: b,
-  ...g
+  id: h,
+  style: p,
+  ref: g,
+  ...b
 }) {
-  const [p, x] = C("review"), [w, N] = C([]), [v, k] = C(""), [A, y] = C(!1), M = () => {
+  const [f, x] = C("review"), [w, N] = C([]), [v, k] = C(""), [A, y] = C(!1), P = () => {
     m?.("approve", { reasons: [], text: "" });
   }, S = () => {
     if (w.length === 0 && !v.trim()) {
@@ -16736,12 +16772,12 @@ function $h({
       label: l("driver.title"),
       onDismiss: o,
       className: u,
-      id: f,
-      style: h,
-      ref: b,
+      id: h,
+      style: p,
+      ref: g,
       "data-ds-check": "driver-approval-card",
-      ...g,
-      children: /* @__PURE__ */ t("div", { className: "mds-sheet-body", children: p === "review" ? /* @__PURE__ */ c("div", { className: "mds-driver-approval-card-review", children: [
+      ...b,
+      children: /* @__PURE__ */ t("div", { className: "mds-sheet-body", children: f === "review" ? /* @__PURE__ */ c("div", { className: "mds-driver-approval-card-review", children: [
         /* @__PURE__ */ c("div", { className: "mds-driver-approval-card-head", children: [
           /* @__PURE__ */ t(He, { size: "lg", value: typeof i == "string" ? i : void 0, children: typeof i == "string" ? void 0 : i }),
           /* @__PURE__ */ c("span", { className: "mds-driver-approval-card-head-text", children: [
@@ -16754,7 +16790,7 @@ function $h({
           Xe,
           {
             label: l("driverReview.approve"),
-            onPress: M,
+            onPress: P,
             loading: s === "sending",
             caption: l("driverReview.reject"),
             onRetry: () => {
@@ -16764,13 +16800,13 @@ function $h({
         )
       ] }, "review") : /* @__PURE__ */ c("div", { className: "mds-driver-approval-card-reject", children: [
         /* @__PURE__ */ t(
-          Ja,
+          er,
           {
             label: l("review.reject"),
-            leading: e.reasons.map((P) => ({ value: P, label: P })),
+            leading: e.reasons.map((M) => ({ value: M, label: M })),
             value: w,
-            onChange: (P) => {
-              N(P), y(!1);
+            onChange: (M) => {
+              N(M), y(!1);
             }
           }
         ),
@@ -16781,8 +16817,8 @@ function $h({
             caption: l(A ? "review.writeReason" : "decision.reasonOptional"),
             value: v,
             state: A ? "error" : "idle",
-            onChange: (P) => {
-              k(P), P.trim() && y(!1);
+            onChange: (M) => {
+              k(M), M.trim() && y(!1);
             }
           }
         ),
@@ -16798,8 +16834,8 @@ function $h({
     }
   );
 }
-const Vh = ["review", "reject"];
-function Ih({
+const Rh = ["review", "reject"];
+function _h({
   label: e,
   caption: n,
   value: a,
@@ -16810,17 +16846,17 @@ function Ih({
   id: d,
   style: m,
   ref: u,
-  ...f
+  ...h
 }) {
-  const h = Ot(a, cr.reports), b = a >= 3 ? /* @__PURE__ */ t(Ae, { tone: "waiting" }) : null, g = [e, `${l("report.reasonPrefix")}${n}`, h].filter(Boolean).join(l("sr.listSeparator"));
+  const p = Ot(a, cr.reports), g = a >= 3 ? /* @__PURE__ */ t(Se, { tone: "waiting" }) : null, b = [e, `${l("report.reasonPrefix")}${n}`, p].filter(Boolean).join(l("sr.listSeparator"));
   return /* @__PURE__ */ t(
     Ke,
     {
       label: e,
       caption: n,
       leading: r,
-      value: /* @__PURE__ */ t("span", { className: "mds-report-item-count mds-type-amount-row", children: h }),
-      trailing: b,
+      value: /* @__PURE__ */ t("span", { className: "mds-report-item-count mds-type-amount-row", children: p }),
+      trailing: g,
       onPress: i,
       disabled: s,
       className: ["mds-report-item", o].filter(Boolean).join(" "),
@@ -16828,12 +16864,12 @@ function Ih({
       style: m,
       ref: u,
       "data-ds-check": "report-item",
-      "aria-label": g,
-      ...f
+      "aria-label": b,
+      ...h
     }
   );
 }
-const Eh = ["one", "two", "three"];
+const Dh = ["one", "two", "three"];
 function Ec({
   label: e,
   className: n,
@@ -16855,7 +16891,7 @@ function Ec({
     }
   );
 }
-const Rh = ["idle"];
+const Fh = ["idle"];
 function Rc({ ref: e }) {
   return /* @__PURE__ */ t(
     "span",
@@ -16870,61 +16906,62 @@ function Rc({ ref: e }) {
     }
   );
 }
-const _h = ["idle"];
-function Dh({
+const Oh = ["idle"];
+function qh({
   label: e,
   value: n,
   state: a = "idle",
   busy: r = !1,
-  onHistory: i,
-  onStop: s,
-  children: o,
-  onChange: d,
-  onSend: m,
-  onDismiss: u,
-  onClosed: f,
-  className: h,
+  empty: i = !1,
+  onHistory: s,
+  onStop: o,
+  children: d,
+  onChange: m,
+  onSend: u,
+  onDismiss: h,
+  onClosed: p,
+  className: g,
   id: b,
-  style: g,
-  ref: p,
-  ...x
+  style: f,
+  ref: x,
+  ...w
 }) {
-  const [w, N] = C(n ?? ""), v = H(n ?? ""), k = H(null), [A, y] = C(!1), M = H(null), [S, P] = C(!1);
-  G(() => {
-    P(!!M.current?.closest("[data-ds-motion-reduced='true']"));
+  const [N, v] = C(n ?? ""), k = T(n ?? ""), A = T(null), [y, P] = C(!1), S = T(null), [M, B] = C(!1);
+  X(() => {
+    B(!!S.current?.closest("[data-ds-motion-reduced='true']"));
   }, []);
-  const B = zt() || S;
-  G(() => {
-    const I = n ?? "";
-    I !== v.current && (v.current = I, N(I));
-  }, [n]), G(() => {
-    k.current?.focus();
+  const H = zt() || M;
+  X(() => {
+    const V = n ?? "";
+    V !== k.current && (k.current = V, v(V));
+  }, [n]), X(() => {
+    A.current?.focus();
   }, []);
-  const j = (I) => {
-    v.current = I, N(I), d?.(I);
-  }, _ = () => {
-    !w.trim() || a === "offline" || (m?.(w), N(""), v.current = "", d?.(""));
+  const _ = (V) => {
+    k.current = V, v(V), m?.(V);
+  }, F = () => {
+    !N.trim() || a === "offline" || (u?.(N), v(""), k.current = "", m?.(""));
   };
   return /* @__PURE__ */ t(
     xe,
     {
       label: l("ask.title"),
-      className: ["mds-ask-panel-sheet--screen", h].filter(Boolean).join(" "),
+      className: ["mds-ask-panel-sheet--screen", g].filter(Boolean).join(" "),
       hideClose: !0,
-      onDismiss: u,
-      onClosed: f,
+      onDismiss: h,
+      onClosed: p,
       id: b,
-      style: g,
-      ref: p,
+      style: f,
+      ref: x,
       "data-ds-check": "ask-panel",
-      ...x,
+      ...w,
       children: /* @__PURE__ */ c("div", { className: "mds-ask-panel", children: [
         /* @__PURE__ */ c("div", { className: ["mds-ask-panel-header", r ? "mds-ask-panel-header--busy" : ""].filter(Boolean).join(" "), children: [
           /* @__PURE__ */ c("div", { className: "mds-ask-panel-header-lead", children: [
             /* @__PURE__ */ t(
               "span",
               {
-                ref: M,
+                ref: S,
                 className: [
                   /* K2.2 — busy: AskThinking's OWN class, no second copy.
                      FIRST in the list — the probe tools read the class
@@ -16935,15 +16972,15 @@ function Dh({
                      rests looking exactly like 0 — «لا قفز»). The class
                      waits for the welcome to land: swapping mid-cycle
                      would jump the rotation. */
-                  r && (A || B) ? "mds-ask-thinking-symbol" : "",
+                  r && (y || H) ? "mds-ask-thinking-symbol" : "",
                   "mds-ask-panel-symbol",
                   /* K2.2 — the open's ONE welcome cycle (off the class on
                      animationend; never applied under reduce). */
-                  !A && !B ? "mds-ask-panel-symbol--welcome" : ""
+                  !y && !H ? "mds-ask-panel-symbol--welcome" : ""
                 ].filter(Boolean).join(" "),
                 "aria-hidden": "true",
-                onAnimationEnd: (I) => {
-                  I.animationName === "mds-ask-symbol-welcome" && y(!0);
+                onAnimationEnd: (V) => {
+                  V.animationName === "mds-ask-symbol-welcome" && P(!0);
                 },
                 children: /* @__PURE__ */ t(xt, { size: 28 })
               }
@@ -16951,41 +16988,52 @@ function Dh({
             /* @__PURE__ */ t(Ec, { label: e })
           ] }),
           /* @__PURE__ */ c("div", { className: "mds-ask-panel-header-trail", children: [
-            i ? /* @__PURE__ */ t(ye, { label: l("ask.historyTitle"), onPress: i, className: "mds-ask-panel-history", children: /* @__PURE__ */ t(ja, { size: 20 }) }) : null,
-            /* @__PURE__ */ t(ye, { label: l("ask.close"), onPress: u, className: "mds-ask-panel-close", children: /* @__PURE__ */ t(yn, { size: 20 }) })
+            s ? /* @__PURE__ */ t(ye, { label: l("ask.historyTitle"), onPress: s, className: "mds-ask-panel-history", children: /* @__PURE__ */ t(Za, { size: 20 }) }) : null,
+            /* @__PURE__ */ t(ye, { label: l("ask.close"), onPress: h, className: "mds-ask-panel-close", children: /* @__PURE__ */ t(wn, { size: 20 }) })
           ] })
         ] }),
-        /* @__PURE__ */ c("div", { className: "mds-ask-panel-conversation", children: [
-          a === "offline" ? /* @__PURE__ */ t(Ka, { tone: "offline", label: l("ask.offline") }) : null,
-          o
-        ] }),
+        /* @__PURE__ */ c(
+          "div",
+          {
+            className: [
+              "mds-ask-panel-conversation",
+              /* R4-9 (العين الجديدة): the empty conversation distributes its
+               * welcome — never a bottom-glued first impression. */
+              i ? "mds-ask-panel-conversation--empty" : ""
+            ].filter(Boolean).join(" "),
+            children: [
+              a === "offline" ? /* @__PURE__ */ t(Qa, { tone: "offline", label: l("ask.offline") }) : null,
+              d
+            ]
+          }
+        ),
         /* @__PURE__ */ t("div", { className: "mds-ask-panel-writing", children: /* @__PURE__ */ c("div", { className: "mds-ask-panel-box", children: [
           /* @__PURE__ */ t(
             "textarea",
             {
-              ref: k,
+              ref: A,
               className: "mds-ask-panel-field mds-text-field-input mds-type-body",
               "aria-label": l("ask.askMicro"),
               placeholder: l("ask.fieldPlaceholder"),
-              value: w,
+              value: N,
               enterKeyHint: "send",
               rows: 1,
-              onChange: (I) => j(I.target.value)
+              onChange: (V) => _(V.target.value)
             }
           ),
-          /* @__PURE__ */ t("div", { className: "mds-ask-panel-actions", children: r && s ? /* @__PURE__ */ t(
+          /* @__PURE__ */ t("div", { className: "mds-ask-panel-actions", children: r && o ? /* @__PURE__ */ t(
             ye,
             {
               label: l("ask.stopAnswer"),
-              onPress: s,
+              onPress: o,
               className: "mds-ask-panel-stop",
-              children: /* @__PURE__ */ t(Ta, { size: 24 })
+              children: /* @__PURE__ */ t(ja, { size: 24 })
             }
-          ) : w.trim() === "" ? /* @__PURE__ */ t(xd, { value: void 0, onChange: j, disabled: a === "offline" }) : /* @__PURE__ */ t(
+          ) : N.trim() === "" ? /* @__PURE__ */ t(xd, { value: void 0, onChange: _, disabled: a === "offline" }) : /* @__PURE__ */ t(
             ye,
             {
               label: l("ask.send"),
-              onPress: _,
+              onPress: F,
               disabled: a === "offline",
               className: "mds-ask-panel-send",
               children: /* @__PURE__ */ t(ys, { size: 24 })
@@ -16996,8 +17044,8 @@ function Dh({
     }
   );
 }
-const Fh = ["first-open", "conversation", "offline"];
-function Oh({
+const zh = ["first-open", "conversation", "offline"];
+function Wh({
   label: e,
   state: n = "idle",
   voice: a = !1,
@@ -17019,20 +17067,20 @@ function Oh({
       "data-ds-check": "ask-user-message",
       ...m,
       children: [
-        /* @__PURE__ */ t(jn, { className: "mds-ask-user-message-well", children: /* @__PURE__ */ c("span", { dir: "auto", className: "mds-ask-user-message-text mds-type-body", children: [
-          a ? /* @__PURE__ */ t("span", { className: "mds-ask-user-message-voice", "aria-hidden": "true", children: /* @__PURE__ */ t(Ha, { size: 16 }) }) : null,
+        /* @__PURE__ */ t(Zn, { className: "mds-ask-user-message-well", children: /* @__PURE__ */ c("span", { dir: "auto", className: "mds-ask-user-message-text mds-type-body", children: [
+          a ? /* @__PURE__ */ t("span", { className: "mds-ask-user-message-voice", "aria-hidden": "true", children: /* @__PURE__ */ t(Ta, { size: 16 }) }) : null,
           e
         ] }) }),
         n === "error" ? /* @__PURE__ */ c("span", { className: "mds-error-row", children: [
           /* @__PURE__ */ t("span", { className: "mds-ask-user-message-error-text mds-type-caption", children: l("ask.notSent") }),
-          /* @__PURE__ */ t(ke, { variant: "text", size: "sm", "data-ds-exempt": "", onPress: r, children: l("ask.resend") })
+          /* @__PURE__ */ t(ve, { variant: "text", size: "sm", "data-ds-exempt": "", onPress: r, children: l("ask.resend") })
         ] }) : null
       ]
     }
   );
 }
-const qh = ["sent", "voice", "error"];
-function zh({
+const Uh = ["sent", "voice", "error"];
+function Gh({
   children: e,
   state: n = "idle",
   suggestions: a,
@@ -17044,7 +17092,7 @@ function zh({
   ref: m,
   ...u
 }) {
-  const f = et();
+  const h = et();
   return /* @__PURE__ */ c(
     "div",
     {
@@ -17059,28 +17107,28 @@ function zh({
       children: [
         n === "loading" ? /* @__PURE__ */ t(Rc, {}) : /* @__PURE__ */ c(J, { children: [
           /* @__PURE__ */ t("span", { className: "mds-ask-answer-first", children: /* @__PURE__ */ t("span", { className: "mds-ask-answer-symbol", "aria-hidden": "true", children: /* @__PURE__ */ t(xt, { size: 16 }) }) }),
-          /* @__PURE__ */ t("span", { id: f, className: "mds-ask-answer-body", children: e }),
+          /* @__PURE__ */ t("span", { id: h, className: "mds-ask-answer-body", children: e }),
           n === "error" ? /* @__PURE__ */ c("span", { className: "mds-error-row", children: [
             /* @__PURE__ */ t("span", { className: "mds-ask-answer-error-text mds-type-caption", children: l("ask.incomplete") }),
-            /* @__PURE__ */ t(ke, { variant: "text", size: "sm", "data-ds-exempt": "", onPress: i, children: l("ask.retry") })
+            /* @__PURE__ */ t(ve, { variant: "text", size: "sm", "data-ds-exempt": "", onPress: i, children: l("ask.retry") })
           ] }) : null
         ] }),
-        n !== "loading" && a && a.length ? /* @__PURE__ */ t("div", { className: "mds-ask-suggestions", role: "group", "aria-label": l("ask.suggestions"), children: a.slice(0, 4).map((h) => /* @__PURE__ */ t(
+        n !== "loading" && a && a.length ? /* @__PURE__ */ t("div", { className: "mds-ask-suggestions", role: "group", "aria-label": l("ask.suggestions"), children: a.slice(0, 4).map((p) => /* @__PURE__ */ t(
           "button",
           {
             type: "button",
             className: "mds-ask-suggestion mds-button mds-button--secondary mds-button--sm",
-            onClick: () => r?.(h),
-            children: h
+            onClick: () => r?.(p),
+            children: p
           },
-          h
+          p
         )) }) : null
       ]
     }
   );
 }
-const Wh = ["idle", "loading", "error"];
-function Uh({
+const Yh = ["idle", "loading", "error"];
+function Xh({
   label: e,
   value: n,
   items: a,
@@ -17091,7 +17139,7 @@ function Uh({
   ref: d,
   ...m
 }) {
-  const [u, f] = C(!1);
+  const [u, h] = C(!1);
   return a ? /* @__PURE__ */ c(J, { children: [
     /* @__PURE__ */ c(
       Be,
@@ -17110,21 +17158,21 @@ function Uh({
               type: "button",
               className: "mds-ask-computed-link mds-type-caption-strong",
               "aria-label": l("sr.howCalculated", { label: e }),
-              onClick: () => f(!0),
+              onClick: () => h(!0),
               children: l("ask.howCalculated")
             }
           )
         ]
       }
     ),
-    u ? /* @__PURE__ */ t(xe, { label: l("ask.numberSource"), onDismiss: () => f(!1), children: /* @__PURE__ */ c("div", { className: "mds-sheet-body", children: [
+    u ? /* @__PURE__ */ t(xe, { label: l("ask.numberSource"), onDismiss: () => h(!1), children: /* @__PURE__ */ c("div", { className: "mds-sheet-body", children: [
       /* @__PURE__ */ t("span", { className: "mds-ask-computed-way mds-type-caption", children: a.caption }),
       /* @__PURE__ */ t(Be, { children: a.rows })
     ] }) }) : null
   ] }) : null;
 }
-const Yh = ["idle", "source-open"];
-function Gh({
+const Kh = ["idle", "source-open"];
+function Qh({
   label: e,
   children: n,
   gone: a = !1,
@@ -17135,7 +17183,7 @@ function Gh({
   ref: d,
   ...m
 }) {
-  const { isPressed: u, pressProps: f } = U({ onPress: () => !a && r?.(), disabled: a });
+  const { isPressed: u, pressProps: h } = W({ onPress: () => !a && r?.(), disabled: a });
   return /* @__PURE__ */ c(
     "div",
     {
@@ -17152,7 +17200,7 @@ function Gh({
         i
       ].filter(Boolean).join(" "),
       "data-ds-check": "ask-nav-result",
-      ...f,
+      ...h,
       ...m,
       children: [
         /* @__PURE__ */ t("div", { className: "mds-ask-nav-result-card", children: n }),
@@ -17161,8 +17209,8 @@ function Gh({
     }
   );
 }
-const Xh = ["live", "gone"];
-function Kh({
+const Jh = ["live", "gone"];
+function ep({
   tone: e = "neutral",
   label: n,
   className: a,
@@ -17183,13 +17231,13 @@ function Kh({
       "data-ds-check": "ask-limit",
       ...o,
       children: [
-        /* @__PURE__ */ t("span", { className: "mds-ask-limit-icon", "aria-hidden": "true", children: /* @__PURE__ */ t(Ba, { size: 20 }) }),
+        /* @__PURE__ */ t("span", { className: "mds-ask-limit-icon", "aria-hidden": "true", children: /* @__PURE__ */ t(Ca, { size: 20 }) }),
         /* @__PURE__ */ t("span", { className: "mds-ask-limit-text mds-type-body", children: n })
       ]
     }
   );
 }
-const Qh = ["permission", "data"];
+const tp = ["permission", "data"];
 function _c({
   label: e,
   value: n,
@@ -17215,8 +17263,8 @@ function _c({
     }
   );
 }
-const Jh = ["idle"];
-function e2({
+const np = ["idle"];
+function ap({
   label: e,
   children: n,
   state: a = "idle",
@@ -17239,7 +17287,7 @@ function e2({
       ...u,
       children: [
         /* @__PURE__ */ c("span", { className: "mds-chart-card-head", children: [
-          /* @__PURE__ */ t("span", { className: "mds-chart-card-summary mds-type-title-card", children: typeof e == "string" ? se({ text: e }) : e }),
+          /* @__PURE__ */ t("span", { className: "mds-chart-card-summary mds-type-title-card", children: typeof e == "string" ? de({ text: e }) : e }),
           r ? /* @__PURE__ */ t(_c, { label: i ?? (typeof e == "string" ? e : ""), onPress: r }) : null
         ] }),
         /* @__PURE__ */ t("span", { className: "mds-chart-card-body", children: a === "loading" ? /* @__PURE__ */ t("span", { className: "mds-chart-card-skeleton", children: /* @__PURE__ */ t(Y, { variant: "body" }) }) : a === "empty" ? /* @__PURE__ */ t("span", { className: "mds-chart-card-empty mds-type-body", children: l("chart.empty") }) : n })
@@ -17247,12 +17295,12 @@ function e2({
     }
   );
 }
-const t2 = ["idle", "loading", "empty"];
-function ua(e, n, a) {
+const rp = ["idle", "loading", "empty"];
+function ha(e, n, a) {
   const r = Math.max(a - n, 1);
   return `${(Math.abs(e) / r * 100).toFixed(2)}%`;
 }
-function n2({
+function ip({
   items: e,
   hidden: n = !1,
   className: a,
@@ -17261,28 +17309,28 @@ function n2({
   ref: s,
   ...o
 }) {
-  const d = H(null), [m, u] = C(null), [f, h] = C("all"), b = H(() => {
-  }), g = e.map((S) => S.value), p = Math.min(0, ...g), x = Math.max(0, ...g), w = Math.max(x - p, 1), N = p < 0 ? `${(x - 0) / w * 100}%` : "100%", v = p < 0, k = e.length - 1, A = e.some((S) => S.incomplete);
+  const d = T(null), [m, u] = C(null), [h, p] = C("all"), g = T(() => {
+  }), b = e.map((S) => S.value), f = Math.min(0, ...b), x = Math.max(0, ...b), w = Math.max(x - f, 1), N = f < 0 ? `${(x - 0) / w * 100}%` : "100%", v = f < 0, k = e.length - 1, A = e.some((S) => S.incomplete);
   Le(() => {
     const S = d.current;
     if (!S || e.length < 2 || S.querySelectorAll(".mds-chart-bars-label").length < 3) return;
     const B = () => {
       const _ = d.current;
       if (!_) return;
-      const F = _.querySelectorAll(".mds-chart-bars-label")[0], D = F?.querySelector(".mds-chart-bars-label-text");
-      !F || !D || h(D.scrollWidth > F.clientWidth + 1 ? "ends" : "all");
+      const V = _.querySelectorAll(".mds-chart-bars-label")[0], G = V?.querySelector(".mds-chart-bars-label-text");
+      !V || !G || p(G.scrollWidth > V.clientWidth + 1 ? "ends" : "all");
     };
-    if (b.current = B, B(), typeof ResizeObserver > "u" || typeof MutationObserver > "u") return;
-    const j = new MutationObserver(B);
-    return j.observe(document.documentElement, { attributes: !0, attributeFilter: ["style"] }), () => j.disconnect();
+    if (g.current = B, B(), typeof ResizeObserver > "u" || typeof MutationObserver > "u") return;
+    const H = new MutationObserver(B);
+    return H.observe(document.documentElement, { attributes: !0, attributeFilter: ["style"] }), () => H.disconnect();
   }, [e]);
   const y = (S) => {
-    b.current();
-    const P = d.current;
-    if (!P) return;
-    const B = P.getBoundingClientRect(), j = (S - B.left) / B.width, _ = Math.min(e.length - 1, Math.max(0, Math.floor(j * e.length)));
+    g.current();
+    const M = d.current;
+    if (!M) return;
+    const B = M.getBoundingClientRect(), H = (S - B.left) / B.width, _ = Math.min(e.length - 1, Math.max(0, Math.floor(H * e.length)));
     u(_);
-  }, M = e.map(
+  }, P = e.map(
     (S) => [S.label, String(S.value), S.incomplete ? l("chart.incompleteSr") : ""].filter(Boolean).join(l("sr.listSeparator"))
   ).join(l("sr.listSeparator"));
   return /* @__PURE__ */ c(
@@ -17293,7 +17341,7 @@ function n2({
       style: i,
       className: ["mds-chart-bars", a].filter(Boolean).join(" "),
       role: "img",
-      "aria-label": M,
+      "aria-label": P,
       "data-ds-check": "chart-bars",
       ...o,
       children: [
@@ -17312,7 +17360,7 @@ function n2({
             onPointerCancel: () => u(null),
             children: [
               v ? /* @__PURE__ */ t("span", { className: "mds-chart-bars-zero", style: { insetBlockStart: N }, "aria-hidden": "true" }) : null,
-              e.map((S, P) => /* @__PURE__ */ c("span", { className: "mds-chart-bars-slot", "data-ds-scrub": m === P || void 0, children: [
+              e.map((S, M) => /* @__PURE__ */ c("span", { className: "mds-chart-bars-slot", "data-ds-scrub": m === M || void 0, children: [
                 S.value < 0 ? (
                   /* §8.2: the negative bar hangs FROM the zero line downward —
                      its zone starts at the zero line (insetBlockStart =
@@ -17326,10 +17374,10 @@ function n2({
                       className: [
                         "mds-chart-bars-bar",
                         "mds-chart-bars-bar--negative",
-                        P === k ? "mds-chart-bars-bar--latest-negative" : "",
-                        m === P ? "mds-chart-bars-bar--scrub" : ""
+                        M === k ? "mds-chart-bars-bar--latest-negative" : "",
+                        m === M ? "mds-chart-bars-bar--scrub" : ""
                       ].filter(Boolean).join(" "),
-                      style: { blockSize: ua(S.value, p, x), insetBlockStart: N }
+                      style: { blockSize: ha(S.value, f, x), insetBlockStart: N }
                     }
                   ) })
                 ) : (
@@ -17343,18 +17391,18 @@ function n2({
                     {
                       className: [
                         "mds-chart-bars-bar",
-                        P === k ? v ? "mds-chart-bars-bar--latest-negative" : "mds-chart-bars-bar--latest" : "",
+                        M === k ? v ? "mds-chart-bars-bar--latest-negative" : "mds-chart-bars-bar--latest" : "",
                         S.incomplete ? "mds-chart-bars-bar--incomplete" : "",
-                        m === P ? "mds-chart-bars-bar--scrub" : ""
+                        m === M ? "mds-chart-bars-bar--scrub" : ""
                       ].filter(Boolean).join(" "),
                       style: {
-                        blockSize: ua(S.value, p, x),
+                        blockSize: ha(S.value, f, x),
                         insetBlockEnd: v ? `calc(100% - ${N})` : "0%"
                       }
                     }
                   ) })
                 ),
-                m === P && !n ? /* @__PURE__ */ t("span", { className: "mds-chart-bars-badge", children: /* @__PURE__ */ t(be, { value: Math.abs(S.value), flow: S.value < 0 ? "out" : "in", size: "md" }) }) : null,
+                m === M && !n ? /* @__PURE__ */ t("span", { className: "mds-chart-bars-badge", children: /* @__PURE__ */ t(fe, { value: Math.abs(S.value), flow: S.value < 0 ? "out" : "in", size: "md" }) }) : null,
                 S.value < 0 && !n ? /* @__PURE__ */ c(
                   "span",
                   {
@@ -17366,7 +17414,7 @@ function n2({
                     ]
                   }
                 ) : null,
-                /* @__PURE__ */ t("span", { className: "mds-chart-bars-label", children: f === "ends" && P !== 0 && P !== k ? null : /* @__PURE__ */ t("span", { className: "mds-chart-bars-label-text mds-type-caption", children: se({ text: S.label }) }) })
+                /* @__PURE__ */ t("span", { className: "mds-chart-bars-label", children: h === "ends" && M !== 0 && M !== k ? null : /* @__PURE__ */ t("span", { className: "mds-chart-bars-label-text mds-type-caption", children: de({ text: S.label }) }) })
               ] }, S.label))
             ]
           }
@@ -17379,8 +17427,8 @@ function n2({
     }
   );
 }
-const a2 = ["positive", "negative", "incomplete"], Dc = 5;
-function r2({
+const sp = ["positive", "negative", "incomplete"], Dc = 5;
+function op({
   items: e,
   hidden: n = !1,
   onPress: a,
@@ -17390,7 +17438,7 @@ function r2({
   ref: o,
   ...d
 }) {
-  const m = e.slice(0, Dc), u = e.length - m.length, f = Math.max(...e.map((b) => b.value), 1), h = e.map((b) => [b.label, String(b.value)].filter(Boolean).join(l("sr.listSeparator"))).join(l("sr.listSeparator"));
+  const m = e.slice(0, Dc), u = e.length - m.length, h = Math.max(...e.map((g) => g.value), 1), p = e.map((g) => [g.label, String(g.value)].filter(Boolean).join(l("sr.listSeparator"))).join(l("sr.listSeparator"));
   return /* @__PURE__ */ c(
     "div",
     {
@@ -17399,34 +17447,34 @@ function r2({
       style: s,
       className: ["mds-chart-ranked", r].filter(Boolean).join(" "),
       role: "img",
-      "aria-label": h,
+      "aria-label": p,
       "data-ds-check": "chart-ranked",
       ...d,
       children: [
-        m.map((b, g) => /* @__PURE__ */ c("span", { className: "mds-chart-ranked-item", children: [
+        m.map((g, b) => /* @__PURE__ */ c("span", { className: "mds-chart-ranked-item", children: [
           /* @__PURE__ */ c("span", { className: "mds-chart-ranked-line", children: [
-            /* @__PURE__ */ t("span", { className: "mds-chart-ranked-name mds-type-label", children: se({ text: b.label }) }),
-            n ? null : /* @__PURE__ */ t("span", { className: "mds-chart-ranked-value mds-type-amount-row", children: /* @__PURE__ */ t(be, { value: b.value }) })
+            /* @__PURE__ */ t("span", { className: "mds-chart-ranked-name mds-type-label", children: de({ text: g.label }) }),
+            n ? null : /* @__PURE__ */ t("span", { className: "mds-chart-ranked-value mds-type-amount-row", children: /* @__PURE__ */ t(fe, { value: g.value }) })
           ] }),
-          b.caption ? /* @__PURE__ */ t("span", { className: "mds-chart-ranked-caption mds-type-caption", children: b.caption }) : null,
+          g.caption ? /* @__PURE__ */ t("span", { className: "mds-chart-ranked-caption mds-type-caption", children: g.caption }) : null,
           /* @__PURE__ */ t(
             "span",
             {
               className: [
                 "mds-chart-ranked-bar",
-                g === 0 ? "mds-chart-ranked-bar--first" : ""
+                b === 0 ? "mds-chart-ranked-bar--first" : ""
               ].filter(Boolean).join(" "),
-              style: { inlineSize: `${Math.max(b.value / f * 100, 2).toFixed(2)}%` }
+              style: { inlineSize: `${Math.max(g.value / h * 100, 2).toFixed(2)}%` }
             }
           )
-        ] }, b.label)),
+        ] }, g.label)),
         u > 0 && a ? /* @__PURE__ */ t("button", { type: "button", className: "mds-chart-ranked-all mds-type-caption-strong", onClick: a, children: l("chart.all") }) : null
       ]
     }
   );
 }
-const i2 = ["plain", "captions"], gt = 320, Tt = 160, fn = je.size["dot-signal"] / 2, Fc = je.border["signal-line"], ct = fn + Fc;
-function s2({
+const lp = ["plain", "captions"], gt = 320, Tt = 160, fn = je.size["dot-signal"] / 2, Fc = je.border["signal-line"], ct = fn + Fc;
+function dp({
   items: e,
   hidden: n = !1,
   className: a,
@@ -17435,14 +17483,14 @@ function s2({
   ref: s,
   ...o
 }) {
-  const d = H(null), [m, u] = C(null);
+  const d = T(null), [m, u] = C(null);
   if (e.length < 12) return null;
-  const f = e.map((S) => S.value), h = e.length, b = Math.min(...f), g = Math.max(...f), p = Math.max(g - b, 1), x = (S) => gt - ct - S / (h - 1) * (gt - 2 * ct), w = (S) => ct + (1 - (S - b) / p) * (Tt - 2 * ct), N = e.map((S, P) => `${x(P).toFixed(2)},${w(S.value).toFixed(2)}`).join(" "), v = `M ${x(h - 1).toFixed(2)},${(Tt - ct).toFixed(2)} L ${e.map((S, P) => `${x(P).toFixed(2)},${w(S.value).toFixed(2)}`).join(" L ")} L ${x(0).toFixed(2)},${(Tt - ct).toFixed(2)} Z`, k = Math.round((h - 1) / 2), A = (h > 7 ? [h - 1, k, 0] : [h - 1, h - 1 - Math.round((h - 1) / 3), h - 1 - Math.round(2 * (h - 1) / 3), 0]).filter((S) => S >= 0 && S < h).filter((S, P, B) => B.indexOf(S) === P), y = (S) => {
-    const P = d.current;
-    if (!P) return;
-    const B = P.getBoundingClientRect(), j = 1 - (S - B.left) / B.width, _ = Math.min(h - 1, Math.max(0, Math.round(j * (h - 1))));
+  const h = e.map((S) => S.value), p = e.length, g = Math.min(...h), b = Math.max(...h), f = Math.max(b - g, 1), x = (S) => gt - ct - S / (p - 1) * (gt - 2 * ct), w = (S) => ct + (1 - (S - g) / f) * (Tt - 2 * ct), N = e.map((S, M) => `${x(M).toFixed(2)},${w(S.value).toFixed(2)}`).join(" "), v = `M ${x(p - 1).toFixed(2)},${(Tt - ct).toFixed(2)} L ${e.map((S, M) => `${x(M).toFixed(2)},${w(S.value).toFixed(2)}`).join(" L ")} L ${x(0).toFixed(2)},${(Tt - ct).toFixed(2)} Z`, k = Math.round((p - 1) / 2), A = (p > 7 ? [p - 1, k, 0] : [p - 1, p - 1 - Math.round((p - 1) / 3), p - 1 - Math.round(2 * (p - 1) / 3), 0]).filter((S) => S >= 0 && S < p).filter((S, M, B) => B.indexOf(S) === M), y = (S) => {
+    const M = d.current;
+    if (!M) return;
+    const B = M.getBoundingClientRect(), H = 1 - (S - B.left) / B.width, _ = Math.min(p - 1, Math.max(0, Math.round(H * (p - 1))));
     u(_);
-  }, M = [e[h - 1].label, String(e[h - 1].value), "…", e[0].label, String(e[0].value)].join(l("manage.arrowSr"));
+  }, P = [e[p - 1].label, String(e[p - 1].value), "…", e[0].label, String(e[0].value)].join(l("manage.arrowSr"));
   return /* @__PURE__ */ t(
     "div",
     {
@@ -17451,7 +17499,7 @@ function s2({
       style: i,
       className: ["mds-chart-line", a].filter(Boolean).join(" "),
       role: "img",
-      "aria-label": M,
+      "aria-label": P,
       "data-ds-check": "chart-line",
       ...o,
       children: /* @__PURE__ */ c(
@@ -17471,10 +17519,10 @@ function s2({
             /* @__PURE__ */ c("svg", { viewBox: `0 0 ${gt} ${Tt}`, className: "mds-chart-line-svg", preserveAspectRatio: "none", children: [
               /* @__PURE__ */ t("path", { className: "mds-chart-line-area", d: v }),
               /* @__PURE__ */ t("polyline", { className: "mds-chart-line-stroke", points: N }),
-              /* @__PURE__ */ t("circle", { className: "mds-chart-line-dot", cx: x(h - 1), cy: w(f[h - 1]), r: fn }),
-              m !== null ? /* @__PURE__ */ t("circle", { className: "mds-chart-line-scrub-dot", cx: x(m), cy: w(f[m]), r: fn }) : null
+              /* @__PURE__ */ t("circle", { className: "mds-chart-line-dot", cx: x(p - 1), cy: w(h[p - 1]), r: fn }),
+              m !== null ? /* @__PURE__ */ t("circle", { className: "mds-chart-line-scrub-dot", cx: x(m), cy: w(h[m]), r: fn }) : null
             ] }),
-            m !== null && !n ? /* @__PURE__ */ t("span", { className: "mds-chart-line-badge", style: { insetInlineStart: `${x(m) / gt * 100}%` }, children: /* @__PURE__ */ t(be, { value: f[m], size: "md" }) }) : null,
+            m !== null && !n ? /* @__PURE__ */ t("span", { className: "mds-chart-line-badge", style: { insetInlineStart: `${x(m) / gt * 100}%` }, children: /* @__PURE__ */ t(fe, { value: h[m], size: "md" }) }) : null,
             /* @__PURE__ */ t("span", { className: "mds-chart-line-labels", children: A.map((S) => /* @__PURE__ */ t(
               "span",
               {
@@ -17482,10 +17530,10 @@ function s2({
                   "mds-chart-line-label",
                   "mds-type-caption",
                   S === 0 ? "mds-chart-line-label--start" : "",
-                  S === h - 1 ? "mds-chart-line-label--end" : ""
+                  S === p - 1 ? "mds-chart-line-label--end" : ""
                 ].filter(Boolean).join(" "),
-                style: S === 0 ? { insetInlineStart: "0" } : S === h - 1 ? { insetInlineStart: "auto", insetInlineEnd: "0" } : { insetInlineStart: `${x(S) / gt * 100}%` },
-                children: se({ text: e[S].label })
+                style: S === 0 ? { insetInlineStart: "0" } : S === p - 1 ? { insetInlineStart: "auto", insetInlineEnd: "0" } : { insetInlineStart: `${x(S) / gt * 100}%` },
+                children: de({ text: e[S].label })
               },
               S
             )) })
@@ -17495,8 +17543,8 @@ function s2({
     }
   );
 }
-const o2 = ["year", "scrub"], Oc = 4;
-function l2({
+const cp = ["year", "scrub"], Oc = 4;
+function mp({
   items: e,
   hidden: n = !1,
   className: a,
@@ -17505,7 +17553,7 @@ function l2({
   ref: s,
   ...o
 }) {
-  const d = e.slice(0, Oc), m = Math.max(d.reduce((f, h) => f + h.value, 0), 1), u = d.map((f) => `${f.label} ${f.percent}%`).join(l("manage.arrowSr"));
+  const d = e.slice(0, Oc), m = Math.max(d.reduce((h, p) => h + p.value, 0), 1), u = d.map((h) => `${h.label} ${h.percent}%`).join(l("manage.arrowSr"));
   return /* @__PURE__ */ c(
     "div",
     {
@@ -17518,36 +17566,36 @@ function l2({
       "data-ds-check": "chart-stacked",
       ...o,
       children: [
-        /* @__PURE__ */ t("span", { className: "mds-chart-stacked-bar", children: d.map((f, h) => /* @__PURE__ */ t(
+        /* @__PURE__ */ t("span", { className: "mds-chart-stacked-bar", children: d.map((h, p) => /* @__PURE__ */ t(
           "span",
           {
-            className: ["mds-chart-stacked-part", `mds-chart-stacked-part--${h + 1}`].filter(Boolean).join(" "),
-            style: { inlineSize: `${(f.value / m * 100).toFixed(2)}%` }
+            className: ["mds-chart-stacked-part", `mds-chart-stacked-part--${p + 1}`].filter(Boolean).join(" "),
+            style: { inlineSize: `${(h.value / m * 100).toFixed(2)}%` }
           },
-          f.label
+          h.label
         )) }),
-        /* @__PURE__ */ t("span", { className: "mds-chart-stacked-legend", children: d.map((f) => /* @__PURE__ */ c("span", { className: "mds-chart-stacked-row", children: [
+        /* @__PURE__ */ t("span", { className: "mds-chart-stacked-legend", children: d.map((h) => /* @__PURE__ */ c("span", { className: "mds-chart-stacked-row", children: [
           /* @__PURE__ */ t(
             "span",
             {
-              className: ["mds-chart-stacked-swatch", `mds-chart-stacked-swatch--${d.indexOf(f) + 1}`].filter(Boolean).join(" "),
+              className: ["mds-chart-stacked-swatch", `mds-chart-stacked-swatch--${d.indexOf(h) + 1}`].filter(Boolean).join(" "),
               "aria-hidden": "true"
             }
           ),
-          /* @__PURE__ */ t("span", { className: "mds-chart-stacked-name mds-type-label", children: se({ text: f.label }) }),
+          /* @__PURE__ */ t("span", { className: "mds-chart-stacked-name mds-type-label", children: de({ text: h.label }) }),
           n ? null : /* @__PURE__ */ c("span", { className: "mds-chart-stacked-value mds-type-amount-row", children: [
-            /* @__PURE__ */ t(be, { value: f.value }),
+            /* @__PURE__ */ t(fe, { value: h.value }),
             " · ",
-            f.percent,
+            h.percent,
             "%"
           ] })
-        ] }, f.label)) })
+        ] }, h.label)) })
       ]
     }
   );
 }
-const d2 = ["idle", "hidden"];
-function c2({
+const up = ["idle", "hidden"];
+function hp({
   items: e,
   hidden: n = !1,
   className: a,
@@ -17556,12 +17604,12 @@ function c2({
   ref: s,
   ...o
 }) {
-  const d = H(null), [m, u] = C(null), f = e.flatMap((x) => [x.value, x.previous]), h = Math.max(...f, 1), b = e.length - 1, g = (x) => {
+  const d = T(null), [m, u] = C(null), h = e.flatMap((x) => [x.value, x.previous]), p = Math.max(...h, 1), g = e.length - 1, b = (x) => {
     const w = d.current;
     if (!w) return;
     const N = w.getBoundingClientRect(), v = (x - N.left) / N.width, k = Math.min(e.length - 1, Math.max(0, Math.floor(v * e.length)));
     u(k);
-  }, p = e.map((x) => l("manage.compareSlot", {
+  }, f = e.map((x) => l("manage.compareSlot", {
     label: x.label,
     current: l("chart.thisWeek"),
     value: String(x.value),
@@ -17576,7 +17624,7 @@ function c2({
       style: i,
       className: ["mds-chart-compare", a].filter(Boolean).join(" "),
       role: "img",
-      "aria-label": p,
+      "aria-label": f,
       "data-ds-check": "chart-compare",
       ...o,
       children: [
@@ -17596,10 +17644,10 @@ function c2({
             ref: d,
             className: "mds-chart-compare-plot",
             onPointerDown: (x) => {
-              x.currentTarget.setPointerCapture?.(x.pointerId), g(x.clientX);
+              x.currentTarget.setPointerCapture?.(x.pointerId), b(x.clientX);
             },
             onPointerMove: (x) => {
-              m !== null && g(x.clientX);
+              m !== null && b(x.clientX);
             },
             onPointerUp: () => u(null),
             onPointerCancel: () => u(null),
@@ -17611,21 +17659,21 @@ function c2({
                     className: [
                       "mds-chart-compare-bar",
                       "mds-chart-compare-bar--current",
-                      w === b ? "mds-chart-compare-bar--latest" : "",
+                      w === g ? "mds-chart-compare-bar--latest" : "",
                       m === w ? "mds-chart-compare-bar--scrub" : ""
                     ].filter(Boolean).join(" "),
-                    style: { transform: `scaleY(${(x.value / h).toFixed(3)})` }
+                    style: { transform: `scaleY(${(x.value / p).toFixed(3)})` }
                   }
                 ),
                 /* @__PURE__ */ t(
                   "span",
                   {
                     className: "mds-chart-compare-bar mds-chart-compare-bar--previous",
-                    style: { transform: `scaleY(${(x.previous / h).toFixed(3)})` }
+                    style: { transform: `scaleY(${(x.previous / p).toFixed(3)})` }
                   }
                 )
               ] }),
-              m === w && !n ? /* @__PURE__ */ t("span", { className: "mds-chart-compare-badge", children: /* @__PURE__ */ t(be, { value: x.value, size: "md" }) }) : null,
+              m === w && !n ? /* @__PURE__ */ t("span", { className: "mds-chart-compare-badge", children: /* @__PURE__ */ t(fe, { value: x.value, size: "md" }) }) : null,
               /* @__PURE__ */ t("span", { className: "mds-chart-compare-label", children: /* @__PURE__ */ t("span", { className: "mds-chart-compare-label-text mds-type-caption", children: x.label }) })
             ] }, x.label))
           }
@@ -17634,7 +17682,7 @@ function c2({
     }
   );
 }
-const m2 = ["idle", "scrub"], qc = "https://www.google.com/maps/search/?api=1&query=", zc = "https://www.google.com/maps/search/?api=1&query=";
+const pp = ["idle", "scrub"], qc = "https://www.google.com/maps/search/?api=1&query=", zc = "https://www.google.com/maps/search/?api=1&query=";
 function gn(e) {
   return typeof e == "string" ? { title: e } : e;
 }
@@ -17659,20 +17707,20 @@ function Uc({
   className: d,
   id: m,
   style: u,
-  ref: f,
-  ...h
+  ref: h,
+  ...p
 }) {
-  const b = gn(n), g = a ? gn(a) : void 0;
+  const g = gn(n), b = a ? gn(a) : void 0;
   if (e === "fullDay")
     return /* @__PURE__ */ c(
       "div",
       {
-        ref: f,
+        ref: h,
         id: m,
         style: u,
         className: ["mds-route-line", "mds-route-line--fullday", d].filter(Boolean).join(" "),
         "data-ds-check": "route-line",
-        ...h,
+        ...p,
         children: [
           /* @__PURE__ */ t("span", { className: "mds-route-line-dot mds-route-line-dot--filled", "aria-hidden": "true" }),
           /* @__PURE__ */ t("span", { className: "mds-route-line-fullday-label mds-type-body", children: o || l("route.fullDay") })
@@ -17683,12 +17731,12 @@ function Uc({
     return /* @__PURE__ */ t(
       "div",
       {
-        ref: f,
+        ref: h,
         id: m,
         style: u,
         className: ["mds-route-line", "mds-route-line--provinces", d].filter(Boolean).join(" "),
         "data-ds-check": "route-line",
-        ...h,
+        ...p,
         children: /* @__PURE__ */ c("span", { className: "mds-route-line-provinces mds-type-body", children: [
           /* @__PURE__ */ t("span", { className: "mds-route-line-province-from mds-one-line", children: mt(n) }),
           /* @__PURE__ */ t("span", { className: "mds-route-line-arrow", "aria-hidden": "true", children: "←" }),
@@ -17700,12 +17748,12 @@ function Uc({
     return /* @__PURE__ */ c(
       "div",
       {
-        ref: f,
+        ref: h,
         id: m,
         style: u,
         className: ["mds-route-line", "mds-route-line--compact", d].filter(Boolean).join(" "),
         "data-ds-check": "route-line",
-        ...h,
+        ...p,
         children: [
           /* @__PURE__ */ c("span", { className: "mds-route-line-compact mds-type-label", children: [
             /* @__PURE__ */ t("span", { className: "mds-route-line-side", children: mt(n) }),
@@ -17716,11 +17764,11 @@ function Uc({
         ]
       }
     );
-  const p = i === "problem", x = r === "carrying" || r === "delivered", w = r === "delivered", N = r === "before" ? "mds-route-line-dot--ring-draft" : p ? "mds-route-line-dot--ring-problem" : "mds-route-line-dot--ring-draft", v = l("common.comma"), k = [
-    `${l("route.srFrom")} ${b.title}${b.address ? `${v} ${b.address}` : ""}`,
-    g ? `${l("route.srTo")} ${g.title}${g.address ? `${v} ${g.address}` : ""}` : "",
+  const f = i === "problem", x = r === "carrying" || r === "delivered", w = r === "delivered", N = r === "before" ? "mds-route-line-dot--ring-draft" : f ? "mds-route-line-dot--ring-problem" : "mds-route-line-dot--ring-draft", v = l("common.comma"), k = [
+    `${l("route.srFrom")} ${g.title}${g.address ? `${v} ${g.address}` : ""}`,
+    b ? `${l("route.srTo")} ${b.title}${b.address ? `${v} ${b.address}` : ""}` : "",
     l(r === "before" ? "route.srBefore" : r === "carrying" ? "route.srCarrying" : "route.srDelivered")
-  ].filter(Boolean).join(v), A = (y, M) => /* @__PURE__ */ c("div", { className: "mds-route-line-stop", children: [
+  ].filter(Boolean).join(v), A = (y, P) => /* @__PURE__ */ c("div", { className: "mds-route-line-stop", children: [
     /* @__PURE__ */ t("span", { className: "mds-route-line-stop-title mds-type-body-strong", children: y.title }),
     y.address ? /* @__PURE__ */ t("span", { className: "mds-route-line-stop-address mds-type-caption", children: y.address }) : null,
     y.contactLabel ? /* @__PURE__ */ t("span", { className: "mds-route-line-stop-contact-label mds-type-caption", children: y.contactLabel }) : null,
@@ -17740,12 +17788,12 @@ function Uc({
   return /* @__PURE__ */ c(
     "div",
     {
-      ref: f,
+      ref: h,
       id: m,
       style: u,
       className: ["mds-route-line", "mds-route-line--full", d].filter(Boolean).join(" "),
       "data-ds-check": "route-line",
-      ...h,
+      ...p,
       children: [
         /* @__PURE__ */ t("span", { className: "mds-visually-hidden", children: k }),
         /* @__PURE__ */ c("div", { className: "mds-route-line-body", children: [
@@ -17768,7 +17816,7 @@ function Uc({
                 ].filter(Boolean).join(" ")
               }
             ),
-            g ? /* @__PURE__ */ t(
+            b ? /* @__PURE__ */ t(
               "span",
               {
                 className: [
@@ -17779,16 +17827,16 @@ function Uc({
             ) : null
           ] }),
           /* @__PURE__ */ c("div", { className: "mds-route-line-stops", children: [
-            A(b, !1),
-            g ? A(g, !0) : null
+            A(g, !1),
+            b ? A(b, !0) : null
           ] })
         ] })
       ]
     }
   );
 }
-const bt = 96, Yc = 0.5, sn = /* @__PURE__ */ new Set();
-function u2({
+const bt = 96, Gc = 0.5, sn = /* @__PURE__ */ new Set();
+function fp({
   label: e,
   caption: n,
   route: a,
@@ -17799,60 +17847,60 @@ function u2({
   more: d,
   extraStatus: m,
   action: u,
-  swipeAction: f,
-  mode: h = "compact",
-  onPress: b,
-  className: g,
-  id: p,
+  swipeAction: h,
+  mode: p = "compact",
+  onPress: g,
+  className: b,
+  id: f,
   style: x,
   ref: w,
   ...N
 }) {
-  const { isPressed: v, pressProps: k } = U({ onPress: () => b?.(), disabled: !1 }), [A, y] = C(0), [M, S] = C(!1), P = H(() => S(!1));
-  G(() => {
-    const $ = () => S(!1);
-    return P.current = $, sn.add($), () => {
-      sn.delete($);
+  const { isPressed: v, pressProps: k } = W({ onPress: () => g?.(), disabled: !1 }), [A, y] = C(0), [P, S] = C(!1), M = T(() => S(!1));
+  X(() => {
+    const j = () => S(!1);
+    return M.current = j, sn.add(j), () => {
+      sn.delete(j);
     };
   }, []);
-  const B = H(null), j = H(null), _ = H(!1), I = ($) => {
-    f && (B.current = $.clientX, j.current = $.clientY, _.current = !1);
-  }, F = ($) => {
-    if (B.current === null || j.current === null) return;
-    const T = B.current - $.clientX, V = $.clientY - j.current;
-    if (!_.current && Math.abs(T) > 8 && Math.abs(T) >= 1.5 * Math.abs(V)) {
+  const B = T(null), H = T(null), _ = T(!1), F = (j) => {
+    h && (B.current = j.clientX, H.current = j.clientY, _.current = !1);
+  }, V = (j) => {
+    if (B.current === null || H.current === null) return;
+    const Z = B.current - j.clientX, I = j.clientY - H.current;
+    if (!_.current && Math.abs(Z) > 8 && Math.abs(Z) >= 1.5 * Math.abs(I)) {
       _.current = !0;
       try {
-        $.currentTarget.setPointerCapture?.($.pointerId);
+        j.currentTarget.setPointerCapture?.(j.pointerId);
       } catch {
       }
     }
-    _.current && y(Math.max(0, Math.min(bt, (M ? bt : 0) + T)));
-  }, D = ($) => {
+    _.current && y(Math.max(0, Math.min(bt, (P ? bt : 0) + Z)));
+  }, G = (j) => {
     if (!_.current) {
       B.current = null;
       return;
     }
     _.current = !1, B.current = null;
-    const T = A >= bt * Yc;
-    if (T && !M)
-      for (const V of sn)
-        V !== P.current && V();
-    S(T), y(0);
-  }, O = [
+    const Z = A >= bt * Gc;
+    if (Z && !P)
+      for (const I of sn)
+        I !== M.current && I();
+    S(Z), y(0);
+  }, E = [
     r ? l("order.attentionSr") : "",
     e,
     i?.label,
     a ? `${a.from} ${l("order.routeArrow")} ${a.to}` : "",
     n.map(Xc).filter(Boolean).join(" · ")
-  ].filter(Boolean).join(l("manage.arrowSr")), z = M ? bt : A;
+  ].filter(Boolean).join(l("manage.arrowSr")), q = P ? bt : A;
   return /* @__PURE__ */ c(
     "div",
     {
       ref: w,
-      id: p,
+      id: f,
       style: x,
-      className: ["mds-order-row", v ? "mds-order-row--pressed" : "", g].filter(Boolean).join(" "),
+      className: ["mds-order-row", v ? "mds-order-row--pressed" : "", b].filter(Boolean).join(" "),
       "data-ds-check": "order-row",
       ...N,
       children: [
@@ -17861,40 +17909,40 @@ function u2({
           "div",
           {
             className: "mds-order-row-content",
-            style: { transform: `translateX(${z}px)` },
-            onPointerDown: ($) => {
-              I($), k.onPointerDown($);
+            style: { transform: `translateX(${q}px)` },
+            onPointerDown: (j) => {
+              F(j), k.onPointerDown(j);
             },
-            onPointerMove: ($) => {
-              F($), k.onPointerMove($);
+            onPointerMove: (j) => {
+              V(j), k.onPointerMove(j);
             },
-            onPointerUp: ($) => {
-              D(), k.onPointerUp($);
+            onPointerUp: (j) => {
+              G(), k.onPointerUp(j);
             },
-            onPointerCancel: ($) => {
-              D(), k.onPointerCancel($);
+            onPointerCancel: (j) => {
+              G(), k.onPointerCancel(j);
             },
             children: [
               s ? /* @__PURE__ */ t("span", { className: "mds-order-row-leading", children: s }) : null,
               /* @__PURE__ */ c("span", { className: "mds-order-row-text", children: [
                 /* @__PURE__ */ c("span", { className: "mds-order-row-first", children: [
                   /* @__PURE__ */ t("span", { className: "mds-order-row-name mds-type-body-strong", children: e }),
-                  i ? /* @__PURE__ */ t(Ae, { tone: i.tone, label: i.label, icon: i.icon }) : null,
+                  i ? /* @__PURE__ */ t(Se, { tone: i.tone, label: i.label, icon: i.icon }) : null,
                   m ? (
                     /* 2.1.9: the second badge beside the first, chip-gap apart */
-                    /* @__PURE__ */ t("span", { className: "mds-order-row-extra-status", children: /* @__PURE__ */ t(Ae, { tone: m.tone, label: m.label, icon: m.icon }) })
+                    /* @__PURE__ */ t("span", { className: "mds-order-row-extra-status", children: /* @__PURE__ */ t(Se, { tone: m.tone, label: m.label, icon: m.icon }) })
                   ) : null
                 ] }),
                 a ? /* @__PURE__ */ t(Uc, { variant: "compact", from: a.from, to: a.to }) : null,
-                /* @__PURE__ */ t("span", { className: "mds-order-row-caption mds-type-caption", children: n.map(($, T) => /* @__PURE__ */ c("span", { className: "mds-order-row-caption-part", children: [
-                  T > 0 ? /* @__PURE__ */ t("span", { "aria-hidden": "true", children: " · " }) : null,
-                  Gc($, h)
-                ] }, T)) }),
+                /* @__PURE__ */ t("span", { className: "mds-order-row-caption mds-type-caption", children: n.map((j, Z) => /* @__PURE__ */ c("span", { className: "mds-order-row-caption-part", children: [
+                  Z > 0 ? /* @__PURE__ */ t("span", { "aria-hidden": "true", children: " · " }) : null,
+                  Yc(j, p)
+                ] }, Z)) }),
                 o && o.length > 0 ? (
                   /* 2.1.9: extra caption lines after the badge line — each
                       caption text-secondary; the reason line carries no
                       clamp (the app's own words decide where it wraps). */
-                  /* @__PURE__ */ t("span", { className: "mds-order-row-meta", children: o.map(($, T) => /* @__PURE__ */ t("span", { className: "mds-order-row-meta-line mds-type-caption", children: $ }, T)) })
+                  /* @__PURE__ */ t("span", { className: "mds-order-row-meta", children: o.map((j, Z) => /* @__PURE__ */ t("span", { className: "mds-order-row-meta-line mds-type-caption", children: j }, Z)) })
                 ) : null
               ] }),
               u || d ? (
@@ -17905,13 +17953,13 @@ function u2({
                   "span",
                   {
                     className: "mds-order-row-action-wrap",
-                    onClick: ($) => $.stopPropagation(),
-                    onPointerDown: ($) => $.stopPropagation(),
-                    onPointerUp: ($) => $.stopPropagation(),
-                    onPointerCancel: ($) => $.stopPropagation(),
+                    onClick: (j) => j.stopPropagation(),
+                    onPointerDown: (j) => j.stopPropagation(),
+                    onPointerUp: (j) => j.stopPropagation(),
+                    onPointerCancel: (j) => j.stopPropagation(),
                     children: [
                       u ? /* @__PURE__ */ t(
-                        ke,
+                        ve,
                         {
                           variant: "secondary",
                           "data-ds-exempt": "",
@@ -17927,7 +17975,7 @@ function u2({
                             the row is its 48 zone as the sm button's own note
                             above (the same documented exemption). */
                         /* @__PURE__ */ t(
-                          ke,
+                          ve,
                           {
                             variant: "text",
                             "data-ds-exempt": "",
@@ -17935,7 +17983,7 @@ function u2({
                             className: "mds-order-row-more",
                             "aria-label": l("manage.morePair", { action: d.label, name: e }),
                             onPress: d.onPress,
-                            children: /* @__PURE__ */ t(Nn, { size: 20 })
+                            children: /* @__PURE__ */ t(An, { size: 20 })
                           }
                         )
                       ) : null
@@ -17946,37 +17994,37 @@ function u2({
             ]
           }
         ),
-        f && (M || A > 0) ? /* @__PURE__ */ c(
+        h && (P || A > 0) ? /* @__PURE__ */ c(
           "button",
           {
             type: "button",
             className: "mds-order-row-swipe",
             style: { inlineSize: `${bt}px` },
-            "aria-label": l("manage.actionPair", { action: f.label, name: e }),
+            "aria-label": l("manage.actionPair", { action: h.label, name: e }),
             tabIndex: -1,
-            onClick: () => f.onPress(),
+            onClick: () => h.onPress(),
             children: [
               /* @__PURE__ */ t("span", { className: "mds-order-row-swipe-icon", "aria-hidden": "true", children: "✕" }),
-              /* @__PURE__ */ t("span", { className: "mds-order-row-swipe-label mds-type-caption-strong", children: f.label })
+              /* @__PURE__ */ t("span", { className: "mds-order-row-swipe-label mds-type-caption-strong", children: h.label })
             ]
           }
         ) : null,
-        /* @__PURE__ */ t("span", { className: "mds-visually-hidden", children: se({ text: O }) })
+        /* @__PURE__ */ t("span", { className: "mds-visually-hidden", children: de({ text: E }) })
       ]
     }
   );
 }
-function Gc(e, n) {
-  return typeof e == "string" ? se({ text: e }) : /* @__PURE__ */ c(J, { children: [
+function Yc(e, n) {
+  return typeof e == "string" ? de({ text: e }) : /* @__PURE__ */ c(J, { children: [
     e.label ? `${e.label} ` : "",
-    /* @__PURE__ */ t(be, { value: e.money, size: "md", state: n === "detailed" ? "idle" : void 0 })
+    /* @__PURE__ */ t(fe, { value: e.money, size: "md", state: n === "detailed" ? "idle" : void 0 })
   ] });
 }
 function Xc(e) {
   return typeof e == "string" ? e : e.label ?? "";
 }
-const h2 = ["now", "tracker", "cancelled"];
-function ha(e, n) {
+const gp = ["now", "tracker", "cancelled"];
+function pa(e, n) {
   return e[`w${n}`] ?? "";
 }
 const Kc = {
@@ -17986,7 +18034,7 @@ const Kc = {
   w4: l("rating.w4"),
   w5: l("rating.w5")
 };
-function p2({
+function bp({
   mode: e = "display",
   value: n = 0,
   onChange: a,
@@ -17997,8 +18045,8 @@ function p2({
   ref: d,
   ...m
 }) {
-  const { isPressed: u, pressProps: f } = U({ onPress: () => {
-  }, disabled: !1 }), h = [1, 2, 3, 4, 5];
+  const { isPressed: u, pressProps: h } = W({ onPress: () => {
+  }, disabled: !1 }), p = [1, 2, 3, 4, 5];
   if (e === "display")
     return /* @__PURE__ */ t(
       "div",
@@ -18011,10 +18059,10 @@ function p2({
         role: "img",
         "aria-label": l("rating.displayOf", { value: String(n) }),
         ...m,
-        children: h.map((g) => /* @__PURE__ */ t(un, { size: 14, weight: g <= n ? "fill" : "bold", "aria-hidden": "true" }, g))
+        children: p.map((b) => /* @__PURE__ */ t(un, { size: 14, weight: b <= n ? "fill" : "bold", "aria-hidden": "true" }, b))
       }
     );
-  const b = n >= 1 && n <= 5 ? ha(r, n) : "";
+  const g = n >= 1 && n <= 5 ? pa(r, n) : "";
   return /* @__PURE__ */ c(
     "div",
     {
@@ -18027,36 +18075,36 @@ function p2({
       "aria-label": l("rating.groupName"),
       ...m,
       children: [
-        /* @__PURE__ */ t("div", { className: "mds-rating-stars-row", children: h.map((g) => {
-          const p = g <= n;
+        /* @__PURE__ */ t("div", { className: "mds-rating-stars-row", children: p.map((b) => {
+          const f = b <= n;
           return /* @__PURE__ */ t(
             "button",
             {
               type: "button",
               role: "radio",
-              "aria-checked": n === g,
+              "aria-checked": n === b,
               className: ["mds-rating-stars-star", u ? "mds-rating-stars-star--pressed" : ""].filter(Boolean).join(" "),
-              "aria-label": l("rating.starOf", { value: String(g), label: ha(r, g) }),
-              onClick: () => a?.(g),
-              ...f,
+              "aria-label": l("rating.starOf", { value: String(b), label: pa(r, b) }),
+              onClick: () => a?.(b),
+              ...h,
               children: /* @__PURE__ */ t(
                 un,
                 {
                   size: 32,
-                  weight: p ? "fill" : "regular",
+                  weight: f ? "fill" : "regular",
                   "aria-hidden": "true"
                 }
               )
             },
-            g
+            b
           );
         }) }),
-        /* @__PURE__ */ t("span", { className: "mds-rating-stars-word mds-type-label-strong", role: "status", children: b || "‏" })
+        /* @__PURE__ */ t("span", { className: "mds-rating-stars-word mds-type-label-strong", role: "status", children: g || "‏" })
       ]
     }
   );
 }
-function f2({
+function kp({
   name: e,
   photo: n,
   initial: a,
@@ -18067,14 +18115,14 @@ function f2({
   onFavorite: d,
   isSelf: m = !1,
   preview: u = !1,
-  onPress: f,
-  className: h,
-  id: b,
-  style: g,
-  ref: p,
+  onPress: h,
+  className: p,
+  id: g,
+  style: b,
+  ref: f,
   ...x
 }) {
-  const { isPressed: w, pressProps: N } = U({ onPress: () => f?.(), disabled: u }), [v, k] = C(
+  const { isPressed: w, pressProps: N } = W({ onPress: () => h?.(), disabled: u }), [v, k] = C(
     n ? "loading" : "failed"
   ), A = /* @__PURE__ */ t(
     "button",
@@ -18096,14 +18144,14 @@ function f2({
   return /* @__PURE__ */ c(
     "div",
     {
-      ref: p,
-      id: b,
-      style: g,
+      ref: f,
+      id: g,
+      style: b,
       className: [
         "mds-driver-card",
         w ? "mds-driver-card--pressed" : "",
         u ? "mds-driver-card--preview" : "",
-        h
+        p
       ].filter(Boolean).join(" "),
       "data-ds-check": "driver-card",
       ...x,
@@ -18121,7 +18169,7 @@ function f2({
               onError: () => k("failed")
             }
           ) : a ? /* @__PURE__ */ t("span", { className: "mds-driver-card-photo-initial mds-type-title-section", "aria-hidden": "true", children: a }) : null,
-          m ? /* @__PURE__ */ t("span", { className: "mds-driver-card-self", children: /* @__PURE__ */ t(Ae, { tone: "neutral", label: l("driver.self") }) }) : !u && (d || o) ? (
+          m ? /* @__PURE__ */ t("span", { className: "mds-driver-card-self", children: /* @__PURE__ */ t(Se, { tone: "neutral", label: l("driver.self") }) }) : !u && (d || o) ? (
             /* #39: no onFavorite (and no favorite) → no heart at all — never
                a dead focusable button. The card itself stays pressable. */
             A
@@ -18129,7 +18177,7 @@ function f2({
         ] }),
         /* @__PURE__ */ c("div", { className: "mds-driver-card-content", children: [
           /* @__PURE__ */ t("span", { className: "mds-driver-card-name mds-type-body-strong", children: e }),
-          /* @__PURE__ */ t("span", { className: "mds-driver-card-reputation", children: r && "isNew" in r && r.isNew ? /* @__PURE__ */ t(Ae, { tone: "info", label: l("driver.newDriver") }) : r && !("isNew" in r) ? /* @__PURE__ */ c(J, { children: [
+          /* @__PURE__ */ t("span", { className: "mds-driver-card-reputation", children: r && "isNew" in r && r.isNew ? /* @__PURE__ */ t(Se, { tone: "info", label: l("driver.newDriver") }) : r && !("isNew" in r) ? /* @__PURE__ */ c(J, { children: [
             /* @__PURE__ */ t(un, { size: 14, "aria-hidden": "true" }),
             /* @__PURE__ */ t("span", { className: "mds-driver-card-rating mds-type-label-strong", children: r.value }),
             /* @__PURE__ */ c("span", { className: "mds-driver-card-count mds-type-caption", children: [
@@ -18140,8 +18188,8 @@ function f2({
           ] }) : null }),
           i ? /* @__PURE__ */ t("span", { className: "mds-driver-card-meta mds-type-caption", children: i }) : null,
           s ? /* @__PURE__ */ c("span", { className: "mds-driver-card-route-hint", children: [
-            /* @__PURE__ */ t(Ae, { tone: "info", label: l("driver.fixedRoute"), icon: /* @__PURE__ */ t(Rs, { size: 14, weight: "bold", "aria-hidden": "true" }) }),
-            /* @__PURE__ */ t("span", { className: "mds-driver-card-route-time mds-type-caption", children: se({ text: `${s.day} ${s.time}` }) })
+            /* @__PURE__ */ t(Se, { tone: "info", label: l("driver.fixedRoute"), icon: /* @__PURE__ */ t(Rs, { size: 14, weight: "bold", "aria-hidden": "true" }) }),
+            /* @__PURE__ */ t("span", { className: "mds-driver-card-route-time mds-type-caption", children: de({ text: `${s.day} ${s.time}` }) })
           ] }) : null
         ] })
       ]
@@ -18151,7 +18199,7 @@ function f2({
 function on(e, n, a = !1) {
   const r = e.variant || "primary";
   return /* @__PURE__ */ t(
-    ke,
+    ve,
     {
       variant: r,
       size: "md",
@@ -18163,7 +18211,7 @@ function on(e, n, a = !1) {
     }
   );
 }
-function g2({
+function vp({
   status: e,
   label: n,
   sentence: a,
@@ -18174,21 +18222,21 @@ function g2({
   deadline: d,
   density: m = "regular",
   saving: u = !1,
-  loading: f = !1,
-  className: h,
-  id: b,
-  style: g,
-  ref: p,
+  loading: h = !1,
+  className: p,
+  id: g,
+  style: b,
+  ref: f,
   ...x
 }) {
-  return f ? /* @__PURE__ */ c(
+  return h ? /* @__PURE__ */ c(
     "section",
     {
-      ref: p,
-      id: b,
-      style: g,
+      ref: f,
+      id: g,
+      style: b,
       "aria-busy": "true",
-      className: ["mds-next-action-card", "mds-next-action-card--skeleton", h].filter(Boolean).join(" "),
+      className: ["mds-next-action-card", "mds-next-action-card--skeleton", p].filter(Boolean).join(" "),
       "data-ds-check": "next-action-card",
       ...x,
       children: [
@@ -18201,19 +18249,19 @@ function g2({
   ) : /* @__PURE__ */ c(
     "section",
     {
-      ref: p,
-      id: b,
-      style: g,
+      ref: f,
+      id: g,
+      style: b,
       role: "region",
       "aria-label": l("nextAction.region"),
-      className: ["mds-next-action-card", m === "large" ? "mds-next-action-card--large" : "", h].filter(Boolean).join(" "),
+      className: ["mds-next-action-card", m === "large" ? "mds-next-action-card--large" : "", p].filter(Boolean).join(" "),
       "data-ds-check": "next-action-card",
       ...x,
       children: [
         n ? /* @__PURE__ */ t("span", { className: "mds-next-action-label mds-type-caption-strong", children: n }) : null,
-        /* @__PURE__ */ t(Ae, { tone: e.tone, label: e.label, icon: e.icon }),
-        /* @__PURE__ */ t("h3", { className: "mds-next-action-sentence mds-type-title-section", children: se({ text: a }) }),
-        r ? /* @__PURE__ */ t("p", { className: "mds-next-action-explanation mds-type-body", children: se({ text: r }) }) : null,
+        /* @__PURE__ */ t(Se, { tone: e.tone, label: e.label, icon: e.icon }),
+        /* @__PURE__ */ t("h3", { className: "mds-next-action-sentence mds-type-title-section", children: de({ text: a }) }),
+        r ? /* @__PURE__ */ t("p", { className: "mds-next-action-explanation mds-type-body", children: de({ text: r }) }) : null,
         i,
         s ? /* @__PURE__ */ c("div", { className: "mds-next-action-buttons", children: [
           on(s, m, u),
@@ -18224,8 +18272,8 @@ function g2({
     }
   );
 }
-function b2({ section: e }) {
-  return /* @__PURE__ */ c(jn, { className: "mds-next-action-suggestion", children: [
+function xp({ section: e }) {
+  return /* @__PURE__ */ c(Zn, { className: "mds-next-action-suggestion", children: [
     /* @__PURE__ */ t("span", { className: "mds-next-action-suggestion-sentence mds-type-body-strong", children: e.sentence }),
     e.rows && e.rows.length ? /* @__PURE__ */ t(
       jd,
@@ -18234,7 +18282,7 @@ function b2({ section: e }) {
       }
     ) : null,
     e.approve ? /* @__PURE__ */ t(
-      ke,
+      ve,
       {
         variant: "secondary",
         size: "sm",
@@ -18245,7 +18293,7 @@ function b2({ section: e }) {
     ) : e.ownSentence ? /* @__PURE__ */ t("span", { className: "mds-next-action-suggestion-own mds-type-caption", children: e.ownSentence }) : null
   ] });
 }
-function k2({
+function yp({
   label: e,
   caption: n,
   amount: a,
@@ -18256,9 +18304,9 @@ function k2({
   id: d,
   style: m,
   ref: u,
-  ...f
+  ...h
 }) {
-  const { isPressed: h, pressProps: b } = U({ onPress: () => s?.(), disabled: !1 });
+  const { isPressed: p, pressProps: g } = W({ onPress: () => s?.(), disabled: !1 });
   return /* @__PURE__ */ c(
     "div",
     {
@@ -18268,26 +18316,26 @@ function k2({
       className: [
         "mds-ledger-row",
         r !== void 0 ? "mds-ledger-row--with-mark" : "",
-        h ? "mds-ledger-row--pressed" : "",
+        p ? "mds-ledger-row--pressed" : "",
         o
       ].filter(Boolean).join(" "),
       "data-ds-check": "ledger-row",
-      ...f,
-      ...b,
+      ...h,
+      ...g,
       children: [
         r !== void 0 ? /* @__PURE__ */ t(He, { value: r }) : null,
         /* @__PURE__ */ c("span", { className: "mds-ledger-row-text", children: [
           /* @__PURE__ */ c("span", { className: "mds-ledger-row-first", children: [
             /* @__PURE__ */ t("span", { className: "mds-ledger-row-title mds-type-body-strong", children: e }),
-            i ? /* @__PURE__ */ t(Ae, { tone: "neutral", label: i.label }) : null
+            i ? /* @__PURE__ */ t(Se, { tone: "neutral", label: i.label }) : null
           ] }),
-          /* @__PURE__ */ t("span", { className: "mds-ledger-row-caption mds-type-caption", children: n.map((g, p) => /* @__PURE__ */ c("span", { className: "mds-ledger-row-caption-part", children: [
-            p > 0 ? /* @__PURE__ */ t("span", { "aria-hidden": "true", children: " · " }) : null,
-            Qc(g)
-          ] }, p)) })
+          /* @__PURE__ */ t("span", { className: "mds-ledger-row-caption mds-type-caption", children: n.map((b, f) => /* @__PURE__ */ c("span", { className: "mds-ledger-row-caption-part", children: [
+            f > 0 ? /* @__PURE__ */ t("span", { "aria-hidden": "true", children: " · " }) : null,
+            Qc(b)
+          ] }, f)) })
         ] }),
         /* @__PURE__ */ t("span", { className: "mds-ledger-row-amount mds-type-amount-row", children: /* @__PURE__ */ t(
-          be,
+          fe,
           {
             value: a.value,
             flow: a.direction === "in" ? "in" : a.direction === "out" ? "out" : void 0,
@@ -18301,17 +18349,17 @@ function k2({
 function Qc(e) {
   return typeof e == "string" ? e : /* @__PURE__ */ c(J, { children: [
     e.label ? `${e.label} ` : "",
-    /* @__PURE__ */ t(be, { value: e.money })
+    /* @__PURE__ */ t(fe, { value: e.money })
   ] });
 }
-const v2 = ["active", "cancelled", "reversal"];
+const wp = ["active", "cancelled", "reversal"];
 function Jc(e) {
   return e <= 0 ? l("manage.ageToday") : e === 1 ? l("manage.ageYesterday") : e === 2 ? l("manage.ageTwoDays") : e < 11 ? l("manage.ageDays", { days: String(e) }) : l("manage.ageDaysAcc", { days: String(e) });
 }
 function e0(e) {
   return e <= 0 ? l("manage.ageToday") : e === 1 ? l("manage.ageYesterday") : e === 2 ? l("manage.ageBeforeTwoDays") : e < 11 ? l("manage.ageBeforeDays", { days: String(e) }) : l("manage.ageBeforeDaysAcc", { days: String(e) });
 }
-function x2({
+function Np({
   label: e,
   caption: n,
   amount: a,
@@ -18322,25 +18370,25 @@ function x2({
   onPress: d,
   className: m,
   id: u,
-  style: f,
-  ref: h,
-  ...b
+  style: h,
+  ref: p,
+  ...g
 }) {
-  const { isPressed: g, pressProps: p } = U({ onPress: () => d?.(), disabled: !1 });
+  const { isPressed: b, pressProps: f } = W({ onPress: () => d?.(), disabled: !1 });
   return s === "sentence" ? /* @__PURE__ */ t(
     "div",
     {
-      ref: h,
+      ref: p,
       id: u,
-      style: f,
-      className: ["mds-balance-row", "mds-balance-row--sentence", g ? "mds-balance-row--pressed" : "", m].filter(Boolean).join(" "),
+      style: h,
+      className: ["mds-balance-row", "mds-balance-row--sentence", b ? "mds-balance-row--pressed" : "", m].filter(Boolean).join(" "),
       "data-ds-check": "balance-row",
-      ...b,
-      ...p,
+      ...g,
+      ...f,
       children: /* @__PURE__ */ c("span", { className: "mds-balance-row-sentence mds-type-body", children: [
         e,
         ": ",
-        /* @__PURE__ */ t(be, { value: a }),
+        /* @__PURE__ */ t(fe, { value: a }),
         " ",
         r !== void 0 ? e0(r) : ""
       ] })
@@ -18348,35 +18396,35 @@ function x2({
   ) : /* @__PURE__ */ c(
     "div",
     {
-      ref: h,
+      ref: p,
       id: u,
-      style: f,
+      style: h,
       className: [
         "mds-balance-row",
         s === "row" && o !== void 0 ? "mds-balance-row--with-mark" : "",
-        g ? "mds-balance-row--pressed" : "",
+        b ? "mds-balance-row--pressed" : "",
         m
       ].filter(Boolean).join(" "),
       "data-ds-check": "balance-row",
-      ...b,
-      ...p,
+      ...g,
+      ...f,
       children: [
         s === "row" && o !== void 0 ? /* @__PURE__ */ t(He, { value: o }) : null,
         /* @__PURE__ */ c("span", { className: "mds-balance-row-text", children: [
-          /* @__PURE__ */ t("span", { className: "mds-balance-row-name mds-type-body-strong", children: e }),
+          /* @__PURE__ */ t("span", { className: "mds-balance-row-name mds-type-body-strong mds-truncate", children: e }),
           /* @__PURE__ */ c("span", { className: "mds-balance-row-caption mds-type-caption", children: [
             n,
             n && r !== void 0 ? " · " : "",
             r !== void 0 ? Jc(r) : ""
           ] })
         ] }),
-        /* @__PURE__ */ t("span", { className: "mds-balance-row-amount mds-type-amount-row", children: /* @__PURE__ */ t(be, { value: a, size: i === "detailed" ? "lg" : "md" }) })
+        /* @__PURE__ */ t("span", { className: "mds-balance-row-amount mds-type-amount-row", children: /* @__PURE__ */ t(fe, { value: a, size: i === "detailed" ? "lg" : "md" }) })
       ]
     }
   );
 }
-const y2 = ["row", "sentence", "hidden"];
-function w2({
+const Ap = ["row", "sentence", "hidden"];
+function Sp({
   title: e,
   note: n,
   sentence: a,
@@ -18387,17 +18435,17 @@ function w2({
   onNavigate: d,
   children: m,
   state: u = "idle",
-  className: f,
-  id: h,
-  style: b,
-  ref: g,
-  ...p
+  className: h,
+  id: p,
+  style: g,
+  ref: b,
+  ...f
 }) {
-  const [x, w] = C(!1), N = s ?? x, v = H(null), { phase: k, clipStyle: A, holding: y } = Wt({
+  const [x, w] = C(!1), N = s ?? x, v = T(null), { phase: k, clipStyle: A, holding: y } = Wt({
     open: N,
     containerRef: v,
     clipRadiusVar: "--mds-radius-lg"
-  }), M = i === "inline" ? {
+  }), P = i === "inline" ? {
     role: "button",
     tabIndex: 0,
     "aria-expanded": N,
@@ -18414,13 +18462,13 @@ function w2({
   return /* @__PURE__ */ t(
     "div",
     {
-      ref: g,
-      id: h,
-      style: b,
-      className: ["mds-insight-card-wrap", f].filter(Boolean).join(" "),
+      ref: b,
+      id: p,
+      style: g,
+      className: ["mds-insight-card-wrap", h].filter(Boolean).join(" "),
       "data-ds-check": "insight-card",
-      ...M,
-      ...p,
+      ...P,
+      ...f,
       children: /* @__PURE__ */ c(
         Be,
         {
@@ -18449,11 +18497,11 @@ function w2({
             /* @__PURE__ */ t("span", { className: "mds-insight-card-sentence mds-type-title-card", children: u === "loading" ? /* @__PURE__ */ c("span", { className: "mds-insight-card-skeleton", children: [
               /* @__PURE__ */ t(Y, { variant: "body" }),
               /* @__PURE__ */ t(Y, { variant: "caption" })
-            ] }) : a.map((S, P) => /* @__PURE__ */ t("span", { children: pa(S) }, P)) }),
-            r ? /* @__PURE__ */ t("span", { className: "mds-insight-card-lines", children: r.map((S, P) => /* @__PURE__ */ c("span", { className: ["mds-insight-card-line", `mds-insight-card-line--${S.tone ?? "neutral"}`].filter(Boolean).join(" "), children: [
+            ] }) : a.map((S, M) => /* @__PURE__ */ t("span", { children: fa(S) }, M)) }),
+            r ? /* @__PURE__ */ t("span", { className: "mds-insight-card-lines", children: r.map((S, M) => /* @__PURE__ */ c("span", { className: ["mds-insight-card-line", `mds-insight-card-line--${S.tone ?? "neutral"}`].filter(Boolean).join(" "), children: [
               S.tone === "waiting" && S.icon ? /* @__PURE__ */ t("span", { className: "mds-insight-card-line-icon", "aria-hidden": "true", children: S.icon }) : null,
-              S.parts.map((B, j) => /* @__PURE__ */ t("span", { children: typeof B == "string" ? B : pa(B) }, j))
-            ] }, P)) }) : null,
+              S.parts.map((B, H) => /* @__PURE__ */ t("span", { children: typeof B == "string" ? B : fa(B) }, H))
+            ] }, M)) }) : null,
             i === "inline" && (N || y) ? /* @__PURE__ */ t("span", { className: "mds-insight-card-content", "data-ds-expand-content": "", children: m }) : null
           ]
         }
@@ -18461,17 +18509,17 @@ function w2({
     }
   );
 }
-function pa(e) {
+function fa(e) {
   return typeof e == "string" ? e : /* @__PURE__ */ c(J, { children: [
     e.label ? `${e.label} ` : "",
-    /* @__PURE__ */ t(be, { value: e.money })
+    /* @__PURE__ */ t(fe, { value: e.money })
   ] });
 }
 function t0(e) {
   return typeof e == "string" ? e : e.label ?? "";
 }
-const N2 = ["plain", "expandable", "loading"];
-function A2({
+const Pp = ["plain", "expandable", "loading"];
+function Mp({
   items: e,
   state: n = "idle",
   className: a,
@@ -18517,7 +18565,7 @@ function A2({
       ...o,
       children: e.map((d, m) => /* @__PURE__ */ t("div", { className: "mds-statement-section", role: "table", "aria-label": d.title, children: /* @__PURE__ */ c(Be, { children: [
         d.title ? /* @__PURE__ */ t("span", { className: "mds-statement-title mds-type-title-card", children: d.title }) : null,
-        d.rows.map((u, f) => /* @__PURE__ */ t(n0, { row: u }, f))
+        d.rows.map((u, h) => /* @__PURE__ */ t(n0, { row: u }, h))
       ] }) }, m))
     }
   );
@@ -18550,12 +18598,12 @@ function n0({ row: e }) {
             ]
           }
         ),
-        /* @__PURE__ */ t("span", { className: "mds-statement-row-amount mds-type-amount-row", role: "cell", children: e.amount?.unknown ? /* @__PURE__ */ t("span", { className: "mds-statement-unknown mds-type-caption", children: l("manage.unknownBalance") }) : /* @__PURE__ */ t(be, { value: e.amount?.value ?? 0 }) })
+        /* @__PURE__ */ t("span", { className: "mds-statement-row-amount mds-type-amount-row", role: "cell", children: e.amount?.unknown ? /* @__PURE__ */ t("span", { className: "mds-statement-unknown mds-type-caption", children: l("manage.unknownBalance") }) : /* @__PURE__ */ t(fe, { value: e.amount?.value ?? 0 }) })
       ]
     }
   );
 }
-const S2 = ["income", "loading", "empty"];
+const Bp = ["income", "loading", "empty"];
 function a0(e) {
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
   const n = e.currentTarget, a = Array.from(
@@ -18566,7 +18614,7 @@ function a0(e) {
   a[(r + i + a.length) % a.length]?.focus(), e.preventDefault();
 }
 function r0({ item: e, onPress: n }) {
-  const { pressProps: a } = U({ disabled: e.disabled });
+  const { pressProps: a } = W({ disabled: e.disabled });
   return /* @__PURE__ */ c(
     "button",
     {
@@ -18586,14 +18634,14 @@ function r0({ item: e, onPress: n }) {
     }
   );
 }
-function fa({
+function ga({
   item: e,
   onPress: n,
   more: a,
   moreHref: r,
   categorized: i
 }) {
-  const { pressProps: s } = U({ disabled: e.disabled }), o = a ? r ? l("qa.all_categories_count", { count: a.count }) : l("qa.all_operations_count", { label: l("qa.all_operations"), count: a.count }) : e.fullLabel ?? e.label, d = [
+  const { pressProps: s } = W({ disabled: e.disabled }), o = a ? r ? l("qa.all_categories_count", { count: a.count }) : l("qa.all_operations_count", { label: l("qa.all_operations"), count: a.count }) : e.fullLabel ?? e.label, d = [
     "mds-quick-actions-tile",
     e.featured ? "mds-quick-actions-tile--featured" : "",
     e.disabled ? "mds-quick-actions-tile--disabled" : "",
@@ -18631,7 +18679,27 @@ function fa({
     }
   );
 }
-function i0({
+function i0(e) {
+  const n = e.querySelectorAll(".mds-quick-actions-tile-label");
+  let a = 0;
+  return n.forEach((r) => {
+    const i = r.parentElement;
+    if (!i) return;
+    const s = r.cloneNode(!0);
+    s.style.setProperty("position", "absolute"), s.style.setProperty("visibility", "hidden"), s.style.setProperty("white-space", "nowrap"), s.style.setProperty("-webkit-line-clamp", "unset"), s.style.setProperty("line-clamp", "unset"), s.style.setProperty("width", "auto"), s.style.setProperty("max-width", "none"), s.style.setProperty("overflow", "visible"), i.appendChild(s);
+    const o = s.getBoundingClientRect().width;
+    s.remove(), o > a && (a = o);
+  }), a;
+}
+function s0(e) {
+  const { container: n, perRow: a, nTiles: r, gap: i, padInline: s, touchMin: o, widestLabel: d } = e;
+  if (r <= 2) return !1;
+  const m = (n - (a - 1) * i) / a;
+  if (m < o) return !0;
+  const u = m - 2 * s;
+  return d > 2 * u;
+}
+function o0({
   items: e,
   groupName: n,
   maxVisible: a,
@@ -18642,35 +18710,52 @@ function i0({
   className: d,
   id: m,
   style: u,
-  ref: f
+  ref: h
 }) {
-  const h = e.findIndex((P) => P.featured), b = h >= 0 ? [
-    e[h],
-    ...e.filter((P, B) => B !== h).map((P) => ({ ...P, featured: !1 }))
-  ] : e, g = i === 2 ? 8 : a, p = b.length > g, x = p ? g - 1 : b.length, w = p ? b.slice(0, x) : b, [N, v] = C(!1), k = r ?? l("qa.more"), A = H(null), [y, M] = C(!1);
+  const p = e.findIndex((H) => H.featured), g = p >= 0 ? [
+    e[p],
+    ...e.filter((H, _) => _ !== p).map((H) => ({ ...H, featured: !1 }))
+  ] : e, b = i === 2 ? 8 : a, f = g.length > b, x = f ? b - 1 : g.length, w = f ? g.slice(0, x) : g, [N, v] = C(!1), k = r ?? l("qa.more"), A = T(null), y = f ? w.length + 1 : w.length, P = i === 2 ? Math.max(1, Math.ceil(y / 2)) : y, [S, M] = C(!1);
   Le(() => {
-    const P = A.current;
-    if (!P || typeof ResizeObserver > "u") return;
-    const B = 8, j = p ? w.length + 1 : w.length, _ = () => {
-      const D = P.querySelector(".mds-quick-actions-grid-track"), O = P.querySelector(".mds-quick-actions-tile-label");
-      if (!D) return;
-      const z = D.parentElement?.clientWidth ?? D.clientWidth, T = 4.5 * parseFloat(getComputedStyle(O ?? D).fontSize), V = (re) => (z - (re - 1) * B) / re;
-      let X;
-      j <= 2 ? X = !1 : X = V(j) < T, M(X);
-    }, I = new ResizeObserver(_);
-    I.observe(P);
-    const F = P.querySelector(".mds-quick-actions-grid-track");
-    return F && I.observe(F), window.addEventListener("resize", _), _(), () => {
-      I.disconnect(), window.removeEventListener("resize", _);
+    const H = A.current;
+    if (!H || typeof ResizeObserver > "u") return;
+    const _ = 8, F = () => {
+      const E = H.querySelector(".mds-quick-actions-grid-track"), q = H.querySelector(".mds-quick-actions-tile-label"), j = H.querySelector(".mds-quick-actions-tile");
+      if (!E) return;
+      const Z = E.parentElement?.clientWidth ?? E.clientWidth, I = (ne) => (Z - (ne - 1) * _) / ne;
+      let U;
+      if (y <= 2)
+        U = !1;
+      else if (i === 2) {
+        const ne = getComputedStyle(E), K = j ? getComputedStyle(j) : null, se = parseFloat(ne.columnGap) || _, ce = parseFloat(ne.getPropertyValue("--mds-size-touch-min")) || 48, be = K && parseFloat(K.paddingInlineStart) || 4;
+        U = s0({
+          container: Z,
+          perRow: P,
+          nTiles: y,
+          gap: se,
+          padInline: be,
+          touchMin: ce,
+          widestLabel: i0(H)
+        });
+      } else {
+        const K = 4.5 * parseFloat(getComputedStyle(q ?? E).fontSize);
+        U = I(y) < K;
+      }
+      M(U);
+    }, V = new ResizeObserver(F);
+    V.observe(H);
+    const G = H.querySelector(".mds-quick-actions-grid-track");
+    return G && V.observe(G), window.addEventListener("resize", F), F(), () => {
+      V.disconnect(), window.removeEventListener("resize", F);
     };
-  }, [w.length, p]);
-  const S = y ? 2 : w.length + (p ? 1 : 0);
+  }, [w.length, f, i, P, y]);
+  const B = S ? 2 : i === 2 ? P : w.length + (f ? 1 : 0);
   return /* @__PURE__ */ c(
     "div",
     {
       "data-ds-check": "quick-actions",
-      ref: (P) => {
-        A.current = P, typeof f == "function" ? f(P) : f && typeof f == "object" && (f.current = P);
+      ref: (H) => {
+        A.current = H, typeof h == "function" ? h(H) : h && typeof h == "object" && (h.current = H);
       },
       id: m,
       style: u,
@@ -18686,14 +18771,14 @@ function i0({
             className: "mds-quick-actions-grid-track",
             role: "group",
             "aria-label": n,
-            style: { gridTemplateColumns: `repeat(${S}, minmax(0, 1fr))` },
+            style: { gridTemplateColumns: `repeat(${B}, minmax(0, 1fr))` },
             children: [
-              w.map((P) => /* @__PURE__ */ t(fa, { item: P, onPress: o, categorized: i === 2 }, P.value)),
-              p ? /* @__PURE__ */ t(
-                fa,
+              w.map((H) => /* @__PURE__ */ t(ga, { item: H, onPress: o, categorized: i === 2 }, H.value)),
+              f ? /* @__PURE__ */ t(
+                ga,
                 {
                   item: { value: "__more", label: k, icon: null },
-                  more: { count: b.length, label: k },
+                  more: { count: g.length, label: k },
                   moreHref: s,
                   categorized: i === 2,
                   onPress: () => v(!0)
@@ -18702,13 +18787,13 @@ function i0({
             ]
           }
         ),
-        N && !s ? /* @__PURE__ */ t(xe, { label: l("qa.all_operations"), size: "auto", onDismiss: () => v(!1), children: /* @__PURE__ */ t(o0, { items: b, layout: "list", label: n, onPress: o }) }) : null
+        N && !s ? /* @__PURE__ */ t(xe, { label: l("qa.all_operations"), size: "auto", onDismiss: () => v(!1), children: /* @__PURE__ */ t(d0, { items: g, layout: "list", label: n, onPress: o }) }) : null
       ]
     }
   );
 }
-function s0({ item: e, onPress: n }) {
-  const { pressProps: a } = U({ disabled: e.disabled });
+function l0({ item: e, onPress: n }) {
+  const { pressProps: a } = W({ disabled: e.disabled });
   return /* @__PURE__ */ t("li", { role: "listitem", children: /* @__PURE__ */ c(
     "button",
     {
@@ -18728,7 +18813,7 @@ function s0({ item: e, onPress: n }) {
     }
   ) });
 }
-function o0({
+function d0({
   items: e,
   layout: n = "row",
   label: a,
@@ -18739,18 +18824,18 @@ function o0({
   onPress: d,
   className: m,
   id: u,
-  style: f,
-  ref: h
+  style: h,
+  ref: p
 }) {
-  const b = H(null);
+  const g = T(null);
   if (!e || e.length === 0)
     return null;
-  const g = a ?? l("s.quick_actions");
+  const b = a ?? l("s.quick_actions");
   return n === "grid" ? /* @__PURE__ */ t(
-    i0,
+    o0,
     {
       items: e,
-      groupName: g,
+      groupName: b,
       maxVisible: r,
       moreLabel: i,
       rows: s,
@@ -18758,48 +18843,48 @@ function o0({
       onPress: d,
       className: m,
       id: u,
-      style: f,
-      ref: h
+      style: h,
+      ref: p
     }
   ) : n === "list" ? /* @__PURE__ */ t(
     "div",
     {
-      ref: h,
+      ref: p,
       id: u,
-      style: f,
+      style: h,
       className: ["mds-quick-actions-list", m].filter(Boolean).join(" "),
-      children: /* @__PURE__ */ t(Be, { label: g, children: /* @__PURE__ */ t("ul", { className: "mds-quick-actions-rows", role: "list", "aria-label": g, children: e.map((p) => /* @__PURE__ */ t(s0, { item: p, onPress: d }, p.value)) }) })
+      children: /* @__PURE__ */ t(Be, { label: b, children: /* @__PURE__ */ t("ul", { className: "mds-quick-actions-rows", role: "list", "aria-label": b, children: e.map((f) => /* @__PURE__ */ t(l0, { item: f, onPress: d }, f.value)) }) })
     }
   ) : /* @__PURE__ */ t(
     "div",
     {
       "data-ds-check": "quick-actions",
-      ref: h,
+      ref: p,
       id: u,
-      style: f,
+      style: h,
       className: ["mds-quick-actions", m].filter(Boolean).join(" "),
       children: /* @__PURE__ */ t(
         "div",
         {
-          ref: b,
+          ref: g,
           className: "mds-quick-actions-scroller",
           role: "toolbar",
-          "aria-label": g,
+          "aria-label": b,
           "aria-orientation": "horizontal",
           onKeyDown: a0,
-          children: /* @__PURE__ */ t("div", { className: "mds-quick-actions-chips", children: e.map((p) => /* @__PURE__ */ t(r0, { item: p, onPress: d }, p.value)) })
+          children: /* @__PURE__ */ t("div", { className: "mds-quick-actions-chips", children: e.map((f) => /* @__PURE__ */ t(r0, { item: f, onPress: d }, f.value)) })
         }
       )
     }
   );
 }
-function l0({
+function c0({
   item: e,
   selected: n,
   disabled: a,
   onSelect: r
 }) {
-  const { pressProps: i } = U({ disabled: a });
+  const { pressProps: i } = W({ disabled: a });
   return /* @__PURE__ */ c(
     "button",
     {
@@ -18823,7 +18908,7 @@ function l0({
     }
   );
 }
-function P2({
+function Cp({
   label: e,
   items: n,
   value: a = null,
@@ -18835,16 +18920,16 @@ function P2({
   style: m,
   ref: u
 }) {
-  const f = H(null), h = (b) => {
-    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(b.key)) return;
-    const p = Array.from(
-      (f.current ?? b.currentTarget).querySelectorAll(
+  const h = T(null), p = (g) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(g.key)) return;
+    const f = Array.from(
+      (h.current ?? g.currentTarget).querySelectorAll(
         ".mds-choice-cell"
       )
     ).filter((v) => !v.disabled);
-    if (p.length === 0) return;
-    const x = p.indexOf(document.activeElement), w = b.key === "ArrowLeft" || b.key === "ArrowDown" ? 1 : -1;
-    p[(x + w + p.length) % p.length]?.focus(), b.preventDefault();
+    if (f.length === 0) return;
+    const x = f.indexOf(document.activeElement), w = g.key === "ArrowLeft" || g.key === "ArrowDown" ? 1 : -1;
+    f[(x + w + f.length) % f.length]?.focus(), g.preventDefault();
   };
   return /* @__PURE__ */ c(
     "div",
@@ -18858,20 +18943,20 @@ function P2({
         /* @__PURE__ */ t(
           "div",
           {
-            ref: f,
+            ref: h,
             className: "mds-choice-grid-frame",
             role: "radiogroup",
             "aria-label": e,
-            onKeyDown: h,
-            children: /* @__PURE__ */ t("div", { className: "mds-choice-grid-cells", children: n.map((b) => /* @__PURE__ */ t(
-              l0,
+            onKeyDown: p,
+            children: /* @__PURE__ */ t("div", { className: "mds-choice-grid-cells", children: n.map((g) => /* @__PURE__ */ t(
+              c0,
               {
-                item: b,
-                selected: a === b.value,
-                disabled: i || b.disabled === !0,
+                item: g,
+                selected: a === g.value,
+                disabled: i || g.disabled === !0,
                 onSelect: r
               },
-              b.value
+              g.value
             )) })
           }
         ),
@@ -18883,10 +18968,10 @@ function P2({
     }
   );
 }
-function d0(e) {
+function m0(e) {
   return e.replace(/[\u064B-\u0650\u0670]/g, "").replace(/[\u0623\u0625\u0622]/g, "ا").replace(/\u0629/g, "ه").replace(/\u0649/g, "ي");
 }
-function ar(e, n) {
+function rr(e, n) {
   if (!n) return -1;
   const a = [];
   let r = "";
@@ -18897,17 +18982,17 @@ function ar(e, n) {
     for (const m of d)
       r += m, a.push(s);
   }
-  const i = r.indexOf(d0(n));
+  const i = r.indexOf(m0(n));
   return i >= 0 ? a[i] ?? -1 : -1;
 }
-function c0({
+function u0({
   suggestion: e,
   query: n,
   active: a,
   onPick: r,
   onHover: i
 }) {
-  const s = ar(e.value, n);
+  const s = rr(e.value, n);
   let o = e.value;
   return s > 0 ? o = /* @__PURE__ */ c(J, { children: [
     /* @__PURE__ */ t("span", { children: e.value.slice(0, s) }),
@@ -18932,8 +19017,8 @@ function c0({
     }
   );
 }
-const m0 = 5;
-function M2({
+const h0 = 5;
+function Hp({
   label: e,
   value: n,
   onChange: a,
@@ -18944,18 +19029,18 @@ function M2({
   className: d,
   id: m,
   style: u,
-  ref: f
+  ref: h
 }) {
-  const h = et(), b = H(null), [g, p] = C(!1), [x, w] = C(0), [N, v] = C(!1), k = g && !i && !r && !N, y = (n ? s.filter((B) => ar(B.value, n) >= 0) : s).slice(0, m0), M = k && y.length > 0, S = (B) => {
-    a(B.value), o?.(B.value), v(!0), b.current?.focus();
-  }, P = (B) => {
-    M && (B.key === "ArrowDown" || B.key === "ArrowLeft" ? (w((j) => (j + 1) % y.length), B.preventDefault()) : B.key === "ArrowUp" || B.key === "ArrowRight" ? (w((j) => (j - 1 + y.length) % y.length), B.preventDefault()) : B.key === "Enter" && (S(y[x] ?? y[0]), B.preventDefault()));
+  const p = et(), g = T(null), [b, f] = C(!1), [x, w] = C(0), [N, v] = C(!1), k = b && !i && !r && !N, y = (n ? s.filter((B) => rr(B.value, n) >= 0) : s).slice(0, h0), P = k && y.length > 0, S = (B) => {
+    a(B.value), o?.(B.value), v(!0), g.current?.focus();
+  }, M = (B) => {
+    P && (B.key === "ArrowDown" || B.key === "ArrowLeft" ? (w((H) => (H + 1) % y.length), B.preventDefault()) : B.key === "ArrowUp" || B.key === "ArrowRight" ? (w((H) => (H - 1 + y.length) % y.length), B.preventDefault()) : B.key === "Enter" && (S(y[x] ?? y[0]), B.preventDefault()));
   };
   return /* @__PURE__ */ c(
     "div",
     {
       "data-ds-check": "name-field",
-      ref: f,
+      ref: h,
       id: m,
       style: u,
       className: [
@@ -18968,39 +19053,39 @@ function M2({
         /* @__PURE__ */ t(
           "input",
           {
-            ref: b,
+            ref: g,
             type: "text",
             className: "mds-name-field-input",
             value: n,
             disabled: r,
             role: "combobox",
-            "aria-expanded": M,
-            "aria-controls": M ? h : void 0,
+            "aria-expanded": P,
+            "aria-controls": P ? p : void 0,
             "aria-autocomplete": "list",
             "aria-label": e,
             "aria-invalid": i ? !0 : void 0,
             onChange: (B) => {
               a(B.target.value), w(0), v(!1);
             },
-            onFocus: () => p(!0),
-            onBlur: () => p(!1),
-            onKeyDown: P
+            onFocus: () => f(!0),
+            onBlur: () => f(!1),
+            onKeyDown: M
           }
         ),
         i ? /* @__PURE__ */ c("div", { className: "mds-name-field-error mds-field-error-row", role: "alert", children: [
           /* @__PURE__ */ t(Je, { size: 16, weight: "bold" }),
           /* @__PURE__ */ t("span", { className: "mds-type-caption-strong", children: i })
         ] }) : null,
-        M ? /* @__PURE__ */ c("div", { className: "mds-name-field-list", id: h, role: "listbox", "aria-label": e, children: [
+        P ? /* @__PURE__ */ c("div", { className: "mds-name-field-list", id: p, role: "listbox", "aria-label": e, children: [
           /* @__PURE__ */ t("span", { className: "mds-visually-hidden", "aria-live": "polite", children: l("sr.suggestions", { n: y.length }) }),
-          y.map((B, j) => /* @__PURE__ */ t(
-            c0,
+          y.map((B, H) => /* @__PURE__ */ t(
+            u0,
             {
               suggestion: B,
               query: n,
-              active: j === x,
+              active: H === x,
               onPick: () => S(B),
-              onHover: () => w(j)
+              onHover: () => w(H)
             },
             B.value
           ))
@@ -19009,14 +19094,14 @@ function M2({
     }
   );
 }
-function ga(e) {
+function ba(e) {
   const n = /^(-?\d{4})-(\d{2})-(\d{2})$/.exec(e);
   if (!n) return;
   const [, a, r, i] = n, s = Number.parseInt(a, 10), o = Number.parseInt(r, 10), d = Number.parseInt(i, 10);
   if (!(!Number.isFinite(s) || !Number.isFinite(o) || !Number.isFinite(d)))
     return { year: s, month: o, day: d };
 }
-function B2({
+function Tp({
   value: e,
   today: n,
   onChange: a,
@@ -19028,23 +19113,23 @@ function B2({
   style: m,
   ref: u
 }) {
-  const [f, h] = C(!1), b = H(null), { phase: g, clipStyle: p, holding: x } = Wt({ open: f, containerRef: b }), w = (P) => {
-    b.current = P, typeof u == "function" ? u(P) : u && (u.current = P);
+  const [h, p] = C(!1), g = T(null), { phase: b, clipStyle: f, holding: x } = Wt({ open: h, containerRef: g }), w = (M) => {
+    g.current = M, typeof u == "function" ? u(M) : u && (u.current = M);
   };
   if (r)
     return null;
-  const N = e === n, v = ga(e), k = N ? l("t.date_today") : l("t.date_value", { date: v ? Ne(v) : e }), A = v ? Ne(v) : e, y = (() => {
-    const P = ga(n);
-    return P ? Ne(P) : n;
-  })(), M = v ? l(`sr.month.${v.month}`) : "", S = v ? `${v.day} ${M} ${v.year}` : e;
+  const N = e === n, v = ba(e), k = N ? l("t.date_today") : l("t.date_value", { date: v ? Ae(v) : e }), A = v ? Ae(v) : e, y = (() => {
+    const M = ba(n);
+    return M ? Ae(M) : n;
+  })(), P = v ? l(`sr.month.${v.month}`) : "", S = v ? `${v.day} ${P} ${v.year}` : e;
   return /* @__PURE__ */ c(
     "div",
     {
       "data-ds-check": "date-line",
       ref: w,
       id: d,
-      style: { ...m, ...p },
-      "data-ds-expand": g,
+      style: { ...m, ...f },
+      "data-ds-expand": b,
       className: [
         "mds-date-line",
         s ? "mds-date-line--error" : "",
@@ -19056,13 +19141,13 @@ function B2({
           {
             type: "button",
             className: ["mds-date-line-row", i ? "mds-date-line-row--disabled" : ""].join(" "),
-            "aria-expanded": f,
+            "aria-expanded": h,
             "aria-label": [k, S].filter(Boolean).join(l("sr.listSeparator")),
             disabled: i,
-            onClick: () => !i && h((P) => !P),
+            onClick: () => !i && p((M) => !M),
             children: [
               /* @__PURE__ */ t("span", { className: "mds-date-line-icon", "aria-hidden": "true", children: /* @__PURE__ */ t(qt, { size: 20, weight: "regular" }) }),
-              /* @__PURE__ */ t("span", { className: "mds-date-line-text", children: se({ text: k }) }),
+              /* @__PURE__ */ t("span", { className: "mds-date-line-text", children: de({ text: k }) }),
               /* @__PURE__ */ t(
                 "span",
                 {
@@ -19079,15 +19164,15 @@ function B2({
           /* @__PURE__ */ t(Je, { size: 16, weight: "bold" }),
           /* @__PURE__ */ t("span", { className: "mds-type-caption-strong", children: s })
         ] }) : null,
-        f || x ? /* @__PURE__ */ t("div", { className: "mds-date-line-grid", "data-ds-expand-content": "", children: /* @__PURE__ */ t(
-          Oa,
+        h || x ? /* @__PURE__ */ t("div", { className: "mds-date-line-grid", "data-ds-expand-content": "", children: /* @__PURE__ */ t(
+          qa,
           {
             mode: "single",
             month: v ? `${String(v.month).padStart(2, "0")}/${v.year}` : `${e.slice(5, 7)}/${e.slice(0, 4)}`,
             value: A,
             max: y,
-            onChange: (P) => {
-              typeof P == "string" && (a?.(P), h(!1));
+            onChange: (M) => {
+              typeof M == "string" && (a?.(M), p(!1));
             }
           }
         ) }) : null
@@ -19098,7 +19183,7 @@ function B2({
 function jt(e) {
   e.stopPropagation();
 }
-function C2({
+function jp({
   label: e,
   quantity: n,
   onQuantityChange: a,
@@ -19109,28 +19194,28 @@ function C2({
   onLockedPress: d,
   error: m,
   className: u,
-  id: f,
-  style: h,
-  ref: b
+  id: h,
+  style: p,
+  ref: g
 }) {
-  const { pressProps: g } = U({
+  const { pressProps: b } = W({
     disabled: o ? !d : !s,
     onPress: o ? d : s
-  }), p = r ? `${n} ${r}` : `${n}`;
+  }), f = r ? `${n} ${r}` : `${n}`;
   return /* @__PURE__ */ c(
     "div",
     {
       "data-ds-check": "line-item-row",
-      ref: b,
-      id: f,
-      style: h,
+      ref: g,
+      id: h,
+      style: p,
       className: [
         "mds-line-item-row",
         o ? "mds-line-item-row--locked" : "",
         u ?? ""
       ].filter(Boolean).join(" "),
       children: [
-        /* @__PURE__ */ c("div", { className: "mds-line-item-row-main", ...g, children: [
+        /* @__PURE__ */ c("div", { className: "mds-line-item-row-main", ...b, children: [
           /* @__PURE__ */ c("div", { className: "mds-line-item-row-line1", children: [
             /* @__PURE__ */ t("span", { className: "mds-line-item-row-label", children: e }),
             !o && s ? /* @__PURE__ */ t("span", { className: "mds-line-item-row-edit", onPointerDown: jt, onClick: jt, children: /* @__PURE__ */ t(
@@ -19144,9 +19229,9 @@ function C2({
             ) }) : null
           ] }),
           /* @__PURE__ */ c("div", { className: "mds-line-item-row-line2", children: [
-            o ? /* @__PURE__ */ t("span", { className: "mds-line-item-row-qtytext mds-type-body", children: [e, `${l("lineItem.quantity")} ${p}`, l("sr.read_only")].filter(Boolean).join(l("sr.listSeparator")) }) : /* @__PURE__ */ c("span", { className: "mds-line-item-row-editor", onPointerDown: jt, onClick: jt, children: [
+            o ? /* @__PURE__ */ t("span", { className: "mds-line-item-row-qtytext mds-type-body", children: [e, `${l("lineItem.quantity")} ${f}`, l("sr.read_only")].filter(Boolean).join(l("sr.listSeparator")) }) : /* @__PURE__ */ c("span", { className: "mds-line-item-row-editor", onPointerDown: jt, onClick: jt, children: [
               /* @__PURE__ */ t(
-                Ea,
+                Ra,
                 {
                   label: l("lineItem.quantity"),
                   value: n,
@@ -19166,7 +19251,7 @@ function C2({
     }
   );
 }
-function H2({
+function Zp({
   label: e,
   caption: n,
   amount: a,
@@ -19177,21 +19262,21 @@ function H2({
   onReopen: d,
   saveState: m = "idle",
   className: u,
-  id: f,
-  style: h,
-  ref: b
+  id: h,
+  style: p,
+  ref: g
 }) {
-  const { pressProps: g } = U({}), p = i !== null, x = m === "sending", w = H(null), { phase: N, clipStyle: v, holding: k } = Wt({
-    open: !p,
+  const { pressProps: b } = W({}), f = i !== null, x = m === "sending", w = T(null), { phase: N, clipStyle: v, holding: k } = Wt({
+    open: !f,
     containerRef: w,
     clipRadiusVar: "--mds-radius-lg"
-  }), A = !p || k;
+  }), A = !f || k;
   return /* @__PURE__ */ t(
     "div",
     {
-      ref: b,
-      id: f,
-      style: h,
+      ref: g,
+      id: h,
+      style: p,
       className: ["mds-review-card", u ?? ""].filter(Boolean).join(" "),
       children: /* @__PURE__ */ t(
         "div",
@@ -19202,7 +19287,7 @@ function H2({
           className: "mds-surface mds-review-card-surface",
           role: "group",
           "aria-label": e,
-          children: p && !k ? /* @__PURE__ */ c(
+          children: f && !k ? /* @__PURE__ */ c(
             "div",
             {
               className: [
@@ -19212,7 +19297,7 @@ function H2({
               role: d ? "button" : void 0,
               "aria-label": [e, s].filter(Boolean).join(l("sr.listSeparator")),
               "aria-disabled": !d || void 0,
-              ...d ? g : {},
+              ...d ? b : {},
               onClick: d,
               children: [
                 /* @__PURE__ */ t("span", { className: "mds-review-card-collapsed-label", children: e }),
@@ -19223,20 +19308,20 @@ function H2({
           ) : A ? /* @__PURE__ */ c(J, { children: [
             /* @__PURE__ */ c("div", { className: "mds-review-card-header", "data-ds-expand-content": "", children: [
               /* @__PURE__ */ t("span", { className: "mds-review-card-title", children: e }),
-              a ? /* @__PURE__ */ t(be, { value: a.value, className: "mds-review-card-amount" }) : null
+              a ? /* @__PURE__ */ t(fe, { value: a.value, className: "mds-review-card-amount" }) : null
             ] }),
             n ? /* @__PURE__ */ t("div", { className: "mds-review-card-caption", "data-ds-expand-content": "", children: n }) : null,
             /* @__PURE__ */ t("div", { className: "mds-review-card-buttons", role: "group", "data-ds-expand-content": "", children: r.map((y) => {
-              const M = x && y.value === i;
+              const P = x && y.value === i;
               return /* @__PURE__ */ t(
-                ke,
+                ve,
                 {
                   "data-ds-check": "review-card",
                   variant: "secondary",
                   size: "sm",
                   "data-ds-exempt": "",
                   className: "mds-review-card-button",
-                  loading: M || void 0,
+                  loading: P || void 0,
                   disabled: x || void 0,
                   onPress: x ? void 0 : () => o?.(y.value),
                   children: y.label
@@ -19254,464 +19339,497 @@ function H2({
     }
   );
 }
-const u0 = we.presence["enter-delay"] + we.presence.enter, h0 = we.presence.leave;
-function T2(e, n) {
-  const [a, r] = C(null), [i, s] = C(/* @__PURE__ */ new Map()), o = Ie(() => e.map((A) => A.id), [e]);
+const p0 = Ne.presence["enter-delay"] + Ne.presence.enter, f0 = Ne.presence.leave;
+function Lp(e, n) {
+  const [a, r] = C(null), [i, s] = C(/* @__PURE__ */ new Map()), o = Ee(() => e.map((A) => A.id), [e]);
   if (!(a !== null && a.ids.length === o.length && a.ids.every((A, y) => A === o[y]))) {
-    const A = a?.index ?? /* @__PURE__ */ new Map(), y = a ? o.filter((P) => !a.ids.includes(P)) : [], M = a ? a.ids.filter((P) => !o.includes(P)) : [], S = new Map(i);
-    for (const P of y)
-      S.set(P, { state: "entering", index: o.indexOf(P) });
-    for (const P of M)
-      S.set(P, {
+    const A = a?.index ?? /* @__PURE__ */ new Map(), y = a ? o.filter((M) => !a.ids.includes(M)) : [], P = a ? a.ids.filter((M) => !o.includes(M)) : [], S = new Map(i);
+    for (const M of y)
+      S.set(M, { state: "entering", index: o.indexOf(M) });
+    for (const M of P)
+      S.set(M, {
         state: "leaving",
-        index: A.get(P) ?? 0,
-        item: a?.items.get(P)
+        index: A.get(M) ?? 0,
+        item: a?.items.get(M)
       });
     s(S), r({
       ids: [...o],
-      items: new Map(e.map((P) => [P.id, P])),
-      index: new Map(o.map((P, B) => [P, B]))
+      items: new Map(e.map((M) => [M.id, M])),
+      index: new Map(o.map((M, B) => [M, B]))
     });
   }
-  const m = H(n?.onLeaveEnd), u = H(i);
-  G(() => {
+  const m = T(n?.onLeaveEnd), u = T(i);
+  X(() => {
     m.current = n?.onLeaveEnd, u.current = i;
   });
-  const f = H(/* @__PURE__ */ new Set()), h = me((A) => {
-    if (f.current.has(A)) return;
-    f.current.add(A);
+  const h = T(/* @__PURE__ */ new Set()), p = ue((A) => {
+    if (h.current.has(A)) return;
+    h.current.add(A);
     const y = u.current.get(A)?.index ?? 0;
     m.current?.(A, y);
-  }, []), b = me(
+  }, []), g = ue(
     (A) => {
       const y = u.current.get(A)?.state === "leaving";
-      s((M) => {
-        const S = M.get(A);
-        if (!S) return M;
-        const P = new Map(M);
-        return S.state === "leaving" ? P.delete(A) : P.set(A, { ...S, state: "present" }), P;
-      }), y && h(A);
+      s((P) => {
+        const S = P.get(A);
+        if (!S) return P;
+        const M = new Map(P);
+        return S.state === "leaving" ? M.delete(A) : M.set(A, { ...S, state: "present" }), M;
+      }), y && p(A);
     },
-    [h]
-  ), g = Ie(() => [...i].filter(([, A]) => A.state === "leaving").map(([A]) => A), [i]), p = Ie(() => [...i].filter(([, A]) => A.state === "entering").map(([A]) => A), [i]), x = `${g.join(",")}|${p.join(",")}`;
-  G(() => {
-    if (!g.length && !p.length) return;
+    [p]
+  ), b = Ee(() => [...i].filter(([, A]) => A.state === "leaving").map(([A]) => A), [i]), f = Ee(() => [...i].filter(([, A]) => A.state === "entering").map(([A]) => A), [i]), x = `${b.join(",")}|${f.join(",")}`;
+  X(() => {
+    if (!b.length && !f.length) return;
     const A = window.setTimeout(() => {
-      const y = g.filter((M) => !f.current.has(M));
-      s((M) => {
-        const S = new Map(M);
-        return g.forEach((P) => S.delete(P)), p.forEach((P) => {
-          const B = S.get(P);
-          B && B.state === "entering" && S.set(P, { ...B, state: "present" });
+      const y = b.filter((P) => !h.current.has(P));
+      s((P) => {
+        const S = new Map(P);
+        return b.forEach((M) => S.delete(M)), f.forEach((M) => {
+          const B = S.get(M);
+          B && B.state === "entering" && S.set(M, { ...B, state: "present" });
         }), S;
-      }), y.forEach((M) => h(M));
-    }, Math.max(h0, u0) + 60);
+      }), y.forEach((P) => p(P));
+    }, Math.max(f0, p0) + 60);
     return () => window.clearTimeout(A);
   }, [x]);
-  const w = Ie(() => {
+  const w = Ee(() => {
     const A = /* @__PURE__ */ new Map();
-    for (const [P, B] of i)
-      B.state === "leaving" && !o.includes(P) && B.item !== void 0 && A.set(P, B.item);
+    for (const [M, B] of i)
+      B.state === "leaving" && !o.includes(M) && B.item !== void 0 && A.set(M, B.item);
     const y = [];
-    e.forEach((P, B) => y.push({ id: P.id, item: P, pos: B, leaving: !1 })), A.forEach((P, B) => y.push({ id: B, item: P, pos: i.get(B)?.index ?? 0, leaving: !0 })), y.sort((P, B) => P.pos - B.pos || (P.leaving ? -1 : 1) - (B.leaving ? -1 : 1));
-    const M = [], S = /* @__PURE__ */ new Set();
-    for (const P of y)
-      S.has(P.id) || P.leaving && o.includes(P.id) || (M.push(P.item), S.add(P.id));
-    return M;
-  }, [e, i, o]), N = me(
+    e.forEach((M, B) => y.push({ id: M.id, item: M, pos: B, leaving: !1 })), A.forEach((M, B) => y.push({ id: B, item: M, pos: i.get(B)?.index ?? 0, leaving: !0 })), y.sort((M, B) => M.pos - B.pos || (M.leaving ? -1 : 1) - (B.leaving ? -1 : 1));
+    const P = [], S = /* @__PURE__ */ new Set();
+    for (const M of y)
+      S.has(M.id) || M.leaving && o.includes(M.id) || (P.push(M.item), S.add(M.id));
+    return P;
+  }, [e, i, o]), N = ue(
     (A) => {
       const y = i.get(A);
       return y && (y.state === "entering" || y.state === "leaving") ? y.state : o.includes(A) ? "present" : void 0;
     },
     [i, o]
-  ), v = g.length, k = p.length;
-  return { held: w, presenceOf: N, onPresenceEnd: b, leavingCount: v, enteringCount: k };
+  ), v = b.length, k = f.length;
+  return { held: w, presenceOf: N, onPresenceEnd: g, leavingCount: v, enteringCount: k };
+}
+const g0 = 1e3;
+function $p(e) {
+  const n = T(null), a = T({
+    pairs: /* @__PURE__ */ new Map(),
+    lastDown: null,
+    armed: !1
+  });
+  return X(() => {
+    if (!e) return;
+    const r = n.current;
+    if (!r) return;
+    const { pairs: i } = a.current, s = (m) => {
+      a.current.armed = !0, i.set(m.pointerId, m.target), i.size > 32 && i.clear(), a.current.lastDown = { el: m.target, at: performance.now() };
+    }, o = () => {
+      a.current.armed = !0;
+    }, d = (m) => {
+      if (!a.current.armed) return;
+      const u = m.pointerId;
+      if (u !== void 0) {
+        const h = i.get(u) ?? null;
+        if (h && r.contains(h)) return;
+      } else {
+        const { lastDown: h } = a.current;
+        if (h && performance.now() - h.at < g0 && h.el && r.contains(h.el))
+          return;
+      }
+      m.preventDefault(), m.stopPropagation();
+    };
+    return r.addEventListener("pointerdown", s, !0), r.addEventListener("mousedown", o, !0), r.addEventListener("click", d, !0), () => {
+      r.removeEventListener("pointerdown", s, !0), r.removeEventListener("mousedown", o, !0), r.removeEventListener("click", d, !0);
+    };
+  }, [e]), n;
 }
 export {
   Xe as ActionBar,
-  ym as ActionBarStates,
-  tu as ActivityLog,
-  nu as ActivityLogStates,
-  P1 as AddIcon,
-  ch as AgendaList,
-  mh as AgendaListStates,
+  Am as ActionBarStates,
+  ru as ActivityLog,
+  iu as ActivityLogStates,
+  C1 as AddIcon,
+  hh as AgendaList,
+  ph as AgendaListStates,
   cl as AmountField,
-  um as AmountFieldStates,
+  fm as AmountFieldStates,
   ul as AmountKeypad,
-  hm as AmountKeypadStates,
+  gm as AmountKeypadStates,
   ln as AmountVisibilityProvider,
   sl as AmountVisibilityToggle,
-  am as AmountVisibilityToggleStates,
+  sm as AmountVisibilityToggleStates,
   Wr as AmountsHiddenIcon,
   qr as AmountsShownIcon,
-  J0 as AppointmentIcon,
+  n1 as AppointmentIcon,
   _c as AskAboutThis,
-  Jh as AskAboutThisStates,
-  zh as AskAnswer,
-  Wh as AskAnswerStates,
-  Hu as AskButton,
-  Tu as AskButtonStates,
-  Uh as AskComputedResult,
-  Yh as AskComputedResultStates,
+  np as AskAboutThisStates,
+  Gh as AskAnswer,
+  Yh as AskAnswerStates,
+  Zu as AskButton,
+  Lu as AskButtonStates,
+  Xh as AskComputedResult,
+  Kh as AskComputedResultStates,
   Ec as AskContextChip,
-  Rh as AskContextChipStates,
-  Kh as AskLimit,
-  Qh as AskLimitStates,
-  Gh as AskNavResult,
-  Xh as AskNavResultStates,
-  Dh as AskPanel,
-  Fh as AskPanelStates,
+  Fh as AskContextChipStates,
+  ep as AskLimit,
+  tp as AskLimitStates,
+  Qh as AskNavResult,
+  Jh as AskNavResultStates,
+  qh as AskPanel,
+  zh as AskPanelStates,
   xt as AskSymbolIcon,
   Rc as AskThinking,
-  _h as AskThinkingStates,
-  Oh as AskUserMessage,
-  qh as AskUserMessageStates,
-  B1 as AvailabilityIcon,
+  Oh as AskThinkingStates,
+  Wh as AskUserMessage,
+  Uh as AskUserMessageStates,
+  T1 as AvailabilityIcon,
   ut as BackIcon,
   es as BackspaceIcon,
-  x2 as BalanceRow,
-  y2 as BalanceRowStates,
-  ke as Button,
-  bm as ButtonStates,
+  Np as BalanceRow,
+  Ap as BalanceRowStates,
+  ve as Button,
+  xm as ButtonStates,
   qt as CalendarIcon,
-  Pn as CameraIcon,
-  F0 as CatAdsIcon,
-  q0 as CatEquipmentIcon,
-  R0 as CatGasIcon,
-  I0 as CatMaterialsIcon,
-  z0 as CatOtherIcon,
-  _0 as CatRentIcon,
-  O0 as CatToolsIcon,
-  D0 as CatTransportIcon,
-  E0 as CatUtilitiesIcon,
-  J1 as CategoryBusinessIcon,
-  F1 as CategoryCleaningIcon,
-  _1 as CategoryConstructionIcon,
-  Q1 as CategoryContractingIcon,
-  O1 as CategoryCosmeticsIcon,
-  V1 as CategoryFoodIcon,
-  W1 as CategoryIndustrialIcon,
-  X1 as CategoryMaintenanceIcon,
-  em as CategoryOtherIcon,
-  $1 as CategoryPackagingIcon,
-  D1 as CategoryPrintingIcon,
-  I1 as CategoryProduceIcon,
-  z1 as CategoryRestaurantIcon,
-  Y1 as CategorySalonIcon,
-  U1 as CategoryStoreIcon,
-  G1 as CategoryTechIcon,
-  E1 as CategoryTextilesIcon,
-  q1 as CategoryToolsIcon,
-  K1 as CategoryTransportIcon,
-  R1 as CategoryWoodIcon,
-  n2 as ChartBars,
-  a2 as ChartBarsStates,
-  e2 as ChartCard,
-  t2 as ChartCardStates,
-  c2 as ChartCompare,
-  m2 as ChartCompareStates,
-  i1 as ChartIcon,
-  s2 as ChartLine,
-  o2 as ChartLineStates,
-  r2 as ChartRanked,
-  i2 as ChartRankedStates,
-  l2 as ChartStacked,
-  d2 as ChartStackedStates,
-  rm as Checkbox,
-  im as CheckboxStates,
-  P2 as ChoiceGrid,
+  Mn as CameraIcon,
+  z0 as CatAdsIcon,
+  U0 as CatEquipmentIcon,
+  F0 as CatGasIcon,
+  _0 as CatMaterialsIcon,
+  G0 as CatOtherIcon,
+  O0 as CatRentIcon,
+  W0 as CatToolsIcon,
+  q0 as CatTransportIcon,
+  D0 as CatUtilitiesIcon,
+  nm as CategoryBusinessIcon,
+  z1 as CategoryCleaningIcon,
+  O1 as CategoryConstructionIcon,
+  tm as CategoryContractingIcon,
+  W1 as CategoryCosmeticsIcon,
+  R1 as CategoryFoodIcon,
+  Y1 as CategoryIndustrialIcon,
+  J1 as CategoryMaintenanceIcon,
+  am as CategoryOtherIcon,
+  E1 as CategoryPackagingIcon,
+  q1 as CategoryPrintingIcon,
+  _1 as CategoryProduceIcon,
+  G1 as CategoryRestaurantIcon,
+  K1 as CategorySalonIcon,
+  X1 as CategoryStoreIcon,
+  Q1 as CategoryTechIcon,
+  D1 as CategoryTextilesIcon,
+  U1 as CategoryToolsIcon,
+  em as CategoryTransportIcon,
+  F1 as CategoryWoodIcon,
+  ip as ChartBars,
+  sp as ChartBarsStates,
+  ap as ChartCard,
+  rp as ChartCardStates,
+  hp as ChartCompare,
+  pp as ChartCompareStates,
+  l1 as ChartIcon,
+  dp as ChartLine,
+  cp as ChartLineStates,
+  op as ChartRanked,
+  lp as ChartRankedStates,
+  mp as ChartStacked,
+  up as ChartStackedStates,
+  om as Checkbox,
+  lm as CheckboxStates,
+  Cp as ChoiceGrid,
   Qe as ClearIcon,
-  Sn as ClockIcon,
-  yn as CloseIcon,
-  Tn as ConfirmSheet,
-  _m as ConfirmSheetStates,
+  Pn as ClockIcon,
+  wn as CloseIcon,
+  jn as ConfirmSheet,
+  Om as ConfirmSheetStates,
   Mc as ContactBar,
-  gh as ContactBarStates,
-  Vu as ContextBar,
-  Iu as ContextBarStates,
-  $n as CopyIcon,
-  An as DangerIcon,
-  Qm as DataTable,
-  Jm as DataTableStates,
-  B2 as DateLine,
-  Am as DatePicker,
-  Sm as DatePickerStates,
-  Pm as DateQuickChips,
-  Mm as DateQuickChipsStates,
-  lh as DayTimeline,
-  dh as DayTimelineStates,
-  eh as DebtCard,
-  th as DebtCardStates,
-  G0 as DebtIcon,
-  nh as DebtSummary,
-  ah as DebtSummaryStates,
-  Zh as DecisionCard,
-  Lh as DecisionCardStates,
+  vh as ContactBarStates,
+  Ru as ContextBar,
+  _u as ContextBarStates,
+  Vn as CopyIcon,
+  Sn as DangerIcon,
+  tu as DataTable,
+  nu as DataTableStates,
+  Tp as DateLine,
+  Mm as DatePicker,
+  Bm as DatePickerStates,
+  Cm as DateQuickChips,
+  Hm as DateQuickChipsStates,
+  mh as DayTimeline,
+  uh as DayTimelineStates,
+  ah as DebtCard,
+  rh as DebtCardStates,
+  Q0 as DebtIcon,
+  ih as DebtSummary,
+  sh as DebtSummaryStates,
+  Vh as DecisionCard,
+  Ih as DecisionCardStates,
   mo as DeliveryIcon,
-  Y0 as DeltaDownIcon,
-  U0 as DeltaUpIcon,
-  x0 as DensityProvider,
+  K0 as DeltaDownIcon,
+  X0 as DeltaUpIcon,
+  N0 as DensityProvider,
   Vd as Disclosure,
-  eu as DisclosureStates,
+  au as DisclosureStates,
   Mi as DraftIcon,
-  $h as DriverApprovalCard,
-  Vh as DriverApprovalCardStates,
-  bh as DriverApprovalStatus,
-  kh as DriverApprovalStatusStates,
-  f2 as DriverCard,
-  b1 as DriverIcon,
-  Hm as DurationPicker,
-  Tm as DurationPickerStates,
+  Eh as DriverApprovalCard,
+  Rh as DriverApprovalCardStates,
+  xh as DriverApprovalStatus,
+  yh as DriverApprovalStatusStates,
+  kp as DriverCard,
+  x1 as DriverIcon,
+  Zm as DurationPicker,
+  Lm as DurationPickerStates,
   gi as EditIcon,
-  Hn as EmptyState,
-  jm as EmptyStateStates,
-  Ca as EntityApprovedIcon,
+  Tn as EmptyState,
+  $m as EmptyStateStates,
+  Ha as EntityApprovedIcon,
   He as EntityMark,
-  Zm as EntityMarkStates,
+  Vm as EntityMarkStates,
   $i as EntityPendingIcon,
   qd as ErrorState,
-  ou as ErrorStatesStates,
+  cu as ErrorStatesStates,
   ht as ExpandIcon,
   $s as FavoriteIcon,
   Je as FieldErrorIcon,
-  s1 as FileIcon,
-  Ja as FilterChips,
-  ku as FilterChipsStates,
-  w1 as FiltersIcon,
+  d1 as FileIcon,
+  er as FilterChips,
+  yu as FilterChipsStates,
+  S1 as FiltersIcon,
   at as ForwardIcon,
   _i as FundBankIcon,
-  Ku as FundCard,
-  Qu as FundCardStates,
+  eh as FundCard,
+  th as FundCardStates,
   Ei as FundCashIcon,
-  Em as FundPicker,
-  Rm as FundPickerStates,
+  Dm as FundPicker,
+  Fm as FundPickerStates,
   Fi as FundWalletIcon,
-  yh as Gallery,
-  wh as GalleryStates,
-  Qa as GoogleSignInSlot,
-  mu as GoogleSignInSlotStates,
-  gu as GuestShell,
-  bu as GuestShellStates,
-  h1 as HelpIcon,
-  wu as HeroSurface,
-  Nu as HeroSurfaceStates,
-  ja as HistoryIcon,
+  Ah as Gallery,
+  Sh as GalleryStates,
+  Ja as GoogleSignInSlot,
+  pu as GoogleSignInSlotStates,
+  vu as GuestShell,
+  xu as GuestShellStates,
+  g1 as HelpIcon,
+  Su as HeroSurface,
+  Pu as HeroSurfaceStates,
+  Za as HistoryIcon,
   ye as IconButton,
-  gm as IconButtonStates,
-  Ba as InfoIcon,
-  Ka as InlineBanner,
-  su as InlineBannerStates,
-  w2 as InsightCard,
-  N2 as InsightCardStates,
-  T1 as InstallIcon,
-  se as IsolatedText,
-  K0 as JobFailedIcon,
+  vm as IconButtonStates,
+  Ca as InfoIcon,
+  Qa as InlineBanner,
+  du as InlineBannerStates,
+  Sp as InsightCard,
+  Pp as InsightCardStates,
+  L1 as InstallIcon,
+  de as IsolatedText,
+  e1 as JobFailedIcon,
   jd as KeyValueList,
-  Km as KeyValueListStates,
+  eu as KeyValueListStates,
   wr as LONG_PRESS_MS,
-  y0 as LayersProvider,
-  k2 as LedgerRow,
-  v2 as LedgerRowStates,
-  C2 as LineItemRow,
+  A0 as LayersProvider,
+  yp as LedgerRow,
+  wp as LedgerRowStates,
+  jp as LineItemRow,
   Hs as LinkIcon,
-  ru as LinkedObjects,
-  iu as LinkedObjectsStates,
-  vh as ListingCard,
-  xh as ListingCardStates,
+  ou as LinkedObjects,
+  lu as LinkedObjectsStates,
+  wh as ListingCard,
+  Nh as ListingCardStates,
   Ro as ListingDraftIcon,
   Ko as ListingHiddenIcon,
   Do as ListingInReviewIcon,
-  Go as ListingNeedsAvailabilityIcon,
+  Yo as ListingNeedsAvailabilityIcon,
   Oo as ListingNeedsEditsIcon,
   tl as ListingPausedAdminIcon,
   Jo as ListingPausedIcon,
   Uo as ListingPublishedIcon,
   zo as ListingRejectedIcon,
-  Ch as ListingStatusBadge,
-  Hh as ListingStatusBadgeStates,
-  v1 as ListingsIcon,
-  uu as LockedDetails,
-  hu as LockedDetailsStates,
+  jh as ListingStatusBadge,
+  Zh as ListingStatusBadgeStates,
+  w1 as ListingsIcon,
+  fu as LockedDetails,
+  gu as LockedDetailsStates,
   $t as LockedIcon,
-  Z1 as MadeInJordanIcon,
-  a1 as MapPinIcon,
-  g1 as MenuIcon,
+  V1 as MadeInJordanIcon,
+  s1 as MapPinIcon,
+  v1 as MenuIcon,
   ic as Metric,
   sc as MetricSmall,
-  Mu as MetricSmallStates,
-  Pu as MetricStates,
-  Ha as MicIcon,
-  M1 as MinOrderIcon,
+  Hu as MetricSmallStates,
+  Cu as MetricStates,
+  Ta as MicIcon,
+  H1 as MinOrderIcon,
   as as MinusIcon,
-  be as Money,
-  nm as MoneyStates,
-  Oa as MonthGrid,
-  xm as MonthGridStates,
-  za as MonthSheet,
-  Nn as MoreIcon,
+  fe as Money,
+  im as MoneyStates,
+  qa as MonthGrid,
+  Nm as MonthGridStates,
+  Wa as MonthSheet,
+  An as MoreIcon,
   us as MovementInIcon,
   ps as MovementOutIcon,
-  Uu as MovementRow,
-  Yu as MovementRowStates,
-  pm as MovementTypeControl,
-  fm as MovementTypeControlStates,
-  M2 as NameField,
-  T0 as NavDeliveryIcon,
-  C0 as NavFinanceIcon,
-  j0 as NavMarketIcon,
-  H0 as NavOrdersIcon,
-  B0 as NavTodayIcon,
-  g2 as NextActionCard,
-  o1 as NoteIcon,
-  pu as NotificationCenter,
-  fu as NotificationCenterStates,
-  ju as NotificationsButton,
-  Zu as NotificationsButtonStates,
+  Xu as MovementRow,
+  Ku as MovementRowStates,
+  bm as MovementTypeControl,
+  km as MovementTypeControlStates,
+  Hp as NameField,
+  L0 as NavDeliveryIcon,
+  j0 as NavFinanceIcon,
+  $0 as NavMarketIcon,
+  Z0 as NavOrdersIcon,
+  T0 as NavTodayIcon,
+  vp as NextActionCard,
+  c1 as NoteIcon,
+  bu as NotificationCenter,
+  ku as NotificationCenterStates,
+  $u as NotificationsButton,
+  Vu as NotificationsButtonStates,
   Fr as NotificationsIcon,
-  Au as ObjectCard,
-  Su as ObjectCardStates,
+  Mu as ObjectCard,
+  Bu as ObjectCardStates,
   Ke as ObjectRow,
-  Lm as ObjectRowStates,
-  du as ObjectSheet,
-  cu as ObjectSheetStates,
-  Ma as OfflineIcon,
-  L0 as OpCollectPayIcon,
-  $0 as OpExpenseIcon,
-  V0 as OpOwnerIcon,
-  Z0 as OpSaleIcon,
-  rh as OrderCard,
-  ih as OrderCardStates,
-  Q0 as OrderIcon,
-  u2 as OrderRow,
-  h2 as OrderRowStates,
-  u0 as PRESENCE_ENTER_TOTAL,
-  h0 as PRESENCE_LEAVE_MS,
-  Du as PageHeader,
-  Fu as PageHeaderStates,
-  Vm as PartyPicker,
-  Im as PartyPickerStates,
-  d1 as PauseIcon,
-  H1 as PaymentIcon,
+  Im as ObjectRowStates,
+  uu as ObjectSheet,
+  hu as ObjectSheetStates,
+  Ba as OfflineIcon,
+  I0 as OpCollectPayIcon,
+  E0 as OpExpenseIcon,
+  R0 as OpOwnerIcon,
+  V0 as OpSaleIcon,
+  oh as OrderCard,
+  lh as OrderCardStates,
+  t1 as OrderIcon,
+  fp as OrderRow,
+  gp as OrderRowStates,
+  p0 as PRESENCE_ENTER_TOTAL,
+  f0 as PRESENCE_LEAVE_MS,
+  qu as PageHeader,
+  zu as PageHeaderStates,
+  Rm as PartyPicker,
+  _m as PartyPickerStates,
+  u1 as PauseIcon,
+  Z1 as PaymentIcon,
   vc as PaymentProgress,
-  Ju as PaymentProgressStates,
+  nh as PaymentProgressStates,
   jl as PeriodSwitcher,
-  Nm as PeriodSwitcherStates,
+  Pm as PeriodSwitcherStates,
   zd as PermissionNotice,
-  lu as PermissionNoticeStates,
+  mu as PermissionNoticeStates,
   gs as PhoneIcon,
-  Fm as PhotoUploader,
-  Om as PhotoUploaderStates,
+  zm as PhotoUploader,
+  Wm as PhotoUploaderStates,
   Vt as PlusIcon,
-  Gm as PriceTierBuilder,
-  Xm as PriceTierBuilderStates,
-  e1 as PriceTierIcon,
-  Nh as PriceTierTable,
-  Ah as PriceTierTableStates,
-  x1 as ProfileIcon,
+  Qm as PriceTierBuilder,
+  Jm as PriceTierBuilderStates,
+  a1 as PriceTierIcon,
+  Ph as PriceTierTable,
+  Mh as PriceTierTableStates,
+  N1 as ProfileIcon,
   Qs as ProhibitIcon,
-  Lu as ProjectSwitcher,
-  $u as ProjectSwitcherStates,
-  Ea as QuantityStepper,
-  vm as QuantityStepperStates,
-  o0 as QuickActions,
-  X0 as QuoteIcon,
-  tm as RTL_FLIP_ICONS,
-  sm as Radio,
-  om as RadioStates,
+  Iu as ProjectSwitcher,
+  Eu as ProjectSwitcherStates,
+  Ra as QuantityStepper,
+  wm as QuantityStepperStates,
+  d0 as QuickActions,
+  J0 as QuoteIcon,
+  rm as RTL_FLIP_ICONS,
+  dm as Radio,
+  cm as RadioStates,
   un as RatingIcon,
-  p2 as RatingStars,
-  n1 as ReportIcon,
-  Ih as ReportItem,
-  Eh as ReportItemStates,
-  Mh as ReportSheet,
-  Bh as ReportSheetStates,
-  Pa as RetryIcon,
-  H2 as ReviewCard,
-  t1 as ReviewIcon,
-  Th as ReviewQueueItem,
-  jh as ReviewQueueItemStates,
+  bp as RatingStars,
+  i1 as ReportIcon,
+  _h as ReportItem,
+  Dh as ReportItemStates,
+  Hh as ReportSheet,
+  Th as ReportSheetStates,
+  Ma as RetryIcon,
+  Zp as ReviewCard,
+  r1 as ReviewIcon,
+  Lh as ReviewQueueItem,
+  $h as ReviewQueueItemStates,
   Rs as RouteIcon,
   Uc as RouteLine,
-  A1 as SafetyIcon,
-  Vn as SaveIcon,
-  Ou as SaveState,
-  qu as SaveStateStates,
-  Va as SearchField,
-  cm as SearchFieldStates,
-  Na as SearchIcon,
-  Xa as Section,
-  au as SectionStates,
-  Cn as SegmentedControl,
-  wm as SegmentedControlStates,
+  M1 as SafetyIcon,
+  In as SaveIcon,
+  Wu as SaveState,
+  Uu as SaveStateStates,
+  Ia as SearchField,
+  hm as SearchFieldStates,
+  Aa as SearchIcon,
+  Ka as Section,
+  su as SectionStates,
+  Hn as SegmentedControl,
+  Sm as SegmentedControlStates,
   $e as SelectedIcon,
   ys as SendIcon,
-  C1 as ServiceAreaIcon,
-  u1 as SettingsAccountIcon,
-  m1 as SettingsAppIcon,
-  c1 as SettingsProjectIcon,
-  y1 as ShareIcon,
+  j1 as ServiceAreaIcon,
+  f1 as SettingsAccountIcon,
+  p1 as SettingsAppIcon,
+  h1 as SettingsProjectIcon,
+  A1 as ShareIcon,
   xe as Sheet,
-  km as SheetStates,
-  Bu as SidePanel,
-  Cu as SidePanelStates,
-  p1 as SignOutIcon,
+  ym as SheetStates,
+  Tu as SidePanel,
+  ju as SidePanelStates,
+  b1 as SignOutIcon,
   Y as Skeleton,
-  $m as SkeletonStates,
-  zm as SlideToConfirm,
-  Wm as SlideToConfirmStates,
-  l1 as SlidersIcon,
-  uh as SlotPicker,
-  hh as SlotPickerStates,
-  N1 as SortIcon,
-  A2 as Statement,
-  S2 as StatementStates,
-  Ae as StatusBadge,
-  Dm as StatusBadgeStates,
-  W0 as StatusScheduledIcon,
-  ph as StatusTrack,
-  fh as StatusTrackStates,
-  Ta as StopIcon,
-  b2 as SuggestionWell,
-  Sh as SupplierHeader,
-  Ph as SupplierHeaderStates,
+  Em as SkeletonStates,
+  Gm as SlideToConfirm,
+  Ym as SlideToConfirmStates,
+  m1 as SlidersIcon,
+  fh as SlotPicker,
+  gh as SlotPickerStates,
+  P1 as SortIcon,
+  Mp as Statement,
+  Bp as StatementStates,
+  Se as StatusBadge,
+  qm as StatusBadgeStates,
+  Y0 as StatusScheduledIcon,
+  bh as StatusTrack,
+  kh as StatusTrackStates,
+  ja as StopIcon,
+  xp as SuggestionWell,
+  Bh as SupplierHeader,
+  Ch as SupplierHeaderStates,
   Be as Surface,
-  Um as SurfaceStates,
-  Ru as TabBar,
-  _u as TabBarStates,
-  Eu as TabBarTab,
-  r1 as TableIcon,
-  k1 as TasksIcon,
+  Xm as SurfaceStates,
+  Fu as TabBar,
+  Ou as TabBarStates,
+  Du as TabBarTab,
+  o1 as TableIcon,
+  y1 as TasksIcon,
   Ut as TextArea,
-  mm as TextAreaStates,
+  pm as TextAreaStates,
   en as TextField,
-  Ym as TextFieldStates,
-  xu as Tile,
-  yu as TileStates,
-  Bm as TimePicker,
-  Cm as TimePickerStates,
-  zu as Toast,
-  Wu as ToastStates,
-  lm as Toggle,
-  dm as ToggleStates,
-  Aa as ToneDoneIcon,
+  Km as TextFieldStates,
+  Nu as Tile,
+  Au as TileStates,
+  Tm as TimePicker,
+  jm as TimePickerStates,
+  Gu as Toast,
+  Yu as ToastStates,
+  mm as Toggle,
+  um as ToggleStates,
+  Sa as ToneDoneIcon,
   Ni as ToneInfoIcon,
   Si as ToneNeutralIcon,
-  wn as ToneProblemIcon,
-  Sa as ToneWaitingIcon,
+  Nn as ToneProblemIcon,
+  Pa as ToneWaitingIcon,
   qi as TransferIcon,
-  Gu as TransferRow,
-  Xu as TransferRowStates,
+  Qu as TransferRow,
+  Ju as TransferRowStates,
   cs as TrashIcon,
-  j1 as UsedIcon,
-  S1 as VerifiedIcon,
-  f1 as ViewListIcon,
-  L1 as ViewsIcon,
+  $1 as UsedIcon,
+  B1 as VerifiedIcon,
+  k1 as ViewListIcon,
+  I1 as ViewsIcon,
   xd as VoiceInput,
-  qm as VoiceInputStates,
-  sh as WeekStrip,
-  oh as WeekStripStates,
-  jn as Well,
-  vu as WellStates,
+  Um as VoiceInputStates,
+  dh as WeekStrip,
+  ch as WeekStripStates,
+  Zn as Well,
+  wu as WellStates,
   ks as WhatsappIcon,
   Ss as ZoomInIcon,
   Ms as ZoomOutIcon,
@@ -19720,49 +19838,50 @@ export {
   mr as arBase,
   wl as currentPeriod,
   qe as dateKey,
-  Bn as daysInMonth,
+  Cn as daysInMonth,
   Te as epochDays,
-  Ne as formatDateParts,
+  Ae as formatDateParts,
   pn as formatDuration,
-  M0 as formatManageAge,
-  Ln as formatManageDate,
-  S0 as formatManageMoney,
-  P0 as formatManagePeriod,
+  H0 as formatManageAge,
+  $n as formatManageDate,
+  B0 as formatManageMoney,
+  C0 as formatManagePeriod,
   Me as formatMoney,
-  Da as formatPeriod,
+  Fa as formatPeriod,
   br as formatTime12,
-  Wa as formatTimeValue,
+  Ua as formatTimeValue,
   nt as fromEpochDays,
-  ue as getMoneyTexts,
-  Ve as getToken,
+  he as getMoneyTexts,
+  Ie as getToken,
   Nl as isSamePeriod,
-  A0 as manageAgeText,
+  M0 as manageAgeText,
   Wc as mapsHref,
   yl as monthEndOf,
-  _a as monthStartOf,
-  Za as normalizeAmount,
-  Yt as normalizePeriod,
+  Da as monthStartOf,
+  La as normalizeAmount,
+  Gt as normalizePeriod,
   rn as offersCountWord,
-  v0 as overriddenText,
-  b0 as overrideTexts,
+  w0 as overriddenText,
+  x0 as overrideTexts,
   Ue as parseDateParts,
   It as periodEnd,
   Ot as pluralAr,
-  kn as pluralNouns,
-  k0 as resetTextOverrides,
+  vn as pluralNouns,
+  y0 as resetTextOverrides,
   Sr as splitIsolatedRuns,
   Nt as startOfToday,
-  _n as stepPeriod,
+  Dn as stepPeriod,
   l as t,
   Bt as toInternational,
   je as tokens,
   We as useAmountVisibility,
-  vn as useDensity,
-  N0 as useOpenSheetCount,
-  ya as usePendingDelay,
-  T2 as usePresence,
-  U as usePress,
-  w0 as useSheetLayer,
+  xn as useDensity,
+  $p as useGhostClickShield,
+  P0 as useOpenSheetCount,
+  wa as usePendingDelay,
+  Lp as usePresence,
+  W as usePress,
+  S0 as useSheetLayer,
   Hr as useVisualViewport,
-  Ra as weekStartOf
+  _a as weekStartOf
 };

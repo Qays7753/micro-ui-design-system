@@ -57,8 +57,9 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     expect(screen.getByText('عمر الزعبي')).toBeTruthy();
     expect(screen.getByText('سائد الحوراني')).toBeTruthy();
     expect(screen.queryByText('مهند العامري')).toBeNull();
-    // بطاقة «قدّم كسائق» آخر القائمة تفتح ورقتها الصادقة.
-    expect(screen.getByText('هل تعمل سائقاً؟')).toBeTruthy();
+    // القرار 73د (R2-A11): بطاقة «هل تعمل سائقاً؟» حُذفت من الدليل —
+    //  دعوة التقدم للمالك من لوحة الحساب وحدها.
+    expect(screen.queryByText('هل تعمل سائقاً؟')).toBeNull();
     // O-04 من البطاقة — خطة 1.2: رأس كيان (علامة 64 والاسم والتقييم)
     // بلا PageHeader يكرره، ومقاييس داخل سطح، والخطوط والأسعار والتقييمات.
     await press(screen.getByText('عمر الزعبي'));

@@ -689,6 +689,11 @@ body {
   gap: var(--mds-space-8);
   padding-block: var(--mds-space-4);
   background-color: var(--mds-color-canvas);
+  /* البند 143 (مراجعة الهاتف): عند 320×200% مجموع التاريخ والمبلغ
+     (150+144+فجوة) يتجاوز 288 فكان المجموع يهرب 8px خارج حافة
+     المستند محركين — التفاف عند العجز وحده (الأسطر المتسعة سطر
+     واحد كما هي) فينزل المبلغ سطراً ثانياً بلا هرب. */
+  flex-wrap: wrap;
 }
 
 .sim-mov-head__date {
@@ -1409,11 +1414,17 @@ button.sim-later--tap {
   flex: none;
 }
 
-/* رابط داخل صف للقراءة («غيّر الرقم»). */
+/* رابط داخل صف للقراءة («غيّر الرقم») — البند 141 (مراجعة الهاتف):
+   الصندوق كله منطقة لمس 48 (نمط الأزرار الشفافة في المكتبة: الصندوق
+   يبنى 48 والمرئي يصغر داخله) — كان padding: 0 فحمل 20px ارتفاعاً
+   فقط دون أرضية اللمس. صف ObjectRow (≥72) يستوعبها بلا تمدد. */
 .sim-settings-link {
   background: none;
   border: none;
   padding: 0;
+  min-block-size: var(--mds-size-touch-min);
+  display: inline-flex;
+  align-items: center;
   color: var(--mds-color-brand-text);
   font-family: var(--mds-type-label-strong-font);
   font-size: var(--mds-type-label-strong-size);
@@ -1967,7 +1978,10 @@ button.sim-later--tap {
   gap: var(--mds-space-8);
 }
 
-/* رابط داخل البطل (أوقف/استأنف الاستقبال). */
+/* رابط داخل البطل (أوقف/استأنف الاستقبال). R4-19: هدف اللمس يوسَّع إلى
+   size.touch-min (48) بصندوق ::before خارج التدفق — نفس هندسة رابط
+   المصدر في البطل (mds-hero-source::before): الخط المرسوم يبقى بحجمه،
+   ومنطقة اللمس 48 متناظرة حوله. */
 .sim-hero-link {
   all: unset;
   cursor: pointer;
@@ -1977,6 +1991,14 @@ button.sim-later--tap {
   line-height: var(--mds-type-label-strong-line);
   font-weight: var(--mds-type-label-strong-weight);
   text-decoration: underline;
+  position: relative;
+}
+
+.sim-hero-link::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--mds-type-label-strong-line) - var(--mds-size-touch-min)) / 2);
 }
 
 /* صفوف وافق على الكل. */

@@ -1200,6 +1200,10 @@ export const arBase = {
   'search.searching': { kind: 'help', text: 'جارٍ البحث…' },
   'search.empty': { kind: 'empty', text: 'لا نتائج لـ«{query}» في {screen}.' },
   'search.emptyHint': { kind: 'help', text: 'جرّب كلمة أقصر أو تحقق من الإملاء.' },
+  /* R4-3 (العين الجديدة): the first open with nothing to show — a light
+     guidance line instead of a wordless dark scrim (one line, the field's
+     own placeholder tone). */
+  'search.idleHint': { kind: 'help', text: 'اكتب للبحث في {screen} — تظهر النتائج هنا مع الكتابة.' },
   'search.error': { kind: 'error', text: 'تعذّر البحث.' },
   'search.applied': { kind: 'badge', text: 'بحث: {query}' },
   'search.resultsCount': { kind: 'screen-reader', text: '{count} نتائج في {screen}' },

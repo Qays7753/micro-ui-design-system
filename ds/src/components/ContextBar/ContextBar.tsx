@@ -13,11 +13,16 @@
  *   name paints bare at the same position — never a button.
  * - K1.3: the expansion hides the tiles (motion.quick fade), the input
  *   takes the row (the name fades into the placeholder), the scrim
- *   (color.scrim at layer.scrim) rides under the bar over the screen,
- *   and the recents/results/states show under the bar. Clear inside
- *   the field (touch 48), Enter submits, Escape/scrim/back cancels the
- *   unsubmitted draft. Typing debounces onQueryChange by
- *   quality.search-debounce-ms. The library stores NOTHING (23.18).
+ *   (color.scrim at layer.scrim) rides under the bar over the screen
+ *   and now FADES in over motion.duration-xs/ease-micro and out over
+ *   motion.exit.xs/ease-exit while the field reverses its clip
+ *   (R2-S2 — never the one-frame «pop» again), and the
+ *   recents/results/states show under the bar. The FIRST open with
+ *   nothing to show is a light guidance line (R4-3), never a wordless
+ *   dark scrim. Clear inside the field (touch 48), Enter submits,
+ *   Escape/scrim/back cancels the unsubmitted draft. Typing debounces
+ *   onQueryChange by quality.search-debounce-ms. The library stores
+ *   NOTHING (23.18).
  * - K1.4: the box expands by clip-path — never an animated width (M4).
  *   The field enters AT the box's own measured rect (the «from» frame
  *   carries the insets), then opens to the full row over the md step
@@ -100,18 +105,34 @@ export function ContextBar({
    * (never an impure random during render). */
   const boxHintId = useId();
 
-  /* K1.2: the search icon hides when the name's own width falls under
-   * size.row-text-min-width (the hidden description stays) — measured,
-   * never guessed (the same discipline as the bar's own 200% growth). */
+  /* R2-S1 (العين الجديدة، القرار: لا يحتاج — عقد مكوّن قائم): the lens
+   * is PERMANENT. The old rule hid it whenever the name's own drawn width
+   * fell under size.row-text-min-width (96) — a FLOOR MEANT FOR ROW TEXT,
+   * so every short screen name («الطلبات» ≈46px) lost its lens on all
+   * screens (measured live: the hide class was on every bar). The new
+   * contract measures SQUEEZE, not the name: the lens hides only when the
+   * name is actually truncated (scrollWidth > clientWidth — the real
+   * pressure at 200%), and comes back only when the name owns the icon's
+   * full footprint again (icon 20 + layout.button-icon-gap by name) — a
+   * two-threshold hysteresis, so freeing the icon's own space can never
+   * oscillate the swap. The hidden description stays either way (K1.2). */
   const [iconHidden, setIconHidden] = useState(false);
   useLayoutEffect(() => {
     const name = nameRef.current;
     if (!name || typeof ResizeObserver === 'undefined') return;
-    const min = getToken('size.row-text-min-width');
-    const check = () => setIconHidden(name.getBoundingClientRect().width < min);
+    const iconSpace = 20 + getToken('layout.button-icon-gap');
+    const check = () => {
+      const slack = name.clientWidth - name.scrollWidth;
+      setIconHidden((hidden) => (hidden ? slack < iconSpace : slack < 0));
+    };
     check();
     const ro = new ResizeObserver(check);
     ro.observe(name);
+    /* Fonts landing after first paint can raise the name's content width
+     * at a constant client width — re-check once they are ready. */
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => check()).catch(() => {});
+    }
     return () => ro.disconnect();
   }, [expanded, label]);
 
@@ -255,6 +276,9 @@ export function ContextBar({
     variant === 'main' ? 'mds-context-bar--main' : '',
     caption ? 'mds-context-bar--scrolled' : '',
     expanded ? 'mds-context-bar--searching' : '',
+    /* R2-S2 (العين الجديدة): the closing phase is on the root too — the
+     * scrim rides its own exit fade while the field reverses its clip. */
+    expanded && clip?.mode === 'closing' ? 'mds-context-bar--closing' : '',
     className,
   ]
     .filter(Boolean)
@@ -468,6 +492,18 @@ export function ContextBar({
                 </div>
               ) : null}
               {results}
+            </div>
+          ) : null}
+          {/* R4-3 (العين الجديدة): the first open with NOTHING to show — no
+              results yet, no recents — was a dark scrim with not one word
+              in it. A light guidance line names what the field searches;
+              real content (states, results, recents) replaces it the
+              moment it exists. */}
+          {!showPanel && !showRecent ? (
+            <div className="mds-context-bar-panel" aria-live="polite">
+              <p className="mds-context-bar-state mds-type-caption">
+                {t('search.idleHint', { screen: label })}
+              </p>
             </div>
           ) : null}
         </div>

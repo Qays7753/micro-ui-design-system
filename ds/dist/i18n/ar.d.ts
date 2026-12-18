@@ -4172,6 +4172,10 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "جرّب كلمة أقصر أو تحقق من الإملاء.";
     };
+    readonly 'search.idleHint': {
+        readonly kind: "help";
+        readonly text: "اكتب للبحث في {screen} — تظهر النتائج هنا مع الكتابة.";
+    };
     readonly 'search.error': {
         readonly kind: "error";
         readonly text: "تعذّر البحث.";
@@ -5799,7 +5803,7 @@ export declare const ar: {
         readonly text: "اسأل مايكرو";
     };
     'ask.askMicro': {
-        readonly kind: "badge";
+        readonly kind: "screen-reader";
         readonly text: "اكتب سؤالك لمايكرو";
     };
     'ask.contextPrefix': {
@@ -10485,6 +10489,10 @@ export declare const ar: {
     'search.emptyHint': {
         readonly kind: "help";
         readonly text: "جرّب كلمة أقصر أو تحقق من الإملاء.";
+    };
+    'search.idleHint': {
+        readonly kind: "help";
+        readonly text: "اكتب للبحث في {screen} — تظهر النتائج هنا مع الكتابة.";
     };
     'search.error': {
         readonly kind: "error";

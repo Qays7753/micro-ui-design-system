@@ -28,13 +28,13 @@ import {
   Surface,
 } from '@micro/ds';
 import type { PhotoItem } from '@micro/ds';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { MK, isJordanianPhone, marketCardProps, unitOfForm, unitSingular, unitWithCount } from './marketParts';
+import { MK, isJordanianPhone, marketCardProps, parseArabicTimeMinutes, unitOfForm, unitSingular, unitWithCount } from './marketParts';
 import { marketUnitById } from '../../data/marketData';
 import { marketCategoryById } from '../../data/marketCategories';
 import type { ListingDraft } from '../../state/types';
-import { AddIcon, InfoIcon, ToneWaitingIcon } from '@micro/ds';
+import { AddIcon, CloseIcon, InfoIcon, Money, ToneWaitingIcon } from '@micro/ds';
 
 /** خطأ الحقل. */
 interface FieldError {
@@ -91,7 +91,14 @@ function step3Errors(d: ListingDraft): Record<string, FieldError> {
   if (d.whatsappMode === 'other' && !isJordanianPhone(d.whatsappNumber)) e.whatsapp = { text: MK.editor.phoneError };
   if (d.hoursMode === 'set') {
     if (d.hoursDays.length === 0) e.hours = { text: MK.editor.hoursDaysError };
-    else if ((d.hoursFrom ?? '') >= (d.hoursTo ?? '')) e.hours = { text: MK.editor.hoursRangeError };
+    else {
+      // R4-36: مقارنة رقمية بالدقائق تقبل «9:00 ص إلى 5:00 م» — كانت
+      // مقارنة معجمية ترفض أطول نطاق عمل طبيعي.
+      const from = parseArabicTimeMinutes(d.hoursFrom ?? '');
+      const to = parseArabicTimeMinutes(d.hoursTo ?? '');
+      if (from === null || to === null) e.hours = { text: MK.editor.hoursFormatError };
+      else if (from >= to) e.hours = { text: MK.editor.hoursRangeError };
+    }
   }
   return e;
 }
@@ -112,7 +119,14 @@ export function ListingEditorScreen() {
   const step = state.market.editorStep;
   const mode = state.market.editorMode;
   const [showErrors, setShowErrors] = useState(false);
-  const [exitAsk, setExitAsk] = useState(false);
+  // R2-D14: ورقة الخروج تدخل بتلاشٍ وتخرج به — «تابع التعديل» يمرّ بحالة
+  // مغادرة قصيرة (exit-xs) قبل إخفاء الستارة فلا تختفي قفزةً.
+  const [exitAsk, setExitAsk] = useState<null | true | 'leaving'>(null);
+  useEffect(() => {
+    if (exitAsk !== 'leaving') return;
+    const t = window.setTimeout(() => setExitAsk(null), 80);
+    return () => window.clearTimeout(t);
+  }, [exitAsk]);
   const [optionSheet, setOptionSheet] = useState<number | 'new' | null>(null);
   // القرار 10: خطوة 3 تفتح ملخصاً لمن له إعلان سابق — حتى يضغط «عدّل».
   // جلسة تحرير جديدة (إعلان آخر أو وضع جديد) تفتحه مجدداً — إعداد الحالة
@@ -157,7 +171,6 @@ export function ListingEditorScreen() {
     if (state.market.editorDirty) setExitAsk(true);
     else dispatch({ type: 'market/editorDiscard' });
   };
-
   const err = (k: string): FieldError | undefined => (showErrors ? errors[k] : undefined);
 
   const title = step === 'preview' ? MK.editor.preview : mode === 'edit' ? `${MK.editor.editPrefix}${MK.editor.step(stepNum)}` : MK.editor.step(stepNum);
@@ -181,13 +194,15 @@ export function ListingEditorScreen() {
             ContextBar فرعي، فرأسه الخاص يحمل h1. */}
         <h1 className="sim-editor-bar__title">{title}</h1>
         <button type="button" className="sim-editor-bar__close" onClick={exit} aria-label="إغلاق">
-          ✕
+          {/* R4-44: أيقونة Phosphor X بدل الحرف النصي «✕». */}
+          <CloseIcon size={20} />
         </button>
       </div>
-      {/* شريط التقدم بأربعة أجزاء (ح22). */}
-      <div className="sim-editor-progress" role="progressbar" aria-valuenow={stepNum} aria-valuemin={1} aria-valuemax={4}>
-        {[1, 2, 3, 4].map((i) => (
-          <span key={i} className={`sim-editor-progress__part${i <= stepNum ? ' is-done' : ''}`} />
+      {/* R4-45: شريط التقدم ثلاثة أجزاء كما يقول النص «الخطوة N من 3» —
+          تُتّم كلها عند دخول المعاينة (المعاينة خاتمة لا خطوة رابعة). */}
+      <div className="sim-editor-progress" role="progressbar" aria-valuenow={step === 'preview' ? 3 : stepNum} aria-valuemin={1} aria-valuemax={3}>
+        {[1, 2, 3].map((i) => (
+          <span key={i} className={`sim-editor-progress__part${i <= (step === 'preview' ? 3 : stepNum) ? ' is-done' : ''}`} />
         ))}
       </div>
 
@@ -209,16 +224,15 @@ export function ListingEditorScreen() {
                 max={6}
                 onChange={(items) => set({ photos: items.length })}
               />
-              {/* المحاكاة بلا ملفات: بلاطة إضافة بعدد الصور. */}
+              {/* المحاكاة بلا ملفات: زر إضافة واحد بعدد الصور (بديل
+                  منتقي الملفات الحقيقي الذي يفتحه رافع المكتبة — النمط
+                  نفسه في ورقة التوثيق). R4-43: بلا زر حذف مكرر — الحذف
+                  من قائمة كل بلاطة بتأكيدها (ConfirmSheet من المكتبة)، لا
+                  «أزل الأخيرة» الفوري الذي يسقط صورة بنقرة. */}
               <div className="sim-editor-photos__tools">
                 <Button variant="secondary" size="sm" onPress={() => set({ photos: Math.min((d.photos ?? 0) + 1, 6) })}>
                   <AddIcon size={16} /> أضف صورة ({d.photos})
                 </Button>
-                {d.photos > 0 ? (
-                  <Button variant="text" size="sm" onPress={() => set({ photos: d.photos - 1 })}>
-                    أزل الأخيرة
-                  </Button>
-                ) : null}
                 {err('photos') ? <p className="sim-editor-error">{err('photos')?.text}</p> : null}
               </div>
             </div>
@@ -364,7 +378,8 @@ export function ListingEditorScreen() {
                   {d.options.map((o, i) => (
                     <p key={o.name} className="sim-market-option">
                       <span className="sim-market-option__name">{o.name}</span>
-                      <span>{(o.price / 1000).toFixed(3)} د</span>
+                      {/* R4-49: سعر الخيار بالدينار العشري عبر Money — لا قسمة يدوية. */}
+                      <Money value={o.price} mode="detailed" />
                       <button type="button" onClick={() => setOptionSheet(i)}>
                         عدّل
                       </button>
@@ -543,14 +558,14 @@ export function ListingEditorScreen() {
         />
       )}
 
-      {/* S-07: الخروج بتغييرات — ثلاثة أزرار. */}
+      {/* S-07: الخروج بتغييرات — ثلاثة أزرار — يدخل ويخرج بتلاشٍ (R2-D14). */}
       {exitAsk ? (
-        <div className="sim-editor-exit" role="dialog" aria-label={MK.editor.exitTitle}>
+        <div className={`sim-editor-exit${exitAsk === 'leaving' ? ' is-leaving' : ''}`} role="dialog" aria-label={MK.editor.exitTitle}>
           <p className="sim-editor-exit__title">{MK.editor.exitTitle}</p>
           <Button variant="primary" onPress={() => dispatch({ type: 'market/editorDraftSave' })}>
             {MK.editor.exitSave}
           </Button>
-          <Button variant="secondary" onPress={() => setExitAsk(false)}>
+          <Button variant="secondary" onPress={() => setExitAsk('leaving')}>
             {MK.editor.exitContinue}
           </Button>
           <Button variant="text" onPress={() => dispatch({ type: 'market/editorDiscard' })}>

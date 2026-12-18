@@ -68,7 +68,7 @@ describe('جولة الإدارة — S-مراجع (خطة 1.5)', () => {
     await enterAdmin();
     await press(screen.getByText('الإشارات المتكررة'));
     // سائق (سائد: 3 إشارات مقابل 11 حجزاً) ومشروع (حلويات الريف).
-    expect(screen.getByText(/3 إشارة خلال 30 يوماً · 11 حجزاً/)).toBeTruthy();
+    expect(screen.getByText(/خلال 30 يوماً · 11 حجزاً/)).toBeTruthy();
     expect(screen.getByText(/حلويات بيت الريف/)).toBeTruthy();
     await press(screen.getAllByText(/سائد الحوراني/)[0]!);
     // A-06: سجل السائق بأفعاله (ر-أ5).

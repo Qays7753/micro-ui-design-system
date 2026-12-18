@@ -30,6 +30,7 @@ import {
   CategoryTransportIcon,
   CategoryWoodIcon,
   MadeInJordanIcon,
+  ListingsIcon,
   ProhibitIcon,
   UsedIcon,
 } from '@micro/ds';
@@ -93,7 +94,7 @@ export const MK = {
     options: (n: number) => `الخيارات المتاحة (${n})`,
     description: 'الوصف',
     similar: 'إعلانات مشابهة',
-    noticeLine: 'Micro يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.',
+    noticeLine: 'مايكرو يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.',
     staleFresh: 'قد لا يكون محدّثاً. أكّد التوفر مع المورد قبل الالتزام.',
     staleTemp: 'غير متوفر مؤقتاً. يمكنك السؤال عن موعد التوفر.',
     staleBusy: 'مشغول حالياً. يمكنك السؤال عن أقرب موعد.',
@@ -125,6 +126,8 @@ export const MK = {
     mine: 'سجّل دخولك لترى إعلاناتك',
     saved: 'سجّل دخولك لترى المحفوظة',
     body: 'تدخل بحساب Google، ثم نكمل من حيث توقفت.',
+    // R4-47: مسار إنشاء الحساب في وجه الدخول نفسه (نمط بوابة الدليل V-03).
+    createAccount: 'ليس لديك حساب؟ أنشئ حسابًا',
   },
   safety: { title: 'نصيحة قبل التواصل', body: 'قبل ما تتفق: تأكد من المورد والبضاعة قبل أي دفعة، وتجنب تحويل دفعات مقدمة لمورد لا تعرفه.', ok: 'فهمت، تابع' },
   report: { title: 'أبلغ عن الإعلان', send: 'أرسل البلاغ', details: 'تفاصيل', optional: 'اختياري', reasons: ['معلومات مضللة', 'خارج نطاق السوق', 'محتوى مزعج أو مكرر', 'الرقم لا يعمل', 'احتيال', 'سبب آخر'] },
@@ -225,6 +228,8 @@ export const MK = {
     hoursSet: 'أوقات محددة',
     hoursDaysError: 'اختر يوماً واحداً على الأقل.',
     hoursRangeError: 'اجعل وقت النهاية بعد وقت البداية.',
+    // R4-36: تحليل رقمي يقبل «9:00 ص إلى 5:00 م» — لا مقارنة نصية.
+    hoursFormatError: 'اكتب وقتاً بالأرقام، مثل 9:00 ص.',
     summaryBanner: 'معبأة من إعلانك السابق، عدّل ما تحتاج.',
     summaryGroups: { place: 'المكان والتوصيل', payment: 'الدفع', contact: 'التواصل' },
     editGroup: 'عدّل',
@@ -244,6 +249,9 @@ export const MK = {
   mine: {
     title: 'إعلاناتي',
     startTitle: 'ابدأ البيع في السوق.',
+    // R4-39: فعل بطاقة البدء صادق — يفتح بيانات المورد (الخطوة الأولى
+    // للبيع) لا محرر الإعلان مباشرة.
+    startCta: 'ابدأ البيع',
     start1: 'اعرض ما تبيعه لأصحاب المشاريع في الأردن.',
     start2: 'يتواصلون معك مباشرة باتصال أو واتساب.',
     start3: 'ترى كم شخصاً شاهد إعلانك وتواصل معك.',
@@ -263,6 +271,8 @@ export const MK = {
   vendor: {
     title: 'بيانات المورد',
     body: 'تظهر على كل إعلاناتك.',
+    // R4-39: سياق أول مرة — لماذا يُسأل عن اسمه ونوعه قبل الإعلان.
+    bodyFirst: 'قبل أول إعلان: تظهر بياناتك على كل إعلاناتك.',
     nameField: 'الاسم المعروض',
     nameHelp: 'اسم نشاطك أو اسمك.',
     nameError: 'اكتب اسماً من حرفين على الأقل.',
@@ -319,9 +329,9 @@ export const MK = {
     backEdit: 'ارجع للتعديل',
   },
   install: {
-    title: 'أضف Micro لشاشتك الرئيسية',
+    title: 'أضف مايكرو لشاشتك الرئيسية',
     body: 'لتصلك تنبيهات إعلاناتك.',
-    steps: ['اضغط زر المشاركة في أسفل Safari.', 'اختر "إضافة إلى الشاشة الرئيسية".', 'افتح Micro من الأيقونة الجديدة.'],
+    steps: ['اضغط زر المشاركة في أسفل Safari.', 'اختر "إضافة إلى الشاشة الرئيسية".', 'افتح مايكرو من الأيقونة الجديدة.'],
     androidNoPrompt: 'افتح قائمة المتصفح ⋮، ثم اختر "إضافة إلى الشاشة الرئيسية".',
     addNow: 'أضف الآن',
     notNow: 'ليس الآن',
@@ -464,13 +474,18 @@ export function categoryIcon(id: string, size: 14 | 16 | 20 | 24 = 24): ReactNod
 /* ── ساعة الإعلان: رتبة الوقت للترتيب وفلتر النشر ── */
 const RECENT_ORDER: readonly string[] = ['الآن', 'منذ دقيقة', 'منذ ساعة', 'منذ ساعتين', 'منذ 3 ساعات', 'منذ 4 ساعات', 'منذ 5 ساعات', 'منذ 6 ساعات'];
 
-function postedRank(postedAt: string): number {
+/** R4-37: رتبة الوقت نسبياً (الأحدث أصغر) — مرتبة «إعلاناتي» الزمني
+ * نفسه الذي ترتب به شبكة «أحدث الإعلانات»، مرصودة للشاشات. */
+export function postedRank(postedAt: string): number {
   const r = RECENT_ORDER.indexOf(postedAt);
   if (r >= 0) return r;
   if (postedAt === 'أمس') return 10;
   if (postedAt.startsWith('منذ يومين')) return 11;
-  const days = Number.parseInt(postedAt.replace(/[^\d]/g, ''), 10);
-  if (postedAt.includes('يوم') && Number.isFinite(days)) return 10 + days;
+  const days = Number.parseInt(postedAt.replace(/[^٠-٩0-9]/g, ''), 10);
+  // R4-37: «يوم» و«يوماً» و«يومين» والجمع «أيام» كلها أيام النسب
+  // (كان الجمع «منذ 4 أيام» يسقط إلى خانة التواريخ 30 فيتقدم عليها ما
+  // هو أقدم منه) — والأرقام العربية تُقرأ أيضاً.
+  if ((postedAt.includes('يوم') || postedAt.includes('أيام')) && Number.isFinite(days)) return 10 + days;
   if (postedAt.includes('أسبوع')) return 20;
   if (postedAt.includes('شهر')) return 32;
   return 30; // تاريخ
@@ -599,6 +614,9 @@ export function cardTagIcon(kind: 'used' | 'jordan' | 'unavailable' | 'busy' | '
     case 'jordan': return <MadeInJordanIcon size={14} />;
     case 'unavailable':
     case 'busy': return <ProhibitIcon size={14} />;
+    // R2-D6: وسم «إعلانك» أيقونة ملكية محايدة — الزائد «+» إشارة إضافة
+    // على وسم يعني «هذا إعلانك منشور» فيوحي بأن هنا زر إضافة.
+    case 'mine': return <ListingsIcon size={14} />;
     default: return <AddIcon size={14} />;
   }
 }
@@ -621,14 +639,14 @@ export function isJordanianPhone(p: string): boolean {
 
 /** رسالة واتساب الجاهزة (10.1 — بلهجة الكلام حرفياً). */
 export function whatsappMessage(l: MarketListing, qty?: { n: number; unit: string }): string {
-  const base = `مرحبا، شفت إعلانك "${l.title}" (الإعلان ${l.id}) على سوق Micro وحابب أستفسر عنه. https://micro.app/market/listing/${l.id}`;
+  const base = `مرحبا، شفت إعلانك "${l.title}" (الإعلان ${l.id}) على سوق مايكرو وحابب أستفسر عنه. https://micro.app/market/listing/${l.id}`;
   if (qty && qty.n > 0) return `${base} الكمية اللي بدي إياها تقريباً ${qty.n} ${qty.unit}.`;
   return base;
 }
 
 /** نص المشاركة (10.2). */
 export function shareText(l: MarketListing, priceLine: string): string {
-  return `${l.title}، ${priceLine}، على سوق Micro: https://micro.app/market/listing/${l.id}`;
+  return `${l.title}، ${priceLine}، على سوق مايكرو: https://micro.app/market/listing/${l.id}`;
 }
 
 /** ساعات التواصل نصاً (M-09: «السبت إلى الخميس، 9:00 ص إلى 5:00 م»). */
@@ -638,6 +656,29 @@ export function hoursText(l: MarketListing): string {
   const range = `${l.hours.from ?? ''} إلى ${l.hours.to ?? ''}`;
   if (days.length === 0) return range;
   return `${days[0]} إلى ${days[days.length - 1]}، ${range}`;
+}
+
+/** R4-36: تحليل وقت عربي إلى دقائق من منتصف الليل — يقبل «9:00 ص» و«5:00 م»
+ * و«21:30» و«9»، والأرقام العربية ٠-٩، ويرفض كل ما عداه بـnull — فمقارنة
+ * النطاق تصبح رقمية («9:00 ص إلى 5:00 م» نطاق صحيح لا مقارنة معجمية). */
+export function parseArabicTimeMinutes(text: string): number | null {
+  const t = text.trim().replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  const m = /^(\d{1,2})(?::(\d{1,2}))?\s*(ص|صباحاً|م|مساءً)?$/.exec(t);
+  if (!m) return null;
+  const h = Number(m[1]);
+  const min = m[2] !== undefined ? Number(m[2]) : 0;
+  const mer = m[3];
+  if (min > 59) return null;
+  if (mer === 'ص' || mer === 'صباحاً') {
+    if (h < 1 || h > 12) return null;
+    return (h === 12 ? 0 : h) * 60 + min;
+  }
+  if (mer === 'م' || mer === 'مساءً') {
+    if (h < 1 || h > 12) return null;
+    return (h === 12 ? 12 : h + 12) * 60 + min;
+  }
+  if (h > 23) return null;
+  return h * 60 + min;
 }
 
 /** «متاح الآن» أم «خارج ساعات التواصل» — ساعة المحاكاة 12:30. */

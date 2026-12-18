@@ -242,6 +242,25 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
           />
         </div>
       </div>
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">أول فتح للبحث بلا سجل — سطر الإرشاد (R4-3: العين الجديدة)، والعدسة دائمة والستارة تتلاشى</span>
+        <div className="lab-bar-stage" data-ds-check="context-bar-search-idle">
+          {/* بلا recents وبلا نتائج: أول ما يُفتح يظهر سطر «اكتب للبحث…»
+              بدل شاشة معتمة صامتة — عدسة مربع الشريط دائمة (R2-S1) */}
+          <ContextBar
+            variant="main"
+            label="المالية"
+            leading={<IconButton label="القائمة" onPress={() => {}}><MenuIcon /></IconButton>}
+            search={{
+              onQueryChange: () => {},
+              onSubmit: () => {},
+              onCancel: () => {},
+            }}
+            searchState="idle"
+            trailing={<IconButton label="اسأل" onPress={() => {}}><AskSymbolIcon /></IconButton>}
+          />
+        </div>
+      </div>
     </div>
   );
 }
@@ -876,28 +895,16 @@ export function App() {
                   {accountUnread ? <span className="lab-bell-dot" aria-hidden="true" /> : null}
                 </IconButton>                <NotificationsButton value={notifUnread} onPress={() => setNotifOpen(true)} />
               </ContextBar>
-              {/* 81 (DIAGNOSIS): the sub bar's own account-box row — the
-                  settings screens' shape: the back IconButton and the box
-                  share the START slot, the screen's name owns the center.
-                  At 200% the slot runs under the box's 23.20 symbol-min;
-                  the box now floors at the touch minimum and ellipsizes
-                  (23.20's narrow column) so it never overflows its slot —
-                  the touch reaches the box and opens the SAME panel.
-                  probe-81-account-200 measures this row on both engines. */}
+              {/* 72ب (17/12/2026، البند 145-ب): نمط الشريط الفرعي بعد
+                  القرار — زر الرجوع وحده في خانة البداية والاسم يملأ
+                  المركز؛ لا مدخل لوحة حساب في الشريط الفرعي لأي دور
+                  (البند 81 التاريخي: كان المربع/زر القائمة هنا — سقط
+                  بالقرار؛ مدخل اللوحة عرض الشريط الرئيسي أعلاه).
+                  probe-81-account-200 التاريخي وثّق نمط المربع الذي
+                  أحالته 72ب إلى التقاعد. */}
               <ContextBar label={t('account.settingsApp')} data-ds-check="context-bar-sub-account">
                 <IconButton label={t('sr.back')} onPress={() => setToastText(t('button.back'))}>
                   <BackIcon />
-                </IconButton>
-                <IconButton
-                  variant="secondary"
-                  label="القائمة"
-                  aria-haspopup="dialog"
-                  aria-expanded={accountOpen}
-                  onPress={() => setAccountOpen(true)}
-                  data-ds-check="side-panel-entry"
-                >
-                  <MenuIcon />
-                  {accountUnread ? <span className="lab-bell-dot" aria-hidden="true" /> : null}
                 </IconButton>              </ContextBar>
               <div className="lab-account-behind">
                 <Surface>

@@ -24,11 +24,14 @@
 }
 
 /* The lead cluster: the chip shrinks with its ellipsis (its own
-   min-inline-size: 0) when the row is tight; the symbol never flexes. */
+   min-inline-size: 0) when the row is tight; the symbol never flexes.
+   The symbol-chip gap rides layout.chip-gap — the chip-row token (8),
+   the region's own semantic: it is a chip cluster beside the symbol,
+   not free spacing (ds-dup keeps one identity per component). */
 .mds-ask-panel-header-lead {
   display: flex;
   align-items: center;
-  gap: var(--mds-space-8);
+  gap: var(--mds-layout-chip-gap);
   min-inline-size: 0;
 }
 
@@ -118,6 +121,28 @@
   gap: var(--mds-layout-section-to-section);
   padding-inline: var(--mds-layout-sheet-padding);
   min-block-size: 0;
+}
+
+/* R4-9 (العين الجديدة): the EMPTY conversation is a special state — the
+   first open's welcome + suggestions DISTRIBUTE in the reading position
+   instead of gluing to the bottom (measured: ~55% of the sheet sat
+   silent between the header and a bottom-stuck welcome — the eye read
+   an empty middle for the first 3 seconds of the first AI meeting).
+   The auto-margin pair centers the cluster AND collapses to zero when
+   the content overflows (auto margins never clip the start of a
+   scrollable column — the safe centering), so the tall cluster starts
+   from the top and stays reachable. The first message flips `empty` off
+   and the bottom glue above returns — K2.3's own chat behaviour. */
+.mds-ask-panel-conversation--empty {
+  justify-content: flex-start;
+}
+
+.mds-ask-panel-conversation--empty > :first-child {
+  margin-block-start: auto;
+}
+
+.mds-ask-panel-conversation--empty > :last-child {
+  margin-block-end: auto;
 }
 
 /* The writing area (K2.5): stays glued above the keyboard — the safe

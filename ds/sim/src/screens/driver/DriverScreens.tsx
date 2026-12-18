@@ -49,7 +49,7 @@ import {
   resolveTimes,
 } from '../../data/bookings';
 import type { Booking } from '../../data/bookings';
-import { time12 } from '../../format';
+import { dateDisplay, time12 } from '../../format';
 import {
   BookingRowView,
   needsDriverUpdate,
@@ -62,6 +62,7 @@ import {
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
 import { PROJECTS } from '../../data';
 import { driverBookingSearchText } from '../barSearch';
+import { arabicCount } from '../../lib/arabicCount';
 
 /** حجوزات السائق الحي (D-1042 عمر الزعبي). */
 export function driverBookings(state: ReturnType<typeof useSim>): Booking[] {
@@ -192,7 +193,7 @@ export function DriverRequestsScreen() {
                 return [...byProject.entries()].flatMap(([project, list]) => [
                   {
                     label: PROJECTS.find((p) => p.id === project)?.name ?? project,
-                    time: `${list.length} طلبات`,
+                    time: arabicCount(list.length, { one: 'طلب', two: 'طلبان', few: 'طلبات', many: 'طلبًا' }),
                     // خطة 1.3: رأس المجموعة بلا ضغط — «وافق على الكل»
                     // في صف الأفعال وحده تحت البطل.
                   },
@@ -262,7 +263,9 @@ export function DriverWorkScreen() {
     .sort()[0];
   // VISUAL-TRACKER #3 — ر4.4: بعد «أرسل للمالك» كان زر «بدّل إلى المالك»
   // في شريط المطوّر المخفي، فلا يكمل المستخدم الرحلة. صفٌّ ظاهر في «عملي»
-  // يحمل التبديل حين يكون المقترح مفتوحًا.
+  // كان يحمل التبديل حين يكون المقترح مفتوحًا — **القرار 73هـ حذفه من
+  // هنا** (السائق لا يخرج من دوره من داخل «عملي»): تبديل الواجهة يبقى
+  // مدخله لوحة الحساب وحدها. الصف أعلاه صار عرض حالة بلا تبديل.
   const openProposal = state.deliveries.find((d) => d.status === 'failed' && !d.issueClosed);
   // VISUAL-TRACKER #3 — ر4.4: التوصيل الجاري ت3 لم يكن له مدخل في واجهة
   // السائق (الوصول الوحيد لورقة التوصيل كان من بطاقة المالك)، فلا يستطيع
@@ -318,7 +321,7 @@ export function DriverWorkScreen() {
               <ObjectRow
                 key={d.id}
                 label={`توصيل ${d.from} ← ${d.to}`}
-                caption={`${d.date} · ${d.time}`}
+                caption={`${dateDisplay(d.date) ?? d.date} · ${d.time}`}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
               />
             ))}
@@ -326,16 +329,14 @@ export function DriverWorkScreen() {
         </Section>
       ) : null}
       {openProposal ? (
+        /* القرار 73هـ: الصف يعرض حالة المقترح بلا تبديل دور — السائق
+            يبقى في سياقه، والانتقال إلى واجهة المالك من لوحة الحساب. */
         <Section label="مقترح تعذّر">
           <Surface>
             <ObjectRow
-              label="بدّل إلى المالك"
-              caption="مقترحك ينتظر موافقته"
+              label="مقترحك ينتظر موافقة صاحب المشروع"
+              caption="يظهر الرد في إشعاراتك"
               trailing={<StatusBadge tone="waiting" label="بانتظار" />}
-              onPress={() => {
-                dispatch({ type: 'role/change', role: 'owner' });
-                dispatch({ type: 'ui/navigate', screen: 'today', kind: 'tab' });
-              }}
             />
           </Surface>
         </Section>
@@ -492,9 +493,20 @@ export function DriverLogScreen() {
         }
       />
       <Surface>
-        <button type="button" className="sim-driver-fees" onClick={() => setFeePeriod((p) => (p === 'month' ? 'prevMonth' : p === 'prevMonth' ? 'all' : 'month'))}>
-          <MetricSmall size="sm" label={feeLabel} value={moneyText(fees)} trailing="د" />
-        </button>
+        {/* R4-20/R2-B7: بطاقة الأجور كانت زرًّا خفيًا يقلب الفترة بلا
+            هيئة — الفترة صارت مبدّلًا صريحًا (SegmentedControl) فوق
+            القيمة، فالقابلية معلنة والقيمة تتبدل أمام العين. */}
+        <SegmentedControl
+          leading={[
+            { value: 'month', label: 'هذا الشهر' },
+            { value: 'prevMonth', label: 'الشهر الماضي' },
+            { value: 'all', label: 'الكل' },
+          ]}
+          value={feePeriod}
+          onChange={(v) => setFeePeriod(v as typeof feePeriod)}
+          label="فترة أجوري"
+        />
+        <MetricSmall size="sm" label={feeLabel} value={moneyText(fees)} trailing="د" />
         <p className="sim-delivery-empty__line">الأجور المسجّلة في الحجوزات المكتملة. الدفع يتم خارج التطبيق.</p>
       </Surface>
       <SegmentedControl leading={parts} value={part} onChange={(v) => setPart(v as typeof part)} label="أجزاء سجلّي" />
@@ -607,8 +619,10 @@ export function DriverLogScreen() {
         <p className="sim-delivery-empty__line">لا توجد لديك مبالغ لأحد.</p>
       ) : (
         <>
-          <Metric label="لدى أصحاب المشاريع" value={moneyText(codTotal)} trailing="د" />
+          {/* R2-B8: المقياس داخل السطح مع قائمته — لا رقم عارٍ على أرضية
+              الشاشة خارج إيقاع البطاقات (L4/P1). */}
           <Surface>
+          <Metric label="لدى أصحاب المشاريع" value={moneyText(codTotal)} trailing="د" />
           {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
           <div className="sim-rows">
             {codPending.map((b) => (

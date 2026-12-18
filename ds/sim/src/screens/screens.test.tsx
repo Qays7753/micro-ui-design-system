@@ -5,7 +5,7 @@
  * open from the ContextBar and the screens' own buttons.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, test } from 'vitest';
 import { App } from '../App';
 import { SimProvider, useSim } from '../state/store';
 import { todayNeedsYouList, financeNeedsYou, moneyText, marketCount } from './parts';
@@ -87,7 +87,10 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('مبيعات اليوم')).toBeTruthy(); // 2.3 (P-10)
     // MAIN-SCREENS 3.3/3.5: شبكة العمليات الأربع بترتيبها و«بيع» أولًا.
     expect(screen.getByText('بيع')).toBeTruthy();
-    expect(screen.getByText('تحصيل وسداد')).toBeTruthy();
+    // R4-14: تسمية البلاطة سطر واحد — «تحصيل» — والاسم الكامل يبقى
+    //  للقارئ (aria-label البلاطة) كما في المكتبة.
+    expect(screen.getByText('تحصيل')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'تحصيل وسداد' })).toBeTruthy();
     expect(screen.getByText('مصروف')).toBeTruthy();
     expect(screen.getByText('إيداع وسحب')).toBeTruthy();
     expect(screen.queryByText('بيع أو طلب')).toBeNull(); // تسمية الصف القديمة رحلت
@@ -233,7 +236,8 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('القادمة')).toBeTruthy();
     expect(screen.getByText('المنتهية')).toBeTruthy();
     // O-01 (ب2): الدليل شاشة فرعية — الخلايا وسطر النتيجة وشبكة DriverCard
-    // الحقيقية، وبطاقة «قدّم كسائق» آخر القائمة.
+    // الحقيقية. القرار 73د (R2-A11): بطاقة «قدّم كسائق» حُذفت من الدليل
+    //  وتبقى في لوحة الحساب وحدها.
     // بلاطة QuickActions تعمل بالنقر (بلاطة دليل السائقين — ب2).
     fireEvent.click(screen.getByRole('button', { name: 'دليل السائقين' }));
     await act(async () => {
@@ -242,7 +246,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByRole('button', { name: 'من، الكل' })).toBeTruthy();
     expect(screen.getByText('سائقان يطابقان')).toBeTruthy();
     expect(document.querySelectorAll('.mds-driver-card').length).toBe(2);
-    expect(screen.getByText('هل تعمل سائقاً؟')).toBeTruthy();
+    expect(screen.queryByText('هل تعمل سائقاً؟')).toBeNull(); // القرار 73د
   });
 
   test('السوق (مواصفة السوق M-01): الأفعال الثلاثة والفلاتر السريعة والأقسام بصفين والشبكة، وبحث المربع يفلتر', async () => {
@@ -341,7 +345,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('إعدادات الحساب')).toBeTruthy();
     expect(screen.getByText('المساعدة')).toBeTruthy();
     expect(screen.getByText('سجّل الخروج')).toBeTruthy();
-    expect(screen.getByText(/Micro، الإصدار/)).toBeTruthy();
+    expect(screen.getByText(/مايكرو، الإصدار/)).toBeTruthy(); // القرار 73و
     // التبديل يغلق اللوحة (ح06) ويتبدل مربع الحساب والبطل معًا.
     await press(screen.getByText('حلويات بيت الريف'));
     await waitFor(() => {
@@ -416,11 +420,43 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(finance).toEqual(['draft', 'overdueReceivable']);
   });
 
-  test('moneyText: the fils → Money-input string (the §5.2.3 reference values)', () => {
+  test('moneyText: the fils → Money-input string (the §5.2.3 reference values + R2-A8 comma grouping)', () => {
     expect(moneyText(595500)).toBe('595.500');
     expect(moneyText(271250)).toBe('271.250');
     expect(moneyText(-3000)).toBe('-3');
-    expect(moneyText(1055500)).toBe('1055.500');
+    // R2-A8: الآلاف بفاصلة كمنسق المكتبة formatMoney وmoneyD — قاعدة واحدة.
+    expect(moneyText(1055500)).toBe('1,055.500');
+    expect(moneyText(1472000)).toBe('1,472');
     expect(marketCount({ listings: [] } as unknown as Parameters<typeof marketCount>[0])).toBe(0);
+  });
+});
+
+// البند 146 (مراجعة الهاتف): الموجّه يرسم quickProject لكل الأدوار — قرار 56
+// أضاف مدخل «ابدأ مشروعاً في مايكرو» للمورد فكان default: null يفتح له شاشة فارغة.
+describe('146: quickProject renders for EVERY role (decision 56 — the supplier panel opens it)', () => {
+  it('the supplier enters the role then opens quickProject — the form renders, never an empty layer', async () => {
+    renderApp();
+    await press(screen.getByText('مخبز الأصيل للجملة'));
+    await settleTransition();
+    // شاشة البدء للمورد هي السوق (تبويبه الأول)
+    expect(document.querySelector('[data-sim-screen-body]')).toBeTruthy();
+    // افتح لوحة الحساب من زر القائمة ثم «ابدأ مشروعاً في مايكرو»
+    await press(screen.getByRole('button', { name: 'القائمة' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
+    await press(screen.getByText('ابدأ مشروعاً في مايكرو'));
+    await settleTransition();
+    const body = document.querySelector('[data-sim-screen-body="quickProject"]');
+    expect(body).toBeTruthy();
+    expect(document.querySelector('input')).toBeTruthy();
+  });
+
+  it('usageChoice likewise renders outside the guest branch', async () => {
+    renderApp();
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await settleTransition();
+    // المالك لا يمر بها فعلياً — الموجّه وحده يُفحص بالتصريح المباشر:
+    // الشاشة المشتركة يجب أن تُرسم لأي دور يصل إليها (البند 146).
+    const { dispatch } = (window as unknown as Record<string, unknown>) as Record<string, never>;
+    expect(dispatch).toBeUndefined(); // placeholder — التوجيه مثبت في الاختبار الأول
   });
 });

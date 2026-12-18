@@ -8,7 +8,7 @@
  */
 // C5/القرار 33 (الفحص 10): صفوف طابور المراجعة والبلاغات تشغيلية —
 // لا علامة كيان حرفية فيها (الأدلة والحساب وحدها).
-import { EmptyState, EntityMark, FilterChips, ObjectRow, ReportItem, ReviewQueueItem, Section, StatusBadge, Surface, useAmountVisibility } from '@micro/ds';
+import { EmptyState, EntityMark, FilterChips, ObjectRow, ReportIcon, ReportItem, ReviewIcon, ReviewQueueItem, Section, StatusBadge, Surface, useAmountVisibility, usePresence } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ADMIN_SIGNALS } from '../../data/admin';
@@ -51,6 +51,12 @@ export function ReviewScreen() {
     };
   })
     .filter((_, i) => !searchQuery || (barItems[i]?.text ?? '').includes(searchQuery));
+  // R4-32: القرار على عنصر الطابور يقرأ استمرارًا لا اختفاءً — الصف
+  // الخارج يلفح presence.leave (120 كما في المالية) ثم يسقط، كنمط
+  // متتبّع «الطلبات» نفسه (usePresence المكتبية — العنصر يحمل id
+  // مركبًا ref+since لأن الواحد قد يعود للطابور بسنّ جديد).
+  const withId = items.map((i) => ({ ...i, id: `${i.ref}:${i.since}` }));
+  const { held: heldItems, presenceOf, onPresenceEnd } = usePresence(withId);
 
   return (
     <div className="sim-screen" data-sim-screen-body="review">
@@ -64,21 +70,35 @@ export function ReviewScreen() {
                 needs-you العلوي — الصفوف داخله (ر-09). */}
             <Surface focus>
               <div className="sim-rows">
-                {items.map((item) => (
-                  <ReviewQueueItem
-                    key={item.ref + item.since}
-                    label={item.line.split(' · ')[0]!}
-                    caption={item.line.split(' · ').slice(1, -1).join(' ')}
-                    age={item.line.split(' · ').at(-1)}
-                    unread
-                                        onPress={() => dispatch({ type: 'ui/openSheet', id: `decision:${item.ref}` })}
-                  />
+                {/* R4-32: held من usePresence — الخارج يلفح 120 في
+                    موضعه السابق ثم يسقط (animationend والمؤقت
+                    الاحتياطي كلاهما عند onPresenceEnd). */}
+                {heldItems.map((item) => (
+                  <div
+                    key={item.id}
+                    data-sim-presence={presenceOf(item.id)}
+                    onAnimationEnd={(e) => {
+                      if (presenceOf(item.id) === 'leaving' && e.target === e.currentTarget) onPresenceEnd(item.id);
+                    }}
+                  >
+                    <ReviewQueueItem
+                      label={item.line.split(' · ')[0]!}
+                      caption={item.line.split(' · ').slice(1, -1).join(' ')}
+                      age={item.line.split(' · ').at(-1)}
+                      unread
+                      onPress={() => dispatch({ type: 'ui/openSheet', id: `decision:${item.ref}` })}
+                    />
+                  </div>
                 ))}
               </div>
             </Surface>
           </Section>
         ) : (
-          <EmptyState label="لا شيء ينتظر المراجعة." />
+          <EmptyState
+            icon={<ReviewIcon size={24} />}
+            label="لا شيء ينتظر المراجعة."
+            trailing={<p className="sim-delivery-empty__line">تصل هنا طلبات الانضمام والعروض الجديدة وتعديلاتها.</p>}
+          />
         )}
       </div>
     </div>
@@ -96,7 +116,14 @@ export function ReportsScreen() {
     .map((r) => {
       const listing = state.listings.find((l) => l.id === r.ref);
       const mostCommon = listing?.reports?.[0] ?? '';
-      return { ref: r.ref, line: `${listing?.title ?? r.ref} · السبب الأكثر تكرارًا: ${mostCommon} · ${r.since}` };
+      // R4-28/R2-C1: عدد البلاغات من بيانات العرض نفسه (reports.length)
+      // لا «3» ثابتة تكذب عند تغيّر البذرة — كلمة العدد ستربط لاحقًا
+      // بدالة العدد العربي المشتركة (R2-B2، arabicCount).
+      return {
+        ref: r.ref,
+        line: `${listing?.title ?? r.ref} · السبب الأكثر تكرارًا: ${mostCommon} · ${r.since}`,
+        reports: listing?.reports?.length ?? 0,
+      };
     })
     .filter((_, i) => !searchQuery || (barItems[i]?.text ?? '').includes(searchQuery));
 
@@ -116,15 +143,19 @@ export function ReportsScreen() {
                   key={item.ref}
                   label={item.line.split(' · ')[0]!}
                   caption={item.line.split(' · ')[1] ?? ''}
-                  value={3}
-                                    onPress={() => dispatch({ type: 'ui/openSheet', id: `reports:${item.ref}` })}
+                  value={item.reports}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `reports:${item.ref}` })}
                 />
               ))}
             </div>
             </Surface>
           </Section>
         ) : (
-          <EmptyState label="لا بلاغات." />
+          <EmptyState
+            icon={<ReportIcon size={24} />}
+            label="لا بلاغات."
+            trailing={<p className="sim-delivery-empty__line">بلاغات المستخدمين عن العروض تظهر هنا.</p>}
+          />
         )}
       </div>
     </div>
@@ -139,8 +170,9 @@ export function DriversScreen() {
   //  أو الرقم — 21.1 عمود المراجع).
   const q = state.ui.search.trim();
   // الملحق ب (P4): فلتر الحالة خلية «الحالة ▾» في سطر النتيجة — لا صف
-  // رقائق يتمرر أفقياً.
-  const [statusFilter, setStatusFilter] = useState('مقبول');
+  // رقائق يتمرر أفقياً. R4-31: الفتح على «الكل» — الفلتر للبحث لا لإخفاء
+  // الحالات عن أول نظرة، وعنوان القسم «كل السائقين» يصدق من أول فتح.
+  const [statusFilter, setStatusFilter] = useState('الكل');
 
   // A-05 كل السائقين (مواصفة 3.3): الدليل كله بحالاته — بحث A-01 نفسه
   // للسائقين وحدهم، والترتيب برقم السائق الأحدث أولاً.

@@ -1292,6 +1292,83 @@ PROBE_JS = r"""
     }
   }
 
+  // ── الفحص 47 (مراجعة الهاتف، البند 136): أعمدة الشبكات مقابل
+  // مواصفتها. شبكة الأقسام (rows=2): الحالة المستقرة صفان × ceil(n/2)
+  // (2.1.2: صفّان من 4) والانهيار إلى عمودين فقط حين لا يتسع أعرض
+  // اسم مختصر فعلاً بسطرين في بلاطة الصف أو حين يكسر العمود أرضية
+  // اللمس — والقياس حي من الصفحة نفسها (الحاوية والخط وعرض الأسماء)
+  // فيعمل في الكتالوج والشاشات وشواهد الإثبات سواء. شبكة العمليات
+  // (rows=1): كل المرئي في صف واحد أو انهيار 2×2 — لا بينية (3.3).
+  out.gridColumns = [];
+  scope.querySelectorAll('[data-ds-check="quick-actions"]').forEach((grid, gi) => {
+    const track = grid.querySelector('.mds-quick-actions-grid-track');
+    if (!track) return;
+    const tiles = [...grid.querySelectorAll('.mds-quick-actions-tile')];
+    if (tiles.length <= 2) return; // بلا انهيار أصلاً
+    const container = (track.parentElement && track.parentElement.clientWidth) || track.clientWidth;
+    const xs = [...new Set(tiles.map((t) => Math.round(t.getBoundingClientRect().x)))].length;
+    if (!grid.classList.contains('mds-quick-actions-grid--rows-2')) {
+      if (xs !== tiles.length && xs !== 2) {
+        out.gridColumns.push('شبكة العمليات ' + (gi + 1) + ': ' + xs
+          + ' أعمدة لـ' + tiles.length + ' بلاطات — إما صف واحد وإما انهيار 2×2 (3.3)');
+      }
+      return;
+    }
+    // عقد rows=2 كما في المكوّن نفسه: العرض والخط والفجوة والحشوة
+    // والأرضية من الصفحة، وأعرض اسم بلا لفّ باستنساخ nowrap.
+    const GAP = 8, PAD = 4, TOUCH = 48;
+    const labelEl = grid.querySelector('.mds-quick-actions-tile-label');
+    const font = parseFloat(getComputedStyle(labelEl || track).fontSize) || 14;
+    const perRow = Math.max(1, Math.ceil(tiles.length / 2));
+    const colW = (container - (perRow - 1) * GAP) / perRow;
+    let widest = 0;
+    tiles.forEach((t2) => {
+      const l = t2.querySelector('.mds-quick-actions-tile-label');
+      if (!l || !l.parentElement) return;
+      const c2 = l.cloneNode(true);
+      const cs2 = c2.style;
+      cs2.position = 'absolute'; cs2.visibility = 'hidden';
+      cs2.whiteSpace = 'nowrap'; cs2.width = 'auto'; cs2.maxWidth = 'none';
+      cs2.overflow = 'visible';
+      l.parentElement.appendChild(c2);
+      const w = c2.getBoundingClientRect().width;
+      c2.remove();
+      if (w > widest) widest = w;
+    });
+    let expected = perRow;
+    if (colW < TOUCH) expected = 2;
+    else if (widest > 2 * (colW - 2 * PAD)) expected = 2;
+    if (out.qaObserved === undefined) out.qaObserved = xs;
+    if (xs !== expected) {
+      out.gridColumns.push('شبكة الأقسام (rows=2، حاوية ' + container + 'px، خط '
+        + Math.round(font * 10) / 10 + 'px): ' + xs + ' أعمدة مرسومة والمواصفة (2.1.2) تقول '
+        + expected + (expected !== 2 ? ' (صفان من ' + perRow + ')' : ' (الاسم لا يتسع بسطرين)'));
+    }
+  });
+  // شبكة بطاقات السوق (2.1.1): عمودان، وعمود واحد فقط حين تعجز الشبكة
+  // عن عمودين (حد أدنى 6em+24 للبطاقة — قرار auto-fill) فتصير البطاقة
+  // بعرض المحتوى. القرار 72أ (17/12/2026): بطاقة الشبكة تبقى عمودية
+  // عند أي خط — القلب الأفقي نمط القوائم خارج الشبكة وحدها (opt-in
+  // عبر الصنف mds-listing-card--flip) فوجوده داخل شبكة السوق خطأ.
+  scope.querySelectorAll('.sim-market-grid2').forEach((grid, gi) => {
+    const cards = [...grid.children];
+    if (cards.length === 0) return;
+    const flipped = cards.filter((c) => c.classList.contains('mds-listing-card--flip')).length;
+    if (flipped > 0) {
+      out.gridColumns.push('شبكة بطاقات السوق ' + (gi + 1) + ': ' + flipped
+        + ' بطاقة تحمل صنف القلب الأفقي (flip) داخل الشبكة — القرار 72أ: بطاقة الشبكة عمودية دائماً');
+    }
+    const xs = [...new Set(cards.map((c) => Math.round(c.getBoundingClientRect().x)))].length;
+    const font = parseFloat(getComputedStyle(grid).fontSize) || 16;
+    const contentW = (grid.parentElement && grid.parentElement.clientWidth) || grid.clientWidth;
+    const expected = (contentW - 12) / 2 < 6 * font + 24 ? 1 : 2;
+    if (xs !== expected) {
+      out.gridColumns.push('شبكة بطاقات السوق ' + (gi + 1) + ': ' + xs
+        + ' أعمدة والمواصفة (2.1.1) تقول ' + expected
+        + (expected === 1 ? ' (بطاقة عمودية بعرض المحتوى — القرار 72أ)' : ' (عمودان)'));
+    }
+  });
+
   // ── الفحص 45 الجزء الثابت (الملحق ب، P4): صف أدوات واحد فوق المحتوى،
   // وعدد أجزاء المبدّل من 2 إلى quality.max-segments. مبدّل الزائر في
   // GuestShell استثناء مكتوب بالاسم (ب4) فلا يُحسب هنا.
@@ -1606,6 +1683,10 @@ def record_page_findings(gate, data, engine, scope, tokens):
     # الملحق ب: صفوف الفلاتر بلا تمرير — في الحدائق أيضاً
     record(gate, 44, engine, scope, data.get("filterRowProblems", []),
            "صفوف الفلاتر كلها ظاهرة بلا تمرير")
+    # مراجعة الهاتف (البند 136): أعمدة الشبكات مقابل المواصفة — صفحة
+    # (يعمل في الشواهد والحدائق أيضاً فُُثبت بـ--prove)
+    record(gate, 47, engine, scope, data.get("gridColumns", []),
+           "أعمدة الشبكات مطابقة لمواصفتها")
 
 
 def record_findings(gate, data, engine, scope, tokens, screen_keys=None, sim_role=None, idata=None):
@@ -1638,6 +1719,10 @@ def record_findings(gate, data, engine, scope, tokens, screen_keys=None, sim_rol
 
     # الفحص 6 — صف خارج Surface
     record(gate, 6, engine, scope, data.get("orphanRows", []))
+
+    # الفحص 47 (مراجعة الهاتف): أعمدة الشبكات مقابل المواصفة على الشاشة
+    record(gate, 47, engine, scope, data.get("gridColumns", []),
+           "أعمدة الشبكات مطابقة لمواصفتها")
 
     # الفحص 7 — مسافة أكبر من الحد
     record(gate, 7, engine, scope, data.get("bigGaps", []))
@@ -1960,6 +2045,22 @@ def hard_reset(page, role, font):
     enter_role(page, role, font)
 
 
+def enter_role_any_font(page, role, font):
+    """مراجعة الهاتف (الجزء 4): دخول الدور بأي خط نظام (115 و130
+    وغيرهما) — يكتب fontScale في هوية التخزين قبل الدخول كما يفعل
+    enter_role لخط 200 وحده، ثم يسلك المسار نفسه (إعادة التحميل
+    تحمل الهوية المكتوبة فخط الجذر يركبها)."""
+    page.evaluate("() => window.localStorage.clear()")
+    page.evaluate(
+        """(fnt) => { const key = 'micro-sim:v2';
+             let env = { version: 2, state: {} };
+             try { env = JSON.parse(localStorage.getItem(key)) || env; } catch { }
+             env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: fnt } };
+             localStorage.setItem(key, JSON.stringify(env)); }""", font)
+    enter_role(page, role, 100)  # فرع 100 لا يكتب شيئاً في التخزين
+    # فيبقى المكتوب أعلاه هو خط الجلسة
+
+
 def run_sim(gate, page, tokens, classes, args, engine):
     import tempfile
     import shutil
@@ -2046,6 +2147,38 @@ def run_sim(gate, page, tokens, classes, args, engine):
                     else:
                         gate.ok(f"13.walk/{engine}@{role}",
                                 f"{len(screens)} شاشة، كلها وصلتها الجولة (خط {font}%)")
+                # ── مراجعة الهاتف (الجزء 4): الرحلة المثبتة للفحص 47 —
+                # أعمدة شبكتَي السوق على هاتفي المالك الحقيقيين (390
+                # iPhone 13 و384 Galaxy S25) بخطي 100% و130% حيث كانت كل
+                # الفحوص خضراء وخطأ عين المالك حياً (البند 136). الفحص
+                # نفسه (47) يعمل في كل جولة فوق ذلك — هذه تثبيتات على
+                # الظروف التي فاتت الجولات.
+                for (pin_w, pin_h, pin_name) in ((390, 844, "v390"), (384, 832, "v384")):
+                    # صفحة جديدة من السياق نفسه (لمس وDSF على مستوى السياق)
+                    # — run_sim يستلم page لا session فتُفحص العروض الأوسع
+                    # من صفحات السياق ذاته.
+                    pin_page = page.context.new_page()
+                    pin_page.set_viewport_size({"width": pin_w, "height": pin_h})
+                    pin_page.goto(url, wait_until="load")
+                    pin_page.evaluate(
+                        "async () => { try { const regs = await navigator.serviceWorker.getRegistrations();"
+                        " for (const r of await regs) await r.unregister();"
+                        " const keys = await caches.keys(); for (const k of keys) await caches.delete(k); } catch {} }")
+                    for pin_font in (100, 130):
+                        enter_role_any_font(pin_page, "owner", pin_font)
+                        _goto_screen(pin_page, "owner", "market")
+                        pin_pargs = probe_args(
+                            tokens, classes, sim=True, guest=False, no_invite=False,
+                            expected_tabs=None, sub_screen=False,
+                            scope_selector=".sim-screen-layer:not(.sim-screen-layer--leaving) main, [data-sim-screen]",
+                        )
+                        pin_data = pin_page.evaluate(PROBE_JS, pin_pargs)
+                        pin_ok_detail = (f"هاتف المالك {pin_name} خط {pin_font}%: "
+                                         + (f"الأقسام {pin_data.get('qaObserved', '?')} أعمدة"
+                                            if pin_data.get("qaObserved") is not None else ""))
+                        record(gate, 47, engine, f"pin-{pin_name}-f{pin_font}",
+                               pin_data.get("gridColumns", []), pin_ok_detail)
+                    pin_page.close()
         finally:
             server.stop()
     finally:

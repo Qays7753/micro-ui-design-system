@@ -18,7 +18,7 @@ import { Button, FilterChips, KeyValueList, ListingStatusBadge, MetricSmall, Obj
 import { useMemo } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
-import { MK, LISTING_STATUS_META, cardPriceLine } from './marketParts';
+import { MK, LISTING_STATUS_META, cardPriceLine, normalizeMarketText, postedRank } from './marketParts';
 import {
   EntityMark,
   ForwardIcon,
@@ -72,13 +72,13 @@ function tabCounts(mine: readonly MarketListing[]) {
   };
 }
 
-/** سطر السعر بصيغة البطاقة (3.4). */
-function priceCaption(l: MarketListing): string {
+/** سطر سعر الصف عبر نظام المال (3.4 وR4-50): جزء caption من OrderRow
+ * يرسم Money — الفاصل الآلاف والعزل وفجوة الوحدة من المكتبة، بعد أن
+ * صار المبلغ ديناراً عشرياً جاهزاً (R4-49). */
+function priceCaptionPart(l: MarketListing): string | { label?: string; money: number; mode: 'detailed' } {
   const p = cardPriceLine(l);
   if (p.byRequest) return MK.price.byRequest;
-  const amount = p.amount != null ? `${(p.amount / 1000).toFixed(3)} د` : '';
-  if (p.prefix) return p.unit ? `${p.prefix} ${amount} / ${p.unit}` : `${p.prefix} ${amount}`;
-  return p.unit ? `${amount} / ${p.unit}` : amount;
+  return { label: p.prefix, money: p.amount ?? 0, mode: 'detailed' };
 }
 
 export function SupplierListingsScreen() {
@@ -88,11 +88,13 @@ export function SupplierListingsScreen() {
   const search = state.ui.search.trim();
 
   const allMine = useMemo(() => state.market.listings.filter((l) => l.supplierId === 'aseel'), [state.market.listings]);
-  // البحث يفلتر القائمة (21.1: العنوان أو رقم الإعلان).
+  // البحث يفلتر القائمة (21.1: العنوان أو رقم الإعلان) — R4-41: بتطبيع
+  // السوق نفسه (أ/إ/آ ا وة/ه وى/ي والأرقام العربية) فتكافئ طرق البحث
+  // في شاشتي المورد، لا سلم خاصاً بها هنا.
   const matching = useMemo(() => {
     if (!search) return allMine;
-    const q = search;
-    return allMine.filter((l) => l.title.includes(q) || l.id.includes(q));
+    const q = normalizeMarketText(search);
+    return allMine.filter((l) => normalizeMarketText(l.title).includes(q) || normalizeMarketText(l.id).includes(q));
   }, [allMine, search]);
   const counts = tabCounts(matching);
   const tab = state.market.supplierTab;
@@ -113,10 +115,11 @@ export function SupplierListingsScreen() {
             ]}
           />
           {/* L3 (بند 4): الفعل الرئيسي يلي الملخص مباشرة (P6.1) — بلا
-              ActionBar في شاشة التبويب. */}
+              ActionBar في شاشة التبويب. R4-39: التسمية صادقة — الزر يفتح
+              بيانات المورد (خطوة «ابدأ البيع») لا محرر الإعلان. */}
           <div className="sim-actions-row" role="group" aria-label="إجراءات إعلاناتي">
             <Button variant="primary" size="sm" mode="canvas" leading={<PlusIcon size={20} />} onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-vendor' })}>
-              {MK.actions.add}
+              {MK.mine.startCta}
             </Button>
           </div>
         </div>
@@ -131,7 +134,7 @@ export function SupplierListingsScreen() {
     drafts: (l) => l.status === 'draft',
     paused: (l) => l.status === 'paused' || l.status === 'pausedByAdmin',
   };
-  const rows = matching.filter(tabMatch[tab] ?? tabMatch.published).sort((a, b) => a.postedAt.localeCompare(b.postedAt));
+  const rows = matching.filter(tabMatch[tab] ?? tabMatch.published).sort((a, b) => postedRank(a.postedAt) - postedRank(b.postedAt));
 
   const quickAction = (l: MarketListing) => {
     const meta = LISTING_STATUS_META[l.status];
@@ -160,15 +163,17 @@ export function SupplierListingsScreen() {
         {/* صفّا المورد والتوثيق (S-03 وS-04). */}
         <Surface>
           <div className="sim-rows">
+            {/* R2-D4: فاصل « · » بين مقاطع السطر — ObjectRow يرسم
+                المصفوفة بلا فاصل فتلتصق «مخبز الأصيل للجملةمنتج محلي». */}
             <ObjectRow
               label={MK.mine.vendorRow}
-              caption={[vendor.name, vendor.kind]}
+              caption={[vendor.name, vendor.kind].filter(Boolean).join(' · ')}
               trailing={<ForwardIcon size={20} />}
               onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-vendor' })}
             />
             <ObjectRow
               label={MK.vendor.verify}
-              caption={[vendor.verification === 'verified' ? '' : (MK.mine.verifyRows[vendor.verification] ?? '')]}
+              caption={vendor.verification === 'verified' ? '' : (MK.mine.verifyRows[vendor.verification] ?? '')}
               trailing={
                 <span className="sim-market-verify-badge">
                   <ListingStatusBadge
@@ -249,7 +254,7 @@ export function SupplierListingsScreen() {
                   <OrderRow
                     key={l.id}
                     label={l.title}
-                    caption={[priceCaption(l), MK.details.listingNo(l.id)]}
+                    caption={[priceCaptionPart(l), MK.details.listingNo(l.id)]}
                     leading={<EntityMark src={coverUrl(l)} size="lg" />}
                     status={{
                       label: meta?.label ?? '',

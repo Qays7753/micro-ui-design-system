@@ -145,3 +145,14 @@ describe('Section (BRIEF 9.2, 23.24(16), owner decision 2026-11-25)', () => {
     expect(plain.container.querySelector('.mds-section-title bdi')).toBeNull();
   });
 });
+
+describe('142 (مراجعة الهاتف): the section header wraps only on a real deficit', () => {
+  it('the header rule carries flex-wrap: wrap — «الكل» drops a line instead of escaping the edge', () => {
+    const css = readFileSync(join(__dirname, 'Section.css'), 'utf8');
+    // before #142, on 320@200% the latest-ads head's minimum sizes summed
+    // to 293 > 288 content (title 150 + count 26 + «الكل» 101 with its
+    // touch padding + the two gaps) and the see-all escaped to −5 past
+    // the document edge on both engines.
+    expect(css).toMatch(/\.mds-section-header\s*\{[^}]*flex-wrap:\s*wrap/s);
+  });
+});

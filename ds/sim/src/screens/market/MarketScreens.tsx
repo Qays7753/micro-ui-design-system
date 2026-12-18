@@ -248,7 +248,15 @@ export function MarketCategoryScreen() {
           <div className="sim-market-empty">
             <EmptyState label={MK.results.emptyCat(cat?.name ?? MK.market)} />
             <div className="sim-market-empty__actions">
-              <Button variant="secondary" onPress={() => dispatch({ type: 'market/editorStart', mode: 'new' })}>
+              {/* R4-46: قسم فارغ وزائر بلا حساب — بوابة الدخول (M-12)
+                  قبل المحرر، كنمط شبكة أفعال السوق نفسها. */}
+              <Button
+                variant="secondary"
+                onPress={() => {
+                  if (isGuest) dispatch({ type: 'ui/openSheet', id: 'market-login:add' });
+                  else dispatch({ type: 'market/editorStart', mode: 'new' });
+                }}
+              >
                 {MK.actions.add}
               </Button>
               <Button variant="text" onPress={() => dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' })}>
@@ -382,9 +390,11 @@ export function MarketSavedScreen() {
       <ContextBarShell backTo="السوق" title={MK.saved.title} />
       <div className="sim-screen__body">
         {/* القرار 28: «{N} إعلاناً» سطر تحت العنوان — PageHeader ‏h2،
-            والعدد منطقة معلنة. */}
+            والعدد منطقة معلنة. R4-51: العد يطابق البطاقات المعروضة كلها
+            (كان يحصي المنشورة وحدها فتظهر «3 إعلانات» فوق أربع بطاقات
+            ومنها غير المتاح). */}
         <div className="sim-market-result-head" role="status" aria-live="polite">
-          <PageHeader label={MK.saved.count(saved.filter((l) => l.status === 'published').length)} />
+          <PageHeader label={MK.saved.count(saved.length)} />
         </div>
         {saved.length === 0 ? (
           <div className="sim-market-empty">

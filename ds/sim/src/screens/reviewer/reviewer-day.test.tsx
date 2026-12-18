@@ -65,6 +65,9 @@ describe('جولة المستخدم — المراجع يبتّ في كل شيء
     const approve3 = screen.getByText('اعتمد العرض').closest('button')!;
     expect(approve3.hasAttribute('disabled')).toBe(false);
     await press(approve3);
+    // R4-32: القرار صار يقرأ استمرارًا — الصف الخارج يلفح presence.leave
+    // (120) ثم يسقط (في jsdom يقطعه المؤقت الاحتياطي) قبل التحقق.
+    await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
     // ع8 خرج من الطابور
     expect(screen.queryByText(/خبز صاج/)).toBeNull();
   });
@@ -76,6 +79,8 @@ describe('جولة المستخدم — المراجع يبتّ في كل شيء
     await press(screen.getByText('ارفض العرض'));
     await press(screen.getByText('الصور غير واضحة'));
     await press(screen.getByText('أرسل الرفض'));
+    // R4-32: انتظار لفح خروج الصف (120) قبل التحقق بسقوطه.
+    await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
     // ع3 خرج من الطابور
     expect(screen.queryByText(/خبز صاج/)).toBeNull();
   });
@@ -86,6 +91,8 @@ describe('جولة المستخدم — المراجع يبتّ في كل شيء
     await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
     expect(screen.getByText('المنشور الآن')).toBeTruthy();
     await press(screen.getByText('اعتمد التعديل'));
+    // R4-32: انتظار لفح خروج الصف (120) قبل التحقق بسقوطه.
+    await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
     expect(screen.queryByText(/كعك بالسمسم/)).toBeNull();
   });
 

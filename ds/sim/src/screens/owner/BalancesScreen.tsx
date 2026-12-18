@@ -32,6 +32,7 @@ import { bookingNumber, moneyD, dayDisplay } from '../../data/bookings';
 import type { Booking } from '../../data/bookings';
 import { codNetOf, liveDriver } from '../../delivery/parts';
 import { moneyText } from '../parts';
+import { arabicCount } from '../../lib/arabicCount';
 import { SimActionBar } from '../../shell/SimActionBar';
 
 /** صافي مبلغ حجز عند السائق (لم يسلّمه أو سلّمه ولم يؤكده المالك). */
@@ -172,7 +173,7 @@ export function BalancesScreen() {
                   <BalanceRow
                     key={r.driverId}
                     label={d?.name ?? r.driverId}
-                    caption={`من ${r.list.length} حجوزات`}
+                    caption={`من ${arabicCount(r.list.length, { one: 'حجز', two: 'حجوزتين', few: 'حجوزات', many: 'حجزاً' })}`}
                     amount={moneyText(r.net)}
                     mode="compact"
                     onPress={() => setOpenDriver(r.driverId)}
@@ -192,7 +193,7 @@ export function BalancesScreen() {
                     <BalanceRow
                       key={r.driverId}
                       label={`عليك لـ${d?.name ?? r.driverId}`}
-                      caption={`من ${r.list.length} حجوزات`}
+                      caption={`من ${arabicCount(r.list.length, { one: 'حجز', two: 'حجوزتين', few: 'حجوزات', many: 'حجزاً' })}`}
                       amount={moneyText(Math.abs(r.net))}
                       mode="compact"
                       onPress={() => setOpenDriver(r.driverId)}
@@ -222,6 +223,11 @@ export function BalancesScreen() {
             ) : null}
           </Disclosure>
         ) : null}
+        {/* R4-7: نصف الشاشة السفلي كان فراغاً صامتاً — سطر يشرح ما هذه
+            المبالغ ومصيرها، بلا فراغ ميت أسفل آخر قسم. */}
+        <p className="sim-form-help">
+          هذه المبالغ لدى السائقين لحجوزاتك — تُسوّى عند التسليم، وما استلمته يظهر في «ما استلمته» أسفلها.
+        </p>
       </div>
     </div>
   );

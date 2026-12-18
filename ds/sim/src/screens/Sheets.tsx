@@ -112,6 +112,18 @@ const NOTIF_PHRASES: Record<string, string> = {
 /** جولة المستخدم: the notifications READ their §5.2.9 texts now — real rows
  *  with the unread dot and the time, tapping one marks it read and opens its
  *  object. The NotificationCenter's place rides the sheet as a marker. */
+
+/** R2-B6: رأس مجموعة الإشعار من وقته نفسه — «أمس 5:10 م» ← «أمس»،
+ *  و«24/11 10:00 ص» ← «24/11»، ووقت اليوم وحده («11:55 ص») ← «اليوم».
+ *  (نمط agendaDayLabel في delivery/parts لكن الإشعارات تحمل وقتها نصاً
+ *  معروضاً لا تاريخ ISO، فالتصنيف من نصها.) */
+function notificationDayWord(time: string): string {
+  if (time.startsWith('أمس')) return 'أمس';
+  const dateMatch = /^(\d{2}\/\d{2})/.exec(time);
+  if (dateMatch) return dateMatch[1]!;
+  return 'اليوم';
+}
+
 export function NotificationsSheet({ onDismiss }: { onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
@@ -149,7 +161,10 @@ export function NotificationsSheet({ onDismiss }: { onDismiss: () => void }) {
         // رماديًا فارغًا؛ القراءة والمرورّ كلاهما بنفس الحرف الآن.
         leading: NOTIF_PHRASES[n.key],
         time: n.time,
-        group: 'اليوم',
+        // R2-B6: رأس المجموعة من وقت العنصر نفسه لا «اليوم» الثابتة —
+        //  إشعار 24/11 وسط إشعارات اليوم كان يكذب التجميع. «أمس 5:10 م»
+        //  ← «أمس»، و«24/11 10:00 ص» ← «24/11»، ووقت اليوم ← «اليوم».
+        group: notificationDayWord(n.time),
         unread: !n.read,
       }))}
       state={items.length ? 'idle' : 'empty'}
@@ -342,6 +357,10 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
     draft: state.movements.find((m) => m.id === refId)?.saved === false,
     payable: state.debts.find((d) => d.id === refId)?.settled === false,
   }));
+  // R2-A12 (حكم المنسّق: الإجراء الأساسي هو الحالة التالية مباشرة فقط):
+  // التسليم قبل موعده يمرّ بورقة تأكيد — المالك المسافر بإصبعه كان يسجّل
+  // تسليماً لطلب لم يُنفّذ (قفزة بلا حرز). عند الموعد وبعده: مباشرة.
+  const [confirmDeliver, setConfirmDeliver] = useState<string | null>(null);
   const movement = state.movements.find((m) => m.id === refId);
   const debt = state.debts.find((d) => d.id === refId);
   const fund = FUNDS.find((f) => f.id === refId);
@@ -466,6 +485,20 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
         dispatch({ type: 'ui/openSheet', id: `driverPick:${order.id}` });
       }
     };
+    // R2-A12: هل الموعد لم يحن بعد؟ (تاريخ قادم، أو اليوم ووقت الساعة لم
+    //  يصل) — بالساعة الحقيقية كما في صفوف «يحتاجك».
+    const beforeAppointment = (() => {
+      if (!order.dueDate) return false;
+      const today = SIM_TODAY;
+      if (order.dueDate > today) return true;
+      if (order.dueDate === today && order.time) {
+        const now = new Date();
+        const nowMinutes = now.getHours() * 60 + now.getMinutes();
+        const [h, m] = order.time.split(':').map((x) => Number.parseInt(x, 10));
+        if (Number.isFinite(h) && Number.isFinite(m) && h * 60 + m > nowMinutes) return true;
+      }
+      return false;
+    })();
     return (
       <ObjectSheet
         label={title}
@@ -503,16 +536,33 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
           ) : deliverable ? (
             <>
               {/* شريط الفعل الواحد: فعل الطلب نفسه أساسي، وحجز التوصيل
-                  فعل النص الثانوي (9.2) — لا مكان فعلين ثابتين. */}
+                  فعل النص الثانوي (9.2) — لا مكان فعلين ثابتين.
+                  R2-A12: قبل الموعد يمرّ التسليم بتأكيد يري الموعد نفسه. */}
               <ActionBar
                 label="تم التسليم"
                 caption={canBookDelivery ? 'احجز توصيلاً' : undefined}
                 onRetry={canBookDelivery ? openPick : undefined}
                 onPress={() => {
+                  if (beforeAppointment) {
+                    setConfirmDeliver(order.id);
+                    return;
+                  }
                   dispatch({ type: 'order/deliver', id: order.id });
                   dispatch({ type: 'ui/openSheet', id: null });
                 }}
               />
+              {confirmDeliver === order.id ? (
+                <ConfirmSheet
+                  label="تسجيل التسليم قبل موعده؟"
+                  caption={`موعد التسليم ${dateDisplay(order.dueDate)}${order.time ? ` الساعة ${time12(order.time)}` : ''} لم يحن بعد — سجّل التسليم الآن فقط إذا سُلّم فعلاً.`}
+                  value="نعم، سُلّم فعلاً"
+                  onPress={() => {
+                    dispatch({ type: 'order/deliver', id: order.id });
+                    dispatch({ type: 'ui/openSheet', id: null });
+                  }}
+                  onDismiss={() => setConfirmDeliver(null)}
+                />
+              ) : null}
             </>
           ) : canBookDelivery ? (
             <>
@@ -1079,6 +1129,7 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
           label="المحتوى"
           value={form.content}
           onChange={(content) => setForm((f) => ({ ...f, content }))}
+          placeholder="مثال: جلسة قياس"
         />
         <AmountField
           label="السعر"
@@ -1102,6 +1153,7 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
             value={form.note}
             onChange={(note) => setForm((f) => ({ ...f, note }))}
             caption="اختياري"
+            placeholder="مثال: الباب الخلفي"
             style={expand.contentStyle}
           />
         </div>
@@ -1467,12 +1519,14 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   if (sheet === 'newDelivery') return <NewDeliverySheet onDismiss={close} />;
   if (sheet === 'products') {
     // MAIN-SCREENS 3.4/3.5: زوج «الطلبات» — الثانوي «المنتجات» (P-21).
-    // صفحة المنتجات ليست شاشة في المحاكاة، فالوجهة علامة «يُركَّب لاحقًا»
-    // الصادقة داخل ورقة (علامات الأوراق باقية — AskDraftCard وrecon-flow
-    // قبله) لا وجهة مبتدعة.
+    // صفحة المنتجات ليست شاشة في المحاكاة بعد — R2-A10: ورقة EmptyState
+    // بكلمات المستخدم لا بلغة المواصفات، فلا «P-21» ولا «مانج» تصل
+    // الشاشة (الرقم هنا في التعليق وحده).
     return (
       <Sheet label="المنتجات" size="auto" onDismiss={close}>
-        <LaterMark name="P-21 المنتجات" note="صفحة منتجات المشروع من مانج — ليست في المحاكاة بعد" />
+        {/* R2-A10: لغة المواصفات الداخلية («P-21» و«مانج») لم تعد تصل
+            المستخدم — EmptyState بكلماته، والرقم في التعليق وحده. */}
+        <EmptyState label="منتجاتك قادمة قريباً — ستعرض هنا كل منتجات مشروعك مع أسعارها." />
       </Sheet>
     );
   }
