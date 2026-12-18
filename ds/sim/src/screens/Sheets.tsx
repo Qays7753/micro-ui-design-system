@@ -357,6 +357,10 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
     draft: state.movements.find((m) => m.id === refId)?.saved === false,
     payable: state.debts.find((d) => d.id === refId)?.settled === false,
   }));
+  // R2-A12 (حكم المنسّق: الإجراء الأساسي هو الحالة التالية مباشرة فقط):
+  // التسليم قبل موعده يمرّ بورقة تأكيد — المالك المسافر بإصبعه كان يسجّل
+  // تسليماً لطلب لم يُنفّذ (قفزة بلا حرز). عند الموعد وبعده: مباشرة.
+  const [confirmDeliver, setConfirmDeliver] = useState<string | null>(null);
   const movement = state.movements.find((m) => m.id === refId);
   const debt = state.debts.find((d) => d.id === refId);
   const fund = FUNDS.find((f) => f.id === refId);
@@ -481,6 +485,20 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
         dispatch({ type: 'ui/openSheet', id: `driverPick:${order.id}` });
       }
     };
+    // R2-A12: هل الموعد لم يحن بعد؟ (تاريخ قادم، أو اليوم ووقت الساعة لم
+    //  يصل) — بالساعة الحقيقية كما في صفوف «يحتاجك».
+    const beforeAppointment = (() => {
+      if (!order.dueDate) return false;
+      const today = SIM_TODAY;
+      if (order.dueDate > today) return true;
+      if (order.dueDate === today && order.time) {
+        const now = new Date();
+        const nowMinutes = now.getHours() * 60 + now.getMinutes();
+        const [h, m] = order.time.split(':').map((x) => Number.parseInt(x, 10));
+        if (Number.isFinite(h) && Number.isFinite(m) && h * 60 + m > nowMinutes) return true;
+      }
+      return false;
+    })();
     return (
       <ObjectSheet
         label={title}
@@ -518,16 +536,33 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
           ) : deliverable ? (
             <>
               {/* شريط الفعل الواحد: فعل الطلب نفسه أساسي، وحجز التوصيل
-                  فعل النص الثانوي (9.2) — لا مكان فعلين ثابتين. */}
+                  فعل النص الثانوي (9.2) — لا مكان فعلين ثابتين.
+                  R2-A12: قبل الموعد يمرّ التسليم بتأكيد يري الموعد نفسه. */}
               <ActionBar
                 label="تم التسليم"
                 caption={canBookDelivery ? 'احجز توصيلاً' : undefined}
                 onRetry={canBookDelivery ? openPick : undefined}
                 onPress={() => {
+                  if (beforeAppointment) {
+                    setConfirmDeliver(order.id);
+                    return;
+                  }
                   dispatch({ type: 'order/deliver', id: order.id });
                   dispatch({ type: 'ui/openSheet', id: null });
                 }}
               />
+              {confirmDeliver === order.id ? (
+                <ConfirmSheet
+                  label="تسجيل التسليم قبل موعده؟"
+                  caption={`موعد التسليم ${dateDisplay(order.dueDate)}${order.time ? ` الساعة ${time12(order.time)}` : ''} لم يحن بعد — سجّل التسليم الآن فقط إذا سُلّم فعلاً.`}
+                  value="نعم، سُلّم فعلاً"
+                  onPress={() => {
+                    dispatch({ type: 'order/deliver', id: order.id });
+                    dispatch({ type: 'ui/openSheet', id: null });
+                  }}
+                  onDismiss={() => setConfirmDeliver(null)}
+                />
+              ) : null}
             </>
           ) : canBookDelivery ? (
             <>

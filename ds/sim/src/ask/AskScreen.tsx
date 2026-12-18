@@ -54,6 +54,7 @@ import { moneyText } from '../screens/parts';
 import type { FundId } from '../data/types';
 import { askRoleOf, availableQuestions } from './ask';
 import type { AskResult } from './types';
+import { time12 } from '../format';
 
 /** دورة واحدة في المحادثة المفتوحة: سؤال المستخدم وجوابه وحالة إيقافه. */
 export interface AskTurn {
@@ -125,8 +126,11 @@ function attachResult(prev: AskSession, q: string, result: AskResult): AskSessio
 }
 
 function clockTime(): string {
+  // R4-35: صيغة ص/م ككل أوقات التطبيق (كانت 24 ساعة خاماً «14:35»).
   const d = new Date();
-  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  return (
+    time12(`${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`) ?? ''
+  );
 }
 
 const ROLE_WORD: Record<string, string> = {
@@ -204,7 +208,14 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
 
   const role = askRoleOf(state);
   const roleWord = ROLE_WORD[state.role ?? 'owner'] ?? 'مالك';
-  const projectName = PROJECTS.find((pr) => pr.id === state.project)?.name ?? 'Micro';
+  // R4-42: المورد بلا مشروع (القرار 50) — اسم عمله في رقاقة السياق لا
+  //  احتياط لاتيني يقرأ كأنه اسم مشروع، وترحيبه بصيغة سوقه. وقرار 73و:
+  //  الاحتياط «مايكرو» بالعربية حيث يقع.
+  const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
+  const projectName =
+    role === 'supplier'
+      ? SUPPLIER_BUSINESS_NAME
+      : PROJECTS.find((pr) => pr.id === state.project)?.name ?? 'مايكرو';
   // رقاقة السياق (K2.1/§7.2): الشاشة · المشروع · الدور — من الحالة الحية.
   const contextLabel = `${SCREEN_NAMES[state.ui.screen as keyof typeof SCREEN_NAMES] ?? projectName} · ${projectName} · ${roleWord}`;
   const hidden = state.amountsHidden;
@@ -384,10 +395,11 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         // ما تنقله AskPanel في rest) لتفعيل الوصل المعلّق عند الخروج.
         onClosed={() => dispatch({ type: 'ui/land/activate' })}
       >
-        {/* K2.4 — المحادثة الفارغة: الترحيب ثم الاقتراحات بحسب الدور. */}
+        {/* K2.4 — المحادثة الفارغة: الترحيب ثم الاقتراحات بحسب الدور.
+            R4-42: المورد بلا مشروع — ترحيب بصيغة سوقه لا «في {مشروع}». */}
         {turns.length === 0 ? (
           <AskAnswer suggestions={suggestions} onSuggestion={onSuggestion}>
-            كيف أساعدك في {projectName} اليوم؟
+            {role === 'supplier' ? 'كيف أساعدك في سوقك اليوم؟' : `كيف أساعدك في ${projectName} اليوم؟`}
           </AskAnswer>
         ) : null}
         {turns.map((turn, i) => {

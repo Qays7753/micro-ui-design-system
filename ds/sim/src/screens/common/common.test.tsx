@@ -43,7 +43,7 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
       await press(bookBtn);
       // V-03 فُتحت — «أنشئ حسابًا» يفتح G-01.
       await press(screen.getByText(/أنشئ حسابًا/));
-      expect(screen.getByText('كيف تريد استعمال Micro؟')).toBeTruthy();
+      expect(screen.getByText('كيف تريد استعمال مايكرو؟')).toBeTruthy();
       expect(screen.getByText('يمكنك تغيير هذا الاختيار لاحقاً من الإعدادات.')).toBeTruthy();
       // «متابعة» موجود قبل الاختيار (ومعطّل حتى يُختار — مواصفة G-01).
       expect(screen.getAllByRole('button', { name: 'متابعة' }).length).toBeGreaterThanOrEqual(1);
@@ -99,12 +99,12 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
     await press(screen.getByRole('button', { name: 'التالي' }));
     await press(screen.getByRole('button', { name: 'أرسل الطلب' }));
     // G-02 أول مرة: النص والقرار داخل O-07 قبل الإرسال.
-    expect(screen.getByText(/Micro وسيط يوصل/)).toBeTruthy();
+    expect(screen.getByText(/مايكرو وسيط يوصل/)).toBeTruthy();
     await press(screen.getByText('أوافق وأتابع'));
     // وافق ثم أرسل (زر O-07 هو الثاني) — والنص لا يتكرر.
     const sendButtons = screen.getAllByRole('button', { name: 'أرسل الطلب' });
     await press(sendButtons[sendButtons.length - 1]!);
-    expect(screen.queryByText(/Micro وسيط يوصل/)).toBeNull();
+    expect(screen.queryByText(/مايكرو وسيط يوصل/)).toBeNull();
   });
 
   test('G-05: من لوحة الحساب إلى «جرّب الإشعار» بإشعار حقيقي يصل المركز', async () => {

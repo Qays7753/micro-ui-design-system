@@ -246,6 +246,13 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     await press(screen.getAllByText(/طلب 1175/)[0]!);
     expect(screen.getByText('تم التسليم')).toBeTruthy();
     await press(screen.getByText('تم التسليم'));
+    // R2-A12: موعد 1175 اليوم 16:00 — قبل الساعة يمرّ التسليم بورقة
+    //  تأكيد («سجّل الآن فقط إذا سُلّم فعلاً») وبعدها مباشرة — نكمل
+    //  التأكيد إن ظهر فلا يتوقف الاختبار على ساعة الجهاز.
+    const confirmYes = screen.queryByText('نعم، سُلّم فعلاً');
+    if (confirmYes) {
+      await press(confirmYes);
+    }
     // الورقة أُغلقت، وصف الأجندة يحمل شارة الحالة الجديدة
     // (الطلب يظل يومه حتى يُحصَّل)
     expect(screen.getAllByText('مُسلّم – بانتظار الدفع').length).toBeGreaterThanOrEqual(1);
