@@ -66,6 +66,22 @@ describe('SA7هـ — the visitor market (مواصفة السوق)', () => {
     });
   });
 
+  test('القرار 73ب: الزائر يرى التصفح أولاً وأفعال البائع بعد الإعلانات', async () => {
+    await enterGuest();
+    const follows = (a: Element, b: Element) =>
+      (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+    // الأقسام قبل شبكة أفعال البائع، و«أحدث الإعلانات» قبلها كذلك.
+    // (شبكة QuickActions دورها "group" باسم ملصقها.)
+    const cats = screen.getByRole('group', { name: 'الأقسام' });
+    const latest = screen.getAllByText('أحدث الإعلانات')[0]!;
+    const addTile = screen.getAllByText('أضف إعلاناً')[0]!;
+    expect(follows(cats, addTile)).toBe(true);
+    expect(follows(latest, addTile)).toBe(true);
+    // والبحث أول الجسم كله (القرار 40 كما كان).
+    const search = screen.getByPlaceholderText('ابحث في السوق');
+    expect(follows(search, cats)).toBe(true);
+  });
+
   test('الحفظ قبل الدخول يفتح ورقة الدخول (M-12) ثم ينفذ الفعل بعده', async () => {
     await enterGuest();
     const save = document.querySelector<HTMLButtonElement>('.sim-market-grid2 .mds-listing-card-save');

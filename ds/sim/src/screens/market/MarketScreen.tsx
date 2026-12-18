@@ -72,6 +72,36 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
 
   const emptyMarket = published.length === 0;
 
+  // القرار 73ب (R2-D13): الزائر يرى التصفح أولاً (البحث والأقسام
+  // والإعلانات) وأفعال البائع بعدها — فشبكة الأفعال الثلاثة تنزل تحت
+  // «أحدث الإعلانات» لمن بلا حساب، وتبقى أول الجسم لمن يسوق فعلاً
+  // (المالك والمورد والمشتري المسجل — القرار 4 كما هو).
+  const sellerActions = (
+    <QuickActions
+      layout="grid"
+      label="أفعال السوق"
+      items={[
+        { value: 'add', label: MK.actions.add, icon: <AddIcon size={24} weight="fill" />, featured: true },
+        { value: 'mine', label: MK.actions.mine, icon: <ListingsIcon size={24} /> },
+        { value: 'saved', label: MK.actions.saved, icon: <SaveIcon size={24} weight="fill" /> },
+      ]}
+      onPress={(v) => {
+        if (v === 'add') {
+          if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:add' });
+          else if (state.market.vendor.verification === 'verified' || state.market.vendor.termsAccepted) dispatch({ type: 'market/editorStart', mode: 'new' });
+          else dispatch({ type: 'ui/openSheet', id: 'market-vendor' });
+        } else if (v === 'mine') {
+          if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:mine' });
+          else dispatch({ type: 'ui/navigate', screen: 'myListings', kind: 'forward' });
+        } else if (v === 'saved') {
+          if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:saved' });
+          else dispatch({ type: 'ui/navigate', screen: 'savedListings', kind: 'forward' });
+        }
+      }}
+    />
+  );
+  const sellerActionsLast = isGuest && !state.buyer;
+
   return (
     <>
       {/* القرار 40: SearchField للزائر وحده تحت الهيكل (بلا بحث المورد 21.1). */}
@@ -81,29 +111,9 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
         </div>
       ) : null}
 
-      {/* القرار 4: شبكة من ثلاث — المميزة «أضف إعلاناً» أولاً. */}
-      <QuickActions
-        layout="grid"
-        label="أفعال السوق"
-        items={[
-          { value: 'add', label: MK.actions.add, icon: <AddIcon size={24} weight="fill" />, featured: true },
-          { value: 'mine', label: MK.actions.mine, icon: <ListingsIcon size={24} /> },
-          { value: 'saved', label: MK.actions.saved, icon: <SaveIcon size={24} weight="fill" /> },
-        ]}
-        onPress={(v) => {
-          if (v === 'add') {
-            if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:add' });
-            else if (state.market.vendor.verification === 'verified' || state.market.vendor.termsAccepted) dispatch({ type: 'market/editorStart', mode: 'new' });
-            else dispatch({ type: 'ui/openSheet', id: 'market-vendor' });
-          } else if (v === 'mine') {
-            if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:mine' });
-            else dispatch({ type: 'ui/navigate', screen: 'myListings', kind: 'forward' });
-          } else if (v === 'saved') {
-            if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:saved' });
-            else dispatch({ type: 'ui/navigate', screen: 'savedListings', kind: 'forward' });
-          }
-        }}
-      />
+      {/* القرار 4: شبكة من ثلاث — المميزة «أضف إعلاناً» أولاً (والزائر
+          يراها بعد التصفح — القرار 73ب). */}
+      {sellerActionsLast ? null : sellerActions}
 
       {/* ب3: الفلاتر السريعة — روابط إلى M-04 (أو M-08 للموقع أولاً). */}
       <div className="sim-market-quick" data-market-quick="">
@@ -187,6 +197,9 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
           </Section>
         </>
       )}
+
+      {/* القرار 73ب: أفعال البائع آخر جسم الزائر — بعد التصفح كله. */}
+      {sellerActionsLast ? sellerActions : null}
     </>
   );
 }
