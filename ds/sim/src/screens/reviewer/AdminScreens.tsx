@@ -67,6 +67,7 @@ import { SIM_DRIVER_ID } from '../../delivery/reducer';
 // ارتفاعها ويُحجز — آخر المحتوى (خانات السبب والملاحظات) لا يجلس
 // تحت الشريط الثابت بعد الآن.
 import { SimActionBar } from '../../shell/SimActionBar';
+import { arabicCount } from '../../lib/arabicCount';
 
 /* ── مساعدات مشتركة ─────────────────────────────────────────────────── */
 
@@ -888,7 +889,7 @@ export function AdminHoldingsScreen() {
                   clearLabel: 'الكل',
                   options: [
                     { value: 'status:حجوزات', label: 'حجوزات', caption: `${holdings.length} حجزاً` },
-                    { value: 'status:اعتراضات', label: 'اعتراضات', caption: `${noShowObjections.length + ratingObjections.length} اعتراضاً` },
+                    { value: 'status:اعتراضات', label: 'اعتراضات', caption: arabicCount(noShowObjections.length + ratingObjections.length, { one: 'اعتراض', two: 'اعتراضان', few: 'اعتراضات', many: 'اعتراضاً' }) },
                     { value: 'status:بلاغات', label: 'بلاغات', caption: `${reports.length} بلاغاً` },
                   ],
                 },
@@ -1362,7 +1363,7 @@ export function AdminProjectScreen() {
             {confirm ? (
               <ConfirmSheet
                 label={`أوقف حجز التوصيل لـ${project.name}؟`}
-                caption={`تُلغى ${toCancel.length} طلبات لم يُرد عليها، ولا يستطيع صاحبه حجز توصيل جديد حتى تُعيد التفعيل. يصله السبب إشعاراً.`}
+                caption={`تُلغى ${arabicCount(toCancel.length, { one: 'طلب', two: 'طلبان', few: 'طلبات', many: 'طلبًا' })} لم يُرد عليها، ولا يستطيع صاحبه حجز توصيل جديد حتى تُعيد التفعيل. يصله السبب إشعاراً.`}
                 value="أوقف حجز التوصيل"
                 onPress={() => {
                   dispatch({ type: 'admin/stopProjectDelivery', projectId: project.id, reason: reason.trim() });

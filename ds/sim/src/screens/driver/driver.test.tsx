@@ -177,7 +177,7 @@ test('D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفع
   // المشروع «2 طلبات» بلا ضغط (الفعل في مكان واحد).
   const approveAll = screen.getAllByText('وافق على الكل').find((b) => b.closest('button'));
   expect(approveAll).toBeTruthy();
-  expect(screen.getByText('2 طلبات')).toBeTruthy();
+  expect(screen.getByText('طلبان')).toBeTruthy();
   // الضغط يفتح D-07 لمجموعة الياسمين.
   await press(approveAll!);
   expect(screen.getByText('وافق على طلبات ورشة الياسمين للخياطة')).toBeTruthy();
