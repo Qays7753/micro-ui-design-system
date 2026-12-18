@@ -1,0 +1,153 @@
+
+== uv sync
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Using CPython 3.12.16
+Creating virtual environment at: .venv
+Resolved 8 packages in 0.84ms
+Downloading brotli (1.4MiB)
+Downloading pillow (6.8MiB)
+Downloading fonttools (5.2MiB)
+Downloading playwright (46.0MiB)
+ Downloaded brotli
+ Downloaded fonttools
+ Downloaded pillow
+ Downloaded playwright
+Prepared 7 packages in 1.34s
+Installed 7 packages in 10ms
+ + brotli==1.2.1
+ + fonttools==4.68.0
+ + greenlet==3.5.6
+ + pillow==13.0.0
+ + playwright==1.63.0
+ + pyee==13.0.1
+ + typing-extensions==4.16.0
+Playwright المكتشف من .venv: 1.63.0
+
+== playwright install chromium webkit (النسخة 1.63.0)
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Downloading Chrome for Testing 153.0.8010.12 (playwright chromium v1243) from https://cdn.playwright.dev/builds/cft/153.0.8010.12/linux64/chrome-linux64.zip
+|                                                                                |   0% of 186.8 MiB
+|■■■■■■■■                                                                        |  10% of 186.8 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 186.8 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 186.8 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 186.8 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 186.8 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 186.8 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 186.8 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 186.8 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 186.8 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 186.8 MiB
+Chrome for Testing 153.0.8010.12 (playwright chromium v1243) downloaded to /home/z/.cache/ms-playwright/chromium-1243
+Downloading Chrome Headless Shell 153.0.8010.12 (playwright chromium-headless-shell v1243) from https://cdn.playwright.dev/builds/cft/153.0.8010.12/linux64/chrome-headless-shell-linux64.zip
+|                                                                                |   0% of 114.3 MiB
+|■■■■■■■■                                                                        |  10% of 114.3 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 114.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 114.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 114.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 114.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 114.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 114.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 114.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 114.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 114.3 MiB
+Chrome Headless Shell 153.0.8010.12 (playwright chromium-headless-shell v1243) downloaded to /home/z/.cache/ms-playwright/chromium_headless_shell-1243
+Downloading WebKit 26.6 (playwright webkit v2359) from https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2359/webkit-debian-13.zip
+|                                                                                |   0% of 95.3 MiB
+|■■■■■■■■                                                                        |  10% of 95.3 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 95.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 95.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 95.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 95.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 95.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 95.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 95.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 95.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 95.3 MiB
+WebKit 26.6 (playwright webkit v2359) downloaded to /home/z/.cache/ms-playwright/webkit-2359
+Playwright Host validation warning: 
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Missing libraries:                                   ║
+║     libgtk-4.so.1                                    ║
+║     libgraphene-1.0.so.0                             ║
+║     libgstgl-1.0.so.0                                ║
+║     libgstcodecparsers-1.0.so.0                      ║
+║     libsoup-3.0.so.0                                 ║
+║     libmanette-0.2.so.0                              ║
+║     libenchant-2.so.2                                ║
+║     libsecret-1.so.0                                 ║
+║     libGLESv2.so.2                                   ║
+╚══════════════════════════════════════════════════════╝
+    at validateDependenciesLinux (/home/z/my-project/micro-ui-design-system/.venv/lib/python3.12/site-packages/playwright/driver/package/lib/coreBundle.js:32259:9)
+    at async Registry._validateHostRequirements (/home/z/my-project/micro-ui-design-system/.venv/lib/python3.12/site-packages/playwright/driver/package/lib/coreBundle.js:33519:18)
+    at async Registry._validateHostRequirementsForExecutableIfNeeded (/home/z/my-project/micro-ui-design-system/.venv/lib/python3.12/site-packages/playwright/driver/package/lib/coreBundle.js:33641:11)
+    at async Registry.validateHostRequirementsForExecutablesIfNeeded (/home/z/my-project/micro-ui-design-system/.venv/lib/python3.12/site-packages/playwright/driver/package/lib/coreBundle.js:33630:11)
+    at async installBrowsers (/home/z/my-project/micro-ui-design-system/.venv/lib/python3.12/site-packages/playwright/driver/package/lib/coreBundle.js:70097:5)
+    at async _Command.<anonymous> (/home/z/my-project/micro-ui-design-system/.venv/lib/python3.12/site-packages/playwright/driver/package/lib/coreBundle.js:73670:7)
+
+== تجهيز WebKit المقيد: apt-get download + dpkg -x → /home/z/.cache/ms-playwright/webkit-2359
+Get:1 http://deb.debian.org/debian trixie/main amd64 libenchant-2-2 amd64 2.8.2+dfsg1-3 [56.8 kB]
+Get:2 http://deb.debian.org/debian trixie/main amd64 libgraphene-1.0-0 amd64 1.10.8-5 [42.4 kB]
+Get:3 http://deb.debian.org/debian trixie/main amd64 libgssdp-1.6-0 amd64 1.6.4-1~deb13u1 [39.2 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 libgstreamer-plugins-bad1.0-0 amd64 1.26.2-3+deb13u3 [1044 kB]
+Get:5 http://deb.debian.org/debian trixie/main amd64 libgstreamer-gl1.0-0 amd64 1.26.2-1+deb13u2 [270 kB]
+Get:6 http://deb.debian.org/debian trixie/main amd64 libgstreamer-plugins-base1.0-0 amd64 1.26.2-1+deb13u2 [997 kB]
+Get:7 http://deb.debian.org/debian trixie/main amd64 libgtk-4-1 amd64 4.18.6+ds-2 [3167 kB]
+Get:8 http://deb.debian.org/debian trixie/main amd64 libgupnp-1.6-0 amd64 1.6.8-2 [89.6 kB]
+Get:9 http://deb.debian.org/debian trixie/main amd64 libgupnp-igd-1.6-0 amd64 1.6.0-4+b1 [15.8 kB]
+Get:10 http://deb.debian.org/debian trixie/main amd64 libhidapi-hidraw0 amd64 0.14.0-1+b2 [12.7 kB]
+Get:11 http://deb.debian.org/debian trixie/main amd64 libevdev2 amd64 1.13.4+dfsg-1 [32.4 kB]
+Get:12 http://deb.debian.org/debian trixie/main amd64 libegl1 amd64 1.7.0-1+b2 [34.6 kB]
+Get:13 http://deb.debian.org/debian trixie/main amd64 libgl1 amd64 1.7.0-1+b2 [89.5 kB]
+Get:14 http://deb.debian.org/debian trixie/main amd64 libgles2 amd64 1.7.0-1+b2 [17.3 kB]
+Get:15 http://deb.debian.org/debian trixie/main amd64 libgudev-1.0-0 amd64 238-6 [14.5 kB]
+Get:16 http://deb.debian.org/debian trixie/main amd64 libmanette-0.2-0 amd64 0.2.12-1 [43.8 kB]
+Get:17 http://deb.debian.org/debian trixie/main amd64 libnice10 amd64 0.1.22-1 [154 kB]
+Get:18 http://deb.debian.org/debian trixie/main amd64 libsecret-1-0 amd64 0.21.7-1 [111 kB]
+Get:19 http://deb.debian.org/debian trixie/main amd64 libsoup-3.0-0 amd64 3.6.5-3 [280 kB]
+Get:20 http://deb.debian.org/debian trixie/main amd64 libxcb-xkb1 amd64 1.17.0-2+b1 [130 kB]
+Get:21 http://deb.debian.org/debian trixie/main amd64 libxkbcommon-x11-0 amd64 1.7.0-2 [16.2 kB]
+Get:22 http://deb.debian.org/debian trixie/main amd64 libegl-mesa0 amd64 25.0.7-2+deb13u1 [128 kB]
+Get:23 http://deb.debian.org/debian trixie/main amd64 libgl1-mesa-dri amd64 25.0.7-2+deb13u1 [46.2 kB]
+Get:24 http://deb.debian.org/debian trixie/main amd64 libglx-mesa0 amd64 25.0.7-2+deb13u1 [143 kB]
+Get:25 http://deb.debian.org/debian trixie/main amd64 libx264-164 amd64 2:0.164.3108+git31e19f9-2+b1 [558 kB]
+Fetched 7534 kB in 0s (40.1 MB/s)
+WebKit المقيد اكتمل: 132 مدخلًا في sys/lib
+
+== npm ci في .
+
+> @micro/ui@0.3.0 prepare
+> node tools/build-package.mjs
+
+package build: OK (dist/ 464 files: esm 33, iife 25, css 21+)
+
+added 82 packages in 2s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+== npm ci في ds
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 382 packages in 6s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+== npm ci في ds/sim
+npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 513 packages in 5s
+
+== فحص الدخان: فتح المحركين عبر browser_session
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+SETUP OK: chromium 153.0.8010.12 webkit 26.6 node v24.23.0
