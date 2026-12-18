@@ -1207,6 +1207,12 @@ export const arBase = {
   'search.error': { kind: 'error', text: 'تعذّر البحث.' },
   'search.applied': { kind: 'badge', text: 'بحث: {query}' },
   'search.resultsCount': { kind: 'screen-reader', text: '{count} نتائج في {screen}' },
+  /* R2-S5 (العين الجديدة): the recents block's own section header — the
+     rows floated nameless under the bar (a «سلمى» row read as a result,
+     not a record), and the row's own remove names WHAT it removes (the
+     old label «امسح البحث» is the field's action, not the row's). */
+  'search.recentTitle': { kind: 'title', text: 'عمليات البحث الأخيرة' },
+  'sr.removeRecent': { kind: 'screen-reader', text: 'إزالة «{text}» من عمليات البحث الأخيرة' },
   'search.in': { kind: 'placeholder', text: 'ابحث في {area}' },
   'lab.h.searchField': { kind: 'title', text: 'بحث داخل قسم' },
   'lab.h.textArea': { kind: 'title', text: 'نص متعدد الأسطر' },

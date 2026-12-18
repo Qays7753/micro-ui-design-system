@@ -1439,9 +1439,13 @@ def main():
             a.tap('.mds-context-bar-box--search', "مربع البحث (العمليات الأخيرة)")
             time.sleep(0.6)
             dord_recents = a.count(".mds-context-bar-recent-row")
-            a.record("الطلبات", "بحثان فعليان يُحفظان في العمليات الأخيرة (K1.3)",
-                     f"{dord_recents} عمليات أخيرة (20931 أولها ثم سلمى) و«امسح الكل» معها",
-                     dord_recents == 2 and a.has("سلمى") and a.has("امسح الكل"))
+            # R2-S5 (العين الجديدة): الصفوف تحت رأس قسمها «عمليات البحث الأخيرة»
+            # وزر حذفها أيقونة X هادئة — تقوية لا إرخاء (العدد كما كان).
+            dord_title = a.count(".mds-context-bar-recent-title")
+            a.record("الطلبات", "بحثان فعليان يُحفظان في العمليات الأخيرة تحت رأس قسمها (K1.3 + R2-S5)",
+                     f"{dord_recents} عمليات أخيرة (20931 أولها ثم سلمى) تحت رأس «عمليات البحث الأخيرة» ({dord_title}) و«امسح الكل» معها",
+                     dord_recents == 2 and dord_title == 1
+                     and a.has("عمليات البحث الأخيرة") and a.has("سلمى") and a.has("امسح الكل"))
             a.tap('.mds-context-bar-recent-remove', "× أول عملية أخيرة (قرار 62)")
             time.sleep(0.5)
             # البند 121 أُغلق (تكديس القائمة واللوحة): النتيجة نفسها

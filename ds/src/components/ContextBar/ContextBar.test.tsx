@@ -3,6 +3,7 @@ import { describe, expect, it, afterEach, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ar } from '../../i18n/ar';
+import { ClearIcon, CloseIcon } from '../../icons';
 import { ContextBar } from './ContextBar';
 import { ContextBarStates } from './ContextBar.states';
 
@@ -323,6 +324,54 @@ describe('ContextBar title+search box (DESIGN-STANDARD-4.0 K1.2/K1.3, A4)', () =
     fireEvent.pointerDown(remove, { pointerId: 21 });
       fireEvent.pointerUp(remove, { pointerId: 21 });
     expect(onRecentRemove).toHaveBeenCalledWith('فستان');
+  });
+
+  it('R2-S5: the recents carry their section header «عمليات البحث الأخيرة» (caption-strong, text-secondary) above the rows — and the row delete is the calm Phosphor X, not the field\'s x-circle', async () => {
+    const onRecentRemove = vi.fn();
+    const { container } = render(
+      <ContextBar
+        label="المالية"
+        search={search}
+        recent={['سلمى']}
+        onRecentRemove={onRecentRemove}
+      />,
+    );
+    const box = container.querySelector('.mds-context-bar-box') as HTMLButtonElement;
+    fireEvent.pointerDown(box, { pointerId: 21 });
+      fireEvent.pointerUp(box, { pointerId: 21 });
+    /* The header names the rows: the FIRST child of the recents block,
+       above every row — a record list, never a nameless «result». */
+    const recentBlock = container.querySelector('.mds-context-bar-recent') as HTMLElement;
+    const rows = container.querySelectorAll('.mds-context-bar-recent-row');
+    const title = container.querySelector('.mds-context-bar-recent-title') as HTMLElement;
+    expect([...recentBlock.children].indexOf(title)).toBe(0);
+    expect([...recentBlock.children].indexOf(rows[0])).toBe(1);
+    expect(title.textContent).toBe('عمليات البحث الأخيرة');
+    /* The library's small section-header style: the caption-strong
+       quartet (the mds-type-caption-strong class) painted in
+       text-secondary. */
+    expect(title.className).toContain('mds-type-caption-strong');
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    expect(css).toMatch(/\.mds-context-bar-recent-title\s*\{[^}]*--mds-color-text-secondary/);
+    /* The row delete is the calm X: the icon path is Phosphor x
+       (CloseIcon), NOT the field's own x-circle fill (ClearIcon) — the
+       pressed floor stays the same rule — and the SR label names the row
+       it removes (not the field's «امسح البحث»). */
+    const remove = rows[0].querySelector('.mds-context-bar-recent-remove') as HTMLButtonElement;
+    const removePath = remove.querySelector('path')?.getAttribute('d') ?? '';
+    const { container: closeC } = render(<CloseIcon size={20} />);
+    expect(removePath).toBe(closeC.querySelector('path')?.getAttribute('d') ?? null);
+    const { container: clearC } = render(<ClearIcon size={20} />);
+    expect(removePath === (clearC.querySelector('path')?.getAttribute('d') ?? '')).toBe(false);
+    expect(remove.getAttribute('aria-label')).toBe('إزالة «سلمى» من عمليات البحث الأخيرة');
+    /* The lighter glyph keeps the full touch floor (size.touch-min) and
+       the pressed state (surface-pressed) — the light delete, not a
+       smaller one. */
+    expect(css).toMatch(/\.mds-context-bar-recent-remove\s*\{[^}]*min-width: var\(--mds-size-touch-min\)/);
+    expect(css).toMatch(/\.mds-context-bar-recent-remove\s*\{[^}]*min-height: var\(--mds-size-touch-min\)/);
+    fireEvent.pointerDown(remove, { pointerId: 21 });
+      fireEvent.pointerUp(remove, { pointerId: 21 });
+    expect(onRecentRemove).toHaveBeenCalledWith('سلمى');
   });
 
   it('K1.3: the applied row shows the filtered screen — «بحث: {النص}» with the clear', async () => {
