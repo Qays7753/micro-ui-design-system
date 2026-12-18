@@ -1652,12 +1652,13 @@ def main():
             time.sleep(0.5)
             # S-مراجع (خطة 1.5 — A-05): كل السائقين — رقائق الحالة الخمس
             # وبحث الدليل من مربع الشريط (S3/L8/القرار 27: لا SearchField
-            # في المحتوى)، والافتراضي «مقبول»: عمر وسائد (المتقدمون في
-            # A-02 لا دليلهم هنا).
+            # في المحتوى)، والافتراضي «الكل» (R4-31: عنوان «كل السائقين»
+            # يصدق من أول فتح): عمر وسائد في الدليل ومهند المتقدم في A-02
+            # بحالته.
             drv_rows = a.count('.sim-rows .mds-object-row')
             a.record("A-05", "كل السائقين (خطة 1.5)",
-                     f"الشاشة {a.body()} · {drv_rows} صفوف بفلتر الحالة الافتراضي «مقبول» (عمر وسائد) وخلية «الحالة ▾» في سطر النتيجة وبحث المربع (لا بحث في المحتوى)",
-                     a.body() == "drivers" and drv_rows == 2 and a.count('.sim-result-line .mds-filter-cell') == 1 and a.count('.mds-context-bar-box--search') == 1 and a.count('.sim-screen__body input[type="search"]') == 0)
+                     f"الشاشة {a.body()} · {drv_rows} صفوف بلا فلتر (R4-31: الكل افتراضياً — عمر وسائد ومهند) وخلية «الحالة ▾» في سطر النتيجة وبحث المربع (لا بحث في المحتوى)",
+                     a.body() == "drivers" and drv_rows == 3 and a.count('.sim-result-line .mds-filter-cell') == 1 and a.count('.mds-context-bar-box--search') == 1 and a.count('.sim-screen__body input[type="search"]') == 0)
             a.tap('.sim-result-line .mds-filter-cell:has-text("الحالة")', "خلية «الحالة ▾» (A-05 — الملحق ب)")
             time.sleep(0.5)
             a.tap('[role="option"]:has-text("قيد المراجعة")', "خيار «قيد المراجعة» (A-05)")
@@ -1751,7 +1752,8 @@ def main():
             # (O-10/104: الفواصل ملحومة NBSP في innerText — التطبيع
             # كفاحص الوحدة قبل المقارنة، والعبارة صارت «حجزاً في الفترة».)
             sig_text = page.evaluate("(() => document.body.innerText.replace(/\u00A0/g, ' '))()")
-            said_ok = "3 إشارة خلال 30 يوماً · 11 حجزاً" in sig_text
+            # R4-29: العدد مرة واحدة (الشارة) — الشرح بلا عدد الإشارة.
+            said_ok = "خلال 30 يوماً · 11 حجزاً" in sig_text
             a.record("A-11", "الإشارات المتكررة",
                      f"الشاشة {a.body()} · {sig_rows} طرفان: سائد ({said_ok}) والريف ({a.has('حلويات بيت الريف')})",
                      a.body() == "adminSignals" and sig_rows == 2 and said_ok and a.has("حلويات بيت الريف"))
