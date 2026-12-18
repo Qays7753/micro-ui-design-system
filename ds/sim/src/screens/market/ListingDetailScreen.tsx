@@ -284,6 +284,35 @@ export function ListingDetailScreen() {
           </Surface>
         </Section>
 
+        {/* القرار 73ج (R2-D9): هوية المورد وتوثيقه تقرآن قبل «معلومات
+            التعامل» — قرار «هل أتعامل مع هذا؟» يسبق شروط العرض، بعد
+            بطاقة السعر مباشرة. */}
+        {!isMine && supplier ? (
+          <Section label={MK.details.supplier}>
+            <SupplierHeader
+              size="sm"
+              label={supplier.name}
+              approved={supplier.verified}
+              caption={`${supplier.kind} · عضو منذ ${supplier.memberSince}`}
+            />
+            {state.market.listings.some((l) => l.supplierId === supplier.id && l.status === 'published' && l.id !== listing.id) ? (
+              <Button
+                variant="text"
+                size="sm"
+                className="sim-market-supplier-link"
+                onPress={() =>
+                  dispatch({ type: 'market/openResults', scope: 'supplier', supplierId: supplier.id, title: MK.results.supplierTitle(supplier.name) })
+                }
+              >
+                {MK.details.otherFrom(
+                  supplier.name,
+                  state.market.listings.filter((l) => l.supplierId === supplier.id && l.status === 'published' && l.id !== listing.id).length,
+                )}
+              </Button>
+            ) : null}
+          </Section>
+        ) : null}
+
         {/* معلومات التعامل (2.1.5 icon). */}
         <Section label={MK.details.dealing}>
           <KeyValueList
@@ -318,33 +347,6 @@ export function ListingDetailScreen() {
             ]}
           />
         </Section>
-
-        {/* سطر المورد + رابط إعلاناته (M-04 — لا صفحة متجر). */}
-        {!isMine && supplier ? (
-          <Section label={MK.details.supplier}>
-            <SupplierHeader
-              size="sm"
-              label={supplier.name}
-              approved={supplier.verified}
-              caption={`${supplier.kind} · عضو منذ ${supplier.memberSince}`}
-            />
-            {state.market.listings.some((l) => l.supplierId === supplier.id && l.status === 'published' && l.id !== listing.id) ? (
-              <Button
-                variant="text"
-                size="sm"
-                className="sim-market-supplier-link"
-                onPress={() =>
-                  dispatch({ type: 'market/openResults', scope: 'supplier', supplierId: supplier.id, title: MK.results.supplierTitle(supplier.name) })
-                }
-              >
-                {MK.details.otherFrom(
-                  supplier.name,
-                  state.market.listings.filter((l) => l.supplierId === supplier.id && l.status === 'published' && l.id !== listing.id).length,
-                )}
-              </Button>
-            ) : null}
-          </Section>
-        ) : null}
 
         {/* الخيارات المتاحة أول ثلاثة. */}
         {listing.options?.length ? (
