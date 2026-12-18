@@ -352,3 +352,30 @@ describe('AskPanel 117 (K2.1/K2.2 — the header symbol and its motions)', () =>
     expect(css).not.toContain('@keyframes mds-ask-thinking-dim');
   });
 });
+
+describe('R4-9 (العين الجديدة): المحادثة الفارغة موزعة — الترحيب في موضع القراءة لا لاصقاً بالقاع', () => {
+  it('empty=true rides the distributing modifier; without it the conversation keeps K2.3\'s bottom glue', () => {
+    const { container } = render(
+      <AskPanel label="المالية · مالك" empty onDismiss={() => {}}>
+        <div>كيف أساعدك اليوم؟</div>
+      </AskPanel>,
+    );
+    const conversation = container.querySelector('.mds-ask-panel-conversation') as HTMLElement;
+    expect(conversation.className).toContain('mds-ask-panel-conversation--empty');
+    const filled = render(
+      <AskPanel label="المالية · مالك" onDismiss={() => {}}>
+        <div>سؤال سابق</div>
+      </AskPanel>,
+    );
+    const plain = filled.container.querySelector('.mds-ask-panel-conversation') as HTMLElement;
+    expect(plain.className).not.toContain('mds-ask-panel-conversation--empty');
+  });
+
+  it('the CSS contract: the empty state centers by auto margins (the overflow-safe center), the base keeps flex-end', () => {
+    const css = readFileSync(join(__dirname, 'AskPanel.css'), 'utf8');
+    expect(css).toMatch(/\.mds-ask-panel-conversation\s*\{[^}]*justify-content:\s*flex-end/s);
+    expect(css).toMatch(/\.mds-ask-panel-conversation--empty\s*\{[^}]*justify-content:\s*flex-start/s);
+    expect(css).toMatch(/\.mds-ask-panel-conversation--empty > :first-child\s*\{[^}]*margin-block-start:\s*auto/s);
+    expect(css).toMatch(/\.mds-ask-panel-conversation--empty > :last-child\s*\{[^}]*margin-block-end:\s*auto/s);
+  });
+});

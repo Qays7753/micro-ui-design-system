@@ -53,6 +53,7 @@ export function AskPanel({
   value,
   state = 'idle',
   busy = false,
+  empty = false,
   onHistory,
   onStop,
   children,
@@ -196,7 +197,16 @@ export function AskPanel({
             </IconButton>
           </div>
         </div>
-        <div className="mds-ask-panel-conversation">
+        <div
+          className={[
+            'mds-ask-panel-conversation',
+            /* R4-9 (العين الجديدة): the empty conversation distributes its
+             * welcome — never a bottom-glued first impression. */
+            empty ? 'mds-ask-panel-conversation--empty' : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        >
           {state === 'offline' ? (
             <InlineBanner tone="offline" label={t('ask.offline')} />
           ) : null}

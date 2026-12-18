@@ -123,6 +123,28 @@
   min-block-size: 0;
 }
 
+/* R4-9 (العين الجديدة): the EMPTY conversation is a special state — the
+   first open's welcome + suggestions DISTRIBUTE in the reading position
+   instead of gluing to the bottom (measured: ~55% of the sheet sat
+   silent between the header and a bottom-stuck welcome — the eye read
+   an empty middle for the first 3 seconds of the first AI meeting).
+   The auto-margin pair centers the cluster AND collapses to zero when
+   the content overflows (auto margins never clip the start of a
+   scrollable column — the safe centering), so the tall cluster starts
+   from the top and stays reachable. The first message flips `empty` off
+   and the bottom glue above returns — K2.3's own chat behaviour. */
+.mds-ask-panel-conversation--empty {
+  justify-content: flex-start;
+}
+
+.mds-ask-panel-conversation--empty > :first-child {
+  margin-block-start: auto;
+}
+
+.mds-ask-panel-conversation--empty > :last-child {
+  margin-block-end: auto;
+}
+
 /* The writing area (K2.5): stays glued above the keyboard — the safe
    area or keyboard below it (27.3, the ActionBar rule's own). */
 .mds-ask-panel-writing {

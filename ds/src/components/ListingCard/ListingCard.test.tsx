@@ -345,7 +345,7 @@ describe('R2-D3 (العين الجديدة): «من 35,000 د» بعزل صحي�
     // the island carries the NUMBER ONLY — never the unit (the old
     // whole-display island glued «د» inside and RTL read «من د 35,000»)
     expect(digits.getAttribute('dir')).toBe('ltr');
-    expect(digits.textContent.replace(/\u00A0/g, ' ')).toBe('35,000');
+    expect((digits.textContent ?? '').replace(/\u00A0/g, ' ')).toBe('35,000');
     expect(unit.textContent).toBe('د');
     // DOM order: prefix → digits island → unit (RTL flow then paints
     // «من» rightmost, the digits, and «د» left of them — like the full card)
