@@ -92,10 +92,14 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
           else dispatch({ type: 'ui/openSheet', id: 'market-vendor' });
         } else if (v === 'mine') {
           if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:mine' });
-          else dispatch({ type: 'ui/navigate', screen: 'myListings', kind: 'forward' });
+          // R4-38: إعلاناتي والمحفوظة تبويبان أصيلان في شريط المورد — البلاطة
+          // تبدّل التبويب (kind: 'tab') فلا سهم «رجوع إلى السوق» في رأسها
+          // مهما كان طريق الوصول. لغير المورد (مالك أو مشترٍ) ليست تبويبات
+          // شريطه فتبقى عمقاً بسهم رجوع — وإلا انحشر بلا شريط ولا سهم.
+          else dispatch({ type: 'ui/navigate', screen: 'myListings', kind: state.role === 'supplier' ? 'tab' : 'forward' });
         } else if (v === 'saved') {
           if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:saved' });
-          else dispatch({ type: 'ui/navigate', screen: 'savedListings', kind: 'forward' });
+          else dispatch({ type: 'ui/navigate', screen: 'savedListings', kind: state.role === 'supplier' ? 'tab' : 'forward' });
         }
       }}
     />
