@@ -72,4 +72,5 @@ describe('TransferRow mark† (A7 — C5)', () => {
     expect(initial?.textContent).toBe('س');
     expect(container.querySelector('.mds-entity-mark svg')).toBeNull();
   });
+
 });

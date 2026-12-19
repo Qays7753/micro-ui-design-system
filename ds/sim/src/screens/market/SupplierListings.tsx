@@ -16,7 +16,7 @@
  * مباشرة في صف أفعال P6.1 يتمرر مع المحتوى، والقرار 31 الذي أبقى
  * ActionBar قيد نطاقه المكتوب «(شاشة فرعية)» لمن له مشروع.
  */
-import { Button, FilterChips, KeyValueList, ListingStatusBadge, MetricSmall, ObjectRow, OrderRow, PlusIcon, Section, Surface } from '@micro/ds';
+import { Button, FilterChips, formatCount, KeyValueList, ListingStatusBadge, MetricSmall, ObjectRow, OrderRow, PlusIcon, Section, Surface } from '@micro/ds';
 import { useMemo } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
@@ -217,7 +217,7 @@ export function SupplierListingsScreen() {
           <Surface>
             <div className="sim-market-stats">
               <MetricSmall label={MK.mine.stats.published} value={String(counts.published)} />
-              <MetricSmall label={MK.mine.stats.views} value={String(allMine.reduce((m, l) => m + l.views, 0))} />
+              <MetricSmall label={MK.mine.stats.views} value={formatCount(allMine.reduce((m, l) => m + l.views, 0))} />
               <MetricSmall label={MK.mine.stats.contacts} value={String(allMine.reduce((m, l) => m + l.contacts30d, 0))} />
             </div>
           </Surface>

@@ -142,6 +142,8 @@ describe('MovementRow — القرار 78(د) (بعد مراجعة 0.17.5 على
     expect(slot?.textContent).not.toContain('24/12');
   });
 
+
+
   it('the press fires onPress and the long-press opens the action menu (§2.1 item 4)', () => {
     const onPress = vi.fn();
     const onLongPress = vi.fn();

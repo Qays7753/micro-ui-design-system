@@ -659,6 +659,7 @@ export function moneyText(fils: number): string {
   return `${r.sign}${r.int}${r.frac}`;
 }
 
+
 /** صورة المحاكاة (SVG بيانات 4:3) — تملأ عناصر الإثبات والصور الحقيقية
  *  (EvidenceSlot وPhotoUploader وGallery) بلا ملفات: المحاكاة بلا كاميرا
  *  وبلا صور حقيقية، فالصورة نفسها بيانات محاكاة كبقية الأسماء والأرقام؛

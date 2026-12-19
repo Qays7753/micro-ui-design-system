@@ -703,6 +703,12 @@ body {
    المسودة) يلتف داخل البلطة كعادته فلا يكدّس 100%. وعند خط 200%
    عمود واحد صراحةً كذلك (نمط .sim-tiles الموثق). القيم كلها من
    الرموز بالاسم: الفجوة layout.tile-gap. */
+/* القرار 79أ: صف المحفظة تحت شبكة «فلوسك» — المسافة عن الشبكة
+   layout.surface-to-surface 12 (المرجع §1: جدول «صف المحفظة»). */
+.sim-funds-wallet {
+  margin-block-start: var(--mds-layout-surface-to-surface);
+}
+
 .sim-funds-grid {
   display: flex;
   flex-direction: row;

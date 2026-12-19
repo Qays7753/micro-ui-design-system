@@ -248,6 +248,13 @@
   color: var(--mds-color-status-problem-fg);
 }
 
+/* القرار 79 (MICRO-POLISH-R2 §1 — «فلوسك»): the number's DECIMALS ride
+   text-secondary in the four squares — the same cents rule the Metric
+   line carries today (23.8) — scoped to the tile's own value slot. */
+.mds-tile-value .mds-money-fraction {
+  color: var(--mds-color-text-secondary);
+}
+
 /* One 13/20 text-secondary line under the number. */
 .mds-tile-line {
   /* type trio shared via .mds-type-caption (base.css, ds-dup) */
