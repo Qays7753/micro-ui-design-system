@@ -79,6 +79,14 @@ const ICONS = [
   { semantic: 'edit', phosphor: 'pencil-simple', weights: ['regular'], size: 20, flip: false },
   { semantic: 'delta-up', phosphor: 'arrow-up', weights: ['bold'], size: 14, flip: false },
   { semantic: 'delta-down', phosphor: 'arrow-down', weights: ['bold'], size: 14, flip: false },
+  // القرار 79 (MICRO-POLISH-R2 §1, المالية): the debt direction arrows —
+  // «لك» (ArrowDownLeft, the money coming to you) and «عليك»
+  // (ArrowUpRight, the money you owe) — 20 in the fund tiles' name lines.
+  // NOT flipped: the reference's own RTL wireframe draws ↙ for «لك» and
+  // ↗ for «عليك» as-is (the direction is the DEBT's, not the
+  // reading order's).
+  { semantic: 'arrow-down-left', phosphor: 'arrow-down-left', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'arrow-up-right', phosphor: 'arrow-up-right', weights: ['regular'], size: 24, flip: false },
   { semantic: 'tone-done', phosphor: 'check', weights: ['bold'], size: 14, flip: false },
   { semantic: 'tone-waiting', phosphor: 'clock', weights: ['bold'], size: 14, flip: false },
   { semantic: 'tone-problem', phosphor: 'warning-circle', weights: ['bold'], size: 14, flip: false },

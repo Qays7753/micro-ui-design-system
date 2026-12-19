@@ -11,18 +11,19 @@
  *   h1 (L7). With `search` it is a surface pill (radius.full, hairline
  *   edge) that expands into the search field (K1.3); without it the
  *   name paints bare at the same position — never a button.
- * - K1.3: the expansion hides the tiles (motion.quick fade), the input
- *   takes the row (the name fades into the placeholder), the scrim
- *   (color.scrim at layer.scrim) rides under the bar over the screen
- *   and now FADES in over motion.duration-xs/ease-micro and out over
- *   motion.exit.xs/ease-exit while the field reverses its clip
- *   (R2-S2 — never the one-frame «pop» again), and the
- *   recents/results/states show under the bar. The FIRST open with
- *   nothing to show is a light guidance line (R4-3), never a wordless
- *   dark scrim. Clear inside the field (touch 48), Enter submits,
- *   Escape/scrim/back cancels the unsubmitted draft. Typing debounces
- *   onQueryChange by quality.search-debounce-ms. The library stores
- *   NOTHING (23.18).
+ * - Decision 79ج (MICRO-POLISH-R2 §7): the expansion is NATIVE, never a
+ *   web-popup — NO scrim and NO dropdown panel: the box expands in its
+ *   place by clip-path and the content UNDER the bar becomes the search
+ *   page on a fully opaque canvas (the original screen is never seen
+ *   behind it). The tiles hide (motion.exit.xs fade) and «إلغاء» — a
+ *   TEXT button, type.label-strong in brand-text, touch 48 — takes the
+ *   end slot: it replaces the in-field back arrow (K1.3: leaving
+ *   without submitting = cancel) and names exactly what happens.
+ *   Clear inside the field (XCircle, touch 48) when text exists, Enter
+ *   submits, Escape/back/إلغاء cancels the unsubmitted draft. Typing
+ *   debounces onQueryChange by quality.search-debounce-ms. The library
+ *   stores NOTHING (23.18). ف18: the instructive guidance line is GONE
+ *   (the placeholder suffices); ف19: no scrim, no panel.
  * - K1.4: the box expands by clip-path — never an animated width (M4).
  *   The field enters AT the box's own measured rect (the «from» frame
  *   carries the insets), then opens to the full row over the md step
@@ -39,7 +40,8 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from '../../lib/flush-sync';
 import { usePress } from '../../lib/use-press';
-import { BackIcon, ClearIcon, CloseIcon, HistoryIcon, MoreIcon, SearchIcon } from '../../icons';
+import { ClearIcon, CloseIcon, HistoryIcon, MoreIcon, SearchIcon } from '../../icons';
+import { Skeleton } from '../Skeleton/Skeleton';
 import { t } from '../../i18n/ar';
 import { getToken } from '../../tokens/tokens';
 import type { ContextBarProps } from './ContextBar.types';
@@ -254,9 +256,10 @@ export function ContextBar({
   };
 
   const { isPressed: boxPressed, pressProps: boxPress } = usePress({ onPress: openSearch });
-  const { isPressed: backPressed, pressProps: backPress } = usePress({ onPress: () => beginCollapse(true) });
+  /* 79ج: «إلغاء» تُغلق التوسيع كإلغاء — نفس عقد السهم القديم
+   * (K1.3: الكتابة بلا اعتماد لا تفلتر شيئاً أبدًا). */
+  const { isPressed: cancelPressed, pressProps: cancelPress } = usePress({ onPress: () => beginCollapse(true) });
   const { isPressed: morePressed, pressProps: morePress } = usePress({ onPress: onMore });
-  const { pressProps: scrimPress } = usePress({ onPress: () => beginCollapse(true) });
   const { isPressed: clearPressed, pressProps: clearPress } = usePress({
     onPress: () => {
       setDraft('');
@@ -389,19 +392,6 @@ export function ContextBar({
               if (e.propertyName === 'clip-path' && clip?.mode === 'closing') finishCollapse();
             }}
           >
-            <button
-              type="button"
-              className={[
-                'mds-context-bar-back',
-                backPressed ? 'mds-context-bar-back--pressed' : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-              aria-label={t('button.back')}
-              {...backPress}
-            >
-              <BackIcon />
-            </button>
             <input
               ref={inputRef}
               className="mds-context-bar-input mds-type-body-strong"
@@ -432,6 +422,26 @@ export function ContextBar({
             ) : null}
           </div>
         ) : null}
+
+        {/* 79ج (MICRO-POLISH-R2 §7): «إلغاء» نصية في جهة النهاية —
+            تحل محل سهم الرجوع داخل المربع: تُقرأ على المنصتين وتقول
+            بالضبط ماذا يحدث (K1.3: الخروج بلا اعتماد = إلغاء).
+            type.label-strong بلون brand-text ولمس 48. تدخل بإزاحة
+            motion.tab.shift وشفافية بعد motion.value.overlap. */}
+        {expanded ? (
+          <button
+            type="button"
+            className={[
+              'mds-context-bar-cancel',
+              cancelPressed ? 'mds-context-bar-cancel--pressed' : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+            {...cancelPress}
+          >
+            {t('button.cancel')}
+          </button>
+        ) : null}
       </div>
 
       <div className="mds-context-bar-end" aria-hidden={expanded || undefined}>
@@ -459,8 +469,10 @@ export function ContextBar({
           open or applied: the scrim (layer.scrim) over the screen, the
           recents, the results, the states, and the applied row. */}
       {expanded ? (
+        /* 79ج (ف19): لا غشاء ولا لوحة منبثقة — المحتوى تحت الشريط
+           يُستبدل بمحتوى البحث على canvas معتم بالكامل؛ الشاشة
+           الأصلية لا تُرى خلفه (لا شفافية على الإطلاق). */
         <div className="mds-context-bar-below">
-          <div className="mds-context-bar-scrim" {...scrimPress} />
           {showRecent ? (
             <div className="mds-context-bar-recent">
               {/* R2-S5 (العين الجديدة): the recents' own section header — the
@@ -480,7 +492,14 @@ export function ContextBar({
           {showPanel ? (
             <div className="mds-context-bar-panel" aria-live="polite">
               {searchState === 'loading' ? (
-                <p className="mds-context-bar-state mds-type-caption">{t('search.searching')}</p>
+                /* 79ج: لا سطر «جارٍ البحث…» — ثلاثة صفوف هيكلية
+                   (motion.skeleton.*) بلا نص؛ تظهر بعد
+                   skeleton.show-after عبر CSS animation-delay. */
+                <div className="mds-context-bar-loading" aria-hidden="true">
+                  {[0, 1, 2].map((i) => (
+                    <Skeleton key={i} variant="body" className="mds-context-bar-loading-row" />
+                  ))}
+                </div>
               ) : null}
               {searchState === 'empty' ? (
                 <div className="mds-context-bar-state">
@@ -508,13 +527,6 @@ export function ContextBar({
               in it. A light guidance line names what the field searches;
               real content (states, results, recents) replaces it the
               moment it exists. */}
-          {!showPanel && !showRecent ? (
-            <div className="mds-context-bar-panel" aria-live="polite">
-              <p className="mds-context-bar-state mds-type-caption">
-                {t('search.idleHint', { screen: label })}
-              </p>
-            </div>
-          ) : null}
         </div>
       ) : applied ? (
         <div className="mds-context-bar-applied">
