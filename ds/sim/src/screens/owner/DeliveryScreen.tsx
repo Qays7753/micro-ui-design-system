@@ -704,7 +704,7 @@ function NeedsRow({ row, driver, decision }: { row: ReturnType<typeof needsDecis
       {/* R4-11: النجوم الفارغة كانت تُقرأ «تقييمه 0 من 5» — صارت دعوة
           صريحة بنغمة معلومات، والصف نفسه يفتح ورقة التقييم. */}
       <ObjectRow
-        leading={driver ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
+        leading={driver && driverPhoto(driver) ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
         label={row.sentence}
         caption={row.under ?? undefined}
         trailing={isRatingRow ? <StatusBadge tone="info" label="قيّم التوصيل" /> : undefined}
