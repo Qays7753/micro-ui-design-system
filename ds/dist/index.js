@@ -14635,7 +14635,7 @@ function Ku({
         ] }),
         /* @__PURE__ */ c("span", { className: "mds-object-row-end", children: [
           /* @__PURE__ */ t("span", { className: "mds-object-row-value mds-type-amount-row", children: /* @__PURE__ */ t(ve, { value: a, flow: r }) }),
-          /* @__PURE__ */ t("span", { className: "mds-object-row-time mds-type-caption", children: s ? /* @__PURE__ */ t(Ce, { tone: "waiting", label: l("state.draft") }) : typeof (k ?? o) == "string" ? ce({ text: k ?? o }) : k ?? o })
+          s || typeof (k ?? o) == "string" || (k ?? o) ? /* @__PURE__ */ t("span", { className: "mds-object-row-time mds-type-caption", children: s ? /* @__PURE__ */ t(Ce, { tone: "waiting", label: l("state.draft") }) : typeof (k ?? o) == "string" ? ce({ text: k ?? o }) : k ?? o }) : null
         ] })
       ]
     }
