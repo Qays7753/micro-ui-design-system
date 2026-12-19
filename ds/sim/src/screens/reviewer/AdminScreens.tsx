@@ -423,6 +423,9 @@ export function AdminDriverReviewScreen() {
   };
 
   const photoDriver = applicant.source === 'booking' ? state.bookingDrivers.find((d) => d.id === applicant.id) : null;
+  // هل للمقدّم صورة فعلًا؟ (رفع المحاكاة لمقدّم D-02، أو ملف صورة حقيقي
+  // لسائق بيانات التوصيل — DELIVERY-PHOTOS-R4).
+  const hasDriverPhoto = photoDriver ? driverPhoto(photoDriver) != null : state.driverApply.photo;
 
   return (
     <div className="sim-screen" data-sim-screen-body="adminDriverReview">
@@ -456,14 +459,18 @@ export function AdminDriverReviewScreen() {
 
         {/* البند 3: الصورة. R2-C7: العلامة دائمة — الصورة إن وُجدت،
             وحرف الاسم (EntityMark) إن لم توجد، مع كابتشن الحالة الصادق —
-            فصندوق الصورة لا يبقى صامتًا بلا مضمون لأي متقدم. */}
+            فصندوق الصورة لا يبقى صامتًا بلا مضمون لأي متقدم.
+            DELIVERY-PHOTOS-R4: «بلا صورة بعد» تنطبق على كل مقدم بلا
+            صورة فعلاً — رافع المحاكاة بلا رفع، وسائق بيانات التوصيل
+            الذي لم تُرفع صورته بعد (السائق الجديد)، لا على رافع
+            المحاكاة وحده. */}
         <Section label="الصورة">
           <Surface>
             <div className="sim-rows">
               <ObjectRow
                 leading={photoDriver ? <EntityMark src={driverPhoto(photoDriver)} value={applicant.name} /> : <span className="mds-empty-state-mark mds-mark-circle" aria-hidden="true"><ProfileIcon size={24} /></span>}
-                label={applicant.source === 'simApply' && state.driverApply.photo ? 'صورة شخصية مرفوعة' : applicant.source === 'simApply' ? 'بلا صورة بعد' : 'صورة شخصية'}
-                caption={applicant.source === 'simApply' && !state.driverApply.photo ? 'يمكن قبوله وإكمالها لاحقاً.' : undefined}
+                label={hasDriverPhoto ? 'صورة شخصية مرفوعة' : 'بلا صورة بعد'}
+                caption={!hasDriverPhoto ? 'يمكن قبوله وإكمالها لاحقاً.' : undefined}
               />
             </div>
           </Surface>

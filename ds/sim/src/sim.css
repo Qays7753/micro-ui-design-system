@@ -1852,15 +1852,38 @@ button.sim-later--tap {
 
 /* ── ملف السائق (O-04) ──────────────────────────────────────────────── */
 
-/* الصورة: 1:1 بعرض المحتوى وأقصاه size.profile-photo-max (2.1.6). */
+/* الصورة: 1:1 بعرض المحتوى وأقصاه size.profile-photo-max (2.1.6).
+   DELIVERY-PHOTOS-R4: الصندوق نفسه (لا الـimg) يحمل النسبة والاستدارة
+   فتبقى المساحة محجوزة قبل وصول الصورة وبعدها وعند فشلها، والحرف
+   البديل داخل الصندوق عند الغياب/الفشل كما في مكوّني المكتبة. */
 .sim-driverfile-photo {
-  display: block;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   max-width: var(--mds-size-profile-photo-max);
   aspect-ratio: 1 / 1;
-  object-fit: cover;
+  overflow: hidden;
+  background-color: var(--mds-color-entity-bg);
   border-radius: var(--mds-radius-lg);
   margin-block-start: var(--mds-space-8);
+}
+
+.sim-driverfile-photo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* الحرف البديل داخل صورة الملف: 40 = type.entity-initial.size-by-mark.photo
+   (2.1.6) — نفس عائلة خط الحرف ووزنه في EntityMark. */
+.sim-driverfile-photo__initial {
+  font-family: var(--mds-type-entity-initial-font);
+  font-size: var(--mds-type-entity-initial-size-by-mark-photo);
+  font-weight: var(--mds-type-entity-initial-weight);
+  color: var(--mds-color-entity-fg);
 }
 
 .sim-driverfile-name {

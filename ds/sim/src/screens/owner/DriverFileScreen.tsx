@@ -133,9 +133,11 @@ export function DriverFileScreen() {
       <div className="sim-screen__body">
         {/* ل7/القرار 28: لا `PageHeader` — رأس الكيان يحمل الاسم وحده. */}
         {unavailable ? (
-          // «غير متاح» (قرار 14): الصورة والاسم فقط، بلا سبب.
+          // «غير متاح» (قرار 14): الصورة والاسم فقط، بلا سبب. DELIVERY-PHOTOS-R4:
+          // الصندوق 1:1 محجوز دائماً والصورة إن وُجدت، والحرف بديل عند
+          // الغياب أو الفشل (2.1.6 — الصورة الحقيقية، لا SVG بيانات).
           <div className="sim-delivery-empty">
-            <img className="sim-driverfile-photo" src={driverPhoto(driver)} alt="" />
+            <UnavailableDriverPhoto driver={driver} />
             <p>هذا السائق غير متاح الآن.</p>
             <Button variant="secondary" onPress={() => dispatch({ type: 'ui/back' })}>
               اعرض سائقين آخرين
@@ -319,5 +321,33 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
         </SimActionBar>
       )}
     </>
+  );
+}
+
+/** صورة «غير متاح الآن» (V-02/O-04، والجرد DELIVERY-PHOTOS-R4 الموضع 5):
+ *  الصندوق 1:1 بعرض المحتوى وأقصاه 320 محجوز بالنسبة قبل وصول الصورة
+ *  فلا يقفز التخطيط، وداخله الصورة الحقيقية إن وُجدت، وعند الغياب
+ *  (الحالة المقصودة «بلا صورة») أو فشل تحميلها الحرف البديل بلون
+ *  entity-fg على entity-bg وحجم type.entity-initial.size-by-mark.photo
+ *  (2.1.6) — مثل مكوّني المكتبة تماماً (EntityMark/DriverCard). */
+function UnavailableDriverPhoto({ driver }: { driver: BookingDriver }) {
+  const src = driverPhoto(driver);
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className="sim-driverfile-photo">
+      {src && !failed ? (
+        <img
+          className="sim-driverfile-photo__img"
+          src={src}
+          alt=""
+          draggable={false}
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <span className="sim-driverfile-photo__initial" aria-hidden="true">
+          {driver.name.trim().replace(/^ال/, '').charAt(0)}
+        </span>
+      )}
+    </div>
   );
 }
