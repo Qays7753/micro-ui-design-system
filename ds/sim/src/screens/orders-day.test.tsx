@@ -379,7 +379,10 @@ describe('القرار 73أ (العين الجديدة): الشهر المضغو
     const strip = document.querySelector('.sim-month-strip') as HTMLElement;
     // لمسة على الشريط ألغاها المتصفح بعد تجاوز العتبة — التقييم من
     // آخر move لا من الإلغاء (المتصفح لا يعدل clientY)
-    flickRaw(strip, [400, 370, 350], 'cancel');
+    /* البند 157: التقاط عند النهايتين — السحب 50px كان عتبة سرعة قديمة
+       (dt/dy)؛ الآن التقدم يتبع الإصبع (160px = طي كامل) فيلزم سحب
+       فوق نصفه (≥88) ليُلتقط مطويًا حتى لو سرق المتصفح اللمسة. */
+    flickRaw(strip, [400, 340, 280, 220], 'cancel');
     await act(async () => {
       await new Promise((r) => setTimeout(r, 80));
     });
