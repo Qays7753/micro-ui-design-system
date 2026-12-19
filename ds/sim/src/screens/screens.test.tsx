@@ -222,12 +222,14 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await enterOwner();
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
     await press(tab);
-    // O-09 (ب2): الشاشة الأولى — البطل وصفوف القرار والأجندة، بلا مبدّل.
+    // O-09 (ب2، ود.1 القرار 75): الشاشة الأولى — سطر الملخص (لا بطل)
+    // وصفوف القرار والأجندة، بلا مبدّل. سطر الملخص يحمل العددين معًا.
     expect(screen.getAllByText('بانتظار قرارك').length).toBeGreaterThanOrEqual(1);
-    // أفعالها QuickActions grid من 3: «احجز توصيلاً» المميز أولًا (MAIN-SCREENS
-    // 3.3: البلاطة المميزة برسم التمييز لا بـtone-anchor — زرّا الصف مهجوران).
-    const book = screen.getByRole('button', { name: 'احجز توصيلاً' });
-    expect(book.className).toContain('mds-quick-actions-tile--featured');
+    expect(document.querySelector('[data-ds-signal-line="l6-delivery"]')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'احجز توصيلاً' })).toBeTruthy();
+    // أفعالها QuickActions grid من 3: القرار 37 (featured) يسقط بزوال
+    // البطل (د.1) — البلاطات الثلاث متساوية، بلا تمييز.
+    expect(screen.getByRole('button', { name: 'احجز توصيلاً' }).className).not.toContain('--featured');
     expect(screen.getByRole('button', { name: 'دليل السائقين' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'مبالغ لدى السائقين' })).toBeTruthy();
     expect(screen.getByText('يطلب عمر الزعبي 3.500 د')).toBeTruthy();
