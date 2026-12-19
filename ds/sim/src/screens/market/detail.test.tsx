@@ -194,4 +194,18 @@ describe('هـ.3 (MICRO-VISUAL-POLISH-1.0) — ترتيب M-09: سطح أساس�
     const optHead = screen.getAllByText(/الخيارات المتاحة/)[0]!;
     expect((descHead.compareDocumentPosition(optHead) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0).toBe(true);
   });
+
+  test('C2.4/13.9 — فاصل «·» في خلية الدفع بفراغين غير قابلين للكسر (نمط R2-D4) فلا ينهي «·» سطراً عند الخط 200%', async () => {
+    renderApp();
+    await openDetails('شرنك تغليف شفاف 50 سم');
+    // خلية الدفع داخل «معلومات التعامل» (قائمة الخلايا بعمودين).
+    const cells = document.querySelector('.mds-key-value--cols-2');
+    expect(cells).toBeTruthy();
+    const cellText = cells!.textContent ?? '';
+    // الفاصل بفراغيه غير القابلين للكسر: «نقداً · CliQ أو تحويل» سلسلة واحدة
+    // لا ينكسر سطرها عند «·» مهما كبر الخط (نفس نمط R2-D4 في صف المورد).
+    expect(cellText).toContain('نقداً\u00A0·\u00A0CliQ أو تحويل');
+    // لا يبقى فراغ قابل للكسر حول «·» بين طريقتي الدفع.
+    expect(cellText).not.toContain('نقداً · CliQ أو تحويل');
+  });
 });

@@ -335,7 +335,8 @@ export function ListingDetailScreen() {
                 columns={2}
                 items={[
                   ...(listing.unit ? [{ icon: <DeliveryIcon size={20} />, label: MK.details.deliversLabel, value: deliversText(listing) }] : []),
-                  { icon: <PaymentIcon size={20} />, label: MK.paymentLabel, value: listing.payments.map((p) => MK.payments[p]).join(' · ') },
+                  // فاصل «·» بفراغين غير قابلين للكسر (نمط R2-D4): لا ينهي «·» سطراً عند الخط 200% (C2.4/13.9).
+                  { icon: <PaymentIcon size={20} />, label: MK.paymentLabel, value: listing.payments.map((p) => MK.payments[p]).join('\u00A0·\u00A0') },
                   ...(listing.unit && listing.minOrderQty != null
                     ? [
                         {
