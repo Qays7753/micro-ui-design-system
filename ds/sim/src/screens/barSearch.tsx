@@ -25,6 +25,7 @@ import { useSim, useSimDispatch } from '../state/store';
 import type { SimAction, SimState } from '../state/types';
 import type { Screen } from '../state/types';
 import { bookingNumber } from '../data/bookings';
+import { HOME_CATEGORY_ORDER, MARKET_CATEGORIES, marketCategoryById } from '../data/marketCategories';
 import type { ReviewItem } from '../data/types';
 import { PROJECTS, REEF, FUNDS } from '../data/workspace';
 import { codNetOf, liveDriver, projectNameOf } from '../delivery/parts';
@@ -612,6 +613,37 @@ export function useBarSearch(getItems: (state: SimState) => BarSearchItem[] | nu
     setRecents(pushRecentSearch(screen, clean));
   };
 
+  /* 79ج (MICRO-POLISH-R2 §7 «مركّز وفارغ» و«لا نتائج»): في السوق
+     وحده، «الأقسام» شريط اختصارات أفقي من روابط الأقسام (القسم 3
+     نمط «رابط اختصار»: رقاقة surface بحد surface-edge، بلا سهم —
+     تفتح نتائج القسم المفلترة، ولا تحمل حالة). بلا عمليات أخيرة
+     يبدأ الشريط أول الشاشة (لا يظهر عنوان «الأقسام» في الحقل
+     الفارغ — الرقائق نفسها هي القسم). */
+  const categoriesStrip: ReactNode =
+    state.ui.screen === 'market' ? (
+      <div className="sim-barsearch-cats" aria-label="الأقسام">
+        {[...HOME_CATEGORY_ORDER, ...MARKET_CATEGORIES.filter((c) => !HOME_CATEGORY_ORDER.includes(c.id)).map((c) => c.id)]
+          .slice(0, 12)
+          .map((id: string) => {
+            const cat = marketCategoryById(id);
+            if (!cat) return null;
+            return (
+              <button
+                key={id}
+                type="button"
+                className="sim-barsearch-cat"
+                onClick={() => {
+                  dispatch({ type: 'ui/searchClear' });
+                  dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' });
+                }}
+              >
+                {cat.short}
+              </button>
+            );
+          })}
+      </div>
+    ) : null;
+
   const results: ReactNode = q ? (
     matches.length ? (
       <div className="sim-barsearch-results">
@@ -641,13 +673,24 @@ export function useBarSearch(getItems: (state: SimState) => BarSearchItem[] | nu
           </Button>
         ) : null}
       </div>
-    ) : null
+) : (
+      /* §7 «لا نتائج»: يبقى شريط «الأقسام» تحت النص الفارغ حتى لا
+         تكون الشاشة نهاية طريق (السوق وحده). */
+      categoriesStrip
+    )
   ) : recents.length ? (
-    // «امسح الكل» (قرار المالك 62) — تحت القائمة حتى يبني المكوّن رأسها.
-    <Button variant="text" size="sm" onPress={() => setRecents(clearRecentSearches(screen))}>
-      امسح الكل
-    </Button>
-  ) : null;
+    <>
+      {/* «امسح الكل» (قرار المالك 62) — تحت قائمة العمليات الأخيرة */}
+      <Button variant="text" size="sm" onPress={() => setRecents(clearRecentSearches(screen))}>
+        امسح الكل
+      </Button>
+      {categoriesStrip}
+    </>
+  ) : (
+    /* §7 «بلا عمليات أخيرة»: تبدأ الشاشة بـ«الأقسام» — الشريط
+       وحده (بلا عنوان إضافي؛ ف18: لا سطر إرشادي). */
+    categoriesStrip
+  );
 
   return {
     search: {
