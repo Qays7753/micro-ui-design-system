@@ -525,27 +525,24 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
       {suspended ? (
         <InlineBanner tone="waiting" label="أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع." />
       ) : null}
-      {/* د.1 (القرار 75هـ = حكم POLISH د.1): البطل حُذف وحل محله سطر
-          الملخص (L6) — Surface بdensity القائمة فيه ObjectRow واحد 56:
-          نقطة «الآن» بالتراكوتا (نمط سطر «طلبات اليوم» في الطلبات)،
-          وتسمية «6 بانتظار قرارك»، و«11 قادمة» في النهاية. العدد لا
-          يستحق ثلث الشاشة، والقرارات نفسها تحته مباشرة، والقرار 37
-          (tone anchor/featured) يسقط بزوال البطل. */}
-      <Surface density="list" data-section-kind="now" data-primary="">
-        <ObjectRow
-          leading={<span className="sim-today-dot" aria-hidden="true" />}
-          label={arabicCount(needs.length, { one: 'حجز', two: 'حجزان', few: 'حجوزات', many: 'حجزاً' }, { one: 'بانتظار قرارك', two: 'بانتظار قرارك', few: 'بانتظار قرارك', many: 'بانتظار قرارك' })}
-          value={upcomingCount ? String(upcomingCount) : undefined}
-          data-ds-signal-line="l6-delivery"
-          trailing={
-            upcomingCount ? (
-              <StatusBadge tone="neutral" label={upcomingWord} />
-            ) : (
-              <StatusBadge tone="neutral" label="لا قادمة" />
-            )
-          }
-        />
-      </Surface>
+      {/* ملاحظة المالك على 0.17.5 + د.1 (75هـ): سطر الملخص (L6) سطر
+          واحد مرتب بدرجة الملخص المعتمدة type.label (14/20 — لا درجة
+          بطل ولا body 16 الذي لفّه سطرين): النقطة، ثم العدد، ثم
+          الكلمة، ثم «·» ثم القادمة. بلا Surface ولا شارة — سطر نصي
+          خفيف على الأرضية، والقرارات تحته مباشرة (القرار 37 يسقط
+          بزوال البطل). الاسم الكامل للقارئ عبر الروبان اللفظي p. */}
+      <p
+        className="sim-delivery-summary"
+        data-section-kind="now"
+        data-ds-signal-line="l6-delivery"
+        data-primary=""
+        aria-label={`ملخص التوصيل: ${arabicCount(needs.length, { one: 'حجز', two: 'حجزان', few: 'حجوزات', many: 'حجزاً' }, { one: 'بانتظار قرارك', two: 'بانتظار قرارك', few: 'بانتظار قرارك', many: 'بانتظار قرارك' })}${upcomingWord}`}
+      >
+        <span className="sim-today-dot" aria-hidden="true" />
+        {arabicCount(needs.length, { one: 'حجز', two: 'حجزان', few: 'حجوزات', many: 'حجزاً' }, { one: 'بانتظار قرارك', two: 'بانتظار قرارك', few: 'بانتظار قرارك', many: 'بانتظار قرارك' })}
+        {' · '}
+        <span className="sim-delivery-summary__next">{upcomingWord}</span>
+      </p>
       {/* ب2 (الملحق ب): أفعال التوصيل QuickActions grid من 3 — «احجز
           توصيلاً» أولًا (يفتح الدليل لاختيار سائق)، و«دليل السائقين»
           بأيقونة driver† بلا شارة (العدد في سطر الملخص)، و«مبالغ
