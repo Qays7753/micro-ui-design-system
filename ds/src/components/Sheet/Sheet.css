@@ -29,6 +29,14 @@
 /* The panel: canvas background, rounded top corners (the Surface family
    radius on the top pair), elevation-float shadow; full width on phone,
    560 max on tablet (width table). */
+/* R2-A2 (العين الجديدة؛ قرار المنسّق التنفيذي): the full sheet's focus
+   lands on its CONTAINER — the same contract as SidePanel; the container
+   is never a Tab target (tabIndex=-1), so it paints no ring while the
+   keyboard rings stay on the real focusables inside. */
+.mds-sheet-panel:focus-visible {
+  outline: none;
+}
+
 .mds-sheet-panel {
   position: relative;
   display: flex;

@@ -3872,6 +3872,14 @@ export declare const arBase: {
         readonly kind: "button";
         readonly text: "أعد التسمية";
     };
+    readonly 'ask.actions': {
+        readonly kind: "title";
+        readonly text: "أفعال الجواب";
+    };
+    readonly 'ask.copyAnswer': {
+        readonly kind: "button";
+        readonly text: "انسخ";
+    };
     readonly 'ask.stateInvite': {
         readonly kind: "badge";
         readonly text: "الدعوة (ح41)";
@@ -4172,6 +4180,10 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "جرّب كلمة أقصر أو تحقق من الإملاء.";
     };
+    readonly 'search.idleHint': {
+        readonly kind: "help";
+        readonly text: "اكتب للبحث في {screen} — تظهر النتائج هنا مع الكتابة.";
+    };
     readonly 'search.error': {
         readonly kind: "error";
         readonly text: "تعذّر البحث.";
@@ -4183,6 +4195,14 @@ export declare const arBase: {
     readonly 'search.resultsCount': {
         readonly kind: "screen-reader";
         readonly text: "{count} نتائج في {screen}";
+    };
+    readonly 'search.recentTitle': {
+        readonly kind: "title";
+        readonly text: "عمليات البحث الأخيرة";
+    };
+    readonly 'sr.removeRecent': {
+        readonly kind: "screen-reader";
+        readonly text: "إزالة «{text}» من عمليات البحث الأخيرة";
     };
     readonly 'search.in': {
         readonly kind: "placeholder";
@@ -5799,7 +5819,7 @@ export declare const ar: {
         readonly text: "اسأل مايكرو";
     };
     'ask.askMicro': {
-        readonly kind: "badge";
+        readonly kind: "screen-reader";
         readonly text: "اكتب سؤالك لمايكرو";
     };
     'ask.contextPrefix': {
@@ -10190,6 +10210,14 @@ export declare const ar: {
         readonly kind: "button";
         readonly text: "أعد التسمية";
     };
+    'ask.actions': {
+        readonly kind: "title";
+        readonly text: "أفعال الجواب";
+    };
+    'ask.copyAnswer': {
+        readonly kind: "button";
+        readonly text: "انسخ";
+    };
     'ask.stateInvite': {
         readonly kind: "badge";
         readonly text: "الدعوة (ح41)";
@@ -10486,6 +10514,10 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "جرّب كلمة أقصر أو تحقق من الإملاء.";
     };
+    'search.idleHint': {
+        readonly kind: "help";
+        readonly text: "اكتب للبحث في {screen} — تظهر النتائج هنا مع الكتابة.";
+    };
     'search.error': {
         readonly kind: "error";
         readonly text: "تعذّر البحث.";
@@ -10497,6 +10529,14 @@ export declare const ar: {
     'search.resultsCount': {
         readonly kind: "screen-reader";
         readonly text: "{count} نتائج في {screen}";
+    };
+    'search.recentTitle': {
+        readonly kind: "title";
+        readonly text: "عمليات البحث الأخيرة";
+    };
+    'sr.removeRecent': {
+        readonly kind: "screen-reader";
+        readonly text: "إزالة «{text}» من عمليات البحث الأخيرة";
     };
     'search.in': {
         readonly kind: "placeholder";

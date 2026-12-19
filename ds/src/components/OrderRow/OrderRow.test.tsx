@@ -259,3 +259,19 @@ describe('OrderRow — MARKET 2.1.9 options (B3, S-01)', () => {
     expect(container.querySelector('.mds-order-row-extra-status')).toBeNull();
   });
 });
+
+describe('R2-B1 (العين الجديدة): انضباط التفاف السطر الأول — الاسم بكامل عرضه والشارة تلتف دونه قصّ', () => {
+  it('the first line WRAPS (the badge yields by wrapping), and the name ellipsizes only as the LAST resort', () => {
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    // the reviewer measured it live (driver orders 390): «ورشة الياسمين
+    // للخياطة» was cut 141→130px so the 154px badge «بانتظار موافقته على
+    // السعر» kept its line — a dead truncation while the badge never
+    // yielded; at 200% the name was cut to 124 of its 286px. The wrap
+    // discipline: the name keeps its full content width first, the badge
+    // wraps below when they cannot share the line, and the name truncates
+    // only when it ALONE overflows the line.
+    expect(css).toMatch(/\.mds-order-row-first\s*\{[^}]*flex-wrap:\s*wrap/s);
+    expect(css).toMatch(/\.mds-order-row-name\s*\{[^}]*flex:\s*1 1 auto/s);
+    expect(css).not.toMatch(/\.mds-order-row-name\s*\{[^}]*flex:\s*0 1 auto/s);
+  });
+});

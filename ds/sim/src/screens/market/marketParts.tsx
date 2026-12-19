@@ -30,6 +30,7 @@ import {
   CategoryTransportIcon,
   CategoryWoodIcon,
   MadeInJordanIcon,
+  ListingsIcon,
   ProhibitIcon,
   UsedIcon,
 } from '@micro/ds';
@@ -45,7 +46,16 @@ export const MK = {
   market: 'السوق',
   searchInMarket: 'ابحث في السوق',
   actions: { add: 'أضف إعلاناً', mine: 'إعلاناتي', saved: 'المحفوظة' },
+  actionsLabel: 'أفعال السوق',
+  filtersRowLabel: 'فلاتر السوق',
+  guestSegmentsLabel: 'أجزاء الزائر',
+  guestDirectory: 'دليل السائقين',
+  /* ب3: روابط M-01 السريعة — كلماتها غير كلمات خلايا M-03/M-04
+     (المواصفة §6/M-01 البند 4: «المدينة» و«يوصّل لمنطقتي»). */
+  quickLinks: { city: 'المدينة', deliversMyArea: 'يوصّل لمنطقتي', credit: 'دفع آجل' },
   quickFiltersLabel: 'فلاتر سريعة',
+  /* تعليق أوراق الفلتر (M-05 وM-06 وM-08: «امسح» و«امسح الكل»). */
+  filterSheet: { clear: 'امسح', clearAll: 'امسح الكل' },
   categoriesLabel: 'الأقسام',
   allCategories: 'كل الأقسام',
   recentSection: 'شاهدتها مؤخراً',
@@ -71,7 +81,14 @@ export const MK = {
     sort: 'الترتيب',
   },
   sub: { all: 'الكل' },
-  sort: { newest: 'الأحدث', nearest: 'الأقرب', mostContacted: 'الأكثر تواصلاً' },
+  /* M-07: ورقة الترتيب — عنوانها وتعليقا صفّيها. */
+  sort: {
+    newest: 'الأحدث', nearest: 'الأقرب', mostContacted: 'الأكثر تواصلاً',
+    sheetTitle: 'ترتيب النتائج',
+    nearestCity: (city: string) => `إلى ${city}`,
+    setAreaFirst: 'حدّد منطقتك أولاً',
+    last30d: 'في آخر 30 يوماً',
+  },
   postedWithin: { day: 'آخر 24 ساعة', week: 'آخر أسبوع', month: 'آخر شهر' },
   condition: { new: 'جديد', used: 'مستعمل' },
   availability: { available: 'متوفر', onDemand: 'حسب الطلب', temporarilyUnavailable: 'غير متوفر مؤقتاً', busy: 'مشغول حالياً', availableService: 'متاح' },
@@ -85,6 +102,14 @@ export const MK = {
   multiplesLine: (n: number) => `يُطلب بمضاعفات ${n}.`,
   quantity: (unit: string) => `الكمية (${unit})`,
   details: {
+    priceLabel: 'السعر',
+    minOrderLabel: 'أقل طلب',
+    deliversLabel: 'التوصيل',
+    hoursLabel: 'ساعات التواصل',
+    nowAvailable: 'متاح الآن',
+    offHoursBadge: 'خارج ساعات التواصل',
+    saveLabel: 'احفظ الإعلان',
+    removeSaveLabel: 'إزالة الحفظ',
     title: 'تفاصيل الإعلان',
     listingNo: (id: string) => `الإعلان ${id}`,
     views: (n: number) => (n === 0 ? '' : n === 1 ? 'شوهد مرة واحدة' : n === 2 ? 'شوهد مرتين' : n <= 10 ? `شوهد ${n} مرات` : `شوهد ${n} مرة`),
@@ -93,7 +118,7 @@ export const MK = {
     options: (n: number) => `الخيارات المتاحة (${n})`,
     description: 'الوصف',
     similar: 'إعلانات مشابهة',
-    noticeLine: 'Micro يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.',
+    noticeLine: 'مايكرو يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.',
     staleFresh: 'قد لا يكون محدّثاً. أكّد التوفر مع المورد قبل الالتزام.',
     staleTemp: 'غير متوفر مؤقتاً. يمكنك السؤال عن موعد التوفر.',
     staleBusy: 'مشغول حالياً. يمكنك السؤال عن أقرب موعد.',
@@ -125,11 +150,29 @@ export const MK = {
     mine: 'سجّل دخولك لترى إعلاناتك',
     saved: 'سجّل دخولك لترى المحفوظة',
     body: 'تدخل بحساب Google، ثم نكمل من حيث توقفت.',
+    // R4-47: مسار إنشاء الحساب في وجه الدخول نفسه (نمط بوابة الدليل V-03).
+    createAccount: 'ليس لديك حساب؟ أنشئ حسابًا',
   },
   safety: { title: 'نصيحة قبل التواصل', body: 'قبل ما تتفق: تأكد من المورد والبضاعة قبل أي دفعة، وتجنب تحويل دفعات مقدمة لمورد لا تعرفه.', ok: 'فهمت، تابع' },
-  report: { title: 'أبلغ عن الإعلان', send: 'أرسل البلاغ', details: 'تفاصيل', optional: 'اختياري', reasons: ['معلومات مضللة', 'خارج نطاق السوق', 'محتوى مزعج أو مكرر', 'الرقم لا يعمل', 'احتيال', 'سبب آخر'] },
+  report: { title: 'أبلغ عن الإعلان', send: 'أرسل البلاغ', details: 'تفاصيل', optional: 'اختياري', reasons: ['معلومات مضللة', 'خارج نطاق السوق', 'محتوى مزعج أو مكرر', 'الرقم لا يعمل', 'احتيال', 'سبب آخر'], otherReason: 'سبب آخر' },
   reached: { title: 'هل وصلت للمورد؟', yes: 'نعم', no: 'لا', whatHappened: 'ما الذي حدث؟', send: 'أرسل', reasons: ['لم يرد', 'الرقم غير صحيح', 'غير متوفر', 'سبب آخر'] },
   editor: {
+    back: 'رجوع',
+    close: 'إغلاق',
+    addPhotoWithCount: (n: number) => `أضف صورة (${n})`,
+    /* تسمية سعر الوحدة وشرحها المجرور (المحرر S-05 والتحديث السريع S-02). */
+    pricePerUnit: (unit: string) => `سعر ${unit || 'الوحدة'}`,
+    minOrderUnitHelp: (unit: string) => `ب${unit || 'الوحدة'}`,
+    /* ورقة الوحدة (S-05): صف «أخرى» وحقل الاسم. */
+    unitOtherRow: (v: string) => `أخرى: ${v || 'اكتب اسم الوحدة'}`,
+    unitOtherPlaceholder: 'اكتب اسم الوحدة',
+    unitNameField: 'اسم الوحدة',
+    unitCharsLimit: 'حتى 15 حرفاً',
+    from: 'من',
+    to: 'إلى',
+    /* القاموس 0.4.1: «الاتصال» القناة (الزر «اتصل»). */
+    callChannel: 'الاتصال',
+    noWhatsapp: 'بلا واتساب',
     step: (n: number) => `الخطوة ${n} من 3`,
     editPrefix: 'عدّل الإعلان · ',
     preview: 'المعاينة',
@@ -225,6 +268,8 @@ export const MK = {
     hoursSet: 'أوقات محددة',
     hoursDaysError: 'اختر يوماً واحداً على الأقل.',
     hoursRangeError: 'اجعل وقت النهاية بعد وقت البداية.',
+    // R4-36: تحليل رقمي يقبل «9:00 ص إلى 5:00 م» — لا مقارنة نصية.
+    hoursFormatError: 'اكتب وقتاً بالأرقام، مثل 9:00 ص.',
     summaryBanner: 'معبأة من إعلانك السابق، عدّل ما تحتاج.',
     summaryGroups: { place: 'المكان والتوصيل', payment: 'الدفع', contact: 'التواصل' },
     editGroup: 'عدّل',
@@ -244,6 +289,9 @@ export const MK = {
   mine: {
     title: 'إعلاناتي',
     startTitle: 'ابدأ البيع في السوق.',
+    // R4-39: فعل بطاقة البدء صادق — يفتح بيانات المورد (الخطوة الأولى
+    // للبيع) لا محرر الإعلان مباشرة.
+    startCta: 'ابدأ البيع',
     start1: 'اعرض ما تبيعه لأصحاب المشاريع في الأردن.',
     start2: 'يتواصلون معك مباشرة باتصال أو واتساب.',
     start3: 'ترى كم شخصاً شاهد إعلانك وتواصل معك.',
@@ -259,10 +307,19 @@ export const MK = {
     meta: { needsAvailability: (days: number) => `يُخفى بعد ${days} أيام إن لم تؤكد توفره.`, hidden: (date: string) => `أُخفي ${date}.`, reason: (r: string) => `السبب: ${r}`, lastEdit: (t: string) => `آخر تعديل ${t}.`, stats: (v: number, c: number) => `المشاهدات ${v} · التواصل ${c}` },
     searchPlaceholder: 'ابحث في إعلاناتك',
     options: 'خيارات أخرى',
+    /* أزرار الصف السريعة (قرار 11 وقاموس 0.4.1: الفعل باسمه في كل مكان). */
+    quick: { complete: 'أكمل الإعلان', resend: 'عدّل وأعد الإرسال', quickUpdate: 'تحديث سريع', confirm: 'أكّد التوفر', republish: 'أعد النشر', resume: 'أعد الإظهار' },
+    editPendingReview: 'تعديل قيد المراجعة',
+    actionsLabel: 'إجراءات إعلاناتي',
+    tabsLabel: 'تبويبات إعلاناتي',
+    startRows: { listings: 'إعلاناتك', contact: 'التواصل', views: 'المشاهدات' },
   },
   vendor: {
     title: 'بيانات المورد',
     body: 'تظهر على كل إعلاناتك.',
+    // R4-39: سياق أول مرة — لماذا يُسأل عن اسمه ونوعه قبل الإعلان.
+    bodyFirst: 'قبل أول إعلان: تظهر بياناتك على كل إعلاناتك.',
+    kindField: 'نوع المورد',
     nameField: 'الاسم المعروض',
     nameHelp: 'اسم نشاطك أو اسمك.',
     nameError: 'اكتب اسماً من حرفين على الأقل.',
@@ -289,6 +346,9 @@ export const MK = {
     inReview: 'قيد المراجعة',
     inReviewBody: 'نراجع الوثيقة، ونبلغك بالنتيجة.',
     verifiedBody: 'تظهر الشارة على كل إعلاناتك.',
+    badgeVerified: 'موثّق',
+    removePhoto: 'أزل الصورة',
+    addPhoto: 'أضف صورة الوثيقة',
     rejectedBanner: (reason: string) => `لم تُقبل الوثيقة: ${reason}.`,
   },
   quick: {
@@ -319,9 +379,9 @@ export const MK = {
     backEdit: 'ارجع للتعديل',
   },
   install: {
-    title: 'أضف Micro لشاشتك الرئيسية',
+    title: 'أضف مايكرو لشاشتك الرئيسية',
     body: 'لتصلك تنبيهات إعلاناتك.',
-    steps: ['اضغط زر المشاركة في أسفل Safari.', 'اختر "إضافة إلى الشاشة الرئيسية".', 'افتح Micro من الأيقونة الجديدة.'],
+    steps: ['اضغط زر المشاركة في أسفل Safari.', 'اختر "إضافة إلى الشاشة الرئيسية".', 'افتح مايكرو من الأيقونة الجديدة.'],
     androidNoPrompt: 'افتح قائمة المتصفح ⋮، ثم اختر "إضافة إلى الشاشة الرئيسية".',
     addNow: 'أضف الآن',
     notNow: 'ليس الآن',
@@ -343,6 +403,12 @@ export const MK = {
     change: 'غيّر',
     cityLabel: 'مدينة',
     whereProject: 'أين مشروعك؟',
+    /* ملخص المختار من مدينة (M-08/3) بقواعد العدد 10.6. */
+    oneArea: 'منطقة واحدة',
+    twoAreas: 'منطقتان',
+    nAreas: (n: number) => `${n} مناطق`,
+    selectedChips: 'الموقع المختار',
+    removeArea: (name: string) => `أزل ${name}`,
   },
   results: {
     title: 'النتائج',
@@ -362,6 +428,8 @@ export const MK = {
     marketEmpty: 'السوق في بدايته.',
     emptySub: (s: string) => `لا إعلانات في ${s} بعد.`,
     showAllOf: (c: string) => `اعرض كل ${c}`,
+    browseOtherCats: 'تصفح أقساماً أخرى',
+    clearSearch: 'امسح البحث',
     viewN: (n: number) => (n === 1 ? 'عرض إعلان واحد' : n === 2 ? 'عرض إعلانين' : n <= 10 ? `عرض ${n} إعلانات` : `عرض ${n} إعلاناً`),
     noResultsBtn: 'لا نتائج',
     viewResults: 'عرض النتائج',
@@ -370,7 +438,7 @@ export const MK = {
     hideAll: 'اعرض أقل',
     supplierTitle: (name: string) => `إعلانات ${name}`,
   },
-  more: { options: 'خيارات أخرى' },
+  more: { options: 'خيارات أخرى', share: 'شارك' },
 } as const;
 
 /* ── تطبيع البحث (M-16: أ إ آ ا، ة ه، ى ي، بلا تشكيل، والرقمان متكافئان) ── */
@@ -464,13 +532,18 @@ export function categoryIcon(id: string, size: 14 | 16 | 20 | 24 = 24): ReactNod
 /* ── ساعة الإعلان: رتبة الوقت للترتيب وفلتر النشر ── */
 const RECENT_ORDER: readonly string[] = ['الآن', 'منذ دقيقة', 'منذ ساعة', 'منذ ساعتين', 'منذ 3 ساعات', 'منذ 4 ساعات', 'منذ 5 ساعات', 'منذ 6 ساعات'];
 
-function postedRank(postedAt: string): number {
+/** R4-37: رتبة الوقت نسبياً (الأحدث أصغر) — مرتبة «إعلاناتي» الزمني
+ * نفسه الذي ترتب به شبكة «أحدث الإعلانات»، مرصودة للشاشات. */
+export function postedRank(postedAt: string): number {
   const r = RECENT_ORDER.indexOf(postedAt);
   if (r >= 0) return r;
   if (postedAt === 'أمس') return 10;
   if (postedAt.startsWith('منذ يومين')) return 11;
-  const days = Number.parseInt(postedAt.replace(/[^\d]/g, ''), 10);
-  if (postedAt.includes('يوم') && Number.isFinite(days)) return 10 + days;
+  const days = Number.parseInt(postedAt.replace(/[^٠-٩0-9]/g, ''), 10);
+  // R4-37: «يوم» و«يوماً» و«يومين» والجمع «أيام» كلها أيام النسب
+  // (كان الجمع «منذ 4 أيام» يسقط إلى خانة التواريخ 30 فيتقدم عليها ما
+  // هو أقدم منه) — والأرقام العربية تُقرأ أيضاً.
+  if ((postedAt.includes('يوم') || postedAt.includes('أيام')) && Number.isFinite(days)) return 10 + days;
   if (postedAt.includes('أسبوع')) return 20;
   if (postedAt.includes('شهر')) return 32;
   return 30; // تاريخ
@@ -599,6 +672,9 @@ export function cardTagIcon(kind: 'used' | 'jordan' | 'unavailable' | 'busy' | '
     case 'jordan': return <MadeInJordanIcon size={14} />;
     case 'unavailable':
     case 'busy': return <ProhibitIcon size={14} />;
+    // R2-D6: وسم «إعلانك» أيقونة ملكية محايدة — الزائد «+» إشارة إضافة
+    // على وسم يعني «هذا إعلانك منشور» فيوحي بأن هنا زر إضافة.
+    case 'mine': return <ListingsIcon size={14} />;
     default: return <AddIcon size={14} />;
   }
 }
@@ -621,14 +697,14 @@ export function isJordanianPhone(p: string): boolean {
 
 /** رسالة واتساب الجاهزة (10.1 — بلهجة الكلام حرفياً). */
 export function whatsappMessage(l: MarketListing, qty?: { n: number; unit: string }): string {
-  const base = `مرحبا، شفت إعلانك "${l.title}" (الإعلان ${l.id}) على سوق Micro وحابب أستفسر عنه. https://micro.app/market/listing/${l.id}`;
+  const base = `مرحبا، شفت إعلانك "${l.title}" (الإعلان ${l.id}) على سوق مايكرو وحابب أستفسر عنه. https://micro.app/market/listing/${l.id}`;
   if (qty && qty.n > 0) return `${base} الكمية اللي بدي إياها تقريباً ${qty.n} ${qty.unit}.`;
   return base;
 }
 
 /** نص المشاركة (10.2). */
 export function shareText(l: MarketListing, priceLine: string): string {
-  return `${l.title}، ${priceLine}، على سوق Micro: https://micro.app/market/listing/${l.id}`;
+  return `${l.title}، ${priceLine}، على سوق مايكرو: https://micro.app/market/listing/${l.id}`;
 }
 
 /** ساعات التواصل نصاً (M-09: «السبت إلى الخميس، 9:00 ص إلى 5:00 م»). */
@@ -638,6 +714,29 @@ export function hoursText(l: MarketListing): string {
   const range = `${l.hours.from ?? ''} إلى ${l.hours.to ?? ''}`;
   if (days.length === 0) return range;
   return `${days[0]} إلى ${days[days.length - 1]}، ${range}`;
+}
+
+/** R4-36: تحليل وقت عربي إلى دقائق من منتصف الليل — يقبل «9:00 ص» و«5:00 م»
+ * و«21:30» و«9»، والأرقام العربية ٠-٩، ويرفض كل ما عداه بـnull — فمقارنة
+ * النطاق تصبح رقمية («9:00 ص إلى 5:00 م» نطاق صحيح لا مقارنة معجمية). */
+export function parseArabicTimeMinutes(text: string): number | null {
+  const t = text.trim().replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  const m = /^(\d{1,2})(?::(\d{1,2}))?\s*(ص|صباحاً|م|مساءً)?$/.exec(t);
+  if (!m) return null;
+  const h = Number(m[1]);
+  const min = m[2] !== undefined ? Number(m[2]) : 0;
+  const mer = m[3];
+  if (min > 59) return null;
+  if (mer === 'ص' || mer === 'صباحاً') {
+    if (h < 1 || h > 12) return null;
+    return (h === 12 ? 0 : h) * 60 + min;
+  }
+  if (mer === 'م' || mer === 'مساءً') {
+    if (h < 1 || h > 12) return null;
+    return (h === 12 ? 12 : h + 12) * 60 + min;
+  }
+  if (h > 23) return null;
+  return h * 60 + min;
 }
 
 /** «متاح الآن» أم «خارج ساعات التواصل» — ساعة المحاكاة 12:30. */
@@ -668,6 +767,22 @@ export function allSuppliers() {
 }
 
 export const MARKET_CATEGORY_LIST = MARKET_CATEGORIES;
+
+/* ── صور الإعلانات الحقيقية (الجزء 4 — MARKET-POLISH-R4) ──
+ * الملفات في ds/sim/public/market/{id}-{n}.webp (توليد المشهد، ≤800px
+ * و≤80KB للصورة، والمصدر في CREDITS.md في المجلد نفسه). الرابط عبر
+ * BASE_URL (النشر تحت مسار GitHub Pages الفرعي) فلا روابط خارجية وقت
+ * التشغيل. الإعلان photos:0 يبقى بلا صورة: بطاقته تعود لأيقونة قسمه
+ * (بديل المكتبة عند الفشل/الغياب)، وصفّه في إعلاناتي على الغلاف الرقمي،
+ * ومعرضه على البديل الرقمي. */
+export function marketPhotoUrl(listingId: string, n: number): string {
+  return `${import.meta.env.BASE_URL}market/${listingId}-${n}.webp`;
+}
+
+/** أول صورة الإعلان (البطاقات والغلاف)، أو undefined لمن photos: 0. */
+export function marketCoverUrl(l: MarketListing): string | undefined {
+  return l.photos > 0 ? marketPhotoUrl(l.id, 1) : undefined;
+}
 
 /* ── بطاقة الإعلان (2.1.1): بناء الدعائم من الإعلان ── */
 import { PriceTierIcon } from '@micro/ds';
@@ -700,6 +815,7 @@ export function marketCardProps(
   const props: ListingCardProps = {
     label: l.title,
     aspect: 'square',
+    image: marketCoverUrl(l),
     icon: categoryIcon(l.category, 24),
     supplier: marketSupplierById(l.supplierId)?.name,
     postedAt: opts.mini ? undefined : l.postedAt,

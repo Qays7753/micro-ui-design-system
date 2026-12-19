@@ -76,15 +76,31 @@ describe('طبقة بيانات التوصيل 3.3 — الحجوزات والس
     expect(BOOKINGS.filter((b) => !b.to?.mapLocation && !b.from.mapLocation).length).toBeGreaterThan(0);
   });
 
-  it('سائق جديد قيد المراجعة لا يظهر في الدليل (قرار 14)', () => {
+  it('سائق جديد قيد المراجعة لا يظهر في الدليل (قرار 14) — وعشرة سائقين بترتيب أرقامهم (قرار 76)', () => {
     const muhannad = driverById('D-1061');
     expect(muhannad.rating).toEqual({ isNew: true });
     expect(muhannad.status).toBe('pendingReview');
     expect(muhannad.submittedAt).toBeTruthy();
     const directory = directoryDrivers();
-    expect(directory.map((d) => d.id)).toEqual(['D-1042', 'D-1055']);
-    expect(BOOKING_DRIVERS.length).toBe(3);
-    expect(BOOKING_DRIVERS.map((d: BookingDriver) => d.id)).toEqual(['D-1042', 'D-1055', 'D-1061']);
+    // القرار 76: عشرة رجال — الموقوف (D-1068) والجديد (D-1061) خارج الدليل
+    // والباقي الثمانية المستقبِلون بترتيب أرقامهم.
+    expect(directory.map((d) => d.id)).toEqual(
+      ['D-1042', 'D-1047', 'D-1050', 'D-1053', 'D-1055', 'D-1058', 'D-1064', 'D-1072'],
+    );
+    expect(BOOKING_DRIVERS.length).toBe(10);
+    expect(BOOKING_DRIVERS.map((d: BookingDriver) => d.id)).toEqual(
+      ['D-1042', 'D-1047', 'D-1050', 'D-1053', 'D-1055', 'D-1058', 'D-1061', 'D-1064', 'D-1068', 'D-1072'],
+    );
+    // تنوّع القرار 76: أربعة أنواع مركبات، وواحد موقوف بخط ثابت، وواحد بلا تقييم.
+    expect(new Set(BOOKING_DRIVERS.map((d: BookingDriver) => d.vehicle.kind)).size).toBe(4);
+    expect(BOOKING_DRIVERS.filter((d: BookingDriver) => d.status === 'paused').map((d: BookingDriver) => d.id)).toEqual(['D-1068']);
+    expect(BOOKING_DRIVERS.filter((d: BookingDriver) => 'isNew' in d.rating).map((d: BookingDriver) => d.id)).toEqual(['D-1061']);
+    const rated = BOOKING_DRIVERS.filter(
+      (d: BookingDriver): d is BookingDriver & { rating: { value: number; count: number; deliveries: number } } =>
+        !('isNew' in d.rating),
+    );
+    expect(rated.length).toBe(9);
+    expect(rated.every((d) => d.rating.value >= 3.9 && d.rating.value <= 4.9)).toBe(true);
   });
 
   it('يوم كامل واحد على الأقل بتسمياته الخاصة', () => {

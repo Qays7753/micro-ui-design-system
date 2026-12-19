@@ -3,6 +3,7 @@ import { describe, expect, it, afterEach, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ar } from '../../i18n/ar';
+import { ClearIcon, CloseIcon } from '../../icons';
 import { ContextBar } from './ContextBar';
 import { ContextBarStates } from './ContextBar.states';
 
@@ -325,6 +326,54 @@ describe('ContextBar title+search box (DESIGN-STANDARD-4.0 K1.2/K1.3, A4)', () =
     expect(onRecentRemove).toHaveBeenCalledWith('فستان');
   });
 
+  it('R2-S5: the recents carry their section header «عمليات البحث الأخيرة» (caption-strong, text-secondary) above the rows — and the row delete is the calm Phosphor X, not the field\'s x-circle', async () => {
+    const onRecentRemove = vi.fn();
+    const { container } = render(
+      <ContextBar
+        label="المالية"
+        search={search}
+        recent={['سلمى']}
+        onRecentRemove={onRecentRemove}
+      />,
+    );
+    const box = container.querySelector('.mds-context-bar-box') as HTMLButtonElement;
+    fireEvent.pointerDown(box, { pointerId: 21 });
+      fireEvent.pointerUp(box, { pointerId: 21 });
+    /* The header names the rows: the FIRST child of the recents block,
+       above every row — a record list, never a nameless «result». */
+    const recentBlock = container.querySelector('.mds-context-bar-recent') as HTMLElement;
+    const rows = container.querySelectorAll('.mds-context-bar-recent-row');
+    const title = container.querySelector('.mds-context-bar-recent-title') as HTMLElement;
+    expect([...recentBlock.children].indexOf(title)).toBe(0);
+    expect([...recentBlock.children].indexOf(rows[0])).toBe(1);
+    expect(title.textContent).toBe('عمليات البحث الأخيرة');
+    /* The library's small section-header style: the caption-strong
+       quartet (the mds-type-caption-strong class) painted in
+       text-secondary. */
+    expect(title.className).toContain('mds-type-caption-strong');
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    expect(css).toMatch(/\.mds-context-bar-recent-title\s*\{[^}]*--mds-color-text-secondary/);
+    /* The row delete is the calm X: the icon path is Phosphor x
+       (CloseIcon), NOT the field's own x-circle fill (ClearIcon) — the
+       pressed floor stays the same rule — and the SR label names the row
+       it removes (not the field's «امسح البحث»). */
+    const remove = rows[0].querySelector('.mds-context-bar-recent-remove') as HTMLButtonElement;
+    const removePath = remove.querySelector('path')?.getAttribute('d') ?? '';
+    const { container: closeC } = render(<CloseIcon size={20} />);
+    expect(removePath).toBe(closeC.querySelector('path')?.getAttribute('d') ?? null);
+    const { container: clearC } = render(<ClearIcon size={20} />);
+    expect(removePath === (clearC.querySelector('path')?.getAttribute('d') ?? '')).toBe(false);
+    expect(remove.getAttribute('aria-label')).toBe('إزالة «سلمى» من عمليات البحث الأخيرة');
+    /* The lighter glyph keeps the full touch floor (size.touch-min) and
+       the pressed state (surface-pressed) — the light delete, not a
+       smaller one. */
+    expect(css).toMatch(/\.mds-context-bar-recent-remove\s*\{[^}]*min-width: var\(--mds-size-touch-min\)/);
+    expect(css).toMatch(/\.mds-context-bar-recent-remove\s*\{[^}]*min-height: var\(--mds-size-touch-min\)/);
+    fireEvent.pointerDown(remove, { pointerId: 21 });
+      fireEvent.pointerUp(remove, { pointerId: 21 });
+    expect(onRecentRemove).toHaveBeenCalledWith('سلمى');
+  });
+
   it('K1.3: the applied row shows the filtered screen — «بحث: {النص}» with the clear', async () => {
     const onClearApplied = vi.fn();
     const { container } = render(
@@ -488,5 +537,210 @@ describe('81 (DIAGNOSIS): the account box in the sub bar\'s start slot at 200%',
     // DOM order: the start slot paints BEFORE the center — an overflowing
     // child would be covered by it; with the touch floor it never overflows.
     expect(start.compareDocumentPosition(center) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
+describe('138 (مراجعة الهاتف): the bare title keeps its flex basis and the box its touch floor', () => {
+  it('the bare title carries the flex trio — one-line basis, longest-word floor, slot ceiling', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    // before #138 the base name rule's min-width: 0 gave the CENTER a ~0
+    // flex basis: on 390@100% the sub bar measured the switcher at 158px
+    // and the title at 39px — «كل الأقسام» cut to «كل/الأقسـ» with no «…».
+    // the trio: width: max-content (basis = its one line), min-width:
+    // min-content (floor = the longest word), max-width: 100% (ceiling =
+    // the slot) — a tight bar wraps the title to two readable lines and
+    // the deficit lands on the start slot's switcher (its ellipsis and
+    // its 48 floor are #81's own).
+    expect(css).toMatch(/\.mds-context-bar-name--bare\s*\{[^}]*width:\s*max-content/s);
+    expect(css).toMatch(/\.mds-context-bar-name--bare\s*\{[^}]*min-width:\s*min-content/s);
+    expect(css).toMatch(/\.mds-context-bar-name--bare\s*\{[^}]*max-width:\s*100%/s);
+  });
+
+  it('the search box floors its WIDTH at size.touch-min — the same 48 as the switcher (#81)', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    // at 200% on the narrow phones the end tiles squeezed the box to
+    // 35-43px wide — under the touch minimum and under its own #81
+    // principle («the box floors at the touch minimum»).
+    expect(css).toMatch(/\.mds-context-bar-box\s*\{[^}]*min-width:\s*var\(--mds-size-touch-min\)/s);
+  });
+
+  it('the base name rule keeps min-width: 0 — the BOX variant stays freely shrinkable inside its own pill', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    // the floor belongs to the BARE title alone; the search pill's name
+    // keeps the legacy shrink (the pill is the crop context there).
+    expect(css).toMatch(/\.mds-context-bar-name\s*\{[^}]*min-width:\s*0/s);
+  });
+});
+
+describe('138 (تكملة): the box name is ONE LINE then «…» — K1.2\'s own crop inside the pill', () => {
+  it('the box-scoped name rule carries the honest ellipsis trio, not the bare title\'s clamp', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    // movements «الحركات» on 390@130%: the pill sat on its 48 floor and
+    // the single wide word was cut 41px mid-glyph with no «…» — the clamp
+    // belongs to the BARE title; inside the pill the name is one line
+    // then «…» (K1.2's own words).
+    expect(css).toMatch(/\.mds-context-bar-box \.mds-context-bar-name\s*\{[^}]*white-space:\s*nowrap/s);
+    expect(css).toMatch(/\.mds-context-bar-box \.mds-context-bar-name\s*\{[^}]*text-overflow:\s*ellipsis/s);
+  });
+});
+
+describe('العين الجديدة — ContextBar: العدسة الدائمة والستارة المتلاشية والزر الواحد والإرشاد الأولي (R2-S1/R2-S2/R2-S3/R4-3)', () => {
+  const search = {
+    onOpen: vi.fn(),
+    onQueryChange: vi.fn(),
+    onSubmit: vi.fn(),
+    onCancel: vi.fn(),
+  };
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    search.onOpen.mockClear();
+    search.onQueryChange.mockClear();
+    search.onSubmit.mockClear();
+    search.onCancel.mockClear();
+    delete (globalThis as { ResizeObserver?: unknown }).ResizeObserver;
+  });
+
+  /* A stub RO that hands the component's own check() back to the test. */
+  const installRO = () => {
+    const holders: { cb: () => void }[] = [];
+    class RO {
+      cb: () => void;
+      constructor(cb: () => void) {
+        this.cb = cb;
+        holders.push(this as unknown as { cb: () => void });
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+    (globalThis as { ResizeObserver?: unknown }).ResizeObserver = RO;
+    return () => {
+      holders[holders.length - 1]?.cb();
+    };
+  };
+
+  const measure = (el: HTMLElement, clientWidth: number, scrollWidth: number) => {
+    Object.defineProperty(el, 'clientWidth', { value: clientWidth, configurable: true });
+    Object.defineProperty(el, 'scrollWidth', { value: scrollWidth, configurable: true });
+  };
+
+  it('R2-S1: the lens is PERMANENT on a short name — no floor-measured hiding (the box keeps its lens with «الطلبات»)', () => {
+    // The old rule hid the lens whenever the name's own drawn width fell
+    // under size.row-text-min-width (96) — a floor meant for ROW TEXT, so
+    // «الطلبات» ≈46px lost its lens on every screen (the reviewer measured
+    // the hide class live on all bars). The new contract: no truncation
+    // (scrollWidth ≤ clientWidth) → the lens stays.
+    const trigger = installRO();
+    const { container } = render(<ContextBar label="الطلبات" search={search} />);
+    const name = container.querySelector('.mds-context-bar-name') as HTMLElement;
+    const box = container.querySelector('.mds-context-bar-box') as HTMLElement;
+    // a short name with room: no squeeze → the lens paints
+    measure(name, 46, 46);
+    act(() => trigger?.());
+    expect(box.className).not.toContain('mds-context-bar-box--icon-hidden');
+    expect(box.querySelector('svg')).not.toBeNull();
+    // the row-text floor is gone from the measure: the name under 96px
+    // KEEPS the lens (the old code hid it here).
+    expect(box.getAttribute('aria-label')).toBe('الطلبات');
+  });
+
+  it('R2-S1: the lens hides only under REAL squeeze (scrollWidth > clientWidth) and returns with hysteresis (icon 20 + button-icon-gap 8)', () => {
+    const trigger = installRO();
+    const { container } = render(<ContextBar label="الطلبات" search={search} />);
+    const name = container.querySelector('.mds-context-bar-name') as HTMLElement;
+    const box = container.querySelector('.mds-context-bar-box') as HTMLElement;
+    // 200% squeeze: the name is truncated → the lens gives its space back
+    measure(name, 40, 68);
+    act(() => trigger?.());
+    expect(box.className).toContain('mds-context-bar-box--icon-hidden');
+    // the freed icon space relaxes the squeeze but not past the icon's own
+    // footprint (slack 27 < 28): still hidden — the swap cannot oscillate
+    measure(name, 95, 68);
+    act(() => trigger?.());
+    expect(box.className).toContain('mds-context-bar-box--icon-hidden');
+    // full recovery (slack ≥ icon 20 + gap 8): the lens returns
+    measure(name, 100, 68);
+    act(() => trigger?.());
+    expect(box.className).not.toContain('mds-context-bar-box--icon-hidden');
+  });
+
+  it('R2-S1: the squeeze measure reads scrollWidth vs clientWidth — never the row-text floor (token size.row-text-min-width is row text\'s, not the bar name\'s)', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    // the CSS keeps the hide class for the squeeze contract; the tsx
+    // measure carries the hysteresis thresholds
+    const tsx = readFileSync(join(__dirname, 'ContextBar.tsx'), 'utf8');
+    expect(tsx).toContain("getToken('layout.button-icon-gap')");
+    expect(tsx).not.toContain("getToken('size.row-text-min-width')");
+    expect(css).toContain('.mds-context-bar-box--icon-hidden svg');
+  });
+
+  it('R2-S2: the scrim FADES in and out on the motion ladder — never the one-frame pop', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    // in: motion.duration-xs on ease-micro; out: motion.exit.xs on
+    // ease-exit while the field reverses its clip (the closing class)
+    expect(css).toMatch(/\.mds-context-bar-scrim\s*\{[^}]*animation:\s*mds-context-bar-scrim-in\s+var\(--mds-motion-duration-xs\)\s+var\(--mds-motion-ease-micro\)/s);
+    expect(css).toMatch(/\.mds-context-bar--closing \.mds-context-bar-scrim\s*\{[^}]*animation:\s*mds-context-bar-scrim-out\s+var\(--mds-motion-exit-xs\)\s+var\(--mds-motion-ease-exit\)/s);
+  });
+
+  it('R2-S2: the closing class rides the root during the field\'s clip reversal', async () => {
+    const { container } = render(
+      <ContextBar label="الطلبات" search={search} leading={<span>S</span>} trailing={<span>N</span>} />,
+    );
+    const box = container.querySelector('.mds-context-bar-box') as HTMLElement;
+    fireEvent.pointerDown(box, { pointerId: 21 });
+    fireEvent.pointerUp(box, { pointerId: 21 });
+    await waitFor(() => expect(container.querySelector('.mds-context-bar--searching')).not.toBeNull());
+    // back press starts the closing phase: --closing rides the root and the
+    // scrim stays mounted to ride its own exit fade
+    const back = container.querySelector('.mds-context-bar-back') as HTMLElement;
+    fireEvent.pointerDown(back, { pointerId: 21 });
+    fireEvent.pointerUp(back, { pointerId: 21 });
+    await waitFor(() => expect(container.querySelector('.mds-context-bar--closing')).not.toBeNull());
+    expect(container.querySelector('.mds-context-bar-scrim')).not.toBeNull();
+  });
+
+  it('R2-S3: the engine\'s own search ✕ is muted — one clear control per action', () => {
+    const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
+    expect(css).toMatch(
+      /\.mds-context-bar-input::-webkit-search-cancel-button\s*,\s*\n[^}]*-webkit-appearance:\s*none/s,
+    );
+    // and the library's own clear still exists (the 48-floor button)
+    expect(css).toMatch(/\.mds-context-bar-clear\s*\{/);
+  });
+
+  it('R4-3: the first open with nothing to show is a GUIDANCE LINE, never a wordless dark scrim', async () => {
+    const { container } = render(
+      <ContextBar label="الطلبات" search={search} leading={<span>S</span>} trailing={<span>N</span>} />,
+    );
+    const box = container.querySelector('.mds-context-bar-box') as HTMLElement;
+    fireEvent.pointerDown(box, { pointerId: 21 });
+    fireEvent.pointerUp(box, { pointerId: 21 });
+    await waitFor(() => expect(container.querySelector('.mds-context-bar--searching')).not.toBeNull());
+    // idle + no results + no recents → the guidance line names the screen
+    const hint = container.querySelector('.mds-context-bar-panel .mds-context-bar-state');
+    expect(hint).not.toBeNull();
+    expect(hint?.textContent).toContain('اكتب للبحث في الطلبات');
+  });
+
+  it('R4-3: real content replaces the guidance line — recents and results take the area', async () => {
+    const { container } = render(
+      <ContextBar
+        label="الطلبات"
+        search={search}
+        recent={['سلمى']}
+        results={<div data-testid="results">R</div>}
+        leading={<span>S</span>}
+        trailing={<span>N</span>}
+      />,
+    );
+    const box = container.querySelector('.mds-context-bar-box') as HTMLElement;
+    fireEvent.pointerDown(box, { pointerId: 21 });
+    fireEvent.pointerUp(box, { pointerId: 21 });
+    await waitFor(() => expect(container.querySelector('.mds-context-bar--searching')).not.toBeNull());
+    // with recents + results present the idle guidance is gone
+    expect(container.querySelector('.mds-context-bar-recent')).not.toBeNull();
+    expect(container.querySelectorAll('.mds-context-bar-panel .mds-context-bar-state').length).toBe(0);
+    expect(container.querySelector('[data-testid="results"]')).not.toBeNull();
   });
 });

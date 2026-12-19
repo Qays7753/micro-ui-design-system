@@ -88,13 +88,20 @@
    time's one line are preserved exactly, never truncated. At normal
    widths real end columns (value + time) sit far below half the row:
    the cap binds only the pathological line the diagnosis warned
-   about. */
+   about.
+   #144 (مراجعة الهاتف): الحد الأدنى الصريح — السقف (50%) كان يقبض
+   «الحد الأدنى التلقائي» للخانة نفسه (اقتراح الحجم يُثبَّط بالسقف)،
+   ففي 320×200% قيمة «+145.750 د» (163px، nowrap) اقتُطعت داخل خانة
+   111px وخرجت عن حافة العرض بلا تمرير يسترجعها (RTL). الحد الصريح
+   min-content يرجع للقاعدة أصلها: سطر القيمة هو الأرضية، والسقف
+   يبقى للسطر الزائف الطويل وحده (حدّه الأدنى صغير). */
 .mds-object-row-end {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: var(--mds-layout-row-line-gap);
   flex-shrink: 0;
+  min-inline-size: min-content;
   max-inline-size: 50%;
 }
 
@@ -131,9 +138,18 @@
    parent) while the row's own inline padding absorbs the same 8px: the
    CONTENT box stays byte-identical — every child sits exactly where it
    was, only the painted highlight narrows. */
-.mds-object-row:active,
-.mds-object-row[data-pressed],
-.mds-object-row--pressed {
+/* R2-C5 = R4-30 (العين الجديدة؛ قرار المنسّق التنفيذي: «الصف غير
+   القابل للفتح: بلا سهم وبلا هيئة ضغط»): the component already emits
+   mds-object-row--passive for a row without onPress (a div, no
+   pressProps, and no arrow by construction), but the :active face below
+   still painted on it — a tap on a dead row answered with the pressed
+   surface and nothing else, so the driver-record rows that do not open
+   looked exactly like the one that does. The press rule now skips the
+   passive row entirely: the shape promises the behaviour, and a row
+   that opens nothing never promises opening. */
+.mds-object-row:not(.mds-object-row--passive):active,
+.mds-object-row:not(.mds-object-row--passive)[data-pressed],
+.mds-object-row:not(.mds-object-row--passive).mds-object-row--pressed {
   background-color: var(--mds-color-surface-pressed);
   border-radius: var(--mds-radius-sm);
   width: calc(100% - 2 * var(--mds-layout-pressed-row-inset));
@@ -188,6 +204,21 @@
    text-secondary (no mark box). */
 .mds-object-row--icon {
   min-height: var(--mds-size-row-plain);
+  /* القرار 75(أ): the divider lead this row hands its list surface —
+     the line starts after the 20 icon + its gap (at the text's own
+     start), never under the icon. */
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-20) + var(--mds-layout-row-gap)
+  );
+}
+
+/* القرار 75(أ): the mark row's divider lead — the line starts after
+   the 44 EntityMark + its gap (the row-divider-inset token pair's mark
+   value), at the text's own start. */
+.mds-object-row--mark {
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)
+  );
 }
 
 .mds-object-row-icon {
