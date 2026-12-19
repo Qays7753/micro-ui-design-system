@@ -24,7 +24,7 @@ def convert(png: Path) -> tuple[Path, int, int]:
     webp = OUT / (png.stem + ".webp")
     img = Image.open(png).convert("RGB")
     img.thumbnail((MAX_EDGE, MAX_EDGE), Image.LANCZOS)
-    for q in (80, 72, 64, 56, 48, 40):
+    for q in (80, 72, 64, 56, 48, 40, 36, 32, 28):
         img.save(webp, "WEBP", quality=q, method=6)
         size = webp.stat().st_size
         if size <= MAX_BYTES:

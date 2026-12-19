@@ -12,13 +12,9 @@ NO = ("completely plain unprinted surfaces, no words, no letters, no numbers, "
       "no logos, no brand marks")
 
 REGEN = {
-    "20945-1": "Professional product photography, a plain wooden crate filled with glossy brown Medjool dates, a sunlit Jordan Valley date palm farm softly blurred in the background, " + NO,
-    "20945-4": "Professional product photography, clusters of ripe brown dates still on a palm frond in warm Jordan Valley sunlight, " + NO,
-    "20946-1": "Professional product photography, plain dark green metal olive oil tins lined on a stone terrace with ancient olive trees in the background, " + NO,
-    "20946-2": "Professional product photography, one plain dark green olive oil tin beside a ceramic bowl of fresh green olives on a rustic wooden table, " + NO,
-    "20946-3": "Professional product photography, rustic stone olive press with a plain tin of golden olive oil, old Ajloun village stone buildings in the background, " + NO,
-    "20947-1": "Professional product photography, a stainless steel double-deck commercial bakery oven standing in a small empty bakery, " + NO,
-    "20947-3": "Professional product photography, close-up of plain round control knobs and dials on a stainless steel bakery oven, " + NO,
+    "20955-2": "Professional wholesale product photography, an open plain kraft carton filled with soft white tissue packs in completely plain blank white paper wrappers, storeroom shelf, " + NO,
+    "20956-1": "Professional wholesale product photography, an open plain unprinted carton with a plain black box of nitrile gloves and a few loose black gloves beside it on a worktop, " + NO,
+    "20957-2": "Professional food photography, clear transparent cellophane gift bags with gold bases filled with golden maamoul sweets, sealed with plain unmarked ribbon on a bakery counter, " + NO,
 }
 
 for name, prompt in REGEN.items():
