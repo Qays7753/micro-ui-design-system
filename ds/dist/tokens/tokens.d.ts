@@ -391,6 +391,7 @@ export declare const tokens: {
         readonly "row-min-width": 288;
         readonly "tile-min-width": 158;
         readonly "tile-max-width": 354;
+        readonly "tile-grid-stack-max": "13rem";
         readonly "textfield-min-width": 160;
         readonly "switcher-min-width": 120;
         readonly "tab-item-max-width": 120;

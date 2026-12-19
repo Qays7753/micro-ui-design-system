@@ -386,6 +386,7 @@
   --mds-size-row-min-width: 288px;
   --mds-size-tile-min-width: 158px;
   --mds-size-tile-max-width: 354px;
+  --mds-size-tile-grid-stack-max: 13rem;
   --mds-size-textfield-min-width: 160px;
   --mds-size-switcher-min-width: 120px;
   --mds-size-tab-item-max-width: 120px;
