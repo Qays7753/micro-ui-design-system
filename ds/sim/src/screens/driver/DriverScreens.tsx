@@ -669,7 +669,7 @@ export function DriverMineScreen() {
     const left = docDaysLeft(doc);
     if (left < 0) return <StatusBadge tone="problem" label="منتهية" />;
     if (left <= 30) return <StatusBadge tone="waiting" label={`تنتهي بعد ${arabicCount(left, { one: 'يوم', two: 'يومين', few: 'أيام', many: 'يوماً' })}`} />;
-    return <span className="sim-object-row-caption-inline">{`تنتهي ${dateDisplay(doc.expiresOn.split('T')[0]!)}`}</span>;
+    return <span className="sim-object-row-caption-inline">{`تنتهي `}<IsolatedText text={dateDisplay(doc.expiresOn.split('T')[0]!)!} /></span>;
   };
 
   return (
@@ -718,7 +718,8 @@ export function DriverMineScreen() {
               {' · '}
               {driver && !('isNew' in driver.rating) ? (
                 <>
-                  <RatingDisplay value={driver.rating.value} /> {`${driver.rating.value.toFixed(1)} (${driver.rating.count})`}
+                  <RatingDisplay value={driver.rating.value} />{' '}
+                  <IsolatedText text={`${driver.rating.value.toFixed(1)} (${driver.rating.count})`} />
                 </>
               ) : (
                 'سائق جديد'
@@ -756,9 +757,15 @@ export function DriverMineScreen() {
             leading={<PriceTierIcon />}
             label="أسعاري"
             caption={
-              state.driverPrices.inside != null
-                ? `داخل ${driver.home.governorate} ${moneyText(state.driverPrices.inside)} د و${state.driverPrices.rows.length} طرق`
-                : `${state.driverPrices.rows.length} طرق`
+              state.driverPrices.inside != null ? (
+                <>
+                  {`داخل ${driver.home.governorate} `}
+                  <IsolatedText text={`${moneyText(state.driverPrices.inside)} د`} />
+                  {` و${state.driverPrices.rows.length} طرق`}
+                </>
+              ) : (
+                `${state.driverPrices.rows.length} طرق`
+              )
             }
             onPress={() => dispatch({ type: 'ui/navigate', screen: 'driverPrices', kind: 'forward' })}
           />
