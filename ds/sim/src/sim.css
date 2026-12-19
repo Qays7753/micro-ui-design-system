@@ -1523,10 +1523,20 @@ button.sim-later--tap {
  * تراكوتا. */
 .sim-ord-day-head {
   display: flex;
+  /* قاعدة الخط الكبير الموثقة (الدفعة «بخط 200% تنكسر لسطرين ويزيد
+     الارتفاع»): عند 200% لا يسع الرأس الواحد النقطة والكلمة والعدد
+     والشارة معاً، فينكسر الصف بدل أن يفيض خارج الشاشة (كانت الشارة
+     تصل إلى −10px وتوسّع الصفحة 370 من 360 — فحص 13.1). */
+  flex-wrap: wrap;
   align-items: baseline;
   gap: var(--mds-space-8);
   padding-block: var(--mds-space-4);
   margin-block-start: var(--mds-layout-section-to-section);
+}
+
+/* النقطة لا تنكمش (كانت تُعصر إلى صفر عرض كعنصر flex في الصف الممتلئ) */
+.sim-ord-day-head .sim-today-dot {
+  flex: none;
 }
 
 .sim-ord-day-head__date {

@@ -663,13 +663,16 @@ def main():
             # اليوم فصاعدًا.
             a.tap('.mds-tab-bar button:has-text("الطلبات")', "تبويب الطلبات")
             time.sleep(0.5)  # الطبقة الخارجة (المالية وبطلها) تُرفع بعد 120
-            # S2 (L6): سطر «اليوم» — نقطة «الآن» بالتراكوتا والتسمية والعدد
-            # وشارة المتأخرين، بلا بطاقة داكنة (القرار 3). العد في الطبقة
-            # الحية وحدها (الخارجة تحمل بطل المالية أثناء اللفح).
+            # القرار 75(د): سطر «اليوم» مدموج في رأس قسم اليوم المختار تحت
+            # التقويم — النقطة وكلمة «اليوم» والعدد وشارة المتأخرين في
+            # الرأس، بلا سطر منفصل فوق التقويم وبلا بطاقة داكنة (القرار
+            # 3). العد في الطبقة الحية وحدها (الخارجة تُرفع بعد اللفح).
             live = ".sim-screen-layer:not(.sim-screen-layer--leaving) "
-            a.record("الطلبات", "سطر «اليوم» (L6)",
-                     f"السطر: نقطة + تسمية ({page.locator(live + '.sim-today-dot').count()}) وبلا بطاقة داكنة",
-                     a.has("طلبات اليوم") and page.locator(live + ".sim-today-dot").count() == 1
+            a.record("الطلبات", "رأس قسم اليوم المدمج (L6)",
+                     f"الرأس: نقطة + «اليوم» + العدد ({page.locator(live + '.sim-today-dot').count()}) وبلا سطر منفصل",
+                     page.locator(live + '.sim-ord-day-head[data-ds-signal-line="l6-today"]').count() == 1
+                     and page.locator(live + ".sim-today-dot").count() == 1
+                     and page.locator(live + '.sim-ord-day-head__today:has-text("اليوم")').count() == 1
                      and page.locator(live + ".mds-hero-surface").count() == 0)
             # S2 (P6.1): صف الأفعال — زرّان لا بلاطات زوج (مهجور N4).
             a.record("الطلبات", "صف الأفعال (P6.1)",

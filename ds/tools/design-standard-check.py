@@ -571,7 +571,10 @@ PROBE_JS = r"""
   // K2.4 (القرار 17): صف اقتراحات «اسأل مايكرو» موضع إشارة واحداً —
   // الأزرار الثلاثة/الأربعة كلها brand-signal-tint كقناة واحدة تحت
   // آخر جواب، لا أربعة مواضع (نمط تجميع الرسوم وعلامة الفراغ نفسه).
-  const ASK_SUGGESTIONS = '.mds-ask-suggestions';
+  // القرار 75(ز1): مركز الاقتراحات الثاني فوق مربع الكتابة في المنطقة
+  // العائمة (المحادثة الفارغة) — القناة نفسها بقلمها نفسه، فالتجميع
+  // نفسه: حتى 4 أزرار tint موضع واحد.
+  const ASK_SUGGESTIONS = '.mds-ask-suggestions, .mds-ask-panel-suggestions';
   const UNIT_GROUP = CHART_ROOTS + ', .mds-empty-state-mark, ' + L6_TODAY + ', ' + ASK_SUGGESTIONS;
 
   const out = {};
