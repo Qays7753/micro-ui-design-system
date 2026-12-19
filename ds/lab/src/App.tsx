@@ -4887,6 +4887,60 @@ export function App() {
               />
             </Surface>
           </div>
+          {/* القرار 78(ج) (19/12/2026، بعد مراجعة 0.17.5 على هاتف المالك):
+              الخط الشعري بين الصفوف في كل قوائم المكتبة — لا في
+              Surface density="list" وحده. حديقة القياس قائمة عارية بلا
+              سطح أصلاً: صفان بعلامة EntityMark (الخط يبدأ بعد العلامة
+              عند بداية النص: 16 + 44 + 12) ثم صف ثالث أجرد (بلا علامة —
+              الخط يبدأ عند نصه هو: 16) — لا خط فوق الأول ولا خط بعد
+              الأخير. المسبار يقيس ::before محركين بخطي 100/200%. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">القرار 78ج — الخط الرفيع في قائمة بلا سطح (يبدأ بعد علامة الصف، ولا خط بعد آخر صف)</span>
+            <div data-ds-check="list-divider-78">
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leading={<EntityMark value={t('row.sampleTitle')} />}
+                value={<Money value="1,245.750" />}
+                onPress={() => setObjectOpen(true)}
+              />
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leading={<EntityMark value={t('row.sampleTitle')} />}
+                value={<Money value="980" />}
+                onPress={() => setObjectOpen(true)}
+              />
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                value="1,250"
+                onPress={() => setObjectOpen(true)}
+              />
+            </div>
+          </div>
+          {/* (ج) تابع — نمط «القادمة» نفسه: صفوف ObjectRow داخل Surface
+              عادية (بلا density="list") كما تلفها AgendaList — القاعدة
+              المشتركة الجديدة هي التي ترسم لها الخط، لا قاعدة السطح. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">القرار 78ج — نفس الصفوف داخل Surface عادية (نمط «القادمة»)</span>
+            <Surface data-ds-check="list-divider-78-surface">
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leading={<EntityMark value={t('row.sampleTitle')} />}
+                value={<Money value="1,245.750" />}
+                onPress={() => setObjectOpen(true)}
+              />
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leading={<EntityMark value={t('row.sampleTitle')} />}
+                value={<Money value="980" />}
+                onPress={() => setObjectOpen(true)}
+              />
+            </Surface>
+          </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">أطول تعليق — عيّنة 200%</span>
             <Surface>
