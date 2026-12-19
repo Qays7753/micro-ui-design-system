@@ -455,3 +455,67 @@
     transition: none;
   }
 }
+
+/* ============================================================
+ * البند 157 (القرار 73أ — مرجع samsung-calendar): الطي المتتبع
+ * بالإصبع. The component does NOT own the gesture — the host
+ * passes collapseProgress (0..1) and the grid DRAWS it; the
+ * endpoints 0 and 1 render TODAY'S exact open and collapsed
+ * anatomy (the component branches them, so this section draws
+ * only the rungs BETWEEN). The fold ladder: the month's two
+ * EDGE rows fold first and the fold converges inward toward
+ * the selected day's week — the reference's own mid frame (13):
+ * the rows clip and fade from BOTH edges together, and the
+ * anchor week rises alone into the strip's own rung. Every
+ * value rides its token BY NAME; the row's rung is a local
+ * custom property the shapes and the rem gates define — the
+ * ladder itself never hardcodes a size. Nothing here moves on
+ * its own: the host's finger is the motion (reduced motion:
+ * the host jumps 0/1 and each state draws instantly — no
+ * keyframes, no timing, nothing internal).
+ * ========================================================== */
+
+/* The row's open rung, per shape: the circle/square month at
+   size.touch-min, and the plain strip at WeekStrip's own compact
+   44 from the same 22.5rem gate the plain cells read (below it
+   the 320 guard keeps touch-min). */
+.mds-month-grid--collapsing {
+  --mds-month-row-h: var(--mds-size-touch-min);
+}
+
+@media (min-width: 22.5rem) {
+  .mds-month-grid--collapsing.mds-month-grid--plain {
+    --mds-month-row-h: var(--mds-size-weekstrip-cell-44);
+  }
+}
+
+/* The folding row (0 < fold < 1): its block size rides the
+   remaining fraction of its own rung (a clip: the content keeps
+   its height and gets clipped from the fold — «تُقتطع»), and the
+   ink fades with it («وتتلاشى»). Rows that have NOT started
+   folding carry no class and no inline var: their min-height
+   keeps growing with the text exactly as at rest. */
+.mds-month-grid--collapsing .mds-month-week--folding {
+  block-size: calc(var(--mds-month-row-h) * (1 - var(--mds-month-fold)));
+  overflow: hidden;
+  opacity: calc(1 - var(--mds-month-fold));
+}
+
+/* The fully folded row: out of the layout and out of the tab
+   order (visibility) — no focusable ghost under the finger. */
+.mds-month-grid--collapsing .mds-month-week--folded {
+  block-size: 0;
+  visibility: hidden;
+}
+
+/* The anchor week keeps its seat and GROWS toward the collapsed
+   strip's own rung (size.weekstrip-cell-56) as the finger
+   advances. min-block-size, never block-size: the row only ever
+   grows here, and at the large font the content's own height
+   still wins below the rung — the anchor week never clips. */
+.mds-month-grid--collapsing .mds-month-week--anchor {
+  min-block-size: calc(
+    var(--mds-month-row-h) +
+    (var(--mds-size-weekstrip-cell-56) - var(--mds-month-row-h)) * var(--mds-month-progress)
+  );
+}

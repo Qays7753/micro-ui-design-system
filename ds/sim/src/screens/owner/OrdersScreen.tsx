@@ -35,6 +35,7 @@ import {
   AgendaList,
   Button,
   CalendarIcon,
+  CategoryStoreIcon,
   ConfirmSheet,
   IconButton,
   MonthGrid,
@@ -126,35 +127,53 @@ function useCollapseSwipe(onSetCollapsed: (next: boolean) => void) {
 }
 
 /** إيماءات شريط الشهر (مرجع Samsung — أمر المالك 19/12): قفل محور
- *  واحد لكل سحبة — عمودي يطوي/يفتح (73أ كما هو)، وأفقي ينقل شهراً
- *  باتجاه RTL الصحيح: السحب لليسار = الشهر التالي (ولليمين = السابق).
- *  Pointer Events وحدها (قاعدة المعيار: لا مكتبة إيماءات خارجية)،
- *  وtouch-action: pan-x على الشريط يحجز العمودي للمكوّن — الأفقي لا
- *  يجد تمريراً أفقياً ليستوله المتصفح فتصل الأحداث (كما وصلت القذفة
- *  العمودية بالدليل 73أ). عتبة 48 لمسةً صادقة، والقفل عند أول 10px
- *  يمنع تنفيذ الإيماءتين معاً. */
-function useStripGestures(onSetCollapsed: (next: boolean) => void, onMonthStep: (delta: 1 | -1) => void) {
-  const start = useRef<{ x: number; y: number; lastX: number; lastY: number; t: number; axis: 'v' | 'h' | null } | null>(null);
+ *  واحد لكل سحبة — عمودي يطوي/يفتح، وأفقي ينقل شهراً باتجاه RTL
+ *  الصحيح: السحب لليسار = الشهر التالي (ولليمين = السابق).
+ *  البند 157 (القرار 73أ + أمر المالك): الطي يتتبع الإصبع صفًّا صفًّا —
+ *  الشاشة تملك التقدم (onProgress 0..1) وتمرره لخيار collapseProgress
+ *  الرسمي في MonthGrid (الأول)، والالتقاط عند النهايتين عند الإفلات:
+ *  فوق منتصف المسافة يستكمل إلى الطي الكامل وتحته يعود مفتوحًا،
+ *  والانطلاق من الحالة الحالية (المطوي يبدأ سحبه من 1). Pointer
+ *  Events وحدها (لا مكتبة إيماءات)، وtouch-action: pan-x على الشريط
+ *  يحجز العمودي للمكوّن. عتبة الشهر 48 لمسةً صادقة، والقفل عند أول
+ *  10px يمنع تنفيذ الإيماءتين معاً. */
+const COLLAPSE_DRAG_RANGE = 160; /* بكسل سحب للطي الكامل — مسافة إصبع مريحة (المقياس بالرمز عند الحاجة) */
+function useStripGestures(
+  onSetCollapsed: (next: boolean) => void,
+  onMonthStep: (delta: 1 | -1) => void,
+  onProgress: (p: number | undefined) => void,
+  isCollapsed: () => boolean,
+) {
+  const start = useRef<{ x: number; y: number; lastX: number; lastY: number; t: number; axis: 'v' | 'h' | null; base: number } | null>(null);
   const settle = () => {
     const s = start.current;
     start.current = null;
-    if (!s || !s.axis) return;
-    const dt = performance.now() - s.t;
-    if (dt > 600) return;
-    if (s.axis === 'v') {
-      const dy = s.y - s.lastY; /* موجب = لأعلى */
-      if (Math.abs(dy) < 32) return;
-      if (dy > 0) onSetCollapsed(true);
-      else onSetCollapsed(false);
-    } else {
-      const dx = s.x - s.lastX; /* موجب = انتهى يسار البداية = التالي (RTL) */
-      if (Math.abs(dx) < 48) return;
-      onMonthStep(dx > 0 ? 1 : -1);
+    if (!s) return;
+    if (!s.axis) {
+      onProgress(undefined);
+      return;
     }
+    const dt = performance.now() - s.t;
+    if (s.axis === 'v') {
+      /* الالتقاط عند النهايتين: التقدم الحالي يقرر — فوق نصفه يطوي
+         كاملاً وتحته يعود مفتوحًا (بلا قفزة على الإفلات: المكوّن
+         يرسم النهاية نفسها التي تحت إصبع المستخدم). */
+      const dy = s.y - s.lastY; /* موجب = لأعلى = طي */
+      const target = dy > 0 ? s.base + dy / COLLAPSE_DRAG_RANGE : s.base + dy / COLLAPSE_DRAG_RANGE;
+      const next = Math.min(1, Math.max(0, target)) >= 0.5;
+      onProgress(undefined);
+      onSetCollapsed(next);
+      return;
+    }
+    onProgress(undefined);
+    if (dt > 600) return;
+    const dx = s.x - s.lastX; /* موجب = انتهى يسار البداية = التالي (RTL) */
+    if (Math.abs(dx) < 48) return;
+    onMonthStep(dx > 0 ? 1 : -1);
   };
   return {
     onPointerDown: (e: React.PointerEvent) => {
-      start.current = { x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, t: performance.now(), axis: null };
+      start.current = { x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, t: performance.now(), axis: null, base: isCollapsed() ? 1 : 0 };
     },
     onPointerMove: (e: React.PointerEvent) => {
       const s = start.current;
@@ -166,6 +185,12 @@ function useStripGestures(onSetCollapsed: (next: boolean) => void, onMonthStep: 
         const dx = Math.abs(e.clientX - s.x);
         if (dy > 10 && dy > dx) s.axis = 'v';
         else if (dx > 10 && dx > dy) s.axis = 'h';
+      }
+      if (s.axis === 'v') {
+        /* التتبع الحي: كل حركة إصبع تحدّث التقدم من نقطة البداية —
+           الشبكة تنطوي صفًّا صفًّا مع الإصبع (خيار الأول 157). */
+        const dy = s.y - e.clientY; /* موجب = لأعلى = اتجاه الطي */
+        onProgress(Math.min(1, Math.max(0, s.base + dy / COLLAPSE_DRAG_RANGE)));
       }
     },
     onPointerUp: () => {
@@ -284,6 +309,9 @@ export function OrdersScreen() {
       return false;
     }
   });
+  /* البند 157: تقدم الطي الحي أثناء السحب (undefined خارج السحب —
+     العقد الثنائي K3.2 كما هو للمقبض والقذفة). */
+  const [collapseProgress, setCollapseProgress] = useState<number | undefined>(undefined);
   useEffect(() => {
     try {
       window.localStorage.setItem('micro-sim:orders-collapse', monthCollapsed ? 'week' : 'month');
@@ -293,8 +321,14 @@ export function OrdersScreen() {
   }, [monthCollapsed]);
   const collapseSwipe = useCollapseSwipe(setMonthCollapsed);
   /* الشريط: الإيماءتان معاً (طي عمودي 73أ + نقل شهري أفقي RTL) —
-     منطقة القائمة تحته تبقى على الطي العمودي وحده (المقبض بديل). */
-  const stripGestures = useStripGestures(setMonthCollapsed, stepMonth);
+     منطقة القائمة تحته تبقى على الطي العمودي وحده (المقبض بديل).
+     البند 157: التقدم الحي يمرر لخيار collapseProgress في MonthGrid. */
+  const stripGestures = useStripGestures(
+    setMonthCollapsed,
+    stepMonth,
+    setCollapseProgress,
+    () => monthCollapsed,
+  );
   /* القرار 75(د) — مقاس الصف الأسبوعي المطوي بالقياس الحي: عند الطي
    * يعلق الشريط الأسبوعي ورأس اليوم تحته فوق القائمة، ورأس اليوم يحتاج
    * ارتفاع الشريط نفسه (متغير — الشبكة تُخفي الأسابيع بالقص). يُقاس
@@ -489,35 +523,35 @@ export function OrdersScreen() {
         data-month-collapsed={monthCollapsed || undefined}
         {...staggerRootAttrs(stagger)}
       >
-      {/* P6.1 (والقراران 4 و5): صف الأفعال — الأول أساسي بأيقونة plus،
-          والثاني وجهة ثانوية في نهاية الصف. على الأرضية مباشرة، يتمرر
-          مع المحتوى، ويلتف عند خط 200% (الأول فوق). فعل إنشاء الطلب في
-          هذا الصف وحده (L3 بند 2) — رابط اليوم الفارغ حُذف. */}
-      <div className="sim-actions-row" role="group" aria-label="إجراءات الطلبات">
-        <Button
-          variant="primary"
-          size="sm"
-          mode="canvas"
-          leading={<PlusIcon size={20} />}
-          aria-label={addOrderAria}
-          onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOrder' })}
-        >
-          {addOrderLabel}
-        </Button>
-        <Button
-          variant="secondary"
-          size="sm"
-          mode="canvas"
-          className="sim-actions-row__end"
-          onPress={() => dispatch({ type: 'ui/openSheet', id: 'products' })}
-        >
-          المنتجات
-        </Button>
-        {/* R4-5 + R2-A13 (العين الجديدة): في القائمة يجلس زر التبديل في صف
-            الأفعال نفسه في نهايته — لا صف كامل يتيم لأيقونة واحدة (في
-            التقويم يجلس في نهاية سطر المبدّل كما هو). */}
-        {view === 'list' ? switchToCalendar : null}
-      </div>
+      {/* القرار 77 (19/12/2026): في «الطلبات» صف الأفعال يُدمج في سطر
+          مبدّل الشهر — «أضف طلباً لليوم» زر + بأيقونة (aria-label بالنص
+          الكامل) و«المنتجات» أيقونة، استثناءً من جدول صفوف الأفعال لهذه
+          الشاشة. في القائمة (حيث لا مبدّل شهر) يبقى صف الأفعال كما هو
+          (R4-5 + R2-A13: زر التبديل في نهايته). */}
+      {view === 'list' ? (
+        <div className="sim-actions-row" role="group" aria-label="إجراءات الطلبات">
+          <Button
+            variant="primary"
+            size="sm"
+            mode="canvas"
+            leading={<PlusIcon size={20} />}
+            aria-label={addOrderAria}
+            onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOrder' })}
+          >
+            {addOrderLabel}
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            mode="canvas"
+            className="sim-actions-row__end"
+            onPress={() => dispatch({ type: 'ui/openSheet', id: 'products' })}
+          >
+            المنتجات
+          </Button>
+          {switchToCalendar}
+        </div>
+      ) : null}
       <OrdersViewFade
         activeKey={view}
         bodies={{
@@ -531,7 +565,28 @@ export function OrdersScreen() {
             weekStart={0}
             max={MAX_DMY}
             today={SIM_TODAY}
-            trailing={switchToList}
+            /* القرار 77: الفعلان على سطر المبدّل نفسه — زر + (aria-label
+               بالنص الكامل المتتبع لليوم المحدد K3.3) وأيقونة المنتجات،
+               ثم بلطة التبديل (ج6 كما هي). أهداف لمس 48 (IconButton). */
+            trailing={
+              <>
+                <IconButton
+                  variant="secondary"
+                  label={addOrderAria}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOrder' })}
+                >
+                  <PlusIcon size={20} />
+                </IconButton>
+                <IconButton
+                  variant="secondary"
+                  label="المنتجات"
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: 'products' })}
+                >
+                  <CategoryStoreIcon size={20} />
+                </IconButton>
+                {switchToList}
+              </>
+            }
             onChange={(v) => setMonthStartIso(dmyToIso(v.start))}
           />
           {/* K3.3 سطر 4 + K3.1: الشبكة cellShape="plain" (خلايا بلا
@@ -562,6 +617,7 @@ export function OrdersScreen() {
                 والقذفة معاً من نفس البوابة، والحركة انتقال K3.2. */
             collapsed={monthCollapsed}
             onCollapsedChange={setMonthCollapsed}
+            collapseProgress={collapseProgress}
             onChange={(v) => {
               // بلا تمرير تلقائي عند ضغط يوم (§4.2) — تحديث القائمة
               // تحته ح04 (التلاشي على الطبقة نفسها).

@@ -677,12 +677,17 @@ def main():
                      and page.locator(live + ".sim-today-dot").count() == 1
                      and page.locator(live + '.sim-ord-day-head__today:has-text("اليوم")').count() == 1
                      and page.locator(live + ".mds-hero-surface").count() == 0)
-            # S2 (P6.1): صف الأفعال — زرّان لا بلاطات زوج (مهجور N4).
-            a.record("الطلبات", "صف الأفعال (P6.1)",
-                     f"زرّا الصف ({page.locator(live + '.sim-actions-row .mds-button').count()}) وبلا بلاطات زوج",
-                     page.locator(live + ".sim-actions-row .mds-button").count() == 2
-                     and page.locator(live + ".mds-quick-actions-pair").count() == 0)
-            a.tap('button:has-text("أضف طلباً")', "زر «أضف طلباً لليوم» (اليوم المحدد)")
+            # القرار 77 (19/12/2026): صف الأفعال مدمج في سطر مبدّل الشهر —
+            # زر + أيقوني (aria-label بالنص الكامل) وأيقونة المنتجات وبلطة
+            # التبديل في trailing المبدّل، ولا صف مستقل في التقويم (بقي
+            # في القائمة حيث زر التبديل في نهايته R4-5). بلا إرخاء: بلاطات
+            # السطر الثلاث موجودة والصف المستقل معدوم.
+            orders_row_buttons = page.locator(live + '.sim-actions-row .mds-button').count()
+            strip_tiles = page.locator(live + '.mds-period-switcher .mds-icon-button').count()
+            a.record("الطلبات", "سطر المبدّل الموحد (القرار 77)",
+                     f"صف مستقل {orders_row_buttons} زر، بلاطات السطر {strip_tiles} (+ والمنتجات والتبديل)",
+                     strip_tiles == 3 and orders_row_buttons == 0)
+            a.tap('button[aria-label*="أضف طلباً"]', "زر + «أضف طلباً لليوم» (اليوم المحدد — القرار 77)")
             s = a.wait_sheet()
             a.record("الطلبات", "«أضف طلباً لليوم»", f"ورقة «{s['label'] if s else '—'}» بتاريخ اليوم معبأً",
                      s and s["label"] == "طلب جديد")

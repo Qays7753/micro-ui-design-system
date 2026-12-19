@@ -879,6 +879,12 @@ export const arBase = {
   'monthGrid.plainOrders': { kind: 'badge', text: 'طلبات سادة' },
   'monthGrid.plainView': { kind: 'badge', text: 'عرض سادة' },
   'monthGrid.collapsible': { kind: 'badge', text: 'قابل للطيّ' },
+  // البند 157 (القرار 73أ): الطي المتتبع بالإصبع — درجات السلم المثبتة
+  // والاكتساح الحي (المضيف يمرر التقدّم والمكتبة ترسمه فقط).
+  'monthGrid.collapseP0': { kind: 'badge', text: 'طيّ متتبع — التقدّم 0: الشهر مفتوح' },
+  'monthGrid.collapsePHalf': { kind: 'badge', text: 'طيّ متتبع — التقدّم 0.5: نصف مطوي' },
+  'monthGrid.collapseP1': { kind: 'badge', text: 'طيّ متتبع — التقدّم 1: شريط الأسبوع' },
+  'monthGrid.collapseSweep': { kind: 'badge', text: 'طيّ متتبع — اكتسح التقدّم بإصبعك' },
   'state.monthTitle': { kind: 'badge', text: 'عنوان الشهر' },
   'lab.periodDayRow': { kind: 'badge', text: 'تنقّل يومي' },
   'lab.periodMonthOnlyRow': { kind: 'badge', text: 'شهر فقط' },
