@@ -1,0 +1,146 @@
+{
+ "20931-2.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20931-4.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20932-1.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20932-2.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20932-3.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20933-1.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20934-1.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20936-1.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20937-1.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20937-2.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20939-1.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20939-2.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20942-1.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20943-1.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20943-2.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20943-3.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20944-1.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20944-2.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20945-1.webp": {
+  "ok": false,
+  "answer": "VIOLATION: نص مقروء على الصندوق الخشبي: \"MEDJOOL COCONUT DATES\"."
+ },
+ "20945-2.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20945-3.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20945-4.webp": {
+  "ok": false,
+  "answer": "VIOLATION: نص مقروء \"10KG\" على العلبة"
+ },
+ "20946-1.webp": {
+  "ok": false,
+  "answer": "VIOLATION: عبوات زيتون خضراء عليها نصوص صغيرة غير واضحة وعلامات تشبه الشعارات/الملصقات التجارية على الوجه الأمامي للعلب."
+ },
+ "20946-2.webp": {
+  "ok": false,
+  "answer": "VIOLATION: نص مقروء في الصورة — أعلى الصورة: \"Extra Vietin Olive Oil, 16L\"، وعلى العبوة: \"Extra Virgin Olive Oil\" و\"Mountain Aron\" (علامة تجارية/اسم منتج)."
+ },
+ "20946-3.webp": {
+  "ok": false,
+  "answer": "VIOLATION: توجد ملصقات على العلب الزيتونية تحتوي على نصوص شبه مقروءة (نص ضبابي غير واضح المعنى يشبه نصوص التغليف) مع رموز باركود، لكن لا توجد كلمات مفهومة أو شعار واضح أو علامة تجارية أو وجه إنسان.\n\nإذا كان المعيار يشترط عدم وجود أي نص حتى لو غير مقروء: VIOLATION: نص ضبابي وباركود على الملصقات. أما "
+ },
+ "20947-1.webp": {
+  "ok": false,
+  "answer": "VIOLATION: نص مقروء في أعلى الفرن يشبه كلمة \"Saridoses\" (علامة تجارية/شعار)، بالإضافة إلى أزرار تحكم بعلامات صغيرة."
+ },
+ "20947-2.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20947-3.webp": {
+  "ok": false,
+  "answer": "VIOLATION: توجد نصوص صغيرة غير واضحة تمامًا على لوحة التحكم (تسميات حول المفاتيح)، وكلمة/علامة باهتة غير مقروءة على باب الفرن العلوي، ووجود ما يشبه شعارًا مضمّعًا، لكن لا يوجد نص مقروء بوضوح ولا وجه إنسان."
+ },
+ "20931-1.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20931-3.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20933-2.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20935-1.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20935-2.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20940-1.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20940-2.webp": {
+  "ok": true,
+  "answer": "OK"
+ },
+ "20941-1.webp": {
+  "ok": true,
+  "answer": "OK"
+ }
+}
