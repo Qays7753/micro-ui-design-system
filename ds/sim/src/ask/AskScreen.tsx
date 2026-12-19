@@ -39,6 +39,7 @@ import {
   AskPanel,
   AskThinking,
   AskUserMessage,
+  CopyIcon,
   Money,
   ObjectRow,
   PlusIcon,
@@ -141,6 +142,53 @@ const ROLE_WORD: Record<string, string> = {
   guest: 'زائر',
 };
 
+/** القرار 74(هـ): نص «انسخ» — الجواب كله نصاً واحداً كما تعرضه
+ *  الشاشة: جُمله، ونتيجته المحسوبة، وجدوله، وبطاقة نقله (بلا عناصر
+ *  الواجهة — لا «اضغط لفتح الكائن» ولا أزرار المسودة)، والمبالغ تخفى
+ *  مع «إخفاء المبالغ» كما تخفى في العرض نفسه (23.22). */
+function answerTextOf(
+  result: Extract<AskResult, { status: 'answer' }>,
+  hidden: boolean,
+): string {
+  const lines: string[] = [];
+  for (const part of result.parts) {
+    if (part.kind === 'answer') {
+      lines.push(
+        part.inline
+          .map((piece) =>
+            piece.t === 'word'
+              ? piece.text
+              : piece.t === 'amount'
+                ? `${hidden ? '—' : moneyText(piece.fils)} د`
+                : `${piece.signed > 0 ? `+${piece.signed}` : piece.signed}%`,
+          )
+          .join(''),
+      );
+    } else if (part.kind === 'computed') {
+      lines.push(`النتيجة: ${hidden ? '—' : moneyText(part.fils)} د`);
+      lines.push(part.source);
+    } else if (part.kind === 'table') {
+      lines.push(part.headers.join(' · '));
+      for (const row of part.rows) {
+        lines.push(
+          row
+            .map((cell) => ('amount' in cell ? `${hidden ? '—' : moneyText(cell.amount)} د` : cell.text))
+            .join(' · '),
+        );
+      }
+    } else if (part.kind === 'nav') {
+      lines.push(part.label);
+    } else if (part.kind === 'draft') {
+      lines.push(
+        `${part.type === 'in' ? 'داخل' : 'خارج'} · ${part.note || '—'} · ${part.party ?? '—'} · ${
+          hidden ? '—' : moneyText(part.amount)
+        } د`,
+      );
+    }
+  }
+  return lines.join('\n');
+}
+
 /** أسئلة الاقتراح (K2.4): دور المستخدم من محرك SA4، بلا ما سُئل.
  *  والزائر بلا اقتراحات على الشاشة أصلاً: P15/35 — دوره بلا «اسأل»،
  *  فالمحرك يعرف له س9 فقط ولا تُعرض له (لا يصل الشاشة أصلاً). */
@@ -166,6 +214,23 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   // K2.6: ورقة المحادثات السابقة فوق الشاشة (sheet-2).
   const [historyOpen, setHistoryOpen] = useState(false);
   const [resumed, setResumed] = useState<AskConversationRecord | null>(null);
+
+  // القرار 74(هـ): «انسخ» تحت آخر جواب مكتمل وحده — والتأكيد «نُسخ»
+  // لثانيتين (نمط «نُسخ الرقم» في تفاصيل الحجز) ثم يعود اسمه.
+  const [copiedTurn, setCopiedTurn] = useState<number | null>(null);
+  const copiedTimer = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (copiedTimer.current !== null) window.clearTimeout(copiedTimer.current);
+    },
+    [],
+  );
+  const copyAnswer = (index: number, text: string) => {
+    navigator.clipboard?.writeText(text).catch(() => {});
+    setCopiedTurn(index);
+    if (copiedTimer.current !== null) window.clearTimeout(copiedTimer.current);
+    copiedTimer.current = window.setTimeout(() => setCopiedTurn(null), 2000);
+  };
   const session = useAskSession();
   const turns = session.open;
 
@@ -406,6 +471,20 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
           const last = i === turns.length - 1;
           const showSuggestions =
             last && !thinking && turn.result !== null && turn.result.status === 'answer' ? suggestions : undefined;
+          // القرار 74(هـ): صف الأفعال (خيار actions الرسمي في المكتبة)
+          // يركب آخر جواب مكتمل وحده — بعد اكتمال بثّه لا أثناءه، ولا
+          // شيء تحت الأجوبة القديمة ولا تحت الموقوف والرفض والمجهول.
+          const answer = !turn.stopped && turn.result?.status === 'answer' ? turn.result : null;
+          const showActions =
+            last && !thinking && answer
+              ? [
+                  {
+                    label: copiedTurn === i ? 'نُسخ' : 'انسخ',
+                    icon: <CopyIcon size={20} />,
+                    onPress: () => copyAnswer(i, answerTextOf(answer, hidden)),
+                  },
+                ]
+              : undefined;
           return (
             <div key={`${turn.question}-${i}`} className="sim-ask-turn">
               <AskUserMessage label={turn.question} />
@@ -424,7 +503,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                   {turn.result.text}
                 </AskAnswer>
               ) : turn.result?.status === 'answer' ? (
-                <AskAnswer suggestions={showSuggestions} onSuggestion={onSuggestion}>
+                <AskAnswer actions={showActions} suggestions={showSuggestions} onSuggestion={onSuggestion}>
                   {renderAnswerParts(turn.result)}
                 </AskAnswer>
               ) : null}

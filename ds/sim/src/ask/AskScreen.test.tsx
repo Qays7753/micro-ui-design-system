@@ -9,6 +9,9 @@
  *   كُتب بعده.
  * - K2.6: ورقة المحادثات السابقة — «محادثة جديدة» وصف الجلسة.
  * - 21.1: الزائر بلا أسئلة أصلاً (availableQuestions فارغة) فلا اقتراحات.
+ * - 74(هـ): «انسخ» (خيار actions الرسمي في المكتبة) تحت آخر جواب
+ *   مكتمل وحده — لا أثناء البث ولا تحت القديمة — والنص المنسوخ نص
+ *   الجواب كله، والتأكيد «نُسخ» لثانيتين.
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useEffect } from 'react';
@@ -164,5 +167,61 @@ describe('AskScreen — K2 (S4، خطة 1.8)', () => {
       (document.querySelector('.mds-ask-answer-body') as HTMLElement)?.textContent,
     ).toContain('كيف أساعدك في');
     expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
+  });
+
+  test('74هـ: «انسخ» تحت آخر جواب مكتمل وحده — والنص المنسوخ نص الجواب كله، والتأكيد «نُسخ» لثانيتين', async () => {
+    renderAskScreen('owner');
+    typeAndSend('كم دخل هذا الأسبوع؟');
+    // أثناء البث: الجواب لم يكتمل فلا زر
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(60);
+    });
+    expect(screen.queryByRole('button', { name: 'انسخ' })).toBeNull();
+    await settle();
+    // بعد الاكتمال: زر واحد تحت الأخير
+    const copyBtn = screen.getByRole('button', { name: 'انسخ' });
+    // النسخ: الحافظة تستقبل نص الجواب — الجملة والنتيجة المحسوبة والجدول
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    fireEvent.pointerDown(copyBtn, { pointerId: 1 });
+    fireEvent.pointerUp(copyBtn, { pointerId: 1 });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(60);
+    });
+    expect(writeText).toHaveBeenCalledTimes(1);
+    const copied = writeText.mock.calls[0]![0] as string;
+    expect(copied).toContain('دخل هذا الأسبوع');
+    expect(copied).toContain('النتيجة:');
+    expect(copied).toContain('اليوم · الداخل');
+    // التأكيد «نُسخ» لثانيتين ثم يعود «انسخ»
+    expect(screen.getByRole('button', { name: 'نُسخ' })).toBeTruthy();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2100);
+    });
+    expect(screen.getByRole('button', { name: 'انسخ' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'نُسخ' })).toBeNull();
+  });
+
+  test('74هـ: دورة ثانية تنقل «انسخ» إلى جوابها — لا شيء تحت القديمة ولا أثناء البث الجديد', async () => {
+    renderAskScreen('owner');
+    typeAndSend('كم دخل هذا الأسبوع؟');
+    await settle();
+    expect(screen.getAllByRole('button', { name: 'انسخ' }).length).toBe(1);
+    // سؤال ثانٍ حقيقي (س2)
+    typeAndSend('كم في الصناديق الآن؟');
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(60);
+    });
+    // أثناء بث الثاني: القديم فقد أفعاله والجديد لم يكتمل — صفر أزرار
+    expect(screen.queryByRole('button', { name: 'انسخ' })).toBeNull();
+    await settle();
+    // بعد اكتمال الثاني: زر وحيد تحت الأخير وحده
+    const buttons = screen.getAllByRole('button', { name: 'انسخ' });
+    expect(buttons.length).toBe(1);
+    // وهو داخل آخر دورة لا الأولى
+    const turns = document.querySelectorAll('.sim-ask-turn');
+    expect(turns.length).toBe(2);
+    expect(turns[0]!.querySelector('.mds-ask-actions')).toBeNull();
+    expect(turns[1]!.querySelector('.mds-ask-actions')).not.toBeNull();
   });
 });

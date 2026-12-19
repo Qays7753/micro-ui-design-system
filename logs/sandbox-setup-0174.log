@@ -3,16 +3,16 @@
 warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
 Using CPython 3.12.16
 Creating virtual environment at: .venv
-Resolved 8 packages in 0.84ms
-Downloading brotli (1.4MiB)
+Resolved 8 packages in 0.74ms
 Downloading pillow (6.8MiB)
+Downloading brotli (1.4MiB)
 Downloading fonttools (5.2MiB)
 Downloading playwright (46.0MiB)
  Downloaded brotli
  Downloaded fonttools
  Downloaded pillow
  Downloaded playwright
-Prepared 7 packages in 1.34s
+Prepared 7 packages in 902ms
 Installed 7 packages in 10ms
  + brotli==1.2.1
  + fonttools==4.68.0
@@ -111,7 +111,7 @@ Get:22 http://deb.debian.org/debian trixie/main amd64 libegl-mesa0 amd64 25.0.7-
 Get:23 http://deb.debian.org/debian trixie/main amd64 libgl1-mesa-dri amd64 25.0.7-2+deb13u1 [46.2 kB]
 Get:24 http://deb.debian.org/debian trixie/main amd64 libglx-mesa0 amd64 25.0.7-2+deb13u1 [143 kB]
 Get:25 http://deb.debian.org/debian trixie/main amd64 libx264-164 amd64 2:0.164.3108+git31e19f9-2+b1 [558 kB]
-Fetched 7534 kB in 0s (40.1 MB/s)
+Fetched 7534 kB in 0s (63.7 MB/s)
 WebKit المقيد اكتمل: 132 مدخلًا في sys/lib
 
 == npm ci في .
