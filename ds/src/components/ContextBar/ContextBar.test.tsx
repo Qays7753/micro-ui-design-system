@@ -163,10 +163,15 @@ describe('ContextBar title+search box (DESIGN-STANDARD-4.0 K1.2/K1.3, A4)', () =
     expect(input.getAttribute('type')).toBe('search');
     expect(input.getAttribute('enterkeyhint')).toBe('search');
     expect(input.getAttribute('placeholder')).toBe('ابحث في الطلبات');
-    // the back tile rides inside the field
-    expect(container.querySelector('.mds-context-bar-back')).not.toBeNull();
-    // the scrim rides under the bar
-    expect(container.querySelector('.mds-context-bar-scrim')).not.toBeNull();
+    /* 79ج (ف19): لا سهم داخل المربع ولا غشاء تحت الشريط — «إلغاء»
+       النصية في جهة النهاية والمحتوى تحت الشريط صفحة معتمة. */
+    expect(container.querySelector('.mds-context-bar-back')).toBeNull();
+    expect(container.querySelector('.mds-context-bar-scrim')).toBeNull();
+    const cancel = container.querySelector('.mds-context-bar-cancel') as HTMLButtonElement;
+    expect(cancel).not.toBeNull();
+    expect(cancel.textContent).toBe('إلغاء');
+    // the opaque below-page rides under the bar
+    expect(container.querySelector('.mds-context-bar-below')).not.toBeNull();
     expect(search.onOpen).toHaveBeenCalledTimes(1);
   });
 
@@ -195,7 +200,7 @@ describe('ContextBar title+search box (DESIGN-STANDARD-4.0 K1.2/K1.3, A4)', () =
     }
   });
 
-  it('K1.3: Escape and the scrim CANCEL — unsubmitted typing never filters silently', async () => {
+  it('K1.3: Escape and إلغاء CANCEL — unsubmitted typing never filters silently', async () => {
     const { container } = render(<ContextBar label="المالية" search={search} />);
     const box = container.querySelector('.mds-context-bar-box') as HTMLButtonElement;
     fireEvent.pointerDown(box, { pointerId: 21 });
@@ -245,7 +250,11 @@ describe('ContextBar title+search box (DESIGN-STANDARD-4.0 K1.2/K1.3, A4)', () =
     // K1.3: the states ride UNDER the bar while the search is OPEN
     fireEvent.pointerDown(container.querySelector('.mds-context-bar-box') as HTMLButtonElement, { pointerId: 21 });
     fireEvent.pointerUp(container.querySelector('.mds-context-bar-box') as HTMLButtonElement, { pointerId: 21 });
-    expect(container.querySelector('.mds-context-bar-state')?.textContent).toContain('جارٍ البحث…');
+    /* 79ج: لا سطر «جارٍ البحث…» — ثلاثة صفوف هيكلية بلا نص،
+       المنطقة aria-hidden (لا إعلان تحميل). */
+    expect(container.textContent).not.toContain('جارٍ البحث');
+    expect(container.querySelectorAll('.mds-context-bar-loading-row').length).toBe(3);
+    expect(container.querySelector('.mds-context-bar-loading')?.getAttribute('aria-hidden')).toBe('true');
     rerender(<ContextBar label="المالية" search={search} searchState="empty" query="فستان" />);
     // the empty sentence names the SEARCHED text — the live draft the user typed
     fireEvent.change(container.querySelector('.mds-context-bar-input') as HTMLInputElement, { target: { value: 'فستان' } });
@@ -675,12 +684,12 @@ describe('العين الجديدة — ContextBar: العدسة الدائمة 
     expect(css).toContain('.mds-context-bar-box--icon-hidden svg');
   });
 
-  it('R2-S2: the scrim FADES in and out on the motion ladder — never the one-frame pop', () => {
+  it('79ج (ف19): NO scrim anywhere — the expansion is native, never a web popup', () => {
     const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
-    // in: motion.duration-xs on ease-micro; out: motion.exit.xs on
-    // ease-exit while the field reverses its clip (the closing class)
-    expect(css).toMatch(/\.mds-context-bar-scrim\s*\{[^}]*animation:\s*mds-context-bar-scrim-in\s+var\(--mds-motion-duration-xs\)\s+var\(--mds-motion-ease-micro\)/s);
-    expect(css).toMatch(/\.mds-context-bar--closing \.mds-context-bar-scrim\s*\{[^}]*animation:\s*mds-context-bar-scrim-out\s+var\(--mds-motion-exit-xs\)\s+var\(--mds-motion-ease-exit\)/s);
+    /* القرار 79ج حذف الغشاء كليًا: لا إشارة له في CSS ولا DOM —
+       المحتوى تحت الشريط canvas معتم بلا شفافية ولا طبقة scrim. */
+    expect(css).not.toContain('mds-context-bar-scrim');
+    expect(css).not.toContain('--mds-color-scrim');
   });
 
   it('R2-S2: the closing class rides the root during the field\'s clip reversal', async () => {
@@ -691,13 +700,13 @@ describe('العين الجديدة — ContextBar: العدسة الدائمة 
     fireEvent.pointerDown(box, { pointerId: 21 });
     fireEvent.pointerUp(box, { pointerId: 21 });
     await waitFor(() => expect(container.querySelector('.mds-context-bar--searching')).not.toBeNull());
-    // back press starts the closing phase: --closing rides the root and the
-    // scrim stays mounted to ride its own exit fade
-    const back = container.querySelector('.mds-context-bar-back') as HTMLElement;
-    fireEvent.pointerDown(back, { pointerId: 21 });
-    fireEvent.pointerUp(back, { pointerId: 21 });
+    /* 79ج: «إلغاء» تفتح طور الطي — --closing على الجذر والحقل
+       يعكس مقصّه قبل تفكيك كل شيء (لا غشاء يبقى أبدًا). */
+    const cancel = container.querySelector('.mds-context-bar-cancel') as HTMLElement;
+    fireEvent.pointerDown(cancel, { pointerId: 21 });
+    fireEvent.pointerUp(cancel, { pointerId: 21 });
     await waitFor(() => expect(container.querySelector('.mds-context-bar--closing')).not.toBeNull());
-    expect(container.querySelector('.mds-context-bar-scrim')).not.toBeNull();
+    expect(container.querySelector('.mds-context-bar-scrim')).toBeNull();
   });
 
   it('R2-S3: the engine\'s own search ✕ is muted — one clear control per action', () => {
@@ -717,10 +726,11 @@ describe('العين الجديدة — ContextBar: العدسة الدائمة 
     fireEvent.pointerDown(box, { pointerId: 21 });
     fireEvent.pointerUp(box, { pointerId: 21 });
     await waitFor(() => expect(container.querySelector('.mds-context-bar--searching')).not.toBeNull());
-    // idle + no results + no recents → the guidance line names the screen
-    const hint = container.querySelector('.mds-context-bar-panel .mds-context-bar-state');
-    expect(hint).not.toBeNull();
-    expect(hint?.textContent).toContain('اكتب للبحث في الطلبات');
+    /* ف18 (79ج): سطر «اكتب للبحث في {الشاشة}» حُذف — النص
+       الإرشادي في الحقل يكفي. أول فتح بلا نتائج ولا عمليات أخيرة =
+       صفحة فارغة هادئة (لا panel إطلاقًا). */
+    expect(container.querySelector('.mds-context-bar-panel')).toBeNull();
+    expect(container.textContent).not.toContain('اكتب للبحث');
   });
 
   it('R4-3: real content replaces the guidance line — recents and results take the area', async () => {

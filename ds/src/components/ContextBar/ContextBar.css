@@ -222,8 +222,9 @@
 
 /* ============================================================
  * K1.3 — the expansion: the tiles fade (motion.quick), the field
- * takes the row, the name becomes the placeholder. The scrim rides
- * under the bar over the screen; recents/results show below.
+ * takes the row, the name becomes the placeholder. Decision 79ج
+ * (MICRO-POLISH-R2 §7): NO scrim — the content under the bar becomes
+ * the search page on a fully opaque canvas; recents/results show in it.
  * ========================================================== */
 
 /* The tiles: faded AND out of the flow so the field spans the row.
@@ -300,6 +301,53 @@
   background-color: var(--mds-color-surface-pressed);
 }
 
+/* 79ج (MICRO-POLISH-R2 §7): «إلغاء» نصية في جهة النهاية —
+   type.label-strong بلون brand-text ولمس 48. تدخل بإزاحة
+   motion.tab.shift (8) وشفافية بمدة duration.sm تبدأ بعد
+   motion.value.overlap (60). «كيف حُسبت؟» نمط ف21: بلا خط تحت. */
+.mds-context-bar-cancel {
+  flex: none;
+  min-width: var(--mds-size-touch-min);
+  min-height: var(--mds-size-touch-min);
+  margin: 0;
+  padding: 0;
+  padding-inline: var(--mds-space-8);
+  border: none;
+  background: none;
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-brand-text);
+  border-radius: var(--mds-radius-full);
+  -webkit-tap-highlight-color: transparent;
+  animation:
+    mds-context-bar-cancel-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) var(--mds-motion-value-overlap) both;
+}
+
+.mds-context-bar-cancel:active,
+.mds-context-bar-cancel[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+@keyframes mds-context-bar-cancel-in {
+  from {
+    opacity: 0;
+    translate: var(--mds-motion-tab-shift) 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-context-bar-cancel {
+    animation: none;
+  }
+}
+
 .mds-context-bar-input {
   flex: 1 1 auto;
   min-width: 0;
@@ -335,58 +383,21 @@
    and the panel STACK in one column — the panel starts under the
    recents block, never both at top:0 covering each other (the × of a
    recent row must stay touchable while results are shown). */
+/* 79ج (MICRO-POLISH-R2 §7، ف19): لا غشاء ولا لوحة — المحتوى تحت
+   الشريط يُستبدل بمحتوى البحث على canvas معتم بالكامل. القطعة
+   تُثبَّت إلى أسفل الشاشة كاملة فلا تُرى الشاشة الأصلية خلفها أبدًا. */
 .mds-context-bar-below {
-  position: absolute;
+  position: fixed;
   inset-inline: 0;
   top: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--mds-color-canvas);
+  z-index: var(--mds-layer-bars);
   display: flex;
   flex-direction: column;
   align-items: stretch;
-}
-
-.mds-context-bar-scrim {
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 100vh;
-  background-color: var(--mds-color-scrim);
-  z-index: var(--mds-layer-scrim);
-  /* R2-S2 (العين الجديدة): the scrim FADES — the box's own clip-path
-     expansion was already measured motion, but the scrim covered the
-     screen in a single frame (the boss's «pop»/وميض). In over
-     motion.duration-xs on ease-micro, baring the field's md step under
-     it; out over motion.exit.xs on ease-exit while the field reverses
-     its clip (the closing class), so both layers leave together —
-     معيار الحركة 0.7: كل طبقة لها دخول وخروج. */
-  animation: mds-context-bar-scrim-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro) both;
-}
-
-@keyframes mds-context-bar-scrim-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-/* The exit ride: the root carries --closing while the field reverses its
-   clip (the state change that unmounts everything lands only after the
-   field's own transition end). exit-xs (80) sits inside exit-md (200), so
-   the scrim is gone before the phase ends. */
-.mds-context-bar--closing .mds-context-bar-scrim {
-  animation: mds-context-bar-scrim-out var(--mds-motion-exit-xs) var(--mds-motion-ease-exit) forwards;
-}
-
-@keyframes mds-context-bar-scrim-out {
-  from {
-    opacity: 1;
-  }
-
-  to {
-    opacity: 0;
-  }
 }
 
 /* 121 (K1.3): one canvas column under the bar — the recents first
@@ -394,10 +405,42 @@
    the states/results stacked UNDER them (the scrim keeps its own
    layer; both blocks sit above it). No absolute stacking: each block
    flows where the previous one ends. */
+/* 79ج: ثلاثة صفوف هيكلية بعد motion.skeleton.show-after — لا سطر
+   «جارٍ البحث…». النبض من Skeleton نفسه؛ الصفوف هنا فقط تؤخر
+   الظهور كي لا تومض على الطلبات الفورية. */
+.mds-context-bar-loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  padding-block: var(--mds-space-8);
+  animation: mds-context-bar-loading-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) var(--mds-motion-skeleton-show-after) both;
+}
+
+.mds-context-bar-loading-row {
+  width: min(60%, 240px);
+  height: var(--mds-size-row-plain);
+}
+
+@keyframes mds-context-bar-loading-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-context-bar-loading {
+    animation: none;
+  }
+}
+
 .mds-context-bar-recent,
 .mds-context-bar-panel {
   position: relative;
-  z-index: calc(var(--mds-layer-scrim) + 1);
   background-color: var(--mds-color-canvas);
   padding-inline: var(--mds-layout-screen-margin-phone);
   padding-block: var(--mds-space-8);
@@ -417,12 +460,6 @@
 @media (prefers-reduced-motion: reduce) {
   .mds-context-bar-recent,
   .mds-context-bar-panel {
-    animation: none;
-  }
-  /* R2-S2: reduced motion swaps instantly — the scrim rides the same
-     rule as the panel (Y5: the state still arrives, only without the
-     fade). */
-  .mds-context-bar-scrim {
     animation: none;
   }
   .mds-context-bar-start,

@@ -53,6 +53,9 @@ export const arBase = {
   'button.recordPayment': { kind: 'button', text: 'سجّل دفعة' },
   'button.deleteMovement': { kind: 'button', text: 'احذف الحركة' },
   'button.back': { kind: 'button', text: 'رجوع' },
+  /* 79ج (MICRO-POLISH-R2 §7): نص زر الإلغاء في بحث الشريط — يحل محل
+     سهم الرجوع داخل المربع. */
+  'button.cancel': { kind: 'button', text: 'إلغاء' },
   'button.retry': { kind: 'button', text: 'أعد المحاولة' },
   'button.recordMovement': { kind: 'button', text: 'سجّل حركة' },
   'button.reviewAndSave': { kind: 'button', text: 'راجع واحفظ' },

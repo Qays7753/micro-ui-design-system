@@ -2495,6 +2495,44 @@ button.sim-later--tap {
 /* ── S3 (K1.3): نتائج البحث في لوحة الشريط ──────────────────────────────
    الجزء المطابق بوزن 600 (المكوّن لا يعرف البحث — المضيف يركّب نتائجه
    من P1)، وصفوف النتائج داخل اللوحة بلا علامة كيان (C5/القرار 33). */
+/* 79ج (§7 + القسم 3 «رابط اختصار»): شريط «الأقسام» في بحث السوق —
+   سطر واحد يتحرك أفقياً بلا شريط تمرير (ف1: scrollbar-width none)،
+   وقطعة من آخر رقاقة ≥ layout.scroll-peek-min (24). الرقاقة:
+   surface بحد surface-edge بلا سهم (ف12: السهم للقوائم فقط)،
+   type.label، لمس 48، radius.full. */
+.sim-barsearch-cats {
+  display: flex;
+  gap: var(--mds-layout-chip-gap);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: var(--mds-space-8);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  scroll-padding-inline-end: var(--mds-layout-scroll-peek-min);
+}
+
+.sim-barsearch-cats::-webkit-scrollbar {
+  display: none;
+}
+
+.sim-barsearch-cat {
+  flex: none;
+  min-height: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-12);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sim-barsearch-cat:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
 .sim-barsearch-hit {
   font-weight: 600;
 }
