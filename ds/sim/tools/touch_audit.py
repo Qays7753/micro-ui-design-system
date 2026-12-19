@@ -567,14 +567,15 @@ def main():
             s = a.wait_sheet()
             a.record("مشروعي الآن", "الزر السريع", f"ورقة الحركة «{s['label'] if s else '—'}»", s is not None)
             a.close_by_scrim("إغلاق ورقة الزر السريع")
-            # و-1 (قرارات المالك 2026-12-05): قسم «رصيدك» برقم واحد
-            # number-lg وسطر نقد·حساب وصفّي المستحقات والالتزامات — بلا
-            # بطاقات صندوق (حُذفت مع البلاطات ق2)؛ الصف ينقّل إلى المالية.
-            balance_rows = page.locator('.mds-section:has-text("رصيدك") .mds-balance-row').count()
-            a.record("مشروعي الآن", "قسم «رصيدك»", f"صفّا المستحقات والالتزامات ({balance_rows})", balance_rows == 2)
-            a.tap('.mds-section:has-text("رصيدك") .mds-balance-row >> nth=0', "صف المستحقات")
+            # القرار 75 (ج.1): قسم «رصيدك» خليتا P3 — «في الصناديق» و«لك
+            #  وعليك» بسطرَي عدّ (أزرار مصدر) تفتح «المالية» (المرجع:
+            #  «والسطح كله يفتح المالية» — بند DIAGNOSIS مفتوح للسطح
+            #  القابل للضغط كله عند الوكيل الأول)؛ بلا صفوف مستحقات.
+            p3_cells = page.locator('.mds-section:has-text("رصيدك") .sim-p3-cells .mds-metric').count()
+            a.record("مشروعي الآن", "قسم «رصيدك»", f"خليتا P3 ({p3_cells})", p3_cells == 2)
+            a.tap('.mds-section:has-text("رصيدك") .mds-metric-source >> nth=0', "زر مصدر «في الصناديق»")
             time.sleep(0.6)
-            a.record("مشروعي الآن", "صف المستحقات", f"التنقل إلى «{a.body()}»", a.body() == "finance")
+            a.record("مشروعي الآن", "زر مصدر الرصيد", f"التنقل إلى «{a.body()}»", a.body() == "finance")
             a.tap('.mds-tab-bar button:has-text("مشروعي الآن")', "عودة إلى اليوم")
 
             a.tap('.mds-section:has-text("يحتاجك") .mds-section-see-all', "«الكل» في «يحتاجك»")
