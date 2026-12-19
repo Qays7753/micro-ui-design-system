@@ -44,7 +44,7 @@ import type { RouteStop } from '@micro/ds';
 import type { NeedsDecision } from './types';
 import { FINISHED_STATES, UPCOMING_STATES } from './types';
 import { dateDisplay, time12 } from '../format';
-import { simPhotoDataUrl, moneyText } from '../screens/parts';
+import { moneyText } from '../screens/parts';
 import { SuggestionSection } from '../screens/owner/SuggestSheet';
 import { useSim } from '../state/store';
 
@@ -107,9 +107,27 @@ export function liveDriver(drivers: readonly BookingDriver[], id: string): Booki
   return drivers.find((d) => d.id === id) ?? null;
 }
 
-/** صورة المحاكاة للسائق (SVG بيانات — المحاكاة بلا كاميرا). */
-export function driverPhoto(d: BookingDriver): string {
-  return simPhotoDataUrl(d.id.length + d.name.length);
+/* ── صور السائقين الحقيقية (DELIVERY-PHOTOS-R4) ──────────────────────
+ * الملفات في ds/sim/public/delivery/{id}.webp (توليد مشهدي، أطول ضلع
+ * 800 و≤80KB للصورة، والمصدر في CREDITS.md في المجلد نفسه). الرابط عبر
+ * BASE_URL (النشر تحت مسار GitHub Pages الفرعي) فلا روابط خارجية وقت
+ * التشغيل — نمط marketPhotoUrl في صور السوق (MARKET-POLISH-R4).
+ * السائق الجديد D-1061 (قيد المراجعة، صورته لم تُرفع بعد) بلا صورة
+ * عمداً: undefined → الحرف البديل (2.1.6/2.3.4) — حالة «بلا صورة
+ * بعد» الحية بجانب الصور الحقيقية. */
+const DRIVERS_WITHOUT_PHOTO: ReadonlySet<string> = new Set(['D-1061']);
+
+/** رابط صورة السائق (نمط marketPhotoUrl — BASE_URL بلا روابط خارجية). */
+export function deliveryPhotoUrl(id: string): string {
+  return `${import.meta.env.BASE_URL}delivery/${id}.webp`;
+}
+
+/** صورة السائق في كل أماكنه (البطاقة والملف والصفوف والرؤوس): ملف
+ *  المحاكاة الحقيقي، أو undefined للحالة المقصودة «بلا صورة» فيظهر
+ *  الحرف البديل (2.1.6/2.3.4 — «إن فشل التحميل أو لم توجد صورة:
+ *  الحرف، كما هو»). */
+export function driverPhoto(d: BookingDriver): string | undefined {
+  return DRIVERS_WITHOUT_PHOTO.has(d.id) ? undefined : deliveryPhotoUrl(d.id);
 }
 
 /** شارة الحالة (2.2.3) بحسب من يرى. */
