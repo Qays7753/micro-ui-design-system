@@ -537,6 +537,10 @@ export function App() {
   // left it (the standard's own contract).
   const [plainDay, setPlainDay] = useState<string | undefined>('27/11/2026');
   const [monthCollapsed, setMonthCollapsed] = useState(false);
+  // البند 157 (القرار 73أ): the tracked fold's LIVE sweep — the lab owns
+  // the progress (the host owns the gesture on the real phone) and the
+  // grid draws it: the probe steps this value for its monotonic ladder.
+  const [foldSweep, setFoldSweep] = useState(0.5);
   // MA3.10 — the month title garden: where the title appears it reads
   // the formatPeriod month form («11/2026»-shaped, MANAGE §3.10) and the
   // NAME stays with the screen reader. It starts at the CURRENT month
@@ -4066,6 +4070,90 @@ export function App() {
               collapsible
               collapsed={monthCollapsed}
               onCollapsedChange={setMonthCollapsed}
+              value={plainDay}
+              today="2026-11-27"
+              items={monthItems}
+              onChange={(next) => setPlainDay(typeof next === 'string' ? next : plainDay)}
+            />
+          </div>
+          {/* البند 157 (القرار 73أ — مرجع samsung-calendar): الطي المتتبع
+              بالإصبع. Three PINNED rungs of the fold ladder (0 the open
+              month, 0.5 the half fold — the far edge rows clipped and
+              faded, the selected week growing toward the strip — 1 the
+              strip) the probe measures at BOTH font scales, and a LIVE
+              sweep garden: the lab owns the progress exactly as the
+              orders screen will own the gesture — the grid only draws
+              (the component owns no motion; reduced motion on the real
+              host jumps 0/1). All exempt: the mid-ladder heights are the
+              fold's own geometry, not the at-rest 266 spec the measure
+              gate reads (the K3.2 garden's own convention). */}
+          <div className="lab-row lab-row--full" data-ds-check="month-grid-collapse-progress" data-ds-exempt>
+            <span className="lab-label">{t('monthGrid.collapseP0')}</span>
+            <MonthGrid
+              className="lab-month-full"
+              month="11/2026"
+              mode="single"
+              cellShape="plain"
+              collapsible
+              collapseProgress={0}
+              value={plainDay}
+              today="2026-11-27"
+              items={monthItems}
+              onChange={(next) => setPlainDay(typeof next === 'string' ? next : plainDay)}
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="month-grid-collapse-progress" data-ds-exempt data-progress="0.5">
+            <span className="lab-label">{t('monthGrid.collapsePHalf')}</span>
+            <MonthGrid
+              className="lab-month-full"
+              month="11/2026"
+              mode="single"
+              cellShape="plain"
+              collapsible
+              collapseProgress={0.5}
+              value={plainDay}
+              today="2026-11-27"
+              items={monthItems}
+              onChange={(next) => setPlainDay(typeof next === 'string' ? next : plainDay)}
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="month-grid-collapse-progress" data-ds-exempt data-progress="1">
+            <span className="lab-label">{t('monthGrid.collapseP1')}</span>
+            <MonthGrid
+              className="lab-month-full"
+              month="11/2026"
+              mode="single"
+              cellShape="plain"
+              collapsible
+              collapseProgress={1}
+              value={plainDay}
+              today="2026-11-27"
+              items={monthItems}
+              onChange={(next) => setPlainDay(typeof next === 'string' ? next : plainDay)}
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="month-grid-collapse-sweep" data-ds-exempt>
+            <span className="lab-label">{t('monthGrid.collapseSweep')}</span>
+            {/* the LIVE ladder — a native range input (the lab's own
+                control, not a library component): dragging it feeds the
+                grid the progress the finger will feed it on the phone. */}
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.01}
+              value={foldSweep}
+              aria-label={t('monthGrid.collapseSweep')}
+              onChange={(event) => setFoldSweep(event.currentTarget.valueAsNumber)}
+              data-ds-exempt=""
+            />
+            <MonthGrid
+              className="lab-month-full"
+              month="11/2026"
+              mode="single"
+              cellShape="plain"
+              collapsible
+              collapseProgress={foldSweep}
               value={plainDay}
               today="2026-11-27"
               items={monthItems}

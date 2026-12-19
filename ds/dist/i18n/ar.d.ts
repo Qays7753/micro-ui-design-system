@@ -2972,6 +2972,22 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "قابل للطيّ";
     };
+    readonly 'monthGrid.collapseP0': {
+        readonly kind: "badge";
+        readonly text: "طيّ متتبع — التقدّم 0: الشهر مفتوح";
+    };
+    readonly 'monthGrid.collapsePHalf': {
+        readonly kind: "badge";
+        readonly text: "طيّ متتبع — التقدّم 0.5: نصف مطوي";
+    };
+    readonly 'monthGrid.collapseP1': {
+        readonly kind: "badge";
+        readonly text: "طيّ متتبع — التقدّم 1: شريط الأسبوع";
+    };
+    readonly 'monthGrid.collapseSweep': {
+        readonly kind: "badge";
+        readonly text: "طيّ متتبع — اكتسح التقدّم بإصبعك";
+    };
     readonly 'state.monthTitle': {
         readonly kind: "badge";
         readonly text: "عنوان الشهر";
@@ -9313,6 +9329,22 @@ export declare const ar: {
     'monthGrid.collapsible': {
         readonly kind: "badge";
         readonly text: "قابل للطيّ";
+    };
+    'monthGrid.collapseP0': {
+        readonly kind: "badge";
+        readonly text: "طيّ متتبع — التقدّم 0: الشهر مفتوح";
+    };
+    'monthGrid.collapsePHalf': {
+        readonly kind: "badge";
+        readonly text: "طيّ متتبع — التقدّم 0.5: نصف مطوي";
+    };
+    'monthGrid.collapseP1': {
+        readonly kind: "badge";
+        readonly text: "طيّ متتبع — التقدّم 1: شريط الأسبوع";
+    };
+    'monthGrid.collapseSweep': {
+        readonly kind: "badge";
+        readonly text: "طيّ متتبع — اكتسح التقدّم بإصبعك";
     };
     'state.monthTitle': {
         readonly kind: "badge";

@@ -114,6 +114,7 @@ export function MonthGrid({
   collapsible = false,
   collapsed: collapsedProp,
   onCollapsedChange,
+  collapseProgress,
   onChange,
   className,
   id,
@@ -170,6 +171,23 @@ export function MonthGrid({
     onCollapsedChange?.(next);
   };
 
+  /* البند 157 (القرار 73أ): the finger-tracked fold. The host owns the
+   *  gesture and passes its progress; the grid DRAWS it. Clamped to
+   *  [0, 1]; omitted — K3.2's binary contract, untouched. */
+  const progress = collapseProgress === undefined
+    ? undefined
+    : Math.min(1, Math.max(0, collapseProgress));
+  /** The mid ladder draws only BETWEEN the ends: 0 and 1 are TODAY'S
+   *  exact open and collapsed anatomy (the branch renders them), so
+   *  the endpoints stay pixel-identical to the binary states. */
+  const collapsing = progress !== undefined && progress > 0 && progress < 1;
+  /** The DRAWN state: progress owns it when passed (1 = the strip);
+   *  the host's boolean otherwise, exactly as K3.2. The HANDLE keeps
+   *  reading the semantic `collapsed` — mid-drag the host has not
+   *  flipped it yet, and the drawn strip follows the finger, not the
+   *  stored state. */
+  const drawnCollapsed = progress !== undefined ? progress >= 1 : collapsed;
+
   /** K3.2: the collapsed strip renders the SELECTED day's week alone —
    *  «بتشريح WeekStrip نفسه» (size.weekstrip-cell): the week row the
    *  selection (or today, when nothing is selected) sits in. */
@@ -179,6 +197,26 @@ export function MonthGrid({
     return weeks.findIndex((week) => week.some((day) => day !== null && day.date === anchorKey));
   }, [weeks, selectedDate, today]);
 
+  /** البند 157: the fold ladder — rank = depth − |row − anchor|: the
+   *  month's two EDGE rows fold first and the fold converges inward
+   *  toward the selected day's week (the reference's own mid frame:
+   *  rows clip and fade from BOTH edges together; the anchor week
+   *  rises alone). A row's fraction at progress p is p×depth − rank —
+   *  one rung at a time, strictly monotone: every rung interval drops
+   *  a full row (size.touch-min) while the anchor gains at most its
+   *  56-rung remainder, so the grid height never rises on the way
+   *  down. */
+  const anchorRow = collapsing ? (collapsedWeekIndex >= 0 ? collapsedWeekIndex : 0) : -1;
+  const foldDepth = collapsing ? Math.max(anchorRow, weeks.length - 1 - anchorRow) : 0;
+  const foldOf = (rowIndex: number): number => {
+    if (!collapsing || rowIndex === anchorRow) return 0;
+    const rank = foldDepth - Math.abs(rowIndex - anchorRow);
+    return Math.min(1, Math.max(0, (progress ?? 0) * foldDepth - rank));
+  };
+  /** The fraction the row carries as a custom property — a plain
+   *  number for CSS calc, free of float dust (0.1×3 artifacts). */
+  const foldText = (fold: number): string => String(Math.round(fold * 1e6) / 1e6);
+
   /** The first day-carrying cell's date — the tab stop (roving tabindex). */
   const firstDay = weeks.flat().find((day) => day !== null)?.date;
 
@@ -187,12 +225,21 @@ export function MonthGrid({
     `mds-month-grid--${mode}`,
     `mds-month-grid--${cellShape}`,
     collapsible ? 'mds-month-grid--collapsible' : '',
-    collapsed ? 'mds-month-grid--collapsed' : '',
+    drawnCollapsed ? 'mds-month-grid--collapsed' : '',
+    collapsing ? 'mds-month-grid--collapsing' : '',
     className,
   ]
     .filter(Boolean)
     .join(' ');
   const gridName = t('month.srGrid', { month: t(MONTH_KEYS[anchor.month]), year: anchor.year });
+  /** The mid ladder's root plumbing: the anchor's growth curve reads
+   *  the progress from the root (one var, one source) and the probe
+   *  reads the drawn rung off data-collapse-progress. Both are
+   *  layout-neutral attributes — the endpoint branches keep TODAY'S
+   * exact DOM plus the one data attribute. */
+  const rootStyle = collapsing
+    ? ({ ...(style as Record<string, string | undefined>), '--mds-month-progress': foldText(progress ?? 0) } as React.CSSProperties)
+    : style;
 
 
   /** A cell press: single reports the day; range grows the draft. */
@@ -219,11 +266,12 @@ export function MonthGrid({
     <div
       ref={ref}
       id={id}
-      style={style}
+      style={rootStyle}
       className={classes}
       role="grid"
       aria-label={gridName}
       data-month={`${String(anchor.month).padStart(2, '0')}/${anchor.year}`}
+      data-collapse-progress={progress !== undefined ? foldText(progress) : undefined}
       onKeyDown={mode === 'view' ? undefined : (event) => walkArrows(event)}
       data-ds-check="month-grid"
       {...rest}
@@ -242,17 +290,36 @@ export function MonthGrid({
           at size.weekstrip-cell height — «بتشريح WeekStrip نفسه». */}
       <div
         className="mds-month-body"
-        {...(collapsed ? { 'data-collapsed-week': collapsedWeekIndex } : {})}
+        {...(drawnCollapsed ? { 'data-collapsed-week': collapsedWeekIndex } : {})}
       >
-        {(collapsed ? [weeks[collapsedWeekIndex >= 0 ? collapsedWeekIndex : 0]] : weeks).map(
-          (week, rowIndex) => (
+        {(drawnCollapsed ? [weeks[collapsedWeekIndex >= 0 ? collapsedWeekIndex : 0]] : weeks).map(
+          (week, rowIndex) => {
+            /* البند 157: the mid ladder's per-row drawing — the folding
+             *  row carries its fraction (CSS clips and fades it), the
+             *  fully folded row leaves the tab order, and the anchor
+             *  week keeps its seat while it grows. Rows that have not
+             *  started folding carry NO class and NO inline style: their
+             *  natural height (min-height that grows with the text)
+             *  stays untouched at every font scale. */
+            const fold = collapsing ? foldOf(rowIndex) : 0;
+            const rowClass = [
+              'mds-month-week',
+              drawnCollapsed ? 'mds-month-week--collapsed' : '',
+              collapsing && rowIndex === anchorRow ? 'mds-month-week--anchor' : '',
+              collapsing && fold >= 1 ? 'mds-month-week--folded' : '',
+              collapsing && fold > 0 && fold < 1 ? 'mds-month-week--folding' : '',
+            ].filter(Boolean).join(' ');
+            const rowStyle = collapsing && fold > 0 && fold < 1
+              ? ({ '--mds-month-fold': foldText(fold) } as React.CSSProperties)
+              : (drawnCollapsed && rowIndex === 0 && collapsedWeekIndex > 0
+                  ? { transform: 'translateY(0)' }
+                  : undefined);
+            return (
             <div
-              className={['mds-month-week', collapsed ? 'mds-month-week--collapsed' : ''].filter(Boolean).join(' ')}
+              className={rowClass}
               role="row"
               key={rowIndex}
-              style={collapsed && rowIndex === 0 && collapsedWeekIndex > 0
-                ? { transform: 'translateY(0)' }
-                : undefined}
+              style={rowStyle}
             >
               {week.map((day, dayIndex) => {
                 if (!day) {
@@ -277,7 +344,7 @@ export function MonthGrid({
                     count={dayItems(items?.[day.date]).count}
                     attention={dayItems(items?.[day.date]).attention}
                     cellShape={cellShape}
-                    collapsed={collapsed}
+                    collapsed={drawnCollapsed}
                     disabled={
                       (min !== undefined && dateKey(day.date) < dateKey(min))
                       || (max !== undefined && dateKey(day.date) > dateKey(max))
@@ -290,7 +357,8 @@ export function MonthGrid({
                 );
               })}
             </div>
-          ),
+            );
+          },
         )}
       </div>
       {collapsible ? (

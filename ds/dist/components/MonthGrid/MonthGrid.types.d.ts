@@ -77,6 +77,22 @@ export interface MonthGridProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
      *  the keyboard — the host stores it (the «finds it as they left
      *  it» contract). */
     onCollapsedChange?: (collapsed: boolean) => void;
+    /** البند 157 (القرار 73أ — مرجع samsung-calendar): the FINGER-TRACKED
+     *  fold. The component does NOT own the gesture: the host passes the
+     *  fold's progress and the library DRAWS it only — 0 the open month
+     *  exactly as today, 1 the collapsed week strip exactly as today (the
+     *  binary `collapsed` prop keeps owning the handle's semantics), and
+     *  between them the rows fold row by row toward the selected day's
+     *  week: the fold ladder starts at the month's two EDGES and converges
+     *  inward (the reference's own mid frame: the rows clip and fade from
+     *  both edges together), the folding row rides its fraction as a clip +
+     *  fade, and the anchor week grows toward WeekStrip's own 56 rung. The
+     *  value is clamped to [0, 1] (out-of-range draws the nearer end).
+     *  Reduced motion: the host jumps 0/1 and the grid draws each state
+     *  instantly — nothing animates inside (no transition touches the
+     *  ladder). Every size rides its token by name (size.touch-min,
+     *  size.weekstrip-cell-44, size.weekstrip-cell-56). */
+    collapseProgress?: number;
     /** Reports the picked day (single) or the growing range draft (range) —
      * grid-snapped dates; view mode never fires it. */
     onChange?: (value: MonthGridValue) => void;
