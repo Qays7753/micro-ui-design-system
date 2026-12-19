@@ -85,10 +85,8 @@ def main():
                 page.locator('[aria-label^="رجوع إلى"]').first.tap()
                 time.sleep(0.9)
 
-                # D-02.1: التقديم (الرفع المحاكى) — رجوع من الملف ← الدليل
-                # ← حجوزاتي (رئيسية: زر القائمة على الرئيسية وحدها)
-                page.locator('[aria-label^="رجوع إلى"]').first.tap()
-                time.sleep(0.8)
+                # D-02.1: التقديم (الرفع المحاكى) — الدليل ← حجوزاتي
+                # (رئيسية: زر القائمة على الشاشات الرئيسية وحدها)
                 page.locator('[aria-label^="رجوع إلى"]').first.tap()
                 time.sleep(0.9)
                 page.locator('[aria-label="القائمة"]').first.tap()
@@ -119,6 +117,9 @@ def main():
                 page.locator('text=مهند العامري').first.tap()
                 time.sleep(1.3)
                 shot(page, f"a03-review-f{font}-390")
+                # رجوعان: A-03 ← A-02 ← جذر «التوصيل» (الشريط الرئيسي)
+                page.locator('[aria-label="رجوع"]').first.tap()
+                time.sleep(0.9)
                 page.locator('[aria-label="رجوع"]').first.tap()
                 time.sleep(0.9)
 
@@ -150,19 +151,26 @@ def main():
                         {"offline": False, "downloadThroughput": -1, "uploadThroughput": -1, "latency": 0})
             time.sleep(1.5)
 
-            # ── «غير متاح الآن» بصورتها الحقيقية 1:1: السائق يوقف
-            #    الاستقبال ثم المالك يفتح ملفه من حجوزاته
-            page.locator('[aria-label="القائمة"]').first.tap()
-            time.sleep(1.0)
-            page.locator('[data-sim-account-panel] .mds-object-row:has-text("سجّل الخروج")').first.tap()
-            time.sleep(1.2)
-            page.locator('[data-sim-role-screen] .mds-object-row:has-text("عمر الزعبي")').first.tap()
+            # ── «غير متاح الآن» بصورتها الحقيقية 1:1: المراجع يوقف عمر
+            #    إدارياً (A-06 ← A-07) ثم المالك يفتح ملفه من حجوزاته
+            fresh(page, url, 100)
+            page.locator('[data-sim-role-screen] .mds-object-row:has-text("مراجعة المنصة")').first.tap()
             time.sleep(1.6)
-            tab(page, "ملفي")
-            page.locator('button:has-text("أوقف الاستقبال")').first.tap()
-            time.sleep(1.0)
-            page.locator('.mds-confirm-sheet button:has-text("أوقف الاستقبال")').first.tap()
+            tab(page, "السائقون")
+            page.locator('.mds-object-row:has-text("عمر الزعبي")').first.tap()
+            time.sleep(1.4)
+            page.locator('button:has-text("أوقف السائق")').first.tap()
             time.sleep(1.2)
+            page.fill('textarea', 'اختبار حالة غير متاح في المحاكاة')
+            time.sleep(0.6)
+            # زر A-07 الرئيسي (يعمل بعد السبب) ثم زر ورقة التأكيد —
+            # كلاهما «أوقف السائق» (والعنوان «أوقف عمر الزعبي؟» نص الورقة)
+            page.locator('button:has-text("أوقف السائق")').first.tap()
+            time.sleep(1.0)
+            page.locator('.mds-confirm-sheet button:has-text("أوقف السائق")').first.tap()
+            time.sleep(1.4)
+            page.locator('[aria-label="رجوع"]').first.tap()
+            time.sleep(0.9)
             page.locator('[aria-label="القائمة"]').first.tap()
             time.sleep(1.0)
             page.locator('[data-sim-account-panel] .mds-object-row:has-text("سجّل الخروج")').first.tap()
@@ -170,8 +178,9 @@ def main():
             page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة")').first.tap()
             time.sleep(1.6)
             tab(page, "التوصيل")
-            # أول حجز «مع السائق/مؤكد» لعمر → O-10 → قسم السائق → O-04
-            page.locator('.mds-order-row:has-text("عمر")').first.tap()
+            # صف قرار لعمر في «بانتظار قرارك» يفتح O-10 (الضغط على الصف
+            # لا زره) ← قسم السائق ← O-04
+            page.locator('.sim-needs-row:has-text("عمر") .mds-object-row').first.tap()
             time.sleep(1.5)
             page.locator('.mds-object-row:has-text("السائق 1042")').first.tap()
             time.sleep(1.4)
