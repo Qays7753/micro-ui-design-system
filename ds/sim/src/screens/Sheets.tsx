@@ -71,7 +71,7 @@ import type { Movement } from '../data/types';
 import { EXPENSE_CATEGORIES, QUICK_ACTIONS } from '../texts';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../state/types';
-import { LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList, whenLine } from './parts';
+import { LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList } from './parts';
 import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
 import { useExpandInPlace } from '../motion/expandInPlace';
@@ -381,7 +381,13 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
       >
         <SheetBody>
           <Surface>
-            <ObjectRow label={kindLine} caption={`التاريخ ${whenLine(movement.date, movement.time)}`} value={<Money value={moneyText(movement.amount)} />} />
+            {/* 78د (قرار المالك بعد مراجعة 0.17.5): التاريخ وحده في
+                الصف، والوقت تفصيل مكانه هذه الورقة — صفان صريحان
+                أحدهما للتاريخ والآخر للوقت (كانا ملحمين في سطر واحد
+                مع سطر النوع). */}
+            <ObjectRow label={kindLine} caption="النوع" value={<Money value={moneyText(movement.amount)} />} />
+            <ObjectRow label={dateDisplay(movement.date) ?? '—'} caption="التاريخ" />
+            <ObjectRow label={time12(movement.time) ?? '—'} caption="الوقت" />
             <ObjectRow label={movement.party ?? '—'} caption={movement.party ? 'الطرف' : 'الطرف: —'} />
             <ObjectRow label={movement.note || '—'} caption={movement.note ? 'الوصف' : 'الوصف: —'} />
             {movement.linkedOrderId ? <ObjectRow label={`طلب ${movement.linkedOrderId}`} caption="مرتبط بـ" /> : null}
@@ -673,7 +679,9 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
               <ObjectRow
                 key={m.id}
                 label={`${m.type === 'in' ? 'داخل' : m.type === 'out' ? 'خارج' : 'تحويل'} · ${m.party ?? m.note ?? '—'}`}
-                caption={`${m.id} · ${whenLine(m.date, m.time)}`}
+                /* 78د: التاريخ وحده في الصف — الوقت في ورقة الحركة
+                    نفسها عند الضغط عليها (كان whenLine يلحمهما). */
+                caption={`${m.id} · ${dateDisplay(m.date) ?? '—'}`}
                 value={<Money value={moneyText(m.amount)} />}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
               />

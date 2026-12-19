@@ -45,6 +45,7 @@ import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, SIM_TODAY, WEEK_START, debtA
 import type { Debt } from '../../data/types';
 import { useOpenedMark } from '../../motion/useOpenedMark';
 import { movementSearchText } from '../barSearch';
+import { dateDisplay } from '../../format';
 
 /** ISO 'YYYY-MM-DD' → 'D/M/YYYY' (PeriodSwitcher's date words). */
 function isoToDmy(iso: string): string {
@@ -63,6 +64,11 @@ function fundIcon(kind: string) {
   const Icon = kind === 'fund-cash' ? FundCashIcon : kind === 'fund-wallet' ? FundWalletIcon : FundBankIcon;
   return <Icon size={20} />;
 }
+
+/** القرار 78ب — زوايا شبكة الصناديق بموضع البلاطة: أعلى اليمين ثم
+ *  أعلى اليسار ثم أسفل اليمين (وفعل التحويل رابعها أسفل اليسار في
+ *  JSX نفسها أدناه) — الشبكة كلها مربع واحد كالشعار. */
+const FUND_TILE_CORNERS = ['start', 'start-end', 'end-start'] as const;
 
 /** وصف صف الطرف في «لك»/«عليك» (أ.2/أ.3): ورد النوع ثم عمر الرصيد،
  *  وخط الدفع الجزئي وحده بنصه «دُفع X من Y د» (الصفر يقول شيئاً فارغاً
@@ -280,7 +286,7 @@ export function FinanceScreen() {
             للوكيل الأول: الإصلاح الأصلي مكانه المكتبة. S3: تُفلتر
             بالبحث، وفعل «تحويل» ليس نتيجة بحث فيختفي معه. */}
         <div className="sim-funds-grid">
-          {visibleFunds.map((fund) => {
+          {visibleFunds.map((fund, i) => {
             const balance = fundBalance(view.movements, fund.id);
             const hasDraft = view.movements.some(
               (m) => !m.saved && (m.fund === fund.id || m.from === fund.id),
@@ -288,6 +294,19 @@ export function FinanceScreen() {
             return (
               <Tile
                 key={fund.id}
+                /* القرار 78ب (خيار الوكيل الأول e22c7065): زاوية Tile
+                   بالموضع — الشبكة كلها تُقرأ مربعاً واحداً بأربع زوايا
+                   خارجية مدوّرة مثل الشعار: أول صندوق زاويته أعلى اليمين
+                   (start)، والثاني أعلى اليسار (start-end)، والثالث أسفل
+                   اليمين (end-start)، وفعل «تحويل» رابعها أسفل اليسار
+                   (end) — وبموضع الصف لا باسم الصندوق فلا يكسرها أي
+                   إعادة ترتيب لاحقة لمربعات المالية بعد رأي Claude
+                   Design (لا تغيير ترتيب الآن — الزوايا وحدها). قيم
+                   صريحة لأن شبكة المضيف sim-funds-grid (ق1/الخط الكبير)
+                   ليست mds-tile-grid فلا يقرأها 'auto'. في عمود واحد
+                   بخط 200% يقرأ التكديس كله مربعاً طويلاً بزواياه
+                   الأربع الخارجية. */
+                corner={FUND_TILE_CORNERS[i] ?? 'none'}
                 label={fund.name}
                 leading={fundIcon(fund.kind)}
                 value={<Money value={moneyText(balance)} />}
@@ -301,11 +320,12 @@ export function FinanceScreen() {
             );
           })}
           {/* الخلية الرابعة: فعل «تحويل» بين الصناديق (المرجع أ.1) — يفتح
-              ورقة الحركة بنوع التحويل جاهزاً (نمط مفاتيح الأفعال نفسها). */}
+              ورقة الحركة بنوع التحويل جاهزاً (نمط مفاتيح الأفعال نفسها).
+              78ب: رابع الزوايا الأربع — أسفل اليسار (end). */}
           {!searchQuery && visibleFunds.length === 3 ? (
             <Tile
               label="تحويل"
-              tone="end"
+              corner="end"
               leading={<TransferIcon size={20} />}
               trailing="بين الصناديق"
               onPress={() => dispatch({ type: 'ui/openSheet', id: 'movement:transfer' })}
@@ -405,7 +425,9 @@ export function FinanceScreen() {
                 to={FUNDS.find((f) => f.id === m.to)?.name ?? '—'}
                 caption={m.note || MOVEMENT_OP_WORDS[m.op]}
                 value={moneyText(m.amount)}
-                time={whenLine(m.date, m.time)}
+                /* 78د: التاريخ وحده في الصف — الوقت تفصيل في ورقة
+                    الحركة عند الضغط (كان whenLine يلحمهما معاً). */
+                time={dateDisplay(m.date) ?? undefined}
                 landed={landedIds.includes(m.id) ? 'frequent' : undefined}
                 {...openedMark(`object:${m.id}`)}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
@@ -417,7 +439,9 @@ export function FinanceScreen() {
                 caption={m.party ? `${MOVEMENT_OP_WORDS[m.op]} · ${FUNDS.find((f) => f.id === m.fund)?.name}` : FUNDS.find((f) => f.id === m.fund)?.name}
                 value={moneyText(m.amount)}
                 direction={m.type === 'in' ? 'in' : 'out'}
-                time={whenLine(m.date, m.time)}
+                /* 78د: التاريخ وحده في الصف — الوقت تفصيل في ورقة
+                    الحركة عند الضغط (كان whenLine يلحمهما معاً). */
+                time={dateDisplay(m.date) ?? undefined}
                 landed={landedIds.includes(m.id) ? 'frequent' : undefined}
                 {...openedMark(`object:${m.id}`)}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}

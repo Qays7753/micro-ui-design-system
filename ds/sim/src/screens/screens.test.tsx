@@ -264,6 +264,67 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(p3[1]!.textContent).not.toContain('لـ4');
   });
 
+  test('القرار 78ب: زوايا شبكة الصناديق الأربع بالموضع — الشبكة كلها مربع واحد كالشعار', async () => {
+    await enterOwner();
+    await press(screen.getAllByText('المالية')[0]!);
+    await settleTransition();
+    // بلاطات الشبكة بترتيبها: درج الكاش ثم الحساب ثم المحفظة ثم تحويل —
+    // زاوية كل بلاطة خارجية بموضعها: أعلى اليمين، أعلى اليسار، أسفل
+    // اليمين، أسفل اليسار (corner يغلب tone؛ كانت الحساب والمحفظة
+    // تأخذان زاوية أعلى اليمين نفسها بافتراض tone اليدوي).
+    const corners = [...document.querySelectorAll('.sim-funds-grid .mds-tile')].map(
+      (t) => t.getAttribute('data-ds-corner'),
+    );
+    expect(corners).toEqual(['start', 'start-end', 'end-start', 'end']);
+    // لا بلاطة بلا زاوية صريحة (لا tone يدوي يرسم زاوية أعلى اليمين
+    // لكل من لا يمررها).
+    expect(document.querySelectorAll('.sim-funds-grid .mds-tile--start').length).toBe(0);
+  });
+
+  test('القرار 78د: التاريخ وحده في صف الحركة والوقت في ورقة التفاصيل عند الضغط', async () => {
+    await enterOwner();
+    await press(screen.getAllByText('المالية')[0]!);
+    await settleTransition();
+    // صفوف «الحركات» في المالية: التاريخ وحده تحت المبلغ — لا وقت
+    // (لا «ص» ولا «م» في أي صف من القسم).
+    const movementsSection = [...document.querySelectorAll('[data-section-kind="history"]')].find(
+      (s) => s.textContent?.includes('الحركات'),
+    )!;
+    expect(movementsSection).toBeTruthy();
+    const rows = [...movementsSection.querySelectorAll('.mds-movement-row, .mds-transfer-row')];
+    expect(rows.length).toBeGreaterThanOrEqual(3);
+    for (const row of rows) {
+      expect(row.textContent).toMatch(/\d{2}\/\d{2}\/\d{4}/); // التاريخ وحده
+      expect(row.textContent).not.toMatch(/\d{1,2}:\d{2}\s?(ص|م)/); // لا وقت
+    }
+    // الضغط على صف حركة يفتح ورقة التفاصيل: صفّا «التاريخ» و«الوقت»
+    // صريحان فيها — الوقت تفصيل مكانه هذه الورقة وحدها.
+    await press(rows[0]!);
+    await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
+    const sheet = document.querySelector('.mds-sheet');
+    expect(sheet).toBeTruthy();
+    expect(sheet!.textContent).toContain('النوع');
+    expect(sheet!.textContent).toContain('التاريخ');
+    expect(sheet!.textContent).toContain('الوقت');
+    expect(sheet!.textContent).toMatch(/\d{1,2}:\d{2}\s?(ص|م)/); // الوقت في الورقة
+    // شاشة الحركات: رؤوس المجموعات تحمل التاريخ ومجموعه، والصفوف
+    // نفسها بلا وقت — والوقت في ورقتها كذلك.
+    await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
+    fireEvent.pointerDown(sheet!.querySelector('.mds-sheet-close button') ?? sheet!, { pointerId: 1 });
+    fireEvent.pointerUp(sheet!.querySelector('.mds-sheet-close button') ?? sheet!, { pointerId: 1 });
+    await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
+    await press(screen.getAllByText('الكل')[0]!);
+    await settleTransition();
+    const body = document.querySelector('[data-sim-screen-body="movements"]');
+    expect(body).toBeTruthy();
+    const screenRows = [...body!.querySelectorAll('.mds-movement-row, .mds-transfer-row')];
+    expect(screenRows.length).toBeGreaterThanOrEqual(3);
+    for (const row of screenRows) {
+      expect(row.textContent).not.toMatch(/\d{1,2}:\d{2}\s?(ص|م)/); // لا وقت في الصف
+    }
+    expect(body!.querySelectorAll('.sim-mov-head__date').length).toBeGreaterThanOrEqual(1); // التاريخ في الرأس
+  });
+
   test('الطلبات: المجموعة 2 — التقويم الافتراضي (شبكة المربعات واليوم المحدد تحته)، وبلاطة التبديل، والقائمة أجندة من اليوم', async () => {
     await enterOwner();
     // Navigate via the owner's TabBar (المالية · الطلبات · اليوم · التوصيل · السوق).
