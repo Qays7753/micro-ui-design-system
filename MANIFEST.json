@@ -863,7 +863,7 @@
   "tools/ds-gates/ds-structure.py": "8ddaeb1d8986d78f73c7f373f72e9b0f298ad08c44abd94c95d2b5a4139d3872",
   "tools/ds-gates/ds-tabular.py": "b3c8d78a480401206a70467ffb2a5e66946edf6fa8a1fe574c062d580c65422a",
   "tools/ds-gates/fixtures/design-standard-check/bad/component-x/README.md": "046446b78308fce40b89145224f8e32f4bebbf08b90d53155d32cfce5b62ac33",
-  "tools/ds-gates/fixtures/design-standard-check/bad/page.html": "149cf9a51b6bf428d823084f574aca68b624c14bedfd77c953e109726613524f",
+  "tools/ds-gates/fixtures/design-standard-check/bad/page.html": "5d4e4e232071a05cfb2beac088cfb7856a58e468cc8fbb1a2d5fa36f6336b136",
   "tools/ds-gates/fixtures/design-standard-check/bad/styles.css": "a6299d2deab139f117dc1d6aa3bcc63c88b3d2f35cae0a925508b709c53cf9c1",
   "tools/ds-gates/fixtures/design-standard-check/clean/component-x/README.md": "0791d65af7e4d2d18986a79d63a41ec26c3a67270f1982393848cd26c0b5d595",
   "tools/ds-gates/fixtures/design-standard-check/clean/page.html": "7a7367276491b7bc8dffa1a6dee0624768ca81b80c6ce5d83e4dd09ab0fb5b5e",

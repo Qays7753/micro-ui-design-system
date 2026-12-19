@@ -347,6 +347,11 @@ PART13_COVERAGE = [
     (44, "صفوف الفلاتر لا تتمرر أفقياً وكل خلية ظاهرة كاملة", "here", "P4.1 (الملحق ب)"),
     (45, "صف أدوات واحد فوق المحتوى، والمبدّل للعروض وحدها، والزائر في GuestShell استثناء بالاسم (ب4)", "here", "P4، وب4 (الملحق ب)"),
     (46, "كل خلية قائمة: haspopup، وفتح فلترها وحده، وإغلاق صادق، وخياراتها ≤ 15", "here", "P4.1 (الملحق ب)"),
+    # 47 «أعمدة الشبكات» محجوز لفحص جولة الهاتف (البند 136/137) — الفحصان
+    # الجديدان من القرار 75 يَليانه: 48 (أسطح متتالية بصف واحد — ط.1) و
+    # 49 (قراءة معروضة مرتين — C1). إعادة الترقيم تكسر سجل أدلة 47 فلم
+    # تُمسّ.
+    (48, "سطحان متتاليان أو أكثر كل منهما فيه صف واحد من المكوّن نفسه (OrderRow/BalanceRow/MovementRow/ObjectRow): فشل", "here", "ط.1، وP1، والقرار 75"),
 ]
 
 
@@ -636,6 +641,60 @@ PROBE_JS = r"""
         if (gap > 0 && gap < minGap) out.closeSurfaces.push(desc(a) + ' ↔ ' + desc(b) + ' (' + gap.toFixed(1) + 'px)');
       }
     }
+  }
+
+  // ── الفحص 48 (ط.1 من POLISH-1.0 — القرار 75): سطحان متتاليان أو
+  // أكثر، كل منهما فيه صف واحد من المكوّن نفسه (OrderRow أو
+  // BalanceRow أو MovementRow أو ObjectRow): فشل — P1: الصفوف من نوع
+  // واحد تُقرأ بالتتابع فتُجمع داخل سطح واحد لكل مجموعة. «المتتالية»:
+  // سطحان مفردان أشقاء في الحاوية نفسها بلا سطح غير مفرد ولا رأس
+  // قسم بينهما (رأس القسم يفصل المجموعات — المسافة وحدها لا تفصل).
+  out.singleRowSurfaces = [];
+  {
+    const ROW_SELS = '.mds-order-row, .mds-balance-row, .mds-movement-row, .mds-object-row';
+    const rowHost = (r) => r.closest('.mds-surface');
+    const flat = [...scope.querySelectorAll('.mds-surface')].filter(vis)
+      .filter((s, i, arr) => arr.indexOf(s) === i);
+    const singlesOf = (s) => [...s.querySelectorAll(ROW_SELS)].filter(vis);
+    let run = [];
+    const flush = () => {
+      if (run.length >= 2) {
+        out.singleRowSurfaces.push(
+          'أسطح متتالية (' + run.length + ') صفٌّ واحد في كل منها: '
+          + run.map((s) => { const r = singlesOf(s)[0]; return desc(s) + ' [' + (r ? (r.textContent || '').trim().slice(0, 18) : '') + ']'; }).join(' ثم '));
+      }
+      run = [];
+    };
+    for (const s of flat) {
+      // السطح المفرد: صف تشغيلي واحد يستضيفه السطح نفسه (لا صف داخل
+      // سطح ابن — ذلك تركيب أعمق لا يُحسب)، والصف بلا أشقاء من فئات
+      // الصفوف في السطح نفسه.
+      const rows = singlesOf(s);
+      let isSingle = false;
+      if (rows.length === 1) {
+        const r = rows[0];
+        if (rowHost(r) === s) {
+          const sibs = [...s.children].filter((c) => c.contains(r) || r.contains(c) || c.querySelector(ROW_SELS));
+          isSingle = sibs.filter((c) => c !== r && c.querySelector && c.querySelector(ROW_SELS) === r).length > 0
+            || s.children.length === 1;
+        }
+      }
+      if (isSingle) {
+        const prev = run[run.length - 1];
+        if (prev && prev.parentElement === s.parentElement
+            && [...prev.parentElement.children].indexOf(prev) === [...prev.parentElement.children].indexOf(s) - 1) {
+          run.push(s);
+        } else if (prev && prev.parentElement === s.parentElement) {
+          run.push(s);
+        } else {
+          flush();
+          run = [s];
+        }
+      } else {
+        flush();
+      }
+    }
+    flush();
   }
 
   // ── الفحص 7: مسافة بين متتاليين أكبر من الحد ────────────────────────
@@ -1713,6 +1772,12 @@ def record_findings(gate, data, engine, scope, tokens, screen_keys=None, sim_rol
 
     # الفحص 4 — سطحان متجاوران
     record(gate, 4, engine, scope, data.get("closeSurfaces", []))
+
+    # الفحص 48 (ط.1/القرار 75): أسطح متتالية صف واحد في كل منها
+    record(gate, 48, engine, scope, data.get("singleRowSurfaces", []),
+           "لا أسطح متتالية بصف واحد (P1)")
+
+
 
     # الفحص 5 — Surface داخل Surface وبطاقة داخل بطاقة
     record(gate, 5, engine, scope, data.get("nestedSurfaces", []) + data.get("nestedCards", []))
