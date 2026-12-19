@@ -12,7 +12,7 @@ import { useState } from 'react';
 import {
   BalanceRow, Button, ChartBars, ChartCard, ContextBar, InsightCard, LedgerRow,
   Money, MovementRow, NotificationsButton, ObjectRow, OrderRow, ProjectSwitcher, Statement, StatusBadge, Surface,
-  TabBar, TabBarTab, WeekStrip, ar, t, NavTodayIcon, NavFinanceIcon } from '@micro/ds';
+  TabBar, TabBarTab, Tile, WeekStrip, ar, t, NavTodayIcon, NavFinanceIcon } from '@micro/ds';
 import { PageHeader } from '@micro/ds';
 /* MB5: the six new manage components land on this page at their journey
    positions (PLAN-MANAGE MB5: the row under the header in «مشروعي الآن»
@@ -502,6 +502,18 @@ function Decision75DividerGarden() {
             <BalanceRow label="مؤسسة الخطيب" caption="التزام مورد" amount={40} mark="خ" />
           </Surface>
         </Section>
+      </div>
+      {/* 75(ج) — the fund tiles specimen for «المالية» (الوكيل الثالث):
+          the new Tile option — valueVariant="amount-row" carries the
+          balance as the Money line (16/24/600), and the negative rides
+          valueTone="problem" (status-problem-fg text, NO background). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">بلطات الصناديق 2× (خيار 75ج للثالث) — الرصيد بـamount-row والسالب بـproblem</span>
+        <div className="mds-tile-grid">
+          <Tile label="درج الكاش" value={<Money value={412500} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile label="الحساب البنكي" value={<Money value={210000} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile label="المحفظة" value={<Money value={-27000} />} valueVariant="amount-row" valueTone="problem" onPress={() => {}} />
+          <Tile label="الصندوق الرابع" value={<Money value={88000} />} valueVariant="amount-row" onPress={() => {}} />
+        </div>
       </div>
     </div>
   );

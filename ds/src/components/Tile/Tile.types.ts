@@ -22,6 +22,15 @@ export interface TileProps {
   state?: boolean;
   /** Screen-reader text for the attention dot (23.17). */
   caption?: string;
+  /** القرار 75(ج) — the fund-balance variant: the value slot renders at
+   *  type.amount-row (16/24/600 — the Money line the «المالية» fund
+   *  tiles carry), replacing the number-lg quartet. The default keeps
+   *  23.9's own number anatomy untouched. */
+  valueVariant?: 'number-lg' | 'amount-row';
+  /** القرار 75(ج) — the NEGATIVE balance tone: the value's text rides
+   *  status-problem-fg with NO background (أ.1: «إشارته كما في C3، ونصّه
+   *  بلون status-problem-fg، بلا خلفية»). The default stays neutral. */
+  valueTone?: 'neutral' | 'problem';
   /** The main number (number-lg Rubik 28/36/500) or «—» when missing
    *  (owner decision 2026-11-25: same number typography, not caption).
    *  A FINANCIAL value arrives as a <Money> node (lg size — the tile's own
