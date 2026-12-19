@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ageWords, BalanceRow } from './BalanceRow';
 
@@ -104,5 +104,61 @@ describe('139 (مراجعة الهاتف): the row name crops WITH the ellipsis 
     expect(rule).not.toContain('white-space');
     expect(rule).not.toContain('overflow:');
     expect(rule).not.toContain('text-overflow');
+  });
+});
+
+describe('BalanceRow boxes-grid contracts (البند 153 — 75أ.2/أ.3)', () => {
+  it('isolates the date runs inside the caption (check 21 — IsolatedText, the ObjectRow contract)', () => {
+    const { container } = render(
+      <BalanceRow label="مؤسسة الخطيب" caption="يستحق 30/11 · طلب 1175" amount={45} />,
+    );
+    const bdis = [...container.querySelectorAll('.mds-balance-row-caption bdi')];
+    // the DATE run isolates (check 21's own shapes); the bare order number
+    // «1175» is not a date/time/phone — it stays plain like ObjectRow's
+    // own captions (the check's regexes never flag it).
+    expect(bdis.map((b) => b.textContent)).toEqual(['30/11']);
+    for (const b of bdis) {
+      expect(b.getAttribute('dir')).toBe('ltr');
+      expect(b.classList.contains('mds-isolated-value')).toBe(true);
+    }
+    // the Arabic words stay OUTSIDE the isolation (the Money anatomy)
+    expect(container.querySelector('.mds-balance-row-caption')?.textContent)
+      .toContain('يستحق');
+    // a node caption passes through untouched (the host's own markup)
+    const node = render(
+      <BalanceRow
+        label="أ"
+        caption={<span data-mine="host-node">وصف المضيف</span>}
+        amount={1}
+      />,
+    );
+    expect(node.container.querySelector('[data-mine="host-node"]')).not.toBeNull();
+  });
+
+  it('a caption with no digit run renders plain (no wrapper, no cost)', () => {
+    const { container } = render(<BalanceRow label="أ" caption="التزام مورد" amount={40} />);
+    expect(container.querySelector('.mds-balance-row-caption bdi')).toBeNull();
+    expect(container.querySelector('.mds-balance-row-caption')?.textContent)
+      .toContain('التزام مورد');
+  });
+
+  it('landed rides data-ds-landed and the ladder timer owns onLandedEnd (ح26 — the rows\' contract)', () => {
+    vi.useFakeTimers();
+    const onLandedEnd = vi.fn();
+    const { container } = render(
+      <BalanceRow label="سلمى الحوراني" caption="يستحق 30/11" amount={45} landed="frequent" onLandedEnd={onLandedEnd} />,
+    );
+    const row = container.querySelector('.mds-balance-row');
+    expect(row?.getAttribute('data-ds-landed')).toBe('frequent');
+    // the light itself lives in motion.css (the shared ladder — never a copy)
+    const motionCss = readFileSync(join(__dirname, '../../motion/motion.css'), 'utf8');
+    expect(motionCss).toContain("[data-ds-landed='frequent']");
+    expect(motionCss).toContain('var(--mds-motion-landed-frequent-hold)');
+    // ق1 (آلي): onLandedEnd at 800 ±32 for frequent (200 hold + 600 fade)
+    act(() => { vi.advanceTimersByTime(768); });
+    expect(onLandedEnd).not.toHaveBeenCalled();
+    act(() => { vi.advanceTimersByTime(64); });
+    expect(onLandedEnd).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
   });
 });

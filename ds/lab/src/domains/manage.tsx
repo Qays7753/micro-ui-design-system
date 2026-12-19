@@ -133,6 +133,8 @@ function LedgerRowGarden() {
 }
 
 function BalanceRowGarden() {
+  // ت12 demo pattern (البند 153): press replays the one-shot landing light.
+  const [landedOn, setLandedOn] = useState(false);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.row')}</span>
@@ -151,6 +153,22 @@ function BalanceRowGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
         <Surface>
           <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} />
+        </Surface>
+      </div>
+      {/* البند 153 — عقود «لك وعليك»: التاريخ يدخل الوصف معزولاً بعقد
+          IsolatedText المشترك (الفحص 21 أخضر — «يستحق 30/11» كانت تُحجز
+          من الوصف)، وضوء «وصل هنا» (ح26) بعقد DebtCard السابق: اضغط
+          لتعيد الضوء. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">البند 153 — وصف بتاريخ معزول وضوء «وصل هنا»</span>
+        <Surface>
+          <BalanceRow label="مؤسسة الخطيب" caption="يستحق 30/11 · طلب 1175" amount={45} mark="خ" />
+          <BalanceRow label="سلمى الحوراني" caption="يستحق 14/07/2026" amount={80} mark="س"
+            landed={landedOn ? 'frequent' : false}
+            onLandedEnd={() => setLandedOn(false)}
+            onPress={() => {
+              setLandedOn(false);
+              window.setTimeout(() => setLandedOn(true), 60);
+            }} />
         </Surface>
       </div>
     </div>

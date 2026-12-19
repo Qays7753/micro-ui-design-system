@@ -13,7 +13,9 @@
  *  (formatAge's own Arabic forms — «اليوم»، «أمس»، «منذ 5 أيام»).
  */
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
+import { rowMotionAttrs, useRowLandedEnd } from '../../motion/row-motion';
 import { EntityMark } from '../EntityMark/index';
 import { Money } from '../Money/index';
 import type { BalanceRowProps } from './BalanceRow.types';
@@ -46,6 +48,8 @@ export function BalanceRow({
   mode = 'compact',
   layout = 'row',
   mark,
+  landed,
+  onLandedEnd,
   onPress,
   className,
   id,
@@ -54,6 +58,9 @@ export function BalanceRow({
   ...rest
 }: BalanceRowProps) {
   const { isPressed, pressProps } = usePress({ onPress: () => onPress?.(), disabled: false });
+  // ح26 (البند 153 — the light DebtCard carried): the shared ladder and
+  // timer; the light itself lives in motion.css keyed by data-ds-landed.
+  useRowLandedEnd(landed, onLandedEnd);
 
   if (layout === 'sentence') {
     return (
@@ -67,6 +74,7 @@ export function BalanceRow({
         data-ds-check="balance-row"
         /* القرار 75(أ): the list-row marker for the Surface list hairline. */
         data-ds-row=""
+        {...rowMotionAttrs({ landed })}
         {...rest}
         {...pressProps}
       >
@@ -93,6 +101,7 @@ export function BalanceRow({
       data-ds-check="balance-row"
       /* القرار 75(أ): the list-row marker for the Surface list hairline. */
       data-ds-row=""
+      {...rowMotionAttrs({ landed })}
       {...rest}
       {...pressProps}
     >
@@ -106,7 +115,11 @@ export function BalanceRow({
             مقيسة). */}
         <span className="mds-balance-row-name mds-type-body-strong mds-truncate">{label}</span>
         <span className="mds-balance-row-caption mds-type-caption">
-          {caption}
+          {/* البند 153: a STRING caption isolates its date/time/phone
+              runs with the shared IsolatedText (the ObjectRow contract —
+              «يستحق 30/11 · طلب 1175» passes check 21 now); a NODE
+              caption passes through untouched (the host's own markup). */}
+          {typeof caption === 'string' ? IsolatedText({ text: caption }) : caption}
           {/* C2.4 (#104/5، الفحص 9): الفاصل ملحم بما قبله وبما بعده —
               «طلب · 5» وحدة واحدة تلتف معاً فلا يبدأ «·» سطراً مرسوماً
               ولا ينهيه في أي عرض مضيف. */}
