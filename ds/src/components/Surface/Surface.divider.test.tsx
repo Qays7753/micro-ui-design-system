@@ -67,13 +67,13 @@ describe('Surface list divider (القرار 75أ)', () => {
   it('every list row component carries the data-ds-row marker', () => {
     const rows = [
       render(<ObjectRow label="سلمى" />).container.querySelector('[data-ds-check="object-row"]'),
-      render(<MovementRow label="بيع" direction="in" />).container.querySelector('[data-ds-check="movement-row"]'),
+      render(<MovementRow label="بيع" direction="in" value="25.000" />).container.querySelector('[data-ds-check="movement-row"]'),
       render(<BalanceRow label="سلمى" amount={15} />).container.querySelector('[data-ds-check="balance-row"]'),
       render(<BalanceRow label="سلمى" amount={15} layout="sentence" />).container.querySelector('[data-ds-check="balance-row"]'),
       render(<OrderRow label="طلب 20931" caption={[]} />).container.querySelector('[data-ds-check="order-row"]'),
       render(<LedgerRow label="حركة" caption={[]} amount={{ value: 12, direction: "in" }} />).container.querySelector('[data-ds-check="ledger-row"]'),
       render(<LineItemRow label="بضاعة" quantity={2} />).container.querySelector('[data-ds-check="line-item-row"]'),
-      render(<TransferRow label="تحويل" direction="in" />).container.querySelector('[data-ds-check="transfer-row"]'),
+      render(<TransferRow from="درج الكاش" to="الحساب البنكي" value={12} time="أمس 9:15" />).container.querySelector('[data-ds-check="transfer-row"]'),
     ];
     for (const row of rows) {
       expect(row?.hasAttribute('data-ds-row')).toBe(true);
@@ -123,11 +123,11 @@ describe('Surface list divider (القرار 75أ)', () => {
     expect(icon?.className).toContain('mds-object-row--icon');
     expect(icon?.className).not.toContain('mds-object-row--mark');
     // The mark-lead MovementRow / TransferRow.
-    const movement = render(<MovementRow label="بيع" direction="in" mark="س" />).container.querySelector('[data-ds-check="movement-row"]');
+    const movement = render(<MovementRow label="بيع" direction="in" value="25.000" mark="س" />).container.querySelector('[data-ds-check="movement-row"]');
     expect(movement?.className).toContain('mds-movement-row--with-mark');
-    const movementBare = render(<MovementRow label="بيع" direction="in" />).container.querySelector('[data-ds-check="movement-row"]');
+    const movementBare = render(<MovementRow label="بيع" direction="in" value="25.000" />).container.querySelector('[data-ds-check="movement-row"]');
     expect(movementBare?.className).not.toContain('mds-movement-row--with-mark');
-    const transfer = render(<TransferRow label="تحويل" direction="in" mark="س" />).container.querySelector('[data-ds-check="transfer-row"]');
+    const transfer = render(<TransferRow from="درج الكاش" to="الحساب البنكي" value={12} time="أمس 9:15" mark="س" />).container.querySelector('[data-ds-check="transfer-row"]');
     expect(transfer?.className).toContain('mds-transfer-row--with-mark');
     // The cover-lead OrderRow.
     const cover = render(<OrderRow label="طلب 20931" caption={[]} leading={<span />} />).container.querySelector('[data-ds-check="order-row"]');

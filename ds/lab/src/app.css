@@ -1547,3 +1547,11 @@ button.lab-pending:disabled {
   font-weight: var(--mds-type-label-weight);
   color: var(--mds-color-text-secondary);
 }
+
+/* القرار 75(ز4) — عينة القياس العريضة: قياس القراءة (layout.ask-measure
+   328) لا يُرى على المسرح الهاتفي (320): هذه العينة تفتح المسرح لعرض
+   الحاوية كله، فتُقاس الرسائل محدودة عند 328 على عرض التابلت (744)
+   بينما يعتم عمودها الطبيعي على الهاتف. */
+.lab-sheet-stage--wide {
+  max-width: none;
+}
