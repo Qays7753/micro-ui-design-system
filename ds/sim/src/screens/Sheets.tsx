@@ -81,7 +81,7 @@ import { DecisionSheet, DriverDecisionSheet } from './reviewer/ReviewerSheets';
 import { ObjectionDecisionSheet } from './reviewer/AdminScreens';
 import { AdminAlertSheet, DriverInvitesSheet } from './reviewer/AdminTasks';
 import { liveDriver } from '../delivery/parts';
-import { dateDisplay, minutesToClock, displayToIso, isoToDisplay, time12 } from '../format';
+import { dateDisplay, minutesToClock, displayToIso, isoToDisplay, time12, filsToMoneyString } from '../format';
 
 /** The sheet's own body rhythm. م2-أ: كان هذا الغلاف يقيس ارتفاع آخر
  * .mds-action-bar بـResizeObserver ويحجز بنفسه لأن عقد المكتبة القديم
@@ -853,7 +853,7 @@ export function NewOperationSheet({ onDismiss }: { onDismiss: () => void }) {
           <ReviewCard
             label={`مسودة ${draft.type === 'in' ? 'داخل' : draft.type === 'out' ? 'خارج' : 'تحويل'} · ${draft.note || 'بلا وصف'}`}
             caption="حركة لم تُحفظ — لا تدخل في أي رصيد"
-            amount={{ value: draft.amount / 1000 }}
+            amount={{ value: filsToMoneyString(draft.amount) }}
             choices={[
               { value: 'open', label: 'أكمل المسودة' },
               { value: 'discard', label: 'تجاهل المسودة' },
