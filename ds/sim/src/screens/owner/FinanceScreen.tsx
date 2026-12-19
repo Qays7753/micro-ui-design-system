@@ -159,14 +159,16 @@ export function FinanceScreen() {
   // القرار 75 (أ.2): مجموعتان — «لك» ثم «عليك»، كلٌّ بسطحه وصفوفه.
   const forYouDebts = openDebts.filter((d) => d.side === 'forYou');
   const againstYouDebts = openDebts.filter((d) => d.side === 'againstYou');
-  // سطر العدّ الثالث في الخليتين (صياغة المرجع أ.2: «عند عميلين» و«لـ3
-  //  موردين») — pluralAr يسبق العدد بنفسه فالأشكال كلماتها وحدها.
+  // سطر العدّ الثالث في الخليتين — صدق المبالغ (مراجعة الهاتف): صياغة
+  // سليمة بالعدد المعزول في الخليتين معاً على النمط نفسه: «عند 3 عملاء»
+  // و«عند 4 موردين» (كانت «لـ4 موردين» بلامٍ ملتصقة بالرقم تكسر عزله
+  // وتقرأ ملحوقة لا وصفاً مستقلاً — صياغة المرجع أ.2 القديمة نفسها).
   const forYouCounted = summary.forYouParties === 0
     ? 'لا عملاء'
     : `عند ${pluralAr(summary.forYouParties, { zero: 'عملاء', one: 'عميل واحد', two: 'عميلين', few: 'عملاء', many: 'عميل' })}`;
   const againstYouCounted = summary.againstYouParties === 0
     ? 'لا موردين'
-    : `لـ${pluralAr(summary.againstYouParties, { zero: 'موردين', one: 'مورد واحد', two: 'موردين', few: 'موردين', many: 'مورد' })}`;
+    : `عند ${pluralAr(summary.againstYouParties, { zero: 'موردين', one: 'مورد واحد', two: 'موردين', few: 'موردين', many: 'مورد' })}`;
 
   return (
     <div className="sim-screen" data-sim-screen-body="finance">
