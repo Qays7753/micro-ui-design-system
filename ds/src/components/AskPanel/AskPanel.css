@@ -252,12 +252,54 @@
    the floating zone: the same chip anatomy the answers use (the sm
    secondary button, brand-signal-tint fill, NO border), wrapping in a
    chip-gap row; they arrive with the sm opacity and send on press. */
+/* 79د (MICRO-POLISH-R2 §6): صف واحد يتحرك أفقياً — لا لفّ على
+   أسطر ولا شريط تمرير ظاهر (ف1)، وقطعة ≥ layout.scroll-peek-min
+   من آخر رقاقة. المسافة بين الرقائق space.12 (§6 لا chip-gap). */
 .mds-ask-panel-suggestions {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--mds-layout-chip-gap);
+  flex-wrap: nowrap;
+  gap: var(--mds-space-12);
   padding-block-end: var(--mds-space-12);
-  animation: mds-ask-panel-suggestions-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) 1 both;
+  overflow-x: auto;
+  scrollbar-width: none;
+  animation: mds-ask-panel-suggestions-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
+}
+
+.mds-ask-panel-suggestions::-webkit-scrollbar {
+  display: none;
+}
+
+/* الرقاقة المحايدة (79د، ف11: لا تراكوتا): خلفية surface-well بلا
+   إطار، radius.full، ارتفاع size.chip 40، أيقونة 16 بلون
+   text-secondary، نص type.label بلون text-primary. لمس 48. */
+.mds-ask-suggestion {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-height: var(--mds-size-touch-min);
+  height: var(--mds-size-chip);
+  padding-inline: var(--mds-space-12);
+  margin: 0;
+  border: none;
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface-well);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+  -webkit-tap-highlight-color: transparent;
+  animation: mds-ask-panel-suggestions-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
+}
+
+.mds-ask-suggestion:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-ask-suggestion-icon {
+  display: inline-flex;
+  color: var(--mds-color-text-secondary);
 }
 
 @keyframes mds-ask-panel-suggestions-in {

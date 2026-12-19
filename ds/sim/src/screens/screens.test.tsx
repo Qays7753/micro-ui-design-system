@@ -427,7 +427,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await waitFor(() => {
       expect(document.querySelectorAll('.sim-market-grid2 .mds-listing-card').length).toBe(1);
     });
-    const back = document.querySelector<HTMLButtonElement>('.mds-context-bar-back');
+    const back = document.querySelector<HTMLButtonElement>('.mds-context-bar-cancel');
     expect(back).toBeTruthy();
     await press(back!);
     await waitFor(() => {

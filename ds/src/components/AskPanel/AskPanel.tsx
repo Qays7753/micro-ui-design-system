@@ -31,7 +31,7 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
-import { AskSymbolIcon, CloseIcon, HistoryIcon, SendIcon, StopIcon } from '../../icons';
+import { AskSymbolIcon, CalendarIcon, ChartIcon, CloseIcon, DebtIcon, FundCashIcon, HistoryIcon, NoteIcon, SendIcon, StopIcon } from '../../icons';
 import { motionReduced } from '../../motion/motion-level';
 import { useVisualViewport } from '../../lib/use-visual-viewport';
 import { getToken } from '../../tokens/tokens';
@@ -139,11 +139,9 @@ export function AskPanel({
   }, [keyboardInset]);
 
   // K2.1 (A13): the screen depth is the panel's ONLY presentation.
-  // The welcome: ONE cycle per OPEN (the element mounts with the panel;
-  // a CSS animation never restarts on a re-render that never changes
-  // it — «مرة لكل فتح، لا مع كل رسالة»). animationend retires the class;
-  // the sheet never mounts one at all.
-  const [welcomeDone, setWelcomeDone] = useState(false);
+  /* 79د (ف22): welcome الرأس حُذف مع رمزه — تركيب الرمز الوحيد
+   * المتبقي (وسط الشاشة الفارغة) ملك المحاكاة عبر مركز 75ز1،
+   * وحالة welcomeDone لم يبق لها مستخدم. */
   // Reduced motion honors BOTH channels (§3.6 — degrade on either
   // signal): motionReduced() reads the OS query + the ROOT attribute at
   // render; the FORCED channel can also reach this panel from any
@@ -315,37 +313,19 @@ export function AskPanel({
               space-between now spaces exactly the two zones, so the
               anatomy holds at every width, not only packed phone rows. */}
           <div className="mds-ask-panel-header-lead">
-            <span
-              ref={symbolRef}
-                /* K2.1 (117): the lead's FIRST item (the rightmost in
-                   RTL), beside — never after — the context chip. Solid
-                   body at size.ask-symbol, decorative: aria-hidden, no
-                   reader name (the panel's own title carries it, K2.7).
-                   AskSymbolIcon is already aria-hidden itself; the
-                   wrapper joins it so nothing leaks. */
-                className={[
-                  /* K2.2 — busy: AskThinking's OWN class, no second copy.
-                     FIRST in the list — the probe tools read the class
-                     string's start (ds-motion's exemption is keyed to
-                     this class by name; its steps land only on quarter
-                     multiples at every instant, so busy ending never
-                     cuts a step mid-flight: the 4-fold symmetric body
-                     rests looking exactly like 0 — «لا قفز»). The class
-                     waits for the welcome to land: swapping mid-cycle
-                     would jump the rotation. */
-                  busy && (welcomeDone || reduced) ? 'mds-ask-thinking-symbol' : '',
-                  'mds-ask-panel-symbol',
-                  /* K2.2 — the open's ONE welcome cycle (off the class on
-                     animationend; never applied under reduce). */
-                  !welcomeDone && !reduced ? 'mds-ask-panel-symbol--welcome' : '',
-                ].filter(Boolean).join(' ')}
-                aria-hidden="true"
-                onAnimationEnd={(e) => {
-                  if (e.animationName === 'mds-ask-symbol-welcome') setWelcomeDone(true);
-                }}
-              >
-                <AskSymbolIcon size={28} />
-            </span>
+            {/* 79د (MICRO-POLISH-R2 §6، ف22): رمز مايكرو خرج من
+                  الرأس — يظهر في وسط الشاشة الفارغة (welcome) وأثناء
+                  التفكير فقط. هنا لا يُرسم إلا حين busy: سلوك دورانه
+                  من فئة AskThinking نفسها (K2.2 — نسخة واحدة). */}
+              {busy ? (
+                <span
+                  ref={symbolRef}
+                  className="mds-ask-thinking-symbol mds-ask-panel-symbol"
+                  aria-hidden="true"
+                >
+                  <AskSymbolIcon size={28} />
+                </span>
+              ) : null}
             <AskContextChip label={label} />
           </div>
           <div className="mds-ask-panel-header-trail">
@@ -414,17 +394,39 @@ export function AskPanel({
               the zone's own top): they arrive with the sm opacity, send
               on press, and leave with the first message. */}
           {suggestions && suggestions.length ? (
+            /* 79د (MICRO-POLISH-R2 §6): صف واحد يتحرك أفقياً فوق كبسولة
+               الكتابة بـ space.12، بلا شريط تمرير (ف1)، مع قطعة ظاهرة
+               ≥ layout.scroll-peek-min من آخر رقاقة. كل اقتراح رقاقة
+               40 (size.chip): خلفية surface-well، بلا إطار، وradius.full،
+               وأيقونة 16 بلون text-secondary، ونص type.label بلون
+               text-primary — لا تراكوتا (ف11). حتى 6 (§6). */
             <div className="mds-ask-panel-suggestions" role="group" aria-label={t('ask.suggestions')}>
-              {suggestions.slice(0, 4).map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  className="mds-ask-suggestion mds-button mds-button--secondary mds-button--sm"
-                  onClick={() => onSuggestion?.(s)}
-                >
-                  {s}
-                </button>
-              ))}
+              {suggestions.slice(0, 6).map((s) => {
+                const text = typeof s === 'string' ? s : s.text;
+                const icon =
+                  typeof s === 'object' && s.icon === 'calendar' ? (
+                    <CalendarIcon size={16} />
+                  ) : typeof s === 'object' && s.icon === 'chart' ? (
+                    <ChartIcon size={16} />
+                  ) : typeof s === 'object' && s.icon === 'debt' ? (
+                    <DebtIcon size={16} />
+                  ) : typeof s === 'object' && s.icon === 'fund-cash' ? (
+                    <FundCashIcon size={16} />
+                  ) : typeof s === 'object' && s.icon === 'note' ? (
+                    <NoteIcon size={16} />
+                  ) : null;
+                return (
+                  <button
+                    key={text}
+                    type="button"
+                    className="mds-ask-suggestion"
+                    onClick={() => onSuggestion?.(text)}
+                  >
+                    {icon ? <span className="mds-ask-suggestion-icon" aria-hidden="true">{icon}</span> : null}
+                    {text}
+                  </button>
+                );
+              })}
             </div>
           ) : null}
           <div className="mds-ask-panel-box" data-ask-recording={recording || undefined}>

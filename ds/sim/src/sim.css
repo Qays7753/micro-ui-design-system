@@ -2533,6 +2533,102 @@ button.sim-later--tap {
   background-color: var(--mds-color-surface-pressed);
 }
 
+/* ── 79 (MICRO-POLISH-R2 §6): جدول «اسأل» ومسودته ───────────── */
+
+/* ف8: الجدول بلا صندوق — الرأس caption ثانوي، والصفوف بحشوة space.8
+   عمودياً (نحو 40 لا 56/72)، وفاصل line-table بينها، والقيمة
+   amount-row في النهاية. */
+.sim-ask-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+.sim-ask-table-head {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-ask-table-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-ask-table-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  padding-block: var(--mds-space-8);
+  border-block-end: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+.sim-ask-table-row:last-child {
+  border-block-end: none;
+}
+
+.sim-ask-table-label {
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+  min-width: 0;
+}
+
+.sim-ask-table-value {
+  font-family: var(--mds-type-amount-row-font);
+  font-size: var(--mds-type-amount-row-size);
+  line-height: var(--mds-type-amount-row-line);
+  font-weight: var(--mds-type-amount-row-weight);
+  font-variant-numeric: var(--mds-font-numeric);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+}
+
+/* ف4/ف15: المسودة — الصندوق الوحيد في المحادثة: surface-well بلا
+   إطار وradius.lg وحشوة space.16، صفوف مفتاح/قيمة (caption وbody)،
+   «—» بجانب اسمها، وأزرار sm (لا زر بعرض الشاشة). */
+.sim-ask-draft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  padding: var(--mds-space-16);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-surface-well);
+}
+
+.sim-ask-draft-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  min-width: 0;
+}
+
+.sim-ask-draft-key {
+  flex: none;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-ask-draft-val {
+  min-width: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-ask-draft-actions {
+  display: flex;
+  gap: var(--mds-space-8);
+}
+
 .sim-barsearch-hit {
   font-weight: 600;
 }

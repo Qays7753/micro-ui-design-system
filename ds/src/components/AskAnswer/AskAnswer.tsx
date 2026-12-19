@@ -98,16 +98,19 @@ export function AskAnswer({
           {/* K2.4: up to 4 in the EMPTY conversation, up to 3 after each
               answer — the channel's own max is 4 (the spec's ceiling);
               the host passes the conversation's own count. */}
-          {suggestions.slice(0, 4).map((s) => (
-            <button
-              key={s}
-              type="button"
-              className="mds-ask-suggestion mds-button mds-button--secondary mds-button--sm"
-              onClick={() => onSuggestion?.(s)}
-            >
-              {s}
-            </button>
-          ))}
+          {suggestions.slice(0, 4).map((s) => {
+            const text = typeof s === 'string' ? s : s.text;
+            return (
+              <button
+                key={text}
+                type="button"
+                className="mds-ask-suggestion"
+                onClick={() => onSuggestion?.(text)}
+              >
+                {text}
+              </button>
+            );
+          })}
         </div>
       ) : null}</div>
   );

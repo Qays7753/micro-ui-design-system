@@ -27,10 +27,21 @@ describe('AskComputedResult (BATCH2-SPECS §7.5)', () => {
     expect(container.querySelector('.mds-ask-computed')).toBeNull();
   });
 
-  it('the metric + the source link ride inside the bordered surface', () => {
-    render(<AskComputedResult label="مبيعات الأسبوع" value="1,280" items={SOURCE} trailing="د" />);
-    expect(screen.getByText('مبيعات الأسبوع')).not.toBeNull();
+    it('79 (§6 ف3/ف7): NO box and NO «النتيجة» label — the number alone first, the link with no underline', () => {
+    const { container } = render(
+      <AskComputedResult label="مبيعات الأسبوع" value="1,280" items={SOURCE} trailing="د" />,
+    );
+    /* ف3/ف7: لا صندوق ولا عنوان «النتيجة» — الرقم أولًا بلا Surface.
+       الجملة (label) لم تعد تُرسم إطلاقاً؛ جملة السياق caption تحتها. */
+    expect(container.querySelector('.mds-surface')).toBeNull();
+    expect(container.querySelector('.mds-metric')).toBeNull();
+    expect(screen.queryByText('النتيجة')).toBeNull();
+    expect(screen.queryByText('مبيعات الأسبوع')).toBeNull();
+    expect(container.querySelector('.mds-ask-computed-value')?.textContent).toContain('1,280');
     expect(screen.getByRole('button', { name: ar['sr.howCalculated'].text.replace('{label}', 'مبيعات الأسبوع') })).not.toBeNull();
+    /* ف21: «كيف حُسبت؟» بلا خط تحت — brand-text نصي. */
+    const link = container.querySelector('.mds-ask-computed-link') as HTMLElement;
+    expect(link.textContent).toBe(ar['ask.howCalculated'].text);
   });
 
   it('the link opens the source sheet: the way line + the rows', () => {
@@ -39,13 +50,14 @@ describe('AskComputedResult (BATCH2-SPECS §7.5)', () => {
     );
     press(screen.getByRole('button', { name: ar['sr.howCalculated'].text.replace('{label}', 'مبيعات الأسبوع') }));
     expect(screen.getByText(ar['ask.numberSource'].text)).not.toBeNull();
-    expect(screen.getByText(SOURCE.caption)).not.toBeNull();
+    expect(screen.getAllByText(SOURCE.caption).length).toBeGreaterThan(0);
     expect(container.querySelectorAll('.mds-movement-row').length).toBe(2);
   });
 
-  it('the value renders through the Metric anatomy (number-lg)', () => {
+    it('79 (§6): the value paints in type.number-lg, the context caption under it', () => {
     const { container } = render(<AskComputedResult label="مبيعات الأسبوع" value="1,280" items={SOURCE} />);
-    expect(container.querySelector('.mds-metric')).not.toBeNull();
+    expect(container.querySelector('.mds-ask-computed-value.mds-type-number-lg')).not.toBeNull();
     expect(screen.getByText('1,280')).not.toBeNull();
+    expect(container.querySelector('.mds-ask-computed-context')).not.toBeNull();
   });
 });
