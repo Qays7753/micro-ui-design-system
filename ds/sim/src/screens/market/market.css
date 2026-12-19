@@ -13,9 +13,10 @@
    الصفحة — 13.1). الحد الأدنى للعمود هو العتبة نفسها (6em + قشرة 8+8
    وحشوة 4+4 = 6em + 24px، حرفية بلا var كما في قاعدة المكتبة):
    ما دام العمودان يتسعان تنطبق البطاقتان عمودياً، وحين تضيق الشبكة
-   دونهما تنطبّ الشبكة إلى عمود واحد بالضبط عند نقطة انقلاب البطاقة
+   دونهما تنطبّ الشبكة إلى عمود واحد بالضبط عند نقطة عتبة البطاقة
    (المعيار: المعيار 4.0 — لا سطحين متجاورين تحت surface-to-surface،
-   والمواصفة: البطاقة الأفقية عند الخط الكبير). */
+   والقرار 72أ: البطاقة تبقى عمودية بعرض المحتوى عند أي خط — القلب
+   الأفقي نمط القوائم خارج الشبكة وحدها ولا يُمرَّر هنا أبداً). */
 .sim-market-grid2 {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(6em + 24px)), 1fr));
@@ -54,9 +55,19 @@
   margin-block: var(--mds-space-8);
 }
 
-/* الفلاتر السريعة (ب3: روابط تلتف في صفين). */
+/* ب3: الفلاتر السريعة (روابط تلتف في صفين). M-01 §3–4 (MARKET-POLISH-R4
+   الجزء 2ب — الوكيل الرابع): الموضعان 3 (الأفعال) و4 (الفلاتر) في تسلسل
+   M-01 يفصل بينهما space-16، بينما بقية الأقسام (§5 وما بعده) تفصلها
+   فجوة الجسم الموحدة layout.section-to-section (32) — والفجوة نفسها تبقى
+   كما هي لكل الأقسام الأخرى. الفرق يُخصم من فوق الفلاتر وحدها بالرمزين
+   فلا تتأثر فجوة أي قسم آخر. الزائر: فوق الفلاتر بحثه لا الأفعال (القرار
+   73ب نزل بالأفعال آخر الجسم) فلا يدخل هذا الموضع — إقفال الخصم عنه
+   يبقي إيقاعه كما كان. */
 .sim-market-quick {
-  margin-block: var(--mds-space-16) var(--mds-space-12);
+  margin-block: calc(var(--mds-space-16) - var(--mds-layout-section-to-section)) 0;
+}
+.sim-market-guest-search + .sim-market-quick {
+  margin-block-start: 0;
 }
 
 /* الفراغ: جملة وزر الخطوة التالية (0.7). */
@@ -235,6 +246,12 @@
   font-weight: 600;
   margin: 0;
 }
+/* R4-16: الفعل الوحيد في صف أفعال إعلاناتي يُمدد بعرض الصف (P6.1 —
+   «الفرد الوحيد يتمدد»)، فلا يجلس وحده بثلثي الصف شارداً. */
+.sim-market-mine .sim-actions-row > .mds-button:only-child,
+.sim-market-start .sim-actions-row > .mds-button:only-child {
+  flex: 1;
+}
 .sim-market-verify-badge {
   display: inline-flex;
   align-items: center;
@@ -268,16 +285,24 @@
   min-height: 48px;
   cursor: pointer;
 }
+/* R4-44: أيقونة الإغلاق (Phosphor X 20) داخل صندوق اللمس 48. */
+.sim-editor-bar__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* R2-D7: شريط تقدم المحرر بثلاثة أجزاء — فجوة وارتفاع واستدارة من
+   السلّم (كانت 4/4/2 خاماً). */
 .sim-editor-progress {
   display: flex;
-  gap: 4px;
+  gap: var(--mds-space-2);
   padding: var(--mds-space-8) var(--mds-space-16);
   background: var(--mds-color-canvas);
 }
 .sim-editor-progress__part {
   flex: 1;
-  height: 4px;
-  border-radius: 2px;
+  height: var(--mds-space-4);
+  border-radius: var(--mds-radius-full);
   background: var(--mds-color-surface-edge);
 }
 .sim-editor-progress__part.is-done {
@@ -287,7 +312,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-16);
-  padding-bottom: 120px;
+  /* R2-D7: حجز شريط فعل المحرر بصيغة M-09 نفسها (calc بالرمزين)
+     بدل 120px ثابتة تختلف عن حجز شريط التواصل بـ8. */
+  padding-bottom: calc(112px + var(--mds-safe-bottom));
 }
 .sim-editor-photos__tools {
   display: flex;
@@ -342,17 +369,18 @@
   font-weight: 600;
   margin: 0;
 }
-.sim-editor-preview__card {
-  max-width: 354px;
-}
+/* R2-D7: بطاقة المعاينة تملأ عمود المحتوى (المقيد بbreakpoint-content-max
+   من الجسم) — بلا رقم سحري 354px. */
 .sim-editor-preview__line {
   font-size: 14px;
   color: var(--mds-color-text-secondary);
 }
+/* R2-D14: ورقة الخروج من المحرر تدخل بتلاشٍ (ستارة xs بمنحنى micro)
+   وتخرج به (exit-xs) — وصفة الأوراق نفسها، كانت تظهر وتختفي قفزةً. */
 .sim-editor-exit {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--mds-color-scrim);
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-8);
@@ -360,6 +388,20 @@
   align-items: stretch;
   justify-content: center;
   z-index: 80;
+  animation: sim-editor-exit-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+.sim-editor-exit.is-leaving {
+  animation: sim-editor-exit-out var(--mds-motion-exit-xs) var(--mds-motion-ease-exit);
+}
+@keyframes sim-editor-exit-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sim-editor-exit-out {
+  to {
+    opacity: 0;
+  }
 }
 .sim-editor-exit__title {
   background: var(--mds-color-surface);
@@ -379,7 +421,8 @@
   display: flex;
   align-items: center;
   gap: var(--mds-space-12);
-  padding: 14px 0;
+  /* R2-D7: الحشوة من درجات السلّم (كانت 14px خاماً). */
+  padding: var(--mds-space-12) 0;
   min-height: 48px;
   border: none;
   background: none;
@@ -464,6 +507,26 @@
 /* سطر النتائج بعد قرار 28: حاوية منطقة معلنة حول PageHeader ‏h2. */
 .sim-market-result-head {
   margin-block: var(--mds-space-4) var(--mds-space-8);
+}
+
+/* R2-D11 (الوكيل الرابع): مخرج ظاهر أعلى «كيف تريد استعمال مايكرو؟»
+   (G-01) — زر إغلاق ثابت بمنطقة لمس 48 يعيد الزائر من حيث جاء. الشاشة
+   بلا شريط أصلاً وزرها الوحيد «متابعة» معطلاً قبل الاختيار. */
+.sim-usage-exit {
+  position: fixed;
+  top: calc(var(--mds-space-16) + env(safe-area-inset-top, 0px));
+  inset-inline-end: var(--mds-space-16);
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: var(--mds-layer-bars, 20);
 }
 
 /* صفوف قيم الفلتر (M-05): المربع في البداية والقيمة ثم العدد في

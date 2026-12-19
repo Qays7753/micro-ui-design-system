@@ -116,6 +116,20 @@
    NO border, NO icon — never a button (K1.2). */
 .mds-context-bar-name--bare {
   display: -webkit-box;
+  /* #138 (مراجعة الهاتف): the bare title's own box in the flex row —
+     its basis is its ONE-LINE width (width: max-content), its floor is
+     the longest WORD (min-width: min-content), and its ceiling is the
+     slot (max-width: 100%). Before, the base rule's min-width: 0 made
+     the center's flex basis ~0 while the start's switcher kept its full
+     content width (measured on 390@100%: switcher 158px vs title 39px)
+     — «كل الأقسام» was cut to «كل/الأقسـ» with no «…» on every sub
+     screen. With the title floored at its longest word, a tight bar
+     wraps the title to two readable lines and the DEFICIT lands on the
+     start slot, whose switcher owns the one-line ellipsis and the 48
+     floor (#81) — the screen's only h1 (ي3) never loses to a control. */
+  width: max-content;
+  min-width: min-content;
+  max-width: 100%;
 }
 
 /* With `search`: the surface pill — size.bar-button high, radius.full,
@@ -127,6 +141,16 @@
   align-items: center;
   gap: var(--mds-layout-button-icon-gap);
   min-height: var(--mds-size-bar-button);
+  /* #138 (مراجعة الهاتف): the box's WIDTH floor — the same touch
+     minimum #81 gave the switcher (the box is its own press target:
+     K1.3 opens the search). At 200% on the narrow phones the end tiles
+     squeezed it to 35-43px; floored at 48 the bar still fits (measured:
+     menu 48 + box 48 + bell 48 + «اسأل» بملصقها ≈ 256 + فجوات ≤ 288
+     content on 320). */
+  min-width: var(--mds-size-touch-min);
+  /* #138: the pill already fills its line (width: 100% below) and never
+     exceeds it (max-width: 100%) — the name inside ellipsizes when the
+     slot is tighter than the pill's own content. */
   padding-inline: var(--mds-layout-row-gap);
   padding-block: var(--mds-space-4);
   border-radius: var(--mds-radius-full);
@@ -173,14 +197,27 @@
   background-color: var(--mds-color-surface-pressed);
 }
 
-/* K1.2: the icon hides when the name's own width falls under
-   size.row-text-min-width (the hidden description stays). */
+/* R2-S1 (العين الجديدة): the lens is permanent — this class now rides
+   the SQUEEZE contract (scrollWidth > clientWidth, with hysteresis —
+   see ContextBar.tsx), no longer the row-text floor that hid it on
+   every short screen name. */
 .mds-context-bar-box--icon-hidden svg {
   display: none;
 }
 
 .mds-context-bar-box .mds-context-bar-name {
   flex: 0 1 auto;
+  /* #138 (تكملة مراجعة الهاتف): داخل المربّع الاسم سطر واحد ثم «…» —
+     اقتصاص K1.2 نفسه. التثبيت (clamp) للسطرين يعود للعنوان العاري؛ أما
+     الكلمة الواسعة الواحدة داخل المربّع (movements «الحركات» على
+     390×130%: المربع على أرضيته 48 والاسم مقصوص 41px بلا نقاط) فتحتاج
+     «…» الصادقة بدل القص وسط الحرف. المربع نفسه يسقف بسطره.
+     */
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 /* ============================================================
@@ -282,6 +319,16 @@
   color: var(--mds-color-text-secondary);
 }
 
+/* R2-S3 (العين الجديدة): ONE clear control per action. Chromium paints
+   its own ✕ inside type="search" inputs — a second, off-palette clear
+   beside the library's own. Muted here, the library's clear (which owns
+   the 48 touch floor and the pressed state) stays alone. */
+.mds-context-bar-input::-webkit-search-cancel-button,
+.mds-context-bar-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 /* The under-bar overlay: from the bar's bottom edge, full bar width.
    The scrim reaches a viewport down — the visible screen under the
    bar (color.scrim at layer.scrim). 121 (K1.3/القرار 62): the recents
@@ -304,6 +351,42 @@
   height: 100vh;
   background-color: var(--mds-color-scrim);
   z-index: var(--mds-layer-scrim);
+  /* R2-S2 (العين الجديدة): the scrim FADES — the box's own clip-path
+     expansion was already measured motion, but the scrim covered the
+     screen in a single frame (the boss's «pop»/وميض). In over
+     motion.duration-xs on ease-micro, baring the field's md step under
+     it; out over motion.exit.xs on ease-exit while the field reverses
+     its clip (the closing class), so both layers leave together —
+     معيار الحركة 0.7: كل طبقة لها دخول وخروج. */
+  animation: mds-context-bar-scrim-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro) both;
+}
+
+@keyframes mds-context-bar-scrim-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* The exit ride: the root carries --closing while the field reverses its
+   clip (the state change that unmounts everything lands only after the
+   field's own transition end). exit-xs (80) sits inside exit-md (200), so
+   the scrim is gone before the phase ends. */
+.mds-context-bar--closing .mds-context-bar-scrim {
+  animation: mds-context-bar-scrim-out var(--mds-motion-exit-xs) var(--mds-motion-ease-exit) forwards;
+}
+
+@keyframes mds-context-bar-scrim-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
 }
 
 /* 121 (K1.3): one canvas column under the bar — the recents first
@@ -334,6 +417,12 @@
 @media (prefers-reduced-motion: reduce) {
   .mds-context-bar-recent,
   .mds-context-bar-panel {
+    animation: none;
+  }
+  /* R2-S2: reduced motion swaps instantly — the scrim rides the same
+     rule as the panel (Y5: the state still arrives, only without the
+     fade). */
+  .mds-context-bar-scrim {
     animation: none;
   }
   .mds-context-bar-start,
@@ -379,8 +468,24 @@
   color: var(--mds-color-text-primary);
 }
 
-/* The recent row: history icon 20 + the text + the remove IconButton
-   (K1.3) — one line, start-aligned. */
+/* R2-S5 (العين الجديدة): the recents' own section header — the rows
+   floated nameless under the bar (a «سلمى» row read as a RESULT, not
+   a record). The library's small section-header style: the
+   caption-strong quartet (the mds-type-caption-strong class carries
+   the type tokens) in text-secondary — the rows it names sit 4 under
+   it. */
+.mds-context-bar-recent-title {
+  margin: 0;
+  margin-block-end: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+}
+
+/* The recent row: history icon 20 + the text + the remove (K1.3) — one
+   line, start-aligned. R2-S5 (العين الجديدة): the remove is the CALM
+   Phosphor X in text-secondary on a transparent floor (pressed shows
+   surface-pressed) — never the field's own x-circle fill, so a row's
+   delete never reads as the field's clear. The touch floor stays 48
+   (size.touch-min) under the lighter glyph. */
 .mds-context-bar-recent-row {
   display: flex;
   align-items: center;

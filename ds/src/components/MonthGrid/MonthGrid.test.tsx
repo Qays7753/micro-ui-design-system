@@ -576,3 +576,33 @@ describe('MonthGrid collapsible + collapsed (DESIGN-STANDARD-4.0 K3.2)', () => {
     expect(reducedBlock).toContain('transition: none');
   });
 });
+
+describe('القرار 73أ (العين الجديدة): الشهر المضغوط — صفوف plain على درجة weekstrip-cell-44 فوق 360، و48 تحت (حراسة البعدين)', () => {
+  it('the plain strip compacts to 44 per row from 360 up — the same rung the collapsed week strip reads', () => {
+    // Measured before (390×844, the orders screen): the month block 314
+    // (names 24 + 5×48 + the 48 handle) and the selected day's first
+    // order ended at 760 of a 779 fold — 19px of luck, 7px on 384. The
+    // decision's compact month rides WeekStrip's own compact rung
+    // (size.weekstrip-cell-44) so the month and the collapsed week read
+    // one calendar system.
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(
+      /@media \(min-width: 22\.5rem\) \{\s*\.mds-month-grid--plain \.mds-month-cell,[^}]*\.mds-month-grid--plain \.mds-month-cell-button,[^}]*\.mds-month-grid--plain \.mds-month-cell-static \{[^}]*min-height:\s*var\(--mds-size-weekstrip-cell-44\)/s,
+    );
+  });
+
+  it('the 320 guard: the plain strip keeps the touch-min 48 row below the media gate (a 41px-wide cell may not shrink on BOTH axes)', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    // the compact rule lives ONLY inside the ≥22.5rem media block
+    const gate = css.indexOf('@media (min-width: 22.5rem)');
+    const before = css.slice(0, gate);
+    expect(before).not.toMatch(/\.mds-month-grid--plain \.mds-month-cell[^{]*\{[^}]*weekstrip-cell-44/s);
+    // the base cell rule (outside any media) still floors at touch-min
+    expect(before).toMatch(/\.mds-month-cell \{[^}]*min-height:\s*var\(--mds-size-touch-min\)/s);
+  });
+
+  it('the collapsed week strip keeps its OWN 56 rung — the compact month never touches it', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(/\.mds-month-week--collapsed \{[^}]*var\(--mds-size-weekstrip-cell-56\)/s);
+  });
+});

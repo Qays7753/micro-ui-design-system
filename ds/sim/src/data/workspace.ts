@@ -24,10 +24,15 @@ export const OTHER_PARTIES = {
   salonLamsa: 'صالون لمسة',
 } as const;
 
-/** أ4 — صندوقان بمانج حرفيًا: «نقد» و«حساب» (لا أسماء بنوك أو محافظ). */
+/** §5.2.2 كما في مواصفة البيانات — ثلاثة صناديق (القرار 75(ج) أعاد فصل
+ *  المحفظة عن الحساب): درج الكاش، والحساب، والمحفظة. الأرصدة = مجموع
+ *  الحركات: درج الكاش 271.250 د، والحساب 327.250 د، والمحفظة −3 د
+ *  (ح8 داخل 20 − ح9 خارج 23 — سالبة فتصطبغ بلون المشكلة في البلطة)،
+ *  والإجمالي 595.500 د كما في الملحق دائماً. */
 export const FUNDS: readonly Fund[] = [
-  { id: 'cash', name: 'نقد', kind: 'fund-cash' },
-  { id: 'account', name: 'حساب', kind: 'fund-account' },
+  { id: 'cash', name: 'درج الكاش', kind: 'fund-cash' },
+  { id: 'account', name: 'الحساب', kind: 'fund-account' },
+  { id: 'wallet', name: 'المحفظة', kind: 'fund-wallet' },
 ];
 
 /** §5.2.3 الحركات (ورشة الياسمين) — الحرفية كما في الجدول، وورد مانج لكل صف.
@@ -40,8 +45,8 @@ export const MOVEMENTS: readonly Movement[] = [
   { id: 'ح5', op: 'prepayment', date: '2026-11-19', time: '12:30', type: 'in', fund: 'account', amount: 145750, party: 'سلمى الحوراني', note: 'فستان خطوبة — الدفعة الثانية', saved: true },
   { id: 'ح6', op: 'expense', category: 'materials_packaging', date: '2026-11-20', time: '09:50', type: 'out', fund: 'cash', amount: 35000, party: 'أبو محمد (بقالة النور)', note: 'مستلزمات خياطة — خرز ومشابك وبربلة', saved: true },
   { id: 'ح7', op: 'sale', date: '2026-11-21', time: '16:10', type: 'in', fund: 'cash', amount: 60000, party: 'رنا العبادي', note: 'تعديل فستان — تشكيل عند الكتف', saved: true },
-  { id: 'ح8', op: 'sale', date: '2026-11-21', time: '18:30', type: 'in', fund: 'account', amount: 20000, party: 'خالد الزعبي', note: 'قميص — تسليم يد', saved: true },
-  { id: 'ح9', op: 'expense', category: 'transport', date: '2026-11-22', time: '11:00', type: 'out', fund: 'account', amount: 23000, party: null, note: 'توصيل قماش للمتعاونة — من الحساب', saved: true },
+  { id: 'ح8', op: 'sale', date: '2026-11-21', time: '18:30', type: 'in', fund: 'wallet', amount: 20000, party: 'خالد الزعبي', note: 'قميص — تسليم يد', saved: true },
+  { id: 'ح9', op: 'expense', category: 'transport', date: '2026-11-22', time: '11:00', type: 'out', fund: 'wallet', amount: 23000, party: null, note: 'توصيل قماش للمتعاونة — من المحفظة', saved: true },
   { id: 'ح10', op: 'collect', date: '2026-11-22', time: '14:45', type: 'in', fund: 'account', amount: 30000, party: 'رنا العبادي', note: 'تحصيل — الجزء الثاني', linkedDebtId: 'د4', saved: true },
   { id: 'ح11', op: 'sale', date: '2026-11-23', time: '10:05', type: 'in', fund: 'cash', amount: 2250, party: null, note: 'خيط حرير وأزرار صدف', saved: true },
   { id: 'ح12', op: 'expense', category: 'tools', date: '2026-11-23', time: '15:20', type: 'out', fund: 'account', amount: 45000, party: null, note: 'صيانة مكينة التطريز — الفني من الشميساني', saved: true },
@@ -56,7 +61,7 @@ export const MOVEMENTS: readonly Movement[] = [
   { id: 'ح19', op: 'prepayment', date: '2026-11-27', time: '11:05', type: 'in', fund: 'account', amount: 40000, party: 'خالد الزعبي', note: 'دفعة مقدمة قميصين رسميين (الطلب 1195)', linkedOrderId: '1195', saved: true },
   { id: 'ح20', op: 'expense', category: 'materials_packaging', date: '2026-11-27', time: '12:10', type: 'out', fund: 'account', amount: 18500, party: 'مؤسسة الخطيب للأقمشة والأستك', note: 'خيوط وإبر — فاتورة الشهر', saved: true },
   // The unsaved draft: never inside any balance or sum; it shows in «يحتاجك»
-  // and its dot rides the نقد FundCard (§5.2.3).
+  // and its dot rides the درج الكاش tile (§5.2.3).
   { id: 'draft-1', op: 'expense', category: 'materials_packaging', date: '2026-11-27', time: '12:00', type: 'out', fund: 'cash', amount: 7000, party: null, note: 'طباعة ملصق أسعار', saved: false },
 ];
 

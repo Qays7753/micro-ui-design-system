@@ -47,6 +47,8 @@ export function LedgerRow({
         .filter(Boolean)
         .join(' ')}
       data-ds-check="ledger-row"
+      /* القرار 75(أ): the list-row marker for the Surface list hairline. */
+      data-ds-row=""
       {...rest}
       {...pressProps}
     >

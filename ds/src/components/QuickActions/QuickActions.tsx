@@ -158,6 +158,65 @@ function GridTile({
   );
 }
 
+/** MEASURE 2.1.2 + أمر «مراجعة الهاتف الحقيقي» (#136): أعرض عرض
+ * لتسمية بلاطة الأقسام (بلا لفّ) — بأخذ عنصر مستنسخ nowrap مطلق
+ * مخفي؛ إزالة فورية. القرار يقرأ عروضاً لا يستطيع هو نفسه تغييرها
+ * (نقطة ثابتة بمعنى #35). jsdom بلا تخطيط فيُرَجَّع صفر — قرار jsdom
+ * لا يمر هنا أصلاً (الانسحاق يركب ResizeObserver وهو غير معرّف
+ * فيها، فالحالة المستقرة ترسم دائماً). */
+function widestLabelPx(node: HTMLElement): number {
+  const labels = node.querySelectorAll('.mds-quick-actions-tile-label');
+  let widest = 0;
+  labels.forEach((l) => {
+    const host = l.parentElement;
+    if (!host) return;
+    const clone = l.cloneNode(true) as HTMLElement;
+    clone.style.setProperty('position', 'absolute');
+    clone.style.setProperty('visibility', 'hidden');
+    clone.style.setProperty('white-space', 'nowrap');
+    clone.style.setProperty('-webkit-line-clamp', 'unset');
+    clone.style.setProperty('line-clamp', 'unset');
+    clone.style.setProperty('width', 'auto');
+    clone.style.setProperty('max-width', 'none');
+    clone.style.setProperty('overflow', 'visible');
+    host.appendChild(clone);
+    const w = clone.getBoundingClientRect().width;
+    clone.remove();
+    if (w > widest) widest = w;
+  });
+  return widest;
+}
+
+/** MARKET 2.1.2 + أمر «مراجعة الهاتف الحقيقي» (البند 136): قرار انهيار
+ * شبكة الأقسام (rows=2) دالة نقية في مدخلاتها وحدها (اختبارية
+ * بالأرقام المقيسة). الحالة المستقرة صفان × ceil(n/2) عموداً،
+ * والانهيار إلى عمودين فقط حين (1) لا يتسع أعرض اسم مختصر فعلاً في
+ * بلاطة عمود الصف بسطرين — عرضه بلا لفّ أوسع من ضعف المتاح فتنقص
+ * «…» (وهو معنى «نحو 200%»: الأسماء لا تتسع)، أو (2) حين يكسر العمود
+ * أرضية اللمس size.touch-min (عمود أضيق من 48 لا يُلمس). مدخلات
+ * القرار كله عروضٌ لا يغيرها القرار نفسه — نقطة ثابتة لا تتأرجح
+ * (بمعنى #35). مسار rows=1 (1.1) وعتبته size.quick-action-min
+ * لا يدخل هنا إطلاقاً. */
+export function categoriesCollapse(input: {
+  container: number;
+  perRow: number;
+  nTiles: number;
+  gap: number;
+  padInline: number;
+  touchMin: number;
+  widestLabel: number;
+}): boolean {
+  const { container, perRow, nTiles, gap, padInline, touchMin, widestLabel } = input;
+  if (nTiles <= 2) return false;
+  const colWidth = (container - (perRow - 1) * gap) / perRow;
+  // أرضية اللمس أولاً: عمود دون 48 لا يصلح راحةً مهما قصرت الأسماء.
+  if (colWidth < touchMin) return true;
+  // ثم اتساع الاسم المختصر فعلاً: المتاح داخل البلاطة بعد حشوتها
+  // (space-4 على كل جانب)، وسطران ميزانية الاسم (ش3: سطران ثم «…»). 
+  const usable = colWidth - 2 * padInline;
+  return widestLabel > 2 * usable;
+}
+
 function GridActions({
   items,
   groupName,
@@ -208,6 +267,12 @@ function GridActions({
   const [sheetOpen, setSheetOpen] = useState(false);
   const moreTileLabel = moreLabel ?? t('qa.more');
   const gridRef = useRef<HTMLDivElement>(null);
+  // MARKET 2.1.2 (#136): الحالة المستقرة لrows=2 صفان متوازنان —
+  // عمود الصف ceil(nTiles/2): الثماني بلاطات (سبعة أقسام + «كل الأقسام»)
+  // أربعة أعمدة × صفّان كما في المواصفة، والسبعة كذلك (4+3). rows=1
+  // يبقى شبكة العمليات بلا صف ثانٍ (3.3).
+  const nTiles = overflow ? visible.length + 1 : visible.length;
+  const perRow = rows === 2 ? Math.max(1, Math.ceil(nTiles / 2)) : nTiles;
   // 200%: measured collapse — when a column's width falls under
   // size.quick-action-min the grid is a 2×2 (never 3 columns).
   const [collapsed, setCollapsed] = useState(false);
@@ -227,16 +292,23 @@ function GridActions({
     // The decision reads only inputs the decision cannot change (the
     // container's width and the label's font), so the outcome is a
     // fixed point — it cannot oscillate.
+    //
+    // #136 (مراجعة الهاتف): rows=2 has its OWN arithmetic — two rows,
+    // so the column count is the PER-ROW count (never all tiles in one
+    // row: colWidth(8) was always under the threshold, so the grid
+    // collapsed to 2 columns everywhere — عمودان ببلاطات ضخمة على
+    // هاتف المالك). Its collapse test is the task's own rule: two
+    // columns only when the widest SHORT NAME really does not fit the
+    // per-row tile within its two-line budget (نحو 200%), or when the
+    // column breaks the touch floor. rows=1 keeps 1.1's exact rule
+    // (size.quick-action-min) untouched.
     const GAP = 8; // layout.chip-gap
-    // The full count INCLUDING the «المزيد» tile when present.
-    const nTiles = overflow ? visible.length + 1 : visible.length;
     const check = () => {
       const track = node.querySelector('.mds-quick-actions-grid-track') as HTMLElement | null;
       const label = node.querySelector('.mds-quick-actions-tile-label');
+      const tile = node.querySelector('.mds-quick-actions-tile') as HTMLElement | null;
       if (!track) return;
       const container = track.parentElement?.clientWidth ?? track.clientWidth;
-      const font = parseFloat(getComputedStyle(label ?? track).fontSize);
-      const threshold = 4.5 * font; // size.quick-action-min
       // The per-tile width the CONTAINER's arithmetic gives at count c:
       const colWidth = (c: number) => (container - (c - 1) * GAP) / c;
       // The count itself: decided from the container's arithmetic, never
@@ -246,7 +318,28 @@ function GridActions({
       let collapsedNow: boolean;
       if (nTiles <= 2) {
         collapsedNow = false;
+      } else if (rows === 2) {
+        // tokens بالاسم من CSS (القيمة الحرفية الاحتياطية هي الرمز نفسه):
+        const cs = getComputedStyle(track);
+        const tileCs = tile ? getComputedStyle(tile) : null;
+        const gap = parseFloat(cs.columnGap) || GAP; // layout.chip-gap
+        const touchMin =
+          parseFloat(cs.getPropertyValue('--mds-size-touch-min')) || 48; // size.touch-min
+        const padInline = tileCs
+          ? parseFloat(tileCs.paddingInlineStart) || 4
+          : 4; // space-4 (بلاطة الأقسام)
+        collapsedNow = categoriesCollapse({
+          container,
+          perRow,
+          nTiles,
+          gap,
+          padInline,
+          touchMin,
+          widestLabel: widestLabelPx(node),
+        });
       } else {
+        const font = parseFloat(getComputedStyle(label ?? track).fontSize);
+        const threshold = 4.5 * font; // size.quick-action-min
         collapsedNow = colWidth(nTiles) < threshold;
       }
       setCollapsed(collapsedNow);
@@ -265,8 +358,14 @@ function GridActions({
       observer.disconnect();
       window.removeEventListener('resize', check);
     };
-  }, [visible.length, overflow]);
-  const columns = collapsed ? 2 : visible.length + (overflow ? 1 : 0);
+  }, [visible.length, overflow, rows, perRow, nTiles]);
+  // MARKET 2.1.2 (#136): الحالة المستقرة — rows=2: صفان × perRow (الثماني
+  // 4×2)؛ rows=1: كل المرئي في صف واحد (3.3 كما كان). الانهيار عمودان.
+  const columns = collapsed
+    ? 2
+    : rows === 2
+      ? perRow
+      : visible.length + (overflow ? 1 : 0);
   return (
     <div
       data-ds-check="quick-actions"

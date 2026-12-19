@@ -6,8 +6,9 @@
  * screenPresence تثبّت الشاشة السابقة أثناء حركة خروجها.
  */
 
-import { useSim } from '../state/store';
+import { useSim, useSimDispatch } from '../state/store';
 import { useScreenKey } from '../motion/screenPresence';
+import { CloseIcon } from '@micro/ds';
 import { DriverScreen } from './driver/DriverScreen';
 import { DriverBookingScreen } from './driver/DriverBookingScreen';
 import { DriverApplyFormScreen, DriverApplyIntroScreen, DriverApplyStatusScreen, DriverWelcomeScreen } from './driver/DriverApplyScreens';
@@ -44,12 +45,25 @@ import { ProjectSettingsScreen, AppSettingsScreen, AccountSettingsScreen } from 
 
 export function ScreenRouter() {
   const { role } = useSim();
+  const dispatch = useSimDispatch();
   const screen = useScreenKey(useSim().ui.screen);
 
   if (role === 'guest') {
     // S-مراجع (خطة 1.4): شاشات ما بعد إنشاء الحساب للزائر — G-01 ثم
     // V-04 — قبل قوقعته الافتراضية.
-    if (screen === 'usageChoice') return <UsageChoiceScreen />;
+    if (screen === 'usageChoice')
+      return (
+        <>
+          <UsageChoiceScreen />
+          {/* R2-D11 (الوكيل الرابع — موضعه هنا وحده): مخرج ظاهر أعلى
+              شاشة «كيف تريد استعمال مايكرو؟» — زر إغلاق بمنطقة لمس 48
+              يعيد الزائر من حيث جاء (ui/back) — كان بلا رجوع ظاهر
+              وزرها الوحيد معطلاً قبل الاختيار. */}
+          <button type="button" className="sim-usage-exit" aria-label="إغلاق" onClick={() => dispatch({ type: 'ui/back' })}>
+            <CloseIcon size={20} />
+          </button>
+        </>
+      );
     if (screen === 'quickProject') return <QuickProjectScreen />;
     // S-سوق: شاشات السوق الفرعية للزائر (الرابط المشارك يفتح M-09 بلا
     // دخول — الكونسبت §3.4) بشريطها الفرعي داخل هيكله.
@@ -174,6 +188,13 @@ export function ScreenRouter() {
     // S-مراجع (خطة 1.4): الشاشات المشتركة.
     case 'notificationsSetup':
       return <NotificationsSetupScreen />;
+    // البند 146 (مراجعة الهاتف): الشاشتان المشتركتان خارج فرع الزائر أيضاً —
+    // قرار 56 أضاف مدخل «ابدأ مشروعاً في مايكرو» إلى لوحة المورد فكان
+    // default: null يرسم له شاشة فارغة (قيس ثلاث مرات: طبقة صفر أبناد).
+    case 'usageChoice':
+      return <UsageChoiceScreen />;
+    case 'quickProject':
+      return <QuickProjectScreen />;
     default:
       return null;
   }

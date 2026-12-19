@@ -32,6 +32,7 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { MK, applyMarketFilters, categoryIcon, locationSearchText, normalizeMarketText, unitOfForm } from './marketParts';
+import { formatMoney, getMoneyTexts } from '@micro/ds';
 import { MARKET_CATEGORIES, marketCategoryById } from '../../data/marketCategories';
 import { MARKET_CITIES, MARKET_CITY_NAMES } from '../../data/marketLocations';
 import { MARKET_UNITS } from '../../data/marketData';
@@ -171,7 +172,7 @@ function MarketFilterSheet({ id, onDismiss }: { id: string; onDismiss: () => voi
       <ActionBar
         label={count === 0 ? MK.results.noResultsBtn : MK.results.viewN(count)}
         disabled={count === 0}
-        caption={draft.length ? 'امسح' : undefined}
+        caption={draft.length ? MK.filterSheet.clear : undefined}
         onRetry={draft.length ? () => setDraft([]) : undefined}
         onPress={() => {
           // «عرض N إعلاناً» يطبق ويغلق؛ الإغلاق بغيره لا يطبق (M-05).
@@ -308,7 +309,7 @@ function AllFiltersSheet({ onDismiss }: { onDismiss: () => void }) {
       <ActionBar
         label={count === 0 ? MK.results.noResultsBtn : MK.results.viewN(count)}
         disabled={count === 0}
-        caption="امسح الكل"
+        caption={MK.filterSheet.clearAll}
         onRetry={() => {
           dispatch({ type: 'market/clearFilters' });
           setDraft({ delivers: [], payments: [], pricing: [], condition: [], availability: [], postedWithin: null });
@@ -331,13 +332,13 @@ function SortSheet({ onDismiss }: { onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
   return (
-    <Sheet label="ترتيب النتائج" onDismiss={onDismiss}>
+    <Sheet label={MK.sort.sheetTitle} onDismiss={onDismiss}>
       <div className="sim-rows">
         {(['newest', 'nearest', 'mostContacted'] as const).map((s) => (
           <ObjectRow
             key={s}
             label={MK.sort[s]}
-            caption={s === 'nearest' ? (state.market.myArea.city ? `إلى ${state.market.myArea.city}` : 'حدّد منطقتك أولاً') : s === 'mostContacted' ? 'في آخر 30 يوماً' : undefined}
+            caption={s === 'nearest' ? (state.market.myArea.city ? MK.sort.nearestCity(state.market.myArea.city) : MK.sort.setAreaFirst) : s === 'mostContacted' ? MK.sort.last30d : undefined}
             selected={state.market.filters.sort === s}
             trailing={state.market.filters.sort === s ? <SelectedIcon size={16} /> : undefined}
             onPress={() => {
@@ -371,9 +372,9 @@ function locationCounts(listings: readonly MarketListing[], filters: MarketFilte
 function citySelectedSummary(c: string, selected: readonly string[]): string | undefined {
   if (selected.includes(c)) return MK.location.wholeCity(c);
   const n = selected.filter((k) => k.startsWith(`${c}:`)).length;
-  if (n === 1) return 'منطقة واحدة';
-  if (n === 2) return 'منطقتان';
-  return n > 0 ? `${n} مناطق` : undefined;
+  if (n === 1) return MK.location.oneArea;
+  if (n === 2) return MK.location.twoAreas;
+  return n > 0 ? MK.location.nAreas(n) : undefined;
 }
 
 /** مناطق مدينة (M-08/4): «الأكثر إعلانات» (8) ثم «كل المناطق» أبجدياً
@@ -549,14 +550,14 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
         />
         {/* سطر المختار رقائق بـ«✕» (2.2.3 — يظهر حين في الاختيار شيء). */}
         {(mode === 'filter' || mode === 'cities') && selected.length > 0 ? (
-          <div className="sim-location-chips" role="group" aria-label="الموقع المختار">
+          <div className="sim-location-chips" role="group" aria-label={MK.location.selectedChips}>
             {selected.map((k) => (
               <button
                 key={k}
                 type="button"
                 className="sim-location-chip"
                 onClick={() => pickValue(k, false)}
-                aria-label={`أزل ${k.includes(':') ? k.split(':').reverse().join('، ') : k}`}
+                aria-label={MK.location.removeArea(k.includes(':') ? k.split(':').reverse().join('، ') : k)}
               >
                 {k.includes(':') ? k.split(':').reverse().join('، ') : k} ✕
               </button>
@@ -576,7 +577,7 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
               {results.map((r) => (
                 <button key={r.area ? `${r.city}:${r.area}` : r.city} type="button" className="sim-sheet-row" onClick={() => toggle(r.city, r.area)}>
                   <span className="sim-sheet-row__label">{r.area ?? r.city}</span>
-                  {r.area ? <span className="sim-sheet-row__value">{r.city}</span> : <span className="sim-sheet-row__value">مدينة</span>}
+                  {r.area ? <span className="sim-sheet-row__value">{r.city}</span> : <span className="sim-sheet-row__value">{MK.location.cityLabel}</span>}
                   {selected.includes(r.area ? `${r.city}:${r.area}` : r.city) ? <SelectedIcon size={16} /> : null}
                 </button>
               ))}
@@ -643,7 +644,7 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
           <ActionBar
             label={mode === 'filter' ? (count === 0 ? MK.results.noResultsBtn : MK.results.viewN(count)) : MK.location.apply}
             disabled={mode === 'filter' && count === 0}
-            caption={selected.length ? 'امسح' : undefined}
+            caption={selected.length ? MK.filterSheet.clear : undefined}
             onRetry={selected.length ? () => setSelected([]) : undefined}
             onPress={apply}
           />
@@ -674,6 +675,18 @@ function LoginSheet({ id, onDismiss }: { id: string; onDismiss: () => void }) {
         <GoogleSignInSlot size="md" state="idle" />
         <Button variant="primary" onPress={() => { dispatch({ type: 'role/guestLogin' }); onDismiss(); }}>
           تابع
+        </Button>
+        {/* R4-47: مسار إنشاء الحساب في وجه الدخول نفسه — نمط بوابة دليل
+            السائقين (V-03) بالحرف: يفتح «كيف تريد استعمال مايكرو؟» (G-01)
+            قبل أي شيء (خطة 1.4)، والورقة تُغلق خلفه. */}
+        <Button
+          variant="text"
+          onPress={() => {
+            dispatch({ type: 'ui/navigate', screen: 'usageChoice', kind: 'forward' });
+            onDismiss();
+          }}
+        >
+          {MK.login.createAccount}
         </Button>
       </div>
     </Sheet>
@@ -761,7 +774,7 @@ function MoreSheet({ id, onDismiss }: { id?: string; onDismiss: () => void }) {
     <Sheet label={MK.more.options} onDismiss={onDismiss}>
       <div className="sim-sheet-rows">
         <button type="button" className="sim-sheet-row" onClick={() => { onDismiss(); window.alert(shareTextOf(targetId, state.market.listings)); }}>
-          <span className="sim-sheet-row__label">شارك</span>
+          <span className="sim-sheet-row__label">{MK.more.share}</span>
         </button>
         {reported ? (
           <p className="sim-market-reported">
@@ -780,8 +793,11 @@ function MoreSheet({ id, onDismiss }: { id?: string; onDismiss: () => void }) {
 function shareTextOf(id: string | null, listings: { title: string; id: string; pricing: string; price?: number; unit?: string }[]): string {
   const l = listings.find((x) => x.id === id);
   if (!l) return '';
-  const price = l.pricing === 'byRequest' ? MK.price.byRequest : l.price != null ? `${(l.price / 1000).toFixed(3)} د${l.unit ? ` / ${l.unit}` : ''}` : '';
-  return `${l.title}، ${price}، على سوق Micro: https://micro.app/market/listing/${l.id}`;
+  // R4-49: السعر بالدينار العشري يمر على نظام المال نفسه (الفاصل
+  // والوحدة من formatMoney) — لا سلسلة يدوية.
+  const unitName = l.unit ? (MARKET_UNITS.find((u) => u.id === l.unit)?.one ?? l.unit) : '';
+  const price = l.pricing === 'byRequest' ? MK.price.byRequest : l.price != null ? `${formatMoney(l.price, { texts: getMoneyTexts() }).display}${unitName ? ` / ${unitName}` : ''}` : '';
+  return `${l.title}، ${price}، على سوق مايكرو: https://micro.app/market/listing/${l.id}`;
 }
 
 /* ── M-14: البلاغ ── */
@@ -795,7 +811,7 @@ function ReportMarketSheet({ onDismiss }: { onDismiss: () => void }) {
       <ReportSheet
         items={MK.report.reasons}
         successMode="button"
-        detailsRequiredFor="سبب آخر"
+        detailsRequiredFor={MK.report.otherReason}
         onDismiss={onDismiss}
         onChange={(reasonIndex) => {
           dispatch({ type: 'market/report', id: state.ui.openListing ?? '', reason: MK.report.reasons[reasonIndex] ?? '' });
@@ -819,6 +835,19 @@ function QuickUpdateSheet({ id, onDismiss }: { id: string; onDismiss: () => void
   const [availability, setAvailability] = useState(l?.availability ?? 'available');
   if (!l) return null;
   const unit = unitOfForm(l.unit ?? '');
+  // R4-40: قواعد المحرر نفسها (S-05 الخطوة 2): أقل طلب أكبر من صفر ومن
+  // مضاعفات المضاعف — بالرسائل نفسها — فلا يصل للإعلان المنشور من الورقة
+  // ما يرفضه المحرر.
+  const mult = Number(multiple || '1') || 1;
+  const minNum = Number(minOrder);
+  const minOrderError =
+    minOrder.trim() === ''
+      ? undefined
+      : !Number.isFinite(minNum) || minNum <= 0
+        ? MK.editor.minOrderError
+        : minNum % mult !== 0
+          ? MK.editor.multipleMustDivide(mult)
+          : undefined;
   return (
     <Sheet label={MK.quick.title} onDismiss={onDismiss} variant="full">
       <div className="sim-login-sheet">
@@ -826,11 +855,18 @@ function QuickUpdateSheet({ id, onDismiss }: { id: string; onDismiss: () => void
         <p className="sim-market-detail__fixed">
           <InfoIcon size={16} /> {MK.quick.note}
         </p>
-        {l.pricing === 'fixed' ? <AmountField label={l.unit ? `سعر ${unit || 'الوحدة'}` : MK.editor.priceServiceField} value={price} onChange={setPrice} /> : null}
+        {l.pricing === 'fixed' ? <AmountField label={l.unit ? MK.editor.pricePerUnit(unit) : MK.editor.priceServiceField} value={price} onChange={setPrice} /> : null}
         {l.pricing === 'startsAt' ? <AmountField label={MK.editor.priceStartsAtField} value={price} onChange={setPrice} /> : null}
         {l.unit ? (
           <>
-            <TextField label={MK.quick.minOrderField} value={minOrder} onChange={setMinOrder} inputMode="decimal" />
+            <TextField
+              label={MK.quick.minOrderField}
+              value={minOrder}
+              onChange={setMinOrder}
+              inputMode="decimal"
+              state={minOrderError ? 'error' : 'idle'}
+              caption={minOrderError}
+            />
             <TextField label={MK.quick.multipleField} value={multiple} onChange={setMultiple} inputMode="decimal" />
           </>
         ) : null}
@@ -855,6 +891,7 @@ function QuickUpdateSheet({ id, onDismiss }: { id: string; onDismiss: () => void
       </div>
       <ActionBar
         label={MK.quick.save}
+        disabled={minOrderError != null}
         onPress={() => {
           dispatch({
             type: 'market/quickUpdate',
@@ -885,9 +922,10 @@ function VendorSheet({ onDismiss }: { onDismiss: () => void }) {
   return (
     <Sheet label={MK.vendor.title} onDismiss={onDismiss} variant="full">
       <div className="sim-login-sheet">
-        <p className="sim-login-sheet__body">{MK.vendor.body}</p>
+        {/* R4-39: أول مرة تحمل سياق «قبل أول إعلان» — لماذا تُطلب البيانات. */}
+        <p className="sim-login-sheet__body">{v.termsAccepted ? MK.vendor.body : MK.vendor.bodyFirst}</p>
         <TextField label={MK.vendor.nameField} value={name} onChange={setName} caption={nameError ?? MK.vendor.nameHelp} state={nameError ? 'error' : 'idle'} />
-        <Radio label="نوع المورد" items={MK.vendor.kinds.map((k) => ({ value: k, label: k }))} value={kind} onChange={setKind} />
+        <Radio label={MK.vendor.kindField} items={MK.vendor.kinds.map((k) => ({ value: k, label: k }))} value={kind} onChange={setKind} />
         {!v.termsAccepted ? (
           <>
             <Checkbox label={MK.vendor.terms} selected={terms} onChange={setTerms} />
@@ -930,7 +968,7 @@ function VerifySheet({ onDismiss }: { onDismiss: () => void }) {
         ) : null}
         {v.verification === 'verified' ? (
           <>
-            <StatusBadge tone="done">موثّق</StatusBadge>
+            <StatusBadge tone="done">{MK.verifySheet.badgeVerified}</StatusBadge>
             <p className="sim-login-sheet__body">{MK.verifySheet.verifiedBody}</p>
           </>
         ) : null}
@@ -947,7 +985,7 @@ function VerifySheet({ onDismiss }: { onDismiss: () => void }) {
             />
             <PhotoUploader label={MK.verifySheet.photo} items={photo ? [{ value: 'doc' }] : []} max={1} onChange={(items) => setPhoto(items.length > 0)} />
             <Button variant="secondary" size="sm" onPress={() => setPhoto(!photo)}>
-              {photo ? 'أزل الصورة' : 'أضف صورة الوثيقة'}
+              {photo ? MK.verifySheet.removePhoto : MK.verifySheet.addPhoto}
             </Button>
           </>
         ) : null}
@@ -1118,10 +1156,10 @@ function UnitPickerSheet({ onDismiss }: { onDismiss: () => void }) {
             }
           }}
         >
-          <span className="sim-sheet-row__label">{`أخرى: ${other || 'اكتب اسم الوحدة'}`}</span>
+          <span className="sim-sheet-row__label">{MK.editor.unitOtherRow(other)}</span>
         </button>
       </div>
-      <TextField label="اسم الوحدة" value={other} onChange={setOther} caption="حتى 15 حرفاً" />
+      <TextField label={MK.editor.unitNameField} value={other} onChange={setOther} caption={MK.editor.unitCharsLimit} />
     </Sheet>
   );
 }

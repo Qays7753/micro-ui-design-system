@@ -44,7 +44,7 @@ import type { RouteStop } from '@micro/ds';
 import type { NeedsDecision } from './types';
 import { FINISHED_STATES, UPCOMING_STATES } from './types';
 import { dateDisplay, time12 } from '../format';
-import { simPhotoDataUrl, moneyText } from '../screens/parts';
+import { moneyText } from '../screens/parts';
 import { SuggestionSection } from '../screens/owner/SuggestSheet';
 import { useSim } from '../state/store';
 
@@ -107,9 +107,55 @@ export function liveDriver(drivers: readonly BookingDriver[], id: string): Booki
   return drivers.find((d) => d.id === id) ?? null;
 }
 
-/** صورة المحاكاة للسائق (SVG بيانات — المحاكاة بلا كاميرا). */
-export function driverPhoto(d: BookingDriver): string {
-  return simPhotoDataUrl(d.id.length + d.name.length);
+/* ── صور السائقين الحقيقية (DELIVERY-PHOTOS-R4) ──────────────────────
+ * الملفات في ds/sim/public/delivery/{id}.webp (توليد مشهدي، أطول ضلع
+ * 800 و≤80KB للصورة، والمصدر في CREDITS.md في المجلد نفسه). الرابط عبر
+ * BASE_URL (النشر تحت مسار GitHub Pages الفرعي) فلا روابط خارجية وقت
+ * التشغيل — نمط marketPhotoUrl في صور السوق (MARKET-POLISH-R4).
+ * السائق الجديد D-1061 (قيد المراجعة، صورته لم تُرفع بعد) بلا صورة
+ * عمداً: undefined → الحرف البديل (2.1.6/2.3.4) — حالة «بلا صورة
+ * بعد» الحية بجانب الصور الحقيقية. */
+const DRIVERS_WITHOUT_PHOTO: ReadonlySet<string> = new Set(['D-1061']);
+
+/** رابط صورة السائق (نمط marketPhotoUrl — BASE_URL بلا روابط خارجية). */
+export function deliveryPhotoUrl(id: string): string {
+  return `${import.meta.env.BASE_URL}delivery/${id}.webp`;
+}
+
+/** صورة السائق في كل أماكنه (البطاقة والملف والصفوف والرؤوس): ملف
+ *  المحاكاة الحقيقي، أو undefined للحالة المقصودة «بلا صورة» فيظهر
+ *  الحرف البديل (2.1.6/2.3.4 — «إن فشل التحميل أو لم توجد صورة:
+ *  الحرف، كما هو»). */
+export function driverPhoto(d: BookingDriver): string | undefined {
+  return DRIVERS_WITHOUT_PHOTO.has(d.id) ? undefined : deliveryPhotoUrl(d.id);
+}
+
+/* ── صور المركبات (القرار 76 — DELIVERY-PHOTOS-R4) ────────────────────
+ * الملفات في ds/sim/public/delivery/vehicles/{id}.webp (والزاوية الثانية
+ * {id}-2.webp): مركبة السائق مطابقة لنوعها في البيانات، مولّدة بلا لوحة
+ * مقروءة ولا شعارات (المصدر في vehicles/CREDITS.md). تظهر في موضعين بلا
+ * مكوّن جديد: معرض 4:3 بعد هوية السائق في O-04، وأول صف «سيارتي» في
+ * D-13 بعلامة 44 بصورتها. السائق بلا صورة سيارة (D-1061 الجديد) بلا
+ * معرض وصفه بأيقونة المركبة. */
+const DRIVER_VEHICLE_PHOTOS: Readonly<Record<string, number>> = {
+  'D-1042': 2,
+  'D-1047': 1,
+  'D-1050': 1,
+  'D-1053': 2,
+  'D-1055': 2,
+  'D-1058': 1,
+  'D-1064': 1,
+  'D-1068': 1,
+  'D-1072': 1,
+};
+
+/** روابط صور مركبة السائق (الأولى ثم الزوايا) — فارغة لمن بلا صورة. */
+export function driverVehiclePhotoUrls(d: BookingDriver): string[] {
+  const n = DRIVER_VEHICLE_PHOTOS[d.id] ?? 0;
+  return Array.from(
+    { length: n },
+    (_, i) => `${import.meta.env.BASE_URL}delivery/vehicles/${d.id}${i === 0 ? '' : `-${i + 1}`}.webp`,
+  );
 }
 
 /** شارة الحالة (2.2.3) بحسب من يرى. */

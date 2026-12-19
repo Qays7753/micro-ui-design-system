@@ -220,3 +220,17 @@ describe('AgendaList highlight (القرار 21 — DIAGNOSIS #108, نمط Objec
     expect(plain.container.querySelectorAll('.mds-agenda-list-hl').length).toBe(0);
   });
 });
+
+describe('R2-S4 (العين الجديدة): الرأس اللاصق تحت ستارة البحث — درجة layer.sticky لا layer.bars', () => {
+  it('the pinned day heading sits at layer.sticky (10) so the search scrim (30, trapped in the bar context at 20) still covers it', () => {
+    // The reviewer measured it live: with the search open, the sticky
+    // heading («اليوم · 27/11/2026، 2») painted a floating white strip OVER
+    // the darkened screen — the heading carried the BAR's rung (20) and
+    // the scrim (30) lives trapped inside the bar's own stacking context,
+    // so the later-in-DOM heading won the paint. A content heading's rung
+    // is layer.sticky — under the bar and under the scrim, sticky intact.
+    const css = readFileSync(join(__dirname, 'AgendaList.css'), 'utf8');
+    expect(css).toMatch(/\.mds-agenda-list-heading\s*\{[^}]*z-index:\s*var\(--mds-layer-sticky\)/s);
+    expect(css).not.toMatch(/\.mds-agenda-list-heading\s*\{[^}]*z-index:\s*var\(--mds-layer-bars\)/s);
+  });
+});

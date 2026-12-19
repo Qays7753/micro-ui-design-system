@@ -93,12 +93,26 @@ MEASURE_JS = """
 }
 """
 
-SET_FONT_JS = """(font) => { const key = 'micro-sim:v2';
+SET_FONT_JS = """(args) => { const key = args.key;
   const raw = localStorage.getItem(key);
-  let env = { version: 2, state: {} };
+  let env = { version: args.version, state: {} };
   try { env = JSON.parse(raw) || env; } catch { }
-  env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: font } };
+  env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: args.font } };
   localStorage.setItem(key, JSON.stringify(env)); }"""
+
+
+def _sim_version_args(font):
+    """مفتاح التخزين الحي — يُقرأ من مصدر المحاكاة (قفز 2→3 بالقرار 75ج)."""
+    import re as _re
+    v = 2
+    try:
+        src = ROOT / "ds" / "sim" / "src" / "state" / "storage.ts"
+        m = _re.search(r"DATA_VERSION\s*=\s*(\d+)", src.read_text(encoding="utf-8"))
+        if m:
+            v = int(m.group(1))
+    except Exception:
+        pass
+    return {"key": f"micro-sim:v{v}", "version": v, "font": font}
 
 
 def tap(page, selector, label):
@@ -125,7 +139,7 @@ def enter_owner(page, url, font):
         "async () => { try { const regs = await navigator.serviceWorker.getRegistrations();"
         " for (const r of await regs) await r.unregister();"
         " const keys = await caches.keys(); for (const k of keys) await caches.delete(k); } catch {} }")
-    page.evaluate(SET_FONT_JS, font)
+    page.evaluate(SET_FONT_JS, _sim_version_args(font))
     page.reload(wait_until="load")
     page.wait_for_selector("[data-sim-role-screen]", timeout=20000)
     page.wait_for_timeout(600)

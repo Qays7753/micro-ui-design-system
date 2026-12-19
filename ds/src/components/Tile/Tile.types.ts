@@ -22,6 +22,15 @@ export interface TileProps {
   state?: boolean;
   /** Screen-reader text for the attention dot (23.17). */
   caption?: string;
+  /** القرار 75(ج) — the fund-balance variant: the value slot renders at
+   *  type.amount-row (16/24/600 — the Money line the «المالية» fund
+   *  tiles carry), replacing the number-lg quartet. The default keeps
+   *  23.9's own number anatomy untouched. */
+  valueVariant?: 'number-lg' | 'amount-row';
+  /** القرار 75(ج) — the NEGATIVE balance tone: the value's text rides
+   *  status-problem-fg with NO background (أ.1: «إشارته كما في C3، ونصّه
+   *  بلون status-problem-fg، بلا خلفية»). The default stays neutral. */
+  valueTone?: 'neutral' | 'problem';
   /** The main number (number-lg Rubik 28/36/500) or «—» when missing
    *  (owner decision 2026-11-25: same number typography, not caption).
    *  A FINANCIAL value arrives as a <Money> node (lg size — the tile's own
@@ -37,8 +46,26 @@ export interface TileProps {
    *  hidden amounts the slot stays but draws no values (23.22: «الخط
    *  الصغير ظاهر بلا قيم»). */
   draft?: readonly number[];
-  /** Grid position decides the outer 28 corner (BRIEF 23.9). */
-  tone?: 'start' | 'end';
+  /** Grid position decides the outer 28 corner (BRIEF 23.9) — the 2×2
+   *  block has FOUR outer corners (البند 152): start = top-start (the
+   *  first tile), start-end = top-end (the second), end-start =
+   *  bottom-start (the third), end = bottom-end (the fourth). The
+   *  two-tile row keeps start/end on its two ends as before. */
+  tone?: 'start' | 'start-end' | 'end-start' | 'end';
+  /** البند 152 (تطبيق 75ج أ.1): the fourth cell when boxes are three is
+   *  an ACTION («تحويل») — a tile that reads nothing. valueSlot="none"
+   *  draws no value slot at all: the missing glyph «—» is a READING
+   *  anatomy (a missing number) and under an action it misreads as a
+   *  broken action. The default keeps 23.9's number anatomy. */
+  valueSlot?: 'number' | 'none';
+  /** ح26 (البند 152 — the light FundCard carried before the boxes grid
+   *  replaced it): the tile its sheet touched lights once after the
+   *  sheet closes; the app resets it to false on onLandedEnd. Same
+   *  ladder as the 2.2 rows (frequent 200 hold + 600 fade; rare 400 +
+   *  800). */
+  landed?: false | 'frequent' | 'rare';
+  /** fires when the landing light completes (ت11 — the timer channel). */
+  onLandedEnd?: () => void;
   /** Tapping opens the filtered domain (BRIEF 23.9). */
   onPress?: () => void;
   /** Disables the tile (23.24(15)). */

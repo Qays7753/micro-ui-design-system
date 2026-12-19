@@ -4,24 +4,28 @@
  * with the live total / diff / source (real HeroSurface, live §5.2 numbers),
  * the REAL PeriodSwitcher (the visible week drives the chart), the real 8.1
  * weekly bars, the needs-you rows (drafts real ObjectRow، المتأخرة DebtCard
- * الحقيقية)، والصناديق FundCard والحركات MovementRow/TransferRow والمستحقات
- * DebtSummary + DebtCard — كلها مكوّنات المكتبة الحقيقية الآن (المرحلة 3).
+ * الحقيقية)، والصناديق شبكة 2× من Tile بخيارَي الوكيل الأول (القرار 75ج —
+ * valueVariant=amount-row وvalueTone=problem، والرابعة «تحويل») والحركات
+ * MovementRow/TransferRow والمستحقات DebtSummary + DebtCard — كلها مكوّنات
+ * المكتبة الحقيقية (المرحلة 3).
  */
 import {
   BalanceRow,
-  DebtCard,
-  DebtSummary,
   DeltaDownIcon,
   DeltaUpIcon,
-  FundCard,
+  FundBankIcon,
+  FundCashIcon,
+  FundWalletIcon,
   HeroSurface,
-  IsolatedText,
+  MetricSmall,
   Money,
   MovementRow,
   ObjectRow,
   PeriodSwitcher,
   Section,
   Surface,
+  Tile,
+  TransferIcon,
   TransferRow,
   pluralAr,
 } from '@micro/ds';
@@ -37,8 +41,8 @@ import {
   projectView,
 } from '../parts';
 import { FINANCE_HERO } from '../../texts';
-import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, WEEK_START, endOfDayBalances, fundBalance, totalBalance, debtsSummary } from '../../data';
-import { dateDisplay } from '../../format';
+import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, SIM_TODAY, WEEK_START, debtAgeWord, endOfDayBalances, fundBalance, totalBalance, debtsSummary } from '../../data';
+import type { Debt } from '../../data/types';
 import { useOpenedMark } from '../../motion/useOpenedMark';
 import { movementSearchText } from '../barSearch';
 
@@ -54,23 +58,31 @@ function dmyToIso(dmy: string): string {
   return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
 }
 
-/** نوع الصندوق بأيقونة FundCard (fund-cash/fund-account → cash/bank). */
-function fundVariant(kind: string): 'cash' | 'bank' | 'wallet' {
-  return kind === 'fund-cash' ? 'cash' : kind === 'fund-wallet' ? 'wallet' : 'bank';
+/** أيقونة الصندوق في رأس البلطة (Tile الحقيقي — 20 بلون text-secondary). */
+function fundIcon(kind: string) {
+  const Icon = kind === 'fund-cash' ? FundCashIcon : kind === 'fund-wallet' ? FundWalletIcon : FundBankIcon;
+  return <Icon size={20} />;
 }
 
-/** آخر حركة على الصندوق (سطر FundCard.caption). */
-function lastMovementLine(fundId: string, movements: readonly { id: string; date: string; time: string; amount: number; type: string; fund?: string; from?: string; to?: string }[]): string | null {
-  const on = movements
-    .filter((m) => m.fund === fundId || m.from === fundId || m.to === fundId)
-    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-  const last = on[on.length - 1];
-  if (!last) return null;
-  const word = last.type === 'in' ? '+' : last.type === 'out' ? '−' : '';
-  // البند 104/الفحص 9: بلا فاصل — زوج «د · التاريخ» الملحم (~150px على
-  // f200) لا يتسع عرض caption البطاقة (~130px) فيكسره anywhere عند الnbsp؛
-  // بالمسافة يلتف نظيفاً والمبلغ يتميز بإشارته ووحدته.
-  return `${word}${moneyText(Math.abs(last.amount))} د ${whenLine(last.date, last.time)}`;
+/** وصف صف الطرف في «لك»/«عليك» (أ.2/أ.3): ورد النوع ثم عمر الرصيد،
+ *  وخط الدفع الجزئي وحده بنصه «دُفع X من Y د» (الصفر يقول شيئاً فارغاً
+ *  فيُشال — أ.3 — والمبالغ المخفية تُخفيه كما أخفت DebtCard تقدمها)،
+ *  و«متأخر» للفائت. الفاصل مُلحم بلا فراغ مكسور (\u00A0·\u00A0 — سابقة
+ *  BalanceRow في المكتبة): «·» لا يبدأ سطراً مرسوماً بخط 200% (فحص
+ *  13.9/C2.4 — قيس: «· متأخر» كان يبدأ السطر الثاني في الوصف الطويل).
+ *  تاريخ الاستحقاق «يستحق 30/11» محجوز حتى يعرّف
+ *  BalanceRow عزل السلاسل داخلياً كسائر عائلة الصفوف (بند DIAGNOSIS
+ *  153 للوكيل الأول — الفحص 21 يوجب bdi للتواريخ في نص الصف). */
+function debtCaption(d: Debt, amountsHidden: boolean): string {
+  const partial = d.paid > 0 && d.remaining > 0 && !amountsHidden;
+  return [
+    DEBT_KIND_WORDS[d.kind],
+    debtAgeWord(d.since),
+    partial ? `دُفع ${moneyText(d.paid)} من ${moneyText(d.total)} د` : null,
+    d.overdue ? 'متأخر' : null,
+  ]
+    .filter(Boolean)
+    .join('\u00A0·\u00A0');
 }
 
 export function FinanceScreen() {
@@ -144,6 +156,17 @@ export function FinanceScreen() {
   // يختفي كعادته — الأقسام تُبنى من بيانات حية).
   const visibleFunds = FUNDS.filter((f) => !searchQuery || f.name.includes(searchQuery));
   const openDebts = view.debts.filter((d) => !d.settled && (!searchQuery || d.party.includes(searchQuery)));
+  // القرار 75 (أ.2): مجموعتان — «لك» ثم «عليك»، كلٌّ بسطحه وصفوفه.
+  const forYouDebts = openDebts.filter((d) => d.side === 'forYou');
+  const againstYouDebts = openDebts.filter((d) => d.side === 'againstYou');
+  // سطر العدّ الثالث في الخليتين (صياغة المرجع أ.2: «عند عميلين» و«لـ3
+  //  موردين») — pluralAr يسبق العدد بنفسه فالأشكال كلماتها وحدها.
+  const forYouCounted = summary.forYouParties === 0
+    ? 'لا عملاء'
+    : `عند ${pluralAr(summary.forYouParties, { zero: 'عملاء', one: 'عميل واحد', two: 'عميلين', few: 'عملاء', many: 'عميل' })}`;
+  const againstYouCounted = summary.againstYouParties === 0
+    ? 'لا موردين'
+    : `لـ${pluralAr(summary.againstYouParties, { zero: 'موردين', one: 'مورد واحد', two: 'موردين', few: 'موردين', many: 'مورد' })}`;
 
   return (
     <div className="sim-screen" data-sim-screen-body="finance">
@@ -193,6 +216,10 @@ export function FinanceScreen() {
       />
       <WeekBars
         values={daily}
+        /* الجزء 3 (مراجعة الهاتف 18/12): التراكوتا فوق اسم اليوم نفسه —
+           فتحة SIM_TODAY في الأسبوع الظاهر (الجمعة في البذرة)، لا آخر
+           فتحة عمياء، فيرى المالك عموده المضيء فوق يومه. */
+        todayIndex={weekDays.indexOf(SIM_TODAY)}
         label="دخل هذا الأسبوع"
         ariaLabel="رسم دخل هذا الأسبوع اليومي من الأحد إلى الجمعة"
         onAskAbout={(metric) => {
@@ -235,61 +262,129 @@ export function FinanceScreen() {
       ) : null}
       {visibleFunds.length ? (
         <Section label="الصناديق" id="finance-funds" data-section-kind="data">
-        {/* ل4/ب2 (خطة 1.1): بطاقات مستقلة — كل بطاقة سطحها الخاص وبينها
-            layout.surface-to-surface (12) — لا بطاقات داخل سطح واحد
-            متلاصقة (كانت داخل Surface واحدة بفجوة 0). S3: تُفلتر بالبحث. */}
-        <div className="sim-cards">
-          {visibleFunds.map((fund) => (
-            /* R3/الفحص 21: caption في FundCard عقدة React ولا يعزل السلاسل
-               داخلياً (بخلاف ObjectRow/DebtCard) — فالعزل من جهة المضيف. */
-            <FundCard
-              key={fund.id}
-              label={fund.name}
-              variant={fundVariant(fund.kind)}
-              value={moneyText(fundBalance(view.movements, fund.id))}
-              caption={(() => {
-                const line = lastMovementLine(fund.id, view.movements);
-                return line ? <IsolatedText text={line} /> : undefined;
-              })()}
-              draft={view.movements.some((m) => !m.saved && (m.fund === fund.id || m.from === fund.id))}
-              landed={landedIds.includes(fund.id) ? 'frequent' : undefined}
-              {...openedMark(`object:${fund.id}`)}
-              onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${fund.id}` })}
+        {/* القرار 75(ج): بطاقات FundCard المكدسة صارت شبكة 2× من Tile
+            (المرجع أ.1): ثلاثة أرقام متساوية تُقارن بنظرة جنباً إلى جنب
+            لا بالتمرير، والرصيد بـ valueVariant="amount-row" (أرباعية
+            type.amount-row كما في أ.1)، والسالب (المحفظة) بنص لون
+            status-problem-fg بلا خلفية (valueTone="problem" — خيارا
+            الوكيل الأول). الخلية الرابعة «تحويل» فعلٌ حين الصناديق ثلاثة
+            (المرجع: «الخلية الرابعة فعل حين الصناديق 3») — بلا قيمة
+            فترسم «—» علامة المكتبة للمفقود (بند DIAGNOSIS مفتوح لصورة
+            بلطة الفعل). زوايا 28: أول بلطة وآخرها (tone) — مواضع
+            الشبكة الأربع تحتاج خياراً في المكتبة (بند DIAGNOSIS).
+            فحص 13.1: الشبكة من جهة المضيف (sim-funds-grid بضمان ق1 —
+            تلتف عند الخط الكبير) لأن صنف المكتبة mds-tile-grid ثابت
+            العمودين فأفاض الشاشة (385 من 360) بخط 200% — بند 152
+            للوكيل الأول: الإصلاح الأصلي مكانه المكتبة. S3: تُفلتر
+            بالبحث، وفعل «تحويل» ليس نتيجة بحث فيختفي معه. */}
+        <div className="sim-funds-grid">
+          {visibleFunds.map((fund) => {
+            const balance = fundBalance(view.movements, fund.id);
+            const hasDraft = view.movements.some(
+              (m) => !m.saved && (m.fund === fund.id || m.from === fund.id),
+            );
+            return (
+              <Tile
+                key={fund.id}
+                label={fund.name}
+                leading={fundIcon(fund.kind)}
+                value={<Money value={moneyText(balance)} />}
+                valueVariant="amount-row"
+                valueTone={balance < 0 ? 'problem' : 'neutral'}
+                state={hasDraft || undefined}
+                caption={hasDraft ? 'على هذا الصندوق مسودة غير محفوظة' : undefined}
+                {...openedMark(`object:${fund.id}`)}
+                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${fund.id}` })}
+              />
+            );
+          })}
+          {/* الخلية الرابعة: فعل «تحويل» بين الصناديق (المرجع أ.1) — يفتح
+              ورقة الحركة بنوع التحويل جاهزاً (نمط مفاتيح الأفعال نفسها). */}
+          {!searchQuery && visibleFunds.length === 3 ? (
+            <Tile
+              label="تحويل"
+              tone="end"
+              leading={<TransferIcon size={20} />}
+              trailing="بين الصناديق"
+              onPress={() => dispatch({ type: 'ui/openSheet', id: 'movement:transfer' })}
             />
-          ))}
+          ) : null}
         </div>
       </Section>
       ) : null}
       {/* S3: الملخص يختفي مع البحث المعتمد إن لم يطابق شيء — لا نظرة
           عامة بلا صفوفها تحت بحث نشط. */}
       {openDebts.length || !searchQuery ? (
-      <Section label="المستحقات والالتزامات" data-section-kind="data">
-        {/* ل4/ب2: الملخص (ج3) ثم البطاقات مستقلة بفجوة 12 — لا سطح داخل سطح. */}
-        <div className="sim-cards">
-          <DebtSummary
-            forYou={{ value: moneyText(summary.forYou), counted: pluralAr(summary.forYouParties, { zero: 'لا عملاء', one: 'من عميل واحد', two: 'من عميلين', few: `من ${summary.forYouParties} عملاء`, many: `من ${summary.forYouParties} عميل` }) }}
-            againstYou={{ value: moneyText(summary.againstYou), counted: pluralAr(summary.againstYouParties, { zero: 'لا موردين', one: 'من مورد واحد', two: 'من موردين', few: `من ${summary.againstYouParties} موردين`, many: `من ${summary.againstYouParties} مورد` }) }}
-          />
-          {/* ف-ب6/ر-11: المُسدَّد خارج النظرة العامة — سجله في ورقة الكائن والحركات.
-              C2.4 في caption أدناه: الفاصل ملحم — «· يستحق» لا يبدأ سطراً؛
-              والتاريخ معزول داخل DebtCard نفسها (تعزل السلاسل داخلياً). */}
-          {openDebts.map((d) => (
-            <DebtCard
-              key={d.id}
-              label={d.party}
-              debt={d.side === 'forYou' ? 'owed-to-you' : 'you-owe'}
-              value={moneyText(d.remaining)}
-              caption={`${DEBT_KIND_WORDS[d.kind]}${d.dueDate ? `\u00A0·\u00A0يستحق ${dateDisplay(d.dueDate)}` : ''}`}
-              paid={moneyText(d.paid)}
-              total={moneyText(d.total)}
-              tone={d.settled ? 'done' : d.overdue ? 'overdue' : undefined}
-              landed={landedIds.includes(d.id) ? 'frequent' : undefined}
-              {...openedMark(`object:${d.id}`)}
-              onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
-            />
-          ))}
-        </div>
-      </Section>
+        <>
+          {/* القرار 75 (أ.2): «لك وعليك» خليتا P3 في سطح واحد — لا سطح
+              كبير ثم برج بطاقات. القراءتان قصيرتان متجاورتان تُقارنان
+              بنظرة، وسطر العدّ الثالث (سطر debt في MetricSmall) يفتح
+              مجموعته بالتمرير إليها (نمط «في 3 صناديق» في البطل نفسه)،
+              والمجاميع تظهر هنا وحدها فلا تكرار في رؤوس المجموعتين (C1). */}
+          <Section label="لك وعليك" data-section-kind="data">
+            <Surface>
+              <div className="sim-p3-cells">
+                <MetricSmall
+                  size="sm"
+                  label="لك"
+                  value={moneyText(summary.forYou)}
+                  trailing="د"
+                  debt={forYouCounted}
+                  onDismiss={() => document.getElementById('finance-for-you')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                />
+                <MetricSmall
+                  size="sm"
+                  label="عليك"
+                  value={moneyText(summary.againstYou)}
+                  trailing="د"
+                  debt={againstYouCounted}
+                  onDismiss={() => document.getElementById('finance-against-you')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                />
+              </div>
+            </Surface>
+          </Section>
+          {/* أ.2: مجموعتان بعنوانين وسطحين — الأطراف صفوف BalanceRow في
+              سطح واحد لكل مجموعة (مقرر: «لا بطاقة لكل طرف»)، والفاصل
+              الرفيع بين الصفوف من المكتبة (75أ — density="list"). بلا
+              علامة كيان حرفية (فحص 13.10/C5/القرار 33: لا EntityMark في
+              الصفوف التشغيلية — الاسم في التسمية نفسها والعلامة تكرره)،
+              وأ.3: خط الدفع يظهر في الدفع الجزئي وحده بنصه «دُفع X من Y د»
+              (في الصفر يقول شيئاً فارغاً فيُشال، والمخفي يُخفيه كما
+              أخفت DebtCard تقدمها) و«متأخر» في الوصف للمتأخر (الصف بلا
+              خانة شارة — بند DIAGNOSIS للوكيل الأول إن لزم أكثر). */}
+          {forYouDebts.length ? (
+            <Section label="لك" id="finance-for-you" data-section-kind="data">
+              <Surface density="list">
+                {forYouDebts.map((d) => (
+                  <BalanceRow
+                    key={d.id}
+                    label={d.party}
+                    caption={debtCaption(d, amountsHidden)}
+                    amount={moneyText(d.remaining)}
+                    {...openedMark(`object:${d.id}`)}
+                    onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
+                  />
+                ))}
+              </Surface>
+            </Section>
+          ) : null}
+          {againstYouDebts.length ? (
+            <Section label="عليك" id="finance-against-you" data-section-kind="data">
+              <Surface density="list">
+                {againstYouDebts.map((d) => (
+                  <BalanceRow
+                    key={d.id}
+                    label={d.party}
+                    caption={debtCaption(d, amountsHidden)}
+                    amount={moneyText(d.remaining)}
+                    {...openedMark(`object:${d.id}`)}
+                    onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
+                  />
+                ))}
+              </Surface>
+            </Section>
+          ) : null}
+        </>
       ) : null}
       <Section
         label="الحركات"
@@ -297,7 +392,9 @@ export function FinanceScreen() {
         caption={periodMovements.length}
         onPress={() => dispatch({ type: 'ui/navigate', screen: 'movements', kind: 'forward' })}
       >
-        <Surface>
+        {/* أ.4 (75أ): الصفوف داخل سطح قائمة — الخط الرفيع بين الصفوف
+            من المكتبة، يبدأ بعد أيقونة الاتجاه ولا يمتد تحتها. */}
+        <Surface density="list">
           {visibleMovements.map((m) =>
             m.type === 'transfer' ? (
               <TransferRow

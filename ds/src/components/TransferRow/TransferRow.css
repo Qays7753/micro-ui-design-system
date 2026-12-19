@@ -43,3 +43,22 @@
 .mds-transfer-row--disabled .mds-transfer-row-icon {
   color: var(--mds-color-disabled-fg);
 }
+
+/* القرار 75(أ) — the divider lead this row hands its list surface: the
+   bare transfer icon lead (20 + its gap, the row-divider-inset token
+   pair's icon value) is the default; the mark lead composes the 44 half
+   below. The line starts at the text's own start, never under the
+   icon. */
+.mds-transfer-row {
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-20) + var(--mds-layout-row-gap)
+  );
+}
+
+/* A7 (mark) + 75(أ): the party's EntityMark leads — the divider lead
+   follows the 44 mark + its gap. */
+.mds-transfer-row--with-mark {
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)
+  );
+}

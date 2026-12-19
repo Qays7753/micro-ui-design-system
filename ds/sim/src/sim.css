@@ -669,6 +669,83 @@ body {
   gap: var(--mds-space-12);
 }
 
+/* القرار 75 (أ.2/ج.1): خلايا P3 — عمودان بفجوة layout.tile-gap داخل سطح
+   واحد (المعيار P3: الخلايا ليست أسطحاً، والمحاذاة من البداية) —
+   تُستعمل لخليتي «لك وعليك» في المالية وخليتي «رصيدك» في الرئيسية.
+   ضمان الرقم غير المقصوص (سابقة DebtSummary §2.5 ق1): حين لا يتسع
+   الرقم في نصيبه يلتف الشبك كله إلى صفوف — الرقم نفسه لا يُقص أبداً
+   (فليكس مع التفاف وأرضية fit-content للخلية). */
+.sim-p3-cells {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--mds-layout-tile-gap);
+  align-items: flex-start;
+  /* المعيار P3: المحاذاة من البداية لا من المنتصف */
+  justify-content: flex-start;
+}
+
+.sim-p3-cells > * {
+  flex: 1 1 auto;
+  min-width: fit-content;
+  max-width: 100%;
+}
+
+/* فحص 13.1 (قيس 19/12/2026): شبكة الصناديق (القرار 75 أ.1) — صنف
+   المكتبة mds-tile-grid ثابت العمودين (repeat(2,1fr)) وأرضية عموده
+   auto فدفع رصيد البلطة (Money بأرباعية amount-row) الشبكة إلى 385
+   من 360 بخط 200% (البلطة 178 والاثنتان مع الفجوة 368 والمتاح 328).
+   البديل المؤقت من جهة المضيف (البند 152 للوكيل الأول — الإصلاح
+   الأصلي مكانه المكتبة): فليكس بضمّة ق1 (سابقة DebtSummary §2.5 ق1)
+   بأرضيتها الصحيحة للبلطات — min-content لا fit-content: الرقم
+   المفرد لا ينكسر فهو الأرضية، فحين لا يسع نصيبه من الصف (178 >
+   158 بخط 200%) يلتف الصف كله بدل أن يُقص، والنص الطويل (وصف
+   المسودة) يلتف داخل البلطة كعادته فلا يكدّس 100%. وعند خط 200%
+   عمود واحد صراحةً كذلك (نمط .sim-tiles الموثق). القيم كلها من
+   الرموز بالاسم: الفجوة layout.tile-gap. */
+.sim-funds-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--mds-layout-tile-gap);
+}
+
+/* بلطتان متساويتان جنباً إلى جنب (أ.1): الأساس نصف السطر مطروحاً
+   منه نصف الفجوة (158+158+12=328 بالضبط على 360)، والبلطة لا
+   تنكمش دون رقمها ولا تتجاوز سطرها. */
+.sim-funds-grid > * {
+  flex: 1 1 calc(50% - var(--mds-layout-tile-gap) / 2);
+  min-width: min-content;
+  max-width: 100%;
+}
+
+/* الخط الكبير (ق1): عمود واحد — الرصيد بكامله في سطر واحد بلا قص
+   (قاعدة صريحة فوق ضمّة الالتفاف، نمط .sim-tiles نفسه). */
+[data-sim-font="200"] .sim-funds-grid > * {
+  flex-basis: 100%;
+}
+
+/* القرار 75 (ج.2): عنصرا «اليوم» و«غداً» داخل السطح — الرباعية
+   type.label (الصنف المشترك من المكتبة) بلون text-secondary، و«اليوم»
+   بالتراكوتا (القرار 21)؛ حشوته من رموز المسافات وحشوة الصف، والعنصر
+   ليس صفاً (بلا data-ds-row) فلا فاصل يرسم حوله (75أ: «لا خطوط حول
+   عنوان فرعي بين مجموعتين»). */
+.sim-day-group {
+  color: var(--mds-color-text-secondary);
+  padding: var(--mds-space-8) var(--mds-layout-row-padding-inline) var(--mds-space-4);
+}
+
+.sim-day-group--today {
+  color: var(--mds-color-brand-signal-text);
+}
+
+/* القرار 75 (ج.2 — اقتراح المرجع #2): سطر «طلبات اليوم والغد» الفارغ
+   الواحد — سطر هادئ بلون النص الثانوي، لا EmptyState كبير. */
+.sim-quiet-line {
+  color: var(--mds-color-text-secondary);
+  padding: var(--mds-space-4) var(--mds-layout-row-padding-inline);
+}
+
 /* و-2 (جولة ف-خ2): المجموعات الزمنية في «الحركات» — العنوان المثبت
    (label-strong + المجموع amount-row) على خلفية canvas بطبقة
    layer.sticky؛ رأس المجموعة→صفوفها بمسافة section-title-to-surface،
@@ -689,6 +766,11 @@ body {
   gap: var(--mds-space-8);
   padding-block: var(--mds-space-4);
   background-color: var(--mds-color-canvas);
+  /* البند 143 (مراجعة الهاتف): عند 320×200% مجموع التاريخ والمبلغ
+     (150+144+فجوة) يتجاوز 288 فكان المجموع يهرب 8px خارج حافة
+     المستند محركين — التفاف عند العجز وحده (الأسطر المتسعة سطر
+     واحد كما هي) فينزل المبلغ سطراً ثانياً بلا هرب. */
+  flex-wrap: wrap;
 }
 
 .sim-mov-head__date {
@@ -815,20 +897,25 @@ body {
 }
 
 .sim-bars__cell {
+  /* الجزء 3 (مراجعة الهاتف 18/12): نطاق اسم اليوم محجوز ثابتاً
+     (بنمط مكتبة الرسم نفسه — النطاق داخل القالب): المكدس ينتهي عند
+     خط واحد لكل خلية، فالتفاف اسم أو خط جهاز أعرض لا يرفع عموده عن
+     السطر الأساسي المشترك أبداً. */
+  position: relative;
   flex: 1 1 0;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-8);
 }
 
 .sim-bars__stack {
-  flex: 1;
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  /* فوق نطاق التسمية المحجوز — قاع الأعمدة كله على هذا الخط. */
+  block-size: calc(100% - var(--mds-size-chart-label-height));
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  position: relative;
 }
 
 .sim-bars__bar {
@@ -846,7 +933,18 @@ body {
 }
 
 .sim-bars__day {
+  /* الجزء 3: الاسم داخل نطاقه المحجوز، مطلق التموضع فلا يمدّ طول
+     الخلية بسطره — كاسم الرسم في المكتبة: سطر واحد، توسّط، قص. */
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: var(--mds-size-chart-label-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
   font-family: var(--mds-type-caption-font);
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
@@ -1409,11 +1507,17 @@ button.sim-later--tap {
   flex: none;
 }
 
-/* رابط داخل صف للقراءة («غيّر الرقم»). */
+/* رابط داخل صف للقراءة («غيّر الرقم») — البند 141 (مراجعة الهاتف):
+   الصندوق كله منطقة لمس 48 (نمط الأزرار الشفافة في المكتبة: الصندوق
+   يبنى 48 والمرئي يصغر داخله) — كان padding: 0 فحمل 20px ارتفاعاً
+   فقط دون أرضية اللمس. صف ObjectRow (≥72) يستوعبها بلا تمدد. */
 .sim-settings-link {
   background: none;
   border: none;
   padding: 0;
+  min-block-size: var(--mds-size-touch-min);
+  display: inline-flex;
+  align-items: center;
   color: var(--mds-color-brand-text);
   font-family: var(--mds-type-label-strong-font);
   font-size: var(--mds-type-label-strong-size);
@@ -1429,6 +1533,13 @@ button.sim-later--tap {
   display: flex;
   flex-direction: column;
   gap: var(--mds-layout-row-line-gap);
+}
+
+/* القرار 75 (ح): «سجّل الخروج» مجموعة وحدها في آخر اللوحة — نصه بلون
+   المشكلة (status-problem-fg) كما في رسمة المرجع؛ الأيقونة تبقى
+   ثانوية (اللون للنص وحده). */
+.sim-account-signout .mds-object-row-title {
+  color: var(--mds-color-status-problem-fg);
 }
 .sim-settings-reason {
   margin: 0;
@@ -1490,11 +1601,26 @@ button.sim-later--tap {
    والتاريخ رقماً يجب أن يكون معزولاً (الفحص 21). أنماط Section نفسها:
    title-section والتاريخ، والعدد caption-strong بلون ثانوي على خط
    أساس واحد، ومسافة القسم section-to-section فوق السطح. */
+/* القرار 75(د) — رأس قسم اليوم المختار: دمج سطر «طلبات اليوم» فيه.
+ * مسافة التقويم إليه 32 (section-to-section: قسم جديد)، والعدد صيغة
+ * عربية مشتركة («طلبان»)، واليوم المختار غير اليوم بلا نقطة ولا
+ * تراكوتا. */
 .sim-ord-day-head {
   display: flex;
+  /* قاعدة الخط الكبير الموثقة (الدفعة «بخط 200% تنكسر لسطرين ويزيد
+     الارتفاع»): عند 200% لا يسع الرأس الواحد النقطة والكلمة والعدد
+     والشارة معاً، فينكسر الصف بدل أن يفيض خارج الشاشة (كانت الشارة
+     تصل إلى −10px وتوسّع الصفحة 370 من 360 — فحص 13.1). */
+  flex-wrap: wrap;
   align-items: baseline;
   gap: var(--mds-space-8);
   padding-block: var(--mds-space-4);
+  margin-block-start: var(--mds-layout-section-to-section);
+}
+
+/* النقطة لا تنكمش (كانت تُعصر إلى صفر عرض كعنصر flex في الصف الممتلئ) */
+.sim-ord-day-head .sim-today-dot {
+  flex: none;
 }
 
 .sim-ord-day-head__date {
@@ -1504,8 +1630,70 @@ button.sim-later--tap {
   font-weight: var(--mds-type-title-section-weight);
 }
 
+/* التراكوتا الثلاثة (القرار 71 بمعناه في مكانه الجديد): كلمة «اليوم»
+   والمجموع — النقطة sim-today-dot نفسها. وحدة إشارة واحدة بعلامة
+   data-ds-signal-line على الرأس (الفحص 34 يعرّف الموضعين معاً). */
+.sim-ord-day-head__today,
+.sim-ord-day-head__hl {
+  color: var(--mds-color-brand-signal-text);
+}
+
+.sim-ord-day-head__sep {
+  color: var(--mds-color-text-secondary);
+}
+
+/* الشارة في نهاية سطر الرأس — المسافة الحرة تدفعها إلى الطرف. */
+.sim-ord-day-head__badge {
+  margin-inline-start: auto;
+}
+
 .sim-ord-day-head__count {
   color: var(--mds-color-text-secondary);
+}
+
+/* القرار 75(د): بين الأفعال والتقويم 12 — في عرض التقويم وحده (القائمة
+   الكاملة تبقى على 32: مسافة قسم). جسم الشاشة يجمع أولاده بمسافة 32
+   فيُعوَّض الفرق بهامش سالب محسوب من الرمزين لا رقم خام. */
+.sim-screen__body[data-orders-view='calendar'] > .sim-view-host {
+  margin-block-start: calc(
+    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
+  );
+}
+
+/* MAIN-SCREENS §4.2 (المالك 19/12 — «التقويم منزاح وفي الجهة الأخرى
+   فراغ»): مضيف عرض التقويم يوسّع حشوة جسم الشاشة من الجهتين —
+   calc(100% + هامشان) بهامش سالب من الرمز نفسه لا رقم خام — فيصير
+   بعرض الجهاز [0..360]، والشبكة داخله تمتلئ عرضه كاملًا فتقسم
+   الأعمدةُ السبعة الجهازَ كله: الفراغان الجانبيان صفر والخلايا
+   فوق 48 لمسًا (51.4 على 360). لا يُلمس MonthGrid المكتبة. */
+.sim-screen__body[data-orders-view='calendar'] > .sim-view-host {
+  margin-block-start: calc(
+    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
+  );
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  width: calc(100% + 2 * var(--mds-layout-screen-margin-phone));
+}
+
+/* القرار 75(د): عند طي التقويم إلى أسبوع يلتصق رأس اليوم تحت صف الأسبوع —
+   الشريط المطوي يعلق تحت شريط السياق (ارتفاعه الصيغة نفسها التي يرسم بها
+   الشريط حدّه الأدنى)، والرأس يعلق تحت الشريط بمقاسه المقيس حياً
+   (--sim-orders-strip-h من ResizeObserver على جذر الشبكة — نمط
+   --sim-tabbar-h). أرضية canvas تحجب الصفوف المارة تحتهما، وطبقة
+   layer.sticky تحت layer.bars. */
+.sim-screen__body[data-month-collapsed='true'] .sim-month-strip {
+  position: sticky;
+  top: calc(var(--mds-size-touch-min) + env(safe-area-inset-top));
+  z-index: var(--mds-layer-sticky);
+  background-color: var(--mds-color-canvas);
+}
+
+.sim-screen__body[data-month-collapsed='true'] .sim-ord-day-head {
+  position: sticky;
+  top: calc(
+    var(--mds-size-touch-min) + env(safe-area-inset-top) + var(--sim-orders-strip-h, 0px)
+  );
+  z-index: var(--mds-layer-sticky);
+  background-color: var(--mds-color-canvas);
 }
 
 .sim-ord-day {
@@ -1703,8 +1891,10 @@ button.sim-later--tap {
    تنزل تحت 48». كان الشريط ابن جسم الشاشة المبطّن (16×2) فصارت الخلية
    328÷7 ≈ 47 تحت 48 (لمس) — هامش سالب بهامش الشاشة نفسه يخرجه إلى عرض
    الجهاز فتصبح الخلية 360÷7 ≈ 51 فوق 48. */
+/* عيب ج3 (المالك 19/12): توسعة المضيف إلى عرض الجهاز (قاعدة
+   sim-view-host أعلاه) جعلت هامش الشريط السالب انزياحًا — الأصل
+   الآن بعرض الجهاز فيمَلؤه الشريط بلا أي هامش: الفراغان صفر. */
 .sim-month-strip {
-  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
   max-width: none;
 }
 
@@ -1825,15 +2015,46 @@ button.sim-later--tap {
 
 /* ── ملف السائق (O-04) ──────────────────────────────────────────────── */
 
-/* الصورة: 1:1 بعرض المحتوى وأقصاه size.profile-photo-max (2.1.6). */
+/* الصورة: 1:1 بعرض المحتوى وأقصاه size.profile-photo-max (2.1.6).
+   DELIVERY-PHOTOS-R4: الصندوق نفسه (لا الـimg) يحمل النسبة والاستدارة
+   فتبقى المساحة محجوزة قبل وصول الصورة وبعدها وعند فشلها، والحرف
+   البديل داخل الصندوق عند الغياب/الفشل كما في مكوّني المكتبة. */
 .sim-driverfile-photo {
-  display: block;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   max-width: var(--mds-size-profile-photo-max);
   aspect-ratio: 1 / 1;
-  object-fit: cover;
+  overflow: hidden;
+  background-color: var(--mds-color-entity-bg);
   border-radius: var(--mds-radius-lg);
   margin-block-start: var(--mds-space-8);
+}
+
+.sim-driverfile-photo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* بداية صف السائق بلا صورة (DELIVERY-PHOTOS-R4): أيقونة الشخص على عرض
+   العلامة 44 — فتحة icon في ObjectRow تمتد بمحتواها (البند 21) فتبقى
+   نصوص الصفوف على خط واحد (الفحص 37) وبلا علامة حرفية (القرار 33). */
+.sim-driver-lead-icon {
+  width: var(--mds-size-entity-44);
+  height: var(--mds-size-entity-44);
+}
+
+/* الحرف البديل داخل صورة الملف: 40 = type.entity-initial.size-by-mark.photo
+   (2.1.6) — نفس عائلة خط الحرف ووزنه في EntityMark. */
+.sim-driverfile-photo__initial {
+  font-family: var(--mds-type-entity-initial-font);
+  font-size: var(--mds-type-entity-initial-size-by-mark-photo);
+  font-weight: var(--mds-type-entity-initial-weight);
+  color: var(--mds-color-entity-fg);
 }
 
 .sim-driverfile-name {
@@ -1967,7 +2188,10 @@ button.sim-later--tap {
   gap: var(--mds-space-8);
 }
 
-/* رابط داخل البطل (أوقف/استأنف الاستقبال). */
+/* رابط داخل البطل (أوقف/استأنف الاستقبال). R4-19: هدف اللمس يوسَّع إلى
+   size.touch-min (48) بصندوق ::before خارج التدفق — نفس هندسة رابط
+   المصدر في البطل (mds-hero-source::before): الخط المرسوم يبقى بحجمه،
+   ومنطقة اللمس 48 متناظرة حوله. */
 .sim-hero-link {
   all: unset;
   cursor: pointer;
@@ -1977,6 +2201,14 @@ button.sim-later--tap {
   line-height: var(--mds-type-label-strong-line);
   font-weight: var(--mds-type-label-strong-weight);
   text-decoration: underline;
+  position: relative;
+}
+
+.sim-hero-link::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--mds-type-label-strong-line) - var(--mds-size-touch-min)) / 2);
 }
 
 /* صفوف وافق على الكل. */
@@ -2223,4 +2455,50 @@ button.sim-later--tap {
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-8);
+}
+
+/* ══ و (القرار 75): «ملفي» — رأس الهوية داخل سطح واحد ════════════════
+   الصورة 64 والاسم وسطر «السائق 1042 · ★ 4.8 (23)» والشارة في سطح
+   واحد؛ اتجاه الصف على المحورين (flex-wrap لخط 200%). */
+.sim-driverfile-hero {
+  margin-block-start: var(--mds-space-12);
+}
+
+.sim-driverfile-hero .sim-driverfile-head {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--mds-space-12);
+  margin-block-start: 0;
+}
+
+.sim-driverfile-hero .sim-driverfile-id {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-space-4);
+  min-width: 0;
+}
+
+/* سطر «السائق 1042 · ★ 4.8 (23)» — caption ثانوي؛ النجوم RatingDisplay
+   بحجمها الطبيعي inline مع الأرقام. */
+.sim-driverfile-hero .sim-driverfile-rating {
+  gap: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* نص تاريخ انتهاء الوثيقة البعيدة — caption ثانوي داخل نهاية الصف. */
+.sim-object-row-caption-inline {
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* C2.4 (الختام-75): مقطع «تسمية ·» غير قابل للانقسام — الفاصل لا يبدأ
+   سطرًا مرسومًا عند الخط الكبير. قيم الرموز وحدها بلا hex/px خام. */
+.sim-nowrap-seg {
+  white-space: nowrap;
 }

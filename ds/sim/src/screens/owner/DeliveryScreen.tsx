@@ -30,13 +30,12 @@ import {
   DriverIcon,
   EntityMark,
   FilterChips,
-  HeroSurface,
   InlineBanner,
   ObjectRow,
   PlusIcon,
   QuickActions,
-  RatingStars,
   Section,
+  StatusBadge,
   Surface,
 } from '@micro/ds';
 import { useState } from 'react';
@@ -44,6 +43,7 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
 import { bookingSearchText } from '../barSearch';
 import { bookingNumber, directoryDrivers, driverNumber, resolveTimes } from '../../data/bookings';
+import { arabicCount } from '../../lib/arabicCount';
 import { time12 } from '../../format';
 import type { BookingDriver } from '../../data/bookings';
 import {
@@ -316,17 +316,9 @@ function DriversDirectory() {
 
       )}
 
-      {/* آخر القائمة (البند 7): هل تعمل سائقاً؟ */}
-      <Surface className="sim-delivery-cta">
-        <p>هل تعمل سائقاً؟</p>
-        <Button
-          variant="text"
-          size="sm"
-          onPress={() => dispatch({ type: 'ui/openSheet', id: 'driverApply' })}
-        >
-          قدّم كسائق
-        </Button>
-      </Surface>
+      {/* القرار 73د (R2-A11): بطاقة «هل تعمل سائقاً؟» حُذفت من دليل
+          السائقين — دعوة التقدم للمالك تبقى من لوحة الحساب وحدها
+          (مسارها هناك لم يتغير). */}
     </>
   );
 }
@@ -499,14 +491,17 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
   const finished = finishedBookings(mine);
   const needsIds = new Set(needs.map((n) => n.bookingId));
 
+  /* R2-A5 (قرار المنسّق): صياغة العدد بالدالة المشتركة — «حجز قادم
+     واحد»، و«حجزان قادمان»، و«3 حجوزات قادمة»، و«11 حجزاً قادماً»
+     (كانت 11+ تُجمع خطأً «11 حجوزات قادمة»). */
   const upcomingWord =
     upcomingCount === 0
       ? 'لا حجوزات قادمة'
-      : upcomingCount === 1
-        ? 'حجز قادم واحد'
-        : upcomingCount === 2
-          ? 'حجزان قادمان'
-          : `${upcomingCount} حجوزات قادمة`;
+      : arabicCount(
+          upcomingCount,
+          { one: 'حجز', two: 'حجزان', few: 'حجوزات', many: 'حجزاً' },
+          { one: 'قادم', two: 'قادمان', few: 'قادمة', many: 'قادماً' },
+        );
 
   if (mine.length === 0) {
     return (
@@ -530,23 +525,38 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
       {suspended ? (
         <InlineBanner tone="waiting" label="أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع." />
       ) : null}
-      <HeroSurface
-        data-section-kind="now"
-        data-primary=""
-        label="بانتظار قرارك"
-        value={String(needs.length)}
-        direction={<span className="sim-hero-delta"><span>{upcomingWord}</span></span>}
-      />
+      {/* د.1 (القرار 75هـ = حكم POLISH د.1): البطل حُذف وحل محله سطر
+          الملخص (L6) — Surface بdensity القائمة فيه ObjectRow واحد 56:
+          نقطة «الآن» بالتراكوتا (نمط سطر «طلبات اليوم» في الطلبات)،
+          وتسمية «6 بانتظار قرارك»، و«11 قادمة» في النهاية. العدد لا
+          يستحق ثلث الشاشة، والقرارات نفسها تحته مباشرة، والقرار 37
+          (tone anchor/featured) يسقط بزوال البطل. */}
+      <Surface density="list" data-section-kind="now" data-primary="">
+        <ObjectRow
+          leading={<span className="sim-today-dot" aria-hidden="true" />}
+          label={arabicCount(needs.length, { one: 'حجز', two: 'حجزان', few: 'حجوزات', many: 'حجزاً' }, { one: 'بانتظار قرارك', two: 'بانتظار قرارك', few: 'بانتظار قرارك', many: 'بانتظار قرارك' })}
+          value={upcomingCount ? String(upcomingCount) : undefined}
+          data-ds-signal-line="l6-delivery"
+          trailing={
+            upcomingCount ? (
+              <StatusBadge tone="neutral" label={upcomingWord} />
+            ) : (
+              <StatusBadge tone="neutral" label="لا قادمة" />
+            )
+          }
+        />
+      </Surface>
       {/* ب2 (الملحق ب): أفعال التوصيل QuickActions grid من 3 — «احجز
-          توصيلاً» المميز أولًا (يفتح الدليل لاختيار سائق)، و«دليل
-          السائقين» بأيقونة driver† بلا شارة (العدد في البطل)، و«مبالغ
-          لدى السائقين» بلاطة دائمة (لا تختفي بذهاب الرصيد). الحجز
-          معطّل حين الإيقاف، وبلاطة المبالغ تعمل دائماً. */}
+          توصيلاً» أولًا (يفتح الدليل لاختيار سائق)، و«دليل السائقين»
+          بأيقونة driver† بلا شارة (العدد في سطر الملخص)، و«مبالغ
+          لدى السائقين» بلاطة دائمة. القرار 37 (featured/anchor) يسقط
+          بزوال البطل (د.1) — البلاطات الثلاث متساوية. الحجز معطّل حين
+          الإيقاف، وبلاطة المبالغ تعمل دائماً. */}
       <QuickActions
         layout="grid"
         label="إجراءات التوصيل"
         items={[
-          { value: 'book', label: 'احجز توصيلاً', icon: <PlusIcon />, featured: !suspended, disabled: suspended },
+          { value: 'book', label: 'احجز توصيلاً', icon: <PlusIcon />, disabled: suspended },
           { value: 'directory', label: 'دليل السائقين', icon: <DriverIcon /> },
           { value: 'balances', label: 'مبالغ لدى السائقين' },
         ]}
@@ -560,10 +570,11 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
         }}
       />
 
+      {/* رأس القسم (R2-A4 = R4-10، ود.1): التسمية وحدها — العدد في سطر
+          الملخص فوقه، فلا يتكرر الرقم نفسه مرتين في أول الشاشة. */}
       {needs.length ? (
         <Section
           label="بانتظار قرارك"
-          caption={String(needs.length)}
           data-section-kind="needs-you"
         >
           <Surface>
@@ -625,6 +636,7 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
               })),
             }))}
             initialDate="2026-11-27"
+            highlight="اليوم"
           />
         )}
       </Section>
@@ -689,11 +701,13 @@ function NeedsRow({ row, driver, decision }: { row: ReturnType<typeof needsDecis
       {/* C5/القرار 33 (الفحص 10): صورة الشخص في صفوف القرار هي الاستثناء
           الموثق — وبلا صورة لا علامة أصلا (لا حرفا): العلامة الحرفية
           احتُسبت مخالفة في الجولة الختامية. */}
+      {/* R4-11: النجوم الفارغة كانت تُقرأ «تقييمه 0 من 5» — صارت دعوة
+          صريحة بنغمة معلومات، والصف نفسه يفتح ورقة التقييم. */}
       <ObjectRow
-        leading={driver ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
+        leading={driver && driverPhoto(driver) ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
         label={row.sentence}
         caption={row.under ?? undefined}
-        trailing={isRatingRow ? <RatingStars mode="display" value={0} /> : undefined}
+        trailing={isRatingRow ? <StatusBadge tone="info" label="قيّم التوصيل" /> : undefined}
         onPress={() => {
           if (isRatingRow) {
             dispatch({ type: 'ui/openSheet', id: `rate:${b.id}` });

@@ -58,13 +58,18 @@ async function askQuestion(q: string) {
 }
 
 describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', () => {
-  test('K2.4: المحادثة الفارغة — الترحيب واقتراحات الدور', async () => {
+  test('75ز1/K2.4: المحادثة الفارغة — التحية في الوسط واقتراحات الدور فوق مربع الكتابة', async () => {
     await openAsk('ورشة الياسمين للخياطة');
+    // القرار 75(ز1): التحية عنقود اللوحة في المحادثة الفارغة (الرمز 48
+    // ثم السؤال بنمط title-section) لا جواب AskAnswer.
     expect(
-      (document.querySelector('.mds-ask-answer-body') as HTMLElement)?.textContent,
+      (document.querySelector('.mds-ask-panel-welcome-text') as HTMLElement)?.textContent,
     ).toContain('كيف أساعدك في ورشة الياسمين للخياطة اليوم؟');
-    // اقتراحات المحادثة الفارغة: حتى 4 (K2.4)
-    expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(4);
+    expect(document.querySelector('.mds-ask-answer')).toBeNull();
+    // اقتراحات المحادثة الفارغة: حتى 4، في المنطقة العائمة فوق المربع
+    const chips = document.querySelectorAll('.mds-ask-suggestion');
+    expect(chips.length).toBe(4);
+    expect(chips[0]?.closest('.mds-ask-panel-writing')).not.toBeNull();
   });
 
   test('س1: دخل هذا الأسبوع 294.750 د من 7 حركات + الجدول اليومي', async () => {
