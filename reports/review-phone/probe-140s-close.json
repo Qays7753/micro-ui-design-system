@@ -2895,16 +2895,6 @@
   "engine": "chromium",
   "viewport": 360,
   "font": 200,
-  "screen": "movements",
-  "reached": false,
-  "data": null,
-  "extra": null
- },
- {
-  "role": "owner",
-  "engine": "chromium",
-  "viewport": 360,
-  "font": 200,
   "screen": "marketListing",
   "reached": true,
   "data": {
@@ -8662,5 +8652,391 @@
     }
    ]
   }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 200,
+  "screen": "movements",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "خالد الزعبي",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 33
+    },
+    {
+     "t": "مواصلات — سرفيسين للزرقاء",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 213
+    },
+    {
+     "t": "مؤسسة الخطيب للأقمشة والأستك",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 323
+    },
+    {
+     "t": "درج الكاش←الحساب",
+     "cls": "mds-transfer-row-route",
+     "over": 115
+    },
+    {
+     "t": "سلمى الحوراني",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 2
+    },
+    {
+     "t": "خيط حرير وأزرار صدف",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 143
+    },
+    {
+     "t": "صيانة مكينة التطريز — الفني ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 353
+    },
+    {
+     "t": "توصيل قماش للمتعاونة — من ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 348
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74,
+      "w": 58,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93,
+      "w": 77,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74,
+      "w": 58,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 160,
+      "w": 144,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 55,
+      "w": 39,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74,
+      "w": 58,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93,
+      "w": 77,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 160,
+      "w": 144,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 160,
+      "w": 144,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74,
+      "w": 58,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 112,
+      "w": 96,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93,
+      "w": 77,
+      "in": true
+     }
+    }
+   ],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 144,
+     "slotIn": true,
+     "valueText": "+12.500دداخل 1",
+     "valueW": 144,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 110,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 58,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 110,
+     "slotIn": true,
+     "valueText": "+40دداخل 40 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 144,
+     "slotIn": true,
+     "valueText": "−18.500دخارج 1",
+     "valueW": 144,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 76,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 58,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77,
+     "slotIn": true,
+     "valueText": "+85دداخل 85 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77,
+     "slotIn": true,
+     "valueText": "+90دداخل 90 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 76,
+     "slotIn": true,
+     "valueText": "45د45 دينار",
+     "valueW": 58,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77,
+     "slotIn": true,
+     "valueText": "+35دداخل 35 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 125,
+     "slotIn": true,
+     "valueText": "+2.250دداخل 2 ",
+     "valueW": 125,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77,
+     "slotIn": true,
+     "valueText": "−45دخارج 45 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 110,
+     "slotIn": true,
+     "valueText": "−23دخارج 23 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    }
+   ]
+  },
+  "rootFontPx": "32px"
  }
 ]
