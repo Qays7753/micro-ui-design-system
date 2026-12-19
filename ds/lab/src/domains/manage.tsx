@@ -22,6 +22,7 @@ import { ChoiceGrid, DateLine, LineItemRow, NameField, QuickActions, ReviewCard,
 import {
   NavOrdersIcon, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon,
 } from '@micro/ds';
+import { TransferIcon } from '@micro/ds';
 import type { DomainSection } from './index';
 
 const DAYS = [
@@ -132,6 +133,8 @@ function LedgerRowGarden() {
 }
 
 function BalanceRowGarden() {
+  // ت12 demo pattern (البند 153): press replays the one-shot landing light.
+  const [landedOn, setLandedOn] = useState(false);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.row')}</span>
@@ -150,6 +153,22 @@ function BalanceRowGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
         <Surface>
           <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} />
+        </Surface>
+      </div>
+      {/* البند 153 — عقود «لك وعليك»: التاريخ يدخل الوصف معزولاً بعقد
+          IsolatedText المشترك (الفحص 21 أخضر — «يستحق 30/11» كانت تُحجز
+          من الوصف)، وضوء «وصل هنا» (ح26) بعقد DebtCard السابق: اضغط
+          لتعيد الضوء. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">البند 153 — وصف بتاريخ معزول وضوء «وصل هنا»</span>
+        <Surface>
+          <BalanceRow label="مؤسسة الخطيب" caption="يستحق 30/11 · طلب 1175" amount={45} mark="خ" />
+          <BalanceRow label="سلمى الحوراني" caption="يستحق 14/07/2026" amount={80} mark="س"
+            landed={landedOn ? 'frequent' : false}
+            onLandedEnd={() => setLandedOn(false)}
+            onPress={() => {
+              setLandedOn(false);
+              window.setTimeout(() => setLandedOn(true), 60);
+            }} />
         </Surface>
       </div>
     </div>
@@ -519,6 +538,50 @@ function Decision75DividerGarden() {
   );
 }
 
+/* البند 152 — عقود شبكة الصناديق على Tile (تطبيق 75ج أ.1): الخلية
+ * الرابعة فعل حين الصناديق ثلاثة — valueSlot="none" فلا «—» تحت
+ * «تحويل» (العلامة تشريح قراءة والفعل لا يقرأ رقمًا)، والزاوية 28
+ * خارجية واحدة لكل بلطة في مواضع الشبكة الأربعة (tone)، وضوء «وصل
+ * هنا» (ح26) الذي حملته FundCard قبل الشبكة رجع بعقد landed نفسه.
+ * شبكة الشبكة نفسها (minmax(0,1fr) + استعلام الحاوية) تمتلك سلوك
+ * الخط الكبير — لا حل مضيف مؤقت بعد الآن.
+ */
+function BoxesGridGarden() {
+  // ت12 demo pattern: press replays the one-shot landing light.
+  const [landedOn, setLandedOn] = useState(false);
+  return (
+    <div>
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">ثلاثة صناديق + فعل «تحويل» الرابع — الفعل بلا خانة قيمة، والزوايا الأربع خارجية</span>
+        <div className="mds-tile-grid">
+          <Tile label="درج الكاش" tone="start" value={<Money value={412500} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile label="الحساب البنكي" tone="start-end" value={<Money value={210000} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile label="المحفظة" tone="end-start" value={<Money value={-27000} />} valueVariant="amount-row" valueTone="problem" onPress={() => {}} />
+          <Tile label="تحويل" tone="end" valueSlot="none" leading={<TransferIcon size={20} />} trailing="بين الصناديق" onPress={() => {}} />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">ضوء «وصل هنا» (ح26) — عقد FundCard رجع للبلطات: اضغط لتعيد الضوء</span>
+        <div className="mds-tile-grid">
+          <Tile
+            label="درج الكاش"
+            tone="start"
+            value={<Money value={412500} />}
+            valueVariant="amount-row"
+            landed={landedOn ? 'frequent' : false}
+            onLandedEnd={() => setLandedOn(false)}
+            onPress={() => {
+              setLandedOn(false);
+              window.setTimeout(() => setLandedOn(true), 60);
+            }}
+          />
+          <Tile label="الحساب البنكي" tone="end" value={<Money value={210000} />} valueVariant="amount-row" onPress={() => {}} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const manageSections: DomainSection[] = [
   { id: 'order-row', name: 'صف الطلب (مانج)', content: <OrderRowGarden /> },
   { id: 'ledger-row', name: 'صف الحركة (مانج)', content: <LedgerRowGarden /> },
@@ -527,5 +590,6 @@ export const manageSections: DomainSection[] = [
   { id: 'insight-card', name: 'بطاقة المؤشر (مانج)', content: <InsightCardGarden /> },
   { id: 'statement', name: 'قائمة الدخل (مانج)', content: <StatementGarden /> },
   { id: 'manage-options', name: 'خيارات مانج (3.9)', content: <ManageOptionsGarden /> },
+  { id: 'tiles-boxes-152', name: 'بلطات الصناديق — عقد البند 152 (الفعل بلا «—»، الزوايا الأربع، ووصل هنا)', content: <BoxesGridGarden /> },
   { id: 'manage-compose', name: 'تركيب مالية مانج', content: <ManageFinanceCompose /> },
 ];

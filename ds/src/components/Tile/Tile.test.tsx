@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { act, render, screen, fireEvent } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -184,5 +184,84 @@ describe('Tile fund-balance option (القرار 75ج)', () => {
     const value = container.querySelector('.mds-tile-value');
     expect(value?.classList.contains('mds-tile-value--amount-row')).toBe(false);
     expect(value?.classList.contains('mds-tile-value--problem')).toBe(false);
+  });
+});
+
+describe('Tile boxes-grid contracts (البند 152 — 75ج أ.1)', () => {
+  it('valueSlot="none" draws NO value slot — an action cell reads nothing, not «—»', () => {
+    const { container } = render(
+      <Tile label="تحويل" valueSlot="none" trailing="بين الصناديق" onPress={() => {}} />,
+    );
+    expect(container.querySelector('.mds-tile-value')).toBeNull();
+    expect(container.textContent).not.toContain(getMoneyTexts().missingGlyph);
+    expect(container.querySelector('.mds-tile-line')?.textContent).toBe('بين الصناديق');
+    // the default keeps 23.9's number anatomy untouched
+    const def = render(<Tile label={LABEL} />);
+    expect(def.container.querySelector('.mds-tile-value')?.textContent).toBe(
+      getMoneyTexts().missingGlyph,
+    );
+  });
+
+  it('the 2×2 block carries FOUR outer corners — tone start/start-end/end-start/end (23.9)', () => {
+    const { container } = render(
+      <div className="mds-tile-grid">
+        <Tile {...base()} tone="start" />
+        <Tile {...base()} tone="start-end" />
+        <Tile {...base()} tone="end-start" />
+        <Tile {...base()} tone="end" />
+      </div>,
+    );
+    const tones = [...container.querySelectorAll('.mds-tile')].map((tile) =>
+      [...tile.classList].find((c) => /^mds-tile--(start|end)/.test(c)),
+    );
+    expect(tones).toEqual([
+      'mds-tile--start',
+      'mds-tile--start-end',
+      'mds-tile--end-start',
+      'mds-tile--end',
+    ]);
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const se = css.match(/\.mds-tile--start-end \{[^}]*\}/s)?.[0] ?? '';
+    expect(se).toContain('border-start-end-radius: var(--mds-radius-signature-outer)');
+    const es = css.match(/\.mds-tile--end-start \{[^}]*\}/s)?.[0] ?? '';
+    expect(es).toContain('border-end-start-radius: var(--mds-radius-signature-outer)');
+  });
+
+  it('the grid clamps its tracks and owns the big-font stack (no host accommodation)', () => {
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const grid = css.match(/\.mds-tile-grid \{[^}]*\}/s)?.[0] ?? '';
+    expect(grid).toContain('repeat(2, minmax(0, 1fr))');
+    expect(grid).toContain('container-type: inline-size');
+    // engine-measured (البند 152): var() لا يُحل داخل شرط @container على
+    // المحركين — فالعتبة حرفية والرمز يوثقها (نمط ListingCard).
+    expect(css).toContain('@container (max-width: 13rem)');
+    expect(css).toContain('grid-column: 1 / -1');
+    const tokens = readFileSync(join(__dirname, '../../tokens/tokens.css'), 'utf8');
+    expect(tokens).toContain('--mds-size-tile-grid-stack-max: 13rem');
+  });
+
+  it('landed rides data-ds-landed and the ladder timer owns onLandedEnd (ح26)', () => {
+    vi.useFakeTimers();
+    const onLandedEnd = vi.fn();
+    const { container } = render(
+      <Tile {...base()} landed="frequent" onLandedEnd={onLandedEnd} />,
+    );
+    const tile = container.querySelector('.mds-tile');
+    expect(tile?.getAttribute('data-ds-landed')).toBe('frequent');
+    // the light itself lives in motion.css (the shared ladder — never a copy)
+    const motionCss = readFileSync(join(__dirname, '../../motion/motion.css'), 'utf8');
+    expect(motionCss).toContain("[data-ds-landed='frequent']");
+    expect(motionCss).toContain('var(--mds-motion-landed-frequent-hold)');
+    expect(motionCss).toContain('var(--mds-motion-landed-frequent-fade)');
+    // ق1 (آلي): onLandedEnd at 800 ±32 for frequent (200 hold + 600 fade)
+    act(() => {
+      vi.advanceTimersByTime(768);
+    });
+    expect(onLandedEnd).not.toHaveBeenCalled();
+    act(() => {
+      vi.advanceTimersByTime(64);
+    });
+    expect(onLandedEnd).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
   });
 });
