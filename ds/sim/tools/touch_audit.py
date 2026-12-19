@@ -761,14 +761,15 @@ def main():
             a.tap('.mds-tab-bar button:has-text("التوصيل")', "تبويب التوصيل")
             time.sleep(0.5)
             # ب2: «حجوزاتي» الشاشة الأولى للتبويب — بلا مبدّل، وأفعالها
-            # بلاطات ثلاث: «احجز توصيلاً» المميز أولًا و«دليل السائقين»
-            # و«مبالغ لدى السائقين» (P6.1 القديم مهجور).
+            # بلاطات ثلاث متساوية: «احجز توصيلاً» و«دليل السائقين»
+            # و«مبالغ لدى السائقين» — والبطل المميز زال بقرار 75هـ
+            # («بانتظار قرارك» صار سطر ملخص L6 لا بطلاً فيسقط القرار 37).
             tiles = a.count('.mds-quick-actions-tile')
             featured = page.evaluate("(() => document.querySelectorAll('.mds-quick-actions-tile--featured').length)()")
             needs0 = a.count('.sim-needs-row')
             a.record("التوصيل", "حجوزاتي أولًا وأفعالها الثلاثة (ب2)",
-                     f"الشاشة {a.body()} · {tiles} بلاطات والمميزة {featured} · بطل بانتظار قرارك ({a.has('بانتظار قرارك')})",
-                     a.body() == "delivery" and tiles == 3 and featured == 1 and needs0 >= 1)
+                     f"الشاشة {a.body()} · {tiles} بلاطات متساوية والمميزة {featured} · سطر بانتظار قرارك ({a.has('بانتظار قرارك')})",
+                     a.body() == "delivery" and tiles == 3 and featured == 0 and needs0 >= 1)
             a.shot("delivery-bookings-first")
             # ب2: الدليل شاشة فرعية تفتح من بلاطته — شريط فرعي بلا بحث
             # ولا TabBar، وصف الفلاتر وحدها.
@@ -776,9 +777,11 @@ def main():
             time.sleep(0.7)
             cards = a.count('.sim-delivery-grid .mds-driver-card')
             cells = a.count('.mds-filter-cell')
+            # 76ب2: عشرة سائقين رجال — الدليل يعرض المستقبِلين الثمانية
+            # بترتيب أرقامهم (الموقوف أحمد والجديد D-1061 خارجاً).
             a.record("التوصيل", "دليل السائقين شاشة فرعية (ب2/O-01)",
                      f"الشاشة {a.body()} · {cards} بطاقة · {cells} خلايا ثابتة بلا تمرير",
-                     a.body() == "driverDirectory" and cards == 2 and cells == 4 and a.has("المفضلون"))
+                     a.body() == "driverDirectory" and cards == 8 and cells == 4 and a.has("المفضلون"))
             # ب5: خلية «من» قائمتها وحدها — 13 خياراً ومحافظة المشروع ثانية.
             a.tap('.mds-filter-cell:has-text("من")', "خلية «من» (ب5)")
             time.sleep(0.6)
@@ -800,20 +803,53 @@ def main():
             a.record("التوصيل", "قائمة «اليوم» مفردة (ب6)",
                      f"{day_opts} خيارات — «اليوم» على الجمعة ({a.has('اليوم')}) و«غداً» على السبت ({a.has('غداً')})",
                      day_opts == 8 and a.has("اليوم") and a.has("غداً"))
-            # الضغطة خارج القائمة تغلقها فقط ولا تمرّ (1ج): البطاقة تحت
-            # القائمة لو مرّت الضغطة لفتحت الملف.
+            # الضغطة خارج القائمة تغلقها فقط ولا تمرّ (1ج): نقطة فارغة
+            # مقيسة حياً لا إحداثيات ثابتة — بعد 76ب2 (ثماني بطاقات
+            # بدل بطاقتين) صارت النقطة الثابتة القديمة (180,820) فوق
+            # بطاقة سائق، فأحداث اللمسة بعد إغلاق القائمة على pointerdown
+            # تصيب البطاقة وتفتح الملف وتقتل الجولة (البند 156). المقيس
+            # ينقّط نقطة على الطبقة (خارج صندوق القائمة) وفوق مساحة
+            # خالية فعلاً — لا بطاقة ولا خلية ولا زر تحتها.
             a.tap('.mds-filter-cell:has-text("السيارة")', "فتح قائمة «السيارة» ثم ضغطة خارجها")
             time.sleep(0.5)
             body_before = a.body()
-            # ضغطة خام أسفل الشاشة (خارج جسم القائمة، داخل طبقتها): لو
-            # مرّت الضغطة لفعلت ما تحتها — الطبقة تعترضها فتغلقها فقط (1ج).
-            page.touchscreen.tap(180, 820)
-            time.sleep(0.6)
-            outside_ok = page.locator('[role="listbox"]').count() == 0
-            a.record("التوصيل", "الضغطة خارج القائمة لا تمرّ (1ج)",
-                     f"القائمة أغلقت فقط ({outside_ok}) والشاشة {a.body()} كما كانت ({body_before})",
-                     outside_ok and a.body() == body_before)
+            # نقطة فارغة مقيسة: امسح الشاشة نقطة نقطة (كل 12px، من
+            # منتصف العمود ثم الحافتين) واستبعد كل ما هو تفاعلي أو
+            # داخل صندوق القائمة — أول نقطة خالية تفوز.
+            empty_pt = page.evaluate("""(() => {
+              const vp = { w: window.innerWidth, h: window.innerHeight };
+              const inert = (el) => {
+                if (!el) return false;
+                return !el.closest('button, [role="option"], [role="listbox"], a[href], input, textarea, [role="tab"], .mds-driver-card, .mds-filter-cell, .mds-filter-menu');
+              };
+              for (let y = Math.round(vp.h * 0.35); y < vp.h - 16; y += 12) {
+                for (const x of [Math.round(vp.w / 2), 20, vp.w - 20]) {
+                  if (inert(document.elementFromPoint(x, y))) return { x, y };
+                }
+              }
+              return null; })()""")
+            # لا نقطة فارغة؟ فشل قياس صريح يسجّل ولا يخمّن إحداثيات.
+            if empty_pt is None:
+                a.record("التوصيل", "الضغطة خارج القائمة لا تمرّ (1ج)",
+                         "لا نقطة فارغة مقيسة في الشاشة — فشل القياس",
+                         False)
+            else:
+                # ضغطة خام على النقطة الفارغة المقيسة (خارج جسم القائمة،
+                # داخل طبقتها): لو مرّت الضغطة لفعلت ما تحتها — والطبقة
+                # تعترضها فتغلقها فقط (1ج).
+                page.touchscreen.tap(empty_pt["x"], empty_pt["y"])
+                time.sleep(0.6)
+                outside_ok = page.locator('[role="listbox"]').count() == 0
+                a.record("التوصيل", "الضغطة خارج القائمة لا تمرّ (1ج)",
+                         f"القائمة أغلقت فقط ({outside_ok}) والشاشة {a.body()} كما كانت ({body_before}) — النقطة الفارغة المقيسة ({empty_pt['x']},{empty_pt['y']})",
+                         outside_ok and a.body() == body_before)
             a.shot("directory-cells")
+            # احتياط الأداة (اقتراح البند 156): لو مرّت الضغطة رغم كل شيء
+            # وغيّرت الشاشة، عودة إلى الدليل قبل الخطوة التالية كي لا يموت
+            # قسم كامل بعطل واحد — المعطوب سُجل أعلاه بالفعل فلا إخفاء.
+            if a.body() != "driverDirectory":
+                page.locator('[aria-label^="رجوع"]').first.tap()
+                time.sleep(0.8)
             # عطل قائمة الخلية (DIAGNOSIS 87): القائمة قد تبقى مفتوحة
             # وتحجب ما تحتها — يُغلق بالهروب لمواصلة الرحلة (لا إخفاء:
             # العطل سُجّل أعلاه بالاسم، وبنده مرقّم لصاحبه).
