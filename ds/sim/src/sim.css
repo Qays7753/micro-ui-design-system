@@ -731,6 +731,26 @@ body {
   flex-basis: 100%;
 }
 
+/* القرار 79 (§1 «زوايا الشبكة» — العمود الواحد بخط 200%): الأول
+   زاويتاه العلويتان 28 والأخير زاويتاه السفليتان 28 وما بينهما كل
+   زواياه 8 — التكديس كله يقرأ مربعاً طويلاً بزواياه الأربع (المرجع
+   يتقدم على قاعدة auto في العمود الواحد: لا زاوية واحدة وسط
+   التكديس). قواعد المضيف فوق قيم corner الصريحة بلا إرخاء لها في
+   الشبكة ذاتها. */
+[data-sim-font="200"] .sim-funds-grid > .mds-tile {
+  border-radius: var(--mds-radius-sm);
+}
+
+[data-sim-font="200"] .sim-funds-grid > .mds-tile:first-child {
+  border-start-start-radius: var(--mds-radius-signature-outer);
+  border-start-end-radius: var(--mds-radius-signature-outer);
+}
+
+[data-sim-font="200"] .sim-funds-grid > .mds-tile:last-child {
+  border-end-start-radius: var(--mds-radius-signature-outer);
+  border-end-end-radius: var(--mds-radius-signature-outer);
+}
+
 /* القرار 75 (ج.2): عنصرا «اليوم» و«غداً» داخل السطح — الرباعية
    type.label (الصنف المشترك من المكتبة) بلون text-secondary، و«اليوم»
    بالتراكوتا (القرار 21)؛ حشوته من رموز المسافات وحشوة الصف، والعنصر

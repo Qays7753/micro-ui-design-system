@@ -337,4 +337,19 @@ describe('Tile boxes-grid contracts (البند 152 — 75ج أ.1)', () => {
     const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
     expect(css).toMatch(/\.mds-tile-value[^{]*\.mds-money-fraction\s*\{[^}]*--mds-color-text-secondary/s);
   });
+
+  it('\u0627\u0644\u0642\u0631\u0627\u0631 79 (\u00a71): height="content" \u2014 \u0628\u0644\u0627 size.tile-height: \u0627\u0644\u0627\u0631\u062a\u0641\u0627\u0639 \u0628\u062d\u0633\u0628 \u0627\u0644\u0645\u062d\u062a\u0648\u0649 \u0648\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0628\u064a\u0646 \u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0644\u0631\u0642\u0645 space.8 (\u0627\u0644\u0631\u0645\u0632 \u064a\u0628\u0642\u0649 \u0644\u063a\u064a\u0631\u0647)', () => {
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    // \u0627\u0644\u0623\u0633\u0627\u0633 \u064a\u0628\u0642\u0649 \u0639\u0644\u0649 \u0623\u0631\u0636\u064a\u062a\u0629 152 (\u0627\u0644\u0631\u0645\u0632 \u0644\u063a\u064a\u0631 \u0647\u0630\u0627 \u0627\u0644\u0627\u0633\u062a\u0639\u0645\u0627\u0644)
+    expect(css).toMatch(/\.mds-tile\s*\{[^}]*min-height:\s*var\(--mds-size-tile-height\)/s);
+    // \u0627\u0644\u0645\u0639\u062f\u0651\u0644 \u064a\u0633\u0642\u0637 \u0627\u0644\u0623\u0631\u0636\u064a\u0629 \u0648\u064a\u0645\u062f \u0627\u0644\u0645\u0633\u0627\u0641\u0629 space.8
+    expect(css).toMatch(/\.mds-tile--content\s*\{[^}]*min-height:\s*0/s);
+    expect(css).toMatch(/\.mds-tile--content \u002e?\s*\.mds-tile-content\s*\{[^}]*--mds-space-8/s);
+    const { container } = render(
+      <Tile label="\u0644\u0643" value={<Money value="82.500" size="lg" />} trailing="\u0639\u0646\u062f 3 \u0639\u0645\u0644\u0627\u0621" height="content" />,
+    );
+    expect(container.querySelector('.mds-tile--content')).toBeTruthy();
+    const plain = render(<Tile label="\u062f\u0631\u062c \u0627\u0644\u0643\u0627\u0634" value="271.250" />);
+    expect(plain.container.querySelector('.mds-tile--content')).toBeNull();
+  });
 });

@@ -325,6 +325,7 @@ export function FinanceScreen() {
               <Tile
                 key={fund.id}
                 corner={FUND_TILE_CORNERS[i] ?? 'none'}
+                height="content"
                 label={fund.name}
                 leading={fundIcon(fund.kind)}
                 value={<Money size="lg" value={filsToMoneyString(balance)} />}
@@ -340,6 +341,7 @@ export function FinanceScreen() {
           })}
           <Tile
             corner="end-start"
+            height="content"
             label="لك"
             leading={<ArrowDownLeftIcon size={20} />}
             value={<Money size="lg" value={filsToMoneyString(summary.forYou)} />}
@@ -348,6 +350,7 @@ export function FinanceScreen() {
           />
           <Tile
             corner="end"
+            height="content"
             label="عليك"
             leading={<ArrowUpRightIcon size={20} />}
             value={<Money size="lg" value={filsToMoneyString(summary.againstYou)} />}

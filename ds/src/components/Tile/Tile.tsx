@@ -38,6 +38,7 @@ export function Tile({
   valueVariant = 'number-lg',
   valueTone = 'neutral',
   valueSlot = 'number',
+  height = 'tile',
   trailing,
   draft,
   tone = 'start',
@@ -98,6 +99,9 @@ export function Tile({
         : v;
   const classes = [
     'mds-tile',
+    /* القرار 79 (§1): the content-height modifier — the floorless form
+     * the finance grid carries (بلا size.tile-height). */
+    height === 'content' ? 'mds-tile--content' : '',
     /* القرار 78(ب): `corner` OVERRIDES `tone` — with a corner passed
      * the manual tone class never rides (the position rules of the
      * grid, or the explicit corner below, own the radius alone); with

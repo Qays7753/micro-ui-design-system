@@ -185,6 +185,9 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(convertBtn.querySelector('svg')).toBeTruthy();
     const tiles = [...document.querySelectorAll('.sim-funds-grid .mds-tile')];
     expect(tiles.length).toBe(4);
+    // ف8 (79أ): بلا size.tile-height — المربعات الأربعة بارتفاع المحتوى
+    // (الرمز يبقى لغير هذا الاستعمال).
+    expect(tiles.filter((el) => el.classList.contains('mds-tile--content')).length).toBe(4);
     expect(tiles.filter((el) => el.textContent?.includes('درج الكاش')).length).toBe(1);
     expect(tiles.filter((el) => el.textContent?.includes('الحساب')).length).toBe(1);
     expect(tiles.filter((el) => el.textContent?.includes('تحويل')).length).toBe(0);

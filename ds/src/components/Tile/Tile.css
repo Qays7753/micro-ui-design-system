@@ -166,6 +166,18 @@
   }
 }
 
+/* القرار 79 (MICRO-POLISH-R2 §1 — «فلوسك»): height="content" — بلا
+   size.tile-height: الارتفاع بحسب المحتوى (الأرضية تسقط والرمز يبقى
+   لغير هذا الاستعمال)، والمسافة بين سطر الاسم والرقم space.8 (§1
+   جدول «المسافة بين الاسم والرقم»). */
+.mds-tile--content {
+  min-height: 0;
+}
+
+.mds-tile--content .mds-tile-content {
+  margin-block-start: var(--mds-space-8);
+}
+
 /* Header (top): icon 20 text-secondary bare, 8, label 14/20/500. */
 .mds-tile-header {
   display: flex;
