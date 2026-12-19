@@ -199,14 +199,17 @@ describe('AskPanel A6 (K2.1 + K2.5)', () => {
     expect(container.querySelector('.mds-ask-panel-sheet--screen')).not.toBeNull();
   });
 
-  it('the box css: surface floor, field hairline, radius.xl, no shadow', () => {
+  it('the box css: surface floor, field hairline, radius.xl, FLOATING (75ز5 elevation.float)', () => {
     const css = readFileSync(join(__dirname, 'AskPanel.css'), 'utf8');
     expect(css).toContain('.mds-ask-panel-box {');
     const box = css.match(/\.mds-ask-panel-box \{[^}]*\}/s)?.[0] ?? '';
     expect(box).toContain('background-color: var(--mds-color-surface)');
     expect(box).toContain('border: var(--mds-border-field) solid var(--mds-color-surface-edge)');
     expect(box).toContain('border-radius: var(--mds-radius-xl)');
-    expect(box).not.toContain('box-shadow');
+    /* القرار 75(ز5): the box FLOATS — elevation.float over the
+       conversation that passes under it (K2.5's «no shadow» stepped
+       aside for the decision's own letter). */
+    expect(box).toContain('box-shadow: var(--mds-elevation-float)');
     // send/stop: the terracotta fill with an on-anchor icon (Decision 17)
     expect(css).toContain('background-color: var(--mds-color-brand-signal-text)');
     expect(css).toContain('color: var(--mds-color-on-anchor)');

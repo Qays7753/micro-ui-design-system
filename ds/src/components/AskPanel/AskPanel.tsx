@@ -56,6 +56,9 @@ export function AskPanel({
   state = 'idle',
   busy = false,
   empty = false,
+  welcome,
+  suggestions,
+  onSuggestion,
   onHistory,
   onStop,
   children,
@@ -108,6 +111,32 @@ export function AskPanel({
   const keyboardInset = viewport.keyboardHeight > 0 ? viewport.keyboardHeight : 0;
   const atBottom = useRef(true);
   const swipeDown = useRef<{ y: number; active: boolean }>({ y: 0, active: false });
+  /* القرار 75(ز5) — the floating writing zone's measured size: the
+   * conversation's resting bottom rides it (padding-block-end), and the
+   * short fade's own bottom edge tracks the writing AREA's top — so a
+   * resting last message sits fully visible above the zone and only
+   * PASSING content scrolls under it and fades. The keyboard inset
+   * joins the measure: when the box rides the board's edge (74ج), the
+   * resting bottom rises with it. jsdom carries no ResizeObserver —
+   * the layout-effect apply() alone keeps the unit bench honest
+   * (offsetHeight 0 there, a padding the assertions never read). */
+  const writingRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const w = writingRef.current;
+    const panel = (conversationRef.current?.closest('.mds-ask-panel') as HTMLElement | null) ?? null;
+    if (!w || !panel) return undefined;
+    const apply = () => {
+      /* The PANEL root carries the measure so BOTH readers inherit it:
+       * the conversation's resting bottom (padding-block-end) AND the
+       * fade's own bottom edge (a sibling of the conversation). */
+      panel.style.setProperty('--mds-ask-writing-size', `${w.offsetHeight + keyboardInset}px`);
+    };
+    apply();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(apply);
+    ro.observe(w);
+    return () => ro.disconnect();
+  }, [keyboardInset]);
 
   // K2.1 (A13): the screen depth is the panel's ONLY presentation.
   // The welcome: ONE cycle per OPEN (the element mounts with the panel;
@@ -348,6 +377,19 @@ export function AskPanel({
           {state === 'offline' ? (
             <InlineBanner tone="offline" label={t('ask.offline')} />
           ) : null}
+          {/* القرار 75(ز1) — the empty conversation's greeting at its CENTER:
+           * the Micro symbol 48 (size.empty-mark, decorative) then the
+           * app's words in title-section. The --empty auto margins hold
+           * the cluster in the middle; the first message returns the
+           * K2.3 bottom glue. */}
+          {empty && welcome !== undefined ? (
+            <div className="mds-ask-panel-welcome" data-ds-exempt="">
+              <span className="mds-ask-panel-welcome-mark" aria-hidden="true">
+                <AskSymbolIcon size={getToken('size.empty-mark')} />
+              </span>
+              <div className="mds-ask-panel-welcome-text mds-type-title-section">{welcome}</div>
+            </div>
+          ) : null}
           {children}
           {/* Decision 74(ب) — the reserved place under the turns while
               the answer is pending/streaming: a spacer the size of the
@@ -355,15 +397,36 @@ export function AskPanel({
               and the answer streams into a WHOLE area below it. */}
           {busy ? <div className="mds-ask-panel-reserve" aria-hidden="true" /> : null}
         </div>
-        {/* K2.5 (A6, Decision 17): the writing box — surface floor,
-            surface-edge hairline, radius.xl, ONE row: the field grows
-            to quality.ask-input-max-lines inside, and the trailing
-            button flips empty→mic (VoiceInput), text→send (terracotta
-            fill), busy→stop. Send by press alone; Enter a newline. */}
+        {/* K2.5 (A6, Decision 17) + 75(ز5): the FLOATING writing zone —
+            surface floor, surface-edge hairline, radius.xl,
+            elevation.float over the conversation (it passes under with a
+            short fade), ONE row: the field grows to
+            quality.ask-input-max-lines inside, and the trailing button
+            flips empty→mic (VoiceInput), text→send (terracotta fill),
+            busy→stop. Send by press alone; Enter a newline. */}
         <div
+          ref={writingRef}
           className="mds-ask-panel-writing"
           style={keyboardInset > 0 ? { marginBlockEnd: `${keyboardInset}px` } : undefined}
         >
+          {/* القرار 75(ز1) — the empty state's suggestions sit ABOVE the
+              box, inside the floating zone (the fade's top edge rides
+              the zone's own top): they arrive with the sm opacity, send
+              on press, and leave with the first message. */}
+          {suggestions && suggestions.length ? (
+            <div className="mds-ask-panel-suggestions" role="group" aria-label={t('ask.suggestions')}>
+              {suggestions.slice(0, 4).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  className="mds-ask-suggestion mds-button mds-button--secondary mds-button--sm"
+                  onClick={() => onSuggestion?.(s)}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          ) : null}
           <div className="mds-ask-panel-box" data-ask-recording={recording || undefined}>
             <textarea
               ref={field}
@@ -409,6 +472,11 @@ export function AskPanel({
             </div>
           </div>
         </div>
+        {/* القرار 75(ز5) — the SHORT fade: the conversation's passing
+            content fades out under the floating zone — surface color
+            going transparent over space-16, riding the zone's own top
+            edge (the measured --mds-ask-writing-size below it). Inert. */}
+        <div className="mds-ask-panel-fade" aria-hidden="true" />
       </div>
     </Sheet>
   );

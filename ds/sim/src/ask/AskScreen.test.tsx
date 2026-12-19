@@ -81,13 +81,26 @@ describe('AskScreen — K2 (S4، خطة 1.8)', () => {
     expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('اسأل مايكرو');
   });
 
-  test('K2.4: المحادثة الفارغة — الترحيب و4 اقتراحات لدور المالك، والاقتراح يُرسل مباشرة', async () => {
+  test('75ز1/K2.4: المحادثة الفارغة — التحية في الوسط (الرمز 48 ثم السؤال) و4 اقتراحات فوق مربع الكتابة، والاقتراح يُرسل مباشرة', async () => {
     renderAskScreen('owner');
+    // القرار 75(ز1): التحية صارت عنقود اللوحة في وسط المحادثة الفارغة
+    // (الرمز 48 ثم السؤال بنمط title-section) لا جواب AskAnswer.
     expect(
-      (document.querySelector('.mds-ask-answer-body') as HTMLElement)?.textContent,
+      (document.querySelector('.mds-ask-panel-welcome-text') as HTMLElement)?.textContent,
     ).toContain('كيف أساعدك في ورشة الياسمين للخياطة اليوم؟');
+    const mark = document.querySelector('.mds-ask-panel-welcome-mark svg') as SVGSVGElement;
+    expect(mark.getAttribute('width')).toBe('48');
+    // لا جواب في المحادثة الفارغة (لم يعد الترحيب AskAnswer)
+    expect(document.querySelector('.mds-ask-answer')).toBeNull();
     const chips = document.querySelectorAll('.mds-ask-suggestion');
     expect(chips.length).toBe(4);
+    // الاقتراحات في المنطقة العائمة فوق مربع الكتابة (75ز1) لا في المحادثة
+    expect(
+      document.querySelector('.mds-ask-panel-writing')?.contains(chips[0] as Node),
+    ).toBe(true);
+    expect(
+      document.querySelector('.mds-ask-panel-conversation')?.contains(chips[0] as Node),
+    ).toBe(false);
     // الضغط يُرسل مباشرة (K2.4) — لا يكتب في الحقل
     const field = screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement;
     const first = chips[0]!.textContent!;
@@ -164,7 +177,7 @@ describe('AskScreen — K2 (S4، خطة 1.8)', () => {
     expect(availableQuestions(askRoleOf({ role: 'guest' } as never)).length).toBe(1);
     renderAskScreen(null);
     expect(
-      (document.querySelector('.mds-ask-answer-body') as HTMLElement)?.textContent,
+      (document.querySelector('.mds-ask-panel-welcome-text') as HTMLElement)?.textContent,
     ).toContain('كيف أساعدك في');
     expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
   });

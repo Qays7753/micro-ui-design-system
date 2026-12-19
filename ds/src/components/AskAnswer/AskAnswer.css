@@ -3,7 +3,12 @@
  * no raw hex/px/ms in this file (ds-raw-values).
  */
 
-/* ق1: NO background, NO border — the conversation's full width. */
+/* ق1: NO background, NO border — and 75(ز4) the READING MEASURE: the
+   answer never stretches past layout.ask-measure (328 — the phone's
+   own reading width; ~34 Arabic letters measured 283-324px on both
+   engines, so a full line carries and the tablet stops stretching).
+   The phone stays as it was (its conversation column is narrower
+   still); the tablet's wide column now reads at the same measure. */
 .mds-ask-answer {
   display: flex;
   flex-direction: column;
@@ -11,6 +16,7 @@
   color: var(--mds-color-text-primary);
   background-color: transparent;
   border: none;
+  max-inline-size: var(--mds-layout-ask-measure);
 }
 
 /* The first line: the symbol 16 → 8 → the text's start. */
@@ -27,13 +33,20 @@
 }
 
 /* The body: paragraphs 12 apart (§7.4 item 2) — children space
-   themselves; Money stays LTR-isolated on its own. */
+   themselves; Money stays LTR-isolated on its own. 75(ز4): the answer
+   text is type.body itself at the long-reading line (16/26) — explicit,
+   not inherited, so the measure and the reading line live in the same
+   contract. */
 .mds-ask-answer-body {
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-12);
   color: var(--mds-color-text-primary);
   min-inline-size: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  font-weight: var(--mds-type-body-weight);
 }
 
 .mds-ask-answer-body > p {
