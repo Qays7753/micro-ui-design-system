@@ -2,6 +2,11 @@
 # -*- coding: utf-8 -*-
 """probe-81-account-200.py — DIAGNOSIS item 81 (the first agent's): the
 account box in the sub bar's start slot at 200% font scale.
+[القرار 72ب، 17/12/2026: RETIRED — مبدّل المشروع لا يظهر في الشريط
+الفرعي لأي دور (مدخل لوحة الحساب في الشاشات الرئيسية وحدها)، فالنمط
+الذي أثبته هذا المسبار (المربع في خانة البداية للفرعي) لم يعد موجوداً
+في المنتج ولا في المختبر (صف sub-account صار زر رجوع وحده). يبقى
+الملف سجلاً تاريخياً؛ لا بوابة تستدعيه.]
 
 The catch (the part-13 tool's run on the supplier role, identity.fontScale
 200): the switcher's 23.20 symbol-min (size.switcher-min-width 120) made
