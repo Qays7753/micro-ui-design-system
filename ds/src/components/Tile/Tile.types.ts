@@ -46,14 +46,6 @@ export interface TileProps {
    *  hidden amounts the slot stays but draws no values (23.22: «الخط
    *  الصغير ظاهر بلا قيم»). */
   draft?: readonly number[];
-  /** القرار 79 (MICRO-POLISH-R2 §1 — «فلوسك»): the tile's height.
-   *  'tile' (the default) keeps the BRIEF 23.9 floor (size.tile-height
-   *  152 — the symbol stays for every other usage); 'content' drops the
-   *  fixed floor — the height follows the content and the grid row's
-   *  own stretch equalizes the pair («المربعات بارتفاع المحتوى،
-   *  ومربعا الصف الواحد بارتفاع الأطول — align-items: stretch»). */
-  height?: 'tile' | 'content';
-
   /** Grid position decides the outer 28 corner (BRIEF 23.9) — the 2×2
    *  block has FOUR outer corners (البند 152): start = top-start (the
    *  first tile), start-end = top-end (the second), end-start =

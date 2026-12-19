@@ -691,64 +691,10 @@ body {
   max-width: 100%;
 }
 
-/* فحص 13.1 (قيس 19/12/2026): شبكة الصناديق (القرار 75 أ.1) — صنف
-   المكتبة mds-tile-grid ثابت العمودين (repeat(2,1fr)) وأرضية عموده
-   auto فدفع رصيد البلطة (Money بأرباعية amount-row) الشبكة إلى 385
-   من 360 بخط 200% (البلطة 178 والاثنتان مع الفجوة 368 والمتاح 328).
-   البديل المؤقت من جهة المضيف (البند 152 للوكيل الأول — الإصلاح
-   الأصلي مكانه المكتبة): فليكس بضمّة ق1 (سابقة DebtSummary §2.5 ق1)
-   بأرضيتها الصحيحة للبلطات — min-content لا fit-content: الرقم
-   المفرد لا ينكسر فهو الأرضية، فحين لا يسع نصيبه من الصف (178 >
-   158 بخط 200%) يلتف الصف كله بدل أن يُقص، والنص الطويل (وصف
-   المسودة) يلتف داخل البلطة كعادته فلا يكدّس 100%. وعند خط 200%
-   عمود واحد صراحةً كذلك (نمط .sim-tiles الموثق). القيم كلها من
-   الرموز بالاسم: الفجوة layout.tile-gap. */
 /* القرار 79أ: صف المحفظة تحت شبكة «فلوسك» — المسافة عن الشبكة
    layout.surface-to-surface 12 (المرجع §1: جدول «صف المحفظة»). */
 .sim-funds-wallet {
   margin-block-start: var(--mds-layout-surface-to-surface);
-}
-
-.sim-funds-grid {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: var(--mds-layout-tile-gap);
-}
-
-/* بلطتان متساويتان جنباً إلى جنب (أ.1): الأساس نصف السطر مطروحاً
-   منه نصف الفجوة (158+158+12=328 بالضبط على 360)، والبلطة لا
-   تنكمش دون رقمها ولا تتجاوز سطرها. */
-.sim-funds-grid > * {
-  flex: 1 1 calc(50% - var(--mds-layout-tile-gap) / 2);
-  min-width: min-content;
-  max-width: 100%;
-}
-
-/* الخط الكبير (ق1): عمود واحد — الرصيد بكامله في سطر واحد بلا قص
-   (قاعدة صريحة فوق ضمّة الالتفاف، نمط .sim-tiles نفسه). */
-[data-sim-font="200"] .sim-funds-grid > * {
-  flex-basis: 100%;
-}
-
-/* القرار 79 (§1 «زوايا الشبكة» — العمود الواحد بخط 200%): الأول
-   زاويتاه العلويتان 28 والأخير زاويتاه السفليتان 28 وما بينهما كل
-   زواياه 8 — التكديس كله يقرأ مربعاً طويلاً بزواياه الأربع (المرجع
-   يتقدم على قاعدة auto في العمود الواحد: لا زاوية واحدة وسط
-   التكديس). قواعد المضيف فوق قيم corner الصريحة بلا إرخاء لها في
-   الشبكة ذاتها. */
-[data-sim-font="200"] .sim-funds-grid > .mds-tile {
-  border-radius: var(--mds-radius-sm);
-}
-
-[data-sim-font="200"] .sim-funds-grid > .mds-tile:first-child {
-  border-start-start-radius: var(--mds-radius-signature-outer);
-  border-start-end-radius: var(--mds-radius-signature-outer);
-}
-
-[data-sim-font="200"] .sim-funds-grid > .mds-tile:last-child {
-  border-end-start-radius: var(--mds-radius-signature-outer);
-  border-end-end-radius: var(--mds-radius-signature-outer);
 }
 
 /* القرار 75 (ج.2): عنصرا «اليوم» و«غداً» داخل السطح — الرباعية
