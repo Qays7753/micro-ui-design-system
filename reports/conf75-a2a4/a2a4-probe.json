@@ -1,0 +1,103 @@
+{
+ "fonts": {
+  "100": {
+   "finance": {
+    "forYouList": true,
+    "forYouRows": 3,
+    "dividerLeads": [
+     {
+      "siblingIsRow": true,
+      "beforeContent": "\"\"",
+      "beforeBorderTop": "1px rgb(227, 231, 234)",
+      "lead": "calc( 44px + 12px )",
+      "start": "72px"
+     },
+     {
+      "siblingIsRow": true,
+      "beforeContent": "\"\"",
+      "beforeBorderTop": "1px rgb(227, 231, 234)",
+      "lead": "calc( 44px + 12px )",
+      "start": "72px"
+     }
+    ],
+    "lastRowNoNext": true,
+    "titleToSurface": 8,
+    "p3": [
+     "لك82.500دعند 3 عملاء",
+     "عليك1,472دلـ4 موردين"
+    ],
+    "p3Buttons": [
+     true,
+     true
+    ],
+    "againstRows": 4,
+    "noOldDebtTower": true,
+    "partialText": true,
+    "zeroNoPartial": true,
+    "overdueWord": true
+   },
+   "sourceScrolls": true,
+   "movements": {
+    "lists": 12,
+    "rows": 21,
+    "directChildren": true,
+    "dividerOnSecond": true
+   }
+  },
+  "200": {
+   "finance": {
+    "forYouList": true,
+    "forYouRows": 3,
+    "dividerLeads": [
+     {
+      "siblingIsRow": true,
+      "beforeContent": "\"\"",
+      "beforeBorderTop": "1px rgb(227, 231, 234)",
+      "lead": "calc( 44px + 12px )",
+      "start": "72px"
+     },
+     {
+      "siblingIsRow": true,
+      "beforeContent": "\"\"",
+      "beforeBorderTop": "1px rgb(227, 231, 234)",
+      "lead": "calc( 44px + 12px )",
+      "start": "72px"
+     }
+    ],
+    "lastRowNoNext": true,
+    "titleToSurface": 8,
+    "p3": [
+     "لك82.500دعند 3 عملاء",
+     "عليك1,472دلـ4 موردين"
+    ],
+    "p3Buttons": [
+     true,
+     true
+    ],
+    "againstRows": 4,
+    "noOldDebtTower": true,
+    "partialText": true,
+    "zeroNoPartial": true,
+    "overdueWord": true
+   },
+   "sourceScrolls": true,
+   "movements": {
+    "lists": 12,
+    "rows": 21,
+    "directChildren": true,
+    "dividerOnSecond": true
+   }
+  }
+ },
+ "md5": {
+  "100": "f9ca063073b8ca81ce443279e347b649",
+  "200": "b6a18b5f7ae7d435332d41bb5b6e7f34"
+ },
+ "shots": [
+  "/home/z/my-project/micro-ui-design-system/reports/conf75-a2a4/a2-finance-f100.png",
+  "/home/z/my-project/micro-ui-design-system/reports/conf75-a2a4/a4-movements-f100.png",
+  "/home/z/my-project/micro-ui-design-system/reports/conf75-a2a4/a2-finance-f200.png",
+  "/home/z/my-project/micro-ui-design-system/reports/conf75-a2a4/a4-movements-f200.png"
+ ],
+ "VERDICT": "PASS"
+}

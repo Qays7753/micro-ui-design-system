@@ -627,8 +627,10 @@ def main():
             time.sleep(0.4)
             a.tap('.mds-context-bar-back', "طي الحقل (اعتماد البحث)")
             time.sleep(0.6)
-            # MovementRow/TransferRow الحقيقية (MB5): كل صف يحمل mds-object-row.
-            rows_q = a.count(".sim-rows .mds-object-row")
+            # MovementRow/TransferRow الحقيقية (MB5): كل صف يحمل mds-object-row
+            # — القرار 75(أ.4): الصفوف أبناء سطح القائمة مباشرة (density=list
+            # يفصلها بالخط الرفيع من المكتبة) فلا غلاف sim-rows بعد اليوم.
+            rows_q = a.count('[data-sim-screen-body="movements"] .mds-surface--list > .mds-object-row')
             mv_applied = a.count(".mds-context-bar-applied")
             a.record("الحركات", "البحث المعتمد «دفعة» يفلتر القائمة",
                      f"سطر البحث المعتمد ({mv_applied}) والصفوف بعد الفلترة {rows_q}",

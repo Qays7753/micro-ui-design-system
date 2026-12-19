@@ -669,6 +669,18 @@ body {
   gap: var(--mds-space-12);
 }
 
+/* القرار 75 (أ.2/ج.1): خلايا P3 — عمودان بفجوة layout.tile-gap داخل سطح
+   واحد (المعيار P3: الخلايا ليست أسطحاً، والمحاذاة من البداية) —
+   تُستعمل لخليتي «لك وعليك» في المالية وخليتي «رصيدك» في الرئيسية. */
+.sim-p3-cells {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--mds-layout-tile-gap);
+  align-items: start;
+  /* المعيار P3: المحاذاة من البداية لا من المنتصف */
+  justify-items: start;
+}
+
 /* و-2 (جولة ف-خ2): المجموعات الزمنية في «الحركات» — العنوان المثبت
    (label-strong + المجموع amount-row) على خلفية canvas بطبقة
    layer.sticky؛ رأس المجموعة→صفوفها بمسافة section-title-to-surface،
