@@ -516,9 +516,12 @@ export const arBase = {
   'l.age_months': { kind: 'help', text: 'منذ {n} أشهر' },
   'l.age_months_many': { kind: 'help', text: 'منذ {n} شهراً' },
   // MA3 lab labels (the manage options' garden).
-  'lab.money79zTitle': { kind: 'badge', text: '79ز: الشكل الواحد' },
+  'lab.money79zTitle': { kind: 'title', text: '79ز: الشكل الواحد' },
   'lab.money79zSep': { kind: 'badge', text: '—' },
-  'lab.tileContentHeight': { kind: 'title', text: '79أ/ف8: ارتفاع المحتوى — بلا أرضية 152 ومربعا الصف بارتفاع الأطول' },
+  'lab.tileContentHeight': { kind: 'title', text: 'ارتفاع المحتوى 79أ' },
+  'lab.chipsKinds': { kind: 'title', text: 'الأنواع الثلاثة ف12' },
+  'lab.filtersCounter': { kind: 'button', text: 'الفلاتر' },
+  'lab.chipsOneLine': { kind: 'title', text: 'سطر واحد ف20' },
   'lab.tileAtCustomers': { kind: 'caption', text: 'عند 3 عملاء' },
   'lab.tileAtSuppliers': { kind: 'caption', text: 'عند 4 موردين' },
   'lab.muted': { kind: 'badge', text: 'مكتوم' },
@@ -887,10 +890,10 @@ export const arBase = {
   'monthGrid.collapsible': { kind: 'badge', text: 'قابل للطيّ' },
   // البند 157 (القرار 73أ): الطي المتتبع بالإصبع — درجات السلم المثبتة
   // والاكتساح الحي (المضيف يمرر التقدّم والمكتبة ترسمه فقط).
-  'monthGrid.collapseP0': { kind: 'badge', text: 'طيّ متتبع — التقدّم 0: الشهر مفتوح' },
-  'monthGrid.collapsePHalf': { kind: 'badge', text: 'طيّ متتبع — التقدّم 0.5: نصف مطوي' },
-  'monthGrid.collapseP1': { kind: 'badge', text: 'طيّ متتبع — التقدّم 1: شريط الأسبوع' },
-  'monthGrid.collapseSweep': { kind: 'badge', text: 'طيّ متتبع — اكتسح التقدّم بإصبعك' },
+  'monthGrid.collapseP0': { kind: 'badge', text: 'تقدّم 0' },
+  'monthGrid.collapsePHalf': { kind: 'badge', text: 'تقدّم ½' },
+  'monthGrid.collapseP1': { kind: 'badge', text: 'تقدّم 1' },
+  'monthGrid.collapseSweep': { kind: 'badge', text: 'اكتساح حي' },
   'state.monthTitle': { kind: 'badge', text: 'عنوان الشهر' },
   'lab.periodDayRow': { kind: 'badge', text: 'تنقّل يومي' },
   'lab.periodMonthOnlyRow': { kind: 'badge', text: 'شهر فقط' },
@@ -1218,7 +1221,7 @@ export const arBase = {
   /* R4-3 (العين الجديدة): the first open with nothing to show — a light
      guidance line instead of a wordless dark scrim (one line, the field's
      own placeholder tone). */
-  'search.idleHint': { kind: 'help', text: 'اكتب للبحث في {screen} — تظهر النتائج هنا مع الكتابة.' },
+  // search.idleHint حُذف: ف18 (79ج/R2 §7) حذف السطر الإرشادي من الشاشة — المفتاح مات بلا مستخدم.
   'search.error': { kind: 'error', text: 'تعذّر البحث.' },
   'search.applied': { kind: 'badge', text: 'بحث: {query}' },
   'search.resultsCount': { kind: 'screen-reader', text: '{count} نتائج في {screen}' },

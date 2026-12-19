@@ -64,7 +64,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, Ref } from 'react';
 import { usePress } from '../../lib/use-press';
-import { SelectedIcon, ExpandIcon } from '../../icons';
+import { SelectedIcon, ExpandIcon, FiltersIcon } from '../../icons';
 import { tokens } from '../../tokens/tokens';
 import { t } from '../../i18n/ar';
 import type { ChipOption, FilterCell, FilterCellMenu, FilterMenuOption } from './FilterChips.types';
@@ -86,6 +86,8 @@ export function FilterChips({
   appliedCount,
   onAllFilters,
   onCellOpen,
+  onChipOpen,
+  counter,
   className,
   id,
   style,
@@ -117,10 +119,9 @@ export function FilterChips({
     );
   }
   // القرار 75(و): شريط الاختصارات — روابط بلا حالة، حتى 6 فقط (ما
-  // منحه المالك لصف الاختصارات وحده؛ أكثر من ذلك يبقى صف الفلاتر
-  // الملتف كقرار 65).
+  // منحه المالك لصف الاختصارات وحده؛ أكثر من ذلك يبقى صف الفلاتر).
   if (layout === 'links' && leading.length > 6) {
-    throw new Error('FilterChips: layout="links" is for up to 6 quick links (decision 75و).');
+    throw new Error('FilterChips: layout="links" is for up to 6 quick links (the links cap of decision 75 links).');
   }
   const toggle = (chipValue: string) => {
     const next = value.includes(chipValue)
@@ -129,61 +130,55 @@ export function FilterChips({
     onChange(next);
   };
 
-  if (layout === 'links') {
-    return (
-      <LinksStrip
-        ref={ref}
-        leading={leading}
-        value={value}
-        disabled={disabled}
-        label={label}
-        toggle={toggle}
-        className={className}
-        id={id}
-        style={style}
-        rest={rest}
-      />
-    );
-  }
-
+  // 79(…) / القسم 3 + ف20: الصف الواحد الذي يتمرر صار عقد الشريط
+  // نفسه — «سطر واحد يتحرك أفقياً، بلا شريط تمرير، ولا لفّ على
+  // سطرين» — فالشريطان (الفلاتر ذو الحالة، والاختصارات بلا حالة)
+  // نفس الآلة: حافة ظاهرة ≥ scroll-peek-min وبلا لف. الروابط تبقى
+  // بلا رقاقة عدّاد (لا فلاتر تُعدّ).
   return (
-    <div
+    <Strip
       ref={ref}
+      leading={leading}
+      value={value}
+      disabled={disabled}
+      label={label}
+      toggle={toggle}
+      links={layout === 'links'}
+      counter={layout === 'links' ? undefined : counter}
+      appliedCount={appliedCount}
+      onAllFilters={onAllFilters}
+      onChipOpen={onChipOpen}
+      className={className}
       id={id}
       style={style}
-      className={['mds-filter-chips', className].filter(Boolean).join(' ')}
-      role="group"
-      aria-label={label}
-      data-ds-check="filter-chips"
-      {...rest}
-    >
-      {leading.map((chip) => (
-        <Chip
-          key={chip.value}
-          chip={chip}
-          selected={value.includes(chip.value)}
-          disabled={disabled || chip.disabled === true}
-          onToggle={toggle}
-        />
-      ))}
-    </div>
+      rest={rest}
+    />
   );
 }
 
-/** شريط الاختصارات (75و): الرقاقات نفسها في صف واحد يتمرر — بضمان
- *  الطرف الظاهر: إن كان القطع الطبيعي عند حافة الشريط أقل من
+/** الشريط (75و ثم 79/القسم 3 + ف20): الرقاقات في صف واحد يتمرر —
+ *  الصف الواحد صار عقد كل شريط الفلاتر نفسه (إلغاء التفاف القرار 65
+ *  هنا: «سطر واحد يتحرك أفقياً... لا لفّ على سطرين»)، وبضمان الطرف
+ *  الظاهر: إن كان القطع الطبيعي عند حافة الشريط أقل من
  *  layout.scroll-peek-min يزحزح الشريط تمريره بمقدار الناقص فقط،
  *  والرقاقة الأولى تستوعب الزحزحة في حشوتها الافتتاحية
  *  (`--peek-lead`: chip-padding + scroll-peek-min) فلا يُقصّ نصها أبداً —
  *  الحشوة الظاهرة تبقى ≥ حشوة الرقاقة نفسها. القياس بعد التخطيط
  *  وعند كل تغيير مقاس (ResizeObserver) وبعد تحميل الخطوط، والتنفيذ
- *  غائب في بيئات بلا تخطيط (jsdom: scrollWidth = 0 فلا شيء يُزحزح). */
-function LinksStrip({
+ *  غائب في بيئات بلا تخطيط (jsdom: scrollWidth = 0 فلا شيء يُزحزح).
+ *  `links` = صف الاختصارات بلا حالة (75و كما كان)؛ وإلا فهو صف
+ *  الفلاتر: رقاقات تحديد وفتح + رقاقة العدّاد الأخيرة إن مرّرت. */
+function Strip({
   leading,
   value,
   disabled,
   label,
   toggle,
+  links,
+  counter,
+  appliedCount,
+  onAllFilters,
+  onChipOpen,
   className,
   id,
   style,
@@ -195,6 +190,11 @@ function LinksStrip({
   disabled?: boolean;
   label: string;
   toggle: (v: string) => void;
+  links: boolean;
+  counter?: { label: string };
+  appliedCount?: number;
+  onAllFilters?: () => void;
+  onChipOpen?: (chip: ChipOption) => void;
   className?: string;
   id?: string;
   style?: CSSProperties;
@@ -220,31 +220,35 @@ function LinksStrip({
       return;
     }
     // حجز سعة الزحزحة أولاً (الحشوة الافتتاحية للرقاقة الأولى: peek+gap
-    // — الحد الأقصى الممكن حسابياً 24+4) ثم القياس على التخطيط الجديد.
+    // — الحد الأقصى الممكن حسابياً 24+8) ثم القياس على التخطيط الجديد.
     first.classList.add('mds-filter-chip--peek-lead');
     const r = row.getBoundingClientRect();
     const rtl = getComputedStyle(row).direction === 'rtl';
     const rects = [...row.querySelectorAll<HTMLElement>(':scope > .mds-filter-chip')]
       .map((c) => c.getBoundingClientRect());
     // الرقاقة العابرة: ما ينطبق على حافة الفيض من الصف — واحدة على الأكثر
-    // (المتتالية التي بعدها خارجاً بالكلية). إن وجدت فزحزحتها الناقص إلى
-    // peek، وإلا فآخر رقاقة داخلية بالكامل تعبر هي (24 + بعدها عن الحافة).
+    // (المتتالية التي بعدها خارجاً بالكلية).
     const cross = rects.filter((ri) => (rtl ? ri.left < r.left - 1 && ri.right > r.left
                                            : ri.right > r.right + 1 && ri.left < r.right))[0];
-    let nudge: number;
+    // الجولة دلتا لا كتابة مطلقة: الضمان يُعاد (خط 200% عبر مراقبة
+    // الرقاقات نفسها، وتحميل الخطوط، وكل تغيير مقاس) — والجولتان
+    // المتتاليتان كانتا تلغيان بعضهما: الأولى تزحزح إلى peek والثانية
+    // تقرأ الحافة محققة فتحسب nudge=0 وتكتب scrollLeft=0 فتُبطل
+    // الضمان كله (كشفه المسبار: 19.8 على ويبكِت بخط 200%). الحافة
+    // المحققة تُترك كما هي، والمطلوب يُزحزح من الموضع الحالي.
     if (cross) {
       const visible = rtl ? cross.right - r.left : r.right - cross.left;
-      nudge = Math.max(0, peek - visible);
+      if (visible >= peek - 0.5) return;
+      const nudge = Math.ceil(peek - visible);
+      row.scrollLeft = row.scrollLeft + (rtl ? -nudge : nudge);
     } else {
       const inside = rects.filter((ri) => (rtl ? ri.left >= r.left && ri.right <= r.right
                                                : ri.left >= r.left && ri.right <= r.right));
       const last = inside[inside.length - 1];
       const s = last ? (rtl ? last.left - r.left : r.right - last.right) : 0;
-      nudge = peek + s;
+      const nudge = Math.ceil(Math.min(peek + s, peek + gap));
+      row.scrollLeft = row.scrollLeft + (rtl ? -nudge : nudge);
     }
-    // سعة الحشوة الافتتاحية = peek + gap (32): الحد الأقصى الممكن 28.
-    nudge = Math.min(nudge, peek + gap);
-    row.scrollLeft = (rtl ? -1 : 1) * nudge;
   };
 
   useLayoutEffect(guaranteePeek, [leading, value]);
@@ -253,6 +257,12 @@ function LinksStrip({
     if (!row || typeof ResizeObserver === 'undefined') return;
     const ro = new ResizeObserver(() => requestAnimationFrame(guaranteePeek));
     ro.observe(row);
+    // خط 200% (79/القسم 3): صندوق الصف نفسه لا يتغير حين يكبر الجذر —
+    // رقاقاته تتغير. مراقبة الرقاقات نفسها تعيد الضمان عند كل تغيير
+    // مقاس يغير التخطيط (المسبار كشف حافة 4px على خط 200% قبلها).
+    for (const chip of row.querySelectorAll(':scope > .mds-filter-chip')) {
+      ro.observe(chip);
+    }
     const fonts = (document as Document & { fonts?: { ready: Promise<unknown> } }).fonts;
     if (fonts) void fonts.ready.then(() => guaranteePeek());
     return () => ro.disconnect();
@@ -263,7 +273,7 @@ function LinksStrip({
       ref={setRefs}
       id={id}
       style={style}
-      className={['mds-filter-chips', 'mds-filter-chips--links', className].filter(Boolean).join(' ')}
+      className={['mds-filter-chips', links ? 'mds-filter-chips--links' : '', className].filter(Boolean).join(' ')}
       role="group"
       aria-label={label}
       data-ds-check="filter-chips"
@@ -276,29 +286,57 @@ function LinksStrip({
           selected={value.includes(chip.value)}
           disabled={disabled || chip.disabled === true}
           onToggle={toggle}
+          onChipOpen={onChipOpen}
         />
       ))}
+      {counter ? (
+        <CounterChip
+          label={counter.label}
+          count={appliedCount ?? 0}
+          disabled={disabled === true}
+          onPress={onAllFilters}
+        />
+      ) : null}
     </div>
   );
 }
 
-/** One chip button: the selected look (fill + ✓) + press. */
+/** One chip button — the variant decides the anatomy (79/القسم 3 + ف12):
+ *  `toggle` (default): the ✓ 16 at the start when selected, NO arrow,
+ *  and the press toggles the row's value array (unchanged).
+ *  `select`: the caret at the END, the VALUE rides after choosing
+ *  (`selectedLabel`), and the press OPENS the host's list — the row
+ *  never toggles a select chip. */
 function Chip({
   chip,
   selected,
   disabled,
   onToggle,
+  onChipOpen,
 }: {
   chip: ChipOption;
   selected: boolean;
   disabled: boolean;
   onToggle: (value: string) => void;
+  onChipOpen?: (chip: ChipOption) => void;
 }) {
-  const { isPressed, pressProps } = usePress({ onPress: () => onToggle(chip.value), disabled });
+  const isSelect = chip.variant === 'select';
+  const chosen = isSelect && chip.selectedLabel !== undefined;
+  const chipSelected = isSelect ? chosen === true : selected;
+  const { isPressed, pressProps } = usePress({
+    onPress: () => {
+      // ف12: the select chip OPENS — the toggle path belongs to the
+      // toggle variant alone. The host owns the list/sheet (M-05/M-06/M-08).
+      if (isSelect) onChipOpen?.(chip);
+      else onToggle(chip.value);
+    },
+    disabled,
+  });
   const classes = [
     'mds-filter-chip',
-    selected ? 'mds-filter-chip--selected' : '',
+    chipSelected ? 'mds-filter-chip--selected' : '',
     isPressed ? 'mds-filter-chip--pressed' : '',
+    isSelect && chip.open ? 'mds-filter-chip--open' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -307,7 +345,7 @@ function Chip({
     <button
       type="button"
       className={classes}
-      aria-pressed={selected === true}
+      aria-pressed={isSelect ? undefined : selected === true}
       disabled={disabled}
       // The 48-high row (with its 4 block padding) is the touch zone; the
       // chip visual height is 40 (9.1) — the documented exemption pattern
@@ -315,10 +353,57 @@ function Chip({
       data-ds-exempt={disabled ? undefined : ''}
       {...pressProps}
     >
-      {selected ? (
+      {chipSelected && !isSelect ? (
         <SelectedIcon size={16} className="mds-filter-chip-check" />
       ) : null}
-      <span className="mds-filter-chip-label">{chip.label}</span>
+      <span className="mds-filter-chip-label">{isSelect && chip.selectedLabel !== undefined ? chip.selectedLabel : chip.label}</span>
+      {isSelect ? (
+        // ف12: the arrow means «opens a list» alone — and rotates 180°
+        // while that list is open (motion.duration.xs, FilterChips.css).
+        // §3 names CaretDown 12 which is not a token size — the smallest
+        // token size rides (14), the coordinator's own caret ruling.
+        <ExpandIcon size={14} className="mds-filter-chip-caret" aria-hidden="true" />
+      ) : null}
+    </button>
+  );
+}
+
+/** رقاقة العدّاد (79/القسم 3): آخر رقاقة في الشريط — أيقونة الفلاتر
+ *  16 مع «الفلاتر»، وبعد التطبيق «الفلاتر · N» بشكل المختار؛ تفتح
+ *  شاشة الفلاتر الكاملة (M-06) عبر onAllFilters — لا تُعدّ ولا
+ *  تُبدّل قيمة الصف أبداً. */
+function CounterChip({
+  label,
+  count,
+  disabled,
+  onPress,
+}: {
+  label: string;
+  count: number;
+  disabled: boolean;
+  onPress?: () => void;
+}) {
+  const applied = count > 0;
+  const { isPressed, pressProps } = usePress({ onPress: () => onPress?.(), disabled });
+  const classes = [
+    'mds-filter-chip',
+    applied ? 'mds-filter-chip--selected' : '',
+    isPressed ? 'mds-filter-chip--pressed' : '',
+    'mds-filter-chip--counter',
+  ]
+    .filter(Boolean)
+    .join(' ');
+  return (
+    <button
+      type="button"
+      className={classes}
+      aria-pressed={applied === true}
+      disabled={disabled}
+      data-ds-exempt={disabled ? undefined : ''}
+      {...pressProps}
+    >
+      <FiltersIcon size={16} className="mds-filter-chip-counter-icon" aria-hidden="true" />
+      <span className="mds-filter-chip-label">{applied ? `${label} · ${count}` : label}</span>
     </button>
   );
 }
@@ -503,10 +588,15 @@ function Cell({
       >
         <span className="mds-filter-cell-name">
           <span className="mds-filter-cell-name-text">{name}</span>
-          {/* The cell caret: the ADDENDUM-B text names 12, which is not a
-              token size — size.icon's smallest, 14, rides instead
-              (coordinator ruling 2026-12-13). */}
-          <ExpandIcon size={14} className="mds-filter-cell-caret" aria-hidden="true" />
+          {/* ف12 (79/القسم 3): the arrow rides ONLY the cell that opens a
+              list — a cell without a menu fires onCellOpen (the app's
+              sheet) and carries no caret. The ADDENDUM-B text names 12,
+              which is not a token size — size.icon's smallest, 14, rides
+              instead (coordinator ruling 2026-12-13); it rotates 180°
+              while the menu is open (--open, FilterChips.css). */}
+          {canOpen ? (
+            <ExpandIcon size={14} className="mds-filter-cell-caret" aria-hidden="true" />
+          ) : null}
         </span>
         <span className="mds-filter-cell-value">
           {chosen && selectedLabel ? selectedLabel : allLabel}

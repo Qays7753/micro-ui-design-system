@@ -86,15 +86,18 @@ export interface TileProps {
   landed?: false | 'frequent' | 'rare';
   /** fires when the landing light completes (ت11 — the timer channel). */
   onLandedEnd?: () => void;
-  /** القرار 79(أ) / ف8 (MICRO-POLISH-R2-1.0 §1): the tile's HEIGHT.
-   *  `fixed` (default) keeps 23.9's own floor — the 152 min-height of
-   *  `size.tile-height` — untouched. `content` DROPS the fixed floor:
+  /** القرار 79(أ) / ف8 (MICRO-POLISH-R2-1.0 §1): drop the fixed height
+   *  floor. `true` drops 23.9's 152 min-height (`size.tile-height`):
    *  the height follows the content (the «فلوسك» funds grid's own
-   *  anatomy: two lines and the 16 padding — no imposed blank), and
-   *  the squares of one row take the TALLEST tile's height (the grid's
-   *  written align-items: stretch). The token itself stays for every
-   *  other fixed use — this option is the escape, not the new default. */
-  height?: 'fixed' | 'content';
+   *  anatomy: two lines and the 16 padding — no imposed blank), and the
+   *  squares of one row take the TALLEST tile's height (the grid's
+   *  written align-items: stretch). The default (false) keeps 23.9
+   *  untouched; the token itself stays for every other fixed use —
+   *  this option is the escape, not the new default. (The name avoids
+   *  the banned 23.18 alias `height`: a free-value height is exactly
+   *  what the vocabulary forbids — this is the behavior switch, not a
+   *  number.) */
+  contentHeight?: boolean;
   /** Tapping opens the filtered domain (BRIEF 23.9). */
   onPress?: () => void;
   /** Disables the tile (23.24(15)). */

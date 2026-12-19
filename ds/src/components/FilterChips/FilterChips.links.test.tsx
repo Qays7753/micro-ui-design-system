@@ -58,8 +58,12 @@ describe('FilterChips layout="links" (decision 75و — the quick-links strip)',
     // L9: chips never snap — the variant adds NO snap declaration
     const block = css.match(/\.mds-filter-chips--links\s*\{[^}]*\}/s)?.[0] ?? '';
     expect(block).not.toMatch(/scroll-snap/);
-    // the base row keeps the wrap (65) for every stateful filter row
-    const base = css.match(/\.mds-filter-chips\s*\{[^}]*\}/s)?.[0] ?? '';
-    expect(base).toMatch(/flex-wrap:\s*wrap/);
+    // 79(…) / القسم 3 + ف20: the ONE-LINE rule moved to the base — every
+    // filter strip is now one scrolling line (the links strip's old
+    // exception became the strip contract itself; the 65 wrap is repealed
+    // for the strip, the cells layout keeps its own contract).
+    const base = css.match(/\n\.mds-filter-chips \{[^}]*\}/s)?.[0] ?? '';
+    expect(base).toMatch(/flex-wrap:\s*nowrap/);
+    expect(base).toMatch(/overflow-x:\s*auto/);
   });
 });
