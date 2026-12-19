@@ -3,7 +3,7 @@
  * - K2.1: شاشة كاملة (mds-ask-panel-sheet--screen)، رقاقة السياق، وبلا
  *   زر «ابدأ الاستماع» في المحتوى (K2.5: الصوت له مكان واحد — مربع
  *   الكتابة)، والاسم «اسأل مايكرو» يبقى للقارئ (القرار 22).
- * - K2.4: المحادثة الفارغة ترحيب + 4 اقتراحات، والاقتراح يُرسل مباشرة،
+ * - K2.4: المحادثة الفارغة ترحيب + 6 اقتراحات (79د §6)، والاقتراح يُرسل مباشرة،
  *   وسؤال مجهول يعرض 3 اقتراحات لدور المستخدم.
  * - K2.5: الإيقاف يضيف «أوقفت الإجابة.» و«أعد السؤال» — والحقل يبقي ما
  *   كُتب بعده.
@@ -93,7 +93,7 @@ describe('AskScreen — K2 (S4، خطة 1.8)', () => {
     // لا جواب في المحادثة الفارغة (لم يعد الترحيب AskAnswer)
     expect(document.querySelector('.mds-ask-answer')).toBeNull();
     const chips = document.querySelectorAll('.mds-ask-suggestion');
-    expect(chips.length).toBe(4);
+    expect(chips.length).toBe(6); // §6: حتى 6 اقتراحات (79د)
     // الاقتراحات في المنطقة العائمة فوق مربع الكتابة (75ز1) لا في المحادثة
     expect(
       document.querySelector('.mds-ask-panel-writing')?.contains(chips[0] as Node),

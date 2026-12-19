@@ -39,6 +39,7 @@ import {
   AskPanel,
   AskThinking,
   AskUserMessage,
+  Button,
   CopyIcon,
   Money,
   ObjectRow,
@@ -47,7 +48,6 @@ import {
   Sheet,
 } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
-import { SaveButton } from '../motion/saveButton';
 import { todayISO } from '../state/clock';
 import { PROJECTS, FUNDS } from '../data';
 import { SCREEN_NAMES } from '../texts';
@@ -192,11 +192,39 @@ function answerTextOf(
 /** أسئلة الاقتراح (K2.4): دور المستخدم من محرك SA4، بلا ما سُئل.
  *  والزائر بلا اقتراحات على الشاشة أصلاً: P15/35 — دوره بلا «اسأل»،
  *  فالمحرك يعرف له س9 فقط ولا تُعرض له (لا يصل الشاشة أصلاً). */
-function suggestionPool(role: string, asked: Set<string>): string[] {
+/* 79د (MICRO-POLISH-R2 §6): الاقتراحات حسب الوقت — منطق في المحاكاة
+   وحده والواجهة لا تتغير: صباحاً (قبل 12) «شو عندي اليوم؟» أولًا
+   (أيقونة calendar)، ومساءً أسئلة الدخل أولًا (أيقونة chart). الأيقونة
+   الدلالية من مفردات 23.23 (calendar/chart/debt/fund-cash/note). */
+type AskSuggestion = { text: string; icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note' };
+
+const SUGGESTION_ICONS: Record<string, NonNullable<AskSuggestion['icon']>> = {
+  'شو عندي اليوم؟': 'calendar',
+  'شو مهامي اليوم؟': 'calendar',
+  'كم دخل هذا الأسبوع؟': 'chart',
+  'كم ربحت هالشهر؟': 'chart',
+  'مين عليه دين لي؟': 'debt',
+  'كم في الصناديق الآن؟': 'fund-cash',
+  'سجّل مصروف 7 دنانير طباعة من الدرج': 'note',
+  'سجّل بيع 25 دينار لرنا العبادي': 'note',
+};
+
+function suggestionPool(role: string, asked: Set<string>): AskSuggestion[] {
   if (role === 'guest') return [];
-  return availableQuestions(role as never)
+  const hour = new Date().getHours();
+  const morning = hour < 12;
+  const all = availableQuestions(role as never)
     .map((q) => q.question)
     .filter((q) => !asked.has(q));
+  // الترتيب حسب الوقت: النهار يبدأ «بماذا عندي اليوم»، والمساء بالدخل.
+  const morningFirst = ['شو عندي اليوم؟', 'شو مهامي اليوم؟'];
+  const eveningFirst = ['كم دخل هذا الأسبوع؟', 'كم ربحت هالشهر؟', 'كم في الصناديق الآن؟'];
+  const priority = morning ? morningFirst : eveningFirst;
+  const ordered = [
+    ...priority.filter((q) => all.includes(q)),
+    ...all.filter((q) => !priority.includes(q)),
+  ];
+  return ordered.map((text) => ({ text, icon: SUGGESTION_ICONS[text] }));
 }
 
 export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
@@ -374,69 +402,104 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         );
       }
       if (part.kind === 'table') {
+        /* 79 (§6، ف8): الجدول بلا صندوق — سطر رأس type.caption بلون
+            text-secondary، ثم صفوف بحشوة space.8 عمودياً (نحو 40، لا
+            صف قابل للضغط 56)، والقيمة type.amount-row في النهاية،
+            وفاصل line-table بين الصفوف. حتى 7 صفوف (§6). */
         return (
           <div key={j} className="sim-ask-table">
-            <ObjectRow label={part.headers.join(' · ')} />
-            {part.rows.map((row, r) => (
-              <ObjectRow
-                key={r}
-                label={'text' in row[0]! ? row[0].text : ''}
-                value={row[1] ? ('amount' in row[1] ? amountNode(row[1].amount) : <span>{row[1].text}</span>) : undefined}
-              />
-            ))}
+            <p className="sim-ask-table-head">{part.headers.join(' · ')}</p>
+            <div className="sim-ask-table-rows">
+              {part.rows.slice(0, 7).map((row, r) => (
+                <div key={r} className="sim-ask-table-row">
+                  <span className="sim-ask-table-label">{'text' in row[0]! ? row[0].text : ''}</span>
+                  <span className="sim-ask-table-value">
+                    {row[1] ? ('amount' in row[1] ? amountNode(row[1].amount) : row[1].text) : undefined}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         );
       }
       if (part.kind === 'nav') {
+        /* 79 (§6، ف5): «اضغط لفتح الكائن» حُذفت — الصف نفسه يُفتح،
+            ولا كلمة تقنية في نص يراه المستخدم. */
         return (
           <AskNavResult
             key={j}
             label={part.label}
             onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${part.target}` })}
-          >
-            <span className="sim-form-help">اضغط لفتح الكائن</span>
-          </AskNavResult>
+          />
         );
       }
       if (part.kind === 'draft') {
+        /* 79 (§6، ف4/ف15): المسودة الشيء الوحيد في المحادثة الذي له
+            صندوق — شيء سيُحفظ لا كلام: صفوف مفتاح وقيمة (caption و
+            body): النوع، والبند، والمبلغ، والصندوق. أي قيمة مفقودة
+            «—» بجانب اسمها (ف4: لا «—» سائبة). أزرار primary sm
+            «احفظ» وsecondary sm «عدّل» — لا زر بعرض الشاشة (ف15). */
         return (
-          <div key={j}>
-            <ObjectRow
-              label={`${part.type === 'in' ? 'داخل' : 'خارج'} · ${part.note || '—'}`}
-              caption={part.party ?? '—'}
-              value={amountNode(part.amount)}
-            />
+          <div key={j} className="sim-ask-draft">
+            <div className="sim-ask-draft-row">
+              <span className="sim-ask-draft-key">النوع</span>
+              <span className="sim-ask-draft-val">{part.type === 'in' ? 'داخل' : 'خارج'}</span>
+            </div>
+            <div className="sim-ask-draft-row">
+              <span className="sim-ask-draft-key">البند</span>
+              <span className="sim-ask-draft-val">{part.note ?? '—'}</span>
+            </div>
+            <div className="sim-ask-draft-row">
+              <span className="sim-ask-draft-key">المبلغ</span>
+              <span className="sim-ask-draft-val">{amountNode(part.amount)}</span>
+            </div>
+            <div className="sim-ask-draft-row">
+              <span className="sim-ask-draft-key">الصندوق</span>
+              <span className="sim-ask-draft-val">{part.fund ?? '—'}</span>
+            </div>
             {part.fund === null ? (
-              <>
-                <p className="sim-form-help">الصندوق فارغ — اختر الصندوق ثم احفظ.</p>
-                <SegmentedControl
-                  leading={FUNDS.map((f) => ({ value: f.id, label: f.name }))}
-                  value={draftFund ?? ''}
-                  onChange={(v) => setDraftFund(v as FundId)}
-                  label="الصندوق"
-                />
-              </>
+              <div className="sim-ask-draft-row">
+                <span className="sim-ask-draft-key">اختر الصندوق</span>
+                <span className="sim-ask-draft-val">
+                  <SegmentedControl
+                    leading={FUNDS.map((f) => ({ value: f.id, label: f.name }))}
+                    value={draftFund ?? ''}
+                    onChange={(v) => setDraftFund(v as FundId)}
+                    label="الصندوق"
+                  />
+                </span>
+              </div>
             ) : null}
-            <SaveButton
-              label="احفظ المسودة"
-              disabled={part.fund === null && draftFund === undefined}
-              save={() => {
-                const fund =
-                  part.fund === null ? draftFund : (FUNDS.find((f) => f.name === part.fund)?.id ?? undefined);
-                if (part.fund === null && !fund) return;
-                dispatch({
-                  type: 'movement/save',
-                  input: {
-                    type: part.type,
-                    fund: fund as FundId | undefined,
-                    amount: part.amount,
-                    party: part.party,
-                    note: part.note,
-                  },
-                });
-              }}
-              closeSheetOnShown
-            />
+            <div className="sim-ask-draft-actions">
+              <Button
+                variant="primary"
+                size="sm"
+                disabled={part.fund === null && draftFund === undefined}
+                onPress={() => {
+                  const fund =
+                    part.fund === null ? draftFund : (FUNDS.find((f) => f.name === part.fund)?.id ?? undefined);
+                  if (part.fund === null && !fund) return;
+                  dispatch({
+                    type: 'movement/save',
+                    input: {
+                      type: part.type,
+                      fund: fund as FundId | undefined,
+                      amount: part.amount,
+                      party: part.party,
+                      note: part.note,
+                    },
+                  });
+                  /* ح40: الحفظ يغلق الشاشة (سلوك SaveButton السابق
+                     closeSheetOnShown) — اللمسة الأخيرة ثم الخروج. */
+                  onDismiss();
+                }}
+              >
+                احفظ
+              </Button>
+              <Button variant="secondary" size="sm" onPress={() => dispatch({ type: 'ui/openSheet', id: 'movementForm' })}>
+                عدّل
+              </Button>
+            </div>
           </div>
         );
       }
@@ -468,7 +531,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
               : `كيف أساعدك في ${projectName} اليوم؟`
             : undefined
         }
-        suggestions={turns.length === 0 ? suggestionPool(role, asked).slice(0, 4) : undefined}
+        suggestions={turns.length === 0 ? suggestionPool(role, asked).slice(0, 6) : undefined}
         onSuggestion={onSuggestion}
         // ح26 — مسودة Ask تُحفظ داخل الشاشة فتمرر onClosed (يصل Sheet عبر
         // ما تنقله AskPanel في rest) لتفعيل الوصل المعلّق عند الخروج.
@@ -507,7 +570,9 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                 <AskLimit label={turn.result.text} />
               ) : turn.result?.status === 'unknown' ? (
                 <AskAnswer
-                  suggestions={turn.result.available.map((a) => a.question).slice(0, 3)}
+                  suggestions={turn.result.available
+                    .map((a) => SUGGESTION_ICONS[a.question] ? { text: a.question, icon: SUGGESTION_ICONS[a.question] } : a.question)
+                    .slice(0, 3)}
                   onSuggestion={onSuggestion}
                 >
                   {turn.result.text}

@@ -68,7 +68,7 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     expect(document.querySelector('.mds-ask-answer')).toBeNull();
     // اقتراحات المحادثة الفارغة: حتى 4، في المنطقة العائمة فوق المربع
     const chips = document.querySelectorAll('.mds-ask-suggestion');
-    expect(chips.length).toBe(4);
+    expect(chips.length).toBe(6); // §6: حتى 6 اقتراحات (79د)
     expect(chips[0]?.closest('.mds-ask-panel-writing')).not.toBeNull();
   });
 
@@ -81,7 +81,7 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     //  (رابط onClick — نقرة توافقية، لا لمس usePress)
     fireEvent.click(screen.getByRole('button', { name: /كيف حُسبت/ }));
     await act(async () => { await vi.advanceTimersByTimeAsync(60); });
-    expect(screen.getByText('7 حركات «داخل» من 22/11 إلى 27/11')).toBeTruthy();
+    expect(screen.getAllByText('7 حركات «داخل» من 22/11 إلى 27/11').length).toBeGreaterThan(0); // 79: جملة السياق ظاهرة تحت الرقم
   });
 
   test('س3: المستحقات تجيب بأبو محمد المتأخر وصف يفتح المتبقٍ عليه', async () => {
@@ -118,8 +118,11 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     await openAsk('ورشة الياسمين للخياطة');
     await askQuestion('سجّل مصروف 7 دنانير طباعة من الدرج');
     expect(screen.getByText(/هذه مسودة/)).toBeTruthy();
-    expect(screen.getByText(/خارج · طباعة/)).toBeTruthy();
-    await press(screen.getByText('احفظ المسودة'));
+    /* 79 §6 (ف4): المسودة صفوف مفتاح وقيمة — «النوع: خارج»
+       و«البند: طباعة» (لا سطرًا سائبًا «خارج · طباعة»). */
+    expect(screen.getByText('خارج')).toBeTruthy();
+    expect(screen.getAllByText(/طباعة/).length).toBeGreaterThan(0); // البند نصه أطول من كلمة
+    await press(screen.getByText('احفظ')); // 79 §6: «احفظ» بلا عرض الشاشة
     // ح40: ✓ 300 + ثبات 200 فـonSaveShown يغلق الشاشة (ورقة المسودة)، ثم حركة الإغلاق.
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1200);

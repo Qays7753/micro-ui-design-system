@@ -76,7 +76,7 @@ describe('R4-41 — بحث «إعلاناتي» بتطبيع السوق', () => 
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    await press(document.querySelector('.mds-context-bar-back')!);
+    await press(document.querySelector('.mds-context-bar-cancel')!);
     // القائمة مفلترة بالإعلان نفسه — التطبيع وحده الذي رآه.
     const rows = [...document.querySelectorAll('.mds-order-row')].filter((r) => r.textContent?.includes('الإعلان'));
     expect(rows.length).toBe(1);

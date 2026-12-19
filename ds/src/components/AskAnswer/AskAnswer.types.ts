@@ -17,7 +17,10 @@ export interface AskAnswerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
    *  3 after an answer — the host's choice. Decision 74(هـ): they
    *  arrive after the answer COMPLETES — a pure motion.duration.sm
    *  opacity on their first appearance, never during the stream. */
-  suggestions?: string[];
+  /** 79د (§6): the follow-up suggestions — the SAME neutral chip
+   *  contract as AskPanel's: a plain string or { text, icon } with a
+   *  23.23 semantic icon name (calendar/chart/debt/fund-cash/note). */
+  suggestions?: (string | { text: string; icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note' })[];
   /** K2.4: a suggestion's press SENDS its text as the user's message
    *  (never writes it into the field). */
   onSuggestion?: (text: string) => void;

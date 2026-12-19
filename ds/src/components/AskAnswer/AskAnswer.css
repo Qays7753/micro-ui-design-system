@@ -100,10 +100,26 @@
   animation: none;
 }
 
+/* 79د (ف11: لا تراكوتا): الرقاقة المحايدة — نفس عقد AskPanel:
+   surface-well بلا إطار، radius.full، size.chip 40، type.label. */
 .mds-ask-suggestion {
-  background-color: var(--mds-color-brand-signal-tint);
-  color: var(--mds-color-text-primary);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-height: var(--mds-size-touch-min);
+  height: var(--mds-size-chip);
+  padding-inline: var(--mds-space-12);
+  margin: 0;
   border: none;
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface-well);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .mds-ask-suggestion:active,
