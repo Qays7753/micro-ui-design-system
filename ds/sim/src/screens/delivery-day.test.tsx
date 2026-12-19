@@ -51,12 +51,15 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     expect(screen.getByRole('button', { name: 'إلى، الكل' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'اليوم، الكل' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'السيارة، الكل' })).toBeTruthy();
-    expect(screen.getByText('سائقان يطابقان')).toBeTruthy();
+    // القرار 76: ثمانية مستقبِلين (الموقوف أحمد والجديد مهند خارج الدليل).
+    expect(screen.getByText('8 سائقين يطابقون')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'المفضلون' })).toBeTruthy();
-    // عمر وسائد فقط في الدليل (مهند قيد المراجعة لا يظهر — قرار 14).
     expect(screen.getByText('عمر الزعبي')).toBeTruthy();
     expect(screen.getByText('سائد الحوراني')).toBeTruthy();
+    expect(screen.getByText('خالد الشوابكة')).toBeTruthy();
+    expect(screen.getByText('زياد المجالي')).toBeTruthy();
     expect(screen.queryByText('مهند العامري')).toBeNull();
+    expect(screen.queryByText('أحمد الطراونة')).toBeNull();
     // القرار 73د (R2-A11): بطاقة «هل تعمل سائقاً؟» حُذفت من الدليل —
     //  دعوة التقدم للمالك من لوحة الحساب وحدها.
     expect(screen.queryByText('هل تعمل سائقاً؟')).toBeNull();
@@ -301,17 +304,17 @@ describe('S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/�
     expect(screen.getByRole('button', { name: 'اليوم، السبت' })).toBeTruthy();
     // فلتران فأكثر → «امسح الكل» في سطر النتيجة.
     expect(screen.getByRole('button', { name: 'امسح الكل' })).toBeTruthy();
-    // خلية «السيارة»: 7 خيارات و«ما تحمله» شرحاً؛ سيارة صغيرة لا يطابقها
-    // أحد من الدليل (عمر بكب وسائد فان) — العدد صادق.
+    // خلية «السيارة»: 7 خيارات و«ما تحمله» شرحاً؛ مع عمّان+السبت لا يطابق
+    // السيارةَ الصغيرةَ أحد (سامي الوحيد بها من مادبا يوم الأحد) — العدد صادق.
     await press(screen.getByRole('button', { name: 'السيارة، الكل' }));
     expect(screen.getAllByRole('option').length).toBe(7);
     expect(screen.getByRole('option', { name: /طرود صغيرة حتى نحو 80 كغ/ })).toBeTruthy();
     await press(screen.getByRole('option', { name: /سيارة صغيرة/ }));
     expect(screen.getByText('لا يوجد سائقون بهذه الفلاتر.')).toBeTruthy();
-    // «امسح الكل» يعيد الدليل كاملاً.
+    // «امسح الكل» يعيد الدليل كاملاً (ثمانية مستقبِلين).
     await press(screen.getByRole('button', { name: 'امسح الكل' }));
     expect(screen.getByRole('button', { name: 'من، الكل' })).toBeTruthy();
-    expect(screen.getByText('سائقان يطابقان')).toBeTruthy();
+    expect(screen.getByText('8 سائقين يطابقون')).toBeTruthy();
     // والمسح من أول خيار في القائمة («أي…») بلا ✕ في الخلية (1أ):
     // أعد اختيار السبت ثم امسحه من أول خيار في قائمته.
     await press(screen.getByRole('button', { name: 'اليوم، الكل' }));
@@ -333,7 +336,7 @@ describe('S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/�
     expect(document.querySelectorAll('.mds-driver-card').length).toBe(1);
     expect(screen.getByText('سائق واحد يطابق')).toBeTruthy();
     await press(fav);
-    expect(screen.getByText('سائقان يطابقان')).toBeTruthy();
+    expect(screen.getByText('8 سائقين يطابقون')).toBeTruthy();
   });
 });
 
