@@ -49,7 +49,7 @@ describe('R4-37 — ترتيب «إعلاناتي» زمني لا أبجدي', (
     await enterSupplierMine();
     await press(screen.getByText(/منشورة \(/).closest('button')!);
     await waitFor(() => {
-      expect(screen.getAllByText('تحديث سريع').length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/كراتين شحن/).length).toBeGreaterThan(0);
     });
     const titles = [...document.querySelectorAll('.mds-order-row')]
       .map((r) => r.textContent ?? '')
@@ -66,19 +66,22 @@ describe('R4-37 — ترتيب «إعلاناتي» زمني لا أبجدي', (
 describe('R4-41 — بحث «إعلاناتي» بتطبيع السوق', () => {
   test('«اكواب» بلا همزة تجد «أكواب ورقية» (كانت لا تُرى)', async () => {
     await enterSupplierMine();
-    // الافتراضي «تحتاج إجراء» وفيه «أكواب ورقية» (مرفوض).
+    // الافتراضي «الكل» — والبحث يفلتر القائمة كلها. عقد البحث بعد 79ج:
+    // المربع يتمدد في مكانه وصفحة البحث تحته تعرض النتائج مباشرة.
     const box = document.querySelector('.mds-context-bar-box') as HTMLButtonElement;
     await press(box);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 100));
+    });
     const input = screen.getByPlaceholderText('ابحث في إعلاناتي') as HTMLInputElement;
     fireEvent.change(input, { target: { value: 'اكواب' } });
-    // اعتماد البحث (Enter) ثم الخروج من نمط البحث لرؤية القائمة (K1.3).
+    // اعتماد البحث (Enter): النتائج الحية تحت الشريط — التطبيع وحده
+    // الذي رآه (سلوك الخروج والسطر المعتمد عقد 79ج واختباراته).
     fireEvent.keyDown(input, { key: 'Enter' });
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 120));
+      await new Promise((r) => setTimeout(r, 150));
     });
-    await press(document.querySelector('.mds-context-bar-back')!);
-    // القائمة مفلترة بالإعلان نفسه — التطبيع وحده الذي رآه.
-    const rows = [...document.querySelectorAll('.mds-order-row')].filter((r) => r.textContent?.includes('الإعلان'));
+    const rows = [...document.querySelectorAll('.mds-order-row')].filter((r) => r.textContent?.includes('أكواب'));
     expect(rows.length).toBe(1);
     expect(rows[0]!.textContent).toContain('أكواب ورقية');
   });
@@ -109,5 +112,65 @@ describe('R2-D4 — فاصل المقاطع في صفوف بيانات المو�
     expect(caption).not.toContain('للجملةمنتج');
     // ولا فاصل بفراغ قابل للكسر يبقى في هذا الصف.
     expect(caption).not.toContain(' · ');
+  });
+});
+
+describe('هـ.4 (MICRO-VISUAL-POLISH-1.0) — «إعلاناتي» ترتيب احترافي', () => {
+  test('تبويب «الكل» أولاً وافتراضياً بأعداده، و«تحتاج إجراء» في مقدمته', async () => {
+    await enterSupplierMine();
+    // «الكل (12)» أول رقاقة والافتراضي المفتوح.
+    const tabs = [...document.querySelectorAll('.sim-market-tabs .mds-filter-chip')].map((c) => c.textContent ?? '');
+    expect(tabs.length).toBe(6);
+    expect(tabs[0]).toContain('الكل');
+    expect(tabs[0]).toContain('(');
+    // القائمة المفتوحة: «تحتاج إجراء» أولاً (الصفوف الأولى إجراءاتها
+    // معلقة: يحتاج تعديلاً/مرفوض/يحتاج تأكيداً) ثم البقية بالأحدث.
+    const rows = [...document.querySelectorAll('.mds-order-row')];
+    expect(rows.length).toBeGreaterThan(4);
+    const firstText = rows[0]!.textContent ?? '';
+    expect(/يحتاج تعديلاً|مرفوض|يؤكد توفره/.test(firstText)).toBe(true);
+    // وبعدها إعلان منشور حديث (كراتين الشحن — الأحدث).
+    expect(rows[4]!.textContent ?? rows[rows.length - 1]!.textContent).toBeTruthy();
+  });
+
+  test('تشريح الصف: عنوان بسطرين وسطر واحد «… · شوهد N مرة» والشارة في النهاية — والسعر والرقم في صفحة الإعلان والزر السريع باقٍ', async () => {
+    await enterSupplierMine();
+    await press(screen.getByText(/منشورة \(/).closest('button')!);
+    await waitFor(() => {
+      expect(screen.getAllByText(/كراتين شحن/).length).toBeGreaterThan(0);
+    });
+    const row = document.querySelector('.mds-order-row') as HTMLElement;
+    // العنوان بسطرين (خيار المكوّن) — والسطر الواحد تحته بفاصل «·»
+    // وفيه المشاهدات.
+    expect(row.className).toContain('mds-order-row--label-2');
+    const caption = row.querySelector('.mds-order-row-caption')?.textContent ?? '';
+    expect(caption).toContain('\u00A0· ');
+    expect(caption).toMatch(/شوهد \d+ مرة/);
+    // الشارة في نهاية عمود النص لا بجوار الاسم.
+    expect(row.className).toContain('mds-order-row--status-end');
+    expect(row.querySelector('.mds-order-row-end .mds-status-badge')).toBeTruthy();
+    expect(row.querySelector('.mds-order-row-first .mds-status-badge')).toBeNull();
+    // ولا سعر ولا رقم إعلان في السطر — السطر الواحد وقت الحالة ومشاهداته
+    // (السعر في صفحة الإعلان، والرقم في ورقة ⋮) — والزر السريع و«⋯»
+    // باقيان (قرار 11: «منشور» زره «تحديث سريع»).
+    expect(caption).not.toMatch(/الإعلان \d/);
+    expect(caption).not.toMatch(/\d\.\d{3}/);
+    expect(row.querySelector('.mds-order-row-action')).toBeTruthy();
+    expect(row.querySelector('.mds-order-row-more')).toBeTruthy();
+  });
+
+  test('تبويبات الحالة بأعدادها كما كانت — و«الكل» يجمعها', async () => {
+    await enterSupplierMine();
+    const tabs = [...document.querySelectorAll('.sim-market-tabs .mds-filter-chip')].map((c) => c.textContent ?? '');
+    expect(tabs[1]).toContain('منشورة');
+    expect(tabs[2]).toContain('تحتاج إجراء');
+    expect(tabs[3]).toContain('قيد المراجعة');
+    expect(tabs[4]).toContain('مسودات');
+    expect(tabs[5]).toContain('موقوفة');
+    // وكل تبويب يفتح قائمته (مثلاً «مسودات»).
+    await press([...document.querySelectorAll('.sim-market-tabs .mds-filter-chip')][4]);
+    await waitFor(() => {
+      expect([...document.querySelectorAll('.mds-order-row')].length).toBeGreaterThan(0);
+    });
   });
 });

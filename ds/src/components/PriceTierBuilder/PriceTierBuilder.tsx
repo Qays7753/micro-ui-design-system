@@ -417,7 +417,7 @@ export function PriceTierBuilder({
                   <span className="mds-price-tier-row-text mds-type-body-strong">
                     {rangeTitle(tier)}
                   </span>
-                  <Money value={tier.price} mode={fromModel ? 'detailed' : undefined} />
+                  <Money value={tier.price} />
                 </button>
                 {rowError(index) ? (
                   <span className="mds-price-tier-row-error mds-type-caption">{rowError(index)}</span>

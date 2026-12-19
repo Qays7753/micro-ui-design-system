@@ -792,7 +792,7 @@ function ReviewSheet({
           {expected != null ? (
             <KeyValueList
               items={[
-                { label: 'السعر المتوقع', value: <Money value={moneyText(expected)} mode="compact" /> },
+                { label: 'السعر المتوقع', value: <Money value={moneyText(expected)} /> },
                 { label: '', value: `يُثبَّت عند الإرسال. إن غيّره ${driverName}، يعود إليك للموافقة.` },
               ]}
             />

@@ -332,4 +332,9 @@ describe('Tile boxes-grid contracts (البند 152 — 75ج أ.1)', () => {
     expect(onLandedEnd).toHaveBeenCalledTimes(1);
     vi.useRealTimers();
   });
+
+  it('القرار 79 (§1): خانات الرقم العشرية في بلطات «فلوسك» بلون text-secondary — كما سطر الميتريك اليوم (23.8)', () => {
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    expect(css).toMatch(/\.mds-tile-value[^{]*\.mds-money-fraction\s*\{[^}]*--mds-color-text-secondary/s);
+  });
 });

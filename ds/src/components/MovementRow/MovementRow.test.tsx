@@ -143,17 +143,6 @@ describe('MovementRow — القرار 78(د) (بعد مراجعة 0.17.5 على
   });
 
 
-  it('القرار 79(ز): mode="detailed" — المبلغ دائمًا بثلاث خانات عشرية («450.000 د» لا «450») عبر Money نفسه', () => {
-    const { container } = render(
-      <MovementRow label="طقم عرس" caption="الحساب" value="450" direction="in" mode="detailed" />,
-    );
-    expect(container.querySelector('.mds-money')?.textContent).toContain('450.000');
-    const compact = render(
-      <MovementRow label="طقم عرس" caption="الحساب" value="450" direction="in" />,
-    );
-    expect(compact.container.querySelector('.mds-money')?.textContent).toContain('450');
-    expect(compact.container.querySelector('.mds-money')?.textContent).not.toContain('450.000');
-  });
 
   it('the press fires onPress and the long-press opens the action menu (§2.1 item 4)', () => {
     const onPress = vi.fn();

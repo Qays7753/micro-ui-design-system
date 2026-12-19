@@ -165,7 +165,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
       .find((el) => el.closest('.mds-sheet-panel'))!;
     await press(collectBtn);
     type(/المبلغ/, '50');
-    expect(screen.getByText('اكتب مبلغاً حتى 45 د.')).toBeTruthy();
+    expect(screen.getByText('اكتب مبلغاً حتى 45.000 د.')).toBeTruthy();
     const save = screen.getAllByText('تحصيل')
       .find((el) => el.closest('.mds-sheet-panel'))!
       .closest('button')!;

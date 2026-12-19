@@ -24,10 +24,6 @@ export interface TransferRowProps
   caption?: string;
   /** The amount; Money renders it with NO sign (§2.2 ق1). */
   value: MoneyInput;
-  /** القرار 79(ز) — compact · detailed (Money's mode): the finance
-   * family's amounts render three decimals ALWAYS; the default keeps
-   * the brief's own compact. */
-  mode?: 'compact' | 'detailed';
   /** A7 (`mark`† on the operational rows): when set, the row renders the
    *  party's EntityMark (its letter from this string) INSTEAD of the
    *  transfer icon. The default stays the icon exactly (C5: the

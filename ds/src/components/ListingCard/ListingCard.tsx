@@ -15,7 +15,7 @@
  * div role="link" root (the spec reads the card as a link with the full
  * composed name) so the save button can nest over the photo:
  * - The FIXED anatomy from the top (75هـ.2): the 4:3 photo, the title
- *   (body-strong, 2 lines), the price (ONE line, Money detailed — the
+ *   (body-strong, 2 lines), the price (ONE line, Money — 79ز: the ONE
  *   most prominent text), then the ONE meta row: supplier + city
  *   captions in text-secondary with AT MOST ONE badge («موثّق») riding
  *   IN that line — never a standalone row (the badges were competing
@@ -299,7 +299,7 @@ export function ListingCard({
                       prices are NOT project amounts (9.9), so the
                       provider reset keeps them visible (23.22). */}
                   <AmountVisibilityProvider hidden={false}>
-                    <Money value={price.amount} mode="detailed" size="md" />
+                    <Money value={price.amount} size="md" />
                   </AmountVisibilityProvider>
                   {price.unit ? <span className="mds-listing-card-price-unit mds-type-caption">{t('listing.perUnit', { unit: price.unit })}</span> : null}
                 </>

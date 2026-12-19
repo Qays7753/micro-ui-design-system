@@ -30,10 +30,6 @@ export interface MovementRowProps
   caption?: string;
   /** The amount; null renders «—» (BRIEF 8: a missing value is not a zero). */
   value: MoneyInput;
-  /** القرار 79(ز) — compact · detailed (Money's mode): the finance
-   * family's amounts render three decimals ALWAYS («450.000 د»); the
-   * default keeps the brief's own compact. */
-  mode?: 'compact' | 'detailed';
   /** in → «+» with the movement-in mark; out → «−» with movement-out. */
   direction: MovementDirection;
   /** A7 (`mark`† on the operational rows): when set, the row renders the

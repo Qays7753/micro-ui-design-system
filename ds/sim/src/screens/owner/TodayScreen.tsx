@@ -307,7 +307,7 @@ export function TodayScreen() {
                   return (
                     <OrderRow
                       key={item.ref}
-                      mode="compact"
+
                       label={o?.customer ?? item.line}
                       caption={[o?.content ?? item.line.split(' · ')[0] ?? '', `طلب ${item.ref}`, o ? appointmentLine(o) : ''].filter(Boolean)}
                       status={badge}
@@ -330,7 +330,7 @@ export function TodayScreen() {
                   {overdueOrders.slice(0, 3).map((o) => (
                     <OrderRow
                       key={o.id}
-                      mode="compact"
+
                       label={o.customer}
                       caption={[o.content, `طلب ${o.id}`, o.dueDate ? dateDisplay(o.dueDate)! : '—'].filter(Boolean)}
                       status={{ label: 'متأخر', tone: 'waiting' }}
@@ -341,7 +341,7 @@ export function TodayScreen() {
               }
               bare={
                 <Surface><OrderRow
-                  mode="compact"
+
                   label={overdueOrders[0]!.customer}
                   caption={[overdueOrders[0]!.content, `طلب ${overdueOrders[0]!.id}`, overdueOrders[0]!.dueDate ? dateDisplay(overdueOrders[0]!.dueDate)! : '—'].filter(Boolean)}
                   status={{ label: 'متأخر', tone: 'waiting' }}
@@ -438,7 +438,7 @@ export function TodayScreen() {
               {todayOrders.slice(0, 3).map((o) => (
                 <OrderRow
                   key={o.id}
-                  mode="compact"
+
                   label={o.customer}
                   caption={[o.content, `طلب ${o.id}`, o.time ? time12(o.time)! : '—'].filter(Boolean)}
                   status={{ label: 'مجدول', tone: 'info' }}
@@ -451,7 +451,7 @@ export function TodayScreen() {
               {tomorrowOrders.slice(0, 3).map((o) => (
                 <OrderRow
                   key={o.id}
-                  mode="compact"
+
                   label={o.customer}
                   caption={[o.content, `طلب ${o.id}`, o.time ? time12(o.time)! : '—'].filter(Boolean)}
                   status={{ label: 'مجدول', tone: 'info' }}

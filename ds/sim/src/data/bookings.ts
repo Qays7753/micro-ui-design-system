@@ -26,7 +26,8 @@
  *   و«مكتمل/لم يكتمل»، و«ملغى»، و«بلّغ الإدارة» لا «الأدمن».
  */
 
-import { dateDisplay, time12 } from '../format';
+import { dateDisplay, time12, filsToMoneyString } from '../format';
+import { formatMoney, getMoneyTexts } from '@micro/ds';
 import type { ProjectId } from './types';
 
 /** لحظة تقييم المحاكاة الافتراضية: الجمعة 27/11/2026 11:00 ص. */
@@ -354,18 +355,14 @@ export function isPast(iso: string, now: string = SIM_NOW): boolean {
   return iso <= now;
 }
 
-/** المال للجمل (ج3): «compact» — الفلوس بثلاث خانات حين توجد وبلا خانات
- *  حين تكون صفراً، وفاصل آلاف يمنع التباس «82.500» بثمانين ألفاً، ولا
- *  يُقرَّب أبدًا (قرار 25: trimZeros مهجور — كان يحذف أصفار الفلوس:
- *  «3.5 د»، والصحيح «3.500»). الوحدة «د» عند من يستدعيها. */
+/** المال للجمل (ج3، 79ز/ف2): مصدرها الوحيد منسّق المكتبة formatMoney —
+ *  الشكل الواحد: كل مبلغ بثلاث خانات عشرية وفاصل آلاف دائماً
+ *  («82.500» و«1,472.000» و«9.000»)، ولا يُقرَّب أبدًا. كانت هذه يدًا
+ *  موازية (Math.floor + toLocaleString) فمكن أن تنفصل عن المكتبة —
+ *  قُطعت. الوحدة «د» عند من يستدعيها. */
 export function moneyD(fils: number): string {
-  const sign = fils < 0 ? '-' : '';
-  const abs = Math.abs(Math.trunc(fils));
-  const int = Math.floor(abs / 1000);
-  const frac = abs % 1000;
-  const intGrouped = int.toLocaleString('en-US');
-  if (frac === 0) return `${sign}${intGrouped}`;
-  return `${sign}${intGrouped}.${String(frac).padStart(3, '0')}`;
+  const r = formatMoney(filsToMoneyString(fils), { texts: getMoneyTexts() });
+  return `${r.sign}${r.int}${r.frac}`;
 }
 
 /* ── 3.1: حلّ فترة الوصول ────────────────────────────────────────────── */

@@ -10,7 +10,7 @@ describe('TransferRow (BATCH2-SPECS §2.2)', () => {
       <TransferRow from={ar['fund.cashDrawer'].text} to={ar['fund.bankAccount'].text} value={45} time="أمس 9:15 مساءً" />,
     );
     const visual = container.querySelector('.mds-money-visual');
-    expect(visual?.textContent).toBe('45د'); // gap is CSS (flex gap), not text
+    expect(visual?.textContent).toBe('45.000د'); // gap is CSS (flex gap), not text
     expect(visual?.textContent).not.toContain('+');
     expect(visual?.textContent).not.toContain('−');
   });
@@ -73,10 +73,4 @@ describe('TransferRow mark† (A7 — C5)', () => {
     expect(container.querySelector('.mds-entity-mark svg')).toBeNull();
   });
 
-  it('القرار 79(ز): mode="detailed" — المبلغ دائمًا بثلاث خانات عشرية عبر Money نفسه', () => {
-    const { container } = render(
-      <TransferRow from="درج الكاش" to="الحساب" value="45" mode="detailed" />,
-    );
-    expect(container.querySelector('.mds-money')?.textContent).toContain('45.000');
-  });
 });

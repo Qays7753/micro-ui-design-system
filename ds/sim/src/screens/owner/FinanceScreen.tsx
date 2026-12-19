@@ -9,7 +9,7 @@
  * نصي في سطر العنوان، والمحفظة صف واحد تحتها حين رصيدها غير صفر، وقسما
  * القائمتين «مين عليه لك» و«لمين عليك» (قسم «لك وعليك» المستقل حُذف —
  * ف13)، والحركات MovementRow/TransferRow بالتاريخ وحده (78د) — وكل مبلغ
- * في الشاشة بثلاث خانات عشرية وفاصل آلاف (79ز — mode="detailed").
+ * في الشاشة بثلاث خانات عشرية وفاصل آلاف (79ز — الشكل الواحد).
  */
 import {
   ArrowDownLeftIcon,
@@ -39,7 +39,7 @@ import {
   ContextBarShell,
   QuickActionsGrid,
   WeekBars,
-  moneyTextDetailed,
+  moneyText,
   whenLine,
   projectView,
 } from '../parts';
@@ -87,7 +87,7 @@ function debtCaption(d: Debt, amountsHidden: boolean): string {
   return [
     DEBT_KIND_WORDS[d.kind],
     debtAgeWord(d.since),
-    partial ? `دُفع ${moneyTextDetailed(d.paid)} من ${moneyTextDetailed(d.total)} د` : null,
+    partial ? `دُفع ${moneyText(d.paid)} من ${moneyText(d.total)} د` : null,
     d.overdue ? 'متأخر' : null,
   ]
     .filter(Boolean)
@@ -204,7 +204,7 @@ export function FinanceScreen() {
         data-section-kind="now"
         data-primary=""
         label={FINANCE_HERO.balanceLabel}
-        value={moneyTextDetailed(total)}
+        value={moneyText(total)}
         trailing="د"
         draft={spark}
         direction={
@@ -269,7 +269,7 @@ export function FinanceScreen() {
                 key={m.id}
                 label={`مسودة\u00A0·\u00A0${m.note}`}
                 caption={`${m.type === 'in' ? 'داخل' : 'خارج'}\u00A0·\u00A0${FUNDS.find((f) => f.id === m.fund)?.name} ${whenLine(m.date, m.time)}`}
-                value={<Money value={filsToMoneyString(m.amount)} flow={m.type} mode="detailed" />}
+                value={<Money value={filsToMoneyString(m.amount)} flow={m.type} />}
                 {...openedMark(`object:${m.id}`)}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
               />
@@ -279,7 +279,6 @@ export function FinanceScreen() {
                 label="المستحقات المتأخرة"
                 caption={pluralAr(overdue.length, { zero: 'لا عملاء', one: 'من عميل واحد', two: 'من عميلين', few: `من ${overdue.length} عملاء`, many: `من ${overdue.length} عميل` })}
                 amount={filsToMoneyString(overdue.reduce((sum, d) => sum + d.remaining, 0))}
-                mode="detailed"
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${overdue[0]!.id}` })}
               />
             ) : null}
@@ -328,7 +327,7 @@ export function FinanceScreen() {
                 corner={FUND_TILE_CORNERS[i] ?? 'none'}
                 label={fund.name}
                 leading={fundIcon(fund.kind)}
-                value={<Money size="lg" mode="detailed" value={filsToMoneyString(balance)} />}
+                value={<Money size="lg" value={filsToMoneyString(balance)} />}
                 /* النقطة على «درج الكاش» (والحساب): لها معنى مكتوب
                    يُقرأ لقارئ الشاشة («على هذا الصندوق مسودة غير محفوظة»)
                    فتبقى (79أ: تبقى فقط إن كان لها معنى مكتوب). */
@@ -343,7 +342,7 @@ export function FinanceScreen() {
             corner="end-start"
             label="لك"
             leading={<ArrowDownLeftIcon size={20} />}
-            value={<Money size="lg" mode="detailed" value={filsToMoneyString(summary.forYou)} />}
+            value={<Money size="lg" value={filsToMoneyString(summary.forYou)} />}
             trailing={forYouCounted}
             onPress={() => document.getElementById('finance-for-you')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
           />
@@ -351,7 +350,7 @@ export function FinanceScreen() {
             corner="end"
             label="عليك"
             leading={<ArrowUpRightIcon size={20} />}
-            value={<Money size="lg" mode="detailed" value={filsToMoneyString(summary.againstYou)} />}
+            value={<Money size="lg" value={filsToMoneyString(summary.againstYou)} />}
             trailing={againstYouCounted}
             onPress={() => document.getElementById('finance-against-you')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
           />
@@ -368,7 +367,7 @@ export function FinanceScreen() {
             <ObjectRow
               leading={<FundWalletIcon size={20} />}
               label="المحفظة"
-              value={<Money mode="detailed" value={filsToMoneyString(walletBalance)} />}
+              value={<Money value={filsToMoneyString(walletBalance)} />}
               {...openedMark('object:wallet')}
               onPress={() => dispatch({ type: 'ui/openSheet', id: 'object:wallet' })}
             />
@@ -397,7 +396,6 @@ export function FinanceScreen() {
                     label={d.party}
                     caption={debtCaption(d, amountsHidden)}
                     amount={filsToMoneyString(d.remaining)}
-                    mode="detailed"
                     {...openedMark(`object:${d.id}`)}
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
                   />
@@ -414,7 +412,6 @@ export function FinanceScreen() {
                     label={d.party}
                     caption={debtCaption(d, amountsHidden)}
                     amount={filsToMoneyString(d.remaining)}
-                    mode="detailed"
                     {...openedMark(`object:${d.id}`)}
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
                   />
@@ -441,7 +438,6 @@ export function FinanceScreen() {
                 to={FUNDS.find((f) => f.id === m.to)?.name ?? '—'}
                 caption={m.note || MOVEMENT_OP_WORDS[m.op]}
                 value={filsToMoneyString(m.amount)}
-                mode="detailed"
                 /* 78د: التاريخ وحده في الصف — الوقت تفصيل في ورقة
                     الحركة عند الضغط (كان whenLine يلحمهما معاً). */
                 time={dateDisplay(m.date) ?? undefined}
@@ -455,7 +451,6 @@ export function FinanceScreen() {
                 label={m.party ?? m.note ?? MOVEMENT_OP_WORDS[m.op]}
                 caption={m.party ? `${MOVEMENT_OP_WORDS[m.op]} · ${FUNDS.find((f) => f.id === m.fund)?.name}` : FUNDS.find((f) => f.id === m.fund)?.name}
                 value={filsToMoneyString(m.amount)}
-                mode="detailed"
                 direction={m.type === 'in' ? 'in' : 'out'}
                 /* 78د: التاريخ وحده في الصف — الوقت تفصيل في ورقة
                     الحركة عند الضغط (كان whenLine يلحمهما معاً). */

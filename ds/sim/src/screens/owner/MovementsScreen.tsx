@@ -83,7 +83,7 @@ export function MovementsScreen() {
             <div className="sim-mov-head" role="heading" aria-level={2}>
               {/* R3/الفحص 21: تاريخ رأس المجموعة معزول LTR (عنصري أنا). */}
               <span className="sim-mov-head__date"><IsolatedText text={dateDisplay(group.date) ?? group.date} /></span>
-              <Money className="sim-mov-head__sum" mode="detailed" value={filsToMoneyString(groupNet(group.list))} />
+              <Money className="sim-mov-head__sum" value={filsToMoneyString(groupNet(group.list))} />
             </div>
             {/* أ.4 (75أ): الصفوف أبناء السطح مباشرة — density="list"
                 يرسم الخط الرفيع بين كل صفين متجاورين من المكتبة، يبدأ
@@ -104,7 +104,6 @@ export function MovementsScreen() {
                     to={FUNDS.find((f) => f.id === m.to)?.name ?? '—'}
                     caption={m.note || MOVEMENT_OP_WORDS[m.op]}
                     value={filsToMoneyString(m.amount)}
-                    mode="detailed"
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
                   />
                 ) : (
@@ -113,7 +112,6 @@ export function MovementsScreen() {
                     label={m.party ?? m.note ?? MOVEMENT_OP_WORDS[m.op]}
                     caption={FUNDS.find((f) => f.id === m.fund)?.name}
                     value={filsToMoneyString(m.amount)}
-                    mode="detailed"
                     direction={m.type === 'in' ? 'in' : 'out'}
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
                   />

@@ -214,8 +214,8 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const againstRows = document.querySelectorAll('#finance-against-you .mds-balance-row');
     expect(forYouRows.length).toBe(3); // د1 سلمى، د2 أبو محمد، د5 خالد
     expect(againstRows.length).toBe(4); // د3 الخطيب، د6 أم جهاد، د7 سامر، د8 أبو محمد
-    // أ.3: الدفع الجزئي وحده يحمل نصه — د1 «دُفع 35.000 من 80.000 د» (79ز:
-    // ثلاث خانات عشرية دائماً)، والصفر (د2) بلا سطر دفع.
+    // أ.3: الدفع الجزئي وحده يحمل نصه — د1 «دُفع 35.000 من 80.000 د»
+    //  (79ز: الشكل الواحد بثلاث خانات دائماً)، والصفر (د2) بلا سطر دفع.
     expect(forYouRows[0]!.textContent).toContain('دُفع 35.000 من 80.000 د');
     expect(forYouRows[1]!.textContent).not.toContain('دُفع');
     expect(forYouRows[1]!.textContent).toContain('متأخر');
@@ -254,7 +254,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('بيع أو طلب')).toBeTruthy();
   });
 
-  test('صدق المبالغ (79ز): مربعا «لك» و«عليك» بثلاث خانات عشرية وفاصل آلاف من قاعدة Money نفسها', async () => {
+  test('صدق المبالغ (79ز/ف2): مربعا «لك» و«عليك» من قاعدة Money نفسها — الشكل الواحد بثلاث خانات وفاصل آلاف دائماً', async () => {
     await enterOwner();
     await press(screen.getAllByText('المالية')[0]!);
     await settleTransition();
@@ -262,13 +262,14 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const forYouTile = tiles.find((el) => el.textContent?.startsWith('لك'))!;
     const againstTile = tiles.find((el) => el.textContent?.startsWith('عليك'))!;
     // القيم الحقيقية من البيانات: لك 82,500 فلساً (82.500 د) وعليك
-    // 1,472,000 فلساً = 1,472.000 د لا 1.472 — والقرار 79(ز) (يعدّل
-    // القرار 25): كل مبلغ بثلاث خانات عشرية وفاصل آلاف دائماً عبر
-    // منسّق المكتبة نفسه في وضع detailed. المنسّق هو الحكم هنا: لو
-    // انفصل مسار المحاكاة عن المكتبة (فلوس بلا تجميع، أو تجميع بلا
-    // الخانات الثلاث، أو «1472» خاماً) انكسر هذا الاختبار.
+    // 1,472,000 فلساً = 1,472.000 د لا 1.472 — والشكل الواحد (79ز/ف2):
+    // كل مبلغ بثلاث خانات عشرية وفاصل آلاف دائماً عبر منسّق المكتبة
+    // formatMoney وحده («1,472.000» لا «1,472» التي رآها المالك).
+    // المنسّق هو الحكم هنا: لو انفصل مسار المحاكاة عن المكتبة (فلوس
+    // بلا تجميع، أو تجميع بلا قاعدة الفلوس، أو «1472» خاماً بلا فاصلة،
+    // أو خانات ناقصة) انكسر هذا الاختبار.
     const viaMoney = (fils: number) => {
-      const r = formatMoney(filsToMoneyString(fils), { mode: 'detailed', texts: getMoneyTexts() });
+      const r = formatMoney(filsToMoneyString(fils), { texts: getMoneyTexts() });
       return `${r.sign}${r.int}${r.frac}`;
     };
     expect(viaMoney(82_500)).toBe('82.500');
@@ -609,10 +610,10 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(moneyText(271250)).toBe('271.250');
     // صدق المبالغ: moneyText يفوّض لمنسّق المكتبة — والسالب عندهم إشارة
     // الطرح الحقيقية U+2212 (الموجز §8) لا شرطة الآلة الكاتبة.
-    expect(moneyText(-3000)).toBe('−3');
+    expect(moneyText(-3000)).toBe('−3.000');
     // R2-A8: الآلاف بفاصلة كمنسق المكتبة formatMoney وmoneyD — قاعدة واحدة.
     expect(moneyText(1055500)).toBe('1,055.500');
-    expect(moneyText(1472000)).toBe('1,472');
+    expect(moneyText(1472000)).toBe('1,472.000');
     expect(marketCount({ listings: [] } as unknown as Parameters<typeof marketCount>[0])).toBe(0);
   });
 });

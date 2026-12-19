@@ -36,10 +36,11 @@ export interface MoneyProps extends HTMLAttributes<HTMLSpanElement> {
     flow?: MoneyFlow;
     /** Debt form: forYou → «لك …», againstYou → «عليك …» (BRIEF 8). */
     debt?: DebtSide;
-    /** MANAGE §3.1 ن-خ12 (ب1): `compact` (default) = the brief's own
-     *  behaviour — fils only when non-zero; `detailed` = 3 decimals
-     *  ALWAYS («1,250.000»). */
-    mode?: 'compact' | 'detailed';
+    /** 79(ز) / ف2 (MICRO-POLISH-R2-1.0): the shape is ONE — every amount
+    *  carries three decimal places and the western thousands separator
+    *  ALWAYS («9.000 د», «1,472.000 د»). The old `mode` prop
+    *  ('compact' | 'detailed', القرار 25) is REPEALED — there is no
+    *  second shape to choose; formatMoney owns the one rule. */
     /** MANAGE §3.1 ن-خ13 (د4): the money direction with its colors —
      *  `in` renders «+» in role.money-in (ن-ر6, the status-done green),
      *  `out` renders «−» in text-primary (the ordinary color — an
