@@ -375,14 +375,17 @@ describe('QuickActions category mark (decision 55 — M-01/M-02)', () => {
   it('rows=2: the section icon rides the K6 circle — the shared disc + the 32 forced', () => {
     // ds-dup: تشريح الدائرة مرة واحدة في base.css (.mds-mark-circle) — دائرة
     // K6 نفسها التي تركبها علامة EmptyState (القرار 55: «الدائرة نفسها»)؛
-    // هنا يبقى حبر زوج K6 (لأن قاعدة أيقونة العمليات تُحمَّل بعده وتحمل
-    // brand-text) والأيقونة 32 المفروضة وحدهما.
+    // ودائرة K6 للفراغ تحتفظ بزوج الإشارة (base.css أدناه)، أما دائرة
+    // القسم فيقررها 75(ز): خلفية brand-selected-bg وحبر brand-text —
+    // «التراكوتا إشارة، و16 دائرة قسْم ليست 16 نداء انتباه» (يغلق
+    // البند 124/150 بلا استثناء للفحص 34). القاعدة هنا بصفّين فوق
+    // .mds-mark-circle فتتغلب على خلفيته وحبره معاً للأقسام وحدهم.
     const baseCss = readFileSync(join(__dirname, '../../base.css'), 'utf8');
     expect(baseCss).toMatch(
       /\.mds-mark-circle\s*\{[^}]*var\(--mds-size-empty-mark\)[^}]*var\(--mds-color-brand-signal-tint\)[^}]*var\(--mds-color-brand-signal-text\)/,
     );
     expect(css).toMatch(
-      /\.mds-quick-actions-grid--rows-2 \.mds-quick-actions-tile-icon\s*\{[^}]*var\(--mds-color-brand-signal-text\)/,
+      /\.mds-quick-actions-grid--rows-2 \.mds-quick-actions-tile-icon\s*\{[^}]*var\(--mds-color-brand-selected-bg\)[^}]*var\(--mds-color-brand-text\)/,
     );
     expect(css).toMatch(
       /\.mds-quick-actions-grid--rows-2 \.mds-quick-actions-tile-icon svg\s*\{[^}]*var\(--mds-size-category-icon\)/,
