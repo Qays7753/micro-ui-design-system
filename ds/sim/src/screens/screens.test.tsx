@@ -94,19 +94,23 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('مصروف')).toBeTruthy();
     expect(screen.getByText('إيداع وسحب')).toBeTruthy();
     expect(screen.queryByText('بيع أو طلب')).toBeNull(); // تسمية الصف القديمة رحلت
-    // رصيدك (و-1): المقياس number-lg بالكلي، وسطر نقد·حساب عبر Money،
-    // وصفّا المستحقات والالتزامات — بلا مبالغ في العناوين (ف-ت6).
-    // المقياس يفصل الكسور («595» أبيض + «.500» ثانوي 23.8) — نتحقق من الجزأين.
+    // القرار 75 (ج.1): «رصيدك» خليتا P3 — «في الصناديق» (الإجمالي مع
+    //  سطر «3 صناديق») و«لك وعليك» (مستحقاتك مع سطر «متأخر واحد») —
+    //  المقياس يفصل الكسور، وبلا صفوف مستحقات (حُذفت — ما يحتاج قراراً
+    //  منها في «يحتاجك»)، وبلا أسماء صناديق بعد اليوم.
     expect(screen.getAllByText(/^595$/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/\.500$/).length).toBeGreaterThanOrEqual(1);
-    // جولة ف-خ2: بلا تسمية تحت المقياس — و-1 (وصفة رصيدك) بلا تسمية،
-    // وعنوان القسم «رصيدك» يسمّي الرقم — التسمية كانت زوج نص تاسعًا (ف-خ2).
+    expect(screen.getByText('في الصناديق')).toBeTruthy();
+    expect(screen.getByText('لك وعليك')).toBeTruthy();
+    expect(screen.getByText('3 صناديق')).toBeTruthy();
+    expect(screen.getByText('متأخر واحد')).toBeTruthy();
+    expect(screen.queryByText('المستحقات لك')).toBeNull();
+    expect(screen.queryByText('الالتزامات عليك')).toBeNull();
     expect(screen.queryByText('إجمالي الصناديق')).toBeNull();
-    expect(screen.getByText('درج الكاش')).toBeTruthy();
-    expect(screen.getByText('الحساب')).toBeTruthy();
-    expect(screen.getByText('المستحقات لك')).toBeTruthy();
-    expect(screen.getByText('الالتزامات عليك')).toBeTruthy();
-    expect(screen.queryByText(/المستحقات لك 82\.500/)).toBeNull(); // ف-ت6
+    // بطاقة الموقف (و-1) صارت مرئية في البذرة نفسها — المحفظة −3 د
+    //  (75ج: فُصلت عن الحساب) فصندوق معروف بالسالب (مانج: w.negative_box).
+    expect(screen.getByText('أصبح رصيدك بالسالب، قد تكون هناك عملية غير مسجّلة')).toBeTruthy();
+    expect(screen.getByText('ابدأ المطابقة')).toBeTruthy();
     // ق2: البلاطات محذوفة من هذه الشاشة — لا آثار لها.
     expect(screen.queryByText('في الصناديق الآن')).toBeNull();
     expect(screen.queryByText('عروض')).toBeNull();
@@ -127,6 +131,26 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getAllByText(/أبو محمد \(بقالة النور\)/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/مستحق سابق · منذ يومين/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('طلبات اليوم والغد')).toBeTruthy();
+    // القرار 75 (ج.2): سطح واحد بعنوانين فرعيين — «اليوم» بالتراكوتا
+    //  (القرار 21) و«غداً» بلون النص الثانوي، حتى 3 صفوف لكل يوم
+    //  (بذرتها: 1175 و1210 اليوم، و1192 و1198 غداً).
+    const todayGroup = body.querySelector('.sim-day-group--today');
+    expect(todayGroup?.textContent).toBe('اليوم');
+    const groupsSurface = todayGroup?.closest('.mds-surface--list');
+    expect(groupsSurface).toBeTruthy();
+    expect(groupsSurface?.querySelectorAll('.sim-day-group').length).toBe(2);
+    expect(groupsSurface?.textContent).toContain('غداً');
+    const dayRows = [...(groupsSurface?.querySelectorAll(':scope > .mds-order-row') ?? [])];
+    expect(dayRows.length).toBe(4);
+    // الترتيب (المرجع اقتراح #1): ما ينتظر قراراً قبل ما يُقرأ —
+    //  «يحتاجك» و«المتأخرة» قبل «رصيدك» قبل «طلبات اليوم والغد».
+    const labels = [...body.querySelectorAll('.mds-section-header')].map((h) => h.textContent ?? '');
+    const needsIdx = labels.findIndex((l) => l.includes('يحتاجك'));
+    const balanceIdx = labels.findIndex((l) => l.includes('رصيدك'));
+    const todayOrdersIdx = labels.findIndex((l) => l.includes('طلبات اليوم والغد'));
+    expect(needsIdx).toBeGreaterThanOrEqual(0);
+    expect(balanceIdx).toBeGreaterThan(needsIdx);
+    expect(todayOrdersIdx).toBeGreaterThan(balanceIdx);
     // «الطلبات المتأخرة» (الطلبات لا المستحقات) — بها طلب متأخر إن وجد.
     await press(screen.getAllByText('الكل')[0]!);
     // ورقة «كل ما يحتاجك» ببطاقاتها الحقيقية: 1172 (بانتظار التحصيل)

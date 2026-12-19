@@ -671,14 +671,45 @@ body {
 
 /* القرار 75 (أ.2/ج.1): خلايا P3 — عمودان بفجوة layout.tile-gap داخل سطح
    واحد (المعيار P3: الخلايا ليست أسطحاً، والمحاذاة من البداية) —
-   تُستعمل لخليتي «لك وعليك» في المالية وخليتي «رصيدك» في الرئيسية. */
+   تُستعمل لخليتي «لك وعليك» في المالية وخليتي «رصيدك» في الرئيسية.
+   ضمان الرقم غير المقصوص (سابقة DebtSummary §2.5 ق1): حين لا يتسع
+   الرقم في نصيبه يلتف الشبك كله إلى صفوف — الرقم نفسه لا يُقص أبداً
+   (فليكس مع التفاف وأرضية fit-content للخلية). */
 .sim-p3-cells {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
   gap: var(--mds-layout-tile-gap);
-  align-items: start;
+  align-items: flex-start;
   /* المعيار P3: المحاذاة من البداية لا من المنتصف */
-  justify-items: start;
+  justify-content: flex-start;
+}
+
+.sim-p3-cells > * {
+  flex: 1 1 auto;
+  min-width: fit-content;
+  max-width: 100%;
+}
+
+/* القرار 75 (ج.2): عنصرا «اليوم» و«غداً» داخل السطح — الرباعية
+   type.label (الصنف المشترك من المكتبة) بلون text-secondary، و«اليوم»
+   بالتراكوتا (القرار 21)؛ حشوته من رموز المسافات وحشوة الصف، والعنصر
+   ليس صفاً (بلا data-ds-row) فلا فاصل يرسم حوله (75أ: «لا خطوط حول
+   عنوان فرعي بين مجموعتين»). */
+.sim-day-group {
+  color: var(--mds-color-text-secondary);
+  padding: var(--mds-space-8) var(--mds-layout-row-padding-inline) var(--mds-space-4);
+}
+
+.sim-day-group--today {
+  color: var(--mds-color-brand-signal-text);
+}
+
+/* القرار 75 (ج.2 — اقتراح المرجع #2): سطر «طلبات اليوم والغد» الفارغ
+   الواحد — سطر هادئ بلون النص الثانوي، لا EmptyState كبير. */
+.sim-quiet-line {
+  color: var(--mds-color-text-secondary);
+  padding: var(--mds-space-4) var(--mds-layout-row-padding-inline);
 }
 
 /* و-2 (جولة ف-خ2): المجموعات الزمنية في «الحركات» — العنوان المثبت
