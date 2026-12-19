@@ -30,6 +30,14 @@
    fit-content track keeps its cap untouched. */
 .mds-ledger-row--with-mark {
   grid-template-columns: auto minmax(0, 1fr) fit-content(calc(50% - var(--mds-layout-row-gap)));
+  /* القرار 75(أ): the divider lead this row hands its list surface —
+     the line starts after the 44 mark + its gap (the row-divider-inset
+     token pair's mark value), at the text's own start. The bare row
+     hands 0 (the Surface rule's fallback): its line starts at its own
+     text. */
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)
+  );
 }
 
 .mds-ledger-row--pressed {

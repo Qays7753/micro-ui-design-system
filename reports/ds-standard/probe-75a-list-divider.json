@@ -1,0 +1,1018 @@
+{
+  "target": "ds-lab standalone / القرار 75(أ) الخط الداخلي + (ب) المسافة 8",
+  "engines": {
+    "chromium": {
+      "font-100%": {
+        "pass": true,
+        "problems": [],
+        "raw": {
+          "surfaces": 7,
+          "lists": [
+            {
+              "rows": 3,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedFirstInset": 72
+            },
+            {
+              "rows": 3,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 48,
+                  "lineStartEdge": 295,
+                  "textStartEdge": 295,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 48,
+                  "lineStartEdge": 295,
+                  "textStartEdge": 295,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedFirstInset": 48
+            },
+            {
+              "rows": 3,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 16,
+                  "lineStartEdge": 327,
+                  "textStartEdge": 327,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 16,
+                  "lineStartEdge": 327,
+                  "textStartEdge": 327,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedFirstInset": 16
+            },
+            {
+              "rows": 4,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 48,
+                  "lineStartEdge": 295,
+                  "textStartEdge": 295,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 16,
+                  "lineStartEdge": 327,
+                  "textStartEdge": 327,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedPerRow": [
+                null,
+                48,
+                16,
+                72
+              ]
+            },
+            {
+              "rows": 4,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false
+            },
+            {
+              "rows": 1,
+              "lines": [
+                {
+                  "present": false
+                }
+              ],
+              "firstRowHasLine": false
+            },
+            {
+              "rows": 2,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedFirstInset": null
+            }
+          ],
+          "sectionGap": 8,
+          "subHeader": {
+            "rows": 4,
+            "rowAfterHeaderHasLine": false
+          },
+          "regularSurface": [
+            [
+              false,
+              false
+            ]
+          ]
+        }
+      },
+      "font-200%": {
+        "pass": true,
+        "problems": [],
+        "raw": {
+          "surfaces": 7,
+          "lists": [
+            {
+              "rows": 3,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedFirstInset": 72
+            },
+            {
+              "rows": 3,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 48,
+                  "lineStartEdge": 295,
+                  "textStartEdge": 295,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 48,
+                  "lineStartEdge": 295,
+                  "textStartEdge": 295,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedFirstInset": 48
+            },
+            {
+              "rows": 3,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 16,
+                  "lineStartEdge": 327,
+                  "textStartEdge": 327,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 16,
+                  "lineStartEdge": 327,
+                  "textStartEdge": 327,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedFirstInset": 16
+            },
+            {
+              "rows": 4,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 48,
+                  "lineStartEdge": 295,
+                  "textStartEdge": 295,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 16,
+                  "lineStartEdge": 327,
+                  "textStartEdge": 327,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedPerRow": [
+                null,
+                48,
+                16,
+                72
+              ]
+            },
+            {
+              "rows": 4,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false
+            },
+            {
+              "rows": 1,
+              "lines": [
+                {
+                  "present": false
+                }
+              ],
+              "firstRowHasLine": false
+            },
+            {
+              "rows": 2,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedFirstInset": null
+            }
+          ],
+          "sectionGap": 8,
+          "subHeader": {
+            "rows": 4,
+            "rowAfterHeaderHasLine": false
+          },
+          "regularSurface": [
+            [
+              false,
+              false
+            ]
+          ]
+        }
+      }
+    },
+    "webkit": {
+      "font-100%": {
+        "pass": true,
+        "problems": [],
+        "raw": {
+          "surfaces": 7,
+          "lists": [
+            {
+              "rows": 3,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedFirstInset": 72
+            },
+            {
+              "rows": 3,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 48,
+                  "lineStartEdge": 295,
+                  "textStartEdge": 295,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 48,
+                  "lineStartEdge": 295,
+                  "textStartEdge": 295,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedFirstInset": 48
+            },
+            {
+              "rows": 3,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 16,
+                  "lineStartEdge": 327,
+                  "textStartEdge": 327,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 16,
+                  "lineStartEdge": 327,
+                  "textStartEdge": 327,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedFirstInset": 16
+            },
+            {
+              "rows": 4,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 48,
+                  "lineStartEdge": 295,
+                  "textStartEdge": 295,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 16,
+                  "lineStartEdge": 327,
+                  "textStartEdge": 327,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedPerRow": [
+                null,
+                48,
+                16,
+                72
+              ]
+            },
+            {
+              "rows": 4,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false
+            },
+            {
+              "rows": 1,
+              "lines": [
+                {
+                  "present": false
+                }
+              ],
+              "firstRowHasLine": false
+            },
+            {
+              "rows": 2,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedFirstInset": null
+            }
+          ],
+          "sectionGap": 8,
+          "subHeader": {
+            "rows": 4,
+            "rowAfterHeaderHasLine": false
+          },
+          "regularSurface": [
+            [
+              false,
+              false
+            ]
+          ]
+        }
+      },
+      "font-200%": {
+        "pass": true,
+        "problems": [],
+        "raw": {
+          "surfaces": 7,
+          "lists": [
+            {
+              "rows": 3,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedFirstInset": 72
+            },
+            {
+              "rows": 3,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 48,
+                  "lineStartEdge": 295,
+                  "textStartEdge": 295,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 48,
+                  "lineStartEdge": 295,
+                  "textStartEdge": 295,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedFirstInset": 48
+            },
+            {
+              "rows": 3,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 16,
+                  "lineStartEdge": 327,
+                  "textStartEdge": 327,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 16,
+                  "lineStartEdge": 327,
+                  "textStartEdge": 327,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedFirstInset": 16
+            },
+            {
+              "rows": 4,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 48,
+                  "lineStartEdge": 295,
+                  "textStartEdge": 295,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 16,
+                  "lineStartEdge": 327,
+                  "textStartEdge": 327,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedPerRow": [
+                null,
+                48,
+                16,
+                72
+              ]
+            },
+            {
+              "rows": 4,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                },
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false
+            },
+            {
+              "rows": 1,
+              "lines": [
+                {
+                  "present": false
+                }
+              ],
+              "firstRowHasLine": false
+            },
+            {
+              "rows": 2,
+              "lines": [
+                {
+                  "present": false
+                },
+                {
+                  "present": true,
+                  "borderTop": "1px",
+                  "borderColor": "rgb(227, 231, 234)",
+                  "startInset": 72,
+                  "lineStartEdge": 271,
+                  "textStartEdge": 271,
+                  "lineEndEdge": 33,
+                  "rowLeftPlusPadding": 33,
+                  "topAtRowTop": true,
+                  "insetBlock": "0px",
+                  "boundaryGap": 0
+                }
+              ],
+              "firstRowHasLine": false,
+              "expectedFirstInset": null
+            }
+          ],
+          "sectionGap": 8,
+          "subHeader": {
+            "rows": 4,
+            "rowAfterHeaderHasLine": false
+          },
+          "regularSurface": [
+            [
+              false,
+              false
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "pass": true
+}

@@ -9475,6 +9475,10 @@ function Qe({
   const M = [
     "mds-object-row",
     Gn(e) ? "mds-object-row--icon" : "",
+    /* القرار 75(أ): the mark-lead variant rides its own class so the
+       list divider's lead (44 + gap) can follow it in CSS — the icon
+       lead already had one (--icon). */
+    typeof e == "string" ? "mds-object-row--mark" : "",
     k ? "mds-object-row--pressed" : "",
     u ? "mds-object-row--landed" : "",
     d ? "mds-object-row--current" : "",
@@ -9494,6 +9498,7 @@ function Qe({
       ...y ? A : {},
       "aria-current": d ? "true" : void 0,
       "data-ds-check": "object-row",
+      "data-ds-row": "",
       ...st({ id: x, landed: u, presence: f }),
       onAnimationEnd: ot(g),
       ...v,
@@ -14420,6 +14425,10 @@ function Xu({
     y ? "mds-object-row--pressed" : "",
     p ? "mds-object-row--disabled" : "",
     "mds-movement-row--" + r,
+    /* القرار 75(أ): the mark lead rides its own class so the list
+       divider's lead (44 + gap) can follow it in CSS; the bare icon
+       lead is the default. */
+    i !== void 0 ? "mds-movement-row--with-mark" : "",
     w
   ].filter(Boolean).join(" "), S = [
     l(r === "out" ? "sr.movementRowOut" : "sr.movementRowIn"),
@@ -14439,6 +14448,7 @@ function Xu({
       disabled: p,
       "aria-label": S,
       "data-ds-check": "movement-row",
+      "data-ds-row": "",
       ...M,
       ...st({ id: N, landed: u, presence: f }),
       onAnimationEnd: ot(g),
@@ -14511,6 +14521,10 @@ function Ku({
     "mds-object-row",
     k ? "mds-object-row--pressed" : "",
     b ? "mds-object-row--disabled" : "",
+    /* القرار 75(أ): the mark lead rides its own class so the list
+       divider's lead (44 + gap) can follow it in CSS; the bare icon
+       lead is the default. */
+    i !== void 0 ? "mds-transfer-row--with-mark" : "",
     p
   ].filter(Boolean).join(" "), M = [
     l("sr.transferFrom", { from: e, to: n }),
@@ -14529,6 +14543,7 @@ function Ku({
       disabled: b,
       "aria-label": M,
       "data-ds-check": "transfer-row",
+      "data-ds-row": "",
       ...A,
       ...st({ id: x, landed: m, presence: h }),
       onAnimationEnd: ot(f),
@@ -18013,8 +18028,17 @@ function fp({
       ref: w,
       id: p,
       style: x,
-      className: ["mds-order-row", v ? "mds-order-row--pressed" : "", b].filter(Boolean).join(" "),
+      className: [
+        "mds-order-row",
+        /* القرار 75(أ): the cover lead (64 EntityMark, MARKET 2.1.9 B3)
+           rides its own class so the list divider's lead can follow it
+           in CSS; the bare text-start row stays the default. */
+        s ? "mds-order-row--cover" : "",
+        v ? "mds-order-row--pressed" : "",
+        b
+      ].filter(Boolean).join(" "),
       "data-ds-check": "order-row",
+      "data-ds-row": "",
       ...N,
       children: [
         r ? /* @__PURE__ */ t("span", { className: "mds-order-row-attention", "aria-hidden": "true", "data-ds-exempt": "" }) : null,
@@ -18433,6 +18457,7 @@ function yp({
         o
       ].filter(Boolean).join(" "),
       "data-ds-check": "ledger-row",
+      "data-ds-row": "",
       ...h,
       ...g,
       children: [
@@ -18496,6 +18521,7 @@ function Np({
       style: h,
       className: ["mds-balance-row", "mds-balance-row--sentence", b ? "mds-balance-row--pressed" : "", m].filter(Boolean).join(" "),
       "data-ds-check": "balance-row",
+      "data-ds-row": "",
       ...g,
       ...p,
       children: /* @__PURE__ */ c("span", { className: "mds-balance-row-sentence mds-type-body", children: [
@@ -18519,6 +18545,7 @@ function Np({
         m
       ].filter(Boolean).join(" "),
       "data-ds-check": "balance-row",
+      "data-ds-row": "",
       ...g,
       ...p,
       children: [
@@ -19319,6 +19346,7 @@ function jp({
     "div",
     {
       "data-ds-check": "line-item-row",
+      "data-ds-row": "",
       ref: g,
       id: h,
       style: f,

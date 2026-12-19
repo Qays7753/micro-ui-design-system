@@ -63,6 +63,46 @@
   padding-inline: 0;
 }
 
+/* القرار 75(أ) — الخط الشعري الداخلي: between the rows of a LIST
+   surface ALONE (One UI/HIG's own group divider): border.hairline in
+   color.line-table, drawn by the SECOND row of every consecutive ROW
+   pair — so nothing sits above the first row, nothing after the last
+   (no line belongs to a lone row), and nothing anywhere else: cards
+   keep their border+spacing separation, non-row children (a group's
+   sub-header, a well) never draw one, and regular surfaces stay
+   untouched. The line starts AFTER the row's lead — at the TEXT's own
+   start (layout.row-padding-inline + the lead's width + its gap) and
+   never under the mark/icon: each row KNOWS its own lead and carries
+   --mds-row-divider-lead itself (the row-divider-inset token pair
+   44/20 is the lead's width half; the rows compose it with row-gap —
+   mark rows calc(inset-44 + gap), icon rows calc(inset-20 + gap),
+   bare rows 0). The line ends at the row's content end (one
+   row-padding-inline short of the edge) — content to content, never
+   edge to edge, so the surface still reads as ONE group. ::before
+   paints the line: no DOM node, so row FLIP measuring never sees it;
+   the paint rides above the pressed background (surface-pressed), and
+   inset-inline-start flips with the direction (RTL native). */
+.mds-surface--list > [data-ds-row] + [data-ds-row] {
+  /* The ::before's containing block — every row that draws a divider
+     gets it (rows have no absolutely positioned children of their
+     own; the rows that DO — OrderRow — already carry it). */
+  position: relative;
+}
+
+.mds-surface--list > [data-ds-row] + [data-ds-row]::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(
+    var(--mds-layout-row-padding-inline) + var(--mds-row-divider-lead, 0px)
+  );
+  inline-size: calc(
+    100% - 2 * var(--mds-layout-row-padding-inline) - var(--mds-row-divider-lead, 0px)
+  );
+  border-top: var(--mds-border-hairline) solid var(--mds-color-line-table);
+  pointer-events: none;
+}
+
 /* Header: the optional title-card + one action (9.2, 23.21). */
 .mds-surface-header {
   display: flex;
