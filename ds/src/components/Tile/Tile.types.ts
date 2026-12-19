@@ -52,6 +52,26 @@ export interface TileProps {
    *  bottom-start (the third), end = bottom-end (the fourth). The
    *  two-tile row keeps start/end on its two ends as before. */
   tone?: 'start' | 'start-end' | 'end-start' | 'end';
+  /** القرار 78(ب) (19/12/2026، بعد مراجعة 0.17.5 على هاتف المالك):
+   *  the distinctive corner by POSITION — the whole grid reads as ONE
+   *  big square with four OUTER rounded corners like the logo, and the
+   *  inner seam corners stay ordinary. `corner` OVERRIDES `tone`
+   *  whenever it is passed:
+   *  - `'auto'` — the position rules of `.mds-tile-grid` derive the
+   *    corner automatically: in the 2-column grid the first tile takes
+   *    the top-start corner, the second the top-end (when it is not
+   *    also the last), and the LAST row takes its true outer corners by
+   *    the count's parity; in the single column (the big-font stack,
+   *    خط 200%) the first takes أعلى اليمين, the last أسفل اليسار and
+   *    everything between carries NO distinctive corner. Outside a
+   *    `.mds-tile-grid` the auto mode finds no position — no
+   *    distinctive corner (the explicit values are the escape).
+   *  - `'start' | 'start-end' | 'end-start' | 'end'` — the explicit
+   *    physical corner (same semantics as tone) for grids the library
+   *    cannot read.
+   *  - `'none'` — no distinctive corner at all (the base radius alone).
+   *  The old manual `tone` stays untouched for hosts that pass it. */
+  corner?: 'auto' | 'start' | 'start-end' | 'end-start' | 'end' | 'none';
   /** البند 152 (تطبيق 75ج أ.1): the fourth cell when boxes are three is
    *  an ACTION («تحويل») — a tile that reads nothing. valueSlot="none"
    *  draws no value slot at all: the missing glyph «—» is a READING

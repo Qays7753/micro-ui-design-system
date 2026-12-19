@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""مسبار جولة التصليح 8 — بلاطة AskButton بشكل MAIN-SCREENS-1.1 في المكتبة.
+"""مسبار جولة التصليح 8 — علامة AskButton بشكل MAIN-SCREENS-1.1 في المكتبة.
 
 النموذج المؤقت في المحاكاة (ds/sim/src/motion/askButton) دخل المكتبة
-بنفس الأسماء والخصائص (سجل النقل في REPORT-MOTION): البلاطة المرئية 40
-(size.bar-button) بحد hairline وradius.md داخل منطقة لمس 48 فعلية،
-والرمز 24، ونقطة غير المقروء في مركز الرمز، والكبسولة بتسمية «اسأل»،
-والدعوة ح41 (انتظار الهدوء ثم اللعب مرة واحدة).
+بنفس الأسماء والخصائص (سجل النقل في REPORT-MOTION)، ثم قرر المالك 78(أ)
+(19/12/2026، بعد مراجعة 0.17.5 على هاتفه) أن العلامة المرئية هي شعار
+مايكرو **وحده** بلا مربع ولا خلفية ولا حد، يملأ مربع زر الإشعارات
+المجاور نفسه (size.bar-button 40) داخل منطقة لمس 48 فعلية — تحديث
+توقّع لا إرخاء: القياسات كما صارمة كما كانت (المنطقة والوجه والملء
+والنقطة والدعوة كلها مفحوصة).
 
-المسبار يقيس حديقة المختبر الحية على المحركين: هندسة البلاطة والمنطقة،
-والتسمية داخل الكبسولة، ومركز النقطة على مركز الرمز، واسم قارئ الشاشة،
-ومسار الدعوة كاملًا (سلّح ← انتظار ← لعب ← نهاية).
+المسبار يقيس حديقة المختبر الحية على المحركين: هندسة الوجه والمنطقة،
+وأن الشعار يملأ الوجه كاملا (40)، وشفافية الوجه (بلا خلفية وبلا حد
+وبلا radius)، والتسمية داخل الكبسولة، ومركز النقطة على مركز الشعار،
+واسم قارئ الشاشة، ومسار الدعوة كاملًا (سلّح ← انتظار ← لعب ← نهاية).
 """
 import json
 import os
@@ -132,13 +135,17 @@ def main():
         if abs(f['zoneW'] - 48) > 0.5 or abs(f['zoneH'] - 48) > 0.5:
             problems.append(f"{engine}: the touch zone is {f['zoneW']}×{f['zoneH']}, must be 48×48")
         if abs(f['faceW'] - 40) > 0.5 or abs(f['faceH'] - 40) > 0.5:
-            problems.append(f"{engine}: the tile is {f['faceW']}×{f['faceH']}, must be 40×40")
-        if abs(f['symbol'] - 24) > 0.5:
-            problems.append(f"{engine}: the symbol is {f['symbol']}, must be 24")
-        if f['border'] != '1px rgb(213, 220, 224)':
-            problems.append(f"{engine}: the tile's border is {f['border']}, must be the hairline surface-edge")
-        if f['radius'] != '12px':
-            problems.append(f"{engine}: the tile's radius is {f['radius']}, must be radius.md 12")
+            problems.append(f"{engine}: the frame is {f['faceW']}×{f['faceH']}, must be 40×40 (the bell tile's own box)")
+        # 78أ: the logo FILLS the frame — 40, not the old 24
+        if abs(f['symbol'] - 40) > 0.5:
+            problems.append(f"{engine}: the logo is {f['symbol']}, must fill the 40 box (78أ)")
+        # 78أ: no border, no background, no radius on the face
+        if not f['border'].startswith('0px'):
+            problems.append(f"{engine}: the face paints a border ({f['border']}), must have none (78أ)")
+        if f['radius'] != '0px':
+            problems.append(f"{engine}: the face carries a radius ({f['radius']}), must have none (78أ)")
+        if f['background'] not in ('rgba(0, 0, 0, 0)', 'transparent'):
+            problems.append(f"{engine}: the face paints a background ({f['background']}), must be bare (78أ)")
         if f['name'] != 'اسأل Micro':
             problems.append(f"{engine}: the name is {f['name']!r}, must be «اسأل Micro»")
         if f['unreadName'] != 'اسأل Micro، فيه جواب جديد':

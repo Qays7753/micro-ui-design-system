@@ -6,6 +6,10 @@
  * - Corner radii per grid position (tone): the OUTER corner of the block
  *   is 28 (radius.signature-outer — like the wordmark units), the other
  *   three 8. start = top-start corner is outer; end = bottom-end corner.
+ *   القرار 78(ب): `corner` derives the distinctive corner by POSITION —
+ *   'auto' reads it from the .mds-tile-grid position rules, the explicit
+ *   values name the physical corner, 'none' drops it — and overrides the
+ *   manual tone whenever passed.
  * - Header at the TOP: icon 20 text-secondary bare + 8 + label 14/20/500
  *   text-secondary; attention dot 8 status-waiting-fg at the line's end
  *   with a screen-reader text (23.17).
@@ -37,6 +41,7 @@ export function Tile({
   trailing,
   draft,
   tone = 'start',
+  corner,
   landed,
   onLandedEnd,
   onPress,
@@ -93,7 +98,11 @@ export function Tile({
         : v;
   const classes = [
     'mds-tile',
-    `mds-tile--${tone}`,
+    /* القرار 78(ب): `corner` OVERRIDES `tone` — with a corner passed
+     * the manual tone class never rides (the position rules of the
+     * grid, or the explicit corner below, own the radius alone); with
+     * no corner the manual `tone` keeps today's behavior untouched. */
+    corner === undefined ? `mds-tile--${tone}` : '',
     isPressed ? 'mds-tile--pressed' : '',
     disabled ? 'mds-tile--disabled' : '',
     className,
@@ -110,6 +119,7 @@ export function Tile({
       className={classes}
       disabled={disabled}
       data-ds-exempt={disabled ? undefined : ''}
+      {...(corner !== undefined ? { 'data-ds-corner': corner } : {})}
       {...pressProps}
       data-ds-check="tile"
       {...rowMotionAttrs({ landed })}

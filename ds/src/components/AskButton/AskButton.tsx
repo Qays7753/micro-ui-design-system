@@ -1,18 +1,19 @@
 /**
- * AskButton — the Ask Micro bar tile (MAIN-SCREENS-1.1 §1.2 + BRIEF
+ * AskButton — the Ask Micro bar mark (MAIN-SCREENS-1.1 §1.2 + BRIEF
  * 9.1/4.2(1)/23.24(2) + ملحق الحركة 1.1 §2/§3 — the repair round,
  * item 8).
  *
- * - The VISIBLE tile: 40 (size.bar-button — MAIN-SCREENS 7.2 names it
- *   ask-button's alias) of surface with a hairline surface-edge border
- *   and radius-md, riding INSIDE a real 48×48 touch zone (the owner's
- *   2026-12-06 ruling: judge by the ACTUAL touch region — the tile is
- *   40, the zone is 48: padding space-4 × 2).
- * - The Micro symbol at 24 (size.icon-24) in its original module
- *   colors; the 6px unread dot (size.dot-ask) sits in the symbol's
- *   empty CENTER (4.2 — the dot's only mark use).
+ * - القرار 78(أ) (19/12/2026، بعد مراجعة 0.17.5 على هاتف المالك):
+ *   the VISIBLE mark is the Micro LOGO ALONE — no box, no background,
+ *   no border (74أ made the symbol the sole content; 78أ strips the
+ *   interim 40-tile itself). The logo FILLS the adjacent notifications
+ *   tile's own box — size.bar-button (40) — «حجمه المرئي بحجم مربع زر
+ *   الإشعارات المجاور (الشعار يملأ ذلك الصندوق)» — riding INSIDE a real
+ *   48×48 touch zone (the owner's 2026-12-06 ruling: judge by the
+ *   ACTUAL touch region — the mark is 40, the zone is 48: padding
+ *   space-4 × 2). The dot's anchor is the logo's own filled 40 box.
  * - showLabel (§2-2): the capsule — height 40, start padding 8, end
- *   12, the symbol then 8 then «اسأل» in label-strong text-primary;
+ *   12, the logo then 8 then «اسأل» in label-strong text-primary;
  *   never on a bar narrower than 360 (ق2 — measured at mount and on
  *   resize; 200% changes the effective room as much as the width
  *   does). The label FOLDS after the app drops showLabel (§2-3:
@@ -22,9 +23,10 @@
  *   identifies it — replacing «label until the first open» in
  *   MOTION-ADDENDUM 1.1 §2. The option and its fold STAY (a library
  *   capability with its own states/tests); no host arms them anymore.
- * - Press ح02 on the WHOLE tile (scale 0.96 + surface-pressed, the
- *   8px move cancel — usePress); long-press = direct voice recording
- *   (9.1); Enter/Space fire the press too (23.2).
+ * - Press ح02 on the WHOLE zone (the bare logo scales 0.96 + the ROOT
+ *   48-zone flashes surface-pressed, the 8px move cancel — usePress);
+ *   long-press = direct voice recording (9.1); Enter/Space fire the
+ *   press too (23.2).
  * - Screen reader (§2-6, Decision 22): «اسأل مايكرو» and with the
  *   dot «اسأل مايكرو، فيه جواب جديد».
  * - The invite ح41 (§3): with `invite` armed the button waits for the

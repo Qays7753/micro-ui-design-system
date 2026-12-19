@@ -5,6 +5,13 @@
  *    طبقةً خارجة exit-* بمفتاحها المثبّت عبر السياق — محتواها القديم لا
  *    الشاشة الجديدة مرتين — ثم تُحذف بعد نافذة الخروج.
  *  - في بيئة بلا حركات (jsdom الأصلية) تُحذف فورًا فلا يتكرر نصّ.
+ *
+ * «الخيال» (مراجعة هاتف المالك على 0.17.5): انتقالان متتاليان من النوع
+ * نفسه كانا يُبقيان طبقة الدخول عنصراً واحداً بقيمة data-ds-screen نفسها
+ * فلا يعيد المتصفح تشغيل حركة CSS — تُرسم الشاشة الجديدة فوراً تحت نسخة
+ * القديمة الخارجة. الاختبارات أدناه تكسر إن عاد العنصر نفسه عبر تنقلين
+ * (لا حركة معاد تشغيلها)، أو ركدت طبقة الخروج في تعمّق سريع متالٍ، أو
+ * ظهرت طبقة خارجة أصلاً تحت تقليل الحركة (التبديل الفوري).
  */
 import { act, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -92,5 +99,91 @@ describe('M5 — screenPresence (ح08/ح10)', () => {
     });
     expect(document.querySelector('[data-ds-screen="enter-back"]')).toBeTruthy();
     expect(screen.getByTestId('probe').textContent).toBe('finance:أ');
+  });
+});
+
+describe('«الخيال» — الحركتان تبدآن من جديد في كل تنقل (مراجعة الهاتف 0.17.5)', () => {
+  it('تعمّمان أماميان متتاليان: طبقة الدخول عنصر جديد في كل تنقل فتعيد المتصفح تشغيل حركتها', () => {
+    const { rerender } = render(<Harness screenKey="delivery" navKind="forward" label="أ" />);
+    act(() => {
+      rerender(<Harness screenKey="driverDirectory" navKind="forward" label="ب" />);
+    });
+    const first = document.querySelector('[data-ds-screen="enter-forward"]');
+    expect(first).toBeTruthy();
+    act(() => {
+      rerender(<Harness screenKey="driverFile" navKind="forward" label="ج" />);
+    });
+    const second = document.querySelector('[data-ds-screen="enter-forward"]');
+    expect(second).toBeTruthy();
+    // العنصر نفسه بقيمة صفة واحدة = animation-name لم يتغير = لا حركة
+    // تعاد من أول إطار — هذا كان جذر «الخيال».
+    expect(second).not.toBe(first);
+  });
+
+  it('تبويبان متتاليان: طبقة الدخول عنصر جديد كذلك (enter-tab→enter-tab)', () => {
+    const { rerender } = render(<Harness screenKey="market" navKind="tab" label="أ" />);
+    act(() => {
+      rerender(<Harness screenKey="myListings" navKind="tab" label="ب" />);
+    });
+    const first = document.querySelector('[data-ds-screen="enter-tab"]');
+    expect(first).toBeTruthy();
+    act(() => {
+      rerender(<Harness screenKey="savedListings" navKind="tab" label="ج" />);
+    });
+    const second = document.querySelector('[data-ds-screen="enter-tab"]');
+    expect(second).toBeTruthy();
+    expect(second).not.toBe(first);
+  });
+
+  it('تعمّق سريع متالٍ داخل نافذة الخروج: طبقة الخروج عنصر جديد فلا تخرج حركتها من منتصفها', () => {
+    vi.useFakeTimers();
+    (window as { AnimationEvent?: unknown }).AnimationEvent = FakeAnimationEvent;
+    const { rerender } = render(<Harness screenKey="delivery" navKind="forward" label="أ" />);
+    act(() => {
+      rerender(<Harness screenKey="driverDirectory" navKind="forward" label="ب" />);
+    });
+    const firstExit = document.querySelector('[data-ds-screen="exit-forward"]');
+    expect(firstExit).toBeTruthy();
+    act(() => {
+      rerender(<Harness screenKey="driverFile" navKind="forward" label="ج" />);
+    });
+    const secondExit = document.querySelector('[data-ds-screen="exit-forward"]');
+    expect(secondExit).toBeTruthy();
+    expect(secondExit).not.toBe(firstExit);
+    act(() => {
+      vi.advanceTimersByTime(MOTION.screen.forward + 200);
+    });
+    expect(document.querySelector('[data-ds-screen="exit-forward"]')).toBeNull();
+    vi.useRealTimers();
+  });
+
+  it('تقليل الحركة: تبديل فوري — لا طبقة خارجة والصفة idle', () => {
+    const REDUCE_QUERY = '(prefers-reduced-motion: reduce)';
+    const originalMatchMedia = window.matchMedia.bind(window);
+    const fakeMql = {
+      matches: true,
+      media: REDUCE_QUERY,
+      onchange: null,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      dispatchEvent: () => false,
+    } as unknown as MediaQueryList;
+    window.matchMedia = ((q: string) =>
+      q === REDUCE_QUERY ? fakeMql : originalMatchMedia(q)) as typeof window.matchMedia;
+    try {
+      const { rerender } = render(<Harness screenKey="today" navKind="tab" label="أ" />);
+      act(() => {
+        rerender(<Harness screenKey="finance" navKind="tab" label="ب" />);
+      });
+      expect(document.querySelector('[data-ds-screen="exit-tab"]')).toBeNull();
+      expect(document.querySelector('[data-ds-screen="enter-tab"]')).toBeNull();
+      expect(document.querySelector('[data-ds-screen="idle"]')).toBeTruthy();
+      expect(screen.getAllByTestId('probe').length).toBe(1);
+      expect(screen.getByTestId('probe').textContent).toBe('finance:ب');
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
   });
 });

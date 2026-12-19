@@ -227,6 +227,74 @@ describe('Tile boxes-grid contracts (البند 152 — 75ج أ.1)', () => {
     expect(es).toContain('border-end-start-radius: var(--mds-radius-signature-outer)');
   });
 
+  it('القرار 78ب — corner="auto" overrides the manual tone and rides the grid position rules', () => {
+    // The breaking contract: a corner passed rides data-ds-corner and the
+    // manual tone class NEVER rides with it — the position rules of the
+    // library grid own the radius alone.
+    const { container } = render(
+      <div className="mds-tile-grid">
+        <Tile {...base()} corner="auto" />
+        <Tile {...base()} corner="auto" />
+        <Tile {...base()} corner="auto" />
+        <Tile {...base()} corner="auto" />
+      </div>,
+    );
+    const tiles = [...container.querySelectorAll('.mds-tile')];
+    expect(tiles).toHaveLength(4);
+    for (const tile of tiles) {
+      expect(tile.getAttribute('data-ds-corner')).toBe('auto');
+      expect([...tile.classList].some((c) => /^mds-tile--(start|end)/.test(c))).toBe(false);
+    }
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    // the wide 2-column position rules: first top-start, second top-end,
+    // the last row by parity
+    expect(css).toContain(".mds-tile-grid > .mds-tile[data-ds-corner='auto']:first-child");
+    expect(css).toContain(".mds-tile-grid > .mds-tile[data-ds-corner='auto']:nth-child(2):not(:last-child)");
+    expect(css).toContain(".mds-tile-grid > .mds-tile[data-ds-corner='auto']:last-child:nth-child(even):not(:first-child)");
+    expect(css).toContain(".mds-tile-grid > .mds-tile[data-ds-corner='auto']:last-child:nth-child(odd):not(:first-child)");
+    expect(css).toContain(".mds-tile-grid > .mds-tile[data-ds-corner='auto']:nth-last-child(2):nth-child(odd):not(:first-child)");
+  });
+
+  it('القرار 78ب — the single column reads the owner letter: الأولى أعلى اليمين، الأخيرة أسفل اليسار، وما بينهما بلا زاوية', () => {
+    // The stack overrides live INSIDE the container query and AFTER the
+    // wide rules in source order (equal specificity — order decides).
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const autoWide = css.indexOf(".mds-tile-grid > .mds-tile[data-ds-corner='auto']:first-child");
+    expect(autoWide).toBeGreaterThan(-1);
+    const stackAt = css.indexOf('@container (max-width: 13rem)', autoWide);
+    expect(stackAt).toBeGreaterThan(autoWide);
+    const stackTail = css.slice(stackAt);
+    // middle tiles: NO distinctive corner
+    expect(stackTail).toContain(":nth-child(n + 2):not(:last-child):not(:first-child)");
+    // the odd-count last reads bottom-END (أسفل اليسار), never the
+    // 2-column parity's bottom-start
+    expect(stackTail).toContain(':last-child:nth-child(odd):not(:first-child)');
+    expect(stackTail).toContain('border-end-end-radius: var(--mds-radius-signature-outer)');
+    expect(stackTail).toContain('border-end-start-radius: var(--mds-radius-sm)');
+  });
+
+  it('القرار 78ب — the explicit corner values carry the physical corner alone, and none drops it', () => {
+    const { container } = render(
+      <div className="mds-tile-grid">
+        <Tile {...base()} corner="end" />
+        <Tile {...base()} corner="none" />
+      </div>,
+    );
+    const [explicit, none] = [...container.querySelectorAll('.mds-tile')];
+    expect(explicit.getAttribute('data-ds-corner')).toBe('end');
+    expect(explicit.className.includes('mds-tile--end')).toBe(false);
+    expect(none.getAttribute('data-ds-corner')).toBe('none');
+    expect([...none.classList].some((c) => /^mds-tile--(start|end)/.test(c))).toBe(false);
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    for (const value of ['start', 'start-end', 'end-start', 'end']) {
+      const rule = css.match(new RegExp(`\\.mds-tile\\[data-ds-corner='${value}'\\] \\{[^}]*\\}`, 's'))?.[0] ?? '';
+      expect(rule).toContain('var(--mds-radius-signature-outer)');
+    }
+    // 'none' owns no explicit rule — the base radius alone
+    expect(css).not.toContain("[data-ds-corner='none']");
+    expect(none.getAttribute('data-ds-corner')).toBe('none');
+  });
+
   it('the grid clamps its tracks and owns the big-font stack (no host accommodation)', () => {
     const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
     const grid = css.match(/\.mds-tile-grid \{[^}]*\}/s)?.[0] ?? '';

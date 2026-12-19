@@ -1,17 +1,18 @@
 /**
- * AskButton.types.ts — props of the Ask Micro bar tile (MAIN-SCREENS-1.1
+ * AskButton.types.ts — props of the Ask Micro bar mark (MAIN-SCREENS-1.1
  * §1.2 + ملحق الحركة 1.1 §2/§3 — the repair round, item 8).
  *
  * The names and properties are the sim's interim model's OWN contract
  * (ds/sim/src/motion/askButton.tsx — «بنفس الأسماء والخصائص التي ستدخل
  * المكتبة», REPORT-MOTION سجل النقل: the model deletes itself once the
  * library carries this form):
- * - The VISIBLE tile: 40 (size.bar-button — MAIN-SCREENS 7.2: ask-button
- *   is bar-button's alias name) inside a real 48 touch zone; surface
- *   fill, hairline surface-edge border, radius-md; the Micro symbol at
- *   24 in its original colors.
+ * - القرار 78(أ) (19/12/2026، بعد مراجعة 0.17.5 على هاتف المالك): the
+ *   visible mark is the Micro LOGO ALONE — no box, no background, no
+ *   border — filling the adjacent notifications tile's own box:
+ *   size.bar-button (40) inside a real 48 touch zone («حجمه المرئي بحجم
+ *   مربع زر الإشعارات المجاور (الشعار يملأ ذلك الصندوق)»).
  * - showLabel: the «اسأل» capsule (§2-2) — height 40, start padding 8,
- *   end 12, the symbol then 8 then label-strong text-primary; the label
+ *   end 12, the logo then 8 then label-strong text-primary; the label
  *   never rides a bar narrower than 360 (ق2). The APP owns the memory
  *   («showLabel until the first Ask open» — it passes false after).
  * - invite (§3): armed — the button waits for the page's quiet, then
