@@ -379,7 +379,7 @@ export function ListingEditorScreen() {
                     <p key={o.name} className="sim-market-option">
                       <span className="sim-market-option__name">{o.name}</span>
                       {/* R4-49: سعر الخيار بالدينار العشري عبر Money — لا قسمة يدوية. */}
-                      <Money value={o.price} mode="detailed" />
+                      <Money value={o.price} />
                       <button type="button" onClick={() => setOptionSheet(i)}>
                         عدّل
                       </button>

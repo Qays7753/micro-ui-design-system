@@ -7,7 +7,6 @@ import type { MoneyInput } from '../../lib/format-money';
 export interface LedgerCaptionPart {
     readonly money: MoneyInput;
     readonly label?: string;
-    readonly mode?: 'compact' | 'detailed';
 }
 /** The amount object (3.1): value + direction + muted. */
 export interface LedgerAmount {

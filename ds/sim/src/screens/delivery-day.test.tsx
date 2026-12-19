@@ -129,13 +129,13 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     // البطل وقسم القرار: عمر يطلب 3.5 بدل 3 (B-20925 ص2).
     expect(screen.getAllByText('بانتظار قرارك').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('يطلب عمر الزعبي 3.500 د')).toBeTruthy();
-    expect(screen.getByText('بدل 3 د')).toBeTruthy();
+    expect(screen.getByText('بدل 3.000 د')).toBeTruthy();
     // قرار 34 (U3 «يُلزم طرفاً آخر»): الضغط يفتح ورقة تأكيد تسمي المبلغ
     // لا تنفيذاً مباشراً (ConfirmSheet المكتبة هدمي فقط — تركيب Sheet
     // حتى صيغته غير الهدمية؛ DIAGNOSIS-PHONE للوكيل الأول).
     await press(screen.getAllByText('وافق').find((b) => b.closest('button'))!);
     expect(screen.getByText('هل توافق على 3.500 د؟')).toBeTruthy();
-    expect(screen.getByText(/يلتزم عمر الزعبي بالتنفيذ بهذا السعر بدل 3 د/)).toBeTruthy();
+    expect(screen.getByText(/يلتزم عمر الزعبي بالتنفيذ بهذا السعر بدل 3\.000 د/)).toBeTruthy();
     await press(screen.getByRole('button', { name: 'وافق بـ 3.500 د' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
@@ -174,7 +174,7 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
   test('ر-ص12 (قرار 34): «استلمت» في حجوزاتي فوري وToast «تراجع» يعيد صفه', async () => {
     await ownerDelivery();
     // B-20790 مكتمل: سجّل عمر أنه سلّم المبلغ (6 د) ولم يؤكده المالك بعد.
-    expect(screen.getByText('سجّل عمر الزعبي أنه سلّمك 6 د')).toBeTruthy();
+    expect(screen.getByText('سجّل عمر الزعبي أنه سلّمك 6.000 د')).toBeTruthy();
     await press(screen.getAllByText('استلمت').find((b) => b.closest('button'))!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
@@ -185,7 +185,7 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    expect(screen.getByText('سجّل عمر الزعبي أنه سلّمك 6 د')).toBeTruthy();
+    expect(screen.getByText('سجّل عمر الزعبي أنه سلّمك 6.000 د')).toBeTruthy();
   });
 
   test('ر-س3/ر-س4: السائق يوافق على الطلب الجديد بوقت جلب — ثم يستلم ويسلّم (س1→س3→س5)', async () => {

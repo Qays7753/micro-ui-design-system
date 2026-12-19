@@ -516,8 +516,8 @@ export const arBase = {
   'l.age_months': { kind: 'help', text: 'منذ {n} أشهر' },
   'l.age_months_many': { kind: 'help', text: 'منذ {n} شهراً' },
   // MA3 lab labels (the manage options' garden).
-  'lab.modeDetailed': { kind: 'badge', text: 'تفصيلي' },
-  'lab.modeCompact': { kind: 'badge', text: 'مختصر' },
+  'lab.money79zTitle': { kind: 'badge', text: '79ز: الشكل الواحد' },
+  'lab.money79zSep': { kind: 'badge', text: '—' },
   'lab.muted': { kind: 'badge', text: 'مكتوم' },
   'lab.balance': { kind: 'badge', text: 'الرصيد' },
   'lab.fractionalQty': { kind: 'badge', text: 'كمية كسرية' },

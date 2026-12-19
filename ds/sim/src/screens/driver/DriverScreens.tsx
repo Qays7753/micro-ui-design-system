@@ -636,7 +636,7 @@ export function DriverLogScreen() {
                 key={b.id}
                 label={PROJECTS.find((p) => p.id === b.project)?.name ?? b.project}
                 caption={`الحجز ${bookingNumber(b.id)}`}
-                value={<Money value={moneyText(codNetOf(b)!)} mode="compact" />}
+                value={<Money value={moneyText(codNetOf(b)!)} />}
                 onPress={() => {
                   dispatch({ type: 'delivery/openBooking', id: b.id });
                   dispatch({ type: 'ui/navigate', screen: 'driverBooking', kind: 'forward' });

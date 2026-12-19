@@ -20,7 +20,9 @@ export interface BalanceRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'l
     /** The age in DAYS from the server — the row formats it through the
      *  shared age words (ق1: the same table for the same inputs). */
     ageDays?: number;
-    /** compact · detailed — Money's mode. */
+    /** The figure's size (3.1): compact = the row amount (md),
+     *  detailed = the large figure (number-lg). Money's own shape
+     *  is ONE since 79(ز) — this prop no longer touches it. */
     mode?: 'compact' | 'detailed';
     /** row (the 72 row) · sentence (the row-plain template line). */
     layout?: 'row' | 'sentence';

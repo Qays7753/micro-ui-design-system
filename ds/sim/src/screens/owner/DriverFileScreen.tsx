@@ -262,7 +262,7 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
                 )
                 .map((r) => ({
                   label: `${r.fromGovernorate} ← ${r.toGovernorates}`,
-                  value: <Money value={moneyText(r.price!)} mode="compact" />,
+                  value: <Money value={moneyText(r.price!)} />,
                 })),
             ]}
           />
