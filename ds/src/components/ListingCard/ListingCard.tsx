@@ -14,19 +14,22 @@
  * Market form (MARKET 2.1.1, A9 — any market option present) — a
  * div role="link" root (the spec reads the card as a link with the full
  * composed name) so the save button can nest over the photo:
- * - aspect square: the square photo, ratio reserved before load (ق1);
- *   failure/absence: the category icon 32 on the well — no empty space
- *   (concept §8.6); at most THREE elements over the photo (decision 5):
- *   the save button (top end, DriverCard's favorite pattern — 32
- *   toast-bg circle, 48 touch zone, Fill alone carries the state, ق2:
- *   never fires onPress), the verified badge (top start, the EntityMark
- *   badge shape with its ring), the tag (bottom start, StatusBadge
- *   neutral with the short label).
+ * - The FIXED anatomy from the top (75هـ.2): the 4:3 photo, the title
+ *   (body-strong, 2 lines), the price (ONE line, Money detailed — the
+ *   most prominent text), then the ONE meta row: supplier + city
+ *   captions in text-secondary with AT MOST ONE badge («موثّق») riding
+ *   IN that line — never a standalone row (the badges were competing
+ *   with the price). Rows gap layout.row-line-gap; photo-to-title
+ *   layout.card-media-padding. The time row, the min-order line and
+ *   the informational used/jordan tags left the card with 75هـ.2 (they
+ *   live in M-09); the functional tag states (unavailable/busy/mine)
+ *   stay over the photo (bottom start, StatusBadge neutral) beside the
+ *   save button (top end, DriverCard's favorite pattern — 48 touch
+ *   zone, Fill alone carries the state, ق2: never fires onPress).
  * - The price line's parts keep to themselves: the unit drops to its
  *   own line alone, the amount is never clipped (ق3); «السعر عند
- *   التواصل» replaces the whole line; `lines` ride one-line captions;
- *   the time row ends with Truck 16 when it delivers; `stale` carries
- *   ToneWaiting 14 + the hint; `notice` is a StatusBadge under.
+ *   التواصل» replaces the whole line; `stale` carries ToneWaiting 14 +
+ *   the hint; `notice` is a StatusBadge under (M-11's price change).
  * - `state="unavailable"`: the saved listing that is gone — grayscale
  *   photo, the «لم يعد متاحاً» Prohibit tag, the price/lines/time rows
  *   disappear, and «أزل» (a text sm button, only with `onRemove` — never
@@ -39,8 +42,8 @@
  *   size.listing-card-text-min (6em) — practically 360 at 150% and 320
  *   at 125% (ق5); the em inside the query tracks the card's own
  *   inherited font, proven on both engines.
- * - Screen reader: «{title}، {price in words}، {lines}، {time}، {tag
- *   fullLabel}، موثّق، يوصّل»; the save button: «احفظ الإعلان، {title}»
+ * - Screen reader: «{title}، {price in words}، {supplier}، {lines}،
+ *   {tag fullLabel}، موثّق»; the save button: «احفظ الإعلان، {title}»
  *   with aria-pressed.
  */
 import { useState } from 'react';
@@ -49,8 +52,7 @@ import { AmountVisibilityProvider } from '../../lib/amount-visibility';
 import { Money } from '../Money/index';
 import { formatMoney } from '../../lib/format-money';
 import { usePress } from '../../lib/use-press';
-import { IsolatedText } from '../../lib/isolate';
-import { CameraIcon, DeliveryIcon, EntityApprovedIcon, ProhibitIcon, SaveIcon, ToneWaitingIcon } from '../../icons';
+import { CameraIcon, ProhibitIcon, SaveIcon, ToneWaitingIcon } from '../../icons';
 import { Button } from '../Button/index';
 import { EntityMark } from '../EntityMark/index';
 import { Skeleton } from '../Skeleton/index';
@@ -83,8 +85,6 @@ export function ListingCard({
   verified = false,
   tag,
   lines,
-  postedAt,
-  delivers = false,
   stale = false,
   notice,
   size = 'md',
@@ -111,8 +111,6 @@ export function ListingCard({
     || onSave
     || verified
     || lines !== undefined
-    || postedAt !== undefined
-    || delivers
     || stale
     || mini
     || marketUnavailable
@@ -181,11 +179,10 @@ export function ListingCard({
     const ariaName = [
       label,
       marketUnavailable ? t('listing.noLonger') : price ? priceAria(price) : '',
+      supplier ?? '',
       ...(marketUnavailable ? [] : (lines ?? [])),
-      marketUnavailable ? '' : (postedAt ?? ''),
       tag && !marketUnavailable ? (tag.fullLabel ?? tag.label) : '',
       verified ? t('listing.verifiedWord') : '',
-      delivers && !marketUnavailable ? t('listing.deliversWord') : '',
     ].filter(Boolean).join(t('sr.listSeparator'));
 
     /* The save button (the DriverCard favorite pattern): renders only
@@ -244,13 +241,6 @@ export function ListingCard({
           <span className={['mds-listing-card-figure', aspect === 'square' || mini ? 'mds-listing-card-figure--square' : ''].filter(Boolean).join(' ')}>
           <MarketPhoto image={image} categoryIcon={icon} />
           {saveButton}
-          {verified && !marketUnavailable && !preview && !mini ? (
-            /* The entity-approved badge — the EntityMark badge shape
-               (white circle + Fill 14 + surface ring), not a button. */
-            <span className="mds-listing-card-verified" aria-hidden="true">
-              <EntityApprovedIcon size={14} weight="fill" />
-            </span>
-          ) : null}
           {(tag || marketUnavailable) && !preview && !mini ? (
             <span className="mds-listing-card-tag">
               <StatusBadge
@@ -316,15 +306,24 @@ export function ListingCard({
               )}
             </span>
           ) : null}
-          {!mini && !marketUnavailable && lines ? lines.map((line, i) => (
-            <span className="mds-listing-card-line mds-type-caption" key={i}>{line}</span>
-          )) : null}
-          {!mini && !marketUnavailable && postedAt ? (
-            <span className="mds-listing-card-time mds-type-caption">
-              {/* 125(أ)/#106: التاريخ بعد 7 أيام نص في المواصفة (0.5.7.6) —
-                  القيمة تعزل LTR بأداة #61 المشتركة، لا خامًا. */}
-              {IsolatedText({ text: postedAt })}
-              {delivers ? <DeliveryIcon size={16} className="mds-listing-card-time-icon" aria-hidden="true" /> : null}
+          {/* 75هـ.2 — THE meta row: supplier + at most ONE badge («موثّق»)
+              riding IN this line (never a standalone row — the badges
+              were competing with the price) + the city captions, ALL in
+              one text-secondary caption line. The separator «·» is glued
+              with nbsp to what follows (C2.4) so it never starts a line. */}
+          {!mini && !marketUnavailable && (supplier || lines?.length) ? (
+            <span className="mds-listing-card-meta mds-type-caption">
+              {supplier ? (
+                <span className="mds-listing-card-meta-supplier">{supplier}</span>
+              ) : null}
+              {verified ? (
+                <span className="mds-listing-card-meta-verified">{t('supplier.verified')}</span>
+              ) : null}
+              {(lines ?? []).map((line, i) => (
+                <span className="mds-listing-card-meta-part" key={i}>
+                  {`${supplier || verified ? '\u00A0·\u00A0' : ''}${line}`}
+                </span>
+              ))}
             </span>
           ) : null}
           {!mini && !marketUnavailable && stale ? (

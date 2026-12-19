@@ -807,19 +807,16 @@ export function marketCardProps(
   },
 ): ListingCardProps {
   const tag = listingCardTag(l, opts.mine ?? false);
-  const cat = marketCategoryById(l.category);
   const unit = unitSingular(l.unit);
-  const isService = cat?.kind === 'service';
   const price = cardPriceLine(l);
   const unavailable = l.availability === 'temporarilyUnavailable' || l.availability === 'busy';
   const props: ListingCardProps = {
     label: l.title,
-    aspect: 'square',
+    /* 75هـ.2: الصورة 4:3 (كانت مربعة) — التشريح الثابت من الأعلى. */
+    aspect: '4:3',
     image: marketCoverUrl(l),
     icon: categoryIcon(l.category, 24),
     supplier: marketSupplierById(l.supplierId)?.name,
-    postedAt: opts.mini ? undefined : l.postedAt,
-    delivers: opts.mini ? undefined : (l.delivers !== 'pickup' && !isService),
     onPress: opts.preview ? undefined : opts.onOpen,
     state: opts.preview ? 'preview' : unavailable ? 'unavailable' : 'idle',
   };
@@ -832,9 +829,15 @@ export function marketCardProps(
   if (price.byRequest) props.price = { byRequest: true };
   else props.price = { prefix: price.prefix, amount: price.amount, unit: unit || undefined };
   if (!unavailable) {
-    props.lines = isService ? [`${l.area}، ${l.city}`] : [`أقل طلب: ${l.minOrderQty ?? ''} ${unitWithCount(l.minOrderQty ?? 0, l.unit)}`, `${l.area}، ${l.city}`];
+    /* 75هـ.2: سطر المدينة وحده في سطر الميتا — «أقل طلب» انتقل إلى M-09
+     * مع صف الوقت (التشريح الثابت: صورة، عنوان، سعر، مورد·مدينة). */
+    props.lines = [`${l.area}، ${l.city}`];
   }
-  if (tag) props.tag = { label: tag.label, fullLabel: tag.fullLabel, icon: cardTagIcon(tag.kind) };
+  /* 75هـ.2: الوسم الوظيفي وحده يبقى على الصورة (غير متوفر/مشغول/إعلانك)
+   * — ووسما المعلومات (مستعمل وصنع في الأردن) في M-09 وحده. */
+  if (tag && (tag.kind === 'unavailable' || tag.kind === 'busy' || tag.kind === 'mine')) {
+    props.tag = { label: tag.label, fullLabel: tag.fullLabel, icon: cardTagIcon(tag.kind) };
+  }
   if (!unavailable) props.verified = (marketSupplierById(l.supplierId)?.verified ?? false) && !opts.mine;
   if (opts.onSave) {
     props.saved = opts.saved;
