@@ -2251,6 +2251,54 @@ button.sim-later--tap {
   margin-block-start: var(--mds-space-8);
 }
 
+/* ── ملاحظة المالك 0.17.5: سطر ملخص التوصيل (L6) وإيقاع حجوزاتي ──
+   سطر واحد بدرجة الملخص المعتمدة type.label (14/20) — لا درجة بطل
+   ولا body 16 الذي لفّه سطرين: النقطة (نمط «طلبات اليوم» نفسه) ثم
+   العدد ثم الكلمة ثم «·» ثم القادمة، على الأرضية مباشرة بلا Surface.
+   الكثافة تتبع «الطلبات» (75د و77): الجمع بين الأبناء المباشرين
+   الملتصقين منطقيًا (السطر←الأفعال←القسم الأول) 12 (surface-to-
+   surface) بهامش سالب محسوب من الرمزين لا رقم خام، وبين الأقسام
+   البعيدة تبقى 32 (section-to-section). */
+.sim-delivery-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  margin: 0;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sim-delivery-summary__next {
+  color: var(--mds-color-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 75د نمط «الطلبات»: القريب من محتواه 12 لا 32 — الأفعال تلتصق بسطر
+   الملخص (المستخدم يقرأ العدد ثم يضغط)، والقسم الأول (بانتظار قرارك)
+   يلتصق بالأفعال. هوامش سالبة من الرمزين لا قيم خام. */
+/* السطر يبقى على إيقاع الجسم (32 من gap بعد padding 8) — لا هامش
+   سالب عليه: أوله محتوى الشاشة ولا شيء فوقه يلتصق به، وفجوته
+   الطبيعية مع زوال 75px من ارتفاعه صارت معقولة. الأفعال هي التي
+   تلتصق به (العدد يُقرأ ثم يُضغط)، والقسم الأول يلتصق بالأفعال. */
+
+.sim-screen[data-sim-screen-body='delivery'] > .sim-screen__body > .mds-quick-actions-grid {
+  margin-block-start: calc(
+    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
+  );
+}
+
+.sim-screen[data-sim-screen-body='delivery'] > .sim-screen__body > .mds-section:first-of-type {
+  margin-block-start: calc(
+    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
+  );
+}
+
 /* ── S-توصيل: رأس الكيان في O-04 (C5، وخطة 1.2) ─────────────────────── */
 
 /* رأس الكيان: العلامة 64 بصورته، وبجانبها الاسم والرقم والتقييم
