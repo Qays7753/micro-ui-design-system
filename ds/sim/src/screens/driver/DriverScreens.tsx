@@ -714,13 +714,14 @@ export function DriverMineScreen() {
           <div className="sim-driverfile-id">
             <p className="sim-driverfile-name">{driver.name}</p>
             <p className="sim-driverfile-rating">
-              {`السائق ${driverNumber(driver.id)}`}
-              {' · '}
+              {/* C2.4: كل مقطع «تسمية ·» ملتصق بفاصله (nowrap) فلا يبدأ
+                  «·» سطرًا مرسومًا عند 200% — والرقم والقوس معزولان LTR. */}
+              <span className="sim-nowrap-seg">{`السائق ${driverNumber(driver.id)} ·`}</span>{' '}
               {driver && !('isNew' in driver.rating) ? (
-                <>
+                <span className="sim-nowrap-seg">
                   <RatingDisplay value={driver.rating.value} />{' '}
                   <IsolatedText text={`${driver.rating.value.toFixed(1)} (${driver.rating.count})`} />
-                </>
+                </span>
               ) : (
                 'سائق جديد'
               )}
@@ -737,7 +738,14 @@ export function DriverMineScreen() {
           <ObjectRow
             leading={<CategoryTransportIcon />}
             label="النوع واللوحة"
-            caption={`${driver.vehicle.kind} · ${driver.plate}`}
+            caption={
+              <>
+                {/* C2.4: الفاصل ملتصق بما قبله في عقدة واحدة — لا يبدأ
+                    سطرًا مرسومًا عند 200% (النوع واللوحة وحدة قراءة). */}
+                <span className="sim-nowrap-seg">{`${driver.vehicle.kind} ·`}</span>{' '}
+                <IsolatedText text={driver.plate} />
+              </>
+            }
             onPress={() => dispatch({ type: 'ui/navigate', screen: 'driverEdit', kind: 'forward' })}
           />
         </Surface>

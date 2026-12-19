@@ -2388,3 +2388,9 @@ button.sim-later--tap {
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
 }
+
+/* C2.4 (الختام-75): مقطع «تسمية ·» غير قابل للانقسام — الفاصل لا يبدأ
+   سطرًا مرسومًا عند الخط الكبير. قيم الرموز وحدها بلا hex/px خام. */
+.sim-nowrap-seg {
+  white-space: nowrap;
+}
