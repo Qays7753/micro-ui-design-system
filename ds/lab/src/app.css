@@ -1555,3 +1555,21 @@ button.lab-pending:disabled {
 .lab-sheet-stage--wide {
   max-width: none;
 }
+
+/* البند 154 — خلايا P3 في المختبر (نفس قاعدة المحاكاة للقرار
+   75 أ.2/ج.1): عمودان بفجوة layout.tile-gap داخل السطح، والتواء إلى
+   صفوف حين لا يتسع الرقم مع أرضية fit-content (سابقة ق1 — الرقم
+   لا يُقص أبداً). */
+.lab-p3-cells {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--mds-layout-tile-gap);
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.lab-p3-cells > * {
+  flex: 1 1 auto;
+  min-width: fit-content;
+}

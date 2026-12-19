@@ -22,7 +22,7 @@ import { ChoiceGrid, DateLine, LineItemRow, NameField, QuickActions, ReviewCard,
 import {
   NavOrdersIcon, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon,
 } from '@micro/ds';
-import { TransferIcon } from '@micro/ds';
+import { TransferIcon, MetricSmall } from '@micro/ds';
 import type { DomainSection } from './index';
 
 const DAYS = [
@@ -582,6 +582,45 @@ function BoxesGridGarden() {
   );
 }
 
+/* البند 154 — السطح القابل للضغط (ج.1 «رصيدك»): onPress يجعل جسد
+ * السطح كله يفتح وجهته — بلا زر يلفه (لا اسم يبتلع القراءتين)،
+ * والضغطة الناشئة داخل زر المصدر المدمج تقف عنده (تفاصيل أدق
+ * تبقى لمستخدمها). عدّاد التجربة يبين الفرق: جسد السطح يفتح،
+ * والزر المدمج وحده لا يشعل ضغط السطح.
+ */
+function PressableSurfaceGarden() {
+  const [opened, setOpened] = useState(0);
+  return (
+    <div className="lab-row lab-row--full">
+      <span className="lab-label">البند 154 — السطح كله يضغط (ج.1) — جسد السطح يفتح والزر المدمج يقف عنده</span>
+      <Surface
+        onPress={() => setOpened((n) => n + 1)}
+        aria-label="افتح المالية"
+      >
+        <div className="lab-p3-cells">
+          <MetricSmall
+            size="sm"
+            label="في الصناديق"
+            value="12.450"
+            trailing="د"
+            debt="صندوقان"
+            onDismiss={() => setOpened((n) => n + 100)}
+          />
+          <MetricSmall
+            size="sm"
+            label="لك وعليك"
+            value="3.200"
+            trailing="د"
+            debt="2 متأخرة"
+            onDismiss={() => {}}
+          />
+        </div>
+      </Surface>
+      <p className="lab-label">فتح المالية من جسد السطح: {opened % 100} مرة — ومن زر المصدر المدمج: {Math.floor(opened / 100)} مرة</p>
+    </div>
+  );
+}
+
 export const manageSections: DomainSection[] = [
   { id: 'order-row', name: 'صف الطلب (مانج)', content: <OrderRowGarden /> },
   { id: 'ledger-row', name: 'صف الحركة (مانج)', content: <LedgerRowGarden /> },
@@ -591,5 +630,6 @@ export const manageSections: DomainSection[] = [
   { id: 'statement', name: 'قائمة الدخل (مانج)', content: <StatementGarden /> },
   { id: 'manage-options', name: 'خيارات مانج (3.9)', content: <ManageOptionsGarden /> },
   { id: 'tiles-boxes-152', name: 'بلطات الصناديق — عقد البند 152 (الفعل بلا «—»، الزوايا الأربع، ووصل هنا)', content: <BoxesGridGarden /> },
+  { id: 'surface-press-154', name: 'السطح القابل للضغط — عقد البند 154 (ج.1 «رصيدك»)', content: <PressableSurfaceGarden /> },
   { id: 'manage-compose', name: 'تركيب مالية مانج', content: <ManageFinanceCompose /> },
 ];
