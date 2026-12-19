@@ -8,7 +8,7 @@
  */
 // C5/القرار 33 (الفحص 10): صفوف طابور المراجعة والبلاغات تشغيلية —
 // لا علامة كيان حرفية فيها (الأدلة والحساب وحدها).
-import { EmptyState, EntityMark, FilterChips, ObjectRow, ReportIcon, ReportItem, ReviewIcon, ReviewQueueItem, Section, StatusBadge, Surface, useAmountVisibility, usePresence } from '@micro/ds';
+import { EmptyState, EntityMark, FilterChips, ObjectRow, ProfileIcon, ReportIcon, ReportItem, ReviewIcon, ReviewQueueItem, Section, StatusBadge, Surface, useAmountVisibility, usePresence } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ADMIN_SIGNALS } from '../../data/admin';
@@ -240,10 +240,18 @@ export function DriversScreen() {
             <div className="sim-rows">
               {filtered.map((d) => {
                 const flagged = ADMIN_SIGNALS.find((s) => s.ref === d.id && s.kind === 'driver' && !state.admin.ignoredSignals.includes(s.ref));
+                // C5/القرار 33 (البند 149): العلامة في الصف التشغيلي صورة
+                // وحدها — استثناء القرار عن شخص يُعرف بوجهه. السائق بلا
+                // صورة (مهند D-1061، وسائقو القرار 76 القادمون) يبدأ
+                // صفه بدائرة-أيقونة ProfileIcon الرمادية (نمط R2-C7
+                // المعتمد نفسه في صف الصورة بمراجعة التقديم): ليست
+                // EntityMark فلا حرفًا يكرر الاسم المكتوب بجانبه (13.10)،
+                // وكل الصفوف تبدأ بدائرة فتبقى المحاذاة على خط واحد (13.37).
+                const photoSrc = driverPhoto(d);
                 return (
                   <ObjectRow
                     key={d.id}
-                    leading={<EntityMark src={driverPhoto(d)} value={d.name} />}
+                    leading={photoSrc ? <EntityMark src={photoSrc} value={d.name} /> : <span className="mds-empty-state-mark mds-mark-circle" aria-hidden="true"><ProfileIcon size={24} /></span>}
                     label={`${d.name}\u00A0·\u00A0السائق ${d.id.replace(/^D-/, '')}`}
                     caption={
                       `${d.vehicle.kind}\u00A0·\u00A0${d.home.governorate}` +
