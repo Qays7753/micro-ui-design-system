@@ -85,7 +85,7 @@ export const TASKS: readonly TaskDef[] = [
     role: 'owner',
     sentence: 'حصّل 35 د من مستحق سلمى الحوراني',
     startScreen: 'finance',
-    steps: ['«المستحقات والالتزامات» ← بطاقة سلمى ← «تحصيل»', '35 من درج الكاش ← «تحصيل»'],
+    steps: ['«لك وعليك» ← صف سلمى في مجموعة «لك» ← «تحصيل»', '35 من درج الكاش ← «تحصيل»'],
     expectedErrors: ['مبلغ أكبر من المتبقي: «اكتب مبلغاً حتى 45 د»'],
     condition: (s) => s.debts.find((d) => d.id === 'د1')?.remaining === 10_000,
   },

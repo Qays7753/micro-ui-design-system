@@ -150,10 +150,11 @@ describe('جولة المستخدم — المالية تعمل من أولها 
 
   test('ر2.3: تحصيل على د1 — المبلغ الأكبر يُرفض برسالة المواصفة، والصحيح يُحصّل', async () => {
     await ownerFinance();
-    // بطاقة د1 في المستحقات والالتزامات: DebtCard الحقيقية زر يفتح ورقة
-    //  الكائن — نعينها بـ«يستحق» (اسم سلمى تكرره صف الحركة ح5)
-    const row = screen.getAllByText('سلمى الحوراني').map((el) => el.closest('button'))
-      .find((b) => b?.textContent?.includes('يستحق'))!;
+    // القرار 75 (أ.2): ديون «لك» صف BalanceRow حقيقي في سطح القائمة —
+    //  نعيين صف سلمى بمجموعتها («لك»)؛ الصف قابل للضغط (أحداث المؤشر
+    //  عليه مباشرة — ليس زراً).
+    const row = [...document.querySelectorAll('#finance-for-you .mds-balance-row')]
+      .find((el) => el.textContent?.includes('سلمى الحوراني'))!;
     await press(row);
     expect(screen.getByText('الإجمالي')).toBeTruthy();
     // R4-14: بلاطة العمليات صارت «تحصيل» أيضاً — نعيين زر الورقة بتحديد

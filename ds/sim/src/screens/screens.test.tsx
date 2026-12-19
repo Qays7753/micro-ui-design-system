@@ -164,7 +164,28 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const walletTile = tiles.find((el) => el.textContent?.includes('المحفظة'))!;
     expect(walletTile.querySelector('.mds-tile-value--problem')).toBeTruthy();
     expect(walletTile.querySelector('.mds-tile-value--amount-row')).toBeTruthy();
-    expect(document.querySelectorAll('.mds-debt-card').length).toBeGreaterThanOrEqual(2);
+    // القرار 75 (أ.2): «لك وعليك» خليتا P3 (MetricSmall) في سطح واحد،
+    // ثم مجموعتا «لك» و«عليك» صفوف BalanceRow في سطح قائمة لكل مجموعة —
+    // لا DebtSummary ولا برج بطاقات DebtCard. والمبالغ المهمة حية:
+    // لك 82.500 وعليك 1,472.
+    const p3 = [...document.querySelectorAll('.sim-p3-cells .mds-metric')];
+    expect(p3.length).toBe(2);
+    expect(p3[0]!.textContent).toContain('لك');
+    expect(p3[0]!.textContent).toContain('82.500');
+    expect(p3[1]!.textContent).toContain('عليك');
+    expect(p3[1]!.textContent).toContain('1,472');
+    const forYouRows = document.querySelectorAll('#finance-for-you .mds-balance-row');
+    const againstRows = document.querySelectorAll('#finance-against-you .mds-balance-row');
+    expect(forYouRows.length).toBe(3); // د1 سلمى، د2 أبو محمد، د5 خالد
+    expect(againstRows.length).toBe(4); // د3 الخطيب، د6 أم جهاد، د7 سامر، د8 أبو محمد
+    // أ.3: الدفع الجزئي وحده يحمل نصه — د1 «دُفع 35 من 80 د»، والصفر
+    //  (د2) بلا سطر دفع.
+    expect(forYouRows[0]!.textContent).toContain('دُفع 35 من 80 د');
+    expect(forYouRows[1]!.textContent).not.toContain('دُفع');
+    expect(forYouRows[1]!.textContent).toContain('متأخر');
+    // 75أ: الفاصل الرفيع بين صفوف القائمة من المكتبة (density=list).
+    expect(document.querySelector('#finance-for-you .mds-surface--list')).toBeTruthy();
+    expect(document.querySelector('#finance-against-you .mds-surface--list .mds-balance-row + .mds-balance-row')).toBeTruthy();
     expect(document.querySelector('.mds-movement-row, .mds-transfer-row')).toBeTruthy();
     // «الكل» (the movements section's link) opens the movements sub-screen.
     await press(screen.getByText('الكل'));
