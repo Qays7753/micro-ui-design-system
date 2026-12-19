@@ -185,10 +185,12 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
     await press(tab);
     await settleTransition();
-    // L6 (S2): سطر «اليوم» بدل البطل — التسمية والعدد وشارة المتأخرين،
+    // القرار 75(د): سطر «اليوم» مدموج في رأس قسم اليوم المختار تحت
+    // التقويم — كلمة «اليوم» بالتراكوتا والعدد العربي وشارة المتأخرين،
     // وP6.1: صف الأفعال زرّاه «أضف طلباً لليوم» (اليوم المحدد) و«المنتجات».
-    expect(screen.getByText('طلبات')).toBeTruthy();
-    expect(screen.getByText('اليوم', { selector: '.mds-object-row-hl' })).toBeTruthy();
+    expect(screen.getByText('اليوم', { selector: '.sim-ord-day-head__today' })).toBeTruthy();
+    expect(screen.getByText('طلبان', { selector: '.sim-ord-day-head__hl' })).toBeTruthy();
+    expect(screen.getAllByText(/متأخرة/).length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'المنتجات' })).toBeTruthy();
     // MAIN-SCREENS 4.1/4.3: التقويم هو الافتراضي — مبدّل الشهر وحده

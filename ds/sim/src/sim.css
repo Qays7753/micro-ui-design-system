@@ -1517,11 +1517,16 @@ button.sim-later--tap {
    والتاريخ رقماً يجب أن يكون معزولاً (الفحص 21). أنماط Section نفسها:
    title-section والتاريخ، والعدد caption-strong بلون ثانوي على خط
    أساس واحد، ومسافة القسم section-to-section فوق السطح. */
+/* القرار 75(د) — رأس قسم اليوم المختار: دمج سطر «طلبات اليوم» فيه.
+ * مسافة التقويم إليه 32 (section-to-section: قسم جديد)، والعدد صيغة
+ * عربية مشتركة («طلبان»)، واليوم المختار غير اليوم بلا نقطة ولا
+ * تراكوتا. */
 .sim-ord-day-head {
   display: flex;
   align-items: baseline;
   gap: var(--mds-space-8);
   padding-block: var(--mds-space-4);
+  margin-block-start: var(--mds-layout-section-to-section);
 }
 
 .sim-ord-day-head__date {
@@ -1531,8 +1536,56 @@ button.sim-later--tap {
   font-weight: var(--mds-type-title-section-weight);
 }
 
+/* التراكوتا الثلاثة (القرار 71 بمعناه في مكانه الجديد): كلمة «اليوم»
+   والمجموع — النقطة sim-today-dot نفسها. وحدة إشارة واحدة بعلامة
+   data-ds-signal-line على الرأس (الفحص 34 يعرّف الموضعين معاً). */
+.sim-ord-day-head__today,
+.sim-ord-day-head__hl {
+  color: var(--mds-color-brand-signal-text);
+}
+
+.sim-ord-day-head__sep {
+  color: var(--mds-color-text-secondary);
+}
+
+/* الشارة في نهاية سطر الرأس — المسافة الحرة تدفعها إلى الطرف. */
+.sim-ord-day-head__badge {
+  margin-inline-start: auto;
+}
+
 .sim-ord-day-head__count {
   color: var(--mds-color-text-secondary);
+}
+
+/* القرار 75(د): بين الأفعال والتقويم 12 — في عرض التقويم وحده (القائمة
+   الكاملة تبقى على 32: مسافة قسم). جسم الشاشة يجمع أولاده بمسافة 32
+   فيُعوَّض الفرق بهامش سالب محسوب من الرمزين لا رقم خام. */
+.sim-screen__body[data-orders-view='calendar'] > .sim-view-host {
+  margin-block-start: calc(
+    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
+  );
+}
+
+/* القرار 75(د): عند طي التقويم إلى أسبوع يلتصق رأس اليوم تحت صف الأسبوع —
+   الشريط المطوي يعلق تحت شريط السياق (ارتفاعه الصيغة نفسها التي يرسم بها
+   الشريط حدّه الأدنى)، والرأس يعلق تحت الشريط بمقاسه المقيس حياً
+   (--sim-orders-strip-h من ResizeObserver على جذر الشبكة — نمط
+   --sim-tabbar-h). أرضية canvas تحجب الصفوف المارة تحتهما، وطبقة
+   layer.sticky تحت layer.bars. */
+.sim-screen__body[data-month-collapsed='true'] .sim-month-strip {
+  position: sticky;
+  top: calc(var(--mds-size-touch-min) + env(safe-area-inset-top));
+  z-index: var(--mds-layer-sticky);
+  background-color: var(--mds-color-canvas);
+}
+
+.sim-screen__body[data-month-collapsed='true'] .sim-ord-day-head {
+  position: sticky;
+  top: calc(
+    var(--mds-size-touch-min) + env(safe-area-inset-top) + var(--sim-orders-strip-h, 0px)
+  );
+  z-index: var(--mds-layer-sticky);
+  background-color: var(--mds-color-canvas);
 }
 
 .sim-ord-day {

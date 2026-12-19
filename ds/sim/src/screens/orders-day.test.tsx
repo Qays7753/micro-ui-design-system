@@ -76,9 +76,9 @@ async function ownerOrders() {
   const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
   await press(tab);
   // انتظار جاهزية الشاشة نفسها (انتقال التبويب يركّبها بعد اللمسة) —
-  // بطلها عنوانها الأول قبل أي فحص بعده.
-  await screen.findByText('طلبات');
-    await screen.findByText('اليوم', { selector: '.mds-object-row-hl' });
+  // القرار 75(د): سطر «طلبات اليوم» صار رأس قسم اليوم المدمج، فجاهزية
+  // الشاشة كلمة «اليوم» في الرأس الجديد (والعدد والشارة بعدها).
+  await screen.findByText('اليوم', { selector: '.sim-ord-day-head__today' });
 }
 
 /** بلاطة التبديل بين طريقتي العرض (4.1) — اسمها حسب الوجهة؛ تُنتظر
@@ -302,8 +302,8 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
     await press(tab);
     // انتظار جاهزية الشاشة بعد انتقال التبويب (بطلها أول عنوانها).
-    await screen.findByText('طلبات');
-    await screen.findByText('اليوم', { selector: '.mds-object-row-hl' });
+    // القرار 75(د): جاهزية «الطلبات» كلمة «اليوم» في رأس قسمها المدمج.
+    await screen.findByText('اليوم', { selector: '.sim-ord-day-head__today' });
     // الأجندة من اليوم فصاعدًا تحمل طلبات الريف
     await switchView('list');
     const body = document.body.textContent ?? '';
@@ -423,16 +423,21 @@ describe('القرار 73أ (العين الجديدة): الشهر المضغو
     expect(actionsRow.contains(toggle)).toBe(true);
   });
 
-  test('R4-6: العدد لا يتكرر — رأس اليوم المحدد (اليوم) تسمية التاريخ وحدها وعدد اليوم يقرأه سطر L6', async () => {
+  test('75د/R4-6: العدد مرة واحدة في رأس قسم اليوم المدمج — التراكوتا في الرأس وحده ولا سطر منفصل فوق التقويم', async () => {
     await ownerOrders();
+    // لا سطر منفصل فوق التقويم: مساحة L6 القديمة حُذفت كلها
+    expect(document.querySelector('[data-section-kind="now"]')).toBeNull();
+    expect(document.querySelectorAll('.sim-today-dot').length).toBe(1);
     const head = document.querySelector('.sim-ord-day-head') as HTMLElement;
     expect(head).toBeTruthy();
-    // اليوم المحدد هو «اليوم»: لا عدد في الرأس (سطر L6 فوق يحمله)
-    expect(head.querySelector('.sim-ord-day-head__count')).toBeNull();
-    expect(head.textContent).toContain('27/11');
-    // سطر L6 يحمل العدد
-    const l6 = document.querySelector('[data-ds-signal-line="l6-today"]') as HTMLElement;
-    expect(l6).toBeTruthy();
-    expect(l6.textContent).toContain('2');
+    // الرأس = سطر L6 الجديد: العلامة عليه (القرار 71 بموضعه الجديد)
+    expect(head.getAttribute('data-ds-signal-line')).toBe('l6-today');
+    // اليوم المحدد هو «اليوم»: النقطة والكلمة والعدد العربي والشارة
+    expect(head.querySelector('.sim-today-dot')).toBeTruthy();
+    expect(head.querySelector('.sim-ord-day-head__today')?.textContent).toBe('اليوم');
+    expect(head.querySelector('.sim-ord-day-head__hl')?.textContent).toContain('طلبان');
+    expect(head.textContent).toContain('متأخرة');
+    // العدد لا يتكرر: لا قيمة عدد أخرى في الشاشة خارج الرأس
+    expect(document.querySelectorAll('.sim-ord-day-head__hl, .sim-ord-day-head__count').length).toBe(1);
   });
 });
