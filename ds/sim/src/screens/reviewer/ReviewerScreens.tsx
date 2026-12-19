@@ -13,7 +13,7 @@ import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ADMIN_SIGNALS } from '../../data/admin';
 import { driverPhoto } from '../../delivery/parts';
-import { ContextBarShell } from '../parts';
+import { ContextBarShell, moneyText } from '../parts';
 import { driverDirectorySearchText, reportsItems, reviewQueueItems } from '../barSearch';
 
 /** A queue item's line (§6.1: the title + the type · sender + the age). */
@@ -38,11 +38,14 @@ export function ReviewScreen() {
     }
     const listing = state.listings.find((l) => l.id === r.ref);
     const kind = r.kind === 'listingEdit' ? 'تعديل عرض' : 'عرض جديد';
+    // سعر طابور المراجعة من بذرة market.ts بالفلس — عبر moneyText وحده
+    // (نظام المال: R4-49 «لا قسمة يدوية» — القسمة /1000 نص خام يهرب من
+    // فاصل الآلاف والعزل LTR وكل قواعد المال، ويكذب إن تغيّرت الوحدة).
     const priceText = listing?.tiers
       ? `${listing.tiers.length} شرائح`
       : listing?.editedPrice
-        ? `المعدّل ${listing.editedPrice / 1000} د`
-        : `${(listing?.price ?? 0) / 1000} د`;
+        ? `المعدّل ${moneyText(listing.editedPrice)} د`
+        : `${moneyText(listing?.price ?? 0)} د`;
     const price = hidden ? '••••' : priceText;
     return {
       ref: r.ref,
