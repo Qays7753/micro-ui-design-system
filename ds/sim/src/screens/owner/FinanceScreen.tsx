@@ -269,8 +269,12 @@ export function FinanceScreen() {
             فترسم «—» علامة المكتبة للمفقود (بند DIAGNOSIS مفتوح لصورة
             بلطة الفعل). زوايا 28: أول بلطة وآخرها (tone) — مواضع
             الشبكة الأربع تحتاج خياراً في المكتبة (بند DIAGNOSIS).
-            S3: تُفلتر بالبحث، وفعل «تحويل» ليس نتيجة بحث فيختفي معه. */}
-        <div className="mds-tile-grid">
+            فحص 13.1: الشبكة من جهة المضيف (sim-funds-grid بضمان ق1 —
+            تلتف عند الخط الكبير) لأن صنف المكتبة mds-tile-grid ثابت
+            العمودين فأفاض الشاشة (385 من 360) بخط 200% — بند 152
+            للوكيل الأول: الإصلاح الأصلي مكانه المكتبة. S3: تُفلتر
+            بالبحث، وفعل «تحويل» ليس نتيجة بحث فيختفي معه. */}
+        <div className="sim-funds-grid">
           {visibleFunds.map((fund) => {
             const balance = fundBalance(view.movements, fund.id);
             const hasDraft = view.movements.some(
