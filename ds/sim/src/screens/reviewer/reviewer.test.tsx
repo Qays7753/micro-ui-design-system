@@ -98,7 +98,7 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     expect(screen.getByText('أوقف السائق')).toBeTruthy();
   });
 
-  test('السائقون (A-05, البند 149): صف السائق بلا صورة لا يحمل علامة كيان — دائرة أيقونة كصفوف السطح كلها (C5/القرار 33 + محاذاة 13.37)', async () => {
+  test('السائقون (A-05, البند 149): صف السائق بلا صورة لا يحمل علامة كيان — أيقونة على مربّع العلامة فتبقى المحاذاة (C5/القرار 33 + 13.37)', async () => {
     await enterReviewer();
     const tab = screen.getAllByRole('tab').find((b) => b.textContent?.endsWith('السائقون'))!;
     await press(tab);
@@ -107,10 +107,10 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     // والاستثناء في القرار 33 للصورة وحدها.
     const mohandRow = screen.getByText(/مهند العامري/).closest('button')!;
     expect(mohandRow.querySelector('.mds-entity-mark')).toBeNull();
-    // ويبدأ صفه بدائرة-أيقونة ProfileIcon الرمادية (نمط R2-C7 في صف
-    // الصورة بمراجعة التقديم) — فلا يختلط صف بأيقونة مع صف بلا أيقونة
-    // في السطح الواحد، وكل السائقين على خط محاذاة واحد.
-    expect(mohandRow.querySelector('.mds-mark-circle')).not.toBeNull();
+    // ويبدأ صفه بأيقونة ProfileIcon على مربّع عرض العلامة 44
+    // (sim-driver-lead-icon — حل الوكيل الرابع في القرار 76 ب3:
+    // الفتحة تمتد بمحتواها فتبقى نصوص الصفوف على خط واحد 13.37).
+    expect(mohandRow.querySelector('.sim-driver-lead-icon')).not.toBeNull();
     // والسائقون ذوو الصور (عمر وسائد من DELIVERY-PHOTOS-R4) تحتفظ
     // صفوفهم بالعلامة-الصورة المسموحة استثناءً.
     const saedRow = screen.getByText(/سائد الحوراني/).closest('button')!;
