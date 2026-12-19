@@ -695,7 +695,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
   return (
     <ObjectSheet label={title} onDismiss={onDismiss}>
       <SheetBody>
-        <EmptyState label="لا تفاصيل لهذا الكائن في هذه النسخة." />
+        <EmptyState label="لا تفاصيل متاحة بعد." />
       </SheetBody>
     </ObjectSheet>
   );

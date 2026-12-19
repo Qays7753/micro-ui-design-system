@@ -203,26 +203,24 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     expect(cashTile?.textContent).toContain('264.25');
   });
 
-  test('فحص 13.1 (ق1): شبكة الصناديق من جهة المضيف — الرصيد يلتف ولا يفيض عند الخط الكبير', async () => {
+  test('فحص 13.1 (ق1): شبكة المكتبة نفسها بعد إصلاح 152 — الرصيد يتكدّد بلا فيض عند الخط الكبير', async () => {
     await ownerFinance();
-    // الصنف المضيف بضمان ق1 (سابقة DebtSummary §2.5 ق1)، لا صنف المكتبة
-    // الثابت mds-tile-grid: قيس 19/12 — عموداه (repeat(2,1fr) بأرضية
-    // auto) دفعا رصيد البلطة إلى 385 من 360 بخط 200% (فشل 13.1). أي
-    // عودة إليه تعيد الفيض فيكسر هذا الاختبار.
-    const grid = document.querySelector('#finance-funds .sim-funds-grid');
+    // البند 160 (تنسيق الأول): عادت الشبكة إلى .mds-tile-grid نفسها —
+    // إصلاح 152 (minmax(0,1fr) واستعلام الحاوية 13rem الذي يقرأ rem
+    // فيتضايق مع كبر الخط) حمل تكديد 200% بلا فيض، فلم يبق للمضيف صنف
+    // خاص. أي عودة لصنف مضيف خاص هنا تعيد الازدواج فيكسر هذا الاختبار.
+    const grid = document.querySelector('#finance-funds .mds-tile-grid');
     expect(grid).toBeTruthy();
-    expect(document.querySelector('#finance-funds .mds-tile-grid')).toBeNull();
-    // البلطات الأربع ما زالت بلطات المكتبة الحقيقية (Tile بخيارَي 75ج)
+    expect(document.querySelector('#finance-funds .sim-funds-grid')).toBeNull();
+    // البلطات الأربع بلطات المكتبة الحقيقية بخيارَي 79أ: auto وcontent
     expect(grid!.querySelectorAll('.mds-tile').length).toBe(4);
-    // الضمان نفسه في sim.css (نمط weekBars.test.tsx): التفاف بدل القص
-    // بأرضية min-content (الرقم المفرد لا ينكسر — ق1)، والفجوة من الرموز
-    // بالاسم، وعمود واحد صراحةً عند خط 200%.
-    const css = readFileSync(join(__dirname, '../sim.css'), 'utf8');
-    expect(css).toMatch(/\.sim-funds-grid\s*\{[^}]*flex-wrap:\s*wrap/s);
-    expect(css).toMatch(/\.sim-funds-grid\s*\{[^}]*gap:\s*var\(--mds-layout-tile-gap\)/s);
-    expect(css).toMatch(/\.sim-funds-grid\s*>\s\*\s*\{[^}]*flex:\s*1 1 calc\(50% - var\(--mds-layout-tile-gap\) \/ 2\)/s);
-    expect(css).toMatch(/\.sim-funds-grid\s*>\s\*\s*\{[^}]*min-width:\s*min-content[^}]*max-width:\s*100%/s);
-    expect(css).toMatch(/\[data-sim-font="200"\]\s+\.sim-funds-grid\s*>\s\*\s*\{[^}]*flex-basis:\s*100%/s);
+    expect(grid!.querySelectorAll('.mds-tile[data-ds-corner="auto"]').length).toBe(4);
+    expect(grid!.querySelectorAll('.mds-tile--height-content').length).toBe(4);
+    // قاعدة المكتبة نفسها تحمل التكديد (Tile.css): minmax(0,1fr)
+    // واستعلام الحاوية بتكديس العمود الواحد.
+    const tileCss = readFileSync(join(__dirname, '../../../../ds/src/components/Tile/Tile.css'), 'utf8');
+    expect(tileCss).toMatch(/grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s);
+    expect(tileCss).toMatch(/@container\s*\(max-width:\s*13rem\)/s);
   });
 
   test('بطاقات «يحتاجك» في اليوم تفتح ورقة الكائن (§5.1)', async () => {
