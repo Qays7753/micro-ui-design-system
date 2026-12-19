@@ -84,7 +84,7 @@
   flex-wrap: wrap;
 }
 
-/* الوسوم فوق العنوان في التفاصيل. */
+/* الوسوم فوق سطح الأساسيات في التفاصيل. */
 .sim-market-tags {
   display: flex;
   flex-wrap: wrap;
@@ -92,7 +92,8 @@
   margin-block: var(--mds-space-16) var(--mds-space-12);
 }
 
-/* التفاصيل. */
+/* التفاصيل — سطح الأساسيات (هـ.3): العنوان داخل السطح فلا هامش
+   علوي فوقه (حشوة السطح تكفي)، والسطر الزمني يرث إيقاع الأسطر. */
 .sim-market-detail__title {
   font-size: var(--mds-font-title-section-size, 22px);
   line-height: 30px;
@@ -108,8 +109,19 @@
   color: var(--mds-color-text-secondary);
   margin: var(--mds-space-4) 0 0;
 }
+.sim-market-detail__meta {
+  margin-block-start: var(--mds-space-8);
+}
 .sim-market-detail__desc {
   color: var(--mds-color-text-primary);
+}
+
+/* هـ.3: معلومات التعامل في سطح واحد — خلايا القيم القصيرة بعمودين
+   ثم الصفوف الطويلة؛ الإيقاع بين القائمتين رمز فجوة الصف نفسه. */
+.sim-market-dealing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-gap);
 }
 .sim-market-detail__fixed {
   display: flex;
@@ -198,8 +210,10 @@
 .sim-market-supplier-bar > * {
   flex: 1;
 }
-.sim-market-supplier-link {
-  margin-top: var(--mds-space-8);
+/* هـ.3: صف المورد داخل سطحه يملأ عرض السطح (المكوّن نفسه مسؤول عن
+   الإيقاع الداخلي والمساس). */
+.sim-market-detail .mds-supplier-header {
+  width: 100%;
 }
 .sim-market-unavailable {
   color: var(--mds-color-text-secondary);

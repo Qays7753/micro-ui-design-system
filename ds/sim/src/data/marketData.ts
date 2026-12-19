@@ -77,6 +77,28 @@ export function marketSupplierById(id: string): MarketSupplier | undefined {
   return MARKET_SUPPLIERS.find((s) => s.id === id);
 }
 
+/** هـ.3 (MICRO-VISUAL-POLISH-1.0): مدينة المورد مشتقة من بياناته
+ * الحقيقية نفسها لا مخترعة — أكثر مدينة تتكرر في إعلاناته المنشورة
+ * (وعند التساوي: الأولى ترتيباً في بياناته). لا حقل مدينة على
+ * المورد في المواصفة (S-03 بيانات قصيرة)، وسطر المورد في تفاصيل
+ * الإعلان يحتاج المدينة فتُستنتج من إعلاناته الموجودة فعلاً. */
+export function marketSupplierCity(supplierId: string, listings: readonly MarketListing[]): string {
+  const counts = new Map<string, number>();
+  for (const l of listings) {
+    if (l.supplierId !== supplierId || l.status !== 'published' || !l.city) continue;
+    counts.set(l.city, (counts.get(l.city) ?? 0) + 1);
+  }
+  let best = '';
+  let bestCount = 0;
+  for (const [city, count] of counts) {
+    if (count > bestCount) {
+      best = city;
+      bestCount = count;
+    }
+  }
+  return best;
+}
+
 /**
  * الإعلانات — نموذج المواصفة كاملاً. الأرقام (id) بصيغة «الإعلان
  * 20931» (0.4.1)، والأسعار بالدينار العشري (وحدة نظام المال Money)، والوقت النسبي جاهزاً (0.5.7)،
