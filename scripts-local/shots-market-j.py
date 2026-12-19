@@ -89,6 +89,20 @@ def main():
                     page.locator('.mds-filter-chips--links').first.scroll_into_view_if_needed()
                     time.sleep(0.6)
                     shot(page, f"j-he1-quicklinks-f{font}-390")
+            if which == "he2":
+                for font in (100, 200):
+                    # المالك ← السوق ← «أحدث الإعلانات» — بطاقات هـ.2
+                    # (4:3 وعنوان وسعر وسطر ميتا واحد بشارة موثّق وحدها)
+                    fresh(page, url, font)
+                    page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة")').first.tap()
+                    time.sleep(1.6)
+                    page.locator('.mds-tab-bar .mds-tab:has-text("السوق")').first.tap()
+                    time.sleep(1.4)
+                    page.locator('.sim-market-grid2').first.scroll_into_view_if_needed()
+                    page.locator('.sim-market-grid2 .mds-listing-card').first.wait_for(
+                        state="visible", timeout=8000)
+                    time.sleep(0.8)
+                    shot(page, f"j-he2-cards-f{font}-390")
         print("done")
     finally:
         server.stop()
