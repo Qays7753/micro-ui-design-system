@@ -6,10 +6,12 @@
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, test } from 'vitest';
+import { formatMoney, getMoneyTexts } from '@micro/ds';
 import { App } from '../App';
 import { SimProvider, useSim } from '../state/store';
 import { todayNeedsYouList, financeNeedsYou, moneyText, marketCount } from './parts';
 import { objectTitle } from './Sheets';
+import { filsToMoneyString } from '../format';
 
 afterEach(cleanup);
 // جلسة نظيفة لكل اختبار: الحالة المحفوظة على الجهاز (المشروع وإخفاء
@@ -230,6 +232,36 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // ورقة «عملية جديدة» بقائمة العمليات الأربع (C-07).
     expect(document.querySelector('.mds-sheet')).toBeTruthy();
     expect(screen.getByText('بيع أو طلب')).toBeTruthy();
+  });
+
+  test('صدق المبالغ (مراجعة الهاتف): «لك وعليك» كلاهما من قاعدة Money نفسها (القرار 25) والعدد المعزول في الوصف', async () => {
+    await enterOwner();
+    await press(screen.getAllByText('المالية')[0]!);
+    await settleTransition();
+    const p3 = [...document.querySelectorAll('.sim-p3-cells .mds-metric')];
+    expect(p3.length).toBe(2);
+    // القيم الحقيقية من البيانات: لك 82,500 فلساً (82.500 د) وعليك
+    // 1,472,000 فلساً = 1,472 ديناراً لا 1.472 — والشكلان بقاعدة واحدة
+    // مصدرها منسّق المكتبة formatMoney compact نفسه (القرار 25 — C3:
+    // «عبر Money وحده»): الفلوس ثلاث خانات حين توجد وبلا خانات حين
+    // صفراً، والآلاف فاصلة غربية والعشري نقطة. المنسّق هو الحكم هنا:
+    // لو انفصل مسار المحاكاة عن المكتبة (فلوس بلا تجميع، أو تجميع بلا
+    // قاعدة الفلوس، أو «1472» خاماً بلا فاصلة) انكسر هذا الاختبار.
+    const viaMoney = (fils: number) => {
+      const r = formatMoney(filsToMoneyString(fils), { mode: 'compact', texts: getMoneyTexts() });
+      return `${r.sign}${r.int}${r.frac}`;
+    };
+    expect(viaMoney(82_500)).toBe('82.500');
+    expect(viaMoney(1_472_000)).toBe('1,472');
+    expect(p3[0]!.textContent).toContain('لك');
+    expect(p3[0]!.textContent).toContain(viaMoney(82_500));
+    expect(p3[1]!.textContent).toContain('عليك');
+    expect(p3[1]!.textContent).toContain(viaMoney(1_472_000));
+    // الوصف بصياغة سليمة بالعدد المعزول على النمط نفسه في الخليتين:
+    // «عند 3 عملاء» و«عند 4 موردين» — لا «لـ4 موردين» بلام ملتصقة.
+    expect(p3[0]!.textContent).toContain('عند 3 عملاء');
+    expect(p3[1]!.textContent).toContain('عند 4 موردين');
+    expect(p3[1]!.textContent).not.toContain('لـ4');
   });
 
   test('الطلبات: المجموعة 2 — التقويم الافتراضي (شبكة المربعات واليوم المحدد تحته)، وبلاطة التبديل، والقائمة أجندة من اليوم', async () => {
@@ -481,7 +513,9 @@ describe('SA7أ — the owner screens (§5.1)', () => {
   test('moneyText: the fils → Money-input string (the §5.2.3 reference values + R2-A8 comma grouping)', () => {
     expect(moneyText(595500)).toBe('595.500');
     expect(moneyText(271250)).toBe('271.250');
-    expect(moneyText(-3000)).toBe('-3');
+    // صدق المبالغ: moneyText يفوّض لمنسّق المكتبة — والسالب عندهم إشارة
+    // الطرح الحقيقية U+2212 (الموجز §8) لا شرطة الآلة الكاتبة.
+    expect(moneyText(-3000)).toBe('−3');
     // R2-A8: الآلاف بفاصلة كمنسق المكتبة formatMoney وmoneyD — قاعدة واحدة.
     expect(moneyText(1055500)).toBe('1,055.500');
     expect(moneyText(1472000)).toBe('1,472');
