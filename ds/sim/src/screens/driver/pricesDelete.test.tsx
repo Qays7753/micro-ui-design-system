@@ -34,16 +34,16 @@ async function openPrices() {
   const tab = screen.getAllByRole('tab').find((b) => b.textContent?.includes('ملفي'));
   expect(tab).toBeTruthy();
   await press(tab!);
-  // الدخول بزر القسم «اعرض كل الأسعار وعدّلها (N)» — «أسعاري» عنوان
-  // القسم لا زر (D-14 شاشة فرعية). انتظار أطول: دخول الشاشة بحركة
-  // forward (arrival) في jsdom يحتاج أكثر من 120ms ليكتمل ويُرسل
-  // data-sim-screen-body.
+  // الدخول بصف «أسعاري» في مجموعة «عملي» (و، القرار 75: الأزرار داخل
+  // المحتوى صارت صفوفاً تفتح — D-14 شاشة فرعية). انتظار أطول: دخول
+  // الشاشة بحركة forward (arrival) في jsdom يحتاج أكثر من 120ms ليكتمل
+  // ويُرسل data-sim-screen-body.
   await act(async () => {
     await new Promise((r) => setTimeout(r, 300));
   });
-  const openBtn = screen.getAllByRole('button').find((b) => /اعرض كل الأسعار/.test(b.textContent ?? ''));
-  expect(openBtn).toBeTruthy();
-  await press(openBtn!);
+  const priceRow = screen.getAllByRole('button').find((b) => (b.textContent ?? '').includes('أسعاري'));
+  expect(priceRow).toBeTruthy();
+  await press(priceRow!);
   await act(async () => {
     await new Promise((r) => setTimeout(r, 400));
   });
