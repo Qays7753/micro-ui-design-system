@@ -67,9 +67,12 @@ function fundIcon(kind: string) {
 /** وصف صف الطرف في «لك»/«عليك» (أ.2/أ.3): ورد النوع ثم عمر الرصيد،
  *  وخط الدفع الجزئي وحده بنصه «دُفع X من Y د» (الصفر يقول شيئاً فارغاً
  *  فيُشال — أ.3 — والمبالغ المخفية تُخفيه كما أخفت DebtCard تقدمها)،
- *  و«متأخر» للفائت. تاريخ الاستحقاق «يستحق 30/11» محجوز حتى يعرّف
+ *  و«متأخر» للفائت. الفاصل مُلحم بلا فراغ مكسور (\u00A0·\u00A0 — سابقة
+ *  BalanceRow في المكتبة): «·» لا يبدأ سطراً مرسوماً بخط 200% (فحص
+ *  13.9/C2.4 — قيس: «· متأخر» كان يبدأ السطر الثاني في الوصف الطويل).
+ *  تاريخ الاستحقاق «يستحق 30/11» محجوز حتى يعرّف
  *  BalanceRow عزل السلاسل داخلياً كسائر عائلة الصفوف (بند DIAGNOSIS
- *  للوكيل الأول — الفحص 21 يوجب bdi للتواريخ في نص الصف). */
+ *  153 للوكيل الأول — الفحص 21 يوجب bdi للتواريخ في نص الصف). */
 function debtCaption(d: Debt, amountsHidden: boolean): string {
   const partial = d.paid > 0 && d.remaining > 0 && !amountsHidden;
   return [
@@ -79,7 +82,7 @@ function debtCaption(d: Debt, amountsHidden: boolean): string {
     d.overdue ? 'متأخر' : null,
   ]
     .filter(Boolean)
-    .join(' · ');
+    .join('\u00A0·\u00A0');
 }
 
 export function FinanceScreen() {
@@ -342,8 +345,10 @@ export function FinanceScreen() {
           </Section>
           {/* أ.2: مجموعتان بعنوانين وسطحين — الأطراف صفوف BalanceRow في
               سطح واحد لكل مجموعة (مقرر: «لا بطاقة لكل طرف»)، والفاصل
-              الرفيع بين الصفوف من المكتبة (75أ — density="list"). أ.3:
-              خط الدفع يظهر في الدفع الجزئي وحده بنصه «دُفع X من Y د»
+              الرفيع بين الصفوف من المكتبة (75أ — density="list"). بلا
+              علامة كيان حرفية (فحص 13.10/C5/القرار 33: لا EntityMark في
+              الصفوف التشغيلية — الاسم في التسمية نفسها والعلامة تكرره)،
+              وأ.3: خط الدفع يظهر في الدفع الجزئي وحده بنصه «دُفع X من Y د»
               (في الصفر يقول شيئاً فارغاً فيُشال، والمخفي يُخفيه كما
               أخفت DebtCard تقدمها) و«متأخر» في الوصف للمتأخر (الصف بلا
               خانة شارة — بند DIAGNOSIS للوكيل الأول إن لزم أكثر). */}
@@ -353,7 +358,6 @@ export function FinanceScreen() {
                 {forYouDebts.map((d) => (
                   <BalanceRow
                     key={d.id}
-                    mark={d.party}
                     label={d.party}
                     caption={debtCaption(d, amountsHidden)}
                     amount={moneyText(d.remaining)}
@@ -370,7 +374,6 @@ export function FinanceScreen() {
                 {againstYouDebts.map((d) => (
                   <BalanceRow
                     key={d.id}
-                    mark={d.party}
                     label={d.party}
                     caption={debtCaption(d, amountsHidden)}
                     amount={moneyText(d.remaining)}
