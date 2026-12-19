@@ -229,10 +229,12 @@ SIM_JOURNEYS = {
     "driver": {
         "driverBooking": ('.mds-tab-bar button:has-text("عملي")',
                           '[data-sim-screen] .mds-order-row'),
-        # S-سائق (خطة 1.3): أسعاري وعدّل معلوماتي من «ملفي»، والإشعارات
-        # من صفّها في اللوحة (G-05 — خطة 1.4).
+        # S-سائق (خطة 1.3، والقرار 75 و): أسعاري صارت صفًّا في مجموعة
+        # «عملي» (الأزرار داخل المحتوى صارت صفوفًا تفتح) وعدّل معلوماتي
+        # زر تحت «معلوماتي»، والإشعارات من صفّها في اللوحة (G-05 —
+        # خطة 1.4).
         "driverPrices": ('.mds-tab-bar button:has-text("ملفي")',
-                         'button:has-text("اعرض كل الأسعار وعدّلها")'),
+                         '[data-sim-screen] .mds-object-row:has-text("أسعاري")'),
         "driverEdit": ('.mds-tab-bar button:has-text("ملفي")',
                        'button:has-text("عدّل معلوماتي")'),
         "notificationsSetup": ('button[aria-label="القائمة"]',
