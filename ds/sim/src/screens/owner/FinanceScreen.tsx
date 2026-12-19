@@ -68,11 +68,6 @@ function fundIcon(kind: string) {
   return <Icon size={20} />;
 }
 
-/** القرار 78ب + 79أ — زوايا الشبكة بموضع البلاطة: درج الكاش أعلى
- *  اليمين ثم الحساب أعلى اليسار، و«لك» أسفل اليمين و«عليك» أسفل
- *  اليسار (في JSX نفسها أدناه) — الشبكة كلها مربع واحد كالشعار. */
-const FUND_TILE_CORNERS = ['start', 'start-end'] as const;
-
 /** وصف صف الطرف في «لك»/«عليك» (أ.2/أ.3): ورد النوع ثم عمر الرصيد،
  *  وخط الدفع الجزئي وحده بنصه «دُفع X من Y د» (الصفر يقول شيئاً فارغاً
  *  فيُشال — أ.3 — والمبالغ المخفية تُخفيه كما أخفت DebtCard تقدمها)،
@@ -314,9 +309,13 @@ export function FinanceScreen() {
             العمودين — بند 152 للوكيل الأول. زوايا 78ب بموضع الصف:
             درج الكاش أعلى اليمين والحساب أعلى اليسار و«لك» أسفل
             اليمين و«عليك» أسفل اليسار — الشبكة كلها مربع واحد كالشعار.
-            S3: الشبكة وحدة قراءة واحدة — تظهر كاملة أو تختفي. */}
-        <div className="sim-funds-grid">
-          {gridFunds.map((fund, i) => {
+            S3: الشبكة وحدة قراءة واحدة — تظهر كاملة أو تختفي.
+            البند 160 (تنسيق الأول): corner="auto" يقرأ الموضع من
+            .mds-tile-grid نفسها (شبكة المكتبة بعد إصلاح 152 للتكديد
+            بلا فيض) ويطبق حرف العمود الواحد عند 200% — الأول
+            زاويتاه العلويتان والأخير السفليتان وما بينهما 8. */}
+        <div className="mds-tile-grid">
+          {gridFunds.map((fund) => {
             const balance = fundBalance(view.movements, fund.id);
             const hasDraft = view.movements.some(
               (m) => !m.saved && (m.fund === fund.id || m.from === fund.id),
@@ -324,7 +323,8 @@ export function FinanceScreen() {
             return (
               <Tile
                 key={fund.id}
-                corner={FUND_TILE_CORNERS[i] ?? 'none'}
+                corner="auto"
+                height="content"
                 label={fund.name}
                 leading={fundIcon(fund.kind)}
                 value={<Money size="lg" value={filsToMoneyString(balance)} />}
@@ -339,7 +339,8 @@ export function FinanceScreen() {
             );
           })}
           <Tile
-            corner="end-start"
+            corner="auto"
+            height="content"
             label="لك"
             leading={<ArrowDownLeftIcon size={20} />}
             value={<Money size="lg" value={filsToMoneyString(summary.forYou)} />}
@@ -347,7 +348,8 @@ export function FinanceScreen() {
             onPress={() => document.getElementById('finance-for-you')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
           />
           <Tile
-            corner="end"
+            corner="auto"
+            height="content"
             label="عليك"
             leading={<ArrowUpRightIcon size={20} />}
             value={<Money size="lg" value={filsToMoneyString(summary.againstYou)} />}

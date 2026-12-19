@@ -183,14 +183,17 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'فلوسك' })).toBeTruthy();
     const convertBtn = screen.getByRole('button', { name: 'حوّل' });
     expect(convertBtn.querySelector('svg')).toBeTruthy();
-    const tiles = [...document.querySelectorAll('.sim-funds-grid .mds-tile')];
+    const tiles = [...document.querySelectorAll('.mds-tile-grid .mds-tile')];
     expect(tiles.length).toBe(4);
+    // ف8 (79أ): بلا size.tile-height — المربعات الأربعة بارتفاع المحتوى
+    // (الرمز يبقى لغير هذا الاستعمال).
+    expect(tiles.filter((el) => el.classList.contains('mds-tile--height-content')).length).toBe(4);
     expect(tiles.filter((el) => el.textContent?.includes('درج الكاش')).length).toBe(1);
     expect(tiles.filter((el) => el.textContent?.includes('الحساب')).length).toBe(1);
     expect(tiles.filter((el) => el.textContent?.includes('تحويل')).length).toBe(0);
     // بلا أحمر ولا أخضر: لا قيمة بلون المشكلة في الشبكة كلها (السالب
     // بإشارته الحقيقية وباللون نفسه — 79أ «الحالات»).
-    expect(document.querySelectorAll('.sim-funds-grid .mds-tile-value--problem').length).toBe(0);
+    expect(document.querySelectorAll('.mds-tile-grid .mds-tile-value--problem').length).toBe(0);
     // المربعان يُضغطان كلاهما: «لك» و«عليك» — الوصف بلا خط تحته (ف21:
     // trailing التريلة بلا تسطير — لا زر مصدر داخل المربع).
     const forYouTile = tiles.find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'لك')!;
@@ -204,7 +207,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(walletRow).toBeTruthy();
     expect(walletRow.querySelector('.mds-object-row-icon svg')).toBeTruthy();
     expect(walletRow.textContent).toContain('\u2212' + '3.000');
-    expect(document.querySelectorAll('.sim-funds-grid .mds-tile').length).toBe(4);
+    expect(document.querySelectorAll('.mds-tile-grid .mds-tile').length).toBe(4);
     // ف13: لا عنوان متكرر — قسم «لك وعليك» المستقل حُذف، والقائمتان
     // «مين عليه لك» و«لمين عليك» تفتحان من مربعيهما.
     expect(screen.queryByRole('heading', { level: 2, name: 'لك وعليك' })).toBeNull();
@@ -258,7 +261,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await enterOwner();
     await press(screen.getAllByText('المالية')[0]!);
     await settleTransition();
-    const tiles = [...document.querySelectorAll('.sim-funds-grid .mds-tile')];
+    const tiles = [...document.querySelectorAll('.mds-tile-grid .mds-tile')];
     const forYouTile = tiles.find((el) => el.textContent?.startsWith('لك'))!;
     const againstTile = tiles.find((el) => el.textContent?.startsWith('عليك'))!;
     // القيم الحقيقية من البيانات: لك 82,500 فلساً (82.500 د) وعليك
@@ -295,16 +298,15 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await press(screen.getAllByText('المالية')[0]!);
     await settleTransition();
     // بلاطات الشبكة بترتيبها: درج الكاش ثم الحساب ثم «لك» ثم «عليك» —
-    // زاوية كل بلاطة خارجية بموضعها: أعلى اليمين، أعلى اليسار، أسفل
-    // اليمين، أسفل اليسار (corner يغلب tone؛ الشبكة من جهة المضيف
-    // sim-funds-grid بقاعدة ق1 فقيم صريحة لا 'auto').
-    const corners = [...document.querySelectorAll('.sim-funds-grid .mds-tile')].map(
+    // corner="auto" (البند 160): الموضع من شبكة المكتبة .mds-tile-grid
+    // نفسها (بعد إصلاح 152) — كل بلاطة زاويتها الخارجية، وفي العمود
+    // الواحد بخط 200% الأول زاويتاه العلويتان والأخير السفليتان.
+    const corners = [...document.querySelectorAll('.mds-tile-grid .mds-tile')].map(
       (t) => t.getAttribute('data-ds-corner'),
     );
-    expect(corners).toEqual(['start', 'start-end', 'end-start', 'end']);
-    // لا بلاطة بلا زاوية صريحة (لا tone يدوي يرسم زاوية أعلى اليمين
-    // لكل من لا يمررها).
-    expect(document.querySelectorAll('.sim-funds-grid .mds-tile--start').length).toBe(0);
+    expect(corners).toEqual(['auto', 'auto', 'auto', 'auto']);
+    // لا tone يدوي (auto يغلب tone؛ الزاوية من الموضع وحده).
+    expect(document.querySelectorAll('.mds-tile-grid .mds-tile--start').length).toBe(0);
     // المحفظة ليست بلاطة أصلاً (79أ: صف تحت الشبكة) فلا تحمل زاوية.
     expect(document.querySelector('.sim-funds-wallet .mds-tile')).toBeNull();
   });
