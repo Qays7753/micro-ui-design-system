@@ -1990,6 +1990,14 @@ button.sim-later--tap {
   display: block;
 }
 
+/* بداية صف السائق بلا صورة (DELIVERY-PHOTOS-R4): أيقونة الشخص على عرض
+   العلامة 44 — فتحة icon في ObjectRow تمتد بمحتواها (البند 21) فتبقى
+   نصوص الصفوف على خط واحد (الفحص 37) وبلا علامة حرفية (القرار 33). */
+.sim-driver-lead-icon {
+  width: var(--mds-size-entity-44);
+  height: var(--mds-size-entity-44);
+}
+
 /* الحرف البديل داخل صورة الملف: 40 = type.entity-initial.size-by-mark.photo
    (2.1.6) — نفس عائلة خط الحرف ووزنه في EntityMark. */
 .sim-driverfile-photo__initial {

@@ -71,7 +71,8 @@ export function AdminSignalsScreen() {
                 return (
                   <ObjectRow
                     key={s.ref}
-                    leading={driver ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
+                    /* القرار 33 (الفحص 10): العلامة بصورة أو لا علامة. */
+                    leading={driver && driverPhoto(driver) ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
                     label={name}
                     // R4-29: العدد في الشارة وحدها — الشرح يحمل الأيام والفترة.
                     caption={`خلال 30 يوماً · ${s.bookings} حجزاً في الفترة`}
@@ -167,7 +168,7 @@ export function AdminDocsScreen() {
                 return (
                   <ObjectRow
                     key={`${d.driverId}:${d.kind}`}
-                    leading={driver ? <EntityMark src={driverPhoto(driver)} value={driver.name} /> : undefined}
+                    leading={driver && driverPhoto(driver) ? <EntityMark src={driverPhoto(driver)} value={driver.name} /> : undefined}
                     label={`${driver?.name ?? d.driverId}\u00A0·\u00A0${d.kind}`}
                     caption={d.days < 0 ? `منتهية منذ ${Math.abs(d.days)} يوماً` : `تنتهي ${dayDisplay(d.expiresOn)}`}
                     trailing={<StatusBadge tone={d.days < 0 ? 'problem' : 'waiting'} label={d.days < 0 ? 'منتهية' : `${d.days} يوماً`} />}

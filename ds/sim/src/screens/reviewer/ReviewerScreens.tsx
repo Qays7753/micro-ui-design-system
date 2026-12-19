@@ -8,7 +8,7 @@
  */
 // C5/القرار 33 (الفحص 10): صفوف طابور المراجعة والبلاغات تشغيلية —
 // لا علامة كيان حرفية فيها (الأدلة والحساب وحدها).
-import { EmptyState, EntityMark, FilterChips, ObjectRow, ReportIcon, ReportItem, ReviewIcon, ReviewQueueItem, Section, StatusBadge, Surface, useAmountVisibility, usePresence } from '@micro/ds';
+import { EmptyState, EntityMark, FilterChips, ObjectRow, ProfileIcon, ReportIcon, ReportItem, ReviewIcon, ReviewQueueItem, Section, StatusBadge, Surface, useAmountVisibility, usePresence } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ADMIN_SIGNALS } from '../../data/admin';
@@ -243,7 +243,13 @@ export function DriversScreen() {
                 return (
                   <ObjectRow
                     key={d.id}
-                    leading={<EntityMark src={driverPhoto(d)} value={d.name} />}
+                    /* القرار 33 (الفحص 10) و13.37: بداية الصف التشغيلي
+                       علامة بصورة — والسائق بلا صورة عمداً (D-1061 في
+                       DELIVERY-PHOTOS-R4) أيقونة شخص على عرض العلامة 44
+                       (sim-driver-lead-icon — البند 21: الفتحة تمتد
+                       بمحتواها) فتبقى نصوص الصفوف على خط واحد ولا
+                       علامة حرفية في صف تشغيلي. */
+                    leading={driverPhoto(d) ? <EntityMark src={driverPhoto(d)} value={d.name} /> : <ProfileIcon size={24} className="sim-driver-lead-icon" />}
                     label={`${d.name}\u00A0·\u00A0السائق ${d.id.replace(/^D-/, '')}`}
                     caption={
                       `${d.vehicle.kind}\u00A0·\u00A0${d.home.governorate}` +
