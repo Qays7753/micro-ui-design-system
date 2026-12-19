@@ -3293,6 +3293,31 @@ export function App() {
             <span className="lab-label">{t('state.unread')}</span>
             <AskButton selected onPress={() => setAskOpen(true)} />
           </div>
+          {/* القرار 78(أ) (19/12/2026، بعد مراجعة 0.17.5 على هاتف المالك):
+              الشعار وحده بلا مربع ولا خلفية ولا حد، يملأ مربع زر
+              الإشعارات المجاور نفسه (size.bar-button 40 ±1px بالمحركين)
+              ولمس الجذر 48 كما كان. حديقة القياس تركّب الشريط الرئيسي
+              الحي كما تركبه الشاشات: جرس البلاطة (IconButton secondary
+              ببلاطة 40) إلى جوار زر «اسأل»، والبحث في مربعه (K1.2) —
+              المسبار يقيس الصندوقين وcomputed style للوجه ولمس الجذر
+              وعرض مربع البحث، بخطي 100 و200% على المحركين. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">القرار 78أ — الشعار وحده يملأ مربع الجرس المجاور (شريط رئيسي حي)</span>
+            <div className="lab-bar-stage" data-ds-check="ask-bare">
+              <ContextBar
+                variant="main"
+                label="الطلبات"
+                leading={<IconButton label="القائمة" onPress={() => {}}><MenuIcon /></IconButton>}
+                search={{ onQueryChange: () => {}, onSubmit: () => {}, onCancel: () => {} }}
+                trailing={
+                  <>
+                    <IconButton variant="secondary" label="الإشعارات" onPress={() => {}}><NotificationsIcon /></IconButton>
+                    <AskButton onPress={() => setAskOpen(true)} />
+                  </>
+                }
+              />
+            </div>
+          </div>
           {/* Decision 74(أ) (18/12): the tile rides the SYMBOL ALONE from
               day one — showLabel=false ALWAYS, the K1.5 tip alone
               identifies it — replacing «label until the first open»
