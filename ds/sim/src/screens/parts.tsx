@@ -33,6 +33,8 @@ import {
   TabBar,
   TabBarTab,
   TableIcon,
+  formatMoney,
+  getMoneyTexts,
 } from '@micro/ds';
 import {
   NavDeliveryIcon,
@@ -44,7 +46,7 @@ import {
 import type { IconSize } from '@micro/ds';
 import { REEF, SIM_TODAY, FUNDS, debtAgeWord, fundBalance, orderStatusOf, totalBalance, visibleListings } from '../data';
 import type { Debt, Delivery, Movement, Order } from '../data/types';
-import { dateDisplay, time12 } from '../format';
+import { dateDisplay, filsToMoneyString, time12 } from '../format';
 import { useSim, useSimDispatch } from '../state/store';
 import type { SimState } from '../state/types';
 import type { Screen } from '../state/types';
@@ -642,19 +644,22 @@ export function financeNeedsYou(s: SimState): NeedsItem[] {
   return [...drafts, ...overdue].slice(0, 3);
 }
 
-/** A money string for Money's input (fils → the western-decimal string). */
+/** A money string for Money's input (fils → the western-decimal string).
+ * صدق المبالغ (مراجعة الهاتف — «لك وعليك»): القاعدة مصدرها الوحيد الآن
+ * منسّق المكتبة formatMoney بنمط compact (القرار 25 — C3: «عبر Money
+ * وحده»)؛ كانت المحاكاة تكرر القاعدة بيدٍ موازية فمكن أن تنفصل عن
+ * المكتبة — والمالك رأى شكلين مختلفين للمبلغ في الشاشة نفسها («82.500
+ * د» بفاصلة عشرية وثلاث خانات مقابل «1,472 د» بفاصلة آلاف بلا فلوس)
+ * فصار الحكم منسّق المكتبة نفسه: الفلوس ثلاث خانات حين توجد وبلا
+ * خانات حين صفراً، والآلاف فاصلة غربية والعشري نقطة — الشكلان قاعدة
+ * واحدة (والقيمة الحقيقية لعليك من البيانات: 1,472,000 فلساً = 1,472
+ * ديناراً لا 1.472). الوحدة «د» عند من يستدعيها — الناتج رقم مجرد
+ * بكسوره كما خرج من المنسّق. */
 export function moneyText(fils: number): string {
-  // R2-A8 (توحيد الفواصل): الآلاف بفاصلة غربية والعشري نقطة — القاعدة
-  //  نفسها في كل مكان: منسق المكتبة formatMoney (كل مكوّن Money) ودالة
-  //  moneyD (ج3: «فاصل آلاف يمنع التباس 82.500 بثمانين ألفاً») — فلا
-  //  يظهر «1472» نصاً خام بجوار «1,472» عبر المكوّن في شاشة واحدة.
-  const sign = fils < 0 ? '-' : '';
-  const abs = Math.abs(fils);
-  const int = Math.floor(abs / 1000);
-  const frac = abs % 1000;
-  const intGrouped = int.toLocaleString('en-US');
-  if (frac === 0) return `${sign}${intGrouped}`;
-  return `${sign}${intGrouped}.${String(frac).padStart(3, '0')}`;
+  const r = formatMoney(filsToMoneyString(fils), { mode: 'compact', texts: getMoneyTexts() });
+  // الإشارة حقل مستقل في نتيجة المنسّق (سالب الإدخال بلا تدفق: إشارة
+  // الطرح الحقيقية U+2212) — تركب قبل الأرقام كما يرسمها Money نفسه.
+  return `${r.sign}${r.int}${r.frac}`;
 }
 
 /** صورة المحاكاة (SVG بيانات 4:3) — تملأ عناصر الإثبات والصور الحقيقية
