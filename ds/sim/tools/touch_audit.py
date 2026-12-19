@@ -1467,7 +1467,14 @@ def main():
             a.record("الطلبات", "نتائج حية بالمستلم «سلمى» في اللوحة (21.1)",
                      f"{dord_hits} نتيجة (فتحها يفتح الحجز)",
                      dord_hits >= 1)
-            a.tap('.sim-barsearch-results .mds-object-row >> nth=0', "أول نتيجة (فتح الحجز نفسه)")
+            # 79ج: النتائج داخل mds-context-bar-below (fixed) —
+            # انتظار اكتمال fade ظهورها (duration-sm) ثم لمسة إحداثية
+            # مباشرة على مركز الصف الأول (اللمس الحقيقي).
+            time.sleep(0.5)
+            row = page.locator('.mds-context-bar-below .sim-barsearch-results .mds-object-row').first
+            row.wait_for(state='visible', timeout=6000)
+            bb = row.bounding_box()
+            a.tap_xy(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2, "أول نتيجة (فتح الحجز نفسه)")
             time.sleep(0.9)
             a.record("الطلبات", "فتح النتيجة يفتح الحجز نفسه",
                      f"الشاشة {a.body()}",
@@ -1552,7 +1559,8 @@ def main():
             time.sleep(0.7)
             a.tap('.mds-tab-bar button:has-text("ملفي")', "تبويب «ملفي» (شاشات 1.3)")
             time.sleep(0.6)
-            a.tap('button:has-text("اعرض كل الأسعار وعدّلها")', "«اعرض كل الأسعار وعدّلها» (D-14)")
+            # 151 (75و): «أسعاري» صارت صف ObjectRow في مجموعة «عملي» — الرحلة تضغط الصف نفسه.
+            a.tap('[data-sim-screen] .mds-object-row:has-text("أسعاري")', "صف «أسعاري» (D-14)")
             time.sleep(0.8)
             a.record("S-سائق", "D-14 أسعاري", f"الشاشة {a.body()} · كتاب الأسعار",
                      a.body() == "driverPrices" and a.has("داخل"))
