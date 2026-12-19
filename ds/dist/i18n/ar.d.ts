@@ -48,6 +48,10 @@ export declare const arBase: {
         readonly kind: "button";
         readonly text: "رجوع";
     };
+    readonly 'button.cancel': {
+        readonly kind: "button";
+        readonly text: "إلغاء";
+    };
     readonly 'button.retry': {
         readonly kind: "button";
         readonly text: "أعد المحاولة";
@@ -6497,6 +6501,10 @@ export declare const ar: {
     'button.back': {
         readonly kind: "button";
         readonly text: "رجوع";
+    };
+    'button.cancel': {
+        readonly kind: "button";
+        readonly text: "إلغاء";
     };
     'button.retry': {
         readonly kind: "button";

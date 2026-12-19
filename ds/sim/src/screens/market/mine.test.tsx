@@ -66,18 +66,21 @@ describe('R4-37 — ترتيب «إعلاناتي» زمني لا أبجدي', (
 describe('R4-41 — بحث «إعلاناتي» بتطبيع السوق', () => {
   test('«اكواب» بلا همزة تجد «أكواب ورقية» (كانت لا تُرى)', async () => {
     await enterSupplierMine();
-    // الافتراضي «الكل» — والبحث يفلتر القائمة كلها.
+    // الافتراضي «الكل» — والبحث يفلتر القائمة كلها. عقد البحث بعد 79ج:
+    // المربع يتمدد في مكانه وصفحة البحث تحته تعرض النتائج مباشرة.
     const box = document.querySelector('.mds-context-bar-box') as HTMLButtonElement;
     await press(box);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 100));
+    });
     const input = screen.getByPlaceholderText('ابحث في إعلاناتي') as HTMLInputElement;
     fireEvent.change(input, { target: { value: 'اكواب' } });
-    // اعتماد البحث (Enter) ثم الخروج من نمط البحث لرؤية القائمة (K1.3).
+    // اعتماد البحث (Enter): النتائج الحية تحت الشريط — التطبيع وحده
+    // الذي رآه (سلوك الخروج والسطر المعتمد عقد 79ج واختباراته).
     fireEvent.keyDown(input, { key: 'Enter' });
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 120));
+      await new Promise((r) => setTimeout(r, 150));
     });
-    await press(document.querySelector('.mds-context-bar-back')!);
-    // القائمة مفلترة بالإعلان نفسه — التطبيع وحده الذي رآه.
     const rows = [...document.querySelectorAll('.mds-order-row')].filter((r) => r.textContent?.includes('أكواب'));
     expect(rows.length).toBe(1);
     expect(rows[0]!.textContent).toContain('أكواب ورقية');
